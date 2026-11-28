@@ -76,8 +76,9 @@ with `--no-verification`, the upstream URI detector discards unverified HTTP Bas
 whose password starts with `$` (heuristic for shell/template variables), even when
 `--results=verified,unknown,unverified` is set. In verified mode, a live `$`-prefixed URI password
 could previously be reported if provider verification succeeded; no CLI flag in `v3.99.9` (or
-upstream `main`) overrides this drop. Tracked as a known residual (owner: `claude-cto`) for the
-Betterleaks evaluation in `agentic-machinery/machinery-infra#1648` to cover with a fixture.
+upstream `main`) overrides this drop. Accepted as a documented residual under owner decision
+`secretscan-f1-20261128` (2026-11-28; owner: `claude-cto`), with closing condition that the
+Betterleaks comparison in `agentic-machinery/machinery-infra#1648` includes a fixture for this case.
 
 ## Verified mode is not allowed
 
