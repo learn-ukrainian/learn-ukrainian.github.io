@@ -65,11 +65,20 @@ that row describes, and accepts no TruffleHog pass-through options:
 | --- | --- |
 | `--no-verification` | Offline. Nothing is sent to any provider. |
 | `--no-update` | No update check over the network. |
-| `--results=unverified` | Offline, every candidate is "unverified". CI runs verified mode and keeps `--results=verified,unknown`; offline that filter would hide everything, so the local scan reports the full unverified superset. Expect more false positives than CI. |
+| `--results=unverified` | Offline, every candidate is "unverified". CI also runs offline (`--no-verification --results=verified,unknown,unverified`) so no candidate secret is sent to a third-party provider; the local wrapper reports unverified findings to match. |
 | `--exclude-detectors=Lob` | Same as CI (#6575). |
 | `--exclude-paths` | History passes `.trufflehogignore` when the file exists, as CI's Secret scan job does. Tree passes an exclude file of those rules unchanged plus the denied directories, because TruffleHog applies exclude rules only while walking a directory. |
 | `--fail-on-scan-errors` | A scan error is a tool error (exit 2), not a clean result. |
 | `--json` | The report format the wrapper parses. |
+
+**Known offline detection caveat (pinned TruffleHog `v3.99.9`, `pkg/detectors/uri/uri.go:134-139`):**
+with `--no-verification`, the upstream URI detector discards unverified HTTP Basic-Auth candidates
+whose password starts with `$` (heuristic for shell/template variables), even when
+`--results=verified,unknown,unverified` is set. In verified mode, a live `$`-prefixed URI password
+could previously be reported if provider verification succeeded; no CLI flag in `v3.99.9` (or
+upstream `main`) overrides this drop. Accepted as a documented residual under owner decision
+`secretscan-f1-20261128` (2026-11-28; owner: `claude-cto`), with closing condition that the
+Betterleaks comparison in `agentic-machinery/machinery-infra#1648` includes a fixture for this case.
 
 ## Verified mode is not allowed
 
@@ -233,7 +242,7 @@ dismisses both as used in tests. The scanner rules are unchanged.
 | Gate | When | Scope |
 | --- | --- | --- |
 | gitleaks (`.pre-commit-config.yaml`, `.gitleaks.toml`) | Every commit, staged files | Stops a secret before it is committed. |
-| TruffleHog in CI (`.github/workflows/ci.yml`, `lu_machinery/ci/secret_scan_scope.py`) | Every PR, merge-queue and scheduled run | The event's range. The nightly schedule is an ancestry window, not a commit-date window (below). Verified mode, `--results=verified,unknown`. Required. |
+| TruffleHog in CI (`.github/workflows/ci.yml`, `lu_machinery/ci/secret_scan_scope.py`) | Every PR, merge-queue and scheduled run | The event's range. The nightly schedule is an ancestry window, not a commit-date window (below). Offline (`--no-verification --results=verified,unknown,unverified`). Required. |
 | OPSEC linter (`scripts/audit/lint_opsec_leaks.py`) | CI Secret scan job | Infrastructure identifiers (addresses, key headers) that are not credentials. |
 | This wrapper | On demand, as above | Offline; whole work tree or whole public history. |
 

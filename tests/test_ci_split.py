@@ -364,7 +364,10 @@ def test_queue_commit_metadata_is_scanned_on_every_merge_group_run() -> None:
         "version": full_scan["with"]["version"],
         "base": "${{ steps.metadata.outputs.parent }}",
         "head": "${{ steps.metadata.outputs.commit }}",
-        "extra_args": "--results=verified,unknown --exclude-detectors=Lob --trust-local-git-config --fail-on-scan-errors",
+        "extra_args": (
+            "--no-verification --results=verified,unknown,unverified --exclude-detectors=Lob"
+            " --trust-local-git-config --fail-on-scan-errors"
+        ),
     }
 
 

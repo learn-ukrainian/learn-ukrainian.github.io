@@ -25,7 +25,7 @@ CI, security, and deploy automation for the learn-ukrainian curriculum.
 - **`persist-credentials: false`** on checkouts that don't push.
 - **Least privilege**: top-level `permissions: contents: read`; per-job
   escalation only where needed.
-- **Secret scanning** via trufflehog (`--results=verified,unknown`).
+- **Secret scanning** via trufflehog (`--no-verification --results=verified,unknown,unverified`).
 - **CodeQL** runs via GitHub default setup (Python / JS / TS / Actions).
 
 ## Browsers
