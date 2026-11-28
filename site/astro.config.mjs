@@ -154,7 +154,15 @@ export default defineConfig({
     mdx(),
     react(),
     sitemap({
-      filter: (page) => !new URL(page).pathname.startsWith('/lexicon-v2/') && !isRedirectSource(page),
+      filter: (page) => {
+        const { pathname } = new URL(page);
+        return (
+          !pathname.startsWith('/lexicon-v2/') &&
+          pathname !== '/lexicon-review' &&
+          !pathname.startsWith('/lexicon-review/') &&
+          !isRedirectSource(page)
+        );
+      },
     }),
     {
       name: 'atlas-word-card-publication-config',

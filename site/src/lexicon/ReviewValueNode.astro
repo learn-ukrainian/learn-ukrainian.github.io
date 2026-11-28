@@ -1,0 +1,22 @@
+---
+export type ReviewDisplayNode =
+  | { kind: 'text'; text: string }
+  | { kind: 'list'; items: ReviewDisplayNode[] };
+
+interface Props {
+  node: ReviewDisplayNode;
+}
+
+const { node } = Astro.props;
+---
+{node.kind === 'text' ? (
+  node.text
+) : (
+  <ul class="a1-review-nested-list">
+    {node.items.map((item) => (
+      <li>
+        <Astro.self node={item} />
+      </li>
+    ))}
+  </ul>
+)}
