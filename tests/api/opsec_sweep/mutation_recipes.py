@@ -484,13 +484,17 @@ RECIPES: dict[str, MutationRecipe] = {
     "POST /api/telemetry/tool-timings": MutationRecipe(
         store="fixture data/telemetry/tool_timings.db",
         expected_statuses=(200,),
-        reason="ingests one tool timing row",
+        reason=(
+            "ingests one tool timing row from a direct loopback caller; the write prunes rows "
+            "older than the widest read window, so the timing is current"
+        ),
         body_factory=lambda: {
-            "ts": "2026-01-01T00:00:00Z",
+            "ts": datetime.now(UTC).isoformat(),
             "tool_name": "opsec_probe",
             "duration_ms": 1,
         },
         verify=_verify_tool_timing,
+        loopback=True,
     ),
 }
 

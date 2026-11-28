@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import sqlite3
 from contextlib import closing
+from datetime import UTC, datetime
 from pathlib import Path
 
 import lu_machinery.api.telemetry_router as telemetry_router
@@ -14,6 +15,10 @@ from lu_machinery.api.monitor_context import fixture_context
 import scripts.project_api.module_builds as product_module_builds
 
 client = TestClient(app, raise_server_exceptions=False)
+# The tool-timing write accepts only a direct loopback caller.
+loopback_client = TestClient(
+    app, base_url="http://127.0.0.1", client=("127.0.0.1", 50000), raise_server_exceptions=False
+)
 
 
 def _bind_fixture_ctx(tmp_path: Path, monkeypatch):
@@ -35,10 +40,11 @@ def _use_temp_module_db(tmp_path: Path, monkeypatch) -> Path:
 def test_ingest_valid_payload(tmp_path, monkeypatch):
     db_path = _use_temp_db(tmp_path, monkeypatch)
 
-    response = client.post(
+    # The write prunes rows older than the widest read window, so the timing is current.
+    response = loopback_client.post(
         "/api/telemetry/tool-timings",
         json={
-            "ts": "2026-04-25T00:12:34.567Z",
+            "ts": datetime.now(UTC).isoformat(),
             "tool_name": "Bash",
             "duration_ms": 142,
             "tool_use_id": "toolu_test",
