@@ -424,7 +424,11 @@ def test_step12d_site_wiki_worktrees_telemetry_isolation(tmp_path: Path) -> None
     first_app = api_main.create_app(first_ctx, lifespan=no_lifespan)
     second_app = api_main.create_app(second_ctx, lifespan=no_lifespan)
 
-    with TestClient(first_app) as first_client, TestClient(second_app) as second_client:
+    # The tool-timing write accepts only a direct loopback caller.
+    with (
+        TestClient(first_app, base_url="http://127.0.0.1", client=("127.0.0.1", 50000)) as first_client,
+        TestClient(second_app) as second_client,
+    ):
         first_sources = first_client.get("/api/wiki/sources").json()
         second_sources = second_client.get("/api/wiki/sources").json()
         assert first_sources["total_entries"] == 1
