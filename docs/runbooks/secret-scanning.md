@@ -71,6 +71,14 @@ that row describes, and accepts no TruffleHog pass-through options:
 | `--fail-on-scan-errors` | A scan error is a tool error (exit 2), not a clean result. |
 | `--json` | The report format the wrapper parses. |
 
+**Known offline detection caveat (pinned TruffleHog `v3.99.9`, `pkg/detectors/uri/uri.go:134-139`):**
+with `--no-verification`, the upstream URI detector discards unverified HTTP Basic-Auth candidates
+whose password starts with `$` (heuristic for shell/template variables), even when
+`--results=verified,unknown,unverified` is set. In verified mode, a live `$`-prefixed URI password
+could previously be reported if provider verification succeeded; no CLI flag in `v3.99.9` (or
+upstream `main`) overrides this drop. Tracked as a known residual (owner: `claude-cto`) for the
+Betterleaks evaluation in `agentic-machinery/machinery-infra#1648` to cover with a fixture.
+
 ## Verified mode is not allowed
 
 Verified mode sends each candidate secret to the provider's API to test it.
