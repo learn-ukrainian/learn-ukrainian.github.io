@@ -14,7 +14,6 @@ from unittest.mock import Mock
 import pytest
 from fastapi.exception_handlers import websocket_request_validation_exception_handler
 from fastapi.exceptions import RequestValidationError, WebSocketRequestValidationError
-from fastapi.middleware.cors import CORSMiddleware
 from fastapi.testclient import TestClient
 from lu_machinery.api import fleet_workers_router
 from lu_machinery.api import main as api_main
@@ -44,16 +43,11 @@ def test_factory_snapshot_preserves_middleware_and_exception_handlers() -> None:
     assert [(entry.cls, entry.args) for entry in app.user_middleware[1:]] == [
         (BaseHTTPMiddleware, ()),
         (BaseHTTPMiddleware, ()),
-        (CORSMiddleware, ()),
+        (api_main.MonitorBrowserRequestMiddleware, ()),
     ]
     assert app.user_middleware[1].kwargs["dispatch"] is opsec_path_sanitizer_middleware
     assert app.user_middleware[2].kwargs["dispatch"] is resilience_middleware
-    assert app.user_middleware[3].kwargs == {
-        "allow_origins": ["*"],
-        "allow_credentials": False,
-        "allow_methods": ["*"],
-        "allow_headers": ["*"],
-    }
+    assert app.user_middleware[3].kwargs == {}
 
     assert set(app.exception_handlers) == {
         api_main.StarletteHTTPException,

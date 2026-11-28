@@ -898,12 +898,12 @@ def test_sources_tool_overlay_adds_only_approved_read_only_grants(configuration)
 
 
 def test_grok_ukrainian_role_confers_no_ukrainian_review_route():
-    """C-5307 restores Grok coding and Cursor review without admitting Ukrainian review."""
+    """Grok's code and infra reviewer roles, critical included (machinery #1605), confer no Ukrainian review route."""
     source = Path(__file__).resolve().parents[2]
     catalog = yaml.safe_load(machinery_path("config/model_catalog.yaml").read_text(encoding="utf-8"))
     assert "ukrainian_review" not in catalog["models"]["grok-4.7"]["roles"]
     assert catalog["models"]["grok-4.7"]["lifecycle"] == "active"
-    assert catalog["models"]["grok-4.7"]["roles"] == ["coding", "standard_review"]
+    assert catalog["models"]["grok-4.7"]["roles"] == ["coding", "standard_review", "critical_review"]
     assert catalog["models"]["grok-4.7"]["transports"] == ["native_grok", "cursor"]
     assert catalog["seats"]["xai_reviewer"]["routes"]["cursor_fallback"]["review_profiles"] == ["code", "infra"]
 
@@ -981,13 +981,14 @@ def test_catalog_authorizes_no_claude_review_through_cursor():
         on_ladder = {name for rung in ladders[risk] for name in rung}
         assert ("claude-sonnet-5-5" in on_ladder) == (risk in {"medium", "low"}), risk
         assert "claude-opus-5-5" in on_ladder, risk
-        # REVIEW-ROTATION-GROK-1127: the only Cursor reviewer is pinned xAI Grok, below critical.
-        on_cursor = {candidates[name]["model_id"] for name in on_ladder if candidates[name]["transport"] == "cursor"}
-        assert on_cursor == (set() if risk == "critical" else {"grok-4.7"}), risk
+        # The only Cursor reviewer is pinned xAI Grok, at every risk (machinery #1605 adds critical).
+        assert [name for name in on_ladder if candidates[name]["transport"] == "cursor"] == [
+            "grok-4.7-cursor-fallback"
+        ], risk
     for risk in ("low", "medium", "high", "critical"):
         routes = catalog["roles"][f"code_review_{risk}"]["routes"]
         cursor_routes = [route for route in routes if route.endswith("/cursor_fallback")]
-        assert cursor_routes == ([] if risk == "critical" else ["xai_reviewer/cursor_fallback"]), risk
+        assert cursor_routes == ["xai_reviewer/cursor_fallback"], risk
     assert catalog["models"]["grok-4.7"]["routing_wire_ids"]["cursor"] == "grok-4.7-high"
     assert list(catalog["seats"]["anthropic_authority"]["routes"]) == ["native", "agy"]
     assert catalog["seats"]["xai_reviewer"]["model_id"] == "grok-4.7"
