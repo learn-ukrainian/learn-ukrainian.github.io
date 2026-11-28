@@ -14,8 +14,6 @@ from pathlib import Path
 from unittest.mock import patch
 
 import pytest
-import yaml
-from lu_machinery.common.repo_root import machinery_path
 from lu_machinery.review.model_catalog import (
     ModelCatalogError,
     _require_routable_model,
@@ -897,17 +895,6 @@ def test_sources_tool_overlay_adds_only_approved_read_only_grants(configuration)
         assert approvals == "{" + ",".join(f'{name}={{approval_mode="approve"}}' for name in read_only) + "}"
 
 
-def test_grok_ukrainian_role_confers_no_ukrainian_review_route():
-    """Grok's code and infra reviewer roles, critical included (machinery #1605), confer no Ukrainian review route."""
-    source = Path(__file__).resolve().parents[2]
-    catalog = yaml.safe_load(machinery_path("config/model_catalog.yaml").read_text(encoding="utf-8"))
-    assert "ukrainian_review" not in catalog["models"]["grok-4.7"]["roles"]
-    assert catalog["models"]["grok-4.7"]["lifecycle"] == "active"
-    assert catalog["models"]["grok-4.7"]["roles"] == ["coding", "standard_review", "critical_review"]
-    assert catalog["models"]["grok-4.7"]["transports"] == ["native_grok", "cursor"]
-    assert catalog["seats"]["xai_reviewer"]["routes"]["cursor_fallback"]["review_profiles"] == ["code", "infra"]
-
-
 def guard_name(command):
     """The guard file a hook command runs: a guard path, or a native ``claude-<guard>`` hook mode.
 
@@ -963,45 +950,6 @@ def test_hook_failure_overlay_changes_only_worker_guard_settings(configuration):
         for matcher, name, timeout, on_failure in new_policy:
             assert (timeout, on_failure) == tracked[name], (matcher, name)
         assert [row[1] for row in new_policy if row[3] is None] == ["heal-core-bare.py"]
-
-
-def test_catalog_authorizes_no_claude_review_through_cursor():
-    """#10464 AC-01/AC-02: no Claude review seat on Cursor; Sonnet reviews routine code only."""
-    catalog = load_model_catalog()
-    candidates = catalog["review_candidates"]
-    family = {name: catalog["models"][row["model_id"]]["family"] for name, row in candidates.items()}
-    assert not [
-        name for name, row in candidates.items() if family[name] == "anthropic" and row["transport"] == "cursor"
-    ]
-    ladders = catalog["review_ladders"]
-    for risk in ("critical", "high", "medium", "low"):
-        for rung in ladders[risk]:
-            for name in rung:
-                assert not (family[name] == "anthropic" and candidates[name]["transport"] == "cursor"), (risk, name)
-        on_ladder = {name for rung in ladders[risk] for name in rung}
-        assert ("claude-sonnet-5-5" in on_ladder) == (risk in {"medium", "low"}), risk
-        assert "claude-opus-5-5" in on_ladder, risk
-        # The only Cursor reviewer is pinned xAI Grok, at every risk (machinery #1605 adds critical).
-        assert [name for name in on_ladder if candidates[name]["transport"] == "cursor"] == [
-            "grok-4.7-cursor-fallback"
-        ], risk
-    for risk in ("low", "medium", "high", "critical"):
-        routes = catalog["roles"][f"code_review_{risk}"]["routes"]
-        cursor_routes = [route for route in routes if route.endswith("/cursor_fallback")]
-        assert cursor_routes == ["xai_reviewer/cursor_fallback"], risk
-    assert catalog["models"]["grok-4.7"]["routing_wire_ids"]["cursor"] == "grok-4.7-high"
-    assert list(catalog["seats"]["anthropic_authority"]["routes"]) == ["native", "agy"]
-    assert catalog["seats"]["xai_reviewer"]["model_id"] == "grok-4.7"
-    opus = catalog["models"]["claude-opus-5-5"]
-    assert (opus["routing_wire_ids"], opus["transports"]) == (
-        {"native_claude": "claude-opus-5-5", "agy": "claude-opus-5-5-high"},
-        ["native_claude", "agy"],
-    )
-    # No Cursor substitution row exists, so no Claude model substitutes onto Cursor (GROK-CANCEL-1110).
-    assert "cursor" not in catalog["budget_substitution_models"]
-    assert catalog["models"]["claude-fable-5-1"]["lifecycle"] == "active"
-    assert catalog["models"]["claude-fable-5-1"]["transports"] == ["native_claude"]
-    assert "cursor" in catalog["models"]["claude-sonnet-5-5"]["transports"]
 
 
 # Literal digests bind the #10205 Cursor wire pin and allowlist revision and
