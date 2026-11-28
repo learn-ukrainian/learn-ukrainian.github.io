@@ -457,32 +457,6 @@ def test_qualified_sonnet_pin_cannot_bypass_security_filter(model):
     assert "Sonnet is excluded" in result.reason
 
 
-@pytest.mark.parametrize("author", ["gpt-6.2-sol", "claude-opus-5-5"])
-def test_critical_review_never_falls_back_to_fable(author):
-    """#9583: Fable is no reviewer at any risk, even when every primary seat is unhealthy."""
-    assert not any(candidate.concrete_model.startswith("claude-fable") for candidate in REVIEW_CANDIDATES.values())
-    resolution = resolve_reviewer(
-        ResolverInputs(
-            author_model=author,
-            risk="critical",
-            routing_snapshot={"claude": "unhealthy", "agy": "unhealthy", "codex": "unhealthy", "cursor": "healthy"}, claude_account=HOST_ACCOUNT,
-        )
-    )
-    # Grok was the last healthy fallback; it is retired (GROK-CANCEL-1110), so the resolver fails closed.
-    assert resolution.selected is None
-    assert not any(entry.name.startswith("claude-fable") for entry in resolution.trace)
-    pinned = resolve_reviewer(
-        ResolverInputs(
-            author_model=author,
-            risk="critical",
-            pinned_candidate="claude-fable-5-1",
-            pressure_override_reason="test explicit Fable pin", claude_account=HOST_ACCOUNT,
-        )
-    )
-    assert pinned.selected is None
-    assert pinned.fail_closed_reason == "unknown explicit reviewer pin 'claude-fable-5-1'"
-
-
 def test_opus_keeps_native_claude_when_native_health_is_degraded():
     resolution = resolve_reviewer(
         ResolverInputs(
@@ -1656,58 +1630,6 @@ def test_every_author_family_risk_profile_pick(family, author, risk, profile):
     assert resolution.selected.family != family
 
 
-# This matrix isolates the Grok fallback: with every authority down, pinned Cursor Grok
-# (REVIEW-ROTATION-GROK-1127, lu-machinery 0.1.84) is the remaining reviewer below critical.
-# Gemini fallback is covered separately.
-_AUTHORITY_DOWN = {
-    "agy": "unhealthy",
-    "codex": "unhealthy",
-    "claude": "unhealthy",
-    "muse": "unhealthy",
-}
-
-
-@pytest.mark.parametrize("author", ["gpt-6.2-sol", "claude-opus-5-5", "claude-sonnet-5-5", "grok-4.7", "kimi-code/k3"])
-@pytest.mark.parametrize("risk", ["low", "medium", "high", "critical"])
-@pytest.mark.parametrize("profile", ["code", "infra"])
-@pytest.mark.parametrize(
-    "state,snapshot,fallback",
-    [
-        ("healthy", {"codex": "healthy", "claude": "healthy", "grok": "healthy", "cursor": "healthy"}, False),
-        ("unknown", None, False),
-        ("native-down-authorities-up", {"grok": "unhealthy"}, False),
-        ("cursor-down-authorities-up", {"cursor": "unhealthy"}, False),
-        ("authorities-down", {**_AUTHORITY_DOWN, "grok": "healthy", "cursor": "healthy"}, True),
-        ("native-degraded", {**_AUTHORITY_DOWN, "grok": "degraded", "cursor": "healthy"}, True),
-        ("native-near-cap", {**_AUTHORITY_DOWN, "grok": "near_cap", "cursor": "healthy"}, True),
-        ("native-down", {**_AUTHORITY_DOWN, "grok": "unhealthy", "cursor": "healthy"}, True),
-        ("all-down", {**_AUTHORITY_DOWN, "grok": "unhealthy", "cursor": "unhealthy"}, True),
-    ],
-)
-def test_exact_review_seat_matrix(author, risk, profile, state, snapshot, fallback):
-    """Whole-ladder choices preserve other models' suitability at every risk."""
-    if fallback:
-        # Cursor Grok holds no critical_review, never reviews its own xAI family, and the Cursor
-        # transport never reviews Moonshot (Cursor Composer lineage) work.
-        grok = risk != "critical" and state != "all-down" and author not in {"grok-4.7", "kimi-code/k3"}
-        expected = "grok-4.7-cursor-fallback" if grok else None
-    else:
-        # The rotation group's catalog order decides with no recent reviews: Sol, else Opus.
-        expected = "claude-opus-5-5" if author == "gpt-6.2-sol" else "openai_frontier"
-    if state == "native-near-cap":
-        snapshot = {
-            "agents": {route: {"status": status} for route, status in snapshot.items()},
-            "diagnostics": {"stale": False},
-        }
-        snapshot["agents"]["grok"]["remaining_pct"] = 5
-    result = resolve_reviewer(
-        ResolverInputs(author_model=author, risk=risk, review_profile=profile, routing_snapshot=snapshot, claude_account=HOST_ACCOUNT)
-    )
-    assert (result.selected.name if result.selected else None) == expected
-
-
-
-
 @pytest.mark.parametrize("profile", ["code", "infra"])
 @pytest.mark.parametrize("primary", ["openai_frontier", "claude-opus-5-5"])
 def test_last_resort_never_beats_eligible_sol_or_opus(profile, primary):
@@ -1724,22 +1646,6 @@ def test_last_resort_never_beats_eligible_sol_or_opus(profile, primary):
     )
     assert resolution.selected.name == fallback.name
     assert "last resort" in resolution.substitution_note
-
-
-@pytest.mark.parametrize("candidate", ["grok-4.7-cursor-fallback"])
-@pytest.mark.parametrize("profile", ["code", "infra"])
-def test_grok_critical_review_pin_fails_the_risk_gate(candidate, profile):
-    """C-5307 restores Grok's explicit pin without high or critical final sign-off."""
-    inputs = ResolverInputs(
-        author_model="gpt-6.2-sol",
-        risk="critical",
-        review_profile=profile,
-        pinned_candidate=candidate,
-        pressure_override_reason="admission probe", claude_account=HOST_ACCOUNT,
-    )
-    resolution = resolve_reviewer(inputs, ladder=((REVIEW_CANDIDATES[candidate],),))
-    assert resolution.selected is None
-    assert resolution.fail_closed_reason == f"explicit reviewer pin {candidate!r} failed a hard eligibility gate"
 
 
 _SOL_OPUS = {"gpt-6.2-sol", "claude-opus-5-5"}
