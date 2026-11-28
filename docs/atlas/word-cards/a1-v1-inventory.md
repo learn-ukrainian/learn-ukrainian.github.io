@@ -473,6 +473,21 @@ Open `preview/index.html` to see the regenerated cards. Replace
 `--capture-sources` with `--check` to verify the source pin, ledger, and HTML
 against a read-only replay.
 
+To review the same `parity.json` inside the Atlas layout locally, point
+`ATLAS_A1_CARD_REVIEW_PATH` at the host-only file and start the site dev server:
+
+```sh
+ATLAS_A1_CARD_REVIEW_PATH="$work/parity.json" npm run dev --prefix site
+```
+
+Open `http://localhost:4321/lexicon-review/a1/` for the grouped index and
+`/lexicon-review/a1/<card_id>/` for each card. When `ATLAS_A1_CARD_REVIEW_PATH`
+is unset, the build emits zero review pages and leaves public CI and Pages
+output unchanged. Every review page is `noindex, nofollow`, excluded from the
+sitemap, and prints the `parity.json` SHA-256 and `inventory_sha256` alongside
+each card's `card_id` and `version`. This route is for local review only; it
+does not certify or publish cards.
+
 ### AC-06 coverage on the A1 snapshot
 
 The replay covers 845 cards and accounts for all 2,144 inventory rows.

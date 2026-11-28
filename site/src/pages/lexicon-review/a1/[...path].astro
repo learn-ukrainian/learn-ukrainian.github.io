@@ -1,0 +1,366 @@
+---
+import CourseLayout from '../../../layouts/CourseLayout.astro';
+import ReviewValueNode from '../../../lexicon/ReviewValueNode.astro';
+import {
+  a1CardReviewStaticPaths,
+  UKRLIB_URL,
+  VTS_NOT_CAPTURED,
+  type ReviewCardModel,
+  type ReviewIndexModel,
+} from '../../../lib/lexicon/a1-card-review';
+import '../../../styles/word-card-preview.css';
+
+export function getStaticPaths() {
+  return a1CardReviewStaticPaths();
+}
+
+type Props =
+  | { kind: 'index'; paritySha256: string; inventorySha256: string; index: ReviewIndexModel }
+  | { kind: 'card'; paritySha256: string; inventorySha256: string; card: ReviewCardModel };
+
+const props = Astro.props as Props;
+const pageTitle =
+  props.kind === 'card'
+    ? `${props.card.heading} — A1 word-card review`
+    : 'A1 word-card review';
+const pagePath =
+  props.kind === 'card'
+    ? `/lexicon-review/a1/${props.card.cardId}/`
+    : '/lexicon-review/a1/';
+---
+<CourseLayout
+  title={pageTitle}
+  description="Local noindex A1 word-card review build"
+  currentPath={pagePath}
+  heroVariant="lexicon"
+  wide
+  showHero={false}
+>
+  <meta slot="head" name="robots" content="noindex, nofollow" />
+  <div class="word-card-preview a1-review">
+    <aside role="note" data-review-banner class="a1-review-banner">
+      Review build: not certified, not published
+    </aside>
+
+    {props.kind === 'index' ? (
+      <>
+        <h1>A1 word-card review</h1>
+        <p class="a1-review-counts" data-review-counts>
+          {props.index.completeCount} complete · {props.index.heldCount} held
+          ({props.index.heldExamplesOnly.length} held only on examples · {props.index.heldOther.length} other held · {props.index.total} total)
+        </p>
+
+        <section class="a1-review-group" data-review-group="complete">
+          <h2>Complete ({props.index.complete.length})</h2>
+          {props.index.complete.length === 0 ? (
+            <p class="wc-note">No complete cards in this build.</p>
+          ) : (
+            <ul class="a1-review-card-list">
+              {props.index.complete.map((item) => (
+                <li>
+                  <a href={item.href} lang="uk">{item.lemma}</a>
+                  <span class="a1-review-id"> · <code>{item.cardId}</code></span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <section class="a1-review-group" data-review-group="held-examples-only">
+          <h2>Held only on examples ({props.index.heldExamplesOnly.length})</h2>
+          {props.index.heldExamplesOnly.length === 0 ? (
+            <p class="wc-note">None.</p>
+          ) : (
+            <ul class="a1-review-card-list">
+              {props.index.heldExamplesOnly.map((item) => (
+                <li>
+                  <a href={item.href} lang="uk">{item.lemma}</a>
+                  <span class="a1-review-reasons"> · {item.holdLabels.join(', ')}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <section class="a1-review-group" data-review-group="held-other">
+          <h2>Other held ({props.index.heldOther.length})</h2>
+          {props.index.heldOther.length === 0 ? (
+            <p class="wc-note">None.</p>
+          ) : (
+            <ul class="a1-review-card-list">
+              {props.index.heldOther.map((item) => (
+                <li>
+                  <a href={item.href} lang="uk">{item.lemma}</a>
+                  <span class="a1-review-reasons"> · {item.holdLabels.join(', ')}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </>
+    ) : (
+      <article class="a1-review-card" data-review-card={props.card.cardId} data-card-version={props.card.version}>
+        <p class="a1-review-back"><a href="/lexicon-review/a1/">← A1 word cards</a></p>
+        <h1 lang="uk">{props.card.heading}</h1>
+        <p class="a1-review-header-meta" data-card-header-meta>
+          <span>card_id: <code>{props.card.cardId}</code></span>
+          <span> · version: <code>{props.card.version}</code></span>
+          <span> · {props.card.atlasHref ? (
+            <a href={props.card.atlasHref}>Open in Atlas</a>
+          ) : (
+            <span>Atlas slug unbound</span>
+          )}</span>
+        </p>
+
+        {props.card.status === 'held' && (
+          <aside aria-label="Card status" class="a1-review-holds" data-card-holds>
+            <strong>Held · incomplete card</strong>
+            <ul>
+              {props.card.holds.map((hold) => (
+                <li>
+                  <span>{hold.label}</span>
+                  <span class="a1-review-owner"> · owner: <code>{hold.owner}</code></span>
+                </li>
+              ))}
+              {props.card.vtsNotCaptured && (
+                <li data-vts-not-captured>{VTS_NOT_CAPTURED}</li>
+              )}
+            </ul>
+
+            {props.card.heldGapFields.length > 0 && (
+              <div class="a1-review-gap-ledger" data-gap-ledger>
+                <h2>Held fields and searched sources</h2>
+                {props.card.heldGapFields.map((gap) => (
+                  <div class="a1-review-gap-field" data-gap-field={gap.field}>
+                    <h3>{gap.title}</h3>
+                    {gap.reasons.length > 0 && (
+                      <p class="a1-review-gap-reasons">
+                        Reasons: {gap.reasons.join(', ')}
+                      </p>
+                    )}
+                    <ul class="a1-review-gap-sources">
+                      {gap.sourcesSearched.map((src) => (
+                        <li>
+                          <strong>{src.source}</strong> (admitted: {src.admitted}):{' '}
+                          {src.reasons.length > 0
+                            ? src.reasons.map((r) => `${r.reason} (${r.count})`).join('; ')
+                            : 'no refusals recorded'}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            )}
+          </aside>
+        )}
+
+        {props.card.sections.map((section) => (
+          <section class="a1-review-section" data-review-section={section.field}>
+            <h2>{section.title}</h2>
+            <ul class="a1-review-values">
+              {section.items.map((item) => (
+                <li data-scope={item.scope} data-source-id={item.sourceId}>
+                  <div class="quote">
+                    {item.field === 'wiki_reference' ? (
+                      item.safeUrl ? (
+                        <a href={item.safeUrl} rel="noreferrer">{item.sourceLabel}</a>
+                      ) : (
+                        <ReviewValueNode node={item.display} />
+                      )
+                    ) : item.isLiterary ? (
+                      <q><ReviewValueNode node={item.display} /></q>
+                    ) : (
+                      <ReviewValueNode node={item.display} />
+                    )}
+                  </div>
+                  <small class="a1-review-source-line">
+                    <span>{item.sourceLabel}</span>
+                    {item.isLiterary && (
+                      <>
+                        {' · '}
+                        <a href={UKRLIB_URL} rel="noreferrer">УкрЛіб</a>
+                      </>
+                    )}
+                    {item.scope === 'slot' && item.sourceKey && (
+                      <>
+                        {' · '}
+                        <span data-slot-key>{item.sourceKey}</span>
+                      </>
+                    )}
+                  </small>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+
+        {props.card.occupationContext.map((item) => (
+          <details class="occupation-context" data-occupation-context>
+            <summary>СУМ-11 · Soviet-era dictionary, occupation context</summary>
+            <p class="a1-review-risk" data-sovietization-risk={String(item.risk)}>
+              <strong>Risk {item.risk}</strong>
+              {item.risk > 0
+                ? ' · Soviet ideological framing present.'
+                : ' · Historical occupation context only.'}
+              {item.ideologicalMarkers.length > 0 && (
+                <span> Markers: {item.ideologicalMarkers.join(', ')}</span>
+              )}
+            </p>
+            <ul class="a1-review-values">
+              <li data-scope="context" data-source-id={item.sourceId}>
+                <div class="quote">{item.text}</div>
+                <small class="a1-review-source-line">{item.sourceLabel}</small>
+              </li>
+            </ul>
+          </details>
+        ))}
+      </article>
+    )}
+
+    <footer class="a1-review-digests" data-review-digests>
+      <p>
+        parity.json SHA-256: <code data-parity-sha256>{props.paritySha256}</code>
+      </p>
+      <p>
+        inventory_sha256: <code data-inventory-sha256>{props.inventorySha256}</code>
+      </p>
+    </footer>
+  </div>
+</CourseLayout>
+
+<style>
+  .a1-review {
+    padding: 1.25rem 1.5rem;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .a1-review,
+  .a1-review h1,
+  .a1-review h2,
+  .a1-review h3,
+  .a1-review p,
+  .a1-review li,
+  .a1-review a,
+  .a1-review code,
+  .a1-review small,
+  .a1-review summary,
+  .a1-review .quote {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    min-width: 0;
+  }
+
+  .a1-review-banner {
+    border: 2px solid currentColor;
+    border-radius: 0.35rem;
+    padding: 0.45rem 0.75rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .a1-review-header-meta,
+  .a1-review-counts {
+    font-size: 0.92rem;
+    margin: 0.35rem 0 1rem;
+  }
+
+  .a1-review-holds {
+    border: 1px solid currentColor;
+    border-radius: 0.5rem;
+    padding: 0.85rem 1rem;
+    margin: 1rem 0;
+  }
+
+  .a1-review-holds ul,
+  .a1-review-values,
+  .a1-review-card-list,
+  .a1-review-gap-sources {
+    padding-left: 1.25rem;
+    margin: 0.4rem 0;
+  }
+
+  .a1-review-gap-ledger {
+    border-top: 1px solid currentColor;
+    margin-top: 0.75rem;
+    padding-top: 0.65rem;
+  }
+
+  .a1-review-gap-ledger h2 {
+    font-size: 1.05rem;
+    margin: 0 0 0.4rem;
+  }
+
+  .a1-review-gap-field {
+    margin: 0.5rem 0;
+  }
+
+  .a1-review-gap-field h3 {
+    font-size: 0.95rem;
+    margin: 0.25rem 0;
+  }
+
+  .a1-review-gap-reasons {
+    margin: 0.15rem 0 0.25rem;
+    font-size: 0.9rem;
+  }
+
+  .a1-review-section,
+  .a1-review-group,
+  .occupation-context {
+    border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+    padding: 0.65rem 0;
+    margin: 0.5rem 0;
+  }
+
+  .a1-review-values > li {
+    margin-bottom: 0.65rem;
+  }
+
+  .a1-review-values .quote {
+    white-space: pre-wrap;
+  }
+
+  .a1-review-source-line {
+    display: block;
+    font-size: 0.85rem;
+    margin-top: 0.2rem;
+  }
+
+  .occupation-context > summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0.25rem 0;
+  }
+
+  .a1-review-risk {
+    margin: 0.4rem 0;
+  }
+
+  .a1-review-digests {
+    border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+    margin-top: 1.5rem;
+    padding-top: 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  .a1-review-digests p {
+    margin: 0.25rem 0;
+  }
+
+  @media (max-width: 40rem) {
+    .a1-review {
+      padding: 0.75rem;
+    }
+
+    .a1-review-holds {
+      padding: 0.75rem;
+    }
+
+    .a1-review-card-list li {
+      padding: 0.2rem 0;
+    }
+  }
+</style>
