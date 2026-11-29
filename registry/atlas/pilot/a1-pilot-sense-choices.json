@@ -17,8 +17,8 @@
           "expected_text": "Він щодня грає у футбол."
         },
         {
-          "locator": "textbooks:2-klas-ukrmova-vashulenko-2019-2:2-klas-ukrmova-vashulenko-2019-2_s0018:80578 [text:19:42]",
-          "expected_text": "Чи сподобався він тобі?"
+          "locator": "textbooks:4-klas-ukrayinska-mova-kravtsova-2021-1:4-klas-ukrayinska-mova-kravtsova-2021-1_s0132:99723 [text:404:429]",
+          "expected_text": "Він відповів, що не знає."
         }
       ]
     },

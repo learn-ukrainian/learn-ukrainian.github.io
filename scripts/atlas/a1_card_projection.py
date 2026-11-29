@@ -1551,10 +1551,10 @@ def assemble_population(targets, gaps, inputs, atlas, register, inventory_sha256
             entries.append(target)
         if target is None:
             holds.append("inventory_entry_unbound")
+        choice_key = (card_id, lemma, target) if target is not None else None
+        sense_choice = sense_choices.get(choice_key) if choice_key is not None else None
         if holds == ["required_examples"]:
             target_rows = [row for row in inputs.vesum_forms(lemma) if row["entry_id"] == target]
-            choice_key = (card_id, lemma, target)
-            sense_choice = sense_choices.get(choice_key)
             ex_choices = (
                 {item["locator"]: item["expected_text"] for item in sense_choice.get("example_choices", ())}
                 if sense_choice is not None else {}
@@ -1566,6 +1566,8 @@ def assemble_population(targets, gaps, inputs, atlas, register, inventory_sha256
                 reading_choices=reading_choices.get(choice_key, {}),
                 example_choices=ex_choices,
             )
+        elif sense_choice is not None and sense_choice.get("example_choices"):
+            raise Refusal(f"pilot_example_choice_not_applied:{card_id}")
         projection_rows.append((card_id, card, lemma, target, entries, values, observations, holds))
 
     examples.search_corpora(list(example_gaps.values()), inputs, register, books, example_puls_by_word)
