@@ -47,10 +47,10 @@ PRONOUN_SENSE1_HEADER = re.compile(
 )
 PRONOUN_PREFIX_ABBREVS = frozenset({
     "наз", "род", "дав", "знах", "ор", "місц", "в", "одн", "мн", "ос",
+    "прийм", "заст", "розм", "рідко", "т", "ін",
 })
 PRONOUN_HEADER_ABBREVS = PRONOUN_PREFIX_ABBREVS | frozenset({
-    "ч", "ж", "с", "т", "ін", "прийм", "рідко", "заст", "розм",
-    "особ", "присв", "вказ", "запереч", "неознач",
+    "ч", "ж", "с", "особ", "присв", "вказ", "запереч", "неознач",
 })
 PRONOUN_SENTENCE_WORD = re.compile(r"(?<![А-ЯІЇЄҐ])[А-ЯІЇЄҐ][а-яіїєґ]")
 NOUN_SUFFIX_GENITIVE = re.compile(r"-[а-яіїєґ'’`́]+,\s*(?:ч|ж|с)\.")

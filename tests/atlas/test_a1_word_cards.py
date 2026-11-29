@@ -482,6 +482,31 @@ def test_meanings_pronoun_header_parenthetical_and_correspondence():
         "слово",
     )
     assert [(p["head"], p["pos"]) for p in noun_note_semicolon] == [("сло́во", "noun")]
+    # Preposition usage note mentioning "займ." must stay prep, while real pronoun headers with
+    # space-delimited qualifiers (заст., прийм., ін.) keep pos="pron".
+    prep_note_mirror = meanings.mirror_partitions(
+        {"headword": "під",
+         "article_text": "під ПІД², прийм., із особ. займ. оруд. в. одн. ПІ́ДІ, ПІ́ДО. 1. Із знах. в."},
+        "під",
+    )
+    assert [(p["head"], p["pos"]) for p in prep_note_mirror] == [("під", "prep")]
+    mirror_toy = meanings.mirror_partitions(
+        {"headword": "той",
+         "article_text": "той ТОЙ, того́, ч., ТА, тіє́ї, рідко то́ї, заст. тії́, ж., ТЕ, того́, с.; мн. ТІ, тих; займ. 1. вказ."},
+        "той",
+    )
+    assert [(p["head"], p["pos"]) for p in mirror_toy] == [("той", "pron")]
+    mirror_scho = meanings.mirror_partitions(
+        {"headword": "що",
+         "article_text": "що ЩО¹, чого́, знах. в. що, а після прийм. за, про, через та ін. також ві́що, займ. 1. пит."},
+        "що",
+    )
+    assert [(p["head"], p["pos"]) for p in mirror_scho] == [("що", "pron")]
+    vts_zhoden = meanings.vts_partitions(
+        "жоден жо́ден -дна, -дне, жодний, -а, -е, заст. жаден, -дна, -дне, жадний, -а, -е, займ. 1》 Заперечення. Джерело: ВТС",
+        "жоден", a1_rules=True,
+    )
+    assert [(p["head"], p["pos"]) for p in vts_zhoden] == [("жо́ден", "pron")]
     # Single-pass bounded parenthetical stripping handles deep nesting without quadratic rescans.
     nested = "(" * 64 + "прийм." + ")" * 64 + ", займ."
     assert meanings._strip_parentheticals(nested).strip() == ", займ."
