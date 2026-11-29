@@ -245,11 +245,14 @@ data/lexicon/slovnyk_cache --db <sources.db>` using the project
 interpreter. Every cached dictionary is imported (`--dict` narrows it); add
 `--dry-run` to preview; optional positional words restrict the import. An
 existing database is copied to `data/backups/` first and must be on local
-storage. This follows the [bounded per-word recipe](audits/slovnyk-me-ingestion-feasibility.md):
-200-character text cap by default, original URL and fetch timestamp retained,
-upsert without deleting cache or corpus. Each row also records `use_role`
-(`newsum` is `candidate-discovery`, `sum` is `contrast`), the SHA-256 of the full
-cached text, the cache file locator and the importer version. The cache's
+storage. This follows the [bounded per-word recipe](audits/slovnyk-me-ingestion-feasibility.md)
+for which words are held. Each row stores the exact full cached article text and
+the SHA-256 of those same bytes, with a 200-character `snippet` preview; the
+import has no text cap and refuses `--max-text-chars`, which bounds live fetches
+only. Original URL and fetch timestamp are retained, and rows upsert without
+deleting cache or corpus. Each row also records `use_role` (`newsum` is
+`candidate-discovery`, `sum` is `contrast`), the cache file locator and the
+importer version. The cache's
 observed 404s are stored in `slovnyk_me_lookup_misses`, and live lookups skip
 them; a bare null in the cache is unproven and is not recorded.
 `scripts/ingest/slovnyk_me_coverage.py` reports PULS A1–B1 and Atlas coverage per
