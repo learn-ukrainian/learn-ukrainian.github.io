@@ -489,6 +489,8 @@ def mirror_card(monkeypatch):
                     'https://slovnyk.me/dict/newsum/ліхтар', '2026-10-12', 'fixture', '{}', '2026-10-12')
         """)
         conn.execute("CREATE TABLE slovnyk_me_entries (id, dictionary_slug, normalized_word)")
+        conn.execute("CREATE TABLE ulif_dictua_sections (id, entry_id, kind)")
+        conn.execute("CREATE TABLE ulif_forms (id, entry_id)")
         conn.execute("""
             INSERT INTO sum20_mirror_articles
             (mirror_url, source_url, mirror, lemma, headword, normalized_lookup_key,
@@ -544,6 +546,163 @@ def test_full_data_captured_official_article_wins_over_differing_mirror(mirror_c
         ("stress", "sum20", "ЛІХТА́Р"),
         ("definition_uk", "sum20", "Переносний світильник."),
     ]
+
+
+def test_definition_binding_tolerates_ulif_paradigm_slot_variant_and_fails_closed(monkeypatch):
+    """Defect class: unique raw-replayed ULIF entry blocked from definition binding by paradigm slot variant diff."""
+    def _entry(uid, head, label, candidates, *, replay_ok=True, gloss="", reason=None):
+        replay = ({"canonical_headword": head, "forms": [{"form_stressed": head, "is_lemma": True}]}
+                  if replay_ok else None)
+        return {
+            "head": head,
+            "row": {"id": uid, "grammatical_label": label, "sense_gloss": gloss},
+            "candidates": candidates, "reason": reason, "forms": [], "aspect": None,
+            "paradigm": {"slots": {}}, "replay": replay,
+        }
+
+    # Unique authenticated ULIF entry matching target binds definitions even when bound_ulif() is None.
+    single = {10: _entry(10, "телефо́н", "іменник чоловічого роду", [41])}
+    assert projection.definition_ulif_entry(single, 41, "телефон", {"телефо́н"}, frozenset()) == 10
+    # Fails closed on competing same-target homonyms, unauthenticated competitor, foreign anchor, or stress conflict.
+    two_same = {10: _entry(10, "ру́чка", "іменник жіночого роду", [41]),
+                11: _entry(11, "ру́чка", "іменник жіночого роду", [41])}
+    assert projection.definition_ulif_entry(two_same, 41, "ручка", {"ру́чка"}, frozenset()) is None
+    unauth = {10: _entry(10, "телефо́н", "іменник чоловічого роду", [41]),
+              11: _entry(11, "телефо́н", "іменник чоловічого роду", [], replay_ok=False)}
+    assert projection.definition_ulif_entry(unauth, 41, "телефон", {"телефо́н"}, frozenset()) is None
+    assert projection.definition_ulif_entry(single, 41, "телефон", {"телефо́н"}, frozenset({10})) is None
+    assert projection.definition_ulif_entry(single, 41, "телефон", {"телефон́"}, frozenset()) is None
+    # End-to-end modern_meanings binds Mirror definition & stress through definition_entry when entry_id is None.
+    article = "телефон ТЕЛЕФО́Н, а, ч. 1. Апарат для розмов на відстані."
+    staged = {"headword": "ТЕЛЕФО́Н", "entry_type": "monosemous",
+              "senses": [{"sense_num": 1, "raw_text": "1. Апарат для розмов на відстані.",
+                          "definition": "Апарат для розмов на відстані."}]}
+    with sqlite3.connect(":memory:") as conn:
+        conn.row_factory = sqlite3.Row
+        ensure_sum20_official_schema(conn)
+        conn.executescript(MIRROR_SCHEMA)
+        conn.execute("""
+            INSERT INTO sum20_mirror_imports
+            (id, generation, rule_version, staging_sha256, staging_records, checkpoint_count,
+             checkpoint_last_url, checkpoint_updated_at, official_digest, relation_counts, imported_at)
+            VALUES (1, 'fixture', 'sum20-mirror-rule-v1', 'fixture', 1, 1,
+                    'https://slovnyk.me/dict/newsum/телефон', '2026-10-12', 'fixture', '{}', '2026-10-12')
+        """)
+        conn.execute("CREATE TABLE slovnyk_me_entries (id, dictionary_slug, normalized_word)")
+        conn.execute("CREATE TABLE ulif_dictua_sections (id, entry_id, kind)")
+        conn.execute("CREATE TABLE ulif_forms (id, entry_id)")
+        conn.execute("""
+            INSERT INTO sum20_mirror_articles
+            (mirror_url, source_url, mirror, lemma, headword, normalized_lookup_key,
+             title, article_text, senses_json, fetched_at, content_sha256, import_id)
+            VALUES ('https://slovnyk.me/dict/newsum/телефон', 'https://slovnyk.me/dict/newsum/телефон',
+                    'slovnyk.me', 'телефон', 'телефон', 'телефон', 'телефон', ?, ?, '2026-10-12', ?, 1)
+        """, (article, json.dumps(staged, ensure_ascii=False), hashlib.sha256(article.encode()).hexdigest()))
+        sources = word_card_sources.PilotSources(conn, conn, conn)
+        forms = [{"entry_id": 41, "word_form": "телефон", "lemma": "телефон", "pos": "noun",
+                  "id": 2, "tags": "noun:inanim:m:v_naz", "source_comment": "телефо́н"}]
+        monkeypatch.setattr(sources, "vesum_forms", lambda _: forms)
+        monkeypatch.setattr(projection, "ulif_candidates", lambda *_: single)
+        monkeypatch.setattr(projection, "bound_ulif", lambda *_: None)
+        monkeypatch.setattr(projection, "entry_witnesses", lambda *_: None)
+        monkeypatch.setattr(projection, "secondary_witnesses", lambda *_: None)
+        register = {"sources": [
+            {"id": "sum20", "name": "Official edition", "fields_used": ["stressed_headword", "definition_text"]},
+            {"id": "sum20_slovnyk_mirror", "name": "Mirror", "permission_status": "pending-expert-contact",
+             "fields_used": ["definition_text", "stressed_headword"]},
+        ]}
+        _, vals, _, holds = projection.card_values(sources, "телефон", 41, register, [], True)
+        assert ("definition_uk", "sum20_slovnyk_mirror", "Апарат для розмов на відстані.") in [
+            (v["field"], v["source_id"], v["value"]) for v in vals
+        ]
+        assert "required_definition_uk" not in holds
+
+
+def test_mirror_common_card_ignores_separate_proper_name_homonym(monkeypatch):
+    """Defect class: separate proper-name ULIF homonym blocked SUM-20 Mirror binding on common cards."""
+    article = "вікно ВІКНО́, а́, с. 1. Отвір у стіні для світла й повітря."
+    staged = {"headword": "ВІКНО́", "entry_type": "monosemous",
+              "senses": [{"sense_num": 1, "raw_text": "1. Отвір у стіні для світла й повітря.",
+                          "definition": "Отвір у стіні для світла й повітря."}]}
+    homonyms = {
+        1: {"head": "вікно́", "row": {"id": 1, "grammatical_label": "іменник середнього роду", "sense_gloss": ""},
+            "candidates": [41], "reason": None, "forms": [], "aspect": None, "paradigm": {"slots": {}},
+            "replay": {"canonical_headword": "вікно́", "forms": [{"form_stressed": "вікно́", "is_lemma": True}]}},
+        2: {"head": "Вікно́", "row": {"id": 2, "grammatical_label": "іменник середнього роду",
+                                     "sense_gloss": "(населений пункт в Україні)"},
+            "candidates": [], "reason": None, "forms": [], "aspect": None, "paradigm": {"slots": {}},
+            "replay": {"canonical_headword": "Вікно́", "forms": [{"form_stressed": "Вікно́", "is_lemma": True}]}},
+    }
+    with sqlite3.connect(":memory:") as conn:
+        conn.row_factory = sqlite3.Row
+        ensure_sum20_official_schema(conn)
+        conn.executescript(MIRROR_SCHEMA)
+        conn.execute("""
+            INSERT INTO sum20_mirror_imports
+            (id, generation, rule_version, staging_sha256, staging_records, checkpoint_count,
+             checkpoint_last_url, checkpoint_updated_at, official_digest, relation_counts, imported_at)
+            VALUES (1, 'fixture', 'sum20-mirror-rule-v1', 'fixture', 1, 1,
+                    'https://slovnyk.me/dict/newsum/вікно', '2026-10-12', 'fixture', '{}', '2026-10-12')
+        """)
+        conn.execute("CREATE TABLE slovnyk_me_entries (id, dictionary_slug, normalized_word)")
+        conn.execute("CREATE TABLE ulif_dictua_sections (id, entry_id, kind)")
+        conn.execute("CREATE TABLE ulif_forms (id, entry_id)")
+        conn.execute("""
+            INSERT INTO sum20_mirror_articles
+            (mirror_url, source_url, mirror, lemma, headword, normalized_lookup_key,
+             title, article_text, senses_json, fetched_at, content_sha256, import_id)
+            VALUES ('https://slovnyk.me/dict/newsum/вікно', 'https://slovnyk.me/dict/newsum/вікно',
+                    'slovnyk.me', 'вікно', 'вікно', 'вікно', 'вікно', ?, ?, '2026-10-12', ?, 1)
+        """, (article, json.dumps(staged, ensure_ascii=False), hashlib.sha256(article.encode()).hexdigest()))
+        sources = word_card_sources.PilotSources(conn, conn, conn)
+        common_vals, common_obs = [], []
+        projection.modern_meanings(
+            sources, "вікно", homonyms, 1, {"вікно́"},
+            lambda f, s, l, v, **kw: common_vals.append((f, s, v)),
+            lambda f, s, r, c=0, l=None: common_obs.append((f, s, r)),
+            common=True,
+        )
+        assert ("definition_uk", "sum20_slovnyk_mirror", "Отвір у стіні для світла й повітря.") in common_vals
+        # When common=False, the proper-name homonym still competes and holds Mirror.
+        non_common_vals, non_common_obs = [], []
+        projection.modern_meanings(
+            sources, "вікно", homonyms, 1, {"вікно́"},
+            lambda f, s, l, v, **kw: non_common_vals.append((f, s, v)),
+            lambda f, s, r, c=0, l=None: non_common_obs.append((f, s, r)),
+            common=False,
+        )
+        assert non_common_vals == []
+        assert ("definition_uk", "sum20_slovnyk_mirror", "unbound_partition") in non_common_obs
+
+
+def test_monosyllabic_word_marks_stress_not_applicable_without_inventing_stress(monkeypatch):
+    """Defect class: monosyllabic lemmas held on required_stress when dictionaries omit acute marks."""
+    for word in ("мій", "він", "стіл", "п'ять", "Львів", "і"):
+        assert projection.is_monosyllabic(word) is True
+    for word in ("вона", "ліжко", "телефон", "грн", "США", "по-моєму", "добрий день"):
+        assert projection.is_monosyllabic(word) is False
+    with sqlite3.connect(":memory:") as conn:
+        conn.row_factory = sqlite3.Row
+        ensure_sum20_official_schema(conn)
+        conn.executescript(MIRROR_SCHEMA)
+        conn.execute("CREATE TABLE slovnyk_me_entries (id, dictionary_slug, normalized_word)")
+        conn.execute("CREATE TABLE ulif_dictua_sections (id, entry_id, kind)")
+        conn.execute("CREATE TABLE ulif_forms (id, entry_id)")
+        sources = word_card_sources.PilotSources(conn, conn, conn)
+        forms = [{"entry_id": 77, "word_form": "мій", "lemma": "мій", "pos": "adj",
+                  "id": 3, "tags": "adj:m:v_naz:pron:pos", "source_comment": None}]
+        monkeypatch.setattr(sources, "vesum_forms", lambda _: forms)
+        monkeypatch.setattr(projection, "ulif_candidates", lambda *_: {})
+        monkeypatch.setattr(projection, "bound_ulif", lambda *_: None)
+        monkeypatch.setattr(projection, "entry_witnesses", lambda *_: None)
+        monkeypatch.setattr(projection, "secondary_witnesses", lambda *_: None)
+        _, vals, obs, holds = projection.card_values(sources, "мій", 77, {"sources": []}, [], True)
+        assert "required_stress" not in holds
+        assert not any(v["field"] == "stress" for v in vals)
+        assert any(o["field"] == "stress" and o["status"] == "not_applicable" and o["reason"] == "monosyllabic_word"
+                   for o in obs)
+        ledger = projection.field_ledger(vals, obs, holds)
+        assert "stress" not in ledger
 
 
 @pytest.fixture

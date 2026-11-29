@@ -73,6 +73,18 @@ VESUM_EXTRA_SLOTS = {"verb": {"impers"}, "adv": {"compc", "comps"}}
 # "у ролі кого, у функції чого". Mirror senses printing "Уживається, як …"
 # carry that excluded comma.
 MIRROR_ROLE_AS_COMMA = re.compile(r"\b[Уу]живається, як ")
+UKRAINIAN_VOWELS = frozenset("аеєиіїоуюя")
+UKRAINIAN_SINGLE_WORD = re.compile(r"^[а-яґєії'ʼ’]+$")
+
+
+def is_monosyllabic(lemma: str) -> bool:
+    """Return True when a non-acronym single-word Ukrainian lemma has one vowel letter."""
+    raw = src.unstressed(lemma)
+    if len(raw) > 1 and raw.isupper():
+        return False
+    plain = raw.casefold()
+    return (bool(UKRAINIAN_SINGLE_WORD.fullmatch(plain))
+            and sum(ch in UKRAINIAN_VOWELS for ch in plain) == 1)
 
 
 @dataclass(frozen=True)
@@ -261,6 +273,40 @@ def separate_proper_name(homonym, lemma):
             and is_proper_name(row["grammatical_label"], head, row["sense_gloss"]))
 
 
+def definition_ulif_entry(homonyms, target, lemma, vesum_stress, foreign_ulif, *, common=False):
+    """Return the unique authenticated ULIF entry matching lemma and VESUM target for definition binding.
+
+    Whole-paradigm slot equality is not required when exactly one authenticated,
+    raw-replayed ULIF entry uniquely matches the card's VESUM entry. Fails closed
+    on any unauthenticated or unmapped competitor, competing same-target homonyms,
+    or foreign frozen-anchor ownership.
+    """
+    if not homonyms or target is None:
+        return None
+    if any(not _replayed_headword_ok(entry) for entry in homonyms.values()):
+        return None
+    remaining = {
+        uid: entry for uid, entry in homonyms.items()
+        if not (common and separate_proper_name(entry, lemma))
+    }
+    if any(entry["candidates"] is None for entry in remaining.values()):
+        return None
+    matched = [uid for uid, entry in remaining.items() if target in entry["candidates"]]
+    if len(matched) != 1:
+        return None
+    uid = matched[0]
+    if uid in foreign_ulif or remaining[uid]["candidates"] != [target]:
+        return None
+    head = remaining[uid]["head"]
+    if src.unstressed(head) != lemma:
+        return None
+    if vesum_stress and not vesum_stress.intersection(
+        reading.casefold() for reading in src.stress_forms(head)
+    ):
+        return None
+    return uid
+
+
 def genitive_attested(part, target_rows, ulif_forms):
     """A ВТС header's printed singular genitive must agree with the bound entry.
 
@@ -362,10 +408,12 @@ def mirror_definitions(part):
 
 
 def modern_meanings(sources, lemma, homonyms, entry_id, vesum_stress, add, report, *,
-                    common=False, vts_anchor=None, target_rows=()):
+                    common=False, vts_anchor=None, definition_entry=None, target_rows=()):
     """Bind dictionary partitions to the established ULIF entry.
 
-    For ВТС on a common card, a separate proper-name homonym does not compete.
+    On a common card, a separate proper-name homonym does not compete for modern
+    dictionary partitions. ``definition_entry`` is the unique raw-replay-verified
+    ULIF entry matching lemma and VESUM target when paradigm slot variants differ.
     ``vts_anchor`` is the card's replay-verified frozen ULIF entry. It can bind
     a single ВТС partition whose explicit stress and grammar agree with it.
     """
@@ -388,13 +436,12 @@ def modern_meanings(sources, lemma, homonyms, entry_id, vesum_stress, add, repor
         # Unknown competitors prevent a unique partition match.
         competing = {key: value for key, value in homonyms.items() if value["head"]}
         headless = len(competing) != len(homonyms)
-        bound = entry_id
-        if source == VTS:
-            if common:
-                competing = {key: value for key, value in competing.items()
-                             if key in {entry_id, vts_anchor} or not separate_proper_name(value, lemma)}
-            if bound is None and vts_anchor is not None and len(parts) == 1 and src.ACUTE in parts[0]["head"]:
-                bound = vts_anchor
+        bound = entry_id if entry_id is not None else definition_entry
+        if common:
+            competing = {key: value for key, value in competing.items()
+                         if key in {entry_id, definition_entry, vts_anchor} or not separate_proper_name(value, lemma)}
+        if source == VTS and bound is None and vts_anchor is not None and len(parts) == 1 and src.ACUTE in parts[0]["head"]:
+            bound = vts_anchor
         seen = set()
         for part in parts:
             locator = part["locator"]
@@ -407,9 +454,9 @@ def modern_meanings(sources, lemma, homonyms, entry_id, vesum_stress, add, repor
             identities = competing
             # The VESUM comment is correspondence evidence only. Its stress
             # spelling cannot itself become a learner-facing stress value.
-            if (bound == entry_id and entry_id in identities and src.ACUTE not in identities[entry_id]["head"]
+            if (bound in identities and src.ACUTE not in identities[bound]["head"]
                     and part["head"] in vesum_stress):
-                identities = {**competing, entry_id: {**competing[entry_id], "head": part["head"]}}
+                identities = {**competing, bound: {**competing[bound], "head": part["head"]}}
             # A retried implicit head stays a parser refusal until both bound
             # paradigms attest its printed genitive. Any other printed
             # genitive must agree with the bound entry.
@@ -450,7 +497,7 @@ def modern_meanings(sources, lemma, homonyms, entry_id, vesum_stress, add, repor
                         or sense_rows != expected_senses or citations != expected_citations):
                     report(field, source, "official_article_replay_mismatch", 1, locator)
                     continue
-                if (src.ACUTE not in competing[entry_id]["head"]
+                if (bound in competing and src.ACUTE not in competing[bound]["head"]
                         and part["head"] in vesum_stress and src.ACUTE in parsed.stressed_headword):
                     add("stress", source, f"{locator}/stressed_headword", parsed.stressed_headword)
                 definitions = [item for item in parsed.senses if item.definition]
@@ -480,8 +527,8 @@ def modern_meanings(sources, lemma, homonyms, entry_id, vesum_stress, add, repor
                 # A doubly stressed head displays each reading (stress_readings),
                 # so every reading needs the bound ULIF head or VESUM entry.
                 attested = set(vesum_stress)
-                if entry_id in homonyms and src.ACUTE in homonyms[entry_id]["head"]:
-                    attested |= {reading.casefold() for reading in src.stress_forms(homonyms[entry_id]["head"])}
+                if bound in homonyms and src.ACUTE in homonyms[bound]["head"]:
+                    attested |= {reading.casefold() for reading in src.stress_forms(homonyms[bound]["head"])}
                 if src.ACUTE not in part["head"]:
                     report("stress", source, "bound_headword_has_no_explicit_stress", 1, locator)
                 elif not {reading.casefold() for reading in src.stress_forms(part["head"])} <= attested:
@@ -797,8 +844,13 @@ def card_values(sources, lemma, target, register, puls_rows, unique_card, ulif_a
     if (entry_id is None and anchor_id is not None and common_target and target in (homonyms[anchor_id]["candidates"] or ())
             and label_pos(homonyms[anchor_id]["row"]["grammatical_label"]) == pos):
         vts_anchor = anchor_id
+    definition_entry = (
+        definition_ulif_entry(homonyms, target, lemma, vesum_stress, foreign_ulif, common=common_target)
+        if entry_id is None else None
+    )
     modern_meanings(sources, lemma, homonyms, entry_id, vesum_stress, add, report,
-                    common=common_target, vts_anchor=vts_anchor, target_rows=target_rows)
+                    common=common_target, vts_anchor=vts_anchor, definition_entry=definition_entry,
+                    target_rows=target_rows)
     if not any(value["field"] == "stress" and value["source_id"] == "sum20" for value in values):
         report("stress", "sum20", "no_bound_stressed_headword")
     unambiguous = len(vesum_rows) == len(homonyms) == 1 and entry_id is not None
@@ -823,7 +875,11 @@ def card_values(sources, lemma, target, register, puls_rows, unique_card, ulif_a
     if len(keys) != len(set(keys)):
         raise Refusal("duplicate_projection_receipt")
     available = {value["field"] for value in values if value["scope"] != "context"}
-    required = list(REQUIRED)
+    monosyllabic = is_monosyllabic(lemma)
+    if monosyllabic and "stress" not in available:
+        decisions.append({"field": "stress", "source": "ulif", "status": "not_applicable",
+                          "reason": "monosyllabic_word", "count": 0, "locator": None, "owner": None})
+    required = [field for field in REQUIRED if field != "stress" or not monosyllabic]
     if pos == "noun" and any({"m", "f", "n"}.intersection(row["tags"].split(":")) for row in target_rows):
         required.append("gender")
     if pos == "verb":
@@ -1089,10 +1145,15 @@ def build(root, inventory, register):
             actual.get(key) != value for key, value in expected.items()
         ):
             raise Refusal("vesum_import_drift")
-        word_evidence = root / "curriculum/l2-uk-en/evidence/a1/_words.yaml"
+        word_evidence_rel = "curriculum/l2-uk-en/evidence/a1/_words.yaml"
+        word_evidence = root / word_evidence_rel
         try:
-            document = yaml.safe_load(word_evidence.read_bytes())
-        except (OSError, yaml.YAMLError) as error:
+            raw_words = (
+                word_evidence.read_bytes() if word_evidence.is_file()
+                else subprocess.check_output(["git", "-C", str(root), "show", f"HEAD:{word_evidence_rel}"], timeout=30)
+            )
+            document = yaml.safe_load(raw_words)
+        except (OSError, subprocess.SubprocessError, yaml.YAMLError) as error:
             raise Refusal("pilot_word_evidence_unreadable") from error
         add_pilot_candidates(targets, document.get("words") if isinstance(document, dict) else None, inputs)
         books = foundation.load_register(root / "docs/l2-uk-direct/textbook-selection.yaml")["sources"]
