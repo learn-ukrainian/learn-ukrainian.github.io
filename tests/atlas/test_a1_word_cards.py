@@ -461,12 +461,31 @@ def test_meanings_pronoun_header_parenthetical_and_correspondence():
                  "head": "ваш", "pos": "pron", "aspect": None}
     assert meanings.correspondence(candidate, homonyms, 1) is True
     assert meanings.correspondence(candidate, homonyms, 2) is False
-    # Definition text mentioning "займ." after a real sentence must not be misread as a pronoun header.
+    # Definition text mentioning "займ." after a real sentence must not override an explicit noun header.
     noun_vts = meanings.vts_partitions(
         "істота істо́та -и, ж. Живий організм. || у сполуч. з присв. займ. Сукупність. Джерело: ВТС",
         "істота", a1_rules=True,
     )
     assert [(p["head"], p["pos"]) for p in noun_vts] == [("істо́та", "noun")]
+    noun_note_vts = meanings.vts_partitions(
+        "слово сло́во -у, ч. Уживається як займ. у розмовній мові. Джерело: ВТС",
+        "слово", a1_rules=True,
+    )
+    assert [(p["head"], p["pos"]) for p in noun_note_vts] == [("сло́во", "noun")]
+    noun_note_mirror = meanings.mirror_partitions(
+        {"headword": "слово", "article_text": "слово СЛО́ВО, -у, ч. Уживається як займ. у розмовній мові."},
+        "слово",
+    )
+    assert [(p["head"], p["pos"]) for p in noun_note_mirror] == [("сло́во", "noun")]
+    noun_note_semicolon = meanings.mirror_partitions(
+        {"headword": "слово", "article_text": "слово СЛО́ВО, -у, ч., розм. Уживається; займ."},
+        "слово",
+    )
+    assert [(p["head"], p["pos"]) for p in noun_note_semicolon] == [("сло́во", "noun")]
+    # Single-pass bounded parenthetical stripping handles deep nesting without quadratic rescans.
+    nested = "(" * 64 + "прийм." + ")" * 64 + ", займ."
+    assert meanings._strip_parentheticals(nested).strip() == ", займ."
+    assert len(meanings._strip_parentheticals("а" * 1000)) == meanings.HEADER_SCAN_LIMIT
 
 
 @pytest.fixture
@@ -618,12 +637,14 @@ def test_definition_binding_tolerates_ulif_paradigm_slot_variant_and_fails_close
         assert "required_definition_uk" not in holds
 
 
-def test_mirror_common_card_ignores_separate_proper_name_homonym(monkeypatch):
-    """Defect class: separate proper-name ULIF homonym blocked SUM-20 Mirror binding on common cards."""
-    article = "вікно ВІКНО́, а́, с. 1. Отвір у стіні для світла й повітря."
+def test_proper_name_homonym_is_not_excluded_for_case_folded_sum20_or_mirror():
+    """Defect class: excluding proper-name ULIF competitors on case-folded SUM-20/Mirror can admit place-name definitions."""
+    article = "вікно ВІКНО́, а́, с. 1. Населений пункт в Україні."
     staged = {"headword": "ВІКНО́", "entry_type": "monosemous",
-              "senses": [{"sense_num": 1, "raw_text": "1. Отвір у стіні для світла й повітря.",
-                          "definition": "Отвір у стіні для світла й повітря."}]}
+              "senses": [{"sense_num": 1, "raw_text": "1. Населений пункт в Україні.",
+                          "definition": "Населений пункт в Україні."}]}
+    vts_lower = "вікно вікно́ -а́, с. Отвір у стіні для світла й повітря. Джерело: ВТС"
+    vts_upper = "вікно Вікно́ -а́, с. Населений пункт в Україні. Джерело: ВТС"
     homonyms = {
         1: {"head": "вікно́", "row": {"id": 1, "grammatical_label": "іменник середнього роду", "sense_gloss": ""},
             "candidates": [41], "reason": None, "forms": [], "aspect": None, "paradigm": {"slots": {}},
@@ -633,6 +654,7 @@ def test_mirror_common_card_ignores_separate_proper_name_homonym(monkeypatch):
             "candidates": [], "reason": None, "forms": [], "aspect": None, "paradigm": {"slots": {}},
             "replay": {"canonical_headword": "Вікно́", "forms": [{"form_stressed": "Вікно́", "is_lemma": True}]}},
     }
+    target_rows = [{"word_form": "вікна", "tags": "noun:inanim:n:v_rod"}]
     with sqlite3.connect(":memory:") as conn:
         conn.row_factory = sqlite3.Row
         ensure_sum20_official_schema(conn)
@@ -644,7 +666,11 @@ def test_mirror_common_card_ignores_separate_proper_name_homonym(monkeypatch):
             VALUES (1, 'fixture', 'sum20-mirror-rule-v1', 'fixture', 1, 1,
                     'https://slovnyk.me/dict/newsum/вікно', '2026-10-12', 'fixture', '{}', '2026-10-12')
         """)
-        conn.execute("CREATE TABLE slovnyk_me_entries (id, dictionary_slug, normalized_word)")
+        conn.execute("""
+            CREATE TABLE slovnyk_me_entries (
+                id, dictionary_slug, dictionary_label, normalized_word, text, content_sha256, cache_path, source_url
+            )
+        """)
         conn.execute("CREATE TABLE ulif_dictua_sections (id, entry_id, kind)")
         conn.execute("CREATE TABLE ulif_forms (id, entry_id)")
         conn.execute("""
@@ -654,25 +680,39 @@ def test_mirror_common_card_ignores_separate_proper_name_homonym(monkeypatch):
             VALUES ('https://slovnyk.me/dict/newsum/вікно', 'https://slovnyk.me/dict/newsum/вікно',
                     'slovnyk.me', 'вікно', 'вікно', 'вікно', 'вікно', ?, ?, '2026-10-12', ?, 1)
         """, (article, json.dumps(staged, ensure_ascii=False), hashlib.sha256(article.encode()).hexdigest()))
+        for eid, txt in ((10, vts_lower), (11, vts_upper)):
+            conn.execute("""
+                INSERT INTO slovnyk_me_entries
+                (id, dictionary_slug, dictionary_label, normalized_word, text, content_sha256, cache_path, source_url)
+                VALUES (?, 'vts', 'ВТС', 'вікно', ?, ?, 'data/lexicon/slovnyk_cache/x.json', 'https://slovnyk.me/vts/вікно')
+            """, (eid, txt, hashlib.sha256(txt.encode()).hexdigest()))
         sources = word_card_sources.PilotSources(conn, conn, conn)
-        common_vals, common_obs = [], []
+        vals, obs = [], []
         projection.modern_meanings(
             sources, "вікно", homonyms, 1, {"вікно́"},
-            lambda f, s, l, v, **kw: common_vals.append((f, s, v)),
-            lambda f, s, r, c=0, l=None: common_obs.append((f, s, r)),
-            common=True,
+            lambda f, s, l, v, **kw: vals.append((f, s, v)),
+            lambda f, s, r, c=0, l=None: obs.append((f, s, r)),
+            common=True, target_rows=target_rows,
         )
-        assert ("definition_uk", "sum20_slovnyk_mirror", "Отвір у стіні для світла й повітря.") in common_vals
-        # When common=False, the proper-name homonym still competes and holds Mirror.
-        non_common_vals, non_common_obs = [], []
+        # Case-folded Mirror and capitalized VTS stay held; only lowercase VTS binds.
+        assert vals == [("definition_uk", "vts_busel_slovnyk_me", "вікно́ -а́, с. Отвір у стіні для світла й повітря.")]
+        assert ("definition_uk", "sum20_slovnyk_mirror", "unbound_partition") in obs
+        assert ("definition_uk", "vts_busel_slovnyk_me", "unbound_partition") in obs
+        # Official SUM-20 HTML replay also stays held when a proper-name homonym competes.
+        html = ('<article><div class="ENTRY"><span class="WORD">ВІКНО́</span>'
+                '<span class="LPART">а́, с.</span>'
+                '<div class="INTF"><span class="FORMULA">Населений пункт в Україні.</span></div>'
+                '</div></article>')
+        upsert_sum20_article(conn, parse_sum20_article(html, 99), fetched_at="2026-10-12")
+        sum20_vals, sum20_obs = [], []
         projection.modern_meanings(
             sources, "вікно", homonyms, 1, {"вікно́"},
-            lambda f, s, l, v, **kw: non_common_vals.append((f, s, v)),
-            lambda f, s, r, c=0, l=None: non_common_obs.append((f, s, r)),
-            common=False,
+            lambda f, s, l, v, **kw: sum20_vals.append((f, s, v)),
+            lambda f, s, r, c=0, l=None: sum20_obs.append((f, s, r)),
+            common=True, target_rows=target_rows,
         )
-        assert non_common_vals == []
-        assert ("definition_uk", "sum20_slovnyk_mirror", "unbound_partition") in non_common_obs
+        assert not any(s == "sum20" for _, s, _ in sum20_vals)
+        assert ("definition_uk", "sum20", "unbound_partition") in sum20_obs
 
 
 def test_monosyllabic_word_marks_stress_not_applicable_without_inventing_stress(monkeypatch):

@@ -36,42 +36,66 @@ def vts_stress(text: str) -> str:
     return src.nfc(re.sub(r"`([аеєиіїоуюяАЕЄИІЇОУЮЯ])", r"\1́", text))
 
 
-PARENS = re.compile(r"\([^()]*\)")
 # Explicit pronoun headers whose inflection forms end with a period before
 # sense 1 (e.g. "МІЙ, моя́, моє́. 1. Займ." / "мій моя, моє. 1》 Займ.") or
-# include case/gender abbreviations before "займ." (e.g. "ТОЙ, того́, ч., ...; займ.").
+# include case/gender abbreviations before ", займ." / "; займ."
+# (e.g. "ТОЙ, того́, ч., ...; займ.").
+HEADER_SCAN_LIMIT = 500
+PRONOUN_HEADER_LIMIT = 200
 PRONOUN_SENSE1_HEADER = re.compile(
     r"^\s*,?\s*[а-яіїєґ'’ʼ́-]+,\s*[а-яіїєґ'’ʼ́-]+\.\s*1(?:\.|》)\s*[Зз]айм\."
 )
-PRONOUN_HEADER_ABBREVS = frozenset({
-    "ч", "ж", "с", "мн", "одн", "ос", "в", "т", "ін", "знах", "род", "дав", "ор", "місц",
-    "прийм", "рідко", "заст", "розм", "особ", "присв", "вказ", "запереч", "неознач",
+PRONOUN_PREFIX_ABBREVS = frozenset({
+    "наз", "род", "дав", "знах", "ор", "місц", "в", "одн", "мн", "ос",
 })
+PRONOUN_HEADER_ABBREVS = PRONOUN_PREFIX_ABBREVS | frozenset({
+    "ч", "ж", "с", "т", "ін", "прийм", "рідко", "заст", "розм",
+    "особ", "присв", "вказ", "запереч", "неознач",
+})
+PRONOUN_SENTENCE_WORD = re.compile(r"(?<![А-ЯІЇЄҐ])[А-ЯІЇЄҐ][а-яіїєґ]")
+NOUN_SUFFIX_GENITIVE = re.compile(r"-[а-яіїєґ'’`́]+,\s*(?:ч|ж|с)\.")
 ULIF_EXTRA_POS = {"займенник": "pron", "частка": "part", "вигук": "intj", "числівник": "numr"}
 
 
-def _strip_parentheticals(text: str) -> str:
-    """Remove balanced parenthetical notes such as ``(з прийм. ...)`` or ``(розм. хоч)``."""
-    prev = None
-    while prev != text:
-        prev = text
-        text = PARENS.sub(" ", text)
-    return text
+def _strip_parentheticals(text: str, *, limit: int = HEADER_SCAN_LIMIT) -> str:
+    """Single-pass removal of parenthetical notes within a bounded header window."""
+    out: list[str] = []
+    depth = 0
+    for ch in text[:limit]:
+        if ch == "(":
+            if depth == 0:
+                out.append(" ")
+            depth += 1
+        elif ch == ")":
+            if depth > 0:
+                depth -= 1
+        elif depth == 0:
+            out.append(ch)
+    return "".join(out)
 
 
 def _pronoun_header(tail: str, sense_sep: str) -> str | None:
     """Extract an explicit pronoun grammar header before sense 1, or None."""
-    cleaned = _strip_parentheticals(tail[:200])
+    cleaned = _strip_parentheticals(tail, limit=PRONOUN_HEADER_LIMIT)
     match = PRONOUN_SENSE1_HEADER.match(cleaned)
     if match:
         return match[0]
     lead = cleaned.split(sense_sep, 1)[0]
-    hit = re.search(r"(?:^|[,;\s])займ\.", lead)
+    hit = re.search(r"[,;]\s*займ\.", lead)
     if not hit:
         return None
     before = lead[:hit.start()]
-    for token in re.findall(r"([А-Яа-яІіЇїЄєҐґ]+)\.", before):
-        if token.casefold() not in PRONOUN_HEADER_ABBREVS:
+    if PRONOUN_SENTENCE_WORD.search(before) or NOUN_SUFFIX_GENITIVE.search(before):
+        return None
+    for dot in re.finditer(r"([А-Яа-яІіЇїЄєҐґ]+)\.(.)", before + " "):
+        token = dot[1].casefold()
+        following = dot[2]
+        if token not in PRONOUN_HEADER_ABBREVS:
+            return None
+        if token in PRONOUN_PREFIX_ABBREVS:
+            if following not in (",", ";") and not following.isspace():
+                return None
+        elif following not in (",", ";"):
             return None
     return lead[:hit.end()]
 
@@ -163,6 +187,7 @@ def _partition(text: str, start: int, end: int, spelling: str, roman: bool, a1_r
         grammar = segment
     elif pronoun_hdr is not None:
         grammar = pronoun_hdr
+        printed = None
     else:
         # Only the grammar prefix before the first full stop belongs to the
         # header. Strip parenthetical notes first so "(з прийм. ...)" or

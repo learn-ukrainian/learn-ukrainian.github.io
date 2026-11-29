@@ -273,7 +273,7 @@ def separate_proper_name(homonym, lemma):
             and is_proper_name(row["grammatical_label"], head, row["sense_gloss"]))
 
 
-def definition_ulif_entry(homonyms, target, lemma, vesum_stress, foreign_ulif, *, common=False):
+def definition_ulif_entry(homonyms, target, lemma, vesum_stress, foreign_ulif):
     """Return the unique authenticated ULIF entry matching lemma and VESUM target for definition binding.
 
     Whole-paradigm slot equality is not required when exactly one authenticated,
@@ -285,19 +285,15 @@ def definition_ulif_entry(homonyms, target, lemma, vesum_stress, foreign_ulif, *
         return None
     if any(not _replayed_headword_ok(entry) for entry in homonyms.values()):
         return None
-    remaining = {
-        uid: entry for uid, entry in homonyms.items()
-        if not (common and separate_proper_name(entry, lemma))
-    }
-    if any(entry["candidates"] is None for entry in remaining.values()):
+    if any(entry["candidates"] is None for entry in homonyms.values()):
         return None
-    matched = [uid for uid, entry in remaining.items() if target in entry["candidates"]]
+    matched = [uid for uid, entry in homonyms.items() if target in entry["candidates"]]
     if len(matched) != 1:
         return None
     uid = matched[0]
-    if uid in foreign_ulif or remaining[uid]["candidates"] != [target]:
+    if uid in foreign_ulif or homonyms[uid]["candidates"] != [target]:
         return None
-    head = remaining[uid]["head"]
+    head = homonyms[uid]["head"]
     if src.unstressed(head) != lemma:
         return None
     if vesum_stress and not vesum_stress.intersection(
@@ -411,9 +407,10 @@ def modern_meanings(sources, lemma, homonyms, entry_id, vesum_stress, add, repor
                     common=False, vts_anchor=None, definition_entry=None, target_rows=()):
     """Bind dictionary partitions to the established ULIF entry.
 
-    On a common card, a separate proper-name homonym does not compete for modern
-    dictionary partitions. ``definition_entry`` is the unique raw-replay-verified
-    ULIF entry matching lemma and VESUM target when paradigm slot variants differ.
+    For ВТС on a common card, a separate proper-name homonym does not compete
+    when the incoming ВТС partition preserves exact lowercase spelling.
+    ``definition_entry`` is the unique raw-replay-verified ULIF entry matching
+    lemma and VESUM target when paradigm slot variants differ.
     ``vts_anchor`` is the card's replay-verified frozen ULIF entry. It can bind
     a single ВТС partition whose explicit stress and grammar agree with it.
     """
@@ -437,9 +434,6 @@ def modern_meanings(sources, lemma, homonyms, entry_id, vesum_stress, add, repor
         competing = {key: value for key, value in homonyms.items() if value["head"]}
         headless = len(competing) != len(homonyms)
         bound = entry_id if entry_id is not None else definition_entry
-        if common:
-            competing = {key: value for key, value in competing.items()
-                         if key in {entry_id, definition_entry, vts_anchor} or not separate_proper_name(value, lemma)}
         if source == VTS and bound is None and vts_anchor is not None and len(parts) == 1 and src.ACUTE in parts[0]["head"]:
             bound = vts_anchor
         seen = set()
@@ -452,11 +446,15 @@ def modern_meanings(sources, lemma, homonyms, entry_id, vesum_stress, add, repor
             if source == VTS and reason == "full_source_unavailable":
                 reason = VTS_NOT_CAPTURED
             identities = competing
+            if source == VTS and common and src.unstressed(part["head"]) == lemma:
+                identities = {key: value for key, value in competing.items()
+                              if key in {entry_id, definition_entry, vts_anchor}
+                              or not separate_proper_name(value, lemma)}
             # The VESUM comment is correspondence evidence only. Its stress
             # spelling cannot itself become a learner-facing stress value.
             if (bound in identities and src.ACUTE not in identities[bound]["head"]
                     and part["head"] in vesum_stress):
-                identities = {**competing, bound: {**competing[bound], "head": part["head"]}}
+                identities = {**identities, bound: {**identities[bound], "head": part["head"]}}
             # A retried implicit head stays a parser refusal until both bound
             # paradigms attest its printed genitive. Any other printed
             # genitive must agree with the bound entry.
@@ -845,7 +843,7 @@ def card_values(sources, lemma, target, register, puls_rows, unique_card, ulif_a
             and label_pos(homonyms[anchor_id]["row"]["grammatical_label"]) == pos):
         vts_anchor = anchor_id
     definition_entry = (
-        definition_ulif_entry(homonyms, target, lemma, vesum_stress, foreign_ulif, common=common_target)
+        definition_ulif_entry(homonyms, target, lemma, vesum_stress, foreign_ulif)
         if entry_id is None else None
     )
     modern_meanings(sources, lemma, homonyms, entry_id, vesum_stress, add, report,
