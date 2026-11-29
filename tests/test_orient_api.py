@@ -11,7 +11,8 @@ from fastapi.testclient import TestClient
 
 import scripts.project_api.orient as product_orient
 
-client = TestClient(api_main.app, raise_server_exceptions=False)
+# A loopback caller: the Monitor refuses ``?fresh=true`` from any other.
+client = TestClient(api_main.app, base_url="http://127.0.0.1:8765", client=("127.0.0.1", 50000), raise_server_exceptions=False)
 
 
 @pytest.fixture(autouse=True)
