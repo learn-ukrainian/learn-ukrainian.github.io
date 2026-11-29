@@ -169,13 +169,24 @@ def test_full_data_refuses_fill_from_non_bound_entry(gap_fill_card):
         assert not any(item["field"] == "cefr" for item in values)
         assert "required_cefr" in holds
         assert [item["reason"] for item in observations if item["source"] == "puls"] == [reason]
-    row = {"word": "fixture", "source_url": "https://slovnyk.me/dict/ukreng/fixture"}
+    row = {"id": 9, "word": "fixture", "source_url": "https://slovnyk.me/dict/ukreng/fixture"}
     assert projection.literal_ukreng_glosses(row, "other English", "fixture") == (
         [], "bilingual_ukreng_article_mismatch",
     )
     assert projection.literal_ukreng_glosses(row, "fixture I first II second", "fixture") == (
         [], "bilingual_homonym_partition_unresolved",
     )
+    # Reviewed Roman-partition choice extracts only the selected partition verbatim.
+    assert projection.literal_ukreng_glosses(
+        row, "fixture I first II second", "fixture",
+        partition_choice={"source_locator": "slovnyk_me_entries:9", "partition": "I"},
+    )[0] == ["first"]
+    assert projection.literal_ukreng_glosses(
+        row, "fixture особ. займ. he фраза — idiom; alt", "fixture", require_pronoun=True,
+    )[0] == ["he"]
+    assert projection.literal_ukreng_glosses(
+        row, "fixture noun gloss", "fixture", require_pronoun=True,
+    ) == ([], "entry_witness_unbound")
 
 
 def test_full_data_uncaptured_vts_stays_held_with_reason(gap_fill_card):
@@ -511,6 +522,32 @@ def test_meanings_pronoun_header_parenthetical_and_correspondence():
     nested = "(" * 64 + "прийм." + ")" * 64 + ", займ."
     assert meanings._strip_parentheticals(nested).strip() == ", займ."
     assert len(meanings._strip_parentheticals("а" * 1000)) == meanings.HEADER_SCAN_LIMIT
+    # Stress-distinct unnumbered Mirror homonyms split only under a1_rules=True, and glued VTS pronoun headword parses.
+    mirror_vona_text = (
+        "вона ВО́НА, и, ж. Грошова одиниця. "
+        "ВОНА́, її́ (з прийм. до не́ї), займ. особ. 3 ос. одн., ж. 1. Означення."
+    )
+    assert meanings.mirror_partitions({"headword": "вона", "article_text": mirror_vona_text}, "вона") == []
+    assert [(p["head"], p["pos"]) for p in meanings.mirror_partitions(
+        {"headword": "вона", "article_text": mirror_vona_text}, "вона", a1_rules=True,
+    )] == [("во́на", "noun"), ("вона́", "pron")]
+    vts_vona = meanings.vts_partitions(
+        "вона I в`она-и, ж. Грошова одиниця. II вон`аїї (з прийм. до неї), займ. особ. 3 ос. одн., ж. 1》 Означення. Джерело: ВТС",
+        "вона", a1_rules=True,
+    )
+    assert [(p["head"], p["pos"]) for p in vts_vona] == [("во́на", "noun"), ("вона́", "pron")]
+    # Single-lexeme stress variant and same-target ULIF divisions bind only when explicitly permitted.
+    laptop_h = {1: {"head": "ноутбу́к", "aspect": None, "row": {"grammatical_label": "іменник чоловічого роду"}}}
+    laptop_c = {"reason": None, "text": "НО́УТБУК, а, ч. Означення.", "head": "но́утбук", "pos": "noun", "aspect": None}
+    assert meanings.correspondence(laptop_c, laptop_h, 1) is False
+    assert meanings.correspondence(laptop_c, laptop_h, 1, allow_stress_variant=True) is True
+    split_h = {
+        1: {"head": "ру́чка", "aspect": None, "row": {"grammatical_label": "іменник жіночого роду"}},
+        2: {"head": "ру́чка", "aspect": None, "row": {"grammatical_label": "іменник жіночого роду"}},
+    }
+    split_c = {"reason": None, "text": "РУ́ЧКА, и, ж. 1. Означення.", "head": "ру́чка", "pos": "noun", "aspect": None}
+    assert meanings.correspondence(split_c, split_h, 1) is False
+    assert meanings.correspondence(split_c, split_h, 1, allowed_entries={1, 2}) is True
 
 
 @pytest.fixture
@@ -553,7 +590,7 @@ def mirror_card(monkeypatch):
         monkeypatch.setattr(projection, "bound_ulif", lambda *_: 9)
         monkeypatch.setattr(projection, "ulif_groups", lambda *_: None)
         monkeypatch.setattr(projection, "entry_witnesses", lambda *_: None)
-        monkeypatch.setattr(projection, "secondary_witnesses", lambda *_: None)
+        monkeypatch.setattr(projection, "secondary_witnesses", lambda *_, **__: None)
         register = {"sources": [
             {"id": "sum20", "name": "Official edition", "fields_used": ["stressed_headword", "definition_text"]},
             {"id": "sum20_slovnyk_mirror", "name": "Mirror", "permission_status": "pending-expert-contact",
@@ -611,6 +648,18 @@ def test_definition_binding_tolerates_ulif_paradigm_slot_variant_and_fails_close
     two_same = {10: _entry(10, "ру́чка", "іменник жіночого роду", [41]),
                 11: _entry(11, "ру́чка", "іменник жіночого роду", [41])}
     assert projection.definition_ulif_entry(two_same, 41, "ручка", {"ру́чка"}, frozenset()) is None
+    # Same-stress, same-POS dictionary-division splits are explicitly collected by same_target_ulif_entries().
+    assert projection.same_target_ulif_entries(two_same, 41, "ручка", {"ру́чка"}, frozenset()) == frozenset({10, 11})
+    assert projection.same_target_ulif_entries(two_same, 41, "ручка", {"ру́чка"}, frozenset({10})) == frozenset()
+    two_diff_stress = {10: _entry(10, "са́мий", "займенник", [41]),
+                       11: _entry(11, "сами́й", "займенник", [41])}
+    assert projection.same_target_ulif_entries(two_diff_stress, 41, "самий", set(), frozenset()) == frozenset()
+    assert projection.separate_proper_name(
+        _entry(12, "Ваш", "іменник чоловічого роду", [], gloss="(область в Угорщині)"), "ваш",
+    ) is True
+    assert projection.separate_proper_name(
+        _entry(13, "Вели́кдень", "іменник чоловічого роду", [], gloss=""), "великдень",
+    ) is False
     unauth = {10: _entry(10, "телефо́н", "іменник чоловічого роду", [41]),
               11: _entry(11, "телефо́н", "іменник чоловічого роду", [], replay_ok=False)}
     assert projection.definition_ulif_entry(unauth, 41, "телефон", {"телефо́н"}, frozenset()) is None
@@ -649,7 +698,7 @@ def test_definition_binding_tolerates_ulif_paradigm_slot_variant_and_fails_close
         monkeypatch.setattr(projection, "ulif_candidates", lambda *_: single)
         monkeypatch.setattr(projection, "bound_ulif", lambda *_: None)
         monkeypatch.setattr(projection, "entry_witnesses", lambda *_: None)
-        monkeypatch.setattr(projection, "secondary_witnesses", lambda *_: None)
+        monkeypatch.setattr(projection, "secondary_witnesses", lambda *_, **__: None)
         register = {"sources": [
             {"id": "sum20", "name": "Official edition", "fields_used": ["stressed_headword", "definition_text"]},
             {"id": "sum20_slovnyk_mirror", "name": "Mirror", "permission_status": "pending-expert-contact",
@@ -760,7 +809,7 @@ def test_monosyllabic_word_marks_stress_not_applicable_without_inventing_stress(
         monkeypatch.setattr(projection, "ulif_candidates", lambda *_: {})
         monkeypatch.setattr(projection, "bound_ulif", lambda *_: None)
         monkeypatch.setattr(projection, "entry_witnesses", lambda *_: None)
-        monkeypatch.setattr(projection, "secondary_witnesses", lambda *_: None)
+        monkeypatch.setattr(projection, "secondary_witnesses", lambda *_, **__: None)
         _, vals, obs, holds = projection.card_values(sources, "мій", 77, {"sources": []}, [], True)
         assert "required_stress" not in holds
         assert not any(v["field"] == "stress" for v in vals)
@@ -866,6 +915,22 @@ def test_example_corpus_candidate_for_a_multisense_entry_stays_held(example_sear
         assert gap.attempts["textbooks", "example sense not decidable by code"] == (
             1, "textbooks:fixture:fixture-chunk:1 [text:0:19]",
         )
+    # Explicit reviewed sense choice resolves a multisense definition, scopes register checks to
+    # the chosen VTS sense, and fails closed when unmatched.
+    admitted = [{"field": "definition_uk", "source_id": VTS, "source_key": "article",
+                 "locator": "vts:slovnyk_me_entries:id:99", "value": "1》 First. 2》 діал. Second."}]
+    chosen = examples.bound_senses(admitted, VTS, None, sense_choice={
+        "card_id": "wc_test", "source_id": VTS, "source_entry": "slovnyk_me_entries:id:99",
+        "sense_number": 1, "source_key": "article", "definition_prefix": "First.",
+    })
+    assert len(chosen) == 1 and chosen[0]["locator"] == admitted[0]["locator"]
+    assert chosen[0]["register_text"] == "1》 First. "
+    assert not examples.REGISTER.search(chosen[0]["register_text"])
+    with pytest.raises(Refusal, match="pilot_sense_choice_unmatched:wc_test"):
+        examples.bound_senses(admitted, VTS, None, sense_choice={
+            "card_id": "wc_test", "source_id": VTS, "source_entry": "slovnyk_me_entries:id:99",
+            "sense_number": 3, "source_key": "article", "definition_prefix": "Missing.",
+        })
 
 
 def test_example_rejects_length_and_out_of_level_words_with_reason(example_search):
