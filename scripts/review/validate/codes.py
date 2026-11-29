@@ -47,7 +47,7 @@ DESCRIPTIONS: dict[str, str] = {
     MANIFEST_UNREADABLE: "failure: the manifest file is missing or not a YAML mapping",
     RECEIPT_NOT_IN_LEDGER: "failure: a cited receipt is not in this attempt (or the previous attempt, for resolved/persisting)",
     LEDGER_UNREADABLE: "failure: the ledger or its sha256 sidecar is missing, mismatched, or malformed",
-    LEDGER_EMPTY: "failure: a lesson review's attempt ledger holds no Sources receipts (the reviewer made no dictionary calls)",
+    LEDGER_EMPTY: "failure: a lesson review's ledger holds no completed, available Sources call bound to this attempt and manifest",
     LEDGER_HASH_STALE_LAST_LINE: "failure: the ledger hash file is stale by exactly one trailing line (crash recovery state)",
     EXPECTED_NOT_IN_RESULT: "failure: expected is not a substring of any cited receipt's stored result",
     EVIDENCE_RECEIPT_INVALID: "failure: positive evidence requires a non-error outcome with status: ok from a tool in the review tool list",

@@ -122,7 +122,9 @@ def test_real_invalid_input_cannot_support_active_finding(server_module, tmp_pat
     )
     validated = _validate(paths)
     assert not validated.ok
-    assert _codes(validated) == {codes.EVIDENCE_RECEIPT_INVALID}
+    # With only the rejected call in the ledger, the attempt also has no completed Sources call.
+    only_rejected = {codes.LEDGER_EMPTY} if branch == "evidence" else set()
+    assert _codes(validated) == {codes.EVIDENCE_RECEIPT_INVALID, *only_rejected}
     assert _outcome_shown("error", record)
     assert not _outcome_shown("no_hits", record)
     assert not _outcome_shown("hits_but_no_support", record)

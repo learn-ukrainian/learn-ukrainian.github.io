@@ -567,6 +567,11 @@ def test_lesson_review_with_zero_sources_receipts_is_not_accepted_as_approve(tmp
     assert _codes(refused) == {codes.LEDGER_EMPTY}
     assert "--failure no_sources_receipts" in refused.rejections[0].message
 
+    # Rows that are not this attempt's completed Sources calls are still zero receipts.
+    _record(paths["ledger"], manifest=paths["digest"], result="refused", status="refused")
+    _record(paths["ledger"], manifest=paths["digest"], result="alpha-item-text is attested", attempt_id="attempt-0")
+    assert _codes(_validate(paths)) == {codes.LEDGER_EMPTY}
+
     _record(paths["ledger"], manifest=paths["digest"], result="alpha-item-text is attested")
     accepted = _validate(paths)
     assert accepted.ok and accepted.verdict == "APPROVE"

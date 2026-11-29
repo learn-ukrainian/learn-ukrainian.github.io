@@ -3,8 +3,9 @@
 Rejects a review whose manifest hash, receipts, quotes, taxonomy checks, or
 evidence branch do not match the pinned inputs. Prints APPROVE or REVISE from
 active and persisting findings. A resolved MAJOR is history and does not block.
-A lesson review whose attempt ledger holds no Sources receipts is rejected
-(ledger_empty): its verdict would rest on no dictionary evidence.
+A lesson review whose ledger holds no completed, available Sources call bound to
+this attempt and manifest is rejected (ledger_empty): its verdict would rest on no
+dictionary evidence.
 
 A plan review (manifest kind: plan) is validated against the plan pinned by the
 manifest: the plan's sha256 must equal inputs.plan.sha256, every manifest input
@@ -525,6 +526,11 @@ def _accept_record(
     return same_attempt and same_manifest
 
 
+def _completed_review_call(check: _Check, record: dict[str, Any]) -> bool:
+    """A call that ran to completion: status ok, a tool this review access admits, and no error outcome."""
+    return record.get("status") == "ok" and record.get("tool") in check.review_tools and not _outcome_shown("error", record)
+
+
 def _resolve(
     check: _Check,
     receipt_id: str,
@@ -627,11 +633,7 @@ def _check_finding_evidence(
                 manifest_sha256=manifest_sha256,
                 previous_attempt_id=previous_attempt_id,
             )
-            if record is not None and (
-                record.get("status") != "ok"
-                or record.get("tool") not in check.review_tools
-                or _outcome_shown("error", record)
-            ):
+            if record is not None and not _completed_review_call(check, record):
                 check.add(
                     codes.EVIDENCE_RECEIPT_INVALID,
                     f"{finding.get('id')}: positive evidence receipt {receipt_id} requires status: ok, "
@@ -650,11 +652,7 @@ def _check_finding_evidence(
                 manifest_sha256=manifest_sha256,
                 previous_attempt_id=previous_attempt_id,
             )
-            if record is not None and (
-                record.get("status") != "ok"
-                or record.get("tool") not in check.review_tools
-                or _outcome_shown("error", record)
-            ):
+            if record is not None and not _completed_review_call(check, record):
                 check.add(
                     codes.EVIDENCE_RECEIPT_INVALID,
                     f"{finding.get('id')}: source conflict receipt {receipt_id} requires status: ok, "
@@ -849,6 +847,7 @@ def validate_review(
         check.add(codes.MANIFEST_HASH_MISMATCH, f"echoed {echoed} != manifest file {manifest_hash}")
 
     current: dict[str, dict[str, Any]] = {}
+    ledger_read = False
     try:
         current = index_ledger(ledger_path)
     except LedgerHashStaleLastLine as exc:
@@ -856,14 +855,7 @@ def validate_review(
     except (LedgerError, json.JSONDecodeError, OSError) as exc:
         check.add(codes.LEDGER_UNREADABLE, f"{ledger_path}: {exc}")
     else:
-        # A lesson verdict rests on this attempt's Sources calls; receipts of a previous attempt do not count.
-        if review.get("kind") == "lesson" and not current:
-            check.add(
-                codes.LEDGER_EMPTY,
-                f"{ledger_path} holds no Sources receipts, so this lesson review made no dictionary calls; "
-                "run the Sources checks and review again, or record the attempt as a failed review with "
-                "--failure no_sources_receipts",
-            )
+        ledger_read = True
 
     previous_attempt_id = attempt.get("previous_attempt_id")
     if not isinstance(previous_attempt_id, str):
@@ -892,6 +884,26 @@ def validate_review(
 
     findings = review.get("findings") if isinstance(review.get("findings"), list) else []
     kind = review.get("kind") if isinstance(review.get("kind"), str) else ""
+    # A lesson verdict rests on this attempt's own Sources evidence: a completed, available call bound to this
+    # review, attempt and manifest. Refused, failed or unavailable calls and other attempts' receipts do not count.
+    # An unreadable ledger or manifest is already rejected under its own code.
+    if (
+        kind == "lesson"
+        and ledger_read
+        and manifest_hash
+        and not any(
+            _accept_record(record, review_id=str(review_id), attempt_id=str(attempt_id), manifest_sha256=manifest_hash)
+            and _completed_review_call(check, record)
+            and not _outcome_shown("unavailable", record)
+            for record in current.values()
+        )
+    ):
+        check.add(
+            codes.LEDGER_EMPTY,
+            f"{ledger_path} holds no completed Sources call of this attempt, so this lesson review rests on no "
+            "dictionary evidence; run the Sources checks and review again, or record the attempt as a failed "
+            "review with --failure no_sources_receipts",
+        )
     for finding in findings:
         if not isinstance(finding, dict):
             continue
