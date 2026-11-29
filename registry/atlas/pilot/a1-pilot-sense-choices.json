@@ -10,7 +10,17 @@
       "source_entry": "sum20_mirror_articles:26323",
       "sense_number": 1,
       "source_key": "26323:1",
-      "definition_prefix": "Уживається на означення предмета мовлення, вираженого іменником чоловічого роду однини"
+      "definition_prefix": "Уживається на означення предмета мовлення, вираженого іменником чоловічого роду однини",
+      "example_choices": [
+        {
+          "locator": "textbooks:2-klas-ukrmova-bolshakova-2019-2:2-klas-ukrmova-bolshakova-2019-2_s0056:80375 [text:559:583]",
+          "expected_text": "Він щодня грає у футбол."
+        },
+        {
+          "locator": "textbooks:2-klas-ukrmova-vashulenko-2019-2:2-klas-ukrmova-vashulenko-2019-2_s0018:80578 [text:19:42]",
+          "expected_text": "Чи сподобався він тобі?"
+        }
+      ]
     },
     {
       "card_id": "wc_c1vmktebvgsd",
@@ -40,7 +50,17 @@
       "source_entry": "sum20_mirror_articles:56640",
       "sense_number": 1,
       "source_key": "56640:1",
-      "definition_prefix": "Займ. присв. до я²."
+      "definition_prefix": "Займ. присв. до я².",
+      "example_choices": [
+        {
+          "locator": "literary_texts:ukrlib-andrukhovych:e27925aa_c0079:518 [text:1737:1758]",
+          "expected_text": "Прочитали мою книжку."
+        },
+        {
+          "locator": "literary_texts:ukrlib-dovzhenko:ef49f1cc_c0051:4150 [text:673:695]",
+          "expected_text": "Ти повторив мої слова."
+        }
+      ]
     },
     {
       "card_id": "wc_4m61x36fvpyg",
@@ -90,7 +110,17 @@
       "source_entry": "sum20_mirror_articles:138414",
       "sense_number": 1,
       "source_key": "138414:1",
-      "definition_prefix": "Електричний апарат для приймання та передавання звуку на відстані"
+      "definition_prefix": "Електричний апарат для приймання та передавання звуку на відстані",
+      "example_choices": [
+        {
+          "locator": "literary_texts:ukrlib-kalynets:9f0c9b95_c0058:14302 [text:1962:1999]",
+          "expected_text": "Господар приніс додому новий телефон."
+        },
+        {
+          "locator": "literary_texts:ukrlib-vyshnya:c9c53a67_c0051:43496 [text:1026:1044]",
+          "expected_text": "Дзвонили телефони."
+        }
+      ]
     },
     {
       "card_id": "wc_fd7d7wa6rn62",

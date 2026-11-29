@@ -82,6 +82,7 @@ class ExampleGap:
     # lets a reviewer retrieve an exact example of each refusal class.
     attempts: dict = field(default_factory=dict)
     reading_choices: dict[str, dict] = field(default_factory=dict)
+    example_choices: dict[str, str] = field(default_factory=dict)
 
     def report(self, source, reason, locator=None):
         count, first = self.attempts.get((source, reason), (0, locator))
@@ -348,7 +349,8 @@ def search_corpora(gaps, inputs, register, books, puls_by_word):
         )
         waiting = []
         for gap in gaps:
-            if len(gap.values) < MAX_EXAMPLES:
+            target_count = len(gap.example_choices) if gap.example_choices else MAX_EXAMPLES
+            if len(gap.values) < target_count:
                 waiting.append(gap)
             elif source != TEXTBOOKS:
                 gap.report(source, "filled from preferred source")
@@ -380,17 +382,22 @@ def search_corpora(gaps, inputs, register, books, puls_by_word):
                 matching = set().union(*(by_form.get(form, ()) for form in forms))
                 for index in sorted(matching):
                     gap = waiting[index]
-                    if len(gap.values) == MAX_EXAMPLES:
+                    target_count = len(gap.example_choices) if gap.example_choices else MAX_EXAMPLES
+                    if len(gap.values) == target_count:
                         continue
                     found.add(index)
                     locator = f"{table}:{row['source_file']}:{row['chunk_id']}:{row['id']} [text:{start}:{end}]"
+                    if gap.example_choices and locator not in gap.example_choices:
+                        continue
                     if any(forms == tuple(map(normalize_evidence_form, UK_TOKEN_RE.findall(item["value"])))
                            for item in gap.values):
                         gap.report(source, "duplicate source sentence", locator)
                         continue
                     register_text = " ".join(sense.get("register_text", sense["value"]) for sense in gap.senses)
                     reading_choice = gap.reading_choices.get(locator)
-                    if reading_choice is not None and text != reading_choice["expected_text"]:
+                    if gap.example_choices and text != gap.example_choices[locator]:
+                        reason = "example choice text mismatch"
+                    elif reading_choice is not None and text != reading_choice["expected_text"]:
                         reason = "example reading choice mismatch"
                     else:
                         token_readings = reading_choice["token_readings"] if reading_choice is not None else None
@@ -417,3 +424,8 @@ def search_corpora(gaps, inputs, register, books, puls_by_word):
         for index, gap in enumerate(waiting):
             if index not in found:
                 gap.report(source, "no source sentence with a VESUM target form")
+    for gap in gaps:
+        if gap.example_choices:
+            matched = {item["locator"] for item in gap.values}
+            if matched != set(gap.example_choices):
+                raise Refusal(f"pilot_example_choice_unmatched:{gap.lemma}")

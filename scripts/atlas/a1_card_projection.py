@@ -676,8 +676,10 @@ def possessive_genitive_subentry(sources, lemma, target_rows, add):
                 parsed = json.loads(row["senses_json"])
             except (TypeError, ValueError):
                 continue
+            if not isinstance(parsed, dict) or not isinstance(parsed.get("senses"), list):
+                continue
             senses_meta = {
-                s["sense_num"]: s for s in parsed.get("senses", [])
+                s["sense_num"]: s for s in parsed["senses"]
                 if isinstance(s, dict) and type(s.get("sense_num")) is int
             }
             for order, definition, start, end in mirror_definitions({**part, "row": row}):
@@ -694,6 +696,7 @@ def possessive_genitive_subentry(sources, lemma, target_rows, add):
     for locator, definition, source_key in defs:
         add("definition_uk", MIRROR_SOURCE_ID, locator, definition, label=MIRROR_ATTRIBUTION_LABEL,
             scope="source_sense", source_key=source_key)
+    return bool(defs)
 
 
 def soviet_context(row):
@@ -762,7 +765,8 @@ def entry_witnesses(sources, lemma, unambiguous, gloss_bound, pos, add, report):
 
 
 def secondary_witnesses(sources, lemma, bound, gloss_bound, add, report, *,
-                        ukreng_partition_choice=None, require_pronoun_ukreng=False):
+                        ukreng_partition_choice=None, require_pronoun_ukreng=False,
+                        possessive_genitive=False):
     facets = {
         "synonyms": ("synonyms", "synonyms_dictionary"),
         "phraseology": ("phraseology", "frazeolohichnyi"),
@@ -796,6 +800,7 @@ def secondary_witnesses(sources, lemma, bound, gloss_bound, add, report, *,
                 )
                 found, reason = literal_ukreng_glosses(
                     row, text, lemma, partition_choice=choice, require_pronoun=require_pronoun_ukreng,
+                    possessive_genitive=possessive_genitive,
                 )
                 if not found:
                     report(field, source, reason, 1, locator)
@@ -817,7 +822,8 @@ def _slice_ukreng_roman_partition(body: str, partition: str) -> str | None:
     return None
 
 
-def literal_ukreng_glosses(row, text, lemma, *, partition_choice=None, require_pronoun=False):
+def literal_ukreng_glosses(row, text, lemma, *, partition_choice=None, require_pronoun=False,
+                           possessive_genitive=False):
     """Read literal glosses only inside the exact captured, unsplit article (or reviewed Roman partition)."""
     article = meanings.SOURCE_TAIL.sub("", text)
     head, _, body = article.partition(" ")
@@ -847,6 +853,9 @@ def literal_ukreng_glosses(row, text, lemma, *, partition_choice=None, require_p
             continue
         if re.match(r"^(?:\d+\)|\([А-Яа-яЄєІіЇїҐґ])", seg):
             in_idiom = False
+        if possessive_genitive and re.match(r"^\(знах\.\s*відм\.\)", seg):
+            in_idiom = True
+            continue
         if in_idiom:
             continue
         if "—" in seg:
@@ -1059,8 +1068,9 @@ def card_values(sources, lemma, target, register, puls_rows, unique_card, ulif_a
                     common=common_target, vts_anchor=vts_anchor, definition_entry=definition_entry,
                     target_rows=target_rows, same_target_entries=same_target_entries,
                     pronoun_bound=pronoun_bound, singleton_vesum=len(vesum_rows) == 1)
+    possessive_genitive = False
     if not any(value["field"] == "definition_uk" for value in values):
-        possessive_genitive_subentry(sources, lemma, target_rows, add)
+        possessive_genitive = bool(possessive_genitive_subentry(sources, lemma, target_rows, add))
     if not any(value["field"] == "stress" and value["source_id"] == "sum20" for value in values):
         report("stress", "sum20", "no_bound_stressed_headword")
     unambiguous = len(vesum_rows) == len(homonyms) == 1 and entry_id is not None
@@ -1089,12 +1099,14 @@ def card_values(sources, lemma, target, register, puls_rows, unique_card, ulif_a
     common = not any("prop" in row["tags"].split(":") for row in citation)
     sources._use(f"projection:puls:{lemma}", puls_rows)
     puls_witnesses(puls_rows, lemma, spelling_bound, citation, add, report)
-    entry_witnesses(sources, lemma, unambiguous, spelling_bound if common else unambiguous,
+    entry_witnesses(sources, lemma, unambiguous,
+                    (spelling_bound and not same_target_spelling) if common else unambiguous,
                     "pron" if is_pronoun_target else pos, add, report)
-    if ukreng_partition_choice or pronoun_bound:
+    if ukreng_partition_choice or pronoun_bound or possessive_genitive:
         secondary_witnesses(sources, lemma, unambiguous, spelling_bound and common, add, report,
                             ukreng_partition_choice=ukreng_partition_choice,
-                            require_pronoun_ukreng=pronoun_bound)
+                            require_pronoun_ukreng=pronoun_bound,
+                            possessive_genitive=possessive_genitive)
     else:
         secondary_witnesses(sources, lemma, unambiguous, spelling_bound and common, add, report)
     keys = [(value["field"], value["source_id"], value["locator"], value["source_key"]) for value in values]
@@ -1390,6 +1402,17 @@ def load_pilot_sense_choices(root):
                 or type(item.get("vesum_entry_id")) is not int
                 or type(item.get("sense_number")) is not int or item["sense_number"] < 1):
             raise Refusal("malformed_pilot_sense_choice")
+        if "example_choices" in item:
+            ex_choices = item["example_choices"]
+            if (not isinstance(ex_choices, list) or not ex_choices or len(ex_choices) > examples.MAX_EXAMPLES):
+                raise Refusal("malformed_pilot_example_choice")
+            seen_locs = set()
+            for ex_item in ex_choices:
+                if (not isinstance(ex_item, dict)
+                        or not all(isinstance(ex_item.get(k), str) and ex_item[k] for k in ("locator", "expected_text"))
+                        or ex_item["locator"] in seen_locs):
+                    raise Refusal("malformed_pilot_example_choice")
+                seen_locs.add(ex_item["locator"])
         key = (item["card_id"], item["lemma"], item["vesum_entry_id"])
         if key in sense_by_card:
             raise Refusal(f"duplicate_pilot_sense_choice:{item['card_id']}")
@@ -1531,11 +1554,17 @@ def assemble_population(targets, gaps, inputs, atlas, register, inventory_sha256
         if holds == ["required_examples"]:
             target_rows = [row for row in inputs.vesum_forms(lemma) if row["entry_id"] == target]
             choice_key = (card_id, lemma, target)
+            sense_choice = sense_choices.get(choice_key)
+            ex_choices = (
+                {item["locator"]: item["expected_text"] for item in sense_choice.get("example_choices", ())}
+                if sense_choice is not None else {}
+            )
             example_gaps[card_id] = examples.ExampleGap(
                 lemma, target, target_rows[0]["pos"],
                 frozenset(normalize_evidence_form(row["word_form"]) for row in target_rows),
-                examples.bound_senses(values, VTS, inputs, sense_choice=sense_choices.get(choice_key)),
+                examples.bound_senses(values, VTS, inputs, sense_choice=sense_choice),
                 reading_choices=reading_choices.get(choice_key, {}),
+                example_choices=ex_choices,
             )
         projection_rows.append((card_id, card, lemma, target, entries, values, observations, holds))
 
