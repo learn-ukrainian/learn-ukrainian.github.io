@@ -56,6 +56,27 @@ SELECTED = [
 ]
 
 
+@pytest.mark.parametrize("word_id", ["W-232", "W-278"])
+def test_pilot_candidate_requires_the_possessive_vesum_entry(monkeypatch, word_id):
+    head = "fixture"
+    monkeypatch.setattr(projection, "PILOT_CITATION_TAGS", {
+        word_id: "adj:m:v_naz:nv:pron:pos",
+    })
+    words = [{"id": word_id, "lemma": head, "entry": {"source": "vesum", "entry_id": 41}}]
+    readings = [
+        {"entry_id": 17, "word_form": head, "tags": "noun:unanim:m:v_rod:pron:pers:3"},
+        {"entry_id": 41, "word_form": head, "tags": "adj:m:v_naz:nv:pron:pos"},
+    ]
+    inputs = SimpleNamespace(vesum_forms=lambda lemma: readings if lemma == head else [])
+    targets = {}
+    projection.add_pilot_candidates(targets, words, inputs)
+    assert [(card["lemma"], card["entry_ids"]) for card in targets.values()] == [(head, {41})]
+
+    words[0]["entry"]["entry_id"] = 17
+    with pytest.raises(Refusal, match=f"pilot_word_entry_mismatch:{word_id}"):
+        projection.add_pilot_candidates({}, words, inputs)
+
+
 def test_full_data_refuses_pos_matching_paradigm_mismatched_entry():
     slot = ("v_rod", "s")
     homonym = {"head": "test-head", "aspect": None, "candidates": [41],
