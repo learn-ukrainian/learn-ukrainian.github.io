@@ -199,7 +199,10 @@ def test_worktrees_swallows_timeout(monkeypatch, tmp_path):
     """A timeout on git worktree list becomes an error string, not a 500."""
     import subprocess
 
-    def raises_timeout(*_a, **_kw):
+    probed: list[Path] = []
+
+    def raises_timeout(*_a, **kw):
+        probed.append(kw["cwd"])
         raise subprocess.TimeoutExpired(cmd=["git"], timeout=2.0)
 
     # Its own checkout root gives this test its own cached snapshot.
@@ -207,6 +210,8 @@ def test_worktrees_swallows_timeout(monkeypatch, tmp_path):
     monkeypatch.setattr(worktrees_router.subprocess, "Popen", raises_timeout)
 
     resp = client.get("/api/worktrees")
+    # Real git fails in this non-repository with the same body: prove the fault ran.
+    assert probed.count(tmp_path) == 1
     assert resp.status_code == 200
     body = resp.json()
     assert body["worktrees"] == []
@@ -214,13 +219,19 @@ def test_worktrees_swallows_timeout(monkeypatch, tmp_path):
 
 
 def test_worktrees_missing_git_binary_degrades(monkeypatch, tmp_path):
-    def raises_not_found(*_a, **_kw):
+    probed: list[Path] = []
+
+    def raises_not_found(*_a, **kw):
+        probed.append(kw["cwd"])
         raise FileNotFoundError("git not found")
 
     monkeypatch.setattr(api_main.app.state, "ctx", api_main.app.state.ctx.with_roots(live_repo_root=tmp_path))
     monkeypatch.setattr(worktrees_router.subprocess, "Popen", raises_not_found)
 
-    body = client.get("/api/worktrees").json()
+    resp = client.get("/api/worktrees")
+    assert probed.count(tmp_path) == 1
+    assert resp.status_code == 200
+    body = resp.json()
     assert body["worktrees"] == []
     assert body["error"] == "git worktree list failed"
 
