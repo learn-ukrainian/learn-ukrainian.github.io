@@ -116,14 +116,14 @@ The `values[]` items and the facets they carry:
 
 | Preview value key or facet | v1 target | Disposition |
 | --- | --- | --- |
-| `field` | `assertion.field` (free string) and the `card_field_name`/`sense_field_name` enums (380–411) | needs-transform. `gloss_en` is card-level in v2: v1 card field `english_gloss` or sense field `gloss_en`. `heritage` maps to `heritage_status`. `etymology`, `phraseology`, `proverbs`, `wiki_reference` and `soviet_colonization_context` have no materialised field name, so they can only be assertions |
+| `field` | `assertion.field` (free string) and the `card_field_name`/`sense_field_name` enums (380–411) | needs-transform. `gloss_en` is card-level in v2: v1 card field `english_gloss` or sense field `gloss_en`. `heritage` maps to `heritage_status`. For `etymology`, `phraseology`, `proverbs`, `wiki_reference` and `soviet_colonization_context` the disposition is **no-v1-home**. The schema accepts any string as `assertion.field` (629–631), but `word_card_resolver._recompute` (`word_card_resolver.py:323–333`) turns every card- or sense-subject assertion into a `fields` entry. The `propertyNames` enums (155–157, 474–476) then reject the card. `word_card_assertion_check.FACET_CAPABILITIES` (17–28) also has no capability for these names. Carrying them needs a schema, resolver and checker change. The v1 home for Soviet contrast evidence is the sense field `russification_exposed` (408) |
 | `source_id` | `assertion.source_id` | mapped. It must resolve in `docs/sources/permissions-register.yaml` |
 | `source_label` | `licence_ref.register_source_id`/`register_version` | needs-transform. The label is display text |
-| `locator` (store table and row, for example `forms_all:entry:<id>/pos`) | `assertion.locator` | needs-transform. v1 uses the receipt locator, payload pointer and span (`a1_word_cards.py:454`) |
+| `locator` (store table and row, for example `forms_all:entry:<id>/pos`) | `assertion.locator` | needs-transform. v1 uses the receipt locator, payload pointer and span (`a1_word_cards.py:453`) |
 | `value` | `assertion.value` | mapped. Both are verbatim extracts |
 | `scope` (`entry`, `slot`, `source_sense`, `source_group`, `context`) | `subject.kind` plus `mapping.basis`. `source_sense` needs an allocated `sense_id` (`sense`, 412–486) | needs-transform |
 | `source_key` | `senses[].sense_map[].source_sense_key`, paradigm slot keys | needs-transform |
-| none | `assertion_id`, `value_norm`, `snapshot_id`, `extraction_version`, `extraction_confidence`, `producer`, `review`, `licence_ref`, `status`, `source_record_id` (required list 588–603) | v1-required-but-no-producer on the preview path. The slice extractor produces them from claims (`a1_word_cards.py:450–462`) |
+| none | `assertion_id`, `value_norm`, `snapshot_id`, `extraction_version`, `extraction_confidence`, `producer`, `review`, `licence_ref`, `status` (required list 588–603), and `source_record_id` (optional in the schema at 762, but required on the slice path by `check_assertion`, `word_card_assertion_check.py:351`) | v1-required-but-no-producer on the preview path. The slice extractor produces them from claims (`a1_word_cards.py:450–462`) |
 
 ### Every v1 required property
 
@@ -184,8 +184,8 @@ version 2.
    remains. `verify_certification_receipt` (891–900) replays the receipt at
    export time; a copied status is refused.
 4. **Inputs an A1 cohort lacks today.** No spec v2 instance and no receipt of
-   any version are tracked. The ledger is empty. The holds that
-   `_evaluate_code_first` raises without each input:
+   any version are tracked. The ledger is empty. What
+   `_evaluate_code_first` does without each input:
 
    | Missing input | Hold | Who supplies it |
    | --- | --- | --- |
@@ -196,7 +196,8 @@ version 2.
    | `mechanics_receipt` (`word-card-mechanics-acceptance.v1`) | `missing_mechanics_receipt` | Independent accepting actor |
    | Human residual audit decisions | `audit_status` other than `HUMAN_AUDIT_ACCEPTED` (`word_card_human_audit.py:160`) | Project owner (reviewer of record, certification-spec.md § Human residual audit) |
    | Per-card `code_first_prerequisites` and `dataset` approval | `…_not_steward_admitted`, export refusal | Steward |
-   | Retained slice Sources bundles (the `sources` reference of each batch) | Spec cannot be written; rebuild comparison fails | Atlas. They were not found at the documented `batch_state/a1*/` locations on this host. Their whereabouts are unverified |
+   | Non-nullable spec references: each batch's `assembly` and `sources` (335), and `original50_selection` and `original50_input` (340) | No hold. Evaluation raises before any receipt exists: `evaluate_a1_assertions` rebuilds each batch, and `_evaluate_code_first` dereferences both original50 files for `make_packet` (651–653) | Atlas. None of these files is tracked: the original50 pair is pinned only by digest (371–372). The slice Sources bundles were not found at the documented `batch_state/a1*/` locations on this host. Where any of them is kept is unverified |
+   | Unchanged original50 card versions and captured sources | `original50_source_or_version_unresolved` (657–659). `_native50_scope` refuses `original50_membership_version_or_source_changed` (375–386) | Atlas. A cohort rebuilt under new card versions cannot satisfy the pinned original50 |
 
 5. **Sources-qualified review.** #11943 AC-07 requires an independent
    cross-family Ukrainian reviewer using the Sources tools on a held-out
@@ -230,9 +231,9 @@ issue. The receipt v2 search returned only the #6321 epic.
 | G5 | No mechanics acceptance receipt | open-model-data | #12658 |
 | G6 | No removal snapshots (overlay, suppressions) | open-model-data | #8980 |
 | G7 | No human residual audit decisions | project owner via steward | #12658 AC6 |
-| G8 | Slice Sources bundles not at their documented locations | Atlas | #12638 AC-01 |
+| G8 | The non-nullable spec inputs are untracked: the five slice Sources bundles (not at their documented locations) and the `original50_selection`/`original50_input` files (digest pins only) | Atlas | #12638 AC-01, #11943 AC-07 |
 | G9 | 488 preview cards (27 complete) have no allocated identity; the spec enum admits only `slice2`–`slice6`; `population` reads only slices 2–6 (1005) | Atlas | #11943 AC-02 |
-| G10 | No A1 v1 producer for relations, etymology, heritage, proverbs or wiki reference | Atlas | #11943, #12288 |
+| G10 | No A1 v1 producer for relations, etymology, heritage, proverbs or wiki reference. Five preview facets also have no v1 field name, so carrying them needs a schema, resolver and checker change (see the field map) | Atlas; the schema change needs designated approval | #11943, #12288 |
 | G11 | Preview records live-read digests, not retained source records | Atlas | #11943 |
 | G12 | Two slice-1 pilot cards depend on the legacy `rules-v1` path | Atlas | #11627 |
 | G13 | Implementation fingerprint covers all of `scripts/atlas/*.py`, so active A1 card work invalidates any freeze | open-model-data with Atlas | #12658 |
@@ -265,7 +266,7 @@ grants no approval and writes nothing to the ledger.
 1. The command refuses a spec whose `frozen` block does not match the current
    implementation, rules or inputs. It refuses a supplied evaluation argument,
    and refuses output paths inside the repository.
-2. Run on slices 2–6, it produces a receipt whose status is `HELD`. The
+2. Run on slices 2–6 once the G8 inputs exist, it produces a receipt whose status is `HELD`. The
    printed summary lists each hold code from the table above that applies,
    and the exporter still refuses every card.
 3. Existing certification and exporter tests pass, and Ruff is clean.
@@ -281,8 +282,12 @@ gate.
 
 **Dependencies.**
 
-- G8: the five slice Sources bundles must be located. If they are lost, the
-  cohort must be rebuilt under new fingerprints.
+- G8: the five slice Sources bundles and the `original50_selection` and
+  `original50_input` files must be located and match their pins. Without them,
+  the command cannot produce even a `HELD` receipt. If the bundles are lost,
+  the rebuilt cohort gets new card versions, and the pinned original50 then
+  holds (`original50_source_or_version_unresolved`). Recovering from that is a
+  new evidence decision, outside this packet.
 - G13: the live A1 child's paths (`scripts/atlas/a1_card_*.py`,
   `word_card_meanings.py`, `word_card_sources.py`) must be quiet while the
   spec is frozen.
