@@ -10,7 +10,7 @@ from functools import lru_cache
 from scripts.atlas import word_card_assembly as assembly
 from scripts.atlas import word_card_assertion_check as checker
 from scripts.atlas import word_card_sources as src
-from scripts.atlas.a1_card_receipts import canonical
+from scripts.atlas.a1_card_receipts import Refusal, canonical
 from scripts.atlas.allocate_pilot_identities import label_pos
 from scripts.audit.generate_sentence_inventory import UK_TOKEN_RE, WORKSHEET_RE
 from scripts.rag.word_identity import normalize_evidence_form
@@ -81,15 +81,42 @@ class ExampleGap:
     # The count accounts for all rejected candidates. The first locator
     # lets a reviewer retrieve an exact example of each refusal class.
     attempts: dict = field(default_factory=dict)
+    reading_choices: dict[str, dict] = field(default_factory=dict)
+    example_choices: dict[str, str] = field(default_factory=dict)
 
     def report(self, source, reason, locator=None):
         count, first = self.attempts.get((source, reason), (0, locator))
         self.attempts[source, reason] = (count + 1, first)
 
 
-def bound_senses(values, vts_source, inputs):
+def bound_senses(values, vts_source, inputs, *, sense_choice=None):
     """Read the sense boundary of the admitted entry, without aligning dictionaries."""
     definitions = [row for row in values if row["field"] == "definition_uk"]
+    if sense_choice is not None:
+        source_id = sense_choice["source_id"]
+        source_entry = sense_choice["source_entry"]
+        source_key = sense_choice["source_key"]
+        sense_num = sense_choice["sense_number"]
+        prefix = sense_choice["definition_prefix"]
+        matches = []
+        for row in definitions:
+            if (row["source_id"] != source_id or row["source_key"] != source_key
+                    or source_entry not in row["locator"]):
+                continue
+            if source_id == vts_source:
+                marker = f"{sense_num}》 {prefix}"
+                pos = row["value"].find(marker)
+                if pos >= 0:
+                    next_sense = re.search(rf"\b{sense_num + 1}》", row["value"][pos + len(marker):])
+                    end = pos + len(marker) + next_sense.start() if next_sense else len(row["value"])
+                    matches.append({**row, "register_text": row["value"][pos:end]})
+                elif sense_num == 1 and "》" not in row["value"] and prefix in row["value"]:
+                    matches.append(row)
+            elif row["value"].startswith(prefix):
+                matches.append(row)
+        if len(matches) != 1:
+            raise Refusal(f"pilot_sense_choice_unmatched:{sense_choice.get('card_id')}")
+        return (matches[0],)
     official = [row for row in definitions if row["source_id"] == "sum20"]
     if official:
         if len(official) != 1:
@@ -192,7 +219,7 @@ def self_contained_question(analyses):
     return not (points_to_context or asks_for_missing_context)
 
 
-def refusal(text, tokens, gap, readings, puls_by_word, *, register=""):
+def refusal(text, tokens, gap, readings, puls_by_word, *, register="", token_readings=None):
     """Require one exact target reading and elementary support for the surrounding words."""
     if len(tokens) > MAX_WORDS:
         return "example exceeds word limit"
@@ -214,6 +241,20 @@ def refusal(text, tokens, gap, readings, puls_by_word, *, register=""):
             rows = [row for row in rows if row["word_form"].islower() == word.islower()
                     and row["word_form"].isupper() == word.isupper()]
         analyses.append(rows)
+    if token_readings:
+        for item in token_readings:
+            idx = item["token_index"]
+            if not (0 <= idx < len(tokens)) or tokens[idx] != item["surface"]:
+                return "example reading choice mismatch"
+            narrowed = [
+                row for row in analyses[idx]
+                if (row["entry_id"], row["lemma"], row["pos"]) == (
+                    item["vesum_entry_id"], item["lemma"], item["pos"],
+                )
+            ]
+            if not narrowed:
+                return "example reading choice unattested"
+            analyses[idx] = narrowed
     if len(tokens[0]) == 1 and tokens[1][0].isupper() and not analyses[1]:
         return "example needs context or is not a complete sentence"
     target = (gap.entry_id, gap.lemma, gap.pos)
@@ -308,7 +349,8 @@ def search_corpora(gaps, inputs, register, books, puls_by_word):
         )
         waiting = []
         for gap in gaps:
-            if len(gap.values) < MAX_EXAMPLES:
+            target_count = len(gap.example_choices) if gap.example_choices else MAX_EXAMPLES
+            if len(gap.values) < target_count:
                 waiting.append(gap)
             elif source != TEXTBOOKS:
                 gap.report(source, "filled from preferred source")
@@ -340,17 +382,28 @@ def search_corpora(gaps, inputs, register, books, puls_by_word):
                 matching = set().union(*(by_form.get(form, ()) for form in forms))
                 for index in sorted(matching):
                     gap = waiting[index]
-                    if len(gap.values) == MAX_EXAMPLES:
+                    target_count = len(gap.example_choices) if gap.example_choices else MAX_EXAMPLES
+                    if len(gap.values) == target_count:
                         continue
                     found.add(index)
                     locator = f"{table}:{row['source_file']}:{row['chunk_id']}:{row['id']} [text:{start}:{end}]"
+                    if gap.example_choices and locator not in gap.example_choices:
+                        continue
                     if any(forms == tuple(map(normalize_evidence_form, UK_TOKEN_RE.findall(item["value"])))
                            for item in gap.values):
                         gap.report(source, "duplicate source sentence", locator)
                         continue
-                    register_text = " ".join(sense["value"] for sense in gap.senses)
-                    reason = ("example needs context or is not a complete sentence" if needs_context else
-                              refusal(text, tokens, gap, readings, puls_by_word, register=register_text))
+                    register_text = " ".join(sense.get("register_text", sense["value"]) for sense in gap.senses)
+                    reading_choice = gap.reading_choices.get(locator)
+                    if gap.example_choices and text != gap.example_choices[locator]:
+                        reason = "example choice text mismatch"
+                    elif reading_choice is not None and text != reading_choice["expected_text"]:
+                        reason = "example reading choice mismatch"
+                    else:
+                        token_readings = reading_choice["token_readings"] if reading_choice is not None else None
+                        reason = ("example needs context or is not a complete sentence" if needs_context else
+                                  refusal(text, tokens, gap, readings, puls_by_word, register=register_text,
+                                          token_readings=token_readings))
                     if reason:
                         gap.report(source, reason, locator)
                         continue
@@ -371,3 +424,8 @@ def search_corpora(gaps, inputs, register, books, puls_by_word):
         for index, gap in enumerate(waiting):
             if index not in found:
                 gap.report(source, "no source sentence with a VESUM target form")
+    for gap in gaps:
+        if gap.example_choices:
+            matched = {item["locator"] for item in gap.values}
+            if matched != set(gap.example_choices):
+                raise Refusal(f"pilot_example_choice_unmatched:{gap.lemma}")

@@ -1,0 +1,367 @@
+{
+  "schema_version": "atlas-a1-pilot-sense-choices.v1",
+  "purpose": "Reviewed sense, bilingual-partition, and homonym-reading disambiguations for A1 position 8 (things-have-gender) where code cannot decide.",
+  "sense_choices": [
+    {
+      "card_id": "wc_n1kd5yjsendz",
+      "lemma": "він",
+      "vesum_entry_id": 60367,
+      "source_id": "sum20_slovnyk_mirror",
+      "source_entry": "sum20_mirror_articles:26323",
+      "sense_number": 1,
+      "source_key": "26323:1",
+      "definition_prefix": "Уживається на означення предмета мовлення, вираженого іменником чоловічого роду однини",
+      "example_choices": [
+        {
+          "locator": "textbooks:2-klas-ukrmova-bolshakova-2019-2:2-klas-ukrmova-bolshakova-2019-2_s0056:80375 [text:559:583]",
+          "expected_text": "Він щодня грає у футбол."
+        },
+        {
+          "locator": "textbooks:4-klas-ukrayinska-mova-kravtsova-2021-1:4-klas-ukrayinska-mova-kravtsova-2021-1_s0132:99723 [text:404:429]",
+          "expected_text": "Він відповів, що не знає."
+        }
+      ]
+    },
+    {
+      "card_id": "wc_c1vmktebvgsd",
+      "lemma": "вона",
+      "vesum_entry_id": 65760,
+      "source_id": "sum20_slovnyk_mirror",
+      "source_entry": "sum20_mirror_articles:20332",
+      "sense_number": 1,
+      "source_key": "20332:1",
+      "definition_prefix": "Уживається на позначення предмета мовлення, вираженого іменником жіночого роду однини"
+    },
+    {
+      "card_id": "wc_z437naq20d94",
+      "lemma": "воно",
+      "vesum_entry_id": 65771,
+      "source_id": "sum20_slovnyk_mirror",
+      "source_entry": "sum20_mirror_articles:20334",
+      "sense_number": 1,
+      "source_key": "20334:1",
+      "definition_prefix": "Уживається на позначення предмета мовлення, вираженого іменником середнього роду однини"
+    },
+    {
+      "card_id": "wc_c2wqq0y4tdf3",
+      "lemma": "мій",
+      "vesum_entry_id": 202885,
+      "source_id": "sum20_slovnyk_mirror",
+      "source_entry": "sum20_mirror_articles:56640",
+      "sense_number": 1,
+      "source_key": "56640:1",
+      "definition_prefix": "Займ. присв. до я².",
+      "example_choices": [
+        {
+          "locator": "literary_texts:ukrlib-andrukhovych:e27925aa_c0079:518 [text:1737:1758]",
+          "expected_text": "Прочитали мою книжку."
+        },
+        {
+          "locator": "literary_texts:ukrlib-dovzhenko:ef49f1cc_c0051:4150 [text:673:695]",
+          "expected_text": "Ти повторив мої слова."
+        }
+      ]
+    },
+    {
+      "card_id": "wc_4m61x36fvpyg",
+      "lemma": "твій",
+      "vesum_entry_id": 382533,
+      "source_id": "sum20_slovnyk_mirror",
+      "source_entry": "sum20_mirror_articles:138041",
+      "sense_number": 1,
+      "source_key": "138041:1",
+      "definition_prefix": "Займ. присв. до ти."
+    },
+    {
+      "card_id": "candidate-6462930d70f56a4bf049",
+      "lemma": "наш",
+      "vesum_entry_id": 226424,
+      "source_id": "sum20_slovnyk_mirror",
+      "source_entry": "sum20_mirror_articles:63547",
+      "sense_number": 1,
+      "source_key": "63547:1",
+      "definition_prefix": "Який належить нам, яким ми користуємося."
+    },
+    {
+      "card_id": "candidate-82f4456c3296f88b1104",
+      "lemma": "ваш",
+      "vesum_entry_id": 35684,
+      "source_id": "sum20_slovnyk_mirror",
+      "source_entry": "sum20_mirror_articles:11774",
+      "sense_number": 1,
+      "source_key": "11774:1",
+      "definition_prefix": "Який належить вам, яким ви користуєтеся."
+    },
+    {
+      "card_id": "wc_7je4p6gv77tg",
+      "lemma": "книжка",
+      "vesum_entry_id": 168709,
+      "source_id": "sum20_slovnyk_mirror",
+      "source_entry": "sum20_mirror_articles:42080",
+      "sense_number": 1,
+      "source_key": "42080:1",
+      "definition_prefix": "Зброшурована в одне ціле й оправлена певна кількість друкованих або рукописних аркушів."
+    },
+    {
+      "card_id": "wc_9fhkdaedphth",
+      "lemma": "телефон",
+      "vesum_entry_id": 383748,
+      "source_id": "sum20_slovnyk_mirror",
+      "source_entry": "sum20_mirror_articles:138414",
+      "sense_number": 1,
+      "source_key": "138414:1",
+      "definition_prefix": "Електричний апарат для приймання та передавання звуку на відстані",
+      "example_choices": [
+        {
+          "locator": "literary_texts:ukrlib-kalynets:9f0c9b95_c0058:14302 [text:1962:1999]",
+          "expected_text": "Господар приніс додому новий телефон."
+        },
+        {
+          "locator": "literary_texts:ukrlib-vyshnya:c9c53a67_c0051:43496 [text:1026:1044]",
+          "expected_text": "Дзвонили телефони."
+        }
+      ]
+    },
+    {
+      "card_id": "wc_fd7d7wa6rn62",
+      "lemma": "шафа",
+      "vesum_entry_id": 423467,
+      "source_id": "sum20_slovnyk_mirror",
+      "source_entry": "sum20_mirror_articles:158835",
+      "sense_number": 1,
+      "source_key": "158835:1",
+      "definition_prefix": "Рід великих меблів, що мають форму високого ящика з дверцятами"
+    },
+    {
+      "card_id": "candidate-404f20a5d14c7d908ec3",
+      "lemma": "ґудзик",
+      "vesum_entry_id": 87007,
+      "source_id": "vts_busel_slovnyk_me",
+      "source_entry": "slovnyk_me_entries:id:13180",
+      "sense_number": 1,
+      "source_key": "article",
+      "definition_prefix": "Предмет, перев. круглої форми, що служить застібкою в одязі"
+    },
+    {
+      "card_id": "wc_x659asbnjbfj",
+      "lemma": "дзеркало",
+      "vesum_entry_id": 94974,
+      "source_id": "vts_busel_slovnyk_me",
+      "source_entry": "slovnyk_me_entries:id:2060",
+      "sense_number": 1,
+      "source_key": "article",
+      "definition_prefix": "Відшліфована поверхня, що відображає предмети, які перед нею знаходяться"
+    },
+    {
+      "card_id": "wc_wmqrn30c224z",
+      "lemma": "ручка",
+      "vesum_entry_id": 348397,
+      "source_id": "vts_busel_slovnyk_me",
+      "source_entry": "slovnyk_me_entries:id:10424",
+      "sense_number": 3,
+      "source_key": "article",
+      "definition_prefix": "Прилад для писання."
+    },
+    {
+      "card_id": "wc_9dxss4qn8h3d",
+      "lemma": "лампа",
+      "vesum_entry_id": 184106,
+      "source_id": "sum20_slovnyk_mirror",
+      "source_entry": "sum20_mirror_articles:48439",
+      "sense_number": 1,
+      "source_key": "48439:1",
+      "definition_prefix": "Прилад для освітлення, що має різний вигляд і різну будову."
+    },
+    {
+      "card_id": "wc_veegp1dr41hd",
+      "lemma": "стіл",
+      "vesum_entry_id": 373931,
+      "source_id": "sum20_slovnyk_mirror",
+      "source_entry": "sum20_mirror_articles:134865",
+      "sense_number": 1,
+      "source_key": "134865:1",
+      "definition_prefix": "Вид меблів у вигляді горизонтально укріпленої на ніжках широкої дошки"
+    },
+    {
+      "card_id": "candidate-1964da3e87bb4d91e660",
+      "lemma": "олівець",
+      "vesum_entry_id": 252996,
+      "source_id": "sum20_slovnyk_mirror",
+      "source_entry": "sum20_mirror_articles:74934",
+      "sense_number": 1,
+      "source_key": "74934:1",
+      "definition_prefix": "Тоненька паличка графіту або сухої фарби у дерев'яній оправі, якою пишуть, креслять, малюють."
+    },
+    {
+      "card_id": "candidate-de419de5ea984007fe5e",
+      "lemma": "його",
+      "vesum_entry_id": 157469,
+      "source_id": "sum20_slovnyk_mirror",
+      "source_entry": "sum20_mirror_articles:26323",
+      "sense_number": 2,
+      "source_key": "26323:2",
+      "definition_prefix": "Уживається в значенні присвійного займенника."
+    },
+    {
+      "card_id": "wc_f88pcfwnvwr4",
+      "lemma": "ліжко",
+      "vesum_entry_id": 187738,
+      "source_id": "sum20_slovnyk_mirror",
+      "source_entry": "sum20_mirror_articles:50797",
+      "sense_number": 1,
+      "source_key": "50797:1",
+      "definition_prefix": "Признач. для лежання меблі у вигляді рами на ніжках з двома спинками"
+    },
+    {
+      "card_id": "wc_m5tzc8t3ck7z",
+      "lemma": "вікно",
+      "vesum_entry_id": 59992,
+      "source_id": "vts_busel_slovnyk_me",
+      "source_entry": "slovnyk_me_entries:id:1255",
+      "sense_number": 1,
+      "source_key": "article",
+      "definition_prefix": "Отвір для світла й повітря в стіні приміщення"
+    },
+    {
+      "card_id": "candidate-f3afff7eedf4799b6d7c",
+      "lemma": "її",
+      "vesum_entry_id": 157322,
+      "source_id": "sum20_slovnyk_mirror",
+      "source_entry": "sum20_mirror_articles:20332",
+      "sense_number": 2,
+      "source_key": "20332:2",
+      "definition_prefix": "Уживається у значенні присвійного займенника."
+    }
+  ],
+  "ukreng_partition_choices": [
+    {
+      "card_id": "wc_7je4p6gv77tg",
+      "lemma": "книжка",
+      "vesum_entry_id": 168709,
+      "source_locator": "slovnyk_me_entries:60214",
+      "partition": "I",
+      "evidence": "Partition I ('book') corresponds to A1 noun sense 1 (sum20_mirror_articles:42080 sense 1); partition II ('анат. third stomach; omasum, psalterium') is anatomical."
+    }
+  ],
+  "example_reading_choices": [
+    {
+      "card_id": "candidate-9e32cda4c56772615473",
+      "lemma": "рюкзак",
+      "vesum_entry_id": 348457,
+      "example_locator": "textbooks:1-klas-matematyka-lystopad-2025:1-klas-matematyka-lystopad-2025_s0068:67908 [text:492:532]",
+      "expected_text": "Допоможи хлопчикові вибрати його рюкзак.",
+      "token_readings": [
+        {
+          "token_index": 1,
+          "surface": "хлопчикові",
+          "vesum_entry_id": 413005,
+          "lemma": "хлопчик",
+          "pos": "noun"
+        },
+        {
+          "token_index": 3,
+          "surface": "його",
+          "vesum_entry_id": 157469,
+          "lemma": "його",
+          "pos": "adj"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_9dxss4qn8h3d",
+      "lemma": "лампа",
+      "vesum_entry_id": 184106,
+      "example_locator": "literary_texts:ukrlib-yanovsky:f48a7d09_c0083:43744 [text:972:1008]",
+      "expected_text": "Світять електричні лампи під стелею.",
+      "token_readings": [
+        {
+          "token_index": 3,
+          "surface": "під",
+          "vesum_entry_id": 277007,
+          "lemma": "під",
+          "pos": "prep"
+        }
+      ]
+    },
+    {
+      "card_id": "candidate-3dc08cc6d9d0d5d58385",
+      "lemma": "ноутбук",
+      "vesum_entry_id": 241414,
+      "example_locator": "textbooks:1-klas-bukvar-zaharijchuk-2025-1:1-klas-bukvar-zaharijchuk-2025-1_s0047:67664 [text:338:381]",
+      "expected_text": "Ноутбук став для дівчинки найкращим другом.",
+      "token_readings": [
+        {
+          "token_index": 1,
+          "surface": "став",
+          "vesum_entry_id": 372527,
+          "lemma": "стати",
+          "pos": "verb"
+        }
+      ]
+    },
+    {
+      "card_id": "candidate-de419de5ea984007fe5e",
+      "lemma": "його",
+      "vesum_entry_id": 157469,
+      "example_locator": "textbooks:1-klas-matematyka-lystopad-2025:1-klas-matematyka-lystopad-2025_s0116:67956 [text:181:201]",
+      "expected_text": "Покажи його будинок.",
+      "token_readings": [
+        {
+          "token_index": 1,
+          "surface": "його",
+          "vesum_entry_id": 157469,
+          "lemma": "його",
+          "pos": "adj"
+        }
+      ]
+    },
+    {
+      "card_id": "candidate-de419de5ea984007fe5e",
+      "lemma": "його",
+      "vesum_entry_id": 157469,
+      "example_locator": "textbooks:3-klas-ukrainska-mova-savchenko-2020-2:3-klas-ukrainska-mova-savchenko-2020-2_s0021:81535 [text:864:882]",
+      "expected_text": "Це буде його план.",
+      "token_readings": [
+        {
+          "token_index": 2,
+          "surface": "його",
+          "vesum_entry_id": 157469,
+          "lemma": "його",
+          "pos": "adj"
+        }
+      ]
+    },
+    {
+      "card_id": "candidate-f3afff7eedf4799b6d7c",
+      "lemma": "її",
+      "vesum_entry_id": 157322,
+      "example_locator": "textbooks:9-klas-zarubizhna-literatura-kovbasenko-2026:9-klas-zarubizhna-literatura-kovbasenko-2026_s0129:99018 [text:378:397]",
+      "expected_text": "Це був дім її мрії.",
+      "token_readings": [
+        {
+          "token_index": 3,
+          "surface": "її",
+          "vesum_entry_id": 157322,
+          "lemma": "її",
+          "pos": "adj"
+        }
+      ]
+    },
+    {
+      "card_id": "candidate-f3afff7eedf4799b6d7c",
+      "lemma": "її",
+      "vesum_entry_id": 157322,
+      "example_locator": "textbooks:9-klas-zarubizhna-literatura-kovbasenko-2026:9-klas-zarubizhna-literatura-kovbasenko-2026_s0489:99378 [text:854:869]",
+      "expected_text": "Прийшов її час.",
+      "token_readings": [
+        {
+          "token_index": 1,
+          "surface": "її",
+          "vesum_entry_id": 157322,
+          "lemma": "її",
+          "pos": "adj"
+        }
+      ]
+    }
+  ]
+}

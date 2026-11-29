@@ -265,12 +265,47 @@ def headword_ulif_stress(homonyms, target, lemma, vesum_stress, foreign_ulif, *,
     return (head, locator), None, ()
 
 
+EXTRA_PROPER_GLOSS_MARKERS = (
+    "область", "озеро", "псевдонім", "місцевість", "супутник", "друга назва",
+)
+
+
 def separate_proper_name(homonym, lemma):
     """A different-case ULIF name with no candidate VESUM entry for this spelling."""
     head, row = homonym["head"], homonym["row"]
-    return (lemma.islower() and homonym["candidates"] == [] and not homonym["reason"]
-            and src.unstressed(head) != lemma
-            and is_proper_name(row["grammatical_label"], head, row["sense_gloss"]))
+    if not (lemma.islower() and homonym["candidates"] == [] and not homonym["reason"]
+            and src.unstressed(head) != lemma):
+        return False
+    gloss = row.get("sense_gloss") or ""
+    return (is_proper_name(row["grammatical_label"], head, gloss)
+            or (head[:1].isupper() and any(marker in gloss for marker in EXTRA_PROPER_GLOSS_MARKERS)))
+
+
+def same_target_ulif_entries(homonyms, target, lemma, vesum_stress, foreign_ulif):
+    """Return all authenticated ULIF entries when every target match is a same-stress division of one VESUM entry."""
+    if not homonyms or target is None:
+        return frozenset()
+    if any(not _replayed_headword_ok(entry) for entry in homonyms.values()):
+        return frozenset()
+    if any(entry["candidates"] is None for entry in homonyms.values()):
+        return frozenset()
+    matched = [uid for uid, entry in homonyms.items() if target in entry["candidates"]]
+    if len(matched) < 2:
+        return frozenset()
+    if any(uid in foreign_ulif or homonyms[uid]["candidates"] != [target] for uid in matched):
+        return frozenset()
+    heads = {src.nfc(homonyms[uid]["head"]) for uid in matched}
+    positions = {meanings._ulif_pos(homonyms[uid]["row"]["grammatical_label"]) for uid in matched}
+    if len(heads) != 1 or len(positions) != 1 or None in positions:
+        return frozenset()
+    head = next(iter(heads))
+    if src.unstressed(head) != lemma:
+        return frozenset()
+    if vesum_stress and not vesum_stress.intersection(
+        reading.casefold() for reading in src.stress_forms(head)
+    ):
+        return frozenset()
+    return frozenset(matched)
 
 
 def definition_ulif_entry(homonyms, target, lemma, vesum_stress, foreign_ulif):
@@ -370,13 +405,23 @@ def mirror_definitions(part):
         parsed = json.loads(row["senses_json"])
     except (TypeError, ValueError):
         return []
-    # The staged parse has one article-level sense list, even for pages
-    # containing several numbered homonyms. Only a lone partition owns it.
-    if part["partition"] != "article" or not isinstance(parsed, dict):
+    if not isinstance(parsed, dict):
         return []
     head = parsed.get("headword", "")
-    if not isinstance(head, str) or (head and src.nfc(head.lower()) != part["head"]):
+    if not isinstance(head, str):
         return []
+    if part["partition"] == "article":
+        if head and src.nfc(head.lower()) != part["head"]:
+            return []
+    else:
+        same_partition = bool(head) and src.nfc(head.lower()) == src.nfc(part["partition"].lower())
+        unnumbered_same_lemma = (
+            bool(head)
+            and not any(ch in meanings.SUPERSCRIPTS for ch in part["partition"])
+            and src.unstressed(head).casefold() == src.unstressed(part["head"]).casefold()
+        )
+        if not (same_partition or unnumbered_same_lemma):
+            return []
     senses = parsed.get("senses")
     if not isinstance(senses, list):
         return []
@@ -404,17 +449,30 @@ def mirror_definitions(part):
 
 
 def modern_meanings(sources, lemma, homonyms, entry_id, vesum_stress, add, report, *,
-                    common=False, vts_anchor=None, definition_entry=None, target_rows=()):
+                    common=False, vts_anchor=None, definition_entry=None, target_rows=(),
+                    same_target_entries=frozenset(), pronoun_bound=False, singleton_vesum=False):
     """Bind dictionary partitions to the established ULIF entry.
 
     For ВТС on a common card, a separate proper-name homonym does not compete
     when the incoming ВТС partition preserves exact lowercase spelling.
     ``definition_entry`` is the unique raw-replay-verified ULIF entry matching
     lemma and VESUM target when paradigm slot variants differ.
+    ``same_target_entries`` holds all authenticated same-stress, same-POS ULIF
+    divisions mapping solely to the card's VESUM entry.
+    ``pronoun_bound`` permits binding a unique explicit ``pron`` partition for
+    a singleton VESUM closed-class pronoun when ULIF has no authenticated entry.
     ``vts_anchor`` is the card's replay-verified frozen ULIF entry. It can bind
     a single ВТС partition whose explicit stress and grammar agree with it.
     """
     candidates = meanings.candidates(sources, lemma, a1_rules=True)
+    vts_pron_heads = set()
+    if pronoun_bound:
+        vts_prons = [
+            p for p in candidates.get(VTS, ())
+            if not p["reason"] and p["pos"] == "pron" and src.unstressed(p["head"]).casefold() == lemma.casefold()
+        ]
+        if len(vts_prons) == 1 and src.ACUTE in vts_prons[0]["head"] and len(src.stress_forms(vts_prons[0]["head"])) == 1:
+            vts_pron_heads.add(src.nfc(vts_prons[0]["head"]).casefold())
     for source, parts in candidates.items():
         field = "definition_uk"
         if source == MIRROR_SOURCE_ID and candidates["sum20"]:
@@ -434,8 +492,15 @@ def modern_meanings(sources, lemma, homonyms, entry_id, vesum_stress, add, repor
         competing = {key: value for key, value in homonyms.items() if value["head"]}
         headless = len(competing) != len(homonyms)
         bound = entry_id if entry_id is not None else definition_entry
+        if bound is None and same_target_entries:
+            bound = min(same_target_entries)
         if source == VTS and bound is None and vts_anchor is not None and len(parts) == 1 and src.ACUTE in parts[0]["head"]:
             bound = vts_anchor
+        pronoun_parts = [
+            p for p in parts
+            if not p["reason"] and p["pos"] == "pron" and src.unstressed(p["head"]).casefold() == lemma.casefold()
+        ]
+        allow_stress_variant = bool(singleton_vesum and len(parts) == 1 and bound is not None and not same_target_entries)
         seen = set()
         for part in parts:
             locator = part["locator"]
@@ -448,7 +513,7 @@ def modern_meanings(sources, lemma, homonyms, entry_id, vesum_stress, add, repor
             identities = competing
             if source == VTS and common and src.unstressed(part["head"]) == lemma:
                 identities = {key: value for key, value in competing.items()
-                              if key in {entry_id, definition_entry, vts_anchor}
+                              if key in {entry_id, definition_entry, vts_anchor} | set(same_target_entries)
                               or not separate_proper_name(value, lemma)}
             # The VESUM comment is correspondence evidence only. Its stress
             # spelling cannot itself become a learner-facing stress value.
@@ -463,8 +528,18 @@ def modern_meanings(sources, lemma, homonyms, entry_id, vesum_stress, add, repor
                 reason = ("source_partition_unresolved" if part.get("implicit_head")
                           else "vts_header_genitive_conflicts_with_bound_entry" if bound is not None
                           else None)
-            if not reason and (bound is None or headless
-                               or not meanings.correspondence(part, identities, bound)):
+            pronoun_match = bool(
+                pronoun_bound and bound is None and not same_target_entries
+                and len(pronoun_parts) == 1 and part is pronoun_parts[0]
+            )
+            if not reason and not pronoun_match and (
+                bound is None or headless
+                or not meanings.correspondence(
+                    part, identities, bound,
+                    allow_stress_variant=allow_stress_variant,
+                    allowed_entries=same_target_entries or None,
+                )
+            ):
                 reason = "unbound_partition"
             if reason:
                 report(field, source, reason, 1, locator)
@@ -523,10 +598,13 @@ def modern_meanings(sources, lemma, homonyms, entry_id, vesum_stress, add, repor
                         report(facet, source, "mirror_body_digest_mismatch", 1, locator)
                     continue
                 # A doubly stressed head displays each reading (stress_readings),
-                # so every reading needs the bound ULIF head or VESUM entry.
+                # so every reading needs the bound ULIF head or VESUM entry
+                # (or exact VTS corroboration for ULIF-unavailable pronouns).
                 attested = set(vesum_stress)
                 if bound in homonyms and src.ACUTE in homonyms[bound]["head"]:
                     attested |= {reading.casefold() for reading in src.stress_forms(homonyms[bound]["head"])}
+                if pronoun_match and not attested:
+                    attested |= vts_pron_heads
                 if src.ACUTE not in part["head"]:
                     report("stress", source, "bound_headword_has_no_explicit_stress", 1, locator)
                 elif not {reading.casefold() for reading in src.stress_forms(part["head"])} <= attested:
@@ -558,6 +636,69 @@ def modern_meanings(sources, lemma, homonyms, entry_id, vesum_stress, add, repor
                     source_key=part["partition"])
 
 
+def possessive_genitive_subentry(sources, lemma, target_rows, add):
+    """Bind Mirror stress and possessive sense from the parent personal pronoun for nv:pron:pos lemmas."""
+    if not target_rows or target_rows[0]["pos"] != "adj":
+        return
+    if not all({"nv", "pron", "pos"} <= set(row["tags"].split(":")) for row in target_rows):
+        return
+    parents = list(map(dict, sources.vesum.execute(
+        "SELECT DISTINCT entry_id, lemma, pos, tags FROM forms_all "
+        "WHERE word_form_folded=? AND word_form=? AND tags LIKE '%:v_rod:pron:pers:%' ORDER BY entry_id",
+        (normalize_evidence_form(lemma), lemma),
+    )))
+    sources._use(f"projection:possessive_genitive_parents:{lemma}", parents)
+    parent_lemmas = sorted({row["lemma"] for row in parents})
+    if not parent_lemmas:
+        return
+    stresses, defs = [], []
+    for parent in parent_lemmas:
+        served = meanings.sum20_mirror.served_rows(sources.sources, meanings.sum20_mirror.mirror_key(parent))
+        sources._use(f"projection:possessive_genitive_mirror:{parent}", [[r, rel] for r, rel in served])
+        for row, relation in served:
+            if relation != MIRROR_ONLY:
+                continue
+            if hashlib.sha256(row["article_text"].encode()).hexdigest() != row["content_sha256"]:
+                continue
+            parts = [p for p in meanings.mirror_partitions(row, parent, a1_rules=True) if p["pos"] == "pron"]
+            if len(parts) != 1:
+                continue
+            part = parts[0]
+            header_zone = part["text"].split(" 1. ", 1)[0]
+            for match in re.finditer(r"[\ẃ]+", header_zone):
+                tok = match.group(0)
+                if src.ACUTE in tok and src.unstressed(tok).casefold() == lemma.casefold():
+                    start = part["span"][0] + match.start()
+                    end = part["span"][0] + match.end()
+                    stresses.append((src.nfc(tok), f"sum20_mirror_articles:{row['id']} [article_text:{start}:{end}]"))
+                    break
+            try:
+                parsed = json.loads(row["senses_json"])
+            except (TypeError, ValueError):
+                continue
+            if not isinstance(parsed, dict) or not isinstance(parsed.get("senses"), list):
+                continue
+            senses_meta = {
+                s["sense_num"]: s for s in parsed["senses"]
+                if isinstance(s, dict) and type(s.get("sense_num")) is int
+            }
+            for order, definition, start, end in mirror_definitions({**part, "row": row}):
+                meta = senses_meta.get(order, {})
+                if meta.get("labels") == "тільки род. в." and "присвійного займенника" in definition:
+                    defs.append((
+                        f"sum20_mirror_articles:{row['id']} [article_text:{start}:{end}]",
+                        definition,
+                        f"{row['id']}:{order}",
+                    ))
+    if stresses and len({form.casefold() for form, _ in stresses}) == 1:
+        form, locator = stresses[0]
+        add("stress", MIRROR_SOURCE_ID, locator, form, label=MIRROR_ATTRIBUTION_LABEL)
+    for locator, definition, source_key in defs:
+        add("definition_uk", MIRROR_SOURCE_ID, locator, definition, label=MIRROR_ATTRIBUTION_LABEL,
+            scope="source_sense", source_key=source_key)
+    return bool(defs)
+
+
 def soviet_context(row):
     """Project the historical article with an unconditional context marker."""
     keywords = row["sovietization_keywords"]
@@ -581,6 +722,7 @@ def entry_witnesses(sources, lemma, unambiguous, gloss_bound, pos, add, report):
         ("dmklinger_uk_en", "word", "translations", "gloss_en", "dmklinger"),
         ("sum11", "word", "definition", "soviet_colonization_context", "sum11"),
     )
+    allowed_pos = {"pron", "pronoun"} if pos == "pron" else {pos}
     for table, key, column, field, source in specs:
         # The table and column identifiers are fixed by the source contracts above.
         rows = list(map(dict, sources.sources.execute(
@@ -597,7 +739,7 @@ def entry_witnesses(sources, lemma, unambiguous, gloss_bound, pos, add, report):
                 # Context describes the spelling, including historical dictionary divisions.
                 add(field, source, locator, soviet_context(row), scope="context", label=row["source"])
             elif (not (gloss_bound if field == "gloss_en" else unambiguous)
-                  or (row.get("pos") and pos not in {label_pos(row["pos"]), row["pos"]})):
+                  or (row.get("pos") and not ({label_pos(row["pos"]), row["pos"]} & allowed_pos))):
                 report(field, source, "entry_witness_unbound", 1, locator)
             else:
                 value = row[column]
@@ -622,7 +764,9 @@ def entry_witnesses(sources, lemma, unambiguous, gloss_bound, pos, add, report):
                len(wiktionary))
 
 
-def secondary_witnesses(sources, lemma, bound, gloss_bound, add, report):
+def secondary_witnesses(sources, lemma, bound, gloss_bound, add, report, *,
+                        ukreng_partition_choice=None, require_pronoun_ukreng=False,
+                        possessive_genitive=False):
     facets = {
         "synonyms": ("synonyms", "synonyms_dictionary"),
         "phraseology": ("phraseology", "frazeolohichnyi"),
@@ -649,7 +793,15 @@ def secondary_witnesses(sources, lemma, bound, gloss_bound, add, report):
             if reason:
                 report(field, source, reason, 1, locator)
             elif slug == "ukreng":
-                found, reason = literal_ukreng_glosses(row, text, lemma)
+                choice = (
+                    ukreng_partition_choice
+                    if ukreng_partition_choice and ukreng_partition_choice["source_locator"] == locator
+                    else None
+                )
+                found, reason = literal_ukreng_glosses(
+                    row, text, lemma, partition_choice=choice, require_pronoun=require_pronoun_ukreng,
+                    possessive_genitive=possessive_genitive,
+                )
                 if not found:
                     report(field, source, reason, 1, locator)
                 for index, gloss in enumerate(found):
@@ -658,20 +810,79 @@ def secondary_witnesses(sources, lemma, bound, gloss_bound, add, report):
                 add(field, source, locator, text, label=row["dictionary_label"])
 
 
-def literal_ukreng_glosses(row, text, lemma):
-    """Read literal glosses only inside the exact captured, unsplit article."""
+def _slice_ukreng_roman_partition(body: str, partition: str) -> str | None:
+    """Slice one verbatim Roman-numeral partition out of a ukreng article body."""
+    markers = list(re.finditer(r"(?:^|\s)([IVX]+)(?=[.\s])", body))
+    for idx, match in enumerate(markers):
+        if match.group(1) == partition:
+            start = match.end()
+            end = markers[idx + 1].start() if idx + 1 < len(markers) else len(body)
+            sliced = body[start:end].lstrip(". ").strip()
+            return sliced or None
+    return None
+
+
+def literal_ukreng_glosses(row, text, lemma, *, partition_choice=None, require_pronoun=False,
+                           possessive_genitive=False):
+    """Read literal glosses only inside the exact captured, unsplit article (or reviewed Roman partition)."""
     article = meanings.SOURCE_TAIL.sub("", text)
     head, _, body = article.partition(" ")
     if (head != lemma or row["word"] != lemma
             or row["source_url"] != "https://slovnyk.me/dict/ukreng/" + quote(lemma, safe="")):
         return [], "bilingual_ukreng_article_mismatch"
+    if require_pronoun and "займ." not in body:
+        return [], "entry_witness_unbound"
     if re.match(r"\s*[IVX]+(?=[.\s])", body):
-        return [], "bilingual_homonym_partition_unresolved"
-    glosses = _slovnyk_ukreng_glosses({**row, "text": article}, lemma, limit=len(article))
-    return [
-        gloss for gloss in glosses
-        if re.search(rf"(?<![\w'’‐‑-]){re.escape(gloss)}(?![\w'’‐‑-])", body)
-    ], "no_literal_bilingual_gloss"
+        if partition_choice is None:
+            return [], "bilingual_homonym_partition_unresolved"
+        sliced = _slice_ukreng_roman_partition(body, partition_choice["partition"])
+        if sliced is None:
+            return [], "bilingual_homonym_partition_unresolved"
+        body = sliced
+    # Normalize leading personal-pronoun label ("особ. займ."), split numbered
+    # senses cleanly, and drop idiom translation clauses after "—" so they do
+    # not leak as headword glosses. Every returned gloss is still verified
+    # verbatim against the unmodified ``body`` below.
+    clean_body = re.sub(r"^\s*(?:особ\.\s+)?займ\.\s+", "", body)
+    clean_body = re.sub(r"\s+(?=\d+\)\s)", "; ", clean_body)
+    filtered_segments = []
+    in_idiom = False
+    for segment in re.split(r";|\n", clean_body):
+        seg = segment.strip()
+        if not seg:
+            continue
+        if re.match(r"^(?:\d+\)|\([А-Яа-яЄєІіЇїҐґ])", seg):
+            in_idiom = False
+        if possessive_genitive and re.match(r"^\(знах\.\s*відм\.\)", seg):
+            in_idiom = True
+            continue
+        if in_idiom:
+            continue
+        if "—" in seg:
+            # Keep only the part before a Cyrillic phrase idiom; trailing "; ..."
+            # clauses are alternate translations of that idiom, not headword glosses.
+            before_dash = seg.split("—", 1)[0]
+            if re.search(r"[A-Za-z]", before_dash):
+                filtered_segments.append(before_dash.strip())
+            in_idiom = True
+            continue
+        filtered_segments.append(seg)
+    clean_article = f"{lemma} {'; '.join(filtered_segments)}"
+    glosses = _slovnyk_ukreng_glosses({**row, "text": clean_article}, lemma, limit=len(clean_article))
+    verified = []
+    for gloss in glosses:
+        # _slovnyk_ukreng_glosses strips a leading "(" from optional prefixes
+        # such as "(tele)phone number"; restore the verbatim source substring
+        # when present, and refuse any remaining unbalanced-parenthesis fragment.
+        if gloss.count(")") == gloss.count("(") + 1:
+            restored = "(" + gloss
+            if re.search(rf"(?<![\w'’‐‑-]){re.escape(restored)}(?![\w'’‐‑-])", body):
+                gloss = restored
+        if gloss.count("(") != gloss.count(")"):
+            continue
+        if re.search(rf"(?<![\w'’‐‑-]){re.escape(gloss)}(?![\w'’‐‑-])", body):
+            verified.append(gloss)
+    return verified, "no_literal_bilingual_gloss"
 
 
 def puls_witnesses(rows, lemma, bound, citation, add, report):
@@ -711,7 +922,7 @@ def puls_witnesses(rows, lemma, bound, citation, add, report):
 
 
 def card_values(sources, lemma, target, register, puls_rows, unique_card, ulif_anchor=None,
-                foreign_ulif=frozenset()):
+                foreign_ulif=frozenset(), *, ukreng_partition_choice=None):
     values, decisions = [], []
 
     def report(field, source, reason, count=0, locator=None):
@@ -838,6 +1049,9 @@ def card_values(sources, lemma, target, register, puls_rows, unique_card, ulif_a
                 report("paradigm", "ulif", reason, 1, f"ulif_forms:{row['id']}")
 
     common_target = bool(citation) and not any("prop" in row["tags"].split(":") for row in citation)
+    is_pronoun_target = bool(citation) and any("pron" in row["tags"].split(":") for row in citation)
+    ulif_unavailable = all(entry["row"].get("status") in {"parse_error", "not_found"} for entry in homonyms.values())
+    pronoun_bound = bool(unique_card and len(vesum_rows) == 1 and is_pronoun_target and ulif_unavailable)
     vts_anchor = None
     if (entry_id is None and anchor_id is not None and common_target and target in (homonyms[anchor_id]["candidates"] or ())
             and label_pos(homonyms[anchor_id]["row"]["grammatical_label"]) == pos):
@@ -846,9 +1060,17 @@ def card_values(sources, lemma, target, register, puls_rows, unique_card, ulif_a
         definition_ulif_entry(homonyms, target, lemma, vesum_stress, foreign_ulif)
         if entry_id is None else None
     )
+    same_target_entries = (
+        same_target_ulif_entries(homonyms, target, lemma, vesum_stress, foreign_ulif)
+        if entry_id is None and definition_entry is None else frozenset()
+    )
     modern_meanings(sources, lemma, homonyms, entry_id, vesum_stress, add, report,
                     common=common_target, vts_anchor=vts_anchor, definition_entry=definition_entry,
-                    target_rows=target_rows)
+                    target_rows=target_rows, same_target_entries=same_target_entries,
+                    pronoun_bound=pronoun_bound, singleton_vesum=len(vesum_rows) == 1)
+    possessive_genitive = False
+    if not any(value["field"] == "definition_uk" for value in values):
+        possessive_genitive = bool(possessive_genitive_subentry(sources, lemma, target_rows, add))
     if not any(value["field"] == "stress" and value["source_id"] == "sum20" for value in values):
         report("stress", "sum20", "no_bound_stressed_headword")
     unambiguous = len(vesum_rows) == len(homonyms) == 1 and entry_id is not None
@@ -857,18 +1079,36 @@ def card_values(sources, lemma, target, register, puls_rows, unique_card, ulif_a
     # independent paradigm, aspect and stress match above.
     competing = [homonym for homonym in homonyms.values() if not separate_proper_name(homonym, lemma)]
     singleton = competing[0] if len(competing) == 1 else None
-    spelling_bound = bool(unique_card and len(vesum_rows) == 1 and citation and singleton
-                          and singleton["forms"] and not singleton["reason"]
-                          and singleton["candidates"] == [target]
-                          and (not vesum_stress or any(
-                              reading.casefold() in vesum_stress for reading in src.stress_forms(singleton["head"])
-                          ))
-                          and (ulif_anchor is None or singleton["row"]["id"] == ulif_anchor["id"]))
+    same_target_spelling = bool(
+        unique_card and len(vesum_rows) == 1 and citation and competing and same_target_entries
+        and {entry["row"]["id"] for entry in competing} == same_target_entries
+        and all(entry["forms"] and not entry["reason"] for entry in competing)
+        and ulif_anchor is None
+    )
+    spelling_bound = bool(
+        (unique_card and len(vesum_rows) == 1 and citation and singleton
+         and singleton["forms"] and not singleton["reason"]
+         and singleton["candidates"] == [target]
+         and (not vesum_stress or any(
+             reading.casefold() in vesum_stress for reading in src.stress_forms(singleton["head"])
+         ))
+         and (ulif_anchor is None or singleton["row"]["id"] == ulif_anchor["id"]))
+        or same_target_spelling
+        or pronoun_bound
+    )
     common = not any("prop" in row["tags"].split(":") for row in citation)
     sources._use(f"projection:puls:{lemma}", puls_rows)
     puls_witnesses(puls_rows, lemma, spelling_bound, citation, add, report)
-    entry_witnesses(sources, lemma, unambiguous, spelling_bound if common else unambiguous, pos, add, report)
-    secondary_witnesses(sources, lemma, unambiguous, spelling_bound and common, add, report)
+    entry_witnesses(sources, lemma, unambiguous,
+                    (spelling_bound and not same_target_spelling) if common else unambiguous,
+                    "pron" if is_pronoun_target else pos, add, report)
+    if ukreng_partition_choice or pronoun_bound or possessive_genitive:
+        secondary_witnesses(sources, lemma, unambiguous, spelling_bound and common, add, report,
+                            ukreng_partition_choice=ukreng_partition_choice,
+                            require_pronoun_ukreng=pronoun_bound,
+                            possessive_genitive=possessive_genitive)
+    else:
+        secondary_witnesses(sources, lemma, unambiguous, spelling_bound and common, add, report)
     keys = [(value["field"], value["source_id"], value["locator"], value["source_key"]) for value in values]
     if len(keys) != len(set(keys)):
         raise Refusal("duplicate_projection_receipt")
@@ -1130,6 +1370,82 @@ def add_pilot_candidates(targets, words, inputs):
             existing[lemma, entry] += 1
 
 
+PILOT_SENSE_CHOICES_REL = "registry/atlas/pilot/a1-pilot-sense-choices.json"
+PILOT_SENSE_CHOICES_SCHEMA = "atlas-a1-pilot-sense-choices.v1"
+
+
+def load_pilot_sense_choices(root):
+    """Load and validate reviewed pilot sense, ukreng-partition, and reading disambiguation data."""
+    path = root / PILOT_SENSE_CHOICES_REL
+    try:
+        raw = (
+            path.read_bytes() if path.is_file()
+            else subprocess.check_output(["git", "-C", str(root), "show", f"HEAD:{PILOT_SENSE_CHOICES_REL}"], timeout=30)
+        )
+        doc = json.loads(raw)
+    except (OSError, subprocess.SubprocessError, ValueError) as error:
+        raise Refusal("pilot_sense_choices_unreadable") from error
+    if not isinstance(doc, dict) or doc.get("schema_version") != PILOT_SENSE_CHOICES_SCHEMA:
+        raise Refusal("malformed_pilot_sense_choices")
+    sense_by_card = {}
+    ukreng_by_card = {}
+    readings_by_card = defaultdict(dict)
+    raw_senses = doc.get("sense_choices")
+    raw_ukreng = doc.get("ukreng_partition_choices")
+    raw_readings = doc.get("example_reading_choices")
+    if not all(isinstance(section, list) for section in (raw_senses, raw_ukreng, raw_readings)):
+        raise Refusal("malformed_pilot_sense_choices")
+    for item in raw_senses:
+        if (not isinstance(item, dict)
+                or not all(isinstance(item.get(k), str) and item[k] for k in (
+                    "card_id", "lemma", "source_id", "source_entry", "source_key", "definition_prefix"))
+                or type(item.get("vesum_entry_id")) is not int
+                or type(item.get("sense_number")) is not int or item["sense_number"] < 1):
+            raise Refusal("malformed_pilot_sense_choice")
+        if "example_choices" in item:
+            ex_choices = item["example_choices"]
+            if (not isinstance(ex_choices, list) or not ex_choices or len(ex_choices) > examples.MAX_EXAMPLES):
+                raise Refusal("malformed_pilot_example_choice")
+            seen_locs = set()
+            for ex_item in ex_choices:
+                if (not isinstance(ex_item, dict)
+                        or not all(isinstance(ex_item.get(k), str) and ex_item[k] for k in ("locator", "expected_text"))
+                        or ex_item["locator"] in seen_locs):
+                    raise Refusal("malformed_pilot_example_choice")
+                seen_locs.add(ex_item["locator"])
+        key = (item["card_id"], item["lemma"], item["vesum_entry_id"])
+        if key in sense_by_card:
+            raise Refusal(f"duplicate_pilot_sense_choice:{item['card_id']}")
+        sense_by_card[key] = item
+    for item in raw_ukreng:
+        if (not isinstance(item, dict)
+                or not all(isinstance(item.get(k), str) and item[k] for k in (
+                    "card_id", "lemma", "source_locator", "partition", "evidence"))
+                or type(item.get("vesum_entry_id")) is not int):
+            raise Refusal("malformed_pilot_ukreng_choice")
+        key = (item["card_id"], item["lemma"], item["vesum_entry_id"])
+        if key in ukreng_by_card:
+            raise Refusal(f"duplicate_pilot_ukreng_choice:{item['card_id']}")
+        ukreng_by_card[key] = item
+    for item in raw_readings:
+        if (not isinstance(item, dict)
+                or not all(isinstance(item.get(k), str) and item[k] for k in (
+                    "card_id", "lemma", "example_locator", "expected_text"))
+                or type(item.get("vesum_entry_id")) is not int
+                or not isinstance(item.get("token_readings"), list) or not item["token_readings"]):
+            raise Refusal("malformed_pilot_reading_choice")
+        for tok in item["token_readings"]:
+            if (not isinstance(tok, dict) or type(tok.get("token_index")) is not int or tok["token_index"] < 0
+                    or type(tok.get("vesum_entry_id")) is not int
+                    or not all(isinstance(tok.get(k), str) and tok[k] for k in ("surface", "lemma", "pos"))):
+                raise Refusal("malformed_pilot_reading_token")
+        card_key = (item["card_id"], item["lemma"], item["vesum_entry_id"])
+        if item["example_locator"] in readings_by_card[card_key]:
+            raise Refusal(f"duplicate_pilot_reading_choice:{item['card_id']}")
+        readings_by_card[card_key][item["example_locator"]] = item
+    return {"sense": sense_by_card, "ukreng": ukreng_by_card, "readings": dict(readings_by_card), "doc": doc}
+
+
 def build(root, inventory, register):
     store_paths = {name: assembly.store_path(name, None) for name in ("sources", "vesum", "atlas")}
     targets, gaps = population(root, inventory)
@@ -1154,8 +1470,12 @@ def build(root, inventory, register):
         except (OSError, subprocess.SubprocessError, yaml.YAMLError) as error:
             raise Refusal("pilot_word_evidence_unreadable") from error
         add_pilot_candidates(targets, document.get("words") if isinstance(document, dict) else None, inputs)
+        pilot_choices = load_pilot_sense_choices(root)
+        inputs._use("projection:pilot_sense_choices", pilot_choices["doc"])
         books = foundation.load_register(root / "docs/l2-uk-direct/textbook-selection.yaml")["sources"]
-        return assemble_population(targets, gaps, inputs, atlas, register, digest(inventory), books)
+        return assemble_population(
+            targets, gaps, inputs, atlas, register, digest(inventory), books, pilot_choices=pilot_choices,
+        )
 
 
 def field_ledger(values, observations, holds):
@@ -1190,7 +1510,10 @@ def field_ledger(values, observations, holds):
     return rows
 
 
-def assemble_population(targets, gaps, inputs, atlas, register, inventory_sha256, books):
+def assemble_population(targets, gaps, inputs, atlas, register, inventory_sha256, books, *, pilot_choices=None):
+    sense_choices = pilot_choices["sense"] if pilot_choices else {}
+    ukreng_choices = pilot_choices["ukreng"] if pilot_choices else {}
+    reading_choices = pilot_choices["readings"] if pilot_choices else {}
     cards = []
     datasets = Counter()
     # PULS is small. Index every exact folded hit once so a result limit
@@ -1218,21 +1541,33 @@ def assemble_population(targets, gaps, inputs, atlas, register, inventory_sha256
         spelling = _fold_dict_key(lemma)
         entries = sorted(card["entry_ids"])
         target = entries[0] if len(entries) == 1 else None
+        ukreng_choice = ukreng_choices.get((card_id, lemma, target)) if target is not None else None
         target, values, observations, holds = card_values(
             inputs, lemma, target, register, puls_by_word.get(spelling, []), by_spelling[spelling] == 1,
             card["ulif_anchor"], frozenset(anchors) - {card["ulif_anchor"]["id"] if card["ulif_anchor"] else None},
+            ukreng_partition_choice=ukreng_choice,
         )
         if target is not None and target not in entries:
             entries.append(target)
         if target is None:
             holds.append("inventory_entry_unbound")
+        choice_key = (card_id, lemma, target) if target is not None else None
+        sense_choice = sense_choices.get(choice_key) if choice_key is not None else None
         if holds == ["required_examples"]:
             target_rows = [row for row in inputs.vesum_forms(lemma) if row["entry_id"] == target]
+            ex_choices = (
+                {item["locator"]: item["expected_text"] for item in sense_choice.get("example_choices", ())}
+                if sense_choice is not None else {}
+            )
             example_gaps[card_id] = examples.ExampleGap(
                 lemma, target, target_rows[0]["pos"],
                 frozenset(normalize_evidence_form(row["word_form"]) for row in target_rows),
-                examples.bound_senses(values, VTS, inputs),
+                examples.bound_senses(values, VTS, inputs, sense_choice=sense_choice),
+                reading_choices=reading_choices.get(choice_key, {}),
+                example_choices=ex_choices,
             )
+        elif sense_choice is not None and sense_choice.get("example_choices"):
+            raise Refusal(f"pilot_example_choice_not_applied:{card_id}")
         projection_rows.append((card_id, card, lemma, target, entries, values, observations, holds))
 
     examples.search_corpora(list(example_gaps.values()), inputs, register, books, example_puls_by_word)
