@@ -566,3 +566,38 @@ def test_receipt_replay_is_type_exact(packet, replacement):
         cert.verify_certification_receipt(ref, packet.root)
     with pytest.raises(ValueError, match="Stale evaluation summary"):
         cert.certification_summary(ref, packet.root)
+
+
+def test_certification_cli_refuses_repository_output_and_stale_or_missing_inputs_without_writing(
+        certification, tmp_path, capsys):
+    """Defect class: the CLI writes a private receipt into a repository checkout, or writes one (or exits 0)
+    when the frozen fingerprint is stale or a non-nullable input is absent."""
+    authority = cert.CertificationAuthority()
+    steward = tmp_path / "steward"
+    absent = {"path": "absent.json", "sha256": "a" * 64}
+    current = {"implementation_sha256": authority.implementation, "rules_sha256": authority.rules,
+               "inputs_sha256": "c" * 64}
+    spec = {"schema_version": "word-card-certification-spec.v2", "frozen": current,
+            "author": {"id": "author", "family": "family-a"},
+            "batches": [{"batch": "slice2", "assembly": absent, "sources": {**absent, "path": "sources.json"}}],
+            "original50_receipt": None, "complete_data_receipt": None, "mechanics_receipt": None,
+            "original50_selection": {**absent, "path": "selection.json"},
+            "original50_input": {**absent, "path": "input.json"}, "removal_snapshots": None}
+    missing = ["missing non-nullable input " + name for name in (
+        "batches[slice2].assembly", "batches[slice2].sources", "original50_selection", "original50_input")]
+
+    def run(value, output):
+        pin = write(steward / "spec.json", value)["sha256"]
+        code = cert.main(["--spec", str(steward / "spec.json"), "--spec-sha256", pin, "--output", str(output)])
+        result = capsys.readouterr()
+        assert (code, result.out) == (2, "")
+        assert not output.exists() and not output.with_name(output.name + ".pending").exists()
+        return result.err
+
+    assert "Receipt output must be outside the repository" in run(spec, cert.PROJECT_ROOT / "receipt.json")
+    err = run(spec, steward / "receipt.json")
+    assert all(line in err for line in missing) and "frozen." not in err
+    stale = {**spec, "frozen": {**current, "implementation_sha256": "0" * 64, "rules_sha256": "0" * 64}}
+    err = run(stale, steward / "receipt.json")
+    assert "frozen.implementation_sha256 does not match" in err and "frozen.rules_sha256 does not match" in err
+    assert all(line in err for line in missing)

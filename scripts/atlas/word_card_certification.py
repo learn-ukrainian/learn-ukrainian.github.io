@@ -7,9 +7,11 @@ cached packages therefore consult current withdrawals and snapshot bindings.
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import os
+import sys
 from collections.abc import Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
@@ -17,6 +19,7 @@ from pathlib import Path
 from typing import Any
 
 from jsonschema import Draft202012Validator
+from jsonschema.exceptions import best_match
 from lu_machinery.common.jsonl import jsonl_lines
 from lu_machinery.common.repo_root import machinery_path, machinery_root
 
@@ -923,3 +926,104 @@ def certification_summary(ref: dict, base: Path) -> dict:
             "receipt_sha256": ref["sha256"], "case_count": receipt["case_count"],
             "evaluator_count": len(receipt["evaluators"]), "scores": receipt["scores"],
             "controls": receipt["controls"], "finding_count": len(receipt["findings"]), "finding_codes": codes}
+
+
+def _code_first_preflight(spec: dict, base: Path) -> list[str]:
+    """Name every stale frozen fingerprint and absent or drifted non-nullable input before the batch replay."""
+    authority = CertificationAuthority()
+    problems = [f"frozen.{name} does not match the current {label} fingerprint {current}"
+                for name, label, current in (("implementation_sha256", "implementation", authority.implementation),
+                                             ("rules_sha256", "rules", authority.rules))
+                if spec["frozen"][name] != current]
+    required = [(f"batches[{row['batch']}].{key}", row[key]) for row in spec["batches"] for key in ("assembly", "sources")]
+    required += [(name, spec[name]) for name in ("original50_selection", "original50_input")]
+    for label, ref in required:
+        path = base / ref["path"]
+        if not path.is_file():
+            problems.append("missing non-nullable input " + label)
+            continue
+        with path.open("rb") as source:
+            if hashlib.file_digest(source, "sha256").hexdigest() != ref["sha256"]:
+                problems.append(f"non-nullable input {label} does not match its pinned sha256")
+    return problems
+
+
+def _refusal_reason(exc: Exception) -> str:
+    if isinstance(exc, OSError):
+        return f"{type(exc).__name__}: {exc.strerror or 'inaccessible input'}"
+    return str(exc) if isinstance(exc, ValueError) and str(exc) else f"{type(exc).__name__}: {exc}"
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Evaluate a pinned word-card-certification-spec.v2 (A1 slice2-slice6) and write its private receipt.\n"
+                    "Use to measure a frozen cohort's holds. It grants no approval and never writes the review ledger.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""Examples:
+  .venv/bin/python -m scripts.atlas.word_card_certification --spec "$STEWARD_ROOT/a1/spec.json" \\
+    --spec-sha256 <sha256> --output "$STEWARD_ROOT/a1/receipt.json"
+Inputs: only the pinned spec and the evidence it references. There is no evaluation, status or approval
+argument; a version 1 spec or any field outside the version 2 schema is refused.
+Outputs: the private word-card-certification-receipt.v2 at --output, moved into place only after it replays,
+and the public word-card-certification-summary.v2 (status, hold codes, counts, receipt digest) on stdout.
+No ledger, approval, card, registry or network writes.
+Exit codes: 0 receipt CERTIFIED (still not admission or export approval); 1 receipt HELD, holds printed;
+2 refused or usage error with nothing written: invalid spec, stale frozen fingerprint, missing or drifted
+input, or an output inside a repository checkout, away from the spec, or over referenced evidence.
+Related: docs/atlas/word-cards/certification-spec.md (Certification command), a1-certification-path.md; #12658, #6321.
+""")
+    parser.add_argument("--spec", type=Path, required=True,
+                        help="Frozen word-card-certification-spec.v2 JSON in a host-only directory outside every "
+                             "checkout, e.g. \"$STEWARD_ROOT/a1/spec.json\"; its references resolve against that directory")
+    parser.add_argument("--spec-sha256", required=True,
+                        help="Steward-pinned SHA-256 of the exact spec bytes, 64 lowercase hex digits")
+    parser.add_argument("--output", type=Path, required=True,
+                        help="Receipt path in the spec's directory, e.g. \"$STEWARD_ROOT/a1/receipt.json\"; refused "
+                             "inside any repository checkout or over the spec or referenced evidence")
+    args = parser.parse_args(argv)
+    from scripts.atlas import word_card_assembly as assembly
+
+    pending = args.output.with_name(args.output.name + ".pending")
+    written = False
+    try:
+        _, spec = gold.read(args.spec, args.spec_sha256)
+        error = best_match(gold.VALIDATOR(CODE_FIRST_SPEC).iter_errors(spec))
+        if error is not None:
+            raise gold.Refusal(f"Invalid code-first certification specification at {error.json_path}: {error.message}")
+        base = args.spec.parent
+        refs = [row[key] for row in spec["batches"] for key in ("assembly", "sources")]
+        refs += [spec[name] for name in ("original50_selection", "original50_input", "original50_receipt",
+                                         "complete_data_receipt", "mechanics_receipt") if spec[name] is not None]
+        targets = [args.output, pending]
+        gold.require(not any(t.resolve().is_relative_to(PROJECT_ROOT.resolve()) for t in targets),
+                     "Receipt output must be outside the repository: certification receipts are private and host-only")
+        assembly.require_host_only(targets)
+        gold.require(args.output.parent.resolve() == base.resolve(),
+                     "Receipt output must be in the spec's directory: receipt references resolve against it")
+        evidence = {args.spec.resolve(), *((base / ref["path"]).resolve() for ref in refs)}
+        gold.require(not evidence & {t.resolve() for t in targets},
+                     "Receipt output must not replace the specification or referenced evidence")
+        problems = _code_first_preflight(spec, base)
+        if problems:
+            for problem in problems:
+                print("CERTIFICATION_REFUSED: " + problem, file=sys.stderr)
+            return 2
+        with certification_run():
+            raw = gold.canonical(evaluate_certification(args.spec, args.spec_sha256, None, None))
+            written = True
+            pending.write_bytes(raw)
+            summary = certification_summary({"path": pending.name, "sha256": gold.sha(raw)}, base)
+        pending.replace(args.output)
+        written = False
+    except (OSError, ValueError, KeyError, IndexError, TypeError) as exc:
+        print("CERTIFICATION_REFUSED: " + _refusal_reason(exc), file=sys.stderr)
+        return 2
+    finally:
+        if written:
+            pending.unlink(missing_ok=True)
+    print(json.dumps(summary, sort_keys=True))
+    return 0 if summary["status"] == "CERTIFIED" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
