@@ -124,7 +124,7 @@ def index(tmp_path: Path) -> tuple[LedgerIndex, dict[str, str]]:
             manifest_sha256=SHA,
             tool=tool,
             server_version="t",
-            arguments={"query": name},
+            arguments={"query": name, "word": name},
             snapshots={},
             status="ok",
             result=result,

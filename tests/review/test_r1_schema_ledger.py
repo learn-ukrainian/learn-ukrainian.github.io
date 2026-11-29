@@ -198,7 +198,7 @@ def _record(
         tool=tool,
         server_version="ef" * 32,
         # Every recorded tool reads its query from one of these keys.
-        arguments={"words": ["placeholder"], "word": "placeholder", "query": "placeholder"},
+        arguments={"words": ["placeholder"], "word": "placeholder", "query": "placeholder", "topic": "placeholder"},
         snapshots=SNAPSHOTS,
         status=status,
         result=result,

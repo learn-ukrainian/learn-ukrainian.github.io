@@ -339,6 +339,6 @@ def test_populated_real_handlers_keep_their_outcomes(server_module, monkeypatch,
 @pytest.mark.parametrize("tool", ["verify_word", "query_sum20", "query_pravopys", "search_text"])
 def test_invalid_input_in_source_text_is_not_a_rejection(tool):
     facts = classify_outcome(
-        tool, "ok", "Found source evidence quoting invalid_input: example.", arguments={"query": "fixture", "word": "fixture"}
+        tool, "ok", "Found source evidence quoting invalid_input: example.", arguments={"query": "fixture", "word": "fixture", "topic": "fixture"}
     )
     assert facts["status"] == "hits_found" and facts["hits"] == 1

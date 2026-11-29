@@ -12,15 +12,18 @@ The rules, in order:
 3. A structured unavailable status (``status: unavailable``, ``error_code``
    ``source_unavailable`` or ``database_unavailable``) is ``unavailable``.
 4. A lookup that did not run is ``error`` with ``reason: not_performed``: the
-   tool declared it (ЕСУМ ``status: not_implemented``), the query was blank or
-   had no searchable term by the server's own tokenizer, or a search_text
-   filter normalizes to nothing. The empty answer says nothing about the source.
-5. Each recorded review tool has one rule. It counts hits from the tool's own
-   hit header first, so a usable result that also reports a partial outage
-   (slovnyk.me or heritage live notice, GRAC form breakdown) keeps its hits.
-   Only then is the tool's own whole-result outage line ``unavailable``, and
-   its own miss line ``no_hits``. Text matching none of them keeps the
-   pre-#13469 reading (``_unmatched``) and is never an outage.
+   tool declared it (ЕСУМ ``status: not_implemented``), the query holds no
+   letter or digit, the server's own tokenizer leaves no searchable term, or a
+   lookup's own early return applies (``search_resources`` modes, a blank
+   ``search_text`` source file). The empty answer says nothing about the source.
+5. Each recorded review tool has one rule. It reads the tool's structured
+   payload first, else the line the server writes at the very start of the
+   result: later lines echo the caller's own query, so they never decide.
+   Hits are counted from that header first, so a usable result that also
+   reports a partial outage (slovnyk.me or heritage live notice, GRAC form
+   breakdown) keeps its hits. Only then is the tool's own whole-result outage
+   line ``unavailable``, and its own miss line ``no_hits``. Text matching none
+   of them keeps the pre-#13469 reading (``_unmatched``) and is never an outage.
 6. A tool without a rule is ``error`` with ``reason: unclassified_tool``: its
    text is never counted as a hit. The review recorder refuses those tools
    before their handler runs.
@@ -70,26 +73,37 @@ def _unmatched(text: str) -> dict[str, Any]:
     return _counted(1)
 
 
+_RAW_PAYLOAD = re.compile(r"\n(?:- )?Raw payload:[ \n]")
+
+
 def _extract_json(text: str) -> Any | None:
+    """The whole result as JSON, or the inspect tools' trailing ``Raw payload``.
+
+    The payload is the last block the server writes. Prose lines before it
+    echo the caller's words, so only the last marker counts.
+    """
     stripped = text.strip()
     if (stripped.startswith("{") and stripped.endswith("}")) or (stripped.startswith("[") and stripped.endswith("]")):
         try:
             return json.loads(stripped)
         except Exception:
             pass
-    # Check for raw payload embedded in markdown
-    raw_match = re.search(r"Raw payload:\s*\n(\{.*\})", stripped, re.DOTALL)
-    if raw_match:
+    markers = list(_RAW_PAYLOAD.finditer(stripped))
+    if markers:
         try:
-            return json.loads(raw_match.group(1))
+            return json.loads(stripped[markers[-1].end() :])
         except Exception:
             pass
     return None
 
 
 def _line(pattern: str, text: str) -> re.Match[str] | None:
-    """The first line starting with ``pattern``: a tool's own header or status line."""
-    return re.search(r"^" + pattern, text, re.MULTILINE)
+    """``pattern`` at the start of the result, where the server writes its header or status line.
+
+    Anchored at the start: later lines echo the caller's query, so a header
+    anywhere else could be the caller's own text.
+    """
+    return re.match(pattern, text.lstrip())
 
 
 def _number(value: str) -> int:
@@ -174,10 +188,24 @@ def _vesum_structured(parsed: Any, key: str) -> int | None:
     return None
 
 
+# The v4 VESUM handlers open every reply with the analysis count of the rows
+# they return; the caller's word is echoed only after it.
+_ANALYSES = r"(\d+) analys(?:is|es) \(\d+ distinct lemmas?\)\n"
+
+
+def _analyses(text: str) -> int | None:
+    found = _line(_ANALYSES, text)
+    return int(found.group(1)) if found else None
+
+
 def _verify_word(text: str, parsed: Any) -> dict[str, Any]:
     structured = _vesum_structured(parsed, "matches")
     if structured is not None:
         return _counted(structured)
+    analyses = _analyses(text)
+    if analyses is not None:
+        return _counted(analyses)
+    # Replies recorded before the analysis-count prefix.
     if _line(r"'.*' — matches in VESUM:", text):
         return _counted(len(re.findall(r"^- \*\*lemma\*\*:", text, re.MULTILINE)))
     if _line(r"'.*' — NOT FOUND in VESUM", text):
@@ -189,6 +217,10 @@ def _verify_lemma(text: str, parsed: Any) -> dict[str, Any]:
     structured = _vesum_structured(parsed, "forms")
     if structured is not None:
         return _counted(structured)
+    analyses = _analyses(text)
+    if analyses is not None:
+        return _counted(analyses)
+    # Replies recorded before the analysis-count prefix.
     if _line(r"'.*' — forms across \d+ POS", text):
         return _counted(sum(int(n) for n in re.findall(r"^### .* \((\d+) forms\)$", text, re.MULTILINE)))
     if _line(r"Lemma '.*' — NOT FOUND in VESUM", text):
@@ -197,7 +229,8 @@ def _verify_lemma(text: str, parsed: Any) -> dict[str, Any]:
 
 
 def _verify_words(text: str, parsed: Any) -> dict[str, Any]:
-    found = _line(r"Found: (\d+)/\d+", text)
+    # Optional analysis-count prefix and batch line; the word lines come after.
+    found = _line(r"(?:\d+ analys(?:is|es) [^\n]*\n+)?(?:Batch verification: \d+ words\n+)?Found: (\d+)/\d+", text)
     if found:
         return _counted(int(found.group(1)))
     if isinstance(parsed, dict) and isinstance(parsed.get("found"), int):
@@ -223,20 +256,21 @@ def _inspected(statuses: list[str]) -> dict[str, Any]:
 
 
 def _inspect_word(text: str, parsed: Any) -> dict[str, Any]:
-    status = _line(r"'.*' — Status: " + _INSPECT_STATUS + r"$", text)
-    if status:
-        return _inspected([status.group(1)])
     if isinstance(parsed, dict) and isinstance(parsed.get("status"), str):
         return _inspected([parsed["status"]])
+    status = _line(r"'.*' — Status: " + _INSPECT_STATUS + r"(?:\n|$)", text)
+    if status:
+        return _inspected([status.group(1)])
     return _unmatched(text)
 
 
 def _inspect_words(text: str, parsed: Any) -> dict[str, Any]:
-    if _line(r"Batch inspection: \d+ words", text):
-        statuses = re.findall(r"^- \*\*.*\*\* — (NOT FOUND|" + _INSPECT_STATUS[1:], text, re.MULTILINE)
-        return _inspected(["NOT_FOUND" if status == "NOT FOUND" else status for status in statuses])
     if isinstance(parsed, dict) and isinstance(parsed.get("words"), dict):
         return _inspected([str(d.get("status")) if isinstance(d, dict) else "" for d in parsed["words"].values()])
+    # Replies without the structured payload.
+    if _line(r"(?:Note: [^\n]*\n)?Batch inspection: \d+ words", text):
+        statuses = re.findall(r"^- \*\*.*\*\* — (NOT FOUND|" + _INSPECT_STATUS[1:], text, re.MULTILINE)
+        return _inspected(["NOT_FOUND" if status == "NOT FOUND" else status for status in statuses])
     return _unmatched(text)
 
 
@@ -273,7 +307,7 @@ def _verify_quote(text: str, parsed: Any) -> dict[str, Any]:
     matched_lines = parsed.get("matched_lines")
     if isinstance(matched_lines, list) and matched_lines:
         return _counted(len(matched_lines))
-    if parsed["matched"] or float(parsed.get("best_confidence", 0.0) or 0.0) > 0.0:
+    if parsed.get("matched") or float(parsed.get("best_confidence", 0.0) or 0.0) > 0.0:
         return _counted(1)
     return _facts("no_hits")
 
@@ -311,12 +345,14 @@ def _query_grac(text: str, parsed: Any) -> dict[str, Any]:
         if parsed.get("status") == "attested" and isinstance(parsed.get("entry"), dict):
             return _counted(1)
         return _unmatched(text)
-    frequency = _line(r"\*\*.+\*\*: frequency = ([\d,]+),", text) or _line(
-        r"Lemma '.*' — total frequency: ([\d,]+)", text
+    # The header echoes the query; a greedy match takes the server's own
+    # separator, which comes last.
+    frequency = _line(r"(?s)\*\*.+\*\*: frequency = ([\d,]+), relative = ", text) or _line(
+        r"(?s)Lemma '.+' — total frequency: ([\d,]+)\n", text
     )
     if frequency:
         return _counted(1 if _number(frequency.group(1)) > 0 else 0)
-    listed = _line(r"(?:Concordance for '.*' — (\d+) lines|Collocations for '.*' — (\d+) results)", text)
+    listed = _line(r"(?s)(?:Concordance for '.*?' — (\d+) lines|Collocations for '.*?' — (\d+) results)", text)
     if listed:
         return _counted(int(listed.group(1) or listed.group(2)))
     # Current outage line, and the failure lines older servers recorded: a
@@ -395,13 +431,15 @@ def _search_esum(text: str, parsed: Any) -> dict[str, Any]:
     return _header_rule(r'Found (\d+) results in \*\*ЕСУМ\*\* for: "', miss=r"No results in ЕСУМ for:")(text, parsed)
 
 
-def _dict_rule(label: str, *legacy_labels: str) -> _Rule:
-    """handle_dict_search output for one collection label."""
+def _dict_rule(label: str, *legacy_labels: str, notice: bool = False) -> _Rule:
+    """handle_dict_search output for one collection label.
+
+    ``notice``: the server writes one notice line before the miss line (СУМ-11).
+    """
     labels = "|".join(re.escape(name) for name in (label, *legacy_labels))
     return _header_rule(
         r"Found (\d+) results in \*\*" + re.escape(label) + r'\*\* for: "',
-        # СУМ-11 prepends its non-authority notice line even on a miss.
-        miss=r"No results in (?:" + labels + r") for: ",
+        miss=(r"(?:[^\n]*\n)?" if notice else "") + r"No results in (?:" + labels + r") for: ",
     )
 
 
@@ -423,7 +461,7 @@ _RULES: dict[str, _Rule] = {
     ),
     "search_esum": _search_esum,
     "search_grinchenko_1907": _dict_rule("Грінченко"),
-    "search_definitions": _dict_rule("СУМ-11"),
+    "search_definitions": _dict_rule("СУМ-11", notice=True),
     "query_pravopys": _query_pravopys,
     "search_style_guide": _dict_rule("Антоненко-Давидович", "style_guide"),
     "search_text": _header_rule(r'Found (\d+) results for: "', miss=r"No results found\.$"),
@@ -453,28 +491,47 @@ def _subject(arguments: dict[str, Any], *keys: str) -> str:
     return ""
 
 
+_FTS_MIN_TERM = 3
+
+
 def _no_fts_terms(query: str) -> bool:
-    """True when the server's FTS tokenizer leaves no term to search."""
-    from learn_ukrainian_v4_runtime.tool_result_envelope import split_fts_keywords
+    """True when the server's FTS tokenizer leaves no term to search.
 
-    from scripts.wiki.sources_db import _build_fts_query
+    Mirrors ``split_fts_keywords`` (learn_ukrainian_v4_runtime) and the term
+    cleanup in the product's ``sources_db._build_fts_query``. This module stays
+    standard-library only: machinery code may import neither.
+    """
+    return not any(
+        len(token.replace('"', "").replace("'", "").replace("/", " ").strip()) >= _FTS_MIN_TERM
+        for token in query.lower().split()
+        if len(token) >= _FTS_MIN_TERM
+    )
 
-    return _build_fts_query(split_fts_keywords(query)[0]) is None
+
+def _no_letters(value: str) -> bool:
+    """True when a query holds no letter or digit: blank, quotes, guillemets, stress marks or punctuation.
+
+    The lookups below fold or escape such a query to nothing and return
+    before searching (for example ``_fold_dict_key``, ``_escape_fts5_phrase``,
+    ``normalize_sum20_lookup``).
+    """
+    return not any(character.isalnum() for character in value)
 
 
-def _textbook_filter_matches_nothing(arguments: dict[str, Any]) -> bool:
-    """True when search_textbooks returns before searching: its filter normalizes to nothing."""
-    from scripts.wiki.sources_schema import normalize_source_filename
-    from scripts.wiki.textbook_subjects import normalize_subject_slug
-
-    source_file, subject = arguments.get("source_file"), arguments.get("subject")
-    if source_file is not None and (not isinstance(source_file, str) or not normalize_source_filename(source_file)):
+def _resource_search_skipped(arguments: dict[str, Any]) -> bool:
+    """Mirrors the early returns of ``resource_catalogue_ingest.search_resources``."""
+    query, mode = arguments.get("query", ""), arguments.get("mode", "text")
+    if not isinstance(query, str):
         return True
-    return bool(subject) and (not isinstance(subject, str) or normalize_subject_slug(subject) is None)
+    tokens = re.findall(r"[^\W_]+", query)
+    if mode == "letter":
+        return not (len(tokens) == 1 and len(tokens[0]) == 1 and tokens[0].isalpha())
+    # An empty text query lists the catalogue; a non-empty one without a token searches nothing.
+    return not tokens and bool(query.strip())
 
 
-# Tools that answer a blank query with their ordinary miss text (or, for ЕСУМ,
-# not_implemented), and the argument names each handler reads the query from.
+# Tools that answer a query without letters with their ordinary miss text (or,
+# for ЕСУМ, not_implemented), and the argument names each handler reads it from.
 _QUERY_ARGUMENTS: dict[str, tuple[str, ...]] = {
     "search_style_guide": ("query", "word"),
     "query_cefr_level": ("query", "word"),
@@ -487,6 +544,8 @@ _QUERY_ARGUMENTS: dict[str, tuple[str, ...]] = {
     "query_r2u": ("word",),
     "query_grac": ("query",),
     "check_russian_shadow": ("word",),
+    "query_sum20": ("word",),
+    "query_pravopys": ("topic",),
 }
 
 
@@ -494,7 +553,14 @@ def _not_performed(tool: str, parsed: Any, arguments: dict[str, Any]) -> bool:
     if tool == "search_esum" and isinstance(parsed, dict) and parsed.get("status") == "not_implemented":
         return True
     if tool == "search_text":
-        return _no_fts_terms(_subject(arguments, "query")) or _textbook_filter_matches_nothing(arguments)
+        # search_textbooks also returns before searching for a source_file that normalizes to nothing.
+        source_file = arguments.get("source_file")
+        blank_file = source_file is not None and not (
+            isinstance(source_file, str) and source_file.strip().strip("`").strip('"').strip("'")
+        )
+        return _no_fts_terms(_subject(arguments, "query")) or blank_file
+    if tool == "search_resources":
+        return _resource_search_skipped(arguments)
     if tool == "verify_quote":
         normalized = parsed.get("search_normalized") if isinstance(parsed, dict) else None
         text_query = normalized.get("text_query") if isinstance(normalized, dict) else None
@@ -503,7 +569,7 @@ def _not_performed(tool: str, parsed: Any, arguments: dict[str, Any]) -> bool:
             return _no_fts_terms(" ".join(word for word in text_query.split() if len(word) >= 3))
         return False
     keys = _QUERY_ARGUMENTS.get(tool)
-    return keys is not None and not _subject(arguments, *keys).strip()
+    return keys is not None and _no_letters(_subject(arguments, *keys))
 
 
 def _invalid_input(tool: str, stripped: str, parsed: Any) -> bool:
