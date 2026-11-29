@@ -11,7 +11,8 @@ For GPT-6.2 Sol (`gpt-6.2-sol`), use `high`, including advisory and
 escalation turns. This overrides the shared effort above for Sol only;
 other providers retain their effort rules and explicit overrides.
 
-This skill runs Contract 2 of `docs/epics/fresh-build-review-contracts.md` for one lesson of the fresh lesson-based build (#7994, #8430 deliverable (h), build program WP 24).
+This skill runs Contract 2 of `docs/epics/fresh-build-review-contracts.md` for one lesson
+of the fresh lesson-based build (#7994, #8430 deliverable (h), build program WP 24).
 It wraps the review tooling that already exists and adds none. The contract decides what the
 reviewer judges; this skill decides only the order of the commands and when a review is refused.
 
@@ -19,10 +20,11 @@ reviewer judges; this skill decides only the order of the commands and when a re
 
 | Target | Use |
 | --- | --- |
-| A built fresh-build lesson (`curriculum/l2-uk-en/evidence/<level>/_state/<slug>/lesson-<n>.*`), first review or re-review, recap included | this skill |
+| A built fresh-build lesson (`curriculum/l2-uk-en/evidence/<level>/_state/<slug>/lesson-<n>.*`), first review, recap included | this skill |
+| A re-review of a lesson after REVISE | not yet supported; see step 1 |
 | A v1 CORE module (`curriculum/l2-uk-en/<track>/…`, `plans/<track>/<slug>.yaml`) | `content-review` |
 | A seminar module (FOLK, HIST, BIO, ISTORIO, LIT, OES, RUTH) | `seminar-content-review` |
-| A fresh-build module plan (Contract 1) | not this skill: `scripts.build.fresh.cli plan-manifest`, then the same render, dispatch and record steps, then `plan-promote` (build program §5, step 2c) |
+| A fresh-build module plan (Contract 1) | not this skill: `scripts.build.fresh.cli plan-manifest`, then the bound-attempt recipe, then `plan-promote` (build program §5, step 2c) |
 
 The person who runs this skill is the driver of the attempt. The review seat never reads this
 skill: inside a bound attempt it receives only the rendered prompt's exact bytes.
@@ -45,13 +47,28 @@ skill: inside a bound attempt it receives only the rendered prompt's exact bytes
   If no copy matches, mark the language review INCONCLUSIVE.
 - The driver judges no Ukrainian itself. It runs the steps below and acts on their outputs.
 
+## Paths
+
+`$PY` is the project interpreter (`.venv/bin/python`). `R` is the review id, `A` the attempt id,
+`T` the dispatch task id, and `<commit>` the reviewed commit. Two kinds of path are used:
+
+- Checkout paths, relative to the checkout of `<commit>`: `<state>` is
+  `curriculum/l2-uk-en/evidence/<level>/_state/<slug>`.
+- State-store paths, which live under the configured state root and never in a checkout.
+  Resolve them once and use the printed absolute paths below as `<tasks>`, `<receipts>` and
+  `<db>`:
+
+  ```bash
+  $PY -I -c "from lu_machinery import state_paths as s; print(s.tasks_dir()); print(s.review_receipts_dir()); print(s.review_findings_db('<level>'))"
+  ```
+
+  The task's saved result is `<tasks>/T.result` and its ledger is `<receipts>/R/A.jsonl`.
+  `record` and `fixloop` find `<tasks>` and `<db>` themselves when `--tasks-dir` and `--db` are
+  omitted. Pass `<db>` explicitly only to `settle`, which has no default.
+
 ## Steps
 
-`$PY` is the project interpreter (`.venv/bin/python`). `<state>` is
-`curriculum/l2-uk-en/evidence/<level>/_state/<slug>`. `R` is the review id, `A` the attempt id,
-`T` the dispatch task id, `<commit>` the reviewed commit.
-
-1. **Build the attempt from the manifest.** The engine writes the manifest; you never write or edit
+1. **Build the attempt from the manifest.** The engine writes the manifest. Never write or edit
    one. The lesson must be built with every deterministic gate green:
 
    ```bash
@@ -62,11 +79,16 @@ skill: inside a bound attempt it receives only the rendered prompt's exact bytes
 
    Require `<state>/lesson-<n>.manifest.yaml` with its `.sha256` sidecar, and no
    `lesson-<n>.manifest-error.yaml`. The reviewed commit must contain those state files. A changed
-   input means a new manifest and a new attempt. A re-review needs no separate command: the next
-   manifest pins `previous_attempt`, and the renderer then picks `lesson-rereview`.
+   input means a new manifest and a new attempt.
+
+   **A re-review is not supported yet. Stop and escalate it to claude-cto.** `build` writes the
+   manifest without `previous_attempt`, so the renderer would choose the first-review template
+   and leave out the earlier findings and the diff. A bound attempt also admits only pins that
+   match the reviewed commit's bytes, while the previous receipt ledger lives under the state
+   root. Never review a rebuilt lesson as a first review.
 
 2. **Render the prompt from that manifest**, in a detached checkout of `<commit>` inside your
-   dispatch worktree area. Keep that checkout until step 6 has recorded the attempt, because the
+   dispatch worktree area. Keep that checkout until step 5 has recorded the attempt, because the
    supervisor reads the manifest again at launch.
 
    ```bash
@@ -81,107 +103,122 @@ skill: inside a bound attempt it receives only the rendered prompt's exact bytes
    is the exact re-render. Never edit the prompt: dispatch re-renders it and refuses any other
    bytes (`prompt_render_invalid`).
 
-3. **Dispatch the bound attempt.** The supervisor creates the empty receipt ledger
-   `batch_state/review-receipts/R/A.jsonl` exclusively and runs the seat's Sources server outside
-   the seat's sandbox. Every Sources call the seat makes is written there with its full result.
-   Never create, copy or edit a ledger.
+3. **Dispatch the bound attempt.** The supervisor creates the empty ledger `<receipts>/R/A.jsonl`
+   exclusively and runs the seat's Sources server outside the seat's sandbox. Every Sources call
+   the seat makes is written there with its full result. Never create, copy or edit a ledger.
 
    ```bash
    $PY -m lu_machinery.dispatch dispatch --agent <agent> --model <model> --effort high \
      --mode read-only --full-checkout --pinned-head <commit> --review-access full \
      --review-id R --attempt-id A --review-attempt <state>/lesson-<n>.manifest.yaml \
      --prompt-file <prompt> --task-id T
-   $PY -m lu_machinery.dispatch wait T
+   $PY -m lu_machinery.dispatch wait T --run-nonce <nonce>
    ```
 
    Classify the task for the research registry as `workflow.md` § Project Research Registry
-   requires, with only values that registry already knows.
+   requires, with only values that registry already knows. Do not add `--require-review-verdict`
+   or `--output-schema`.
 
    Admission refuses, before anything is spent: a non-read-only mode, a missing binding flag, a
    spent review and attempt pair, a prompt that is not the exact render, `--output-schema`, and a
    checkout whose bytes differ from any manifest pin (`full_review_tree_mismatch`). Once the
    ledger is claimed, any failure spends the attempt.
 
-4. **Refuse a review without receipts.** A lesson always contains Ukrainian, and the contract
-   requires a ledgered Sources check for every Ukrainian word, form, stress, gloss or fact the
-   review relies on, including clean checks. Count the ledger's receipts (one JSONL line each):
+4. **Refuse an attempt that did not deliver a sourced return.** Each case below is a failed review,
+   recorded once with `record --failure` and never recorded as a return:
+
+   | Settled state | Reason to record |
+   | --- | --- |
+   | the task is not `done` (timeout, crash, cancelled, rate limited, no deliverable) | that status, e.g. `timeout` |
+   | `<tasks>/T.result` is missing or empty | `no_deliverable` |
+   | the ledger has zero receipts | `no_sources_receipts` |
 
    ```bash
-   wc -l < batch_state/review-receipts/R/A.jsonl   # 0 means no receipts: refuse
-   ```
-
-   With zero receipts, do not validate or record the return. Count it as a failed review:
-
-   ```bash
-   $PY -m scripts.review.record --failure no_sources_receipts \
+   wc -l < <receipts>/R/A.jsonl   # one JSONL line per receipt; 0 means no receipts
+   $PY -m scripts.review.record --failure <reason> \
      --manifest <state>/lesson-<n>.manifest.yaml --review-id R --attempt-id A --task-id T
    ```
 
-   This step is procedural. The active validator rejects a fabricated or foreign receipt
-   (`receipt_not_in_ledger`), but it accepts an all-clean return with an empty ledger. That gap is
-   reported to claude-cto; until the validator refuses it, this step is mandatory.
+   A lesson always contains Ukrainian, and the contract requires a ledgered Sources check for
+   every Ukrainian word, form, stress, gloss or fact the review relies on, including clean checks.
+   The active validator refuses a fabricated or foreign receipt (`receipt_not_in_ledger`), but it
+   accepts an all-clean return with an empty ledger. That gap is reported to claude-cto. Until
+   the validator refuses it, the zero-receipt check in this step is mandatory.
 
-5. **Run the active validator** on the raw saved result, unedited:
+5. **Record the attempt; the recorder runs the active validator.** Only `record` turns a return
+   into a verdict. Pass it the raw saved result, unedited:
 
    ```bash
-   $PY -m scripts.review.validate batch_state/tasks/T.result \
+   $PY -m scripts.review.record <tasks>/T.result \
      --manifest <state>/lesson-<n>.manifest.yaml --lesson <state>/lesson-<n>.expanded.yaml \
-     --ledger batch_state/review-receipts/R/A.jsonl --review-access full --json
+     --ledger <receipts>/R/A.jsonl --task-id T
    ```
 
-   Exit 0: the review is valid, and the verdict is APPROVE or REVISE, computed from active
-   findings. Exit 1: rejected, with codes such as `manifest_hash_mismatch`,
-   `receipt_not_in_ledger`, `expected_not_in_result`, `quote_not_in_unit`,
-   `unsupported_without_searches`, `outcome_not_in_ledger`, `check_missing` and `schema_invalid`
-   (`$PY -m scripts.review.validate --help` lists them all). Exit 2: usage error. A re-review adds
-   `--previous-ledger` when the previous ledger is not the sibling file. The validator writes
-   nothing.
+   `record` binds the return to the done task's saved result bytes and replaces the return's
+   `<prompt_sha256>` placeholder with the attested prompt hash. It then runs the active validator
+   (`scripts.review.validate.validate_review`) and writes the findings database, settle items,
+   budgets and the `lesson-<n>.verdict.yaml` projection. Do not run `scripts.review.validate` on
+   the raw result first. The placeholder makes that call refuse a conforming return as
+   `schema_invalid`, and editing the bytes breaks the binding (`review_return_task_mismatch`).
 
-6. **Record the attempt.** Only `record` turns a return into a verdict. It runs the same
-   validator again, binds the return to the done task's saved result bytes, and writes the
-   findings database, the settle items, the budgets and the `lesson-<n>.verdict.yaml` projection:
+   - Exit 0: accepted; the verdict (APPROVE or REVISE) comes from active findings.
+   - Exit 1: rejected by the validator, with its codes (for example `manifest_hash_mismatch`,
+     `receipt_not_in_ledger`, `expected_not_in_result`, `quote_not_in_unit`,
+     `unsupported_without_searches`, `outcome_not_in_ledger`, `check_missing`, `schema_invalid`;
+     `$PY -m scripts.review.validate --help` lists them all). It writes a `REJECTED` row and no
+     verdict. Count it with `record --failure rejected_return --review-id R --attempt-id A`,
+     plus `--manifest` and `--task-id` as in step 4.
+   - Exit 3: a terminal transition. Stop; the module goes to the operator and the advisors.
+   - Exit 2: nothing recorded (error on stderr), or the verdict file failed to write.
+     `fixloop verdict <level> <slug> --repair-projections` repairs the verdict file.
 
-   ```bash
-   $PY -m scripts.review.record batch_state/tasks/T.result \
-     --manifest <state>/lesson-<n>.manifest.yaml --lesson <state>/lesson-<n>.expanded.yaml \
-     --ledger batch_state/review-receipts/R/A.jsonl --task-id T
-   ```
+   Never hand-write `lesson-<n>.verdict.yaml`, a findings row or `module-verdict.yaml`. A review
+   that has not passed steps 4 and 5 is not a verdict.
 
-   Exit 0: accepted. Exit 1: rejected; it writes a `REJECTED` row and no verdict, so count it with
-   `record --failure rejected_return --review-id R --attempt-id A` as above. Exit 3: a terminal
-   transition; the module goes to the operator. Exit 2: nothing recorded, or the verdict file failed
-   to write (`fixloop verdict <level> <slug> --repair-projections` repairs it). Never hand-write
-   `lesson-<n>.verdict.yaml`, a findings row or `module-verdict.yaml`. A review that has not
-   passed step 4, step 5 and this step is not a verdict.
-
-7. **Act on the result through the fix loop.** None of these commands judges a review.
+6. **Act on the result through the fix loop.** None of these commands judges a review.
 
    ```bash
-   $PY -m scripts.review.fixloop report <level> <slug>         # layers, signals, terminal transitions
-   $PY -m scripts.review.settle prepare <item_id> --db batch_state/review-findings/<level>.sqlite \
-     --document <state>/lesson-<n>.expanded.yaml --prior-ledger batch_state/review-receipts/R/A.jsonl \
-     --review-id <settle-R> --attempt-id <settle-A> --manifest <settle.manifest.yaml> --prompt <settle.prompt.md>
-   $PY -m scripts.review.settle record <reply.yaml> --db batch_state/review-findings/<level>.sqlite \
-     --manifest <settle.manifest.yaml> --ledger <settle ledger> --decided-by <language seat>
+   $PY -m scripts.review.fixloop report <level> <slug>          # layers, signals, terminal transitions
    $PY -m scripts.review.fixloop regenerate <level> <slug> <n>  # refused past the budget
    $PY -m scripts.review.fixloop verdict <level> <slug>         # after every lesson has a verdict
    $PY -m scripts.review.fixloop verdict <level> <slug> --check # exit 1: the verdict on disk is stale
    ```
 
-   `fixloop` exits 3 on a terminal transition: the module goes to the operator and the advisors.
-   It never cycles past that.
+   `report` lists terminal transitions. A `fixloop` command that reaches one exits 3, and the
+   module then goes to the operator and the advisors. Never cycle past that.
+
+   A settle item (an active `unsupported_by_source` finding) is prepared from the built lesson
+   page, then answered by a sanctioned language seat in its own bound attempt, then recorded:
+
+   ```bash
+   $PY -m scripts.review.settle prepare <item_id> --db <db> \
+     --document site/src/content/docs/<level>/<slug>/<n>.mdx --prior-ledger <receipts>/R/A.jsonl \
+     --review-id <settle-R> --attempt-id <settle-A> --manifest <settle-manifest> --prompt <settle-prompt>
+   $PY -m scripts.review.settle record <settle-T result> --db <db> \
+     --manifest <settle-manifest> --ledger <receipts>/<settle-R>/<settle-A>.jsonl --decided-by <language seat>
+   ```
+
+   Dispatch the settle attempt between those two commands like step 3, with the settle manifest
+   as `--review-attempt`, the settle prompt as `--prompt-file`, and `--review-access full`, which
+   is the access `prepare` renders with. No settle attempt has yet run through this dispatch path.
+   If admission refuses it, report the refusal code to claude-cto and never work around it.
 
 ## Failures, budgets and samples
 
-- A review that times out, returns nothing, has no receipts or fails validation is a failed
-  review. Re-run it once on the same seat with a new attempt id, then once on the fallback seat
-  that live routing gives. A second failure is terminal: send the lesson to the operator and the
-  advisors with both attempts. A failed review is never skipped and never counts as APPROVE.
+- A failed review (step 4, or a rejected return in step 5) is recorded once, before any retry.
+  The attempts run in this order: the first attempt; one retry on the same seat with a new
+  attempt id; one attempt on the fallback seat that live routing gives. The third recorded
+  failure is terminal (`review_failures_terminal_at: 3` in the installed review parameters):
+  `record` exits 3, and the lesson goes to the operator and the advisors with the attempts. A
+  failed review is never skipped and never counts as APPROVE.
 - The budgets are the contract's: two REVISE rounds per lesson and twice the lesson count in
   regenerations per module, counted by module slug and lesson number. `record` and `fixloop`
   enforce them; never reset them.
 - One lesson in ten also gets a second-seat review from a third family on the same manifest,
-  recorded with `record --second-seat`.
+  recorded with `record --second-seat`. **Check the pairing before dispatching the primary
+  review of a sampled lesson.** Only GPT and Gemini may review Ukrainian, so a lesson written by
+  one of them and reviewed by the other has no eligible second seat. Stop and escalate that
+  pairing to claude-cto before any paid attempt.
 - A seeded or clean measurement lesson is recorded with `record --seed-id seed-<id>` or
   `clean-<id>`. It never enters the fix loop.
 

@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ENTRY_POINTS = (
     "agents_extensions/shared/skills/content-review/SKILL.md",
     "agents_extensions/shared/skills/content-review/content-review-prompt.md",
+    "agents_extensions/shared/skills/lesson-review/SKILL.md",
     "agents_extensions/shared/skills/seminar-content-review/SKILL.md",
     "agents_extensions/shared/skills/seminar-content-review/seminar-content-review-prompt.md",
     "scripts/build/fresh/prompts/lesson-writer.md.j2",
