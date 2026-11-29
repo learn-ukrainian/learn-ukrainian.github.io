@@ -154,7 +154,8 @@ counts and the receipt digest. It writes no ledger rows, approvals, cards or
 registry files. A `CERTIFIED` receipt still needs steward admission before any
 export.
 
-The command refuses with exit code 2, and writes nothing, in these cases:
+The command refuses with exit code 2, and writes nothing, in these cases. The
+output checks run in table order, and the first one that fails is reported:
 
 | Condition | Message (`CERTIFICATION_REFUSED: …` on stderr) |
 | --- | --- |
@@ -162,8 +163,8 @@ The command refuses with exit code 2, and writes nothing, in these cases:
 | Spec bytes differ from the pin | `Artifact digest mismatch` |
 | Version 1 spec, or a field outside the version 2 schema, such as a caller-supplied `status` | `Invalid code-first certification specification at <JSON path>: <schema error>` |
 | Output, or its directory, inside the running checkout, even in an ignored tree | `Receipt output must be outside the repository: …` |
-| Output directory inside any other Git checkout, registered or not | `Receipt output must be outside every Git checkout: …` |
-| Output in the primary checkout or another worktree (existing host-only guard) | `Output must not be written into the primary checkout or another worktree` |
+| Output directory inside any other Git checkout, registered or not, including the primary checkout and sibling worktrees | `Receipt output must be outside every Git checkout: …` |
+| Output in the primary checkout or another registered worktree, if the checks above missed it (existing host-only guard) | `Output must not be written into the primary checkout or another worktree` |
 | Output not in the spec's directory | `Receipt output must be in the spec's directory: …` |
 | Output would replace the spec or referenced evidence | `Receipt output must not replace the specification or referenced evidence` |
 | `frozen` implementation or rules fingerprint is stale | `frozen.<field> does not match the current <implementation or rules> fingerprint <current value>` |
