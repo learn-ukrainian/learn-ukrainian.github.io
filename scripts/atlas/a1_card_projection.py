@@ -11,6 +11,7 @@ from html import escape
 from typing import Literal
 from urllib.parse import quote
 
+import yaml
 from lu_machinery.storage.topology import store_data_dir
 
 from scripts.atlas import a1_card_examples as examples
@@ -35,6 +36,20 @@ from scripts.wiki.sum20_mirror import MIRROR_ATTRIBUTION_LABEL, MIRROR_ONLY, MIR
 from scripts.wiki.sum20_official import Sum20ParseError, parse_sum20_article
 
 OWNER = "codex-atlas"
+# things-have-gender lesson plan: recycled W-216 at line 82, L3 vocabulary
+# at lines 376–396, and L4 vocabulary at lines 540–556. Use the nominative
+# citation tag for each sense (W-216 takes its tag from the word evidence).
+PILOT_CITATION_TAGS = {
+    "W-013": "adj:m:v_naz:pron:pos",
+    "W-014": "adj:m:v_naz:pron:pos",
+    "W-015": "adj:m:v_naz:pron:pos",
+    "W-211": "noun:inanim:m:v_naz",
+    "W-216": "noun:inanim:m:v_naz",
+    "W-230": "noun:inanim:m:v_naz",
+    "W-232": "adj:m:v_naz:nv:pron:pos",
+    "W-262": "noun:inanim:m:v_naz",
+    "W-278": "adj:m:v_naz:nv:pron:pos",
+}
 GROUPS = ("synonyms", "antonyms", "phraseology")
 REQUIRED = ("stress", "pos", "paradigm", "definition_uk", "gloss_en", "cefr", "examples")
 VTS = "vts_busel_slovnyk_me"
@@ -1030,6 +1045,37 @@ def population(root, inventory):
     return cards, dict(gaps)
 
 
+def add_pilot_candidates(targets, words, inputs):
+    """Project the pilot's planned senses alongside the frozen legacy rows."""
+    if not isinstance(words, list) or any(
+        not isinstance(word, dict) or not isinstance(word.get("id"), str) for word in words
+    ):
+        raise Refusal("malformed_pilot_word_evidence")
+    planned = [word for word in words if word["id"] in PILOT_CITATION_TAGS]
+    if Counter(word["id"] for word in planned) != Counter(PILOT_CITATION_TAGS.keys()):
+        raise Refusal("pilot_word_evidence_missing_or_duplicate")
+    existing = Counter((card["lemma"], entry) for card in targets.values() for entry in card["entry_ids"])
+    for word in planned:
+        word_id, lemma = word["id"], word.get("lemma")
+        source = word.get("entry")
+        if not isinstance(lemma, str) or not lemma or not isinstance(source, dict):
+            raise Refusal(f"malformed_pilot_word_evidence:{word_id}")
+        entry = source.get("entry_id")
+        matches = {
+            row["entry_id"] for row in inputs.vesum_forms(lemma)
+            if row["word_form"] == lemma and row["tags"] == PILOT_CITATION_TAGS[word_id]
+        }
+        if source.get("source") != "vesum" or type(entry) is not int or matches != {entry}:
+            raise Refusal(f"pilot_word_entry_mismatch:{word_id}")
+        if existing[lemma, entry] > 1:
+            raise Refusal(f"pilot_word_card_ambiguous:{word_id}")
+        if not existing[lemma, entry]:
+            card_id = "candidate-" + digest((lemma, entry))[:20]
+            targets[card_id] = {"lemma": lemma, "entry_ids": {entry}, "ulif_anchor": None,
+                                "slices": [], "rows": [], "frozen_slug": None}
+            existing[lemma, entry] += 1
+
+
 def build(root, inventory, register):
     store_paths = {name: assembly.store_path(name, None) for name in ("sources", "vesum", "atlas")}
     targets, gaps = population(root, inventory)
@@ -1043,6 +1089,12 @@ def build(root, inventory, register):
             actual.get(key) != value for key, value in expected.items()
         ):
             raise Refusal("vesum_import_drift")
+        word_evidence = root / "curriculum/l2-uk-en/evidence/a1/_words.yaml"
+        try:
+            document = yaml.safe_load(word_evidence.read_bytes())
+        except (OSError, yaml.YAMLError) as error:
+            raise Refusal("pilot_word_evidence_unreadable") from error
+        add_pilot_candidates(targets, document.get("words") if isinstance(document, dict) else None, inputs)
         books = foundation.load_register(root / "docs/l2-uk-direct/textbook-selection.yaml")["sources"]
         return assemble_population(targets, gaps, inputs, atlas, register, digest(inventory), books)
 
