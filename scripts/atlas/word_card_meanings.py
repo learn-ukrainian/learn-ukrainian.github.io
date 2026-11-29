@@ -156,13 +156,28 @@ def _partition(text: str, start: int, end: int, spelling: str, roman: bool, a1_r
     header = re.sub(r"^[IVX]+\s+", "", body)
     tokens = header.split()
     head = re.match(r"[А-Яа-яІіЇїЄєҐґ'’`́-]+", tokens[0]) if tokens else None
-    stressed = vts_stress(head[0]) if head else ""
+    raw_head = head[0] if head else ""
+    stressed = vts_stress(raw_head) if raw_head else ""
+    raw_prefix_len = len(raw_head)
     # Some headers join the inflection suffix directly to the headword.
     while key(stressed) != spelling and "-" in stressed:
         stressed = stressed.rsplit("-", 1)[0]
+        raw_prefix_len = raw_head.rfind("-", 0, raw_prefix_len)
+    if a1_rules and raw_head and key(stressed) != spelling:
+        # Some VTS pronoun entries glue the genitive directly to the stressed
+        # headword without whitespace (e.g. "II вон`аїї ..., займ.").
+        for cut in range(len(spelling), len(raw_head)):
+            prefix = vts_stress(raw_head[:cut])
+            if key(prefix) == spelling and src.ACUTE in prefix:
+                candidate_tail = header[header.find(raw_head) + cut:]
+                pron_check = _pronoun_header(candidate_tail, "1》")
+                if pron_check is not None and grammar_pos(pron_check) == "pron":
+                    stressed = prefix
+                    raw_prefix_len = cut
+                    break
     if key(stressed) != spelling:
         return None
-    after_head = header[header.find(head[0]) + len(stressed):] if head else ""
+    after_head = header[header.find(raw_head) + raw_prefix_len:] if raw_head else ""
     grammar = re.sub(r"^\s*1》\s*", "", after_head)
     segment = re.split(r"\d+》", grammar, maxsplit=1)[0]
     indeclinable = INDECLINABLE_HEADER.match(segment) if a1_rules else None
@@ -245,15 +260,16 @@ def vts_partitions(text: str, spelling: str, *, a1_rules: bool = False) -> list[
     return []
 
 
-def mirror_partitions(row: dict, spelling: str) -> list[dict]:
+def mirror_partitions(row: dict, spelling: str, *, a1_rules: bool = False) -> list[dict]:
     """Source-local homonym partitions of one served СУМ-20 mirror page; ``[]`` holds the page unresolved.
 
     The page repeats its headword before the article and appends a source
     footer; neither belongs to a witness. A header is the card's spelling in
     capitals followed by its grammar. One header gives one partition. Several
     headers split the page only when they are numbered ¹, ², … in order, so each
-    witness stays within its own homonym. Unnumbered or out-of-order headers
-    (``АТЛА́С`` … ``А́ТЛАС``) cannot be told from references and hold the page.
+    witness stays within its own homonym. With ``a1_rules=True``, unnumbered
+    headers that all carry distinct explicit stresses, sit at sentence
+    boundaries, and each parse an explicit grammar POS also partition cleanly.
     """
     text = row["article_text"]
     lookup = re.match(rf"\s*{re.escape(row['headword'])}\s+", text, re.IGNORECASE)
@@ -263,8 +279,16 @@ def mirror_partitions(row: dict, spelling: str) -> list[dict]:
     headers = [m for m in MIRROR_HEADER.finditer(text, start, end) if key(m[1].lower()) == spelling]
     if not headers or headers[0].start() != start:
         return []
+    unnumbered_distinct = False
     if len(headers) > 1 and [m[2] for m in headers] != list(SUPERSCRIPTS[: len(headers)]):
-        return []
+        if not (
+            a1_rules
+            and all(not m[2] and src.ACUTE in m[1] for m in headers)
+            and len({src.nfc(m[1].lower()) for m in headers}) == len(headers)
+            and all(re.search(r"[.!?]\s+$", text[start:m.start()]) for m in headers[1:])
+        ):
+            return []
+        unnumbered_distinct = True
     out = []
     for i, header in enumerate(headers):
         first = header.start()
@@ -276,6 +300,8 @@ def mirror_partitions(row: dict, spelling: str) -> list[dict]:
                     "aspect": "imperf" if "недок." in grammar else "perf" if "док." in grammar else None,
                     "partition": header[1] + header[2] if len(headers) > 1 else "article",
                     "span": [first, first + len(body)], "reason": None})
+    if unnumbered_distinct and any(part["pos"] is None for part in out):
+        return []
     return out
 
 
@@ -337,7 +363,7 @@ def candidates(sources: src.PilotSources, spelling: str, *, a1_rules: bool = Fal
     served = sum20_mirror.served_rows(sources.sources, sum20_mirror.mirror_key(spelling))
     sources._use(f"meaning:sum20_mirror:{spelling}", [[row, relation] for row, relation in served])
     for row, relation in served:
-        parts = mirror_partitions(row, spelling) or [{
+        parts = mirror_partitions(row, spelling, a1_rules=a1_rules) or [{
             "text": None, "head": "", "pos": None, "aspect": None, "partition": "unresolved", "span": [0, 0],
             "reason": "source_partition_unresolved"}]
         for part in parts:
@@ -365,12 +391,16 @@ def candidates(sources: src.PilotSources, spelling: str, *, a1_rules: bool = Fal
     return out
 
 
-def correspondence(candidate: dict, homonyms: dict, entry_id: int) -> bool:
+def correspondence(candidate: dict, homonyms: dict, entry_id: int, *,
+                   allow_stress_variant: bool = False,
+                   allowed_entries: set[int] | frozenset[int] | None = None) -> bool:
     """Both sides must uniquely support this already-established lexeme."""
     if candidate["reason"] or not candidate["text"] or not candidate["pos"]:
         return False
+    target_set = set(allowed_entries) if allowed_entries is not None else {entry_id}
     head = candidate["head"].casefold()
     head_readings = {s.casefold() for s in src.stress_forms(head)}
+    grammar_compatible = []
     compatible = []
     for eid, h in homonyms.items():
         row = h["row"]
@@ -378,15 +408,18 @@ def correspondence(candidate: dict, homonyms: dict, entry_id: int) -> bool:
             continue
         if candidate["aspect"] and candidate["aspect"] != h["aspect"]:
             continue
-        readings = {s.casefold() for s in src.stress_forms(h["head"])}
         if key(head) != key(h["head"]):
             continue
+        grammar_compatible.append(eid)
+        readings = {s.casefold() for s in src.stress_forms(h["head"])}
         # An unknown stress cannot authenticate the target or eliminate a competitor.
         if (src.ACUTE in head and not readings.intersection(head_readings)
-                and (eid == entry_id or src.ACUTE in h["head"])):
+                and (eid in target_set or src.ACUTE in h["head"])):
             continue
         compatible.append(eid)
-    return compatible == [entry_id]
+    if compatible and set(compatible) <= target_set:
+        return True
+    return bool(allow_stress_variant and not compatible and grammar_compatible == [entry_id] and len(target_set) == 1)
 
 
 def select(sources: src.PilotSources, spelling: str, homonyms: dict, entry_id: int,
