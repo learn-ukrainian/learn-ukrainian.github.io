@@ -120,8 +120,9 @@ jq -sc 'group_by(.level)|map({level:.[0].level,rows:length})' entries.jsonl
 
 ## Stage ledger
 
-Every row below is `UNPARTITIONED` (`U`). All five range-state counts
-are null for each row. The states are `verified-complete`, `missing`, `corrupt`,
+The frozen diagnostic returned `UNPARTITIONED` (`U`) and null range-state
+counts for every row. The later SRC-PRAVOPYS entries cite stage evidence
+for the pinned edition. The range states are `verified-complete`, `missing`, `corrupt`,
 `quarantined`, and `genuinely_absent`. Those labels require ordered
 membership and unit-level evidence. The table records missing proof
 and observations that a later finite partition must reconcile. Local parser
@@ -173,11 +174,11 @@ evidence belongs. The open-model-data lane owns the complete ledger.
 | SRC-TEXTBOOK | parsing | U | DB counts measure local records. Verify book, page and passage lineage and usable quotation extraction. | open-model-data | [#9401] | AC-02, AC-03, AC-04 |
 | SRC-TEXTBOOK | admission | U | No independently adjudicated A1 evidence census for examples, selection and constructions. | open-model-data | [#9401] | AC-02, AC-03, AC-04 |
 | SRC-TEXTBOOK | consumer | U | No consumer unit reconciliation against approved book passages. | open-model-data | [#9401] | AC-02, AC-04 |
-| SRC-PRAVOPYS | acquisition | U | DB. One local source record. Independently establish the official edition and published paragraph membership. | open-model-data | [#9401] | AC-01, AC-02, AC-03, AC-04 |
-| SRC-PRAVOPYS | raw_custody | U | R. Verify exact edition bytes and page locators. | open-model-data | [#9401] | AC-02, AC-03, AC-04 |
-| SRC-PRAVOPYS | parsing | U | DB. 44 sections and 168 paragraphs. Compare the stored ordering and spelling variants to the official inventory. | open-model-data | [#9401] | AC-02, AC-03, AC-04 |
-| SRC-PRAVOPYS | admission | U | No complete reviewed rule-to-applicable-assertion census. | open-model-data | [#9401] | AC-02, AC-03, AC-04 |
-| SRC-PRAVOPYS | consumer | U | No consumer binding for each applicable rule or variant. | open-model-data | [#9401] | AC-02, AC-04 |
+| SRC-PRAVOPYS | acquisition | verified-complete | Authorized 2019 edition, ISBN 978-966-00-1728-3. Pinned ULIF bytes and independently read contents establish 168 numbered paragraphs and their start pages. [Census evidence][pravopys-census]. | open-model-data | [#9401] | AC-01, AC-02, AC-03, AC-04 |
+| SRC-PRAVOPYS | raw_custody | verified-complete | Exact 392-page ULIF PDF retrieved on 2026-11-29, SHA-256 matched the provenance row and pin. The copy is retained in the task artifacts. [PDF receipt][pravopys-census]. | open-model-data | [#9401] | AC-02, AC-03, AC-04 |
+| SRC-PRAVOPYS | parsing | U | 168 paragraph numbers, page ranges and text digests and all 44 body sections reparse. Two metadata defects remain. The stored § 162 title loses its ellipsis and section 18 stores the stress mark as U+F0A2. [Comparison][pravopys-census]. | open-model-data | [#9401] | AC-02, AC-03, AC-04 |
+| SRC-PRAVOPYS | admission | U | The [168-paragraph spelling census][pravopys-census] is awaiting independent Ukrainian review. | open-model-data | [#9401] | AC-02, AC-03, AC-04 |
+| SRC-PRAVOPYS | consumer | U | Projector consumer binding: bind each card spelling assertion to its governing § and make Правопис the spelling authority in the A1 projector and assertion checker, with ULIF/VESUM as form and morphology witnesses. Dispatch only after turn-a1-2-cards-neon ([PR #13457](https://github.com/learn-ukrainian/learn-ukrainian.github.io/pull/13457)) lands, because this touches that packet's paths and the certification freeze fingerprint. | open-model-data | [#9401] | AC-02, AC-04 |
 | SRC-ANTONENKO | acquisition | U | R. Required edition and full-book discussion/passage boundaries remain unresolved. | open-model-data | [#9401] | AC-01, AC-02, AC-03, AC-04 |
 | SRC-ANTONENKO | raw_custody | U | R. Authenticate full-book bytes and passage locators. | open-model-data | [#9401] | AC-02, AC-03, AC-04 |
 | SRC-ANTONENKO | parsing | U | DB. 342 style-guide rows and 169 matching textbook chunks. Reconcile structured discussions and full-book prose. | open-model-data | [#9401] | AC-02, AC-03, AC-04 |
@@ -254,6 +255,7 @@ own required evidence as specified in the matrix.
 | AC-04 | The inventory and PULS count checks agree at their stated scope. Independent full reconciliation of ordered memberships, digests, consumer bindings and the original 123 cases remains open. |
 | AC-05 | Every unresolved item above holds this criterion open. A complete-data receipt requires independent AC-01 through AC-04 proof. |
 
+[pravopys-census]: pravopys-spelling-census.md
 [#10512]: https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/10512
 [#9401]: https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/9401
 [#8337]: https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/8337
