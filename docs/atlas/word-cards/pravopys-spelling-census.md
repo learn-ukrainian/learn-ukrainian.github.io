@@ -77,17 +77,17 @@ where a paragraph ends before the next heading or paragraph.
 | 21 | 24 | `spelling` | Consonant changes or retention before adjectival and nominal -н-. |
 | 22 | 24–25 | `spelling` | Consonant and cluster changes before a suffixal vowel. |
 | 23 | 25–28 | `spelling`, `spelling_variants`, `mwe_form`, Text | Contextual у/в and listed alternatives in prepositions and word onsets, including lexical exceptions. |
-| 24 | 28–29 | `spelling`, `spelling_variants`, `mwe_form`, Text | Contextual і/й and word onsets, including forms whose initial letters distinguish words. |
+| 24 | 28–29 | `spelling`, `spelling_variants`, `mwe_form`, Text | Contextual і/й in conjunctions, particles and word onsets, including the positions requiring і and the choice of і or та after specified letters. |
 | 25 | 29–31 | `spelling`, `spelling_variants`, `mwe_form`, Text | Contextual з/із/зі/зо, with each form distinct from its distribution. |
 | 26 | 31–32 | `spelling`, `paradigm`, `spelling_variants` | Where the soft sign is written in stems, suffixes and inflected forms. |
 | 27 | 32–33 | `spelling`, `paradigm`, `spelling_variants` | Where the soft sign is omitted in stems and forms. |
 | 28 | 33–34 | `spelling`, `paradigm` | Written cluster simplification and retained consonants in exceptions. |
 | 29 | 34–35 | `spelling`, `paradigm` | Doubled letters at morpheme boundaries and in applicable inflections. |
 | 30 | 36–37 | `spelling`, `paradigm`, `spelling_variants` | Doubled letters for consonant length, including relevant noun cases. |
-| 31 | 37–38 | `spelling`, `paradigm`, `spelling_variants` | З-/с- and the listed extensions of the prefix within words. |
+| 31 | 37–38 | `spelling`, `spelling_variants` | З-/с- and alternatives with із-, зі-, зо-. Also retained final voiced consonants in prefixes, the choice of пре-/при-/прі-, архі-/архи-, and fixed vowels in анти- and квазі-. |
 | 32 | 39–42 | `spelling`, `spelling_variants` | Noun suffix spellings and their conditioned variants. |
 | 33 | 42–45 | `spelling`, `paradigm` | Adjective and participle suffix spellings, including written alternations. |
-| 34 | 45–46 | `spelling`, `paradigm` | Verb suffix spellings and the listed verb stem classes. |
+| 34 | 45–46 | `spelling`, `paradigm` | Written verb suffixes and their spellings in derived nouns and participles, including treatment of borrowed stems. |
 | 35 | 46–51 | `spelling`, `mwe_form` | Compound linking vowels and spacing or hyphenation, including approximate quantities. |
 | 36 | 51–54 | `spelling`, `mwe_form` | Solid, separate and hyphenated compound nouns, including numeral and letter components. |
 | 37 | 54–55 | `spelling`, `mwe_form`, Text | Hyphen or space between an appositive and its noun in a lexical expression or in text. |
@@ -168,7 +168,7 @@ where a paragraph ends before the next heading or paragraph.
 | 112 | 143 | `paradigm`, `mwe_frame` | Interrogative-pronoun endings and listed variants, also when used as written frame slots. |
 | 113 | 143–144 | `paradigm` | Determiner-pronoun inflection and parallel forms. |
 | 114 | 144–145 | `paradigm`, `mwe_form`, `mwe_frame` | Indefinite and negative pronoun slots, including separated particles before a preposition. |
-| 115 | 145–151 | `paradigm` | Indicative verb endings, stem alternations and written tense forms. |
+| 115 | 145–151 | `spelling`, `paradigm`, `spelling_variants` | Indicative endings and tense forms, written consonant changes in verbs and derivatives, and listed infinitive and reflexive variants. |
 | 116 | 151–153 | `paradigm` | Imperative verb forms and endings. |
 | 117 | 153 | `paradigm`, `mwe_form`, Text | Separate writing of conditional б or би and choice by the preceding sound. |
 | 118 | 153 | `spelling`, `paradigm`, `spelling_variants` | Infinitive endings and documented stylistically limited forms, including reflexive endings. |
@@ -204,7 +204,7 @@ where a paragraph ends before the next heading or paragraph.
 | 148 | 183 | `spelling` | Written Ukrainian geographical names under the general Ukrainian spelling rules. |
 | 149 | 183–186 | `spelling` | Ukrainian transcription of geographical names of other countries. |
 | 150 | 186–187 | `spelling` | Written adjectival endings in geographical names. |
-| 151 | 187–188 | `spelling`, `paradigm` | Apostrophe and soft sign in geographical names and relevant written forms. |
+| 151 | 187–188 | `spelling`, `mwe_form` | Apostrophe and soft sign in geographical names, and Ukrainian renderings of geographic names with generic words and directional adjectives. |
 | 152 | 188–190 | `paradigm` | Inflected and invariant geographical names, including which parts take endings. |
 | 153 | 190–192 | `spelling` | Suffixes and spelling of adjectives derived from place names and ethnonyms. |
 | 154 | 192–196 | `spelling`, `mwe_form` | Separate, joined and hyphenated spelling of compound geographical names. |
@@ -214,10 +214,10 @@ where a paragraph ends before the next heading or paragraph.
 | 158 | 203–226 | `none` | Commas organize syntax and fixed-expression contexts. They supply no lexical letter, hyphen or word-boundary rule. |
 | 159 | 226–228 | `none` | Semicolons separate parts of sentences or listed units. |
 | 160 | 228–230 | `none` | Colons introduce or connect sentence material. Initial case after the colon is covered by § 48. |
-| 161 | 230–241 | `spelling`, Text | The written dash in multi-eponym names (I.12) when the name is displayed or asserted in full. Sentence dashes remain punctuation and approximate-quantity hyphens follow § 35. |
+| 161 | 230–241 | `spelling`, `mwe_form`, Text | Dash between names in an eponymous or relational expression (I.12–13) when carried as a whole. Sentence dashes are punctuation and approximate-quantity hyphens follow § 35. |
 | 162 | 241–242 | `none` | Ellipses mark breaks, omissions or interrupted words. |
 | 163 | 243–246 | `none` | Brackets enclose syntactic, editorial, lexical-explanation or citation material. A restored letter belongs to the restored word's spelling rule. |
-| 164 | 246–248 | `spelling`, Text | Required quotation marks on specified classes of proper names (item 4). Quote wrappers around ordinary terms and quotations are punctuation. |
+| 164 | 246–248 | `spelling`, `mwe_form`, Text | Required quotation marks on specified classes of proper names (item 4), including a name carried as a whole. Wrappers around ordinary terms and quotations are punctuation. |
 | 165 | 248–249 | `spelling`, Graphic labels, `spelling_variants`, `mwe_form`, `mwe_frame`, Text | Lexical slash in combined conjunctions and certain fixed combinations, and slash in graphic abbreviations (items 1 and 3). Ordinary alternatives in prose use punctuation. |
 | 166 | 249 | `none` | Combinations of sentence punctuation marks. |
 | 167 | 249–254 | `none` | Punctuation used to present direct speech and quotations. Case at the start of a quotation is covered by § 48. |
@@ -232,10 +232,10 @@ feature-level dependencies as their underlying assertions.
 
 | Field or value | Governing paragraphs | Worked A1 case |
 | --- | --- | --- |
-| `spelling`, including `key_at_creation.spelling` as recorded identity evidence | §§ 1–11, 14, 16–17, 19–44, 49–59, 61, 101–102, 104, 118–139, 141, 144–151, 153–155, 161, 164–165 | **м’ясо**. § 7.1 (pp. 13–14) prints the word with an apostrophe after the labial. VESUM attests the noun. The register capabilities `lemma` and `headword` refer to the string, including this feature. |
-| `paradigm` | §§ 3–4, 7–10, 12–18, 20, 26–31, 33–34, 39, 61, 66–120, 138–140, 142–144, 146, 151–152 | **п’ять**. § 105.2 (pp. 137–139) prints the genitive alternatives **п’яти** and **п’ятьох**. VESUM attests both with the numeral's genitive tag. § 7.1 also governs the apostrophe. |
-| `spelling_variants` | §§ 2, 23–27, 30–32, 41, 118–119, 122–123, 131, 165 for explicitly treated alternatives. Each member retains its applicable spelling rule. | **вранці**. § 41.1.2 (pp. 60–65) lists the alternative adverbs **вранці** and **уранці**, each written solid. VESUM returns an adverb entry for each. § 23 supplies contextual onset rules. |
-| `mwe_form` and the normalized form inside `key_at_creation.mwe_key` | §§ 23–25, 35–44, 49–59, 61, 104–109, 114, 117, 146, 154, 165. Preserve the source spelling in the assertion and apply the schema's normalization for the identity key. | **день**. § 41.2.2 (pp. 60–65) prints **день у день** under separately written adverbials. The phraseology entry corroborates the expression, and VESUM attests **день** and the preposition **у**. |
+| `spelling`, including `key_at_creation.spelling` as recorded identity evidence | §§ 1–11, 14, 16–17, 19–44, 49–59, 61, 101–102, 104, 115, 118–139, 141, 144–151, 153–155, 161, 164–165 | **м’ясо**. § 7.1 (pp. 13–14) prints the word with an apostrophe after the labial. VESUM attests the noun. The register capabilities `lemma` and `headword` refer to the string, including this feature. |
+| `paradigm` | §§ 3–4, 7–10, 12–18, 20, 26–30, 33–34, 39, 61, 66–120, 138–140, 142–144, 146, 152 | **п’ять**. § 105.2 (pp. 137–139) prints the genitive alternatives **п’яти** and **п’ятьох**. VESUM attests both with the numeral's genitive tag. § 7.1 also governs the apostrophe. |
+| `spelling_variants` | §§ 2, 23–27, 30–32, 41, 115, 118–119, 122–123, 131, 165 for explicitly treated alternatives. Each member retains its applicable spelling rule. | **вранці**. § 41.1.2 (pp. 60–65) lists the alternative adverbs **вранці** and **уранці**, each written solid. VESUM returns an adverb entry for each. § 23 supplies contextual onset rules. |
+| `mwe_form` and the normalized form inside `key_at_creation.mwe_key` | §§ 23–25, 35–44, 49–59, 61, 104–109, 114, 117, 146, 151, 154, 161, 164–165. Preserve the source spelling in the assertion and apply the schema's normalization for the identity key. | **день**. § 41.2.2 (pp. 60–65) prints **день у день** under separately written adverbials. The phraseology entry corroborates the expression, and VESUM attests **день** and the preposition **у**. |
 | `mwe_frame` | §§ 62, 112, 114, 155, 165 for applicable slot forms and symbols, plus the Text rules below for Ukrainian text in a frame. | **час**. The phraseology entry for **час від часу** gives a parenthetical preposition alternative **од**. § 41.2.2 (pp. 60–65) prints the base expression with three words. VESUM attests **час**, genitive **часу**, and the two prepositions. In a slot, the written genitives **кого** and **чого** follow § 112 (p. 143). VESUM identifies them as forms of **хто** and **що**. |
 | `stress`, including the spelling in `key_at_creation.stress_patterns` | § 65 governs when to write a stress mark. A stressed string's letters follow their respective spelling rules. | **м’ясо**. § 7.1 (pp. 13–14) prints **м’я́со**. The apostrophe is the orthographic feature in this stressed value. ULIF `verify_stress` returns **м’я́со** with status `ok`. |
 | `grammatical_label` | §§ 62, 155, 165 for graphic abbreviations. Full words follow the applicable letter and ending rules. | **день**. ULIF gives the label **іменник чоловічого роду**. The written genitive adjective ending in **чоловічого** follows § 103 (pp. 135–136). VESUM confirms the adjective form and the noun forms in the label. |

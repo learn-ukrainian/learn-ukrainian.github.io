@@ -107,15 +107,3 @@ both as one level.
 `text_normalized` is a derived reading aid: VESUM decides a line-end hyphen when it knows the
 joined or the hyphenated form; the others (proper names, rare compounds) are decided by rule
 and counted in `unresolved_hyphenations`. Quotes and examples should be taken from `text`.
-
-## Verification addendum (2026-11-29)
-
-A fresh ULIF retrieval matched the 392-page pin and the read-only database
-provenance. An independent reading of the printed contents confirmed the
-order and start pages of all 168 paragraphs. The v4 reparse matched all
-paragraph body digests and all 44 section records. Printed title metadata
-differs at two locators. The § 162 title on p. 391 includes an ellipsis that
-the parser removes with the contents leader. The heading for § 65 on p. 386
-shows an acute accent stored as the legacy font code U+F0A2. The spelling
-census records both discrepancies and the counts of alternative line-end
-readings. [Comparison and receipts](../atlas/word-cards/pravopys-spelling-census.md#comparing-print-to-storage)
