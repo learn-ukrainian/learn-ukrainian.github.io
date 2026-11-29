@@ -21,7 +21,7 @@ reviewer judges; this skill decides only the order of the commands and when a re
 | Target | Use |
 | --- | --- |
 | A built fresh-build lesson (`curriculum/l2-uk-en/evidence/<level>/_state/<slug>/lesson-<n>.*`), first review, recap included | this skill |
-| A re-review of a lesson after REVISE | not yet supported; see step 1 |
+| A re-review of a lesson after REVISE | not yet supported (#13465); see step 1 |
 | A v1 CORE module (`curriculum/l2-uk-en/<track>/…`, `plans/<track>/<slug>.yaml`) | `content-review` |
 | A seminar module (FOLK, HIST, BIO, ISTORIO, LIT, OES, RUTH) | `seminar-content-review` |
 | A fresh-build module plan (Contract 1) | not this skill: `scripts.build.fresh.cli plan-manifest`, then the bound-attempt recipe, then `plan-promote` (build program §5, step 2c) |
@@ -81,7 +81,7 @@ skill: inside a bound attempt it receives only the rendered prompt's exact bytes
    `lesson-<n>.manifest-error.yaml`. The reviewed commit must contain those state files. A changed
    input means a new manifest and a new attempt.
 
-   **A re-review is not supported yet. Stop and escalate it to claude-cto.** `build` writes the
+   **A re-review is not supported yet (#13465). Stop and escalate it to claude-cto.** `build` writes the
    manifest without `previous_attempt`, so the renderer would choose the first-review template
    and leave out the earlier findings and the diff. A bound attempt also admits only pins that
    match the reviewed commit's bytes, while the previous receipt ledger lives under the state
@@ -234,8 +234,8 @@ skill: inside a bound attempt it receives only the rendered prompt's exact bytes
 - One lesson in ten also gets a second-seat review from a third family on the same manifest,
   recorded with `record --second-seat`. **Check the pairing before dispatching the primary
   review of a sampled lesson.** Only GPT and Gemini may review Ukrainian, so a lesson written by
-  one of them and reviewed by the other has no eligible second seat. Stop and escalate that
-  pairing to claude-cto before any paid attempt.
+  one of them and reviewed by the other has no eligible second seat (#13466). Stop and escalate
+  that pairing to claude-cto before any paid attempt.
 - A seeded or clean measurement lesson is recorded with `record --seed-id seed-<id>` or
   `clean-<id>`. It never enters the fix loop.
 
