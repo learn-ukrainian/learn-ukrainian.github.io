@@ -24,6 +24,10 @@ The rules, in order:
    breakdown) keeps its hits. Only then is the tool's own whole-result outage
    line ``unavailable``, and its own miss line ``no_hits``. Text matching none
    of them keeps the pre-#13469 reading (``_unmatched``) and is never an outage.
+   A miss under a filter the lookup resolves against product data first
+   (search_text ``subject``, slovnyk.me ``dictionaries``) is ``error`` with
+   ``reason: unverified_miss``: an unknown filter returns the same miss text
+   without searching.
 6. A tool without a rule is ``error`` with ``reason: unclassified_tool``: its
    text is never counted as a hit. The review recorder refuses those tools
    before their handler runs.
@@ -40,7 +44,7 @@ import re
 from collections.abc import Callable
 from typing import Any
 
-_Rule = Callable[[str, Any], dict[str, Any]]
+_Rule = Callable[[str, Any, dict[str, Any]], dict[str, Any]]
 
 
 def _facts(status: str, hits: int = 0, *, reason: str | None = None) -> dict[str, Any]:
@@ -113,7 +117,7 @@ def _number(value: str) -> int:
 def _header_rule(hit: str, *, miss: str, outage: str | None = None) -> _Rule:
     """Rule for a tool whose hit header names its hit count in group 1."""
 
-    def rule(text: str, _parsed: Any) -> dict[str, Any]:
+    def rule(text: str, _parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
         found = _line(hit, text)
         if found:
             return _counted(_number(found.group(1)))
@@ -162,7 +166,7 @@ def _check_text_hits(parsed: dict[str, Any]) -> int:
     return hits
 
 
-def _check_text(text: str, parsed: Any) -> dict[str, Any]:
+def _check_text(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
     # check_text embeds source_unavailable in a successful tool return. That is
     # not a clean (no problems) result.
     if isinstance(parsed, dict):
@@ -198,7 +202,7 @@ def _analyses(text: str) -> int | None:
     return int(found.group(1)) if found else None
 
 
-def _verify_word(text: str, parsed: Any) -> dict[str, Any]:
+def _verify_word(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
     structured = _vesum_structured(parsed, "matches")
     if structured is not None:
         return _counted(structured)
@@ -213,7 +217,7 @@ def _verify_word(text: str, parsed: Any) -> dict[str, Any]:
     return _unmatched(text)
 
 
-def _verify_lemma(text: str, parsed: Any) -> dict[str, Any]:
+def _verify_lemma(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
     structured = _vesum_structured(parsed, "forms")
     if structured is not None:
         return _counted(structured)
@@ -228,7 +232,7 @@ def _verify_lemma(text: str, parsed: Any) -> dict[str, Any]:
     return _unmatched(text)
 
 
-def _verify_words(text: str, parsed: Any) -> dict[str, Any]:
+def _verify_words(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
     # Optional analysis-count prefix and batch line; the word lines come after.
     found = _line(r"(?:\d+ analys(?:is|es) [^\n]*\n+)?(?:Batch verification: \d+ words\n+)?Found: (\d+)/\d+", text)
     if found:
@@ -255,7 +259,7 @@ def _inspected(statuses: list[str]) -> dict[str, Any]:
     return _facts("no_hits")
 
 
-def _inspect_word(text: str, parsed: Any) -> dict[str, Any]:
+def _inspect_word(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
     if isinstance(parsed, dict) and isinstance(parsed.get("status"), str):
         return _inspected([parsed["status"]])
     status = _line(r"'.*' — Status: " + _INSPECT_STATUS + r"(?:\n|$)", text)
@@ -264,7 +268,7 @@ def _inspect_word(text: str, parsed: Any) -> dict[str, Any]:
     return _unmatched(text)
 
 
-def _inspect_words(text: str, parsed: Any) -> dict[str, Any]:
+def _inspect_words(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
     if isinstance(parsed, dict) and isinstance(parsed.get("words"), dict):
         return _inspected([str(d.get("status")) if isinstance(d, dict) else "" for d in parsed["words"].values()])
     # Replies without the structured payload.
@@ -274,7 +278,7 @@ def _inspect_words(text: str, parsed: Any) -> dict[str, Any]:
     return _unmatched(text)
 
 
-def _verify_stress(text: str, parsed: Any) -> dict[str, Any]:
+def _verify_stress(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
     """The one-line stress summary: ``word — status[: forms]`` (scripts/verification/stress.py)."""
     if isinstance(parsed, dict):  # Legacy full JSON payload.
         status = parsed.get("status")
@@ -293,13 +297,13 @@ def _verify_stress(text: str, parsed: Any) -> dict[str, Any]:
     return _unmatched(text)
 
 
-def _check_russian_shadow(text: str, parsed: Any) -> dict[str, Any]:
+def _check_russian_shadow(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
     if isinstance(parsed, dict):
         return _counted(1 if parsed.get("matches_russian") is True else 0)
     return _counted(1 if '"matches_russian": true' in text else 0)
 
 
-def _verify_quote(text: str, parsed: Any) -> dict[str, Any]:
+def _verify_quote(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(parsed, dict):
         if '"matched": false' in text and '"best_confidence": 0.0' in text:
             return _facts("no_hits")
@@ -312,7 +316,7 @@ def _verify_quote(text: str, parsed: Any) -> dict[str, Any]:
     return _facts("no_hits")
 
 
-def _query_sum20(text: str, _parsed: Any) -> dict[str, Any]:
+def _query_sum20(text: str, _parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
     if _line(r"\*\*(?:Official СУМ-20|СУМ-20 mirror) entries for '", text):
         return _counted(max(len(re.findall(r"^\*\*Record\*\*:", text, re.MULTILINE)), 1))
     if _line(r"No official offline СУМ-20 entry is currently ingested for ", text):
@@ -320,7 +324,7 @@ def _query_sum20(text: str, _parsed: Any) -> dict[str, Any]:
     return _unmatched(text)
 
 
-def _query_pravopys(text: str, _parsed: Any) -> dict[str, Any]:
+def _query_pravopys(text: str, _parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
     if _line(r"\*\*(?:Український правопис \(2019\), §|Pravopys section )", text):
         return _counted(1)
     if _line(r"Pravopys UNAVAILABLE for: ", text):
@@ -330,7 +334,7 @@ def _query_pravopys(text: str, _parsed: Any) -> dict[str, Any]:
     return _unmatched(text)
 
 
-def _query_r2u(text: str, _parsed: Any) -> dict[str, Any]:
+def _query_r2u(text: str, _parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
     if _line(r"Russian→Ukrainian translations for '", text):
         return _counted(len(re.findall(r"^- \*\*", text, re.MULTILINE)))
     if _line(r"r2u\.org\.ua is unavailable for '", text):
@@ -340,7 +344,7 @@ def _query_r2u(text: str, _parsed: Any) -> dict[str, Any]:
     return _unmatched(text)
 
 
-def _query_grac(text: str, parsed: Any) -> dict[str, Any]:
+def _query_grac(text: str, parsed: Any, arguments: dict[str, Any]) -> dict[str, Any]:
     if isinstance(parsed, dict):  # cache_only: {"status": attested|unavailable, "entry": ...}
         if parsed.get("status") == "attested" and isinstance(parsed.get("entry"), dict):
             return _counted(1)
@@ -352,7 +356,10 @@ def _query_grac(text: str, parsed: Any) -> dict[str, Any]:
     )
     if frequency:
         return _counted(1 if _number(frequency.group(1)) > 0 else 0)
-    listed = _line(r"(?s)(?:Concordance for '.*?' — (\d+) lines|Collocations for '.*?' — (\d+) results)", text)
+    # The list headers put the count after the echoed query: read it right
+    # after the exact recorded query, never at a separator inside it.
+    query = re.escape(_subject(arguments, "query"))
+    listed = _line(r"(?:Concordance for '" + query + r"' — (\d+) lines|Collocations for '" + query + r"' — (\d+) results)", text)
     if listed:
         return _counted(int(listed.group(1) or listed.group(2)))
     # Current outage line, and the failure lines older servers recorded: a
@@ -364,7 +371,7 @@ def _query_grac(text: str, parsed: Any) -> dict[str, Any]:
     return _unmatched(text)
 
 
-def _search_resources(text: str, _parsed: Any) -> dict[str, Any]:
+def _search_resources(text: str, _parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
     found = _line(r"Found (\d+) catalogue resources", text)
     if found:
         return _counted(int(found.group(1)))
@@ -375,7 +382,7 @@ def _search_resources(text: str, _parsed: Any) -> dict[str, Any]:
     return _unmatched(text)
 
 
-def _wikipedia_cached(_text: str, parsed: Any) -> dict[str, Any]:
+def _wikipedia_cached(_text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
     # The payload holds arbitrary article prose; only its structured state counts.
     if isinstance(parsed, dict):
         if parsed.get("status") == "hit" and isinstance(parsed.get("response"), str) and parsed["response"].strip():
@@ -401,7 +408,7 @@ def _ulif_entry_complete(e: Any) -> bool:
     )
 
 
-def _ulif_records(_text: str, parsed: Any) -> dict[str, Any]:
+def _ulif_records(_text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
     # The payload holds arbitrary source prose; only its structured state counts.
     if not isinstance(parsed, dict):
         return _facts("unavailable")
@@ -426,9 +433,9 @@ def _ulif_records(_text: str, parsed: Any) -> dict[str, Any]:
     return _facts("unavailable")
 
 
-def _search_esum(text: str, parsed: Any) -> dict[str, Any]:
+def _search_esum(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
     # status: not_implemented is handled as not performed before this rule.
-    return _header_rule(r'Found (\d+) results in \*\*ЕСУМ\*\* for: "', miss=r"No results in ЕСУМ for:")(text, parsed)
+    return _header_rule(r'Found (\d+) results in \*\*ЕСУМ\*\* for: "', miss=r"No results in ЕСУМ for:")(text, parsed, _arguments)
 
 
 def _dict_rule(label: str, *legacy_labels: str, notice: bool = False) -> _Rule:
@@ -525,7 +532,8 @@ def _resource_search_skipped(arguments: dict[str, Any]) -> bool:
         return True
     tokens = re.findall(r"[^\W_]+", query)
     if mode == "letter":
-        return not (len(tokens) == 1 and len(tokens[0]) == 1 and tokens[0].isalpha())
+        letter = tokens[0].upper() if len(tokens) == 1 else ""
+        return len(letter) != 1 or not letter.isalpha()
     # An empty text query lists the catalogue; a non-empty one without a token searches nothing.
     return not tokens and bool(query.strip())
 
@@ -546,6 +554,17 @@ _QUERY_ARGUMENTS: dict[str, tuple[str, ...]] = {
     "check_russian_shadow": ("word",),
     "query_sum20": ("word",),
     "query_pravopys": ("topic",),
+}
+
+
+# Filters a lookup resolves against product data before searching, returning
+# its ordinary miss text when none resolves: search_textbooks for an unknown
+# subject, _search_slovnyk_me_db for dictionaries that resolve to none. This
+# module may not import that data, so a miss under such a filter is not proof
+# of absence (``unverified_miss``). A hit still proves the search ran.
+_UNVERIFIABLE_FILTERS: dict[str, str] = {
+    "search_text": "subject",
+    "search_slovnyk_me": "dictionaries",
 }
 
 
@@ -616,9 +635,14 @@ def classify_outcome(tool: str, status: str, result: str, *, arguments: dict[str
         return _facts("error")
     if _structured_unavailable(parsed):
         return _facts("unavailable")
-    if _not_performed(tool, parsed, arguments if isinstance(arguments, dict) else {}):
+    arguments = arguments if isinstance(arguments, dict) else {}
+    if _not_performed(tool, parsed, arguments):
         return _facts("error", reason="not_performed")
-    return rule(text, parsed)
+    facts = rule(text, parsed, arguments)
+    filter_argument = _UNVERIFIABLE_FILTERS.get(tool)
+    if facts["status"] == "no_hits" and filter_argument and arguments.get(filter_argument):
+        return _facts("error", reason="unverified_miss")
+    return facts
 
 
 def search_outcome(status: str, facts: dict[str, Any]) -> str | None:
