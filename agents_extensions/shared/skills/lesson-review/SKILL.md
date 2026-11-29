@@ -139,6 +139,10 @@ skill: inside a bound attempt it receives only the rendered prompt's exact bytes
      --manifest <state>/lesson-<n>.manifest.yaml --review-id R --attempt-id A --task-id T
    ```
 
+   Every `record` command for an attempt carries that attempt's role flag: `--second-seat` for a
+   second-seat review, `--seed-id <id>` for a measurement lesson. Without it, a failed sample or
+   seed counts against the lesson's production budget.
+
    A lesson always contains Ukrainian, and the contract requires a ledgered Sources check for
    every Ukrainian word, form, stress, gloss or fact the review relies on, including clean checks.
    The active validator refuses a fabricated or foreign receipt (`receipt_not_in_ledger`), but it
@@ -169,8 +173,15 @@ skill: inside a bound attempt it receives only the rendered prompt's exact bytes
      verdict. Count it with `record --failure rejected_return --review-id R --attempt-id A`,
      plus `--manifest` and `--task-id` as in step 4.
    - Exit 3: a terminal transition. Stop; the module goes to the operator and the advisors.
-   - Exit 2: nothing recorded (error on stderr), or the verdict file failed to write.
-     `fixloop verdict <level> <slug> --repair-projections` repairs the verdict file.
+   - Exit 2, and stderr names a return-shape code (`review_yaml_fence_missing`,
+     `review_yaml_fence_multiple`, `review_yaml_fence_not_mapping`): the seat returned no usable
+     YAML, and nothing was recorded. Count it with `record --failure malformed_return` and the
+     same ids, manifest, task and role flag.
+   - Exit 2 with `projection_error`: the attempt is recorded, but the verdict file failed to write.
+     `fixloop verdict <level> <slug> --repair-projections` repairs it.
+   - Any other exit 2: a driver or tooling error (for example `prompt_sha256_unattestable` or
+     `writer_identity_unknown`). It is not the seat's failure and is not counted. Stop and report
+     the error to claude-cto.
 
    Never hand-write `lesson-<n>.verdict.yaml`, a findings row or `module-verdict.yaml`. A review
    that has not passed steps 4 and 5 is not a verdict.
@@ -194,14 +205,20 @@ skill: inside a bound attempt it receives only the rendered prompt's exact bytes
    $PY -m scripts.review.settle prepare <item_id> --db <db> \
      --document site/src/content/docs/<level>/<slug>/<n>.mdx --prior-ledger <receipts>/R/A.jsonl \
      --review-id <settle-R> --attempt-id <settle-A> --manifest <settle-manifest> --prompt <settle-prompt>
+   $PY -m scripts.review.prompts.render <settle-manifest> --review-id <settle-R> \
+     --attempt-id <settle-A> --review-access full --output <settle-prompt>
+   $PY -m scripts.review.prompts.check <settle-prompt> --manifest <settle-manifest> \
+     --review-id <settle-R> --attempt-id <settle-A> --review-access full
    $PY -m scripts.review.settle record <settle-T result> --db <db> \
      --manifest <settle-manifest> --ledger <receipts>/<settle-R>/<settle-A>.jsonl --decided-by <language seat>
    ```
 
-   Dispatch the settle attempt between those two commands like step 3, with the settle manifest
-   as `--review-attempt`, the settle prompt as `--prompt-file`, and `--review-access full`, which
-   is the access `prepare` renders with. No settle attempt has yet run through this dispatch path.
-   If admission refuses it, report the refusal code to claude-cto and never work around it.
+   `prepare` writes the settle manifest and a prompt whose render record carries no review or
+   attempt id. Dispatch refuses that record (`review_render_record_attempt_mismatch`), so render
+   the prompt again with the settle ids before dispatch; `check` must then exit 0. Then dispatch the settle attempt like step 3, between `check` and `settle record`,
+   with the settle manifest as `--review-attempt` and that prompt as `--prompt-file`. No settle
+   attempt has yet run through this dispatch path. If admission refuses it, report the refusal
+   code to claude-cto and never work around it.
 
 ## Failures, budgets and samples
 
