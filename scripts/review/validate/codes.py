@@ -9,6 +9,7 @@ MANIFEST_HASH_MISMATCH = "manifest_hash_mismatch"
 MANIFEST_UNREADABLE = "manifest_unreadable"
 RECEIPT_NOT_IN_LEDGER = "receipt_not_in_ledger"
 LEDGER_UNREADABLE = "ledger_unreadable"
+LEDGER_EMPTY = "ledger_empty"
 LEDGER_HASH_STALE_LAST_LINE = "ledger_hash_stale_last_line"
 EXPECTED_NOT_IN_RESULT = "expected_not_in_result"
 EVIDENCE_RECEIPT_INVALID = "evidence_receipt_invalid"
@@ -46,6 +47,7 @@ DESCRIPTIONS: dict[str, str] = {
     MANIFEST_UNREADABLE: "failure: the manifest file is missing or not a YAML mapping",
     RECEIPT_NOT_IN_LEDGER: "failure: a cited receipt is not in this attempt (or the previous attempt, for resolved/persisting)",
     LEDGER_UNREADABLE: "failure: the ledger or its sha256 sidecar is missing, mismatched, or malformed",
+    LEDGER_EMPTY: "failure: a lesson review's attempt ledger holds no Sources receipts (the reviewer made no dictionary calls)",
     LEDGER_HASH_STALE_LAST_LINE: "failure: the ledger hash file is stale by exactly one trailing line (crash recovery state)",
     EXPECTED_NOT_IN_RESULT: "failure: expected is not a substring of any cited receipt's stored result",
     EVIDENCE_RECEIPT_INVALID: "failure: positive evidence requires a non-error outcome with status: ok from a tool in the review tool list",

@@ -558,8 +558,23 @@ def test_valid_plan_and_lesson_reviews(tmp_path: Path) -> None:
     assert lesson.active_blockers == 0 and lesson.active_majors == 0
 
 
+def test_lesson_review_with_zero_sources_receipts_is_not_accepted_as_approve(tmp_path: Path) -> None:
+    """Defect class: an all-clean lesson return whose attempt made no Sources calls is accepted as APPROVE."""
+    paths = _layout(tmp_path)
+    _dump(paths["review"], _review(kind="lesson", manifest_hash=paths["digest"], checks=_lesson_checks(), findings=[]))
+    refused = _validate(paths)
+    assert not refused.ok and refused.verdict is None
+    assert _codes(refused) == {codes.LEDGER_EMPTY}
+    assert "--failure no_sources_receipts" in refused.rejections[0].message
+
+    _record(paths["ledger"], manifest=paths["digest"], result="alpha-item-text is attested")
+    accepted = _validate(paths)
+    assert accepted.ok and accepted.verdict == "APPROVE"
+
+
 def test_resolved_major_does_not_block(tmp_path: Path) -> None:
     paths = _layout(tmp_path)
+    _record(paths["ledger"], manifest=paths["digest"], result="this attempt's own check")
     previous = tmp_path / "attempt-0.jsonl"
     receipt = _record(
         previous,
@@ -717,6 +732,7 @@ def test_one_fixture_per_rejection(tmp_path: Path, mutate: str, code: str) -> No
 
 def test_recap_check_required_when_manifest_says_recap(tmp_path: Path) -> None:
     paths = _layout(tmp_path, recap=True)
+    _record(paths["ledger"], manifest=paths["digest"], result="this attempt's own check")
     _dump(
         paths["review"],
         _review(kind="lesson", manifest_hash=paths["digest"], checks=_lesson_checks(), findings=[]),
@@ -1315,6 +1331,7 @@ def test_plan_review_findings_with_locations_rejected(tmp_path: Path) -> None:
 
 def test_active_finding_cites_previous_receipt_rejected(tmp_path: Path) -> None:
     paths = _layout(tmp_path)
+    _record(paths["ledger"], manifest=paths["digest"], result="this attempt's own check")
     prev_ledger = paths["ledger"].parent / "attempt-0.jsonl"
     create_empty_ledger(prev_ledger)
     r_prev = _record(

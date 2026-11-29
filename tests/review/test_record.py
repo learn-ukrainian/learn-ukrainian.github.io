@@ -121,11 +121,15 @@ class World:
         manifest: str | None = None,
         previous: str | None = None,
     ) -> dict[str, Any]:
-        """Write a review return, its ledger and (for the receipts a finding names) ledger records; returns the paths."""
+        """Write a review return, its ledger and (for the receipts a finding names) ledger records; returns the paths.
+
+        The ledger always holds one Sources receipt of the seat's own checks: a lesson review with none is refused.
+        """
         review_id, attempt_id = ids or self.next_ids()
         digest = manifest or self.digest(n)
         ledger = self.ledgers / review_id / f"{attempt_id}.jsonl"
         create_empty_ledger(ledger)
+        _record(ledger, manifest=digest, result=f"{ITEM} is attested", attempt_id=attempt_id, review_id=review_id)
         checks = {name: "clean" for name in LESSON_CHECKS}
         if n == 3:
             checks["recap"] = "clean"

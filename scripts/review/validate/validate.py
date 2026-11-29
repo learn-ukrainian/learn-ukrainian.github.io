@@ -3,6 +3,8 @@
 Rejects a review whose manifest hash, receipts, quotes, taxonomy checks, or
 evidence branch do not match the pinned inputs. Prints APPROVE or REVISE from
 active and persisting findings. A resolved MAJOR is history and does not block.
+A lesson review whose attempt ledger holds no Sources receipts is rejected
+(ledger_empty): its verdict would rest on no dictionary evidence.
 
 A plan review (manifest kind: plan) is validated against the plan pinned by the
 manifest: the plan's sha256 must equal inputs.plan.sha256, every manifest input
@@ -853,6 +855,15 @@ def validate_review(
         check.add(codes.LEDGER_HASH_STALE_LAST_LINE, f"{ledger_path}: {exc}")
     except (LedgerError, json.JSONDecodeError, OSError) as exc:
         check.add(codes.LEDGER_UNREADABLE, f"{ledger_path}: {exc}")
+    else:
+        # A lesson verdict rests on this attempt's Sources calls; receipts of a previous attempt do not count.
+        if review.get("kind") == "lesson" and not current:
+            check.add(
+                codes.LEDGER_EMPTY,
+                f"{ledger_path} holds no Sources receipts, so this lesson review made no dictionary calls; "
+                "run the Sources checks and review again, or record the attempt as a failed review with "
+                "--failure no_sources_receipts",
+            )
 
     previous_attempt_id = attempt.get("previous_attempt_id")
     if not isinstance(previous_attempt_id, str):
