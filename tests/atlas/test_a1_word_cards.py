@@ -400,6 +400,54 @@ def test_frozen_entry_fills_carry_their_source_label_and_locator(monkeypatch):
         (item["field"], item["reason"]) for item in observations]
 
 
+def test_meanings_pronoun_header_parenthetical_and_correspondence():
+    """Defect class: parenthetical abbreviations misclassifying pronoun/verb headers and ULIF pronoun label unmapped."""
+    meanings = projection.meanings
+    # Parenthetical "(з прийм. ...)" must not trigger prep classification before ", займ.".
+    mirror_pers = meanings.mirror_partitions(
+        {"headword": "він",
+         "article_text": "він ВІН, його́ (з прийм. від ньо́го), займ. особ. 3 ос. одн., ч. 1. Означення."},
+        "він",
+    )
+    assert [(p["head"], p["pos"]) for p in mirror_pers] == [("він", "pron")]
+    # Possessive pronoun header with period before "1. Займ." in Mirror and single-headword VTS.
+    mirror_poss = meanings.mirror_partitions(
+        {"headword": "мій", "article_text": "мій МІЙ, моя́, моє́. 1. Займ. присв. до я."},
+        "мій",
+    )
+    assert [(p["head"], p["pos"]) for p in mirror_poss] == [("мій", "pron")]
+    vts_poss = meanings.vts_partitions(
+        "мій моя, моє. 1》 Займ. присв. до я. Джерело: ВТС", "мій", a1_rules=True,
+    )
+    assert [(p["head"], p["pos"], p.get("implicit_head")) for p in vts_poss] == [("мій", "pron", None)]
+    vts_pers = meanings.vts_partitions(
+        "він його (з прийм. від нього), займ. особ. 3 ос. одн., ч. 1》 Означення. Джерело: ВТС",
+        "він", a1_rules=True,
+    )
+    assert [(p["head"], p["pos"]) for p in vts_pers] == [("він", "pron")]
+    # Parenthetical register note before verb aspect must not truncate the header.
+    mirror_verb = meanings.mirror_partitions(
+        {"headword": "хотіти", "article_text": "хотіти ХОТІ́ТИ, хо́чу, хо́чеш (розм. хоч), недок. 1. Мати бажання."},
+        "хотіти",
+    )
+    assert [(p["pos"], p["aspect"]) for p in mirror_verb] == [("verb", "imperf")]
+    # correspondence() binds ULIF "займенник" to pos="pron" and refuses a homographic noun.
+    homonyms = {
+        1: {"head": "ваш", "aspect": None, "row": {"grammatical_label": "займенник"}},
+        2: {"head": "Ваш", "aspect": None, "row": {"grammatical_label": "іменник чоловічого роду"}},
+    }
+    candidate = {"reason": None, "text": "ВАШ, ва́ша, ва́ше, займ. присв. Належний вам.",
+                 "head": "ваш", "pos": "pron", "aspect": None}
+    assert meanings.correspondence(candidate, homonyms, 1) is True
+    assert meanings.correspondence(candidate, homonyms, 2) is False
+    # Definition text mentioning "займ." after a real sentence must not be misread as a pronoun header.
+    noun_vts = meanings.vts_partitions(
+        "істота істо́та -и, ж. Живий організм. || у сполуч. з присв. займ. Сукупність. Джерело: ВТС",
+        "істота", a1_rules=True,
+    )
+    assert [(p["head"], p["pos"]) for p in noun_vts] == [("істо́та", "noun")]
+
+
 @pytest.fixture
 def mirror_card(monkeypatch):
     mirror_definition = "Пристрій для освітлення."

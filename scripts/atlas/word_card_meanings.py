@@ -36,11 +36,62 @@ def vts_stress(text: str) -> str:
     return src.nfc(re.sub(r"`([аеєиіїоуюяАЕЄИІЇОУЮЯ])", r"\1́", text))
 
 
+PARENS = re.compile(r"\([^()]*\)")
+# Explicit pronoun headers whose inflection forms end with a period before
+# sense 1 (e.g. "МІЙ, моя́, моє́. 1. Займ." / "мій моя, моє. 1》 Займ.") or
+# include case/gender abbreviations before "займ." (e.g. "ТОЙ, того́, ч., ...; займ.").
+PRONOUN_SENSE1_HEADER = re.compile(
+    r"^\s*,?\s*[а-яіїєґ'’ʼ́-]+,\s*[а-яіїєґ'’ʼ́-]+\.\s*1(?:\.|》)\s*[Зз]айм\."
+)
+PRONOUN_HEADER_ABBREVS = frozenset({
+    "ч", "ж", "с", "мн", "одн", "ос", "в", "т", "ін", "знах", "род", "дав", "ор", "місц",
+    "прийм", "рідко", "заст", "розм", "особ", "присв", "вказ", "запереч", "неознач",
+})
+ULIF_EXTRA_POS = {"займенник": "pron", "частка": "part", "вигук": "intj", "числівник": "numr"}
+
+
+def _strip_parentheticals(text: str) -> str:
+    """Remove balanced parenthetical notes such as ``(з прийм. ...)`` or ``(розм. хоч)``."""
+    prev = None
+    while prev != text:
+        prev = text
+        text = PARENS.sub(" ", text)
+    return text
+
+
+def _pronoun_header(tail: str, sense_sep: str) -> str | None:
+    """Extract an explicit pronoun grammar header before sense 1, or None."""
+    cleaned = _strip_parentheticals(tail[:200])
+    match = PRONOUN_SENSE1_HEADER.match(cleaned)
+    if match:
+        return match[0]
+    lead = cleaned.split(sense_sep, 1)[0]
+    hit = re.search(r"(?:^|[,;\s])займ\.", lead)
+    if not hit:
+        return None
+    before = lead[:hit.start()]
+    for token in re.findall(r"([А-Яа-яІіЇїЄєҐґ]+)\.", before):
+        if token.casefold() not in PRONOUN_HEADER_ABBREVS:
+            return None
+    return lead[:hit.end()]
+
+
+def _ulif_pos(label: str) -> str | None:
+    """Map a ULIF grammatical label to its dictionary POS class."""
+    from scripts.atlas.allocate_pilot_identities import label_pos
+
+    pos = label_pos(label)
+    if isinstance(pos, str):
+        return pos
+    head_class = label.split(maxsplit=1)[0].rstrip(",") if label else ""
+    return ULIF_EXTRA_POS.get(head_class)
+
+
 def grammar_pos(text: str) -> str | None:
     """Only explicit dictionary grammar, never a guess from the definition."""
-    text = text.casefold()
+    text = _strip_parentheticals(text).casefold()
     for pattern, pos in (
-        (r"\bзайм\.", "noun"), (r"\bприсл\.", "adv"),
+        (r"\bзайм\.", "pron"), (r"\bприсл\.", "adv"),
         (r"\b(?:недок|док)\.", "verb"), (r"\bприкм\.", "adj"),
         (r"\bчисл\.", "numr"), (r"\bприйм\.", "prep"),
         (r"\bспол\.", "conj"), (r"\bчаст\.", "part"),
@@ -87,31 +138,42 @@ def _partition(text: str, start: int, end: int, spelling: str, roman: bool, a1_r
         stressed = stressed.rsplit("-", 1)[0]
     if key(stressed) != spelling:
         return None
-    grammar = header[header.find(head[0]) + len(stressed):] if head else ""
-    grammar = re.sub(r"^\s*1》\s*", "", grammar)
+    after_head = header[header.find(head[0]) + len(stressed):] if head else ""
+    grammar = re.sub(r"^\s*1》\s*", "", after_head)
     segment = re.split(r"\d+》", grammar, maxsplit=1)[0]
     indeclinable = INDECLINABLE_HEADER.match(segment) if a1_rules else None
     match = GENITIVE_HEADER.match(segment) if a1_rules else None
     printed = key(vts_stress(match[1])) if match else None
+    pronoun_hdr = _pronoun_header(after_head, "1》") if a1_rules else None
+    implicit_head = False
     if genitive:
-        # A retried implicit head needs a printed full genitive form.
-        if match is None or printed is None or printed.startswith("-"):
+        # A retried implicit head needs a printed full genitive form (noun)
+        # or an explicit pronoun grammar header (займ.).
+        if match is not None and printed is not None and not printed.startswith("-"):
+            grammar = match[0]
+            implicit_head = True
+        elif pronoun_hdr is not None and grammar_pos(pronoun_hdr) == "pron":
+            grammar = pronoun_hdr
+            printed = None
+        else:
             return None
-        grammar = match[0]
     elif indeclinable:
         grammar = indeclinable[0]
     elif a1_rules and VERB_HEADER.fullmatch(segment) and len(re.findall(r"(?<!\w)(?:недок|док)\.", segment)) == 1:
         grammar = segment
+    elif pronoun_hdr is not None:
+        grammar = pronoun_hdr
     else:
         # Only the grammar prefix before the first full stop belongs to the
-        # header. Include that stop so abbreviated POS labels remain available.
-        grammar = segment.partition(".")[0] + "."
+        # header. Strip parenthetical notes first so "(з прийм. ...)" or
+        # "(розм. хоч)" does not truncate the header before its POS label.
+        grammar = _strip_parentheticals(segment).partition(".")[0] + "."
     part: dict = {"text": body, "head": stressed, "pos": grammar_pos(grammar),
             "aspect": "imperf" if "недок." in grammar else "perf" if "док." in grammar else None,
             "partition": body.split()[0] if roman else "article", "span": [start, end]}
     if printed is not None:
         part["genitive"] = printed
-    if genitive:
+    if implicit_head:
         part["implicit_head"] = True
     return part
 
@@ -183,7 +245,8 @@ def mirror_partitions(row: dict, spelling: str) -> list[dict]:
         first = header.start()
         last = headers[i + 1].start() if i + 1 < len(headers) else end
         body = text[first:last].rstrip()
-        grammar = text[header.end():first + len(body)].partition(".")[0] + "."
+        tail = text[header.end():first + len(body)]
+        grammar = _pronoun_header(tail, " 1. ") or (_strip_parentheticals(tail).partition(".")[0] + ".")
         out.append({"text": body, "head": src.nfc(header[1].lower()), "pos": grammar_pos(grammar),
                     "aspect": "imperf" if "недок." in grammar else "perf" if "док." in grammar else None,
                     "partition": header[1] + header[2] if len(headers) > 1 else "article",
@@ -286,8 +349,7 @@ def correspondence(candidate: dict, homonyms: dict, entry_id: int) -> bool:
     compatible = []
     for eid, h in homonyms.items():
         row = h["row"]
-        from scripts.atlas.allocate_pilot_identities import label_pos
-        if label_pos(row["grammatical_label"]) != candidate["pos"]:
+        if _ulif_pos(row["grammatical_label"]) != candidate["pos"]:
             continue
         if candidate["aspect"] and candidate["aspect"] != h["aspect"]:
             continue
