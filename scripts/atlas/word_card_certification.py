@@ -8,6 +8,7 @@ cached packages therefore consult current withdrawals and snapshot bindings.
 from __future__ import annotations
 
 import argparse
+import errno
 import hashlib
 import json
 import os
@@ -950,11 +951,15 @@ def _code_first_preflight(spec: dict, base: Path) -> list[str]:
 
 
 def _refusal_reason(exc: Exception) -> str:
-    """A typed reason without host paths (OSError and symlink-loop messages carry them)."""
+    """A typed reason without host paths (OSError and symlink-loop messages carry them).
+
+    A loop reads the same whether a direct read (`OSError` ELOOP) or `resolve_path` (`RuntimeError`) met it.
+    """
+    if (isinstance(exc, OSError) and exc.errno == errno.ELOOP) or (
+            isinstance(exc, RuntimeError) and str(exc).startswith("Symlink loop")):
+        return "symlink loop in a path"
     if isinstance(exc, OSError):
         return f"{type(exc).__name__}: {exc.strerror or 'inaccessible input'}"
-    if isinstance(exc, RuntimeError):
-        return "RuntimeError: symlink loop in a path"
     return str(exc) if isinstance(exc, ValueError) and str(exc) else f"{type(exc).__name__}: {exc}"
 
 
@@ -985,6 +990,8 @@ Related: docs/atlas/word-cards/certification-spec.md (Certification command), a1
                         help="Receipt path in the spec's directory, e.g. \"$STEWARD_ROOT/a1/receipt.json\"; refused "
                              "inside any repository checkout or over the spec or referenced evidence")
     args = parser.parse_args(argv)
+    from lu_machinery.guardrails import worktree_containment as containment
+
     from scripts.atlas import word_card_assembly as assembly
 
     pending: Path | None = None
@@ -998,15 +1005,24 @@ Related: docs/atlas/word-cards/certification-spec.md (Certification command), a1
         refs = [row[key] for row in spec["batches"] for key in ("assembly", "sources")]
         refs += [spec[name] for name in ("original50_selection", "original50_input", "original50_receipt",
                                          "complete_data_receipt", "mechanics_receipt") if spec[name] is not None]
-        # The directory is checked too: the receipt is staged and renamed inside it.
-        output, directory = resolve_path(args.output), resolve_path(args.output.parent)
-        gold.require(not any(path.is_relative_to(resolve_path(PROJECT_ROOT)) for path in (output, directory)),
+        # Every check, the staging file and the final rename use this one resolved directory, so no
+        # alias (a literal `~`, `..` or a link) can differ between what is checked and what is written.
+        directory = resolve_path(args.output.parent)
+        target = directory / args.output.name
+        gold.require(not any(path.is_relative_to(resolve_path(PROJECT_ROOT)) for path in (resolve_path(target), directory)),
                      "Receipt output must be outside the repository: certification receipts are private and host-only")
-        assembly.require_host_only([args.output, args.output.parent])
+        try:
+            containment.resolve_main_root(directory)
+        except containment.NotAGitRepositoryError:
+            pass
+        else:
+            raise gold.Refusal("Receipt output must be outside every Git checkout: certification receipts are private")
+        assembly.require_host_only([target, directory])
         gold.require(directory == resolve_path(base),
                      "Receipt output must be in the spec's directory: receipt references resolve against it")
         evidence = {resolve_path(args.spec), *(resolve_path(base / ref["path"]) for ref in refs)}
-        gold.require(output not in evidence, "Receipt output must not replace the specification or referenced evidence")
+        gold.require(resolve_path(target) not in evidence,
+                     "Receipt output must not replace the specification or referenced evidence")
         problems = _code_first_preflight(spec, base)
         if problems:
             for problem in problems:
@@ -1020,14 +1036,19 @@ Related: docs/atlas/word-cards/certification-spec.md (Certification command), a1
             with os.fdopen(descriptor, "wb") as staged:
                 staged.write(raw)
             summary = certification_summary({"path": pending.name, "sha256": gold.sha(raw)}, base)
-        pending.replace(args.output)
+        pending.replace(target)
         pending = None
     except (OSError, ValueError, KeyError, IndexError, TypeError, RuntimeError) as exc:
         print("CERTIFICATION_REFUSED: " + _refusal_reason(exc), file=sys.stderr)
         return 2
     finally:
         if pending is not None:
-            pending.unlink(missing_ok=True)
+            try:
+                pending.unlink(missing_ok=True)
+            except OSError as exc:
+                # Reported, never raised: an exception here would replace the refusal's exit code.
+                print("CERTIFICATION_REFUSED: a hidden .pending staging file is left in the spec's directory: "
+                      + _refusal_reason(exc), file=sys.stderr)
     print(json.dumps(summary, sort_keys=True))
     return 0 if summary["status"] == "CERTIFIED" else 1
 
