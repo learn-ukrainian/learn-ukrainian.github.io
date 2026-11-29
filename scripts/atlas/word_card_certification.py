@@ -12,6 +12,7 @@ import hashlib
 import json
 import os
 import sys
+import tempfile
 from collections.abc import Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
@@ -21,7 +22,7 @@ from typing import Any
 from jsonschema import Draft202012Validator
 from jsonschema.exceptions import best_match
 from lu_machinery.common.jsonl import jsonl_lines
-from lu_machinery.common.repo_root import machinery_path, machinery_root
+from lu_machinery.common.repo_root import machinery_path, machinery_root, resolve_path
 
 from scripts.atlas import word_card_golden_set as gold
 
@@ -949,8 +950,11 @@ def _code_first_preflight(spec: dict, base: Path) -> list[str]:
 
 
 def _refusal_reason(exc: Exception) -> str:
+    """A typed reason without host paths (OSError and symlink-loop messages carry them)."""
     if isinstance(exc, OSError):
         return f"{type(exc).__name__}: {exc.strerror or 'inaccessible input'}"
+    if isinstance(exc, RuntimeError):
+        return "RuntimeError: symlink loop in a path"
     return str(exc) if isinstance(exc, ValueError) and str(exc) else f"{type(exc).__name__}: {exc}"
 
 
@@ -983,9 +987,9 @@ Related: docs/atlas/word-cards/certification-spec.md (Certification command), a1
     args = parser.parse_args(argv)
     from scripts.atlas import word_card_assembly as assembly
 
-    pending = args.output.with_name(args.output.name + ".pending")
-    written = False
+    pending: Path | None = None
     try:
+        gold.require(args.output.name not in {"", ".", ".."}, "Receipt output must name a file")
         _, spec = gold.read(args.spec, args.spec_sha256)
         error = best_match(gold.VALIDATOR(CODE_FIRST_SPEC).iter_errors(spec))
         if error is not None:
@@ -994,15 +998,15 @@ Related: docs/atlas/word-cards/certification-spec.md (Certification command), a1
         refs = [row[key] for row in spec["batches"] for key in ("assembly", "sources")]
         refs += [spec[name] for name in ("original50_selection", "original50_input", "original50_receipt",
                                          "complete_data_receipt", "mechanics_receipt") if spec[name] is not None]
-        targets = [args.output, pending]
-        gold.require(not any(t.resolve().is_relative_to(PROJECT_ROOT.resolve()) for t in targets),
+        # The directory is checked too: the receipt is staged and renamed inside it.
+        output, directory = resolve_path(args.output), resolve_path(args.output.parent)
+        gold.require(not any(path.is_relative_to(resolve_path(PROJECT_ROOT)) for path in (output, directory)),
                      "Receipt output must be outside the repository: certification receipts are private and host-only")
-        assembly.require_host_only(targets)
-        gold.require(args.output.parent.resolve() == base.resolve(),
+        assembly.require_host_only([args.output, args.output.parent])
+        gold.require(directory == resolve_path(base),
                      "Receipt output must be in the spec's directory: receipt references resolve against it")
-        evidence = {args.spec.resolve(), *((base / ref["path"]).resolve() for ref in refs)}
-        gold.require(not evidence & {t.resolve() for t in targets},
-                     "Receipt output must not replace the specification or referenced evidence")
+        evidence = {resolve_path(args.spec), *(resolve_path(base / ref["path"]) for ref in refs)}
+        gold.require(output not in evidence, "Receipt output must not replace the specification or referenced evidence")
         problems = _code_first_preflight(spec, base)
         if problems:
             for problem in problems:
@@ -1010,16 +1014,19 @@ Related: docs/atlas/word-cards/certification-spec.md (Certification command), a1
             return 2
         with certification_run():
             raw = gold.canonical(evaluate_certification(args.spec, args.spec_sha256, None, None))
-            written = True
-            pending.write_bytes(raw)
+            # A fresh exclusive file: no existing entry, link or concurrent run's file is written or removed.
+            descriptor, name = tempfile.mkstemp(dir=directory, prefix="." + args.output.name + ".", suffix=".pending")
+            pending = Path(name)
+            with os.fdopen(descriptor, "wb") as staged:
+                staged.write(raw)
             summary = certification_summary({"path": pending.name, "sha256": gold.sha(raw)}, base)
         pending.replace(args.output)
-        written = False
-    except (OSError, ValueError, KeyError, IndexError, TypeError) as exc:
+        pending = None
+    except (OSError, ValueError, KeyError, IndexError, TypeError, RuntimeError) as exc:
         print("CERTIFICATION_REFUSED: " + _refusal_reason(exc), file=sys.stderr)
         return 2
     finally:
-        if written:
+        if pending is not None:
             pending.unlink(missing_ok=True)
     print(json.dumps(summary, sort_keys=True))
     return 0 if summary["status"] == "CERTIFIED" else 1

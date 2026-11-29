@@ -591,7 +591,7 @@ def test_certification_cli_refuses_repository_output_and_stale_or_missing_inputs
         code = cert.main(["--spec", str(steward / "spec.json"), "--spec-sha256", pin, "--output", str(output)])
         result = capsys.readouterr()
         assert (code, result.out) == (2, "")
-        assert not output.exists() and not output.with_name(output.name + ".pending").exists()
+        assert not output.exists() and not list(output.parent.glob(".*.pending"))
         return result.err
 
     assert "Receipt output must be outside the repository" in run(spec, cert.PROJECT_ROOT / "receipt.json")

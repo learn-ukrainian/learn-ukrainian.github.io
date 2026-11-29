@@ -158,21 +158,26 @@ The command refuses with exit code 2, and writes nothing, in these cases:
 
 | Condition | Message (`CERTIFICATION_REFUSED: …` on stderr) |
 | --- | --- |
+| `--output` names a directory or nothing (`.`, `..`, empty) | `Receipt output must name a file` |
 | Spec bytes differ from the pin | `Artifact digest mismatch` |
 | Version 1 spec, or a field outside the version 2 schema, such as a caller-supplied `status` | `Invalid code-first certification specification at <JSON path>: <schema error>` |
-| Output inside the running checkout, even in an ignored tree | `Receipt output must be outside the repository: …` |
+| Output, or its directory, inside the running checkout, even in an ignored tree | `Receipt output must be outside the repository: …` |
 | Output in the primary checkout or another worktree (existing host-only guard) | `Output must not be written into the primary checkout or another worktree` |
 | Output not in the spec's directory | `Receipt output must be in the spec's directory: …` |
 | Output would replace the spec or referenced evidence | `Receipt output must not replace the specification or referenced evidence` |
 | `frozen` implementation or rules fingerprint is stale | `frozen.<field> does not match the current <implementation or rules> fingerprint <current value>` |
 | A batch `assembly` or `sources`, or the `original50_selection` or `original50_input` file, is absent or differs from its pin | `missing non-nullable input <field>` or `non-nullable input <field> does not match its pinned sha256` |
 | `frozen.inputs_sha256` differs after the batch replay | `Frozen code-first artifact changed` |
+| A symlink loop in the output, spec or a referenced path | `RuntimeError: symlink loop in a path` |
 
 The command checks fingerprints and input files before the batch replay and
 reports every failure in one run. An unrecognised argument, including
-`--evaluation`, is an argparse usage error with exit code 2. A receipt is moved
-into place only after `certification_summary` replays it. Exit code 1 means a
-`HELD` receipt was written. Exit code 0 means a `CERTIFIED` receipt was written.
+`--evaluation`, is an argparse usage error with exit code 2. The receipt is
+first written to a fresh, exclusively created hidden file in the spec's
+directory. It is renamed to `--output` only after `certification_summary` has
+replayed it. A failed replay removes only that staging file. Exit code 1 means
+a `HELD` receipt was written. Exit code 0 means a `CERTIFIED` receipt was
+written.
 
 **Measured on 2026-11-29.** On this host, a slice2–slice6 spec that points at
 the documented `batch_state/a1*/` locations exits with code 2. It names all
