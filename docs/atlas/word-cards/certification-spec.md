@@ -134,6 +134,65 @@ missing evidence yields `HELD`. Private refusal details remain in the receipt,
 while public summaries expose only hold codes. Genuine legacy artifacts retain
 their complete version 1 evaluation path.
 
+## Certification command
+
+The word-cards driver evaluates a frozen version 2 specification with one
+command. It is a thin wrapper over `evaluate_certification` and
+`certification_summary`:
+
+```bash
+.venv/bin/python -m scripts.atlas.word_card_certification \
+  --spec "$STEWARD_ROOT/a1/spec.json" --spec-sha256 <steward pin> \
+  --output "$STEWARD_ROOT/a1/receipt.json"
+```
+
+The spec and every file it references live in a host-only directory outside
+all repository checkouts. The command accepts no evaluation, status or approval
+input. It writes the receipt to `--output` and prints
+`word-card-certification-summary.v2` with the status, hold codes, assertion
+counts and the receipt digest. It writes no ledger rows, approvals, cards or
+registry files. A `CERTIFIED` receipt still needs steward admission before any
+export.
+
+The command refuses with exit code 2, and writes nothing, in these cases. The
+output checks run in table order, and the first one that fails is reported:
+
+| Condition | Message (`CERTIFICATION_REFUSED: …` on stderr) |
+| --- | --- |
+| `--output` names a directory or nothing (`.`, `..`, empty) | `Receipt output must name a file` |
+| Spec bytes differ from the pin | `Artifact digest mismatch` |
+| Version 1 spec, or a field outside the version 2 schema, such as a caller-supplied `status` | `Invalid code-first certification specification at <JSON path>: <schema error>` |
+| Output, or its directory, inside the running checkout, even in an ignored tree | `Receipt output must be outside the repository: …` |
+| Output directory inside any other Git checkout, registered or not, including the primary checkout and sibling worktrees | `Receipt output must be outside every Git checkout: …` |
+| Output in the primary checkout or another registered worktree, if the checks above missed it (existing host-only guard) | `Output must not be written into the primary checkout or another worktree` |
+| Output not in the spec's directory | `Receipt output must be in the spec's directory: …` |
+| Output would replace the spec or referenced evidence | `Receipt output must not replace the specification or referenced evidence` |
+| `frozen` implementation or rules fingerprint is stale | `frozen.<field> does not match the current <implementation or rules> fingerprint <current value>` |
+| A batch `assembly` or `sources`, or the `original50_selection` or `original50_input` file, is absent or differs from its pin | `missing non-nullable input <field>` or `non-nullable input <field> does not match its pinned sha256` |
+| `frozen.inputs_sha256` differs after the batch replay | `Frozen code-first artifact changed` |
+| A symlink loop in the output, spec or a referenced path | `symlink loop in a path` |
+
+The command checks fingerprints and input files before the batch replay and
+reports every failure in one run. An unrecognised argument, including
+`--evaluation`, is an argparse usage error with exit code 2. The output's
+directory is resolved once. Every check, the staging file and the final rename
+use that resolved directory. The receipt is first written to a fresh,
+exclusively created hidden file there. It is renamed to `--output` only after
+`certification_summary` has replayed it. A failed replay removes only that
+staging file. If the removal itself fails, the command still exits 2 and says
+that a hidden `.pending` file was left. Exit code 3 means a `HELD` receipt was
+written. Exit code 0 means a `CERTIFIED` receipt was written. Exit code 1 is
+Python's code for an uncaught exception and never means a receipt exists.
+
+**Measured on 2026-11-29.** On this host, a slice2–slice6 spec that points at
+the documented `batch_state/a1*/` locations exits with code 2. It names all
+twelve non-nullable inputs as missing: `batches[slice2…slice6].assembly`,
+`batches[slice2…slice6].sources`, `original50_selection` and
+`original50_input`. No `HELD` receipt can exist until those files are
+located and match their pins. After that, the expected holds are the ones
+listed in [`a1-certification-path.md`](a1-certification-path.md) § The
+certification step. They have not been measured yet.
+
 ## Human residual audit and existing ledger
 
 The project owner's AC6 amendment is recorded in
