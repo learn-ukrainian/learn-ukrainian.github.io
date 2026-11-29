@@ -36,7 +36,8 @@ from scripts.lexicon.runner import atlas_job
 from scripts.project_api import atlas_jobs_router as load_mod
 from tests import _host_path_guard as guard
 
-client = TestClient(app, raise_server_exceptions=False)
+# A loopback caller: the Monitor refuses ``?fresh=true`` from any other.
+client = TestClient(app, base_url="http://127.0.0.1:8765", client=("127.0.0.1", 50000), raise_server_exceptions=False)
 
 _IP = re.compile(r"\b\d{1,3}(?:\.\d{1,3}){3}\b")
 _ALIAS_LEAKS = guard.HOST_ALIASES

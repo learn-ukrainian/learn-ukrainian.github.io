@@ -40,7 +40,8 @@ from lu_machinery.research import registry as reg
 
 from scripts.audit import check_research_registry as crr
 
-client = TestClient(api_main.app, raise_server_exceptions=False)
+# A loopback caller: the Monitor refuses ``?fresh=true`` from any other.
+client = TestClient(api_main.app, base_url="http://127.0.0.1:8765", client=("127.0.0.1", 50000), raise_server_exceptions=False)
 
 
 def _ctx_with_live_repo_root(live_repo_root: Path):

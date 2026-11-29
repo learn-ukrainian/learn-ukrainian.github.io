@@ -158,23 +158,20 @@ def test_worktrees_parses_porcelain_output(monkeypatch, tmp_path):
 
     calls: list[list[str]] = []
 
-    def fake_run(cmd, cwd, timeout_s=2.0):
-        calls.append(cmd)
-        # Read-only git runs carry --no-optional-locks (#8874); match on the
-        # subcommand, not on the flag's position.
-        cmd = [part for part in cmd if part != "--no-optional-locks"]
-        if cmd[:2] == ["git", "worktree"]:
-            return 0, porcelain, ""
-        if cmd[:2] == ["git", "status"]:
+    def fake_run(args, cwd, timeout_s=2.0):
+        calls.append(args)
+        if args[:1] == ["worktree"]:
+            return 0, porcelain
+        if args[:1] == ["status"]:
             # First worktree: clean. Second: modified one file + untracked.
             if Path(cwd) == sibling:
-                return 0, " M scripts/foo.py\n?? scratch.txt\n", ""
-            return 0, "", ""
-        if cmd[:3] == ["git", "log", "-1"]:
+                return 0, " M scripts/foo.py\n?? scratch.txt\n"
+            return 0, ""
+        if args[:2] == ["log", "-1"]:
             if Path(cwd) == sibling:
-                return 0, "def9876 2026-04-17T12:00:00+00:00 wip: feature work\n", ""
-            return 0, "abc1234 2026-04-17T10:00:00+00:00 feat: initial\n", ""
-        return 127, "", "unexpected command"
+                return 0, "def9876 2026-04-17T12:00:00+00:00 wip: feature work\n"
+            return 0, "abc1234 2026-04-17T10:00:00+00:00 feat: initial\n"
+        return 127, ""
 
     monkeypatch.setattr(worktrees_router, "_run", fake_run)
 
@@ -198,31 +195,45 @@ def test_worktrees_parses_porcelain_output(monkeypatch, tmp_path):
     assert feature_wt["last_commit"]["subject"] == "wip: feature work"
 
 
-def test_worktrees_swallows_timeout(monkeypatch):
+def test_worktrees_swallows_timeout(monkeypatch, tmp_path):
     """A timeout on git worktree list becomes an error string, not a 500."""
     import subprocess
 
-    def raises_timeout(*_a, **_kw):
+    probed: list[Path] = []
+
+    def raises_timeout(*_a, **kw):
+        probed.append(kw["cwd"])
         raise subprocess.TimeoutExpired(cmd=["git"], timeout=2.0)
 
-    monkeypatch.setattr(worktrees_router.subprocess, "run", raises_timeout)
+    # Its own checkout root gives this test its own cached snapshot.
+    monkeypatch.setattr(api_main.app.state, "ctx", api_main.app.state.ctx.with_roots(live_repo_root=tmp_path))
+    monkeypatch.setattr(worktrees_router.subprocess, "Popen", raises_timeout)
 
     resp = client.get("/api/worktrees")
+    # Real git fails in this non-repository with the same body: prove the fault ran.
+    assert probed.count(tmp_path) == 1
     assert resp.status_code == 200
     body = resp.json()
     assert body["worktrees"] == []
-    assert "TimeoutExpired" in body["error"]
+    assert body["error"] == "git worktree list failed"
 
 
-def test_worktrees_missing_git_binary_degrades(monkeypatch):
-    def raises_not_found(*_a, **_kw):
+def test_worktrees_missing_git_binary_degrades(monkeypatch, tmp_path):
+    probed: list[Path] = []
+
+    def raises_not_found(*_a, **kw):
+        probed.append(kw["cwd"])
         raise FileNotFoundError("git not found")
 
-    monkeypatch.setattr(worktrees_router.subprocess, "run", raises_not_found)
+    monkeypatch.setattr(api_main.app.state, "ctx", api_main.app.state.ctx.with_roots(live_repo_root=tmp_path))
+    monkeypatch.setattr(worktrees_router.subprocess, "Popen", raises_not_found)
 
-    body = client.get("/api/worktrees").json()
+    resp = client.get("/api/worktrees")
+    assert probed.count(tmp_path) == 1
+    assert resp.status_code == 200
+    body = resp.json()
     assert body["worktrees"] == []
-    assert "FileNotFoundError" in body["error"]
+    assert body["error"] == "git worktree list failed"
 
 
 # ---------------------------------------------------------------------

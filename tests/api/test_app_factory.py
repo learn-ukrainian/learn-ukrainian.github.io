@@ -35,19 +35,22 @@ def test_factory_snapshot_preserves_middleware_and_exception_handlers() -> None:
     app = api_main.create_app(context)
 
     # The metrics middleware is registered as its bound ``wrap`` hook, which owns the snapshot the app serves.
-    metrics_wrap = app.user_middleware[0].cls
+    assert app.user_middleware[0].cls is api_main.MonitorResponseHeadersMiddleware
+    assert (app.user_middleware[0].args, app.user_middleware[0].kwargs) == ((), {})
+    metrics_wrap = app.user_middleware[1].cls
     assert metrics_wrap.__func__ is api_main.PrometheusMetricsMiddleware.wrap
     assert isinstance(metrics_wrap.__self__, api_main.PrometheusMetricsMiddleware)
     assert metrics_wrap.__self__.snapshot is app.state.metrics_snapshot
-    assert (app.user_middleware[0].args, app.user_middleware[0].kwargs) == ((), {})
-    assert [(entry.cls, entry.args) for entry in app.user_middleware[1:]] == [
+    assert (app.user_middleware[1].args, app.user_middleware[1].kwargs) == ((), {})
+    assert [(entry.cls, entry.args) for entry in app.user_middleware[2:]] == [
         (BaseHTTPMiddleware, ()),
         (BaseHTTPMiddleware, ()),
         (api_main.MonitorBrowserRequestMiddleware, ()),
+        (api_main.MonitorRequestBodyLimitMiddleware, ()),
     ]
-    assert app.user_middleware[1].kwargs["dispatch"] is opsec_path_sanitizer_middleware
-    assert app.user_middleware[2].kwargs["dispatch"] is resilience_middleware
-    assert app.user_middleware[3].kwargs == {}
+    assert app.user_middleware[2].kwargs["dispatch"] is opsec_path_sanitizer_middleware
+    assert app.user_middleware[3].kwargs["dispatch"] is resilience_middleware
+    assert app.user_middleware[4].kwargs == app.user_middleware[5].kwargs == {}
 
     assert set(app.exception_handlers) == {
         api_main.StarletteHTTPException,

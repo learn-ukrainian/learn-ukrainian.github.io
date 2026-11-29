@@ -1091,7 +1091,8 @@ def test_family_one_fixture_reaches_orient_git_happy_path(
     assert git_payload["primary_checkout"] == {
         "role": "primary",
         "head_sha": "0" * 40,
-        "dirty_count": 0,
+        # The fixture denies the status subprocess: unknown, never a clean count.
+        "dirty_count": None,
     }
     assert git_payload["cwd_role"] in {"primary", "worktree", "other"}
     encoded = json.dumps(git_payload)

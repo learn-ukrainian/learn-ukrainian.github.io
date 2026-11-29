@@ -11,7 +11,8 @@ import lu_machinery.api.delegate_router as delegate_router
 import lu_machinery.api.main as api_main
 from fastapi.testclient import TestClient
 
-client = TestClient(api_main.app, raise_server_exceptions=False)
+# A loopback caller: the Monitor refuses ``?fresh=true`` from any other.
+client = TestClient(api_main.app, base_url="http://127.0.0.1:8765", client=("127.0.0.1", 50000), raise_server_exceptions=False)
 
 
 def _pin_tasks_dir(monkeypatch, tasks_dir: Path):
