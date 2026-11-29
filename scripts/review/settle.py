@@ -733,7 +733,7 @@ def validate_reply(reply_bytes: bytes, manifest_bytes: bytes, ledger_path: Path)
             "antonenko-davydovych-yak-my-hovorymo"
         ):
             raise SettleError("style prose search must name the contract's source_file")
-        facts = classify_outcome(record["tool"], record["status"], record["result"])
+        facts = classify_outcome(record["tool"], record["status"], record["result"], arguments=record.get("arguments") or {})
         if facts["status"] not in {"no_hits", "hits_found"}:
             raise SettleError(f"broadened_search_call_unsuccessful: {category}: {facts['status']}")
         searches[category] = receipt
