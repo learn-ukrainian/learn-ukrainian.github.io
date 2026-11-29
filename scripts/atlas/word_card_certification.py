@@ -976,9 +976,10 @@ argument; a version 1 spec or any field outside the version 2 schema is refused.
 Outputs: the private word-card-certification-receipt.v2 at --output, moved into place only after it replays,
 and the public word-card-certification-summary.v2 (status, hold codes, counts, receipt digest) on stdout.
 No ledger, approval, card, registry or network writes.
-Exit codes: 0 receipt CERTIFIED (still not admission or export approval); 1 receipt HELD, holds printed;
+Exit codes: 0 receipt CERTIFIED (still not admission or export approval); 3 receipt HELD, holds printed;
 2 refused or usage error with nothing written: invalid spec, stale frozen fingerprint, missing or drifted
-input, or an output inside a repository checkout, away from the spec, or over referenced evidence.
+input, or an output inside a Git checkout, away from the spec, or over referenced evidence;
+1 an unexpected failure (Python's own exit code), never a receipt.
 Related: docs/atlas/word-cards/certification-spec.md (Certification command), a1-certification-path.md; #12658, #6321.
 """)
     parser.add_argument("--spec", type=Path, required=True,
@@ -1038,7 +1039,7 @@ Related: docs/atlas/word-cards/certification-spec.md (Certification command), a1
             summary = certification_summary({"path": pending.name, "sha256": gold.sha(raw)}, base)
         pending.replace(target)
         pending = None
-    except (OSError, ValueError, KeyError, IndexError, TypeError, RuntimeError) as exc:
+    except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError, RuntimeError) as exc:
         print("CERTIFICATION_REFUSED: " + _refusal_reason(exc), file=sys.stderr)
         return 2
     finally:
@@ -1050,7 +1051,8 @@ Related: docs/atlas/word-cards/certification-spec.md (Certification command), a1
                 print("CERTIFICATION_REFUSED: a hidden .pending staging file is left in the spec's directory: "
                       + _refusal_reason(exc), file=sys.stderr)
     print(json.dumps(summary, sort_keys=True))
-    return 0 if summary["status"] == "CERTIFIED" else 1
+    # HELD is not 1, which Python uses for an uncaught exception: a crash never reads as a receipt.
+    return 0 if summary["status"] == "CERTIFIED" else 3
 
 
 if __name__ == "__main__":

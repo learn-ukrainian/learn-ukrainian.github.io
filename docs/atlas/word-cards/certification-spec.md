@@ -179,8 +179,9 @@ use that resolved directory. The receipt is first written to a fresh,
 exclusively created hidden file there. It is renamed to `--output` only after
 `certification_summary` has replayed it. A failed replay removes only that
 staging file. If the removal itself fails, the command still exits 2 and says
-that a hidden `.pending` file was left. Exit code 1 means a `HELD` receipt was
-written. Exit code 0 means a `CERTIFIED` receipt was written.
+that a hidden `.pending` file was left. Exit code 3 means a `HELD` receipt was
+written. Exit code 0 means a `CERTIFIED` receipt was written. Exit code 1 is
+Python's code for an uncaught exception and never means a receipt exists.
 
 **Measured on 2026-11-29.** On this host, a slice2–slice6 spec that points at
 the documented `batch_state/a1*/` locations exits with code 2. It names all
