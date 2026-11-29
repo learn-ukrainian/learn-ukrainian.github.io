@@ -860,10 +860,20 @@ def literal_ukreng_glosses(row, text, lemma, *, partition_choice=None, require_p
         filtered_segments.append(seg)
     clean_article = f"{lemma} {'; '.join(filtered_segments)}"
     glosses = _slovnyk_ukreng_glosses({**row, "text": clean_article}, lemma, limit=len(clean_article))
-    return [
-        gloss for gloss in glosses
-        if re.search(rf"(?<![\w'’‐‑-]){re.escape(gloss)}(?![\w'’‐‑-])", body)
-    ], "no_literal_bilingual_gloss"
+    verified = []
+    for gloss in glosses:
+        # _slovnyk_ukreng_glosses strips a leading "(" from optional prefixes
+        # such as "(tele)phone number"; restore the verbatim source substring
+        # when present, and refuse any remaining unbalanced-parenthesis fragment.
+        if gloss.count(")") == gloss.count("(") + 1:
+            restored = "(" + gloss
+            if re.search(rf"(?<![\w'’‐‑-]){re.escape(restored)}(?![\w'’‐‑-])", body):
+                gloss = restored
+        if gloss.count("(") != gloss.count(")"):
+            continue
+        if re.search(rf"(?<![\w'’‐‑-]){re.escape(gloss)}(?![\w'’‐‑-])", body):
+            verified.append(gloss)
+    return verified, "no_literal_bilingual_gloss"
 
 
 def puls_witnesses(rows, lemma, bound, citation, add, report):
