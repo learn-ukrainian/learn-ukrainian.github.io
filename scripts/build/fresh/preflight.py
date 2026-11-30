@@ -161,9 +161,12 @@ def _excerpt_budget_gaps(
     except ValueError as exc:
         return [Gap(step=first_step_id, need="publication_right", detail=str(exc))]
     lesson_key = str(plan_entry.get("n", 1))
-    _usages, found = publication.lesson_print_errors(
-        module, lesson, texts, examples, registry, replaces=(module, lesson_key), repo_root=repo_root
-    )
+    try:
+        _usages, found = publication.lesson_print_errors(
+            module, lesson, texts, examples, registry, replaces=(module, lesson_key), repo_root=repo_root
+        )
+    except ValueError as exc:  # e.g. an unreadable owned-rights overlay
+        return [Gap(step=first_step_id, need="publication_right", detail=str(exc))]
     return [Gap(step=step or first_step_id, need="publication_right", detail=detail) for step, detail in found]
 
 
