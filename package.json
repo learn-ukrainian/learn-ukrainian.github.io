@@ -115,13 +115,13 @@
     "katex": "0.18.2",
     "glob": "^14.0.6",
     "test-exclude": {
-      "minimatch": "^11.0.4"
+      "minimatch": "^11.0.5"
     },
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "^11.0.4"
+      "minimatch": "^11.0.5"
     },
     "eslint": {
-      "minimatch": "^11.0.4"
+      "minimatch": "^11.0.5"
     }
   }
 }
