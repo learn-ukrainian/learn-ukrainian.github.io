@@ -1064,9 +1064,14 @@ def verify_pack(
         for ref in quote_refs.keys() - {t["id"] for t in pack_doc.get("texts", [])}:
             errors.append(f"{codes.PUBLICATION_RIGHT}: planned quote {ref} missing from pack")
         if budget_plan is not None and publication_registry:
-            errors.extend(
-                _excerpt_budget_errors(f"{level}/{slug}", budget_plan, pack_doc, publication_registry, sources_instance)
-            )
+            try:
+                errors.extend(
+                    _excerpt_budget_errors(
+                        f"{level}/{slug}", budget_plan, pack_doc, publication_registry, sources_instance
+                    )
+                )
+            except ValueError as exc:
+                errors.append(str(exc))
 
         # 5. Exercises
         for x in pack_doc.get("exercises", []):
