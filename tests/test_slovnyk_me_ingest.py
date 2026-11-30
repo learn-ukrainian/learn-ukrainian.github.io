@@ -20,7 +20,7 @@ def snapshot(word="fixture", slug="vts"):
     }
 
 
-def test_cache_cli_import_is_offline_bounded_idempotent_and_searchable(tmp_path, monkeypatch):
+def test_cache_cli_import_is_offline_idempotent_and_searchable(tmp_path, monkeypatch):
     cache = tmp_path / "cache"
     cache.mkdir()
     source = cache / "fixture.json"
@@ -36,12 +36,29 @@ def test_cache_cli_import_is_offline_bounded_idempotent_and_searchable(tmp_path,
         first = conn.execute("SELECT * FROM slovnyk_me_entries").fetchall()
         assert conn.execute("SELECT count(*) FROM slovnyk_me_entries_fts WHERE slovnyk_me_entries_fts MATCH 'fixture'").fetchone()[0] == 1
         row = conn.execute("SELECT text, fetched_at, is_modern, source_url FROM slovnyk_me_entries").fetchone()
-        assert len(row[0]) == 200
+        assert row[0] == snapshot()["lookups"]["vts"]["text"]
         assert row[1:] == (snapshot()["fetched_at"], 1, "https://slovnyk.me/dict/vts/fixture")
     assert ingest.main(args) == 0
     with sqlite3.connect(db) as conn:
         assert conn.execute("SELECT * FROM slovnyk_me_entries").fetchall() == first
     assert source.read_bytes() == before
+
+
+def test_cache_import_never_stores_truncated_text_with_the_full_text_sha(tmp_path):
+    """Defect class: a cache import stores a cut or reformatted text with the full-text SHA-256."""
+    article = ("fixture  1. A long &amp; spaced\nsense. " * 60)[:1999] + " "  # any cleaning changes these bytes
+    data = snapshot()
+    data["lookups"]["vts"]["text"] = article
+    write_cache(tmp_path / "cache", data)
+    db = tmp_path / "sources.db"
+    args = ["--cache-dir", str(tmp_path / "cache"), "--db", str(db), "--db-role", "staging", "--create-db"]
+    assert ingest.main([*args, "--max-text-chars", "200"]) == 2 and not db.exists()
+    assert ingest.main(args) == 0
+    with sqlite3.connect(db) as conn:
+        text, sha, snippet = conn.execute("SELECT text, content_sha256, snippet FROM slovnyk_me_entries").fetchone()
+    assert len(article) == 2000 and text == article
+    assert hashlib.sha256(text.encode()).hexdigest() == sha
+    assert len(snippet) <= 200 and snippet.endswith("…")
 
 
 @pytest.mark.parametrize("mutation", ["version", "url", "word", "slug", "timestamp", "lookups"])
@@ -82,7 +99,7 @@ def test_every_cached_dictionary_is_imported_with_provenance_and_use_role(tmp_pa
     write_cache(cache, data)
     write_cache(cache, snapshot(word="other"))
     db = tmp_path / "sources.db"
-    report = ingest.ingest_cache(db, cache, words=["fixture"], dictionaries=None, dry_run=False, max_text_chars=30, db_role="staging", create=True)
+    report = ingest.ingest_cache(db, cache, words=["fixture"], dictionaries=None, dry_run=False, db_role="staging", create=True)
     assert report.entries == {"vts": 1, "newsum": 1, "sum": 1, "orthoepy": 1}
     assert report.files == 1 and report.inserted == 4
     full_text = snapshot()["lookups"]["vts"]["text"]
@@ -93,10 +110,10 @@ def test_every_cached_dictionary_is_imported_with_provenance_and_use_role(tmp_pa
         ).fetchall()
     sha = hashlib.sha256(full_text.encode()).hexdigest()
     assert rows == [
-        ("newsum", "candidate-discovery", sha, "slovnyk_cache/fixture.json", ingest.IMPORTER_VERSION, 30),
-        ("orthoepy", "reference", sha, "slovnyk_cache/fixture.json", ingest.IMPORTER_VERSION, 30),
-        ("sum", "contrast", sha, "slovnyk_cache/fixture.json", ingest.IMPORTER_VERSION, 30),
-        ("vts", "reference", sha, "slovnyk_cache/fixture.json", ingest.IMPORTER_VERSION, 30),
+        ("newsum", "candidate-discovery", sha, "slovnyk_cache/fixture.json", ingest.IMPORTER_VERSION, len(full_text)),
+        ("orthoepy", "reference", sha, "slovnyk_cache/fixture.json", ingest.IMPORTER_VERSION, len(full_text)),
+        ("sum", "contrast", sha, "slovnyk_cache/fixture.json", ingest.IMPORTER_VERSION, len(full_text)),
+        ("vts", "reference", sha, "slovnyk_cache/fixture.json", ingest.IMPORTER_VERSION, len(full_text)),
     ]
 
 
@@ -106,7 +123,7 @@ def test_dict_option_narrows_the_import(tmp_path):
     data["lookups"].update(snapshot(slug="newsum")["lookups"])
     write_cache(cache, data)
     db = tmp_path / "sources.db"
-    report = ingest.ingest_cache(db, cache, words=[], dictionaries=["newsum"], dry_run=False, max_text_chars=200, db_role="staging", create=True)
+    report = ingest.ingest_cache(db, cache, words=[], dictionaries=["newsum"], dry_run=False, db_role="staging", create=True)
     assert report.entries == {"newsum": 1}
     with sqlite3.connect(db) as conn:
         assert conn.execute("SELECT dictionary_slug FROM slovnyk_me_entries").fetchall() == [("newsum",)]
@@ -122,7 +139,7 @@ def test_observed_404_is_a_not_found_row_and_a_bare_null_is_not(tmp_path):
     }
     write_cache(cache, data)
     db = tmp_path / "sources.db"
-    args = dict(words=[], dictionaries=None, dry_run=False, max_text_chars=200)
+    args = dict(words=[], dictionaries=None, dry_run=False)
     report = ingest.ingest_cache(db, cache, **args, db_role="staging", create=True)
     assert report.misses == {"synonyms": 1}
     assert report.unproven == {"orthoepy": 1, "ukreng": 1}
@@ -150,7 +167,7 @@ def test_positive_entry_supersedes_a_recorded_miss(tmp_path):
     missing["not_found"] = {"vts": {"http_status": 404, "lookup_word": "fixture"}}
     write_cache(cache, missing)
     db = tmp_path / "sources.db"
-    args = dict(words=[], dictionaries=None, dry_run=False, max_text_chars=200)
+    args = dict(words=[], dictionaries=None, dry_run=False)
     assert ingest.ingest_cache(db, cache, **args, db_role="staging", create=True).inserted_misses == 1
     write_cache(cache, snapshot())
     ingest.ingest_cache(db, cache, **args, db_role="staging", create=True)
@@ -167,7 +184,7 @@ def test_mirror_shape_takes_its_timestamp_from_provenance(tmp_path):
     mirror["provenance"] = {"mirror": "slovnyk.me vts", "updated_at": "2026-10-10T08:16:18+00:00"}
     write_cache(cache, mirror)
     db = tmp_path / "sources.db"
-    ingest.ingest_cache(db, cache, words=[], dictionaries=None, dry_run=False, max_text_chars=200, db_role="staging", create=True)
+    ingest.ingest_cache(db, cache, words=[], dictionaries=None, dry_run=False, db_role="staging", create=True)
     with sqlite3.connect(db) as conn:
         assert conn.execute("SELECT fetched_at FROM slovnyk_me_entries").fetchall() == [("2026-10-10T08:16:18+00:00",)]
 
@@ -176,7 +193,7 @@ def test_dry_run_reads_but_never_writes(tmp_path):
     cache = tmp_path / "cache"
     write_cache(cache, snapshot())
     db = tmp_path / "sources.db"
-    report = ingest.ingest_cache(db, cache, words=[], dictionaries=None, dry_run=True, max_text_chars=200, db_role="staging", create=True)
+    report = ingest.ingest_cache(db, cache, words=[], dictionaries=None, dry_run=True, db_role="staging", create=True)
     assert report.entries == {"vts": 1}
     assert not db.exists()
 
@@ -203,7 +220,7 @@ def test_existing_database_is_backed_up_before_the_write(tmp_path, monkeypatch):
 
     monkeypatch.setattr(ingest, "backup_database", capture_backup)
     report = ingest.ingest_cache(
-        db, cache, words=[], dictionaries=None, dry_run=False, max_text_chars=200, backup_dir=backups,
+        db, cache, words=[], dictionaries=None, dry_run=False, backup_dir=backups,
      db_role="staging", create=True)
     assert copy_contents == [([("before",)], [])]
     assert report.backup_removed is True
@@ -217,7 +234,7 @@ def test_network_database_is_refused_before_any_write(tmp_path, monkeypatch):
     monkeypatch.setattr(ingest, "is_network_filesystem_path", lambda path: True)
     db = tmp_path / "sources.db"
     with pytest.raises(ValueError, match="local storage"):
-        ingest.ingest_cache(db, cache, words=[], dictionaries=None, dry_run=False, max_text_chars=200, db_role="staging", create=True)
+        ingest.ingest_cache(db, cache, words=[], dictionaries=None, dry_run=False, db_role="staging", create=True)
     assert not db.exists()
 
 
@@ -247,7 +264,7 @@ def test_older_table_gains_provenance_columns_without_losing_rows(tmp_path):
 
 def test_cache_path_unavailable_and_missing_input(tmp_path):
     with pytest.raises(ValueError, match="unavailable"):
-        ingest.ingest_cache(tmp_path / "db", tmp_path / "missing", words=[], dictionaries=["vts"], dry_run=True, max_text_chars=200, db_role="staging", create=True)
+        ingest.ingest_cache(tmp_path / "db", tmp_path / "missing", words=[], dictionaries=["vts"], dry_run=True, db_role="staging", create=True)
     assert ingest.main([]) == 2
     assert "--cache-dir" in ingest.build_parser().format_help()
 
@@ -418,8 +435,10 @@ def test_staging_import_rerun_changes_nothing_and_upgrades_truncated_rows(tmp_pa
     _staging_file(staging, [("слово", "слово", "слово", "positive"), ("нове", "нове", "нове", "positive")])
     db = tmp_path / "sources.db"
     write_cache(tmp_path / "cache", snapshot(word="слово"))
-    ingest.ingest_cache(db, tmp_path / "cache", words=[], dictionaries=None, dry_run=False, max_text_chars=200,
+    ingest.ingest_cache(db, tmp_path / "cache", words=[], dictionaries=None, dry_run=False,
                         db_role="staging", create=True)
+    with sqlite3.connect(db) as conn:  # a row as the former 200-character cache default left it
+        conn.execute("UPDATE slovnyk_me_entries SET text = substr(text, 1, 199) || '…'")
     first = ingest.ingest_staging(db, staging, dry_run=False, db_role="staging")
     assert (first.new, first.updated, first.unchanged, first.written) == (1, 1, 0, 2)
     with sqlite3.connect(db) as conn:
