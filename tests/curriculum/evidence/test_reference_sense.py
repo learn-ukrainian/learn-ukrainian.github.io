@@ -1198,7 +1198,8 @@ def test_book_binding_whose_meaning_the_book_does_not_print_fails(book_bound, tm
     _root, api, binding = book_bound
     meanings = tmp_path / "meanings.jsonl"
     meanings.write_text(json.dumps(BOOK) + "\n")
-    proof = bindings.LocalProof("a1", bindings.public_entries(a1_reference.INVENTORY_PATH), meanings, tmp_path)
+    inventory = bindings.public_entries(a1_reference.INVENTORY_PATH)
+    proof = bindings.LocalProof("a1", inventory, meanings, lambda: tmp_path)
     assert binding["meaning"] == BOOK["meaning"]
     assert proof.check(WORD, binding, api) is True
     assert proof.check(WORD, {**binding, "meaning": "a different meaning"}, api) is False

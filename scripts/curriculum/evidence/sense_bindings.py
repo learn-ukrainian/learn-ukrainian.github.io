@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, replace
 from functools import lru_cache
 from pathlib import Path
@@ -579,10 +580,10 @@ class LocalProof:
     verifies and False when it is present but does not. A book binding's proof is the
     extracted meanings file: the binding's recorded meaning must equal the book's meaning at
     its locator. A ``reviewed.v1`` binding's proof is its review dispatch in the task store,
-    re-derived with ``reviewed_binding``.
+    re-derived with ``reviewed_binding``; ``tasks`` resolves that store only when one is checked.
     """
 
-    def __init__(self, level: str, inventory: list[dict], meanings: Path, tasks: Path):
+    def __init__(self, level: str, inventory: list[dict], meanings: Path, tasks: Callable[[], Path]):
         self.level, self.inventory, self.meanings, self.tasks = level, inventory, meanings, tasks
         self._book_read = False
         self._book: dict[str, dict] | None = None
@@ -602,7 +603,8 @@ class LocalProof:
             return entry is not None and binding.get("meaning") == entry["meaning"]
         if kind == "review_provenance":
             task_id = (binding.get("reviewer") or {}).get("task_id")
-            if not isinstance(task_id, str) or not (self.tasks / f"{task_id}.json").is_file():
+            tasks = self.tasks()
+            if not isinstance(task_id, str) or not (tasks / f"{task_id}.json").is_file():
                 return None
             if word is None:
                 return False
@@ -614,7 +616,7 @@ class LocalProof:
                     binding["id"],
                     binding["span_index"],
                     task_id,
-                    self.tasks,
+                    tasks,
                     atom_index=binding["atom_index"],
                 )
             except (OSError, ValueError, KeyError, TypeError, ledger.LedgerError):

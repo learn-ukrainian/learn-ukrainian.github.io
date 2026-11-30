@@ -1045,7 +1045,7 @@ def verify_pack(
                         raise ValueError("word store must be a mapping")
                     context = sense_bindings.Context.read(level, evidence_base)
                     proof = sense_bindings.LocalProof(
-                        level, context.inventory, sense_bindings.meanings_path(reference_meanings), tasks_dir()
+                        level, context.inventory, sense_bindings.meanings_path(reference_meanings), tasks_dir
                     )
                     words_by_id = {word.get("id"): word for word in store.get("words", []) if isinstance(word, dict)}
                     for wid in sorted(cited_gloss_ids(plan_doc)):
