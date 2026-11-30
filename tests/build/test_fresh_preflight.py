@@ -579,3 +579,60 @@ def test_preflight_checks_the_bytes_of_an_activity_hosted_quote(clean_word_store
         lesson, pack=clean_pack, word_store=clean_word_store, quote_word_lookup=lambda words: set()
     )
     assert [(gap.step, gap.detail) for gap in result.gaps] == [("s2", "private_use: quote T-002 U+F0FC")]
+
+
+@pytest.mark.parametrize(
+    "case,code",
+    [
+        ("within_budget", None),
+        ("repeated_over_lesson_budget", "excerpt_lesson_budget"),
+        ("over_course_cap_through_site_data", "excerpt_course_budget"),
+        ("private_transcript", "owned_quote_refused"),
+    ],
+)
+def test_preflight_owned_excerpt_budget_and_private_refusal(
+    clean_word_store, clean_pack, tmp_path, monkeypatch, case, code
+):
+    """#10106: preflight refuses over-budget and private-kind owned excerpts before any writer call."""
+    import hashlib
+
+    file = "owned-oho-a1-transcripts" if case == "private_transcript" else "ulp-1-00-lesson-notes"
+    rec = clean_pack["texts"][1]
+    rec["quote"] = "Synthetic gloss line"
+    rec["source"].update(file=file, chunk_id=f"{file}_l0001_w001")
+    registry = publication.load_registry()
+    if case != "private_transcript":
+        registry[file]["publish"]["admitted_excerpts"] = [
+            {
+                "chunk_id": rec["source"]["chunk_id"],
+                "sha256": hashlib.sha256(rec["quote"].encode("utf-8")).hexdigest(),
+                "kind": "gloss",
+                "unit": 1,
+                "unit_chars": 3000,
+            }
+        ]
+    site = tmp_path / "site/src/data"
+    site.mkdir(parents=True)
+    rows = [{"sentence": "s" * 1990, "provenance": {"locator": f"{file}_l0002_w001"}}]
+    (site / "lexicon-sentence-inventory.json").write_text(
+        json.dumps({"rows": rows if case == "over_course_cap_through_site_data" else []})
+    )
+    (site / "lexicon-daily-pool.json").write_text("[]")
+    monkeypatch.setattr(publication, "REPO_ROOT", tmp_path)
+    steps = [{"id": f"s{n}", "needs": ["quote"], "ref": "T-002"} for n in (1, 2, 3)]
+    lesson = {"n": 1, "steps": steps if case == "repeated_over_lesson_budget" else steps[:1]}
+    result = preflight_lesson(lesson, pack=clean_pack, word_store=clean_word_store, source_registry=registry)
+    assert result.passed is (code is None), result.gaps
+    if code:
+        assert any(g.need == "publication_right" and g.detail.startswith(code + ":") for g in result.gaps)
+
+
+def test_preflight_recap_only_print_with_unreadable_registry_is_a_gap(
+    clean_word_store, clean_pack, tmp_path, monkeypatch
+):
+    """#10106: a recap print has no quote need, so the registry check must not fall through to a pass."""
+    monkeypatch.setattr(publication, "REGISTRY_PATH", tmp_path / "missing.yaml")
+    lesson = {"n": 1, "steps": [{"id": "s1", "evidence": ["T-002"], "task": {"learner_reads": ["T-002"]}}]}
+    result = preflight_lesson(lesson, pack=clean_pack, word_store=clean_word_store)
+    assert not result.passed
+    assert any(gap.detail.startswith("publication_registry_unreadable:") for gap in result.gaps)

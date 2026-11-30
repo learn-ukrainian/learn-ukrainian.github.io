@@ -988,6 +988,14 @@ def assemble_expanded_document(
             break
     if not lesson_entry:
         raise AssemblerError("lesson_not_found", f"lesson {lesson_n} not found in plan")
+    texts = {record["id"]: record for record in pack.get("texts") or [] if isinstance(record, dict) and "id" in record}
+    examples = {record["id"]: record for record in pack.get("examples") or [] if isinstance(record, dict) and "id" in record}
+    try:
+        excerpt_errors = publication.printed_excerpt_errors(draft, lesson_entry, texts, examples)
+    except ValueError as exc:
+        raise AssemblerError(str(exc).split(":", 1)[0], str(exc), layer="pack") from exc
+    if excerpt_errors:
+        raise AssemblerError(publication.codes.EXCERPT_LESSON_BUDGET, excerpt_errors[0], layer="writer")
 
     planned_tasks = {step["id"]: step["task"] for step in lesson_entry.get("steps", []) if "task" in step} if level == "a1" else {}
     if planned_tasks and [step.get("id") for step in draft.get("steps", [])] != [step["id"] for step in lesson_entry["steps"]]:
@@ -1914,8 +1922,18 @@ def check_5_assembly(
     lesson_n: int,
     *,
     output_dir: Path | None = None,
+    repo_root: Path | None = None,
 ) -> CheckResult:
-    """Check 5: Assemble draft to expanded document, validate schema and accent ban."""
+    """Check 5: Assemble draft to expanded document, validate schema and accent ban.
+
+    Every draft, a reused one that skipped preflight included, first rechecks its owned-excerpt
+    prints against the lesson budget and the combined-tree course caps (#10106).
+    """
+    excerpt_failure = _excerpt_course_failure(plan, pack, level, slug, lesson_n, repo_root)
+    if excerpt_failure is not None:
+        return CheckResult(
+            check=5, passed=False, reason=excerpt_failure["reason"], layer="pack", step=excerpt_failure["step"] or None
+        )
     try:
         expanded_doc, provenance_doc = assemble_expanded_document(draft, plan, pack, words_store, level, slug, lesson_n)
     except AssemblerError as exc:
@@ -3148,6 +3166,31 @@ def check_11_render(
     )
 
 
+def _excerpt_course_failure(
+    plan: dict[str, Any], pack: dict[str, Any], level: str, slug: str, lesson_n: int, root: Path | None
+) -> dict[str, Any] | None:
+    """Typed check-5 failure when this lesson's owned-excerpt prints break a budget or cap now."""
+    lesson = next((entry for entry in plan.get("lessons", []) if isinstance(entry, dict) and entry.get("n") == lesson_n), None)
+    if lesson is None:
+        return None  # assembly reports lesson_not_found itself
+    texts = {record["id"]: record for record in pack.get("texts") or [] if isinstance(record, dict) and "id" in record}
+    examples = {record["id"]: record for record in pack.get("examples") or [] if isinstance(record, dict) and "id" in record}
+    module = f"{level}/{slug}"
+    try:
+        if not publication.plan_occurrences({"lessons": [lesson]}):
+            return None
+        registry = publication.load_registry()
+        _usages, found = publication.lesson_print_errors(
+            module, {"lessons": [lesson]}, texts, examples, registry, replaces=(module, str(lesson_n)), repo_root=root
+        )
+    except ValueError as exc:
+        found = [("", str(exc))]
+    if not found:
+        return None
+    step, reason = found[0]
+    return {"check": 5, "passed": False, "reason": reason, "layer": "pack", "code": reason.split(":", 1)[0], "step": step}
+
+
 def assemble_lesson(
     level: str,
     slug: str,
@@ -3233,7 +3276,7 @@ def assemble_lesson(
         }
 
     # Check 5: Assembly
-    c5 = check_5_assembly(draft, plan, pack, words_store, level, slug, lesson_n, output_dir=state_dir)
+    c5 = check_5_assembly(draft, plan, pack, words_store, level, slug, lesson_n, output_dir=state_dir, repo_root=root)
     if not c5.passed:
         return {"ok": False, "failure": c5.to_dict()}
 

@@ -749,6 +749,29 @@ def verify_plan_glosses(
     return errors
 
 
+def _excerpt_budget_errors(
+    module: str, plan_doc: dict, pack_doc: dict, registry: dict, api: sources.Sources, repo_root: Path | None = None
+) -> list[str]:
+    """Owned attributed excerpts (#10106): print rights, lesson budgets, course caps, denominators.
+
+    Quote-need refusals are already reported by ``quote_attribution`` above; the shared
+    ``lesson_print_errors`` adds every other print and the aggregate caps, and the database
+    checks cover the denominators and canonical sections of the sources this module prints.
+    The course caps count the tree under ``repo_root`` (default: this checkout).
+    """
+    texts = {text["id"]: text for text in pack_doc.get("texts", []) if isinstance(text, dict) and "id" in text}
+    examples = {ex["id"]: ex for ex in pack_doc.get("examples", []) if isinstance(ex, dict) and "id" in ex}
+    usages, found = publication.lesson_print_errors(
+        module, plan_doc, texts, examples, registry, replaces=(module, None), repo_root=repo_root
+    )
+    errors = list(dict.fromkeys(message for _step, message in found))
+    if usages:
+        execute = api._db().execute
+        errors += publication.denominator_drift(execute, registry, sorted({usage.file for usage in usages}))
+        errors += publication.unit_mapping_errors(execute, usages, texts)
+    return errors
+
+
 def verify_pack(
     level: str,
     slug: str,
@@ -762,6 +785,7 @@ def verify_pack(
     require_plan: bool = True,
     report: Callable[[str], None] | None = None,
     sense_proof_dir: Path | None = None,
+    repo_root: Path | None = None,
 ) -> dict[str, Any]:
     """Verify integrity of a module evidence pack against sources, locks, and State Standard.
 
@@ -771,6 +795,8 @@ def verify_pack(
     A cited gloss whose sense binding CI cannot check is checked against its host-local proof
     when one is present (``sense_bindings.LocalProof``; ``sense_proof_dir``, else
     LU_SENSE_PROOF_DIR, and the dispatch task store); with none it stays a CI notice warning.
+    ``repo_root`` is the curriculum tree whose plans and site data the owned-excerpt course
+    caps count (#10106); default: this checkout.
     """
     plans_base = (
         Path(plans_dir) if plans_dir is not None else REPO_ROOT / "curriculum/l2-uk-en/lesson-plans" / level
@@ -965,11 +991,13 @@ def verify_pack(
 
         # 4. Texts
         quote_refs = {}
+        budget_plan = None
         try:
             plan_doc = yaml.safe_load(read_plan_text(plan_path))
             if not isinstance(plan_doc, dict):
                 raise ValueError("plan must be a mapping")
             quote_refs = publication.quoted_records(plan_doc)
+            budget_plan = plan_doc
             if cited_gloss_ids(plan_doc):
                 try:
                     store = yaml.safe_load((evidence_base / "_words.yaml").read_text(encoding="utf-8"))
@@ -1039,6 +1067,15 @@ def verify_pack(
                     errors.append(str(exc))
         for ref in quote_refs.keys() - {t["id"] for t in pack_doc.get("texts", [])}:
             errors.append(f"{codes.PUBLICATION_RIGHT}: planned quote {ref} missing from pack")
+        if budget_plan is not None and publication_registry:
+            try:
+                errors.extend(
+                    _excerpt_budget_errors(
+                        f"{level}/{slug}", budget_plan, pack_doc, publication_registry, sources_instance, repo_root
+                    )
+                )
+            except ValueError as exc:
+                errors.append(str(exc))
 
         # 5. Exercises
         for x in pack_doc.get("exercises", []):
@@ -1184,6 +1221,84 @@ def verify_pack(
     finally:
         if owns_sources:
             sources_instance.close()
+
+
+def main_excerpt_report(argv: list[str] | None = None) -> int:
+    """Metadata-only course report of owned attributed excerpts per named source (#10106)."""
+    parser = argparse.ArgumentParser(
+        prog="python -m scripts.curriculum.evidence excerpt-report",
+        description=(
+            "Report, per owned Ukrainian Lessons / Anna Ohoiko source, the course-wide excerpted share against its cap.\n"
+            "Use before admitting an excerpt or to audit site data; it prints counts and characters, never source text."
+        ),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=(
+            "Examples:\n"
+            "  .venv/bin/python -m scripts.curriculum.evidence excerpt-report\n"
+            "  .venv/bin/python -m scripts.curriculum.evidence excerpt-report --json\n"
+            "  .venv/bin/python -m scripts.curriculum.evidence excerpt-report --no-db\n\n"
+            "Counts: every planned quote print in every active lesson plan, plus tracked site-data sentences\n"
+            "(site/src/data/lexicon-sentence-inventory.json, lexicon-daily-pool.json). A site row without a\n"
+            "locator is unresolved provenance and counts against every named source, never as zero.\n"
+            "With a sources database, registry denominators are checked against full sections.\n\n"
+            "Outputs:\n"
+            "  JSON or a table on stdout; no files written, read-only.\n\n"
+            "Exit codes:\n"
+            "  0: report produced and every cap holds (a source over cap through site data alone is reported\n"
+            "     over_cap and admits no new excerpt, without failing)\n"
+            "  1: a cap is exceeded by lesson prints, a policy is invalid, usage is unresolvable or a denominator drifted\n\n"
+            "Related: docs/l2-uk-direct/textbook-selection.yaml, registry/sources/owned-rights.yaml, issue #10106.\n\n"
+            "Outcome Codes:\n"
+            f"{codes.help_text()}\n"
+        ),
+    )
+    parser.add_argument("--json", action="store_true", help="Emit the machine-readable report as JSON on stdout")
+    parser.add_argument(
+        "--sources-db",
+        type=Path,
+        default=None,
+        help="Sources database for the denominator check (default: data/sources.db when present)",
+    )
+    parser.add_argument(
+        "--no-db", action="store_true", help="Skip the database denominator check (report shows not_checked)"
+    )
+    args = parser.parse_args(argv)
+
+    api = None
+    if not args.no_db:
+        candidate = sources.Sources(sources_db=args.sources_db) if args.sources_db else sources.Sources()
+        if candidate.sources_db.is_file():
+            api = candidate
+        else:
+            candidate.close()
+            if args.sources_db is not None:
+                print(f"Error: {codes.SOURCE_UNAVAILABLE}: sources database not found", file=sys.stderr)
+                return 1
+    try:
+        result = publication.course_report(execute=None if api is None else api._db().execute)
+    except ValueError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 1
+    finally:
+        if api is not None:
+            api.close()
+    if args.json:
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+    else:
+        print(f"Owned excerpt course report: status={result['status'].upper()} denominators={result['denominators']}")
+        for row in result["sources"]:
+            if "course_cap" not in row:
+                print(f"  {row['source']}: {row['status']}")
+                continue
+            print(
+                f"  {row['source']}: {row.get('status')} total={row.get('total_chars')} cap={row['course_cap']} "
+                f"site={row.get('site_chars')} lessons={row['lesson_chars']} admitted={row['admitted_excerpts']} "
+                f"kinds={','.join(row['kinds']) or 'none'}"
+            )
+        print(f"Unresolved site provenance: {result['unresolved_site_provenance']}")
+        for err in result["errors"]:
+            print(f"ERROR: {err}", file=sys.stderr)
+    return 1 if result["status"] == "failed" else 0
 
 
 def main_pack(argv: list[str] | None = None) -> int:

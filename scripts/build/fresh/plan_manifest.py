@@ -582,7 +582,7 @@ def _write_plan_manifest(level: str, slug: str, root: Path, sources_instance: An
     pack_before = (file_sha256(pack_path), file_sha256(files["pack_lock"]))
     try:
         result = verify_pack_strict(
-            level, slug, evidence_dir=evidence, plans_dir=plans, sources_instance=sources_instance
+            level, slug, evidence_dir=evidence, plans_dir=plans, sources_instance=sources_instance, repo_root=root
         )
     except (OSError, sqlite3.Error) as error:
         raise PlanReviewError(PACK_VERIFY_REFUSED, f"pack-verify --strict could not run: {error}") from error
