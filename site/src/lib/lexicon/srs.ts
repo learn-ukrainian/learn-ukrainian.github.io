@@ -952,7 +952,13 @@ function loadSettings(storage: StorageLike): { settings: SrsSettings; corrupt: b
     return {
       settings: {
         version: SETTINGS_VERSION,
-        params: cloneParams({ ...FSRS6_DEFAULT_PARAMS, ...parsed.params }),
+        // The cap is a site constant, so a stored value is not used: ts-fsrs 6.0.1 ignores
+        // a lower maximum_interval when a card graduates.
+        params: cloneParams({
+          ...FSRS6_DEFAULT_PARAMS,
+          ...parsed.params,
+          maximum_interval: FSRS6_DEFAULT_PARAMS.maximum_interval,
+        }),
       },
       corrupt: false,
     };
@@ -1448,7 +1454,6 @@ export function fsrsCardFromState(card: CardState): FsrsCard {
     due: new Date(card.due),
     stability: card.stability,
     difficulty: card.difficulty,
-    elapsed_days: card.elapsed_days,
     scheduled_days: card.scheduled_days,
     learning_steps: card.learning_steps,
     reps: card.reps,
@@ -1463,7 +1468,8 @@ export function stateFromFsrsCard(card: FsrsCard): CardState {
     due: card.due.getTime(),
     stability: card.stability,
     difficulty: card.difficulty,
-    elapsed_days: card.elapsed_days,
+    // ts-fsrs 6 dropped elapsed_days; the stored shapes keep it as an unread 0.
+    elapsed_days: 0,
     scheduled_days: card.scheduled_days,
     learning_steps: card.learning_steps,
     reps: card.reps,
@@ -1490,8 +1496,8 @@ function serializeReview(
     due: record.log.due.getTime(),
     stability: record.log.stability,
     difficulty: record.log.difficulty,
-    elapsed_days: record.log.elapsed_days,
-    last_elapsed_days: record.log.last_elapsed_days,
+    elapsed_days: 0,
+    last_elapsed_days: 0,
     scheduled_days: record.log.scheduled_days,
     learning_steps: record.log.learning_steps,
     review: record.log.review.getTime(),
