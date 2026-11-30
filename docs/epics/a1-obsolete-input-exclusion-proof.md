@@ -40,7 +40,7 @@ with reasons and are **not** counted as passing.
 | --- | --- | --- |
 | `#10171` AC-02: archive and restoration receipts decision (whether confinement with preserved rows satisfies AC-02 or reusable obsolete artifacts must be archived with digest/restore receipts) and `a1-v1` baseline identity re-check against `18e6b86bae29d586ca0e230b7450037c2e4c1c6d` | Delivered: claude-cto decision (a) of 2026-11-30; receipts and identity table in [AC-02](#ac-02--disposition-digest-and-restoration-receipts) | `curriculum-upgrade` |
 | Four `a1-v1` baseline files changed by the V7-era `#7995` upgrade PRs after the `18e6b86` snapshot, `things-have-gender/activities.yaml` (the `#10110` pilot module) among them ([identity re-check](#a1-v1-baseline-identity-re-check)) | Open finding: accept them into the baseline, or restore the snapshot bytes and re-apply the later `#8893` repairs through the approved path | `claude-cto` |
-| Tools that still put obsolete A1 material into model prompts outside A1 lesson contexts: `scripts/wiki/compile.py --track a1 --review-only` (A1 articles into the wiki reviewer), `compile.py --track a1 --all` (legacy `plans/a1` into discovery and the wiki writer), and `scripts/tools/upgrade_activity_hints.py a1` (legacy `plans/a1` into an AGY prompt, results written back into the plans) ([other readers](#other-readers-of-preserved-a1-payloads)) | Open: refuse core A1 in these tools, or record a keep ruling | `claude-cto` |
+| Tools that still put obsolete A1 material into model prompts or search queries outside A1 lesson contexts, or rewrite it: `scripts/wiki/compile.py --track a1 --review-only` (A1 articles into the wiki reviewer), `compile.py --track a1 --all` (legacy `plans/a1` into discovery, into the enrichment search query and into the wiki writer), `scripts/tools/upgrade_activity_hints.py a1` (legacy `plans/a1` into an AGY prompt, results written back into the plans), `scripts/wiki/fetch_wikipedia.py --track a1` (plan titles and section headers as public Wikipedia search queries), and the rule-based plan rewriters `scripts/rewrite_activity_hints.py a1` and `scripts/tools/fix_plan_latin_refs.py --write` ([other readers](#other-readers-of-preserved-a1-payloads)) | Open: refuse core A1 in these tools, or record a keep ruling. The three `compile.py` routes close when the wiki core-A1 refusal of task `cto-f7bf-wikia1-neon` lands | `claude-cto` |
 | Latent A2 read of A1 articles through `TRACK_DOMAINS["a2"]` (`scripts/wiki/config.py:95`) in the V7 A2 knowledge packet; 0 of the 55 A1 article names match any of the 69 A2 plan names today | Open: drop `pedagogy/a1` from the A2 domains, or keep with that evidence | `claude-cto` |
 | Deletion of unreachable V7 A1 upgrade machinery (`_run_upgrade` in `scripts/build/v7_build.py`, `linear_pipeline` upgrade helpers, lesson-mode parts of `lesson_gates.py`/`lesson_map.py`/`lesson_assembler.py`, `tests/build/test_v7_upgrade.py`) | Open follow-up candidate from `#13320` | `claude-cto` |
 | `#13321` (`bakeoff_run` resume help example writer list) and `#13322` (legacy test files reading `wiki/pedagogy/a1`) | Open pre-existing follow-ups from `#13320` | `claude-cto` |
@@ -142,7 +142,8 @@ above:
 
 Added under claude-cto decision (a) of 2026-11-30: `#10171` AC-02 binds as written. Base commit
 `2ff711f68d9ea5cae3869fdace45a72526dd38f0`; verification date 2026-11-30 (UTC). Author: Claude
-Opus 5.5 (Anthropic, Claude Code dispatch worker `turn-a1-6-10171-archive`).
+Opus 5.5 (Anthropic, Claude Code dispatch worker `turn-a1-6-10171-archive`); reader map
+completed by its replacement worker `cto-f7bf-archive2-opus` (same model).
 
 **Outcome.** Every member of the eight inventory classes has one disposition. Two obsolete trees
 are archived with a SHA-256 manifest and a restore proof. Nothing qualified as junk, so nothing
@@ -151,10 +152,12 @@ kept live reader uses it. The `#13320` guards keep all of it out of the fresh A1
 reviewer contexts, the refused V7 and legacy-plan tools, and Sources retrieval. There is one
 deliberate exception: the CTO-kept `post_build_review` maintenance review of the published
 `a1-v1` edition reads that edition's `plans/a1` plan text by design (`#13320` ruling). Every
-other reader is listed under [other readers](#other-readers-of-preserved-a1-payloads). Three
-tools still put obsolete A1 material into a model prompt without being A1 lesson contexts: the
-wiki compiler's review and compile routes, and the activity-hint upgrader. They are residuals
-owned by claude-cto. No file was moved and no `a1-v1` core file was edited.
+other reader is listed under [other readers](#other-readers-of-preserved-a1-payloads). Some
+tools that are not A1 lesson contexts still use obsolete A1 material. The wiki compiler's
+review and compile routes and the activity-hint upgrader put it into a model prompt. The
+compile route's enrichment step and the Wikipedia fetcher build search queries from legacy
+plan text. Two rule-based tools can rewrite `plans/a1`. They are residuals owned by
+claude-cto. No file was moved and no `a1-v1` core file was edited.
 
 **Why the simplest option holds.** Both obsolete trees were already archives, so a manifest and
 a restore record inside each is enough. A move into a new `_archive/` directory would remove no
@@ -197,25 +200,36 @@ material, so they are counted once, under class 4, and the April backup holds no
 
 Two read-only sweeps covered the production code that reaches `wiki/pedagogy/a1/`, and the 65
 production files (under `scripts/`, `agents_extensions/` and `.github/workflows/`) that reference a `plans` directory and so read
-`plans/a1/` when given level `a1`, or `a1-v1` through `base_level`. Each reader is listed below with where its
-bytes go. Only `post_build_review` puts this material into an A1 lesson review, and it is the CTO-kept exception
-above. Three readers put it into a model prompt for other work: the wiki compiler's review route and compile
-routes, and the activity-hint upgrader. Changing them is code, outside this PR's scope, so they are residuals
-owned by claude-cto (Residual owners table). No reader is Sources retrieval, so the AC-04 exclusion verdict for
-A1 lesson contexts and retrieval stands.
+`plans/a1/` when given level `a1`, or `a1-v1` through `base_level`. A third sweep traced every caller of
+`search_sources` and of the plan-to-query builder, and every unlisted file that names a `plans` directory
+together with a model, a search or a write. The table below lists each reader that sends this material to a
+model prompt, a search query or a display, or rewrites the tree, with where its bytes go. The other files read
+plan order, slugs, word targets or hashes, or sit behind the refused V7 entry points. Only `post_build_review`
+puts this material into an A1 lesson review, and it is the CTO-kept exception above. Three readers put it into a
+model prompt for other work: the wiki compiler's review route and compile routes, and the activity-hint
+upgrader. Two build a search query from legacy plan text: the compile route's enrichment step (a Sources
+retrieval query) and the Wikipedia fetcher (a public Wikipedia query). Two rule-based tools rewrite plan text in
+place. Changing them is code, outside this PR's scope, so they are residuals owned by claude-cto (Residual
+owners table). A query built from plan text is an input to retrieval, not a result. `search_sources` still
+drops every A1 wiki row from its results whatever the query (`IC-8-NEG`), so the AC-04 exclusion verdict for A1
+lesson contexts and retrieval results stands.
 
 | Reader | What it reads and where it goes | Reach today | Disposition |
 | --- | --- | --- | --- |
 | `a1-v1` maintenance review: `scripts/audit/post_build_review.py` (plan path from `base_level` at `post_build_review.py:327`; snapshot at `:1274`) | The `plans/a1` plan of the reviewed `a1-v1` module, into the evidence of a model review of the published edition | Reachable for `a1-v1` | Kept by the `#13320` CTO ruling: it maintains the published edition (repairs `#12060`, `#12097`) and is not A1 authoring; probed in `C-16-POS` |
 | Wiki article review: `scripts/wiki/compile.py --track a1 --review-only` (`compile.py:947`) → `cmd_review_existing` (`compile.py:661`) → `scripts/wiki/review.py` `review_article` and `_assemble_prompt` (`review.py:421`) | Each A1 article and its `.sources.yaml` sidecar, into an LLM reviewer prompt that reviews the article | Reachable: `--track` accepts `ALL_TRACKS`, which includes `a1` (`compile.py:906`, `config.py:147`); no core A1 refusal | Residual, claude-cto: refuse core A1 here as `core_a1_refusal` does for V7, or record a keep ruling |
 | Wiki compile and list: `compile.py --track a1 --all` or `--list` (a bare `--track a1` exits 2) → `cmd_compile_all` (`compile.py:690`) and `cmd_list` (`compile.py:258`) → `scripts/wiki/sources.py` `list_discovery_slugs` and `_auto_generate_discovery` (`sources.py:276`, plan read at `:298`). `--slug <slug>` reads only an existing `a1/discovery/<slug>.yaml` (`load_discovery`, `sources.py:207`) | The `plans/a1/*.yaml` title, outline, objectives and vocabulary hints become discovery YAML, written under `curriculum/l2-uk-en/a1/discovery/`. With `--all` (and `--slug` once that file exists), a model then writes A1 articles into `wiki/pedagogy/a1/` | Reachable for track `a1` | Same residual. The articles go only to `wiki/pedagogy/a1/`, which `search_sources` and the lesson guards exclude |
+| Wiki compile enrichment query: `cmd_compile_one` (`compile.py:275`; discovery at `:301`, enrichment at `:320`) → `scripts/wiki/enrichment.py` `enrich_sources` (`:191`; discovery path passed to `search_sources(..., track="a1", strategy="unified_dense")` at `:222`–`:233`) → `scripts/wiki/sources_db.py` `_prepare_query` (`:2381`, path branch at `:2390`) → `scripts/wiki/query_builder.py` `build_query_buckets` (`:16`; plan path `plans/<track>/<slug>.yaml` from `_plan_path_for` at `:43`) | The `objectives` of `plans/a1/<slug>.yaml`, with the discovery `query_keywords`, become the exact phrases and keywords of the dense Sources search query (`query_builder.py:24`–`:38`); the hits go into the wiki writer's prompt | Reachable whenever an A1 compile proceeds: `--all`, or `--slug` once `a1/discovery/<slug>.yaml` exists (`--force` for an already compiled article). `--list` and `--review-only` do not enter it | Residual, claude-cto (the wiki compiler residual): it closes when the wiki core-A1 refusal of task `cto-f7bf-wikia1-neon` lands. The plan text shapes the query only. `search_sources` still drops every A1 wiki row from the hits (`IC-8-NEG`) |
+| Wikipedia fetcher: `scripts/wiki/fetch_wikipedia.py --track a1` (`main`, `:401`; free-form `--track` at `:422`) → `fetch_for_track` (`:284`) → `_extract_topics_from_plans` (`:235`; plans read at `:245`–`:281`) | Each `plans/a1` title and the Ukrainian part of each `content_outline` section header, sent as a search query to the public Ukrainian Wikipedia API; the fetched articles are cached in the Sources `wikipedia` table. No model | Reachable for `--track a1` (`--all` covers seminar tracks only, `:74`). A run writes the Sources store, so it also needs the store writer lock; the file is a declared writer in `scripts/config/sqlite_reference_allowlist.json` | Residual, claude-cto: refuse core A1 here, or record a keep ruling. The cached articles are general Wikipedia text, not obsolete A1 material |
 | Activity-hint upgrader: `scripts/tools/upgrade_activity_hints.py a1 --all` or `a1 <slug>` (free-form level at `upgrade_activity_hints.py:357`) | The raw `plans/a1` YAML (read at `:264`), into an AGY model prompt (`call_agy`, `:171`, `:292`); the upgraded hints are written back into the plan (`:333`) unless `--dry-run` | Reachable: no level guard | Residual, claude-cto: refuse `plans/a1` here as `review_plan` does, or record a keep ruling |
+| Rule-based plan rewriters: `scripts/rewrite_activity_hints.py a1` or `--all` (`LEVELS` includes `a1` at `:20`; write at `:151` unless `--dry-run`); `scripts/tools/fix_plan_latin_refs.py --write` (default roots include `plans/a1`, `:52`; write at `:260`) | The `plans/a1` activity hints and module references, rewritten in place by fixed rules. No model | Reachable | Residual, claude-cto (with the upgrader): refuse `plans/a1`, or record a keep ruling. A run shows as a Git diff of the preserved tree |
 | V7 A2 knowledge packet: `scripts/build/linear_pipeline.py` `_wiki_article_paths` (`linear_pipeline.py:2459`) with `TRACK_DOMAINS["a2"]` = `["grammar/a2", "pedagogy/a1"]` (`config.py:95`) | An A1 article whose name equals the A2 slug, into the A2 writer's knowledge packet | Latent: 0 of the 55 A1 article names equals any of the 69 A2 plan names in `plans/a2/` (`lesson-plans/a2/` holds only `_arc.yaml` and `_decisions.yaml`) | Residual, claude-cto: drop `pedagogy/a1` from the A2 domains, or keep with the name-disjointness evidence |
 | V7 writer and reviewer for A1 (`linear_pipeline.py` `load_plan`, `invoke_writer`), `convert_plans_v4.py` | Plan text into V7 or Gemini prompts | Not reachable for A1: every caller enters through `core_a1_refusal` (`v7_build.py:1868`, `v7_review.py`, `run_llm_qg_parity.py`, `bakeoff_run.py`); `convert_plans_v4.py` accepts seminar tracks only | No action (`C-09-NEG-1`..`C-12-NEG`) |
 | CI plan-ordering validator: `.github/workflows/validate-yaml.yml:249` → `scripts/validate/validate_plan_ordering.py` (`:264`); Monitor word-target fallback `scripts/project_api/curriculum_state.py` `get_word_target_from_plan` (`:619`) | Plan order and `word_target` fields | Reachable | Deterministic and display, no model; kept |
 | Monitor `/api/wiki/article/{track}/{slug}` (`scripts/project_api/wiki_router.py:283`) | A short article preview for display | Reachable for `a1` (a `plans/a1/` directory exists) | Display only, no model; kept |
 | `scripts/wiki/quality_gate.py --track a1`, `scripts/wiki/state.py` `list_wiki_articles`, `scripts/wiki/compiler.py` `update_index`, `scripts/wiki/ukrainian_wiki_corpus.py` ingest, `scripts/wiki/diagnostics/retrieval_playback.py` | Word counts, citations, titles, passage segmentation, one sidecar | Reachable | Deterministic checks, index and corpus tooling, no model; kept. `quality_gate --fix` deletes flagged articles, so it must not run on `a1` without a separate authorized task (no bulk deletion of preserved payloads) |
 | `scripts/wiki/context.py` `get_wiki_context`, `scripts/build/textbook_refs.py`, `linear_pipeline._upgrade_distractor_inventory` | Article text | Not reachable: no production caller, or the refused V7 `--upgrade` path | No action |
+| `scripts/vocab/lexical_sandbox.py` (CLI, plan read at `:577`); `scripts/batch/batch_fix_review.py a1` (plan path into a Gemini fix prompt, `:76`, `:101`); `scripts/add_dialogue_situations.py --track a1 --apply` (write at `:1552`) | Plan vocabulary hints; plan path in a model prompt; dialogue situations written into the plan | Not reachable: the sandbox CLI prints only counts and has no production caller; the fix batch finds no module, because it needs flat `<level>/<slug>.md` files and neither `a1/` nor `a1-v1/` has them; level `a1` lists 0 modules in `curriculum.yaml`, so the situation tool writes nothing | No action |
 
 Not inventory members and unchanged: the June baseline core files (`a1-v1/<slug>/{module.md,activities.yaml,vocabulary.yaml,resources.yaml}`),
 the published edition `site/src/content/docs/a1-v1/` (tree `00eb4aa325c8`) and the `pilot-r6*` and
@@ -329,7 +343,9 @@ characters):
 Run from the repository root on this PR's tree (base `2ff711f68d9ea5cae3869fdace45a72526dd38f0`
 plus the four archive files and this section). The 58 probes above were re-run on the same tree:
 58 of 58 returned their recorded exit codes, and `IC-1-POS` still reads
-`a1-v1_modules=55 core_files=220/220`.
+`a1-v1_modules=55 core_files=220/220`. After the reader rows were completed (documentation only),
+all 64 probes (the 58 above and the six below) were re-run on that tree, again on 2026-11-30 (UTC):
+64 of 64 returned their recorded exit codes with the same `IC-1-POS` and `AC2-ID-1` counts.
 
 | Probe ID | Subject | Kind | Base SHA | Exit | Result | Re-run command |
 | --- | --- | --- | --- | ---: | --- | --- |
