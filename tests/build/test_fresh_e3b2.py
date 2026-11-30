@@ -25,8 +25,10 @@ pytestmark = pytest.mark.reads_content
 
 
 def _fixture(root: Path):
+    from tests.build.test_fresh_assemble import seed_publication_registry
     from tests.build.test_fresh_runner import _fixture as lesson_fixture
 
+    seed_publication_registry(root)  # publication reads the build root's registry (#13494 item e)
     level, slug = "a1", "fixture-module"
     plan_dir = root / "curriculum/l2-uk-en/lesson-plans/a1"
     evidence_dir = root / "curriculum/l2-uk-en/evidence/a1"

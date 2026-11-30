@@ -26,6 +26,7 @@ from tests.build.test_fresh_assemble import (
     make_text_record,
     make_word_record,
     make_words_store,
+    seed_publication_registry,
     validate_fixture_draft,
     validate_fixture_pack,
     validate_fixture_plan,
@@ -519,6 +520,7 @@ def _run_contract(
             ]
         }
 
+    seed_publication_registry(tmp_path)
     state = tmp_path / "state"
     state.mkdir(exist_ok=True)
     (state / f"lesson-{n}.writer.yaml").write_text("model: gpt-6.1-sol\n", encoding="utf-8")
@@ -832,10 +834,9 @@ def test_reused_draft_checks_excerpt_caps_against_the_build_repo_root(tmp_path, 
             "unit_chars": 3000,
         }
     ]
-    registry_path = tmp_path / "registry.yaml"
-    registry_path.write_text(yaml.safe_dump({"sources": registry}, allow_unicode=True), encoding="utf-8")
-    monkeypatch.setattr(publication, "REGISTRY_PATH", registry_path)
     import_root, build_root = tmp_path / "import", tmp_path / "build"
+    # The admission lives only in the build root's registry: this checkout's registry would refuse the quote.
+    seed_publication_registry(build_root, registry)
     for root, rows in (
         (import_root, []),
         (build_root, [{"sentence": "s" * 1990, "provenance": {"locator": f"{file}_l0002_w001"}}]),

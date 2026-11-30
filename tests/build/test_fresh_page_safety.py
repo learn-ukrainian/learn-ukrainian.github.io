@@ -223,8 +223,8 @@ def test_hostile_pack_resource_metadata_compiles(monkeypatch):
         video["use"] = "PACK_AUTHOR_ONLY" + hostile
     original = assemble.publication.resource_citation
 
-    def citation(record):
-        entry = original(record)
+    def citation(record, registry=None, **kwargs):
+        entry = original(record, registry, **kwargs)
         return {**entry, "title": entry["title"] + hostile, "description": "Credit" + hostile} if entry else entry
 
     monkeypatch.setattr(assemble.publication, "resource_citation", citation)

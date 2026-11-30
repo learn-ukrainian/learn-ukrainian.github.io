@@ -73,6 +73,7 @@ from scripts.review.receipts.ledger import LedgerError, records
 from tests.build.plan_review_records import record_plan_review
 from tests.build.test_fresh_assemble import (
     make_text_record,
+    seed_publication_registry,
     validate_fixture_draft,
     validate_fixture_pack,
     validate_fixture_plan,
@@ -236,6 +237,7 @@ def engine_lesson(scratch: Path, n: int) -> EngineLesson:
     validate_fixture_pack(pack)
     validate_fixture_plan(plan)
     validate_fixture_draft(draft)
+    seed_publication_registry(scratch)  # publication reads the build root's registry (#13494 item e)
     state = scratch / "state"
     state.mkdir(parents=True)
     (state / f"lesson-{n}.writer.yaml").write_text("model: gpt-6.2-sol\n", encoding="utf-8")
