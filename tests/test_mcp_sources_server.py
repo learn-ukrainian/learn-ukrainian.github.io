@@ -1052,7 +1052,9 @@ class TestVerifyWordHandler:
         ):
             _run(server_module.handle_verify_word({"word": "читай"}))
 
-    def test_passes_pos_filter(self, server_module):
+    def test_passes_pos_filter(self, server_module, monkeypatch):
+        # A miss under a pos_filter is checked against the VESUM POS set; this test owns that set.
+        monkeypatch.setattr(server_module, "_vesum_pos_values", lambda _view: frozenset({"noun", "verb"}))
         with patch("scripts.verification.vesum.verify_word", return_value=[]) as mock:
             content, outcome = _run(server_module.handle_verify_word({"word": "тест", "pos_filter": "noun"}))
             mock.assert_called_once_with("тест", "noun")
