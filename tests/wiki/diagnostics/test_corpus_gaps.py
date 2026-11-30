@@ -250,10 +250,10 @@ def test_core_a1_is_refused_on_every_route(tmp_path: Path, monkeypatch, capsys) 
     renderers refuse them (CLIs exit 2 with the shared message); a non-A1 map
     still loads and the default tracks no longer include A1.
     """
-    import importlib
     import json
 
     from scripts.build.v7_build import core_a1_refusal
+    from wiki.diagnostics.corpus_gaps import classify, report
 
     def forbidden(*_args, **_kwargs):
         raise AssertionError("core A1 input was read")
@@ -281,14 +281,13 @@ def test_core_a1_is_refused_on_every_route(tmp_path: Path, monkeypatch, capsys) 
     a2_map.write_text(json.dumps({"metadata": {"tracks": ["a2"]}, "articles": []}), encoding="utf-8")
     output = tmp_path / "out.md"
     cli_cases = (
-        ("audit", ["--tracks", "a1"]),
-        ("classify", ["--coverage-map", str(a1_map), "--output", str(output)]),
-        ("report", ["--coverage-map", str(a1_map), "--article-concepts", str(a2_map), "--output", str(output)]),
-        ("report", ["--coverage-map", str(a2_map), "--article-concepts", str(a1_concepts), "--output", str(output)]),
+        (audit, ["--tracks", "a1"]),
+        (classify, ["--coverage-map", str(a1_map), "--output", str(output)]),
+        (report, ["--coverage-map", str(a1_map), "--article-concepts", str(a2_map), "--output", str(output)]),
+        (report, ["--coverage-map", str(a2_map), "--article-concepts", str(a1_concepts), "--output", str(output)]),
     )
-    for module_name, args in cli_cases:
-        module = importlib.import_module(f"wiki.diagnostics.corpus_gaps.{module_name}")
-        monkeypatch.setattr(sys, "argv", [module_name, *args])
+    for module, args in cli_cases:
+        monkeypatch.setattr(sys, "argv", [module.__name__, *args])
         with pytest.raises(SystemExit) as exc_info:
             module.main()
         assert exc_info.value.code == 2
