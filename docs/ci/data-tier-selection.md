@@ -33,6 +33,7 @@ Tests requiring absent inputs are deleted rather than left as permanent skips. O
 | `tests/test_reattribute_ukrlib.py::TestPostReattributedFilesValid::test_post_file_has_correct_author` | 5 | All five expected ukrlib JSONL outputs are absent; SQLite author checks remain. |
 | `tests/test_scrape_diasporiana.py::TestDiasporianaJsonlSchema::test_chunk_schema_matches_existing_litopys_waves` | 1 | wave12-krupnytsky-orlyk-biohrafiia.jsonl is absent from existing host data. |
 | `tests/test_site_links.py::TestCurriculumSync::test_manifest_modules_have_mdx` | 1 | The only configured complete track is a1, whose manifest contains no modules. |
+| `tests/wiki/test_t1_t2_pipeline.py::test_t1_t2_pipeline_surfaces_section_level_a1_evidence` | 1 | No input is missing: the test fed the preserved `a1-v1` discovery file with track `a1` into `search_sources`, which is obsolete core A1 input that the wiki and retrieval readers now refuse (#10171). |
 
 The obsolete benchmark manifest helpers are removed with their tests. `test_heldout_hashes_include_only_non_hidden_json_files` remains. The removed site-sync test was the only test in its file. The SQLite author/work checks in `test_reattribute_ukrlib.py` remain.
 

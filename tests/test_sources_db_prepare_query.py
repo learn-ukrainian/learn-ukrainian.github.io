@@ -45,7 +45,7 @@ def test_existing_path_still_resolved_as_file(tmp_path: Path, monkeypatch: pytes
     discovery = tmp_path / "my-morning.yaml"
     discovery.write_text("query_keywords:\n  - Ранкова рутина\n", encoding="utf-8")
 
-    bucket_a, bucket_b, dense = _prepare_query(discovery, track="a1")
+    bucket_a, bucket_b, dense = _prepare_query(discovery, track="a2")
 
     # The file branch reads the discovery keywords; the text branch would tokenize the path.
     assert bucket_a == ['"ранкова рутина"']

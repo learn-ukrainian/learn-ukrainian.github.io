@@ -270,6 +270,48 @@ class TestDiscovery:
         with patch("wiki.sources.CURRICULUM_DIR", discovery_dir):
             assert load_discovery("folk", "nonexistent") is None
 
+    def test_core_a1_discovery_is_refused(self, tmp_path):
+        """Defect class: a legacy tool reads obsolete core A1 input (#10171).
+
+        Core A1 discovery (an existing file included) and discovery generated
+        from the retired plans/a1 are refused on every reader, also through
+        spellings that would reach those paths (``a1/``, ``./a1``, ``a2/../a1``, a
+        traversal slug) and through plan or target paths in a core-A1 directory.
+        Both import names share one ``CoreA1Refused``; folk is unchanged.
+        """
+        from scripts.wiki import sources as canonical_sources
+        from wiki import sources
+
+        assert sources.CoreA1Refused is canonical_sources.CoreA1Refused
+
+        curriculum = tmp_path / "curriculum" / "l2-uk-en"
+        for track in ("a1", "a1-v1", "folk"):
+            (curriculum / track / "discovery").mkdir(parents=True)
+            (curriculum / track / "discovery" / "demo.yaml").write_text("query_keywords: [Тест]\n", encoding="utf-8")
+        (curriculum / "plans" / "a1").mkdir(parents=True)
+        (curriculum / "plans" / "a1" / "new.yaml").write_text("title: Новий\n", encoding="utf-8")
+        with patch("wiki.sources.CURRICULUM_DIR", curriculum):
+            for call in (
+                lambda: sources.load_discovery("a1", "demo"),
+                lambda: sources.load_discovery("A1-V1", "demo"),
+                lambda: sources.gather_discovery_sources("a1", "demo"),
+                lambda: sources.gather_discovery_sources_readonly("a1-v1", "demo"),
+                lambda: sources.list_discovery_slugs("a1"),
+                lambda: sources._auto_generate_discovery("a1", [curriculum / "plans" / "a1" / "new.yaml"], tmp_path / "out"),
+                lambda: sources._auto_generate_discovery("a2", [curriculum / "plans" / "a1" / "new.yaml"], tmp_path / "out"),
+                lambda: sources._auto_generate_discovery("a2", [], curriculum / "a1" / "discovery"),
+            ):
+                with pytest.raises(sources.CoreA1Refused, match=r"^wiki_sources: refused — V7 does not build or review core A1"):
+                    call()
+            for track, slug in (("a1/", "demo"), ("./a1", "demo"), ("a2/../a1", "demo"), ("a2", "../../a1/discovery/demo")):
+                with pytest.raises(sources.CoreA1Refused, match=r"^wiki_sources: refused — "):
+                    sources.load_discovery(track, slug)
+            with pytest.raises(sources.CoreA1Refused, match=r"^wiki_sources: refused — "):
+                sources.list_discovery_slugs("a1/")
+            assert not (curriculum / "a1" / "discovery" / "new.yaml").exists()
+            assert not (tmp_path / "out").exists()
+            assert sources.load_discovery("folk", "demo") == {"query_keywords": ["Тест"]}
+
     def test_list_discovery_slugs(self, discovery_dir):
         from wiki.sources import list_discovery_slugs
         with patch("wiki.sources.CURRICULUM_DIR", discovery_dir):

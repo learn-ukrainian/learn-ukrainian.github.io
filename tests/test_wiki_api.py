@@ -108,3 +108,44 @@ def test_status_read_only_does_not_generate_discovery_files(tmp_path, monkeypatc
     assert response.status_code == 200
     assert response.json()[0]["slug"] == "plan-only"
     assert not (curriculum_dir / "hist" / "discovery").exists()
+
+
+def test_core_a1_article_and_sources_endpoints_are_refused(monkeypatch):
+    """Defect class: a legacy tool reads obsolete core A1 input (#10171).
+
+    The article endpoint's source-count fallback and the sources endpoint read
+    the discovery file of the track; core A1 discovery derives from the retired
+    plans/a1. Both refuse with 410 and the shared message before any read; a
+    non-A1 track is unchanged.
+    """
+    from scripts.build.v7_build import core_a1_refusal
+
+    def forbidden(*_args, **_kwargs):
+        raise AssertionError("core A1 input was read")
+
+    monkeypatch.setattr(wiki_router, "_known_tracks", lambda *_a, **_k: ["a1", "hist"])
+    monkeypatch.setattr("wiki.sources.list_discovery_slugs_readonly", lambda track: ["demo"])
+    monkeypatch.setattr("wiki.sources.load_discovery", forbidden)
+    monkeypatch.setattr("wiki.sources.gather_discovery_sources_readonly", forbidden)
+    monkeypatch.setattr("wiki.state.load_progress", lambda: {"articles": {}})
+    monkeypatch.setattr(wiki_router, "_list_article_candidates", lambda *_a, **_k: {})
+
+    expected = core_a1_refusal("a1", "all", tool="wiki_router")
+    for route in ("/api/wiki/article/a1/demo", "/api/wiki/sources/a1/demo"):
+        response = client.get(route)
+        assert response.status_code == 410, route
+        assert response.json()["detail"] == expected
+    # Aliases and case variants have no plans/ directory; they still get 410, not 404.
+    for track in ("A1", "a1-v1"):
+        for route in (f"/api/wiki/article/{track}/demo", f"/api/wiki/sources/{track}/demo"):
+            response = client.get(route)
+            assert response.status_code == 410, route
+            assert response.json()["detail"] == core_a1_refusal(track.lower(), "all", tool="wiki_router")
+
+    monkeypatch.setattr(
+        "wiki.sources.gather_discovery_sources_readonly",
+        lambda track, slug: {"literary_chunks": [], "textbook_chunks": [{"chunk_id": "t"}], "literary_files": []},
+    )
+    response = client.get("/api/wiki/article/hist/demo")
+    assert response.status_code == 200
+    assert response.json()["source_count"] == 1

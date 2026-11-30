@@ -115,6 +115,37 @@ content_outline:
         assert "Аналіз: Причини розпаду" not in topics
         assert "Висновки" not in topics
 
+    def test_core_a1_plans_are_refused(self, tmp_path, monkeypatch, capsys):
+        """Defect class: a legacy tool reads obsolete core A1 input (#10171).
+
+        The retired plans/a1 titles and section names never become public
+        Wikipedia queries: the topic extractor, the per-track fetch (before the
+        database opens) and the CLI (exit 2, shared message) refuse core A1.
+        """
+        from scripts.build.v7_build import core_a1_refusal
+        from scripts.wiki.sources import CoreA1Refused
+
+        (tmp_path / "plans" / "a1").mkdir(parents=True)
+        (tmp_path / "plans" / "a1" / "demo.yaml").write_text('title: "Привіт"\n', encoding="utf-8")
+        monkeypatch.setattr(fw, "CURRICULUM_DIR", tmp_path)
+        monkeypatch.setattr(fw, "refuse_writable_corpus_database", lambda *_a: pytest.fail("database opened"))
+        for call in (
+            lambda: fw._extract_topics_from_plans("a1"),
+            lambda: fw._extract_topics_from_plans("a1-v1"),
+            lambda: fw.fetch_for_track("A1"),
+        ):
+            with pytest.raises(CoreA1Refused, match=r"^fetch_wikipedia: refused — V7 does not build or review core A1"):
+                call()
+        for track in ("a1/", "./a1", "a2/../a1"):  # spellings that would reach plans/a1
+            with pytest.raises(CoreA1Refused, match=r"^fetch_wikipedia: refused — level "):
+                fw._extract_topics_from_plans(track)
+
+        monkeypatch.setattr(sys, "argv", ["fetch_wikipedia.py", "--track", "a1"])
+        with pytest.raises(SystemExit) as exc_info:
+            fw.main()
+        assert exc_info.value.code == 2
+        assert capsys.readouterr().err.strip() == core_a1_refusal("a1", "all", tool="fetch_wikipedia")
+
 
 # ──────────────────────────────────────────────────────────────────────
 # _pace_api_call — ensures minimum gap between consecutive calls

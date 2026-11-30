@@ -167,9 +167,9 @@ def test_concept_extraction_rejects_override_before_preparation(monkeypatch):
 @pytest.mark.needs_artifact("corpus_audit_snapshots", "corpus_audit/coverage_map.json")
 def test_load_coverage_map_resolves_the_published_artifact(data_artifact_factory) -> None:
     path = data_artifact_factory("corpus_audit_snapshots", "corpus_audit/coverage_map.json")
-    coverage_map = audit.load_coverage_map(path)
-    assert coverage_map["metadata"]["article_count"] == len(coverage_map["articles"])
-    assert audit.classify_gap_categories(coverage_map)
+    # The published map is the #1333 core A1 smoke test, whose concepts derive from the retired plans/a1 (#10171).
+    with pytest.raises(audit.CoreA1Refused, match=r"^corpus_gaps: refused — V7 does not build or review core A1"):
+        audit.load_coverage_map(path)
 
 
 def test_load_coverage_map_reads_explicit_paths_directly(tmp_path: Path) -> None:
@@ -240,3 +240,78 @@ def test_default_cli_writes_nothing_when_the_published_map_is_absent(tmp_path: P
     with pytest.raises(paths.MissingArtifactError):
         module.main()
     assert not output.exists()
+
+
+def test_core_a1_is_refused_on_every_route(tmp_path: Path, monkeypatch, capsys) -> None:
+    """Defect class: a legacy tool reads obsolete core A1 input (#10171).
+
+    Core A1 discovery, cached A1 concepts and A1 coverage maps derive from the
+    retired plans/a1. The audit, its cache reuse, the map loader, the library
+    classifiers and renderers, and both CLIs refuse them (CLIs exit 2 with the
+    shared message), also when the A1 origin shows only in a non-kebab track, a
+    domain or a discovery path; a non-A1 map still loads and the default tracks
+    no longer include A1.
+    """
+    import json
+
+    from scripts.build.v7_build import core_a1_refusal
+    from wiki.diagnostics.corpus_gaps import classify, report
+
+    def forbidden(*_args, **_kwargs):
+        raise AssertionError("core A1 input was read")
+
+    monkeypatch.setattr(audit, "load_yaml", forbidden)
+    monkeypatch.setattr(audit, "run_codex_concept_extraction", forbidden)
+    monkeypatch.setattr(audit, "_open_readonly", forbidden)
+    expected = core_a1_refusal("a1", "all", tool="corpus_gaps")
+    a1_article = {"track": "a1", "slug": "demo", "domain": "pedagogy/a1", "concepts": []}
+    for call in (
+        lambda: audit.run_audit(["a2", "a1"]),
+        lambda: audit.iter_discovery_articles(["A1"]),
+        lambda: audit.derive_article_concepts(track="a1-v1", slug="demo", discovery_path=tmp_path / "demo.yaml"),
+        lambda: audit.build_coverage_map({"articles": {"a1/demo": a1_article}}, ["a2"]),
+        lambda: audit.derive_article_concepts(
+            track="a2", slug="demo", discovery_path=audit.CURRICULUM_ROOT / "a1" / "discovery" / "demo.yaml"
+        ),
+        lambda: audit.require_non_core_a1_payload({"articles": [{**a1_article, "track": "a2"}]}),
+        lambda: audit.require_non_core_a1_payload(
+            {"articles": [{"track": "a2", "discovery_path": "curriculum/l2-uk-en/a1/discovery/demo.yaml"}]}
+        ),
+        lambda: audit.classify_gap_categories({"articles": [a1_article]}),
+        lambda: audit.render_gap_categories_markdown({"articles": [a1_article]}, []),
+        lambda: audit.build_article_coverage_rows({"articles": [a1_article]}),
+        lambda: audit.build_presence_breakdown({"articles": [a1_article]}),
+        lambda: audit.render_a1_report_markdown({"articles": {"a1/demo": a1_article}}, {"articles": []}, []),
+    ):
+        with pytest.raises(audit.CoreA1Refused) as exc_info:
+            call()
+        assert str(exc_info.value).startswith("corpus_gaps: refused — V7 does not build or review core A1 (level ")
+    for track in ("a1/", "./a1", "a2/../a1"):  # spellings that would reach the a1 discovery directory
+        with pytest.raises(audit.CoreA1Refused, match=r"^corpus_gaps: refused — level "):
+            audit.iter_discovery_articles([track])
+        with pytest.raises(audit.CoreA1Refused, match=r"^corpus_gaps: refused — level "):
+            audit.require_non_core_a1_payload({"articles": [{"track": track}]})
+
+    a1_map = tmp_path / "a1_map.json"
+    a1_map.write_text(json.dumps({"metadata": {"tracks": ["a2"]}, "articles": [a1_article]}), encoding="utf-8")
+    a1_concepts = tmp_path / "a1_concepts.json"
+    a1_concepts.write_text(json.dumps({"articles": {"a1/demo": a1_article}}), encoding="utf-8")
+    a2_map = tmp_path / "a2_map.json"
+    a2_map.write_text(json.dumps({"metadata": {"tracks": ["a2"]}, "articles": []}), encoding="utf-8")
+    output = tmp_path / "out.md"
+    cli_cases = (
+        (audit, ["--tracks", "a1"]),
+        (classify, ["--coverage-map", str(a1_map), "--output", str(output)]),
+        (report, ["--coverage-map", str(a1_map), "--article-concepts", str(a2_map), "--output", str(output)]),
+        (report, ["--coverage-map", str(a2_map), "--article-concepts", str(a1_concepts), "--output", str(output)]),
+    )
+    for module, args in cli_cases:
+        monkeypatch.setattr(sys, "argv", [module.__name__, *args])
+        with pytest.raises(SystemExit) as exc_info:
+            module.main()
+        assert exc_info.value.code == 2
+        assert capsys.readouterr().err.strip() == expected
+    assert not output.exists()
+
+    assert audit.load_coverage_map(a2_map) == {"metadata": {"tracks": ["a2"]}, "articles": []}
+    assert "a1" not in audit.DEFAULT_TRACKS
