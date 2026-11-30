@@ -96,7 +96,7 @@ Follow the content review prompt (in `agents_extensions/shared/skills/content-re
 - `mcp__sources__search_text` for grammar verification against textbooks
 - `mcp__sources__query_r2u` for Russicism checking
 
-Produce the full content-review report with grade (A/B/C/F, or INCONCLUSIVE). Its review rules (#10665) apply `agents_extensions/shared/rules/ukrainian-linguistics.md` §8: every sourced Ukrainian error blocks (grade F), one finding per error class lists every occurrence with a source-verified correction, and an unsourced blocker is INCONCLUSIVE, which still blocks.
+Produce the full content-review report with grade (A/B/C/F, or INCONCLUSIVE). Its review rules (#10665) apply `agents_extensions/shared/rules/ukrainian-linguistics.md` §8: every sourced Ukrainian error blocks (grade F), one finding per error class lists every occurrence with a source-verified correction, an allegation the available tools do not confirm is not a blocking finding, and an unavailable required Sources check makes the review INCONCLUSIVE, which still blocks.
 
 Write to TWO locations:
 1. `curriculum/l2-uk-en/{track}/audit/{slug}-content-review.md`

@@ -47,7 +47,8 @@ If no copy matches, mark the language review INCONCLUSIVE.
 Read and follow the full content review prompt at [content-review-prompt.md](content-review-prompt.md).
 Its review rules (#10665) apply `agents_extensions/shared/rules/ukrainian-linguistics.md` §8:
 every sourced Ukrainian error blocks (grade F), one finding per error class lists every
-occurrence, and an unsourced blocker is INCONCLUSIVE, which still blocks.
+occurrence, an allegation the available tools do not confirm is not a blocking finding,
+and an unavailable required Sources check makes the review INCONCLUSIVE, which still blocks.
 
 Save a write-enabled review to `curriculum/l2-uk-en/{track}/audit/{slug}-content-review.md`.
 For a read-only review, return the report in the task response.

@@ -204,8 +204,9 @@ the stated scope and the cited sources.
   follow-up.
 - **One finding per error class**, listing every occurrence with its location, the
   source-verified correction and the tool that proves it.
-- **Unsourced is INCONCLUSIVE.** A suspected error you cannot source after the tool
-  escalation makes the verdict INCONCLUSIVE, which blocks like FAIL until re-checked.
+- **Unconfirmed is not a blocker.** A suspected error the available tools do not confirm
+  after the tool escalation is not a blocking finding. If a required Sources check is
+  unavailable, the verdict is INCONCLUSIVE, naming the missing check; it blocks like FAIL.
 - **Pedagogy** blocks when the plan contradicts its contract; preferences are MEDIUM or LOW
   follow-ups. PASS may carry tracked follow-ups.
 
