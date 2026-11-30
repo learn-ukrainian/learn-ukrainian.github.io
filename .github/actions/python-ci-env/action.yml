@@ -7,7 +7,8 @@ description: >-
   ci.yml and uv-cache-warm.yml so the install cannot drift between jobs (#9062).
   With machinery-wheel-only it only fetches the locked lu-machinery wheel and
   writes its hash-pinned requirement, for jobs that install that wheel alone: the
-  repository's one copy of the fetch.
+  repository's one copy of the fetch. With bubblewrap-package it also restores
+  (or downloads) and checks the pinned bubblewrap package for setup_bubblewrap.sh.
 inputs:
   save-cache:
     description: 'Whether to save the uv cache; diagnostic workflows must disable writes.'
@@ -26,6 +27,12 @@ inputs:
   hydrate-manifest:
     description: 'Verify the Atlas manifest; disable for jobs that only warm dependency caches.'
     default: 'true'
+  bubblewrap-package:
+    description: >-
+      'true' leaves the pinned bubblewrap .deb, checked against its pinned SHA-256, where
+      the machinery setup_bubblewrap.sh installs it from: restored from the Actions cache
+      main saves, or downloaded and checked on a miss. For jobs that run that script.
+    default: 'false'
 outputs:
   uv-cache-key:
     description: 'Exact setup-uv cache key for this runner, Python and uv.lock.'
@@ -38,6 +45,9 @@ outputs:
       Requirements file pinning the locked lu-machinery version and its uv.lock SHA-256;
       install it with --no-index --no-deps --require-hashes --find-links machinery-wheelhouse.
     value: ${{ steps.machinery-wheel.outputs.requirement }}
+  bubblewrap-cache-key:
+    description: 'Actions cache key of the pinned bubblewrap package (bubblewrap-package only).'
+    value: ${{ steps.bubblewrap-pins.outputs.cache-key }}
 
 runs:
   using: 'composite'
@@ -249,6 +259,58 @@ runs:
         uv pip install --python .venv/bin/python --no-index --no-deps --require-hashes \
           --find-links "${MACHINERY_WHEELHOUSE}" -r "${MACHINERY_REQUIREMENT}"
         .venv/bin/python packages/v4-runtime/build_assets.py
+
+    # The pinned bubblewrap package. Without it every pytest shard downloaded the .deb
+    # from Ubuntu and failed when both sources timed out. The key is the installed
+    # lu-machinery pins.txt, which names the package and its SHA-256; setup_bubblewrap.sh
+    # reads the same file from the environment's data directory.
+    - name: Locate the bubblewrap pins
+      id: bubblewrap-pins
+      if: inputs.machinery-wheel-only != 'true' && inputs.bubblewrap-package == 'true'
+      shell: bash
+      run: |
+        set -euo pipefail
+        pins="$(.venv/bin/python -I -c 'import sysconfig; print(sysconfig.get_path("data"))')/share/lu-machinery/ci/pins.txt"
+        if [ ! -f "$pins" ]; then
+          echo "::error::lu-machinery pins.txt is missing at ${pins}, so the bubblewrap package has no cache key"
+          exit 1
+        fi
+        digest="$(sha256sum -- "$pins" | cut -d' ' -f1)"
+        printf 'cache-key=ci-bubblewrap-v1-%s-%s-%s\n' "$RUNNER_OS" "$RUNNER_ARCH" "$digest" >> "$GITHUB_OUTPUT"
+
+    # Only main saves (below), so pull_request and merge_group runs read main's entry.
+    # The path is the archive setup_bubblewrap.sh reads and writes.
+    - name: Restore the pinned bubblewrap package
+      id: bubblewrap-cache
+      if: inputs.machinery-wheel-only != 'true' && inputs.bubblewrap-package == 'true'
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ runner.temp }}/release-cache/bubblewrap/archive.deb
+        key: ${{ steps.bubblewrap-pins.outputs.cache-key }}
+
+    # --package-only checks a restored archive against the pinned SHA-256 (a hit without
+    # the archive fails) or, on a miss, downloads it from Ubuntu and checks it. The job's
+    # setup_bubblewrap.sh checks the archive again before it installs bwrap.
+    - name: Verify the pinned bubblewrap package
+      if: inputs.machinery-wheel-only != 'true' && inputs.bubblewrap-package == 'true'
+      shell: bash
+      env:
+        BUBBLEWRAP_CACHE_HIT: ${{ steps.bubblewrap-cache.outputs.cache-hit }}
+      run: |
+        set -euo pipefail
+        bash "$(.venv/bin/python -I -c 'from lu_machinery.common.repo_root import machinery_path; print(machinery_path("ci/setup_bubblewrap.sh"))')" --package-only
+        echo "bubblewrap package cache hit: ${BUBBLEWRAP_CACHE_HIT:-false}"
+
+    # One small .deb, written on a miss on refs/heads/main only (uv-cache-warm.yml and
+    # the nightly schedule): the one entry every ref can read.
+    - name: Save the pinned bubblewrap package
+      if: >-
+        inputs.machinery-wheel-only != 'true' && inputs.bubblewrap-package == 'true'
+        && inputs.save-cache == 'true' && steps.bubblewrap-cache.outputs.cache-hit != 'true'
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ runner.temp }}/release-cache/bubblewrap/archive.deb
+        key: ${{ steps.bubblewrap-pins.outputs.cache-key }}
 
     # Use the same pointer key and path as deploy-pages and pytest-slow-nightly.
     # An artifact supplied by CI is already local; leave it for the loader to verify.
