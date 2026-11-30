@@ -31,6 +31,8 @@ sources:
     title: Ukrainian Lessons Podcast Premium — audio and Anki decks
     author: Anna Ohoiko
   owned-fmu-1-premium:
+    # Credit unverified (#13506): Sources holds the episode pages, whose running header gives the
+    # title; no title, imprint or credit page attests the author. Open question on the register.
     rights: owned_cite_only
     excerpts: registry_admitted
     title: 5 Minute Ukrainian, season 1 Premium
@@ -47,6 +49,8 @@ sources:
   pohribnyi-ukrainska-literaturna-vymova-1992:
     rights: owned_cite_only
   owned-yabluko-advanced:
+    # Credit unverified (#13506): Sources holds only the vocabulary lists, no title, imprint or credit
+    # page; title and author stay unattested. Open question on the register.
     rights: owned_cite_only
     title: Яблуко — advanced course (lessons 1–14)
     author: ''
@@ -76,6 +80,8 @@ sources:
     title: Пан Сирник і подвійна паска
     author: Світлана Лінинська
   owned-hto-bachyv-khomiaka:
+    # Credit unverified (#13506): Sources holds no chunk of this book; title and author stay
+    # unattested. Open question on the register.
     rights: owned_cite_only
     title: Хто бачив хом'яка
     author: ''

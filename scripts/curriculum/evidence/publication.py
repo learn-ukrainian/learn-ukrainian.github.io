@@ -455,9 +455,11 @@ class Print:
     """One planned learner print of a pack record.
 
     ``path``: ``quote`` (a step that needs a quote prints each T- record it cites, once per
-    step), ``example`` (a step that needs an example prints each EX- record it cites) or
-    ``recap`` (a recap task's ``learner_reads``). ``selection`` holds the words a recap word
-    selector prints, joined by `` / ``, instead of the whole record.
+    step), ``example`` (a step that needs an example prints each EX- record it cites),
+    ``recap`` (a recap task's ``learner_reads``) or ``activity`` (an activity's
+    ``learner_reads``, once per activity, charged to the earliest step whose ``practice``
+    links it, else the lesson's last step). ``selection`` holds the words a word selector
+    prints, joined by `` / ``, instead of the whole record.
     """
 
     lesson: str
@@ -465,6 +467,24 @@ class Print:
     ref: str
     path: str
     selection: tuple[str, ...] | None = None
+
+
+def _learner_reads(reads: Any, where: str) -> list[tuple[str, tuple[str, ...] | None]]:
+    """(ref, selected words or None) per declared learner read; a malformed list is a typed refusal."""
+    if reads is not None and not isinstance(reads, list):
+        raise ValueError(f"{codes.PUBLICATION_PLAN_UNRESOLVED}: {where} learner_reads is malformed")
+    found = []
+    for selection in reads or []:
+        read, words = (
+            (selection.get("ref"), selection.get("words")) if isinstance(selection, dict) else (selection, None)
+        )
+        if not isinstance(read, str) or (
+            isinstance(selection, dict)
+            and (not isinstance(words, list) or not all(isinstance(word, str) for word in words))
+        ):
+            raise ValueError(f"{codes.PUBLICATION_PLAN_UNRESOLVED}: {where} learner_reads is malformed")
+        found.append((read, None if words is None else tuple(words)))
+    return found
 
 
 def plan_occurrences(plan: dict) -> list[Print]:
@@ -477,13 +497,16 @@ def plan_occurrences(plan: dict) -> list[Print]:
         isinstance(lesson, dict)
         and isinstance(lesson.get("steps") or [], list)
         and all(isinstance(step, dict) for step in lesson.get("steps") or [])
+        and isinstance(lesson.get("activities") or [], list)
+        and all(isinstance(activity, dict) for activity in lesson.get("activities") or [])
         for lesson in lessons
     ):
-        raise ValueError(f"{codes.PUBLICATION_PLAN_UNRESOLVED}: plan lessons or steps are malformed")
+        raise ValueError(f"{codes.PUBLICATION_PLAN_UNRESOLVED}: plan lessons, steps or activities are malformed")
     found = []
     for index, lesson in enumerate(lessons, 1):
         lesson_key = str(lesson.get("n", index))
-        for step in lesson.get("steps") or []:
+        steps = lesson.get("steps") or []
+        for step in steps:
             step_id = str(step.get("id", ""))
             cited = [*(step.get("evidence") or []), *(step.get("explains") or []), step.get("ref")]
             needs = step.get("needs") or []
@@ -493,18 +516,19 @@ def plan_occurrences(plan: dict) -> list[Print]:
                         found.append(Print(lesson_key, step_id, ref, path))
             task = step.get("task")
             reads = task.get("learner_reads") if isinstance(task, dict) else None
-            if reads is not None and not isinstance(reads, list):
-                raise ValueError(f"{codes.PUBLICATION_PLAN_UNRESOLVED}: {step_id} learner_reads is malformed")
-            for selection in reads or []:
-                read, words = (
-                    (selection.get("ref"), selection.get("words")) if isinstance(selection, dict) else (selection, None)
-                )
-                if not isinstance(read, str) or (
-                    isinstance(selection, dict)
-                    and (not isinstance(words, list) or not all(isinstance(word, str) for word in words))
-                ):
-                    raise ValueError(f"{codes.PUBLICATION_PLAN_UNRESOLVED}: {step_id} learner_reads is malformed")
-                found.append(Print(lesson_key, step_id, read, "recap", None if words is None else tuple(words)))
+            for read, words in _learner_reads(reads, step_id):
+                found.append(Print(lesson_key, step_id, read, "recap", words))
+        for activity in lesson.get("activities") or []:
+            activity_id = activity.get("id")
+            # The activity renders once, however many steps link it (review gate C21's step rule).
+            linked = (
+                str(step.get("id", ""))
+                for step in steps
+                if isinstance(step.get("practice"), list) and activity_id in step["practice"]
+            )
+            step_id = next(linked, str(steps[-1].get("id", "")) if steps else "")
+            for read, words in _learner_reads(activity.get("learner_reads"), f"activity {activity_id}"):
+                found.append(Print(lesson_key, step_id, read, "activity", words))
     return found
 
 
@@ -851,7 +875,7 @@ def lesson_print_errors(
     """Every check a module's or lesson's planned prints need, as (usages, [(step, typed message)]).
 
     Quote-need prints keep their per-step ``quote_attribution`` check at the caller; this adds
-    the right of every recap print of a text record, the owned-excerpt admission of every
+    the right of every recap or activity print of a text record, the owned-excerpt admission of every
     other print, the lesson budgets and the combined-tree course caps (``replaces`` is the
     caller's own module or lesson). A malformed plan is one typed refusal.
     """
@@ -862,7 +886,7 @@ def lesson_print_errors(
     quoted = quoted_records(plan)
     found: dict[tuple[str, str], None] = {}
     for item in prints:
-        if item.path == "recap" and item.ref in texts and item.ref not in quoted:
+        if item.path in {"recap", "activity"} and item.ref in texts and item.ref not in quoted:
             try:
                 quote_attribution(texts[item.ref], registry, repo_root=repo_root)
             except ValueError as exc:
@@ -870,7 +894,7 @@ def lesson_print_errors(
     usages, refused = measure(module, prints, texts, registry, examples, repo_root=repo_root)
     for item, message in refused:
         # Only a quote-need print's refusal is already reported, by the caller's per-step check;
-        # the same record's recap or example print keeps its own refusal (a word selection over the limit).
+        # the same record's recap, activity or example print keeps its own refusal (a word selection over the limit).
         if item.path != "quote":
             found[item.step, message] = None
     step = usages[0].step if usages else ""
