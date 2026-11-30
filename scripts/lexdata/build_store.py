@@ -10,7 +10,7 @@ One build makes one new, self-contained generation file and swaps it in:
 3. The connection is closed, no ``-wal``/``-shm``/``-journal`` sidecar may
    remain, and the file is fsynced.
 4. The current published generation is copied with the SQLite online backup
-   API to ``data/lexdata/backups/`` (two kept; the oldest goes only after the
+   API to ``data/lexdata/backups/`` (one kept; the oldest goes only after the
    new copy passes ``integrity_check``).
 5. ``os.replace`` swaps the temp file into ``data/lexdata.db`` and both
    directories are fsynced. Nothing is written to either file afterwards.
@@ -26,7 +26,8 @@ parsers get ``open_readonly`` handles, and the build connection ATTACHes the
 same validated files with ``mode=ro`` URIs for the L2 stage. Every source's
 selection snapshot is taken before any source is read and must be unchanged,
 together with the L2 stage's identity-store fingerprints, at the publication
-barrier immediately before the swap (§6.6); unrelated L0 writes are allowed.
+barrier immediately before the swap (§6.6). Sources must also match its
+published receipt before reads and at the publication barrier.
 
 SQLite temp files (``temp_store=FILE``) go to ``data/lexdata/tmp`` (§9). The
 build pins that directory itself and proves it with a forced temp-file probe
@@ -52,11 +53,11 @@ from typing import Any
 
 from lu_machinery.common.repo_root import main_checkout_root
 from lu_machinery.lib.readonly_sqlite import import_named_module, open_readonly
-from lu_machinery.storage import topology
+from lu_machinery.storage import generations, topology
 
 from scripts.lexdata import generation as gen_reader
 from scripts.lexdata import transforms, verify
-from scripts.lexdata.canonical import canonical_json, sha256_canonical, sha256_text
+from scripts.lexdata.canonical import canonical_json, sha256_canonical, sha256_file, sha256_text
 from scripts.lexdata.derive import derive_leaf
 from scripts.lexdata.l2_stage import L2Stage, PendingResolverStage
 from scripts.lexdata.records import ParsedUnit, SourceAdapter, UnitInput
@@ -64,7 +65,8 @@ from scripts.lexdata.schema import FULL_DDL, GENERATION_SCHEMA_VERSION, L1_SCHEM
 
 STORE_NAME = "lexdata.db"
 WORK_DIR = "lexdata"
-BACKUPS_KEPT = 2
+BACKUPS_KEPT = 1
+MIN_FREE_BYTES = 15_000_000_000
 GiB = 1024 ** 3
 
 
@@ -79,6 +81,7 @@ class BuildRefused(RuntimeError):
 @dataclass(frozen=True)
 class WriterTarget:
     data_dir: Path
+    fixture: bool = False
 
     @property
     def published(self) -> Path:
@@ -145,7 +148,7 @@ def writer_target(repository_root: Path | None = None, *, test_data_dir: Path | 
         _refuse_symlinks([data_dir])
     if not data_dir.is_dir():
         raise BuildRefused("data_dir_missing")
-    target = WriterTarget(data_dir)
+    target = WriterTarget(data_dir, fixture=test_data_dir is not None)
     _refuse_symlinks([target.work_dir, target.published, target.tmp_dir, target.reports_dir, target.backups_dir])
     if topology.store_locality(data_dir.resolve()) != "local":
         raise BuildRefused(f"locality_{topology.store_locality(data_dir.resolve())}")
@@ -156,8 +159,8 @@ def writer_target(repository_root: Path | None = None, *, test_data_dir: Path | 
 class Admission:
     """§9 budgets. A run refuses to start below peak + reserve and aborts below reserve."""
 
-    peak_budget_bytes: int = 8_500_000_000
-    reserve_bytes: int = 20_000_000_000
+    peak_budget_bytes: int = 30_000_000_000
+    reserve_bytes: int = MIN_FREE_BYTES
     rss_cap_bytes: int = 2 * GiB
     batch_rows: int = 5000
 
@@ -212,12 +215,6 @@ class BuildResult:
     verify_receipt: dict[str, Any]
     peak_rss_bytes: int
     backup: Path | None = None
-
-
-@dataclass
-class _Ids:
-    unit: int = 1
-    item: int = 1
 
 
 @dataclass
@@ -408,6 +405,41 @@ def _resolve_stores(names: Iterable[str], repository_root: Path | None,
     return paths
 
 
+def _sources_content(paths: Mapping[str, Path], *, fixture: bool) -> str | None:
+    """Authenticate the selected Sources file before reads and again before publication."""
+    path = paths.get("sources")
+    if path is None or (fixture and not generations.receipt_path(path).exists()):
+        return None
+    try:
+        receipt = generations.read_receipt(path)
+        if (
+            not isinstance(receipt, dict)
+            or receipt.get("schema") != generations.RECEIPT_SCHEMA
+            or receipt.get("state") != "published"
+            or receipt.get("generation") != path.name
+        ):
+            raise BuildRefused("sources_receipt_invalid")
+        before = path.stat()
+        if receipt.get("size_bytes") != before.st_size:
+            raise BuildRefused("sources_receipt_size_mismatch")
+        digest = sha256_file(path)
+        # A hot journal or nonempty WAL can expose rows outside the hashed file.
+        for suffix in ("-wal", "-journal"):
+            sidecar = Path(f"{path}{suffix}")
+            if sidecar.exists() and sidecar.stat().st_size:
+                raise BuildRefused("sources_uncheckpointed_journal")
+        after = path.stat()
+        if (before.st_ino, before.st_mtime_ns, before.st_ctime_ns, before.st_size) != (
+            after.st_ino, after.st_mtime_ns, after.st_ctime_ns, after.st_size
+        ):
+            raise BuildRefused("sources_file_changed_during_receipt_check")
+        if digest != receipt.get("sha256"):
+            raise BuildRefused("sources_receipt_sha256_mismatch")
+        return digest
+    except (OSError, ValueError):
+        raise BuildRefused("sources_receipt_unreadable") from None
+
+
 def _previous(target: WriterTarget) -> dict[str, Any] | None:
     """Meta of the published generation, or None when there is none to reuse."""
     if not target.published.is_file():
@@ -415,21 +447,30 @@ def _previous(target: WriterTarget) -> dict[str, Any] | None:
     conn = open_readonly(target.published)
     try:
         meta = gen_reader.read_meta(conn)
+        if meta is None or meta.get("status") != "published":
+            raise BuildRefused("published_meta_missing")
+        if meta.get("generation_schema_version") != GENERATION_SCHEMA_VERSION:
+            raise BuildRefused("published_schema_incompatible")
+        manifest = meta["input_manifest"]
+        if (not {"sources", "stores"} <= manifest.keys()
+                or sha256_canonical(manifest) != meta["input_manifest_sha256"]):
+            raise BuildRefused("published_manifest_mismatch")
+        digest = verify.logical_sha256(conn, manifest, meta["l1_transform_digests"],
+                                       meta["store_fingerprints"], meta["resolver_version"])
+        if digest != meta["logical_sha256"]:
+            raise BuildRefused("published_logical_sha256_mismatch")
+        return meta
     except gen_reader.MetaMalformed:
-        # Carry-forward reads this meta; a silent fresh start would drop adjudications.
+        # A silent fresh start would drop adjudications.
         raise BuildRefused("published_meta_malformed") from None
     finally:
         conn.close()
-    if meta is None or meta.get("status") != "published":
-        return None
-    return meta
 
 
 def _insert_parsed(run: _Run, parsed: ParsedUnit, *, digest: str, spec: transforms.SourceSpec,
-                   parser_version: str, ids: _Ids) -> None:
+                   parser_version: str) -> None:
     conn, unit = run.conn, parsed.unit
-    unit_id = ids.unit
-    ids.unit += 1
+    unit_id = verify.source_row_id("unit", unit.source_id, unit.l0_locator)
     conn.execute(
         "INSERT INTO l1_source_unit (unit_id, source_id, l0_locator, unit_input_fingerprint, l1_transform_digest, "
         "unit_kind, parent_l0_locator) VALUES (?, ?, ?, ?, ?, ?, ?)",
@@ -445,8 +486,7 @@ def _insert_parsed(run: _Run, parsed: ParsedUnit, *, digest: str, spec: transfor
     for item in parsed.ordered_items():
         fields = derive_leaf(unit, item, normalizer=run.binding.normalizer.impl, rights_class=spec.rights_class,
                              importer_version=f"{spec.parser_id}/{parser_version}")
-        item_id = ids.item
-        ids.item += 1
+        item_id = verify.source_row_id("item", fields["item_key"])
         item_ids[item.local_id] = item_id
         conn.execute(
             "INSERT INTO l1_lex_item (item_id, unit_id, item_key, line_no, span_start, span_end, parent_item_id, "
@@ -495,7 +535,7 @@ def _copy_unit(run: _Run, prev_unit_id: int) -> None:
 
 
 def _build_source(run: _Run, adapter: SourceAdapter, spec: transforms.SourceSpec, l0: Mapping[str, Any],
-                  start: Any, digest: str, has_prev: bool, ids: _Ids) -> dict[str, Any]:
+                  start: Any, digest: str, has_prev: bool) -> dict[str, Any]:
     parser = run.binding.parsers[spec.parser_id]
     counts: Counter[str] = Counter()
     seen: list[str] = []
@@ -515,7 +555,7 @@ def _build_source(run: _Run, adapter: SourceAdapter, spec: transforms.SourceSpec
             parsed = adapter.parse(unit)
             if not isinstance(parsed, ParsedUnit) or parsed.unit != unit:
                 raise BuildRefused(f"adapter_parse_mismatch:{spec.source_id}")
-            _insert_parsed(run, parsed, digest=digest, spec=spec, parser_version=parser.version, ids=ids)
+            _insert_parsed(run, parsed, digest=digest, spec=spec, parser_version=parser.version)
             counts["reparsed"] += 1
             counts["new" if prev is None else "transform_changed" if prev[2] != digest else "input_changed"] += 1
         run.checkpoint()
@@ -649,6 +689,8 @@ def build(
 ) -> BuildResult:
     """Build, verify and publish one generation. Raises ``BuildRefused`` on any stop."""
     admission = admission or Admission()
+    if any(transforms.excluded_phase1_source(source_id) for source_id in binding.sources):
+        raise BuildRefused("phase1_source_excluded")
     transforms.assert_registry_closed(binding)
     stage = l2_stage or PendingResolverStage()
     sources = sorted(binding.sources)
@@ -662,13 +704,20 @@ def build(
 
     with build_lock(target), ExitStack() as stack:
         _remove_stale_temps(target)
-        if shutil.disk_usage(target.data_dir).free < admission.peak_budget_bytes + admission.reserve_bytes:
+        previous_size = target.published.stat().st_size if target.published.is_file() else 0
+        peak_budget = max(admission.peak_budget_bytes, 3 * previous_size)
+        if not target.fixture and admission.reserve_bytes < MIN_FREE_BYTES:
+            raise BuildRefused("disk_reserve_below_phase1_minimum")
+        if shutil.disk_usage(target.data_dir).free < peak_budget + admission.reserve_bytes:
             raise BuildRefused("disk_admission_refused")
         target.tmp_dir.mkdir(exist_ok=True)
         _refuse_symlinks([target.tmp_dir])
         stack.enter_context(pinned_sqlite_temp_dir(target.tmp_dir))
-        store_paths = _resolve_stores([s for a in adapters.values() for s in a.stores] + list(stage.stores),
-                                      repository_root, stores)
+        store_names = {s for adapter in adapters.values() for s in adapter.stores} | set(stage.stores)
+        if not target.fixture:
+            store_names.add("sources")
+        store_paths = _resolve_stores(store_names, repository_root, stores)
+        upstream_sha = _sources_content(store_paths, fixture=target.fixture)
         l0 = {}
         for name, path in store_paths.items():
             l0[name] = open_readonly(path)
@@ -689,13 +738,10 @@ def build(
             for name, path in store_paths.items():
                 run.conn.execute(f"ATTACH DATABASE ? AS src_{name}", (_ro_uri(path),))
             has_prev = prev_meta is not None
-            ids = _Ids()
             if has_prev:
                 run.conn.execute("ATTACH DATABASE ? AS prev", (_ro_uri(target.published),))
-                ids.unit = run.conn.execute("SELECT coalesce(max(unit_id), 0) + 1 FROM prev.l1_source_unit").fetchone()[0]
-                ids.item = run.conn.execute("SELECT coalesce(max(item_id), 0) + 1 FROM prev.l1_lex_item").fetchone()[0]
             per_source = {source_id: _build_source(run, adapters[source_id], binding.sources[source_id], l0,
-                                                   starts[source_id], digests[source_id], has_prev, ids)
+                                                   starts[source_id], digests[source_id], has_prev)
                           for source_id in sources}
             run.conn.execute(
                 "UPDATE l1_source_unit SET parent_unit_id = (SELECT p.unit_id FROM l1_source_unit p "
@@ -715,9 +761,13 @@ def build(
             store_fingerprints = dict(stage.store_fingerprints(l0))
             adjudication_states = _link_and_adjudicate(run, stage, has_prev, adjudications)
             input_manifest = {
-                "sources": {s: {"parser_id": binding.sources[s].parser_id, **per_source[s]["snapshot"]}
-                            for s in sources},
+                "sources": {
+                    s: {"parser_id": binding.sources[s].parser_id, **per_source[s]["snapshot"],
+                        "selected_rows_sha256": verify.selected_rows_sha256(run.conn, s)}
+                    for s in sources
+                },
                 "stores": sorted(store_paths),
+                "sources_file_sha256": upstream_sha,
                 "adjudication_inputs": len(adjudications),
                 "previous_generation": None if prev_meta is None else prev_meta["generation"],
             }
@@ -726,7 +776,7 @@ def build(
                                     for s, d in sorted(per_source.items())},
                         "dropped_sources": dropped_sources, "adjudications": adjudication_states}
             run.conn.execute(
-                "INSERT INTO meta VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'candidate', NULL)",
+                "INSERT INTO meta VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'candidate', NULL, NULL)",
                 (generation_id, seq, GENERATION_SCHEMA_VERSION, L1_SCHEMA_VERSION, created.isoformat(),
                  canonical_json(input_manifest), sha256_canonical(input_manifest), canonical_json(manifests),
                  canonical_json(digests), canonical_json(normalizer_manifest),
@@ -744,9 +794,10 @@ def build(
             _write_report(target, f"verify-{generation_id}.json", receipt)
             if not report.ok:
                 raise BuildRefused("verify_failed")
+            logical_sha = report.counts["logical_sha256"]
             with run.conn:
-                run.conn.execute("UPDATE meta SET status = 'published', verify_receipt_sha256 = ? "
-                                 "WHERE singleton = 1", (report.receipt_sha256(),))
+                run.conn.execute("UPDATE meta SET status = 'published', verify_receipt_sha256 = ?, logical_sha256 = ? "
+                                 "WHERE singleton = 1", (report.receipt_sha256(), logical_sha))
             # Step 3: self-contained file, no sidecar, synced.
             if run.conn.execute("PRAGMA journal_mode").fetchone()[0] != "delete":
                 raise BuildRefused("journal_mode_not_delete")
@@ -755,13 +806,23 @@ def build(
             if any(path.exists() for path in _sidecars(tmp)):
                 raise BuildRefused("sidecar_remains")
             _fsync_path(tmp)
+            if not target.fixture and 3 * tmp.stat().st_size > peak_budget:
+                raise BuildRefused("disk_peak_budget_below_three_times_store")
+            artifact_sha = sha256_file(tmp)
             _write_report(target, f"build-{generation_id}.json", {
+                "artifact_sha256": artifact_sha, "logical_sha256": logical_sha,
                 "generation": generation_id, "diff": run.diff, "verify_receipt_sha256": report.receipt_sha256(),
                 "peak_rss_bytes": run.peak_rss, "size_bytes": tmp.stat().st_size, "status": "verified_pre_swap"})
             # Step 4: back up the current published generation.
             backup = _backup_published(target, prev_meta["generation"]) if prev_meta else None
             # Publication barrier (§6.6, §9): after the last L0 read, before the swap.
             _assert_inputs_unchanged(adapters, l0, starts, stage, store_fingerprints)
+            if _resolve_stores(store_names, repository_root, stores) != store_paths:
+                raise BuildRefused("input_store_selection_changed")
+            if _sources_content(store_paths, fixture=target.fixture) != upstream_sha:
+                raise BuildRefused("sources_receipt_drift")
+            if shutil.disk_usage(target.data_dir).free < admission.reserve_bytes:
+                raise BuildRefused("disk_reserve_reached")
             assert_sqlite_temp_dir(target.tmp_dir)
             # Step 5: atomic swap; nothing is written to either file after it.
             if tmp.stat().st_dev != target.data_dir.stat().st_dev:

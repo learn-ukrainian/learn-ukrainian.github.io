@@ -6,6 +6,7 @@ import fcntl
 import os
 import sqlite3
 from contextlib import closing
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -158,7 +159,7 @@ def test_backups_use_the_online_api_and_rotate(harness) -> None:
     backups = sorted(harness.target.backups_dir.glob("lexdata-*.db"))
     assert len(backups) == build_store.BACKUPS_KEPT
     assert results[0].backup is None and results[1].backup is not None
-    assert {b.name.split("-")[1] for b in backups} == {r.generation.split("-")[0] for r in results[1:3]}
+    assert {b.name.split("-")[1] for b in backups} == {r.generation.split("-")[0] for r in results[-2:-1]}
     with closing(open_readonly(backups[-1])) as conn:
         assert conn.execute("PRAGMA integrity_check").fetchone() == ("ok",)
         assert generation.read_meta(conn)["status"] == "published"
@@ -363,7 +364,7 @@ def test_reader_reports_unpublished_and_missing(harness, tmp_path) -> None:
     from scripts.lexdata.schema import FULL_DDL
     candidate = make_sqlite(tmp_path / "candidate.db", FULL_DDL, [(
         "INSERT INTO meta VALUES (1, 'g1', 1, '1', '1', 't', '{}', 'x', '{}', '{}', '{}', 'x', '{}', 'r', '{}', "
-        "'candidate', NULL)", ())])
+        "'candidate', NULL, NULL)", ())])
     assert generation.open_generation(candidate) == generation.Unavailable("lexdata_unpublished", "g1")
     assert generation.open_generation(tmp_path / "absent.db") == generation.Unavailable("lexdata_unavailable")
     empty = make_sqlite(tmp_path / "empty.db", "CREATE TABLE x (y);")
@@ -437,4 +438,30 @@ def test_temp_dir_lost_mid_build_refuses_publication(harness) -> None:
 
     with pytest.raises(build_store.BuildRefused, match="sqlite_tmpdir_outside_budget"):
         harness.build(stage=RemovesTmpDir())
+    assert not harness.target.published.exists()
+
+def test_clean_and_incremental_builds_give_the_same_logical_digest(harness, tmp_path) -> None:
+    """An incremental build can drift from a clean build after rows change."""
+    harness.build()
+    mutate_sqlite(harness.sources_path, "DELETE FROM fixture_words WHERE id = 1")
+    mutate_sqlite(harness.sources_path, "UPDATE fixture_words SET word = 'мама' WHERE id = 3")
+    mutate_sqlite(harness.sources_path, "INSERT INTO fixture_words VALUES (10, 'тато')")
+    oracle = tmp_path / "clean"
+    (oracle / "scripts").mkdir(parents=True)
+    (oracle / "data").mkdir()
+    clean_harness = type(harness)(oracle, harness.sources_path)
+    for _ in range(2):  # First with a delta, then with identical upstream inputs.
+        incremental = harness.build()
+        clean = clean_harness.build()
+        assert incremental.diff["sources"][FIXTURE_SOURCE]["reused_units"] > 0
+        assert incremental.verify_receipt["counts"]["logical_sha256"] == clean.verify_receipt["counts"]["logical_sha256"]
+
+
+def test_sum11_is_rejected_as_a_phase1_input(harness) -> None:
+    """The Soviet normative dictionary must never enter phase 1."""
+    binding = fixture_binding()
+    for source_id in ("sum11", "SUM-11", "sum_11", "pravopys", "pravopys_2019"):
+        excluded = replace(binding.sources[FIXTURE_SOURCE], source_id=source_id)
+        with pytest.raises(build_store.BuildRefused, match="phase1_source_excluded"):
+            harness.build(binding=replace(binding, sources={source_id: excluded}))
     assert not harness.target.published.exists()

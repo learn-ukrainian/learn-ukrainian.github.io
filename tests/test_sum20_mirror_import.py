@@ -20,6 +20,7 @@ from lu_machinery.storage import generations
 
 from scripts.ingest import sum20_mirror_import as importer
 from scripts.lexdata import generation, transforms
+from scripts.lexdata.canonical import sha256_canonical
 from scripts.lexicon import sum20_lookup
 from scripts.lexicon.sum20_store import Sum20StoreError
 from scripts.wiki import sources_db, sum20_mirror
@@ -418,6 +419,11 @@ def test_lexdata_official_rows_still_get_mirror_rows_from_sources(store, monkeyp
             "VALUES (30, 'берег', 'БЕРЕГ', 'БЕРЕГ', '', 'Different lexdata text.', 'u', 'f', 'd', ?)",
             (PARSER_VERSION,),
         )
+        digest = "a" * 64
+        manifest = {"sources": {
+            source_id: {"digest": digest, "selected_rows_sha256": digest}
+            for source_id in transforms.DEFAULT_BINDING.sources
+        }, "stores": []}
         meta = {
             "singleton": 1,
             "generation": "fixture",
@@ -425,10 +431,13 @@ def test_lexdata_official_rows_still_get_mirror_rows_from_sources(store, monkeyp
             "generation_schema_version": __import__("scripts.lexdata.schema", fromlist=["x"]).GENERATION_SCHEMA_VERSION,
             "normalizer_digest": transforms.normalizer_digest(transforms.DEFAULT_BINDING),
             "l1_transform_digests": json.dumps(generation.current_transform_digests(transforms.DEFAULT_BINDING)),
+            "input_manifest": json.dumps(manifest),
+            "input_manifest_sha256": sha256_canonical(manifest),
+            "logical_sha256": digest,
+            "verify_receipt_sha256": digest,
             **{
                 key: "{}"
                 for key in (
-                    "input_manifest",
                     "transform_manifest",
                     "normalizer_manifest",
                     "store_fingerprints",

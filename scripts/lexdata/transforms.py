@@ -191,6 +191,10 @@ def _shared_components(binding: TransformBinding) -> dict[str, Any]:
     }
 
 
+def excluded_phase1_source(source_id: str) -> bool:
+    return source_id.lower() in schema.PHASE1_EXCLUDED_SOURCES
+
+
 def source_spec(source_id: str, binding: TransformBinding = DEFAULT_BINDING) -> SourceSpec:
     try:
         return binding.sources[source_id]

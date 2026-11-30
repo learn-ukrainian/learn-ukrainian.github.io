@@ -11,18 +11,20 @@ from __future__ import annotations
 import json
 import unicodedata
 from collections import Counter
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping
 from dataclasses import dataclass, field
+from hashlib import sha256
 from typing import Any
 
 from scripts.lexdata import rule_tables, transforms
-from scripts.lexdata.canonical import canonical_json, sha256_canonical
+from scripts.lexdata.canonical import canonical_json, is_sha256_hex, sha256_canonical
 from scripts.lexdata.derive import row_sha256
 from scripts.lexdata.generation import MetaMalformed, read_meta
 from scripts.lexdata.normalize import ENTITY_RE, letter_script
 from scripts.lexdata.records import L0Row, UnitInput
+from scripts.lexdata.schema import GENERATION_SCHEMA_VERSION
 
-VERIFY_VERSION = "1"
+VERIFY_VERSION = "2"
 _FETCH = 5000
 
 
@@ -62,6 +64,54 @@ def _scalar(conn: Any, sql: str, params: tuple[Any, ...] = ()) -> Any:
     return conn.execute(sql, params).fetchone()[0]
 
 
+# Each ORDER BY is the full primary key. Hash in place so lookup tables need
+# no second materialization in memory.
+_LOGICAL_TABLES = {
+    "l1_source_unit": "unit_id",
+    "l1_unit_input": "unit_id, l0_row_locator",
+    "l1_line": "unit_id, line_no",
+    "l1_unit_disposition": "unit_id",
+    "l1_lex_item": "item_id",
+    "l1_sense": "item_id, sense_no",
+    "l1_example": "item_id, ex_no",
+    "l1_verb_form": "item_id, form_no",
+    "l1_government": "item_id, gov_no",
+    "l2_link": "link_id",
+    "l2_candidate": "link_id, lexeme_id",
+    "l2_adjudication": "adjudication_id",
+}
+
+
+def source_row_id(kind: str, *identity: str) -> int:
+    """Fit a source-native identity into SQLite's positive signed row ID space."""
+    return int(sha256_canonical([kind, *identity])[:16], 16) >> 1 or 1
+
+
+def selected_rows_sha256(conn: Any, source_id: str) -> str:
+    """Hash contributing record identities and fingerprints in source order."""
+    digest = sha256()
+    for row in _rows(
+        conn, "SELECT u.l0_locator, i.l0_row_locator, i.l0_row_fingerprint "
+              "FROM l1_source_unit u JOIN l1_unit_input i USING (unit_id) WHERE u.source_id = ? "
+              "ORDER BY u.l0_locator, i.l0_row_locator", (source_id,),
+    ):
+        digest.update((canonical_json(row) + "\n").encode())
+    return digest.hexdigest()
+
+
+def logical_sha256(conn: Any, inputs: Mapping[str, Any], transforms_by_source: Mapping[str, str],
+                   store_fingerprints: Mapping[str, str], resolver_version: str) -> str:
+    """Hash lookup contents and authoritative input pins, independent of publication history."""
+    header = [GENERATION_SCHEMA_VERSION, inputs["sources"], inputs["stores"],
+              transforms_by_source, store_fingerprints, resolver_version]
+    digest = sha256((canonical_json(header) + "\n").encode())
+    for table, order in _LOGICAL_TABLES.items():
+        digest.update((canonical_json(table) + "\n").encode())
+        for row in _rows(conn, f"SELECT * FROM {table} ORDER BY {order}"):
+            digest.update((canonical_json(row) + "\n").encode())
+    return digest.hexdigest()
+
+
 def candidate_set_sha256(conn: Any, link_id: int) -> str:
     """§5.4: hash of each surviving candidate's lexeme id, eligibility and entry fingerprint."""
     survivors = sorted(
@@ -96,6 +146,10 @@ def _check_l1(conn: Any, report: VerifyReport, meta: dict[str, Any], binding: tr
             conn, "SELECT unit_id, source_id, l0_locator, unit_input_fingerprint, l1_transform_digest, unit_kind, "
                   "parent_l0_locator, parent_unit_id FROM l1_source_unit ORDER BY unit_id"):
         units_by_source[source_id] += 1
+        if transforms.excluded_phase1_source(source_id):
+            v["phase1_source_excluded"] += 1
+        if unit_id != source_row_id("unit", source_id, locator):
+            v["l1_unit_id_mismatch"] += 1
         if digests.get(source_id) != digest:
             v["l1_unit_transform_digest_mismatch"] += 1
         if parent_loc is not None and parent_id is None:
@@ -120,19 +174,34 @@ def _check_l1(conn: Any, report: VerifyReport, meta: dict[str, Any], binding: tr
     for source_id, spec in binding.sources.items():
         if spec.expected_units is not None and units_by_source.get(source_id, 0) != spec.expected_units:
             v["l1_denominator_mismatch"] += 1
+    selections = meta["input_manifest"].get("sources")
+    if not isinstance(selections, dict) or set(selections) != set(digests):
+        v["meta_source_selections_invalid"] += 1
+    else:
+        for source_id, selection in selections.items():
+            if (
+                not isinstance(selection, dict)
+                or not is_sha256_hex(selection.get("digest"))
+                or selection.get("selected_rows_sha256") != selected_rows_sha256(conn, source_id)
+            ):
+                v["meta_source_selection_digest_mismatch"] += 1
+            if transforms.excluded_phase1_source(source_id):
+                v["phase1_source_excluded"] += 1
     for source_id in units_by_source:
         if source_id not in digests:
             v["l1_source_without_digest"] += 1
 
     leaves = accepted = refused = 0
     for (raw_span, surface, ks, ku, kf, case, grammar, marker, flags, repairs, refusal, rights,
-         stored_sha, member_index, role, parent_key) in _rows(
+         stored_sha, member_index, role, parent_key, item_id, item_key) in _rows(
             conn, "SELECT i.raw_span, i.surface, i.key_stressed, i.key_unstressed, i.key_fold, "
                   "i.case_signal, i.grammar_parsed, i.homonym_marker, i.norm_flags, i.proposed_repairs, "
-                  "i.refusal_code, i.rights_class, i.row_sha256, i.member_index, i.role, p.item_key "
+                  "i.refusal_code, i.rights_class, i.row_sha256, i.member_index, i.role, p.item_key, i.item_id, i.item_key "
                   "FROM l1_lex_item i LEFT JOIN l1_lex_item p ON p.item_id = i.parent_item_id "
                   "ORDER BY i.item_id"):
         leaves += 1
+        if item_id != source_row_id("item", item_key):
+            v["l1_item_id_mismatch"] += 1
         if surface != unicodedata.normalize("NFC", surface):
             v["l1_surface_not_nfc"] += 1
         if not rights:
@@ -240,6 +309,9 @@ def verify_generation(conn: Any, *, binding: transforms.TransformBinding = trans
     if meta is None:
         v["meta_missing"] += 1
         return report
+    if meta.get("generation_schema_version") != GENERATION_SCHEMA_VERSION:
+        v["meta_generation_schema_version_mismatch"] += 1
+        return report
     if expect_status is not None and meta["status"] != expect_status:
         v["meta_status_unexpected"] += 1
     if meta["normalizer_digest"] != transforms.normalizer_digest(binding):
@@ -254,6 +326,16 @@ def verify_generation(conn: Any, *, binding: transforms.TransformBinding = trans
             v["meta_transform_manifest_mismatch"] += 1
     _check_l1(conn, report, meta, binding)
     _check_l2(conn, report)
+    if "sources" in meta["input_manifest"] and "stores" in meta["input_manifest"]:
+        digest = logical_sha256(conn, meta["input_manifest"], meta["l1_transform_digests"],
+                                meta["store_fingerprints"], meta["resolver_version"])
+        report.counts["logical_sha256"] = digest
+        if meta["status"] == "published" and digest != meta["logical_sha256"]:
+            v["logical_sha256_mismatch"] += 1
+    else:
+        v["meta_input_manifest_incomplete"] += 1
+    if meta["status"] == "published" and report.ok and meta["verify_receipt_sha256"] != report.receipt_sha256():
+        v["verify_receipt_sha256_mismatch"] += 1
     return report
 
 
