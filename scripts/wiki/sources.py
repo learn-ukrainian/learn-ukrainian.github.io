@@ -18,13 +18,14 @@ _KEBAB_NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
 def core_a1_refusal_for(names: Iterable[str], *, tool: str) -> str | None:
-    """Return the shared core-A1 refusal when any of ``names`` is core A1, else None (#10171).
+    """Return the shared core-A1 refusal when any directory name is core A1, else None (#10171).
 
-    ``names`` are track names or the directory names of a path below a wiki or
-    curriculum root. Each lowercase kebab-case name goes through V7's
+    ``names`` are directory names of a resolved path (``dir_names_below``) or of
+    a wiki domain. Each lowercase kebab-case name goes through V7's
     ``core_a1_refusal``, so ``a1`` and manifest aliases of it such as ``a1-v1``
-    are refused with the same message. Other names (``.reviews``, ``l2-uk-en``,
-    seminar tracks) are not levels and pass.
+    are refused with the same message. Other names (``.reviews``, ``_archive``,
+    ``l2-uk-en``, seminar tracks) are not levels and pass. Track and slug
+    arguments use ``core_a1_track_refusal`` instead, which refuses non-kebab input.
     """
     from scripts.build.v7_build import core_a1_refusal
 
@@ -35,6 +36,19 @@ def core_a1_refusal_for(names: Iterable[str], *, tool: str) -> str | None:
             if refusal is not None:
                 return refusal
     return None
+
+
+def core_a1_track_refusal(track: str, *, tool: str, slug: str = "all") -> str | None:
+    """Return the shared refusal for a track (and slug) argument, else None (#10171).
+
+    This is V7's ``core_a1_refusal`` unchanged: core A1 and its aliases are refused,
+    and so is any track or slug that is not plain kebab-case (``a1/``, ``./a1``,
+    ``a2/../a1``, a slug of ``../a1/x``), because the readers join both into paths.
+    """
+    from scripts.build.v7_build import core_a1_refusal
+
+    refusal: str | None = core_a1_refusal(str(track), str(slug), tool=tool)
+    return refusal
 
 
 def dir_names_below(path: Path, root: Path) -> tuple[str, ...]:
@@ -58,9 +72,39 @@ class CoreA1Refused(ValueError):
     """A wiki or retrieval tool was asked to read retired core A1 input (#10171)."""
 
 
-def require_non_core_a1(names: Iterable[str], *, tool: str) -> None:
-    """Raise ``CoreA1Refused`` with the shared refusal when any of ``names`` is core A1."""
-    refusal = core_a1_refusal_for(names, tool=tool)
+if __name__ != "scripts.wiki.sources":
+    # With scripts/ on sys.path this file also loads as ``wiki.sources``. Both copies
+    # share the canonical class, so ``except CoreA1Refused`` matches either copy's refusal.
+    try:
+        from scripts.wiki import sources as _canonical_sources
+    except ImportError:  # the repository root is not importable, so this copy is the only one
+        pass
+    else:
+        CoreA1Refused = _canonical_sources.CoreA1Refused  # type: ignore[misc]
+
+
+def require_non_core_a1(
+    *,
+    tool: str,
+    tracks: Iterable[str] = (),
+    slug: str = "all",
+    paths: Iterable[Path] = (),
+    root: Path = CURRICULUM_DIR,
+    names: Iterable[str] = (),
+) -> None:
+    """Raise ``CoreA1Refused`` with the shared refusal when any input is core A1 (#10171).
+
+    ``tracks`` (with ``slug``) are arguments and are checked strictly
+    (``core_a1_track_refusal``); ``paths`` are resolved and checked by their
+    directory names below ``root``; ``names`` are directory names already split.
+    """
+    refusal = next(
+        (found for track in tracks if (found := core_a1_track_refusal(track, tool=tool, slug=slug))),
+        None,
+    )
+    if refusal is None:
+        dir_names = [*names, *(name for path in paths for name in dir_names_below(path, root))]
+        refusal = core_a1_refusal_for(dir_names, tool=tool)
     if refusal is not None:
         raise CoreA1Refused(refusal)
 
@@ -260,7 +304,7 @@ def load_discovery(track: str, slug: str) -> dict | None:
     Returns the parsed YAML or None if not found. Core A1 is refused, existing
     discovery files included: they derive from the retired ``plans/a1`` (#10171).
     """
-    require_non_core_a1([track], tool="wiki_sources")
+    require_non_core_a1(tool="wiki_sources", tracks=[track], slug=slug)
     path = CURRICULUM_DIR / track / "discovery" / f"{slug}.yaml"
     if not path.exists():
         return None
@@ -313,7 +357,7 @@ def list_discovery_slugs(track: str) -> list[str]:
     the same reconciled view without the on-disk side effect for callers that
     must not write. Core A1 is refused: its plans are retired (#10171).
     """
-    require_non_core_a1([track], tool="wiki_sources")
+    require_non_core_a1(tool="wiki_sources", tracks=[track])
     discovery_dir = CURRICULUM_DIR / track / "discovery"
 
     plan_files = _plan_files(track)
@@ -332,9 +376,14 @@ def _auto_generate_discovery(
     """Generate discovery files from plan data when none exist.
 
     Extracts keywords from plan title, section names, objectives,
-    and vocabulary hints to create minimal discovery files. Core A1 is refused (#10171).
+    and vocabulary hints to create minimal discovery files. Core A1 is refused (#10171):
+    the track, any plan file in a core-A1 directory and a core-A1 target directory.
     """
-    require_non_core_a1([track], tool="wiki_sources")
+    require_non_core_a1(
+        tool="wiki_sources",
+        tracks=[track],
+        paths=[*map(Path, plan_files), discovery_dir / "target.yaml"],  # a file inside the target
+    )
     from datetime import UTC, datetime
 
     from pipeline.vocab_helpers import extract_vocab_words

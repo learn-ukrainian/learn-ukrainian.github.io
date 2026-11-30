@@ -71,3 +71,7 @@ def test_build_query_buckets_refuses_core_a1(tmp_path, monkeypatch):
     ):
         with pytest.raises(CoreA1Refused, match=r"^sources_query: refused — V7 does not build or review core A1"):
             query_builder.build_query_buckets(path, track)
+    # Track spellings that would reach plans/a1 are refused as well (not kebab-case).
+    for track in ("a1/", "./a1", "a2/../a1"):
+        with pytest.raises(CoreA1Refused, match=r"^sources_query: refused — level "):
+            query_builder.build_query_buckets(curriculum_dir / "a2" / "discovery" / "demo.yaml", track)

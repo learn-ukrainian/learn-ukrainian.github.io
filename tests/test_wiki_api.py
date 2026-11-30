@@ -135,6 +135,12 @@ def test_core_a1_article_and_sources_endpoints_are_refused(monkeypatch):
         response = client.get(route)
         assert response.status_code == 410, route
         assert response.json()["detail"] == expected
+    # Aliases and case variants have no plans/ directory; they still get 410, not 404.
+    for track in ("A1", "a1-v1"):
+        for route in (f"/api/wiki/article/{track}/demo", f"/api/wiki/sources/{track}/demo"):
+            response = client.get(route)
+            assert response.status_code == 410, route
+            assert response.json()["detail"] == core_a1_refusal(track.lower(), "all", tool="wiki_router")
 
     monkeypatch.setattr(
         "wiki.sources.gather_discovery_sources_readonly",

@@ -593,17 +593,25 @@ def require_non_core_a1_payload(payload: dict[str, Any]) -> None:
     """Refuse a coverage map or concept cache that holds core A1 articles (#10171).
 
     Their concepts were derived from the retired ``plans/a1`` discovery, so
-    neither a fresh run nor a rendered report may reuse them.
+    neither a fresh run nor a rendered report may reuse them. Every recorded
+    track (metadata, rows, cache keys; non-kebab ones are refused too), every
+    domain directory and every recorded discovery path is checked.
     """
     articles = payload.get("articles") or {}
-    rows = articles.values() if isinstance(articles, dict) else articles
+    rows = [row for row in (articles.values() if isinstance(articles, dict) else articles) if isinstance(row, dict)]
     keys = articles.keys() if isinstance(articles, dict) else ()
     tracks = [
         *(payload.get("metadata") or {}).get("tracks", []),
-        *(str(row.get("track", "")) for row in rows if isinstance(row, dict)),
+        *(str(row.get("track") or "") for row in rows),
         *(str(key).split("/", 1)[0] for key in keys),
     ]
-    require_non_core_a1(tracks, tool=TOOL)
+    require_non_core_a1(
+        tool=TOOL,
+        tracks=[track for track in tracks if track],
+        names=[name for row in rows for name in str(row.get("domain") or "").split("/")],
+        paths=[Path(str(row["discovery_path"])) for row in rows if row.get("discovery_path")],
+        root=CURRICULUM_ROOT,
+    )
 
 
 def write_json(path: Path, payload: dict[str, Any]) -> None:
@@ -651,7 +659,7 @@ def parse_discovery_signals(discovery: dict[str, Any]) -> tuple[list[str], list[
 
 
 def iter_discovery_articles(tracks: list[str], allowed_slugs: set[str] | None = None) -> list[dict[str, str]]:
-    require_non_core_a1(tracks, tool=TOOL)
+    require_non_core_a1(tool=TOOL, tracks=tracks)
     articles: list[dict[str, str]] = []
     for track in tracks:
         discovery_dir = CURRICULUM_ROOT / track / "discovery"
@@ -814,7 +822,7 @@ def derive_article_concepts(
     model: str = DEFAULT_MODEL,
     cache: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    require_non_core_a1([track], tool=TOOL)
+    require_non_core_a1(tool=TOOL, tracks=[track], slug=slug, paths=[discovery_path], root=CURRICULUM_ROOT)
     cache = cache or {}
     key = normalize_slug_key(track, slug)
     cached_articles = cache.setdefault("articles", {})
@@ -972,6 +980,7 @@ def classify_gap_entry(concept_text: str, variants: list[str]) -> dict[str, Any]
 
 
 def classify_gap_categories(coverage_map: dict[str, Any]) -> list[dict[str, Any]]:
+    require_non_core_a1_payload(coverage_map)
     by_category: dict[str, dict[str, Any]] = {}
     for article in coverage_map.get("articles", []):
         for concept in article.get("concepts", []):
@@ -1031,6 +1040,7 @@ def classify_gap_categories(coverage_map: dict[str, Any]) -> list[dict[str, Any]
 
 
 def render_gap_categories_markdown(coverage_map: dict[str, Any], categories: list[dict[str, Any]]) -> str:
+    require_non_core_a1_payload(coverage_map)
     lines = [
         "# Corpus Gap Categories",
         "",
@@ -1241,6 +1251,7 @@ def render_ratio_bar(numerator: int, denominator: int, width: int = 20) -> str:
 
 
 def build_article_coverage_rows(coverage_map: dict[str, Any]) -> list[dict[str, Any]]:
+    require_non_core_a1_payload(coverage_map)
     rows: list[dict[str, Any]] = []
     for article in coverage_map.get("articles", []):
         concept_count = int(article.get("concept_count", 0))
@@ -1275,6 +1286,7 @@ def build_article_coverage_rows(coverage_map: dict[str, Any]) -> list[dict[str, 
 
 
 def build_presence_breakdown(coverage_map: dict[str, Any]) -> dict[str, int]:
+    require_non_core_a1_payload(coverage_map)
     counts = {
         "textbooks_and_external": 0,
         "textbooks_only": 0,
@@ -1329,6 +1341,8 @@ def render_a1_report_markdown(
     coverage_map: dict[str, Any],
     categories: list[dict[str, Any]],
 ) -> str:
+    require_non_core_a1_payload(article_concepts)
+    require_non_core_a1_payload(coverage_map)
     metadata = coverage_map.get("metadata", {})
     article_rows = build_article_coverage_rows(coverage_map)
     presence = build_presence_breakdown(coverage_map)
@@ -1457,7 +1471,7 @@ def build_coverage_map(
     tracks: list[str],
     allowed_keys: set[str] | None = None,
 ) -> dict[str, Any]:
-    require_non_core_a1(tracks, tool=TOOL)
+    require_non_core_a1(tool=TOOL, tracks=tracks)
     selected = {
         key: article
         for key, article in sorted(article_concepts.get("articles", {}).items())
@@ -1507,7 +1521,7 @@ def run_audit(
     model: str = DEFAULT_MODEL,
     allowed_slugs: set[str] | None = None,
 ) -> dict[str, Any]:
-    require_non_core_a1(tracks, tool=TOOL)
+    require_non_core_a1(tool=TOOL, tracks=tracks)
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     cached_concepts = load_json(ARTICLE_CONCEPTS_PATH)
     cached_concepts.setdefault("metadata", {})

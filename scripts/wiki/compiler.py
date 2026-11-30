@@ -105,10 +105,16 @@ def compile_article(
         Path to the written article, or None on failure.
 
     Raises:
-        ValueError: ``track`` or a directory of ``domain`` is core A1. Its
-            discovery topic, A1 prompt and ``pedagogy/a1`` target are retired (#10171).
+        ValueError: ``track`` is core A1 or not kebab-case, or the resolved target
+            ``WIKI_DIR/domain/slug.md`` lies in a core-A1 directory. Its discovery
+            topic, A1 prompt and ``pedagogy/a1`` target are retired (#10171).
     """
-    require_non_core_a1([track, *domain.split("/")], tool="wiki_compiler")
+    require_non_core_a1(
+        tool="wiki_compiler",
+        tracks=[track] if track else [],
+        paths=[WIKI_DIR / domain / f"{slug}.md"],
+        root=WIKI_DIR,
+    )
     article_key = f"{domain}/{slug}"
 
     # Folk/seminar dossiers cite exact source chunks after the retrieval step.

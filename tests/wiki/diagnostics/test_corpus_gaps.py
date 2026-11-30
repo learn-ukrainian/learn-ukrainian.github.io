@@ -246,9 +246,11 @@ def test_core_a1_is_refused_on_every_route(tmp_path: Path, monkeypatch, capsys) 
     """Defect class: a legacy tool reads obsolete core A1 input (#10171).
 
     Core A1 discovery, cached A1 concepts and A1 coverage maps derive from the
-    retired plans/a1. The audit, its cache reuse, the map loader and both
-    renderers refuse them (CLIs exit 2 with the shared message); a non-A1 map
-    still loads and the default tracks no longer include A1.
+    retired plans/a1. The audit, its cache reuse, the map loader, the library
+    classifiers and renderers, and both CLIs refuse them (CLIs exit 2 with the
+    shared message), also when the A1 origin shows only in a non-kebab track, a
+    domain or a discovery path; a non-A1 map still loads and the default tracks
+    no longer include A1.
     """
     import json
 
@@ -268,10 +270,27 @@ def test_core_a1_is_refused_on_every_route(tmp_path: Path, monkeypatch, capsys) 
         lambda: audit.iter_discovery_articles(["A1"]),
         lambda: audit.derive_article_concepts(track="a1-v1", slug="demo", discovery_path=tmp_path / "demo.yaml"),
         lambda: audit.build_coverage_map({"articles": {"a1/demo": a1_article}}, ["a2"]),
+        lambda: audit.derive_article_concepts(
+            track="a2", slug="demo", discovery_path=audit.CURRICULUM_ROOT / "a1" / "discovery" / "demo.yaml"
+        ),
+        lambda: audit.require_non_core_a1_payload({"articles": [{**a1_article, "track": "a2"}]}),
+        lambda: audit.require_non_core_a1_payload(
+            {"articles": [{"track": "a2", "discovery_path": "curriculum/l2-uk-en/a1/discovery/demo.yaml"}]}
+        ),
+        lambda: audit.classify_gap_categories({"articles": [a1_article]}),
+        lambda: audit.render_gap_categories_markdown({"articles": [a1_article]}, []),
+        lambda: audit.build_article_coverage_rows({"articles": [a1_article]}),
+        lambda: audit.build_presence_breakdown({"articles": [a1_article]}),
+        lambda: audit.render_a1_report_markdown({"articles": {"a1/demo": a1_article}}, {"articles": []}, []),
     ):
         with pytest.raises(audit.CoreA1Refused) as exc_info:
             call()
         assert str(exc_info.value).startswith("corpus_gaps: refused — V7 does not build or review core A1 (level ")
+    for track in ("a1/", "./a1", "a2/../a1"):  # spellings that would reach the a1 discovery directory
+        with pytest.raises(audit.CoreA1Refused, match=r"^corpus_gaps: refused — level "):
+            audit.iter_discovery_articles([track])
+        with pytest.raises(audit.CoreA1Refused, match=r"^corpus_gaps: refused — level "):
+            audit.require_non_core_a1_payload({"articles": [{"track": track}]})
 
     a1_map = tmp_path / "a1_map.json"
     a1_map.write_text(json.dumps({"metadata": {"tracks": ["a2"]}, "articles": [a1_article]}), encoding="utf-8")

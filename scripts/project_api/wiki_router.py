@@ -290,8 +290,8 @@ def wiki_status_track(track: str, ctx: MonitorContext = Depends(get_ctx)):
 @router.get("/article/{track}/{slug}")
 def wiki_article(track: str, slug: str, ctx: MonitorContext = Depends(get_ctx)):
     """Single article metadata plus a short preview."""
+    _refuse_core_a1(track)  # before the track lookup, so aliases and checkouts without plans/a1 get 410 too
     _ensure_track_exists(track, ctx)
-    _refuse_core_a1(track)
     if slug not in _track_slugs(track):
         raise HTTPException(status_code=404, detail=f"Article not found: {track}/{slug}")
 
@@ -394,8 +394,8 @@ def wiki_sources_module(
     track: str, slug: str, ctx: MonitorContext = Depends(get_ctx)
 ):
     """Source availability for a single module."""
+    _refuse_core_a1(track)  # before the track lookup, so aliases and checkouts without plans/a1 get 410 too
     _ensure_track_exists(track, ctx)
-    _refuse_core_a1(track)
     if slug not in _track_slugs(track):
         raise HTTPException(status_code=404, detail=f"Article not found: {track}/{slug}")
 

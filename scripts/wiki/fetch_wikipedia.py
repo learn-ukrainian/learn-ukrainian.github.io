@@ -236,7 +236,7 @@ def _require_non_core_a1(track: str) -> None:
     """Raise ``CoreA1Refused``: core A1 plans are retired inputs, never search queries (#10171)."""
     from scripts.wiki.sources import require_non_core_a1
 
-    require_non_core_a1([track], tool="fetch_wikipedia")
+    require_non_core_a1(tool="fetch_wikipedia", tracks=[track])
 
 
 def _extract_topics_from_plans(track: str) -> list[str]:
@@ -420,9 +420,9 @@ def main() -> None:
         return
 
     if args.track:
-        from scripts.wiki.sources import core_a1_refusal_for
+        from scripts.wiki.sources import core_a1_track_refusal
 
-        refusal = core_a1_refusal_for([args.track], tool="fetch_wikipedia")
+        refusal = core_a1_track_refusal(args.track, tool="fetch_wikipedia")
         if refusal is not None:
             print(refusal, file=sys.stderr)
             sys.exit(2)

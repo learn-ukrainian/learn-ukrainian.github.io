@@ -55,7 +55,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from wiki.sources import core_a1_refusal_for
+from wiki.sources import core_a1_track_refusal
 from wiki.sources_db import SOURCES_DB_PATH, search_sources, search_textbooks
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
@@ -612,7 +612,7 @@ def ensure_supported_target(track: str, slug: str) -> None:
     ``wiki/pedagogy/a1`` sidecar and the saved A1 playback outputs are retired
     inputs. The only supported target is core A1, so every route now refuses.
     """
-    refusal = core_a1_refusal_for([track], tool="retrieval_playback")
+    refusal = core_a1_track_refusal(track, tool="retrieval_playback")
     if refusal is not None:
         print(refusal, file=sys.stderr)
         raise SystemExit(2)

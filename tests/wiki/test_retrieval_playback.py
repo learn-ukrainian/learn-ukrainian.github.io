@@ -53,7 +53,6 @@ def test_core_a1_target_is_refused_on_every_route(monkeypatch, capsys):
         lambda: retrieval_playback.run_diagnostic("a1", "sounds-letters-and-hello", retrieval_playback.STRATEGY_MODERN),
         retrieval_playback.write_comparison_report,
         lambda: retrieval_playback.load_strategy_result(retrieval_playback.STRATEGY_LEGACY),
-        lambda: retrieval_playback.ensure_supported_target("A1", "sounds-letters-and-hello"),
     )
 
     def cli(*extra: str):
@@ -71,6 +70,13 @@ def test_core_a1_target_is_refused_on_every_route(monkeypatch, capsys):
             route()
         assert exc_info.value.code == 2
         assert capsys.readouterr().err.strip() == expected
+
+    # Case variants and spellings that would reach a path refuse too (exit 2), never the "only supports" exit.
+    for track in ("A1", "a1-v1", "a1/", "./a1", "a2/../a1"):
+        with pytest.raises(SystemExit) as exc_info:
+            retrieval_playback.ensure_supported_target(track, "sounds-letters-and-hello")
+        assert exc_info.value.code == 2
+        assert capsys.readouterr().err.strip() == core_a1_refusal(track, "all", tool="retrieval_playback")
 
     with pytest.raises(SystemExit, match="only supports a1/sounds-letters-and-hello; received a2/x"):
         retrieval_playback.ensure_supported_target("a2", "x")

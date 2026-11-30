@@ -136,6 +136,9 @@ content_outline:
         ):
             with pytest.raises(CoreA1Refused, match=r"^fetch_wikipedia: refused — V7 does not build or review core A1"):
                 call()
+        for track in ("a1/", "./a1", "a2/../a1"):  # spellings that would reach plans/a1
+            with pytest.raises(CoreA1Refused, match=r"^fetch_wikipedia: refused — level "):
+                fw._extract_topics_from_plans(track)
 
         monkeypatch.setattr(sys, "argv", ["fetch_wikipedia.py", "--track", "a1"])
         with pytest.raises(SystemExit) as exc_info:
