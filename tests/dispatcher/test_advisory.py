@@ -136,6 +136,9 @@ def test_gemini_ukrainian_review_of_record_is_admitted_only_read_only(
             ["git", "-C", str(tmp_path), "remote", "add", "origin", "https://github.com/example/public.git"],
             check=True, capture_output=True, timeout=30,
         )
+    # Since machinery 0.1.88 a Gemini Ukrainian seat is the AGY route (catalog: gemini-4-neon-high -> agy);
+    # dispatching it through another route is refused as UKRAINIAN_REVIEW_SEAT_REFUSED.
+    launch[launch.index("--agent") + 1] = "agy"
     launch[launch.index("--model") + 1] = "gemini-4-neon-high"
     launch[launch.index("--owned-path") + 1] = path
     launch += ["--mode", mode, "--review-profile", profile, "--research-task-family", family]
