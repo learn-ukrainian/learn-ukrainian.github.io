@@ -209,7 +209,7 @@ def resource_citation(
         return {"title": title, "url": "", "description": ""}
     try:
         return {
-            "title": source_attribution(record, entries),
+            "title": source_attribution(record, entries, repo_root=repo_root),
             "url": "",
             "description": "",
         }
@@ -247,7 +247,7 @@ def quote_attribution(record: dict, registry: dict | None = None, *, repo_root: 
         )
     if right.get("attribution") != "ukrainian-short":
         raise ValueError(f"{codes.PUBLICATION_ATTRIBUTION}: {record.get('id')} unsupported attribution format")
-    return source_attribution(record, entries)
+    return source_attribution(record, entries, repo_root=repo_root)
 
 
 def quoted_records(plan: dict) -> dict[str, str]:
