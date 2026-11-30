@@ -750,18 +750,19 @@ def verify_plan_glosses(
 
 
 def _excerpt_budget_errors(
-    module: str, plan_doc: dict, pack_doc: dict, registry: dict, api: sources.Sources
+    module: str, plan_doc: dict, pack_doc: dict, registry: dict, api: sources.Sources, repo_root: Path | None = None
 ) -> list[str]:
     """Owned attributed excerpts (#10106): print rights, lesson budgets, course caps, denominators.
 
     Quote-need refusals are already reported by ``quote_attribution`` above; the shared
     ``lesson_print_errors`` adds every other print and the aggregate caps, and the database
     checks cover the denominators and canonical sections of the sources this module prints.
+    The course caps count the tree under ``repo_root`` (default: this checkout).
     """
     texts = {text["id"]: text for text in pack_doc.get("texts", []) if isinstance(text, dict) and "id" in text}
     examples = {ex["id"]: ex for ex in pack_doc.get("examples", []) if isinstance(ex, dict) and "id" in ex}
     usages, found = publication.lesson_print_errors(
-        module, plan_doc, texts, examples, registry, replaces=(module, None)
+        module, plan_doc, texts, examples, registry, replaces=(module, None), repo_root=repo_root
     )
     errors = list(dict.fromkeys(message for _step, message in found))
     if usages:
@@ -784,6 +785,7 @@ def verify_pack(
     require_plan: bool = True,
     report: Callable[[str], None] | None = None,
     sense_proof_dir: Path | None = None,
+    repo_root: Path | None = None,
 ) -> dict[str, Any]:
     """Verify integrity of a module evidence pack against sources, locks, and State Standard.
 
@@ -793,6 +795,8 @@ def verify_pack(
     A cited gloss whose sense binding CI cannot check is checked against its host-local proof
     when one is present (``sense_bindings.LocalProof``; ``sense_proof_dir``, else
     LU_SENSE_PROOF_DIR, and the dispatch task store); with none it stays a CI notice warning.
+    ``repo_root`` is the curriculum tree whose plans and site data the owned-excerpt course
+    caps count (#10106); default: this checkout.
     """
     plans_base = (
         Path(plans_dir) if plans_dir is not None else REPO_ROOT / "curriculum/l2-uk-en/lesson-plans" / level
@@ -1067,7 +1071,7 @@ def verify_pack(
             try:
                 errors.extend(
                     _excerpt_budget_errors(
-                        f"{level}/{slug}", budget_plan, pack_doc, publication_registry, sources_instance
+                        f"{level}/{slug}", budget_plan, pack_doc, publication_registry, sources_instance, repo_root
                     )
                 )
             except ValueError as exc:

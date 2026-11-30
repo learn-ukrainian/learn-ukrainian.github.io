@@ -1602,7 +1602,7 @@ def run_lesson(
     if level == "a1":
         row["details"] = {"draft_report": draft_report(plan, [draft])}
     rows.append(row)
-    assembled = check_5_assembly(draft, plan, pack, words, level, slug, n, output_dir=state_dir)
+    assembled = check_5_assembly(draft, plan, pack, words, level, slug, n, output_dir=state_dir, repo_root=repo_root)
     if not assembled.passed:
         return finish(
             failure(
