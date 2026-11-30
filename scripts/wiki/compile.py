@@ -5,7 +5,7 @@ Compiles source material into structured markdown wiki articles using Gemini.
 Supports ALL tracks: core levels (A1-C2) and seminar tracks (FOLK, HIST, etc.).
 
 Each track type gets a different compilation prompt:
-  - A1:         Pedagogical briefs (methodology, phonetic guardrails, vocabulary boundaries)
+  - A1:         Refused (core A1 uses the fresh engine; legacy plans/a1 and wiki/pedagogy/a1 are retired)
   - A2-B2:      Grammar briefs (paradigms, frequency, L2 errors, textbook approaches)
   - C1-C2:      Academic briefs (scholarly register, stylistic nuances)
   - Seminars:   Knowledge articles (primary sources, decolonization, historiography)
@@ -19,20 +19,19 @@ Usage:
     .venv/bin/python scripts/wiki/compile.py --status
 
     # List what's available for a track
-    .venv/bin/python scripts/wiki/compile.py --track a1 --list
+    .venv/bin/python scripts/wiki/compile.py --track a2 --list
     .venv/bin/python scripts/wiki/compile.py --track folk --list
 
     # Compile one article (dry run — shows prompt without calling Gemini)
-    .venv/bin/python scripts/wiki/compile.py --track a1 --slug sounds-letters-and-hello --dry-run
+    .venv/bin/python scripts/wiki/compile.py --track a2 --slug aspect-concept --dry-run
 
     # Compile one article
-    .venv/bin/python scripts/wiki/compile.py --track a1 --slug sounds-letters-and-hello
+    .venv/bin/python scripts/wiki/compile.py --track a2 --slug aspect-concept
 
     # Compile one article + adversarial review
-    .venv/bin/python scripts/wiki/compile.py --track a1 --slug sounds-letters-and-hello --review
+    .venv/bin/python scripts/wiki/compile.py --track a2 --slug aspect-concept --review
 
     # Compile all articles for a track
-    .venv/bin/python scripts/wiki/compile.py --track a1 --all
     .venv/bin/python scripts/wiki/compile.py --track a2 --all --review
     .venv/bin/python scripts/wiki/compile.py --track b1 --all --limit 20
 
@@ -41,7 +40,7 @@ Usage:
     .venv/bin/python scripts/wiki/compile.py --track hist --all --review
 
     # Force recompilation (even if already compiled)
-    .venv/bin/python scripts/wiki/compile.py --track a1 --slug sounds-letters-and-hello --force
+    .venv/bin/python scripts/wiki/compile.py --track a2 --slug aspect-concept --force
 
     # Update wiki index
     .venv/bin/python scripts/wiki/compile.py --update-index
@@ -75,8 +74,9 @@ def _ts() -> str:
     """Compact HH:MM:SS timestamp for log lines."""
     return datetime.now().strftime("%H:%M:%S")
 
-if __package__ in (None, ""):  # run as a file: put the repository root on sys.path
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+_REPO_ROOT = str(Path(__file__).resolve().parents[2])
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
 
 from validate.check_wiki_verify_markers import find_verify_markers_text
 from wiki.compiler import WRITER_CHOICES, compile_article, update_index
@@ -97,6 +97,20 @@ from wiki.sources_schema import (
     validate_sources_registry,
 )
 from wiki.state import log_event, read_log
+
+
+def _refuse_core_a1(track: str, slug: str | None = None) -> str | None:
+    """Return the shared core-A1 refusal message for ``track``/``slug``, or None."""
+    from scripts.build.v7_build import core_a1_refusal
+
+    return core_a1_refusal(track, "all" if slug is None else slug, tool="wiki_compile")
+
+
+def _require_non_a1(track: str, slug: str | None = None) -> None:
+    """Fail closed when a programmatic caller targets core A1 or a non-kebab name."""
+    refusal = _refuse_core_a1(track, slug)
+    if refusal is not None:
+        raise ValueError(refusal)
 
 
 def cmd_log(*, track: str | None = None) -> None:
@@ -255,6 +269,7 @@ def cmd_status() -> None:
 
 def cmd_list(track: str) -> None:
     """List available modules and their source material for a track."""
+    _require_non_a1(track)
     slugs = list_discovery_slugs(track)
     if not slugs:
         print(f"No discovery files for track '{track}'")
@@ -286,6 +301,7 @@ def cmd_compile_one(track: str, slug: str, *, force: bool = False,
     """
     from wiki.state import is_compiled
 
+    _require_non_a1(track, slug)
     domain = _get_domain(track, slug)
     article_key = f"{domain}/{slug}"
     if not force and not dry_run and _compiled_article_is_ready(track, slug):
@@ -562,6 +578,8 @@ def _review_article(article_path: Path, track: str, slug: str) -> None:
     """
     import traceback as _tb
 
+    _require_non_a1(track, slug)
+
     from wiki.review import (
         core_reviewer_overrides,
         max_rounds_for_domain,
@@ -661,6 +679,7 @@ def _review_article(article_path: Path, track: str, slug: str) -> None:
 def cmd_review_existing(track: str, *, slug: str | None = None,
                         limit: int | None = None) -> None:
     """Review already-compiled wiki articles without recompiling."""
+    _require_non_a1(track, slug)
     articles = _existing_article_paths(track, slug=slug)
 
     if not articles:
@@ -687,6 +706,7 @@ def cmd_compile_all(track: str, *, limit: int | None = None,
                     review: bool = False, writer: str = "agy",
                     allow_verify_markers: bool = False) -> None:
     """Compile all articles for a track."""
+    _require_non_a1(track)
     slugs = list_discovery_slugs(track)
     if not slugs:
         print(f"No discovery files for track '{track}'")
@@ -872,7 +892,7 @@ def main() -> None:
             "Use it for wiki article compile/review/index workflows; do not use it "
             "for module generation itself.\n\n"
             "Prompt per track type:\n"
-            "  A1:         Pedagogical briefs (methodology, phonetics, vocab boundaries)\n"
+            "  A1:         Refused (core A1 uses the fresh engine; legacy plans/a1 and wiki/pedagogy/a1 are retired)\n"
             "  A2-B2:      Grammar briefs (paradigms, frequency, L2 errors)\n"
             "  C1-C2:      Academic briefs (scholarly register, stylistics)\n"
             "  Seminars:   Knowledge articles (primary sources, historiography)"
@@ -886,7 +906,7 @@ def main() -> None:
             "  Writes wiki/<domain>/<slug>.md plus sibling .sources.yaml registries,\n"
             "  updates wiki/index.md, and appends build events under wiki/.state/.\n\n"
             "Exit codes:\n"
-            "  0 on success; 1 on invalid CLI usage or single-slug compile failure.\n\n"
+            "  0 on success; 1 on single-slug compile failure; 2 on invalid CLI usage or refused track/slug (core A1, non-kebab).\n\n"
             "Related:\n"
             "  Prompts: scripts/wiki/prompts/\n"
             "  Design: docs/design/dimensional-review.md\n"
@@ -904,7 +924,7 @@ def main() -> None:
 
     # Track selection
     parser.add_argument("--track", choices=ALL_TRACKS,
-                        help="Track to compile (a1-c2 for core, folk/hist/etc for seminars)")
+                        help="Track to compile (a2-c2 for core, folk/hist/etc for seminars; core a1 is refused)")
     parser.add_argument("--slug", help="Specific module slug to compile, e.g. genitive-intro")
     parser.add_argument("--all", action="store_true", dest="compile_all",
                         help="Compile every discovery slug in the selected --track")
@@ -964,6 +984,11 @@ def main() -> None:
 
     if not args.track:
         parser.error("--track is required (or use --status/--log)")
+
+    refusal = _refuse_core_a1(args.track, args.slug)
+    if refusal is not None:
+        print(refusal, file=sys.stderr)
+        sys.exit(2)
 
     if args.list:
         cmd_list(args.track)
