@@ -952,7 +952,13 @@ function loadSettings(storage: StorageLike): { settings: SrsSettings; corrupt: b
     return {
       settings: {
         version: SETTINGS_VERSION,
-        params: cloneParams({ ...FSRS6_DEFAULT_PARAMS, ...parsed.params }),
+        // The cap is a site constant, so a stored value is not used: ts-fsrs 6.0.1 ignores
+        // a lower maximum_interval when a card graduates.
+        params: cloneParams({
+          ...FSRS6_DEFAULT_PARAMS,
+          ...parsed.params,
+          maximum_interval: FSRS6_DEFAULT_PARAMS.maximum_interval,
+        }),
       },
       corrupt: false,
     };
