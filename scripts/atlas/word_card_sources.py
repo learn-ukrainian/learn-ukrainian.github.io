@@ -202,19 +202,17 @@ class PilotSources:
         return list(self._esum_by_lemma.get(lemma, ()))
 
     # --- ULIF
-    def parse_ulif_page(
-        self, page_sha: str, homonym_index: int, locator: str, *, strict_utf8: bool = False,
-    ) -> dict:
-        """Fetch and parse one held ULIF paradigm page once per (page_sha, homonym_index)."""
-        strict_key = (page_sha, homonym_index, True)
-        cached = self._cache_get(self._parsed_ulif, strict_key)
+    def _cached_ulif_parse(self, page_sha: str, homonym_index: int, *, strict_utf8: bool = False) -> dict | None:
+        cached = self._cache_get(self._parsed_ulif, (page_sha, homonym_index, True))
         if cached is not None:
             return cached
         if not strict_utf8:
-            cached = self._cache_get(self._parsed_ulif, (page_sha, homonym_index, False))
-            if cached is not None:
-                return cached
-        page = self._raw(page_sha, locator)
+            return self._cache_get(self._parsed_ulif, (page_sha, homonym_index, False))
+        return None
+
+    def _parse_ulif_bytes(
+        self, page_sha: str, page: bytes, homonym_index: int, *, strict_utf8: bool = False,
+    ) -> dict:
         try:
             text = page.decode("utf-8")
             used_strict = True
@@ -226,6 +224,16 @@ class PilotSources:
         parsed = ulif_dictua_parse.parse_ulif_entry(text, homonym_index=homonym_index)
         self._cache_put(self._parsed_ulif, (page_sha, homonym_index, used_strict), parsed)
         return parsed
+
+    def parse_ulif_page(
+        self, page_sha: str, homonym_index: int, locator: str, *, strict_utf8: bool = False,
+    ) -> dict:
+        """Fetch and parse one held ULIF paradigm page once per (page_sha, homonym_index)."""
+        cached = self._cached_ulif_parse(page_sha, homonym_index, strict_utf8=strict_utf8)
+        if cached is not None:
+            return cached
+        page = self._raw(page_sha, locator)
+        return self._parse_ulif_bytes(page_sha, page, homonym_index, strict_utf8=strict_utf8)
 
     def homonyms(self, normalized_query: str) -> list[dict]:
         if normalized_query not in self._homonyms:
@@ -300,12 +308,15 @@ class PilotSources:
             page_sha = _raw_sha(manifest["paradigm"])
             if page_sha is None:
                 raise SourceAuthenticityError(f"ULIF paradigm reference is malformed in sha256:{manifest_sha}")
-            try:
-                expected = self.parse_ulif_page(page_sha, homonym_index, locator)["forms"]
-            except SourceAuthenticityError:
-                raise
-            except Exception:  # any parser failure refuses the derived rows, as the runner does
-                expected, status = None, "parse_failed"
+            cached = self._cached_ulif_parse(page_sha, homonym_index)
+            if cached is not None:
+                expected = cached["forms"]
+            else:
+                page = self._raw(page_sha, locator)
+                try:
+                    expected = self._parse_ulif_bytes(page_sha, page, homonym_index)["forms"]
+                except Exception:  # any parser failure refuses the derived rows, as the runner does
+                    expected, status = None, "parse_failed"
         else:
             # The runner's `raw_entry_page_absent` path: one base row from the stored header (ulif_forms.py).
             expected = [ulif_dictua_parse.base_lemma_row(
