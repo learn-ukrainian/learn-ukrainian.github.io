@@ -293,6 +293,28 @@ def book_reference(entry: dict) -> dict:
     return {"inventory": INVENTORY, "locator": entry["locator"], "meaning": entry["meaning"], "credit": credit()}
 
 
+def book_word_binding(
+    word: dict, context: Context, book: dict, rows: list[dict], payload: dict | None
+) -> tuple[dict | None, dict]:
+    """The ``ohoiko_reference`` binding ``sense-select`` writes for one lexical word, and its decision.
+
+    Members are the entries whose printed label (as extracted) and inventory headword are both
+    the lemma; ``book_choice`` picks the English from their meanings.
+    """
+    members = [
+        m for m in context.labelled(word) if printed_headword(book[m["locator"]]["printed_label"]) == word["lemma"]
+    ]
+    if not members:
+        return None, {"word": word["id"], "reason": "reference_non_member"}
+    result = book_choice(word, rows, payload, [book[m["locator"]]["meaning"] for m in members])
+    if result is None:
+        return None, {"word": word["id"], "reason": "reference_no_gloss"}
+    choice, index = result
+    entry = book[members[index]["locator"]]
+    decision = {"word": word["id"], "match": choice["match"], "locator": entry["locator"]}
+    return book_binding(word, choice, entry), decision
+
+
 def book_binding(word: dict, choice: dict, entry: dict) -> dict:
     return {"word": word["id"], "method": BOOK_METHOD, **choice, **book_reference(entry)}
 
@@ -577,9 +599,12 @@ class LocalProof:
     """Checks on this host what CI cannot (``local_proof``), for pack-verify.
 
     ``check`` returns None when the proof is absent (the CI notice stays), True when it
-    verifies and False when it is present but does not. A book binding's proof is the
-    extracted meanings file: the binding's recorded meaning must equal the book's meaning at
-    its locator. A ``reviewed.v1`` binding's proof is its review dispatch in the task store,
+    verifies and False when it is present but does not. A book-backed binding's proof is the
+    extracted meanings file: the binding must equal what selection derives from the book now
+    (``book_word_binding`` for ``ohoiko_reference``, ``auto_formula_binding`` for a formula the
+    book chose, ``reference_sense_v1`` for a legacy ``a1_reference_meaning.v1``), so its
+    recorded meaning, locator and learner gloss all follow from the book. A ``reviewed.v1``
+    binding's proof is its review dispatch in the task store,
     re-derived with ``reviewed_binding``; ``tasks`` resolves that store only when one is checked.
     """
 
@@ -599,8 +624,12 @@ class LocalProof:
                 except (OSError, ValueError, KeyError, TypeError):
                     self._book = None
                 self._book_read = True
-            entry = (self._book or {}).get(str(binding.get("locator")))
-            return entry is not None and binding.get("meaning") == entry["meaning"]
+            if self._book is None or word is None:
+                return False
+            try:
+                return self._rederived(word, binding, self._book, api) == binding
+            except (OSError, ValueError, KeyError, TypeError):
+                return False
         if kind == "review_provenance":
             task_id = (binding.get("reviewer") or {}).get("task_id")
             tasks = self.tasks()
@@ -623,3 +652,17 @@ class LocalProof:
                 return False
             return current == binding
         return None
+
+    def _rederived(self, word: dict, binding: dict, book: dict, api: sources.Sources) -> dict | None:
+        """The binding selection writes for ``word`` from ``book``, in the cited binding's method."""
+        rows = rows_for(word, api)
+        method = binding.get("method")
+        if method == BOOK_METHOD:
+            payload = api.kaikki_rows([word["lemma"]]).raw.get(word["lemma"])
+            return book_word_binding(word, Context(self.level, {}, self.inventory), book, rows, payload)[0]
+        if method == formulas.METHOD:
+            return auto_formula_binding(word, rows, self.inventory, book)[0]
+        entry = book[str(binding.get("locator"))]
+        payload = api.kaikki_rows([word["lemma"]]).raw.get(word["lemma"])
+        result = matcher.select(word, rows, entry["meaning"], payload)
+        return reference_binding(word, result.ref, entry) if result.ref else None

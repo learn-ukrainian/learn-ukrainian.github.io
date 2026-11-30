@@ -712,6 +712,16 @@ def test_builder_book_formula_selection_and_check(api, tmp_path, monkeypatch):
     binding["meaning"] = "hello"
     bindings.write(tmp_path / bindings.BINDINGS, "a1", {formula_word["id"]: binding})
     assert sense_cli.main(check_args) == 1
+    stale_pack = verify.verify_pack(
+        "a1",
+        "formula-fixture",
+        evidence_dir=tmp_path,
+        plans_dir=plans_dir,
+        sources_instance=api,
+        offline=True,
+        reference_meanings=meanings,
+    )
+    assert any(e.startswith("sense_proof_invalid: a1/formula-fixture W-004") for e in stale_pack["errors"])
 
 
 @pytest.mark.parametrize("text", ["Привіт!", "Приві́т!"])

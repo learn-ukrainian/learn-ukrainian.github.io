@@ -71,7 +71,7 @@
           "meaning": {
             "type": "string",
             "minLength": 1,
-            "description": "The A1 reference dictionary's meaning at locator, exactly as extracted from the owner's copy of the book; pack-verify compares it with the extracted meanings file."
+            "description": "The A1 reference dictionary's meaning at locator, exactly as extracted from the owner's copy of the book; pack-verify re-derives the binding from the extracted meanings file and requires equality."
           },
           "credit": {
             "type": "string",

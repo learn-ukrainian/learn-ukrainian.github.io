@@ -1193,7 +1193,8 @@ def test_book_binding_whose_meaning_the_book_does_not_print_fails(book_bound, tm
     """Defect class: a wrong Ohoiko gloss passes.
 
     A book binding records the meaning it was chosen from; when that recorded meaning differs
-    from the book's extracted meaning at its locator, the book check must fail, not pass.
+    from the book's extracted meaning at its locator, or the gloss, match or locator is not what
+    the book's meanings select, the book check must fail, not pass.
     """
     _root, api, binding = book_bound
     meanings = tmp_path / "meanings.jsonl"
@@ -1203,6 +1204,9 @@ def test_book_binding_whose_meaning_the_book_does_not_print_fails(book_bound, tm
     assert binding["meaning"] == BOOK["meaning"]
     assert proof.check(WORD, binding, api) is True
     assert proof.check(WORD, {**binding, "meaning": "a different meaning"}, api) is False
+    # The right meaning beside a gloss the book does not select is still a wrong Ohoiko gloss.
+    for wrong in ({"gloss": "goal"}, {"gloss": "goal", "match": "dictionary"}, {"match": "dictionary"}):
+        assert proof.check(WORD, {**binding, **wrong}, api) is False, wrong
 
 
 def test_book_choice_verbs_ulif_pins_and_pos_compatibility():

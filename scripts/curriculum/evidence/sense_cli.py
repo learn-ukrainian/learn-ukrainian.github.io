@@ -36,28 +36,12 @@ def select_store(
     context = bindings.Context(store["level"], {}, inventory)
     selected, decisions = {}, []
     for word in words:
-        # The book's printed label and the inventory headword must both be the lemma.
-        members = [
-            m
-            for m in context.labelled(word)
-            if bindings.printed_headword(book[m["locator"]]["printed_label"]) == word["lemma"]
-        ]
-        if not members:
-            decisions.append({"word": word["id"], "reason": "reference_non_member"})
-            continue
-        result = bindings.book_choice(
-            word,
-            rows.get((word["lemma"], word["pos"]), []),
-            kaikki.get(word["lemma"]),
-            [book[m["locator"]]["meaning"] for m in members],
+        binding, decision = bindings.book_word_binding(
+            word, context, book, rows.get((word["lemma"], word["pos"]), []), kaikki.get(word["lemma"])
         )
-        if result is None:
-            decisions.append({"word": word["id"], "reason": "reference_no_gloss"})
-            continue
-        choice, index = result
-        member = members[index]
-        decisions.append({"word": word["id"], "match": choice["match"], "locator": member["locator"]})
-        selected[word["id"]] = bindings.book_binding(word, choice, book[member["locator"]])
+        decisions.append(decision)
+        if binding:
+            selected[word["id"]] = binding
     records = {w["id"]: w for w in store["words"]}
     for word in store["words"]:
         if word.get("kind") != "formula":

@@ -249,11 +249,15 @@ bounds, inventory locators and credit, without the meanings file or the review
 task store. It reports the book meaning **and reviewed-binding provenance** of
 each cited gloss as **unverifiable in CI (book meanings file or review dispatch
 required)**, with `W-NNN:book_meaning` or `W-NNN:review_provenance` under
-`not_checked`. That warning is not a pass. On a host with the meanings file,
-`pack-verify` compares each cited book binding's recorded `meaning` with the
-book's meaning at its locator: equal is checked, different (or a file that does
-not cover the inventory exactly once) fails with `sense_proof_invalid`. A wrong
-Ohoiko gloss therefore cannot pass on the host. Builder, word-store verifier and
+`not_checked`. That warning is not a pass. Where the meanings file is present,
+`pack-verify` re-derives each cited book-backed binding from the book, exactly
+as `sense-select --write` would write it (the lemma's book entries and
+`book_choice` for `ohoiko_reference`, the formula selection for a formula the
+book chose, the exact matcher for a legacy `a1_reference_meaning.v1`). An equal
+binding is checked. Any difference in meaning, locator, gloss, match or span,
+or a file that does not cover the inventory exactly once, fails with
+`sense_proof_invalid`. A wrong Ohoiko gloss therefore cannot pass there, even
+beside the right meaning. Builder, word-store verifier and
 pack gloss gate use bindings first. Rendering and immersion counting both
 consume the selected `gloss_en`, never `sense_gloss`.
 
