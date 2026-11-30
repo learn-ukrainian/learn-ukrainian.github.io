@@ -225,7 +225,7 @@ def no_policy(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 @pytest.fixture
 def wrong_version(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     document = _stub_document()
-    document["schema_version"] = 2
+    document["schema_version"] = 3
     document["content_sha256"] = product_policy.canonical_digest(document)
     path = _write(tmp_path, document)
     monkeypatch.setattr(product_policy, "default_policy_path", lambda: path)
@@ -258,7 +258,7 @@ def test_admission_fails_closed(request, fixture, code, tmp_path: Path) -> None:
     assert not (tmp_path / "tasks").exists()
 
 
-@pytest.mark.parametrize("version", [2, 0, True, "1", 1.0, None])
+@pytest.mark.parametrize("version", [3, 0, True, "1", 1.0, None])
 def test_wrong_schema_version_is_refused(tmp_path: Path, version) -> None:
     document = _stub_document()
     document["schema_version"] = version
