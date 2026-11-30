@@ -5,6 +5,8 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import pytest
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
 
@@ -302,3 +304,44 @@ def test_regression_guard_tolerates_passing_dim_wobble(
     assert report.rounds[1].dim_results["register"].score == 9
     assert report.rounds[3].dim_results["register"].score == 8
     assert all(tok in final for tok in ("[S1]", "[S2]", "[S3]"))
+
+
+def test_core_a1_article_is_refused(tmp_path: Path, monkeypatch, capsys) -> None:
+    """Defect class: a legacy tool reads obsolete core A1 input (#10171).
+
+    An article in a core-A1 directory of a wiki tree (this checkout's, another
+    checkout's, through ``..`` or a symlink) is refused before any reviewer
+    runs; the CLI exits 2 with the shared message. A non-A1 article is not.
+    """
+    from scripts.build.v7_build import core_a1_refusal
+    from wiki import review
+    from wiki.sources import CoreA1Refused
+
+    def forbidden(*_args, **_kwargs):
+        raise AssertionError("a reviewer ran")
+
+    wiki_dir = tmp_path / "wiki"
+    monkeypatch.setattr(review, "WIKI_DIR", wiki_dir)
+    monkeypatch.setattr(review, "_run_round", forbidden)
+    for rel in ("pedagogy/a1/demo.md", "grammar/a2/demo.md"):
+        (wiki_dir / rel).parent.mkdir(parents=True, exist_ok=True)
+        (wiki_dir / rel).write_text("# Демо\n", encoding="utf-8")
+    other_checkout = tmp_path / "primary" / "wiki" / "pedagogy" / "a1" / "demo.md"
+    other_checkout.parent.mkdir(parents=True)
+    other_checkout.write_text("# Демо\n", encoding="utf-8")
+    link = tmp_path / "link.md"
+    link.symlink_to(wiki_dir / "pedagogy" / "a1" / "demo.md")
+
+    expected = core_a1_refusal("a1", "all", tool="wiki_review")
+    for article in (
+        wiki_dir / "pedagogy" / "a1" / "demo.md",
+        wiki_dir / "grammar" / ".." / "pedagogy" / "a1" / "demo.md",
+        other_checkout,
+        link,
+    ):
+        with pytest.raises(CoreA1Refused) as exc_info:
+            review_article(article)
+        assert str(exc_info.value) == expected
+        assert review.main(["--article", str(article)]) == 2
+        assert capsys.readouterr().err.strip() == expected
+    assert review.core_a1_article_refusal(wiki_dir / "grammar" / "a2" / "demo.md") is None

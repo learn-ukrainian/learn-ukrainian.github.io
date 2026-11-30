@@ -150,6 +150,34 @@ class TestCompileArticleSkipLogic:
         # Returns the expected path (skipped, not compiled)
         assert result == wiki_dir / "folk" / "genres" / "test-slug.md"
 
+    def test_core_a1_track_or_domain_is_refused(self, tmp_path):
+        """Defect class: a legacy tool reads obsolete core A1 input (#10171).
+
+        ``compile_article`` refuses a core-A1 track (alias included) or a
+        core-A1 directory in its target domain before it builds a prompt from
+        the discovery topic, and leaves a non-A1 core track unchanged.
+        """
+        from wiki.compiler import compile_article
+        from wiki.sources import CoreA1Refused
+
+        wiki_dir = tmp_path / "wiki"
+        with patch("wiki.compiler.WIKI_DIR", wiki_dir), \
+             patch("wiki.compiler._build_prompt") as build_prompt, \
+             patch("wiki.compiler.is_compiled", return_value=True):
+            for track, domain in (
+                ("a1", "pedagogy/a1"),
+                ("A1", "grammar/a2"),
+                ("a1-v1", "grammar/a2"),
+                ("", "pedagogy/a1"),
+                ("folk", "folk/../pedagogy/a1"),
+            ):
+                with pytest.raises(CoreA1Refused, match=r"^wiki_compiler: refused — V7 does not build or review core A1"):
+                    compile_article(topic="Т", slug="demo", domain=domain, sources=[], track=track, dry_run=True)
+            build_prompt.assert_not_called()
+
+            result = compile_article(topic="Т", slug="demo", domain="grammar/a2", sources=[], track="a2")
+        assert result == wiki_dir / "grammar" / "a2" / "demo.md"
+
     def test_dry_run_returns_none(self, tmp_path):
         from wiki.compiler import compile_article
 

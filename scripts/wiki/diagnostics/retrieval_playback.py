@@ -55,6 +55,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+from wiki.sources import core_a1_refusal_for
 from wiki.sources_db import SOURCES_DB_PATH, search_sources, search_textbooks
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
@@ -605,6 +606,16 @@ def collect_returned_grade_samples(
 
 
 def ensure_supported_target(track: str, slug: str) -> None:
+    """Exit unless ``track``/``slug`` may be replayed.
+
+    Core A1 is refused first (exit 2, #10171): its discovery file, the tracked
+    ``wiki/pedagogy/a1`` sidecar and the saved A1 playback outputs are retired
+    inputs. The only supported target is core A1, so every route now refuses.
+    """
+    refusal = core_a1_refusal_for([track], tool="retrieval_playback")
+    if refusal is not None:
+        print(refusal, file=sys.stderr)
+        raise SystemExit(2)
     if track != SUPPORTED_TRACK or slug != SUPPORTED_SLUG:
         raise SystemExit(
             f"This diagnostic only supports {SUPPORTED_TRACK}/{SUPPORTED_SLUG}; "
@@ -721,6 +732,7 @@ def render_comparison_markdown(
 
 
 def load_strategy_result(strategy: str) -> dict[str, Any]:
+    ensure_supported_target(SUPPORTED_TRACK, SUPPORTED_SLUG)  # the saved outputs are core A1 playback
     json_path, _ = output_paths_for_strategy(strategy)
     if not json_path.exists():
         raise SystemExit(

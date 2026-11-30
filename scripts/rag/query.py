@@ -41,8 +41,10 @@ except ModuleNotFoundError as exc:
 
 try:
     from wiki import sources_db
+    from wiki.sources import CoreA1Refused
 except ImportError:  # pragma: no cover - package import fallback
     from scripts.wiki import sources_db
+    from scripts.wiki.sources import CoreA1Refused
 
 
 def _keywords(query: str) -> set[str]:
@@ -378,7 +380,11 @@ def main() -> None:
             limit=args.limit,
         )
     elif args.command == "dict":
-        result = search_dictionary(args.query, args.collection, limit=args.limit)
+        try:
+            result = search_dictionary(args.query, args.collection, limit=args.limit)
+        except CoreA1Refused as exc:  # a path query into retired core A1 input (#10171)
+            print(exc, file=sys.stderr)
+            raise SystemExit(2) from None
     elif args.command == "full-text":
         result = get_full_text(args.work, max_chars=args.max_chars)
     else:

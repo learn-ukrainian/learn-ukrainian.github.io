@@ -77,6 +77,7 @@ from curriculum.quality.thresholds import REVIEW_PASS_FLOOR
 from wiki.config import PROMPTS_DIR, WIKI_DIR
 from wiki.register_quote_exemption import find_attributed_verbatim_quote_spans
 from wiki.review_merger import Fix, MergeReport, apply_fixes, merge_fixes
+from wiki.sources import CoreA1Refused, core_a1_refusal_for, dir_names_below
 from wiki.sources_schema import registry_path_for
 from wiki.state import log_event
 
@@ -870,6 +871,17 @@ def _run_round(
 # ── Orchestrator ──────────────────────────────────────────────────
 
 
+def core_a1_article_refusal(article_path: Path) -> str | None:
+    """Why ``article_path`` must not be reviewed, or None (#10171).
+
+    The compiled core A1 articles (``wiki/pedagogy/a1/``) are retired inputs, so
+    an article in a core-A1 directory of a wiki tree is refused, symlinks and
+    ``..`` resolved, in this checkout's ``wiki/`` or another checkout's.
+    """
+    refusal: str | None = core_a1_refusal_for(dir_names_below(article_path, WIKI_DIR), tool="wiki_review")
+    return refusal
+
+
 def review_article(
     article_path: Path,
     *,
@@ -889,6 +901,9 @@ def review_article(
     that the write-back is intentional-skip (used by tests and the
     benchmark harness).
     """
+    refusal = core_a1_article_refusal(article_path)
+    if refusal is not None:
+        raise CoreA1Refused(refusal)
     if agent_overrides is None:
         agent_overrides = {}
     if thresholds is None:
@@ -1106,6 +1121,10 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     article_path = Path(args.article).resolve()
+    refusal = core_a1_article_refusal(article_path)
+    if refusal is not None:
+        print(refusal, file=sys.stderr)
+        return 2
     if not article_path.exists():
         print(f"error: article not found: {article_path}", file=sys.stderr)
         return 2

@@ -46,7 +46,10 @@ from lu_machinery.storage.paths import artifact_path
 
 from wiki.config import TRACK_WRITE_DOMAIN
 from wiki.diagnostics.retrieval_playback import normalize_text
+from wiki.sources import CoreA1Refused, require_non_core_a1
 from wiki.sources_db import SOURCES_DB_PATH
+
+TOOL = "corpus_gaps"
 
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
 CURRICULUM_ROOT = PROJECT_ROOT / "curriculum" / "l2-uk-en"
@@ -61,7 +64,8 @@ INGESTION_ROADMAP_PATH = REGISTRY_OUTPUT_DIR / "ingestion_roadmap.md"
 DRAFT_TICKETS_DIR = REGISTRY_OUTPUT_DIR / "draft_tickets"
 A1_REPORT_PATH = PROJECT_ROOT / "docs" / "architecture" / "corpus-coverage-map-a1.md"
 
-DEFAULT_TRACKS = ("a1", "a2", "b1")
+# Core A1 is refused (#10171): its discovery derives from the retired plans/a1.
+DEFAULT_TRACKS = ("a2", "b1")
 DEFAULT_MODEL = "gpt-6.2-sol"
 CODEX_TIMEOUT_S = 300
 DEFAULT_CHUNKS_PER_PAGE = 1.4
@@ -576,10 +580,30 @@ def load_coverage_map(path: Path = COVERAGE_MAP_PATH) -> dict[str, Any]:
     The default path is a published artifact: it is always verified against its manifest, and an absent or
     mismatched file raises ``MissingArtifactError`` (with the hydrate command) instead of yielding an empty map.
     An explicit user-supplied path is read directly, and a missing one yields ``{}``.
+    A map of core A1 articles raises ``CoreA1Refused`` (#10171).
     """
     if Path(path).resolve() == COVERAGE_MAP_PATH.resolve():
         path = artifact_path("corpus_audit_snapshots", "corpus_audit/coverage_map.json")
-    return load_json(path)
+    coverage_map = load_json(path)
+    require_non_core_a1_payload(coverage_map)
+    return coverage_map
+
+
+def require_non_core_a1_payload(payload: dict[str, Any]) -> None:
+    """Refuse a coverage map or concept cache that holds core A1 articles (#10171).
+
+    Their concepts were derived from the retired ``plans/a1`` discovery, so
+    neither a fresh run nor a rendered report may reuse them.
+    """
+    articles = payload.get("articles") or {}
+    rows = articles.values() if isinstance(articles, dict) else articles
+    keys = articles.keys() if isinstance(articles, dict) else ()
+    tracks = [
+        *(payload.get("metadata") or {}).get("tracks", []),
+        *(str(row.get("track", "")) for row in rows if isinstance(row, dict)),
+        *(str(key).split("/", 1)[0] for key in keys),
+    ]
+    require_non_core_a1(tracks, tool=TOOL)
 
 
 def write_json(path: Path, payload: dict[str, Any]) -> None:
@@ -627,6 +651,7 @@ def parse_discovery_signals(discovery: dict[str, Any]) -> tuple[list[str], list[
 
 
 def iter_discovery_articles(tracks: list[str], allowed_slugs: set[str] | None = None) -> list[dict[str, str]]:
+    require_non_core_a1(tracks, tool=TOOL)
     articles: list[dict[str, str]] = []
     for track in tracks:
         discovery_dir = CURRICULUM_ROOT / track / "discovery"
@@ -789,6 +814,7 @@ def derive_article_concepts(
     model: str = DEFAULT_MODEL,
     cache: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
+    require_non_core_a1([track], tool=TOOL)
     cache = cache or {}
     key = normalize_slug_key(track, slug)
     cached_articles = cache.setdefault("articles", {})
@@ -1431,15 +1457,20 @@ def build_coverage_map(
     tracks: list[str],
     allowed_keys: set[str] | None = None,
 ) -> dict[str, Any]:
+    require_non_core_a1(tracks, tool=TOOL)
+    selected = {
+        key: article
+        for key, article in sorted(article_concepts.get("articles", {}).items())
+        if allowed_keys is None or key in allowed_keys
+    }
+    # Cached concepts of core A1 articles came from the retired plans/a1 (#10171).
+    require_non_core_a1_payload({"articles": selected})
     articles: list[dict[str, Any]] = []
     total_concepts = 0
     absent_concepts = 0
 
     with _open_readonly(str(SOURCES_DB_PATH)) as conn:
-        for key in sorted(article_concepts.get("articles", {})):
-            if allowed_keys is not None and key not in allowed_keys:
-                continue
-            article = article_concepts["articles"][key]
+        for article in selected.values():
             concept_results: list[dict[str, Any]] = []
             for concept_entry in article.get("concepts", []):
                 concept_result = check_concept_coverage(conn, concept_entry)
@@ -1476,6 +1507,7 @@ def run_audit(
     model: str = DEFAULT_MODEL,
     allowed_slugs: set[str] | None = None,
 ) -> dict[str, Any]:
+    require_non_core_a1(tracks, tool=TOOL)
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     cached_concepts = load_json(ARTICLE_CONCEPTS_PATH)
     cached_concepts.setdefault("metadata", {})
@@ -1529,7 +1561,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--tracks",
         default=",".join(DEFAULT_TRACKS),
-        help="Comma-separated core tracks to audit (default: a1,a2,b1)",
+        help="Comma-separated core tracks to audit (default: a2,b1; core A1 is refused)",
     )
     parser.add_argument(
         "--model",
@@ -1548,7 +1580,11 @@ def main() -> None:
     args = parse_args()
     tracks = [track.strip() for track in args.tracks.split(",") if track.strip()]
     allowed_slugs = {slug.strip() for slug in args.slugs.split(",") if slug.strip()} or None
-    result = run_audit(tracks=tracks, model=args.model, allowed_slugs=allowed_slugs)
+    try:
+        result = run_audit(tracks=tracks, model=args.model, allowed_slugs=allowed_slugs)
+    except CoreA1Refused as exc:
+        print(exc, file=sys.stderr)
+        raise SystemExit(2) from None
     coverage = result["coverage_map"]
     categories = result["categories"]
     print(
