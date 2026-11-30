@@ -1,14 +1,13 @@
-"""Public binding integrity and host-local keyed evidence. No private text in errors."""
+"""Sense binding integrity: book meanings, formula rows and reviewed spans."""
 
 from __future__ import annotations
 
 import hashlib
-import hmac
 import json
-import os
 import re
-import subprocess
+from collections.abc import Callable
 from dataclasses import dataclass, replace
+from functools import lru_cache
 from pathlib import Path
 
 import yaml
@@ -19,7 +18,7 @@ from lu_machinery.review.model_catalog import load_model_catalog, resolve_catalo
 from scripts.curriculum.validate import a1_reference
 from scripts.review.receipts import ledger
 
-from . import formulas, lock, sources
+from . import formulas, lock, publication, sources
 from . import reference_sense_v1 as matcher
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -27,25 +26,45 @@ INVENTORY = "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml"
 BINDINGS = "_sense_bindings.yaml"
 # Anna Ohoiko's A1 dictionary chooses the English after the request note and ULIF (operator, 2026-10-03).
 BOOK_METHOD = sources.REFERENCE_SOURCE
-# What CI cannot check for each binding method without the local receipt.
+# What CI cannot check for each binding method: the book meaning needs the extracted meanings
+# file, which stays outside Git; a reviewed span needs its review dispatch in the task store.
 LOCAL_PROOF_METHODS = {
-    matcher.METHOD: "private_commitment",
-    BOOK_METHOD: "private_commitment",
+    matcher.METHOD: "book_meaning",
+    BOOK_METHOD: "book_meaning",
     "reviewed.v1": "review_provenance",
 }
-CI_NOTICE = "unverifiable in CI (local receipt required)"
-# The host-local proof directory (--sense-proof-dir, else this variable): the commitment key, the
-# private meanings and one sealed receipt per level, under the names sense-select writes them with.
-PROOF_DIR_ENV = "LU_SENSE_PROOF_DIR"
-PROOF_KEY = "sense-commitment.key"
-PROOF_PRIVATE_INPUT = "reference-meanings.jsonl"
+CI_NOTICE = "unverifiable in CI (book meanings file or review dispatch required)"
+# The meanings extracted from the owner's copy of the book (scripts.ingest.build_ohoiko_a1_reference),
+# in the product checkout's data folder; outside Git.
+MEANINGS_FILE = "data/references/ohoiko-oho-a1-meanings.jsonl"
+# The registry/sources/owned-rights.yaml record whose author and title credit a book binding.
+CREDIT_SOURCE = "owned-oho-a1-workbook"
 
 
 def local_proof(binding: dict) -> str | None:
-    """What CI cannot check for this binding; a formula needs a receipt only when it commits to the book."""
+    """What CI cannot check for this binding; a formula needs the book only when the book chose it."""
     if binding.get("method") == formulas.METHOD:
-        return "private_commitment" if "commitment" in binding else None
+        return "book_meaning" if "meaning" in binding else None
     return LOCAL_PROOF_METHODS.get(binding.get("method"))
+
+
+def meanings_path(explicit: Path | None = None) -> Path:
+    """The extracted book meanings: ``explicit``, else this checkout's file, else the main checkout's."""
+    if explicit is not None:
+        return Path(explicit)
+    path = ROOT / MEANINGS_FILE
+    if path.is_file():
+        return path
+    from lu_machinery.guardrails.worktree_containment import resolve_main_root
+
+    return resolve_main_root(ROOT) / MEANINGS_FILE
+
+
+@lru_cache(maxsize=1)
+def credit() -> str:
+    """The book's author and title, as the owned-rights registry records them."""
+    entry = publication.load_owned_rights()[CREDIT_SOURCE]
+    return f"{entry['author']}, {entry['title']}"
 
 
 def canonical(value: object) -> bytes:
@@ -56,12 +75,6 @@ def digest(value: object) -> str:
     return hashlib.sha256(canonical(value)).hexdigest()
 
 
-def keyed(value: object, key: bytes) -> str:
-    if len(key) < 32:
-        raise ValueError("commitment_key_invalid")
-    return hmac.new(key, canonical(value), hashlib.sha256).hexdigest()
-
-
 def public_entries(path: Path) -> list[dict]:
     """Disambiguate repeated page locators by their public inventory row position."""
     payload = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -69,20 +82,22 @@ def public_entries(path: Path) -> list[dict]:
     return [{**row, "locator": f"{row['locator']}#{index + 1}"} for index, row in enumerate(rows)]
 
 
-def private_entries(path: Path, inventory: list[dict]) -> dict[str, dict]:
-    """Require total, unique, inventory-bound coverage before any selection."""
-    values = [json.loads(line) for line in split_jsonl_lines(path.read_text()) if line.strip()]
+def reference_meanings(path: Path, inventory: list[dict]) -> dict[str, dict]:
+    """The extracted book meanings by locator; total, unique, inventory-bound coverage is required."""
+    if not path.is_file():
+        raise ValueError("reference_meanings_missing")
+    values = [json.loads(line) for line in split_jsonl_lines(path.read_text(encoding="utf-8")) if line.strip()]
     by_locator = {row["locator"]: row for row in values}
     if len(by_locator) != len(values) or set(by_locator) != {row["locator"] for row in inventory}:
-        raise ValueError("private_inventory_coverage_invalid")
+        raise ValueError("reference_meanings_coverage_invalid")
     for row in inventory:
-        private = by_locator[row["locator"]]
+        entry = by_locator[row["locator"]]
         if (
-            private.get("inventory_label", private.get("printed_label")) != row["stressed"]
-            or not isinstance(private.get("meaning"), str)
-            or not private["meaning"].strip()
+            entry.get("inventory_label", entry.get("printed_label")) != row["stressed"]
+            or not isinstance(entry.get("meaning"), str)
+            or not entry["meaning"].strip()
         ):
-            raise ValueError("private_entry_invalid")
+            raise ValueError("reference_meanings_entry_invalid")
     return by_locator
 
 
@@ -161,8 +176,9 @@ class Context:
                 return sources.GlossSelection(reason="formula_binding_missing")
             pool = candidate_list(word, rows)
             selected = next((c for c in pool if all(c[k] == binding.get(k) for k in matcher.REF_FIELDS)), None)
-            reference_valid = "commitment" not in binding or (
+            reference_valid = "meaning" not in binding or (
                 binding.get("inventory") == INVENTORY
+                and binding.get("credit") == credit()
                 and binding.get("locator")
                 in {
                     r["locator"]
@@ -192,9 +208,11 @@ class Context:
         if self.invalid:
             return sources.GlossSelection(reason="reference_binding_invalid")
         if binding and binding["method"] == BOOK_METHOD:
-            if binding["inventory"] != INVENTORY or binding["locator"] not in {
-                r["locator"] for r in self.labelled(word)
-            }:
+            if (
+                binding["inventory"] != INVENTORY
+                or binding["credit"] != credit()
+                or binding["locator"] not in {r["locator"] for r in self.labelled(word)}
+            ):
                 return sources.GlossSelection(reason="reference_binding_invalid")
             selection = sources.select_gloss(word, rows, payload, reference=binding, **kwargs)
             if not selection.by_reference:
@@ -211,6 +229,7 @@ class Context:
             )
             if binding["method"] == matcher.METHOD and (
                 binding["inventory"] != INVENTORY
+                or binding["credit"] != credit()
                 or binding["locator"] not in {r["locator"] for r in self.members(word)}
             ):
                 selected = None
@@ -269,28 +288,39 @@ def compatible_pos(book_pos: str, pos: str) -> bool:
     return book_pos == pos or book_pos == "unlabelled" or (book_pos not in open_class and pos not in open_class)
 
 
-def book_binding(word: dict, choice: dict, private: dict, key: bytes, key_id: str) -> dict:
-    return {
-        "word": word["id"],
-        "method": BOOK_METHOD,
-        **choice,
-        "inventory": INVENTORY,
-        "locator": private["locator"],
-        "commitment": keyed(private, key),
-        "key_id": key_id,
-    }
+def book_reference(entry: dict) -> dict:
+    """Where a binding's English comes from: the book entry's page locator, its meaning and the credit."""
+    return {"inventory": INVENTORY, "locator": entry["locator"], "meaning": entry["meaning"], "credit": credit()}
 
 
-def reference_binding(word: dict, ref: dict, private: dict, key: bytes, key_id: str) -> dict:
-    return {
-        "word": word["id"],
-        "method": matcher.METHOD,
-        **ref,
-        "inventory": INVENTORY,
-        "locator": private["locator"],
-        "commitment": keyed(private, key),
-        "key_id": key_id,
-    }
+def book_word_binding(
+    word: dict, context: Context, book: dict, rows: list[dict], payload: dict | None
+) -> tuple[dict | None, dict]:
+    """The ``ohoiko_reference`` binding ``sense-select`` writes for one lexical word, and its decision.
+
+    Members are the entries whose printed label (as extracted) and inventory headword are both
+    the lemma; ``book_choice`` picks the English from their meanings.
+    """
+    members = [
+        m for m in context.labelled(word) if printed_headword(book[m["locator"]]["printed_label"]) == word["lemma"]
+    ]
+    if not members:
+        return None, {"word": word["id"], "reason": "reference_non_member"}
+    result = book_choice(word, rows, payload, [book[m["locator"]]["meaning"] for m in members])
+    if result is None:
+        return None, {"word": word["id"], "reason": "reference_no_gloss"}
+    choice, index = result
+    entry = book[members[index]["locator"]]
+    decision = {"word": word["id"], "match": choice["match"], "locator": entry["locator"]}
+    return book_binding(word, choice, entry), decision
+
+
+def book_binding(word: dict, choice: dict, entry: dict) -> dict:
+    return {"word": word["id"], "method": BOOK_METHOD, **choice, **book_reference(entry)}
+
+
+def reference_binding(word: dict, ref: dict, entry: dict) -> dict:
+    return {"word": word["id"], "method": matcher.METHOD, **ref, **book_reference(entry)}
 
 
 def candidate_list(word: dict, rows: list[dict]) -> list[dict]:
@@ -320,12 +350,9 @@ def formula_binding(word: dict, pool: list[dict], chosen: dict) -> dict:
 
 
 def choose_formula(
-    word: dict, pool: list[dict], inventory: list[dict], private: dict | None = None
+    word: dict, pool: list[dict], inventory: list[dict], book: dict | None = None
 ) -> tuple[dict | None, dict]:
-    """Private meaning selects public wording, then request note, then source order.
-
-    Diagnostics carry only public coordinates, locators and reason codes.
-    """
+    """The book meaning selects the dictionary wording, then the request note, then source order."""
     if not pool:
         return None, {"word": word["id"], "reason": "formula_binding_missing"}
     names = {formulas.printed_headword(word["text"])}
@@ -335,7 +362,7 @@ def choose_formula(
             for v in (member["lemma"], member.get("stressed", ""), *member.get("variants", []))
         ):
             continue
-        reference = (private or {}).get(member["locator"])
+        reference = (book or {}).get(member["locator"])
         if reference is None:
             continue
         group = matcher.classify(reference["meaning"])
@@ -363,27 +390,17 @@ def choose_formula(
 
 
 def auto_formula_binding(
-    word: dict,
-    rows: list[dict],
-    inventory: list[dict],
-    private: dict | None = None,
-    key: bytes | None = None,
-    key_id: str | None = None,
+    word: dict, rows: list[dict], inventory: list[dict], book: dict | None = None
 ) -> tuple[dict | None, dict]:
     pool = candidate_list(word, rows)
-    chosen, decision = choose_formula(word, pool, inventory, private)
+    chosen, decision = choose_formula(word, pool, inventory, book)
     if chosen is None:
         if rows:
             raise ValueError("formula_gloss_ineligible")
         return None, decision
     binding = formula_binding(word, pool, chosen)
-    if decision["reason"] == "formula_reference_match" and key is not None and key_id:
-        binding.update(
-            inventory=INVENTORY,
-            locator=decision["locator"],
-            commitment=keyed(private[decision["locator"]], key),
-            key_id=key_id,
-        )
+    if decision["reason"] == "formula_reference_match":
+        binding.update(book_reference(book[decision["locator"]]))
     return binding, {**decision, **{k: chosen[k] for k in ("id", "span_index", "atom_index")}}
 
 
@@ -578,102 +595,45 @@ def _check_lexical_prompt(task: dict, attempt: dict, word: dict, pool: list[dict
         raise ValueError("review_prompt_unproven") from exc
 
 
-def git(repo: Path, *args: str) -> bytes:
-    return subprocess.run(["git", *args], cwd=repo, check=True, capture_output=True, timeout=30).stdout
-
-
-def receipt_payload(bindings: Path, private: dict, key: bytes, key_id: str, repo: Path) -> dict:
-    """The head and all public/private selection inputs are part of the seal."""
-    if git(repo, "status", "--porcelain", "--untracked-files=normal").strip():
-        raise ValueError("receipt_requires_clean_head")
-    return {
-        "bindings_sha256": hashlib.sha256(bindings.read_bytes()).hexdigest(),
-        "private_input_commitment": keyed(private, key),
-        "key_id": key_id,
-        "matcher": matcher.VERSION,
-        "head": git(repo, "rev-parse", "HEAD").decode().strip(),
-    }
-
-
-def write_receipt(path: Path, payload: dict, key: bytes) -> None:
-    lock.atomic_write(path, canonical({"payload": payload, "seal": keyed(payload, key)}), mode=0o600)
-
-
-def verify_receipt(path: Path, payload: dict, key: bytes) -> bool:
-    try:
-        receipt = json.loads(path.read_bytes())
-        return receipt["payload"] == payload and hmac.compare_digest(receipt["seal"], keyed(payload, key))
-    except (OSError, ValueError, KeyError, TypeError):
-        return False
-
-
-def proof_receipt_name(level: str) -> str:
-    return f"sense-receipt-{level}.json"
-
-
 class LocalProof:
     """Checks on this host what CI cannot (``local_proof``), for pack-verify.
 
     ``check`` returns None when the proof is absent (the CI notice stays), True when it
-    verifies and False when it is present but does not. A private commitment's proof is the
-    level receipt in the proof directory: its seal under the key, the current bindings bytes,
-    the private input's keyed digest, the matcher version, and the binding's own commitment
-    and key id. The sealed head is not compared: it is the head ``sense-select --check`` ran
-    on, which a squash merge never keeps. A ``reviewed.v1`` binding's proof is its review
-    dispatch in the task store, re-derived with ``reviewed_binding``. The key is only read;
-    nothing here names a path or prints private bytes.
+    verifies and False when it is present but does not. A book-backed binding's proof is the
+    extracted meanings file: the binding must equal what selection derives from the book now
+    (``book_word_binding`` for ``ohoiko_reference``, ``auto_formula_binding`` for a formula the
+    book chose, ``reference_sense_v1`` for a legacy ``a1_reference_meaning.v1``), so its
+    recorded meaning, locator and learner gloss all follow from the book. A ``reviewed.v1``
+    binding's proof is its review dispatch in the task store,
+    re-derived with ``reviewed_binding``; ``tasks`` resolves that store only when one is checked.
     """
 
-    def __init__(self, level: str, evidence_dir: Path, inventory: list[dict], directory: Path | None, tasks: Path):
-        self.level, self.evidence_dir, self.inventory = level, evidence_dir, inventory
-        self.directory, self.tasks = directory, tasks
-        self._receipt_read = False
-        self._sealed: tuple[bytes, dict, dict] | None = None
-
-    @staticmethod
-    def directory_from(explicit: Path | None) -> Path | None:
-        """The proof directory: --sense-proof-dir, else LU_SENSE_PROOF_DIR, else none."""
-        if explicit is not None:
-            return Path(explicit)
-        value = os.environ.get(PROOF_DIR_ENV)
-        return Path(value) if value else None
-
-    def _receipt(self) -> tuple[bytes, dict, dict] | None:
-        """(key, private entries, sealed payload) of a receipt that verifies; None when it does not."""
-        receipt_path = self.directory / proof_receipt_name(self.level)
-        try:
-            key = (self.directory / PROOF_KEY).read_bytes()
-            private = private_entries(self.directory / PROOF_PRIVATE_INPUT, self.inventory)
-            sealed = json.loads(receipt_path.read_bytes())["payload"]
-            expected = {
-                **sealed,
-                "bindings_sha256": hashlib.sha256((self.evidence_dir / BINDINGS).read_bytes()).hexdigest(),
-                "private_input_commitment": keyed(private, key),
-                "matcher": matcher.VERSION,
-            }
-        except (OSError, ValueError, KeyError, TypeError):
-            return None
-        return (key, private, sealed) if verify_receipt(receipt_path, expected, key) else None
+    def __init__(self, level: str, inventory: list[dict], meanings: Path, tasks: Callable[[], Path]):
+        self.level, self.inventory, self.meanings, self.tasks = level, inventory, meanings, tasks
+        self._book_read = False
+        self._book: dict[str, dict] | None = None
 
     def check(self, word: dict | None, binding: dict, api: sources.Sources) -> bool | None:
         kind = local_proof(binding)
-        if kind == "private_commitment":
-            if self.directory is None or not (self.directory / proof_receipt_name(self.level)).is_file():
+        if kind == "book_meaning":
+            if not self.meanings.is_file():
                 return None
-            if not self._receipt_read:
-                self._sealed, self._receipt_read = self._receipt(), True
-            if self._sealed is None:
+            if not self._book_read:
+                try:
+                    self._book = reference_meanings(self.meanings, self.inventory)
+                except (OSError, ValueError, KeyError, TypeError):
+                    self._book = None
+                self._book_read = True
+            if self._book is None or word is None:
                 return False
-            key, private, sealed = self._sealed
-            entry = private.get(binding.get("locator"))
-            return (
-                entry is not None
-                and binding.get("key_id") == sealed.get("key_id")
-                and hmac.compare_digest(str(binding.get("commitment")), keyed(entry, key))
-            )
+            try:
+                return self._rederived(word, binding, self._book, api) == binding
+            except (OSError, ValueError, KeyError, TypeError):
+                return False
         if kind == "review_provenance":
             task_id = (binding.get("reviewer") or {}).get("task_id")
-            if not isinstance(task_id, str) or not (self.tasks / f"{task_id}.json").is_file():
+            tasks = self.tasks()
+            if not isinstance(task_id, str) or not (tasks / f"{task_id}.json").is_file():
                 return None
             if word is None:
                 return False
@@ -685,10 +645,24 @@ class LocalProof:
                     binding["id"],
                     binding["span_index"],
                     task_id,
-                    self.tasks,
+                    tasks,
                     atom_index=binding["atom_index"],
                 )
             except (OSError, ValueError, KeyError, TypeError, ledger.LedgerError):
                 return False
             return current == binding
         return None
+
+    def _rederived(self, word: dict, binding: dict, book: dict, api: sources.Sources) -> dict | None:
+        """The binding selection writes for ``word`` from ``book``, in the cited binding's method."""
+        rows = rows_for(word, api)
+        method = binding.get("method")
+        if method == BOOK_METHOD:
+            payload = api.kaikki_rows([word["lemma"]]).raw.get(word["lemma"])
+            return book_word_binding(word, Context(self.level, {}, self.inventory), book, rows, payload)[0]
+        if method == formulas.METHOD:
+            return auto_formula_binding(word, rows, self.inventory, book)[0]
+        entry = book[str(binding.get("locator"))]
+        payload = api.kaikki_rows([word["lemma"]]).raw.get(word["lemma"])
+        result = matcher.select(word, rows, entry["meaning"], payload)
+        return reference_binding(word, result.ref, entry) if result.ref else None
