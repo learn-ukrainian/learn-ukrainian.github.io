@@ -776,3 +776,85 @@ def test_recap_word_selection_is_charged_for_what_it_prints(tmp_path):
         "a1/syn", plan, {"T-001": record}, {}, entries, replaces=("a1/syn", None), repo_root=tmp_path
     )
     assert [(step, message.split(":", 1)[0]) for step, message in found] == [("s1", "publication_limit")]
+
+
+@pytest.mark.parametrize(
+    "forgery,refusal",
+    [("file", "source file differs from its cited row"), ("chunk", "source identity cannot be established")],
+)
+def test_unverified_pack_source_never_selects_a_planned_print_policy(
+    synthetic_sources, synthetic_standard, tmp_path, forgery, refusal
+):
+    """Defect class (#13494 F6): an unverified pack source selects a publication policy.
+
+    Both cited rows belong to an owned source, whose examples never print. The locked pack claims
+    a quotable school textbook for a planned example and a recap-only text (no quote step), so
+    without the source-identity check on every planned print they take the textbook's policy.
+    """
+    import sqlite3
+
+    from scripts.curriculum.evidence import lock, pack, sources, verify
+
+    owned = "owned-oho-a1-transcripts"
+    with sqlite3.connect(synthetic_sources) as conn:
+        conn.execute("UPDATE textbooks SET source_file=? WHERE chunk_id IN ('chunk-1', 'chunk-2')", (owned,))
+    evidence = tmp_path / "evidence"
+    evidence.mkdir()
+    lock.write(evidence / "_words.yaml", lock.yaml_bytes({"words": [{"id": "W-001"}]}))
+    request = tmp_path / "req.yaml"
+    request.write_text(
+        yaml.safe_dump(
+            {
+                "request_schema": 1,
+                "module": "a1/test-mod",
+                "texts": [
+                    {
+                        "id": "T-001",
+                        "source": {"table": "textbooks", "chunk_id": "chunk-1"},
+                        "span": {"first_words": "synthetic-first", "last_words": "synthetic-last"},
+                        "supports": "Recap read.",
+                    }
+                ],
+                "examples": [
+                    {
+                        "id": "EX-001",
+                        "source": {"table": "textbooks", "chunk_id": "chunk-2"},
+                        "span": {"first_words": "second", "last_words": "testing"},
+                        "words": ["W-001"],
+                    }
+                ],
+            }
+        )
+    )
+    with sources.Sources(sources_db=synthetic_sources, standard_path=synthetic_standard) as src:
+        document = pack.build_pack(
+            "a1", "test-mod", request, evidence_dir=evidence, sources_instance=src, offline=True
+        )["pack"]
+    for record in (document["texts"][0], document["examples"][0]):
+        assert record["source"]["file"] == owned
+        if forgery == "file":
+            record["source"]["file"] = BOOK  # a registered, quotable textbook
+        else:
+            record["source"]["chunk_id"] = "chunk-gone"
+    lock.write(evidence / "test-mod.yaml", lock.yaml_bytes(document))
+    plans = tmp_path / "plans"
+    plans.mkdir()
+    plan = {
+        "lessons": [
+            {
+                "n": 1,
+                "steps": [
+                    {"id": "s1", "needs": ["example"], "evidence": ["EX-001"]},
+                    {"id": "s2", "evidence": ["T-001"], "task": {"learner_reads": ["T-001"]}},
+                ],
+            }
+        ]
+    }
+    (plans / "test-mod.yaml").write_text(yaml.safe_dump(plan))
+    with sources.Sources(sources_db=synthetic_sources, standard_path=synthetic_standard) as src:
+        result = verify.verify_pack(
+            "a1", "test-mod", evidence_dir=evidence, plans_dir=plans, sources_instance=src, offline=True
+        )
+    assert result["status"] == "failed"
+    for ref in ("EX-001", "T-001"):
+        assert f"publication_right: {ref} {refusal}" in " | ".join(result["errors"]), result["errors"]

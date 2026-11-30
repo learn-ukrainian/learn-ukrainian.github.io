@@ -774,6 +774,23 @@ def _excerpt_budget_errors(
     return errors
 
 
+def _printable_refs(plan: dict) -> set[str]:
+    """Every pack record a learner page built from this plan can print (#13494 F6).
+
+    The planned prints (quote and example steps, recap reads), every step ``evidence`` ref (a draft
+    block may print any of them: fresh-build check 3) and every activity ``learner_reads`` ref.
+    """
+    refs: set[Any] = {item.ref for item in publication.plan_occurrences(plan)}
+    for lesson in plan.get("lessons", [plan]):
+        refs.update(ref for step in lesson.get("steps") or [] for ref in step.get("evidence") or [])
+        activities = lesson.get("activities") or []
+        for activity in activities if isinstance(activities, list) else []:
+            reads = activity.get("learner_reads") if isinstance(activity, dict) else None
+            for selection in reads if isinstance(reads, list) else []:
+                refs.add(selection.get("ref") if isinstance(selection, dict) else selection)
+    return {ref for ref in refs if isinstance(ref, str)}
+
+
 def verify_pack(
     level: str,
     slug: str,
@@ -969,10 +986,18 @@ def verify_pack(
             # quote fallback: a missing or changed row is drift even when the quote
             # survives elsewhere in the file (chunk_id_moved stays an extra report).
             cited_row_check(item_id, source, chunk)
-            if item_id in quote_refs and chunk is not None and chunk.get("source_file") != source_file:
-                errors.append(f"{codes.PUBLICATION_RIGHT}: {item_id} source file differs from its cited row")
-            if item_id in quote_refs and chunk is not None and chunk.get("page") != source.get("page"):
-                errors.append(f"{codes.PUBLICATION_ATTRIBUTION}: {item_id} page differs from its cited row")
+            # A printable record's declared source selects its publication policy and attribution, so it must be
+            # the cited row's own file (and, for a text, page); without the row it is refused (#13494 F6).
+            if item_id in printed_refs:
+                if chunk is None:
+                    errors.append(
+                        f"{codes.PUBLICATION_RIGHT}: {item_id} source identity cannot be established: "
+                        f"no {table} row at its chunk_id"
+                    )
+                elif chunk.get("source_file") != source_file:
+                    errors.append(f"{codes.PUBLICATION_RIGHT}: {item_id} source file differs from its cited row")
+                elif item_id in text_ids and chunk.get("page") != source.get("page"):
+                    errors.append(f"{codes.PUBLICATION_ATTRIBUTION}: {item_id} page differs from its cited row")
 
             found_in_chunk = False
             if chunk is not None:
@@ -999,12 +1024,15 @@ def verify_pack(
 
         # 4. Texts
         quote_refs = {}
+        printed_refs: set[str] = set()
+        text_ids = {t["id"] for t in pack_doc.get("texts", [])}
         budget_plan = None
         try:
             plan_doc = yaml.safe_load(read_plan_text(plan_path))
             if not isinstance(plan_doc, dict):
                 raise ValueError("plan must be a mapping")
             quote_refs = publication.quoted_records(plan_doc)
+            printed_refs = _printable_refs(plan_doc)
             budget_plan = plan_doc
             if cited_gloss_ids(plan_doc):
                 try:
