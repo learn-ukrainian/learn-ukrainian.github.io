@@ -798,8 +798,9 @@ def _run_in_worktree(args: argparse.Namespace, raw_argv: list[str]) -> int:
             )
         except PrimaryCheckoutSafetyError as exc:
             print(f"v7_build: error — {exc}", file=sys.stderr)
-            return exc.exit_code
-        _print_worktree_summary(worktree, level=level, slug=slug, result=result)
+            exit_code = exc.exit_code
+        else:
+            _print_worktree_summary(worktree, level=level, slug=slug, result=result)
     return exit_code
 
 

@@ -470,14 +470,14 @@ class TestCompileCommand:
     def test_skip_does_not_log_compile_or_update_index(self):
         from wiki.compile import cmd_compile_one
 
-        with patch("wiki.compile._get_domain", return_value="pedagogy/a1"), \
+        with patch("wiki.compile._get_domain", return_value="grammar/a2"), \
              patch("wiki.compile._compiled_article_is_ready", return_value=True), \
              patch("wiki.compile.gather_discovery_sources") as gather_sources, \
              patch("wiki.compile.enrich_sources") as enrich_sources, \
              patch("wiki.compile.compile_article") as compile_article, \
              patch("wiki.compile.update_index") as update_index, \
              patch("wiki.compile.log_event") as log_event:
-            ok = cmd_compile_one("a1", "demo")
+            ok = cmd_compile_one("a2", "demo")
 
         assert ok is True
         gather_sources.assert_not_called()
@@ -491,12 +491,12 @@ class TestCompileCommand:
 
         with patch("wiki.compile.list_discovery_slugs", return_value=["done", "todo"]), \
              patch("wiki.compile._compiled_article_is_ready", side_effect=[True, False]), \
-             patch("wiki.compile._get_domain", return_value="pedagogy/a1"), \
+             patch("wiki.compile._get_domain", return_value="grammar/a2"), \
              patch("wiki.compile.cmd_compile_one", return_value=True) as compile_one:
-            cmd_compile_all("a1")
+            cmd_compile_all("a2")
 
         compile_one.assert_called_once_with(
-            "a1",
+            "a2",
             "todo",
             force=False,
             dry_run=False,
@@ -511,9 +511,9 @@ class TestCompileCommand:
         ``--dim-review`` path (post-#1455)."""
         from wiki.compile import cmd_compile_one
 
-        article_path = Path("wiki/pedagogy/a1/demo.md")
+        article_path = Path("wiki/grammar/a2/demo.md")
 
-        with patch("wiki.compile._get_domain", return_value="pedagogy/a1"), \
+        with patch("wiki.compile._get_domain", return_value="grammar/a2"), \
              patch("wiki.compile.gather_discovery_sources", return_value={}), \
              patch("wiki.compile.enrich_sources", return_value=[{"chunk_id": "c1", "text": "text"}]), \
              patch("wiki.compile._slug_to_topic", return_value="Demo"), \
@@ -522,10 +522,78 @@ class TestCompileCommand:
              patch("wiki.compile.update_index"), \
              patch("wiki.compile.log_event"), \
              patch("wiki.state.is_compiled", return_value=False):
-            ok = cmd_compile_one("a1", "demo", review=True)
+            ok = cmd_compile_one("a2", "demo", review=True)
 
         assert ok is True
-        review.assert_called_once_with(article_path, "a1", "demo")
+        review.assert_called_once_with(article_path, "a2", "demo")
+
+    def test_core_a1_refused_for_compile_and_review_only(self, tmp_path, monkeypatch, capsys):
+        """Defect class: core-A1 material reaching a wiki writer or reviewer.
+
+        Verifies ``--track a1`` is refused by ``scripts/wiki/compile.py`` for
+        compile and ``--review-only`` (plus ``--list``, traversal slugs, and
+        programmatic entrypoints), and that ``TRACK_DOMAINS['a2']`` no longer
+        reads ``pedagogy/a1``.
+        """
+        from scripts.build.v7_build import core_a1_refusal
+        from wiki import compile as wiki_compile
+        from wiki.config import TRACK_DOMAINS
+
+        assert "pedagogy/a1" not in TRACK_DOMAINS["a2"]
+        assert TRACK_DOMAINS["a2"] == ["grammar/a2"]
+
+        cli_cases = [
+            (["compile.py", "--track", "a1", "--slug", "sounds-letters-and-hello", "--dry-run"], "a1", "sounds-letters-and-hello"),
+            (["compile.py", "--track", "a1", "--all", "--dry-run"], "a1", "all"),
+            (["compile.py", "--track", "a1", "--review-only"], "a1", "all"),
+            (["compile.py", "--track", "a1", "--review-only", "--slug", "sounds-letters-and-hello"], "a1", "sounds-letters-and-hello"),
+            (["compile.py", "--track", "a1", "--list"], "a1", "all"),
+            (["compile.py", "--track", "a2", "--slug", "../a1/things-have-gender", "--dry-run"], "a2", "../a1/things-have-gender"),
+        ]
+
+        with patch("wiki.compile.cmd_compile_one") as mock_compile_one, \
+             patch("wiki.compile.cmd_compile_all") as mock_compile_all, \
+             patch("wiki.compile.cmd_review_existing") as mock_review_existing, \
+             patch("wiki.compile.cmd_list") as mock_list:
+            for argv, expected_level, expected_slug in cli_cases:
+                monkeypatch.setattr(sys, "argv", argv)
+                with pytest.raises(SystemExit) as exc_info:
+                    wiki_compile.main()
+                assert exc_info.value.code == 2
+                captured = capsys.readouterr()
+                assert captured.out == ""
+                expected_msg = core_a1_refusal(expected_level, expected_slug, tool="wiki_compile")
+                assert expected_msg is not None
+                assert captured.err.strip() == expected_msg
+
+            mock_compile_one.assert_not_called()
+            mock_compile_all.assert_not_called()
+            mock_review_existing.assert_not_called()
+            mock_list.assert_not_called()
+
+        article_path = tmp_path / "demo.md"
+        article_path.write_text("# Demo\n\n" + ("Body text. " * 20), encoding="utf-8")
+
+        with patch("wiki.compile.compile_article") as mock_compile_article, \
+             patch("wiki.compile.list_discovery_slugs") as mock_list_discovery, \
+             patch("wiki.compile._existing_article_paths") as mock_existing_paths, \
+             patch("wiki.review.review_article") as mock_review_article:
+            for call in (
+                lambda: wiki_compile.cmd_compile_one("a1", "sounds-letters-and-hello"),
+                lambda: wiki_compile.cmd_compile_one("a1-v1", "sounds-letters-and-hello"),
+                lambda: wiki_compile.cmd_compile_all("a1"),
+                lambda: wiki_compile.cmd_review_existing("a1"),
+                lambda: wiki_compile.cmd_review_existing("A1", slug="sounds-letters-and-hello"),
+                lambda: wiki_compile.cmd_list("a1"),
+                lambda: wiki_compile._review_article(article_path, "a1", "demo"),
+            ):
+                with pytest.raises(ValueError, match="wiki_compile: refused"):
+                    call()
+
+            mock_compile_article.assert_not_called()
+            mock_list_discovery.assert_not_called()
+            mock_existing_paths.assert_not_called()
+            mock_review_article.assert_not_called()
 
     @pytest.mark.parametrize(
         ("domain", "expected_overrides"),

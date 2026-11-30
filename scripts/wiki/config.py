@@ -92,7 +92,7 @@ WIKI_DOMAINS = [
 TRACK_DOMAINS: dict[str, list[str]] = {
     # Core levels — each reads its own domain
     "a1": ["pedagogy/a1"],
-    "a2": ["grammar/a2", "pedagogy/a1"],  # A2 can also read A1 pedagogy
+    "a2": ["grammar/a2"],
     "b1": ["grammar/b1", "grammar/a2"],
     "b2": ["grammar/b2", "grammar/b1"],
     "c1": ["academic/c1", "grammar/b2"],
