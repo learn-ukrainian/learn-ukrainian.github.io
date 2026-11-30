@@ -774,21 +774,24 @@ def _excerpt_budget_errors(
     return errors
 
 
-def _printable_refs(plan: dict) -> set[str]:
-    """Every pack record a learner page built from this plan can print (#13494 F6).
+def _plan_cited_refs(plan: Any) -> set[str]:
+    """Every string in the plan: each pack record id it names, in any field (#13494 F6).
 
-    The planned prints (quote and example steps, recap reads), every step ``evidence`` ref (a draft
-    block may print any of them: fresh-build check 3) and every activity ``learner_reads`` ref.
+    A cited record can reach a learner page by many fields: quote, example and recap prints, any step
+    ``evidence`` ref a draft block prints (fresh-build check 3), Resources credits (step ``evidence``,
+    ``explains``, ``ref``) and activity reads. Naming no field keeps a new one from escaping the check.
     """
-    refs: set[Any] = {item.ref for item in publication.plan_occurrences(plan)}
-    for lesson in plan.get("lessons", [plan]):
-        refs.update(ref for step in lesson.get("steps") or [] for ref in step.get("evidence") or [])
-        activities = lesson.get("activities") or []
-        for activity in activities if isinstance(activities, list) else []:
-            reads = activity.get("learner_reads") if isinstance(activity, dict) else None
-            for selection in reads if isinstance(reads, list) else []:
-                refs.add(selection.get("ref") if isinstance(selection, dict) else selection)
-    return {ref for ref in refs if isinstance(ref, str)}
+    found: set[str] = set()
+    stack = [plan]
+    while stack:
+        value = stack.pop()
+        if isinstance(value, str):
+            found.add(value)
+        elif isinstance(value, dict):
+            stack.extend(value.values())
+        elif isinstance(value, list):
+            stack.extend(value)
+    return found
 
 
 def verify_pack(
@@ -986,9 +989,9 @@ def verify_pack(
             # quote fallback: a missing or changed row is drift even when the quote
             # survives elsewhere in the file (chunk_id_moved stays an extra report).
             cited_row_check(item_id, source, chunk)
-            # A printable record's declared source selects its publication policy and attribution, so it must be
+            # A plan-cited record's declared source selects its publication policy and attribution, so it must be
             # the cited row's own file (and, for a text, page); without the row it is refused (#13494 F6).
-            if item_id in printed_refs:
+            if item_id in cited_refs:
                 if chunk is None:
                     errors.append(
                         f"{codes.PUBLICATION_RIGHT}: {item_id} source identity cannot be established: "
@@ -1024,7 +1027,7 @@ def verify_pack(
 
         # 4. Texts
         quote_refs = {}
-        printed_refs: set[str] = set()
+        cited_refs: set[str] = set()
         text_ids = {t["id"] for t in pack_doc.get("texts", [])}
         budget_plan = None
         try:
@@ -1032,7 +1035,7 @@ def verify_pack(
             if not isinstance(plan_doc, dict):
                 raise ValueError("plan must be a mapping")
             quote_refs = publication.quoted_records(plan_doc)
-            printed_refs = _printable_refs(plan_doc)
+            cited_refs = _plan_cited_refs(plan_doc)
             budget_plan = plan_doc
             if cited_gloss_ids(plan_doc):
                 try:
