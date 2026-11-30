@@ -7,7 +7,7 @@ from unittest.mock import Mock
 
 import pytest
 from lu_machinery.agent_runtime import bounded_advisory as advisory
-from lu_machinery.dispatcher import checks, cli, git, store, worker
+from lu_machinery.dispatcher import checks, cli, git, providers, store, worker
 from lu_machinery.fleet import credit_lane
 
 
@@ -121,7 +121,7 @@ def test_non_bounded_model_needs_no_advisory(launch, capsys, model):
     ("read-only", "code", "practice", "scripts/audit/generate_practice_deck.py", True),
 ])
 def test_gemini_ukrainian_review_of_record_is_admitted_only_read_only(
-    launch, capsys, tmp_path, mode, profile, family, path, admitted,
+    launch, capsys, tmp_path, monkeypatch, mode, profile, family, path, admitted,
 ):
     """Defect class: a read-only review of record is refused for its family or for naming code paths.
 
@@ -130,6 +130,8 @@ def test_gemini_ukrainian_review_of_record_is_admitted_only_read_only(
     """
     (tmp_path / "scripts/audit").mkdir(parents=True)
     if mode == "workspace-write":
+        # Model a configured AGY installation without consulting the runner's home.
+        monkeypatch.setattr(providers, "has_ambient_sources_config", lambda agent, **_: agent == "agy")
         # Owned-path writes require a canonical origin. The envelope is not that gate.
         subprocess.run(["git", "-C", str(tmp_path), "init", "--initial-branch=main"], check=True, capture_output=True, timeout=30)
         subprocess.run(
