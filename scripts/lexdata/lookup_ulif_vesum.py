@@ -4,16 +4,19 @@ Materializes ULIF entries, sections, authenticated paradigm forms, and legacy
 authentication records (using ``ULIF_FORMS_PARSER_VERSION``), VESUM forms and
 markers (preserving ``HIDDEN_MARKERS`` filtering), and PULS CEFR rows into the
 ``lexdata`` SQLite lookup tables under the S1 contract.
+
+All upstream reads stream in bounded batches so live builds stay well within
+``Admission.rss_cap_bytes`` (2 GiB).
 """
 
 from __future__ import annotations
 
 import hashlib
+import itertools
 import json
 import re
 import unicodedata
-from collections import defaultdict
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import dataclass, field
 from typing import Any, Protocol, runtime_checkable
 
@@ -28,6 +31,7 @@ PULS_PARSER_VERSION = "puls-lookup-v1"
 
 HIDDEN_MARKERS: tuple[str, ...] = ("bad", "obsc", "subst")
 _HIDDEN_MARKER_SET = frozenset(HIDDEN_MARKERS)
+STREAM_BATCH_SIZE = 2000
 
 _RAW_SHA_RE = re.compile(r"^sha256:([0-9a-f]{64})$")
 _VALID_ULIF_STATUSES = frozenset({"ok", "not_found", "transient_error", "parse_error"})
@@ -115,6 +119,37 @@ def dict_rows(conn: Any, sql: str, params: tuple[Any, ...] = ()) -> list[dict[st
     cursor = conn.execute(sql, params)
     names = [col[0] for col in cursor.description]
     return [dict(zip(names, row, strict=True)) for row in cursor.fetchall()]
+
+
+def iter_dict_rows(
+    conn: Any,
+    sql: str,
+    params: tuple[Any, ...] = (),
+    *,
+    batch_size: int = STREAM_BATCH_SIZE,
+) -> Iterator[dict[str, Any]]:
+    """Stream query rows as dicts in fixed-size batches (constant memory)."""
+    cursor = conn.execute(sql, params)
+    names = [col[0] for col in cursor.description]
+    while batch := cursor.fetchmany(batch_size):
+        for row in batch:
+            yield dict(zip(names, row, strict=True))
+
+
+def streaming_selection_snapshot(
+    query: str,
+    units: Iterable[tuple[str, str]],
+) -> records.SelectionSnapshot:
+    """Compute a deterministic selection snapshot in O(1) RAM from ordered ``(locator, fingerprint)`` pairs."""
+    digest = hashlib.sha256()
+    count = 0
+    for locator, fingerprint in units:
+        digest.update(locator.encode("utf-8"))
+        digest.update(b"\x00")
+        digest.update(fingerprint.encode("ascii"))
+        digest.update(b"\n")
+        count += 1
+    return records.SelectionSnapshot(query, count, digest.hexdigest())
 
 
 def provenance_row(
@@ -239,7 +274,7 @@ def _read_raw_blob(raw_conn: Any, sha: str) -> bytes:
 
 
 class UlifLookupAdapter:
-    """Materialize ULIF entries, sections, auth records, and authenticated forms."""
+    """Stream ULIF entries, sections, auth records, and authenticated forms in O(1) memory."""
 
     source_id = "ulif"
     parser_id = "ulif"
@@ -251,48 +286,40 @@ class UlifLookupAdapter:
         "lookup_ulif_forms",
     )
 
-    def _load_bundle(self, l0: Mapping[str, Any]) -> list[dict[str, Any]]:
+    def _iter_bundles(self, l0: Mapping[str, Any], *, keep_bytes: bool) -> Iterator[dict[str, Any]]:
         sources = l0["sources"]
         raw_conn = l0.get("ulif_raw")
         if not table_exists(sources, "ulif_dictua_entries"):
-            return []
-        entries = dict_rows(sources, "SELECT * FROM ulif_dictua_entries ORDER BY id")
-        sections_by_entry: dict[int, list[dict[str, Any]]] = defaultdict(list)
-        if table_exists(sources, "ulif_dictua_sections"):
-            for row in dict_rows(
-                sources,
-                "SELECT id, entry_id, kind, source_order, sense_or_group_id, payload_json "
-                "FROM ulif_dictua_sections ORDER BY entry_id, kind, source_order, id",
-            ):
-                sections_by_entry[row["entry_id"]].append(row)
-        forms_by_entry: dict[int, list[dict[str, Any]]] = defaultdict(list)
-        if table_exists(sources, "ulif_forms"):
-            for row in dict_rows(sources, "SELECT * FROM ulif_forms ORDER BY entry_id, id"):
-                forms_by_entry[row["entry_id"]].append(row)
-        failures_by_entry: dict[int, dict[str, Any]] = {}
-        if table_exists(sources, "ulif_forms_failures"):
-            for row in dict_rows(sources, "SELECT entry_id, reason, locator FROM ulif_forms_failures ORDER BY entry_id"):
-                failures_by_entry[row["entry_id"]] = row
+            return
+        has_sections = table_exists(sources, "ulif_dictua_sections")
+        has_forms = table_exists(sources, "ulif_forms")
+        has_failures = table_exists(sources, "ulif_forms_failures")
+        seen_homonyms: set[bytes] = set()
 
-        bundles: list[dict[str, Any]] = []
-        seen_homonyms: set[tuple[str, int]] = set()
-        for entry in entries:
+        for entry in iter_dict_rows(sources, "SELECT * FROM ulif_dictua_entries ORDER BY id"):
             entry_id = _require_pos_int(entry.get("id"), "ulif_entry_id")
             homonym_index = _require_pos_int(entry.get("homonym_index"), "ulif_homonym_index")
             norm_q = _require_nonempty_str(entry.get("normalized_query"), "ulif_normalized_query")
-            homonym_key = (ulif_dictua_parse.normalize_ulif_spelling(norm_q), homonym_index)
-            if homonym_key in seen_homonyms:
+            homonym_sig = hashlib.blake2b(
+                f"{ulif_dictua_parse.normalize_ulif_spelling(norm_q)}\0{homonym_index}".encode(),
+                digest_size=16,
+            ).digest()
+            if homonym_sig in seen_homonyms:
                 raise LookupInputError("duplicate_ulif_homonym")
-            seen_homonyms.add(homonym_key)
+            seen_homonyms.add(homonym_sig)
+
             status = _require_str(entry.get("status"), "ulif_status")
             if status not in _VALID_ULIF_STATUSES:
                 raise LookupInputError("invalid_ulif_status")
             homonym_checked = entry.get("homonym_checked")
             if homonym_checked not in (0, 1) or isinstance(homonym_checked, bool):
                 raise LookupInputError("invalid_ulif_homonym_checked")
+
             manifest_sha = ""
+            manifest_fp: str | None = None
             manifest_bytes: bytes | None = None
             page_sha = ""
+            page_fp: str | None = None
             page_bytes: bytes | None = None
             raw_ref = entry.get("raw_response_ref") or ""
             if status == "ok" and homonym_checked == 1:
@@ -300,30 +327,62 @@ class UlifLookupAdapter:
                 if parsed_manifest_sha is None:
                     raise LookupInputError("malformed_ulif_raw_response_ref")
                 manifest_sha = parsed_manifest_sha
-                manifest_bytes = _read_raw_blob(raw_conn, manifest_sha)
+                raw_manifest = _read_raw_blob(raw_conn, manifest_sha)
+                manifest_fp = records.bytes_fingerprint(raw_manifest)
                 try:
-                    manifest_obj = json.loads(manifest_bytes.decode("utf-8"))
+                    manifest_obj = json.loads(raw_manifest.decode("utf-8"))
                 except (UnicodeDecodeError, ValueError):
                     raise LookupInputError("malformed_ulif_raw_manifest") from None
                 if not isinstance(manifest_obj, dict):
                     raise LookupInputError("malformed_ulif_raw_manifest")
+                if keep_bytes:
+                    manifest_bytes = raw_manifest
                 if "paradigm" in manifest_obj:
                     parsed_page_sha = _raw_sha(manifest_obj["paradigm"])
                     if parsed_page_sha is None:
                         raise LookupInputError("malformed_ulif_paradigm_ref")
                     page_sha = parsed_page_sha
-                    page_bytes = _read_raw_blob(raw_conn, page_sha)
-            bundles.append({
+                    raw_page = _read_raw_blob(raw_conn, page_sha)
+                    page_fp = records.bytes_fingerprint(raw_page)
+                    if keep_bytes:
+                        page_bytes = raw_page
+
+            sections = (
+                dict_rows(
+                    sources,
+                    "SELECT id, entry_id, kind, source_order, sense_or_group_id, payload_json "
+                    "FROM ulif_dictua_sections WHERE entry_id = ? ORDER BY kind, source_order, id",
+                    (entry_id,),
+                )
+                if has_sections
+                else []
+            )
+            forms = (
+                dict_rows(sources, "SELECT * FROM ulif_forms WHERE entry_id = ? ORDER BY id", (entry_id,))
+                if has_forms
+                else []
+            )
+            failure_rows = (
+                dict_rows(
+                    sources,
+                    "SELECT entry_id, reason, locator FROM ulif_forms_failures WHERE entry_id = ?",
+                    (entry_id,),
+                )
+                if has_failures
+                else []
+            )
+            yield {
                 "entry": entry,
-                "sections": sections_by_entry.get(entry_id, []),
-                "forms": forms_by_entry.get(entry_id, []),
-                "failure": failures_by_entry.get(entry_id),
+                "sections": sections,
+                "forms": forms,
+                "failure": failure_rows[0] if failure_rows else None,
                 "manifest_sha": manifest_sha,
+                "manifest_fp": manifest_fp,
                 "manifest_bytes": manifest_bytes,
                 "page_sha": page_sha,
+                "page_fp": page_fp,
                 "page_bytes": page_bytes,
-            })
-        return bundles
+            }
 
     def _l0_rows(self, bundle: Mapping[str, Any]) -> tuple[records.L0Row, ...]:
         entry = bundle["entry"]
@@ -346,36 +405,27 @@ class UlifLookupAdapter:
                     records.row_fingerprint(bundle["failure"]),
                 )
             )
-        if bundle["manifest_bytes"] is not None:
-            rows.append(
-                records.L0Row(
-                    f"ulif_raw:manifest:{bundle['manifest_sha']}",
-                    records.bytes_fingerprint(bundle["manifest_bytes"]),
-                )
-            )
-        if bundle["page_bytes"] is not None:
-            rows.append(
-                records.L0Row(
-                    f"ulif_raw:paradigm:{bundle['page_sha']}",
-                    records.bytes_fingerprint(bundle["page_bytes"]),
-                )
-            )
+        if bundle["manifest_fp"] is not None:
+            rows.append(records.L0Row(f"ulif_raw:manifest:{bundle['manifest_sha']}", bundle["manifest_fp"]))
+        if bundle["page_fp"] is not None:
+            rows.append(records.L0Row(f"ulif_raw:paradigm:{bundle['page_sha']}", bundle["page_fp"]))
         return tuple(rows)
 
     def snapshot(self, l0: Mapping[str, Any]) -> records.SelectionSnapshot:
-        bundles = self._load_bundle(l0)
-        fingerprints = [
-            sha256_canonical(sorted([row.locator, row.fingerprint] for row in self._l0_rows(bundle)))
-            for bundle in bundles
-        ]
-        return records.SelectionSnapshot(
+        def _pairs() -> Iterator[tuple[str, str]]:
+            for bundle in self._iter_bundles(l0, keep_bytes=False):
+                entry_id = bundle["entry"]["id"]
+                locator = f"sources:ulif_dictua_entries:id={entry_id}"
+                fp = sha256_canonical(sorted([row.locator, row.fingerprint] for row in self._l0_rows(bundle)))
+                yield locator, fp
+
+        return streaming_selection_snapshot(
             "SELECT * FROM ulif_dictua_entries ORDER BY id (+ sections, forms, failures, raw)",
-            len(fingerprints),
-            records.selection_digest(fingerprints),
+            _pairs(),
         )
 
     def iter_units(self, l0: Mapping[str, Any]) -> Iterable[records.UnitInput]:
-        for bundle in self._load_bundle(l0):
+        for bundle in self._iter_bundles(l0, keep_bytes=True):
             entry_id = bundle["entry"]["id"]
             yield records.UnitInput(
                 source_id=self.source_id,
@@ -637,48 +687,94 @@ class UlifLookupAdapter:
 
 
 class VesumLookupAdapter:
-    """Materialize VESUM forms and hidden-marker metadata grouped by entry_id."""
+    """Stream VESUM forms and hidden-marker metadata grouped by ``entry_id`` in O(1) memory."""
 
     source_id = "vesum"
     parser_id = "vesum"
     stores = ("vesum",)
     tables = ("lookup_vesum_forms", "lookup_vesum_markers")
 
-    def _load_entries(self, l0: Mapping[str, Any]) -> tuple[str, list[tuple[int, list[dict[str, Any]], dict[int, list[dict[str, Any]]]]]]:
-        conn = l0["vesum"]
-        if not table_exists(conn, "forms_all"):
-            return ("vesum-reingest-v2", [])
-        edition = "vesum-reingest-v2"
+    def _vesum_edition(self, conn: Any) -> str:
         if table_exists(conn, "vesum_build_metadata"):
             row = conn.execute(
                 "SELECT value FROM vesum_build_metadata WHERE key = 'canonical_jsonl_sha256'"
             ).fetchone()
             if row and row[0]:
-                edition = f"vesum@{str(row[0])[:16]}"
-        forms_by_entry: dict[int, list[dict[str, Any]]] = defaultdict(list)
-        for row in dict_rows(
-            conn,
-            "SELECT id, entry_id, word_form, lemma, pos, tags, source_comment, source_location, "
-            "word_form_folded, lemma_folded FROM forms_all ORDER BY entry_id, id",
-        ):
-            entry_id = _require_pos_int(row.get("entry_id"), "vesum_entry_id")
-            forms_by_entry[entry_id].append(row)
-        markers_by_form: dict[int, list[dict[str, Any]]] = defaultdict(list)
-        if table_exists(conn, "form_markers"):
-            for mrow in dict_rows(
-                conn,
-                "SELECT form_id, marker, origin, marker_class FROM form_markers ORDER BY form_id, marker, origin",
-            ):
-                markers_by_form[mrow["form_id"]].append(mrow)
-        entries = [
-            (
-                entry_id,
-                forms,
-                {f["id"]: markers_by_form.get(f["id"], []) for f in forms},
+                return f"vesum@{str(row[0])[:16]}"
+        return "vesum-reingest-v2"
+
+    def _vesum_entry_id_monotonic(self, conn: Any) -> bool:
+        """Return True iff ``entry_id`` is non-decreasing in ``id`` order (zero-temp-B-tree scan)."""
+        row = conn.execute(
+            "SELECT 1 FROM ("
+            "SELECT entry_id, LAG(entry_id) OVER (ORDER BY id) AS prev FROM forms_all"
+            ") WHERE prev IS NOT NULL AND entry_id < prev LIMIT 1"
+        ).fetchone()
+        return row is None
+
+    def _iter_entries(
+        self, l0: Mapping[str, Any]
+    ) -> Iterator[tuple[str, int, list[dict[str, Any]], dict[int, list[dict[str, Any]]]]]:
+        conn = l0["vesum"]
+        if not table_exists(conn, "forms_all"):
+            return
+        edition = self._vesum_edition(conn)
+        has_markers = table_exists(conn, "form_markers")
+        order_prefix = "f.id" if self._vesum_entry_id_monotonic(conn) else "f.entry_id, f.id"
+        if has_markers:
+            sql = (
+                "SELECT f.id, f.entry_id, f.word_form, f.lemma, f.pos, f.tags, f.source_comment, "
+                "f.source_location, f.word_form_folded, f.lemma_folded, "
+                "m.marker AS _m_marker, m.origin AS _m_origin, m.marker_class AS _m_class "
+                "FROM forms_all AS f LEFT JOIN form_markers AS m ON m.form_id = f.id "
+                f"ORDER BY {order_prefix}, m.marker, m.origin"
             )
-            for entry_id, forms in sorted(forms_by_entry.items())
-        ]
-        return edition, entries
+        else:
+            sql = (
+                "SELECT f.id, f.entry_id, f.word_form, f.lemma, f.pos, f.tags, f.source_comment, "
+                "f.source_location, f.word_form_folded, f.lemma_folded, "
+                "NULL AS _m_marker, NULL AS _m_origin, NULL AS _m_class "
+                f"FROM forms_all AS f ORDER BY {order_prefix}"
+            )
+
+        def _entry_key(row: dict[str, Any]) -> int:
+            return _require_pos_int(row.get("entry_id"), "vesum_entry_id")
+
+        prev_entry_id: int | None = None
+        for entry_id, entry_rows in itertools.groupby(iter_dict_rows(conn, sql), key=_entry_key):
+            if prev_entry_id is not None and entry_id < prev_entry_id:
+                raise LookupInputError("vesum_entry_id_order_drift")
+            prev_entry_id = entry_id
+            forms: list[dict[str, Any]] = []
+            markers_by_form: dict[int, list[dict[str, Any]]] = {}
+            for form_id, form_rows in itertools.groupby(entry_rows, key=lambda r: r["id"]):
+                form_row: dict[str, Any] | None = None
+                form_markers: list[dict[str, Any]] = []
+                for joined in form_rows:
+                    if form_row is None:
+                        form_row = {
+                            "id": joined["id"],
+                            "entry_id": joined["entry_id"],
+                            "word_form": joined["word_form"],
+                            "lemma": joined["lemma"],
+                            "pos": joined["pos"],
+                            "tags": joined["tags"],
+                            "source_comment": joined["source_comment"],
+                            "source_location": joined["source_location"],
+                            "word_form_folded": joined["word_form_folded"],
+                            "lemma_folded": joined["lemma_folded"],
+                        }
+                    if joined["_m_marker"] is not None or joined["_m_origin"] is not None:
+                        form_markers.append({
+                            "form_id": form_id,
+                            "marker": joined["_m_marker"],
+                            "origin": joined["_m_origin"],
+                            "marker_class": joined["_m_class"],
+                        })
+                assert form_row is not None
+                forms.append(form_row)
+                markers_by_form[form_id] = form_markers
+            yield edition, entry_id, forms, markers_by_form
 
     def _l0_rows(
         self,
@@ -699,20 +795,19 @@ class VesumLookupAdapter:
         return tuple(rows)
 
     def snapshot(self, l0: Mapping[str, Any]) -> records.SelectionSnapshot:
-        _, entries = self._load_entries(l0)
-        fingerprints = [
-            sha256_canonical(sorted([row.locator, row.fingerprint] for row in self._l0_rows(forms, markers)))
-            for _, forms, markers in entries
-        ]
-        return records.SelectionSnapshot(
+        def _pairs() -> Iterator[tuple[str, str]]:
+            for _, entry_id, forms, markers in self._iter_entries(l0):
+                locator = f"vesum:entry_id={entry_id}"
+                fp = sha256_canonical(sorted([row.locator, row.fingerprint] for row in self._l0_rows(forms, markers)))
+                yield locator, fp
+
+        return streaming_selection_snapshot(
             "SELECT * FROM forms_all ORDER BY entry_id, id (+ form_markers)",
-            len(fingerprints),
-            records.selection_digest(fingerprints),
+            _pairs(),
         )
 
     def iter_units(self, l0: Mapping[str, Any]) -> Iterable[records.UnitInput]:
-        edition, entries = self._load_entries(l0)
-        for entry_id, forms, markers in entries:
+        for edition, entry_id, forms, markers in self._iter_entries(l0):
             yield records.UnitInput(
                 source_id=self.source_id,
                 l0_locator=f"vesum:entry_id={entry_id}",
@@ -796,30 +891,35 @@ class VesumLookupAdapter:
 
 
 class PulsLookupAdapter:
-    """Materialize PULS CEFR rows under the S1 contract."""
+    """Stream PULS CEFR rows under the S1 contract."""
 
     source_id = "puls"
     parser_id = "puls"
     stores = ("sources",)
     tables = ("lookup_puls",)
 
-    def _rows(self, l0: Mapping[str, Any]) -> list[dict[str, Any]]:
+    def _iter_rows(self, l0: Mapping[str, Any]) -> Iterator[dict[str, Any]]:
         conn = l0["sources"]
         if not table_exists(conn, "puls_cefr"):
-            return []
-        return dict_rows(conn, "SELECT id, word, guideword, level, pos, type, text, source FROM puls_cefr ORDER BY id")
+            return
+        yield from iter_dict_rows(
+            conn,
+            "SELECT id, word, guideword, level, pos, type, text, source FROM puls_cefr ORDER BY id",
+        )
 
     def snapshot(self, l0: Mapping[str, Any]) -> records.SelectionSnapshot:
-        rows = self._rows(l0)
-        prints = [records.row_fingerprint(row) for row in rows]
-        return records.SelectionSnapshot(
+        def _pairs() -> Iterator[tuple[str, str]]:
+            for row in self._iter_rows(l0):
+                row_id = _require_pos_int(row.get("id"), "puls_id")
+                yield f"sources:puls_cefr:id={row_id}", records.row_fingerprint(row)
+
+        return streaming_selection_snapshot(
             "SELECT id, word, guideword, level, pos, type, text, source FROM puls_cefr ORDER BY id",
-            len(prints),
-            records.selection_digest(prints),
+            _pairs(),
         )
 
     def iter_units(self, l0: Mapping[str, Any]) -> Iterable[records.UnitInput]:
-        for row in self._rows(l0):
+        for row in self._iter_rows(l0):
             row_id = _require_pos_int(row.get("id"), "puls_id")
             locator = f"sources:puls_cefr:id={row_id}"
             yield records.UnitInput(

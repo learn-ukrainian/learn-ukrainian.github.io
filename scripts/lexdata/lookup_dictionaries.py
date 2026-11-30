@@ -13,8 +13,7 @@ import hashlib
 import html
 import json
 import re
-from collections import defaultdict
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Iterable, Iterator, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -416,9 +415,27 @@ def _authenticate_slovnyk_text(row: Mapping[str, Any], cache_root: Path | None) 
     if not path.resolve().is_relative_to(base) or store_locality(path) != "local":
         return None, "full_source_unavailable"
     try:
-        lookup = json.loads(path.read_text(encoding="utf-8"))["lookups"][row["dictionary_slug"]]
-        cached_text = lookup["text"]
-        if (lookup["dictionary_slug"], lookup["source_url"], _dict_key(lookup["word"])) != (
+        parsed_cache = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(parsed_cache, dict):
+            return None, "full_source_unavailable"
+        lookups = parsed_cache.get("lookups")
+        if not isinstance(lookups, dict):
+            return None, "full_source_unavailable"
+        lookup = lookups.get(row["dictionary_slug"])
+        if not isinstance(lookup, dict):
+            return None, "full_source_unavailable"
+        cached_text = lookup.get("text")
+        cached_slug = lookup.get("dictionary_slug")
+        cached_url = lookup.get("source_url")
+        cached_word = lookup.get("word")
+        if (
+            not isinstance(cached_text, str)
+            or not isinstance(cached_slug, str)
+            or not isinstance(cached_url, str)
+            or not isinstance(cached_word, str)
+        ):
+            return None, "full_source_unavailable"
+        if (cached_slug, cached_url, _dict_key(cached_word)) != (
             row["dictionary_slug"],
             row["source_url"],
             _dict_key(row["normalized_word"] or row["word"]),
@@ -467,21 +484,19 @@ class VtsLookupAdapter:
     stores = ("sources",)
     tables = ("lookup_vts_entries", "lookup_vts_partitions", "lookup_vts_quarantine")
 
-    def _rows(self, l0: Mapping[str, Any]) -> list[tuple[dict[str, Any], str | None, str | None]]:
+    def _iter_rows(self, l0: Mapping[str, Any]) -> Iterator[tuple[dict[str, Any], str | None, str | None]]:
         conn = l0["sources"]
         if not uv.table_exists(conn, "slovnyk_me_entries"):
-            return []
+            return
         cache_root = l0.get("slovnyk_cache_root")
-        out: list[tuple[dict[str, Any], str | None, str | None]] = []
-        for row in uv.dict_rows(
+        for row in uv.iter_dict_rows(
             conn,
             "SELECT id, word, normalized_word, dictionary_slug, dictionary_label, source_url, "
             "text, content_sha256, cache_path, use_role FROM slovnyk_me_entries "
             "WHERE dictionary_slug = 'vts' ORDER BY id",
         ):
             full_text, auth_reason = _authenticate_slovnyk_text(row, cache_root)
-            out.append((row, full_text, auth_reason))
-        return out
+            yield row, full_text, auth_reason
 
     def _l0_rows(self, row: Mapping[str, Any], full_text: str | None, auth_reason: str | None) -> tuple[records.L0Row, ...]:
         row_id = _require_pos_int(row.get("id"), "vts_id")
@@ -491,19 +506,19 @@ class VtsLookupAdapter:
         return tuple(rows)
 
     def snapshot(self, l0: Mapping[str, Any]) -> records.SelectionSnapshot:
-        items = self._rows(l0)
-        prints = [
-            sha256_canonical(sorted([r.locator, r.fingerprint] for r in self._l0_rows(row, full_text, reason)))
-            for row, full_text, reason in items
-        ]
-        return records.SelectionSnapshot(
+        def _pairs() -> Iterator[tuple[str, str]]:
+            for row, full_text, reason in self._iter_rows(l0):
+                row_id = _require_pos_int(row.get("id"), "vts_id")
+                fp = sha256_canonical(sorted([r.locator, r.fingerprint] for r in self._l0_rows(row, full_text, reason)))
+                yield f"sources:slovnyk_me_entries:id={row_id}", fp
+
+        return uv.streaming_selection_snapshot(
             "SELECT * FROM slovnyk_me_entries WHERE dictionary_slug = 'vts' ORDER BY id",
-            len(prints),
-            records.selection_digest(prints),
+            _pairs(),
         )
 
     def iter_units(self, l0: Mapping[str, Any]) -> Iterable[records.UnitInput]:
-        for row, full_text, auth_reason in self._rows(l0):
+        for row, full_text, auth_reason in self._iter_rows(l0):
             row_id = _require_pos_int(row.get("id"), "vts_id")
             yield records.UnitInput(
                 source_id=self.source_id,
@@ -685,27 +700,33 @@ class Sum20LookupAdapter:
     stores = ("sources",)
     tables = ("lookup_sum20_articles", "lookup_sum20_senses", "lookup_sum20_citations")
 
-    def _load(self, l0: Mapping[str, Any]) -> list[dict[str, Any]]:
+    def _iter_bundles(self, l0: Mapping[str, Any]) -> Iterator[dict[str, Any]]:
         conn = l0["sources"]
         if not uv.table_exists(conn, "sum20_articles"):
-            return []
-        articles = uv.dict_rows(conn, "SELECT * FROM sum20_articles ORDER BY id")
-        senses_by_art: dict[int, list[dict[str, Any]]] = defaultdict(list)
-        if uv.table_exists(conn, "sum20_senses"):
-            for row in uv.dict_rows(conn, "SELECT * FROM sum20_senses ORDER BY article_id, sense_order, id"):
-                senses_by_art[row["article_id"]].append(row)
-        cites_by_art: dict[int, list[dict[str, Any]]] = defaultdict(list)
-        if uv.table_exists(conn, "sum20_citations"):
-            for row in uv.dict_rows(conn, 'SELECT * FROM sum20_citations ORDER BY article_id, "order", id'):
-                cites_by_art[row["article_id"]].append(row)
-        return [
-            {
-                "article": art,
-                "senses": senses_by_art.get(art["id"], []),
-                "citations": cites_by_art.get(art["id"], []),
-            }
-            for art in articles
-        ]
+            return
+        has_senses = uv.table_exists(conn, "sum20_senses")
+        has_citations = uv.table_exists(conn, "sum20_citations")
+        for art in uv.iter_dict_rows(conn, "SELECT * FROM sum20_articles ORDER BY id"):
+            art_id = _require_pos_int(art.get("id"), "sum20_article_id")
+            senses = (
+                uv.dict_rows(
+                    conn,
+                    "SELECT * FROM sum20_senses WHERE article_id = ? ORDER BY sense_order, id",
+                    (art_id,),
+                )
+                if has_senses
+                else []
+            )
+            citations = (
+                uv.dict_rows(
+                    conn,
+                    'SELECT * FROM sum20_citations WHERE article_id = ? ORDER BY "order", id',
+                    (art_id,),
+                )
+                if has_citations
+                else []
+            )
+            yield {"article": art, "senses": senses, "citations": citations}
 
     def _l0_rows(self, bundle: Mapping[str, Any]) -> tuple[records.L0Row, ...]:
         art = bundle["article"]
@@ -718,19 +739,19 @@ class Sum20LookupAdapter:
         return tuple(rows)
 
     def snapshot(self, l0: Mapping[str, Any]) -> records.SelectionSnapshot:
-        bundles = self._load(l0)
-        prints = [
-            sha256_canonical(sorted([r.locator, r.fingerprint] for r in self._l0_rows(b)))
-            for b in bundles
-        ]
-        return records.SelectionSnapshot(
+        def _pairs() -> Iterator[tuple[str, str]]:
+            for bundle in self._iter_bundles(l0):
+                art_id = _require_pos_int(bundle["article"].get("id"), "sum20_article_id")
+                fp = sha256_canonical(sorted([r.locator, r.fingerprint] for r in self._l0_rows(bundle)))
+                yield f"sources:sum20_articles:id={art_id}", fp
+
+        return uv.streaming_selection_snapshot(
             "SELECT * FROM sum20_articles ORDER BY id (+ senses, citations)",
-            len(prints),
-            records.selection_digest(prints),
+            _pairs(),
         )
 
     def iter_units(self, l0: Mapping[str, Any]) -> Iterable[records.UnitInput]:
-        for bundle in self._load(l0):
+        for bundle in self._iter_bundles(l0):
             art_id = _require_pos_int(bundle["article"].get("id"), "sum20_article_id")
             yield records.UnitInput(
                 source_id=self.source_id,
@@ -875,24 +896,24 @@ class Sum20MirrorLookupAdapter:
     stores = ("sources",)
     tables = ("lookup_sum20_mirror_articles", "lookup_sum20_mirror_partitions")
 
-    def _load(self, l0: Mapping[str, Any]) -> list[dict[str, Any]]:
+    def _iter_bundles(self, l0: Mapping[str, Any]) -> Iterator[dict[str, Any]]:
         conn = l0["sources"]
         if not uv.table_exists(conn, "sum20_mirror_articles"):
-            return []
-        mirrors = uv.dict_rows(conn, "SELECT * FROM sum20_mirror_articles ORDER BY id")
-        official_by_key: dict[str, list[dict[str, Any]]] = defaultdict(list)
-        if uv.table_exists(conn, "sum20_articles"):
-            for row in uv.dict_rows(
-                conn,
-                "SELECT id, headword, article_text, normalized_lookup_key, quarantine_reason "
-                "FROM sum20_articles ORDER BY wordid, id",
-            ):
-                official_by_key[str(row["normalized_lookup_key"])].append(row)
-        bundles: list[dict[str, Any]] = []
-        for row in mirrors:
+            return
+        has_official = uv.table_exists(conn, "sum20_articles")
+        for row in uv.iter_dict_rows(conn, "SELECT * FROM sum20_mirror_articles ORDER BY id"):
             key = normalize_sum20_lookup(str(row.get("headword") or row.get("normalized_lookup_key") or ""))
-            bundles.append({"mirror": row, "official": official_by_key.get(key, [])})
-        return bundles
+            official = (
+                uv.dict_rows(
+                    conn,
+                    "SELECT id, headword, article_text, normalized_lookup_key, quarantine_reason "
+                    "FROM sum20_articles WHERE normalized_lookup_key = ? ORDER BY wordid, id",
+                    (key,),
+                )
+                if has_official
+                else []
+            )
+            yield {"mirror": row, "official": official}
 
     def _l0_rows(self, bundle: Mapping[str, Any]) -> tuple[records.L0Row, ...]:
         row = bundle["mirror"]
@@ -905,19 +926,19 @@ class Sum20MirrorLookupAdapter:
         return tuple(rows)
 
     def snapshot(self, l0: Mapping[str, Any]) -> records.SelectionSnapshot:
-        bundles = self._load(l0)
-        prints = [
-            sha256_canonical(sorted([r.locator, r.fingerprint] for r in self._l0_rows(b)))
-            for b in bundles
-        ]
-        return records.SelectionSnapshot(
+        def _pairs() -> Iterator[tuple[str, str]]:
+            for bundle in self._iter_bundles(l0):
+                row_id = _require_pos_int(bundle["mirror"].get("id"), "sum20_mirror_id")
+                fp = sha256_canonical(sorted([r.locator, r.fingerprint] for r in self._l0_rows(bundle)))
+                yield f"sources:sum20_mirror_articles:id={row_id}", fp
+
+        return uv.streaming_selection_snapshot(
             "SELECT * FROM sum20_mirror_articles ORDER BY id (+ official sum20_articles)",
-            len(prints),
-            records.selection_digest(prints),
+            _pairs(),
         )
 
     def iter_units(self, l0: Mapping[str, Any]) -> Iterable[records.UnitInput]:
-        for bundle in self._load(l0):
+        for bundle in self._iter_bundles(l0):
             row_id = _require_pos_int(bundle["mirror"].get("id"), "sum20_mirror_id")
             yield records.UnitInput(
                 source_id=self.source_id,
@@ -1080,33 +1101,35 @@ class EsumLookupAdapter:
     stores = ("sources",)
     tables = ("lookup_esum",)
 
-    def _rows(self, l0: Mapping[str, Any]) -> list[dict[str, Any]]:
+    def _iter_rows(self, l0: Mapping[str, Any]) -> Iterator[dict[str, Any]]:
         conn = l0["sources"]
         if uv.table_exists(conn, "esum_etymology_meta"):
-            return uv.dict_rows(
+            yield from uv.iter_dict_rows(
                 conn,
                 "SELECT id, lemma, vol, page, entry_hash, etymology_text, cognates, source "
                 "FROM esum_etymology_meta ORDER BY id",
             )
+            return
         if uv.table_exists(conn, "esum_etymology"):
-            return uv.dict_rows(
+            yield from uv.iter_dict_rows(
                 conn,
                 "SELECT rowid AS id, lemma, vol, page, '' AS entry_hash, etymology_text, cognates, 'ЕСУМ' AS source "
                 "FROM esum_etymology ORDER BY rowid",
             )
-        return []
 
     def snapshot(self, l0: Mapping[str, Any]) -> records.SelectionSnapshot:
-        rows = self._rows(l0)
-        prints = [records.row_fingerprint(row) for row in rows]
-        return records.SelectionSnapshot(
+        def _pairs() -> Iterator[tuple[str, str]]:
+            for row in self._iter_rows(l0):
+                row_id = _require_pos_int(row.get("id"), "esum_id")
+                yield f"sources:esum_etymology_meta:id={row_id}", records.row_fingerprint(row)
+
+        return uv.streaming_selection_snapshot(
             "SELECT * FROM esum_etymology_meta ORDER BY id",
-            len(prints),
-            records.selection_digest(prints),
+            _pairs(),
         )
 
     def iter_units(self, l0: Mapping[str, Any]) -> Iterable[records.UnitInput]:
-        for row in self._rows(l0):
+        for row in self._iter_rows(l0):
             row_id = _require_pos_int(row.get("id"), "esum_id")
             locator = f"sources:esum_etymology_meta:id={row_id}"
             yield records.UnitInput(
@@ -1172,23 +1195,25 @@ class GrinchenkoLookupAdapter:
     stores = ("sources",)
     tables = ("lookup_grinchenko",)
 
-    def _rows(self, l0: Mapping[str, Any]) -> list[dict[str, Any]]:
+    def _iter_rows(self, l0: Mapping[str, Any]) -> Iterator[dict[str, Any]]:
         conn = l0["sources"]
         if not uv.table_exists(conn, "grinchenko"):
-            return []
-        return uv.dict_rows(conn, "SELECT id, word, definition, source FROM grinchenko ORDER BY id")
+            return
+        yield from uv.iter_dict_rows(conn, "SELECT id, word, definition, source FROM grinchenko ORDER BY id")
 
     def snapshot(self, l0: Mapping[str, Any]) -> records.SelectionSnapshot:
-        rows = self._rows(l0)
-        prints = [records.row_fingerprint(row) for row in rows]
-        return records.SelectionSnapshot(
+        def _pairs() -> Iterator[tuple[str, str]]:
+            for row in self._iter_rows(l0):
+                row_id = _require_pos_int(row.get("id"), "grinchenko_id")
+                yield f"sources:grinchenko:id={row_id}", records.row_fingerprint(row)
+
+        return uv.streaming_selection_snapshot(
             "SELECT id, word, definition, source FROM grinchenko ORDER BY id",
-            len(prints),
-            records.selection_digest(prints),
+            _pairs(),
         )
 
     def iter_units(self, l0: Mapping[str, Any]) -> Iterable[records.UnitInput]:
-        for row in self._rows(l0):
+        for row in self._iter_rows(l0):
             row_id = _require_pos_int(row.get("id"), "grinchenko_id")
             locator = f"sources:grinchenko:id={row_id}"
             yield records.UnitInput(
@@ -1249,45 +1274,66 @@ class AtlasLookupAdapter:
         "lookup_atlas_provenance",
     )
 
-    def _load(self, l0: Mapping[str, Any]) -> list[dict[str, Any]]:
+    def _iter_bundles(self, l0: Mapping[str, Any]) -> Iterator[dict[str, Any]]:
         conn = l0.get("atlas")
         if conn is None or not uv.table_exists(conn, "articles"):
-            return []
-        articles = uv.dict_rows(conn, "SELECT * FROM articles ORDER BY slug")
-        payloads: dict[str, dict[str, Any]] = {}
-        if uv.table_exists(conn, "article_payloads"):
-            for row in uv.dict_rows(conn, "SELECT * FROM article_payloads ORDER BY slug"):
-                payloads[row["slug"]] = row
-        aliases: dict[str, list[dict[str, Any]]] = defaultdict(list)
-        if uv.table_exists(conn, "aliases"):
-            for row in uv.dict_rows(conn, "SELECT * FROM aliases ORDER BY target_slug, kind, alias"):
-                aliases[row["target_slug"]].append(row)
-        enrichment: dict[str, list[dict[str, Any]]] = defaultdict(list)
-        if uv.table_exists(conn, "enrichment"):
-            for row in uv.dict_rows(conn, "SELECT * FROM enrichment ORDER BY slug, section"):
-                enrichment[row["slug"]].append(row)
-        relations: dict[str, list[dict[str, Any]]] = defaultdict(list)
-        if uv.table_exists(conn, "related_entries"):
-            for row in uv.dict_rows(
-                conn,
-                "SELECT * FROM related_entries ORDER BY slug, related_slug, relation, provenance",
-            ):
-                relations[row["slug"]].append(row)
-        prov_rows: dict[str, list[dict[str, Any]]] = defaultdict(list)
-        if uv.table_exists(conn, "article_provenance"):
-            for row in uv.dict_rows(conn, "SELECT rowid AS _rowid, * FROM article_provenance ORDER BY slug, rowid"):
-                prov_rows[row["slug"]].append(row)
-        return [
-            {
+            return
+        has_payloads = uv.table_exists(conn, "article_payloads")
+        has_aliases = uv.table_exists(conn, "aliases")
+        has_enrichment = uv.table_exists(conn, "enrichment")
+        has_relations = uv.table_exists(conn, "related_entries")
+        has_provenance = uv.table_exists(conn, "article_provenance")
+        for art in uv.iter_dict_rows(conn, "SELECT * FROM articles ORDER BY slug"):
+            slug = _require_nonempty_str(art.get("slug"), "atlas_slug")
+            payload_rows = (
+                uv.dict_rows(conn, "SELECT * FROM article_payloads WHERE slug = ?", (slug,))
+                if has_payloads
+                else []
+            )
+            aliases = (
+                uv.dict_rows(
+                    conn,
+                    "SELECT * FROM aliases WHERE target_slug = ? ORDER BY kind, alias",
+                    (slug,),
+                )
+                if has_aliases
+                else []
+            )
+            enrichment = (
+                uv.dict_rows(
+                    conn,
+                    "SELECT * FROM enrichment WHERE slug = ? ORDER BY section",
+                    (slug,),
+                )
+                if has_enrichment
+                else []
+            )
+            relations = (
+                uv.dict_rows(
+                    conn,
+                    "SELECT * FROM related_entries WHERE slug = ? ORDER BY related_slug, relation, provenance",
+                    (slug,),
+                )
+                if has_relations
+                else []
+            )
+            prov_rows = (
+                uv.dict_rows(
+                    conn,
+                    "SELECT rowid AS _rowid, * FROM article_provenance WHERE slug = ? ORDER BY rowid",
+                    (slug,),
+                )
+                if has_provenance
+                else []
+            )
+            yield {
                 "article": art,
-                "payload": payloads.get(art["slug"]),
-                "aliases": aliases.get(art["slug"], []),
-                "enrichment": enrichment.get(art["slug"], []),
-                "relations": relations.get(art["slug"], []),
-                "provenance": prov_rows.get(art["slug"], []),
+                "payload": payload_rows[0] if payload_rows else None,
+                "aliases": aliases,
+                "enrichment": enrichment,
+                "relations": relations,
+                "provenance": prov_rows,
             }
-            for art in articles
-        ]
 
     def _l0_rows(self, bundle: Mapping[str, Any]) -> tuple[records.L0Row, ...]:
         art = bundle["article"]
@@ -1322,19 +1368,19 @@ class AtlasLookupAdapter:
         return tuple(rows)
 
     def snapshot(self, l0: Mapping[str, Any]) -> records.SelectionSnapshot:
-        bundles = self._load(l0)
-        prints = [
-            sha256_canonical(sorted([r.locator, r.fingerprint] for r in self._l0_rows(b)))
-            for b in bundles
-        ]
-        return records.SelectionSnapshot(
+        def _pairs() -> Iterator[tuple[str, str]]:
+            for bundle in self._iter_bundles(l0):
+                slug = _require_nonempty_str(bundle["article"].get("slug"), "atlas_slug")
+                fp = sha256_canonical(sorted([r.locator, r.fingerprint] for r in self._l0_rows(bundle)))
+                yield f"atlas:articles:slug={slug}", fp
+
+        return uv.streaming_selection_snapshot(
             "SELECT * FROM articles ORDER BY slug (+ payloads, aliases, enrichment, relations, provenance)",
-            len(prints),
-            records.selection_digest(prints),
+            _pairs(),
         )
 
     def iter_units(self, l0: Mapping[str, Any]) -> Iterable[records.UnitInput]:
-        for bundle in self._load(l0):
+        for bundle in self._iter_bundles(l0):
             slug = _require_nonempty_str(bundle["article"].get("slug"), "atlas_slug")
             yield records.UnitInput(
                 source_id=self.source_id,
@@ -1529,26 +1575,28 @@ class WiktionaryLookupAdapter:
     stores = ("sources",)
     tables = ("lookup_wiktionary",)
 
-    def _rows(self, l0: Mapping[str, Any]) -> list[dict[str, Any]]:
+    def _iter_rows(self, l0: Mapping[str, Any]) -> Iterator[dict[str, Any]]:
         conn = l0["sources"]
         if not uv.table_exists(conn, "wiktionary"):
-            return []
-        return uv.dict_rows(
+            return
+        yield from uv.iter_dict_rows(
             conn,
             "SELECT id, word, definitions, synonyms, antonyms, text, source FROM wiktionary ORDER BY id",
         )
 
     def snapshot(self, l0: Mapping[str, Any]) -> records.SelectionSnapshot:
-        rows = self._rows(l0)
-        prints = [records.row_fingerprint(row) for row in rows]
-        return records.SelectionSnapshot(
+        def _pairs() -> Iterator[tuple[str, str]]:
+            for row in self._iter_rows(l0):
+                row_id = _require_pos_int(row.get("id"), "wiktionary_id")
+                yield f"sources:wiktionary:id={row_id}", records.row_fingerprint(row)
+
+        return uv.streaming_selection_snapshot(
             "SELECT id, word, definitions, synonyms, antonyms, text, source FROM wiktionary ORDER BY id",
-            len(prints),
-            records.selection_digest(prints),
+            _pairs(),
         )
 
     def iter_units(self, l0: Mapping[str, Any]) -> Iterable[records.UnitInput]:
-        for row in self._rows(l0):
+        for row in self._iter_rows(l0):
             row_id = _require_pos_int(row.get("id"), "wiktionary_id")
             locator = f"sources:wiktionary:id={row_id}"
             yield records.UnitInput(
@@ -1602,26 +1650,28 @@ class DmklingerLookupAdapter:
     stores = ("sources",)
     tables = ("lookup_dmklinger",)
 
-    def _rows(self, l0: Mapping[str, Any]) -> list[dict[str, Any]]:
+    def _iter_rows(self, l0: Mapping[str, Any]) -> Iterator[dict[str, Any]]:
         conn = l0["sources"]
         if not uv.table_exists(conn, "dmklinger_uk_en"):
-            return []
-        return uv.dict_rows(
+            return
+        yield from uv.iter_dict_rows(
             conn,
             "SELECT id, word, pos, translations, text, source FROM dmklinger_uk_en ORDER BY id",
         )
 
     def snapshot(self, l0: Mapping[str, Any]) -> records.SelectionSnapshot:
-        rows = self._rows(l0)
-        prints = [records.row_fingerprint(row) for row in rows]
-        return records.SelectionSnapshot(
+        def _pairs() -> Iterator[tuple[str, str]]:
+            for row in self._iter_rows(l0):
+                row_id = _require_pos_int(row.get("id"), "dmklinger_id")
+                yield f"sources:dmklinger_uk_en:id={row_id}", records.row_fingerprint(row)
+
+        return uv.streaming_selection_snapshot(
             "SELECT id, word, pos, translations, text, source FROM dmklinger_uk_en ORDER BY id",
-            len(prints),
-            records.selection_digest(prints),
+            _pairs(),
         )
 
     def iter_units(self, l0: Mapping[str, Any]) -> Iterable[records.UnitInput]:
-        for row in self._rows(l0):
+        for row in self._iter_rows(l0):
             row_id = _require_pos_int(row.get("id"), "dmklinger_id")
             locator = f"sources:dmklinger_uk_en:id={row_id}"
             yield records.UnitInput(
@@ -1686,15 +1736,14 @@ class SlovnykLookupAdapter:
     stores = ("sources",)
     tables = ("lookup_slovnyk",)
 
-    def _rows(self, l0: Mapping[str, Any]) -> list[tuple[dict[str, Any], str | None, str | None]]:
+    def _iter_rows(self, l0: Mapping[str, Any]) -> Iterator[tuple[dict[str, Any], str | None, str | None]]:
         conn = l0["sources"]
         if not uv.table_exists(conn, "slovnyk_me_entries"):
-            return []
+            return
         cache_root = l0.get("slovnyk_cache_root")
         excluded = ("vts", *schema.EXCLUDED_SLOVNYK_SLUGS)
         placeholders = ",".join("?" for _ in excluded)
-        out: list[tuple[dict[str, Any], str | None, str | None]] = []
-        for row in uv.dict_rows(
+        for row in uv.iter_dict_rows(
             conn,
             "SELECT id, word, normalized_word, dictionary_slug, dictionary_label, source_url, "
             "text, content_sha256, cache_path, use_role, is_modern, is_dialect, is_russianism "
@@ -1702,8 +1751,7 @@ class SlovnykLookupAdapter:
             excluded,
         ):
             full_text, auth_reason = _authenticate_slovnyk_text(row, cache_root)
-            out.append((row, full_text, auth_reason))
-        return out
+            yield row, full_text, auth_reason
 
     def _l0_rows(self, row: Mapping[str, Any], full_text: str | None, auth_reason: str | None) -> tuple[records.L0Row, ...]:
         row_id = _require_pos_int(row.get("id"), "slovnyk_id")
@@ -1713,19 +1761,19 @@ class SlovnykLookupAdapter:
         return tuple(rows)
 
     def snapshot(self, l0: Mapping[str, Any]) -> records.SelectionSnapshot:
-        items = self._rows(l0)
-        prints = [
-            sha256_canonical(sorted([r.locator, r.fingerprint] for r in self._l0_rows(row, full_text, reason)))
-            for row, full_text, reason in items
-        ]
-        return records.SelectionSnapshot(
+        def _pairs() -> Iterator[tuple[str, str]]:
+            for row, full_text, reason in self._iter_rows(l0):
+                row_id = _require_pos_int(row.get("id"), "slovnyk_id")
+                fp = sha256_canonical(sorted([r.locator, r.fingerprint] for r in self._l0_rows(row, full_text, reason)))
+                yield f"sources:slovnyk_me_entries:id={row_id}", fp
+
+        return uv.streaming_selection_snapshot(
             "SELECT * FROM slovnyk_me_entries WHERE lower(dictionary_slug) NOT IN ('vts','sum','sum11','sum_11','sum-11') ORDER BY id",
-            len(prints),
-            records.selection_digest(prints),
+            _pairs(),
         )
 
     def iter_units(self, l0: Mapping[str, Any]) -> Iterable[records.UnitInput]:
-        for row, full_text, auth_reason in self._rows(l0):
+        for row, full_text, auth_reason in self._iter_rows(l0):
             row_id = _require_pos_int(row.get("id"), "slovnyk_id")
             yield records.UnitInput(
                 source_id=self.source_id,

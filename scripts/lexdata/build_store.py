@@ -586,15 +586,26 @@ def _copy_unit(run: _Run, prev_unit_id: int) -> None:
         "SELECT count(*) FROM main.l1_lex_item WHERE unit_id = ?", (prev_unit_id,)).fetchone()[0]
 
 
+def _tombstone_count(conn: Any, source_id: str) -> int:
+    """Count previous-generation units absent from the current generation in O(1) RAM."""
+    return int(conn.execute(
+        "SELECT count(*) FROM prev.l1_source_unit AS p WHERE p.source_id = ? "
+        "AND NOT EXISTS ("
+        "SELECT 1 FROM main.l1_source_unit AS m "
+        "WHERE m.source_id = p.source_id AND m.l0_locator = p.l0_locator)",
+        (source_id,),
+    ).fetchone()[0])
+
+
 def _build_source(run: _Run, adapter: SourceAdapter, spec: transforms.SourceSpec, l0: Mapping[str, Any],
                   start: Any, digest: str, has_prev: bool) -> dict[str, Any]:
     parser = run.binding.parsers[spec.parser_id]
     counts: Counter[str] = Counter()
-    seen: list[str] = []
+    unit_count = 0
     for unit in adapter.iter_units(l0):
         if not isinstance(unit, UnitInput) or unit.source_id != spec.source_id:
             raise BuildRefused(f"adapter_unit_mismatch:{spec.source_id}")
-        seen.append(unit.l0_locator)
+        unit_count += 1
         prev = None
         if has_prev:
             prev = run.conn.execute(
@@ -613,15 +624,10 @@ def _build_source(run: _Run, adapter: SourceAdapter, spec: transforms.SourceSpec
         run.checkpoint()
     if not _same_selection(adapter.snapshot(l0), start):  # early stop; the barrier re-checks every source
         raise BuildRefused(f"input_snapshot_changed:{spec.source_id}")
-    tombstoned = 0
-    if has_prev:
-        current = set(seen)
-        tombstoned = sum(1 for (locator,) in run.conn.execute(
-            "SELECT l0_locator FROM prev.l1_source_unit WHERE source_id = ?", (spec.source_id,))
-            if locator not in current)
+    tombstoned = _tombstone_count(run.conn, spec.source_id) if has_prev else 0
     return {
         "snapshot": start.as_json(),
-        "units": len(seen),
+        "units": unit_count,
         "reused_units": counts["reused"],
         "reparsed_units": counts["reparsed"],
         "reparse_reasons": {k: counts[k] for k in ("new", "input_changed", "transform_changed") if counts[k]},
@@ -690,13 +696,13 @@ def _build_lookup_source(run: _Run, adapter: LookupAdapter, spec: transforms.Sou
     _validate_lookup_tables(adapter.tables, spec.source_id)
     parser = run.binding.parsers[spec.parser_id]
     counts: Counter[str] = Counter()
-    seen: list[str] = []
+    unit_count = 0
     try:
         units_iter = adapter.iter_units(l0)
         for unit in units_iter:
             if not isinstance(unit, UnitInput) or unit.source_id != spec.source_id:
                 raise BuildRefused(f"adapter_unit_mismatch:{spec.source_id}")
-            seen.append(unit.l0_locator)
+            unit_count += 1
             prev = None
             if has_prev:
                 prev = run.conn.execute(
@@ -721,15 +727,10 @@ def _build_lookup_source(run: _Run, adapter: LookupAdapter, spec: transforms.Sou
             raise BuildRefused(f"input_snapshot_changed:{spec.source_id}")
     except LookupInputError as exc:
         raise BuildRefused(f"lookup_input_invalid:{spec.source_id}:{exc.reason}") from None
-    tombstoned = 0
-    if has_prev:
-        current = set(seen)
-        tombstoned = sum(1 for (locator,) in run.conn.execute(
-            "SELECT l0_locator FROM prev.l1_source_unit WHERE source_id = ?", (spec.source_id,))
-            if locator not in current)
+    tombstoned = _tombstone_count(run.conn, spec.source_id) if has_prev else 0
     return {
         "snapshot": start.as_json(),
-        "units": len(seen),
+        "units": unit_count,
         "reused_units": counts["reused"],
         "reparsed_units": counts["reparsed"],
         "reparse_reasons": {k: counts[k] for k in ("new", "input_changed", "transform_changed") if counts[k]},
