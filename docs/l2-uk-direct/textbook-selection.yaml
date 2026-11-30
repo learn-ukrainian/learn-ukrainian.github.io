@@ -5509,7 +5509,61 @@ sources:
       unit: {max_chars: 300, per_chars: 10}
       canonical_chars: 657040
       attribution: resource-credit
-      admitted_excerpts: []
+      # a1/things-have-gender (#13494): 3 glosses and 7 example sentences retrieved through the Sources MCP
+      # from Unit 18 (p53) and Unit 24 (p67); forms checked against VESUM, Правопис 2019, the stress
+      # oracle and Russian shadow. sha256 is of the exact span a pack's first_words..last_words yields;
+      # the excerpt text stays in the corpus (#10106 AC-04).
+      admitted_excerpts:
+      - chunk_id: owned-oho-a1-workbook_f1_p0053_c0001
+        sha256: 9300614313608158a218f00f704c56208a74787e1d29028fad71c36b0c2f11a1
+        kind: gloss
+        unit: 57197
+        unit_chars: 1788
+      - chunk_id: owned-oho-a1-workbook_f1_p0053_c0001
+        sha256: b570f4dfa73c4127475e65907a841594c6d38143ff60cef2b1517a8612feebe7
+        kind: gloss
+        unit: 57197
+        unit_chars: 1788
+      - chunk_id: owned-oho-a1-workbook_f1_p0053_c0001
+        sha256: e917058a895942375c62ecc251b4a06e0da901018e5de0e1e385191f17d4b75e
+        kind: gloss
+        unit: 57197
+        unit_chars: 1788
+      - chunk_id: owned-oho-a1-workbook_f1_p0053_c0001
+        sha256: 58f5ae873d55f60d7c75c4e9585292a150329417306e3fff8a6b0e9d73c6c80d
+        kind: example_sentence
+        unit: 57197
+        unit_chars: 1788
+      - chunk_id: owned-oho-a1-workbook_f1_p0053_c0001
+        sha256: fa3b9920af023ae026308cdc89043638c58a4597ca24765cea4221a315dc814a
+        kind: example_sentence
+        unit: 57197
+        unit_chars: 1788
+      - chunk_id: owned-oho-a1-workbook_f1_p0053_c0001
+        sha256: f2a72d44c6be52c6e40ab323b1872f7f768c73cf916da58d53b826419fa2a615
+        kind: example_sentence
+        unit: 57197
+        unit_chars: 1788
+      - chunk_id: owned-oho-a1-workbook_f1_p0053_c0001
+        sha256: 8ff72e4c4f5112d8b0957ce66d2ba87af3cdf2b78417ce76711ff599891df180
+        kind: example_sentence
+        unit: 57197
+        unit_chars: 1788
+      - chunk_id: owned-oho-a1-workbook_f1_p0053_c0001
+        sha256: 9b4a77d9b2af25c11e236a30f881b9ec7269909127797f1f580538233a9b80f4
+        kind: example_sentence
+        unit: 57197
+        unit_chars: 1788
+      - chunk_id: owned-oho-a1-workbook_f1_p0053_c0001
+        sha256: a7d27ca0947b3bc7f33f8df0db336dea693d6601e9258e08bc162d923190e222
+        kind: example_sentence
+        unit: 57197
+        unit_chars: 1788
+      - chunk_id: owned-oho-a1-workbook_f1_p0067_c0001
+        sha256: 68bd11f054f0d8824d276b43792599c3ee616f66e0e79150912d7742e054442c
+        kind: example_sentence
+        unit: 57211
+        unit_chars: 1803
     title: null
     resource_credit:
       title: "Ого! Ukrainian Grammar & Workbook. Level A1"
