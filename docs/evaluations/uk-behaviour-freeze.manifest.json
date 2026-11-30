@@ -912,7 +912,7 @@
     },
     {
       "ref": "private://uk-behaviour-v2/semantic-scorer-and-judge-template",
-      "sha256": "b64585f50cece627842034b9541b78482ab19953e2ba5ebf5248c40016aaec93",
+      "sha256": "405a696cdb3d7415ccc918ce1dd52e395fec72e2310966c012abee0c771e8cd3",
       "status": "PINNED",
       "owner": "evaluation-maintainer"
     },
@@ -1314,7 +1314,7 @@
       },
       {
         "path": "scripts/eval/uk_behaviour/prove.py",
-        "sha256": "ea980a9d374a4f1ed9ca182b63ea28f72584ed75e9dd04197ad219acac0f8061"
+        "sha256": "aa948c7ff8d8f9b0e76fabd2b46ead4837212994ace753de06ba912ae7fc3650"
       },
       {
         "path": "scripts/eval/uk_behaviour/reward.py",
