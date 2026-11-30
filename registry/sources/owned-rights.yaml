@@ -53,28 +53,27 @@ sources:
   owned-chytanka-chomuchka:
     rights: owned_cite_only
     title: Читанка-чомучка
-    author: Еліна Заржицька
+    author: ''
   owned-dyvovyzhni-pryhody-zvychainykh:
     rights: owned_cite_only
-    # Imprint: Марина та Сергій Дяченки; пер. О. Негребецького (Фоліо, 2018).
-    title: Дивовижні пригоди звичайних речей
-    author: Марина та Сергій Дяченки
+    title: Дивовижні пригоди звичайних
+    author: Марина Дяченко
   owned-lehendy-pro-kozakiv:
     rights: owned_cite_only
     title: Легенди про козаків
     author: Еліна Заржицька
   owned-unikalni-ukrainski-rechi:
     rights: owned_cite_only
-    title: Унікальні українські речі, що подолали час
-    author: Ярина Паславська
+    title: Унікальні українські речі
+    author: ''
   owned-vydatni-ukrainky:
     rights: owned_cite_only
     title: Видатні українки
-    author: Марія Франкова
+    author: Франкова
   owned-paska:
     rights: owned_cite_only
-    title: Пан Сирник і подвійна паска
-    author: Світлана Лінинська
+    title: Пасочка (ISBN 978-966-10-1300-0)
+    author: ''
   owned-hto-bachyv-khomiaka:
     rights: owned_cite_only
     title: Хто бачив хом'яка
