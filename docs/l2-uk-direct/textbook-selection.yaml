@@ -5355,7 +5355,14 @@ sources:
   # Limits are NFC code points of the original excerpt; canonical_chars and unit_chars count
   # full textbook_sections text (never overlapping retrieval windows). Course cap per source:
   # min(course.max_chars, canonical_chars // course.per_chars); per logical unit (section):
-  # min(unit.max_chars, unit_chars // unit.per_chars). Equality passes.
+  # min(unit.max_chars, unit_chars // unit.per_chars). Equality passes. Every planned print
+  # counts (quote needs; recap learner_reads, a word selection by the words it prints), plus
+  # tracked site-data sentences: a site row maps to a unit only through the admission for its
+  # exact chunk, otherwise it counts against every unit of its source, and a row without a
+  # locator against every source and unit. A unit must be the admitted chunk's parent section,
+  # or the only section containing the excerpt. These sources' `examples` records never print.
+  # Enforced by pack-verify, preflight and assembly; report: python -m scripts.curriculum.evidence
+  # excerpt-report.
   ulp-1-00-lesson-notes:
     kind: textbook
     file: ulp-1-00-lesson-notes

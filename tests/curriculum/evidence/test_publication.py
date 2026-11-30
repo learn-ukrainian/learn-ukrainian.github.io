@@ -434,9 +434,9 @@ def excerpt_record(file, quote, n=1, rid=None):
     }
 
 
-def admitted(*records, kind="example_sentence", unit=7, unit_chars=3000, canonical=None):
+def admitted(*records, kind="example_sentence", unit=7, unit_chars=3000, canonical=None, entries=None):
     """A registry copy that admits exactly these synthetic records (the reviewed-edit path)."""
-    entries = publication.load_registry()
+    entries = publication.load_registry() if entries is None else entries
     for record in records:
         source = record["source"]
         entry = entries[source["file"]]["publish"]
@@ -550,25 +550,47 @@ def test_lesson_budget_equality_repetition_alias_and_group_overage():
     assert errors and all("ulp_private sources" in e for e in errors)
 
 
+def site(file=S1, chunks=None, unresolved=0):
+    chunks = chunks or {}
+    entry = {"rows": len(chunks), "chars": sum(chunks.values()), "chunks": chunks}
+    return {"sources": {file: entry}, "unresolved": {"rows": int(bool(unresolved)), "chars": unresolved}}
+
+
 def test_course_caps_include_site_data_unresolved_provenance_and_units():
     record = excerpt_record(S1, "z" * 100)
-    entries = admitted(record, unit_chars=1000)  # unit cap min(300, 1000 // 10) = 100
+    elsewhere = excerpt_record(S1, "y" * 10, n=2)
+    # unit 7 cap min(300, 1000 // 10) = 100; the registry maps the other chunk to unit 8
+    entries = admitted(elsewhere, unit=8, entries=admitted(record, unit_chars=1000))
     usages = measured(lesson(("s1", ["T-001"])), [record], entries)
     cap = publication.excerpt_policy(entries[S1], S1).course_cap
     assert cap == 2000
-    at_cap = {"sources": {S1: {"rows": 3, "chars": cap - 100}}, "unresolved": {"rows": 0, "chars": 0}}
-    assert publication.course_budget_errors(usages, at_cap) == []
-    unresolved = {**at_cap, "unresolved": {"rows": 1, "chars": 1}}
-    assert any(e.startswith("excerpt_course_budget:") for e in publication.course_budget_errors(usages, unresolved))
-    over = {"sources": {S1: {"rows": 99, "chars": cap + 1}}, "unresolved": {"rows": 0, "chars": 0}}
-    assert publication.course_budget_errors(usages, over)  # already above cap: no new excerpt
+    other_unit = elsewhere["source"]["chunk_id"]  # site rows at a chunk the registry maps to unit 8
+    assert publication.course_budget_errors(usages, site(chunks={other_unit: cap - 100})) == []
+    assert any(
+        e.startswith("excerpt_course_budget:")
+        for e in publication.course_budget_errors(usages, site(chunks={other_unit: cap - 100}, unresolved=1))
+    )
+    assert publication.course_budget_errors(usages, site(chunks={other_unit: cap + 1}))  # already above cap
+    same_unit = record["source"]["chunk_id"]
+    assert any("unit 7" in e for e in publication.course_budget_errors(usages, site(chunks={same_unit: 1})))
+    unmapped = f"{S1}_l0001_w001"  # no admission maps it: counts against every unit of the source
+    assert any("unit 7" in e for e in publication.course_budget_errors(usages, site(chunks={unmapped: 1})))
     second = measured(lesson(("s1", ["T-001"]), n=2), [record], entries)
     assert any("unit 7" in e for e in publication.course_budget_errors(usages + second, no_site()))
 
 
-def test_denominator_inflation_never_comes_from_packs_and_registry_drift_is_detected():
+def sections_db(sections, parent=None, chunk=f"{S1}_l9999_w001"):
     import sqlite3
 
+    db = sqlite3.connect(":memory:")
+    db.execute("CREATE TABLE textbook_sections (section_id INTEGER, source_file TEXT, full_text TEXT)")
+    db.execute("CREATE TABLE textbooks (chunk_id TEXT, source_file TEXT, parent_section_id INTEGER)")
+    db.executemany("INSERT INTO textbook_sections VALUES (?, ?, ?)", [(sid, S1, text) for sid, text in sections])
+    db.execute("INSERT INTO textbooks VALUES (?, ?, ?)", (chunk, S1, parent))
+    return db
+
+
+def test_denominator_inflation_never_comes_from_packs_and_registry_drift_is_detected():
     record = excerpt_record(S1, "q" * 50)
     record["source"]["canonical_chars"] = 10**9
     record["canonical_chars"] = record["unit_chars"] = 10**9
@@ -576,10 +598,7 @@ def test_denominator_inflation_never_comes_from_packs_and_registry_drift_is_dete
     usage = measured(lesson(("s1", ["T-001"])), [record], entries)
     assert usage[0].policy.course_cap == 500 and usage[0].policy.unit_cap(usage[0].unit_chars) == 40
     assert any("unit 7" in e for e in publication.course_budget_errors(usage, no_site()))
-    db = sqlite3.connect(":memory:")
-    db.execute("CREATE TABLE textbook_sections (section_id INTEGER, source_file TEXT, full_text TEXT)")
-    db.execute("INSERT INTO textbook_sections VALUES (7, ?, ?)", (S1, "w" * 300 + "q" * 50 + "w" * 50))
-    db.execute("INSERT INTO textbook_sections VALUES (8, ?, ?)", (S1, "v" * 49_600))
+    db = sections_db([(7, "w" * 300 + "q" * 50 + "w" * 50), (8, "v" * 49_600)])
     assert publication.denominator_drift(db.execute, entries, [S1]) == []
     assert publication.unit_mapping_errors(db.execute, usage, {"T-001": record}) == []
     inflated = admitted(record, unit_chars=400, canonical=60_000)
@@ -589,6 +608,22 @@ def test_denominator_inflation_never_comes_from_packs_and_registry_drift_is_dete
     moved = admitted(record, unit=8, unit_chars=49_600, canonical=50_000)
     moved_usage = measured(lesson(("s1", ["T-001"])), [record], moved)
     assert publication.unit_mapping_errors(db.execute, moved_usage, {"T-001": record})
+
+
+@pytest.mark.parametrize(
+    "parent,sections,ok",
+    [
+        (7, [(7, "a" + "q" * 50), (8, "q" * 50)], True),  # stored parent decides, repeats elsewhere ignored
+        (8, [(7, "a" + "q" * 50), (8, "q" * 50)], False),  # charged to a unit that is not the chunk's parent
+        (None, [(7, "a" + "q" * 50)], True),  # no parent: the only containing section
+        (None, [(7, "a" + "q" * 50), (8, "q" * 50)], False),  # no parent and repeated text: ambiguous
+    ],
+)
+def test_unit_charge_follows_the_chunks_canonical_section(parent, sections, ok):
+    record = excerpt_record(S1, "q" * 50)
+    usage = measured(lesson(("s1", ["T-001"])), [record], admitted(record, unit_chars=51))
+    errors = publication.unit_mapping_errors(sections_db(sections, parent).execute, usage, {"T-001": record})
+    assert (errors == []) is ok
 
 
 def _tree(root, modules, site_rows=()):
@@ -629,9 +664,17 @@ def test_combined_tree_overage_omission_and_zero_use_report(tmp_path):
     assert "m" * 20 not in json.dumps(report) and "s" * 20 not in json.dumps(report)  # metadata only
 
 
-def test_course_usage_omission_fails_closed(tmp_path):
+@pytest.mark.parametrize("pack", ["absent", "missing_ref", "mapping_texts", "list_source", "falsey_source"])
+def test_course_usage_omission_fails_closed(tmp_path, pack):
     record = excerpt_record(S1, "m" * 10)
-    _tree(tmp_path, {"mod-a": (lesson(("s1", ["T-001"])), None)})
+    records = {
+        "absent": None,
+        "missing_ref": [excerpt_record(S1, "m" * 10, n=2)],
+        "mapping_texts": {"T-001": record},
+        "list_source": [{**record, "source": [S1]}],
+        "falsey_source": [{**record, "source": 0}],
+    }[pack]
+    _tree(tmp_path, {"mod-a": (lesson(("s1", ["T-001"])), records)})
     usages, errors = publication.course_usage(
         tmp_path / "curriculum/l2-uk-en/lesson-plans", tmp_path / "curriculum/l2-uk-en/evidence", admitted(record)
     )
@@ -670,3 +713,54 @@ def test_recap_learner_reads_are_counted_prints_not_an_omission():
 def test_malformed_plan_shape_refuses_instead_of_undercounting(plan):
     with pytest.raises(ValueError, match=r"^publication_plan_unresolved:"):
         publication.plan_occurrences(plan)
+
+
+def test_owned_source_examples_and_unregistered_recap_prints_refuse():
+    example = {
+        "id": "EX-001",
+        "source": {
+            "kind": "textbook",
+            "file": "owned-oho-a1-transcripts",
+            "chunk_id": "owned-oho-a1-transcripts_s0001",
+        },
+        "text": "Synthetic transcript line",
+    }
+    alias = excerpt_record(S1.upper(), "Synthetic gloss", n=2)
+    plan = {
+        "lessons": [
+            {
+                "n": 1,
+                "steps": [
+                    {"id": "s1", "needs": ["example"], "evidence": ["EX-001"]},
+                    {"id": "s2", "task": {"learner_reads": ["EX-001", "T-002"]}},
+                ],
+            }
+        ]
+    }
+    usages, found = publication.lesson_print_errors(
+        "a1/syn", plan, {"T-002": alias}, {"EX-001": example}, publication.load_registry(), replaces=("a1/syn", None)
+    )
+    assert usages == []
+    assert [(step, message.split(":", 1)[0]) for step, message in found] == [
+        ("s2", "publication_right"),
+        ("s1", "owned_quote_refused"),
+        ("s2", "owned_quote_refused"),
+    ]
+    draft = {"steps": [{"id": "s1", "blocks": [{"kind": "example", "ref": "EX-001"}]}]}
+    errors = publication.printed_excerpt_errors(draft, plan["lessons"][0], {}, {"EX-001": example})
+    assert errors and errors[0].startswith("excerpt_lesson_budget:")
+
+
+def test_recap_word_selection_is_charged_for_what_it_prints():
+    record = excerpt_record(S1, "word gloss")
+    entries = admitted(record)
+    plan = {
+        "lessons": [
+            {"n": 1, "steps": [{"id": "s1", "task": {"learner_reads": [{"ref": "T-001", "words": ["word"] * 30}]}}]}
+        ]
+    }
+    usages, refused = publication.measure("a1/syn", publication.plan_occurrences(plan), {"T-001": record}, entries)
+    assert usages == [] and refused[0][2].startswith("publication_limit:")  # 30 x 4 + 29 x 3 = 207 > 200
+    plan["lessons"][0]["steps"][0]["task"]["learner_reads"][0]["words"] = ["word"] * 20
+    usages = measured(plan, [record], entries)
+    assert usages[0].chars == 20 * 4 + 19 * 3

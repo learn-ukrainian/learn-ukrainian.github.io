@@ -149,10 +149,7 @@ Each requirement has an id so plans, prompts, gates and reviews can cite it.
 - **R-25 Evidence pack replaces the wiki essay as pipeline input.** One pack per module, built
   with the sources MCP, then frozen and hashed. It is structured data, not prose: per teaching
   point, verbatim textbook quotes with chunk ids, model exercises from the textbooks, example
-  sentences, known learner errors, verified word records with form-grain stress, videos. Owned
-  Ukrainian Lessons / Anna Ohoiko sources print only registry-admitted example sentences and
-  glosses within per-excerpt, per-lesson and course-wide caps (#10106; writer contract § quote
-  blocks). The
+  sentences, known learner errors, verified word records with form-grain stress, videos. The
   reasoning the old wiki carried (why this order, what English speakers get wrong) lives in the
   plan as a short rationale per lesson.
 - **R-26 The writer does not search.** A lesson writer receives that lesson's plan entry, that

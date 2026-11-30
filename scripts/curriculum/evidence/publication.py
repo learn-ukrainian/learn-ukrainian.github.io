@@ -3,8 +3,8 @@
 Pack provenance and inline ``publish`` claims never grant permission. Grounding
 records remain usable without a right; only publication as a quote needs one.
 
-Owned sources whose overlay right is ``owned_attributed_excerpts`` (#10106) may
-print only excerpts the registry itself admits, by exact chunk and digest, as an
+Owned sources whose overlay entry carries ``excerpts: registry_admitted`` (#10106)
+may print only excerpts the registry itself admits, by exact chunk and digest, as an
 example sentence or gloss (the ``ulp_private`` display rule). Their caps,
 denominators and logical units are registry data; a pack, plan or writer never
 supplies a kind, a cap or a denominator.
@@ -28,7 +28,8 @@ from . import codes
 REPO_ROOT = Path(__file__).resolve().parents[3]
 REGISTRY_PATH = REPO_ROOT / "docs/l2-uk-direct/textbook-selection.yaml"
 OWNED_RIGHTS_PATH = REPO_ROOT / "registry/sources/owned-rights.yaml"
-EXCERPT_RIGHTS = "owned_attributed_excerpts"
+EXCERPT_FIELD = "excerpts"
+EXCERPT_ADMISSION = "registry_admitted"
 EXCERPT_KINDS = frozenset({"example_sentence", "gloss"})
 EXCERPT_ATTRIBUTION = "resource-credit"
 # Tracked Atlas site data that already prints source sentences: (path, row list key, text key, provenance key).
@@ -53,7 +54,7 @@ def load_owned_rights() -> dict[str, dict]:
 
     No cache: withdrawals and malformed revisions are effective on the next
     publication check. This record can deny quotes, never grant them:
-    ``owned_attributed_excerpts`` only defers to the registry's per-excerpt admission.
+    ``excerpts: registry_admitted`` only defers to the registry's per-excerpt admission.
     """
     try:
         document = yaml.load(OWNED_RIGHTS_PATH.read_text(encoding="utf-8"), Loader=_UniqueRightsLoader)
@@ -70,8 +71,9 @@ def load_owned_rights() -> dict[str, dict]:
                 not isinstance(slug, str)
                 or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug)
                 or not isinstance(entry, dict)
-                or entry.get("rights") not in {"owned_cite_only", "private_permission", EXCERPT_RIGHTS}
-                or set(entry) - {"rights", "title", "author"}
+                or entry.get("rights") not in {"owned_cite_only", "private_permission"}
+                or set(entry) - {"rights", "title", "author", EXCERPT_FIELD}
+                or (EXCERPT_FIELD in entry and (entry["rights"], entry[EXCERPT_FIELD]) != ("owned_cite_only", EXCERPT_ADMISSION))
                 or (entry["rights"] == "private_permission" and set(entry) != {"rights"})
                 or ("title" in entry and (not isinstance(entry["title"], str) or not entry["title"].strip()))
                 or ("author" in entry and not isinstance(entry["author"], str))
@@ -86,7 +88,7 @@ def _owned_entry(record: dict, *, quote: bool = False) -> dict | None:
     """Resolve non-overridable denials before any textbook-selection grant."""
     entry = load_owned_rights().get((record.get("source") or {}).get("file"))
     if entry is not None:
-        if quote and entry["rights"] != EXCERPT_RIGHTS:
+        if quote and entry.get(EXCERPT_FIELD) != EXCERPT_ADMISSION:
             raise ValueError(f"{codes.OWNED_QUOTE_REFUSED}: owned text is reference only")
         if entry["rights"] == "private_permission":
             raise ValueError(f"{codes.PRIVATE_CITATION_REFUSED}: private reference cannot be cited")
@@ -353,6 +355,7 @@ def excerpt_policy(entry: Any, file: str) -> ExcerptPolicy:
             raise ValueError("invalid policy")
         admitted: dict[tuple[str, str], dict[str, Any]] = {}
         units: dict[int, int] = {}
+        chunks: dict[str, int] = {}
         for item in right["admitted_excerpts"]:
             if (
                 not isinstance(item, dict)
@@ -365,6 +368,7 @@ def excerpt_policy(entry: Any, file: str) -> ExcerptPolicy:
                 or not _positive(item["unit"])
                 or not _positive(item["unit_chars"])
                 or units.setdefault(item["unit"], item["unit_chars"]) != item["unit_chars"]
+                or chunks.setdefault(item["chunk_id"], item["unit"]) != item["unit"]
                 or (item["chunk_id"], item["sha256"]) in admitted
             ):
                 raise ValueError("invalid admission")
@@ -436,15 +440,30 @@ def _admitted_excerpt(record: dict, entry: Any) -> Admission:
 
 
 def excerpt_sources() -> list[str]:
-    """The overlay's exact denominator of sources that may print admitted excerpts."""
-    return sorted(slug for slug, entry in load_owned_rights().items() if entry["rights"] == EXCERPT_RIGHTS)
+    """The overlay's exact denominator of sources that may print registry-admitted excerpts."""
+    return sorted(slug for slug, entry in load_owned_rights().items() if entry.get(EXCERPT_FIELD) == EXCERPT_ADMISSION)
 
 
-def _plan_prints(plan: dict) -> list[tuple[str, str, str, str]]:
-    """Every planned print of a pack text as (lesson, step, ref, path).
+@dataclass(frozen=True)
+class Print:
+    """One planned learner print of a pack record.
 
-    ``quote``: a step that needs a quote prints each T- record it cites (once per step);
-    ``recap``: a recap task's ``learner_reads`` selection prints its record again.
+    ``path``: ``quote`` (a step that needs a quote prints each T- record it cites, once per
+    step), ``example`` (a step that needs an example prints each EX- record it cites) or
+    ``recap`` (a recap task's ``learner_reads``). ``selection`` holds the words a recap word
+    selector prints, joined by `` / ``, instead of the whole record.
+    """
+
+    lesson: str
+    step: str
+    ref: str
+    path: str
+    selection: tuple[str, ...] | None = None
+
+
+def plan_occurrences(plan: dict) -> list[Print]:
+    """Every planned print; a record printed in several places counts each time.
+
     A malformed plan shape is a typed refusal, never a silent undercount.
     """
     lessons = plan.get("lessons", [plan]) if isinstance(plan, dict) else None
@@ -460,32 +479,39 @@ def _plan_prints(plan: dict) -> list[tuple[str, str, str, str]]:
         lesson_key = str(lesson.get("n", index))
         for step in lesson.get("steps") or []:
             step_id = str(step.get("id", ""))
-            if "quote" in (step.get("needs") or []):
-                refs = [*(step.get("evidence") or []), *(step.get("explains") or []), step.get("ref")]
-                for ref in dict.fromkeys(ref for ref in refs if isinstance(ref, str) and ref.startswith("T-")):
-                    found.append((lesson_key, step_id, ref, "quote"))
+            cited = [*(step.get("evidence") or []), *(step.get("explains") or []), step.get("ref")]
+            needs = step.get("needs") or []
+            for path, prefix in (("quote", "T-"), ("example", "EX-")):
+                if path in needs:
+                    for ref in dict.fromkeys(ref for ref in cited if isinstance(ref, str) and ref.startswith(prefix)):
+                        found.append(Print(lesson_key, step_id, ref, path))
             task = step.get("task")
-            for selection in (task.get("learner_reads") or []) if isinstance(task, dict) else []:
-                read = selection.get("ref") if isinstance(selection, dict) else selection
-                if isinstance(read, str) and read.startswith("T-"):
-                    found.append((lesson_key, step_id, read, "recap"))
+            reads = task.get("learner_reads") if isinstance(task, dict) else None
+            if reads is not None and not isinstance(reads, list):
+                raise ValueError(f"{codes.PUBLICATION_PLAN_UNRESOLVED}: {step_id} learner_reads is malformed")
+            for selection in reads or []:
+                read, words = (
+                    (selection.get("ref"), selection.get("words")) if isinstance(selection, dict) else (selection, None)
+                )
+                if not isinstance(read, str) or (
+                    isinstance(selection, dict)
+                    and (not isinstance(words, list) or not all(isinstance(word, str) for word in words))
+                ):
+                    raise ValueError(f"{codes.PUBLICATION_PLAN_UNRESOLVED}: {step_id} learner_reads is malformed")
+                found.append(Print(lesson_key, step_id, read, "recap", None if words is None else tuple(words)))
     return found
-
-
-def plan_occurrences(plan: dict) -> list[tuple[str, str, str]]:
-    """Every planned print as (lesson, step, ref); a ref printed in several places counts each time."""
-    return [(lesson, step, ref) for lesson, step, ref, _path in _plan_prints(plan)]
 
 
 @dataclass(frozen=True)
 class Usage:
-    """One admitted excerpt print in one lesson of one module."""
+    """One admitted excerpt print in one lesson of one module, measured by what prints."""
 
     module: str
     lesson: str
     step: str
     ref: str
     file: str
+    chunk_id: str
     chars: int
     unit: int
     unit_chars: int
@@ -493,27 +519,52 @@ class Usage:
 
 
 def measure(
-    module: str, occurrences: list[tuple[str, str, str]], texts: dict[str, dict], registry: dict
+    module: str,
+    prints: list[Print],
+    texts: dict[str, dict],
+    registry: dict,
+    examples: dict[str, dict] | None = None,
 ) -> tuple[list[Usage], list[tuple[str, str, str]]]:
     """Measure the owned-excerpt prints among planned prints; other sources keep their own check.
 
-    Returns the admitted usages and the refusals as (step, ref, typed message).
+    An owned source prints only through an admitted text record: its example records
+    never print. Returns the admitted usages and the refusals as (step, ref, typed message).
     """
     excerpt = set(excerpt_sources())
     usages, errors = [], []
-    for lesson, step, ref in occurrences:
-        record = texts.get(ref)
-        file = ((record or {}).get("source") or {}).get("file")
-        if record is None or file not in excerpt:
+    for item in prints:
+        record = texts.get(item.ref) or (examples or {}).get(item.ref)
+        source = record.get("source") if isinstance(record, dict) else None
+        file = source.get("file") if isinstance(source, dict) else None
+        if not isinstance(record, dict) or not isinstance(source, dict) or file not in excerpt:
             continue
         try:
+            if item.ref not in texts:
+                raise ValueError(
+                    f"{codes.OWNED_QUOTE_REFUSED}: {item.ref} owned-source example records never print; "
+                    "quote a registry-admitted text record instead"
+                )
             admission = _admitted_excerpt(record, registry.get(file))
+            chars = admission.chars if item.selection is None else nfc_length(" / ".join(item.selection))
+            if chars > admission.policy.excerpt_chars:
+                raise ValueError(
+                    f"{codes.PUBLICATION_LIMIT}: {item.ref} prints {chars} characters; limit {admission.policy.excerpt_chars}"
+                )
         except ValueError as exc:
-            errors.append((step, ref, str(exc)))
+            errors.append((item.step, item.ref, str(exc)))
             continue
         usages.append(
             Usage(
-                module, lesson, step, ref, file, admission.chars, admission.unit, admission.unit_chars, admission.policy
+                module,
+                item.lesson,
+                item.step,
+                item.ref,
+                file,
+                source["chunk_id"],
+                chars,
+                admission.unit,
+                admission.unit_chars,
+                admission.policy,
             )
         )
     return usages, errors
@@ -552,25 +603,30 @@ def lesson_budget_errors(usages: list[Usage]) -> list[str]:
     return errors
 
 
-def printed_excerpt_errors(draft: dict, lesson: dict, texts: dict[str, dict]) -> list[str]:
+def printed_excerpt_errors(
+    draft: dict, lesson: dict, texts: dict[str, dict], examples: dict[str, dict] | None = None
+) -> list[str]:
     """Assembly: a draft prints an owned excerpt only at a planned (step, record), at most once.
 
-    The budgets are proved over planned prints, so this keeps actual prints within them.
+    The budgets are proved over planned prints, so this keeps actual prints within them;
+    an owned-source example record never prints.
     """
     excerpt = set(excerpt_sources())
-    planned = {(step, ref) for _lesson, step, ref, path in _plan_prints({"lessons": [lesson]}) if path == "quote"}
+    planned = {(item.step, item.ref) for item in plan_occurrences({"lessons": [lesson]}) if item.path == "quote"}
     seen: set[tuple[str, str]] = set()
     errors = []
     for step in draft.get("steps") or []:
         for block in step.get("blocks") or []:
-            ref = block.get("ref") if isinstance(block, dict) and block.get("kind") == "quote" else None
-            if not isinstance(ref, str) or ((texts.get(ref) or {}).get("source") or {}).get("file") not in excerpt:
+            kind = block.get("kind") if isinstance(block, dict) else None
+            ref = block.get("ref") if kind in {"quote", "example"} else None
+            pool = texts if kind == "quote" else (examples or {})
+            if not isinstance(ref, str) or ((pool.get(ref) or {}).get("source") or {}).get("file") not in excerpt:
                 continue
             key = (str(step.get("id", "")), ref)
-            if key not in planned or key in seen:
+            if kind == "example" or key not in planned or key in seen:
                 errors.append(
                     f"{codes.EXCERPT_LESSON_BUDGET}: step {key[0]} prints owned excerpt {ref} "
-                    "where the plan does not list it, or more than once"
+                    "as an example, where the plan does not list it, or more than once"
                 )
             seen.add(key)
     return errors
@@ -584,14 +640,15 @@ def _locator_source(locator: Any, files: list[str]) -> str | None:
 
 
 def site_usage(repo_root: Path | None = None) -> dict[str, Any]:
-    """Metadata-only tally of tracked site-data sentences per named source.
+    """Metadata-only tally of tracked site-data sentences per named source and chunk locator.
 
     A row without a locator has unresolved provenance: it is counted against every
-    named source (worst case), never as zero. An unreadable site-data file fails closed.
+    named source and every logical unit (worst case), never as zero. An unreadable
+    site-data file fails closed.
     """
     repo_root = repo_root or REPO_ROOT
     files = excerpt_sources()
-    per_file: dict[str, dict[str, int]] = {file: {"rows": 0, "chars": 0} for file in files}
+    per_file: dict[str, dict[str, Any]] = {file: {"rows": 0, "chars": 0, "chunks": {}} for file in files}
     unresolved = {"rows": 0, "chars": 0}
     by_path = {}
     for path, list_key, text_key, provenance_key in SITE_DATA:
@@ -600,7 +657,7 @@ def site_usage(repo_root: Path | None = None) -> dict[str, Any]:
             rows = document[list_key] if list_key else document
             if not isinstance(rows, list):
                 raise ValueError("rows")
-        except OSError, ValueError, KeyError, TypeError:
+        except (OSError, ValueError, KeyError, TypeError):
             raise ValueError(f"{codes.EXCERPT_USAGE_UNRESOLVED}: cannot read site data {path}") from None
         counted = 0
         for row in rows:
@@ -608,21 +665,47 @@ def site_usage(repo_root: Path | None = None) -> dict[str, Any]:
             if not isinstance(text, str) or not text:
                 continue
             provenance = row.get(provenance_key)
-            file = _locator_source(provenance.get("locator") if isinstance(provenance, dict) else None, files)
+            locator = provenance.get("locator") if isinstance(provenance, dict) else None
+            file = _locator_source(locator, files)
             chars = nfc_length(text)
             if file is None:
                 unresolved["rows"] += 1
                 unresolved["chars"] += chars
             elif file:
-                per_file[file]["rows"] += 1
-                per_file[file]["chars"] += chars
+                entry = per_file[file]
+                entry["rows"] += 1
+                entry["chars"] += chars
+                entry["chunks"][locator] = entry["chunks"].get(locator, 0) + chars
                 counted += 1
         by_path[path] = counted
     return {"sources": per_file, "unresolved": unresolved, "rows_by_file": by_path}
 
 
+def _pack_records(pack_doc: Any) -> tuple[dict[str, dict], dict[str, dict]]:
+    """Validated (texts, examples) by id; a malformed pack is unresolved usage, never zero."""
+    if not isinstance(pack_doc, dict):
+        raise ValueError("pack is not a mapping")
+    found: list[dict[str, dict]] = []
+    for section in ("texts", "examples"):
+        records = pack_doc.get(section) or []
+        if not isinstance(records, list) or not all(
+            isinstance(record, dict)
+            and isinstance(record.get("id"), str)
+            and isinstance(record.get("source"), dict)
+            and isinstance(record["source"].get("file"), str)
+            for record in records
+        ):
+            raise ValueError(f"malformed {section}")
+        found.append({record["id"]: record for record in records})
+    return found[0], found[1]
+
+
 def course_usage(plans_root: Path, evidence_root: Path, registry: dict) -> tuple[list[Usage], list[str]]:
-    """Admitted excerpt prints across every active plan of the course, read from the tree."""
+    """Admitted excerpt prints across every active plan of the course, read from the tree.
+
+    Every planned print must resolve to a well-formed pack record; anything else is
+    ``excerpt_usage_unresolved`` rather than an assumed zero.
+    """
     from scripts.curriculum.validate.loader import active_plan_paths, read_plan_text
 
     usages: list[Usage] = []
@@ -636,50 +719,63 @@ def course_usage(plans_root: Path, evidence_root: Path, registry: dict) -> tuple
         for plan_path in plan_paths:
             module = f"{level_dir.name}/{plan_path.stem}"
             try:
-                plan = yaml.safe_load(read_plan_text(plan_path))
-                occurrences = plan_occurrences(plan)
+                prints = plan_occurrences(yaml.safe_load(read_plan_text(plan_path)))
             except Exception as exc:
                 errors.append(f"{codes.EXCERPT_USAGE_UNRESOLVED}: {module} plan unreadable: {type(exc).__name__}")
                 continue
-            if not occurrences:
+            if not prints:
                 continue
             try:
-                pack_doc = yaml.safe_load((evidence_root / level_dir.name / plan_path.name).read_text(encoding="utf-8"))
-                texts = {text["id"]: text for text in pack_doc.get("texts") or [] if isinstance(text, dict)}
-            except OSError, ValueError, AttributeError, KeyError, TypeError, yaml.YAMLError:
-                errors.append(f"{codes.EXCERPT_USAGE_UNRESOLVED}: {module} plans quotes but its pack is unreadable")
+                texts, examples = _pack_records(
+                    yaml.safe_load((evidence_root / level_dir.name / plan_path.name).read_text(encoding="utf-8"))
+                )
+            except (OSError, ValueError, yaml.YAMLError) as exc:
+                errors.append(f"{codes.EXCERPT_USAGE_UNRESOLVED}: {module} pack unreadable or malformed: {exc}")
+                continue
+            missing = sorted({item.ref for item in prints} - texts.keys() - examples.keys())
+            if missing:
+                errors.append(f"{codes.EXCERPT_USAGE_UNRESOLVED}: {module} plans prints of records missing from its pack: {missing}")
                 continue
             # A refused excerpt never prints; its own module's verification reports it.
-            usages += measure(module, occurrences, texts, registry)[0]
+            usages += measure(module, prints, texts, registry, examples)[0]
     return usages, errors
 
 
 def course_budget_errors(usages: list[Usage], site: dict[str, Any]) -> list[str]:
     """Course-wide caps per source and per logical unit, including site data; equality passes.
 
-    A source already at or above its cap through site data admits no new excerpt.
+    A source already at or above its cap through site data admits no new excerpt. A site
+    row maps to a logical unit only through the registry's admission for its exact chunk;
+    unmapped rows count against every unit of their source, unresolved rows against all.
     """
     errors = []
+    unresolved = site["unresolved"]["chars"]
     by_file: dict[str, list[Usage]] = defaultdict(list)
     for usage in usages:
         by_file[usage.file].append(usage)
     for file, items in sorted(by_file.items()):
         policy = items[0].policy
-        existing = site["sources"].get(file, {}).get("chars", 0) + site["unresolved"]["chars"]
+        mine = site["sources"].get(file) or {"chars": 0, "chunks": {}}
+        existing = mine["chars"] + unresolved
         total = existing + sum(item.chars for item in items)
         if total > policy.course_cap:
             errors.append(
                 f"{codes.EXCERPT_COURSE_BUDGET}: {file} course total {total} characters "
                 f"(site data {existing}); cap {policy.course_cap}"
             )
+        chunk_units = {chunk: item["unit"] for (chunk, _digest), item in policy.admitted.items()}
+        unmapped = sum(chars for chunk, chars in mine["chunks"].items() if chunk not in chunk_units)
         units: dict[int, list[Usage]] = defaultdict(list)
         for item in items:
             units[item.unit].append(item)
         for unit, unit_items in sorted(units.items()):
-            cap, chars = policy.unit_cap(unit_items[0].unit_chars), sum(item.chars for item in unit_items)
+            mapped = sum(chars for chunk, chars in mine["chunks"].items() if chunk_units.get(chunk) == unit)
+            site_part = mapped + unmapped + unresolved
+            cap, chars = policy.unit_cap(unit_items[0].unit_chars), site_part + sum(item.chars for item in unit_items)
             if chars > cap:
                 errors.append(
-                    f"{codes.EXCERPT_COURSE_BUDGET}: {file} unit {unit} course total {chars} characters; cap {cap}"
+                    f"{codes.EXCERPT_COURSE_BUDGET}: {file} unit {unit} course total {chars} characters "
+                    f"(site data {site_part}); cap {cap}"
                 )
     return errors
 
@@ -711,6 +807,48 @@ def course_errors(
     kept = [usage for usage in tree if usage.module != module or (lesson is not None and usage.lesson != lesson)]
     used = {usage.file for usage in current}
     return [*errors, *course_budget_errors([usage for usage in [*kept, *current] if usage.file in used], site)]
+
+
+def lesson_print_errors(
+    module: str,
+    plan: dict,
+    texts: dict[str, dict],
+    examples: dict[str, dict],
+    registry: dict,
+    *,
+    replaces: tuple[str, str | None],
+    repo_root: Path | None = None,
+) -> tuple[list[Usage], list[tuple[str, str]]]:
+    """Every check a module's or lesson's planned prints need, as (usages, [(step, typed message)]).
+
+    Quote-need prints keep their per-step ``quote_attribution`` check at the caller; this adds
+    the right of every recap print of a text record, the owned-excerpt admission of every
+    other print, the lesson budgets and the combined-tree course caps (``replaces`` is the
+    caller's own module or lesson). A malformed plan is one typed refusal.
+    """
+    try:
+        prints = plan_occurrences(plan)
+    except ValueError as exc:
+        return [], [("", str(exc))]
+    quoted = quoted_records(plan)
+    found: dict[tuple[str, str], None] = {}
+    for item in prints:
+        if item.path == "recap" and item.ref in texts and item.ref not in quoted:
+            try:
+                quote_attribution(texts[item.ref], registry)
+            except ValueError as exc:
+                found[item.step, str(exc)] = None
+    usages, refused = measure(module, prints, texts, registry, examples)
+    for step, ref, message in refused:
+        if ref not in quoted:
+            found[step, message] = None
+    step = usages[0].step if usages else ""
+    for message in [
+        *lesson_budget_errors(usages),
+        *course_errors(usages, registry=registry, replaces=replaces, repo_root=repo_root),
+    ]:
+        found[step, message] = None
+    return usages, list(found)
 
 
 def denominator_drift(execute: Any, registry: dict, files: list[str] | None = None) -> list[str]:
@@ -745,17 +883,29 @@ def _collapsed(text: str) -> str:
 
 
 def unit_mapping_errors(execute: Any, usages: list[Usage], texts: dict[str, dict]) -> list[str]:
-    """Database-present check that each printed excerpt lies inside its registered logical unit."""
+    """Database-present check that each printed excerpt is charged to its canonical logical unit.
+
+    The admitted chunk's stored parent section must be the registered unit; a chunk without
+    a parent maps only when exactly one section of the source contains the excerpt.
+    """
     errors = []
     for usage in usages:
-        row = execute(
-            "SELECT full_text FROM textbook_sections WHERE section_id = ? AND source_file = ?", (usage.unit, usage.file)
-        ).fetchone()
         quote = (texts.get(usage.ref) or {}).get("quote")
-        if row is None or not isinstance(quote, str) or _collapsed(quote) not in _collapsed(row[0] or ""):
+        row = execute(
+            "SELECT parent_section_id FROM textbooks WHERE chunk_id = ? AND source_file = ?", (usage.chunk_id, usage.file)
+        ).fetchone()
+        containing = {
+            section_id
+            for section_id, full_text in execute(
+                "SELECT section_id, full_text FROM textbook_sections WHERE source_file = ?", (usage.file,)
+            )
+            if isinstance(quote, str) and _collapsed(quote) in _collapsed(full_text or "")
+        }
+        parent = None if row is None else row[0]
+        if row is None or (containing != {usage.unit} if parent is None else (parent != usage.unit or usage.unit not in containing)):
             errors.append(
-                f"{codes.EXCERPT_DENOMINATOR_DRIFT}: {usage.module} {usage.ref} is not inside its registered unit "
-                f"{usage.unit} of {usage.file}"
+                f"{codes.EXCERPT_DENOMINATOR_DRIFT}: {usage.module} {usage.ref} is not charged to its canonical "
+                f"unit {usage.unit} of {usage.file}"
             )
     return errors
 
