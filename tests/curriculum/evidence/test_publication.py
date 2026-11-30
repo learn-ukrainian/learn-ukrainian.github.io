@@ -711,6 +711,36 @@ def test_recap_learner_reads_are_counted_prints_not_an_omission():
     assert [item.step for item, _message in unadmitted] == ["s1", "s2", "s3"]
 
 
+@pytest.mark.parametrize("selection", ["T-002", {"ref": "T-002", "words": ["b" * 10]}])
+def test_activity_learner_reads_are_charged_to_excerpt_caps(tmp_path, selection):
+    """Defect class (#13506 item 5): a learner print path plan_occurrences does not walk escapes every cap.
+
+    An activity's learner_reads print owned excerpts on the page. Each declared read is charged once to
+    the lesson and course caps, however many steps link the activity; a third print over the per-source
+    lesson limit refuses with the existing code.
+    """
+    a, b = excerpt_record(S1, "a" * 150, n=1), excerpt_record(S1, "b" * 150, n=2)
+    entries = admitted(a, b)
+    plan = {
+        "lessons": [
+            {
+                "n": 1,
+                "steps": [{"id": "s1", "practice": ["a1"]}, {"id": "s2", "practice": ["a1"]}],
+                "activities": [{"id": "a1", "learner_reads": ["T-001", selection]}],
+            }
+        ]
+    }
+    usages = measured(plan, [a, b], entries)
+    assert [(usage.step, usage.ref) for usage in usages] == [("s1", "T-001"), ("s1", "T-002")]
+    assert publication.lesson_budget_errors(usages) == []
+    plan["lessons"][0]["activities"].append({"id": "a2", "learner_reads": ["T-001"]})
+    _tree(tmp_path, {})  # an empty synthetic course: no site data, no other plans
+    _usages, found = publication.lesson_print_errors(
+        "a1/syn", plan, {"T-001": a, "T-002": b}, {}, entries, replaces=("a1/syn", None), repo_root=tmp_path
+    )
+    assert ("s1", "excerpt_lesson_budget") in [(step, message.split(":", 1)[0]) for step, message in found]
+
+
 @pytest.mark.parametrize(
     "plan", [{"lessons": "x"}, {"lessons": ["x"]}, {"lessons": [{"steps": "x"}]}, {"steps": ["x"]}]
 )
