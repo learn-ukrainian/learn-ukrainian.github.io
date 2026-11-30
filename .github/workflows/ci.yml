@@ -1238,6 +1238,20 @@ jobs:
       pull-requests: read  # merge-queue entries and their pull requests
       statuses: read  # fleet/cross-family-review on each member's head
     steps:
+      # A pull_request attempt tests GitHub's merge commit, which no run, suite or check field names. Record it,
+      # before a failed dependency fails the gate, as a notice on this attempt's own CI Gate check run: the
+      # merge-queue keeper's ci.result telemetry reads it from there (merge_queue_keeper._tested_commit).
+      - name: Record tested commit
+        if: github.event_name == 'pull_request'
+        env:
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          note="$(jq -cn --arg head "$PR_HEAD_SHA" --arg tested "$GITHUB_SHA" \
+            --argjson run_id "$GITHUB_RUN_ID" --argjson run_attempt "$GITHUB_RUN_ATTEMPT" '
+            {kind: "ci-tested-commit", head_sha: $head, tested_sha: $tested,
+             run_id: $run_id, run_attempt: $run_attempt}')"
+          echo "::notice title=ci-tested-commit::${note}"
       # Full history, but sparse: checkout then implies filter blob:none, so only the
       # commits, trees and the gate's own scripts are downloaded, not the 700 MB tree.
       # check_large_files fetches the changed blobs it sizes in one request.
