@@ -1061,8 +1061,10 @@ def verify_pack(
             errors.append(
                 f"{codes.PUBLICATION_PLAN_UNRESOLVED}: cannot resolve planned quote use: {type(exc).__name__}"
             )
+        registry_loaded = False
         try:
             publication_registry = publication.load_registry(repo_root=repo_root)
+            registry_loaded = True
         except ValueError as exc:
             errors.append(str(exc))
             publication_registry = {}
@@ -1075,7 +1077,7 @@ def verify_pack(
                     errors.append(str(exc))
         for ref in quote_refs.keys() - {t["id"] for t in pack_doc.get("texts", [])}:
             errors.append(f"{codes.PUBLICATION_RIGHT}: planned quote {ref} missing from pack")
-        if budget_plan is not None and publication_registry:
+        if budget_plan is not None and registry_loaded:  # an empty, valid registry still checks every print
             try:
                 errors.extend(
                     _excerpt_budget_errors(

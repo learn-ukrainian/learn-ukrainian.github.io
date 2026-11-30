@@ -535,23 +535,32 @@ def measure(
 ) -> tuple[list[Usage], list[tuple[Print, str]]]:
     """Measure the owned-excerpt prints among planned prints; other sources keep their own check.
 
-    An owned source prints only through an admitted text record: its example records
-    never print. Returns the admitted usages and the refusals as (print, typed message).
+    An owned source prints only through an admitted text record: the example records of
+    every source the overlay names never print, whether or not it admits excerpts (a
+    withdrawn admission keeps them refused). Returns the admitted usages and the refusals
+    as (print, typed message).
     """
-    excerpt = set(excerpt_sources(repo_root))
+    owned = load_owned_rights(repo_root)
+    excerpt = {slug for slug, entry in owned.items() if entry.get(EXCERPT_FIELD) == EXCERPT_ADMISSION}
     usages, errors = [], []
     for item in prints:
         record = texts.get(item.ref) or (examples or {}).get(item.ref)
         source = record.get("source") if isinstance(record, dict) else None
         file = source.get("file") if isinstance(source, dict) else None
-        if not isinstance(record, dict) or not isinstance(source, dict) or file not in excerpt:
+        if not isinstance(record, dict) or not isinstance(source, dict) or file not in owned:
             continue
-        try:
-            if item.ref not in texts:
-                raise ValueError(
+        if item.ref not in texts:
+            errors.append(
+                (
+                    item,
                     f"{codes.OWNED_QUOTE_REFUSED}: {item.ref} owned-source example records never print; "
-                    "quote a registry-admitted text record instead"
+                    "quote a registry-admitted text record instead",
                 )
+            )
+            continue
+        if file not in excerpt:
+            continue  # an owned text record outside the excerpt sources: quote_attribution refuses it
+        try:
             admission = _admitted_excerpt(record, registry.get(file))
             chars = admission.chars if item.selection is None else nfc_length(" / ".join(item.selection))
             if chars > admission.policy.excerpt_chars:
@@ -622,9 +631,10 @@ def printed_excerpt_errors(
     """Assembly: a draft prints an owned excerpt only at a planned (step, record), at most once.
 
     The budgets are proved over planned prints, so this keeps actual prints within them;
-    an owned-source example record never prints.
+    an example record of any source the overlay names never prints.
     """
-    excerpt = set(excerpt_sources(repo_root))
+    owned = load_owned_rights(repo_root)
+    excerpt = {slug for slug, entry in owned.items() if entry.get(EXCERPT_FIELD) == EXCERPT_ADMISSION}
     planned = {(item.step, item.ref) for item in plan_occurrences({"lessons": [lesson]}) if item.path == "quote"}
     seen: set[tuple[str, str]] = set()
     errors = []
@@ -633,7 +643,8 @@ def printed_excerpt_errors(
             kind = block.get("kind") if isinstance(block, dict) else None
             ref = block.get("ref") if kind in {"quote", "example"} else None
             pool = texts if kind == "quote" else (examples or {})
-            if not isinstance(ref, str) or ((pool.get(ref) or {}).get("source") or {}).get("file") not in excerpt:
+            guarded = owned if kind == "example" else excerpt
+            if not isinstance(ref, str) or ((pool.get(ref) or {}).get("source") or {}).get("file") not in guarded:
                 continue
             key = (str(step.get("id", "")), ref)
             if kind == "example" or key not in planned or key in seen:
