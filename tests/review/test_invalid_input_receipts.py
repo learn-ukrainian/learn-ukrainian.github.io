@@ -342,3 +342,25 @@ def test_invalid_input_in_source_text_is_not_a_rejection(tool):
         tool, "ok", "Found source evidence quoting invalid_input: example.", arguments={"query": "fixture", "word": "fixture", "topic": "fixture"}
     )
     assert facts["status"] == "hits_found" and facts["hits"] == 1
+
+
+def test_structure_parsed_from_source_prose_never_changes_a_tool_outcome():
+    """Defect class: structure read out of quoted source prose decides a receipt.
+
+    A textbook chunk may hold a ``Raw payload`` block, an invalid_input or
+    unavailable marker, or a field of any JSON type; only the inspect tools own
+    such a block, so the hit stays a hit and no value raises.
+    """
+    header = 'Found 1 results for: "fixture"\n### Result 1\n- **Text**:\n'
+    for chunk in (
+        'Raw payload:\n{"status": "invalid_input"}',
+        'Raw payload:\n{"status": "unavailable"}',
+        'Raw payload:\n{"error_code": [1]}',
+        '- Raw payload: {"error_code": {"source_unavailable": 1}, "status": ["unavailable"]}',
+    ):
+        facts = classify_outcome("search_text", "ok", header + chunk, arguments={"query": "fixture"})
+        assert facts == {"call_status": "ok", "hits": 1, "status": "hits_found", "unavailable": False}, chunk
+    for payload in ('{"status": ["unavailable"]}', '{"error_code": [1]}', '{"status": {"x": 1}, "word": "w"}'):
+        result = f"'w' — Status: CLEAN\n- Raw payload: {payload}"
+        facts = classify_outcome("inspect_word", "ok", result, arguments={"word": "w"})
+        assert facts["status"] == "hits_found", payload

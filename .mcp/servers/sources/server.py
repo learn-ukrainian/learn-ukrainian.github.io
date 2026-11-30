@@ -1539,6 +1539,13 @@ async def handle_verify_quote(args: dict) -> list[TextContent]:
             }
         )
 
+    if not candidates:
+        from wiki.sources_db import literary_authors
+
+        authors = await asyncio.to_thread(literary_authors)
+        if author_query not in {_normalize_author_name(author) for author in authors}:
+            unresolved = [f"unknown author {args.get('author')!r}"]
+            return [TextContent(type="text", text=_unresolved_filter_text("verify_quote", unresolved))]
     candidates.sort(key=lambda item: item["confidence"], reverse=True)
     matched = bool(candidates and candidates[0]["confidence"] >= min_confidence)
     result = {
@@ -2526,6 +2533,14 @@ async def _execute_tool_call(_ctx: Any, params: CallToolRequestParams) -> CallTo
 server = Server("sources", on_list_tools=_on_list_tools, on_call_tool=_on_call_tool)
 
 
+def _unresolved_filter_text(tool: str, unresolved: list[str]) -> str:
+    """The answer to a filter value that names nothing in its source (#13469).
+
+    Such a search is vacuous, so it must not share the tool's miss text.
+    """
+    return f"invalid_input: {tool} filter names nothing to search: {'; '.join(unresolved)}."
+
+
 async def handle_search_text(args: dict):
     query = args["query"]
     limit = min(args.get("limit", 5), 20)
@@ -2534,11 +2549,23 @@ async def handle_search_text(args: dict):
     include_superseded = args.get("include_superseded", False) is True
     query_obj = {"query": query, "limit": limit, "subject": subject, "source_file": source_file, "include_superseded": include_superseded}
 
-    from wiki.sources_db import search_textbooks
+    from wiki.sources_db import search_textbooks, unresolved_textbook_filters
 
     keywords, dropped = split_fts_keywords(query)
     hits = await asyncio.to_thread(search_textbooks, keywords, limit, subject=subject, source_file=source_file, include_superseded=include_superseded)
 
+    unresolved = [] if hits else await asyncio.to_thread(unresolved_textbook_filters, subject, source_file)
+    if unresolved:
+        prose = _unresolved_filter_text("search_text", unresolved)
+        envelope = build_search_envelope(
+            tool="search_text",
+            query=query_obj,
+            hits=[],
+            summary_prose=prose,
+            status="error",
+            error_code="invalid_input",
+        )
+        return [TextContent(type="text", text=prose)], envelope
     if not hits:
         prose = "No results found."
         envelope = build_search_envelope(
@@ -2643,6 +2670,23 @@ async def handle_search_literary(args: dict):
     return [TextContent(type="text", text=prose)], envelope
 
 
+def _unresolved_resource_filters(level: object, module: object) -> list[str]:
+    """``level`` and ``module`` values no catalogue resource carries, matched as ``search_resources`` matches them."""
+    from wiki.sources_db import _get_conn
+
+    unresolved = []
+    for name, column, value in (
+        ("level", "levels", level.upper() if isinstance(level, str) else level),
+        ("module", "modules", module),
+    ):
+        if value and _get_conn().execute(
+            f"SELECT 1 FROM resource_catalogue r WHERE EXISTS (SELECT 1 FROM json_each(r.{column}) WHERE value=?) LIMIT 1",
+            (value,),
+        ).fetchone() is None:
+            unresolved.append(f"unknown {name} {value!r}")
+    return unresolved
+
+
 async def handle_search_resources(args: dict):
     from scripts.ingest.resource_catalogue_ingest import ResourceCatalogueMissingError, search_resources
     from wiki.sources_db import _get_conn
@@ -2668,6 +2712,18 @@ async def handle_search_resources(args: dict):
             summary_prose=prose,
             status="error",
             error_code="resource_catalogue_missing",
+        )
+        return [TextContent(type="text", text=prose)], envelope
+    unresolved = [] if hits else await asyncio.to_thread(_unresolved_resource_filters, query["level"], query["module"])
+    if unresolved:
+        prose = _unresolved_filter_text("search_resources", unresolved)
+        envelope = build_search_envelope(
+            tool="search_resources",
+            query=query,
+            hits=[],
+            summary_prose=prose,
+            status="error",
+            error_code="invalid_input",
         )
         return [TextContent(type="text", text=prose)], envelope
     lines = [f"Found {len(hits)} catalogue resources (returned ranking order):"] if hits else []
@@ -2734,12 +2790,20 @@ async def handle_search_ua_gec_errors(args: dict) -> list[TextContent]:
     tag_filter = args.get("tag_filter")
     require_native_author = args.get("require_native_author", False)
 
-    from wiki.sources_db import search_ua_gec_errors
+    from wiki.sources_db import search_ua_gec_errors, ua_gec_error_types
 
     hits = await asyncio.to_thread(
         search_ua_gec_errors, query, tag_filter=tag_filter, limit=limit, require_native_author=require_native_author
     )
 
+    if not hits and tag_filter:
+        if isinstance(tag_filter, list):
+            known = await asyncio.to_thread(ua_gec_error_types)
+            unresolved = [f"unknown tag {tag!r}" for tag in tag_filter if not isinstance(tag, str) or tag not in known]
+        else:
+            unresolved = [f"tag_filter {tag_filter!r} is not a list"]
+        if unresolved:
+            return [TextContent(type="text", text=_unresolved_filter_text("search_ua_gec_errors", unresolved))]
     if not hits:
         return [TextContent(type="text", text=f'No UA-GEC results found for: "{query}"')]
 
@@ -2978,12 +3042,30 @@ async def handle_check_modern_form(args: dict):
     return await v4_handlers.handle_check_modern_form(args)
 
 
+def _unknown_vesum_pos(tool: str, args: object) -> list[TextContent] | None:
+    """The answer to a ``pos_filter`` no VESUM form carries, else None (#13469).
+
+    The VESUM lookups compare it by equality and answer NOT FOUND, which would
+    read as the word's absence. ``forms`` is the view those lookups read.
+    """
+    pos_filter = args.get("pos_filter") if isinstance(args, dict) else None
+    if pos_filter in (None, ""):
+        return None
+    if isinstance(pos_filter, str):
+        from scripts.verification.vesum import get_vesum_connection
+
+        with get_vesum_connection() as conn:
+            if conn.execute("SELECT 1 FROM forms WHERE pos = ? LIMIT 1", (pos_filter,)).fetchone() is not None:
+                return None
+    return [TextContent(type="text", text=_unresolved_filter_text(tool, [f"unknown pos_filter {pos_filter!r}"]))]
+
+
 async def handle_verify_word(args: dict):
-    return await v4_handlers.handle_verify_word(args)
+    return await asyncio.to_thread(_unknown_vesum_pos, "verify_word", args) or await v4_handlers.handle_verify_word(args)
 
 
 async def handle_verify_words(args: dict):
-    return await v4_handlers.handle_verify_words(args)
+    return await asyncio.to_thread(_unknown_vesum_pos, "verify_words", args) or await v4_handlers.handle_verify_words(args)
 
 
 def _compact_vocabulary_value(value: object, *, max_chars: int | None = None) -> str:
@@ -3096,6 +3178,8 @@ async def handle_inspect_word(args: dict):
     pos_filter = args.get("pos_filter") if isinstance(args, dict) else None
     if not isinstance(word, str) or not word.strip():
         return [TextContent(type="text", text="invalid_input: word is required")]
+    if unknown := await asyncio.to_thread(_unknown_vesum_pos, "inspect_word", args):
+        return unknown
     result = await asyncio.to_thread(inspect_word, word.strip(), pos_filter=pos_filter)
     res_dict = result.as_dict()
     prose = (
@@ -3142,6 +3226,8 @@ async def handle_inspect_words(args: dict):
     pos_filter = args.get("pos_filter") if isinstance(args, dict) else None
     if not isinstance(words, list) or not words or not all(isinstance(w, str) and w.strip() for w in words):
         return [TextContent(type="text", text="invalid_input: words must be a nonempty list")]
+    if unknown := await asyncio.to_thread(_unknown_vesum_pos, "inspect_words", args):
+        return unknown
     submitted = len(words)
     checked_words = words[:_INSPECT_WORDS_CAP]
     results = await asyncio.to_thread(inspect_words, checked_words, pos_filter=pos_filter)
@@ -3734,6 +3820,8 @@ async def handle_query_grac(args: dict) -> list[TextContent]:
         grac_lemma_frequency,
     )
 
+    if mode not in {"frequency", "lemma_forms", "concordance", "collocations"}:
+        return [TextContent(type="text", text=f"invalid_input: unknown query_grac mode {mode!r}.")]
     cache_only = bool(args.get("cache_only"))
     if cache_only:
         # Concordance/collocations have no local snapshot. Frequency misses
@@ -4482,6 +4570,9 @@ async def handle_search_slovnyk_me(args: dict) -> list[TextContent]:
         live=live,
     )
     outage_note = _slovnyk_outage_note(outages) if outages else ""
+    unresolved = [] if hits or not dictionaries else sdb.unresolved_slovnyk_dicts(dictionaries)
+    if unresolved:
+        return [TextContent(type="text", text=_unresolved_filter_text("search_slovnyk_me", unresolved))]
     if not hits:
         if outages:
             return [

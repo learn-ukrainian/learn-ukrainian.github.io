@@ -2459,3 +2459,36 @@ def test_grac_handler_live_word_miss_is_unknown(server_module, tmp_path, monkeyp
     assert live.call_args.kwargs['params']['wlpat'] == '^(?:fixture)$'
     assert "unknown" in text and "no exact frequency entry" in text
     assert "frequency = 0" not in text and "Source: live GRAC" not in text
+
+
+def test_unresolved_search_filter_is_not_reported_as_a_genuine_miss(server_module, tmp_path, monkeypatch) -> None:
+    """Defect class: a filter value naming nothing in its source answered with the ordinary miss text (#13469).
+
+    The vacuous search must be invalid_input (receipt ``error``); a miss under
+    filters that do resolve stays the tool's own miss (receipt ``no_hits``).
+    """
+    from scripts.review.receipts.outcomes import classify_outcome
+    from tests.mcp.sources_probe_fixture import build
+    from wiki import sources_db
+
+    path, _ = build(tmp_path)
+    monkeypatch.setattr(sources_db, "SOURCES_DB_PATH", path)
+    monkeypatch.setattr(sources_db, "_conn", None)
+    absent = "відсутнєслово"
+    cases = [
+        ("search_text", {"query": absent, "subject": "no-such-subject"}, "error"),
+        ("search_text", {"query": absent, "source_file": "no-such-book"}, "error"),
+        ("search_text", {"query": absent, "source_file": "  "}, "error"),
+        ("search_slovnyk_me", {"query": absent, "dictionaries": ["no-such-dictionary"], "live": False}, "error"),
+        ("search_slovnyk_me", {"query": absent, "dictionaries": ["sum"], "live": False}, "error"),
+        ("search_text", {"query": absent, "subject": "ukrmova"}, "no_hits"),
+        ("search_text", {"query": absent, "source_file": "probe-textbook"}, "no_hits"),
+        ("search_slovnyk_me", {"query": absent, "dictionaries": ["vts"], "live": False}, "no_hits"),
+    ]
+    for tool, arguments, expected in cases:
+        handler = getattr(server_module, f"handle_{tool}")
+        returned = _run(handler(dict(arguments)))
+        content = returned[0] if isinstance(returned, tuple) else returned
+        text = content[0].text
+        assert text.startswith("invalid_input:") == (expected == "error"), (tool, arguments, text)
+        assert classify_outcome(tool, "ok", text, arguments=arguments)["status"] == expected, (tool, arguments, text)

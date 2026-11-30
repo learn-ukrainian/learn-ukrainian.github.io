@@ -3368,6 +3368,33 @@ def search_textbooks(
 
 
 @_one_generation_lookup
+def unresolved_textbook_filters(subject: object = None, source_file: object = None) -> list[str]:
+    """The ``search_textbooks`` filters that name no textbook, one phrase each.
+
+    ``search_textbooks`` answers such a filter with an empty list, the same
+    answer as a genuine miss, so its caller must tell them apart (#13469).
+    An empty subject is no filter; a source file that normalizes to nothing,
+    or names no stored textbook, resolves to none.
+    """
+    unresolved: list[str] = []
+    if subject not in (None, "") and (not isinstance(subject, str) or normalize_subject_slug(subject) is None):
+        unresolved.append(f"unknown subject {subject!r}")
+    if source_file is not None:
+        normalized = normalize_source_filename(source_file) if isinstance(source_file, str) else ""
+        if not normalized or _get_conn().execute(
+            "SELECT 1 FROM textbooks WHERE source_file = ? LIMIT 1", (normalized,)
+        ).fetchone() is None:
+            unresolved.append(f"unknown source_file {source_file!r}")
+    return unresolved
+
+
+@_one_generation_lookup
+def literary_authors() -> set[str]:
+    """Every ``literary_texts.author`` value; ``handle_verify_quote`` matches its author filter against these."""
+    return {str(row[0]) for row in _get_conn().execute("SELECT DISTINCT author FROM literary_texts")}
+
+
+@_one_generation_lookup
 def search_external(
     ukr_keywords: set[str],
     max_total: int = 10,
@@ -4402,6 +4429,29 @@ def search_ua_gec_errors(
 
     rows = conn.execute(sql, tuple(params)).fetchall()
     return [dict(r) for r in rows]
+
+
+@_one_generation_lookup
+def ua_gec_error_types() -> set[str]:
+    """Every stored UA-GEC ``error_type``: the values ``tag_filter`` can name."""
+    return {str(row[0]) for row in _get_conn().execute("SELECT DISTINCT error_type FROM ua_gec_errors")}
+
+
+def unresolved_slovnyk_dicts(dictionaries: list[object] | tuple[object, ...]) -> list[str]:
+    """Requested slovnyk.me dictionaries this search cannot read, one phrase each.
+
+    Unknown slugs and dictionaries blocked in favour of a local tool are both
+    skipped by ``_search_slovnyk_me_db`` and ``slovnyk_me.fetch_entries``, so a
+    miss says nothing about them (#13469).
+    """
+    unresolved: list[str] = []
+    for slug in dictionaries:
+        canonical = slovnyk_me.resolve_dict_slug(slug) if isinstance(slug, str) else ""
+        if canonical in slovnyk_me.OVERLAP_BLOCKED_DICTS:
+            unresolved.append(f"{slug!r} (use {slovnyk_me.OVERLAP_BLOCKED_DICTS[canonical]})")
+        elif canonical not in slovnyk_me.SLOVNYK_ME_DICTS:
+            unresolved.append(f"unknown {slug!r}")
+    return unresolved
 
 
 def _normalize_slovnyk_row(row: dict, query: str) -> dict:

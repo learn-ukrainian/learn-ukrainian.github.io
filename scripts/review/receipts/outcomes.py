@@ -22,15 +22,22 @@ The rules, in order:
    Hits are counted from that header first, so a usable result that also
    reports a partial outage (slovnyk.me or heritage live notice, GRAC form
    breakdown) keeps its hits. Only then is the tool's own whole-result outage
-   line ``unavailable``, and its own miss line ``no_hits``. Text matching none
-   of them keeps the pre-#13469 reading (``_unmatched``) and is never an outage.
-   A miss under a filter the lookup resolves against product data first
-   (search_text ``subject``, slovnyk.me ``dictionaries``) is ``error`` with
-   ``reason: unverified_miss``: an unknown filter returns the same miss text
-   without searching.
+   line ``unavailable``, and its own miss line ``no_hits``. A JSON-only
+   tool's result that is not its payload is ``error`` with ``reason:
+   unrecognized_result``; prose matching none of the shapes keeps the
+   pre-#13469 reading (``_unmatched``) and is never an outage. A filter value that names nothing
+   in its source (an unknown subject, source file, dictionary, tag, level,
+   module, author or POS) is the server's ``invalid_input`` (rule 2), so a
+   miss under valid filters is ``no_hits``.
 6. A tool without a rule is ``error`` with ``reason: unclassified_tool``: its
    text is never counted as a hit. The review recorder refuses those tools
    before their handler runs.
+
+Structure is read only from what the server owns: the whole result as JSON,
+the trailing ``Raw payload`` block of ``inspect_word`` and ``inspect_words``,
+or a line anchored at the start of the result. Source text inside a result
+(a textbook chunk, a dictionary entry) never decides an outcome, and every
+structured field is type-checked before it is compared.
 
 Stored ``outcome_facts`` keep the four keys every consumer reads
 (``call_status``, ``hits``, ``status``, ``unavailable``); ``reason`` is
@@ -67,38 +74,56 @@ _MISS_WORDS = ("no result", "no hits", "not found", "0 results")
 
 
 def _unmatched(text: str) -> dict[str, Any]:
-    """Text of a recorded tool that matches none of its documented shapes.
+    """Prose of a recorded tool that matches none of its documented shapes.
 
     Kept as before #13469: a miss word means no hits, other non-empty text one
     hit. It never means an outage, which needs the tool's own outage line.
+    Every current handler writes a documented shape, so only older recorded
+    text reaches this.
     """
     if not text.strip() or any(word in text.casefold() for word in _MISS_WORDS):
         return _facts("no_hits")
     return _counted(1)
 
 
+def _unreadable() -> dict[str, Any]:
+    """A JSON-only tool's result that is not its payload, or holds an unexpected value: evidence of nothing."""
+    return _facts("error", reason="unrecognized_result")
+
+
 _RAW_PAYLOAD = re.compile(r"\n(?:- )?Raw payload:[ \n]")
+# Only these handlers end their prose with a JSON ``Raw payload`` block. Every
+# other tool's text may quote source prose, which can hold such a block.
+_PAYLOAD_TOOLS = frozenset({"inspect_word", "inspect_words"})
 
 
-def _extract_json(text: str) -> Any | None:
+def _extract_json(tool: str, text: str) -> Any | None:
     """The whole result as JSON, or the inspect tools' trailing ``Raw payload``.
 
-    The payload is the last block the server writes. Prose lines before it
-    echo the caller's words, so only the last marker counts.
+    The payload is the last block the inspect handlers write, and its JSON
+    escapes every newline, so the last marker is the server's own. Lines
+    before it echo the caller's words.
     """
     stripped = text.strip()
     if (stripped.startswith("{") and stripped.endswith("}")) or (stripped.startswith("[") and stripped.endswith("]")):
         try:
             return json.loads(stripped)
-        except Exception:
+        except ValueError:
             pass
-    markers = list(_RAW_PAYLOAD.finditer(stripped))
-    if markers:
-        try:
-            return json.loads(stripped[markers[-1].end() :])
-        except Exception:
-            pass
+    if tool in _PAYLOAD_TOOLS:
+        markers = list(_RAW_PAYLOAD.finditer(stripped))
+        if markers:
+            try:
+                return json.loads(stripped[markers[-1].end() :])
+            except ValueError:
+                pass
     return None
+
+
+def _text_field(mapping: Any, key: str) -> str | None:
+    """``mapping[key]`` when it is a string; any other type is not a status."""
+    value = mapping.get(key) if isinstance(mapping, dict) else None
+    return value if isinstance(value, str) else None
 
 
 def _line(pattern: str, text: str) -> re.Match[str] | None:
@@ -166,7 +191,7 @@ def _check_text_hits(parsed: dict[str, Any]) -> int:
     return hits
 
 
-def _check_text(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
+def _check_text(_text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
     # check_text embeds source_unavailable in a successful tool return. That is
     # not a clean (no problems) result.
     if isinstance(parsed, dict):
@@ -178,9 +203,7 @@ def _check_text(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str,
         if parsed.get("status") == "error" or not isinstance(parsed.get("problems"), list):
             return _facts("error")
         return _counted(_check_text_hits(parsed))
-    if "source_unavailable" in text:
-        return _facts("unavailable")
-    return _unmatched(text)
+    return _unreadable()
 
 
 def _vesum_structured(parsed: Any, key: str) -> int | None:
@@ -237,7 +260,7 @@ def _verify_words(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[st
     found = _line(r"(?:\d+ analys(?:is|es) [^\n]*\n+)?(?:Batch verification: \d+ words\n+)?Found: (\d+)/\d+", text)
     if found:
         return _counted(int(found.group(1)))
-    if isinstance(parsed, dict) and isinstance(parsed.get("found"), int):
+    if isinstance(parsed, dict) and isinstance(parsed.get("found"), int) and not isinstance(parsed["found"], bool):
         return _counted(parsed["found"])
     return _unmatched(text)
 
@@ -281,13 +304,13 @@ def _inspect_words(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[s
 def _verify_stress(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
     """The one-line stress summary: ``word — status[: forms]`` (scripts/verification/stress.py)."""
     if isinstance(parsed, dict):  # Legacy full JSON payload.
-        status = parsed.get("status")
+        status = _text_field(parsed, "status")
         matches = parsed.get("matches")
         if status in {"ok", "ambiguous"} and isinstance(matches, list) and matches:
             return _counted(len(matches))
         if status in {"ok", "ambiguous", "not_found", "pending"}:
             return _facts("no_hits")
-        return _unmatched(text)
+        return _unreadable()
     summary = re.fullmatch(r"(?s).+ — (ok|ambiguous|pending|not_found)(?:: (.+?))?(?: \(\+(\d+) more\))?", text.strip())
     if summary:
         shown = summary.group(2)
@@ -297,21 +320,22 @@ def _verify_stress(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[s
     return _unmatched(text)
 
 
-def _check_russian_shadow(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
+def _check_russian_shadow(_text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
     if isinstance(parsed, dict):
         return _counted(1 if parsed.get("matches_russian") is True else 0)
-    return _counted(1 if '"matches_russian": true' in text else 0)
+    return _unreadable()
 
 
-def _verify_quote(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
+def _verify_quote(_text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(parsed, dict):
-        if '"matched": false' in text and '"best_confidence": 0.0' in text:
-            return _facts("no_hits")
-        return _unmatched(text)
+        return _unreadable()
     matched_lines = parsed.get("matched_lines")
     if isinstance(matched_lines, list) and matched_lines:
         return _counted(len(matched_lines))
-    if parsed.get("matched") or float(parsed.get("best_confidence", 0.0) or 0.0) > 0.0:
+    confidence = parsed.get("best_confidence", 0.0)
+    if isinstance(confidence, bool) or not isinstance(confidence, int | float):
+        return _unreadable()
+    if parsed.get("matched") is True or confidence > 0.0:
         return _counted(1)
     return _facts("no_hits")
 
@@ -348,11 +372,11 @@ def _query_grac(text: str, parsed: Any, arguments: dict[str, Any]) -> dict[str, 
     if isinstance(parsed, dict):  # cache_only: {"status": attested|unavailable, "entry": ...}
         if parsed.get("status") == "attested" and isinstance(parsed.get("entry"), dict):
             return _counted(1)
-        return _unmatched(text)
-    # The header echoes the query; a greedy match takes the server's own
-    # separator, which comes last.
-    frequency = _line(r"(?s)\*\*.+\*\*: frequency = ([\d,]+), relative = ", text) or _line(
-        r"(?s)Lemma '.+' — total frequency: ([\d,]+)\n", text
+        return _unreadable()
+    # The first line echoes the query; a greedy match within that line takes
+    # the server's own separator, which ends it. Later lines are corpus data.
+    frequency = _line(r"\*\*[^\n]+\*\*: frequency = ([\d,]+), relative = [\d.]+ per million(?:\n|$)", text) or _line(
+        r"Lemma '[^\n]+' — total frequency: ([\d,]+)\n", text
     )
     if frequency:
         return _counted(1 if _number(frequency.group(1)) > 0 else 0)
@@ -557,17 +581,6 @@ _QUERY_ARGUMENTS: dict[str, tuple[str, ...]] = {
 }
 
 
-# Filters a lookup resolves against product data before searching, returning
-# its ordinary miss text when none resolves: search_textbooks for an unknown
-# subject, _search_slovnyk_me_db for dictionaries that resolve to none. This
-# module may not import that data, so a miss under such a filter is not proof
-# of absence (``unverified_miss``). A hit still proves the search ran.
-_UNVERIFIABLE_FILTERS: dict[str, str] = {
-    "search_text": "subject",
-    "search_slovnyk_me": "dictionaries",
-}
-
-
 def _not_performed(tool: str, parsed: Any, arguments: dict[str, Any]) -> bool:
     if tool == "search_esum" and isinstance(parsed, dict) and parsed.get("status") == "not_implemented":
         return True
@@ -609,10 +622,10 @@ def _invalid_input(tool: str, stripped: str, parsed: Any) -> bool:
 
 
 def _structured_unavailable(parsed: Any) -> bool:
-    return isinstance(parsed, dict) and (
-        parsed.get("status") == "unavailable"
-        or parsed.get("error_code") in {"source_unavailable", "database_unavailable"}
-    )
+    return _text_field(parsed, "status") == "unavailable" or _text_field(parsed, "error_code") in {
+        "source_unavailable",
+        "database_unavailable",
+    }
 
 
 def classify_outcome(tool: str, status: str, result: str, *, arguments: dict[str, Any]) -> dict[str, Any]:
@@ -627,10 +640,10 @@ def classify_outcome(tool: str, status: str, result: str, *, arguments: dict[str
         return {"call_status": "refused", "hits": 0, "status": "refused", "unavailable": False}
 
     text = result if isinstance(result, str) else ""
-    parsed = _extract_json(text)
-    rule = _RULES.get(tool)
+    rule = _RULES.get(tool) if isinstance(tool, str) else None
     if rule is None:
         return _facts("error", reason="unclassified_tool")
+    parsed = _extract_json(tool, text)
     if _invalid_input(tool, text.strip(), parsed):
         return _facts("error")
     if _structured_unavailable(parsed):
@@ -638,11 +651,7 @@ def classify_outcome(tool: str, status: str, result: str, *, arguments: dict[str
     arguments = arguments if isinstance(arguments, dict) else {}
     if _not_performed(tool, parsed, arguments):
         return _facts("error", reason="not_performed")
-    facts = rule(text, parsed, arguments)
-    filter_argument = _UNVERIFIABLE_FILTERS.get(tool)
-    if facts["status"] == "no_hits" and filter_argument and arguments.get(filter_argument):
-        return _facts("error", reason="unverified_miss")
-    return facts
+    return rule(text, parsed, arguments)
 
 
 def search_outcome(status: str, facts: dict[str, Any]) -> str | None:
