@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Ingest slovnyk.me per-word verification snapshots into sources.db.
 
-Offline cache and staging imports store the exact full article text with its SHA-256;
-only the live per-word fetch stores bounded text.
+Offline cache and staging imports store the exact full article text with its SHA-256.
+The live per-word fetch stores bounded text and no content hash, so the upsert
+will not let it replace a row that already has one.
 """
 
 from __future__ import annotations
@@ -61,11 +62,14 @@ _ENTRY_COLUMNS = (
     "use_role", "content_sha256", "cache_path", "importer_version",
 )
 _ENTRY_KEY = ("normalized_word", "dictionary_slug", "source_url")
+# A hashless row may insert, or refresh a row that is itself hashless. It must
+# not replace a row that already has a content hash: that row holds a full article.
 INSERT_SQL = f"""
 INSERT INTO slovnyk_me_entries ({", ".join(_ENTRY_COLUMNS)})
 VALUES ({", ".join("?" for _ in _ENTRY_COLUMNS)})
 ON CONFLICT({", ".join(_ENTRY_KEY)}) DO UPDATE SET
     {", ".join(f"{c} = excluded.{c}" for c in _ENTRY_COLUMNS if c not in _ENTRY_KEY)}
+WHERE excluded.content_sha256 != '' OR slovnyk_me_entries.content_sha256 = ''
 """
 
 _MISS_COLUMNS = (
@@ -153,7 +157,8 @@ def ingest_words(
     max_text_chars: int,
     db_role: str = "active",
     create: bool = False,
-) -> int:
+) -> tuple[int, int]:
+    """Return (written, skipped) for the live upsert. A dry run writes nothing."""
     request = _prepare_store_write_target(
         "sources", Path(__file__).resolve().parents[2], intent="create" if create else "update",
         target=None if db_path is None else ExplicitStoreWriteTarget(db_path, db_role),
@@ -184,7 +189,7 @@ def ingest_words(
 
     if dry_run:
         print(f"[dry-run] would upsert {len(rows)} row(s) into {db_path}")
-        return len(rows)
+        return 0, 0
 
     with store_writer(request.location):
         binding = resolve_store_for_write(
@@ -197,9 +202,18 @@ def ingest_words(
         conn = sqlite3.connect(binding.sqlite_uri, uri=True)
         try:
             ensure_slovnyk_me_schema(conn)
-            with conn:
-                conn.executemany(INSERT_SQL, [_entry_values(row) for row in rows])
-            return len(rows)
+            written = 0
+            if rows:
+                # rowcount sums the upserts that inserted or updated. changes() is
+                # only the last statement, and total_changes includes FTS triggers.
+                with conn:
+                    cursor = conn.executemany(INSERT_SQL, [_entry_values(row) for row in rows])
+                    written = cursor.rowcount
+                if written < 0 or written > len(rows):
+                    raise ValueError(
+                        f"upsert reported {written} written rows for {len(rows)} fetched rows"
+                    )
+            return written, len(rows) - written
         finally:
             conn.close()
 
@@ -712,7 +726,8 @@ Outputs:
   Creates/updates the slovnyk_me_entries table plus FTS5 index in data/sources.db by default.
   --cache-dir and --staging store the exact full article text, its SHA-256 and a {SNIPPET_CHARS}-character
   snippet preview. A live fetch stores bounded text and snippet (--max-text-chars) for explicit
-  words only; no /search crawl and no sitemap ingest.
+  words only; no /search crawl and no sitemap ingest. It has no content hash, so it
+  cannot replace a row that already has one.
 
 Exit codes:
   0 on successful ingest; 2 when no words are supplied or options conflict;
@@ -850,7 +865,7 @@ def main(argv: list[str] | None = None) -> int:
                 f"`{OVERLAP_BLOCKED_DICTS[canonical]}` instead.",
                 file=sys.stderr,
             )
-    loaded = ingest_words(
+    written, skipped = ingest_words(
         args.db,
         words,
         dictionaries=dicts,
@@ -858,8 +873,15 @@ def main(argv: list[str] | None = None) -> int:
         sleep_s=max(0.0, args.sleep),
         user_agent=args.user_agent,
         max_text_chars=LIVE_TEXT_CHARS if args.max_text_chars is None else max(1, args.max_text_chars),
-     db_role=getattr(args, "db_role", "active"), create=getattr(args, "create_db", False))
-    print(f"Loaded {loaded} slovnyk.me row(s).")
+        db_role=getattr(args, "db_role", "active"),
+        create=getattr(args, "create_db", False),
+    )
+    if args.dry_run:
+        return 0
+    loaded = f"Loaded {written} slovnyk.me row(s)."
+    if skipped:
+        loaded += f" Skipped {skipped} hashless row(s) that would replace a hashed article."
+    print(loaded)
     return 0
 
 
