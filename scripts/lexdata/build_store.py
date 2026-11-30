@@ -10,10 +10,9 @@ One build makes one new, self-contained generation file and swaps it in:
 3. The connection is closed, no ``-wal``/``-shm``/``-journal`` sidecar may
    remain, and the file is fsynced.
 4. The current published generation is copied with the SQLite online backup
-   API to ``data/lexdata/backups/`` (one kept; the oldest goes only after the
-   new copy passes ``integrity_check``).
+   API to ``data/lexdata/backups/`` and the copy passes ``integrity_check``.
 5. ``os.replace`` swaps the temp file into ``data/lexdata.db`` and both
-   directories are fsynced. Nothing is written to either file afterwards.
+   directories are fsynced. Only a successful swap rotates older backups.
 
 L1 of a unit is copied from the published generation (ATTACHed read-only)
 only when both its ``unit_input_fingerprint`` and its source's
@@ -642,7 +641,7 @@ def _link_and_adjudicate(run: _Run, stage: L2Stage, has_prev: bool,
 
 
 def _backup_published(target: WriterTarget, generation_id: str) -> Path | None:
-    """Online backup of the current published generation, then rotate (§6.5 step 4)."""
+    """Prepare a verified backup of the live generation without rotating prior backups."""
     if not target.published.is_file():
         return None
     target.backups_dir.mkdir(exist_ok=True)
@@ -655,17 +654,16 @@ def _backup_published(target: WriterTarget, generation_id: str) -> Path | None:
         if copy.execute("PRAGMA integrity_check").fetchall() != [("ok",)]:
             raise BuildRefused("backup_integrity_failed")
         copy.execute("PRAGMA journal_mode=DELETE")
+        copy.close()
+        _fsync_path(destination)
+        _fsync_path(target.backups_dir, directory=True)
+        _fsync_path(target.work_dir, directory=True)
     except BaseException:
         copy.close()
         destination.unlink(missing_ok=True)
         raise
     finally:
         source.close()
-    copy.close()
-    _fsync_path(destination)
-    backups = sorted(target.backups_dir.glob("lexdata-*.db"), key=lambda p: p.stat().st_mtime_ns)
-    for old in backups[:-BACKUPS_KEPT]:
-        old.unlink()
     return destination
 
 
@@ -732,6 +730,7 @@ def build(
         generation_id = f"g{seq:06d}-{created.strftime('%Y%m%dT%H%M%SZ')}"
         tmp = target.work_dir / f"lexdata.{generation_id}.db.tmp"
         run = _Run(target, binding, admission)
+        backup = None
         try:
             run.conn = _open_build_connection(tmp, target.tmp_dir)
             run.conn.executescript(FULL_DDL)
@@ -831,10 +830,20 @@ def build(
             os.replace(tmp, target.published)
             _fsync_path(target.data_dir, directory=True)
             _fsync_path(target.work_dir, directory=True)
+            if backup is not None:
+                backups = sorted(target.backups_dir.glob("lexdata-*.db"),
+                                 key=lambda path: (path == backup, path.stat().st_mtime_ns))
+                for old in backups[:-BACKUPS_KEPT]:
+                    old.unlink()
+                _fsync_path(target.backups_dir, directory=True)
             return BuildResult(generation_id, target.published, size, run.diff, receipt, run.peak_rss, backup)
         except BaseException:
             if run.conn is not None:
                 run.conn.close()
+            # If the candidate still exists, the atomic swap did not consume it.
+            if backup is not None and tmp.exists():
+                backup.unlink(missing_ok=True)
+                _fsync_path(target.backups_dir, directory=True)
             for path in (tmp, *_sidecars(tmp)):
                 path.unlink(missing_ok=True)
             raise

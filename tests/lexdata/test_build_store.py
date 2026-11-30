@@ -215,6 +215,9 @@ def test_selected_row_changed_during_l2_refuses_publication(harness) -> None:
 def test_selected_row_changed_after_verify_refuses_the_swap(harness, monkeypatch) -> None:
     """Drift at the last moment (during the pre-swap backup) is caught by the publication barrier."""
     harness.build()
+    current = harness.build()
+    assert current.backup is not None
+    retained_sha = sha256_file(current.backup)
     before = harness.published_sha()
     real_backup = build_store._backup_published
 
@@ -227,6 +230,8 @@ def test_selected_row_changed_after_verify_refuses_the_swap(harness, monkeypatch
     with pytest.raises(build_store.BuildRefused, match=f"input_snapshot_changed:{FIXTURE_SOURCE}"):
         harness.build()
     assert harness.published_sha() == before
+    assert list(harness.target.backups_dir.glob("lexdata-*.db")) == [current.backup]
+    assert sha256_file(current.backup) == retained_sha
     assert list(harness.target.work_dir.glob("lexdata.*.db.tmp*")) == []
 
 
