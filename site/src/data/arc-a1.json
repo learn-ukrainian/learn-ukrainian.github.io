@@ -140,7 +140,7 @@
         "grammar_points": 3,
         "core_lemmas": 14
       },
-      "state": "plan_reviewed",
+      "state": "planned",
       "previous_edition_href": "/a1-v1/my-family/"
     },
     {
@@ -285,7 +285,7 @@
         "grammar_points": 4,
         "core_lemmas": 19
       },
-      "state": "plan_reviewed",
+      "state": "planned",
       "previous_edition_href": "/a1-v1/things-have-gender/"
     },
     {
