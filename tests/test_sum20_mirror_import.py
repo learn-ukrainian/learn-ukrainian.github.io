@@ -489,23 +489,21 @@ def test_a_failed_staging_snapshot_removes_its_partial_file(store, monkeypatch):
 def test_an_error_after_the_selector_switch_is_reported_as_published(store, monkeypatch, capsys):
     target, sha = store
     previous = _selected(target)
-    real_complete = generations._complete_receipt
-    calls = []
+    real_replace = generations.os.replace
 
-    def fail_after_the_switch(generation):
-        calls.append(generation)
-        if len(calls) > 1:  # the publisher's first call completes the previous receipt, before the switch
-            raise generations.GenerationError("receipt_write_failed")
-        real_complete(generation)
+    def fail_after_the_switch(source, destination):
+        real_replace(source, destination)
+        if Path(destination) == target.selector:  # the selector switch has taken effect
+            raise generations.GenerationError("post_switch_step_failed")
 
-    monkeypatch.setattr(generations, "_complete_receipt", fail_after_the_switch)
+    monkeypatch.setattr(generations.os, "replace", fail_after_the_switch)
     assert importer.main(["import", "--expect-staging-sha256", sha], test_data_dir=target.data_dir) == 3
     report = json.loads(capsys.readouterr().out)
     selected = _selected(target)
     assert selected != previous and not _leftovers(target)
     assert report == {
         "status": "published_post_switch_failed",
-        "reason": "receipt_write_failed",
+        "reason": "post_switch_step_failed",
         "generation": selected.name,
         "previous": previous.name,
     }

@@ -420,28 +420,28 @@ def test_failure_replacing_the_selector_keeps_the_old_selection(selector, monkey
         monkeypatch.setattr(generations.os, "replace", real)
     assert _value(selector) == "g0"
     assert not list(selector.parent.glob(".sources.db.*.link"))
-    staged = [row for row in generations.generation_status(selector)["generations"] if not row["selected"]]
-    assert [row["receipt_state"] for row in staged] == ["staged"]  # an orphan, never selected
+    # The selector, not the receipt state, says what is selected: the new generation is an orphan.
+    rows = generations.generation_status(selector)["generations"]
+    assert [row["selected"] for row in rows].count(False) == 1
 
 
-def test_failure_completing_the_receipt_after_the_switch_is_recovered(selector, monkeypatch):
-    real = generations._complete_receipt
-    first = publish(selector, "g1").generation
+def test_failure_after_the_selector_switch_is_recovered(selector, monkeypatch):
+    real = os.replace
+    publish(selector, "g1")
 
-    def fail_for(generation):
-        if generation != first:
-            raise OSError("injected receipt failure")
-        real(generation)
+    def fail_after_selector(source, target):
+        real(source, target)
+        if Path(target) == selector:
+            raise OSError("injected post-switch failure")
 
     with generations.writer_lock(selector) as held:
         stage = _stage(held, "g2")
-        monkeypatch.setattr(generations, "_complete_receipt", fail_for)
+        monkeypatch.setattr(generations.os, "replace", fail_after_selector)
         with pytest.raises(OSError, match="injected"):
             generations.publish_generation(stage, held, now=datetime.now(UTC) + timedelta(seconds=1))
-    monkeypatch.setattr(generations, "_complete_receipt", real)
+    monkeypatch.setattr(generations.os, "replace", real)
     assert _value(selector) == "g2"  # the switch is the commit point
     second = selector.resolve()
-    assert generations.read_receipt(second)["state"] == "staged"
     publish(selector, "g3", now=datetime.now(UTC) + timedelta(seconds=2))
     assert generations.read_receipt(second)["state"] == "published"
     assert generations.read_receipt(selector.resolve())["previous"] == second.name

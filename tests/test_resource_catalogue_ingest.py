@@ -893,35 +893,34 @@ def test_publish_records_post_switch_failure_without_retry(publish_store, monkey
     from lu_machinery.storage import generations
 
     selector, generation, root = publish_store
-    real_complete = generations._complete_receipt
+    real_replace = generations.os.replace
     real_ingest = catalogue.ingest
-    receipts, ingests = [], []
+    ingests = []
 
-    def fail_after_the_switch(path):
-        receipts.append(path)
-        if len(receipts) > 1:  # the first call completes the previous receipt, before the switch
-            raise generations.GenerationError("receipt_write_failed")
-        real_complete(path)
+    def fail_after_the_switch(source, destination):
+        real_replace(source, destination)
+        if Path(destination) == selector:  # the selector switch has taken effect
+            raise generations.GenerationError("post_switch_step_failed")
 
     def counted(*args, **kwargs):
         ingests.append(args)
         return real_ingest(*args, **kwargs)
 
-    monkeypatch.setattr(generations, "_complete_receipt", fail_after_the_switch)
+    monkeypatch.setattr(generations.os, "replace", fail_after_the_switch)
     monkeypatch.setattr(catalogue, "ingest", counted)
     assert catalogue.main(_publish_args(selector, generation, root)) == 3
     selected, files = _store_files(selector)
     assert selected != generation.name and len(ingests) == 1
     assert _failed(capsys) == {
         "status": "published_post_switch_failed",
-        "reason": "receipt_write_failed",
+        "reason": "post_switch_step_failed",
         "generation": selected,
         "previous": generation.name,
     }
     assert not [name for name in files if name.endswith(catalogue.CANDIDATE_SUFFIX)]
     assert generation.exists() and generations.is_held(generation)
     # An error raised while the writer lock is released, after a complete publication, is post-switch too.
-    monkeypatch.setattr(generations, "_complete_receipt", real_complete)
+    monkeypatch.setattr(generations.os, "replace", real_replace)
     real_lock = generations.writer_lock
 
     @contextmanager
