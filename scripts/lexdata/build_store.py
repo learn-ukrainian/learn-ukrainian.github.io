@@ -59,6 +59,7 @@ from scripts.lexdata import transforms, verify
 from scripts.lexdata.canonical import canonical_json, sha256_canonical, sha256_file, sha256_text
 from scripts.lexdata.derive import derive_leaf
 from scripts.lexdata.l2_stage import L2Stage, PendingResolverStage
+from scripts.lexdata.lookup_ulif_vesum import LookupAdapter, LookupInputError, LookupUnitResult
 from scripts.lexdata.records import ParsedUnit, SourceAdapter, UnitInput
 from scripts.lexdata.schema import FULL_DDL, GENERATION_SCHEMA_VERSION, L1_SCHEMA_VERSION
 
@@ -67,6 +68,12 @@ WORK_DIR = "lexdata"
 BACKUPS_KEPT = 1
 MIN_FREE_BYTES = 15_000_000_000
 GiB = 1024 ** 3
+_TOPOLOGY_STORES = frozenset({"sources", "vesum", "lexdata"})
+_EXTRA_SQLITE_STORES: Mapping[str, Path] = {
+    "atlas": Path("data/atlas.db"),
+    "ulif_raw": Path("data/lexicon/cache/ulif_raw.sqlite"),
+}
+_ALLOWED_LOOKUP_TABLES = frozenset(verify._LOOKUP_TABLES) - {"lookup_provenance"}
 
 
 class BuildRefused(RuntimeError):
@@ -372,12 +379,16 @@ def _same_selection(a: Any, b: Any) -> bool:
     return (a.query, a.row_count, a.digest) == (b.query, b.row_count, b.digest)
 
 
-def _assert_inputs_unchanged(adapters: Mapping[str, SourceAdapter], l0: Mapping[str, Any],
+def _assert_inputs_unchanged(adapters: Mapping[str, SourceAdapter | LookupAdapter], l0: Mapping[str, Any],
                              starts: Mapping[str, Any], stage: L2Stage,
                              store_fingerprints: Mapping[str, str]) -> None:
     """§6.6 over the complete build: every selected snapshot and identity store is unchanged."""
     for source_id in sorted(starts):
-        if not _same_selection(adapters[source_id].snapshot(l0), starts[source_id]):
+        try:
+            current = adapters[source_id].snapshot(l0)
+        except LookupInputError as exc:
+            raise BuildRefused(f"lookup_input_invalid:{source_id}:{exc.reason}") from None
+        if not _same_selection(current, starts[source_id]):
             raise BuildRefused(f"input_snapshot_changed:{source_id}")
     if dict(stage.store_fingerprints(l0)) != dict(store_fingerprints):
         raise BuildRefused("identity_store_changed")
@@ -390,17 +401,59 @@ def _load_adapter(spec: transforms.SourceSpec) -> SourceAdapter:
     return getattr(import_named_module(module_name), attr)()
 
 
-def _resolve_stores(names: Iterable[str], repository_root: Path | None,
-                    injected: Mapping[str, topology.StoreBinding] | None) -> dict[str, Path]:
+def _load_lookup_adapter(spec: transforms.SourceSpec) -> LookupAdapter:
+    if not spec.adapter or ":" not in spec.adapter:
+        raise BuildRefused(f"adapter_unregistered:{spec.source_id}")
+    module_name, attr = spec.adapter.split(":", 1)
+    loaded: LookupAdapter = getattr(import_named_module(module_name), attr)()
+    return loaded
+
+
+def _resolve_extra_sqlite_store(
+    name: str,
+    repository_root: Path | None,
+    extra_stores: Mapping[str, Path] | None,
+) -> Path:
+    root = topology.default_repository_root(repository_root).resolve()
+    primary = main_checkout_root(root).resolve()
+    rel = _EXTRA_SQLITE_STORES[name]
+    if root != primary and ((root / rel).exists() or (root / rel).is_symlink()):
+        raise BuildRefused(f"store_{name}:worktree_local_store")
+    raw_path = extra_stores[name] if extra_stores is not None and name in extra_stores else primary / rel
+    if not raw_path.is_absolute():
+        raise BuildRefused(f"store_{name}:relative_override")
+    try:
+        resolved = raw_path.resolve(strict=True)
+    except OSError:
+        raise BuildRefused(f"store_{name}:store_missing") from None
+    if not resolved.is_file():
+        raise BuildRefused(f"store_{name}:not_a_file")
+    locality = topology.store_locality(resolved)
+    if locality != "local":
+        raise BuildRefused(f"store_{name}:locality_{locality}")
+    return resolved
+
+
+def _resolve_stores(
+    names: Iterable[str],
+    repository_root: Path | None,
+    injected: Mapping[str, topology.StoreBinding] | None,
+    extra_stores: Mapping[str, Path] | None = None,
+) -> dict[str, Path]:
     paths: dict[str, Path] = {}
     for name in sorted(set(names)):
         if name == "lexdata":
             raise BuildRefused("lexdata_is_not_an_l0_store")
-        binding = None if injected is None else injected.get(name)
-        resolved = topology.resolve_store(name, repository_root, binding=binding)  # type: ignore[arg-type]
-        if isinstance(resolved, topology.StoreRefusal):
-            raise BuildRefused(f"store_{name}:{resolved.reason}")
-        paths[name] = resolved.path
+        if name in _TOPOLOGY_STORES:
+            binding = None if injected is None else injected.get(name)
+            resolved = topology.resolve_store(name, repository_root, binding=binding)  # type: ignore[arg-type]
+            if isinstance(resolved, topology.StoreRefusal):
+                raise BuildRefused(f"store_{name}:{resolved.reason}")
+            paths[name] = resolved.path
+        elif name in _EXTRA_SQLITE_STORES:
+            paths[name] = _resolve_extra_sqlite_store(name, repository_root, extra_stores)
+        else:
+            raise BuildRefused(f"store_{name}:unsupported_store")
     return paths
 
 
@@ -576,6 +629,115 @@ def _build_source(run: _Run, adapter: SourceAdapter, spec: transforms.SourceSpec
     }
 
 
+def _validate_lookup_tables(tables: Sequence[str], source_id: str) -> None:
+    if not tables or any(table not in _ALLOWED_LOOKUP_TABLES for table in tables):
+        raise BuildRefused(f"adapter_tables_invalid:{source_id}")
+
+
+def _insert_lookup_unit(run: _Run, parsed: LookupUnitResult, *, digest: str, tables: Sequence[str]) -> None:
+    conn, unit = run.conn, parsed.unit
+    unit_id = verify.source_row_id("unit", unit.source_id, unit.l0_locator)
+    conn.execute(
+        "INSERT INTO l1_source_unit (unit_id, source_id, l0_locator, unit_input_fingerprint, l1_transform_digest, "
+        "unit_kind, parent_l0_locator) VALUES (?, ?, ?, ?, ?, ?, ?)",
+        (unit_id, unit.source_id, unit.l0_locator, unit.unit_input_fingerprint, digest, unit.unit_kind,
+         unit.parent_locator))
+    conn.executemany("INSERT INTO l1_unit_input VALUES (?, ?, ?)",
+                     [(unit_id, row.locator, row.fingerprint) for row in unit.l0_rows])
+    conn.execute("INSERT INTO l1_unit_disposition VALUES (?, ?)", (unit_id, parsed.disposition))
+    if parsed.provenance_rows:
+        conn.executemany("INSERT INTO lookup_provenance VALUES (?, ?, ?, ?, ?, ?, ?, ?)", parsed.provenance_rows)
+    inserted_rows = 1 + len(parsed.provenance_rows)
+    unknown = set(parsed.table_rows) - set(tables)
+    if unknown:
+        raise BuildRefused(f"adapter_table_undeclared:{unit.source_id}")
+    for table in tables:
+        rows = parsed.table_rows.get(table, ())
+        if not rows:
+            continue
+        placeholders = ",".join("?" for _ in rows[0])
+        conn.executemany(f"INSERT INTO {table} VALUES ({placeholders})", rows)
+        inserted_rows += len(rows)
+    run.rows_since_commit += inserted_rows
+
+
+def _copy_lookup_unit(run: _Run, prev_unit_id: int, tables: Sequence[str]) -> bool:
+    """Copy one lookup unit's provenance and table rows unchanged from ``prev``."""
+    conn = run.conn
+    conn.execute(
+        "INSERT INTO main.l1_source_unit (unit_id, source_id, l0_locator, unit_input_fingerprint, l1_transform_digest, "
+        "unit_kind, parent_l0_locator) SELECT unit_id, source_id, l0_locator, unit_input_fingerprint, "
+        "l1_transform_digest, unit_kind, parent_l0_locator FROM prev.l1_source_unit WHERE unit_id = ?1",
+        (prev_unit_id,),
+    )
+    conn.execute("INSERT INTO main.l1_unit_input SELECT * FROM prev.l1_unit_input WHERE unit_id = ?1", (prev_unit_id,))
+    conn.execute("INSERT INTO main.l1_unit_disposition SELECT * FROM prev.l1_unit_disposition WHERE unit_id = ?1",
+                 (prev_unit_id,))
+    conn.execute("INSERT INTO main.lookup_provenance SELECT * FROM prev.lookup_provenance WHERE unit_id = ?1",
+                 (prev_unit_id,))
+    copied = 1
+    for table in tables:
+        cur = conn.execute(f"INSERT INTO main.{table} SELECT * FROM prev.{table} WHERE unit_id = ?1", (prev_unit_id,))
+        copied += max(cur.rowcount, 0)
+    run.rows_since_commit += copied
+    disp_row = conn.execute("SELECT disposition FROM main.l1_unit_disposition WHERE unit_id = ?",
+                            (prev_unit_id,)).fetchone()
+    return bool(disp_row is not None and str(disp_row[0]).startswith("refused:"))
+
+
+def _build_lookup_source(run: _Run, adapter: LookupAdapter, spec: transforms.SourceSpec, l0: Mapping[str, Any],
+                         start: Any, digest: str, has_prev: bool) -> dict[str, Any]:
+    _validate_lookup_tables(adapter.tables, spec.source_id)
+    parser = run.binding.parsers[spec.parser_id]
+    counts: Counter[str] = Counter()
+    seen: list[str] = []
+    try:
+        units_iter = adapter.iter_units(l0)
+        for unit in units_iter:
+            if not isinstance(unit, UnitInput) or unit.source_id != spec.source_id:
+                raise BuildRefused(f"adapter_unit_mismatch:{spec.source_id}")
+            seen.append(unit.l0_locator)
+            prev = None
+            if has_prev:
+                prev = run.conn.execute(
+                    "SELECT unit_id, unit_input_fingerprint, l1_transform_digest FROM prev.l1_source_unit "
+                    "WHERE source_id = ? AND l0_locator = ?", (spec.source_id, unit.l0_locator)).fetchone()
+            if prev is not None and prev[1] == unit.unit_input_fingerprint and prev[2] == digest:
+                quarantined = _copy_lookup_unit(run, prev[0], adapter.tables)
+                counts["reused"] += 1
+                if quarantined:
+                    counts["quarantined"] += 1
+            else:
+                parsed = adapter.parse_unit(unit, parser_version=parser.version)
+                if not isinstance(parsed, LookupUnitResult) or parsed.unit != unit:
+                    raise BuildRefused(f"adapter_parse_mismatch:{spec.source_id}")
+                _insert_lookup_unit(run, parsed, digest=digest, tables=adapter.tables)
+                counts["reparsed"] += 1
+                if parsed.quarantined:
+                    counts["quarantined"] += 1
+                counts["new" if prev is None else "transform_changed" if prev[2] != digest else "input_changed"] += 1
+            run.checkpoint()
+        if not _same_selection(adapter.snapshot(l0), start):
+            raise BuildRefused(f"input_snapshot_changed:{spec.source_id}")
+    except LookupInputError as exc:
+        raise BuildRefused(f"lookup_input_invalid:{spec.source_id}:{exc.reason}") from None
+    tombstoned = 0
+    if has_prev:
+        current = set(seen)
+        tombstoned = sum(1 for (locator,) in run.conn.execute(
+            "SELECT l0_locator FROM prev.l1_source_unit WHERE source_id = ?", (spec.source_id,))
+            if locator not in current)
+    return {
+        "snapshot": start.as_json(),
+        "units": len(seen),
+        "reused_units": counts["reused"],
+        "reparsed_units": counts["reparsed"],
+        "reparse_reasons": {k: counts[k] for k in ("new", "input_changed", "transform_changed") if counts[k]},
+        "tombstoned_units": tombstoned,
+        "quarantined_units": counts["quarantined"],
+    }
+
+
 def _link_and_adjudicate(run: _Run, stage: L2Stage, has_prev: bool,
                          adjudications: Sequence[AdjudicationInput]) -> dict[str, int]:
     conn = run.conn
@@ -678,10 +840,11 @@ def build(
     target: WriterTarget,
     *,
     binding: transforms.TransformBinding = transforms.DEFAULT_BINDING,
-    adapters: Mapping[str, SourceAdapter] | None = None,
+    adapters: Mapping[str, SourceAdapter | LookupAdapter] | None = None,
     l2_stage: L2Stage | None = None,
     adjudications: Sequence[AdjudicationInput] = (),
     stores: Mapping[str, topology.StoreBinding] | None = None,
+    extra_stores: Mapping[str, Path] | None = None,
     repository_root: Path | None = None,
     admission: Admission | None = None,
 ) -> BuildResult:
@@ -693,7 +856,14 @@ def build(
     stage = l2_stage or PendingResolverStage()
     sources = sorted(binding.sources)
     if adapters is None:
-        adapters = {source_id: _load_adapter(binding.sources[source_id]) for source_id in sources}
+        adapters = {
+            source_id: (
+                _load_lookup_adapter(binding.sources[source_id])
+                if binding.sources[source_id].kind == "lookup"
+                else _load_adapter(binding.sources[source_id])
+            )
+            for source_id in sources
+        }
     if set(adapters) != set(sources):
         raise BuildRefused("adapters_do_not_match_registered_sources")
     for source_id, adapter in adapters.items():
@@ -714,13 +884,24 @@ def build(
         store_names = {s for adapter in adapters.values() for s in adapter.stores} | set(stage.stores)
         if not target.fixture:
             store_names.add("sources")
-        store_paths = _resolve_stores(store_names, repository_root, stores)
+        store_paths = _resolve_stores(store_names, repository_root, stores, extra_stores)
         upstream_sha = _sources_content(store_paths, fixture=target.fixture)
-        l0 = {}
+        l0: dict[str, Any] = {}
         for name, path in store_paths.items():
             l0[name] = open_readonly(path)
             stack.callback(l0[name].close)
-        starts = {source_id: adapters[source_id].snapshot(l0) for source_id in sources}
+        if extra_stores is not None and "slovnyk_cache_root" in extra_stores:
+            l0["slovnyk_cache_root"] = extra_stores["slovnyk_cache_root"]
+        elif not target.fixture:
+            l0["slovnyk_cache_root"] = main_checkout_root(
+                topology.default_repository_root(repository_root).resolve()
+            ).resolve()
+        starts: dict[str, Any] = {}
+        for source_id in sources:
+            try:
+                starts[source_id] = adapters[source_id].snapshot(l0)
+            except LookupInputError as exc:
+                raise BuildRefused(f"lookup_input_invalid:{source_id}:{exc.reason}") from None
         digests = {source_id: transforms.transform_digest(source_id, binding) for source_id in sources}
         manifests = {source_id: transforms.transform_manifest(source_id, binding) for source_id in sources}
         normalizer_manifest = transforms.normalizer_manifest(binding)
@@ -739,9 +920,22 @@ def build(
             has_prev = prev_meta is not None
             if has_prev:
                 run.conn.execute("ATTACH DATABASE ? AS prev", (_ro_uri(target.published),))
-            per_source = {source_id: _build_source(run, adapters[source_id], binding.sources[source_id], l0,
-                                                   starts[source_id], digests[source_id], has_prev)
-                          for source_id in sources}
+            per_source: dict[str, dict[str, Any]] = {}
+            for source_id in sources:
+                spec = binding.sources[source_id]
+                adapter = adapters[source_id]
+                if spec.kind == "lookup":
+                    if not isinstance(adapter, LookupAdapter):
+                        raise BuildRefused(f"adapter_kind_mismatch:{source_id}")
+                    per_source[source_id] = _build_lookup_source(
+                        run, adapter, spec, l0, starts[source_id], digests[source_id], has_prev,
+                    )
+                else:
+                    if not isinstance(adapter, SourceAdapter):
+                        raise BuildRefused(f"adapter_kind_mismatch:{source_id}")
+                    per_source[source_id] = _build_source(
+                        run, adapter, spec, l0, starts[source_id], digests[source_id], has_prev,
+                    )
             run.conn.execute(
                 "UPDATE l1_source_unit SET parent_unit_id = (SELECT p.unit_id FROM l1_source_unit p "
                 "WHERE p.source_id = l1_source_unit.source_id AND p.l0_locator = l1_source_unit.parent_l0_locator) "
@@ -816,7 +1010,7 @@ def build(
             backup = _backup_published(target, prev_meta["generation"]) if prev_meta else None
             # Publication barrier (§6.6, §9): after the last L0 read, before the swap.
             _assert_inputs_unchanged(adapters, l0, starts, stage, store_fingerprints)
-            if _resolve_stores(store_names, repository_root, stores) != store_paths:
+            if _resolve_stores(store_names, repository_root, stores, extra_stores) != store_paths:
                 raise BuildRefused("input_store_selection_changed")
             if _sources_content(store_paths, fixture=target.fixture) != upstream_sha:
                 raise BuildRefused("sources_receipt_drift")

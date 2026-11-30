@@ -24,13 +24,14 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
 from types import MappingProxyType
-from typing import Any
+from typing import Any, Literal
 
 from lu_machinery.common.repo_root import machinery_path
 
 from scripts.lexdata import case_signal, normalize, records, rights, rule_tables, schema, stress
 from scripts.lexdata.canonical import sha256_canonical, sha256_file
 from scripts.lexdata.derive import ROW_SHA256_FIELDS
+from scripts.lexicon.runner.ulif_dictua_parse import ULIF_FORMS_PARSER_VERSION
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PROJECT_PACKAGES = ("scripts", "tests")
@@ -58,7 +59,7 @@ class ListGrammarSpec:
 
 @dataclass(frozen=True)
 class SourceSpec:
-    """One L1 source. ``adapter`` is ``"module.path:factory"`` returning a SourceAdapter."""
+    """One registered lexdata source. ``adapter`` is ``"module.path:factory"``."""
 
     source_id: str
     parser_id: str
@@ -67,6 +68,7 @@ class SourceSpec:
     list_grammar: str | None = None
     adapter: str | None = None
     expected_units: int | None = None
+    kind: Literal["l1", "lookup"] = "l1"
 
 
 @dataclass(frozen=True)
@@ -104,9 +106,38 @@ _OHOIKO_PARSER_MODULES = (
 _OHOIKO_REPAIR_PROPOSERS = ("scripts/lexicon/ulp_glossary_parse.py",)  # repair_ukrainian, join_split_stress
 _OHOIKO_SOURCE_IDS = ("ohoiko_1000_words", "ohoiko_500_verbs", "oho_a1_workbook_glossary", "ulp_lesson_notes")
 
+_ULIF_VESUM_LOOKUP_MODULES = (
+    "scripts/lexdata/lookup_ulif_vesum.py",
+    "scripts/lexicon/runner/ulif_dictua_parse.py",
+    "scripts/lexicon/ulif_raw_cache.py",
+)
+_DICTIONARY_LOOKUP_MODULES = (
+    "scripts/lexdata/lookup_dictionaries.py",
+    *_ULIF_VESUM_LOOKUP_MODULES,
+    "scripts/wiki/sum20_official.py",
+)
+
+LOOKUP_PARSERS: Mapping[str, ParserSpec] = MappingProxyType({
+    "ulif": ParserSpec("ulif", ULIF_FORMS_PARSER_VERSION, _ULIF_VESUM_LOOKUP_MODULES),
+    "vesum": ParserSpec("vesum", "vesum-lookup-v1", _ULIF_VESUM_LOOKUP_MODULES),
+    "puls": ParserSpec("puls", "puls-lookup-v1", _ULIF_VESUM_LOOKUP_MODULES),
+    "vts": ParserSpec("vts", "vts-lookup-v1", _DICTIONARY_LOOKUP_MODULES),
+    "sum20": ParserSpec("sum20", "sum20-lookup-v1", _DICTIONARY_LOOKUP_MODULES),
+    "sum20_mirror": ParserSpec("sum20_mirror", "sum20-mirror-lookup-v1", _DICTIONARY_LOOKUP_MODULES),
+    "esum": ParserSpec("esum", "esum-lookup-v1", _DICTIONARY_LOOKUP_MODULES),
+    "grinchenko": ParserSpec("grinchenko", "grinchenko-lookup-v1", _DICTIONARY_LOOKUP_MODULES),
+    "atlas": ParserSpec("atlas", "atlas-lookup-v1", _DICTIONARY_LOOKUP_MODULES),
+    "wiktionary": ParserSpec("wiktionary", "wiktionary-lookup-v1", _DICTIONARY_LOOKUP_MODULES),
+    "dmklinger": ParserSpec("dmklinger", "dmklinger-lookup-v1", _DICTIONARY_LOOKUP_MODULES),
+    "slovnyk": ParserSpec("slovnyk", "slovnyk-lookup-v1", _DICTIONARY_LOOKUP_MODULES),
+})
+
 PARSERS: Mapping[str, ParserSpec] = MappingProxyType({
-    parser_id: ParserSpec(parser_id, "1", _OHOIKO_PARSER_MODULES, _OHOIKO_REPAIR_PROPOSERS)
-    for parser_id in _OHOIKO_SOURCE_IDS
+    **{
+        parser_id: ParserSpec(parser_id, "1", _OHOIKO_PARSER_MODULES, _OHOIKO_REPAIR_PROPOSERS)
+        for parser_id in _OHOIKO_SOURCE_IDS
+    },
+    **LOOKUP_PARSERS,
 })
 LIST_GRAMMARS: Mapping[str, ListGrammarSpec] = MappingProxyType({
     "ohoiko_eq": ListGrammarSpec("ohoiko_eq", "1", ("scripts/lexicon/ulp_glossary_parse.py",)),
@@ -122,7 +153,34 @@ OHOIKO_SOURCES: Mapping[str, SourceSpec] = MappingProxyType({
         ("ulp_lesson_notes", "ohoiko_eq", "UlpAdapter", 240),
     )
 })
-SOURCES: Mapping[str, SourceSpec] = MappingProxyType({**OHOIKO_SOURCES})
+LOOKUP_SOURCES: Mapping[str, SourceSpec] = MappingProxyType({
+    "ulif": SourceSpec("ulif", "ulif", "reference_cite", ("ulif",), None,
+                       "scripts.lexdata.lookup_ulif_vesum:UlifLookupAdapter", None, kind="lookup"),
+    "vesum": SourceSpec("vesum", "vesum", "open_licence", ("vesum",), None,
+                        "scripts.lexdata.lookup_ulif_vesum:VesumLookupAdapter", None, kind="lookup"),
+    "puls": SourceSpec("puls", "puls", "reference_cite", ("puls",), None,
+                       "scripts.lexdata.lookup_ulif_vesum:PulsLookupAdapter", None, kind="lookup"),
+    "vts": SourceSpec("vts", "vts", "reference_cite", ("vts_busel_slovnyk_me",), None,
+                      "scripts.lexdata.lookup_dictionaries:VtsLookupAdapter", None, kind="lookup"),
+    "sum20": SourceSpec("sum20", "sum20", "reference_cite", ("sum20",), None,
+                        "scripts.lexdata.lookup_dictionaries:Sum20LookupAdapter", None, kind="lookup"),
+    "sum20_mirror": SourceSpec("sum20_mirror", "sum20_mirror", "reference_cite", ("sum20_slovnyk_mirror",), None,
+                               "scripts.lexdata.lookup_dictionaries:Sum20MirrorLookupAdapter", None, kind="lookup"),
+    "esum": SourceSpec("esum", "esum", "reference_cite", ("esum",), None,
+                       "scripts.lexdata.lookup_dictionaries:EsumLookupAdapter", None, kind="lookup"),
+    "grinchenko": SourceSpec("grinchenko", "grinchenko", "public_domain", ("grinchenko",), None,
+                             "scripts.lexdata.lookup_dictionaries:GrinchenkoLookupAdapter", None, kind="lookup"),
+    "atlas": SourceSpec("atlas", "atlas", "course_authored", ("course_authored",), None,
+                        "scripts.lexdata.lookup_dictionaries:AtlasLookupAdapter", None, kind="lookup"),
+    "wiktionary": SourceSpec("wiktionary", "wiktionary", "open_licence", ("wiktionary",), None,
+                             "scripts.lexdata.lookup_dictionaries:WiktionaryLookupAdapter", None, kind="lookup"),
+    "dmklinger": SourceSpec("dmklinger", "dmklinger", "open_licence", ("dmklinger",), None,
+                            "scripts.lexdata.lookup_dictionaries:DmklingerLookupAdapter", None, kind="lookup"),
+    "slovnyk": SourceSpec("slovnyk", "slovnyk", "reference_cite",
+                          ("slovnyk_me", "synonyms_dictionary", "frazeolohichnyi"), None,
+                          "scripts.lexdata.lookup_dictionaries:SlovnykLookupAdapter", None, kind="lookup"),
+})
+SOURCES: Mapping[str, SourceSpec] = MappingProxyType({**OHOIKO_SOURCES, **LOOKUP_SOURCES})
 
 
 @dataclass(frozen=True)
