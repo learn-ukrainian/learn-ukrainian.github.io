@@ -1715,3 +1715,193 @@ def test_replay_is_deterministic_and_refuses_input_drift(batch, tmp_path, monkey
     assert source_path.read_bytes() == source_after_drift
     assert {relative: (fixture_root / relative).read_bytes() for relative in paths if relative != "sources.json"} == {
         relative: content for relative, content in before.items() if relative != "sources.json"}
+
+
+def test_per_card_lookup_query_plans_have_no_full_table_scans():
+    """Catch per-card lookup queries whose EXPLAIN QUERY PLAN performs a full table scan (SCAN without an index)."""
+    with sqlite3.connect(":memory:") as sources_db, sqlite3.connect(":memory:") as vesum_db, \
+            sqlite3.connect(":memory:") as atlas_db, sqlite3.connect(":memory:") as raw_db:
+        sources_db.executescript(f"""
+            CREATE TABLE ulif_dictua_entries (
+                id INTEGER PRIMARY KEY, normalized_query TEXT NOT NULL, homonym_index INTEGER NOT NULL,
+                canonical_headword TEXT, grammatical_label TEXT, sense_gloss TEXT, content_sha256 TEXT,
+                register_position TEXT, homonym_checked INTEGER, raw_response_ref TEXT, retrieved_at TEXT,
+                response_sha256 TEXT, parser_version TEXT, status TEXT,
+                UNIQUE(normalized_query, homonym_index)
+            );
+            CREATE TABLE ulif_dictua_sections (
+                id INTEGER PRIMARY KEY, entry_id INTEGER, kind TEXT, source_order INTEGER,
+                sense_or_group_id TEXT, payload_json TEXT
+            );
+            CREATE INDEX idx_ulif_dictua_sections_entry_kind_order
+                ON ulif_dictua_sections(entry_id, kind, source_order);
+            CREATE TABLE ulif_forms (id INTEGER PRIMARY KEY, entry_id INTEGER);
+            CREATE INDEX idx_ulif_forms_entry_id ON ulif_forms(entry_id);
+            CREATE TABLE ulif_forms_failures (id INTEGER PRIMARY KEY, entry_id INTEGER UNIQUE, reason TEXT);
+            CREATE TABLE sum11 (
+                id INTEGER PRIMARY KEY, word TEXT NOT NULL, definition TEXT NOT NULL DEFAULT '',
+                text TEXT NOT NULL DEFAULT '', source TEXT DEFAULT '',
+                sovietization_risk INTEGER NOT NULL DEFAULT 0, sovietization_keywords TEXT NOT NULL DEFAULT ''
+            );
+            CREATE INDEX idx_sum11_word ON sum11(word COLLATE NOCASE);
+            CREATE TABLE grinchenko (
+                id INTEGER PRIMARY KEY, word TEXT NOT NULL, definition TEXT NOT NULL DEFAULT '',
+                source TEXT DEFAULT ''
+            );
+            CREATE INDEX idx_grinchenko_word ON grinchenko(word COLLATE NOCASE);
+            CREATE TABLE dmklinger_uk_en (
+                id INTEGER PRIMARY KEY, word TEXT NOT NULL, pos TEXT DEFAULT '',
+                translations TEXT DEFAULT '', text TEXT NOT NULL DEFAULT '', source TEXT DEFAULT ''
+            );
+            CREATE INDEX idx_dmklinger_word ON dmklinger_uk_en(word COLLATE NOCASE);
+            CREATE TABLE wiktionary (id INTEGER PRIMARY KEY, word TEXT NOT NULL, source TEXT DEFAULT '');
+            CREATE INDEX idx_wiktionary_word ON wiktionary(word COLLATE NOCASE);
+            CREATE VIRTUAL TABLE esum_etymology USING fts5(
+                lemma, etymology_text, cognates, vol UNINDEXED, page UNINDEXED,
+                tokenize = 'unicode61 remove_diacritics 0'
+            );
+            CREATE TABLE slovnyk_me_entries (
+                id INTEGER PRIMARY KEY, word TEXT NOT NULL, normalized_word TEXT NOT NULL DEFAULT '',
+                dictionary_slug TEXT NOT NULL, dictionary_label TEXT NOT NULL DEFAULT '',
+                source_url TEXT NOT NULL DEFAULT '', text TEXT NOT NULL DEFAULT '',
+                use_role TEXT NOT NULL DEFAULT 'reference', content_sha256 TEXT NOT NULL DEFAULT '',
+                cache_path TEXT NOT NULL DEFAULT '',
+                UNIQUE(normalized_word, dictionary_slug, source_url)
+            );
+            CREATE INDEX idx_slovnyk_me_dict ON slovnyk_me_entries(dictionary_slug);
+            CREATE INDEX idx_slovnyk_me_word ON slovnyk_me_entries(normalized_word COLLATE NOCASE);
+            CREATE TABLE puls_cefr (
+                id INTEGER PRIMARY KEY, word TEXT NOT NULL, guideword TEXT DEFAULT '',
+                level TEXT DEFAULT '', pos TEXT DEFAULT '', source TEXT DEFAULT ''
+            );
+            {MIRROR_SCHEMA}
+        """)
+        ensure_sum20_official_schema(sources_db)
+        vesum_db.executescript("""
+            CREATE TABLE forms_all (
+                id INTEGER PRIMARY KEY, entry_id INTEGER NOT NULL, word_form TEXT NOT NULL,
+                lemma TEXT NOT NULL, pos TEXT NOT NULL, tags TEXT NOT NULL,
+                source_comment TEXT, word_form_folded TEXT NOT NULL, lemma_folded TEXT NOT NULL
+            );
+            CREATE INDEX idx_forms_all_lemma ON forms_all(lemma);
+            CREATE INDEX idx_forms_all_word_form_folded ON forms_all(word_form_folded);
+            CREATE TABLE form_markers (
+                form_id INTEGER NOT NULL, marker TEXT NOT NULL, origin TEXT NOT NULL,
+                PRIMARY KEY (form_id, marker, origin)
+            );
+        """)
+        atlas_db.executescript("""
+            CREATE TABLE articles (slug TEXT PRIMARY KEY, lemma TEXT NOT NULL);
+            CREATE TABLE article_provenance (slug TEXT NOT NULL, source_family TEXT);
+            CREATE INDEX idx_prov_slug ON article_provenance(slug);
+            CREATE TABLE aliases (
+                alias TEXT NOT NULL, kind TEXT NOT NULL, source TEXT,
+                target_slug TEXT NOT NULL, visibility TEXT NOT NULL DEFAULT 'public',
+                UNIQUE(alias, kind, target_slug)
+            );
+            CREATE INDEX idx_aliases_target ON aliases(target_slug);
+            CREATE TABLE enrichment (slug TEXT NOT NULL, section TEXT NOT NULL, source TEXT, payload_json TEXT,
+                UNIQUE(slug, section));
+            CREATE TABLE related_entries (
+                slug TEXT NOT NULL, related_slug TEXT NOT NULL, entry_type TEXT,
+                relation TEXT, component_role TEXT, provenance TEXT,
+                UNIQUE(slug, related_slug, relation, provenance)
+            );
+            CREATE TABLE article_payloads (slug TEXT PRIMARY KEY, payload_json TEXT NOT NULL);
+        """)
+        # Seed mixed-case ASCII rows alongside Ukrainian rows to prove COLLATE NOCASE + exact match
+        # preserves exact-match semantics while using the word index.
+        sources_db.executemany(
+            "INSERT INTO sum11 (word, definition, source, sovietization_risk, sovietization_keywords) VALUES (?,?,?,?,?)",
+            [("test", "exact", "СУМ-11", 0, ""), ("Test", "wrong-case", "СУМ-11", 0, ""), ("дім", "дім", "СУМ-11", 0, "")],
+        )
+        sources_db.executemany("INSERT INTO grinchenko (word, definition, source) VALUES (?,?,?)",
+                               [("test", "g", "Грінченко"), ("Test", "wrong", "Грінченко")])
+        sources_db.executemany("INSERT INTO dmklinger_uk_en (word, pos, translations, source) VALUES (?,?,?,?)",
+                               [("test", "noun", '["exact"]', "DM"), ("Test", "noun", '["wrong"]', "DM")])
+        sources_db.executemany("INSERT INTO wiktionary (word, source) VALUES (?,?)",
+                               [("test", "Wikt"), ("Test", "Wikt")])
+        sources_db.execute("INSERT INTO esum_etymology (lemma, etymology_text, cognates, vol, page) VALUES (?,?,?,?,?)",
+                           ("test", "etym", "", "1", "10"))
+        sources_db.executemany(
+            "INSERT INTO slovnyk_me_entries (word, normalized_word, dictionary_slug, dictionary_label, source_url, text) "
+            "VALUES (?,?,?,?,?,?)",
+            [(f"w{i}", f"w{i}", "vts", "ВТС", f"https://slovnyk.me/dict/vts/w{i}", f"w{i}") for i in range(200)]
+            + [("test", "test", "vts", "ВТС", "https://slovnyk.me/dict/vts/test", "test"),
+               ("test", "test", "synonyms", "Syn", "https://slovnyk.me/dict/synonyms/test", "test")],
+        )
+        vesum_db.executemany(
+            "INSERT INTO forms_all (id, entry_id, word_form, lemma, pos, tags, source_comment, word_form_folded, lemma_folded) "
+            "VALUES (?,?,?,?,?,?,?,?,?)",
+            [(1, 10, "test", "test", "noun", "noun:inanim:m:v_naz", "", "test", "test"),
+             (2, 20, "дім", "дім", "noun", "noun:inanim:m:v_naz", "", "дім", "дім")],
+        )
+        atlas_db.executemany("INSERT INTO articles (slug, lemma) VALUES (?,?)",
+                             [("slug-test", "test"), ("slug-dim", "дім")])
+        sources_db.execute("ANALYZE")
+        vesum_db.execute("ANALYZE")
+        atlas_db.execute("ANALYZE")
+
+        atlas_db.row_factory = sqlite3.Row
+        traced: list[tuple[str, str]] = []
+        sources_db.set_trace_callback(lambda sql: traced.append(("sources", sql)))
+        vesum_db.set_trace_callback(lambda sql: traced.append(("vesum", sql)))
+        atlas_db.set_trace_callback(lambda sql: traced.append(("atlas", sql)))
+
+        inputs = word_card_sources.PilotSources(sources_db, vesum_db, raw_db)
+        register = {"sources": [
+            {"id": "vesum", "name": "VESUM", "fields_used": ["pos", "morph_tags", "word_forms"]},
+            {"id": "sum11", "name": "СУМ-11", "fields_used": ["russification_quote"]},
+            {"id": "grinchenko", "name": "Грінченко", "fields_used": ["heritage"]},
+            {"id": "dmklinger", "name": "DM", "fields_used": ["gloss_en"]},
+            {"id": "esum", "name": "ЕСУМ", "fields_used": ["etymology"]},
+            {"id": "wiktionary", "name": "Wiktionary", "fields_used": ["wiki_reference"]},
+        ]}
+        targets = {
+            "wc_test00000001": {"lemma": "test", "entry_ids": {10}, "ulif_anchor": None, "slices": [1],
+                                "rows": [], "frozen_slug": "slug-test"},
+            "wc_test00000002": {"lemma": "дім", "entry_ids": {20}, "ulif_anchor": None, "slices": [1],
+                                "rows": [], "frozen_slug": None},
+        }
+        result = projection.assemble_population(targets, {}, inputs, atlas_db, register, "0" * 64, {})
+
+        sources_db.set_trace_callback(None)
+        vesum_db.set_trace_callback(None)
+        atlas_db.set_trace_callback(None)
+
+        # Verify exact-match semantics on mixed-case rows: "Test" must not leak into the "test" card.
+        test_card = result["cards"][0]
+        sum11_texts = [v["value"]["text"] for v in test_card["values"] if v["source_id"] == "sum11"]
+        assert sum11_texts == ["exact"]
+
+        # One-time setup scans must execute at most once across all cards (never per card).
+        conns = {"sources": sources_db, "vesum": vesum_db, "atlas": atlas_db}
+        setup_counts = Counter()
+        per_card_scans = []
+        bad_slovnyk_plans = []
+        for db_name, sql in traced:
+            normalized = " ".join(sql.split())
+            if not normalized.upper().startswith("SELECT "):
+                continue
+            if normalized.startswith("SELECT * FROM puls_cefr"):
+                setup_counts["puls_cefr"] += 1
+                continue
+            if normalized.startswith("SELECT rowid AS record_id,* FROM esum_etymology ORDER BY"):
+                setup_counts["esum_etymology"] += 1
+                continue
+            if normalized == "SELECT lemma, slug FROM articles":
+                setup_counts["articles"] += 1
+                continue
+            if "sqlite_master" in normalized:
+                continue
+            plan = [row[3] for row in conns[db_name].execute("EXPLAIN QUERY PLAN " + sql)]
+            if any(step.startswith("SCAN ") for step in plan):
+                per_card_scans.append((db_name, normalized, plan))
+            if "slovnyk_me_entries" in normalized and any("idx_slovnyk_me_dict" in step for step in plan):
+                bad_slovnyk_plans.append((normalized, plan))
+
+        assert setup_counts["puls_cefr"] == 1
+        assert setup_counts["esum_etymology"] == 1
+        assert setup_counts["articles"] == 1
+        assert per_card_scans == [], f"Per-card full table scans detected: {per_card_scans}"
+        assert bad_slovnyk_plans == [], f"slovnyk_me_entries used low-selectivity dict index: {bad_slovnyk_plans}"

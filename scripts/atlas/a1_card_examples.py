@@ -3,7 +3,7 @@
 import hashlib
 import json
 import re
-from collections import defaultdict
+from collections import OrderedDict, defaultdict
 from dataclasses import dataclass, field
 from functools import lru_cache
 
@@ -219,18 +219,32 @@ def self_contained_question(analyses):
     return not (points_to_context or asks_for_missing_context)
 
 
-def refusal(text, tokens, gap, readings, puls_by_word, *, register="", token_readings=None):
-    """Require one exact target reading and elementary support for the surrounding words."""
-    if len(tokens) > MAX_WORDS:
-        return "example exceeds word limit"
-    if REGISTER.search(register):
-        return "example has archaic or dialect register"
-    if (CONTEXT_MARKS.search(text) or WORKSHEET_RE.search(text) or DETACHED_MARK.search(text)
-            or not SENTENCE_TEXT.fullmatch(text)):
-        return "example needs context or is not a complete sentence"
-    if len(tokens) < 2 or text.isupper() or (len(tokens[0]) == 1 and tokens[0].lower() not in ONE_LETTER_WORDS):
-        return "example needs context or is not a complete sentence"
+SENTENCE_CACHE_LIMIT = 4096
+A1_CACHE_LIMIT = 32_768
 
+
+@dataclass
+class _SentenceCheck:
+    analyses: list[list[dict]]
+    bad_initial_cap: bool
+    target_hits: dict[tuple[int, str, str], frozenset[int]]
+    post_hit_reason: str | None
+    non_a1_indices: frozenset[int] | None = None
+
+
+def _sentence_shape_ok(text, tokens):
+    return not (
+        CONTEXT_MARKS.search(text)
+        or WORKSHEET_RE.search(text)
+        or DETACHED_MARK.search(text)
+        or not SENTENCE_TEXT.fullmatch(text)
+        or len(tokens) < 2
+        or text.isupper()
+        or (len(tokens[0]) == 1 and tokens[0].lower() not in ONE_LETTER_WORDS)
+    )
+
+
+def _analyze_sentence(tokens, readings):
     analyses = []
     for index, word in enumerate(tokens):
         rows = readings(normalize_evidence_form(word))
@@ -241,7 +255,47 @@ def refusal(text, tokens, gap, readings, puls_by_word, *, register="", token_rea
             rows = [row for row in rows if row["word_form"].islower() == word.islower()
                     and row["word_form"].isupper() == word.isupper()]
         analyses.append(rows)
+    return analyses
+
+
+def _post_hit_refusal(text, analyses):
+    if any(set((row["markers"] or "").split(",")) & DISALLOWED_MARKERS
+           for rows in analyses for row in rows):
+        return "example has nonstandard, archaic or dialect morphology"
+    # A punctuated list or offcut is common in the corpus. A finite verb is
+    # positive, code-verifiable evidence for a standalone sentence.
+    if not any(rows and all(row["pos"] == "verb" and FINITE_VERB_TAGS.intersection(row["tags"].split(":"))
+                            for row in rows) for rows in analyses):
+        return "example needs context or is not a complete sentence"
+    if any(needs_antecedent(row) for rows in analyses for row in rows):
+        return "example needs context or is not a complete sentence"
+    if text.endswith("?") and not self_contained_question(analyses):
+        return "example needs context or is not a complete sentence"
+    return None
+
+
+def _build_sentence_check(text, tokens, readings):
+    analyses = _analyze_sentence(tokens, readings)
+    bad_initial_cap = len(tokens[0]) == 1 and tokens[1][0].isupper() and not analyses[1]
+    hits_by_target: dict[tuple[int, str, str], list[int]] = defaultdict(list)
+    for index, rows in enumerate(analyses):
+        if not rows:
+            continue
+        keys = {(row["entry_id"], row["lemma"], row["pos"]) for row in rows}
+        if len(keys) == 1:
+            hits_by_target[next(iter(keys))].append(index)
+    return _SentenceCheck(
+        analyses=analyses,
+        bad_initial_cap=bad_initial_cap,
+        target_hits={k: frozenset(v) for k, v in hits_by_target.items()},
+        post_hit_reason=_post_hit_refusal(text, analyses),
+    )
+
+
+def _refusal_from_check(text, tokens, gap, check, is_a1, *, token_readings=None):
+    target = (gap.entry_id, gap.lemma, gap.pos)
     if token_readings:
+        analyses = list(check.analyses)
         for item in token_readings:
             idx = item["token_index"]
             if not (0 <= idx < len(tokens)) or tokens[idx] != item["surface"]:
@@ -255,32 +309,51 @@ def refusal(text, tokens, gap, readings, puls_by_word, *, register="", token_rea
             if not narrowed:
                 return "example reading choice unattested"
             analyses[idx] = narrowed
-    if len(tokens[0]) == 1 and tokens[1][0].isupper() and not analyses[1]:
-        return "example needs context or is not a complete sentence"
-    target = (gap.entry_id, gap.lemma, gap.pos)
-    hits = {index for index, rows in enumerate(analyses) if rows and {
-        (row["entry_id"], row["lemma"], row["pos"]) for row in rows
-    } == {target}}
-    if not hits:
-        return "example target entry or part of speech unresolved"
-    if any(set((row["markers"] or "").split(",")) & DISALLOWED_MARKERS
-           for rows in analyses for row in rows):
-        return "example has nonstandard, archaic or dialect morphology"
-    # A punctuated list or offcut is common in the corpus. A finite verb is
-    # positive, code-verifiable evidence for a standalone sentence.
-    if not any(rows and all(row["pos"] == "verb" and FINITE_VERB_TAGS.intersection(row["tags"].split(":"))
-                            for row in rows) for rows in analyses):
-        return "example needs context or is not a complete sentence"
-    if any(needs_antecedent(row) for rows in analyses for row in rows):
-        return "example needs context or is not a complete sentence"
-    if text.endswith("?") and not self_contained_question(analyses):
-        return "example needs context or is not a complete sentence"
-    if any(not rows or any(not a1_reading(row, puls_by_word) for row in rows)
-           for index, rows in enumerate(analyses) if index not in hits):
-        return "example word outside verified A1–A2"
+        if len(tokens[0]) == 1 and tokens[1][0].isupper() and not analyses[1]:
+            return "example needs context or is not a complete sentence"
+        hits = {index for index, rows in enumerate(analyses) if rows and {
+            (row["entry_id"], row["lemma"], row["pos"]) for row in rows
+        } == {target}}
+        if not hits:
+            return "example target entry or part of speech unresolved"
+        post_reason = _post_hit_refusal(text, analyses)
+        if post_reason is not None:
+            return post_reason
+        if any(not rows or any(not is_a1(row) for row in rows)
+               for index, rows in enumerate(analyses) if index not in hits):
+            return "example word outside verified A1–A2"
+    else:
+        if check.bad_initial_cap:
+            return "example needs context or is not a complete sentence"
+        hits = check.target_hits.get(target)
+        if not hits:
+            return "example target entry or part of speech unresolved"
+        if check.post_hit_reason is not None:
+            return check.post_hit_reason
+        if check.non_a1_indices is None:
+            check.non_a1_indices = frozenset(
+                index for index, rows in enumerate(check.analyses)
+                if not rows or any(not is_a1(row) for row in rows)
+            )
+        if check.non_a1_indices - hits:
+            return "example word outside verified A1–A2"
     if len(gap.senses) != 1:
         return SENSE_UNDECIDABLE
     return None
+
+
+def refusal(text, tokens, gap, readings, puls_by_word, *, register="", token_readings=None):
+    """Require one exact target reading and elementary support for the surrounding words."""
+    if len(tokens) > MAX_WORDS:
+        return "example exceeds word limit"
+    if REGISTER.search(register):
+        return "example has archaic or dialect register"
+    if not _sentence_shape_ok(text, tokens):
+        return "example needs context or is not a complete sentence"
+    check = _build_sentence_check(text, tokens, readings)
+    return _refusal_from_check(
+        text, tokens, gap, check, lambda row: a1_reading(row, puls_by_word), token_readings=token_readings,
+    )
 
 
 def sentence_spans(chunk):
@@ -342,6 +415,21 @@ def source_rows(inputs, source, books):
 def search_corpora(gaps, inputs, register, books, puls_by_word):
     """Scan each registered corpus once in priority order using exact VESUM form keys."""
     readings = surface_readings(inputs)
+    sentence_cache: OrderedDict[str, _SentenceCheck] = OrderedDict()
+    a1_cache: OrderedDict[tuple[str, str, str], bool] = OrderedDict()
+
+    def is_a1(row):
+        key = (row["lemma"], row["pos"], row["tags"])
+        cached = a1_cache.get(key)
+        if cached is not None:
+            a1_cache.move_to_end(key)
+            return cached
+        result = a1_reading(row, puls_by_word)
+        a1_cache[key] = result
+        while len(a1_cache) > A1_CACHE_LIMIT:
+            a1_cache.popitem(last=False)
+        return result
+
     for source in (TEXTBOOKS, LITERARY):
         record = checker.canonical_source(source, register)
         decision = checker.check_entry_projection(
@@ -362,7 +450,17 @@ def search_corpora(gaps, inputs, register, books, puls_by_word):
             continue
 
         by_form = defaultdict(set)
+        target_counts = []
+        gap_has_register = []
+        seen_forms = []
         for index, gap in enumerate(waiting):
+            target_counts.append(len(gap.example_choices) if gap.example_choices else MAX_EXAMPLES)
+            register_text = " ".join(sense.get("register_text", sense["value"]) for sense in gap.senses)
+            gap_has_register.append(bool(REGISTER.search(register_text)))
+            seen_forms.append({
+                tuple(map(normalize_evidence_form, UK_TOKEN_RE.findall(item["value"])))
+                for item in gap.values
+            })
             for form in gap.forms:
                 by_form[form].add(index)
         found = set()
@@ -372,6 +470,8 @@ def search_corpora(gaps, inputs, register, books, puls_by_word):
             if not row["chunk_id"]:
                 continue
             source_hash.update(canonical([src.row_dict(row), label]) + b"\n")
+            if not by_form:
+                continue
             chunk = row["text"]
             for start, end, needs_context in sentence_spans(chunk):
                 raw = chunk[start:end]
@@ -380,30 +480,55 @@ def search_corpora(gaps, inputs, register, books, puls_by_word):
                 tokens = UK_TOKEN_RE.findall(text)
                 forms = tuple(map(normalize_evidence_form, tokens))
                 matching = set().union(*(by_form.get(form, ()) for form in forms))
+                if not matching:
+                    continue
+                too_long = len(tokens) > MAX_WORDS
+                shape_ok: bool | None = None
+                sent_check: _SentenceCheck | None = None
                 for index in sorted(matching):
                     gap = waiting[index]
-                    target_count = len(gap.example_choices) if gap.example_choices else MAX_EXAMPLES
+                    target_count = target_counts[index]
                     if len(gap.values) == target_count:
                         continue
                     found.add(index)
                     locator = f"{table}:{row['source_file']}:{row['chunk_id']}:{row['id']} [text:{start}:{end}]"
                     if gap.example_choices and locator not in gap.example_choices:
                         continue
-                    if any(forms == tuple(map(normalize_evidence_form, UK_TOKEN_RE.findall(item["value"])))
-                           for item in gap.values):
+                    if forms in seen_forms[index]:
                         gap.report(source, "duplicate source sentence", locator)
                         continue
-                    register_text = " ".join(sense.get("register_text", sense["value"]) for sense in gap.senses)
                     reading_choice = gap.reading_choices.get(locator)
                     if gap.example_choices and text != gap.example_choices[locator]:
                         reason = "example choice text mismatch"
                     elif reading_choice is not None and text != reading_choice["expected_text"]:
                         reason = "example reading choice mismatch"
+                    elif needs_context:
+                        reason = "example needs context or is not a complete sentence"
+                    elif too_long:
+                        reason = "example exceeds word limit"
+                    elif gap_has_register[index]:
+                        reason = "example has archaic or dialect register"
                     else:
-                        token_readings = reading_choice["token_readings"] if reading_choice is not None else None
-                        reason = ("example needs context or is not a complete sentence" if needs_context else
-                                  refusal(text, tokens, gap, readings, puls_by_word, register=register_text,
-                                          token_readings=token_readings))
+                        if shape_ok is None:
+                            shape_ok = _sentence_shape_ok(text, tokens)
+                        if not shape_ok:
+                            reason = "example needs context or is not a complete sentence"
+                        else:
+                            # Readings are fetched only after every pre-analysis check passes,
+                            # keeping the consumed-reads digest identical to uncached evaluation.
+                            if sent_check is None:
+                                sent_check = sentence_cache.get(text)
+                                if sent_check is not None:
+                                    sentence_cache.move_to_end(text)
+                                else:
+                                    sent_check = _build_sentence_check(text, tokens, readings)
+                                    sentence_cache[text] = sent_check
+                                    while len(sentence_cache) > SENTENCE_CACHE_LIMIT:
+                                        sentence_cache.popitem(last=False)
+                            token_readings = reading_choice["token_readings"] if reading_choice is not None else None
+                            reason = _refusal_from_check(
+                                text, tokens, gap, sent_check, is_a1, token_readings=token_readings,
+                            )
                     if reason:
                         gap.report(source, reason, locator)
                         continue
@@ -420,6 +545,14 @@ def search_corpora(gaps, inputs, register, books, puls_by_word):
                                            "whitespace": " ".join(raw.split()) != raw,
                                            "stress_marks": unstressed != raw,
                                        }, "sense_source": sense["source_id"], "sense_locator": sense["locator"]}})
+                    seen_forms[index].add(forms)
+                    if len(gap.values) == target_count:
+                        for form in gap.forms:
+                            bucket = by_form.get(form)
+                            if bucket is not None:
+                                bucket.discard(index)
+                                if not bucket:
+                                    del by_form[form]
         inputs._use(f"projection:examples:{source}", source_hash.hexdigest())
         for index, gap in enumerate(waiting):
             if index not in found:

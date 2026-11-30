@@ -15,8 +15,9 @@ import json
 import re
 import sqlite3
 import unicodedata
-from collections import defaultdict
+from collections import OrderedDict, defaultdict
 from pathlib import Path
+from typing import TypeVar
 
 from lu_machinery.lib.readonly_sqlite import SQLiteConnection
 
@@ -139,12 +140,18 @@ def _comparable(row: dict) -> tuple:
     return tuple(out)
 
 
+_K = TypeVar("_K")
+_V = TypeVar("_V")
+
+
 class PilotSources:
     """Read-only handles for the held sources plus per-entry caches and the consumed-input ledger.
 
     `consumed` maps every row lookup and query a build made to the digest of its result, empty results included,
     so the build identity covers candidate and absence evidence, not only the frozen anchor rows.
     """
+
+    _CACHE_LIMIT = 4096
 
     def __init__(self, sources: SQLiteConnection, vesum: SQLiteConnection, raw_cache: SQLiteConnection,
                  meaning_cache_root: Path | None = None):
@@ -154,10 +161,24 @@ class PilotSources:
         self.meaning_cache_root = meaning_cache_root
         self.sources.row_factory = sqlite3.Row
         self.vesum.row_factory = sqlite3.Row
-        self._forms: dict[int, dict] = {}
-        self._homonyms: dict[str, list[dict]] = {}
-        self._vesum: dict[str, list[dict]] = {}
+        self._forms: OrderedDict[int, dict] = OrderedDict()
+        self._homonyms: OrderedDict[str, list[dict]] = OrderedDict()
+        self._vesum: OrderedDict[str, list[dict]] = OrderedDict()
+        self._parsed_ulif: OrderedDict[tuple[str, int, bool], dict] = OrderedDict()
+        self._esum_by_lemma: dict[str, list[dict]] | None = None
         self.consumed: dict[str, str] = {}
+
+    def _cache_get(self, cache: OrderedDict[_K, _V], key: _K) -> _V | None:
+        value = cache.get(key)
+        if value is not None:
+            cache.move_to_end(key)
+        return value
+
+    def _cache_put(self, cache: OrderedDict[_K, _V], key: _K, value: _V) -> None:
+        cache[key] = value
+        cache.move_to_end(key)
+        while len(cache) > self._CACHE_LIMIT:
+            cache.popitem(last=False)
 
     def begin(self) -> None:
         """Start a build's consumed-input ledger (caches stay: the held sources are read in one transaction)."""
@@ -169,7 +190,43 @@ class PilotSources:
     def consumed_digest(self) -> str:
         return foundation.digest(dict(sorted(self.consumed.items())))
 
+    # --- ESUM
+    def esum_rows(self, lemma: str) -> list[dict]:
+        """Serve exact-lemma ESUM rows from a once-per-run map (FTS5 has no lemma equality index)."""
+        if self._esum_by_lemma is None:
+            by_lemma: dict[str, list[dict]] = defaultdict(list)
+            for row in self.sources.execute("SELECT rowid AS record_id,* FROM esum_etymology ORDER BY rowid"):
+                item = row_dict(row)
+                by_lemma[item["lemma"]].append(item)
+            self._esum_by_lemma = dict(by_lemma)
+        return list(self._esum_by_lemma.get(lemma, ()))
+
     # --- ULIF
+    def parse_ulif_page(
+        self, page_sha: str, homonym_index: int, locator: str, *, strict_utf8: bool = False,
+    ) -> dict:
+        """Fetch and parse one held ULIF paradigm page once per (page_sha, homonym_index)."""
+        strict_key = (page_sha, homonym_index, True)
+        cached = self._cache_get(self._parsed_ulif, strict_key)
+        if cached is not None:
+            return cached
+        if not strict_utf8:
+            cached = self._cache_get(self._parsed_ulif, (page_sha, homonym_index, False))
+            if cached is not None:
+                return cached
+        page = self._raw(page_sha, locator)
+        try:
+            text = page.decode("utf-8")
+            used_strict = True
+        except UnicodeDecodeError:
+            if strict_utf8:
+                raise
+            text = page.decode("utf-8", errors="replace")
+            used_strict = False
+        parsed = ulif_dictua_parse.parse_ulif_entry(text, homonym_index=homonym_index)
+        self._cache_put(self._parsed_ulif, (page_sha, homonym_index, used_strict), parsed)
+        return parsed
+
     def homonyms(self, normalized_query: str) -> list[dict]:
         if normalized_query not in self._homonyms:
             rows = self.sources.execute(
@@ -177,7 +234,9 @@ class PilotSources:
                 "ORDER BY homonym_index, id",
                 (normalized_query,),
             )
-            self._homonyms[normalized_query] = [row_dict(r) for r in rows]
+            self._cache_put(self._homonyms, normalized_query, [row_dict(r) for r in rows])
+        else:
+            self._homonyms.move_to_end(normalized_query)
         rows = self._homonyms[normalized_query]
         self._use(f"ulif_homonyms:{normalized_query}", rows)
         return rows
@@ -197,9 +256,10 @@ class PilotSources:
         return self._forms_evidence(entry_id)["failure"]
 
     def _forms_evidence(self, entry_id: int) -> dict:
-        if entry_id not in self._forms:
-            self._forms[entry_id] = self._authenticate_forms(entry_id)
-        evidence = self._forms[entry_id]
+        evidence = self._cache_get(self._forms, entry_id)
+        if evidence is None:
+            evidence = self._authenticate_forms(entry_id)
+            self._cache_put(self._forms, entry_id, evidence)
         self._use(f"ulif_forms:{entry_id}", evidence["record"])
         return evidence
 
@@ -240,10 +300,10 @@ class PilotSources:
             page_sha = _raw_sha(manifest["paradigm"])
             if page_sha is None:
                 raise SourceAuthenticityError(f"ULIF paradigm reference is malformed in sha256:{manifest_sha}")
-            page = self._raw(page_sha, locator)
             try:
-                expected = ulif_dictua_parse.parse_ulif_entry(page.decode("utf-8", errors="replace"),
-                                                              homonym_index=homonym_index)["forms"]
+                expected = self.parse_ulif_page(page_sha, homonym_index, locator)["forms"]
+            except SourceAuthenticityError:
+                raise
             except Exception:  # any parser failure refuses the derived rows, as the runner does
                 expected, status = None, "parse_failed"
         else:
@@ -280,7 +340,9 @@ class PilotSources:
         """Visible forms (hidden markers excluded, the `forms` view's rule) of every entry with this lemma."""
         if lemma not in self._vesum:
             rows = query_vesum_forms(self.vesum, lemma)
-            self._vesum[lemma] = [row_dict(row) for row in rows]
+            self._cache_put(self._vesum, lemma, [row_dict(row) for row in rows])
+        else:
+            self._vesum.move_to_end(lemma)
         rows = self._vesum[lemma]
         self._use(f"vesum_forms:{lemma}", rows)
         return rows
