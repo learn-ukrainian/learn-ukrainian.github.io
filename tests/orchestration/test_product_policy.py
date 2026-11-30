@@ -1,8 +1,8 @@
 """Product admission policy (#12680, AC-01): stub and real policy agree; no policy refuses.
 
-The stub is built here from today's machinery constants (the rules core's content
-agent types, the Ukrainian review seats and the reviewer resolver's learner paths),
-so the equivalence cases prove the real product file preserves today's decisions.
+The stub takes content agent types and learner paths from machinery. The v1 policy
+ceiling and floors supply review seats and receipts. The equivalence cases check
+that the real policy makes the same decisions as the stub.
 """
 
 from __future__ import annotations
