@@ -3367,31 +3367,66 @@ def search_textbooks(
     return results
 
 
+_NAME_SETS: dict[tuple[object, ...], frozenset[str]] = {}
+_NAME_SETS_LOCK = threading.Lock()
+
+
+def _store_name_set(sql: str) -> frozenset[str]:
+    """The values ``sql`` selects, built once per store file identity (#13469).
+
+    A published generation is a new file, so (path, inode, mtime) binds the
+    set to the generation the caller's connection reads. Filter checks use it
+    on a miss instead of scanning an unindexed column per call.
+    """
+    conn = _get_conn()
+    path = next((str(row[2]) for row in conn.execute("PRAGMA database_list") if row[1] == "main"), "")
+    try:
+        stat = os.stat(path) if path else None
+    except OSError:
+        stat = None
+    key = (sql, path, stat.st_ino if stat else None, stat.st_mtime_ns if stat else None)
+    with _NAME_SETS_LOCK:
+        cached = _NAME_SETS.get(key)
+    if cached is None:
+        cached = frozenset(str(row[0]) for row in conn.execute(sql) if row[0] is not None)
+        with _NAME_SETS_LOCK:
+            if len(_NAME_SETS) >= 64:
+                _NAME_SETS.clear()
+            _NAME_SETS[key] = cached
+    return cached
+
+
 @_one_generation_lookup
-def unresolved_textbook_filters(subject: object = None, source_file: object = None) -> list[str]:
-    """The ``search_textbooks`` filters that name no textbook, one phrase each.
+def unresolved_textbook_filters(
+    subject: object = None, source_file: object = None, *, include_superseded: bool = False
+) -> list[str]:
+    """The ``search_textbooks`` filters that name no textbook it can search, one phrase each.
 
     ``search_textbooks`` answers such a filter with an empty list, the same
     answer as a genuine miss, so its caller must tell them apart (#13469).
-    An empty subject is no filter; a source file that normalizes to nothing,
-    or names no stored textbook, resolves to none.
+    Values resolve against the rows that search reads: superseded
+    transcriptions count only with ``include_superseded``. An empty subject is
+    no filter; a source file that normalizes to nothing names no textbook.
     """
+    visible = ""
+    if not include_superseded and "transcription_status" in _table_columns("textbooks"):
+        visible = " WHERE COALESCE(transcription_status, '') != 'superseded'"
     unresolved: list[str] = []
-    if subject not in (None, "") and (not isinstance(subject, str) or normalize_subject_slug(subject) is None):
-        unresolved.append(f"unknown subject {subject!r}")
+    if subject not in (None, ""):
+        slug = normalize_subject_slug(subject) if isinstance(subject, str) else None
+        if slug is None or slug not in _store_name_set(f"SELECT DISTINCT subject FROM textbooks{visible}"):
+            unresolved.append(f"unknown subject {subject!r}")
     if source_file is not None:
         normalized = normalize_source_filename(source_file) if isinstance(source_file, str) else ""
-        if not normalized or _get_conn().execute(
-            "SELECT 1 FROM textbooks WHERE source_file = ? LIMIT 1", (normalized,)
-        ).fetchone() is None:
+        if not normalized or normalized not in _store_name_set(f"SELECT DISTINCT source_file FROM textbooks{visible}"):
             unresolved.append(f"unknown source_file {source_file!r}")
     return unresolved
 
 
 @_one_generation_lookup
-def literary_authors() -> set[str]:
+def literary_authors() -> frozenset[str]:
     """Every ``literary_texts.author`` value; ``handle_verify_quote`` matches its author filter against these."""
-    return {str(row[0]) for row in _get_conn().execute("SELECT DISTINCT author FROM literary_texts")}
+    return _store_name_set("SELECT DISTINCT author FROM literary_texts")
 
 
 @_one_generation_lookup
@@ -4432,9 +4467,9 @@ def search_ua_gec_errors(
 
 
 @_one_generation_lookup
-def ua_gec_error_types() -> set[str]:
+def ua_gec_error_types() -> frozenset[str]:
     """Every stored UA-GEC ``error_type``: the values ``tag_filter`` can name."""
-    return {str(row[0]) for row in _get_conn().execute("SELECT DISTINCT error_type FROM ua_gec_errors")}
+    return _store_name_set("SELECT DISTINCT error_type FROM ua_gec_errors")
 
 
 def unresolved_slovnyk_dicts(dictionaries: list[object] | tuple[object, ...]) -> list[str]:

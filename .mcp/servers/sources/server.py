@@ -1891,11 +1891,13 @@ def _review_record(
     it instead of deriving it. None when no outcome name applies (refused call).
     """
     from scripts.review.receipts.ledger import freeze_arguments
-    from scripts.review.receipts.outcomes import classify_outcome, search_outcome
+    from scripts.review.receipts.outcomes import FILTERS_RESOLVED, classify_outcome, search_outcome
 
     try:
         result_text = _review_result_text(content)
         facts = classify_outcome(name, status, result_text, arguments=freeze_arguments(arguments))
+        # This server answers a filter value that names nothing with invalid_input (#13469).
+        facts[FILTERS_RESOLVED] = True
         receipt_id = recorder.record(
             tool=name,
             arguments=freeze_arguments(arguments),
@@ -2554,7 +2556,13 @@ async def handle_search_text(args: dict):
     keywords, dropped = split_fts_keywords(query)
     hits = await asyncio.to_thread(search_textbooks, keywords, limit, subject=subject, source_file=source_file, include_superseded=include_superseded)
 
-    unresolved = [] if hits else await asyncio.to_thread(unresolved_textbook_filters, subject, source_file)
+    unresolved = (
+        []
+        if hits
+        else await asyncio.to_thread(
+            unresolved_textbook_filters, subject, source_file, include_superseded=include_superseded
+        )
+    )
     if unresolved:
         prose = _unresolved_filter_text("search_text", unresolved)
         envelope = build_search_envelope(
@@ -3042,30 +3050,68 @@ async def handle_check_modern_form(args: dict):
     return await v4_handlers.handle_check_modern_form(args)
 
 
-def _unknown_vesum_pos(tool: str, args: object) -> list[TextContent] | None:
-    """The answer to a ``pos_filter`` no VESUM form carries, else None (#13469).
+_VESUM_POS_SETS: dict[tuple[object, ...], frozenset[str]] = {}
 
-    The VESUM lookups compare it by equality and answer NOT FOUND, which would
-    read as the word's absence. ``forms`` is the view those lookups read.
+
+def _vesum_pos_values(view: str) -> frozenset[str]:
+    """Every ``pos`` in a VESUM view, built once per VESUM file identity (#13469).
+
+    ``forms`` is what verify_word and verify_words read; ``forms_all`` is what
+    the inspect lookups read, marked analyses included.
+    """
+    import os
+
+    from scripts.verification.vesum import get_vesum_connection
+
+    with get_vesum_connection() as conn:
+        path = next((str(row[2]) for row in conn.execute("PRAGMA database_list") if row[1] == "main"), "")
+        try:
+            stat = os.stat(path) if path else None
+        except OSError:
+            stat = None
+        key = (view, path, stat.st_ino if stat else None, stat.st_mtime_ns if stat else None)
+        cached = _VESUM_POS_SETS.get(key)
+        if cached is None:
+            cached = frozenset(str(row[0]) for row in conn.execute(f"SELECT DISTINCT pos FROM {view}"))
+            _VESUM_POS_SETS.clear()
+            _VESUM_POS_SETS[key] = cached
+    return cached
+
+
+def _unknown_vesum_pos(args: object, view: str) -> str | None:
+    """The refusal phrase for a ``pos_filter`` no VESUM row of ``view`` carries, else None.
+
+    Checked only after a miss: the lookups compare it by equality and answer
+    NOT FOUND, which would read as the word's absence.
     """
     pos_filter = args.get("pos_filter") if isinstance(args, dict) else None
     if pos_filter in (None, ""):
         return None
-    if isinstance(pos_filter, str):
-        from scripts.verification.vesum import get_vesum_connection
+    if isinstance(pos_filter, str) and pos_filter in _vesum_pos_values(view):
+        return None
+    return f"unknown pos_filter {pos_filter!r}"
 
-        with get_vesum_connection() as conn:
-            if conn.execute("SELECT 1 FROM forms WHERE pos = ? LIMIT 1", (pos_filter,)).fetchone() is not None:
-                return None
-    return [TextContent(type="text", text=_unresolved_filter_text(tool, [f"unknown pos_filter {pos_filter!r}"]))]
+
+async def _vesum_with_pos_check(tool: str, args: dict, handler: Any):
+    """Run a v4 VESUM handler; a miss under an unknown ``pos_filter`` becomes its invalid_input response."""
+    returned = await handler(args)
+    outcome = returned[1] if isinstance(returned, tuple) and len(returned) == 2 else None
+    if not isinstance(outcome, dict) or outcome.get("match_count") != 0 or outcome.get("disposition") == "invalid_input":
+        return returned
+    unknown = await asyncio.to_thread(_unknown_vesum_pos, args, "forms")
+    if unknown is None:
+        return returned
+    query = {key: args.get(key) for key in ("word", "words", "pos_filter") if key in args}
+    refusal = {"tool": tool, "disposition": "invalid_input", "success": False, "evidence_identifiers": []}
+    return v4_handlers._vesum_response(refusal, query=query, hits=[], prose=_unresolved_filter_text(tool, [unknown]))
 
 
 async def handle_verify_word(args: dict):
-    return await asyncio.to_thread(_unknown_vesum_pos, "verify_word", args) or await v4_handlers.handle_verify_word(args)
+    return await _vesum_with_pos_check("verify_word", args, v4_handlers.handle_verify_word)
 
 
 async def handle_verify_words(args: dict):
-    return await asyncio.to_thread(_unknown_vesum_pos, "verify_words", args) or await v4_handlers.handle_verify_words(args)
+    return await _vesum_with_pos_check("verify_words", args, v4_handlers.handle_verify_words)
 
 
 def _compact_vocabulary_value(value: object, *, max_chars: int | None = None) -> str:
@@ -3178,9 +3224,11 @@ async def handle_inspect_word(args: dict):
     pos_filter = args.get("pos_filter") if isinstance(args, dict) else None
     if not isinstance(word, str) or not word.strip():
         return [TextContent(type="text", text="invalid_input: word is required")]
-    if unknown := await asyncio.to_thread(_unknown_vesum_pos, "inspect_word", args):
-        return unknown
     result = await asyncio.to_thread(inspect_word, word.strip(), pos_filter=pos_filter)
+    if result.status.value == "NOT_FOUND" and (
+        unknown := await asyncio.to_thread(_unknown_vesum_pos, args, "forms_all")
+    ):
+        return [TextContent(type="text", text=_unresolved_filter_text("inspect_word", [unknown]))]
     res_dict = result.as_dict()
     prose = (
         f"'{result.word}' — Status: {result.status.value}\n"
@@ -3226,11 +3274,13 @@ async def handle_inspect_words(args: dict):
     pos_filter = args.get("pos_filter") if isinstance(args, dict) else None
     if not isinstance(words, list) or not words or not all(isinstance(w, str) and w.strip() for w in words):
         return [TextContent(type="text", text="invalid_input: words must be a nonempty list")]
-    if unknown := await asyncio.to_thread(_unknown_vesum_pos, "inspect_words", args):
-        return unknown
     submitted = len(words)
     checked_words = words[:_INSPECT_WORDS_CAP]
     results = await asyncio.to_thread(inspect_words, checked_words, pos_filter=pos_filter)
+    if all(results.get(w) is None or results[w].status.value == "NOT_FOUND" for w in checked_words) and (
+        unknown := await asyncio.to_thread(_unknown_vesum_pos, args, "forms_all")
+    ):
+        return [TextContent(type="text", text=_unresolved_filter_text("inspect_words", [unknown]))]
     lines = []
     if submitted > len(checked_words):
         lines.append(f"Note: received {submitted} words; processed the first {_INSPECT_WORDS_CAP} (hard cap).")

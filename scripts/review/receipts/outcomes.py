@@ -108,14 +108,14 @@ def _extract_json(tool: str, text: str) -> Any | None:
     if (stripped.startswith("{") and stripped.endswith("}")) or (stripped.startswith("[") and stripped.endswith("]")):
         try:
             return json.loads(stripped)
-        except ValueError:
+        except (ValueError, RecursionError):
             pass
     if tool in _PAYLOAD_TOOLS:
         markers = list(_RAW_PAYLOAD.finditer(stripped))
         if markers:
             try:
                 return json.loads(stripped[markers[-1].end() :])
-            except ValueError:
+            except (ValueError, RecursionError):
                 pass
     return None
 
@@ -225,32 +225,37 @@ def _analyses(text: str) -> int | None:
     return int(found.group(1)) if found else None
 
 
-def _verify_word(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
+def _echo(arguments: dict[str, Any], key: str) -> str:
+    """The recorded argument exactly as a header echoes it, escaped for a pattern."""
+    return re.escape(_subject(arguments, key))
+
+
+def _verify_word(text: str, parsed: Any, arguments: dict[str, Any]) -> dict[str, Any]:
     structured = _vesum_structured(parsed, "matches")
     if structured is not None:
         return _counted(structured)
     analyses = _analyses(text)
     if analyses is not None:
         return _counted(analyses)
-    # Replies recorded before the analysis-count prefix.
-    if _line(r"'.*' — matches in VESUM:", text):
+    # Replies recorded before the analysis-count prefix; the header echoes the recorded word.
+    if _line(r"'" + _echo(arguments, "word") + r"' — matches in VESUM:", text):
         return _counted(len(re.findall(r"^- \*\*lemma\*\*:", text, re.MULTILINE)))
-    if _line(r"'.*' — NOT FOUND in VESUM", text):
+    if _line(r"'" + _echo(arguments, "word") + r"' — NOT FOUND in VESUM", text):
         return _facts("no_hits")
     return _unmatched(text)
 
 
-def _verify_lemma(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
+def _verify_lemma(text: str, parsed: Any, arguments: dict[str, Any]) -> dict[str, Any]:
     structured = _vesum_structured(parsed, "forms")
     if structured is not None:
         return _counted(structured)
     analyses = _analyses(text)
     if analyses is not None:
         return _counted(analyses)
-    # Replies recorded before the analysis-count prefix.
-    if _line(r"'.*' — forms across \d+ POS", text):
+    # Replies recorded before the analysis-count prefix; the header echoes the recorded lemma.
+    if _line(r"'" + _echo(arguments, "lemma") + r"' — forms across \d+ POS", text):
         return _counted(sum(int(n) for n in re.findall(r"^### .* \((\d+) forms\)$", text, re.MULTILINE)))
-    if _line(r"Lemma '.*' — NOT FOUND in VESUM", text):
+    if _line(r"Lemma '" + _echo(arguments, "lemma") + r"' — NOT FOUND in VESUM", text):
         return _facts("no_hits")
     return _unmatched(text)
 
@@ -282,10 +287,11 @@ def _inspected(statuses: list[str]) -> dict[str, Any]:
     return _facts("no_hits")
 
 
-def _inspect_word(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
+def _inspect_word(text: str, parsed: Any, arguments: dict[str, Any]) -> dict[str, Any]:
     if isinstance(parsed, dict) and isinstance(parsed.get("status"), str):
         return _inspected([parsed["status"]])
-    status = _line(r"'.*' — Status: " + _INSPECT_STATUS + r"(?:\n|$)", text)
+    word = re.escape(_subject(arguments, "word").strip())
+    status = _line(r"'" + word + r"' — Status: " + _INSPECT_STATUS + r"(?:\n|$)", text)
     if status:
         return _inspected([status.group(1)])
     return _unmatched(text)
@@ -293,7 +299,11 @@ def _inspect_word(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[st
 
 def _inspect_words(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
     if isinstance(parsed, dict) and isinstance(parsed.get("words"), dict):
-        return _inspected([str(d.get("status")) if isinstance(d, dict) else "" for d in parsed["words"].values()])
+        records = list(parsed["words"].values())
+        statuses = [d["status"] for d in records if isinstance(d, dict) and isinstance(d.get("status"), str)]
+        if not records or len(statuses) != len(records):
+            return _unreadable()
+        return _inspected(statuses)
     # Replies without the structured payload.
     if _line(r"(?:Note: [^\n]*\n)?Batch inspection: \d+ words", text):
         statuses = re.findall(r"^- \*\*.*\*\* — (NOT FOUND|" + _INSPECT_STATUS[1:], text, re.MULTILINE)
@@ -306,11 +316,9 @@ def _verify_stress(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[s
     if isinstance(parsed, dict):  # Legacy full JSON payload.
         status = _text_field(parsed, "status")
         matches = parsed.get("matches")
-        if status in {"ok", "ambiguous"} and isinstance(matches, list) and matches:
-            return _counted(len(matches))
-        if status in {"ok", "ambiguous", "not_found", "pending"}:
-            return _facts("no_hits")
-        return _unreadable()
+        if status not in {"ok", "ambiguous", "not_found", "pending"} or not isinstance(matches, list):
+            return _unreadable()
+        return _counted(len(matches) if status in {"ok", "ambiguous"} else 0)
     summary = re.fullmatch(r"(?s).+ — (ok|ambiguous|pending|not_found)(?:: (.+?))?(?: \(\+(\d+) more\))?", text.strip())
     if summary:
         shown = summary.group(2)
@@ -321,28 +329,33 @@ def _verify_stress(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[s
 
 
 def _check_russian_shadow(_text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
-    if isinstance(parsed, dict):
-        return _counted(1 if parsed.get("matches_russian") is True else 0)
+    if isinstance(parsed, dict) and isinstance(parsed.get("matches_russian"), bool):
+        return _counted(1 if parsed["matches_russian"] else 0)
     return _unreadable()
 
 
 def _verify_quote(_text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(parsed, dict):
         return _unreadable()
-    matched_lines = parsed.get("matched_lines")
-    if isinstance(matched_lines, list) and matched_lines:
-        return _counted(len(matched_lines))
-    confidence = parsed.get("best_confidence", 0.0)
-    if isinstance(confidence, bool) or not isinstance(confidence, int | float):
+    matched, matched_lines, confidence = parsed.get("matched"), parsed.get("matched_lines"), parsed.get("best_confidence")
+    if (
+        not isinstance(matched, bool)
+        or not isinstance(matched_lines, list)
+        or isinstance(confidence, bool)
+        or not isinstance(confidence, int | float)
+    ):
         return _unreadable()
-    if parsed.get("matched") is True or confidence > 0.0:
+    if matched_lines:
+        return _counted(len(matched_lines))
+    if matched or confidence > 0.0:
         return _counted(1)
     return _facts("no_hits")
 
 
 def _query_sum20(text: str, _parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
     if _line(r"\*\*(?:Official СУМ-20|СУМ-20 mirror) entries for '", text):
-        return _counted(max(len(re.findall(r"^\*\*Record\*\*:", text, re.MULTILINE)), 1))
+        # The renderer writes no count; entry prose below the header can hold row-like lines.
+        return _counted(1)
     if _line(r"No official offline СУМ-20 entry is currently ingested for ", text):
         return _facts("no_hits")
     return _unmatched(text)
@@ -360,7 +373,8 @@ def _query_pravopys(text: str, _parsed: Any, _arguments: dict[str, Any]) -> dict
 
 def _query_r2u(text: str, _parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
     if _line(r"Russian→Ukrainian translations for '", text):
-        return _counted(len(re.findall(r"^- \*\*", text, re.MULTILINE)))
+        # The renderer writes no count; translation text can hold row-like lines.
+        return _counted(1)
     if _line(r"r2u\.org\.ua is unavailable for '", text):
         return _facts("unavailable")
     if _line(r"No r2u translation found for: ", text):
@@ -373,19 +387,20 @@ def _query_grac(text: str, parsed: Any, arguments: dict[str, Any]) -> dict[str, 
         if parsed.get("status") == "attested" and isinstance(parsed.get("entry"), dict):
             return _counted(1)
         return _unreadable()
-    # The first line echoes the query; a greedy match within that line takes
-    # the server's own separator, which ends it. Later lines are corpus data.
-    frequency = _line(r"\*\*[^\n]+\*\*: frequency = ([\d,]+), relative = [\d.]+ per million(?:\n|$)", text) or _line(
-        r"Lemma '[^\n]+' — total frequency: ([\d,]+)\n", text
-    )
-    if frequency:
-        return _counted(1 if _number(frequency.group(1)) > 0 else 0)
-    # The list headers put the count after the echoed query: read it right
-    # after the exact recorded query, never at a separator inside it.
+    # Every header echoes the recorded query before its count: read the count
+    # right after that exact query, under the header the call's mode writes.
     query = re.escape(_subject(arguments, "query"))
-    listed = _line(r"(?:Concordance for '" + query + r"' — (\d+) lines|Collocations for '" + query + r"' — (\d+) results)", text)
-    if listed:
-        return _counted(int(listed.group(1) or listed.group(2)))
+    mode = arguments.get("mode", "frequency")
+    header = {
+        "frequency": r"\*\*" + query + r"\*\*: frequency = ([\d,]+), relative = ",
+        "lemma_forms": r"Lemma '" + query + r"' — total frequency: ([\d,]+)\n",
+        "concordance": r"Concordance for '" + query + r"' — (\d+) lines",
+        "collocations": r"Collocations for '" + query + r"' — (\d+) results",
+    }.get(mode) if isinstance(mode, str) else None
+    found = _line(header, text) if header else None
+    if found:
+        count = _number(found.group(1))
+        return _counted(1 if count > 0 else 0) if mode in {"frequency", "lemma_forms"} else _counted(count)
     # Current outage line, and the failure lines older servers recorded: a
     # failed query is not a zero-frequency or no-results finding.
     if _line(r"(?:GRAC \(uacorpus\.org\) is unavailable for '|GRAC (?:lemma )?query failed for:)", text):
@@ -652,6 +667,40 @@ def classify_outcome(tool: str, status: str, result: str, *, arguments: dict[str
     if _not_performed(tool, parsed, arguments):
         return _facts("error", reason="not_performed")
     return rule(text, parsed, arguments)
+
+
+# Named-value filter arguments the Sources server resolves before answering a
+# miss (#13469). A server that resolves them stamps FILTERS_RESOLVED into the
+# facts it stores; a miss recorded without that stamp may come from an older
+# server that answered an unknown filter with its ordinary miss text.
+FILTER_ARGUMENTS: dict[str, tuple[str, ...]] = {
+    "search_text": ("subject", "source_file"),
+    "search_slovnyk_me": ("dictionaries",),
+    "search_ua_gec_errors": ("tag_filter",),
+    "search_resources": ("level", "module"),
+    "verify_quote": ("author",),
+    "verify_word": ("pos_filter",),
+    "verify_words": ("pos_filter",),
+    "inspect_word": ("pos_filter",),
+    "inspect_words": ("pos_filter",),
+    "query_grac": ("mode",),
+}
+FILTERS_RESOLVED = "filters_resolved"
+
+
+def unattested_filtered_miss(record: Any) -> bool:
+    """True for a stored miss under a named filter that its producer did not attest it resolved.
+
+    Replay (settle, the validator) must not accept such a miss as evidence of
+    absence: the filter may have named nothing.
+    """
+    if not isinstance(record, dict):
+        return False
+    tool, arguments, facts = record.get("tool"), record.get("arguments"), record.get("outcome_facts")
+    names = FILTER_ARGUMENTS.get(tool, ()) if isinstance(tool, str) else ()
+    if not isinstance(arguments, dict) or not any(arguments.get(name) not in (None, "", [], {}) for name in names):
+        return False
+    return not (isinstance(facts, dict) and facts.get(FILTERS_RESOLVED) is True)
 
 
 def search_outcome(status: str, facts: dict[str, Any]) -> str | None:

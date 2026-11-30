@@ -213,7 +213,9 @@ def _outcome_shown(outcome: str, record: dict[str, Any]) -> bool:
     if facts.get("unavailable"):
         return False
     if outcome == "no_hits":
-        return facts.get("hits") == 0
+        from scripts.review.receipts.outcomes import unattested_filtered_miss
+
+        return facts.get("hits") == 0 and not unattested_filtered_miss(record)
     if outcome == "hits_but_no_support":
         return (facts.get("hits") or 0) > 0
     return False

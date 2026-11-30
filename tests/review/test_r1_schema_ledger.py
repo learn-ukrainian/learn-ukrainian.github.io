@@ -980,7 +980,8 @@ TOOL_NO_RESULT_FIXTURES: list[tuple[str, str]] = [
         'Batch inspection: 1 words\n\n- **неслово** — NOT FOUND\n\nRaw payload:\n{"words": {"неслово": {"status": "NOT_FOUND"}}}',
     ),
     ("verify_stress", "неслово — not_found"),
-    ("query_grac", "**неслово**: frequency = 0, relative = 0.00 per million"),
+    # The header echoes the recorded query (`_record` records "placeholder").
+    ("query_grac", "**placeholder**: frequency = 0, relative = 0.00 per million"),
     ("query_r2u", "No r2u translation found for: 'неслово'"),
     (
         "query_sum20",

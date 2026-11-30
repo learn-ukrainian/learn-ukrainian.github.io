@@ -100,11 +100,13 @@ class World:
             snapshots={},
             status=status,
             result=result,
+            # Facts as the Sources recorder stores them, filter attestation included.
             outcome_facts={
                 "call_status": "ok",
                 "hits": hits,
                 "status": "hits_found" if hits else "no_hits",
                 "unavailable": False,
+                "filters_resolved": True,
             },
         )
 
