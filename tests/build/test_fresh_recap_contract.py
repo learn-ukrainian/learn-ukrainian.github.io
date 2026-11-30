@@ -506,6 +506,9 @@ def quoted_task_world(tmp_path, quote="село", *, slug="sample-slug"):
     lesson["inventory"]["phonetics"] = {"letters": list("село"), "sounds": []}
     plan = make_plan(lessons=[lesson], module=slug)
     pack = make_pack(texts=[make_text_record(1, "село")])
+    from tests.build.test_fresh_assemble import seed_publication_registry
+
+    seed_publication_registry(tmp_path)  # publication reads the build root's registry (#13494 item e)
     plans_dir, evidence_dir = tmp_path / "curriculum/l2-uk-en/lesson-plans/a1", tmp_path / "curriculum/l2-uk-en/evidence/a1"
     plans_dir.mkdir(parents=True)
     evidence_dir.mkdir(parents=True)

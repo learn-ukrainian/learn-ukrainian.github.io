@@ -152,12 +152,21 @@ def _excerpt_budget_gaps(
     examples = {rid: rec for rid, rec in pack_records.items() if record_list_map.get(rid) == "examples"}
     lesson = {"lessons": [plan_entry]}
     try:
+        if repo_root is not None:
+            # An explicit build root is the publication policy: both its files must hold even when this
+            # lesson prints nothing (#13494). An injected registry stands in for the root's own.
+            if source_registry is None:
+                publication.load_registry(repo_root=repo_root)
+            publication.load_owned_rights(repo_root)
+    except ValueError as exc:
+        return [Gap(step=first_step_id, need="publication_right", detail=str(exc))]
+    try:
         if not publication.plan_occurrences(lesson):
             return []
     except ValueError as exc:
         return [Gap(step=first_step_id, need="publication_right", detail=str(exc))]
     try:
-        registry = publication.load_registry() if source_registry is None else source_registry
+        registry = publication.load_registry(repo_root=repo_root) if source_registry is None else source_registry
     except ValueError as exc:
         return [Gap(step=first_step_id, need="publication_right", detail=str(exc))]
     lesson_key = str(plan_entry.get("n", 1))
@@ -291,7 +300,7 @@ def preflight_lesson(
                     if need == "quote":
                         for rid in matching_records:
                             try:
-                                publication.quote_attribution(pack_records[rid], source_registry)
+                                publication.quote_attribution(pack_records[rid], source_registry, repo_root=repo_root)
                             except ValueError as exc:
                                 gaps.append(Gap(step=step_id, need="publication_right", detail=str(exc)))
                             quote_records.setdefault(rid, step_id)

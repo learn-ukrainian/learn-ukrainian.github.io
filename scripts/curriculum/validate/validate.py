@@ -1272,6 +1272,7 @@ def _validate_plan_run(
             words_path=words_path,
             strict=strict,
             vesum_declared_unavailable=vesum_declared_unavailable,
+            repo_root=evidence_root(plan_path).parents[1],
         )
     registry_path = registry_path_for(plan_path)
     registry_failures: list[Outcome] = []

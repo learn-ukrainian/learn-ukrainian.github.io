@@ -82,6 +82,9 @@ def test_cli_subprocess_help(subcmd):
 
 def _build_synthetic_tree(root: Path) -> dict[str, Path]:
     """Helper to build a complete synthetic level tree with plans, locked pack, locked word store, and locks."""
+    from tests.build.test_fresh_assemble import seed_publication_registry
+
+    seed_publication_registry(root)  # publication reads the build root's registry (#13494 item e)
     plans_dir = root / "curriculum" / "l2-uk-en" / "lesson-plans" / "a1"
     plans_dir.mkdir(parents=True, exist_ok=True)
     ev_dir = root / "curriculum" / "l2-uk-en" / "evidence" / "a1"
