@@ -39,7 +39,7 @@ By the end, you can:
 
 **Я Ю Є Ї** — the four special vowel letters.
 
-Earlier lessons introduced basic vowel letters. Here you only need the quick review
+Module 2 already introduced these letters. Here you only need the quick review
 that makes **ь** and apostrophe readable.
 
 Use this reading guide:
@@ -206,6 +206,7 @@ Check that you can do these things:
 Use the signs as reading instructions, not decorations. Before moving on,
 choose one word from each contrast and do a final sign check: name the sign,
 state its effect, then read the word.
+
 
 ## Далі
 

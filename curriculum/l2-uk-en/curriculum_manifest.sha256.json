@@ -418,7 +418,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml",
-      "sha256": "c3795b9cd1db6c601fd72fd164bd4363bd350baf498a7c263364cf1ac9b14050"
+      "sha256": "45a800bd260af717339ff2d66818962375e3af6fac4cb0e3cb6c811aa2827761"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/my-family/module.md",
@@ -578,11 +578,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/special-signs/activities.yaml",
-      "sha256": "5fe52a747c4709b2d9cc0bd9be88bd8c4346f1c2c2e3d78dac7a0f02d41a8092"
+      "sha256": "ae917bd9e5e0ee7f84e9a198f17dbf246ebde79ede52c5c15fa2a9d5949a2f60"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/special-signs/module.md",
-      "sha256": "fdd0721e7c538697d59d2a67bf5af278d9873b4eebc8f66b37145ba02c4ff7fe"
+      "sha256": "9c969b2d4ec2b0f006cf15214568b20d59abebd5bc0453f5d7f316c691e0e399"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/special-signs/resources.yaml",
@@ -610,7 +610,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/things-have-gender/activities.yaml",
-      "sha256": "2436e7e25cd990e5e99be24929190cfb61e2efe2d56378bc0814a18029a7b614"
+      "sha256": "3fefe52e4a4cad3a3f72530bf10b2608b1eab40e1da90977217355ef54e04df5"
     },
     {
       "path": "curriculum/l2-uk-en/a1-v1/things-have-gender/module.md",
@@ -13842,7 +13842,7 @@
     },
     {
       "path": "site/src/content/docs/a1-v1/my-family.mdx",
-      "sha256": "e4f293cd77fbaf19185a9bc26e7be6338c0723437e666f50cf117aa5cb514bcb"
+      "sha256": "5e323e106ec98ac9e74475a36e2915a3692c711173a08b54e6f8e59b9612aac5"
     },
     {
       "path": "site/src/content/docs/a1-v1/my-morning.mdx",
@@ -13882,7 +13882,7 @@
     },
     {
       "path": "site/src/content/docs/a1-v1/special-signs.mdx",
-      "sha256": "cd1eb708f7692d4fecd16d5062452bb8fbf0cc97d88d9c2684b9ffc3ede0e5e9"
+      "sha256": "65cab8ca4e5191bdf56078d8000752be48753e4d8723e36f617b43147fd11e9f"
     },
     {
       "path": "site/src/content/docs/a1-v1/stress-and-melody.mdx",
@@ -13890,7 +13890,7 @@
     },
     {
       "path": "site/src/content/docs/a1-v1/things-have-gender.mdx",
-      "sha256": "5bbe55e65eb071963ed5af40556ca556f04ccc0818849faa4472fa546ca7c76e"
+      "sha256": "04dd2cc34dabba82ad8d0dd61772f7312f9daf264edd6163658d6177cdbd332d"
     },
     {
       "path": "site/src/content/docs/a1-v1/this-and-that.mdx",

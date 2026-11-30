@@ -1,585 +1,537 @@
+---
 inline:
-- id: act-1
-  type: quiz
-  title: Хто чи що? — Who or what?
-  instruction: Обери́ пита́ння або́ займе́нник, що підхо́дить до іме́нника. — Choose
-    the question or pronoun that fits the noun.
-  items:
-  - prompt: та́то (dad)
-    options:
-    - text: Хто це?
-      correct: true
-    - text: Що це?
-      correct: false
-    - text: Воно́?
-      correct: false
-    explanation: Та́то — це на́зва люди́ни, тому́ запи́туємо «Хто це?». — "Та́то"
-      is a person word, so ask "Хто це?".
-  - prompt: стіл (table)
-    options:
-    - text: Що це?
-      correct: true
-    - text: Хто це?
-      correct: false
-    - text: Вона́?
-      correct: false
-    explanation: Стіл — це на́зва предме́та, тому́ запи́туємо «Що це?». — "Стіл" is
-      a thing word, so ask "Що це?".
-  - prompt: сестра́ (sister)
-    options:
-    - text: вона́
-      correct: true
-    - text: він
-      correct: false
-    - text: воно́
-      correct: false
-    explanation: Сестра́ — жіно́чого ро́ду (вона́). — "Сестра́" is feminine (вона́).
-  - prompt: брат (brother)
-    options:
-    - text: він
-      correct: true
-    - text: вона́
-      correct: false
-    - text: воно́
-      correct: false
-    explanation: Брат — чолові́чого ро́ду (він). — "Брат" is masculine (він).
-  - prompt: кни́га (book)
-    options:
-    - text: вона́
-      correct: true
-    - text: він
-      correct: false
-    - text: воно́
-      correct: false
-    explanation: Кни́га — жіно́чого ро́ду (вона́). — "Кни́га" is feminine (вона́).
-  - prompt: вікно́ (window)
-    options:
-    - text: воно́
-      correct: true
-    - text: вона́
-      correct: false
-    - text: він
-      correct: false
-    explanation: Вікно́ — сере́днього ро́ду (воно́). — "Вікно́" is neuter (воно́).
-- id: act-2
-  type: group-sort
-  title: Сорту́й предме́ти за ро́дом — Sort objects by gender
-  instruction: 'Розподілі́ть іме́нники за ро́дом: він, вона́ чи воно́. — Sort each
-    noun by its safest A1 gender phrase.'
-  groups:
-  - label: він / мій (masculine)
+  - id: act-1
+    type: quiz
+    title: Хто чи що?
+    instruction: Choose the question or pronoun that fits the noun.
     items:
-    - стіл
-    - стіле́ць
-    - телефо́н
-    - комп'ю́тер
-  - label: вона́ / моя́ (feminine)
+      - prompt: тато
+        options:
+          - text: Хто це?
+            correct: true
+          - text: Що це?
+            correct: false
+          - text: Воно?
+            correct: false
+        explanation: Тато is a person word, so ask Хто це?
+      - prompt: стіл
+        options:
+          - text: Що це?
+            correct: true
+          - text: Хто це?
+            correct: false
+          - text: Вона?
+            correct: false
+        explanation: Стіл is a thing word, so ask Що це?
+      - prompt: сестра
+        options:
+          - text: вона
+            correct: true
+          - text: він
+            correct: false
+          - text: воно
+            correct: false
+        explanation: Сестра is feminine.
+      - prompt: брат
+        options:
+          - text: він
+            correct: true
+          - text: вона
+            correct: false
+          - text: воно
+            correct: false
+        explanation: Брат is masculine.
+      - prompt: книга
+        options:
+          - text: вона
+            correct: true
+          - text: він
+            correct: false
+          - text: воно
+            correct: false
+        explanation: Книга is feminine.
+      - prompt: вікно
+        options:
+          - text: воно
+            correct: true
+          - text: вона
+            correct: false
+          - text: він
+            correct: false
+        explanation: Вікно is neuter.
+  - id: act-2
+    type: group-sort
+    title: Сортуй предмети за родом
+    instruction: Sort each noun by its safest A1 gender phrase.
+    groups:
+      - label: він / мій
+        items:
+          - стіл
+          - стілець
+          - телефон
+          - комп'ютер
+      - label: вона / моя
+        items:
+          - книга
+          - кімната
+          - лампа
+          - ручка
+      - label: воно / моє
+        items:
+          - вікно
+          - ліжко
+          - крісло
+          - дзеркало
+  - id: act-3
+    type: quiz
+    title: Він, вона чи воно?
+    instruction: Choose the Ukrainian gender-test word.
     items:
-    - кни́га
-    - кімна́та
-    - ла́мпа
-    - ру́чка
-  - label: воно́ / моє́ (neuter)
+      - prompt: стіл
+        options:
+          - text: він
+            correct: true
+          - text: вона
+            correct: false
+          - text: воно
+            correct: false
+        explanation: Стіл ends in a consonant and is masculine.
+      - prompt: книга
+        options:
+          - text: вона
+            correct: true
+          - text: він
+            correct: false
+          - text: воно
+            correct: false
+        explanation: Книга is feminine.
+      - prompt: вікно
+        options:
+          - text: воно
+            correct: true
+          - text: він
+            correct: false
+          - text: вона
+            correct: false
+        explanation: Вікно is neuter.
+      - prompt: телефон
+        options:
+          - text: він
+            correct: true
+          - text: вона
+            correct: false
+          - text: воно
+            correct: false
+        explanation: Телефон is masculine.
+      - prompt: лампа
+        options:
+          - text: вона
+            correct: true
+          - text: воно
+            correct: false
+          - text: він
+            correct: false
+        explanation: Лампа is feminine.
+      - prompt: ліжко
+        options:
+          - text: воно
+            correct: true
+          - text: вона
+            correct: false
+          - text: він
+            correct: false
+        explanation: Ліжко is neuter.
+      - prompt: тато
+        options:
+          - text: він
+            correct: true
+          - text: воно
+            correct: false
+          - text: вона
+            correct: false
+        explanation: Тато is masculine because it names a male person.
+      - prompt: Микола
+        options:
+          - text: він
+            correct: true
+          - text: вона
+            correct: false
+          - text: воно
+            correct: false
+        explanation: Микола is a masculine name.
+  - id: act-5
+    type: quiz
+    title: Закінчення підказує рід
+    instruction: Choose the usual gender signal from the noun ending.
     items:
-    - вікно́
-    - лі́жко
-    - крі́сло
-    - дзе́ркало
-- id: act-3
-  type: quiz
-  title: Він, вона́ чи воно́? — Masculine, feminine, or neuter?
-  instruction: Обери́ украї́нський займе́нник для переві́рки ро́ду. — Choose the Ukrainian
-    gender-test word.
-  items:
-  - prompt: стіл (table)
-    options:
-    - text: він
-      correct: true
-    - text: вона́
-      correct: false
-    - text: воно́
-      correct: false
-    explanation: Стіл закі́нчується на при́голосний і нале́жить до чолові́чого ро́ду.
-      — "Стіл" ends in a consonant and is masculine.
-  - prompt: кни́га (book)
-    options:
-    - text: вона́
-      correct: true
-    - text: він
-      correct: false
-    - text: воно́
-      correct: false
-    explanation: Кни́га закі́нчується на -а і нале́жить до жіно́чого ро́ду. — "Кни́га"
-      ends in -а and is feminine.
-  - prompt: вікно́ (window)
-    options:
-    - text: воно́
-      correct: true
-    - text: він
-      correct: false
-    - text: вона́
-      correct: false
-    explanation: Вікно́ закі́нчується на -о і нале́жить до сере́днього ро́ду. — "Вікно́"
-      ends in -о and is neuter.
-  - prompt: ба́тько (father)
-    options:
-    - text: він
-      correct: true
-    - text: вона́
-      correct: false
-    - text: воно́
-      correct: false
-    explanation: Ба́тько — чолові́чого ро́ду, бо назива́є чолові́ка. — "Ба́тько" is
-      masculine because it names a male person.
-  - prompt: сестра́ (sister)
-    options:
-    - text: вона́
-      correct: true
-    - text: воно́
-      correct: false
-    - text: він
-      correct: false
-    explanation: Сестра́ нале́жить до жіно́чого ро́ду. — "Сестра́" is feminine.
-  - prompt: мі́сто (city)
-    options:
-    - text: воно́
-      correct: true
-    - text: вона́
-      correct: false
-    - text: він
-      correct: false
-    explanation: Мі́сто закі́нчується на -о і нале́жить до сере́днього ро́ду. — "Мі́сто"
-      is neuter.
-  - prompt: та́то (dad)
-    options:
-    - text: він
-      correct: true
-    - text: воно́
-      correct: false
-    - text: вона́
-      correct: false
-    explanation: Та́то — чолові́чого ро́ду, бо назива́є чолові́ка. — "Та́то" is masculine
-      because it names a male person.
-  - prompt: "Мико́ла (Mykola)"
-    options:
-    - text: він
-      correct: true
-    - text: вона́
-      correct: false
-    - text: воно́
-      correct: false
-    explanation: Мико́ла — чолові́че ім'я́. — "Мико́ла" is a masculine name.
-- id: act-5
-  type: quiz
-  title: Закі́нчення підка́зує рід — The ending hints at the gender
-  instruction: Обери́ прави́льний рід за закі́нченням іме́нника. — Choose the usual
-    gender signal from the noun ending.
-  items:
-  - prompt: "стіл"
-    options:
-    - text: він / мій
-      correct: true
-    - text: вона́ / моя́
-      correct: false
-    - text: воно́ / моє́
-      correct: false
-    explanation: Чітке́ закі́нчення на при́голосний — це звича́йно чолові́чий рід
-      (він / мій). — A clear consonant ending is usually masculine.
-  - prompt: "брат"
-    options:
-    - text: він / мій
-      correct: true
-    - text: вона́ / моя́
-      correct: false
-    - text: воно́ / моє́
-      correct: false
-    explanation: «Брат» закі́нчується на при́голосний і є чолові́чим ро́дом (він /
-      мій). — "Брат" ends in a consonant and is masculine.
-  - prompt: "кни́га"
-    options:
-    - text: вона́ / моя́
-      correct: true
-    - text: він / мій
-      correct: false
-    - text: воно́ / моє́
-      correct: false
-    explanation: Чітке́ закі́нчення на -а — це звича́йно жіно́чий рід (вона́ / моя́).
-      — A clear -а ending is usually feminine.
-  - prompt: "сестра́"
-    options:
-    - text: вона́ / моя́
-      correct: true
-    - text: він / мій
-      correct: false
-    - text: воно́ / моє́
-      correct: false
-    explanation: «Сестра́» закі́нчується на -а і є жіно́чим ро́дом (вона́ / моя́).
-      — "Сестра́" ends in -а and is feminine.
-  - prompt: "вікно́"
-    options:
-    - text: воно́ / моє́
-      correct: true
-    - text: він / мій
-      correct: false
-    - text: вона́ / моя́
-      correct: false
-    explanation: Чітке́ закі́нчення на -о — це звича́йно сере́дній рід (воно́ / моє́).
-      — A clear -о ending is usually neuter.
-  - prompt: "мі́сто"
-    options:
-    - text: воно́ / моє́
-      correct: true
-    - text: вона́ / моя́
-      correct: false
-    - text: він / мій
-      correct: false
-    explanation: «Мі́сто» закі́нчується на -о і є сере́днім ро́дом (воно́ / моє́).
-      — "Мі́сто" ends in -о and is neuter.
-- id: act-4
-  type: fill-in
-  title: Мій предме́т — My object
-  instruction: Обері́ть мій, моя́ чи моє́. — Choose мій, моя́, or моє́.
-  items:
-  - sentence: Це ___ стіл.
-    answer: мій
-    options:
-    - мій
-    - моя́
-    - моє́
-    explanation: Стіл — чолові́чий рід (Це мій стіл). — "Стіл" is masculine (Це мій
-      стіл).
-  - sentence: Це ___ кни́га.
-    answer: моя́
-    options:
-    - моя́
-    - мій
-    - моє́
-    explanation: Кни́га — жіно́чий рід (Це моя́ кни́га). — "Кни́га" is feminine (Це
-      моя́ кни́га).
-  - sentence: Це ___ вікно́.
-    answer: моє́
-    options:
-    - моє́
-    - мій
-    - моя́
-    explanation: Вікно́ — сере́дній рід (Це моє́ вікно́). — "Вікно́" is neuter (Це
-      моє́ вікно́).
-  - sentence: Це ___ кімна́та.
-    answer: моя́
-    options:
-    - моя́
-    - мій
-    - моє́
-    explanation: Кімна́та — жіно́чий рід (Це моя́ кімна́та). — "Кімна́та" is feminine
-      (Це моя́ кімна́та).
-  - sentence: Це ___ лі́жко.
-    answer: моє́
-    options:
-    - моє́
-    - моя́
-    - мій
-    explanation: Лі́жко — сере́дній рід (Це моє́ лі́жко). — "Лі́жко" is neuter (Це
-      моє́ лі́жко).
-  - sentence: Це ___ телефо́н.
-    answer: мій
-    options:
-    - мій
-    - моя́
-    - моє́
-    explanation: Телефо́н — чолові́чий рід (Це мій телефо́н). — "Телефо́н" is masculine
-      (Це мій телефо́н).
-  - sentence: Це ___ ру́чка.
-    answer: моя́
-    options:
-    - моя́
-    - мій
-    - моє́
-    explanation: Ру́чка — жіно́чий рід (Це моя́ ру́чка). — "Ру́чка" is feminine (Це
-      моя́ ру́чка).
-  - sentence: Це ___ фо́то.
-    answer: моє́
-    options:
-    - моє́
-    - моя́
-    - мій
-    explanation: Фо́то — сере́дній рід (Це моє́ фо́то). — "Фо́то" is neuter (Це моє́
-      фо́то).
-- id: act-9
-  type: quiz
-  title: Форми назв людей — Forms of words for people
-  instruction: Обери правильну форму назви людини. — Choose the correct form of the word for a person.
-  items:
-  - prompt: Це Олена. Обери речення про неї.
-    options:
-    - text: Вона́ вчи́телька.
-      correct: true
-    - text: Вона́ вчи́тельку.
-      correct: false
-    - text: Воно́ вчи́телька.
-      correct: false
-    explanation: Вона вчителька uses the nominative profession noun and refers to Олена. Вчительку is accusative; воно does not refer to her.
-  - prompt: Це Олена. Обери речення про неї.
-    options:
-    - text: Вона́ лі́карка.
-      correct: true
-    - text: Вона́ лі́карку.
-      correct: false
-    - text: Він лі́карка.
-      correct: false
-    explanation: Use Вона лікарка for Олена. Лікарку is accusative; він does not refer to Олена.
-  - prompt: He is a student.
-    options:
-    - text: Він студе́нт.
-      correct: true
-    - text: Він студе́нтка.
-      correct: false
-    - text: Вона́ студе́нт.
-      correct: false
-    explanation: Студе́нт — це чолові́ча фо́рма. — "Студе́нт" is the masculine form.
-  - prompt: Це Олена. Обери речення про неї.
-    options:
-    - text: Вона́ акто́рка.
-      correct: true
-    - text: Вона́ акто́рку.
-      correct: false
-    - text: Воно́ акто́рка.
-      correct: false
-    explanation: Вона акторка uses the nominative profession noun. Акторку is accusative; воно does not refer to Олена.
+      - prompt: стіл
+        options:
+          - text: він / мій
+            correct: true
+          - text: вона / моя
+            correct: false
+          - text: воно / моє
+            correct: false
+        explanation: A clear consonant ending is usually masculine.
+      - prompt: телефон
+        options:
+          - text: він / мій
+            correct: true
+          - text: вона / моя
+            correct: false
+          - text: воно / моє
+            correct: false
+        explanation: Телефон is masculine in this A1 pattern.
+      - prompt: книга
+        options:
+          - text: вона / моя
+            correct: true
+          - text: він / мій
+            correct: false
+          - text: воно / моє
+            correct: false
+        explanation: A clear -а ending is usually feminine.
+      - prompt: кімната
+        options:
+          - text: вона / моя
+            correct: true
+          - text: він / мій
+            correct: false
+          - text: воно / моє
+            correct: false
+        explanation: Кімната is feminine in this A1 pattern.
+      - prompt: вікно
+        options:
+          - text: воно / моє
+            correct: true
+          - text: він / мій
+            correct: false
+          - text: вона / моя
+            correct: false
+        explanation: A clear -о ending is usually neuter.
+      - prompt: ліжко
+        options:
+          - text: воно / моє
+            correct: true
+          - text: вона / моя
+            correct: false
+          - text: він / мій
+            correct: false
+        explanation: Ліжко is neuter in this A1 pattern.
+  - id: act-4
+    type: fill-in
+    title: Мій предмет
+    instruction: Choose мій, моя, or моє.
+    items:
+      - sentence: Це ___ стіл.
+        answer: мій
+        options:
+          - мій
+          - моя
+          - моє
+        explanation: Стіл is masculine.
+      - sentence: Це ___ книга.
+        answer: моя
+        options:
+          - моя
+          - мій
+          - моє
+        explanation: Книга is feminine.
+      - sentence: Це ___ вікно.
+        answer: моє
+        options:
+          - моє
+          - мій
+          - моя
+        explanation: Вікно is neuter.
+      - sentence: Це ___ кімната.
+        answer: моя
+        options:
+          - моя
+          - мій
+          - моє
+        explanation: Кімната is feminine.
+      - sentence: Це ___ ліжко.
+        answer: моє
+        options:
+          - моє
+          - моя
+          - мій
+        explanation: Ліжко is neuter.
+      - sentence: Це ___ телефон.
+        answer: мій
+        options:
+          - мій
+          - моя
+          - моє
+        explanation: Телефон is masculine.
+      - sentence: Це ___ ручка.
+        answer: моя
+        options:
+          - моя
+          - мій
+          - моє
+        explanation: Ручка is feminine.
+      - sentence: Це ___ фото.
+        answer: моє
+        options:
+          - моє
+          - моя
+          - мій
+        explanation: Фото is neuter in this lesson.
+  - id: act-9
+    type: quiz
+    title: Форми назв людей
+    instruction: Choose the correct form of the word for a person.
+    items:
+      - prompt: Це Олена. Обери речення про неї.
+        options:
+          - text: Вона вчителька.
+            correct: true
+          - text: Вона вчительку.
+            correct: false
+          - text: Воно вчителька.
+            correct: false
+        explanation: Вона вчителька uses the nominative profession noun and refers to Олена. Вчительку is accusative; воно does not refer to her.
+      - prompt: Це Олена. Обери речення про неї.
+        options:
+          - text: Вона лікарка.
+            correct: true
+          - text: Вона лікарку.
+            correct: false
+          - text: Він лікарка.
+            correct: false
+        explanation: Use Вона лікарка for Олена. Лікарку is accusative; він does not refer to Олена.
+      - prompt: He is a student.
+        options:
+          - text: Він студент.
+            correct: true
+          - text: Він студентка.
+            correct: false
+          - text: Вона студент.
+            correct: false
+        explanation: Студент is the masculine form.
+      - prompt: Це Олена. Обери речення про неї.
+        options:
+          - text: Вона акторка.
+            correct: true
+          - text: Вона акторку.
+            correct: false
+          - text: Воно акторка.
+            correct: false
+        explanation: Вона акторка uses the nominative profession noun. Акторку is accusative; воно does not refer to Олена.
 workbook:
-- id: act-w1
-  type: group-sort
-  title: Сорту́й за ро́дом — Sort by gender
-  instruction: Розподілі́ть іме́нники за озна́кою ро́ду. — Sort each noun by its A1
-    gender signal.
-  groups:
-  - label: він / мій (masculine)
+  - type: group-sort
+    title: Сортуй за родом
+    instruction: Sort each noun by its A1 gender signal.
+    groups:
+      - label: він / мій
+        items:
+          - стіл
+          - телефон
+          - зошит
+          - ключ
+          - тато
+      - label: вона / моя
+        items:
+          - книга
+          - лампа
+          - кімната
+          - ручка
+          - сестра
+      - label: воно / моє
+        items:
+          - вікно
+          - ліжко
+          - крісло
+          - дзеркало
+          - фото
+  - type: match-up
+    title: Слова для кімнати й сумки
+    instruction: Match each Ukrainian noun with its English cue.
+    pairs:
+      - left: стіл
+        right: table
+      - left: книга
+        right: book
+      - left: вікно
+        right: window
+      - left: кімната
+        right: room
+      - left: ліжко
+        right: bed
+      - left: телефон
+        right: phone
+      - left: ручка
+        right: pen
+      - left: зошит
+        right: notebook
+  - type: fill-in
+    title: У мене є предмети
+    instruction: Complete the object sentence.
     items:
-    - стіл
-    - телефо́н
-    - зо́шит
-    - ключ
-    - та́то
-  - label: вона́ / моя́ (feminine)
+      - sentence: ___ мене є стіл.
+        answer: У
+        options:
+          - У
+          - Це
+          - Хто
+        explanation: У мене є... is the I-have phrase.
+      - sentence: У мене ___ книга.
+        answer: є
+        options:
+          - є
+          - звати
+          - мій
+        explanation: У мене є... stays as one phrase.
+      - sentence: У ___ є телефон?
+        answer: тебе
+        options:
+          - тебе
+          - ми
+          - мій
+        explanation: У тебе є...? asks one familiar person.
+      - sentence: У кімнаті темно. У мене є ___, але воно маленьке.
+        answer: вікно
+        options:
+          - вікно
+          - він
+          - моя
+        explanation: Вікно agrees with воно маленьке. Він is masculine; моя is feminine and needs a noun.
+      - sentence: Де стіл? ___ тут.
+        answer: Він
+        options:
+          - Він
+          - Вона
+          - Воно
+        explanation: Стіл is masculine, so use він.
+      - sentence: Де книга? ___ тут.
+        answer: Вона
+        options:
+          - Вона
+          - Він
+          - Воно
+        explanation: Книга is feminine, so use вона.
+      - sentence: Де вікно? ___ там.
+        answer: Воно
+        options:
+          - Воно
+          - Вона
+          - Він
+        explanation: Вікно is neuter, so use воно.
+  - type: quiz
+    title: Виправ пастки роду
+    instruction: Choose the correct Ukrainian version of each line.
     items:
-    - кни́га
-    - ла́мпа
-    - кімна́та
-    - ру́чка
-    - сестра́
-  - label: воно́ / моє́ (neuter)
+      - prompt: 'Choose the correct Ukrainian version: Моя книга, мій ручка.'
+        options:
+          - text: Моя книга, моя ручка.
+            correct: true
+          - text: Моя книга, моє ручка.
+            correct: false
+        explanation: The possessive follows the nouns книга and ручка, not the speaker.
+      - prompt: 'Choose the correct Ukrainian version: Мій книга тут.'
+        options:
+          - text: Моя книга тут.
+            correct: true
+          - text: Мій книга тут.
+            correct: false
+        explanation: Книга is feminine, so use моя.
+      - prompt: 'Choose the correct Ukrainian version: Мій ручка там.'
+        options:
+          - text: Моя ручка там.
+            correct: true
+          - text: Мій ручка там.
+            correct: false
+        explanation: Ручка is feminine, so use моя.
+      - prompt: 'Choose the correct Ukrainian version: Де стіл? — Воно там. (Where is the table? — It is there.)'
+        options:
+          - text: Де стіл? — Він там.
+            correct: true
+          - text: Де стіл? — Воно там.
+            correct: false
+        explanation: Стіл is masculine, so the pronoun is він.
+      - prompt: 'Choose the correct Ukrainian version: Це моя тато.'
+        options:
+          - text: Це мій тато.
+            correct: true
+          - text: Це моя тато.
+            correct: false
+        explanation: Тато is masculine.
+      - prompt: 'Choose the correct Ukrainian version: Вона Микола.'
+        options:
+          - text: Він Микола.
+            correct: true
+          - text: Вона Микола.
+            correct: false
+        explanation: Микола is a masculine name.
+      - prompt: 'Choose the correct Ukrainian version: Моє собака дуже гарний.'
+        options:
+          - text: Мій собака дуже гарний.
+            correct: true
+          - text: Моє собака дуже гарний.
+            correct: false
+        explanation: Собака can be masculine or feminine. Мій собака дуже гарний and Моя собака дуже гарна are both valid; neuter моє does not agree with собака.
+      - prompt: 'Choose the correct Ukrainian version: Я є студента.'
+        options:
+          - text: Я студент.
+            correct: true
+          - text: Я є студента.
+            correct: false
+        explanation: Студент is nominative here; студента is an oblique case. Є may be present or omitted.
+      - prompt: 'Choose the correct Ukrainian version: Мені звати Джон.'
+        options:
+          - text: Мене звати Джон.
+            correct: true
+          - text: Мені звати Джон.
+            correct: false
+        explanation: 'Use Мене звати Джон. The person named is the object of звати: мене fits; dative мені does not. A grammatical sentence with є is not an error.'
+  - type: quiz
+    title: Перевірка роду
+    instruction: Choose the Ukrainian gender-test word. These are diagnostic props, not new active vocabulary.
     items:
-    - вікно́
-    - лі́жко
-    - крі́сло
-    - дзе́ркало
-    - фо́то
-- id: act-w2
-  type: match-up
-  title: Слова́ для кімна́ти й су́мки — Words for the room and bag
-  instruction: З'єдна́йте украї́нський іме́нник з англі́йським перекла́дом. — Match
-    each Ukrainian noun with its English cue.
-  pairs:
-  - left: стіл
-    right: table
-  - left: кни́га
-    right: book
-  - left: вікно́
-    right: window
-  - left: кімна́та
-    right: room
-  - left: лі́жко
-    right: bed
-  - left: телефо́н
-    right: phone
-  - left: ру́чка
-    right: pen
-  - left: зо́шит
-    right: notebook
-- id: act-w3
-  type: fill-in
-  title: У мене́ є предме́ти — I have objects
-  instruction: Допо́вніть ре́чення про предме́ти. — Complete the object sentence.
-  items:
-  - sentence: ___ мене́ є стіл.
-    answer: У
-    options:
-    - У
-    - Це
-    - Хто
-    explanation: Констру́кція «У мене́ є...» — фра́за «у мене є». — "У мене́ є..."
-      is the I-have phrase.
-  - sentence: У мене́ ___ кни́га.
-    answer: є
-    options:
-    - є
-    - зва́ти
-    - "мій"
-    explanation: Фра́за «У мене́ є...» вжива́ється ра́зом. — "У мене́ є..." stays
-      as one phrase.
-  - sentence: У ___ є телефо́н?
-    answer: тебе́
-    options:
-    - тебе́
-    - "ми"
-    - мій
-    explanation: Запита́ння «У тебе́ є...?» зверта́ється до одніє́ї люди́ни. — "У
-      тебе́ є...?" asks one familiar person.
-  - sentence: "У кімнаті темно. У мене́ є ___, але воно маленьке."
-    answer: вікно́
-    options:
-    - вікно́
-    - він
-    - моя́
-    explanation: "Вікно agrees with воно маленьке. Він is masculine; моя is feminine and needs a noun."
-  - sentence: Де стіл? ___ тут.
-    answer: Він
-    options:
-    - Він
-    - Вона́
-    - Воно́
-    explanation: Стіл — чолові́чий рід, тому́ вжива́ємо «він». — "Стіл" is masculine,
-      so use "він".
-  - sentence: Де кни́га? ___ тут.
-    answer: Вона́
-    options:
-    - Вона́
-    - Він
-    - Воно́
-    explanation: Кни́га — жіно́чий рід, тому́ вжива́ємо «вона́». — "Кни́га" is feminine,
-      so use "вона́".
-  - sentence: Де вікно́? ___ там.
-    answer: Воно́
-    options:
-    - Воно́
-    - Вона́
-    - Він
-    explanation: Вікно́ — сере́дній рід, тому́ вжива́ємо «воно́». — "Вікно́" is neuter,
-      so use "воно́".
-- id: act-w4
-  type: quiz
-  title: Ви́прав па́стки ро́ду — Fix the gender traps
-  instruction: Choose the correct Ukrainian version of each line.
-  items:
-  - prompt: 'Choose the correct Ukrainian version: Моя́ кни́га, мій ру́чка.'
-    options:
-    - text: Моя́ кни́га, моя́ ру́чка.
-      correct: true
-    - text: Моя́ кни́га, моє́ ру́чка.
-      correct: false
-    explanation: Присві́йний займе́нник узго́джується з іме́нником (кни́га, ру́чка), а не з мо́вцем. — The possessive follows the nouns кни́га and ру́чка, not the speaker.
-  - prompt: 'Choose the correct Ukrainian version: Мій кни́га тут.'
-    options:
-    - text: Моя́ кни́га тут.
-      correct: true
-    - text: Мій кни́га тут.
-      correct: false
-    explanation: Кни́га — жіно́чий рід, тому́ «моя́ кни́га». — "Кни́га" is feminine, so use "моя́".
-  - prompt: 'Choose the correct Ukrainian version: Мій ру́чка там.'
-    options:
-    - text: Моя́ ру́чка там.
-      correct: true
-    - text: Мій ру́чка там.
-      correct: false
-    explanation: Ру́чка — жіно́чий рід, тому́ «моя́ ру́чка». — "Ру́чка" is feminine, so use "моя́".
-  - prompt: 'Choose the correct Ukrainian version: Де стіл? — Воно́ там. (Where is the table? — It is there.)'
-    options:
-    - text: Де стіл? — Він там.
-      correct: true
-    - text: Де стіл? — Воно́ там.
-      correct: false
-    explanation: Стіл — чолові́чий рід, тому́ вжива́ємо «він». — "Стіл" is masculine, so the pronoun is він.
-  - prompt: 'Choose the correct Ukrainian version: Це моя́ та́то.'
-    options:
-    - text: Це мій та́то.
-      correct: true
-    - text: Це моя́ та́то.
-      correct: false
-    explanation: Та́то — чолові́к, тому́ «мій та́то». — "Та́то" is masculine.
-  - prompt: 'Choose the correct Ukrainian version: Вона́ Мико́ла.'
-    options:
-    - text: Він Мико́ла.
-      correct: true
-    - text: Вона́ Мико́ла.
-      correct: false
-    explanation: Мико́ла — чолові́че ім'я́, тому́ «він». — "Мико́ла" is a masculine name.
-  - prompt: 'Choose the correct Ukrainian version: Моє собака дуже гарний.'
-    options:
-    - text: Мій соба́ка ду́же га́рний.
-      correct: true
-    - text: Моє собака дуже гарний.
-      correct: false
-    explanation: Собака can be masculine or feminine. Мій собака дуже гарний and Моя собака дуже гарна are both valid; neuter моє does not agree with собака.
-  - prompt: 'Choose the correct Ukrainian version: Я є студента.'
-    options:
-    - text: Я студе́нт.
-      correct: true
-    - text: Я є студента.
-      correct: false
-    explanation: Студент is nominative here; студента is an oblique case. Є may be present or omitted.
-  - prompt: 'Choose the correct Ukrainian version: Мені звати Джон.'
-    options:
-    - text: Мене́ зва́ти Джон.
-      correct: true
-    - text: Мені звати Джон.
-      correct: false
-    explanation: 'Use Мене звати Джон. The person named is the object of звати: мене fits; dative мені does not. A grammatical sentence with є is not an error.'
-- id: act-w5
-  type: quiz
-  title: Переві́рка ро́ду — Gender check
-  instruction: Обері́ть прави́льний займе́нник для переві́рки ро́ду. — Choose the
-    Ukrainian gender-test word. These are diagnostic props, not new active vocabulary.
-  items:
-  - prompt: Яки́й у мене́ си́льний біль у плечі́! — What severe pain I have in my
-      shoulder!
-    options:
-    - text: він
-      correct: true
-    - text: вона́
-      correct: false
-    - text: воно́
-      correct: false
-    explanation: Біль в украї́нській мо́ві — чолові́чого ро́ду (він). — "Біль" is
-      masculine in Ukrainian.
-  - prompt: Украї́нський степ широ́кий і ві́тряний. — The Ukrainian steppe is wide
-      and windy.
-    options:
-    - text: він
-      correct: true
-    - text: вона́
-      correct: false
-    - text: воно́
-      correct: false
-    explanation: Степ в украї́нській мо́ві — чолові́чого ро́ду (він). — "Степ" is
-      masculine in Ukrainian.
-  - prompt: Цей ро́зпис на стіні́ — робо́та украї́нського худо́жника. — This mural
-      on the wall is the work of a Ukrainian artist.
-    options:
-    - text: він
-      correct: true
-    - text: вона́
-      correct: false
-    - text: воно́
-      correct: false
-    explanation: Ро́зпис в украї́нській мо́ві — чолові́чого ро́ду (він). — "Ро́зпис"
-      is masculine in Ukrainian.
-  - prompt: Да́вній літо́пис розповіда́є про Ки́ївську Русь. — An ancient chronicle
-      tells about Kyivan Rus.
-    options:
-    - text: він
-      correct: true
-    - text: вона́
-      correct: false
-    - text: воно́
-      correct: false
-    explanation: Літо́пис в украї́нській мо́ві — чолові́чого ро́ду (він). — "Літо́пис"
-      is masculine in Ukrainian.
-  - prompt: 'Кни́жне / урочи́сте: у дале́ку путь. — Bookish / solemn: on a long journey.'
-    options:
-    - text: вона́
-      correct: true
-    - text: він
-      correct: false
-    - text: воно́
-      correct: false
-    explanation: Путь у цьо́му ви́разі — жіно́чого ро́ду (вона́). — "Путь" is feminine
-      in this diagnostic expression.
+      - prompt: Який у мене сильний біль у плечі!
+        options:
+          - text: він
+            correct: true
+          - text: вона
+            correct: false
+          - text: воно
+            correct: false
+        explanation: Біль is masculine in Ukrainian.
+      - prompt: Український степ широкий і вітряний.
+        options:
+          - text: він
+            correct: true
+          - text: вона
+            correct: false
+          - text: воно
+            correct: false
+        explanation: Степ is masculine in Ukrainian.
+      - prompt: Цей розпис на стіні — робота українського художника.
+        options:
+          - text: він
+            correct: true
+          - text: вона
+            correct: false
+          - text: воно
+            correct: false
+        explanation: Розпис is masculine in Ukrainian.
+      - prompt: Давній літопис розповідає про Київську Русь.
+        options:
+          - text: він
+            correct: true
+          - text: вона
+            correct: false
+          - text: воно
+            correct: false
+        explanation: Літопис is masculine in Ukrainian.
+      - prompt: 'Книжне / урочисте: у далеку путь.'
+        options:
+          - text: вона
+            correct: true
+          - text: він
+            correct: false
+          - text: воно
+            correct: false
+        explanation: Путь is feminine in this diagnostic expression.
