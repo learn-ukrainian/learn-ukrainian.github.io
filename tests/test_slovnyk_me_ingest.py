@@ -296,6 +296,68 @@ def test_existing_live_cli_path_and_word_file_still_use_bounded_fetch(tmp_path, 
     assert "Skipping slovnyk.me/sum" in output.err
 
 
+def test_hashless_live_fetch_downgrades_a_full_hashed_dictionary_row(tmp_path, monkeypatch, capsys):
+    """Defect class: a hashless live fetch downgrades a full hashed dictionary row."""
+    cache = tmp_path / "cache"
+    write_cache(cache, snapshot())
+    db = tmp_path / "sources.db"
+    assert ingest.main([
+        "--cache-dir", str(cache), "--db", str(db), "--dict", "vts",
+        "--db-role", "staging", "--create-db",
+    ]) == 0
+    with sqlite3.connect(db) as conn:
+        full = conn.execute(
+            "SELECT text, content_sha256, cache_path FROM slovnyk_me_entries"
+        ).fetchone()
+        assert conn.execute(
+            "SELECT count(*) FROM slovnyk_me_entries_fts WHERE slovnyk_me_entries_fts MATCH 'source'"
+        ).fetchone()[0] == 1
+    assert full[1] and full[2] and len(full[0]) > 200
+
+    texts = {"fixture": "x" * 200, "other": "y" * 200}
+
+    def fetch(word, **kwargs):
+        row = snapshot(word)["lookups"]["vts"]
+        row["text"] = texts[word]
+        row["fetched_at"] = "2026-11-30T00:00:00+00:00"
+        return [row]
+
+    monkeypatch.setattr(ingest, "fetch_entries", fetch)
+    capsys.readouterr()
+    live = ["--dict", "vts", "--sleep", "0", "--db", str(db), "--db-role", "staging"]
+    assert ingest.main(["fixture", "other", *live]) == 0
+    with sqlite3.connect(db) as conn:
+        rows = {
+            word: (text, sha, path)
+            for word, text, sha, path in conn.execute(
+                "SELECT word, text, content_sha256, cache_path FROM slovnyk_me_entries"
+            )
+        }
+        assert conn.execute(
+            "SELECT count(*) FROM slovnyk_me_entries_fts WHERE slovnyk_me_entries_fts MATCH 'source'"
+        ).fetchone()[0] == 1
+    assert rows["fixture"] == full
+    assert rows["other"] == ("y" * 200, "", "")
+    first_out = capsys.readouterr().out
+    assert "Loaded 1 slovnyk.me row(s)." in first_out
+    assert "Skipped 1 hashless row(s) that would replace a hashed article." in first_out
+
+    texts["other"] = "refreshed live text"
+    assert ingest.main(["other", *live]) == 0
+    with sqlite3.connect(db) as conn:
+        again = {
+            word: (text, sha, path)
+            for word, text, sha, path in conn.execute(
+                "SELECT word, text, content_sha256, cache_path FROM slovnyk_me_entries"
+            )
+        }
+    assert again["fixture"] == full
+    assert again["other"] == ("refreshed live text", "", "")
+    second_out = capsys.readouterr().out
+    assert "Loaded 1 slovnyk.me row(s)." in second_out
+    assert "Skipped" not in second_out
+
+
 PUBLIC_CONTACT = "+https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues"
 
 
