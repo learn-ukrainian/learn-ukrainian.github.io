@@ -105,14 +105,14 @@ jobs:
           SCAN_BASE: ${{ steps.metadata.outputs.parent }}
           SCAN_HEAD: ${{ steps.metadata.outputs.commit }}
         run: python3 -m lu_machinery.ci.secret_scan_scope materialize
-      # TruffleHog 3.99.9. The action joins image and version with a colon,
+      # TruffleHog 3.100.1. The action joins image and version with a colon,
       # producing ghcr.io/trufflesecurity/trufflehog@sha256:<digest>.
       # For a new release, update both digest pins together and re-scan
       # with scripts/audit/secret_scan_local.py tree.
-      - uses: trufflesecurity/trufflehog@3bd2b5887eb0efb8fa18bfd1d296032924e4ffdc # action v3.99.9
+      - uses: trufflesecurity/trufflehog@4ef51f69ca6347aaa76a5e64a87eac9c0c909f71 # action v3.100.1
         with:
           image: ghcr.io/trufflesecurity/trufflehog@sha256
-          version: "2ec535840f860aa27f11fee20222fb790326ecd66325c96bd49d02ec6af46eca"
+          version: "9c7a8325d43a4af2960d3f21d61a08981d8a1bf0542e007efa2e47097e386452"
           base: ${{ steps.metadata.outputs.parent }}
           head: ${{ steps.metadata.outputs.commit }}
           # Scan the blobless checkout in place; TruffleHog's own clone of a partial clone
@@ -211,10 +211,10 @@ jobs:
           fi
       - run: python3 scripts/audit/check_no_internal_ids.py --changed-vs-base origin/main
       # Same TruffleHog digest as the queue-metadata job.
-      - uses: trufflesecurity/trufflehog@3bd2b5887eb0efb8fa18bfd1d296032924e4ffdc # action v3.99.9
+      - uses: trufflesecurity/trufflehog@4ef51f69ca6347aaa76a5e64a87eac9c0c909f71 # action v3.100.1
         with:
           image: ghcr.io/trufflesecurity/trufflehog@sha256
-          version: "2ec535840f860aa27f11fee20222fb790326ecd66325c96bd49d02ec6af46eca"
+          version: "9c7a8325d43a4af2960d3f21d61a08981d8a1bf0542e007efa2e47097e386452"
           base: ${{ steps.secret-scan-scope.outputs.trufflehog_base }}
           head: ${{ steps.secret-scan-scope.outputs.trufflehog_head }}
           extra_args: >-
