@@ -2485,3 +2485,40 @@ def test_expansion_preserves_existing_activity_key_roles(kind, item):
     assert [s["is_key"] for s in options] == [True, False]
     assert all(s["option_origin"] == "writer_typed" and s["step"] == "s1" for s in options)
     assert all(u["text"] for u in expanded["units"])
+
+
+def test_assembly_rechecks_owned_excerpt_course_caps_for_reused_drafts(tmp_path, monkeypatch):
+    """#10106: a reused draft skips preflight, so assembly refuses it once site data pushes the source over cap."""
+    import hashlib
+
+    from scripts.build.fresh.assemble import _excerpt_course_failure
+    from scripts.curriculum.evidence import publication
+
+    file = "ulp-1-00-lesson-notes"
+    record = {
+        "id": "T-001",
+        "source": {"kind": "textbook", "file": file, "chunk_id": f"{file}_l0001_w001"},
+        "quote": "Synthetic gloss",
+    }
+    registry = publication.load_registry()
+    registry[file]["publish"]["admitted_excerpts"] = [
+        {
+            "chunk_id": record["source"]["chunk_id"],
+            "sha256": hashlib.sha256(record["quote"].encode("utf-8")).hexdigest(),
+            "kind": "gloss",
+            "unit": 1,
+            "unit_chars": 3000,
+        }
+    ]
+    registry_path = tmp_path / "registry.yaml"
+    registry_path.write_text(yaml.safe_dump({"sources": registry}, allow_unicode=True), encoding="utf-8")
+    monkeypatch.setattr(publication, "REGISTRY_PATH", registry_path)
+    plan = {"lessons": [{"n": 1, "steps": [{"id": "s1", "needs": ["quote"], "evidence": ["T-001"]}]}]}
+    data = tmp_path / "site/src/data"
+    data.mkdir(parents=True)
+    (data / "lexicon-daily-pool.json").write_text("[]")
+    later = [{"sentence": "s" * 1990, "provenance": {"locator": f"{file}_l0002_w001"}}]
+    for rows, code in (([], None), (later, "excerpt_course_budget")):
+        (data / "lexicon-sentence-inventory.json").write_text(json.dumps({"rows": rows}))
+        failure = _excerpt_course_failure(plan, {"texts": [record]}, "a1", "syn", 1, tmp_path)
+        assert (failure or {}).get("code") == code

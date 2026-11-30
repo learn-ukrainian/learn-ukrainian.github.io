@@ -1,14 +1,16 @@
 schema: 1
-# owned_attributed_excerpts (#10106): the source stays a reference, except excerpts that
-# docs/l2-uk-direct/textbook-selection.yaml admits one by one as an example sentence or
-# gloss (the ulp_private display rule, docs/sources/permissions-register.yaml).
+# excerpts: registry_admitted (#10106): the source stays an owned_cite_only reference, except
+# excerpts that docs/l2-uk-direct/textbook-selection.yaml admits one by one as an example
+# sentence or gloss (the ulp_private display rule, docs/sources/permissions-register.yaml).
 sources:
   owned-oho-a1-workbook:
-    rights: owned_attributed_excerpts
+    rights: owned_cite_only
+    excerpts: registry_admitted
     title: Oho! Ukrainian Grammar & Workbook A1
     author: Anna Ohoiko
   owned-oho-a1-transcripts:
-    rights: owned_attributed_excerpts
+    rights: owned_cite_only
+    excerpts: registry_admitted
     title: Oho! A1 — Transcripts
     author: Anna Ohoiko
   owned-oho-a1-unit-audio:
@@ -16,7 +18,8 @@ sources:
     title: Oho! A1 — unit audio
     author: Anna Ohoiko
   owned-yak-inozemtsi-kozaka-riatuvaly:
-    rights: owned_attributed_excerpts
+    rights: owned_cite_only
+    excerpts: registry_admitted
     title: Як іноземці козака рятували
     author: Anna Ohoiko
   owned-yak-inozemtsi-kozaka-riatuvaly-audio:
@@ -28,11 +31,13 @@ sources:
     title: Ukrainian Lessons Podcast Premium — audio and Anki decks
     author: Anna Ohoiko
   owned-fmu-1-premium:
-    rights: owned_attributed_excerpts
+    rights: owned_cite_only
+    excerpts: registry_admitted
     title: 5 Minute Ukrainian, season 1 Premium
     author: Anna Ohoiko
   owned-ulp-charts:
-    rights: owned_attributed_excerpts
+    rights: owned_cite_only
+    excerpts: registry_admitted
     title: Ukrainian Lessons charts (adjectives; verbs of motion with prefixes)
     author: Anna Ohoiko
   anna-ohoiko-1000-words-2nd-ed:
@@ -80,26 +85,32 @@ sources:
   owned-operator-study-files:
     rights: private_permission
   ulp-1-00-lesson-notes:
-    rights: owned_attributed_excerpts
+    rights: owned_cite_only
+    excerpts: registry_admitted
     title: Ukrainian Lessons Podcast — Season 1 lesson notes
     author: Anna Ohoiko
   ulp-2-00-lesson-notes:
-    rights: owned_attributed_excerpts
+    rights: owned_cite_only
+    excerpts: registry_admitted
     title: Ukrainian Lessons Podcast — Season 2 lesson notes
     author: Anna Ohoiko
   ulp-3-00-lesson-notes:
-    rights: owned_attributed_excerpts
+    rights: owned_cite_only
+    excerpts: registry_admitted
     title: Ukrainian Lessons Podcast — Season 3 lesson notes
     author: Anna Ohoiko
   ulp-4-00-lesson-notes:
-    rights: owned_attributed_excerpts
+    rights: owned_cite_only
+    excerpts: registry_admitted
     title: Ukrainian Lessons Podcast — Season 4 lesson notes
     author: Anna Ohoiko
   ulp-5-00-lesson-notes:
-    rights: owned_attributed_excerpts
+    rights: owned_cite_only
+    excerpts: registry_admitted
     title: Ukrainian Lessons Podcast — Season 5 lesson notes
     author: Anna Ohoiko
   ulp-6-00-lesson-notes:
-    rights: owned_attributed_excerpts
+    rights: owned_cite_only
+    excerpts: registry_admitted
     title: Ukrainian Lessons Podcast — Season 6 lesson notes
     author: Anna Ohoiko

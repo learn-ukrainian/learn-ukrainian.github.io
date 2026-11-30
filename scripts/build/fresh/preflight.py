@@ -147,29 +147,24 @@ def _excerpt_budget_gaps(
     module: str,
     repo_root: Path | None,
 ) -> list[Gap]:
-    """Lesson and course caps on owned excerpts, as publication_right gaps (refusals are reported per step)."""
+    """Owned-excerpt and recap print rights, lesson budgets and course caps, as publication_right gaps."""
     texts = {rid: rec for rid, rec in pack_records.items() if record_list_map.get(rid) == "texts"}
+    examples = {rid: rec for rid, rec in pack_records.items() if record_list_map.get(rid) == "examples"}
+    lesson = {"lessons": [plan_entry]}
     try:
-        occurrences = publication.plan_occurrences({"lessons": [plan_entry]})
+        if not publication.plan_occurrences(lesson):
+            return []
     except ValueError as exc:
         return [Gap(step=first_step_id, need="publication_right", detail=str(exc))]
     try:
         registry = publication.load_registry() if source_registry is None else source_registry
-    except ValueError:
-        return []  # the per-quote check above already reports the unreadable registry
-    usages, refused = publication.measure(module, occurrences, texts, registry)
-    quoted = publication.quoted_records({"lessons": [plan_entry]})
-    # Recap-only prints; quote-need prints were checked per step above.
-    gaps = [
-        Gap(step=step, need="publication_right", detail=message) for step, ref, message in refused if ref not in quoted
-    ]
-    if not usages:
-        return gaps
-    details = publication.lesson_budget_errors(usages)
-    details += publication.course_errors(
-        usages, registry=registry, replaces=(module, usages[0].lesson), repo_root=repo_root
+    except ValueError as exc:
+        return [Gap(step=first_step_id, need="publication_right", detail=str(exc))]
+    lesson_key = str(plan_entry.get("n", 1))
+    _usages, found = publication.lesson_print_errors(
+        module, lesson, texts, examples, registry, replaces=(module, lesson_key), repo_root=repo_root
     )
-    return gaps + [Gap(step=usages[0].step or first_step_id, need="publication_right", detail=d) for d in details]
+    return [Gap(step=step or first_step_id, need="publication_right", detail=detail) for step, detail in found]
 
 
 def preflight_lesson(

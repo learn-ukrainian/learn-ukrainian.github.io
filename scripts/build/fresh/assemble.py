@@ -989,8 +989,9 @@ def assemble_expanded_document(
     if not lesson_entry:
         raise AssemblerError("lesson_not_found", f"lesson {lesson_n} not found in plan")
     texts = {record["id"]: record for record in pack.get("texts") or [] if isinstance(record, dict) and "id" in record}
+    examples = {record["id"]: record for record in pack.get("examples") or [] if isinstance(record, dict) and "id" in record}
     try:
-        excerpt_errors = publication.printed_excerpt_errors(draft, lesson_entry, texts)
+        excerpt_errors = publication.printed_excerpt_errors(draft, lesson_entry, texts, examples)
     except ValueError as exc:
         raise AssemblerError(str(exc).split(":", 1)[0], str(exc), layer="pack") from exc
     if excerpt_errors:
@@ -3155,6 +3156,31 @@ def check_11_render(
     )
 
 
+def _excerpt_course_failure(
+    plan: dict[str, Any], pack: dict[str, Any], level: str, slug: str, lesson_n: int, root: Path
+) -> dict[str, Any] | None:
+    """Typed check-5 failure when this lesson's owned-excerpt prints break a budget or cap now."""
+    lesson = next((entry for entry in plan.get("lessons", []) if isinstance(entry, dict) and entry.get("n") == lesson_n), None)
+    if lesson is None:
+        return None  # assembly reports lesson_not_found itself
+    texts = {record["id"]: record for record in pack.get("texts") or [] if isinstance(record, dict) and "id" in record}
+    examples = {record["id"]: record for record in pack.get("examples") or [] if isinstance(record, dict) and "id" in record}
+    module = f"{level}/{slug}"
+    try:
+        if not publication.plan_occurrences({"lessons": [lesson]}):
+            return None
+        registry = publication.load_registry()
+        _usages, found = publication.lesson_print_errors(
+            module, {"lessons": [lesson]}, texts, examples, registry, replaces=(module, str(lesson_n)), repo_root=root
+        )
+    except ValueError as exc:
+        found = [("", str(exc))]
+    if not found:
+        return None
+    step, reason = found[0]
+    return {"check": 5, "passed": False, "reason": reason, "layer": "pack", "code": reason.split(":", 1)[0], "step": step}
+
+
 def assemble_lesson(
     level: str,
     slug: str,
@@ -3238,6 +3264,12 @@ def assemble_lesson(
             "ok": False,
             "failure": {"check": 9, "passed": False, "reason": f"{code}: {message}", "layer": layer, "code": code},
         }
+
+    # Owned excerpts (#10106): recheck the lesson budget and the combined-tree course caps for every
+    # draft, a reused one included, since site data or other plans may have changed since preflight.
+    excerpt_failure = _excerpt_course_failure(plan, pack, level, slug, lesson_n, root)
+    if excerpt_failure is not None:
+        return {"ok": False, "failure": excerpt_failure}
 
     # Check 5: Assembly
     c5 = check_5_assembly(draft, plan, pack, words_store, level, slug, lesson_n, output_dir=state_dir)

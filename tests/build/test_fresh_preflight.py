@@ -625,3 +625,14 @@ def test_preflight_owned_excerpt_budget_and_private_refusal(
     assert result.passed is (code is None), result.gaps
     if code:
         assert any(g.need == "publication_right" and g.detail.startswith(code + ":") for g in result.gaps)
+
+
+def test_preflight_recap_only_print_with_unreadable_registry_is_a_gap(
+    clean_word_store, clean_pack, tmp_path, monkeypatch
+):
+    """#10106: a recap print has no quote need, so the registry check must not fall through to a pass."""
+    monkeypatch.setattr(publication, "REGISTRY_PATH", tmp_path / "missing.yaml")
+    lesson = {"n": 1, "steps": [{"id": "s1", "evidence": ["T-002"], "task": {"learner_reads": ["T-002"]}}]}
+    result = preflight_lesson(lesson, pack=clean_pack, word_store=clean_word_store)
+    assert not result.passed
+    assert any(gap.detail.startswith("publication_registry_unreadable:") for gap in result.gaps)

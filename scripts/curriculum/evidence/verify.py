@@ -752,18 +752,18 @@ def verify_plan_glosses(
 def _excerpt_budget_errors(
     module: str, plan_doc: dict, pack_doc: dict, registry: dict, api: sources.Sources
 ) -> list[str]:
-    """Owned attributed excerpts (#10106): lesson budgets, combined-tree course caps, denominators.
+    """Owned attributed excerpts (#10106): print rights, lesson budgets, course caps, denominators.
 
-    Per-excerpt refusals are already reported by ``quote_attribution``; this adds the
-    aggregate caps over every planned print and the database-present denominator and
-    section-mapping checks for the sources this module prints.
+    Quote-need refusals are already reported by ``quote_attribution`` above; the shared
+    ``lesson_print_errors`` adds every other print and the aggregate caps, and the database
+    checks cover the denominators and canonical sections of the sources this module prints.
     """
     texts = {text["id"]: text for text in pack_doc.get("texts", []) if isinstance(text, dict) and "id" in text}
-    usages, refused = publication.measure(module, publication.plan_occurrences(plan_doc), texts, registry)
-    quoted = publication.quoted_records(plan_doc)
-    errors = list(dict.fromkeys(message for _step, ref, message in refused if ref not in quoted))  # recap prints
-    errors += publication.lesson_budget_errors(usages)
-    errors += publication.course_errors(usages, registry=registry, replaces=(module, None))
+    examples = {ex["id"]: ex for ex in pack_doc.get("examples", []) if isinstance(ex, dict) and "id" in ex}
+    usages, found = publication.lesson_print_errors(
+        module, plan_doc, texts, examples, registry, replaces=(module, None)
+    )
+    errors = list(dict.fromkeys(message for _step, message in found))
     if usages:
         execute = api._db().execute
         errors += publication.denominator_drift(execute, registry, sorted({usage.file for usage in usages}))
