@@ -373,7 +373,7 @@ data/corpus_audit/
 # `lu_machinery.storage.artifacts hydrate`; manifests under registry/artifacts/).
 data/raw/pravopys.html
 data/references/interference-patterns-walexy.json
-# The owner's Oho! A1 book PDF and its extracted meanings (#13515); backed up with data/, never in Git.
+# The owner's Oho! A1 book PDF and its extracted meanings (#13515); never in Git.
 data/references/ohoiko-oho-a1-*
 data/youtube_discovery/ulp_grammar_guide_backfill.jsonl
 

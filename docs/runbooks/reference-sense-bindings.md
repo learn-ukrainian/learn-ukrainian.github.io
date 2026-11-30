@@ -26,9 +26,13 @@ plans, source decisions, or publication eligibility.
 
 ## Book meanings extraction
 
-The owner's PDF and the extracted meanings stay outside Git, in the product
-checkout's backed-up data folder: `data/references/ohoiko-oho-a1-meanings.jsonl`
-(`sense_bindings.MEANINGS_FILE`; `.gitignore` lists it). The extractor refuses
+The owner's PDF and the extracted meanings stay outside Git. The meanings live in
+the product checkout's data folder: `data/references/ohoiko-oho-a1-meanings.jsonl`
+(`sense_bindings.MEANINGS_FILE`; `.gitignore` lists it). `scripts/backup-data.sh`
+backs up only the paths on the machinery backup allowlist
+(`lu_machinery/config/backup-allowlist.json`), so that file is in the nightly
+backup only once the allowlist keeps it; check the allowlist rather than
+assuming. The extractor refuses
 to write inside any checkout, so extract into a temporary directory, prove the
 result there, then copy it into place:
 

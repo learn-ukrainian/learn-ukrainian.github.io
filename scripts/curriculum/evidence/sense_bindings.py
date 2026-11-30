@@ -35,7 +35,7 @@ LOCAL_PROOF_METHODS = {
 }
 CI_NOTICE = "unverifiable in CI (book meanings file or review dispatch required)"
 # The meanings extracted from the owner's copy of the book (scripts.ingest.build_ohoiko_a1_reference),
-# in the product checkout's backed-up data folder; outside Git.
+# in the product checkout's data folder; outside Git.
 MEANINGS_FILE = "data/references/ohoiko-oho-a1-meanings.jsonl"
 # The registry/sources/owned-rights.yaml record whose author and title credit a book binding.
 CREDIT_SOURCE = "owned-oho-a1-workbook"
