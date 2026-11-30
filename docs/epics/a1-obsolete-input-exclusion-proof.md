@@ -38,7 +38,8 @@ with reasons and are **not** counted as passing.
 
 | Residual item | Status | Accountable owner |
 | --- | --- | --- |
-| `#10171` AC-02: archive and restoration receipts decision (whether confinement with preserved rows satisfies AC-02 or reusable obsolete artifacts must be archived with digest/restore receipts) and `a1-v1` baseline identity re-check against `18e6b86bae29d586ca0e230b7450037c2e4c1c6d` | Open | `claude-cto` (decision) / `curriculum-upgrade` (execution) |
+| `#10171` AC-02: archive and restoration receipts decision (whether confinement with preserved rows satisfies AC-02 or reusable obsolete artifacts must be archived with digest/restore receipts) and `a1-v1` baseline identity re-check against `18e6b86bae29d586ca0e230b7450037c2e4c1c6d` | Delivered: claude-cto decision (a) of 2026-11-30; receipts and identity table in [AC-02](#ac-02--disposition-digest-and-restoration-receipts) | `curriculum-upgrade` |
+| Four `a1-v1` baseline files changed by the V7-era `#7995` upgrade PRs after the `18e6b86` snapshot, `things-have-gender/activities.yaml` (the `#10110` pilot module) among them ([identity re-check](#a1-v1-baseline-identity-re-check)) | Open finding: accept them into the baseline, or restore the snapshot bytes and re-apply the later `#8893` repairs through the approved path | `claude-cto` |
 | Deletion of unreachable V7 A1 upgrade machinery (`_run_upgrade` in `scripts/build/v7_build.py`, `linear_pipeline` upgrade helpers, lesson-mode parts of `lesson_gates.py`/`lesson_map.py`/`lesson_assembler.py`, `tests/build/test_v7_upgrade.py`) | Open follow-up candidate from `#13320` | `claude-cto` |
 | `#13321` (`bakeoff_run` resume help example writer list) and `#13322` (legacy test files reading `wiki/pedagogy/a1`) | Open pre-existing follow-ups from `#13320` | `claude-cto` |
 
@@ -134,3 +135,167 @@ above:
 | `scripts/build/verify_shippable.py` default mode on `a1-v1` | Not probed | Invokes `_url_is_live` (`curl`) against external resource URLs during `run_python_qg`; non-authoring deterministic check of the preserved `a1-v1` baseline. `--lesson` retirement (`C-13-NEG`) and `--fresh` resolution (`C-13-POS`) are probed above. |
 | `scripts/audit/verbatim_overlap_gate.py` | Not probed | Advisory verbatim-overlap detector against `ukrainian_wiki`, not an authoring, review, or retrieval context; requires building or opening a shingle index DB. |
 | Atlas `a1-v1` inventory scripts (`scripts/atlas/a1_card_*.py`, `word_card_meanings.py`, `word_card_sources.py`) | Not probed | Vocabulary inventory tools outside lesson authoring, review, and retrieval; untouched per scope constraints. |
+
+## AC-02 — disposition, digest and restoration receipts
+
+Added under claude-cto decision (a) of 2026-11-30: `#10171` AC-02 binds as written. Base commit
+`2ff711f68d9ea5cae3869fdace45a72526dd38f0`; verification date 2026-11-30 (UTC). Author: Claude
+Opus 5.5 (Anthropic, Claude Code dispatch worker `turn-a1-6-10171-archive`).
+
+**Outcome.** Every member of the eight inventory classes has one disposition. Two obsolete trees
+are archived with a SHA-256 manifest and a restore proof. Nothing qualified as junk, so nothing
+was removed. Everything else stays in place as a historical or registered payload, or because a
+kept live reader uses it, and the `#13320` guards keep all of it out of author, reviewer and
+retrieval contexts. No file was moved and no `a1-v1` core file was edited.
+
+**Why the simplest option holds.** Both obsolete trees were already archives, so a manifest and
+a restore record inside each is enough. A move into a new `_archive/` directory would remove no
+exposure: the writer `path_guard`, the reviewer digest and pin eligibility refuse `_archive/`,
+`.backup/`, `plans/a1/` and `a1-v1/` alike (`IC-3-NEG`, `C-07-NEG`), and
+`scripts/audit/immersion_gate_calibration.py` reads the April archive at its current path. The
+junk check found no empty, backup-suffixed, temporary or editor file in any owned tree, and each
+candidate below has a reader or a provenance role.
+
+### Disposition by inventory class
+
+| Class | Member (tracked files) | Disposition | Evidence | Guard that keeps it out of active contexts |
+| --- | --- | --- | --- | --- |
+| 1. Drafts | Removed `curriculum/l2-uk-en/a1/` edition (0; Git history only) | Preserved in Git history; nothing tracked to archive or remove | `git ls-files curriculum/l2-uk-en/a1/` is empty | `IC-1-NEG` (`path_guard`, digest) |
+| 1. Drafts | April drafts in `_archive/a1-backup-2026-04-08/content/` | Archived (inside the April backup) | Manifest and restore receipt below | `IC-1-NEG` |
+| 2. Pilot artifacts | April `orchestration/*/*-prompt.md` in the April backup | Archived (inside the April backup) | Manifest and restore receipt below | `IC-2-NEG` |
+| 2. Pilot artifacts | `evidence/a1/_requests/pilot-base.words.yaml` (1; blob `7620fa1efb54`, SHA-256 `9964974182e4…0e12`) | Preserved in place: the request that bound the live word store's base layer (`#12218`). All 73 of its `want` ids are live `_words.yaml` ids with the same lemma | 73/73 match, `AC2-PRES-1` output below | `IC-2-NEG` (digest refuses `_requests`; not in `lesson_lock.resolve_paths`), `C-07-NEG` (`pin_writer_material`) |
+| 3. Legacy plans | `plans/a1/` (55; tree `c2185f6ec34e`) | Preserved in place: kept live readers resolve `a1-v1` to `plans/a1` (`base_level`): `verify_shippable` default mode, `post_build_review` and the `a1-v1` MDX generator | `AC2-PRES-1`: `plans_a1_read=55/55` | `IC-3-NEG`, `C-01-NEG`, `C-14-NEG`, `C-09-NEG-1` |
+| 3. Legacy plans | `.backup/plans-en-a1a2-2026-04-20/` (124; tree `8f571a2ddda0`) | Archived in place: manifest and restore record added; all 55 A1 files differ from `plans/a1/`; no code reads the tree | `AC2-ARCH-2` | `IC-3-NEG`, `C-07-NEG` |
+| 3. Legacy plans | `a1-v1/discovery/` (55; tree `792b810bb264`) | Preserved in place as part of the `a1-v1` edition record. No content reader: the wiki tools and the Monitor wiki router know only tracks with a `plans/<track>` directory, and `a1-v1` has none; CI parity checks use the path only as a source-change marker | `AC2-PRES-1`: `discovery_track_reader=False` | `IC-3-NEG`, `C-07-NEG` |
+| 4. Briefs / prompts | April `orchestration/` prompts in the April backup | Archived (inside the April backup) | Manifest and restore receipt below | `IC-4-NEG` |
+| 5. Batch-state | `a1-v1/my-morning/wiki_completeness_gate.json` (1; not owned here) | Preserved in place: the Monitor state reader `read_wiki_gate` reads it | `AC2-PRES-1`: `wiki_gate_read=True` | `IC-5-NEG` |
+| 5. Batch-state | Local `batch_state/` task records (untracked, outside the repository) | Out of repository scope; not tracked, so nothing to archive or remove | — | `IC-5-NEG` |
+| 6. Verdicts | `a1-v1/audit/*-plan-review.md` (7; tree `3b3e2467aec1`) | Preserved in place: the Monitor dashboard (`extract_review_info`) reads all seven | `AC2-PRES-1`: `audit_plan_reviews_read=7/7` | `IC-6-NEG`, `C-07-NEG` |
+| 6. Verdicts | April review files in the April backup | Archived (inside the April backup) | Manifest and restore receipt below | `IC-6-NEG` |
+| 7. Activity bank | None tracked under that name; `a1-v1/*/activities.yaml` are June baseline files | Preserved baseline, identity checked below | `IC-7-NEG` (`activity_bank_tracked=0`), `IC-1-POS` | `IC-7-NEG` |
+| 8. Compiled A1 retrieval material | `wiki/pedagogy/a1/` (110; tree `48fb3168901e`) and 598 `ukrainian_wiki` rows | Preserved registered retrieval payload; `sources.db` rows untouched | `IC-8-NEG`: `preserved_a1_rows=598` | `search_sources` exclusion (`IC-8-NEG`, `C-15-NEG`, `C-18-NEG`), `path_guard` |
+
+Not inventory members and unchanged: the June baseline core files (`a1-v1/<slug>/{module.md,activities.yaml,vocabulary.yaml,resources.yaml}`),
+the published edition `site/src/content/docs/a1-v1/` (tree `00eb4aa325c8`) and the `pilot-r6*` and
+`things-have-gender` request files, which are live inputs of the current plans.
+
+### Archive receipts
+
+| Archive | Files | Git tree at base | SHA-256 of `MANIFEST.sha256` | Restore proof |
+| --- | ---: | --- | --- | --- |
+| `curriculum/l2-uk-en/_archive/a1-backup-2026-04-08/` | 1944 | `204327c7c14352432738380b3987d953453edd02` | `4d64341876abb4005aae335f07cacc40489bf956c1a11b0979f780fd3b55300d` | `git archive` of the base commit into an empty scratch directory restored 1944 files; `sha256sum --check --strict` exited `0` |
+| `curriculum/l2-uk-en/.backup/plans-en-a1a2-2026-04-20/` | 124 | `8f571a2ddda008fa689034c6105c9f74f29f8fbf` | `aa394d4fab036ee256196a92a9584d420f811008246a680ad79464a44f0518ef` | Same command restored 124 files and exited `0`; after one byte of `a1/my-morning.yaml` was changed, the check exited `1` |
+
+Each archive's `README.md` gives the restore command. The manifests use `sha256sum` format with
+paths relative to the archive directory and cover every file except `MANIFEST.sha256` and
+`README.md`. `_archive/` is in `.gitignore`, so, as with the other archive READMEs, both new
+files there are added with `git add -f`.
+
+### `a1-v1` baseline identity re-check
+
+Compared by Git blob hash with the pre-upgrade snapshot `18e6b86bae29d586ca0e230b7450037c2e4c1c6d`:
+all 220 core files of the 55 modules exist on both sides, 160 are identical and 60 differ. The
+issue's count of four alterations predates the October repairs.
+
+- **The four known alterations** are the files the V7-era `#7995` upgrade PRs changed in
+  September 2026 (`#8117`, `#8130`, `#8131`, `#8142`, `#8152`). They upgraded the new `/a1/`
+  lessons and, per their PR bodies, synced upgraded activity payloads back into the archived
+  baseline. That is not a defect repair, and no PR records an approval to change the archived
+  baseline. Later `#8893` repairs changed these files again, so the current bytes hold both.
+  **Disposition: finding to claude-cto** (residual above). No `a1-v1` file was edited here.
+
+  | File | Blob at `18e6b86` | Blob after the `#7995` edits | Current blob | Commits |
+  | --- | --- | --- | --- | --- |
+  | `special-signs/activities.yaml` | `ddf209f0008c` | `c864bc8b0d52` | `c91f49f538e4` | `#8117`, `#8131`, `#8152`, then `#11947`, `#12097` |
+  | `special-signs/module.md` | `89c83bbebcac` | `274607ccc0c3` | `3ef506413937` | `#8117`, then `#10877`, `#11947` |
+  | `my-family/activities.yaml` | `d2b123e53965` | `6259ee4f42fd` | `c573de93df49` | `#8130`, then `#11911`, `#11946`, `#12097` |
+  | `things-have-gender/activities.yaml` | `179a1346a743` | `edc4d5adb62e` | `7f912ffc4e9f` | `#8142`, then `#11911`, `#11946`, `#12097` |
+
+- **The other 56 alterations are legitimate repairs** of the published edition: the operator-requested
+  correctness sweep `#8893` (2026-09-27; deterministic checks, source-backed cross-family review
+  and a final 55-module coverage matrix) and the hotfix `#10868` (`#10877`). Among them are the
+  activity repairs `#12060` and `#12097`.
+
+All 60 altered core files (paths relative to `curriculum/l2-uk-en/a1-v1/`; blobs abbreviated to 12
+characters):
+
+| File | Blob at `18e6b86` | Current blob | PRs | Issues | Disposition |
+| --- | --- | --- | --- | --- | --- |
+| `a1-finale/activities.yaml` | `a9fdf34a0b97` | `3acc20fecd94` | #11911, #11931, #11957, #12033 | #8893 | repair of the published edition |
+| `around-the-city/activities.yaml` | `37de46e3cbef` | `ce7ce381cce1` | #11930, #12000, #12060, #12097 | #8893 | repair of the published edition |
+| `around-the-city/resources.yaml` | `01f084eeeec2` | `385bc7c21085` | #11952 | #8893 | repair of the published edition |
+| `at-the-cafe/activities.yaml` | `6c270baa87f0` | `e5b0ec3b1d84` | #11930, #12000, #12097 | #8893 | repair of the published edition |
+| `checkpoint-actions/activities.yaml` | `5d0155b20ed8` | `ba7691c09e62` | #11924, #11946, #12097 | #8893 | repair of the published edition |
+| `checkpoint-communication/activities.yaml` | `a9d778b41072` | `0f6113a262b4` | #11931, #11957, #12033 | #8893 | repair of the published edition |
+| `checkpoint-first-contact/activities.yaml` | `e496f905e24f` | `bf98c807a177` | #11911, #11946, #12097 | #8893 | repair of the published edition |
+| `checkpoint-food-shopping/activities.yaml` | `caf3ed6a4913` | `96ae3c0127e8` | #11930, #12000, #12097 | #8893 | repair of the published edition |
+| `checkpoint-my-world/activities.yaml` | `950012488817` | `de9e1db202fe` | #11911, #12097 | #8893 | repair of the published edition |
+| `checkpoint-places/activities.yaml` | `2bc379e4fd45` | `698daa6480d4` | #11930, #12000, #12060, #12097 | #8893 | repair of the published edition |
+| `checkpoint-time-nature/activities.yaml` | `f82313023f33` | `528be781e753` | #11924, #11946, #12097 | #8893 | repair of the published edition |
+| `colors/activities.yaml` | `981c9ae2c17f` | `82cdb93ba79a` | #11906, #11911, #11946, #12097 | #8893 | repair of the published edition |
+| `days-and-months/activities.yaml` | `106ac5d58367` | `de3159686fbe` | #11924, #12060, #12097 | #8893 | repair of the published edition |
+| `emergencies/activities.yaml` | `801b2fcc215d` | `c83cc7861a43` | #11957, #12033 | #8893 | repair of the published edition |
+| `euphony/activities.yaml` | `ab4a73863f76` | `785b5b16a05e` | #11924, #12097 | #8893 | repair of the published edition |
+| `food-and-drink/activities.yaml` | `2450c90ba748` | `00529965b597` | #11930, #12000, #12097 | #8893 | repair of the published edition |
+| `free-time/activities.yaml` | `484df1d3849a` | `48703bb60ba6` | #11924, #11946, #12060, #12097 | #8893 | repair of the published edition |
+| `health/activities.yaml` | `990faa6d989d` | `3aa300a40792` | #11931, #11957, #12033 | #8893 | repair of the published edition |
+| `hey-friend/activities.yaml` | `f1375a6f3441` | `7de748b7c9e6` | #12097 | #8893 | repair of the published edition |
+| `holidays/activities.yaml` | `ec6eb63e8d8d` | `316042a77cd8` | #11957, #12033 | #8893 | repair of the published edition |
+| `how-many/activities.yaml` | `0eabd50f686b` | `a02bb7414241` | #11946, #12097 | #8893 | repair of the published edition |
+| `i-eat-i-drink/activities.yaml` | `f6b9ae6a67ae` | `8ef5c216af9b` | #11930, #12000, #12097 | #8893 | repair of the published edition |
+| `i-want-i-can/activities.yaml` | `e744385643fe` | `d4cf3a4abfba` | #11924, #11946 | #8893 | repair of the published edition |
+| `i-want-i-can/resources.yaml` | `982f415a4160` | `2095982d0fd3` | #11952 | #8893 | repair of the published edition |
+| `linking-ideas/activities.yaml` | `83c06047f144` | `76cf679fd8af` | #11931, #11957, #12033 | #8893 | repair of the published edition |
+| `many-things/activities.yaml` | `2568a1ce0dd0` | `c8fd7b678c0a` | #12097 | #8893 | repair of the published edition |
+| `my-city/activities.yaml` | `20129ad18f5b` | `21558aed6a28` | #11930, #12070, #12097 | #8893 | repair of the published edition |
+| `my-day/activities.yaml` | `ad5007d53984` | `53b9d1b84aa3` | #11924, #11946, #12060, #12097 | #8893 | repair of the published edition |
+| `my-family/activities.yaml` | `d2b123e53965` | `c573de93df49` | #8130, #11911, #11946, #12097 | #7995, #8893 | V7-era upgrade edit, then repairs: finding to claude-cto |
+| `my-morning/activities.yaml` | `14b8478d4e0a` | `8c4c4c1d9f11` | #11924, #11946, #12097 | #8893 | repair of the published edition |
+| `my-plans/activities.yaml` | `013d27505940` | `222a5ba827f3` | #11931, #11957, #12033 | #8893 | repair of the published edition |
+| `my-story/activities.yaml` | `87ae898a3b37` | `e88edf3bc3e3` | #11931, #11957, #12033 | #8893 | repair of the published edition |
+| `people-around-me/activities.yaml` | `1099034cde7e` | `56ceee538147` | #12060, #12097 | #8893 | repair of the published edition |
+| `please-do-this/activities.yaml` | `2d2be7cb9926` | `527219a03390` | #11931, #11957, #12033 | #8893 | repair of the published edition |
+| `questions/activities.yaml` | `f9b671be7565` | `02bfe3ad90a0` | #11924, #11946 | #8893 | repair of the published edition |
+| `reading-ukrainian/activities.yaml` | `abdb6ded6460` | `3493d43cd124` | #12097 | #8893 | repair of the published edition |
+| `reading-ukrainian/module.md` | `3add1fb10207` | `cfb2b1229b0f` | #10877 | #10868 | repair of the published edition |
+| `shopping/activities.yaml` | `6ec46a09b9ff` | `87542c3b452b` | #11930, #12000, #12097 | #8893 | repair of the published edition |
+| `sounds-letters-and-hello/activities.yaml` | `20a37ab04660` | `507071025f50` | #10877, #11911, #11946, #12097 | #8893, #10868 | repair of the published edition |
+| `sounds-letters-and-hello/module.md` | `2b376385df9d` | `07c34ffed3d5` | #10877 | #10868 | repair of the published edition |
+| `sounds-letters-and-hello/vocabulary.yaml` | `ba983695254b` | `b965267476f8` | #10877 | #10868 | repair of the published edition |
+| `special-signs/activities.yaml` | `ddf209f0008c` | `c91f49f538e4` | #8117, #8131, #8152, #11947, #12097 | #7995, #8893 | V7-era upgrade edit, then repairs: finding to claude-cto |
+| `special-signs/module.md` | `89c83bbebcac` | `3ef506413937` | #8117, #10877, #11947 | #7995, #8893, #10868 | V7-era upgrade edit, then repairs: finding to claude-cto |
+| `special-signs/resources.yaml` | `25dffea7182d` | `a78482bfefac` | #11947 | #8893 | repair of the published edition |
+| `special-signs/vocabulary.yaml` | `1dcefc1dad69` | `89894dcd4b85` | #11947 | #8893 | repair of the published edition |
+| `stress-and-melody/activities.yaml` | `b566f6176c74` | `dcfbe6edb97c` | #11906, #11946, #12097 | #8893 | repair of the published edition |
+| `things-have-gender/activities.yaml` | `179a1346a743` | `7f912ffc4e9f` | #8142, #11911, #11946, #12097 | #7995, #8893 | V7-era upgrade edit, then repairs: finding to claude-cto |
+| `this-and-that/activities.yaml` | `9019a4489069` | `f7c74970ed8b` | #11911, #11946, #12097 | #8893 | repair of the published edition |
+| `transport/activities.yaml` | `cca2640aa3fa` | `acf408e6950b` | #11930, #12000, #12097 | #8893 | repair of the published edition |
+| `weather/activities.yaml` | `cbfb08e707f0` | `c39299acbfcf` | #11924, #11946, #12097 | #8893 | repair of the published edition |
+| `what-happened/activities.yaml` | `ff2adc770ab9` | `070080490fd9` | #11957, #12033 | #8893 | repair of the published edition |
+| `what-is-it-like/activities.yaml` | `0eca0f261aeb` | `40b75389fbcf` | #11911, #11946, #12097 | #8893 | repair of the published edition |
+| `what-time/activities.yaml` | `76525d483874` | `99a8444de7c6` | #11924 | #8893 | repair of the published edition |
+| `what-will-happen/activities.yaml` | `7bda56d54f5f` | `a77cb7eeb9ef` | #11957, #12033 | #8893 | repair of the published edition |
+| `when-and-where/activities.yaml` | `5a5b64fc8a56` | `80f4a15ae6ea` | #11931, #11957, #12033 | #8893 | repair of the published edition |
+| `where-from/activities.yaml` | `38aecca6e6ae` | `1266fd9023c4` | #11930, #12000, #12097 | #8893 | repair of the published edition |
+| `where-is-it/activities.yaml` | `6c8dc20ce21b` | `75eaa9f351f2` | #11930, #12070, #12097 | #8893 | repair of the published edition |
+| `where-to/activities.yaml` | `a660bd2ffe7f` | `a9d8d66c0338` | #11930, #12097 | #8893 | repair of the published edition |
+| `who-am-i/activities.yaml` | `cae0a60eb69f` | `8cabeca6bae4` | #11911, #11946, #12097 | #8893 | repair of the published edition |
+| `yesterday/activities.yaml` | `0a3c2803a6aa` | `67f4d99540b2` | #11931, #11957, #12033 | #8893 | repair of the published edition |
+
+### AC-02 probes
+
+Run from the repository root on this PR's tree (base `2ff711f68d9ea5cae3869fdace45a72526dd38f0`
+plus the four archive files and this section). The 58 probes above were re-run on the same tree:
+58 of 58 returned their recorded exit codes, and `IC-1-POS` still reads
+`a1-v1_modules=55 core_files=220/220`.
+
+| Probe ID | Subject | Kind | Base SHA | Exit | Result | Re-run command |
+| --- | --- | --- | --- | ---: | --- | --- |
+| `AC2-ARCH-1` | April A1 backup archive | Digest and restore | `2ff711f68d9ea5cae3869fdace45a72526dd38f0` | `0` | `manifest=1944 restored=1944 restored_match=True in_place_match=True` | `.venv/bin/python -c "import hashlib, io, subprocess, tarfile; A='curriculum/l2-uk-en/_archive/a1-backup-2026-04-08'; m=dict(reversed(l.split('  ', 1)) for l in open(A + '/MANIFEST.sha256', encoding='utf-8').read().splitlines()); tf=tarfile.open(fileobj=io.BytesIO(subprocess.run(['git', 'archive', '2ff711f68d9ea5cae3869fdace45a72526dd38f0:' + A], capture_output=True, check=True).stdout)); r={x.name: hashlib.sha256(tf.extractfile(x).read()).hexdigest() for x in tf.getmembers() if x.isfile()}; live={k: hashlib.sha256(open(A + '/' + k, 'rb').read()).hexdigest() for k in m}; print(f'manifest={len(m)} restored={len(r)} restored_match={r == m} in_place_match={live == m}'); assert r == m and live == m"` |
+| `AC2-ARCH-2` | 2026-04-20 plan backup archive | Digest and restore | `2ff711f68d9ea5cae3869fdace45a72526dd38f0` | `0` | `manifest=124 restored=124 restored_match=True in_place_match=True` | `.venv/bin/python -c "import hashlib, io, subprocess, tarfile; A='curriculum/l2-uk-en/.backup/plans-en-a1a2-2026-04-20'; m=dict(reversed(l.split('  ', 1)) for l in open(A + '/MANIFEST.sha256', encoding='utf-8').read().splitlines()); tf=tarfile.open(fileobj=io.BytesIO(subprocess.run(['git', 'archive', '2ff711f68d9ea5cae3869fdace45a72526dd38f0:' + A], capture_output=True, check=True).stdout)); r={x.name: hashlib.sha256(tf.extractfile(x).read()).hexdigest() for x in tf.getmembers() if x.isfile()}; live={k: hashlib.sha256(open(A + '/' + k, 'rb').read()).hexdigest() for k in m}; print(f'manifest={len(m)} restored={len(r)} restored_match={r == m} in_place_match={live == m}'); assert r == m and live == m"` |
+| `AC2-PRES-1` | Preserved in-place inputs and their live readers | Positive | `2ff711f68d9ea5cae3869fdace45a72526dd38f0` | `0` | `plans_a1_read=55/55 plan_level=a1 audit_plan_reviews_read=7/7 wiki_gate_read=True discovery_files=55 discovery_track_reader=False` | `.venv/bin/python -c "from pathlib import Path; import yaml; from scripts.build.verify_shippable import _default_plan_path; from scripts.project_api.dashboard_helpers import extract_review_info; from scripts.project_api.state_compute import read_wiki_gate; from scripts.level_config import base_level; from scripts.wiki.config import ALL_TRACKS; cur = Path('curriculum/l2-uk-en'); v1 = cur / 'a1-v1'; mods = yaml.safe_load((cur / 'curriculum.yaml').read_text())['levels']['a1-v1']['modules']; plans = sum(1 for m in mods if _default_plan_path('a1-v1', m).resolve() == (cur / 'plans/a1' / f'{m}.yaml').resolve() and (cur / 'plans/a1' / f'{m}.yaml').is_file()); lvl = base_level('a1-v1', manifest=cur / 'curriculum.yaml'); audit = sum(1 for m in mods if extract_review_info(v1, m).get('has_plan_review')); gate = read_wiki_gate(v1, 'my-morning'); disc_tracked = len(list((v1 / 'discovery').glob('*.yaml'))); disc_reader = 'a1-v1' in ALL_TRACKS or (cur / 'plans/a1-v1').exists(); print(f'plans_a1_read={plans}/55 plan_level={lvl} audit_plan_reviews_read={audit}/7 wiki_gate_read={gate is not None} discovery_files={disc_tracked} discovery_track_reader={disc_reader}'); assert plans == 55 and lvl == 'a1' and audit == 7 and gate is not None and disc_tracked == 55 and not disc_reader"` |
+| `AC2-ID-1` | `a1-v1` baseline identity against `18e6b86` | Identity | `2ff711f68d9ea5cae3869fdace45a72526dd38f0` | `0` | `core_files=220/220 identical=160 altered=60 touched_by_7995=4` (the four files above) | `.venv/bin/python -c "import subprocess as s; S='18e6b86bae29d586ca0e230b7450037c2e4c1c6d'; P='curriculum/l2-uk-en/a1-v1'; C=('module.md','activities.yaml','vocabulary.yaml','resources.yaml'); g=lambda *a: s.run(['git',*a],capture_output=True,text=True,check=True).stdout; t=lambda r: {l.split(chr(9))[1]: l.split()[2] for l in g('ls-tree','-r',r,'--',P).splitlines() if l.split(chr(9))[1].rsplit('/',1)[-1] in C}; o=t(S); n=t('HEAD'); d=sorted(p for p in o if o[p]!=n[p]); u=[p.removeprefix(P+'/') for p in d if '#7995' in g('log','--format=%s',S+'..HEAD','--',p)]; print(f'core_files={len(o)}/{len(n)} identical={len(o)-len(d)} altered={len(d)} touched_by_7995={len(u)} {u}'); assert len(o)==len(n)==220 and len(u)==4"` |
+
+The pilot-base provenance check behind the class 2 row:
+`.venv/bin/python -c "import yaml; E='curriculum/l2-uk-en/evidence/a1/'; req=yaml.safe_load(open(E + '_requests/pilot-base.words.yaml')); ids={w.get('id'): w.get('lemma') for w in yaml.safe_load(open(E + '_words.yaml'))['words']}; ok=sum(1 for r in req['words'] if ids.get(r['want']) == r['lemma']); n=len(req['words']); print(f'request_words={n} live_ids_same_lemma={ok}'); assert ok == len(req['words']) == 73"`
+prints `request_words=73 live_ids_same_lemma=73`.
