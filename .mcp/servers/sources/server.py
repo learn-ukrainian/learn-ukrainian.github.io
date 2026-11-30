@@ -3051,6 +3051,7 @@ async def handle_check_modern_form(args: dict):
 
 
 _VESUM_POS_SETS: dict[tuple[object, ...], frozenset[str]] = {}
+_VESUM_POS_LOCK = threading.Lock()
 
 
 def _vesum_pos_values(view: str) -> frozenset[str]:
@@ -3069,12 +3070,18 @@ def _vesum_pos_values(view: str) -> frozenset[str]:
             stat = os.stat(path) if path else None
         except OSError:
             stat = None
-        key = (view, path, stat.st_ino if stat else None, stat.st_mtime_ns if stat else None)
-        cached = _VESUM_POS_SETS.get(key)
+        if stat is None:  # an in-memory or unstatable store has no identity to cache under
+            return frozenset(str(row[0]) for row in conn.execute(f"SELECT DISTINCT pos FROM {view}"))
+        identity = (path, stat.st_ino, stat.st_mtime_ns)
+        with _VESUM_POS_LOCK:
+            cached = _VESUM_POS_SETS.get((view, *identity))
         if cached is None:
             cached = frozenset(str(row[0]) for row in conn.execute(f"SELECT DISTINCT pos FROM {view}"))
-            _VESUM_POS_SETS.clear()
-            _VESUM_POS_SETS[key] = cached
+            with _VESUM_POS_LOCK:
+                # Both views of the generation being read stay; other generations go.
+                for stale in [key for key in _VESUM_POS_SETS if key[1:] != identity]:
+                    del _VESUM_POS_SETS[stale]
+                _VESUM_POS_SETS[(view, *identity)] = cached
     return cached
 
 
@@ -3096,7 +3103,10 @@ async def _vesum_with_pos_check(tool: str, args: dict, handler: Any):
     """Run a v4 VESUM handler; a miss under an unknown ``pos_filter`` becomes its invalid_input response."""
     returned = await handler(args)
     outcome = returned[1] if isinstance(returned, tuple) and len(returned) == 2 else None
-    if not isinstance(outcome, dict) or outcome.get("match_count") != 0 or outcome.get("disposition") == "invalid_input":
+    # Only a genuine miss: verify_word's not_found, or verify_words with no word found.
+    if not isinstance(outcome, dict) or outcome.get("match_count") != 0:
+        return returned
+    if outcome.get("disposition") not in {"not_found", "partial"}:
         return returned
     unknown = await asyncio.to_thread(_unknown_vesum_pos, args, "forms")
     if unknown is None:

@@ -278,7 +278,12 @@ _INSPECT_STATUS = (
 )
 
 
+_INSPECT_KNOWN = frozenset(_INSPECT_STATUS.strip("()").split("|"))
+
+
 def _inspected(statuses: list[str]) -> dict[str, Any]:
+    if not statuses or any(status not in _INSPECT_KNOWN for status in statuses):
+        return _unreadable()
     found = [status for status in statuses if status not in _INSPECT_MISS | _INSPECT_OUTAGE]
     if found:
         return _counted(len(found))
@@ -698,7 +703,10 @@ def unattested_filtered_miss(record: Any) -> bool:
         return False
     tool, arguments, facts = record.get("tool"), record.get("arguments"), record.get("outcome_facts")
     names = FILTER_ARGUMENTS.get(tool, ()) if isinstance(tool, str) else ()
-    if not isinstance(arguments, dict) or not any(arguments.get(name) not in (None, "", [], {}) for name in names):
+    # Any recorded filter key counts, whatever its value: older servers answered
+    # empty, null or container values with an ordinary miss too (an empty GRAC
+    # mode ran collocations), so only the stamp can vouch for the miss.
+    if not isinstance(arguments, dict) or not any(name in arguments for name in names):
         return False
     return not (isinstance(facts, dict) and facts.get(FILTERS_RESOLVED) is True)
 

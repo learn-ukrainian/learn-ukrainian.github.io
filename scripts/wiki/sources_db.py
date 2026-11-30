@@ -3384,15 +3384,18 @@ def _store_name_set(sql: str) -> frozenset[str]:
         stat = os.stat(path) if path else None
     except OSError:
         stat = None
-    key = (sql, path, stat.st_ino if stat else None, stat.st_mtime_ns if stat else None)
+    if stat is None:  # an in-memory or unstatable store has no identity to cache under
+        return frozenset(str(row[0]) for row in conn.execute(sql) if row[0] is not None)
+    identity = (path, stat.st_ino, stat.st_mtime_ns)
     with _NAME_SETS_LOCK:
-        cached = _NAME_SETS.get(key)
+        cached = _NAME_SETS.get((sql, *identity))
     if cached is None:
         cached = frozenset(str(row[0]) for row in conn.execute(sql) if row[0] is not None)
         with _NAME_SETS_LOCK:
-            if len(_NAME_SETS) >= 64:
-                _NAME_SETS.clear()
-            _NAME_SETS[key] = cached
+            # Keep every set of the generation being read; drop other generations of the same store.
+            for stale in [key for key in _NAME_SETS if key[1] == path and key[1:] != identity]:
+                del _NAME_SETS[stale]
+            _NAME_SETS[(sql, *identity)] = cached
     return cached
 
 
