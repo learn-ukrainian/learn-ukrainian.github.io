@@ -2,12 +2,16 @@
 
 import hashlib
 import json
+import os
 import re
+import shutil
 import subprocess
+import tempfile
 from collections import Counter, defaultdict
-from contextlib import ExitStack
+from contextlib import ExitStack, suppress
 from dataclasses import asdict, dataclass
 from html import escape
+from pathlib import Path
 from typing import Literal
 from urllib.parse import quote
 
@@ -27,7 +31,6 @@ from scripts.atlas.atlas_db import ENRICHMENT_SECTIONS
 from scripts.lexicon.enrich_manifest import _slovnyk_ukreng_glosses
 from scripts.lexicon.runner.ulif_dictua_parse import (
     normalize_ulif_spelling,
-    parse_ulif_entry,
     parse_ulif_relation_groups,
 )
 from scripts.rag.word_identity import normalize_evidence_form
@@ -134,8 +137,8 @@ def ulif_candidates(sources, lemma, vesum_rows):
                 raw = json.loads(sources._raw(raw_ref.removeprefix("sha256:"), "ulif:entry"))
                 if not isinstance(raw, dict) or not isinstance(raw.get("paradigm"), str):
                     raise ValueError("invalid_ulif_raw_manifest")
-                html = sources._raw(raw["paradigm"].removeprefix("sha256:"), "ulif:paradigm")
-                parsed = parse_ulif_entry(html.decode(), homonym_index=row["homonym_index"])
+                page = raw["paradigm"].removeprefix("sha256:")
+                parsed = sources.parse_ulif_page(page, row["homonym_index"], "ulif:paradigm", strict_utf8=True)
                 forms = sources.forms(row["id"])
                 if any(parsed[key] != row[key] for key in ("canonical_headword", "grammatical_label", "sense_gloss")):
                     forms, reason = None, "ulif_raw_identity_mismatch"
@@ -146,7 +149,6 @@ def ulif_candidates(sources, lemma, vesum_rows):
                         stored = list(map(dict, sources.sources.execute(
                             "SELECT * FROM ulif_forms WHERE entry_id=? ORDER BY id", (row["id"],),
                         )))
-                        page = raw["paradigm"].removeprefix("sha256:")
                         if (all(form["source_page_sha256"] == page
                                 and form["parser_version"] == src.FORMS_PARSER_VERSION for form in stored)
                                 and list(map(src._comparable, stored)) == list(map(src._comparable, parsed["forms"]))):
@@ -725,9 +727,15 @@ def entry_witnesses(sources, lemma, unambiguous, gloss_bound, pos, add, report):
     allowed_pos = {"pron", "pronoun"} if pos == "pron" else {pos}
     for table, key, column, field, source in specs:
         # The table and column identifiers are fixed by the source contracts above.
-        rows = list(map(dict, sources.sources.execute(
-            f"SELECT rowid AS record_id,* FROM {table} WHERE {key}=? ORDER BY rowid", (lemma,),
-        )))
+        if table == "esum_etymology":
+            rows = sources.esum_rows(lemma)
+        else:
+            # The word indexes on grinchenko, dmklinger_uk_en and sum11 use COLLATE NOCASE.
+            # Pair the indexed NOCASE probe with an exact match for identical results.
+            rows = list(map(dict, sources.sources.execute(
+                f"SELECT rowid AS record_id,* FROM {table} WHERE {key}=? COLLATE NOCASE AND {key}=? ORDER BY rowid",
+                (lemma, lemma),
+            )))
         sources._use(f"projection:{table}:{lemma}", rows)
         if not rows:
             report(field, source, "checked_none")
@@ -753,7 +761,7 @@ def entry_witnesses(sources, lemma, unambiguous, gloss_bound, pos, add, report):
                     label = f"ЕСУМ, т. {row['vol']}, с. {row['page']}"
                 add(field, source, locator, value, label=label)
     wiktionary = list(map(dict, sources.sources.execute(
-        "SELECT word,source FROM wiktionary WHERE word=? ORDER BY id", (lemma,),
+        "SELECT word,source FROM wiktionary WHERE word=? COLLATE NOCASE AND word=? ORDER BY id", (lemma, lemma),
     )))
     sources._use(f"projection:wiktionary:{lemma}", wiktionary)
     if wiktionary and unambiguous:
@@ -776,7 +784,7 @@ def secondary_witnesses(sources, lemma, bound, gloss_bound, add, report, *,
     rows = defaultdict(list)
     for row in map(dict, sources.sources.execute(
         "SELECT * FROM slovnyk_me_entries WHERE normalized_word=? "
-        "AND dictionary_slug IN ('synonyms','phraseology','proverbs','ukreng') ORDER BY id", (lemma,),
+        "AND +dictionary_slug IN ('synonyms','phraseology','proverbs','ukreng') ORDER BY id", (lemma,),
     )):
         rows[row["dictionary_slug"]].append(row)
     sources._use(f"projection:slovnyk:{lemma}", dict(rows))
@@ -1160,9 +1168,21 @@ def leaves(value, pointer="", label=None):
         yield pointer, label, value
 
 
-def legacy_payloads(atlas, lemma, frozen_slugs):
-    slugs = sorted({row[0] for row in atlas.execute("SELECT slug FROM articles WHERE lemma=?", (lemma,))}
-                   | set(frozen_slugs))
+def _atlas_slugs_by_lemma(atlas):
+    """Index Atlas articles.slug by exact lemma once per run (articles.lemma is unindexed)."""
+    by_lemma = defaultdict(set)
+    for row in atlas.execute("SELECT lemma, slug FROM articles"):
+        by_lemma[row[0]].add(row[1])
+    return dict(by_lemma)
+
+
+def legacy_payloads(atlas, lemma, frozen_slugs, *, slugs_by_lemma=None):
+    lemma_slugs = (
+        slugs_by_lemma.get(lemma, set())
+        if slugs_by_lemma is not None
+        else {row[0] for row in atlas.execute("SELECT slug FROM articles WHERE lemma=?", (lemma,))}
+    )
+    slugs = sorted(lemma_slugs | set(frozen_slugs))
     for slug in slugs:
         for table, labels in (("articles", "NULL"), ("article_provenance", "source_family")):
             rows = atlas.execute(f"SELECT *,{labels} AS parity_label FROM {table} WHERE slug=? ORDER BY rowid", (slug,))
@@ -1446,7 +1466,7 @@ def load_pilot_sense_choices(root):
     return {"sense": sense_by_card, "ukreng": ukreng_by_card, "readings": dict(readings_by_card), "doc": doc}
 
 
-def build(root, inventory, register):
+def _stream_build(root, inventory, register, *, on_card, on_gap):
     store_paths = {name: assembly.store_path(name, None) for name in ("sources", "vesum", "atlas")}
     targets, gaps = population(root, inventory)
     with ExitStack() as stack:
@@ -1473,9 +1493,23 @@ def build(root, inventory, register):
         pilot_choices = load_pilot_sense_choices(root)
         inputs._use("projection:pilot_sense_choices", pilot_choices["doc"])
         books = foundation.load_register(root / "docs/l2-uk-direct/textbook-selection.yaml")["sources"]
-        return assemble_population(
-            targets, gaps, inputs, atlas, register, digest(inventory), books, pilot_choices=pilot_choices,
+        return _stream_population(
+            targets, gaps, inputs, atlas, register, digest(inventory), books,
+            pilot_choices=pilot_choices, on_card=on_card, on_gap=on_gap,
         )
+
+
+def build(root, inventory, register):
+    cards, inventory_gaps = [], []
+    meta = _stream_build(root, inventory, register, on_card=cards.append, on_gap=inventory_gaps.append)
+    return {
+        "schema_version": "atlas-a1-word-card-preview.v2",
+        "inventory_sha256": meta["inventory_sha256"],
+        "source_reads_sha256": meta["source_reads_sha256"],
+        "cards": cards,
+        "inventory_gaps": inventory_gaps,
+        "counts": meta["counts"],
+    }
 
 
 def field_ledger(values, observations, holds):
@@ -1510,11 +1544,13 @@ def field_ledger(values, observations, holds):
     return rows
 
 
-def assemble_population(targets, gaps, inputs, atlas, register, inventory_sha256, books, *, pilot_choices=None):
+def _stream_population(
+    targets, gaps, inputs, atlas, register, inventory_sha256, books, *,
+    pilot_choices=None, on_card, on_gap,
+):
     sense_choices = pilot_choices["sense"] if pilot_choices else {}
     ukreng_choices = pilot_choices["ukreng"] if pilot_choices else {}
     reading_choices = pilot_choices["readings"] if pilot_choices else {}
-    cards = []
     datasets = Counter()
     # PULS is small. Index every exact folded hit once so a result limit
     # cannot conceal a conflicting row for the same spelling.
@@ -1529,130 +1565,194 @@ def assemble_population(targets, gaps, inputs, atlas, register, inventory_sha256
             for key in sorted(keys):
                 example_puls_by_word[key].append(row)
     inputs._use("projection:examples:puls", example_puls_by_word)
+    atlas_slugs_by_lemma = _atlas_slugs_by_lemma(atlas)
     by_spelling = Counter(_fold_dict_key(card["lemma"]) for card in targets.values())
     # A frozen ULIF anchor belongs to its own card. No other card may bind it.
     anchors = Counter(card["ulif_anchor"]["id"] for card in targets.values() if card["ulif_anchor"])
     if any(count > 1 for count in anchors.values()):
         raise Refusal("frozen_ulif_anchor_not_unique")
-    projection_rows = []
     example_gaps = {}
-    for card_id, card in targets.items():
-        lemma = card["lemma"]
-        spelling = _fold_dict_key(lemma)
-        entries = sorted(card["entry_ids"])
-        target = entries[0] if len(entries) == 1 else None
-        ukreng_choice = ukreng_choices.get((card_id, lemma, target)) if target is not None else None
-        target, values, observations, holds = card_values(
-            inputs, lemma, target, register, puls_by_word.get(spelling, []), by_spelling[spelling] == 1,
-            card["ulif_anchor"], frozenset(anchors) - {card["ulif_anchor"]["id"] if card["ulif_anchor"] else None},
-            ukreng_partition_choice=ukreng_choice,
-        )
-        if target is not None and target not in entries:
-            entries.append(target)
-        if target is None:
-            holds.append("inventory_entry_unbound")
-        choice_key = (card_id, lemma, target) if target is not None else None
-        sense_choice = sense_choices.get(choice_key) if choice_key is not None else None
-        if holds == ["required_examples"]:
-            target_rows = [row for row in inputs.vesum_forms(lemma) if row["entry_id"] == target]
-            ex_choices = (
-                {item["locator"]: item["expected_text"] for item in sense_choice.get("example_choices", ())}
-                if sense_choice is not None else {}
-            )
-            example_gaps[card_id] = examples.ExampleGap(
-                lemma, target, target_rows[0]["pos"],
-                frozenset(normalize_evidence_form(row["word_form"]) for row in target_rows),
-                examples.bound_senses(values, VTS, inputs, sense_choice=sense_choice),
-                reading_choices=reading_choices.get(choice_key, {}),
-                example_choices=ex_choices,
-            )
-        elif sense_choice is not None and sense_choice.get("example_choices"):
-            raise Refusal(f"pilot_example_choice_not_applied:{card_id}")
-        projection_rows.append((card_id, card, lemma, target, entries, values, observations, holds))
+    cards_count = 0
+    card_inventory_rows = 0
+    holds_counts = Counter()
+    obs_counts = Counter()
+    assertion_counts = Counter()
+    slices_counts = Counter()
+    legacy_counts = Counter()
+    legacy_by_reason = Counter()
+    legacy_sections_count = 0
+    atlas_enrichment_rows = 0
 
-    examples.search_corpora(list(example_gaps.values()), inputs, register, books, example_puls_by_word)
-    for card_id, card, lemma, target, entries, values, observations, holds in projection_rows:
-        if "required_examples" in holds:
-            official = [item for item in observations if item["field"] == "definition_uk" and item["source"] == "sum20"]
-            refusals = [("sum20", item["reason"], item["count"], item["locator"]) for item in official]
-            if not refusals:
-                refusals = [("sum20", "no bound sense illustration", 0, None)]
-            gap = example_gaps.get(card_id)
-            if gap is None:
-                refusals.extend((source, "other required sections are held", 0, None)
-                                for source in (examples.TEXTBOOKS, examples.LITERARY))
-            else:
-                refusals.extend((source, reason, count, locator)
-                                for (source, reason), (count, locator) in gap.attempts.items())
-                if gap.values:
-                    values.extend(gap.values)
-                    holds.remove("required_examples")
-            observations.extend({"field": "examples", "source": source, "status": "withheld" if locator else "missing",
-                                 "reason": reason, "count": count, "locator": locator, "owner": OWNER}
-                                for source, reason, count, locator in refusals)
-        frozen_slug = card["frozen_slug"]
-        payloads = list(legacy_payloads(atlas, lemma, [frozen_slug] if frozen_slug else []))
-        slug = None
-        if frozen_slug and atlas.execute("SELECT 1 FROM articles WHERE slug=? AND lemma=?",
-                                         (frozen_slug, lemma)).fetchone():
-            slug = frozen_slug
-        else:
-            slugs = {row[0] for row in atlas.execute("SELECT slug FROM articles WHERE lemma=?", (lemma,))}
-            if len(slugs) == 1 and target is not None and len(inputs.vesum_forms(lemma)) and len({
-                row["entry_id"] for row in inputs.vesum_forms(lemma)
-            }) == 1:
-                slug, = slugs
-        if slug is None:
-            observations.append({"field": "atlas", "source": "atlas", "status": "missing", "count": 0,
-                                 "reason": "atlas_slug_unbound", "locator": None, "owner": OWNER})
-        ledger = parity(payloads, values, slug)
-        observed_sections = {section["section"] for section in ledger}
-        observations.extend(
-            {"field": section, "source": "atlas", "status": "missing", "count": 0,
-             "reason": "legacy_section_absent", "locator": None, "owner": OWNER}
-            for section in sorted(ENRICHMENT_SECTIONS - observed_sections)
-        )
-        status = "held" if holds else "complete"
-        datasets[status] += 1
-        fields = field_ledger(values, observations, holds)
-        datasets["code_fields_complete"] += not any(row["outcome"] == "held" for name, row in fields.items()
-                                                     if name != "examples")
-        cards.append({"card_id": card_id, "lemma": lemma, "entry_ids": entries, "atlas_slug": slug,
-                      "slices": card["slices"], "inventory_rows": card["rows"], "status": status,
-                      "version": digest({"lemma": lemma, "entry_ids": entries, "values": values}),
-                      "values": values, "legacy": ledger, "observations": observations, "gap_ledger": fields,
-                      "holds": [{"reason": reason, "owner": OWNER} for reason in holds]})
-    inventory_gaps = [
-        {"key": key, "rows": rows, "owner": OWNER, "legacy": parity(legacy_payloads(atlas, key, []), [], None)}
-        for key, rows in sorted(gaps.items())
-    ]
-    legacy_sections = [row for item in [*cards, *inventory_gaps] for row in item["legacy"]]
-    legacy_counts = Counter(value["status"] for row in legacy_sections for value in row["values"])
+    def record_legacy(ledger):
+        nonlocal legacy_sections_count, atlas_enrichment_rows
+        legacy_sections_count += len(ledger)
+        for section in ledger:
+            if section["table"] == "enrichment":
+                atlas_enrichment_rows += 1
+            for item in section["values"]:
+                legacy_counts[item["status"]] += 1
+                legacy_by_reason[item["reason"]] += 1
+
+    # Spill pass-1 rows through an anonymous unlinked file so memory stays flat
+    # across the corpus example search regardless of population size.
+    with tempfile.TemporaryFile(mode="w+b") as stage_file:
+        for card_id, card in targets.items():
+            lemma = card["lemma"]
+            spelling = _fold_dict_key(lemma)
+            entries = sorted(card["entry_ids"])
+            target = entries[0] if len(entries) == 1 else None
+            ukreng_choice = ukreng_choices.get((card_id, lemma, target)) if target is not None else None
+            target, values, observations, holds = card_values(
+                inputs, lemma, target, register, puls_by_word.get(spelling, []), by_spelling[spelling] == 1,
+                card["ulif_anchor"], frozenset(anchors) - {card["ulif_anchor"]["id"] if card["ulif_anchor"] else None},
+                ukreng_partition_choice=ukreng_choice,
+            )
+            if target is not None and target not in entries:
+                entries.append(target)
+            if target is None:
+                holds.append("inventory_entry_unbound")
+            vesum_rows = inputs.vesum_forms(lemma)
+            singleton_vesum = len({row["entry_id"] for row in vesum_rows}) == 1
+            choice_key = (card_id, lemma, target) if target is not None else None
+            sense_choice = sense_choices.get(choice_key) if choice_key is not None else None
+            if holds == ["required_examples"]:
+                target_rows = [row for row in vesum_rows if row["entry_id"] == target]
+                ex_choices = (
+                    {item["locator"]: item["expected_text"] for item in sense_choice.get("example_choices", ())}
+                    if sense_choice is not None else {}
+                )
+                example_gaps[card_id] = examples.ExampleGap(
+                    lemma, target, target_rows[0]["pos"],
+                    frozenset(normalize_evidence_form(row["word_form"]) for row in target_rows),
+                    examples.bound_senses(values, VTS, inputs, sense_choice=sense_choice),
+                    reading_choices=reading_choices.get(choice_key, {}),
+                    example_choices=ex_choices,
+                )
+            elif sense_choice is not None and sense_choice.get("example_choices"):
+                raise Refusal(f"pilot_example_choice_not_applied:{card_id}")
+            stage_file.write(canonical([card_id, target, entries, values, observations, holds, singleton_vesum]) + b"\n")
+
+        examples.search_corpora(list(example_gaps.values()), inputs, register, books, example_puls_by_word)
+        example_fill = {
+            "eligible": len(example_gaps),
+            "filled": sum(bool(gap.values) for gap in example_gaps.values()),
+            "literary_cards_filled": sum(any(row["source_id"] == examples.LITERARY for row in gap.values)
+                                         for gap in example_gaps.values()),
+        }
+
+        stage_file.seek(0)
+        for line in stage_file:
+            card_id, target, entries, values, observations, holds, singleton_vesum = json.loads(line)
+            card = targets[card_id]
+            lemma = card["lemma"]
+            if "required_examples" in holds:
+                official = [item for item in observations if item["field"] == "definition_uk" and item["source"] == "sum20"]
+                refusals = [("sum20", item["reason"], item["count"], item["locator"]) for item in official]
+                if not refusals:
+                    refusals = [("sum20", "no bound sense illustration", 0, None)]
+                gap = example_gaps.pop(card_id, None)
+                if gap is None:
+                    refusals.extend((source, "other required sections are held", 0, None)
+                                    for source in (examples.TEXTBOOKS, examples.LITERARY))
+                else:
+                    refusals.extend((source, reason, count, locator)
+                                    for (source, reason), (count, locator) in gap.attempts.items())
+                    if gap.values:
+                        values.extend(gap.values)
+                        holds.remove("required_examples")
+                observations.extend({"field": "examples", "source": source, "status": "withheld" if locator else "missing",
+                                     "reason": reason, "count": count, "locator": locator, "owner": OWNER}
+                                    for source, reason, count, locator in refusals)
+            frozen_slug = card["frozen_slug"]
+            payloads = list(legacy_payloads(
+                atlas, lemma, [frozen_slug] if frozen_slug else [], slugs_by_lemma=atlas_slugs_by_lemma,
+            ))
+            lemma_slugs = atlas_slugs_by_lemma.get(lemma, set())
+            slug = None
+            if frozen_slug and frozen_slug in lemma_slugs:
+                slug = frozen_slug
+            elif len(lemma_slugs) == 1 and target is not None and singleton_vesum:
+                slug, = lemma_slugs
+            if slug is None:
+                observations.append({"field": "atlas", "source": "atlas", "status": "missing", "count": 0,
+                                     "reason": "atlas_slug_unbound", "locator": None, "owner": OWNER})
+            ledger = parity(payloads, values, slug)
+            observed_sections = {section["section"] for section in ledger}
+            observations.extend(
+                {"field": section, "source": "atlas", "status": "missing", "count": 0,
+                 "reason": "legacy_section_absent", "locator": None, "owner": OWNER}
+                for section in sorted(ENRICHMENT_SECTIONS - observed_sections)
+            )
+            status = "held" if holds else "complete"
+            datasets[status] += 1
+            fields = field_ledger(values, observations, holds)
+            datasets["code_fields_complete"] += not any(row["outcome"] == "held" for name, row in fields.items()
+                                                         if name != "examples")
+            card_holds = [{"reason": reason, "owner": OWNER} for reason in holds]
+            card_obj = {
+                "card_id": card_id, "lemma": lemma, "entry_ids": entries, "atlas_slug": slug,
+                "slices": card["slices"], "inventory_rows": card["rows"], "status": status,
+                "version": digest({"lemma": lemma, "entry_ids": entries, "values": values}),
+                "values": values, "legacy": ledger, "observations": observations, "gap_ledger": fields,
+                "holds": card_holds,
+            }
+            cards_count += 1
+            card_inventory_rows += len(card["rows"])
+            for row in card_holds:
+                holds_counts[row["reason"]] += 1
+            for row in observations:
+                obs_counts[row["reason"]] += 1
+            for row in values:
+                assertion_counts["context_only" if row["scope"] == "context" else "supported"] += 1
+            for number in card["slices"]:
+                slices_counts[number] += 1
+            record_legacy(ledger)
+            on_card(card_obj)
+
+    for key, rows in sorted(gaps.items()):
+        gap_ledger = parity(legacy_payloads(atlas, key, [], slugs_by_lemma=atlas_slugs_by_lemma), [], None)
+        record_legacy(gap_ledger)
+        on_gap({"key": key, "rows": rows, "owner": OWNER, "legacy": gap_ledger})
+
+    gap_rows_total = sum(map(len, gaps.values()))
+    counts = {
+        "cards": cards_count,
+        "inventory_rows": card_inventory_rows + gap_rows_total,
+        "inventory_gap_keys": len(gaps),
+        "inventory_gap_rows": gap_rows_total,
+        "complete": datasets["complete"],
+        "held": datasets["held"],
+        "code_fields_complete": datasets["code_fields_complete"],
+        "example_fill": example_fill,
+        "holds": dict(holds_counts),
+        "source_observations": dict(obs_counts),
+        "assertions": dict(assertion_counts),
+        "legacy_values": dict(legacy_counts),
+        "legacy_sections": legacy_sections_count,
+        "atlas_enrichment_rows": atlas_enrichment_rows,
+        "legacy_by_reason": dict(legacy_by_reason),
+        "slices": dict(slices_counts),
+    }
     return {
-        "schema_version": "atlas-a1-word-card-preview.v2", "inventory_sha256": inventory_sha256,
+        "inventory_sha256": inventory_sha256,
         "source_reads_sha256": inputs.consumed_digest(),
+        "counts": counts,
+    }
+
+
+def assemble_population(targets, gaps, inputs, atlas, register, inventory_sha256, books, *, pilot_choices=None):
+    cards, inventory_gaps = [], []
+    meta = _stream_population(
+        targets, gaps, inputs, atlas, register, inventory_sha256, books,
+        pilot_choices=pilot_choices, on_card=cards.append, on_gap=inventory_gaps.append,
+    )
+    return {
+        "schema_version": "atlas-a1-word-card-preview.v2",
+        "inventory_sha256": meta["inventory_sha256"],
+        "source_reads_sha256": meta["source_reads_sha256"],
         "cards": cards,
         "inventory_gaps": inventory_gaps,
-        "counts": {
-            "cards": len(cards), "inventory_rows": sum(len(card["inventory_rows"]) for card in cards)
-            + sum(map(len, gaps.values())), "inventory_gap_keys": len(gaps), "inventory_gap_rows": sum(map(len, gaps.values())),
-            "complete": datasets["complete"], "held": datasets["held"],
-            "code_fields_complete": datasets["code_fields_complete"],
-            "example_fill": {
-                "eligible": len(example_gaps), "filled": sum(bool(gap.values) for gap in example_gaps.values()),
-                "literary_cards_filled": sum(any(row["source_id"] == examples.LITERARY for row in gap.values)
-                                             for gap in example_gaps.values()),
-            },
-            "holds": dict(Counter(row["reason"] for card in cards for row in card["holds"])),
-            "source_observations": dict(Counter(row["reason"] for card in cards for row in card["observations"])),
-            "assertions": dict(Counter("context_only" if row["scope"] == "context" else "supported"
-                                       for card in cards for row in card["values"])),
-            "legacy_values": dict(legacy_counts),
-            "legacy_sections": len(legacy_sections),
-            "atlas_enrichment_rows": sum(section["table"] == "enrichment" for section in legacy_sections),
-            "legacy_by_reason": dict(Counter(value["reason"] for row in legacy_sections for value in row["values"])),
-            "slices": dict(Counter(number for card in cards for number in card["slices"])),
-        },
+        "counts": meta["counts"],
     }
 
 
@@ -1761,6 +1861,14 @@ def projections(result):
     }
 
 
+def _write_private_bytes(path: Path, data: bytes) -> None:
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "wb") as stream:
+        stream.write(data)
+        stream.flush()
+        os.fsync(stream.fileno())
+
+
 def run(root, args):
     if args.sources.suffix != ".json" or args.output.suffix != ".json":
         raise Refusal("source_pin_and_output_must_be_json")
@@ -1768,30 +1876,160 @@ def run(root, args):
         assembly.require_host_only([args.output, args.site_output, *([args.sources] if args.capture_sources else [])])
     inventory = foundation.load(root / "registry/atlas/a1-v1-inventory.json")
     register = foundation.load_register(root / "docs/sources/permissions-register.yaml")
-    result = build(root, inventory, register)
-    output = canonical(result) + b"\n"
-    pages = projections(result)
-    files = {args.output: output, **{args.site_output / path: html.encode() for path, html in pages.items()}}
-    if len(files) != len(pages) + 1 or args.sources.resolve() in {path.resolve() for path in files}:
-        raise Refusal("projection_paths_overlap")
-    # The freeze pins the exact result of store replay, including absences and refusals.
-    pin = canonical({"inventory_sha256": result["inventory_sha256"], "source_reads_sha256": result["source_reads_sha256"],
-                     "projection_sha256": hashlib.sha256(output).hexdigest()}) + b"\n"
-    if args.capture_sources:
-        if args.sources.exists() and args.sources.read_bytes() != pin:
-            raise Refusal("frozen_source_pin_already_exists")
-        files[args.sources] = pin
-    elif args.sources.read_bytes() != pin:
-        raise Refusal("frozen_source_replay_mismatch")
-    existing = set(args.site_output.glob("*.html"))
-    if existing - files.keys():
-        raise Refusal("unexpected_preview_pages_use_fresh_directory")
-    if args.check:
-        if any(path.read_bytes() != data for path, data in files.items()):
-            raise Refusal("delivered_output_mismatch")
-    else:
-        assembly.require_host_only(list(files))
-        for path, data in files.items():
-            path.parent.mkdir(parents=True, exist_ok=True)
-            foundation.atomic_write(path, data, mode=0o600)
-    return result["counts"]
+
+    output_hash = hashlib.sha256()
+    output_mismatch = False
+    page_mismatch = False
+    missing_paths: list[Path] = []
+    expected_pages: set[Path] = set()
+    page_names: list[str] = []
+    links: list[str] = []
+    descriptions: list[str] = []
+    first_card = True
+    first_gap = True
+
+    tmp_output: Path | None = None
+    tmp_site: Path | None = None
+    site_existed = args.site_output.exists()
+
+    try:
+        with ExitStack() as stack:
+            gaps_spool = stack.enter_context(tempfile.TemporaryFile(mode="w+b"))
+            if args.check:
+                compare_stream = (
+                    stack.enter_context(args.output.open("rb"))
+                    if args.output.is_file() else None
+                )
+                if compare_stream is None:
+                    missing_paths.append(args.output)
+                out_stream = None
+            else:
+                args.output.parent.mkdir(parents=True, exist_ok=True)
+                fd, raw_tmp = tempfile.mkstemp(prefix=f".{args.output.name}.", dir=args.output.parent)
+                tmp_output = Path(raw_tmp)
+                out_stream = stack.enter_context(os.fdopen(fd, "wb"))
+                os.fchmod(out_stream.fileno(), 0o600)
+                args.site_output.mkdir(parents=True, exist_ok=True)
+                tmp_site = Path(tempfile.mkdtemp(prefix=".preview-staging.", dir=args.site_output))
+                compare_stream = None
+
+            def emit_json(chunk: bytes) -> None:
+                nonlocal output_mismatch
+                output_hash.update(chunk)
+                if out_stream is not None:
+                    out_stream.write(chunk)
+                elif compare_stream is not None and not output_mismatch:
+                    existing_chunk = compare_stream.read(len(chunk))
+                    if existing_chunk != chunk:
+                        output_mismatch = True
+
+            def handle_page(name: str, html_bytes: bytes) -> None:
+                nonlocal page_mismatch
+                target = args.site_output / name
+                if target in expected_pages:
+                    raise Refusal("projection_paths_overlap")
+                expected_pages.add(target)
+                page_names.append(name)
+                if args.check:
+                    if not target.is_file():
+                        missing_paths.append(target)
+                    elif not page_mismatch and target.read_bytes() != html_bytes:
+                        page_mismatch = True
+                else:
+                    assert tmp_site is not None
+                    _write_private_bytes(tmp_site / name, html_bytes)
+
+            def on_card(card: dict) -> None:
+                nonlocal first_card
+                if not first_card:
+                    emit_json(b",")
+                first_card = False
+                emit_json(canonical(card))
+                if card["status"] == "complete":
+                    name = card["card_id"] + ".html"
+                    links.append(f'<li><a href="./{card["card_id"]}.html">{escape(card["lemma"])}</a></li>')
+                else:
+                    name = "held-" + card["card_id"] + ".html"
+                    reasons = ", ".join(row["reason"].removeprefix("required_").replace("_", " ")
+                                        for row in card["holds"])
+                    descriptions.append(
+                        f'<li><a href="./held-{card["card_id"]}.html">{escape(card["lemma"])}</a>'
+                        f' · {escape(reasons)}</li>'
+                    )
+                handle_page(name, render_card(card).encode("utf-8"))
+
+            def on_gap(gap: dict) -> None:
+                nonlocal first_gap
+                if not first_gap:
+                    gaps_spool.write(b",")
+                first_gap = False
+                gaps_spool.write(canonical(gap))
+
+            emit_json(b'{"cards":[')
+            meta = _stream_build(root, inventory, register, on_card=on_card, on_gap=on_gap)
+            emit_json(b'],"counts":' + canonical(meta["counts"]) + b',"inventory_gaps":[')
+            gaps_spool.seek(0)
+            while chunk := gaps_spool.read(65_536):
+                emit_json(chunk)
+            emit_json(
+                b'],"inventory_sha256":' + canonical(meta["inventory_sha256"])
+                + b',"schema_version":' + canonical("atlas-a1-word-card-preview.v2")
+                + b',"source_reads_sha256":' + canonical(meta["source_reads_sha256"])
+                + b"}\n"
+            )
+            if compare_stream is not None and not output_mismatch and compare_stream.read(1):
+                output_mismatch = True
+            if out_stream is not None:
+                out_stream.flush()
+                os.fsync(out_stream.fileno())
+
+            index_html = render_page(
+                "A1 word cards",
+                f"<p>{len(links)} complete · {len(descriptions)} held</p><ul>"
+                + "".join(links) + "</ul><details><summary>Held cards</summary><ul>"
+                + "".join(descriptions) + "</ul></details>",
+            ).encode("utf-8")
+            handle_page("index.html", index_html)
+
+        file_paths = [args.output, *expected_pages]
+        if len(set(file_paths)) != len(expected_pages) + 1 or args.sources.resolve() in {
+            path.resolve() for path in file_paths
+        }:
+            raise Refusal("projection_paths_overlap")
+        # The freeze pins the exact result of store replay, including absences and refusals.
+        pin = canonical({
+            "inventory_sha256": meta["inventory_sha256"],
+            "source_reads_sha256": meta["source_reads_sha256"],
+            "projection_sha256": output_hash.hexdigest(),
+        }) + b"\n"
+        if args.capture_sources:
+            if args.sources.exists() and args.sources.read_bytes() != pin:
+                raise Refusal("frozen_source_pin_already_exists")
+        elif args.sources.read_bytes() != pin:
+            raise Refusal("frozen_source_replay_mismatch")
+        existing = set(args.site_output.glob("*.html"))
+        if existing - expected_pages:
+            raise Refusal("unexpected_preview_pages_use_fresh_directory")
+        if args.check:
+            if missing_paths:
+                missing_paths[0].read_bytes()
+            if output_mismatch or page_mismatch:
+                raise Refusal("delivered_output_mismatch")
+        else:
+            assembly.require_host_only([*file_paths, *([args.sources] if args.capture_sources else [])])
+            assert tmp_output is not None and tmp_site is not None
+            os.replace(tmp_output, args.output)
+            tmp_output = None
+            for name in page_names:
+                os.replace(tmp_site / name, args.site_output / name)
+            if args.capture_sources:
+                foundation.atomic_write(args.sources, pin, mode=0o600)
+        return meta["counts"]
+    finally:
+        if tmp_output is not None and tmp_output.exists():
+            tmp_output.unlink()
+        if tmp_site is not None and tmp_site.exists():
+            shutil.rmtree(tmp_site, ignore_errors=True)
+        if not args.check and not site_existed and args.site_output.exists():
+            with suppress(OSError):
+                args.site_output.rmdir()
