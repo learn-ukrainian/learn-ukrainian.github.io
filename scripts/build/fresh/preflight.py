@@ -149,7 +149,10 @@ def _excerpt_budget_gaps(
 ) -> list[Gap]:
     """Lesson and course caps on owned excerpts, as publication_right gaps (refusals are reported per step)."""
     texts = {rid: rec for rid, rec in pack_records.items() if record_list_map.get(rid) == "texts"}
-    occurrences = publication.plan_occurrences({"lessons": [plan_entry]})
+    try:
+        occurrences = publication.plan_occurrences({"lessons": [plan_entry]})
+    except ValueError as exc:
+        return [Gap(step=first_step_id, need="publication_right", detail=str(exc))]
     try:
         registry = publication.load_registry() if source_registry is None else source_registry
     except ValueError:

@@ -662,3 +662,11 @@ def test_recap_learner_reads_are_counted_prints_not_an_omission():
     assert publication.lesson_budget_errors(usages)
     unadmitted = publication.measure("a1/syn", publication.plan_occurrences(plan), {"T-001": record}, {})[1]
     assert [step for step, _ref, _message in unadmitted] == ["s1", "s2", "s3"]
+
+
+@pytest.mark.parametrize(
+    "plan", [{"lessons": "x"}, {"lessons": ["x"]}, {"lessons": [{"steps": "x"}]}, {"steps": ["x"]}]
+)
+def test_malformed_plan_shape_refuses_instead_of_undercounting(plan):
+    with pytest.raises(ValueError, match=r"^publication_plan_unresolved:"):
+        publication.plan_occurrences(plan)

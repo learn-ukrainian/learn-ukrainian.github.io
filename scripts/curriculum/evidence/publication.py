@@ -445,9 +445,18 @@ def _plan_prints(plan: dict) -> list[tuple[str, str, str, str]]:
 
     ``quote``: a step that needs a quote prints each T- record it cites (once per step);
     ``recap``: a recap task's ``learner_reads`` selection prints its record again.
+    A malformed plan shape is a typed refusal, never a silent undercount.
     """
+    lessons = plan.get("lessons", [plan]) if isinstance(plan, dict) else None
+    if not isinstance(lessons, list) or not all(
+        isinstance(lesson, dict)
+        and isinstance(lesson.get("steps") or [], list)
+        and all(isinstance(step, dict) for step in lesson.get("steps") or [])
+        for lesson in lessons
+    ):
+        raise ValueError(f"{codes.PUBLICATION_PLAN_UNRESOLVED}: plan lessons or steps are malformed")
     found = []
-    for index, lesson in enumerate(plan.get("lessons", [plan]), 1):
+    for index, lesson in enumerate(lessons, 1):
         lesson_key = str(lesson.get("n", index))
         for step in lesson.get("steps") or []:
             step_id = str(step.get("id", ""))
