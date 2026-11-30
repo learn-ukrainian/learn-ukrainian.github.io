@@ -636,6 +636,10 @@ def _tree(root, modules, site_rows=()):
             (evidence / f"{slug}.yaml").write_text(yaml.safe_dump({"texts": records}))
     data = root / "site/src/data"
     data.mkdir(parents=True)
+    # The build root's own owned-rights overlay names its excerpt sources (#13494 item e).
+    rights = root / publication.OWNED_RIGHTS_FILE
+    rights.parent.mkdir(parents=True)
+    rights.write_text(publication.OWNED_RIGHTS_PATH.read_text(encoding="utf-8"), encoding="utf-8")
     (data / "lexicon-sentence-inventory.json").write_text(json.dumps({"rows": list(site_rows)}))
     (data / "lexicon-daily-pool.json").write_text("[]")
 

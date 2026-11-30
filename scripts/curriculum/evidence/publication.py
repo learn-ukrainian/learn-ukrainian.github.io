@@ -26,8 +26,11 @@ import yaml
 from . import codes
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
-REGISTRY_PATH = REPO_ROOT / "docs/l2-uk-direct/textbook-selection.yaml"
-OWNED_RIGHTS_PATH = REPO_ROOT / "registry/sources/owned-rights.yaml"
+# Registry files, relative to the build root a caller passes as ``repo_root`` (default: this checkout).
+REGISTRY_FILE = "docs/l2-uk-direct/textbook-selection.yaml"
+OWNED_RIGHTS_FILE = "registry/sources/owned-rights.yaml"
+REGISTRY_PATH = REPO_ROOT / REGISTRY_FILE
+OWNED_RIGHTS_PATH = REPO_ROOT / OWNED_RIGHTS_FILE
 EXCERPT_FIELD = "excerpts"
 EXCERPT_ADMISSION = "registry_admitted"
 EXCERPT_KINDS = frozenset({"example_sentence", "gloss"})
@@ -49,15 +52,16 @@ class _UniqueRightsLoader(yaml.SafeLoader):
         return super().construct_mapping(node, deep=deep)
 
 
-def load_owned_rights() -> dict[str, dict]:
-    """Read the mandatory rights overlay, including on injected-registry calls.
+def load_owned_rights(repo_root: Path | None = None) -> dict[str, dict]:
+    """Read the mandatory rights overlay of the build root, including on injected-registry calls.
 
     No cache: withdrawals and malformed revisions are effective on the next
     publication check. This record can deny quotes, never grant them:
     ``excerpts: registry_admitted`` only defers to the registry's per-excerpt admission.
     """
+    path = OWNED_RIGHTS_PATH if repo_root is None else repo_root / OWNED_RIGHTS_FILE
     try:
-        document = yaml.load(OWNED_RIGHTS_PATH.read_text(encoding="utf-8"), Loader=_UniqueRightsLoader)
+        document = yaml.load(path.read_text(encoding="utf-8"), Loader=_UniqueRightsLoader)
         entries = document.get("sources") if isinstance(document, dict) else None
         if (
             type(document.get("schema")) is not int
@@ -84,9 +88,9 @@ def load_owned_rights() -> dict[str, dict]:
         raise ValueError(f"{codes.OWNED_RIGHTS_UNREADABLE}: cannot validate owned rights") from None
 
 
-def _owned_entry(record: dict, *, quote: bool = False) -> dict | None:
+def _owned_entry(record: dict, *, quote: bool = False, repo_root: Path | None = None) -> dict | None:
     """Resolve non-overridable denials before any textbook-selection grant."""
-    entry = load_owned_rights().get((record.get("source") or {}).get("file"))
+    entry = load_owned_rights(repo_root).get((record.get("source") or {}).get("file"))
     if entry is not None:
         if quote and entry.get(EXCERPT_FIELD) != EXCERPT_ADMISSION:
             raise ValueError(f"{codes.OWNED_QUOTE_REFUSED}: owned text is reference only")
@@ -108,9 +112,9 @@ def _parse_registry(path: Path, fingerprint: tuple[int, int, int]) -> dict[str, 
     return entries
 
 
-def load_registry(path: Path | None = None) -> dict[str, Any]:
-    """Load cached exact keys, preserving typed errors and isolating caller mutations."""
-    path = path or REGISTRY_PATH
+def load_registry(path: Path | None = None, *, repo_root: Path | None = None) -> dict[str, Any]:
+    """Load the build root's registry (cached exact keys), preserving typed errors and isolating caller mutations."""
+    path = path or (REGISTRY_PATH if repo_root is None else repo_root / REGISTRY_FILE)
     try:
         stat = path.stat()
     except OSError:
@@ -118,14 +122,14 @@ def load_registry(path: Path | None = None) -> dict[str, Any]:
     return deepcopy(_parse_registry(path, (stat.st_mtime_ns, stat.st_ctime_ns, stat.st_size)))
 
 
-def source_attribution(record: dict, registry: dict | None = None) -> str:
+def source_attribution(record: dict, registry: dict | None = None, *, repo_root: Path | None = None) -> str:
     """One strict Ukrainian textbook citation, required for printed quotes.
 
     Metadata is registry-owned. This formats a citation, never grants quote rights.
     Grade ranges keep two positive integer endpoints rather than a string grade.
     """
-    _owned_entry(record)
-    entries = load_registry() if registry is None else registry
+    _owned_entry(record, repo_root=repo_root)
+    entries = load_registry(repo_root=repo_root) if registry is None else registry
     source = record.get("source") or {}
     entry = entries.get(source.get("file"))
     try:
@@ -163,14 +167,16 @@ def source_attribution(record: dict, registry: dict | None = None) -> str:
         raise ValueError(f"{codes.PUBLICATION_ATTRIBUTION}: {record.get('id')} incomplete source attribution") from exc
 
 
-def resource_citation(record: dict, registry: dict | None = None) -> dict[str, str] | None:
+def resource_citation(
+    record: dict, registry: dict | None = None, *, repo_root: Path | None = None
+) -> dict[str, str] | None:
     """Return registry-owned resource metadata without requiring quote permission.
 
     Sources without citable metadata are omitted; registry read failures still
     propagate. A credit never admits the record's quote or supports text.
     """
-    owned = _owned_entry(record)
-    entries = load_registry() if registry is None else registry
+    owned = _owned_entry(record, repo_root=repo_root)
+    entries = load_registry(repo_root=repo_root) if registry is None else registry
     source = record.get("source") or {}
     entry = entries.get(source.get("file"))
     if isinstance(entry, dict) and entry.get("file") == source.get("file") and entry.get("kind") == source.get("kind"):
@@ -203,7 +209,7 @@ def resource_citation(record: dict, registry: dict | None = None) -> dict[str, s
         return {"title": title, "url": "", "description": ""}
     try:
         return {
-            "title": source_attribution(record, entries),
+            "title": source_attribution(record, entries, repo_root=repo_root),
             "url": "",
             "description": "",
         }
@@ -211,14 +217,14 @@ def resource_citation(record: dict, registry: dict | None = None) -> dict[str, s
         return None
 
 
-def quote_attribution(record: dict, registry: dict | None = None) -> str:
+def quote_attribution(record: dict, registry: dict | None = None, *, repo_root: Path | None = None) -> str:
     """Validate one excerpt and return its required, source-bound attribution.
 
     limit_chars measures the original excerpt's Unicode characters, before
     normalization or stress annotation. No truncation or pack-provided policy.
     """
-    owned = _owned_entry(record, quote=True)
-    entries = load_registry() if registry is None else registry
+    owned = _owned_entry(record, quote=True, repo_root=repo_root)
+    entries = load_registry(repo_root=repo_root) if registry is None else registry
     source = record.get("source") or {}
     entry = entries.get(source.get("file"))
     if owned is not None:
@@ -241,7 +247,7 @@ def quote_attribution(record: dict, registry: dict | None = None) -> str:
         )
     if right.get("attribution") != "ukrainian-short":
         raise ValueError(f"{codes.PUBLICATION_ATTRIBUTION}: {record.get('id')} unsupported attribution format")
-    return source_attribution(record, entries)
+    return source_attribution(record, entries, repo_root=repo_root)
 
 
 def quoted_records(plan: dict) -> dict[str, str]:
@@ -439,9 +445,9 @@ def _admitted_excerpt(record: dict, entry: Any) -> Admission:
     return Admission(policy, item["kind"], item["unit"], item["unit_chars"], chars)
 
 
-def excerpt_sources() -> list[str]:
+def excerpt_sources(repo_root: Path | None = None) -> list[str]:
     """The overlay's exact denominator of sources that may print registry-admitted excerpts."""
-    return sorted(slug for slug, entry in load_owned_rights().items() if entry.get(EXCERPT_FIELD) == EXCERPT_ADMISSION)
+    return sorted(slug for slug, entry in load_owned_rights(repo_root).items() if entry.get(EXCERPT_FIELD) == EXCERPT_ADMISSION)
 
 
 @dataclass(frozen=True)
@@ -524,13 +530,15 @@ def measure(
     texts: dict[str, dict],
     registry: dict,
     examples: dict[str, dict] | None = None,
+    *,
+    repo_root: Path | None = None,
 ) -> tuple[list[Usage], list[tuple[Print, str]]]:
     """Measure the owned-excerpt prints among planned prints; other sources keep their own check.
 
     An owned source prints only through an admitted text record: its example records
     never print. Returns the admitted usages and the refusals as (print, typed message).
     """
-    excerpt = set(excerpt_sources())
+    excerpt = set(excerpt_sources(repo_root))
     usages, errors = [], []
     for item in prints:
         record = texts.get(item.ref) or (examples or {}).get(item.ref)
@@ -604,14 +612,19 @@ def lesson_budget_errors(usages: list[Usage]) -> list[str]:
 
 
 def printed_excerpt_errors(
-    draft: dict, lesson: dict, texts: dict[str, dict], examples: dict[str, dict] | None = None
+    draft: dict,
+    lesson: dict,
+    texts: dict[str, dict],
+    examples: dict[str, dict] | None = None,
+    *,
+    repo_root: Path | None = None,
 ) -> list[str]:
     """Assembly: a draft prints an owned excerpt only at a planned (step, record), at most once.
 
     The budgets are proved over planned prints, so this keeps actual prints within them;
     an owned-source example record never prints.
     """
-    excerpt = set(excerpt_sources())
+    excerpt = set(excerpt_sources(repo_root))
     planned = {(item.step, item.ref) for item in plan_occurrences({"lessons": [lesson]}) if item.path == "quote"}
     seen: set[tuple[str, str]] = set()
     errors = []
@@ -646,8 +659,8 @@ def site_usage(repo_root: Path | None = None) -> dict[str, Any]:
     named source and every logical unit (worst case), never as zero. An unreadable
     site-data file fails closed.
     """
+    files = excerpt_sources(repo_root)
     repo_root = repo_root or REPO_ROOT
-    files = excerpt_sources()
     per_file: dict[str, dict[str, Any]] = {file: {"rows": 0, "chars": 0, "chunks": {}} for file in files}
     unresolved = {"rows": 0, "chars": 0}
     by_path = {}
@@ -700,7 +713,9 @@ def _pack_records(pack_doc: Any) -> tuple[dict[str, dict], dict[str, dict]]:
     return found[0], found[1]
 
 
-def course_usage(plans_root: Path, evidence_root: Path, registry: dict) -> tuple[list[Usage], list[str]]:
+def course_usage(
+    plans_root: Path, evidence_root: Path, registry: dict, *, repo_root: Path | None = None
+) -> tuple[list[Usage], list[str]]:
     """Admitted excerpt prints across every active plan of the course, read from the tree.
 
     Every planned print must resolve to a well-formed pack record; anything else is
@@ -737,7 +752,7 @@ def course_usage(plans_root: Path, evidence_root: Path, registry: dict) -> tuple
                 errors.append(f"{codes.EXCERPT_USAGE_UNRESOLVED}: {module} plans prints of records missing from its pack: {missing}")
                 continue
             # A refused excerpt never prints; its own module's verification reports it.
-            usages += measure(module, prints, texts, registry, examples)[0]
+            usages += measure(module, prints, texts, registry, examples, repo_root=repo_root)[0]
     return usages, errors
 
 
@@ -795,13 +810,16 @@ def course_errors(
     """
     if not current:
         return []
-    repo_root = repo_root or REPO_ROOT
     try:
         site = site_usage(repo_root)
     except ValueError as exc:
         return [str(exc)]
+    root = repo_root or REPO_ROOT
     tree, errors = course_usage(
-        repo_root / "curriculum/l2-uk-en/lesson-plans", repo_root / "curriculum/l2-uk-en/evidence", registry
+        root / "curriculum/l2-uk-en/lesson-plans",
+        root / "curriculum/l2-uk-en/evidence",
+        registry,
+        repo_root=repo_root,
     )
     module, lesson = replaces
     kept = [usage for usage in tree if usage.module != module or (lesson is not None and usage.lesson != lesson)]
@@ -835,10 +853,10 @@ def lesson_print_errors(
     for item in prints:
         if item.path == "recap" and item.ref in texts and item.ref not in quoted:
             try:
-                quote_attribution(texts[item.ref], registry)
+                quote_attribution(texts[item.ref], registry, repo_root=repo_root)
             except ValueError as exc:
                 found[item.step, str(exc)] = None
-    usages, refused = measure(module, prints, texts, registry, examples)
+    usages, refused = measure(module, prints, texts, registry, examples, repo_root=repo_root)
     for item, message in refused:
         # Only a quote-need print's refusal is already reported, by the caller's per-step check;
         # the same record's recap or example print keeps its own refusal (a word selection over the limit).
@@ -853,10 +871,12 @@ def lesson_print_errors(
     return usages, list(found)
 
 
-def denominator_drift(execute: Any, registry: dict, files: list[str] | None = None) -> list[str]:
+def denominator_drift(
+    execute: Any, registry: dict, files: list[str] | None = None, *, repo_root: Path | None = None
+) -> list[str]:
     """Database-present check: canonical full-section denominators and admitted unit sizes."""
     errors = []
-    for file in files if files is not None else excerpt_sources():
+    for file in files if files is not None else excerpt_sources(repo_root):
         try:
             policy = excerpt_policy(registry.get(file), file)
         except ValueError as exc:
@@ -921,22 +941,22 @@ def course_report(
     execute: Any = None,
 ) -> dict[str, Any]:
     """Metadata-only course report for every named source, including zero-use and unresolved provenance."""
-    entries = load_registry() if registry is None else registry
-    repo_root = repo_root or REPO_ROOT
-    plans_root = plans_root or repo_root / "curriculum/l2-uk-en/lesson-plans"
-    evidence_root = evidence_root or repo_root / "curriculum/l2-uk-en/evidence"
+    entries = load_registry(repo_root=repo_root) if registry is None else registry
+    tree = repo_root or REPO_ROOT
+    plans_root = plans_root or tree / "curriculum/l2-uk-en/lesson-plans"
+    evidence_root = evidence_root or tree / "curriculum/l2-uk-en/evidence"
     errors: list[str] = []
     try:
         site = site_usage(repo_root)
     except ValueError as exc:
         errors.append(str(exc))
         site = None
-    usages, usage_errors = course_usage(plans_root, evidence_root, entries)
+    usages, usage_errors = course_usage(plans_root, evidence_root, entries, repo_root=repo_root)
     errors += usage_errors
     if site is not None:
         errors += course_budget_errors(usages, site)
     rows = []
-    for file in excerpt_sources():
+    for file in excerpt_sources(repo_root):
         row: dict[str, Any] = {"source": file}
         try:
             policy = excerpt_policy(entries.get(file), file)
@@ -977,7 +997,7 @@ def course_report(
         rows.append(row)
     denominators: Any = "not_checked"
     if execute is not None:
-        drift = denominator_drift(execute, entries)
+        drift = denominator_drift(execute, entries, repo_root=repo_root)
         errors += drift
         denominators = {"checked": True, "drift": drift}
     return {

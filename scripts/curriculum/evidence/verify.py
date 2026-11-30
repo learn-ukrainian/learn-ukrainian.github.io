@@ -767,7 +767,9 @@ def _excerpt_budget_errors(
     errors = list(dict.fromkeys(message for _step, message in found))
     if usages:
         execute = api._db().execute
-        errors += publication.denominator_drift(execute, registry, sorted({usage.file for usage in usages}))
+        errors += publication.denominator_drift(
+            execute, registry, sorted({usage.file for usage in usages}), repo_root=repo_root
+        )
         errors += publication.unit_mapping_errors(execute, usages, texts)
     return errors
 
@@ -795,8 +797,8 @@ def verify_pack(
     A cited gloss whose sense binding CI cannot check is checked against its host-local proof
     when one is present (``sense_bindings.LocalProof``; ``sense_proof_dir``, else
     LU_SENSE_PROOF_DIR, and the dispatch task store); with none it stays a CI notice warning.
-    ``repo_root`` is the curriculum tree whose plans and site data the owned-excerpt course
-    caps count (#10106); default: this checkout.
+    ``repo_root`` is the curriculum tree whose source registry, owned-rights overlay, plans and
+    site data the publication checks and owned-excerpt course caps read (#10106); default: this checkout.
     """
     plans_base = (
         Path(plans_dir) if plans_dir is not None else REPO_ROOT / "curriculum/l2-uk-en/lesson-plans" / level
@@ -1054,7 +1056,7 @@ def verify_pack(
                 f"{codes.PUBLICATION_PLAN_UNRESOLVED}: cannot resolve planned quote use: {type(exc).__name__}"
             )
         try:
-            publication_registry = publication.load_registry()
+            publication_registry = publication.load_registry(repo_root=repo_root)
         except ValueError as exc:
             errors.append(str(exc))
             publication_registry = {}
@@ -1062,7 +1064,7 @@ def verify_pack(
             verify_quote(t["id"], t["quote"], t["sha256"], t["source"], table="textbooks")
             if t["id"] in quote_refs:
                 try:
-                    publication.quote_attribution(t, publication_registry)
+                    publication.quote_attribution(t, publication_registry, repo_root=repo_root)
                 except ValueError as exc:
                     errors.append(str(exc))
         for ref in quote_refs.keys() - {t["id"] for t in pack_doc.get("texts", [])}:

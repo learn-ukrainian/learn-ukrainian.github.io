@@ -104,6 +104,28 @@ def test_apply_stress_refuses_a_different_surface():
 # --- Canonical Schema-Valid Fixture Builders ---
 
 
+def seed_publication_registry(root: Path, registry: dict[str, Any] | None = None) -> None:
+    """Give a synthetic build root its own source registry and owned-rights overlay.
+
+    Publication checks read both from the build root (#13494 item e), so a synthetic root
+    carries copies of this checkout's files (``registry`` replaces the source registry).
+    """
+    from scripts.curriculum.evidence import publication
+
+    for name, source in (
+        (publication.REGISTRY_FILE, publication.REGISTRY_PATH),
+        (publication.OWNED_RIGHTS_FILE, publication.OWNED_RIGHTS_PATH),
+    ):
+        target = root / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if not target.exists():
+            target.write_bytes(source.read_bytes())
+    if registry is not None:
+        (root / publication.REGISTRY_FILE).write_text(
+            yaml.safe_dump({"sources": registry}, allow_unicode=True), encoding="utf-8"
+        )
+
+
 def make_pack(
     *,
     texts: list[dict[str, Any]] | None = None,
@@ -2202,6 +2224,7 @@ def test_true_false_boolean_answer_and_correct_produce_no_answer_units_and_rende
 def test_grounding_only_resource_reaches_render_and_build_report(tmp_path, monkeypatch, file, expected):
     from scripts.build.fresh.assemble import CheckResult
 
+    seed_publication_registry(tmp_path)
     text = make_text_record(1, "PRIVATE TEXT MUST NEVER PRINT", page=12)
     text["source"]["file"] = file
     text["supports"] = "PRIVATE SUPPORTS MUST NEVER PRINT"
@@ -2510,9 +2533,8 @@ def test_assembly_rechecks_owned_excerpt_course_caps_for_reused_drafts(tmp_path,
             "unit_chars": 3000,
         }
     ]
-    registry_path = tmp_path / "registry.yaml"
-    registry_path.write_text(yaml.safe_dump({"sources": registry}, allow_unicode=True), encoding="utf-8")
-    monkeypatch.setattr(publication, "REGISTRY_PATH", registry_path)
+    # The admission lives only in the build root's registry, never in this checkout's (#13494 item e).
+    seed_publication_registry(tmp_path, registry)
     plan = {"lessons": [{"n": 1, "steps": [{"id": "s1", "needs": ["quote"], "evidence": ["T-001"]}]}]}
     data = tmp_path / "site/src/data"
     data.mkdir(parents=True)
