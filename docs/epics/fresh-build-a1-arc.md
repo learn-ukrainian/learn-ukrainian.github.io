@@ -612,9 +612,8 @@ Each of the seven subsections (a)–(g) below reflects the OHO baseline and inco
 
 ### (e) Pacing rules made explicit
 
-- **OHO and pilot rubric evidence:** `docs/epics/fresh-build-a1-v1-import.md` lines 150–175 (the pilot rubric):
-  - With the full alphabet presented at Position 2 per the adopted OHO approach (subsection d), the pilot rule capping new letters at 3 per lesson is dropped for positions 2–5 per the adopted decision.
-  - At most one new grammar slice per lesson.
+- Positions 2–5 follow the alphabet pacing in subsection (d).
+- Each lesson introduces at most one new grammar slice.
 - **Positions 2–3 allocation:**
   - Communicative phrases in positions 2–3 (greetings, *Мене звати...*) are handled as fixed lexical chunks.
   - *Recap lesson integration:* Embedding recap and communicative integration within instructional lessons frees full instructional capacity for conversational practice, avoiding standalone dead-end recaps.

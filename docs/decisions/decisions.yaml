@@ -188,12 +188,9 @@ decisions:
     superseded_by: dec-015
     superseded_note: >-
       Superseded by dec-015 and the fresh A1–B2 rebuild accepted by the operator
-      2026-09-21 (docs/epics/fresh-build-requirements.md header). The remaining
-      A1-only gate, documented on 2026-10-16 in
-      docs/epics/fresh-build-a1-v1-import.md (#10881, design PR #10882),
-      requires hash-pinned repaired A1-v1 input and a single-lesson blind
-      comparison proving improvement before using the fresh engine for A1.
-      A win permits a later adoption decision, not rollout.
+      2026-09-21 (docs/epics/fresh-build-requirements.md header). The A1-only
+      import exception from 2026-10-16 (#10881, design PR #10882) was superseded
+      by dec-020. The single-lesson blind comparison still governs adoption.
     depends_on: []
 
   - id: dec-009
@@ -509,3 +506,23 @@ decisions:
           for copies #13032 deletes.
     superseded_by: null
     depends_on: []
+
+  - id: dec-020
+    status: active
+    date: 2026-11-30
+    expires: 2027-02-28
+    scope: pipeline
+    title: "Start the new A1 without A1-v1 lesson text"
+    reasoning: >-
+      Reusing old lessons can carry their defects into the new edition. The A1
+      writer uses the new plan, locked evidence pack, word store, Oho! A1
+      meanings, dictionaries and approved sources. A1-v1 stays published under
+      R-05 and supplies the benchmark for the blind comparison only.
+    evidence:
+      - "Operator decision DEC-397F-A1CLEAN, 2026-11-30"
+      - "#8397, superseding the 2026-10-16 import exception in #10881"
+    alternatives:
+      - option: "Import hash-pinned repaired A1-v1 blocks and activities"
+        rejected_because: "Pinning tracks provenance. Imported text can still carry defects into the writer's inputs."
+    superseded_by: null
+    depends_on: [dec-015]
