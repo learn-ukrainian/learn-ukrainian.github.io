@@ -271,7 +271,7 @@ def append(
     if outcome_facts is None:
         from scripts.review.receipts.outcomes import classify_outcome
 
-        outcome_facts = classify_outcome(tool, status, result)
+        outcome_facts = classify_outcome(tool, status, result, arguments=arguments)
     path = Path(ledger_path)
     lock_path = path.with_name(path.name + ".lock")
     with _LOCK, _flock_path(lock_path):

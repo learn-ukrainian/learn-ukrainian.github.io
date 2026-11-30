@@ -202,7 +202,7 @@ def _outcome_shown(outcome: str, record: dict[str, Any]) -> bool:
 
         tool = record.get("tool", "")
         result_text = record.get("result", "")
-        facts = classify_outcome(tool, call_status or "ok", result_text)
+        facts = classify_outcome(tool, call_status or "ok", result_text, arguments=record.get("arguments") or {})
 
     if outcome == "error":
         return call_status == "error" or facts.get("status") == "error"

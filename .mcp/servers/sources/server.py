@@ -1888,7 +1888,7 @@ def _review_record(
 
     try:
         result_text = _review_result_text(content)
-        facts = classify_outcome(name, status, result_text)
+        facts = classify_outcome(name, status, result_text, arguments=freeze_arguments(arguments))
         receipt_id = recorder.record(
             tool=name,
             arguments=freeze_arguments(arguments),

@@ -1,152 +1,133 @@
-"""Per-tool search outcome classifier for review receipts (#8430, #8397).
+"""Per-tool search outcome classifier for review receipts (#8430, #8397, #13469).
 
-Decides whether a tool call produced no hits, hits but no support, unavailable,
-or error from structured facts captured at record time.
+Decides from one recorded Sources call (tool, call status, the result text the
+ledger stores, and the call's arguments) whether the lookup produced hits, no
+hits, an unavailable source, or no evidence at all (``error``).
 
-Invalid-input rejections (structured markers, leading ``invalid_input:`` text,
-VESUM rejection summaries and stress-oracle summaries) become error with zero
-hits before any unavailable, no-result or hit classification.
+The rules, in order:
 
-Real "no result" forms across the review tools in .mcp/servers/sources/server.py:
---------------------------------------------------------------------------------
-Tool                  Line(s) in server.py  "No result" wording / pattern
---------------------  --------------------  --------------------------------------
-check_text            2433                  JSON problems: [] and suspicions: [] ; errors and truncation are not clean
-check_russian_shadow  1200-1202             JSON {"matches_russian": false, "confidence": 0.0}
-verify_quote          1264-1275             JSON {"matched": false, "best_confidence": 0.0, "matched_lines": []}
-search_text           1737                  "No results found."
-search_ua_gec_errors  1891                  f"No UA-GEC results found for: \"{query}\""
-verify_words          2095, 2260            "Found: 0/{total}" / all words "- **{word}** — NOT FOUND"
-inspect_word          2212                  f"'{word}' — Status: NOT_FOUND"
-inspect_words         2260                  all words "- **{word}** — NOT FOUND"
-verify_stress         2296                  f"{label} — not_found" / f"{word} — no result"
-query_grac            2533, 2546, 2548,     status: "unavailable" (2533), frequency = 0 (2548),
-                      2564, 2573            "No concordance results for:" (2564),
-                                            "No collocations found for:" (2573),
-                                            "GRAC query failed for:" (2546)
-query_ulif            handle_query_ulif     status: "not_found" (authoritative local miss),
-                                            f"No ULIF entry found for: '{word}'",
-                                            f"No ULIF paradigm found for: '{word}'"
-query_r2u             2690                  f"No r2u translation found for: '{word}'"
-query_sum20           2734                  f"No official offline СУМ-20 entry is currently ingested for '{word}'."
-query_pravopys        2838                  f"No pravopys section found for: '{topic}'"
-search_style_guide    2924                  f"No results in Антоненко-Давидович for: \"{query}\""
-query_cefr_level      2924                  f"No results in PULS CEFR for: \"{query}\""
-search_heritage       3033                  f"No heritage evidence found for: \"{query}\""
+1. A failed or refused call is that status.
+2. An invalid-input rejection (structured marker, leading ``invalid_input:``
+   text, VESUM rejection summary or stress-oracle summary) is ``error``.
+3. A structured unavailable status (``status: unavailable``, ``error_code``
+   ``source_unavailable`` or ``database_unavailable``) is ``unavailable``.
+4. A lookup that did not run is ``error`` with ``reason: not_performed``: the
+   tool declared it (ЕСУМ ``status: not_implemented``), the query holds no
+   letter or digit, the server's own tokenizer leaves no searchable term, or a
+   lookup's own early return applies (``search_resources`` modes, a blank
+   ``search_text`` source file). The empty answer says nothing about the source.
+5. Each recorded review tool has one rule. It reads the tool's structured
+   payload first, else the line the server writes at the very start of the
+   result: later lines echo the caller's own query, so they never decide.
+   Hits are counted from that header first, so a usable result that also
+   reports a partial outage (slovnyk.me or heritage live notice, GRAC form
+   breakdown) keeps its hits. Only then is the tool's own whole-result outage
+   line ``unavailable``, and its own miss line ``no_hits``. Text matching none
+   of them keeps the pre-#13469 reading (``_unmatched``) and is never an outage.
+   A miss under a filter the lookup resolves against product data first
+   (search_text ``subject``, slovnyk.me ``dictionaries``) is ``error`` with
+   ``reason: unverified_miss``: an unknown filter returns the same miss text
+   without searching.
+6. A tool without a rule is ``error`` with ``reason: unclassified_tool``: its
+   text is never counted as a hit. The review recorder refuses those tools
+   before their handler runs.
+
+Stored ``outcome_facts`` keep the four keys every consumer reads
+(``call_status``, ``hits``, ``status``, ``unavailable``); ``reason`` is
+optional, so ledgers written before it still read unchanged.
 """
 
 from __future__ import annotations
 
 import json
 import re
+from collections.abc import Callable
 from typing import Any
 
-# Review tools with cited line numbers in server.py and their characteristic
-# "no result" indicator. check_text is clean only when both lists are empty
-# and the summary is not truncated; errors are not that result.
-REVIEW_TOOL_NO_RESULT_PATTERNS: dict[str, dict[str, Any]] = {
-    "verify_word": {"pattern": "NOT FOUND in VESUM", "handler": "sources_handlers.handle_verify_word"},
-    "verify_lemma": {"pattern": "NOT FOUND in VESUM", "handler": "sources_handlers.handle_verify_lemma"},
-    "search_slovnyk_me": {"pattern": "No slovnyk.me results for:", "handler": "handle_search_slovnyk_me"},
-    "search_esum": {"pattern": '{"status": "not_implemented"}', "handler": "handle_search_esum"},
-    "search_grinchenko_1907": {"pattern": "No results in Грінченко for:", "handler": "handle_dict_search"},
-    "search_definitions": {"pattern": "No results in СУМ-11 for:", "handler": "handle_dict_search"},
-    "check_text": {
-        "line": 2433,
-        "pattern": '{"problems": [], "suspicions": []}',
-    },
-    "check_russian_shadow": {
-        "line": 1202,
-        "pattern": '{"matches_russian": false}',
-    },
-    "verify_quote": {
-        "line": 1275,
-        "pattern": '{"matched": false, "best_confidence": 0.0, "matched_lines": []}',
-    },
-    "search_text": {
-        "line": 1737,
-        "pattern": "No results found.",
-    },
-    "search_ua_gec_errors": {
-        "line": 1891,
-        "pattern": 'No UA-GEC results found for: "{query}"',
-    },
-    "verify_words": {
-        "line": 2095,
-        "pattern": "Found: 0/{total}",
-    },
-    "inspect_word": {
-        "line": 2212,
-        "pattern": "'{word}' — Status: NOT_FOUND",
-    },
-    "inspect_words": {
-        "line": 2260,
-        "pattern": "- **{word}** — NOT FOUND",
-    },
-    "verify_stress": {
-        "line": 2296,
-        "pattern": "{label} — not_found / {word} — no result",
-    },
-    "query_grac": {
-        "line": 2548,
-        "pattern": "**{word}**: frequency = 0, relative = 0.00 per million",
-    },
-    "query_ulif": {
-        "line": 2625,
-        "pattern": "No ULIF paradigm found for: '{word}'",
-    },
-    "query_r2u": {
-        "line": 2690,
-        "pattern": "No r2u translation found for: '{word}'",
-    },
-    "query_sum20": {
-        "line": 2734,
-        "pattern": "No official offline СУМ-20 entry is currently ingested for '{word}'.",
-    },
-    "query_pravopys": {
-        "line": 2838,
-        "pattern": "No pravopys section found for: '{topic}'",
-    },
-    "search_style_guide": {
-        "line": 2924,
-        "pattern": 'No results in Антоненко-Давидович for: "{query}"',
-    },
-    "query_cefr_level": {
-        "line": 2924,
-        "pattern": 'No results in PULS CEFR for: "{query}"',
-    },
-    "search_heritage": {
-        "line": 3033,
-        "pattern": 'No heritage evidence found for: "{query}"',
-    },
-}
+_Rule = Callable[[str, Any, dict[str, Any]], dict[str, Any]]
+
+
+def _facts(status: str, hits: int = 0, *, reason: str | None = None) -> dict[str, Any]:
+    facts: dict[str, Any] = {
+        "call_status": "ok",
+        "hits": hits,
+        "status": status,
+        "unavailable": status == "unavailable",
+    }
+    if reason is not None:
+        facts["reason"] = reason
+    return facts
+
+
+def _counted(hits: int) -> dict[str, Any]:
+    return _facts("hits_found", hits) if hits > 0 else _facts("no_hits")
+
+
+_MISS_WORDS = ("no result", "no hits", "not found", "0 results")
+
+
+def _unmatched(text: str) -> dict[str, Any]:
+    """Text of a recorded tool that matches none of its documented shapes.
+
+    Kept as before #13469: a miss word means no hits, other non-empty text one
+    hit. It never means an outage, which needs the tool's own outage line.
+    """
+    if not text.strip() or any(word in text.casefold() for word in _MISS_WORDS):
+        return _facts("no_hits")
+    return _counted(1)
+
+
+_RAW_PAYLOAD = re.compile(r"\n(?:- )?Raw payload:[ \n]")
 
 
 def _extract_json(text: str) -> Any | None:
+    """The whole result as JSON, or the inspect tools' trailing ``Raw payload``.
+
+    The payload is the last block the server writes. Prose lines before it
+    echo the caller's words, so only the last marker counts.
+    """
     stripped = text.strip()
     if (stripped.startswith("{") and stripped.endswith("}")) or (stripped.startswith("[") and stripped.endswith("]")):
         try:
             return json.loads(stripped)
         except Exception:
             pass
-    # Check for raw payload embedded in markdown
-    raw_match = re.search(r"Raw payload:\s*\n(\{.*\})", stripped, re.DOTALL)
-    if raw_match:
+    markers = list(_RAW_PAYLOAD.finditer(stripped))
+    if markers:
         try:
-            return json.loads(raw_match.group(1))
+            return json.loads(stripped[markers[-1].end() :])
         except Exception:
             pass
     return None
 
 
-def _check_text_source_unavailable(text: str, parsed: Any | None) -> bool:
-    """True when check_text failed because a source database could not be read."""
-    if isinstance(parsed, dict):
-        if parsed.get("error_code") == "source_unavailable":
-            return True
-        error = parsed.get("error")
-        return parsed.get("status") == "error" and "source_unavailable" in str(error)
-    return "source_unavailable" in text
+def _line(pattern: str, text: str) -> re.Match[str] | None:
+    """``pattern`` at the start of the result, where the server writes its header or status line.
+
+    Anchored at the start: later lines echo the caller's query, so a header
+    anywhere else could be the caller's own text.
+    """
+    return re.match(pattern, text.lstrip())
+
+
+def _number(value: str) -> int:
+    return int(value.replace(",", ""))
+
+
+def _header_rule(hit: str, *, miss: str, outage: str | None = None) -> _Rule:
+    """Rule for a tool whose hit header names its hit count in group 1."""
+
+    def rule(text: str, _parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
+        found = _line(hit, text)
+        if found:
+            return _counted(_number(found.group(1)))
+        if outage is not None and _line(outage, text):
+            return _facts("unavailable")
+        if _line(miss, text):
+            return _facts("no_hits")
+        return _unmatched(text)
+
+    return rule
 
 
 def _count_int_values(mapping: Any) -> int:
@@ -185,290 +166,483 @@ def _check_text_hits(parsed: dict[str, Any]) -> int:
     return hits
 
 
-def _classify_tool_hits(tool: str, text: str, parsed: Any | None) -> int:
-    if tool in {"verify_word", "verify_lemma"}:
-        key = "matches" if tool == "verify_word" else "forms"
-        if isinstance(parsed, dict):
-            payload = parsed.get("result", parsed)
-            if isinstance(payload, dict) and isinstance(payload.get(key), list):
-                return len(payload[key])
-        return 0 if "NOT FOUND in VESUM" in text else (1 if text.strip() else 0)
-
-    if tool == "search_slovnyk_me":
-        return 0 if text.startswith("No slovnyk.me results for:") else (1 if text.strip() else 0)
-
-    if tool == "search_esum":
-        if isinstance(parsed, dict) and parsed.get("status") == "not_implemented":
-            return 0
-        return 0 if "No results in ЕСУМ for:" in text else (1 if text.strip() else 0)
-
-    if tool in {"search_grinchenko_1907", "search_definitions"}:
-        label = "Грінченко" if tool == "search_grinchenko_1907" else "СУМ-11"
-        # СУМ-11 prepends its non-authority notice even on a miss.
-        return 0 if f"No results in {label} for:" in text else (1 if text.strip() else 0)
-
-    if tool == "check_text" and isinstance(parsed, dict) and isinstance(parsed.get("problems"), list):
-        return _check_text_hits(parsed)
-
-    if tool == "check_russian_shadow":
-        if isinstance(parsed, dict):
-            return 1 if parsed.get("matches_russian") else 0
-        if '"matches_russian": false' in text:
-            return 0
-        if '"matches_russian": true' in text:
-            return 1
-        return 0
-
-    if tool == "verify_quote":
-        if isinstance(parsed, dict):
-            matched_lines = parsed.get("matched_lines")
-            if isinstance(matched_lines, list) and matched_lines:
-                return len(matched_lines)
-            if parsed.get("matched") or float(parsed.get("best_confidence", 0.0) or 0.0) > 0.0:
-                return 1
-            return 0
-        if '"matched": false' in text and '"best_confidence": 0.0' in text:
-            return 0
-        return 1 if text.strip() else 0
-
-    if tool == "verify_words":
-        # Check Found: X/Y pattern first
-        found_match = re.search(r"Found:\s*(\d+)/(\d+)", text)
-        if found_match:
-            return int(found_match.group(1))
-        if isinstance(parsed, dict) and "found" in parsed:
-            return int(parsed["found"])
-        # Check per-word lines
-        lines = [line.strip() for line in text.splitlines() if line.strip().startswith("- **")]
-        if lines:
-            found_count = sum(1 for line in lines if "— FOUND" in line or "— valid" in line)
-            return found_count
-        return 0 if "NOT FOUND" in text else (1 if text.strip() else 0)
-
-    if tool == "inspect_word":
-        if isinstance(parsed, dict) and parsed.get("status") == "NOT_FOUND":
-            return 0
-        if "— Status: NOT_FOUND" in text or "'status': 'NOT_FOUND'" in text or '"status": "NOT_FOUND"' in text:
-            return 0
-        if "— Status:" in text:
-            return 1
-        return 0 if "NOT_FOUND" in text else (1 if text.strip() else 0)
-
-    if tool == "inspect_words":
-        if isinstance(parsed, dict) and isinstance(parsed.get("words"), dict):
-            found_words = [
-                w for w, d in parsed["words"].items() if isinstance(d, dict) and d.get("status") != "NOT_FOUND"
-            ]
-            return len(found_words)
-        lines = [line.strip() for line in text.splitlines() if line.strip().startswith("- **")]
-        if lines:
-            found_count = sum(1 for line in lines if "— NOT FOUND" not in line)
-            return found_count
-        return 0 if "NOT FOUND" in text else (1 if text.strip() else 0)
-
-    if tool == "verify_stress":
-        if isinstance(parsed, dict):
-            status = parsed.get("status")
-            if status in {"not_found", "invalid_input"}:
-                return 0
-            if status == "ok":
-                matches = parsed.get("matches")
-                return len(matches) if isinstance(matches, list) and matches else 1
-        if "— not_found" in text or "— no result" in text:
-            return 0
-        if "— ok:" in text:
-            return 1
-        return 0 if "not_found" in text else (1 if text.strip() else 0)
-
-    if tool == "query_sum20":
-        if "No official offline СУМ-20 entry is currently ingested" in text:
-            return 0
-        if "**Official СУМ-20 entries for" in text:
-            return 1
-        return 0 if "No official" in text else (1 if text.strip() else 0)
-
-    if tool == "query_ulif":
-        if isinstance(parsed, dict) and parsed.get("status") == "not_found":
-            return 0
-        if "No ULIF paradigm found for:" in text:
-            return 0
-        if "Paradigm for" in text or "Ambiguous ULIF spelling" in text:
-            return 1
-        return 0 if "No ULIF" in text else (1 if text.strip() else 0)
-
-    if tool == "query_r2u":
-        if "No r2u translation found for:" in text:
-            return 0
-        if "translations for" in text:
-            return 1
-        return 0 if "No r2u" in text else (1 if text.strip() else 0)
-
-    if tool == "query_pravopys":
-        if "No pravopys section found for:" in text:
-            return 0
-        if "**Pravopys section" in text:
-            return 1
-        return 0 if "No pravopys" in text else (1 if text.strip() else 0)
-
-    if tool == "search_style_guide":
-        if "No results in Антоненко-Давидович for:" in text or "No results in style_guide for:" in text:
-            return 0
-        if "results in **Антоненко-Давидович**" in text or "Found " in text:
-            return 1
-        return 0 if "No results" in text else (1 if text.strip() else 0)
-
-    if tool == "query_cefr_level":
-        if "No results in PULS CEFR for:" in text:
-            return 0
-        if "results in **PULS CEFR**" in text or "Found " in text:
-            return 1
-        return 0 if "No results" in text else (1 if text.strip() else 0)
-
-    if tool == "search_heritage":
-        if "No heritage evidence found for:" in text:
-            return 0
-        if "heritage evidence row" in text or "Found " in text:
-            return 1
-        return 0 if "No heritage" in text else (1 if text.strip() else 0)
-
-    if tool == "search_ua_gec_errors":
-        if "No UA-GEC results found for:" in text or "No UA-GEC results found" in text:
-            return 0
-        if "human-annotated error pairs" in text or "Found " in text:
-            return 1
-        return 0 if "No UA-GEC" in text else (1 if text.strip() else 0)
-
-    if tool == "search_resources":
-        return 0 if text.strip() == "No catalogue resources found." else (1 if text.strip() else 0)
-
-    if tool == "search_text":
-        if text.strip() == "No results found." or text.strip().startswith("No results found"):
-            return 0
-        if "results for:" in text or "Found " in text:
-            return 1
-        return 0 if "No results" in text else (1 if text.strip() else 0)
-
-    if tool == "query_grac":
-        if "frequency = 0," in text or "frequency = 0 " in text or "total frequency: 0" in text:
-            return 0
-        if (
-            "No concordance results for:" in text
-            or "No collocations found for:" in text
-            or "GRAC query failed for:" in text
-            or "GRAC lemma query failed for:" in text
+def _check_text(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
+    # check_text embeds source_unavailable in a successful tool return. That is
+    # not a clean (no problems) result.
+    if isinstance(parsed, dict):
+        if parsed.get("error_code") == "source_unavailable" or (
+            parsed.get("status") == "error" and "source_unavailable" in str(parsed.get("error"))
         ):
-            return 0
-        if "frequency = " in text or "Concordance for" in text or "Collocations for" in text:
-            return 1
-        return 0 if "failed" in text or "No " in text else (1 if text.strip() else 0)
+            return _facts("unavailable")
+        # Other errors, and any payload without a problems list, are a rejected call.
+        if parsed.get("status") == "error" or not isinstance(parsed.get("problems"), list):
+            return _facts("error")
+        return _counted(_check_text_hits(parsed))
+    if "source_unavailable" in text:
+        return _facts("unavailable")
+    return _unmatched(text)
 
-    # Generic fallback
-    if any(marker in text.casefold() for marker in ("no result", "no hits", "not found", "0 results")):
-        return 0
-    return 1 if text.strip() else 0
+
+def _vesum_structured(parsed: Any, key: str) -> int | None:
+    """Hit count from a legacy JSON VESUM payload, or None when it has none."""
+    if isinstance(parsed, dict):
+        payload = parsed.get("result", parsed)
+        if isinstance(payload, dict) and isinstance(payload.get(key), list):
+            return len(payload[key])
+    return None
 
 
-def classify_outcome(tool: str, status: str, result: str) -> dict[str, Any]:
-    """Derive structured outcome_facts from tool call status and result text/JSON."""
+# The v4 VESUM handlers open every reply with the analysis count of the rows
+# they return; the caller's word is echoed only after it.
+_ANALYSES = r"(\d+) analys(?:is|es) \(\d+ distinct lemmas?\)\n"
+
+
+def _analyses(text: str) -> int | None:
+    found = _line(_ANALYSES, text)
+    return int(found.group(1)) if found else None
+
+
+def _verify_word(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
+    structured = _vesum_structured(parsed, "matches")
+    if structured is not None:
+        return _counted(structured)
+    analyses = _analyses(text)
+    if analyses is not None:
+        return _counted(analyses)
+    # Replies recorded before the analysis-count prefix.
+    if _line(r"'.*' — matches in VESUM:", text):
+        return _counted(len(re.findall(r"^- \*\*lemma\*\*:", text, re.MULTILINE)))
+    if _line(r"'.*' — NOT FOUND in VESUM", text):
+        return _facts("no_hits")
+    return _unmatched(text)
+
+
+def _verify_lemma(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
+    structured = _vesum_structured(parsed, "forms")
+    if structured is not None:
+        return _counted(structured)
+    analyses = _analyses(text)
+    if analyses is not None:
+        return _counted(analyses)
+    # Replies recorded before the analysis-count prefix.
+    if _line(r"'.*' — forms across \d+ POS", text):
+        return _counted(sum(int(n) for n in re.findall(r"^### .* \((\d+) forms\)$", text, re.MULTILINE)))
+    if _line(r"Lemma '.*' — NOT FOUND in VESUM", text):
+        return _facts("no_hits")
+    return _unmatched(text)
+
+
+def _verify_words(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
+    # Optional analysis-count prefix and batch line; the word lines come after.
+    found = _line(r"(?:\d+ analys(?:is|es) [^\n]*\n+)?(?:Batch verification: \d+ words\n+)?Found: (\d+)/\d+", text)
+    if found:
+        return _counted(int(found.group(1)))
+    if isinstance(parsed, dict) and isinstance(parsed.get("found"), int):
+        return _counted(parsed["found"])
+    return _unmatched(text)
+
+
+_INSPECT_MISS = {"NOT_FOUND"}
+_INSPECT_OUTAGE = {"UNAVAILABLE"}
+_INSPECT_STATUS = (
+    r"(CLEAN|KNOWN_INVALID|NONSTANDARD|COLLOQUIAL|SLANG|ARCH_OR_DIALECT_UNRESOLVED|"
+    r"ORTHOGRAPHIC_VARIANT|VULGAR|MIXED|NOT_FOUND|UNAVAILABLE)"
+)
+
+
+def _inspected(statuses: list[str]) -> dict[str, Any]:
+    found = [status for status in statuses if status not in _INSPECT_MISS | _INSPECT_OUTAGE]
+    if found:
+        return _counted(len(found))
+    if any(status in _INSPECT_OUTAGE for status in statuses):
+        return _facts("unavailable")
+    return _facts("no_hits")
+
+
+def _inspect_word(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
+    if isinstance(parsed, dict) and isinstance(parsed.get("status"), str):
+        return _inspected([parsed["status"]])
+    status = _line(r"'.*' — Status: " + _INSPECT_STATUS + r"(?:\n|$)", text)
+    if status:
+        return _inspected([status.group(1)])
+    return _unmatched(text)
+
+
+def _inspect_words(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
+    if isinstance(parsed, dict) and isinstance(parsed.get("words"), dict):
+        return _inspected([str(d.get("status")) if isinstance(d, dict) else "" for d in parsed["words"].values()])
+    # Replies without the structured payload.
+    if _line(r"(?:Note: [^\n]*\n)?Batch inspection: \d+ words", text):
+        statuses = re.findall(r"^- \*\*.*\*\* — (NOT FOUND|" + _INSPECT_STATUS[1:], text, re.MULTILINE)
+        return _inspected(["NOT_FOUND" if status == "NOT FOUND" else status for status in statuses])
+    return _unmatched(text)
+
+
+def _verify_stress(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
+    """The one-line stress summary: ``word — status[: forms]`` (scripts/verification/stress.py)."""
+    if isinstance(parsed, dict):  # Legacy full JSON payload.
+        status = parsed.get("status")
+        matches = parsed.get("matches")
+        if status in {"ok", "ambiguous"} and isinstance(matches, list) and matches:
+            return _counted(len(matches))
+        if status in {"ok", "ambiguous", "not_found", "pending"}:
+            return _facts("no_hits")
+        return _unmatched(text)
+    summary = re.fullmatch(r"(?s).+ — (ok|ambiguous|pending|not_found)(?:: (.+?))?(?: \(\+(\d+) more\))?", text.strip())
+    if summary:
+        shown = summary.group(2)
+        return _counted(len(shown.split(", ")) + int(summary.group(3) or 0) if shown else 0)
+    if re.fullmatch(r".+ — no result", text.strip()):
+        return _facts("no_hits")
+    return _unmatched(text)
+
+
+def _check_russian_shadow(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
+    if isinstance(parsed, dict):
+        return _counted(1 if parsed.get("matches_russian") is True else 0)
+    return _counted(1 if '"matches_russian": true' in text else 0)
+
+
+def _verify_quote(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
+    if not isinstance(parsed, dict):
+        if '"matched": false' in text and '"best_confidence": 0.0' in text:
+            return _facts("no_hits")
+        return _unmatched(text)
+    matched_lines = parsed.get("matched_lines")
+    if isinstance(matched_lines, list) and matched_lines:
+        return _counted(len(matched_lines))
+    if parsed.get("matched") or float(parsed.get("best_confidence", 0.0) or 0.0) > 0.0:
+        return _counted(1)
+    return _facts("no_hits")
+
+
+def _query_sum20(text: str, _parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
+    if _line(r"\*\*(?:Official СУМ-20|СУМ-20 mirror) entries for '", text):
+        return _counted(max(len(re.findall(r"^\*\*Record\*\*:", text, re.MULTILINE)), 1))
+    if _line(r"No official offline СУМ-20 entry is currently ingested for ", text):
+        return _facts("no_hits")
+    return _unmatched(text)
+
+
+def _query_pravopys(text: str, _parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
+    if _line(r"\*\*(?:Український правопис \(2019\), §|Pravopys section )", text):
+        return _counted(1)
+    if _line(r"Pravopys UNAVAILABLE for: ", text):
+        return _facts("unavailable")
+    if _line(r"No pravopys section found for: ", text):
+        return _facts("no_hits")
+    return _unmatched(text)
+
+
+def _query_r2u(text: str, _parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
+    if _line(r"Russian→Ukrainian translations for '", text):
+        return _counted(len(re.findall(r"^- \*\*", text, re.MULTILINE)))
+    if _line(r"r2u\.org\.ua is unavailable for '", text):
+        return _facts("unavailable")
+    if _line(r"No r2u translation found for: ", text):
+        return _facts("no_hits")
+    return _unmatched(text)
+
+
+def _query_grac(text: str, parsed: Any, arguments: dict[str, Any]) -> dict[str, Any]:
+    if isinstance(parsed, dict):  # cache_only: {"status": attested|unavailable, "entry": ...}
+        if parsed.get("status") == "attested" and isinstance(parsed.get("entry"), dict):
+            return _counted(1)
+        return _unmatched(text)
+    # The header echoes the query; a greedy match takes the server's own
+    # separator, which comes last.
+    frequency = _line(r"(?s)\*\*.+\*\*: frequency = ([\d,]+), relative = ", text) or _line(
+        r"(?s)Lemma '.+' — total frequency: ([\d,]+)\n", text
+    )
+    if frequency:
+        return _counted(1 if _number(frequency.group(1)) > 0 else 0)
+    # The list headers put the count after the echoed query: read it right
+    # after the exact recorded query, never at a separator inside it.
+    query = re.escape(_subject(arguments, "query"))
+    listed = _line(r"(?:Concordance for '" + query + r"' — (\d+) lines|Collocations for '" + query + r"' — (\d+) results)", text)
+    if listed:
+        return _counted(int(listed.group(1) or listed.group(2)))
+    # Current outage line, and the failure lines older servers recorded: a
+    # failed query is not a zero-frequency or no-results finding.
+    if _line(r"(?:GRAC \(uacorpus\.org\) is unavailable for '|GRAC (?:lemma )?query failed for:)", text):
+        return _facts("unavailable")
+    if _line(r"(?:No concordance results for:|No collocations found for:)", text):
+        return _facts("no_hits")
+    return _unmatched(text)
+
+
+def _search_resources(text: str, _parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
+    found = _line(r"Found (\d+) catalogue resources", text)
+    if found:
+        return _counted(int(found.group(1)))
+    if _line(r"Resource catalogue ingestion is required before searching resources\.", text):
+        return _facts("unavailable")
+    if text.strip() == "No catalogue resources found.":
+        return _facts("no_hits")
+    return _unmatched(text)
+
+
+def _wikipedia_cached(_text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
+    # The payload holds arbitrary article prose; only its structured state counts.
+    if isinstance(parsed, dict):
+        if parsed.get("status") == "hit" and isinstance(parsed.get("response"), str) and parsed["response"].strip():
+            return _counted(1)
+        if parsed.get("status") == "negative":
+            return _facts("no_hits")
+    return _facts("unavailable")
+
+
+def _ulif_entry_complete(e: Any) -> bool:
+    return (
+        isinstance(e, dict) and e.get("verified") is True and e.get("status") == "ok"
+        and e.get("sections_state") == "complete" and e.get("forms_state") == "complete"
+        and bool(e.get("retrieved_at")) and re.fullmatch(r"[a-f0-9]{64}", str(e.get("content_sha256", ""))) is not None
+        and isinstance(e.get("identity_from_raw"), dict)
+        and e["identity_from_raw"].get("stored_matches_raw") is True
+        and not e["identity_from_raw"].get("error")
+        and isinstance(e.get("sections"), dict)
+        and all(
+            isinstance(group, list) and all(isinstance(section, dict) and not section.get("error") for section in group)
+            for group in e["sections"].values()
+        )
+    )
+
+
+def _ulif_records(_text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
+    # The payload holds arbitrary source prose; only its structured state counts.
+    if not isinstance(parsed, dict):
+        return _facts("unavailable")
+    records = parsed.get("records")
+    if not (isinstance(records, list) and records and all(isinstance(r, dict) for r in records)):
+        return _facts("unavailable")
+    local_copy = parsed.get("local_copy")
+    # Only a miss on the complete local DictUA copy is a statement about
+    # ULIF itself; a leftover per-query negative row is not.
+    if (
+        isinstance(local_copy, dict) and local_copy.get("complete") is True
+        and all(r.get("status") == "not_found" and r.get("authoritative") is True for r in records)
+    ):
+        return _facts("no_hits")
+    populated = all(isinstance(r.get("entries"), list) and r["entries"] for r in records)
+    if (
+        populated
+        and all(r.get("status") == "ok" and r.get("verified") is True for r in records)
+        and all(_ulif_entry_complete(e) for r in records for e in r["entries"])
+    ):
+        return _counted(sum(len(r["entries"]) for r in records))
+    return _facts("unavailable")
+
+
+def _search_esum(text: str, parsed: Any, _arguments: dict[str, Any]) -> dict[str, Any]:
+    # status: not_implemented is handled as not performed before this rule.
+    return _header_rule(r'Found (\d+) results in \*\*ЕСУМ\*\* for: "', miss=r"No results in ЕСУМ for:")(text, parsed, _arguments)
+
+
+def _dict_rule(label: str, *legacy_labels: str, notice: bool = False) -> _Rule:
+    """handle_dict_search output for one collection label.
+
+    ``notice``: the server writes one notice line before the miss line (СУМ-11).
+    """
+    labels = "|".join(re.escape(name) for name in (label, *legacy_labels))
+    return _header_rule(
+        r"Found (\d+) results in \*\*" + re.escape(label) + r'\*\* for: "',
+        miss=(r"(?:[^\n]*\n)?" if notice else "") + r"No results in (?:" + labels + r") for: ",
+    )
+
+
+_RULES: dict[str, _Rule] = {
+    "verify_word": _verify_word,
+    "verify_words": _verify_words,
+    "verify_lemma": _verify_lemma,
+    "check_text": _check_text,
+    "inspect_word": _inspect_word,
+    "inspect_words": _inspect_words,
+    "verify_stress": _verify_stress,
+    "query_sum20": _query_sum20,
+    "query_ulif_records": _ulif_records,
+    "query_wikipedia_cached": _wikipedia_cached,
+    "search_slovnyk_me": _header_rule(
+        r'Found (\d+) slovnyk\.me result\(s\) for: "',
+        outage=r'slovnyk\.me UNAVAILABLE for: "',
+        miss=r'No slovnyk\.me results for: "',
+    ),
+    "search_esum": _search_esum,
+    "search_grinchenko_1907": _dict_rule("Грінченко"),
+    "search_definitions": _dict_rule("СУМ-11", notice=True),
+    "query_pravopys": _query_pravopys,
+    "search_style_guide": _dict_rule("Антоненко-Давидович", "style_guide"),
+    "search_text": _header_rule(r'Found (\d+) results for: "', miss=r"No results found\.$"),
+    "query_r2u": _query_r2u,
+    "search_heritage": _header_rule(
+        r'Found (\d+) heritage evidence row\(s\) for: "',
+        outage=r'Heritage evidence UNAVAILABLE for: "',
+        miss=r'No heritage evidence found for: "',
+    ),
+    "check_russian_shadow": _check_russian_shadow,
+    "search_ua_gec_errors": _header_rule(
+        r'Found (\d+) human-annotated error pairs for: "', miss=r"No UA-GEC results found for: "
+    ),
+    "query_grac": _query_grac,
+    "query_cefr_level": _dict_rule("PULS CEFR"),
+    "verify_quote": _verify_quote,
+    "search_resources": _search_resources,
+}
+"""One rule per tool the review recorder accepts (``ledger.FULL_REVIEW_TOOLS``)."""
+
+
+def _subject(arguments: dict[str, Any], *keys: str) -> str:
+    for key in keys:
+        if key in arguments:
+            value = arguments[key]
+            return value if isinstance(value, str) else ""
+    return ""
+
+
+_FTS_MIN_TERM = 3
+
+
+def _no_fts_terms(query: str) -> bool:
+    """True when the server's FTS tokenizer leaves no term to search.
+
+    Mirrors ``split_fts_keywords`` (learn_ukrainian_v4_runtime) and the term
+    cleanup in the product's ``sources_db._build_fts_query``. This module stays
+    standard-library only: machinery code may import neither.
+    """
+    return not any(
+        len(token.replace('"', "").replace("'", "").replace("/", " ").strip()) >= _FTS_MIN_TERM
+        for token in query.lower().split()
+        if len(token) >= _FTS_MIN_TERM
+    )
+
+
+def _no_letters(value: str) -> bool:
+    """True when a query holds no letter or digit: blank, quotes, guillemets, stress marks or punctuation.
+
+    The lookups below fold or escape such a query to nothing and return
+    before searching (for example ``_fold_dict_key``, ``_escape_fts5_phrase``,
+    ``normalize_sum20_lookup``).
+    """
+    return not any(character.isalnum() for character in value)
+
+
+def _resource_search_skipped(arguments: dict[str, Any]) -> bool:
+    """Mirrors the early returns of ``resource_catalogue_ingest.search_resources``."""
+    query, mode = arguments.get("query", ""), arguments.get("mode", "text")
+    if not isinstance(query, str):
+        return True
+    tokens = re.findall(r"[^\W_]+", query)
+    if mode == "letter":
+        letter = tokens[0].upper() if len(tokens) == 1 else ""
+        return len(letter) != 1 or not letter.isalpha()
+    # An empty text query lists the catalogue; a non-empty one without a token searches nothing.
+    return not tokens and bool(query.strip())
+
+
+# Tools that answer a query without letters with their ordinary miss text (or,
+# for ЕСУМ, not_implemented), and the argument names each handler reads it from.
+_QUERY_ARGUMENTS: dict[str, tuple[str, ...]] = {
+    "search_style_guide": ("query", "word"),
+    "query_cefr_level": ("query", "word"),
+    "search_definitions": ("query", "word"),
+    "search_grinchenko_1907": ("query", "word"),
+    "search_slovnyk_me": ("query", "word"),
+    "search_heritage": ("query", "word"),
+    "search_ua_gec_errors": ("query",),
+    "search_esum": ("query",),
+    "query_r2u": ("word",),
+    "query_grac": ("query",),
+    "check_russian_shadow": ("word",),
+    "query_sum20": ("word",),
+    "query_pravopys": ("topic",),
+}
+
+
+# Filters a lookup resolves against product data before searching, returning
+# its ordinary miss text when none resolves: search_textbooks for an unknown
+# subject, _search_slovnyk_me_db for dictionaries that resolve to none. This
+# module may not import that data, so a miss under such a filter is not proof
+# of absence (``unverified_miss``). A hit still proves the search ran.
+_UNVERIFIABLE_FILTERS: dict[str, str] = {
+    "search_text": "subject",
+    "search_slovnyk_me": "dictionaries",
+}
+
+
+def _not_performed(tool: str, parsed: Any, arguments: dict[str, Any]) -> bool:
+    if tool == "search_esum" and isinstance(parsed, dict) and parsed.get("status") == "not_implemented":
+        return True
+    if tool == "search_text":
+        # search_textbooks also returns before searching for a source_file that normalizes to nothing.
+        source_file = arguments.get("source_file")
+        blank_file = source_file is not None and not (
+            isinstance(source_file, str) and source_file.strip().strip("`").strip('"').strip("'")
+        )
+        return _no_fts_terms(_subject(arguments, "query")) or blank_file
+    if tool == "search_resources":
+        return _resource_search_skipped(arguments)
+    if tool == "verify_quote":
+        normalized = parsed.get("search_normalized") if isinstance(parsed, dict) else None
+        text_query = normalized.get("text_query") if isinstance(normalized, dict) else None
+        if isinstance(text_query, str):
+            # handle_verify_quote searches only the words of three or more letters.
+            return _no_fts_terms(" ".join(word for word in text_query.split() if len(word) >= 3))
+        return False
+    keys = _QUERY_ARGUMENTS.get(tool)
+    return keys is not None and _no_letters(_subject(arguments, *keys))
+
+
+def _invalid_input(tool: str, stripped: str, parsed: Any) -> bool:
+    # Sources rejects arguments through plain text, structured payloads, or
+    # verify_stress's one-line summary. Source text merely mentioning this
+    # marker is not a rejection.
+    if isinstance(parsed, dict) and any(
+        parsed.get(key) == "invalid_input" for key in ("status", "error_code", "disposition")
+    ):
+        return True
+    if stripped.startswith("invalid_input:"):
+        return True
+    if tool in {"verify_word", "verify_words", "verify_lemma"} and stripped.startswith(
+        "0 analyses (0 distinct lemmas)\n\ninvalid_input:"
+    ):
+        return True
+    return tool == "verify_stress" and re.match(r"^[^\n]+ — invalid_input:", stripped) is not None
+
+
+def _structured_unavailable(parsed: Any) -> bool:
+    return isinstance(parsed, dict) and (
+        parsed.get("status") == "unavailable"
+        or parsed.get("error_code") in {"source_unavailable", "database_unavailable"}
+    )
+
+
+def classify_outcome(tool: str, status: str, result: str, *, arguments: dict[str, Any]) -> dict[str, Any]:
+    """Derive structured outcome_facts from one recorded call.
+
+    ``arguments`` are the call's recorded arguments: whether a query had any
+    searchable term is decided from them, so every consumer must pass them.
+    """
     if status == "error":
         return {"call_status": "error", "hits": 0, "status": "error", "unavailable": False}
     if status == "refused":
         return {"call_status": "refused", "hits": 0, "status": "refused", "unavailable": False}
 
     text = result if isinstance(result, str) else ""
-    stripped = text.strip()
     parsed = _extract_json(text)
-
-    # Sources rejects arguments through plain text, structured payloads, or
-    # verify_stress's one-line summary. Reject before any hit/unavailable
-    # fallback; source text merely mentioning this marker is not a rejection.
-    invalid_input = (
-        isinstance(parsed, dict)
-        and any(parsed.get(key) == "invalid_input" for key in ("status", "error_code", "disposition"))
-    ) or stripped.startswith("invalid_input:")
-    if tool in {"verify_word", "verify_words", "verify_lemma"}:
-        invalid_input = invalid_input or stripped.startswith("0 analyses (0 distinct lemmas)\n\ninvalid_input:")
-    if invalid_input or (tool == "verify_stress" and re.match(r"^[^\n]+ — invalid_input:", stripped)):
-        return {"call_status": "ok", "hits": 0, "status": "error", "unavailable": False}
-
-    if tool in {"query_ulif_records", "query_wikipedia_cached"}:
-        # These payloads contain arbitrary source prose. Only structured state
-        # determines evidence availability, before generic substring heuristics.
-        outcome, hits = "unavailable", 0
-        if tool == "query_wikipedia_cached" and isinstance(parsed, dict):
-            if parsed.get("status") == "hit" and isinstance(parsed.get("response"), str) and parsed["response"].strip():
-                outcome, hits = "hits_found", 1
-            elif parsed.get("status") == "negative":
-                outcome = "no_hits"
-        elif isinstance(parsed, dict):
-            records = parsed.get("records")
-            if isinstance(records, list) and records and all(isinstance(r, dict) for r in records):
-                populated = all(
-                    isinstance(r.get("entries"), list) and r["entries"]
-                    and all(isinstance(e, dict) for e in r["entries"]) for r in records
-                )
-                entries = [e for r in records for e in r["entries"]] if populated else []
-                local_copy = parsed.get("local_copy")
-                # Only a miss on the complete local DictUA copy is a statement about
-                # ULIF itself; a leftover per-query negative row is not.
-                if (
-                    isinstance(local_copy, dict) and local_copy.get("complete") is True
-                    and all(r.get("status") == "not_found" and r.get("authoritative") is True for r in records)
-                ):
-                    outcome = "no_hits"
-                elif (
-                    populated
-                    and all(r.get("status") == "ok" and r.get("verified") is True for r in records)
-                    and all(
-                        isinstance(e, dict) and e.get("verified") is True and e.get("status") == "ok"
-                        and e.get("sections_state") == "complete" and e.get("forms_state") == "complete"
-                        and e.get("retrieved_at") and re.fullmatch(r"[a-f0-9]{64}", str(e.get("content_sha256", "")))
-                        and isinstance(e.get("identity_from_raw"), dict)
-                        and e["identity_from_raw"].get("stored_matches_raw") is True
-                        and not e["identity_from_raw"].get("error")
-                        and isinstance(e.get("sections"), dict)
-                        and all(
-                            isinstance(group, list) and all(isinstance(section, dict) and not section.get("error") for section in group)
-                            for group in e["sections"].values()
-                        )
-                        for r in records for e in r["entries"]
-                    )
-                ):
-                    outcome, hits = "hits_found", len(entries)
-        return {"call_status": "ok", "hits": hits, "status": outcome, "unavailable": outcome == "unavailable"}
-
-    if tool == "search_resources" and "Resource catalogue ingestion is required before searching resources." in text:
-        return {"call_status": "ok", "hits": 0, "status": "unavailable", "unavailable": True}
-
-    # check_text embeds source_unavailable in a successful tool return. That is
-    # not a clean (no problems) result, and the generic hit fallback must not
-    # see the JSON first.
-    if tool == "check_text" and _check_text_source_unavailable(text, parsed):
-        return {"call_status": "ok", "hits": 0, "status": "unavailable", "unavailable": True}
-
-    # Other check_text errors, and any payload without a problems list, are a
-    # rejected call. They must not fall through to the generic hit fallback.
-    if (
-        tool == "check_text"
-        and isinstance(parsed, dict)
-        and (parsed.get("status") == "error" or not isinstance(parsed.get("problems"), list))
-    ):
-        return {"call_status": "ok", "hits": 0, "status": "error", "unavailable": False}
-
-    # Check for unavailable status / marker
-    unavailable = "unavailable" in text.casefold() or (
-        isinstance(parsed, dict) and parsed.get("status") == "unavailable"
-    )
-    if unavailable:
-        return {"call_status": "ok", "hits": 0, "status": "unavailable", "unavailable": True}
-
-    if stripped == "" or stripped == "No results found.":
-        return {"call_status": "ok", "hits": 0, "status": "no_hits", "unavailable": False}
-
-    hits = _classify_tool_hits(tool, text, parsed)
-    if hits == 0:
-        return {"call_status": "ok", "hits": 0, "status": "no_hits", "unavailable": False}
-    return {"call_status": "ok", "hits": hits, "status": "hits_found", "unavailable": False}
+    rule = _RULES.get(tool)
+    if rule is None:
+        return _facts("error", reason="unclassified_tool")
+    if _invalid_input(tool, text.strip(), parsed):
+        return _facts("error")
+    if _structured_unavailable(parsed):
+        return _facts("unavailable")
+    arguments = arguments if isinstance(arguments, dict) else {}
+    if _not_performed(tool, parsed, arguments):
+        return _facts("error", reason="not_performed")
+    facts = rule(text, parsed, arguments)
+    filter_argument = _UNVERIFIABLE_FILTERS.get(tool)
+    if facts["status"] == "no_hits" and filter_argument and arguments.get(filter_argument):
+        return _facts("error", reason="unverified_miss")
+    return facts
 
 
 def search_outcome(status: str, facts: dict[str, Any]) -> str | None:

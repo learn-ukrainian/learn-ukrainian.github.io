@@ -112,7 +112,7 @@ def test_cached_wikipedia_empty_page_cannot_supply_evidence(server_module, tmp_p
     result = json.loads(content[0].text)
     assert result["status"] == "unavailable"
     assert result["response"] is None
-    assert classify_outcome("query_wikipedia_cached", "ok", content[0].text)["hits"] == 0
+    assert classify_outcome("query_wikipedia_cached", "ok", content[0].text, arguments={})["hits"] == 0
 
 
 @pytest.fixture

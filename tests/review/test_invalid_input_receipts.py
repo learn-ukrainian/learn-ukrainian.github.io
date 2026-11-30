@@ -139,7 +139,7 @@ def test_real_invalid_batch_cannot_prove_reviewed_binding(server_module, review_
         if record["tool"] == "verify_words":
             arguments = {"words": [WORD["lemma"], ""]}
             result = _result(server_module, "verify_words", arguments)
-            assert classify_outcome("verify_words", "ok", result)["status"] == "error"
+            assert classify_outcome("verify_words", "ok", result, arguments={"words": ["fixture"]})["status"] == "error"
         ledger.append(
             rejected,
             **attempt,
@@ -196,7 +196,9 @@ def test_real_invalid_input_is_rejected_and_never_settles(server_module, world, 
 
 @pytest.mark.parametrize("field", ["status", "error_code", "disposition"])
 def test_structured_invalid_input_is_rejected(field):
-    facts = classify_outcome("verify_stress", "ok", json.dumps({field: "invalid_input", "matches": [{}]}))
+    facts = classify_outcome(
+        "verify_stress", "ok", json.dumps({field: "invalid_input", "matches": [{}]}), arguments={"word": "fixture"}
+    )
     assert facts["status"] == "error" and facts["hits"] == 0
 
 
@@ -207,7 +209,7 @@ def test_real_stress_oracle_rejection_summary_is_not_evidence(server_module, mon
     monkeypatch.setattr(stress, "source_info", lambda: {})
     result = _result(server_module, "verify_stress", {"word": word})
     assert " — invalid_input:" in result
-    facts = classify_outcome("verify_stress", "ok", result)
+    facts = classify_outcome("verify_stress", "ok", result, arguments={"word": "fixture"})
     assert facts["status"] == "error" and facts["hits"] == 0
 
 
@@ -330,11 +332,13 @@ def test_populated_real_handlers_keep_their_outcomes(server_module, monkeypatch,
         if tool == "check_text"
         else _result(server_module, tool, arguments)
     )
-    facts = classify_outcome(tool, "ok", result)
+    facts = classify_outcome(tool, "ok", result, arguments=arguments)
     assert facts == {"call_status": "ok", "hits": 1, "status": "hits_found", "unavailable": False}
 
 
 @pytest.mark.parametrize("tool", ["verify_word", "query_sum20", "query_pravopys", "search_text"])
 def test_invalid_input_in_source_text_is_not_a_rejection(tool):
-    facts = classify_outcome(tool, "ok", "Found source evidence quoting invalid_input: example.")
+    facts = classify_outcome(
+        tool, "ok", "Found source evidence quoting invalid_input: example.", arguments={"query": "fixture", "word": "fixture", "topic": "fixture"}
+    )
     assert facts["status"] == "hits_found" and facts["hits"] == 1
