@@ -3191,6 +3191,10 @@ def _excerpt_course_failure(
     examples = {record["id"]: record for record in pack.get("examples") or [] if isinstance(record, dict) and "id" in record}
     module = f"{level}/{slug}"
     try:
+        if root is not None:
+            # An explicit build root's policy files must hold even when this lesson prints nothing (#13494).
+            publication.load_owned_rights(root)
+            publication.load_registry(repo_root=root)
         if not publication.plan_occurrences({"lessons": [lesson]}):
             return None
         registry = publication.load_registry(repo_root=root)

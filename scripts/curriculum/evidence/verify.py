@@ -799,10 +799,10 @@ def verify_pack(
     LU_SENSE_PROOF_DIR, and the dispatch task store); with none it stays a CI notice warning.
     ``repo_root`` is the curriculum tree whose source registry, owned-rights overlay, plans and
     site data the publication checks and owned-excerpt course caps read (#10106); default: this checkout.
+    ``plans_dir`` and ``evidence_dir`` default to that tree; an explicit root must hold both policy files.
     """
-    plans_base = (
-        Path(plans_dir) if plans_dir is not None else REPO_ROOT / "curriculum/l2-uk-en/lesson-plans" / level
-    )
+    tree = Path(repo_root) if repo_root is not None else REPO_ROOT
+    plans_base = Path(plans_dir) if plans_dir is not None else tree / "curriculum/l2-uk-en/lesson-plans" / level
     retirement_record(plans_base)
     plan_path = plans_base / f"{slug}.yaml"
     if plan_path.is_file():
@@ -820,12 +820,18 @@ def verify_pack(
             "not_checked": [],
         }
 
-    evidence_base = (
-        Path(evidence_dir) if evidence_dir is not None else REPO_ROOT / "curriculum/l2-uk-en/evidence" / level
-    )
+    evidence_base = Path(evidence_dir) if evidence_dir is not None else tree / "curriculum/l2-uk-en/evidence" / level
     pack_path = evidence_base / f"{slug}.yaml"
 
     errors: list[str] = []
+    if repo_root is not None:
+        # An explicit tree is the publication policy for everything below; a missing or malformed policy
+        # file fails here even when this pack prints nothing (#13494).
+        for load in (lambda: publication.load_registry(repo_root=tree), lambda: publication.load_owned_rights(tree)):
+            try:
+                load()
+            except ValueError as exc:
+                errors.append(str(exc))
     warnings: list[str] = []
     reports: list[str] = []
     chunk_id_moved: list[str] = []
@@ -1317,7 +1323,13 @@ def main_pack(argv: list[str] | None = None) -> int:
             "  .venv/bin/python -m scripts.curriculum.evidence pack-verify a1 alphabet --strict\n"
             "  .venv/bin/python -m scripts.curriculum.evidence pack-verify a1 alphabet --offline\n"
             "  .venv/bin/python -m scripts.curriculum.evidence pack-verify a1 alphabet --json\n"
-            "  .venv/bin/python -m scripts.curriculum.evidence pack-verify a1 alphabet --sense-proof-dir PRIVATE_DIR\n\n"
+            "  .venv/bin/python -m scripts.curriculum.evidence pack-verify a1 alphabet --sense-proof-dir PRIVATE_DIR\n"
+            "  .venv/bin/python -m scripts.curriculum.evidence pack-verify a1 alphabet --repo-root ../other-tree\n\n"
+            "Publication policy:\n"
+            "  Quote rights, owned excerpts and credits come from the --repo-root tree's\n"
+            "  docs/l2-uk-direct/textbook-selection.yaml and registry/sources/owned-rights.yaml; its plans and\n"
+            "  evidence are the default inputs. --plans-dir and --evidence-dir override only the input\n"
+            "  directories, never the policy tree. A --repo-root without both policy files fails.\n\n"
             "Sense bindings:\n"
             "  A cited gloss whose binding CI cannot check (private commitment, review provenance) is\n"
             "  checked against its host-local proof when present: the level receipt, key and private\n"
@@ -1341,6 +1353,12 @@ def main_pack(argv: list[str] | None = None) -> int:
     parser.add_argument("--json", action="store_true", help="Emit machine-readable JSON result to stdout")
     parser.add_argument("--evidence-dir", type=Path, default=None, help="Override evidence output directory")
     parser.add_argument("--plans-dir", type=Path, default=None, help="Override lesson plans directory")
+    parser.add_argument(
+        "--repo-root",
+        type=Path,
+        default=None,
+        help="Curriculum tree whose publication policy, plans and evidence are read (default: this checkout)",
+    )
     parser.add_argument(
         "--sources-db", type=Path, default=None, help="Override sources database path (default: data/sources.db)"
     )
@@ -1379,6 +1397,7 @@ def main_pack(argv: list[str] | None = None) -> int:
             require_plan=False,
             report=report,
             sense_proof_dir=args.sense_proof_dir,
+            repo_root=args.repo_root,
         )
     except Exception as exc:
         if args.json:
