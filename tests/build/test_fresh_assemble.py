@@ -2488,10 +2488,10 @@ def test_expansion_preserves_existing_activity_key_roles(kind, item):
 
 
 def test_assembly_rechecks_owned_excerpt_course_caps_for_reused_drafts(tmp_path, monkeypatch):
-    """#10106: a reused draft skips preflight, so assembly refuses it once site data pushes the source over cap."""
+    """#10106: a reused draft skips preflight, so check 5 refuses it once site data pushes the source over cap."""
     import hashlib
 
-    from scripts.build.fresh.assemble import _excerpt_course_failure
+    from scripts.build.fresh.assemble import _excerpt_course_failure, check_5_assembly
     from scripts.curriculum.evidence import publication
 
     file = "ulp-1-00-lesson-notes"
@@ -2522,3 +2522,7 @@ def test_assembly_rechecks_owned_excerpt_course_caps_for_reused_drafts(tmp_path,
         (data / "lexicon-sentence-inventory.json").write_text(json.dumps({"rows": rows}))
         failure = _excerpt_course_failure(plan, {"texts": [record]}, "a1", "syn", 1, tmp_path)
         assert (failure or {}).get("code") == code
+    # run_lesson reuses a current draft through check_5_assembly directly, never assemble_lesson.
+    draft = {"status": "ok", "steps": []}
+    result = check_5_assembly(draft, plan, {"texts": [record]}, {}, "a1", "syn", 1, repo_root=tmp_path)
+    assert not result.passed and result.reason.startswith("excerpt_course_budget:") and result.layer == "pack"

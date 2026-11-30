@@ -704,7 +704,7 @@ def test_recap_learner_reads_are_counted_prints_not_an_omission():
     assert [usage.step for usage in usages] == ["s1", "s2", "s3"]
     assert publication.lesson_budget_errors(usages)
     unadmitted = publication.measure("a1/syn", publication.plan_occurrences(plan), {"T-001": record}, {})[1]
-    assert [step for step, _ref, _message in unadmitted] == ["s1", "s2", "s3"]
+    assert [item.step for item, _message in unadmitted] == ["s1", "s2", "s3"]
 
 
 @pytest.mark.parametrize(
@@ -751,7 +751,7 @@ def test_owned_source_examples_and_unregistered_recap_prints_refuse():
     assert errors and errors[0].startswith("excerpt_lesson_budget:")
 
 
-def test_recap_word_selection_is_charged_for_what_it_prints():
+def test_recap_word_selection_is_charged_for_what_it_prints(tmp_path):
     record = excerpt_record(S1, "word gloss")
     entries = admitted(record)
     plan = {
@@ -760,7 +760,15 @@ def test_recap_word_selection_is_charged_for_what_it_prints():
         ]
     }
     usages, refused = publication.measure("a1/syn", publication.plan_occurrences(plan), {"T-001": record}, entries)
-    assert usages == [] and refused[0][2].startswith("publication_limit:")  # 30 x 4 + 29 x 3 = 207 > 200
+    assert usages == [] and refused[0][1].startswith("publication_limit:")  # 30 x 4 + 29 x 3 = 207 > 200
     plan["lessons"][0]["steps"][0]["task"]["learner_reads"][0]["words"] = ["word"] * 20
     usages = measured(plan, [record], entries)
     assert usages[0].chars == 20 * 4 + 19 * 3
+    # The same record also quoted in the lesson: the over-limit selection still refuses.
+    plan["lessons"][0]["steps"].insert(0, {"id": "s0", "needs": ["quote"], "evidence": ["T-001"]})
+    plan["lessons"][0]["steps"][1]["task"]["learner_reads"][0]["words"] = ["word"] * 30
+    _tree(tmp_path, {})  # an empty synthetic course: no site data, no other plans
+    _usages, found = publication.lesson_print_errors(
+        "a1/syn", plan, {"T-001": record}, {}, entries, replaces=("a1/syn", None), repo_root=tmp_path
+    )
+    assert [(step, message.split(":", 1)[0]) for step, message in found] == [("s1", "publication_limit")]

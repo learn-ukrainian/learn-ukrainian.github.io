@@ -524,11 +524,11 @@ def measure(
     texts: dict[str, dict],
     registry: dict,
     examples: dict[str, dict] | None = None,
-) -> tuple[list[Usage], list[tuple[str, str, str]]]:
+) -> tuple[list[Usage], list[tuple[Print, str]]]:
     """Measure the owned-excerpt prints among planned prints; other sources keep their own check.
 
     An owned source prints only through an admitted text record: its example records
-    never print. Returns the admitted usages and the refusals as (step, ref, typed message).
+    never print. Returns the admitted usages and the refusals as (print, typed message).
     """
     excerpt = set(excerpt_sources())
     usages, errors = [], []
@@ -551,7 +551,7 @@ def measure(
                     f"{codes.PUBLICATION_LIMIT}: {item.ref} prints {chars} characters; limit {admission.policy.excerpt_chars}"
                 )
         except ValueError as exc:
-            errors.append((item.step, item.ref, str(exc)))
+            errors.append((item, str(exc)))
             continue
         usages.append(
             Usage(
@@ -839,9 +839,11 @@ def lesson_print_errors(
             except ValueError as exc:
                 found[item.step, str(exc)] = None
     usages, refused = measure(module, prints, texts, registry, examples)
-    for step, ref, message in refused:
-        if ref not in quoted:
-            found[step, message] = None
+    for item, message in refused:
+        # Only a quote-need print's refusal is already reported, by the caller's per-step check;
+        # the same record's recap or example print keeps its own refusal (a word selection over the limit).
+        if item.path != "quote":
+            found[item.step, message] = None
     step = usages[0].step if usages else ""
     for message in [
         *lesson_budget_errors(usages),
