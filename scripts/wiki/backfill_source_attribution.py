@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import difflib
+import re
 import sys
 from dataclasses import dataclass
 from datetime import datetime
@@ -41,6 +42,68 @@ else:
 
 LOG_DIR = PROJECT_ROOT / "docs" / "data-quality"
 BARE_CHUNK_ID_PREFIX = "S"
+
+_CORE_A1_SEG_RE = re.compile(r"a1(?:-[a-z0-9-]+)?", re.IGNORECASE)
+_KEBAB_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+
+
+class _CoreA1RefusalError(ValueError):
+    """Raised when a caller targets retired core A1 input."""
+
+
+def _core_a1_refusal(track: str, slug: str | None = None) -> str | None:
+    if str(PROJECT_ROOT) not in sys.path:
+        sys.path.insert(0, str(PROJECT_ROOT))
+    from scripts.build.v7_build import core_a1_refusal
+
+    return core_a1_refusal(track, "all" if slug is None else slug, tool="wiki_backfill_source_attribution")
+
+
+def _require_non_a1(track: str, slug: str | None = None) -> None:
+    if refusal := _core_a1_refusal(track, slug):
+        raise _CoreA1RefusalError(refusal)
+
+
+def _refuse_core_a1_segment(segment: str, slug: str | None = None) -> str | None:
+    token = segment.strip()
+    if token and (_CORE_A1_SEG_RE.fullmatch(token) or _KEBAB_RE.fullmatch(token.lower())):
+        return _core_a1_refusal(token, slug)
+    return None
+
+
+def _refuse_core_a1_registry(path: Path, meta: dict | None = None) -> str | None:
+    slug = source_slug_for_path(path) if path.name.endswith(".sources.yaml") else None
+    safe_slug = slug if (slug and _KEBAB_RE.fullmatch(slug)) else None
+    for candidate in (path, path.resolve()):
+        dir_parts = candidate.parts[:-1]
+        for root in (WIKI_DIR, PROJECT_ROOT):
+            try:
+                rel_dirs = candidate.relative_to(root).parts[:-1]
+            except ValueError:
+                continue
+            for part in rel_dirs:
+                if refusal := _refuse_core_a1_segment(part, safe_slug):
+                    return refusal
+        for idx, part in enumerate(dir_parts[:-1]):
+            if part in {"pedagogy", "wiki"} and (refusal := _refuse_core_a1_segment(dir_parts[idx + 1], safe_slug)):
+                return refusal
+        if dir_parts and (refusal := _refuse_core_a1_segment(dir_parts[-1], safe_slug)):
+            return refusal
+    if meta is None and path.name.endswith(".sources.yaml"):
+        article_path = article_path_for_registry(path)
+        if article_path.exists():
+            meta, _ = parse_wiki_meta(article_path.read_text(encoding="utf-8"))
+    if isinstance(meta, dict):
+        domain = str(meta.get("domain") or "").strip()
+        for seg in domain.split("/"):
+            if refusal := _refuse_core_a1_segment(seg, safe_slug):
+                return refusal
+        raw_tracks = meta.get("tracks") or []
+        tracks = [raw_tracks] if isinstance(raw_tracks, str) else list(raw_tracks)
+        for item in tracks:
+            if isinstance(item, str) and (refusal := _refuse_core_a1_segment(item, safe_slug)):
+                return refusal
+    return None
 
 
 @dataclass(slots=True)
@@ -122,8 +185,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         epilog=(
             "Examples:\n"
             "  .venv/bin/python scripts/wiki/backfill_source_attribution.py --dry-run\n"
-            "  .venv/bin/python scripts/wiki/backfill_source_attribution.py --track a1 --apply\n"
-            "  .venv/bin/python scripts/wiki/backfill_source_attribution.py --slug colors --dry-run\n"
+            "  .venv/bin/python scripts/wiki/backfill_source_attribution.py --track a2 --apply\n"
+            "  .venv/bin/python scripts/wiki/backfill_source_attribution.py --slug dative-nouns --dry-run\n"
             "\n"
             "Outputs:\n"
             "  Writes unified diffs to stdout in `--dry-run` mode, rewrites matching `.sources.yaml`\n"
@@ -133,6 +196,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
             "Exit codes:\n"
             "  0 = completed successfully (including runs with unresolved chunks logged to stderr)\n"
             "  1 = no matching registries found or a fatal runtime error occurred\n"
+            "  2 = invalid CLI usage or refused track/slug (core A1, non-kebab)\n"
             "\n"
             "Related:\n"
             "  scripts/wiki/source_attribution.py, scripts/wiki/migrate_sources.py, issue #1435"
@@ -154,7 +218,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--track",
         help=(
             "Only process registries whose sibling article `wiki-meta` tracks contain this value "
-            "(example: `a1`, `b2`, `hist`); default is all tracks."
+            "(example: `a2`, `b2`, `hist`; core A1 is refused); default is all non-A1 tracks."
         ),
     )
     parser.add_argument(
@@ -169,13 +233,17 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
-    summary = run_backfill(
-        apply=args.apply,
-        track=args.track,
-        slug=args.slug,
-        stdout=sys.stdout,
-        stderr=sys.stderr,
-    )
+    try:
+        summary = run_backfill(
+            apply=args.apply,
+            track=args.track,
+            slug=args.slug,
+            stdout=sys.stdout,
+            stderr=sys.stderr,
+        )
+    except _CoreA1RefusalError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
     if summary.files_scanned == 0:
         print("No matching wiki source registries found.", file=sys.stderr)
         return 1
@@ -194,17 +262,19 @@ def run_backfill(
     stdout: TextIO,
     stderr: TextIO,
 ) -> BackfillSummary:
+    registry_paths = iter_registry_paths(track=track, slug=slug)
     results: list[RegistryBackfillResult] = []
-    with connect_sources_db() as conn:
-        for registry_path in iter_registry_paths(track=track, slug=slug):
-            result = backfill_registry(registry_path, conn=conn, stderr=stderr)
-            results.append(result)
-            if apply and result.changed:
-                registry_path.write_text(result.updated_text, encoding="utf-8")
-            if not apply and result.changed:
-                stdout.write(result.diff_text)
-                if result.diff_text and not result.diff_text.endswith("\n"):
-                    stdout.write("\n")
+    if registry_paths:
+        with connect_sources_db() as conn:
+            for registry_path in registry_paths:
+                result = backfill_registry(registry_path, conn=conn, stderr=stderr)
+                results.append(result)
+                if apply and result.changed:
+                    registry_path.write_text(result.updated_text, encoding="utf-8")
+                if not apply and result.changed:
+                    stdout.write(result.diff_text)
+                    if result.diff_text and not result.diff_text.endswith("\n"):
+                        stdout.write("\n")
 
     return BackfillSummary(
         mode="apply" if apply else "dry-run",
@@ -215,22 +285,35 @@ def run_backfill(
 
 
 def iter_registry_paths(*, track: str | None = None, slug: str | None = None) -> list[Path]:
+    if track is not None:
+        _require_non_a1(track, slug)
+    elif slug is not None:
+        _require_non_a1("a2", slug)
     candidates: list[Path] = []
+    refused_a1_match: str | None = None
     for path in sorted(WIKI_DIR.rglob("*.sources.yaml")):
         if slug and source_slug_for_path(path) != slug:
+            continue
+        if refusal := _refuse_core_a1_registry(path):
+            refused_a1_match = refusal
             continue
         if track and not registry_matches_track(path, track):
             continue
         candidates.append(path)
+    if slug is not None and not candidates and refused_a1_match is not None:
+        raise _CoreA1RefusalError(refused_a1_match)
     return candidates
 
 
 def registry_matches_track(path: Path, track: str) -> bool:
+    _require_non_a1(track)
     article_path = article_path_for_registry(path)
     if not article_path.exists():
         return False
     article_text = article_path.read_text(encoding="utf-8")
     meta, _ = parse_wiki_meta(article_text)
+    if _refuse_core_a1_registry(path, meta) is not None:
+        return False
     tracks = meta.get("tracks") or []
     return track in tracks
 
@@ -247,6 +330,8 @@ def source_slug_for_path(path: Path) -> str:
 
 
 def backfill_registry(path: Path, *, conn, stderr: TextIO) -> RegistryBackfillResult:
+    if refusal := _refuse_core_a1_registry(path):
+        raise _CoreA1RefusalError(refusal)
     article_path = article_path_for_registry(path)
     registry = load_sources_registry(path)
     original_text = path.read_text(encoding="utf-8")

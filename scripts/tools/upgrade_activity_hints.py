@@ -1,13 +1,14 @@
-"""Upgrade vague A1 activity_hints to exact exercise templates using AGY.
+"""Upgrade vague activity_hints to exact exercise templates using AGY.
 
 Reads plan YAML files, identifies vague activity_hints (no Ukrainian text,
 no exercise markers like ↔/→/___/{}), sends them to AGY with the full
 plan context, and writes back upgraded hints with a version bump.
+Core A1 plans are refused (#10171).
 
 Usage:
-    .venv/bin/python scripts/tools/upgrade_activity_hints.py a1 sounds-letters-and-hello
-    .venv/bin/python scripts/tools/upgrade_activity_hints.py a1 --all
-    .venv/bin/python scripts/tools/upgrade_activity_hints.py a1 --all --dry-run
+    .venv/bin/python scripts/tools/upgrade_activity_hints.py a2 aspect-concept
+    .venv/bin/python scripts/tools/upgrade_activity_hints.py a2 --all
+    .venv/bin/python scripts/tools/upgrade_activity_hints.py a2 --all --dry-run
 """
 
 from __future__ import annotations
@@ -40,6 +41,61 @@ logger = logging.getLogger(__name__)
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 PLANS_DIR = REPO_ROOT / "curriculum" / "l2-uk-en" / "plans"
+
+_CORE_A1_SEG_RE = re.compile(r"a1(?:-[a-z0-9-]+)?", re.IGNORECASE)
+_KEBAB_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+
+
+class _CoreA1RefusalError(ValueError):
+    """Raised when a caller targets retired core A1 input."""
+
+
+def _core_a1_refusal(level: str, slug: str | None = None) -> str | None:
+    if str(REPO_ROOT) not in sys.path:
+        sys.path.insert(0, str(REPO_ROOT))
+    from scripts.build.v7_build import core_a1_refusal
+
+    return core_a1_refusal(level, "all" if slug is None else slug, tool="upgrade_activity_hints")
+
+
+def _require_non_a1(level: str, slug: str | None = None) -> None:
+    if refusal := _core_a1_refusal(level, slug):
+        raise _CoreA1RefusalError(refusal)
+
+
+def _refuse_core_a1_segment(segment: str) -> str | None:
+    token = segment.strip()
+    if token and (_CORE_A1_SEG_RE.fullmatch(token) or _KEBAB_RE.fullmatch(token.lower())):
+        return _core_a1_refusal(token)
+    return None
+
+
+def _refuse_core_a1_plan(plan_path: Path | None, plan: dict | None = None) -> str | None:
+    if plan_path is not None:
+        for candidate in (plan_path, plan_path.resolve()):
+            is_file_like = candidate.suffix.lower() in {".yaml", ".yml"}
+            dir_parts = candidate.parts[:-1] if is_file_like else candidate.parts
+            try:
+                rel = candidate.relative_to(REPO_ROOT)
+                rel_dirs = rel.parts[:-1] if is_file_like else rel.parts
+                for part in rel_dirs:
+                    if refusal := _refuse_core_a1_segment(part):
+                        return refusal
+            except ValueError:
+                pass
+            for idx, part in enumerate(dir_parts[:-1]):
+                if part in {"plans", "l2-uk-en"} and (refusal := _refuse_core_a1_segment(dir_parts[idx + 1])):
+                    return refusal
+            if dir_parts and (refusal := _refuse_core_a1_segment(dir_parts[-1])):
+                return refusal
+            if is_file_like and candidate.parent.name == "plans" and (refusal := _refuse_core_a1_segment(candidate.stem)):
+                return refusal
+    if isinstance(plan, dict):
+        for key in ("level", "module"):
+            val = plan.get(key)
+            if isinstance(val, str) and (refusal := _refuse_core_a1_segment(val)):
+                return refusal
+    return None
 
 # Markers that indicate a hint is already specific (has real Ukrainian content)
 _SPECIFICITY_MARKERS = re.compile(r"[↔→{}«»]|___|\|")
@@ -105,6 +161,8 @@ def count_vague_hints(plan: dict) -> tuple[int, int]:
 
 def build_agy_prompt(plan: dict, plan_text: str) -> str:
     """Build the prompt for AGY to upgrade vague activity_hints."""
+    if refusal := _refuse_core_a1_plan(None, plan):
+        raise _CoreA1RefusalError(refusal)
     # Identify which hints are vague
     hints = plan.get("activity_hints", [])
     vague_indices = [
@@ -255,6 +313,9 @@ def upgrade_plan(
 
     Returns (n_upgraded, changelog).
     """
+    if refusal := _refuse_core_a1_plan(plan_path):
+        raise _CoreA1RefusalError(refusal)
+
     changelog: list[str] = []
 
     if not plan_path.exists():
@@ -265,6 +326,8 @@ def upgrade_plan(
     plan = yaml.safe_load(raw)
     if not isinstance(plan, dict):
         return 0, changelog
+    if refusal := _refuse_core_a1_plan(plan_path, plan):
+        raise _CoreA1RefusalError(refusal)
 
     hints = plan.get("activity_hints", [])
     if not isinstance(hints, list):
@@ -343,6 +406,7 @@ def upgrade_plan(
 
 def get_all_plan_paths(level: str) -> list[Path]:
     """Get all plan YAML paths for a level, sorted by name."""
+    _require_non_a1(level)
     level_dir = PLANS_DIR / level
     if not level_dir.is_dir():
         logger.error("Plans directory not found: %s", level_dir)
@@ -350,16 +414,20 @@ def get_all_plan_paths(level: str) -> list[Path]:
     return sorted(level_dir.glob("*.yaml"))
 
 
-def main():
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Upgrade vague activity_hints to exact exercise templates using AGY"
     )
-    parser.add_argument("level", help="Level (e.g., a1)")
+    parser.add_argument("level", help="Level (e.g., a2; core A1 is refused)")
     parser.add_argument("slug", nargs="?", help="Module slug (or --all for all plans)")
     parser.add_argument("--all", action="store_true", help="Process all plans with vague hints")
     parser.add_argument("--dry-run", action="store_true", help="Show what would change without modifying")
     parser.add_argument("--model", default=GEMINI_REVIEW_MODEL, help="AGY model to use (default: the catalog review seat)")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+
+    if refusal := _core_a1_refusal(args.level, args.slug):
+        print(refusal, file=sys.stderr)
+        return 2
 
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 
@@ -367,16 +435,16 @@ def main():
         paths = get_all_plan_paths(args.level)
         if not paths:
             print(f"No plans found for level {args.level}")
-            sys.exit(1)
+            return 1
     elif args.slug:
         plan_path = PLANS_DIR / args.level / f"{args.slug}.yaml"
         if not plan_path.exists():
             print(f"Plan not found: {plan_path}")
-            sys.exit(1)
+            return 1
         paths = [plan_path]
     else:
         parser.error("Provide a slug or use --all")
-        return  # unreachable but makes type checker happy
+        return 2  # unreachable but makes type checker happy
 
     total_upgraded = 0
     total_changelog: list[str] = []
@@ -384,10 +452,14 @@ def main():
     action = "Scanning" if args.dry_run else "Upgrading"
     print(f"\n{action} {len(paths)} plan(s) in {args.level}...\n")
 
-    for path in paths:
-        n, changes = upgrade_plan(path, dry_run=args.dry_run, model=args.model)
-        total_upgraded += n
-        total_changelog.extend(changes)
+    try:
+        for path in paths:
+            n, changes = upgrade_plan(path, dry_run=args.dry_run, model=args.model)
+            total_upgraded += n
+            total_changelog.extend(changes)
+    except _CoreA1RefusalError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
 
     print(f"\n{'=' * 50}")
     if args.dry_run:
@@ -396,7 +468,8 @@ def main():
         print(f"Upgraded {total_upgraded} hints across {len(total_changelog)} plan(s)")
     for entry in total_changelog:
         print(f"  {entry}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

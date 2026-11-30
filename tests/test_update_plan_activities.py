@@ -11,6 +11,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -189,3 +190,34 @@ def test_every_track_produces_valid_hints():
         # Every track should have at least quiz + essay-response
         assert "quiz" in types, f"{track} missing quiz"
         assert "essay-response" in types, f"{track} missing essay-response"
+
+
+def test_core_a1_refused(tmp_path: Path, capsys) -> None:
+    """Defect class: a legacy tool reads obsolete core A1 input."""
+    from scripts.build.v7_build import core_a1_refusal
+
+    for bad_track in ("a1", "A1", "a1-v1", "folk/../a1"):
+        rc = updater.main(["--track", bad_track, "--dry-run"])
+        assert rc == 2
+        captured = capsys.readouterr()
+        assert captured.out == ""
+        expected = core_a1_refusal(bad_track, "all", tool="update_plan_activities")
+        assert expected is not None
+        assert captured.err.strip() == expected
+
+    with pytest.raises(ValueError, match="update_plan_activities: refused"):
+        updater.get_profile({"folk": {}}, "a1")
+
+    a1_plan = tmp_path / "plans" / "a1" / "demo.yaml"
+    a1_plan.parent.mkdir(parents=True)
+    a1_plan.write_text("title: Demo\nactivity_hints: [{type: fill-in, focus: x}]\n", encoding="utf-8")
+    a2_dir = tmp_path / "plans" / "a2"
+    a2_dir.mkdir(parents=True)
+    traversal_plan = a2_dir / ".." / "a1" / "demo.yaml"
+    meta_a1_plan = tmp_path / "misc.yaml"
+    meta_a1_plan.write_text("level: A1\nmodule: a1-001\ntitle: Demo\n", encoding="utf-8")
+
+    profile = {"inline": [{"type": "quiz", "after_section": "X", "focus": "q"}], "workbook": []}
+    for path in (a1_plan, traversal_plan, meta_a1_plan):
+        with pytest.raises(ValueError, match="update_plan_activities: refused"):
+            updater.update_plan(path, profile, dry_run=True)

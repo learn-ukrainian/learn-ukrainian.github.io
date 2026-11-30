@@ -18,12 +18,17 @@ import pytest
 SCRIPTS_DIR = Path(__file__).resolve().parent.parent / "scripts"
 sys.path.insert(0, str(SCRIPTS_DIR))
 
+from audit import plan_references_audit
 from audit.plan_references_audit import (
+    DEFAULT_TRACKS,
     PAGED_CITATION_RE,
     PLAN_AUDIT_LEVEL_MISMATCH_THRESHOLDS,
     Citation,
     _audit_citation,
     _classify_level_mismatch,
+    _collect,
+    _extract_citations,
+    _parse_tracks,
     _source_files_for,
 )
 
@@ -110,20 +115,19 @@ def test_paged_citation_regex_accepts_ukrainian_s_dot():
 
 
 def test_level_mismatch_thresholds():
-    assert _classify_level_mismatch("a1", 7) is True
-    assert _classify_level_mismatch("a1", 6) is False
     assert _classify_level_mismatch("a2", 10) is True
     assert _classify_level_mismatch("a2", 9) is False
     assert _classify_level_mismatch("b1", 10) is False
+    assert _classify_level_mismatch("b1", 11) is True
 
 
 def test_level_mismatch_uses_per_track_threshold_table():
     """The threshold table is the single source of truth: B1 with
-    Grade 10 must NOT flag (B1 threshold is 11), while A1 with Grade 10
-    DOES flag (A1 threshold is 7)."""
-    assert PLAN_AUDIT_LEVEL_MISMATCH_THRESHOLDS["a1"] == 7
+    Grade 10 must NOT flag (B1 threshold is 11), while A2 with Grade 10
+    DOES flag (A2 threshold is 10)."""
+    assert PLAN_AUDIT_LEVEL_MISMATCH_THRESHOLDS["a2"] == 10
     assert PLAN_AUDIT_LEVEL_MISMATCH_THRESHOLDS["b1"] == 11
-    assert _classify_level_mismatch("a1", 10) is True
+    assert _classify_level_mismatch("a2", 10) is True
     assert _classify_level_mismatch("b1", 10) is False
     assert _classify_level_mismatch("b1", 11) is True
     assert _classify_level_mismatch("b2", 10) is False
@@ -171,7 +175,7 @@ def test_source_files_for_canonicalizes_spelling_variants(fake_db: Path):
 def test_audit_citation_topic_mismatch(fake_db: Path):
     cite = Citation(
         plan_slug="my-morning",
-        level="a1",
+        level="a2",
         raw="Караман Grade 10, p.176",
         author="Караман",
         grade=10,
@@ -222,7 +226,7 @@ def test_audit_citation_unknown_author_for_uncatalogued_name(fake_db: Path):
     """
     cite = Citation(
         plan_slug="euphony",
-        level="a1",
+        level="a2",
         raw="Неіснуючий Grade 5, p.174",
         author="Неіснуючий",
         grade=5,
@@ -274,7 +278,7 @@ def test_audit_citation_ghost_source(fake_db: Path):
 
     cite = Citation(
         plan_slug="x",
-        level="a1",
+        level="a2",
         raw="Міщенко Grade 4, p.10",
         author="Міщенко",
         grade=4,
@@ -287,3 +291,65 @@ def test_audit_citation_ghost_source(fake_db: Path):
         finding = _audit_citation(cite, "test plan text", conn)
     # Міщенко exists in textbooks.author_uk (Grade 7) but not Grade 4.
     assert finding.mode == "GHOST_SOURCE"
+
+
+def test_core_a1_refused(tmp_path: Path, fake_db: Path, capsys) -> None:
+    """Defect class: a legacy tool reads obsolete core A1 input."""
+    from scripts.build.v7_build import core_a1_refusal
+
+    assert "a1" not in DEFAULT_TRACKS
+    assert "a1" not in PLAN_AUDIT_LEVEL_MISMATCH_THRESHOLDS
+
+    for raw_tracks, expected_level in (
+        ("a1", "a1"),
+        ("a1,a2", "a1"),
+        ("A1", "a1"),
+        ("a1-v1", "a1-v1"),
+        ("folk/../a1", "folk/../a1"),
+    ):
+        rc = plan_references_audit.main(["--tracks", raw_tracks])
+        assert rc == 2
+        captured = capsys.readouterr()
+        assert captured.out == ""
+        expected = core_a1_refusal(expected_level, "all", tool="plan_references_audit")
+        assert expected is not None
+        assert captured.err.strip() == expected
+
+    a1_plan = tmp_path / "plans" / "a1" / "my-morning.yaml"
+    a1_plan.parent.mkdir(parents=True)
+    a1_plan.write_text(
+        "level: A1\ncontent_outline:\n  - section: Intro\n    points:\n      - 'Захарійчук Grade 4, p.162'\n",
+        encoding="utf-8",
+    )
+    meta_a1 = tmp_path / "arbitrary.yaml"
+    meta_a1.write_text(
+        "module: a1-001\ncontent_outline:\n  - section: Intro\n    points:\n      - 'Захарійчук Grade 4, p.162'\n",
+        encoding="utf-8",
+    )
+    a2_plan = tmp_path / "plans" / "a2" / "aspect-concept.yaml"
+    a2_plan.parent.mkdir(parents=True)
+    a2_plan.write_text(
+        "level: A2\ncontent_outline:\n  - section: Intro\n    points:\n      - 'Захарійчук Grade 4, p.162'\n",
+        encoding="utf-8",
+    )
+
+    with sqlite3.connect(str(fake_db)) as conn:
+        for call in (
+            lambda: _parse_tracks("a1"),
+            lambda: _collect("a1"),
+            lambda: _classify_level_mismatch("a1", 7),
+            lambda: _extract_citations(a2_plan, "a1"),
+            lambda: _extract_citations(a1_plan, "a2"),
+            lambda: _extract_citations(meta_a1, "a2"),
+            lambda: _audit_citation(
+                Citation("my-morning", "a1", "Захарійчук Grade 4, p.162", "Захарійчук", 4, 162, "content_outline", 0),
+                "ранок",
+                conn,
+            ),
+        ):
+            with pytest.raises(ValueError, match="plan_references_audit: refused"):
+                call()
+
+    extracted = _extract_citations(a2_plan, "a2")
+    assert len(extracted) == 1
+    assert extracted[0].field_source == "content_outline"

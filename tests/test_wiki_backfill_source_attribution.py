@@ -121,14 +121,14 @@ def backfill_fixture(tmp_path: Path, monkeypatch) -> dict[str, Path]:
     conn.close()
 
     wiki_dir = tmp_path / "wiki"
-    article_path = wiki_dir / "pedagogy" / "a1" / "demo.md"
+    article_path = wiki_dir / "grammar" / "a2" / "demo.md"
     article_path.parent.mkdir(parents=True)
     article_text = (
         "# Demo\n\n"
         "<!-- wiki-meta\n"
         "slug: demo\n"
-        "domain: pedagogy\n"
-        "tracks: [a1]\n"
+        "domain: grammar\n"
+        "tracks: [a2]\n"
         "compiled: 2026-04-23\n"
         "-->\n\n"
         "Факт один [S1]. Факт два [S2].\n"
@@ -136,7 +136,7 @@ def backfill_fixture(tmp_path: Path, monkeypatch) -> dict[str, Path]:
     article_path.write_text(article_text, encoding="utf-8")
     registry_path = article_path.with_suffix(".sources.yaml")
     registry_path.write_text(
-        "# Source registry for wiki/pedagogy/a1/demo.md\n"
+        "# Source registry for wiki/grammar/a2/demo.md\n"
         "# Referenced inline as [S1], [S2], ...\n"
         "sources:\n"
         "- id: S1\n"
@@ -176,7 +176,7 @@ def test_dry_run_emits_diff_without_writing(backfill_fixture: dict[str, Path]) -
 
     summary = backfill_source_attribution.run_backfill(
         apply=False,
-        track="a1",
+        track="a2",
         slug=None,
         stdout=stdout,
         stderr=stderr,
@@ -241,14 +241,14 @@ def test_unresolvable_entries_are_logged_to_stderr(tmp_path: Path, monkeypatch) 
     finally:
         conn.close()
     wiki_dir = tmp_path / "wiki"
-    article_path = wiki_dir / "pedagogy" / "a1" / "missing.md"
+    article_path = wiki_dir / "grammar" / "a2" / "missing.md"
     article_path.parent.mkdir(parents=True)
     article_path.write_text(
         "# Missing\n\n"
         "<!-- wiki-meta\n"
         "slug: missing\n"
-        "domain: pedagogy\n"
-        "tracks: [a1]\n"
+        "domain: grammar\n"
+        "tracks: [a2]\n"
         "compiled: 2026-04-23\n"
         "-->\n\n"
         "Текст [S9].\n",
@@ -256,7 +256,7 @@ def test_unresolvable_entries_are_logged_to_stderr(tmp_path: Path, monkeypatch) 
     )
     registry_path = article_path.with_suffix(".sources.yaml")
     registry_path.write_text(
-        "# Source registry for wiki/pedagogy/a1/missing.md\n"
+        "# Source registry for wiki/grammar/a2/missing.md\n"
         "# Referenced inline as [S1], [S2], ...\n"
         "sources:\n"
         "- id: S9\n"
@@ -273,7 +273,7 @@ def test_unresolvable_entries_are_logged_to_stderr(tmp_path: Path, monkeypatch) 
     stderr = io.StringIO()
     summary = backfill_source_attribution.run_backfill(
         apply=False,
-        track="a1",
+        track="a2",
         slug=None,
         stdout=io.StringIO(),
         stderr=stderr,
@@ -282,3 +282,56 @@ def test_unresolvable_entries_are_logged_to_stderr(tmp_path: Path, monkeypatch) 
     assert summary.total_unresolved == 1
     assert "Unresolved source attribution" in stderr.getvalue()
     assert "S9999" in stderr.getvalue()
+
+
+def test_core_a1_refused(backfill_fixture: dict[str, Path], capsys) -> None:
+    """Defect class: a legacy tool reads obsolete core A1 input."""
+    from scripts.build.v7_build import core_a1_refusal
+    from wiki import backfill_source_attribution
+
+    wiki_dir = backfill_fixture["wiki_dir"]
+    a2_registry = backfill_fixture["registry_path"]
+
+    a1_article = wiki_dir / "pedagogy" / "a1" / "a1-only.md"
+    a1_article.parent.mkdir(parents=True)
+    a1_article.write_text(
+        "# A1\n\n<!-- wiki-meta\nslug: a1-only\ndomain: pedagogy/a1\ntracks: [a1, a2]\n-->\n\nТекст [S1].\n",
+        encoding="utf-8",
+    )
+    a1_registry = a1_article.with_suffix(".sources.yaml")
+    a1_registry.write_text("sources:\n- id: S1\n  file: S77\n  type: unknown\n", encoding="utf-8")
+
+    cli_cases = [
+        (["--dry-run", "--track", "a1"], "a1", "all"),
+        (["--apply", "--track", "A1"], "A1", "all"),
+        (["--dry-run", "--track", "a1-v1"], "a1-v1", "all"),
+        (["--dry-run", "--track", "folk/../a1"], "folk/../a1", "all"),
+        (["--dry-run", "--slug", "../a1/a1-only"], "a2", "../a1/a1-only"),
+        (["--dry-run", "--slug", "a1-only"], "a1", "a1-only"),
+    ]
+    for argv, expected_level, expected_slug in cli_cases:
+        rc = backfill_source_attribution.main(argv)
+        assert rc == 2
+        captured = capsys.readouterr()
+        assert captured.out == ""
+        expected = core_a1_refusal(expected_level, expected_slug, tool="wiki_backfill_source_attribution")
+        assert expected is not None
+        assert captured.err.strip() == expected
+
+    # All-tracks and --track a2 exclude pedagogy/a1 (even with tracks: [a1, a2]).
+    assert backfill_source_attribution.iter_registry_paths(track=None) == [a2_registry]
+    assert backfill_source_attribution.iter_registry_paths(track="a2") == [a2_registry]
+    assert backfill_source_attribution.registry_matches_track(a1_registry, "a2") is False
+
+    with pytest.raises(ValueError, match="wiki_backfill_source_attribution: refused"):
+        backfill_source_attribution.registry_matches_track(a2_registry, "a1")
+    with pytest.raises(ValueError, match="wiki_backfill_source_attribution: refused"):
+        backfill_source_attribution.backfill_registry(a1_registry, conn=None, stderr=io.StringIO())
+    with pytest.raises(ValueError, match="wiki_backfill_source_attribution: refused"):
+        backfill_source_attribution.run_backfill(
+            apply=False,
+            track="a1",
+            slug=None,
+            stdout=io.StringIO(),
+            stderr=io.StringIO(),
+        )
