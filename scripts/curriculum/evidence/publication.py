@@ -469,12 +469,20 @@ class Print:
     selection: tuple[str, ...] | None = None
 
 
-def _learner_reads(reads: Any, where: str) -> list[tuple[str, tuple[str, ...] | None]]:
+def _listed(mapping: dict, key: str, where: str) -> list:
+    """A plan list field: absent is empty; a present non-list (null included) is a typed refusal, never empty."""
+    if key not in mapping:
+        return []
+    value = mapping[key]
+    if not isinstance(value, list):
+        raise ValueError(f"{codes.PUBLICATION_PLAN_UNRESOLVED}: {where} {key} is malformed")
+    return value
+
+
+def _learner_reads(mapping: dict, where: str) -> list[tuple[str, tuple[str, ...] | None]]:
     """(ref, selected words or None) per declared learner read; a malformed list is a typed refusal."""
-    if reads is not None and not isinstance(reads, list):
-        raise ValueError(f"{codes.PUBLICATION_PLAN_UNRESOLVED}: {where} learner_reads is malformed")
     found = []
-    for selection in reads or []:
+    for selection in _listed(mapping, "learner_reads", where):
         read, words = (
             (selection.get("ref"), selection.get("words")) if isinstance(selection, dict) else (selection, None)
         )
@@ -493,41 +501,40 @@ def plan_occurrences(plan: dict) -> list[Print]:
     A malformed plan shape is a typed refusal, never a silent undercount.
     """
     lessons = plan.get("lessons", [plan]) if isinstance(plan, dict) else None
-    if not isinstance(lessons, list) or not all(
-        isinstance(lesson, dict)
-        and isinstance(lesson.get("steps") or [], list)
-        and all(isinstance(step, dict) for step in lesson.get("steps") or [])
-        and isinstance(lesson.get("activities") or [], list)
-        and all(isinstance(activity, dict) for activity in lesson.get("activities") or [])
-        for lesson in lessons
-    ):
-        raise ValueError(f"{codes.PUBLICATION_PLAN_UNRESOLVED}: plan lessons, steps or activities are malformed")
+    if not isinstance(lessons, list) or not all(isinstance(lesson, dict) for lesson in lessons):
+        raise ValueError(f"{codes.PUBLICATION_PLAN_UNRESOLVED}: plan lessons are malformed")
     found = []
     for index, lesson in enumerate(lessons, 1):
         lesson_key = str(lesson.get("n", index))
-        steps = lesson.get("steps") or []
+        steps = _listed(lesson, "steps", f"lesson {lesson_key}")
+        activities = _listed(lesson, "activities", f"lesson {lesson_key}")
+        if not all(isinstance(item, dict) for item in [*steps, *activities]):
+            raise ValueError(
+                f"{codes.PUBLICATION_PLAN_UNRESOLVED}: lesson {lesson_key} steps or activities are malformed"
+            )
         for step in steps:
             step_id = str(step.get("id", ""))
-            cited = [*(step.get("evidence") or []), *(step.get("explains") or []), step.get("ref")]
-            needs = step.get("needs") or []
+            cited = [*_listed(step, "evidence", step_id), *_listed(step, "explains", step_id), step.get("ref")]
+            needs = _listed(step, "needs", step_id)
             for path, prefix in (("quote", "T-"), ("example", "EX-")):
                 if path in needs:
                     for ref in dict.fromkeys(ref for ref in cited if isinstance(ref, str) and ref.startswith(prefix)):
                         found.append(Print(lesson_key, step_id, ref, path))
-            task = step.get("task")
-            reads = task.get("learner_reads") if isinstance(task, dict) else None
-            for read, words in _learner_reads(reads, step_id):
+            task = step.get("task", {})
+            if not isinstance(task, dict):
+                raise ValueError(f"{codes.PUBLICATION_PLAN_UNRESOLVED}: {step_id} task is malformed")
+            for read, words in _learner_reads(task, step_id):
                 found.append(Print(lesson_key, step_id, read, "recap", words))
-        for activity in lesson.get("activities") or []:
+        for activity in activities:
             activity_id = activity.get("id")
             # The activity renders once, however many steps link it (review gate C21's step rule).
             linked = (
                 str(step.get("id", ""))
                 for step in steps
-                if isinstance(step.get("practice"), list) and activity_id in step["practice"]
+                if activity_id in _listed(step, "practice", str(step.get("id", "")))
             )
             step_id = next(linked, str(steps[-1].get("id", "")) if steps else "")
-            for read, words in _learner_reads(activity.get("learner_reads"), f"activity {activity_id}"):
+            for read, words in _learner_reads(activity, f"activity {activity_id}"):
                 found.append(Print(lesson_key, step_id, read, "activity", words))
     return found
 
@@ -729,12 +736,12 @@ def site_usage(repo_root: Path | None = None) -> dict[str, Any]:
     return {"sources": per_file, "unresolved": unresolved, "rows_by_file": by_path}
 
 
-def _pack_records(pack_doc: Any) -> tuple[dict[str, dict], dict[str, dict]]:
-    """Validated (texts, examples) by id; a malformed pack is unresolved usage, never zero."""
+def _pack_records(pack_doc: Any) -> tuple[dict[str, dict], dict[str, dict], dict[str, dict]]:
+    """Validated (texts, examples, exercises) by id; a malformed pack is unresolved usage, never zero."""
     if not isinstance(pack_doc, dict):
         raise ValueError("pack is not a mapping")
     found: list[dict[str, dict]] = []
-    for section in ("texts", "examples"):
+    for section in ("texts", "examples", "exercises"):
         records = pack_doc.get(section) or []
         if not isinstance(records, list) or not all(
             isinstance(record, dict)
@@ -745,7 +752,7 @@ def _pack_records(pack_doc: Any) -> tuple[dict[str, dict], dict[str, dict]]:
         ):
             raise ValueError(f"malformed {section}")
         found.append({record["id"]: record for record in records})
-    return found[0], found[1]
+    return found[0], found[1], found[2]
 
 
 def course_usage(
@@ -776,13 +783,15 @@ def course_usage(
             if not prints:
                 continue
             try:
-                texts, examples = _pack_records(
+                texts, examples, exercises = _pack_records(
                     yaml.safe_load((evidence_root / level_dir.name / plan_path.name).read_text(encoding="utf-8"))
                 )
             except (OSError, ValueError, yaml.YAMLError) as exc:
                 errors.append(f"{codes.EXCERPT_USAGE_UNRESOLVED}: {module} pack unreadable or malformed: {exc}")
                 continue
-            missing = sorted({item.ref for item in prints} - texts.keys() - examples.keys())
+            # A learner read may print an exercise record (C21); it is never an admitted owned excerpt,
+            # so it resolves here and adds no usage (measure sees only texts and examples).
+            missing = sorted({item.ref for item in prints} - texts.keys() - examples.keys() - exercises.keys())
             if missing:
                 errors.append(f"{codes.EXCERPT_USAGE_UNRESOLVED}: {module} plans prints of records missing from its pack: {missing}")
                 continue
