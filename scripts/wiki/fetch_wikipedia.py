@@ -232,15 +232,24 @@ def _search_wikipedia(query: str, limit: int = 3) -> list[str]:
     return [r["title"] for r in results]
 
 
+def _require_non_core_a1(track: str) -> None:
+    """Raise ``CoreA1Refused``: core A1 plans are retired inputs, never search queries (#10171)."""
+    from scripts.wiki.sources import require_non_core_a1
+
+    require_non_core_a1([track], tool="fetch_wikipedia")
+
+
 def _extract_topics_from_plans(track: str) -> list[str]:
     """Extract Wikipedia-searchable topics from plan YAML files.
 
     Returns a de-duplicated list of topics with pedagogical section
     headers (like "Джерела: ...", "Аналіз: ...") filtered out — those
     would never return a valid Wikipedia article and every query wastes
-    the API rate budget.
+    the API rate budget. Core A1 is refused (#10171).
     """
     import yaml
+
+    _require_non_core_a1(track)
 
     plans_dir = CURRICULUM_DIR / "plans" / track
     if not plans_dir.exists():
@@ -283,6 +292,7 @@ def _extract_topics_from_plans(track: str) -> list[str]:
 
 def fetch_for_track(track: str) -> int:
     """Fetch Wikipedia articles for a track. Returns count of new articles."""
+    _require_non_core_a1(track)
     refuse_writable_corpus_database(str(DB_PATH))
     conn = sqlite3.connect(str(DB_PATH))
     conn.execute("PRAGMA journal_mode=WAL")
@@ -408,6 +418,14 @@ def main() -> None:
     if args.status:
         show_status()
         return
+
+    if args.track:
+        from scripts.wiki.sources import core_a1_refusal_for
+
+        refusal = core_a1_refusal_for([args.track], tool="fetch_wikipedia")
+        if refusal is not None:
+            print(refusal, file=sys.stderr)
+            sys.exit(2)
 
     if not DB_PATH.exists():
         print(f"Error: {DB_PATH} not found. Run build_sources_db.py first.", file=sys.stderr)
