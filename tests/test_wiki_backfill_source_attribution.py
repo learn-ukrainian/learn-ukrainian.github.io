@@ -318,15 +318,28 @@ def test_core_a1_refused(backfill_fixture: dict[str, Path], capsys) -> None:
         assert expected is not None
         assert captured.err.strip() == expected
 
-    # All-tracks and --track a2 exclude pedagogy/a1 (even with tracks: [a1, a2]).
+    # Sibling article symlink into pedagogy/a1 (even when wiki-meta claims tracks: [a2]) must be refused.
+    a1_hidden = wiki_dir / "pedagogy" / "a1" / "linked.md"
+    a1_hidden.write_text(
+        "# Linked\n\n<!-- wiki-meta\nslug: linked\ndomain: grammar/a2\ntracks: [a2]\n-->\n\nТекст [S1].\n",
+        encoding="utf-8",
+    )
+    sym_article = wiki_dir / "grammar" / "a2" / "linked.md"
+    sym_article.symlink_to(a1_hidden)
+    sym_registry = sym_article.with_suffix(".sources.yaml")
+    sym_registry.write_text("sources:\n- id: S1\n  file: S77\n  type: unknown\n", encoding="utf-8")
+
+    # All-tracks and --track a2 exclude pedagogy/a1 (even with tracks: [a1, a2]) and symlinked A1 siblings.
     assert backfill_source_attribution.iter_registry_paths(track=None) == [a2_registry]
     assert backfill_source_attribution.iter_registry_paths(track="a2") == [a2_registry]
     assert backfill_source_attribution.registry_matches_track(a1_registry, "a2") is False
+    assert backfill_source_attribution.registry_matches_track(sym_registry, "a2") is False
 
     with pytest.raises(ValueError, match="wiki_backfill_source_attribution: refused"):
         backfill_source_attribution.registry_matches_track(a2_registry, "a1")
-    with pytest.raises(ValueError, match="wiki_backfill_source_attribution: refused"):
-        backfill_source_attribution.backfill_registry(a1_registry, conn=None, stderr=io.StringIO())
+    for reg in (a1_registry, sym_registry):
+        with pytest.raises(ValueError, match="wiki_backfill_source_attribution: refused"):
+            backfill_source_attribution.backfill_registry(reg, conn=None, stderr=io.StringIO())
     with pytest.raises(ValueError, match="wiki_backfill_source_attribution: refused"):
         backfill_source_attribution.run_backfill(
             apply=False,

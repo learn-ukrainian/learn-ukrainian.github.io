@@ -121,6 +121,11 @@ def test_core_a1_refused(tmp_path: Path, capsys) -> None:
     a2_file.write_text("module: a2-001\nversion: '1.0.0'\nsubtitle: 'з M10'\n", encoding="utf-8")
     meta_a1 = tmp_path / "arbitrary.yaml"
     meta_a1.write_text("level: A1\nversion: '1.0.0'\nsubtitle: 'з M10'\n", encoding="utf-8")
+    bundle_a1 = tmp_path / "bundle.yaml"
+    bundle_a1.write_text(
+        "version: '1.0.0'\nmodules:\n  - level: A1\n    points:\n      - 'див. з M1'\n",
+        encoding="utf-8",
+    )
 
     expected_a1 = core_a1_refusal("a1", "all", tool="fix_plan_latin_refs")
     assert expected_a1 is not None
@@ -131,6 +136,7 @@ def test_core_a1_refused(tmp_path: Path, capsys) -> None:
         str(a2_dir / ".." / "a1" / "my-morning.yaml"),
         "curriculum/l2-uk-en/plans/a1/my-morning.yaml",
         str(meta_a1),
+        str(bundle_a1),
     ):
         rc = fix_plan_latin_refs.main([cli_target])
         assert rc == 2
@@ -138,7 +144,7 @@ def test_core_a1_refused(tmp_path: Path, capsys) -> None:
         assert captured.out == ""
         assert "fix_plan_latin_refs: refused" in captured.err
 
-    for path in (a1_file, meta_a1):
+    for path in (a1_file, meta_a1, bundle_a1):
         with pytest.raises(ValueError, match="fix_plan_latin_refs: refused"):
             fix_plan_file(path, write=False)
 

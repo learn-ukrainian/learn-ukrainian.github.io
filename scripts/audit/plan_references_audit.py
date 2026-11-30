@@ -112,6 +112,14 @@ def _refuse_core_a1_segment(segment: str) -> str | None:
     return None
 
 
+def _refuse_core_a1_mapping(mapping: dict) -> str | None:
+    for key in ("level", "module"):
+        val = mapping.get(key)
+        if isinstance(val, str) and (refusal := _refuse_core_a1_segment(val)):
+            return refusal
+    return None
+
+
 def _refuse_core_a1_plan(plan_path: Path | None, plan: dict | None = None) -> str | None:
     if plan_path is not None:
         for candidate in (plan_path, plan_path.resolve()):
@@ -133,10 +141,13 @@ def _refuse_core_a1_plan(plan_path: Path | None, plan: dict | None = None) -> st
             if is_file_like and candidate.parent.name == "plans" and (refusal := _refuse_core_a1_segment(candidate.stem)):
                 return refusal
     if isinstance(plan, dict):
-        for key in ("level", "module"):
-            val = plan.get(key)
-            if isinstance(val, str) and (refusal := _refuse_core_a1_segment(val)):
-                return refusal
+        if refusal := _refuse_core_a1_mapping(plan):
+            return refusal
+        modules = plan.get("modules")
+        if isinstance(modules, list):
+            for item in modules:
+                if isinstance(item, dict) and (refusal := _refuse_core_a1_mapping(item)):
+                    return refusal
     return None
 
 # Cyrillic spelling-variant canonicalization. Pure Cyrillic-to-Cyrillic

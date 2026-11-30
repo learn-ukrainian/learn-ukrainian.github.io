@@ -216,8 +216,10 @@ def test_core_a1_refused(tmp_path: Path, capsys) -> None:
     traversal_plan = a2_dir / ".." / "a1" / "demo.yaml"
     meta_a1_plan = tmp_path / "misc.yaml"
     meta_a1_plan.write_text("level: A1\nmodule: a1-001\ntitle: Demo\n", encoding="utf-8")
+    bundle_a1_plan = tmp_path / "bundle.yaml"
+    bundle_a1_plan.write_text("modules:\n  - level: A1\n    module: a1-003\n", encoding="utf-8")
 
     profile = {"inline": [{"type": "quiz", "after_section": "X", "focus": "q"}], "workbook": []}
-    for path in (a1_plan, traversal_plan, meta_a1_plan):
+    for path in (a1_plan, traversal_plan, meta_a1_plan, bundle_a1_plan):
         with pytest.raises(ValueError, match="update_plan_activities: refused"):
             updater.update_plan(path, profile, dry_run=True)

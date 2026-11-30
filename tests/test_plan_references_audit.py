@@ -326,6 +326,11 @@ def test_core_a1_refused(tmp_path: Path, fake_db: Path, capsys) -> None:
         "module: a1-001\ncontent_outline:\n  - section: Intro\n    points:\n      - 'Захарійчук Grade 4, p.162'\n",
         encoding="utf-8",
     )
+    bundle_a1 = tmp_path / "bundle.yaml"
+    bundle_a1.write_text(
+        "modules:\n  - level: A1\ncontent_outline:\n  - section: Intro\n    points:\n      - 'Захарійчук Grade 4, p.162'\n",
+        encoding="utf-8",
+    )
     a2_plan = tmp_path / "plans" / "a2" / "aspect-concept.yaml"
     a2_plan.parent.mkdir(parents=True)
     a2_plan.write_text(
@@ -341,6 +346,7 @@ def test_core_a1_refused(tmp_path: Path, fake_db: Path, capsys) -> None:
             lambda: _extract_citations(a2_plan, "a1"),
             lambda: _extract_citations(a1_plan, "a2"),
             lambda: _extract_citations(meta_a1, "a2"),
+            lambda: _extract_citations(bundle_a1, "a2"),
             lambda: _audit_citation(
                 Citation("my-morning", "a1", "Захарійчук Grade 4, p.162", "Захарійчук", 4, 162, "content_outline", 0),
                 "ранок",

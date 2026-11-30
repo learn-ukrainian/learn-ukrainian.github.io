@@ -101,7 +101,7 @@ def _refuse_core_a1_segment(segment: str) -> str | None:
     return None
 
 
-def _refuse_core_a1_wiki(path: Path, meta: dict | None = None) -> str | None:
+def _refuse_core_a1_path(path: Path) -> str | None:
     for candidate in (path, path.resolve()):
         dir_parts = candidate.parts[:-1]
         for root in (WIKI_DIR, PROJECT_ROOT):
@@ -117,6 +117,14 @@ def _refuse_core_a1_wiki(path: Path, meta: dict | None = None) -> str | None:
                 return refusal
         if dir_parts and (refusal := _refuse_core_a1_segment(dir_parts[-1])):
             return refusal
+    return None
+
+
+def _refuse_core_a1_wiki(path: Path, meta: dict | None = None) -> str | None:
+    if refusal := _refuse_core_a1_path(path):
+        return refusal
+    if path.suffix.lower() == ".md" and (refusal := _refuse_core_a1_path(registry_path_for(path))):
+        return refusal
     if isinstance(meta, dict):
         domain = str(meta.get("domain") or "").strip()
         for seg in domain.split("/"):

@@ -277,13 +277,23 @@ def test_core_a1_refused(tmp_path: Path, monkeypatch, capsys) -> None:
         assert expected is not None
         assert captured.err.strip() == expected
 
-    # All-tracks scan and --track a2 both exclude pedagogy/a1 (even when tracks lists [a1, a2]).
+    # Sibling .sources.yaml symlink into pedagogy/a1 must also be refused before opening.
+    a1_reg_target = wiki_dir / "pedagogy" / "a1" / "linked.sources.yaml"
+    a1_reg_target.write_text("sources: []\n", encoding="utf-8")
+    sym_article = wiki_dir / "grammar" / "a2" / "linked.md"
+    sym_article.write_text(
+        "# Linked\n\n<!-- wiki-meta\nslug: linked\ndomain: grammar/a2\ntracks: [a2]\n-->\n\nТекст.\n",
+        encoding="utf-8",
+    )
+    sym_article.with_suffix(".sources.yaml").symlink_to(a1_reg_target)
+
+    # All-tracks scan and --track a2 both exclude pedagogy/a1 (even when tracks lists [a1, a2]) and symlinked A1 sidecars.
     assert migrate_sources.iter_wiki_articles(track=None) == [a2_article]
     assert migrate_sources.iter_wiki_articles(track="a2") == [a2_article]
 
     with pytest.raises(ValueError, match="wiki_migrate_sources: refused"):
         migrate_sources.iter_wiki_articles(track="a1")
-    for path in (a1_article, meta_only_a1):
+    for path in (a1_article, meta_only_a1, sym_article):
         with pytest.raises(ValueError, match="wiki_migrate_sources: refused"):
             migrate_sources.migrate_article(path)
         with pytest.raises(ValueError, match="wiki_migrate_sources: refused"):

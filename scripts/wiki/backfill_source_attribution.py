@@ -71,9 +71,7 @@ def _refuse_core_a1_segment(segment: str, slug: str | None = None) -> str | None
     return None
 
 
-def _refuse_core_a1_registry(path: Path, meta: dict | None = None) -> str | None:
-    slug = source_slug_for_path(path) if path.name.endswith(".sources.yaml") else None
-    safe_slug = slug if (slug and _KEBAB_RE.fullmatch(slug)) else None
+def _refuse_core_a1_path(path: Path, safe_slug: str | None = None) -> str | None:
     for candidate in (path, path.resolve()):
         dir_parts = candidate.parts[:-1]
         for root in (WIKI_DIR, PROJECT_ROOT):
@@ -89,9 +87,19 @@ def _refuse_core_a1_registry(path: Path, meta: dict | None = None) -> str | None
                 return refusal
         if dir_parts and (refusal := _refuse_core_a1_segment(dir_parts[-1], safe_slug)):
             return refusal
-    if meta is None and path.name.endswith(".sources.yaml"):
+    return None
+
+
+def _refuse_core_a1_registry(path: Path, meta: dict | None = None) -> str | None:
+    slug = source_slug_for_path(path) if path.name.endswith(".sources.yaml") else None
+    safe_slug = slug if (slug and _KEBAB_RE.fullmatch(slug)) else None
+    if refusal := _refuse_core_a1_path(path, safe_slug):
+        return refusal
+    if path.name.endswith(".sources.yaml"):
         article_path = article_path_for_registry(path)
-        if article_path.exists():
+        if refusal := _refuse_core_a1_path(article_path, safe_slug):
+            return refusal
+        if meta is None and article_path.exists():
             meta, _ = parse_wiki_meta(article_path.read_text(encoding="utf-8"))
     if isinstance(meta, dict):
         domain = str(meta.get("domain") or "").strip()
@@ -307,6 +315,8 @@ def iter_registry_paths(*, track: str | None = None, slug: str | None = None) ->
 
 def registry_matches_track(path: Path, track: str) -> bool:
     _require_non_a1(track)
+    if _refuse_core_a1_registry(path) is not None:
+        return False
     article_path = article_path_for_registry(path)
     if not article_path.exists():
         return False

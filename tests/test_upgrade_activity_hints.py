@@ -101,16 +101,22 @@ def test_core_a1_refused(tmp_path: Path, capsys) -> None:
         a1_plan.write_text("level: A1\nactivity_hints: [{type: quiz, focus: vague}]\n", encoding="utf-8")
         meta_a1 = tmp_path / "other.yaml"
         meta_a1.write_text("module: a1-001\nactivity_hints: [{type: quiz, focus: vague}]\n", encoding="utf-8")
+        bundle_a1 = tmp_path / "bundle.yaml"
+        bundle_a1.write_text(
+            "modules:\n  - level: A1\nactivity_hints: [{type: quiz, focus: vague}]\n",
+            encoding="utf-8",
+        )
 
-        for path in (a1_plan, meta_a1):
+        for path in (a1_plan, meta_a1, bundle_a1):
             with pytest.raises(ValueError, match="upgrade_activity_hints: refused"):
                 upgrade_activity_hints.upgrade_plan(path, dry_run=True)
 
-        with pytest.raises(ValueError, match="upgrade_activity_hints: refused"):
-            upgrade_activity_hints.build_agy_prompt(
-                {"level": "A1", "activity_hints": [{"type": "quiz", "focus": "vague"}]},
-                "level: A1\n",
-            )
+        for bad_plan in (
+            {"level": "A1", "activity_hints": [{"type": "quiz", "focus": "vague"}]},
+            {"modules": [{"level": "A1"}], "activity_hints": [{"type": "quiz", "focus": "vague"}]},
+        ):
+            with pytest.raises(ValueError, match="upgrade_activity_hints: refused"):
+                upgrade_activity_hints.build_agy_prompt(bad_plan, "level: A1\n")
 
         mock_agy.assert_not_called()
 

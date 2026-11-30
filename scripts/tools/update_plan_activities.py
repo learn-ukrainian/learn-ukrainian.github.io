@@ -62,6 +62,16 @@ def _refuse_core_a1_segment(segment: str) -> str | None:
     return None
 
 
+def _refuse_core_a1_mapping(mapping: dict) -> str | None:
+    for key in ("level", "module"):
+        val = mapping.get(key)
+        if isinstance(val, str):
+            refusal = _refuse_core_a1_segment(val)
+            if refusal is not None:
+                return refusal
+    return None
+
+
 def _refuse_core_a1_plan(plan_path: Path, plan: dict | None = None) -> str | None:
     for candidate in (plan_path, plan_path.resolve()):
         is_file_like = candidate.suffix.lower() in {".yaml", ".yml"}
@@ -89,11 +99,12 @@ def _refuse_core_a1_plan(plan_path: Path, plan: dict | None = None) -> str | Non
             if refusal is not None:
                 return refusal
     if isinstance(plan, dict):
-        for key in ("level", "module"):
-            val = plan.get(key)
-            if isinstance(val, str):
-                refusal = _refuse_core_a1_segment(val)
-                if refusal is not None:
+        if refusal := _refuse_core_a1_mapping(plan):
+            return refusal
+        modules = plan.get("modules")
+        if isinstance(modules, list):
+            for item in modules:
+                if isinstance(item, dict) and (refusal := _refuse_core_a1_mapping(item)):
                     return refusal
     return None
 
