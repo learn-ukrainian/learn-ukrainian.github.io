@@ -16,8 +16,11 @@ from __future__ import annotations
 
 from scripts.lexdata.canonical import sha256_text
 
-L1_SCHEMA_VERSION = "1"
-GENERATION_SCHEMA_VERSION = "1"
+L1_SCHEMA_VERSION = "2"
+GENERATION_SCHEMA_VERSION = "2"
+
+PHASE1_EXCLUDED_SOURCES = ("sum11", "sum_11", "sum-11", "pravopys", "pravopys_2019", "pravopys-2019")
+
 
 L2_STATUSES = ("refused", "unavailable", "held", "split", "exact", "ambiguous", "unmatched")
 HOLD_REASONS = ("capital_only", "unknown_competitor", "ulif_unresolved", "vesum_unbridged",
@@ -29,10 +32,10 @@ def _in(values: tuple[str, ...]) -> str:
     return ", ".join(f"'{value}'" for value in values)
 
 
-L1_DDL = """
+L1_DDL = f"""
 CREATE TABLE l1_source_unit (
     unit_id INTEGER PRIMARY KEY,
-    source_id TEXT NOT NULL,
+    source_id TEXT NOT NULL CHECK (lower(source_id) NOT IN ({_in(PHASE1_EXCLUDED_SOURCES)})),
     l0_locator TEXT NOT NULL,
     unit_input_fingerprint TEXT NOT NULL CHECK (length(unit_input_fingerprint) = 64),
     l1_transform_digest TEXT NOT NULL CHECK (length(l1_transform_digest) = 64),
@@ -210,8 +213,10 @@ CREATE TABLE meta (
     resolver_version TEXT NOT NULL,
     diff_receipt TEXT NOT NULL,
     status TEXT NOT NULL CHECK (status IN ('candidate', 'published')),
+    logical_sha256 TEXT CHECK (length(logical_sha256) = 64),
     verify_receipt_sha256 TEXT,
-    CHECK ((status = 'published') = (verify_receipt_sha256 IS NOT NULL))
+    CHECK ((status = 'published') = (verify_receipt_sha256 IS NOT NULL)),
+    CHECK ((status = 'published') = (logical_sha256 IS NOT NULL))
 );
 """
 

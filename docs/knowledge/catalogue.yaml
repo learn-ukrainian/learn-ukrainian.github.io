@@ -1310,12 +1310,13 @@ entries:
   - id: atlas-word-cards
     kind: doc_family
     paths: [docs/atlas/word-cards/**]
-    purpose: Word Atlas word-card schema, identity rules, migration, ULIF source-record notes and worked example cards.
+    purpose: Word Atlas word-card schema, identity rules, migration, ULIF source-record notes, worked example cards, and the lexdata consumer inventory.
     keywords: [word card, word card schema, identity registry, ULIF source records, worked examples]
     lifecycle: active
     owner: atlas-practice
     entrypoints:
       - {topic: word card schema, path: docs/atlas/word-cards/schema.md}
+      - {topic: lexdata consumer inventory, path: docs/atlas/word-cards/lexdata-consumer-inventory.md}
     query:
       - {surface: git_grep, how: "git grep -n -i -F '<field>' -- docs/atlas/word-cards"}
     content_searchable: true

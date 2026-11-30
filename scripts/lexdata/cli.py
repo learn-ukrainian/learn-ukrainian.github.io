@@ -29,6 +29,7 @@ def cmd_build(args: argparse.Namespace) -> int:
         return 2
     _print({"status": "published", "generation": result.generation, "size_bytes": result.size_bytes,
             "diff": result.diff, "peak_rss_bytes": result.peak_rss_bytes,
+            "logical_sha256": result.verify_receipt["counts"]["logical_sha256"],
             "verify_ok": result.verify_receipt["ok"]})
     return 0
 
@@ -59,7 +60,7 @@ def cmd_status(args: argparse.Namespace) -> int:
         meta = opened.meta
         _print({"status": "published", "generation": meta["generation"], "created_at": meta["created_at"],
                 "normalizer_digest": meta["normalizer_digest"], "l1_transform_digests": meta["l1_transform_digests"],
-                "diff": meta["diff_receipt"]})
+                "logical_sha256": meta["logical_sha256"], "diff": meta["diff_receipt"]})
     finally:
         opened.close()
     return 0
@@ -100,9 +101,10 @@ def build_parser() -> argparse.ArgumentParser:
                      "unknown filesystem, or symlinked data paths are refused. Not for dry runs."),
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=("Example:\n  .venv/bin/python -m scripts.lexdata build\n"
-                "Outputs: data/lexdata.db; data/lexdata/backups/lexdata-<previous gen>-<utc>.db (two kept); "
-                "data/lexdata/reports/build-<gen>.json and verify-<gen>.json (counts only).\n"
-                "Budgets: refuses to start below 8.5 GB + 20 GB free; aborts below 20 GB free or above 2 GiB RSS. "
+                "Outputs: data/lexdata.db; data/lexdata/backups/lexdata-<previous gen>-<utc>.db (one kept); "
+                "data/lexdata/reports/build-<gen>.json and verify-<gen>.json (digests and counts).\n"
+                "Requires a published Sources receipt. Disk admission needs the greater of 30 GB or three times "
+                "the prior store size, plus 15 GB of free space. Aborts below 15 GB free or above 2 GiB RSS. "
                 "SQLite temp files are pinned to data/lexdata/tmp by the build itself (no launcher setting); "
                 "it refuses when it cannot prove that.\n"
                 "Exit codes: 0 = published; 2 = refused (build_locked, linked_worktree, disk_admission_refused, "
