@@ -318,30 +318,12 @@ def test_A7_formula_binding_preserved_and_checked(api, tmp_path, monkeypatch, ca
     monkeypatch.setattr(a1_reference, "INVENTORY_PATH", inventory)
     monkeypatch.setattr(sources, "Sources", lambda **kw: api)
     monkeypatch.setattr(sense_cli, "tasks_dir", lambda: tmp_path / "tasks")
-    monkeypatch.setattr(bindings, "git", lambda repo, *args: b"" if args[0] == "status" else b"a" * 40)
-    monkeypatch.setattr(
-        sense_cli,
-        "leak_scan",
-        lambda *a, **k: {"status": "checked", "pr_text": "unverified", "scope": {"kind": "diff"}},
-    )
-    private = tmp_path / "private.jsonl"
-    private.write_text("")
-    key = tmp_path / "key"
-    key.write_bytes(b"k" * 32)
-    args = [
-        "a1",
-        "--evidence-dir",
-        str(tmp_path),
-        "--private-input",
-        str(private),
-        "--key-file",
-        str(key),
-        "--key-id",
-        "fixture",
-    ]
+    meanings = tmp_path / "meanings.jsonl"
+    meanings.write_text("")
+    args = ["a1", "--evidence-dir", str(tmp_path), "--reference-meanings", str(meanings)]
     assert sense_cli.main([*args, "--write"]) == 0
     assert (tmp_path / bindings.BINDINGS).read_bytes() == before
-    assert sense_cli.main([*args, "--check", "--receipt", str(tmp_path / "receipt")]) == 0
+    assert sense_cli.main([*args, "--check"]) == 0
     assert bindings.load(tmp_path / bindings.BINDINGS, "a1") == context.entries
     assert (
         sense_cli.main(["a1", "--evidence-dir", str(tmp_path), "--word", "W-004", "--candidates"], command="bind") == 0
@@ -372,11 +354,11 @@ def test_formula_selection_carries_its_basis_and_local_proof(api, tmp_path):
     selected = context.select(word, api.formula_rows(word).raw, None)
     assert selected.basis == {"method": formulas.METHOD, "binding": f"{bindings.BINDINGS}#{word['id']}"}
     binding = context.entries[word["id"]]
-    # A coordinate-only formula needs no receipt; one committed to the book does.
+    # A coordinate-only formula needs no book check; one chosen by the book meaning does.
     assert bindings.local_proof(binding) is None
-    committed = {**binding, "inventory": bindings.INVENTORY, "locator": "p1#1", "commitment": "0" * 64, "key_id": "k"}
-    assert bindings.local_proof(committed) == "private_commitment"
-    assert bindings.local_proof({"method": bindings.BOOK_METHOD}) == "private_commitment"
+    chosen = {**binding, **bindings.book_reference({"locator": "p1#1", "meaning": "hello"})}
+    assert bindings.local_proof(chosen) == "book_meaning"
+    assert bindings.local_proof({"method": bindings.BOOK_METHOD}) == "book_meaning"
     assert bindings.local_proof({"method": "reviewed.v1"}) == "review_provenance"
     assert bindings.local_proof({}) is None
 
@@ -436,14 +418,9 @@ def test_select_write_skips_stale_formula_binding(api, tmp_path, monkeypatch, ca
     inventory.write_text("sources: []\n")
     monkeypatch.setattr(a1_reference, "INVENTORY_PATH", inventory)
     monkeypatch.setattr(sources, "Sources", lambda **kw: api)
-    private = tmp_path / "private.jsonl"
-    private.write_text("")
-    key = tmp_path / "key"
-    key.write_bytes(b"k" * 32)
-    args = [
-        "a1", "--evidence-dir", str(tmp_path), "--private-input", str(private),
-        "--key-file", str(key), "--key-id", "fixture",
-    ]
+    meanings = tmp_path / "meanings.jsonl"
+    meanings.write_text("")
+    args = ["a1", "--evidence-dir", str(tmp_path), "--reference-meanings", str(meanings)]
     # Checking remains strict and cannot certify the stale binding.
     assert sense_cli.main([*args, "--check"]) == 1
     assert (tmp_path / bindings.BINDINGS).read_bytes() == before
@@ -570,25 +547,22 @@ def test_ulif_pinned_part_and_invalid_pin(api, synthetic_sources):
 def test_formula_selection_priority(api, meaning, note, expected, reason):
     word = {**formula(single=True), "note": note}
     inventory = [{"lemma": "привіт!", "stressed": "Привіт!", "locator": "fixture#1"}]
-    private = {"fixture#1": {"meaning": meaning}} if meaning else {}
+    book = {"fixture#1": {"locator": "fixture#1", "meaning": meaning}} if meaning else {}
     pool = bindings.candidate_list(word, api.formula_rows(word).raw)
-    chosen, decision = bindings.choose_formula(word, pool, inventory, private)
+    chosen, decision = bindings.choose_formula(word, pool, inventory, book)
     assert chosen["span"] == expected
     assert decision["reason"] == reason
     assert "meaning" not in decision
-    binding, decision = bindings.auto_formula_binding(
-        word, api.formula_rows(word).raw, inventory, private, b"k" * 32, "fixture"
-    )
+    binding, decision = bindings.auto_formula_binding(word, api.formula_rows(word).raw, inventory, book)
     assert "reviewer" not in binding
     context = bindings.Context("a1", {word["id"]: binding}, inventory)
     assert context.select(word, api.formula_rows(word).raw, None).gloss == expected
     if reason == "formula_reference_match":
-        assert binding["commitment"] == bindings.keyed(private["fixture#1"], b"k" * 32)
-        assert binding["locator"] == "fixture#1"
+        assert (binding["locator"], binding["meaning"], binding["credit"]) == ("fixture#1", meaning, bindings.credit())
         binding["locator"] = "unrelated#1"
         assert context.select(word, api.formula_rows(word).raw, None).reason == "formula_binding_invalid"
     else:
-        assert "commitment" not in binding
+        assert "meaning" not in binding
 
 
 def test_builder_pending_formula_keeps_allocation(api, tmp_path, monkeypatch):
@@ -652,7 +626,7 @@ def test_formula_token_classes_and_terminal_whitespace(api):
     )
 
 
-def test_builder_private_formula_selection_and_keyed_receipt(api, tmp_path, monkeypatch):
+def test_builder_book_formula_selection_and_check(api, tmp_path, monkeypatch):
     from scripts.curriculum.evidence import sense_cli
 
     inventory = [{"lemma": "Привіт!", "stressed": "Привіт!", "locator": "fixture#1"}]
@@ -665,8 +639,8 @@ def test_builder_private_formula_selection_and_keyed_receipt(api, tmp_path, monk
             )
         ),
     )
-    private = tmp_path / "private.jsonl"
-    private.write_text(json.dumps({"locator": "fixture#1", "inventory_label": "Привіт!", "meaning": "hi"}) + "\n")
+    meanings = tmp_path / "meanings.jsonl"
+    meanings.write_text(json.dumps({"locator": "fixture#1", "inventory_label": "Привіт!", "meaning": "hi"}) + "\n")
     build(api, tmp_path, lexical_request(), monkeypatch)
     request = tmp_path / "formula-request.yaml"
     request.write_text(
@@ -687,42 +661,23 @@ def test_builder_private_formula_selection_and_keyed_receipt(api, tmp_path, monk
             allow_unicode=True,
         )
     )
-    kwargs = dict(evidence_dir=tmp_path, sources_instance=api, mcp_commit="f" * 40, private_input=private)
-    with pytest.raises(ValueError, match="commitment_key_required"):
-        words.build_words("a1", request, **kwargs)
-    result = words.build_words("a1", request, **kwargs, key=b"k" * 32, key_id="fixture")
+    kwargs = dict(evidence_dir=tmp_path, sources_instance=api, mcp_commit="f" * 40, reference_meanings=meanings)
+    result = words.build_words("a1", request, **kwargs)
     formula_word = result["store"]["words"][-1]
     assert formula_word["gloss_en"] == "hi"
     binding = bindings.load(tmp_path / bindings.BINDINGS, "a1")[formula_word["id"]]
     assert binding["locator"] == "fixture#1"
-    assert "commitment" in binding and "reviewer" not in binding
+    assert binding["meaning"] == "hi" and "reviewer" not in binding
     verification = verify.verify_words_store("a1", evidence_dir=tmp_path, plans_dir=tmp_path, sources_instance=api)
     assert not verification["errors"], verification
-    assert "W-004:private_commitment" in verification["not_checked"]
+    assert "W-004:book_meaning" in verification["not_checked"]
     selected, decisions = sense_cli.select_store(
-        result["store"], inventory, bindings.private_entries(private, inventory), api, b"k" * 32, "fixture"
+        result["store"], inventory, bindings.reference_meanings(meanings, inventory), api
     )
     assert selected[formula_word["id"]] == binding
     assert decisions[-1]["reason"] == "formula_reference_match"
     monkeypatch.setattr(sources, "Sources", lambda **kw: api)
-    monkeypatch.setattr(bindings, "git", lambda repo, *args: b"" if args[0] == "status" else b"a" * 40)
-    monkeypatch.setattr(sense_cli, "leak_scan", lambda *a, **k: {"status": "checked", "scope": {"kind": "diff"}})
-    key_path = tmp_path / "key"
-    key_path.write_bytes(b"k" * 32)
-    check_args = [
-        "a1",
-        "--evidence-dir",
-        str(tmp_path),
-        "--private-input",
-        str(private),
-        "--key-file",
-        str(key_path),
-        "--key-id",
-        "fixture",
-        "--check",
-        "--receipt",
-        str(tmp_path / "receipt"),
-    ]
+    check_args = ["a1", "--evidence-dir", str(tmp_path), "--reference-meanings", str(meanings), "--check"]
     assert sense_cli.main(check_args) == 0
     from scripts.curriculum.evidence import pack
 
@@ -733,14 +688,40 @@ def test_builder_private_formula_selection_and_keyed_receipt(api, tmp_path, monk
     pack_request.write_text(yaml.safe_dump({"request_schema": 1, "module": "a1/formula-fixture"}))
     pack.build_pack("a1", "formula-fixture", pack_request, evidence_dir=tmp_path, sources_instance=api, offline=True)
     verified_pack = verify.verify_pack(
-        "a1", "formula-fixture", evidence_dir=tmp_path, plans_dir=plans_dir, sources_instance=api, offline=True
+        "a1",
+        "formula-fixture",
+        evidence_dir=tmp_path,
+        plans_dir=plans_dir,
+        sources_instance=api,
+        offline=True,
+        reference_meanings=tmp_path / "absent.jsonl",
     )
     assert not verified_pack["errors"], verified_pack
-    assert "W-004:private_commitment" in verified_pack["not_checked"]
+    assert "W-004:book_meaning" in verified_pack["not_checked"]
     assert any(bindings.CI_NOTICE in w for w in verified_pack["warnings"])
-    binding["commitment"] = "0" * 64
+    checked_pack = verify.verify_pack(
+        "a1",
+        "formula-fixture",
+        evidence_dir=tmp_path,
+        plans_dir=plans_dir,
+        sources_instance=api,
+        offline=True,
+        reference_meanings=meanings,
+    )
+    assert checked_pack["status"] == "ok", checked_pack
+    binding["meaning"] = "hello"
     bindings.write(tmp_path / bindings.BINDINGS, "a1", {formula_word["id"]: binding})
     assert sense_cli.main(check_args) == 1
+    stale_pack = verify.verify_pack(
+        "a1",
+        "formula-fixture",
+        evidence_dir=tmp_path,
+        plans_dir=plans_dir,
+        sources_instance=api,
+        offline=True,
+        reference_meanings=meanings,
+    )
+    assert any(e.startswith("sense_proof_invalid: a1/formula-fixture W-004") for e in stale_pack["errors"])
 
 
 @pytest.mark.parametrize("text", ["Привіт!", "Приві́т!"])

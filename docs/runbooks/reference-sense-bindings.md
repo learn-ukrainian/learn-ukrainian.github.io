@@ -5,7 +5,10 @@ lifecycle: active
 # Reference sense bindings
 
 This procedure implements #9582 AC-04 and the approved #9546 design, with the
-operator's order for A1 glosses (#9543, 2026-10-03). A learner gets one plain
+operator's order for A1 glosses (#9543, 2026-10-03) and the owner's decision of
+2026-11-30 (#13515): the Oho! A1 book is the owner's purchased copy, so a binding
+records the book meaning it uses, with its page locator and credit, and the
+check compares it with the extracted meanings directly. A learner gets one plain
 meaning, chosen in this order (`sources.select_gloss`):
 
 1. the request's `meaning` (the lesson's sense, checked against ULIF/VESUM
@@ -21,21 +24,30 @@ A reviewed (`reviewed.v1`) or exact (`a1_reference_meaning.v1`) binding still
 wins outright. An invalid binding still withholds. This runbook does not change
 plans, source decisions, or publication eligibility.
 
-## Private extraction
+## Book meanings extraction
 
-Keep the owned PDF, the JSONL meanings, the commitment key and receipts outside
-Git. Use a private destination and the prescribed project interpreter:
+The owner's PDF and the extracted meanings stay outside Git. The meanings live in
+the product checkout's data folder: `data/references/ohoiko-oho-a1-meanings.jsonl`
+(`sense_bindings.MEANINGS_FILE`; `.gitignore` lists it). `scripts/backup-data.sh`
+backs up only the paths on the machinery backup allowlist
+(`lu_machinery/config/backup-allowlist.json`), so that file is in the nightly
+backup only once the allowlist keeps it; check the allowlist rather than
+assuming. The extractor refuses
+to write inside any checkout, so extract into a temporary directory, prove the
+result there, then copy it into place:
 
 ```bash
+OUT="$(mktemp -d)"
 .venv/bin/python -m scripts.ingest.build_ohoiko_a1_reference \
-  --pdf PRIVATE_PDF --inventory registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml \
-  --private-meanings PRIVATE_JSONL
+  --pdf BOOK_PDF --inventory registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml \
+  --private-meanings "$OUT/meanings.jsonl"
 .venv/bin/python -m scripts.ingest.prove_ohoiko_a1_reference \
-  --pdf PRIVATE_PDF --inventory registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml \
-  --meanings PRIVATE_JSONL
+  --pdf BOOK_PDF --inventory registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml \
+  --meanings "$OUT/meanings.jsonl"
+install -m 0644 "$OUT/meanings.jsonl" PRODUCT_CHECKOUT/data/references/ohoiko-oho-a1-meanings.jsonl
 ```
 
-The private output uses each public page locator followed by `#N`, the one-based
+Each line uses a public page locator followed by `#N`, the one-based
 row position across the inventory's sources/headwords. This distinguishes
 entries sharing a page. Never alter inventory ordering independently of the
 extraction and bindings. The extractor accounts for every physical line,
@@ -43,16 +55,19 @@ including continuation lines and shared meanings on multi-entry lines. The
 proof uses raw character masks and physical columns independently of the
 extractor, and reports counts and mismatch locators only.
 
+Every command below reads that file from the current checkout, else from the
+main checkout, so dispatch worktrees need no copy; `--reference-meanings PATH`
+overrides it.
+
 ## Exact selection and committed shape
 
 ```bash
-.venv/bin/python -m scripts.curriculum.evidence sense-select a1 --private-input PRIVATE_JSONL
-.venv/bin/python -m scripts.curriculum.evidence sense-select a1 --private-input PRIVATE_JSONL \
-  --write --key-file PRIVATE_KEY --key-id build1
+.venv/bin/python -m scripts.curriculum.evidence sense-select a1
+.venv/bin/python -m scripts.curriculum.evidence sense-select a1 --write
 ```
 
 The first command only measures; diagnostics contain W-ids, the match kind,
-public locators and reason codes. The second writes `_sense_bindings.yaml` and
+locators and reason codes. The second writes `_sense_bindings.yaml` and
 its integrity lock in the level evidence directory. Schema:
 `schemas/evidence-sense-bindings-v1.schema.json`.
 
@@ -65,9 +80,10 @@ normalises, choose the English: the first open-dictionary learner candidate
 (inside the ULIF-pinned row when ULIF decides the homonym) equal to one of them
 is the gloss (`match: dictionary`). If none equals and ULIF pinned no row, her
 first meaning's head is the gloss when it passes `is_learner_gloss`
-(`match: book`; verbs take `to`). That short gloss is the only private text a
-binding or store record may carry; the binding records her public `locator`
-and a keyed `commitment`, and the store records
+(`match: book`; verbs take `to`). The binding records where the English comes
+from: her page `locator`, her `meaning` at that locator exactly as extracted,
+and `credit` (author and title from the `owned-oho-a1-workbook` record of
+`registry/sources/owned-rights.yaml`). The store records
 `gloss_basis: {method: ohoiko_reference, binding, locator}`. A dictionary match
 the rows no longer contain, a book gloss under a ULIF pin, or a locator outside
 the lemma's printed entries is `reference_binding_invalid`. A request meaning or
@@ -161,8 +177,7 @@ inputs:
 ```
 
 Save it as `lexical-W-001.manifest.yaml` beside the export. The candidate file
-must be committed at the dispatch head, as for every bound review input. Never
-add private reference text to either file. Choose the cross-family Ukrainian
+must be committed at the dispatch head, as for every bound review input. Choose the cross-family Ukrainian
 seat under the `review-loop` Ukrainian profile; an OpenAI author uses the
 eligible Google seat. Set `REVIEW_AGENT` and `REVIEW_MODEL` to that seat's
 catalogued harness and model, and `AUTHOR_MODEL` to the concrete author model.
@@ -213,112 +228,42 @@ unrelated subjects and non-approving verdicts are refused.
 `review_prompt_unproven` identifies an absent lexical admission contract, changed
 manifest or non-exact saved prompt. Keep the manifest, pinned export, saved prompt
 and task evidence available until the binding is written. None of these steps
-changes publication eligibility for words supported only by private evidence.
+changes publication eligibility.
 
-## Key management, verification and replacement
+## Verification
 
-Use at least 32 cryptographically random bytes for a host-local key; retain the
-key in private storage with access restricted to its owner. `key_id` is a public
-identifier, never the secret itself. Each commitment is HMAC-SHA256 over the
-canonical complete private entry. The local receipt is HMAC-sealed and binds the
-bindings file digest, an HMAC of the entire private input, key id, matcher version
-and exact Git head. Neither plain private hashes nor private paths are published.
-
-After committing the public bindings, on a clean head:
+After committing the bindings:
 
 ```bash
-.venv/bin/python -m scripts.curriculum.evidence sense-select a1 --private-input PRIVATE_JSONL \
-  --check --key-file PRIVATE_KEY --key-id build1 --receipt PRIVATE_RECEIPT --pr PR_NUMBER
-.venv/bin/python -m scripts.curriculum.evidence sense-select a1 --private-input PRIVATE_JSONL \
-  --check --key-file PRIVATE_KEY --key-id build1 --receipt PRIVATE_RECEIPT \
-  --verify-receipt --pr PR_NUMBER
+.venv/bin/python -m scripts.curriculum.evidence sense-select a1 --check
+.venv/bin/python -m scripts.curriculum.evidence pack-verify a1 MODULE --strict
 ```
 
-`--check` reselects and recomputes commitments and certifies the change. Its gate
-scans every HEAD blob in paths added or modified since the merge-base of
-`origin/main` and HEAD (or the supplied `--base`), every commit message in that
-range, and PR title/body/comments when available. The level's
-`_sense_bindings.yaml` and `_words.yaml` blobs are always scanned, even when
-unchanged. The sealed receipt records merge-base SHA, head SHA, changed-path
-count and commit count. It does not certify the whole repository history.
-The scan distinguishes two signals after NFC, casefold and whitespace
-normalization: distinctive private wording (at least three word tokens, equal
-to no open-dictionary atom or span for that lemma), and a non-public private
-lemma–meaning mapping appearing on one line or in one YAML/JSON record. Store
-forms also identify the lemma. A meaning equal to an open-dictionary atom or
-whole span for that lemma is public data and never counts for either signal.
-The comparison uses the same normalization as the existing atom exemption;
-a span must match in full and belong to the same lemma. Private extensions
-receive no span exemption. An unrelated common one-word meaning alone never
-counts. Validated binding `span` and store `gloss_en`
-locations retain their scalar exemptions; so does a meaning exactly equal to
-its record's exempt gloss cited from an open-dictionary row, in the store or
-in the one request record (same lemma, POS and entry) that built it.
-The level's `tests/curriculum/evidence/fixtures/<level>_gloss_candidates.json`
-capture uses the same scalar-location validation for a row's `translations`
-and `text`. Its source must be `dmklinger UK→EN`, its integer id must resolve
-in the live Sources table, and every captured table field must equal that row
-without text normalization. The row must belong to the store record's own
-lemma, and the capture record's lemma and POS must equal the store's. A formula
-capture must match its store text and cite a row for that formula's headword
-or declared alias. Missing,
-altered or private citations receive no exemption. Other fields, uncited
-Kaikki payloads and occurrences outside those validated scalars still scan.
-Structured string escapes are decoded for private-wording detection, without
-counting an occurrence twice when its literal spelling already matches.
-Decoded matches retain their scalar positions for unchanged-record attribution.
-JSONL decoding handles each non-empty line separately. A Python-loader fallback
-accepts JSON surrogate escapes rejected by libyaml. A gated escaped structured
-file that cannot be decoded fails with `structured_scan_decode_failed`; an
-ungated file is listed with that signal, its path and a count in the full-tree
-report, without changing the receipt gate.
-In a changed YAML/JSON file other than the level stores, a suspect formed only
-inside one record identical at the merge-base is listed under
-`pre_existing_suspects` (path, signal, locators, count) and does not fail the
-gate; route it to the file's lane. A record's identity is its structural path
-from the document root (mapping keys and sequence indices, with their tags)
-plus its parsed value, and its source span must also be unchanged, so an added comment still
-gates. A moved or reordered record is compared with what the merge-base holds
-at its new path, so it gates. A match or a one-line pair that reaches outside
-that record, and any new or changed record (scanned whole, with the fields of
-unchanged records nested in it), still fails. A file that does not parse at
-both commits, or has several documents, an alias or a duplicate key, gates
-whole; free-text files and the level stores gate whole as before. Tracked
-HEAD blobs are read through
-one `git cat-file --batch` stream; patterns are compiled once. Diagnostics
-contain only paths, public locators and counts. An unavailable PR is explicitly
-`unverified`. Resolve every suspected leak
-in the gate scope before issuing the receipt. Never publish scan matches or
-private text in reports.
-Any changed head, bindings, private input, key or matcher invalidates replay.
+`sense-select --check` reselects every book and formula binding from the
+meanings file and fails with `reference_binding_reselection_failed` (or
+`formula_binding_reselection_failed`) unless the committed bindings equal the
+result; reviewed bindings are re-derived from their review dispatch.
 
-For a report of all committed HEAD blobs, add an external destination:
+CI verifies public row hashes, parser/atom positions, exact atom text, learner
+bounds, inventory locators and credit, without the meanings file or the review
+task store. It reports the book meaning **and reviewed-binding provenance** of
+each cited gloss as **unverifiable in CI (book meanings file or review dispatch
+required)**, with `W-NNN:book_meaning` or `W-NNN:review_provenance` under
+`not_checked`. That warning is not a pass. Where the meanings file is present,
+`pack-verify` re-derives each cited book-backed binding from the book, exactly
+as `sense-select --write` would write it (the lemma's book entries and
+`book_choice` for `ohoiko_reference`, the formula selection for a formula the
+book chose, the exact matcher for a legacy `a1_reference_meaning.v1`). An equal
+binding is checked. Any difference in meaning, locator, gloss, match or span,
+or a file that does not cover the inventory exactly once, fails with
+`sense_proof_invalid`. A wrong Ohoiko gloss therefore cannot pass there, even
+beside the right meaning. Builder, word-store verifier and
+pack gloss gate use bindings first. Rendering and immersion counting both
+consume the selected `gloss_en`, never `sense_gloss`.
 
-```bash
-.venv/bin/python -m scripts.curriculum.evidence sense-select a1 --private-input PRIVATE_JSONL \
-  --check --key-file PRIVATE_KEY --key-id build1 --receipt PRIVATE_RECEIPT \
-  --full-tree-report PRIVATE_TREE_REPORT_JSON
-```
-
-The full-tree report contains ids, paths, signal counts and scanned-file/byte
-counts only and never affects the receipt gate. It must be outside the
-repository. Pre-existing full-tree suspects belong to the affected file's lane;
-route them there for disposition rather than suppressing either privacy signal.
-
-To replace a lost or rotated key: allocate a new key id and private key, re-extract
-and independently prove the private input, rerun `--write`, commit the resulting
-public commitments, then rerun `--check` on the new head. Review the new receipt
-and bindings before use. Never reuse an old receipt or invent a replacement key
-with the old id.
-
-CI verifies public row hashes, parser/atom positions, exact atom text, learner bounds and
-inventory locators, without the private file or local review receipt. It reports
-private commitments **and reviewed-binding provenance** as
-**unverifiable in CI (local receipt required)**. That warning is not verification
-of the commitment or reviewer block; both verifiers record the unchecked proof.
-Review of record requires the local receipt. Builder,
-word-store verifier and pack gloss gate use bindings first. Rendering and
-immersion counting both consume the selected `gloss_en`, never `sense_gloss`.
+To refresh after a new extraction: replace the meanings file, run
+`sense-select a1 --write`, review the binding diff, commit it, then run the
+verification above.
 
 ## Formula records
 
@@ -333,7 +278,7 @@ they are VESUM-attested alternative spellings, never evidence of sense.
 open-dictionary row/span/atom. Formula selection needs no per-item review
 receipt. Ukrainian source meaning guides selection; the bilingual row supplies
 the displayed English atom. A cross-family lesson review checks applicability.
-Selection tries, in order, a normalized match to the private A1 reference's
+Selection tries, in order, a normalized match to the A1 book's
 meaning, a match to the request's meaning in `note`, and the first eligible
 candidate atom in source order. No candidate row leaves `formula_binding_missing`;
 malformed definitions and stale coordinates fail with typed integrity reasons.
@@ -341,17 +286,16 @@ No part glosses are composed. A formula takes only its own binding, so the
 lexical order above never applies to it; its record carries
 `gloss_basis: {method: formula_row.v1, binding}`.
 
-Supply `build-words --private-input PRIVATE_JSONL --key-file PRIVATE_KEY
---key-id build1` for private-reference selection. With no private input, request
-notes and open-source order remain available. The private extraction, keys and
-meanings stay outside Git. A reference-selected binding records only the public
-inventory/locator and keyed commitment, alongside the open dictionary atom.
-`--dry-run` measures without writing a store or bindings; it needs no key.
+Supply `build-words --reference-meanings data/references/ohoiko-oho-a1-meanings.jsonl`
+for book selection. Without it, request notes and open-source order remain
+available. A book-selected formula binding records the inventory, locator,
+book meaning and credit alongside the open dictionary atom. `--dry-run`
+measures without writing a store or bindings.
 
 `sense-select --write` also selects formulas and preserves existing valid
 formula entries without changing their bytes. `--check` verifies their public
-formula path separately from lexical reviewed receipts, and recomputes keyed
-reference selections. The lexical reviewed remainder keeps its dispatch and
+formula path separately from lexical reviewed receipts, and reselects
+book-chosen formulas from the meanings file. The lexical reviewed remainder keeps its dispatch and
 sources-ledger contract.
 
 `sense-bind --candidates` displays every eligible formula candidate with full
@@ -366,7 +310,7 @@ only printed candidate coordinates, without `--review-task` or free text:
 
 Rebuilding removes stale formula glosses; a citing pack fails with
 `formula_binding_invalid`. Public CI verifies formula definition, candidate
-list, row hash, exact atom eligibility and store agreement. It does not pretend
-to prove private commitments: those retain the local-receipt warning. Formula
-bindings have no reviewer-provenance warning. Rendering, Словник and immersion
+list, row hash, exact atom eligibility and store agreement. A book-chosen
+formula keeps the book-meaning notice in CI and is compared on the host like a
+lexical book binding. Formula bindings have no reviewer-provenance warning. Rendering, Словник and immersion
 counting all consume the same printed text and selected gloss.

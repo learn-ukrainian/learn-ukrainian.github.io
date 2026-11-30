@@ -72,12 +72,81 @@ class ArticleMigrationResult:
     changed: bool
 
 
-def parse_args() -> argparse.Namespace:
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+_CORE_A1_SEG_RE = re.compile(r"a1(?:-[a-z0-9-]+)?", re.IGNORECASE)
+_KEBAB_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+
+
+class _CoreA1RefusalError(ValueError):
+    """Raised when a caller targets retired core A1 input."""
+
+
+def _core_a1_refusal(track: str, slug: str | None = None) -> str | None:
+    if str(PROJECT_ROOT) not in sys.path:
+        sys.path.insert(0, str(PROJECT_ROOT))
+    from scripts.build.v7_build import core_a1_refusal
+
+    return core_a1_refusal(track, "all" if slug is None else slug, tool="wiki_migrate_sources")
+
+
+def _require_non_a1(track: str, slug: str | None = None) -> None:
+    if refusal := _core_a1_refusal(track, slug):
+        raise _CoreA1RefusalError(refusal)
+
+
+def _refuse_core_a1_segment(segment: str) -> str | None:
+    token = segment.strip()
+    if token and (_CORE_A1_SEG_RE.fullmatch(token) or _KEBAB_RE.fullmatch(token.lower())):
+        return _core_a1_refusal(token)
+    return None
+
+
+def _refuse_core_a1_path(path: Path) -> str | None:
+    for candidate in (path, path.resolve()):
+        dir_parts = candidate.parts[:-1]
+        for root in (WIKI_DIR, PROJECT_ROOT):
+            try:
+                rel_dirs = candidate.relative_to(root).parts[:-1]
+            except ValueError:
+                continue
+            for part in rel_dirs:
+                if refusal := _refuse_core_a1_segment(part):
+                    return refusal
+        for idx, part in enumerate(dir_parts[:-1]):
+            if part in {"pedagogy", "wiki"} and (refusal := _refuse_core_a1_segment(dir_parts[idx + 1])):
+                return refusal
+        if dir_parts and (refusal := _refuse_core_a1_segment(dir_parts[-1])):
+            return refusal
+    return None
+
+
+def _refuse_core_a1_wiki(path: Path, meta: dict | None = None) -> str | None:
+    if refusal := _refuse_core_a1_path(path):
+        return refusal
+    if path.suffix.lower() == ".md" and (refusal := _refuse_core_a1_path(registry_path_for(path))):
+        return refusal
+    if isinstance(meta, dict):
+        domain = str(meta.get("domain") or "").strip()
+        for seg in domain.split("/"):
+            if refusal := _refuse_core_a1_segment(seg):
+                return refusal
+        raw_tracks = meta.get("tracks") or []
+        tracks = [raw_tracks] if isinstance(raw_tracks, str) else list(raw_tracks)
+        for item in tracks:
+            if isinstance(item, str) and (refusal := _refuse_core_a1_segment(item)):
+                return refusal
+    return None
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true", help="Print diffs for the first 5 articles, no writes")
-    parser.add_argument("--track", help="Only migrate articles whose wiki-meta tracks include this track")
+    parser.add_argument(
+        "--track",
+        help="Only migrate articles whose wiki-meta tracks include this track (core A1 is refused)",
+    )
     parser.add_argument("--verify", action="store_true", help="Verify migrated citations against sibling registries")
-    return parser.parse_args()
+    return parser.parse_args(argv)
 
 
 def parse_wiki_meta(article_text: str) -> tuple[dict, re.Match[str] | None]:
@@ -132,15 +201,21 @@ def render_wiki_meta(meta: dict) -> str:
 
 
 def iter_wiki_articles(*, track: str | None = None) -> list[Path]:
-    """List migratable wiki articles."""
+    """List migratable wiki articles (excluding retired core A1)."""
+    if track is not None:
+        _require_non_a1(track)
     articles: list[Path] = []
     for path in sorted(WIKI_DIR.rglob("*.md")):
         if path.name == "index.md":
             continue
         if ".reviews" in path.parts:
             continue
+        if _refuse_core_a1_wiki(path) is not None:
+            continue
+        meta, _ = parse_wiki_meta(path.read_text(encoding="utf-8"))
+        if _refuse_core_a1_wiki(path, meta) is not None:
+            continue
         if track:
-            meta, _ = parse_wiki_meta(path.read_text(encoding="utf-8"))
             tracks = meta.get("tracks") or []
             if track not in tracks:
                 continue
@@ -171,8 +246,12 @@ def find_legacy_citations(article_text: str, meta_sources: list[str]) -> list[Le
 
 def migrate_article(path: Path) -> ArticleMigrationResult:
     """Return migrated article text and sibling registry data."""
+    if refusal := _refuse_core_a1_wiki(path):
+        raise _CoreA1RefusalError(refusal)
     original_text = path.read_text(encoding="utf-8")
     meta, meta_match = parse_wiki_meta(original_text)
+    if refusal := _refuse_core_a1_wiki(path, meta):
+        raise _CoreA1RefusalError(refusal)
     meta_sources = [
         normalize_source_filename(str(item))
         for item in (meta.get("sources") or [])
@@ -305,12 +384,17 @@ def verify_articles(paths: list[Path], staged: dict[Path, ArticleMigrationResult
     issues: list[str] = []
     staged = staged or {}
     for path in paths:
+        if refusal := _refuse_core_a1_wiki(path):
+            raise _CoreA1RefusalError(refusal)
         if path in staged:
             article_text = staged[path].updated_text
             registry = staged[path].registry
         else:
             article_text = path.read_text(encoding="utf-8")
             registry = load_sources_registry(registry_path_for(path))
+        meta, _ = parse_wiki_meta(article_text)
+        if refusal := _refuse_core_a1_wiki(path, meta):
+            raise _CoreA1RefusalError(refusal)
 
         legacy_left = find_legacy_citations(article_text, [])
         if legacy_left:
@@ -352,9 +436,16 @@ def render_diff(result: ArticleMigrationResult) -> str:
     return f"{article_diff}\n{registry_diff}".strip()
 
 
-def main() -> int:
-    args = parse_args()
-    articles = iter_wiki_articles(track=args.track)
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
+    if args.track is not None and (refusal := _core_a1_refusal(args.track)):
+        print(refusal, file=sys.stderr)
+        return 2
+    try:
+        articles = iter_wiki_articles(track=args.track)
+    except _CoreA1RefusalError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
     staged: dict[Path, ArticleMigrationResult] = {}
     total_warnings = 0
 

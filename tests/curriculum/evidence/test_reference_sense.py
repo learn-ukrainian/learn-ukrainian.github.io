@@ -1,4 +1,4 @@
-"""Synthetic exact-match, integrity, provenance, privacy and product regressions."""
+"""Synthetic exact-match, integrity, provenance, book-meaning and product regressions."""
 
 import copy
 import hashlib
@@ -22,7 +22,7 @@ from scripts.review.receipts import ledger
 
 FIXTURE = json.loads((Path(__file__).parent / "fixtures/reference_sense_synthetic.json").read_text())
 WORD = {"id": "W-001", "lemma": "synthetic", "pos": "noun"}
-KEY = FIXTURE["key"].encode()
+BOOK = FIXTURE["private"]  # the synthetic extracted book entry
 VESUM_ENTRY = {"source": "vesum", "entry_id": 7}
 
 
@@ -116,9 +116,9 @@ def bound(tmp_path, monkeypatch, synthetic_sources, synthetic_vesum):
         db.execute("UPDATE dmklinger_uk_en SET translations=? WHERE id=2", (json.dumps(FIXTURE["translations"]),))
     api = sources.Sources(sources_db=synthetic_sources, vesum_db=synthetic_vesum)
     pool = api.gloss_rows([("synthetic", "noun")]).raw[("synthetic", "noun")]
-    result = matcher.select(WORD, pool, FIXTURE["private"]["meaning"])
+    result = matcher.select(WORD, pool, BOOK["meaning"])
     assert result.ref
-    b = bindings.reference_binding(WORD, result.ref, FIXTURE["private"], KEY, "test-key")
+    b = bindings.reference_binding(WORD, result.ref, BOOK)
     bindings.write(tmp_path / bindings.BINDINGS, "a1", {WORD["id"]: b})
     yield tmp_path, api, b
     api.close()
@@ -163,7 +163,7 @@ def test_builder_verifier_pack_gate_render_and_immersion_same_string(bound, monk
     if method == "reviewed.v1":
         # A plausible but fabricated reviewer block passes only the public row
         # checks. CI must never imply it verified the nonexistent local review.
-        b = {k: v for k, v in b.items() if k not in {"inventory", "locator", "commitment", "key_id"}}
+        b = {k: v for k, v in b.items() if k not in {"inventory", "locator", "meaning", "credit"}}
         b.update(
             method=method,
             reviewer={
@@ -217,7 +217,7 @@ def test_builder_verifier_pack_gate_render_and_immersion_same_string(bound, monk
     result = verify.verify_words_store("a1", evidence_dir=root, plans_dir=root, sources_instance=api)
     assert not result["errors"], result
     assert any(bindings.CI_NOTICE in w for w in result["warnings"])
-    unchecked = "W-001:private_commitment" if method == matcher.METHOD else "W-001:review_provenance"
+    unchecked = "W-001:book_meaning" if method == matcher.METHOD else "W-001:review_provenance"
     assert unchecked in result["not_checked"]
     plan = {"vocabulary": {"core": ["W-001"]}}
     context = bindings.Context.read("a1", root)
@@ -295,10 +295,11 @@ def test_builder_verifier_pack_gate_render_and_immersion_same_string(bound, monk
 def test_pack_verify_checks_the_local_sense_proof_when_present(bound, monkeypatch, tmp_path_factory):
     """Defect class: honest packs blocked, or the pass condition widened (#12114 AC-03).
 
-    A cited gloss with a private commitment is a CI notice warning without its local proof,
-    ``ok`` when the proof verifies, and a failure when a present proof does not verify.
+    A cited gloss bound to the book is a CI notice warning without the extracted meanings file,
+    ``ok`` when its recorded meaning equals the book's, and a failure when a present file does
+    not verify.
     """
-    root, api, b = bound
+    root, api, _b = bound
     monkeypatch.setattr(
         sources.stress,
         "verify_stress",
@@ -338,7 +339,7 @@ def test_pack_verify_checks_the_local_sense_proof_when_present(bound, monkeypatc
     pack_request.write_text(yaml.safe_dump({"request_schema": 1, "module": "a1/synthetic"}))
     pack.build_pack("a1", "synthetic", pack_request, evidence_dir=root, sources_instance=api, offline=True)
 
-    def verified(proof_dir=None) -> dict:
+    def verified(meanings: Path) -> dict:
         return verify.verify_pack(
             "a1",
             "synthetic",
@@ -346,488 +347,67 @@ def test_pack_verify_checks_the_local_sense_proof_when_present(bound, monkeypatc
             plans_dir=plans_dir,
             sources_instance=api,
             offline=True,
-            sense_proof_dir=proof_dir,
+            reference_meanings=meanings,
         )
 
-    absent = verified()
+    absent = verified(tmp_path_factory.mktemp("no-book") / "meanings.jsonl")
     assert absent["status"] == "warning" and not absent["errors"], absent
-    assert "W-001:private_commitment" in absent["not_checked"]
+    assert "W-001:book_meaning" in absent["not_checked"]
     assert any(bindings.CI_NOTICE in w for w in absent["warnings"])
 
-    proof = tmp_path_factory.mktemp("sense-proof")
-    (proof / bindings.PROOF_KEY).write_bytes(KEY)
-    (proof / bindings.PROOF_PRIVATE_INPUT).write_text(json.dumps(FIXTURE["private"]) + "\n")
-    payload = {
-        "head": "a" * 40,
-        "bindings_sha256": hashlib.sha256((root / bindings.BINDINGS).read_bytes()).hexdigest(),
-        "private_input_commitment": bindings.keyed({FIXTURE["private"]["locator"]: FIXTURE["private"]}, KEY),
-        "matcher": matcher.VERSION,
-        "key_id": b["key_id"],
-        "leak_scan_scope": {"kind": "diff", "merge_base": "d" * 40, "head": "a" * 40, "changed_path_count": 2},
-    }
-    receipt = proof / bindings.proof_receipt_name("a1")
-    bindings.write_receipt(receipt, payload, KEY)
-    present = verified(proof)
+    book = tmp_path_factory.mktemp("book") / "meanings.jsonl"
+    book.write_text(json.dumps(BOOK) + "\n")
+    present = verified(book)
     assert present["status"] == "ok", present
-    assert "W-001:private_commitment" not in present["not_checked"]
-    monkeypatch.setenv(bindings.PROOF_DIR_ENV, str(proof))  # the variable names the same directory
-    assert verified()["status"] == "ok"
-    monkeypatch.delenv(bindings.PROOF_DIR_ENV)
+    assert "W-001:book_meaning" not in present["not_checked"]
 
-    bindings.write_receipt(receipt, {**payload, "bindings_sha256": "0" * 64}, KEY)
-    stale = verified(proof)
-    assert stale["status"] == "failed"
-    assert [e for e in stale["errors"] if e.startswith(f"{codes.SENSE_PROOF_INVALID}: a1/synthetic W-001: ")]
-    assert str(proof) not in json.dumps(stale)
+    book.write_text(json.dumps(BOOK) * 2 + "\n")  # a file that does not cover the inventory once
+    unreadable = verified(book)
+    assert unreadable["status"] == "failed"
+    assert [e for e in unreadable["errors"] if e.startswith(f"{codes.SENSE_PROOF_INVALID}: a1/synthetic W-001: ")]
 
 
-def test_private_coverage_and_keyed_commitment(bound):
-    root, _api, b = bound
-    p = root / "private.jsonl"
-    p.write_text(json.dumps(FIXTURE["private"]) + "\n")
-    entries = bindings.private_entries(p, bindings.public_entries(a1_reference.INVENTORY_PATH))
-    assert list(entries) == [FIXTURE["private"]["locator"]]
-    assert b["commitment"] != hashlib.sha256(bindings.canonical(FIXTURE["private"])).hexdigest()
-    assert bindings.keyed(FIXTURE["private"], KEY) != bindings.keyed({**FIXTURE["private"], "meaning": "wrong"}, KEY)
-    with pytest.raises(ValueError, match="commitment_key_invalid"):
-        bindings.keyed({}, b"short")
+def test_reference_meanings_require_the_whole_inventory(bound):
+    root, _api, _b = bound
+    inventory = bindings.public_entries(a1_reference.INVENTORY_PATH)
+    p = root / "meanings.jsonl"
+    with pytest.raises(ValueError, match="reference_meanings_missing"):
+        bindings.reference_meanings(p, inventory)
+    p.write_text(json.dumps(BOOK) + "\n")
+    assert list(bindings.reference_meanings(p, inventory)) == [BOOK["locator"]]
     p.write_text(p.read_text() * 2)
     with pytest.raises(ValueError, match="coverage"):
-        bindings.private_entries(p, bindings.public_entries(a1_reference.INVENTORY_PATH))
-
-
-@pytest.mark.parametrize(
-    "change", ["head", "bindings_sha256", "private_input_commitment", "matcher", "key_id", "leak_scan_scope"]
-)
-def test_receipt_replay_refused(tmp_path, change):
-    payload = {
-        "head": "a" * 40,
-        "bindings_sha256": "b" * 64,
-        "private_input_commitment": "c" * 64,
-        "matcher": matcher.VERSION,
-        "key_id": "test",
-        "leak_scan_scope": {
-            "kind": "diff",
-            "merge_base": "d" * 40,
-            "head": "a" * 40,
-            "changed_path_count": 2,
-            "commit_count": 1,
-        },
-    }
-    p = tmp_path / "receipt"
-    bindings.write_receipt(p, payload, KEY)
-    assert bindings.verify_receipt(p, payload, KEY)
-    mutated = {**payload, change: "changed"}
-    assert not bindings.verify_receipt(p, mutated, KEY)
-    receipt = json.loads(p.read_text())
-    receipt["seal"] = "0" * 64
-    p.write_text(json.dumps(receipt))
-    assert not bindings.verify_receipt(p, payload, KEY)
+        bindings.reference_meanings(p, inventory)
+    p.write_text(json.dumps({**BOOK, "meaning": " "}) + "\n")
+    with pytest.raises(ValueError, match="reference_meanings_entry_invalid"):
+        bindings.reference_meanings(p, inventory)
 
 
 def test_book_selection_is_sanitized_and_binds_the_choosing_entry(bound):
     _root, api, _b = bound
     store = {"level": "a1", "words": [WORD, {**WORD, "id": "W-002", "lemma": "outsider"}]}
     inventory = bindings.public_entries(a1_reference.INVENTORY_PATH)
-    private = {FIXTURE["private"]["locator"]: {**FIXTURE["private"], "meaning": "Unrelated."}}
-    selected, decisions = sense_cli.select_store(store, inventory, private, api, KEY, "test-key")
+    book = {BOOK["locator"]: {**BOOK, "meaning": "Unrelated."}}
+    selected, decisions = sense_cli.select_store(store, inventory, book, api)
     assert decisions == [
-        {"word": "W-001", "match": "dictionary", "locator": FIXTURE["private"]["locator"]},
+        {"word": "W-001", "match": "dictionary", "locator": BOOK["locator"]},
         {"word": "W-002", "reason": "reference_non_member"},
     ]
     binding = selected["W-001"]
     assert (binding["method"], binding["gloss"], binding["match"]) == ("ohoiko_reference", "unrelated", "dictionary")
-    assert binding["commitment"] == bindings.keyed(private[FIXTURE["private"]["locator"]], KEY)
-    # Without an equal candidate her own first meaning is the gloss; diagnostics never carry it.
+    assert (binding["locator"], binding["meaning"]) == (BOOK["locator"], "Unrelated.")
+    assert binding["credit"] == "Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1"
+    # Without an equal candidate her own first meaning is the gloss; the binding records that meaning.
     selected, decisions = sense_cli.select_store(
-        store, inventory, {FIXTURE["private"]["locator"]: FIXTURE["private"]}, api, KEY, "test-key"
+        store, inventory, {BOOK["locator"]: BOOK}, api
     )
-    assert decisions[0] == {"word": "W-001", "match": "book", "locator": FIXTURE["private"]["locator"]}
+    assert decisions[0] == {"word": "W-001", "match": "book", "locator": BOOK["locator"]}
     assert (selected["W-001"]["gloss"], selected["W-001"]["match"]) == ("TARGET", "book")
-    assert "TARGET" not in json.dumps(decisions)
+    assert selected["W-001"]["meaning"] == "TARGET"
 
 
 def git(repo, *args):
     return subprocess.run(["git", *args], cwd=repo, capture_output=True, text=True, check=True, timeout=30).stdout
-
-
-@pytest.mark.parametrize("unchanged_binding", [False, True])
-def test_leak_scan_validated_location_only_and_commit_messages(bound, tmp_path, unchanged_binding):
-    root, api, b = bound
-    repo = tmp_path / "git-probe"
-    repo.mkdir()
-    git(repo, "init", "-q")
-    git(repo, "config", "user.email", "fixture@example.invalid")
-    git(repo, "config", "user.name", "Fixture")
-    (repo / "baseline").write_text("baseline\n")
-    git(repo, "add", ".")
-    git(repo, "commit", "-qm", "baseline")
-    base = git(repo, "rev-parse", "HEAD").strip()
-    path = repo / "curriculum/l2-uk-en/evidence/a1"
-    path.mkdir(parents=True)
-    bindings.write(path / bindings.BINDINGS, "a1", {"W-001": b})
-    git(repo, "add", ".")
-    git(repo, "commit", "-qm", "public binding")
-    if unchanged_binding:
-        base = git(repo, "rev-parse", "HEAD").strip()
-    context = bindings.Context.read("a1", root)
-    store = {"words": [WORD]}
-    private = {FIXTURE["private"]["locator"]: {**FIXTURE["private"], "meaning": "invented private destination"}}
-    result = sense_cli.leak_scan(repo, private, context, store, api, base=base)
-    assert result["status"] == "checked", result
-    assert result["pr_text"] == "unverified"
-    (repo / "leak.txt").write_text("invented private destination\n")
-    git(repo, "add", ".")
-    git(repo, "commit", "-qm", "invented private destination")
-    result = sense_cli.leak_scan(repo, private, context, store, api, base=base, pr_text="invented private destination")
-    assert result["counts"] == {"committed_files": 1, "commit_messages": 1, "pr_text": 1}
-    assert "invented private destination" not in json.dumps(result)
-    assert result["signals"] == {"distinctive_wording": 3, "mapping_copy": 0}
-    payload = bindings.receipt_payload(root / bindings.BINDINGS, private, KEY, "test", repo)
-    (repo / "leak.txt").write_text("dirty")
-    with pytest.raises(ValueError, match="clean_head"):
-        bindings.receipt_payload(root / bindings.BINDINGS, private, KEY, "test", repo)
-    assert payload["head"] == git(repo, "rev-parse", "HEAD").strip()
-
-
-def test_privacy_exemptions_use_scalar_locations_not_occurrence_counts(bound):
-    root, api, _b = bound
-    context = bindings.Context.read("a1", root)
-    store = {"W-001": WORD}
-    content = (root / bindings.BINDINGS).read_bytes()
-    # A comment beside the valid span remains visible to the scan.
-    content = content.replace(b"span: target", b"span: target # target")
-    redacted = sense_cli._redact_validated_locations(content, context, store, api, kind="bindings")
-    assert b"# target" in redacted and b"span: target" not in redacted
-    # An alias must never move an exemption to a disallowed origin.
-    content = content.replace(b"span: target # target", b"span: *value")
-    content = b"note: &value target\n" + content
-    assert sense_cli._redact_validated_locations(content, context, store, api, kind="bindings") == content
-
-
-@pytest.mark.parametrize("location", ["unchanged", "changed", "message", "bindings", "words"])
-def test_diff_gate_and_report_only_full_tree(bound, tmp_path, location):
-    root, api, _b = bound
-    repo = tmp_path / "diff-probe"
-    repo.mkdir()
-    git(repo, "init", "-q")
-    git(repo, "config", "user.email", "fixture@example.invalid")
-    git(repo, "config", "user.name", "Fixture")
-    level = repo / "curriculum/l2-uk-en/evidence/a1"
-    level.mkdir(parents=True)
-    leak = "invented private destination"
-    path = (
-        level / bindings.BINDINGS
-        if location == "bindings"
-        else level / "_words.yaml"
-        if location == "words"
-        else repo / "note.txt"
-    )
-    path.write_text(leak if location in {"unchanged", "bindings", "words"} else "baseline")
-    git(repo, "add", ".")
-    git(repo, "commit", "-qm", "baseline")
-    base = git(repo, "rev-parse", "HEAD").strip()
-    if location == "changed":
-        path.write_text(leak)
-    (repo / "changed.txt").write_text("public content")
-    git(repo, "add", ".")
-    git(repo, "commit", "-qm", leak if location == "message" else "change")
-    context = bindings.Context.read("a1", root)
-    private = {FIXTURE["private"]["locator"]: {**FIXTURE["private"], "meaning": leak}}
-    report = tmp_path / "full-tree.json"
-    result = sense_cli.leak_scan(repo, private, context, {"words": [WORD]}, api, base=base, full_tree_report=report)
-    assert (result["status"] == "failed") == (location != "unchanged")
-    assert result["scope"] == {
-        "kind": "diff",
-        "merge_base": base,
-        "head": git(repo, "rev-parse", "HEAD").strip(),
-        "changed_path_count": 2 if location == "changed" else 1,
-        "commit_count": 1,
-    }
-    full = json.loads(report.read_text())
-    assert full["status"] == "report_only"
-    assert full["counts"]["committed_files"] == int(location != "message")
-    if location == "unchanged":
-        assert full["suspects"][0]["path"] == "note.txt"
-        assert result["suspects"] == []
-        assert result["tracked_files"] == 1
-    assert leak not in json.dumps(result) + report.read_text()
-    plain = sense_cli.leak_scan(repo, private, context, {"words": [WORD]}, api, base=base)
-    assert plain == result
-    with pytest.raises(ValueError, match="private_output_inside_repository"):
-        sense_cli.leak_scan(
-            repo, private, context, {"words": [WORD]}, api, base=base, full_tree_report=repo / "report.json"
-        )
-
-
-def test_head_blob_reader_path_filter_and_nonblob(tmp_path):
-    repo = tmp_path / "reader"
-    repo.mkdir()
-    git(repo, "init", "-q")
-    git(repo, "config", "user.email", "fixture@example.invalid")
-    git(repo, "config", "user.name", "Fixture")
-    (repo / "one").write_bytes(b"one\x00")
-    (repo / "two").write_bytes(b"two")
-    git(repo, "add", ".")
-    git(repo, "commit", "-qm", "baseline")
-    head = git(repo, "rev-parse", "HEAD").strip()
-    git(repo, "update-index", "--add", "--cacheinfo", f"160000,{head},submodule")
-    git(repo, "commit", "-qm", "gitlink")
-    assert dict(sense_cli._head_blobs(repo)) == {"one": b"one\x00", "two": b"two"}
-    assert dict(sense_cli._head_blobs(repo, {"two"})) == {"two": b"two"}
-    assert list(sense_cli._head_blobs(repo, set())) == []
-
-
-@pytest.mark.parametrize(
-    "meaning,content,name,expected,open_lemma",
-    [
-        ("confidential", "An unrelated confidential note", "note.txt", False, "synthetic"),
-        ("confidential", "synthetic: confidential", "note.txt", True, "synthetic"),
-        ("confidential", "form-alias: confidential", "note.txt", True, "synthetic"),
-        ("confidential", "lemma: synthetic\nmeaning: confidential\n", "note.yaml", True, "synthetic"),
-        ("confidential", '{"lemma": "synthetic",\n"meaning": "confidential"}', "note.json", True, "synthetic"),
-        ("confidential", r'{"lemma": "\u0073ynthetic", "meaning": "\u0063onfidential"}', "note.json", True, "synthetic"),
-        ("confidential", "- lemma: synthetic\n- meaning: confidential\n", "note.yaml", False, "synthetic"),
-        ("target", "synthetic: target", "note.txt", False, "synthetic"),
-        ("invented private destination", "INVENTED  PRIVATE\nDESTINATION", "note.txt", True, "synthetic"),
-        ("open dictionary destination", "synthetic: open dictionary destination", "note.txt", False, "synthetic"),
-        ("target (an intended destination)", "synthetic: target (an intended destination)", "note.txt", False, "synthetic"),
-        (
-            "target (an intended destination) confidential",
-            "synthetic: target (an intended destination) confidential",
-            "note.txt",
-            True,
-            "synthetic",
-        ),
-        ("target (an intended destination)", "synthetic: target (an intended destination)", "note.txt", True, "outsider"),
-    ],
-)
-def test_leak_signals_mapping_wording_and_public_exceptions(bound, tmp_path, meaning, content, name, expected, open_lemma):
-    root, api, _b = bound
-    api.close()
-    with sqlite3.connect(api.sources_db) as db:
-        db.execute(
-            "UPDATE dmklinger_uk_en SET translations=?, word=? WHERE id=1",
-            (json.dumps(["open dictionary destination", "target (an intended destination)"]), open_lemma),
-        )
-    repo = tmp_path / "scan-probe"
-    repo.mkdir()
-    git(repo, "init", "-q")
-    git(repo, "config", "user.email", "fixture@example.invalid")
-    git(repo, "config", "user.name", "Fixture")
-    git(repo, "commit", "--allow-empty", "-qm", "base")
-    (repo / name).write_text(content)
-    git(repo, "add", ".")
-    git(repo, "commit", "-qm", "baseline")
-    context = bindings.Context.read("a1", root)
-    private = {FIXTURE["private"]["locator"]: {**FIXTURE["private"], "meaning": meaning}}
-    store = {"words": [{**WORD, "forms": [{"form": "form-alias"}]}]}
-    result = sense_cli.leak_scan(repo, private, context, store, api, base="HEAD^")
-    assert (result["status"] == "failed") == expected, result
-    if expected and content.startswith("synthetic:"):
-        assert result["signals"]["mapping_copy"] == 1
-    assert result["tracked_files"] == 1
-    assert result["tracked_bytes"] == len(content.encode())
-    assert meaning not in json.dumps(result)
-    assert result["pr_text"] == "unverified"
-
-
-RECORD = '{"lemma": "synthetic",\n"meaning": "confidential"}'
-YAML_RECORD = "- lemma: synthetic\n  meaning: confidential\n"
-
-
-def _positions(records, *, yaml_style=False, one_line=False):
-    if yaml_style:
-        return "positions:\n" + "".join("  " + line + "\n" for r in records for line in r.splitlines())
-    return '{"positions": [' + (", " if one_line else ",\n").join(records) + "]}\n"
-
-
-@pytest.mark.parametrize(
-    "case,name,base,head,meaning,signal,expected",
-    [
-        # #12212: a regenerated file keeps a pre-existing record exactly as it was.
-        ("unchanged", "a.json", [RECORD, '{"slug": "a"}'], [RECORD, '{"slug": "b"}'], None, None, "checked"),
-        ("unchanged_yaml", "a.yaml", [YAML_RECORD, "- slug: a"], [YAML_RECORD, "- slug: b"], None, None, "checked"),
-        (
-            "unchanged_one_line",
-            "a.json",
-            _positions(['{"lemma": "synthetic", "meaning": "confidential"}', '{"slug": "a"}'], one_line=True),
-            _positions(['{"lemma": "synthetic", "meaning": "confidential"}', '{"slug": "b"}'], one_line=True),
-            None,
-            None,
-            "checked",
-        ),
-        (
-            "changed",
-            "a.json",
-            [RECORD, '{"slug": "a"}'],
-            ['{"x": 1,\n' + RECORD[1:], '{"slug": "b"}'],
-            None,
-            None,
-            "failed",
-        ),
-        ("copied", "a.json", [RECORD, '{"slug": "a"}'], [RECORD, RECORD], None, None, "failed"),
-        ("moved", "a.json", [RECORD, '{"slug": "a"}'], ['{"slug": "a"}', RECORD], None, None, "failed"),
-        (
-            "commented",
-            "a.yaml",
-            [YAML_RECORD, "- slug: a"],
-            [YAML_RECORD + "  # synthetic", "- slug: b"],
-            None,
-            None,
-            "failed",
-        ),
-        ("added_file", "a.json", None, [RECORD, '{"slug": "b"}'], None, None, "failed"),
-        (
-            "shares_a_line",
-            "a.json",
-            _positions(['{"lemma": "synthetic"}', '{"slug": "a"}'], one_line=True),
-            _positions(['{"lemma": "synthetic"}', '{"meaning": "confidential"}'], one_line=True),
-            None,
-            None,
-            "failed",
-        ),
-        (
-            "retyped_key",
-            "a.yaml",
-            "1:\n- lemma: synthetic\n  meaning: confidential\nmeta: a\n",
-            '"1":\n- lemma: synthetic\n  meaning: confidential\nmeta: a\n',
-            None,
-            None,
-            "failed",
-        ),
-        (
-            "changed_parent_of_unchanged_child",
-            "a.yaml",
-            "info:\n  lemma: synthetic\nmeaning: harmless\n",
-            "info:\n  lemma: synthetic\nmeaning: confidential\n",
-            None,
-            None,
-            "failed",
-        ),
-        (
-            "wording_across_an_unchanged_record",
-            "a.yaml",
-            "a:\n  key: alpha\nbeta other: 1\n",
-            "a:\n  key: alpha\nbeta gamma: 1\n",
-            "alpha beta gamma",
-            "distinctive_wording",
-            "failed",
-        ),
-    ],
-)
-def test_pre_existing_record_is_reported_not_gated(bound, tmp_path, case, name, base, head, meaning, signal, expected):
-    root, api, _b = bound
-
-    def document(records):
-        return records if isinstance(records, str) else _positions(records, yaml_style=name.endswith(".yaml"))
-
-    repo = tmp_path / "record-probe"
-    repo.mkdir()
-    git(repo, "init", "-q")
-    git(repo, "config", "user.email", "fixture@example.invalid")
-    git(repo, "config", "user.name", "Fixture")
-    if base is not None:
-        (repo / name).write_text(document(base))
-    git(repo, "add", ".")
-    git(repo, "commit", "--allow-empty", "-qm", "base")
-    (repo / name).write_text(document(head))
-    git(repo, "add", ".")
-    git(repo, "commit", "-qm", "regenerate")
-    context = bindings.Context.read("a1", root)
-    meaning = meaning or "confidential"
-    private = {FIXTURE["private"]["locator"]: {**FIXTURE["private"], "meaning": meaning}}
-    result = sense_cli.leak_scan(repo, private, context, {"words": [WORD]}, api, base="HEAD^")
-    assert result["status"] == expected, result
-    suspect = [
-        {"path": name, "signal": signal or "mapping_copy", "locators": [FIXTURE["private"]["locator"]], "count": 1}
-    ]
-    assert (result["suspects"], result["pre_existing_suspects"]) == (
-        ([], suspect) if expected == "checked" else (suspect, [])
-    )
-    assert meaning not in json.dumps(result)
-
-
-def test_leak_scan_accepts_a_store_with_formula_records(bound, tmp_path):
-    """A formula has no lemma; the lexical public maps skip it rather than fail."""
-    root, api, _b = bound
-    repo = tmp_path / "formula-probe"
-    repo.mkdir()
-    git(repo, "init", "-q")
-    git(repo, "config", "user.email", "fixture@example.invalid")
-    git(repo, "config", "user.name", "Fixture")
-    git(repo, "commit", "--allow-empty", "-qm", "base")
-    (repo / "note.txt").write_text("nothing private")
-    git(repo, "add", ".")
-    git(repo, "commit", "-qm", "baseline")
-    context = bindings.Context.read("a1", root)
-    formula = {
-        "id": "W-099",
-        "kind": "formula",
-        "text": "Синтетика!",
-        "parts": [{"word": WORD["id"], "form": "Синтетика"}],
-        "entry": {"source": "formula"},
-    }
-    result = sense_cli.leak_scan(
-        repo,
-        {FIXTURE["private"]["locator"]: FIXTURE["private"]},
-        context,
-        {"words": [WORD, formula]},
-        api,
-        base="HEAD^",
-    )
-    assert result["status"] == "checked", result
-
-
-def test_scan_pattern_overlapping_prefixes_boundaries_and_unicode():
-    pattern, prefixes = sense_cli._scan_pattern({"cat", "cat food", "food", "é"})
-    hits = [term for m in pattern.finditer("cat food cats é") for term in prefixes[m[1]]]
-    assert hits == ["cat", "cat food", "food", "é"]
-    assert sense_cli._scan_normalize(" E\u0301 \n Cat ") == "é cat"
-    empty, _ = sense_cli._scan_pattern(set())
-    assert not list(empty.finditer("anything"))
-
-
-def test_record_texts_preserve_nested_fields_but_not_siblings():
-    records = list(
-        sense_cli._record_texts(
-            {
-                "words": [
-                    {"lemma": "synthetic", "forms": [{"form": "alias"}], "gloss_ref": {"span": "target"}},
-                    {"lemma": "other", "meaning": "confidential"},
-                ]
-            }
-        )
-    )
-    assert any(all(term in r for term in ("synthetic", "alias", "target")) for r in records)
-    assert not any("synthetic" in r and "confidential" in r for r in records)
-    cyclic = {"lemma": "synthetic", "meaning": "confidential"}
-    cyclic["self"] = cyclic
-    assert len(list(sense_cli._record_texts(cyclic))) == 1
-
-
-def test_head_blobs_uses_one_batch_process_and_committed_bytes(tmp_path, monkeypatch):
-    repo = tmp_path / "blob-probe"
-    repo.mkdir()
-    git(repo, "init", "-q")
-    git(repo, "config", "user.email", "fixture@example.invalid")
-    git(repo, "config", "user.name", "Fixture")
-    (repo / "one.txt").write_bytes(b"committed\x00binary")
-    (repo / "two.txt").write_text("second")
-    git(repo, "add", ".")
-    git(repo, "commit", "-qm", "baseline")
-    (repo / "one.txt").write_text("uncommitted")
-    original = subprocess.Popen
-    calls = []
-
-    def process(command, **kwargs):
-        if command[:2] == ["git", "cat-file"]:
-            calls.append(command)
-        return original(command, **kwargs)
-
-    monkeypatch.setattr(subprocess, "Popen", process)
-    assert dict(sense_cli._head_blobs(repo)) == {"one.txt": b"committed\x00binary", "two.txt": b"second"}
-    assert calls == [["git", "cat-file", "--batch"]]
 
 
 def span(text, font="ArialMT", size=9, x=50, y=100):
@@ -869,9 +449,9 @@ def test_private_wrapped_and_multi_entry_accounting_and_independent_boundaries()
 
 def test_private_output_repository_guard(tmp_path):
     with pytest.raises(ValueError, match="inside_repository"):
-        extractor.write_private(Path.cwd() / "private.jsonl", [FIXTURE["private"]], Path.cwd())
+        extractor.write_private(Path.cwd() / "private.jsonl", [BOOK], Path.cwd())
     output = tmp_path / "outside.jsonl"
-    extractor.write_private(output, [FIXTURE["private"]], Path.cwd())
+    extractor.write_private(output, [BOOK], Path.cwd())
     assert output.stat().st_mode & 0o777 == 0o600
 
 
@@ -1068,117 +648,35 @@ def test_cli_help_exits(command, capsys):
     assert "Exit codes" in capsys.readouterr().out
 
 
-@pytest.mark.parametrize(
-    "mode",
-    [
-        "dry",
-        "write",
-        "check",
-        "replay",
-        "commitment",
-        "leak",
-        "missing_key",
-        "missing_receipt",
-        "pr_timeout",
-        "pr_unavailable",
-        "pr_malformed",
-        "pr_available",
-        "full_tree",
-        "full_tree_without_check",
-        "full_tree_inside",
-    ],
-)
-def test_select_cli_mutations_and_receipt(bound, monkeypatch, capsys, mode):
+@pytest.mark.parametrize("mode", ["dry", "write", "check", "stale_meaning", "missing_meanings"])
+def test_select_cli_writes_and_checks_book_bindings(bound, monkeypatch, capsys, mode):
     root, api, _b = bound
     (root / "_words.yaml").write_text(yaml.safe_dump({"level": "a1", "words": [WORD]}))
-    private = root / "private.jsonl"
-    private.write_text(json.dumps(FIXTURE["private"]) + "\n")
-    key = root / "key"
-    key.write_bytes(KEY)
-    receipt = root / "receipt"
+    meanings = root / "meanings.jsonl"
+    if mode != "missing_meanings":
+        meanings.write_text(json.dumps(BOOK) + "\n")
     monkeypatch.setattr(sources, "Sources", lambda **kw: api)
-    monkeypatch.setattr(bindings, "git", lambda repo, *args: b"" if args[0] == "status" else b"a" * 40)
-    monkeypatch.setattr(
-        sense_cli,
-        "leak_scan",
-        lambda *a, **k: {
-            "status": "failed" if mode == "leak" else "checked",
-            "pr_text": "unverified",
-            "scope": {"kind": "diff"},
-        },
-    )
-    args = ["a1", "--evidence-dir", str(root), "--private-input", str(private)]
-    if mode.startswith("pr_"):
-        original_run = subprocess.run
-
-        def run(command, **kwargs):
-            if command[0] != "gh":
-                return original_run(command, **kwargs)
-            assert kwargs["timeout"] == 60
-            if mode == "pr_timeout":
-                raise subprocess.TimeoutExpired(command, 60)
-            text = (
-                "invalid"
-                if mode == "pr_malformed"
-                else json.dumps({"title": "public", "body": "public", "comments": []})
-            )
-            return subprocess.CompletedProcess(command, int(mode == "pr_unavailable"), text)
-
-        monkeypatch.setattr(sense_cli.github_client, "run", run)
-
-        def scan(*args, **kwargs):
-            assert kwargs["pr_text"] == ("public public" if mode == "pr_available" else None)
-            return {
-                "status": "checked",
-                "pr_text": "scanned" if kwargs["pr_text"] else "unverified",
-                "scope": {"kind": "diff"},
-            }
-
-        monkeypatch.setattr(sense_cli, "leak_scan", scan)
-        args += ["--pr", "1"]
-    if mode.startswith("full_tree"):
-        report = Path.cwd() / "batch_state/report.json" if mode == "full_tree_inside" else root / "tree-report.json"
-        args += ["--full-tree-report", str(report)]
-    if mode not in {"dry", "full_tree_without_check"}:
-        args += ["--write" if mode == "write" else "--check"]
-        if mode != "missing_key":
-            args += ["--key-file", str(key), "--key-id", "test-key"]
-        if mode not in {"write", "missing_receipt"}:
-            args += ["--receipt", str(receipt)]
     book, _decisions = sense_cli.select_store(
         {"level": "a1", "words": [WORD]},
         bindings.public_entries(a1_reference.INVENTORY_PATH),
-        {FIXTURE["private"]["locator"]: FIXTURE["private"]},
+        {BOOK["locator"]: BOOK},
         api,
-        KEY,
-        "test-key",
     )
-    bindings.write(root / bindings.BINDINGS, "a1", book)
-    if mode == "commitment":
-        bindings.write(root / bindings.BINDINGS, "a1", {"W-001": {**book["W-001"], "commitment": "0" * 64}})
-    if mode == "replay":
-        bindings.write_receipt(receipt, {"head": "stale"}, KEY)
-        args += ["--verify-receipt"]
-    result = sense_cli.main(args)
-    assert result == int(
-        mode
-        in {
-            "commitment",
-            "replay",
-            "leak",
-            "missing_key",
-            "missing_receipt",
-            "full_tree_without_check",
-            "full_tree_inside",
-        }
-    )
-    output = capsys.readouterr().out
-    assert "TARGET" not in output
-    if mode in {"check", "full_tree"}:
-        payload = json.loads(receipt.read_text())["payload"]
-        assert payload["head"] == "a" * 40
-        assert payload["leak_scan_scope"] == {"kind": "diff"}
-        assert bindings.verify_receipt(receipt, payload, KEY)
+    if mode != "write":
+        bindings.write(root / bindings.BINDINGS, "a1", book)
+    if mode == "stale_meaning":
+        bindings.write(root / bindings.BINDINGS, "a1", {"W-001": {**book["W-001"], "meaning": "OTHER"}})
+    args = ["a1", "--evidence-dir", str(root), "--reference-meanings", str(meanings)]
+    args += {"write": ["--write"], "dry": []}.get(mode, ["--check"])
+    assert sense_cli.main(args) == int(mode in {"stale_meaning", "missing_meanings"})
+    output = json.loads(capsys.readouterr().out)
+    if mode == "stale_meaning":
+        assert output == {"status": "failed", "reason": "reference_binding_reselection_failed"}
+    elif mode == "missing_meanings":
+        assert output == {"status": "failed", "reason": "reference_meanings_missing"}
+    else:
+        assert output["decisions"] == [{"word": "W-001", "match": "book", "locator": BOOK["locator"]}]
+        assert bindings.load(root / bindings.BINDINGS, "a1") == book
 
 
 @pytest.mark.parametrize("atom_index", [0, 1])
@@ -1244,35 +742,9 @@ def test_bind_cli_candidate_list_and_review(bound, review_dispatch, monkeypatch,
         == 0
     )
     assert bindings.load(root / bindings.BINDINGS, "a1")["W-001"]["method"] == "reviewed.v1"
-    private = root / "private.jsonl"
-    private.write_text(json.dumps(FIXTURE["private"]) + "\n")
-    key = root / "key"
-    key.write_bytes(KEY)
-    monkeypatch.setattr(bindings, "git", lambda repo, *args: b"" if args[0] == "status" else b"a" * 40)
-    monkeypatch.setattr(
-        sense_cli,
-        "leak_scan",
-        lambda *a, **k: {"status": "checked", "pr_text": "unverified", "scope": {"kind": "diff"}},
-    )
-    assert (
-        sense_cli.main(
-            [
-                "a1",
-                "--evidence-dir",
-                str(root),
-                "--private-input",
-                str(private),
-                "--check",
-                "--key-file",
-                str(key),
-                "--key-id",
-                "test-key",
-                "--receipt",
-                str(root / "receipt"),
-            ]
-        )
-        == 0
-    )
+    meanings = root / "meanings.jsonl"
+    meanings.write_text(json.dumps(BOOK) + "\n")
+    assert sense_cli.main(["a1", "--evidence-dir", str(root), "--reference-meanings", str(meanings), "--check"]) == 0
 
 
 def test_extraction_and_proof_private_modes_synthetic_document(tmp_path, monkeypatch, capsys):
@@ -1340,7 +812,7 @@ def test_extraction_and_proof_private_modes_synthetic_document(tmp_path, monkeyp
 def test_cli_does_not_echo_untrusted_exception_text(bound, monkeypatch, capsys):
     root, _api, _b = bound
     monkeypatch.setattr(Path, "read_text", lambda *a, **k: (_ for _ in ()).throw(ValueError("privateword")))
-    assert sense_cli.main(["a1", "--evidence-dir", str(root), "--private-input", "private"]) == 1
+    assert sense_cli.main(["a1", "--evidence-dir", str(root), "--reference-meanings", "meanings"]) == 1
     assert "privateword" not in capsys.readouterr().out
 
 
@@ -1352,7 +824,7 @@ def test_private_output_symlink_leaf_cannot_write_inside_git(tmp_path):
     link = repo / "private.jsonl"
     link.symlink_to(outside)
     with pytest.raises(ValueError, match="inside_repository"):
-        extractor.write_private(link, [FIXTURE["private"]], repo)
+        extractor.write_private(link, [BOOK], repo)
     assert not outside.exists()
 
 
@@ -1556,7 +1028,7 @@ def test_uncertain_scope_is_not_split(text):
 def test_atom_provenance_rederived_and_missing_index_refused():
     dictionary = row(["target / Goal (an intended destination)"])
     result = matcher.select(WORD, [dictionary], "goal")
-    b = bindings.reference_binding(WORD, result.ref, FIXTURE["private"], KEY, "test-key")
+    b = bindings.reference_binding(WORD, result.ref, BOOK)
     context = bindings.Context("a1", {"W-001": b}, [{"lemma": "synthetic", "locator": b["locator"]}])
     assert context.select(WORD, [dictionary], None).gloss == "Goal"
     b["atom_index"] = 0
@@ -1590,9 +1062,9 @@ def test_row_parsing_invalid_and_non_string_entries():
 
 def test_unreadable_book_meaning_takes_the_plain_first_meaning(bound):
     _root, api, _b = bound
-    private = {FIXTURE["private"]["locator"]: {**FIXTURE["private"], "meaning": "(unknown label) target"}}
+    book = {BOOK["locator"]: {**BOOK, "meaning": "(unknown label) target"}}
     selected, decisions = sense_cli.select_store(
-        {"level": "a1", "words": [WORD]}, bindings.public_entries(a1_reference.INVENTORY_PATH), private, api
+        {"level": "a1", "words": [WORD]}, bindings.public_entries(a1_reference.INVENTORY_PATH), book, api
     )
     assert (selected, decisions) == ({}, [{"word": "W-001", "reason": "reference_no_gloss"}])
 
@@ -1671,8 +1143,8 @@ def test_multiple_book_entries_first_equal_candidate_wins(bound, second):
     entry = {"lemma": "synthetic", "stressed": "synthetic", "pos": "noun"}
     inventory = [{**entry, "locator": str(i)} for i in range(2)]
     meanings = ("absent", "unrelated") if second else ("absent", "missing")
-    private = {str(i): {"locator": str(i), "printed_label": "synthetic", "meaning": m} for i, m in enumerate(meanings)}
-    selected, decisions = sense_cli.select_store({"level": "a1", "words": [WORD]}, inventory, private, api, KEY, "k")
+    book = {str(i): {"locator": str(i), "printed_label": "synthetic", "meaning": m} for i, m in enumerate(meanings)}
+    selected, decisions = sense_cli.select_store({"level": "a1", "words": [WORD]}, inventory, book, api)
     if second:
         assert decisions == [{"word": "W-001", "match": "dictionary", "locator": "1"}]
         assert selected["W-001"]["gloss"] == "unrelated"
@@ -1689,10 +1161,8 @@ def book_bound(bound):
     selected, _decisions = sense_cli.select_store(
         {"level": "a1", "words": [WORD]},
         bindings.public_entries(a1_reference.INVENTORY_PATH),
-        {FIXTURE["private"]["locator"]: FIXTURE["private"]},
+        {BOOK["locator"]: BOOK},
         api,
-        KEY,
-        "test-key",
     )
     bindings.write(root / bindings.BINDINGS, "a1", selected)
     return root, api, selected["W-001"]
@@ -1713,9 +1183,30 @@ def test_book_binding_records_basis_and_public_locator(book_bound):
     for word in ({**WORD, "meaning": "goal"}, {**WORD, "note": "Unrelated: synthetic"}):
         first = context.select(word, pool, None)
         assert first.basis is None and first.gloss in {"goal", "unrelated"}
-    # A locator outside the lemma's printed entries is a stale binding.
-    bindings.write(root / bindings.BINDINGS, "a1", {"W-001": {**binding, "locator": "p999 other#1"}})
-    assert bindings.Context.read("a1", root).select(WORD, pool, None).reason == "reference_binding_invalid"
+    # A locator outside the lemma's printed entries, or another credit, is a stale binding.
+    for stale in ({"locator": "p999 other#1"}, {"credit": "Someone else, Another book"}):
+        bindings.write(root / bindings.BINDINGS, "a1", {"W-001": {**binding, **stale}})
+        assert bindings.Context.read("a1", root).select(WORD, pool, None).reason == "reference_binding_invalid"
+
+
+def test_book_binding_whose_meaning_the_book_does_not_print_fails(book_bound, tmp_path):
+    """Defect class: a wrong Ohoiko gloss passes.
+
+    A book binding records the meaning it was chosen from; when that recorded meaning differs
+    from the book's extracted meaning at its locator, or the gloss, match or locator is not what
+    the book's meanings select, the book check must fail, not pass.
+    """
+    _root, api, binding = book_bound
+    meanings = tmp_path / "meanings.jsonl"
+    meanings.write_text(json.dumps(BOOK) + "\n")
+    inventory = bindings.public_entries(a1_reference.INVENTORY_PATH)
+    proof = bindings.LocalProof("a1", inventory, meanings, lambda: tmp_path)
+    assert binding["meaning"] == BOOK["meaning"]
+    assert proof.check(WORD, binding, api) is True
+    assert proof.check(WORD, {**binding, "meaning": "a different meaning"}, api) is False
+    # The right meaning beside a gloss the book does not select is still a wrong Ohoiko gloss.
+    for wrong in ({"gloss": "goal"}, {"gloss": "goal", "match": "dictionary"}, {"match": "dictionary"}):
+        assert proof.check(WORD, {**binding, **wrong}, api) is False, wrong
 
 
 def test_book_choice_verbs_ulif_pins_and_pos_compatibility():
@@ -1736,21 +1227,6 @@ def test_book_choice_verbs_ulif_pins_and_pos_compatibility():
     assert not bindings.compatible_pos("verb", "noun") and not bindings.compatible_pos("adv", "noun")
 
 
-def test_book_gloss_location_is_exempt_only_where_validated(book_bound):
-    root, api, _binding = book_bound
-    context = bindings.Context.read("a1", root)
-    content = (root / bindings.BINDINGS).read_bytes()
-    redacted = sense_cli._redact_validated_locations(content, context, {"W-001": WORD}, api, kind="bindings")
-    assert b"gloss: TARGET" in content and b"TARGET" not in redacted
-    pool = api.gloss_rows([("synthetic", "noun")]).raw[("synthetic", "noun")]
-    selection = context.select(WORD, pool, None)
-    record = {**WORD, "gloss_en": selection.gloss, "gloss_source": selection.source, "gloss_basis": selection.basis}
-    store = yaml.safe_dump({"words": [record]}).encode()
-    assert b"TARGET" not in sense_cli._redact_validated_locations(store, context, {"W-001": WORD}, api, kind="words")
-    unbased = yaml.safe_dump({"words": [{**record, "gloss_basis": None}]}).encode()
-    assert sense_cli._redact_validated_locations(unbased, context, {"W-001": WORD}, api, kind="words") == unbased
-
-
 def test_book_binding_and_store_schema_shapes(book_bound):
     root, _api, binding = book_bound
     schema = json.loads((Path(bindings.ROOT) / "schemas/evidence-sense-bindings-v1.schema.json").read_text())
@@ -1762,6 +1238,9 @@ def test_book_binding_and_store_schema_shapes(book_bound):
     for mutated in (
         {**binding, "id": 1},
         {k: v for k, v in binding.items() if k != "locator"},
+        {k: v for k, v in binding.items() if k != "meaning"},
+        {k: v for k, v in binding.items() if k != "credit"},
+        {**binding, "commitment": "0" * 64},
         {**binding, "match": "x"},
     ):
         assert list(check.iter_errors({**document, "bindings": [mutated]}))
@@ -1782,276 +1261,3 @@ def test_book_binding_and_store_schema_shapes(book_bound):
     assert list(
         word_check.iter_errors({**base, "gloss_basis": {"method": "reviewed.v1", "binding": "x", "locator": "p1"}})
     )
-
-
-def lock_yaml(data):
-    from scripts.curriculum.evidence import lock
-
-    return lock.yaml_bytes(data)
-
-
-@pytest.mark.parametrize(
-    "case,expected",
-    [
-        ("own_lemma_atom", "checked"),
-        ("unvalidated_location", "failed"),
-        ("other_lemma", "failed"),
-        ("private_only", "failed"),
-    ],
-)
-def test_store_gloss_is_public_only_as_an_open_atom_of_its_own_lemma(bound, tmp_path, case, expected):
-    """добрий/добре (#9543): another lemma's private entry sharing the English is no leak."""
-    _root, api, _b = bound
-    neighbour = {"lemma": "neighbour", "stressed": "neighbour", "pos": "adv", "kind": "word", "locator": "p201 n#2"}
-    context = bindings.Context("a1", {}, [*bindings.public_entries(a1_reference.INVENTORY_PATH), neighbour])
-    # The neighbouring lemma's private meaning is the synthetic lemma's plain first meaning.
-    meaning = "neighbourly secret" if case == "private_only" else "first translation"
-    private = {
-        FIXTURE["private"]["locator"]: FIXTURE["private"],
-        neighbour["locator"]: {"locator": neighbour["locator"], "printed_label": "neighbour", "meaning": meaning},
-    }
-    word = {**WORD, "forms": [{"form": "neighbour"}]}
-    if case == "other_lemma":
-        word = {**word, "id": "W-002", "lemma": "outsider", "meaning": meaning}
-    elif case == "private_only":
-        word = {**word, "meaning": meaning}
-    lemma_rows = api.gloss_rows([(word["lemma"], word["pos"])]).raw.get((word["lemma"], word["pos"]), [])
-    selection = context.select(word, lemma_rows, None)
-    assert selection.gloss == meaning
-    record = {**word, "gloss_en": selection.gloss, "gloss_source": selection.source}
-    if selection.ref is not None and case != "unvalidated_location":
-        record["gloss_ref"] = selection.ref
-    # Only the synthetic lemma's plain first meaning comes from its open dictionary row.
-    assert (selection.source == "dmklinger_uk_en") == (case in {"own_lemma_atom", "unvalidated_location"})
-    repo = tmp_path / "own-lemma-probe"
-    repo.mkdir()
-    git(repo, "init", "-q")
-    git(repo, "config", "user.email", "fixture@example.invalid")
-    git(repo, "config", "user.name", "Fixture")
-    git(repo, "commit", "--allow-empty", "-qm", "base")
-    level = repo / "curriculum/l2-uk-en/evidence/a1"
-    level.mkdir(parents=True)
-    (level / "_words.yaml").write_bytes(lock_yaml({"words": [record]}))
-    git(repo, "add", ".")
-    git(repo, "commit", "-qm", "store")
-    result = sense_cli.leak_scan(repo, private, context, {"words": [record]}, api, base="HEAD^")
-    assert result["status"] == expected, result
-    if expected == "failed":
-        assert result["signals"] == {"distinctive_wording": 0, "mapping_copy": 1}
-    assert meaning not in json.dumps(result)
-
-
-def _meaning_scan(bound, tmp_path, *, meaning, entry=VESUM_ENTRY, request=None, path="probe.words.yaml", prose=None):
-    """Scan a store record and its request; the private meaning is one word of row 1's open head."""
-    _root, api, _b = bound
-    context = bindings.Context("a1", {}, bindings.public_entries(a1_reference.INVENTORY_PATH))
-    private = {FIXTURE["private"]["locator"]: {**FIXTURE["private"], "meaning": "first"}}
-    word = {**WORD, **({"entry": entry} if entry else {}), "forms": [], "meaning": meaning}
-    selection = sense_cli._select(word, context, api)
-    record = {**word, "gloss_en": selection.gloss, "gloss_source": selection.source}
-    if selection.ref is not None:
-        record["gloss_ref"] = selection.ref
-    if request is None:
-        own = {"lemma": WORD["lemma"], "pos": WORD["pos"], "want": "new", **({"entry": entry} if entry else {})}
-        request = lock_yaml({"level": "a1", "words": [{**own, "meaning": meaning}]}).decode()
-    repo = tmp_path / "meaning-probe"
-    repo.mkdir()
-    git(repo, "init", "-q")
-    git(repo, "config", "user.email", "fixture@example.invalid")
-    git(repo, "config", "user.name", "Fixture")
-    git(repo, "commit", "--allow-empty", "-qm", "base")
-    level = repo / "curriculum/l2-uk-en/evidence/a1"
-    (level / "_requests" / path).parent.mkdir(parents=True)
-    (level / "_words.yaml").write_bytes(lock_yaml({"words": [record]}))
-    (level / "_requests" / path).write_text(request)
-    if prose is not None:
-        (level / "notes.yaml").write_text(prose)
-    git(repo, "add", ".")
-    git(repo, "commit", "-qm", "store")
-    result = sense_cli.leak_scan(repo, private, context, {"words": [record]}, api, base="HEAD^")
-    assert "first" not in json.dumps(result)
-    return selection, result
-
-
-def test_meaning_equal_to_its_cited_gloss_is_public_in_store_and_request(bound, tmp_path):
-    """#12197: a one-word private meaning inside a cited open head is that row's text, not the book's."""
-    selection, result = _meaning_scan(bound, tmp_path, meaning="first translation")
-    assert selection.source == "dmklinger_uk_en" and selection.ref["id"] == 1
-    assert result["status"] == "checked", result
-
-
-REQUEST = "level: a1\nwords:\n- lemma: synthetic\n  pos: noun\n  want: new\n  entry: {%s}\n  meaning: %s\n"
-REQUEST_PAIR = REQUEST % ("source: vesum, entry_id: 7", ">-\n    first translation") + (
-    "- lemma: synthetic\n  pos: noun\n  want: new\n  meaning: first\n"
-)
-
-
-@pytest.mark.parametrize(
-    "case,options,flagged",
-    [
-        ("meaning_alone", {"meaning": "first"}, {"_words.yaml", "_requests/probe.words.yaml"}),
-        (
-            "request_without_cited_store_record",
-            {"request": REQUEST % ("source: vesum, entry_id: 8", "first translation")},
-            {"_requests/probe.words.yaml"},
-        ),
-        ("free_prose", {"prose": "texts:\n- quote: synthetic\n  supports: the first sense\n"}, {"notes.yaml"}),
-        ("block_scalar_then_book_only_record", {"request": REQUEST_PAIR}, {"_requests/probe.words.yaml"}),
-        (
-            "duplicate_entry_keys",
-            {"request": REQUEST % ("source: vesum, entry_id: 8, entry_id: 7", "first translation")},
-            {"_requests/probe.words.yaml"},
-        ),
-        ("request_without_entry", {"entry": None}, {"_requests/probe.words.yaml"}),
-        ("nested_request_path", {"path": "nested/probe.words.yaml"}, {"_requests/nested/probe.words.yaml"}),
-    ],
-)
-def test_book_only_meaning_still_fails_beside_a_cited_gloss(bound, tmp_path, case, options, flagged):
-    _selection, result = _meaning_scan(bound, tmp_path, **{"meaning": "first translation", **options})
-    assert result["status"] == "failed", result
-    assert result["signals"]["mapping_copy"] == len(flagged)
-    assert {s["path"].removeprefix("curriculum/l2-uk-en/evidence/a1/") for s in result["suspects"]} == flagged
-
-
-def _capture_fixture_scan(
-    bound,
-    tmp_path,
-    mutate=lambda record: None,
-    *,
-    escape_notes=False,
-    formula=False,
-    extra_files=None,
-    full_tree=False,
-    mapping_probe=False,
-):
-    _root, api, _b = bound
-    wording = "invented confidential destination"
-    api.close()
-    with sqlite3.connect(api.sources_db) as db:
-        db.execute(
-            "UPDATE dmklinger_uk_en SET translations=?, text=?, source=? WHERE id=1",
-            (json.dumps([wording]), f"synthetic (noun): {wording}", "dmklinger UK→EN"),
-        )
-    captured = dict(api._db().execute("SELECT * FROM dmklinger_uk_en WHERE id=1").fetchone())
-    word = {"id": "W-001", "kind": "formula", "text": "synthetic"} if formula else WORD
-    record = {**{key: value for key, value in word.items() if key != "id"}, "rows": [captured]}
-    mutate(record)
-    neighbour = {"lemma": "neighbour", "pos": "noun", "locator": "p201 n#2"}
-    context = bindings.Context("a1", {}, [neighbour])
-    private = {neighbour["locator"]: {"meaning": wording}}
-    if mapping_probe:
-        context.inventory.append({"lemma": "mapping-neighbour", "pos": "noun", "locator": "p202 n#3"})
-        private["p202 n#3"] = {"meaning": "confidential"}
-    repo = tmp_path / "capture-probe"
-    repo.mkdir()
-    git(repo, "init", "-q")
-    git(repo, "config", "user.email", "fixture@example.invalid")
-    git(repo, "config", "user.name", "Fixture")
-    path = repo / "tests/curriculum/evidence/fixtures/a1_gloss_candidates.json"
-    path.parent.mkdir(parents=True)
-    unchanged = {"W-unchanged": {"note": "ordinary unchanged data"}}
-    path.write_text(json.dumps({"records": unchanged}, indent=2))
-    if full_tree:
-        (repo / "legacy.yaml").write_text('broken: ["\\u0069"\n')
-    git(repo, "add", ".")
-    git(repo, "commit", "-qm", "base")
-    content = json.dumps({"records": {**unchanged, "W-001": record}}, indent=2)
-    if escape_notes:
-        content = content.replace('"note": "invented', '"note": "\\u0069nvented')
-    path.write_text(content)
-    for name, value in (extra_files or {}).items():
-        (repo / name).write_text(value)
-    git(repo, "add", ".")
-    git(repo, "commit", "-qm", "capture")
-    report = tmp_path / "full-tree.json" if full_tree else None
-    result = sense_cli.leak_scan(repo, private, context, {"words": [word]}, api, base="HEAD^", full_tree_report=report)
-    if report:
-        full = json.loads(report.read_text())
-        assert {"path": "legacy.yaml", "signal": "structured_scan_decode_failed", "locators": [], "count": 1} in full[
-            "suspects"
-        ]
-        assert result == sense_cli.leak_scan(repo, private, context, {"words": [word]}, api, base="HEAD^")
-    assert wording not in json.dumps(result)
-    return result
-
-
-@pytest.mark.parametrize("formula", [False, True])
-def test_leak_scan_exempts_cited_open_row_in_capture_fixture(bound, tmp_path, formula):
-    """#12226: a byte-identical cited open row must not gate as a private leak."""
-    result = _capture_fixture_scan(bound, tmp_path, formula=formula)
-    assert result["status"] == "checked", result
-    assert result["signals"] == {"distinctive_wording": 0, "mapping_copy": 0}
-
-
-@pytest.mark.parametrize(
-    "case",
-    [
-        "uncited",
-        "altered",
-        "wrong_id",
-        "other_lemma",
-        "private_source",
-        "lookalike",
-        "row_extra",
-        "record_extra",
-        "newline",
-        "jsonl",
-        "json_surrogate",
-        "full_tree",
-        "gated_decode_failure",
-        "mapping_surrogate",
-        "mapping_jsonl_surrogate",
-    ],
-)
-def test_leak_scan_gates_uncited_or_altered_fixture_row(bound, tmp_path, case):
-    """#12226: missing, forged or non-identical citations must not admit private wording."""
-
-    def mutate(record):
-        captured = record["rows"][0]
-        if case == "uncited":
-            captured.pop("source")
-        elif case == "altered":
-            captured["text"] += " extra"
-        elif case == "wrong_id":
-            captured["id"] = 999999
-        elif case == "other_lemma":
-            record["lemma"] = "neighbour"
-        elif case == "private_source":
-            captured["source"] = "ohoiko_reference"
-        elif case == "lookalike":
-            captured["source"] = "dmklinger UK→ЕN"
-        elif case == "row_extra":
-            captured["note"] = "invented confidential destination"
-        elif case in {"record_extra", "full_tree"}:
-            record["note"] = "invented confidential destination"
-        elif case == "newline":
-            record["note"] = "invented\nconfidential destination"
-
-    extra = None
-    if case == "jsonl":
-        extra = {
-            "probe.jsonl": '{"note": "\\u0069nvented confidential destination", "tag": "left\u2028right", "symbol": "\\ud83d\\ude00"}\n{}\n'
-        }
-    elif case == "json_surrogate":
-        extra = {"probe.json": '{"note": "\\u0069nvented confidential destination", "symbol": "\\ud83d\\ude00"}'}
-    elif case in {"mapping_surrogate", "mapping_jsonl_surrogate"}:
-        value = '{"lemma": "mapping-neighbour", "meaning": "\\u0063onfidential", "symbol": "\\ud83d\\ude00"}'
-        extra = {"probe.jsonl": value + "\n{}\n"} if case == "mapping_jsonl_surrogate" else {"probe.json": value}
-    elif case == "gated_decode_failure":
-        with pytest.raises(ValueError, match=r"^structured_scan_decode_failed$"):
-            _capture_fixture_scan(bound, tmp_path, extra_files={"broken.yaml": 'broken: ["\\u0069"\n'})
-        return
-    result = _capture_fixture_scan(
-        bound,
-        tmp_path,
-        mutate,
-        escape_notes=case in {"row_extra", "record_extra", "full_tree"},
-        extra_files=extra,
-        full_tree=case == "full_tree",
-        mapping_probe=case in {"mapping_surrogate", "mapping_jsonl_surrogate"},
-    )
-    assert result["status"] == "failed", result
-    if case in {"mapping_surrogate", "mapping_jsonl_surrogate"}:
-        assert result["signals"]["mapping_copy"] == 1
-    else:
-        assert result["signals"]["distinctive_wording"] > 0

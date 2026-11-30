@@ -222,7 +222,7 @@ def requirement_inputs(resolution_inputs: dict[str, str], authored_draft: dict[s
     stable = copy.deepcopy(authored_draft)
     for activity in stable.get("activities") or []:
         for item in activity.get("items") or []:
-            if item.get("kind") != "form":
+            if not isinstance(item, dict) or item.get("kind") != "form":
                 continue
             item.pop("_resolved_key_index", None)
             for field in ("prompt", "sentence", "question", "cue", "statement"):

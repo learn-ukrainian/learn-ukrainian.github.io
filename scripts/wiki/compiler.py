@@ -31,6 +31,7 @@ from validate.check_wiki_verify_markers import (
 
 from .config import GEMINI_MODEL, PROMPTS_DIR, TRACK_DOMAINS, WIKI_DIR
 from .source_attribution import connect_sources_db, resolve_chunk_attribution
+from .sources import require_non_core_a1
 from .sources_schema import (
     WikiSourceEntry,
     WikiSourcesRegistry,
@@ -102,7 +103,18 @@ def compile_article(
 
     Returns:
         Path to the written article, or None on failure.
+
+    Raises:
+        ValueError: ``track`` is core A1 or not kebab-case, or the resolved target
+            ``WIKI_DIR/domain/slug.md`` lies in a core-A1 directory. Its discovery
+            topic, A1 prompt and ``pedagogy/a1`` target are retired (#10171).
     """
+    require_non_core_a1(
+        tool="wiki_compiler",
+        tracks=[track] if track else [],
+        paths=[WIKI_DIR / domain / f"{slug}.md"],
+        root=WIKI_DIR,
+    )
     article_key = f"{domain}/{slug}"
 
     # Folk/seminar dossiers cite exact source chunks after the retrieval step.

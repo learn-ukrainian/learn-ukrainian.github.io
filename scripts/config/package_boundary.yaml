@@ -377,6 +377,9 @@ files:
   scripts/review/seeds/adjudicate.py:
     reason: Adjudicates a finding about a lesson, including a claim about the language.
     role: product
+  scripts/review/seeds/plant.py:
+    reason: Plants mechanical defects in fresh curriculum lessons and rebuilds them for review.
+    role: product
   scripts/review/settle.py:
     reason: Language-seat settle of one quoted construction or absence in a lesson or plan.
     role: product

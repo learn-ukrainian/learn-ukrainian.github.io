@@ -238,3 +238,66 @@ def test_dry_run_on_real_articles_from_multiple_domains() -> None:
     diffs = [render_diff(result) for result in results]
     assert all("(Source " not in result.updated_text for result in results)
     assert all("[S" in result.updated_text or "[S" in diff for result, diff in zip(results, diffs, strict=True))
+
+
+def test_core_a1_refused(tmp_path: Path, monkeypatch, capsys) -> None:
+    """Defect class: a legacy tool reads obsolete core A1 input."""
+    from scripts.build.v7_build import core_a1_refusal
+    from wiki import migrate_sources
+
+    wiki_dir = tmp_path / "wiki"
+    a1_article = wiki_dir / "pedagogy" / "a1" / "sounds-letters-and-hello.md"
+    a1_article.parent.mkdir(parents=True)
+    a1_article.write_text(
+        "# A1\n\n<!-- wiki-meta\nslug: sounds-letters-and-hello\ndomain: pedagogy/a1\n"
+        "tracks: [a1, a2]\ncompiled: 2026-04-26\n-->\n\nТекст [S1].\n",
+        encoding="utf-8",
+    )
+    a2_article = wiki_dir / "grammar" / "a2" / "dative-nouns.md"
+    a2_article.parent.mkdir(parents=True)
+    a2_article.write_text(
+        "# A2\n\n<!-- wiki-meta\nslug: dative-nouns\ndomain: grammar/a2\n"
+        "tracks: [a2]\ncompiled: 2026-04-26\n-->\n\nТекст [S1].\n",
+        encoding="utf-8",
+    )
+    meta_only_a1 = tmp_path / "misc" / "demo.md"
+    meta_only_a1.parent.mkdir(parents=True)
+    meta_only_a1.write_text(
+        "# Misc\n\n<!-- wiki-meta\nslug: demo\ndomain: pedagogy\ntracks: [a1]\n-->\n\nТекст.\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(migrate_sources, "WIKI_DIR", wiki_dir)
+
+    for bad_track in ("a1", "A1", "a1-v1", "folk/../a1"):
+        rc = migrate_sources.main(["--dry-run", "--track", bad_track])
+        assert rc == 2
+        captured = capsys.readouterr()
+        assert captured.out == ""
+        expected = core_a1_refusal(bad_track, "all", tool="wiki_migrate_sources")
+        assert expected is not None
+        assert captured.err.strip() == expected
+
+    # Sibling .sources.yaml symlink into pedagogy/a1 must also be refused before opening.
+    a1_reg_target = wiki_dir / "pedagogy" / "a1" / "linked.sources.yaml"
+    a1_reg_target.write_text("sources: []\n", encoding="utf-8")
+    sym_article = wiki_dir / "grammar" / "a2" / "linked.md"
+    sym_article.write_text(
+        "# Linked\n\n<!-- wiki-meta\nslug: linked\ndomain: grammar/a2\ntracks: [a2]\n-->\n\nТекст.\n",
+        encoding="utf-8",
+    )
+    sym_article.with_suffix(".sources.yaml").symlink_to(a1_reg_target)
+
+    # All-tracks scan and --track a2 both exclude pedagogy/a1 (even when tracks lists [a1, a2]) and symlinked A1 sidecars.
+    assert migrate_sources.iter_wiki_articles(track=None) == [a2_article]
+    assert migrate_sources.iter_wiki_articles(track="a2") == [a2_article]
+
+    with pytest.raises(ValueError, match="wiki_migrate_sources: refused"):
+        migrate_sources.iter_wiki_articles(track="a1")
+    for path in (a1_article, meta_only_a1, sym_article):
+        with pytest.raises(ValueError, match="wiki_migrate_sources: refused"):
+            migrate_sources.migrate_article(path)
+        with pytest.raises(ValueError, match="wiki_migrate_sources: refused"):
+            migrate_sources.verify_articles([path])
+
+    assert migrate_sources.main(["--dry-run", "--track", "a2"]) == 0
+    assert "dative-nouns.md" in capsys.readouterr().out

@@ -6,10 +6,10 @@ would otherwise waste build time (Russicisms, wrong stress, scope creep,
 VESUM failures, missing fields).
 
 Usage:
-    .venv/bin/python scripts/audit/check_plan.py a1                    # all A1 plans
-    .venv/bin/python scripts/audit/check_plan.py a1 --first 7          # A1.1 only
-    .venv/bin/python scripts/audit/check_plan.py a1 --module 1         # single module
-    .venv/bin/python scripts/audit/check_plan.py a1 --failing-only     # only show failures
+    .venv/bin/python scripts/audit/check_plan.py a2                    # all A2 plans (core A1 is refused)
+    .venv/bin/python scripts/audit/check_plan.py a2 --first 7          # first 7 A2 plans
+    .venv/bin/python scripts/audit/check_plan.py a2 --module 1         # single module
+    .venv/bin/python scripts/audit/check_plan.py a2 --failing-only     # only show failures
 
 Issue: #983
 """
@@ -52,6 +52,67 @@ sys.path.insert(0, str(SCRIPTS_DIR))
 # Combining acute accent
 STRESS_MARK = "\u0301"
 TRACK_LEVEL_KEYS = ("phases", "linguistic_evolution")
+
+_CORE_A1_SEG_RE = re.compile(r"a1(?:-[a-z0-9-]+)?", re.IGNORECASE)
+_KEBAB_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+
+
+class _CoreA1RefusalError(ValueError):
+    """Raised when a caller targets retired core A1 input."""
+
+
+def _core_a1_refusal(level: str, slug: str = "all") -> str | None:
+    if str(PROJECT_ROOT) not in sys.path:
+        sys.path.insert(0, str(PROJECT_ROOT))
+    from scripts.build.v7_build import core_a1_refusal
+
+    return core_a1_refusal(level, slug, tool="check_plan")
+
+
+def _refuse_core_a1_segment(segment: str) -> str | None:
+    token = segment.strip()
+    if token and (_CORE_A1_SEG_RE.fullmatch(token) or _KEBAB_RE.fullmatch(token.lower())):
+        return _core_a1_refusal(token)
+    return None
+
+
+def _refuse_core_a1_mapping(mapping: dict) -> str | None:
+    for key in ("level", "module"):
+        val = mapping.get(key)
+        if isinstance(val, str) and (refusal := _refuse_core_a1_segment(val)):
+            return refusal
+    return None
+
+
+def _refuse_core_a1_plan(plan_path: Path | None, plan: dict | None = None) -> str | None:
+    if plan_path is not None:
+        for candidate in (plan_path, plan_path.resolve()):
+            is_file_like = candidate.suffix.lower() in {".yaml", ".yml"}
+            dir_parts = candidate.parts[:-1] if is_file_like else candidate.parts
+            try:
+                rel = candidate.relative_to(PROJECT_ROOT)
+                rel_dirs = rel.parts[:-1] if is_file_like else rel.parts
+                for part in rel_dirs:
+                    if refusal := _refuse_core_a1_segment(part):
+                        return refusal
+            except ValueError:
+                pass
+            for idx, part in enumerate(dir_parts[:-1]):
+                if part in {"plans", "l2-uk-en"} and (refusal := _refuse_core_a1_segment(dir_parts[idx + 1])):
+                    return refusal
+            if dir_parts and (refusal := _refuse_core_a1_segment(dir_parts[-1])):
+                return refusal
+            if is_file_like and candidate.parent.name == "plans" and (refusal := _refuse_core_a1_segment(candidate.stem)):
+                return refusal
+    if isinstance(plan, dict):
+        if refusal := _refuse_core_a1_mapping(plan):
+            return refusal
+        modules = plan.get("modules")
+        if isinstance(modules, list):
+            for item in modules:
+                if isinstance(item, dict) and (refusal := _refuse_core_a1_mapping(item)):
+                    return refusal
+    return None
 
 # Known Russicisms (subset — full list in semantic_russianisms.py)
 _RUSSICISMS = {
@@ -756,6 +817,8 @@ def check_vesum_vocabulary(plan: dict) -> list[PlanIssue]:
 
 def _check_module_plan(plan: dict, all_slugs: list[str] | None = None) -> list[PlanIssue]:
     """Run module-level checks on a single module plan mapping."""
+    if refusal := _refuse_core_a1_plan(None, plan):
+        raise _CoreA1RefusalError(refusal)
     issues = []
     issues.extend(check_required_fields(plan))
     issues.extend(check_word_budgets(plan))
@@ -774,10 +837,14 @@ def _check_module_plan(plan: dict, all_slugs: list[str] | None = None) -> list[P
 
 def check_plan(plan_path: Path, all_slugs: list[str] | None = None) -> list[PlanIssue]:
     """Run all checks on a single plan file."""
+    if refusal := _refuse_core_a1_plan(plan_path):
+        raise _CoreA1RefusalError(refusal)
     plan, load_issue = _load_plan_yaml(plan_path)
     if load_issue is not None:
         return [load_issue]
     assert plan is not None
+    if refusal := _refuse_core_a1_plan(plan_path, plan):
+        raise _CoreA1RefusalError(refusal)
 
     plan_type = detect_plan_type(plan)
     if plan_type == "track-level":
@@ -814,11 +881,15 @@ def check_plan(plan_path: Path, all_slugs: list[str] | None = None) -> list[Plan
 
 
 def _print_single_plan_result(plan_path: Path) -> int:
+    if refusal := _refuse_core_a1_plan(plan_path):
+        raise _CoreA1RefusalError(refusal)
     plan, load_issue = _load_plan_yaml(plan_path)
     if load_issue is not None:
         print(str(load_issue))
         return 1
     assert plan is not None
+    if refusal := _refuse_core_a1_plan(plan_path, plan):
+        raise _CoreA1RefusalError(refusal)
 
     plan_type = detect_plan_type(plan)
     issues = check_plan(plan_path)
@@ -841,7 +912,7 @@ def _print_single_plan_result(plan_path: Path) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Deterministic plan quality checker")
-    parser.add_argument("level", help="Level to check (e.g., a1)")
+    parser.add_argument("level", help="Level or single plan path to check (e.g., a2; core A1 is refused)")
     parser.add_argument("--first", type=int, default=0, help="Check only first N modules")
     parser.add_argument("--module", type=int, default=0, help="Check single module by number")
     parser.add_argument("--failing-only", action="store_true", help="Only show plans with issues")
@@ -849,7 +920,20 @@ def main(argv: list[str] | None = None) -> int:
 
     single_plan_path = Path(args.level)
     if single_plan_path.is_file():
-        return _print_single_plan_result(single_plan_path)
+        try:
+            return _print_single_plan_result(single_plan_path)
+        except _CoreA1RefusalError as exc:
+            print(str(exc), file=sys.stderr)
+            return 2
+
+    if single_plan_path.suffix.lower() in {".yaml", ".yml"} and (
+        refusal := _refuse_core_a1_plan(single_plan_path)
+    ):
+        print(refusal, file=sys.stderr)
+        return 2
+    if refusal := _core_a1_refusal(args.level):
+        print(refusal, file=sys.stderr)
+        return 2
 
     # Load curriculum order
     manifest = CURRICULUM_ROOT / "curriculum.yaml"
@@ -890,7 +974,11 @@ def main(argv: list[str] | None = None) -> int:
             continue
 
         plans_checked += 1
-        issues = check_plan(plan_path, slugs)
+        try:
+            issues = check_plan(plan_path, slugs)
+        except _CoreA1RefusalError as exc:
+            print(str(exc), file=sys.stderr)
+            return 2
         errors = [i for i in issues if i.severity == "ERROR"]
         warnings = [i for i in issues if i.severity == "WARNING"]
 

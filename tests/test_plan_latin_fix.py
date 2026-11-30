@@ -3,11 +3,13 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import pytest
 from ruamel.yaml import YAML
 
 SCRIPTS_DIR = Path(__file__).resolve().parent.parent / "scripts"
 sys.path.insert(0, str(SCRIPTS_DIR))
 
+from tools import fix_plan_latin_refs
 from tools.fix_plan_latin_refs import fix_plan_file, replace_latin_module_refs
 
 
@@ -42,7 +44,7 @@ def test_fix_plan_file_skips_module_and_external_resource_titles(tmp_path: Path)
     plan_path.write_text(
         "\n".join(
             [
-                "module: a1-001",
+                "module: a2-001",
                 "version: 1.5.2",
                 "subtitle: Перевірка M01-M05",
                 "grammar:",
@@ -66,7 +68,7 @@ def test_fix_plan_file_skips_module_and_external_resource_titles(tmp_path: Path)
 
     yaml = YAML(typ="safe")
     updated = yaml.load(plan_path.read_text("utf-8"))
-    assert updated["module"] == "a1-001"
+    assert updated["module"] == "a2-001"
     assert updated["subtitle"] == "Перевірка №1–5"
     assert updated["grammar"] == ["Повторення з модуля 48"]
     assert updated["references"][0]["title"] == "Synthesis of M22-M26 content"
@@ -79,7 +81,7 @@ def test_fix_plan_file_is_idempotent(tmp_path: Path) -> None:
     plan_path.write_text(
         "\n".join(
             [
-                "module: a1-055",
+                "module: a2-055",
                 "version: '1.3.1'",
                 "content_outline:",
                 "  - section: Ранок",
@@ -101,3 +103,50 @@ def test_fix_plan_file_is_idempotent(tmp_path: Path) -> None:
     assert "модуль №10" in final_text
     assert "модуль №37" in final_text
     assert "version: '1.3.2'" in final_text
+
+
+def test_core_a1_refused(tmp_path: Path, capsys) -> None:
+    """Defect class: a legacy tool reads obsolete core A1 input."""
+    from scripts.build.v7_build import core_a1_refusal
+
+    assert Path("curriculum/l2-uk-en/plans/a1") not in fix_plan_latin_refs.DEFAULT_PLAN_ROOTS
+
+    a1_dir = tmp_path / "plans" / "a1"
+    a1_dir.mkdir(parents=True)
+    a1_file = a1_dir / "my-morning.yaml"
+    a1_file.write_text("module: a1-001\nversion: '1.0.0'\nsubtitle: 'з M10'\n", encoding="utf-8")
+    a2_dir = tmp_path / "plans" / "a2"
+    a2_dir.mkdir(parents=True)
+    a2_file = a2_dir / "aspect-concept.yaml"
+    a2_file.write_text("module: a2-001\nversion: '1.0.0'\nsubtitle: 'з M10'\n", encoding="utf-8")
+    meta_a1 = tmp_path / "arbitrary.yaml"
+    meta_a1.write_text("level: A1\nversion: '1.0.0'\nsubtitle: 'з M10'\n", encoding="utf-8")
+    bundle_a1 = tmp_path / "bundle.yaml"
+    bundle_a1.write_text(
+        "version: '1.0.0'\nmodules:\n  - level: A1\n    points:\n      - 'див. з M1'\n",
+        encoding="utf-8",
+    )
+
+    expected_a1 = core_a1_refusal("a1", "all", tool="fix_plan_latin_refs")
+    assert expected_a1 is not None
+
+    for cli_target in (
+        str(a1_dir),
+        str(a1_file),
+        str(a2_dir / ".." / "a1" / "my-morning.yaml"),
+        "curriculum/l2-uk-en/plans/a1/my-morning.yaml",
+        str(meta_a1),
+        str(bundle_a1),
+    ):
+        rc = fix_plan_latin_refs.main([cli_target])
+        assert rc == 2
+        captured = capsys.readouterr()
+        assert captured.out == ""
+        assert "fix_plan_latin_refs: refused" in captured.err
+
+    for path in (a1_file, meta_a1, bundle_a1):
+        with pytest.raises(ValueError, match="fix_plan_latin_refs: refused"):
+            fix_plan_file(path, write=False)
+
+    assert fix_plan_latin_refs.main([str(a2_file)]) == 0
+    assert "would update 1 string(s)" in capsys.readouterr().out

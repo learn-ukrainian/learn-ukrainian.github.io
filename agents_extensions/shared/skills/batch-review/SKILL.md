@@ -13,11 +13,13 @@ other providers retain their effort rules and explicit overrides.
 
 ## Parse Arguments
 
+**Core A1 refused (#10171):** Refuse any request targeting core A1 (`a1`, `a1-v1`, `curriculum/l2-uk-en/plans/a1/`, or other obsolete core A1 inputs); stop before resolving slugs or reading module/plan files. Fresh-build A1 lessons use Contract 2 (`lesson-review`).
+
 The user provides: `{track} {start}-{end}` or `{track} {num}` (single module).
 
 Examples:
-- `a1 5-10` — review modules 5 through 10 in A1
-- `a1 8` — review just module 8
+- `a2 5-10` — review modules 5 through 10 in A2
+- `a2 8` — review just module 8
 - `hist 1-20` — review HIST modules 1-20
 
 ## Resolve Module Slugs
@@ -154,8 +156,8 @@ Reviewed: N modules | Skipped: M modules
 
 | # | Slug | Prompt | Content | Grade | Issues |
 |---|------|--------|---------|-------|--------|
-| 5 | syllables-and-transfer | GOOD | B | 1H 2M |
-| 6 | stress-and-intonation | GOOD | A | 0 |
+| 5 | dative-nouns | GOOD | B | 1H 2M |
+| 6 | aspect-concept | GOOD | A | 0 |
 ...
 
 Template fixes proposed: N (see batch-review-summary)
