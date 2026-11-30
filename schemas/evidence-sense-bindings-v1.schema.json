@@ -53,7 +53,7 @@
           "gloss": {
             "type": "string",
             "minLength": 1,
-            "description": "ohoiko_reference only: the English shown to the learner. With match dictionary it is an open-dictionary candidate's displayed gloss; with match book it is the A1 reference dictionary's own short gloss, the only private text a binding may carry."
+            "description": "ohoiko_reference only: the English shown to the learner. With match dictionary it is an open-dictionary candidate's displayed gloss; with match book it is the A1 reference dictionary's own short gloss."
           },
           "match": {
             "enum": [
@@ -68,13 +68,15 @@
             "type": "string",
             "minLength": 1
           },
-          "commitment": {
+          "meaning": {
             "type": "string",
-            "pattern": "^[0-9a-f]{64}$"
+            "minLength": 1,
+            "description": "The A1 reference dictionary's meaning at locator, exactly as extracted from the owner's copy of the book; pack-verify compares it with the extracted meanings file."
           },
-          "key_id": {
+          "credit": {
             "type": "string",
-            "pattern": "^[a-zA-Z0-9_-]+$"
+            "minLength": 1,
+            "description": "Author and title of the A1 reference book, as registry/sources/owned-rights.yaml records owned-oho-a1-workbook."
           },
           "reviewer": {
             "type": "object",
@@ -160,8 +162,8 @@
                 "match",
                 "inventory",
                 "locator",
-                "commitment",
-                "key_id"
+                "meaning",
+                "credit"
               ],
               "not": {
                 "anyOf": [
@@ -240,8 +242,8 @@
               "required": [
                 "inventory",
                 "locator",
-                "commitment",
-                "key_id"
+                "meaning",
+                "credit"
               ],
               "not": {
                 "required": [
@@ -275,12 +277,12 @@
                     },
                     {
                       "required": [
-                        "commitment"
+                        "meaning"
                       ]
                     },
                     {
                       "required": [
-                        "key_id"
+                        "credit"
                       ]
                     }
                   ]
@@ -338,23 +340,23 @@
               "dependentRequired": {
                 "locator": [
                   "inventory",
-                  "commitment",
-                  "key_id"
+                  "meaning",
+                  "credit"
                 ],
                 "inventory": [
                   "locator",
-                  "commitment",
-                  "key_id"
+                  "meaning",
+                  "credit"
                 ],
-                "commitment": [
+                "meaning": [
                   "inventory",
                   "locator",
-                  "key_id"
+                  "credit"
                 ],
-                "key_id": [
+                "credit": [
                   "inventory",
                   "locator",
-                  "commitment"
+                  "meaning"
                 ]
               }
             }

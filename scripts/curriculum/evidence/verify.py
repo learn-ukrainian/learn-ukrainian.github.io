@@ -546,9 +546,9 @@ def verify_words_store(
             "source_version_changed": source_version_changed,
             "sources_db_scheme": scheme,
             "cited_rows_drifted_words": rows_drifted_total,
-            "private_commitments": {"status": "unverifiable_in_ci", "local_receipt_required": True}
+            "book_meanings": {"status": "unverifiable_in_ci", "meanings_file_required": True}
             if any(
-                sense_bindings.LOCAL_PROOF_METHODS.get(w.get("gloss_basis", {}).get("method")) == "private_commitment"
+                sense_bindings.LOCAL_PROOF_METHODS.get(w.get("gloss_basis", {}).get("method")) == "book_meaning"
                 for w in words_list
             )
             else {"status": "not_applicable"},
@@ -806,7 +806,7 @@ def verify_pack(
     strict: bool = False,
     require_plan: bool = True,
     report: Callable[[str], None] | None = None,
-    sense_proof_dir: Path | None = None,
+    reference_meanings: Path | None = None,
     repo_root: Path | None = None,
 ) -> dict[str, Any]:
     """Verify integrity of a module evidence pack against sources, locks, and State Standard.
@@ -815,8 +815,9 @@ def verify_pack(
     ``require_plan=False`` reports an absent plan's planned quote use as not_checked. Plan
     review keeps the default and fails closed on it; an existing unreadable plan always fails.
     A cited gloss whose sense binding CI cannot check is checked against its host-local proof
-    when one is present (``sense_bindings.LocalProof``; ``sense_proof_dir``, else
-    LU_SENSE_PROOF_DIR, and the dispatch task store); with none it stays a CI notice warning.
+    when one is present (``sense_bindings.LocalProof``: the extracted book meanings,
+    ``reference_meanings`` else ``sense_bindings.meanings_path()``, and the dispatch task store);
+    with none it stays a CI notice warning.
     ``repo_root`` is the curriculum tree whose source registry, owned-rights overlay, plans and
     site data the publication checks and owned-excerpt course caps read (#10106); default: this checkout.
     ``plans_dir`` and ``evidence_dir`` default to that tree; an explicit root must hold both policy files.
@@ -1044,11 +1045,7 @@ def verify_pack(
                         raise ValueError("word store must be a mapping")
                     context = sense_bindings.Context.read(level, evidence_base)
                     proof = sense_bindings.LocalProof(
-                        level,
-                        evidence_base,
-                        context.inventory,
-                        sense_bindings.LocalProof.directory_from(sense_proof_dir),
-                        tasks_dir(),
+                        level, context.inventory, sense_bindings.meanings_path(reference_meanings), tasks_dir()
                     )
                     words_by_id = {word.get("id"): word for word in store.get("words", []) if isinstance(word, dict)}
                     for wid in sorted(cited_gloss_ids(plan_doc)):
@@ -1356,7 +1353,7 @@ def main_pack(argv: list[str] | None = None) -> int:
             "  .venv/bin/python -m scripts.curriculum.evidence pack-verify a1 alphabet --strict\n"
             "  .venv/bin/python -m scripts.curriculum.evidence pack-verify a1 alphabet --offline\n"
             "  .venv/bin/python -m scripts.curriculum.evidence pack-verify a1 alphabet --json\n"
-            "  .venv/bin/python -m scripts.curriculum.evidence pack-verify a1 alphabet --sense-proof-dir PRIVATE_DIR\n"
+            "  .venv/bin/python -m scripts.curriculum.evidence pack-verify a1 alphabet --reference-meanings /path/meanings.jsonl\n"
             "  .venv/bin/python -m scripts.curriculum.evidence pack-verify a1 alphabet --repo-root ../other-tree\n\n"
             "Publication policy:\n"
             "  Quote rights, owned excerpts and credits come from the --repo-root tree's\n"
@@ -1364,11 +1361,12 @@ def main_pack(argv: list[str] | None = None) -> int:
             "  evidence are the default inputs. --plans-dir and --evidence-dir override only the input\n"
             "  directories, never the policy tree. A --repo-root without both policy files fails.\n\n"
             "Sense bindings:\n"
-            "  A cited gloss whose binding CI cannot check (private commitment, review provenance) is\n"
-            "  checked against its host-local proof when present: the level receipt, key and private\n"
-            f"  meanings in --sense-proof-dir (else ${sense_bindings.PROOF_DIR_ENV}), or the review dispatch\n"
-            "  in the task store. Absent: a CI notice warning, never a pass. Present but not verifying:\n"
-            f"  {codes.SENSE_PROOF_INVALID}. Messages never name the directory or print private bytes.\n\n"
+            "  A cited gloss whose binding CI cannot check (book meaning, review provenance) is checked\n"
+            "  against its host-local proof when present: the book binding's recorded meaning must equal\n"
+            f"  the extracted book meaning at its locator (--reference-meanings, else {sense_bindings.MEANINGS_FILE}\n"
+            "  in this checkout or the main checkout), and a reviewed binding needs its review dispatch in\n"
+            "  the task store. Absent: a CI notice warning, never a pass. Present but not verifying:\n"
+            f"  {codes.SENSE_PROOF_INVALID}.\n\n"
             "Outputs:\n"
             "  None (read-only verification check)\n\n"
             "Exit codes:\n"
@@ -1398,11 +1396,10 @@ def main_pack(argv: list[str] | None = None) -> int:
     parser.add_argument("--vesum-db", type=Path, default=None, help="Override VESUM database path")
     parser.add_argument("--standard-path", type=Path, default=None, help="Override State Standard file path")
     parser.add_argument(
-        "--sense-proof-dir",
+        "--reference-meanings",
         type=Path,
         default=None,
-        help=f"Host-local sense-binding proof directory (default: ${sense_bindings.PROOF_DIR_ENV}); "
-        "absent keeps the CI notice",
+        help=f"Extracted book meanings JSONL (default: {sense_bindings.MEANINGS_FILE}); absent keeps the CI notice",
     )
 
     args = parser.parse_args(argv)
@@ -1429,7 +1426,7 @@ def main_pack(argv: list[str] | None = None) -> int:
             strict=args.strict,
             require_plan=False,
             report=report,
-            sense_proof_dir=args.sense_proof_dir,
+            reference_meanings=args.reference_meanings,
             repo_root=args.repo_root,
         )
     except Exception as exc:

@@ -237,6 +237,8 @@ def synthetic_standard(tmp_path):
 
 
 @pytest.fixture(autouse=True)
-def no_host_sense_proof(monkeypatch):
-    """Never read the host's private sense-binding proof directory (#12114)."""
-    monkeypatch.delenv("LU_SENSE_PROOF_DIR", raising=False)
+def no_host_book_meanings(monkeypatch):
+    """Never read the host's extracted A1 book meanings by default (#12114, #13515)."""
+    monkeypatch.setattr(
+        "scripts.curriculum.evidence.sense_bindings.MEANINGS_FILE", "data/references/absent-in-tests.jsonl"
+    )
