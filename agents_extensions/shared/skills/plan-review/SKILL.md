@@ -1,6 +1,6 @@
 ---
 name: plan-review
-description: Review CORE plans (A1–C2) against the State Standard, textbooks, and VESUM; use plan-review-seminar for seminar plans.
+description: Review CORE plans (A2–C2) against the State Standard, textbooks, and VESUM; core A1 is refused (#10171); use plan-review-seminar for seminar plans.
 argument-hint: "<track> [modules: all | 1 | 5-10 | slug-name]"
 effort: xhigh
 ---
@@ -11,9 +11,9 @@ For GPT-6.2 Sol (`gpt-6.2-sol`), use `high`, including advisory and
 escalation turns. This overrides the shared effort above for Sol only;
 other providers retain their effort rules and explicit overrides.
 
-**Scope: A1, A2, B1, B2, C1, C2 only.** For seminar tracks (FOLK, HIST, BIO, ISTORIO, LIT, OES, RUTH), use `/plan-review-seminar`.
+**Scope: A2, B1, B2, C1, C2 only.** For seminar tracks (FOLK, HIST, BIO, ISTORIO, LIT, OES, RUTH), use `/plan-review-seminar`.
 
-This skill covers plans under `curriculum/l2-uk-en/plans/{track}/` and V7-built modules.
+**Core A1 refused (#10171):** Refuse any request targeting core A1 (`a1`, `a1-v1`, `curriculum/l2-uk-en/plans/a1/`, or other obsolete core A1 inputs); stop before reading those files. This skill covers plans under `curriculum/l2-uk-en/plans/{track}/` for A2–C2 and V7-built modules.
 Fresh-build v2 plans (`curriculum/l2-uk-en/lesson-plans/<level>/`) are reviewed under
 Contract 1 with the plan-review manifest (`scripts.build.fresh.cli plan-manifest`), not
 this skill.
@@ -22,10 +22,10 @@ this skill.
 
 The user provides one of these argument patterns:
 
-1. **Track + modules**: `a1 all`, `a1 1`, `a1 5-10`, `a1 1,3,5`
-2. **Track + slug**: `a1 the-cyrillic-code-i`
-3. **Full path**: `curriculum/l2-uk-en/plans/a1/the-cyrillic-code-i.yaml`
-4. **Track only**: `a1` (defaults to `all`)
+1. **Track + modules**: `a2 all`, `a2 1`, `a2 5-10`, `a2 1,3,5`
+2. **Track + slug**: `a2 aspect-concept`
+3. **Full path**: `curriculum/l2-uk-en/plans/a2/aspect-concept.yaml`
+4. **Track only**: `a2` (defaults to `all`)
 
 Parse the arguments:
 
@@ -40,7 +40,7 @@ Parse the arguments:
 - Single number (e.g., `1`) -- find the plan with `sequence: 1` in its YAML
 - Range (e.g., `5-10`) -- find plans with sequence 5 through 10
 - List (e.g., `1,3,5`) -- find plans with those specific sequences
-- Slug (e.g., `the-cyrillic-code-i`) -- find the plan file `{slug}.yaml`
+- Slug (e.g., `aspect-concept`) -- find the plan file `{slug}.yaml`
 
 To match sequence numbers, read each YAML and check the `sequence:` field.
 

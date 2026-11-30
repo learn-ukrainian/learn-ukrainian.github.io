@@ -22,7 +22,7 @@ decolonization rationale.
 
 Usage:
     .venv/bin/python scripts/audit/plan_references_audit.py
-    .venv/bin/python scripts/audit/plan_references_audit.py --tracks a1,a2
+    .venv/bin/python scripts/audit/plan_references_audit.py --tracks a2,b1
     .venv/bin/python scripts/audit/plan_references_audit.py \\
         --tracks b1,b2 --out-dir audit/b1-b2-plan-references-2026-05-15
 
@@ -68,22 +68,87 @@ except ModuleNotFoundError as exc:
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 PLANS_ROOT = PROJECT_ROOT / "curriculum" / "l2-uk-en" / "plans"
 
-DEFAULT_OUT_DIR = PROJECT_ROOT / "audit" / "a1-a2-plan-references-2026-05-15"
-DEFAULT_TRACKS = ("a1", "a2")
+DEFAULT_OUT_DIR = PROJECT_ROOT / "audit" / "a2-plan-references"
+DEFAULT_TRACKS = ("a2",)
 
 # LEVEL_MISMATCH thresholds per track. A citation flags when its
 # textbook Grade is >= the track's threshold. Ukrainian school grades
 # cap at 11, so B1/B2/C1/C2 set to 11 means "only flag literal Grade 11
 # citations" — a low-rate signal kept for completeness rather than a
-# common failure mode at higher CEFR levels.
+# common failure mode at higher CEFR levels. Core A1 is refused (#10171).
 PLAN_AUDIT_LEVEL_MISMATCH_THRESHOLDS: dict[str, int] = {
-    "a1": 7,
     "a2": 10,
     "b1": 11,
     "b2": 11,
     "c1": 11,
     "c2": 11,
 }
+
+_CORE_A1_SEG_RE = re.compile(r"a1(?:-[a-z0-9-]+)?", re.IGNORECASE)
+_KEBAB_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+
+
+class _CoreA1RefusalError(ValueError):
+    """Raised when a caller targets retired core A1 input."""
+
+
+def _core_a1_refusal(level: str, slug: str = "all") -> str | None:
+    if str(PROJECT_ROOT) not in sys.path:
+        sys.path.insert(0, str(PROJECT_ROOT))
+    from scripts.build.v7_build import core_a1_refusal
+
+    return core_a1_refusal(level, slug, tool="plan_references_audit")
+
+
+def _require_non_a1(level: str, slug: str = "all") -> None:
+    if refusal := _core_a1_refusal(level, slug):
+        raise _CoreA1RefusalError(refusal)
+
+
+def _refuse_core_a1_segment(segment: str) -> str | None:
+    token = segment.strip()
+    if token and (_CORE_A1_SEG_RE.fullmatch(token) or _KEBAB_RE.fullmatch(token.lower())):
+        return _core_a1_refusal(token)
+    return None
+
+
+def _refuse_core_a1_mapping(mapping: dict) -> str | None:
+    for key in ("level", "module"):
+        val = mapping.get(key)
+        if isinstance(val, str) and (refusal := _refuse_core_a1_segment(val)):
+            return refusal
+    return None
+
+
+def _refuse_core_a1_plan(plan_path: Path | None, plan: dict | None = None) -> str | None:
+    if plan_path is not None:
+        for candidate in (plan_path, plan_path.resolve()):
+            is_file_like = candidate.suffix.lower() in {".yaml", ".yml"}
+            dir_parts = candidate.parts[:-1] if is_file_like else candidate.parts
+            try:
+                rel = candidate.relative_to(PROJECT_ROOT)
+                rel_dirs = rel.parts[:-1] if is_file_like else rel.parts
+                for part in rel_dirs:
+                    if refusal := _refuse_core_a1_segment(part):
+                        return refusal
+            except ValueError:
+                pass
+            for idx, part in enumerate(dir_parts[:-1]):
+                if part in {"plans", "l2-uk-en"} and (refusal := _refuse_core_a1_segment(dir_parts[idx + 1])):
+                    return refusal
+            if dir_parts and (refusal := _refuse_core_a1_segment(dir_parts[-1])):
+                return refusal
+            if is_file_like and candidate.parent.name == "plans" and (refusal := _refuse_core_a1_segment(candidate.stem)):
+                return refusal
+    if isinstance(plan, dict):
+        if refusal := _refuse_core_a1_mapping(plan):
+            return refusal
+        modules = plan.get("modules")
+        if isinstance(modules, list):
+            for item in modules:
+                if isinstance(item, dict) and (refusal := _refuse_core_a1_mapping(item)):
+                    return refusal
+    return None
 
 # Cyrillic spelling-variant canonicalization. Pure Cyrillic-to-Cyrillic
 # mapping for plan citations that use a non-canonical spelling
@@ -211,8 +276,13 @@ def _topic_keywords(plan: dict) -> list[str]:
 def _extract_citations(
     plan_path: Path, level: str
 ) -> list[Citation]:
+    _require_non_a1(level)
+    if refusal := _refuse_core_a1_plan(plan_path):
+        raise _CoreA1RefusalError(refusal)
     with plan_path.open(encoding="utf-8") as f:
         plan = yaml.safe_load(f) or {}
+    if refusal := _refuse_core_a1_plan(plan_path, plan if isinstance(plan, dict) else None):
+        raise _CoreA1RefusalError(refusal)
     slug = plan_path.stem
     cites: list[Citation] = []
 
@@ -347,8 +417,9 @@ def _classify_level_mismatch(level: str, grade: int) -> bool:
     """Flag when ``grade`` is at/above the track's threshold.
 
     Tracks not listed in :data:`PLAN_AUDIT_LEVEL_MISMATCH_THRESHOLDS` never flag (defensive
-    default for unknown tracks); tests assert this behavior.
+    default for unknown tracks); tests assert this behavior. Core A1 is refused.
     """
+    _require_non_a1(level)
     threshold = PLAN_AUDIT_LEVEL_MISMATCH_THRESHOLDS.get(level)
     if threshold is None:
         return False
@@ -358,6 +429,7 @@ def _classify_level_mismatch(level: str, grade: int) -> bool:
 def _audit_citation(
     cite: Citation, plan_text: str, conn: SQLiteConnection
 ) -> Finding:
+    _require_non_a1(cite.level)
     if not _author_uk_exists(conn, cite.author):
         fix = (
             f"unknown author {cite.author!r}; not present in "
@@ -459,6 +531,7 @@ def _audit_citation(
 
 
 def _collect(level: str) -> tuple[list[Citation], dict[str, str]]:
+    _require_non_a1(level)
     cites: list[Citation] = []
     plan_text_by_slug: dict[str, str] = {}
     for plan_path in sorted((PLANS_ROOT / level).glob("*.yaml")):
@@ -645,6 +718,8 @@ def _parse_tracks(raw: str) -> list[str]:
     tracks = [t.strip().lower() for t in raw.split(",") if t.strip()]
     if not tracks:
         raise argparse.ArgumentTypeError("--tracks must list >=1 track")
+    for track in tracks:
+        _require_non_a1(track)
     unknown = [t for t in tracks if t not in PLAN_AUDIT_LEVEL_MISMATCH_THRESHOLDS]
     if unknown:
         raise argparse.ArgumentTypeError(
@@ -669,30 +744,40 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--tracks",
-        type=_parse_tracks,
-        default=list(DEFAULT_TRACKS),
+        default=None,
         help=(
-            "Comma-separated track list (default: a1,a2). Valid: "
+            "Comma-separated track list (default: a2; core A1 is refused). Valid: "
             f"{sorted(PLAN_AUDIT_LEVEL_MISMATCH_THRESHOLDS)}."
         ),
     )
     args = parser.parse_args(argv)
 
+    try:
+        tracks = list(DEFAULT_TRACKS) if args.tracks is None else _parse_tracks(args.tracks)
+    except _CoreA1RefusalError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
+    except argparse.ArgumentTypeError as exc:
+        parser.error(str(exc))
+
     if not args.db.exists():
         print(f"ERROR: sources.db not found at {args.db}", file=sys.stderr)
         return 2
 
-    tracks: list[str] = args.tracks
     all_cites: list[Citation] = []
     plan_text_by_slug: dict[str, str] = {}
     plans_by_track: dict[str, int] = {}
-    for track in tracks:
-        cites, text_map = _collect(track)
-        all_cites.extend(cites)
-        plan_text_by_slug.update(text_map)
-        plans_by_track[track] = len(
-            list((PLANS_ROOT / track).glob("*.yaml"))
-        )
+    try:
+        for track in tracks:
+            cites, text_map = _collect(track)
+            all_cites.extend(cites)
+            plan_text_by_slug.update(text_map)
+            plans_by_track[track] = len(
+                list((PLANS_ROOT / track).glob("*.yaml"))
+            )
+    except _CoreA1RefusalError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
 
     findings: list[Finding] = []
     with _open_readonly(_store_path('sources', args.db, required=True)) as conn:
