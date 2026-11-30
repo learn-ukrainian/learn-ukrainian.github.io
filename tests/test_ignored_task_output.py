@@ -17,12 +17,23 @@ from lu_machinery.orchestration import merge_closeout, task_record_store, worktr
 _closeout_REAL_RUN = subprocess.run
 
 
+def _fixture_git_path() -> str:
+    """PATH without the agent command shims: fixture Git pushes only to the test's own bare remotes.
+
+    On an agent host the shim's push scan needs the host's OPSEC tooling, which a clean machine
+    (product CI, the release cut's sandbox) does not have.
+    """
+    return ":".join(part for part in os.environ.get("PATH", os.defpath).split(":") if "agent_runtime/shims" not in part)
+
+
 def _closeout_git_env() -> dict[str, str]:
-    return {
+    env = {
         key: value
         for key, value in os.environ.items()
         if not key.startswith("GIT_") and (not key.startswith("PRE_COMMIT")) and (key != "AGENT_NO_MERGE")
     }
+    env["PATH"] = _fixture_git_path()
+    return env
 
 
 def _closeout_git(cwd: Path, *args: str) -> str:
@@ -128,8 +139,9 @@ def _artifact_assert_record_only(receipt, expected):
 
 
 def _claims_git(cwd: Path, *args: str) -> str:
+    env = {**os.environ, "PATH": _fixture_git_path()}
     return subprocess.run(
-        ["git", *args], cwd=cwd, check=True, capture_output=True, text=True, timeout=30
+        ["git", *args], cwd=cwd, check=True, capture_output=True, text=True, timeout=30, env=env
     ).stdout.strip()
 
 
