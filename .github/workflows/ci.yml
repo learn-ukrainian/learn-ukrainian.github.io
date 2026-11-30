@@ -758,7 +758,8 @@ jobs:
         with:
           name: hydrated-atlas-manifest
           path: site/src/data
-      # PostgreSQL 16/bubblewrap and npm ci run in the background during the Python install.
+      # python-ci-env leaves the verified bubblewrap package (main's cache entry, or a
+      # checked download on a miss); PostgreSQL, bwrap and npm ci then set up in the background.
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version-file: '.python-version'
@@ -769,6 +770,8 @@ jobs:
           cache-dependency-path: package-lock.json
       - name: Python CI environment
         uses: ./.github/actions/python-ci-env
+        with:
+          bubblewrap-package: 'true'
       - run: bash "$(.venv/bin/python -I -c 'from lu_machinery.common.repo_root import machinery_path; print(machinery_path("ci/test_env.sh"))')" start postgres
       - run: bash "$(.venv/bin/python -I -c 'from lu_machinery.common.repo_root import machinery_path; print(machinery_path("ci/test_env.sh"))')" start npm
       - run: bash "$(.venv/bin/python -I -c 'from lu_machinery.common.repo_root import machinery_path; print(machinery_path("ci/test_env.sh"))')" wait
@@ -1001,6 +1004,8 @@ jobs:
       - name: Python CI environment
         if: github.event_name == 'pull_request'
         uses: ./.github/actions/python-ci-env
+        with:
+          bubblewrap-package: 'true'
       - if: github.event_name == 'pull_request'
         run: bash "$(.venv/bin/python -I -c 'from lu_machinery.common.repo_root import machinery_path; print(machinery_path("ci/test_env.sh"))')" start npm
       - name: Set up bubblewrap
@@ -1065,6 +1070,8 @@ jobs:
       - name: Python CI environment
         if: github.event_name == 'pull_request'
         uses: ./.github/actions/python-ci-env
+        with:
+          bubblewrap-package: 'true'
       - if: github.event_name == 'pull_request'
         run: bash "$(.venv/bin/python -I -c 'from lu_machinery.common.repo_root import machinery_path; print(machinery_path("ci/test_env.sh"))')" start npm
       - name: Set up bubblewrap

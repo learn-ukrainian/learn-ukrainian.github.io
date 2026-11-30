@@ -18,6 +18,11 @@ name: Warm uv cache
 # after the save, so a missing or evicted entry is a red run, not a silent
 # fall back to PyPI.
 #
+# The `bubblewrap` job writes the pinned bubblewrap package the same way, keyed
+# on the installed lu-machinery pins.txt, and fails when main then lacks that
+# entry. A machinery release arrives as a uv.lock change, so a new pin is saved
+# on push.
+#
 # workflow_dispatch is allowed on any branch, but only a run on main can
 # save (python-ci-env) or be verified against main's entry. A dispatch on
 # another ref is rejected by the first step of `warm`, before anything is
@@ -86,6 +91,57 @@ jobs:
         with:
           # This job installs wheels and builds runtime assets, but reads no Atlas data.
           hydrate-manifest: 'false'
+
+  bubblewrap:
+    name: Warm bubblewrap package cache
+    # Saves the pinned bubblewrap .deb (python-ci-env bubblewrap-package) onto main, where
+    # the ci.yml pytest shards and PR jobs restore it instead of downloading it from Ubuntu.
+    # A separate job: setup-uv saves the uv cache only after `warm` succeeds, so an Ubuntu
+    # outage here cannot cost main its uv entry. After `warm`, so the uv cache is a hit.
+    needs: warm
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    permissions:
+      contents: read  # checkout
+      actions: read  # gh cache list, to check main's entry
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: '.python-version'
+      - name: Python CI environment
+        id: python-ci-env
+        uses: ./.github/actions/python-ci-env
+        with:
+          hydrate-manifest: 'false'
+          bubblewrap-package: 'true'
+      # actions/cache/save runs inside python-ci-env, so the entry is checked here.
+      - name: Require the main bubblewrap package entry for the current pins
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BUBBLEWRAP_CACHE_KEY: ${{ steps.python-ci-env.outputs.bubblewrap-cache-key }}
+        run: |
+          set -euo pipefail
+          if [ -z "${BUBBLEWRAP_CACHE_KEY}" ]; then
+            echo "::error title=bubblewrap cache key unknown::python-ci-env did not report a bubblewrap cache key, so main's entry cannot be checked."
+            exit 1
+          fi
+          # `--key` is a prefix match; require the exact key. The list can lag
+          # the save by a moment, so retry before failing.
+          for _ in 1 2 3 4 5 6; do
+            found="$(gh cache list --ref refs/heads/main --key "${BUBBLEWRAP_CACHE_KEY}" --json key --jq '.[].key' | grep -Fx -- "${BUBBLEWRAP_CACHE_KEY}" || true)"
+            if [ -n "${found}" ]; then
+              echo "refs/heads/main holds ${BUBBLEWRAP_CACHE_KEY}"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error title=main bubblewrap cache entry missing::refs/heads/main has no Actions cache with key ${BUBBLEWRAP_CACHE_KEY}. ci.yml pytest shards will download bubblewrap from Ubuntu on every run again. Check 'gh cache list' and rerun this workflow."
+          exit 1
 
   verify:
     name: Verify main uv cache entry
