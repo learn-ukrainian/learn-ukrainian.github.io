@@ -1,4 +1,4 @@
-"""CLI entry point for scripts.curriculum.evidence: build-words and words-verify."""
+"""CLI entry point for scripts.curriculum.evidence: word stores, evidence packs, locks and excerpt reports."""
 
 from __future__ import annotations
 
@@ -31,7 +31,8 @@ def main(argv: list[str] | None = None) -> int:
             "  words-verify  Verify integrity of a level word store against sources and ledger\n"
             "  build-pack    Build a module evidence pack from a request YAML\n"
             "  pack-verify   Verify integrity of a module evidence pack against sources and lock\n"
-            "  lessons-lock  Generate, check, or diff the per-lesson evidence lock\n\n"
+            "  lessons-lock  Generate, check, or diff the per-lesson evidence lock\n"
+            "  excerpt-report  Report owned-excerpt course usage per source against its cap\n\n"
             "Examples:\n"
             "  .venv/bin/python -m scripts.curriculum.evidence build-words a1 --request req.yaml\n"
             "  .venv/bin/python -m scripts.curriculum.evidence words-verify a1\n"
@@ -39,7 +40,8 @@ def main(argv: list[str] | None = None) -> int:
             "  .venv/bin/python -m scripts.curriculum.evidence pack-verify a1 alphabet\n"
             "  .venv/bin/python -m scripts.curriculum.evidence lessons-lock a1 alphabet --write\n"
             "  .venv/bin/python -m scripts.curriculum.evidence lessons-lock a1 alphabet\n"
-            "  .venv/bin/python -m scripts.curriculum.evidence lessons-lock a1 --all --diff origin/main\n\n"
+            "  .venv/bin/python -m scripts.curriculum.evidence lessons-lock a1 --all --diff origin/main\n"
+            "  .venv/bin/python -m scripts.curriculum.evidence excerpt-report --json\n\n"
             "Outcome Codes:\n"
             f"{codes.help_text()}\n"
         ),
@@ -59,6 +61,8 @@ def main(argv: list[str] | None = None) -> int:
             "pack_verify",
             "lessons-lock",
             "lessons_lock",
+            "excerpt-report",
+            "excerpt_report",
         ],
         help="Command to run",
     )
@@ -85,6 +89,8 @@ def main(argv: list[str] | None = None) -> int:
         return verify.main_pack(rest)
     elif cmd in {"lessons-lock", "lessons_lock"}:
         return lesson_lock.main(rest)
+    elif cmd in {"excerpt-report", "excerpt_report"}:
+        return verify.main_excerpt_report(rest)
     else:
         parser.print_help()
         return 2

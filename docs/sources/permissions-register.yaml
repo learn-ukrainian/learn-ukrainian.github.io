@@ -1790,8 +1790,10 @@ sources:
   - internal
   - site
   appears_note: >-
-    Public learner pages (lexicon and word cards) may quote her example sentences and glosses with visible
-    credit to Anna Ohoiko and the book title, linked to her work where possible. Her teaching content is never
+    Public learner pages (lexicon, word cards and fresh-build lessons) may quote her example sentences and
+    glosses with visible credit to Anna Ohoiko and the book title, linked to her work where possible. Lessons
+    quote only excerpts that docs/l2-uk-direct/textbook-selection.yaml admits one by one as an example
+    sentence or gloss, within its per-excerpt, per-lesson and course-wide caps (#10106). Her teaching content is never
     republished as our own. We learn from her teaching methods as from any other teacher and author
     our own curriculum, following docs/best-practices/ulp-presentation-pattern.md.
   stored_in:

@@ -36,6 +36,10 @@ PUBLICATION_REGISTRY_UNREADABLE = "publication_registry_unreadable"
 OWNED_QUOTE_REFUSED = "owned_quote_refused"
 PRIVATE_CITATION_REFUSED = "private_citation_refused"
 OWNED_RIGHTS_UNREADABLE = "owned_rights_unreadable"
+EXCERPT_LESSON_BUDGET = "excerpt_lesson_budget"
+EXCERPT_COURSE_BUDGET = "excerpt_course_budget"
+EXCERPT_DENOMINATOR_DRIFT = "excerpt_denominator_drift"
+EXCERPT_USAGE_UNRESOLVED = "excerpt_usage_unresolved"
 ERROR_MISMATCH = "error_mismatch"
 STANDARD_MISMATCH = "standard_mismatch"
 WORDS_FIELD_FORBIDDEN = "words_field_forbidden"
@@ -78,9 +82,13 @@ DESCRIPTIONS = {
     PUBLICATION_ATTRIBUTION: "gap: quote lacks the required source attribution",
     PUBLICATION_PLAN_UNRESOLVED: "failure: cannot resolve the plan for publication checks",
     PUBLICATION_REGISTRY_UNREADABLE: "failure: cannot read or parse the publication registry",
-    OWNED_QUOTE_REFUSED: "failure: owned reference text cannot be published",
+    OWNED_QUOTE_REFUSED: "failure: owned reference text is not a registry-admitted example sentence or gloss",
     PRIVATE_CITATION_REFUSED: "failure: private-permission sources cannot be cited",
     OWNED_RIGHTS_UNREADABLE: "failure: cannot read or validate the owned-source rights record",
+    EXCERPT_LESSON_BUDGET: "failure: a lesson prints more owned excerpts or characters than its registry budget",
+    EXCERPT_COURSE_BUDGET: "failure: owned excerpts exceed a source's or logical unit's course-wide cap",
+    EXCERPT_DENOMINATOR_DRIFT: "failure: a registry excerpt denominator differs from the canonical source sections",
+    EXCERPT_USAGE_UNRESOLVED: "failure: course-wide owned-excerpt usage cannot be read, so the caps cannot be proved",
     ERROR_MISMATCH: "failure: error row differs from source",
     STANDARD_MISMATCH: "failure: standard text or file hash differs from source",
     WORDS_FIELD_FORBIDDEN: "failure: pack contains forbidden words field",

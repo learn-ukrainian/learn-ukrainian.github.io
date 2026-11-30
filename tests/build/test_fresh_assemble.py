@@ -2192,7 +2192,7 @@ def test_true_false_boolean_answer_and_correct_produce_no_answer_units_and_rende
     "file,expected",
     [
         ("1-klas-bukvar-zaharijchuk-2025-1", "Захарійчук, «Українська мова. Буквар», 1 клас, ч. 1, 2025, с. 12"),
-        ("ulp-1-00-lesson-notes", "Ukrainian Lessons Podcast — Анна Огойко"),
+        ("ulp-1-00-lesson-notes", "Anna Ohoiko, «Ukrainian Lessons Podcast, Season 1 lesson notes»"),
         ("anna-ohoiko-500-verbs", "Anna Ohoiko — 500+ Ukrainian Verbs: Conjugation and Examples of Use"),
         ("9-klas-tekhnolohiyi-bilenko-2026", None),
         ("uni-unregistered", None),

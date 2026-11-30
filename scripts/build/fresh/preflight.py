@@ -4,7 +4,8 @@ Before any paid writer call, verifies availability of evidence records:
 - for each step's needs:
   * example: EX- record exists with right kind ('example') and locked bytes
   * quote: T- record exists and the source registry permits this excerpt
-    with its required attribution; its bytes, and those of a quote an activity
+    with its required attribution; an owned attributed excerpt (#10106) also stays
+    inside its lesson budget and the combined-tree course caps; its bytes, and those of a quote an activity
     focus declares as its host, carry no private-use code point,
     no non-Cyrillic symbol in a transcription bracket, no web-address watermark
     and no word that is neither a word-store spelling nor a VESUM form
@@ -134,6 +135,38 @@ def _quote_byte_gaps(
             detail = f"{quote_bytes.NOT_IN_VESUM}: quote {rid} prints {', '.join(map(repr, words))}"
             gaps.append(Gap(step=quote_records[rid], need="quote_bytes", detail=detail))
     return gaps
+
+
+def _excerpt_budget_gaps(
+    plan_entry: dict[str, Any],
+    pack_records: dict[str, dict[str, Any]],
+    record_list_map: dict[str, str],
+    source_registry: dict[str, Any] | None,
+    first_step_id: str,
+    *,
+    module: str,
+    repo_root: Path | None,
+) -> list[Gap]:
+    """Lesson and course caps on owned excerpts, as publication_right gaps (refusals are reported per step)."""
+    texts = {rid: rec for rid, rec in pack_records.items() if record_list_map.get(rid) == "texts"}
+    occurrences = publication.plan_occurrences({"lessons": [plan_entry]})
+    try:
+        registry = publication.load_registry() if source_registry is None else source_registry
+    except ValueError:
+        return []  # the per-quote check above already reports the unreadable registry
+    usages, refused = publication.measure(module, occurrences, texts, registry)
+    quoted = publication.quoted_records({"lessons": [plan_entry]})
+    # Recap-only prints; quote-need prints were checked per step above.
+    gaps = [
+        Gap(step=step, need="publication_right", detail=message) for step, ref, message in refused if ref not in quoted
+    ]
+    if not usages:
+        return gaps
+    details = publication.lesson_budget_errors(usages)
+    details += publication.course_errors(
+        usages, registry=registry, replaces=(module, usages[0].lesson), repo_root=repo_root
+    )
+    return gaps + [Gap(step=usages[0].step or first_step_id, need="publication_right", detail=d) for d in details]
 
 
 def preflight_lesson(
@@ -336,6 +369,19 @@ def preflight_lesson(
                                         detail=f"word_store: cited paradigm form {pending_form.get('form')!r} ({p_tag}) in {wid} has pending stress",
                                     )
                                 )
+
+    # 4a. Owned attributed excerpts (#10106): the lesson's prints against its registry budget and the
+    # combined-tree course caps (this lesson replaces its own on-disk counterpart; nothing counts twice).
+    if pack is not None:
+        gaps += _excerpt_budget_gaps(
+            plan_entry,
+            pack_records,
+            record_list_map,
+            source_registry,
+            first_step_id,
+            module=f"{level}/{slug}" if level and slug else "preflight",
+            repo_root=repo_root,
+        )
 
     # 4b. Quote bytes the engine would print verbatim (#9487 C12): the quotes steps need and the quotes an activity
     # focus declares as its host (plan-validate C12 reads the same hosts), at the step whose practice links it.
