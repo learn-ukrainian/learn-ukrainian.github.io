@@ -1280,3 +1280,61 @@ def test_gloss_gate_word_store_load_failure_is_one_infrastructure_error(
     assert result["errors"][0].startswith(codes.SOURCE_UNAVAILABLE + ":")
     assert "word-store gloss gate" in result["errors"][0]
     assert not any(codes.GLOSS_MISSING in error for error in result["errors"])
+
+
+@pytest.mark.parametrize(
+    "case,code",
+    [
+        ("within_budget", None),
+        ("repeated_over_lesson_budget", "excerpt_lesson_budget"),
+        ("private_transcript", "owned_quote_refused"),
+        ("inflated_denominator", "excerpt_denominator_drift"),
+    ],
+)
+def test_pack_verify_owned_excerpt_budget_and_private_refusal(
+    synthetic_sources, synthetic_standard, synthetic_word_store, tmp_path, monkeypatch, case, code
+):
+    """#10106: an admitted synthetic gloss prints within budget; overage, private kinds and drift refuse."""
+    file = "owned-oho-a1-transcripts" if case == "private_transcript" else "ulp-1-00-lesson-notes"
+    chunk_id = f"{file}_l0001_w001"
+    section = "synthetic lead synthetic-first middle text synthetic-last synthetic tail " + "f" * 5000
+    with sqlite3.connect(synthetic_sources) as conn:
+        conn.execute("UPDATE textbooks SET source_file=?, chunk_id=? WHERE chunk_id='chunk-1'", (file, chunk_id))
+        conn.execute("UPDATE textbook_sections SET source_file=?, full_text=? WHERE section_id=10", (file, section))
+    built = _build(synthetic_sources, synthetic_standard, synthetic_word_store, _text_request(tmp_path, chunk_id))
+    quote = built["pack"]["texts"][0]["quote"]
+    registry = publication.load_registry()
+    right = registry[file]["publish"]
+    right["canonical_chars"] = len(section) + (1 if case == "inflated_denominator" else 0)
+    if case != "private_transcript":
+        right["admitted_excerpts"] = [
+            {
+                "chunk_id": chunk_id,
+                "sha256": hashlib.sha256(quote.encode("utf-8")).hexdigest(),
+                "kind": "gloss",
+                "unit": 10,
+                "unit_chars": len(section),
+            }
+        ]
+    registry_path = tmp_path / "registry.yaml"
+    registry_path.write_text(yaml.safe_dump({"sources": registry}, allow_unicode=True), encoding="utf-8")
+    monkeypatch.setattr(publication, "REGISTRY_PATH", registry_path)
+    course = tmp_path / "course"
+    (course / "site/src/data").mkdir(parents=True)
+    (course / "site/src/data/lexicon-sentence-inventory.json").write_text('{"rows": []}')
+    (course / "site/src/data/lexicon-daily-pool.json").write_text("[]")
+    monkeypatch.setattr(publication, "REPO_ROOT", course)
+    steps = [{"id": f"s{n}", "needs": ["quote"], "evidence": ["T-001"]} for n in (1, 2, 3)]
+    plan_dir = tmp_path / "plans"
+    plan_dir.mkdir()
+    plan = {"lessons": [{"n": 1, "steps": steps if case == "repeated_over_lesson_budget" else steps[:1]}]}
+    (plan_dir / "test-mod.yaml").write_text(yaml.safe_dump(plan))
+    with sources.Sources(sources_db=synthetic_sources, standard_path=synthetic_standard) as src:
+        result = verify.verify_pack(
+            "a1", "test-mod", evidence_dir=synthetic_word_store, plans_dir=plan_dir, sources_instance=src, offline=True
+        )
+    if code is None:
+        assert result["status"] == "ok", result["errors"]
+    else:
+        assert result["status"] == "failed"
+        assert any(error.startswith(code + ":") for error in result["errors"]), result["errors"]

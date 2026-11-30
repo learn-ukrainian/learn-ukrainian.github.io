@@ -988,6 +988,13 @@ def assemble_expanded_document(
             break
     if not lesson_entry:
         raise AssemblerError("lesson_not_found", f"lesson {lesson_n} not found in plan")
+    texts = {record["id"]: record for record in pack.get("texts") or [] if isinstance(record, dict) and "id" in record}
+    try:
+        excerpt_errors = publication.printed_excerpt_errors(draft, lesson_entry, texts)
+    except ValueError as exc:
+        raise AssemblerError(str(exc).split(":", 1)[0], str(exc), layer="pack") from exc
+    if excerpt_errors:
+        raise AssemblerError(publication.codes.EXCERPT_LESSON_BUDGET, excerpt_errors[0], layer="writer")
 
     planned_tasks = {step["id"]: step["task"] for step in lesson_entry.get("steps", []) if "task" in step} if level == "a1" else {}
     if planned_tasks and [step.get("id") for step in draft.get("steps", [])] != [step["id"] for step in lesson_entry["steps"]]:
