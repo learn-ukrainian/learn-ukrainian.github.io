@@ -5512,9 +5512,9 @@ sources:
       admitted_excerpts: []
     title: null
     resource_credit:
-      title: "Oho! Ukrainian Grammar & Workbook A1"
+      title: "Ого! Ukrainian Grammar & Workbook. Level A1"
       author: Anna Ohoiko
-      url: https://www.ukrainianlessons.com/
+      url: https://www.ukrainianlessons.com/oho-a1/
 
   owned-oho-a1-transcripts:
     kind: textbook
@@ -5534,9 +5534,9 @@ sources:
       admitted_excerpts: []
     title: null
     resource_credit:
-      title: "Oho! A1 — Transcripts"
+      title: "Ого! Ukrainian Grammar & Workbook. Level A1 — Transcripts"
       author: Anna Ohoiko
-      url: https://www.ukrainianlessons.com/
+      url: https://www.ukrainianlessons.com/oho-a1/
 
   owned-ulp-charts:
     kind: textbook
@@ -5557,7 +5557,7 @@ sources:
     title: null
     resource_credit:
       title: "Ukrainian Lessons charts (adjectives; verbs of motion with prefixes)"
-      author: Anna Ohoiko
+      author: Anna Ohoiko, Kateryna Smuk
       url: https://www.ukrainianlessons.com/
 
   owned-fmu-1-premium:
@@ -5599,8 +5599,8 @@ sources:
     title: null
     resource_credit:
       title: "Як іноземці козака рятували"
-      author: Anna Ohoiko
-      url: https://www.ukrainianlessons.com/
+      author: Natalia Pendiur
+      url: https://www.ukrainianlessons.com/cossack/
 
   anna-ohoiko-1000-words-2nd-ed:
     kind: textbook
