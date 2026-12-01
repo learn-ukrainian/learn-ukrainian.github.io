@@ -809,6 +809,7 @@ def test_multi_candidate_field_without_judgment_is_held_pending(result):
     ("set", "judgment_candidate_set_changed"),
     ("evidence", "judgment_evidence_changed"),
     ("batch", "judgment_batch_malformed"),
+    ("null_file", "judgment_batch_malformed"),
 ])
 def test_judgment_expected_text_differing_from_store_refuses(world, result, tmp_path, damage, reason):
     """Defect class: judgment drift accepted silently. A judgment whose copied text differs from the store, that
@@ -826,6 +827,9 @@ def test_judgment_expected_text_differing_from_store_refuses(world, result, tmp_
     if damage == "batch":
         judgments = False  # a falsy malformed batch is refused, never read as "no judgments"
     with pytest.raises(wa.JudgmentRefusal) as refused:
+        if damage == "null_file":  # a supplied file holding JSON null is malformed, not an omitted batch
+            (tmp_path / "null.json").write_text("null")
+            wa.load_judgments(tmp_path / "null.json")
         wa.build(make_inputs(world, tmp_path / "judged", judgments=judgments))
     assert refused.value.reason == reason
 

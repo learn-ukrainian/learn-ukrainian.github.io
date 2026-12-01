@@ -1078,9 +1078,12 @@ def load_judgments(path: Path | None):
     if path is None:
         return empty_judgments()
     try:
-        return foundation.load(path)
+        doc = foundation.load(path)
     except (UnicodeDecodeError, ValueError, RecursionError):  # JSON syntax, encoding, depth, duplicate keys
         raise JudgmentRefusal("judgment_batch_malformed") from None
+    if doc is None:  # a supplied file holding `null` is malformed, never "no batch"
+        raise JudgmentRefusal("judgment_batch_malformed")
+    return doc
 
 
 def judgment_index(doc: dict) -> dict[tuple[str, str], dict]:
