@@ -187,3 +187,101 @@ The [January 2026 sovereign-LLM announcement](https://digitalstate.gov.ua/news/g
 - `#1341` stays metadata-first for `middle_ukrainian` and `old_east_slavic`. The best dense result is still only `0.50` / `0.30`, and both dedicated rerankers leave archaic FTS5 candidate recall at `0.10` / `0.10`.
 - Dedicated rerankers are worth considering only as T1-T2 precision layers on top of a stronger candidate generator. They are not a rescue path for archaic retrieval.
 - `Qwen3-Embedding-0.6B` stays deferred unless a future follow-up ticket funds CPU or smaller-batch execution for a new decision need. The completed matrix already resolved the current embedder and architecture choices without it.
+
+## 2026-12-01 retrieval benchmark
+
+Keep FTS5 for lexical search and retain metadata-first routing for historical
+sources. Evaluate BGE-M3 as an additional candidate generator for Middle
+Ukrainian first. On the shared pool it raised Recall@10 from 0.333 to 0.583 and
+nDCG@10 from 0.279 to 0.361. Reranking the FTS5 candidates reached 0.383 and
+0.289, and fusing FTS5 with BGE-M3 reached 0.517 and 0.330. Old East Slavic also
+gained recall with dense BGE-M3, but it reached only 0.300. Modern's label
+coverage and provenance warrant a larger human-labeled comparison before
+changing retrieval there.
+
+### Shared-pool scores
+
+Each cell gives Recall@10 / nDCG@10, averaged over the ten original queries in
+that tier. The benchmark scores against the original relevance lists, including
+labels missing from the source snapshot. FTS5 uses BM25. The FTS5 fusion rows
+combine its top 50 candidates with each dense method's top 50 using reciprocal
+rank fusion with a rank constant of 60.
+
+| Method | Modern | Middle Ukrainian | Old East Slavic |
+|---|---:|---:|---:|
+| FTS5 | 0.167 / 0.160 | 0.333 / 0.279 | 0.100 / 0.100 |
+| FTS5 + BGE reranker | 0.167 / 0.200 | 0.383 / 0.289 | 0.100 / 0.100 |
+| BGE-M3 dense | 0.200 / 0.220 | 0.583 / 0.361 | 0.300 / 0.269 |
+| Granite dense | 0.167 / 0.153 | 0.300 / 0.226 | 0.200 / 0.150 |
+| Harrier dense | 0.200 / 0.187 | 0.567 / 0.284 | 0.150 / 0.139 |
+| FTS5 + BGE-M3 dense, reciprocal rank fusion | 0.200 / 0.214 | 0.517 / 0.330 | 0.300 / 0.192 |
+| FTS5 + Granite dense, reciprocal rank fusion | 0.167 / 0.167 | 0.417 / 0.271 | 0.200 / 0.148 |
+| FTS5 + Harrier dense, reciprocal rank fusion | 0.233 / 0.209 | 0.467 / 0.295 | 0.200 / 0.137 |
+| BGE-M3 dense + BGE-M3 sparse, reciprocal rank fusion | 0.233 / 0.288 | 0.483 / 0.314 | 0.150 / 0.131 |
+
+BGE-M3 led the dense models on the 21 human-curated queries pooled across
+tiers, at 0.421 Recall@10 and 0.300 nDCG@10. Harrier was closest on Middle
+Ukrainian recall among the dense challengers (0.567), with lower nDCG@10
+(0.284). Both variants that reached 0.233 Modern recall gave up Middle
+Ukrainian and Old East Slavic recall compared with dense BGE-M3.
+
+### Coverage and full-tier FTS5
+
+| Tier | Evaluated passages | Distinct evaluated chunk IDs | Available / original label IDs | Queries with zero available labels | Recall@10 ceiling | Shared-pool FTS5 top-50 recall | Full-tier FTS5 top-50 recall |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Modern | 396 | 396 | 12 / 30 | 2 | 0.400 | 0.200 | 0.100 |
+| Middle Ukrainian | 393 | 393 | 9 / 9 | 0 | 1.000 | 0.467 | 0.200 |
+| Old East Slavic | 394 | 393 | 9 / 12 | 1 | 0.800 | 0.100 | 0.100 |
+
+The recall ceiling averages the fraction of labels available for each query,
+so it can differ from the tier's aggregate label coverage. The April Modern
+BGE-M3 recall of 1.000 is unattainable on this snapshot. Nine of the ten Modern
+queries also use BGE-generated labels. Treat April as a historical result and
+compare methods within the December snapshot.
+
+The reranker can only recover labels in the FTS5 top 50. It reached that
+candidate ceiling on Old East Slavic and improved the ordering on Modern
+without recovering more labels at rank ten. In the separate full-tier FTS5 run,
+Modern scored 0.000 / 0.000, Middle Ukrainian 0.100 / 0.042, and Old East Slavic
+0.100 / 0.100. The full-tier pools were 54,127, 19,590, and 10,202 passages,
+respectively. The dense and fusion methods were measured on the shared pools.
+
+### Run and model revisions
+
+The run targeted 1,000 randomly sampled passages per tier with seed 42. The
+first BGE-M3 attempt exceeded the eight-process-thread limit at 13 threads and
+was excluded. With the revised CPU thread settings, BGE-M3 reached 384
+passages per tier before the runtime guard stopped sampling. The other
+embedders used that prefix, and every shared-pool method included the available
+labeled passages. Rankings count a chunk ID once.
+
+The model runs used CPU inference in float32 with a 512-token limit, three
+PyTorch math threads, an eight-process-thread limit, and a 12 GiB process
+address-space limit. The log recorded a peak of seven process threads for each
+embedder and the reranker. The runner allowed up to 90 minutes per inference
+phase. The two open-weight challengers came from the MTEB model listings. Those
+listings informed candidate selection. The scores above come from our queries
+and sources. [Granite on MTEB](https://leaderboard.mteb.org/models/ibm-granite/granite-embedding-311m-multilingual-r2),
+[Harrier on MTEB](https://leaderboard.mteb.org/models/microsoft/harrier-oss-v1-270m).
+
+| Model ID | Pinned revision |
+|---|---|
+| `BAAI/bge-m3` | `5617a9f61b028005a4858fdac845db406aefb181` |
+| `ibm-granite/granite-embedding-311m-multilingual-r2` | `44399559930365213510b1ee2eb15ded83374f0e` |
+| `microsoft/harrier-oss-v1-270m` | `31de22b673913c7d658c0f03f792d77c2dcf8ebd` |
+| `BAAI/bge-reranker-v2-m3` | `953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e` |
+
+- Harness commit `40b37bc248a922e86a1c1400671c2a086fadc624`
+- Frozen queries SHA-256 `b477f1c4e0f3dd326f9072181329c1f185d335e787a6ac8cc07d7b55c012331c`
+- Source snapshot SHA-256 `260213072fe896b83720394965cd783b58e8486a0002af85f450b81d429fc8a5`
+- Runner SHA-256 `752474b13886f01422a442bf6b2ddedc28fa4a59221be42c2e4c26fc4999deae`
+- Run log SHA-256 `2a75a746cd3aa85ba857235c585c4852398ca5a2419f56b26c574d50b143d330`
+- Raw results SHA-256 `a4cac8b728462b7323f002b1a4d62cb463fb868bdb8391cc4c621032a2c3e8eb`
+
+The [results JSON](../../../scripts/rag/benchmark_results.json) retains the
+April rows and records the December scores, software versions, and pool
+fingerprints under `2026-12-01`. The two runs used different source snapshots
+and sample sizes. The December comparison measures relevance on the shared
+pools. A move to pgvector has no demonstrated relevance benefit under identical
+vectors, scoring, and search exactness. A storage decision needs production
+latency and scale measurements.

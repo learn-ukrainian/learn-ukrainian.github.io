@@ -412,5 +412,431 @@
     "peak_rss_mb": 2415.890625,
     "encode_time_s": 246.0090570449829,
     "mps_memory_mb": 1196.950439453125
+  },
+  "2026-12-01": {
+    "date": "2026-12-01",
+    "harness_commit": "40b37bc248a922e86a1c1400671c2a086fadc624",
+    "query_sha256": "b477f1c4e0f3dd326f9072181329c1f185d335e787a6ac8cc07d7b55c012331c",
+    "source_snapshot_sha256": "260213072fe896b83720394965cd783b58e8486a0002af85f450b81d429fc8a5",
+    "sqlite_version": "3.53.1",
+    "python_version": "3.14.10",
+    "versions": {
+      "lu-machinery": "0.1.88",
+      "torch": "2.13.0+cpu",
+      "FlagEmbedding": "1.4.0",
+      "sentence-transformers": "5.6.1",
+      "transformers": "5.14.1",
+      "numpy": "2.5.5",
+      "huggingface-hub": "1.29.0"
+    },
+    "sample_seed": 42,
+    "requested_sample_size": 1000,
+    "sample_size": 384,
+    "max_torch_threads": 3,
+    "max_address_space_bytes": 12884901888,
+    "corpus": {
+      "old_east_slavic": {
+        "queries": 10,
+        "auto_populated_queries": 0,
+        "full_tier_size": 10202,
+        "sampled_passages": 1000,
+        "added_label_rows": 10,
+        "label_ids": 12,
+        "available_label_ids": 9,
+        "queries_with_no_available_label": 1,
+        "label_recall_ceiling_at_10": 0.8,
+        "evaluated_passages": 394,
+        "distinct_chunk_ids": 393,
+        "pool_sha256": "53aefbf84df231ff6e88d7490f6991f55ccdbd5be8e75386af4d367989dea56e"
+      },
+      "middle_ukrainian": {
+        "queries": 10,
+        "auto_populated_queries": 0,
+        "full_tier_size": 19590,
+        "sampled_passages": 1000,
+        "added_label_rows": 9,
+        "label_ids": 9,
+        "available_label_ids": 9,
+        "queries_with_no_available_label": 0,
+        "label_recall_ceiling_at_10": 1.0,
+        "evaluated_passages": 393,
+        "distinct_chunk_ids": 393,
+        "pool_sha256": "f57a8916480702c754d0684362ecd7776fbda86174bbabf4e77cf23adc41aaab"
+      },
+      "modern": {
+        "queries": 10,
+        "auto_populated_queries": 9,
+        "full_tier_size": 54127,
+        "sampled_passages": 1000,
+        "added_label_rows": 12,
+        "label_ids": 30,
+        "available_label_ids": 12,
+        "queries_with_no_available_label": 2,
+        "label_recall_ceiling_at_10": 0.4,
+        "evaluated_passages": 396,
+        "distinct_chunk_ids": 396,
+        "pool_sha256": "0ab7b5aca1fb8a6f8470252dad88c6774e760dc78c77bdfeab848bb2b86deeee"
+      }
+    },
+    "human_curated_query_counts": {
+      "old_east_slavic": 10,
+      "middle_ukrainian": 10,
+      "modern": 1
+    },
+    "candidate_ceilings": {
+      "old_east_slavic": {
+        "fts5_top_50_recall": 0.1,
+        "fts5_full_tier_top_50_recall": 0.1
+      },
+      "middle_ukrainian": {
+        "fts5_top_50_recall": 0.4666666666666667,
+        "fts5_full_tier_top_50_recall": 0.2
+      },
+      "modern": {
+        "fts5_top_50_recall": 0.2,
+        "fts5_full_tier_top_50_recall": 0.1
+      }
+    },
+    "results": {
+      "bge-m3": {
+        "status": "complete",
+        "sample_size": 384,
+        "metrics": {
+          "overall": {
+            "recall@10": 0.3611111111111111,
+            "ndcg@10": 0.28366670285863027
+          },
+          "by_period": {
+            "old_east_slavic": {
+              "recall@10": 0.3,
+              "ndcg@10": 0.26934264036172706
+            },
+            "middle_ukrainian": {
+              "recall@10": 0.5833333333333333,
+              "ndcg@10": 0.3614467335641091
+            },
+            "modern": {
+              "recall@10": 0.2,
+              "ndcg@10": 0.22021073465005472
+            }
+          },
+          "human_curated_only": {
+            "recall@10": 0.4206349206349206,
+            "ndcg@10": 0.3003758923456363
+          },
+          "auto_populated_count": 9,
+          "human_curated_count": 21
+        },
+        "peak_rss_mb": 3639.2578125,
+        "encode_time_s": 4509.331013493,
+        "model_id": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "max_tokens": 512,
+        "precision": "float32",
+        "encoded_sample_size": 384,
+        "observed_process_threads": 7
+      },
+      "bge-m3-dense-sparse-rrf": {
+        "status": "complete",
+        "sample_size": 384,
+        "metrics": {
+          "overall": {
+            "recall@10": 0.28888888888888886,
+            "ndcg@10": 0.24397801579687345
+          },
+          "by_period": {
+            "old_east_slavic": {
+              "recall@10": 0.15,
+              "ndcg@10": 0.1306573596382729
+            },
+            "middle_ukrainian": {
+              "recall@10": 0.4833333333333333,
+              "ndcg@10": 0.3135651973432448
+            },
+            "modern": {
+              "recall@10": 0.2333333333333333,
+              "ndcg@10": 0.2877114904091026
+            }
+          },
+          "human_curated_only": {
+            "recall@10": 0.30158730158730157,
+            "ndcg@10": 0.21153455094357984
+          },
+          "auto_populated_count": 9,
+          "human_curated_count": 21
+        },
+        "peak_rss_mb": 3639.2578125,
+        "encode_time_s": 4509.331013493,
+        "model_id": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "max_tokens": 512,
+        "precision": "float32",
+        "encoded_sample_size": 384,
+        "observed_process_threads": 7
+      },
+      "granite": {
+        "status": "complete",
+        "sample_size": 384,
+        "metrics": {
+          "overall": {
+            "recall@10": 0.2222222222222222,
+            "ndcg@10": 0.1765528437065468
+          },
+          "by_period": {
+            "old_east_slavic": {
+              "recall@10": 0.2,
+              "ndcg@10": 0.15
+            },
+            "middle_ukrainian": {
+              "recall@10": 0.3,
+              "ndcg@10": 0.22648549076313804
+            },
+            "modern": {
+              "recall@10": 0.16666666666666666,
+              "ndcg@10": 0.15317304035650242
+            }
+          },
+          "human_curated_only": {
+            "recall@10": 0.23809523809523808,
+            "ndcg@10": 0.17927880512530384
+          },
+          "auto_populated_count": 9,
+          "human_curated_count": 21
+        },
+        "peak_rss_mb": 2468.34765625,
+        "encode_time_s": 1159.348499964999,
+        "model_id": "ibm-granite/granite-embedding-311m-multilingual-r2",
+        "revision": "44399559930365213510b1ee2eb15ded83374f0e",
+        "max_tokens": 512,
+        "precision": "float32",
+        "encoded_sample_size": 384,
+        "observed_process_threads": 7
+      },
+      "harrier": {
+        "status": "complete",
+        "sample_size": 384,
+        "metrics": {
+          "overall": {
+            "recall@10": 0.3055555555555556,
+            "ndcg@10": 0.20310974225047784
+          },
+          "by_period": {
+            "old_east_slavic": {
+              "recall@10": 0.15,
+              "ndcg@10": 0.13868528072345415
+            },
+            "middle_ukrainian": {
+              "recall@10": 0.5666666666666667,
+              "ndcg@10": 0.28353609162794563
+            },
+            "modern": {
+              "recall@10": 0.2,
+              "ndcg@10": 0.1871078544000337
+            }
+          },
+          "human_curated_only": {
+            "recall@10": 0.3412698412698412,
+            "ndcg@10": 0.20105779635780943
+          },
+          "auto_populated_count": 9,
+          "human_curated_count": 21
+        },
+        "peak_rss_mb": 2448.62890625,
+        "encode_time_s": 1291.7657590390008,
+        "model_id": "microsoft/harrier-oss-v1-270m",
+        "revision": "31de22b673913c7d658c0f03f792d77c2dcf8ebd",
+        "max_tokens": 512,
+        "precision": "float32",
+        "encoded_sample_size": 384,
+        "observed_process_threads": 7
+      },
+      "fts5": {
+        "status": "complete",
+        "sample_size": 384,
+        "metrics": {
+          "overall": {
+            "recall@10": 0.19999999999999993,
+            "ndcg@10": 0.17963990234030508
+          },
+          "by_period": {
+            "old_east_slavic": {
+              "recall@10": 0.1,
+              "ndcg@10": 0.1
+            },
+            "middle_ukrainian": {
+              "recall@10": 0.3333333333333333,
+              "ndcg@10": 0.2785289905731023
+            },
+            "modern": {
+              "recall@10": 0.16666666666666666,
+              "ndcg@10": 0.1603907164478128
+            }
+          },
+          "human_curated_only": {
+            "recall@10": 0.20634920634920634,
+            "ndcg@10": 0.18025190027290586
+          },
+          "auto_populated_count": 9,
+          "human_curated_count": 21
+        }
+      },
+      "fts5-full-tier": {
+        "status": "complete",
+        "metrics": {
+          "overall": {
+            "recall@10": 0.06666666666666667,
+            "ndcg@10": 0.047392446984962144
+          },
+          "by_period": {
+            "old_east_slavic": {
+              "recall@10": 0.1,
+              "ndcg@10": 0.1
+            },
+            "middle_ukrainian": {
+              "recall@10": 0.1,
+              "ndcg@10": 0.04217734095488644
+            },
+            "modern": {
+              "recall@10": 0.0,
+              "ndcg@10": 0.0
+            }
+          },
+          "human_curated_only": {
+            "recall@10": 0.09523809523809523,
+            "ndcg@10": 0.06770349569280307
+          },
+          "auto_populated_count": 9,
+          "human_curated_count": 21
+        }
+      },
+      "fts5-bge-reranker": {
+        "status": "complete",
+        "sample_size": 384,
+        "metrics": {
+          "overall": {
+            "recall@10": 0.21666666666666662,
+            "ndcg@10": 0.1964570986897958
+          },
+          "by_period": {
+            "old_east_slavic": {
+              "recall@10": 0.1,
+              "ndcg@10": 0.1
+            },
+            "middle_ukrainian": {
+              "recall@10": 0.3833333333333333,
+              "ndcg@10": 0.2893712960693874
+            },
+            "modern": {
+              "recall@10": 0.16666666666666666,
+              "ndcg@10": 0.19999999999999998
+            }
+          },
+          "human_curated_only": {
+            "recall@10": 0.23015873015873015,
+            "ndcg@10": 0.18541490289018445
+          },
+          "auto_populated_count": 9,
+          "human_curated_count": 21
+        },
+        "peak_rss_mb": 3495.11328125,
+        "encode_time_s": 1855.647378665999,
+        "model_id": "BAAI/bge-reranker-v2-m3",
+        "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+        "max_tokens": 512,
+        "precision": "float32",
+        "observed_process_threads": 7
+      },
+      "fts5-bge-m3-rrf": {
+        "status": "complete",
+        "sample_size": 384,
+        "metrics": {
+          "overall": {
+            "recall@10": 0.3388888888888889,
+            "ndcg@10": 0.24541164972208132
+          },
+          "by_period": {
+            "old_east_slavic": {
+              "recall@10": 0.3,
+              "ndcg@10": 0.19240556697485373
+            },
+            "middle_ukrainian": {
+              "recall@10": 0.5166666666666666,
+              "ndcg@10": 0.32970268490540733
+            },
+            "modern": {
+              "recall@10": 0.2,
+              "ndcg@10": 0.2141266972859829
+            }
+          },
+          "human_curated_only": {
+            "recall@10": 0.38888888888888884,
+            "ndcg@10": 0.2486229770858386
+          },
+          "auto_populated_count": 9,
+          "human_curated_count": 21
+        }
+      },
+      "fts5-granite-rrf": {
+        "status": "complete",
+        "sample_size": 384,
+        "metrics": {
+          "overall": {
+            "recall@10": 0.26111111111111107,
+            "ndcg@10": 0.19531093234594346
+          },
+          "by_period": {
+            "old_east_slavic": {
+              "recall@10": 0.2,
+              "ndcg@10": 0.14824755593907551
+            },
+            "middle_ukrainian": {
+              "recall@10": 0.41666666666666663,
+              "ndcg@10": 0.27054663384642447
+            },
+            "modern": {
+              "recall@10": 0.16666666666666666,
+              "ndcg@10": 0.16713860725233037
+            }
+          },
+          "human_curated_only": {
+            "recall@10": 0.2936507936507936,
+            "ndcg@10": 0.1994258046597619
+          },
+          "auto_populated_count": 9,
+          "human_curated_count": 21
+        }
+      },
+      "fts5-harrier-rrf": {
+        "status": "complete",
+        "sample_size": 384,
+        "metrics": {
+          "overall": {
+            "recall@10": 0.3,
+            "ndcg@10": 0.21360092343667741
+          },
+          "by_period": {
+            "old_east_slavic": {
+              "recall@10": 0.2,
+              "ndcg@10": 0.13706656904013187
+            },
+            "middle_ukrainian": {
+              "recall@10": 0.4666666666666666,
+              "ndcg@10": 0.29491926103131993
+            },
+            "modern": {
+              "recall@10": 0.2333333333333333,
+              "ndcg@10": 0.20881694023858036
+            }
+          },
+          "human_curated_only": {
+            "recall@10": 0.31746031746031744,
+            "ndcg@10": 0.20570753812926276
+          },
+          "auto_populated_count": 9,
+          "human_curated_count": 21
+        }
+      }
+    },
+    "skipped_methods": {}
   }
 }
