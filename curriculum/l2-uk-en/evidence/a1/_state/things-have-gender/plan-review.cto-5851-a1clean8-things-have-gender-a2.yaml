@@ -1,0 +1,111 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: cto-5851-a1clean8-things-have-gender-a2
+  attempt_id: cto-5851-a1clean8-things-have-gender-a2
+  manifest_sha256: 7472c2185798d59f3ccc3fff43ac9ca84e5eafc06162ccf2062ab5efe2cfdb37
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "a70b2c2479814e3b234a5871f205066572799ad924701cbe8a1e7e9516c355cd"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-1
+  - F-4
+  activities:
+  - F-2
+  - F-3
+  evidence_fit: clean
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 2
+    step: s1
+    quote: Give the textbook a recognisable course cover
+  dimension: learner_fit
+  severity: MINOR
+  claim: 'Lesson 2 adds книга (W-241, PULS A2 per query_cefr_level rr-41f68d4af2997b40c6e5)
+    as ''a book'' with ''a different cover''. The learner already has книжка (W-204,
+    A1) for ''book'' from lesson 1, and both pack records gloss it as ''book''. The
+    plan never tells the writer how the two words relate. СУМ-20 (mirror, query_sum20
+    rr-a1efcb4ca2cf432bb828) defines книга sense 1 through книжка, as a large or important
+    book. A learner shown a second book cover with a new label will either think the
+    two words name different kinds of object or have no basis for choosing between
+    them. Add one teach clause: both words name a book and are both feminine; книжка
+    is the everyday word, and книга suits a large or important book. The arc owns
+    both lemmas at this position, so this asks for no removal.'
+  evidence:
+    receipt: rr-a1efcb4ca2cf432bb828
+  expected: Велика обсягом або важлива за змістом книжка (у 1 знач.)
+- id: F-2
+  status: active
+  locations:
+  - lesson: 3
+    activity: a2
+    quote: Match each owner-and-object context to its complete sourced singular label.
+  dimension: activity
+  severity: MINOR
+  claim: 'Lesson 3 has the heaviest new grammar in the module: nine agreeing forms
+    of наш, ваш and їхній, plus the polite-versus-plural ваш distinction. Its only
+    workbook check is one match-up, where the last pairs can be solved by elimination.
+    Lessons 2 and 4, with lighter loads, each get a quiz and a match-up. Across the
+    module every workbook operation is selection: match three times, choose twice,
+    sort once. There is no find-and-fix and no form production before the recap. The
+    corpus model practises this paradigm by having the learner put the possessive
+    into the needed form (search_text rr-f1b1ae158a1929d5be8f, Litvinova grade 6 p.
+    260, вправа 521). Add a lesson 3 workbook quiz with store-generated choices of
+    наш/наша/наше, ваш/ваша/ваше and їхній/їхня/їхнє, or a find-and-fix of wrong agreement,
+    the R-19 model. This would also stop match-up from carrying the module''s last
+    three workbooks.'
+  evidence:
+    receipt: rr-f1b1ae158a1929d5be8f
+  expected: 'Зразок: (мій) електронна адреса — моя електронна'
+- id: F-3
+  status: active
+  locations:
+  - lesson: 5
+    step: s1
+    quote: Include a his or her label
+  dimension: activity
+  severity: MINOR
+  claim: The recap task requires a his or her label, and two of its success criteria
+    test that його and її keep their form. Yet the task's learner_reads list for T-702
+    gives only the fifteen agreeing forms and leaves out його and її. Those two forms
+    sit in the same T-702 matrix row (search_text rr-db32b5c66c08731046b1, chunk s0264).
+    The permitted learner print therefore lacks the forms the task requires and the
+    criteria check. Add його and її to the recap's learner_reads so the print matches
+    the task.
+  evidence:
+    receipt: rr-db32b5c66c08731046b1
+  expected: вона його, її вони їхній, їхня,
+- id: F-4
+  status: active
+  locations:
+  - lesson: 1
+    field: rationale
+    quote: dictionary records settle it
+  dimension: learner_fit
+  severity: MINOR
+  claim: Lesson 1's rationale says an ending is only a clue and dictionary records
+    settle gender. However, all six singular nouns it sorts follow the expected endings,
+    so the learner never sees a case where the clue fails. The learner already knows
+    ніч (W-220, core at position 2, PULS A1 per query_cefr_level rr-58a40ea8f5ae620429a8).
+    It is feminine and ends in a consonant (VESUM verify_words rr-f9a2b347a7792c13128d),
+    and recycling it in the lesson 1 sort would demonstrate the rationale's own point.
+    The module also recycles none of the people words from positions 3–4 (the plan-validate
+    note reports 86 of 90 earlier core records unrecycled). Lesson 4 needs two named
+    owners for його and її, and known pairs such as брат and сестра or студент and
+    студентка would recycle that vocabulary at no new cost.
+  evidence:
+    receipt: rr-f9a2b347a7792c13128d
