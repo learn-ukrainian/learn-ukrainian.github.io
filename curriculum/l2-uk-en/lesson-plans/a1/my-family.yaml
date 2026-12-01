@@ -3,7 +3,7 @@ module: my-family
 level: a1
 sequence: 4
 slug: my-family
-version: '6.0'
+version: '7.0'
 title: родина
 subtitle: Family photo captions, five new letters, the apostrophe and the b/p sound pair
 focus: Introduce people in a chosen family photo or equivalent using supported possessive phrases.
@@ -31,6 +31,8 @@ changelog:
   replies, replay cues and recap print with their activities.'
 - '6.0 (2026-12-01): Teach the existing mother, father, children and dog forms.
   Keep the closing captions within constructions taught in the module.'
+- '7.0 (2026-12-01): Teach the attested spouse and partner labels and a fixed first-person
+  possession opening.'
 arc_ref:
   level: a1
   position: 4
@@ -239,7 +241,7 @@ lessons:
   slug: family-and-apostrophe
   title: сім’я
   kind: teach
-  job: Read a family word with the apostrophe and choose labels for children or a spouse in a photo.
+  job: Read a family word with the apostrophe and choose labels for children, spouses or partners.
   rationale: Separate pronunciation has an immediate use in a familiar family label. The source rules
     are reduced to the encountered pattern; no exhaustive spelling exceptions or line-break drills appear.
     English explains the task and the source-grounded model. Spoken rehearsal precedes supported print.
@@ -278,6 +280,18 @@ lessons:
         evidence: W-240
         forms:
         - noun:anim:f:v_naz
+      - lemma: чоловік
+        evidence: W-233
+        forms:
+        - noun:anim:m:v_naz
+      - lemma: коханий
+        evidence: W-313
+        forms:
+        - noun:anim:m:v_naz
+      - lemma: кохана
+        evidence: W-314
+        forms:
+        - noun:anim:f:v_naz
       incidental: []
       recycled:
       - W-081
@@ -295,9 +309,10 @@ lessons:
       a chosen profile. Contrast a one-child picture labelled «дитина» with a group labelled «діти».
       Present these as whole labels. Show two caption choices for the same speaker, such as «мій син» and
       «моя донька», then show the matching your captions. Reuse the speaker arrow from lesson 1.
-      Offer the wife label W-240 in a chosen adult spouse profile. Play the word model V-307 and give
-      its English cue and photo context from T-306. Keep this label by ear until Ж is acquired.
-      Practise picking a whole caption from the card.
+      Offer the wife and husband labels in two worked adult spouse profiles. Play V-307 and V-310
+      with each photo cue. Teach the spouse meanings here and keep the labels by ear until Ж and Ч
+      are acquired. On separate adult partner cards, model the two printed partner labels in their
+      attested noun senses. Give each card an English cue and let the learner choose the scenario.
     introduces:
       letters: *id004
       grammar: &id005
@@ -308,6 +323,9 @@ lessons:
       - W-158
       - W-229
       - W-240
+      - W-233
+      - W-313
+      - W-314
     uses:
       grammar: []
       vocabulary:
@@ -324,6 +342,7 @@ lessons:
     - T-307
     - V-301
     - V-307
+    - V-310
     practice:
     - a1
     needs: []
@@ -337,6 +356,9 @@ lessons:
       - W-158
       - W-229
       - W-240
+      - W-233
+      - W-313
+      - W-314
       - W-081
       - W-101
       - W-205
@@ -356,13 +378,17 @@ lessons:
     placement: inline
     focus: Observe the apostrophe in the source-attested family word. Use the two separate print cues
       from T-301 and say the worked form. Use the word as the title of a family photo. Match the English
-      spouse cue to its adult photo and rehearse the fixed oral model when available.
+      spouse cues to their two adult photos and rehearse the oral models. Match the separate print
+      cards to the adult profiles that explicitly describe partners.
     targets:
     - W-138
     - W-202
     - W-158
     - W-229
     - W-240
+    - W-233
+    - W-313
+    - W-314
     learner_reads: []
   - id: a2
     type: quiz
@@ -370,7 +396,8 @@ lessons:
     focus: Select a label matching a person or group on a fictional family card. Include the one-child
       and group-photo contrast. Each item has at least
       two plausible printed choices with exactly one contextual key. Keep the two words for a family out
-      of the same item. Shuffle the choices and explain the relationship in feedback.
+      of the same item. Use explicit relationship cues for the partner labels. Shuffle the choices and
+      explain the relationship in feedback.
     targets:
     - W-138
     - W-202
@@ -379,6 +406,8 @@ lessons:
     - W-081
     - W-101
     - W-205
+    - W-313
+    - W-314
     learner_reads: []
     options:
     - сім’я
@@ -389,6 +418,8 @@ lessons:
     - донька
     - мама
     - тато
+    - коханий
+    - кохана
   - id: a3
     type: quiz
     placement: workbook
@@ -641,6 +672,109 @@ lessons:
     patterns:
     - a2
 - n: 4
+  slug: who-is-in-my-circle
+  title: Saying who is in my circle
+  kind: teach
+  job: Use a fixed first-person possession opening with a familiar family or pet label.
+  rationale: A short possession sentence connects the family and pet labels to a usable exchange.
+    A fictional profile gives the speaker a reason to answer and lets the learner keep their own
+    relationships private. A worked sentence and picture key support independent practice.
+  inventory:
+    phonetics:
+      letters: []
+      sounds: []
+    grammar: []
+    vocabulary:
+      core:
+      - lemma: У мене є...
+        evidence: W-301
+        forms: []
+      incidental: []
+      recycled:
+      - W-206
+      - W-239
+      - W-203
+      - W-247
+  steps:
+  - id: s1
+    kind: teach
+    teach: Use the fixed opening «У мене є» from T-309. Read it with one familiar noun label,
+      for example «У мене є сестра». Point from the speaker to the pictured sister and let the
+      learner change the final label to match a pictured brother, cat or dog. Keep the opening whole.
+      Use T-306 to ground the family context and keep other source material outside the model.
+    introduces:
+      letters: []
+      grammar: []
+      vocabulary:
+      - W-301
+    uses:
+      grammar: []
+      vocabulary:
+      - W-206
+      - W-239
+      - W-203
+      - W-247
+    evidence:
+    - T-306
+    - T-309
+    practice:
+    - a1
+    needs: []
+  - id: s2
+    kind: practice
+    uses:
+      grammar: []
+      vocabulary:
+      - W-301
+      - W-206
+      - W-239
+      - W-203
+      - W-247
+    evidence:
+    - T-306
+    - T-309
+    practice:
+    - a2
+    needs: []
+  consolidation:
+  - a2
+  activities:
+  - id: a1
+    type: phrase-table
+    placement: inline
+    focus: Read the fixed possession opening next to the worked sister picture and its label. Say
+      and copy a version for the pictured cat or dog, then use the worked model and the label key
+      to check both parts.
+    targets:
+    - W-301
+    - W-206
+    - W-239
+    - W-203
+    - W-247
+    learner_reads:
+    - ref: T-309
+      words:
+      - У мене є
+  - id: a2
+    type: quiz
+    placement: workbook
+    focus: Read several whole possession captions for a small set of adult profiles. Select the
+      caption that matches the picture named in the prompt. Give the relevant detail in feedback
+      and let the learner say one variation in the first person.
+    targets:
+    - W-301
+    - W-206
+    - W-239
+    - W-203
+    - W-247
+    learner_reads: []
+  videos: []
+  practice:
+    vocabulary: core
+    stress: []
+    patterns:
+    - a2
+- n: 5
   slug: my-chosen-circle
   title: Captions for my chosen circle
   kind: recap
@@ -675,6 +809,7 @@ lessons:
       - W-235
       - W-203
       - W-247
+      - W-301
   steps:
   - id: s1
     kind: recap
@@ -703,12 +838,14 @@ lessons:
       - W-235
       - W-203
       - W-247
+      - W-301
     evidence:
     - T-301
     - T-303
     - T-304
     - T-307
     - T-308
+    - T-309
     - V-301
     practice: []
     needs: []
@@ -720,7 +857,8 @@ lessons:
       instruction_en: Greet your peer. Choose the people or pet to introduce, then say and write two
         short captions using the whole chunks. Ask about one person with the practised question
         contour, then give the matching whole caption with the statement contour. Keep the strongest
-        beat in one practised family word. Swap one whole caption for a different person or speaker. Use
+        beat in one practised family word. As the chosen speaker, add one possession sentence about
+        a sibling or pet. Swap one whole caption for a different person or speaker. Use
         the worked mother captions, two caption openings and family heading as your print bank. Adapt
         their patterns to practised family words and point to each person your captions identify.
       response_mode: spoken_or_written
@@ -729,6 +867,7 @@ lessons:
       - The possessive-label chunks match the intended speaker and recipient.
       - The chosen family word uses its practised strong beat and the question and reply use their modelled contours.
       - The written captions follow the worked models, including the apostrophe if you use the family heading.
+      - The possession sentence follows the model and matches the speaker and picture.
       learner_reads:
       - ref: T-307
         words:
@@ -741,6 +880,9 @@ lessons:
         words:
         - мій
         - твій
+      - ref: T-309
+        words:
+        - У мене є
   consolidation: []
   activities: []
   videos:
