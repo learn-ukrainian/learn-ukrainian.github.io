@@ -2263,3 +2263,10 @@
   id: W-311
   lemma: український
   pos: adj
+- allocated_at_build: 01e9da808d895a317dc385cc6ae7b65d02cbde5f77e387b047a3d3c788e874ea
+  entry:
+    entry_id: 10944
+    source: vesum
+  id: W-312
+  lemma: Аргентина
+  pos: noun

@@ -1,10 +1,10 @@
 built_with:
   kaikki_attribution: Wiktionary via Kaikki.org, CC BY-SA 3.0
   kaikki_content_sha256: f46d122c51fda2c6972674a544583c9137efb3ace435256dbe37abf6f8a3e5d3
-  mcp_commit: 3a81d6eae2d67030e26447d135fe10e2555e21c2
+  mcp_commit: 7d251e03d91afaa4e421d64c587907155d331575
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
-  russian_patterns: cea20f621ff446aa37345c57d23b1a5123c0496abe60530c1a9978f63c0f0803
-  sources_db: d146436ff501d1ea1c1acc5c414c7d87e82e4a91c030e74e84fdb9cb3f1c13c5
+  russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
+  sources_db: 83814cb83ed00729d31157f9c0e585624a36c54693428e7c116883e5759be65e
   sources_db_scheme: rows-v2
   trie: c84b7add428b9fc1698b3abdac5a13f53361114d687eaa9b5e6116f1ca4fbbec
   ulif_forms: 7487d5ea22eb68949087667f5a84edd7c9f897ddf78be61a8cef5fe1e0a28493
@@ -34536,4 +34536,70 @@ words:
     - украї́нський
     - 2
     row_sha256: 3bf4a696ac5f2ca9b404eb0ad602fc4ec9756b3f9065852fc0950a12cc6cf471
+    source: ulif
+- entry:
+    entry_id: 10944
+    source: vesum
+  forms:
+  - form: Аргентині
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Аргенти́ні
+    tags: noun:inanim:f:v_dav:prop:geo
+  - form: Аргентино
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Аргенти́но
+    tags: noun:inanim:f:v_kly:prop:geo
+  - form: Аргентині
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Аргенти́ні
+    tags: noun:inanim:f:v_mis:prop:geo
+  - form: Аргентина
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Аргенти́на
+    tags: noun:inanim:f:v_naz:prop:geo
+  - form: Аргентиною
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Аргенти́ною
+    tags: noun:inanim:f:v_oru:prop:geo
+  - form: Аргентини
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Аргенти́ни
+    tags: noun:inanim:f:v_rod:prop:geo
+  - form: Аргентину
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Аргенти́ну
+    tags: noun:inanim:f:v_zna:prop:geo
+  gloss_en: Argentina
+  gloss_ref:
+    id: 8409
+    row_sha256: d6ec622e9de74ace5d61071e7008da9607f0446dfb8ec0cdf63817e71986e2a4
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-312
+  lemma: Аргентина
+  meaning: Argentina
+  note: ULP 1-04 bonus vocabulary models the genitive in the fixed origin reply.
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - Аргенти́на
+    - 1
+    row_sha256: 2aef7d7268379bcde894250c2712a8581615eec63da1074f9c7397e18f951217
     source: ulif

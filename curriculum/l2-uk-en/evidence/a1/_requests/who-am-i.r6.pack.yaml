@@ -56,6 +56,23 @@ texts:
     last_words: дзвінкі приголосні на парні їм глухі. Які слова утворилися? 79
   supports: The source contrasts hard and incorrect soft pronunciation before e, including the displayed
     theatre and sector examples; this is teacher evidence, not learner print.
+- id: T-207
+  source:
+    table: textbooks
+    chunk_id: 2-klas-ukrmova-bolshakova-2019-1_s0048
+  span:
+    first_words: Знак м’якшення ь
+    last_words: приголосний [л’].
+  supports: The soft sign marks the preceding consonant as soft and adds no sound of its own. Use the source
+    comparison as a model for the already acquired final consonant in день.
+- id: T-208
+  source:
+    table: textbooks
+    chunk_id: ulp-1-00-lesson-notes_l0004_w010
+  span:
+    first_words: Я з… I am from…
+    last_words: • Аргенти́ни • Argentina
+  supports: Gives the fixed origin reply template and the attested genitive country form.
 videos:
 - id: V-201
   url: https://www.youtube.com/watch?v=3zZWCCS7igw
@@ -85,6 +102,150 @@ videos:
     No exact timed models.words claim.'
   models:
     letters: []
+    words: []
+    segment: null
+- id: V-205
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/6_d_derevo.mp3
+  channel: Ukrainian Lessons
+  use: Optional alphabet cue. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row Д д, Play button.
+    Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256 323dd68ba5cd1a02c578307f2974560e016a73a4205842dee9f39f9f4e035ee9.
+    Focus on the opening consonant of the example word. The example word is optional listening exposure.
+  models:
+    letters:
+    - Д
+    words: []
+    segment: null
+- id: V-206
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/15_k_knyzhka.mp3
+  channel: Ukrainian Lessons
+  use: Optional alphabet cue. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row К к, Play button.
+    Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256 79f3a7c37dfa1bdefe1a203bf2be5704418219048e4604fbfab25b4cf38cc4f8.
+    Focus on the opening consonant of the example word. The example word is optional listening exposure.
+  models:
+    letters:
+    - К
+    words: []
+    segment: null
+- id: V-207
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/16_l_litak.mp3
+  channel: Ukrainian Lessons
+  use: Optional alphabet cue. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row Л л, Play button.
+    Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256 1acd53759c6ee66d5f1be1870a7d580e8239824a9fd5ef879ec218de37c381d2.
+    Focus on the opening soft consonant before і in the example word. The example word is optional listening
+    exposure.
+  models:
+    letters:
+    - Л
+    words: []
+    segment: null
+- id: V-208
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/22_s_sumka.mp3
+  channel: Ukrainian Lessons
+  use: Optional alphabet cue. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row С с, Play button.
+    Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256 47471fd10cb87331cd707e5629614989649eb3b63da8bf5b248bb36350af39c2.
+    Focus on the opening consonant of the example word. The example word is optional listening exposure.
+  models:
+    letters:
+    - С
+    words: []
+    segment: null
+- id: V-209
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/10_z_zub.mp3
+  channel: Ukrainian Lessons
+  use: Optional alphabet cue. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row З з, Play button.
+    Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256 922209e1284f455d80bb6717d83d75c7c293234248cabd7ae8b2ddd8bea28f5a.
+    Focus on the opening consonant of the example word. The example word is optional listening exposure.
+  models:
+    letters:
+    - З
+    words: []
+    segment: null
+- id: V-210
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/24_u_ukraina.mp3
+  channel: Ukrainian Lessons
+  use: Optional alphabet cue. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row У у, Play button.
+    Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256 4d28705334cec9b95c0f342cf468e9214960bd5244278123c50d9c56f0187657.
+    Focus on the vowel cue. The example word is optional listening exposure.
+  models:
+    letters:
+    - У
+    words: []
+    segment: null
+- id: V-211
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/26_h_hlib.mp3
+  channel: Ukrainian Lessons
+  use: Optional alphabet cue. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row Х х, Play button.
+    Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256 45c1949cec65c4208b182e1d4c6cbc6b4b17be7c2b04a0992a7afbe63e732fbd.
+    Focus on the opening consonant of the example word. The example word is optional listening exposure.
+  models:
+    letters:
+    - Х
+    words: []
+    segment: null
+- id: V-212
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/4_h_horikh.mp3
+  channel: Ukrainian Lessons
+  use: Optional alphabet cue. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row Г г*, Play
+    button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256
+    8b50780b7bacffd230322355938d4f2dfbf5bd9fc185ab8ea89f40514355108f. Focus on the opening consonant of the
+    example word. The example word is optional listening exposure.
+  models:
+    letters:
+    - Г
+    words: []
+    segment: null
+- id: V-213
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/88_den.mp3
+  channel: Ukrainian Lessons
+  use: Publisher https://www.ukrainianlessons.com/ph-essential/. MP3 SHA-256 4405d24d183f90dd0be027a1674e0d4c5404f0c34d6b6ebeff4fc3cbefe6ec1e.
+    The full word models the final soft consonant marked by ь. The sign has no separate sound.
+  models:
+    letters:
+    - ь
+    words:
+    - W-076
+    segment: 0–0.900476
+- id: V-214
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_dobryi_den.mp3
+  channel: Ukrainian Lessons
+  use: Publisher https://www.ukrainianlessons.com/ph-essential/. MP3 SHA-256 7648d1def9d8e000922a493b83055bef5adf84f018f05299e6320e9d6d8f8e4b.
+    Optional replay of the daytime greeting for the reception exchange.
+  models:
+    letters: []
+    words:
+    - W-287
+    segment: 0–1.278118
+- id: V-215
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_do_pobachennia.mp3
+  channel: Ukrainian Lessons
+  use: Publisher https://www.ukrainianlessons.com/ph-essential/. MP3 SHA-256 6b27008a94b035fa25d83060d316c81c53d9c03fa7a0b0c09979ece0c144c859.
+    Optional replay of the formal farewell for the reception exchange.
+  models:
+    letters: []
+    words:
+    - W-290
+    segment: 0–1.190975
+- id: V-216
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2019/09/2.-buvaj.mp3
+  channel: Ukrainian Lessons
+  use: Publisher https://www.ukrainianlessons.com/goodbye-in-ukrainian/. MP3 SHA-256 2eefd1b2bd56e961917e2daa355c98974c7f05d463a8e13810c8af244166bf90.
+    Optional replay of the informal farewell for one familiar peer.
+  models:
+    letters: []
+    words:
+    - W-294
+    segment: 0–0.987710
+- id: V-217
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/18_n_nozhytsi.mp3
+  channel: Ukrainian Lessons
+  use: Ukrainian Lessons public alphabet audio for Н. Publisher https://www.ukrainianlessons.com/ph-alphabet/,
+    table row Н н -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea.
+    MP3 SHA-256 6a7696925445eade19f709f90bb150b132bd2479726c5926fc1b28835f86730c. The recording gives the letter
+    and an example word. Listen to the example's initial sound. Other words in the clip are listening exposure
+    only. Optional comparison cue. Focus on the hard initial consonant of the example word.
+  models:
+    letters:
+    - Н
     words: []
     segment: null
 standard:

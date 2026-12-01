@@ -9577,6 +9577,75 @@
           "homonym_index": 2
         }
       ]
+    },
+    "W-312": {
+      "lemma": "Аргентина",
+      "pos": "noun",
+      "rows": [
+        {
+          "id": 8409,
+          "word": "Аргенти́на",
+          "pos": "noun",
+          "translations": "[\"Argentina (Argentine Republic) (proper noun)\", \"Argentina (a country in South America) (proper noun)\"]",
+          "text": "Аргенти́на (noun): Argentina (Argentine Republic) (proper noun); Argentina (a country in South America) (proper noun)",
+          "source": "dmklinger UK→EN"
+        }
+      ],
+      "kaikki": null,
+      "ulif_entries": [
+        {
+          "id": 3071,
+          "normalized_query": "аргентина",
+          "homonym_index": 1,
+          "canonical_headword": "Аргенти́на",
+          "grammatical_label": "іменник жіночого роду",
+          "sense_gloss": "(держава)",
+          "content_sha256": "6f58b4d4b81afe283ed7bfb06e6d041d1154111345ca52be6e5afd56564f0cc7",
+          "register_position": "239:21",
+          "homonym_checked": 1,
+          "raw_response_ref": "sha256:fea059830f8447b8252fdce2401be88ecfbc46e1dbf21fb9b1d07dff110d5938",
+          "retrieved_at": "2026-09-22T09:12:12.898847+00:00",
+          "response_sha256": "fea059830f8447b8252fdce2401be88ecfbc46e1dbf21fb9b1d07dff110d5938",
+          "parser_version": "ulif-dictua-v2",
+          "status": "ok",
+          "sections": [
+            {
+              "id": 14045,
+              "entry_id": 3071,
+              "kind": "paradigm",
+              "source_order": 0,
+              "sense_or_group_id": "paradigm:1",
+              "payload_json": "{\"raw_html\": \"<table align=\\\"center\\\" border=\\\"1\\\" width=\\\"51%\\\">\\n<tr class=\\\"td_style\\\">\\n<td width=\\\"23%\\\">\\r\\n      відмінок</td>\\n<td width=\\\"40%\\\">\\r\\n     однина</td>\\n<td width=\\\"37%\\\">\\r\\n     множина</td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"14%\\\"> \\r\\n      називний</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n   Аргенти́на</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n     </td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"14%\\\"> \\r\\n     родовий</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n    Аргенти́ни</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n    </td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"14%\\\"> \\r\\n     давальний</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n    Аргенти́ні</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n    </td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"14%\\\"> \\r\\n   знахідний</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n   Аргенти́ну</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n     </td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"14%\\\"> \\r\\n      орудний</td>\\n<td align=\\\"left\\\" class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n    Аргенти́ною</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n     </td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"14%\\\"> \\r\\n     місцевий</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n   на/в Аргенти́ні</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n     </td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"23%\\\">кличний </td>\\n<td class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n    Аргенти́но*</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n     </td>\\n</tr>\\n</table>\", \"raw_response_ref\": \"sha256:cfc9b1665f7f40a3db0cf1f8e94e53cec610a6e78624c28d008b64d188cfee66\", \"rows\": [[\"відмінок\", \"однина\", \"множина\"], [\"називний\", \"Аргенти́на\", \"\"], [\"родовий\", \"Аргенти́ни\", \"\"], [\"давальний\", \"Аргенти́ні\", \"\"], [\"знахідний\", \"Аргенти́ну\", \"\"], [\"орудний\", \"Аргенти́ною\", \"\"], [\"місцевий\", \"на/в Аргенти́ні\", \"\"], [\"кличний\", \"Аргенти́но*\", \"\"]], \"sense_or_group_id\": \"paradigm:1\", \"source_order\": 0}"
+            }
+          ]
+        },
+        {
+          "id": 18820,
+          "normalized_query": "аргентина",
+          "homonym_index": 2,
+          "canonical_headword": "аргенти́на",
+          "grammatical_label": "іменник жіночого роду, істота",
+          "sense_gloss": "(риба)",
+          "content_sha256": "2056f8a40b0c57eff67a602835bf8711e02cac0841c01ef735f0619a41d28dad",
+          "register_position": "239:22",
+          "homonym_checked": 1,
+          "raw_response_ref": "sha256:5da335ebc46472a32c171b143e45fd475a741a4a8962901d34a58a1ed9eea063",
+          "retrieved_at": "2026-09-22T09:12:12.899482+00:00",
+          "response_sha256": "5da335ebc46472a32c171b143e45fd475a741a4a8962901d34a58a1ed9eea063",
+          "parser_version": "ulif-dictua-v2",
+          "status": "ok",
+          "sections": [
+            {
+              "id": 14046,
+              "entry_id": 18820,
+              "kind": "paradigm",
+              "source_order": 0,
+              "sense_or_group_id": "paradigm:1",
+              "payload_json": "{\"raw_html\": \"<table align=\\\"center\\\" border=\\\"1\\\" width=\\\"51%\\\">\\n<tr class=\\\"td_style\\\">\\n<td width=\\\"23%\\\">\\r\\n      відмінок</td>\\n<td width=\\\"40%\\\">\\r\\n     однина</td>\\n<td width=\\\"37%\\\">\\r\\n     множина</td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"14%\\\"> \\r\\n      називний</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n   аргенти́на</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n    аргенти́ни</td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"14%\\\"> \\r\\n     родовий</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n    аргенти́ни</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n   аргенти́н</td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"14%\\\"> \\r\\n     давальний</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n    аргенти́ні</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n   аргенти́нам</td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"14%\\\"> \\r\\n   знахідний</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n   аргенти́ну</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n    аргенти́ни, аргенти́н</td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"14%\\\"> \\r\\n      орудний</td>\\n<td align=\\\"left\\\" class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n    аргенти́ною</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n    аргенти́нами</td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"14%\\\"> \\r\\n     місцевий</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n   на/в аргенти́ні</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n    на/в аргенти́нах</td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"23%\\\">кличний </td>\\n<td class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n    аргенти́но</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n    аргенти́ни</td>\\n</tr>\\n</table>\", \"raw_response_ref\": \"sha256:82a405612f8f352d582638c7aa93355c911aababdb5e07571d842caa4c554f42\", \"rows\": [[\"відмінок\", \"однина\", \"множина\"], [\"називний\", \"аргенти́на\", \"аргенти́ни\"], [\"родовий\", \"аргенти́ни\", \"аргенти́н\"], [\"давальний\", \"аргенти́ні\", \"аргенти́нам\"], [\"знахідний\", \"аргенти́ну\", \"аргенти́ни, аргенти́н\"], [\"орудний\", \"аргенти́ною\", \"аргенти́нами\"], [\"місцевий\", \"на/в аргенти́ні\", \"на/в аргенти́нах\"], [\"кличний\", \"аргенти́но\", \"аргенти́ни\"]], \"sense_or_group_id\": \"paradigm:1\", \"source_order\": 0}"
+            }
+          ]
+        }
+      ]
     }
   }
 }

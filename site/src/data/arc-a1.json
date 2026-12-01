@@ -66,7 +66,7 @@
         "grammar_points": 3,
         "core_lemmas": 20
       },
-      "state": "plan_reviewed",
+      "state": "planned",
       "previous_edition_href": "/a1-v1/sounds-letters-and-hello/"
     },
     {
@@ -95,14 +95,14 @@
       "lesson_titles": [
         "лікар",
         "Канада",
-        "мова",
-        "лікар",
+        "Saying where you are from",
+        "Voiced and voiceless pairs",
         "Мене звати..."
       ],
       "scope": {
         "letters": 9,
         "grammar_points": 4,
-        "core_lemmas": 9
+        "core_lemmas": 10
       },
       "state": "planned",
       "previous_edition_href": "/a1-v1/who-am-i/"

@@ -71,6 +71,14 @@ words:
   meaning: Canada
   note: 'Pilot #8425 arc r6 position 3; VESUM analysis and ULIF local-copy evidence
     checked through Sources.'
+- lemma: Аргентина
+  pos: noun
+  entry:
+    source: vesum
+    entry_id: 10944
+  want: new
+  meaning: Argentina
+  note: ULP 1-04 bonus vocabulary models the genitive in the fixed origin reply.
 - lemma: мова
   pos: noun
   entry:
