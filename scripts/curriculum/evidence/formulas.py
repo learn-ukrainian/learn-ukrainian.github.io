@@ -18,7 +18,12 @@ from . import lock, publication, sources
 METHOD = "formula_row.v1"
 TERMINAL = frozenset("!.?…")
 ATTESTATION_INVALID = "formula_attestation_invalid"
-_BALLA_PAIR = re.compile(r"(?<!\S)([A-Za-z~][A-Za-z0-9~’'?!.,() -]*?) — ([^A-Za-z0-9~\[\]—]+)")
+_BALLA_ENGLISH = r"[A-Za-z~][A-Za-z0-9~’'?!.,() -]*?"
+# End at a printed section/sense marker, another pair, or the end of the definition.
+_BALLA_PAIR = re.compile(
+    rf"(?<!\S)({_BALLA_ENGLISH}) — "
+    rf"([^A-Za-z0-9~\[\]—]+?)(?=$| ?\[m\d+\]| (?:\d+\)|{_BALLA_ENGLISH} — ))"
+)
 _BALLA_LABEL = re.compile(r"^(?:(?:[IVX]+|\d+\.|n\.?|v\.?|int\.?|interj\.?|розм\.|заст\.|діал\.)\s+)+")
 _BALLA_ALTERNATIVES = re.compile(r"(?<=[.!?…])[,;]\s*")
 
@@ -56,6 +61,7 @@ def _balla_gloss(form: str, quote: str, row: dict) -> str | None:
     if not isinstance(name, str) or not isinstance(definition, str):
         return None
     text = " ".join(definition.split())
+    quote = " ".join(quote.split())
     pairs = list(_BALLA_PAIR.finditer(text))
     if " — " in quote:
         pair = next((match for match in pairs if match[0].strip() == quote), None)
@@ -99,7 +105,7 @@ def attestation_ref(
     ):
         raise ValueError(ATTESTATION_INVALID)
 
-    quote = " ".join(receipt["quote"].split())
+    quote = receipt["quote"]
     form = printed_headword(word["text"])
     if kind != "balla" and not any(sources.contains_evidence_form(text, form) for text in _printed_variants(quote)):
         raise ValueError(ATTESTATION_INVALID)
@@ -124,7 +130,7 @@ def attestation_ref(
                 raise ValueError(ATTESTATION_INVALID)
         else:
             text = row["text"]
-            if not isinstance(text, str) or quote not in " ".join(text.split()):
+            if not isinstance(text, str) or " ".join(quote.split()) not in " ".join(text.split()):
                 raise ValueError(ATTESTATION_INVALID)
 
     if sources.row_digest(row) != receipt["row_sha256"]:

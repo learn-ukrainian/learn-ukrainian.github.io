@@ -134,7 +134,10 @@ def test_A2_no_alias_candidates_pending_and_pack_gate(api):
         "balla_example_longer",
         "balla_english_truncated",
         "balla_ukrainian_truncated",
+        "balla_dash_truncated",
+        "balla_digit_truncated",
         "dialogue",
+        "dialogue_linebreak",
         "missing",
         "wrong_formula",
         "wrong_gloss",
@@ -154,9 +157,11 @@ def test_formula_gloss_or_binding_requires_attested_source_receipt(api, tmp_path
         "balla_example_longer": ("~ all — Привіт усім!", "~ all — Привіт усім!", "hi all"),
         "balla_english_truncated": ("say ~ — Привіт!", "~ — Привіт!", "hi"),
         "balla_ukrainian_truncated": ("~ all — Привіт усім!", "~ all — Привіт", "hi all"),
+        "balla_dash_truncated": ("~ — Привіт — відповів він", "~ — Привіт", "hi"),
+        "balla_digit_truncated": ("~ — Привіт 2 рази", "~ — Привіт", "hi"),
         "wrong_balla_gloss": (quote, quote, "bye"),
     }.get(case, (quote, quote, "hi"))
-    dialogue = "Добридень (Привіт)!"
+    dialogue = "При-\nвіт!" if case == "dialogue_linebreak" else "Добридень (Привіт)!"
     source = {"kind": "textbook", "file": "fixture", "chunk_id": "fixture-p1", "page": 1}
     with sqlite3.connect(api.sources_db) as db:
         db.executescript("""
@@ -230,7 +235,7 @@ def test_formula_gloss_or_binding_requires_attested_source_receipt(api, tmp_path
         return
 
     attestation = {"evidence_id": "vts:1", "row_sha256": sources.row_digest(vts), "quote": quote, "gloss": "hi"}
-    if case in {"dialogue", "unlicensed"}:
+    if case in {"dialogue", "dialogue_linebreak", "unlicensed"}:
         attestation.update(
             evidence_id="textbook:fixture-p1",
             row_sha256=source["row_sha256"],
@@ -254,7 +259,7 @@ def test_formula_gloss_or_binding_requires_attested_source_receipt(api, tmp_path
     packet.write_text(json.dumps(attestation), encoding="utf-8")
     args = ["a1", "--evidence-dir", str(tmp_path), "--word", word["id"], "--attestation", str(packet)]
     status = sense_cli.main(args, command="bind")
-    if case not in {"vts", "balla", "balla_example", "dialogue", "wrong_gloss"}:
+    if case not in {"vts", "balla", "balla_example", "dialogue", "dialogue_linebreak", "wrong_gloss"}:
         assert status == 1
         assert not (tmp_path / bindings.BINDINGS).exists()
         return
