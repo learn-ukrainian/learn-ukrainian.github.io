@@ -562,11 +562,12 @@ def measure(
     registry: dict,
     examples: dict[str, dict] | None = None,
     *,
+    exercises: dict[str, dict] | None = None,
     repo_root: Path | None = None,
 ) -> tuple[list[Usage], list[tuple[Print, str]]]:
     """Measure the owned-excerpt prints among planned prints; other sources keep their own check.
 
-    An owned source prints only through an admitted text record: the example records of
+    An owned source prints only through an admitted text record: the example and exercise records of
     every source the overlay names never print, whether or not it admits excerpts (a
     withdrawn admission keeps them refused). Returns the admitted usages and the refusals
     as (print, typed message).
@@ -574,17 +575,20 @@ def measure(
     owned = load_owned_rights(repo_root)
     excerpt = {slug for slug, entry in owned.items() if entry.get(EXCERPT_FIELD) == EXCERPT_ADMISSION}
     usages, errors = [], []
+    examples = examples or {}
+    exercises = exercises or {}
     for item in prints:
-        record = texts.get(item.ref) or (examples or {}).get(item.ref)
+        record = texts.get(item.ref) or examples.get(item.ref) or exercises.get(item.ref)
         source = record.get("source") if isinstance(record, dict) else None
         file = source.get("file") if isinstance(source, dict) else None
         if not isinstance(record, dict) or not isinstance(source, dict) or file not in owned:
             continue
         if item.ref not in texts:
+            kind = "example" if item.ref in examples else "exercise"
             errors.append(
                 (
                     item,
-                    f"{codes.OWNED_QUOTE_REFUSED}: {item.ref} owned-source example records never print; "
+                    f"{codes.OWNED_QUOTE_REFUSED}: {item.ref} owned-source {kind} records never print; "
                     "quote a registry-admitted text record instead",
                 )
             )
@@ -789,14 +793,12 @@ def course_usage(
             except (OSError, ValueError, yaml.YAMLError) as exc:
                 errors.append(f"{codes.EXCERPT_USAGE_UNRESOLVED}: {module} pack unreadable or malformed: {exc}")
                 continue
-            # A learner read may print an exercise record (C21); it is never an admitted owned excerpt,
-            # so it resolves here and adds no usage (measure sees only texts and examples).
             missing = sorted({item.ref for item in prints} - texts.keys() - examples.keys() - exercises.keys())
             if missing:
                 errors.append(f"{codes.EXCERPT_USAGE_UNRESOLVED}: {module} plans prints of records missing from its pack: {missing}")
                 continue
             # A refused excerpt never prints; its own module's verification reports it.
-            usages += measure(module, prints, texts, registry, examples, repo_root=repo_root)[0]
+            usages += measure(module, prints, texts, registry, examples, exercises=exercises, repo_root=repo_root)[0]
     return usages, errors
 
 
@@ -878,6 +880,7 @@ def lesson_print_errors(
     examples: dict[str, dict],
     registry: dict,
     *,
+    exercises: dict[str, dict],
     replaces: tuple[str, str | None],
     repo_root: Path | None = None,
 ) -> tuple[list[Usage], list[tuple[str, str]]]:
@@ -900,7 +903,7 @@ def lesson_print_errors(
                 quote_attribution(texts[item.ref], registry, repo_root=repo_root)
             except ValueError as exc:
                 found[item.step, str(exc)] = None
-    usages, refused = measure(module, prints, texts, registry, examples, repo_root=repo_root)
+    usages, refused = measure(module, prints, texts, registry, examples, exercises=exercises, repo_root=repo_root)
     for item, message in refused:
         # Only a quote-need print's refusal is already reported, by the caller's per-step check;
         # the same record's recap, activity or example print keeps its own refusal (a word selection over the limit).
