@@ -239,8 +239,9 @@ def rendered_prompt_sha256(
 def _one_reviewer_prompt_sha256_key(root: yaml.Node | None) -> bool:
     """Whether the document's top level and its one ``reviewer`` mapping hold one ``prompt_sha256`` key between them.
 
-    Every key of both mappings must be a plain string scalar: a ``<<`` merge or a key under another tag (``!!binary``)
-    can carry a second ``reviewer`` or ``prompt_sha256`` that ``safe_load`` flattens away or another parser reads.
+    Every key of both mappings must be a string scalar other than ``<<``: a merge (``<<`` in any quoting or escape,
+    which some parsers merge even when quoted) or a key under another tag (``!!binary``) can carry a second
+    ``reviewer`` or ``prompt_sha256`` that ``safe_load`` flattens away or another parser reads.
     """
 
     def entries(node: yaml.Node | None) -> dict[str, list[yaml.Node]] | None:
@@ -248,7 +249,7 @@ def _one_reviewer_prompt_sha256_key(root: yaml.Node | None) -> bool:
             return None
         found: dict[str, list[yaml.Node]] = {}
         for key, value in node.value:
-            if not (isinstance(key, yaml.ScalarNode) and key.tag == _YAML_STR):
+            if not (isinstance(key, yaml.ScalarNode) and key.tag == _YAML_STR) or key.value == "<<":
                 return None
             found.setdefault(key.value, []).append(value)
         return found

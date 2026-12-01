@@ -1911,6 +1911,18 @@ _REAL = "ef" * 32
             id="second-reviewer-merged-at-top",
         ),
         pytest.param(
+            f'reviewer:\n  prompt_sha256: <prompt_sha256>\n"<<":\n  reviewer:\n    prompt_sha256: "{_REAL}"\n',
+            id="second-reviewer-quoted-merge-at-top",
+        ),
+        pytest.param(
+            f'reviewer:\n  "\\x3c<": {{prompt_sha256: "{_REAL}"}}\n  prompt_sha256: <prompt_sha256>\n',
+            id="second-key-escaped-merge",
+        ),
+        pytest.param(
+            f"reviewer:\n  !!str <<: {{prompt_sha256: {_REAL}}}\n  prompt_sha256: <prompt_sha256>\n",
+            id="second-key-str-tagged-merge",
+        ),
+        pytest.param(
             f"reviewer:\n  !!binary cHJvbXB0X3NoYTI1Ng==: {_REAL}\n  prompt_sha256: <prompt_sha256>\n",
             id="second-key-binary-tag",
         ),
