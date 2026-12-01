@@ -9468,7 +9468,21 @@
       "text": "Моє прізвище...",
       "rows": [],
       "kaikki": null,
-      "ulif_entries": []
+      "ulif_entries": [],
+      "attestation_row": {
+        "id": 84798,
+        "chunk_id": "5-klas-ukrmova-avramenko-2022_s0081",
+        "title": "Сторінка 80",
+        "text": "ФОНЕТИКА. ГРАФІКА. ОРФОЕПІЯ. ОРФОГРАФІЯ\n§ 34–35. ПОЗНАЧЕННЯ ЗВУКІВ МОВЛЕННЯ НА ПИСЬМІ. АЛФАВІТ\n1. Прочитайте діалог і виконайте завдання.\nГолос із колонки: «Увага! Шановні учасники конкурсу “Голос країни”!\nКомісія буде запрошувати вас на прослуховування в алфавітному порядку».\nОдна з учасниць радісно кинула подрузі:\n— О! Інночко, я іду після тебе! Твоє прізвище — Коваленко, а моє далі в\nалфавіті — Коваль.\nДо дівчат звернувся Микита й запитав:\n— А я перед вами чи після? Моє прізвище — Ковтун.\n— А ти що, алфавіту не знаєш?\nХлопець зашарівся…\nА. Чому хлопець зашарівся?\nБ. Микита піде на прослуховування перед дівчатами чи після них?\nЗашарітися — почервоніти, укритися рум’янцем.\nАлфаві т (азбука, абетка) — це розташовані в певному порядку букви.\nБуквою називають знак, який передає звуки мовлення на письмі. Усьо-\nго в українській абетці 33 букви (або літери).\nАа Бб Вв Гг Ґґ Дд Ее Єє Жж Зз Ии Іі Її\n(а) (бе) (ве) (ге) (ґе) (де) (е) (є) (же) (зе) (и) (і) (ї)\nЙй Кк Лл Мм Нн Оо Пп Рр Сс Тт Уу Фф\n(йот) (ка) (ел) (ем) (ен) (о) (пе) (ер) (ес) (те) (у) (еф)\nХх Цц Чч Шш Щщ Ьь Юю Яя\n(ха) (це) (че) (ша) (ща) (м’який знак) (ю) (я)\nЗнаки письма вивчає розділ науки про мову, що має назву графіка.\nЗа алфавітом розташовано слова в словниках, довідниках, списках та\nін. Знання алфавіту спрощує пошук потрібного слова чи прізвища.\n2. Розташуйте слова за алфавітом.\nҐанок, гасити, ґатунок, гасіння, доміно, думка, ялівець, базилік, осно-\nва, базар, чистий, базікати, чекання, база, анекдот, антена, сіль, лісовий,\nсолити, сипати, родина.\n80",
+        "source_file": "5-klas-ukrmova-avramenko-2022",
+        "grade": "5",
+        "author": "avramenko",
+        "char_count": 1534,
+        "parent_section_id": 26258,
+        "author_uk": "Авраменко",
+        "subject": "ukrmova",
+        "page": 80
+      }
     },
     "W-298": {
       "kind": "formula",
@@ -10243,6 +10257,68 @@
         "subject": "ukrmova",
         "page": 31
       }
+    },
+    "W-320": {
+      "lemma": "журналіст",
+      "pos": "noun",
+      "rows": [
+        {
+          "id": 527,
+          "word": "журналі́ст",
+          "pos": "noun",
+          "translations": "[\"journalist (one whose occupation or profession is journalism)\", \"reporter (journalist)\", \"journalist (reporter)\"]",
+          "text": "журналі́ст (noun): journalist (one whose occupation or profession is journalism); reporter (journalist); journalist (reporter)",
+          "source": "dmklinger UK→EN"
+        }
+      ],
+      "kaikki": {
+        "etymology_text": "From журна́л (žurnál, “journal”, noun) + -іст (-ist, “-ist”).",
+        "glosses": [
+          "journalist"
+        ],
+        "ipa": [
+          "[ʒʊrnɐˈlʲist]"
+        ],
+        "pos": [
+          "noun"
+        ]
+      },
+      "ulif_entries": [
+        {
+          "id": 71508,
+          "normalized_query": "журналіст",
+          "homonym_index": 1,
+          "canonical_headword": "журналі́ст",
+          "grammatical_label": "іменник чоловічого роду, істота",
+          "sense_gloss": "",
+          "content_sha256": "ccd8d86ec6fd23e6aa6f0ffaf985bdc9936f33dec5997bf347cf76bc4bc148b6",
+          "register_position": "2584:0",
+          "homonym_checked": 1,
+          "raw_response_ref": "sha256:7ccc0e2b56882511e3ed78e2f109efcd3bf0de6e66dd738e2ca5c3c752381a72",
+          "retrieved_at": "2026-09-23T10:06:39.781495+00:00",
+          "response_sha256": "7ccc0e2b56882511e3ed78e2f109efcd3bf0de6e66dd738e2ca5c3c752381a72",
+          "parser_version": "ulif-dictua-v2",
+          "status": "ok",
+          "sections": [
+            {
+              "id": 89846,
+              "entry_id": 71508,
+              "kind": "paradigm",
+              "source_order": 0,
+              "sense_or_group_id": "paradigm:1",
+              "payload_json": "{\"raw_html\": \"<table align=\\\"center\\\" border=\\\"1\\\" width=\\\"51%\\\">\\n<tr class=\\\"td_style\\\">\\n<td width=\\\"23%\\\">\\r\\n      відмінок</td>\\n<td width=\\\"40%\\\">\\r\\n     однина</td>\\n<td width=\\\"37%\\\">\\r\\n     множина</td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"14%\\\"> \\r\\n      називний</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n   журналі́ст</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n    журналі́сти</td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"14%\\\"> \\r\\n     родовий</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n    журналі́ста</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n   журналі́стів</td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"14%\\\"> \\r\\n     давальний</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n    журналі́стові, журналі́сту</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n   журналі́стам</td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"14%\\\"> \\r\\n   знахідний</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n   журналі́ста</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n    журналі́стів</td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"14%\\\"> \\r\\n      орудний</td>\\n<td align=\\\"left\\\" class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n    журналі́стом</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n    журналі́стами</td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"14%\\\"> \\r\\n     місцевий</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n   на/у журналі́стові, журналі́сті</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n    на/у журналі́стах</td>\\n</tr>\\n<tr>\\n<td class=\\\"td_left_style\\\" width=\\\"23%\\\">кличний </td>\\n<td class=\\\"td_inner_style\\\" width=\\\"40%\\\">\\r\\n    журналі́сте</td>\\n<td class=\\\"td_inner_style\\\" width=\\\"37%\\\">\\r\\n    журналі́сти</td>\\n</tr>\\n</table>\", \"raw_response_ref\": \"sha256:4c8439de18bf629b62be80f447923351ef6307a04807c8bf4bb736b081291fb1\", \"rows\": [[\"відмінок\", \"однина\", \"множина\"], [\"називний\", \"журналі́ст\", \"журналі́сти\"], [\"родовий\", \"журналі́ста\", \"журналі́стів\"], [\"давальний\", \"журналі́стові, журналі́сту\", \"журналі́стам\"], [\"знахідний\", \"журналі́ста\", \"журналі́стів\"], [\"орудний\", \"журналі́стом\", \"журналі́стами\"], [\"місцевий\", \"на/у журналі́стові, журналі́сті\", \"на/у журналі́стах\"], [\"кличний\", \"журналі́сте\", \"журналі́сти\"]], \"sense_or_group_id\": \"paradigm:1\", \"source_order\": 0}"
+            },
+            {
+              "id": 89847,
+              "entry_id": 71508,
+              "kind": "synonyms",
+              "source_order": 0,
+              "sense_or_group_id": "synonyms:1",
+              "payload_json": "{\"citations\": [\"літературний працівник газет , журналів , радіо та ін .\", \"тільки газет\", \"М . Нагнибіда\", \"В . Кучер\"], \"raw_html\": \"<p><b><a onclick=\\\"href='dictua.aspx?uid=42957'\\\">ЖУРНАЛІ́СТ</a></b> (<a onclick=\\\"href='dictua.aspx?uid=71406'\\\">літературний</a> <a onclick=\\\"href='dictua.aspx?uid=128153'\\\">працівник</a> <a onclick=\\\"href='dictua.aspx?uid=26778'\\\">газет</a>, <a onclick=\\\"href='dictua.aspx?uid=42956'\\\">журналів</a>, <a onclick=\\\"href='dictua.aspx?uid=137784'\\\">радіо</a> <a onclick=\\\"href='dictua.aspx?uid=!'\\\">та</a> <a onclick=\\\"href='dictua.aspx?uid=?'\\\">ін</a>.), <b><a onclick=\\\"href='dictua.aspx?uid=128430'\\\">ПРЕ́СА</a></b> <i><a onclick=\\\"href='dictua.aspx?uid=?'\\\">збірн</a>.;</i> <b><a onclick=\\\"href='dictua.aspx?uid=26784'\\\">ГАЗЕТЯ́Р</a></b>, <b><a onclick=\\\"href='dictua.aspx?uid=26781'\\\">ГАЗЕ́ТНИК</a></b> <i> <a onclick=\\\"href='dictua.aspx?uid=?'\\\">розм</a>. </i> (<a onclick=\\\"href='dictua.aspx?uid=!'\\\">тільки</a> <a onclick=\\\"href='dictua.aspx?uid=26778'\\\">газет</a>).  <i><a onclick=\\\"href='dictua.aspx?uid=90891'\\\">Ніхто</a> <a onclick=\\\"href='dictua.aspx?uid=!'\\\">з</a> <a onclick=\\\"href='dictua.aspx?uid=24454'\\\">них</a> <a onclick=\\\"href='dictua.aspx?uid=85871'\\\">не</a> <a onclick=\\\"href='dictua.aspx?uid=18890'\\\">відав</a>,.. <a onclick=\\\"href='dictua.aspx?uid=377627'\\\">Що</a> <a onclick=\\\"href='dictua.aspx?uid=22257'\\\">він</a></i> <i>- <a onclick=\\\"href='dictua.aspx?uid=42957'\\\">журналіст</a> <a onclick=\\\"href='dictua.aspx?uid=177060'\\\">фронтової</a> <a onclick=\\\"href='dictua.aspx?uid=26778'\\\">газети</a></i> (<a onclick=\\\"href='dictua.aspx?uid=77853'\\\">М</a>. <a onclick=\\\"href='dictua.aspx?uid=?'\\\">Нагнибіда</a>); <i><a onclick=\\\"href='dictua.aspx?uid=77172'\\\">Місця</a> <a onclick=\\\"href='dictua.aspx?uid=35988'\\\">для</a> <a onclick=\\\"href='dictua.aspx?uid=128430'\\\">преси</a>; <a onclick=\\\"href='dictua.aspx?uid=108960'\\\">Перший</a> <a onclick=\\\"href='dictua.aspx?uid=!'\\\">раз</a> <a onclick=\\\"href='dictua.aspx?uid=!'\\\">у</a> <a onclick=\\\"href='dictua.aspx?uid=42634'\\\">житті</a> <a onclick=\\\"href='dictua.aspx?uid=?'\\\">Крайнюкові</a> <a onclick=\\\"href='dictua.aspx?uid=56673'\\\">зраджує</a> <a onclick=\\\"href='dictua.aspx?uid=22257'\\\">його</a> <a onclick=\\\"href='dictua.aspx?uid=136138'\\\">професіональна</a> <a onclick=\\\"href='dictua.aspx?uid=18089'\\\">витримка</a> <a onclick=\\\"href='dictua.aspx?uid=26784'\\\">газетяра</a></i> (<a onclick=\\\"href='dictua.aspx?uid=!'\\\">В</a>. <a onclick=\\\"href='dictua.aspx?uid=68879'\\\">Кучер</a>).</p>\", \"raw_response_ref\": \"sha256:efb28ddc42ebdef119e13397e4d8768465e7bb824a86825660fa15e76992caab\", \"register_labels\": [\"розм.\"], \"sense_or_group_id\": \"synonyms:1\", \"source_order\": 0, \"terms\": [{\"raw_html\": \"<b><a onclick=\\\"href='dictua.aspx?uid=42957'\\\">ЖУРНАЛІ́СТ</a></b>\", \"text\": \"ЖУРНАЛІ́СТ\"}, {\"raw_html\": \"<b><a onclick=\\\"href='dictua.aspx?uid=128430'\\\">ПРЕ́СА</a></b>\", \"text\": \"ПРЕ́СА\"}, {\"raw_html\": \"<b><a onclick=\\\"href='dictua.aspx?uid=26784'\\\">ГАЗЕТЯ́Р</a></b>\", \"text\": \"ГАЗЕТЯ́Р\"}, {\"raw_html\": \"<b><a onclick=\\\"href='dictua.aspx?uid=26781'\\\">ГАЗЕ́ТНИК</a></b>\", \"text\": \"ГАЗЕ́ТНИК\"}], \"text\": \"ЖУРНАЛІ́СТ ( літературний працівник газет , журналів , радіо та ін .), ПРЕ́СА збірн .; ГАЗЕТЯ́Р , ГАЗЕ́ТНИК розм . ( тільки газет ). Ніхто з них не відав ,.. Що він - журналіст фронтової газети ( М . Нагнибіда ); Місця для преси ; Перший раз у житті Крайнюкові зраджує його професіональна витримка газетяра ( В . Кучер ).\"}"
+            }
+          ]
+        }
+      ]
     }
   }
 }

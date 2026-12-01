@@ -276,7 +276,7 @@ def test_all_records_are_glossed_unless_no_source_row_aligns(a1_source_capture, 
             assert rows or not aligned, (word["id"], result.reason)
         assert result.reason != codes.GLOSS_SENSE_UNRESOLVED
     assert len(withheld) <= 28
-    assert withheld_formulas == {"W-297", "W-299", "W-302", "W-307", "W-308", "W-309"}
+    assert withheld_formulas == {"W-299", "W-302", "W-307", "W-308", "W-309"}
 
 
 @pytest.mark.parametrize("provider", ["dmk", "kaikki"])
