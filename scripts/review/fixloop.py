@@ -68,7 +68,7 @@ import sqlite3
 import sys
 import unicodedata
 from pathlib import Path
-from typing import Any, NamedTuple, cast
+from typing import Any, NamedTuple
 
 if __package__ in (None, ""):  # run as a file: put the repository root on sys.path
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -709,7 +709,7 @@ def latest_budgeted_attempt(conn: SQLiteConnection, level: str, slug: str, n: in
     return row
 
 
-def review_failure_terminal(conn: SQLiteConnection, level: str, slug: str, n: int, params: dict[str, Any]) -> bool:
+def review_failure_terminal(conn: Any, level: str, slug: str, n: int, params: dict[str, Any]) -> bool:
     """Whether lesson ``n`` (0: the plan) is stopped for review failures (#13531).
 
     ``findings_db.review_failure_terminal`` decides it while a recorded grant is unspent: the stop
@@ -719,7 +719,7 @@ def review_failure_terminal(conn: SQLiteConnection, level: str, slug: str, n: in
     follows a grant; the next failed or rejected attempt reinstates it. That clause belongs in the
     machinery check (agentic-machinery/machinery#1866); remove it here once a release carrying the fix is adopted.
     """
-    if not findings_db.review_failure_terminal(cast(sqlite3.Connection, conn), level, slug, n, params):
+    if not findings_db.review_failure_terminal(conn, level, slug, n, params):
         return False
     latest = latest_budgeted_attempt(conn, level, slug, n)
     if latest is None or latest["verdict"] not in ("APPROVE", "REVISE") or latest["failure_reason"] is not None:
