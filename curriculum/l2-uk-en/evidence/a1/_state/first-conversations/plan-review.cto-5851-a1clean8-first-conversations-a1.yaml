@@ -1,0 +1,165 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: cto-5851-a1clean8-first-conversations-a1
+  attempt_id: cto-5851-a1clean8-first-conversations-a1
+  manifest_sha256: cfe4a89614b4994ef703b7749c789dd8ef9d18270b22de986f4b212c196a8e9f
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "d913a7c1f2acd91d19e2351b18e127de3431644b0eba53f297292a96de9f7638"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-1
+  - F-6
+  activities:
+  - F-3
+  - F-4
+  - F-5
+  evidence_fit:
+  - F-2
+  standard_and_ulp:
+  - F-7
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 1
+    quote: W-279
+  dimension: engine_or_gate
+  severity: MINOR
+  claim: Word record W-279 (як, tagged adv:pron:int:rel, used in the interrogative
+    check-in) links to PULS row 25, which is the B1 particle sense. PULS rates the
+    interrogative adverb A1 (row 26). That wrong link triggers the plan-validate note
+    core_cefr_above_module ('як ... is B1'). The pack-builder should re-link the CEFR
+    reference to the adverb row (query_cefr_level rr-322264905dab77c21f26). The learner
+    content is not affected; the gate note is false.
+  evidence:
+    receipt: rr-322264905dab77c21f26
+  expected: як (A1, прислівник)
+  could_be_a_gate: yes — require the linked PULS row's part of speech to match the
+    word record's pos/tags
+- id: F-2
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: formal check-in «Як ви?»
+  - lesson: 2
+    step: s1
+    quote: the informal check-in «Як ти?»
+  dimension: evidence_gap
+  severity: MINOR
+  claim: 'Both lessons teach the check-in question («Як ви?», «Як ти?») by composing
+    it from W-279 with W-007 or W-002. None of the evidence ids they cite (T-501/502/504/505,
+    S-50x, V-50x) shows the question used as a check-in, or the expected replies to
+    it. Under R-26 the writer cannot search for a model. The corpus does have one:
+    ULP S1 L1 gives «Як ти?» as ''How are you?'' together with reply turns (search_text
+    rr-c76bfde9346184898b86, chunk ulp-1-00-lesson-notes_l0001_w002). This is a pack-builder
+    task: add that record and cite it in both s1 steps. It also bears on evidence_fit
+    for the a2 workbook replies in lesson 2.'
+  evidence:
+    receipt: rr-c76bfde9346184898b86
+  expected: 'Анна: Як ти?'
+- id: F-3
+  status: active
+  locations:
+  - lesson: 3
+    activity: a2
+    quote: Match acquired closing formulas to contrasting adult communication situations.
+  dimension: activity
+  severity: MINOR
+  claim: 'Lesson 3 uses match-up for both its inline and its workbook activity, and
+    both do the same thing: pair a closing with a scene or situation. Its job includes
+    ''complete a short written message'', yet no activity has the learner put a message
+    together (greeting, then detail, then close) or find and fix a wrong close. The
+    message appears only in the teach step and in the lesson 4 recap. The source shows
+    a written message has that greeting, main part, farewell structure (search_text
+    rr-a1734a0ae725af8ad27d, 8-klas-ukrmova-avramenko-2025_s0104). An order or find-and-fix
+    workbook item would test the step the job names and would change the task operation
+    (R-19).'
+  evidence:
+    receipt: rr-a1734a0ae725af8ad27d
+- id: F-4
+  status: active
+  locations:
+  - lesson: 2
+    activity: a2
+    quote: so only one reply fits
+  dimension: activity
+  severity: MINOR
+  claim: The quiz offers both «добре» and «чудово» as replies, and the focus asks
+    for a cue that makes only one reply fit. ULP lists добре, чудово and нормально
+    as acceptable answers to the same check-in (search_text rr-c76bfde9346184898b86,
+    ulp-1-00-lesson-notes_l0002_w005). A key that tells these two apart rests on a
+    fine degree-of-mood cue given in English, so it is likely to look arbitrary. Either
+    do not let the two compete in one item, or accept both and score the register
+    or turn type instead.
+  evidence:
+    receipt: rr-c76bfde9346184898b86
+  expected: добре / чудово / нормально
+- id: F-5
+  status: active
+  locations:
+  - lesson: 1
+    activity: a1
+    quote: Match each of the three familiar words to its marked stress pattern
+  dimension: activity
+  severity: MINOR
+  claim: 'The only check on G-a1-026 is matching words to stress patterns. That tests
+    where the stress falls, which was taught at position 2 (G-a1-014). It does not
+    test the new point from T-501: that unstressed е moves towards [и] and unstressed
+    и towards [е] (search_text rr-a2b270b410c5b7d49c49, 5-klas-ukrmova-zabolotnyi-2023_s0076).
+    The activity also tacks an unrelated name-exchange rehearsal onto the same item.
+    A fair model would have the learner pick out the reduced vowel in сестра and дитина
+    after hearing V-504 and V-505, and leave the name rehearsal to the teach step
+    or to a2.'
+  evidence:
+    receipt: rr-a2b270b410c5b7d49c49
+  expected: Ненаголошений [е] вимовляємо з наближенням до [и].
+- id: F-6
+  status: active
+  locations:
+  - lesson: 2
+    step: s1
+    quote: familiar belonging with the previously supported possessive label
+  dimension: learner_fit
+  severity: MINOR
+  claim: 'Lesson 2 recycles only two object labels for the ''familiar belonging''
+    turn: W-216 ґудзик and W-218 дзеркало, both position-5 demonstration words. PULS
+    rates ґудзик B1 (query_cefr_level rr-838a0f3992744d20aec4). A button or a mirror
+    is not a purposeful topic in an adult first conversation (arc §12(g)), and «моє
+    дзеркало» brings in possessive agreement that is not taught until position 8.
+    Make the belonging turn optional, or route it through the family-photo option,
+    and leave object talk to position 8.'
+  evidence:
+    receipt: rr-838a0f3992744d20aec4
+  expected: ґудзик (B1, іменник)
+- id: F-7
+  status: active
+  locations:
+  - field: focus
+    quote: Unresolved formula ids remain withheld from teaching and scoring.
+  dimension: evidence_gap
+  severity: MINOR
+  claim: The accepted arc r6 (§12(a), §12(c)) gives position 6 the turn formulas «Що
+    нового?», «Солодких снів!», «дати п'ять» and «передати привіт» before the checkpoint
+    at position 7. The plan rightly withholds them because their formula records are
+    unresolved, but it names no later owner, so this inventory from the arc has no
+    home. A corpus search for «Що нового» found the phrase only in a ULP Season 5
+    episode title, with no A1-level model (search_text rr-a8902bd0ea747a05b3f3). The
+    pack-builder should resolve these formulas or record where they move, so the withholding
+    is tracked and not lost.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-a8902bd0ea747a05b3f3
+      outcome: hits_but_no_support
