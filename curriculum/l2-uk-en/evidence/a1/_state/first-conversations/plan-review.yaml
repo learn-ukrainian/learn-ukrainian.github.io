@@ -1,8 +1,8 @@
 access: full
-attempt_id: cto-5851-a1clean8-first-conversations-a1
+attempt_id: a1-10-13527-first-conversations-a1
 harness: claude
-manifest_sha256: cfe4a89614b4994ef703b7749c789dd8ef9d18270b22de986f4b212c196a8e9f
+manifest_sha256: c23b7f831dc9895853a51b2f693df27ec6535e0d0ab82303e29c00953c9c9618
 reviewer_family: anthropic
 reviewer_model: claude-opus-5-5
-validated_at: '2026-12-01T14:17:14+00:00'
-verdict: APPROVE
+validated_at: '2026-12-01T21:25:08+00:00'
+verdict: REVISE

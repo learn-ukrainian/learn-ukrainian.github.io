@@ -1,0 +1,143 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-10-13527-first-conversations-a1"
+  attempt_id: "a1-10-13527-first-conversations-a1"
+  manifest_sha256: "c23b7f831dc9895853a51b2f693df27ec6535e0d0ab82303e29c00953c9c9618"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "claude-opus-5-5"
+  harness: "claude-code"
+  family: "anthropic"
+  prompt_sha256: "5c13e6f9bb0af798d2222a3a9a9e39e4acc4f2fd690f5f284252bbcb4ce8b66d"
+checks:
+  # The standalone recap (lesson 4) has a real practical task: choice of register, check-in form, time of day and a rewritten message. Shape accepted; lesson 3's thinness is recorded under sizing (F-05).
+  closing_shape: clean
+  title_describes_job: clean
+  # Scope sidecar: letters 0, grammar 1, core 8. No title states an inventory quantity.
+  title_quantities: clean
+  # verify_words rr-83185316ac97a6381015: чудово, добраніч, день, сестра, дитина, як, ви, ти, жаль, приємно, гарного, собі, ні found 14/14 with marker-free analyses.
+  # verify_stress rr-614bf3b106c53ae0b15f: сестра́ (final stress, so the first е is unstressed); rr-6cb46350d348eb2cfbd2: дити́на (second и stressed). These match the s1 teaching claims.
+  # check_russian_shadow rr-5cc37973cda81669a278 (добраніч) and rr-3be9c239e0ec1d3186d8 (чудово): no match.
+  # query_cefr_level rr-05ff4ae451e4df3167b1: чудово A1. rr-caf345a472e35a2c0bbf: як as adverb is A1 (the word-store B1 is the particle sense). rr-45fbf2e989a4e730df83: добраніч has no PULS level (missing coverage only).
+  quoted_forms: clean
+  # Lesson 1 builds on position-3 formulas (W-296, W-298) and position-4 family labels. The plan analyses no chunk and teaches nothing the arc places later.
+  sequencing: clean
+  sizing:
+    - F-05
+  inventory:
+    - F-03
+    - F-07
+  activities:
+    - F-01
+    - F-02
+    - F-06
+  evidence_fit:
+    - F-04
+  # S-505 (Standard :578-579, unstressed е/и) is served by lesson 1. S-501 (farewells incl. Добраніч) is served by lesson 3's teaching, though it is cited only in lesson 1 (see F-04). The 4–6-turn dialogue (S-504) is served by lessons 1, 2 and 4.
+  standard_and_ulp: clean
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - { lesson: 1, activity: "a1", quote: "Match each of the three familiar words to its marked stress pattern" }
+    dimension: activity
+    severity: MAJOR
+    claim: >-
+      This match-up is the only practice for G-a1-026 (stressed vs unstressed е/и), but it cannot test that point.
+      Its three targets have one, two and three syllables (день, сестра́ per rr-614bf3b106c53ae0b15f, дити́на per
+      rr-6cb46350d348eb2cfbd2), so each word pairs with its stress pattern by syllable count alone. The learner never has
+      to hear or identify an unstressed е or и, and the plan's own rule that "no activity prompt gives its answer" is
+      broken. The workbook order activity (a2) practises conversation turns, not vowels. Fix: redesign a1 so that the
+      operation is hearing and choosing. For example, from the V-503–V-505 recordings, pick which е or и is stressed, or
+      sort heard vowels as clear or approximated (T-501). Use items that cannot be separated by length.
+    evidence: { receipt: "rr-6cb46350d348eb2cfbd2" }
+  - id: F-02
+    status: active
+    locations:
+      - { lesson: 2, activity: "a2", quote: "На жаль." }
+    dimension: activity
+    severity: MINOR
+    claim: >-
+      The quiz offers «На жаль.» as a complete stand-alone reply. The adult A1 source models it inside a reply with the
+      polarity word: OHO p.46 has «Ні, на жаль, …». Taught alone, it gives the learner a fragment as a reply. Pair it
+      with the acquired W-062 «ні», which is not currently recycled in this module. Separately, the options mix
+      capitalised, punctuated sentence replies («Так собі.») with bare lowercase words («добре», «чудово»). Learners can
+      exploit that formatting difference as a cue, so normalise the option format.
+    evidence: { receipt: "rr-3ded26be19e7ae0b0fe1" }
+    expected: "Ні, на жаль,"
+  - id: F-03
+    status: active
+    locations:
+      - { lesson: 1, step: "s1", quote: "Rehearse the brief responses" }
+    dimension: learner_fit
+    severity: MINOR
+    claim: >-
+      The plan teaches the check-in «Як ви?» / «Як ти?». OHO lesson 11's model pairs the reply with thanks and a return
+      question («Я добре, дякую. А ви?»), but W-292 «Дякую!», acquired at position 2, appears in no recycled list of
+      this module. The 4–6-turn exchanges therefore lose their most natural connecting turn. The plan-validate note
+      also lists W-292, W-289 and W-062 among the earlier core words this module does not recycle. Recycle W-292 in
+      lessons 1–2 and the recap.
+    evidence: { receipt: "rr-d9dc350654dd8ad4674d" }
+  - id: F-04
+    status: active
+    locations:
+      - { lesson: 3, step: "s1", quote: "Model the night-time interjection from its word record" }
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      Lesson 3 teaches when to use добраніч rather than a daytime close, but none of its evidence supports that usage.
+      T-502 does not contain добраніч. S-501, the Standard line listing «Добраніч» among farewells, is cited only in
+      lesson 1. SUM-20 has no entry (rr-80b8d52c5add71ce2f82, no_hits). The key's "sourced reason" therefore has no
+      record behind it. ULP S1 L2 (chunk ulp-1-00-lesson-notes_l0002_w002) gives the contrast explicitly: evening
+      greeting «Добрий вечір!» versus «Добраніч!» for the time people go to sleep, with «Гарного дня!» answered by
+      «Дякую, і вам.». Pack-builder task: add this record and cite S-501 in lesson 3. The lesson should also recycle
+      W-289 «Добрий вечір!», so that the learner does not use добраніч as an evening greeting.
+    evidence: { receipt: "rr-67b6545c0255b4db4c5a" }
+    expected: "and time when people go to sleep"
+  - id: F-05
+    status: active
+    locations:
+      - { lesson: 3, quote: "Choose a suitable night-time or daytime close" }
+    dimension: job
+    severity: MINOR
+    claim: >-
+      Lesson 3 drags. It introduces one interjection, and its two activities both choose a close. Its writing duty (a
+      short message with a chosen greeting, detail and close) is repeated almost verbatim by the recap's "write a short
+      message changing the recipient or time of day", and the position-7 checkpoint follows immediately. The arc
+      estimates three lessons. Recommend one of two fixes: fold the night/day closing contrast into lesson 2 as a step,
+      or make lesson 3 the module's closing lesson with an embedded recap step (R-03 short-module option). This
+      finding also touches closing_shape, which is otherwise acceptable.
+    unsupported_by_source:
+      searches:
+        - { receipt: "rr-67b6545c0255b4db4c5a", outcome: "hits_but_no_support" }
+  - id: F-06
+    status: active
+    locations:
+      - { lesson: 3, activity: "a1", quote: "Match the worked daytime and bedtime closings to their pictured scenes" }
+    dimension: activity
+    severity: MINOR
+    claim: >-
+      The inline match-up has two targets (W-273, W-306). Matching one pair forces the other, so it is a binary guess.
+      The workbook activity is a second match-up, so lesson 3 uses only one task operation. The lesson's job ("complete
+      a short written message") gets no practice with feedback in either activity. An R-19 find-and-fix model fits
+      well here: for example, a short message whose close does not suit the stated time or recipient, for the learner
+      to spot and correct.
+    unsupported_by_source:
+      searches:
+        - { receipt: "rr-67b6545c0255b4db4c5a", outcome: "hits_but_no_support" }
+  - id: F-07
+    status: active
+    locations:
+      - { lesson: 2, step: "s1", quote: "familiar belonging with the previously supported possessive label" }
+    dimension: learner_fit
+    severity: MINOR
+    claim: >-
+      The only acquired belonging labels recycled here are the position-5 phonetic demonstration words W-216 ґудзик
+      (button) and W-218 дзеркало (mirror). Neither makes a plausible topic in an adult first conversation. W-188
+      вишиванка, a position-5 core word attested in VESUM and not recycled in this module, gives a natural, culturally
+      grounded belonging turn under the same fixed-model possessive constraint. The family-photo route stays
+      available.
+    evidence: { receipt: "rr-83185316ac97a6381015" }
+    expected: "вишиванка"

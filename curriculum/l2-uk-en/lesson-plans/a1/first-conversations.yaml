@@ -3,7 +3,7 @@ module: first-conversations
 level: a1
 sequence: 6
 slug: first-conversations
-version: '6.0'
+version: '7.0'
 title: Дуже приємно!
 subtitle: Purposeful first conversations and appropriate endings
 focus: Sustain a scaffolded 4-6-turn conversation with greetings, Добраніч, personal data, family and
@@ -28,6 +28,11 @@ changelog:
 - '5.0 (2026-12-01): Teach the check-in question, use plausible replies in practice, and check
   daytime and night-time farewells in context.'
 - '6.0 (2026-12-01): Give the exact check-in models and their word records in the plan.'
+- '7.0 (2026-12-01): Repair Contract 1 REVISE findings: redesign L1 a1 as a four-vowel
+  group-sort so syllable length cannot give away the key (F-01), recycle W-062 and normalise
+  L2 a2 option punctuation (F-02), recycle W-292 across L1-L4 (F-03), cite S-501 and recycle
+  W-289 in L3 (F-04), replace L3 binary/duplicate match-ups with a five-option quiz and
+  message-ordering task (F-06), and recycle W-188 instead of phonetic demo nouns in L2/L4 (F-07).'
 arc_ref:
   level: a1
   position: 6
@@ -89,6 +94,7 @@ lessons:
       - W-227
       - W-206
       - W-236
+      - W-292
   steps:
   - id: s1
     kind: teach
@@ -98,7 +104,7 @@ lessons:
       Hear the familiar formal name question and the start of the reply. Show a worked formal greeting,
       name, origin and close using the complete name and origin chunks from position 3. Model the
       formal check-in «Як ви?» with W-279 and W-007.
-      Rehearse the brief responses and the pleasant-meeting formula with the appropriate turns.
+      Rehearse the brief responses paired with thanks (W-292) and the pleasant-meeting formula with the appropriate turns.
     introduces:
       letters: *id001
       grammar: &id002
@@ -116,6 +122,7 @@ lessons:
       - W-074
       - W-287
       - W-290
+      - W-292
       - W-296
       - W-298
       - W-076
@@ -157,6 +164,7 @@ lessons:
       - W-074
       - W-287
       - W-290
+      - W-292
       - W-296
       - W-298
       - W-195
@@ -171,10 +179,14 @@ lessons:
   - a2
   activities:
   - id: a1
-    type: match-up
+    type: group-sort
     placement: inline
-    focus: Match each of the three familiar words to its marked stress pattern and explain the stronger
-      beat in the key. After the check, hear the name question and rehearse a reply opening from the
+    focus: Listen to V-503 through V-505 (or use the T-501 stress cues if playback is unavailable)
+      and sort the four highlighted vowel occurrences—stressed «е» in «день», unstressed «е» in
+      «сестра», unstressed first «и» in «дитина» and stressed second «и» in «дитина»—into clear
+      stressed vowels versus approximated unstressed vowels (T-501), so syllable count cannot give
+      away the key. Explain each vowel's pronunciation tendency in the key while keeping spelling
+      unchanged. After the check, hear the name question and rehearse a reply opening from the
       model card. Rehearse the exchange from the same card if playback is unavailable.
     targets:
     - W-076
@@ -184,9 +196,10 @@ lessons:
   - id: a2
     type: order
     placement: workbook
-    focus: Order acquired conversational turns to make a purposeful four-to-six-turn meeting. Several
-      orders may be natural; bind each scored sequence to a clear context and explain why the key fits,
-      then perform a personal version.
+    focus: Order acquired conversational turns to make a purposeful four-to-six-turn meeting,
+      including a check-in reply with thanks (W-292). Several orders may be natural; bind each
+      scored sequence to a clear context and explain why the key fits, then perform a personal
+      version.
     targets:
     - W-238
     - W-236
@@ -196,6 +209,7 @@ lessons:
     - W-001
     - W-002
     - W-074
+    - W-292
     learner_reads: []
   videos:
   - evidence: V-501
@@ -235,7 +249,9 @@ lessons:
       recycled:
       - W-001
       - W-002
+      - W-062
       - W-074
+      - W-292
       - W-296
       - W-305
       - W-238
@@ -246,17 +262,17 @@ lessons:
       - W-101
       - W-010
       - W-011
-      - W-218
-      - W-216
+      - W-188
   steps:
   - id: s1
     kind: teach
     teach: Rehearse a peer greeting, a name or family-label turn, the informal check-in «Як ти?»,
-      a short response, and a suitable close. Build the check-in with W-279 and W-002.
-      Add the sourced neutral status, regret and good-day formulas
-      as whole chunks. Identify a
-      familiar belonging with the previously supported possessive label. Change an owner or interlocutor
-      and adapt the exchange; no unavailable formula is taught.
+      a short response paired with thanks (W-292), and a suitable close. Build the check-in with
+      W-279 and W-002. Add the sourced neutral status, polite regret (paired with W-062 «ні» as
+      «Ні, на жаль.» rather than a stand-alone fragment) and good-day formulas as whole chunks.
+      Identify a culturally grounded familiar belonging (W-188 «вишиванка») with the previously
+      supported possessive label, keeping the family-photo route available. Change an owner or
+      interlocutor and adapt the exchange; no unavailable formula is taught.
     introduces:
       letters: *id004
       grammar: &id005 []
@@ -269,7 +285,9 @@ lessons:
       vocabulary:
       - W-001
       - W-002
+      - W-062
       - W-074
+      - W-292
       - W-296
       - W-305
       - W-238
@@ -280,8 +298,7 @@ lessons:
       - W-101
       - W-010
       - W-011
-      - W-218
-      - W-216
+      - W-188
     evidence: &id006
     - T-502
     - T-504
@@ -303,7 +320,9 @@ lessons:
       - W-306
       - W-001
       - W-002
+      - W-062
       - W-074
+      - W-292
       - W-296
       - W-305
       - W-238
@@ -314,8 +333,7 @@ lessons:
       - W-101
       - W-010
       - W-011
-      - W-218
-      - W-216
+      - W-188
     evidence: *id006
     practice:
     - a2
@@ -326,34 +344,42 @@ lessons:
   - id: a1
     type: phrase-table
     placement: inline
-    focus: Use a small table of acquired greeting, identity, status and closing alternatives to rehearse
-      different purposeful peer exchanges. Every printed option is an acquired record or a source-grounded
-      combination of acquired words; columns express communicative role, not grammatical case.
+    focus: Use a small table of acquired greeting, identity, status, thanks and closing alternatives
+      to rehearse different purposeful peer exchanges. Every printed option is an acquired record or
+      a source-grounded combination of acquired words; columns express communicative role, not
+      grammatical case.
     targets:
     - W-303
     - W-304
     - W-306
+    - W-062
+    - W-292
     learner_reads: []
   - id: a2
     type: quiz
     placement: workbook
-    focus: Choose a response fitting the Ukrainian turn and the adult situation. Use complete acquired
-      replies as alternatives. Give the speaker a clear intention or mood so only one reply fits
-      each turn. Explain that cue in English after the choice and shuffle the reply order.
+    focus: Choose a complete response fitting the Ukrainian turn and the adult situation, using
+      uniform sentence capitalisation and punctuation across all options so formatting gives no
+      cue. Pair W-304 with W-062 («Ні, на жаль.») rather than offering a stand-alone fragment, and
+      pair positive status replies with W-292. Give the speaker a clear intention or mood so only
+      one reply fits each turn. Explain that cue in English after the choice and shuffle the reply
+      order.
     targets:
     - W-303
     - W-304
     - W-306
+    - W-062
+    - W-292
     - W-236
     - W-238
     - W-305
     learner_reads: []
     options:
     - Так собі.
-    - На жаль.
+    - Ні, на жаль.
     - Гарного дня!
-    - добре
-    - чудово
+    - Добре, дякую!
+    - Чудово, дякую!
     - Дуже приємно!
   videos:
   - evidence: V-501
@@ -389,7 +415,9 @@ lessons:
       incidental: []
       recycled:
       - W-287
+      - W-289
       - W-290
+      - W-292
       - W-294
       - W-305
       - W-306
@@ -401,9 +429,11 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Model the night-time interjection from its word record and contrast its use with the acquired
-      daytime and general farewells. Use the familiar courtesy sequence in T-502, then write a supported
-      short message with a chosen greeting, a personal detail and an appropriate close. Do not introduce
+    teach: Model the night-time farewell interjection W-273 («Добраніч!») from S-501 and its word
+      record, explicitly contrasting it as a farewell with the evening greeting W-289 («Добрий
+      вечір!») from T-502 and with the acquired daytime and general farewells (W-306, W-290, W-294).
+      Use the familiar courtesy sequence in T-502, then write a supported short message with a
+      chosen greeting, a personal detail, thanks (W-292) and an appropriate close. Do not introduce
       the separate unresolved sweet-dreams expression.
     introduces:
       letters: *id007
@@ -414,7 +444,9 @@ lessons:
       grammar: []
       vocabulary:
       - W-287
+      - W-289
       - W-290
+      - W-292
       - W-294
       - W-305
       - W-306
@@ -425,6 +457,7 @@ lessons:
       - W-002
     evidence: &id009
     - T-502
+    - S-501
     - S-503
     - S-504
     - V-501
@@ -439,7 +472,9 @@ lessons:
       vocabulary:
       - W-273
       - W-287
+      - W-289
       - W-290
+      - W-292
       - W-294
       - W-305
       - W-306
@@ -456,26 +491,50 @@ lessons:
   - a2
   activities:
   - id: a1
-    type: match-up
+    type: quiz
     placement: inline
-    focus: Match the worked daytime and bedtime closings to their pictured scenes. Say each closing
-      and explain the time of day in the key.
+    focus: Choose the appropriate evening greeting or daytime, general or bedtime farewell across
+      five contrasting adult scenes so every item requires a real situational choice rather than a
+      binary guess. Contrast evening arrival («Добрий вечір!», T-502) with bedtime parting
+      («Добраніч!», S-501) and daytime or general farewells (W-306, W-290, W-294). Say each chosen
+      formula aloud and explain the time-of-day and greeting-versus-farewell reason in the key.
     targets:
     - W-273
-    - W-306
-    learner_reads: []
-  - id: a2
-    type: match-up
-    placement: workbook
-    focus: Match acquired closing formulas to contrasting adult communication situations. Supply a sourced
-      reason for every pair, with record-bound form sides; then change the message recipient and choose
-      a suitable close.
-    targets:
-    - W-273
+    - W-289
     - W-306
     - W-290
     - W-294
     learner_reads: []
+    options:
+    - Добрий вечір!
+    - Добраніч!
+    - Гарного дня!
+    - До побачення!
+    - Бувай!
+  - id: a2
+    type: fill-in
+    placement: workbook
+    focus: Complete short written messages for contrasting adult recipients and times of day by
+      choosing the fitting greeting, thanks or closing from the option bank (contrasting evening
+      arrival W-289 with bedtime parting W-273 and daytime or general farewells W-306, W-290,
+      W-294), and fix a mismatched closing in a worked message prompt. Explain why the chosen
+      formula matches S-501 and T-502.
+    targets:
+    - W-273
+    - W-289
+    - W-306
+    - W-290
+    - W-292
+    - W-294
+    - W-305
+    learner_reads: []
+    options:
+    - Добрий вечір!
+    - Добраніч!
+    - Гарного дня!
+    - До побачення!
+    - Бувай!
+    - Дякую!
   videos:
   - evidence: V-501
     use: Revisit the first meeting, then choose a closing for the two message scenes.
@@ -504,9 +563,12 @@ lessons:
       - W-001
       - W-002
       - W-007
+      - W-062
       - W-074
       - W-287
+      - W-289
       - W-290
+      - W-292
       - W-294
       - W-296
       - W-298
@@ -518,8 +580,7 @@ lessons:
       - W-101
       - W-010
       - W-011
-      - W-218
-      - W-216
+      - W-188
       - W-238
       - W-236
       - W-305
@@ -538,9 +599,12 @@ lessons:
       - W-001
       - W-002
       - W-007
+      - W-062
       - W-074
       - W-287
+      - W-289
       - W-290
+      - W-292
       - W-294
       - W-296
       - W-298
@@ -552,8 +616,7 @@ lessons:
       - W-101
       - W-010
       - W-011
-      - W-218
-      - W-216
+      - W-188
       - W-238
       - W-236
       - W-305
@@ -566,6 +629,7 @@ lessons:
     - T-501
     - T-502
     - T-504
+    - S-501
     - V-501
     - V-506
     - T-505
