@@ -29,6 +29,10 @@ rejections is re-implemented), then:
    ``fixloop verdict <level> <slug> --repair-projections`` rewrites it;
 3. **rejected** — writes the saved return and an ``attempts`` row (``verdict: REJECTED`` with the
    validator's codes), nothing else. Count it as a failed review with ``--failure``;
+   An APPROVE is rejected the same way when the attempt's ledger has no successful receipt of one of the
+   Sources operations every Ukrainian review runs (rules core P2: ``verify_words``, ``query_cefr_level``,
+   ``check_russian_shadow``), with one ``required_source_missing_<tool>`` code per missing operation; a
+   REVISE is recorded without them;
    A first-seat lesson attempt past a **terminal budget** is refused the same way (``budget_terminal``, a
    REJECTED row that touches no budget, settle item or verdict file): the lesson's REVISE rounds are past the
    limit, or the module's regenerations are spent and the lesson's verdict of record is a REVISE on the very
@@ -98,6 +102,7 @@ from lu_machinery.review.seeds import manifest as seed_manifest
 from scripts.build.fresh.manifest import changed_inputs
 from scripts.build.fresh.path_guard import checked_existing_path
 from scripts.review import fixloop
+from scripts.review.receipts import ledger as receipt_ledger
 from scripts.review.validate.validate import ReviewReturnError, extract_review_yaml, validate_review
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -115,6 +120,10 @@ SEED_UNSUPPORTED = "seed_unsupported"
 BUDGET_TERMINAL = "budget_terminal"
 PROMPT_SHA256_UNATTESTABLE = "prompt_sha256_unattestable"
 REVIEW_RETURN_TASK_MISMATCH = "review_return_task_mismatch"
+# Rules core P2: a Ukrainian review runs these Sources operations. An APPROVE whose ledger has no successful
+# receipt of one is rejected with ``required_source_missing_<tool>``, one code per missing operation.
+REQUIRED_APPROVAL_SOURCES = ("verify_words", "query_cefr_level", "check_russian_shadow")
+REQUIRED_SOURCE_MISSING = "required_source_missing_"
 
 
 class RecordError(Exception):
@@ -922,7 +931,40 @@ def _rejection_codes(
         review_access=review_access,
     )
     codes += [item.code for item in result.rejections]
+    if result.ok and result.verdict == "APPROVE":
+        codes += _missing_approval_sources(Path(ledger_path), ids, manifest_sha)
     return list(dict.fromkeys(codes))
+
+
+def _missing_approval_sources(ledger_path: Path, ids: dict[str, Any], manifest_sha: str) -> list[str]:
+    """``required_source_missing_<tool>`` for each required operation with no successful receipt of this attempt.
+
+    A receipt counts when it is bound to this review, attempt and manifest, the call succeeded and its
+    recorded outcome is neither an error nor unavailable evidence. An unreadable ledger proves nothing.
+    """
+    try:
+        receipts = receipt_ledger.records(ledger_path)
+    except (OSError, ValueError, receipt_ledger.LedgerError):
+        receipts = []
+
+    def succeeded(receipt: dict[str, Any], tool: str) -> bool:
+        facts = receipt.get("outcome_facts")
+        return (
+            receipt.get("tool") == tool
+            and receipt.get("review_id") == ids["review_id"]
+            and receipt.get("attempt_id") == ids["attempt_id"]
+            and receipt.get("manifest_sha256") == manifest_sha
+            and receipt.get("status") == "ok"
+            and isinstance(facts, dict)
+            and facts.get("status") != "error"
+            and not facts.get("unavailable", True)
+        )
+
+    return [
+        f"{REQUIRED_SOURCE_MISSING}{tool}"
+        for tool in REQUIRED_APPROVAL_SOURCES
+        if not any(succeeded(receipt, tool) for receipt in receipts)
+    ]
 
 
 def _persist_accepted(

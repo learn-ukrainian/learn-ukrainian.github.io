@@ -40,6 +40,33 @@ PROSE = "lesson prose alpha"
 ITEM = "alpha-item-text"
 
 
+# What a successful call of each rule-required Sources operation returns (rules core P2).
+REQUIRED_SOURCE_RESULTS = {
+    "verify_words": "Found: 1/1",
+    "query_cefr_level": "Found 1 results in **PULS CEFR**",
+    "check_russian_shadow": '{"matches_russian": false, "confidence": 0.0}',
+}
+
+
+def required_receipts(
+    ledger: Path,
+    digest: str,
+    review_id: str,
+    attempt_id: str,
+    tools: tuple[str, ...] = record.REQUIRED_APPROVAL_SOURCES,
+) -> None:
+    """Ledger one successful call of each required operation, as a review that ran them does."""
+    for tool in tools:
+        _record(
+            ledger,
+            manifest=digest,
+            result=REQUIRED_SOURCE_RESULTS[tool],
+            attempt_id=attempt_id,
+            review_id=review_id,
+            tool=tool,
+        )
+
+
 class World:
     """A tmp repository with a three-lesson module, its manifests, dispatch records and a database."""
 
@@ -120,12 +147,17 @@ class World:
         ids: tuple[str, str] | None = None,
         manifest: str | None = None,
         previous: str | None = None,
+        sources: tuple[str, ...] = record.REQUIRED_APPROVAL_SOURCES,
     ) -> dict[str, Any]:
-        """Write a review return, its ledger and (for the receipts a finding names) ledger records; returns the paths."""
+        """Write a review return, its ledger and (for the receipts a finding names) ledger records; returns the paths.
+
+        The ledger holds a successful call of each operation in ``sources`` (default: every rule-required one).
+        """
         review_id, attempt_id = ids or self.next_ids()
         digest = manifest or self.digest(n)
         ledger = self.ledgers / review_id / f"{attempt_id}.jsonl"
         create_empty_ledger(ledger)
+        required_receipts(ledger, digest, review_id, attempt_id, sources)
         checks = {name: "clean" for name in LESSON_CHECKS}
         if n == 3:
             checks["recap"] = "clean"
@@ -314,6 +346,37 @@ def test_an_accepted_return_writes_the_saved_return_the_verdict_file_and_one_row
     assert (attempt["level"], attempt["slug"], attempt["lesson_n"], attempt["kind"]) == (LEVEL, SLUG, 2, "lesson")
     assert attempt["manifest_sha256"] == world.digest(2) and attempt["task_id"] == "review-claude"
     assert len(world.db_rows("findings")) == 2
+
+
+@pytest.mark.parametrize(
+    ("findings", "missing", "recorded"),
+    [
+        *(
+            pytest.param([], (tool,), "REJECTED", id=f"approve-without-{tool}")
+            for tool in record.REQUIRED_APPROVAL_SOURCES
+        ),
+        pytest.param([], (), "APPROVE", id="approve-with-all-three"),
+        pytest.param(
+            [finding("F-01", severity="MAJOR")], record.REQUIRED_APPROVAL_SOURCES, "REVISE", id="revise-without-any"
+        ),
+    ],
+)
+def test_ukrainian_approval_recorded_without_the_rule_required_sources_operations_is_refused(
+    world: World, findings: list[dict[str, Any]], missing: tuple[str, ...], recorded: str
+) -> None:
+    """Defect class: a Ukrainian approval recorded without the rule-required Sources operations (rules core P2).
+
+    An APPROVE needs a successful verify_words, query_cefr_level and check_russian_shadow receipt in its own
+    ledger; each one missing refuses it with a code naming that operation. A REVISE records without them.
+    """
+    present = tuple(tool for tool in record.REQUIRED_APPROVAL_SOURCES if tool not in missing)
+    outcome = world.record(world.make_return(2, findings, sources=present))
+    assert outcome.verdict == recorded
+    assert outcome.accepted is (recorded != "REJECTED")
+    expected = [f"{record.REQUIRED_SOURCE_MISSING}{tool}" for tool in missing] if recorded == "REJECTED" else []
+    assert list(outcome.rejection_codes or []) == expected
+    [attempt] = world.db_rows("attempts")
+    assert attempt["verdict"] == recorded
 
 
 def test_identities_come_from_the_dispatch_record_not_from_the_return(world: World) -> None:
@@ -1223,6 +1286,7 @@ def test_a_plan_verdict_written_by_record_is_accepted_by_plan_promote(
     ledger = tmp_path / "review-receipts" / "review-p" / "attempt-p.jsonl"
     create_empty_ledger(ledger)
     _record(ledger, manifest=digest, result="attested result", attempt_id="attempt-p", review_id="review-p")
+    required_receipts(ledger, digest, "review-p", "attempt-p")
     review = tmp_path / "plan.return.yaml"
     _dump(
         review,

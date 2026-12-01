@@ -10329,16 +10329,6 @@
     },
     {
       "path": "scripts/lexicon/runner/fetch_ulif_homonyms.py",
-      "code": "arg-type",
-      "message": "Argument 2 to \"_keep_walk\" has incompatible type \"Connection | None\"; expected \"Connection\""
-    },
-    {
-      "path": "scripts/lexicon/runner/fetch_ulif_homonyms.py",
-      "code": "arg-type",
-      "message": "Argument 2 to \"_keep_walk\" has incompatible type \"Connection | None\"; expected \"Connection\""
-    },
-    {
-      "path": "scripts/lexicon/runner/fetch_ulif_homonyms.py",
       "code": "misc",
       "message": "Cannot infer type of lambda"
     },

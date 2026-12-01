@@ -18,7 +18,7 @@
   raw responses, 2026-09). The MCP `sources` server (port 8766) reads it; every
   `mcp__sources__*` tool, `verify_quote`, `search_literary`, etc. hit this file.
 - **Journal mode is WAL and is declared by the writers** (`build_sources_db.py` right after
-  its atomic swap, `fetch_ulif_homonyms.py prepare_database` on every walk start; each
+  its atomic swap, `fetch_ulif_homonyms.py prepare_database` on every `parse` start; each
   asserts the PRAGMA returns `wal`). Evidence readers (`build-words`, `words-verify`,
   `build-pack`, `pack-verify`) **pin one snapshot per session**: a long read transaction
   that in WAL costs a concurrent writer nothing. In DELETE mode the same pinned read holds

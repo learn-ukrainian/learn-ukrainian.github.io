@@ -415,7 +415,7 @@
       },
       {
         "path": "scripts/lexicon/ulif_raw_cache.py",
-        "sha256": "e4d5a8f2a8a724ff237de1f05289c2323b186b212b0cb3282e07aff863248e53"
+        "sha256": "fef7797eedd645206efb9ba4d1e6762dad84f8e4e63fba2053231f31288a25be"
       },
       {
         "path": "scripts/lexicon/ulp_glossary_parse.py",
