@@ -926,6 +926,8 @@ def test_a_granted_retry_is_not_reported_terminal_by_the_recorder_until_the_next
         conn.close()
     granted = world.record(world.make_return(2))  # the 4th attempt, the one the grant allows
     assert granted.verdict == "APPROVE" and granted.terminal == []
+    decide = ["--repo-root", str(world.root), "--db", str(world.db), "budget-decision", LEVEL, SLUG, "2"]
+    assert fixloop.main([*decide, "--budget", "review_failures", "--decision", "again", "--decided-by", "x"]) == 2
     fifth = fail()
     assert [item["reason"] for item in fifth.terminal] == ["review_failure_after_fallback"]
     [budget] = world.db_rows("budgets", "lesson_n = 2")

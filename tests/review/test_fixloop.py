@@ -1199,8 +1199,12 @@ def test_the_cli_records_a_dispute_and_an_operator_decision(world: World, capsys
     assert "not waiting for the operator" in capsys.readouterr().err
 
 
-def _fail_review(world: World, n: int, i: int) -> None:
-    """One counted first-seat review failure of lesson ``n`` (0: the plan, written as ``record --failure`` writes it)."""
+def _review(world: World, n: int, i: int, *, accepted: bool = False) -> None:
+    """One first-seat review of lesson ``n`` (0: the plan, written as the recorder writes it): a counted failure,
+    or an accepted APPROVE."""
+    if n != db.PLAN_LESSON_N and accepted:
+        assert world.record(world.make_return(n)).verdict == "APPROVE"
+        return
     if n != db.PLAN_LESSON_N:
         record_module.record_return(
             None,
@@ -1230,13 +1234,14 @@ def _fail_review(world: World, n: int, i: int) -> None:
                     "reviewer_model": "gpt-6.2-sol",
                     "reviewer_family": "openai",
                     "harness": "codex",
-                    "verdict": "FAILED",
+                    "verdict": "APPROVE" if accepted else "FAILED",
                     "validated_at": "t",
                     "task_id": "review-codex",
-                    "failure_reason": "timeout",
+                    "failure_reason": None if accepted else "timeout",
                 },
             )
-            db.bump_budget(conn, LEVEL, SLUG, db.PLAN_LESSON_N, "review_failures")
+            if not accepted:
+                db.bump_budget(conn, LEVEL, SLUG, db.PLAN_LESSON_N, "review_failures")
     finally:
         conn.close()
 
@@ -1258,8 +1263,8 @@ def test_an_approved_retry_decision_lifts_the_review_failure_terminal_exactly_on
     terminal_at = PARAMS["review_failures_terminal_at"]
     other = 1
     for i in range(terminal_at):
-        _fail_review(world, n, i)
-    _fail_review(world, other, 0)  # another target's failures stay its own
+        _review(world, n, i)
+    _review(world, other, 0)  # another target's failures stay its own
     assert _review_failure_targets(world) == {n}
 
     capsys.readouterr()
@@ -1268,7 +1273,7 @@ def test_an_approved_retry_decision_lifts_the_review_failure_terminal_exactly_on
     assert json.loads(capsys.readouterr().out)["budget"] == "review_failures"
     assert _review_failure_targets(world) == set()  # exactly one more attempt may run
     assert run(world, *decide, "--decision", "and another") == 2  # an unspent grant allows no second one
-    assert "no unspent grant" in capsys.readouterr().err
+    assert "not stopped for review failures" in capsys.readouterr().err
     assert (
         run(
             world,
@@ -1286,8 +1291,10 @@ def test_an_approved_retry_decision_lifts_the_review_failure_terminal_exactly_on
         == 2
     )  # lesson 1 is below the threshold: nothing to lift
 
-    _fail_review(world, n, terminal_at)  # the granted attempt fails too
+    _review(world, n, terminal_at)  # the granted attempt fails too
     assert _review_failure_targets(world) == {n}  # terminal again: the grant was for one attempt only
+    _review(world, n, terminal_at + 1, accepted=True)  # a later accepted review has no decision of its own
+    assert _review_failure_targets(world) == {n}
 
     conn = db.connect(world.db)
     try:
@@ -1298,7 +1305,7 @@ def test_an_approved_retry_decision_lifts_the_review_failure_terminal_exactly_on
     finally:
         conn.close()
     assert budgets[n]["review_failures"] == terminal_at + 1 and budgets[other]["review_failures"] == 1
-    assert len(attempts) == terminal_at + 1 and {a["verdict"] for a in attempts} == {"FAILED"}
+    assert sorted(a["verdict"] for a in attempts) == ["APPROVE"] + ["FAILED"] * (terminal_at + 1)
 
 
 def test_the_help_states_use_and_exit_codes() -> None:

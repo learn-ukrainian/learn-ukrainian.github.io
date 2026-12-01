@@ -693,19 +693,20 @@ def latest_first_attempts(conn: SQLiteConnection, level: str, slug: str) -> dict
     return latest
 
 
-_LATEST_BUDGETED_ATTEMPT = """
-    SELECT * FROM attempts
+_BUDGETED_ATTEMPTS = """
+    FROM attempts
     WHERE level = :level AND slug = :slug AND lesson_n IS NULLIF(:n, :plan_n)
       AND kind = CASE WHEN :n = :plan_n THEN 'plan' ELSE 'lesson' END
       AND role = 'first' AND seed_id IS NULL
-    ORDER BY seq DESC LIMIT 1
 """
 
 
 def latest_budgeted_attempt(conn: SQLiteConnection, level: str, slug: str, n: int) -> sqlite3.Row | None:
     """The latest first-seat, non-seeded attempt of lesson ``n`` (0: the plan), whatever its verdict."""
     params = {"level": level, "slug": slug, "n": n, "plan_n": findings_db.PLAN_LESSON_N}
-    row: sqlite3.Row | None = conn.execute(_LATEST_BUDGETED_ATTEMPT, params).fetchone()
+    row: sqlite3.Row | None = conn.execute(
+        f"SELECT * {_BUDGETED_ATTEMPTS} ORDER BY seq DESC LIMIT 1", params
+    ).fetchone()
     return row
 
 
@@ -714,22 +715,23 @@ def review_failure_terminal(conn: Any, level: str, slug: str, n: int, params: di
 
     ``findings_db.review_failure_terminal`` decides it while a recorded grant is unspent: the stop
     is lifted for exactly one further attempt, which spends the grant whatever its verdict. The
-    failure counter is never reset, so when that granted attempt returns a review (APPROVE or
-    REVISE) the stop stays lifted for as long as the latest attempt is an accepted review that
-    follows a grant; the next failed or rejected attempt reinstates it. That clause belongs in the
-    machinery check (agentic-machinery/machinery#1866); remove it here once a release carrying the fix is adopted.
+    failure counter is never reset, so the stop also stays lifted while every attempt since the
+    latest grant is an accepted review (APPROVE or REVISE): the granted attempt succeeded and
+    nothing has failed or been rejected since. The first failed or rejected attempt after the grant
+    reinstates the stop until a new grant is recorded. That clause belongs in the machinery check
+    (agentic-machinery/machinery#1866); remove it here once a release carrying the fix is adopted.
     """
     if not findings_db.review_failure_terminal(conn, level, slug, n, params):
         return False
-    latest = latest_budgeted_attempt(conn, level, slug, n)
-    if latest is None or latest["verdict"] not in ("APPROVE", "REVISE") or latest["failure_reason"] is not None:
-        return True
-    granted = conn.execute(
-        "SELECT 1 FROM review_failure_grants WHERE level = ? AND slug = ? AND lesson_n = ? AND after_attempt_seq < ?"
-        " LIMIT 1",
-        (level, slug, n, latest["seq"]),
+    query = {"level": level, "slug": slug, "n": n, "plan_n": findings_db.PLAN_LESSON_N}
+    since, not_accepted = conn.execute(
+        "SELECT COUNT(*), COALESCE(SUM(verdict NOT IN ('APPROVE', 'REVISE') OR failure_reason IS NOT NULL), 0)"
+        f" {_BUDGETED_ATTEMPTS} AND seq > ("
+        "  SELECT MAX(after_attempt_seq) FROM review_failure_grants"
+        "  WHERE level = :level AND slug = :slug AND lesson_n = :n)",
+        query,
     ).fetchone()
-    return granted is None
+    return not (since and not not_accepted)
 
 
 def terminal_transitions(
@@ -1357,7 +1359,8 @@ def build_parser() -> argparse.ArgumentParser:
         help=(
             "the terminal budget decided on (default: revise_rounds); review_failures allows exactly one more"
             " first-seat review attempt of lesson n (0: the plan) after the review-failure stop, spent by that"
-            " attempt whatever its verdict, and prints the attempt sequence it follows"
+            " attempt whatever its verdict, and prints the attempt sequence it follows; refused (exit 2) unless"
+            " lesson n is stopped for review failures"
         ),
     )
     budget.add_argument("--decision", required=True)
@@ -1434,6 +1437,12 @@ def main(argv: list[str] | None = None) -> int:
             )
             return 3
         if args.command == "budget-decision" and args.budget == "review_failures":
+            if not review_failure_terminal(conn, args.level, args.slug, args.n, params):
+                print(
+                    f"error: {args.level} {args.slug} {args.n} is not stopped for review failures; nothing to grant",
+                    file=sys.stderr,
+                )
+                return 2
             after = findings_db.record_review_failure_grant(
                 conn, args.level, args.slug, args.n, args.decision, args.decided_by, params=params
             )
