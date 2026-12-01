@@ -1,0 +1,77 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: cto-5851-a1clean8-checkpoint-first-contact-a2
+  attempt_id: cto-5851-a1clean8-checkpoint-first-contact-a2
+  manifest_sha256: f673a8114b0aed73b0cdfbda27d984e65236f4d0c44dadd435debb0a912dc1e1
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "77383ee81db02ababf0fd60de127d78d8dc50b527fb1f6523e4c177885db8bcd"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-1
+  activities:
+  - F-2
+  evidence_fit: clean
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 1
+    step: s2
+    quote: Build the examples from the acquired name and occupation records
+  dimension: learner_fit
+  severity: MINOR
+  claim: 'The occupation recycling covers only the masculine forms W-245 лікар and
+    W-260 інженер. The worked course profiles include the feminine name W-091 Ніна,
+    and the task invites learners to substitute their own details. Position 3 (who-am-i,
+    lesson 4) modelled «Я лікар» and «Я лікарка» as paired whole replies and drilled
+    W-246 лікарка throughout. PULS rates лікарка A1 (query_cefr_level rr-78aaf23a914eea6bd54c),
+    and VESUM confirms it as noun:anim:f:v_naz (verify_words rr-57130052288bc0f75658).
+    Leaving W-246 out of the recycled list risks a female profile or learner being
+    steered to a reply that does not match the paired model they learned. The same
+    applies to W-226/W-227 студент/студентка and W-243 викладач, which fit a community-course
+    registration naturally but are not brought back. Fix: add W-246, and preferably
+    W-226, W-227 and W-243, to the recycled list and to s2 uses.'
+  evidence:
+    receipt: rr-78aaf23a914eea6bd54c
+  expected: лікарка (A1, іменник)
+- id: F-2
+  status: active
+  locations:
+  - lesson: 1
+    step: s2
+    quote: Use T-601 to give each role a purpose
+  dimension: activity
+  severity: MINOR
+  claim: 'The task instruction_en mixes two addressees. Lines such as ''Use T-601
+    to give each role a purpose and prepare two worked examples'', ''Provide a printed
+    surname example from T-604'' and ''Use T-603 to check the print'' are directions
+    to the writer. The surrounding lines (''Play both roles'', ''Then write a short
+    follow-up'', ''Compare your response to the matching worked example'') are directions
+    to the learner. Read as one learner-facing text, it tells the learner to build
+    the worked examples and then use those same examples as the answer key. It also
+    points the learner at T-601, a grade-6 page whose formula list contains items
+    absent from the learner state, such as ''Дозвольте представитися.'' and ''Вітаннячко!''
+    (search_text rr-18d2a7341f2c257ca280). T-601 is correctly excluded from learner_reads,
+    but the instruction contradicts that. A related problem: the step opens with the
+    recorded formal name question (V-602), and the criterion ''answer the question''
+    assumes a name question, yet the familiar-peer route needs no name exchange. Fix:
+    keep the writer directives out of instruction_en, state that the lesson supplies
+    both worked examples, and make the opening and criterion depend on the route the
+    learner chooses. Touches sequencing only through T-601''s untaught formulas; listed
+    here as an activities defect.'
+  evidence:
+    receipt: rr-18d2a7341f2c257ca280
+  expected: Дозвольте представитися.
