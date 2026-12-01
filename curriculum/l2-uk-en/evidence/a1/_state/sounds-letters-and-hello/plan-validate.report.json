@@ -6,7 +6,7 @@
         "activities": {
           "inline": {
             "by_type": {
-              "image-to-letter": 1,
+              "quiz": 1,
               "watch-and-repeat": 1
             },
             "total": 2
@@ -20,9 +20,9 @@
           }
         },
         "distinct_types": [
-          "image-to-letter",
           "match-up",
           "odd-one-out",
+          "quiz",
           "watch-and-repeat"
         ],
         "has_workbook": true,
@@ -41,14 +41,14 @@
           },
           "workbook": {
             "by_type": {
-              "match-up": 1,
+              "group-sort": 1,
               "quiz": 1
             },
             "total": 2
           }
         },
         "distinct_types": [
-          "match-up",
+          "group-sort",
           "observe",
           "quiz",
           "watch-and-repeat"
@@ -70,7 +70,7 @@
           "workbook": {
             "by_type": {
               "anagram": 1,
-              "match-up": 1,
+              "observe": 1,
               "quiz": 1
             },
             "total": 3
@@ -79,7 +79,7 @@
         "distinct_types": [
           "anagram",
           "letter-grid",
-          "match-up",
+          "observe",
           "quiz",
           "watch-and-repeat"
         ],
@@ -125,16 +125,16 @@
           },
           "workbook": {
             "by_type": {
-              "match-up": 1,
-              "odd-one-out": 1
+              "odd-one-out": 1,
+              "order": 1
             },
             "total": 2
           }
         },
         "distinct_types": [
-          "match-up",
           "observe",
           "odd-one-out",
+          "order",
           "watch-and-repeat"
         ],
         "has_workbook": true,
@@ -163,17 +163,18 @@
     "module": {
       "all_distinct_types": [
         "anagram",
-        "image-to-letter",
+        "group-sort",
         "letter-grid",
         "match-up",
         "observe",
         "odd-one-out",
+        "order",
         "quiz",
         "watch-and-repeat"
       ],
       "inline_activities": 10,
-      "largest_workbook_type": "match-up",
-      "largest_workbook_type_share": 0.36363636363636365,
+      "largest_workbook_type": "quiz",
+      "largest_workbook_type_share": 0.2727272727272727,
       "longest_same_type_workbook_run": 1,
       "longest_same_type_workbook_run_type": "match-up",
       "non_recap_lessons": 5,
@@ -181,9 +182,11 @@
       "workbook_activities": 11,
       "workbook_distinct_types": [
         "anagram",
+        "group-sort",
         "match-up",
         "observe",
         "odd-one-out",
+        "order",
         "quiz"
       ],
       "workbook_presence_complete": true
@@ -203,7 +206,7 @@
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "cd2e56038a00c1d274f603dfba42b47c0e20745db11ae60b48da368ec5e6f334",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/sounds-letters-and-hello.yaml": "f5ca4e8e8fc3e8555a4d7f8f0cc9ecee9b8b555f39ef65269beed5ca9f67b6c4",
     "curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml": "7fff0950d868daf93fe15d89b0ff10dd7b4f8f4bea71ab45f76e415d8a275002",
-    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "e5e29a1eb7142cf8307359c618dad9775aae4710d782d982b2bdc916819bfddb",
+    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "f8cb4120da06cdc84601fef7d558fa98230c731e6476c4f605e981488fe627e9",
     "docs/epics/fresh-build-a1-arc.md": "98fe11dfd67f439bd51f2f82183aa351ab5c6cfdb85006101da69865fbdb8454",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "76b37333253ba1519ff19a6384b1ae4c065292bf64066b463cbe0ace45d06222",
@@ -243,78 +246,6 @@
   ],
   "notes": [
     {
-      "code": "step_letter_not_practised",
-      "lesson": 1,
-      "message": "step s2 introduces the letter А, but no activity in its practice (a2) names А in its focus; the focus may describe the practice without the glyph, so the plan review confirms it (gate M1)",
-      "step": "s2"
-    },
-    {
-      "code": "step_letter_not_practised",
-      "lesson": 1,
-      "message": "step s2 introduces the letter І, but no activity in its practice (a2) names І in its focus; the focus may describe the practice without the glyph, so the plan review confirms it (gate M1)",
-      "step": "s2"
-    },
-    {
-      "code": "step_letter_not_practised",
-      "lesson": 1,
-      "message": "step s2 introduces the letter Я, but no activity in its practice (a2) names Я in its focus; the focus may describe the practice without the glyph, so the plan review confirms it (gate M1)",
-      "step": "s2"
-    },
-    {
-      "code": "step_letter_not_practised",
-      "lesson": 1,
-      "message": "step s2 introduces the letter М, but no activity in its practice (a2) names М in its focus; the focus may describe the practice without the glyph, so the plan review confirms it (gate M1)",
-      "step": "s2"
-    },
-    {
-      "code": "step_letter_not_practised",
-      "lesson": 2,
-      "message": "step s1 introduces the letter Е, but no activity in its practice (a1) names Е in its focus; the focus may describe the practice without the glyph, so the plan review confirms it (gate M1)",
-      "step": "s1"
-    },
-    {
-      "code": "step_letter_not_practised",
-      "lesson": 2,
-      "message": "step s1 introduces the letter И, but no activity in its practice (a1) names И in its focus; the focus may describe the practice without the glyph, so the plan review confirms it (gate M1)",
-      "step": "s1"
-    },
-    {
-      "code": "step_letter_not_practised",
-      "lesson": 2,
-      "message": "step s1 introduces the letter О, but no activity in its practice (a1) names О in its focus; the focus may describe the practice without the glyph, so the plan review confirms it (gate M1)",
-      "step": "s1"
-    },
-    {
-      "code": "step_letter_not_practised",
-      "lesson": 2,
-      "message": "step s1 introduces the letter Т, but no activity in its practice (a1) names Т in its focus; the focus may describe the practice without the glyph, so the plan review confirms it (gate M1)",
-      "step": "s1"
-    },
-    {
-      "code": "step_letter_not_practised",
-      "lesson": 3,
-      "message": "step s1 introduces the letter Н, but no activity in its practice (a1) names Н in its focus; the focus may describe the practice without the glyph, so the plan review confirms it (gate M1)",
-      "step": "s1"
-    },
-    {
-      "code": "step_letter_not_practised",
-      "lesson": 3,
-      "message": "step s1 introduces the letter В, but no activity in its practice (a1) names В in its focus; the focus may describe the practice without the glyph, so the plan review confirms it (gate M1)",
-      "step": "s1"
-    },
-    {
-      "code": "step_letter_not_practised",
-      "lesson": 3,
-      "message": "step s1 introduces the letter П, but no activity in its practice (a1) names П in its focus; the focus may describe the practice without the glyph, so the plan review confirms it (gate M1)",
-      "step": "s1"
-    },
-    {
-      "code": "step_letter_not_practised",
-      "lesson": 3,
-      "message": "step s1 introduces the letter Р, but no activity in its practice (a1) names Р in its focus; the focus may describe the practice without the glyph, so the plan review confirms it (gate M1)",
-      "step": "s1"
-    },
-    {
       "code": "letter_teacher_modeled_only",
       "lesson": 1,
       "message": "step s2 introduces А, which no recording the lesson cites models (V-101, V-103, V-105; V-101 declares no models); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
@@ -341,25 +272,25 @@
     {
       "code": "letter_teacher_modeled_only",
       "lesson": 2,
-      "message": "step s1 introduces Е, which no recording the lesson cites models (V-101, V-102, V-106, V-107, V-108, V-109, V-110; V-101 declares no models); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
+      "message": "step s1 introduces Е, which no recording the lesson cites models (V-101, V-106, V-107, V-108, V-109, V-110; V-101 declares no models); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
       "step": "s1"
     },
     {
       "code": "letter_teacher_modeled_only",
       "lesson": 2,
-      "message": "step s1 introduces И, which no recording the lesson cites models (V-101, V-102, V-106, V-107, V-108, V-109, V-110; V-101 declares no models); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
+      "message": "step s1 introduces И, which no recording the lesson cites models (V-101, V-106, V-107, V-108, V-109, V-110; V-101 declares no models); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
       "step": "s1"
     },
     {
       "code": "letter_teacher_modeled_only",
       "lesson": 2,
-      "message": "step s1 introduces О, which no recording the lesson cites models (V-101, V-102, V-106, V-107, V-108, V-109, V-110; V-101 declares no models); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
+      "message": "step s1 introduces О, which no recording the lesson cites models (V-101, V-106, V-107, V-108, V-109, V-110; V-101 declares no models); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
       "step": "s1"
     },
     {
       "code": "letter_teacher_modeled_only",
       "lesson": 2,
-      "message": "step s1 introduces Т, which no recording the lesson cites models (V-101, V-102, V-106, V-107, V-108, V-109, V-110; V-101 declares no models); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
+      "message": "step s1 introduces Т, which no recording the lesson cites models (V-101, V-106, V-107, V-108, V-109, V-110; V-101 declares no models); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
       "step": "s1"
     },
     {
