@@ -11,14 +11,26 @@
       "without_saved_raw_body_in_ulif_raw": 6425,
       "note": "6,425 of 6,447 unchecked not_found ULIF rows have no saved response body in data/lexicon/cache/ulif_raw.sqlite (inherited from the lost legacy dump)."
     },
+    "R2_vesum_rest_digest_omits_form_markers": {
+      "baseline_rest_entry_count": 442331,
+      "packet_vesum_entry_count_with_form_markers": 127,
+      "note": "The 442,331-entry full-baseline VESUM remainder digest (range-vesum-baseline-rest.source-index.v1.json) hashes forms_all columns (id, word_form, lemma, pos, tags, source_comment, source_location) and omits the form_markers table, which required-source-matrix.md lists as a VESUM field; the 127 bounded-packet VESUM evidence files include form_markers."
+    },
     "R3_bounded_packet_scope": "Zero gaps holds only over the bounded 19-source packet and rebuilt 123-case cohort; SRC-KARAVANSKY (G-KARAVANSKY, tracked on #8791) remains open with no local Karavansky material, programme_completeness stays UNRESOLVED, and word-card source data is not cleared for certification.",
     "R4_rebuilt_cohort_ulif_recheck_pending": {
       "rebuilt_cohort_total": 123,
-      "with_no_ulif_row": 120,
-      "with_unchecked_not_found_ulif_row": 3,
+      "with_no_ulif_row": 119,
+      "with_unchecked_not_found_ulif_row": 4,
+      "unchecked_not_found_entry_ids": [
+        10470,
+        13040,
+        13604,
+        245217
+      ],
       "per_case_recheck_done": false,
-      "note": "120 of the 123 rebuilt cases have no row in ulif_dictua_entries (3 have unchecked not_found rows); per-case live re-check against ULIF is not done."
+      "note": "119 of the 123 rebuilt cases have no row in ulif_dictua_entries and 4 have unchecked not_found rows (case-001 entry_id 13604, case-022 entry_id 10470, case-026 entry_id 13040, case-063 entry_id 245217 under case-folded matching); per-case live re-check against ULIF is not done."
     },
+    "R5_clearance_fail_closed_check_scope": "The golden-set fail-closed check only proves that word_card_golden_set.complete_data raises FileNotFoundError when the steward clearance receipt file is absent; it does not test a populated clearance receipt against an open gap.",
     "parse_error_sensitivity": {
       "checked_ok_plus_parse_error_vesum_misses": 133214,
       "checked_ok_plus_parse_error_atlas_cohort": 123,
@@ -67,7 +79,7 @@
       "vesum_query": "SELECT DISTINCT lemma FROM forms_all WHERE lemma != '' ORDER BY lemma LIMIT 256628",
       "atlas_query": "SELECT slug, lemma, entry_type, pos, cefr, review_state, visibility FROM articles WHERE visibility = 'public' ORDER BY lemma, slug",
       "ulif_checked_query": "SELECT id, normalized_query, homonym_index, canonical_headword, status, register_position, raw_response_ref, response_sha256, retrieved_at FROM ulif_dictua_entries WHERE homonym_checked = 1 AND status IN ('ok', 'parse_error') ORDER BY id",
-      "matching_rule": "case-folded exact membership against checked ULIF normalized_query and combining-acute-stripped canonical_headword (homonym_checked=1, status IN ('ok','parse_error'))",
+      "matching_rule": "case-folded exact membership against checked ULIF normalized_query and combining-acute-stripped canonical_headword (homonym_checked=1, status IN ('ok','parse_error')); unchecked ULIF linkage also uses case-folded matching",
       "cutoff_limit": 256628,
       "cutoff_lemma": "опечалюючи",
       "vesum_total_distinct_lemmas": 422656
@@ -90,12 +102,12 @@
       "artifact_sha256": "bb1f2570a1611c138da2433d99b08b592995f3e96142a83a0de704eba4b9c795",
       "artifact_bytes": 22127
     },
-    "cohort_artifact_sha256": "1fd61ed2db48a7e526a1599357a5c9122b80e79aad37c916b423488bdbb87a29",
-    "cohort_artifact_bytes": 44702,
+    "cohort_artifact_sha256": "96b7fcfdc502366bb2b9eff2f3cff928902f2a57260fb2484c3f03d04d0aa34d",
+    "cohort_artifact_bytes": 45081,
     "unreconstructable_cases": []
   },
   "full_baseline_manifest": {
-    "manifest_sha256": "3635e6cb11be429fdcc750734c806e29d9a00f643c1b20df89cf3463de0a0233",
+    "manifest_sha256": "df88508fd45787c529c1b702d9b551ed78633afa07374b7f1a6b8d3e34b75a5c",
     "manifest_bytes": 168072992,
     "range_count": 23,
     "vesum_total_entries": 442458,
@@ -110,22 +122,22 @@
       "range-vesum-packet-14196-legacy123.source-index.v1.json": "c0d70ec38136fda91df749cc159f0929417861521162282aa9c4c7db3372be91",
       "range-vesum-baseline-rest.source-index.v1.json": "869e1774fc4ca991c0f0e8bc01d3775e5b25398c0f8582b06da7ebaddada2364",
       "range-sum20-packet-1957.source-index.v1.json": "1dbfbf4e70195b16a373718a543f424a6424740f71f6a175d8e3077bfec867a5",
-      "range-legacy123-rebuilt.source-index.v1.json": "8b64f9c6e344a0b077b5ad83496cab90225524034fbc796169d0400f0d8defa9"
+      "range-legacy123-rebuilt.source-index.v1.json": "a92bacd9bb1891ec4702da709ff930ccd0f7f7ee364cb00c282ab160c1a3d256"
     },
     "word_card_universe_check_baseline": {
       "passed": true,
       "selected_range_count": 19,
-      "elapsed_seconds": 90.103,
-      "peak_rss_kib": 2027484
+      "elapsed_seconds": 86.115,
+      "peak_rss_kib": 2027424
     }
   },
   "bounded_packet_accounting": {
     "inputs_sha256": {
       "requirements": "653567a7671cf4fec02ee1d80cb84ac2d2680910cc3b19eee920799ddf792e34",
-      "source_manifest": "dfb76224da5b7320ba7bea15eaba5623d9c700a694fad82a8a1f37a6a4f3f7fa",
-      "stage_evidence": "aab673dad1e0d66126145bad8b4593daa79d8a6ef301b880e45c3b7d4a63b242",
-      "lexical_universe": "085d6038774cc62f2ba9f8a5aa2542ca7dfe1f32a16e1b5685f70a00db3d2068",
-      "legacy_membership": "958dd19dbce8c301838f998ddcaacc4dc8d04d8f4d6a892d1f949acffcc6af38",
+      "source_manifest": "15ced1b1e0e7ce9ef72eff001db765d6c4d0966bebf4860d0d22dce9f02a8734",
+      "stage_evidence": "fe77e330a75763782a93f18d09a75195997b3d7d31c1b1dce50fbc5987886c1a",
+      "lexical_universe": "7b8c66654721aed587b7cf15a6ec66484d3d10b813a7e61e1cce9a5b819fa1c5",
+      "legacy_membership": "40c819bc141953725e7306e2287d39e4f1c39a9c46af0c932e30850c0844b65c",
       "atlas_manifest": "81c695cdd5a5fdbd09fe2062884f663f891368b52a8de9f18340c2100a998801"
     },
     "canonical_atlas_run": {
@@ -146,16 +158,16 @@
       "atlas_census_src_legacy123_exact_key_matched": 123,
       "two_runs_byte_identical": true,
       "idempotent_rerun_exit_code": 2,
-      "manifest_receipt_sha256": "f61941c980a341881276785d600e7b500f7d5dbf37128bbc0918afc01990f62a",
+      "manifest_receipt_sha256": "fb3805f6584da5d9467439ece1547a5b3228585c91df76ec313c17a6f569e530",
       "output_count": 22,
       "key_outputs_sha256": {
         "SRC-ULIF.json": "6d480e9f310d155ea21d4691bef796f42786f58f30a53e2f852ea45369f14d9d",
         "SRC-VESUM.json": "5c167ab610a218ba1a416affadd6c892583b149d0eb4cb5818d5aaaf7d641e4e",
         "SRC-SUM20.json": "4bff2b83bc397d3da0b0e417105ac39193d230cd147bdb899a11b951f1fa75f9",
         "SRC-KARAVANSKY.json": "733620ea8d791d77205a49489f271a29617bde53e5a233dff204d3fe16d2bcd2",
-        "SRC-LEGACY123.json": "ce60a06f300ebdc804f1e008f41fea0b947c56e322cabea63376c8b0795b67a6",
+        "SRC-LEGACY123.json": "3e122bda253951cfcfd8d91b1587fe7514a6f4560bfd6e82d0e234d0070fe425",
         "members.json": "d2cbd3d95a66084ec3ab26fc07e7b85607b2406c276b6795e0876700e99fd254",
-        "atlas-census.json": "192e8707d7cb026631cd15cf25bb5c7db079d4af0a491f9653a9851c90b1cd62"
+        "atlas-census.json": "c7c745ec4d27c766c12b62d937a2bcbfc089a8696959ad6b1507cd8564cf14ad"
       }
     },
     "optional_puls_census_run": {
@@ -163,14 +175,14 @@
       "status": "INCOMPLETE_DIAGNOSTIC",
       "gap_count": 1,
       "sole_open_gap": "G-KARAVANSKY",
-      "manifest_receipt_sha256": "461187cbcb7120a8e50b32dbc3b9305e5cac33a1f5cb72b1c30c7b8d0e0580b8",
-      "puls_census_sha256": "3009709edef5005ae886a76ba24e444ecf5e9ac095bb7269c2d4b4c5f72590bd"
+      "manifest_receipt_sha256": "839bfbdb7576de493efde0bc1631e31d7e9c073a14bdc8ea33877312186f8deb",
+      "puls_census_sha256": "d531a4e3528789bdc0e7110b61276d76cc3a4191af6cd9dda7e7a1493048d542"
     },
     "golden_set_replay": {
       "accounting_replay_byte_matched": true,
       "outputs_byte_matched": 22,
-      "complete_data_fails_closed_on_open_gap_or_missing_steward": true,
-      "verification_receipt_sha256": "90a1a08fe10cfa7db8b4e1e1e518e679b0eb21616407a7cf95f9b02de83345f8"
+      "complete_data_fails_closed_on_missing_steward_file": true,
+      "verification_receipt_sha256": "02804ea1a0ad42fe93acbc1dbf5d010e95e7d99f1b88e0005eb1961d9b5f7f63"
     }
   }
 }
