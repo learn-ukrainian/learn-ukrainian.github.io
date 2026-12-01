@@ -12,9 +12,10 @@ import json
 import resource
 import time
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from lu_machinery.lib.readonly_sqlite import open_readonly
+from lu_machinery.storage.topology import StoreRefusal, resolve_store
 
 STAGES = (
     "acquisition",
@@ -590,6 +591,14 @@ def extract_vesum_entry_blocks(vcon, entry_ids: list[int]) -> dict[int, dict[str
     return result
 
 
+def open_protected_store(store: Literal["sources", "vesum"], root: Path):
+    """Open Sources or VESUM at ``root`` with environment overrides ignored."""
+    resolved = resolve_store(store, root, env={})
+    if isinstance(resolved, StoreRefusal):
+        raise RuntimeError(f"{store} store refused: {resolved.reason}")
+    return open_readonly(resolved.path)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--primary-root", type=Path, required=True)
@@ -614,8 +623,8 @@ def main() -> int:
     atlas_manifest_doc = json.loads(args.atlas_manifest.read_text(encoding="utf-8"))
     atlas_manifest_lemmas = {e["lemma"] for e in atlas_manifest_doc["entries"]}
 
-    scon = open_readonly(args.primary_root / "data/sources.db")
-    vcon = open_readonly(args.primary_root / "data/vesum.db")
+    scon = open_protected_store("sources", args.primary_root)
+    vcon = open_protected_store("vesum", args.primary_root)
     rcon = open_readonly(args.primary_root / "data/lexicon/cache/ulif_raw.sqlite")
     acon = open_readonly(args.primary_root / "data/atlas.db")
     gcon = open_readonly(args.primary_root / "data/grac_frequency.db")
