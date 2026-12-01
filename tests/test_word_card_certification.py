@@ -4,6 +4,9 @@ from __future__ import annotations
 
 import copy
 import json
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -568,21 +571,26 @@ def test_receipt_replay_is_type_exact(packet, replacement):
         cert.certification_summary(ref, packet.root)
 
 
+def _cli_spec(frozen):
+    """A schema-valid code-first spec whose non-nullable inputs are all absent."""
+    absent = {"path": "absent.json", "sha256": "a" * 64}
+    return {"schema_version": "word-card-certification-spec.v2", "frozen": frozen,
+            "author": {"id": "author", "family": "family-a"},
+            "batches": [{"batch": "slice2", "assembly": absent, "sources": {**absent, "path": "sources.json"}}],
+            "original50_receipt": None, "complete_data_receipt": None, "mechanics_receipt": None,
+            "original50_selection": {**absent, "path": "selection.json"},
+            "original50_input": {**absent, "path": "input.json"}, "removal_snapshots": None}
+
+
 def test_certification_cli_refuses_repository_output_and_stale_or_missing_inputs_without_writing(
         certification, tmp_path, capsys):
     """Defect class: the CLI writes a private receipt into a repository checkout, or writes one (or exits 0)
     when the frozen fingerprint is stale or a non-nullable input is absent."""
     authority = cert.CertificationAuthority()
     steward = tmp_path / "steward"
-    absent = {"path": "absent.json", "sha256": "a" * 64}
     current = {"implementation_sha256": authority.implementation, "rules_sha256": authority.rules,
                "inputs_sha256": "c" * 64}
-    spec = {"schema_version": "word-card-certification-spec.v2", "frozen": current,
-            "author": {"id": "author", "family": "family-a"},
-            "batches": [{"batch": "slice2", "assembly": absent, "sources": {**absent, "path": "sources.json"}}],
-            "original50_receipt": None, "complete_data_receipt": None, "mechanics_receipt": None,
-            "original50_selection": {**absent, "path": "selection.json"},
-            "original50_input": {**absent, "path": "input.json"}, "removal_snapshots": None}
+    spec = _cli_spec(current)
     missing = ["missing non-nullable input " + name for name in (
         "batches[slice2].assembly", "batches[slice2].sources", "original50_selection", "original50_input")]
 
@@ -601,3 +609,49 @@ def test_certification_cli_refuses_repository_output_and_stale_or_missing_inputs
     err = run(stale, steward / "receipt.json")
     assert "frozen.implementation_sha256 does not match" in err and "frozen.rules_sha256 does not match" in err
     assert all(line in err for line in missing)
+
+
+# Runs the real command in its own process, so Python's exit-time flush of a failed stdout counts. Only the
+# evaluation is replaced, by a stub that returns the requested status.
+_PRINT_FAILURE_CHILD = """
+import sys
+from scripts.atlas import word_card_certification as cert
+status, failure, *argv = sys.argv[1:]
+cert._code_first_preflight = lambda spec, base: []
+cert.evaluate_certification = lambda *args: {"status": status}
+
+
+def summary(ref, base):
+    if failure == "write_error":
+        sys.stdout.close()  # Closed just before the rename, so the summary print raises ValueError.
+    return {"status": status}
+
+
+cert.certification_summary = summary
+raise SystemExit(cert.main(argv))
+"""
+
+
+@pytest.mark.parametrize("status, code", [("CERTIFIED", 0), ("HELD", 3)])
+@pytest.mark.parametrize("failure", ["broken_pipe", "write_error"])
+def test_certification_cli_keeps_receipt_exit_code_when_summary_print_fails(tmp_path, failure, status, code):
+    """Defect class: post-rename print failure misreports the receipt (exit 120 or 1 while a receipt exists)."""
+    spec = _cli_spec({key: "a" * 64 for key in ("implementation_sha256", "rules_sha256", "inputs_sha256")})
+    pin = write(tmp_path / "steward" / "spec.json", spec)["sha256"]
+    output = tmp_path / "steward" / "receipt.json"
+    argv = [sys.executable, "-c", _PRINT_FAILURE_CHILD, status, failure,
+            "--spec", str(tmp_path / "steward" / "spec.json"), "--spec-sha256", pin, "--output", str(output)]
+    read_end, write_end = os.pipe()
+    if failure == "broken_pipe":
+        os.close(read_end)  # Nothing will read, so the summary write fails with EPIPE.
+    try:
+        result = subprocess.run(argv, cwd=cert.PROJECT_ROOT, stdout=write_end, stderr=subprocess.PIPE, text=True,
+                                timeout=120, check=False)
+    finally:
+        os.close(write_end)
+        if failure != "broken_pipe":
+            os.close(read_end)
+    assert result.returncode == code, result.stderr
+    assert f"CERTIFICATION_SUMMARY_NOT_PRINTED: the {status} receipt was written" in result.stderr
+    assert json.loads(output.read_text()) == {"status": status}
+    assert not list(output.parent.glob(".*.pending"))
