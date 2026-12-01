@@ -1,6 +1,6 @@
 # Common semantic post-build review prompt
 
-Semantic prompt version: `6.1.0`
+Semantic prompt version: `6.2.0`
 
 ## Machine-response contract — read before any source or tool call
 
@@ -82,8 +82,10 @@ semantic findings.
   meaningfully used, return `MISSING` with a null candidate ID.
 - Verify factual, quotation, and attribution claims with the appropriate
   authoritative project sources. Plausible but unattested is not supported.
-- Treat missing tools, missing source support, or incomplete review coverage as
-  `INCOMPLETE`, not `PASS`.
+- Treat a missing required tool or Sources check (name it), missing source
+  support for a learner-facing claim, or incomplete review coverage as
+  `INCOMPLETE`, not `PASS`. A suspected Ukrainian language error the available
+  tools do not confirm is not a blocking finding.
 - Distinguish evidence modalities. Metadata can support catalog facts such as
   title, creator, date label, or performer; it cannot verify what is heard,
   seen, or read in the underlying object. Verify perceptual model answers only

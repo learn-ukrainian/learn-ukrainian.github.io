@@ -100,6 +100,10 @@ definition from conflicting sources. Cached field resolutions, identity keys,
 links, and quality prose cannot add uncited fields. Only the version and gap
 metadata described above accompany the cited assertions.
 
+A model may judge which sense an extracted value belongs to. The citation
+identifies the source of the value. The field's `subject` records the resulting
+sense binding. Review and mapping evidence stay in the assembled card.
+
 Canonical JSON sorts object keys, uses compact separators, preserves Unicode,
 rejects nonfinite numbers, and ends with a newline. The dataset digest covers
 the exact exported bytes. Repeating an export with identical inputs and options

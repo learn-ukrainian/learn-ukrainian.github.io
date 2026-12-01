@@ -220,8 +220,9 @@ Every learner-visible line of a built module is text under review.
   fact or source. One such error makes the grade F. It is never a follow-up.
 - **One row per error class** in Linguistic Accuracy, listing every occurrence with its
   location, the source-verified correction and the tool that proves it.
-- **Unsourced is INCONCLUSIVE.** A suspected error you cannot source after the tool
-  escalation is reported as INCONCLUSIVE instead of a grade; it blocks like F until it is
-  re-checked with the tools. A `check_russian_shadow` hit alone is a suspicion.
+- **Unconfirmed is not a blocker.** A suspected error the available tools do not confirm
+  after the tool escalation is not a blocking finding. If a required Sources check is
+  unavailable, report INCONCLUSIVE instead of a grade, naming the missing check; it blocks
+  like F. A `check_russian_shadow` hit alone is a suspicion.
 - **Pedagogy** blocks (CRITICAL or HIGH) only when the content contradicts the plan;
   preferences are MEDIUM or LOW follow-ups. Grades A and B may carry tracked follow-ups.
