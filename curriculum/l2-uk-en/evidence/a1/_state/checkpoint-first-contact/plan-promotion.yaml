@@ -1,8 +1,8 @@
-attempt_id: cto-5851-a1clean8-checkpoint-first-contact-a2
+attempt_id: a1-10-13527-checkpoint-first-contact-a1
 harness: claude
-manifest_sha256: f673a8114b0aed73b0cdfbda27d984e65236f4d0c44dadd435debb0a912dc1e1
+manifest_sha256: 82948084f1b9898617e5f7f9fdacb4264beefe43510e08c6d5fb87a216c65cc9
 pack_sha256: 5c3eb847cd1cf1aabd10753a72cc345d3a5bb66953dffec7ffddd3ab21769b81
-promoted_at: '2026-12-01T14:40:45+00:00'
+promoted_at: '2026-12-01T21:49:56+00:00'
 promoted_plan_sha256: 735bad7675c68ba8a9310d3ea01f6c95b86f94aa47c7e8d7d529df9c5b983ed0
 review_access: full
 reviewed_plan_sha256: 735bad7675c68ba8a9310d3ea01f6c95b86f94aa47c7e8d7d529df9c5b983ed0
