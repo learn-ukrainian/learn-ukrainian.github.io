@@ -505,7 +505,7 @@
   },
   {
     "path": "scripts/lexicon/runner/fetch_ulif_homonyms.py",
-    "reference_count": 19,
+    "reference_count": 8,
     "kind": "writer",
     "target_db": "runner ledger DB",
     "reason": "persists resumable crawler state",

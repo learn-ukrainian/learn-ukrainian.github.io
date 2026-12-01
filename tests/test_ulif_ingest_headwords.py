@@ -90,7 +90,7 @@ def test_relation_first_capture_ingests_paradigm_identity(cached_group, walk_com
     sections_sql = "SELECT * FROM ulif_dictua_sections WHERE entry_id=? ORDER BY id"
     sections_before = [tuple(row) for row in conn.execute(sections_sql, (entry_id,))]
     if walk_commit:
-        runner._assign_group_indexes(ledger, "бачити")
+        runner._assign_group_indexes(ledger, ulif_raw_cache.cache_path(runner._db_path(conn)), "бачити")
         runner.parse_stored(ledger, conn)
     else:
         ledger.ensure("бачити")
@@ -157,7 +157,7 @@ def test_same_spelling_different_stress_fails_closed(cached_group, walk_commit):
     with pytest.raises(ValueError, match="cached identity mismatch"):
         if walk_commit:
             # The stored shortcut applies only once homonym indexes are populated.
-            runner._assign_group_indexes(ledger, "бачити")
+            runner._assign_group_indexes(ledger, ulif_raw_cache.cache_path(runner._db_path(conn)), "бачити")
             runner.parse_stored(ledger, conn)
         else:
             runner.parse_stored(ledger, conn, empty_headwords_only=True)

@@ -9,7 +9,7 @@ import sqlite3
 from pathlib import Path
 
 from lu_machinery.lib.readonly_sqlite import open_readonly as _shared_open_readonly
-from lu_machinery.storage.topology import store_data_dir
+from lu_machinery.storage.topology import GENERATIONS_DIRNAME, is_generation_name
 
 RAW_TABLE = "ulif_dictua_raw_responses"
 RAW_SCHEMA = """
@@ -33,6 +33,20 @@ def _primary_checkout() -> Path:
     return root
 
 
+def _store_dir(source_db: str | Path) -> Path:
+    """The directory beside the store selector, from path and link metadata only.
+
+    A generation, or a selector that resolves to one, maps to the directory that
+    holds the generation directory; any other path keeps its own parent. Unlike
+    ``store_data_dir`` this never consults the primary checkout's live store, so
+    network acquisition against a fixture reads nothing of the real store.
+    """
+    resolved = Path(source_db).resolve()
+    if resolved.parent.name == GENERATIONS_DIRNAME and is_generation_name(resolved.name):
+        return resolved.parent.parent
+    return resolved.parent
+
+
 def cache_path(source_db: str | Path | None = None) -> Path:
     """Return the shared primary data cache, or a fixture DB's sibling cache.
 
@@ -42,7 +56,7 @@ def cache_path(source_db: str | Path | None = None) -> Path:
     if override := os.environ.get("LU_ULIF_RAW_CACHE"):
         return Path(override).expanduser().resolve()
     if source_db is not None:
-        return store_data_dir(source_db) / "lexicon/cache/ulif_raw.sqlite"
+        return _store_dir(source_db) / "lexicon/cache/ulif_raw.sqlite"
     return _primary_checkout() / "data/lexicon/cache/ulif_raw.sqlite"
 
 

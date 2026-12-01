@@ -2365,11 +2365,13 @@ def _keep_walk(
                 print(f"warning: register size changed on page {p_num}: {prior} -> {size}", file=sys.stderr, flush=True)
 
 
-def _assign_group_indexes(ledger: SpellingLedger, normalized_spelling: str) -> None:
+def _assign_group_indexes(ledger: SpellingLedger, raw_cache: Path, normalized_spelling: str) -> None:
     """Index one completed walk group in register order and mark it ``stored``.
 
     Acquisition only: ``stored`` means every response is in the raw cache.
-    ``parse`` alone writes the Sources store, so the walk never opens it.
+    ``parse`` alone writes the Sources store, so the walk never opens it. A body
+    missing from ``raw_cache`` (for example a resume against another cache)
+    raises before the group's indexes or eligibility change.
     """
     completed_rows = ledger.completed_rows_for_spelling(normalized_spelling)
     if not completed_rows:
@@ -2385,6 +2387,13 @@ def _assign_group_indexes(ledger: SpellingLedger, normalized_spelling: str) -> N
         and all(row["homonym_index"] is not None for row in completed_rows)
     ):
         return
+
+    for r in completed_rows:
+        position = f"{r['page_num']}:{r['row_index']}"
+        entry_sha = str(r["entry_sha256"])
+        _load_body(raw_cache, entry_sha)
+        for tab in _tabs_for_entry_attempt(ledger, normalized_spelling, position, entry_sha):
+            _load_body(raw_cache, str(tab["response_sha256"]))
 
     for homonym_index, r in enumerate(completed_rows, start=1):
         p_num = int(r["page_num"])
@@ -2404,7 +2413,7 @@ def _assign_group_indexes(ledger: SpellingLedger, normalized_spelling: str) -> N
     ledger.mark(normalized_spelling, "stored", entry_count=len(completed_rows), straddled=straddled)
 
 
-def _reconcile_unindexed_stored_groups(ledger: SpellingLedger) -> None:
+def _reconcile_unindexed_stored_groups(ledger: SpellingLedger, raw_cache: Path) -> None:
     """Index legacy groups that gained register rows after being stored."""
     spellings = ledger.conn.execute(
         """SELECT DISTINCT r.normalized_spelling FROM register_rows r
@@ -2413,7 +2422,7 @@ def _reconcile_unindexed_stored_groups(ledger: SpellingLedger) -> None:
            ORDER BY r.normalized_spelling"""
     ).fetchall()
     for row in spellings:
-        _assign_group_indexes(ledger, str(row[0]))
+        _assign_group_indexes(ledger, raw_cache, str(row[0]))
 
 
 def _print_start_banner(
@@ -3643,7 +3652,7 @@ def _process_walk_rows(
         ex = existing_rows.get((row_page, r_idx))
         if ex is not None and str(ex["state"]) == "completed":
             if i < len(rows) - 1 and normalize_ulif_spelling(str(rows[i + 1]["unstressed"])) != r_norm:
-                _assign_group_indexes(ledger, r_norm)
+                _assign_group_indexes(ledger, raw_cache, r_norm)
             continue
 
         entry_fields = _form_fields(
@@ -3741,7 +3750,7 @@ def _process_walk_rows(
         )
 
         if i < len(rows) - 1 and normalize_ulif_spelling(str(rows[i + 1]["unstressed"])) != r_norm:
-            _assign_group_indexes(ledger, r_norm)
+            _assign_group_indexes(ledger, raw_cache, r_norm)
 
 
 def _walk_shifted_windows(
@@ -3907,7 +3916,7 @@ def _walk_shifted_windows(
 
             if not has_next:
                 if rows:
-                    _assign_group_indexes(ledger, normalize_ulif_spelling(str(rows[-1]["unstressed"])))
+                    _assign_group_indexes(ledger, raw_cache, normalize_ulif_spelling(str(rows[-1]["unstressed"])))
                 assert register_size is not None
                 ledger.record_terminal(register_size)
                 return EXIT_OK, "finished", completed
@@ -3950,7 +3959,7 @@ def _walk_shifted_windows(
             if normalize_ulif_spelling(str(rows[-1]["unstressed"])) != normalize_ulif_spelling(
                 str(first_new_row["unstressed"])
             ):
-                _assign_group_indexes(ledger, normalize_ulif_spelling(str(rows[-1]["unstressed"])))
+                _assign_group_indexes(ledger, raw_cache, normalize_ulif_spelling(str(rows[-1]["unstressed"])))
             html = next_html
             start_global += advance
         except ResumeMismatchError as exc:
@@ -4123,7 +4132,7 @@ def run_walk(
                 return EXIT_USAGE
             ledger.set_meta("mode", "walk")
             ledger.set_meta("delay_seconds", str(delay_seconds))
-            _reconcile_unindexed_stored_groups(ledger)
+            _reconcile_unindexed_stored_groups(ledger, raw_cache)
             base_requests = int(ledger.meta("requests_made", "0") or "0")
 
             def _on_request(req_in_proc: int) -> None:
@@ -4411,7 +4420,7 @@ def run_walk(
                         printed_size = _register_size(current_page_html)
                         if printed_size is None:
                             raise SessionInvalid(f"page_{current_page}_unknown_register_size")
-                        _assign_group_indexes(ledger, normalize_ulif_spelling(str(rows[-1]["unstressed"])))
+                        _assign_group_indexes(ledger, raw_cache, normalize_ulif_spelling(str(rows[-1]["unstressed"])))
                         ledger.mark_page(current_page, "completed")
                         ledger.record_terminal(printed_size)
                         process_pages_finished += 1
@@ -4492,7 +4501,7 @@ def run_walk(
                     last_norm = normalize_ulif_spelling(str(rows[-1]["unstressed"]))
                     next_norm = normalize_ulif_spelling(str(next_rows[0]["unstressed"]))
                     if last_norm != next_norm:
-                        _assign_group_indexes(ledger, last_norm)
+                        _assign_group_indexes(ledger, raw_cache, last_norm)
 
                     ledger.mark_page(current_page, "completed")
                     process_pages_finished += 1

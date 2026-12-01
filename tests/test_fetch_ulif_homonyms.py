@@ -848,24 +848,37 @@ def _ishym_handler(method: str, data: dict[str, str] | None) -> HttpResult:
 def test_run_and_walk_never_open_sources_store(tmp_path, monkeypatch):
     """Defect class: network acquisition opens or writes the Sources store (#1735 P1).
 
-    The store is a real selector over a generation. Any SQLite or OS open of it,
-    or any store session, raises; ``run`` and ``walk`` must still acquire every
-    body into the raw cache beside the selector and record it in the ledger.
+    Two ``--db`` inputs: a real selector over a generation, and a plain fixture
+    file while the primary checkout holds its own store. Any SQLite, OS or file
+    open of either store, or any store session, raises; ``run`` and ``walk`` must
+    still acquire every body into the raw cache beside ``--db`` and record it in
+    the ledger.
     """
+    import io
+
+    from lu_machinery.storage import topology
     from lu_machinery.storage.topology import GENERATIONS_DIRNAME, SELECTOR_NAME
 
     import scripts.lexicon.runner.fetch_ulif_homonyms as mod
     from scripts.lexicon import ulif_raw_cache
     from tests.test_fetch_ulif_walk import MockULIFServer
 
+    def make_store(root: Path) -> tuple[Path, Path]:
+        data = root / "data"
+        (data / GENERATIONS_DIRNAME).mkdir(parents=True)
+        generation = data / GENERATIONS_DIRNAME / "sources.20261201T000000Z-000000000000.db"
+        sqlite3.connect(generation).close()
+        selector = data / SELECTOR_NAME
+        selector.symlink_to(f"{GENERATIONS_DIRNAME}/{generation.name}")
+        return selector, generation
+
     monkeypatch.delenv("LU_ULIF_RAW_CACHE", raising=False)
-    data = tmp_path / "data"
-    (data / GENERATIONS_DIRNAME).mkdir(parents=True)
-    generation = data / GENERATIONS_DIRNAME / "sources.20261201T000000Z-000000000000.db"
-    sqlite3.connect(generation).close()
-    selector = data / SELECTOR_NAME
-    selector.symlink_to(f"{GENERATIONS_DIRNAME}/{generation.name}")
-    store_files = {generation.resolve()}
+    selector, generation = make_store(tmp_path / "store")
+    primary_selector, primary_generation = make_store(tmp_path / "primary")
+    monkeypatch.setattr(topology, "main_checkout_root", lambda _root=None: primary_selector.parent.parent)
+    fixture = tmp_path / "fixture" / "cache.db"
+    fixture.parent.mkdir()
+    store_files = {generation.resolve(), primary_generation.resolve()}
     opened: list[str] = []
 
     def guard(target: object) -> None:
@@ -875,7 +888,7 @@ def test_run_and_walk_never_open_sources_store(tmp_path, monkeypatch):
             opened.append(path)
             raise AssertionError(f"Sources store opened: {path}")
 
-    real_connect, real_os_open = sqlite3.connect, os.open
+    real_connect, real_os_open, real_io_open = sqlite3.connect, os.open, io.open
 
     def guarded_connect(database, *args, **kwargs):
         guard(database)
@@ -885,40 +898,51 @@ def test_run_and_walk_never_open_sources_store(tmp_path, monkeypatch):
         guard(path)
         return real_os_open(path, *args, **kwargs)
 
+    def guarded_io_open(file, *args, **kwargs):
+        guard(file)
+        return real_io_open(file, *args, **kwargs)
+
     def no_session(db_path):
         opened.append(f"store_writer({db_path})")
         raise AssertionError("acquisition opened a Sources store session")
 
     monkeypatch.setattr(sqlite3, "connect", guarded_connect)
     monkeypatch.setattr(os, "open", guarded_os_open)
+    monkeypatch.setattr(io, "open", guarded_io_open)
     monkeypatch.setattr(mod, "store_writer", no_session)
     monkeypatch.setattr(mod.time, "sleep", lambda _seconds: None)
-
     spellings = _write_spellings(tmp_path / "spellings.txt", ["ішим"])
-    monkeypatch.setattr(mod, "_requests_transport", lambda _ua: _ishym_handler)
-    run_state = tmp_path / "run-state"
-    assert (
-        main(["run", "--spellings-file", str(spellings), "--state-dir", str(run_state), "--db", str(selector)])
-        == EXIT_OK
-    )
-    monkeypatch.setattr(mod, "_requests_transport", lambda _ua: MockULIFServer())
-    walk_state = tmp_path / "walk-state"
-    assert main(["walk", "--state-dir", str(walk_state), "--db", str(selector)]) == EXIT_OK
 
-    assert opened == []
-    assert [p.name for p in (data / GENERATIONS_DIRNAME).iterdir()] == [generation.name]
-    raw_cache = ulif_raw_cache.cache_path(selector)
-    assert raw_cache == data.resolve() / "lexicon/cache/ulif_raw.sqlite"
-    for state_dir, expected_stored in ((run_state, {"ішим"}), (walk_state, {"дуже", "замок", "ішим"})):
-        ledger = SpellingLedger(state_dir / "ledger.sqlite")
-        try:
-            stored = {row[0] for row in ledger.conn.execute("SELECT spelling FROM spellings WHERE state = 'stored'")}
-            digests = [row[0] for row in ledger.conn.execute("SELECT response_sha256 FROM responses")]
-        finally:
-            ledger.close()
-        assert expected_stored <= stored
-        assert digests
-        assert all(ulif_raw_cache.get(digest, path=raw_cache) is not None for digest in digests)
+    for name, db, raw_cache in (
+        ("selector", selector, selector.parent.resolve() / "lexicon/cache/ulif_raw.sqlite"),
+        ("fixture", fixture, fixture.parent.resolve() / "lexicon/cache/ulif_raw.sqlite"),
+    ):
+        monkeypatch.setattr(mod, "_requests_transport", lambda _ua: _ishym_handler)
+        run_state = tmp_path / f"{name}-run-state"
+        assert (
+            main(["run", "--spellings-file", str(spellings), "--state-dir", str(run_state), "--db", str(db)]) == EXIT_OK
+        )
+        monkeypatch.setattr(mod, "_requests_transport", lambda _ua: MockULIFServer())
+        walk_state = tmp_path / f"{name}-walk-state"
+        assert main(["walk", "--state-dir", str(walk_state), "--db", str(db)]) == EXIT_OK
+
+        assert opened == []
+        assert ulif_raw_cache.cache_path(db) == raw_cache
+        for state_dir, expected_stored in ((run_state, {"ішим"}), (walk_state, {"дуже", "замок", "ішим"})):
+            ledger = SpellingLedger(state_dir / "ledger.sqlite")
+            try:
+                stored = {
+                    row[0] for row in ledger.conn.execute("SELECT spelling FROM spellings WHERE state = 'stored'")
+                }
+                digests = [row[0] for row in ledger.conn.execute("SELECT response_sha256 FROM responses")]
+            finally:
+                ledger.close()
+            assert expected_stored <= stored
+            assert digests
+            assert all(ulif_raw_cache.get(digest, path=raw_cache) is not None for digest in digests)
+    assert not fixture.exists()
+    for store in (generation, primary_generation):
+        assert [p.name for p in store.parent.iterdir()] == [store.name]
 
 
 def test_discarded_parse_leaves_replay_eligibility_unchanged(tmp_path, monkeypatch):
@@ -1021,7 +1045,7 @@ def test_walk_printed_number_mismatch_records_and_saves_group(tmp_path, monkeypa
         ledger.conn.commit()
         cache.commit()
 
-        runner._assign_group_indexes(ledger, "арканзас")
+        runner._assign_group_indexes(ledger, raw_cache, "арканзас")
         differing = parse_stored(ledger, cache)
         row = ledger.conn.execute("SELECT state, entry_count FROM spellings WHERE spelling = 'арканзас'").fetchone()
         entries = list(
@@ -1095,7 +1119,7 @@ def test_walk_printed_number_mismatch_retry_idempotent(tmp_path, monkeypatch):
 
         monkeypatch.setattr(runner, "_write_group", failing_write)
 
-        runner._assign_group_indexes(ledger, "арканзас")
+        runner._assign_group_indexes(ledger, raw_cache, "арканзас")
         with pytest.raises(RuntimeError, match="simulated write failure"):
             parse_stored(ledger, cache)
 

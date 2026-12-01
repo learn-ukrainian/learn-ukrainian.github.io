@@ -660,7 +660,7 @@ def test_completed_attempt_is_the_only_source_of_tabs_in_offline_and_live_paths(
         cache.execute("DELETE FROM ulif_dictua_entries")
         cache.commit()
         ledger.mark(spelling, "pending")
-        ulif_walk._assign_group_indexes(ledger, spelling)
+        ulif_walk._assign_group_indexes(ledger, raw_cache, spelling)
         assert parse_stored(ledger, cache) == 0
         assert stored_raw_kinds() == {"phraseology"}
     finally:
@@ -1017,9 +1017,9 @@ def test_reconcile_legacy_null_homonyms_at_real_register_positions(tmp_path: Pat
                 )
         cache.commit()
 
-        ulif_walk._reconcile_unindexed_stored_groups(ledger)
+        ulif_walk._reconcile_unindexed_stored_groups(ledger, raw_cache)
         assert ledger.completed_rows_for_spelling("ящикуватий")[0]["homonym_index"] is None
-        ulif_walk._assign_group_indexes(ledger, "ящикуватий")
+        ulif_walk._assign_group_indexes(ledger, raw_cache, "ящикуватий")
         parse_stored(ledger, cache)
         for spelling, positions in groups.items():
             assert [row["homonym_index"] for row in ledger.completed_rows_for_spelling(spelling)] == list(
@@ -2235,6 +2235,49 @@ def test_exhausted_retries_does_not_corrupt_page_numbering(tmp_path: Path):
         assert len(rows) == 3
         for r in rows:
             assert r[0] == 1
+    finally:
+        ledger.close()
+
+
+def test_resumed_walk_refuses_group_missing_from_raw_cache(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Defect class: acquisition marks a group eligible without proving its bodies are in the current raw cache.
+
+    Page 1 is walked into one raw cache; the walk resumes against another. The
+    homonym group straddling pages 1 and 2 must not be indexed or marked
+    ``stored``, because ``parse`` could not load its page-1 entry body.
+    """
+    state_dir = tmp_path / "state"
+    db_path = tmp_path / "cache.db"
+    monkeypatch.setenv("LU_ULIF_RAW_CACHE", str(tmp_path / "first-cache.sqlite"))
+    first = run_walk(
+        state_dir=state_dir,
+        db_path=db_path,
+        delay_seconds=1.0,
+        max_pages=1,
+        transport=MockULIFServer(),
+        sleep=_noop_sleep,
+        scanner=lambda: False,
+    )
+    monkeypatch.delenv("LU_ULIF_RAW_CACHE")
+    capsys.readouterr()
+    resumed = run_walk(
+        state_dir=state_dir,
+        db_path=db_path,
+        delay_seconds=1.0,
+        transport=MockULIFServer(),
+        sleep=_noop_sleep,
+        scanner=lambda: False,
+    )
+
+    assert first == EXIT_OK
+    assert resumed != EXIT_OK
+    assert "missing raw response" in capsys.readouterr().err
+    ledger = SpellingLedger(state_dir / "ledger.sqlite")
+    try:
+        assert ledger.state_of("замок") != "stored"
+        assert [row["homonym_index"] for row in ledger.completed_rows_for_spelling("замок")][:1] == [None]
     finally:
         ledger.close()
 
