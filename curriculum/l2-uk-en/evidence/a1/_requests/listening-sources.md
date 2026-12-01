@@ -42,6 +42,18 @@ Every sublesson is included. The final recording table resolves each V ID to its
 | 3 / 7 | s1/a2: all 33 T-012 letter names and glyphs, distinguished from sounds | V-002 for alphabet sounds; T-012 for names in print | Y for sounds. No confirmed complete letter-name recording, U-007. |
 | 3 / 8 | s1/a2: custom story and substantive heard **or printed** options; recall pair and sentence aloud | Printed story/options are permitted; existing sound/greeting records support recall | No recording is asserted for an unwritten custom story. A heard-option implementation would still need a suitable recording; the permitted printed implementation avoids that dependency. |
 
+## Position 2 listening in the clean-start plan
+
+Plan v15 uses the r6 request and pack. V-121 through V-132 link directly to the audio behind each acquired letter's Play button in Ukrainian Lessons’ [public alphabet phrasebook](https://www.ukrainianlessons.com/ph-alphabet/). V-133 is a preview from the same source. Each record names its table row, publisher-page digest and MP3 digest. All thirteen MP3s returned HTTP 200 and started playback in a Chromium check on 2026-12-01. The pack uses these direct recordings after three sampled embeds from the publisher’s alphabet guide timed out in the browser check. The letters’ sounds are practised through the examples' initial sounds.
+
+V-133 previews the sixth vowel sound. The written letter is acquired in position 3. T-107 grounds the six vowel sounds. T-108 uses the Litvinova textbook table to ground the distinction between speaker and addressee.
+
+V-105 models the greeting’s stress. The opening peer exchange in V-103, indexed at `ext-ulp_youtube-64`, supplies a greeting, a question and a reply for listening to contour. T-104 and T-105 ground the accompanying visual models. The exchange is used for contour, with English cues and no assessed new phrases.
+
+Before all letters of a phrase are taught, the listening model supplies the Ukrainian and the activity gives the meaning and situation in English. The letter, context and copying tasks work with text when playback is unavailable.
+
+For W-294, V-112 supplies the spoken farewell. The lesson gives the meaning “bye” to one familiar person. The ВТС entry for [бувати](https://slovnyk.me/dict/vts/бувати) records the one-person farewell, and Балла’s “so long” entry supports the informal farewell sense. [#13537](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/13537) tracks the separate word-store binding correction.
+
 ## Whole-word bindings
 
 `EX-003` copies the complete T-018 word row without shortening it. `EX-004` copies the complete X-002 Г/Ґ row. They bind the source words to store records without adding them to a plan's inventory.

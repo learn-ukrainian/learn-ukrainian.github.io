@@ -1,11 +1,11 @@
 built_with:
-  mcp_commit: a85312625e72fa37db15ae6d883ee4ffca1670f5
+  mcp_commit: 992a9f81c39f55a9fa0dbabf8933fcf4d7bcb4b3
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
-  russian_patterns: cea20f621ff446aa37345c57d23b1a5123c0496abe60530c1a9978f63c0f0803
-  sources_db: 304c32137a3e2ffa436dd9aadafd66004e63098e4748ba106436ab8d3e484f4e
+  russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
+  sources_db: 7d0c12ed27e5d64d35365969f22fb52a65941a266014a1c6c397cc16b99a455e
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
-  trie: cf809c8520d4e8cf6233101649e89e001a7e3faf26aea8d8aeb72d234ce613f2
+  trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
   ulif_forms: pending
   vesum: 53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680
 evidence_schema: 1
@@ -229,6 +229,46 @@ texts:
     row_sha256: 7a48b7e65003358760f05ee6d1307bbf7f4b5c091fe42efb244a59b70b85a44a
     section_id: 33812
   supports: A useful exchange has a greeting, a purpose and a farewell, with courtesy appropriate to the relationship.
+- id: T-107
+  quote: 'В українській мові шість голосних
+
+    звуків.
+
+    — Я думаю, що їх десять.
+
+    — Ні. Запам''ятай шість голосних
+
+    звуків:
+
+    [а], [о], [у], [е], [и], [і].'
+  sha256: a7798bcb92bd68b82a0f74726727cf60a06e9ef5a9d297153c87afc452a4dac4
+  source:
+    author: vashulenko
+    chunk_id: 2-klas-ukrmova-vashulenko-2019-1_s0002
+    file: 2-klas-ukrmova-vashulenko-2019-1
+    grade: '2'
+    kind: textbook
+    page: 4
+    row_sha256: 6c8166f1d630ec8f4b8b4673fa3493fe3182fa7b3dec9ad4f5ca7a4c58d405b5
+    section_id: 22002
+  supports: Six Ukrainian vowel sounds, distinguished from the number of written letters.
+- id: T-108
+  quote: 'Однина Множина
+
+    1 особа (мовець) я ми
+
+    2 особа (співрозмовник) ти ви'
+  sha256: aab00be50bea2537a1b25c79289405cfc223902e728ac47389ab9c2bdc39e8bc
+  source:
+    author: litvinova
+    chunk_id: 6-klas-ukrmova-litvinova-2023_s0261
+    file: 6-klas-ukrmova-litvinova-2023
+    grade: '6'
+    kind: textbook
+    page: 256
+    row_sha256: 996c2cdd316cf521e16a96bf41e120780c5d616e3c9bd2418a914df5b858c6c2
+    section_id: 47457
+  supports: Grounds speaker and addressee reference in the drill. Teach the two fixed words without the pronoun system.
 unsupported:
 - claim: No confirmed free recording models the exact primer CV/VC/CVC combinations required to be heard in lesson 3 s1 and
     lesson 5 s1, or the W-084/W-085 and before-І contrasts in lessons 4 s2 and 5 s2. The letter videos establish their named
@@ -274,7 +314,7 @@ videos:
 - channel: Speak Ukrainian
   checked:
     content_type: text/html
-    date: '2026-10-31'
+    date: '2026-12-01'
     final_url: https://www.youtube.com/watch?v=Gt7O4FLGxjI
     http_status: 200
   id: V-101
@@ -284,7 +324,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: text/html
-    date: '2026-10-31'
+    date: '2026-12-01'
     final_url: https://www.youtube.com/watch?v=GMcB5rsb3HM
     http_status: 200
   id: V-102
@@ -298,7 +338,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: text/html
-    date: '2026-10-31'
+    date: '2026-12-01'
     final_url: https://www.youtube.com/watch?v=dtufctJhBrY
     http_status: 200
   id: V-103
@@ -312,7 +352,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: text/html
-    date: '2026-10-31'
+    date: '2026-12-01'
     final_url: https://www.youtube.com/watch?v=_w8gRvkBFB4
     http_status: 200
   id: V-104
@@ -326,7 +366,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-10-31'
+    date: '2026-12-01'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_pryvit.mp3
     http_status: 200
   id: V-105
@@ -341,7 +381,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-10-31'
+    date: '2026-12-01'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/88_den.mp3
     http_status: 200
   id: V-106
@@ -356,7 +396,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-10-31'
+    date: '2026-12-01'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/90_ranok.mp3
     http_status: 200
   id: V-107
@@ -371,7 +411,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-10-31'
+    date: '2026-12-01'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/91_vechir.mp3
     http_status: 200
   id: V-108
@@ -386,7 +426,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-10-31'
+    date: '2026-12-01'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/89_nich.mp3
     http_status: 200
   id: V-109
@@ -401,7 +441,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-10-31'
+    date: '2026-12-01'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/5_tak.mp3
     http_status: 200
   id: V-110
@@ -416,7 +456,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-10-31'
+    date: '2026-12-01'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2019/09/7.-vitaju.mp3
     http_status: 200
   id: V-111
@@ -431,7 +471,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-10-31'
+    date: '2026-12-01'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2019/09/2.-buvaj.mp3
     http_status: 200
   id: V-112
@@ -446,7 +486,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-10-31'
+    date: '2026-12-01'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2019/09/8.-pa-pa.mp3
     http_status: 200
   id: V-113
@@ -461,7 +501,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-10-31'
+    date: '2026-12-01'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/8_bud_laska.mp3
     http_status: 200
   id: V-114
@@ -476,7 +516,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-10-31'
+    date: '2026-12-01'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/9_diakuiu.mp3
     http_status: 200
   id: V-115
@@ -491,7 +531,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-10-31'
+    date: '2026-12-01'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/7_vybachte.mp3
     http_status: 200
   id: V-116
@@ -506,7 +546,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-10-31'
+    date: '2026-12-01'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_dobryi_den.mp3
     http_status: 200
   id: V-117
@@ -521,7 +561,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-10-31'
+    date: '2026-12-01'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_dobroho_ranku.mp3
     http_status: 200
   id: V-118
@@ -536,7 +576,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-10-31'
+    date: '2026-12-01'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/4_dobryi_vechir.mp3
     http_status: 200
   id: V-119
@@ -551,7 +591,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-10-31'
+    date: '2026-12-01'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_do_pobachennia.mp3
     http_status: 200
   id: V-120
@@ -563,3 +603,226 @@ videos:
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_do_pobachennia.mp3
   use: Dedicated public word or phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/.
     The complete file is the verified listening model; use no hidden YouTube player or separated YouTube audio.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-01'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_a_ananas.mp3
+    http_status: 200
+  id: V-121
+  models:
+    letters:
+    - А
+    segment: null
+    words: []
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_a_ananas.mp3
+  use: Ukrainian Lessons public alphabet audio for А. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row A
+    а -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256
+    bb489654a5a2340eaf7ec072c50070619afbde6a77412e4185ca914bf9ca1981. The recording gives the letter and an example word.
+    Listen to the example's initial sound. Other words in the clip are listening exposure only.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-01'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/12_i_ihrashka.mp3
+    http_status: 200
+  id: V-122
+  models:
+    letters:
+    - І
+    segment: null
+    words: []
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/12_i_ihrashka.mp3
+  use: Ukrainian Lessons public alphabet audio for І. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row І
+    і -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256
+    4e12606f909f6d8ae70dc3e6a3dc720bad8ced2439564a36a5798819fc74d728. The recording gives the letter and an example word.
+    Listen to the example's initial sound. Other words in the clip are listening exposure only.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-01'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/32_ya_yabluko.mp3
+    http_status: 200
+  id: V-123
+  models:
+    letters:
+    - Я
+    segment: null
+    words: []
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/32_ya_yabluko.mp3
+  use: Ukrainian Lessons public alphabet audio for Я. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row Я
+    я -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256
+    e6aa571f87476392bb4d1bdd946a108e6d3915ba8227cfaa7dba6bbab9ecf984. The recording gives the letter and an example word.
+    Listen to the example's initial sound. Other words in the clip are listening exposure only. Use the word-initial model
+    for the first-person word.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-01'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/17_m_morkva.mp3
+    http_status: 200
+  id: V-124
+  models:
+    letters:
+    - М
+    segment: null
+    words: []
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/17_m_morkva.mp3
+  use: Ukrainian Lessons public alphabet audio for М. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row М
+    м -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256
+    61eafa295166f075a8bf3dd3c03c804e987866f89df37f0d898fd3fbb52eb255. The recording gives the letter and an example word.
+    Listen to the example's initial sound. Other words in the clip are listening exposure only.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-01'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/7_e_enerhi%D1%96a.mp3
+    http_status: 200
+  id: V-125
+  models:
+    letters:
+    - Е
+    segment: null
+    words: []
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/7_e_enerhi%D1%96a.mp3
+  use: Ukrainian Lessons public alphabet audio for Е. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row Е
+    е -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256
+    0c4e45281cafa97b8ebe41572875cc08a7f6115690d87423240630152ac44d12. The recording gives the letter and an example word.
+    Listen to the example's initial sound. Other words in the clip are listening exposure only.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-01'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/11_y_dytyna.mp3
+    http_status: 200
+  id: V-126
+  models:
+    letters:
+    - И
+    segment: null
+    words: []
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/11_y_dytyna.mp3
+  use: Ukrainian Lessons public alphabet audio for И. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row и
+    -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256 5d306dee024e77fa2a69a3a2c59a0edd103f353ba0b649ef377d39e3d9cb9d57.
+    The recording gives the letter and an example word. Listen to the example's initial sound. Other words in the clip are
+    listening exposure only.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-01'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/19_o_ohirok.mp3
+    http_status: 200
+  id: V-127
+  models:
+    letters:
+    - О
+    segment: null
+    words: []
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/19_o_ohirok.mp3
+  use: Ukrainian Lessons public alphabet audio for О. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row О
+    о -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256
+    ec5e421dc305dbc0b4874c388fbfc9e2eaf1315a6fefd82f41152ab64bbefec6. The recording gives the letter and an example word.
+    Listen to the example's initial sound. Other words in the clip are listening exposure only.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-01'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_t_telefon.mp3
+    http_status: 200
+  id: V-128
+  models:
+    letters:
+    - Т
+    segment: null
+    words: []
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_t_telefon.mp3
+  use: Ukrainian Lessons public alphabet audio for Т. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row Т
+    т -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256
+    ec5cba59ad71e395be458bc96b5445840abe1bc71f1e23c393a8cf92ca63aff6. The recording gives the letter and an example word.
+    Listen to the example's initial sound. Other words in the clip are listening exposure only.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-01'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/18_n_nozhytsi.mp3
+    http_status: 200
+  id: V-129
+  models:
+    letters:
+    - Н
+    segment: null
+    words: []
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/18_n_nozhytsi.mp3
+  use: Ukrainian Lessons public alphabet audio for Н. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row Н
+    н -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256
+    6a7696925445eade19f709f90bb150b132bd2479726c5926fc1b28835f86730c. The recording gives the letter and an example word.
+    Listen to the example's initial sound. Other words in the clip are listening exposure only.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-01'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_v_valiza.mp3
+    http_status: 200
+  id: V-130
+  models:
+    letters:
+    - В
+    segment: null
+    words: []
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_v_valiza.mp3
+  use: Ukrainian Lessons public alphabet audio for В. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row В
+    в -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256
+    9334d674d4f07eb1bb7acb25e7fa6550df6dbf7f2dd2ab9cec7541f736dab006. The recording gives the letter and an example word.
+    Listen to the example's initial sound. Other words in the clip are listening exposure only.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-01'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/20_p_prapor.mp3
+    http_status: 200
+  id: V-131
+  models:
+    letters:
+    - П
+    segment: null
+    words: []
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/20_p_prapor.mp3
+  use: Ukrainian Lessons public alphabet audio for П. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row П
+    п -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256
+    569e20a780dc50b34c8f17450ea6c10efa0fd6677166a7559c3934b3b0ead4b9. The recording gives the letter and an example word.
+    Listen to the example's initial sound. Other words in the clip are listening exposure only.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-01'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/21_r_ryba.mp3
+    http_status: 200
+  id: V-132
+  models:
+    letters:
+    - Р
+    segment: null
+    words: []
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/21_r_ryba.mp3
+  use: Ukrainian Lessons public alphabet audio for Р. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row Р
+    р -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256
+    e0066219536170728cb9d8cd9063b0a05a106edcaea9ea8ceef0cb10705d3075. The recording gives the letter and an example word.
+    Listen to the example's initial sound. Other words in the clip are listening exposure only.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-01'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/24_u_ukraina.mp3
+    http_status: 200
+  id: V-133
+  models:
+    letters:
+    - У
+    segment: null
+    words: []
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/24_u_ukraina.mp3
+  use: Ukrainian Lessons public alphabet audio for У. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row У
+    у -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256
+    4d28705334cec9b95c0f342cf468e9214960bd5244278123c50d9c56f0187657. The recording gives the letter and an example word.
+    Listen to the example's initial sound. Other words in the clip are listening exposure only. Preview the vowel sound only.
+    Position 3 teaches the written letter.

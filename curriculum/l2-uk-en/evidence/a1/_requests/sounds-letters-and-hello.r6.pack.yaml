@@ -8,8 +8,8 @@ texts:
   span:
     first_words: На письмі звуки
     last_words: В українському алфавіті 33 букви.
-  supports: Sound and letter are different units; the alphabet overview shows 33 letters without claiming
-    acquired decoding.
+  supports: Sound and letter are different units; the alphabet overview shows 33 letters without claiming acquired
+    decoding.
 - id: T-102
   source:
     table: textbooks
@@ -17,8 +17,8 @@ texts:
   span:
     first_words: 'Мовні звуки: голосні та приголосні'
     last_words: Який у тебе сьогодні настрій? Вибери.
-  supports: Begin with hearing and saying a sound, then connect it with its visible letter; adapt the
-    operation to adult communication.
+  supports: Begin with hearing and saying a sound, then connect it with its visible letter; adapt the operation
+    to adult communication.
 - id: T-103
   source:
     table: textbooks
@@ -26,8 +26,8 @@ texts:
   span:
     first_words: Вимову одного
     last_words: називають наголошеним,
-  supports: Stress is audible prominence; first model it by ear, and display stress marking only after
-    the target word is decodable.
+  supports: Stress is audible prominence; first model it by ear, and display stress marking only after the target
+    word is decodable.
 - id: T-104
   source:
     table: textbooks
@@ -35,8 +35,8 @@ texts:
   span:
     first_words: 403. А. Прочитайте
     last_words: питальних.
-  supports: The same spoken material can convey a statement or question through its contour; no sentence
-    analysis is taught.
+  supports: The same spoken material can convey a statement or question through its contour; no sentence analysis
+    is taught.
 - id: T-105
   source:
     table: textbooks
@@ -44,8 +44,8 @@ texts:
   span:
     first_words: Окличні речення виражають
     last_words: речення ставимо знак оклику.
-  supports: An exclamation conveys emotion with a distinct speech contour; the plan uses already familiar
-    greetings rather than the source's literary sentences.
+  supports: An exclamation conveys emotion with a distinct speech contour; the plan uses already familiar greetings
+    rather than the source's literary sentences.
 - id: T-106
   source:
     table: textbooks
@@ -53,8 +53,24 @@ texts:
   span:
     first_words: Успішному діалогові
     last_words: 'прощання: Добрий день! Щиро дякую! До побачення!'
-  supports: A useful exchange has a greeting, a purpose and a farewell, with courtesy appropriate to the
-    relationship.
+  supports: A useful exchange has a greeting, a purpose and a farewell, with courtesy appropriate to the relationship.
+- id: T-107
+  source:
+    table: textbooks
+    chunk_id: 2-klas-ukrmova-vashulenko-2019-1_s0002
+  span:
+    first_words: В українській мові шість голосних
+    last_words: '[а], [о], [у], [е], [и], [і].'
+  supports: Six Ukrainian vowel sounds, distinguished from the number of written letters.
+- id: T-108
+  source:
+    table: textbooks
+    chunk_id: 6-klas-ukrmova-litvinova-2023_s0261
+  span:
+    first_words: Однина Множина
+    last_words: 2 особа (співрозмовник) ти ви
+  supports: Grounds speaker and addressee reference in the drill. Teach the two fixed words without the pronoun
+    system.
 exercises:
 - id: X-101
   source:
@@ -63,8 +79,8 @@ exercises:
   span:
     first_words: 2. Визначте етикетні
     last_words: На все добре!
-  pattern: Choose a greeting, thanks or farewell for a real interlocutor; adapt the school setting to
-    an adult peer or receptionist.
+  pattern: Choose a greeting, thanks or farewell for a real interlocutor; adapt the school setting to an adult
+    peer or receptionist.
 - id: X-102
   source:
     table: textbooks
@@ -72,20 +88,20 @@ exercises:
   span:
     first_words: Що «зайве»?
     last_words: наголошений склад.
-  pattern: Notice the stronger vowel in source-verified familiar spoken words; no written syllable division
-    or line breaking at this position.
+  pattern: Notice the stronger vowel in source-verified familiar spoken words; no written syllable division or
+    line breaking at this position.
 videos:
 - id: V-101
   url: https://www.youtube.com/watch?v=Gt7O4FLGxjI
   channel: Speak Ukrainian
-  use: Whole visible video as a listening preview alongside the full alphabet chart; only the plan's staged
-    letters enter acquired inventory. No claim that the video models every letter or a scored greeting.
+  use: Whole visible video as a listening preview alongside the full alphabet chart; only the plan's staged letters
+    enter acquired inventory. No claim that the video models every letter or a scored greeting.
 - id: V-102
   url: https://www.youtube.com/watch?v=GMcB5rsb3HM
   channel: Ukrainian Lessons
-  use: Whole visible Ukrainian Lessons video, with its picture and sound together, for unscored listening
-    exposure and repetition. No bounded word model is claimed without verified timings; separate linked
-    word recordings supply those models.
+  use: Whole visible Ukrainian Lessons video, with its picture and sound together, for unscored listening exposure
+    and repetition. No bounded word model is claimed without verified timings; separate linked word recordings
+    supply those models.
   models:
     letters: []
     words: []
@@ -93,9 +109,9 @@ videos:
 - id: V-103
   url: https://www.youtube.com/watch?v=dtufctJhBrY
   channel: Ukrainian Lessons
-  use: Whole visible Ukrainian Lessons video, with its picture and sound together, for unscored listening
-    exposure and repetition. No bounded word model is claimed without verified timings; separate linked
-    word recordings supply those models.
+  use: Whole visible Ukrainian Lessons video, with its picture and sound together, for unscored listening exposure
+    and repetition. No bounded word model is claimed without verified timings; separate linked word recordings
+    supply those models.
   models:
     letters: []
     words: []
@@ -103,9 +119,9 @@ videos:
 - id: V-104
   url: https://www.youtube.com/watch?v=_w8gRvkBFB4
   channel: Ukrainian Lessons
-  use: Whole visible Ukrainian Lessons video, with its picture and sound together, for unscored listening
-    exposure and repetition. No bounded word model is claimed without verified timings; separate linked
-    word recordings supply those models.
+  use: Whole visible Ukrainian Lessons video, with its picture and sound together, for unscored listening exposure
+    and repetition. No bounded word model is claimed without verified timings; separate linked word recordings
+    supply those models.
   models:
     letters: []
     words: []
@@ -114,8 +130,7 @@ videos:
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_pryvit.mp3
   channel: Ukrainian Lessons
   use: Dedicated public word or phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/.
-    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube
-    audio.
+    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube audio.
   models:
     letters: []
     words:
@@ -125,8 +140,7 @@ videos:
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/88_den.mp3
   channel: Ukrainian Lessons
   use: Dedicated public word or phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/.
-    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube
-    audio.
+    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube audio.
   models:
     letters: []
     words:
@@ -136,8 +150,7 @@ videos:
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/90_ranok.mp3
   channel: Ukrainian Lessons
   use: Dedicated public word or phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/.
-    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube
-    audio.
+    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube audio.
   models:
     letters: []
     words:
@@ -147,8 +160,7 @@ videos:
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/91_vechir.mp3
   channel: Ukrainian Lessons
   use: Dedicated public word or phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/.
-    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube
-    audio.
+    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube audio.
   models:
     letters: []
     words:
@@ -158,8 +170,7 @@ videos:
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/89_nich.mp3
   channel: Ukrainian Lessons
   use: Dedicated public word or phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/.
-    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube
-    audio.
+    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube audio.
   models:
     letters: []
     words:
@@ -169,8 +180,7 @@ videos:
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/5_tak.mp3
   channel: Ukrainian Lessons
   use: Dedicated public word or phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/.
-    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube
-    audio.
+    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube audio.
   models:
     letters: []
     words:
@@ -180,8 +190,7 @@ videos:
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2019/09/7.-vitaju.mp3
   channel: Ukrainian Lessons
   use: Dedicated public word or phrase recording linked by the publisher at https://www.ukrainianlessons.com/greetings/.
-    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube
-    audio.
+    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube audio.
   models:
     letters: []
     words:
@@ -191,8 +200,7 @@ videos:
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2019/09/2.-buvaj.mp3
   channel: Ukrainian Lessons
   use: Dedicated public word or phrase recording linked by the publisher at https://www.ukrainianlessons.com/goodbye-in-ukrainian/.
-    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube
-    audio.
+    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube audio.
   models:
     letters: []
     words:
@@ -202,8 +210,7 @@ videos:
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2019/09/8.-pa-pa.mp3
   channel: Ukrainian Lessons
   use: Dedicated public word or phrase recording linked by the publisher at https://www.ukrainianlessons.com/goodbye-in-ukrainian/.
-    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube
-    audio.
+    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube audio.
   models:
     letters: []
     words:
@@ -213,8 +220,7 @@ videos:
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/8_bud_laska.mp3
   channel: Ukrainian Lessons
   use: Dedicated public word or phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/.
-    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube
-    audio.
+    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube audio.
   models:
     letters: []
     words:
@@ -224,8 +230,7 @@ videos:
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/9_diakuiu.mp3
   channel: Ukrainian Lessons
   use: Dedicated public word or phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/.
-    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube
-    audio.
+    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube audio.
   models:
     letters: []
     words:
@@ -235,8 +240,7 @@ videos:
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/7_vybachte.mp3
   channel: Ukrainian Lessons
   use: Dedicated public word or phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/.
-    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube
-    audio.
+    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube audio.
   models:
     letters: []
     words:
@@ -246,8 +250,7 @@ videos:
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_dobryi_den.mp3
   channel: Ukrainian Lessons
   use: Dedicated public word or phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/.
-    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube
-    audio.
+    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube audio.
   models:
     letters: []
     words:
@@ -257,8 +260,7 @@ videos:
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_dobroho_ranku.mp3
   channel: Ukrainian Lessons
   use: Dedicated public word or phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/.
-    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube
-    audio.
+    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube audio.
   models:
     letters: []
     words:
@@ -268,8 +270,7 @@ videos:
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/4_dobryi_vechir.mp3
   channel: Ukrainian Lessons
   use: Dedicated public word or phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/.
-    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube
-    audio.
+    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube audio.
   models:
     letters: []
     words:
@@ -279,13 +280,181 @@ videos:
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_do_pobachennia.mp3
   channel: Ukrainian Lessons
   use: Dedicated public word or phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/.
-    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube
-    audio.
+    The complete file is the verified listening model; use no hidden YouTube player or separated YouTube audio.
   models:
     letters: []
     words:
     - W-290
     segment: 0–1.190975
+- id: V-121
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_a_ananas.mp3
+  channel: Ukrainian Lessons
+  use: Ukrainian Lessons public alphabet audio for А. Publisher https://www.ukrainianlessons.com/ph-alphabet/,
+    table row A а -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea.
+    MP3 SHA-256 bb489654a5a2340eaf7ec072c50070619afbde6a77412e4185ca914bf9ca1981. The recording gives the letter
+    and an example word. Listen to the example's initial sound. Other words in the clip are listening exposure
+    only.
+  models:
+    letters:
+    - А
+    words: []
+    segment: null
+- id: V-122
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/12_i_ihrashka.mp3
+  channel: Ukrainian Lessons
+  use: Ukrainian Lessons public alphabet audio for І. Publisher https://www.ukrainianlessons.com/ph-alphabet/,
+    table row І і -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea.
+    MP3 SHA-256 4e12606f909f6d8ae70dc3e6a3dc720bad8ced2439564a36a5798819fc74d728. The recording gives the letter
+    and an example word. Listen to the example's initial sound. Other words in the clip are listening exposure
+    only.
+  models:
+    letters:
+    - І
+    words: []
+    segment: null
+- id: V-123
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/32_ya_yabluko.mp3
+  channel: Ukrainian Lessons
+  use: Ukrainian Lessons public alphabet audio for Я. Publisher https://www.ukrainianlessons.com/ph-alphabet/,
+    table row Я я -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea.
+    MP3 SHA-256 e6aa571f87476392bb4d1bdd946a108e6d3915ba8227cfaa7dba6bbab9ecf984. The recording gives the letter
+    and an example word. Listen to the example's initial sound. Other words in the clip are listening exposure
+    only. Use the word-initial model for the first-person word.
+  models:
+    letters:
+    - Я
+    words: []
+    segment: null
+- id: V-124
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/17_m_morkva.mp3
+  channel: Ukrainian Lessons
+  use: Ukrainian Lessons public alphabet audio for М. Publisher https://www.ukrainianlessons.com/ph-alphabet/,
+    table row М м -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea.
+    MP3 SHA-256 61eafa295166f075a8bf3dd3c03c804e987866f89df37f0d898fd3fbb52eb255. The recording gives the letter
+    and an example word. Listen to the example's initial sound. Other words in the clip are listening exposure
+    only.
+  models:
+    letters:
+    - М
+    words: []
+    segment: null
+- id: V-125
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/7_e_enerhi%D1%96a.mp3
+  channel: Ukrainian Lessons
+  use: Ukrainian Lessons public alphabet audio for Е. Publisher https://www.ukrainianlessons.com/ph-alphabet/,
+    table row Е е -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea.
+    MP3 SHA-256 0c4e45281cafa97b8ebe41572875cc08a7f6115690d87423240630152ac44d12. The recording gives the letter
+    and an example word. Listen to the example's initial sound. Other words in the clip are listening exposure
+    only.
+  models:
+    letters:
+    - Е
+    words: []
+    segment: null
+- id: V-126
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/11_y_dytyna.mp3
+  channel: Ukrainian Lessons
+  use: Ukrainian Lessons public alphabet audio for И. Publisher https://www.ukrainianlessons.com/ph-alphabet/,
+    table row и -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea.
+    MP3 SHA-256 5d306dee024e77fa2a69a3a2c59a0edd103f353ba0b649ef377d39e3d9cb9d57. The recording gives the letter
+    and an example word. Listen to the example's initial sound. Other words in the clip are listening exposure
+    only.
+  models:
+    letters:
+    - И
+    words: []
+    segment: null
+- id: V-127
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/19_o_ohirok.mp3
+  channel: Ukrainian Lessons
+  use: Ukrainian Lessons public alphabet audio for О. Publisher https://www.ukrainianlessons.com/ph-alphabet/,
+    table row О о -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea.
+    MP3 SHA-256 ec5e421dc305dbc0b4874c388fbfc9e2eaf1315a6fefd82f41152ab64bbefec6. The recording gives the letter
+    and an example word. Listen to the example's initial sound. Other words in the clip are listening exposure
+    only.
+  models:
+    letters:
+    - О
+    words: []
+    segment: null
+- id: V-128
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_t_telefon.mp3
+  channel: Ukrainian Lessons
+  use: Ukrainian Lessons public alphabet audio for Т. Publisher https://www.ukrainianlessons.com/ph-alphabet/,
+    table row Т т -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea.
+    MP3 SHA-256 ec5cba59ad71e395be458bc96b5445840abe1bc71f1e23c393a8cf92ca63aff6. The recording gives the letter
+    and an example word. Listen to the example's initial sound. Other words in the clip are listening exposure
+    only.
+  models:
+    letters:
+    - Т
+    words: []
+    segment: null
+- id: V-129
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/18_n_nozhytsi.mp3
+  channel: Ukrainian Lessons
+  use: Ukrainian Lessons public alphabet audio for Н. Publisher https://www.ukrainianlessons.com/ph-alphabet/,
+    table row Н н -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea.
+    MP3 SHA-256 6a7696925445eade19f709f90bb150b132bd2479726c5926fc1b28835f86730c. The recording gives the letter
+    and an example word. Listen to the example's initial sound. Other words in the clip are listening exposure
+    only.
+  models:
+    letters:
+    - Н
+    words: []
+    segment: null
+- id: V-130
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_v_valiza.mp3
+  channel: Ukrainian Lessons
+  use: Ukrainian Lessons public alphabet audio for В. Publisher https://www.ukrainianlessons.com/ph-alphabet/,
+    table row В в -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea.
+    MP3 SHA-256 9334d674d4f07eb1bb7acb25e7fa6550df6dbf7f2dd2ab9cec7541f736dab006. The recording gives the letter
+    and an example word. Listen to the example's initial sound. Other words in the clip are listening exposure
+    only.
+  models:
+    letters:
+    - В
+    words: []
+    segment: null
+- id: V-131
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/20_p_prapor.mp3
+  channel: Ukrainian Lessons
+  use: Ukrainian Lessons public alphabet audio for П. Publisher https://www.ukrainianlessons.com/ph-alphabet/,
+    table row П п -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea.
+    MP3 SHA-256 569e20a780dc50b34c8f17450ea6c10efa0fd6677166a7559c3934b3b0ead4b9. The recording gives the letter
+    and an example word. Listen to the example's initial sound. Other words in the clip are listening exposure
+    only.
+  models:
+    letters:
+    - П
+    words: []
+    segment: null
+- id: V-132
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/21_r_ryba.mp3
+  channel: Ukrainian Lessons
+  use: Ukrainian Lessons public alphabet audio for Р. Publisher https://www.ukrainianlessons.com/ph-alphabet/,
+    table row Р р -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea.
+    MP3 SHA-256 e0066219536170728cb9d8cd9063b0a05a106edcaea9ea8ceef0cb10705d3075. The recording gives the letter
+    and an example word. Listen to the example's initial sound. Other words in the clip are listening exposure
+    only.
+  models:
+    letters:
+    - Р
+    words: []
+    segment: null
+- id: V-133
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/24_u_ukraina.mp3
+  channel: Ukrainian Lessons
+  use: Ukrainian Lessons public alphabet audio for У. Publisher https://www.ukrainianlessons.com/ph-alphabet/,
+    table row У у -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea.
+    MP3 SHA-256 4d28705334cec9b95c0f342cf468e9214960bd5244278123c50d9c56f0187657. The recording gives the letter
+    and an example word. Listen to the example's initial sound. Other words in the clip are listening exposure
+    only. Preview the vowel sound only. Position 3 teaches the written letter.
+  models:
+    letters:
+    - У
+    words: []
+    segment: null
 standard:
 - id: S-101
   lines: 586-586
@@ -294,46 +463,45 @@ standard:
 - id: S-103
   lines: 571-572
 unsupported:
-- claim: No confirmed free recording models the exact primer CV/VC/CVC combinations required to be heard
-    in lesson 3 s1 and lesson 5 s1, or the W-084/W-085 and before-І contrasts in lessons 4 s2 and 5 s2.
-    The letter videos establish their named sounds, not those complete primer combinations or word pairs.
+- claim: No confirmed free recording models the exact primer CV/VC/CVC combinations required to be heard in lesson
+    3 s1 and lesson 5 s1, or the W-084/W-085 and before-І contrasts in lessons 4 s2 and 5 s2. The letter videos
+    establish their named sounds, not those complete primer combinations or word pairs.
   id: U-001
-  resolved_by: 'authorization: Issue 8425 frozen round-1 revision brief plus round-2 recap-host decision;
-    explicitly permitted print conversion, not evidence that an audio recording exists.
+  resolved_by: 'authorization: Issue 8425 frozen round-1 revision brief plus round-2 recap-host decision; explicitly
+    permitted print conversion, not evidence that an audio recording exists.
 
     mode: audio-to-print
 
     lessons: [3, 4, 5]
 
-    records: [''T-010'', ''T-012'', ''T-014'', ''T-015'', ''T-016'', ''T-017'', ''T-018'', ''T-037'',
-    ''X-003'', ''X-005'']
+    records: [''T-010'', ''T-012'', ''T-014'', ''T-015'', ''T-016'', ''T-017'', ''T-018'', ''T-037'', ''X-003'',
+    ''X-005'']
 
     words: [''W-081'', ''W-084'', ''W-085'']
 
     replacement: Exact plan steps and scored activity ids are in the coverage/conversion ledger in _requests/revise-a1-p1-p3.md;
-    print discrimination plus offline read-aloud/copying, retaining the native letter video in the same
-    teaching step.
+    print discrimination plus offline read-aloud/copying, retaining the native letter video in the same teaching
+    step.
 
-    teacher_dependency: Teacher models the exact syllable/word/contrast or letter name and listens to
-    learner production offline; no machine speaking or acoustic equivalence claim.
+    teacher_dependency: Teacher models the exact syllable/word/contrast or letter name and listens to learner
+    production offline; no machine speaking or acoustic equivalence claim.
 
     remaining_audio_evidence: Original missing-recording claim remains historical; no existence or independent
     playback proof inferred from resolved status.
 
 
-    Current r6 disposition under #8425: retained historical missing-audio obligation. The retired primer
-    CV/VC/CVC and before-I contrast tasks are not carried into the r6 position-2 plan. T-101 grounds sound
-    versus letter, T-103 audible stress, and T-106/X-101 courtesy situations. V-102, V-103 and V-104 bind
-    only the explicitly listed recorded greeting/courtesy chunks; V-101 is an unscored whole-video preview.
-    No current scored activity requires an unattested primer combination or contrast recording. The historical
-    recording search remains negative, not proof of audio availability. Source locators and the earlier
-    resolution above remain preserved for audit.'
+    Current r6 disposition under #8425: retained historical missing-audio obligation. The retired primer CV/VC/CVC
+    and before-I contrast tasks are not carried into the r6 position-2 plan. T-101 grounds sound versus letter,
+    T-103 audible stress, and T-106/X-101 courtesy situations. V-102, V-103 and V-104 bind only the explicitly
+    listed recorded greeting/courtesy chunks; V-101 is an unscored whole-video preview. No current scored activity
+    requires an unattested primer combination or contrast recording. The historical recording search remains negative,
+    not proof of audio availability. Source locators and the earlier resolution above remain preserved for audit.'
   searches:
   - query: All podcast JSON/YAML and raw lists, all 672 external resource modules, ulp-resources, ulp-articles-index,
       ulp-article-mappings and trusted_sources; 480 ULP public corpus rows. See _requests/listening-sources.md
       for exact requirements and rejected partial matches.
-    tool: Full tracked resource catalogue read and sources.search_external; complete ULP public-transcript
-      corpus scan
+    tool: Full tracked resource catalogue read and sources.search_external; complete ULP public-transcript corpus
+      scan
   - query: Exact tin/tin-soft-sign, hand/river, digraph, apostrophe and primer-word targets; see revise-a1-p1-p3.md
       for queries, returned locators, rejected partial matches and search_resources unavailability.
     tool: sources.search_external + tracked docs/resources catalogs (round 2)

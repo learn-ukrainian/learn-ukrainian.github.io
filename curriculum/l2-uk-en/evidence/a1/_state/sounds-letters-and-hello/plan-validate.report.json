@@ -195,13 +195,13 @@
   "inputs": {
     "curriculum/l2-uk-en/evidence/a1/_words.yaml": "8ff6f38e34eedc3151bf15f3c622ed318113a5d7e94eb2880c7b14e2ba86f761",
     "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "0581c149864df57af58f0b8675a88924869a212d4f21ddaa6103d3223213aa40",
-    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml": "a2569cbf77d3cca46d7a7e99ba5ee4dd7df93c1c8063ce1378a7661eea02358e",
-    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml.lock": "3d4906515b2b94c193109b3cb7e61f0afd7be4dabc9930c1cbe7a9860f71a2e4",
+    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml": "35f72a2f6f58b41c90992df789d8432e21620b9998dd65e43177712ae093d6b3",
+    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml.lock": "c7207d61833ea87fc47affda584993f00786bd02286bfe104b4949625c68d11f",
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "ff1a22c4572d5a0b1668641c5c31c3e5e1fb63b899e7e6cde7a6a3a533a27457",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "cd2e56038a00c1d274f603dfba42b47c0e20745db11ae60b48da368ec5e6f334",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/sounds-letters-and-hello.yaml": "f5ca4e8e8fc3e8555a4d7f8f0cc9ecee9b8b555f39ef65269beed5ca9f67b6c4",
     "curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml": "7fff0950d868daf93fe15d89b0ff10dd7b4f8f4bea71ab45f76e415d8a275002",
-    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "07ec49c8c0fd613150249b7cd4ae246297154c68483946db436fe36fc2e12ea5",
+    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "bcd108b2fac51af87fe8315df402374c75883a4f8ecbba1cf2cb1f134f229e47",
     "docs/epics/fresh-build-a1-arc.md": "98fe11dfd67f439bd51f2f82183aa351ab5c6cfdb85006101da69865fbdb8454",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "76b37333253ba1519ff19a6384b1ae4c065292bf64066b463cbe0ace45d06222",
@@ -233,6 +233,12 @@
       "step": null
     },
     {
+      "code": "pending_promotion",
+      "lesson": null,
+      "message": "evidence_ref.sha256 is a2569cbf77d3cca46d7a7e99ba5ee4dd7df93c1c8063ce1378a7661eea02358e and the provisional pack's sha256 is 35f72a2f6f58b41c90992df789d8432e21620b9998dd65e43177712ae093d6b3; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
+      "step": null
+    },
+    {
       "code": "mechanical_rule_not_checked",
       "lesson": null,
       "message": "gate M5 was not checked: core word records carry no CEFR level: W-074, W-287, W-288, W-289, W-290, W-291, W-292, W-293, W-294, W-295",
@@ -240,78 +246,6 @@
     }
   ],
   "notes": [
-    {
-      "code": "letter_teacher_modeled_only",
-      "lesson": 1,
-      "message": "step s2 introduces А, which no recording the lesson cites models (V-101, V-103, V-105; V-101 declares no models); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
-      "step": "s2"
-    },
-    {
-      "code": "letter_teacher_modeled_only",
-      "lesson": 1,
-      "message": "step s2 introduces І, which no recording the lesson cites models (V-101, V-103, V-105; V-101 declares no models); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
-      "step": "s2"
-    },
-    {
-      "code": "letter_teacher_modeled_only",
-      "lesson": 1,
-      "message": "step s2 introduces Я, which no recording the lesson cites models (V-101, V-103, V-105; V-101 declares no models); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
-      "step": "s2"
-    },
-    {
-      "code": "letter_teacher_modeled_only",
-      "lesson": 1,
-      "message": "step s2 introduces М, which no recording the lesson cites models (V-101, V-103, V-105; V-101 declares no models); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
-      "step": "s2"
-    },
-    {
-      "code": "letter_teacher_modeled_only",
-      "lesson": 2,
-      "message": "step s1 introduces Е, which no recording the lesson cites models (V-101, V-106, V-107, V-108, V-109, V-110; V-101 declares no models); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
-      "step": "s1"
-    },
-    {
-      "code": "letter_teacher_modeled_only",
-      "lesson": 2,
-      "message": "step s1 introduces И, which no recording the lesson cites models (V-101, V-106, V-107, V-108, V-109, V-110; V-101 declares no models); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
-      "step": "s1"
-    },
-    {
-      "code": "letter_teacher_modeled_only",
-      "lesson": 2,
-      "message": "step s1 introduces О, which no recording the lesson cites models (V-101, V-106, V-107, V-108, V-109, V-110; V-101 declares no models); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
-      "step": "s1"
-    },
-    {
-      "code": "letter_teacher_modeled_only",
-      "lesson": 2,
-      "message": "step s1 introduces Т, which no recording the lesson cites models (V-101, V-106, V-107, V-108, V-109, V-110; V-101 declares no models); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
-      "step": "s1"
-    },
-    {
-      "code": "letter_teacher_modeled_only",
-      "lesson": 3,
-      "message": "step s1 introduces Н, which no recording the lesson cites models (V-103, V-105, V-111, V-112, V-113); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
-      "step": "s1"
-    },
-    {
-      "code": "letter_teacher_modeled_only",
-      "lesson": 3,
-      "message": "step s1 introduces В, which no recording the lesson cites models (V-103, V-105, V-111, V-112, V-113); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
-      "step": "s1"
-    },
-    {
-      "code": "letter_teacher_modeled_only",
-      "lesson": 3,
-      "message": "step s1 introduces П, which no recording the lesson cites models (V-103, V-105, V-111, V-112, V-113); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
-      "step": "s1"
-    },
-    {
-      "code": "letter_teacher_modeled_only",
-      "lesson": 3,
-      "message": "step s1 introduces Р, which no recording the lesson cites models (V-103, V-105, V-111, V-112, V-113); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
-      "step": "s1"
-    },
     {
       "code": "a1_reference_word_missing",
       "lesson": 1,
