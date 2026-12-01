@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import sqlite3
 from collections.abc import Callable
 from dataclasses import dataclass, replace
 from functools import lru_cache
@@ -135,15 +136,19 @@ class Context:
     entries: dict[str, dict]
     inventory: list[dict]
     invalid: bool = False
+    evidence_dir: Path | None = None
+    repo_root: Path | None = None
 
     @classmethod
-    def read(cls, level: str, evidence_dir: Path, inventory_path: Path | None = None) -> Context:
+    def read(
+        cls, level: str, evidence_dir: Path, inventory_path: Path | None = None, *, repo_root: Path | None = None
+    ) -> Context:
         inventory = public_entries(inventory_path or a1_reference.INVENTORY_PATH) if level == "a1" else []
         try:
             entries = load(evidence_dir / BINDINGS, level)
         except (OSError, ValueError, KeyError, TypeError, yaml.YAMLError):
-            return cls(level, {}, inventory, True)
-        return cls(level, entries, inventory)
+            return cls(level, {}, inventory, True, evidence_dir, repo_root)
+        return cls(level, entries, inventory, evidence_dir=evidence_dir, repo_root=repo_root)
 
     def members(self, word: dict) -> list[dict]:
         if word.get("kind") == "formula":
@@ -163,7 +168,9 @@ class Context:
             if printed_headword(r["stressed"]) == word["lemma"] and compatible_pos(r["pos"], word["pos"])
         ]
 
-    def select(self, word: dict, rows: list[dict], payload: dict | None, **kwargs) -> sources.GlossSelection:
+    def select(
+        self, word: dict, rows: list[dict], payload: dict | None, *, api: sources.Sources | None = None, **kwargs
+    ) -> sources.GlossSelection:
         """An exact or reviewed binding wins; Anna's dictionary follows the note and ULIF; else the plain first meaning.
 
         A formula takes only its own ``formula_row.v1`` binding.
@@ -174,6 +181,28 @@ class Context:
                 return sources.GlossSelection(reason="formula_binding_invalid")
             if not binding:
                 return sources.GlossSelection(reason="formula_binding_missing")
+            if (
+                binding.get("method") != formulas.METHOD
+                or binding.get("word") != word["id"]
+                or word.get("definition_sha256") != formulas.definition_digest(word)
+                or binding.get("definition_sha256") != word.get("definition_sha256")
+            ):
+                return sources.GlossSelection(reason="formula_binding_invalid")
+            basis = {"method": formulas.METHOD, "binding": f"{BINDINGS}#{word['id']}"}
+            if "attestation" in binding:
+                receipt = binding["attestation"]
+                if api is None or binding.get("receipt_sha256") != digest(receipt):
+                    return sources.GlossSelection(reason=formulas.ATTESTATION_INVALID)
+                try:
+                    ref = formulas.attestation_ref(word, receipt, api, self.level, self.evidence_dir, self.repo_root)
+                except (ValueError, KeyError, TypeError, OSError, sqlite3.Error, yaml.YAMLError):
+                    return sources.GlossSelection(reason=formulas.ATTESTATION_INVALID)
+                return sources.GlossSelection(
+                    ref["span"],
+                    ref["evidence_id"].partition(":")[0],
+                    {**ref, "receipt_sha256": binding["receipt_sha256"]},
+                    basis=basis,
+                )
             pool = candidate_list(word, rows)
             selected = next((c for c in pool if all(c[k] == binding.get(k) for k in matcher.REF_FIELDS)), None)
             reference_valid = "meaning" not in binding or (
@@ -189,21 +218,13 @@ class Context:
                     )
                 }
             )
-            if (
-                not reference_valid
-                or binding.get("method") != formulas.METHOD
-                or binding.get("word") != word["id"]
-                or selected is None
-                or word.get("definition_sha256") != formulas.definition_digest(word)
-                or binding.get("definition_sha256") != word.get("definition_sha256")
-                or binding.get("candidates_sha256") != digest(pool)
-            ):
+            if not reference_valid or selected is None or binding.get("candidates_sha256") != digest(pool):
                 return sources.GlossSelection(reason="formula_binding_invalid")
             return sources.GlossSelection(
                 binding["span"],
                 "dmklinger_uk_en",
                 {k: binding[k] for k in matcher.REF_FIELDS},
-                basis={"method": formulas.METHOD, "binding": f"{BINDINGS}#{word['id']}"},
+                basis=basis,
             )
         if self.invalid:
             return sources.GlossSelection(reason="reference_binding_invalid")

@@ -1,6 +1,7 @@
 """Synthetic formula matrix; fixture attestations assert no linguistic facts."""
 
 import copy
+import hashlib
 import json
 import sqlite3
 
@@ -8,7 +9,7 @@ import pytest
 import yaml
 
 from scripts.build.fresh import assemble
-from scripts.curriculum.evidence import formulas, lock, registry, sources, verify, words
+from scripts.curriculum.evidence import formulas, lock, publication, registry, sense_cli, sources, verify, words
 from scripts.curriculum.evidence import sense_bindings as bindings
 from scripts.curriculum.resolver import inputs, narrow
 
@@ -121,6 +122,147 @@ def test_A2_no_alias_candidates_pending_and_pack_gate(api):
             binding_context=context,
         )
     )
+
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        "vts",
+        "balla",
+        "balla_example",
+        "dialogue",
+        "missing",
+        "wrong_formula",
+        "wrong_gloss",
+        "wrong_row",
+        "wrong_hash",
+        "unlicensed",
+        "wrong_balla_gloss",
+        "contrast_only",
+    ],
+)
+def test_formula_gloss_or_binding_requires_attested_source_receipt(api, tmp_path, monkeypatch, case):
+    word = formula(single=True)
+    quote = "Привіт!"
+    example = "~ — Привіт!"
+    dialogue = "Добридень (Привіт)!"
+    source = {"kind": "textbook", "file": "fixture", "chunk_id": "fixture-p1", "page": 1}
+    with sqlite3.connect(api.sources_db) as db:
+        db.executescript("""
+            CREATE TABLE slovnyk_me_entries (id INTEGER PRIMARY KEY, dictionary_slug TEXT, text TEXT,
+                is_modern INTEGER, is_russianism INTEGER, sovietization_risk INTEGER, use_role TEXT);
+            CREATE TABLE balla_en_uk (id INTEGER PRIMARY KEY, word TEXT, definition TEXT);
+            INSERT INTO textbook_sections VALUES (101,'fixture',1,'Fixture',1,1,1,1,'');
+        """)
+        db.execute("INSERT INTO slovnyk_me_entries VALUES (1,'vts',?,1,0,0,'reference')", (quote,))
+        db.execute("INSERT INTO balla_en_uk VALUES (1,'hi',?)", (example if case == "balla_example" else quote,))
+        db.execute(
+            "INSERT INTO textbooks VALUES (101,'fixture-p1','Fixture',?,'fixture',1,'',0,101,'','')", (dialogue,)
+        )
+        db.row_factory = sqlite3.Row
+        vts = dict(db.execute("SELECT * FROM slovnyk_me_entries WHERE id = 1").fetchone())
+        balla = dict(db.execute("SELECT * FROM balla_en_uk WHERE id = 1").fetchone())
+    row = api.get_textbook_chunk("fixture-p1")
+    source["row_sha256"] = sources.row_digest(row)
+    lock.write(
+        tmp_path / "fixture.yaml",
+        lock.yaml_bytes(
+            {
+                "module": "a1/fixture",
+                "texts": [
+                    {
+                        "id": "T-1",
+                        "quote": dialogue,
+                        "sha256": hashlib.sha256(dialogue.encode()).hexdigest(),
+                        "source": source,
+                    }
+                ],
+            }
+        ),
+    )
+    monkeypatch.setattr(publication, "load_owned_rights", lambda *a: {})
+    monkeypatch.setattr(
+        publication,
+        "load_registry",
+        lambda **kw: {
+            "fixture": {
+                "kind": "textbook",
+                "file": "fixture",
+                "author": "Авраменко",
+                "title": "Українська мова",
+                "grade": 1,
+                "year": 2026,
+                "title_provenance": {"chunk_id": "fixture-p1"},
+                "publish": {"allowed": case != "unlicensed", "limit_chars": 50, "attribution": "ukrainian-short"},
+            }
+        },
+    )
+    monkeypatch.setattr(sources, "Sources", lambda: api)
+    monkeypatch.setattr(bindings, "public_entries", lambda *a: [])
+    store = {"level": "a1", "words": list(records(word).values())}
+    lock.write(tmp_path / "_words.yaml", lock.yaml_bytes(store))
+    ledger = []
+    for lexical in LEXICAL:
+        registry.allocate(
+            ledger, lemma=lexical["lemma"], pos=lexical["pos"], entry=lexical["entry"], allocated_at_build="fixture"
+        )
+    registry.allocate(ledger, formula=word, allocated_at_build="fixture")
+    lock.write(tmp_path / "_words.registry.yaml", lock.yaml_bytes(ledger))
+    plan = {"inventory": {"vocabulary": {"core": [{"evidence": word["id"]}]}}}
+
+    if case == "missing":
+        word["gloss_en"] = "hi"
+        context = bindings.Context.read("a1", tmp_path)
+        assert "formula_binding_missing" in " ".join(
+            verify.verify_plan_glosses(plan, store, "a1/fixture", api, binding_context=context)
+        )
+        return
+
+    attestation = {"evidence_id": "vts:1", "row_sha256": sources.row_digest(vts), "quote": quote, "gloss": "hi"}
+    if case in {"dialogue", "unlicensed"}:
+        attestation.update(
+            evidence_id="textbook:fixture-p1",
+            row_sha256=source["row_sha256"],
+            quote=dialogue,
+            pack="fixture",
+            text_id="T-1",
+        )
+    elif case in {"balla", "balla_example", "wrong_balla_gloss"}:
+        attestation.update(evidence_id="balla:1", row_sha256=sources.row_digest(balla), quote=balla["definition"])
+    if case == "wrong_formula":
+        attestation["quote"] = "Добрий день!"
+    elif case == "wrong_row":
+        attestation["evidence_id"] = "vts:2"
+    elif case == "wrong_hash":
+        attestation["row_sha256"] = "0" * 64
+    elif case == "wrong_balla_gloss":
+        attestation["gloss"] = "bye"
+    elif case == "contrast_only":
+        attestation["evidence_id"] = "sum11:1"
+    packet = tmp_path / "attestation.json"
+    packet.write_text(json.dumps(attestation), encoding="utf-8")
+    args = ["a1", "--evidence-dir", str(tmp_path), "--word", word["id"], "--attestation", str(packet)]
+    status = sense_cli.main(args, command="bind")
+    if case in {"wrong_formula", "wrong_row", "wrong_hash", "unlicensed", "wrong_balla_gloss", "contrast_only"}:
+        assert status == 1
+        assert not (tmp_path / bindings.BINDINGS).exists()
+        return
+
+    assert status == 0
+    context = bindings.Context.read("a1", tmp_path)
+    selection = context.select(word, api.formula_rows(word).raw, None, api=api)
+    assert selection.gloss == "hi"
+    word.update(
+        gloss_en="hello" if case == "wrong_gloss" else "hi",
+        gloss_source=selection.source,
+        gloss_ref=selection.ref,
+        gloss_basis=selection.basis,
+    )
+    errors = verify.verify_plan_glosses(plan, store, "a1/fixture", api, binding_context=context)
+    if case == "wrong_gloss":
+        assert "gloss_mismatch" in " ".join(errors)
+    else:
+        assert errors == []
 
 
 @pytest.mark.parametrize(
@@ -627,15 +769,17 @@ def test_formula_token_classes_and_terminal_whitespace(api):
 
 
 def test_builder_book_formula_selection_and_check(api, tmp_path, monkeypatch):
-    from scripts.curriculum.evidence import sense_cli
-
     inventory = [{"lemma": "Привіт!", "stressed": "Привіт!", "locator": "fixture#1"}]
     monkeypatch.setattr(
         bindings.Context,
         "read",
         classmethod(
-            lambda cls, level, evidence_dir: bindings.Context(
-                level, bindings.load(evidence_dir / bindings.BINDINGS, level), inventory
+            lambda cls, level, evidence_dir, *, repo_root=None: bindings.Context(
+                level,
+                bindings.load(evidence_dir / bindings.BINDINGS, level),
+                inventory,
+                evidence_dir=evidence_dir,
+                repo_root=repo_root,
             )
         ),
     )
