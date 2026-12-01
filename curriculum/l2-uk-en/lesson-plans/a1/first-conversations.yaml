@@ -3,7 +3,7 @@ module: first-conversations
 level: a1
 sequence: 6
 slug: first-conversations
-version: '4.0'
+version: '5.0'
 title: Дуже приємно!
 subtitle: Purposeful first conversations and appropriate endings
 focus: Sustain a scaffolded 4-6-turn conversation with greetings, Добраніч, personal data, family and
@@ -25,6 +25,8 @@ changelog:
 - '3.0 (2026-12-01): Use publisher recordings to compare the vowels and rehearse a name
   exchange. Give each conversation and the closing message a worked solo route.'
 - '4.0 (2026-12-01): Pin the current source pack before independent review.'
+- '5.0 (2026-12-01): Teach the check-in question, use plausible replies in practice, and check
+  daytime and night-time farewells in context.'
 arc_ref:
   level: a1
   position: 6
@@ -66,6 +68,10 @@ lessons:
         evidence: W-279
         forms:
         - adv:pron:int:rel
+      - lemma: ви
+        evidence: W-007
+        forms:
+        - noun:anim:p:v_naz:pron:pers:2
       incidental: []
       recycled:
       - W-001
@@ -89,8 +95,10 @@ lessons:
       of «и» in «дитина» and point to the second as the stronger beat. Pair the source recordings with marked
       print, then explain the vowel tendencies from T-501 while keeping Ukrainian spelling unchanged.
       Hear the familiar formal name question and the start of the reply. Show a worked formal greeting,
-      name, origin, brief status response and close. Add the pleasant-meeting formula and a further
-      status response. Use the complete name and origin chunks from position 3.
+      name, origin and close using the complete name and origin chunks from position 3. Model the
+      formal check-in «Як ви?» with W-279 and W-007. Use Anna Ohoiko's Ukrainian Lessons article
+      How to Express Support to Ukrainians, section Expressing concern, for the status question.
+      Rehearse the brief responses and the pleasant-meeting formula with the appropriate turns.
     introduces:
       letters: *id001
       grammar: &id002
@@ -99,6 +107,7 @@ lessons:
       - W-238
       - W-305
       - W-279
+      - W-007
     uses:
       grammar: []
       vocabulary:
@@ -144,6 +153,7 @@ lessons:
       - W-279
       - W-001
       - W-002
+      - W-007
       - W-074
       - W-287
       - W-290
@@ -161,22 +171,15 @@ lessons:
   - a2
   activities:
   - id: a1
-    type: observe
+    type: match-up
     placement: inline
-    focus: Hear the three familiar words and match the stressed and unstressed vowel positions to their
-      marked forms. Use the strong beat as feedback. Hear the recorded name question, give a chosen name
-      and compare your reply opening with the recording and model card. Rehearse the same exchange from
-      the worked card if playback is unavailable.
+    focus: Match each of the three familiar words to its marked stress pattern and explain the stronger
+      beat in the key. After the check, hear the name question and rehearse a reply opening from the
+      model card. Rehearse the exchange from the same card if playback is unavailable.
     targets:
-    - W-238
-    - W-236
-    - W-305
-    - W-279
     - W-076
     - W-206
     - W-202
-    - W-298
-    - W-296
     learner_reads: []
   - id: a2
     type: order
@@ -189,6 +192,7 @@ lessons:
     - W-236
     - W-305
     - W-279
+    - W-007
     - W-001
     - W-002
     - W-074
@@ -236,6 +240,7 @@ lessons:
       - W-305
       - W-238
       - W-236
+      - W-279
       - W-205
       - W-081
       - W-101
@@ -246,8 +251,10 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Rehearse a peer greeting, a name or family-label turn, a short status response, and a suitable
-      close. Add the sourced neutral status, regret and good-day formulas as whole chunks. Identify a
+    teach: Rehearse a peer greeting, a name or family-label turn, the informal check-in «Як ти?»,
+      a short response, and a suitable close. Build the check-in with W-279 and W-002 using the same
+      publisher example as lesson 1. Add the sourced neutral status, regret and good-day formulas
+      as whole chunks. Identify a
       familiar belonging with the previously supported possessive label. Change an owner or interlocutor
       and adapt the exchange; no unavailable formula is taught.
     introduces:
@@ -267,6 +274,7 @@ lessons:
       - W-305
       - W-238
       - W-236
+      - W-279
       - W-205
       - W-081
       - W-101
@@ -276,7 +284,6 @@ lessons:
       - W-216
     evidence: &id006
     - T-502
-    - T-503
     - T-504
     - S-503
     - S-504
@@ -301,6 +308,7 @@ lessons:
       - W-305
       - W-238
       - W-236
+      - W-279
       - W-205
       - W-081
       - W-101
@@ -329,24 +337,24 @@ lessons:
   - id: a2
     type: quiz
     placement: workbook
-    focus: Choose a response fitting the Ukrainian turn and the stated adult relationship. Each item has
-      one contextually suitable key and clearly unsuitable acquired alternatives, with shuffled order
-      and an English explanation. Do not translate the key or name its grammatical form in the prompt.
+    focus: Choose a response fitting the Ukrainian turn and the adult situation. Use complete acquired
+      replies as alternatives. Give the speaker a clear intention or mood so only one reply fits
+      each turn. Explain that cue in English after the choice and shuffle the reply order.
     targets:
     - W-303
     - W-304
     - W-306
-    - W-001
-    - W-002
-    - W-074
+    - W-236
+    - W-238
+    - W-305
     learner_reads: []
     options:
     - Так собі.
     - На жаль.
     - Гарного дня!
-    - я
-    - ти
-    - привіт
+    - добре
+    - чудово
+    - Дуже приємно!
   videos:
   - evidence: V-501
     use: Revisit familiar greetings, then use the phrase table to rehearse greeting a peer.
@@ -448,12 +456,13 @@ lessons:
   - a2
   activities:
   - id: a1
-    type: observe
+    type: match-up
     placement: inline
-    focus: Compare a worked daytime goodbye and a bedtime message. Say each closing and choose which
-      belongs to a pictured scene. Check the choice against the labelled scenes.
+    focus: Match the worked daytime and bedtime closings to their pictured scenes. Say each closing
+      and explain the time of day in the key.
     targets:
     - W-273
+    - W-306
     learner_reads: []
   - id: a2
     type: match-up
@@ -463,7 +472,7 @@ lessons:
       a suitable close.
     targets:
     - W-273
-    - W-287
+    - W-306
     - W-290
     - W-294
     learner_reads: []
@@ -494,6 +503,7 @@ lessons:
       recycled:
       - W-001
       - W-002
+      - W-007
       - W-074
       - W-287
       - W-290
@@ -527,6 +537,7 @@ lessons:
       vocabulary:
       - W-001
       - W-002
+      - W-007
       - W-074
       - W-287
       - W-290
@@ -554,7 +565,6 @@ lessons:
     evidence:
     - T-501
     - T-502
-    - T-503
     - T-504
     - V-501
     - V-506
@@ -567,7 +577,8 @@ lessons:
       context_en: You meet an adult course participant or receive a brief message from a peer. Choose
         the person, purpose and whether it is daytime or night-time.
       instruction_en: Create a four-to-six-turn exchange using an appropriate greeting, a personal or
-        fictional detail, a response and a purposeful close. Include a family label or an acquired belonging
+        fictional detail, a response and a purposeful close. Use the practised check-in form for the
+        chosen recipient if the exchange asks how they are. Include a family label or an acquired belonging
         label where it serves your chosen situation. Answer the recorded name question or read the worked
         opening card. Play both roles or work with a partner. Then write a short message changing the
         recipient or time of day. Check the reply and closing against the worked example for your situation.

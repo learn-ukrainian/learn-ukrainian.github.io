@@ -17,11 +17,11 @@
   "not_checked": [],
   "pack": {
     "path": "curriculum/l2-uk-en/evidence/a1/reading-ukrainian.yaml",
-    "sha256": "57ae707a6265d8a685f51d4d339b5a4f6d74b3bdf54cc8e46bd0a22f8e5498a9"
+    "sha256": "bd44477bb84f718279408430475ca81b8138d7b1f117d18209a34bb7c9c4b295"
   },
   "pack_lock": {
     "path": "curriculum/l2-uk-en/evidence/a1/reading-ukrainian.yaml.lock",
-    "sha256": "cad0d7b6d08f3e4eb4800e34e5e7ad70fcec3fdaa6d37a0f3cd554b9cb798641"
+    "sha256": "4875ecadd48d701afcbc75674d39e5f8f3048bcaf2be0b9efe497ceac4810406"
   },
   "report_schema": 1,
   "reports": [],
