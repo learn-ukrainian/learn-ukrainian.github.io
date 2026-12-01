@@ -51,6 +51,40 @@ The identity retains its key, homonym, sense, nested path, and occurrence.
 Equal spellings never merge source units. No identity is minted from source
 order or spelling similarity.
 
+## Bounded batch intake
+
+`word-card-universe-spec.v2` builds one certified batch at a time. Each spec
+has its own checkpoint and resource acceptance. It uses the v1 fields with
+these meanings and additions.
+
+| Field | Batch contract |
+| --- | --- |
+| `source_spec` | Pinned `a1-complete-data-replay.v1` document for the bounded source packet. Supply packet-sized accounting, stage and membership evidence so the complete-data replay fits the range budget. Retain the original legacy and other required accounting evidence under the existing complete-data contract. |
+| `certifications` | Exactly one `word-card-certification-receipt.v3`. Its replayed certification spec must pin the same exact SHA-256 as `source_spec`. |
+| `baseline_manifest` | Pinned full source-side manifest. It binds the independent VESUM and checked ULIF entry denominator and the source ranges eligible for packets. |
+| `range_ids` | Nonempty, distinct source range IDs. Each selected range must appear in both manifests with identical boundary, units and independent index digest. |
+
+Baseline and packet manifests share a requirements digest. Before replaying
+the packet, intake reconciles the baseline against the independently indexed
+442,458 VESUM entry IDs and 262,735 successful checked ULIF entry IDs. A mismatch
+refuses freeze, build and reconciliation. The [manifest contract](../../../registry/atlas/source-completeness/manifest-contract.md)
+defines which entries count.
+
+The inventory and dispositions cover every unit in the selected ranges and
+every lexical member linked to those units. Other source evidence in the
+packet participates in complete-data replay. Use disjoint selected ranges
+across checkpoints. A reconciled packet establishes accounting for its own
+ranges. The programme steward owns conservation across the complete baseline.
+Legacy v1 intake replays the full specification and checks the certification
+against its nested complete-data clearance digest.
+
+The Atlas identity steward in stream #12166 owns allocation. The scale minting
+tool is the planned `scripts.atlas.allocate_range_identities` command, a
+production prerequisite. It must preserve existing IDs and write reviewed
+mint events to the identity registry before the assembler runs.
+`scripts.atlas.allocate_pilot_identities` is scoped to the pilot. Batch intake
+reads the accepted allocation and exact cards produced from it.
+
 ## Lexical dimensions
 
 `word-card-universe-inventory.v1` contains `accepted_by`, `members`, and
@@ -105,6 +139,10 @@ cited `source_extract` assertions, with source, snapshot, and locator bindings.
 It performs no translation, paraphrase, generation, or field filling. Missing
 or ambiguous fields remain as independently certified abstentions. An entire
 unsupported identity stays explicitly unresolved with its named source gap.
+For v2, the excluded reason is the enumerated `nonlexical_source_record`.
+It requires independent scope evidence and an unlinked source unit outside
+the VESUM and ULIF requirements. Hold unsupported identities as individual
+`unresolved` rows with a reason, owner and dependency.
 
 Every candidate passes `load_certified_card_for_export`. Each declared Phase 5
 receipt is replayed, and each candidate must occur with its exact digest in
@@ -144,9 +182,13 @@ claim that an existing producer already emits them. The harness compares
 their full denominator, limits, retained output bytes, and input bindings.
 The steward verifies that the retained trials actually ran and measured the
 declared work. A copied status or pilot-size trial is insufficient. Runtime
-RSS is accepted from those measurements, not enforced by this Python module.
-The existing complete-data verifier materializes its JSON inputs in memory;
-batch size does not bound total process memory.
+Each v2 spec requires a measured peak below 5 GiB and an RSS budget at most
+5 GiB. Measure baseline and independent index verification as part of the
+trial. The complete-data verifier and certification replay materialize the
+packet's JSON inputs, so use a separate, bounded packet for each batch.
+`batch_units` limits SQLite transaction size. The resource acceptance covers
+the whole packet, including reads before the first transaction. The required
+host floor for the production trial is 8.5 GiB available memory.
 
 `build(..., resource_trial=True)` permits measuring this implementation before
 resource acceptance exists. It retains every source, inventory, certification,
@@ -225,6 +267,9 @@ The private `word-card-universe-receipt.v1` reports `RECONCILED` with:
 - Disposition and card stream hashes and the independent inspection reference.
 - Every unresolved or excluded unit's reason, owner, and concrete dependency.
 - `programme_completion: UNRESOLVED` and `export_authorized: false`.
+
+The v2 input produces a `word-card-universe-receipt.v2` with that packet's
+counts and `exclusions_by_reason`, a count for each excluded reason present.
 
 Streams use compact, sorted-key UTF-8 JSON with one trailing newline per row.
 Disposition rows sort by `unit_key` and bind source identity, unit digest,

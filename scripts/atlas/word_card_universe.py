@@ -8,9 +8,11 @@ from __future__ import annotations
 
 import hashlib
 import platform
+import re
 import shutil
 import sqlite3
 import sys
+from collections import Counter
 from contextlib import closing
 from contextvars import Context
 from pathlib import Path
@@ -25,6 +27,14 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 IMPLEMENTATION_PATHS = cert.IMPLEMENTATION_PATHS
 
 DIMENSIONS = ("spellings", "lexemes", "senses", "mwes", "forms")
+RANGE_SPEC_VERSION = "word-card-universe-spec.v2"
+RANGE_RSS_LIMIT = 5 * 1024**3
+ENTRY_COUNTS = {"SRC-VESUM": 442_458, "SRC-ULIF": 262_735}
+ENTRY_KEYS = {
+    "SRC-VESUM": re.compile(r"vesum:entry:(?:0|[1-9][0-9]*)"),
+    "SRC-ULIF": re.compile(r"ulif:ulif_dictua_entries:id:(?:0|[1-9][0-9]*)"),
+}
+EXCLUSION_REASONS = {"nonlexical_source_record"}
 CHECKS = ("source_fidelity", "scope", "citations", "withdrawals", "reimports",
           "resumed_builds", "homonyms", "senses", "mwes")
 NULL_TEXT = {"anyOf": [gold.TEXT, {"type": "null"}]}
@@ -48,12 +58,17 @@ PLAN = gold.obj({"schema_version": {"const": "word-card-universe-plan.v1"},
                  "dispositions": gold.array(DISPOSITION)})
 LIMITS = gold.obj({"batch_units": gold.COUNT, "max_card_bytes": gold.COUNT,
                    "min_free_bytes": gold.COUNT})
-SPEC = gold.obj({
-    "schema_version": {"const": "word-card-universe-spec.v1"},
+SPEC_FIELDS = {
     "author": gold.ACTOR, "source_spec": gold.REF, "inventory": gold.REF,
     "plan": gold.REF, "certifications": gold.array(gold.REF),
     "limits": LIMITS, "runtime_sha256": gold.SHA, "resource_acceptance": gold.REF,
-})
+}
+SPEC = {"oneOf": [
+    gold.obj({"schema_version": {"const": "word-card-universe-spec.v1"}, **SPEC_FIELDS}),
+    gold.obj({"schema_version": {"const": RANGE_SPEC_VERSION}, **SPEC_FIELDS,
+              "certifications": {**gold.array(gold.REF), "maxItems": 1},
+              "baseline_manifest": gold.REF, "range_ids": gold.array(gold.TEXT)}),
+]}
 RESOURCE = gold.obj({
     "schema_version": {"const": "word-card-universe-resources.v1"},
     "inputs_sha256": gold.SHA, "source_unit_count": gold.COUNT,
@@ -83,8 +98,10 @@ def unit_key(link: dict) -> str:
 
 def input_binding(spec: dict) -> str:
     """Resource trials bind all build inputs, without a circular proof digest."""
-    return cert.digest({key: spec[key] for key in
-                        ("author", "source_spec", "inventory", "plan", "certifications", "limits", "runtime_sha256")})
+    keys: tuple[str, ...] = ("author", "source_spec", "inventory", "plan", "certifications", "limits", "runtime_sha256")
+    if spec["schema_version"] == RANGE_SPEC_VERSION:
+        keys += ("schema_version", "baseline_manifest", "range_ids")
+    return cert.digest({key: spec[key] for key in keys})
 
 
 def runtime_fingerprint() -> str:
@@ -120,26 +137,80 @@ def _stream_digest(values) -> str:
     return result.hexdigest()
 
 
-def _enumerate(source_spec: dict, base: Path) -> tuple[dict, dict]:
+def _check_baseline(ref: dict, base: Path, local_manifest: dict, range_ids: set[str]) -> None:
+    """Conserve independent source entry counts before replaying a range packet."""
+    manifest = _document(ref, base, gold.accounting.SCHEMAS["source_manifest"], "source baseline manifest")
+    gold.require(manifest["requirements_sha256"] == local_manifest["requirements_sha256"],
+                 "Packet requirements differ from source baseline")
+    ranges = {row["range_id"]: row for row in local_manifest["ranges"]}
+    gold.require(range_ids <= ranges.keys(), "Packet range absent from complete data")
+    baseline_base = (base / ref["path"]).parent
+    counts: dict[str, set[str]] = {name: set() for name in ENTRY_COUNTS}
+    seen = set()
+    for row in manifest["ranges"]:
+        range_id, source = row["range_id"], row["requirement_id"]
+        gold.require(range_id not in seen and row["membership"] == "KNOWN", "Invalid source baseline range")
+        seen.add(range_id)
+        if range_id in range_ids:
+            local = ranges[range_id]
+            gold.require(all(local[key] == row[key] for key in gold.accounting.BOUNDARY)
+                         and local["units"] == row["units"] and local["index"] is not None
+                         and row["index"] is not None and local["index"]["sha256"] == row["index"]["sha256"],
+                         "Packet range differs from source baseline")
+        if source not in counts or (source == "SRC-ULIF" and row["register_kind"] != "checked_register"):
+            continue
+        index_ref = row["index"]
+        gold.require(index_ref is not None, "Source entry census requires an independent index")
+        index = gold.decode(gold.reference({key: index_ref[key] for key in ("path", "sha256")}, baseline_base))
+        gold.require(index == {"schema_version": "source-index.v1",
+                              **{key: row[key] for key in gold.accounting.BOUNDARY}, "units": row["units"]},
+                     "Source entry census differs from independent index")
+        for unit in row["units"]:
+            key = unit["identity"]["key"]
+            if ENTRY_KEYS[source].fullmatch(key):
+                counts[source].add(key)
+    gold.require(range_ids <= seen, "Packet range absent from source baseline")
+    for source, expected in ENTRY_COUNTS.items():
+        actual = len(counts[source])
+        gold.require(actual == expected, f"{source} entry denominator mismatch: expected {expected}, found {actual}")
+
+
+def _enumerate(source_spec: dict, base: Path, spec: dict, spec_base: Path) -> tuple[dict, dict]:
     # This replays source indexes, stage accounting, complete-data acceptance,
     # and the lexical membership index. It does not consume held-out answers.
+    manifest = _document(source_spec["inputs"]["source_manifest"], base,
+                         gold.accounting.SCHEMAS["source_manifest"], "source manifest")
+    range_intake = spec["schema_version"] == RANGE_SPEC_VERSION
+    selected = set(spec["range_ids"]) if range_intake else {row["range_id"] for row in manifest["ranges"]}
+    if range_intake:
+        _check_baseline(spec["baseline_manifest"], spec_base, manifest, selected)
+
     universe, _ = gold.complete_data(source_spec, base)
-    manifest = gold.decode(gold.reference(source_spec["inputs"]["source_manifest"], base))
     units = {}
     for source_range in manifest["ranges"]:
+        if source_range["range_id"] not in selected:
+            continue
         gold.require(source_range["membership"] == "KNOWN", "Unknown source denominator")
         for row in source_range["units"]:
             link = {"range_id": source_range["range_id"], "identity": row["identity"]}
             key = unit_key(link)
             gold.require(key not in units, "Duplicate source unit")
             units[key] = {"source_unit": link, "sha256": row["sha256"], "members": []}
-    members = {row["member_id"]: row for row in universe["members"]}
-    gold.require(len(members) == len(universe["members"]), "Duplicate lexical member")
-    for member in members.values():
+            if range_intake:
+                units[key]["requirement_id"] = source_range["requirement_id"]
+    members = {}
+    seen_members = set()
+    for member in universe["members"]:
+        member_id = member["member_id"]
+        gold.require(member_id not in seen_members, "Duplicate lexical member")
+        seen_members.add(member_id)
         for link in member["source_units"]:
+            if range_intake and link["range_id"] not in selected:
+                continue
             key = unit_key(link)
             gold.require(key in units, "Lexical member outside source denominator")
-            units[key]["members"].append(member["member_id"])
+            units[key]["members"].append(member_id)
+            members[member_id] = member
     gold.require(bool(units), "Empty source denominator")
     return units, members
 
@@ -177,13 +248,18 @@ def _plan(spec: dict, base: Path, units: dict, inventory: dict, source_spec: dic
     rows = document["dispositions"]
     gold.require(len(rows) == len(units) and {row["unit_key"] for row in rows} == set(units),
                  "Missing, extra or duplicate disposition")
+    range_intake = spec["schema_version"] == RANGE_SPEC_VERSION
+    receipt_version = cert.RANGE_RECEIPT_VERSION if range_intake else "word-card-certification-receipt.v1"
+    certification_schema = cert.RANGE_SPEC if range_intake else cert.CERTIFICATION_SPEC
+    complete_data_sha = (spec["source_spec"]["sha256"] if range_intake
+                         else source_spec["inputs"]["complete_data_receipt"]["sha256"])
     receipts, eligible = {}, {}
     for ref in spec["certifications"]:
-        receipt = cert.verify_certification_receipt(ref, base)
+        receipt = cert.verify_certification_receipt(ref, base, version=receipt_version)
         certification_spec = _document(receipt["spec"], (base / ref["path"]).parent,
-                                       cert.CERTIFICATION_SPEC, "certification specification")
-        gold.require(certification_spec["complete_data_receipt"]["sha256"] ==
-                     source_spec["inputs"]["complete_data_receipt"]["sha256"],
+                                       certification_schema, "certification specification")
+        complete_data = certification_spec["complete_data_receipt"]
+        gold.require(complete_data is not None and complete_data["sha256"] == complete_data_sha,
                      "Certification covers another source universe")
         receipts[ref["sha256"]] = receipt["cards"]
         for key, value in receipt["cards"].items():
@@ -220,6 +296,11 @@ def _plan(spec: dict, base: Path, units: dict, inventory: dict, source_spec: dic
             else:
                 gold.require(not row["cards"] and row["owner"] is not None and row["dependency"] is not None,
                              "Residual requires owner, dependency and no cards")
+                if range_intake and row["status"] == "excluded":
+                    unit = units[row["unit_key"]]
+                    gold.require(row["reason"] in EXCLUSION_REASONS and not unit["members"]
+                                 and unit["requirement_id"] not in ENTRY_COUNTS,
+                                 "Exclusion needs a recognized nonlexical reason; hold unsupported identities")
                 ids = []
             dispositions[row["unit_key"]] = {
                 **{key: row[key] for key in ("unit_key", "status", "reason", "owner", "dependency", "evidence")},
@@ -239,6 +320,9 @@ def _resources(spec: dict, base: Path, count: int, output_sha: str) -> None:
                  and proof["source_unit_count"] == count and proof["limits"] == spec["limits"],
                  "Resource trial does not cover frozen full scale")
     gold.require(proof["peak_rss_bytes"] <= proof["rss_budget_bytes"], "Resource budget exceeded")
+    if spec["schema_version"] == RANGE_SPEC_VERSION:
+        gold.require(proof["peak_rss_bytes"] < RANGE_RSS_LIMIT and proof["rss_budget_bytes"] <= RANGE_RSS_LIMIT,
+                     "Range resource acceptance exceeds the 5 GiB ceiling")
     gold.require(all(point < count for point in proof["interrupted_after"]), "Invalid interruption trial")
     for name in ("uninterrupted", "resumed"):
         # File hashing is streaming; full-scale output need not be read into RAM.
@@ -254,9 +338,11 @@ def _load(path: Path, expected: str, *, resource_trial: bool = False) -> dict:
     gold.validate(spec, SPEC, "frozen universe specification")
     gold.require(spec["runtime_sha256"] == runtime_fingerprint(), "Resource runtime changed")
     base = path.parent
-    source_spec = _document(spec["source_spec"], base, gold.SPEC, "complete source specification")
+    range_intake = spec["schema_version"] == RANGE_SPEC_VERSION
+    source_schema = cert.CODE_FIRST_DATA if range_intake else gold.SPEC
+    source_spec = _document(spec["source_spec"], base, source_schema, "complete source specification")
     source_base = (base / spec["source_spec"]["path"]).parent
-    units, members = _enumerate(source_spec, source_base)
+    units, members = _enumerate(source_spec, source_base, spec, base)
     inventory = _inventory(spec["inventory"], base, units, members, spec["author"])
     _independent(inventory["accepted_by"], source_spec["roles"]["assembler"])
     dispositions, cards, receipts = _plan(spec, base, units, inventory, source_spec)
@@ -402,13 +488,20 @@ def reconcile(spec_path: Path, spec_sha256: str, checkpoint: Path,
     residuals = [{"unit_key": key, "status": row["status"], "reason": row["reason"],
                   "owner": row["owner"], "dependency": row["dependency"]}
                  for key, row in sorted(loaded["dispositions"].items()) if row["status"] != "mapped"]
-    return {"schema_version": "word-card-universe-receipt.v1", "status": "RECONCILED",
-            "spec_sha256": spec_sha256, "counts": _counts(loaded), "partitions": partitions,
-            "missing_units": 0, "duplicate_units": 0,
-            "dispositions_sha256": loaded["dispositions_sha256"], "cards_sha256": loaded["cards_sha256"],
-            "certifications": loaded["certifications"], "independent_proof": independent_proof,
-            "by_source": _partitions(loaded, source=True), "by_stratum": _partitions(loaded, source=False),
-            "residuals": residuals, "programme_completion": "UNRESOLVED", "export_authorized": False}
+    result = {"schema_version": "word-card-universe-receipt.v1", "status": "RECONCILED",
+              "spec_sha256": spec_sha256, "counts": _counts(loaded), "partitions": partitions,
+              "missing_units": 0, "duplicate_units": 0,
+              "dispositions_sha256": loaded["dispositions_sha256"], "cards_sha256": loaded["cards_sha256"],
+              "certifications": loaded["certifications"], "independent_proof": independent_proof,
+              "by_source": _partitions(loaded, source=True), "by_stratum": _partitions(loaded, source=False),
+              "residuals": residuals, "programme_completion": "UNRESOLVED", "export_authorized": False}
+    if loaded["spec"]["schema_version"] == RANGE_SPEC_VERSION:
+        result.update(
+            schema_version="word-card-universe-receipt.v2",
+            exclusions_by_reason=dict(sorted(Counter(
+                row["reason"] for row in residuals if row["status"] == "excluded").items())),
+        )
+    return result
 
 
 def _partitions(loaded: dict, *, source: bool) -> dict:
