@@ -1,0 +1,104 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-10-13527-reading-ukrainian-a1"
+  attempt_id: "a1-10-13527-reading-ukrainian-a1"
+  manifest_sha256: "a823278ce81e6514bf3e37e8e9ed492d0ae07237c1435ebddbc56e5cf7e1b59b"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "claude-opus-5-5"
+  harness: "claude-code"
+  family: "anthropic"
+  prompt_sha256: "cf36a020dd14fb66b525673c566f62fadf9599f41e0aed715bb900378ab39158"
+checks:
+  # Lesson 6 is a recap lesson with a practical personalize task, as arc §9 (D4) requires.
+  closing_shape: clean
+  # Title «Алфавіт» and the English subtitle match the five teaching lessons and the recap.
+  # Each prose sentence is in one language.
+  title_describes_job: clean
+  # No title states an inventory quantity. The scope sidecar's 7 letters match the objectives' "remaining seven letters".
+  title_quantities: clean
+  # verify_words rr-b519762e269ec4fbd5f8: 32/33 quoted forms are found with marker-free analyses in the lesson sense.
+  # Ґуля is not found as capitalised (see F-03). прапор has a separate anim:slang analysis, but the inanim sense used is marker-free.
+  # query_pravopys rr-655ace4949d6f899cbd3 (§146.1.2) attests «Леся Українка» as a pseudonym built as name plus surname.
+  # check_russian_shadow rr-7e6b47eab42986508416 (юшка) and rr-d64a221cfbc902072093 (ґудзик): no match.
+  quoted_forms:
+    - F-03
+  # Letters are staged after the prior state: Г at position 3 and Б at position 4, so тризуб and гасити are printable.
+  # The дж–ч and дз–ц pairs come after Ч and Ц are acquired.
+  # Words met earlier as oral items (дружина, журналіст, айтівець, чоловік) are decoded only after their letters are acquired, as arc §8 requires.
+  sequencing: clean
+  # Every lesson's new load is moderate. Lesson 5 (cursive plus own name) was correctly split from lesson 4.
+  sizing: clean
+  # The B1/A2 realia and phonetic demonstration words are owned by position 5 under accepted arc r6 §(a); they are not reopened here.
+  # query_cefr_level rr-65406d16572d55294522 (жук B1) and rr-0b8ff7b00ae15e02475c (прапор A1).
+  inventory: clean
+  activities:
+    - F-01
+  # query_pravopys rr-9b905f91729c7d3554b3 bears on F-02.
+  evidence_fit:
+    - F-02
+  # S-401 is served by lessons 4 and 5, S-402 by lesson 5 and the recap, S-403 by the recap label copy.
+  # Nothing is taught earlier than the Standard places it.
+  standard_and_ulp: clean
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - { lesson: 4, activity: a1, quote: "For each display-caption context prompt" }
+    dimension: activity
+    severity: MAJOR
+    claim: >-
+      The answer key for the lesson 4 a1 capitalisation quiz is not fixed by the plan. The quiz
+      asks the learner to choose between capital-initial and lowercase-initial spellings
+      (Київський/київський, Український/український, Українка/українка) inside a display
+      caption. It never says the target word must stand after the caption's first word.
+      Pravopys 2019 §45 requires a capital on the first word of a text or sentence
+      (query_pravopys rr-7f493e18b1171ead81b8). So a caption such as «___ вишиванка» would make
+      «Українська» correct, while the plan's key marks the lowercase form as correct. The learner
+      would then learn the false rule that these words never take a capital.
+      Lesson 4 s1 also teaches «Українка» as correctly capitalised inside the pseudonym. That
+      makes the «Українка» option correct in any caption that names the poet.
+      The recap task in lesson 6 repeats the same "for a display caption" choice without the
+      constraint, so the fix applies there too.
+      Fix: require every target word to appear after the caption's first word, and exclude
+      pseudonym contexts from the quiz.
+    evidence: { receipt: "rr-7f493e18b1171ead81b8" }
+    expected: "Перше слово, яким починається текст"
+    could_be_a_gate: "no"
+  - id: F-02
+    status: active
+    locations:
+      - { lesson: 4, step: s1, quote: "noting lowercase «український» (word-store record W-311)" }
+    dimension: evidence_use
+    severity: MINOR
+    claim: >-
+      Lesson 4 s1, and the explanations in a1, a3 and the lesson 6 task, cite word-store record
+      W-311 (a VESUM lemma record) as the authority for the lowercase spelling of «український».
+      A morphology record attests the form but states no capitalisation rule, so the plan gives
+      the learner no rule to cite. Pravopys 2019 §153 (query_pravopys rr-9b905f91729c7d3554b3)
+      treats adjectives formed with -ськ- from geographic and people names as common words
+      written in lowercase (e.g. Оде́са — оде́ський, Львів — льві́вський). That section, or a
+      textbook rule passage, should be added to the pack and cited for the derived-adjective
+      category.
+    evidence: { receipt: "rr-9b905f91729c7d3554b3" }
+    could_be_a_gate: "no"
+  - id: F-03
+    status: active
+    locations:
+      - { lesson: 1, activity: a2, quote: "Ґуля" }
+    dimension: language
+    sub_dimension: orthography
+    severity: MINOR
+    claim: >-
+      Lesson 1 a2 learner_reads prints «Ґуля» with a capital letter. The capital is copied from
+      the list-initial position in T-403. VESUM has only lowercase «ґуля» as a common noun
+      (verify_words rr-ec60537bb2f6e83542cd). The capitalised form is not found
+      (rr-b519762e269ec4fbd5f8).
+      In a module whose lesson 4 teaches proper names versus lowercase common nouns, showing a
+      common noun capitalised in an isolated minimal pair (beside lowercase «куля») gives a
+      misleading print model. The pair should be printed lowercase, as «ґуля — куля».
+      This also touches the activities check.
+    evidence: { receipt: "rr-ec60537bb2f6e83542cd" }
+    could_be_a_gate: "yes — compare learner_reads tokens against VESUM lowercase lemma forms and flag a capital initial on a non-prop common noun"
