@@ -1,0 +1,116 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: cto-87f6-a1clean7-who-am-i-a1
+  attempt_id: cto-87f6-a1clean7-who-am-i-a1
+  manifest_sha256: 82053ec7e60305c320e047bce476e687765b3232cbc5ae237a919937483e0219
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "2c6f2c7960f0a7340cd8036525ba690e9dc7d80038985c447712bfb2a1f2cfa7"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing:
+  - F-1
+  sizing:
+  - F-2
+  inventory:
+  - F-4
+  activities: clean
+  evidence_fit: clean
+  standard_and_ulp:
+  - F-3
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 1
+    activity: a2
+    quote: Follow with an unscored spoken self-introduction.
+  - lesson: 5
+    step: s1
+    quote: use your profile to give your name and occupation
+  dimension: job
+  severity: MAJOR
+  claim: 'Lesson 1''s job ("Say a name and a common profession in a first meeting")
+    and its a2 spoken self-introduction come before any name formula: W-296 «Мене
+    звати...» is introduced only in lesson 2 s1. No teach step in any lesson models
+    a sentence frame for saying one''s occupation (for example «Я лікарка», «Я студент»).
+    Lessons 1 and 2 only match occupation labels to profiles. Yet the lesson 5 recap
+    task and its criterion ("The name and occupation in your reply match your profile")
+    require the learner to produce that statement. ULP teaches this as an explicit
+    "Subject — profession" structure in its jobs lesson (search_text ulp-1-00-lesson-notes_l0008_w003).
+    Fix: model the profession statement as a chunk in a teach step. Either move the
+    lesson 1 spoken self-introduction after W-296, or let lesson 1 use only a "Я +
+    name/profession" frame it actually teaches.'
+  expected: structure — “Subject — profession”
+  evidence:
+    receipt: rr-3399eab98ff898f60602
+- id: F-2
+  status: active
+  locations:
+  - lesson: 2
+    field: job
+    quote: Ask for and give a name, state an origin with a supported country model,
+      and distinguish hard and soft consonants.
+  dimension: learner_fit
+  severity: MAJOR
+  claim: 'Lesson 2 crams three separate jobs into one lesson of about 45 minutes.
+    It covers five new letters (З У Х ь Г) and the hard/soft grammar point G-a1-016
+    with the soft sign. It also teaches the name exchange, including a formal question
+    and an oral peer variant, plus the student labels. On top of that it teaches the
+    origin reply with a nominative-versus-genitive context distinction: Канада as
+    a label versus Канади inside «Я з Канади». VESUM confirms Канади is the genitive
+    form, so the writer must explain two forms of one lemma. Meanwhile lesson 3, titled
+    "Saying where you are from", re-teaches the same origin reply as its whole job
+    with two words. Lesson 4 introduces no words and has one observe activity and
+    one odd-one-out. The lesson 2 title «Канада» also names the part that lesson 3
+    owns (title_describes_job is touched here too). Fix: move the origin reply and
+    the country-form contrast from lesson 2 to lesson 3, and retitle lesson 2 after
+    its name-exchange and softness job. Lesson 4''s voicing contrast could then become
+    a step that sits with the syllable/stress work rather than a near-empty lesson.'
+  evidence:
+    receipt: rr-e4e0a04b73898d1b761d
+- id: F-3
+  status: active
+  locations:
+  - lesson: 3
+    step: s1
+    quote: Show two course registration profiles with a name, occupation and a field
+      labelled мова.
+  dimension: job
+  severity: MAJOR
+  claim: 'The arc assigns position 3 the skills Li, S and W, with W tied to the professions
+    line 485. No lesson in this plan has a writing or supported-copying task. Every
+    activity asks the learner to choose, match, count, observe or speak, and the recap
+    is spoken only. The plan already shows course registration profiles in lesson
+    3, and the decodable inventory (name, лікар/лікарка, студент/студентка, Канада)
+    is enough to fill one. OHO, the r6 baseline, models exactly this: a personal-data
+    form completed with the learner''s own information (owned-oho-a1-workbook p.18).
+    Fix: add a supported form-filling or copying task (name and occupation in a course
+    profile) to a teach lesson. The pack builder should add the OHO form as evidence.'
+  expected: Then fill in your own
+  evidence:
+    receipt: rr-b0b7302c826f9e4d8420
+- id: F-4
+  status: active
+  locations:
+  - lesson: 5
+    step: s1
+    quote: Find the language field on your course card.
+  dimension: learner_fit
+  severity: MINOR
+  claim: мова (W-196, PULS A1) is a core word in lesson 3, but in every activity and
+    in the recap its only use is to locate a field label. The learner never reads,
+    chooses or says what goes in the field, so the core word has no communicative
+    use. OHO's personal-data form pairs the «Рідна мова» field with a value the learner
+    fills in (owned-oho-a1-workbook p.18). Give the field a value the learner selects
+    or states, even as a memorised chunk, or demote мова to incidental.
+  evidence:
+    receipt: rr-b0b7302c826f9e4d8420

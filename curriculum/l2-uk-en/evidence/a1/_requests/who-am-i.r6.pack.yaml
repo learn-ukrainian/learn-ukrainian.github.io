@@ -73,6 +73,15 @@ texts:
     first_words: Я з… I am from…
     last_words: • Аргенти́ни • Argentina
   supports: Gives the fixed origin reply template and the attested genitive country form.
+- id: T-209
+  source:
+    table: textbooks
+    chunk_id: ulp-1-00-lesson-notes_l0008_w003
+  span:
+    first_words: structure —
+    last_words: '“Subject — profession”:'
+  supports: Gives the subject-plus-profession frame used to state an occupation. Substitute only
+    acquired names of professions.
 videos:
 - id: V-201
   url: https://www.youtube.com/watch?v=3zZWCCS7igw

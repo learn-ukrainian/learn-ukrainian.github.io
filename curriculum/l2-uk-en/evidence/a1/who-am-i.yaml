@@ -1,8 +1,8 @@
 built_with:
-  mcp_commit: 7d251e03d91afaa4e421d64c587907155d331575
+  mcp_commit: 96f31d7de72092b883b897fe14fbb37aa0f67424
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: af28fb4fb218cce0e36f2603e2f66511f59cb8516401747bfb8820fefb29a4de
+  sources_db: 316d1e0feec439b44613bbef2598a3ba2a542086a6ca8de95052b5553982fa98
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
   trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
@@ -483,6 +483,19 @@ texts:
     row_sha256: 41b234bfa28c69a23da820aefb9e76f5a1c922289a262e7c664f0b853cfff452
     section_id: null
   supports: Gives the fixed origin reply template and the attested genitive country form.
+- id: T-209
+  quote: 'structure — “Subject — profession”:'
+  sha256: 270c34ec146d025bea6f6b14b5633b6915bf91a3982b32bf3f408531b601c637
+  source:
+    author: Ukrainian Lessons Podcast
+    chunk_id: ulp-1-00-lesson-notes_l0008_w003
+    file: ulp-1-00-lesson-notes
+    grade: ''
+    kind: textbook
+    page: null
+    row_sha256: 7d0d478899c16dffe478fa2e58450dc30a0a6caf30eaa6b8e2088916cb2a8d65
+    section_id: null
+  supports: Gives the subject-plus-profession frame used to state an occupation. Substitute only acquired names of professions.
 videos:
 - channel: Ukrainian with Olha
   checked:
