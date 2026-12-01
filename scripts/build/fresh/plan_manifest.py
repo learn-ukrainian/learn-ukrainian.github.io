@@ -29,7 +29,7 @@ carry the system-or-chunk table, so the arc source document it names in
 ``source.path`` (``docs/epics/fresh-build-<level>-arc.md``, section 3) is pinned as
 ``inputs.arc_source``.
 
-The mapped v1 module's activity totals (#9166; #8889 §A3) are the
+Outside A1, the mapped v1 module's activity totals (#9166; #8889 §A3) are the
 ``plan-review.v1-totals.yaml`` document (deterministic YAML with its lock sidecar),
 pinned as ``inputs.v1_totals``: activities and response opportunities by placement
 and type, counted by ``activity_report.v1_totals`` from
@@ -41,8 +41,8 @@ tree: a tracked v1 file that is missing or unreadable on disk (a sparse checkout
 refuses the manifest (``v1_totals_unavailable``) rather than pinning a false baseline.
 The document names the v1 file and its sha256, so the freshness check also sees
 the v1 source change. ``inputs.v1_totals`` is the one input the schema does not
-require: a manifest written before #9166 has none, and its freshness is judged on
-the inputs it pinned (nothing about v1); the engine always writes it now.
+require. New A1 manifests omit it under DEC-397F-A1CLEAN. The freshness check
+still checks the pins in historical manifests.
 """
 
 from __future__ import annotations
@@ -102,7 +102,7 @@ INPUT_NAMES = (
     "pack_verify_report",
     "v1_totals",
 )
-#: Inputs a manifest written before they existed may lack (see the module docstring).
+#: Pins omitted by current A1 manifests or by manifests written before #9166.
 OPTIONAL_INPUT_NAMES = frozenset({"v1_totals"})
 _RECEIPT_KEYS = (
     "manifest_sha256",
@@ -631,12 +631,13 @@ def _write_plan_manifest(level: str, slug: str, root: Path, sources_instance: An
         ) from error
     files["learner_state"] = state_path
 
-    totals_path = _guarded(root, directory / V1_TOTALS_NAME)
-    try:
-        lock.write(totals_path, lock.yaml_bytes(v1_totals_document(root, level, slug)))
-    except OSError as error:
-        raise PlanReviewError(V1_TOTALS_UNAVAILABLE, f"cannot write {_relative(root, totals_path)}: {error}") from error
-    files["v1_totals"] = totals_path
+    if level != "a1":
+        totals_path = _guarded(root, directory / V1_TOTALS_NAME)
+        try:
+            lock.write(totals_path, lock.yaml_bytes(v1_totals_document(root, level, slug)))
+        except OSError as error:
+            raise PlanReviewError(V1_TOTALS_UNAVAILABLE, f"cannot write {_relative(root, totals_path)}: {error}") from error
+        files["v1_totals"] = totals_path
 
     manifest = {
         "manifest_schema": 1,
@@ -644,7 +645,10 @@ def _write_plan_manifest(level: str, slug: str, root: Path, sources_instance: An
         "level": level,
         "slug": slug,
         "position": position,
-        "inputs": {name: _entry(root, files[name]) for name in INPUT_NAMES},
+        "inputs": {
+            name: _entry(root, files[name]) for name in INPUT_NAMES
+            if name in files or name not in OPTIONAL_INPUT_NAMES
+        },
         "learner_state": {"sha256": learner_state_sha256(state), "source": "planned_state"},
     }
     validate_manifest_document(manifest)
