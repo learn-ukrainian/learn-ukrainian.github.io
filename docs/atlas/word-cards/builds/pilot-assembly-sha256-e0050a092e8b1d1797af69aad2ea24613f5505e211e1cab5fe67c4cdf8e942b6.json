@@ -1,0 +1,1197 @@
+{
+  "schema_version": "atlas-word-card-build-manifest.v1",
+  "build_id": "pilot-assembly@sha256:e0050a092e8b1d1797af69aad2ea24613f5505e211e1cab5fe67c4cdf8e942b6",
+  "build_slug": "pilot-assembly-sha256-e0050a092e8b1d1797af69aad2ea24613f5505e211e1cab5fe67c4cdf8e942b6",
+  "rules_version": "rules-v1-draft",
+  "issue": "https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/13568",
+  "decision": "DEC-2C2C-REGEN",
+  "certification_status": "uncertified_mechanics_only",
+  "output_storage": {
+    "path": "data/datasets/word-cards/builds/pilot-assembly-sha256-e0050a092e8b1d1797af69aad2ea24613f5505e211e1cab5fe67c4cdf8e942b6/",
+    "tracked_in_git": false,
+    "gitignored": true,
+    "backup_root": "data/datasets",
+    "backup_policy": "optional keep in lu_machinery/config/backup-allowlist.json (coverage and restore drill tracked under infra #1790)"
+  },
+  "inputs": {
+    "S": {
+      "ulif": {
+        "ref": "sources.ulif_dictua_entries + ulif_dictua_sections + ulif_forms",
+        "content_sha256": "8adcd90bb3c5bf948ff157ed5d074bed17820543275390dbecc9f9029651faeb",
+        "note": "whole-file digest at freeze. Frozen rows are re-read literally at every build; every other row read is in S.consumed"
+      },
+      "consumed": {
+        "ref": "every row lookup and query result the build read: ULIF homonym queries, ulif_forms rows with their entry fingerprint, raw manifest and raw page digests, VESUM lemma queries, SUM-20 articles and senses, admitted VTS rows and authenticated full-cache text (empty results included)",
+        "content_sha256": "3db21135df0f092ca6ffee896d9ef5ab9ce27c0920c8c5b3bdf7ab0e1ea6439e",
+        "note": "883 reads"
+      },
+      "wp3_extract": {
+        "ref": "verbatim rows of the pilot entries, their homonym siblings, their sections and the СУМ-20 tables read by the C3/C4 ingestion",
+        "content_sha256": "8d139883f8046e4c6d096876ce660bb6ff528e59735ae3731855f168129ba61a"
+      },
+      "puls": {
+        "ref": "sources.puls_cefr",
+        "content_sha256": "8adcd90bb3c5bf948ff157ed5d074bed17820543275390dbecc9f9029651faeb",
+        "note": "frozen rows only"
+      },
+      "frazeolohichnyi": {
+        "ref": "sources.frazeolohichnyi",
+        "content_sha256": "8adcd90bb3c5bf948ff157ed5d074bed17820543275390dbecc9f9029651faeb",
+        "note": "frozen rows only"
+      },
+      "atlas0": {
+        "ref": "data/atlas.db enrichment",
+        "content_sha256": "fcf802bda35dd4cd99e95317da0f4a1fa9315024befc83e73673c106278ebfca",
+        "note": "frozen row only"
+      },
+      "sum20": {
+        "ref": "sources.sum20_articles + sum20_senses; exact rows in consumed",
+        "content_sha256": "3db21135df0f092ca6ffee896d9ef5ab9ce27c0920c8c5b3bdf7ab0e1ea6439e"
+      },
+      "sum20_slovnyk_mirror": {
+        "ref": "sources.sum20_mirror_articles rows served by sum20-mirror-rule-v1; exact rows in consumed",
+        "content_sha256": "3db21135df0f092ca6ffee896d9ef5ab9ce27c0920c8c5b3bdf7ab0e1ea6439e"
+      },
+      "vts_busel_slovnyk_me": {
+        "ref": "sources.slovnyk_me_entries dictionary_slug=vts + hash-bound full local cache; exact witnesses in consumed",
+        "content_sha256": "3db21135df0f092ca6ffee896d9ef5ab9ce27c0920c8c5b3bdf7ab0e1ea6439e"
+      }
+    },
+    "V": {
+      "vesum": {
+        "ref": "data/vesum.db vesum_build_metadata.canonical_jsonl_sha256",
+        "content_sha256": "53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680"
+      }
+    },
+    "I": {
+      "identity_registry": {
+        "ref": "registry/atlas/identity/registry.json",
+        "version": "registry_version 3",
+        "content_sha256": "681be77e60edbe621ca68e680db2bffbbd9e99267b011fb0515e090fe8d8a06d"
+      }
+    },
+    "O": {
+      "suppressions": {
+        "ref": "suppression selectors",
+        "content_sha256": "21e811fe908b2d6a5ac8293ad250173c15f068a32f93a771be4a19dfb27f18df",
+        "note": "0 selector(s); no overlay batches"
+      },
+      "overlay": {
+        "ref": "registry/atlas/overlay",
+        "content_sha256": "d801aa1fb7ddcc330a5e3173372ea6af4a3d08ec58074478e85aa5603e926658",
+        "note": "no overlay exists for the pilot"
+      }
+    },
+    "R": {
+      "rules": {
+        "ref": "scripts/atlas/word_card_resolver.py",
+        "version": "rules-v1-draft"
+      },
+      "normaliser": {
+        "ref": "norm_v1()",
+        "version": "norm-v1"
+      },
+      "assembler": {
+        "ref": "scripts/atlas/word_card_assembly.py",
+        "version": "pilot-assembly-v8"
+      },
+      "forms_parser": {
+        "ref": "scripts/lexicon/runner/ulif_dictua_parse.py",
+        "version": "ulif-forms-v4"
+      },
+      "register": {
+        "ref": "docs/sources/permissions-register.yaml referenced entries",
+        "version": "schema_version 2",
+        "content_sha256": "02412bbae24ab8c799989202c936bef34c207d391c24a5632e5b8e304f2be2b8",
+        "note": "digest of the pinned referenced entries; the file may grow after the freeze"
+      }
+    }
+  },
+  "code_and_runtime": {
+    "git_commit_sha": "15812ee9cac36ba779d4096d4daf59fa0e7c55cc",
+    "python_version": "3.14.10",
+    "python_version_file": {
+      "path": ".python-version",
+      "bytes": 8,
+      "sha256": "4f4c88910b6d485ae689143880e5e81b595a48a51ecb391b2f14feaec106d180"
+    },
+    "pyproject_toml": {
+      "path": "pyproject.toml",
+      "bytes": 14519,
+      "sha256": "60d21a3667f323d1541b5d3d209cf484d924e11281422a238f2443cf259df6ea"
+    },
+    "uv_lock": {
+      "path": "uv.lock",
+      "bytes": 716659,
+      "sha256": "5d06960c10178dc213a96d55fa708ef6b054f9c45c4d6f5a605cb68f3c5007e9"
+    },
+    "lu_machinery": {
+      "version": "0.1.90",
+      "wheel_sha256": "4d5b817a87aac481599f7598d41c8790747ab226db52e428e6c70d986b8df071"
+    },
+    "versions": {
+      "assembler": "pilot-assembly-v8",
+      "rules": "rules-v1-draft",
+      "normaliser": "norm-v1",
+      "forms_parser": "ulif-forms-v4"
+    },
+    "direct_code_files_note": "Direct builder, verifier, and extract modules; git_commit_sha pins the complete repository tree.",
+    "direct_code_files": [
+      {
+        "path": "scripts/atlas/allocate_pilot_identities.py",
+        "bytes": 33467,
+        "sha256": "779474f13612e2e8c2f241d3219119c06c99f2d9a785ba60244335f1210e252b"
+      },
+      {
+        "path": "scripts/atlas/word_card_assembly.py",
+        "bytes": 103403,
+        "sha256": "a0701b8549d0559612c6b6672f191aec1726a3d33cf0f2486b4856f7b480e97d"
+      },
+      {
+        "path": "scripts/atlas/word_card_contrasts.py",
+        "bytes": 6749,
+        "sha256": "3f99afecce289a429977f3d8227758b4a19777fa2b52bd3349d451f3b00fae79"
+      },
+      {
+        "path": "scripts/atlas/word_card_foundation.py",
+        "bytes": 49972,
+        "sha256": "9f313ec8d864aa7359946bd8c199c2ab35557f379494a40a29acf5a8633032d2"
+      },
+      {
+        "path": "scripts/atlas/word_card_meanings.py",
+        "bytes": 22083,
+        "sha256": "fb6ca6220138c23204d159cbc285f82f4e59f32ee8676973822d11c8560af9b6"
+      },
+      {
+        "path": "scripts/atlas/word_card_resolver.py",
+        "bytes": 16944,
+        "sha256": "535cd6997bc634981f1ec4d85cee742a735e0f79853844199f523df5303f4848"
+      },
+      {
+        "path": "scripts/atlas/word_card_sources.py",
+        "bytes": 33672,
+        "sha256": "5eb35273504cd90c2d145e834a873f9d2c76b24f45ac61d27561a1ef08f50ca9"
+      },
+      {
+        "path": "scripts/atlas/word_card_verify.py",
+        "bytes": 51271,
+        "sha256": "77a165ad1d938a2472a5d2655ea61beaff066429d513c639985d75a03bc49287"
+      },
+      {
+        "path": "scripts/curriculum/evidence/lock.py",
+        "bytes": 2213,
+        "sha256": "56370587b4c7069d2a6ea7a03de42f70b2cce6c9b72d94ae50fbb7777cfbdd56"
+      },
+      {
+        "path": "scripts/lexicon/lemma_normalization.py",
+        "bytes": 614,
+        "sha256": "d99d41aff8ffb52fc40ca9ac55a79a2eee8090dac4a57b32aabdcbdfc1374c7b"
+      },
+      {
+        "path": "scripts/lexicon/promote_teacher_lesson_intake.py",
+        "bytes": 47142,
+        "sha256": "6357e865ca1ab2e07168269c9733281dd1a7bcce053d6fe958b840afe7243bff"
+      },
+      {
+        "path": "scripts/lexicon/runner/ulif_dictua_parse.py",
+        "bytes": 41990,
+        "sha256": "025a3f1abf559e341c70465e9dd11a0590ce1fa6ee61972e299ccb2176ec08f3"
+      },
+      {
+        "path": "scripts/lexicon/ulif_raw_cache.py",
+        "bytes": 6255,
+        "sha256": "fef7797eedd645206efb9ba4d1e6762dad84f8e4e63fba2053231f31288a25be"
+      },
+      {
+        "path": "scripts/projects/open_model_data/review_build/components/__init__.py",
+        "bytes": 4582,
+        "sha256": "1e2c1414d38b9e8821d324cfa8f80f849236cb6b0ce223eecb1fa11d49bfaddc"
+      },
+      {
+        "path": "scripts/projects/open_model_data/review_build/components/c3_relations.py",
+        "bytes": 8575,
+        "sha256": "167707f4d682faa3947e805336c9383112f633f4b6368c1afd5ee35f740b4957"
+      },
+      {
+        "path": "scripts/projects/open_model_data/review_build/components/c4_phraseology.py",
+        "bytes": 8736,
+        "sha256": "9e8889c684c1e890ea4d3402e43cbe5984cc942cf8076f58045948734f628c4b"
+      },
+      {
+        "path": "scripts/projects/open_model_data/review_build/components/wp3_sources.py",
+        "bytes": 11177,
+        "sha256": "706d4934002740eac893514b2211015e104e2ffc706404ddafda18af6ae25870"
+      },
+      {
+        "path": "scripts/projects/open_model_data/review_build/snapshot.py",
+        "bytes": 13182,
+        "sha256": "fd6050587a6961d9d5ec1036334e67ff8f7ad46d9d078423d8497eefffeefc36"
+      },
+      {
+        "path": "scripts/wiki/sources_db.py",
+        "bytes": 190597,
+        "sha256": "38e3e1662689ad643e2af088309a2148f943df3a65349b26a33d92cefe8c3056"
+      },
+      {
+        "path": "scripts/wiki/sum20_mirror.py",
+        "bytes": 8442,
+        "sha256": "e826be444f370558a6af1b0eab23031aebe39b30d96347bf7cc16cf75b6c30ad"
+      }
+    ]
+  },
+  "git_inputs": {
+    "selection_manifest": {
+      "path": "registry/atlas/pilot/pilot-v1.json",
+      "bytes": 599952,
+      "sha256": "19caa9148c76294156f12b4d1b11c11f4563ba0facac142460dd927543a7bc71",
+      "schema_version": "atlas-word-card-foundation.v1",
+      "manifest_sha256": "7e95dbc7d5b0b5dcf2df329bfc319abf699a16d1ae4ce92706eb994acda97197",
+      "selection_file_sha256": "92941eef53a9eea8db562e7f42582ab485d5bd794473191c82a6f5b5574eaf1c",
+      "selection_content_sha256": "71f3008e0a8e1799f36e36302f1239bc981e5d819c6425cc0c9c9d9d941f8d39",
+      "counts": {
+        "units": 150,
+        "source_records": 272,
+        "atlas_articles": 114,
+        "legacy_alias_rows": 140
+      }
+    },
+    "register_pin": {
+      "path": "registry/atlas/pilot/pilot-v1.register-pin.json",
+      "bytes": 2768,
+      "sha256": "d74d2de6f444aab90b9fd5871066dc6561492b3eeef052f1f1a24d5341407294",
+      "schema_version": "atlas-pilot-register-pin.v1",
+      "source_ids": [
+        "frazeolohichnyi",
+        "puls",
+        "ukrainian_word_stress",
+        "ulif"
+      ],
+      "latest_entries_sha256": "9c044db54b2a20e99823fee21a7371040cf58717c97aebaf54f77fadc0001850"
+    },
+    "identity_registry": {
+      "path": "registry/atlas/identity/registry.json",
+      "bytes": 677003,
+      "sha256": "681be77e60edbe621ca68e680db2bffbbd9e99267b011fb0515e090fe8d8a06d",
+      "registry_version": 3,
+      "entries": 264,
+      "source_records": 272,
+      "events": 695
+    },
+    "permissions_register": {
+      "path": "docs/sources/permissions-register.yaml",
+      "bytes": 120384,
+      "sha256": "2c49040418459dc5bdef573b0d309e807173ddef10936337ee12b00efd0d4fe0",
+      "schema_version": 2,
+      "referenced_source_ids": [
+        "frazeolohichnyi",
+        "puls",
+        "sum20",
+        "sum20_slovnyk_mirror",
+        "ukrainian_word_stress",
+        "ulif",
+        "vts_busel_slovnyk_me"
+      ],
+      "referenced_entries_sha256": "02412bbae24ab8c799989202c936bef34c207d391c24a5632e5b8e304f2be2b8"
+    },
+    "judgments_overlay": {
+      "path": null,
+      "entries": 0,
+      "canonical_sha256": "d801aa1fb7ddcc330a5e3173372ea6af4a3d08ec58074478e85aa5603e926658",
+      "note": "No judgment or curation overlay batch applied for pilot W1"
+    },
+    "suppressions_removals": {
+      "path": null,
+      "selectors": 0,
+      "canonical_sha256": "21e811fe908b2d6a5ac8293ad250173c15f068a32f93a771be4a19dfb27f18df",
+      "note": "No suppression selectors applied for pilot W1"
+    },
+    "vesum_lock": {
+      "path": "scripts/config/vesum_source.lock.json",
+      "bytes": 2475,
+      "sha256": "26558a1a59af573bdb044193e1aaead51a2f924a92f8bbde40b76d4ff34e1264",
+      "expected_canonical_jsonl_sha256": "53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680",
+      "release_asset_version": "v6.8.0",
+      "release_asset_sha256": "e33803783ac138e6f3af2cf0e9428ba146c0ecfda7f5c41fe83ae00c7af24be9"
+    },
+    "schemas": [
+      {
+        "path": "schemas/word-card-v1.schema.json",
+        "bytes": 34310,
+        "sha256": "98b04ea9c5c7635dc56cf17a6e5ac20af4bc1838915b11ff721848370763ffc2"
+      },
+      {
+        "path": "schemas/word-card-identity-registry-v1.schema.json",
+        "bytes": 10890,
+        "sha256": "1dd1abb03b69029020d800ff4e6538fb11fc114b729ad97eb698cfe5e4261ed5"
+      },
+      {
+        "path": "schemas/word-card-suppression-v1.schema.json",
+        "bytes": 6647,
+        "sha256": "7a799b7386fc50620de8a77aa638152ce918b06556c0933a9974a4c4de243460"
+      },
+      {
+        "path": "schemas/permissions-register.schema.json",
+        "bytes": 10323,
+        "sha256": "c232b84ba9ada6e74cf39f02e0cc69a0a37384a5a6e2d121559d4e67bcbdac7d"
+      }
+    ]
+  },
+  "store_inputs": {
+    "consumed_pins": {
+      "consumed_reads_sha256": "3db21135df0f092ca6ffee896d9ef5ab9ce27c0920c8c5b3bdf7ab0e1ea6439e",
+      "consumed_reads_count": 883,
+      "includes_absent_results": true,
+      "wp3_extract_sha256": "8d139883f8046e4c6d096876ce660bb6ff528e59735ae3731855f168129ba61a",
+      "wp3_extract_rows": {
+        "sum20_articles": 2380,
+        "sum20_citations": 6069,
+        "sum20_senses": 3006,
+        "ulif_dictua_entries": 146,
+        "ulif_dictua_sections": 340
+      },
+      "frozen_rows_verified": 272,
+      "vesum_canonical_jsonl_sha256": "53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680",
+      "vesum_schema_version": "vesum-reingest-v2",
+      "vesum_marker_policy_version": "v1",
+      "ulif_forms_build": {
+        "parser_version": "ulif-forms-v4",
+        "source_fingerprint": "d1d1a93417fe55ec1be950956138089d98d3604c9a85b22603ff577cc594bf12",
+        "state": "complete",
+        "total_entries": 262812,
+        "entries_done": 262753,
+        "entries_failed": 59,
+        "total_forms": 4742272
+      }
+    },
+    "observed_store_generations": {
+      "note": "Observed whole-file store hashes are recorded for exact-store restoration and stay outside the canonical compared outputs; equivalent republished stores with identical consumed rows still match canonical outputs and S.consumed.",
+      "sources": {
+        "generation": "sources.20261030T191244Z-485bfef02834.db",
+        "selector_path": "data/sources.db",
+        "size_bytes": 7805026304,
+        "observed_file_sha256": "260213072fe896b83720394965cd783b58e8486a0002af85f450b81d429fc8a5",
+        "backup_policy": "required in backup-allowlist.json via data/sources.db selector"
+      },
+      "atlas": {
+        "path": "data/atlas.db",
+        "manifest_version": "0.1",
+        "generated_at": "2026-09-11T10:12:36+00:00",
+        "size_bytes": 462831616,
+        "observed_file_sha256": "2e8b9607989818e4fb555f769b49a0b201a0009f1d6ae377b4e63424a08d1807",
+        "backup_policy": "optional keep in backup-allowlist.json"
+      },
+      "vesum": {
+        "path": "data/vesum.db",
+        "size_bytes": 2021486592,
+        "canonical_jsonl_sha256": "53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680",
+        "backup_policy": "excluded from nightly backup; rebuild/recovery proof tracked under infra #1790 (D1)"
+      },
+      "ulif_raw_cache": {
+        "path": "data/lexicon/cache/ulif_raw.sqlite",
+        "size_bytes": 12185751552,
+        "authentication": "every consumed entry authenticated by raw_response_ref SHA-256 and raw paradigm page digest inside S.consumed",
+        "backup_policy": "optional keep in backup-allowlist.json"
+      },
+      "slovnyk_cache": {
+        "path": "data/lexicon/slovnyk_cache",
+        "authentication": "every consumed VTS full text authenticated by content_sha256 inside S.consumed",
+        "backup_policy": "optional keep in backup-allowlist.json"
+      }
+    }
+  },
+  "replay_contract": {
+    "build_command": [
+      ".venv/bin/python",
+      "-m",
+      "scripts.atlas.word_card_assembly",
+      "build",
+      "--manifest",
+      "registry/atlas/pilot/pilot-v1.json",
+      "--registry",
+      "registry/atlas/identity/registry.json",
+      "--register",
+      "docs/sources/permissions-register.yaml",
+      "--output",
+      "<host-only-output-dir>"
+    ],
+    "verify_command": [
+      ".venv/bin/python",
+      "-m",
+      "scripts.atlas.word_card_assembly",
+      "verify",
+      "--manifest",
+      "registry/atlas/pilot/pilot-v1.json",
+      "--registry",
+      "registry/atlas/identity/registry.json",
+      "--register",
+      "docs/sources/permissions-register.yaml",
+      "--output",
+      "<host-only-output-dir>"
+    ],
+    "comparison_rules": [
+      "build_id in build-manifest.json and report.json must equal manifest build_id (rejects any supplemental read drift that changes S.consumed or wp3_extract).",
+      "inputs.S.consumed.content_sha256 in build-manifest.json must equal store_inputs.consumed_pins.consumed_reads_sha256 (883 reads, empty results included).",
+      "verify must exit 0 with passed=true, determinism.passed=true, on_disk.passed=true, 150 allocated cards, 138 on-disk learner cards, 272 frozen records (270 cited, 2 held), and 3280 locators with 0 errors.",
+      "The output directory must contain exactly the 141 canonical_compared paths plus the 1 observed_store_dependent path (142 files total, no extra or missing files).",
+      "Every file in outputs.canonical_compared must match exact bytes and sha256.",
+      "For outputs.observed_store_dependent (report.json): on exact pinned store files, raw bytes and sha256 must match; on an equivalent republished store with identical consumed rows, canonical JSON without observed_store_file_sha256 must match canonical_without_observed_store_hashes_sha256."
+    ],
+    "drift_refusal": "A drifted frozen source row causes build to exit 1 before writing output with fixed diagnostic: REFUSED: Source row drift against the frozen literal row; re-admit the source version"
+  },
+  "outputs": {
+    "total_files": 142,
+    "total_bytes": 6177883,
+    "canonical_compared_count": 141,
+    "canonical_compared_bytes": 6173589,
+    "canonical_compared_inventory_sha256": "a2d522fbe84ebfc6e452ca7e941cba3bc3e3687c26391ceb2b2656743e7fa5fe",
+    "canonical_compared": [
+      {
+        "path": "build-manifest.json",
+        "bytes": 3654,
+        "sha256": "a4f9729fbb4c584381a343e44a488e96359fe6435165541fa99eb1da23d07376"
+      },
+      {
+        "path": "cards/wc_02a5cjxcpbcf.json",
+        "bytes": 47072,
+        "sha256": "c7203665017f0a8a0c0a30d3344a88dd0eaf5c57fcfdccd33e195f5c61ad1094"
+      },
+      {
+        "path": "cards/wc_043h3npd7ed4.json",
+        "bytes": 56719,
+        "sha256": "7ca0fa8dbf296d079d29871ef35e385df7b0be897acbaa291e6000d54b3cd1a0"
+      },
+      {
+        "path": "cards/wc_08svjhdbe0fq.json",
+        "bytes": 53760,
+        "sha256": "a9a20571f35477296931827a7b939dbe434d7fe704baa22747cd4b35075b9b43"
+      },
+      {
+        "path": "cards/wc_0c2c6k5nrw0n.json",
+        "bytes": 18946,
+        "sha256": "464317bcda5dbdd8095d76fcce0b96d730ff00f228560ad6c1ae5af03fcadd61"
+      },
+      {
+        "path": "cards/wc_0nq8zajmfvcg.json",
+        "bytes": 17357,
+        "sha256": "a1a6e594e015f3c65bf56ddf3eae42a48952f3de1abfed81481b4e22861c746b"
+      },
+      {
+        "path": "cards/wc_0r1cdw5z36cd.json",
+        "bytes": 48846,
+        "sha256": "d296cccdae5f09f990cff9434835b9f9cf6e90e86ef209321656569be6c2e009"
+      },
+      {
+        "path": "cards/wc_0wv95b3qm707.json",
+        "bytes": 98847,
+        "sha256": "bcf68b8dfecff431894cb0cde25b7c912cd742ba838afcb86bbd7136ce83a485"
+      },
+      {
+        "path": "cards/wc_1nrw339ddgvm.json",
+        "bytes": 7098,
+        "sha256": "277b4d723b0241aed3452bd5bf244b18741140fc3f6c983ee172aac7b0cf8162"
+      },
+      {
+        "path": "cards/wc_2q1qzzw8gd01.json",
+        "bytes": 26576,
+        "sha256": "91c38c8c2b852d55823191de9527bc6fff92c070768c2a0a6249735cbb108b52"
+      },
+      {
+        "path": "cards/wc_2xzw44zg56aq.json",
+        "bytes": 37952,
+        "sha256": "20ca68dfc20164918e618567969fe0d8ced8dcf8dae69354408dcc8626411024"
+      },
+      {
+        "path": "cards/wc_345emw0fe2hr.json",
+        "bytes": 45802,
+        "sha256": "9b1aa21406ec446137c943df9717770344c2919c29df0373964cc092ebfb9afe"
+      },
+      {
+        "path": "cards/wc_36p338sk68qm.json",
+        "bytes": 31457,
+        "sha256": "f0e8fdd799e6379197699533a95ecc2c620e4547bc5da73d66f18f65f11de0d8"
+      },
+      {
+        "path": "cards/wc_3rc3vnk4r328.json",
+        "bytes": 89982,
+        "sha256": "68244878cecee0372f321ee254618f693850289a0862442a0517270d1f1a688b"
+      },
+      {
+        "path": "cards/wc_4fm88q03w5qs.json",
+        "bytes": 17387,
+        "sha256": "97da14fe7363fae1605e3a9d22317f8d6ecb9ce9fbd629137ec24ee1b0c169be"
+      },
+      {
+        "path": "cards/wc_4w8bcapex04x.json",
+        "bytes": 106528,
+        "sha256": "cbc0769bce77eb19a9fde867648220d3a7119bba5ee31f64c4c675e61b975c13"
+      },
+      {
+        "path": "cards/wc_5031n96dwgnt.json",
+        "bytes": 17599,
+        "sha256": "1884f6c3481365b5f959afec285288b188a5b85f1ce66a62c520f518530512be"
+      },
+      {
+        "path": "cards/wc_562eqy9g3bck.json",
+        "bytes": 7069,
+        "sha256": "03c2d868c2f704d0128d641f29f6e1000f83fd0e3d166119ba16ce90c8d4ec19"
+      },
+      {
+        "path": "cards/wc_5b36dst0her6.json",
+        "bytes": 18555,
+        "sha256": "f5fef72200d8563869a437e19442b92e1762a8440eb92adfb47d1a728044386d"
+      },
+      {
+        "path": "cards/wc_5btr8jkdzvd1.json",
+        "bytes": 15880,
+        "sha256": "e1b91d80619d50717b97afc3a731bd0632f8f399355abdd89a2c881153e84ed3"
+      },
+      {
+        "path": "cards/wc_5j37jfndz666.json",
+        "bytes": 7015,
+        "sha256": "37ca19c5a70b0d9cd9fd5145604a43a1e1ff08df8297d7af97d84da7bde14d85"
+      },
+      {
+        "path": "cards/wc_5s9kgf5brczs.json",
+        "bytes": 24703,
+        "sha256": "d9738cfe7659d0827eb0c961f10d46e6cb1f8b3c34f24b5fdf7a79260c1f6f39"
+      },
+      {
+        "path": "cards/wc_6bt62wd6zzzf.json",
+        "bytes": 57059,
+        "sha256": "41e841d91aec7f6345696d4af2f85a505a54a3bd6c1c2bc4f155ac81c7e31075"
+      },
+      {
+        "path": "cards/wc_6f8yq9yvp0ns.json",
+        "bytes": 78400,
+        "sha256": "31a8077b292aca3efe527f8258d8ae9ff615339c812e1970e3b47edc0f955561"
+      },
+      {
+        "path": "cards/wc_6hg8x80fcnk2.json",
+        "bytes": 29090,
+        "sha256": "b298af24869ad5aaef8b2360f9abf48fcc54c16c076df69d7d29d432afe05676"
+      },
+      {
+        "path": "cards/wc_7a6x6n8rek4y.json",
+        "bytes": 7045,
+        "sha256": "3f77bd23ac9c81508273a9a43fff53c9ef4d5bbcd4c9d00b41f3da9ce76bd043"
+      },
+      {
+        "path": "cards/wc_7e1t38e50r34.json",
+        "bytes": 40758,
+        "sha256": "a87e674049769e512f3760873467904e3e683d8d4939a974e15973714dd9ab9e"
+      },
+      {
+        "path": "cards/wc_7vqqh0c120vy.json",
+        "bytes": 55926,
+        "sha256": "9abb78250575743ae775d96d5c088d837cc129df39e47c2e899807df024b7c1d"
+      },
+      {
+        "path": "cards/wc_8bbj9gn4qm3z.json",
+        "bytes": 30910,
+        "sha256": "dae4152b2d0bc805dba72b84779b326dbfd38c7848c6ae3cac8f08d6f94d3e21"
+      },
+      {
+        "path": "cards/wc_8kf3af4b8vth.json",
+        "bytes": 78952,
+        "sha256": "bafe96c2f8f998b8dd3d53303a8ac9dc999645f49c74e10dc4c36ac64fca60cc"
+      },
+      {
+        "path": "cards/wc_8mhjfw05sm0t.json",
+        "bytes": 13567,
+        "sha256": "56f35c91c924277958c5bef1368a4a08b81660649f28ba0142fb9bab62ccd2ec"
+      },
+      {
+        "path": "cards/wc_8t60pamgdqs0.json",
+        "bytes": 69583,
+        "sha256": "a4241a2368a0f99c1625d2736f4a901e75ee1040c093ea55a4c28fa62cc24d1c"
+      },
+      {
+        "path": "cards/wc_8z09eyahcs88.json",
+        "bytes": 91839,
+        "sha256": "ba5d44bc50ed5d90f6af9ae6bcfb3144130352d9c2a5843ad79de48293ff249e"
+      },
+      {
+        "path": "cards/wc_91qt0yt5aqnt.json",
+        "bytes": 15163,
+        "sha256": "45f9fa00793fa6b2c3591b1774f6d742e824e042dd0ae232b745b89e36ba6c7b"
+      },
+      {
+        "path": "cards/wc_96p4nx83f894.json",
+        "bytes": 67934,
+        "sha256": "a0bf81facc688ec9f6b68033c21c29b9279092419287c9a44d0e6cdcd0933c9a"
+      },
+      {
+        "path": "cards/wc_9wjbgkp9fak8.json",
+        "bytes": 34874,
+        "sha256": "e933bcee8a92376758b7f715396aee5094140594a8d9cbba293484106be6454f"
+      },
+      {
+        "path": "cards/wc_9zfg3rrkkqzf.json",
+        "bytes": 44746,
+        "sha256": "6adc72d3d36bdb31af1903335192d1744708b8aa476a5d9f45bda4732588e57d"
+      },
+      {
+        "path": "cards/wc_a4ndp7w0v8dq.json",
+        "bytes": 28554,
+        "sha256": "57c32e4f82172c83e9100d181cf904e7b6e62566574b4e7c8edd960ee9aa513f"
+      },
+      {
+        "path": "cards/wc_a7k5wtq89cdg.json",
+        "bytes": 84900,
+        "sha256": "d7e5aa43531ec7a3dcd9d5d5af294f0e9f6c096ee0ec62ab4e81a50ce6e480c4"
+      },
+      {
+        "path": "cards/wc_acq6r56secba.json",
+        "bytes": 19739,
+        "sha256": "8e7358e140bc088d6a2dc20c5c50c16ff179e442e9487cbbdb30fd9acc68e740"
+      },
+      {
+        "path": "cards/wc_b92hz3ncnw1a.json",
+        "bytes": 20333,
+        "sha256": "7f32905adfac4fc64bd698df931c8a4b495e34813c9c7035d33e6f7154b7697d"
+      },
+      {
+        "path": "cards/wc_bej8fh02sp6p.json",
+        "bytes": 7020,
+        "sha256": "f9643636c9bdd186f4c10feda5142565278d1369a95aee9fd62b0d8e2c9fb213"
+      },
+      {
+        "path": "cards/wc_bfdeknm81e44.json",
+        "bytes": 19133,
+        "sha256": "96c52eedc944664aab0c7dc13bc02e668fcdee2555cc454b8d08da7c757a8177"
+      },
+      {
+        "path": "cards/wc_bgr5q9c06wxg.json",
+        "bytes": 23392,
+        "sha256": "1508fd2d6220dd205c7a9ec17916dccf3d14506dfd0927052f530c8a7c31e067"
+      },
+      {
+        "path": "cards/wc_btwc6wcf50wv.json",
+        "bytes": 17855,
+        "sha256": "9508ddbbc5d8a61302012caffe1f5e9f9fae167272f2428b0a94410b989ecfc4"
+      },
+      {
+        "path": "cards/wc_c66xvp4hvdev.json",
+        "bytes": 7313,
+        "sha256": "ba712d854035ff0ec9c040ba05ff2972b71d7fc921a17f9e524064df63127dbc"
+      },
+      {
+        "path": "cards/wc_c6j1qtrpbcgx.json",
+        "bytes": 44357,
+        "sha256": "97b60167004e9336216e21cd19f8048799436aa496e8dd0c8946b97b4135afed"
+      },
+      {
+        "path": "cards/wc_cnq7f88k186e.json",
+        "bytes": 40995,
+        "sha256": "74e2caa2fa2dae7a7edbb409e25730ac97ffad71b030f459791b7190bd88406b"
+      },
+      {
+        "path": "cards/wc_cvkw5nzdg00n.json",
+        "bytes": 34898,
+        "sha256": "e7df01a176ed09ac7d2617b21e6fccb97d4f968a030656062180fdb06737bfb9"
+      },
+      {
+        "path": "cards/wc_cxjtr6481e7t.json",
+        "bytes": 62476,
+        "sha256": "9acc6c01ae387128b788b1769b05d63e2ac1570fd7f4bd1d026526ff4cc13039"
+      },
+      {
+        "path": "cards/wc_d3qyg6mhjx07.json",
+        "bytes": 35202,
+        "sha256": "317a83fb65c21d3e7978d16870be5b959c6bbd842ea6527e4b4e17982a52f1e1"
+      },
+      {
+        "path": "cards/wc_da7t5vpprjw3.json",
+        "bytes": 22975,
+        "sha256": "7d13061c9b27948e942a33ab8cf0400e76c45ba01a980547867cc13a62eb6ce2"
+      },
+      {
+        "path": "cards/wc_dstgm8vb5xfr.json",
+        "bytes": 28782,
+        "sha256": "108af20718d5691b21336140d296a439799fbc67aff8db75e249634511556928"
+      },
+      {
+        "path": "cards/wc_e1n2pwrrajma.json",
+        "bytes": 13772,
+        "sha256": "a3003ca15942473f38e89c26c1529db734c25285ead77ad0442beda0f810eeba"
+      },
+      {
+        "path": "cards/wc_ea2fvbcb6p3k.json",
+        "bytes": 38393,
+        "sha256": "0212268fe2789c4faf3d7e592badecc9310304040f3e8055819bda16f1200e2a"
+      },
+      {
+        "path": "cards/wc_f0nnsej1zh7n.json",
+        "bytes": 29250,
+        "sha256": "da35f3ed2039c91f08c67b77e5f40c96566f5df2b258f3bb87f41b425e48b655"
+      },
+      {
+        "path": "cards/wc_f1m5pppp1619.json",
+        "bytes": 110997,
+        "sha256": "e0131d2ef143f28db2bbe17e1872644f871c9a6e956e4407209ed7df548f9462"
+      },
+      {
+        "path": "cards/wc_f70edzrhfy8e.json",
+        "bytes": 18882,
+        "sha256": "e9f2fcfdd523714f3cb0d4b4f2c8a6fc4db8b15baea8b3029dc425cc512a2c9f"
+      },
+      {
+        "path": "cards/wc_fc08gvq844db.json",
+        "bytes": 7032,
+        "sha256": "17631d1771240d64286dc2a943f2840d05ca68ddc1be4bda899f71bbe23df35e"
+      },
+      {
+        "path": "cards/wc_fd7d7wa6rn62.json",
+        "bytes": 54853,
+        "sha256": "87c7207e51649dc2a55a9cc9b75bec266509b21ac6d697e1f3d27853015056e4"
+      },
+      {
+        "path": "cards/wc_ffw1zgt1exvw.json",
+        "bytes": 44369,
+        "sha256": "bd72d0cee9084efc5bd648b9731cd57888a03ab5865b833eb87ed282b57c0e05"
+      },
+      {
+        "path": "cards/wc_gbh31d6zptnx.json",
+        "bytes": 37888,
+        "sha256": "2193015e720985e1b29c31c10adb82fda98397ae26b7994c554b82339fcae38c"
+      },
+      {
+        "path": "cards/wc_grkg2vxacyp0.json",
+        "bytes": 77567,
+        "sha256": "c73d2a9b841524e1b5ee90530dbab8a1cc96f66aa2c64aaccfda81eb9f584728"
+      },
+      {
+        "path": "cards/wc_h509ejs613sy.json",
+        "bytes": 36197,
+        "sha256": "c47cbc406a4119697bfe9853e0e1684234fafd94e91e87b9406b59e45a010152"
+      },
+      {
+        "path": "cards/wc_h54f47k5py6b.json",
+        "bytes": 17295,
+        "sha256": "4c70c8c91b793f6547389ef66513adefc39715df27fb0df717712a655ec06062"
+      },
+      {
+        "path": "cards/wc_hde0r633f7cq.json",
+        "bytes": 15625,
+        "sha256": "65005fd5a46b19b6d89854c770b9f4b000bd3da6a21dea2cbd85db19ba43a6f2"
+      },
+      {
+        "path": "cards/wc_hec14t866f1c.json",
+        "bytes": 53745,
+        "sha256": "32798824a3a173dfecf553f67829f5ad86d542ed3e8351bd03e17798ae1a485f"
+      },
+      {
+        "path": "cards/wc_hmz9x3anb1ma.json",
+        "bytes": 70681,
+        "sha256": "e3cc59400759e7d91034c8d5a2378d54e44bd6062d8cf2c1d12601265a63026e"
+      },
+      {
+        "path": "cards/wc_ht0ejvdkh8qe.json",
+        "bytes": 22775,
+        "sha256": "f438ba1ae2a7ed6879ad99fc77d562cce33e3488cdd8545eaf5f9c5860cc328f"
+      },
+      {
+        "path": "cards/wc_j1acg1649rw8.json",
+        "bytes": 17513,
+        "sha256": "07c4285891ead82faf36b35a13c15ffeec98f937f41b01d766117a7acbf0a06d"
+      },
+      {
+        "path": "cards/wc_jb4p3ppvcyvx.json",
+        "bytes": 68555,
+        "sha256": "33ad89d8821af15851e9f613fc7137329b512564d00f7254ff408a0ddb7296d7"
+      },
+      {
+        "path": "cards/wc_jgravxme007h.json",
+        "bytes": 62052,
+        "sha256": "ebd15b6cf663eca3ccfb38a82ddb69fe0260fdbd9357cdc8621ddd16ee6a0d5d"
+      },
+      {
+        "path": "cards/wc_jm7nfbvag8kp.json",
+        "bytes": 37322,
+        "sha256": "8577906cd2fce2fb128f6da48c1bdbae863063b110ad2de1ae3d6420b1c460ea"
+      },
+      {
+        "path": "cards/wc_jq9rtqw9yt7y.json",
+        "bytes": 75444,
+        "sha256": "c8ca4d6abf36226ecbd686761f192c9f67f03c4219a3f0b6e68a17b87c5bcf22"
+      },
+      {
+        "path": "cards/wc_jrycyzsy17qk.json",
+        "bytes": 113441,
+        "sha256": "d9178f35b36315e4c803bf04b1aed9fba05732ea1170d76a6c0c6c0bfebfd368"
+      },
+      {
+        "path": "cards/wc_k1kp85tahqag.json",
+        "bytes": 7063,
+        "sha256": "f3883fb59462674c258117512efe4bec468f2252febf7aa96581ccd91ee54988"
+      },
+      {
+        "path": "cards/wc_k339xj1q2hv7.json",
+        "bytes": 69379,
+        "sha256": "c1767144bea835bf7305e521452fd97f4116d6dbbb49c2d3eb55ce6129ffcedf"
+      },
+      {
+        "path": "cards/wc_k45tstzkx2b6.json",
+        "bytes": 37340,
+        "sha256": "fec6903676940651d353aa915afeb8fefed739caa6a05f720df1bb03ef827b1f"
+      },
+      {
+        "path": "cards/wc_ka0tp1vt39e8.json",
+        "bytes": 17103,
+        "sha256": "d431cc92097b842dd0c5390764831579de3d534ba90aafffc483fd41af4957ae"
+      },
+      {
+        "path": "cards/wc_km3asrjbxhjb.json",
+        "bytes": 45641,
+        "sha256": "83648a2b94e247ca1da95bccc10b061d7515aa966975c0027c8d87af36e027f4"
+      },
+      {
+        "path": "cards/wc_m141ewnvv2m4.json",
+        "bytes": 40108,
+        "sha256": "1ff4a0d124f77603313870721353f64be6a94d013d5b3e9ee480aa4ebbbf3a96"
+      },
+      {
+        "path": "cards/wc_m6bs5ramkdgy.json",
+        "bytes": 33094,
+        "sha256": "114fb9e8eda701b83233d486985c628e1f1cc7d8def96eaab42a3e09dfdcb533"
+      },
+      {
+        "path": "cards/wc_n1g44brn5vs2.json",
+        "bytes": 45133,
+        "sha256": "57f58824aa013caf0eabe6d1cdfd179d66967506ebd2e03485956aace07a8550"
+      },
+      {
+        "path": "cards/wc_nhac073v3589.json",
+        "bytes": 50004,
+        "sha256": "d6e5c6ea05a0e146bd8ec649b4b9c2c57d563af3a1b7a90c1a5f928d56ab5b5d"
+      },
+      {
+        "path": "cards/wc_p1d31y378qs1.json",
+        "bytes": 7117,
+        "sha256": "67f738b529bb734f7146fbac9c236913c4d4c31ba72d1ce6c6b330e4ef8f4a98"
+      },
+      {
+        "path": "cards/wc_p41ag4cb6be8.json",
+        "bytes": 26289,
+        "sha256": "2bcbad6a5dbea00f91378fdf6432f956bdb935c24434f7e92dba87e0201199f2"
+      },
+      {
+        "path": "cards/wc_p646xsqq40xt.json",
+        "bytes": 33773,
+        "sha256": "5278991117353a8c56883446c3487c78b9ce3cc690c7fa78e1ce406eff6a00ac"
+      },
+      {
+        "path": "cards/wc_pmenjgpx1mh9.json",
+        "bytes": 19836,
+        "sha256": "1858fbe8f0b241794634d703071659fc805166bf3a9b09b8259394d808de55b1"
+      },
+      {
+        "path": "cards/wc_ppr39m6qsr4e.json",
+        "bytes": 43915,
+        "sha256": "603d01caeb6a3bc4153cec47c0c6905b8c7538e89c2d7702291757fad9ac3121"
+      },
+      {
+        "path": "cards/wc_pr69ykkbh95m.json",
+        "bytes": 40297,
+        "sha256": "4e5e701c2ca0ccf07b76d4a6016b32602633dbd9d645ff662f8d388d5fd3004c"
+      },
+      {
+        "path": "cards/wc_prfy102qxyrn.json",
+        "bytes": 76702,
+        "sha256": "3f037318189f3a836322d5b1401da359ed2f9a2b20dd8fbec9d4dbe8161e3e7f"
+      },
+      {
+        "path": "cards/wc_q7x9wprhedkr.json",
+        "bytes": 19718,
+        "sha256": "b02e1ad638f60e5836a59c78c9ceeea75f99a5eb3245a2a7be02fbe59f989b58"
+      },
+      {
+        "path": "cards/wc_q97mnya76nx7.json",
+        "bytes": 23969,
+        "sha256": "26986500d56f6b3ac29e737f71b30e00cb29486870e1cfb95a79559a9c2babbf"
+      },
+      {
+        "path": "cards/wc_qm83zt29py0d.json",
+        "bytes": 69187,
+        "sha256": "af5df23a6f3b6ff2c72099690b7313ccfa0316ec2c65e47f7dc4498da8f79256"
+      },
+      {
+        "path": "cards/wc_qpcdgkctp7ne.json",
+        "bytes": 103829,
+        "sha256": "5149231dd996bb36cdfb8e517ba4038297ae727680c90313aaed13bd50da7cea"
+      },
+      {
+        "path": "cards/wc_qq67z33prpah.json",
+        "bytes": 53103,
+        "sha256": "560077337c9d05ea525cf3d8d5db641d5f7367f7fee4fb0892f6792e28f282ce"
+      },
+      {
+        "path": "cards/wc_qs3tehs0xz6e.json",
+        "bytes": 19907,
+        "sha256": "3394e73ac56adf6e5c8bc6ad2ba131d0e2466778068d3b15dcaed1990f3a8b62"
+      },
+      {
+        "path": "cards/wc_qt1ajf0trs35.json",
+        "bytes": 18994,
+        "sha256": "365f5f03fa9824a0920e8ab03123ccb9baa378f4f47003368e79bcac14f0b615"
+      },
+      {
+        "path": "cards/wc_r6xe3vt4qtw9.json",
+        "bytes": 54235,
+        "sha256": "c8aa41d2d1ee72d7fdf4247adbfef1df0d884381fbfa3aff98a90c2b9358c8cb"
+      },
+      {
+        "path": "cards/wc_raxj8hwpvp62.json",
+        "bytes": 101310,
+        "sha256": "443b39dba543aabbf5dd437c6dbba39eef9aad060f19aa65902b19242751c5f2"
+      },
+      {
+        "path": "cards/wc_ref9xyps30mx.json",
+        "bytes": 6996,
+        "sha256": "43797184c003dfb7269ef71d7308d1cb359faf7e8d7f4e64ab4f3be599da96c6"
+      },
+      {
+        "path": "cards/wc_rezqg70bnyy4.json",
+        "bytes": 17057,
+        "sha256": "d4e238e8a2bc9bb9ac03db8b2f263106c584c9d748dbfd6af62029b77310516e"
+      },
+      {
+        "path": "cards/wc_rmvh0tsz1y1a.json",
+        "bytes": 7075,
+        "sha256": "32feb792ce47e3c0838e26def13d3b63a24b02ec72ef43486bbdc22ad93d8f6a"
+      },
+      {
+        "path": "cards/wc_rn15mnpkqxar.json",
+        "bytes": 15783,
+        "sha256": "65eae7ae3e7896222bf4b438e65ea5b3b5f494075bb9aab04194f91ad0dd38e7"
+      },
+      {
+        "path": "cards/wc_rxz969384q84.json",
+        "bytes": 17023,
+        "sha256": "ccc1ef409c0d51f4dcc7444e05faa6639f90ecaa024e5942a98bdb2196d92024"
+      },
+      {
+        "path": "cards/wc_sfvs2tk37p5y.json",
+        "bytes": 18395,
+        "sha256": "dae6f0e6f18e1227e360b0135af599de117a5243c30b2db21cfb51acd5e7a794"
+      },
+      {
+        "path": "cards/wc_sj76cz4exr2z.json",
+        "bytes": 48574,
+        "sha256": "b1696becf88cbe02ea1d987f4626b29664cb32bc2187bcefa161409044155e5c"
+      },
+      {
+        "path": "cards/wc_spx94fnzqre4.json",
+        "bytes": 27645,
+        "sha256": "ca6e9646121c8b148bdbc1125cb26e536f9fce03b10e03949b537840441a8780"
+      },
+      {
+        "path": "cards/wc_sredngg8tzb0.json",
+        "bytes": 19340,
+        "sha256": "5db01f4209479888acaf9fad71a906db1e7e4ea4388045f8dbb3e9e40a0ddfae"
+      },
+      {
+        "path": "cards/wc_sye0ppkx0dwh.json",
+        "bytes": 11040,
+        "sha256": "bd78f4d466b15e659b3e688734b7ae798cd5439e53bab9dd37f69424281595cb"
+      },
+      {
+        "path": "cards/wc_tk3jdz1xf0mf.json",
+        "bytes": 21145,
+        "sha256": "d09ab105bb588754608e346061055e93ede58d57abe2ecba7494ce456d2336f8"
+      },
+      {
+        "path": "cards/wc_tm57q9wj8y31.json",
+        "bytes": 7123,
+        "sha256": "30887b2ffae082e389ee61818a405e79f66bf0ab260dbab6085e71469817e74c"
+      },
+      {
+        "path": "cards/wc_tnwfw0gzfm5q.json",
+        "bytes": 18223,
+        "sha256": "f044cfe1ce13eb49c95e9a02e21a1518dd82bc0d2cdef99b0c84875940e6ea77"
+      },
+      {
+        "path": "cards/wc_tpye2vc45frf.json",
+        "bytes": 28666,
+        "sha256": "26e32a6c64eb10c6187326d0938ae593700e1ba81580901d3824f457edb4968c"
+      },
+      {
+        "path": "cards/wc_vfqatzjagh7j.json",
+        "bytes": 76264,
+        "sha256": "6b00871350c06f0e109ec46bea7232249fef0ed6da29dee00659cb1a42dd6e5e"
+      },
+      {
+        "path": "cards/wc_vm2hbj30pf6c.json",
+        "bytes": 17421,
+        "sha256": "a159ce2fbcb87a1424cba33ad120584d60583e268d96f3264a6323e276ee28ed"
+      },
+      {
+        "path": "cards/wc_vnk3jt6x4cw6.json",
+        "bytes": 48890,
+        "sha256": "e9dc2f84bd93f94d671a916ef34c56a8947a9c8422d8a15696929b64a4c996f4"
+      },
+      {
+        "path": "cards/wc_vq34ms5wtfev.json",
+        "bytes": 60546,
+        "sha256": "6d88f8badeba7a18d3f22d5784b503ff662ed84be424d492c58436a36ad2512a"
+      },
+      {
+        "path": "cards/wc_vqtt12t22gam.json",
+        "bytes": 17675,
+        "sha256": "90356b0ea00f1a5c4a96a2f053995eeef373846741a1ce78cc237870f8085f2d"
+      },
+      {
+        "path": "cards/wc_vtqv6my006c3.json",
+        "bytes": 68194,
+        "sha256": "04e0d20624b4a2494e33632fd28a2ccf0e90b4fbc0cf311ff6b3d420754e0467"
+      },
+      {
+        "path": "cards/wc_vy1cr9bw4wsq.json",
+        "bytes": 51335,
+        "sha256": "cf8fb7c7aadae18d887da75872a7a84c54f3b306d4b5249d8988d697a23e2a74"
+      },
+      {
+        "path": "cards/wc_vzt7m2k3tg48.json",
+        "bytes": 7068,
+        "sha256": "fe47d5a4d9d2bd9f7dc8aaacbef2a50ed39704c9ccf463062b3a230dc7adb214"
+      },
+      {
+        "path": "cards/wc_w78q6xbserdn.json",
+        "bytes": 71730,
+        "sha256": "948dc6329c0c3c02bf73ff085a3fee55824ffbdad60691cf5aeea4b493070f3d"
+      },
+      {
+        "path": "cards/wc_w7tnaqg1amv4.json",
+        "bytes": 18959,
+        "sha256": "de05661bfa2bdba5f96a9e26c0d919e62aca4a2b4883c0e237a6a5b876c7ef28"
+      },
+      {
+        "path": "cards/wc_wmyzn565rxp4.json",
+        "bytes": 27389,
+        "sha256": "44398a89aaad1a41511b599a83f6aae94a04941a843b0607e836382958d482ac"
+      },
+      {
+        "path": "cards/wc_wq7h18tk76dh.json",
+        "bytes": 68868,
+        "sha256": "f726e98c76980fe7a5b64f90d71148d7eb23533ee1d8bfbd3fb90fb030cb71cf"
+      },
+      {
+        "path": "cards/wc_wst7h8j302z2.json",
+        "bytes": 34073,
+        "sha256": "ec9e633f028678cc7814b95bca93f3d90d5ba2029a7c069bbe993ee78eb4167d"
+      },
+      {
+        "path": "cards/wc_wzct64k4fham.json",
+        "bytes": 7015,
+        "sha256": "de32b0db42396f7454f66deeb1bc48995b4c5074bf6a979114afc4be415c85fe"
+      },
+      {
+        "path": "cards/wc_x5v9xqax0t4d.json",
+        "bytes": 52070,
+        "sha256": "e48e4f1c33cf55cf4117703c8b454e547bdf2cb9b5d09357e2c6d109ac9edb6e"
+      },
+      {
+        "path": "cards/wc_xbw7msqev2mz.json",
+        "bytes": 26111,
+        "sha256": "130fa9d0077964f0bd6f96983163f81dc581416820f1d5a833a90dd7a64395cc"
+      },
+      {
+        "path": "cards/wc_xmnw6aata5me.json",
+        "bytes": 29864,
+        "sha256": "bde6d092b557c259dcfac8e1e9ec9ca506cd9407555fc65fe7c58a1a9b16e56c"
+      },
+      {
+        "path": "cards/wc_xmzv71z7hwee.json",
+        "bytes": 7044,
+        "sha256": "9bf5bf52b8d171b2864d962a322cf228c7b65f9b1193d02657766c3b8ee407aa"
+      },
+      {
+        "path": "cards/wc_y9j49mes11mr.json",
+        "bytes": 39230,
+        "sha256": "c4c16fa44f6fcdc9587c4145e634172a3f86be3579b69c6a7379172f96441202"
+      },
+      {
+        "path": "cards/wc_yd5ekty2j7kb.json",
+        "bytes": 68352,
+        "sha256": "7a275fc339d9d5b4acb83d23fd3ab0403db25a97b94b6449822799f46b42186e"
+      },
+      {
+        "path": "cards/wc_yff8w36wws3j.json",
+        "bytes": 44213,
+        "sha256": "2fc64613f28b2f255b32bd6c4ab72a262da1caa1e04206bb864e8bd25e00e8e6"
+      },
+      {
+        "path": "cards/wc_yh60ravvq5am.json",
+        "bytes": 72660,
+        "sha256": "b684e613211f7da5ae70688f078b9ec72b27252113fa78bcd772f45856739e30"
+      },
+      {
+        "path": "cards/wc_yr4ee7vav0mq.json",
+        "bytes": 29386,
+        "sha256": "80db25d08f52e70708d9c58123f6917e40898a2494f9098bec1408385cc51401"
+      },
+      {
+        "path": "cards/wc_zc0b8ncwj5b9.json",
+        "bytes": 26373,
+        "sha256": "838707956a7db9247d8b5f0c49b9503d5e38dc3e58ef5a79d53ebaf238ae9b1b"
+      },
+      {
+        "path": "cards/wc_zw0vjc1dxpsf.json",
+        "bytes": 29152,
+        "sha256": "71a6a035b1915ce5fc95ff4075e90e923328238eab446c4db8925bd80e68372d"
+      },
+      {
+        "path": "ledger.json",
+        "bytes": 519317,
+        "sha256": "7783a3740a8239f21a0de955b213d2314549515b1a4f1d34d095edefb64046a6"
+      },
+      {
+        "path": "meanings.json",
+        "bytes": 297037,
+        "sha256": "80c73f6a204caa432e38c7547843d1acf15dbbb9a84216baaaa05b0ef75f855b"
+      }
+    ],
+    "observed_store_dependent_count": 1,
+    "observed_store_dependent": [
+      {
+        "path": "report.json",
+        "bytes": 4294,
+        "sha256": "8308858c26ab8de6b52804ba2e7869356069f309eb0a4198b6b0d34ab515458b",
+        "observed_fields_excluded_on_equivalent_store_replay": [
+          "observed_store_file_sha256"
+        ],
+        "canonical_without_observed_store_hashes_sha256": "f09a3f0e07ceca99b136de71cd84f24c33bc1d026afe67ad46f91c29fda5425c"
+      }
+    ]
+  },
+  "verification": {
+    "denominator": {
+      "allocated_cards": 150,
+      "emitted_learner_cards": 138,
+      "excluded_proper_name_cards": 12,
+      "frozen_source_records": 272,
+      "cited_source_records": 270,
+      "held_source_records": 2,
+      "locators_checked": 3280,
+      "consumed_reads": 883,
+      "output_files": 142,
+      "output_bytes": 6177883
+    },
+    "verify_passed": true,
+    "determinism_passed": true,
+    "on_disk_passed": true,
+    "independent_two_process_replay": {
+      "files_matched": 142,
+      "files_total": 142,
+      "bytes_matched": 6177883,
+      "bytes_total": 6177883
+    },
+    "drifted_frozen_row_refusal_probe": {
+      "mutated_record": "atlas0:enrichment:вряди-годи/stress",
+      "returncode": 1,
+      "output_created": false,
+      "diagnostic": "REFUSED: Source row drift against the frozen literal row; re-admit the source version",
+      "note": "Fixed privacy-safe diagnostic in scripts/atlas/word_card_assembly.py does not list the drifted row locator; no builder code changed per W1 scope."
+    }
+  }
+}
