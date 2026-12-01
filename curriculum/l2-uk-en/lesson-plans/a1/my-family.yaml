@@ -3,16 +3,16 @@ module: my-family
 level: a1
 sequence: 4
 slug: my-family
-version: '1.0'
+version: '2.0'
 title: родина
-subtitle: A chosen family photo, supported labels and the apostrophe
-focus: Introduce people in a chosen family photo or equivalent using supported possessive phrases Adult
-  or teen situations retain English support. Private-book wording is not teaching material. Unresolved
-  formula ids remain withheld from teaching and scoring.
+subtitle: Family photo captions, five new letters, the apostrophe and the b/p sound pair
+focus: Introduce people in a chosen family photo or equivalent using supported possessive phrases.
+  Practise the new letters and sound contrasts with English support, then write captions and rehearse a short exchange.
 objectives:
 - Introduce selected people or a pet using supported possessive chunks.
 - Acquire the five staged letters and use the apostrophe in a source-attested family word.
 - Distinguish the b/p family and write meaningful supported captions.
+- Reuse word stress and question and statement contours when speaking about a photo.
 connects_to:
 - reading-ukrainian
 prerequisites:
@@ -21,6 +21,8 @@ register: neutral
 changelog:
 - '1.0 (2026-10-31): Independently authored for #8425 steps 1-4 under the approved r6 arc. Plans only;
   no lesson builds.'
+- '2.0 (2026-12-01): Practise letters, apostrophe placement and voicing with feedback. Reuse stress
+  and intonation, teach complete family captions, and give the recap a solo route.'
 arc_ref:
   level: a1
   position: 4
@@ -30,9 +32,9 @@ evidence_ref:
 lessons:
 - n: 1
   slug: people-in-my-circle
-  title: родина
+  title: Naming people in a photo
   kind: teach
-  job: Identify chosen people with supported family labels and recognise the five new letters.
+  job: Identify chosen people with supported family labels and recognise four new letters.
   rationale: A chosen family, trusted circle or fictional photo avoids assumptions about household or
     relationships. Possessives are supported label chunks here, not an agreement lesson. English explains
     the task and the source-grounded model. Spoken rehearsal precedes supported print. New words are chosen
@@ -41,7 +43,6 @@ lessons:
   inventory:
     phonetics:
       letters: &id001
-      - Б
       - Й
       - Ї
       - Ю
@@ -53,7 +54,6 @@ lessons:
         with two dots always represents two sounds.
       evidence:
       - T-302
-      - T-303
     vocabulary:
       core:
       - lemma: мама
@@ -72,10 +72,12 @@ lessons:
         evidence: W-010
         forms:
         - adj:m:v_naz:pron:pos
+        - adj:f:v_naz:pron:pos
       - lemma: твій
         evidence: W-011
         forms:
         - adj:m:v_naz:pron:pos
+        - adj:f:v_naz:pron:pos
       incidental: []
       recycled:
       - W-001
@@ -85,11 +87,13 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Connect the new iotated letters with their source models in T-302, including the always-two-sound
-      letter. Introduce the mother, father and family labels with fixed my/your labels from T-303 and
-      T-304. Do not explain possessive agreement or grammatical gender yet. The teacher models Б, Й, Ї,
-      Ю, Є before the learner repeats each sound and connects it to its printed capital and small form.
-      The collected whole video is additional listening exposure, not a verified recording of each target.
+    teach: Connect Й, Ї, Ю and Є with the sound cues in T-302 and match each capital to its small
+      form. Offer V-302 through V-305 for optional replay. In «мій» the learner reads Й in an acquired
+      label. Use Ї, Ю and Є as recognition cues
+      before asking for independent reading in words. Teach the mother and father captions as whole
+      speaker pairs from the patterns in T-303 and T-304. Model «моя мама» and «твоя мама» for the
+      mother, «мій тато» and «твій тато» for the father. Use the speaker arrow on the caption card
+      to choose a whole label. Save the agreement explanation for position 8.
     introduces:
       letters: *id001
       grammar: &id002
@@ -112,6 +116,10 @@ lessons:
     - T-303
     - T-304
     - V-301
+    - V-302
+    - V-303
+    - V-304
+    - V-305
     practice:
     - a1
     needs: []
@@ -132,15 +140,18 @@ lessons:
     evidence: *id003
     practice:
     - a2
+    - a3
     needs: []
   consolidation:
   - a2
+  - a3
   activities:
   - id: a1
     type: observe
     placement: inline
-    focus: View a chosen adult family photo or equivalent and hear the teacher label the selected people.
-      Recognise Б, Й, Ї, Ю, Є and their small forms, then say an appropriate supported label.
+    focus: Follow a worked photo card with two speakers. Read the English situation cue, point to the
+      intended person and say the whole caption for that speaker. Compare Й, Ї, Ю, Є and their small forms
+      with the source-based print cues.
     targets:
     - W-081
     - W-101
@@ -164,10 +175,25 @@ lessons:
     - W-002
     - W-091
     learner_reads: []
+  - id: a3
+    type: quiz
+    placement: workbook
+    focus: Match each of Й, Ї, Ю and Є to its lowercase form on a shuffled letter card. Give the
+      paired forms in feedback and replay a model when available. Use the two-sound cue for Ї in
+      a separate item based on the source diagram.
+    targets: []
+    learner_reads: []
   videos:
   - evidence: V-301
-    use: 'Lesson 1 s1: supported listening with the complete collected video visibly playing. Listen for
-      the lesson situation, then rehearse with the teacher. The video is not a bounded word-level model.'
+    use: Optional whole-video exposure to the lesson situation.
+  - evidence: V-302
+    use: Optional replay of Й before matching the capital and small forms.
+  - evidence: V-303
+    use: Optional replay of Ї to hear its two sounds.
+  - evidence: V-304
+    use: Optional replay of Ю before matching the capital and small forms.
+  - evidence: V-305
+    use: Optional replay of Є before matching the capital and small forms.
   practice:
     vocabulary: core
     stress: []
@@ -193,7 +219,6 @@ lessons:
         following iotated vowel letter represents two sounds.'
       evidence:
       - T-301
-      - T-303
     vocabulary:
       core:
       - lemma: сім'я
@@ -224,8 +249,9 @@ lessons:
     kind: teach
     teach: Use the exact family-word spelling in T-301 to connect the apostrophe with separate pronunciation.
       Keep the typographic apostrophe in learner print. Introduce the child, son and daughter labels in
-      a chosen profile, using already supported possessive chunks. Dictionary identity keys retain their
-      source spelling.
+      a chosen profile. Show two whole caption choices for the same speaker, such as «мій син» and
+      «моя донька», then show the matching your captions. Reuse the speaker arrow from lesson 1.
+      Practise picking a whole caption from the card.
     introduces:
       letters: *id004
       grammar: &id005
@@ -268,16 +294,17 @@ lessons:
     evidence: *id006
     practice:
     - a2
+    - a3
     needs: []
   consolidation:
   - a2
+  - a3
   activities:
   - id: a1
     type: observe
     placement: inline
-    focus: Observe the apostrophe in the source-attested family word, listen to the teacher model separate
-      pronunciation, and use it to introduce a chosen photo. The unmarked source word is shown only after
-      its letters are acquired.
+    focus: Observe the apostrophe in the source-attested family word. Use the two separate print cues
+      from T-301 and say the worked form. Use the word as the title of a chosen family photo.
     targets:
     - W-138
     - W-202
@@ -288,8 +315,8 @@ lessons:
     type: quiz
     placement: workbook
     focus: Select the acquired label matching a person in a fictional family card. Each item has at least
-      two plausible printed choices with exactly one contextual key. Shuffle the choices; explain the
-      relationship without translating the key in the prompt.
+      two plausible printed choices with exactly one contextual key. Keep the two words for a family out
+      of the same item. Shuffle the choices and explain the relationship in feedback.
     targets:
     - W-138
     - W-202
@@ -306,7 +333,16 @@ lessons:
     - донька
     - мама
     - тато
-    - родина
+  - id: a3
+    type: quiz
+    placement: workbook
+    focus: Show the acquired letters of the family word as separate tiles. Choose the gap that needs
+      the apostrophe. In feedback, assemble the correct word and point to the separate pronunciation
+      marked by the apostrophe. Use the worked print cue for self-study.
+    targets:
+    - W-138
+    learner_reads: []
+    options: []
   videos:
   - evidence: V-301
     use: 'Lesson 2 s1: supported listening with the complete collected video visibly playing. Listen for
@@ -327,7 +363,8 @@ lessons:
     to fill a vocabulary quota; no activity prompt gives its answer, and choice order is shuffled.
   inventory:
     phonetics:
-      letters: &id007 []
+      letters: &id007
+      - Б
       sounds: []
     grammar:
     - id: G-a1-021
@@ -335,7 +372,6 @@ lessons:
         by voice in source-modelled family words.
       evidence:
       - T-305
-      - T-303
     vocabulary:
       core:
       - lemma: сестра
@@ -372,10 +408,12 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: The teacher models Б and П from T-305, then rehearses the acquired brother and grandmother
-      labels without devoicing the voiced partner. Add sister, grandfather and cat labels. Reuse only
-      the acquired my/your family chunks; the later-letter our and polite/plural your labels wait for
-      position 8 with the full agreement explanation.
+    teach: Introduce Б with the brother and grandmother labels. Use T-305 to contrast Б and П.
+      Offer the Б recording V-306 for optional replay. Show the printed cues side by side and feel the
+      difference in throat vibration. Teach the
+      sister, grandfather and cat labels. Model the available possessive captions as whole chunks,
+      including «моя сестра», «твоя сестра», «мій брат» and «твій брат». Mark word stress in the
+      sister and grandmother labels using their verified word records and tap their strongest beat.
     introduces:
       letters: *id007
       grammar: &id008
@@ -387,7 +425,8 @@ lessons:
       - W-235
       - W-203
     uses:
-      grammar: []
+      grammar:
+      - G-a1-014
       vocabulary:
       - W-081
       - W-101
@@ -403,6 +442,7 @@ lessons:
     - T-303
     - T-304
     - V-301
+    - V-306
     practice:
     - a1
     needs: []
@@ -428,15 +468,17 @@ lessons:
     evidence: *id009
     practice:
     - a2
+    - a3
     needs: []
   consolidation:
   - a2
+  - a3
   activities:
   - id: a1
-    type: watch-and-repeat
+    type: observe
     placement: inline
-    focus: Watch the whole family video for listening input, then repeat teacher-modelled Б/П and the
-      family labels in a chosen context. The video has no claimed exact target timestamps.
+    focus: Use the printed voice marks for Б and П. Alternate the sounds and feel the difference in
+      throat vibration. Rehearse the family labels from the worked photo with verified stress cues.
     targets:
     - W-206
     - W-239
@@ -460,18 +502,31 @@ lessons:
     - W-101
     - W-205
     learner_reads: []
+  - id: a3
+    type: group-sort
+    placement: workbook
+    focus: Sort the worked Б and П letter cues into voice and noise-only groups. Say each cue and
+      compare throat vibration. Give the letter, group and reason in feedback. Finish by tapping
+      the strongest beat in each of two known family words, then compare with the stress-marked models.
+    targets:
+    - W-206
+    - W-234
+    learner_reads: []
   videos:
   - evidence: V-301
-    use: 'Lesson 3 s1: supported listening with the complete collected video visibly playing. Listen for
-      the lesson situation, then rehearse with the teacher. The video is not a bounded word-level model.'
+    use: Optional whole-video exposure to the lesson situation.
+  - evidence: V-306
+    use: Optional replay of Б before comparing the two sounds.
   practice:
     vocabulary: core
-    stress: []
+    stress:
+    - W-206
+    - W-234
     patterns:
     - a2
 - n: 4
   slug: my-chosen-circle
-  title: родина
+  title: Captions for my chosen circle
   kind: recap
   job: Introduce selected people in a chosen photo or fictional circle.
   rationale: Use acquired language to accomplish a chosen adult purpose. The learner makes meaningful
@@ -486,6 +541,9 @@ lessons:
       core: []
       incidental: []
       recycled:
+      - W-074
+      - W-245
+      - W-246
       - W-081
       - W-101
       - W-205
@@ -505,10 +563,14 @@ lessons:
     kind: recap
     uses:
       grammar:
+      - G-a1-014
       - G-a1-019
       - G-a1-020
       - G-a1-021
       vocabulary:
+      - W-074
+      - W-245
+      - W-246
       - W-081
       - W-101
       - W-205
@@ -533,18 +595,20 @@ lessons:
     task:
       id: my-chosen-circle-task
       action: personalize
-      context_en: A new acquaintance asks about a photo. Choose your own photo, a fictional family or
+      context_en: A peer asks about a photo. Choose your own photo, a fictional family or
         an equivalent trusted circle; you do not have to disclose personal relationships.
-      instruction_en: Choose the people or pet you want to introduce. Say the acquired labels with the
-        practised possessive chunks, then write short supported captions. Read a partner’s chosen captions
-        and identify the intended people. Change one relationship or owner and adapt a label rather than
-        copying the model.
+      instruction_en: Greet your peer. Choose the people or pet to introduce, then say and write two
+        short captions using the whole chunks. Ask about one person with the practised question
+        contour, then give the matching whole caption with the statement contour. Keep the strongest
+        beat in one practised family word. If your photo includes a doctor, add the occupation reply
+        from the previous module. Swap one whole caption for a different person or speaker. In self-study,
+        compare your captions with the visible label bank and point to each person they identify.
       response_mode: spoken_or_written
       success_criteria_en:
       - The chosen labels identify the intended people or pet.
       - The possessive-label chunks match the intended speaker and recipient.
-      - The source-attested family word keeps its apostrophe and separate pronunciation.
-      - A partner can match the supported captions to the chosen photo.
+      - The chosen family word uses its practised strong beat and the question and reply use their modelled contours.
+      - The written captions match the label bank, including the apostrophe if the family word is used.
       learner_reads:
       - ref: T-303
         words:

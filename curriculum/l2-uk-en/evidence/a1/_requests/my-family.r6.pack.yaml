@@ -57,4 +57,44 @@ videos:
     letters: []
     words: []
     segment: null
+- id: V-302
+  url: https://www.youtube.com/watch?v=aq0cjB90s3w
+  channel: Ukrainian Lessons
+  use: Optional Й pronunciation model. Publisher alphabet, heading Й й and its video embed.
+  models:
+    letters: [Й]
+    words: []
+    segment: null
+- id: V-303
+  url: https://www.youtube.com/watch?v=UcjdjQXhAY8
+  channel: Ukrainian Lessons
+  use: Optional Ї pronunciation model. Publisher alphabet, heading Ї ї and its video embed.
+  models:
+    letters: [Ї]
+    words: []
+    segment: null
+- id: V-304
+  url: https://www.youtube.com/watch?v=9JdIBYCTWGw
+  channel: Ukrainian Lessons
+  use: Optional Ю pronunciation model. Publisher alphabet, heading Ю ю and its video embed.
+  models:
+    letters: [Ю]
+    words: []
+    segment: null
+- id: V-305
+  url: https://www.youtube.com/watch?v=O0bwRyyBQSc
+  channel: Ukrainian Lessons
+  use: Optional Є pronunciation model. Publisher alphabet, heading Є є and its video embed.
+  models:
+    letters: [Є]
+    words: []
+    segment: null
+- id: V-306
+  url: https://www.youtube.com/watch?v=V1hxBE_JbGg
+  channel: Ukrainian Lessons
+  use: Optional Б pronunciation model. Publisher alphabet, heading Б б and its video embed.
+  models:
+    letters: [Б]
+    words: []
+    segment: null
 standard: []

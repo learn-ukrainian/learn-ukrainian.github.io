@@ -1,11 +1,11 @@
 built_with:
-  mcp_commit: c7e4971b4866a404564a93624f6403d78225770a
+  mcp_commit: 4c9fe205a34ca39f44686c42c0fee5e30078b4b3
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
-  russian_patterns: cea20f621ff446aa37345c57d23b1a5123c0496abe60530c1a9978f63c0f0803
+  russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
   sources_db: e7931c495f3e6293222b5de214dd3f014e57bed1499e9bad0cd366f8ec7b9244
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
-  trie: cf809c8520d4e8cf6233101649e89e001a7e3faf26aea8d8aeb72d234ce613f2
+  trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
   ulif_forms: pending
   vesum: 53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680
 evidence_schema: 1
@@ -395,7 +395,7 @@ videos:
 - channel: VERBA SCHOOL
   checked:
     content_type: text/html
-    date: '2026-10-31'
+    date: '2026-12-01'
     final_url: https://www.youtube.com/watch?v=LARvKb7D38M
     http_status: 200
   id: V-301
@@ -407,3 +407,73 @@ videos:
   use: Collected family and possessive video, used for listening and repeated supported family labels, without teaching the
     full agreement system before position 8. Show the whole video visibly with sound and picture. No verified word-level timing
     or models.words is claimed.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: text/html
+    date: '2026-12-01'
+    final_url: https://www.youtube.com/watch?v=aq0cjB90s3w
+    http_status: 200
+  id: V-302
+  models:
+    letters:
+    - Й
+    segment: null
+    words: []
+  url: https://www.youtube.com/watch?v=aq0cjB90s3w
+  use: Optional Й pronunciation model. Publisher alphabet, heading Й й and its video embed.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: text/html
+    date: '2026-12-01'
+    final_url: https://www.youtube.com/watch?v=UcjdjQXhAY8
+    http_status: 200
+  id: V-303
+  models:
+    letters:
+    - Ї
+    segment: null
+    words: []
+  url: https://www.youtube.com/watch?v=UcjdjQXhAY8
+  use: Optional Ї pronunciation model. Publisher alphabet, heading Ї ї and its video embed.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: text/html
+    date: '2026-12-01'
+    final_url: https://www.youtube.com/watch?v=9JdIBYCTWGw
+    http_status: 200
+  id: V-304
+  models:
+    letters:
+    - Ю
+    segment: null
+    words: []
+  url: https://www.youtube.com/watch?v=9JdIBYCTWGw
+  use: Optional Ю pronunciation model. Publisher alphabet, heading Ю ю and its video embed.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: text/html
+    date: '2026-12-01'
+    final_url: https://www.youtube.com/watch?v=O0bwRyyBQSc
+    http_status: 200
+  id: V-305
+  models:
+    letters:
+    - Є
+    segment: null
+    words: []
+  url: https://www.youtube.com/watch?v=O0bwRyyBQSc
+  use: Optional Є pronunciation model. Publisher alphabet, heading Є є and its video embed.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: text/html
+    date: '2026-12-01'
+    final_url: https://www.youtube.com/watch?v=V1hxBE_JbGg
+    http_status: 200
+  id: V-306
+  models:
+    letters:
+    - Б
+    segment: null
+    words: []
+  url: https://www.youtube.com/watch?v=V1hxBE_JbGg
+  use: Optional Б pronunciation model. Publisher alphabet, heading Б б and its video embed.

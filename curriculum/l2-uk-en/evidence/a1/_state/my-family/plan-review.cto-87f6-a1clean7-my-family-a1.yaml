@@ -1,0 +1,269 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: cto-87f6-a1clean7-my-family-a1
+  attempt_id: cto-87f6-a1clean7-my-family-a1
+  manifest_sha256: 9caabcaa6d26c5982931202e5eeaed7c6929260899364748bff4ed9c5129d0b2
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "780f5890218c9b80acc243ffd88405ecdb6e74e71a837068385c5602ab6ed4d4"
+checks:
+  closing_shape: clean
+  title_describes_job:
+  - F-10
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing:
+  - F-5
+  - F-6
+  sizing: clean
+  inventory:
+  - F-4
+  - F-11
+  activities:
+  - F-1
+  - F-7
+  - F-8
+  evidence_fit:
+  - F-9
+  standard_and_ulp:
+  - F-2
+  - F-3
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 1
+    activity: a2
+    quote: Match acquired family labels to the selected people on a fictional profile.
+  - lesson: 2
+    activity: a2
+    quote: Select the acquired label matching a person in a fictional family card.
+  - lesson: 3
+    activity: a2
+    quote: Match each acquired relationship or pet label to its profile entry.
+  dimension: activity
+  severity: MAJOR
+  claim: 'Each teach lesson''s s2 practice step ''uses'' the lesson''s sound/spelling
+    point (G-a1-019 iotated letters, G-a1-020 apostrophe, G-a1-021 б/п voice). But
+    the only workbook activity in each lesson matches or chooses vocabulary labels.
+    Nothing makes the learner recognise or choose among Ї/Ю/Є/Й, decide whether a
+    word needs the apostrophe, or tell б from п by ear. So ''recognise the five new
+    letters'', ''read a ... word with the apostrophe'' and ''distinguish the b/p sound
+    family'' are only modelled inline (observe/watch-and-repeat) and never practised
+    with feedback (R-27). The cited sources model exactly this practice: Avramenko
+    p.131 (T-301) asks which word is written with the apostrophe, and p.77 (T-305,
+    rr-08963a9267ad67035cf0) has learners read pairs and decide whether the sound
+    is voiced or voiceless. Across the module the operations are recognise/match/choose
+    only. There is no sort or find-and-fix (R-19 model); an apostrophe find-and-fix
+    (сімя vs сім’я) or a б/п sort would fit.'
+  evidence:
+    receipt: rr-8269dc2b386d7aab6718
+  expected: Яке із цих слів треба писати з апострофом?
+  could_be_a_gate: 'no'
+- id: F-2
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: The collected whole video is additional listening exposure, not a verified
+      recording of each target.
+  dimension: evidence_gap
+  severity: MAJOR
+  claim: 'plan-validate asks the reviewer to confirm that no recording models Б, Й,
+    Ї, Ю, Є (letter_teacher_modeled_only). That is refuted. The resource catalogue
+    has free, publisher-evidenced ULP alphabet videos for each of the five letters,
+    all link-checked live: Ї rr-5c42780b9acb701bd4c6, Б rr-ac837e54ea0405c9d6f7, Ю
+    rr-071a8b2a08f20ba2d00d, Є rr-1beb9e7d652788e797e3, Й rr-7dc8409673fd8b4de6bb.
+    The pack carries only V-301, which has empty models.letters. So the plan falls
+    back to an unrecorded ''teacher models'' sound for all five letters while ULP
+    sound models exist. This is a pack-builder task: add these videos to the evidence
+    pack and cite them in lesson 1 s1 (and Б in lesson 3).'
+  evidence:
+    receipt: rr-5c42780b9acb701bd4c6
+  expected: ULP alphabet — Ї ї
+  could_be_a_gate: yes — for each letter a step introduces, query the resource catalogue
+    in letter mode and fail when a publisher-evidenced recording exists but the pack
+    cites none
+- id: F-3
+  status: active
+  locations: []
+  scope:
+    lesson: 4
+    step: s1
+  dimension: job
+  severity: MAJOR
+  claim: 'The arc''s position-4 inventory requires ''recycle stress and intonation''.
+    No step in any lesson uses G-a1-014 (stress and speech melody), every lesson has
+    practice.stress: [], and the recap task neither asks for nor checks question/statement
+    intonation, even though its situation is someone asking about a photo. The new
+    words make stress a live issue. ULIF gives сестра́ with final stress (rr-73096e36de335f31cf4d)
+    but роди́на with medial stress (rr-df1f9d18f01c84b3eb04), and the word store gives
+    сім''я́, бабу́ся, діду́сь. The arc duty is unserved. Fix in the plan: add G-a1-014
+    to uses, list stress items, and add an intonation criterion (for example asking
+    and answering about a person in the photo).'
+  evidence:
+    receipt: rr-73096e36de335f31cf4d
+  expected: 'сестра — ok: сестра́'
+  could_be_a_gate: yes — compare arc inventory_text 'recycle' duties with the grammar
+    ids in step uses
+- id: F-4
+  status: active
+  locations:
+  - lesson: 1
+    quote: recognise the five new letters
+  dimension: learner_fit
+  severity: MINOR
+  claim: None of the 14 core nominative forms contains Ї, Ю or Є. Й occurs only in
+    мій/твій. The only in-inventory words that carry the three letters are other forms
+    of мій/твій (моє, мою, мої — VESUM adj:n/f/p analyses, rr-d5086399dafc8f61999b),
+    and the plan forbids explaining them before position 8. Learners therefore 'acquire'
+    three letters with no meaningful printed family word to read them in. The plan
+    should say which permitted forms or sourced words (for example the T-302 models)
+    anchor each letter, or state that these three letters are recognition-only here.
+  evidence:
+    receipt: rr-d5086399dafc8f61999b
+  could_be_a_gate: yes — check that every introduced letter occurs in a core or recycled
+    form available at or before the introducing lesson
+- id: F-5
+  status: active
+  locations:
+  - lesson: 3
+    step: s1
+    quote: rehearses the acquired brother and grandmother labels
+  dimension: plan_defect
+  severity: MINOR
+  claim: Б is introduced in lesson 1 s1. No lesson 1 or lesson 2 core or recycled
+    word contains Б; the first are брат and бабуся in lesson 3 (VESUM rr-d5086399dafc8f61999b).
+    Lesson 3 is also where the б/п pair is taught (G-a1-021, 'newly acquired voiced
+    consonant'). Moving Б to lesson 3 s1 would lighten lesson 1, which already carries
+    four iotation letters, and put the letter where its words and its pair contrast
+    are. Also, lesson 3 calls брат and бабуся 'acquired', but they are introduced
+    in that same step.
+  evidence:
+    receipt: rr-d5086399dafc8f61999b
+  could_be_a_gate: yes — flag a letter introduced in a lesson where no introduced
+    or recycled form contains it
+- id: F-6
+  status: active
+  locations:
+  - lesson: 4
+    step: s1
+    quote: Change one relationship or owner and adapt a label rather than copying
+      the model.
+  dimension: learner_fit
+  severity: MINOR
+  claim: Lesson 1 lists only the masculine forms of мій/твій (adj:m:v_naz). The recap
+    prints моя/твоя мама, and VESUM tags моя/твоя adj:f:v_naz (rr-d5086399dafc8f61999b).
+    Changing the relationship (мама→тато, сестра→брат) forces a gender-matched choice
+    of possessive. The arc gives that agreement system to position 8; possessives
+    are only chunks at 4. As written, the adaptation tests an untaught system. Teach
+    and practise each label as a whole chunk (моя мама, мій тато, моя сестра, мій
+    брат …), declare the feminine chunk forms, and word the adaptation as swapping
+    whole chunks or мій↔твій within a chunk.
+  evidence:
+    receipt: rr-d5086399dafc8f61999b
+  could_be_a_gate: 'no'
+- id: F-7
+  status: active
+  locations:
+  - lesson: 2
+    activity: a2
+    quote: Each item has at least two plausible printed choices with exactly one contextual
+      key.
+  dimension: activity
+  severity: MINOR
+  claim: The fixed option set for the lesson 2 quiz contains both сім’я and родина.
+    Both are glossed 'family' in the word store (W-138, W-205), and СУМ-20 defines
+    сім'я as a group of close relatives living together, giving родина as its synonym
+    (rr-a7841932b95d8e8adaca); the родина entry likewise ends its sense 1 with 'сім'я'
+    (rr-2f02ace960bb11712666). Any item keyed to 'the family' has two correct choices,
+    which breaks the stated 'exactly one contextual key'. The plan should forbid co-presenting
+    the two in one item or give a context that separates them.
+  evidence:
+    receipt: rr-a7841932b95d8e8adaca
+  expected: які живуть разом; родина
+  could_be_a_gate: yes — reject quiz items whose option set contains two lemmas with
+    identical gloss_en
+- id: F-8
+  status: active
+  locations:
+  - lesson: 4
+    step: s1
+    quote: A partner can match the supported captions to the chosen photo.
+  dimension: learner_fit
+  severity: MINOR
+  claim: The recap instruction ('Read a partner’s chosen captions') and the fourth
+    success criterion depend on a partner. A self-study web learner usually has none,
+    so the criterion cannot be observed. The other three criteria are workable. Add
+    a solo route, for example matching supplied model captions to a fictional photo,
+    or self-checking one's own captions against the people chosen.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-7bfd1258a8a833e25451
+      outcome: hits_but_no_support
+  could_be_a_gate: 'no'
+- id: F-9
+  status: active
+  locations:
+  - lesson: 2
+    quote: An apostrophe marks separate pronunciation
+  dimension: evidence_use
+  severity: MINOR
+  claim: T-303 (Zakharijchuk primer p.102, rr-057669ccd60b8bea4db8) is a kitten story
+    with the chunks твоя мама / моя мама. It contains no apostrophe, no explanation
+    of iotated letters and no б/п contrast. Yet it is cited as grammar evidence for
+    G-a1-020 (apostrophe), G-a1-019 (iotated letters) and G-a1-021 (voice pair). It
+    supports the possessive-label chunks only. Remove it from those grammar evidence
+    lists; the primary citations T-301, T-302 and T-305 already carry the points.
+  evidence:
+    receipt: rr-057669ccd60b8bea4db8
+  expected: — А яка твоя мама?
+  could_be_a_gate: 'no'
+- id: F-10
+  status: active
+  locations:
+  - field: focus
+    quote: supported possessive phrases Adult
+  - lesson: 4
+    quote: родина
+  dimension: job
+  severity: MINOR
+  claim: Lessons 1 and 4 are both titled родина, the same as the module title, so
+    the two lessons cannot be told apart in navigation. A distinct recap title would
+    fix this. The module focus has a missing sentence break ('phrases Adult'). It
+    also ends with pipeline-internal notes ('Private-book wording is not teaching
+    material. Unresolved formula ids …') that describe production constraints, not
+    what the lessons do (R-07). The subtitle omits the five letters and the б/п pair
+    that the objectives promise.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-2f02ace960bb11712666
+      outcome: hits_but_no_support
+  could_be_a_gate: yes — flag lesson titles identical to each other or to the module
+    title
+- id: F-11
+  status: active
+  locations:
+  - lesson: 4
+    step: s1
+    quote: A new acquaintance asks about a photo.
+  dimension: learner_fit
+  severity: MINOR
+  claim: 'Recycling brings back only я, ти, Ніна and Іван. plan-validate reports 27
+    of 31 earlier core items unrecycled. The recap situation, meeting a new acquaintance
+    over a photo, naturally calls for the position-2 greetings and the position-3
+    identity and profession items. These are A1 (PULS: лікар A1, rr-032537cd12a68c10486b)
+    and at risk of being forgotten. List a few of them as recycled in the recap (for
+    example a greeting and a profession label for a person in the photo). The A2 PULS
+    level of родина, бабуся and дідусь (rr-67b23a1549b92e4cca29, rr-566d32d87e17acb7139e)
+    is acceptable: the arc''s r6 ledger assigns them to this position as core kinship
+    words.'
+  evidence:
+    receipt: rr-032537cd12a68c10486b
+  expected: лікар (A1, іменник)
+  could_be_a_gate: 'no'

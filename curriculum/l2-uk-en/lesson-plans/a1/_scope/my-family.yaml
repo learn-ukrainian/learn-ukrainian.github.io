@@ -4,11 +4,11 @@ module: my-family
 letters:
   count: 5
   list:
-  - Б
   - Й
   - Ї
   - Ю
   - Є
+  - Б
 grammar:
   count: 3
   ids:
