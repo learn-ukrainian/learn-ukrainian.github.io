@@ -4,11 +4,10 @@ This page is for the next author of A1 card certification under issue #11943
 and epic #6321. It describes what a card from `scripts.atlas.a1_card_projection`
 (`atlas-a1-word-card-preview.v2`) lacks before
 `scripts/lexicon/export_open_dataset.py` will export it as a certified
-[`word-card-v1`](../../../schemas/word-card-v1.schema.json) record. It ends with one proposed
-implementation packet. That packet is a proposal for designated approval; this page
-authorizes no change.
+[`word-card-v1`](../../../schemas/word-card-v1.schema.json) record. It also
+records a local candidate export through the dataset projection CLI.
 
-Line numbers refer to `main` at `53278ef1fcb9a5af4b5c65a37dd14dad2beb4dd6`.
+Historical line references point to `main` at `53278ef1fcb9a5af4b5c65a37dd14dad2beb4dd6`.
 
 ## Bottom line
 
@@ -19,11 +18,12 @@ lines 370–531). That build emits v1 cards from frozen claim manifests, allocat
 identities and a retained Sources bundle. The exporter accepts a v1 card only
 when the steward ledger holds exact-version approval and a replayable
 `word-card-certification-receipt.v2` with status `CERTIFIED`.
-`docs/atlas/word-cards/review-evidence-ledger.json` has zero `approved_reviews`
-and no `snapshot_bindings` at this commit. No A1 card, in either format, can be
-exported today.
+The [review evidence ledger](review-evidence-ledger.json) has zero
+`approved_reviews` and zero `snapshot_bindings` at the candidate replay
+baseline. The dataset projection CLI can export an assembled A1 card locally
+with explicit candidate opt-in.
 
-The 40 complete preview cards fall into three groups:
+The historical preview's 40 complete cards fell into three groups:
 
 | Group | Cards | Existing v1 route |
 | --- | ---: | --- |
@@ -196,7 +196,7 @@ version 2.
    | `mechanics_receipt` (`word-card-mechanics-acceptance.v1`) | `missing_mechanics_receipt` | Independent accepting actor |
    | Human residual audit decisions | `audit_status` other than `HUMAN_AUDIT_ACCEPTED` (`word_card_human_audit.py:160`) | Project owner (reviewer of record, certification-spec.md § Human residual audit) |
    | Per-card `code_first_prerequisites` and `dataset` approval | `…_not_steward_admitted`, export refusal | Steward |
-   | Non-nullable spec references: each batch's `assembly` and `sources` (335), and `original50_selection` and `original50_input` (340) | No hold. Evaluation raises before any receipt exists: `evaluate_a1_assertions` rebuilds each batch, and `_evaluate_code_first` dereferences both original50 files for `make_packet` (651–653) | Atlas. None of these files is tracked: the original50 pair is pinned only by digest (371–372). The slice Sources bundles were not found at the documented `batch_state/a1*/` locations on this host. Where any of them is kept is unverified |
+   | Non-nullable spec references: each batch's `assembly` and `sources` (335), and `original50_selection` and `original50_input` (340) | Evaluation raises before it writes a receipt if these inputs are missing. `evaluate_a1_assertions` rebuilds each batch, and `_evaluate_code_first` dereferences both original50 files for `make_packet` (651–653) | Atlas. The candidate replay recovered digest-matched Sources bundles for slices 2–6. The original50 pair is pinned only by digest (371–372). |
    | Unchanged original50 card versions and captured sources | `original50_source_or_version_unresolved` (657–659). `_native50_scope` refuses `original50_membership_version_or_source_changed` (375–386) | Atlas. A cohort rebuilt under new card versions cannot satisfy the pinned original50 |
 
 5. **Sources-qualified review.** #11943 AC-07 requires an independent
@@ -225,89 +225,57 @@ issue. The receipt v2 search returned only the #6321 epic.
 | # | Gap | Owner | Dependency |
 | --- | --- | --- | --- |
 | G1 | No ledger approvals or snapshot bindings for any A1 card | open-model-data (steward) | #12658, #12638 |
-| G2 | No `word-card-certification-spec.v2` instance or receipt for slices 2–6, and no command that evaluates one | open-model-data | #12658 |
+| G2 | No pinned `word-card-certification-spec.v2` instance or receipt for slices 2–6. The certification CLI was added in #13461. | open-model-data | #12658 |
 | G3 | No `original50` inspection by Gemini through AGY with Sources | Atlas (codex-atlas per certification-spec.md) with qualified review capacity | #12638 AC-02, #11943 AC-07 |
 | G4 | No complete-data receipt | source owner | #10512 |
 | G5 | No mechanics acceptance receipt | open-model-data | #12658 |
 | G6 | No removal snapshots (overlay, suppressions) | open-model-data | #8980 |
 | G7 | No human residual audit decisions | project owner via steward | #12658 AC6 |
-| G8 | The non-nullable spec inputs are untracked: the five slice Sources bundles (not at their documented locations) and the `original50_selection`/`original50_input` files (digest pins only) | Atlas | #12638 AC-01, #11943 AC-07 |
+| G8 | Certification needs a replayable spec input packet with the matching slice assemblies and Sources bundles. The bridge recovered all five Sources bundles. The `original50_selection` and `original50_input` files are still needed at their pinned digests. | Atlas | #12638 AC-01, #11943 AC-07 |
 | G9 | 488 preview cards (27 complete) have no allocated identity; the spec enum admits only `slice2`–`slice6`; `population` reads only slices 2–6 (1005) | Atlas | #11943 AC-02 |
 | G10 | No A1 v1 producer for relations, etymology, heritage, proverbs or wiki reference. Five preview facets also have no v1 field name, so carrying them needs a schema, resolver and checker change (see the field map) | Atlas; the schema change needs designated approval | #11943, #12288 |
 | G11 | Preview records live-read digests, not retained source records | Atlas | #11943 |
 | G12 | Two slice-1 pilot cards depend on the legacy `rules-v1` path | Atlas | #11627 |
 | G13 | Implementation fingerprint covers all of `scripts/atlas/*.py`, so active A1 card work invalidates any freeze | open-model-data with Atlas | #12658 |
 
-## Proposed packet (AC-5)
+## Candidate export for one A1 card
 
-**Status: proposal for designated approval. It is not authorized.**
+The full-data preview yielded 63 complete cards out of 854. Of those, 24 had
+frozen IDs in slices 2–6. The bridge uses the preview to select an ID and the
+frozen slice to replay its assertions and receipts. See the [replay
+receipt](../../../data/datasets/word-cards/receipts/a1-candidate-bridge.json).
 
-**Outcome.** The word-cards driver can run one documented command that
-evaluates a frozen `word-card-certification-spec.v2` for the existing
-slice 2–6 cohort (236 cards, including 11 of the 40 complete preview cards).
-The command writes the private receipt to a host-only path and prints
-`certification_summary`. The cohort's holds are then measured by the real
-consumer instead of listed by hand. Missing evidence stays a hold. The command
-grants no approval and writes nothing to the ledger.
+To repeat the export, set `WC_PY` to the project interpreter and `BUNDLES` to
+the directory holding the recovered Sources bundles. Use a fresh private
+`TMPDIR` outside the checkout.
 
-**Owned paths** (each confirmed with `git ls-files`):
+```sh
+mkdir -p "$TMPDIR/wcbridge-replay"
+"$WC_PY" -m scripts.atlas.a1_word_cards --batch slice2 \
+  --sources "$BUNDLES/slice2-sources.json" \
+  --output "$TMPDIR/wcbridge-replay/slice2.json" --require-chain
+jq -ce --arg id wc_5b36dst0her6 '.cards[] | select(.card_id == $id)' \
+  "$TMPDIR/wcbridge-replay/slice2.json" > "$TMPDIR/wcbridge-replay/card.json"
+"$WC_PY" -m scripts.projects.open_model_data.word_cards.dataset_projection \
+  --cards "$TMPDIR/wcbridge-replay/card.json" --version v0.1.0-a1-bridge \
+  --output "$TMPDIR/wcbridge-replay/release" --allow-candidates
+sha256sum "$TMPDIR/wcbridge-replay/release/word-cards.jsonl"
+```
 
-- `scripts/atlas/word_card_certification.py`: a CLI over the existing
-  `evaluate_certification` and `certification_summary`, following
-  `cli-help-standard.md`, with host-only output enforced through the existing
-  write guard
-- `docs/atlas/word-cards/certification-spec.md`: the command and the
-  measured hold codes
-- `tests/test_word_card_certification.py`: updates to existing tests only. Any
-  new CLI test case needs the CTO's approval first
+The export emits one `CANDIDATE` row. Its eight citations match the eight
+dataset-eligible assertions. Two assertions are outside dataset scope under
+the permissions register, including the definition. The assembled definition
+and reviewed example share a sense ID. The exported stress assertion belongs
+to the single `G-ULIF` lineage.
 
-**Acceptance criteria.**
+## Certification milestone in #12658
 
-1. The command refuses a spec whose `frozen` block does not match the current
-   implementation, rules or inputs. It refuses a supplied evaluation argument,
-   and refuses output paths inside the repository.
-2. Run on slices 2–6 once the G8 inputs exist, it produces a receipt whose status is `HELD`. The
-   printed summary lists each hold code from the table above that applies,
-   and the exporter still refuses every card.
-3. Existing certification and exporter tests pass, and Ruff is clean.
-4. No change to certification guards, the ledger, schemas, registry files or
-   the live A1 child's paths.
+The same real card reaches `CERTIFIED` through the dataset projection after
+the steward admits the exact card and its v2 receipt replays at export time.
+G1–G8 and G13 above block that milestone. Run certification from a pinned
+checkout whose implementation and rules fingerprints match the ledger.
+See the [certification command](certification-spec.md#certification-command).
 
-**Verify.** Run the command against a frozen spec for slices 2–6, then run
-`.venv/bin/python -m pytest tests/test_word_card_certification.py tests/test_export_open_dataset_integrity.py`.
-
-**Review path.** `review-loop` with the resolver pick for code at medium risk
-or above, outside the author's family. The certification path is a release
-gate.
-
-**Dependencies.**
-
-- G8: the five slice Sources bundles and the `original50_selection` and
-  `original50_input` files must be located and match their pins. Without them,
-  the command cannot produce even a `HELD` receipt. If the bundles are lost,
-  the rebuilt cohort gets new card versions, and the pinned original50 then
-  holds (`original50_source_or_version_unresolved`). Recovering from that is a
-  new evidence decision, outside this packet.
-- G13: the live A1 child's paths (`scripts/atlas/a1_card_*.py`,
-  `word_card_meanings.py`, `word_card_sources.py`) must be quiet while the
-  spec is frozen.
-- The certification contract itself is #12658. Source completeness is #10512.
-
-**Rejected alternative: a preview v2 to v1 converter.** It looks smallest
-because it would start from the 40 complete cards. It is rejected on this
-evidence:
-
-- 27 of those cards have no identity, and their `candidate-` IDs fail the v1
-  `card_id` pattern.
-- Preview values lack every assertion-provenance property that v1 requires.
-- The preview pin digests live reads (`a1_card_projection.py:1443`), while
-  `check_assertion` needs a retained record for each claim
-  (`word_card_assertion_check.py:319`).
-- The spec v2 batch enum admits only `slice2`–`slice6`
-  (`word_card_certification.py:334`).
-- It would edit the live child's `a1_card_projection.py`.
-- It would add a second cohort before any cohort is certified, which is
-  against the owner's cohort-first decision.
-
-A new `slice7` batch for the identity-less complete cards is the right
-follow-up after the first certification, not before.
+Before the universe-intake PR, #12658 needs a designated decision on the
+post-A1 assembler. The options are v1 assembly from retained preview source
+records or reuse of `word_card_assembly`.

@@ -1,0 +1,30 @@
+{
+  "replay_base_commit": "c3fab92babf133b1c1a989cd721efabe9e6f19b3",
+  "preview": {
+    "parity_file_sha256": "171132721bb3535e2b09e8e9d05034e4287d777fc9eaa362697c8a66172f3aa9",
+    "card_count": 854,
+    "complete_count": 63,
+    "slice_2_to_6_overlap_count": 24
+  },
+  "slice": {
+    "manifest": "registry/atlas/a1-v1-slice2.json",
+    "sources_sha256": "23009dd7e29c483cb30c96ec0a5ed0c50c82e3c085b8278a9186ff6988e17153",
+    "assembly_file_sha256": "8506981242859f6edca36aa5770671d255cdeb7b5f2c405542c789341a535019"
+  },
+  "card_id": "wc_5b36dst0her6",
+  "card_version": "cv_4b840511e0374df95e87e0db",
+  "input_card_file_sha256": "f6ec7533dccb9ef7d0ccb03291d4498b7a13911385724a0d91930ab48ead765a",
+  "register_file_sha256": "2c49040418459dc5bdef573b0d309e807173ddef10936337ee12b00efd0d4fe0",
+  "assembly_definition_and_reviewed_example_shared_sense": "ws_s1qye56c79fj",
+  "stress_independence_group": "G-ULIF",
+  "release_version": "v0.1.0-a1-bridge",
+  "status": "CANDIDATE",
+  "row_count": 1,
+  "row_sha256": "10756c97433d466cbd2bf1b616498c3f3104139e82c0306e971acfbb70de6c7f",
+  "release_manifest_sha256": "b0a06a7628d248c850dd85c7bec9c2055ec779254eb258de60c9042ecb013fcf",
+  "input_assertion_count": 10,
+  "field_citation_count": 8,
+  "excluded_for_dataset_scope": {
+    "vts_busel_slovnyk_me": 2
+  }
+}
