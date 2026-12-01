@@ -734,6 +734,43 @@ def review_failure_terminal(conn: Any, level: str, slug: str, n: int, params: di
     return not (since and not not_accepted)
 
 
+def record_review_failure_grant(
+    conn: Any, level: str, slug: str, n: int, reason: str, decided_by: str, params: dict[str, Any]
+) -> int:
+    """Grant one more review attempt of lesson ``n`` (0: the plan) after its review-failure stop.
+
+    Returns the attempt sequence the grant follows; the next budgeted attempt spends it. The stop
+    is checked with :func:`review_failure_terminal` in the same write transaction as the insert, so
+    a target that reopens in between (its granted retry was accepted) never receives a second
+    grant. ``findings_db.record_review_failure_grant`` checks only the narrower machinery predicate
+    inside its own transaction, which cannot be nested; switch back to it once
+    agentic-machinery/machinery#1866 is adopted.
+    """
+    if not reason.strip() or not decided_by.strip():
+        raise FixLoopError("a review failure grant needs a reason and who decided it")
+    if n < findings_db.PLAN_LESSON_N:
+        raise FixLoopError("a review failure grant needs a positive lesson number or 0 for the plan")
+    query = {
+        "level": level,
+        "slug": slug,
+        "n": n,
+        "plan_n": findings_db.PLAN_LESSON_N,
+        "reason": reason,
+        "decided_by": decided_by,
+        "decided_at": findings_db.now_iso(),
+    }
+    with findings_db.transaction(conn):
+        if not review_failure_terminal(conn, level, slug, n, params):
+            raise FixLoopError(f"{level} {slug} {n} is not stopped for review failures; nothing to grant")
+        row = conn.execute(
+            "INSERT INTO review_failure_grants (level, slug, lesson_n, after_attempt_seq, reason, decided_by, decided_at)"
+            f" VALUES (:level, :slug, :n, (SELECT COALESCE(MAX(seq), 0) {_BUDGETED_ATTEMPTS}), :reason, :decided_by,"
+            " :decided_at) RETURNING after_attempt_seq",
+            query,
+        ).fetchone()
+    return int(row[0])
+
+
 def terminal_transitions(
     conn: SQLiteConnection,
     level: str,
@@ -1437,14 +1474,8 @@ def main(argv: list[str] | None = None) -> int:
             )
             return 3
         if args.command == "budget-decision" and args.budget == "review_failures":
-            if not review_failure_terminal(conn, args.level, args.slug, args.n, params):
-                print(
-                    f"error: {args.level} {args.slug} {args.n} is not stopped for review failures; nothing to grant",
-                    file=sys.stderr,
-                )
-                return 2
-            after = findings_db.record_review_failure_grant(
-                conn, args.level, args.slug, args.n, args.decision, args.decided_by, params=params
+            after = record_review_failure_grant(
+                conn, args.level, args.slug, args.n, args.decision, args.decided_by, params
             )
             print(
                 json.dumps(
