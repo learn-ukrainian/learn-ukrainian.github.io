@@ -3,7 +3,7 @@ module: my-family
 level: a1
 sequence: 4
 slug: my-family
-version: '5.0'
+version: '6.0'
 title: родина
 subtitle: Family photo captions, five new letters, the apostrophe and the b/p sound pair
 focus: Introduce people in a chosen family photo or equivalent using supported possessive phrases.
@@ -29,6 +29,8 @@ changelog:
   before their agreement lesson in position 8.'
 - '5.0 (2026-12-01): Contrast joined and separate pronunciation, and align the worked
   replies, replay cues and recap print with their activities.'
+- '6.0 (2026-12-01): Teach the existing mother, father, children and dog forms.
+  Keep the closing captions within constructions taught in the module.'
 arc_ref:
   level: a1
   position: 4
@@ -66,6 +68,10 @@ lessons:
         evidence: W-081
         forms:
         - noun:anim:f:v_naz
+      - lemma: мати
+        evidence: W-210
+        forms:
+        - noun:anim:f:v_naz
       - lemma: тато
         evidence: W-101
         forms:
@@ -101,8 +107,9 @@ lessons:
     teach: Connect the letters with their sound cues in T-302. Read «мій» for one sound at Й.
       Read «мої» for two sounds at Ї, and «мою» and «моє» for the two sounds of Ю and Є after a vowel.
       Present the last three as fixed sound examples. Offer V-302 through V-305 for optional replay.
-      Teach the mother and father captions as whole
-      speaker pairs from the patterns in T-303 and T-304. Model «моя мама» and «твоя мама» for the
+      Teach mother and father captions as whole speaker pairs from T-303 and T-304.
+      Place «мати» and «мама» under the same mother card so the learner recognises both labels.
+      Model «моя мама» and «твоя мама» for the
       mother, «мій тато» and «твій тато» for the father. Use the speaker arrow on the caption card
       to choose a whole label. Ask «Твоя мама?» with the familiar question contour and answer
       «Так, моя мама.» with the statement contour. Show a wrong guess on the same photo,
@@ -114,6 +121,7 @@ lessons:
       - G-a1-019
       vocabulary:
       - W-081
+      - W-210
       - W-101
       - W-205
       - W-010
@@ -148,6 +156,7 @@ lessons:
       - G-a1-014
       vocabulary:
       - W-081
+      - W-210
       - W-101
       - W-205
       - W-010
@@ -175,6 +184,7 @@ lessons:
       known affirmative or negative response using its English cue and the matching whole caption.
     targets:
     - W-081
+    - W-210
     - W-101
     - W-205
     - W-010
@@ -186,10 +196,11 @@ lessons:
     type: match-up
     placement: workbook
     focus: Match acquired family labels to the selected people on a fictional profile. Use only the supported
-      possessive-label models, with sourced word records for form sides, and explain the relationship
-      in English.
+      possessive-label models and both labels for the mother. Put synonymous labels on different
+      cards and explain how their meanings relate in feedback.
     targets:
     - W-081
+    - W-210
     - W-101
     - W-205
     - W-010
@@ -254,6 +265,7 @@ lessons:
         evidence: W-202
         forms:
         - noun:anim:f:v_naz
+        - noun:anim:p:v_naz
       - lemma: син
         evidence: W-158
         forms:
@@ -280,7 +292,8 @@ lessons:
       joins to the vowel. In «п’ю» the hard consonant stays separate and the vowel letter represents
       two sounds. Show the joined and split diagrams, then apply the split cue to «сім’я».
       Keep the typographic apostrophe in learner print. Introduce the child, son and daughter labels in
-      a chosen profile. Show two whole caption choices for the same speaker, such as «мій син» and
+      a chosen profile. Contrast a one-child picture labelled «дитина» with a group labelled «діти».
+      Present these as whole labels. Show two caption choices for the same speaker, such as «мій син» and
       «моя донька», then show the matching your captions. Reuse the speaker arrow from lesson 1.
       Offer the wife label W-240 in a chosen adult spouse profile. Play the word model V-307 and give
       its English cue and photo context from T-306. Keep this label by ear until Ж is acquired.
@@ -354,7 +367,8 @@ lessons:
   - id: a2
     type: quiz
     placement: workbook
-    focus: Select the acquired label matching a person in a fictional family card. Each item has at least
+    focus: Select a label matching a person or group on a fictional family card. Include the one-child
+      and group-photo contrast. Each item has at least
       two plausible printed choices with exactly one contextual key. Keep the two words for a family out
       of the same item. Shuffle the choices and explain the relationship in feedback.
     targets:
@@ -370,6 +384,7 @@ lessons:
     - сім’я
     - родина
     - дитина
+    - діти
     - син
     - донька
     - мама
@@ -428,6 +443,10 @@ lessons:
         evidence: W-239
         forms:
         - noun:anim:m:v_naz
+      - lemma: батько
+        evidence: W-222
+        forms:
+        - noun:anim:m:v_naz
       - lemma: бабуся
         evidence: W-234
         forms:
@@ -438,6 +457,10 @@ lessons:
         - noun:anim:m:v_naz
       - lemma: кіт
         evidence: W-203
+        forms:
+        - noun:anim:m:v_naz
+      - lemma: пес
+        evidence: W-247
         forms:
         - noun:anim:m:v_naz
       - lemma: наш
@@ -466,8 +489,9 @@ lessons:
     kind: teach
     teach: Introduce Б with the brother and grandmother labels. Use T-305 to contrast Б and П.
       Offer the Б recording V-306 for optional replay. Show the printed cues side by side and feel the
-      difference in throat vibration. Teach the
-      sister, grandfather and cat labels. Model the available possessive captions as whole chunks,
+      difference in throat vibration. Teach the sister and grandfather labels. Read «батько» as
+      another label for the father already identified as «тато». Label the pictured dog and cat
+      «пес» and «кіт». Model the available possessive captions as whole chunks,
       including «моя сестра», «твоя сестра», «мій брат» and «твій брат». Mark word stress in the
       sister and grandmother labels using their verified word records and tap their strongest beat.
       Play V-308 and V-309 and combine each recorded word with the familiar grandfather label.
@@ -481,9 +505,11 @@ lessons:
       vocabulary:
       - W-206
       - W-239
+      - W-222
       - W-234
       - W-235
       - W-203
+      - W-247
       - W-013
       - W-014
     uses:
@@ -523,9 +549,11 @@ lessons:
       vocabulary:
       - W-206
       - W-239
+      - W-222
       - W-234
       - W-235
       - W-203
+      - W-247
       - W-013
       - W-014
       - W-081
@@ -558,24 +586,28 @@ lessons:
     targets:
     - W-206
     - W-239
+    - W-222
     - W-234
     - W-235
     - W-203
+    - W-247
     - W-013
     - W-014
     learner_reads: []
   - id: a2
     type: match-up
     placement: workbook
-    focus: Match each acquired relationship or pet label to its profile entry. Distinguish two different
-      relationships in each comparison rather than matching identical strings. Source form sides from
-      word records, with one reason per pair.
+    focus: Match each person or pet label to its profile entry. Keep the two labels for the father
+      in different items and contrast the dog and cat in the same picture. Bind each form to its
+      word record and explain each match.
     targets:
     - W-206
     - W-239
+    - W-222
     - W-234
     - W-235
     - W-203
+    - W-247
     - W-081
     - W-101
     - W-205
@@ -626,10 +658,10 @@ lessons:
       incidental: []
       recycled:
       - W-074
-      - W-245
-      - W-246
       - W-081
+      - W-210
       - W-101
+      - W-222
       - W-205
       - W-010
       - W-011
@@ -642,6 +674,7 @@ lessons:
       - W-234
       - W-235
       - W-203
+      - W-247
   steps:
   - id: s1
     kind: recap
@@ -653,10 +686,10 @@ lessons:
       - G-a1-021
       vocabulary:
       - W-074
-      - W-245
-      - W-246
       - W-081
+      - W-210
       - W-101
+      - W-222
       - W-205
       - W-010
       - W-011
@@ -669,6 +702,7 @@ lessons:
       - W-234
       - W-235
       - W-203
+      - W-247
     evidence:
     - T-301
     - T-303
@@ -686,8 +720,7 @@ lessons:
       instruction_en: Greet your peer. Choose the people or pet to introduce, then say and write two
         short captions using the whole chunks. Ask about one person with the practised question
         contour, then give the matching whole caption with the statement contour. Keep the strongest
-        beat in one practised family word. If your photo includes a doctor, add the occupation reply
-        from the previous module. Swap one whole caption for a different person or speaker. Use
+        beat in one practised family word. Swap one whole caption for a different person or speaker. Use
         the worked mother captions, two caption openings and family heading as your print bank. Adapt
         their patterns to practised family words and point to each person your captions identify.
       response_mode: spoken_or_written

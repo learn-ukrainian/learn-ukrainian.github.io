@@ -3,7 +3,7 @@ module: reading-ukrainian
 level: a1
 sequence: 5
 slug: reading-ukrainian
-version: '12.0'
+version: '13.0'
 title: Алфавіт
 subtitle: Useful labels, complete letter acquisition and handwritten recognition
 focus: Complete the alphabet through useful labels and short exchanges. Decode new combinations of
@@ -23,6 +23,8 @@ changelog:
 - '11.0 (2026-12-01): Bind publisher models for the seven remaining letters and let learners use
   source diagrams and print cues to practise independently.'
 - '12.0 (2026-12-01): Give the closing label and directory task a solo check.'
+- '13.0 (2026-12-01): Compare the digraphs with their voiceless partners after showing
+  how the paired letters spell one sound.'
 arc_ref:
   level: a1
   position: 5
@@ -34,8 +36,8 @@ lessons:
   slug: last-consonants
   title: прапор
   kind: teach
-  job: Read useful culture labels with the remaining seven letters and distinguish the completed voice
-    pairs.
+  job: Read useful culture labels with the remaining seven letters and distinguish two single-letter
+    voice pairs.
   rationale: The full alphabet was an overview at position 2. This lesson now acquires its remaining letters
     through adult museum and community-event labels; pair work is sound practice, not a phonetic taxonomy
     test. English explains the task and the source-grounded model. Spoken rehearsal precedes supported
@@ -82,8 +84,8 @@ lessons:
   - id: s1
     kind: teach
     teach: Connect the seven remaining letters to the publisher models V-402 through V-408 and to their
-      printed forms in T-401. Use the source cues in T-402 and T-403 to compare the sound pairs Ґ/К,
-      Ж/Ш, ДЖ/Ч and ДЗ/Ц. Show which member uses voice and have the learner compare throat vibration.
+      printed forms in T-401. Use the source cues in T-402 and T-403 to compare Ґ/К and Ж/Ш.
+      Show which member uses voice and have the learner compare throat vibration.
       Keep the print cues and worked comparisons visible when the recordings are skipped. Read the
       three source-verified culture labels after the letter practice.
     introduces:
@@ -360,9 +362,10 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Show the joined digraphs using the worked spellings and sound marks in T-402 and T-403.
-      Rehearse the bell, mirror and button labels from the word store. Explain that the alphabet has
-      33 letters and reserve the examples with a prefix boundary for the writer's source notes.
+    teach: Show the two joined digraph sounds with source bars over ДЖ in «ходжу» and ДЗ in «дзиґа».
+      Use these as fixed sound examples from T-402. Then use T-403 to compare the newly joined sounds
+      with Ч and Ц, using a throat-vibration cue and the worked voice key. Rehearse the bell, mirror
+      and button labels from the word store. Keep prefix-boundary examples in the writer's source notes.
     introduces:
       letters: *id007
       grammar: &id008
@@ -405,8 +408,9 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: Trace the digraph on a printed label and compare it with the source diagram for its joined
-      sound. Read the worked bell and mirror labels and point to the letters that form the single sound.
+    focus: Trace each digraph in the fixed examples and use the worked voice key to distinguish it
+      from its voiceless partner. Read the worked bell and mirror labels and point to the two letters
+      that spell one sound.
     targets:
     - W-217
     - W-218

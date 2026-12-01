@@ -5730,7 +5730,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_scope/my-family.yaml",
-      "sha256": "eba0133e373082d48e79ec1561247ce55f76301c159d974a32bd72567c100a8d"
+      "sha256": "b9aea6da0b5adb7cc00db05d57d37310d3e7d01764ca24e764d7f14bad4add6d"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_scope/reading-ukrainian.yaml",
@@ -5770,11 +5770,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml",
-      "sha256": "3edbf64d8509289be8a890d00c9acb7a7c1e9b303f2854f570b54cb3d69920c8"
+      "sha256": "64dfc3d93129ded8ab44a7b9a2f67fd5e5359cdc77077b894c12491b611725f6"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml",
-      "sha256": "83ec0fde022da2a337dcf5f3e049f4667edee9e5d15152632a505a21162a2551"
+      "sha256": "23512211404bafe305578d738bf400d54f4bc2479d5f27fcd52db83e1ef87a61"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml",

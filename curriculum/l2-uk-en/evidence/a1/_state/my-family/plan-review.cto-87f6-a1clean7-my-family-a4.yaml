@@ -1,0 +1,120 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: cto-87f6-a1clean7-my-family-a4
+  attempt_id: cto-87f6-a1clean7-my-family-a4
+  manifest_sha256: 64f0fe1ef99fe5bc7eda98b8cea65f5fe4daf317868de17b1d6b74bc1823fafd
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "16e90d7a5c4fd323db2bf6f68c7ada2705389e6edfc5b776695384952b0dd31f"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-1
+  activities:
+  - F-4
+  evidence_fit: clean
+  standard_and_ulp:
+  - F-2
+  - F-3
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 2
+    step: s1
+    quote: Offer the wife label W-240 in a chosen adult spouse profile.
+  dimension: evidence_gap
+  severity: MAJOR
+  claim: Lesson 2 says it lets learners label 'children or a spouse', but the only
+    spouse label is «дружина» (wife). A learner who wants to caption a husband has
+    no word for it. That breaks the plan's own rationale of avoiding assumptions about
+    household or relationships, and arc r6(g), which asks for adult circles including
+    partner and spouse. The arc r6(a) vocabulary ledger gives «чоловік» to position
+    4. PULS gives it A1 (query_cefr_level rr-667a2b389874e20c7ca3). The ULP family-photo
+    source pairs it with «дружина» in the same exercise (search_text rr-2164e6895b56f021b87e,
+    chunk ulp-1-00-lesson-notes_l0007_w008). The pack's T-306 quote of that chunk
+    stops just before the husband line, and no W-record exists for «чоловік». So the
+    pack builder must add the source row and word record, and the plan should then
+    offer the husband label as a matching oral chunk (it contains Ч, which arrives
+    at position 5), just as it does for «дружина». Also concerns standard_and_ulp
+    (ledger ownership).
+  expected: чоловік Петро
+  evidence:
+    receipt: rr-2164e6895b56f021b87e
+  could_be_a_gate: yes — compare plan core lemmas with ledger entries whose owning_position
+    equals the module position
+- id: F-2
+  status: active
+  locations:
+  - field: objectives
+    quote: Introduce selected people or a pet using supported possessive chunks.
+  dimension: evidence_gap
+  severity: MAJOR
+  claim: Arc r6(a) assigns every ledger entry to one owning position and lists kinship
+    and possession items under position 4. The plan teaches none of мати, батько,
+    діти, чоловік, коханий, кохана, пес, домашня тварина or домашній улюбленець. Because
+    only position 4 owns them, they end up taught nowhere in A1. All are attested
+    in VESUM (verify_words rr-a9763285c217b6b43599, 10/10 found). «діти» is already
+    a form of the W-202 record (дитина), so the plural 'children' needs no new record.
+    The others have no pack records, so the pack builder must add them. Then the plan
+    should either place them as oral or printed chunks or add a lesson; R-02 means
+    there is no lesson cap, so lesson 3 need not be crammed. If any item is meant
+    to move to a later position, that needs an arc revision, not a silent omission.
+  evidence:
+    receipt: rr-a9763285c217b6b43599
+  could_be_a_gate: yes — list ledger entries with owning_position 4 that no position-4
+    plan introduces
+- id: F-3
+  status: active
+  locations: []
+  scope:
+    lesson: 3
+  dimension: plan_defect
+  severity: MAJOR
+  claim: The arc's system-or-chunk table places the genitive chunk «у мене є» ('I
+    have') at position 4, alongside 34, 36 and 39. Arc r6(c) also moves OHO's 'У мене
+    є...' possession prerequisite into positions 2–6, and position 4 is the possession
+    module. No lesson introduces or uses it, so learners cannot say they have a brother,
+    sister, child or pet, which is the most natural family-photo sentence. The ULP
+    chunk already cited as T-306 contains the model (search_text rr-2164e6895b56f021b87e,
+    chunk ulp-1-00-lesson-notes_l0007_w008), and every letter of «у мене є» is acquired
+    by lesson 1. Add it as an unanalysed whole chunk with a sibling or pet label,
+    without case analysis, as the table requires.
+  expected: У мене є дві внучки і три внуки.
+  evidence:
+    receipt: rr-2164e6895b56f021b87e
+  could_be_a_gate: yes — check that each chunk-table row listing this position is
+    used in some step
+- id: F-4
+  status: active
+  locations:
+  - lesson: 4
+    step: s1
+    quote: If your photo includes a doctor, add the occupation reply from the previous
+      module.
+  dimension: recap
+  severity: MAJOR
+  claim: The recap tells learners to add 'the occupation reply from the previous module'
+    about a person in their photo. Position 3 (who-am-i, lesson 1) modelled only the
+    first-person replies «Я лікар» and «Я лікарка». Used about someone in the photo,
+    that reply says the speaker is the doctor. Saying it correctly needs a nominal
+    sentence of the form 'caption — occupation', which the ULP notes show as a separate
+    pattern (search_text rr-2164e6895b56f021b87e, chunk ulp-1-00-lesson-notes_l0011_w007).
+    No earlier step teaches or practises that pattern, and no success criterion checks
+    it. This is an untaught construction inside a recap, which the A1 practical-recap
+    rule rejects. Either remove the clause, or model and practise a «моя мама — лікарка»
+    style caption in an earlier teaching step and add a matching criterion.
+  expected: Мій брат — програміст.
+  evidence:
+    receipt: rr-2164e6895b56f021b87e
+  could_be_a_gate: 'no'
