@@ -3,11 +3,11 @@ module: things-have-gender
 level: a1
 sequence: 8
 slug: things-have-gender
-version: '2.0'
+version: '3.0'
 title: Рід іменників
 subtitle: Familiar belongings, noun gender and the complete singular possessive set
 focus: Identify familiar belongings using noun gender and the complete singular possessive set, including
-  наш, ваш, їхній Adult or teen situations retain English support. Private-book wording is not teaching
+  наш, ваш, їхній. Adult or teen situations retain English support. Private-book wording is not teaching
   material. Unresolved formula ids remain withheld from teaching and scoring.
 objectives:
 - Identify familiar belongings with sourced masculine, feminine and neuter singular noun classes.
@@ -24,6 +24,7 @@ changelog:
   no lesson builds.'
 - '2.0 (2026-12-01): Recycle the two fixed oral possessives from position 4 in the existing
   systematic singular-agreement lesson.'
+- '3.0 (2026-12-01): Give the shared-space task a worked solo route and purpose-specific listening cues.'
 arc_ref:
   level: a1
   position: 8
@@ -164,8 +165,7 @@ lessons:
     learner_reads: []
   videos:
   - evidence: V-701
-    use: 'Lesson 1 s1: supported listening with the complete collected video visibly playing. Listen for
-      the lesson situation, then rehearse with the teacher. The video is not a bounded word-level model.'
+    use: Listen for familiar object names, then use the labelled picture to check the words you recognise.
   practice:
     vocabulary: core
     stress: []
@@ -344,8 +344,7 @@ lessons:
     - твоє вікно
   videos:
   - evidence: V-702
-    use: 'Lesson 2 s1: supported listening with the complete collected video visibly playing. Listen for
-      the lesson situation, then rehearse with the teacher. The video is not a bounded word-level model.'
+    use: Notice who owns an item, then use the worked labels to say which things are mine or yours.
   practice:
     vocabulary: core
     stress: []
@@ -504,8 +503,7 @@ lessons:
     learner_reads: []
   videos:
   - evidence: V-702
-    use: 'Lesson 3 s1: supported listening with the complete collected video visibly playing. Listen for
-      the lesson situation, then rehearse with the teacher. The video is not a bounded word-level model.'
+    use: Listen for possessive words you recognise, then use the picture to identify shared belongings.
   practice:
     vocabulary: core
     stress: []
@@ -764,11 +762,9 @@ lessons:
     - її вікно
   videos:
   - evidence: V-701
-    use: 'Lesson 4 s1: supported listening with the complete collected video visibly playing. Listen for
-      the lesson situation, then rehearse with the teacher. The video is not a bounded word-level model.'
+    use: Revisit familiar object names before comparing labels for two owners.
   - evidence: V-702
-    use: 'Lesson 4 s1: supported listening with the complete collected video visibly playing. Listen for
-      the lesson situation, then rehearse with the teacher. The video is not a bounded word-level model.'
+    use: Listen for familiar ownership words, then compare the worked labels for his and her belongings.
   practice:
     vocabulary: core
     stress: []
@@ -776,7 +772,7 @@ lessons:
     - a2
 - n: 5
   slug: our-shared-space
-  title: їхній
+  title: Return things to their owners
   kind: recap
   job: Identify and label familiar belongings for the people sharing a space.
   rationale: Use acquired language to accomplish a chosen adult purpose. The learner makes meaningful
@@ -853,20 +849,20 @@ lessons:
     task:
       id: our-shared-space-task
       action: personalize
-      context_en: You and other adults share a work or study space. Choose a set of acquired objects and
-        decide which belong to you, your partner, another person or a group.
-      instruction_en: Read a partner’s acquired labels and return the objects to the intended owners.
-        Create your own spoken or written labels for selected singular belongings. Change an owner and
-        a noun, then adapt the labels. Include an invariant his/her label and an agreeing possessive label,
-        and explain the choice using the noun’s sourced gender. Use the other acquired possessive families
-        as needed for your chosen people.
+      context_en: You and other adults share a work or study space. Choose familiar objects and assign
+        them to yourself, another person or a group.
+      instruction_en: Use the worked label cards to place pictured items by their owners. Check the
+        placements against the owner key. Create your own spoken or written labels for selected singular
+        belongings. Change an owner and a noun, then adapt the labels. Include a his or her label and
+        an agreeing possessive label. Compare both to the worked labels to explain what changes with
+        the noun’s gender.
       response_mode: spoken_or_written
       success_criteria_en:
       - The noun labels identify the intended familiar objects.
       - The possessive meaning identifies the intended owner.
       - Agreeing possessives match the possessed singular noun’s sourced gender.
       - His and her keep their form when the noun gender changes.
-      - The partner can act on the labels to return an object.
+      - The labels place the familiar objects with the owners shown on the key.
       - The changed owner and noun lead to a newly chosen label rather than a copied model.
       learner_reads:
       - ref: T-702
@@ -890,8 +886,7 @@ lessons:
   activities: []
   videos:
   - evidence: V-701
-    use: 'Lesson 5 s1: revisit the collected whole visible video as familiar listening before the practical
-      task. No new inventory is acquired or tested from it.'
+    use: Revisit the object video as an optional warm-up before you return the items.
   practice:
     vocabulary: core
     stress: []

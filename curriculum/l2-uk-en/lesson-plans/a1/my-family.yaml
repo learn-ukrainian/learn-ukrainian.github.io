@@ -3,7 +3,7 @@ module: my-family
 level: a1
 sequence: 4
 slug: my-family
-version: '4.0'
+version: '5.0'
 title: родина
 subtitle: Family photo captions, five new letters, the apostrophe and the b/p sound pair
 focus: Introduce people in a chosen family photo or equivalent using supported possessive phrases.
@@ -27,6 +27,8 @@ changelog:
   familiar pairs, and model the photo question and its reply.'
 - '4.0 (2026-12-01): Add a sourced spouse caption and the two whole oral possessive chunks
   before their agreement lesson in position 8.'
+- '5.0 (2026-12-01): Contrast joined and separate pronunciation, and align the worked
+  replies, replay cues and recap print with their activities.'
 arc_ref:
   level: a1
   position: 4
@@ -103,8 +105,9 @@ lessons:
       speaker pairs from the patterns in T-303 and T-304. Model «моя мама» and «твоя мама» for the
       mother, «мій тато» and «твій тато» for the father. Use the speaker arrow on the caption card
       to choose a whole label. Ask «Твоя мама?» with the familiar question contour and answer
-      «Так, моя мама.» with the statement contour. Replay and say both turns with the visible contour
-      cues. Save the agreement explanation for position 8.
+      «Так, моя мама.» with the statement contour. Show a wrong guess on the same photo,
+      «Твій тато?» and the short reply «Ні.» before showing the correct caption. Say the question
+      and both possible replies with the visible contour cues. Save agreement for position 8.
     introduces:
       letters: *id001
       grammar:
@@ -209,13 +212,13 @@ lessons:
   - evidence: V-301
     use: Optional whole-video exposure to the lesson situation.
   - evidence: V-302
-    use: Optional replay of Й before matching the capital and small forms.
+    use: Replay Й to hear its sound before choosing the count in the worked word.
   - evidence: V-303
     use: Optional replay of Ї to hear its two sounds.
   - evidence: V-304
-    use: Optional replay of Ю before matching the capital and small forms.
+    use: Replay Ю to hear its two sounds before the word examples.
   - evidence: V-305
-    use: Optional replay of Є before matching the capital and small forms.
+    use: Replay Є to hear its two sounds before the word examples.
   practice:
     vocabulary: core
     stress: []
@@ -273,12 +276,14 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Use the exact family-word spelling in T-301 to connect the apostrophe with separate pronunciation.
+    teach: Use «пюре» and «п’ю» from T-307 as fixed sound examples. In «пюре» the soft consonant
+      joins to the vowel. In «п’ю» the hard consonant stays separate and the vowel letter represents
+      two sounds. Show the joined and split diagrams, then apply the split cue to «сім’я».
       Keep the typographic apostrophe in learner print. Introduce the child, son and daughter labels in
       a chosen profile. Show two whole caption choices for the same speaker, such as «мій син» and
       «моя донька», then show the matching your captions. Reuse the speaker arrow from lesson 1.
       Offer the wife label W-240 in a chosen adult spouse profile. Play the word model V-307 and give
-      its English cue and photo context from T-306. Keep this label by ear until Ж and Ш are acquired.
+      its English cue and photo context from T-306. Keep this label by ear until Ж is acquired.
       Practise picking a whole caption from the card.
     introduces:
       letters: *id004
@@ -303,6 +308,7 @@ lessons:
     - T-303
     - T-304
     - T-306
+    - T-307
     - V-301
     - V-307
     practice:
@@ -362,6 +368,7 @@ lessons:
     learner_reads: []
     options:
     - сім’я
+    - родина
     - дитина
     - син
     - донька
@@ -370,17 +377,22 @@ lessons:
   - id: a3
     type: quiz
     placement: workbook
-    focus: Show the acquired letters of the family word as separate tiles. Choose the gap that needs
-      the apostrophe. In feedback, assemble the correct word and point to the separate pronunciation
-      marked by the apostrophe. Use the worked print cue for self-study.
+    focus: Match each of the two T-307 sound examples to its joined or separate diagram. Explain
+      in feedback what the apostrophe changes before Ю. Then show the letters of the family word as
+      tiles with the apostrophe misplaced. Select the repair, assemble the word in its correct order,
+      and check the gap against the split pronunciation diagram.
     targets:
     - W-138
-    learner_reads: []
+    learner_reads:
+    - ref: T-307
+      words:
+      - пюре
+      - п’ю
+      - сім’я
     options: []
   videos:
   - evidence: V-301
-    use: 'Lesson 2 s1: supported listening with the complete collected video visibly playing. Listen for
-      the lesson situation, then rehearse with the teacher. The video is not a bounded word-level model.'
+    use: Listen for familiar family words, then build labels for the worked photo.
   practice:
     vocabulary: core
     stress: []
@@ -661,6 +673,8 @@ lessons:
     - T-301
     - T-303
     - T-304
+    - T-307
+    - T-308
     - V-301
     practice: []
     needs: []
@@ -673,25 +687,32 @@ lessons:
         short captions using the whole chunks. Ask about one person with the practised question
         contour, then give the matching whole caption with the statement contour. Keep the strongest
         beat in one practised family word. If your photo includes a doctor, add the occupation reply
-        from the previous module. Swap one whole caption for a different person or speaker. In self-study,
-        compare your captions with the visible label bank and point to each person they identify.
+        from the previous module. Swap one whole caption for a different person or speaker. Use
+        the worked mother captions, two caption openings and family heading as your print bank. Adapt
+        their patterns to practised family words and point to each person your captions identify.
       response_mode: spoken_or_written
       success_criteria_en:
       - The chosen labels identify the intended people or pet.
       - The possessive-label chunks match the intended speaker and recipient.
       - The chosen family word uses its practised strong beat and the question and reply use their modelled contours.
-      - The written captions match the label bank, including the apostrophe if the family word is used.
+      - The written captions follow the worked models, including the apostrophe if you use the family heading.
       learner_reads:
+      - ref: T-307
+        words:
+        - сім’я
       - ref: T-303
         words:
         - твоя мама
         - моя мама
+      - ref: T-308
+        words:
+        - мій
+        - твій
   consolidation: []
   activities: []
   videos:
   - evidence: V-301
-    use: 'Lesson 4 s1: revisit the collected whole visible video as familiar listening before the practical
-      task. No new inventory is acquired or tested from it.'
+    use: Revisit familiar family words as an optional warm-up before you make your captions.
   practice:
     vocabulary: core
     stress: []

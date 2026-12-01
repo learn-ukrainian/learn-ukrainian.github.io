@@ -3,7 +3,7 @@ module: reading-ukrainian
 level: a1
 sequence: 5
 slug: reading-ukrainian
-version: '11.0'
+version: '12.0'
 title: Алфавіт
 subtitle: Useful labels, complete letter acquisition and handwritten recognition
 focus: Complete the alphabet through useful labels and short exchanges. Decode new combinations of
@@ -22,6 +22,7 @@ changelog:
   no lesson builds.'
 - '11.0 (2026-12-01): Bind publisher models for the seven remaining letters and let learners use
   source diagrams and print cues to practise independently.'
+- '12.0 (2026-12-01): Give the closing label and directory task a solo check.'
 arc_ref:
   level: a1
   position: 5
@@ -662,13 +663,14 @@ lessons:
       action: personalize
       context_en: You are preparing name badges and labels for a community event. Choose a sourced persona
         or your own name with the alphabet reference available.
-      instruction_en: Choose useful labels, read them to a partner and place them next to the intended
-        objects. Find a chosen name in an alphabetised mini-directory, match its printed and handwritten
-        versions, and write the supported name and surname for a badge. Use the acquired proper-name and
-        derived-word examples to check initial capitals. Explain which label you chose for your event.
+      instruction_en: Choose useful labels, read them aloud and place them next to the intended objects.
+        Check the placements against the worked label key. Find a chosen name in an alphabetised
+        mini-directory, match its printed and handwritten versions, and write the supported name and
+        surname for a badge. Compare your entry with the two versions and use the worked proper-name
+        and derived-word examples to check capitals. Explain which label you chose for your event.
       response_mode: spoken_or_written
       success_criteria_en:
-      - A partner can identify the selected objects from the labels.
+      - The selected labels identify the objects shown in the worked key.
       - The chosen name can be found by alphabet order and spelled with letter names.
       - The printed and handwritten entries identify the same person.
       - The supported name and surname keep their capitals.
@@ -684,8 +686,7 @@ lessons:
   activities: []
   videos:
   - evidence: V-401
-    use: 'Lesson 5 s1: revisit the collected whole visible video as familiar listening before the practical
-      task. No new inventory is acquired or tested from it.'
+    use: Revisit the alphabet video as an optional warm-up before you look up your name.
   practice:
     vocabulary: core
     stress: []

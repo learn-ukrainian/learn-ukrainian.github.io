@@ -55,6 +55,23 @@ texts:
     last_words: Е) Це (ваш, ваша, ваше) дружина?
   supports: Gives the adult spouse label and the photo context for the fixed oral our-grandfather
     chunk. The source choices and the agreement explanation are reserved for later study.
+- id: T-307
+  source:
+    table: textbooks
+    chunk_id: 5-klas-ukrmova-avramenko-2022_s0133
+  span:
+    first_words: Апостроф позначає роздільну вимову твердих приголосних із такими
+    last_words: п, в, м, ф б’єш, п’ю, в’ялий, сім’я, солов’ї
+  supports: Gives the joined and split examples for the apostrophe exercise and the attested family
+    heading for the closing label bank.
+- id: T-308
+  source:
+    table: textbooks
+    chunk_id: 6-klas-ukrmova-litvinova-2023_s0264
+  span:
+    first_words: Особові Присвійні Особові Присвійні я мій, моя, моє,
+    last_words: ти твій, твоя, твоє, твої ви ваш, ваша, ваше, ваші
+  supports: Gives the two practised caption openings selected for the closing label bank.
 videos:
 - id: V-301
   url: https://www.youtube.com/watch?v=LARvKb7D38M

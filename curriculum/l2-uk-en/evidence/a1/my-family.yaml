@@ -1,5 +1,5 @@
 built_with:
-  mcp_commit: 0899d1fb7e2b5a390702275db9f37769ac6bb1f4
+  mcp_commit: d5538c71dbf5fe87dcc9afef449c2882b71d14f0
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
   sources_db: 61b4a5742e2db8e17ee36a27e4ed83d8e2e20eab2cf3c5c25c8b586fb470936e
@@ -407,6 +407,61 @@ texts:
     section_id: null
   supports: Gives the adult spouse label and the photo context for the fixed oral our-grandfather chunk. The source choices
     and the agreement explanation are reserved for later study.
+- id: T-307
+  quote: 'Апостроф позначає роздільну вимову твердих приголосних із такими
+
+    звукосполученнями: [йа], [йу], [йе], [йі] (на письмі — букви я, ю, є, ї).
+
+    Порівняйте пари слів: бюро — б’ю, пюре — п’ю, свято — зв’язок.
+
+    бур’ян [бурйан], подвір’я,
+
+    пір’їна
+
+    Апостроф пишемо перед я, ю, є, ї
+
+    після б, п, в, м, ф б’єш, п’ю, в’ялий, сім’я, солов’ї'
+  sha256: 601024a43bd5c416e2e8f549d01b2197c8faf8abc176bbd5980d987ef353b92b
+  source:
+    author: avramenko
+    chunk_id: 5-klas-ukrmova-avramenko-2022_s0133
+    file: 5-klas-ukrmova-avramenko-2022
+    grade: '5'
+    kind: textbook
+    page: 131
+    row_sha256: d241a7f71b8484e12c267c59bfb37923824eb28cd4cbd18a08514b1bc2d1ea70
+    section_id: 26309
+  supports: Gives the joined and split examples for the apostrophe exercise and the attested family heading for the closing
+    label bank.
+- id: T-308
+  quote: 'Особові Присвійні Особові Присвійні
+
+    я
+
+    мій, моя, моє,
+
+    мої ми
+
+    наш, наша,
+
+    наше, наші
+
+    ти твій, твоя,
+
+    твоє, твої ви ваш, ваша,
+
+    ваше, ваші'
+  sha256: 8cfadae57b44433cdc03095fabaaab261d09c2ff5ea8da220efe4409c52b63e5
+  source:
+    author: litvinova
+    chunk_id: 6-klas-ukrmova-litvinova-2023_s0264
+    file: 6-klas-ukrmova-litvinova-2023
+    grade: '6'
+    kind: textbook
+    page: 259
+    row_sha256: c653fb04229d2fd59ea794f4c08ce56b289aac316750276512d7c845d6bcb621
+    section_id: 47460
+  supports: Gives the two practised caption openings selected for the closing label bank.
 videos:
 - channel: VERBA SCHOOL
   checked:

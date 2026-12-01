@@ -5770,11 +5770,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml",
-      "sha256": "683c3aa8dfb6586428bd37072e49da352370db26aa44e96889514c0547a2947b"
+      "sha256": "3edbf64d8509289be8a890d00c9acb7a7c1e9b303f2854f570b54cb3d69920c8"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml",
-      "sha256": "504d2018a22f50f98240065b9919331f99c5422a0b132f0f7774447103d1710c"
+      "sha256": "83ec0fde022da2a337dcf5f3e049f4667edee9e5d15152632a505a21162a2551"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml",
@@ -5786,7 +5786,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/things-have-gender.yaml",
-      "sha256": "37d3ae7ab275a1ca01cae02354c7c9b0ee7470559753aeddf6182621e704e4f7"
+      "sha256": "829cda3d569a824871213fedece33bd0d56abb799bb38b685be47bee2111f7ef"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml",
