@@ -2270,3 +2270,60 @@
   id: W-312
   lemma: Аргентина
   pos: noun
+- allocated_at_build: 2662d4fdf12fafed0732afdc32b2b443630577c933643b9d9d87faeef093fa25
+  entry:
+    entry_id: 176931
+    source: vesum
+  id: W-313
+  lemma: коханий
+  pos: noun
+- allocated_at_build: 2662d4fdf12fafed0732afdc32b2b443630577c933643b9d9d87faeef093fa25
+  entry:
+    entry_id: 176921
+    source: vesum
+  id: W-314
+  lemma: кохана
+  pos: noun
+- allocated_at_build: 2662d4fdf12fafed0732afdc32b2b443630577c933643b9d9d87faeef093fa25
+  entry:
+    entry_id: 101300
+    source: vesum
+  id: W-315
+  lemma: домашній
+  pos: adj
+- allocated_at_build: 2662d4fdf12fafed0732afdc32b2b443630577c933643b9d9d87faeef093fa25
+  entry:
+    entry_id: 382373
+    source: vesum
+  id: W-316
+  lemma: тварина
+  pos: noun
+- allocated_at_build: 2662d4fdf12fafed0732afdc32b2b443630577c933643b9d9d87faeef093fa25
+  entry:
+    entry_id: 398287
+    source: vesum
+  id: W-317
+  lemma: улюбленець
+  pos: noun
+- allocated_at_build: 2662d4fdf12fafed0732afdc32b2b443630577c933643b9d9d87faeef093fa25
+  entry:
+    source: formula
+  id: W-318
+  kind: formula
+  parts:
+  - form: домашня
+    word: W-315
+  - form: тварина
+    word: W-316
+  text: домашня тварина
+- allocated_at_build: 2662d4fdf12fafed0732afdc32b2b443630577c933643b9d9d87faeef093fa25
+  entry:
+    source: formula
+  id: W-319
+  kind: formula
+  parts:
+  - form: домашній
+    word: W-315
+  - form: улюбленець
+    word: W-317
+  text: домашній улюбленець

@@ -1,8 +1,8 @@
 built_with:
-  mcp_commit: d5538c71dbf5fe87dcc9afef449c2882b71d14f0
+  mcp_commit: 6d32ad1a8a657e2537da788e267f985b53322abf
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: 61b4a5742e2db8e17ee36a27e4ed83d8e2e20eab2cf3c5c25c8b586fb470936e
+  sources_db: 67a7458d720342e0ca0f69b71150c8bb0c5b8d34529c69f6b90ae7de25cf4058
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
   trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
@@ -462,6 +462,59 @@ texts:
     row_sha256: c653fb04229d2fd59ea794f4c08ce56b289aac316750276512d7c845d6bcb621
     section_id: 47460
   supports: Gives the two practised caption openings selected for the closing label bank.
+- id: T-309
+  quote: 'У мене є брошка, нічого особливого, можна сказати, непри-
+
+    мітна.'
+  sha256: a10a0593d380d13c7d6f511a8e5a6fcd3c3cbc36c7749260b8476957bd53c066
+  source:
+    author: golub
+    chunk_id: 5-klas-ukrmova-golub-2022_s0136
+    file: 5-klas-ukrmova-golub-2022
+    grade: '5'
+    kind: textbook
+    page: 137
+    row_sha256: 75383f1e3c6ae1ab7f31565744477a7326a729b3ffbe00448f6d8ae5c40381ab
+    section_id: 26522
+  supports: A public example of the fixed possession opening, used without a case lesson.
+- id: T-310
+  quote: '3. Особа, у якої залишена бездоглядна домашня тварина, відповідає за її заги-
+
+    бель або пошкодження в межах її вартості лише в разі свого умислу або грубої
+
+    необережності.'
+  sha256: dacb9965707d5f6927788ce5e2354302fc20b09c055c6058799413dbcdc77b65
+  source:
+    author: narovlianskyi
+    chunk_id: 11-klas-pravoznavstvo-narovlianskyi-2019_s0193
+    file: 11-klas-pravoznavstvo-narovlianskyi-2019
+    grade: '11'
+    kind: textbook
+    page: 125
+    row_sha256: 5faae5c51b445275ec23276241414214c5241d4d560f10094aee493a700d4eb5
+    section_id: 42549
+  supports: Attests the singular domestic-animal label. The surrounding legal prose is source context.
+- id: T-311
+  quote: 'анкета «мій домашній улюбленець»
+
+    запитання відповіді
+
+    1. Яка тварина живе
+
+    Собака
+
+    в тебе або у твоїх рідних?'
+  sha256: b949683804cc64cfff2454bc930ab0d8d1314f2b45e2d4735cc4de0703a505fa
+  source:
+    author: bolshakova
+    chunk_id: 2-klas-ukrmova-bolshakova-2019-2_s0031
+    file: 2-klas-ukrmova-bolshakova-2019-2
+    grade: '2'
+    kind: textbook
+    page: 31
+    row_sha256: 1ab3e88579b6a620d34fecd84fa89147412b1445673c4ecd4470cf728666c546
+    section_id: 46867
+  supports: Attests the singular pet label in a worked pet profile.
 videos:
 - channel: VERBA SCHOOL
   checked:
@@ -595,3 +648,17 @@ videos:
     - W-014
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/63_vash.mp3
   use: Listen to the word for your and combine it with the grandfather label when speaking to the family.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-01'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/67_cholovik.mp3
+    http_status: 200
+  id: V-310
+  models:
+    letters: []
+    segment: 0–1.074762
+    words:
+    - W-233
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/67_cholovik.mp3
+  use: Listen to the word for husband and choose the matching photo cue.

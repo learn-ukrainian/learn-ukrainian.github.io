@@ -276,3 +276,21 @@ words:
     pos: noun
   want: new
   note: "Fixed expression; gloss only from the validated public formula-row binding. Unbound expressions remain withheld in pilot-r6-unresolved-formulas.yaml."
+- kind: formula
+  text: домашня тварина
+  parts:
+  - lemma: домашній
+    pos: adj
+  - lemma: тварина
+    pos: noun
+  want: new
+  note: Fixed pet label with an attested phrase meaning.
+- kind: formula
+  text: домашній улюбленець
+  parts:
+  - lemma: домашній
+    pos: adj
+  - lemma: улюбленець
+    pos: noun
+  want: new
+  note: Fixed pet label with an attested phrase meaning.

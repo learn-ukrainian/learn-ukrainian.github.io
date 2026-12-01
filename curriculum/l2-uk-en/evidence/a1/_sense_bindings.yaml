@@ -1295,6 +1295,17 @@ bindings:
   span_index: 0
   table: dmklinger_uk_en
   word: W-300
+- attestation:
+    evidence_id: textbook:5-klas-ukrmova-golub-2022_s0136
+    gloss: I have...
+    pack: my-family
+    quote: У мене є брошка
+    row_sha256: 75383f1e3c6ae1ab7f31565744477a7326a729b3ffbe00448f6d8ae5c40381ab
+    text_id: T-309
+  definition_sha256: 0d37c84154bc0177f6e0482b60eeef640c9840e9dedce3e6f568ef2d7a0e0ea7
+  method: formula_row.v1
+  receipt_sha256: f7d4f082b134123bf376a9ebd17a660eb86a9ece654cb58d68e796ef5f54850a
+  word: W-301
 - atom_index: 0
   candidates_sha256: 85ecec0993093d638c48ba4f8ffa4c3c41aa689c9fc366ffc5cb71ce20cf80c2
   definition_sha256: 2c24d058910e42c396fa9d05e17076be5f62c5803964c24f34e682171c835669
@@ -1351,6 +1362,28 @@ bindings:
   meaning: Ukrainian
   method: ohoiko_reference
   word: W-311
+- attestation:
+    evidence_id: textbook:11-klas-pravoznavstvo-narovlianskyi-2019_s0193
+    gloss: domestic animal
+    pack: my-family
+    quote: домашня тварина
+    row_sha256: 5faae5c51b445275ec23276241414214c5241d4d560f10094aee493a700d4eb5
+    text_id: T-310
+  definition_sha256: 2811f7a43ad5c01951d2f668ecda903c5867dd76b80c7fbf83e1ff52b7e7897b
+  method: formula_row.v1
+  receipt_sha256: 598a207c6b4d091476b2ff601c63dec2b89f6db78fe15f72ba2fd5849e0fa7bf
+  word: W-318
+- attestation:
+    evidence_id: textbook:2-klas-ukrmova-bolshakova-2019-2_s0031
+    gloss: pet
+    pack: my-family
+    quote: домашній улюбленець
+    row_sha256: 1ab3e88579b6a620d34fecd84fa89147412b1445673c4ecd4470cf728666c546
+    text_id: T-311
+  definition_sha256: 788b7c2d943616064289fe4dd90b8a26ac50f00ab8584aa36f7b9a88ce5b2987
+  method: formula_row.v1
+  receipt_sha256: 28ae7963902606e57b79482d226eb3b5e63a2c63154c3bc1ca9d611e556aa7c4
+  word: W-319
 bindings_schema: 1
 level: a1
 matcher: reference_sense_v1

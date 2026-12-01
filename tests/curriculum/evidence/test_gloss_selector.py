@@ -186,7 +186,12 @@ def a1_formula_sources(a1_source_capture):
     _, captured = a1_source_capture
     api = Mock(spec=sources.Sources)
     api.resolve_evidence_ids.return_value = SimpleNamespace(raw={"vts:472": [captured["W-294"]["attestation_row"]]})
-    api.get_textbook_chunk.return_value = captured["W-298"]["attestation_row"]
+    textbook_rows = {
+        row["chunk_id"]: row
+        for record in captured.values()
+        if (row := record.get("attestation_row")) and "chunk_id" in row
+    }
+    api.get_textbook_chunk.side_effect = textbook_rows.get
     return api
 
 
@@ -271,7 +276,7 @@ def test_all_records_are_glossed_unless_no_source_row_aligns(a1_source_capture, 
             assert rows or not aligned, (word["id"], result.reason)
         assert result.reason != codes.GLOSS_SENSE_UNRESOLVED
     assert len(withheld) <= 28
-    assert withheld_formulas == {"W-297", "W-299", "W-301", "W-302", "W-307", "W-308", "W-309"}
+    assert withheld_formulas == {"W-297", "W-299", "W-302", "W-307", "W-308", "W-309"}
 
 
 @pytest.mark.parametrize("provider", ["dmk", "kaikki"])

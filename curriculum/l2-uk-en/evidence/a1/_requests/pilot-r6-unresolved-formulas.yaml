@@ -15,11 +15,6 @@ items:
   status: unresolved
   required: Sources-backed bilingual formula sense and citation, selected through the word-store tools
   use: withheld pending verification
-- id: W-301
-  text: У мене є...
-  status: unresolved
-  required: Sources-backed bilingual formula sense and citation, selected through the word-store tools
-  use: withheld pending verification
 - id: W-302
   text: Що нового?
   status: unresolved
