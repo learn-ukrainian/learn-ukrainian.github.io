@@ -185,6 +185,7 @@ def resolve_reviewer_identity(task_id: str, tasks_dir: Path) -> dict[str, str]:
 PROMPT_SHA_PLACEHOLDER = "<prompt_sha256>"
 #: The replaceable line: the value is exactly the placeholder, double-quoted, single-quoted or bare (#13530).
 _PLACEHOLDER_LINE = re.compile(r"""^(?P<key>[ \t]+prompt_sha256:[ \t]*)(?P<q>["']?)<prompt_sha256>(?P=q)[ \t]*$""")
+_YAML_STR = "tag:yaml.org,2002:str"
 HEX64 = re.compile(r"[0-9a-f]{64}")
 
 
@@ -236,25 +237,35 @@ def rendered_prompt_sha256(
 
 
 def _one_reviewer_prompt_sha256_key(root: yaml.Node | None) -> bool:
-    """Whether the composed document has one top-level ``reviewer`` mapping with one ``prompt_sha256`` key, no merge."""
+    """Whether the document's top level and its one ``reviewer`` mapping hold one ``prompt_sha256`` key between them.
 
-    def keyed(node: yaml.MappingNode, name: str) -> list[yaml.Node]:
-        return [v for k, v in node.value if isinstance(k, yaml.ScalarNode) and k.value == name]
+    Every key of both mappings must be a plain string scalar: a ``<<`` merge or a key under another tag (``!!binary``)
+    can carry a second ``reviewer`` or ``prompt_sha256`` that ``safe_load`` flattens away or another parser reads.
+    """
 
-    if not isinstance(root, yaml.MappingNode):
+    def entries(node: yaml.Node | None) -> dict[str, list[yaml.Node]] | None:
+        if not isinstance(node, yaml.MappingNode):
+            return None
+        found: dict[str, list[yaml.Node]] = {}
+        for key, value in node.value:
+            if not (isinstance(key, yaml.ScalarNode) and key.tag == _YAML_STR):
+                return None
+            found.setdefault(key.value, []).append(value)
+        return found
+
+    top = entries(root)
+    if top is None or len(top.get("reviewer", [])) != 1:
         return False
-    reviewers = keyed(root, "reviewer")
-    if len(reviewers) != 1 or not isinstance(reviewers[0], yaml.MappingNode):
-        return False
-    merges = [k for k, _ in reviewers[0].value if k.tag == "tag:yaml.org,2002:merge"]
-    return not merges and len(keyed(reviewers[0], "prompt_sha256")) == 1
+    reviewer = entries(top["reviewer"][0])
+    return reviewer is not None and len(reviewer.get("prompt_sha256", [])) == 1
 
 
 def attest_prompt_sha256(data: bytes, attested: str | None) -> bytes:
     """Fill ``reviewer.prompt_sha256`` when, and only when, the seat left the template placeholder there.
 
-    The document must hold one ``reviewer`` mapping with one ``prompt_sha256`` key (in any YAML spelling) and no
-    merge key, so no parser can read another value. Only the one line inside that mapping whose value is exactly
+    The document must hold one ``reviewer`` mapping with one ``prompt_sha256`` key (in any YAML spelling), and only
+    plain string keys at both levels, so no parser can read another value; bytes that are not UTF-8 are not
+    replaced. Only the one line inside that mapping whose value is exactly
     the placeholder (matching quotes or none) is touched, and the result must differ from the original in that one
     field alone; otherwise (or with no attested hash) the bytes are returned unchanged for the validator to judge.
     """
@@ -270,10 +281,10 @@ def attest_prompt_sha256(data: bytes, attested: str | None) -> bytes:
         return data
     if not _one_reviewer_prompt_sha256_key(root):
         return data
-    lines = data.decode("utf-8").split("\n")
     try:
+        lines = data.decode("utf-8").split("\n")
         head = lines.index("reviewer:")
-    except ValueError:
+    except (UnicodeDecodeError, ValueError):
         return data
     end = next((i for i in range(head + 1, len(lines)) if lines[i] and not lines[i][0].isspace()), len(lines))
     found = [(i, m) for i in range(head + 1, end) if (m := _PLACEHOLDER_LINE.match(lines[i]))]

@@ -1906,6 +1906,19 @@ _REAL = "ef" * 32
             "reviewer:\n  prompt_sha256: <prompt_sha256>\nreviewer:\n  prompt_sha256: <prompt_sha256>\n",
             id="second-reviewer-mapping",
         ),
+        pytest.param(
+            f'reviewer:\n  prompt_sha256: <prompt_sha256>\n<<:\n  reviewer:\n    prompt_sha256: "{_REAL}"\n',
+            id="second-reviewer-merged-at-top",
+        ),
+        pytest.param(
+            f"reviewer:\n  !!binary cHJvbXB0X3NoYTI1Ng==: {_REAL}\n  prompt_sha256: <prompt_sha256>\n",
+            id="second-key-binary-tag",
+        ),
+        pytest.param(
+            f"!!binary cmV2aWV3ZXI=:\n  prompt_sha256: {_REAL}\nreviewer:\n  prompt_sha256: <prompt_sha256>\n",
+            id="second-reviewer-binary-tag",
+        ),
+        pytest.param("reviewer:\n  prompt_sha256: <prompt_sha256>\n".encode("utf-16"), id="not-utf-8"),
         pytest.param("reviewer:\n  model: m\nprompt_sha256: <prompt_sha256>\n", id="outside-reviewer-top-level"),
         pytest.param(
             "reviewer:\n  model: m\nchecks:\n  prompt_sha256: <prompt_sha256>\n", id="outside-reviewer-other-map"
@@ -1917,9 +1930,9 @@ _REAL = "ef" * 32
         pytest.param(f"reviewer:\n  prompt_sha256: '{_REAL}'\n", id="real-digest-quoted"),
     ],
 )
-def test_a_placeholder_that_is_not_the_single_exact_reviewer_line_is_never_attested(text: str) -> None:
+def test_a_placeholder_that_is_not_the_single_exact_reviewer_line_is_never_attested(text: str | bytes) -> None:
     """#13530 held-out set: only the one reviewer prompt_sha256 line whose value is exactly the placeholder is filled."""
-    data = text.encode()
+    data = text if isinstance(text, bytes) else text.encode()
     assert record.attest_prompt_sha256(data, "cd" * 32) == data
 
 
