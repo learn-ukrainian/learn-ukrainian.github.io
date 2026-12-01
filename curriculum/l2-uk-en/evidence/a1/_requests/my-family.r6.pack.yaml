@@ -99,6 +99,14 @@ texts:
     first_words: анкета «мій домашній улюбленець» запитання відповіді
     last_words: в тебе або у твоїх рідних?
   supports: Attests the singular pet label in a worked pet profile.
+- id: T-312
+  source:
+    table: textbooks
+    chunk_id: 2-klas-ukrmova-bolshakova-2019-1_s0092
+  span:
+    first_words: Мій тато завжди
+    last_words: Мій тато завжди
+  supports: Gives the father caption opening. Show only the first two words to the learner.
 videos:
 - id: V-301
   url: https://www.youtube.com/watch?v=LARvKb7D38M

@@ -1,0 +1,78 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: cto-87f6-a1clean7-my-family-a7
+  attempt_id: cto-87f6-a1clean7-my-family-a7
+  manifest_sha256: d3aa001c5eef41fde4dc097d1188cf97b98c230ac87dae20da33ae75f27c908c
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "6328800be4de4d375dbed061260fb87d86030c2e98f9cd4de72a326b0c453d33"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-2
+  activities:
+  - F-1
+  evidence_fit: clean
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 5
+    step: s1
+    quote: Two peers share photos showing one mother each.
+  dimension: recap
+  severity: MAJOR
+  claim: 'The closing task forces every photo, including the learner''s own, to show
+    a mother. Only «моя мама» and «твоя мама» may be written. This breaks the module''s
+    own job and focus (''Introduce selected people in a chosen photo or fictional
+    circle''). It also contradicts lesson 1''s rationale that a chosen family, trusted
+    circle or fictional photo ''avoids assumptions about household or relationships''.
+    A learner without a mother in their photo is pushed to the fictional set or into
+    an unwanted disclosure; in this curriculum''s wartime context that is a real learner-fit
+    harm. The narrowing is also unnecessary. Lesson 1 models and practises the father
+    captions «мій тато» and «твій тато» in the same way as the mother captions (s1
+    teach, a1, a2). Lesson 2 models «мій син» and «моя донька», and lesson 3 models
+    the sister and brother captions. VESUM (rr-ad77f3cf5ff4fd813178) confirms мій,
+    твій, тато, син, донька, сестра and брат as marker-free nominative forms. The
+    only real choices left are the my/your mapping and the sibling or pet sentence,
+    so the ''selected people'' part of the job is not exercised. Fix: let the learner
+    choose which person to caption from the whole possessive pairs practised in the
+    module, at least the mother or father pair from lesson 1. Widen the recap''s learner_reads
+    and evidence to match. This also touches title_describes_job, because the recap
+    no longer does what its job line says.'
+  evidence:
+    receipt: rr-ad77f3cf5ff4fd813178
+- id: F-2
+  status: active
+  locations:
+  - lesson: 2
+    step: s1
+    quote: model the two printed partner labels in their attested noun senses
+  dimension: fact
+  severity: MINOR
+  claim: 'The plan calls коханий and кохана ''partner labels'' and asks for ''adult
+    profiles that explicitly describe partners'', with an English cue on each card.
+    In СУМ-20 (rr-d1ed709a591d5355cd6b, slovnyk.me mirror; mirror only, not checked
+    against the official edition), the noun sense is ''the one who is loved'', and
+    the word records gloss them ''beloved man'' and ''beloved woman'' (W-313, W-314).
+    The English word ''partner'' is wider: it covers spouses, unmarried partners and
+    business partners. A writer who follows this framing could teach a false English
+    equivalent in the cue and the a2 feedback. Fix: bind the English cue to the attested
+    ''beloved (man/woman)'' sense, or to boyfriend/girlfriend in a romantic-profile
+    context, rather than to ''partner''. PULS puts both words at A2 (rr-f5eeec42df304c036282),
+    but they are in the operator-accepted r6 ledger for this position, so the review
+    does not challenge placing them here.'
+  evidence:
+    receipt: rr-d1ed709a591d5355cd6b
+  expected: Той (та), кого кохають.

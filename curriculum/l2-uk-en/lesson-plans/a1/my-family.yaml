@@ -3,7 +3,7 @@ module: my-family
 level: a1
 sequence: 4
 slug: my-family
-version: '10.0'
+version: '11.0'
 title: родина
 subtitle: Family photo captions, five new letters, the apostrophe and the b/p sound pair
 focus: Introduce people in a chosen family photo or equivalent using supported possessive phrases.
@@ -39,12 +39,14 @@ changelog:
   already modelled in the module.'
 - '10.0 (2026-12-01): Use the two practised photo captions in the recap and
   name the work of the third lesson.'
+- '11.0 (2026-12-01): Offer both practised parent caption pairs in the recap
+  and ground the romantic noun cues in their attested meaning.'
 arc_ref:
   level: a1
   position: 4
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/my-family.yaml
-  sha256: '9af2c970f3711a0972325fed6742c49cf70ec5c38c416cc23798b54ce5e6f637'
+  sha256: 'cc348cf8497d6028b97d143aaf7c909301daf84c68524a2af682473cf6f94515'
 lessons:
 - n: 1
   slug: people-in-my-circle
@@ -317,8 +319,8 @@ lessons:
       «моя донька», then show the matching your captions. Reuse the speaker arrow from lesson 1.
       Offer the wife and husband labels in two worked adult spouse profiles. Play V-307 and V-310
       with each photo cue. Teach the spouse meanings here and keep the labels by ear until Ж and Ч
-      are acquired. On separate adult partner cards, model the two printed partner labels in their
-      attested noun senses. Give each card an English cue and let the learner choose the scenario.
+      are acquired. On separate romantic-profile cards, use the two printed nouns with their
+      attested English cues, “beloved man” and “beloved woman”. Let the learner choose the scenario.
     introduces:
       letters: *id004
       grammar: &id005
@@ -385,7 +387,7 @@ lessons:
     focus: Observe the apostrophe in the source-attested family word. Use the two separate print cues
       from T-301 and say the worked form. Use the word as the title of a family photo. Match the English
       spouse cues to their two adult photos and rehearse the oral models. Match the separate print
-      cards to the adult profiles that explicitly describe partners.
+      cards to the profiles that explicitly cue the beloved man or woman.
     targets:
     - W-138
     - W-202
@@ -402,8 +404,8 @@ lessons:
     focus: Select a label matching a person or group on a fictional family card. Include the one-child
       and group-photo contrast. Each item has at least
       two plausible printed choices with exactly one contextual key. Keep the two words for a family out
-      of the same item. Use explicit relationship cues for the partner labels. Shuffle the choices and
-      explain the relationship in feedback.
+      of the same item. Use the precise English meaning “beloved man” or “beloved woman” for the
+      two romantic nouns. Shuffle the choices and explain the relationship in feedback.
     targets:
     - W-138
     - W-202
@@ -881,22 +883,26 @@ lessons:
     - T-301
     - T-303
     - T-304
+    - T-306
     - T-307
     - T-308
     - T-309
+    - T-312
     - V-301
     practice: []
     needs: []
     task:
       id: my-chosen-circle-task
       action: personalize
-      context_en: Two peers share photos showing one mother each. Choose your own photo or use the
-        fictional photos provided. Pick which of the two speakers to play.
-      instruction_en: Greet your peer. Say and write one of the two practised captions for your
-        own photo and the other caption for your peer's photo. Point to the person each caption
-        identifies. Ask about one of the photos with the practised question contour, then give the
+      context_en: At a photo exchange, choose two people to introduce from fictional family cards
+        or your own photo. Pick which speaker to play. Use the supplied cards if you prefer to keep
+        your circle private.
+      instruction_en: Greet your peer. Pick two whole captions from the practised mother and father
+        pairs. Say and write one for the speaker and one for the peer, pointing to the person each
+        caption identifies. Ask about one person with the practised question contour, then give the
         matching whole caption with the statement contour. Keep the strongest beat in one practised
-        family word. As the chosen speaker, add one possession sentence about a sibling or pet.
+        family word. Add one possession sentence about a sibling or pet. If working alone, play both
+        roles and compare the two captions with the speaker-arrow examples from lesson 1.
       response_mode: spoken_or_written
       success_criteria_en:
       - Both selected captions identify the intended people.
@@ -912,6 +918,12 @@ lessons:
         words:
         - твоя мама
         - моя мама
+      - ref: T-308
+        words:
+        - твій
+      - ref: T-312
+        words:
+        - Мій тато
       - ref: T-309
         words:
         - У мене є

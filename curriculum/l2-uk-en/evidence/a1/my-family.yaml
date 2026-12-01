@@ -1,8 +1,8 @@
 built_with:
-  mcp_commit: f6cd38f72a69b3d1503af897e9136785bd966323
+  mcp_commit: a6f590084d4b0e54d02ca484198d3a2cc49ffb78
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: 67a7458d720342e0ca0f69b71150c8bb0c5b8d34529c69f6b90ae7de25cf4058
+  sources_db: f0d59e153bb8cb9fa04f7f5ac2f8056f959aef977caeea3b072313bbd083d7d1
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
   trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
@@ -515,6 +515,19 @@ texts:
     row_sha256: 1ab3e88579b6a620d34fecd84fa89147412b1445673c4ecd4470cf728666c546
     section_id: 46867
   supports: Attests the singular pet label in a worked pet profile.
+- id: T-312
+  quote: Мій тато завжди
+  sha256: 4ab579a79e567f543a894cbd6d19aeca10e15a2654b2a1fa7e46ea5822793ea3
+  source:
+    author: bolshakova
+    chunk_id: 2-klas-ukrmova-bolshakova-2019-1_s0092
+    file: 2-klas-ukrmova-bolshakova-2019-1
+    grade: '2'
+    kind: textbook
+    page: 92
+    row_sha256: 34f8163b6adebbbbe649ff76eba0e367daab1e5c2a48a9d00c3780a2e73aaa73
+    section_id: 50622
+  supports: Gives the father caption opening. Show only the first two words to the learner.
 videos:
 - channel: VERBA SCHOOL
   checked:
