@@ -113,6 +113,13 @@ def test_selection_preserves_every_word_record_and_never_remints_existing_ids(tm
     assert output.read_bytes() == stale_bytes
     assert companion.read_bytes() == allocation
 
+    companion.unlink()
+    with pytest.raises(Refusal, match="Restore the missing identity companion"):
+        selection.run(tmp_path, allocate_ids=True)
+    assert not companion.exists()
+    assert output.read_bytes() == stale_bytes
+    companion.write_bytes(allocation)
+
     # A later allocator invocation must refuse a changed key set without replacing the old IDs.
     store["words"].append(word(8, "eighth", vesum(88)))
     words_path.write_text(yaml.safe_dump(store), encoding="utf-8")
