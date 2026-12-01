@@ -29,4 +29,25 @@ videos:
     letters: []
     words: []
     segment: null
+# The following clips come from the matching rows of the publisher phrasebook.
+# https://www.ukrainianlessons.com/ph-essential/
+# Publisher-page SHA-256: d5447ddad464161e47c7dd1d730eb5b2b980572122474172a487a6cdb8f6d609
+# V-602 (name question) MP3 SHA-256: 430ef142be97b3c4d877dbdc8147ac0657b0a84eb412dadcdcd0453e94097a43
+- id: V-602
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/13_yak_vas_zvaty.mp3
+  channel: Ukrainian Lessons
+  use: Hear the formal name question and answer with a chosen name.
+  models:
+    letters: []
+    words: [W-298]
+    segment: 0–1.437891
+# V-603 (name reply) MP3 SHA-256: 9fbb378ddaa3af615374df96a9272bd25a372396e8113513b11576afc08d3d30
+- id: V-603
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/12_mene_zvaty.mp3
+  channel: Ukrainian Lessons
+  use: Hear the start of the reply and compare it with your own.
+  models:
+    letters: []
+    words: [W-296]
+    segment: 0–1.336213
 standard: []

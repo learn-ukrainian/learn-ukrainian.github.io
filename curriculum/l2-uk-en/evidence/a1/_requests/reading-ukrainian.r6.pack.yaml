@@ -45,6 +45,57 @@ texts:
     last_words: + -ин (а)
   supports: The source attests the lowercase derived adjective for Kyiv alongside a proper derived place
     name; only capitalisation is compared, not word formation.
+- id: T-406
+  source:
+    table: textbooks
+    chunk_id: 5-klas-ukrmova-avramenko-2022_s0081
+  span:
+    first_words: Аа Бб Вв Гг Ґґ Дд Ее Єє Жж Зз Ии Іі Її
+    last_words: Ґанок, гасити, ґатунок, гасіння, доміно, думка, ялівець, базилік, осно-
+  supports: Gives all 33 letter names with paired printed forms and a source-attested word that starts
+    with Ґ. Use the book's letter-name table as a lookup reference.
+- id: T-407
+  source:
+    table: textbooks
+    chunk_id: 2-klas-ukrmova-vashulenko-2019-1_s0054
+  span:
+    first_words: Імена, по батькові та прізвища
+    last_words: 'великої букви у словах. Леся Українка — поетеса.'
+  supports: Gives the initial-capital rule for personal names and surnames, as in Pravopys
+    2019 section 49.1.
+- id: T-408
+  source:
+    table: textbooks
+    chunk_id: 5-klas-ukrmova-golub-2022_s0086
+  span:
+    first_words: 217 Поділіть слова на склади, запишіть фонетичною транскрипцією.
+    last_words: Цінності, Україна, пісня, тризуб, незалежність, спадщина, історія, культура.
+  supports: Gives the fixed trident label for the image of the coat of arms. Read this label alone.
+- id: T-409
+  source:
+    table: textbooks
+    chunk_id: 2-klas-ukrmova-vashulenko-2019-1_s0050
+  span:
+    first_words: В українській мові є слова — загальні назви,
+    last_words: Франція, Англія, Румунія, Італія, Угорщина, Іспанія, Німеччина, Чехія.
+  supports: Gives the country name with Ф and Ц as a fixed read. Supports the lowercase common
+    nationality names in Pravopys 2019 section 49.6.
+- id: T-410
+  source:
+    table: textbooks
+    chunk_id: 2-klas-ukrmova-vashulenko-2019-1_s0052
+  span:
+    first_words: Перегляньте портрети видатних українців. Назвіть їхні імена, користуючись довідкою.
+    last_words: Петро Сагайдачний, Леся Українка, Іван Мазепа.
+  supports: Supplies source-attested personal names for alphabet lookup and a model directory card.
+- id: T-411
+  source:
+    table: textbooks
+    chunk_id: 2-klas-ukrmova-vashulenko-2019-1_s0025
+  span:
+    first_words: Запишіть назви країн Європи за алфавітом.
+    last_words: Україна Німеччина Австрія Польща Чехія Словаччина
+  supports: Supplies source-attested country labels with Щ and Ч for recognition of the two written cues.
 videos:
 - id: V-401
   url: https://www.youtube.com/watch?v=2tEPOopp7-I

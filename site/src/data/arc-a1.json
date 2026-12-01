@@ -168,16 +168,16 @@
         5
       ],
       "lesson_titles": [
-        "прапор",
-        "писанка",
-        "дзеркало",
+        "Voice pairs in display labels",
+        "One or two hushing sounds",
+        "Joined sounds in object labels",
         "Finding a name in alphabet order",
         "Reading and labelling a display"
       ],
       "scope": {
         "letters": 7,
         "grammar_points": 4,
-        "core_lemmas": 15
+        "core_lemmas": 19
       },
       "state": "planned",
       "previous_edition_href": "/a1-v1/reading-ukrainian/"
@@ -209,7 +209,7 @@
         "Дуже приємно!",
         "Так собі.",
         "добраніч",
-        "Дуже приємно!"
+        "A first meeting and follow-up"
       ],
       "scope": {
         "letters": 0,
@@ -223,7 +223,7 @@
       "position": 7,
       "slug": "checkpoint-first-contact",
       "phase": "A1.1",
-      "title_uk": "привіт",
+      "title_uk": "First contact checkpoint",
       "title_en": "Checkpoint: first contact",
       "job": "Complete an integrated first-contact task with previously introduced language",
       "skills": [
@@ -240,7 +240,7 @@
         1
       ],
       "lesson_titles": [
-        "привіт"
+        "Meet someone and follow up"
       ],
       "scope": {
         "letters": 0,

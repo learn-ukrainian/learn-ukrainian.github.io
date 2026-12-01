@@ -1,8 +1,8 @@
 built_with:
-  mcp_commit: 54d70e57296578ed88ef1e86b0ee322f57be9d8d
+  mcp_commit: 87efe7f21e0bf9d645bbb29c8f0aad5a611ea2e2
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: fed7d933d736d5b1fa3065b63b44b661c3989cfeac0d8205befaffd4db983e98
+  sources_db: b95906a49a55b19b8ffbd974d2fdc1228a04c397df293340c438a82dd247e1d9
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
   trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
@@ -295,6 +295,156 @@ texts:
     section_id: 28716
   supports: The source attests the lowercase derived adjective for Kyiv alongside a proper derived place name; only capitalisation
     is compared, not word formation.
+- id: T-406
+  quote: 'Аа Бб Вв Гг Ґґ Дд Ее Єє Жж Зз Ии Іі Її
+
+    (а) (бе) (ве) (ге) (ґе) (де) (е) (є) (же) (зе) (и) (і) (ї)
+
+    Йй Кк Лл Мм Нн Оо Пп Рр Сс Тт Уу Фф
+
+    (йот) (ка) (ел) (ем) (ен) (о) (пе) (ер) (ес) (те) (у) (еф)
+
+    Хх Цц Чч Шш Щщ Ьь Юю Яя
+
+    (ха) (це) (че) (ша) (ща) (м’який знак) (ю) (я)
+
+    Знаки письма вивчає розділ науки про мову, що має назву графіка.
+
+    За алфавітом розташовано слова в словниках, довідниках, списках та
+
+    ін. Знання алфавіту спрощує пошук потрібного слова чи прізвища.
+
+    2. Розташуйте слова за алфавітом.
+
+    Ґанок, гасити, ґатунок, гасіння, доміно, думка, ялівець, базилік, осно-'
+  sha256: fe6f90a0e2474e55f3d2a8645079efe2330183ee6629e94f2f622f726bd1a40a
+  source:
+    author: avramenko
+    chunk_id: 5-klas-ukrmova-avramenko-2022_s0081
+    file: 5-klas-ukrmova-avramenko-2022
+    grade: '5'
+    kind: textbook
+    page: 80
+    row_sha256: 0302d10ff5cfd49faa3167bca68f94bd0f0c2f41cc7f9c521c42741749e738d8
+    section_id: 26258
+  supports: Gives all 33 letter names with paired printed forms and a source-attested word that starts with Ґ. Use the book's
+    letter-name table as a lookup reference.
+- id: T-407
+  quote: 'Імена, по батькові та прізвища
+
+    людей пиши з великої букви. пишу
+
+    правильно
+
+    20 Запиши речення про видатних українців. Поясни вживання
+
+    великої букви у словах.
+
+    Леся Українка — поетеса.'
+  sha256: 05cc015705897d1ed8194541aecf6d25b94b60afa0a842bb959859834cddf4b5
+  source:
+    author: vashulenko
+    chunk_id: 2-klas-ukrmova-vashulenko-2019-1_s0054
+    file: 2-klas-ukrmova-vashulenko-2019-1
+    grade: '2'
+    kind: textbook
+    page: 56
+    row_sha256: 8c14b6909a36182d30b4219b057dabe55ee7a7a8ca378f90798796af3e0b9276
+    section_id: 22054
+  supports: Gives the initial-capital rule for personal names and surnames, as in Pravopys 2019 section 49.1.
+- id: T-408
+  quote: '217 Поділіть слова на склади, запишіть фонетичною транскрипцією.
+
+    Цінності, Україна, пісня, тризуб, незалежність, спадщина,
+
+    історія, культура.'
+  sha256: 2722d10d07ed2d64e5c89199dacba6ebe4e45911cc0dad715af1a9f93fc1a6a6
+  source:
+    author: golub
+    chunk_id: 5-klas-ukrmova-golub-2022_s0086
+    file: 5-klas-ukrmova-golub-2022
+    grade: '5'
+    kind: textbook
+    page: 87
+    row_sha256: 5539522ca0eee27c26446fa62bf772bfc4b3ddda245ea3d6206a62e962bfff7a
+    section_id: 26472
+  supports: Gives the fixed trident label for the image of the coat of arms. Read this label alone.
+- id: T-409
+  quote: 'В українській мові є слова — загальні назви,
+
+    які пишуться з малої літери, і є слова — власні
+
+    назви, які пишуться з великої літери.
+
+    українець
+
+    українка
+
+    Додай свої
+
+    слова. у
+
+    Франція, Англія, Румунія, Італія, Угорщина, Іспанія,
+
+    Німеччина, Чехія.'
+  sha256: d9e480cace0ad08af6943182e19b136d593c6a71019cea4d370367eb532a2755
+  source:
+    author: vashulenko
+    chunk_id: 2-klas-ukrmova-vashulenko-2019-1_s0050
+    file: 2-klas-ukrmova-vashulenko-2019-1
+    grade: '2'
+    kind: textbook
+    page: 52
+    row_sha256: 39a8d118ad16c4d69b3cdf4ba0fb2776f888a14e97c3f30ca621bb69e51e21f5
+    section_id: 22050
+  supports: Gives the country name with Ф and Ц as a fixed read. Supports the lowercase common nationality names in Pravopys
+    2019 section 49.6.
+- id: T-410
+  quote: 'Перегляньте портрети видатних українців.
+
+    Назвіть їхні імена, користуючись довідкою.
+
+    Довідка
+
+    Тарас Шевченко, Богдан Хмельницький, Іван Франко,
+
+    Петро Сагайдачний, Леся Українка, Іван Мазепа.'
+  sha256: 9f395b12e4977eddd2deb96b9846200b2c523189aed6eddb477ea8dff6d66e25
+  source:
+    author: vashulenko
+    chunk_id: 2-klas-ukrmova-vashulenko-2019-1_s0052
+    file: 2-klas-ukrmova-vashulenko-2019-1
+    grade: '2'
+    kind: textbook
+    page: 54
+    row_sha256: dd12da48f8b125365bf1f27e512da7134add38a1cd5ad60635626d58a5573be1
+    section_id: 22052
+  supports: Supplies source-attested personal names for alphabet lookup and a model directory card.
+- id: T-411
+  quote: 'Запишіть назви країн Європи за алфавітом.
+
+    Україна
+
+    Німеччина
+
+    Австрія
+
+    Польща
+
+    Чехія
+
+    Словаччина'
+  sha256: a2457c163179833ca54240ee30241f26d73a99d9c24f549b0e4ee30bdbd4aab0
+  source:
+    author: vashulenko
+    chunk_id: 2-klas-ukrmova-vashulenko-2019-1_s0025
+    file: 2-klas-ukrmova-vashulenko-2019-1
+    grade: '2'
+    kind: textbook
+    page: 27
+    row_sha256: 2b5532a5d55807b32d8b2693dd81f4f98ce81e0528ae9ff4670f0155ef7ee56e
+    section_id: 22025
+  supports: Supplies source-attested country labels with Щ and Ч for recognition of the two written cues.
 unsupported:
 - claim: An English-speaker description of the sounds Ж, Ш, Ч, Х and Й (an English sound comparison or a typical English-reader
     difficulty for each). The sources give each Ukrainian sound (primer "Чую [ж]" lines, T-010 to T-014) and a native pronunciation

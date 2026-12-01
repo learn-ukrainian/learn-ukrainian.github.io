@@ -3,10 +3,10 @@ module: checkpoint-first-contact
 level: a1
 sequence: 7
 slug: checkpoint-first-contact
-version: '1.0'
-title: привіт
+version: '2.0'
+title: First contact checkpoint
 subtitle: First-contact checkpoint with acquired language
-focus: Complete an integrated first-contact task with previously introduced language Adult or teen situations
+focus: Complete an integrated first-contact task with previously introduced language. Adult or teen situations
   retain English support. Private-book wording is not teaching material. Unresolved formula ids remain
   withheld from teaching and scoring.
 objectives:
@@ -20,6 +20,8 @@ register: neutral
 changelog:
 - '1.0 (2026-10-31): Independently authored for #8425 steps 1-4 under the approved r6 arc. Plans only;
   no lesson builds.'
+- '2.0 (2026-12-01): Give the first-contact checkpoint a source-backed name turn and a solo
+  feedback route using acquired language.'
 arc_ref:
   level: a1
   position: 7
@@ -29,7 +31,7 @@ evidence_ref:
 lessons:
 - n: 1
   slug: first-contact-integration
-  title: привіт
+  title: Meet someone and follow up
   kind: checkpoint
   job: Complete an integrated first-contact task using acquired language.
   rationale: Use acquired language to accomplish a chosen adult purpose. The learner makes meaningful
@@ -51,6 +53,7 @@ lessons:
       - W-290
       - W-294
       - W-296
+      - W-298
       - W-195
       - W-226
       - W-227
@@ -79,12 +82,15 @@ lessons:
       - W-290
       - W-294
       - W-296
+      - W-298
       - W-305
       - W-306
       - W-273
     evidence:
     - T-601
     - V-601
+    - V-602
+    - V-603
     practice:
     - a1
     needs: []
@@ -100,6 +106,7 @@ lessons:
       - W-290
       - W-294
       - W-296
+      - W-298
       - W-195
       - W-226
       - W-227
@@ -121,6 +128,8 @@ lessons:
     - T-601
     - T-602
     - V-601
+    - V-602
+    - V-603
     practice: []
     needs: []
     task:
@@ -129,15 +138,16 @@ lessons:
       context_en: You arrive at a community event and meet someone new. Select a sourced fictional profile
         or your own details, and choose a family photo, trusted circle or acquired belonging as an optional
         conversation focus.
-      instruction_en: Listen to your partner’s opening and choose an appropriate reply. Sustain a four-to-six-turn
-        meeting with a name and a relevant detail, using a photo or object label when useful. Read the
-        partner’s supported badge or caption and identify its intended person or object. Write a short
-        follow-up message with a suitable close. Change the recipient and adapt the exchange. Use the
-        complete alphabet reference for a supported name or surname.
+      instruction_en: Hear the recorded name question and choose a reply. Compare its opening with the
+        recorded reply. If playback is unavailable, use the printed question and model reply. Play both
+        roles in a four-to-six-turn meeting with a name and a relevant detail. Read a supplied badge or
+        caption and match it to its person or object. Write a short follow-up message with a suitable
+        close. Change the recipient and adapt the exchange, then compare your decisions with the two
+        worked meeting cards. Use the alphabet reference to check your supported name or surname.
       response_mode: spoken_or_written
       success_criteria_en:
-      - A partner can identify the selected person and relevant detail.
-      - The exchange contains four to six connected turns and responds to the partner.
+      - The chosen name and relevant detail match the badge or picture in the selected situation.
+      - Four to six connected turns answer the question and lead to a suitable closing.
       - The register and closing fit the chosen relationship and time.
       - The read badge or caption matches the intended person or object.
       - The written follow-up communicates a chosen detail.
@@ -161,14 +171,14 @@ lessons:
     - W-290
     - W-294
     - W-296
+    - W-298
     - W-305
     - W-306
     - W-273
     learner_reads: []
   videos:
   - evidence: V-601
-    use: 'Lesson 1 s1: revisit the collected whole visible video as familiar listening before the practical
-      task. No new inventory is acquired or tested from it.'
+    use: Revisit a first meeting as an optional warm-up before the checkpoint.
   practice:
     vocabulary: core
     stress: []

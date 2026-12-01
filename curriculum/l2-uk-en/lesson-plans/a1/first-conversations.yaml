@@ -3,16 +3,16 @@ module: first-conversations
 level: a1
 sequence: 6
 slug: first-conversations
-version: '2.0'
+version: '3.0'
 title: Дуже приємно!
 subtitle: Purposeful first conversations and appropriate endings
 focus: Sustain a scaffolded 4-6-turn conversation with greetings, Добраніч, personal data, family and
-  belongings; practise stressed/unstressed [е], [и] Adult or teen situations retain English support. Private-book
+  belongings. Practise stressed and unstressed е and и. Adult or teen situations retain English support. Private-book
   wording is not teaching material. Unresolved formula ids remain withheld from teaching and scoring.
 objectives:
 - Sustain and adapt a scaffolded four-to-six-turn exchange in formal and informal contexts.
 - Combine acquired identity, family and belonging labels with sourced status and courtesy chunks.
-- Practise stressed and unstressed e/i, then read and write a supported short message.
+- Compare stressed and unstressed е and и, then read and write a supported short message.
 connects_to:
 - checkpoint-first-contact
 prerequisites:
@@ -22,6 +22,8 @@ changelog:
 - '1.0 (2026-10-31): Independently authored for #8425 steps 1-4 under the approved r6 arc. Plans only;
   no lesson builds.'
 - '2.0 (2026-12-01): Recycle the brief status response first taught in position 2 under the approved A1 arc.'
+- '3.0 (2026-12-01): Use publisher recordings to compare the vowels and rehearse a name
+  exchange. Give each conversation and the closing message a worked solo route.'
 arc_ref:
   level: a1
   position: 6
@@ -33,7 +35,7 @@ lessons:
   slug: a-formal-first-conversation
   title: Дуже приємно!
   kind: teach
-  job: Sustain a supported formal first meeting and distinguish stressed from unstressed e/i.
+  job: Sustain a supported formal first meeting and distinguish stressed from unstressed е and и.
   rationale: The learner now decodes the full alphabet, so print supports a whole exchange. The two vowel
     families are heard in familiar words rather than taught as a spelling algorithm. English explains
     the task and the source-grounded model. Spoken rehearsal precedes supported print. New words are chosen
@@ -71,6 +73,9 @@ lessons:
       - W-287
       - W-290
       - W-296
+      - W-298
+      - W-076
+      - W-202
       - W-195
       - W-226
       - W-227
@@ -79,11 +84,12 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Use T-501 to compare stressed and unstressed e/i in teacher-modelled acquired words. Recycle
-      a formal greeting, name, origin and the brief status response from position 2. Add the pleasant-meeting
-      formula and a further status response.
-      Use only source-verified words and memorised constructions, without a pronoun-case or spelling-rule
-      table. The exact transcript-backed origin model remains the position-3 chunk.
+    teach: Compare the stressed «е» in «день» with the unstressed «е» in «сестра». Hear both occurrences
+      of «и» in «дитина» and point to the second as the stronger beat. Pair the source recordings with marked
+      print, then explain the vowel tendencies from T-501 while keeping Ukrainian spelling unchanged.
+      Hear the familiar formal name question and the start of the reply. Show a worked formal greeting,
+      name, origin, brief status response and close. Add the pleasant-meeting formula and a further
+      status response. Use the complete name and origin chunks from position 3.
     introduces:
       letters: *id001
       grammar: &id002
@@ -101,6 +107,9 @@ lessons:
       - W-287
       - W-290
       - W-296
+      - W-298
+      - W-076
+      - W-202
       - W-195
       - W-226
       - W-227
@@ -114,7 +123,11 @@ lessons:
     - S-504
     - S-505
     - V-501
-    - T-505
+    - V-503
+    - V-504
+    - V-505
+    - V-506
+    - V-507
     - T-505
     practice:
     - a1
@@ -134,6 +147,7 @@ lessons:
       - W-287
       - W-290
       - W-296
+      - W-298
       - W-195
       - W-226
       - W-227
@@ -148,14 +162,20 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: Watch the whole collected first-meeting video, then hear a teacher-modelled acquired exchange.
-      Rehearse a greeting, an identity turn and a brief response. Compare the two e/i vowel families with
-      the form-specific sourced stress; no untimed video passage supplies a scored listening key.
+    focus: Hear the three familiar words and match the stressed and unstressed vowel positions to their
+      marked forms. Use the strong beat as feedback. Hear the recorded name question, give a chosen name
+      and compare your reply opening with the recording and model card. Rehearse the same exchange from
+      the worked card if playback is unavailable.
     targets:
     - W-238
     - W-236
     - W-305
     - W-279
+    - W-076
+    - W-206
+    - W-202
+    - W-298
+    - W-296
     learner_reads: []
   - id: a2
     type: order
@@ -174,8 +194,7 @@ lessons:
     learner_reads: []
   videos:
   - evidence: V-501
-    use: 'Lesson 1 s1: supported listening with the complete collected video visibly playing. Listen for
-      the lesson situation, then rehearse with the teacher. The video is not a bounded word-level model.'
+    use: Listen for familiar greetings, then practise a first meeting with the worked dialogue.
   practice:
     vocabulary: core
     stress: []
@@ -263,7 +282,6 @@ lessons:
     - V-501
     - V-502
     - T-505
-    - T-505
     practice:
     - a1
     needs: []
@@ -330,11 +348,9 @@ lessons:
     - привіт
   videos:
   - evidence: V-501
-    use: 'Lesson 2 s1: supported listening with the complete collected video visibly playing. Listen for
-      the lesson situation, then rehearse with the teacher. The video is not a bounded word-level model.'
+    use: Revisit familiar greetings, then use the phrase table to rehearse greeting a peer.
   - evidence: V-502
-    use: 'Lesson 2 s1: supported listening with the complete collected video visibly playing. Listen for
-      the lesson situation, then rehearse with the teacher. The video is not a bounded word-level model.'
+    use: Listen for familiar family words, then choose who to introduce from the picture.
   practice:
     vocabulary: core
     stress: []
@@ -404,7 +420,6 @@ lessons:
     - S-504
     - V-501
     - T-505
-    - T-505
     practice:
     - a1
     needs: []
@@ -434,9 +449,8 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: Hear the teacher model the acquired farewells for a daytime meeting and leaving for bed. Choose
-      the context, say an appropriate closing and explain in English why the alternative does not fit.
-      The whole visible video is listening exposure only.
+    focus: Compare a worked daytime goodbye and a bedtime message. Say each closing and choose which
+      belongs to a pictured scene. Check the choice against the labelled scenes.
     targets:
     - W-273
     learner_reads: []
@@ -454,8 +468,7 @@ lessons:
     learner_reads: []
   videos:
   - evidence: V-501
-    use: 'Lesson 3 s1: supported listening with the complete collected video visibly playing. Listen for
-      the lesson situation, then rehearse with the teacher. The video is not a bounded word-level model.'
+    use: Revisit the first meeting, then choose a closing for the two message scenes.
   practice:
     vocabulary: core
     stress: []
@@ -463,7 +476,7 @@ lessons:
     - a2
 - n: 4
   slug: my-purposeful-first-conversation
-  title: Дуже приємно!
+  title: A first meeting and follow-up
   kind: recap
   job: Sustain and adapt a first-contact exchange, then leave a short written message.
   rationale: Use acquired language to accomplish a chosen adult purpose. The learner makes meaningful
@@ -485,6 +498,7 @@ lessons:
       - W-290
       - W-294
       - W-296
+      - W-298
       - W-195
       - W-226
       - W-227
@@ -517,6 +531,7 @@ lessons:
       - W-290
       - W-294
       - W-296
+      - W-298
       - W-195
       - W-226
       - W-227
@@ -541,6 +556,7 @@ lessons:
     - T-503
     - T-504
     - V-501
+    - V-506
     - T-505
     practice: []
     needs: []
@@ -551,13 +567,14 @@ lessons:
         the person, purpose and whether it is daytime or night-time.
       instruction_en: Create a four-to-six-turn exchange using an appropriate greeting, a personal or
         fictional detail, a response and a purposeful close. Include a family label or an acquired belonging
-        label where it serves your chosen situation. Listen to a partner’s version and respond to its
-        meaning. Then write a supported short message changing the recipient or time of day.
+        label where it serves your chosen situation. Answer the recorded name question or read the worked
+        opening card. Play both roles or work with a partner. Then write a short message changing the
+        recipient or time of day. Check the reply and closing against the worked example for your situation.
       response_mode: spoken_or_written
       success_criteria_en:
       - The exchange has four to six connected turns with a clear purpose.
       - The chosen register fits the recipient.
-      - The reply responds to the partner’s actual detail.
+      - The reply provides the detail requested by the question or prompt card.
       - The closing fits the selected time and context.
       - The supported message communicates a chosen detail without copying a whole model.
       - The two vowel families and familiar stress remain intelligible.
@@ -571,8 +588,7 @@ lessons:
   activities: []
   videos:
   - evidence: V-501
-    use: 'Lesson 4 s1: revisit the collected whole visible video as familiar listening before the practical
-      task. No new inventory is acquired or tested from it.'
+    use: Revisit the first meeting as an optional warm-up before you create your own dialogue.
   practice:
     vocabulary: core
     stress: []

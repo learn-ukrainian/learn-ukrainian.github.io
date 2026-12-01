@@ -1,11 +1,11 @@
 built_with:
-  mcp_commit: c7e4971b4866a404564a93624f6403d78225770a
+  mcp_commit: 87efe7f21e0bf9d645bbb29c8f0aad5a611ea2e2
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
-  russian_patterns: cea20f621ff446aa37345c57d23b1a5123c0496abe60530c1a9978f63c0f0803
+  russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
   sources_db: 7a123613fe1f8296a3b1e43498f55854aabfd0cf4438efbd2a058e41d9af7ee8
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
-  trie: cf809c8520d4e8cf6233101649e89e001a7e3faf26aea8d8aeb72d234ce613f2
+  trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
   ulif_forms: pending
   vesum: 53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680
 evidence_schema: 1
@@ -177,7 +177,7 @@ videos:
 - channel: Ukrainian with Olha
   checked:
     content_type: text/html
-    date: '2026-10-31'
+    date: '2026-12-01'
     final_url: https://www.youtube.com/watch?v=3zZWCCS7igw
     http_status: 200
   id: V-601
@@ -189,3 +189,31 @@ videos:
   use: Collected first-introduction video, used as supported listening input before a live adult introduction. Untaught words
     remain exposure. Show the whole video visibly with sound and picture. No verified word-level timing or models.words is
     claimed.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-01'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/13_yak_vas_zvaty.mp3
+    http_status: 200
+  id: V-602
+  models:
+    letters: []
+    segment: 0–1.437891
+    words:
+    - W-298
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/13_yak_vas_zvaty.mp3
+  use: Hear the formal name question and answer with a chosen name.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-01'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/12_mene_zvaty.mp3
+    http_status: 200
+  id: V-603
+  models:
+    letters: []
+    segment: 0–1.336213
+    words:
+    - W-296
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/12_mene_zvaty.mp3
+  use: Hear the start of the reply and compare it with your own.
