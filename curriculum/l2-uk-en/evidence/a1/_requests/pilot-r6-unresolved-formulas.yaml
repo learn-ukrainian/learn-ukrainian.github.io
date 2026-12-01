@@ -10,11 +10,6 @@ items:
   status: unresolved
   required: Sources-backed bilingual formula sense and citation, selected through the word-store tools
   use: withheld pending verification
-- id: W-298
-  text: Як вас звати?
-  status: unresolved
-  required: Sources-backed bilingual formula sense and citation, selected through the word-store tools
-  use: withheld pending verification
 - id: W-299
   text: Хто це?
   status: unresolved

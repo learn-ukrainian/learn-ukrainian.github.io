@@ -1,10 +1,10 @@
 built_with:
   kaikki_attribution: Wiktionary via Kaikki.org, CC BY-SA 3.0
   kaikki_content_sha256: f46d122c51fda2c6972674a544583c9137efb3ace435256dbe37abf6f8a3e5d3
-  mcp_commit: 7d251e03d91afaa4e421d64c587907155d331575
+  mcp_commit: ee431902789e3dc90b487e8db14ff7be8da82040
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: 83814cb83ed00729d31157f9c0e585624a36c54693428e7c116883e5759be65e
+  sources_db: 52d2c98a2ae6879f1868dcd3330a6cb6bd3503a42ee8695ed1f04753364e6aa7
   sources_db_scheme: rows-v2
   trie: c84b7add428b9fc1698b3abdac5a13f53361114d687eaa9b5e6116f1ca4fbbec
   ulif_forms: 7487d5ea22eb68949087667f5a84edd7c9f897ddf78be61a8cef5fe1e0a28493
@@ -33809,15 +33809,13 @@ words:
   gloss_basis:
     binding: _sense_bindings.yaml#W-294
     method: formula_row.v1
-  gloss_en: cheers
+  gloss_en: bye
   gloss_ref:
-    atom_index: 0
-    id: 20063
-    row_sha256: 5f84320291d202becd2f57c2b26c1c7d6d829e0c2b615f8cafd50bb781f19c31
-    span: cheers
-    span_index: 0
-    table: dmklinger_uk_en
-  gloss_source: dmklinger_uk_en
+    evidence_id: vts:472
+    receipt_sha256: d3328f12c2ee7920f07d95ed04207d65e0f917623e5709368c0c6dc823318026
+    row_sha256: d4bf69e92865f54f2d579dd71bb620b8aca5a45bea59ce71bcc899e673308ef5
+    span: bye
+  gloss_source: vts
   id: W-294
   kind: formula
   note: Fixed expression; gloss only from the validated public formula-row binding. Unbound expressions remain withheld in
@@ -33890,6 +33888,16 @@ words:
 - definition_sha256: d1447791d803c3908bea711a610956653e362b4f76aff151cedb220a458002f3
   entry:
     source: formula
+  gloss_basis:
+    binding: _sense_bindings.yaml#W-298
+    method: formula_row.v1
+  gloss_en: what's your name?
+  gloss_ref:
+    evidence_id: textbook:6-klas-ukrmova-avramenko-2023_s0007
+    receipt_sha256: 0db731b4628943f88011ab9edb2a7bdf15df694da8147d17c1fcbd86383e7e6c
+    row_sha256: 348ae03ef66d40ffd9bb6bdcdd70019249522c6963aba3b7e75007ca81397ebb
+    span: what's your name?
+  gloss_source: textbook
   id: W-298
   kind: formula
   note: Fixed expression; gloss only from the validated public formula-row binding. Unbound expressions remain withheld in

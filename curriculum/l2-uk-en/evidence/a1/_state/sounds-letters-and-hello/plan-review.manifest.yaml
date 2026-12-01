@@ -10,7 +10,7 @@ inputs:
     sha256: f22f6507d70c3ba26253a2757994c04714d9d633c8071c17c4dc8e64ab230960
   grammar:
     path: curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml
-    sha256: cd2e56038a00c1d274f603dfba42b47c0e20745db11ae60b48da368ec5e6f334
+    sha256: 64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a
   learner_state:
     path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/plan-review.learner-state.yaml
     sha256: e75f5e34427005985409b7cedb45ffd872cdc1c67769bd59ebfbc3f1528dc70e
@@ -25,7 +25,7 @@ inputs:
     sha256: d6720c82ef99dcb02387e4902428fb47a7be072ef75a5a665a70fd1a8babd4b5
   plan:
     path: curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml
-    sha256: 4d688d98ed420c1c92d753595f9341026a92f5d9bfb7c2f53297ef8fc2c9f003
+    sha256: 02e6ad53a2daada878da69e13e25439cde479e84d2bd530baf9f2025e3a2163f
   requirements:
     path: docs/epics/fresh-build-requirements.md
     sha256: fbbe55990264441591b3158adb928621da26bf726c620729bcddd4f6b17ed67f
@@ -34,13 +34,13 @@ inputs:
     sha256: 2a2c2049a109a3a46fd6308d3db26c8ede255fc1e44bc0f46180b3272b54ed4b
   validate_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/plan-validate.report.json
-    sha256: bc650db123c6f04b15ea6c2114e4b16dfd3727024b0ad687c6d8fde874acdad7
+    sha256: 121f0bf21fd82986d2b82896774edcecd751c534b731b56e35cccce5dc9d19e2
   words:
     path: curriculum/l2-uk-en/evidence/a1/_words.yaml
-    sha256: 8ff6f38e34eedc3151bf15f3c622ed318113a5d7e94eb2880c7b14e2ba86f761
+    sha256: 32c7f43e1e55fb426ae2df5c39f4e883cf8e82d7562e50b8928036f0bfbed27c
   words_lock:
     path: curriculum/l2-uk-en/evidence/a1/_words.yaml.lock
-    sha256: 0581c149864df57af58f0b8675a88924869a212d4f21ddaa6103d3223213aa40
+    sha256: 98ba320982350c26c5f62a6d874eaaf87ff2fa341b6af3b63c1c8f89a196131f
 kind: plan
 learner_state:
   sha256: af5c80310ed80f0b905f78c47e1d8b03918a5d34264a129839f45f613eeba273

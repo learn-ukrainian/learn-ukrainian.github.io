@@ -3,13 +3,14 @@ module: who-am-i
 level: a1
 sequence: 3
 slug: who-am-i
-version: '2.0'
+version: '3.0'
 title: Мене звати...
 subtitle: Names, occupations, origin, syllables and consonant contrasts
 focus: Introduce yourself and ask about identity in an adult or teen first meeting. Use English support
   for occupations, origin, and hard and soft or voiced and voiceless consonants.
 objectives:
 - Introduce yourself or a chosen persona with a name, common profession and supported origin phrase.
+- Ask for a name in a first meeting and answer with the name formula.
 - Acquire the nine declared letters and distinguish the staged hard/soft and voiced/voiceless contrasts.
 - Use spoken syllables and verified stress to make a first introduction clear.
 connects_to:
@@ -22,6 +23,7 @@ changelog:
   no lesson builds.'
 - '2.0 (2026-12-01): Ground consonant practice and the origin reply in sources, practise stress
   inside the origin reply, and check a complete first-meeting exchange in a short recap.'
+- '3.0 (2026-12-01): Teach and practise the attested name question, then use it in the recap.'
 arc_ref:
   level: a1
   position: 3
@@ -192,7 +194,7 @@ lessons:
   slug: origin-and-softness
   title: Канада
   kind: teach
-  job: State an origin with a supported country model, give a name, and distinguish hard and soft consonants.
+  job: Ask for and give a name, state an origin with a supported country model, and distinguish hard and soft consonants.
   rationale: The remaining new letters make common identity print readable. Country forms remain memorised
     models; no genitive system is explained. The soft sign is a pronunciation cue. English explains the
     task and the source-grounded model. Spoken rehearsal precedes supported print. New words are chosen
@@ -232,6 +234,9 @@ lessons:
       - lemma: Мене звати...
         evidence: W-296
         forms: []
+      - lemma: Як вас звати?
+        evidence: W-298
+        forms: []
       incidental: []
       recycled:
       - W-001
@@ -244,7 +249,11 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Teach the sourced name formula W-296 and the student labels. Use the ULP 1-04 construction
+    teach: Model a two-turn name exchange with T-205 and W-296. Teach «Як вас звати?» (W-298)
+      as a whole question for an unfamiliar adult. Model «Як тебе звати?» in a familiar-peer exchange
+      as an oral variant from T-205. Keep the peer variant out of learner reading and copying because
+      its Б is acquired in the next module. Give the same English meaning for both questions and
+      use W-296 to answer each. Teach the student labels. Use the ULP 1-04 construction
       linked by V-204 to model Я з Канади as one memorised origin reply. Use the W-195 form for the
       country inside that reply and its nominative form for a standalone label. Explain the two contexts
       without a case table. Use T-201 to show the two tongue positions. Compare the hard Н in the
@@ -260,6 +269,7 @@ lessons:
       - W-226
       - W-227
       - W-296
+      - W-298
     uses:
       grammar: []
       vocabulary:
@@ -298,6 +308,7 @@ lessons:
       - W-226
       - W-227
       - W-296
+      - W-298
       - W-001
       - W-002
       - W-091
@@ -317,24 +328,29 @@ lessons:
     placement: inline
     focus: Match З, У, Х, ь and Г to the worked print cues before using them in acquired words.
       Observe the country label and the full origin reply in two worked profiles. Repeat the name
-      and origin reply in their contexts.
+      and origin reply in their contexts. Rehearse both roles in the receptionist's name exchange
+      with the printed question and a worked reply. Rehearse the peer question as a whole spoken
+      model when available.
     targets:
     - W-195
     - W-226
     - W-227
     - W-296
+    - W-298
     learner_reads: []
   - id: a2
     type: quiz
     placement: workbook
     focus: Choose the printed occupation or name matching each adult profile. Include a context check
-      for the standalone country label versus the full origin reply. Shuffle acquired-word choices and
-      explain why each option fits or misses the context.
+      for the standalone country label versus the full origin reply. Decide whether to ask the
+      unfamiliar course partner's name or answer with your own name in two distinct situations.
+      Shuffle acquired-word choices and explain why each option fits or misses the context.
     targets:
     - W-195
     - W-226
     - W-227
     - W-296
+    - W-298
     - W-001
     - W-002
     - W-091
@@ -345,6 +361,7 @@ lessons:
     - студент
     - студентка
     - Мене звати...
+    - Як вас звати?
     - я
     - ти
     - Ніна
@@ -635,6 +652,7 @@ lessons:
       - W-226
       - W-227
       - W-296
+      - W-298
       - W-196
       - W-312
   steps:
@@ -661,6 +679,7 @@ lessons:
       - W-226
       - W-227
       - W-296
+      - W-298
       - W-196
       - W-312
     evidence:
@@ -678,15 +697,17 @@ lessons:
       action: personalize
       context_en: At a community course, choose a familiar peer or an unfamiliar receptionist. Pick
         one of the worked course profiles or use your own details if you wish.
-      instruction_en: Find the language field on your course card. Greet the person, give your chosen
-        name and occupation, say the practised origin reply, and take leave. Use the English situation
-        cards to recall the courtesy phrases aloud. Replay the dedicated phrase recordings if helpful.
+      instruction_en: Find the language field on your course card. Greet the person and ask their
+        name. Read their scripted reply and use your profile to give your name and occupation.
+        Say the practised origin reply and take leave. Use the printed question for the receptionist.
+        Choose the peer exchange if you can recall its spoken name question. Use the English situation
+        cards to recall the courtesy phrases aloud. Replay the dedicated courtesy recordings if helpful.
         Use the worked exchange to mark each criterion met in your full spoken exchange. Try again
         with a different profile or a different listener.
       response_mode: spoken
       success_criteria_en:
       - The greeting fits the listener.
-      - The name and occupation match the chosen profile.
+      - The name question fits the listener. The name and occupation in your reply match your profile.
       - The origin reply matches the profile and uses the practised stress.
       - The farewell fits the listener.
       learner_reads: []

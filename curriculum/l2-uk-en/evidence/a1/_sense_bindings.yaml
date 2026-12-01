@@ -1245,15 +1245,14 @@ bindings:
   span_index: 1
   table: dmklinger_uk_en
   word: W-293
-- atom_index: 0
-  candidates_sha256: a4557434f0c7f5bc41fc8c6629c055f7cc94f8676bde2b39eed9cd934036d0ee
+- attestation:
+    evidence_id: vts:472
+    gloss: bye
+    quote: Бувай [здорова] — усталена формула прощання з однією особою.
+    row_sha256: d4bf69e92865f54f2d579dd71bb620b8aca5a45bea59ce71bcc899e673308ef5
   definition_sha256: 7b70a3f36d66a767f6104fd62a6e2c20161614e21f084f33d70ec7d7622df7d1
-  id: 20063
   method: formula_row.v1
-  row_sha256: 5f84320291d202becd2f57c2b26c1c7d6d829e0c2b615f8cafd50bb781f19c31
-  span: cheers
-  span_index: 0
-  table: dmklinger_uk_en
+  receipt_sha256: d3328f12c2ee7920f07d95ed04207d65e0f917623e5709368c0c6dc823318026
   word: W-294
 - atom_index: 0
   candidates_sha256: cc5042186a811424912d729d20f1156b47b93196fd060ad0be7732f1db985005
@@ -1275,6 +1274,17 @@ bindings:
   span_index: 0
   table: dmklinger_uk_en
   word: W-296
+- attestation:
+    evidence_id: textbook:6-klas-ukrmova-avramenko-2023_s0007
+    gloss: what's your name?
+    pack: who-am-i
+    quote: Як тебе (вас) звати?
+    row_sha256: 348ae03ef66d40ffd9bb6bdcdd70019249522c6963aba3b7e75007ca81397ebb
+    text_id: T-205
+  definition_sha256: d1447791d803c3908bea711a610956653e362b4f76aff151cedb220a458002f3
+  method: formula_row.v1
+  receipt_sha256: 0db731b4628943f88011ab9edb2a7bdf15df694da8147d17c1fcbd86383e7e6c
+  word: W-298
 - atom_index: 0
   candidates_sha256: 34bb549ac65879a51f058060e81e24dbaf2593681df89fcd1a71bd12c85f9a63
   definition_sha256: 614cde06b74b8f7666376d6ecf96a45154b1ac158681821ca67f542542043aec
