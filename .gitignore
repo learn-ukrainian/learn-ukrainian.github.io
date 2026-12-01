@@ -214,7 +214,6 @@ docs/damage-report-*.csv
 /*.js
 !start-claude.sh
 /*.yaml
-!docker-compose.qdrant.yaml
 !.pre-commit-config.yaml
 /*.csv
 /*.json
@@ -263,8 +262,6 @@ test_git_mtime/
 data/textbooks
 
 # RAG pipeline artifacts (generated at runtime)
-data/qdrant/
-data/qdrant_db/
 data/textbook_images/
 data/textbook_chunks
 data/literary_texts/*.bin
