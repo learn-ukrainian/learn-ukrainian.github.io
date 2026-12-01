@@ -66,7 +66,7 @@
         "grammar_points": 3,
         "core_lemmas": 20
       },
-      "state": "planned",
+      "state": "plan_reviewed",
       "previous_edition_href": "/a1-v1/sounds-letters-and-hello/"
     },
     {
@@ -121,24 +121,26 @@
       ],
       "is_checkpoint": false,
       "est_lessons": 4,
-      "lessons": 4,
+      "lessons": 5,
       "built_lessons": [],
       "lesson_numbers": [
         1,
         2,
         3,
-        4
+        4,
+        5
       ],
       "lesson_titles": [
         "Naming people in a photo",
         "сім’я",
         "брат",
+        "Saying who is in my circle",
         "Captions for my chosen circle"
       ],
       "scope": {
         "letters": 5,
         "grammar_points": 3,
-        "core_lemmas": 20
+        "core_lemmas": 24
       },
       "state": "planned",
       "previous_edition_href": "/a1-v1/my-family/"
