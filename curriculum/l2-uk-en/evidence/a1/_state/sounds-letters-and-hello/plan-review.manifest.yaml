@@ -1,13 +1,13 @@
 inputs:
   arc:
     path: curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml
-    sha256: 9e5045eae540ea7e3d702a6ecd9f4b28ebddfc27795e1211f8d7fe9b39a28dbe
+    sha256: ff1a22c4572d5a0b1668641c5c31c3e5e1fb63b899e7e6cde7a6a3a533a27457
   arc_source:
     path: docs/epics/fresh-build-a1-arc.md
-    sha256: 03231e48867ce384f73ccfa02c56885b640279dc350d2c61cddf6afaf0366e3d
+    sha256: 98fe11dfd67f439bd51f2f82183aa351ab5c6cfdb85006101da69865fbdb8454
   decisions:
     path: curriculum/l2-uk-en/lesson-plans/a1/_decisions.yaml
-    sha256: 9608ea4b8bc86bff2fd327196f28f9bc126b310ad08d5f2f0ce19f862d9b061d
+    sha256: f22f6507d70c3ba26253a2757994c04714d9d633c8071c17c4dc8e64ab230960
   grammar:
     path: curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml
     sha256: cd2e56038a00c1d274f603dfba42b47c0e20745db11ae60b48da368ec5e6f334
@@ -25,19 +25,16 @@ inputs:
     sha256: 00ff1a021aa9afbb16b46299af8a33fbad46c6bf0cf1f5f5f3be4edac79d5068
   plan:
     path: curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml
-    sha256: fbd0480f73f10ecadd67efb5a738fb3822c96537bd23f86efc7b132bba01c44e
+    sha256: e5e29a1eb7142cf8307359c618dad9775aae4710d782d982b2bdc916819bfddb
   requirements:
     path: docs/epics/fresh-build-requirements.md
-    sha256: d0d5008aefd21a34fa5cea307254bbd9b044ac9c3eef3db1d1e6e9a3d02d629f
+    sha256: fbbe55990264441591b3158adb928621da26bf726c620729bcddd4f6b17ed67f
   scope:
     path: curriculum/l2-uk-en/lesson-plans/a1/_scope/sounds-letters-and-hello.yaml
     sha256: f5ca4e8e8fc3e8555a4d7f8f0cc9ecee9b8b555f39ef65269beed5ca9f67b6c4
-  v1_totals:
-    path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/plan-review.v1-totals.yaml
-    sha256: df4ed68204a5c9c57319c81cd45b0fc1dfe14914a79d87ff081542923f7b76bf
   validate_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/plan-validate.report.json
-    sha256: 22596011ef62e0fc4ac9f9ae6fc67c766571fc2e9aa7fcc954e1c146b7f5b57e
+    sha256: 51946452880ab32f58b8801eef9409400dab387f9fe7e8ef17b8a88f0c432a82
   words:
     path: curriculum/l2-uk-en/evidence/a1/_words.yaml
     sha256: 8ff6f38e34eedc3151bf15f3c622ed318113a5d7e94eb2880c7b14e2ba86f761
