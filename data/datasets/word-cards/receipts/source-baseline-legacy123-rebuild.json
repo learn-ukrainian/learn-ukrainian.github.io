@@ -1,7 +1,7 @@
 {
   "schema_version": "word-card-source-baseline-rebuild-receipt.v1",
   "issue": "#13562",
-  "owner_decision": "2026-12-01: original #9401 123-case ulif_dump_all.db inputs are unrecoverable from host and off-site backups; rebuild cohort from current ULIF copy with cutoff, extraction method, and every input hash documented and pinned.",
+  "owner_decision": "2026-12-01: original #9401 123-case inputs are unrecoverable; rebuild cohort from current ULIF copy with cutoff, extraction method, and every input hash documented and pinned.",
   "source_commit": "99f4f835a8911ab3c7d3621dc42004ac6be4ad40",
   "programme_completeness": "UNRESOLVED",
   "steward_owned_pending": [
