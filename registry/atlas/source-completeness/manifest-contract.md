@@ -178,29 +178,6 @@ Reconciliation reports missing and extra identity counts, identity order drift,
 and the first locator or digest discrepancy's ordinal on stderr. These are
 invalid evidence, never a reduction of the expected denominator.
 
-#### Word-card batch baseline
-
-The [v2 universe intake](../../../docs/atlas/word-cards/universe-reconciliation-spec.md)
-pins a full source-side baseline manifest as well as a bounded complete-data
-packet. The baseline uses the shared requirements digest. Each selected packet
-range matches the baseline's boundary, ordered units and independent index
-SHA-256.
-
-Reconcile the baseline before freezing any packet. In `SRC-VESUM`, count
-distinct `identity.key` values of the form `vesum:entry:<entry_id>`. The
-expected count is 442,458. In `SRC-ULIF` `checked_register` ranges, count
-distinct successful entry keys `ulif:ulif_dictua_entries:id:<id>`. The
-expected count is 262,735. IDs use canonical decimal digits. The steward
-separates checked successful entries from parser failures and unchecked
-additions when freezing the ranges. Retain those other units with their own
-source ranges and dispositions. Repeat occurrences and nested units do not
-increase the number of distinct entry IDs.
-
-Intake compares the counted ranges to their independent indexes before
-checking the totals. Counts complement the exact index and packet bindings.
-The steward owns the evidence that the indexed ranges cover the pinned source
-snapshots.
-
 ### Stage evidence
 
 `stage-evidence.v1` has `schema_version`, `source_manifest_sha256`, and `records`.

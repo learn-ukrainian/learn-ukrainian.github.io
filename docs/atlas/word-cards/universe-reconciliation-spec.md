@@ -65,10 +65,20 @@ these meanings and additions.
 | `range_ids` | Nonempty, distinct source range IDs. Each selected range must appear in both manifests with identical boundary, units and independent index digest. |
 
 Baseline and packet manifests share a requirements digest. Before replaying
-the packet, intake reconciles the baseline against the independently indexed
-442,458 VESUM entry IDs and 262,735 successful checked ULIF entry IDs. A mismatch
-refuses freeze, build and reconciliation. The [manifest contract](../../../registry/atlas/source-completeness/manifest-contract.md)
-defines which entries count.
+the packet, intake compares the baseline entry ranges to their independent
+indexes under the [source manifest contract](../../../registry/atlas/source-completeness/manifest-contract.md).
+It counts distinct `identity.key` values of the form `vesum:entry:<entry_id>`
+in `SRC-VESUM` ranges and `ulif:ulif_dictua_entries:id:<id>` in
+`SRC-ULIF` `checked_register` ranges. IDs use canonical decimal digits.
+The expected denominators are 442,458 VESUM entries and 262,735 successful
+checked ULIF entries. Repeated occurrences and nested units count once per
+entry ID. A mismatch refuses freeze, build and reconciliation.
+
+The steward separates successful checked ULIF entries from parser failures
+and unchecked additions when freezing the ranges. Those other units retain
+their own source ranges and dispositions. Counts complement the exact index
+and packet bindings. The steward supplies evidence that the indexed ranges
+cover the pinned source snapshots.
 
 The inventory and dispositions cover every unit in the selected ranges and
 every lexical member linked to those units. Other source evidence in the
