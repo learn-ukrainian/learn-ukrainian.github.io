@@ -1,0 +1,188 @@
+{
+  "schema_version": "word-card-source-baseline-rebuild-receipt.v1",
+  "issue": "#13562",
+  "owner_decision": "2026-12-01: original #9401 123-case inputs are unrecoverable; rebuild cohort from current ULIF copy with cutoff, extraction method, and every input hash documented and pinned.",
+  "source_commit": "99f4f835a8911ab3c7d3621dc42004ac6be4ad40",
+  "programme_completeness": "UNRESOLVED",
+  "scope_and_disclosures": {
+    "R1_unchecked_not_found_missing_raw_bodies": {
+      "unchecked_not_found_total": 6447,
+      "with_saved_raw_body_in_ulif_raw": 22,
+      "without_saved_raw_body_in_ulif_raw": 6425,
+      "note": "6,425 of 6,447 unchecked not_found ULIF rows have no saved response body in data/lexicon/cache/ulif_raw.sqlite (inherited from the lost legacy dump)."
+    },
+    "R2_vesum_rest_digest_omits_form_markers": {
+      "baseline_rest_entry_count": 442331,
+      "packet_vesum_entry_count_with_form_markers": 127,
+      "note": "The 442,331-entry full-baseline VESUM remainder digest (range-vesum-baseline-rest.source-index.v1.json) hashes forms_all columns (id, word_form, lemma, pos, tags, source_comment, source_location) and omits the form_markers table, which required-source-matrix.md lists as a VESUM field; the 127 bounded-packet VESUM evidence files include form_markers."
+    },
+    "R3_bounded_packet_scope": "Zero gaps holds only over the bounded 19-source packet and rebuilt 123-case cohort; SRC-KARAVANSKY (G-KARAVANSKY, tracked on #8791) remains open with no local Karavansky material, programme_completeness stays UNRESOLVED, and word-card source data is not cleared for certification.",
+    "R4_rebuilt_cohort_ulif_recheck_pending": {
+      "rebuilt_cohort_total": 123,
+      "with_no_ulif_row": 119,
+      "with_unchecked_not_found_ulif_row": 4,
+      "unchecked_not_found_entry_ids": [
+        10470,
+        13040,
+        13604,
+        245217
+      ],
+      "per_case_recheck_done": false,
+      "note": "119 of the 123 rebuilt cases have no row in ulif_dictua_entries and 4 have unchecked not_found rows (case-001 entry_id 13604, case-022 entry_id 10470, case-026 entry_id 13040, case-063 entry_id 245217 under case-folded matching); per-case live re-check against ULIF is not done."
+    },
+    "R5_clearance_fail_closed_check_scope": "The golden-set fail-closed check only proves that word_card_golden_set.complete_data raises FileNotFoundError when the steward clearance receipt file is absent; it does not test a populated clearance receipt against an open gap.",
+    "parse_error_sensitivity": {
+      "checked_ok_plus_parse_error_vesum_misses": 133214,
+      "checked_ok_plus_parse_error_atlas_cohort": 123,
+      "checked_ok_plus_parse_error_atlas_cefr": 90,
+      "checked_ok_only_vesum_misses": 133245,
+      "checked_ok_only_atlas_cohort": 139,
+      "checked_ok_only_atlas_cefr": 103,
+      "note": "Matching against checked status='ok' only (excluding the 77 checked parse_error rows from the matched set) yields 133,245 VESUM prefix misses and 139 public Atlas lemmas (103 with CEFR)."
+    },
+    "open_source_gaps": [
+      {
+        "requirement_id": "SRC-KARAVANSKY",
+        "gap": "G-KARAVANSKY",
+        "owner": "open-model-data",
+        "tracked_issue": "#8791",
+        "reason": "No Karavansky material exists in local stores; required-source-matrix forbids substituting Antonenko-Davydovych or merging books into one source role. CLI reports SRC-KARAVANSKY as UNPARTITIONED (exit 2, INCOMPLETE_DIAGNOSTIC)."
+      }
+    ]
+  },
+  "steward_owned_pending": [
+    "docs/atlas/word-cards/review-evidence-ledger.json snapshot_bindings (O/overlay, O/suppressions, S/V/I/O range bindings; #8980)",
+    "word-card-complete-data.v1 clearance receipt and 6 independently accepted prerequisite receipts",
+    "a1-complete-data-replay.v1 wrapper, development_membership, word-card-gold-spec.v1, and adjudicator qualifications"
+  ],
+  "input_hashes": {
+    "data/atlas.db": "2e8b9607989818e4fb555f769b49a0b201a0009f1d6ae377b4e63424a08d1807",
+    "data/grac_frequency.db": "cea264f093fa7814f869106706221f181798f52a5329c0253b4fb6d6998102ff",
+    "data/lexicon/cache/ulif_raw.sqlite": "c54fc5c061ffea4b7dc74df4ccc4017bc7c1dd2d21a8ab2ec466acf8b268e4c3",
+    "data/puls/acquisition-receipt.json": "e981323882eaaf18f67bec978e855c0854fbf9c275341729bcba813910ab29bb",
+    "data/puls/entries.jsonl": "1cc3e150a5cdf2aa38ee6f07b49338f8675427e92a8dd2f40c8f6b9dc2ee2875",
+    "data/puls/entries.source-rows.jsonl": "847578961b37ecf32e103c3c7b9791a687b0b2526a9c7a8bd070f940c3b46387",
+    "data/sources-generations/sources.20261030T191244Z-485bfef02834.db": "260213072fe896b83720394965cd783b58e8486a0002af85f450b81d429fc8a5",
+    "data/vesum.db": "f640772e73b02dfcaf8e219938d22d2d91c9877294291b2f7f4145b3d7b20035",
+    "docs/sources/permissions-register.yaml": "2c49040418459dc5bdef573b0d309e807173ddef10936337ee12b00efd0d4fe0",
+    "lexicon-manifest-81c695cdd5a5.json": "81c695cdd5a5fdbd09fe2062884f663f891368b52a8de9f18340c2100a998801",
+    "lexicon-manifest-81c695cdd5a5.json.gz": "5f53db298f7adc2153881b1d0876f3a558919158bc9a56fede74a0e5aaf9bd86",
+    "registry/atlas/identity/registry.json": "681be77e60edbe621ca68e680db2bffbbd9e99267b011fb0515e090fe8d8a06d",
+    "registry/atlas/source-completeness/manifest-contract.md": "9da8eaeee2228b436bcd90b82d3c03ed569dcfab37146c061453131721024365",
+    "registry/atlas/source-completeness/required-source-matrix.md": "66b01518921683598726bf148fb43cf11875a9d45726012bd8fdc2c1be545295",
+    "registry/atlas/word-card-scale-slice1.json": "e043005f55f4c1297f0cd48c05dc2ad4d982e3db59befa606cd3e6bff86c1db0",
+    "scripts/config/vesum_source.lock.json": "26558a1a59af573bdb044193e1aaead51a2f924a92f8bbde40b76d4ff34e1264",
+    "scripts/data/stress_overrides.yaml": "86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9"
+  },
+  "rebuilt_legacy123_cohort": {
+    "extraction_method": {
+      "vesum_query": "SELECT DISTINCT lemma FROM forms_all WHERE lemma != '' ORDER BY lemma LIMIT 256628",
+      "atlas_query": "SELECT slug, lemma, entry_type, pos, cefr, review_state, visibility FROM articles WHERE visibility = 'public' ORDER BY lemma, slug",
+      "ulif_checked_query": "SELECT id, normalized_query, homonym_index, canonical_headword, status, register_position, raw_response_ref, response_sha256, retrieved_at FROM ulif_dictua_entries WHERE homonym_checked = 1 AND status IN ('ok', 'parse_error') ORDER BY id",
+      "matching_rule": "case-folded exact membership against checked ULIF normalized_query and combining-acute-stripped canonical_headword (homonym_checked=1, status IN ('ok','parse_error')); unchecked ULIF linkage also uses case-folded matching",
+      "cutoff_limit": 256628,
+      "cutoff_lemma": "опечалюючи",
+      "vesum_total_distinct_lemmas": 422656
+    },
+    "reproduced_historical_counts_issue_8333_comment_5749722387": {
+      "vesum_prefix_processed": 256628,
+      "vesum_prefix_absent_from_checked_ulif": 133214,
+      "vesum_prefix_absent_capitalised": 25958,
+      "public_atlas_cohort_count": 123,
+      "public_atlas_cohort_with_cefr": 90,
+      "in_pinned_atlas_manifest_v01_count": 123,
+      "linked_vesum_entry_id_count": 126,
+      "unreconstructable_count": 0
+    },
+    "post_cutoff_residual": {
+      "residual_count": 117,
+      "residual_with_cefr": 75,
+      "full_vesum_total_count": 240,
+      "full_vesum_total_with_cefr": 165,
+      "artifact_sha256": "bb1f2570a1611c138da2433d99b08b592995f3e96142a83a0de704eba4b9c795",
+      "artifact_bytes": 22127
+    },
+    "cohort_artifact_sha256": "96b7fcfdc502366bb2b9eff2f3cff928902f2a57260fb2484c3f03d04d0aa34d",
+    "cohort_artifact_bytes": 45081,
+    "unreconstructable_cases": []
+  },
+  "full_baseline_manifest": {
+    "manifest_sha256": "df88508fd45787c529c1b702d9b551ed78633afa07374b7f1a6b8d3e34b75a5c",
+    "manifest_bytes": 168072992,
+    "range_count": 23,
+    "vesum_total_entries": 442458,
+    "ulif_checked_ok_entries": 262735,
+    "ulif_checked_parse_error_entries": 77,
+    "ulif_unchecked_extension_entries": 6457,
+    "key_index_sha256": {
+      "range-ulif-packet-20369.source-index.v1.json": "f2dbff01155c2b2c913aa8b991e2b187784ae437108e41131f536044ab6afcf3",
+      "range-ulif-checked-rest.source-index.v1.json": "974c8eb246716284f74b724b2059490b5bed6d2b5be4e8350df7254f50a519cf",
+      "range-ulif-checked-parse-errors.source-index.v1.json": "6ad04e06c4f949dff94613df39275cecdc9742f2bf76682409c11c3b4a086182",
+      "range-ulif-unchecked-extension.source-index.v1.json": "2ae2f64e0a71ed05bf0c9e34d92d17c7487d4cc41ce854a3f838f611a567a752",
+      "range-vesum-packet-14196-legacy123.source-index.v1.json": "c0d70ec38136fda91df749cc159f0929417861521162282aa9c4c7db3372be91",
+      "range-vesum-baseline-rest.source-index.v1.json": "869e1774fc4ca991c0f0e8bc01d3775e5b25398c0f8582b06da7ebaddada2364",
+      "range-sum20-packet-1957.source-index.v1.json": "1dbfbf4e70195b16a373718a543f424a6424740f71f6a175d8e3077bfec867a5",
+      "range-legacy123-rebuilt.source-index.v1.json": "a92bacd9bb1891ec4702da709ff930ccd0f7f7ee364cb00c282ab160c1a3d256"
+    },
+    "word_card_universe_check_baseline": {
+      "passed": true,
+      "selected_range_count": 19,
+      "elapsed_seconds": 86.115,
+      "peak_rss_kib": 2027424
+    }
+  },
+  "bounded_packet_accounting": {
+    "inputs_sha256": {
+      "requirements": "653567a7671cf4fec02ee1d80cb84ac2d2680910cc3b19eee920799ddf792e34",
+      "source_manifest": "15ced1b1e0e7ce9ef72eff001db765d6c4d0966bebf4860d0d22dce9f02a8734",
+      "stage_evidence": "fe77e330a75763782a93f18d09a75195997b3d7d31c1b1dce50fbc5987886c1a",
+      "lexical_universe": "7b8c66654721aed587b7cf15a6ec66484d3d10b813a7e61e1cce9a5b819fa1c5",
+      "legacy_membership": "40c819bc141953725e7306e2287d39e4f1c39a9c46af0c932e30850c0844b65c",
+      "atlas_manifest": "81c695cdd5a5fdbd09fe2062884f663f891368b52a8de9f18340c2100a998801"
+    },
+    "canonical_atlas_run": {
+      "cli_exit_code": 2,
+      "status": "INCOMPLETE_DIAGNOSTIC",
+      "gap_count": 1,
+      "sole_open_gap": "G-KARAVANSKY",
+      "rebuilt_legacy123_gap_count": 0,
+      "partitioned_requirement_count": 19,
+      "unpartitioned_requirement_count": 1,
+      "required_requirement_count": 20,
+      "supplied_unit_count": 267,
+      "stage_record_count": 1869,
+      "lexical_member_count": 124,
+      "legacy_member_count": 123,
+      "legacy_expected_obligation": 123,
+      "atlas_census_entry_count": 27472,
+      "atlas_census_src_legacy123_exact_key_matched": 123,
+      "two_runs_byte_identical": true,
+      "idempotent_rerun_exit_code": 2,
+      "manifest_receipt_sha256": "fb3805f6584da5d9467439ece1547a5b3228585c91df76ec313c17a6f569e530",
+      "output_count": 22,
+      "key_outputs_sha256": {
+        "SRC-ULIF.json": "6d480e9f310d155ea21d4691bef796f42786f58f30a53e2f852ea45369f14d9d",
+        "SRC-VESUM.json": "5c167ab610a218ba1a416affadd6c892583b149d0eb4cb5818d5aaaf7d641e4e",
+        "SRC-SUM20.json": "4bff2b83bc397d3da0b0e417105ac39193d230cd147bdb899a11b951f1fa75f9",
+        "SRC-KARAVANSKY.json": "733620ea8d791d77205a49489f271a29617bde53e5a233dff204d3fe16d2bcd2",
+        "SRC-LEGACY123.json": "3e122bda253951cfcfd8d91b1587fe7514a6f4560bfd6e82d0e234d0070fe425",
+        "members.json": "d2cbd3d95a66084ec3ab26fc07e7b85607b2406c276b6795e0876700e99fd254",
+        "atlas-census.json": "c7c745ec4d27c766c12b62d937a2bcbfc089a8696959ad6b1507cd8564cf14ad"
+      }
+    },
+    "optional_puls_census_run": {
+      "cli_exit_code": 2,
+      "status": "INCOMPLETE_DIAGNOSTIC",
+      "gap_count": 1,
+      "sole_open_gap": "G-KARAVANSKY",
+      "manifest_receipt_sha256": "839bfbdb7576de493efde0bc1631e31d7e9c073a14bdc8ea33877312186f8deb",
+      "puls_census_sha256": "d531a4e3528789bdc0e7110b61276d76cc3a4191af6cd9dda7e7a1493048d542"
+    },
+    "golden_set_replay": {
+      "accounting_replay_byte_matched": true,
+      "outputs_byte_matched": 22,
+      "complete_data_fails_closed_on_missing_steward_file": true,
+      "verification_receipt_sha256": "02804ea1a0ad42fe93acbc1dbf5d010e95e7d99f1b88e0005eb1961d9b5f7f63"
+    }
+  }
+}
