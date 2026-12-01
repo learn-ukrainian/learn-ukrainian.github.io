@@ -122,8 +122,8 @@
   },
   "failures": [],
   "inputs": {
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "322d5a1d899b9cb5b88c6f216e653a735c3654ec1646ecf027efb8fe98c974f2",
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "513cedd5c012492a550426321e292982be6a0811d89cfd580b85017720d155ee",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "d918d3155c15d290e57204b5c6a80c3b575d8f3a55a538c176e213f6d39615e4",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "8f8f8f97747901c54e029efd32fe6ca4e95b698a5893ea1d1c00decf597db92d",
     "curriculum/l2-uk-en/evidence/a1/first-conversations.yaml": "09386a627d4d6fc68e4929a023bc7137b2f78d34b6bbabe22e5688f87ec6f811",
     "curriculum/l2-uk-en/evidence/a1/first-conversations.yaml.lock": "fad853825b4cfbfc63cd1bab0322f0477aed27ff87a232787ccaa95ee1584424",
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "ff1a22c4572d5a0b1668641c5c31c3e5e1fb63b899e7e6cde7a6a3a533a27457",
@@ -131,10 +131,10 @@
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/first-conversations.yaml": "6ebe4515f371695b5d8a6ad997ca5fa7d09d48c6e9006ebd989a08ca7f77db4b",
     "curriculum/l2-uk-en/lesson-plans/a1/first-conversations.yaml": "44fd9145d0d7ece7b27b2e92dbf580b3045ee1ae9413586e544f5c63246af440",
     "curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml": "7fff0950d868daf93fe15d89b0ff10dd7b4f8f4bea71ab45f76e415d8a275002",
-    "curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml": "279e198ce8d83e0da6cacc65ac15e6bba91d6346b6f42172b890f1f7e1ede2b2",
+    "curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml": "a2f811c293f9ff88d42153525b3e64a3c57e6f5463cf7db82cbd7b4acaa2187c",
     "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "91d4a36f508dcd1cbe72fa2c87b4c72ca92c27788eed5f1d0a28641e4df7bc21",
     "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "02e6ad53a2daada878da69e13e25439cde479e84d2bd530baf9f2025e3a2163f",
-    "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "a3a4ba1824b2df584689d2975f9fda6b26edab2d3465300591352867495452c2",
+    "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "426b52f742d8b3477213d60b33eca480dfce0f415ad4e19edccda3dee86efa4b",
     "docs/epics/fresh-build-a1-arc.md": "98fe11dfd67f439bd51f2f82183aa351ab5c6cfdb85006101da69865fbdb8454",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "76b37333253ba1519ff19a6384b1ae4c065292bf64066b463cbe0ace45d06222",
@@ -182,7 +182,7 @@
     {
       "code": "earlier_core_not_recycled",
       "lesson": null,
-      "message": "54 of 76 core records of earlier positions appear in no recycled list of this module: W-013 'наш' (position 4), W-014 'ваш' (position 4), W-062 'ні' (position 2), W-091 'Ніна' (position 3), W-093 'Іван' (position 3), W-096 'так' (position 2), W-121 'їжа' (position 5), W-138 \"сім'я\" (position 4), W-158 'син' (position 4), W-183 'Україна' (position 5), W-184 'Київ' (position 5), W-188 'вишиванка' (position 5), W-189 'герб' (position 5), W-191 'калина' (position 5), W-192 'лелека' (position 5), W-193 'писанка' (position 5), W-194 'прапор' (position 5), W-196 'мова' (position 3), W-198 'українець' (position 5), W-199 'українка' (position 5), W-200 'вечір' (position 2), W-203 'кіт' (position 4), W-210 'мати' (position 4), W-215 'юшка' (position 5), W-217 'дзвінок' (position 5), W-219 'жук' (position 5), W-220 'ніч' (position 2), W-222 'батько' (position 4), W-229 'донька' (position 4), W-233 'чоловік' (position 4), W-234 'бабуся' (position 4), W-235 'дідусь' (position 4), W-237 'ранок' (position 2), W-239 'брат' (position 4), W-240 'дружина' (position 4), W-242 'булава' (position 5), W-245 'лікар' (position 3), W-246 'лікарка' (position 3), W-247 'пес' (position 4), W-274 'па-па' (position 2), W-288 'Доброго ранку!' (position 2), W-289 'Добрий вечір!' (position 2), W-291 'Будь ласка!' (position 2), W-292 'Дякую!' (position 2), W-293 'Вибачте!' (position 2), W-295 'Вітаю!' (position 2), W-301 'У мене є...' (position 4), W-310 'київський' (position 5), W-311 'український' (position 5), W-312 'Аргентина' (position 3), W-313 'коханий' (position 4), W-314 'кохана' (position 4), W-318 'домашня тварина' (position 4), W-319 'домашній улюбленець' (position 4) (#9487 C6)",
+      "message": "60 of 82 core records of earlier positions appear in no recycled list of this module: W-013 'наш' (position 4), W-014 'ваш' (position 4), W-062 'ні' (position 2), W-091 'Ніна' (position 3), W-093 'Іван' (position 3), W-096 'так' (position 2), W-121 'їжа' (position 5), W-138 \"сім'я\" (position 4), W-158 'син' (position 4), W-183 'Україна' (position 5), W-184 'Київ' (position 5), W-188 'вишиванка' (position 5), W-189 'герб' (position 5), W-191 'калина' (position 5), W-192 'лелека' (position 5), W-193 'писанка' (position 5), W-194 'прапор' (position 5), W-196 'мова' (position 3), W-198 'українець' (position 5), W-199 'українка' (position 5), W-200 'вечір' (position 2), W-203 'кіт' (position 4), W-210 'мати' (position 4), W-215 'юшка' (position 5), W-217 'дзвінок' (position 5), W-219 'жук' (position 5), W-220 'ніч' (position 2), W-222 'батько' (position 4), W-229 'донька' (position 4), W-233 'чоловік' (position 4), W-234 'бабуся' (position 4), W-235 'дідусь' (position 4), W-237 'ранок' (position 2), W-239 'брат' (position 4), W-240 'дружина' (position 4), W-242 'булава' (position 5), W-243 'викладач' (position 3), W-245 'лікар' (position 3), W-246 'лікарка' (position 3), W-247 'пес' (position 4), W-259 'айтівець' (position 3), W-260 'інженер' (position 3), W-261 'дизайнер' (position 3), W-274 'па-па' (position 2), W-288 'Доброго ранку!' (position 2), W-289 'Добрий вечір!' (position 2), W-291 'Будь ласка!' (position 2), W-292 'Дякую!' (position 2), W-293 'Вибачте!' (position 2), W-295 'Вітаю!' (position 2), W-297 'Моє прізвище...' (position 3), W-301 'У мене є...' (position 4), W-310 'київський' (position 5), W-311 'український' (position 5), W-312 'Аргентина' (position 3), W-313 'коханий' (position 4), W-314 'кохана' (position 4), W-318 'домашня тварина' (position 4), W-319 'домашній улюбленець' (position 4), W-320 'журналіст' (position 3) (#9487 C6)",
       "step": null
     },
     {

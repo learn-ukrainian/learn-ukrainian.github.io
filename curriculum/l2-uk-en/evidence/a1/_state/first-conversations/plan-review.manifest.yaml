@@ -10,22 +10,22 @@ inputs:
     sha256: f22f6507d70c3ba26253a2757994c04714d9d633c8071c17c4dc8e64ab230960
   grammar:
     path: curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml
-    sha256: cd2e56038a00c1d274f603dfba42b47c0e20745db11ae60b48da368ec5e6f334
+    sha256: 64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a
   learner_state:
     path: curriculum/l2-uk-en/evidence/a1/_state/first-conversations/plan-review.learner-state.yaml
-    sha256: e3b3f0e8e5dc1a4d5fb04667d07f831b063b6043eae3956bd096ce3a111a0f51
+    sha256: 196fa3c89c528d13fcdaae3d547c7d9eae67dde3a62f45b76c8f33cff5a12244
   pack:
     path: curriculum/l2-uk-en/evidence/a1/first-conversations.yaml
-    sha256: d8afd475d303a0d364d8c73f3c52267f3ec964c8d857c2861b741e4373a72fc7
+    sha256: 09386a627d4d6fc68e4929a023bc7137b2f78d34b6bbabe22e5688f87ec6f811
   pack_lock:
     path: curriculum/l2-uk-en/evidence/a1/first-conversations.yaml.lock
-    sha256: 3acfab1128843c4a411307251eefdc801654eae08c10f452d08a74ab327e79a2
+    sha256: fad853825b4cfbfc63cd1bab0322f0477aed27ff87a232787ccaa95ee1584424
   pack_verify_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/first-conversations/pack-verify.report.json
-    sha256: 456f197629d91b88030377b99599d4074402fa06f5f701fd24d1905faa310adc
+    sha256: 2a5cfcf212de6c494bd5312574b8d9f2a989c36577b0d848296f4130a17029fc
   plan:
     path: curriculum/l2-uk-en/lesson-plans/a1/first-conversations.yaml
-    sha256: 194e4d06ea67221e477f1379df0b6aa3ef8632d552b29bddaccbf71dd123d7d7
+    sha256: 44fd9145d0d7ece7b27b2e92dbf580b3045ee1ae9413586e544f5c63246af440
   requirements:
     path: docs/epics/fresh-build-requirements.md
     sha256: fbbe55990264441591b3158adb928621da26bf726c620729bcddd4f6b17ed67f
@@ -34,16 +34,16 @@ inputs:
     sha256: 6ebe4515f371695b5d8a6ad997ca5fa7d09d48c6e9006ebd989a08ca7f77db4b
   validate_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/first-conversations/plan-validate.report.json
-    sha256: 8305dd367dc716592afc8649291763803bd388d71b74ee4ac0f9a9f920d0fdda
+    sha256: 7b70e9575b63d59f678e4dc77fd98b5e76034082a8b85d2cd59f54ad4cf1ca31
   words:
     path: curriculum/l2-uk-en/evidence/a1/_words.yaml
-    sha256: 8ff6f38e34eedc3151bf15f3c622ed318113a5d7e94eb2880c7b14e2ba86f761
+    sha256: d918d3155c15d290e57204b5c6a80c3b575d8f3a55a538c176e213f6d39615e4
   words_lock:
     path: curriculum/l2-uk-en/evidence/a1/_words.yaml.lock
-    sha256: 0581c149864df57af58f0b8675a88924869a212d4f21ddaa6103d3223213aa40
+    sha256: 8f8f8f97747901c54e029efd32fe6ca4e95b698a5893ea1d1c00decf597db92d
 kind: plan
 learner_state:
-  sha256: 9caa1103633b10aa92059de23d732a7a161f4dce60cd8b53c7801e3c1ac9f6f2
+  sha256: 8cd8c43c75ad21c98df74e9fca368ba874d73558c02be03f23e418b6a30d77a5
   source: planned_state
 level: a1
 manifest_schema: 1
