@@ -3,7 +3,7 @@ module: my-family
 level: a1
 sequence: 4
 slug: my-family
-version: '3.0'
+version: '4.0'
 title: родина
 subtitle: Family photo captions, five new letters, the apostrophe and the b/p sound pair
 focus: Introduce people in a chosen family photo or equivalent using supported possessive phrases.
@@ -25,6 +25,8 @@ changelog:
   and intonation, teach complete family captions, and give the recap a solo route.'
 - '3.0 (2026-12-01): Practise sound values in words, sort voiced and voiceless sounds across
   familiar pairs, and model the photo question and its reply.'
+- '4.0 (2026-12-01): Add a sourced spouse caption and the two whole oral possessive chunks
+  before their agreement lesson in position 8.'
 arc_ref:
   level: a1
   position: 4
@@ -223,7 +225,7 @@ lessons:
   slug: family-and-apostrophe
   title: сім’я
   kind: teach
-  job: Read a familiar family word with the apostrophe and label children in a chosen family context.
+  job: Read a family word with the apostrophe and choose labels for children or a spouse in a photo.
   rationale: Separate pronunciation has an immediate use in a familiar family label. The source rules
     are reduced to the encountered pattern; no exhaustive spelling exceptions or line-break drills appear.
     English explains the task and the source-grounded model. Spoken rehearsal precedes supported print.
@@ -257,6 +259,10 @@ lessons:
         evidence: W-229
         forms:
         - noun:anim:f:v_naz
+      - lemma: дружина
+        evidence: W-240
+        forms:
+        - noun:anim:f:v_naz
       incidental: []
       recycled:
       - W-081
@@ -271,6 +277,8 @@ lessons:
       Keep the typographic apostrophe in learner print. Introduce the child, son and daughter labels in
       a chosen profile. Show two whole caption choices for the same speaker, such as «мій син» and
       «моя донька», then show the matching your captions. Reuse the speaker arrow from lesson 1.
+      Offer the wife label W-240 in a chosen adult spouse profile. Play the word model V-307 and give
+      its English cue and photo context from T-306. Keep this label by ear until Ж and Ш are acquired.
       Practise picking a whole caption from the card.
     introduces:
       letters: *id004
@@ -281,6 +289,7 @@ lessons:
       - W-202
       - W-158
       - W-229
+      - W-240
     uses:
       grammar: []
       vocabulary:
@@ -293,7 +302,9 @@ lessons:
     - T-301
     - T-303
     - T-304
+    - T-306
     - V-301
+    - V-307
     practice:
     - a1
     needs: []
@@ -306,6 +317,7 @@ lessons:
       - W-202
       - W-158
       - W-229
+      - W-240
       - W-081
       - W-101
       - W-205
@@ -324,12 +336,14 @@ lessons:
     type: observe
     placement: inline
     focus: Observe the apostrophe in the source-attested family word. Use the two separate print cues
-      from T-301 and say the worked form. Use the word as the title of a chosen family photo.
+      from T-301 and say the worked form. Use the word as the title of a family photo. Match the English
+      spouse cue to its adult photo and rehearse the fixed oral model when available.
     targets:
     - W-138
     - W-202
     - W-158
     - W-229
+    - W-240
     learner_reads: []
   - id: a2
     type: quiz
@@ -414,6 +428,14 @@ lessons:
         evidence: W-203
         forms:
         - noun:anim:m:v_naz
+      - lemma: наш
+        evidence: W-013
+        forms:
+        - adj:m:v_naz:pron:pos
+      - lemma: ваш
+        evidence: W-014
+        forms:
+        - adj:m:v_naz:pron:pos
       incidental: []
       recycled:
       - W-081
@@ -436,6 +458,10 @@ lessons:
       sister, grandfather and cat labels. Model the available possessive captions as whole chunks,
       including «моя сестра», «твоя сестра», «мій брат» and «твій брат». Mark word stress in the
       sister and grandmother labels using their verified word records and tap their strongest beat.
+      Play V-308 and V-309 and combine each recorded word with the familiar grandfather label.
+      Show two English captions and arrows to the owners. Model «наш дідусь» when the speakers share
+      a grandfather and «ваш дідусь» when a guest addresses the family. Ground the fixed chunks in
+      T-304 and T-306. Keep both captions by ear until Ш is acquired. Teach agreement in position 8.
     introduces:
       letters: *id007
       grammar:
@@ -446,6 +472,8 @@ lessons:
       - W-234
       - W-235
       - W-203
+      - W-013
+      - W-014
     uses:
       grammar:
       - G-a1-014
@@ -466,8 +494,11 @@ lessons:
     - T-305
     - T-303
     - T-304
+    - T-306
     - V-301
     - V-306
+    - V-308
+    - V-309
     practice:
     - a1
     needs: []
@@ -483,6 +514,8 @@ lessons:
       - W-234
       - W-235
       - W-203
+      - W-013
+      - W-014
       - W-081
       - W-101
       - W-205
@@ -508,12 +541,16 @@ lessons:
     placement: inline
     focus: Use the printed voice marks for Б and П. Alternate the sounds and feel the difference in
       throat vibration. Rehearse the family labels from the worked photo with verified stress cues.
+      Hear each whole grandfather caption and point to its English cue, for shared ownership or
+      a guest speaking to the family. Use the recordings and the familiar grandfather label.
     targets:
     - W-206
     - W-239
     - W-234
     - W-235
     - W-203
+    - W-013
+    - W-014
     learner_reads: []
   - id: a2
     type: match-up

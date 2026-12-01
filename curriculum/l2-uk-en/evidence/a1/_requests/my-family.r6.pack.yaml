@@ -46,6 +46,15 @@ texts:
     last_words: плоди — плоти, дужка — душка, дам — там. 77
   supports: The b/p family is rehearsed with the newly acquired b letter; no unrelated pair families are
     introduced.
+- id: T-306
+  source:
+    table: textbooks
+    chunk_id: ulp-1-00-lesson-notes_l0007_w008
+  span:
+    first_words: В) Це (наш, наше, наші) дідусь Олег.
+    last_words: Е) Це (ваш, ваша, ваше) дружина?
+  supports: Gives the adult spouse label and the photo context for the fixed oral our-grandfather
+    chunk. The source choices and the agreement explanation are reserved for later study.
 videos:
 - id: V-301
   url: https://www.youtube.com/watch?v=LARvKb7D38M
@@ -107,4 +116,34 @@ videos:
     letters: [Б]
     words: []
     segment: null
+# V-307 through V-309 come from the Play buttons on the corresponding rows of
+# https://www.ukrainianlessons.com/ph-essential/. Publisher-page SHA-256:
+# d5447ddad464161e47c7dd1d730eb5b2b980572122474172a487a6cdb8f6d609
+# V-307 (wife): 748b5bf5c050f75784f6915c7b36bac0f3f2f2da357e7bbbc5bb932dca9f11c2
+# V-308 (our): 44196d12223d5f0b1bd4f466c14168521fd0d07d036b378d11654e39ed201faf
+# V-309 (formal or plural your): e057c385f14837d17ce4447eccc218a6b4a65c5e213db78462f299f48fbfab58
+- id: V-307
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/66_druzhyna.mp3
+  channel: Ukrainian Lessons
+  use: Listen to the word for wife and choose the matching photo cue.
+  models:
+    letters: []
+    words: [W-240]
+    segment: 0–1.278118
+- id: V-308
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/62_nash.mp3
+  channel: Ukrainian Lessons
+  use: Listen to the word for our and combine it with the familiar grandfather label.
+  models:
+    letters: []
+    words: [W-013]
+    segment: 0–1.190975
+- id: V-309
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/63_vash.mp3
+  channel: Ukrainian Lessons
+  use: Listen to the word for your and combine it with the grandfather label when speaking to the family.
+  models:
+    letters: []
+    words: [W-014]
+    segment: 0–1.132880
 standard: []

@@ -3,7 +3,7 @@ module: things-have-gender
 level: a1
 sequence: 8
 slug: things-have-gender
-version: '1.0'
+version: '2.0'
 title: Рід іменників
 subtitle: Familiar belongings, noun gender and the complete singular possessive set
 focus: Identify familiar belongings using noun gender and the complete singular possessive set, including
@@ -22,6 +22,8 @@ register: neutral
 changelog:
 - '1.0 (2026-10-31): Independently authored for #8425 steps 1-4 under the approved r6 arc. Plans only;
   no lesson builds.'
+- '2.0 (2026-12-01): Recycle the two fixed oral possessives from position 4 in the existing
+  systematic singular-agreement lesson.'
 arc_ref:
   level: a1
   position: 8
@@ -372,18 +374,12 @@ lessons:
       - T-701
     vocabulary:
       core:
-      - lemma: наш
-        evidence: W-013
-        forms: &id007
+      - lemma: їхній
+        evidence: W-015
+        forms:
         - adj:m:v_naz:pron:pos
         - adj:f:v_naz:pron:pos
         - adj:n:v_naz:pron:pos
-      - lemma: ваш
-        evidence: W-014
-        forms: *id007
-      - lemma: їхній
-        evidence: W-015
-        forms: *id007
       - lemma: рюкзак
         evidence: W-211
         forms:
@@ -400,6 +396,8 @@ lessons:
       recycled:
       - W-010
       - W-011
+      - W-013
+      - W-014
       - W-204
       - W-207
       - W-251
@@ -409,7 +407,8 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Use T-702 to introduce all singular-gender forms of our, polite/plural your and their. Distinguish
+    teach: Recall the fixed oral our and polite or plural your captions from position 4. Use T-702 to
+      teach the full singular agreement system for those possessives and their. Distinguish
       a plural or polite owner from multiple possessed objects. Label a backpack, pen or laptop for the
       chosen owner, then vary the noun across the already acquired masculine, feminine and neuter set.
       Use only nominative singular objects.
@@ -418,8 +417,6 @@ lessons:
       grammar: &id009
       - G-a1-029
       vocabulary:
-      - W-013
-      - W-014
       - W-015
       - W-211
       - W-221
@@ -429,6 +426,8 @@ lessons:
       vocabulary:
       - W-010
       - W-011
+      - W-013
+      - W-014
       - W-204
       - W-207
       - W-251
@@ -473,7 +472,7 @@ lessons:
     type: phrase-table
     placement: inline
     focus: Use an owner card and an acquired noun to build a singular possessive label. Present the three
-      gender forms of each new possessive record, then contrast the polite recipient with a group of owners
+      gender forms of all three possessives, then contrast the polite recipient with a group of owners
       without introducing plural object agreement.
     targets:
     - W-013

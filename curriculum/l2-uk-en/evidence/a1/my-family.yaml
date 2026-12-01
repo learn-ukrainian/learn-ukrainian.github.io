@@ -1,8 +1,8 @@
 built_with:
-  mcp_commit: 54d70e57296578ed88ef1e86b0ee322f57be9d8d
+  mcp_commit: 0899d1fb7e2b5a390702275db9f37769ac6bb1f4
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: e7931c495f3e6293222b5de214dd3f014e57bed1499e9bad0cd366f8ec7b9244
+  sources_db: 61b4a5742e2db8e17ee36a27e4ed83d8e2e20eab2cf3c5c25c8b586fb470936e
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
   trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
@@ -391,6 +391,22 @@ texts:
     row_sha256: fcd4edf0ce83c4ebf9b8f2248df6bba74d31a3d2a5f9a6919e4ccc9880308cd4
     section_id: 26255
   supports: The b/p family is rehearsed with the newly acquired b letter; no unrelated pair families are introduced.
+- id: T-306
+  quote: "В) Це (наш, наше, наші) дідусь Олег.\n                                                                6.    У неї\
+    \ є одна племінниця.\nГ)   Це (їхня, їхнє, їхні) батьки.\n                                                           \
+    \     7.    У мене є дві внучки і три внуки.\nД) Це (твій, твоя, твоє) хлопець?\nЕ) Це (ваш, ваша, ваше) дружина?"
+  sha256: d6305fd929b1552f3f2c40294b6fb17f485ae3d5788bbf8f6b818b629f1d8527
+  source:
+    author: Ukrainian Lessons Podcast
+    chunk_id: ulp-1-00-lesson-notes_l0007_w008
+    file: ulp-1-00-lesson-notes
+    grade: ''
+    kind: textbook
+    page: null
+    row_sha256: 193e31ac6bc8b132220e0dc53bf6ff30b08404fa5debf9dfdfff7185504af6c7
+    section_id: null
+  supports: Gives the adult spouse label and the photo context for the fixed oral our-grandfather chunk. The source choices
+    and the agreement explanation are reserved for later study.
 videos:
 - channel: VERBA SCHOOL
   checked:
@@ -482,3 +498,45 @@ videos:
   url: https://www.youtube.com/watch?v=V1hxBE_JbGg
   use: Optional Б pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/, heading Б б and its
     video embed. Publisher-page SHA-256 3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-01'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/66_druzhyna.mp3
+    http_status: 200
+  id: V-307
+  models:
+    letters: []
+    segment: 0–1.278118
+    words:
+    - W-240
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/66_druzhyna.mp3
+  use: Listen to the word for wife and choose the matching photo cue.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-01'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/62_nash.mp3
+    http_status: 200
+  id: V-308
+  models:
+    letters: []
+    segment: 0–1.190975
+    words:
+    - W-013
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/62_nash.mp3
+  use: Listen to the word for our and combine it with the familiar grandfather label.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-01'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/63_vash.mp3
+    http_status: 200
+  id: V-309
+  models:
+    letters: []
+    segment: 0–1.132880
+    words:
+    - W-014
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/63_vash.mp3
+  use: Listen to the word for your and combine it with the grandfather label when speaking to the family.
