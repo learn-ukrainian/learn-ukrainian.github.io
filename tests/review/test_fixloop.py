@@ -1199,6 +1199,115 @@ def test_the_cli_records_a_dispute_and_an_operator_decision(world: World, capsys
     assert "not waiting for the operator" in capsys.readouterr().err
 
 
+def _review(world: World, n: int, i: int, *, accepted: bool = False) -> None:
+    """One first-seat review of lesson ``n`` (0: the plan, written as the recorder writes it): a counted failure,
+    or an accepted APPROVE."""
+    if n != db.PLAN_LESSON_N and accepted:
+        assert world.record(world.make_return(n)).verdict == "APPROVE"
+        return
+    if n != db.PLAN_LESSON_N:
+        record_module.record_return(
+            None,
+            manifest_path=world.manifest(n),
+            task_id="review-claude",
+            repo_root=world.root,
+            db_path=world.db,
+            tasks_dir=world.tasks_dir,
+            review_id=f"rf-{n}-{i}",
+            attempt_id=f"af-{n}-{i}",
+            failure="timeout",
+        )
+        return
+    conn = db.connect(world.db)
+    try:
+        with db.transaction(conn):
+            db.insert_attempt(
+                conn,
+                {
+                    "review_id": f"rf-plan-{i}",
+                    "attempt_id": f"af-plan-{i}",
+                    "kind": "plan",
+                    "level": LEVEL,
+                    "slug": SLUG,
+                    "lesson_n": None,
+                    "manifest_sha256": "0" * 64,
+                    "reviewer_model": "gpt-6.2-sol",
+                    "reviewer_family": "openai",
+                    "harness": "codex",
+                    "verdict": "APPROVE" if accepted else "FAILED",
+                    "validated_at": "t",
+                    "task_id": "review-codex",
+                    "failure_reason": None if accepted else "timeout",
+                },
+            )
+            if not accepted:
+                db.bump_budget(conn, LEVEL, SLUG, db.PLAN_LESSON_N, "review_failures")
+    finally:
+        conn.close()
+
+
+def _review_failure_targets(world: World) -> set[int]:
+    conn = db.connect(world.db)
+    try:
+        found = fixloop.terminal_transitions(conn, LEVEL, SLUG, [1, 2, 3], PARAMS, needs_regeneration=False)
+    finally:
+        conn.close()
+    return {item["lesson"] for item in found if item["reason"] == fixloop.REASON_REVIEW_FAILURE}
+
+
+@pytest.mark.parametrize("n", [2, db.PLAN_LESSON_N], ids=["lesson", "plan"])
+def test_an_approved_retry_decision_lifts_the_review_failure_terminal_exactly_once(
+    world: World, n: int, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Defect class: an approved retry decision that never lifts the review-failure terminal (#13531)."""
+    terminal_at = PARAMS["review_failures_terminal_at"]
+    other = 1
+    for i in range(terminal_at):
+        _review(world, n, i)
+    _review(world, other, 0)  # another target's failures stay its own
+    assert _review_failure_targets(world) == {n}
+
+    capsys.readouterr()
+    decide = ("budget-decision", LEVEL, SLUG, str(n), "--budget", "review_failures", "--decided-by", "operator")
+    assert run(world, *decide, "--decision", "one more attempt") == 0
+    assert json.loads(capsys.readouterr().out)["budget"] == "review_failures"
+    assert _review_failure_targets(world) == set()  # exactly one more attempt may run
+    assert run(world, *decide, "--decision", "and another") == 2  # an unspent grant allows no second one
+    assert "not stopped for review failures" in capsys.readouterr().err
+    assert (
+        run(
+            world,
+            "budget-decision",
+            LEVEL,
+            SLUG,
+            str(other),
+            "--budget",
+            "review_failures",
+            "--decision",
+            "x",
+            "--decided-by",
+            "operator",
+        )
+        == 2
+    )  # lesson 1 is below the threshold: nothing to lift
+
+    _review(world, n, terminal_at)  # the granted attempt fails too
+    assert _review_failure_targets(world) == {n}  # terminal again: the grant was for one attempt only
+    _review(world, n, terminal_at + 1, accepted=True)  # a later accepted review has no decision of its own
+    assert _review_failure_targets(world) == {n}
+
+    conn = db.connect(world.db)
+    try:
+        budgets = db.module_budgets(conn, LEVEL, SLUG)
+        attempts = conn.execute(
+            "SELECT verdict FROM attempts WHERE level = ? AND slug = ? AND COALESCE(lesson_n, 0) = ?", (LEVEL, SLUG, n)
+        ).fetchall()
+    finally:
+        conn.close()
+    assert budgets[n]["review_failures"] == terminal_at + 1 and budgets[other]["review_failures"] == 1
+    assert sorted(a["verdict"] for a in attempts) == ["APPROVE"] + ["FAILED"] * (terminal_at + 1)
+
+
 def test_the_help_states_use_and_exit_codes() -> None:
     text = fixloop.build_parser().format_help()
     for word in ("Use after", "Do NOT use", "Examples:", "Exit codes", "regenerate", "operator-decision"):

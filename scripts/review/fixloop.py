@@ -693,6 +693,84 @@ def latest_first_attempts(conn: SQLiteConnection, level: str, slug: str) -> dict
     return latest
 
 
+_BUDGETED_ATTEMPTS = """
+    FROM attempts
+    WHERE level = :level AND slug = :slug AND lesson_n IS NULLIF(:n, :plan_n)
+      AND kind = CASE WHEN :n = :plan_n THEN 'plan' ELSE 'lesson' END
+      AND role = 'first' AND seed_id IS NULL
+"""
+
+
+def latest_budgeted_attempt(conn: SQLiteConnection, level: str, slug: str, n: int) -> sqlite3.Row | None:
+    """The latest first-seat, non-seeded attempt of lesson ``n`` (0: the plan), whatever its verdict."""
+    params = {"level": level, "slug": slug, "n": n, "plan_n": findings_db.PLAN_LESSON_N}
+    row: sqlite3.Row | None = conn.execute(
+        f"SELECT * {_BUDGETED_ATTEMPTS} ORDER BY seq DESC LIMIT 1", params
+    ).fetchone()
+    return row
+
+
+def review_failure_terminal(conn: Any, level: str, slug: str, n: int, params: dict[str, Any]) -> bool:
+    """Whether lesson ``n`` (0: the plan) is stopped for review failures (#13531).
+
+    ``findings_db.review_failure_terminal`` decides it while a recorded grant is unspent: the stop
+    is lifted for exactly one further attempt, which spends the grant whatever its verdict. The
+    failure counter is never reset, so the stop also stays lifted while every attempt since the
+    latest grant is an accepted review (APPROVE or REVISE): the granted attempt succeeded and
+    nothing has failed or been rejected since. The first failed or rejected attempt after the grant
+    reinstates the stop until a new grant is recorded. That clause belongs in the machinery check
+    (agentic-machinery/machinery#1866); remove it here once a release carrying the fix is adopted.
+    """
+    if not findings_db.review_failure_terminal(conn, level, slug, n, params):
+        return False
+    query = {"level": level, "slug": slug, "n": n, "plan_n": findings_db.PLAN_LESSON_N}
+    since, not_accepted = conn.execute(
+        "SELECT COUNT(*), COALESCE(SUM(verdict NOT IN ('APPROVE', 'REVISE') OR failure_reason IS NOT NULL), 0)"
+        f" {_BUDGETED_ATTEMPTS} AND seq > ("
+        "  SELECT MAX(after_attempt_seq) FROM review_failure_grants"
+        "  WHERE level = :level AND slug = :slug AND lesson_n = :n)",
+        query,
+    ).fetchone()
+    return not (since and not not_accepted)
+
+
+def record_review_failure_grant(
+    conn: Any, level: str, slug: str, n: int, reason: str, decided_by: str, params: dict[str, Any]
+) -> int:
+    """Grant one more review attempt of lesson ``n`` (0: the plan) after its review-failure stop.
+
+    Returns the attempt sequence the grant follows; the next budgeted attempt spends it. The stop
+    is checked with :func:`review_failure_terminal` in the same write transaction as the insert, so
+    a target that reopens in between (its granted retry was accepted) never receives a second
+    grant. ``findings_db.record_review_failure_grant`` checks only the narrower machinery predicate
+    inside its own transaction, which cannot be nested; switch back to it once
+    agentic-machinery/machinery#1866 is adopted.
+    """
+    if not reason.strip() or not decided_by.strip():
+        raise FixLoopError("a review failure grant needs a reason and who decided it")
+    if n < findings_db.PLAN_LESSON_N:
+        raise FixLoopError("a review failure grant needs a positive lesson number or 0 for the plan")
+    query = {
+        "level": level,
+        "slug": slug,
+        "n": n,
+        "plan_n": findings_db.PLAN_LESSON_N,
+        "reason": reason,
+        "decided_by": decided_by,
+        "decided_at": findings_db.now_iso(),
+    }
+    with findings_db.transaction(conn):
+        if not review_failure_terminal(conn, level, slug, n, params):
+            raise FixLoopError(f"{level} {slug} {n} is not stopped for review failures; nothing to grant")
+        row = conn.execute(
+            "INSERT INTO review_failure_grants (level, slug, lesson_n, after_attempt_seq, reason, decided_by, decided_at)"
+            f" VALUES (:level, :slug, :n, (SELECT COALESCE(MAX(seq), 0) {_BUDGETED_ATTEMPTS}), :reason, :decided_by,"
+            " :decided_at) RETURNING after_attempt_seq",
+            query,
+        ).fetchone()
+    return int(row[0])
+
+
 def terminal_transitions(
     conn: SQLiteConnection,
     level: str,
@@ -715,7 +793,7 @@ def terminal_transitions(
                     n,
                 )
             )
-        if row["review_failures"] >= params["review_failures_terminal_at"]:
+        if review_failure_terminal(conn, level, slug, n, params):
             found.append(
                 _terminal(
                     REASON_REVIEW_FAILURE,
@@ -859,6 +937,17 @@ def module_verdict_fingerprint_inputs(
             "SELECT * FROM budget_decisions WHERE level = ? AND slug = ? ORDER BY seq", (level, slug)
         ).fetchall()
     ]
+    latest_budgeted = {
+        str(row["lesson_n"]): _row_dict(latest_budgeted_attempt(conn, level, slug, row["lesson_n"]))
+        for row in budget_rows
+    }
+    grants = [
+        _row_dict(row)
+        for row in conn.execute(
+            "SELECT * FROM review_failure_grants WHERE level = ? AND slug = ? ORDER BY lesson_n, after_attempt_seq",
+            (level, slug),
+        ).fetchall()
+    ]
     return {
         "closure": closure,
         "plan_status": {
@@ -869,6 +958,8 @@ def module_verdict_fingerprint_inputs(
         "settle_items": settle_items,
         "budgets": budgets,
         "budget_decisions": decisions,
+        "review_failure_grants": grants,
+        "latest_budgeted_attempts": latest_budgeted,
     }
 
 
@@ -1243,6 +1334,8 @@ def build_parser() -> argparse.ArgumentParser:
             "  .venv/bin/python -m scripts.review.fixloop operator-decision a1 7 --decision 'keep: attested'\n"
             "  .venv/bin/python -m scripts.review.fixloop budget-decision a1 my-module 2 --decision 'one more round'"
             " --decided-by operator\n"
+            "  .venv/bin/python -m scripts.review.fixloop budget-decision a1 my-module 0 --budget review_failures"
+            " --decision 'one more attempt' --decided-by operator\n"
             "\nOutputs: report prints text (--json: one object); verdict writes\n"
             "curriculum/l2-uk-en/evidence/<level>/_state/<slug>/module-verdict.yaml; regenerate, dispute,\n"
             "operator-decision and budget-decision update batch_state/review-findings/<level>.sqlite. With --repair-projections,\n"
@@ -1290,12 +1383,23 @@ def build_parser() -> argparse.ArgumentParser:
     dispute.add_argument("n", type=int)
     dispute.add_argument("--reason", required=True)
     budget = sub.add_parser(
-        "budget-decision", help="record the operator's decision on a terminal budget (one more round or regeneration)"
+        "budget-decision",
+        help="record the operator's decision on a terminal budget (one more round, regeneration or review attempt)",
     )
     budget.add_argument("level")
     budget.add_argument("slug")
-    budget.add_argument("n", type=int, help="the lesson whose budget is terminal")
-    budget.add_argument("--budget", choices=("revise_rounds", "regenerations"), default="revise_rounds")
+    budget.add_argument("n", type=int, help="the lesson whose budget is terminal (0: the plan review)")
+    budget.add_argument(
+        "--budget",
+        choices=("revise_rounds", "regenerations", "review_failures"),
+        default="revise_rounds",
+        help=(
+            "the terminal budget decided on (default: revise_rounds); review_failures allows exactly one more"
+            " first-seat review attempt of lesson n (0: the plan) after the review-failure stop, spent by that"
+            " attempt whatever its verdict, and prints the attempt sequence it follows; refused (exit 2) unless"
+            " lesson n is stopped for review failures"
+        ),
+    )
     budget.add_argument("--decision", required=True)
     budget.add_argument("--decided-by", required=True)
     decision = sub.add_parser("operator-decision", help="record the operator's decision on a settle item sent to them")
@@ -1369,6 +1473,16 @@ def main(argv: list[str] | None = None) -> int:
                 json.dumps({"transition": TERMINAL, "reason": REASON_DISPUTED, "detail": args.reason}, sort_keys=True)
             )
             return 3
+        if args.command == "budget-decision" and args.budget == "review_failures":
+            after = record_review_failure_grant(
+                conn, args.level, args.slug, args.n, args.decision, args.decided_by, params
+            )
+            print(
+                json.dumps(
+                    {"budget": args.budget, "after_attempt_seq": after, "decision": args.decision}, sort_keys=True
+                )
+            )
+            return 0
         if args.command == "budget-decision":
             counted = findings_db.record_budget_operator_decision(
                 conn, args.level, args.slug, args.n, args.decision, args.decided_by, budget=args.budget
