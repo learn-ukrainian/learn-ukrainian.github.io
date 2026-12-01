@@ -3,7 +3,7 @@ module: first-conversations
 level: a1
 sequence: 6
 slug: first-conversations
-version: '5.0'
+version: '6.0'
 title: Дуже приємно!
 subtitle: Purposeful first conversations and appropriate endings
 focus: Sustain a scaffolded 4-6-turn conversation with greetings, Добраніч, personal data, family and
@@ -27,6 +27,7 @@ changelog:
 - '4.0 (2026-12-01): Pin the current source pack before independent review.'
 - '5.0 (2026-12-01): Teach the check-in question, use plausible replies in practice, and check
   daytime and night-time farewells in context.'
+- '6.0 (2026-12-01): Give the exact check-in models and their word records in the plan.'
 arc_ref:
   level: a1
   position: 6
@@ -96,8 +97,7 @@ lessons:
       print, then explain the vowel tendencies from T-501 while keeping Ukrainian spelling unchanged.
       Hear the familiar formal name question and the start of the reply. Show a worked formal greeting,
       name, origin and close using the complete name and origin chunks from position 3. Model the
-      formal check-in «Як ви?» with W-279 and W-007. Use Anna Ohoiko's Ukrainian Lessons article
-      How to Express Support to Ukrainians, section Expressing concern, for the status question.
+      formal check-in «Як ви?» with W-279 and W-007.
       Rehearse the brief responses and the pleasant-meeting formula with the appropriate turns.
     introduces:
       letters: *id001
@@ -252,8 +252,8 @@ lessons:
   - id: s1
     kind: teach
     teach: Rehearse a peer greeting, a name or family-label turn, the informal check-in «Як ти?»,
-      a short response, and a suitable close. Build the check-in with W-279 and W-002 using the same
-      publisher example as lesson 1. Add the sourced neutral status, regret and good-day formulas
+      a short response, and a suitable close. Build the check-in with W-279 and W-002.
+      Add the sourced neutral status, regret and good-day formulas
       as whole chunks. Identify a
       familiar belonging with the previously supported possessive label. Change an owner or interlocutor
       and adapt the exchange; no unavailable formula is taught.

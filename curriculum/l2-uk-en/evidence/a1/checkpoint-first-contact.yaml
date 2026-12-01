@@ -1,8 +1,8 @@
 built_with:
-  mcp_commit: 87efe7f21e0bf9d645bbb29c8f0aad5a611ea2e2
+  mcp_commit: 14aa7b0dd850ce088ce7eb48c3a79ab029e582fa
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: 7a123613fe1f8296a3b1e43498f55854aabfd0cf4438efbd2a058e41d9af7ee8
+  sources_db: c3381a3d14933be97d52a80e6a6c9f1d6635202e5134c3afcc432f187c575931
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
   trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
@@ -110,69 +110,6 @@ texts:
     row_sha256: 348ae03ef66d40ffd9bb6bdcdd70019249522c6963aba3b7e75007ca81397ebb
     section_id: 28663
   supports: A purposeful first-contact exchange; checkpoint uses only inventory acquired in positions 2-6.
-- id: T-602
-  quote: '— Доброго ранку! Ти не бачило
-
-    мою маму?
-
-    — А яка твоя мама?
-
-    — Моя мама найкраща! Вона добра
-
-    й ласкава. У неї гарний голос.
-
-    — Ось твоя мама!
-
-    — Ні, це не моя мама!
-
-    — Я знаю, де твоя мама! Ідемо,
-
-    покажу.
-
-    — Ось твоя мама!
-
-    Пухнастик так злякався великої білої
-
-    свині, що кинувся тікати. Його побачив
-
-    Барвистий Метелик.
-
-    — Біжи за мною. Я приведу тебе
-
-    до мами.
-
-    Pidruchnyk.com.ua
-
-    — Матусю! Я дуже радий тебе ба-
-
-    чити! Ти найкраща, наймиліша, най-
-
-    добріша мама у світі! (за Юлією Карпен-
-
-    ко).
-
-    Яка пригода сталася з кошеням? До кого
-
-    воно зверталося за допомогою? Чому всі зві-
-
-    рята приводили його до своїх мам? Хто до-
-
-    поміг Пухнастику? Які слова він сказав, коли
-
-    зустрів свою маму?
-
-    100'
-  sha256: 862eab57781013abddcaa3c256fac24249a6f3be211011b4362d8d745710d0ab
-  source:
-    author: zaharijchuk
-    chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0099
-    file: 1-klas-bukvar-zaharijchuk-2025-2
-    grade: '1'
-    kind: textbook
-    page: 102
-    row_sha256: 090bdf75a8a0484dab81ccf6b55269d8cfbf32bc0bb0fefe4778b43c1e3f484b
-    section_id: 13161
-  supports: Previously acquired family labels used for an optional photograph or fictional profile.
 videos:
 - channel: Ukrainian with Olha
   checked:

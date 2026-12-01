@@ -3,7 +3,7 @@ module: checkpoint-first-contact
 level: a1
 sequence: 7
 slug: checkpoint-first-contact
-version: '3.0'
+version: '4.0'
 title: First contact checkpoint
 subtitle: First-contact checkpoint with acquired language
 focus: Complete an integrated first-contact task with previously introduced language. Adult or teen situations
@@ -23,12 +23,13 @@ changelog:
 - '2.0 (2026-12-01): Give the first-contact checkpoint a source-backed name turn and a solo
   feedback route using acquired language.'
 - '3.0 (2026-12-01): Pin the current source pack before independent review.'
+- '4.0 (2026-12-01): Use practised family captions and surname replies in the adult checkpoint.'
 arc_ref:
   level: a1
   position: 7
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/checkpoint-first-contact.yaml
-  sha256: '15ce0b2c371a5f1685f872ce60c1766fc0ed339ad2acb96f31bb585033002a30'
+  sha256: '948e5d0f946d5553fc3a8fc73a5967b159bca567142febf4d75ba33c1ea21e64'
 lessons:
 - n: 1
   slug: first-contact-integration
@@ -54,6 +55,7 @@ lessons:
       - W-290
       - W-294
       - W-296
+      - W-297
       - W-298
       - W-195
       - W-226
@@ -107,6 +109,7 @@ lessons:
       - W-290
       - W-294
       - W-296
+      - W-297
       - W-298
       - W-195
       - W-226
@@ -127,7 +130,6 @@ lessons:
       - W-273
     evidence:
     - T-601
-    - T-602
     - V-601
     - V-602
     - V-603
@@ -144,7 +146,8 @@ lessons:
         roles in a four-to-six-turn meeting with a name and a relevant detail. Read a supplied badge or
         caption and match it to its person or object. Write a short follow-up message with a suitable
         close. Change the recipient and adapt the exchange, then compare your decisions with the two
-        worked meeting cards. Use the alphabet reference to check your supported name or surname.
+        worked meeting cards. Use the alphabet reference to check the name or surname. If the
+        chosen situation needs a surname, use the practised surname reply.
       response_mode: spoken_or_written
       success_criteria_en:
       - The chosen name and relevant detail match the badge or picture in the selected situation.
@@ -153,11 +156,7 @@ lessons:
       - The read badge or caption matches the intended person or object.
       - The written follow-up communicates a chosen detail.
       - No new word, grammatical system or letter is required.
-      learner_reads:
-      - ref: T-602
-        words:
-        - твоя мама
-        - моя мама
+      learner_reads: []
   consolidation: []
   activities:
   - id: a1

@@ -3,7 +3,7 @@ module: things-have-gender
 level: a1
 sequence: 8
 slug: things-have-gender
-version: '3.0'
+version: '4.0'
 title: Рід іменників
 subtitle: Familiar belongings, noun gender and the complete singular possessive set
 focus: Identify familiar belongings using noun gender and the complete singular possessive set, including
@@ -25,6 +25,7 @@ changelog:
 - '2.0 (2026-12-01): Recycle the two fixed oral possessives from position 4 in the existing
   systematic singular-agreement lesson.'
 - '3.0 (2026-12-01): Give the shared-space task a worked solo route and purpose-specific listening cues.'
+- '4.0 (2026-12-01): Check the first gender contrast with a keyed match.'
 arc_ref:
   level: a1
   position: 8
@@ -137,11 +138,10 @@ lessons:
   - a2
   activities:
   - id: a1
-    type: observe
+    type: match-up
     placement: inline
-    focus: Observe a familiar item and its sourced noun label with the gender-support pronoun. Say the
-      label and choose another object carrying the same noun class; do not equate physical ownership or
-      a person’s identity with grammatical gender.
+    focus: Match each of the three pictured noun labels to its gender-support pronoun. Give the
+      correct grammatical gender and the reason for each pair in the key. Say each matched noun.
     targets:
     - W-204
     - W-207

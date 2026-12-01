@@ -10,14 +10,6 @@ texts:
     last_words: (усно). Вико- ристайте по три-чотири репліки до кожного сюжету. 8
   supports: A purposeful first-contact exchange; checkpoint uses only inventory acquired in positions
     2-6.
-- id: T-602
-  source:
-    table: textbooks
-    chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0099
-  span:
-    first_words: — Доброго ранку! Ти не бачило мою маму? — А
-    last_words: Пухнастику? Які слова він сказав, коли зустрів свою маму? 100
-  supports: Previously acquired family labels used for an optional photograph or fictional profile.
 videos:
 - id: V-601
   url: https://www.youtube.com/watch?v=3zZWCCS7igw
