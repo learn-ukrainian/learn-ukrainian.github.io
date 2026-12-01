@@ -64,13 +64,13 @@
           },
           "workbook": {
             "by_type": {
-              "match-up": 1
+              "fill-in": 1
             },
             "total": 1
           }
         },
         "distinct_types": [
-          "match-up",
+          "fill-in",
           "phrase-table"
         ],
         "has_workbook": true,
@@ -124,6 +124,7 @@
     ],
     "module": {
       "all_distinct_types": [
+        "fill-in",
         "group-sort",
         "match-up",
         "observe",
@@ -131,14 +132,15 @@
         "quiz"
       ],
       "inline_activities": 5,
-      "largest_workbook_type": "match-up",
-      "largest_workbook_type_share": 0.5,
-      "longest_same_type_workbook_run": 2,
-      "longest_same_type_workbook_run_type": "match-up",
+      "largest_workbook_type": "quiz",
+      "largest_workbook_type_share": 0.3333333333333333,
+      "longest_same_type_workbook_run": 1,
+      "longest_same_type_workbook_run_type": "group-sort",
       "non_recap_lessons": 4,
       "non_recap_lessons_with_workbook": 4,
       "workbook_activities": 6,
       "workbook_distinct_types": [
+        "fill-in",
         "group-sort",
         "match-up",
         "quiz"
@@ -165,7 +167,7 @@
     "curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml": "a2f811c293f9ff88d42153525b3e64a3c57e6f5463cf7db82cbd7b4acaa2187c",
     "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "b85ccf5bd0ee61456c92a160f54244a46f2110d56f19f6bc21cbf1ed19d2b9cf",
     "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "02e6ad53a2daada878da69e13e25439cde479e84d2bd530baf9f2025e3a2163f",
-    "curriculum/l2-uk-en/lesson-plans/a1/things-have-gender.yaml": "0a95ce6fffbbd31a52f3a50af3a294a40c6007e262739ac7779f8073c6bdab19",
+    "curriculum/l2-uk-en/lesson-plans/a1/things-have-gender.yaml": "9d8712559959de9a943c275222f791730cb9188b9164918d31bcd27c41738956",
     "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "426b52f742d8b3477213d60b33eca480dfce0f415ad4e19edccda3dee86efa4b",
     "docs/epics/fresh-build-a1-arc.md": "98fe11dfd67f439bd51f2f82183aa351ab5c6cfdb85006101da69865fbdb8454",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",

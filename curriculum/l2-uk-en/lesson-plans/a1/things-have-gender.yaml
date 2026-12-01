@@ -3,7 +3,7 @@ module: things-have-gender
 level: a1
 sequence: 8
 slug: things-have-gender
-version: '6.0'
+version: '7.0'
 title: Рід іменників
 subtitle: Familiar belongings, noun gender and the complete singular possessive set
 focus: Identify familiar belongings using noun gender and the complete singular possessive set, including
@@ -32,6 +32,11 @@ changelog:
   the locked pack. Active practice for this noun and the W-278 usage-note correction belong in the
   next approved shared vocabulary update. Evidence: Litvinova grade 6 p. 134 (Sources row
   100698), VESUM nominative plural-only, PULS A1 row 4831 and ULIF stress.'
+- '7.0 (2026-12-01): Repair Contract 1 REVISE findings F-1 and F-2: convert L3 a2 to a
+  fill-in agreement check covering masculine, feminine and neuter targets (including W-251 and
+  W-248) with shared nouns across owners and shared owners across genders; add neuter W-248 and
+  shared-noun owner contrast to L2 a3; explicitly note in L2 s1 that W-241 and W-204 both mean
+  book and are both feminine.'
 arc_ref:
   level: a1
   position: 8
@@ -267,9 +272,11 @@ lessons:
     teach: Use the public matrix in T-702 and word-store forms to teach all masculine, feminine and neuter
       singular forms of the acquired my and your possessives. Keep the owner fixed while changing the
       table, lamp or bed noun, then keep the noun fixed and change owner. Use a textbook, a book and a
-      stack of paper as the next practice set. Give the textbook a recognisable course cover and the
-      book a different cover. Link each new label to its illustration before showing the complete
-      possessive label. Keep the labels singular.
+      stack of paper as the next practice set. Explicitly explain in one sentence that both «книга»
+      (W-241) and «книжка» (W-204 from lesson 1) mean "book" and are both feminine singular nouns,
+      whereas «підручник» (W-252) is a course textbook; give the textbook a recognisable course
+      cover and the book a different cover. Link each new label to its illustration before showing
+      the complete possessive label. Keep the labels singular.
     introduces:
       letters: *id004
       grammar: &id005
@@ -403,15 +410,18 @@ lessons:
   - id: a3
     type: match-up
     placement: workbook
-    focus: Match each owner-and-picture cue for a textbook, a book or paper to a complete singular
-      label. Use a distinct owner-and-object cue for each match and explain how the noun controls
-      the possessive form. Bind all labels to the noun and possessive records.
+    focus: Match each owner-and-picture cue for a textbook, a book, paper or a bed (covering
+      masculine, feminine and neuter singular nouns) to a complete singular label. Reuse the same
+      noun with different owners (my versus your) so the learner cannot match by noun alone, and
+      explain how the noun gender controls the possessive form. Bind all labels to the noun and
+      possessive records.
     targets:
     - W-010
     - W-011
     - W-252
     - W-241
     - W-249
+    - W-248
     learner_reads: []
   videos:
   - evidence: V-702
@@ -572,11 +582,16 @@ lessons:
     - W-251
     learner_reads: []
   - id: a2
-    type: match-up
+    type: fill-in
     placement: workbook
-    focus: Match each owner-and-object context to its complete sourced singular label. Include the
-      laptop and desktop computer with different owners, and the dictionary in a separate context.
-      Bind form sides to their word records and explain why the owner and noun gender fit.
+    focus: Fill in the agreeing singular possessive form from the option bank (all masculine,
+      feminine and neuter forms of наш, ваш and їхній) for each owner-and-object prompt across all
+      three singular genders — masculine (backpack, laptop, desktop computer, dictionary), feminine
+      (pen, book) and neuter (window W-251, bed W-248). Reuse the same noun across different owners
+      and the same owner across different noun genders so neither noun alone nor owner alone gives
+      away the key, forcing explicit gender-agreement decisions for наш/наша/наше, ваш/ваша/ваше
+      and їхній/їхня/їхнє. Bind every form to its word record and explain the owner and noun gender
+      in the key.
     targets:
     - W-013
     - W-014
@@ -586,10 +601,20 @@ lessons:
     - W-262
     - W-209
     - W-256
-    - W-010
-    - W-011
     - W-204
+    - W-251
+    - W-248
     learner_reads: []
+    options:
+    - наш
+    - наша
+    - наше
+    - ваш
+    - ваша
+    - ваше
+    - їхній
+    - їхня
+    - їхнє
   videos:
   - evidence: V-702
     use: Listen for possessive words you recognise, then use the picture to identify shared belongings.

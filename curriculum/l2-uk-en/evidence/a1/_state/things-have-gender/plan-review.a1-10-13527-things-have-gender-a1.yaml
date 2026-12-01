@@ -1,0 +1,77 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-10-13527-things-have-gender-a1"
+  attempt_id: "a1-10-13527-things-have-gender-a1"
+  manifest_sha256: "38015b23852d85b14ee800e99c9bb890d045da50d292ddf5f80f532aa643d255"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "claude-opus-5-5"
+  harness: "claude-code"
+  family: "anthropic"
+  prompt_sha256: "9404f72ef24fcd953a6f199a3a6e8e56f18f8a8bfade384787d1e6d08e70546e"
+checks:
+  # Four teaching lessons are followed by a separate recap lesson (position 5) that has a personalised production task and introduces nothing. A standalone closing lesson suits a module of this size.
+  closing_shape: clean
+  # The title and subtitle together cover noun gender and the full singular possessive set. Each prose field is in a single language.
+  title_describes_job: clean
+  # No inventory quantity is stated in the title or subtitle.
+  title_quantities: clean
+  # verify_words rr-ed547389bb1a23424d01: рід (noun:inanim:m:v_naz), іменників (іменник, noun:inanim:p:v_rod), наш/ваш/їхній (adj:m:v_naz:pron:pos), with no bad/subst/alt markers.
+  # check_russian_shadow rr-8db859db2cea15dab05a (їхній): matches_russian false.
+  quoted_forms: clean
+  # The pronouns він/вона/воно and the possessives мій/твій/наш/ваш (position-4 chunks) are in the prior learner state. Each lesson adds one grammar slice: gender, then мій/твій, then наш/ваш/їхній, then його/її. Nothing from later positions (plural agreement, cases) is taught.
+  sequencing: clean
+  # Each lesson adds 4–6 nouns plus one grammar slice. Lesson 4 teaches the contrast between the invariant forms and the agreeing set, so it is not just a step of lesson 3.
+  sizing: clean
+  inventory:
+    - F-2
+  activities:
+    - F-1
+  # verify_words rr-ed547389bb1a23424d01: двері is noun:inanim:p:v_naz:ns (plural-only), which supports T-704 and lesson 1 a3.
+  # його and її each have an adj:...:nv:pron:pos analysis (indeclinable possessive), which supports T-703 and G-a1-030.
+  # наш/наша/наше tagged m/f/n supports the T-702 agreement matrix.
+  evidence_fit: clean
+  # S-701 (Standard lines 661-662) lists all five agreeing possessives, and lessons 2–3 cover them. Nothing in the module is taught earlier than the Standard places it.
+  standard_and_ulp: clean
+findings:
+  - id: F-1
+    status: active
+    locations:
+      - { lesson: 3, activity: a2, quote: "Match each owner-and-object context to its complete sourced singular label." }
+    dimension: activity
+    severity: MAJOR
+    claim: >-
+      Lesson 3 teaches G-a1-029: наш, ваш and їхній agree in gender with the noun, giving наш/наша/наше
+      (VESUM rr-ed547389bb1a23424d01 tags these adj:m / adj:f / adj:n:v_naz:pron:pos). Its only practice
+      activity is workbook a2, and that activity does not test this agreement.
+      First, the match pairs a context with a complete label, and the focus requires different nouns per
+      context (laptop and computer with different owners, dictionary separately). A learner can therefore
+      solve every pair by recognising the noun and never process the possessive form.
+      Second, the a2 targets contain no neuter noun: they are рюкзак, ноутбук, комп'ютер and словник
+      (masculine) and ручка and книжка (feminine). So наше, ваше and їхнє are never practised in the lesson
+      that introduces them, although s1 asks the writer to vary the noun across all three genders.
+      Lesson 2 a3 has the same noun-only matching pattern (textbook, book and paper, no neuter), but lesson 2
+      a2's quiz does cover agreement there.
+      Fix: require the same noun with different owners and add a neuter target, or replace a2 with a
+      form-choice quiz or a find-and-fix task on agreement errors.
+    evidence: { receipt: "rr-ed547389bb1a23424d01" }
+    could_be_a_gate: "yes — check that every agreeing grammar point introduced in a lesson has a practice activity whose targets include nouns of all three genders"
+  - id: F-2
+    status: active
+    locations:
+      - { lesson: 2, step: s1, quote: "Give the textbook a recognisable course cover" }
+    dimension: learner_fit
+    severity: MINOR
+    claim: >-
+      Lesson 2 adds книга (W-241, gloss "book", PULS A2 per rr-34f6145fe5b291a7186a) as a new core noun.
+      Lesson 1 already taught книжка (W-204, gloss "book", PULS A1 per rr-a9132a7b8286351ed35d). The СУМ-20
+      mirror entry for книжка gives one sense as the same as книга (rr-2522edad53ed8c4f11e1).
+      The plan only tells the writer to give "the book a different cover". It never asks the writer to say
+      that книга and книжка both mean "book". Lesson 2 then drills книжка in a2 and книга in a3, so an A1
+      learner may conclude the two words name different objects.
+      The arc's r6 ledger assigns both words to this position, so keeping both is correct. The teach step
+      should name the overlap in one sentence.
+    evidence: { receipt: "rr-2522edad53ed8c4f11e1" }
+    could_be_a_gate: "yes — flag two core lemmas in one module that share an identical gloss_en but have no note in the plan explaining the relation"
