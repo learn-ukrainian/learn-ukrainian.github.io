@@ -20,7 +20,7 @@ from scripts.review.validate.validate import ReviewReturnError, _peek_kind, extr
 from tests.build.test_fresh_plan_review import fake_verify, make_manifest
 from tests.helpers.plan_review_world import build_env
 from tests.review.test_plan_review_validator import Case
-from tests.review.test_record import World, _attestable_placeholder_return
+from tests.review.test_record import World, _attestable_placeholder_return, required_receipts
 
 FIXTURES = Path(__file__).parent / "fixtures" / "fenced_returns"
 REAL_RETURNS = ("plan-review-a1-p2-agy-r7", "plan-review-a1-p3-agy-r2")
@@ -194,6 +194,7 @@ def test_real_plan_shapes_record_from_bound_saved_result(plan_case, name, wrappe
     assert _peek_kind(case.review) == "plan"
     assert case.validate() == (bare_code, bare_payload)
 
+    required_receipts(case.ledger, case.digest, review["attempt"]["review_id"], review["attempt"]["attempt_id"])
     tasks = tmp_path / "tasks"
     tasks.mkdir()
     saved_result = tasks / "agy-review.result"
