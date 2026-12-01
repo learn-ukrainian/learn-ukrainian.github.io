@@ -807,6 +807,8 @@ def test_multi_candidate_field_without_judgment_is_held_pending(result):
     ("text", "judgment_expected_text_mismatch"),
     ("candidate", "judgment_unknown_candidate"),
     ("set", "judgment_candidate_set_changed"),
+    ("evidence", "judgment_evidence_changed"),
+    ("batch", "judgment_batch_malformed"),
 ])
 def test_judgment_expected_text_differing_from_store_refuses(world, result, tmp_path, damage, reason):
     """Defect class: judgment drift accepted silently. A judgment whose copied text differs from the store, that
@@ -819,6 +821,10 @@ def test_judgment_expected_text_differing_from_store_refuses(world, result, tmp_
         choice["choices"][0]["candidate_id"] = "wcc_" + "0" * 24
     if damage == "set":
         choice["candidate_set_sha256"] = "0" * 64
+    if damage == "evidence":
+        choice["evidence_sha256"] = "0" * 64
+    if damage == "batch":
+        judgments = False  # a falsy malformed batch is refused, never read as "no judgments"
     with pytest.raises(wa.JudgmentRefusal) as refused:
         wa.build(make_inputs(world, tmp_path / "judged", judgments=judgments))
     assert refused.value.reason == reason
@@ -840,6 +846,16 @@ def test_selected_judgment_asserts_and_verifies(world, result, tmp_path):
     assert verify.verify(judged_inputs, judged, wa.build(judged_inputs))["passed"] is True
     unbound = verify.verify(make_inputs(world, tmp_path / "plain"), judged)["locators"]
     assert unbound["errors"] == {"dmklinger:english_gloss:judgment_unbound": 1}
+    # The verifier re-binds the judgment to the current candidates and compares the whole assertion content.
+    stale = select(item, item["candidates"][1])
+    stale["judgments"][0]["evidence_sha256"] = "0" * 64
+    assert verify.verify(make_inputs(world, tmp_path / "stale", judgments=stale), judged)["locators"]["errors"] == {
+        "dmklinger:english_gloss:judgment_unbound": 1}
+    altered = copy.deepcopy(judged)
+    (moved,) = assertions(altered["cards"][card["card_id"]], "english_gloss")
+    moved["value_norm"] = "beta one"
+    assert verify.verify(judged_inputs, altered)["locators"]["errors"] == {
+        "dmklinger:english_gloss:judgment_unbound": 1}
 
 
 def test_frequency_reads_offline_snapshot_and_holds_absence(world, result, tmp_path, monkeypatch):
@@ -2291,6 +2307,12 @@ def test_r3f1_cli_verify_rejects_independent_disk_tampering(world, host_scratch,
         card["senses"][0]["state"] = "active"
         return [card]
 
+    queue = output / "decision-queue.json"
+    built_queue = queue.read_bytes()
+    queue.write_text("{}\n")
+    assert wa.main(["verify", *args]) == 1
+    assert json.loads(capsys.readouterr().out)["on_disk"]["decision_queue"] is False
+    queue.write_bytes(built_queue)
     for edit in (tamper_sense, forge_homograph_swap):
         cards = copy.deepcopy(built)
         for card in edit(cards):

@@ -65,6 +65,9 @@ EXTRACTION = {
 # Spelling-keyed tables read by exact word (`entry_rows`).
 ENTRY_TABLES = frozenset({"grinchenko", "dmklinger_uk_en", "sum11"})
 ROMAN_PARTITION = re.compile(r"(?:^|\s)([IVX]+)(?=[.\s])")
+# The locator a1_card_examples gives an example sentence: table, source file and chunk, row id and the span.
+EXAMPLE_LOCATOR = re.compile(
+    r"(?P<table>textbooks|literary_texts):(?P<record>.+):(?P<id>\d+) \[text:(?P<start>\d+):(?P<end>\d+)\]")
 
 
 class SourceAuthenticityError(foundation.Refusal):
@@ -163,7 +166,7 @@ class PilotSources:
     _CACHE_LIMIT = 4096
 
     def __init__(self, sources: SQLiteConnection, vesum: SQLiteConnection, raw_cache: SQLiteConnection,
-                 meaning_cache_root: Path | None = None, grac: SQLiteConnection | None = None):
+                 meaning_cache_root: Path | None = None, *, grac: SQLiteConnection | None = None):
         self.sources = sources
         self.vesum = vesum
         self.raw_cache = raw_cache
@@ -411,11 +414,32 @@ class PilotSources:
         self._use(f"projection:slovnyk_full:{row['id']}", {"text": text, "reason": reason})
         return text, reason
 
+    def example_span(self, locator: str) -> str:
+        """The verbatim source text at an example locator (stress marks and spacing as the row prints them)."""
+        match = EXAMPLE_LOCATOR.fullmatch(locator)
+        if match is None:
+            raise SourceAuthenticityError("Malformed example locator")
+        table = match.group("table")  # one of the two fixed corpus tables named by EXAMPLE_LOCATOR
+        row = self.sources.execute(f"SELECT source_file, chunk_id, text FROM {table} WHERE id=?",
+                                   (int(match.group("id")),)).fetchone()
+        start, end = int(match.group("start")), int(match.group("end"))
+        if (row is None or f"{row['source_file']}:{row['chunk_id']}" != match.group("record")
+                or not 0 <= start < end <= len(row["text"] or "")):
+            raise SourceAuthenticityError("Example locator does not resolve to its source row")
+        span = str(row["text"])[start:end]
+        self._use(f"example_span:{locator}", span)
+        return span
+
     # --- GRAC frequency (offline wordlist snapshot, scripts/ingest/grac_frequency_ingest.py)
-    def _grac_conn(self) -> SQLiteConnection:
+    def _grac_rows(self, sql: str, params: tuple = ()) -> list[sqlite3.Row]:
+        """Rows of one snapshot query; an unbound snapshot or another schema refuses (typed, fixed diagnostic)."""
         if self.grac is None:
             raise SourceAuthenticityError("The GRAC frequency snapshot is not bound; frequency is read only offline")
-        return self.grac
+        try:
+            return self.grac.execute(sql, params).fetchall()
+        except sqlite3.Error:
+            raise SourceAuthenticityError("The GRAC frequency snapshot is unreadable or not a wordlist snapshot") \
+                from None
 
     def grac_snapshot(self) -> dict:
         """The snapshot's identity: retrieval provenance, request bounds, cursors and per-attribute counts.
@@ -427,20 +451,19 @@ class PilotSources:
         if self._grac_snapshot is not None:
             self._use("grac_snapshot", self._grac_snapshot)
             return self._grac_snapshot
-        conn = self._grac_conn()
-        tables = {name: [list(r) for r in conn.execute(f"SELECT * FROM {name} ORDER BY {order}")]
+        tables = {name: [list(r) for r in self._grac_rows(f"SELECT * FROM {name} ORDER BY {order}")]
                   for name, order in (("provenance", "attr, page"), ("request_bounds", "attr, page"),
                                       ("checkpoint", "attr"), ("frequency_cursor", "attr"))}
-        counts = [list(r) for r in conn.execute("SELECT attr, COUNT(*) FROM items GROUP BY attr ORDER BY attr")]
-        cursor = conn.execute("SELECT next_max_freq FROM frequency_cursor WHERE attr='lemma'").fetchone()
-        done = conn.execute("SELECT complete FROM checkpoint WHERE attr='lemma'").fetchone()
-        floor = conn.execute("SELECT MIN(min_freq) FROM provenance WHERE attr='lemma' AND corpus=?",
-                             (GRAC_CORPUS,)).fetchone()[0]
-        if cursor is None or done is None or floor is None:
+        counts = [list(r) for r in self._grac_rows("SELECT attr, COUNT(*) FROM items GROUP BY attr ORDER BY attr")]
+        cursor = self._grac_rows("SELECT next_max_freq FROM frequency_cursor WHERE attr='lemma'")
+        done = self._grac_rows("SELECT complete FROM checkpoint WHERE attr='lemma'")
+        floor = self._grac_rows("SELECT MIN(min_freq) FROM provenance WHERE attr='lemma' AND corpus=?",
+                                (GRAC_CORPUS,))[0][0]
+        if not cursor or not done or floor is None:
             raise SourceAuthenticityError("The GRAC frequency snapshot holds no lemma wordlist")
-        complete = bool(done[0])
+        complete = bool(done[0][0])
         snapshot = {"sha256": foundation.digest({"tables": tables, "counts": counts}), "corpus": GRAC_CORPUS,
-                    "complete": complete, "floor": int(floor) if complete else int(cursor[0]) + 1}
+                    "complete": complete, "floor": int(floor) if complete else int(cursor[0][0]) + 1}
         self._grac_snapshot = snapshot
         self._use("grac_snapshot", snapshot)
         return snapshot
@@ -449,11 +472,11 @@ class PilotSources:
         """The exact lemma row of the snapshot with its retrieval provenance, or None (unknown, never zero)."""
         from scripts.rag.source_query import GRAC_CORPUS
 
-        row = self._grac_conn().execute(
+        rows = self._grac_rows(
             "SELECT i.str, i.frq, i.relfreq, i.page, p.corpus, p.api_version, p.manatee_version, p.min_freq "
             "FROM items i JOIN provenance p ON p.attr=i.attr AND p.page=i.page "
-            "WHERE i.attr='lemma' AND i.str=? AND p.corpus=?", (lemma, GRAC_CORPUS)).fetchone()
-        row = row_dict(row) if row else None
+            "WHERE i.attr='lemma' AND i.str=? AND p.corpus=?", (lemma, GRAC_CORPUS))
+        row = row_dict(rows[0]) if rows else None
         self._use(f"grac_lemma:{lemma}", row)
         return row
 

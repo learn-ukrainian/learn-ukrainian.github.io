@@ -200,10 +200,10 @@ class Inputs:
         self.register = {s["id"]: s for s in register["sources"]}
         self.register_version = register["schema_version"]
         # Committed judgment batch, (card_id, field) -> entry; the textbook selection that attributes corpus rows.
-        judgments = judgments or empty_judgments()
+        judgments = empty_judgments() if judgments is None else judgments
         self.judgments = judgment_index(judgments)
         self.judgments_sha256 = foundation.digest(judgments)
-        self.books = books or {}
+        self.books = {} if books is None else books
         self.books_sha256 = foundation.digest(self.books)
         self.sources = sources
         self.hashes = hashes
@@ -341,16 +341,14 @@ def load_inputs(manifest_path, registry_path, register_path, sources_db, vesum_d
     The GRAC frequency snapshot is required (frequency is read offline only; default: the resolved local snapshot);
     the judgment batch is optional (no batch: every judgment field with candidates is held `judgment_pending`).
     """
-    judgments = load_judgments(judgments_path)
-    grac_db = store_path("grac", grac_db)
-    need(grac_db.is_absolute() and grac_db.is_file(),
-         "The GRAC frequency snapshot is missing; frequency is read only from the offline snapshot")
-    books = foundation.load_register(Path(__file__).resolve().parents[2] / TEXTBOOK_SELECTION)["sources"]
     manifest = foundation.load(manifest_path)
     foundation.manifest_check(manifest, manifest_path)
     registry = foundation.load(registry_path)
     foundation.allocation_check(manifest, registry)
     audit_allocation(registry, manifest)  # before any source store is opened or the extract is written
+    judgments = load_judgments(judgments_path)
+    books = foundation.load_register(Path(__file__).resolve().parents[2] / TEXTBOOK_SELECTION).get("sources")
+    need(isinstance(books, dict), "The textbook selection has no sources mapping")
     register = foundation.load_register(register_path)
     # The register file may grow after the freeze; the referenced entries are pinned, not the whole file.
     counts = foundation.selection_check(manifest["selection"], {s["id"] for s in register["sources"]})
@@ -374,8 +372,13 @@ def load_inputs(manifest_path, registry_path, register_path, sources_db, vesum_d
         need(observed == [record["raw_row"]] and foundation.digest(observed[0]) == record["content_sha256"],
              "Source row drift against the frozen literal row; re-admit the source version")
         drift += 1
+    # The GRAC snapshot is resolved and opened with the other stores, after every input audit.
+    grac_db = store_path("grac", grac_db)
+    need(grac_db.is_absolute() and grac_db.is_file(),
+         "The GRAC frequency snapshot is missing; frequency is read only from the offline snapshot")
     grac_conn = foundation.readonly(stack, grac_db)
-    sources = src.PilotSources(sources_conn, vesum_conn, raw_conn, store_data_dir(sources_db).parent, grac_conn)
+    sources = src.PilotSources(sources_conn, vesum_conn, raw_conn, store_data_dir(sources_db).parent,
+                               grac=grac_conn)
     entry_ids = sorted(r["raw_row"]["id"] for r in manifest["selection"]["source_records"]
                        if r["table"] == "ulif_dictua_entries")
     extract = scratch / "pilot-wp3-extract.sqlite"
@@ -1069,8 +1072,15 @@ def empty_judgments() -> dict:
     return {"schema_version": JUDGMENTS_VERSION, "judgments": []}
 
 
-def load_judgments(path: Path | None) -> dict:
-    return empty_judgments() if path is None else foundation.load(path)
+def load_judgments(path: Path | None):
+    """The committed batch at `path` (no path: the empty batch). Unparseable bytes refuse with a typed reason; the
+    parsed value is never replaced by a default, so `judgment_index` checks whatever the file holds."""
+    if path is None:
+        return empty_judgments()
+    try:
+        return foundation.load(path)
+    except (UnicodeDecodeError, ValueError, RecursionError):  # JSON syntax, encoding, depth, duplicate keys
+        raise JudgmentRefusal("judgment_batch_malformed") from None
 
 
 def judgment_index(doc: dict) -> dict[tuple[str, str], dict]:
@@ -1210,8 +1220,9 @@ def example_candidates(inputs: Inputs, gaps: dict) -> dict[str, tuple[list[dict]
                  for source in EXAMPLE_SOURCES}
     out = {}
     for card_id, gap in gaps.items():
-        found = [candidate(card_id, "examples", v["source_id"], v["locator"], v["value"], snapshots[v["source_id"]],
-                           v["source_label"]) for v in gap.values]
+        # The search matches on a normalised sentence; the candidate offers the verbatim span its locator cites.
+        found = [candidate(card_id, "examples", v["source_id"], v["locator"], inputs.sources.example_span(v["locator"]),
+                           snapshots[v["source_id"]], v["source_label"]) for v in gap.values]
         out[card_id] = (found, Counter({f"{source}:{reason}": count
                                         for (source, reason), (count, _) in sorted(gap.attempts.items())}))
     return out
@@ -1223,8 +1234,6 @@ def judged_field(inputs: Inputs, b: Builder, entry: dict, field: str, found: tup
     (one candidate included) is queued and the field held `judgment_pending`. A judgment must name current
     candidates by id with their exact store text, the current candidate-set and evidence digests and, for a sense
     field, one of the card's senses; anything else refuses the build with a typed reason."""
-    from scripts.atlas import a1_card_examples as examples
-
     card_id = entry["card_id"]
     candidates, excluded = found
     judgment = inputs.judgments.get((card_id, field))
@@ -1239,9 +1248,8 @@ def judged_field(inputs: Inputs, b: Builder, entry: dict, field: str, found: tup
         return
     by_id = {c["candidate_id"]: c for c in candidates}
     need(len(by_id) == len(candidates), "Duplicate judgment candidate locator")
-    ordered = [by_id[k] for k in sorted(by_id)]
-    set_sha, evidence_sha = foundation.digest(sorted(by_id)), foundation.digest(ordered)
-    subjects = [s["sense_id"] for s in entry["senses"]] if field in SENSE_JUDGMENT_FIELDS else [card_id]
+    set_sha, evidence_sha = candidate_digests(by_id)
+    subjects = judgment_subjects(entry, field)
     item = {"card_id": card_id, "spelling": entry["key_at_creation"]["spelling"], "field": field,
             "subjects": subjects, "candidate_set_sha256": set_sha, "evidence_sha256": evidence_sha,
             "status": "judgment_pending", "candidates": candidates}
@@ -1250,6 +1258,37 @@ def judged_field(inputs: Inputs, b: Builder, entry: dict, field: str, found: tup
         ledger.field(card_id, field, "held", "judgment_pending", candidates=len(candidates),
                      candidate_set_sha256=set_sha, **extra)
         return
+    bind_judgment(judgment, by_id, subjects, card_id, field)
+    ref = "judgment@sha256:" + foundation.digest(judgment)
+    if judgment["decision"] == "abstain":
+        item["status"] = "judgment_abstained"
+        ledger.field(card_id, field, "held", "judgment_abstained", judgment=ref, **extra)
+        return
+    item["status"] = "judged"
+    for proposal in judged_assertions(judgment, by_id, card_id, field):
+        kind, subject_id = proposal["subject"]
+        b.add(kind, subject_id, field, proposal["value"], proposal["value_norm"], proposal["source_id"],
+              proposal["snapshot_id"], proposal["locator"], proposal["extraction_version"], "high",
+              mapping=mapping("medium", "sense" if field in SENSE_JUDGMENT_FIELDS else "spelling",
+                              note=f"selected by {ref}"))
+    ledger.field(card_id, field, "asserted", judgment=ref, candidates=len(candidates), **extra)
+
+
+def candidate_digests(by_id: dict[str, dict]) -> tuple[str, str]:
+    """(candidate-set digest over the sorted ids, evidence digest over the full candidate records in id order)."""
+    return foundation.digest(sorted(by_id)), foundation.digest([by_id[k] for k in sorted(by_id)])
+
+
+def judgment_subjects(entry: dict, field: str) -> list[str]:
+    """What a choice may attach to: one of the card's senses for a sense field, else the card itself."""
+    return [s["sense_id"] for s in entry["senses"]] if field in SENSE_JUDGMENT_FIELDS else [entry["card_id"]]
+
+
+def bind_judgment(judgment: dict, by_id: dict[str, dict], subjects: list[str], card_id: str, field: str) -> None:
+    """Refuse (typed) unless every choice names a current candidate with its exact store text and an allowed
+    subject, and the judgment was made against the current candidate set and evidence. Shared with the verifier."""
+    from scripts.atlas import a1_card_examples as examples
+
     for choice in judgment["choices"]:
         chosen = by_id.get(choice["candidate_id"])
         if chosen is None:
@@ -1258,26 +1297,25 @@ def judged_field(inputs: Inputs, b: Builder, entry: dict, field: str, found: tup
             raise JudgmentRefusal("judgment_expected_text_mismatch", card_id, field)
         if field in SENSE_JUDGMENT_FIELDS and choice["sense_id"] not in subjects:
             raise JudgmentRefusal("judgment_unknown_sense", card_id, field)
+    set_sha, evidence_sha = candidate_digests(by_id)
     if judgment["candidate_set_sha256"] != set_sha:
         raise JudgmentRefusal("judgment_candidate_set_changed", card_id, field)
     if judgment["evidence_sha256"] != evidence_sha:
         raise JudgmentRefusal("judgment_evidence_changed", card_id, field)
     if field == "examples" and len(judgment["choices"]) > examples.MAX_EXAMPLES:
         raise JudgmentRefusal("judgment_too_many_choices", card_id, field)
-    ref = "judgment@sha256:" + foundation.digest(judgment)
-    if judgment["decision"] == "abstain":
-        item["status"] = "judgment_abstained"
-        ledger.field(card_id, field, "held", "judgment_abstained", judgment=ref, **extra)
-        return
-    item["status"] = "judged"
+
+
+def judged_assertions(judgment: dict, by_id: dict[str, dict], card_id: str, field: str) -> list[dict]:
+    """The assertion content each choice of a bound `select` judgment yields (also what the verifier expects)."""
+    out = []
     for choice in judgment["choices"]:
         chosen = by_id[choice["candidate_id"]]
-        subject = ("sense", choice["sense_id"]) if field in SENSE_JUDGMENT_FIELDS else ("card", card_id)
-        b.add(*subject, field, chosen["text"], src.norm_v1(chosen["text"]), chosen["source_id"],
-              chosen["snapshot_id"], chosen["locator"], src.EXTRACTION[chosen["source_id"]], "high",
-              mapping=mapping("medium", "sense" if field in SENSE_JUDGMENT_FIELDS else "spelling",
-                              note=f"selected by {ref}"))
-    ledger.field(card_id, field, "asserted", judgment=ref, candidates=len(candidates), **extra)
+        out.append({"subject": ("sense", choice["sense_id"]) if field in SENSE_JUDGMENT_FIELDS else ("card", card_id),
+                    "value": chosen["text"], "value_norm": src.norm_v1(chosen["text"]),
+                    "source_id": chosen["source_id"], "snapshot_id": chosen["snapshot_id"],
+                    "locator": chosen["locator"], "extraction_version": src.EXTRACTION[chosen["source_id"]]})
+    return out
 
 
 # --- card assembly --------------------------------------------------------------------------------------
@@ -2003,7 +2041,10 @@ def store_path(name: str, explicit: Path | None) -> Path:
     if name == "grac":
         from scripts.rag.source_query import grac_db_path
 
-        return grac_db_path()
+        try:
+            return grac_db_path()
+        except (ValueError, RuntimeError, OSError) as error:
+            raise AssemblyError("The GRAC frequency snapshot is unavailable") from error
     binding = resolve_store(name)
     if isinstance(binding, StoreRefusal):
         raise AssemblyError(f"The {name} store is unavailable ({binding.reason})")
@@ -2098,9 +2139,12 @@ Related: #8981 (pilot), #12658 and #10512 (word-card scale and completeness).
             outcome = verifier.verify(inputs, result, build(inputs, suppressions), suppressions)
             on_disk = {p.stem: foundation.load(p) for p in (args.output / "cards").glob("*.json")}
             expected_cards = learner_cards(result["cards"])
+            queue_path = args.output / "decision-queue.json"
+            queue_ok = queue_path.is_file() and foundation.digest(foundation.load(queue_path)) == foundation.digest(
+                result["queue"])
             outcome["on_disk"] = {"passed": set(on_disk) == set(expected_cards) and all(
-                foundation.digest(on_disk[k]) == foundation.digest(v) for k, v in expected_cards.items()),
-                "cards": len(on_disk)}
+                foundation.digest(on_disk[k]) == foundation.digest(v) for k, v in expected_cards.items())
+                and queue_ok, "cards": len(on_disk), "decision_queue": queue_ok}
             outcome["passed"] = outcome["passed"] and outcome["on_disk"]["passed"]
             print(json.dumps(outcome, ensure_ascii=False, sort_keys=True))
             return 0 if outcome["passed"] else 1
