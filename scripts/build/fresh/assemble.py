@@ -206,8 +206,10 @@ from scripts.generate_mdx.unit_map import (
     CODEC_JS_JSON_STRING,
     CODEC_PLAIN,
     LOST_REMOVED,
+    Edit,
     LessonUnitMap,
     UnitMapError,
+    apply_edits,
     encode_js_json_string,
 )
 
@@ -2580,6 +2582,39 @@ def _render_urok_markdown(
     return w.finish()
 
 
+def _render_activity_credits(
+    mdx: str, unit_map: LessonUnitMap, plan_acts_by_id: dict[str, dict], pack: dict[str, Any], repo_root: Path
+) -> str:
+    """Put the source credit after each rendered activity, using its mapped MDX range."""
+    activity_reads = {aid: act["learner_reads"] for aid, act in plan_acts_by_id.items() if act.get("learner_reads")}
+    if not activity_reads:
+        return mdx
+    owned = publication.load_owned_rights(repo_root)
+    texts = {
+        record["id"]: record
+        for record in pack.get("texts") or []
+        if (record.get("source") or {}).get("file") in owned
+    }
+    edits = []
+    for key, unit in unit_map.units.items():
+        if not isinstance(key, tuple) or key[0] != "activity" or unit.end is None:
+            continue
+        lines = []
+        for selection in activity_reads.get(key[1], []):
+            ref = selection if isinstance(selection, str) else selection["ref"]
+            if ref in texts:
+                credit = publication.quote_attribution(texts[ref], repo_root=repo_root)
+                lines.append(f"> — *{mdx_safe_text(credit)}*")
+        if lines:
+            edits.append(Edit(unit.end, unit.end, "\n\n" + "\n\n".join(lines)))
+    if not edits:
+        return mdx
+    edits.sort(key=lambda edit: edit.start)
+    credited = apply_edits(mdx, edits)
+    unit_map.carry(mdx, credited, "activity_credits", edits)
+    return credited
+
+
 def expand_payload_text(value: Any, replace_gloss: Any) -> Any:
     """Expand print markup in every nested payload field, including non-units."""
     if isinstance(value, str):
@@ -3052,6 +3087,11 @@ def check_9_stress_and_render(
     except Exception as exc:
         return CheckResult(check=9, passed=False, reason=f"MDX rendering failed: {exc}", layer="writer")
 
+    try:
+        mdx_content = _render_activity_credits(mdx_content, unit_map, plan_acts_by_id, pack, repo_root)
+    except ValueError as exc:
+        return CheckResult(check=9, passed=False, reason=str(exc), layer="pack")
+
     # Inspect the source before entities/JSON can conceal a missed print marker.
     payloads = [stressed_activities, meta_data, vocab_items, external_resources]
     if re.search(r"\{\{(?:gloss|uk):", html.unescape(mdx_content)) or any(
@@ -3189,6 +3229,9 @@ def _excerpt_course_failure(
         return None  # assembly reports lesson_not_found itself
     texts = {record["id"]: record for record in pack.get("texts") or [] if isinstance(record, dict) and "id" in record}
     examples = {record["id"]: record for record in pack.get("examples") or [] if isinstance(record, dict) and "id" in record}
+    exercises = {
+        record["id"]: record for record in pack.get("exercises") or [] if isinstance(record, dict) and "id" in record
+    }
     module = f"{level}/{slug}"
     try:
         if root is not None:
@@ -3199,7 +3242,14 @@ def _excerpt_course_failure(
             return None
         registry = publication.load_registry(repo_root=root)
         _usages, found = publication.lesson_print_errors(
-            module, {"lessons": [lesson]}, texts, examples, registry, replaces=(module, str(lesson_n)), repo_root=root
+            module,
+            {"lessons": [lesson]},
+            texts,
+            examples,
+            registry,
+            exercises=exercises,
+            replaces=(module, str(lesson_n)),
+            repo_root=root,
         )
     except ValueError as exc:
         found = [("", str(exc))]
