@@ -37,8 +37,8 @@ Allocate the identity-less complete cards as a new batch only after that.
 
 ## Measured state and exporter probe (AC-4)
 
-The full-data preview was regenerated into a fresh host-only directory
-outside the worktree:
+This earlier full-data replay used a fresh host-only directory outside the
+worktree. The candidate replay later in this page records a separate run.
 
 ```sh
 .venv/bin/python -m scripts.atlas.a1_word_cards --batch full-data --capture-sources \
@@ -196,7 +196,7 @@ version 2.
    | `mechanics_receipt` (`word-card-mechanics-acceptance.v1`) | `missing_mechanics_receipt` | Independent accepting actor |
    | Human residual audit decisions | `audit_status` other than `HUMAN_AUDIT_ACCEPTED` (`word_card_human_audit.py:160`) | Project owner (reviewer of record, certification-spec.md § Human residual audit) |
    | Per-card `code_first_prerequisites` and `dataset` approval | `…_not_steward_admitted`, export refusal | Steward |
-   | Non-nullable spec references: each batch's `assembly` and `sources` (335), and `original50_selection` and `original50_input` (340) | Evaluation raises before it writes a receipt if these inputs are missing. `evaluate_a1_assertions` rebuilds each batch, and `_evaluate_code_first` dereferences both original50 files for `make_packet` (651–653) | Atlas. The candidate replay recovered digest-matched Sources bundles for slices 2–6. The original50 pair is pinned only by digest (371–372). |
+   | Non-nullable spec references: each batch's `assembly` and `sources` (335), and `original50_selection` and `original50_input` (340) | Evaluation raises before it writes a receipt if these inputs are missing. `evaluate_a1_assertions` rebuilds each batch, and `_evaluate_code_first` dereferences both original50 files for `make_packet` (651–653) | Atlas. See G8 for the status of the certification input packet. |
    | Unchanged original50 card versions and captured sources | `original50_source_or_version_unresolved` (657–659). `_native50_scope` refuses `original50_membership_version_or_source_changed` (375–386) | Atlas. A cohort rebuilt under new card versions cannot satisfy the pinned original50 |
 
 5. **Sources-qualified review.** #11943 AC-07 requires an independent
@@ -231,12 +231,18 @@ issue. The receipt v2 search returned only the #6321 epic.
 | G5 | No mechanics acceptance receipt | open-model-data | #12658 |
 | G6 | No removal snapshots (overlay, suppressions) | open-model-data | #8980 |
 | G7 | No human residual audit decisions | project owner via steward | #12658 AC6 |
-| G8 | Certification needs a replayable spec input packet with the matching slice assemblies and Sources bundles. The bridge recovered all five Sources bundles. The `original50_selection` and `original50_input` files are still needed at their pinned digests. | Atlas | #12638 AC-01, #11943 AC-07 |
+| G8 | Certification needs a replayable spec input packet with the matching slice assemblies and Sources bundles, plus the pinned `original50_selection` and `original50_input` files. | Atlas | #12638 AC-01, #11943 AC-07 |
 | G9 | 488 preview cards (27 complete) have no allocated identity; the spec enum admits only `slice2`–`slice6`; `population` reads only slices 2–6 (1005) | Atlas | #11943 AC-02 |
 | G10 | No A1 v1 producer for relations, etymology, heritage, proverbs or wiki reference. Five preview facets also have no v1 field name, so carrying them needs a schema, resolver and checker change (see the field map) | Atlas; the schema change needs designated approval | #11943, #12288 |
 | G11 | Preview records live-read digests, not retained source records | Atlas | #11943 |
 | G12 | Two slice-1 pilot cards depend on the legacy `rules-v1` path | Atlas | #11627 |
 | G13 | Implementation fingerprint covers all of `scripts/atlas/*.py`, so active A1 card work invalidates any freeze | open-model-data with Atlas | #12658 |
+
+The November 29, 2026 certification probe reported missing inputs at the
+paths named by its spec. The candidate replay found digest-matched archive
+copies of all five Sources bundles. Atlas still needs to assemble the full
+certification input packet, including the two original50 files at their
+pinned digests. See the [certification command](certification-spec.md#certification-command).
 
 ## Candidate export for one A1 card
 
@@ -247,7 +253,7 @@ receipt](../../../data/datasets/word-cards/receipts/a1-candidate-bridge.json).
 
 To repeat the export, set `WC_PY` to the project interpreter and `BUNDLES` to
 the directory holding the recovered Sources bundles. Use a fresh private
-`TMPDIR` outside the checkout.
+`TMPDIR` outside every checkout.
 
 ```sh
 mkdir -p "$TMPDIR/wcbridge-replay"
