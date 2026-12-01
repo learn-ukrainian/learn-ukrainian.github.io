@@ -134,11 +134,68 @@ missing evidence yields `HELD`. Private refusal details remain in the receipt,
 while public summaries expose only hold codes. Genuine legacy artifacts retain
 their complete version 1 evaluation path.
 
+## Post-A1 range contract, version 3
+
+A `word-card-certification-spec.v3` covers one frozen `word-card-range.v1`
+build. The evaluator calls `word_card_assembly.build_range` with the pinned
+inputs and the current permissions register. Its result binds the complete
+cards, assertion receipts, unit holds, ledger, and takedown report. The batch
+accounts for every selected unit. A held unit has no exportable card.
+
+| Field | Binding |
+| --- | --- |
+| `batch` | Stable steward-assigned range name for looking up current snapshots. |
+| `range` | Exact-byte references to JSON `selection`, `registry`, `sources`, and `suppressions`. |
+| `assembly_sha256` | `digest` of the complete delivered range assembly, including its `cards`, `receipts`, `report`, `takedown`, and `ledger` values. Key cards by card ID. |
+| `frozen` | The replay implementation and rules fingerprints. Compute `inputs_sha256` as `digest` of an object with `batch`, `author`, `assembly` (the assembly digest), `range` (each reference name and its SHA-256), and `removal_snapshots`. |
+| `author` | The actor and family of the range author, authenticated by the steward. |
+| `original50_receipt` | A replayable, certified A1 version 2 receipt. It retains the original50 membership, versions, and independent Sources evidence. |
+| `complete_data_receipt` | Existing `a1-complete-data-replay.v1` evidence. The evaluator replays complete-data accounting and clearance. |
+| `mechanics_receipt` | Existing independent mechanics receipt binding the exact frozen range and `digest(cards)` in sorted card ID order. |
+| `removal_snapshots` | Current canonical overlay and suppression digests. The replay applies the supplied suppression selectors and requires a current empty overlay (`{"entries":[]}`) because the range assembler has no overlay input. |
+| `audit_selection` | Null for a census, or the steward's `frozen_at`, `seed`, and `seed_issued_at` for the existing sampled audit. The seed must follow the freeze. |
+| `human_audit` | A human submission referencing the exact private packet with `packet_sha256`, `reviewer_record`, and `decisions`. The usual per-sample `card_id`, `verdict`, `field`, and `reason` fields apply. |
+
+Use the existing ledger's `snapshot_bindings` for the canonical capture
+(`S/range:<batch>:capture`), registry (`I/range:<batch>:registry`), selection
+(`O/range:<batch>:selection`), overlay (`O/overlay`), and suppression
+(`O/suppressions`) digests. Any missing or changed authority holds the receipt.
+A material human rejection holds the entire batch for review of the affected
+stratum. The private packet includes exact assertions, captures, and recorded
+unit holds for inspection.
+
+The steward admits the four prerequisite references and exact `frozen` mapping
+in a single `approved_batches` entry keyed by the assembler's `build_id`.
+The entry contains `status`, `record`, `lane`, `prerequisites`, `approved_for`,
+and `certification_receipt`. Use an empty projection list and a null receipt
+while preparing the batch. After successful replay, the steward may record the
+receipt reference and approved projections (`site` or `dataset`). A withdrawn
+entry blocks the entire range.
+
+Export requires a current active approval for the requested projection and
+replays its pinned version 3 receipt. Each exported card must match the digest
+at `receipt["cards"][card_id]`, including its build and content. The loader
+reuses the replay once per acceptance or export run. The ledger contains no
+per-card approval rows for the range. Fixed A1 cards continue to use their
+version 2 per-card approvals. The legacy pilot still uses version 1.
+
+## Code-first replay fingerprint
+
+Versions 2 and 3 hash the checkout and installed machinery files imported in
+a fresh interpreter by the replay, native evidence readers, and acceptance
+entry points. Read `replay_implementation` and `rules` from
+`CertificationAuthority()` in the same checkout and runtime as the replay.
+The existing relative-path hash format also binds
+`.python-version`, `uv.lock`, and the VESUM runtime lock. The rules hash
+binds schemas, policies, and the permissions register. A changed shared parser
+invalidates the frozen fingerprint. Lazy preview and example modules are
+outside the replay closure. Reissue older version 2 pins after a fresh replay
+under this fingerprint. Version 1 retains its original dependency inventory.
+
 ## Certification command
 
-The word-cards driver evaluates a frozen version 2 specification with one
-command. It is a thin wrapper over `evaluate_certification` and
-`certification_summary`:
+Use the same command for a frozen A1 specification (version 2) or a frozen
+range specification (version 3).
 
 ```bash
 .venv/bin/python -m scripts.atlas.word_card_certification \
@@ -149,8 +206,9 @@ command. It is a thin wrapper over `evaluate_certification` and
 The spec and every file it references live in a host-only directory outside
 all repository checkouts. The command accepts no evaluation, status or approval
 input. It writes the receipt to `--output` and prints
-`word-card-certification-summary.v2` with the status, hold codes, assertion
-counts and the receipt digest. It writes no ledger rows, approvals, cards or
+`word-card-certification-summary.v2` for A1 or
+`word-card-certification-summary.v3` for a range. Both report status, hold
+codes, counts, and the receipt digest. It writes no ledger rows, approvals, cards or
 registry files. A `CERTIFIED` receipt still needs steward admission before any
 export.
 
@@ -161,15 +219,15 @@ output checks run in table order, and the first one that fails is reported:
 | --- | --- |
 | `--output` names a directory or nothing (`.`, `..`, empty) | `Receipt output must name a file` |
 | Spec bytes differ from the pin | `Artifact digest mismatch` |
-| Version 1 spec, or a field outside the version 2 schema, such as a caller-supplied `status` | `Invalid code-first certification specification at <JSON path>: <schema error>` |
+| Version 1 spec, or a field outside the selected schema, such as a caller-supplied `status` | `Invalid code-first certification specification at <JSON path>: <schema error>` |
 | Output, or its directory, inside the running checkout, even in an ignored tree | `Receipt output must be outside the repository: …` |
 | Output directory inside any other Git checkout, registered or not, including the primary checkout and sibling worktrees | `Receipt output must be outside every Git checkout: …` |
 | Output in the primary checkout or another registered worktree, if the checks above missed it (existing host-only guard) | `Output must not be written into the primary checkout or another worktree` |
 | Output not in the spec's directory | `Receipt output must be in the spec's directory: …` |
 | Output would replace the spec or referenced evidence | `Receipt output must not replace the specification or referenced evidence` |
 | `frozen` implementation or rules fingerprint is stale | `frozen.<field> does not match the current <implementation or rules> fingerprint <current value>` |
-| A batch `assembly` or `sources`, or the `original50_selection` or `original50_input` file, is absent or differs from its pin | `missing non-nullable input <field>` or `non-nullable input <field> does not match its pinned sha256` |
-| `frozen.inputs_sha256` differs after the batch replay | `Frozen code-first artifact changed` |
+| A required A1 or range input is absent or differs from its pin | `missing non-nullable input <field>` or `non-nullable input <field> does not match its pinned sha256` |
+| `frozen.inputs_sha256` differs from the computed digest | `Frozen code-first artifact changed` or `Frozen range artifact changed` |
 | A symlink loop in the output, spec or a referenced path | `symlink loop in a path` |
 
 The command checks fingerprints and input files before the batch replay and

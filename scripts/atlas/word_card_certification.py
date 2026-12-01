@@ -12,11 +12,13 @@ import errno
 import hashlib
 import json
 import os
+import subprocess
 import sys
 import tempfile
 from collections.abc import Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
+from functools import cached_property
 from pathlib import Path
 from typing import Any
 
@@ -31,6 +33,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 REVIEW_EVIDENCE_PATH = PROJECT_ROOT / "docs/atlas/word-cards/review-evidence-ledger.json"
 PERMISSIONS_REGISTER_PATH = PROJECT_ROOT / "docs/sources/permissions-register.yaml"
 SCHEMA_PATH = PROJECT_ROOT / "schemas/word-card-v1.schema.json"
+# The pilot and universe v1 retain their original fingerprint contract.
 IMPLEMENTATION_PATHS = (
     *sorted(PROJECT_ROOT.glob("scripts/atlas/*.py")),
     *sorted(PROJECT_ROOT.glob("scripts/review/**/*.py")),
@@ -69,6 +72,75 @@ RULE_PATHS = (
     PROJECT_ROOT / "docs/sources/permissions-register.yaml",
     machinery_path('config/model_catalog.yaml'),
 )
+REPLAY_RUNTIME_LOCKS = (
+    PROJECT_ROOT / ".python-version",
+    PROJECT_ROOT / "uv.lock",
+    PROJECT_ROOT / "scripts/config/vesum_source.lock.json",
+)
+RANGE_BUILD_VERSION = "word-card-range.v1"
+RANGE_SPEC_VERSION = "word-card-certification-spec.v3"
+RANGE_RECEIPT_VERSION = "word-card-certification-receipt.v3"
+RANGE_BUILD_ID = {"type": "string", "pattern": r"^word-card-range\.v1@sha256:[0-9a-f]{64}$"}
+
+
+def _replay_import_paths() -> list[str]:
+    """Run only in the clean probe interpreter."""
+    # These are entry points, including lazy replay and acceptance imports.
+    # The interpreter discovers the dependencies of each entry point.
+    from lu_machinery.agent_runtime.adapters import agy as agy_adapter  # noqa: F401
+    from lu_machinery.dispatcher import checks  # noqa: F401  # Lazy AGY identity validator.
+    from lu_machinery.dispatcher.providers import agy as agy_provider  # noqa: F401
+    from lu_machinery.review import record_cf_verdict  # noqa: F401
+
+    from scripts.atlas import (  # noqa: F401
+        a1_slice3_inputs,
+        a1_slice4_inputs,
+        a1_slice5_inputs,
+        a1_slice6_inputs,
+        word_card_assembly,
+        word_card_assertion_check,
+        word_card_human_audit,
+        word_card_universe,
+    )
+    from scripts.projects.open_model_data.word_cards import dataset_projection  # noqa: F401
+    from scripts.review.receipts import outcomes  # noqa: F401
+
+    package_root = machinery_root()
+    runtime_root = Path(sys.prefix).resolve()
+    paths = set()
+    for module in tuple(sys.modules.values()):
+        origin = getattr(module, "__file__", None)
+        if origin is not None:
+            path = Path(origin).resolve()
+            if path.is_relative_to(package_root) or (
+                path.is_relative_to(PROJECT_ROOT) and not path.is_relative_to(runtime_root)
+            ):
+                paths.add(str(path))
+    return sorted(paths)
+
+
+def replay_implementation_paths() -> tuple[Path, ...]:
+    """Measure file-backed replay imports without inheriting the caller's imports."""
+    probe = """
+import json
+import sys
+sys.path.insert(0, sys.argv[1])
+from scripts.atlas.word_card_certification import _replay_import_paths
+print(json.dumps(_replay_import_paths()))
+"""
+    try:
+        output = subprocess.run(
+            [Path(sys.prefix) / "bin/python", "-I", "-B", "-c", probe, str(PROJECT_ROOT)],
+            check=True, capture_output=True, text=True, timeout=30,
+        ).stdout
+        paths = json.loads(output)
+        if not isinstance(paths, list) or not paths or any(
+            not isinstance(path, str) or not Path(path).is_absolute() for path in paths
+        ):
+            raise ValueError("Invalid replay import paths")
+        return tuple(Path(path) for path in paths)
+    except (OSError, ValueError, TypeError, subprocess.SubprocessError) as exc:
+        raise UncertifiedCardRefusal("Could not measure the replay import closure") from exc
 
 
 class UncertifiedCardRefusal(ValueError):
@@ -87,9 +159,9 @@ class CertificationAuthority:
         self.hashes: dict[Path, str] = {}
         self.snapshots: dict[tuple[str, str], str] = {}
         self.json_values: dict[Path, Any] = {}
-        self.certifications: dict[str, dict] = {}
-        self.ledger = json.loads(REVIEW_EVIDENCE_PATH.read_bytes())
-        if self.ledger.get("schema_version") != "word-card-review-evidence.v1":
+        self.certifications: dict[tuple[Path, str, str], dict] = {}
+        self.ledger = gold.decode(REVIEW_EVIDENCE_PATH.read_bytes())
+        if not isinstance(self.ledger, dict) or self.ledger.get("schema_version") != "word-card-review-evidence.v1":
             raise UncertifiedCardRefusal("unsupported review evidence ledger")
         reviews = self.ledger["approved_reviews"]
         if not isinstance(reviews, list):
@@ -97,10 +169,19 @@ class CertificationAuthority:
         self.reviews = {r["card_id"]: r for r in reviews}
         if len(self.reviews) != len(reviews):
             raise UncertifiedCardRefusal("duplicate card review evidence")
+        self.batches = self.ledger.get("approved_batches", {})
+        gold.validate(self.batches, RANGE_APPROVALS, "batch review evidence")
         self.validator = Draft202012Validator(json.loads(SCHEMA_PATH.read_bytes()))
-        self.implementation = self.fingerprint(IMPLEMENTATION_PATHS)
         self.rules = self.fingerprint(RULE_PATHS)
         self.register = self.file_hash(PERMISSIONS_REGISTER_PATH)
+
+    @cached_property
+    def implementation(self) -> str:
+        return self.fingerprint(IMPLEMENTATION_PATHS)
+
+    @cached_property
+    def replay_implementation(self) -> str:
+        return self.fingerprint((*replay_implementation_paths(), *REPLAY_RUNTIME_LOCKS))
 
     def file_hash(self, path: Path) -> str:
         if path not in self.hashes:
@@ -157,6 +238,27 @@ def certification_run() -> Iterator[None]:
         _AUTHORITY.reset(token)
 
 
+def _current_authority() -> CertificationAuthority:
+    state = _AUTHORITY.get()
+    if state is None:
+        return CertificationAuthority()
+    if "authority" not in state:
+        state["authority"] = CertificationAuthority()
+    return state["authority"]
+
+
+def _replayed_receipt(authority: CertificationAuthority, reference: Any, base: Path,
+                      *, version: str | None = None) -> dict:
+    gold.validate(reference, gold.REF, "mandatory certification receipt")
+    key = (base, reference["path"], reference["sha256"])
+    if key not in authority.certifications:
+        authority.certifications[key] = verify_certification_receipt(reference, base, version=version)
+    receipt = authority.certifications[key]
+    if version is not None and receipt["schema_version"] != version:
+        raise UncertifiedCardRefusal("unexpected certification receipt version")
+    return receipt
+
+
 def looks_like_card(value: Any) -> bool:
     return isinstance(value, dict) and bool(
         {"card_id", "card_kind", "build", "quality", "assertions"}.intersection(value)
@@ -184,6 +286,8 @@ def load_certified_card_for_export(card: Any, *, required_approval: str = "datas
             raise UncertifiedCardRefusal("invalid word-card schema")
         review = card["quality"]["linguistic_review"]
         build = card["build"]
+        if build["rules_version"] == RANGE_BUILD_VERSION:
+            return _load_range_card(card, authority, required_approval)
         evidence = authority.reviews.get(card["card_id"], {})
         if build["rules_version"] in {f"a1-slice{i}-v1" for i in range(2, 7)}:
             return _load_code_first_card(card, evidence, authority, required_approval)
@@ -217,12 +321,7 @@ def load_certified_card_for_export(card: Any, *, required_approval: str = "datas
                 or inputs["R"]["normaliser"]["version"] != "norm-v1"
                 or inputs["R"]["register"]["content_sha256"] != authority.register):
             raise UncertifiedCardRefusal("missing or stale rules, permissions or suppression binding")
-        reference = evidence.get("certification_receipt")
-        gold.validate(reference, gold.REF, "mandatory Phase 5 certification receipt")
-        key = digest(reference)
-        if key not in authority.certifications:
-            authority.certifications[key] = verify_certification_receipt(reference, REVIEW_EVIDENCE_PATH.parent)
-        receipt = authority.certifications[key]
+        receipt = _replayed_receipt(authority, evidence.get("certification_receipt"), REVIEW_EVIDENCE_PATH.parent)
         if receipt["cards"].get(card["card_id"]) != digest(card):
             raise UncertifiedCardRefusal("card is outside exact-artifact certification")
         return card
@@ -242,19 +341,27 @@ def _load_code_first_card(card: dict, evidence: dict, authority: CertificationAu
             or evidence.get("card_version") != build["card_version"]
             or build["card_version"] != "cv_" + digest({k: v for k, v in card.items() if k != "build"})[:24]
             or evidence.get("build_sha256") != digest(build)
-            or evidence.get("implementation_sha256") != authority.implementation
+            or evidence.get("implementation_sha256") != authority.replay_implementation
             or evidence.get("rules_sha256") != authority.rules):
         raise UncertifiedCardRefusal("missing, withdrawn, stale or inapplicable code-first approval")
-    reference = evidence.get("certification_receipt")
-    if not isinstance(reference, dict):
-        raise UncertifiedCardRefusal("missing code-first certification receipt")
-    gold.validate(reference, gold.REF, "mandatory code-first certification receipt")
-    key = digest(reference)
-    if key not in authority.certifications:
-        authority.certifications[key] = verify_certification_receipt(reference, REVIEW_EVIDENCE_PATH.parent)
-    receipt = authority.certifications[key]
-    if receipt["schema_version"] != "word-card-certification-receipt.v2" or receipt["cards"].get(card["card_id"]) != digest(card):
+    receipt = _replayed_receipt(authority, evidence.get("certification_receipt"), REVIEW_EVIDENCE_PATH.parent,
+                                version="word-card-certification-receipt.v2")
+    if receipt["cards"].get(card["card_id"]) != digest(card):
         raise UncertifiedCardRefusal("card is outside exact code-first certification")
+    return card
+
+
+def _load_range_card(card: dict, authority: CertificationAuthority, required_approval: str) -> dict:
+    build_id = card["build"]["build_id"]
+    approval = authority.batches.get(build_id, {})
+    if (card["state"] != "active" or card["quality"]["identity_confidence"] not in {"high", "medium"}
+            or approval.get("status") != "active" or required_approval not in approval["approved_for"]
+            or approval["certification_receipt"] is None):
+        raise UncertifiedCardRefusal("missing, withdrawn or inapplicable range approval")
+    receipt = _replayed_receipt(authority, approval["certification_receipt"], REVIEW_EVIDENCE_PATH.parent,
+                                version=RANGE_RECEIPT_VERSION)
+    if receipt["build_id"] != build_id or receipt["cards"].get(card["card_id"]) != digest(card):
+        raise UncertifiedCardRefusal("card is outside exact range certification")
     return card
 
 
@@ -320,6 +427,8 @@ CONTROL_FACETS = {"wrong-homonym": "identity", "wrong-stress": "stress",
                   "unsupported-definition": "source_fidelity"}
 FROZEN = gold.obj({"implementation_sha256": gold.SHA, "rules_sha256": gold.SHA,
                    "inputs_sha256": gold.SHA})
+NULLABLE_REF = {"anyOf": [gold.REF, {"type": "null"}]}
+REMOVAL_SNAPSHOTS = {"anyOf": [gold.obj({"overlay": gold.SHA, "suppressions": gold.SHA}), {"type": "null"}]}
 PROJECTIONS = gold.obj({facet: gold.obj({"gold_field": gold.TEXT, "card_pointer": gold.TEXT}) for facet in FACETS})
 CERTIFICATION_SPEC = gold.obj({
     "schema_version": {"const": "word-card-certification-spec.v1"},
@@ -339,11 +448,43 @@ CODE_FIRST_SPEC = gold.obj({
         "batch": {"enum": ["slice2", "slice3", "slice4", "slice5", "slice6"]},
         "assembly": gold.REF, "sources": gold.REF,
     })),
-    "original50_receipt": {"anyOf": [gold.REF, {"type": "null"}]},
-    "complete_data_receipt": {"anyOf": [gold.REF, {"type": "null"}]},
-    "mechanics_receipt": {"anyOf": [gold.REF, {"type": "null"}]},
+    "original50_receipt": NULLABLE_REF,
+    "complete_data_receipt": NULLABLE_REF,
+    "mechanics_receipt": NULLABLE_REF,
     "original50_selection": gold.REF, "original50_input": gold.REF,
-    "removal_snapshots": {"anyOf": [gold.obj({"overlay": gold.SHA, "suppressions": gold.SHA}), {"type": "null"}]},
+    "removal_snapshots": REMOVAL_SNAPSHOTS,
+})
+CODE_FIRST_PREREQUISITES = ("original50_receipt", "complete_data_receipt", "mechanics_receipt")
+RANGE_PREREQUISITES = (*CODE_FIRST_PREREQUISITES, "human_audit")
+RANGE_SPEC = gold.obj({
+    "schema_version": {"const": RANGE_SPEC_VERSION},
+    "batch": gold.ACTOR_ID, "frozen": FROZEN, "author": gold.ACTOR,
+    "range": gold.obj({name: gold.REF for name in ("selection", "registry", "sources", "suppressions")}),
+    "assembly_sha256": gold.SHA,
+    "removal_snapshots": REMOVAL_SNAPSHOTS,
+    "audit_selection": {"anyOf": [
+        {"type": "null"}, gold.obj({"frozen_at": gold.TEXT, "seed": gold.TEXT, "seed_issued_at": gold.TEXT}),
+    ]},
+    **dict.fromkeys(RANGE_PREREQUISITES, NULLABLE_REF),
+})
+RANGE_APPROVALS = {
+    "type": "object",
+    "propertyNames": RANGE_BUILD_ID,
+    "additionalProperties": gold.obj({
+        "status": {"enum": ["active", "withdrawn"]},
+        "record": gold.TEXT, "lane": gold.TEXT,
+        "approved_for": gold.array({"enum": ["site", "dataset"]}, 0),
+        "certification_receipt": NULLABLE_REF,
+        "prerequisites": gold.obj({"frozen": FROZEN, **dict.fromkeys(RANGE_PREREQUISITES, NULLABLE_REF)}),
+    }),
+}
+RANGE_AUDIT = gold.obj({
+    "packet_sha256": gold.SHA,
+    "reviewer_record": gold.TEXT,
+    "decisions": gold.array(gold.obj({
+        "card_id": gold.TEXT, "verdict": {"enum": ["accept", "reject"]},
+        "field": {"type": ["string", "null"]}, "reason": gold.TEXT,
+    })),
 })
 MECHANICS = gold.obj({
     "schema_version": {"const": "word-card-mechanics-acceptance.v1"},
@@ -608,10 +749,7 @@ def _evaluate_code_first(spec_path: Path, spec_sha256: str, spec: dict) -> dict:
 
     gold.validate(spec, CODE_FIRST_SPEC, "code-first certification specification")
     base = spec_path.parent
-    state = _AUTHORITY.get()
-    authority = state.get("authority") if state is not None else None
-    if authority is None:
-        authority = CertificationAuthority()
+    authority = _current_authority()
     decisions, cards, inputs, batches = [], [], {}, []
     for row in spec["batches"]:
         gold.require(row["batch"] not in inputs, "Duplicate A1 batch")
@@ -624,7 +762,7 @@ def _evaluate_code_first(spec_path: Path, spec_sha256: str, spec: dict) -> dict:
         batches.append((assembly, sources))
     gold.require(len({card["card_id"] for card in cards}) == len(cards), "Duplicate code-first card")
     gold.require(len({d["assertion_id"] for d in decisions}) == len(decisions), "Duplicate code-first assertion")
-    frozen = {"implementation_sha256": authority.implementation, "rules_sha256": authority.rules,
+    frozen = {"implementation_sha256": authority.replay_implementation, "rules_sha256": authority.rules,
               "inputs_sha256": digest(inputs)}
     gold.require(spec["frozen"] == frozen, "Frozen code-first artifact changed")
     counts = assertion_check.summarize(decisions)
@@ -662,7 +800,7 @@ def _evaluate_code_first(spec_path: Path, spec_sha256: str, spec: dict) -> dict:
     if any(not row["current_version_matches"] or any(a["missing"] for a in row["assertions"])
            for row in packet["original50"]):
         holds.append("original50_source_or_version_unresolved")
-    for name in ("original50_receipt", "complete_data_receipt", "mechanics_receipt"):
+    for name in CODE_FIRST_PREREQUISITES:
         if spec[name] is None:
             holds.append("missing_" + name)
     native_authors = []
@@ -713,6 +851,134 @@ def _evaluate_code_first(spec_path: Path, spec_sha256: str, spec: dict) -> dict:
             "holds": holds, "cards": {card["card_id"]: digest(card) for card in cards}}
 
 
+def _range_human_packet(active: list[dict], assembly: dict, sources: dict, spec: dict) -> dict:
+    from scripts.atlas import word_card_human_audit as human
+
+    decisions = [{"card_id": card["card_id"], "field": assertion["field"]}
+                 for card in active for assertion in card["assertions"] if assertion["status"] == "active"]
+    chosen, sampling = human.select_cards(active, decisions, **(spec["audit_selection"] or {}))
+    selected = set(chosen)
+    judgment_cards = []
+    for card in active:
+        if card["card_id"] not in selected:
+            continue
+        rows = []
+        for assertion in card["assertions"]:
+            if assertion["status"] != "active":
+                continue
+            # build_range already re-authenticated this precise capture, locator, and span.
+            receipt = assembly["receipts"][assertion["assertion_id"]]
+            rows.append({"assertion": assertion, "decision": {"extraction": "exact"}, "missing": [],
+                         "receipt": receipt, "record": sources["records"][receipt["record_key"]]})
+        judgment_cards.append({"card_id": card["card_id"], "card_version": card["build"]["card_version"],
+                               "card": card, "assertions": rows, "evidence_sha256": digest(rows)})
+    return {"schema_version": "word-card-range-human-packet.v1", "frozen": spec["frozen"],
+            "batch_fingerprint": digest(spec["frozen"]), "sampling": sampling,
+            "judgment_cards": judgment_cards, "unit_holds": assembly["ledger"]["holds"]}
+
+
+def _check_range_snapshots(authority: CertificationAuthority, spec: dict, range_inputs: dict) -> list[str]:
+    removals = spec["removal_snapshots"]
+    batch = "range:" + spec["batch"]
+    expected = [("S", batch + ":capture", digest(range_inputs["sources"])),
+                ("I", batch + ":registry", digest(range_inputs["registry"])),
+                ("O", batch + ":selection", digest(range_inputs["selection"]))]
+    holds = []
+    if removals is None:
+        holds.append("current_removal_authority_missing")
+    else:
+        expected.extend(("O", name, value) for name, value in removals.items())
+        if removals["suppressions"] != digest(range_inputs["suppressions"]):
+            holds.append("range_did_not_apply_current_suppressions")
+        if removals["overlay"] != digest({"entries": []}):
+            holds.append("range_overlay_replay_unsupported")
+    for category, name, pin in expected:
+        try:
+            current = authority.snapshot(category, name)
+        except (OSError, ValueError, KeyError, TypeError):
+            holds.append("current_range_snapshot_authority_missing")
+        else:
+            if current != pin:
+                holds.append("current_range_snapshot_changed")
+    return sorted(set(holds))
+
+
+def _evaluate_range(spec_path: Path, spec_sha256: str, spec: dict) -> dict:
+    from scripts.atlas import word_card_assembly as assembly
+    from scripts.atlas import word_card_foundation as foundation
+    from scripts.atlas import word_card_human_audit as human
+
+    gold.validate(spec, RANGE_SPEC, "range certification specification")
+    authority = _current_authority()
+    base = spec_path.parent
+    range_refs = spec["range"]
+    frozen = {"implementation_sha256": authority.replay_implementation, "rules_sha256": authority.rules,
+              "inputs_sha256": digest({"batch": spec["batch"], "author": spec["author"],
+                                       "assembly": spec["assembly_sha256"],
+                                       "range": {name: ref["sha256"] for name, ref in range_refs.items()},
+                                       "removal_snapshots": spec["removal_snapshots"]})}
+    gold.require(frozen == spec["frozen"], "Frozen range artifact changed")
+    inputs = {name: gold.decode(gold.reference(ref, base)) for name, ref in range_refs.items()}
+    foundation.schema(inputs["suppressions"], "word-card-suppression-v1.schema.json")
+    rebuilt = assembly.build_range(inputs["selection"], inputs["registry"], inputs["sources"],
+                                   foundation.load_register(PERMISSIONS_REGISTER_PATH), inputs["suppressions"])
+    gold.require(digest(rebuilt) == spec["assembly_sha256"], "Delivered range assembly changed")
+    report = rebuilt["report"]
+    build_id = report["build_id"]
+    cards = [rebuilt["cards"][card_id] for card_id in sorted(rebuilt["cards"])]
+    gold.require(all(authority.validator.is_valid(card) and card["build"]["build_id"] == build_id
+                     and card["build"]["rules_version"] == RANGE_BUILD_VERSION for card in cards),
+                 "Invalid range replay card")
+    unit_count = len(inputs["selection"]["units"])
+    unit_hold_count = len(rebuilt["ledger"]["holds"])
+    gold.require(report["units_in"] == unit_count == len(cards) + unit_hold_count
+                 and report["cards"] == len(cards) and report["holds"] == unit_hold_count,
+                 "Range replay denominator changed")
+    holds = _check_range_snapshots(authority, spec, inputs)
+    active = [card for card in cards if card["state"] == "active"]
+    packet = _range_human_packet(active, rebuilt, inputs["sources"], spec) if active else None
+    if not packet or not packet["judgment_cards"]:
+        holds.append("no_auditable_active_range_cards")
+    prerequisites = {name: spec[name] for name in RANGE_PREREQUISITES}
+    admission = authority.batches.get(build_id, {})
+    if admission.get("status") != "active" or admission.get("prerequisites") != {"frozen": frozen, **prerequisites}:
+        holds.append("range_prerequisites_not_steward_admitted")
+    holds.extend("missing_" + name for name, ref in prerequisites.items() if ref is None)
+
+    original50, complete_data, mechanics, audit = (prerequisites[name] for name in RANGE_PREREQUISITES)
+    if original50 is not None:
+        _replayed_receipt(authority, original50, base, version="word-card-certification-receipt.v2")
+    authors = [spec["author"]]
+    if complete_data is not None:
+        data = gold.decode(gold.reference(complete_data, base))
+        gold.validate(data, CODE_FIRST_DATA, "range complete-data replay")
+        gold.complete_data(data, (base / complete_data["path"]).parent)
+        authors.append(data["roles"]["assembler"])
+    if mechanics is not None:
+        evidence = gold.decode(gold.reference(mechanics, base))
+        gold.validate(evidence, MECHANICS, "range mechanics acceptance")
+        gold.require(evidence["frozen"] == frozen and evidence["cards_sha256"] == digest(cards),
+                     "Mechanics binds another range")
+        accepted_by = evidence["accepted_by"]
+        gold.require(all(accepted_by["id"] != author["id"] and accepted_by["family"] != author["family"]
+                         for author in authors),
+                     "Self-accepted range mechanics")
+        for ref in evidence["evidence"]:
+            gold.reference(ref, (base / mechanics["path"]).parent)
+    if audit is not None and packet:
+        submission = gold.decode(gold.reference(audit, base))
+        gold.validate(submission, RANGE_AUDIT, "range human audit")
+        human.decision_records(packet, submission)
+        if any(row["verdict"] == "reject" for row in submission["decisions"]):
+            holds.append("MATERIAL_FINDING_HOLDS_BATCH")
+
+    return {"schema_version": RANGE_RECEIPT_VERSION, "status": "HELD" if holds else "CERTIFIED",
+            "spec": {"path": spec_path.name, "sha256": spec_sha256}, "frozen": frozen, "build_id": build_id,
+            "case_count": len(cards), "unit_count": unit_count, "unit_hold_count": unit_hold_count,
+            "human_packet": packet, "holds": holds, "cards": {card["card_id"]: digest(card) for card in cards}}
+
+
+@certification_run()
 def evaluate_certification(spec_path: Path, spec_sha256: str,
                            evaluation_path: Path | None, evaluation_sha256: str | None) -> dict:
     """Replay pinned prerequisites and return a deterministic private exact-artifact receipt.
@@ -728,6 +994,10 @@ def evaluate_certification(spec_path: Path, spec_sha256: str,
         gold.require(evaluation_path is None and evaluation_sha256 is None,
                      "Code-first evidence cannot consume a sample pass")
         return _evaluate_code_first(spec_path, spec_sha256, spec)
+    if spec.get("schema_version") == RANGE_SPEC_VERSION:
+        gold.require(evaluation_path is None and evaluation_sha256 is None,
+                     "Range evidence cannot consume a sample pass")
+        return _evaluate_range(spec_path, spec_sha256, spec)
     if evaluation_path is None or evaluation_sha256 is None:
         raise ValueError("Legacy certification requires a pinned evaluation")
     gold.validate(spec, CERTIFICATION_SPEC, "certification specification")
@@ -752,10 +1022,7 @@ def evaluate_certification(spec_path: Path, spec_sha256: str,
                  "Reduced, duplicated or reordered gold denominator")
     cards = [gold.decode(gold.reference(row["card"], base)) for row in spec["cases"]]
     gold.require(len({card["card_id"] for card in cards}) == len(cards), "Duplicate evaluated card identity")
-    state = _AUTHORITY.get()
-    authority = state.get("authority") if state is not None else None
-    if authority is None:
-        authority = CertificationAuthority()
+    authority = _current_authority()
     gold.require(spec["frozen"] == frozen_artifact(authority, cards), "Frozen artifact changed")
     mechanics_path = base / spec["mechanics_receipt"]["path"]
     mechanics = gold.decode(gold.reference(spec["mechanics_receipt"], base))
@@ -887,15 +1154,24 @@ def _read_certification_receipt(ref: dict, base: Path) -> tuple[dict, Path]:
                                   "assertion_decisions", "human_packet", "human_audit_status", "holds", "cards",
                                   "original50_refusal")},
         })
-        gold.validate(receipt, {"oneOf": [legacy_shape, code_first_shape]}, "exact-artifact receipt")
+        range_shape = gold.obj({
+            "schema_version": {"const": RANGE_RECEIPT_VERSION}, "spec": gold.REF,
+            "status": {"enum": ["HELD", "CERTIFIED"]}, "frozen": FROZEN, "build_id": RANGE_BUILD_ID,
+            "case_count": OFFSET, "unit_count": gold.COUNT, "unit_hold_count": OFFSET,
+            "human_packet": {"type": ["object", "null"]}, "holds": gold.array(gold.TEXT, 0),
+            "cards": {"type": "object", "additionalProperties": gold.SHA},
+        })
+        gold.validate(receipt, {"oneOf": [legacy_shape, code_first_shape, range_shape]}, "exact-artifact receipt")
     except (OSError, ValueError, TypeError) as exc:
         raise UncertifiedCardRefusal("Invalid exact-artifact receipt") from exc
     return receipt, (base / ref["path"]).parent
 
 
-def verify_certification_receipt(ref: dict, base: Path) -> dict:
+def verify_certification_receipt(ref: dict, base: Path, *, version: str | None = None) -> dict:
     """Replay a pinned receipt against current evidence; a copied CERTIFIED is insufficient."""
     receipt, base = _read_certification_receipt(ref, base)
+    if version is not None and receipt["schema_version"] != version:
+        raise UncertifiedCardRefusal("unexpected certification receipt version")
     spec, evaluation = receipt["spec"], receipt.get("evaluation")
     replay = evaluate_certification(base / spec["path"], spec["sha256"],
                                     base / evaluation["path"] if evaluation else None,
@@ -915,6 +1191,11 @@ def certification_summary(ref: dict, base: Path) -> dict:
                                     evaluation["sha256"] if evaluation else None)
     if gold.canonical(replay) != gold.canonical(receipt):
         raise UncertifiedCardRefusal("Stale evaluation summary")
+    if receipt["schema_version"] == RANGE_RECEIPT_VERSION:
+        return {"schema_version": "word-card-certification-summary.v3",
+                "status": receipt["status"], "receipt_sha256": ref["sha256"],
+                "case_count": receipt["case_count"], "unit_count": receipt["unit_count"],
+                "unit_hold_count": receipt["unit_hold_count"], "holds": receipt["holds"]}
     if receipt["schema_version"] == "word-card-certification-receipt.v2":
         return {"schema_version": "word-card-certification-summary.v2", "status": receipt["status"],
                 "receipt_sha256": ref["sha256"], "case_count": receipt["case_count"],
@@ -930,16 +1211,22 @@ def certification_summary(ref: dict, base: Path) -> dict:
             "controls": receipt["controls"], "finding_count": len(receipt["findings"]), "finding_codes": codes}
 
 
+def _required_replay_inputs(spec: dict) -> list[tuple[str, dict]]:
+    if spec["schema_version"] == RANGE_SPEC_VERSION:
+        return [("range." + name, ref) for name, ref in spec["range"].items()]
+    return ([(f"batches[{row['batch']}].{key}", row[key])
+             for row in spec["batches"] for key in ("assembly", "sources")]
+            + [(name, spec[name]) for name in ("original50_selection", "original50_input")])
+
+
 def _code_first_preflight(spec: dict, base: Path) -> list[str]:
     """Name every stale frozen fingerprint and absent or drifted non-nullable input before the batch replay."""
-    authority = CertificationAuthority()
+    authority = _current_authority()
     problems = [f"frozen.{name} does not match the current {label} fingerprint {current}"
-                for name, label, current in (("implementation_sha256", "implementation", authority.implementation),
+                for name, label, current in (("implementation_sha256", "implementation", authority.replay_implementation),
                                              ("rules_sha256", "rules", authority.rules))
                 if spec["frozen"][name] != current]
-    required = [(f"batches[{row['batch']}].{key}", row[key]) for row in spec["batches"] for key in ("assembly", "sources")]
-    required += [(name, spec[name]) for name in ("original50_selection", "original50_input")]
-    for label, ref in required:
+    for label, ref in _required_replay_inputs(spec):
         path = base / ref["path"]
         if not path.is_file():
             problems.append("missing non-nullable input " + label)
@@ -965,16 +1252,15 @@ def _refusal_reason(exc: Exception) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Evaluate a pinned word-card-certification-spec.v2 (A1 slice2-slice6) and write its private receipt.\n"
+        description="Evaluate a pinned A1 (v2) or range (v3) certification specification and write its private receipt.\n"
                     "Use to measure a frozen cohort's holds. It grants no approval and never writes the review ledger.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""Examples:
   .venv/bin/python -m scripts.atlas.word_card_certification --spec "$STEWARD_ROOT/a1/spec.json" \\
     --spec-sha256 <sha256> --output "$STEWARD_ROOT/a1/receipt.json"
-Inputs: only the pinned spec and the evidence it references. There is no evaluation, status or approval
-argument; a version 1 spec or any field outside the version 2 schema is refused.
-Outputs: the private word-card-certification-receipt.v2 at --output, moved into place only after it replays,
-and the public word-card-certification-summary.v2 (status, hold codes, counts, receipt digest) on stdout.
+Inputs: the pinned version 2 or 3 spec and its referenced evidence.
+Outputs: the private receipt at --output, moved into place after replay, and a public summary
+(status, hold codes, counts and receipt digest) on stdout. Both use the specification's version.
 No ledger, approval, card, registry or network writes.
 Exit codes: 0 receipt CERTIFIED (still not admission or export approval); 3 receipt HELD, holds printed;
 2 refused or usage error with nothing written: invalid spec, stale frozen fingerprint, missing or drifted
@@ -984,7 +1270,7 @@ receipt is written, stderr says so and the exit code is still 0 or 3.
 Related: docs/atlas/word-cards/certification-spec.md (Certification command), a1-certification-path.md; #12658, #6321.
 """)
     parser.add_argument("--spec", type=Path, required=True,
-                        help="Frozen word-card-certification-spec.v2 JSON in a host-only directory outside every "
+                        help="Frozen word-card-certification-spec.v2 or .v3 JSON outside every "
                              "checkout, e.g. \"$STEWARD_ROOT/a1/spec.json\"; its references resolve against that directory")
     parser.add_argument("--spec-sha256", required=True,
                         help="Steward-pinned SHA-256 of the exact spec bytes, 64 lowercase hex digits")
@@ -1000,13 +1286,14 @@ Related: docs/atlas/word-cards/certification-spec.md (Certification command), a1
     try:
         gold.require(args.output.name not in {"", ".", ".."}, "Receipt output must name a file")
         _, spec = gold.read(args.spec, args.spec_sha256)
-        error = best_match(gold.VALIDATOR(CODE_FIRST_SPEC).iter_errors(spec))
+        is_range = isinstance(spec, dict) and spec.get("schema_version") == RANGE_SPEC_VERSION
+        error = best_match(gold.VALIDATOR(RANGE_SPEC if is_range else CODE_FIRST_SPEC).iter_errors(spec))
         if error is not None:
             raise gold.Refusal(f"Invalid code-first certification specification at {error.json_path}: {error.message}")
         base = args.spec.parent
-        refs = [row[key] for row in spec["batches"] for key in ("assembly", "sources")]
-        refs += [spec[name] for name in ("original50_selection", "original50_input", "original50_receipt",
-                                         "complete_data_receipt", "mechanics_receipt") if spec[name] is not None]
+        prerequisite_names = RANGE_PREREQUISITES if is_range else CODE_FIRST_PREREQUISITES
+        refs = [ref for _, ref in _required_replay_inputs(spec)]
+        refs.extend(spec[name] for name in prerequisite_names if spec[name] is not None)
         # Every check, the staging file and the final rename use this one resolved directory, so no
         # alias (a literal `~`, `..` or a link) can differ between what is checked and what is written.
         directory = resolve_path(args.output.parent)
@@ -1025,12 +1312,12 @@ Related: docs/atlas/word-cards/certification-spec.md (Certification command), a1
         evidence = {resolve_path(args.spec), *(resolve_path(base / ref["path"]) for ref in refs)}
         gold.require(resolve_path(target) not in evidence,
                      "Receipt output must not replace the specification or referenced evidence")
-        problems = _code_first_preflight(spec, base)
-        if problems:
-            for problem in problems:
-                print("CERTIFICATION_REFUSED: " + problem, file=sys.stderr)
-            return 2
         with certification_run():
+            problems = _code_first_preflight(spec, base)
+            if problems:
+                for problem in problems:
+                    print("CERTIFICATION_REFUSED: " + problem, file=sys.stderr)
+                return 2
             raw = gold.canonical(evaluate_certification(args.spec, args.spec_sha256, None, None))
             # A fresh exclusive file: no existing entry, link or concurrent run's file is written or removed.
             descriptor, name = tempfile.mkstemp(dir=directory, prefix="." + args.output.name + ".", suffix=".pending")
