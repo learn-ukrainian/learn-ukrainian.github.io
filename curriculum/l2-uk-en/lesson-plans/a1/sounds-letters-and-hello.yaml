@@ -3,7 +3,7 @@ module: sounds-letters-and-hello
 level: a1
 sequence: 2
 slug: sounds-letters-and-hello
-version: '19.0'
+version: '20.0'
 title: Привіт!
 subtitle: Useful spoken greetings, staged sound-letter links, stress and speech melody
 focus: Adult first encounters with English support, an alphabet overview, twelve acquired letters, greetings
@@ -49,6 +49,8 @@ changelog:
   response from the printed speaker and addressee sort.'
 - '19.0 (2026-12-01): Reuse the status response in the recap and distinguish the number of sounds in
   three comparable letter models.'
+- '20.0 (2026-12-01): Use quizzes for choices that need answer feedback, keep observation for worked
+  examples, and rehearse both answers to a seat offer before the recap.'
 arc_ref:
   level: a1
   position: 2
@@ -108,8 +110,8 @@ lessons:
     teach: Give a familiar-peer arrival situation and its meaning in English. Play the dedicated V-105 greeting,
       let the learner echo it, and compare the sound they heard with the idea of a written letter. Keep
       the written Ukrainian greeting out of the worked models, answer options and feedback until lesson
-      3. Treat the module and lesson headings as navigation. If playback is unavailable, match the greeting's
-      English meaning to the situation.
+      3. Treat the module and lesson headings as navigation. Pair each worked scene with its English
+      meaning so it can also be studied without playback.
     introduces:
       letters: []
       grammar:
@@ -175,9 +177,8 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: Play V-105, then echo it as a greeting when a familiar peer arrives. Contrast arriving with leaving.
-      Use English meaning and feedback, without the written greeting. With playback unavailable, choose
-      which situation calls for a greeting.
+    focus: Play V-105, then echo it as a greeting when a familiar peer arrives. Compare worked arrival
+      and departure scenes and notice the purpose of the greeting. Use English captions in the text route.
     targets:
     - W-074
     learner_reads: []
@@ -387,7 +388,7 @@ lessons:
     targets: []
     learner_reads: []
   - id: a2
-    type: observe
+    type: quiz
     placement: inline
     focus: Play each time-word recording once with its English place in the schedule. On replay, choose
       the matching point before checking against the model. In the text route, build the schedule from English
@@ -398,6 +399,7 @@ lessons:
     - W-200
     - W-220
     learner_reads: []
+    options: []
   - id: a3
     type: group-sort
     placement: workbook
@@ -496,6 +498,7 @@ lessons:
       - W-074
       - W-001
       - W-002
+      - W-096
   steps:
   - id: s1
     kind: teach
@@ -574,6 +577,7 @@ lessons:
       - W-294
       - W-274
       - W-236
+      - W-096
     evidence:
     - X-101
     - V-105
@@ -581,6 +585,7 @@ lessons:
     - V-112
     - V-111
     - V-134
+    - V-110
     practice:
     - a3
     - a5
@@ -599,7 +604,7 @@ lessons:
     - W-074
     learner_reads: []
   - id: a2
-    type: observe
+    type: quiz
     placement: inline
     focus: Hear the bound models with English meanings. On replay, pick an opening for a new acquaintance
       or familiar peer and an informal farewell for a familiar peer. Use English feedback. Leave words
@@ -611,6 +616,7 @@ lessons:
     - W-294
     - W-274
     learner_reads: []
+    options: []
   - id: a3
     type: anagram
     placement: workbook
@@ -637,17 +643,19 @@ lessons:
     - П
     - Р
   - id: a5
-    type: observe
+    type: quiz
     placement: workbook
-    focus: Choose a response when a peer arrives, offers a seat the learner wants to decline, or asks how
-      the learner is doing and the learner feels fine. Say the greeting, negative reply or status response.
-      Check the status response by replaying V-134. Keep its spelling out of the activity. In the text
-      route, choose an English meaning for each scene and rehearse the two decodable responses.
+    focus: Choose a response for each English scene. A peer arrives, the peer asks how you are, or they
+      offer a seat and you decide to accept or decline. Use English meaning choices and give the reason
+      for the keyed answer. Play V-110 for accepting and V-134 for the status reply. Say the chosen
+      response after checking the answer. Keep the affirmative and status reply by ear.
     targets:
     - W-062
     - W-074
     - W-236
+    - W-096
     learner_reads: []
+    options: []
   videos:
   - evidence: V-103
     use: Optional whole-video exposure to greetings.
@@ -661,6 +669,8 @@ lessons:
     use: Dedicated spoken model for s2.
   - evidence: V-134
     use: Standalone native model for the oral status response in s2 and a5.
+  - evidence: V-110
+    use: Replay the affirmative after a seat-offer choice in a5.
   - evidence: V-129
     use: Play the publisher's initial-sound example with its letter.
   - evidence: V-130
@@ -809,8 +819,8 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: Tap the stronger beat in V-105, V-107 and V-108. Check the first and second beats against the
-      feedback, with a stress mark on the decodable greeting and beat diagrams for the time words. Use
+    focus: Follow the worked beat diagrams while listening to V-105, V-107 and V-108. Notice the strong beat
+      marked in the decodable greeting and on each diagram for the time words. Use
       T-104 and T-105 to trace three worked pitch drawings while saying ні as a statement, echo question
       and exclamation. In the text route, use the diagrams and stress mark as cues for speaking.
     targets:
@@ -820,7 +830,7 @@ lessons:
     - W-200
     learner_reads: []
   - id: a2
-    type: observe
+    type: quiz
     placement: inline
     focus: With V-114 through V-116, compare requesting a turn, thanking someone for help, responding to
       thanks and apologising for bumping into someone. Choose a response to a new scene, then hear the correct
@@ -831,6 +841,7 @@ lessons:
     - W-292
     - W-293
     learner_reads: []
+    options: []
   - id: a3
     type: quiz
     placement: workbook
@@ -988,7 +999,7 @@ lessons:
   - a4
   activities:
   - id: a1
-    type: observe
+    type: quiz
     placement: inline
     focus: Hear the dedicated recordings and choose a greeting for a morning or evening arrival, or a farewell
       when leaving. Use an English clock or situation cue. Keep names of the situations off the options
@@ -1000,13 +1011,13 @@ lessons:
     - W-289
     - W-290
     learner_reads: []
+    options: []
   - id: a2
     type: observe
     placement: inline
-    focus: Choose an opening, courtesy response and farewell for an adult peer or a receptionist. Use the
-      recordings as intact phrase models and echo the selected turns. When playback is unavailable, plan
-      the contextual choices in English and practise the decodable greeting and reply. Do not print the
-      later spellings.
+    focus: Compare two worked exchanges, one with a familiar peer and one with a receptionist. Notice how
+      the opening and farewell change with the relationship and time. The English captions give the
+      meanings, and recordings let the learner echo the worked turns.
     targets:
     - W-074
     - W-287
@@ -1019,18 +1030,19 @@ lessons:
     learner_reads: []
     model: X-101
   - id: a3
-    type: observe
+    type: quiz
     placement: workbook
     focus: Hear a worked greeting or farewell that mismatches a scene, such as a morning greeting at an
-      evening arrival. Identify what went wrong, replace the mismatched turn with a taught model and
-      explain the repair. Use evening, daytime, morning and leaving contexts. The text route shows the
-      mismatched meaning in English and the learner repairs that choice.
+      evening arrival. Choose the repair by selecting a taught replacement from English meaning options.
+      Explain in the feedback what went wrong and why the replacement fits. Use evening, daytime, morning
+      and leaving contexts. The text route gives the mismatched meaning in English before the choice.
     targets:
     - W-287
     - W-288
     - W-289
     - W-290
     learner_reads: []
+    options: []
     model: X-101
   - id: a4
     type: order
