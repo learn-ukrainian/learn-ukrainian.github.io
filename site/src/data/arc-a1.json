@@ -160,20 +160,22 @@
       ],
       "is_checkpoint": false,
       "est_lessons": 5,
-      "lessons": 5,
+      "lessons": 6,
       "built_lessons": [],
       "lesson_numbers": [
         1,
         2,
         3,
         4,
-        5
+        5,
+        6
       ],
       "lesson_titles": [
         "Voice pairs in display labels",
         "One or two hushing sounds",
         "Joined sounds in object labels",
-        "Finding a name in alphabet order",
+        "Alphabet order and capital letters",
+        "Handwritten letters and writing your name",
         "Reading and labelling a display"
       ],
       "scope": {
@@ -218,7 +220,7 @@
         "grammar_points": 1,
         "core_lemmas": 8
       },
-      "state": "plan_reviewed",
+      "state": "planned",
       "previous_edition_href": null
     },
     {
@@ -249,7 +251,7 @@
         "grammar_points": 0,
         "core_lemmas": 0
       },
-      "state": "plan_reviewed",
+      "state": "planned",
       "previous_edition_href": "/a1-v1/checkpoint-first-contact/"
     },
     {
@@ -287,7 +289,7 @@
         "grammar_points": 4,
         "core_lemmas": 27
       },
-      "state": "plan_reviewed",
+      "state": "planned",
       "previous_edition_href": "/a1-v1/things-have-gender/"
     },
     {

@@ -3,7 +3,7 @@ module: reading-ukrainian
 level: a1
 sequence: 5
 slug: reading-ukrainian
-version: '17.0'
+version: '18.0'
 title: Алфавіт
 subtitle: Useful labels, complete letter acquisition and handwritten recognition
 focus: Complete the alphabet through useful labels and short exchanges. Decode new combinations of
@@ -32,6 +32,10 @@ changelog:
   new hushing letters, and give the inline checks answer keys.'
 - '17.0 (2026-12-01): Compare the two g-type consonants, recycle the surname reply, and
   practise handwritten badges from the admitted name and letter models.'
+- '18.0 (2026-12-01): Bind curated handwritten-alphabet video V-410 for cursive recognition,
+  split cursive recognition and own-name writing into lesson 5, ground the g-type contrast
+  in audio models with a picture-and-audio inline check, add incidental W-173 for extra f
+  letter decoding, and align recap instructions with the capitalisation criterion.'
 arc_ref:
   level: a1
   position: 5
@@ -96,9 +100,9 @@ lessons:
   - id: s1
     kind: teach
     teach: Connect Ґ, Ж and Ш to V-402, V-403 and V-405 and to their printed forms in T-406.
-      Compare the new Ґ in V-402 with the acquired Г in V-409. Use the first sounds in
-      «Ґанок» and «гасити» from T-406 to distinguish the stopped and continuous sounds.
-      Use T-403 to compare Ґ/К and Ж/Ш.
+      Compare the new Ґ in V-402 with the acquired Г in V-409, using the initial letters of
+      «Ґанок» and «гасити» from T-406 as printed contrast examples alongside the native audio
+      models. Use T-403 to compare Ґ/К and Ж/Ш.
       Show which member uses voice and have the learner compare throat vibration.
       Decode the fixed example «ґанок» from T-406, then read «жук», «юшка» and «вишиванка»
       on display cards. Read the already familiar wife and journalist labels for the first time and
@@ -158,9 +162,11 @@ lessons:
   - id: a1
     type: image-to-letter
     placement: inline
-    focus: Choose Г or Ґ for the first sound in the two worked T-406 words. Then choose Ж or Ш
-      for the marked sound in the practised display words. Give a sound cue and the correct glyph
-      in feedback using T-406 and the publisher models. Read the trident label by its picture.
+    focus: Listen to the isolated publisher recordings V-402 and V-409 and choose Ґ or Г without
+      visible word-spelling cues. Then match pictures of the practised display objects (coat of
+      arms, beetle, soup, embroidered shirt and flag) to their target letters Г, Ж or Ш, and
+      read the trident label by its picture. Give a sound cue and the correct glyph in feedback
+      using T-406 and the publisher models.
     targets:
     - W-188
     - W-189
@@ -168,10 +174,6 @@ lessons:
     - W-219
     - W-215
     learner_reads:
-    - ref: T-406
-      words:
-      - Ґанок
-      - гасити
     - ref: T-408
       words:
       - тризуб
@@ -336,7 +338,7 @@ lessons:
     type: group-sort
     placement: inline
     focus: Read the evening, spouse and soup words, the surname reply and the fixed fish and country examples. Sort
-      their target sounds into single ch, single sh and the two-sound sh plus ch sequence. Give
+      their highlighted letters into single Ч, single Ш and the two-sound Щ sequence. Give
       the correct group with its spelling and sound count after each choice.
     targets:
     - W-215
@@ -426,7 +428,9 @@ lessons:
         evidence: W-216
         forms:
         - noun:inanim:m:v_naz
-      incidental: []
+      incidental:
+      - lemma: алфавіт
+        evidence: W-173
       recycled:
       - W-188
       - W-194
@@ -437,7 +441,8 @@ lessons:
   - id: s1
     kind: teach
     teach: Introduce Ц and Ф with V-407 and V-408 and show both letters in the fixed country
-      label «Франція» from T-409. Show the joined digraph sounds with a bar over ДЖ in «ходжу»
+      label «Франція» from T-409, then decode the incidental word «алфавіт» (from T-401) for a
+      second everyday word with Ф. Show the joined digraph sounds with a bar over ДЖ in «ходжу»
       and ДЗ in «дзиґа».
       Use these as fixed sound examples from T-402. Then use T-403 to compare the newly joined sounds
       with Ч and Ц, using a throat-vibration cue and the worked voice key. Rehearse the bell, mirror
@@ -460,6 +465,7 @@ lessons:
       - W-259
       - W-220
     evidence: &id009
+    - T-401
     - T-402
     - T-403
     - T-409
@@ -491,9 +497,10 @@ lessons:
   - id: a1
     type: image-to-letter
     placement: inline
-    focus: Select Ц and Ф at their positions in the pictured country label. Give the corresponding
-      sound for each selection using the two recordings or the printed cues. Point out the joined
-      digraphs in the worked words before starting the workbook contrast.
+    focus: Select Ц and Ф at their positions in the pictured country label and locate Ф in the
+      incidental alphabet word. Give the corresponding sound for each selection using V-407
+      and V-408 or the printed cues. Point out the joined digraphs in the worked words before
+      starting the workbook contrast.
     targets:
     - W-217
     - W-218
@@ -535,16 +542,15 @@ lessons:
     - a2
 - n: 4
   slug: names-labels-and-alphabet
-  title: Finding a name in alphabet order
+  title: Alphabet order and capital letters
   kind: teach
-  job: Use alphabet order and letter names to locate a name, recognise handwriting and write a supported
-    label.
-  rationale: Letter names serve lookup and spelling. A hand-printed copy of a name gives the learner
-    a second badge to recognise and check against the printed model. Proper names and derived words
-    are compared in the exact r6 examples
-    without teaching adjective agreement. English explains the task and the source-grounded model. Spoken
-    rehearsal precedes supported print. New words are chosen for this adult purpose rather than to fill
-    a vocabulary quota; no activity prompt gives its answer, and choice order is shuffled.
+  job: Use alphabet order to locate an entry and apply source-grounded capitalisation to names,
+    countries, nationalities and derived words.
+  rationale: Alphabet order supports real directory lookup, while proper-name versus common-noun
+    and derived-adjective capitalisation forms one coherent print rule set without teaching
+    adjective agreement. Cursive recognition and own-name writing are separated into lesson 5
+    so neither lesson crams. English explains the task and the source-grounded model; no
+    activity prompt gives its answer, and choice order is shuffled.
   inventory:
     phonetics:
       letters: &id010 []
@@ -559,6 +565,7 @@ lessons:
       - T-406
       - T-407
       - T-409
+      - V-410
     vocabulary:
       core:
       - lemma: Україна
@@ -585,27 +592,29 @@ lessons:
         evidence: W-311
         forms:
         - adj:m:v_naz:compb
-      incidental: []
+      incidental:
+      - lemma: алфавіт
+        evidence: W-173
       recycled:
       - W-091
       - W-093
       - W-188
       - W-194
       - W-193
-      - W-296
       - W-297
-      - W-298
   steps:
   - id: s1
     kind: teach
-    teach: Use the complete letter-name reference in T-406 to say letter names when spelling a name
-      and use T-401 to locate it by surname. Work a course-desk exchange with the acquired name question
-      and reply, then spell the name from the selected badge. Use T-407 for personal name capitals,
-      T-404 for country names, T-409 for common nationality nouns and T-405 for the sourced city and
-      derived-adjective contrast. Read the acquired surname reply before looking up an entry by surname.
-      Use the two supplied names from T-407 and T-410 as badge models. Hand-print one name and surname
-      and use T-406 to compare each copied capital and small shape with the printed name.
-      Keep this check to the hand-printed shapes the learner has copied.
+    teach: Use the 33-letter alphabet order in T-401 and the complete capital-and-small table in
+      T-406 (noting the word «алфавіт» as another everyday Ф word) to locate names and labels by
+      first differing letter. Contrast four source-grounded capitalisation categories without
+      teaching adjective agreement; use T-407 and T-410 for personal names and surnames
+      («Леся Українка», «Тарас Шевченко»), T-404 for country names («Україна»), T-409 for
+      lowercase common nationality nouns («українець», «українка»), and T-405 for the city versus
+      derived-adjective contrast («Київ» versus «київський», alongside «Україна» versus
+      «український»). Rehearse reading the recycled surname reply before locating a directory
+      entry by surname. Note that V-410 previews printed-and-handwritten letter shapes, which
+      lesson 5 practises in full.
     introduces:
       letters: *id010
       grammar: &id011
@@ -625,9 +634,7 @@ lessons:
       - W-188
       - W-194
       - W-193
-      - W-296
       - W-297
-      - W-298
     evidence: &id012
     - T-401
     - T-404
@@ -636,8 +643,8 @@ lessons:
     - T-407
     - T-409
     - T-410
+    - V-410
     - S-401
-    - S-402
     - S-403
     practice:
     - a1
@@ -658,9 +665,7 @@ lessons:
       - W-188
       - W-194
       - W-193
-      - W-296
       - W-297
-      - W-298
     evidence: *id012
     practice:
     - a2
@@ -671,11 +676,12 @@ lessons:
   - a3
   activities:
   - id: a1
-    type: match-up
+    type: quiz
     placement: inline
-    focus: Match a printed badge to its directory entry by comparing surname and first name. Give
-      the matching letter sequence in feedback. Then hand-print the two names on separate cards
-      and match the cards to the entries by hand. Spell one matched name with the T-406 table.
+    focus: Choose the capitalised proper name or the lowercase nationality noun or derived
+      adjective that fits each context prompt (city versus item from the city; country versus
+      person or item from the country). Explain the initial letter of each correct answer using
+      T-404, T-405 and T-409.
     targets:
     - W-183
     - W-184
@@ -683,21 +689,20 @@ lessons:
     - W-199
     - W-310
     - W-311
-    - W-296
-    - W-297
-    - W-298
-    learner_reads:
-    - ref: T-407
-      words:
-      - Леся Українка
-    - ref: T-410
-      words:
-      - Тарас Шевченко
+    learner_reads: []
+    options:
+    - Київ
+    - київський
+    - Україна
+    - українець
+    - українка
+    - український
   - id: a2
     type: order
     placement: workbook
-    focus: Put a small set of acquired labels in alphabet order for a directory. Explain the first differing
-      letter and verify the order using the alphabet reference.
+    focus: Put a small set of acquired labels and the incidental alphabet word in alphabet order
+      for a directory. Explain the first differing letter and verify the order using T-401 and
+      T-406.
     targets:
     - W-183
     - W-184
@@ -710,19 +715,30 @@ lessons:
     - W-188
     learner_reads: []
   - id: a3
-    type: quiz
+    type: match-up
     placement: workbook
-    focus: Choose the label that names the city or the label that describes an item from the city,
-      depending on the prompt. Explain the initial letter of each correct answer using T-405
-      and the proper-name rule.
+    focus: Match printed names, places and labels (including the two T-407 and T-410 personal
+      names) to their source-grounded capitalisation rule category (personal name, country or
+      city name, common nationality noun, or derived adjective). Explain each pair with T-404,
+      T-405, T-407 or T-409.
     targets:
+    - W-183
     - W-184
+    - W-198
+    - W-199
     - W-310
-    learner_reads: []
-    options:
-    - Київ
-    - київський
-  videos: []
+    - W-311
+    learner_reads:
+    - ref: T-407
+      words:
+      - Леся Українка
+    - ref: T-410
+      words:
+      - Тарас Шевченко
+  videos:
+  - evidence: V-410
+    use: Optional visual preview of printed and handwritten Ukrainian letters before lesson 5's
+      dedicated cursive recognition work.
   practice:
     vocabulary: core
     stress: []
@@ -730,10 +746,235 @@ lessons:
     - a2
     - a3
 - n: 5
+  slug: cursive-and-your-name
+  title: Handwritten letters and writing your name
+  kind: teach
+  job: Recognise Ukrainian handwritten cursive letters from a visual model, spell names using
+    letter names, and write and check your own first name and surname.
+  rationale: >
+    Separating cursive recognition and personal-name writing from capitalisation lets
+    the learner focus on real handwritten shapes and own-name spelling without overloading one
+    lesson. V-410 supplies a visual model of all 33 printed and handwritten Ukrainian Cyrillic
+    letters in standard school style across 1:16-4:38 (upper and lower case; Ь lower case only;
+    apostrophe not shown and excluded from the cursive task; eggbot off-host playback check
+    2026-12-01 18:51Z, timings about plus or minus 5 s: 1:16 А а; 1:28 Б б; 1:35 В в; 1:39 Г г;
+    1:45 Ґ ґ; 1:53 Д д; 1:58 Е е; 2:03 Є є; 2:08 Ж ж; 2:18 З з; 2:23 И и; 2:28 І і; 2:33 Ї ї;
+    2:38 Й й; 2:48 К к; 2:53 Л л; 2:58 М м; 3:03 Н н; 3:08 О о; 3:18 П п; 3:23 Р р; 3:28 С с;
+    3:33 Т т; 3:38 У у; 3:48 Ф ф; 3:53 Х х; 3:58 Ц ц; 4:03 Ч ч; 4:08 Ш ш; 4:18 Щ щ; 4:23 Ь;
+    4:28 Ю ю; 4:33 Я я), while T-406 provides the letter-name table to spell and check the
+    learner's own name before the recap.
+  inventory:
+    phonetics:
+      letters: []
+      sounds: []
+    grammar: []
+    vocabulary:
+      core: []
+      incidental:
+      - lemma: алфавіт
+        evidence: W-173
+      recycled:
+      - W-188
+      - W-191
+      - W-192
+      - W-193
+      - W-194
+      - W-183
+      - W-184
+      - W-296
+      - W-297
+      - W-298
+  steps:
+  - id: s1
+    kind: teach
+    teach: Watch V-410 across its usable range 1:16-4:38 alongside the printed alphabet table
+      in T-406 to satisfy S-401's printed and handwritten letter recognition (verified by eggbot
+      off-host playback check 2026-12-01 18:51Z; timings about plus or minus 5 s; Ь appears in
+      lower case only, and the apostrophe is absent from V-410 and excluded from this cursive
+      task). Compare printed and handwritten cursive capitals and small letters across all 33
+      letters (1:16 А а through 4:33 Я я), highlighting visually deceptive cursive shapes at
+      their start times (Г г 1:39, Ґ ґ 1:45, Д д 1:53, И и 2:23, Л л 2:53, М м 2:58, П п 3:18,
+      Т т 3:33, Ш ш 4:08, Щ щ 4:18). Practise reading handwritten cursive forms built solely
+      from letters in 1:16-4:38 for familiar module words («вишиванка», «калина», «лелека»,
+      «писанка», «прапор», «Україна», «Київ», «алфавіт») and the supplied directory names
+      («Леся Українка» from T-407, «Тарас Шевченко» from T-410) and matching them to printed
+      entries.
+    introduces:
+      letters: []
+      grammar: []
+      vocabulary: []
+    uses:
+      grammar:
+      - G-a1-025
+      vocabulary:
+      - W-188
+      - W-191
+      - W-192
+      - W-193
+      - W-194
+      - W-183
+      - W-184
+    evidence:
+    - T-406
+    - T-407
+    - T-410
+    - V-410
+    - S-401
+    practice:
+    - a1
+    needs: []
+  - id: s2
+    kind: teach
+    teach: Rehearse a course-desk check-in exchange with the recycled name question and name and
+      surname replies (W-298, W-296, W-297), then use the T-406 letter-name table to spell the
+      supplied names («Леся Українка», «Тарас Шевченко») letter by letter. Next, teach and model
+      how an adult English speaker writes their own first name and surname in Ukrainian Cyrillic
+      to fulfil S-402; walk through a worked step-by-step model mapping each sound of a personal
+      name and surname to the acquired 33 letters, applying initial capitals to both first name
+      and surname per T-407, reading every written letter back aloud with the T-406 letter-name
+      table, and checking each printed and handwritten shape against T-406 and V-410.
+    introduces:
+      letters: []
+      grammar: []
+      vocabulary: []
+    uses:
+      grammar:
+      - G-a1-025
+      vocabulary:
+      - W-296
+      - W-297
+      - W-298
+    evidence:
+    - T-401
+    - T-406
+    - T-407
+    - T-410
+    - V-410
+    - S-402
+    practice:
+    - a2
+    needs: []
+  - id: s3
+    kind: practice
+    uses:
+      grammar:
+      - G-a1-025
+      vocabulary:
+      - W-188
+      - W-191
+      - W-192
+      - W-193
+      - W-194
+      - W-183
+      - W-184
+      - W-296
+      - W-297
+      - W-298
+    evidence:
+    - T-401
+    - T-406
+    - T-407
+    - T-410
+    - V-410
+    - S-401
+    - S-402
+    practice:
+    - a3
+    needs: []
+  consolidation:
+  - a3
+  activities:
+  - id: a1
+    type: match-up
+    placement: inline
+    focus: Keyed print-to-cursive matching built strictly from the 33 letters in V-410's usable
+      range 1:16-4:38 (no apostrophe; Ь lower case only). First match visually deceptive cursive
+      letter pairs from V-410 (Г г ~1:39, Ґ ґ ~1:45, Д д ~1:53, И и ~2:23, Л л ~2:53, М м ~2:58,
+      П п ~3:18, Т т ~3:33, Ш ш ~4:08, Щ щ ~4:18) to their printed glyphs; then match cursive
+      cards of familiar labels and the two supplied names from T-407 and T-410 to their printed
+      entries. Explain in feedback which handwritten stroke distinguishes each match from print.
+    targets:
+    - W-188
+    - W-191
+    - W-192
+    - W-193
+    - W-194
+    - W-183
+    - W-184
+    learner_reads:
+    - ref: T-407
+      words:
+      - Леся Українка
+    - ref: T-410
+      words:
+      - Тарас Шевченко
+  - id: a2
+    type: match-up
+    placement: inline
+    focus: Pair T-406 letter names with the letters of «Леся Українка», «Тарас Шевченко» and
+      the incidental word «алфавіт», then use the worked model to write your own first name and
+      surname in Ukrainian and verify every letter name and initial capital against T-406 and
+      T-407.
+    targets:
+    - W-296
+    - W-297
+    - W-298
+    learner_reads:
+    - ref: T-407
+      words:
+      - Леся Українка
+    - ref: T-410
+      words:
+      - Тарас Шевченко
+  - id: a3
+    type: quiz
+    placement: workbook
+    focus: Identify the printed word or name that corresponds to a shown cursive cue modelled on
+      V-410, and check a worked name-badge entry for initial capitals (T-407) and exact letter
+      correspondence (T-406). After the scored check, write and self-check your own first name
+      and surname on a badge letter by letter against T-406 and V-410.
+    targets:
+    - W-188
+    - W-191
+    - W-192
+    - W-193
+    - W-194
+    - W-183
+    - W-184
+    learner_reads:
+    - ref: T-407
+      words:
+      - Леся Українка
+    - ref: T-410
+      words:
+      - Тарас Шевченко
+    options:
+    - вишиванка
+    - калина
+    - лелека
+    - писанка
+    - прапор
+    - Україна
+    - Київ
+    - Леся Українка
+    - Тарас Шевченко
+  videos:
+  - evidence: V-410
+    use: Watch the handwritten Ukrainian alphabet model (usable range 1:16-4:38, all 33 letters,
+      Ь lower case only) alongside the printed alphabet table to compare printed and cursive
+      capitals and small letters before matching cursive badges and checking your own written
+      name.
+  practice:
+    vocabulary: core
+    stress: []
+    patterns:
+    - a3
+- n: 6
   slug: my-useful-reading-route
   title: Reading and labelling a display
   kind: recap
-  job: Read useful labels and prepare a supported name entry for an adult directory.
+  job: Read useful labels, apply capitalisation choices, match cursive to print, and prepare
+    your own supported name badge for an adult community event.
   rationale: Use acquired language to accomplish a chosen adult purpose. The learner makes meaningful
     choices, then checks the result against the stated criteria. This task replaces a second exercise
     set; it introduces nothing.
@@ -803,28 +1044,39 @@ lessons:
     - T-405
     - T-406
     - T-407
+    - T-409
     - T-410
+    - V-410
+    - S-401
+    - S-402
     - S-403
     practice: []
     needs: []
     task:
       id: my-useful-reading-route-task
       action: personalize
-      context_en: You are preparing name badges and labels for a community event. Choose a sourced persona
-        or your own name with the alphabet reference available.
-      instruction_en: Choose useful labels, read them aloud and place them next to the intended objects.
-        Check the placements, then copy one label onto your display card and compare it with the key.
-        Rehearse the worked name question and surname reply. Find a chosen name in an alphabetised
-        mini-directory and use the letter-name reference to spell it. Hand-print the supported
-        name and surname on a badge, then match the badge to the directory entry and check its capitals.
+      context_en: You are preparing display labels and personal name badges for an adult
+        Ukrainian community event, with the alphabet and cursive reference available.
+      instruction_en: Choose useful labels, read them aloud and place them next to the intended
+        objects, then copy one familiar label onto your display card and check its spelling
+        against the key. Choose the right capitalised proper city or country name versus its
+        lowercase derived adjective or nationality label (such as Київ versus київський or
+        Україна versus український) for a display caption and verify the initial letter.
+        Rehearse the worked name question and surname reply, find a supplied name in an
+        alphabetised mini-directory, match its cursive badge form (modelled on V-410) to its
+        printed entry, and spell it with letter names from T-406. Finally, write your own first
+        name and surname in Ukrainian on a badge using the lesson 5 model, check initial
+        capitals against T-407, and verify every letter against T-406 and V-410.
       response_mode: spoken_or_written
       success_criteria_en:
       - The selected labels identify the objects shown in the worked key.
       - The short label copied onto the display matches the spelling in the key.
-      - The chosen name can be found by alphabet order and spelled with letter names.
-      - The hand-printed badge and the printed directory entry identify the same person.
-      - The supported name and surname keep their capitals.
-      - The source-grounded proper-name and derived-word distinction is applied.
+      - The proper-name versus derived-word or nationality capitalisation choice (e.g., Київ
+        versus київський, Україна versus український) is applied correctly to the display caption.
+      - The chosen directory name is found by alphabet order, matched between cursive and
+        printed forms, and spelled with letter names.
+      - The learner's own first name and surname are written in Ukrainian letters with initial
+        capitals and checked letter by letter against the alphabet and cursive references.
       learner_reads:
       - ref: T-405
         words:
@@ -832,6 +1084,9 @@ lessons:
       - ref: T-404
         words:
         - Україна
+      - ref: T-407
+        words:
+        - Леся Українка
       - ref: T-410
         words:
         - Тарас Шевченко

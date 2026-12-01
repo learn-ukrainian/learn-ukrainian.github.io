@@ -177,6 +177,12 @@ videos:
     letters: [Г]
     words: []
     segment: null
+- id: V-410
+  url: https://www.youtube.com/watch?v=2tEPOopp7-I
+  channel: Red Purple Ukrainian
+  use: Visual model showing all 33 printed and handwritten Ukrainian Cyrillic letters in standard
+    school style (usable range 1:16-4:38, upper and lower case; Ь lower case only; apostrophe not
+    shown; verified by eggbot off-host playback check 2026-12-01 18:51Z).
 standard:
 - id: S-401
   lines: 571-572

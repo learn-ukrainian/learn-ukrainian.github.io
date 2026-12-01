@@ -1,5 +1,5 @@
 built_with:
-  mcp_commit: 2bce2bcbd7e6277542e32840a539ab2a983ef38c
+  mcp_commit: 1bc914cc43b5d6b7746f651641018a7f89a021ae
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
   sources_db: b95906a49a55b19b8ffbd974d2fdc1228a04c397df293340c438a82dd247e1d9
@@ -666,3 +666,14 @@ videos:
   url: https://www.youtube.com/watch?v=gVnclpSI0DU
   use: Optional Г pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/, heading Г г and its
     video embed. Publisher-page SHA-256 3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
+- channel: Red Purple Ukrainian
+  checked:
+    content_type: text/html
+    date: '2026-12-01'
+    final_url: https://www.youtube.com/watch?v=2tEPOopp7-I
+    http_status: 200
+  id: V-410
+  url: https://www.youtube.com/watch?v=2tEPOopp7-I
+  use: Visual model showing all 33 printed and handwritten Ukrainian Cyrillic letters in standard school style (usable range
+    1:16-4:38, upper and lower case; Ь lower case only; apostrophe not shown; verified by eggbot off-host playback check 2026-12-01
+    18:51Z).

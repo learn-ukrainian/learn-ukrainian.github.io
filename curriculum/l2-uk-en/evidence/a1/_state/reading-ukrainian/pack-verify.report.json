@@ -9,7 +9,7 @@
     "texts_count": 11,
     "unsupported_open_count": 0,
     "unsupported_resolved_count": 4,
-    "videos_count": 8
+    "videos_count": 9
   },
   "errors": [],
   "kind": "pack-verify",
@@ -17,11 +17,11 @@
   "not_checked": [],
   "pack": {
     "path": "curriculum/l2-uk-en/evidence/a1/reading-ukrainian.yaml",
-    "sha256": "5e86982156972f7069624de270720d153070be96591469ab555458e565e88f29"
+    "sha256": "dc7e438f98f1772c076e922144fc82aa1ab4af6f9dc85a80f54a0e17d8022832"
   },
   "pack_lock": {
     "path": "curriculum/l2-uk-en/evidence/a1/reading-ukrainian.yaml.lock",
-    "sha256": "ff17bb83264f5349d532728a4b6a3dd10b859bc84ca40cad3da8e5cb8444700c"
+    "sha256": "c7a8f2091594edf8a736eb9ace23726940bfc59b2bb305ac563b8aa4122d78bf"
   },
   "report_schema": 1,
   "reports": [],
