@@ -1853,6 +1853,62 @@ def test_a_placeholder_line_the_recorder_cannot_replace_refuses_before_saving(wo
     _assert_unattestable_records_nothing(world, made, task_id="review-attested", cause="not in the form")
 
 
+def test_a_bare_exact_placeholder_is_attested(world: World) -> None:
+    """#13530: a seat that drops the template's quotes (``prompt_sha256: <prompt_sha256>``) is attested, not refused."""
+    made = world.make_return(2)
+    sent = _rendered(world, made)
+    world.task("review-attested", "claude", "claude-sonnet-5", prompt_sha256=sent, review_attempt=_bound(world, made))
+    _with_placeholder_prompt_sha(made)
+    text = made["review"].read_text(encoding="utf-8")
+    made["review"].write_text(text.replace('"<prompt_sha256>"', "<prompt_sha256>"), encoding="utf-8")
+    outcome = world.record(made, task_id="review-attested")
+    assert outcome.accepted, outcome.rejection_codes
+    saved = yaml.safe_load((world.root / outcome.saved_return).read_text(encoding="utf-8"))
+    assert saved["reviewer"]["prompt_sha256"] == sent
+
+
+_REAL = "ef" * 32
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        pytest.param("reviewer:\n  prompt_sha256: <prompt_sha256>  # seat\n", id="bare-trailing-comment"),
+        pytest.param('reviewer:\n  prompt_sha256: "<prompt_sha256>" # seat\n', id="quoted-trailing-comment"),
+        pytest.param("reviewer:\n  prompt_sha256: x<prompt_sha256>\n", id="char-before"),
+        pytest.param("reviewer:\n  prompt_sha256: <prompt_sha256>x\n", id="char-after"),
+        pytest.param('reviewer:\n  prompt_sha256: " <prompt_sha256>"\n', id="space-inside-quotes"),
+        pytest.param("reviewer:\n  prompt_sha256: <prompt_sha256>>\n", id="doubled-bracket"),
+        pytest.param(
+            f'reviewer:\n  prompt_sha256: "{_REAL}"\n  prompt_sha256: <prompt_sha256>\n', id="second-key-after-real"
+        ),
+        pytest.param(
+            f'reviewer:\n  prompt_sha256: "{_REAL}"\n  prompt_sha256: "<prompt_sha256>"\n',
+            id="second-key-after-real-quoted",
+        ),
+        pytest.param(
+            "reviewer:\n  prompt_sha256: <prompt_sha256>\n  prompt_sha256: <prompt_sha256>\n", id="second-key-twice"
+        ),
+        pytest.param(
+            f'reviewer:\n  "prompt_sha256": "{_REAL}"\n  prompt_sha256: <prompt_sha256>\n', id="second-key-quoted"
+        ),
+        pytest.param("reviewer:\n  model: m\nprompt_sha256: <prompt_sha256>\n", id="outside-reviewer-top-level"),
+        pytest.param(
+            "reviewer:\n  model: m\nchecks:\n  prompt_sha256: <prompt_sha256>\n", id="outside-reviewer-other-map"
+        ),
+        pytest.param("reviewer: {model: m, prompt_sha256: <prompt_sha256>}\n", id="flow-style"),
+        pytest.param("reviewer:\nprompt_sha256: <prompt_sha256>\n", id="indent-zero"),
+        pytest.param("reviewer:\n  model: m\n    prompt_sha256: <prompt_sha256>\n", id="indent-over"),
+        pytest.param(f"reviewer:\n  prompt_sha256: {_REAL}\n", id="real-digest-bare"),
+        pytest.param(f"reviewer:\n  prompt_sha256: '{_REAL}'\n", id="real-digest-quoted"),
+    ],
+)
+def test_a_placeholder_that_is_not_the_single_exact_reviewer_line_is_never_attested(text: str) -> None:
+    """#13530 held-out set: only the one reviewer prompt_sha256 line whose value is exactly the placeholder is filled."""
+    data = text.encode()
+    assert record.attest_prompt_sha256(data, "cd" * 32) == data
+
+
 def _attestable_placeholder_return(world: World) -> dict[str, Any]:
     made = world.make_return(2)
     sent = _rendered(world, made)

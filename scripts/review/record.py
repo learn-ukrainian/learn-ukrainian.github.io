@@ -183,7 +183,10 @@ def resolve_reviewer_identity(task_id: str, tasks_dir: Path) -> dict[str, str]:
 #: appends its own blocks). The recorder attests it only when that dispatch hash equals a fresh render of this
 #: attempt's manifest with this attempt's ids, so a wrong or stale task record can never supply it.
 PROMPT_SHA_PLACEHOLDER = "<prompt_sha256>"
-_PLACEHOLDER_LINE = re.compile(r"""^(?P<key>[ \t]+prompt_sha256:[ \t]*)(?P<q>["'])<prompt_sha256>(?P=q)[ \t]*$""")
+#: The replaceable line: the value is exactly the placeholder, double-quoted, single-quoted or bare (#13530).
+_PLACEHOLDER_LINE = re.compile(r"""^(?P<key>[ \t]+prompt_sha256:[ \t]*)(?P<q>["']?)<prompt_sha256>(?P=q)[ \t]*$""")
+#: Any line in the reviewer block that writes a ``prompt_sha256`` key, quoted or not: there must be exactly one.
+_PROMPT_SHA_KEY_LINE = re.compile(r"""^[ \t]+(?P<q>["']?)prompt_sha256(?P=q)[ \t]*:""")
 HEX64 = re.compile(r"[0-9a-f]{64}")
 
 
@@ -237,9 +240,10 @@ def rendered_prompt_sha256(
 def attest_prompt_sha256(data: bytes, attested: str | None) -> bytes:
     """Fill ``reviewer.prompt_sha256`` when, and only when, the seat left the template placeholder there.
 
-    Only the line inside the top-level ``reviewer`` mapping is touched, only with matching quotes, and the result
-    must differ from the original in that one field alone; otherwise (or with no attested hash) the bytes are
-    returned unchanged for the validator to judge.
+    Only the one ``prompt_sha256`` line inside the top-level ``reviewer`` mapping is touched, only when its value
+    is exactly the placeholder (matching quotes or none), and the result must differ from the original in that one
+    field alone; otherwise (a second key, or with no attested hash) the bytes are returned unchanged for the
+    validator to judge.
     """
     if attested is None:
         return data
@@ -255,16 +259,12 @@ def attest_prompt_sha256(data: bytes, attested: str | None) -> bytes:
         head = lines.index("reviewer:")
     except ValueError:
         return data
-    for index in range(head + 1, len(lines)):
-        line = lines[index]
-        if line and not line[0].isspace():
-            break  # left the reviewer mapping
-        match = _PLACEHOLDER_LINE.match(line)
-        if match:
-            lines[index] = f'{match.group("key")}"{attested}"'
-            break
-    else:
+    end = next((i for i in range(head + 1, len(lines)) if lines[i] and not lines[i][0].isspace()), len(lines))
+    keys = [i for i in range(head + 1, end) if _PROMPT_SHA_KEY_LINE.match(lines[i])]
+    match = _PLACEHOLDER_LINE.match(lines[keys[0]]) if len(keys) == 1 else None
+    if match is None:
         return data
+    lines[keys[0]] = f'{match.group("key")}"{attested}"'
     replaced = "\n".join(lines).encode("utf-8")
     try:
         filled = yaml.safe_load(replaced)
@@ -380,7 +380,8 @@ def attested_return(
     filled = attest_prompt_sha256(extracted, sent)
     if filled == extracted:
         raise refuse(
-            "the placeholder line is not in the form the recorder can replace (an indented, matching-quoted line in reviewer:)"
+            "the placeholder line is not in the form the recorder can replace (the single indented prompt_sha256 line "
+            "in reviewer:, its value exactly <prompt_sha256>, quoted or bare)"
         )
     return filled
 
