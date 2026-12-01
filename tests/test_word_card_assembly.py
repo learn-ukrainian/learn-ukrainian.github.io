@@ -31,6 +31,8 @@ from scripts.atlas import word_card_foundation as foundation
 from scripts.atlas import word_card_meanings as meanings
 from scripts.atlas import word_card_sources as src
 from scripts.atlas import word_card_verify as verify
+from scripts.atlas.a1_card_receipts import digest as receipt_digest
+from scripts.atlas.a1_card_receipts import make_receipt
 from scripts.atlas.allocate_pilot_identities import BUILD_PREFIX, HOLDING_BASIS, HOLDING_BUILD_PREFIX
 from scripts.atlas.word_card_resolver import _project, aid, card_version
 from scripts.wiki import sum20_mirror
@@ -320,6 +322,75 @@ def inputs(world, tmp_path):
 @pytest.fixture
 def result(inputs):
     return wa.build(inputs)
+
+
+def test_frozen_range_holds_a_unit_without_ulif_anchor(host_scratch, capsys):
+    """An allocated identity with no ULIF witness must not abort assembly of the rest of the range."""
+    world = World()
+    anchored = world.ulif(1, "альфа", f"а{A}льфа", LABEL_F)
+    world.finish({})
+    for key in world.entries[0]["key_at_creation"]["source_keys"]:
+        key["snapshot_id"] = world.records[0]["snapshot_id"]
+    anchorless = copy.deepcopy(world.entries[0])
+    anchorless.update(card_id=opaque("wc_", 99), senses=[], key_at_creation={
+        "spelling": "бета", "pos": "noun", "source_keys": [{"source_id": "vesum", "key": "vesum:entry:99"}],
+    })
+    world.events.append({"event_id": f"ie_{world.next():04d}", "kind": "mint", "build_id": BUILD,
+                         "cards": [anchorless["card_id"]], "evidence": "vesum:entry:99"})
+    registry = {"schema_version": "1", "registry_version": 1, "entries": [*world.entries, anchorless],
+                "events": world.events, "source_records": world.sr}
+    card = world.entries[0]
+    lemma = card["key_at_creation"]["spelling"]
+    quote = "Fixture definition."
+    url = "https://sum20ua.com/?wordid=1"
+    address = "sum20:article:1"
+    fetched = "2026-01-01T00:00:00Z"
+    article_hash = "a" * 64
+    body = (f"**Official СУМ-20 entries for '{lemma}'**\n\n**{lemma.upper()}** (noun)\n"
+            f"**Source**: СУМ-20\n**URL**: {url}\n"
+            f"**Record**: 1 · retrieved {fetched} · sha256 {article_hash} · sum20_official_v4 · ok\n1. {quote}")
+    response = {"content": [{"type": "text", "text": body}], "isError": False}
+    payload = {"text": body}
+    call = {"tool": "query_sum20", "arguments": {"word": lemma}, "response": response}
+    record = {"source_id": "sum20", "source_role": "official", "snapshot_id": "sum20@sha256:" + receipt_digest(payload),
+              "locator": address, "source_url": url, "retrieved_at": fetched, "content_sha256": article_hash,
+              "parser_version": "sum20_official_v4", "tool": call["tool"], "arguments": call["arguments"],
+              "payload": payload, "response_sha256": receipt_digest(response), "call_key": "sum20"}
+    record_key = f"sum20:{lemma}"
+    sources = {"calls": {"sum20": call}, "records": {record_key: record}}
+    source_sense_key = "sum20:sense:1/1"
+    span = [body.index(quote), len(body)]
+    receipt = make_receipt(record_key, record, "/text", span, card["card_id"], source_sense_key)
+    frozen = {"schema_version": "word-card-range.v1", "registry_sha256": foundation.digest(registry), "units": [
+        {"unit_key": "vesum:entry:99", "card_id": anchorless["card_id"]},
+        {"unit_key": anchored["unit_key"], "card_id": card["card_id"], "anchor_locator": anchored["anchor_locator"],
+         "definition": {"sense_id": card["senses"][0]["sense_id"], "record_key": record_key, "locator": address,
+                        "source_sense_key": source_sense_key, "span": span, "receipt_sha256": receipt_digest(receipt)}},
+    ]}
+    inputs = {"range": frozen, "registry": registry, "sources-bundle": sources}
+    args = []
+    for name, value in inputs.items():
+        path = host_scratch / f"{name}.json"
+        foundation.write(path, value)
+        args.extend([f"--{name}", str(path)])
+    output = host_scratch / "range-output"
+    assert wa.main(["build-range", *args, "--range-sha256", foundation.file_digest(host_scratch / "range.json"),
+                    "--register", str(ROOT / "docs/sources/permissions-register.yaml"), "--output", str(output)]) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["units_in"] == 2 == report["cards"] + report["holds"]
+    ledger = foundation.load(output / "ledger.json")
+    assert ledger["holds"] == {anchorless["card_id"]: {
+        "unit_key": "vesum:entry:99", "reason": "missing_ulif_anchor", "owner": "Atlas coordinator",
+        "dependency": "frozen ULIF anchor",
+    }}
+    assert ledger["excluded_cards"] == {}
+    (card_file,) = (output / "cards").glob("*.json")
+    assembled = foundation.load(card_file)
+    Draft202012Validator(SCHEMA).validate(assembled)
+    assert assembled["card_id"] == card["card_id"]
+    (assertion,) = assembled["assertions"]
+    assert assertion["value"] == quote
+    assert ledger["cards"][card["card_id"]]["fields"]["stress"]["disposition"] == "held"
 
 
 def card_of(result, key, *, nth=0):

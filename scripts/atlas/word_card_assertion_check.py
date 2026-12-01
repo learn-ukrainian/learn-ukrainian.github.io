@@ -192,6 +192,48 @@ def authenticate_record(record, sources):
         a1.require(response_payload(record, call) == payload, "payload_outside_response")
 
 
+def frozen_definition_receipt(definition, card_id, lemma, sources, register):
+    """Replay a pinned span inside its numbered, official SUM-20 sense."""
+    key = definition["record_key"]
+    record = sources["records"][key]
+    match = re.fullmatch(r"sum20:sense:([1-9][0-9]*)/([1-9][0-9]*)", definition["source_sense_key"])
+    if not match:
+        raise Refusal("invalid_official_sense_key")
+    article, order = match.groups()
+    url = f"https://sum20ua.com/?wordid={article}"
+    locator = f"sum20:article:{article}"
+    if (record["source_id"], record.get("source_role"), record["tool"], record["arguments"],
+            record["source_url"], record["locator"], definition["locator"]) != (
+            "sum20", "official", "query_sum20", {"word": lemma}, url, locator, locator):
+        raise Refusal("official_definition_record_mismatch")
+    permission = source_permission({"source_id": "sum20", "field": "definition_uk"}, record, register)
+    if permission:
+        raise Refusal(permission[1])
+    authenticate_record(record, sources)
+    receipt = make_receipt(key, record, "/text", definition["span"], card_id, definition["source_sense_key"])
+    if digest(receipt) != definition["receipt_sha256"]:
+        raise Refusal("frozen_definition_receipt_mismatch")
+    body = record["payload"]["text"]
+    if not body.startswith(f"**Official СУМ-20 entries for '{lemma}'**\n\n"):
+        raise Refusal("official_sum20_capture_required")
+    metadata = (f"**URL**: {url}\n**Record**: {article} · retrieved {record['retrieved_at']} · "
+                f"sha256 {record['content_sha256']} · {record['parser_version']} · ok")
+    blocks = [block for block in re.split(r"\n\n(?=\*\*)", body)
+              if "\n".join(block.split("\n", 4)[2:4]) == metadata]
+    if len(blocks) != 1:
+        raise Refusal("official_sum20_article_mismatch")
+    block = blocks[0]
+    head = re.match(r"\*\*([^*\n]+)\*\* \([^\n]*\)\n\*\*Source\*\*: ", block)
+    sense = list(re.finditer(rf"(?m)^{order}\. ([^\n]+)$", block))
+    if (head is None or source_rules.unstressed(head[1]).casefold() != lemma.casefold() or len(sense) != 1):
+        raise Refusal("official_sum20_sense_mismatch")
+    base = body.index(block)
+    left, right = receipt["span"]
+    if not base + sense[0].start(1) <= left < right <= base + sense[0].end(1):
+        raise Refusal("outside_official_sum20_sense")
+    return receipt
+
+
 def _stress_decision(card, claim, record, sources, manifest):
     """Derive priority and ULIF identity from the captured body, not state labels."""
     from scripts.atlas import a1_word_cards as a1
