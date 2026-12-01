@@ -202,4 +202,26 @@ videos:
     letters: []
     words: [W-233]
     segment: 0–1.074762
+# V-311 is the narrated title phrase in the Kunsht publisher episode:
+# https://bude-tobi-nauka.simplecast.com/episodes/donor-R3Eqv0Ju
+# MP3 SHA-256: f87451f0c62c4171e80d3fea94d7dd8df423a54b91474a8345a0f7ae3ff706b1
+- id: V-311
+  url: https://cdn.simplecast.com/audio/b7e970e8-0e04-475e-a4ac-1d4724cbba9b/episodes/b8f666d8-d247-41c8-a024-39ce7b61313a/audio/c2e3e5a5-7577-46ff-9bef-767474b79c47/default_tc.mp3?aid=rss_feed&feed=UWFdAM_Z#t=0.83,1.71
+  channel: Kunsht
+  use: Replay the bounded original model for the domestic-animal label.
+  models:
+    letters: []
+    words: [W-318]
+    segment: 0.83–1.71
+# V-312 is Svitlana Bila's original radio model, with the phrase in the publisher transcript:
+# https://hromadske.radio/podcasts/oshatna-ukrainska/probachte-mene-chy-meni
+# MP3 SHA-256: 67373888d75e6b88d87d068fa64da7e5266821884a71870590010e40ee5e62da
+- id: V-312
+  url: https://static.hromadske.radio/2026/07/hr-oshatna-ukr-2026-07-27-21.mp3#t=1408.40,1410.17
+  channel: Hromadske Radio
+  use: Replay the bounded original model for the pet label.
+  models:
+    letters: []
+    words: [W-319]
+    segment: 1408.40–1410.17
 standard: []

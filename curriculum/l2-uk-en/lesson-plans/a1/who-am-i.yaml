@@ -3,7 +3,7 @@ module: who-am-i
 level: a1
 sequence: 3
 slug: who-am-i
-version: '4.0'
+version: '5.0'
 title: Мене звати...
 subtitle: Names, occupations, origin, syllables and consonant contrasts
 focus: Introduce yourself and ask about identity in an adult or teen first meeting. Use English support
@@ -27,16 +27,18 @@ changelog:
 - '3.0 (2026-12-01): Teach and practise the attested name question, then use it in the recap.'
 - '4.0 (2026-12-01): Model the occupation reply before asking learners to produce it, concentrate
   origin replies in lesson 3, and add supported profile writing in lesson 4.'
+- '5.0 (2026-12-01): Ground voicing in word pairs, clarify the source rule and fixed origin replies,
+  and keep the scored exchange within the practised profiles.'
 arc_ref:
   level: a1
   position: 3
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/who-am-i.yaml
-  sha256: 'e6e1cf57eca31971eb040df6dea96e0a806783a6f8ce12fd88cc142c805ea9ac'
+  sha256: 'cf2a051778cbf5675e79742b3ca0026573ff46ab4d74438165878640a1024a78'
 lessons:
 - n: 1
   slug: names-and-professions
-  title: лікар
+  title: Name badges and occupations
   kind: teach
   job: Read a name badge, say your occupation from a model, and connect four new letters to sound.
   rationale: Begin with a name badge and useful occupation labels. Compare hard articulation before the
@@ -57,7 +59,7 @@ lessons:
       point: Consonants stay hard before the vowel written with Cyrillic e (U+0435) in the source models.
       evidence:
       - T-201
-      - T-206
+      - T-210
     vocabulary:
       core:
       - lemma: лікар
@@ -88,8 +90,8 @@ lessons:
       model the occupation replies «Я лікар» and «Я лікарка» as whole statements. Say one reply
       for each worked profile. Use the mouth-position
       contrast in T-201 to compare the Н sound before е in мене and before і in Ніна. Ask the learner
-      to say both syllables and notice the tongue position. Apply the hard-before-е examples in T-206
-      as support for the е cue. Match Д, К, Л and С to their small forms and printed sound cues.
+      to say both syllables and notice the tongue position. Use the explicit hard-before-е rule
+      from T-210 for the teacher's cue. Match Д, К, Л and С to their small forms and printed sound cues.
       Offer the publisher clips for optional replay. Keep their example words as listening exposure.
     introduces:
       letters: *id001
@@ -108,7 +110,7 @@ lessons:
       - W-096
     evidence: &id003
     - T-201
-    - T-206
+    - T-210
     - T-205
     - T-209
     - V-201
@@ -434,9 +436,10 @@ lessons:
     kind: teach
     teach: Show two course profiles with a name, an occupation and a field labelled мова. Use its English
       cue to locate where a learner can select a language for course support. Model «Я з Канади» and
-      «Я з Аргентини» as two whole replies using T-208 and V-204. Show «Канада» as a standalone
-      label and «Канади» inside the fixed reply. Use T-203 to mark the beats in both replies'
-      country forms and compare them with the verified stress. Say each reply for its profile.
+      «Я з Аргентини» as two memorised replies using T-208 and V-204. Use the country names as card
+      labels. Teach the replies as fixed chunks, with no explanation of the change in ending.
+      Use T-203 to mark the beats in both replies' country forms and compare them with the verified
+      stress. Say each whole reply for its profile.
     introduces:
       letters: *id007
       grammar: &id008
@@ -537,6 +540,8 @@ lessons:
       evidence:
       - T-202
       - T-206
+      - T-211
+      - T-212
     vocabulary:
       core: []
       incidental: []
@@ -555,8 +560,10 @@ lessons:
     kind: teach
     teach: Show the three pairs Д and Т, З and С, Г and Х from T-202 with a visible mark for the member
       with voice. Have the learner alternate the two cues with a hand against the throat to feel whether
-      their vocal folds vibrate. Rehearse the acquired identity words and recall the statement and question
-      contours from position 2. Show how to copy a name and occupation into a blank course card from
+      their vocal folds vibrate. Show the real pairs дам/там, везти/вести and голод/холод from
+      T-212, T-206 and T-211. Mark only the differing consonant and give a brief English meaning
+      cue for each word. These are sound models. Then rehearse the acquired identity words and recall
+      the statement and question contours from position 2. Show how to copy a name and occupation into a blank course card from
       the visible profile word bank. Compare each copied letter with its model. Find the field labelled
       мова and demonstrate selecting an English language-name card for the course support you want.
     introduces:
@@ -579,6 +586,8 @@ lessons:
     evidence: &id012
     - T-202
     - T-206
+    - T-211
+    - T-212
     - T-205
     - S-202
     - V-201
@@ -610,16 +619,23 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: Use the worked cards for Д/Т, З/С and Г/Х. Alternate the sounds and notice the difference in
-      throat vibration. Rehearse the supported introduction afterward.
+    focus: Read and say the three worked word pairs. Locate the letter that changes, feel the
+      difference in throat vibration, and say whether the changed sound is at the start or inside
+      the word. Rehearse the supported introduction afterward.
     targets: []
-    learner_reads: []
+    learner_reads:
+    - ref: T-212
+      words: [дам, там]
+    - ref: T-206
+      words: [Везти, вести]
+    - ref: T-211
+      words: [Голод, холод]
   - id: a2
     type: odd-one-out
     placement: workbook
-    focus: Say three familiar sound cues and pick the one that differs in throat vibration. Give two
-      consonants with voice and one with noise alone, or invert that pattern. In feedback, name the
-      shared feature of the other two cues and repeat their visible marks.
+    focus: Read three words from the worked cards. Underline the practice letter in each word. Choose
+      the word whose underlined sound differs in throat vibration from the other two. Shuffle their
+      placement. In feedback, identify the three contrasted sounds and replay the comparison by saying them.
     targets: []
     learner_reads: []
   - id: a3
@@ -721,7 +737,7 @@ lessons:
       id: my-first-introduction-task
       action: personalize
       context_en: At a community course, choose a familiar peer or an unfamiliar receptionist. Pick
-        one of the worked course profiles or use your own details if you wish.
+        one of the worked course profiles. You may substitute your own given name.
       instruction_en: Use the completed course card from lesson 4 as your cue. Greet the person and ask their
         name. Read their scripted reply and use your profile to give your name and occupation.
         Say the practised origin reply and take leave. Use the printed question for the receptionist.

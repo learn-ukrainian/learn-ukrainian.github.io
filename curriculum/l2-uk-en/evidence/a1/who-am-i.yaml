@@ -1,8 +1,8 @@
 built_with:
-  mcp_commit: 96f31d7de72092b883b897fe14fbb37aa0f67424
+  mcp_commit: f6cd38f72a69b3d1503af897e9136785bd966323
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: 316d1e0feec439b44613bbef2598a3ba2a542086a6ca8de95052b5553982fa98
+  sources_db: 42d1ed6d915f2580d6741a49b7f3f8e759a4058597c3bfe5f1ed50b3a062c041
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
   trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
@@ -321,108 +321,8 @@ texts:
     section_id: 28663
   supports: An introduction is a purposeful exchange; adapt the adult sport-club situation and retain only acquired language.
 - id: T-206
-  quote: 'Культура мовлення
-
-    ПРАВИЛЬНО НЕПРАВИЛЬНО ПРАВИЛЬНО НЕПРАВИЛЬНО
-
-    [ч]исто
-
-    [ч]ипси
-
-    [ч]ашка
-
-    [шч]астя
-
-    [ч’]исто
-
-    [ч’]ипси
-
-    [ч’]ашка
-
-    [шч’]астя
-
-    [х’]ерсон
-
-    [с′]ектор
-
-    [т′]еатр
-
-    е[л′]ектрика
-
-    же[л′]е
-
-    [х]ерсон
-
-    [с]ектор
-
-    [т]еатр
-
-    е[л]ектрика
-
-    же[л]е
-
-    19. ПРИГОЛОСНІ ДЗВІНКІ ТА ГЛУХІ
-
-    Про те, які приголосні утворюємо з голосу та шуму,
-
-    а які
-
-    –
-
-    лише із шуму, та про правильну вимову
-
-    186.
-
-    А. Прочитайте виразно слова парами. Чи однакові слова в парах
-
-    за лексичним значенням?
-
-    1. Хід – хіт. 2. Везти – вести. 3. Борт – порт.
-
-    Б. Вимовте звуки, якими відрізняються слова в кожній парі. Які із цих
-
-    звуків дзвінкі, а які – глухі?
-
-    В. Поміркуйте про те, які звуки (дзвінкі чи глухі) утворені тільки із шуму
-
-    (без голосу).
-
-    Дзвінкі та глухі приголосні
-
-    Дзвінкі приголосні – це звуки, утворені з голосу й шуму
-
-    (з перевагою шуму).
-
-    Глухі приголосні – це звуки, утворені тільки із шуму.
-
-    Дзвінкі та глухі приголосні, крім [ф], утворюють пари.
-
-    Дзвінкі б д д′ з з′ дз дз′ ж дж ґ г–
-
-    Глухі п т т′ с с′ ц ц′ ш ч к х ф
-
-    За межами глухих і дзвінких
-
-    Звуки [в], [м], [н], [л], [р], [й], а також відповідні їм
-
-    м’які [н′], [л′], [р′] не належать ні до дзвінких, ні до глухих.
-
-    У цих звуках голос переважає над шумом.
-
-    187. І. Прочитайте вголос слова. Знайдіть пару слів, які різняться лише
-
-    одним звуком.
-
-    Гриб, грип, флешка, жолудь, дзеркало, плоди, джаз,
-
-    ґава.
-
-    ІІ. У виділених словах замініть дзвінкі приголосні на парні їм глухі. Які
-
-    слова утворилися?
-
-    79'
-  sha256: b6b9f14756aa3d616cf202b286fae15698d5b07df07f98d4d9bd51dd7f6eac91
+  quote: 1. Хід – хіт. 2. Везти – вести. 3. Борт – порт.
+  sha256: 496cf7881e09902ef490054017920f85f43eb6e5b459116627f48920c1cd565a
   source:
     author: zabolotnyi
     chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0059
@@ -432,8 +332,7 @@ texts:
     page: 82
     row_sha256: e42ccbdbd11b31197c35d9e9b9ea5413e5e8266fc42887e3efef3b4fd30f2c51
     section_id: 38989
-  supports: The source contrasts hard and incorrect soft pronunciation before e, including the displayed theatre and sector
-    examples; this is teacher evidence, not learner print.
+  supports: Only the selected з/с word pair is learner print. Use T-210 for the separate hard-before-е pronunciation rule.
 - id: T-207
   quote: 'Знак м’якшення ь
 
@@ -496,6 +395,61 @@ texts:
     row_sha256: 7d0d478899c16dffe478fa2e58450dc30a0a6caf30eaa6b8e2088916cb2a8d65
     section_id: null
   supports: Gives the subject-plus-profession frame used to state an occupation. Substitute only acquired names of professions.
+- id: T-210
+  quote: 'Культура мовлення
+
+    Орфоепічний тренажер
+
+    Вимовте чітко слова, дотримуючись поданих інструкцій.
+
+    1. Вимовляйте [л] перед [е] твердо, не допускаючи пом’якшення.'
+  sha256: fce8ac9d2e0a60f4c3e15a62e606b6fd0054c051ef7e14bb53a04cedafb13670
+  source:
+    author: zabolotnyi
+    chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0108
+    file: 5-klas-ukrmova-zabolotnyi-2023
+    grade: '5'
+    kind: textbook
+    page: 135
+    row_sha256: 6c0ade3165022ed7e28ce3684dab7c1df2d0a7eb630a7d36451e2aeb87c8a7a2
+    section_id: 39038
+  supports: States the hard pronunciation of л before е unambiguously for the teacher.
+- id: T-211
+  quote: 'ЗРАЗОК. Діло
+
+    –
+
+    тіло.
+
+    [д′] – приголосний, дзвінкий, м’який;
+
+    [т′] – приголосний, глухий, м’який.
+
+    1. Голод – холод. 2. Проріз – проріс.'
+  sha256: 2f8e35f88418ddaf677820ae18663faae530fbab0bf671d0b35b717114290ef5
+  source:
+    author: zabolotnyi
+    chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0060
+    file: 5-klas-ukrmova-zabolotnyi-2023
+    grade: '5'
+    kind: textbook
+    page: 83
+    row_sha256: 8a841873106c54cda1ca7f747046d5a89098996c9ac889f2a94c6144d29e0500
+    section_id: 38990
+  supports: Attests the real word pairs for the d/t and h/kh contrast; only the selected examples are printed for learners.
+- id: T-212
+  quote: Ґуля — куля, плоди — плоти, дужка — душка, дам — там.
+  sha256: 33e58b949481d92a0b4671de8eebe6692a2a785a7a6fcc6e1909fb1d4cba6eac
+  source:
+    author: avramenko
+    chunk_id: 5-klas-ukrmova-avramenko-2022_s0078
+    file: 5-klas-ukrmova-avramenko-2022
+    grade: '5'
+    kind: textbook
+    page: 77
+    row_sha256: fcd4edf0ce83c4ebf9b8f2248df6bba74d31a3d2a5f9a6919e4ccc9880308cd4
+    section_id: 26255
+  supports: Short learner-print source for the selected д/т contrast.
 videos:
 - channel: Ukrainian with Olha
   checked:

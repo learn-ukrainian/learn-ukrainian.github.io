@@ -51,11 +51,10 @@ texts:
     table: textbooks
     chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0059
   span:
-    first_words: Культура мовлення ПРАВИЛЬНО НЕПРАВИЛЬНО ПРАВИЛЬНО НЕПРАВИЛЬНО [ч]исто [ч]ипси [ч]ашка
-      [шч]астя
-    last_words: дзвінкі приголосні на парні їм глухі. Які слова утворилися? 79
-  supports: The source contrasts hard and incorrect soft pronunciation before e, including the displayed
-    theatre and sector examples; this is teacher evidence, not learner print.
+    first_words: 1. Хід – хіт. 2. Везти – вести.
+    last_words: 3. Борт – порт.
+  supports: Only the selected з/с word pair is learner print. Use T-210 for the separate
+    hard-before-е pronunciation rule.
 - id: T-207
   source:
     table: textbooks
@@ -82,6 +81,31 @@ texts:
     last_words: '“Subject — profession”:'
   supports: Gives the subject-plus-profession frame used to state an occupation. Substitute only
     acquired names of professions.
+- id: T-210
+  source:
+    table: textbooks
+    chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0108
+  span:
+    first_words: Культура мовлення Орфоепічний тренажер Вимовте чітко слова, дотримуючись
+    last_words: Вимовляйте [л] перед [е] твердо, не допускаючи пом’якшення.
+  supports: States the hard pronunciation of л before е unambiguously for the teacher.
+- id: T-211
+  source:
+    table: textbooks
+    chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0060
+  span:
+    first_words: ЗРАЗОК. Діло
+    last_words: 1. Голод – холод. 2. Проріз – проріс.
+  supports: Attests the real word pairs for the d/t and h/kh contrast; only the selected examples
+    are printed for learners.
+- id: T-212
+  source:
+    table: textbooks
+    chunk_id: 5-klas-ukrmova-avramenko-2022_s0078
+  span:
+    first_words: Ґуля — куля, плоди — плоти,
+    last_words: дужка — душка, дам — там.
+  supports: Short learner-print source for the selected д/т contrast.
 videos:
 - id: V-201
   url: https://www.youtube.com/watch?v=3zZWCCS7igw

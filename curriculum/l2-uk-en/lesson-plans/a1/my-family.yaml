@@ -3,7 +3,7 @@ module: my-family
 level: a1
 sequence: 4
 slug: my-family
-version: '7.0'
+version: '8.0'
 title: родина
 subtitle: Family photo captions, five new letters, the apostrophe and the b/p sound pair
 focus: Introduce people in a chosen family photo or equivalent using supported possessive phrases.
@@ -33,12 +33,14 @@ changelog:
   Keep the closing captions within constructions taught in the module.'
 - '7.0 (2026-12-01): Teach the attested spouse and partner labels and a fixed first-person
   possession opening.'
+- '8.0 (2026-12-01): Add bounded original audio models for the two pet labels and
+  practise their meaning by ear.'
 arc_ref:
   level: a1
   position: 4
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/my-family.yaml
-  sha256: '720a3f6489ecd51c127b9855c25531a7bc261cc85b07e812dd04b174b0093db2'
+  sha256: '9af2c970f3711a0972325fed6742c49cf70ec5c38c416cc23798b54ce5e6f637'
 lessons:
 - n: 1
   slug: people-in-my-circle
@@ -689,6 +691,12 @@ lessons:
       - lemma: У мене є...
         evidence: W-301
         forms: []
+      - lemma: домашня тварина
+        evidence: W-318
+        forms: []
+      - lemma: домашній улюбленець
+        evidence: W-319
+        forms: []
       incidental: []
       recycled:
       - W-206
@@ -702,11 +710,17 @@ lessons:
       for example «У мене є сестра». Point from the speaker to the pictured sister and let the
       learner change the final label to match a pictured brother, cat or dog. Keep the opening whole.
       Use T-306 to ground the family context and keep other source material outside the model.
+      Play the short original V-311 and V-312 excerpts over the same dog or cat photo. Give the
+      meaning of each whole label in English. Explain that both can fit a companion animal,
+      with the second making the pet relationship explicit. Keep both new labels entirely by ear
+      until the learner has acquired the letter Ш.
     introduces:
       letters: []
       grammar: []
       vocabulary:
       - W-301
+      - W-318
+      - W-319
     uses:
       grammar: []
       vocabulary:
@@ -717,8 +731,13 @@ lessons:
     evidence:
     - T-306
     - T-309
+    - T-310
+    - T-311
+    - V-311
+    - V-312
     practice:
     - a1
+    - a3
     needs: []
   - id: s2
     kind: practice
@@ -768,7 +787,22 @@ lessons:
     - W-203
     - W-247
     learner_reads: []
-  videos: []
+  - id: a3
+    type: quiz
+    placement: inline
+    focus: Play one original recording from V-311 or V-312. Choose its matching English meaning
+      from the two labels, with the photo used for context. Give the matching meaning after the
+      choice and replay the recorded words. Vary the order of the recordings and the choices.
+      Keep the two Ukrainian labels out of the printed options.
+    targets:
+    - W-318
+    - W-319
+    learner_reads: []
+  videos:
+  - evidence: V-311
+    use: Hear the domestic-animal label in the original bounded excerpt.
+  - evidence: V-312
+    use: Hear the pet label in the original bounded excerpt.
   practice:
     vocabulary: core
     stress: []
