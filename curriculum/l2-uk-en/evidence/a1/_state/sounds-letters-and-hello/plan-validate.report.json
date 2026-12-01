@@ -195,13 +195,13 @@
   "inputs": {
     "curriculum/l2-uk-en/evidence/a1/_words.yaml": "8ff6f38e34eedc3151bf15f3c622ed318113a5d7e94eb2880c7b14e2ba86f761",
     "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "0581c149864df57af58f0b8675a88924869a212d4f21ddaa6103d3223213aa40",
-    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml": "76203f1620be8cf1f6facca347602e72807070283a892f3a6de7397d756eda89",
-    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml.lock": "1e06e585057aea409c898ad64e28899d448756168ec31c017fba6d3cdfe11da4",
+    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml": "e27b5c77abe1f8aef678498e355b6435994b10419eb7bbee261464d0a43e7580",
+    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml.lock": "4d6f201981c590ae002fa0c5a916b0d7abd5ea0f0d31af86d8d6c54f77654a19",
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "ff1a22c4572d5a0b1668641c5c31c3e5e1fb63b899e7e6cde7a6a3a533a27457",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "cd2e56038a00c1d274f603dfba42b47c0e20745db11ae60b48da368ec5e6f334",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/sounds-letters-and-hello.yaml": "2a2c2049a109a3a46fd6308d3db26c8ede255fc1e44bc0f46180b3272b54ed4b",
     "curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml": "7fff0950d868daf93fe15d89b0ff10dd7b4f8f4bea71ab45f76e415d8a275002",
-    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "aebc603440d455ca8382dc7370a661e4cf38a0e7ace9752b7e8ef1241c5e5be3",
+    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "b16092671e62316c11c6e342bbcedebee99f502866116339a13814cd929eb932",
     "docs/epics/fresh-build-a1-arc.md": "98fe11dfd67f439bd51f2f82183aa351ab5c6cfdb85006101da69865fbdb8454",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "76b37333253ba1519ff19a6384b1ae4c065292bf64066b463cbe0ace45d06222",
@@ -235,7 +235,7 @@
     {
       "code": "pending_promotion",
       "lesson": null,
-      "message": "evidence_ref.sha256 is a2569cbf77d3cca46d7a7e99ba5ee4dd7df93c1c8063ce1378a7661eea02358e and the provisional pack's sha256 is 76203f1620be8cf1f6facca347602e72807070283a892f3a6de7397d756eda89; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
+      "message": "evidence_ref.sha256 is a2569cbf77d3cca46d7a7e99ba5ee4dd7df93c1c8063ce1378a7661eea02358e and the provisional pack's sha256 is e27b5c77abe1f8aef678498e355b6435994b10419eb7bbee261464d0a43e7580; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
       "step": null
     },
     {
