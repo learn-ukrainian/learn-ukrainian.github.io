@@ -3,12 +3,12 @@ module: sounds-letters-and-hello
 level: a1
 sequence: 2
 slug: sounds-letters-and-hello
-version: '13.0'
+version: '14.0'
 title: Привіт!
 subtitle: Useful spoken greetings, staged sound-letter links, stress and speech melody
 focus: Adult first encounters with English support, a full alphabet overview, twelve acquired
-  letters, oral greetings and courtesy, and supported reading and copying. Dedicated word
-  recordings give learners a model before they greet and respond to someone.
+  letters, greetings and courtesy, and supported reading and copying. All core steps work
+  with visible models. Optional recordings offer pronunciation support.
 objectives:
 - Choose and say a suitable greeting, courtesy chunk and farewell for a real recipient.
 - Distinguish hearing a sound from reading a letter, using the full alphabet as an overview while acquiring
@@ -33,6 +33,8 @@ changelog:
 - '13.0 (2026-12-01): Apply Contract 1 findings on decodable print and dedicated recordings. The
   three whole greeting and courtesy videos remain optional exposure; their word timestamps are
   unverified. Bring the recap job into line with the oral task.'
+- '14.0 (2026-12-01): Apply the self-study decision. Model letter forms and whole phrases in
+  text and pictures. Keep available recordings as optional pronunciation support.'
 arc_ref:
   level: a1
   position: 2
@@ -44,8 +46,8 @@ lessons:
   slug: hello-and-alphabet
   title: Привіт!
   kind: teach
-  job: Greet a familiar peer by ear and recognise the first four staged letters while using a full-alphabet
-    overview.
+  job: Greet a familiar peer from a worked model and recognise the first four staged letters
+    alongside a full alphabet overview.
   rationale: 'A whole alphabet overview is a navigation aid, not acquired reading. A useful first spoken
     turn anchors sound before print. All instructions, meanings and feedback are in English; no printed
     greeting is scored before its letters are acquired.'
@@ -91,8 +93,9 @@ lessons:
     practice:
     - a1
     needs: []
-    teach: Hear the familiar greeting in the whole visible recording, repeat it, and distinguish hearing
-      a sound from seeing its letter.
+    teach: Start with an English-supported model of a familiar greeting and when to use it.
+      Explain the difference between a spoken sound and its printed letter. Offer V-105 for
+      optional pronunciation practice and V-103 as optional whole-video exposure.
     introduces:
       letters: []
       grammar:
@@ -112,11 +115,10 @@ lessons:
     practice:
     - a2
     needs: []
-    teach: View the complete 33-letter chart with printed and handwritten models; acquire only this lesson’s
-      four letters by connecting their shapes and source sounds. The teacher models А, І, Я, М before
-      the learner repeats each sound and connects it to the printed shape; the whole video remains visible
-      exposure, without an unverified letter-recording claim. Use the speaker-reference word as a fixed
-      word after its letter has been modelled, without introducing a pronoun system.
+    teach: Use the full chart as a reference. Learn the capital and small shapes of А, І, Я and М
+      from a four-letter model, then find those forms in new layouts. Introduce the speaker
+      reference as a fixed word after its letter has been modelled. In a live class, the teacher may optionally model
+      А, І, Я and М aloud after the visible examples.
     introduces:
       letters:
       - А
@@ -146,19 +148,20 @@ lessons:
   - a4
   activities:
   - id: a1
-    type: watch-and-repeat
+    type: observe
     placement: inline
-    focus: Listen to V-105 and repeat the familiar greeting for a peer. Watch V-103 as optional
-      whole-video exposure with picture and sound together.
+    focus: Use a worked example to choose a greeting for a familiar peer. Provide the source
+      phrase and its meaning as a whole model. Letter reading is assessed later. V-105 adds
+      optional pronunciation support.
     targets:
     - W-074
     learner_reads: []
   - id: a2
     type: quiz
     placement: inline
-    focus: Listen to the teacher model one of А, І, Я and М without showing the chart. Choose the
-      matching glyph. Practise each of the four letters in turn, then replay the correct model as
-      feedback. Each item has one heard model and one matching letter.
+    focus: Show one acquired capital letter in a sample name badge. Choose the same letter from
+      four badge headings printed in another layout. Include А, І, Я and М as answers across
+      the set. Use single letters and show a matched model in the feedback.
     targets: []
     learner_reads: []
     options:
@@ -182,13 +185,11 @@ lessons:
     learner_reads: []
   videos:
   - evidence: V-101
-    use: 'Lesson 1 s2: whole visible listening preview next to the full alphabet chart, with only four
-      letters acquired.'
+    use: Optional whole-video exposure to the alphabet.
   - evidence: V-103
     use: Optional whole-video exposure to greetings.
   - evidence: V-105
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   practice:
     vocabulary: core
     stress: []
@@ -197,11 +198,11 @@ lessons:
   slug: vowels-and-first-words
   title: Голосні звуки
   kind: teach
-  job: Distinguish the six heard vowel sounds, acquire the next four letters, and recognise time-of-day
-    meanings in spoken greeting chunks.
-  rationale: 'Hearing vowel differences precedes decoding every vowel spelling. The vowel sound whose
-    letter belongs to position 3 is heard but its letter is not acquired here. The four time words are
-    met as standalone words in the dedicated recordings, without case rules or word-division drills.'
+  job: Distinguish vowel sounds from their written signs, recognise the next four acquired
+    letters, and learn four everyday time words from clear examples.
+  rationale: 'A worked model introduces the vowel sounds while the print activity keeps to
+    acquired letters. Time words are introduced with meanings before greeting formulas
+    use them.'
   inventory:
     phonetics:
       letters:
@@ -259,10 +260,10 @@ lessons:
     - a1
     - a4
     needs: []
-    teach: Hear and say the six vowel sounds from the full visible alphabet model; connect only the four
-      newly acquired letter shapes to print. The teacher models Е, И, О, Т before the learner repeats
-      each sound and connects it to the printed shape; the whole video remains visible exposure, without
-      an unverified letter-recording claim.
+    teach: Explain the six vowel sounds with a visual model that distinguishes sounds from
+      letters. Show Е, И, О and Т in upper and lower case. Keep later spellings outside the
+      print task. Offer the whole alphabet video V-101 as optional exposure. In a live class, the teacher may optionally model
+      Е, И, О and Т aloud after the visible examples.
     introduces:
       letters:
       - Е
@@ -287,9 +288,9 @@ lessons:
     practice:
     - a2
     needs: []
-    teach: Use the dedicated word recordings to learn the standalone morning, day, evening and night
-      words with a simple daily schedule. Learn the peer-reference word and the positive response as
-      fixed words without a pronoun or case paradigm.
+    teach: Introduce the standalone time words using English meanings and a daily schedule. Use
+      each Ukrainian word as a supported whole-word model. Introduce the peer-reference word
+      and positive response as fixed words. Their recordings are optional.
     introduces:
       letters: []
       grammar: []
@@ -328,20 +329,19 @@ lessons:
   - a4
   activities:
   - id: a1
-    type: watch-and-repeat
+    type: letter-grid
     placement: inline
-    focus: Watch V-101 whole and visible, repeating the vowel models. Hearing is not a claim to read the
-      whole chart; no new letters beyond the declared four are scored. The whole video is unscored exposure.
-      Use the separate dedicated word recordings linked in the step for the exact target pronunciation,
-      then rehearse with the teacher. No unverified timed segment is assigned to a YouTube video.
+    focus: Use a reference grid to compare the capital and small shapes of Е, И, О and Т. Follow
+      the written examples and find the corresponding form in the grid. Optional V-101 gives
+      whole-video exposure.
     targets: []
     learner_reads: []
   - id: a2
     type: observe
     placement: inline
-    focus: Listen to the dedicated recordings for the four standalone time words. Point to the part
-      of an illustrated daily schedule named by each recording. Reveal the English meaning as
-      feedback after each choice. The teacher models each word again for repetition.
+    focus: Study four illustrated points in an adult daily schedule. Each worked example shows the
+      Ukrainian time word beside its English meaning. Match each example to the schedule with
+      its meaning visible. Dedicated recordings are optional pronunciation support.
     targets:
     - W-076
     - W-237
@@ -351,10 +351,9 @@ lessons:
   - id: a3
     type: group-sort
     placement: workbook
-    focus: Sort the two printed source labels by whether an English check-in scene refers to the
-      speaker or their peer. Change who is speaking between scenes. Then listen to V-110 and
-      say the positive response to accept an offer. Use that response by ear and leave it off
-      the printed cards.
+    focus: Sort the two decodable source labels by whether an English check-in scene refers to the
+      speaker or their peer. Change who is speaking between scenes. Use the positive response
+      in the worked example, outside the printed sorting task. V-110 is optional.
     targets:
     - W-001
     - W-002
@@ -363,9 +362,9 @@ lessons:
   - id: a4
     type: quiz
     placement: workbook
-    focus: For each teacher model of Е, И, О and Т, choose the matching glyph. Include a separate
-      model of the previously taught І so that the learner distinguishes И and І by ear. Play or
-      say one model per item without showing the answer. Use only these acquired letters.
+    focus: Given a lower-case letter in an English-framed index, choose its capital form. Practise
+      Е, И, О and Т. Include the previously taught І as a contrast to И and display a
+      correctly matched model in the feedback.
     targets: []
     learner_reads: []
     options:
@@ -376,22 +375,17 @@ lessons:
     - І
   videos:
   - evidence: V-101
-    use: 'Lesson 2 s1/a1: whole visible vowel listening model, keeping acquired print separate.'
+    use: Optional whole-video exposure to the alphabet.
   - evidence: V-106
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-107
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-108
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-109
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-110
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   practice:
     vocabulary: core
     stress: []
@@ -451,10 +445,11 @@ lessons:
     - a1
     - a4
     needs: []
-    teach: Connect the remaining four staged letters to source sounds, then read the already familiar
-      greeting as a whole meaningful word. The teacher models Н, В, П, Р before the learner repeats each
-      sound and connects it to the printed shape; the whole video remains visible exposure, without an
-      unverified letter-recording claim.
+    teach: Show Н, В, П and Р in capital and small forms. Find those acquired letters in the
+      visible familiar greeting where they occur. Read that greeting as a meaningful word
+      after all of its letters are available. Offer its pronunciation recording as optional
+      support. In a live class, the teacher may optionally model
+      Н, В, П and Р aloud after the visible examples.
     introduces:
       letters:
       - Н
@@ -478,9 +473,10 @@ lessons:
     practice:
     - a2
     needs: []
-    teach: Listen to the neutral greeting and casual farewells in the dedicated recordings V-111,
-      V-112 and V-113. Choose the fixed chunks for a peer or new acquaintance. Introduce the
-      negative response only now that its spelling is decodable.
+    teach: Show the neutral greeting and casual farewells in worked situations with English
+      meanings. Choose a fixed chunk for a peer or new acquaintance. Introduce the negative
+      response now that its spelling is decodable. V-111, V-112 and V-113 are optional
+      recordings.
     introduces:
       letters: []
       grammar: []
@@ -525,11 +521,11 @@ lessons:
     - W-074
     learner_reads: []
   - id: a2
-    type: watch-and-repeat
+    type: observe
     placement: inline
-    focus: Repeat the familiar greeting from V-105 and the neutral greeting from V-111. Choose one
-      for a peer or a new acquaintance. Rehearse each casual farewell with V-112 and V-113. The
-      whole V-103 video is optional exposure.
+    focus: Compare worked examples for greeting a peer and greeting a new acquaintance. Pick the
+      appropriate phrase for a new scenario using the visible phrase and meaning models. The
+      bound recordings and whole V-103 video are optional support.
     targets:
     - W-074
     - W-295
@@ -551,9 +547,9 @@ lessons:
   - id: a4
     type: quiz
     placement: workbook
-    focus: Hear the teacher’s model of one of Н, В, П and Р, then choose its glyph. Before the next item,
-      check the sound against the letter in the reference grid. Use each letter as an answer. Find the
-      newly acquired letters that occur in the model greeting, without adding new words.
+    focus: Use a visible letter sample to select the matching capital from Н, В, П and Р. Present
+      the samples in varying layouts. Use each letter once as an answer and compare the forms
+      against the reference grid in the feedback.
     targets: []
     learner_reads: []
     options:
@@ -575,17 +571,13 @@ lessons:
   - evidence: V-103
     use: Optional whole-video exposure to greetings.
   - evidence: V-105
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-111
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-112
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-113
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   practice:
     vocabulary: core
     stress: []
@@ -596,9 +588,9 @@ lessons:
   kind: teach
   job: Repeat a greeting or courtesy chunk with audible stress and distinguish statement, question and
     exclamation contours.
-  rationale: 'Prosody has been heard from the first turn and is now made explicit in English. Written
-    stress is shown only on the already decodable familiar greeting; other courtesy chunks stay oral and
-    fixed. No grammatical case or imperative system is explained.'
+  rationale: 'English guidance makes stress and contour explicit. The engine-marked greeting
+    models stress once its letters are acquired. Courtesy chunks have worked phrase
+    models and optional recordings.'
   inventory:
     phonetics:
       letters: []
@@ -646,8 +638,9 @@ lessons:
     practice:
     - a1
     needs: []
-    teach: Use source-modelled oral prominence and statement, question and exclamation contours with already
-      familiar language; only now connect an annotated written stress to the decodable greeting.
+    teach: Use the engine-marked greeting to show which part of the word carries stress. Use the
+      cited examples to explain statement, question and exclamation contours with visible
+      cues. V-105 is an optional pronunciation model.
     introduces:
       letters: []
       grammar:
@@ -668,8 +661,9 @@ lessons:
     practice:
     - a2
     needs: []
-    teach: Rehearse thanks, please and excuse-me with the dedicated recordings V-114, V-115 and
-      V-116. Choose a suitable fixed chunk for a real situation.
+    teach: Show when to use thanks, please and excuse-me through worked examples with English
+      meanings. Practise choosing and saying each as a fixed chunk. The dedicated recordings
+      are optional.
     introduces:
       letters: []
       grammar: []
@@ -704,19 +698,20 @@ lessons:
   - a4
   activities:
   - id: a1
-    type: watch-and-repeat
+    type: observe
     placement: inline
-    focus: Listen to the familiar greeting in V-105 and repeat its stress. Compare a statement,
-      question and exclamation using the contour examples cited in the step, then practise each
-      contour in a familiar exchange.
+    focus: Read the engine-marked familiar greeting and identify its marked vowel. Follow a visual
+      model of statement, question and exclamation contours before rehearsing the greeting.
+      V-105 offers optional pronunciation support.
     targets:
     - W-074
     learner_reads: []
   - id: a2
-    type: watch-and-repeat
+    type: observe
     placement: inline
-    focus: Listen to V-114, V-115 and V-116. Select and say the appropriate courtesy chunk for an
-      English situation. Watch V-104 as optional whole-video exposure.
+    focus: Select a courtesy chunk from worked examples with English meanings for an adult
+      situation. Use the visible model for rehearsal. Dedicated recordings and the whole
+      V-104 video are optional.
     targets:
     - W-291
     - W-292
@@ -753,17 +748,13 @@ lessons:
   - evidence: V-104
     use: Optional whole-video exposure to courtesy.
   - evidence: V-105
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-114
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-115
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-116
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   practice:
     vocabulary: core
     stress: []
@@ -832,8 +823,9 @@ lessons:
     practice:
     - a1
     needs: []
-    teach: Learn the morning, general day and evening greetings and the neutral farewell from V-117,
-      V-118, V-119 and V-120. Choose these fixed spoken formulas by time and relationship.
+    teach: Show fixed greeting and farewell models with English support, and choose by time and
+      relationship. Keep unacquired spellings as whole-phrase exposure. V-117 through V-120
+      offer optional pronunciation support.
     introduces:
       letters: []
       grammar: []
@@ -877,11 +869,11 @@ lessons:
   - a4
   activities:
   - id: a1
-    type: watch-and-repeat
+    type: observe
     placement: inline
-    focus: Use V-117, V-118, V-119 and V-120 to hear and rehearse the four full greetings and
-      farewells. Choose and say the one that fits the moment in an imagined adult encounter.
-      Teach the new formulas by ear. V-102 is optional whole-video exposure.
+    focus: Use worked phrase models to choose a suitable greeting and farewell for the given time
+      and recipient. Keep scoring on the choice of phrase for its context. The dedicated
+      recordings and whole V-102 video are optional.
     targets:
     - W-287
     - W-288
@@ -891,9 +883,8 @@ lessons:
   - id: a2
     type: observe
     placement: inline
-    focus: 'Rehearse an English-framed peer or reception encounter aloud: choose an opening, respond,
-      and leave politely. Use learned source chunks and keep the recording available as a whole visible
-      model; no newly invented Ukrainian dialogue lines.'
+    focus: Use the visible worked models to choose an opening, response and farewell for a peer or
+      reception encounter. Rehearse the chosen chunks aloud. Keep recordings optional.
     targets:
     - W-074
     - W-287
@@ -929,41 +920,29 @@ lessons:
   - evidence: V-102
     use: Optional whole-video exposure to greetings and farewells.
   - evidence: V-105
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-106
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-107
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-108
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-109
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-114
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-115
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-116
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-117
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-118
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-119
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-120
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   practice:
     vocabulary: core
     stress: []
@@ -1059,16 +1038,16 @@ lessons:
       action: select_for_context
       context_en: Choose a familiar peer or an unfamiliar receptionist, and a real time of day. Decide
         what would make the exchange useful and courteous.
-      instruction_en: Speak a short encounter using the greetings, courtesy chunks and farewell you have
-        learned. Make a choice for your chosen recipient and situation, and give a suitable response.
-        Say the familiar greeting in a practice turn with its sourced stress. Explain your choices in
-        English if needed. Replay the whole visible source video when you need a model.
+      instruction_en: Use the worked models to speak a short encounter. Choose a greeting for the
+        person and time you picked, give a suitable response, and close politely.
+        Use the engine-marked familiar greeting as a stress model. Recordings are
+        optional pronunciation support.
       response_mode: spoken
       success_criteria_en:
       - The opening fits the learner’s chosen relationship and time of day.
       - The learner processes and says learned Ukrainian chunks with a suitable response and farewell,
         rather than naming English activity labels.
-      - The learner says the familiar greeting with sourced audible stress in the practice turn.
+      - The learner uses the written stress cue when practising the familiar greeting.
       learner_reads: []
   consolidation: []
   activities: []
@@ -1080,53 +1059,37 @@ lessons:
   - evidence: V-104
     use: Optional whole-video exposure to courtesy.
   - evidence: V-105
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-106
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-107
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-108
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-109
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-110
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-111
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-112
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-113
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-114
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-115
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-116
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-117
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-118
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-119
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   - evidence: V-120
-    use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
-      lesson’s adult encounter. Whole videos are additional visible listening input.
+    use: Optional source recording for pronunciation practice.
   practice:
     vocabulary: core
     stress: []

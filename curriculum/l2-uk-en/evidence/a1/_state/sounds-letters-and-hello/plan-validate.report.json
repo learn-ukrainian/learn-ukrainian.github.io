@@ -6,8 +6,8 @@
         "activities": {
           "inline": {
             "by_type": {
-              "quiz": 1,
-              "watch-and-repeat": 1
+              "observe": 1,
+              "quiz": 1
             },
             "total": 2
           },
@@ -21,9 +21,9 @@
         },
         "distinct_types": [
           "match-up",
+          "observe",
           "odd-one-out",
-          "quiz",
-          "watch-and-repeat"
+          "quiz"
         ],
         "has_workbook": true,
         "is_recap": false,
@@ -34,8 +34,8 @@
         "activities": {
           "inline": {
             "by_type": {
-              "observe": 1,
-              "watch-and-repeat": 1
+              "letter-grid": 1,
+              "observe": 1
             },
             "total": 2
           },
@@ -49,9 +49,9 @@
         },
         "distinct_types": [
           "group-sort",
+          "letter-grid",
           "observe",
-          "quiz",
-          "watch-and-repeat"
+          "quiz"
         ],
         "has_workbook": true,
         "is_recap": false,
@@ -63,7 +63,7 @@
           "inline": {
             "by_type": {
               "letter-grid": 1,
-              "watch-and-repeat": 1
+              "observe": 1
             },
             "total": 2
           },
@@ -80,8 +80,7 @@
           "anagram",
           "letter-grid",
           "observe",
-          "quiz",
-          "watch-and-repeat"
+          "quiz"
         ],
         "has_workbook": true,
         "is_recap": false,
@@ -92,7 +91,7 @@
         "activities": {
           "inline": {
             "by_type": {
-              "watch-and-repeat": 2
+              "observe": 2
             },
             "total": 2
           },
@@ -106,8 +105,7 @@
         },
         "distinct_types": [
           "observe",
-          "quiz",
-          "watch-and-repeat"
+          "quiz"
         ],
         "has_workbook": true,
         "is_recap": false,
@@ -118,8 +116,7 @@
         "activities": {
           "inline": {
             "by_type": {
-              "observe": 1,
-              "watch-and-repeat": 1
+              "observe": 2
             },
             "total": 2
           },
@@ -134,8 +131,7 @@
         "distinct_types": [
           "observe",
           "odd-one-out",
-          "order",
-          "watch-and-repeat"
+          "order"
         ],
         "has_workbook": true,
         "is_recap": false,
@@ -169,8 +165,7 @@
         "observe",
         "odd-one-out",
         "order",
-        "quiz",
-        "watch-and-repeat"
+        "quiz"
       ],
       "inline_activities": 10,
       "largest_workbook_type": "quiz",
@@ -206,7 +201,7 @@
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "cd2e56038a00c1d274f603dfba42b47c0e20745db11ae60b48da368ec5e6f334",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/sounds-letters-and-hello.yaml": "f5ca4e8e8fc3e8555a4d7f8f0cc9ecee9b8b555f39ef65269beed5ca9f67b6c4",
     "curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml": "7fff0950d868daf93fe15d89b0ff10dd7b4f8f4bea71ab45f76e415d8a275002",
-    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "f8cb4120da06cdc84601fef7d558fa98230c731e6476c4f605e981488fe627e9",
+    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "07ec49c8c0fd613150249b7cd4ae246297154c68483946db436fe36fc2e12ea5",
     "docs/epics/fresh-build-a1-arc.md": "98fe11dfd67f439bd51f2f82183aa351ab5c6cfdb85006101da69865fbdb8454",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "76b37333253ba1519ff19a6384b1ae4c065292bf64066b463cbe0ace45d06222",
