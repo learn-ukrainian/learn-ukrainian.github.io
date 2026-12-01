@@ -1,0 +1,92 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: cto-87f6-a1clean7-who-am-i-a2
+  attempt_id: cto-87f6-a1clean7-who-am-i-a2
+  manifest_sha256: ad77cedaeaeb06a332252ea8bf2377a5aa341c5316297b96ff4a55a12cbd4c80
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "7063e3e052d402a093fee7074201f8c12fe3be61038d5ee701f8568d5be65bc4"
+checks:
+  closing_shape: clean
+  title_describes_job:
+  - F-2
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-1
+  activities: clean
+  evidence_fit:
+  - F-3
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 3
+    step: s1
+    quote: as two whole replies using T-208 and V-204
+  dimension: learner_fit
+  severity: MINOR
+  claim: 'The only origin replies offered are «Я з Канади» and «Я з Аргентини». The
+    source the plan cites (search_text rr-2751a2415029943be285, chunk ulp-1-00-lesson-notes_l0004_w010,
+    the same chunk as T-208) lists Аме́рики, "America (USA)", first. Every letter
+    of Америки (А М Е Р И К) is acquired by the end of lesson 1. VESUM attests it
+    as feminine genitive of Америка (verify_words rr-762c6dd53a312648e705), and ULIF
+    gives the stress Аме́рики (verify_stress rr-261411fb6a4ad3366c9d). The recap invites
+    learners to "use your own details if you wish", but most English-speaking learners
+    cannot state their real origin with only Canada and Argentina. Argentina is an
+    unusual second choice when a decodable, source-listed and more relevant reply
+    is available. Recommendation: add or swap in «Я з Америки» as a third worked reply.
+    The pack would need a word record for it, which is a pack-builder task. The recap
+    personalisation criterion is also affected (activities).'
+  evidence:
+    receipt: rr-2751a2415029943be285
+  expected: America (USA)
+- id: F-2
+  status: active
+  locations:
+  - lesson: 1
+    field: title
+    quote: лікар
+  - lesson: 4
+    field: title
+    quote: Voiced and voiceless pairs
+  dimension: job
+  severity: MINOR
+  claim: 'Two lesson titles do not describe their lessons'' jobs (R-07). Lesson 1
+    is titled with the single noun лікар (verify_words rr-762c6dd53a312648e705: one
+    lemma, nominative). Its job is reading a name badge, saying an occupation in both
+    gender forms, and four new letters with the hard-before-е cue. Lesson 4''s title
+    names only the voicing contrast, but half its job, and activity a3, is copying
+    a name and occupation onto a course card for the first introduction. Both titles
+    should be revised to name the whole job.'
+  evidence:
+    receipt: rr-762c6dd53a312648e705
+- id: F-3
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: examples in T-206
+  dimension: evidence_use
+  severity: MINOR
+  claim: 'T-206, cited as support for hardness before е, is a two-column OCR table
+    read out of order. In the quoted text, the soft transcriptions [х’]ерсон [с′]ектор
+    [т′]еатр е[л′]ектрика же[л′]е appear first, right under the ПРАВИЛЬНО/НЕПРАВИЛЬНО
+    header row, and the hard ones follow. A writer reading the quote literally could
+    reverse the norm. The same textbook states the rule without ambiguity in 5-klas-ukrmova-zabolotnyi-2023_s0108
+    (search_text rr-18c4190e0d7235537a59), which tells the reader to pronounce [л]
+    before [е] hard and avoid softening, with a correct/incorrect table that keeps
+    its columns. Recommendation: cite s0108 instead of T-206, or alongside it, for
+    G-a1-031. The cited quote for the hard-before-е cue should support it without
+    any reinterpretation.'
+  evidence:
+    receipt: rr-18c4190e0d7235537a59
+  expected: Вимовляйте [л] перед [е] твердо
