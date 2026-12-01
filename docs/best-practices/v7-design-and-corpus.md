@@ -145,7 +145,6 @@ User direction 2026-05-23: *"we have a huge ukrainian corpus plus we gathered ex
 - `data/zno/` — ZNO standardized test materials (exercise design reference)
 - `registry/translations/` — bilingual translation pairs
 - `data/embeddings/modern_literary/` — vector embeddings
-- `data/qdrant_db/` — Qdrant vector DB
 - `data/references/private/` — ULP S1-S6 transcripts + 1000 Ukrainian Words + 500 Ukrainian Verbs + Ohoiko June book (gitignored, local only)
 - `data/vesum.db` — VESUM morphological dictionary (409K lemmas / 6.7M forms)
 

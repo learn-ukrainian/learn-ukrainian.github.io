@@ -272,8 +272,8 @@ Run explicit A2 calque/russianism checks. At minimum, reject:
   route statuses, PR states, or review outcomes.
 - Every claim in the PR body must be backed by a local command, GitHub command,
   route check, or reviewer output.
-- If Qdrant or a search service is unavailable, use local deterministic sources
-  and say exactly which tool/source was used.
+- If a search service is unavailable, use local deterministic sources
+  (such as VESUM and `data/sources.db`) and say exactly which tool/source was used.
 
 ## Per-Module Workflow
 

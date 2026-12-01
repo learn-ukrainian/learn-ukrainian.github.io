@@ -107,7 +107,7 @@ else
     echo "❌ AUDIT FAILED (see $LOG_PATH for details)"
 fi
 
-# RAG word verification (non-blocking — Qdrant may be offline)
+# RAG word verification (non-blocking — sources.db may be unavailable)
 if [ -n "$RAG_VERIFY" ]; then
     echo ""
     echo "Running RAG word verification..."
@@ -116,7 +116,7 @@ if [ -n "$RAG_VERIFY" ]; then
         RAG_EXTRA_FLAGS="--skip-activities"
     fi
     set +e
-    .venv/bin/python scripts/rag_batch_verify.py $RAG_EXTRA_FLAGS "$MODULE_PATH" 2>&1
+    .venv/bin/python scripts/rag/rag_batch_verify.py $RAG_EXTRA_FLAGS "$MODULE_PATH" 2>&1
     RAG_EXIT=$?
     set -e
     if [ $RAG_EXIT -ne 0 ]; then
