@@ -3,7 +3,7 @@ module: who-am-i
 level: a1
 sequence: 3
 slug: who-am-i
-version: '8.0'
+version: '9.0'
 title: Мене звати...
 subtitle: Names, occupations, origin, syllables and consonant contrasts
 focus: Introduce yourself and ask about identity in an adult or teen first meeting. Use English support
@@ -36,6 +36,10 @@ changelog:
 - '8.0 (2026-12-01): Fix Class (a) list-initial capitalisation in lesson 4 a1 learner_reads:
   bind T-215 (Holub grade 5 s0073) and T-216 (Vashulenko grade 2 s0074) so the voiced/voiceless
   minimal-pair words print lowercase in learner_reads without list-initial capitals.'
+- '9.0 (2026-12-01): Repair Contract 1 REVISE finding F-1 in L3/L4/L5: restrict female personas
+  (such as Nina) to the paired occupations with both forms taught (W-245/W-246, W-226/W-227),
+  scope the five ear-only masculine occupation recordings (V-219..V-223) strictly to masculine
+  adult profiles (such as Ivan), and note that W-259 is ear-only via V-223 with no stressed print.'
 arc_ref:
   level: a1
   position: 3
@@ -476,11 +480,15 @@ lessons:
       labels. Teach the replies as fixed chunks, with no explanation of the change in ending.
       Use T-203 to mark the beats in both replies' country forms and compare them with the verified
       stress. Say each whole reply for its profile.
-      Offer the same profiles as university instructors, engineers, designers, journalists or
-      IT professionals. Play V-219 through V-223 with the matching pictures and
-      English labels. Contextualise the IT label in a conversation with a peer.
-      Reuse the T-209 occupation reply. The learner selects one role, hears its whole job label and
-      says it with the acquired first-person opening. Keep these labels by ear while their
+      Offer masculine adult profiles as university instructors, engineers,
+      designers, journalists or IT professionals, while keeping female personas
+      on the paired occupations that have both masculine and feminine forms taught (doctor
+      W-245/W-246 and student W-226/W-227). Play V-219 through V-223 with the matching pictures
+      and English labels. Contextualise the IT label (W-259, modelled solely by ear via V-223
+      with no stressed print or stress-deck card) in a conversation with a peer.
+      Reuse the T-209 occupation reply. The learner selects one matching profile role (using the
+      paired roles for any female persona), hears its whole job label and says it with the
+      acquired first-person opening. Keep these five masculine labels by ear while their
       remaining letters are being introduced.
     introduces:
       letters: *id007
@@ -570,10 +578,11 @@ lessons:
   - id: a3
     type: quiz
     placement: inline
-    focus: Play one of the recorded occupation labels. Select its picture from at least two
-      previously worked role cards, then replay the source for feedback. Shuffle the choices.
-      Say the role with the acquired first-person opening. Use English role labels with the
-      pictures and keep the new Ukrainian labels out of the print.
+    focus: Play one of the five masculine recorded occupation labels (V-219 through V-223, paired
+      strictly with masculine adult profiles; W-259 stays ear-only with no stressed print). Select
+      its picture from at least two previously worked role cards, then replay the source for
+      feedback. Shuffle the choices. Say the role with the acquired first-person opening. Use
+      English role labels with the pictures and keep the new Ukrainian labels out of the print.
     targets:
     - W-243
     - W-260
@@ -652,9 +661,11 @@ lessons:
       T-212, T-206 (lowercase «везти» per T-216) and T-211 (lowercase «голод» per T-215). Mark only the differing consonant and give a brief English meaning
       cue for each word. These are sound models. Then rehearse the acquired identity words and recall
       the statement and question contours from position 2. Copy the given name and a decodable
-      occupation into a blank course card from the visible word bank. For one of the recorded roles
-      from lesson 3, put its English-labelled picture in the occupation field and rehearse the
-      Ukrainian reply aloud with the original model. Compare each copied letter with its model.
+      occupation (from the paired doctor or student roles for any persona, including female
+      personas) into a blank course card from the visible word bank. For a masculine adult profile
+      choosing one of the five recorded roles from lesson 3, put its English-labelled picture in
+      the occupation field and rehearse the Ukrainian reply aloud with the original model. Compare
+      each copied letter with its model.
       Find the field labelled мова and select the English language-name card for the course support.
     introduces:
       letters: *id010
@@ -754,10 +765,12 @@ lessons:
     type: match-up
     placement: inline
     focus: Match the chosen profile's name and occupation to the English fields on a blank
-      course card. Copy the given name and check it letter for letter. Copy a practised printed role
-      or place the matching picture for one of the five roles learned by ear. Play the matching model
-      and rehearse saying that role. Find the field marked мова and place the supplied English
-      label for your course support language there.
+      course card, limiting female personas to the paired doctor or student roles with both gender
+      forms taught and pairing the five recorded masculine roles from lesson 3 only with masculine
+      profiles. Copy the given name and check it letter for letter. Copy a practised printed role
+      or place the matching picture for one of the five masculine roles learned by ear. Play the
+      matching model and rehearse saying that role. Find the field marked мова and place the
+      supplied English label for your course support language there.
     targets:
     - W-091
     - W-093
@@ -881,9 +894,12 @@ lessons:
       action: personalize
       context_en: At a community course, choose a familiar peer or an unfamiliar receptionist. Pick
         one of the worked course profiles. You may substitute your own given name.
-      instruction_en: Use the completed course card from lesson 4 as your cue. Greet the person and ask their
-        name. Read their scripted reply and use your profile to give your name and occupation.
-        For one of the recorded roles, use its picture cue and say the role aloud. Replay its model if helpful.
+      instruction_en: Use the completed course card from lesson 4 as your cue (female personas use
+        the paired doctor or student roles with both gender forms taught; the five recorded
+        masculine roles pair strictly with masculine profiles). Greet the person and ask
+        their name. Read their scripted reply and use your profile to give your name and occupation.
+        For a masculine profile using one of the recorded roles, use its picture cue and say the
+        role aloud. Replay its model if helpful.
         Say the practised origin reply and take leave. Use the printed question for the receptionist.
         Choose the peer exchange if you can recall its spoken name question. Use the English situation
         cards to recall the courtesy phrases aloud. Replay the dedicated courtesy recordings if helpful.

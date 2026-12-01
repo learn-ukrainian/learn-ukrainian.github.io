@@ -1,0 +1,51 @@
+inputs:
+  arc:
+    path: curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml
+    sha256: ff1a22c4572d5a0b1668641c5c31c3e5e1fb63b899e7e6cde7a6a3a533a27457
+  arc_source:
+    path: docs/epics/fresh-build-a1-arc.md
+    sha256: 98fe11dfd67f439bd51f2f82183aa351ab5c6cfdb85006101da69865fbdb8454
+  decisions:
+    path: curriculum/l2-uk-en/lesson-plans/a1/_decisions.yaml
+    sha256: f22f6507d70c3ba26253a2757994c04714d9d633c8071c17c4dc8e64ab230960
+  grammar:
+    path: curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml
+    sha256: 64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a
+  learner_state:
+    path: curriculum/l2-uk-en/evidence/a1/_state/who-am-i/plan-review.learner-state.yaml
+    sha256: d0db4eaf2f53a276d2f739e3f4e948073a0f1b725b2782ce3bef674af1032456
+  pack:
+    path: curriculum/l2-uk-en/evidence/a1/who-am-i.yaml
+    sha256: f53acd73d7ad5613b08b60f59a23e0097326ea59594a71a6ccbacbdc04ac7993
+  pack_lock:
+    path: curriculum/l2-uk-en/evidence/a1/who-am-i.yaml.lock
+    sha256: f4504c5fe54ca9562e8b676222862e9215d4a7f556689f2ab9885073d7cfc8ca
+  pack_verify_report:
+    path: curriculum/l2-uk-en/evidence/a1/_state/who-am-i/pack-verify.report.json
+    sha256: d71ebe15ff038da67f9e7c80b251f319650273d07e48b2f60be380e660c40d4f
+  plan:
+    path: curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml
+    sha256: f9c1ec69b97d4c42b741b7bc68051de436ce0646cda9b5c9937c79b986b9b021
+  requirements:
+    path: docs/epics/fresh-build-requirements.md
+    sha256: fbbe55990264441591b3158adb928621da26bf726c620729bcddd4f6b17ed67f
+  scope:
+    path: curriculum/l2-uk-en/lesson-plans/a1/_scope/who-am-i.yaml
+    sha256: 47d21932d8a15c8938f7079bb344c0376c9ef3eb8f01d9bb61feca16fb98da64
+  validate_report:
+    path: curriculum/l2-uk-en/evidence/a1/_state/who-am-i/plan-validate.report.json
+    sha256: 0bbf962d948ca88e056575377bdd762068d42fbd056e0677f6b5320ba91ddf4b
+  words:
+    path: curriculum/l2-uk-en/evidence/a1/_words.yaml
+    sha256: d918d3155c15d290e57204b5c6a80c3b575d8f3a55a538c176e213f6d39615e4
+  words_lock:
+    path: curriculum/l2-uk-en/evidence/a1/_words.yaml.lock
+    sha256: 8f8f8f97747901c54e029efd32fe6ca4e95b698a5893ea1d1c00decf597db92d
+kind: plan
+learner_state:
+  sha256: 3348f593e55423f33093436c4826ceed990c8939263d7e7af12208bf1c62e66d
+  source: planned_state
+level: a1
+manifest_schema: 1
+position: 3
+slug: who-am-i

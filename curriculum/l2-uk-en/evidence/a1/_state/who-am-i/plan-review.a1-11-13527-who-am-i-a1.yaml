@@ -1,0 +1,86 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-11-13527-who-am-i-a1"
+  attempt_id: "a1-11-13527-who-am-i-a1"
+  manifest_sha256: "3aa3625c0affcb83dc622bee9c771ca2b6eacb642be428d6440ffb02d3eb5f18"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "claude-opus-5-5"
+  harness: "claude-code"
+  family: "anthropic"
+  prompt_sha256: "67e929a7be42c6cfe7fb2e234ed761ba833c2a9315c58242a841d8e8933ab71c"
+checks:
+  # Recap is a separate last lesson after four teach lessons; the spoken task has the learner choose a
+  # listener (peer or receptionist), a profile and optionally their own name.
+  closing_shape: clean
+  title_describes_job: clean
+  # No title or subtitle states an inventory quantity.
+  title_quantities: clean
+  # verify_words rr-7924e254f39b82b4c760: 31/31 forms found with marker-free analyses (лікар, лікарка, мене,
+  # Ніна, Іван, студент, студентка, звати, тебе, вас, день, мова, Канади [v_rod], Аргентини [v_rod],
+  # викладач, інженер, дизайнер, журналіст, айтівець, дам, там, везти, вести, голод, холод, прізвище, Ковтун).
+  # check_russian_shadow rr-f16d6b264791434a885a (айтівець) and rr-d932cdfcecf042b915ce (лікарка): no match.
+  # verify_stress rr-3e4091f171c86c1c1f98 "Кана́ди", rr-65069ee5b7b8015db1e7 "Аргенти́ни" (ULIF), which supports
+  # the lesson 3 a2 stressed-beat item.
+  quoted_forms: clean
+  # Printed words follow letter acquisition: Як вас звати? becomes decodable after З (lesson 2); the Канади and
+  # Аргентини replies and the lesson 4 pairs (дам/там, везти/вести, голод/холод) use only acquired letters;
+  # Моє прізвище, Як тебе звати? and the five new job labels stay oral until their letters are acquired.
+  sequencing: clean
+  sizing: clean
+  inventory: [F-1, F-2]
+  # The workbook rotates match-up, quiz, quiz, odd-one-out with different operations (pair, choose by
+  # situation, choose stressed beat, discriminate voicing). Quiz is the R-19 model, and no true-false or
+  # fill-in runs appear.
+  activities: clean
+  # T-212 and T-206 (with T-216) and T-211 (with T-215) attest the three voicing pairs. T-210 and T-214 attest
+  # hard л, з and с before е. T-207 supports "ь has no sound". T-213 supports the surname opening. T-208 gives
+  # the template plus Аргентини; the Канади substitution is VESUM-verified (rr-7924e254f39b82b4c760) and V-204
+  # labels it a teacher substitution.
+  evidence_fit: clean
+  # S-202 (:485 professions) is served by lessons 1–4. S-201 (:588 syllables) is served by lesson 3 without
+  # line breaking, which the arc defers to position 20.
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+    - { lesson: 3, step: "s1", quote: "Offer the same profiles as university instructors, engineers, designers, journalists or" }
+  dimension: learner_fit
+  severity: MAJOR
+  claim: >-
+    Lessons 1 and 2 establish that the occupation reply changes with the speaker's gender (лікар/лікарка,
+    студент/студентка). Lesson 3 then offers the five adult roles only in the masculine (викладач, інженер,
+    дизайнер, журналіст, айтівець). The original recordings V-219–V-222 come from paired files
+    (51_vykladach_vykladachka.mp3 and others) but are trimmed to the masculine half. A female learner, or a
+    persona such as Ніна, who picks one of these roles in lesson 4's course card or the lesson 5 recap has no
+    taught feminine reply. That contradicts the gender pattern the module just taught. It also leaves out
+    викладачка, which arc r6 (a) explicitly assigns to position 3. The feminine forms are attested and
+    marker-free: VESUM викладачка, журналістка, інженерка, дизайнерка, all noun:anim:f:v_naz
+    (rr-7924e254f39b82b4c760). PULS rates викладачка at A1. Fix: add the feminine members as ear-only labels
+    (the same recordings already contain them), or limit the gendered persona choice to roles that have both
+    forms taught. Sizing is also affected, because lesson 3 already carries eight new core items.
+  evidence: { receipt: "rr-1f918a78ba3d15e833ee" }
+  expected: "викладачка (A1, іменник)"
+  could_be_a_gate: "yes — flag a module that teaches a gender pair for one profession but only one member for other professions the arc ledger assigns to the position"
+- id: F-2
+  status: active
+  locations:
+    - { lesson: 3, step: "s1", quote: "Contextualise the IT label in a conversation with a peer." }
+  dimension: evidence_gap
+  severity: MINOR
+  claim: >-
+    айтівець (W-259) is a core word. It goes into the lesson 3 practice deck (vocabulary: core) and is spoken
+    in the scored recap. No trusted source gives its stress: verify_stress returns pending
+    (rr-5a087acef33bf5cd71c3), and PULS has no CEFR entry (rr-214f5132e28f0b606516). Every form in the word
+    record also carries stress_source: pending. The V-223 Hromadske Radio excerpt is the only pronunciation
+    model. The writer types no stress and the engine never guesses, so the deck card and any stressed print
+    will have no stress until the pack builder resolves it. This is a pack-builder task (form-grain stress
+    for W-259) and does not by itself require a plan change.
+  unsupported_by_source:
+    searches:
+      - { receipt: "rr-5a087acef33bf5cd71c3", outcome: "hits_but_no_support" }
+      - { receipt: "rr-214f5132e28f0b606516", outcome: "no_hits" }
+  could_be_a_gate: "yes — block deck generation when a core word in practice.vocabulary has stress_source pending on its taught form"
