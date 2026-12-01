@@ -146,7 +146,8 @@ versioned protocol carries it as follows; this section changes no protocol versi
   band); `PASS` admits only low/info findings, and a Ukrainian error is never polish.
 - Findings carry their error class as `issue_id`, one located finding per occurrence;
   report them grouped by class.
-- Missing source support or unavailable tools yield `INCOMPLETE`, this protocol's
+- A suspected error the available tools do not confirm is not a blocking finding.
+  Unavailable required Sources checks yield `INCOMPLETE`, this protocol's
   INCONCLUSIVE: it blocks like `BLOCK` and `REVISE`. `PASS` may carry the low/info
   improvement backlog only.
 - When reading a result back, a low or info finding that records a Ukrainian error in

@@ -104,5 +104,5 @@ Decolonization: CLEAN | ISSUES  ·  Linguistic: <vesum%> VESUM, <n> russicisms
 **Review rules (#10665, binding):** these apply `agents_extensions/shared/rules/ukrainian-linguistics.md` §8. REVISE and REJECT both block; PASS may carry tracked MEDIUM and LOW follow-ups.
 - **Ukrainian errors block.** A sourced Ukrainian language error in the content (form, stress, agreement, Russianism or calque, register) is at least **HIGH**; a contradicted fact stays **CRITICAL**. None of these is ever a follow-up.
 - **One entry per error class**, listing every occurrence with its location, the source-verified correction and the tool that proves it.
-- **Your own unsourced blocker is INCONCLUSIVE**: report the verdict as INCONCLUSIVE, which still blocks, and re-check with the tools. This differs from an UNATTESTED claim, which is a defect in the content that no source confirms.
+- **Your own unconfirmed suspicion is not a blocker**: a suspected error the available tools do not confirm is not a blocking finding. If a required Sources check is unavailable, report the verdict as INCONCLUSIVE, naming the missing check; it still blocks. This differs from an UNATTESTED claim, which is a defect in the content that no source confirms.
 - **Pedagogy and framing preferences** are follow-ups unless they contradict the module's plan.
