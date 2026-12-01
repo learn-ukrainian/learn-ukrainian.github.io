@@ -122,6 +122,25 @@ texts:
     first_words: 2. Вимовляйте [з], [с] перед [е] твердо,
     last_words: не допускаючи пом’як- шення.
   supports: Gives the hard pronunciation of с before е in the lesson's second sound cue.
+- id: T-215
+  source:
+    table: textbooks
+    chunk_id: 5-klas-ukrmova-golub-2022_s0073
+  span:
+    first_words: 182 183 Замініть у словах першої колонки початковий приголосний
+    last_words: голод газ
+  supports: Supplies source-attested lowercase print of the common noun «голод» in a voiced/voiceless
+    initial-consonant exercise so the lesson 4 contrast pair prints lowercase rather than with a
+    list-initial capital.
+- id: T-216
+  source:
+    table: textbooks
+    chunk_id: 2-klas-ukrmova-vashulenko-2019-2_s0074
+  span:
+    first_words: Прочитай. Визнач, скількома буквами різняться слова.
+    last_words: нести — везти
+  supports: Supplies source-attested lowercase print of the verb «везти» in a word-pair reading
+    exercise so the lesson 4 contrast pair prints lowercase rather than with a list-initial capital.
 videos:
 - id: V-201
   url: https://www.youtube.com/watch?v=3zZWCCS7igw

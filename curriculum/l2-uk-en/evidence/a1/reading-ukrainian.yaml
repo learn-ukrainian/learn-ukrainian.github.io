@@ -1,8 +1,8 @@
 built_with:
-  mcp_commit: 1bc914cc43b5d6b7746f651641018a7f89a021ae
+  mcp_commit: c647fb3e5abed80a569a569106afbe6921941f46
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: b95906a49a55b19b8ffbd974d2fdc1228a04c397df293340c438a82dd247e1d9
+  sources_db: 53c0532518608eb8a68ad5e273f9d5912281b61f7b55dadefae51a725d661622
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
   trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
@@ -393,6 +393,79 @@ texts:
     row_sha256: 2b5532a5d55807b32d8b2693dd81f4f98ce81e0528ae9ff4670f0155ef7ee56e
     section_id: 22025
   supports: Supplies source-attested country labels with Щ and Ч for recognition of the two written cues.
+- id: T-412
+  quote: 'Зверніть увагу! Якщо прикметники із суфіксами
+
+    -ськ-, -цьк-, -зьк- утворені від власних назв, пишемо
+
+    їх переважно з малої літери: Буг — бузький.'
+  sha256: 621b2969108857078fba991c75b041b2939e61e8311234116e02996004518415
+  source:
+    author: litvinova
+    chunk_id: 6-klas-ukrmova-litvinova-2023_s0102
+    file: 6-klas-ukrmova-litvinova-2023
+    grade: '6'
+    kind: textbook
+    page: 97
+    row_sha256: e71339b92159755481f5d6322242d4d1cbc9b8b1eea3c45234e041593ba8284c
+    section_id: 47299
+  supports: 'States that adjectives formed with -ськ-, -цьк-, -зьк- from proper names are written in lowercase, matching Pravopys
+    2019 §153 (Київ, Наукова думка, 2019, с. 190–192: adjectives formed with -ськ- from geographic names and names of peoples,
+    e.g. Одеса — одеський, Львів — львівський, are written in lowercase). Cite for lowercase «київський» and «український».'
+- id: T-413
+  quote: 'До речі… Слів із буквою ґ в українській мові не так і багато. Їх треба
+
+    запам’ятати. Ось найуживаніші з них.
+
+    аґрус
+
+    ґава
+
+    ґазда
+
+    ґандж
+
+    ґанок
+
+    ґатунок
+
+    ґвалт
+
+    ґедзь
+
+    ґелґотіти
+
+    ґиґнути
+
+    ґлей
+
+    ґніт (у лампі)
+
+    ґоґель-моґель
+
+    ґрати (іменник)
+
+    ґречний
+
+    ґринджоли
+
+    ґрунт
+
+    ґудзик
+
+    ґуля'
+  sha256: 00ed12707210d5f0c832cc20551a75cf619688c985a74d92cd70e944da852842
+  source:
+    author: avramenko
+    chunk_id: 5-klas-ukrmova-avramenko-2022_s0094
+    file: 5-klas-ukrmova-avramenko-2022
+    grade: '5'
+    kind: textbook
+    page: 93
+    row_sha256: 26cb150e82ab5c5bd91606f17c23b5fac04a319557e1c013ef6d1c4c300b8a8e
+    section_id: 26271
+  supports: Supplies source-attested lowercase print of common nouns with ґ (including «ґанок» and «ґуля») so isolated examples
+    and minimal pairs are printed lowercase rather than with list-initial capitals.
 unsupported:
 - claim: An English-speaker description of the sounds Ж, Ш, Ч, Х and Й (an English sound comparison or a typical English-reader
     difficulty for each). The sources give each Ukrainian sound (primer "Чую [ж]" lines, T-010 to T-014) and a native pronunciation

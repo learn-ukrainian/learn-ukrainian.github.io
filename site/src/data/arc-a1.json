@@ -104,7 +104,7 @@
         "grammar_points": 4,
         "core_lemmas": 17
       },
-      "state": "plan_reviewed",
+      "state": "planned",
       "previous_edition_href": "/a1-v1/who-am-i/"
     },
     {
@@ -142,7 +142,7 @@
         "grammar_points": 3,
         "core_lemmas": 26
       },
-      "state": "plan_reviewed",
+      "state": "planned",
       "previous_edition_href": "/a1-v1/my-family/"
     },
     {
@@ -220,7 +220,7 @@
         "grammar_points": 1,
         "core_lemmas": 8
       },
-      "state": "plan_reviewed",
+      "state": "planned",
       "previous_edition_href": null
     },
     {
@@ -251,7 +251,7 @@
         "grammar_points": 0,
         "core_lemmas": 0
       },
-      "state": "plan_reviewed",
+      "state": "planned",
       "previous_edition_href": "/a1-v1/checkpoint-first-contact/"
     },
     {
@@ -289,7 +289,7 @@
         "grammar_points": 4,
         "core_lemmas": 27
       },
-      "state": "plan_reviewed",
+      "state": "planned",
       "previous_edition_href": "/a1-v1/things-have-gender/"
     },
     {

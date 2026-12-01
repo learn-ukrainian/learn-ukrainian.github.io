@@ -3,7 +3,7 @@ module: reading-ukrainian
 level: a1
 sequence: 5
 slug: reading-ukrainian
-version: '19.0'
+version: '20.0'
 title: Алфавіт
 subtitle: Useful labels, complete letter acquisition and handwritten recognition
 focus: Complete the alphabet through useful labels and short exchanges. Decode new combinations of
@@ -43,6 +43,13 @@ changelog:
   (Pravopys 146) contrasting with the lowercase nationality noun (W-199), restrict T-405
   to the Kyiv city-versus-adjective pair, make L4 a1 test capitalisation directly via
   paired case options, and add an aloud pronunciation criterion for G-a1-022..024 to L6 recap.'
+- '20.0 (2026-12-01): Repair Contract 1 REVISE findings F-01..F-03 and Class (a)/(b) census items:
+  require L4 a1 and L6 recap capitalisation targets to appear strictly after the caption first
+  word (Pravopys 2019 s. 45) and exclude literary pseudonym contexts (F-01); bind T-412
+  (Lytvynova grade 6 s0102 matching Pravopys 2019 s. 153) for lowercase -sk- derived adjectives
+  (W-310, W-311) in L4 s1, L4 a1, L4 a3 and L6 recap instead of citing W-311 as a rule authority
+  (F-02); bind T-413 (Avramenko grade 5 s0094) to print the g-initial common nouns lowercase in
+  L1 a2 learner_reads (F-03) and L1 s1.'
 arc_ref:
   level: a1
   position: 5
@@ -108,10 +115,10 @@ lessons:
     kind: teach
     teach: Connect Ґ, Ж and Ш to V-402, V-403 and V-405 and to their printed forms in T-406.
       Compare the new Ґ in V-402 with the acquired Г in V-409, using the initial letters of
-      «Ґанок» and «гасити» from T-406 as printed contrast examples alongside the native audio
-      models. Use T-403 to compare Ґ/К and Ж/Ш.
+      «ґанок» (printed lowercase per T-413) and «гасити» from T-406 as printed contrast examples
+      alongside the native audio models. Use T-403 to compare Ґ/К and Ж/Ш.
       Show which member uses voice and have the learner compare throat vibration.
-      Decode the fixed example «ґанок» from T-406, then read «жук», «юшка» and «вишиванка»
+      Decode the fixed example «ґанок» from T-413 and T-406, then read «жук», «юшка» and «вишиванка»
       on display cards. Read the already familiar wife and journalist labels for the first time and
       locate Ж in each. Keep the print cues and worked comparisons visible when playback is skipped.
       Match a trident image to the acquired coat-of-arms label, read the flag display label
@@ -138,6 +145,7 @@ lessons:
     - T-403
     - T-406
     - T-408
+    - T-413
     - V-402
     - V-403
     - V-405
@@ -189,10 +197,11 @@ lessons:
   - id: a2
     type: group-sort
     placement: workbook
-    focus: Read the two short pairs from T-403 aloud. Mark the sound that changes in each pair and
-      sort the highlighted sounds by voice. Give the sound and throat-vibration cue in the key.
-      Repeat with the acquired labels that contain Ж or Ш. Match one display label to its picture
-      after the sound check.
+    focus: Read the two short pairs from T-403 aloud, printing «ґуля — куля» lowercase (using
+      lowercase «ґуля» from T-413 alongside «куля», «дужка», «душка» from T-403). Mark the sound
+      that changes in each pair and sort the highlighted sounds by voice. Give the sound and
+      throat-vibration cue in the key. Repeat with the acquired labels that contain Ж or Ш. Match
+      one display label to its picture after the sound check.
     targets:
     - W-188
     - W-189
@@ -205,9 +214,11 @@ lessons:
     - W-240
     - W-320
     learner_reads:
+    - ref: T-413
+      words:
+      - ґуля
     - ref: T-403
       words:
-      - Ґуля
       - куля
       - дужка
       - душка
@@ -574,6 +585,7 @@ lessons:
       - T-406
       - T-407
       - T-409
+      - T-412
       - V-410
     vocabulary:
       core:
@@ -622,9 +634,11 @@ lessons:
       («Леся Українка», explicitly contrasting capitalised «Українка» inside the pseudonym with
       the lowercase common nationality noun «українка», W-199), T-404 and S-401 for country
       names («Україна»), T-409 and S-401 for lowercase common nationality nouns («українець»,
-      «українка»), and T-405 with S-401 strictly for the city versus derived-adjective contrast
-      («Київ» versus «київський»), noting lowercase «український» (word-store record W-311) as
-      following the same lowercase derived-adjective pattern without attributing it to T-405.
+      «українка»), and T-412 (Pravopys 2019 §153) with T-405 and S-401 for lowercase -ськ- derived
+      adjectives («київський», «український», contrasting with proper city/country names «Київ»,
+      «Україна»). Note that sentence-initial or caption-initial position always takes a capital
+      (Pravopys 2019 §45), so proper-versus-common case contrasts are tested strictly in non-initial
+      positions.
       Rehearse reading the recycled surname reply before locating a directory entry by surname.
       Note that V-410 previews printed-and-handwritten letter shapes, which lesson 5 practises
       in full.
@@ -656,6 +670,7 @@ lessons:
     - T-407
     - T-409
     - T-410
+    - T-412
     - V-410
     - S-401
     - S-403
@@ -691,13 +706,16 @@ lessons:
   - id: a1
     type: quiz
     placement: inline
-    focus: For each display-caption context prompt (city versus adjective for the city; country
-      versus common nationality noun or derived adjective), decide capitalisation directly by
-      choosing between the capitalised and lowercase initial-letter spelling of the same target
-      word (pairing uppercase-initial and lowercase-initial options for each word so the learner
-      cannot pick by meaning). Explain each correct initial letter using T-404 and S-401
-      (Україна), T-405 and S-401 (Київ versus київський), T-409 and S-401 (українець and
-      українка), and word-store record W-311 (lowercase український).
+    focus: For each display-caption context prompt where the target word stands strictly after the
+      caption's first word (never caption-initial, per Pravopys 2019 §45) and where literary
+      pseudonym contexts are excluded (city versus derived adjective for the city; country versus
+      common nationality noun or derived adjective), decide capitalisation directly by choosing
+      between the capitalised and lowercase initial-letter spelling of the same target word
+      (pairing uppercase-initial and lowercase-initial options for each word so the learner cannot
+      pick by meaning). Explain each correct initial letter using T-404 and S-401 (Україна),
+      T-405, T-412 (Pravopys 2019 §153) and S-401 (Київ versus lowercase -ськ- derived adjectives
+      київський and український), and T-409 and S-401 (lowercase common nationality nouns
+      українець and українка).
     targets:
     - W-183
     - W-184
@@ -743,9 +761,9 @@ lessons:
       literary pseudonym «Леся Українка» from T-407 and T-410) to their source-grounded
       capitalisation rule category (personal name or literary pseudonym, country or city name,
       common nationality noun, or derived adjective). Explain each pair with T-404 and S-401
-      (country), T-405 and S-401 (Київ versus київський), T-407 and T-410 (personal name or
-      pseudonym), T-409 and S-401 (common nationality nouns), and word-store record W-311
-      (lowercase український).
+      (country), T-405, T-412 (Pravopys 2019 §153) and S-401 (Київ versus lowercase -ськ- derived
+      adjectives київський and український), T-407 and T-410 (personal name or pseudonym), and
+      T-409 and S-401 (common nationality nouns).
     targets:
     - W-183
     - W-184
@@ -1079,6 +1097,7 @@ lessons:
     - T-407
     - T-409
     - T-410
+    - T-412
     - V-402
     - V-403
     - V-404
@@ -1104,9 +1123,11 @@ lessons:
         through V-409) and T-402/T-403—and place them next to the intended objects. Copy one
         familiar label onto your display card and check its spelling against the key. Choose the
         right capitalised proper city or country name versus its lowercase derived adjective or
-        common nationality noun (such as Київ versus київський per T-405/S-401, Україна per
-        T-404/S-401 versus українець/українка per T-409/S-401, and lowercase український from
-        word-store record W-311) for a display caption and verify the initial letter. Rehearse
+        common nationality noun (such as Київ versus київський and український per
+        T-405/T-412/S-401 and Pravopys 2019 §153, and Україна per T-404/S-401 versus
+        українець/українка per T-409/S-401) for a non-initial position after the first word of a
+        display caption (per Pravopys 2019 §45, excluding literary pseudonym contexts) and verify
+        the initial letter. Rehearse
         the worked name question and surname reply, find a supplied name in an alphabetised
         mini-directory, match its cursive badge form (modelled on V-410) to its printed entry,
         and spell it with letter names from T-406. Finally, copy a reference-provided or standard
@@ -1122,8 +1143,9 @@ lessons:
         checked against the publisher audio models.
       - The short label copied onto the display matches the spelling in the key.
       - The proper-name versus derived-word or nationality capitalisation choice (e.g., Київ
-        versus київський, Україна versus українець/українка and український) is applied correctly
-        to the display caption.
+        versus київський, Україна versus українець/українка and український, excluding literary
+        pseudonym contexts) is applied correctly in a non-initial position after the caption's
+        first word.
       - The chosen directory name is found by alphabet order, matched between cursive and
         printed forms, and spelled with letter names.
       - A reference-provided or standard Ukrainian spelling of the learner's own first name and

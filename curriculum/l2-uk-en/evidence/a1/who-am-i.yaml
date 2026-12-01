@@ -1,8 +1,8 @@
 built_with:
-  mcp_commit: d6979159350ff7ad08ce8dec3c3ddd5a8ee3e3e4
+  mcp_commit: c647fb3e5abed80a569a569106afbe6921941f46
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: cff6aac8be84fffddfc252a6f3b3126c5b5f2d57307c838232cedcdde1ec9b46
+  sources_db: 9f23fb20e4170bd1865e9beac5961073669f2643efc2bb89c9c84324e4c3f817
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
   trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
@@ -478,6 +478,44 @@ texts:
     row_sha256: 6c0ade3165022ed7e28ce3684dab7c1df2d0a7eb630a7d36451e2aeb87c8a7a2
     section_id: 39038
   supports: Gives the hard pronunciation of с before е in the lesson's second sound cue.
+- id: T-215
+  quote: '182 183 Замініть у словах першої колонки початковий приголосний
+
+    парним йому глухим або дзвінким, а в словах другої колонки —
+
+    кінцевий приголосний. Наведіть два-три подібні приклади.
+
+    голод газ'
+  sha256: 3c4102c3568fc638ed8324dbea5324aad79f39a1bcca1d28cc400b28b1a90135
+  source:
+    author: golub
+    chunk_id: 5-klas-ukrmova-golub-2022_s0073
+    file: 5-klas-ukrmova-golub-2022
+    grade: '5'
+    kind: textbook
+    page: 74
+    row_sha256: 784316e40df6a53bf3d4c41d17ba134c2a43031f6a510963c2a69902f1291da6
+    section_id: 26459
+  supports: Supplies source-attested lowercase print of the common noun «голод» in a voiced/voiceless initial-consonant exercise
+    so the lesson 4 contrast pair prints lowercase rather than with a list-initial capital.
+- id: T-216
+  quote: 'Прочитай. Визнач, скількома буквами різняться слова.
+
+    паска — ласка запашні — затишні страви — справи
+
+    нести — везти'
+  sha256: cd3a89a241f16fb91f8452d4bfa10a7111da790da3b1a75a5243ca86e36411dd
+  source:
+    author: vashulenko
+    chunk_id: 2-klas-ukrmova-vashulenko-2019-2_s0074
+    file: 2-klas-ukrmova-vashulenko-2019-2
+    grade: '2'
+    kind: textbook
+    page: 103
+    row_sha256: 12a3312afa5f00a05fc59bd04077224cc5d37b6bbcc7b9c35d6081314a71703e
+    section_id: 22217
+  supports: Supplies source-attested lowercase print of the verb «везти» in a word-pair reading exercise so the lesson 4 contrast
+    pair prints lowercase rather than with a list-initial capital.
 videos:
 - channel: Ukrainian with Olha
   checked:

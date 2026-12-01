@@ -96,6 +96,28 @@ texts:
     first_words: Запишіть назви країн Європи за алфавітом.
     last_words: Україна Німеччина Австрія Польща Чехія Словаччина
   supports: Supplies source-attested country labels with Щ and Ч for recognition of the two written cues.
+- id: T-412
+  source:
+    table: textbooks
+    chunk_id: 6-klas-ukrmova-litvinova-2023_s0102
+  span:
+    first_words: Зверніть увагу! Якщо прикметники із суфіксами
+    last_words: 'їх переважно з малої літери: Буг — бузький.'
+  supports: >-
+    States that adjectives formed with -ськ-, -цьк-, -зьк- from proper names are written in
+    lowercase, matching Pravopys 2019 §153 (Київ, Наукова думка, 2019, с. 190–192: adjectives
+    formed with -ськ- from geographic names and names of peoples, e.g. Одеса — одеський,
+    Львів — львівський, are written in lowercase). Cite for lowercase «київський» and «український».
+- id: T-413
+  source:
+    table: textbooks
+    chunk_id: 5-klas-ukrmova-avramenko-2022_s0094
+  span:
+    first_words: До речі… Слів із буквою ґ в українській мові
+    last_words: ґуля
+  supports: Supplies source-attested lowercase print of common nouns with ґ (including «ґанок» and
+    «ґуля») so isolated examples and minimal pairs are printed lowercase rather than with list-initial
+    capitals.
 videos:
 - id: V-402
   url: https://www.youtube.com/watch?v=gNjHqjTW9WQ
