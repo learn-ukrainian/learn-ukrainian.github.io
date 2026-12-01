@@ -25,7 +25,7 @@ inputs:
     sha256: bc909ca11140c3862551daaa2a452681aaab46b3be812042ecb33158e08596a5
   plan:
     path: curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml
-    sha256: 13ee188adadbe7f7401f623742ecc66551a7208dfa6a88817410cef4652c5742
+    sha256: 678d309b19d731bd4d1e9cdfc12f63011a20905f2a00565814171097be2b6c21
   requirements:
     path: docs/epics/fresh-build-requirements.md
     sha256: fbbe55990264441591b3158adb928621da26bf726c620729bcddd4f6b17ed67f
@@ -34,7 +34,7 @@ inputs:
     sha256: 2ae89379cb04f329110e594c354170270d3338d3251a523fbc3bf51bffa09acb
   validate_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/my-family/plan-validate.report.json
-    sha256: 2c1f8f0fc49fd3971bdecb4c792e6ae4adf212f829c83ac789961bbcb418b0ab
+    sha256: 48ed1c85b6f4a7e4936276cfacacda170d2283bd153cdb70fbf8ded4d54defc4
   words:
     path: curriculum/l2-uk-en/evidence/a1/_words.yaml
     sha256: d918d3155c15d290e57204b5c6a80c3b575d8f3a55a538c176e213f6d39615e4
