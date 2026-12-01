@@ -57,7 +57,7 @@ from scripts.review.validate.validate import validate_review
 from tests.build import test_fresh_runner as fresh_runner_tests
 from tests.build.test_fresh_e3b2 import _fake_state, _rereview_setup, _write
 from tests.build.test_fresh_e3b2 import _fixture as lesson_fixture
-from tests.build.test_fresh_plan_review import V1_FIXTURE, fake_verify, write_v1_module
+from tests.build.test_fresh_plan_review import V1_FIXTURE, V1_LEVEL, build_v1_review_env, fake_verify, write_v1_module
 from tests.helpers.plan_review_world import LEVEL, SLUG, build_env, validate_provisional
 from tests.review.test_record import World
 from tests.review.test_record import finding as record_finding
@@ -341,12 +341,12 @@ def _template_reads(files_read, root: Path) -> set[str]:
     return {Path(path).name for path in files_read if not Path(path).is_relative_to(root)}
 
 
-def _write_module_manifest(root: Path, own_slug: str) -> None:
+def _write_module_manifest(root: Path, own_slug: str, *, level: str = LEVEL) -> None:
     """The module manifest the checker reads for the level's slugs: this module, a neighbour, other modules and a one-word slug the template itself uses as prose."""
     path = root / "curriculum/l2-uk-en/curriculum.yaml"
     path.parent.mkdir(parents=True, exist_ok=True)
     modules = [own_slug, "neighbour-unit", "alien-unit-slug", "alienword", "comparison"]
-    path.write_text(yaml.safe_dump({"levels": {"a1": {"type": "core", "modules": modules}}}), encoding="utf-8")
+    path.write_text(yaml.safe_dump({"levels": {level: {"type": "core", "modules": modules}}}), encoding="utf-8")
 
 
 def _build_lesson_fixture(root: Path, lesson_n: int) -> tuple[Path, dict, str]:
@@ -357,22 +357,30 @@ def _build_lesson_fixture(root: Path, lesson_n: int) -> tuple[Path, dict, str]:
     return state_dir / f"lesson-{lesson_n}.manifest.yaml", doc, digest
 
 
-def _build_plan_fixture(root: Path, *, v1_module: bool = False) -> tuple[Path, dict, str]:
+def _build_plan_fixture(root: Path, *, level: str = LEVEL, v1_module: bool = False) -> tuple[Path, dict, str]:
     # git_repo stays on: validate_provisional runs check_append_only, which
     # needs `git merge-base HEAD origin/main`. A gitless tree fails that check.
-    env = build_env(root)
-    assert validate_provisional(env) == 0
-    if v1_module:
-        write_v1_module(env)
-    doc, digest = plan_manifest.write_plan_manifest(LEVEL, SLUG, repo_root=env.root)
+    with pytest.MonkeyPatch.context() as patch:
+        if level == V1_LEVEL:
+            from tests.helpers import plan_review_world
+
+            env = build_v1_review_env(root)
+            patch.setattr(plan_review_world, "LEVEL", level)
+            patch.setitem(plan_manifest.PREVIOUS_EDITIONS, level, f"{level}-v1")
+        else:
+            env = build_env(root)
+        assert validate_provisional(env) == 0
+        if v1_module:
+            write_v1_module(env)
+        doc, digest = plan_manifest.write_plan_manifest(level, SLUG, repo_root=env.root)
     manifest_path = env.state_dir / "plan-review.manifest.yaml"
-    _write_module_manifest(root, SLUG)
+    _write_module_manifest(root, SLUG, level=level)
     return manifest_path, doc, digest
 
 
 #: Built once per module: (tree, manifest path relative to that tree, document, digest).
 _LESSON_TEMPLATE: dict[int, tuple[Path, Path, dict, str]] = {}
-_PLAN_TEMPLATE: dict[bool, tuple[Path, Path, dict, str]] = {}
+_PLAN_TEMPLATE: dict[tuple[str, bool], tuple[Path, Path, dict, str]] = {}
 
 
 def _copy_template(root: Path, template: tuple[Path, Path, dict, str]) -> tuple[Path, dict, str]:
@@ -397,10 +405,10 @@ def _reuse_built_prompt_fixtures(tmp_path_factory: pytest.TempPathFactory):
             tree = tmp_path_factory.mktemp(f"lesson-template-{lesson_n}")
             manifest_path, doc, digest = _build_lesson_fixture(tree, lesson_n)
             _LESSON_TEMPLATE[lesson_n] = (tree, manifest_path.relative_to(tree), doc, digest)
-        for v1_module in (False, True):
-            tree = tmp_path_factory.mktemp(f"plan-template-{int(v1_module)}")
-            manifest_path, doc, digest = _build_plan_fixture(tree, v1_module=v1_module)
-            _PLAN_TEMPLATE[v1_module] = (tree, manifest_path.relative_to(tree), doc, digest)
+        for level, v1_module in ((LEVEL, False), (V1_LEVEL, False), (V1_LEVEL, True)):
+            tree = tmp_path_factory.mktemp(f"plan-template-{level}-{int(v1_module)}")
+            manifest_path, doc, digest = _build_plan_fixture(tree, level=level, v1_module=v1_module)
+            _PLAN_TEMPLATE[level, v1_module] = (tree, manifest_path.relative_to(tree), doc, digest)
     finally:
         manifest.planned_state = original_state
         plan_manifest.verify_pack_strict = original_verify
@@ -419,13 +427,13 @@ def _setup_lesson_fixture(root: Path, monkeypatch: pytest.MonkeyPatch, lesson_n:
 
 
 def _setup_plan_fixture(
-    root: Path, monkeypatch: pytest.MonkeyPatch, *, v1_module: bool = False
+    root: Path, monkeypatch: pytest.MonkeyPatch, *, level: str = LEVEL, v1_module: bool = False
 ) -> tuple[Path, dict, str]:
     monkeypatch.setattr(plan_manifest, "verify_pack_strict", fake_verify())
-    template = _PLAN_TEMPLATE.get(v1_module)
+    template = _PLAN_TEMPLATE.get((level, v1_module))
     if template is not None:
         return _copy_template(root, template)
-    return _build_plan_fixture(root, v1_module=v1_module)
+    return _build_plan_fixture(root, level=level, v1_module=v1_module)
 
 
 # ---------------------------------------------------------------------------
@@ -714,10 +722,27 @@ def _v1_section(rendered: str) -> str:
     return rendered.split(V1_SECTION, 1)[1].split("\n### ", 1)[0]
 
 
+def test_a1_plan_review_omits_the_legacy_comparison(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    """Defect class: A1 clean-start reviews pin or ask reviewers to compare with the published benchmark."""
+    monkeypatch.setattr(plan_manifest, "verify_pack_strict", fake_verify())
+    manifest_path, doc, _ = _build_plan_fixture(tmp_path, v1_module=True)
+    rendered, _sha, files_read = render_prompt(manifest_path, repo_root=tmp_path, review_access="full")
+    assert "v1_totals" not in doc["inputs"]
+    assert not (manifest_path.parent / plan_manifest.V1_TOTALS_NAME).exists()
+    assert V1_SECTION not in rendered
+    assert "with its mapped v1 module" not in rendered
+    assert "record it as an evidence gap" not in rendered
+    assert "limit curriculum context to the fresh edition" in rendered
+    assert "Judge rotation of workbook types" in rendered
+    assert check_prompt(
+        rendered, manifest_path, repo_root=tmp_path, files_read=files_read, review_access="full"
+    ).passed
+
+
 def test_plan_prompt_shows_the_v1_totals_beside_the_activity_report(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     """#9166: the pinned v1 totals render right after the plan-validate report (which holds the plan-stage
     activity report), with the #8889 §A3 criterion quoted and no threshold."""
-    manifest_path, doc, _ = _setup_plan_fixture(tmp_path, monkeypatch, v1_module=True)
+    manifest_path, doc, _ = _setup_plan_fixture(tmp_path, monkeypatch, level=V1_LEVEL, v1_module=True)
     rendered, _sha, files_read = render_prompt(manifest_path, repo_root=tmp_path)
     assert rendered.index("### Plan Validate Report") < rendered.index(V1_SECTION)
     section = _v1_section(rendered)
@@ -736,7 +761,7 @@ def test_plan_prompt_shows_the_v1_totals_beside_the_activity_report(tmp_path: Pa
 
 
 def test_plan_prompt_says_when_no_v1_module_maps_to_the_position(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
-    manifest_path, _doc, _ = _setup_plan_fixture(tmp_path, monkeypatch)
+    manifest_path, _doc, _ = _setup_plan_fixture(tmp_path, monkeypatch, level=V1_LEVEL)
     rendered, _sha, files_read = render_prompt(manifest_path, repo_root=tmp_path)
     section = _v1_section(rendered)
     assert "status: absent" in section and "totals: no_mapped_v1_module" in section
@@ -747,7 +772,7 @@ def test_plan_prompt_of_a_manifest_without_v1_totals_names_the_evidence_gap(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ):
     """A manifest written before #9166 still renders, and says the comparison is unavailable, never silently."""
-    manifest_path, doc, _ = _setup_plan_fixture(tmp_path, monkeypatch, v1_module=True)
+    manifest_path, doc, _ = _setup_plan_fixture(tmp_path, monkeypatch, level=V1_LEVEL, v1_module=True)
     del doc["inputs"]["v1_totals"]
     old_path = manifest_path.with_name("plan-review.manifest.old.yaml")
     old_path.write_bytes(lock.yaml_bytes(doc))
@@ -1186,7 +1211,7 @@ def test_every_legitimate_manifest_kind_from_the_real_engine_fixtures_is_eligibl
     }
     assert pin_refusals(rereview, tmp_path / "rereview") == []
     _, plan, _ = _setup_plan_fixture(tmp_path / "plan", monkeypatch)
-    assert len(list(manifest.pinned_entries(plan))) == 15  # the 14 required inputs and v1_totals (#9166)
+    assert len(list(manifest.pinned_entries(plan))) == 14  # A1 omits the optional totals.
     assert pin_refusals(plan, tmp_path / "plan") == []
 
 
