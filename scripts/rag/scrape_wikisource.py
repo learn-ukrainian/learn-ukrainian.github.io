@@ -1,7 +1,7 @@
 """Scrape works from Ukrainian Wikisource (uk.wikisource.org) for literary RAG.
 
 Uses the MediaWiki API to fetch parsed HTML, converts to clean text,
-and chunks into JSONL for Qdrant ingestion.
+and chunks into JSONL for sources.db ingestion.
 
 Usage:
     # Scrape a public-domain folk category into JSONL only

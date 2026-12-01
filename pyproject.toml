@@ -32,9 +32,6 @@ dependencies = [
     "httpx>=0.28",
     "prometheus-client>=0.26.0",
 
-    # RAG / vector store
-    "qdrant-client>=1.14",
-
     # NLP / Ukrainian. tokenize-uk is vendored at scripts/linguistics/tokenize_uk.py
     # (#1318), intentionally not a dependency: local ABBRS extensions require it.
     "pyahocorasick>=2.3.1",
