@@ -18,6 +18,9 @@ from . import lock, publication, sources
 METHOD = "formula_row.v1"
 TERMINAL = frozenset("!.?…")
 ATTESTATION_INVALID = "formula_attestation_invalid"
+_BALLA_PAIR = re.compile(r"(?<!\S)([A-Za-z~][A-Za-z0-9~’'?!.,() -]*?) — ([^A-Za-z0-9~\[\]—]+)")
+_BALLA_LABEL = re.compile(r"^(?:(?:[IVX]+|\d+\.|n\.?|v\.?|int\.?|interj\.?|розм\.|заст\.|діал\.)\s+)+")
+_BALLA_ALTERNATIVES = re.compile(r"(?<=[.!?…])[,;]\s*")
 
 
 def definition(word: dict) -> dict:
@@ -41,6 +44,41 @@ def printed_headword(text: str) -> str:
     return headword(text.rstrip().rstrip("".join(sorted(TERMINAL))))
 
 
+def _printed_variants(text: str) -> tuple[str, str]:
+    # A parenthetical word immediately after another word can print an alternative.
+    alternate = r"[^\W\d_]+\s+\(([^\W\d_]+)\)"
+    return re.sub(r"\s+\([^\W\d_]+\)", "", text), re.sub(alternate, r"\1", text)
+
+
+def _balla_gloss(form: str, quote: str, row: dict) -> str | None:
+    """Use a whole printed translation item or a whole bilingual example."""
+    name, definition = row["word"], row["definition"]
+    if not isinstance(name, str) or not isinstance(definition, str):
+        return None
+    text = " ".join(definition.split())
+    pairs = list(_BALLA_PAIR.finditer(text))
+    if " — " in quote:
+        pair = next((match for match in pairs if match[0].strip() == quote), None)
+        if pair is None:
+            return None
+        english, ukrainian = pair.groups()
+        gloss = english.replace("~", name)
+    else:
+        # A headword translation sits in the definitions before the first example.
+        primary = text[: pairs[0].start()] if pairs else text
+        items = re.split(r"\[m\d+\]|\b\d+\)|(?<=[.!?…])[,;]", primary)
+        if quote not in {_BALLA_LABEL.sub("", item.strip()) for item in items}:
+            return None
+        ukrainian, gloss = quote, name
+    if any(
+        printed_headword(variant) == form
+        for item in _BALLA_ALTERNATIVES.split(ukrainian)
+        for variant in _printed_variants(item)
+    ):
+        return gloss
+    return None
+
+
 def attestation_ref(
     word: dict, receipt: dict, api: sources.Sources, level: str, evidence_dir: Path | None, repo_root: Path | None
 ) -> dict:
@@ -61,14 +99,9 @@ def attestation_ref(
     ):
         raise ValueError(ATTESTATION_INVALID)
 
-    quote = receipt["quote"]
-    english, separator, ukrainian = quote.partition(" — ") if kind == "balla" else ("", "", quote)
-    witness = ukrainian if separator else quote
-    # Textbooks and dictionaries can print an alternative directly after a word,
-    # for example «Як тебе (вас) звати?». Keep the rest of the phrase adjacent.
-    alternate = r"[^\W\d_]+\s+\(([^\W\d_]+)\)"
-    witnesses = (re.sub(r"\s+\([^\W\d_]+\)", "", witness), re.sub(alternate, r"\1", witness))
-    if not any(sources.contains_evidence_form(witness, printed_headword(word["text"])) for witness in witnesses):
+    quote = " ".join(receipt["quote"].split())
+    form = printed_headword(word["text"])
+    if kind != "balla" and not any(sources.contains_evidence_form(text, form) for text in _printed_variants(quote)):
         raise ValueError(ATTESTATION_INVALID)
 
     if kind == "textbook":
@@ -86,19 +119,13 @@ def attestation_ref(
         ):
             raise ValueError(ATTESTATION_INVALID)
         if kind == "balla":
-            name, definition = row["word"], row["definition"]
-            if not isinstance(name, str) or not isinstance(definition, str):
+            expected_gloss = _balla_gloss(form, quote, row)
+            if expected_gloss is None or headword(receipt["gloss"]) != headword(expected_gloss):
                 raise ValueError(ATTESTATION_INVALID)
-            expected_gloss = english.replace("~", name) if separator else name
-            if headword(receipt["gloss"]) != headword(expected_gloss):
-                raise ValueError(ATTESTATION_INVALID)
-            # A headword translation must come before the first bilingual example.
-            # An example receipt instead pins both sides of the printed pair.
-            text = definition if separator else definition.partition(" — ")[0]
         else:
             text = row["text"]
-        if not isinstance(text, str) or " ".join(quote.split()) not in " ".join(text.split()):
-            raise ValueError(ATTESTATION_INVALID)
+            if not isinstance(text, str) or quote not in " ".join(text.split()):
+                raise ValueError(ATTESTATION_INVALID)
 
     if sources.row_digest(row) != receipt["row_sha256"]:
         raise ValueError(ATTESTATION_INVALID)

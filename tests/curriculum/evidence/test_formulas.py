@@ -130,6 +130,10 @@ def test_A2_no_alias_candidates_pending_and_pack_gate(api):
         "vts",
         "balla",
         "balla_example",
+        "balla_direct_longer",
+        "balla_example_longer",
+        "balla_english_truncated",
+        "balla_ukrainian_truncated",
         "dialogue",
         "missing",
         "wrong_formula",
@@ -144,7 +148,14 @@ def test_A2_no_alias_candidates_pending_and_pack_gate(api):
 def test_formula_gloss_or_binding_requires_attested_source_receipt(api, tmp_path, monkeypatch, case):
     word = formula(single=True)
     quote = "Привіт!"
-    example = "~ — Привіт!"
+    balla_definition, balla_quote, balla_gloss = {
+        "balla_example": ("~ — Добридень!, Привіт!", "~ — Добридень!, Привіт!", "hi"),
+        "balla_direct_longer": ("Привіт усім!", "Привіт", "hi"),
+        "balla_example_longer": ("~ all — Привіт усім!", "~ all — Привіт усім!", "hi all"),
+        "balla_english_truncated": ("say ~ — Привіт!", "~ — Привіт!", "hi"),
+        "balla_ukrainian_truncated": ("~ all — Привіт усім!", "~ all — Привіт", "hi all"),
+        "wrong_balla_gloss": (quote, quote, "bye"),
+    }.get(case, (quote, quote, "hi"))
     dialogue = "Добридень (Привіт)!"
     source = {"kind": "textbook", "file": "fixture", "chunk_id": "fixture-p1", "page": 1}
     with sqlite3.connect(api.sources_db) as db:
@@ -155,7 +166,7 @@ def test_formula_gloss_or_binding_requires_attested_source_receipt(api, tmp_path
             INSERT INTO textbook_sections VALUES (101,'fixture',1,'Fixture',1,1,1,1,'');
         """)
         db.execute("INSERT INTO slovnyk_me_entries VALUES (1,'vts',?,1,0,0,'reference')", (quote,))
-        db.execute("INSERT INTO balla_en_uk VALUES (1,'hi',?)", (example if case == "balla_example" else quote,))
+        db.execute("INSERT INTO balla_en_uk VALUES (1,'hi',?)", (balla_definition,))
         db.execute(
             "INSERT INTO textbooks VALUES (101,'fixture-p1','Fixture',?,'fixture',1,'',0,101,'','')", (dialogue,)
         )
@@ -227,23 +238,23 @@ def test_formula_gloss_or_binding_requires_attested_source_receipt(api, tmp_path
             pack="fixture",
             text_id="T-1",
         )
-    elif case in {"balla", "balla_example", "wrong_balla_gloss"}:
-        attestation.update(evidence_id="balla:1", row_sha256=sources.row_digest(balla), quote=balla["definition"])
+    elif case.startswith("balla") or case == "wrong_balla_gloss":
+        attestation.update(
+            evidence_id="balla:1", row_sha256=sources.row_digest(balla), quote=balla_quote, gloss=balla_gloss
+        )
     if case == "wrong_formula":
         attestation["quote"] = "Добрий день!"
     elif case == "wrong_row":
         attestation["evidence_id"] = "vts:2"
     elif case == "wrong_hash":
         attestation["row_sha256"] = "0" * 64
-    elif case == "wrong_balla_gloss":
-        attestation["gloss"] = "bye"
     elif case == "contrast_only":
         attestation["evidence_id"] = "sum11:1"
     packet = tmp_path / "attestation.json"
     packet.write_text(json.dumps(attestation), encoding="utf-8")
     args = ["a1", "--evidence-dir", str(tmp_path), "--word", word["id"], "--attestation", str(packet)]
     status = sense_cli.main(args, command="bind")
-    if case in {"wrong_formula", "wrong_row", "wrong_hash", "unlicensed", "wrong_balla_gloss", "contrast_only"}:
+    if case not in {"vts", "balla", "balla_example", "dialogue", "wrong_gloss"}:
         assert status == 1
         assert not (tmp_path / bindings.BINDINGS).exists()
         return
