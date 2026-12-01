@@ -276,16 +276,16 @@
         5
       ],
       "lesson_titles": [
-        "книжка",
-        "мій",
-        "їхній",
-        "його",
+        "Find the gender of familiar nouns",
+        "Say which things are mine or yours",
+        "Say which things belong to a group",
+        "Say which things are his or hers",
         "Return things to their owners"
       ],
       "scope": {
         "letters": 0,
         "grammar_points": 4,
-        "core_lemmas": 17
+        "core_lemmas": 27
       },
       "state": "planned",
       "previous_edition_href": "/a1-v1/things-have-gender/"

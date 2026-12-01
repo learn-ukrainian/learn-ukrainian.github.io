@@ -36,12 +36,14 @@
           },
           "workbook": {
             "by_type": {
+              "match-up": 1,
               "quiz": 1
             },
-            "total": 1
+            "total": 2
           }
         },
         "distinct_types": [
+          "match-up",
           "phrase-table",
           "quiz"
         ],
@@ -84,12 +86,14 @@
           },
           "workbook": {
             "by_type": {
+              "match-up": 1,
               "quiz": 1
             },
-            "total": 1
+            "total": 2
           }
         },
         "distinct_types": [
+          "match-up",
           "observe",
           "quiz"
         ],
@@ -125,13 +129,13 @@
         "quiz"
       ],
       "inline_activities": 4,
-      "largest_workbook_type": "quiz",
+      "largest_workbook_type": "match-up",
       "largest_workbook_type_share": 0.5,
-      "longest_same_type_workbook_run": 1,
-      "longest_same_type_workbook_run_type": "group-sort",
+      "longest_same_type_workbook_run": 2,
+      "longest_same_type_workbook_run_type": "match-up",
       "non_recap_lessons": 4,
       "non_recap_lessons_with_workbook": 4,
-      "workbook_activities": 4,
+      "workbook_activities": 6,
       "workbook_distinct_types": [
         "group-sort",
         "match-up",
@@ -152,14 +156,14 @@
     "curriculum/l2-uk-en/evidence/a1/things-have-gender.yaml.lock": "866f355a98705f993a2e4fb1cf6d7d3024a8233c77c4b622d85baac8b2a7294a",
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "ff1a22c4572d5a0b1668641c5c31c3e5e1fb63b899e7e6cde7a6a3a533a27457",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
-    "curriculum/l2-uk-en/lesson-plans/a1/_scope/things-have-gender.yaml": "f5c5e5e7035bcf35783e356fb894d720a1039f081304fe76548cac7e473e0ea0",
+    "curriculum/l2-uk-en/lesson-plans/a1/_scope/things-have-gender.yaml": "7de4e79b4fdcb8bfad6c95d805292622cac0d826f66ea34b777dc815db19f745",
     "curriculum/l2-uk-en/lesson-plans/a1/checkpoint-first-contact.yaml": "735bad7675c68ba8a9310d3ea01f6c95b86f94aa47c7e8d7d529df9c5b983ed0",
     "curriculum/l2-uk-en/lesson-plans/a1/first-conversations.yaml": "665a4508670674ddf0b3a825690ca33511a7e2ad93071f351d2a8f78c1199603",
     "curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml": "7fff0950d868daf93fe15d89b0ff10dd7b4f8f4bea71ab45f76e415d8a275002",
     "curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml": "a2f811c293f9ff88d42153525b3e64a3c57e6f5463cf7db82cbd7b4acaa2187c",
     "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "1af99c59d43c1cf2eaefcfaf5a94391179cffb5eef45c23854dca2e805ae69cc",
     "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "02e6ad53a2daada878da69e13e25439cde479e84d2bd530baf9f2025e3a2163f",
-    "curriculum/l2-uk-en/lesson-plans/a1/things-have-gender.yaml": "4a89405b7a6fd44accd45490d3267f09bf294a9513240475b161d59660a91148",
+    "curriculum/l2-uk-en/lesson-plans/a1/things-have-gender.yaml": "0cac79fd785dda5740f259088f7b7fabe2227d38243cb5c2f025729c8405634a",
     "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "426b52f742d8b3477213d60b33eca480dfce0f415ad4e19edccda3dee86efa4b",
     "docs/epics/fresh-build-a1-arc.md": "98fe11dfd67f439bd51f2f82183aa351ab5c6cfdb85006101da69865fbdb8454",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
@@ -190,9 +194,21 @@
       "lesson": null,
       "message": "no ASCII digits in the title or subtitle; digit quantities are not parsed — the plan review checks stated quantities against the scope sidecar (§2a)",
       "step": null
+    },
+    {
+      "code": "mechanical_rule_not_checked",
+      "lesson": null,
+      "message": "gate M5 was not checked: core word records carry no CEFR level: W-209",
+      "step": null
     }
   ],
   "notes": [
+    {
+      "code": "core_cefr_above_module",
+      "lesson": 2,
+      "message": "core lemma 'книга' (W-241) is A2 in the word store, 1 band above the module's level A1 (gate M5)",
+      "step": null
+    },
     {
       "code": "core_cefr_above_module",
       "lesson": 3,
@@ -206,9 +222,15 @@
       "step": null
     },
     {
+      "code": "core_cefr_above_module",
+      "lesson": 4,
+      "message": "core lemma 'гаманець' (W-228) is A2 in the word store, 1 band above the module's level A1 (gate M5)",
+      "step": null
+    },
+    {
       "code": "earlier_core_not_recycled",
       "lesson": null,
-      "message": "84 of 90 core records of earlier positions appear in no recycled list of this module: W-001 'я' (position 2), W-002 'ти' (position 2), W-007 'ви' (position 6), W-062 'ні' (position 2), W-074 'привіт' (position 2), W-076 'день' (position 2), W-081 'мама' (position 4), W-091 'Ніна' (position 3), W-093 'Іван' (position 3), W-096 'так' (position 2), W-101 'тато' (position 4), W-121 'їжа' (position 5), W-138 \"сім'я\" (position 4), W-158 'син' (position 4), W-183 'Україна' (position 5), W-184 'Київ' (position 5), W-188 'вишиванка' (position 5), W-189 'герб' (position 5), W-191 'калина' (position 5), W-192 'лелека' (position 5), W-193 'писанка' (position 5), W-194 'прапор' (position 5), W-195 'Канада' (position 3), W-196 'мова' (position 3), W-198 'українець' (position 5), W-199 'українка' (position 5), W-200 'вечір' (position 2), W-202 'дитина' (position 4), W-203 'кіт' (position 4), W-205 'родина' (position 4), W-206 'сестра' (position 4), W-210 'мати' (position 4), W-215 'юшка' (position 5), W-217 'дзвінок' (position 5), W-219 'жук' (position 5), W-220 'ніч' (position 2), W-222 'батько' (position 4), W-226 'студент' (position 3), W-227 'студентка' (position 3), W-229 'донька' (position 4), W-233 'чоловік' (position 4), W-234 'бабуся' (position 4), W-235 'дідусь' (position 4), W-236 'добре' (position 2), W-237 'ранок' (position 2), W-238 'чудово' (position 6), W-239 'брат' (position 4), W-240 'дружина' (position 4), W-242 'булава' (position 5), W-243 'викладач' (position 3), W-245 'лікар' (position 3), W-246 'лікарка' (position 3), W-247 'пес' (position 4), W-259 'айтівець' (position 3), W-260 'інженер' (position 3), W-261 'дизайнер' (position 3), W-273 'добраніч' (position 6), W-274 'па-па' (position 2), W-279 'як' (position 6), W-287 'Добрий день!' (position 2), W-288 'Доброго ранку!' (position 2), W-289 'Добрий вечір!' (position 2), W-290 'До побачення!' (position 2), W-291 'Будь ласка!' (position 2), W-292 'Дякую!' (position 2), W-293 'Вибачте!' (position 2), W-294 'Бувай!' (position 2), W-295 'Вітаю!' (position 2), W-296 'Мене звати...' (position 3), W-297 'Моє прізвище...' (position 3), W-298 'Як вас звати?' (position 3), W-301 'У мене є...' (position 4), W-303 'Так собі.' (position 6), W-304 'На жаль.' (position 6), W-305 'Дуже приємно!' (position 6), W-306 'Гарного дня!' (position 6), W-310 'київський' (position 5), W-311 'український' (position 5), W-312 'Аргентина' (position 3), W-313 'коханий' (position 4), W-314 'кохана' (position 4), W-318 'домашня тварина' (position 4), W-319 'домашній улюбленець' (position 4), W-320 'журналіст' (position 3) (#9487 C6)",
+      "message": "86 of 90 core records of earlier positions appear in no recycled list of this module: W-001 'я' (position 2), W-002 'ти' (position 2), W-007 'ви' (position 6), W-062 'ні' (position 2), W-074 'привіт' (position 2), W-076 'день' (position 2), W-081 'мама' (position 4), W-091 'Ніна' (position 3), W-093 'Іван' (position 3), W-096 'так' (position 2), W-101 'тато' (position 4), W-121 'їжа' (position 5), W-138 \"сім'я\" (position 4), W-158 'син' (position 4), W-183 'Україна' (position 5), W-184 'Київ' (position 5), W-188 'вишиванка' (position 5), W-189 'герб' (position 5), W-191 'калина' (position 5), W-192 'лелека' (position 5), W-193 'писанка' (position 5), W-194 'прапор' (position 5), W-195 'Канада' (position 3), W-196 'мова' (position 3), W-198 'українець' (position 5), W-199 'українка' (position 5), W-200 'вечір' (position 2), W-202 'дитина' (position 4), W-203 'кіт' (position 4), W-205 'родина' (position 4), W-206 'сестра' (position 4), W-210 'мати' (position 4), W-215 'юшка' (position 5), W-216 'ґудзик' (position 5), W-217 'дзвінок' (position 5), W-218 'дзеркало' (position 5), W-219 'жук' (position 5), W-220 'ніч' (position 2), W-222 'батько' (position 4), W-226 'студент' (position 3), W-227 'студентка' (position 3), W-229 'донька' (position 4), W-233 'чоловік' (position 4), W-234 'бабуся' (position 4), W-235 'дідусь' (position 4), W-236 'добре' (position 2), W-237 'ранок' (position 2), W-238 'чудово' (position 6), W-239 'брат' (position 4), W-240 'дружина' (position 4), W-242 'булава' (position 5), W-243 'викладач' (position 3), W-245 'лікар' (position 3), W-246 'лікарка' (position 3), W-247 'пес' (position 4), W-259 'айтівець' (position 3), W-260 'інженер' (position 3), W-261 'дизайнер' (position 3), W-273 'добраніч' (position 6), W-274 'па-па' (position 2), W-279 'як' (position 6), W-287 'Добрий день!' (position 2), W-288 'Доброго ранку!' (position 2), W-289 'Добрий вечір!' (position 2), W-290 'До побачення!' (position 2), W-291 'Будь ласка!' (position 2), W-292 'Дякую!' (position 2), W-293 'Вибачте!' (position 2), W-294 'Бувай!' (position 2), W-295 'Вітаю!' (position 2), W-296 'Мене звати...' (position 3), W-297 'Моє прізвище...' (position 3), W-298 'Як вас звати?' (position 3), W-301 'У мене є...' (position 4), W-303 'Так собі.' (position 6), W-304 'На жаль.' (position 6), W-305 'Дуже приємно!' (position 6), W-306 'Гарного дня!' (position 6), W-310 'київський' (position 5), W-311 'український' (position 5), W-312 'Аргентина' (position 3), W-313 'коханий' (position 4), W-314 'кохана' (position 4), W-318 'домашня тварина' (position 4), W-319 'домашній улюбленець' (position 4), W-320 'журналіст' (position 3) (#9487 C6)",
       "step": null
     },
     {
