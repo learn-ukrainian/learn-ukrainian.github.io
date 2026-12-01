@@ -919,7 +919,6 @@ class SpellingLedger:
             "paradigm_requested": int(par_req),
             "unknown_control_entries": int(unknown_ctrl),
             "register_size": reg_size_raw or "unknown",
-            "differing_groups": int(self.meta("differing_groups", "0") or "0"),
             "register_size_changes": int(self.meta("register_size_changes_count", "0") or "0"),
         }
 
@@ -1080,7 +1079,6 @@ def status_text(
         par_entry = w_counts["paradigm_from_entry"]
         par_req = w_counts["paradigm_requested"]
         unknown_ctrl = w_counts["unknown_control_entries"]
-        differing_groups = w_counts["differing_groups"]
         reg_changes = w_counts["register_size_changes"]
         reg_size = w_counts["register_size"]
 
@@ -1130,7 +1128,6 @@ def status_text(
             f"estimated_time_remaining_seconds={eta}",
             f"register_size={reg_size}",
             f"register_size_changes={reg_changes}",
-            f"differing_groups={differing_groups}",
             *_discrepancy_lines(ledger),
             f"complete={complete}",
             f"runner={runner_str}",
@@ -1263,14 +1260,8 @@ def _sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def _store_blob(conn: sqlite3.Connection, digest: str, body: bytes, content_type: str) -> None:
-    ulif_raw_cache.put(
-        digest,
-        body,
-        content_type,
-        _now_iso(),
-        path=ulif_raw_cache.cache_path(_db_path(conn)),
-    )
+def _store_blob(raw_cache: Path, digest: str, body: bytes, content_type: str) -> None:
+    ulif_raw_cache.put(digest, body, content_type, _now_iso(), path=raw_cache)
 
 
 def _retry_after_seconds(headers: Mapping[str, str], attempt: int) -> float:
@@ -1427,10 +1418,10 @@ def _image_click(control: str) -> dict[str, str]:
 
 
 class HomonymFetcher:
-    def __init__(self, client: PoliteClient, ledger: SpellingLedger, cache: sqlite3.Connection) -> None:
+    def __init__(self, client: PoliteClient, ledger: SpellingLedger, raw_cache: Path) -> None:
         self.client = client
         self.ledger = ledger
-        self.cache = cache
+        self.raw_cache = raw_cache
 
     def fetch(self, spelling: str) -> UnitOutcome:
         last: SessionInvalid | None = None
@@ -1557,9 +1548,8 @@ class HomonymFetcher:
         body = html.encode("utf-8")
         response_sha = _sha256(body)
         request_sha = _sha256(request)
-        _store_blob(self.cache, response_sha, body, "text/html; charset=utf-8")
-        _store_blob(self.cache, request_sha, request, "application/json")
-        self.cache.commit()
+        _store_blob(self.raw_cache, response_sha, body, "text/html; charset=utf-8")
+        _store_blob(self.raw_cache, request_sha, request, "application/json")
         self.ledger.record_response(
             spelling=spelling,
             role=role,
@@ -1602,8 +1592,8 @@ def _dedupe_register_rows(rows: Iterable[Mapping[str, Any]]) -> list[dict[str, A
     return ordered
 
 
-def _load_body(cache: sqlite3.Connection, digest: str) -> str:
-    body = ulif_raw_cache.get(digest, path=ulif_raw_cache.cache_path(_db_path(cache)))
+def _load_body(raw_cache: Path, digest: str) -> str:
+    body = ulif_raw_cache.get(digest, path=raw_cache)
     if body is None:
         raise RuntimeError(f"missing raw response {digest}")
     return body.decode("utf-8")
@@ -1772,9 +1762,14 @@ def _repair_mismatch_identity(ledger: SpellingLedger, cache: sqlite3.Connection,
 
 
 def parse_stored(ledger: SpellingLedger, cache: sqlite3.Connection, *, empty_headwords_only: bool = False) -> int:
-    """Parse one-mode stored bodies offline; reject mixed run/walk ledgers."""
+    """Parse one-mode stored bodies offline; reject mixed run/walk ledgers.
+
+    Only acquisition decides which groups are ``stored`` (eligible). Parse never
+    changes a group's state, so a discarded parse replays the same groups.
+    """
     from scripts.wiki.sources_db import store_ulif_dictua_entry
 
+    raw_cache = ulif_raw_cache.cache_path(_db_path(cache))
     mode = _ledger_data_mode(ledger)
     differing = 0
     mismatch_entries = 0
@@ -1847,14 +1842,14 @@ def parse_stored(ledger: SpellingLedger, cache: sqlite3.Connection, *, empty_hea
                 raise ValueError(f"affected group has no completed entries: {spelling}")
             continue
         for homonym_index, register_position, entry_sha in entries:
-            html = "" if empty_headwords_only else _load_body(cache, entry_sha)
+            html = "" if empty_headwords_only else _load_body(raw_cache, entry_sha)
             sections: dict[str, object] = {}
             raw: dict[str, str] = {}
             for tab in _tabs_for_entry_attempt(ledger, spelling, register_position, entry_sha):
                 kind = str(tab["tab_kind"])
                 if empty_headwords_only and kind != "paradigm":
                     continue
-                tab_html = _load_body(cache, str(tab["response_sha256"]))
+                tab_html = _load_body(raw_cache, str(tab["response_sha256"]))
                 raw[kind] = tab_html
                 if empty_headwords_only:
                     continue
@@ -1867,7 +1862,7 @@ def parse_stored(ledger: SpellingLedger, cache: sqlite3.Connection, *, empty_hea
                     if groups:
                         sections[kind] = groups
             if empty_headwords_only and "paradigm" not in raw:
-                html = _load_body(cache, entry_sha)
+                html = _load_body(raw_cache, entry_sha)
             parsed = _parse_cached_entry(
                 html,
                 raw,
@@ -1881,26 +1876,25 @@ def parse_stored(ledger: SpellingLedger, cache: sqlite3.Connection, *, empty_hea
             raw_sets.append(raw)
         _record_printed_numbers(ledger, spelling, parsed_rows)
         mismatch = _printed_number_mismatch(parsed_rows)
-        if mismatch is not None:
+        # Walk indexes follow the register, and printed numbering may restart
+        # across headword classes (#8465): such a group is written and the
+        # mismatch recorded. Otherwise a mismatch is reported and skipped
+        # without touching the group's state, so every replay skips it again.
+        keep_walk_mismatch = mismatch is not None and walk_mode and not empty_headwords_only
+        if mismatch is not None and not keep_walk_mismatch:
             mismatch_errors += 1
             register, printed = mismatch
-            row = ledger.conn.execute(
-                "SELECT entry_count, straddled_boundary FROM spellings WHERE spelling = ?",
-                (spelling,),
-            ).fetchone()
-            ledger.mark(
-                spelling,
-                "error",
-                entry_count=int(row["entry_count"]) if row is not None else len(parsed_rows),
-                straddled=bool(row["straddled_boundary"]) if row is not None else False,
-                error=(f"printed_number_mismatch register={list(register)} printed={list(printed)}"),
-            )
             if empty_headwords_only:
                 repaired = _repair_mismatch_identity(ledger, cache, spelling)
                 differing += bool(repaired)
                 entries_written += repaired
                 print(
                     f"residual: {spelling}: printed_number_mismatch register={list(register)} printed={list(printed)}"
+                )
+            else:
+                print(
+                    f"skipped: {spelling}: printed_number_mismatch register={list(register)} printed={list(printed)}",
+                    file=sys.stderr,
                 )
             continue
         if empty_headwords_only:
@@ -1910,6 +1904,8 @@ def parse_stored(ledger: SpellingLedger, cache: sqlite3.Connection, *, empty_hea
         else:
             differing += _write_group(cache, spelling, parsed_rows, section_sets, raw_sets, store_ulif_dictua_entry)
             entries_written += len(parsed_rows)
+            if keep_walk_mismatch and mismatch is not None:
+                ledger.record_printed_mismatch(spelling, *mismatch)
         if not empty_headwords_only:
             ledger.set_duplicate_content(spelling, _duplicate_content(parsed_rows))
     if not empty_headwords_only:
@@ -2069,7 +2065,7 @@ def prepare_database(db_path: Path) -> sqlite3.Connection:
     assert conn is not None
     if created:
         _ensure_private_file(db_path)
-    # The walk is the writer that needs concurrency: evidence readers pin one
+    # Parse is the writer that needs concurrency: evidence readers pin one
     # snapshot per session, which only WAL lets coexist with commits (#8527).
     # WAL is a persistent file property, so this is a no-op on an already-WAL
     # file and a loud failure when SQLite cannot honour it.
@@ -2081,7 +2077,7 @@ def prepare_database(db_path: Path) -> sqlite3.Connection:
     if mode != "wal":
         conn.close()
         raise RuntimeError(
-            f"{db_path} is in journal_mode={mode!r}, expected 'wal'; the walk must not "
+            f"{db_path} is in journal_mode={mode!r}, expected 'wal'; parse must not "
             "run in a mode where pinned readers block its commits"
         )
     return conn
@@ -2322,7 +2318,7 @@ class OperatorProgress:
 
 def _keep_walk(
     ledger: SpellingLedger,
-    cache: sqlite3.Connection,
+    raw_cache: Path,
     spelling: str,
     role: str,
     html: str,
@@ -2336,9 +2332,8 @@ def _keep_walk(
     body = html.encode("utf-8")
     response_sha = _sha256(body)
     request_sha = _sha256(request)
-    _store_blob(cache, response_sha, body, "text/html; charset=utf-8")
-    _store_blob(cache, request_sha, request, "application/json")
-    cache.commit()
+    _store_blob(raw_cache, response_sha, body, "text/html; charset=utf-8")
+    _store_blob(raw_cache, request_sha, request, "application/json")
     ledger.record_response(
         spelling=spelling,
         role=role,
@@ -2370,15 +2365,15 @@ def _keep_walk(
                 print(f"warning: register size changed on page {p_num}: {prior} -> {size}", file=sys.stderr, flush=True)
 
 
-def _commit_spelling_group(
-    ledger: SpellingLedger,
-    cache: sqlite3.Connection,
-    normalized_spelling: str,
-) -> int:
-    """Atomically persist a completed spelling group from walk ledger into cache."""
+def _assign_group_indexes(ledger: SpellingLedger, normalized_spelling: str) -> None:
+    """Index one completed walk group in register order and mark it ``stored``.
+
+    Acquisition only: ``stored`` means every response is in the raw cache.
+    ``parse`` alone writes the Sources store, so the walk never opens it.
+    """
     completed_rows = ledger.completed_rows_for_spelling(normalized_spelling)
     if not completed_rows:
-        return 0
+        return
 
     stored = ledger.conn.execute(
         "SELECT entry_count FROM spellings WHERE spelling = ? AND state = 'stored'",
@@ -2389,81 +2384,28 @@ def _commit_spelling_group(
         and int(stored[0]) == len(completed_rows)
         and all(row["homonym_index"] is not None for row in completed_rows)
     ):
-        return 0
-
-    parsed_rows: list[dict[str, Any]] = []
-    section_sets: list[dict[str, object]] = []
-    raw_sets: list[dict[str, str]] = []
+        return
 
     for homonym_index, r in enumerate(completed_rows, start=1):
         p_num = int(r["page_num"])
         r_idx = int(r["row_index"])
-        reg_pos = f"{p_num}:{r_idx}"
-
         ledger.conn.execute(
             "UPDATE register_rows SET homonym_index = ? WHERE page_num = ? AND row_index = ?",
             (homonym_index, p_num, r_idx),
         )
         ledger.conn.execute(
             "UPDATE responses SET homonym_index = ? WHERE spelling = ? AND register_position = ?",
-            (homonym_index, normalized_spelling, reg_pos),
+            (homonym_index, normalized_spelling, f"{p_num}:{r_idx}"),
         )
-
-        entry_html = _load_body(cache, str(r["entry_sha256"]))
-        sections: dict[str, object] = {}
-        raw: dict[str, str] = {}
-        for tab in _tabs_for_entry_attempt(ledger, normalized_spelling, reg_pos, str(r["entry_sha256"])):
-            kind = str(tab["tab_kind"])
-            tab_html = _load_body(cache, str(tab["response_sha256"]))
-            raw[kind] = tab_html
-            if kind == "paradigm":
-                paradigm = parse_ulif_paradigm(tab_html)
-                if paradigm is not None:
-                    sections["paradigm"] = paradigm
-            elif kind in {"synonyms", "antonyms", "phraseology"}:
-                groups = parse_ulif_relation_groups(tab_html, kind)
-                if groups:
-                    sections[kind] = groups
-
-        parsed = _parse_cached_entry(
-            entry_html,
-            raw,
-            spelling=normalized_spelling,
-            homonym_index=homonym_index,
-            register_position=reg_pos,
-            stressed_headword=str(r["stressed_headword"]),
-        )
-
-        parsed_rows.append(parsed)
-        section_sets.append(sections)
-        raw_sets.append(raw)
-
     ledger.conn.commit()
 
-    from scripts.wiki.sources_db import store_ulif_dictua_entry
-
-    differing = _write_group(cache, normalized_spelling, parsed_rows, section_sets, raw_sets, store_ulif_dictua_entry)
-    if differing > 0:
-        cur_diff = int(ledger.meta("differing_groups", "0") or "0")
-        ledger.set_meta("differing_groups", str(cur_diff + differing))
-
-    _record_printed_numbers(ledger, normalized_spelling, parsed_rows)
-    mismatch = _printed_number_mismatch(parsed_rows)
-    if mismatch is not None:
-        register, printed = mismatch
-        ledger.record_printed_mismatch(normalized_spelling, register, printed)
-
-    pages_seen = {int(r["page_num"]) for r in completed_rows}
-    straddled = len(pages_seen) > 1
-
+    straddled = len({int(r["page_num"]) for r in completed_rows}) > 1
     ledger.ensure(normalized_spelling)
-    ledger.mark(normalized_spelling, "stored", entry_count=len(parsed_rows), straddled=straddled)
-    ledger.set_duplicate_content(normalized_spelling, _duplicate_content(parsed_rows))
-    return differing
+    ledger.mark(normalized_spelling, "stored", entry_count=len(completed_rows), straddled=straddled)
 
 
-def _reconcile_unindexed_stored_groups(ledger: SpellingLedger, cache: sqlite3.Connection) -> None:
-    """Finish legacy groups that gained register rows after being stored."""
+def _reconcile_unindexed_stored_groups(ledger: SpellingLedger) -> None:
+    """Index legacy groups that gained register rows after being stored."""
     spellings = ledger.conn.execute(
         """SELECT DISTINCT r.normalized_spelling FROM register_rows r
            JOIN spellings s ON s.spelling = r.normalized_spelling
@@ -2471,7 +2413,7 @@ def _reconcile_unindexed_stored_groups(ledger: SpellingLedger, cache: sqlite3.Co
            ORDER BY r.normalized_spelling"""
     ).fetchall()
     for row in spellings:
-        _commit_spelling_group(ledger, cache, str(row[0]))
+        _assign_group_indexes(ledger, str(row[0]))
 
 
 def _print_start_banner(
@@ -2638,7 +2580,6 @@ def _print_walk_stop_summary(
             "entries_stored": 0,
             "spellings": 0,
             "multi_entry_spellings": 0,
-            "differing_groups": 0,
         }
     h = int(elapsed_seconds // 3600)
     m = int((elapsed_seconds % 3600) // 60)
@@ -2650,7 +2591,6 @@ def _print_walk_stop_summary(
     print(f"Entries stored:         {counts['entries_stored']}", file=sys.stderr)
     print(f"Spellings:              {counts['spellings']}", file=sys.stderr)
     print(f"Multi-entry spellings:  {counts['multi_entry_spellings']}", file=sys.stderr)
-    print(f"Differing groups:       {counts['differing_groups']}", file=sys.stderr)
     print(f"Requests in run:        {requests_in_process}", file=sys.stderr)
     print(f"Elapsed time:           {elapsed_str}", file=sys.stderr)
     print(f"Resume command:         {resume_cmd}", file=sys.stderr)
@@ -2749,7 +2689,6 @@ def run_fetch(
 
     lock: RunnerLock | None = None
     ledger: SpellingLedger | None = None
-    cache: sqlite3.Connection | None = None
     client: PoliteClient | None = None
 
     def _emit_fetch_progress() -> None:
@@ -2788,207 +2727,201 @@ def run_fetch(
             lock = RunnerLock(state_dir, break_stale=break_stale_lock, scanner=scanner)
             lock.acquire()
 
+            raw_cache = ulif_raw_cache.cache_path(db_path)
+            ledger = SpellingLedger(state_dir / "ledger.sqlite")
             try:
-                cache = prepare_database(db_path)
-            except RuntimeError as exc:
-                print(str(exc), file=sys.stderr)
-                return_code = EXIT_USAGE
-                stop_reason = f"database error: {exc}"
-            else:
-                ledger = SpellingLedger(state_dir / "ledger.sqlite")
+                existing_mode = _ledger_data_mode(ledger)
+                if existing_mode == "walk":
+                    raise ValueError("walk data in --state-dir; targeted run requires a separate state directory")
+            except ValueError as exc:
+                print(f"refusing to start: {exc}", file=sys.stderr)
+                return EXIT_USAGE
+            ledger.set_meta("mode", "run")
+            ledger.set_meta("delay_seconds", str(delay_seconds))
+            base_requests = int(ledger.meta("requests_made", "0") or "0")
+
+            raw_count = len(spellings)
+            normalized_list: list[str] = []
+            seen: set[str] = set()
+            dup_count = 0
+            for s in spellings:
+                key = normalize_ulif_spelling(s)
+                if not key:
+                    continue
+                if key in seen:
+                    dup_count += 1
+                    continue
+                seen.add(key)
+                normalized_list.append(key)
+            distinct_count = len(normalized_list)
+
+            for spelling in normalized_list:
+                ledger.ensure(spelling)
+
+            already_finished = 0
+            for spelling in normalized_list:
+                st = ledger.state_of(spelling)
+                if st in COMPLETE_STATES and not refetch:
+                    already_finished += 1
+            to_do = distinct_count - already_finished
+            if max_spellings is not None:
+                to_do = min(to_do, max_spellings)
+
+            register_size_str = ledger.meta("register_size", "") or "unknown"
+            _print_start_banner(
+                raw_count=raw_count,
+                distinct_count=distinct_count,
+                dup_count=dup_count,
+                already_finished=already_finished,
+                to_do=to_do,
+                delay_seconds=delay_seconds,
+                state_dir=state_dir,
+                db_path=db_path,
+                register_size=register_size_str,
+            )
+
+            def _on_request(req_in_proc: int) -> None:
+                if ledger is not None:
+                    with contextlib.suppress(Exception):
+                        ledger.set_requests_made(base_requests + req_in_proc)
+
+            client = PoliteClient(
+                transport or _requests_transport(declared_user_agent()),
+                delay_seconds=delay_seconds,
+                sleep=sleep,
+                clock=clock,
+                max_requests=max_requests,
+                heartbeat=on_heartbeat,
+                on_request=_on_request,
+            )
+            fetcher = HomonymFetcher(client, ledger, raw_cache)
+            consecutive_retries = 0
+            processed = 0
+
+            for spelling in normalized_list:
+                state = ledger.state_of(spelling)
+                if state in COMPLETE_STATES and not refetch:
+                    continue
+                if max_spellings is not None and processed >= max_spellings:
+                    stop_reason = "max spellings"
+                    break
+
+                unit_start_clock = clock()
+                unit_start_requests = client.requests_made
+                outcome: UnitOutcome | None = None
+                unit_state = ""
+
                 try:
-                    existing_mode = _ledger_data_mode(ledger)
-                    if existing_mode == "walk":
-                        raise ValueError("walk data in --state-dir; targeted run requires a separate state directory")
-                except ValueError as exc:
-                    print(f"refusing to start: {exc}", file=sys.stderr)
-                    return EXIT_USAGE
-                ledger.set_meta("mode", "run")
-                ledger.set_meta("delay_seconds", str(delay_seconds))
-                base_requests = int(ledger.meta("requests_made", "0") or "0")
-
-                raw_count = len(spellings)
-                normalized_list: list[str] = []
-                seen: set[str] = set()
-                dup_count = 0
-                for s in spellings:
-                    key = normalize_ulif_spelling(s)
-                    if not key:
-                        continue
-                    if key in seen:
-                        dup_count += 1
-                        continue
-                    seen.add(key)
-                    normalized_list.append(key)
-                distinct_count = len(normalized_list)
-
-                for spelling in normalized_list:
-                    ledger.ensure(spelling)
-
-                already_finished = 0
-                for spelling in normalized_list:
-                    st = ledger.state_of(spelling)
-                    if st in COMPLETE_STATES and not refetch:
-                        already_finished += 1
-                to_do = distinct_count - already_finished
-                if max_spellings is not None:
-                    to_do = min(to_do, max_spellings)
-
-                register_size_str = ledger.meta("register_size", "") or "unknown"
-                _print_start_banner(
-                    raw_count=raw_count,
-                    distinct_count=distinct_count,
-                    dup_count=dup_count,
-                    already_finished=already_finished,
-                    to_do=to_do,
-                    delay_seconds=delay_seconds,
-                    state_dir=state_dir,
-                    db_path=db_path,
-                    register_size=register_size_str,
-                )
-
-                def _on_request(req_in_proc: int) -> None:
-                    if ledger is not None:
-                        with contextlib.suppress(Exception):
-                            ledger.set_requests_made(base_requests + req_in_proc)
-
-                client = PoliteClient(
-                    transport or _requests_transport(declared_user_agent()),
-                    delay_seconds=delay_seconds,
-                    sleep=sleep,
-                    clock=clock,
-                    max_requests=max_requests,
-                    heartbeat=on_heartbeat,
-                    on_request=_on_request,
-                )
-                fetcher = HomonymFetcher(client, ledger, cache)
-                consecutive_retries = 0
-                processed = 0
-
-                for spelling in normalized_list:
-                    state = ledger.state_of(spelling)
-                    if state in COMPLETE_STATES and not refetch:
-                        continue
-                    if max_spellings is not None and processed >= max_spellings:
-                        stop_reason = "max spellings"
-                        break
-
-                    unit_start_clock = clock()
-                    unit_start_requests = client.requests_made
-                    outcome: UnitOutcome | None = None
-                    unit_state = ""
-
+                    if refetch and state in COMPLETE_STATES:
+                        _restore_pending(ledger, spelling)
                     try:
-                        if refetch and state in COMPLETE_STATES:
-                            _restore_pending(ledger, spelling)
-                        try:
-                            outcome = fetcher.fetch(spelling)
-                            unit_state = outcome.state
-                            ledger.mark(
-                                spelling,
-                                outcome.state,
-                                entry_count=outcome.entry_count,
-                                straddled=outcome.straddled,
-                            )
-                        except RequestCap:
-                            _restore_pending(ledger, spelling)
-                            stop_reason = "request cap"
-                            break
-                        except Forbidden:
-                            ledger.mark(spelling, "error", error="http_403")
-                            unit_state = "error"
-                            stop_reason = "HTTP 403"
-                            return_code = EXIT_FORBIDDEN
-                            print("stopping: HTTP 403 from ULIF", file=sys.stderr)
-                        except RequestExhausted as exc:
-                            unit_state = "retry_scheduled"
-                            ledger.mark(spelling, "retry_scheduled", error=exc.code)
-                        except SessionInvalid as exc:
-                            unit_state = "retry_scheduled"
-                            ledger.mark(spelling, "retry_scheduled", error=str(exc))
-                    except (KeyboardInterrupt, InterruptedByOperator):
-                        with contextlib.suppress(BaseException):
-                            _restore_pending(ledger, spelling)
-                        stop_reason = "interrupted by operator"
-                        return_code = EXIT_INTERRUPTED
-                        break
-                    except Exception as exc:
-                        with contextlib.suppress(BaseException):
-                            _restore_pending(ledger, spelling)
-                        stop_reason = str(exc)
-                        return_code = EXIT_INTERRUPTED
-                        print(f"interrupted on {spelling}: {exc}", file=sys.stderr)
-                        break
-
-                    if stop_reason == "request cap":
-                        break
-
-                    unit_wall = clock() - unit_start_clock
-                    process_wall_time += unit_wall
-                    process_units_finished += 1
-                    processed += 1
-
-                    if client.requests_made > 0:
-                        ledger.set_requests_made(base_requests + client.requests_made)
-
-                    cum_wall = float(ledger.meta("cumulative_wall_seconds", "0.0") or "0.0") + unit_wall
-                    cum_units = int(ledger.meta("cumulative_timed_units", "0") or "0") + 1
-                    ledger.set_meta("cumulative_wall_seconds", str(cum_wall))
-                    ledger.set_meta("cumulative_timed_units", str(cum_units))
-
-                    if not quiet:
-                        counts = ledger.counts()
-                        finished_total = (
-                            counts["stored"] + counts["absent_from_ulif"] + counts["retry_scheduled"] + counts["error"]
+                        outcome = fetcher.fetch(spelling)
+                        unit_state = outcome.state
+                        ledger.mark(
+                            spelling,
+                            outcome.state,
+                            entry_count=outcome.entry_count,
+                            straddled=outcome.straddled,
                         )
-                        total_planned = counts["spellings_total"]
-                        unit_req = client.requests_made - unit_start_requests
-                        tot_req = base_requests + client.requests_made
-                        if process_units_finished < 5:
-                            eta_s = "?"
+                    except RequestCap:
+                        _restore_pending(ledger, spelling)
+                        stop_reason = "request cap"
+                        break
+                    except Forbidden:
+                        ledger.mark(spelling, "error", error="http_403")
+                        unit_state = "error"
+                        stop_reason = "HTTP 403"
+                        return_code = EXIT_FORBIDDEN
+                        print("stopping: HTTP 403 from ULIF", file=sys.stderr)
+                    except RequestExhausted as exc:
+                        unit_state = "retry_scheduled"
+                        ledger.mark(spelling, "retry_scheduled", error=exc.code)
+                    except SessionInvalid as exc:
+                        unit_state = "retry_scheduled"
+                        ledger.mark(spelling, "retry_scheduled", error=str(exc))
+                except (KeyboardInterrupt, InterruptedByOperator):
+                    with contextlib.suppress(BaseException):
+                        _restore_pending(ledger, spelling)
+                    stop_reason = "interrupted by operator"
+                    return_code = EXIT_INTERRUPTED
+                    break
+                except Exception as exc:
+                    with contextlib.suppress(BaseException):
+                        _restore_pending(ledger, spelling)
+                    stop_reason = str(exc)
+                    return_code = EXIT_INTERRUPTED
+                    print(f"interrupted on {spelling}: {exc}", file=sys.stderr)
+                    break
+
+                if stop_reason == "request cap":
+                    break
+
+                unit_wall = clock() - unit_start_clock
+                process_wall_time += unit_wall
+                process_units_finished += 1
+                processed += 1
+
+                if client.requests_made > 0:
+                    ledger.set_requests_made(base_requests + client.requests_made)
+
+                cum_wall = float(ledger.meta("cumulative_wall_seconds", "0.0") or "0.0") + unit_wall
+                cum_units = int(ledger.meta("cumulative_timed_units", "0") or "0") + 1
+                ledger.set_meta("cumulative_wall_seconds", str(cum_wall))
+                ledger.set_meta("cumulative_timed_units", str(cum_units))
+
+                if not quiet:
+                    counts = ledger.counts()
+                    finished_total = (
+                        counts["stored"] + counts["absent_from_ulif"] + counts["retry_scheduled"] + counts["error"]
+                    )
+                    total_planned = counts["spellings_total"]
+                    unit_req = client.requests_made - unit_start_requests
+                    tot_req = base_requests + client.requests_made
+                    if process_units_finished < 5:
+                        eta_s = "?"
+                    else:
+                        rem_units = max(0, to_do - process_units_finished)
+                        if rem_units == 0:
+                            eta_s = "0:00:00"
                         else:
-                            rem_units = max(0, to_do - process_units_finished)
-                            if rem_units == 0:
-                                eta_s = "0:00:00"
-                            else:
-                                mean_w = process_wall_time / process_units_finished
-                                eta_sec = rem_units * mean_w
-                                eh = int(eta_sec // 3600)
-                                em = int((eta_sec % 3600) // 60)
-                                es = int(eta_sec % 60)
-                                eta_s = f"{eh}:{em:02d}:{es:02d}"
+                            mean_w = process_wall_time / process_units_finished
+                            eta_sec = rem_units * mean_w
+                            eh = int(eta_sec // 3600)
+                            em = int((eta_sec % 3600) // 60)
+                            es = int(eta_sec % 60)
+                            eta_s = f"{eh}:{em:02d}:{es:02d}"
 
-                        line = _format_progress_line(
-                            finished_count=finished_total,
-                            total_count=total_planned,
-                            state=unit_state,
-                            entry_count=outcome.entry_count if outcome else 0,
-                            req_count=unit_req,
-                            total_req=tot_req,
-                            err_count=counts["error"],
-                            retry_count=counts["retry_scheduled"],
-                            elapsed_seconds=clock() - start_time,
-                            eta_str=eta_s,
-                            spelling=spelling,
+                    line = _format_progress_line(
+                        finished_count=finished_total,
+                        total_count=total_planned,
+                        state=unit_state,
+                        entry_count=outcome.entry_count if outcome else 0,
+                        req_count=unit_req,
+                        total_req=tot_req,
+                        err_count=counts["error"],
+                        retry_count=counts["retry_scheduled"],
+                        elapsed_seconds=clock() - start_time,
+                        eta_str=eta_s,
+                        spelling=spelling,
+                    )
+                    print(line, file=sys.stderr, flush=True)
+                    on_heartbeat.note_progress()
+
+                if unit_state == "retry_scheduled":
+                    consecutive_retries += 1
+                    if consecutive_retries >= CONSECUTIVE_RETRY_STOP:
+                        stop_reason = "retry storm"
+                        return_code = EXIT_RETRY_STORM
+                        print(
+                            "stopping: three consecutive spellings ended retry_scheduled",
+                            file=sys.stderr,
                         )
-                        print(line, file=sys.stderr, flush=True)
-                        on_heartbeat.note_progress()
-
-                    if unit_state == "retry_scheduled":
-                        consecutive_retries += 1
-                        if consecutive_retries >= CONSECUTIVE_RETRY_STOP:
-                            stop_reason = "retry storm"
-                            return_code = EXIT_RETRY_STORM
-                            print(
-                                "stopping: three consecutive spellings ended retry_scheduled",
-                                file=sys.stderr,
-                            )
-                            break
-                    elif unit_state in COMPLETE_STATES:
-                        consecutive_retries = 0
-
-                    if return_code != EXIT_OK:
                         break
+                elif unit_state in COMPLETE_STATES:
+                    consecutive_retries = 0
+
+                if return_code != EXIT_OK:
+                    break
 
         except SystemExit as exc:
             stop_reason = str(exc)
@@ -3095,16 +3028,6 @@ def run_fetch(
             )
     finally:
         try:
-            if cache is not None:
-                with contextlib.suppress(Exception):
-                    cache.close()
-        except (KeyboardInterrupt, InterruptedByOperator):
-            return_code = EXIT_INTERRUPTED
-            with contextlib.suppress(Exception):
-                if cache is not None:
-                    cache.close()
-
-        try:
             if ledger is not None:
                 with contextlib.suppress(Exception):
                     ledger.close()
@@ -3135,7 +3058,7 @@ def run_fetch(
 def _fast_forward_to_page(
     client: PoliteClient,
     ledger: SpellingLedger,
-    cache: Any,
+    raw_cache: Path,
     seed_tokens: dict[str, str],
     start_headword: str,
     target_page: int,
@@ -3155,7 +3078,7 @@ def _fast_forward_to_page(
         extra=_image_click(SEARCH_BUTTON),
     )
     current_html, current_req = client.exchange("POST", search_fields)
-    _keep_walk(ledger, cache, "", f"tsearch:ff:1:{target_page}", current_html, current_req, current_page=1)
+    _keep_walk(ledger, raw_cache, "", f"tsearch:ff:1:{target_page}", current_html, current_req, current_page=1)
 
     for ff_page in range(1, target_page):
         tokens = _tokens(current_html)
@@ -3171,7 +3094,13 @@ def _fast_forward_to_page(
         )
         current_html, next_req = client.exchange("POST", next_fields)
         _keep_walk(
-            ledger, cache, "", f"page:ff:{ff_page + 1}:{target_page}", current_html, next_req, current_page=ff_page + 1
+            ledger,
+            raw_cache,
+            "",
+            f"page:ff:{ff_page + 1}:{target_page}",
+            current_html,
+            next_req,
+            current_page=ff_page + 1,
         )
         if not quiet and ((ff_page + 1) % 25 == 0 or (ff_page + 1) == target_page):
             print(
@@ -3571,7 +3500,7 @@ def _verify_first_unrecorded_page(ledger: SpellingLedger, rows: list[dict[str, A
 def _reseed_to_page(
     client: PoliteClient,
     ledger: SpellingLedger,
-    cache: sqlite3.Connection | None,
+    raw_cache: Path,
     *,
     target_page: int,
     start_headword: str,
@@ -3581,7 +3510,7 @@ def _reseed_to_page(
     """Fetch a fresh seed and navigate to target_page, raising SessionInvalid on network/validation errors
     or ResumeMismatchError if register boundaries do not match."""
     seed_html, seed_req = client.exchange("GET", None)
-    _keep_walk(ledger, cache, "", f"seed:{marker_prefix}:{target_page}", seed_html, seed_req)
+    _keep_walk(ledger, raw_cache, "", f"seed:{marker_prefix}:{target_page}", seed_html, seed_req)
     seed_tokens = _tokens(seed_html)
     if seed_tokens is None:
         raise SessionInvalid(f"{marker_prefix}_seed_missing_viewstate")
@@ -3614,7 +3543,7 @@ def _reseed_to_page(
         search_html, search_req = client.exchange("POST", search_fields)
         _keep_walk(
             ledger,
-            cache,
+            raw_cache,
             "",
             f"tsearch:{marker_prefix}:{target_page}",
             search_html,
@@ -3670,7 +3599,7 @@ def _reseed_to_page(
         ff_html, ff_rows = _fast_forward_to_page(
             client,
             ledger,
-            cache,
+            raw_cache,
             seed_tokens,
             start_headword,
             target_page,
@@ -3697,7 +3626,7 @@ def _reseed_to_page(
 def _process_walk_rows(
     client: PoliteClient,
     ledger: SpellingLedger,
-    cache: sqlite3.Connection,
+    raw_cache: Path,
     rows: list[dict[str, Any]],
     page_tokens: Mapping[str, str],
     positions: list[tuple[int, int] | None],
@@ -3714,7 +3643,7 @@ def _process_walk_rows(
         ex = existing_rows.get((row_page, r_idx))
         if ex is not None and str(ex["state"]) == "completed":
             if i < len(rows) - 1 and normalize_ulif_spelling(str(rows[i + 1]["unstressed"])) != r_norm:
-                _commit_spelling_group(ledger, cache, r_norm)
+                _assign_group_indexes(ledger, r_norm)
             continue
 
         entry_fields = _form_fields(
@@ -3727,7 +3656,7 @@ def _process_walk_rows(
         entry_sha = _sha256(entry_html.encode("utf-8"))
         _keep_walk(
             ledger,
-            cache,
+            raw_cache,
             r_norm,
             "entry",
             entry_html,
@@ -3764,7 +3693,7 @@ def _process_walk_rows(
                 tab_html, tab_req = client.exchange("POST", tab_fields)
                 _keep_walk(
                     ledger,
-                    cache,
+                    raw_cache,
                     r_norm,
                     "tab",
                     tab_html,
@@ -3792,7 +3721,7 @@ def _process_walk_rows(
                     tab_html, tab_req = client.exchange("POST", tab_fields)
                     _keep_walk(
                         ledger,
-                        cache,
+                        raw_cache,
                         r_norm,
                         "tab",
                         tab_html,
@@ -3812,13 +3741,13 @@ def _process_walk_rows(
         )
 
         if i < len(rows) - 1 and normalize_ulif_spelling(str(rows[i + 1]["unstressed"])) != r_norm:
-            _commit_spelling_group(ledger, cache, r_norm)
+            _assign_group_indexes(ledger, r_norm)
 
 
 def _walk_shifted_windows(
     client: PoliteClient,
     ledger: SpellingLedger,
-    cache: sqlite3.Connection,
+    raw_cache: Path,
     *,
     first_page: int,
     first_html: str,
@@ -3874,7 +3803,7 @@ def _walk_shifted_windows(
                     normalized_spelling=normalize_ulif_spelling(str(row["unstressed"])),
                 )
 
-            _process_walk_rows(client, ledger, cache, rows, tokens, positions)
+            _process_walk_rows(client, ledger, raw_cache, rows, tokens, positions)
 
             completed_here = sorted(
                 {
@@ -3899,7 +3828,7 @@ def _walk_shifted_windows(
                 probe_html, probe_request = client.exchange("POST", probe_fields)
                 _keep_walk(
                     ledger,
-                    cache,
+                    raw_cache,
                     "",
                     f"page:terminal-probe:{target_page}",
                     probe_html,
@@ -3978,7 +3907,7 @@ def _walk_shifted_windows(
 
             if not has_next:
                 if rows:
-                    _commit_spelling_group(ledger, cache, normalize_ulif_spelling(str(rows[-1]["unstressed"])))
+                    _assign_group_indexes(ledger, normalize_ulif_spelling(str(rows[-1]["unstressed"])))
                 assert register_size is not None
                 ledger.record_terminal(register_size)
                 return EXIT_OK, "finished", completed
@@ -3998,7 +3927,7 @@ def _walk_shifted_windows(
                 next_html, request = client.exchange("POST", next_fields)
                 _keep_walk(
                     ledger,
-                    cache,
+                    raw_cache,
                     "",
                     f"page:next:{target_page}",
                     next_html,
@@ -4021,7 +3950,7 @@ def _walk_shifted_windows(
             if normalize_ulif_spelling(str(rows[-1]["unstressed"])) != normalize_ulif_spelling(
                 str(first_new_row["unstressed"])
             ):
-                _commit_spelling_group(ledger, cache, normalize_ulif_spelling(str(rows[-1]["unstressed"])))
+                _assign_group_indexes(ledger, normalize_ulif_spelling(str(rows[-1]["unstressed"])))
             html = next_html
             start_global += advance
         except ResumeMismatchError as exc:
@@ -4038,7 +3967,7 @@ def _walk_shifted_windows(
                     html, _, offset = _reseed_to_page(
                         client,
                         ledger,
-                        cache,
+                        raw_cache,
                         target_page=target_page,
                         start_headword=start_headword,
                         quiet=quiet,
@@ -4127,7 +4056,6 @@ def run_walk(
 
     lock: RunnerLock | None = None
     ledger: SpellingLedger | None = None
-    cache: sqlite3.Connection | None = None
     client: PoliteClient | None = None
 
     def _emit_walk_progress() -> None:
@@ -4184,395 +4112,308 @@ def run_walk(
                     stop_reason = "ledger continuity error"
                     return EXIT_USAGE
 
+            raw_cache = ulif_raw_cache.cache_path(db_path)
+            ledger = SpellingLedger(state_dir / "ledger.sqlite")
             try:
-                cache = prepare_database(db_path)
-            except RuntimeError as exc:
-                print(str(exc), file=sys.stderr)
-                return_code = EXIT_USAGE
-                stop_reason = f"database error: {exc}"
-            else:
-                ledger = SpellingLedger(state_dir / "ledger.sqlite")
-                try:
-                    existing_mode = _ledger_data_mode(ledger)
-                    if existing_mode == "run":
-                        raise ValueError("targeted run data in --state-dir; walk requires a separate state directory")
-                except ValueError as exc:
-                    print(f"refusing to start: {exc}", file=sys.stderr)
-                    return EXIT_USAGE
-                ledger.set_meta("mode", "walk")
-                ledger.set_meta("delay_seconds", str(delay_seconds))
-                _reconcile_unindexed_stored_groups(ledger, cache)
-                base_requests = int(ledger.meta("requests_made", "0") or "0")
+                existing_mode = _ledger_data_mode(ledger)
+                if existing_mode == "run":
+                    raise ValueError("targeted run data in --state-dir; walk requires a separate state directory")
+            except ValueError as exc:
+                print(f"refusing to start: {exc}", file=sys.stderr)
+                return EXIT_USAGE
+            ledger.set_meta("mode", "walk")
+            ledger.set_meta("delay_seconds", str(delay_seconds))
+            _reconcile_unindexed_stored_groups(ledger)
+            base_requests = int(ledger.meta("requests_made", "0") or "0")
 
-                def _on_request(req_in_proc: int) -> None:
-                    if ledger is not None:
-                        with contextlib.suppress(Exception):
-                            ledger.set_requests_made(base_requests + req_in_proc)
+            def _on_request(req_in_proc: int) -> None:
+                if ledger is not None:
+                    with contextlib.suppress(Exception):
+                        ledger.set_requests_made(base_requests + req_in_proc)
 
-                client = PoliteClient(
-                    transport or _requests_transport(declared_user_agent()),
-                    delay_seconds=delay_seconds,
-                    sleep=sleep,
-                    clock=clock,
-                    max_requests=max_requests,
-                    heartbeat=on_heartbeat,
-                    on_request=_on_request,
+            client = PoliteClient(
+                transport or _requests_transport(declared_user_agent()),
+                delay_seconds=delay_seconds,
+                sleep=sleep,
+                clock=clock,
+                max_requests=max_requests,
+                heartbeat=on_heartbeat,
+                on_request=_on_request,
+            )
+
+            first_unfinished = ledger.first_unfinished_page()
+            is_resume = False
+            if first_unfinished is not None:
+                p_rec = ledger.get_page(first_unfinished)
+                has_boundaries = bool(
+                    p_rec and p_rec["start_headword"] and p_rec["end_headword"] and (p_rec["row_count"] or 0) > 0
                 )
-
-                first_unfinished = ledger.first_unfinished_page()
-                is_resume = False
-                if first_unfinished is not None:
-                    p_rec = ledger.get_page(first_unfinished)
-                    has_boundaries = bool(
-                        p_rec and p_rec["start_headword"] and p_rec["end_headword"] and (p_rec["row_count"] or 0) > 0
-                    )
-                    if first_unfinished == 1 and not has_boundaries:
-                        is_resume = False
-                        start_page = 1
-                    else:
-                        is_resume = True
-                        start_page = first_unfinished
-                else:
-                    completed_count = ledger.conn.execute(
-                        "SELECT COUNT(*) FROM register_pages WHERE state = 'completed'"
-                    ).fetchone()[0]
-                    if completed_count > 0:
-                        _print_walk_start_banner(
-                            start_page=completed_count,
-                            pages_done=completed_count,
-                            pages_total=completed_count,
-                            to_do_pages=0,
-                            delay_seconds=delay_seconds,
-                            state_dir=state_dir,
-                            db_path=db_path,
-                            register_size=ledger.meta("register_size", "") or "unknown",
-                        )
-                        _print_walk_stop_summary(
-                            reason="all pages already completed",
-                            ledger=ledger,
-                            requests_in_process=0,
-                            elapsed_seconds=0.0,
-                            resume_cmd=resolved_resume_cmd,
-                        )
-                        return EXIT_OK
+                if first_unfinished == 1 and not has_boundaries:
+                    is_resume = False
                     start_page = 1
+                else:
+                    is_resume = True
+                    start_page = first_unfinished
+            else:
+                completed_count = ledger.conn.execute(
+                    "SELECT COUNT(*) FROM register_pages WHERE state = 'completed'"
+                ).fetchone()[0]
+                if completed_count > 0:
+                    _print_walk_start_banner(
+                        start_page=completed_count,
+                        pages_done=completed_count,
+                        pages_total=completed_count,
+                        to_do_pages=0,
+                        delay_seconds=delay_seconds,
+                        state_dir=state_dir,
+                        db_path=db_path,
+                        register_size=ledger.meta("register_size", "") or "unknown",
+                    )
+                    _print_walk_stop_summary(
+                        reason="all pages already completed",
+                        ledger=ledger,
+                        requests_in_process=0,
+                        elapsed_seconds=0.0,
+                        resume_cmd=resolved_resume_cmd,
+                    )
+                    return EXIT_OK
+                start_page = 1
 
-                current_page_html = ""
-                resume_offset = 0
-                if is_resume:
-                    for resume_attempt in range(MAX_UNIT_RESEEDS):
-                        try:
-                            current_page_html, landed_rows, resume_offset = _reseed_to_page(
-                                client,
-                                ledger,
-                                cache,
-                                target_page=start_page,
-                                start_headword=start_headword,
-                                quiet=quiet,
-                                marker_prefix="resume",
-                            )
-                            break
-                        except ResumeMismatchError as exc:
-                            ledger.mark_page(start_page, "error", error="resume_mismatch")
+            current_page_html = ""
+            resume_offset = 0
+            if is_resume:
+                for resume_attempt in range(MAX_UNIT_RESEEDS):
+                    try:
+                        current_page_html, landed_rows, resume_offset = _reseed_to_page(
+                            client,
+                            ledger,
+                            raw_cache,
+                            target_page=start_page,
+                            start_headword=start_headword,
+                            quiet=quiet,
+                            marker_prefix="resume",
+                        )
+                        break
+                    except ResumeMismatchError as exc:
+                        ledger.mark_page(start_page, "error", error="resume_mismatch")
+                        print(
+                            f"stopping: resume_mismatch on page {start_page} ({exc})",
+                            file=sys.stderr,
+                        )
+                        stop_reason = "resume_mismatch"
+                        return_code = EXIT_USAGE
+                        break
+                    except SessionInvalid as exc:
+                        if resume_attempt == MAX_UNIT_RESEEDS - 1:
+                            ledger.mark_page(start_page, "retry_scheduled", error=str(exc))
                             print(
-                                f"stopping: resume_mismatch on page {start_page} ({exc})",
+                                f"stopping: startup resume for page {start_page} ended retry_scheduled after {MAX_UNIT_RESEEDS} attempts ({exc})",
                                 file=sys.stderr,
                             )
-                            stop_reason = "resume_mismatch"
-                            return_code = EXIT_USAGE
+                            stop_reason = f"page {start_page} exhausted retries"
+                            return_code = EXIT_RETRY_STORM
                             break
-                        except SessionInvalid as exc:
-                            if resume_attempt == MAX_UNIT_RESEEDS - 1:
-                                ledger.mark_page(start_page, "retry_scheduled", error=str(exc))
-                                print(
-                                    f"stopping: startup resume for page {start_page} ended retry_scheduled after {MAX_UNIT_RESEEDS} attempts ({exc})",
-                                    file=sys.stderr,
-                                )
-                                stop_reason = f"page {start_page} exhausted retries"
-                                return_code = EXIT_RETRY_STORM
-                                break
-                            continue
-                else:
-                    for start_attempt in range(MAX_UNIT_RESEEDS):
-                        try:
-                            seed_html, seed_req = client.exchange("GET", None)
-                            _keep_walk(ledger, cache, "", f"seed:start:{start_attempt}", seed_html, seed_req)
-                            seed_tokens = _tokens(seed_html)
-                            if seed_tokens is None:
-                                raise SessionInvalid("seed_missing_viewstate")
-                            search_fields = _form_fields(
-                                seed_tokens,
-                                spelling=start_headword,
-                                extra=_image_click(SEARCH_BUTTON),
-                            )
-                            page_html, page_req = client.exchange("POST", search_fields)
-                            _keep_walk(ledger, cache, "", "tsearch:start", page_html, page_req, current_page=1)
-                            landed_rows = parse_register_list(page_html)
-                            if not landed_rows:
-                                raise SessionInvalid("start_missing_register")
-                            start_page = 1
-                            current_page_html = page_html
-                            reg_sz = _register_size(page_html)
-                            ledger.ensure_page(
+                        continue
+            else:
+                for start_attempt in range(MAX_UNIT_RESEEDS):
+                    try:
+                        seed_html, seed_req = client.exchange("GET", None)
+                        _keep_walk(ledger, raw_cache, "", f"seed:start:{start_attempt}", seed_html, seed_req)
+                        seed_tokens = _tokens(seed_html)
+                        if seed_tokens is None:
+                            raise SessionInvalid("seed_missing_viewstate")
+                        search_fields = _form_fields(
+                            seed_tokens,
+                            spelling=start_headword,
+                            extra=_image_click(SEARCH_BUTTON),
+                        )
+                        page_html, page_req = client.exchange("POST", search_fields)
+                        _keep_walk(ledger, raw_cache, "", "tsearch:start", page_html, page_req, current_page=1)
+                        landed_rows = parse_register_list(page_html)
+                        if not landed_rows:
+                            raise SessionInvalid("start_missing_register")
+                        start_page = 1
+                        current_page_html = page_html
+                        reg_sz = _register_size(page_html)
+                        ledger.ensure_page(
+                            1,
+                            start_headword=landed_rows[0]["stressed"],
+                            end_headword=landed_rows[-1]["stressed"],
+                            row_count=len(landed_rows),
+                            register_size=reg_sz,
+                        )
+                        for r in landed_rows:
+                            ledger.ensure_row(
                                 1,
-                                start_headword=landed_rows[0]["stressed"],
-                                end_headword=landed_rows[-1]["stressed"],
-                                row_count=len(landed_rows),
-                                register_size=reg_sz,
+                                int(r["row_index"]),
+                                select_arg=str(r["select"]),
+                                stressed_headword=str(r["stressed"]),
+                                normalized_spelling=normalize_ulif_spelling(str(r["unstressed"])),
                             )
-                            for r in landed_rows:
+                        break
+                    except SessionInvalid as exc:
+                        if start_attempt == MAX_UNIT_RESEEDS - 1:
+                            ledger.ensure_page(1, start_headword="", end_headword="", row_count=0)
+                            ledger.mark_page(1, "retry_scheduled", error=str(exc))
+                            print(
+                                f"stopping: startup on page 1 ended retry_scheduled after {MAX_UNIT_RESEEDS} attempts ({exc})",
+                                file=sys.stderr,
+                            )
+                            stop_reason = "page 1 exhausted retries"
+                            return_code = EXIT_RETRY_STORM
+                            break
+                        continue
+
+            w_counts = ledger.walk_counts()
+            pages_done = w_counts["pages_done"]
+            pages_total = w_counts["pages_total"]
+            to_do_pages = max(0, pages_total - pages_done) if pages_total else 0
+            if max_pages is not None:
+                to_do_pages = min(to_do_pages, max_pages)
+
+            _print_walk_start_banner(
+                start_page=start_page,
+                pages_done=pages_done,
+                pages_total=pages_total,
+                to_do_pages=to_do_pages,
+                delay_seconds=delay_seconds,
+                state_dir=state_dir,
+                db_path=db_path,
+                register_size=ledger.meta("register_size", "") or "unknown",
+            )
+
+            if return_code == EXIT_OK:
+                current_page = start_page
+                consecutive_retries = 0
+
+                if resume_offset:
+                    return_code, stop_reason, process_pages_finished = _walk_shifted_windows(
+                        client,
+                        ledger,
+                        raw_cache,
+                        first_page=start_page,
+                        first_html=current_page_html,
+                        offset=resume_offset,
+                        start_headword=start_headword,
+                        max_pages=max_pages,
+                        quiet=quiet,
+                        base_requests=base_requests,
+                        started_at=start_time,
+                        clock=clock,
+                    )
+
+                while not resume_offset:
+                    if max_pages is not None and process_pages_finished >= max_pages:
+                        stop_reason = "max pages"
+                        break
+
+                    page_start_clock = clock()
+                    page_start_reqs = client.requests_made
+                    page_success = False
+
+                    for page_attempt in range(MAX_UNIT_RESEEDS):
+                        try:
+                            if page_attempt > 0:
+                                current_page_html, rows, reseed_offset = _reseed_to_page(
+                                    client,
+                                    ledger,
+                                    raw_cache,
+                                    target_page=current_page,
+                                    start_headword=start_headword,
+                                    quiet=quiet,
+                                    marker_prefix="reseed",
+                                )
+                                if reseed_offset:
+                                    return_code, stop_reason, shifted_pages = _walk_shifted_windows(
+                                        client,
+                                        ledger,
+                                        raw_cache,
+                                        first_page=current_page,
+                                        first_html=current_page_html,
+                                        offset=reseed_offset,
+                                        start_headword=start_headword,
+                                        max_pages=None if max_pages is None else max_pages - process_pages_finished,
+                                        quiet=quiet,
+                                        base_requests=base_requests,
+                                        started_at=start_time,
+                                        clock=clock,
+                                    )
+                                    process_pages_finished += shifted_pages
+                                    resume_offset = reseed_offset
+                                    break
+                            else:
+                                rows = parse_register_list(current_page_html)
+                                if not rows:
+                                    raise SessionInvalid(f"page_{current_page}_empty")
+
+                            page_tokens = _tokens(current_page_html)
+                            if page_tokens is None or _validation_failure(current_page_html):
+                                raise SessionInvalid(f"page_{current_page}_viewstate")
+
+                            ledger.ensure_page(
+                                current_page,
+                                start_headword=rows[0]["stressed"],
+                                end_headword=rows[-1]["stressed"],
+                                row_count=len(rows),
+                                register_size=_register_size(current_page_html),
+                            )
+                            for r in rows:
                                 ledger.ensure_row(
-                                    1,
+                                    current_page,
                                     int(r["row_index"]),
                                     select_arg=str(r["select"]),
                                     stressed_headword=str(r["stressed"]),
                                     normalized_spelling=normalize_ulif_spelling(str(r["unstressed"])),
                                 )
+
+                            _process_walk_rows(
+                                client,
+                                ledger,
+                                raw_cache,
+                                rows,
+                                page_tokens,
+                                [(current_page, int(r["row_index"])) for r in rows],
+                            )
+
+                            page_success = True
+                            break
+                        except ResumeMismatchError as exc:
+                            ledger.mark_page(current_page, "error", error="resume_mismatch")
+                            stop_reason = "resume_mismatch"
+                            return_code = EXIT_USAGE
+                            print(
+                                f"stopping: resume_mismatch on page {current_page} ({exc})",
+                                file=sys.stderr,
+                            )
                             break
                         except SessionInvalid as exc:
-                            if start_attempt == MAX_UNIT_RESEEDS - 1:
-                                ledger.ensure_page(1, start_headword="", end_headword="", row_count=0)
-                                ledger.mark_page(1, "retry_scheduled", error=str(exc))
-                                print(
-                                    f"stopping: startup on page 1 ended retry_scheduled after {MAX_UNIT_RESEEDS} attempts ({exc})",
-                                    file=sys.stderr,
-                                )
-                                stop_reason = "page 1 exhausted retries"
-                                return_code = EXIT_RETRY_STORM
+                            consecutive_retries += 1
+                            if page_attempt == MAX_UNIT_RESEEDS - 1:
+                                ledger.mark_page(current_page, "retry_scheduled", error=str(exc))
                                 break
                             continue
 
-                w_counts = ledger.walk_counts()
-                pages_done = w_counts["pages_done"]
-                pages_total = w_counts["pages_total"]
-                to_do_pages = max(0, pages_total - pages_done) if pages_total else 0
-                if max_pages is not None:
-                    to_do_pages = min(to_do_pages, max_pages)
+                    if resume_offset or return_code != EXIT_OK or stop_reason == "resume_mismatch":
+                        break
 
-                _print_walk_start_banner(
-                    start_page=start_page,
-                    pages_done=pages_done,
-                    pages_total=pages_total,
-                    to_do_pages=to_do_pages,
-                    delay_seconds=delay_seconds,
-                    state_dir=state_dir,
-                    db_path=db_path,
-                    register_size=ledger.meta("register_size", "") or "unknown",
-                )
+                    if not page_success:
+                        stop_reason = f"page {current_page} exhausted retries"
+                        return_code = EXIT_RETRY_STORM
+                        print(
+                            f"stopping: page {current_page} ended retry_scheduled after {MAX_UNIT_RESEEDS} attempts",
+                            file=sys.stderr,
+                        )
+                        break
 
-                if return_code == EXIT_OK:
-                    current_page = start_page
                     consecutive_retries = 0
 
-                    if resume_offset:
-                        return_code, stop_reason, process_pages_finished = _walk_shifted_windows(
-                            client,
-                            ledger,
-                            cache,
-                            first_page=start_page,
-                            first_html=current_page_html,
-                            offset=resume_offset,
-                            start_headword=start_headword,
-                            max_pages=max_pages,
-                            quiet=quiet,
-                            base_requests=base_requests,
-                            started_at=start_time,
-                            clock=clock,
-                        )
-
-                    while not resume_offset:
-                        if max_pages is not None and process_pages_finished >= max_pages:
-                            stop_reason = "max pages"
-                            break
-
-                        page_start_clock = clock()
-                        page_start_reqs = client.requests_made
-                        page_success = False
-
-                        for page_attempt in range(MAX_UNIT_RESEEDS):
-                            try:
-                                if page_attempt > 0:
-                                    current_page_html, rows, reseed_offset = _reseed_to_page(
-                                        client,
-                                        ledger,
-                                        cache,
-                                        target_page=current_page,
-                                        start_headword=start_headword,
-                                        quiet=quiet,
-                                        marker_prefix="reseed",
-                                    )
-                                    if reseed_offset:
-                                        return_code, stop_reason, shifted_pages = _walk_shifted_windows(
-                                            client,
-                                            ledger,
-                                            cache,
-                                            first_page=current_page,
-                                            first_html=current_page_html,
-                                            offset=reseed_offset,
-                                            start_headword=start_headword,
-                                            max_pages=None if max_pages is None else max_pages - process_pages_finished,
-                                            quiet=quiet,
-                                            base_requests=base_requests,
-                                            started_at=start_time,
-                                            clock=clock,
-                                        )
-                                        process_pages_finished += shifted_pages
-                                        resume_offset = reseed_offset
-                                        break
-                                else:
-                                    rows = parse_register_list(current_page_html)
-                                    if not rows:
-                                        raise SessionInvalid(f"page_{current_page}_empty")
-
-                                page_tokens = _tokens(current_page_html)
-                                if page_tokens is None or _validation_failure(current_page_html):
-                                    raise SessionInvalid(f"page_{current_page}_viewstate")
-
-                                ledger.ensure_page(
-                                    current_page,
-                                    start_headword=rows[0]["stressed"],
-                                    end_headword=rows[-1]["stressed"],
-                                    row_count=len(rows),
-                                    register_size=_register_size(current_page_html),
-                                )
-                                for r in rows:
-                                    ledger.ensure_row(
-                                        current_page,
-                                        int(r["row_index"]),
-                                        select_arg=str(r["select"]),
-                                        stressed_headword=str(r["stressed"]),
-                                        normalized_spelling=normalize_ulif_spelling(str(r["unstressed"])),
-                                    )
-
-                                _process_walk_rows(
-                                    client,
-                                    ledger,
-                                    cache,
-                                    rows,
-                                    page_tokens,
-                                    [(current_page, int(r["row_index"])) for r in rows],
-                                )
-
-                                page_success = True
-                                break
-                            except ResumeMismatchError as exc:
-                                ledger.mark_page(current_page, "error", error="resume_mismatch")
-                                stop_reason = "resume_mismatch"
-                                return_code = EXIT_USAGE
-                                print(
-                                    f"stopping: resume_mismatch on page {current_page} ({exc})",
-                                    file=sys.stderr,
-                                )
-                                break
-                            except SessionInvalid as exc:
-                                consecutive_retries += 1
-                                if page_attempt == MAX_UNIT_RESEEDS - 1:
-                                    ledger.mark_page(current_page, "retry_scheduled", error=str(exc))
-                                    break
-                                continue
-
-                        if resume_offset or return_code != EXIT_OK or stop_reason == "resume_mismatch":
-                            break
-
-                        if not page_success:
-                            stop_reason = f"page {current_page} exhausted retries"
-                            return_code = EXIT_RETRY_STORM
-                            print(
-                                f"stopping: page {current_page} ended retry_scheduled after {MAX_UNIT_RESEEDS} attempts",
-                                file=sys.stderr,
-                            )
-                            break
-
-                        consecutive_retries = 0
-
-                        if not _has_control(current_page_html, PAGE_BUTTONS["next"]):
-                            printed_size = _register_size(current_page_html)
-                            if printed_size is None:
-                                raise SessionInvalid(f"page_{current_page}_unknown_register_size")
-                            _commit_spelling_group(ledger, cache, normalize_ulif_spelling(str(rows[-1]["unstressed"])))
-                            ledger.mark_page(current_page, "completed")
-                            ledger.record_terminal(printed_size)
-                            process_pages_finished += 1
-                            page_wall = clock() - page_start_clock
-                            process_wall_time += page_wall
-
-                            cum_wall = float(ledger.meta("cumulative_page_wall_seconds", "0.0") or "0.0") + page_wall
-                            cum_pages = int(ledger.meta("cumulative_timed_pages", "0") or "0") + 1
-                            ledger.set_meta("cumulative_page_wall_seconds", str(cum_wall))
-                            ledger.set_meta("cumulative_timed_pages", str(cum_pages))
-
-                            if not quiet:
-                                w_cnt = ledger.walk_counts()
-                                p_done = w_cnt["pages_done"]
-                                p_total = w_cnt["pages_total"]
-                                pg_req = client.requests_made - page_start_reqs
-                                tot_req = base_requests + client.requests_made
-                                line = _format_walk_progress_line(
-                                    pages_done=p_done,
-                                    pages_total=p_total,
-                                    entries_stored=w_cnt["entries_stored"],
-                                    page_req=pg_req,
-                                    total_req=tot_req,
-                                    err_count=consecutive_retries,
-                                    retry_count=0,
-                                    elapsed_seconds=clock() - start_time,
-                                    eta_str="0:00:00",
-                                    page_num=current_page,
-                                )
-                                print(line, file=sys.stderr, flush=True)
-                                on_heartbeat.note_progress()
-
-                            stop_reason = "finished"
-                            break
-
-                        next_fields = _form_fields(
-                            page_tokens,
-                            spelling=str(rows[-1]["unstressed"]),
-                            extra=_image_click(PAGE_BUTTONS["next"]),
-                        )
-                        next_html, next_req = client.exchange("POST", next_fields)
-                        _keep_walk(
-                            ledger,
-                            cache,
-                            "",
-                            f"page:next:{current_page + 1}",
-                            next_html,
-                            next_req,
-                            current_page=current_page + 1,
-                        )
-                        next_rows = parse_register_list(next_html)
-                        if not next_rows or _tokens(next_html) is None or _validation_failure(next_html):
-                            ledger.mark_page(current_page, "retry_scheduled", error="invalid_next_page")
-                            print(
-                                f"stopping: page transition from page {current_page} returned invalid next page register",
-                                file=sys.stderr,
-                            )
-                            stop_reason = "invalid_next_page"
-                            return_code = EXIT_USAGE
-                            break
-
-                        ledger.ensure_page(
-                            current_page + 1,
-                            start_headword=next_rows[0]["stressed"],
-                            end_headword=next_rows[-1]["stressed"],
-                            row_count=len(next_rows),
-                            register_size=_register_size(next_html),
-                        )
-                        for nr in next_rows:
-                            ledger.ensure_row(
-                                current_page + 1,
-                                int(nr["row_index"]),
-                                select_arg=str(nr["select"]),
-                                stressed_headword=str(nr["stressed"]),
-                                normalized_spelling=normalize_ulif_spelling(str(nr["unstressed"])),
-                            )
-
-                        last_norm = normalize_ulif_spelling(str(rows[-1]["unstressed"]))
-                        next_norm = normalize_ulif_spelling(str(next_rows[0]["unstressed"]))
-                        if last_norm != next_norm:
-                            _commit_spelling_group(ledger, cache, last_norm)
-
+                    if not _has_control(current_page_html, PAGE_BUTTONS["next"]):
+                        printed_size = _register_size(current_page_html)
+                        if printed_size is None:
+                            raise SessionInvalid(f"page_{current_page}_unknown_register_size")
+                        _assign_group_indexes(ledger, normalize_ulif_spelling(str(rows[-1]["unstressed"])))
                         ledger.mark_page(current_page, "completed")
+                        ledger.record_terminal(printed_size)
                         process_pages_finished += 1
                         page_wall = clock() - page_start_clock
                         process_wall_time += page_wall
@@ -4588,20 +4429,6 @@ def run_walk(
                             p_total = w_cnt["pages_total"]
                             pg_req = client.requests_made - page_start_reqs
                             tot_req = base_requests + client.requests_made
-                            if process_pages_finished < 5:
-                                eta_s = "?"
-                            else:
-                                rem_p = max(0, p_total - p_done)
-                                if rem_p == 0:
-                                    eta_s = "0:00:00"
-                                else:
-                                    mean_w = process_wall_time / process_pages_finished
-                                    eta_sec = rem_p * mean_w
-                                    eh = int(eta_sec // 3600)
-                                    em = int((eta_sec % 3600) // 60)
-                                    es = int(eta_sec % 60)
-                                    eta_s = f"{eh}:{em:02d}:{es:02d}"
-
                             line = _format_walk_progress_line(
                                 pages_done=p_done,
                                 pages_total=p_total,
@@ -4611,14 +4438,109 @@ def run_walk(
                                 err_count=consecutive_retries,
                                 retry_count=0,
                                 elapsed_seconds=clock() - start_time,
-                                eta_str=eta_s,
+                                eta_str="0:00:00",
                                 page_num=current_page,
                             )
                             print(line, file=sys.stderr, flush=True)
                             on_heartbeat.note_progress()
 
-                        current_page += 1
-                        current_page_html = next_html
+                        stop_reason = "finished"
+                        break
+
+                    next_fields = _form_fields(
+                        page_tokens,
+                        spelling=str(rows[-1]["unstressed"]),
+                        extra=_image_click(PAGE_BUTTONS["next"]),
+                    )
+                    next_html, next_req = client.exchange("POST", next_fields)
+                    _keep_walk(
+                        ledger,
+                        raw_cache,
+                        "",
+                        f"page:next:{current_page + 1}",
+                        next_html,
+                        next_req,
+                        current_page=current_page + 1,
+                    )
+                    next_rows = parse_register_list(next_html)
+                    if not next_rows or _tokens(next_html) is None or _validation_failure(next_html):
+                        ledger.mark_page(current_page, "retry_scheduled", error="invalid_next_page")
+                        print(
+                            f"stopping: page transition from page {current_page} returned invalid next page register",
+                            file=sys.stderr,
+                        )
+                        stop_reason = "invalid_next_page"
+                        return_code = EXIT_USAGE
+                        break
+
+                    ledger.ensure_page(
+                        current_page + 1,
+                        start_headword=next_rows[0]["stressed"],
+                        end_headword=next_rows[-1]["stressed"],
+                        row_count=len(next_rows),
+                        register_size=_register_size(next_html),
+                    )
+                    for nr in next_rows:
+                        ledger.ensure_row(
+                            current_page + 1,
+                            int(nr["row_index"]),
+                            select_arg=str(nr["select"]),
+                            stressed_headword=str(nr["stressed"]),
+                            normalized_spelling=normalize_ulif_spelling(str(nr["unstressed"])),
+                        )
+
+                    last_norm = normalize_ulif_spelling(str(rows[-1]["unstressed"]))
+                    next_norm = normalize_ulif_spelling(str(next_rows[0]["unstressed"]))
+                    if last_norm != next_norm:
+                        _assign_group_indexes(ledger, last_norm)
+
+                    ledger.mark_page(current_page, "completed")
+                    process_pages_finished += 1
+                    page_wall = clock() - page_start_clock
+                    process_wall_time += page_wall
+
+                    cum_wall = float(ledger.meta("cumulative_page_wall_seconds", "0.0") or "0.0") + page_wall
+                    cum_pages = int(ledger.meta("cumulative_timed_pages", "0") or "0") + 1
+                    ledger.set_meta("cumulative_page_wall_seconds", str(cum_wall))
+                    ledger.set_meta("cumulative_timed_pages", str(cum_pages))
+
+                    if not quiet:
+                        w_cnt = ledger.walk_counts()
+                        p_done = w_cnt["pages_done"]
+                        p_total = w_cnt["pages_total"]
+                        pg_req = client.requests_made - page_start_reqs
+                        tot_req = base_requests + client.requests_made
+                        if process_pages_finished < 5:
+                            eta_s = "?"
+                        else:
+                            rem_p = max(0, p_total - p_done)
+                            if rem_p == 0:
+                                eta_s = "0:00:00"
+                            else:
+                                mean_w = process_wall_time / process_pages_finished
+                                eta_sec = rem_p * mean_w
+                                eh = int(eta_sec // 3600)
+                                em = int((eta_sec % 3600) // 60)
+                                es = int(eta_sec % 60)
+                                eta_s = f"{eh}:{em:02d}:{es:02d}"
+
+                        line = _format_walk_progress_line(
+                            pages_done=p_done,
+                            pages_total=p_total,
+                            entries_stored=w_cnt["entries_stored"],
+                            page_req=pg_req,
+                            total_req=tot_req,
+                            err_count=consecutive_retries,
+                            retry_count=0,
+                            elapsed_seconds=clock() - start_time,
+                            eta_str=eta_s,
+                            page_num=current_page,
+                        )
+                        print(line, file=sys.stderr, flush=True)
+                        on_heartbeat.note_progress()
+
+                    current_page += 1
+                    current_page_html = next_html
 
         except RequestCap:
             stop_reason = "request cap"
@@ -4726,16 +4648,6 @@ def run_walk(
                 resume_cmd=resolved_resume_cmd,
             )
     finally:
-        try:
-            if cache is not None:
-                with contextlib.suppress(Exception):
-                    cache.close()
-        except (KeyboardInterrupt, InterruptedByOperator):
-            return_code = EXIT_INTERRUPTED
-            with contextlib.suppress(Exception):
-                if cache is not None:
-                    cache.close()
-
         try:
             if ledger is not None:
                 with contextlib.suppress(Exception):
@@ -5077,7 +4989,7 @@ Related:
         "--db",
         type=Path,
         required=True,
-        help="Target SQLite database holding ulif_dictua_* tables (e.g. data/sources.db)",
+        help="Sources store path; locates the raw cache beside it and is never opened (e.g. data/sources.db)",
     )
     run.add_argument(
         "--delay",
@@ -5168,7 +5080,10 @@ Related:
     walk.add_argument(
         "--db",
         type=Path,
-        help="Target SQLite database holding ulif_dictua_* tables (required unless --verify-ledger; e.g. data/sources.db)",
+        help=(
+            "Sources store path; locates the raw cache beside it and is never opened "
+            "(required unless --verify-ledger; e.g. data/sources.db)"
+        ),
     )
     walk.add_argument(
         "--verify-ledger",
@@ -5521,32 +5436,30 @@ Related:
                     resume_cmd=resume_cmd,
                 )
                 return EXIT_USAGE
+            # Acquisition writes only the raw cache and the ledger; it never
+            # opens the Sources store. ``parse`` applies stored groups (#1735).
             try:
-                with store_writer(args.db):
-                    code = run_fetch(
-                        spellings=spellings,
-                        state_dir=args.state_dir,
-                        db_path=args.db,
-                        delay_seconds=args.delay,
-                        max_spellings=args.max_spellings,
-                        max_requests=args.max_requests,
-                        refetch=args.refetch,
-                        break_stale_lock=args.break_stale_lock,
-                        quiet=args.quiet,
-                        spellings_file=args.spellings_file,
-                        resume_cmd=resume_cmd,
-                        progress_interval=args.progress_interval,
-                    )
-                    if code == EXIT_OK:
-                        ledger = SpellingLedger(args.state_dir / "ledger.sqlite")
-                        try:
-                            print(status_text(ledger, delay_seconds=args.delay, state_dir=args.state_dir))
-                        finally:
-                            ledger.close()
-                    return code
-            except GenerationError as exc:
-                print(f"refusing to write the Sources store: {exc}", file=sys.stderr)
-                return EXIT_USAGE
+                code = run_fetch(
+                    spellings=spellings,
+                    state_dir=args.state_dir,
+                    db_path=args.db,
+                    delay_seconds=args.delay,
+                    max_spellings=args.max_spellings,
+                    max_requests=args.max_requests,
+                    refetch=args.refetch,
+                    break_stale_lock=args.break_stale_lock,
+                    quiet=args.quiet,
+                    spellings_file=args.spellings_file,
+                    resume_cmd=resume_cmd,
+                    progress_interval=args.progress_interval,
+                )
+                if code == EXIT_OK:
+                    ledger = SpellingLedger(args.state_dir / "ledger.sqlite")
+                    try:
+                        print(status_text(ledger, delay_seconds=args.delay, state_dir=args.state_dir))
+                    finally:
+                        ledger.close()
+                return code
             except (KeyboardInterrupt, InterruptedByOperator):
                 return EXIT_INTERRUPTED
         finally:
@@ -5605,23 +5518,19 @@ Related:
                     resume_cmd=resume_cmd,
                 )
                 return EXIT_INTERRUPTED
-            try:
-                with store_writer(args.db):
-                    code = run_walk(
-                        state_dir=args.state_dir,
-                        db_path=args.db,
-                        delay_seconds=args.delay,
-                        max_pages=args.max_pages,
-                        max_requests=args.max_requests,
-                        break_stale_lock=args.break_stale_lock,
-                        quiet=args.quiet,
-                        start_headword=args.start_headword,
-                        resume_cmd=resume_cmd,
-                        progress_interval=args.progress_interval,
-                    )
-            except GenerationError as exc:
-                print(f"refusing to write the Sources store: {exc}", file=sys.stderr)
-                return EXIT_USAGE
+            # Raw cache and ledger only; see the ``run`` branch above.
+            code = run_walk(
+                state_dir=args.state_dir,
+                db_path=args.db,
+                delay_seconds=args.delay,
+                max_pages=args.max_pages,
+                max_requests=args.max_requests,
+                break_stale_lock=args.break_stale_lock,
+                quiet=args.quiet,
+                start_headword=args.start_headword,
+                resume_cmd=resume_cmd,
+                progress_interval=args.progress_interval,
+            )
             if code == EXIT_OK:
                 ledger = SpellingLedger(args.state_dir / "ledger.sqlite")
                 try:
@@ -5697,7 +5606,6 @@ Related:
                                 "estimated_time_remaining_seconds=unknown",
                                 "register_size=unknown",
                                 "register_size_changes=0",
-                                "differing_groups=0",
                                 "size_discrepancies=0",
                                 "complete=not_started",
                                 f"runner={runner_str}",
