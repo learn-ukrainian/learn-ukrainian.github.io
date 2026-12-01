@@ -1,0 +1,119 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: cto-5851-a1clean8-reading-ukrainian-a1
+  attempt_id: cto-5851-a1clean8-reading-ukrainian-a1
+  manifest_sha256: 71a89edeb2595c5fcbf76e3f7dd340009cbdce1f6160998938bef56f84f72187
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "51bca8e2aacb255c3db25911bb73973479069fa6c09229a658a616cacbb71707"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-2
+  - F-3
+  activities:
+  - F-4
+  evidence_fit: clean
+  standard_and_ulp:
+  - F-1
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 4
+    step: s1
+    quote: bind the static print
+  dimension: evidence_gap
+  severity: MAJOR
+  claim: 'The Standard duty ''Друковані та писані літери'' (S-401) and arc r6(d) ''cursive
+    recognition'' depend on a handwriting chart. No pack record holds that chart.
+    Lesson 4 s1 tells the builder to bind an external PDF page by URL at build time
+    instead, and its evidence list has no handwriting id. The writer does not search
+    (R-26), and coverage is checked only against pack ids (R-28). As a result, the
+    inline a1 badge match (printed against handwritten) and the recap criterion ''printed
+    and handwritten entries identify the same person'' rest on material outside the
+    frozen, hashed pack. The corpus already holds a printed-and-handwritten alphabet
+    chart (search_text owned-oho-a1-workbook_f1_p0015_c0001), so this is a pack-builder
+    task: add one chart record (public Bukvar page or another approved source), cite
+    its id in L4 s1 and in the recap, and delete the build-time binding instruction
+    from the teach prose.'
+  expected: 'Alphabet: printed and handwritten letters'
+  evidence:
+    receipt: rr-9d416ed3fcbbe425f069
+  could_be_a_gate: yes — fail a plan whose step prose names an external URL or 'bind'
+    instruction as teaching material instead of a pack evidence id
+- id: F-2
+  status: active
+  locations: []
+  scope:
+    lesson: 2
+  dimension: learner_fit
+  severity: MINOR
+  claim: Lesson 2 practises Щ only through two fixed non-core items, щука and Польща.
+    It does not recycle the earlier core formula W-297 'Моє прізвище...' (position
+    3). That formula was oral-only until Щ is acquired here, and прізвище is an A1
+    word. The plan-validate note lists W-297 among the earlier core records that are
+    never recycled. Reading прізвище would give Lesson 2 a meaningful adult Щ word.
+    It would also serve the Lesson 4 surname lookup and the Lesson 5 badge task directly.
+    The same goes for the oral formulas with Ч ('До побачення!' W-290, 'Вибачте!'
+    W-293, 'Добрий вечір!' W-289), which can now be decoded for the first time. Adding
+    W-297 (and optionally W-289/W-290/W-293) to the L2 and L4 recycled lists would
+    make the recycling serve the module's job.
+  expected: прізвище (A1, іменник)
+  evidence:
+    receipt: rr-7553ae3369e8bd54882c
+  could_be_a_gate: yes — list earlier core records whose spelling first becomes decodable
+    with this module's new letters and require each to appear in some recycled list
+- id: F-3
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: Use T-403 to compare Ґ/К and Ж/Ш.
+  dimension: job
+  severity: MINOR
+  claim: 'Lesson 1''s grammar point G-a1-022 promises that ''the two g-type consonants''
+    have distinct pronunciations. The teaching step and both activities only contrast
+    Ґ with К (voice) and Ж with Ш, so the acquired Г (position 3) is never set against
+    Ґ. For English speakers that is the key confusion: the publisher model glosses
+    Г as a voiced h and Ґ as the g in ''go''. Name an explicit Г/Ґ listening and reading
+    contrast in s1 and one sorting item in a1 or a2. T-406''s Ґанок/гасити/ґатунок
+    already supplies printed minimal contrasts. This also touches the `activities`
+    check.'
+  expected: h in aha! (voiced h)
+  evidence:
+    receipt: rr-9d416ed3fcbbe425f069
+  could_be_a_gate: 'no'
+- id: F-4
+  status: active
+  locations:
+  - lesson: 4
+    activity: a2
+    quote: practise an initial capital in a
+  dimension: activity
+  severity: MINOR
+  claim: 'R-19 names quiz and find-and-fix as the engaging models, and both types
+    are on the A1 activity schema (schemas/activities-a1.schema.json: error-correction,
+    quiz). Yet none of the 8 activities uses either; the workbooks rotate group-sort
+    (twice), match-up and order. The repeated group-sorts follow a real progression
+    (Ґ/К and Ж/Ш, then ДЖ/Ч and ДЗ/Ц), so the rotation is acceptable. But Lesson 4''s
+    capitalisation step (''practise an initial capital in a supported name and lower
+    case in the derived adjective'') is naturally a find-and-fix task: spot ''київ'',
+    ''Український'', ''тарас шевченко'' and correct them. Textbook capitalisation
+    pages pair the rule with a surname-alphabetising task. No sourced capital-error
+    find-and-fix model was found in the corpus, so the recommendation stays MINOR.'
+  unsupported_by_source:
+    searches:
+    - receipt: rr-464e2e7679f2ddd70cf9
+      outcome: hits_but_no_support
+  could_be_a_gate: 'no'
