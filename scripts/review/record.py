@@ -183,8 +183,10 @@ def resolve_reviewer_identity(task_id: str, tasks_dir: Path) -> dict[str, str]:
 #: appends its own blocks). The recorder attests it only when that dispatch hash equals a fresh render of this
 #: attempt's manifest with this attempt's ids, so a wrong or stale task record can never supply it.
 PROMPT_SHA_PLACEHOLDER = "<prompt_sha256>"
-#: The replaceable line: the value is exactly the placeholder, double-quoted, single-quoted or bare (#13530).
-_PLACEHOLDER_LINE = re.compile(r"""^(?P<key>[ \t]+prompt_sha256:[ \t]*)(?P<q>["']?)<prompt_sha256>(?P=q)[ \t]*$""")
+_REVIEWER_LINE = re.compile(r"(?:\A\ufeff|(?<![^\r\n]))reviewer:(?:\r\n?|\n)")
+_PLACEHOLDER_LINE = re.compile(
+    r"""(?<![^\r\n])[ \t]+prompt_sha256:[ \t]*(?P<value>(?P<q>["']?)<prompt_sha256>(?P=q))[ \t]*(?=[\r\n]|\Z)"""
+)
 _YAML_STR = "tag:yaml.org,2002:str"
 HEX64 = re.compile(r"[0-9a-f]{64}")
 
@@ -236,29 +238,33 @@ def rendered_prompt_sha256(
     return _render_prompt_sha256(manifest_path, root, review_id, attempt_id, review_access)[0]
 
 
-def _one_reviewer_prompt_sha256_key(root: yaml.Node | None) -> bool:
-    """Whether the document's top level and its one ``reviewer`` mapping hold one ``prompt_sha256`` key between them.
+def _reviewer_prompt_sha256_nodes(root: yaml.Node | None) -> tuple[yaml.ScalarNode, yaml.Node, yaml.ScalarNode] | None:
+    """Return the unique ``reviewer`` entry and its unique ``prompt_sha256`` scalar.
 
     Every key of both mappings must be a string scalar other than ``<<``: a merge (``<<`` in any quoting or escape,
     which some parsers merge even when quoted) or a key under another tag (``!!binary``) can carry a second
     ``reviewer`` or ``prompt_sha256`` that ``safe_load`` flattens away or another parser reads.
     """
 
-    def entries(node: yaml.Node | None) -> dict[str, list[yaml.Node]] | None:
+    def unique_entry(node: yaml.Node | None, name: str) -> tuple[yaml.ScalarNode, yaml.Node] | None:
         if not isinstance(node, yaml.MappingNode):
             return None
-        found: dict[str, list[yaml.Node]] = {}
+        found = []
         for key, value in node.value:
             if not (isinstance(key, yaml.ScalarNode) and key.tag == _YAML_STR) or key.value == "<<":
                 return None
-            found.setdefault(key.value, []).append(value)
-        return found
+            if key.value == name:
+                found.append((key, value))
+        return found[0] if len(found) == 1 else None
 
-    top = entries(root)
-    if top is None or len(top.get("reviewer", [])) != 1:
-        return False
-    reviewer = entries(top["reviewer"][0])
-    return reviewer is not None and len(reviewer.get("prompt_sha256", [])) == 1
+    reviewer = unique_entry(root, "reviewer")
+    if reviewer is None:
+        return None
+    key, mapping = reviewer
+    field = unique_entry(mapping, "prompt_sha256")
+    if field is None or not isinstance(field[1], yaml.ScalarNode):
+        return None
+    return key, mapping, field[1]
 
 
 def attest_prompt_sha256(data: bytes, attested: str | None) -> bytes:
@@ -266,34 +272,36 @@ def attest_prompt_sha256(data: bytes, attested: str | None) -> bytes:
 
     The document must hold one ``reviewer`` mapping with one ``prompt_sha256`` key (in any YAML spelling), and only
     plain string keys at both levels, so no parser can read another value; bytes that are not UTF-8 are not
-    replaced. Only the one line inside that mapping whose value is exactly
-    the placeholder (matching quotes or none) is touched, and the result must differ from the original in that one
-    field alone; otherwise (or with no attested hash) the bytes are returned unchanged for the validator to judge.
+    replaced. Only the parsed scalar's span on the exact placeholder line (matching quotes or none) is touched.
+    If the result would change another field, or there is no attested hash, leave the original bytes intact.
     """
     if attested is None:
         return data
     try:
-        original = yaml.safe_load(data)
-        root = yaml.compose(data, Loader=yaml.SafeLoader)
-    except yaml.YAMLError:
+        text = data.decode("utf-8")
+        original = yaml.safe_load(text)
+        root = yaml.compose(text, Loader=yaml.SafeLoader)
+    except (UnicodeDecodeError, yaml.YAMLError):
         return data
     reviewer = original.get("reviewer") if isinstance(original, dict) else None
     if not isinstance(reviewer, dict) or reviewer.get("prompt_sha256") != PROMPT_SHA_PLACEHOLDER:
         return data
-    if not _one_reviewer_prompt_sha256_key(root):
+    nodes = _reviewer_prompt_sha256_nodes(root)
+    if nodes is None:
         return data
-    try:
-        lines = data.decode("utf-8").split("\n")
-        head = lines.index("reviewer:")
-    except (UnicodeDecodeError, ValueError):
+    reviewer_key, mapping, scalar = nodes
+    reviewer_start = reviewer_key.start_mark.index
+    if reviewer_start == 1 and text.startswith("\ufeff"):
+        reviewer_start = 0
+    header = _REVIEWER_LINE.match(text, reviewer_start)
+    if header is None:
         return data
-    end = next((i for i in range(head + 1, len(lines)) if lines[i] and not lines[i][0].isspace()), len(lines))
-    found = [(i, m) for i in range(head + 1, end) if (m := _PLACEHOLDER_LINE.match(lines[i]))]
-    if len(found) != 1:
+
+    start, end = scalar.start_mark.index, scalar.end_mark.index
+    matches = list(_PLACEHOLDER_LINE.finditer(text, header.end(), mapping.end_mark.index))
+    if len(matches) != 1 or matches[0].span("value") != (start, end):
         return data
-    index, match = found[0]
-    lines[index] = f'{match.group("key")}"{attested}"'
-    replaced = "\n".join(lines).encode("utf-8")
+    replaced = f'{text[:start]}"{attested}"{text[end:]}'.encode()
     try:
         filled = yaml.safe_load(replaced)
     except yaml.YAMLError:

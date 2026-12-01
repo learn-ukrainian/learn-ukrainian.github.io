@@ -1958,6 +1958,34 @@ def _attestable_placeholder_return(world: World) -> dict[str, Any]:
     return made
 
 
+@pytest.mark.parametrize(
+    ("line_end", "prefix", "comment"),
+    [
+        pytest.param(b"\r\n", b"", b"", id="crlf"),
+        pytest.param(b"\r", b"", b"", id="cr"),
+        pytest.param(b"\n", b"\xef\xbb\xbf", b"", id="utf8-bom"),
+        pytest.param(b"\n", b"", "# Seat’s comment\n".encode(), id="column-zero-comment"),
+    ],
+)
+def test_recorder_attests_placeholder_in_alternate_layouts(
+    world: World, line_end: bytes, prefix: bytes, comment: bytes,
+) -> None:
+    """#13533 regression: placeholder location depends on line-ending/BOM/comment layout."""
+    made = _attestable_placeholder_return(world)
+    path = made["review"]
+    doc = yaml.safe_load(path.read_bytes())
+    text = yaml.safe_dump({"reviewer": doc.pop("reviewer"), **doc}, sort_keys=False, allow_unicode=True).encode()
+    data = prefix + text.replace(b"  prompt_sha256:", comment + b"  prompt_sha256:", 1).replace(b"\n", line_end)
+    path.write_bytes(data)
+    world.capture_result(made, "review-attested")
+
+    outcome = world.record(made, task_id="review-attested")
+
+    assert outcome.accepted, outcome.rejection_codes
+    saved = (world.root / outcome.saved_return).read_bytes()
+    assert saved == data.replace(b"<prompt_sha256>", f'"{made["sent"]}"'.encode(), 1)
+
+
 def test_a_relative_manifest_path_attests_like_an_absolute_one(
     world: World, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
 ) -> None:
