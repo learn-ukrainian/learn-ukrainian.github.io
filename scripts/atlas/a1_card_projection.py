@@ -28,7 +28,7 @@ from scripts.atlas.a1_card_capture import _entry_candidates, _group_text, _parad
 from scripts.atlas.a1_card_receipts import Refusal, canonical, digest
 from scripts.atlas.allocate_pilot_identities import is_proper_name, label_pos
 from scripts.atlas.atlas_db import ENRICHMENT_SECTIONS
-from scripts.lexicon.enrich_manifest import _slovnyk_ukreng_glosses
+from scripts.atlas.word_card_sources import literal_ukreng_glosses
 from scripts.lexicon.runner.ulif_dictua_parse import (
     normalize_ulif_spelling,
     parse_ulif_relation_groups,
@@ -719,24 +719,19 @@ def soviet_context(row):
 
 def entry_witnesses(sources, lemma, unambiguous, gloss_bound, pos, add, report):
     specs = (
-        ("esum_etymology", "lemma", "etymology_text", "etymology", "esum"),
-        ("grinchenko", "word", "word", "heritage", "grinchenko"),
-        ("dmklinger_uk_en", "word", "translations", "gloss_en", "dmklinger"),
-        ("sum11", "word", "definition", "soviet_colonization_context", "sum11"),
+        ("esum_etymology", "etymology_text", "etymology", "esum"),
+        ("grinchenko", "word", "heritage", "grinchenko"),
+        ("dmklinger_uk_en", "translations", "gloss_en", "dmklinger"),
+        ("sum11", "definition", "soviet_colonization_context", "sum11"),
     )
     allowed_pos = {"pron", "pronoun"} if pos == "pron" else {pos}
-    for table, key, column, field, source in specs:
-        # The table and column identifiers are fixed by the source contracts above.
+    for table, column, field, source in specs:
+        # ESUM is lemma-keyed; the other tables are read by exact word (word_card_sources.entry_rows).
         if table == "esum_etymology":
             rows = sources.esum_rows(lemma)
+            sources._use(f"projection:{table}:{lemma}", rows)
         else:
-            # The word indexes on grinchenko, dmklinger_uk_en and sum11 use COLLATE NOCASE.
-            # Pair the indexed NOCASE probe with an exact match for identical results.
-            rows = list(map(dict, sources.sources.execute(
-                f"SELECT rowid AS record_id,* FROM {table} WHERE {key}=? COLLATE NOCASE AND {key}=? ORDER BY rowid",
-                (lemma, lemma),
-            )))
-        sources._use(f"projection:{table}:{lemma}", rows)
+            rows = sources.entry_rows(table, lemma)
         if not rows:
             report(field, source, "checked_none")
         for row in rows:
@@ -781,13 +776,7 @@ def secondary_witnesses(sources, lemma, bound, gloss_bound, add, report, *,
         "proverbs": ("proverbs", "slovnyk_me"),
         "ukreng": ("gloss_en", "slovnyk_me"),
     }
-    rows = defaultdict(list)
-    for row in map(dict, sources.sources.execute(
-        "SELECT * FROM slovnyk_me_entries WHERE normalized_word=? "
-        "AND +dictionary_slug IN ('synonyms','phraseology','proverbs','ukreng') ORDER BY id", (lemma,),
-    )):
-        rows[row["dictionary_slug"]].append(row)
-    sources._use(f"projection:slovnyk:{lemma}", dict(rows))
+    rows = sources.slovnyk_rows(lemma)
     for slug, (field, source) in facets.items():
         if not rows[slug]:
             report(field, source, "capture_absent")
@@ -796,8 +785,7 @@ def secondary_witnesses(sources, lemma, bound, gloss_bound, add, report, *,
             if not (gloss_bound if slug == "ukreng" else bound) or row["use_role"] != "reference":
                 report(field, source, "entry_witness_unbound", 1, locator)
                 continue
-            text, reason = meanings.full_slovnyk(row, sources.meaning_cache_root)
-            sources._use(f"projection:slovnyk_full:{row['id']}", {"text": text, "reason": reason})
+            text, reason = sources.slovnyk_full(row)
             if reason:
                 report(field, source, reason, 1, locator)
             elif slug == "ukreng":
@@ -816,81 +804,6 @@ def secondary_witnesses(sources, lemma, bound, gloss_bound, add, report, *,
                     add(field, source, f"{locator}/gloss/{index}", gloss, label=row["dictionary_label"])
             else:
                 add(field, source, locator, text, label=row["dictionary_label"])
-
-
-def _slice_ukreng_roman_partition(body: str, partition: str) -> str | None:
-    """Slice one verbatim Roman-numeral partition out of a ukreng article body."""
-    markers = list(re.finditer(r"(?:^|\s)([IVX]+)(?=[.\s])", body))
-    for idx, match in enumerate(markers):
-        if match.group(1) == partition:
-            start = match.end()
-            end = markers[idx + 1].start() if idx + 1 < len(markers) else len(body)
-            sliced = body[start:end].lstrip(". ").strip()
-            return sliced or None
-    return None
-
-
-def literal_ukreng_glosses(row, text, lemma, *, partition_choice=None, require_pronoun=False,
-                           possessive_genitive=False):
-    """Read literal glosses only inside the exact captured, unsplit article (or reviewed Roman partition)."""
-    article = meanings.SOURCE_TAIL.sub("", text)
-    head, _, body = article.partition(" ")
-    if (head != lemma or row["word"] != lemma
-            or row["source_url"] != "https://slovnyk.me/dict/ukreng/" + quote(lemma, safe="")):
-        return [], "bilingual_ukreng_article_mismatch"
-    if require_pronoun and "займ." not in body:
-        return [], "entry_witness_unbound"
-    if re.match(r"\s*[IVX]+(?=[.\s])", body):
-        if partition_choice is None:
-            return [], "bilingual_homonym_partition_unresolved"
-        sliced = _slice_ukreng_roman_partition(body, partition_choice["partition"])
-        if sliced is None:
-            return [], "bilingual_homonym_partition_unresolved"
-        body = sliced
-    # Normalize leading personal-pronoun label ("особ. займ."), split numbered
-    # senses cleanly, and drop idiom translation clauses after "—" so they do
-    # not leak as headword glosses. Every returned gloss is still verified
-    # verbatim against the unmodified ``body`` below.
-    clean_body = re.sub(r"^\s*(?:особ\.\s+)?займ\.\s+", "", body)
-    clean_body = re.sub(r"\s+(?=\d+\)\s)", "; ", clean_body)
-    filtered_segments = []
-    in_idiom = False
-    for segment in re.split(r";|\n", clean_body):
-        seg = segment.strip()
-        if not seg:
-            continue
-        if re.match(r"^(?:\d+\)|\([А-Яа-яЄєІіЇїҐґ])", seg):
-            in_idiom = False
-        if possessive_genitive and re.match(r"^\(знах\.\s*відм\.\)", seg):
-            in_idiom = True
-            continue
-        if in_idiom:
-            continue
-        if "—" in seg:
-            # Keep only the part before a Cyrillic phrase idiom; trailing "; ..."
-            # clauses are alternate translations of that idiom, not headword glosses.
-            before_dash = seg.split("—", 1)[0]
-            if re.search(r"[A-Za-z]", before_dash):
-                filtered_segments.append(before_dash.strip())
-            in_idiom = True
-            continue
-        filtered_segments.append(seg)
-    clean_article = f"{lemma} {'; '.join(filtered_segments)}"
-    glosses = _slovnyk_ukreng_glosses({**row, "text": clean_article}, lemma, limit=len(clean_article))
-    verified = []
-    for gloss in glosses:
-        # _slovnyk_ukreng_glosses strips a leading "(" from optional prefixes
-        # such as "(tele)phone number"; restore the verbatim source substring
-        # when present, and refuse any remaining unbalanced-parenthesis fragment.
-        if gloss.count(")") == gloss.count("(") + 1:
-            restored = "(" + gloss
-            if re.search(rf"(?<![\w'’‐‑-]){re.escape(restored)}(?![\w'’‐‑-])", body):
-                gloss = restored
-        if gloss.count("(") != gloss.count(")"):
-            continue
-        if re.search(rf"(?<![\w'’‐‑-]){re.escape(gloss)}(?![\w'’‐‑-])", body):
-            verified.append(gloss)
-    return verified, "no_literal_bilingual_gloss"
 
 
 def puls_witnesses(rows, lemma, bound, citation, add, report):
@@ -1554,17 +1467,11 @@ def _stream_population(
     datasets = Counter()
     # PULS is small. Index every exact folded hit once so a result limit
     # cannot conceal a conflicting row for the same spelling.
+    puls_rows = [dict(row) for row in inputs.sources.execute("SELECT * FROM puls_cefr ORDER BY id")]
     puls_by_word = defaultdict(list)
-    example_puls_by_word = defaultdict(list)
-    for row in map(dict, inputs.sources.execute("SELECT * FROM puls_cefr ORDER BY id")):
-        word = _fold_dict_key(row["word"])
-        puls_by_word[word].append(row)
-        variants = word.split(",") if row["pos"] in examples.FUNCTION_LABELS else (word,)
-        keys = {normalize_evidence_form(variant.strip()) for variant in variants}
-        if all(examples.UK_TOKEN_RE.fullmatch(key) for key in keys):
-            for key in sorted(keys):
-                example_puls_by_word[key].append(row)
-    inputs._use("projection:examples:puls", example_puls_by_word)
+    for row in puls_rows:
+        puls_by_word[_fold_dict_key(row["word"])].append(row)
+    example_puls_by_word = assembly.example_puls_index(inputs, puls_rows)
     atlas_slugs_by_lemma = _atlas_slugs_by_lemma(atlas)
     by_spelling = Counter(_fold_dict_key(card["lemma"]) for card in targets.values())
     # A frozen ULIF anchor belongs to its own card. No other card may bind it.

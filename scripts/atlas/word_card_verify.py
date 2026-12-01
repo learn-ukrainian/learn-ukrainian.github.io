@@ -55,6 +55,7 @@ class Resolver:
     def __init__(self, inputs: wa.Inputs):
         self.inputs = inputs
         self.sources = inputs.sources
+        self._examples: dict[str, list[dict]] | None = None
 
     def row(self, table: str, row_id: int):
         out = self.sources.sources.execute(f'SELECT * FROM "{table}" WHERE id=?', (row_id,)).fetchone()
@@ -67,6 +68,8 @@ class Resolver:
             return None if any(c["locator"] == a["locator"] and c["snapshot"] == a["snapshot_id"]
                                and c["text"] == a["value"] and not c["reason"]
                                for c in candidates[a["source_id"]]) else "meaning_witness_mismatch"
+        if a["source_id"] in wa.SUPPLEMENTAL_SOURCES:
+            return self.supplemental_value(card, a)
         locator = a["locator"]
         match = LOCATOR.match(locator)
         if not match:
@@ -103,6 +106,55 @@ class Resolver:
             return None if src.nfc(json.loads(record["raw_row"]["payload_json"])["form"]) == src.nfc(value) \
                 else "value_mismatch"
         return "locator_unsupported"
+
+    def supplemental_value(self, card: dict, a: dict) -> str | None:
+        """Store-direct witnesses. GRAC frequency is re-read from the offline snapshot. A gloss or example must be
+        exactly what the committed judgment yields against the card's candidates as the stores give them now: the
+        same binding checks as assembly, then the whole assertion content (subject, source, locator, snapshot, text,
+        normalised text and extraction version) must equal one choice's."""
+        field, value = a["field"], a["value"]
+        if a["source_id"] == "grac":
+            lemma = a["locator"].removeprefix("grac:items:lemma:")
+            if field != "frequency" or a["subject"] != {"kind": "card", "id": card["card_id"]} or \
+                    lemma == a["locator"] or lemma.casefold() != card["key_at_creation"]["spelling"].casefold():
+                return "locator_outside_subject"
+            row = self.sources.grac_lemma(lemma)
+            snapshot = "grac@sha256:" + self.sources.grac_snapshot()["sha256"][:16]
+            expected = (str(row["frq"]) if row else None, snapshot, src.EXTRACTION["grac"])
+            return None if (value, a["snapshot_id"], a["extraction_version"]) == expected and \
+                a["value_norm"] == value else "value_mismatch"
+        if field not in wa.JUDGMENT_FIELDS:
+            return "field_unsupported"
+        judgment = self.inputs.judgments.get((card["card_id"], field))
+        if judgment is None or judgment["decision"] != "select":
+            return "judgment_unbound"
+        by_id = {c["candidate_id"]: c for c in self.current_candidates(card, field)}
+        try:
+            wa.bind_judgment(judgment, by_id, wa.judgment_subjects(card, field), card["card_id"], field)
+        except wa.JudgmentRefusal:
+            return "judgment_unbound"
+        actual = {"subject": (a["subject"]["kind"], a["subject"]["id"]), "value": value,
+                  **{k: a[k] for k in ("value_norm", "source_id", "snapshot_id", "locator", "extraction_version")}}
+        return None if actual in wa.judged_assertions(judgment, by_id, card["card_id"], field) else "judgment_unbound"
+
+    def current_candidates(self, card: dict, field: str) -> list[dict]:
+        """The card's candidates re-derived from the stores: glosses per card; examples in one corpus scan over
+        every card the judgment batch selects examples for (computed once per verification)."""
+        if field == "english_gloss":
+            return wa.gloss_candidates(self.inputs, card)[0]
+        if self._examples is None:
+            entries = {self.inputs.entry_by_unit[u["unit_key"]]["card_id"]: (u, self.inputs.entry_by_unit[u["unit_key"]])
+                       for u in self.inputs.units}
+            gaps = {}
+            for card_id, judged in sorted(self.inputs.judgments):
+                if judged != "examples" or card_id not in entries:
+                    continue
+                unit, entry = entries[card_id]
+                gap = wa.example_gap(self.inputs, entry, {"vesum_entry": matched_vesum_entry(self.inputs, unit)})
+                if gap is not None:
+                    gaps[card_id] = gap
+            self._examples = {k: found for k, (found, _) in wa.example_candidates(self.inputs, gaps).items()}
+        return self._examples.get(card["card_id"], [])
 
     def entry_value(self, a, row, part, card):
         field, value = a["field"], a["value"]
@@ -661,7 +713,7 @@ def verify(inputs: wa.Inputs, result: dict, again: dict | None = None, suppressi
                 match = LOCATOR.fullmatch(a["locator"])
                 sr_errors["vesum_entry_mismatch"] += vesum_entry is None or match is None or (
                     match.group("head") != f"vesum:entry:{vesum_entry}")
-            elif a["source_id"] in meanings.SOURCES:
+            elif a["source_id"] in meanings.SOURCES or a["source_id"] in wa.SUPPLEMENTAL_SOURCES:
                 # Supplemental witnesses follow the existing VESUM pattern:
                 # immutable content/locator binding, without invented sr_ IDs.
                 # meaning_conservation independently checks complete coverage,
@@ -747,7 +799,8 @@ def verify(inputs: wa.Inputs, result: dict, again: dict | None = None, suppressi
     if again is not None:
         first = {k: foundation.digest(v) for k, v in cards.items()}
         second = {k: foundation.digest(v) for k, v in again["cards"].items()}
-        report["determinism"] = {"passed": first == second and result["build_id"] == again["build_id"],
+        report["determinism"] = {"passed": first == second and result["build_id"] == again["build_id"]
+                                 and foundation.digest(result.get("queue")) == foundation.digest(again.get("queue")),
                                  "cards": len(first)}
 
     projection = Counter()

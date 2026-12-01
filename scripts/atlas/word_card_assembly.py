@@ -5,6 +5,11 @@ cache and the permissions register; audits one schema-valid card per frozen unit
 learner subset plus a field-accounting ledger that records every excluded identity.
 Every Ukrainian value is a verbatim source value with its exact locator; nothing is generated, translated or
 paraphrased. Derived ULIF forms are attached only after they authenticate against the held raw page.
+Frequency is the lemma row of the offline GRAC wordlist snapshot (never a live call; a miss is held as unknown).
+English gloss and example candidates come from the pinned stores with stable candidate ids and are written to
+`decision-queue.json`; code never picks one: a field is asserted only when the committed judgment batch
+(`--judgments`) selects current candidates with their exact store text and current digests, otherwise it is held
+`judgment_pending`, and a judgment that does not bind refuses the build with a typed reason.
 
 Assembly never mints identities (it refuses cards, senses and holding senses the registry does not allocate) and
 consumes only the frozen identity allocation: every persistent card, sense and source-record id must agree with its
@@ -54,7 +59,7 @@ from scripts.atlas.allocate_pilot_identities import (
 from scripts.atlas.word_card_resolver import CONF_ORDER, _project, _recompute, aid, card_version
 from scripts.lexicon import ulif_raw_cache
 
-ASSEMBLER_VERSION = "pilot-assembly-v8"
+ASSEMBLER_VERSION = "pilot-assembly-v9"
 RANGE_VERSION = "word-card-range.v1"
 # CTO proper-name scope (#8977 / #8981, OO-38). Add learner names explicitly;
 # source CEFR evidence alone never expands this set.
@@ -72,7 +77,25 @@ LINEAGE = {
     # A slovnyk.me copy of the same СУМ-20 work: the same lineage, never independent corroboration.
     "sum20_slovnyk_mirror": ("G-ULIF", 2),
     "vts_busel_slovnyk_me": ("G-VTS?", 2),
+    "grac": ("G-GRAC", 2),
+    # dmklinger is built from Wiktionary and DBnary (register entry): the community lineage.
+    "dmklinger": ("G-WIKI", 2),
+    # The slovnyk.me ukreng dictionary copies Балла; the register records no lineage, so it never corroborates.
+    "slovnyk_me": ("G-BALLA?", 2),
+    "textbooks": ("G-TEXTBOOKS", 2),
+    "literary_corpus": ("G-LITERARY", 2),
 }
+# Fields where code lists candidates and a reviewed judgment chooses (approval DEC-2C2C-REGEN condition 1): every
+# candidate, a single one included, waits as `judgment_pending` until the committed judgment file selects it.
+JUDGMENT_FIELDS = ("english_gloss", "examples")
+SENSE_JUDGMENT_FIELDS = frozenset({"examples"})
+GLOSS_SOURCES = ("dmklinger", "slovnyk_me")
+EXAMPLE_SOURCES = ("textbooks", "literary_corpus")
+# Store-direct witnesses outside the frozen manifest rows: no persistent source record; the verifier re-reads them.
+SUPPLEMENTAL_SOURCES = frozenset({"grac", *GLOSS_SOURCES, *EXAMPLE_SOURCES})
+JUDGMENTS_VERSION = "atlas-word-card-judgments.v1"
+QUEUE_VERSION = "atlas-word-card-decision-queue.v1"
+TEXTBOOK_SELECTION = Path("docs/l2-uk-direct/textbook-selection.yaml")
 GENDER_WORDS = {"чоловічого": "m", "жіночого": "f", "середнього": "n"}
 # ULIF label lead words that name a PULS part of speech (PULS prints «іменник», «дієслово (недок.)», «числівник»).
 LABEL_HEADS = {"іменник", "прикметник", "прислівник", "дієслово", "числівник", "сполучник", "прийменник", "займенник"}
@@ -102,11 +125,10 @@ REQUIREMENT_FIELDS = {
 }
 # Fields no frozen pilot input can supply. The reason is a closed vocabulary; it is never "absent from the world".
 NOT_IN_FROZEN_INPUTS = {
-    "frequency": "no corpus frequency source (ГРАК/UberText) is in the frozen pilot S",
     "heritage_status": "no heritage/etymology source (Грінченко, ЕСУМ) is in the frozen pilot S",
     "transliteration": "no register source produces it; the migrated atlas0 aliases are generator output",
-    "english_gloss": "outside the data-first slice (WORD_CARDS_DATA_PLAN.md §3)",
-    "gloss_en": "outside the data-first slice (WORD_CARDS_DATA_PLAN.md §3)",
+    "gloss_en": "English gloss candidates are offered on the card field english_gloss; no source places them on a "
+                "sense",
     "spelling_variants": "no spelling-variant source (Правопис 2019) is in the frozen pilot S",
     "russification_exposed": "no СУМ-11 / Антоненко contrast adjudication is in the frozen pilot S",
     "collocations": "no collocation source is in the frozen pilot S",
@@ -125,6 +147,14 @@ class AssemblyError(foundation.Refusal):
 
 class MissingAllocation(AssemblyError):
     """A card, sense or source record the frozen registry does not allocate (schema.md §13)."""
+
+
+class JudgmentRefusal(AssemblyError):
+    """A committed judgment that does not bind to the build's current candidates; `reason` is a closed code."""
+
+    def __init__(self, reason: str, card_id: str | None = None, field: str | None = None):
+        self.reason = reason
+        super().__init__(f"{reason}: card {card_id} field {field}" if card_id else reason)
 
 
 ALLOCATION_REFUSAL = IDENTITY_REFUSAL
@@ -162,11 +192,19 @@ def strip_aggregator_markup(text: str) -> str:
 class Inputs:
     """Everything `build` reads, loaded once and read-only."""
 
-    def __init__(self, manifest, registry, register, sources, hashes, wp3_units, heldout="unverified"):
+    def __init__(self, manifest, registry, register, sources, hashes, wp3_units, heldout="unverified", *,
+                 judgments=None, books=None):
         self.manifest = manifest
         self.registry = registry
+        self.register_doc = register
         self.register = {s["id"]: s for s in register["sources"]}
         self.register_version = register["schema_version"]
+        # Committed judgment batch, (card_id, field) -> entry; the textbook selection that attributes corpus rows.
+        judgments = empty_judgments() if judgments is None else judgments
+        self.judgments = judgment_index(judgments)
+        self.judgments_sha256 = foundation.digest(judgments)
+        self.books = {} if books is None else books
+        self.books_sha256 = foundation.digest(self.books)
         self.sources = sources
         self.hashes = hashes
         self.wp3_units = wp3_units
@@ -296,13 +334,21 @@ def raw_cache_path(sources_db: Path) -> Path:
 
 
 def load_inputs(manifest_path, registry_path, register_path, sources_db, vesum_db, atlas_db, stack: ExitStack,
-                scratch: Path, heldout_manifest=None):
-    """Load and authenticate the frozen inputs. Source rows are re-read and compared to the frozen literal rows."""
+                scratch: Path, heldout_manifest=None, *, grac_db: Path | None = None,
+                judgments_path: Path | None = None):
+    """Load and authenticate the frozen inputs. Source rows are re-read and compared to the frozen literal rows.
+
+    The GRAC frequency snapshot is required (frequency is read offline only; default: the resolved local snapshot);
+    the judgment batch is optional (no batch: every judgment field with candidates is held `judgment_pending`).
+    """
     manifest = foundation.load(manifest_path)
     foundation.manifest_check(manifest, manifest_path)
     registry = foundation.load(registry_path)
     foundation.allocation_check(manifest, registry)
     audit_allocation(registry, manifest)  # before any source store is opened or the extract is written
+    judgments = load_judgments(judgments_path)
+    books = foundation.load_register(Path(__file__).resolve().parents[2] / TEXTBOOK_SELECTION).get("sources")
+    need(isinstance(books, dict), "The textbook selection has no sources mapping")
     register = foundation.load_register(register_path)
     # The register file may grow after the freeze; the referenced entries are pinned, not the whole file.
     counts = foundation.selection_check(manifest["selection"], {s["id"] for s in register["sources"]})
@@ -326,7 +372,13 @@ def load_inputs(manifest_path, registry_path, register_path, sources_db, vesum_d
         need(observed == [record["raw_row"]] and foundation.digest(observed[0]) == record["content_sha256"],
              "Source row drift against the frozen literal row; re-admit the source version")
         drift += 1
-    sources = src.PilotSources(sources_conn, vesum_conn, raw_conn, store_data_dir(sources_db).parent)
+    # The GRAC snapshot is resolved and opened with the other stores, after every input audit.
+    grac_db = store_path("grac", grac_db)
+    need(grac_db.is_absolute() and grac_db.is_file(),
+         "The GRAC frequency snapshot is missing; frequency is read only from the offline snapshot")
+    grac_conn = foundation.readonly(stack, grac_db)
+    sources = src.PilotSources(sources_conn, vesum_conn, raw_conn, store_data_dir(sources_db).parent,
+                               grac=grac_conn)
     entry_ids = sorted(r["raw_row"]["id"] for r in manifest["selection"]["source_records"]
                        if r["table"] == "ulif_dictua_entries")
     extract = scratch / "pilot-wp3-extract.sqlite"
@@ -339,13 +391,14 @@ def load_inputs(manifest_path, registry_path, register_path, sources_db, vesum_d
         "atlas_file": sha_of_file(atlas_db),
         "registry_file": sha_of_file(registry_path),
         "register_entries": foundation.register_entries_digest(
-            register, sorted({r["source_id"] for r in manifest["selection"]["source_records"]} | set(meanings.SOURCES))),
+            register, sorted({r["source_id"] for r in manifest["selection"]["source_records"]} | set(meanings.SOURCES)
+                             | SUPPLEMENTAL_SOURCES)),
         "manifest": manifest["manifest_sha256"],
         "frozen_rows_verified": drift,
         "extract_rows": extracted["tables"],
         "extract_sha256": extracted["content_sha256"],
     }
-    return Inputs(manifest, registry, register, sources, hashes, wp3, heldout)
+    return Inputs(manifest, registry, register, sources, hashes, wp3, heldout, judgments=judgments, books=books)
 
 
 def wp3_card_units(extract: Path, entry_ids: set[int]):
@@ -788,6 +841,7 @@ def assemble_lexeme(inputs: Inputs, unit: dict, entry: dict, ledger: Ledger, hom
     asserted_cefr = any(a["field"] == "cefr" for a in b.assertions.values())
     ledger.field(card_id, "cefr", "asserted" if asserted_cefr else ("held" if puls_keys else "source_absent"),
                  spelling_ambiguous=ambiguous if puls_keys else None)
+    frequency(inputs, b, card_id, sp_norm, ambiguous, ledger)
 
     senses(inputs, b, unit, entry, anchor, srec, ledger)
     attach_meanings(inputs, b, entry, raw["id"], homonyms, match, proper, ledger)
@@ -796,6 +850,24 @@ def assemble_lexeme(inputs: Inputs, unit: dict, entry: dict, ledger: Ledger, hom
         if name in CARD_FIELDS:
             ledger.field(card_id, name, "not_in_frozen_inputs", NOT_IN_FROZEN_INPUTS[name])
     return b, match
+
+
+def frequency(inputs: Inputs, b: Builder, card_id: str, lemma: str, ambiguous: bool, ledger: Ledger) -> None:
+    """The lemma's GRAC frequency from the offline snapshot. The wordlist is lemma-keyed: it counts every homograph
+    of the spelling, so the mapping is spelling-level. A snapshot miss is unknown (partial snapshot or below its
+    floor), never zero, and is held with the snapshot's coverage."""
+    snapshot = inputs.sources.grac_snapshot()
+    row = inputs.sources.grac_lemma(lemma)
+    if row is None:
+        ledger.field(card_id, "frequency", "held", "frequency_not_in_snapshot",
+                     snapshot_complete=snapshot["complete"], snapshot_floor=snapshot["floor"])
+        return
+    value = str(row["frq"])
+    b.add("card", card_id, "frequency", value, value, "grac", f"grac@sha256:{snapshot['sha256'][:16]}",
+          f"grac:items:lemma:{lemma}", src.EXTRACTION["grac"], "high",
+          mapping=mapping("medium", "spelling", ambiguous=ambiguous,
+                          note=f"lemma-keyed {row['corpus']} wordlist row; relfreq {row['relfreq']}"))
+    ledger.field(card_id, "frequency", "asserted", spelling_ambiguous=ambiguous)
 
 
 def lemma_row_head(forms: list[dict]) -> str:
@@ -971,6 +1043,7 @@ def assemble_mwe(inputs: Inputs, unit: dict, entry: dict, ledger: Ledger, idiom_
     for name, reason in NOT_IN_FROZEN_INPUTS.items():
         if name in MWE_FIELDS:
             ledger.field(card_id, name, "not_in_frozen_inputs", reason)
+    ledger.field(card_id, "frequency", "not_applicable", "the GRAC wordlist snapshot counts single lemmas only")
     ledger.field(card_id, "sense_label", "not_applicable", "idiom card: one unsplit sense, no seed gloss")
     return b
 
@@ -987,6 +1060,265 @@ def account_remaining_fields(ledger: Ledger, card_id: str, card_kind: str):
     for name in names:
         fields.setdefault(name, {"disposition": "not_in_frozen_inputs", "reason": NOT_IN_FROZEN_INPUTS.get(
             name, "no frozen pilot input supplies this field")})
+
+
+# --- judgment fields: store candidates, the decision queue and the committed judgment batch ----------------
+
+JUDGMENT_KEYS = frozenset({"card_id", "field", "candidate_set_sha256", "evidence_sha256", "decision", "choices"})
+CHOICE_KEYS = frozenset({"candidate_id", "expected_text"})
+
+
+def empty_judgments() -> dict:
+    return {"schema_version": JUDGMENTS_VERSION, "judgments": []}
+
+
+def load_judgments(path: Path | None):
+    """The committed batch at `path` (no path: the empty batch). Unparseable bytes refuse with a typed reason; the
+    parsed value is never replaced by a default, so `judgment_index` checks whatever the file holds."""
+    if path is None:
+        return empty_judgments()
+    try:
+        doc = foundation.load(path)
+    except (UnicodeDecodeError, ValueError, RecursionError):  # JSON syntax, encoding, depth, duplicate keys
+        raise JudgmentRefusal("judgment_batch_malformed") from None
+    if doc is None:  # a supplied file holding `null` is malformed, never "no batch"
+        raise JudgmentRefusal("judgment_batch_malformed")
+    return doc
+
+
+def judgment_index(doc: dict) -> dict[tuple[str, str], dict]:
+    """Check the batch's shape and index it by (card_id, field); `judged_field` checks each binding."""
+    if (not isinstance(doc, dict) or set(doc) != {"schema_version", "judgments"}
+            or doc["schema_version"] != JUDGMENTS_VERSION or not isinstance(doc["judgments"], list)):
+        raise JudgmentRefusal("judgment_batch_malformed")
+    index = {}
+    for item in doc["judgments"]:
+        if (not isinstance(item, dict) or set(item) != JUDGMENT_KEYS or not isinstance(item["choices"], list)
+                or not all(isinstance(item[k], str) and item[k]
+                           for k in ("card_id", "field", "decision", "candidate_set_sha256", "evidence_sha256"))
+                or item["field"] not in JUDGMENT_FIELDS or item["decision"] not in {"select", "abstain"}):
+            raise JudgmentRefusal("judgment_malformed")
+        card_id, field = item["card_id"], item["field"]
+        keys = CHOICE_KEYS | ({"sense_id"} if field in SENSE_JUDGMENT_FIELDS else set())
+        if (item["decision"] == "abstain") != (not item["choices"]) or any(
+                not isinstance(c, dict) or set(c) != keys or not all(isinstance(v, str) and v for v in c.values())
+                for c in item["choices"]):
+            raise JudgmentRefusal("judgment_malformed", card_id, field)
+        if len({c["candidate_id"] for c in item["choices"]}) != len(item["choices"]):
+            raise JudgmentRefusal("judgment_duplicate_choice", card_id, field)
+        if (card_id, field) in index:
+            raise JudgmentRefusal("judgment_duplicate", card_id, field)
+        index[card_id, field] = item
+    return index
+
+
+def candidate(card_id: str, field: str, source_id: str, locator: str, text: str, snapshot: str,
+              label: str | None = None) -> dict:
+    """One verbatim store value offered for a judgment. Its id is stable across rebuilds: it names the card, the
+    field and the source locator, never the text, so changed store text keeps the id and fails the text binding."""
+    key = "|".join((card_id, field, source_id, locator))
+    return {"candidate_id": "wcc_" + hashlib.sha256(key.encode()).hexdigest()[:24], "source_id": source_id,
+            "locator": locator, "text": text, "snapshot_id": snapshot, "label": label}
+
+
+def gloss_candidates(inputs: Inputs, entry: dict) -> tuple[list[dict], Counter]:
+    """Literal English glosses of the card's spelling: dmklinger translations of a compatible part of speech and
+    the literal glosses of each slovnyk.me ukreng article (each Roman homonym partition separately). The sources are
+    spelling-keyed, so a homograph's gloss can appear here; choosing is the judgment's job, never the builder's."""
+    card_id, key = entry["card_id"], entry["key_at_creation"]
+    spelling = key["spelling"]
+    sources = inputs.sources
+    found: list[dict] = []
+    excluded: Counter[str] = Counter()
+    allowed = {"pron", "pronoun"} if key["pos"] == "pron" else {key["pos"]}
+    for row in sources.entry_rows("dmklinger_uk_en", spelling):
+        if entry["card_kind"] != "mwe" and row.get("pos") and not ({label_pos(row["pos"]), row["pos"]} & allowed):
+            excluded["dmklinger:part_of_speech_mismatch"] += 1
+            continue
+        try:
+            values = json.loads(row["translations"] or "null")
+        except ValueError:
+            values = None
+        if not isinstance(values, list) or any(not isinstance(v, str) for v in values):
+            excluded["dmklinger:malformed_translations"] += 1
+            continue
+        snapshot = "dmklinger@sha256:" + foundation.digest(row)[:16]
+        for index, text in enumerate(values):
+            if text.strip():
+                found.append(candidate(card_id, "english_gloss", "dmklinger",
+                                       f"dmklinger_uk_en:{row['record_id']}/translations/{index}", text, snapshot))
+    for row in sources.slovnyk_rows(spelling)["ukreng"]:
+        if row["use_role"] != "reference":
+            excluded["slovnyk_me:not_a_reference_row"] += 1
+            continue
+        text, reason = sources.slovnyk_full(row)
+        if reason:
+            excluded[f"slovnyk_me:{reason}"] += 1
+            continue
+        snapshot = "slovnyk_me@sha256:" + foundation.digest(text)[:16]
+        parts: list[str | None] = [*src.ukreng_partitions(text)] or [None]
+        for part in parts:
+            glosses, reason = src.literal_ukreng_glosses(
+                row, text, spelling, partition_choice={"partition": part} if part else None)
+            if not glosses:
+                excluded[f"slovnyk_me:{reason}"] += 1
+            prefix = f"slovnyk_me_entries:{row['id']}" + (f"/partition/{part}" if part else "")
+            for index, gloss in enumerate(glosses):
+                found.append(candidate(card_id, "english_gloss", "slovnyk_me", f"{prefix}/gloss/{index}", gloss,
+                                       snapshot, row["dictionary_label"]))
+    return found, excluded
+
+
+def example_puls_index(sources: src.PilotSources, rows: list[dict] | None = None) -> dict[str, list[dict]]:
+    """PULS rows by every exact token key a1_card_examples uses to admit the surrounding words of an example.
+
+    `rows` are the whole `puls_cefr` table in id order when the caller has already read it (one table scan).
+    """
+    from scripts.atlas import a1_card_examples as examples
+    from scripts.rag.word_identity import normalize_evidence_form
+    from scripts.wiki.sources_db import _fold_dict_key
+
+    index = defaultdict(list)
+    if rows is None:
+        rows = [src.row_dict(r) for r in sources.sources.execute("SELECT * FROM puls_cefr ORDER BY id")]
+    for row in rows:
+        word = _fold_dict_key(row["word"])
+        variants = word.split(",") if row["pos"] in examples.FUNCTION_LABELS else (word,)
+        keys = {normalize_evidence_form(variant.strip()) for variant in variants}
+        if all(examples.UK_TOKEN_RE.fullmatch(key) for key in keys):
+            for key in sorted(keys):
+                index[key].append(row)
+    sources._use("projection:examples:puls", index)
+    return index
+
+
+def example_gap(inputs: Inputs, entry: dict, match: dict):
+    """The example search of a lexeme card over the forms of its matched VESUM entry (None without one).
+
+    The search's sentence filters are a1_card_examples'; its single sense is the card itself because placing an
+    example on a sense is part of the judgment.
+    """
+    from scripts.atlas import a1_card_examples as examples
+    from scripts.rag.word_identity import normalize_evidence_form
+
+    if entry["card_kind"] == "mwe" or not match.get("vesum_entry"):
+        return None
+    rows = [r for r in inputs.sources.vesum_forms(entry["key_at_creation"]["spelling"])
+            if r["entry_id"] == match["vesum_entry"]]
+    if not rows:
+        return None
+    sense = {"source_id": "card", "source_key": entry["card_id"], "locator": entry["card_id"], "value": ""}
+    return examples.ExampleGap(rows[0]["lemma"], match["vesum_entry"], rows[0]["pos"],
+                               frozenset(normalize_evidence_form(r["word_form"]) for r in rows), (sense,))
+
+
+def example_candidates(inputs: Inputs, gaps: dict) -> dict[str, tuple[list[dict], Counter]]:
+    """One scan of the registered corpora for every card's example search; sentences become candidates."""
+    from scripts.atlas import a1_card_examples as examples
+
+    if gaps:
+        examples.search_corpora(list(gaps.values()), inputs.sources, inputs.register_doc, inputs.books,
+                                example_puls_index(inputs.sources))
+    snapshots = {source: f"{source}@sha256:" + inputs.sources.consumed.get(f"projection:examples:{source}", "")[:16]
+                 for source in EXAMPLE_SOURCES}
+    out = {}
+    for card_id, gap in gaps.items():
+        # The search matches on a normalised sentence; the candidate offers the verbatim span its locator cites.
+        found = [candidate(card_id, "examples", v["source_id"], v["locator"], inputs.sources.example_span(v["locator"]),
+                           snapshots[v["source_id"]], v["source_label"]) for v in gap.values]
+        out[card_id] = (found, Counter({f"{source}:{reason}": count
+                                        for (source, reason), (count, _) in sorted(gap.attempts.items())}))
+    return out
+
+
+def judged_field(inputs: Inputs, b: Builder, entry: dict, field: str, found: tuple[list[dict], Counter],
+                 ledger: Ledger, queue: list, used: set, unavailable: str | None = None) -> None:
+    """Hold, assert or refuse one judgment field. Code never picks: without a committed judgment every candidate set
+    (one candidate included) is queued and the field held `judgment_pending`. A judgment must name current
+    candidates by id with their exact store text, the current candidate-set and evidence digests and, for a sense
+    field, one of the card's senses; anything else refuses the build with a typed reason."""
+    card_id = entry["card_id"]
+    candidates, excluded = found
+    judgment = inputs.judgments.get((card_id, field))
+    if judgment is not None:
+        used.add((card_id, field))
+    extra = {"excluded": dict(sorted(excluded.items()))} if excluded else {}
+    if not candidates:
+        if judgment is not None:
+            raise JudgmentRefusal("judgment_without_candidates", card_id, field)
+        ledger.field(card_id, field, "unresolved" if unavailable else "source_absent",
+                     unavailable or "no candidate in the pinned stores", **extra)
+        return
+    by_id = {c["candidate_id"]: c for c in candidates}
+    need(len(by_id) == len(candidates), "Duplicate judgment candidate locator")
+    set_sha, evidence_sha = candidate_digests(by_id)
+    subjects = judgment_subjects(entry, field)
+    item = {"card_id": card_id, "spelling": entry["key_at_creation"]["spelling"], "field": field,
+            "subjects": subjects, "candidate_set_sha256": set_sha, "evidence_sha256": evidence_sha,
+            "status": "judgment_pending", "candidates": candidates}
+    queue.append(item)
+    if judgment is None:
+        ledger.field(card_id, field, "held", "judgment_pending", candidates=len(candidates),
+                     candidate_set_sha256=set_sha, **extra)
+        return
+    bind_judgment(judgment, by_id, subjects, card_id, field)
+    ref = "judgment@sha256:" + foundation.digest(judgment)
+    if judgment["decision"] == "abstain":
+        item["status"] = "judgment_abstained"
+        ledger.field(card_id, field, "held", "judgment_abstained", judgment=ref, **extra)
+        return
+    item["status"] = "judged"
+    for proposal in judged_assertions(judgment, by_id, card_id, field):
+        kind, subject_id = proposal["subject"]
+        b.add(kind, subject_id, field, proposal["value"], proposal["value_norm"], proposal["source_id"],
+              proposal["snapshot_id"], proposal["locator"], proposal["extraction_version"], "high",
+              mapping=mapping("medium", "sense" if field in SENSE_JUDGMENT_FIELDS else "spelling",
+                              note=f"selected by {ref}"))
+    ledger.field(card_id, field, "asserted", judgment=ref, candidates=len(candidates), **extra)
+
+
+def candidate_digests(by_id: dict[str, dict]) -> tuple[str, str]:
+    """(candidate-set digest over the sorted ids, evidence digest over the full candidate records in id order)."""
+    return foundation.digest(sorted(by_id)), foundation.digest([by_id[k] for k in sorted(by_id)])
+
+
+def judgment_subjects(entry: dict, field: str) -> list[str]:
+    """What a choice may attach to: one of the card's senses for a sense field, else the card itself."""
+    return [s["sense_id"] for s in entry["senses"]] if field in SENSE_JUDGMENT_FIELDS else [entry["card_id"]]
+
+
+def bind_judgment(judgment: dict, by_id: dict[str, dict], subjects: list[str], card_id: str, field: str) -> None:
+    """Refuse (typed) unless every choice names a current candidate with its exact store text and an allowed
+    subject, and the judgment was made against the current candidate set and evidence. Shared with the verifier."""
+    from scripts.atlas import a1_card_examples as examples
+
+    for choice in judgment["choices"]:
+        chosen = by_id.get(choice["candidate_id"])
+        if chosen is None:
+            raise JudgmentRefusal("judgment_unknown_candidate", card_id, field)
+        if choice["expected_text"] != chosen["text"]:
+            raise JudgmentRefusal("judgment_expected_text_mismatch", card_id, field)
+        if field in SENSE_JUDGMENT_FIELDS and choice["sense_id"] not in subjects:
+            raise JudgmentRefusal("judgment_unknown_sense", card_id, field)
+    set_sha, evidence_sha = candidate_digests(by_id)
+    if judgment["candidate_set_sha256"] != set_sha:
+        raise JudgmentRefusal("judgment_candidate_set_changed", card_id, field)
+    if judgment["evidence_sha256"] != evidence_sha:
+        raise JudgmentRefusal("judgment_evidence_changed", card_id, field)
+    if field == "examples" and len(judgment["choices"]) > examples.MAX_EXAMPLES:
+        raise JudgmentRefusal("judgment_too_many_choices", card_id, field)
+
+
+def judged_assertions(judgment: dict, by_id: dict[str, dict], card_id: str, field: str) -> list[dict]:
+    """The assertion content each choice of a bound `select` judgment yields (also what the verifier expects)."""
+    out = []
+    for choice in judgment["choices"]:
+        chosen = by_id[choice["candidate_id"]]
+        out.append({"subject": ("sense", choice["sense_id"]) if field in SENSE_JUDGMENT_FIELDS else ("card", card_id),
+                    "value": chosen["text"], "value_norm": src.norm_v1(chosen["text"]),
+                    "source_id": chosen["source_id"], "snapshot_id": chosen["snapshot_id"],
+                    "locator": chosen["locator"], "extraction_version": src.EXTRACTION[chosen["source_id"]]})
+    return out
 
 
 # --- card assembly --------------------------------------------------------------------------------------
@@ -1107,7 +1439,8 @@ def build_id_of(inputs: Inputs, suppressions: dict, consumed: str) -> str:
     material = {"manifest": inputs.manifest["manifest_sha256"], "registry": inputs.hashes["registry_file"],
                 "register": inputs.hashes["register_entries"], "vesum": inputs.hashes["vesum_canonical"],
                 "consumed": consumed, "extract": inputs.hashes["extract_sha256"],
-                "suppressions": foundation.digest(suppressions), "assembler": ASSEMBLER_VERSION}
+                "suppressions": foundation.digest(suppressions), "assembler": ASSEMBLER_VERSION,
+                "judgments": inputs.judgments_sha256, "textbook_selection": inputs.books_sha256}
     return "pilot-assembly@sha256:" + foundation.digest(material)
 
 
@@ -1145,6 +1478,17 @@ def build_block(inputs: Inputs, suppressions: dict, build_id: str, consumed: str
                 "vts_busel_slovnyk_me": {"ref": "sources.slovnyk_me_entries dictionary_slug=vts + "
                                                "hash-bound full local cache; exact witnesses in consumed",
                                         "content_sha256": consumed},
+                "grac": {"ref": "grac_frequency.db lemma wordlist snapshot (offline; scripts/ingest/"
+                                "grac_frequency_ingest.py); snapshot identity and exact rows in consumed",
+                         "content_sha256": consumed},
+                "dmklinger": {"ref": "sources.dmklinger_uk_en exact-word rows; exact rows in consumed",
+                              "content_sha256": consumed},
+                "slovnyk_me": {"ref": "sources.slovnyk_me_entries dictionary_slug=ukreng + hash-bound full local "
+                                      "cache; exact witnesses in consumed", "content_sha256": consumed},
+                "textbooks": {"ref": "sources.textbooks rows attributed by the textbook selection; corpus digest "
+                                     "in consumed", "content_sha256": consumed},
+                "literary_corpus": {"ref": "sources.literary_texts modern ukrlib prose and fables; corpus digest in "
+                                           "consumed", "content_sha256": consumed},
             },
             "V": {"vesum": {"ref": "data/vesum.db vesum_build_metadata.canonical_jsonl_sha256",
                             "content_sha256": h["vesum_canonical"]}},
@@ -1155,7 +1499,11 @@ def build_block(inputs: Inputs, suppressions: dict, build_id: str, consumed: str
                                    "content_sha256": foundation.digest(suppressions),
                                    "note": f"{len(suppressions.get('entries', []))} selector(s); no overlay batches"},
                   "overlay": {"ref": "registry/atlas/overlay", "content_sha256": foundation.digest({"entries": []}),
-                              "note": "no overlay exists for the pilot"}},
+                              "note": "no overlay exists for the pilot"},
+                  "judgments": {"ref": f"committed judgment batch ({JUDGMENTS_VERSION})",
+                                "content_sha256": inputs.judgments_sha256,
+                                "note": f"{len(inputs.judgments)} judgment(s); none means every judgment field "
+                                        "with candidates is held judgment_pending"}},
             "R": {"rules": {"ref": "scripts/atlas/word_card_resolver.py", "version": inputs.manifest["rules_version"]},
                   "normaliser": {"ref": "norm_v1()", "version": inputs.manifest["normaliser_version"]},
                   "assembler": {"ref": "scripts/atlas/word_card_assembly.py", "version": ASSEMBLER_VERSION},
@@ -1164,7 +1512,9 @@ def build_block(inputs: Inputs, suppressions: dict, build_id: str, consumed: str
                   "register": {"ref": "docs/sources/permissions-register.yaml referenced entries",
                                "version": f"schema_version {inputs.register_version}",
                                "content_sha256": h["register_entries"],
-                               "note": "digest of the pinned referenced entries; the file may grow after the freeze"}},
+                               "note": "digest of the pinned referenced entries; the file may grow after the freeze"},
+                  "textbook_selection": {"ref": str(TEXTBOOK_SELECTION) + " sources",
+                                         "content_sha256": inputs.books_sha256}},
         },
         "card_version": "cv_" + "0" * 24,
     }
@@ -1332,6 +1682,7 @@ def build(inputs: Inputs, suppressions: dict | None = None) -> dict:
     idiom_units = [u for u in inputs.wp3_units if u.candidate.operation == "idiom_definition"]
     cards: dict[str, dict] = {}
     match_cache: dict = {}
+    assembled, gaps = [], {}
     for unit in inputs.units:
         entry = inputs.entry_by_unit[unit["unit_key"]]
         if entry["card_id"] not in allocated_cards:
@@ -1343,8 +1694,25 @@ def build(inputs: Inputs, suppressions: dict | None = None) -> dict:
             match = mwe_identity()
         else:
             builder, match = assemble_lexeme(inputs, unit, entry, ledger, spelling_count, match_cache)
-        account_remaining_fields(ledger, entry["card_id"], entry["card_kind"])
-        cards[entry["card_id"]] = card_json(inputs, entry, builder, match)
+            gap = example_gap(inputs, entry, match)
+            if gap is not None:
+                gaps[entry["card_id"]] = gap
+        assembled.append((entry, builder, match))
+    found_examples = example_candidates(inputs, gaps)
+    queue: list[dict] = []
+    used: set[tuple[str, str]] = set()
+    for entry, builder, match in assembled:
+        card_id = entry["card_id"]
+        judged_field(inputs, builder, entry, "english_gloss", gloss_candidates(inputs, entry), ledger, queue, used)
+        if entry["card_kind"] != "mwe":
+            judged_field(inputs, builder, entry, "examples", found_examples.get(card_id, ([], Counter())), ledger,
+                         queue, used, None if card_id in gaps else
+                         "no matched VESUM entry: example readings cannot be bound to this card")
+        account_remaining_fields(ledger, card_id, entry["card_kind"])
+        cards[card_id] = card_json(inputs, entry, builder, match)
+    unknown = sorted(set(inputs.judgments) - used)
+    if unknown:
+        raise JudgmentRefusal("judgment_unknown_card_or_field", *unknown[0])
     attach_unmatched_phraseology(inputs, ledger, cards)
     homograph_links(cards)
     for card in cards.values():
@@ -1357,7 +1725,9 @@ def build(inputs: Inputs, suppressions: dict | None = None) -> dict:
         card["build"] = json.loads(json.dumps(block))
         card["build"]["card_version"] = card_version(_project(card))
     return {"cards": cards, "ledger": ledger, "build_id": build_id, "takedown": takedown, "block": block,
-            "consumed": dict(inputs.sources.consumed)}
+            "consumed": dict(inputs.sources.consumed),
+            "queue": {"schema_version": QUEUE_VERSION, "build_id": build_id, "judgments_sha256": inputs.judgments_sha256,
+                      "items": sorted(queue, key=lambda q: (q["card_id"], q["field"]))}}
 
 
 def build_range(frozen: dict, registry: dict, sources: dict, register: dict, suppressions: dict) -> dict:
@@ -1615,7 +1985,8 @@ def write_output(output: Path, result: dict, report: dict, anchor: Path | None =
                                                 for key in result["cards"] if key not in cards}},
              "build-manifest.json": {"build_id": result["build_id"], "inputs": result["block"]["inputs"],
                                      "rules_version": result["block"]["rules_version"]},
-             "report.json": report, "meanings.json": meaning_report(result)}
+             "report.json": report, "meanings.json": meaning_report(result),
+             "decision-queue.json": result["queue"]}
     if result["takedown"]:
         files["takedown-report.json"] = {"build_id": result["build_id"], "suppressions": result["takedown"]}
     write_host_only(output, files, cards, anchor)
@@ -1670,6 +2041,13 @@ def store_path(name: str, explicit: Path | None) -> Path:
         return explicit
     if name == "atlas":
         return main_checkout_root(Path(__file__).resolve().parents[2]) / "data" / "atlas.db"
+    if name == "grac":
+        from scripts.rag.source_query import grac_db_path
+
+        try:
+            return grac_db_path()
+        except (ValueError, RuntimeError, OSError) as error:
+            raise AssemblyError("The GRAC frequency snapshot is unavailable") from error
     binding = resolve_store(name)
     if isinstance(binding, StoreRefusal):
         raise AssemblyError(f"The {name} store is unavailable ({binding.reason})")
@@ -1703,6 +2081,12 @@ Related: #8981 (pilot), #12658 and #10512 (word-card scale and completeness).
         command.add_argument("--output", type=Path, required=True, help="Private pilot output directory")
         command.add_argument("--suppressions", type=Path, help="Frozen suppression selectors YAML/JSON (default: none)")
         command.add_argument("--heldout-manifest", type=Path, help="Held-out isolation manifest JSON (default: none)")
+        command.add_argument("--judgments", type=Path,
+                             help=f"Committed {JUDGMENTS_VERSION} judgment batch JSON (default: none; every gloss and "
+                                  "example candidate set is held judgment_pending)")
+        command.add_argument("--grac-db", type=Path,
+                             help="Offline GRAC frequency snapshot (default: grac_frequency.db beside the primary "
+                                  "sources store; LU_GRAC_FREQUENCY_DB overrides)")
         for store in ("sources", "vesum", "atlas"):
             command.add_argument(f"--{store}-db", type=Path, help=f"{store} database (default: the primary store); "
                                  "the ULIF raw cache is the one ulif_raw_cache.cache_path() binds to --sources-db"
@@ -1737,7 +2121,7 @@ Related: #8981 (pilot), #12658 and #10512 (word-card scale and completeness).
             inputs = load_inputs(
                 args.manifest, args.registry, args.register, store_path("sources", args.sources_db),
                 store_path("vesum", args.vesum_db), store_path("atlas", args.atlas_db), stack, scratch,
-                args.heldout_manifest)
+                args.heldout_manifest, grac_db=args.grac_db, judgments_path=args.judgments)
             result = build(inputs, suppressions)
             report = learner_accounting(result) | {"build_id": result["build_id"], "heldout_isolation": inputs.heldout,
                                            "frozen_rows_verified": inputs.hashes["frozen_rows_verified"],
@@ -1758,9 +2142,12 @@ Related: #8981 (pilot), #12658 and #10512 (word-card scale and completeness).
             outcome = verifier.verify(inputs, result, build(inputs, suppressions), suppressions)
             on_disk = {p.stem: foundation.load(p) for p in (args.output / "cards").glob("*.json")}
             expected_cards = learner_cards(result["cards"])
+            queue_path = args.output / "decision-queue.json"
+            queue_ok = queue_path.is_file() and foundation.digest(foundation.load(queue_path)) == foundation.digest(
+                result["queue"])
             outcome["on_disk"] = {"passed": set(on_disk) == set(expected_cards) and all(
-                foundation.digest(on_disk[k]) == foundation.digest(v) for k, v in expected_cards.items()),
-                "cards": len(on_disk)}
+                foundation.digest(on_disk[k]) == foundation.digest(v) for k, v in expected_cards.items())
+                and queue_ok, "cards": len(on_disk), "decision_queue": queue_ok}
             outcome["passed"] = outcome["passed"] and outcome["on_disk"]["passed"]
             print(json.dumps(outcome, ensure_ascii=False, sort_keys=True))
             return 0 if outcome["passed"] else 1
