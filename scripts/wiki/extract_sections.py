@@ -9,6 +9,7 @@ import re
 import sqlite3
 import sys
 from collections import Counter, defaultdict
+from contextlib import closing
 from dataclasses import dataclass
 from pathlib import Path
 from statistics import mean, median
@@ -934,7 +935,7 @@ def extract_sections(
 ) -> ExtractionReport:
     """Compute, validate, and persist textbook parent sections."""
     refuse_writable_corpus_database(str(db_path))
-    with sqlite3.connect(str(db_path)) as conn:
+    with closing(sqlite3.connect(str(db_path))) as conn:
         rows = load_textbook_rows(conn)
         assignments = assign_sections(rows)
         sections = build_section_groups(assignments)

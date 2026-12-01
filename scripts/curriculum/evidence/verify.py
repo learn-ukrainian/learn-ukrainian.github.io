@@ -218,11 +218,13 @@ def verify_words_store(
             if word.get("kind") == "formula":
                 try:
                     sense_bindings.formulas.validate(word, {w["id"]: w for w in words_list}, sources_instance)
-                    selection = binding_context.select(word, sense_bindings.rows_for(word, sources_instance), None)
+                    selection = binding_context.select(
+                        word, sense_bindings.rows_for(word, sources_instance), None, api=sources_instance
+                    )
                     if selection.reason:
                         (
                             errors
-                            if word.get("gloss_en") or selection.reason == "formula_binding_invalid"
+                            if word.get("gloss_en") or selection.reason != "formula_binding_missing"
                             else warnings
                         ).append(f"{word['id']}: {selection.reason}")
                     if (
@@ -718,7 +720,8 @@ def verify_plan_glosses(
             errors.append(f"{codes.GLOSS_NOT_LEARNER_SENSE}: {label}: {stored!r}")
         if word not in common:
             continue
-        if word.get("kind") == "formula":
+        is_formula = word.get("kind") == "formula"
+        if is_formula:
             try:
                 sense_bindings.formulas.validate(word, by_id, api)
             except (ValueError, OSError, KeyError) as exc:
@@ -726,8 +729,9 @@ def verify_plan_glosses(
                 continue
         selection = binding_context.select(
             word,
-            api.formula_rows(word).raw if word.get("kind") == "formula" else rows.get((word["lemma"], word["pos"]), []),
+            api.formula_rows(word).raw if is_formula else rows.get((word["lemma"], word["pos"]), []),
             payloads.get(word.get("lemma")),
+            api=api,
             ulif_entries=ulif.get(word.get("lemma"), []),
         )
         if (
@@ -737,10 +741,16 @@ def verify_plan_glosses(
                 stored != selection.gloss
                 or word.get("gloss_basis") != selection.basis
                 or (selection.ref and selection.ref.get("span") and word.get("gloss_ref") != selection.ref)
+                or (is_formula and word.get("gloss_source") != selection.source)
             )
         ):
             errors.append(f"{codes.GLOSS_MISMATCH}: {label}: selected_gloss_changed")
-        if selection.reason in {"reference_binding_invalid", "formula_binding_missing", "formula_binding_invalid"}:
+        if selection.reason in {
+            "reference_binding_invalid",
+            "formula_binding_missing",
+            "formula_binding_invalid",
+            sense_bindings.formulas.ATTESTATION_INVALID,
+        }:
             errors.append(f"{codes.GLOSS_MISSING}: {label}: {selection.reason}")
         elif selection.reason == codes.GLOSS_SENSE_UNRESOLVED:
             errors.append(f"{codes.GLOSS_SENSE_UNRESOLVED}: {label}: candidates={list(selection.candidates)!r}")
@@ -1044,7 +1054,7 @@ def verify_pack(
                     store = yaml.safe_load((evidence_base / "_words.yaml").read_text(encoding="utf-8"))
                     if not isinstance(store, dict):
                         raise ValueError("word store must be a mapping")
-                    context = sense_bindings.Context.read(level, evidence_base)
+                    context = sense_bindings.Context.read(level, evidence_base, repo_root=tree)
                     proof = sense_bindings.LocalProof(
                         level, context.inventory, sense_bindings.meanings_path(reference_meanings), tasks_dir
                     )
@@ -1069,7 +1079,7 @@ def verify_pack(
                             store,
                             f"{level}/{slug}",
                             sources_instance,
-                            binding_context=sense_bindings.Context.read(level, evidence_base),
+                            binding_context=context,
                         )
                     )
                 except (OSError, ValueError, yaml.YAMLError, KeyError, TypeError) as exc:

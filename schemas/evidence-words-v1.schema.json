@@ -1045,10 +1045,23 @@
           "minLength": 1
         },
         "gloss_source": {
-          "const": "dmklinger_uk_en"
+          "enum": ["dmklinger_uk_en", "vts", "balla", "textbook"]
         },
         "gloss_ref": {
-          "$ref": "#/$defs/gloss_ref"
+          "oneOf": [
+            {"$ref": "#/$defs/gloss_ref"},
+            {
+              "type": "object",
+              "properties": {
+                "evidence_id": {"type": "string", "pattern": "^(vts|balla|textbook):[a-zA-Z0-9][a-zA-Z0-9_:-]*$"},
+                "row_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                "receipt_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                "span": {"type": "string", "minLength": 1}
+              },
+              "required": ["evidence_id", "row_sha256", "receipt_sha256", "span"],
+              "additionalProperties": false
+            }
+          ]
         },
         "gloss_basis": {
           "type": "object",

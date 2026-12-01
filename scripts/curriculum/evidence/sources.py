@@ -117,6 +117,7 @@ RECEIPT_EVIDENCE_STORES = {
     "grinchenko": ("grinchenko", "id"),
     "sum20": ("sum20_articles", "wordid"),
     "vts": ("slovnyk_me_entries", "id (dictionary_slug=vts)"),
+    "balla": ("balla_en_uk", "id"),
     "ulif": ("ulif_dictua_entries", "id"),
 }
 
@@ -146,7 +147,7 @@ def _normalize_text_evidence(text: str) -> str:
     return re.sub(r"\u00ad(?:[ \t]*\r?\n[ \t]*)?", "", normalize_evidence_form(text)).replace("\u2011", "-")
 
 
-def _contains_evidence_form(text: str, form: str) -> bool:
+def contains_evidence_form(text: str, form: str) -> bool:
     """Match a whole word or exact phrase independent of typesetting breaks.
 
     Witnesses need at least two letters, including paradigm variants; standalone
@@ -1113,6 +1114,7 @@ class Sources:
                 "grinchenko": ("grinchenko", "id"),
                 "sum20": ("sum20_articles", "wordid"),
                 "vts": ("slovnyk_me_entries", "id"),
+                "balla": ("balla_en_uk", "id"),
                 "ulif": ("ulif_dictua_entries", "id"),
             }[kind]
             condition = " AND dictionary_slug = 'vts'" if kind == "vts" else ""
@@ -1239,7 +1241,7 @@ class Sources:
                 if isinstance(row.get(field), str)
             ]
             supported = any(
-                _contains_evidence_form(value, form) if is_text else bool(form and value == form) for value in witnesses
+                contains_evidence_form(value, form) if is_text else bool(form and value == form) for value in witnesses
             )
             raw[eid, text] = supported
             if not supported and (
@@ -1262,7 +1264,7 @@ class Sources:
                     if paradigms is not None
                     else set()
                 )
-                raw[citation] = any(_contains_evidence_form(value, variant) for value in witnesses for variant in forms)
+                raw[citation] = any(contains_evidence_form(value, variant) for value in witnesses for variant in forms)
             else:
                 raw[citation] = any(value in lemmas for value in witnesses)
         metadata = {"normalization": "stress-apostrophes-casefold-v2"}
