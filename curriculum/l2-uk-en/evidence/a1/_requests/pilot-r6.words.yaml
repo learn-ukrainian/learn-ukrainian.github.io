@@ -664,6 +664,14 @@ words:
   meaning: designer
   note: 'Pilot #8425 arc r6 position 3; VESUM analysis and ULIF local-copy evidence
     checked through Sources.'
+- lemma: журналіст
+  pos: noun
+  entry:
+    source: vesum
+    entry_id: 117452
+  want: new
+  meaning: journalist
+  note: Adult profession in the A1 r6 arc, with the original Ukrainian Lessons phrasebook recording.
 - lemma: ноутбук
   pos: noun
   entry:

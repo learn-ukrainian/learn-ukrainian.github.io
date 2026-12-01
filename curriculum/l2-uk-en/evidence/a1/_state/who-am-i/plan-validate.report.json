@@ -57,9 +57,10 @@
         "activities": {
           "inline": {
             "by_type": {
-              "count-syllables": 1
+              "count-syllables": 1,
+              "quiz": 1
             },
-            "total": 1
+            "total": 2
           },
           "workbook": {
             "by_type": {
@@ -130,7 +131,7 @@
         "odd-one-out",
         "quiz"
       ],
-      "inline_activities": 7,
+      "inline_activities": 8,
       "largest_workbook_type": "quiz",
       "largest_workbook_type_share": 0.5,
       "longest_same_type_workbook_run": 2,
@@ -152,16 +153,16 @@
   },
   "failures": [],
   "inputs": {
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "322d5a1d899b9cb5b88c6f216e653a735c3654ec1646ecf027efb8fe98c974f2",
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "513cedd5c012492a550426321e292982be6a0811d89cfd580b85017720d155ee",
-    "curriculum/l2-uk-en/evidence/a1/who-am-i.yaml": "cf2a051778cbf5675e79742b3ca0026573ff46ab4d74438165878640a1024a78",
-    "curriculum/l2-uk-en/evidence/a1/who-am-i.yaml.lock": "baa355e44d7d51a280d9cbd83b5d2f23f480f53e85632f73674d87e64358fa64",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "d918d3155c15d290e57204b5c6a80c3b575d8f3a55a538c176e213f6d39615e4",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "8f8f8f97747901c54e029efd32fe6ca4e95b698a5893ea1d1c00decf597db92d",
+    "curriculum/l2-uk-en/evidence/a1/who-am-i.yaml": "58de9b6655288716b06d30370961554b92a9921f74cb5dd22511586f571422a2",
+    "curriculum/l2-uk-en/evidence/a1/who-am-i.yaml.lock": "233f4c4ffe8a73bef18c983953c2bb33d1525df01942b6fc03f179795be7b52b",
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "ff1a22c4572d5a0b1668641c5c31c3e5e1fb63b899e7e6cde7a6a3a533a27457",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
-    "curriculum/l2-uk-en/lesson-plans/a1/_scope/who-am-i.yaml": "8163a6ebe38428e7a3ef1a72429b332f8dedfbbc3bd83f6afc360b49942b3b33",
+    "curriculum/l2-uk-en/lesson-plans/a1/_scope/who-am-i.yaml": "47d21932d8a15c8938f7079bb344c0376c9ef3eb8f01d9bb61feca16fb98da64",
     "curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml": "7fff0950d868daf93fe15d89b0ff10dd7b4f8f4bea71ab45f76e415d8a275002",
     "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "02e6ad53a2daada878da69e13e25439cde479e84d2bd530baf9f2025e3a2163f",
-    "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "a3a4ba1824b2df584689d2975f9fda6b26edab2d3465300591352867495452c2",
+    "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "ed19ead0c4c49ec2171ac1d7023bda27648a6a5b2dae0b288a73b1ec3acf7962",
     "docs/epics/fresh-build-a1-arc.md": "98fe11dfd67f439bd51f2f82183aa351ab5c6cfdb85006101da69865fbdb8454",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "76b37333253ba1519ff19a6384b1ae4c065292bf64066b463cbe0ace45d06222",
@@ -201,11 +202,17 @@
     {
       "code": "mechanical_rule_not_checked",
       "lesson": null,
-      "message": "gate M5 was not checked: core word records carry no CEFR level: W-091, W-093, W-195, W-296, W-298, W-312",
+      "message": "gate M5 was not checked: core word records carry no CEFR level: W-091, W-093, W-195, W-259, W-296, W-297, W-298, W-312",
       "step": null
     }
   ],
   "notes": [
+    {
+      "code": "options_missing",
+      "lesson": 3,
+      "message": "activity a3 requires options (PR1 advisory)",
+      "step": null
+    },
     {
       "code": "token_not_allowed",
       "lesson": 2,
@@ -213,10 +220,34 @@
       "step": "s1"
     },
     {
+      "code": "core_cefr_above_module",
+      "lesson": 3,
+      "message": "core lemma 'дизайнер' (W-261) is A2 in the word store, 1 band above the module's level A1 (gate M5)",
+      "step": null
+    },
+    {
       "code": "earlier_core_not_recycled",
       "lesson": null,
       "message": "12 of 20 core records of earlier positions appear in no recycled list of this module: W-062 'ні' (position 2), W-200 'вечір' (position 2), W-220 'ніч' (position 2), W-236 'добре' (position 2), W-237 'ранок' (position 2), W-274 'па-па' (position 2), W-288 'Доброго ранку!' (position 2), W-289 'Добрий вечір!' (position 2), W-291 'Будь ласка!' (position 2), W-292 'Дякую!' (position 2), W-293 'Вибачте!' (position 2), W-295 'Вітаю!' (position 2) (#9487 C6)",
       "step": null
+    },
+    {
+      "code": "a1_reference_word_missing",
+      "lesson": 3,
+      "message": "C29: W-260 інженер: absent from the A1 reference inventory; teaching replacements: авокадо, авто, автор (#9582; enforcement=advisory)",
+      "step": "s1"
+    },
+    {
+      "code": "a1_reference_word_missing",
+      "lesson": 3,
+      "message": "C29: W-261 дизайнер: absent from the A1 reference inventory; teaching replacements: авокадо, авто, автор (#9582; enforcement=advisory)",
+      "step": "s1"
+    },
+    {
+      "code": "a1_reference_word_missing",
+      "lesson": 3,
+      "message": "C29: W-259 айтівець: absent from the A1 reference inventory; teaching replacements: авокадо, авто, автор (#9582; enforcement=advisory)",
+      "step": "s1"
     }
   ],
   "slug": "who-am-i",

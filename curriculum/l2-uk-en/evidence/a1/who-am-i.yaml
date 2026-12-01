@@ -1,8 +1,8 @@
 built_with:
-  mcp_commit: f6cd38f72a69b3d1503af897e9136785bd966323
+  mcp_commit: 05d665fe688086868edd79ffd4107f1d65da040f
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: 42d1ed6d915f2580d6741a49b7f3f8e759a4058597c3bfe5f1ed50b3a062c041
+  sources_db: cff6aac8be84fffddfc252a6f3b3126c5b5f2d57307c838232cedcdde1ec9b46
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
   trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
@@ -450,6 +450,19 @@ texts:
     row_sha256: fcd4edf0ce83c4ebf9b8f2248df6bba74d31a3d2a5f9a6919e4ccc9880308cd4
     section_id: 26255
   supports: Short learner-print source for the selected д/т contrast.
+- id: T-213
+  quote: — А я перед вами чи після? Моє прізвище — Ковтун.
+  sha256: 0055bdc0bd5b80554396b295c7db768e6e5651517cb58028528566cabbab703c
+  source:
+    author: avramenko
+    chunk_id: 5-klas-ukrmova-avramenko-2022_s0081
+    file: 5-klas-ukrmova-avramenko-2022
+    grade: '5'
+    kind: textbook
+    page: 80
+    row_sha256: 0302d10ff5cfd49faa3167bca68f94bd0f0c2f41cc7f9c521c42741749e738d8
+    section_id: 26258
+  supports: Gives the fixed opening for saying a last name in a first meeting.
 videos:
 - channel: Ukrainian with Olha
   checked:
@@ -701,3 +714,87 @@ videos:
     6a7696925445eade19f709f90bb150b132bd2479726c5926fc1b28835f86730c. The recording gives the letter and an example word.
     Listen to the example's initial sound. Other words in the clip are listening exposure only. Optional comparison cue. Focus
     on the hard initial consonant of the example word.
+- channel: Speak Ukrainian
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-01'
+    final_url: https://d3ctxlq1ktw2nl.cloudfront.net/staging/2022-8-23/fdc6960a-63b5-4994-ac77-828a838c0d70.mp3#t=99.43,102.25
+    http_status: 200
+  id: V-218
+  models:
+    letters: []
+    segment: 99.43–102.25
+    words:
+    - W-297
+  url: https://d3ctxlq1ktw2nl.cloudfront.net/staging/2022-8-23/fdc6960a-63b5-4994-ac77-828a838c0d70.mp3#t=99.43,102.25
+  use: Hear the fixed opening for saying a last name.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-01'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/51_vykladach_vykladachka.mp3#t=0,0.94
+    http_status: 200
+  id: V-219
+  models:
+    letters: []
+    segment: 0–0.94
+    words:
+    - W-243
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/51_vykladach_vykladachka.mp3#t=0,0.94
+  use: Hear the university instructor label.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-01'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/43_inzhener_inzhenerka.mp3#t=0,0.86
+    http_status: 200
+  id: V-220
+  models:
+    letters: []
+    segment: 0–0.86
+    words:
+    - W-260
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/43_inzhener_inzhenerka.mp3#t=0,0.86
+  use: Hear the engineer label.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-01'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/39_dyzainer_dyzainerka.mp3#t=0,0.91
+    http_status: 200
+  id: V-221
+  models:
+    letters: []
+    segment: 0–0.91
+    words:
+    - W-261
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/39_dyzainer_dyzainerka.mp3#t=0,0.91
+  use: Hear the designer label.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-01'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/44_zhurnalist_zhurnalistka.mp3#t=0,0.97
+    http_status: 200
+  id: V-222
+  models:
+    letters: []
+    segment: 0–0.97
+    words:
+    - W-320
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/44_zhurnalist_zhurnalistka.mp3#t=0,0.97
+  use: Hear the journalist label.
+- channel: Hromadske Radio
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-01'
+    final_url: https://static.hromadske.radio/2024/04/hr-dobrovolci-24-04-11_kotlyrevskii.mp3#t=1282.12,1282.96
+    http_status: 200
+  id: V-223
+  models:
+    letters: []
+    segment: 1282.12–1282.96
+    words:
+    - W-259
+  url: https://static.hromadske.radio/2024/04/hr-dobrovolci-24-04-11_kotlyrevskii.mp3#t=1282.12,1282.96
+  use: Hear the IT professional label in the bounded original excerpt.

@@ -1,10 +1,10 @@
 built_with:
   kaikki_attribution: Wiktionary via Kaikki.org, CC BY-SA 3.0
   kaikki_content_sha256: f46d122c51fda2c6972674a544583c9137efb3ace435256dbe37abf6f8a3e5d3
-  mcp_commit: 6d32ad1a8a657e2537da788e267f985b53322abf
+  mcp_commit: 05d665fe688086868edd79ffd4107f1d65da040f
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: dc1178b4d1c8fbe8df097ace3bd567b7c07b035c344c5607895f087a1932cfd6
+  sources_db: 21a261e8afb0814345f6eeb6b165b45d82e246be238f594680a42c6806903790
   sources_db_scheme: rows-v2
   trie: c84b7add428b9fc1698b3abdac5a13f53361114d687eaa9b5e6116f1ca4fbbec
   ulif_forms: 7487d5ea22eb68949087667f5a84edd7c9f897ddf78be61a8cef5fe1e0a28493
@@ -33875,6 +33875,16 @@ words:
 - definition_sha256: 8188aed89b3d1e5d3c8c4cbbebdc1be435f37ca71b7f4681c4e687aff0d1a995
   entry:
     source: formula
+  gloss_basis:
+    binding: _sense_bindings.yaml#W-297
+    method: formula_row.v1
+  gloss_en: My surname is...
+  gloss_ref:
+    evidence_id: textbook:5-klas-ukrmova-avramenko-2022_s0081
+    receipt_sha256: 76cedbc994e093740e45cb17a11cf33ed96c975e0949974854465af6d48f3cd5
+    row_sha256: 0302d10ff5cfd49faa3167bca68f94bd0f0c2f41cc7f9c521c42741749e738d8
+    span: My surname is...
+  gloss_source: textbook
   id: W-297
   kind: formula
   note: Fixed expression; gloss only from the validated public formula-row binding. Unbound expressions remain withheld in
@@ -35495,3 +35505,140 @@ words:
   - form: улюбленець
     word: W-317
   text: домашній улюбленець
+- cefr:
+    level: A1
+    row_id: 4457
+    row_sha256: 70c8cc4aad2f7951980fef09105ec9211c020769e49c324a1d6e2f7f9bbc3845
+    source: puls
+  entry:
+    entry_id: 117452
+    source: vesum
+  forms:
+  - form: журналістові
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: журналі́стові
+    tags: noun:anim:m:v_dav
+  - form: журналісту
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: журналі́сту
+    tags: noun:anim:m:v_dav
+  - form: журналісте
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: журналі́сте
+    tags: noun:anim:m:v_kly
+  - form: журналістові
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: журналі́стові
+    tags: noun:anim:m:v_mis
+  - form: журналісту
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: журналі́сту
+    tags: noun:anim:m:v_mis
+  - form: журналісті
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: журналі́сті
+    tags: noun:anim:m:v_mis
+  - form: журналіст
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: журналі́ст
+    tags: noun:anim:m:v_naz
+  - form: журналістом
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: журналі́стом
+    tags: noun:anim:m:v_oru
+  - form: журналіста
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: журналі́ста
+    tags: noun:anim:m:v_rod
+  - form: журналіста
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: журналі́ста
+    tags: noun:anim:m:v_zna
+  - form: журналістам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: журналі́стам
+    tags: noun:anim:p:v_dav
+  - form: журналісти
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: журналі́сти
+    tags: noun:anim:p:v_kly
+  - form: журналістах
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: журналі́стах
+    tags: noun:anim:p:v_mis
+  - form: журналісти
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: журналі́сти
+    tags: noun:anim:p:v_naz
+  - form: журналістами
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: журналі́стами
+    tags: noun:anim:p:v_oru
+  - form: журналістів
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: журналі́стів
+    tags: noun:anim:p:v_rod
+  - form: журналістів
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: журналі́стів
+    tags: noun:anim:p:v_zna
+  - form: журналісти
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: журналі́сти
+    tags: noun:anim:p:v_zna:rare
+  gloss_en: journalist
+  gloss_ref:
+    id: 527
+    row_sha256: d95533c44d0bb4799c4d5e5155af3caefaac04b0a0a57dc5075eaae68a73ce93
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-320
+  lemma: журналіст
+  meaning: journalist
+  note: Adult profession in the approved A1 r6 arc, with the original Ukrainian Lessons Work and Employment recording.
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - журналі́ст
+    - 1
+    row_sha256: 99f4d3f241f2af64194014d72cbcb37f83a67e43da106a0cd0bd0d282e4c3129
+    source: ulif

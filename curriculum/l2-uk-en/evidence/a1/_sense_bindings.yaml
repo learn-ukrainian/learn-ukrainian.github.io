@@ -1275,6 +1275,17 @@ bindings:
   table: dmklinger_uk_en
   word: W-296
 - attestation:
+    evidence_id: textbook:5-klas-ukrmova-avramenko-2022_s0081
+    gloss: My surname is...
+    pack: who-am-i
+    quote: Моє прізвище — Ковтун.
+    row_sha256: 0302d10ff5cfd49faa3167bca68f94bd0f0c2f41cc7f9c521c42741749e738d8
+    text_id: T-213
+  definition_sha256: 8188aed89b3d1e5d3c8c4cbbebdc1be435f37ca71b7f4681c4e687aff0d1a995
+  method: formula_row.v1
+  receipt_sha256: 76cedbc994e093740e45cb17a11cf33ed96c975e0949974854465af6d48f3cd5
+  word: W-297
+- attestation:
     evidence_id: textbook:6-klas-ukrmova-avramenko-2023_s0007
     gloss: what's your name?
     pack: who-am-i

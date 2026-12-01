@@ -3,7 +3,7 @@ module: who-am-i
 level: a1
 sequence: 3
 slug: who-am-i
-version: '5.0'
+version: '6.0'
 title: Мене звати...
 subtitle: Names, occupations, origin, syllables and consonant contrasts
 focus: Introduce yourself and ask about identity in an adult or teen first meeting. Use English support
@@ -29,12 +29,14 @@ changelog:
   origin replies in lesson 3, and add supported profile writing in lesson 4.'
 - '5.0 (2026-12-01): Ground voicing in word pairs, clarify the source rule and fixed origin replies,
   and keep the scored exchange within the practised profiles.'
+- '6.0 (2026-12-01): Teach the attested surname opening and broaden adult occupation choices
+  with original recordings.'
 arc_ref:
   level: a1
   position: 3
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/who-am-i.yaml
-  sha256: 'cf2a051778cbf5675e79742b3ca0026573ff46ab4d74438165878640a1024a78'
+  sha256: '58de9b6655288716b06d30370961554b92a9921f74cb5dd22511586f571422a2'
 lessons:
 - n: 1
   slug: names-and-professions
@@ -237,6 +239,9 @@ lessons:
       - lemma: Як вас звати?
         evidence: W-298
         forms: []
+      - lemma: Моє прізвище...
+        evidence: W-297
+        forms: []
       incidental: []
       recycled:
       - W-001
@@ -254,6 +259,9 @@ lessons:
       as an oral variant from T-205. Keep the peer variant out of learner reading and copying because
       its Б is acquired in the next module. Give the same English meaning for both questions and
       use W-296 to answer each. Reuse the occupation model from lesson 1 with the two student labels.
+      For a reception card with a separate surname field, play V-218 and give the meaning of its
+      fixed opening. Pair it with the modelled surname from T-213. Let the learner say the whole
+      reply. Keep the opening by ear until the learner has acquired Щ.
       Use T-201 to show the two tongue positions. Compare the hard Н in the
       known syllable from lesson 1 with the final soft Н in день. Use T-207 to show that ь marks
       the preceding consonant's softness and has no separate sound. Match З, У, Х, ь and Г to
@@ -267,6 +275,7 @@ lessons:
       - W-227
       - W-296
       - W-298
+      - W-297
     uses:
       grammar: []
       vocabulary:
@@ -283,6 +292,7 @@ lessons:
     - T-205
     - T-207
     - T-209
+    - T-213
     - S-202
     - V-201
     - V-203
@@ -292,6 +302,7 @@ lessons:
     - V-212
     - V-213
     - V-217
+    - V-218
     practice:
     - a1
     - a3
@@ -305,6 +316,7 @@ lessons:
       - W-227
       - W-296
       - W-298
+      - W-297
       - W-001
       - W-002
       - W-091
@@ -325,12 +337,14 @@ lessons:
     focus: Match З, У, Х, ь and Г to the worked print cues before using them in acquired words.
       Rehearse both roles in the receptionist's name exchange with the printed question and a worked
       reply. Give the profile's occupation using the model from lesson 1. Rehearse the peer question
-      as a whole spoken model when available.
+      as a whole spoken model when available. For the reception card with a surname field, replay
+      the recorded opening and append the worked surname aloud.
     targets:
     - W-226
     - W-227
     - W-296
     - W-298
+    - W-297
     learner_reads: []
   - id: a2
     type: quiz
@@ -385,6 +399,8 @@ lessons:
     use: Optional replay of the final soft consonant in день.
   - evidence: V-217
     use: Optional replay of the hard initial Н to compare with the soft final consonant.
+  - evidence: V-218
+    use: Model the surname opening by ear before the reception-card reply.
   practice:
     vocabulary: core
     stress: []
@@ -392,9 +408,9 @@ lessons:
     - a2
 - n: 3
   slug: syllables-for-speaking
-  title: Saying where you are from
+  title: Saying where you are from and what you do
   kind: teach
-  job: Choose and say the origin reply for one of two course profiles with the practised stress.
+  job: Choose and say an origin reply and a supported occupation for a course profile.
   rationale: Learners use syllable beats and stress to make the origin part of an introduction clear.
     A course profile gives the word for language a practical use as a field label. English explains
     the situation and decodable print supports the spoken reply.
@@ -425,6 +441,21 @@ lessons:
         forms:
         - noun:inanim:f:v_naz:prop:geo
         - noun:inanim:f:v_rod:prop:geo
+      - lemma: викладач
+        evidence: W-243
+        forms: [noun:anim:m:v_naz]
+      - lemma: інженер
+        evidence: W-260
+        forms: [noun:anim:m:v_naz]
+      - lemma: дизайнер
+        evidence: W-261
+        forms: [noun:anim:m:v_naz]
+      - lemma: журналіст
+        evidence: W-320
+        forms: [noun:anim:m:v_naz]
+      - lemma: айтівець
+        evidence: W-259
+        forms: [noun:anim:m:v_naz]
       incidental: []
       recycled:
       - W-001
@@ -440,6 +471,12 @@ lessons:
       labels. Teach the replies as fixed chunks, with no explanation of the change in ending.
       Use T-203 to mark the beats in both replies' country forms and compare them with the verified
       stress. Say each whole reply for its profile.
+      Offer the same profiles as university instructors, engineers, designers, journalists or
+      IT professionals. Play V-219 through V-223 with the matching pictures and
+      English labels. Contextualise the IT label in a conversation with a peer.
+      Reuse the T-209 occupation reply. The learner selects one role, hears its whole job label and
+      says it with the acquired first-person opening. Keep these labels by ear while their
+      remaining letters are being introduced.
     introduces:
       letters: *id007
       grammar: &id008
@@ -448,6 +485,11 @@ lessons:
       - W-196
       - W-312
       - W-195
+      - W-243
+      - W-260
+      - W-261
+      - W-320
+      - W-259
     uses:
       grammar: []
       vocabulary:
@@ -460,10 +502,17 @@ lessons:
     - S-201
     - T-205
     - T-208
+    - T-209
     - V-201
     - V-204
+    - V-219
+    - V-220
+    - V-221
+    - V-222
+    - V-223
     practice:
     - a1
+    - a3
     needs: []
   - id: s2
     kind: practice
@@ -508,12 +557,36 @@ lessons:
     options:
     - Я з Канади
     - Я з Аргентини
+  - id: a3
+    type: quiz
+    placement: inline
+    focus: Play one of the recorded occupation labels. Select its picture from at least two
+      previously worked role cards, then replay the source for feedback. Shuffle the choices.
+      Say the role with the acquired first-person opening. Use English role labels with the
+      pictures and keep the new Ukrainian labels out of the print.
+    targets:
+    - W-243
+    - W-260
+    - W-261
+    - W-320
+    - W-259
+    learner_reads: []
   videos:
   - evidence: V-201
     use: 'Lesson 3 s1: optional whole-video exposure to the first-meeting situation. Rehearse the taught turns
       with the visible cues.'
   - evidence: V-204
     use: Optional replay of the origin construction in Ukrainian Lessons Podcast 1-04.
+  - evidence: V-219
+    use: Model the university instructor role by ear.
+  - evidence: V-220
+    use: Model the engineer role by ear.
+  - evidence: V-221
+    use: Model the designer role by ear.
+  - evidence: V-222
+    use: Model the journalist role by ear.
+  - evidence: V-223
+    use: Model the IT professional role by ear.
   practice:
     vocabulary: core
     stress:

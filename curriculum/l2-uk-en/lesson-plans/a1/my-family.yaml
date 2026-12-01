@@ -3,7 +3,7 @@ module: my-family
 level: a1
 sequence: 4
 slug: my-family
-version: '8.0'
+version: '9.0'
 title: родина
 subtitle: Family photo captions, five new letters, the apostrophe and the b/p sound pair
 focus: Introduce people in a chosen family photo or equivalent using supported possessive phrases.
@@ -35,6 +35,8 @@ changelog:
   possession opening.'
 - '8.0 (2026-12-01): Add bounded original audio models for the two pet labels and
   practise their meaning by ear.'
+- '9.0 (2026-12-01): Limit the recap caption bank to whole possessive phrases
+  already modelled in the module.'
 arc_ref:
   level: a1
   position: 4
@@ -888,17 +890,17 @@ lessons:
       action: personalize
       context_en: A peer asks about a photo. Choose your own photo, a fictional family or
         an equivalent trusted circle; you do not have to disclose personal relationships.
-      instruction_en: Greet your peer. Choose the people or pet to introduce, then say and write two
-        short captions using the whole chunks. Ask about one person with the practised question
+      instruction_en: Greet your peer. Choose two of the worked mother, sister or brother captions,
+        then say and write them for the people in your chosen circle. Ask about one person with the practised question
         contour, then give the matching whole caption with the statement contour. Keep the strongest
         beat in one practised family word. As the chosen speaker, add one possession sentence about
-        a sibling or pet. Swap one whole caption for a different person or speaker. Use
-        the worked mother captions, two caption openings and family heading as your print bank. Adapt
-        their patterns to practised family words and point to each person your captions identify.
+        a sibling or pet. Swap one whole caption for a different person or speaker from the bank.
+        Choose from the six whole mother, sister and brother phrases you practised in lessons 1–3.
+        Point to each person your caption identifies.
       response_mode: spoken_or_written
       success_criteria_en:
-      - The chosen labels identify the intended people or pet.
-      - The possessive-label chunks match the intended speaker and recipient.
+      - Both selected captions identify the intended people.
+      - Both captions use whole practised phrases for the intended speaker and recipient.
       - The chosen family word uses its practised strong beat and the question and reply use their modelled contours.
       - The written captions follow the worked models, including the apostrophe if you use the family heading.
       - The possession sentence follows the model and matches the speaker and picture.
@@ -910,10 +912,6 @@ lessons:
         words:
         - твоя мама
         - моя мама
-      - ref: T-308
-        words:
-        - мій
-        - твій
       - ref: T-309
         words:
         - У мене є

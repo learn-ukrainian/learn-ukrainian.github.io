@@ -2327,3 +2327,10 @@
   - form: улюбленець
     word: W-317
   text: домашній улюбленець
+- allocated_at_build: 3469abda7035009da6f09897522278e5b90574508c1727d8fbe89cb60635ecf2
+  entry:
+    entry_id: 117452
+    source: vesum
+  id: W-320
+  lemma: журналіст
+  pos: noun

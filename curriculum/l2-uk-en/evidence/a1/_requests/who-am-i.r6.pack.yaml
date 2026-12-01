@@ -106,6 +106,14 @@ texts:
     first_words: Ґуля — куля, плоди — плоти,
     last_words: дужка — душка, дам — там.
   supports: Short learner-print source for the selected д/т contrast.
+- id: T-213
+  source:
+    table: textbooks
+    chunk_id: 5-klas-ukrmova-avramenko-2022_s0081
+  span:
+    first_words: — А я перед вами чи після?
+    last_words: Моє прізвище — Ковтун.
+  supports: Gives the fixed opening for saying a last name in a first meeting.
 videos:
 - id: V-201
   url: https://www.youtube.com/watch?v=3zZWCCS7igw
@@ -281,6 +289,66 @@ videos:
     - Н
     words: []
     segment: null
+# V-218 is Inna Samoilova's first introduction in the original Speak Ukrainian podcast:
+# https://podcasters.spotify.com/pod/show/speak-ukrainian/episodes/Slow-Ukrainian-Listening-Exercise-1-Story-About-Me-and-My-Family-e1o90g6
+# MP3 SHA-256: 9433abd24ab98da31dabbdd95e1c80b3bd398893781afb69c667078d86fbde18
+- id: V-218
+  url: https://d3ctxlq1ktw2nl.cloudfront.net/staging/2022-8-23/fdc6960a-63b5-4994-ac77-828a838c0d70.mp3#t=99.43,102.25
+  channel: Speak Ukrainian
+  use: Hear the fixed opening for saying a last name.
+  models:
+    letters: []
+    words: [W-297]
+    segment: 99.43–102.25
+# V-219–V-222 are the first words in the original two-form rows:
+# https://www.ukrainianlessons.com/ph-work/
+# MP3 SHA-256: a4be95b32fb794f1f7c591d3542d641895e9536c8d109c6e0a424998b9da6a48
+- id: V-219
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/51_vykladach_vykladachka.mp3#t=0,0.94
+  channel: Ukrainian Lessons
+  use: Hear the university instructor label.
+  models:
+    letters: []
+    words: [W-243]
+    segment: 0–0.94
+# MP3 SHA-256: 52f707c7e24a16c80bd07c884a0f2c7d5fb44da45d74e711b2e4fa661e41b209
+- id: V-220
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/43_inzhener_inzhenerka.mp3#t=0,0.86
+  channel: Ukrainian Lessons
+  use: Hear the engineer label.
+  models:
+    letters: []
+    words: [W-260]
+    segment: 0–0.86
+# MP3 SHA-256: 5ac6e6d1f7255e0ca930007a04faea1d9dc674196040c8bfdc2ef9d64ee5c6c5
+- id: V-221
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/39_dyzainer_dyzainerka.mp3#t=0,0.91
+  channel: Ukrainian Lessons
+  use: Hear the designer label.
+  models:
+    letters: []
+    words: [W-261]
+    segment: 0–0.91
+# MP3 SHA-256: 32de8a273e7d8bf77cc02fe983736a9d0c30d619033e0ba4d57a2ced360095fd
+- id: V-222
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/44_zhurnalist_zhurnalistka.mp3#t=0,0.97
+  channel: Ukrainian Lessons
+  use: Hear the journalist label.
+  models:
+    letters: []
+    words: [W-320]
+    segment: 0–0.97
+# V-223 is the host's question near the end of the original broadcast; the publisher
+# transcript gives the same occupation: https://hromadske.radio/podcasts/dobrovoltsi/1328926
+# MP3 SHA-256: 36279c814b23a6ca126bfaabf64868d7a5552a08c62205618332e395c4dcc66a
+- id: V-223
+  url: https://static.hromadske.radio/2024/04/hr-dobrovolci-24-04-11_kotlyrevskii.mp3#t=1282.12,1282.96
+  channel: Hromadske Radio
+  use: Hear the IT professional label in the bounded original excerpt.
+  models:
+    letters: []
+    words: [W-259]
+    segment: 1282.12–1282.96
 standard:
 - id: S-201
   lines: 588-588
