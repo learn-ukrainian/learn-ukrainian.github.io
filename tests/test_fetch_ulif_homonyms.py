@@ -36,6 +36,7 @@ from scripts.lexicon.runner.fetch_ulif_homonyms import (
     build_a1_a2_spellings,
     main,
     parse_stored,
+    prepare_database,
     run_fetch,
     run_walk,
     status_text,
@@ -190,7 +191,7 @@ def test_zamok_group_stores_three_entries_and_tab_sets(tmp_path):
             (3, "synonyms"),
         ]
         request = ledger.conn.execute("SELECT request_sha256 FROM responses WHERE role = 'entry' LIMIT 1").fetchone()
-        cache = sqlite3.connect(tmp_path / "cache.db")
+        cache = prepare_database(tmp_path / "cache.db")
         from scripts.lexicon import ulif_raw_cache
 
         payload = ulif_raw_cache.get(request["request_sha256"], path=ulif_raw_cache.cache_path(tmp_path / "cache.db"))
@@ -209,7 +210,7 @@ def test_zamok_group_stores_three_entries_and_tab_sets(tmp_path):
     finally:
         ledger.close()
     assert differing == 0
-    assert rows == [
+    assert [tuple(row) for row in rows] == [
         (1, "За́мок", "(населений пункт в Україні)", 1),
         (2, "за́мок", "(будівля)", 1),
         (3, "замо́к", "(пристрій для замикання тощо)", 1),
@@ -592,30 +593,6 @@ def test_session_reseed_then_absent(tmp_path):
     assert state == "absent_from_ulif"
 
 
-def test_unmigrated_database_stops_before_requests(tmp_path):
-    from tests.test_ulif_dictua import _sqlite_master_bytes, _write_old_ulif_db
-
-    db_path = _write_old_ulif_db(tmp_path / "old.db")
-    before = _sqlite_master_bytes(db_path)
-    calls = {"n": 0}
-
-    def handler(method: str, data: dict[str, str] | None) -> HttpResult:
-        calls["n"] += 1
-        return HttpResult(200, "", {})
-
-    code = run_fetch(
-        spellings=["замок"],
-        state_dir=tmp_path / "state",
-        db_path=db_path,
-        transport=handler,
-        sleep=_noop_sleep,
-        scanner=lambda: False,
-    )
-    assert code == EXIT_USAGE
-    assert calls["n"] == 0
-    assert _sqlite_master_bytes(db_path) == before
-
-
 def test_equal_content_hash_marks_checked_without_rewriting(tmp_path):
     page = _register(["ду́же"], "seed", paging=False)
     entry = _html("duzhe.html")
@@ -626,7 +603,7 @@ def test_equal_content_hash_marks_checked_without_rewriting(tmp_path):
         return HttpResult(200, page, {})
 
     assert _run(tmp_path, ["дуже"], _Scripted(handler)) == EXIT_OK
-    cache = sqlite3.connect(tmp_path / "cache.db")
+    cache = prepare_database(tmp_path / "cache.db")
     ledger = _ledger(tmp_path)
     try:
         parse_stored(ledger, cache)
@@ -637,7 +614,7 @@ def test_equal_content_hash_marks_checked_without_rewriting(tmp_path):
         cache.commit()
         assert parse_stored(ledger, cache) == 0
         row = cache.execute("SELECT canonical_headword, homonym_checked FROM ulif_dictua_entries").fetchone()
-        assert row == ("KEEP", 1)
+        assert tuple(row) == ("KEEP", 1)
         cache.execute("UPDATE ulif_dictua_entries SET content_sha256 = 'different', homonym_checked = 0")
         cache.commit()
         assert parse_stored(ledger, cache) == 1
@@ -724,7 +701,7 @@ def test_same_stress_homonyms_keep_two_indexes_and_glosses(tmp_path):
     try:
         row = ledger.conn.execute("SELECT state, entry_count FROM spellings WHERE spelling = 'ішим'").fetchone()
         assert (row["state"], row["entry_count"]) == ("stored", 2)
-        cache = sqlite3.connect(tmp_path / "cache.db")
+        cache = prepare_database(tmp_path / "cache.db")
         cache.row_factory = sqlite3.Row
         differing = parse_stored(ledger, cache)
         rows = cache.execute(
@@ -771,7 +748,7 @@ def test_same_stress_homonym_indexes_stable_across_rerun(tmp_path):
     assert _run(tmp_path, ["ішим"], _Scripted(handler)) == EXIT_OK
     ledger = _ledger(tmp_path)
     try:
-        cache = sqlite3.connect(tmp_path / "cache.db")
+        cache = prepare_database(tmp_path / "cache.db")
         cache.row_factory = sqlite3.Row
         parse_stored(ledger, cache)
         first = {
@@ -787,7 +764,7 @@ def test_same_stress_homonym_indexes_stable_across_rerun(tmp_path):
     assert _run(tmp_path, ["ішим"], _Scripted(handler), refetch=True) == EXIT_OK
     ledger = _ledger(tmp_path)
     try:
-        cache = sqlite3.connect(tmp_path / "cache.db")
+        cache = prepare_database(tmp_path / "cache.db")
         cache.row_factory = sqlite3.Row
         parse_stored(ledger, cache)
         second = {
@@ -803,7 +780,7 @@ def test_same_stress_homonym_indexes_stable_across_rerun(tmp_path):
     assert set(first.values()) == {1, 2}
 
 
-def test_printed_number_mismatch_refuses_group_write(tmp_path, monkeypatch):
+def test_printed_number_mismatch_refuses_group_write(tmp_path, monkeypatch, capsys):
     """Fail closed when every entry prints a number that disagrees with register order.
 
     The mismatch is built in test code by altering the parsed value — fixtures
@@ -839,7 +816,7 @@ def test_printed_number_mismatch_refuses_group_write(tmp_path, monkeypatch):
     monkeypatch.setattr(runner, "parse_ulif_entry", flipped)
 
     ledger = _ledger(tmp_path)
-    cache = sqlite3.connect(tmp_path / "cache.db")
+    cache = prepare_database(tmp_path / "cache.db")
     cache.row_factory = sqlite3.Row
     try:
         differing = parse_stored(ledger, cache)
@@ -851,11 +828,164 @@ def test_printed_number_mismatch_refuses_group_write(tmp_path, monkeypatch):
         ledger.close()
 
     assert differing == 0
-    assert row["state"] == "error"
-    assert row["error"] == "printed_number_mismatch register=[1, 2] printed=[2, 1]"
+    assert (row["state"], row["error"]) == ("stored", "")
+    assert "skipped: ішим: printed_number_mismatch register=[1, 2] printed=[2, 1]" in capsys.readouterr().err
     assert entries == []
     assert '"printed": ["2", "1"]' in meta
     assert '"register": [1, 2]' in meta
+
+
+def _ishym_handler(method: str, data: dict[str, str] | None) -> HttpResult:
+    entry = {"Select$4": _html("ishym-entry-1.html"), "Select$5": _html("ishym-entry-2.html")}
+    if method == "GET":
+        return HttpResult(200, _html("ishym-seed.html"), {})
+    assert data is not None
+    if any(key.endswith("search.x") for key in data):
+        return HttpResult(200, _html("ishym-tsearch.html"), {})
+    return HttpResult(200, entry.get(data.get("__EVENTARGUMENT", ""), entry["Select$4"]), {})
+
+
+def test_run_and_walk_never_open_sources_store(tmp_path, monkeypatch):
+    """Defect class: network acquisition opens or writes the Sources store (#1735 P1).
+
+    Two ``--db`` inputs: a real selector over a generation, and a plain fixture
+    file while the primary checkout holds its own store. Any SQLite, OS or file
+    open of either store, or any store session, raises; ``run`` and ``walk`` must
+    still acquire every body into the raw cache beside ``--db`` and record it in
+    the ledger.
+    """
+    import io
+
+    from lu_machinery.storage import topology
+    from lu_machinery.storage.topology import GENERATIONS_DIRNAME, SELECTOR_NAME
+
+    import scripts.lexicon.runner.fetch_ulif_homonyms as mod
+    from scripts.lexicon import ulif_raw_cache
+    from tests.test_fetch_ulif_walk import MockULIFServer
+
+    def make_store(root: Path) -> tuple[Path, Path]:
+        data = root / "data"
+        (data / GENERATIONS_DIRNAME).mkdir(parents=True)
+        generation = data / GENERATIONS_DIRNAME / "sources.20261201T000000Z-000000000000.db"
+        sqlite3.connect(generation).close()
+        selector = data / SELECTOR_NAME
+        selector.symlink_to(f"{GENERATIONS_DIRNAME}/{generation.name}")
+        return selector, generation
+
+    monkeypatch.delenv("LU_ULIF_RAW_CACHE", raising=False)
+    selector, generation = make_store(tmp_path / "store")
+    primary_selector, primary_generation = make_store(tmp_path / "primary")
+    monkeypatch.setattr(topology, "main_checkout_root", lambda _root=None: primary_selector.parent.parent)
+    fixture = tmp_path / "fixture" / "cache.db"
+    fixture.parent.mkdir()
+    store_files = {generation.resolve(), primary_generation.resolve()}
+    opened: list[str] = []
+
+    def guard(target: object) -> None:
+        raw = os.fsdecode(target) if isinstance(target, str | bytes | os.PathLike) else ""
+        path = raw.removeprefix("file:").split("?", 1)[0]
+        if path and Path(path).resolve() in store_files:
+            opened.append(path)
+            raise AssertionError(f"Sources store opened: {path}")
+
+    real_connect, real_os_open, real_io_open = sqlite3.connect, os.open, io.open
+
+    def guarded_connect(database, *args, **kwargs):
+        guard(database)
+        return real_connect(database, *args, **kwargs)
+
+    def guarded_os_open(path, *args, **kwargs):
+        guard(path)
+        return real_os_open(path, *args, **kwargs)
+
+    def guarded_io_open(file, *args, **kwargs):
+        guard(file)
+        return real_io_open(file, *args, **kwargs)
+
+    def no_session(db_path):
+        opened.append(f"store_writer({db_path})")
+        raise AssertionError("acquisition opened a Sources store session")
+
+    monkeypatch.setattr(sqlite3, "connect", guarded_connect)
+    monkeypatch.setattr(os, "open", guarded_os_open)
+    monkeypatch.setattr(io, "open", guarded_io_open)
+    monkeypatch.setattr(mod, "store_writer", no_session)
+    monkeypatch.setattr(mod.time, "sleep", lambda _seconds: None)
+    spellings = _write_spellings(tmp_path / "spellings.txt", ["ішим"])
+
+    for name, db, raw_cache in (
+        ("selector", selector, selector.parent.resolve() / "lexicon/cache/ulif_raw.sqlite"),
+        ("fixture", fixture, fixture.parent.resolve() / "lexicon/cache/ulif_raw.sqlite"),
+    ):
+        monkeypatch.setattr(mod, "_requests_transport", lambda _ua: _ishym_handler)
+        run_state = tmp_path / f"{name}-run-state"
+        assert (
+            main(["run", "--spellings-file", str(spellings), "--state-dir", str(run_state), "--db", str(db)]) == EXIT_OK
+        )
+        monkeypatch.setattr(mod, "_requests_transport", lambda _ua: MockULIFServer())
+        walk_state = tmp_path / f"{name}-walk-state"
+        assert main(["walk", "--state-dir", str(walk_state), "--db", str(db)]) == EXIT_OK
+
+        assert opened == []
+        assert ulif_raw_cache.cache_path(db) == raw_cache
+        for state_dir, expected_stored in ((run_state, {"ішим"}), (walk_state, {"дуже", "замок", "ішим"})):
+            ledger = SpellingLedger(state_dir / "ledger.sqlite")
+            try:
+                stored = {
+                    row[0] for row in ledger.conn.execute("SELECT spelling FROM spellings WHERE state = 'stored'")
+                }
+                digests = [row[0] for row in ledger.conn.execute("SELECT response_sha256 FROM responses")]
+            finally:
+                ledger.close()
+            assert expected_stored <= stored
+            assert digests
+            assert all(ulif_raw_cache.get(digest, path=raw_cache) is not None for digest in digests)
+    assert not fixture.exists()
+    for store in (generation, primary_generation):
+        assert [p.name for p in store.parent.iterdir()] == [store.name]
+
+
+def test_discarded_parse_leaves_replay_eligibility_unchanged(tmp_path, monkeypatch):
+    """Defect class: a parse whose store session is discarded still changes replay eligibility.
+
+    Only acquisition decides which groups are ``stored``. A printed-number
+    mismatch used to flip its group to ``error`` inside the session, so after a
+    discarded publication the replay silently skipped that group.
+    """
+    from lu_machinery.storage.generations import GenerationError
+
+    import scripts.lexicon.runner.fetch_ulif_homonyms as mod
+
+    assert _run(tmp_path, ["ішим"], _Scripted(_ishym_handler)) == EXIT_OK
+    real_parse = mod.parse_ulif_entry
+
+    def flipped(html: str, *, homonym_index: int, register_position: str = ""):
+        parsed = real_parse(html, homonym_index=homonym_index, register_position=register_position)
+        parsed["printed_homonym_number"] = "2" if homonym_index == 1 else "1"
+        return parsed
+
+    @contextmanager
+    def discarded_session(db_path):
+        yield db_path
+        raise GenerationError("publish_failed_retryable", "test discards the session")
+
+    def eligibility() -> list[tuple[str, str, str]]:
+        ledger = _ledger(tmp_path)
+        try:
+            return [tuple(row) for row in ledger.conn.execute("SELECT spelling, state, error FROM spellings")]
+        finally:
+            ledger.close()
+
+    monkeypatch.setattr(mod, "parse_ulif_entry", flipped)
+    monkeypatch.setattr(mod, "store_writer", discarded_session)
+    before = eligibility()
+    argv = ["parse", "--state-dir", str(tmp_path / "state"), "--db", str(tmp_path / "cache.db")]
+
+    assert before == [("ішим", "stored", "")]
+    assert main(argv) == EXIT_USAGE
+    assert eligibility() == before
+    assert main(argv) == EXIT_USAGE
+    assert eligibility() == before
 
 
 def test_walk_printed_number_mismatch_records_and_saves_group(tmp_path, monkeypatch):
@@ -871,13 +1001,13 @@ def test_walk_printed_number_mismatch_records_and_saves_group(tmp_path, monkeypa
 
     monkeypatch.setattr(runner, "parse_ulif_entry", flipped)
 
+    from scripts.lexicon import ulif_raw_cache
+
+    raw_cache = ulif_raw_cache.cache_path(tmp_path / "cache.db")
     ledger = _ledger(tmp_path)
-    cache = sqlite3.connect(tmp_path / "cache.db")
+    cache = prepare_database(tmp_path / "cache.db")
     cache.row_factory = sqlite3.Row
     try:
-        from scripts.lexicon.runner.fetch_ulif_homonyms import prepare_database
-
-        prepare_database(tmp_path / "cache.db").close()
         completed_rows = [
             {
                 "homonym_index": 1,
@@ -897,7 +1027,7 @@ def test_walk_printed_number_mismatch_records_and_saves_group(tmp_path, monkeypa
         for h_idx in (1, 2):
             body = _html(f"ishym-entry-{h_idx}.html").encode("utf-8")
             digest = runner._sha256(body)
-            runner._store_blob(cache, digest, body, "text/html; charset=utf-8")
+            runner._store_blob(raw_cache, digest, body, "text/html; charset=utf-8")
             ledger.conn.execute(
                 """
                 INSERT INTO register_rows (page_num, row_index, normalized_spelling, homonym_index, select_arg, stressed_headword, state, entry_sha256, created_at, updated_at)
@@ -915,7 +1045,8 @@ def test_walk_printed_number_mismatch_records_and_saves_group(tmp_path, monkeypa
         ledger.conn.commit()
         cache.commit()
 
-        differing = runner._commit_spelling_group(ledger, cache, "арканзас")
+        runner._assign_group_indexes(ledger, raw_cache, "арканзас")
+        differing = parse_stored(ledger, cache)
         row = ledger.conn.execute("SELECT state, entry_count FROM spellings WHERE spelling = 'арканзас'").fetchone()
         entries = list(
             cache.execute("SELECT homonym_index FROM ulif_dictua_entries WHERE normalized_query = 'арканзас'")
@@ -949,17 +1080,17 @@ def test_walk_printed_number_mismatch_retry_idempotent(tmp_path, monkeypatch):
 
     monkeypatch.setattr(runner, "parse_ulif_entry", flipped)
 
+    from scripts.lexicon import ulif_raw_cache
+
+    raw_cache = ulif_raw_cache.cache_path(tmp_path / "cache.db")
     ledger = _ledger(tmp_path)
-    cache = sqlite3.connect(tmp_path / "cache.db")
+    cache = prepare_database(tmp_path / "cache.db")
     cache.row_factory = sqlite3.Row
     try:
-        from scripts.lexicon.runner.fetch_ulif_homonyms import prepare_database
-
-        prepare_database(tmp_path / "cache.db").close()
         for h_idx in (1, 2):
             body = _html(f"ishym-entry-{h_idx}.html").encode("utf-8")
             digest = runner._sha256(body)
-            runner._store_blob(cache, digest, body, "text/html; charset=utf-8")
+            runner._store_blob(raw_cache, digest, body, "text/html; charset=utf-8")
             ledger.conn.execute(
                 """
                 INSERT INTO register_rows (page_num, row_index, normalized_spelling, homonym_index, select_arg, stressed_headword, state, entry_sha256, created_at, updated_at)
@@ -988,25 +1119,23 @@ def test_walk_printed_number_mismatch_retry_idempotent(tmp_path, monkeypatch):
 
         monkeypatch.setattr(runner, "_write_group", failing_write)
 
+        runner._assign_group_indexes(ledger, raw_cache, "арканзас")
         with pytest.raises(RuntimeError, match="simulated write failure"):
-            runner._commit_spelling_group(ledger, cache, "арканзас")
+            parse_stored(ledger, cache)
 
-        # After failure: count must NOT be incremented, state not stored
+        # After failure: count must NOT be incremented; the group stays eligible
         assert (ledger.meta("mismatch_groups", "0") or "0") == "0"
-        state = ledger.state_of("арканзас")
-        assert state != "stored"
+        assert ledger.state_of("арканзас") == "stored"
 
         # Step 2: Retry succeeds
         fail_write = False
-        runner._commit_spelling_group(ledger, cache, "арканзас")
+        parse_stored(ledger, cache)
 
         assert ledger.meta("mismatch_groups") == "1"
         assert ledger.state_of("арканзас") == "stored"
 
-        # Step 3: Repeated commit on reset state (idempotency check)
-        ledger.conn.execute("UPDATE spellings SET state = 'pending' WHERE spelling = 'арканзас'")
-        ledger.conn.commit()
-        runner._commit_spelling_group(ledger, cache, "арканзас")
+        # Step 3: Replaying the parse is idempotent
+        parse_stored(ledger, cache)
 
         assert ledger.meta("mismatch_groups") == "1"
     finally:
@@ -1425,10 +1554,10 @@ def test_resume_command_faithful_options_and_quoting(tmp_path, capsys, monkeypat
 
 
 def test_operator_interrupt_during_setup_returns_exit_interrupted(tmp_path, capsys, monkeypatch):
-    def fake_prepare(db_path):
+    def fake_cache_path(db_path):
         raise KeyboardInterrupt()
 
-    monkeypatch.setattr("scripts.lexicon.runner.fetch_ulif_homonyms.prepare_database", fake_prepare)
+    monkeypatch.setattr("scripts.lexicon.ulif_raw_cache.cache_path", fake_cache_path)
     code = _run(tmp_path, ["тест"], lambda m, d: HttpResult(200, "", {}))
     assert code == EXIT_INTERRUPTED
     err = capsys.readouterr().err
@@ -1572,26 +1701,6 @@ def test_final_accounting_retains_requests_on_interruption_after_request_cap(tmp
         assert check_ledger.meta("requests_made") == "9"
     finally:
         check_ledger.close()
-
-
-def test_stop_summary_guaranteed_on_db_setup_failure(tmp_path, capsys):
-    from tests.test_ulif_dictua import _write_old_ulif_db
-
-    db_path = _write_old_ulif_db(tmp_path / "old.db")
-
-    code = run_fetch(
-        spellings=["тест"],
-        state_dir=tmp_path / "state",
-        db_path=db_path,
-        transport=lambda m, d: HttpResult(200, "", {}),
-        sleep=_noop_sleep,
-        scanner=lambda: False,
-    )
-    assert code == EXIT_USAGE
-    err = capsys.readouterr().err
-    assert "=== ULIF Fetch Stop Summary ===" in err
-    assert "Reason:               database error:" in err
-    assert "Resume command:" in err
 
 
 def test_stop_summary_guaranteed_on_lock_refusal(tmp_path, capsys):

@@ -11,6 +11,7 @@ from pathlib import Path
 
 import pytest
 
+from scripts.lexicon import ulif_raw_cache
 from scripts.lexicon.runner import fetch_ulif_homonyms as ulif_walk
 from scripts.lexicon.runner.fetch_ulif_homonyms import (
     HttpResult,
@@ -374,7 +375,7 @@ def test_previous_page_anchor_handles_short_terminal_page(
     window = previous[25 - previous_suffix :] + terminal
     size = 25 + terminal_size  # Not a multiple of the register page size.
     ledger = SpellingLedger(tmp_path / "ledger.sqlite")
-    cache = ulif_walk.prepare_database(tmp_path / "cache.db")
+    raw_cache = ulif_raw_cache.cache_path(tmp_path / "cache.db")
     try:
         ledger.ensure_page(1, start_headword=previous[0], end_headword=previous[-1], row_count=25)
         for index, word in enumerate(previous):
@@ -392,14 +393,14 @@ def test_previous_page_anchor_handles_short_terminal_page(
 
         fast_forwarded: list[int] = []
 
-        def fast_forward(client, ledger, cache, seed_tokens, start_headword, target_page, *, quiet=False):
+        def fast_forward(client, ledger, raw_cache, seed_tokens, start_headword, target_page, *, quiet=False):
             fast_forwarded.append(target_page)
             html = _register_html(terminal, size=size)
             return html, parse_register_list(html)
 
         monkeypatch.setattr(ulif_walk, "_fast_forward_to_page", fast_forward)
         client = PoliteClient(transport, delay_seconds=1, sleep=lambda _seconds: None)
-        _, rows, offset = _reseed_to_page(client, ledger, cache, target_page=2, start_headword="p00", quiet=True)
+        _, rows, offset = _reseed_to_page(client, ledger, raw_cache, target_page=2, start_headword="p00", quiet=True)
         assert searches == [previous[-1]]
         assert [row["stressed"] for row in rows] == list(window if direct else terminal)
         assert offset == (previous_suffix if direct else 0)
@@ -426,7 +427,6 @@ def test_previous_page_anchor_handles_short_terminal_page(
                 == previous_suffix - 25
             )
     finally:
-        cache.close()
         ledger.close()
 
 
@@ -452,7 +452,7 @@ def test_previous_page_suffix_guard_with_homonyms_and_known_target_start(
     target = (target_start or "T",)
     window = suffix + target
     ledger = SpellingLedger(tmp_path / "ledger.sqlite")
-    cache = ulif_walk.prepare_database(tmp_path / "cache.db")
+    raw_cache = ulif_raw_cache.cache_path(tmp_path / "cache.db")
     try:
         ledger.ensure_page(1, start_headword=previous[0], end_headword=previous[-1], row_count=25)
         for index, word in enumerate(previous):
@@ -470,7 +470,7 @@ def test_previous_page_suffix_guard_with_homonyms_and_known_target_start(
 
         fast_forwarded: list[int] = []
 
-        def fast_forward(client, ledger, cache, seed_tokens, start_headword, target_page, *, quiet=False):
+        def fast_forward(client, ledger, raw_cache, seed_tokens, start_headword, target_page, *, quiet=False):
             fast_forwarded.append(target_page)
             html = _register_html(target, size=26)
             return html, parse_register_list(html)
@@ -480,10 +480,9 @@ def test_previous_page_suffix_guard_with_homonyms_and_known_target_start(
         # alignment decision, while this checks what a unique offset permits.
         monkeypatch.setattr(ulif_walk, "_resume_window_offset", lambda *args, **kwargs: len(suffix) - 25)
         client = PoliteClient(transport, delay_seconds=1, sleep=lambda _seconds: None)
-        _, rows, offset = _reseed_to_page(client, ledger, cache, target_page=2, start_headword="p00", quiet=True)
+        _, rows, offset = _reseed_to_page(client, ledger, raw_cache, target_page=2, start_headword="p00", quiet=True)
         assert [row["stressed"] for row in rows] == list(window if direct else target)
         assert offset == (len(suffix) if direct else 0)
         assert fast_forwarded == ([] if direct else [2])
     finally:
-        cache.close()
         ledger.close()

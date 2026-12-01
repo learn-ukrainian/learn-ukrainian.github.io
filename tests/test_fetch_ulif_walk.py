@@ -12,6 +12,7 @@ from typing import ClassVar
 
 import pytest
 
+from scripts.lexicon import ulif_raw_cache
 from scripts.lexicon.runner import fetch_ulif_homonyms as ulif_walk
 from scripts.lexicon.runner.fetch_ulif_homonyms import (
     EXIT_FORBIDDEN,
@@ -56,6 +57,17 @@ def _html(name: str) -> str:
 
 def _noop_sleep(_seconds: float) -> None:
     return None
+
+
+def _apply_stored_groups(state_dir: Path, db_path: Path) -> int:
+    """Apply the walk's stored groups; acquisition itself never opens the store."""
+    ledger = SpellingLedger(state_dir / "ledger.sqlite")
+    cache = ulif_walk.prepare_database(db_path)
+    try:
+        return parse_stored(ledger, cache)
+    finally:
+        cache.close()
+        ledger.close()
 
 
 def _register_html(
@@ -336,6 +348,7 @@ def test_full_walk_stores_every_row_exactly_once(tmp_path: Path):
         scanner=lambda: False,
     )
     assert code == EXIT_OK
+    assert _apply_stored_groups(state_dir, db_path) == 0
 
     ledger = SpellingLedger(state_dir / "ledger.sqlite")
     try:
@@ -468,7 +481,7 @@ def test_parse_stored_gives_identical_rows_for_both_paradigm_sources(tmp_path: P
     )
 
     ledger = SpellingLedger(state_dir / "ledger.sqlite")
-    conn = sqlite3.connect(db_path)
+    conn = ulif_walk.prepare_database(db_path)
     try:
         differing = parse_stored(ledger, conn)
         assert differing == 0
@@ -527,7 +540,7 @@ def test_parse_stored_uses_completed_entry_after_interrupted_retry(tmp_path: Pat
     )
 
     ledger = SpellingLedger(state_dir / "ledger.sqlite")
-    cache = sqlite3.connect(db_path)
+    cache = ulif_walk.prepare_database(db_path)
     try:
         responses = list(
             ledger.conn.execute(
@@ -542,6 +555,7 @@ def test_parse_stored_uses_completed_entry_after_interrupted_retry(tmp_path: Pat
         assert len(completed) == 2
         assert completed[0]["entry_sha256"] == responses[1][0]
 
+        assert parse_stored(ledger, cache) == 0
         cache.execute(
             "UPDATE ulif_dictua_entries SET canonical_headword = 'KEEP' "
             "WHERE normalized_query = 'ішим' AND homonym_index = 1"
@@ -557,7 +571,7 @@ def test_parse_stored_uses_completed_entry_after_interrupted_retry(tmp_path: Pat
             )
         )
         duplicate = ledger.conn.execute("SELECT duplicate_content FROM spellings WHERE spelling = 'ішим'").fetchone()[0]
-        assert rows[0] == (1, "KEEP")
+        assert tuple(rows[0]) == (1, "KEEP")
         assert len(rows) == 2
         assert [row[0] for row in rows] == [1, 2]
         assert duplicate == 0
@@ -593,6 +607,7 @@ def test_completed_attempt_is_the_only_source_of_tabs_in_offline_and_live_paths(
     position = "1:0"
     ledger = SpellingLedger(tmp_path / "state" / "ledger.sqlite")
     cache = prepare_database(tmp_path / "cache.db")
+    raw_cache = ulif_raw_cache.cache_path(tmp_path / "cache.db")
     try:
         entry_html = _html("ishym-entry-1.html")
         entry_sha = ulif_walk._sha256(entry_html.encode("utf-8"))
@@ -604,8 +619,7 @@ def test_completed_attempt_is_the_only_source_of_tabs_in_offline_and_live_paths(
             (entry_sha, entry_html),
             *[(ulif_walk._sha256(v.encode()), v) for v in tab_bodies.values()],
         ]:
-            ulif_walk._store_blob(cache, digest, body.encode("utf-8"), "text/html; charset=utf-8")
-        cache.commit()
+            ulif_walk._store_blob(raw_cache, digest, body.encode("utf-8"), "text/html; charset=utf-8")
 
         ledger.ensure_row(1, 0, select_arg="Select$0", stressed_headword="Іши́м", normalized_spelling=spelling)
         # An interrupted attempt saved X; the completed attempt saved Y from the same entry body.
@@ -635,8 +649,6 @@ def test_completed_attempt_is_the_only_source_of_tabs_in_offline_and_live_paths(
             ref = cache.execute(
                 "SELECT raw_response_ref FROM ulif_dictua_entries WHERE normalized_query = ?", (spelling,)
             ).fetchone()[0]
-            from scripts.lexicon import ulif_raw_cache
-
             manifest = ulif_raw_cache.resolve_ref(ref, path=ulif_raw_cache.cache_path(tmp_path / "cache.db"))
             assert manifest is not None
             return set(json.loads(manifest))
@@ -648,7 +660,8 @@ def test_completed_attempt_is_the_only_source_of_tabs_in_offline_and_live_paths(
         cache.execute("DELETE FROM ulif_dictua_entries")
         cache.commit()
         ledger.mark(spelling, "pending")
-        assert ulif_walk._commit_spelling_group(ledger, cache, spelling) == 0
+        ulif_walk._assign_group_indexes(ledger, raw_cache, spelling)
+        assert parse_stored(ledger, cache) == 0
         assert stored_raw_kinds() == {"phraseology"}
     finally:
         cache.close()
@@ -968,6 +981,7 @@ def test_tail_advance_accepts_new_window_at_register_end() -> None:
 def test_reconcile_legacy_null_homonyms_at_real_register_positions(tmp_path: Path) -> None:
     ledger = SpellingLedger(tmp_path / "state" / "ledger.sqlite")
     cache = ulif_walk.prepare_database(tmp_path / "cache.db")
+    raw_cache = ulif_raw_cache.cache_path(tmp_path / "cache.db")
     groups = {
         "ані": [(183, 22, "А́ні"), (183, 24, "ані́"), (184, 0, "ані́")],
         "копиль": [(3804, 14, "копиль"), (3805, 8, "Ко́пиль")],
@@ -979,7 +993,7 @@ def test_reconcile_legacy_null_homonyms_at_real_register_positions(tmp_path: Pat
             for ordinal, (page, index, headword) in enumerate(positions, 1):
                 body = _entry_html(headword, "synthetic", f"ENTRY-{page}-{index}").encode("utf-8")
                 digest = hashlib.sha256(body).hexdigest()
-                ulif_walk._store_blob(cache, digest, body, "text/html; charset=utf-8")
+                ulif_walk._store_blob(raw_cache, digest, body, "text/html; charset=utf-8")
                 ledger.ensure_row(
                     page, index, select_arg=f"Select${index}",
                     stressed_headword=headword, normalized_spelling=spelling,
@@ -1003,9 +1017,10 @@ def test_reconcile_legacy_null_homonyms_at_real_register_positions(tmp_path: Pat
                 )
         cache.commit()
 
-        ulif_walk._reconcile_unindexed_stored_groups(ledger, cache)
+        ulif_walk._reconcile_unindexed_stored_groups(ledger, raw_cache)
         assert ledger.completed_rows_for_spelling("ящикуватий")[0]["homonym_index"] is None
-        ulif_walk._commit_spelling_group(ledger, cache, "ящикуватий")
+        ulif_walk._assign_group_indexes(ledger, raw_cache, "ящикуватий")
+        parse_stored(ledger, cache)
         for spelling, positions in groups.items():
             assert [row["homonym_index"] for row in ledger.completed_rows_for_spelling(spelling)] == list(
                 range(1, len(positions) + 1)
@@ -1121,7 +1136,7 @@ def test_synthetic_tail_clamp_stores_positions_once_and_completes(
         code, reason, completed = ulif_walk._walk_shifted_windows(
             client,
             ledger,
-            cache,
+            ulif_raw_cache.cache_path(tmp_path / "cache.db"),
             first_page=3,
             first_html=windows[0],
             offset=5,
@@ -1134,6 +1149,7 @@ def test_synthetic_tail_clamp_stores_positions_once_and_completes(
         )
         assert (code, reason, completed) == (EXIT_OK, "finished", 2)
         assert next_requests == ["TAIL-1", "TAIL-2"]
+        parse_stored(ledger, cache)
         last_count = 15
         assert [ledger.get_page(page)["row_count"] for page in (3, 4)] == [25, last_count]
         assert [len(ledger.page_rows(page)) for page in (1, 2, 3, 4)] == [22, 25, 25, last_count]
@@ -2040,7 +2056,6 @@ def test_identical_hash_group_not_rewritten_differing_hash_replaced(tmp_path: Pa
     state_dir = tmp_path / "state"
     db_path = tmp_path / "cache.db"
 
-    # Run 1
     run_walk(
         state_dir=state_dir,
         db_path=db_path,
@@ -2049,13 +2064,7 @@ def test_identical_hash_group_not_rewritten_differing_hash_replaced(tmp_path: Pa
         sleep=_noop_sleep,
         scanner=lambda: False,
     )
-
-    ledger1 = SpellingLedger(state_dir / "ledger.sqlite")
-    try:
-        st1 = status_text(ledger1, delay_seconds=1.0, state_dir=state_dir, mode="walk")
-        assert "differing_groups=0" in st1
-    finally:
-        ledger1.close()
+    assert _apply_stored_groups(state_dir, db_path) == 0
 
     # Modify one content_sha256 in db to simulate a difference
     conn = sqlite3.connect(db_path)
@@ -2065,26 +2074,15 @@ def test_identical_hash_group_not_rewritten_differing_hash_replaced(tmp_path: Pa
     finally:
         conn.close()
 
-    # Create fresh ledger to re-walk against modified DB
-    state_dir2 = tmp_path / "state2"
-    server2 = MockULIFServer()
-    run_walk(
-        state_dir=state_dir2,
-        db_path=db_path,
-        delay_seconds=1.0,
-        transport=server2,
-        sleep=_noop_sleep,
-        scanner=lambda: False,
-    )
-
-    ledger2 = SpellingLedger(state_dir2 / "ledger.sqlite")
+    # Replaying the parse rewrites only the differing group
+    assert _apply_stored_groups(state_dir, db_path) == 1
+    conn = sqlite3.connect(db_path)
     try:
-        st2 = status_text(ledger2, delay_seconds=1.0, state_dir=state_dir2, mode="walk")
-        # 'дуже' differed and was counted in differing_groups
-        assert "differing_groups=1" in st2
+        hashes = {row[0] for row in conn.execute("SELECT content_sha256 FROM ulif_dictua_entries")}
     finally:
-        ledger2.close()
-
+        conn.close()
+    assert "fake_hash" not in hashes
+    assert _apply_stored_groups(state_dir, db_path) == 0
 
 def test_verify_complete_itemises_deliberately_skipped_row_and_exits_nonzero(tmp_path: Path):
     server = MockULIFServer()
@@ -2099,6 +2097,7 @@ def test_verify_complete_itemises_deliberately_skipped_row_and_exits_nonzero(tmp
         sleep=_noop_sleep,
         scanner=lambda: False,
     )
+    _apply_stored_groups(state_dir, db_path)
 
     ledger = SpellingLedger(state_dir / "ledger.sqlite")
     try:
@@ -2124,6 +2123,7 @@ def test_printed_size_beyond_observed_fails_verification(tmp_path: Path, capsys:
         sleep=_noop_sleep,
         scanner=lambda: False,
     ) == EXIT_OK
+    _apply_stored_groups(state_dir, db_path)
     ledger = SpellingLedger(state_dir / "ledger.sqlite")
     try:
         status = status_text(ledger, delay_seconds=1.0)
@@ -2150,6 +2150,7 @@ def test_verify_complete_fails_when_db_entries_deleted(tmp_path: Path):
         sleep=_noop_sleep,
         scanner=lambda: False,
     )
+    _apply_stored_groups(state_dir, db_path)
 
     # Verifies complete when intact
     assert verify_complete(state_dir=state_dir, db_path=db_path, expected_size=8) == EXIT_OK
@@ -2180,6 +2181,7 @@ def test_verify_complete_fails_on_page_continuity_gap(tmp_path: Path):
         sleep=_noop_sleep,
         scanner=lambda: False,
     )
+    _apply_stored_groups(state_dir, db_path)
 
     # Delete page 2 from register_pages, creating a gap: pages 1, 3
     ledger = SpellingLedger(state_dir / "ledger.sqlite")
@@ -2237,6 +2239,49 @@ def test_exhausted_retries_does_not_corrupt_page_numbering(tmp_path: Path):
         ledger.close()
 
 
+def test_resumed_walk_refuses_group_missing_from_raw_cache(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Defect class: acquisition marks a group eligible without proving its bodies are in the current raw cache.
+
+    Page 1 is walked into one raw cache; the walk resumes against another. The
+    homonym group straddling pages 1 and 2 must not be indexed or marked
+    ``stored``, because ``parse`` could not load its page-1 entry body.
+    """
+    state_dir = tmp_path / "state"
+    db_path = tmp_path / "cache.db"
+    monkeypatch.setenv("LU_ULIF_RAW_CACHE", str(tmp_path / "first-cache.sqlite"))
+    first = run_walk(
+        state_dir=state_dir,
+        db_path=db_path,
+        delay_seconds=1.0,
+        max_pages=1,
+        transport=MockULIFServer(),
+        sleep=_noop_sleep,
+        scanner=lambda: False,
+    )
+    monkeypatch.delenv("LU_ULIF_RAW_CACHE")
+    capsys.readouterr()
+    resumed = run_walk(
+        state_dir=state_dir,
+        db_path=db_path,
+        delay_seconds=1.0,
+        transport=MockULIFServer(),
+        sleep=_noop_sleep,
+        scanner=lambda: False,
+    )
+
+    assert first == EXIT_OK
+    assert resumed != EXIT_OK
+    assert "missing raw response" in capsys.readouterr().err
+    ledger = SpellingLedger(state_dir / "ledger.sqlite")
+    try:
+        assert ledger.state_of("замок") != "stored"
+        assert [row["homonym_index"] for row in ledger.completed_rows_for_spelling("замок")][:1] == [None]
+    finally:
+        ledger.close()
+
+
 def test_invalid_next_page_html_does_not_finish_with_exit_zero(tmp_path: Path):
     server = MockULIFServer()
     orig_call = server.__call__
@@ -2269,17 +2314,11 @@ def test_invalid_next_page_html_does_not_finish_with_exit_zero(tmp_path: Path):
         assert p1["state"] == "retry_scheduled"
         assert p1["error"] == "invalid_next_page"
 
-        # Straddling homonym group on rows[-1] (замо́к) must NOT be committed yet
-        conn = sqlite3.connect(db_path)
-        try:
-            entries = conn.execute("SELECT normalized_query FROM ulif_dictua_entries").fetchall()
-            entry_words = {e[0] for e in entries}
-            # 'дуже' was committed because next word was 'замок' (spelling changed)
-            assert "дуже" in entry_words
-            # 'замок' should NOT have been committed yet because it was the trailing group!
-            assert "замок" not in entry_words
-        finally:
-            conn.close()
+        # Straddling homonym group on rows[-1] (замо́к) must NOT be stored yet
+        # 'дуже' was stored because next word was 'замок' (spelling changed)
+        assert ledger.state_of("дуже") == "stored"
+        # 'замок' should NOT have been stored yet because it was the trailing group!
+        assert ledger.state_of("замок") != "stored"
     finally:
         ledger.close()
 
@@ -2416,7 +2455,7 @@ def test_reseed_at_homonym_page_boundary_skips_fast_forward(tmp_path: Path, caps
     # The operator's live case: page 6932 has its 25 rows recorded, so the
     # direct search settles the homonym alignment (k=3) without pagination.
     ledger = _seed_boundary_ledger(tmp_path / "ledger.sqlite")
-    cache = ulif_walk.prepare_database(tmp_path / "cache.db")
+    raw_cache = ulif_raw_cache.cache_path(tmp_path / "cache.db")
     requests: list[tuple[str, dict[str, str] | None]] = []
 
     def transport(method: str, data: dict[str, str] | None) -> HttpResult:
@@ -2431,9 +2470,10 @@ def test_reseed_at_homonym_page_boundary_skips_fast_forward(tmp_path: Path, caps
 
     client = ulif_walk.PoliteClient(transport, delay_seconds=1, sleep=_noop_sleep)
     try:
-        _, rows, landed_offset = ulif_walk._reseed_to_page(client, ledger, cache, target_page=6932, start_headword="а")
+        _, rows, landed_offset = ulif_walk._reseed_to_page(
+            client, ledger, raw_cache, target_page=6932, start_headword="а"
+        )
     finally:
-        cache.close()
         ledger.close()
     assert landed_offset == offset
     assert [row["stressed"] for row in rows[max(offset - 1, 0) : offset + 1]] == ["порива́ння"] * (2 if offset else 1)
@@ -2599,7 +2639,7 @@ def _ambiguous_boundary_window(kind: str) -> list[str]:
 @pytest.mark.parametrize("kind", ["target_start", "previous_end"])
 def test_reseed_ambiguous_homonym_boundary_fast_forwards_instead_of_guessing(tmp_path: Path, monkeypatch, kind: str):
     ledger = _seed_boundary_ledger(tmp_path / "ledger.sqlite", target_rows=False)
-    cache = ulif_walk.prepare_database(tmp_path / "cache.db")
+    raw_cache = ulif_raw_cache.cache_path(tmp_path / "cache.db")
     words = _ambiguous_boundary_window(kind)
     assert words[:2] == ["порива́ння", "порива́ння"]
     requests: list[tuple[str, dict[str, str] | None]] = []
@@ -2614,7 +2654,7 @@ def test_reseed_ambiguous_homonym_boundary_fast_forwards_instead_of_guessing(tmp
 
     fast_forwarded: list[int] = []
 
-    def fake_fast_forward(client, ledger, cache, seed_tokens, start_headword, target_page, *, quiet=False):
+    def fake_fast_forward(client, ledger, raw_cache, seed_tokens, start_headword, target_page, *, quiet=False):
         fast_forwarded.append(target_page)
         html = _register_html(_BOUNDARY_WORDS[25 : 25 + 25], "VS-FF", register_size=262812)
         return html, parse_register_list(html)
@@ -2622,9 +2662,10 @@ def test_reseed_ambiguous_homonym_boundary_fast_forwards_instead_of_guessing(tmp
     monkeypatch.setattr(ulif_walk, "_fast_forward_to_page", fake_fast_forward)
     client = ulif_walk.PoliteClient(transport, delay_seconds=1, sleep=_noop_sleep)
     try:
-        _, rows, landed_offset = ulif_walk._reseed_to_page(client, ledger, cache, target_page=6932, start_headword="а")
+        _, rows, landed_offset = ulif_walk._reseed_to_page(
+            client, ledger, raw_cache, target_page=6932, start_headword="а"
+        )
     finally:
-        cache.close()
         ledger.close()
     assert fast_forwarded == [6932]
     assert landed_offset == 0
