@@ -13,37 +13,37 @@ inputs:
     sha256: 64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a
   learner_state:
     path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/plan-review.learner-state.yaml
-    sha256: e21732ec221e5d0f598432eb592e7d2c4550d944b2c7efd2e88f6ca47a531366
+    sha256: 478551a9db3dfd9de77ec83f9c8288407c4bf53f6d1b808538d27be14cc2f0fc
   pack:
     path: curriculum/l2-uk-en/evidence/a1/reading-ukrainian.yaml
-    sha256: f8f151a30154fb5137ebd4aa2b9b601d78172f7c83735c4d651998385e32e7d5
+    sha256: 57ae707a6265d8a685f51d4d339b5a4f6d74b3bdf54cc8e46bd0a22f8e5498a9
   pack_lock:
     path: curriculum/l2-uk-en/evidence/a1/reading-ukrainian.yaml.lock
-    sha256: b9e3983e6159b31deefce0fbf243b14022c5709a636a908658b7172ce6a6db6c
+    sha256: cad0d7b6d08f3e4eb4800e34e5e7ad70fcec3fdaa6d37a0f3cd554b9cb798641
   pack_verify_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/pack-verify.report.json
-    sha256: b5f52dc678afd4bee6f50e6fd69e9b0fa7f89361f62d34293225f89475b00442
+    sha256: fd196ebf742fa23ed2bd23bb2d72cb2789424610fb5bbe78c30ebf43cc993813
   plan:
     path: curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml
-    sha256: 23512211404bafe305578d738bf400d54f4bc2479d5f27fcd52db83e1ef87a61
+    sha256: 91d4a36f508dcd1cbe72fa2c87b4c72ca92c27788eed5f1d0a28641e4df7bc21
   requirements:
     path: docs/epics/fresh-build-requirements.md
     sha256: fbbe55990264441591b3158adb928621da26bf726c620729bcddd4f6b17ed67f
   scope:
     path: curriculum/l2-uk-en/lesson-plans/a1/_scope/reading-ukrainian.yaml
-    sha256: c3c82c346c13fffcd14f630136b28416d2c8ba64dcaa09fc08eb5db63a2c68be
+    sha256: 108ad65a90ad732a66f25d3d9c47848918b9c6b1ce5cf3c6e370430794ade42d
   validate_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/plan-validate.report.json
-    sha256: 9bd5c9923bd0155aa2f371824abcc13b20fcbfa227de1001e3d27551172fcb98
+    sha256: 1c39548fe4e0fc577a82fff05244fb729a8078dcba887540701b487141d34c1c
   words:
     path: curriculum/l2-uk-en/evidence/a1/_words.yaml
-    sha256: 32c7f43e1e55fb426ae2df5c39f4e883cf8e82d7562e50b8928036f0bfbed27c
+    sha256: 322d5a1d899b9cb5b88c6f216e653a735c3654ec1646ecf027efb8fe98c974f2
   words_lock:
     path: curriculum/l2-uk-en/evidence/a1/_words.yaml.lock
-    sha256: 98ba320982350c26c5f62a6d874eaaf87ff2fa341b6af3b63c1c8f89a196131f
+    sha256: 513cedd5c012492a550426321e292982be6a0811d89cfd580b85017720d155ee
 kind: plan
 learner_state:
-  sha256: 37473af1d9e4857a402450b08f15ba70f3ec0406ecf4276c42c61594628f0fbe
+  sha256: ff22ed9b406f9a524521a6aaaeb6b252824cf75342f990ecd77d8252d45adca7
   source: planned_state
 level: a1
 manifest_schema: 1

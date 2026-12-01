@@ -3,7 +3,7 @@ module: reading-ukrainian
 level: a1
 sequence: 5
 slug: reading-ukrainian
-version: '14.0'
+version: '15.0'
 title: Алфавіт
 subtitle: Useful labels, complete letter acquisition and handwritten recognition
 focus: Complete the alphabet through useful labels and short exchanges. Decode new combinations of
@@ -27,12 +27,13 @@ changelog:
   how the paired letters spell one sound.'
 - '14.0 (2026-12-01): Spread the letters across three lessons, decode a word using each one,
   and ground letter names, name spelling and display copying in the sources.'
+- '15.0 (2026-12-01): Pin the current source pack before independent review.'
 arc_ref:
   level: a1
   position: 5
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/reading-ukrainian.yaml
-  sha256: 'b78431b72e66063e678e721af28a40a4ba7858f81f81b4678d6378f3ffd87a8c'
+  sha256: '57ae707a6265d8a685f51d4d339b5a4f6d74b3bdf54cc8e46bd0a22f8e5498a9'
 lessons:
 - n: 1
   slug: last-consonants

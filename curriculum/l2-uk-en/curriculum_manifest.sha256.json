@@ -5758,11 +5758,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/checkpoint-first-contact.yaml",
-      "sha256": "32490b8b987bddca3349dfdcdbaf3cacd29c582f19cd032b4d567c8e0ed5176c"
+      "sha256": "ee3e3d6c6baa1c4444724afbe78e5180e3f99862324ef3716674a324bb3f8d55"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/first-conversations.yaml",
-      "sha256": "b4def23b1df20e3d5e39a3483ceb02dd8b2475ca4f84766be5fc0b6171f9f555"
+      "sha256": "44fd9145d0d7ece7b27b2e92dbf580b3045ee1ae9413586e544f5c63246af440"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml",
@@ -5774,7 +5774,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml",
-      "sha256": "1067a8cb0f989777f86911b3ccd6c7caa874866ff72c521a9e285cdd8e6466bc"
+      "sha256": "91d4a36f508dcd1cbe72fa2c87b4c72ca92c27788eed5f1d0a28641e4df7bc21"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml",

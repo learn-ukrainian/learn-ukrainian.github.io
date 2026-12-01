@@ -3,7 +3,7 @@ module: checkpoint-first-contact
 level: a1
 sequence: 7
 slug: checkpoint-first-contact
-version: '2.0'
+version: '3.0'
 title: First contact checkpoint
 subtitle: First-contact checkpoint with acquired language
 focus: Complete an integrated first-contact task with previously introduced language. Adult or teen situations
@@ -22,12 +22,13 @@ changelog:
   no lesson builds.'
 - '2.0 (2026-12-01): Give the first-contact checkpoint a source-backed name turn and a solo
   feedback route using acquired language.'
+- '3.0 (2026-12-01): Pin the current source pack before independent review.'
 arc_ref:
   level: a1
   position: 7
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/checkpoint-first-contact.yaml
-  sha256: '1241ca86545fd578d3a17c90e8a4dd683ba1843ec4dfccfa38433cd28a835ae8'
+  sha256: '15ce0b2c371a5f1685f872ce60c1766fc0ed339ad2acb96f31bb585033002a30'
 lessons:
 - n: 1
   slug: first-contact-integration
