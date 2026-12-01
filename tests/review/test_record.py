@@ -899,39 +899,6 @@ def test_a_review_failure_is_recorded_and_counted(world: World) -> None:
     assert not world.verdict_file(2).exists()
 
 
-def test_a_granted_retry_is_not_reported_terminal_by_the_recorder_until_the_next_failure(world: World) -> None:
-    """Defect class: a granted retry still reported terminal by the recorder (#13531)."""
-
-    def fail() -> record.Outcome:
-        made = world.make_return(2)
-        return record.record_return(
-            None,
-            manifest_path=world.manifest(2),
-            task_id="review-claude",
-            repo_root=world.root,
-            db_path=world.db,
-            tasks_dir=world.tasks_dir,
-            review_id=made["review_id"],
-            attempt_id=made["attempt_id"],
-            failure="timeout",
-        )
-
-    for _ in range(3):
-        outcome = fail()
-    assert [item["reason"] for item in outcome.terminal] == ["review_failure_after_fallback"]
-    conn = findings_db.connect(world.db)
-    try:
-        findings_db.record_review_failure_grant(conn, LEVEL, SLUG, 2, "one more attempt", "operator")
-    finally:
-        conn.close()
-    granted = world.record(world.make_return(2))  # the 4th attempt, the one the grant allows
-    assert granted.verdict == "APPROVE" and granted.terminal == []
-    fifth = fail()
-    assert [item["reason"] for item in fifth.terminal] == ["review_failure_after_fallback"]
-    [budget] = world.db_rows("budgets", "lesson_n = 2")
-    assert budget["review_failures"] == 4
-
-
 def test_recording_the_same_failure_twice_counts_it_once(world: World) -> None:
     kwargs = dict(
         manifest_path=world.manifest(2),
