@@ -1,0 +1,149 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: cto-87f6-a1clean7-who-am-i-a5
+  attempt_id: cto-87f6-a1clean7-who-am-i-a5
+  manifest_sha256: 456d3c09809d8c15722ee2712701b1f735244bc1ead32410c48936fb343f38e5
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "c1b7f187d52f3b5bb88960edd554d10311d1431c8e20dcbdae7858847d5a5fad"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-4
+  - F-5
+  - F-6
+  activities:
+  - F-1
+  - F-2
+  - F-3
+  evidence_fit: clean
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 1
+    activity: a3
+    quote: Compare the printed Н syllables in мене and Ніна
+  dimension: activity
+  severity: MINOR
+  claim: 'The model exercise does not name which Н syllable of Ніна it means. Ніна
+    has two: Ні, which has the soft cue, and на, which has a hard [н] like не in мене.
+    Avramenko 5 kl. s0076 (search_text rr-6c3a5388ef37637d5caf) lists hard [н] and
+    soft [н′] as separate sounds. Zabolotnyi s0056 in the same receipt transcribes
+    softness before і ("Дідусь [д′ідус′]"). If the writer prints both syllables, or
+    if the feedback says "the Н in Ніна is soft", the learner is taught something
+    false about на. Fix: name the first syllable Ні as the soft item and не as the
+    hard item.'
+  evidence:
+    receipt: rr-6c3a5388ef37637d5caf
+  could_be_a_gate: 'no'
+- id: F-2
+  status: active
+  locations:
+  - lesson: 2
+    activity: a2
+    quote: Choose the printed occupation or name matching each adult profile
+  dimension: activity
+  severity: MINOR
+  claim: 'The options list includes я and ти, but neither of the two stated item operations
+    uses them. Those operations are: choose an occupation or name for a profile, and
+    choose between asking a name and giving one. VESUM (verify_words rr-8b50109095c045adb7b4)
+    analyses я as a first-person pronoun, not an occupation or a name. As distractors
+    they are implausible enough to give the answer away, so this is not a fair R-19
+    quiz model. Fix: say what item я and ти serve (for example, who is speaking in
+    the exchange), or drop them.'
+  evidence:
+    receipt: rr-8b50109095c045adb7b4
+  could_be_a_gate: 'no'
+- id: F-3
+  status: active
+  locations:
+  - lesson: 5
+    step: s1
+    quote: choose a familiar peer or an unfamiliar receptionist
+  dimension: recap
+  severity: MINOR
+  claim: 'The recap tells the learner to greet "a familiar peer" and ask their name.
+    In English, "familiar" means someone you already know, so asking their name makes
+    no sense. The plan means the informal ти register. The source situation the plan
+    adapts, T-205 (search_text rr-b35b2c51c82573fee7fb, 6-klas-ukrmova-avramenko-2023_s0007),
+    is "знайомство з однолітками в таборі відпочинку": meeting peers for the first
+    time. Fix: reword as a new classmate or peer of your own age (informal), so the
+    task is real and the choice of name question is a genuine contextual choice. The
+    same phrase appears in lesson 2 s1 ("familiar-peer exchange").'
+  evidence:
+    receipt: rr-b35b2c51c82573fee7fb
+  expected: знайомство з однолітками в таборі відпочинку
+  could_be_a_gate: 'no'
+- id: F-4
+  status: active
+  locations:
+  - lesson: 3
+    step: s1
+    quote: Offer the same profiles as university instructors
+  dimension: learner_fit
+  severity: MINOR
+  claim: 'Lessons 1-2 teach occupations as gender pairs (лікар/лікарка, студент/студентка),
+    and the worked profiles include Ніна. Lesson 3 then offers the same profiles five
+    new roles in masculine form only. V-219 to V-222 are cut to the first half of
+    recordings whose filenames (vykladach_vykladachka, dyzainer_dyzainerka and so
+    on) show they also contain the feminine form. Правопис 2019 §32.4 (query_pravopys
+    rr-c6ad303b7c631eff5f5e) names -к-(-а) as the most common suffix for feminine
+    person nouns, with дизайнерка and студентка as examples. A learner with a female
+    profile has no model for her role in lessons 3-5, which breaks the pattern the
+    module set up. Fix: include the feminine segment for the roles whose recordings
+    already contain it, or state that the by-ear roles go with male profiles only.'
+  evidence:
+    receipt: rr-c6ad303b7c631eff5f5e
+  could_be_a_gate: 'no'
+- id: F-5
+  status: active
+  locations:
+  - lesson: 5
+    step: s1
+    quote: recall the courtesy phrases aloud
+  dimension: recap
+  severity: MINOR
+  claim: 'The recap asks for unnamed "courtesy phrases", and the only recordings offered
+    (V-214 to V-216) are greetings and farewells. Position 2''s politeness formulas
+    (Дякую!, Будь ласка!, Вибачте!) appear in no lesson''s uses or recycled list in
+    this module. A first meeting is their natural reuse point. The first-meeting scene
+    in Воронцова 6 kl. s0076 (search_text rr-b35b2c51c82573fee7fb) pairs "Привіт!"
+    with "Будь ласка.". Fix: name which courtesy formula each listener gets and add
+    the matching records to the recap''s recycled list, so the writer is not left
+    to guess.'
+  evidence:
+    receipt: rr-b35b2c51c82573fee7fb
+  could_be_a_gate: 'no'
+- id: F-6
+  status: active
+  locations:
+  - lesson: 3
+    quote: айтівець
+  dimension: evidence_gap
+  severity: MINOR
+  claim: 'айтівець (W-259) is core in lessons 3-5 and goes into the practice deck
+    (practice.vocabulary: core). No trusted stress exists for it: verify_stress (rr-d5b367910c9957ab73f3)
+    returns pending, and query_sum20 (rr-7cd558a14a9e7b99b32d) has no entry. The word
+    store also marks every form as pending. The engine must not guess stress, so the
+    vocabulary card and deck item need a sourced stress (pack-builder task) or a constrained
+    language-lane question before the build.'
+  unsupported_by_source:
+    searches:
+    - receipt: rr-d5b367910c9957ab73f3
+      outcome: hits_but_no_support
+    - receipt: rr-7cd558a14a9e7b99b32d
+      outcome: no_hits
+  could_be_a_gate: yes — a script can fail a plan whose practice deck includes a core
+    word with stress_source pending on its taught form

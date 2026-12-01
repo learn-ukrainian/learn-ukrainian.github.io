@@ -1,10 +1,10 @@
-attempt_id: cto-87f6-a1clean7-who-am-i-a2
+attempt_id: cto-87f6-a1clean7-who-am-i-a5
 harness: claude
-manifest_sha256: ad77cedaeaeb06a332252ea8bf2377a5aa341c5316297b96ff4a55a12cbd4c80
-pack_sha256: e6e1cf57eca31971eb040df6dea96e0a806783a6f8ce12fd88cc142c805ea9ac
-promoted_at: '2026-12-01T09:46:24+00:00'
-promoted_plan_sha256: e5979f0d4a7494ee8f7337cf3591032ec65f5eae03c5dfa5bf232a68800ac050
+manifest_sha256: 456d3c09809d8c15722ee2712701b1f735244bc1ead32410c48936fb343f38e5
+pack_sha256: 956c167d8c7fe6ce2d2b133eeefbe27f8866f91386aff6b3d199cf633e349946
+promoted_at: '2026-12-01T12:24:04+00:00'
+promoted_plan_sha256: 426b52f742d8b3477213d60b33eca480dfce0f415ad4e19edccda3dee86efa4b
 review_access: full
-reviewed_plan_sha256: 443722ab4a27a6f54431f97a4b63a09a87061081cf43d62df2f5c06202869876
+reviewed_plan_sha256: 426b52f742d8b3477213d60b33eca480dfce0f415ad4e19edccda3dee86efa4b
 reviewer_family: anthropic
 reviewer_model: claude-opus-5-5
