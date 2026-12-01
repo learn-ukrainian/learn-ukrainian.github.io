@@ -3,7 +3,7 @@ module: first-conversations
 level: a1
 sequence: 6
 slug: first-conversations
-version: '1.0'
+version: '2.0'
 title: Дуже приємно!
 subtitle: Purposeful first conversations and appropriate endings
 focus: Sustain a scaffolded 4-6-turn conversation with greetings, Добраніч, personal data, family and
@@ -21,6 +21,7 @@ register: neutral
 changelog:
 - '1.0 (2026-10-31): Independently authored for #8425 steps 1-4 under the approved r6 arc. Plans only;
   no lesson builds.'
+- '2.0 (2026-12-01): Recycle the brief status response first taught in position 2 under the approved A1 arc.'
 arc_ref:
   level: a1
   position: 6
@@ -55,10 +56,6 @@ lessons:
         evidence: W-238
         forms:
         - adv:compb:predic
-      - lemma: добре
-        evidence: W-236
-        forms:
-        - adv:compb:predic
       - lemma: Дуже приємно!
         evidence: W-305
         forms: []
@@ -78,11 +75,13 @@ lessons:
       - W-226
       - W-227
       - W-206
+      - W-236
   steps:
   - id: s1
     kind: teach
     teach: Use T-501 to compare stressed and unstressed e/i in teacher-modelled acquired words. Recycle
-      a formal greeting, name and origin; add the pleasant-meeting formula and a brief status response.
+      a formal greeting, name, origin and the brief status response from position 2. Add the pleasant-meeting
+      formula and a further status response.
       Use only source-verified words and memorised constructions, without a pronoun-case or spelling-rule
       table. The exact transcript-backed origin model remains the position-3 chunk.
     introduces:
@@ -91,7 +90,6 @@ lessons:
       - G-a1-026
       vocabulary:
       - W-238
-      - W-236
       - W-305
       - W-279
     uses:
@@ -107,6 +105,7 @@ lessons:
       - W-226
       - W-227
       - W-206
+      - W-236
     evidence: &id003
     - T-501
     - T-502

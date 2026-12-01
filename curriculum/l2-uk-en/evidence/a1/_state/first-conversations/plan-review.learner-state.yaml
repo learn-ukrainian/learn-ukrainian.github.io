@@ -179,6 +179,9 @@ learner_state:
     W-235:
       lesson: 3
       position: 4
+    W-236:
+      lesson: 3
+      position: 2
     W-237:
       lesson: 2
       position: 2
@@ -230,7 +233,7 @@ learner_state:
     W-311:
       lesson: 4
       position: 5
-  cumulative_core_count: 52
+  cumulative_core_count: 53
   grammar_ids:
     G-a1-012:
       lesson: 1

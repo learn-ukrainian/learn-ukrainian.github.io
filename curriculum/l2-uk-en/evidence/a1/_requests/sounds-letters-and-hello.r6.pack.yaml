@@ -44,7 +44,7 @@ texts:
   span:
     first_words: Окличні речення виражають
     last_words: речення ставимо знак оклику.
-  supports: An exclamation conveys emotion with a distinct speech contour; the plan uses already familiar greetings
+  supports: An exclamation conveys emotion with a distinct speech contour; the plan uses a familiar response
     rather than the source's literary sentences.
 - id: T-106
   source:
@@ -71,6 +71,14 @@ texts:
     last_words: 2 особа (співрозмовник) ти ви
   supports: Grounds speaker and addressee reference in the drill. Teach the two fixed words without the pronoun
     system.
+- id: T-109
+  source:
+    table: textbooks
+    chunk_id: 8-klas-ukrmova-avramenko-2025_s0104
+  span:
+    first_words: 'Вітання: Привіт!'
+    last_words: Привіт!
+  supports: Use the familiar one-word greeting as the visible model for supported recap copying.
 exercises:
 - id: X-101
   source:
@@ -357,8 +365,8 @@ videos:
   use: Ukrainian Lessons public alphabet audio for И. Publisher https://www.ukrainianlessons.com/ph-alphabet/,
     table row и -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea.
     MP3 SHA-256 5d306dee024e77fa2a69a3a2c59a0edd103f353ba0b649ef377d39e3d9cb9d57. The recording gives the letter
-    and an example word. Listen to the example's initial sound. Other words in the clip are listening exposure
-    only.
+    and the example дити́на. The stressed vowel И is in the second syllable. The word starts with Д.
+    The example word is listening exposure only.
   models:
     letters:
     - И
@@ -455,6 +463,19 @@ videos:
     - У
     words: []
     segment: null
+- id: V-134
+  url: https://upload.wikimedia.org/wikipedia/commons/2/26/Uk-%D0%B4%D0%BE%D0%B1%D1%80%D0%B5.ogg
+  channel: Shtooka Project, via Wikimedia Commons
+  use: Native pronunciation by Галя Раптова, credited with Nicolas Vion. The original, unchanged file is
+    licensed under CC BY 3.0 US (https://creativecommons.org/licenses/by/3.0/us/). The Commons attribution and
+    speaker description are at https://commons.wikimedia.org/w/index.php?oldid=1118859417&title=File%3AUk-%D0%B4%D0%BE%D0%B1%D1%80%D0%B5.ogg.
+    Ogg SHA-256 252a700aa08d855accf35ab1cd31a0b900bbaaaf59d214c90319c369c6b64e03. The full recording models
+    the word in isolation. Use an English check-in scene to establish the “well/fine” sense and keep the word by ear.
+  models:
+    letters: []
+    words:
+    - W-236
+    segment: 0–1.350000
 standard:
 - id: S-101
   lines: 586-586

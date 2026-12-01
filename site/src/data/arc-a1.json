@@ -64,7 +64,7 @@
       "scope": {
         "letters": 12,
         "grammar_points": 3,
-        "core_lemmas": 19
+        "core_lemmas": 20
       },
       "state": "planned",
       "previous_edition_href": "/a1-v1/sounds-letters-and-hello/"
@@ -214,7 +214,7 @@
       "scope": {
         "letters": 0,
         "grammar_points": 1,
-        "core_lemmas": 8
+        "core_lemmas": 7
       },
       "state": "planned",
       "previous_edition_href": null

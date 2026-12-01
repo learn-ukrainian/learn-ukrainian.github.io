@@ -44,11 +44,13 @@ Every sublesson is included. The final recording table resolves each V ID to its
 
 ## Position 2 listening in the clean-start plan
 
-Plan v15 uses the r6 request and pack. V-121 through V-132 link directly to the audio behind each acquired letter's Play button in Ukrainian Lessons’ [public alphabet phrasebook](https://www.ukrainianlessons.com/ph-alphabet/). V-133 is a preview from the same source. Each record names its table row, publisher-page digest and MP3 digest. All thirteen MP3s returned HTTP 200 and started playback in a Chromium check on 2026-12-01. The pack uses these direct recordings after three sampled embeds from the publisher’s alphabet guide timed out in the browser check. The letters’ sounds are practised through the examples' initial sounds.
+The r6 request and pack bind V-121 through V-132 to the audio behind each acquired letter's Play button in Ukrainian Lessons’ [public alphabet phrasebook](https://www.ukrainianlessons.com/ph-alphabet/). V-133 is a preview from the same source. Each record names its table row, publisher-page digest and MP3 digest. All thirteen MP3s returned HTTP 200 and started playback in a Chromium check on 2026-12-01. The pack uses these direct recordings after three sampled embeds from the publisher’s alphabet guide timed out in the browser check. The V-126 example дити́на models И in its stressed second syllable. The other clips model the target through the initial sound of the example.
 
 V-133 previews the sixth vowel sound. The written letter is acquired in position 3. T-107 grounds the six vowel sounds. T-108 uses the Litvinova textbook table to ground the distinction between speaker and addressee.
 
-V-105 models the greeting’s stress. The opening peer exchange in V-103, indexed at `ext-ulp_youtube-64`, supplies a greeting, a question and a reply for listening to contour. T-104 and T-105 ground the accompanying visual models. The exchange is unscored. Pitch-drawing practice uses the textbook models. The scored listening task uses the dedicated V-105 stress model.
+V-105 models stress on the second syllable of the peer greeting. V-107 and V-108 contrast it with first-syllable stress. T-104 and T-105 ground the contour drawings. Learners trace each drawing while saying the familiar response ні in an English speaking situation. V-103 remains optional whole-video exposure for greetings.
+
+V-134 binds the isolated native pronunciation of добре from the Shtooka Project. The [Wikimedia Commons file record](https://commons.wikimedia.org/w/index.php?oldid=1118859417&title=File%3AUk-%D0%B4%D0%BE%D0%B1%D1%80%D0%B5.ogg) credits Галя Раптова and Nicolas Vion and records its [CC BY 3.0 US licence](https://creativecommons.org/licenses/by/3.0/us/). The check-in scene supplies the “well/fine” meaning. Position 2 keeps the Ukrainian response by ear and uses English meaning cues in the text route. Position 6 recycles the response in a longer exchange.
 
 Before all letters of a phrase are taught, the listening model supplies the Ukrainian and the activity gives the meaning and situation in English. The letter, context and copying tasks work with text when playback is unavailable.
 
