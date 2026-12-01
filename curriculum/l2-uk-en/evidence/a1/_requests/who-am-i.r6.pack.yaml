@@ -114,6 +114,14 @@ texts:
     first_words: — А я перед вами чи після?
     last_words: Моє прізвище — Ковтун.
   supports: Gives the fixed opening for saying a last name in a first meeting.
+- id: T-214
+  source:
+    table: textbooks
+    chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0108
+  span:
+    first_words: 2. Вимовляйте [з], [с] перед [е] твердо,
+    last_words: не допускаючи пом’як- шення.
+  supports: Gives the hard pronunciation of с before е in the lesson's second sound cue.
 videos:
 - id: V-201
   url: https://www.youtube.com/watch?v=3zZWCCS7igw

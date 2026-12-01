@@ -1,5 +1,5 @@
 built_with:
-  mcp_commit: 05d665fe688086868edd79ffd4107f1d65da040f
+  mcp_commit: d6979159350ff7ad08ce8dec3c3ddd5a8ee3e3e4
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
   sources_db: cff6aac8be84fffddfc252a6f3b3126c5b5f2d57307c838232cedcdde1ec9b46
@@ -463,6 +463,21 @@ texts:
     row_sha256: 0302d10ff5cfd49faa3167bca68f94bd0f0c2f41cc7f9c521c42741749e738d8
     section_id: 26258
   supports: Gives the fixed opening for saying a last name in a first meeting.
+- id: T-214
+  quote: '2. Вимовляйте [з], [с] перед [е] твердо, не допускаючи пом’як-
+
+    шення.'
+  sha256: 3afe07fc8b4373b7942cf86a45932b593c11c0366b6866d08421618614da021c
+  source:
+    author: zabolotnyi
+    chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0108
+    file: 5-klas-ukrmova-zabolotnyi-2023
+    grade: '5'
+    kind: textbook
+    page: 135
+    row_sha256: 6c0ade3165022ed7e28ce3684dab7c1df2d0a7eb630a7d36451e2aeb87c8a7a2
+    section_id: 39038
+  supports: Gives the hard pronunciation of с before е in the lesson's second sound cue.
 videos:
 - channel: Ukrainian with Olha
   checked:

@@ -3,7 +3,7 @@ module: who-am-i
 level: a1
 sequence: 3
 slug: who-am-i
-version: '6.0'
+version: '7.0'
 title: Мене звати...
 subtitle: Names, occupations, origin, syllables and consonant contrasts
 focus: Introduce yourself and ask about identity in an adult or teen first meeting. Use English support
@@ -31,12 +31,14 @@ changelog:
   and keep the scored exchange within the practised profiles.'
 - '6.0 (2026-12-01): Teach the attested surname opening and broaden adult occupation choices
   with original recordings.'
+- '7.0 (2026-12-01): Reuse the new job options in the course card and the scored exchange.
+  Mark the exact voicing contrasts and support both hard consonant cues directly.'
 arc_ref:
   level: a1
   position: 3
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/who-am-i.yaml
-  sha256: '58de9b6655288716b06d30370961554b92a9921f74cb5dd22511586f571422a2'
+  sha256: '956c167d8c7fe6ce2d2b133eeefbe27f8866f91386aff6b3d199cf633e349946'
 lessons:
 - n: 1
   slug: names-and-professions
@@ -62,6 +64,7 @@ lessons:
       evidence:
       - T-201
       - T-210
+      - T-214
     vocabulary:
       core:
       - lemma: лікар
@@ -90,10 +93,9 @@ lessons:
     kind: teach
     teach: Use a chosen name badge and the doctor labels as identification models. Use T-209 to
       model the occupation replies «Я лікар» and «Я лікарка» as whole statements. Say one reply
-      for each worked profile. Use the mouth-position
-      contrast in T-201 to compare the Н sound before е in мене and before і in Ніна. Ask the learner
-      to say both syllables and notice the tongue position. Use the explicit hard-before-е rule
-      from T-210 for the teacher's cue. Match Д, К, Л and С to their small forms and printed sound cues.
+      for each worked profile. Use T-201's mouth-position comparison. Say the short cues ле and лі
+      and ask the learner to notice the tongue position. Use T-210 and T-214 to model Л and С hard
+      before е. Match Д, К, Л and С to their small forms and printed sound cues.
       Offer the publisher clips for optional replay. Keep their example words as listening exposure.
     introduces:
       letters: *id001
@@ -113,6 +115,7 @@ lessons:
     evidence: &id003
     - T-201
     - T-210
+    - T-214
     - T-205
     - T-209
     - V-201
@@ -262,8 +265,8 @@ lessons:
       For a reception card with a separate surname field, play V-218 and give the meaning of its
       fixed opening. Pair it with the modelled surname from T-213. Let the learner say the whole
       reply. Keep the opening by ear until the learner has acquired Щ.
-      Use T-201 to show the two tongue positions. Compare the hard Н in the
-      known syllable from lesson 1 with the final soft Н in день. Use T-207 to show that ь marks
+      Use T-201 to show the two tongue positions. Compare the hard initial Н modelled in V-217
+      with the final soft Н in день. Use T-207 to show that ь marks
       the preceding consonant's softness and has no separate sound. Match З, У, Х, ь and Г to
       their printed cues. Offer the publisher recordings as optional pronunciation help.
     introduces:
@@ -372,9 +375,8 @@ lessons:
   - id: a3
     type: quiz
     placement: inline
-    focus: Use the two mouth-position diagrams based on T-201 to compare the hard Н from the lesson 1
-      syllable with the soft final Н of день. Optionally compare the hard opening sound in V-217
-      with the soft final sound in V-213. Select the diagram that matches the final consonant,
+    focus: Use the two mouth-position diagrams based on T-201 to compare the hard opening Н in V-217
+      with the soft final Н of день in V-213. Select the diagram that matches the final consonant,
       then select the glyph that marks it in print. Explain in feedback which consonant is soft
       and why ь adds no sound. Say both cues.
     targets:
@@ -512,7 +514,6 @@ lessons:
     - V-223
     practice:
     - a1
-    - a3
     needs: []
   - id: s2
     kind: practice
@@ -526,9 +527,15 @@ lessons:
       - W-226
       - W-227
       - W-296
+      - W-243
+      - W-260
+      - W-261
+      - W-320
+      - W-259
     evidence: *id009
     practice:
     - a2
+    - a3
     needs: []
   consolidation:
   - a2
@@ -596,7 +603,7 @@ lessons:
     - a2
 - n: 4
   slug: voiced-and-voiceless-pairs
-  title: Voiced and voiceless pairs
+  title: Voicing contrasts and a course card
   kind: teach
   job: Keep the three consonant pairs distinct, then prepare a written name and occupation for a first introduction.
   rationale: Use the throat-vibration demonstration in T-202 to make the voice and noise contrast tangible.
@@ -628,6 +635,11 @@ lessons:
       - W-227
       - W-296
       - W-196
+      - W-243
+      - W-260
+      - W-261
+      - W-320
+      - W-259
   steps:
   - id: s1
     kind: teach
@@ -636,9 +648,11 @@ lessons:
       their vocal folds vibrate. Show the real pairs дам/там, везти/вести and голод/холод from
       T-212, T-206 and T-211. Mark only the differing consonant and give a brief English meaning
       cue for each word. These are sound models. Then rehearse the acquired identity words and recall
-      the statement and question contours from position 2. Show how to copy a name and occupation into a blank course card from
-      the visible profile word bank. Compare each copied letter with its model. Find the field labelled
-      мова and demonstrate selecting an English language-name card for the course support you want.
+      the statement and question contours from position 2. Copy the given name and a decodable
+      occupation into a blank course card from the visible word bank. For one of the recorded roles
+      from lesson 3, put its English-labelled picture in the occupation field and rehearse the
+      Ukrainian reply aloud with the original model. Compare each copied letter with its model.
+      Find the field labelled мова and select the English language-name card for the course support.
     introduces:
       letters: *id010
       grammar: &id011
@@ -656,6 +670,11 @@ lessons:
       - W-227
       - W-296
       - W-196
+      - W-243
+      - W-260
+      - W-261
+      - W-320
+      - W-259
     evidence: &id012
     - T-202
     - T-206
@@ -664,6 +683,11 @@ lessons:
     - T-205
     - S-202
     - V-201
+    - V-219
+    - V-220
+    - V-221
+    - V-222
+    - V-223
     practice:
     - a1
     needs: []
@@ -681,6 +705,11 @@ lessons:
       - W-227
       - W-296
       - W-196
+      - W-243
+      - W-260
+      - W-261
+      - W-320
+      - W-259
     evidence: *id012
     practice:
     - a2
@@ -706,18 +735,19 @@ lessons:
   - id: a2
     type: odd-one-out
     placement: workbook
-    focus: Read three words from the worked cards. Underline the practice letter in each word. Choose
-      the word whose underlined sound differs in throat vibration from the other two. Shuffle their
-      placement. In feedback, identify the three contrasted sounds and replay the comparison by saying them.
+    focus: Read three words from the worked cards, with the letter that changes in each source pair
+      already underlined. Choose the word whose marked sound differs in throat vibration from the
+      other two. Shuffle the choices. In feedback, say the three sounds and name their shared feature.
     targets: []
     learner_reads: []
   - id: a3
     type: match-up
     placement: inline
-    focus: Match the chosen profile's name and occupation to the English field labels on a blank
-      course card. Copy both Ukrainian values from the word bank and check them letter for letter
-      against the worked card for that profile. Find the field marked мова and place the supplied
-      English label for your chosen course support language there.
+    focus: Match the chosen profile's name and occupation to the English fields on a blank
+      course card. Copy the given name and check it letter for letter. Copy a practised printed role
+      or place the matching picture for one of the five roles learned by ear. Play the matching model
+      and rehearse saying that role. Find the field marked мова and place the supplied English
+      label for your course support language there.
     targets:
     - W-091
     - W-093
@@ -726,11 +756,26 @@ lessons:
     - W-226
     - W-227
     - W-196
+    - W-243
+    - W-260
+    - W-261
+    - W-320
+    - W-259
     learner_reads: []
   videos:
   - evidence: V-201
     use: 'Lesson 4 s1: optional whole-video exposure to the first-meeting situation. Rehearse the taught turns
       with the visible cues.'
+  - evidence: V-219
+    use: Replay the university instructor role when chosen for the course card.
+  - evidence: V-220
+    use: Replay the engineer role when chosen for the course card.
+  - evidence: V-221
+    use: Replay the designer role when chosen for the course card.
+  - evidence: V-222
+    use: Replay the journalist role when chosen for the course card.
+  - evidence: V-223
+    use: Replay the IT professional role when chosen for the course card.
   practice:
     vocabulary: core
     stress: []
@@ -769,6 +814,11 @@ lessons:
       - W-298
       - W-196
       - W-312
+      - W-243
+      - W-260
+      - W-261
+      - W-320
+      - W-259
   steps:
   - id: s1
     kind: recap
@@ -796,6 +846,11 @@ lessons:
       - W-298
       - W-196
       - W-312
+      - W-243
+      - W-260
+      - W-261
+      - W-320
+      - W-259
     evidence:
     - T-204
     - T-205
@@ -804,6 +859,11 @@ lessons:
     - V-214
     - V-215
     - V-216
+    - V-219
+    - V-220
+    - V-221
+    - V-222
+    - V-223
     practice: []
     needs: []
     task:
@@ -813,6 +873,7 @@ lessons:
         one of the worked course profiles. You may substitute your own given name.
       instruction_en: Use the completed course card from lesson 4 as your cue. Greet the person and ask their
         name. Read their scripted reply and use your profile to give your name and occupation.
+        For one of the recorded roles, use its picture cue and say the role aloud. Replay its model if helpful.
         Say the practised origin reply and take leave. Use the printed question for the receptionist.
         Choose the peer exchange if you can recall its spoken name question. Use the English situation
         cards to recall the courtesy phrases aloud. Replay the dedicated courtesy recordings if helpful.
@@ -836,6 +897,16 @@ lessons:
     use: Optional replay of the formal farewell before the reception exchange.
   - evidence: V-216
     use: Optional replay of the informal farewell before the peer exchange.
+  - evidence: V-219
+    use: Optional university instructor model before the scored exchange.
+  - evidence: V-220
+    use: Optional engineer model before the scored exchange.
+  - evidence: V-221
+    use: Optional designer model before the scored exchange.
+  - evidence: V-222
+    use: Optional journalist model before the scored exchange.
+  - evidence: V-223
+    use: Optional IT professional model before the scored exchange.
   practice:
     vocabulary: core
     stress: []
