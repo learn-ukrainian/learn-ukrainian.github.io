@@ -6,10 +6,10 @@
     "exercises_count": 0,
     "notes_count": 0,
     "standard_count": 2,
-    "texts_count": 9,
+    "texts_count": 13,
     "unsupported_open_count": 0,
     "unsupported_resolved_count": 0,
-    "videos_count": 16
+    "videos_count": 22
   },
   "errors": [],
   "kind": "pack-verify",
@@ -17,11 +17,11 @@
   "not_checked": [],
   "pack": {
     "path": "curriculum/l2-uk-en/evidence/a1/who-am-i.yaml",
-    "sha256": "e6e1cf57eca31971eb040df6dea96e0a806783a6f8ce12fd88cc142c805ea9ac"
+    "sha256": "58de9b6655288716b06d30370961554b92a9921f74cb5dd22511586f571422a2"
   },
   "pack_lock": {
     "path": "curriculum/l2-uk-en/evidence/a1/who-am-i.yaml.lock",
-    "sha256": "55bcc2e7d7a26aff6bc9089fd607cb7a9876ea4c7209bc138bb60384eaf21d39"
+    "sha256": "233f4c4ffe8a73bef18c983953c2bb33d1525df01942b6fc03f179795be7b52b"
   },
   "report_schema": 1,
   "reports": [],
