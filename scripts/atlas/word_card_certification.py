@@ -979,7 +979,8 @@ No ledger, approval, card, registry or network writes.
 Exit codes: 0 receipt CERTIFIED (still not admission or export approval); 3 receipt HELD, holds printed;
 2 refused or usage error with nothing written: invalid spec, stale frozen fingerprint, missing or drifted
 input, or an output inside a Git checkout, away from the spec, or over referenced evidence;
-1 an unexpected failure (Python's own exit code), never a receipt.
+1 an unexpected failure (Python's own exit code), never a receipt. If the summary cannot be printed after the
+receipt is written, stderr says so and the exit code is still 0 or 3.
 Related: docs/atlas/word-cards/certification-spec.md (Certification command), a1-certification-path.md; #12658, #6321.
 """)
     parser.add_argument("--spec", type=Path, required=True,
@@ -1050,9 +1051,22 @@ Related: docs/atlas/word-cards/certification-spec.md (Certification command), a1
                 # Reported, never raised: an exception here would replace the refusal's exit code.
                 print("CERTIFICATION_REFUSED: a hidden .pending staging file is left in the spec's directory: "
                       + _refusal_reason(exc), file=sys.stderr)
-    print(json.dumps(summary, sort_keys=True))
     # HELD is not 1, which Python uses for an uncaught exception: a crash never reads as a receipt.
-    return 0 if summary["status"] == "CERTIFIED" else 3
+    code = 0 if summary["status"] == "CERTIFIED" else 3
+    try:
+        if sys.stdout is None:  # Python sets it to None when the process starts with descriptor 1 closed.
+            raise OSError("stdout is closed")
+        print(json.dumps(summary, sort_keys=True), flush=True)
+    except (OSError, ValueError) as exc:
+        # The receipt is already in place, so its exit code stands. Detaching the failed stream stops
+        # Python's exit-time flush from failing again and replacing that code with 120.
+        sys.stdout = None
+        try:
+            print(f"CERTIFICATION_SUMMARY_NOT_PRINTED: the {summary['status']} receipt was written to --output, "
+                  f"but its summary could not be printed: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
+        except (OSError, ValueError):
+            sys.stderr = None
+    return code
 
 
 if __name__ == "__main__":
