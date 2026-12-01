@@ -3,7 +3,7 @@ module: sounds-letters-and-hello
 level: a1
 sequence: 2
 slug: sounds-letters-and-hello
-version: '18.0'
+version: '19.0'
 title: Привіт!
 subtitle: Useful spoken greetings, staged sound-letter links, stress and speech melody
 focus: Adult first encounters with English support, an alphabet overview, twelve acquired letters, greetings
@@ -47,6 +47,8 @@ changelog:
   arc-owned oral status response here.'
 - '18.0 (2026-12-01): Model the complete initial two-sound cue, and separate the by-ear affirmative
   response from the printed speaker and addressee sort.'
+- '19.0 (2026-12-01): Reuse the status response in the recap and distinguish the number of sounds in
+  three comparable letter models.'
 arc_ref:
   level: a1
   position: 2
@@ -203,9 +205,10 @@ lessons:
   - id: a4
     type: odd-one-out
     placement: workbook
-    focus: Pick the acquired glyph whose shape needs a two-part spoken cue in the isolated first-person
-      word model. First revisit the model for Я, then show four acquired glyphs in a new order. Give the
-      checked sound cue again in feedback.
+    focus: Compare how many sounds you hear in the three opening cues for А, І and Я. Group the two
+      with the same number of sounds and pick the one that differs. Compare the three English sound
+      descriptions in the text route. In feedback, contrast the one-sound cues for А and І with the
+      two sounds held together for Я.
     targets: []
     learner_reads: []
   videos:
@@ -1078,8 +1081,8 @@ lessons:
   slug: my-first-spoken-encounter
   title: Моя розмова
   kind: recap
-  job: Carry out a first encounter with a peer or receptionist. Greet them, respond to a seat offer, give
-    the appropriate courtesy response and take leave. Read and copy the familiar peer greeting from its model.
+  job: Carry out a first encounter with a peer or receptionist. Greet them, answer a check-in and a seat
+    offer, give thanks and take leave. Read and copy the familiar peer greeting from its model.
   rationale: Use a small choice of familiar people, times and utterances so the learner can carry out a
     whole exchange. The same task reuses the print models and the bound audio.
   inventory:
@@ -1089,20 +1092,12 @@ lessons:
       incidental: []
       recycled:
       - W-074
-      - W-001
-      - W-002
-      - W-076
-      - W-237
-      - W-200
-      - W-220
+      - W-236
       - W-096
       - W-062
-      - W-295
       - W-294
       - W-274
-      - W-291
       - W-292
-      - W-293
       - W-287
       - W-288
       - W-289
@@ -1116,20 +1111,12 @@ lessons:
       - G-a1-014
       vocabulary:
       - W-074
-      - W-001
-      - W-002
-      - W-076
-      - W-237
-      - W-200
-      - W-220
+      - W-236
       - W-096
       - W-062
-      - W-295
       - W-294
       - W-274
-      - W-291
       - W-292
-      - W-293
       - W-287
       - W-288
       - W-289
@@ -1138,42 +1125,34 @@ lessons:
     - T-106
     - X-101
     - T-109
-    - V-102
-    - V-103
-    - V-104
     - V-105
-    - V-106
+    - V-134
     - V-110
-    - V-108
-    - V-109
-    - V-107
     - V-113
     - V-117
     - V-118
     - V-119
     - V-120
-    - V-114
     - V-115
-    - V-116
     - V-112
-    - V-111
     practice: []
     needs: []
     task:
       id: chosen-first-encounter
       action: select_for_context
-      context_en: Choose a familiar peer or an unfamiliar receptionist. Pick morning or evening. They ask,
-        “Would you like a seat?” Decide whether to accept or decline.
-      instruction_en: Greet the person at that time of day, accept or decline the seat, thank them, and
-        say goodbye. Replay the matching phrase recordings for rehearsal. Without playback, choose the turns
-        from the English cue cards and recall the corresponding learned spoken models. For a familiar peer,
-        use the stress-marked familiar greeting when that is the chosen opening. For a receptionist, use
-        the time-appropriate formal greeting and farewell from lesson 5. Check the worked exchange for your
-        chosen situation after you respond. Then read and copy the familiar peer greeting onto a study card
-        while its model is visible. Compare every letter on the card with the model.
+      context_en: Choose a familiar peer or an unfamiliar receptionist. Pick morning, daytime or evening.
+        They ask how you are, then offer you a seat. You feel fine. Decide whether to accept the seat.
+      instruction_en: Greet the person, say you are fine, accept or decline the seat, give thanks and say
+        goodbye. Replay the dedicated phrase recordings when available. Choose the turns with the English
+        cue cards and recall their spoken models in the text route. The status reply stays by ear. Use
+        the stress-marked familiar greeting if you choose it for your peer. With a receptionist, use the
+        time-appropriate greeting and formal farewell from lesson 5. Check the worked exchange for your
+        situation. Then read and copy the familiar peer greeting onto a study card while its model is
+        visible. Compare every copied letter with the model.
       response_mode: spoken
       success_criteria_en:
       - The opening and farewell fit the relationship and the chosen time.
+      - The short status reply answers the check-in and means “fine”.
       - The answer matches the learner's decision about the seat and the exchange includes thanks.
       - The spoken rehearsal uses the taught models. Use the stress cue when the opening is the familiar
         peer greeting.
@@ -1185,44 +1164,26 @@ lessons:
   consolidation: []
   activities: []
   videos:
-  - evidence: V-102
-    use: Optional whole-video exposure to time-of-day encounters.
-  - evidence: V-103
-    use: Optional whole-video exposure to greetings.
-  - evidence: V-104
-    use: Optional whole-video exposure to courtesy.
   - evidence: V-105
-    use: Replay the model for the chosen opening, reply, thanks or farewell.
-  - evidence: V-106
-    use: Optional source recording for pronunciation practice.
-  - evidence: V-107
-    use: Optional source recording for pronunciation practice.
-  - evidence: V-108
-    use: Optional source recording for pronunciation practice.
-  - evidence: V-109
-    use: Optional source recording for pronunciation practice.
+    use: Replay the familiar peer opening before rehearsing and copying.
+  - evidence: V-134
+    use: Replay the status reply after the English check-in prompt.
   - evidence: V-110
-    use: Replay the model for the chosen opening, reply, thanks or farewell.
-  - evidence: V-111
-    use: Optional source recording for pronunciation practice.
+    use: Replay the affirmative reply for accepting the seat.
   - evidence: V-112
-    use: Optional source recording for pronunciation practice.
+    use: One choice for taking leave of a familiar peer.
   - evidence: V-113
-    use: Optional source recording for pronunciation practice.
-  - evidence: V-114
-    use: Replay the model for the chosen opening, reply, thanks or farewell.
+    use: Another familiar-peer farewell.
   - evidence: V-115
-    use: Replay the model for the chosen opening, reply, thanks or farewell.
-  - evidence: V-116
-    use: Optional source recording for pronunciation practice.
+    use: Replay the thanks before rehearsing that turn.
   - evidence: V-117
-    use: Replay the model for the chosen opening, reply, thanks or farewell.
+    use: Replay the daytime opening.
   - evidence: V-118
-    use: Replay the model for the chosen opening, reply, thanks or farewell.
+    use: Replay the morning opening.
   - evidence: V-119
-    use: Replay the model for the chosen opening, reply, thanks or farewell.
+    use: Replay the evening opening.
   - evidence: V-120
-    use: Replay the model for the chosen opening, reply, thanks or farewell.
+    use: Replay the formal farewell.
   practice:
     vocabulary: core
     stress: []
