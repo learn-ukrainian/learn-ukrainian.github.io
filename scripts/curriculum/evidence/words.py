@@ -74,7 +74,7 @@ def cited_rows(word: dict[str, Any]) -> list[tuple[str, str]]:
     pairs: list[tuple[str, str]] = []
     gloss = word.get("gloss_ref", word.get("gloss_source"))
     if isinstance(gloss, dict) and gloss.get("row_sha256"):
-        pairs.append((f"{gloss.get('table')}:{gloss.get('id')}", gloss["row_sha256"]))
+        pairs.append((gloss.get("evidence_id") or f"{gloss.get('table')}:{gloss.get('id')}", gloss["row_sha256"]))
     cefr = word.get("cefr")
     if isinstance(cefr, dict) and cefr.get("row_sha256"):
         pairs.append((f"puls_cefr:{cefr.get('row_id', word.get('lemma'))}", cefr["row_sha256"]))
@@ -598,7 +598,7 @@ def build_words(
                 if binding:
                     binding_context.entries[wid] = binding
                     bindings_changed = True
-            selection = binding_context.select(old, rows, None)
+            selection = binding_context.select(old, rows, None, api=sources_instance)
             updated = {
                 k: v for k, v in old.items() if k not in {"gloss_en", "gloss_source", "gloss_ref", "gloss_basis"}
             }

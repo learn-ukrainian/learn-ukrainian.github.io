@@ -24,7 +24,7 @@ def validate_formula_record(word: dict, store: dict, evidence: Path, api: source
 
 
 def select_store(
-    store: dict, inventory: list[dict], book: dict, api: sources.Sources
+    store: dict, inventory: list[dict], book: dict, api: sources.Sources, *, attested: bindings.Context | None = None
 ) -> tuple[dict[str, dict], list[dict]]:
     """Anna's dictionary chooses the English of each word it prints; formulas take their printed row.
 
@@ -47,6 +47,14 @@ def select_store(
         if word.get("kind") != "formula":
             continue
         bindings.formulas.validate(word, records, api)
+        prior = attested.entries.get(word["id"], {}) if attested is not None else {}
+        if attested is not None and "attestation" in prior:
+            selection = attested.select(word, [], None, api=api)
+            if selection.reason:
+                raise ValueError(selection.reason)
+            selected[word["id"]] = prior
+            decisions.append({"word": word["id"], "evidence_id": prior["attestation"]["evidence_id"]})
+            continue
         binding, decision = bindings.auto_formula_binding(word, api.formula_rows(word).raw, inventory, book)
         decisions.append(decision)
         if binding:
@@ -69,8 +77,12 @@ def parser(command: str) -> argparse.ArgumentParser:
             "  .venv/bin/python -m scripts.curriculum.evidence sense-select a1 --reference-meanings /path/meanings.jsonl\n"
             "  .venv/bin/python -m scripts.curriculum.evidence sense-bind a1 --word W-001 --candidates\n"
             "  .venv/bin/python -m scripts.curriculum.evidence sense-bind a1 --word W-001 --row-id 1 --span-index 0 --atom-index 0 --review-task REVIEW --author-model gpt-6.2-sol\n"
+            "  .venv/bin/python -m scripts.curriculum.evidence sense-bind a1 --word W-294 --attestation RECEIPT.json\n"
             f"Inputs: sense-select reads the extracted book meanings ({bindings.MEANINGS_FILE} in this\n"
             "  checkout, else in the main checkout; --reference-meanings overrides).\n"
+            "  An attestation cites a Sources row (vts:ID, balla:ID, or textbook:CHUNK). Supply its\n"
+            "  SHA-256, exact supporting excerpt, and the reviewed English gloss. For a textbook,\n"
+            "  supply the evidence pack slug and T-id too. Run build-words to refresh the store.\n"
             "Outputs: JSON decisions/candidates; --write updates bindings + lock; --check reselects and\n"
             "  compares with the committed bindings.\n"
             "Exit codes: 0 success; 1 invalid or stale evidence; 2 usage.\n"
@@ -96,6 +108,11 @@ def parser(command: str) -> argparse.ArgumentParser:
         p.add_argument("--row-id", type=int, help="Dictionary row id from candidate list")
         p.add_argument("--span-index", type=int, help="Parser position from candidate list")
         p.add_argument("--atom-index", type=int, default=0, help="Atom position from candidate list (default: 0)")
+        p.add_argument(
+            "--attestation",
+            type=Path,
+            help="Formula receipt JSON with evidence_id, row_sha256, quote, gloss and, for textbooks, pack and text_id",
+        )
         p.add_argument("--review-task", help="Terminal Ukrainian review dispatch id")
         p.add_argument(
             "--author-model", help="Lexical review author consistency check; identity is derived from the dispatch"
@@ -117,9 +134,33 @@ def main(argv: list[str] | None = None, *, command: str = "select") -> int:
                 word = next((w for w in store["words"] if w["id"] == args.word), None)
                 if word is None:
                     raise ValueError("word_missing")
-                rows = bindings.rows_for(word, api)
-                if word.get("kind") == "formula":
+                is_formula = word.get("kind") == "formula"
+                if is_formula:
                     validate_formula_record(word, store, evidence, api)
+                if args.attestation is not None:
+                    if (
+                        not is_formula
+                        or args.candidates
+                        or args.atom_index
+                        or any(
+                            value is not None
+                            for value in (args.row_id, args.span_index, args.review_task, args.author_model)
+                        )
+                    ):
+                        raise ValueError(bindings.formulas.ATTESTATION_INVALID)
+                    receipt = json.loads(args.attestation.read_text(encoding="utf-8"))
+                    ref = bindings.formulas.attestation_ref(word, receipt, api, args.level, evidence, None)
+                    context.entries[args.word] = {
+                        "word": args.word,
+                        "method": bindings.formulas.METHOD,
+                        "definition_sha256": word["definition_sha256"],
+                        "attestation": receipt,
+                        "receipt_sha256": bindings.digest(receipt),
+                    }
+                    bindings.write(path, args.level, context.entries)
+                    print(json.dumps({"word": args.word, "evidence_id": ref["evidence_id"], "status": "bound"}))
+                    return 0
+                rows = bindings.rows_for(word, api)
                 pool = bindings.candidate_list(word, rows)
                 if args.candidates:
                     print(
@@ -182,18 +223,22 @@ def main(argv: list[str] | None = None, *, command: str = "select") -> int:
                 )
                 return 0
             book = bindings.reference_meanings(bindings.meanings_path(args.reference_meanings), context.inventory)
-            selected, decisions = select_store(store, context.inventory, book, api)
+            selected, decisions = select_store(store, context.inventory, book, api, attested=context)
             if args.write:
                 by_id = {w["id"]: w for w in store["words"]}
                 for wid, binding in context.entries.items():
                     if binding["method"] == "reviewed.v1":
                         selected[wid] = binding
                     elif binding["method"] == "formula_row.v1":
+                        if "attestation" in binding:
+                            if selected.get(wid) != binding:
+                                raise ValueError(bindings.formulas.ATTESTATION_INVALID)
+                            continue
                         word = by_id.get(wid)
                         valid = word is not None and word.get("kind") == "formula"
                         if valid:
                             validate_formula_record(word, store, evidence, api)
-                            valid = context.select(word, bindings.rows_for(word, api), None).gloss is not None
+                            valid = context.select(word, bindings.rows_for(word, api), None, api=api).gloss is not None
                         if not valid:
                             selected.pop(wid, None)
                             decisions = [d for d in decisions if d["word"] != wid]
@@ -212,7 +257,7 @@ def main(argv: list[str] | None = None, *, command: str = "select") -> int:
                     if word.get("kind") == "formula":
                         validate_formula_record(word, store, evidence, api)
                     if binding["method"] == "formula_row.v1":
-                        if context.select(word, rows, None).gloss is None:
+                        if context.select(word, rows, None, api=api).gloss is None:
                             raise ValueError("formula_binding_invalid")
                         # A formula chosen by the book meaning is reselected; coordinate-only
                         # bindings keep their explicit public sense choice.
@@ -241,7 +286,7 @@ def main(argv: list[str] | None = None, *, command: str = "select") -> int:
                     {
                         "decisions": decisions,
                         # A lexical choice names its match; a formula choice names its row coordinates.
-                        "resolved": sum("match" in d or "id" in d for d in decisions),
+                        "resolved": sum("match" in d or "id" in d or "evidence_id" in d for d in decisions),
                         "book_glosses": sum(d.get("match") == "book" for d in decisions),
                         "total": len(decisions),
                     },
@@ -272,6 +317,7 @@ def main(argv: list[str] | None = None, *, command: str = "select") -> int:
             "review_sources_unproven",
             "review_date_invalid",
             "formula_coordinates_required",
+            bindings.formulas.ATTESTATION_INVALID,
             "formula_binding_invalid",
             "formula_binding_reselection_failed",
             "formula_gloss_ineligible",
