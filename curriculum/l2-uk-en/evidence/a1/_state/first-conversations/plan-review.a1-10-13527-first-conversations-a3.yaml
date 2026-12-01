@@ -1,0 +1,72 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-10-13527-first-conversations-a3"
+  attempt_id: "a1-10-13527-first-conversations-a3"
+  manifest_sha256: "c58d7f7e300c91572d52606b01e7442fd7db445b53ae60a2deb3a48c609ed434"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "claude-opus-5-5"
+  harness: "claude-code"
+  family: "anthropic"
+  prompt_sha256: "b0965ba25328b22762d18fad92e53ba03b1c176be2ddcea282e2056e8dddf9f0"
+checks:
+  # closing_shape: L4 is a dedicated recap lesson with an English practical task (context, instruction, six observable criteria), real choice of recipient/time/purpose, introduces nothing.
+  closing_shape: clean
+  title_describes_job: clean
+  # title_quantities: no inventory-noun quantity in any title; "four-to-six-turn" names turns, matching arc/S-504 "простий діалог (4 – 6 реплік)".
+  title_quantities: clean
+  # quoted_forms: verify_words rr-6f91211315c9751ab90e found 20/20 (добраніч intj, чудово adv, приємно, дуже, жаль, собі part, гарного, дня, як adv:pron:int:rel, ви, ти, сестра, дитина, день, вишиванка, дякую, бувай, побачення, вечір, ні), no bad/subst/arch marker on the senses used.
+  # Stress claims in L1 s1 / a1 verified: verify_stress rr-238d01665267010ed3e9 "дити́на" (second и stressed, first unstressed); rr-ba44aa6d4618088c9acd "сестра́" (е unstressed); rr-94a0856fe7546263fe17 "добра́ніч".
+  # check_russian_shadow: добраніч rr-e1e1d72e10687d4f9448, чудово rr-ad86da4628f29e40c900, гарного rr-a041b433a11e5c3daa57 — all no match. Style guide "гарного дня" rr-55e4b99bd370e68eb956 no_hits; "на жаль" rr-8d3a88af9e8bec0a7c98 only used as normal author prose.
+  # query_cefr_level: чудово A1 rr-04710640fbdb17e01f28; добраніч no PULS row rr-c1aab6a84fe384c57a49 (missing coverage, not a level).
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-01
+  activities:
+  - F-03
+  evidence_fit:
+  - F-02
+  standard_and_ulp:
+  - F-04
+findings:
+- id: F-01
+  status: active
+  locations:
+  - { lesson: 1, quote: "як" }
+  dimension: engine_or_gate
+  severity: MINOR
+  claim: "W-279 'як' is taught in the sense adv:pron:int:rel (the question word in «Як ви?»), but its word record binds PULS row_id 25, which is the particle sense at B1. PULS lists the adverb sense separately at A1. That wrong row binding is why gate M5 reports 'core_cefr_above_module'. The inventory choice is sound: 'як' is an A1 question word and is already used inside W-298 «Як вас звати?». The defect is in the word-store sense binding, which should point at the A1 adverb row. The plan itself needs no change."
+  expected: "як (A1, прислівник)"
+  could_be_a_gate: "yes — check that a word record's PULS cefr row has the same part of speech as its VESUM entry/forms tags"
+  evidence: { receipt: "rr-59f73635be2c966444d8" }
+- id: F-02
+  status: active
+  locations:
+  - { lesson: 1, step: "s1", quote: "check-in «Як ви?»" }
+  - { lesson: 2, step: "s1", quote: "informal check-in «Як ти?»" }
+  dimension: evidence_gap
+  severity: MINOR
+  claim: "The L1 and L2 check-in models («Як ви?», «Як ти?») and their status replies have no textbook or ULP record among the cited ids. T-501…T-505 and S-501…S-505 cover vowels, greetings and farewells, possessives and dialogue length, but none of them models the check-in. The corpus does support it: ULP S1 L1 (ulp-1-00-lesson-notes_l0001_w002/_w007) models «Як ти?» with replies «Чудово», «Добре» and «Так собі». The pack builder should add that ULP chunk so the writer has a source-grounded model for the check-in. Teaching it is not wrong."
+  evidence: { receipt: "rr-a0aa8748cd570ced262c" }
+- id: F-03
+  status: active
+  locations:
+  - { lesson: 3, activity: "a1", quote: "Choose the one fitting evening greeting or farewell" }
+  dimension: activity
+  severity: MINOR
+  claim: "The L3 a1 stem frames every item as an 'evening greeting or farewell'. One of the five required scenes, however, is a daytime well-wishing parting keyed «Гарного дня!». ULP uses «Гарного дня!» as a parting wish (ulp-5 L164). If the writer carries the 'evening' frame into the item, that scene contradicts its own key, or the key looks wrong to the learner. Relabel the stem as greetings and farewells across times of day. Also, five scenes over five options with each option used once can be solved by elimination on the last item. The key explanation should stress the cues rather than leftover options."
+  evidence: { receipt: "rr-a59637f95258ce9e1b8b" }
+- id: F-04
+  status: active
+  locations: []
+  scope: { lesson: 2 }
+  dimension: evidence_gap
+  severity: MINOR
+  claim: "Accepted arc revision r6 §(c) assigns to position 6 the status question «Що нового?» and the courtesy formulas «дати п’ять», «передати привіт» and «Солодких снів!». The plan withholds them as unresolved formula ids and teaches none of them. Position 7 introduces nothing, so ownership of these items lapses unless the pack resolves them. A corpus search for «Що нового» found it only in an advanced ULP Season 5 episode title, not in an A1-grade model. This is a pack-builder task: resolve or source the formula records, or have the arc owner reassign them. It is not a defect in this plan's design."
+  unsupported_by_source:
+    searches:
+    - { receipt: "rr-407357f1342f7d570bfb", outcome: "hits_but_no_support" }
