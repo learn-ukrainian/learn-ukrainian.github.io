@@ -4362,7 +4362,7 @@ async def handle_dict_search(args: dict, collection: str, label: str):
     }.get(collection, f"dict:{collection}")
     query_obj = {"query": query, "limit": limit, "collection": collection, "label": label}
 
-    # Map old Qdrant collection names to sources_db functions
+    # Map dictionary collection names to sources_db functions
     from wiki import sources_db as sdb
 
     _LOOKUP = {
