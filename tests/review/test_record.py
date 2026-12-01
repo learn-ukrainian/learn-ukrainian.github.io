@@ -1892,6 +1892,20 @@ _REAL = "ef" * 32
         pytest.param(
             f'reviewer:\n  "prompt_sha256": "{_REAL}"\n  prompt_sha256: <prompt_sha256>\n', id="second-key-quoted"
         ),
+        pytest.param(
+            f"reviewer:\n  ? prompt_sha256\n  : {_REAL}\n  prompt_sha256: <prompt_sha256>\n", id="second-key-explicit"
+        ),
+        pytest.param(
+            f'reviewer:\n  "prompt\\x5fsha256": "{_REAL}"\n  prompt_sha256: <prompt_sha256>\n', id="second-key-escaped"
+        ),
+        pytest.param(
+            f"base: &b\n  prompt_sha256: {_REAL}\nreviewer:\n  <<: *b\n  prompt_sha256: <prompt_sha256>\n",
+            id="second-key-merged",
+        ),
+        pytest.param(
+            "reviewer:\n  prompt_sha256: <prompt_sha256>\nreviewer:\n  prompt_sha256: <prompt_sha256>\n",
+            id="second-reviewer-mapping",
+        ),
         pytest.param("reviewer:\n  model: m\nprompt_sha256: <prompt_sha256>\n", id="outside-reviewer-top-level"),
         pytest.param(
             "reviewer:\n  model: m\nchecks:\n  prompt_sha256: <prompt_sha256>\n", id="outside-reviewer-other-map"
