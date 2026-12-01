@@ -17,6 +17,7 @@ import pytest
 import requests
 
 from scripts.lexdata import generation, transforms
+from scripts.lexdata.canonical import sha256_canonical
 from scripts.lexicon import sum20_lookup
 from scripts.lexicon.source_attribution import learner_facing_mirror_violations, official_url_for_slug
 from scripts.lexicon.sum20_lookup import (
@@ -37,13 +38,22 @@ def _publish_generation(tmp_path: Path, **overrides: object) -> None:
     """Synthetic publication metadata with the production digests."""
     from scripts.lexdata.schema import GENERATION_SCHEMA_VERSION
 
+    digest = "a" * 64
+    manifest = {"sources": {
+        source_id: {"digest": digest, "selected_rows_sha256": digest}
+        for source_id in transforms.DEFAULT_BINDING.sources
+    }, "stores": []}
     meta = {
         "singleton": 1, "generation": "fixture", "status": "published",
         "generation_schema_version": GENERATION_SCHEMA_VERSION,
         "normalizer_digest": transforms.normalizer_digest(transforms.DEFAULT_BINDING),
         "l1_transform_digests": json.dumps(generation.current_transform_digests(transforms.DEFAULT_BINDING)),
+        "input_manifest": json.dumps(manifest),
+        "input_manifest_sha256": sha256_canonical(manifest),
+        "logical_sha256": digest,
+        "verify_receipt_sha256": digest,
         **{key: "{}" for key in (
-            "input_manifest", "transform_manifest", "normalizer_manifest", "store_fingerprints", "diff_receipt"
+            "transform_manifest", "normalizer_manifest", "store_fingerprints", "diff_receipt"
         )},
         **overrides,
     }

@@ -22,8 +22,11 @@ from jsonschema import Draft202012Validator
 from scripts.build.fresh import plan_manifest
 from scripts.build.fresh.cli import main as cli_main
 from scripts.curriculum.evidence import codes, lock, sources
+from scripts.curriculum.validate.validate import main as validate_main
 from tests.build.plan_review_records import record_plan_review
+from tests.curriculum import test_plan_validate as plan_fixtures
 from tests.curriculum.test_plan_validate import LEVEL, SLUG
+from tests.helpers import plan_review_world
 from tests.helpers.plan_review_world import STALE_SHA, Env, build_env, git, sha, validate_provisional
 
 pytestmark = pytest.mark.reads_content
@@ -33,7 +36,7 @@ PLANS = f"curriculum/l2-uk-en/lesson-plans/{LEVEL}"
 EVIDENCE = f"curriculum/l2-uk-en/evidence/{LEVEL}"
 STATE = f"{EVIDENCE}/_state/{SLUG}"
 REQUIREMENTS = "docs/epics/fresh-build-requirements.md"
-V1_ACTIVITIES = f"curriculum/l2-uk-en/{LEVEL}-v1/{SLUG}/activities.yaml"
+V1_LEVEL = "a2"
 V1_FIXTURE = {
     "inline": [{"id": "i-1", "type": "quiz", "items": [{}, {}, {}]}],
     "workbook": [
@@ -80,8 +83,9 @@ def run(env: Env, capsys, *args: str) -> tuple[int, str, str]:
 
 def make_manifest(env: Env, capsys) -> str:
     """plan-validate --provisional-pack --write-report, then plan-manifest; returns the manifest sha256."""
-    assert validate_provisional(env) == 0
-    code, out, err = run(env, capsys, "plan-manifest", LEVEL, SLUG)
+    level = env.plans_dir.name
+    assert validate_main([level, SLUG, "--plan", str(env.plan_path), "--provisional-pack", "--write-report"]) == 0
+    code, out, err = run(env, capsys, "plan-manifest", level, SLUG)
     assert code == 0, err
     return json.loads(out)["manifest_sha256"]
 
@@ -92,7 +96,7 @@ def approve(env: Env, digest: str, *, verdict: str = "APPROVE") -> None:
     An attempt id names its saved return, so an earlier REVISE takes its own id.
     """
     attempt_id = "attempt-1" if verdict == "APPROVE" else f"attempt-{verdict.lower()}"
-    record_plan_review(env.root, LEVEL, SLUG, digest, verdict=verdict, attempt_id=attempt_id)
+    record_plan_review(env.root, env.plans_dir.name, SLUG, digest, verdict=verdict, attempt_id=attempt_id)
 
 
 def forge_review(env: Env, digest: str) -> None:
@@ -152,7 +156,6 @@ def test_manifest_is_schema_valid_and_rerun_is_byte_identical(env: Env, capsys) 
         "grammar": f"{PLANS}/_grammar.yaml",
         "validate_report": f"{STATE}/plan-validate.report.json",
         "pack_verify_report": f"{STATE}/pack-verify.report.json",
-        "v1_totals": f"{STATE}/plan-review.v1-totals.yaml",
     }
     for entry in manifest["inputs"].values():
         assert entry["sha256"] == sha(env.root / entry["path"])
@@ -422,8 +425,12 @@ def edit_words(env: Env) -> None:
     lock.write(env.words_path)
 
 
+def v1_activities_path(level: str) -> str:
+    return f"curriculum/l2-uk-en/{level}-v1/{SLUG}/activities.yaml"
+
+
 def write_v1_module(env: Env, document: object = None) -> Path:
-    path = env.root / V1_ACTIVITIES
+    path = env.root / v1_activities_path(env.plans_dir.name)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(yaml.safe_dump(V1_FIXTURE if document is None else document), encoding="utf-8")
     return path
@@ -465,7 +472,7 @@ INPUT_CHANGES = {
     ),
     "v1_totals_file": (
         lambda env: append_comment(env.state_dir / "plan-review.v1-totals.yaml"),
-        f"{STATE}/plan-review.v1-totals.yaml",
+        f"curriculum/l2-uk-en/evidence/{V1_LEVEL}/_state/{SLUG}/plan-review.v1-totals.yaml",
     ),
     # The manifest recorded "no v1 module"; one appearing later is a change the review never saw.
     "v1_source": (write_v1_module, "v1_totals"),
@@ -561,13 +568,18 @@ def test_promote_refuses_a_review_of_another_manifest(env: Env, capsys) -> None:
     assert code == 1 and error(err)["code"] == plan_manifest.MANIFEST_HASH_MISMATCH
 
 
+@pytest.fixture
+def approved_input_world(request, name):
+    return request.getfixturevalue("v1_approved" if name.startswith("v1_") else "approved")
+
+
 @pytest.mark.parametrize("name", list(INPUT_CHANGES))
-def test_promote_refuses_when_any_manifest_input_changed(approved, capsys, name: str) -> None:
-    env, _digest = approved
+def test_promote_refuses_when_any_manifest_input_changed(approved_input_world, capsys, name: str) -> None:
+    env, _digest = approved_input_world
     mutate, expected = INPUT_CHANGES[name]
     mutate(env)
     before = env.plan_path.read_bytes()
-    code, _out, err = run(env, capsys, "plan-promote", LEVEL, SLUG)
+    code, _out, err = run(env, capsys, "plan-promote", env.plans_dir.name, SLUG)
     assert code == 1
     refusal = error(err)
     assert refusal["code"] == plan_manifest.INPUTS_CHANGED_SINCE_REVIEW
@@ -633,7 +645,7 @@ def test_promoted_plan_bytes_is_a_single_value_edit(written: bytes) -> None:
 
 
 def status(env: Env, capsys, *extra: str) -> tuple[int, dict]:
-    code, out, _err = run(env, capsys, "plan-review-status", LEVEL, SLUG, *extra)
+    code, out, _err = run(env, capsys, "plan-review-status", env.plans_dir.name, SLUG, *extra)
     return code, json.loads(out)
 
 
@@ -691,9 +703,9 @@ POST_PROMOTION = {
 
 
 @pytest.mark.parametrize("name", list(POST_PROMOTION))
-def test_status_of_a_promoted_plan_is_stale_after_any_further_change(approved, capsys, name: str) -> None:
-    env, _digest = approved
-    assert run(env, capsys, "plan-promote", LEVEL, SLUG)[0] == 0
+def test_status_of_a_promoted_plan_is_stale_after_any_further_change(approved_input_world, capsys, name: str) -> None:
+    env, _digest = approved_input_world
+    assert run(env, capsys, "plan-promote", env.plans_dir.name, SLUG)[0] == 0
     assert status(env, capsys, "--require-promoted")[1]["state"] == "reviewed_promoted"
     mutate, expected = POST_PROMOTION[name]
     mutate(env)
@@ -739,19 +751,62 @@ def test_a_manifest_naming_a_path_outside_the_repository_is_invalid(approved, pa
 # --- the mapped v1 module's activity totals (#9166) ------------------------------------------
 
 
+def build_v1_review_env(root: Path) -> Env:
+    """Use the shared plan world at A2, where the comparison still applies."""
+    base = plan_review_world.build_base
+    arc = plan_fixtures.fixture_arc
+
+    def a2_plan():
+        plan, pack, words = base()
+        plan = json.loads(json.dumps(plan).replace("G-a1-001", "G-a2-001"))
+        recap = plan["lessons"][-1]
+        del recap["steps"][0]["task"]
+        recap["activities"][0]["focus"] = "kind: comprehension; host: {kind: dialogue}"
+        return plan, pack, words
+
+    def a2_arc(plan):
+        document = arc(plan)
+        document["immersion_bands"] = [{"start": 1, "end": 2, "band_key": "a2-bridge"}]
+        for position in document["positions"]:
+            position.update(band_key="a2-bridge", phase="A2.1")
+        return document
+
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(plan_fixtures, "LEVEL", V1_LEVEL)
+        patch.setattr(plan_fixtures, "ARC_DOC_REL", f"docs/epics/fresh-build-{V1_LEVEL}-arc.md")
+        patch.setattr(plan_fixtures, "fixture_arc", a2_arc)
+        patch.setattr(plan_review_world, "build_base", a2_plan)
+        return build_env(root)
+
+
+@pytest.fixture
+def v1_env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Env:
+    monkeypatch.setattr(plan_manifest, "verify_pack_strict", fake_verify())
+    monkeypatch.setitem(plan_manifest.PREVIOUS_EDITIONS, V1_LEVEL, f"{V1_LEVEL}-v1")
+    return build_v1_review_env(tmp_path)
+
+
+@pytest.fixture
+def v1_approved(v1_env: Env, capsys) -> tuple[Env, str]:
+    digest = make_manifest(v1_env, capsys)
+    approve(v1_env, digest)
+    return v1_env, digest
+
+
 def v1_totals_of(env: Env) -> dict:
     return yaml.safe_load((env.state_dir / "plan-review.v1-totals.yaml").read_bytes())
 
 
-def test_manifest_pins_the_mapped_v1_modules_activity_and_item_totals(env: Env, capsys) -> None:
+def test_manifest_pins_the_mapped_v1_modules_activity_and_item_totals(v1_env: Env, capsys) -> None:
     from scripts.curriculum.validate.activity_report import v1_totals
 
+    env = v1_env
     v1_path = write_v1_module(env)
     make_manifest(env, capsys)
     manifest = yaml.safe_load((env.state_dir / "plan-review.manifest.yaml").read_bytes())
     totals_path = env.state_dir / "plan-review.v1-totals.yaml"
     assert manifest["inputs"]["v1_totals"] == {
-        "path": f"{STATE}/plan-review.v1-totals.yaml",
+        "path": env.rel(totals_path),
         "sha256": sha(totals_path),
     }
     assert lock.check(totals_path)
@@ -759,7 +814,7 @@ def test_manifest_pins_the_mapped_v1_modules_activity_and_item_totals(env: Env, 
     assert totals_path.read_bytes() == lock.yaml_bytes(document)
     assert document["v1_module"] == {
         "status": "present",
-        "path": V1_ACTIVITIES,
+        "path": v1_activities_path(V1_LEVEL),
         "sha256": sha(v1_path),
         "shape": "inline/workbook keys",
     }
@@ -772,7 +827,8 @@ def test_manifest_pins_the_mapped_v1_modules_activity_and_item_totals(env: Env, 
     assert document["totals"]["inline"]["response_opportunities"]["total"] == 3
 
 
-def test_a_flat_list_v1_module_is_counted_as_inline_and_says_so(env: Env, capsys) -> None:
+def test_a_flat_list_v1_module_is_counted_as_inline_and_says_so(v1_env: Env, capsys) -> None:
+    env = v1_env
     write_v1_module(env, V1_FIXTURE["workbook"])
     make_manifest(env, capsys)
     document = v1_totals_of(env)
@@ -781,38 +837,44 @@ def test_a_flat_list_v1_module_is_counted_as_inline_and_says_so(env: Env, capsys
     assert document["totals"]["workbook"]["activities"]["total"] == 0
 
 
-def test_a_missing_v1_module_is_recorded_explicitly(env: Env, capsys) -> None:
+def test_a_missing_v1_module_is_recorded_explicitly(v1_env: Env, capsys) -> None:
+    env = v1_env
     make_manifest(env, capsys)
     assert v1_totals_of(env) == {
         "v1_totals_schema": 1,
-        "level": LEVEL,
+        "level": V1_LEVEL,
         "slug": SLUG,
-        "v1_module": {"status": "absent", "path": V1_ACTIVITIES, "reason": "no v1 activities file for this slug"},
+        "v1_module": {
+            "status": "absent", "path": v1_activities_path(V1_LEVEL), "reason": "no v1 activities file for this slug"
+        },
         "totals": "no_mapped_v1_module",
     }
 
 
-def test_a_tracked_v1_module_missing_from_the_working_tree_refuses_the_manifest(env: Env, capsys) -> None:
+def test_a_tracked_v1_module_missing_from_the_working_tree_refuses_the_manifest(v1_env: Env, capsys) -> None:
     """A sparse checkout that excludes the mapped v1 file must not pin "no v1 module" (#9166 review)."""
+    env = v1_env
+    make_manifest(env, capsys)
     v1_path = write_v1_module(env)
-    git(env.root, "add", V1_ACTIVITIES)
+    relative = env.rel(v1_path)
+    git(env.root, "add", relative)
     git(env.root, "commit", "-q", "-m", "v1 module")
-    git(env.root, "update-index", "--skip-worktree", V1_ACTIVITIES)  # what sparse-checkout does
+    git(env.root, "update-index", "--skip-worktree", relative)  # what sparse-checkout does
     v1_path.unlink()
-    assert validate_provisional(env) == 0
-    code, _out, err = run(env, capsys, "plan-manifest", LEVEL, SLUG)
+    (env.state_dir / "plan-review.v1-totals.yaml").unlink()
+    code, _out, err = run(env, capsys, "plan-manifest", V1_LEVEL, SLUG)
     assert code == 1
     refusal = error(err)
-    assert refusal["code"] == plan_manifest.V1_TOTALS_UNAVAILABLE and refusal["paths"] == [V1_ACTIVITIES]
+    assert refusal["code"] == plan_manifest.V1_TOTALS_UNAVAILABLE and refusal["paths"] == [relative]
     assert "tracked by git" in refusal["reason"] and "sparse" in refusal["reason"]
     assert not (env.state_dir / "plan-review.manifest.yaml").exists()
     assert not (env.state_dir / "plan-review.v1-totals.yaml").exists()
 
 
-def test_a_tracked_v1_module_removed_after_review_makes_it_stale_not_absent(approved, capsys) -> None:
-    env, _digest = approved  # the manifest recorded the untracked, missing v1 file as absent
+def test_a_tracked_v1_module_removed_after_review_makes_it_stale_not_absent(v1_approved, capsys) -> None:
+    env, _digest = v1_approved  # the manifest recorded the untracked, missing v1 file as absent
     v1_path = write_v1_module(env)
-    git(env.root, "add", V1_ACTIVITIES)
+    git(env.root, "add", env.rel(v1_path))
     git(env.root, "commit", "-q", "-m", "v1 module")
     v1_path.unlink()
     code, document = status(env, capsys)
@@ -823,7 +885,8 @@ def test_a_missing_v1_module_outside_a_git_repository_refuses(tmp_path: Path) ->
     """Without git, "not tracked" cannot be established, so the absence is not recorded."""
     with pytest.raises(plan_manifest.PlanReviewError) as refused:
         plan_manifest.v1_totals_document(tmp_path, LEVEL, SLUG)
-    assert refused.value.code == plan_manifest.V1_TOTALS_UNAVAILABLE and refused.value.paths == [V1_ACTIVITIES]
+    assert refused.value.code == plan_manifest.V1_TOTALS_UNAVAILABLE
+    assert refused.value.paths == [v1_activities_path(LEVEL)]
 
 
 def test_a_level_without_a_previous_edition_is_recorded_explicitly(tmp_path: Path) -> None:
@@ -832,35 +895,38 @@ def test_a_level_without_a_previous_edition_is_recorded_explicitly(tmp_path: Pat
     assert document["totals"] == "no_mapped_v1_module"
 
 
-def test_an_uncountable_v1_module_refuses_the_manifest(env: Env, capsys) -> None:
+def test_an_uncountable_v1_module_refuses_the_manifest(v1_env: Env, capsys) -> None:
+    env = v1_env
+    make_manifest(env, capsys)
     write_v1_module(env, "just a string")
-    assert validate_provisional(env) == 0
-    code, _out, err = run(env, capsys, "plan-manifest", LEVEL, SLUG)
+    code, _out, err = run(env, capsys, "plan-manifest", V1_LEVEL, SLUG)
     assert code == 1
     refusal = error(err)
-    assert refusal["code"] == plan_manifest.V1_TOTALS_UNAVAILABLE and refusal["paths"] == [V1_ACTIVITIES]
+    assert refusal["code"] == plan_manifest.V1_TOTALS_UNAVAILABLE
+    assert refusal["paths"] == [v1_activities_path(V1_LEVEL)]
     assert not (env.state_dir / "plan-review.manifest.yaml").exists()
 
 
-def test_a_changed_v1_module_makes_a_promoted_review_stale(approved, capsys) -> None:
-    env, _digest = approved
-    assert run(env, capsys, "plan-promote", LEVEL, SLUG)[0] == 0
+def test_a_changed_v1_module_makes_a_promoted_review_stale(v1_approved, capsys) -> None:
+    env, _digest = v1_approved
+    assert run(env, capsys, "plan-promote", V1_LEVEL, SLUG)[0] == 0
     write_v1_module(env)
     code, document = status(env, capsys)
     assert code == 1 and document["stale"] == {"v1_totals": "the mapped v1 module changed since the manifest"}
 
 
-def test_a_manifest_written_before_v1_totals_existed_stays_fresh_and_promotable(env: Env, capsys) -> None:
+def test_a_manifest_written_before_v1_totals_existed_stays_fresh_and_promotable(v1_env: Env, capsys) -> None:
     """The position-1 manifest of record predates #9166. The schema keeps it valid, and freshness is judged
     on the inputs it pinned: nothing about v1, so a v1 module appearing later neither stales nor blocks it."""
+    env = v1_env
     make_manifest(env, capsys)
     manifest = yaml.safe_load((env.state_dir / "plan-review.manifest.yaml").read_bytes())
     del manifest["inputs"]["v1_totals"]
     plan_manifest.validate_manifest_document(manifest)
     content = lock.yaml_bytes(manifest)
     digest = plan_manifest.sha256_bytes(content)
-    plan_manifest.history_path(env.root, LEVEL, SLUG, digest).write_bytes(content)
-    current, sidecar = plan_manifest.manifest_paths(env.root, LEVEL, SLUG)
+    plan_manifest.history_path(env.root, V1_LEVEL, SLUG, digest).write_bytes(content)
+    current, sidecar = plan_manifest.manifest_paths(env.root, V1_LEVEL, SLUG)
     current.write_bytes(content)
     sidecar.write_text(f"{digest}\n", encoding="ascii")
     approve(env, digest)
@@ -872,7 +938,7 @@ def test_a_manifest_written_before_v1_totals_existed_stays_fresh_and_promotable(
         "stale": {},
         "state": "reviewed_pending_promotion",
     }
-    assert run(env, capsys, "plan-promote", LEVEL, SLUG)[0] == 0
+    assert run(env, capsys, "plan-promote", V1_LEVEL, SLUG)[0] == 0
     code, document = status(env, capsys, "--require-promoted")
     assert code == 0 and document["state"] == "reviewed_promoted" and document["manifest_sha256"] == digest
 

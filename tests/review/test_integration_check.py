@@ -30,7 +30,7 @@ from scripts.review import integration_check as ic
 from scripts.review.receipts import ledger
 from tests.build.test_fresh_plan_review import fake_verify
 from tests.review.test_r1_schema_ledger import PLAN_CHECKS, _dump, _record, _review
-from tests.review.test_record import LEVEL, SLUG, finding
+from tests.review.test_record import LEVEL, SLUG, finding, required_receipts
 
 pytestmark = pytest.mark.reads_content
 
@@ -288,6 +288,7 @@ def simulate_seats(out: Path, tasks: Path, *, settle_outcome: str = "refuted", s
         ledger.create_empty_ledger(Path(plan["ledger"]))
         _record(Path(plan["ledger"]), manifest=plan["manifest_sha256"], result="attested result",
                 attempt_id=plan["attempt_id"], review_id=plan["review_id"])  # the seat's Sources receipt
+        required_receipts(Path(plan["ledger"]), plan["manifest_sha256"], plan["review_id"], plan["attempt_id"])
         Path(plan["return_path"]).parent.mkdir(exist_ok=True)
         _dump(
             Path(plan["return_path"]),

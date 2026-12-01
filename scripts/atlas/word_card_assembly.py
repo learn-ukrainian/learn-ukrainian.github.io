@@ -1,4 +1,4 @@
-"""Pilot word-card assembly: `build(S, V, I, O, R)` over the frozen pilot inventory (#8981, schema.md §13).
+"""Assemble word cards over the frozen pilot inventory or a pinned post-A1 lexeme range.
 
 Reads the admitted pilot manifest, the frozen identity registry, the held `sources.db` / `vesum.db` / ULIF raw
 cache and the permissions register; audits one schema-valid card per frozen unit and emits the source-scoped
@@ -55,6 +55,7 @@ from scripts.atlas.word_card_resolver import CONF_ORDER, _project, _recompute, a
 from scripts.lexicon import ulif_raw_cache
 
 ASSEMBLER_VERSION = "pilot-assembly-v8"
+RANGE_VERSION = "word-card-range.v1"
 # CTO proper-name scope (#8977 / #8981, OO-38). Add learner names explicitly;
 # source CEFR evidence alone never expands this set.
 LEARNER_PROPER_NAME_ALLOWLIST = frozenset({"ЮНЕСКО"})
@@ -405,16 +406,16 @@ def needs_holding_sense(senses: list[dict], units_by_kind: dict[str, list]) -> b
 class Builder:
     """Collects the assertions of one card and keeps ids unique."""
 
-    def __init__(self, inputs: Inputs, card_id: str):
-        self.inputs = inputs
-        self.card_id = card_id
+    def __init__(self, register: dict, register_version: int):
+        self.register = register
+        self.register_version = register_version
         self.assertions: dict[str, dict] = {}
 
     def add(self, subject_kind, subject_id, field, value, value_norm, source_id, snapshot_id, locator, version,
             confidence="high", mapping=None, record=None):
         group, tier = LINEAGE[source_id]
         subject = {"kind": subject_kind, "id": subject_id}
-        entry = self.inputs.register[source_id]
+        entry = self.register[source_id]
         a = {
             "assertion_id": aid(source_id, snapshot_id, locator, subject, field, value_norm, version),
             "subject": subject,
@@ -428,7 +429,7 @@ class Builder:
             "extraction_confidence": confidence,
             "producer": {"kind": "source_extract", "name": f"{source_id} extractor", "version": version},
             "review": {"status": "none"},
-            "licence_ref": {"register_source_id": source_id, "register_version": self.inputs.register_version,
+            "licence_ref": {"register_source_id": source_id, "register_version": self.register_version,
                             "appears_in": list(entry.get("appears_in", []))},
             "independence_group": group,
             "tier": tier,
@@ -589,7 +590,7 @@ def assemble_lexeme(inputs: Inputs, unit: dict, entry: dict, ledger: Ledger, hom
     entry_id = raw["id"]
     srec = inputs.record_ids[("ulif", anchor["locator"])]
     snapshot = anchor["snapshot_id"]
-    b = Builder(inputs, card_id)
+    b = Builder(inputs.register, inputs.register_version)
     sources = inputs.sources
     ledger.start(card_id, unit["unit_key"])
 
@@ -916,7 +917,7 @@ def assemble_mwe(inputs: Inputs, unit: dict, entry: dict, ledger: Ledger, idiom_
     anchor = inputs.records[unit["anchor_locator"]]
     raw = anchor["raw_row"]
     srec = inputs.record_ids[("frazeolohichnyi", anchor["locator"])]
-    b = Builder(inputs, card_id)
+    b = Builder(inputs.register, inputs.register_version)
     ledger.start(card_id, unit["unit_key"])
     form = src.nfc(aggregator_form(raw["word"]))
     need(form == src.nfc(unit["literal_head"]), "Aggregator headword differs from the frozen unit head")
@@ -992,7 +993,6 @@ def account_remaining_fields(ledger: Ledger, card_id: str, card_kind: str):
 
 def card_json(inputs: Inputs, entry: dict, builder: Builder, match: dict):
     """One card from its assertions: resolutions, links added later, quality; the build block is set at the end."""
-    assertions = sorted(builder.assertions.values(), key=lambda a: (a["field"], a["assertion_id"]))
     sense_rows = []
     for sense in entry["senses"]:
         event = inputs.sense_events[sense["sense_id"]]
@@ -1013,12 +1013,20 @@ def card_json(inputs: Inputs, entry: dict, builder: Builder, match: dict):
         "decided_by": f"rules:{inputs.manifest['rules_version']}/{ASSEMBLER_VERSION}",
         "source_keys": identity_keys, "notes": list(match["notes"]),
     }
-    out = {
+    out = card_with_assertions(entry, builder, identity, sense_rows)
+    refresh_sense_maps(out)
+    return out
+
+
+def card_with_assertions(entry: dict, builder: Builder, identity: dict, sense_rows: list[dict]) -> dict:
+    assertions = sorted(builder.assertions.values(), key=lambda a: (a["field"], a["assertion_id"]))
+    return {
         "schema_version": "1", "card_id": entry["card_id"], "card_kind": entry["card_kind"], "state": "active",
-        "merged_into": None, "split_into": None, "key_at_creation": key, "identity": identity, "senses": sense_rows,
+        "merged_into": None, "split_into": None, "key_at_creation": entry["key_at_creation"],
+        "identity": identity, "senses": sense_rows,
         "links": [], "fields": {}, "assertions": assertions,
         "quality": {
-            "identity_confidence": match["confidence"],
+            "identity_confidence": identity["confidence"],
             "extraction_confidence_min": max((a["extraction_confidence"] for a in assertions), key=CONF_ORDER.index)
             if assertions else "high",
             "linguistic_review": {"status": "none"},
@@ -1027,8 +1035,6 @@ def card_json(inputs: Inputs, entry: dict, builder: Builder, match: dict):
         "overlay_applied": [],
         "build": {},
     }
-    refresh_sense_maps(out)
-    return out
 
 
 def refresh_sense_maps(card: dict) -> None:
@@ -1354,6 +1360,99 @@ def build(inputs: Inputs, suppressions: dict | None = None) -> dict:
             "consumed": dict(inputs.sources.consumed)}
 
 
+def build_range(frozen: dict, registry: dict, sources: dict, register: dict, suppressions: dict) -> dict:
+    """Replay a frozen range of allocated lexemes with at most one official definition per unit."""
+    from scripts.atlas.word_card_assertion_check import Refusal as ReceiptRefusal
+    from scripts.atlas.word_card_assertion_check import frozen_definition_receipt
+
+    foundation.fields(frozen, ("schema_version", "registry_sha256", "units"))
+    need(frozen["schema_version"] == RANGE_VERSION, "Unsupported word-card range version")
+    need(foundation.digest(registry) == frozen["registry_sha256"], "Frozen range registry digest mismatch")
+    foundation.registry_check(registry)
+    entries = {entry["card_id"]: entry for entry in registry["entries"]}
+    source_register = {source["id"]: source for source in register["sources"]}
+    units = frozen["units"]
+    need(isinstance(units, list) and units, "Frozen range needs an ordered list of units")
+    cards, holds, receipts = {}, {}, {}
+    ledger = Ledger()
+    seen = set()
+    for unit in units:
+        foundation.fields(unit, ("unit_key", "card_id"), ("anchor_locator", "definition"))
+        unit_key, card_id = unit["unit_key"], unit["card_id"]
+        need(unit_key not in seen and card_id not in cards and card_id not in holds, "Duplicate frozen range unit")
+        seen.add(unit_key)
+        entry = entries.get(card_id)
+        if entry is None or entry["state"] != "active" or unit_key not in foundation.source_keys(entry):
+            raise MissingAllocation(ALLOCATION_REFUSAL)
+        need(entry["card_kind"] == "lexeme", "Frozen range supports active lexemes only")
+        keys = entry["key_at_creation"]["source_keys"]
+        anchor, definition = unit.get("anchor_locator"), unit.get("definition")
+        if anchor is not None:
+            witnesses = [key for key in keys if key["source_id"] == "ulif" and key["key"] == anchor]
+            allocated(len(witnesses) == 1 and anchor.startswith("ulif:ulif_dictua_entries:id:"))
+            bound_source_record(registry, {"source_id": "ulif", "locator": anchor,
+                                           "snapshot_id": witnesses[0]["snapshot_id"]})
+        if anchor is None or definition is None:
+            reason, dependency = (("missing_ulif_anchor", "frozen ULIF anchor") if anchor is None else
+                                  ("missing_definition_witness", "frozen official definition span"))
+            holds[card_id] = {"unit_key": unit_key, "reason": reason,
+                              "owner": "Atlas coordinator", "dependency": dependency}
+            continue
+
+        foundation.fields(definition, ("sense_id", "record_key", "locator", "source_sense_key", "span", "receipt_sha256"))
+        sense_id = definition["sense_id"]
+        allocated(any(sense["sense_id"] == sense_id and sense["state"] in {"active", "unsplit"}
+                      for sense in entry["senses"]))
+        try:
+            receipt = frozen_definition_receipt(definition, card_id, entry["key_at_creation"]["spelling"],
+                                                sources, register)
+        except ReceiptRefusal as error:
+            raise AssemblyError(str(error)) from error
+        locator = receipt["locator"] + receipt["payload_pointer"] + ":" + ":".join(map(str, receipt["span"]))
+        builder = Builder(source_register, register["schema_version"])
+        value = receipt["quotation"]
+        assertion_id = builder.add("sense", sense_id, "definition_uk", value, src.norm_v1(value), receipt["source_id"],
+                                   receipt["snapshot_id"], locator, RANGE_VERSION, mapping=mapping("high", "sense"))
+        receipts[assertion_id] = receipt
+        sense_rows = [{**sense, "merged_into": sense.get("merged_into"), "sense_map": [], "fields": {}}
+                      for sense in entry["senses"]]
+        identity = {"confidence": "high", "method": "unique_match", "source_keys": keys,
+                    "decided_by": f"rules:{RANGE_VERSION}"}
+        cards[card_id] = card_with_assertions(entry, builder, identity, sense_rows)
+        ledger.start(card_id, unit_key)
+        for field in CARD_FIELDS + SENSE_FIELDS:
+            ledger.field(card_id, field, "held", "missing_frozen_field_witness", owner="Atlas coordinator",
+                         dependency="frozen source witness and reviewed binding")
+
+    need(len(units) == len(cards) + len(holds), "Frozen range units do not reconcile")
+    takedown = apply_suppressions(cards, suppressions, registry["source_records"])
+    build_inputs = {
+        "S": {"capture": {"ref": "frozen Sources capture", "content_sha256": foundation.digest(sources)}},
+        "V": {"unused": {"ref": "no VESUM fields consumed", "content_sha256": foundation.digest({})}},
+        "I": {"registry": {"ref": "frozen identity registry", "content_sha256": frozen["registry_sha256"]}},
+        "O": {"range": {"ref": "frozen range selection", "content_sha256": foundation.digest(frozen)},
+              "suppressions": {"ref": "range suppression selectors", "content_sha256": foundation.digest(suppressions)}},
+        "R": {"assembler": {"ref": "scripts/atlas/word_card_assembly.py", "version": RANGE_VERSION},
+              "register": {"ref": "docs/sources/permissions-register.yaml", "content_sha256": foundation.digest(register)}},
+    }
+    build_id = RANGE_VERSION + "@sha256:" + foundation.digest(build_inputs)
+    for card_id, card in cards.items():
+        (assertion,) = card["assertions"]
+        receipt = receipts[assertion["assertion_id"]]
+        sense = next(s for s in card["senses"] if s["sense_id"] == assertion["subject"]["id"])
+        if assertion["status"] == "active":
+            sense["sense_map"] = [{"source_id": receipt["source_id"], "source_sense_key": receipt["sense_key"],
+                                   "mapped_by": f"rules:{RANGE_VERSION}"}]
+            ledger.field(card_id, "definition_uk", "asserted", receipt_id=receipt["receipt_id"])
+        else:
+            ledger.field(card_id, "definition_uk", "held", "source_suppressed")
+        card["build"] = {"build_id": build_id, "rules_version": RANGE_VERSION, "inputs": build_inputs,
+                         "card_version": card_version(_project(card))}
+    report = {"build_id": build_id, "units_in": len(units), "cards": len(cards), "holds": len(holds)}
+    return {"cards": cards, "receipts": receipts, "report": report, "takedown": takedown,
+            "ledger": {"build_id": build_id, "cards": ledger.cards, "holds": holds, "excluded_cards": {}}}
+
+
 # --- reports -------------------------------------------------------------------------------------------
 
 def accounting(result: dict) -> dict:
@@ -1578,7 +1677,18 @@ def store_path(name: str, explicit: Path | None) -> Path:
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""Example:
+  .venv/bin/python -m scripts.atlas.word_card_assembly build-range \\
+    --range registry/atlas/word-card-scale-slice1.json --range-sha256 "$RANGE_SHA256" \\
+    --registry registry/atlas/identity/registry.json --register docs/sources/permissions-register.yaml \\
+    --sources-bundle "$TMPDIR/frozen-sources.json" --output "$TMPDIR/word-card-range"
+Outputs: private v1 cards, per-unit and field accounting, and exact range receipts. Databases are read-only.
+Exit codes: 0 success, 1 input or verification refusal, 2 usage error.
+Related: #8981 (pilot), #12658 and #10512 (word-card scale and completeness).
+""",
+    )
     commands = parser.add_subparsers(dest="operation", required=True)
     help_text = {
         "build": "assemble the pilot cards into --output (host-only, ignored tree)",
@@ -1586,22 +1696,41 @@ def main(argv=None) -> int:
         "rehearse": "withdrawal and rollback rehearsal against the frozen pilot; writes takedown-rehearsal.json",
     }
     for name, text in help_text.items():
-        command = commands.add_parser(name, help=text)
-        command.add_argument("--manifest", type=Path, required=True)
-        command.add_argument("--registry", type=Path, required=True)
-        command.add_argument("--register", type=Path, required=True)
-        command.add_argument("--output", type=Path, required=True)
-        command.add_argument("--suppressions", type=Path)
-        command.add_argument("--heldout-manifest", type=Path)
+        command = commands.add_parser(name, help=text, description=text)
+        command.add_argument("--manifest", type=Path, required=True, help="Frozen pilot inventory JSON")
+        command.add_argument("--registry", type=Path, required=True, help="Frozen v1 identity registry JSON")
+        command.add_argument("--register", type=Path, required=True, help="Source permissions register YAML")
+        command.add_argument("--output", type=Path, required=True, help="Private pilot output directory")
+        command.add_argument("--suppressions", type=Path, help="Frozen suppression selectors YAML/JSON (default: none)")
+        command.add_argument("--heldout-manifest", type=Path, help="Held-out isolation manifest JSON (default: none)")
         for store in ("sources", "vesum", "atlas"):
             command.add_argument(f"--{store}-db", type=Path, help=f"{store} database (default: the primary store); "
                                  "the ULIF raw cache is the one ulif_raw_cache.cache_path() binds to --sources-db"
                                  if store == "sources" else f"{store} database (default: the primary store)")
+    command = commands.add_parser("build-range", help="assemble a pinned post-A1 lexeme range",
+                                  description="Replay pinned lexeme definitions and write private cards and holds.")
+    command.add_argument("--range", type=Path, required=True, help="Frozen word-card-range.v1 selection JSON")
+    command.add_argument("--range-sha256", required=True, help="Approved SHA-256 of the selection file bytes")
+    command.add_argument("--registry", type=Path, required=True, help="Allocated v1 identity registry JSON")
+    command.add_argument("--register", type=Path, required=True, help="Current source permissions register YAML")
+    command.add_argument("--sources-bundle", type=Path, required=True, help="Private JSON with captured calls and records")
+    command.add_argument("--suppressions", type=Path, help="Applicable frozen suppression selectors (default: none)")
+    command.add_argument("--output", type=Path, required=True, help="New private directory for cards, receipts and ledger")
     args = parser.parse_args(argv)
     try:
         if args.operation != "verify":
             require_host_only([args.output])
         suppressions = load_suppressions(args.suppressions)
+        if args.operation == "build-range":
+            need(not args.output.exists(), "Range output directory already exists")
+            selection = args.range.read_bytes()
+            need(hashlib.sha256(selection).hexdigest() == args.range_sha256, "Frozen range file digest mismatch")
+            result = build_range(json.loads(selection), foundation.load(args.registry), foundation.load(args.sources_bundle),
+                                 foundation.load_register(args.register), suppressions)
+            files = {f"{name}.json": result[name] for name in ("ledger", "receipts", "report", "takedown")}
+            write_host_only(args.output, files, result["cards"])
+            print(json.dumps(result["report"], sort_keys=True))
+            return 0
         with ExitStack() as stack:
             scratch = Path(stack.enter_context(
                 tempfile.TemporaryDirectory(prefix="word-card-assembly-", dir=ensure_scratch_root())))
@@ -1635,7 +1764,7 @@ def main(argv=None) -> int:
             outcome["passed"] = outcome["passed"] and outcome["on_disk"]["passed"]
             print(json.dumps(outcome, ensure_ascii=False, sort_keys=True))
             return 0 if outcome["passed"] else 1
-    except (foundation.Refusal, ValueError, KeyError, OSError, yaml.YAMLError) as error:
+    except (foundation.Refusal, ValueError, KeyError, TypeError, OSError, yaml.YAMLError) as error:
         message = str(error) if isinstance(error, foundation.Refusal) else "Invalid or inaccessible input"
         print("REFUSED: " + message, file=sys.stderr)
         return 1

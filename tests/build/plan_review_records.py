@@ -21,6 +21,7 @@ from scripts.build.fresh import plan_manifest
 from scripts.review import record
 from scripts.review.receipts.ledger import create_empty_ledger
 from tests.review.test_r1_schema_ledger import PLAN_CHECKS, _record, _review
+from tests.review.test_record import required_receipts
 
 SEAT = ("codex", "gpt-6.1-sol")
 
@@ -48,6 +49,7 @@ def record_plan_review(
     ledger.parent.mkdir(parents=True, exist_ok=True)
     create_empty_ledger(ledger)
     receipt = _record(ledger, manifest=digest, result="attested result", attempt_id=attempt_id, review_id=review_id)
+    required_receipts(ledger, digest, review_id, attempt_id)
     checks: dict = {name: "clean" for name in PLAN_CHECKS}
     findings: list = []
     if verdict == "REVISE":

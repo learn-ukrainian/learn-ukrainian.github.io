@@ -32,6 +32,7 @@ from lu_machinery.lib.readonly_sqlite import open_readonly
 from lu_machinery.storage import topology
 
 from scripts.lexdata import transforms
+from scripts.lexdata.canonical import is_sha256_hex, sha256_canonical
 from scripts.lexdata.schema import GENERATION_SCHEMA_VERSION
 
 UNAVAILABLE_REASONS = frozenset({
@@ -103,6 +104,23 @@ def check_meta(meta: Mapping[str, Any] | None, *, binding: transforms.TransformB
         return "lexdata_stale"
     if meta.get("l1_transform_digests") != current_transform_digests(binding):
         return "lexdata_stale"
+    manifest = meta.get("input_manifest", {})
+    selections = manifest.get("sources")
+    if (
+        not is_sha256_hex(meta.get("logical_sha256"))
+        or not is_sha256_hex(meta.get("verify_receipt_sha256"))
+        or sha256_canonical(manifest) != meta.get("input_manifest_sha256")
+        or not isinstance(selections, dict)
+        or set(selections) != set(binding.sources)
+        or any(
+            transforms.excluded_phase1_source(source_id)
+            or not isinstance(selection, dict)
+            or not is_sha256_hex(selection.get("selected_rows_sha256"))
+            or not is_sha256_hex(selection.get("digest"))
+            for source_id, selection in selections.items()
+        )
+    ):
+        return "lexdata_unavailable"
     built_stores = meta.get("store_fingerprints", {})
     if built_stores:
         current = current_store_fingerprints or {}

@@ -235,7 +235,7 @@ def test_secret_scan_audit_budget_cannot_widen_other_events(event: str, mode: st
         step for step in scan["steps"] if str(step.get("uses", "")).startswith("trufflesecurity/trufflehog@")
     )
     assert "if" not in scanner
-    assert scanner["uses"] == "trufflesecurity/trufflehog@3bd2b5887eb0efb8fa18bfd1d296032924e4ffdc"
+    assert scanner["uses"] == "trufflesecurity/trufflehog@4ef51f69ca6347aaa76a5e64a87eac9c0c909f71"
     assert scanner["with"]["image"] == "ghcr.io/trufflesecurity/trufflehog@sha256"
     assert re.fullmatch(r"[0-9a-f]{64}", scanner["with"]["version"])
 
@@ -638,11 +638,21 @@ def test_ci_gate_guard_step_order_and_event_conditions() -> None:
     aggregation_idx = step_names.index("Require every job")
     assert guard_idx < aggregation_idx
 
-    # Checkout, setup and the release install run for every event so the parser can verify the actual candidate.
+    # Record tested commit runs first on pull_request before checkout/guard; checkout, setup and release install run for every event.
     guard_steps = steps[:aggregation_idx]
-    assert len(guard_steps) == 5
+    assert len(guard_steps) == 6
+    record_step = guard_steps[0]
+    assert record_step.get("name") == "Record tested commit"
+    record_cond = record_step.get("if")
+    assert record_cond is not None
+    assert _condition(record_cond, {"github": _EVENTS["opened"]}) is True
+    assert _condition(record_cond, {"github": _EVENTS["synchronize"]}) is True
+    assert _condition(record_cond, {"github": _EVENTS["reopened"]}) is True
+    assert _condition(record_cond, {"github": _EVENTS["merge_group"]}) is False
+    assert _condition(record_cond, {"github": _EVENTS["schedule"]}) is False
+    assert _condition(record_cond, {"github": _EVENTS["workflow_dispatch"]}) is False
 
-    for step in guard_steps[4:]:
+    for step in guard_steps[5:]:
         cond = step.get("if")
         assert cond is not None, f"Step {step.get('name')} missing condition"
         # Test against all defined events
@@ -654,8 +664,8 @@ def test_ci_gate_guard_step_order_and_event_conditions() -> None:
         assert _condition(cond, {"github": _EVENTS["workflow_dispatch"]}) is False
 
     # Check checkout step configuration and expression bindings
-    assert all("if" not in step for step in guard_steps[:4])
-    checkout_step = steps[0]
+    assert all("if" not in step for step in guard_steps[1:5])
+    checkout_step = steps[1]
     assert checkout_step.get("uses", "").startswith("actions/checkout@")
     assert checkout_step["with"]["fetch-depth"] == 0
     assert checkout_step["with"]["persist-credentials"] is False
@@ -679,7 +689,7 @@ def test_ci_gate_guard_step_order_and_event_conditions() -> None:
     assert _interpolate(ref_template, mg_ctx) == "mg_head_sha_def"
 
     # Evaluate guard base SHA binding
-    guard_step = steps[4]
+    guard_step = steps[5]
     base_template = guard_step["env"]["BASE_SHA"]
     assert _interpolate(base_template, pr_ctx) == "pr_base_sha_abc"
     assert _interpolate(base_template, mg_ctx) == "mg_base_sha_123"
@@ -725,7 +735,7 @@ def test_ci_gate_guard_steps_lack_continue_on_error() -> None:
     step_names = [step.get("name") for step in steps]
     aggregation_idx = step_names.index("Require every job")
     guard_steps = steps[:aggregation_idx]
-    assert len(guard_steps) == 5
+    assert len(guard_steps) == 6
     for step in guard_steps:
         assert "continue-on-error" not in step or not step["continue-on-error"], (
             f"Step {step.get('name')!r} must not have continue-on-error"

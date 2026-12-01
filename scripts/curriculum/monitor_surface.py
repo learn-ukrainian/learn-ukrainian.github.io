@@ -90,6 +90,7 @@ __all__ = [
     "to_bare_slug",
     "verify_hramatka_words",
     "vesum_form_count",
+    "wiki_core_a1_refusal",
     "wiki_dir",
     "wiki_state_dir",
     "wiki_status_summary",
@@ -150,6 +151,12 @@ def wiki_track_domains() -> dict[str, list[str]]:
     """Track id to wiki domain prefixes."""
     domains: dict[str, list[str]] = wiki_config.TRACK_DOMAINS
     return domains
+
+
+def wiki_core_a1_refusal(track: str) -> str | None:
+    """The shared refusal when ``track`` is core A1, whose wiki inputs are retired (#10171)."""
+    refusal: str | None = wiki_sources.core_a1_refusal_for([track], tool="wiki_router")
+    return refusal
 
 
 def list_discovery_slugs_readonly(track: str) -> list[str]:

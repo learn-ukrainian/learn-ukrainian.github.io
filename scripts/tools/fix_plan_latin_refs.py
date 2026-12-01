@@ -49,11 +49,72 @@ DASH_REF_RE = re.compile(
     r"(?<![0-9A-Za-zА-Яа-яІіЇїЄєҐґ_])(?P<dash>[—-])\s*(?P<ref>M\d+(?:-(?:M)?\d+)?)\b"
 )
 
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+
 DEFAULT_PLAN_ROOTS = (
-    Path("curriculum/l2-uk-en/plans/a1"),
     Path("curriculum/l2-uk-en/plans/a2"),
     Path("curriculum/l2-uk-en/plans/b1"),
 )
+
+_CORE_A1_SEG_RE = re.compile(r"a1(?:-[a-z0-9-]+)?", re.IGNORECASE)
+_KEBAB_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+
+
+class _CoreA1RefusalError(ValueError):
+    """Raised when a caller targets retired core A1 input."""
+
+
+def _core_a1_refusal(level: str, slug: str = "all") -> str | None:
+    if str(PROJECT_ROOT) not in sys.path:
+        sys.path.insert(0, str(PROJECT_ROOT))
+    from scripts.build.v7_build import core_a1_refusal
+
+    return core_a1_refusal(level, slug, tool="fix_plan_latin_refs")
+
+
+def _refuse_core_a1_segment(segment: str) -> str | None:
+    token = segment.strip()
+    if token and (_CORE_A1_SEG_RE.fullmatch(token) or _KEBAB_RE.fullmatch(token.lower())):
+        return _core_a1_refusal(token)
+    return None
+
+
+def _refuse_core_a1_mapping(mapping: dict) -> str | None:
+    for key in ("level", "module"):
+        val = mapping.get(key)
+        if isinstance(val, str) and (refusal := _refuse_core_a1_segment(val)):
+            return refusal
+    return None
+
+
+def _refuse_core_a1_plan(plan_path: Path, document: dict | None = None) -> str | None:
+    for candidate in (plan_path, plan_path.resolve()):
+        is_file_like = candidate.suffix.lower() in {".yaml", ".yml"}
+        dir_parts = candidate.parts[:-1] if is_file_like else candidate.parts
+        try:
+            rel = candidate.relative_to(PROJECT_ROOT)
+            rel_dirs = rel.parts[:-1] if is_file_like else rel.parts
+            for part in rel_dirs:
+                if refusal := _refuse_core_a1_segment(part):
+                    return refusal
+        except ValueError:
+            pass
+        for idx, part in enumerate(dir_parts[:-1]):
+            if part in {"plans", "l2-uk-en"} and (refusal := _refuse_core_a1_segment(dir_parts[idx + 1])):
+                return refusal
+        if dir_parts and (refusal := _refuse_core_a1_segment(dir_parts[-1])):
+            return refusal
+        if is_file_like and candidate.parent.name == "plans" and (refusal := _refuse_core_a1_segment(candidate.stem)):
+            return refusal
+    if isinstance(document, dict):
+        if refusal := _refuse_core_a1_mapping(document):
+            return refusal
+        modules = document.get("modules")
+        if isinstance(modules, list):
+            for item in modules:
+                if isinstance(item, dict) and (refusal := _refuse_core_a1_mapping(item)):
+                    return refusal
+    return None
 
 VERSION_LINE_RE = re.compile(
     r"^(?P<prefix>\s*version:\s*)(?P<quote>['\"]?)(?P<value>[^#\n]+?)(?P=quote)(?P<suffix>\s*(?:#.*)?\n?)$"
@@ -240,11 +301,15 @@ def _replace_version_line(line: str, new_version: str) -> str:
 
 
 def fix_plan_file(plan_path: Path, *, write: bool = False) -> tuple[int, str | None, str | None]:
+    if refusal := _refuse_core_a1_plan(plan_path):
+        raise _CoreA1RefusalError(refusal)
     yaml = YAML()
     original_text = plan_path.read_text("utf-8")
     document = yaml.load(original_text)
     if not isinstance(document, dict):
         return 0, None, None
+    if refusal := _refuse_core_a1_plan(plan_path, document):
+        raise _CoreA1RefusalError(refusal)
 
     lines = original_text.splitlines(keepends=True)
     changes = _apply_string_updates(document, lines)
@@ -267,8 +332,13 @@ def _iter_plan_paths(inputs: list[str]) -> list[Path]:
 
     discovered: list[Path] = []
     for path in paths:
+        if refusal := _refuse_core_a1_plan(path):
+            raise _CoreA1RefusalError(refusal)
         if path.is_dir():
-            discovered.extend(sorted(path.glob("*.yaml")))
+            for child in sorted(path.glob("*.yaml")):
+                if refusal := _refuse_core_a1_plan(child):
+                    raise _CoreA1RefusalError(refusal)
+                discovered.append(child)
         elif path.is_file():
             discovered.append(path)
         else:
@@ -278,12 +348,15 @@ def _iter_plan_paths(inputs: list[str]) -> list[Path]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("paths", nargs="*", help="Plan file(s) or directories to scan")
+    parser.add_argument("paths", nargs="*", help="Plan file(s) or directories to scan (core A1 is refused)")
     parser.add_argument("--write", action="store_true", help="Write changes to disk")
     args = parser.parse_args(argv)
 
     try:
         plan_paths = _iter_plan_paths(args.paths)
+    except _CoreA1RefusalError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
     except FileNotFoundError as exc:
         print(str(exc), file=sys.stderr)
         return 1
@@ -292,15 +365,19 @@ def main(argv: list[str] | None = None) -> int:
     total_changes = 0
     mode = "updated" if args.write else "would update"
 
-    for plan_path in plan_paths:
-        changes, old_version, new_version = fix_plan_file(plan_path, write=args.write)
-        if changes == 0:
-            continue
-        changed_files += 1
-        total_changes += changes
-        print(
-            f"{plan_path}: {mode} {changes} string(s), version {old_version} -> {new_version}"
-        )
+    try:
+        for plan_path in plan_paths:
+            changes, old_version, new_version = fix_plan_file(plan_path, write=args.write)
+            if changes == 0:
+                continue
+            changed_files += 1
+            total_changes += changes
+            print(
+                f"{plan_path}: {mode} {changes} string(s), version {old_version} -> {new_version}"
+            )
+    except _CoreA1RefusalError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
 
     print(
         f"Scanned {len(plan_paths)} plan(s); {mode} {changed_files} file(s), {total_changes} string(s)."

@@ -29,6 +29,10 @@ rejections is re-implemented), then:
    ``fixloop verdict <level> <slug> --repair-projections`` rewrites it;
 3. **rejected** — writes the saved return and an ``attempts`` row (``verdict: REJECTED`` with the
    validator's codes), nothing else. Count it as a failed review with ``--failure``;
+   An APPROVE is rejected the same way when the attempt's ledger has no successful receipt of one of the
+   Sources operations every Ukrainian review runs (rules core P2: ``verify_words``, ``query_cefr_level``,
+   ``check_russian_shadow``), with one ``required_source_missing_<tool>`` code per missing operation; a
+   REVISE is recorded without them;
    A first-seat lesson attempt past a **terminal budget** is refused the same way (``budget_terminal``, a
    REJECTED row that touches no budget, settle item or verdict file): the lesson's REVISE rounds are past the
    limit, or the module's regenerations are spent and the lesson's verdict of record is a REVISE on the very
@@ -98,6 +102,7 @@ from lu_machinery.review.seeds import manifest as seed_manifest
 from scripts.build.fresh.manifest import changed_inputs
 from scripts.build.fresh.path_guard import checked_existing_path
 from scripts.review import fixloop
+from scripts.review.receipts import ledger as receipt_ledger
 from scripts.review.validate.validate import ReviewReturnError, extract_review_yaml, validate_review
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -115,6 +120,10 @@ SEED_UNSUPPORTED = "seed_unsupported"
 BUDGET_TERMINAL = "budget_terminal"
 PROMPT_SHA256_UNATTESTABLE = "prompt_sha256_unattestable"
 REVIEW_RETURN_TASK_MISMATCH = "review_return_task_mismatch"
+# Rules core P2: a Ukrainian review runs these Sources operations. An APPROVE whose ledger has no successful
+# receipt of one is rejected with ``required_source_missing_<tool>``, one code per missing operation.
+REQUIRED_APPROVAL_SOURCES = ("verify_words", "query_cefr_level", "check_russian_shadow")
+REQUIRED_SOURCE_MISSING = "required_source_missing_"
 
 
 class RecordError(Exception):
@@ -183,7 +192,11 @@ def resolve_reviewer_identity(task_id: str, tasks_dir: Path) -> dict[str, str]:
 #: appends its own blocks). The recorder attests it only when that dispatch hash equals a fresh render of this
 #: attempt's manifest with this attempt's ids, so a wrong or stale task record can never supply it.
 PROMPT_SHA_PLACEHOLDER = "<prompt_sha256>"
-_PLACEHOLDER_LINE = re.compile(r"""^(?P<key>[ \t]+prompt_sha256:[ \t]*)(?P<q>["'])<prompt_sha256>(?P=q)[ \t]*$""")
+_REVIEWER_LINE = re.compile(r"(?:\A\ufeff|(?<![^\r\n]))reviewer:(?:\r\n?|\n)")
+_PLACEHOLDER_LINE = re.compile(
+    r"""(?<![^\r\n])[ \t]+prompt_sha256:[ \t]*(?P<value>(?P<q>["']?)<prompt_sha256>(?P=q))[ \t]*(?=[\r\n]|\Z)"""
+)
+_YAML_STR = "tag:yaml.org,2002:str"
 HEX64 = re.compile(r"[0-9a-f]{64}")
 
 
@@ -234,38 +247,70 @@ def rendered_prompt_sha256(
     return _render_prompt_sha256(manifest_path, root, review_id, attempt_id, review_access)[0]
 
 
+def _reviewer_prompt_sha256_nodes(root: yaml.Node | None) -> tuple[yaml.ScalarNode, yaml.Node, yaml.ScalarNode] | None:
+    """Return the unique ``reviewer`` entry and its unique ``prompt_sha256`` scalar.
+
+    Every key of both mappings must be a string scalar other than ``<<``: a merge (``<<`` in any quoting or escape,
+    which some parsers merge even when quoted) or a key under another tag (``!!binary``) can carry a second
+    ``reviewer`` or ``prompt_sha256`` that ``safe_load`` flattens away or another parser reads.
+    """
+
+    def unique_entry(node: yaml.Node | None, name: str) -> tuple[yaml.ScalarNode, yaml.Node] | None:
+        if not isinstance(node, yaml.MappingNode):
+            return None
+        found = []
+        for key, value in node.value:
+            if not (isinstance(key, yaml.ScalarNode) and key.tag == _YAML_STR) or key.value == "<<":
+                return None
+            if key.value == name:
+                found.append((key, value))
+        return found[0] if len(found) == 1 else None
+
+    reviewer = unique_entry(root, "reviewer")
+    if reviewer is None:
+        return None
+    key, mapping = reviewer
+    field = unique_entry(mapping, "prompt_sha256")
+    if field is None or not isinstance(field[1], yaml.ScalarNode):
+        return None
+    return key, mapping, field[1]
+
+
 def attest_prompt_sha256(data: bytes, attested: str | None) -> bytes:
     """Fill ``reviewer.prompt_sha256`` when, and only when, the seat left the template placeholder there.
 
-    Only the line inside the top-level ``reviewer`` mapping is touched, only with matching quotes, and the result
-    must differ from the original in that one field alone; otherwise (or with no attested hash) the bytes are
-    returned unchanged for the validator to judge.
+    The document must hold one ``reviewer`` mapping with one ``prompt_sha256`` key (in any YAML spelling), and only
+    plain string keys at both levels, so no parser can read another value; bytes that are not UTF-8 are not
+    replaced. Only the parsed scalar's span on the exact placeholder line (matching quotes or none) is touched.
+    If the result would change another field, or there is no attested hash, leave the original bytes intact.
     """
     if attested is None:
         return data
     try:
-        original = yaml.safe_load(data)
-    except yaml.YAMLError:
+        text = data.decode("utf-8")
+        original = yaml.safe_load(text)
+        root = yaml.compose(text, Loader=yaml.SafeLoader)
+    except (UnicodeDecodeError, yaml.YAMLError):
         return data
     reviewer = original.get("reviewer") if isinstance(original, dict) else None
     if not isinstance(reviewer, dict) or reviewer.get("prompt_sha256") != PROMPT_SHA_PLACEHOLDER:
         return data
-    lines = data.decode("utf-8").split("\n")
-    try:
-        head = lines.index("reviewer:")
-    except ValueError:
+    nodes = _reviewer_prompt_sha256_nodes(root)
+    if nodes is None:
         return data
-    for index in range(head + 1, len(lines)):
-        line = lines[index]
-        if line and not line[0].isspace():
-            break  # left the reviewer mapping
-        match = _PLACEHOLDER_LINE.match(line)
-        if match:
-            lines[index] = f'{match.group("key")}"{attested}"'
-            break
-    else:
+    reviewer_key, mapping, scalar = nodes
+    reviewer_start = reviewer_key.start_mark.index
+    if reviewer_start == 1 and text.startswith("\ufeff"):
+        reviewer_start = 0
+    header = _REVIEWER_LINE.match(text, reviewer_start)
+    if header is None:
         return data
-    replaced = "\n".join(lines).encode("utf-8")
+
+    start, end = scalar.start_mark.index, scalar.end_mark.index
+    matches = list(_PLACEHOLDER_LINE.finditer(text, header.end(), mapping.end_mark.index))
+    if len(matches) != 1 or matches[0].span("value") != (start, end):
+        return data
+    replaced = f'{text[:start]}"{attested}"{text[end:]}'.encode()
     try:
         filled = yaml.safe_load(replaced)
     except yaml.YAMLError:
@@ -380,7 +425,8 @@ def attested_return(
     filled = attest_prompt_sha256(extracted, sent)
     if filled == extracted:
         raise refuse(
-            "the placeholder line is not in the form the recorder can replace (an indented, matching-quoted line in reviewer:)"
+            "the placeholder line is not in the form the recorder can replace (the single indented prompt_sha256 line "
+            "in reviewer:, its value exactly <prompt_sha256>, quoted or bare)"
         )
     return filled
 
@@ -885,7 +931,40 @@ def _rejection_codes(
         review_access=review_access,
     )
     codes += [item.code for item in result.rejections]
+    if result.ok and result.verdict == "APPROVE":
+        codes += _missing_approval_sources(Path(ledger_path), ids, manifest_sha)
     return list(dict.fromkeys(codes))
+
+
+def _missing_approval_sources(ledger_path: Path, ids: dict[str, Any], manifest_sha: str) -> list[str]:
+    """``required_source_missing_<tool>`` for each required operation with no successful receipt of this attempt.
+
+    A receipt counts when it is bound to this review, attempt and manifest, the call succeeded and its
+    recorded outcome is neither an error nor unavailable evidence. An unreadable ledger proves nothing.
+    """
+    try:
+        receipts = receipt_ledger.records(ledger_path)
+    except (OSError, ValueError, receipt_ledger.LedgerError):
+        receipts = []
+
+    def succeeded(receipt: dict[str, Any], tool: str) -> bool:
+        facts = receipt.get("outcome_facts")
+        return (
+            receipt.get("tool") == tool
+            and receipt.get("review_id") == ids["review_id"]
+            and receipt.get("attempt_id") == ids["attempt_id"]
+            and receipt.get("manifest_sha256") == manifest_sha
+            and receipt.get("status") == "ok"
+            and isinstance(facts, dict)
+            and facts.get("status") != "error"
+            and not facts.get("unavailable", True)
+        )
+
+    return [
+        f"{REQUIRED_SOURCE_MISSING}{tool}"
+        for tool in REQUIRED_APPROVAL_SOURCES
+        if not any(succeeded(receipt, tool) for receipt in receipts)
+    ]
 
 
 def _persist_accepted(

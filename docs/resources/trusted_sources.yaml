@@ -1,10 +1,10 @@
 # Trusted Ukrainian-language sources for research grounding.
 #
 # Each source is queryable programmatically via scripts/rag/source_query.py
-# or indexed locally in Qdrant (type: rag).
+# or indexed locally in SQLite FTS5 (data/sources.db, type: rag).
 #
 # Categories:
-#   rag       — indexed locally in Qdrant (offline search)
+#   rag       — indexed locally in data/sources.db (offline SQLite FTS5 search)
 #   live      — queried via HTTP at research time
 #   reference — static rules, looked up by topic/section
 #
@@ -14,7 +14,7 @@ version: "1.0"
 updated: "2026-03-03"
 
 sources:
-  # ── RAG-indexed (local Qdrant) ────────────────────────────────
+  # ── RAG-indexed (local SQLite FTS5, data/sources.db) ──────────
   - id: textbooks
     name: Ukrainian school textbooks
     type: rag

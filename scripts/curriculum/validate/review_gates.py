@@ -621,6 +621,8 @@ class ReviewGates(Gates):
     #: --not-checked-when-unavailable vesum: the run declares an environment without VESUM (the CI runner), so an
     #: undecided lookup stays a not_checked line under --strict too, and says why.
     vesum_declared_unavailable: bool = field(default=False, kw_only=True)
+    #: The plan's tree; C7 checks recap quote rights against its source registry and owned-rights overlay (#13494).
+    repo_root: Path | None = field(default=None, kw_only=True)
 
     def fail(self, code: str, message: str, lesson: int | None, step: str | None = None) -> None:
         self.report.failures.append(Outcome(code, message, lesson, step))
@@ -911,7 +913,7 @@ class ReviewGates(Gates):
         if not isinstance(text, str) or not text:
             raise ValueError("recap source has no printable text")
         if section == "texts":
-            publication.quote_attribution(record)
+            publication.quote_attribution(record, repo_root=self.repo_root)
         return text
 
     def check_practical_recaps(self) -> None:
@@ -2317,6 +2319,7 @@ def check_review_gates(
     words_path: Path,
     strict: bool = False,
     vesum_declared_unavailable: bool = False,
+    repo_root: Path | None = None,
 ) -> None:
     """Run gates C1–C29 on a plan that already passed the schema, with its pack and word store loaded."""
     gates = ReviewGates(
@@ -2330,6 +2333,7 @@ def check_review_gates(
         pack=pack,
         strict=strict,
         vesum_declared_unavailable=vesum_declared_unavailable,
+        repo_root=repo_root,
     )
     gates.check_named_before_introduction()
     gates.check_duplicate_focus()

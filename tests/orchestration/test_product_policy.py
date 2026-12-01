@@ -1,8 +1,8 @@
 """Product admission policy (#12680, AC-01): stub and real policy agree; no policy refuses.
 
-The stub is built here from today's machinery constants (the rules core's content
-agent types, the Ukrainian review seats and the reviewer resolver's learner paths),
-so the equivalence cases prove the real product file preserves today's decisions.
+The stub takes content agent types and learner paths from machinery. The v1 policy
+ceiling and floors supply review seats and receipts. The equivalence cases check
+that the real policy makes the same decisions as the stub.
 """
 
 from __future__ import annotations
@@ -20,6 +20,8 @@ REAL = product_policy.default_policy_path()
 
 
 def _stub_document() -> dict:
+    # The v1 safety envelope (product_policy), not machinery's current seats: machinery 0.1.88 admits the
+    # Opus seat, but a v1 product policy may not admit it (CTO decision B; schema v2 is a separate change).
     document = {
         "schema": product_policy.SCHEMA,
         "schema_version": product_policy.SCHEMA_VERSION,
@@ -28,16 +30,15 @@ def _stub_document() -> dict:
             "content_agent_types": sorted(rules_core.CONTENT_AGENT_TYPES),
             "ukrainian_content_families": sorted(reviewer_resolver._UKRAINIAN_CONTENT_FAMILIES),
             "ukrainian_review_seats": [
-                {"route": route, "family": family} for route, family in sorted(ukrainian_seats.UKRAINIAN_SEAT_ROUTES)
+                {"route": route, "family": family} for route, family in sorted(product_policy._V1_REVIEW_SEAT_CEILING)
             ],
         },
         "receipts": {
             "learner_payload_paths": list(reviewer_resolver.UKRAINIAN_CONTENT_PATHS),
             "review_receipts_by_author_family": {
-                author: sorted(ukrainian_seats.required_ukrainian_seats({author}))
-                for author in sorted(ukrainian_seats.UKRAINIAN_SEAT_FAMILIES)
+                author: sorted(families) for author, families in sorted(product_policy._V1_RECEIPTS_BY_AUTHOR_FLOOR.items())
             },
-            "review_receipts_default": sorted(ukrainian_seats.UKRAINIAN_SEAT_FAMILIES),
+            "review_receipts_default": sorted(product_policy._V1_RECEIPTS_DEFAULT_FLOOR),
         },
     }
     document["content_sha256"] = product_policy.canonical_digest(document)
@@ -175,7 +176,7 @@ def test_content_seat_decision(policy, case, agent_type, expected) -> None:
 def test_ukrainian_review_seat_decision(policy, case, seat, expected) -> None:
     assert _outcome(lambda: policy.is_ukrainian_review_seat(*seat)) == expected
     if isinstance(expected, bool):
-        assert (seat in ukrainian_seats.UKRAINIAN_SEAT_ROUTES) is expected
+        assert (seat in product_policy._V1_REVIEW_SEAT_CEILING) is expected
 
 
 @pytest.mark.parametrize(("case", "family", "expected"), FAMILY_CASES, ids=[c[0] for c in FAMILY_CASES])
@@ -190,7 +191,13 @@ def test_review_receipt_decision(policy, case, authors, expected) -> None:
     result = _outcome(lambda: policy.required_review_receipts(authors))
     assert result == (expected if expected in (LOOKALIKE, INVALID) else frozenset(expected))
     if expected not in (LOOKALIKE, INVALID):
-        assert ukrainian_seats.required_ukrainian_seats(authors) == frozenset(expected)
+        contributing, remaining = ukrainian_seats.ukrainian_quorum(authors, ukrainian_seats.UKRAINIAN_SEAT_FAMILIES)
+        if case == "mixed-authors":
+            # Machinery 0.1.88 gate (CTO ruling): an openai+google head leaves only anthropic, so the quorum
+            # is unreachable and must fail closed. The product policy's default receipts are not a quorum.
+            assert (contributing, remaining) == (("anthropic",), 1)
+        else:
+            assert remaining == 0 and frozenset(contributing) == frozenset(expected)
 
 
 def test_stub_and_real_policy_are_the_same_decisions(tmp_path: Path) -> None:
@@ -218,7 +225,7 @@ def no_policy(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 @pytest.fixture
 def wrong_version(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     document = _stub_document()
-    document["schema_version"] = 2
+    document["schema_version"] = 3
     document["content_sha256"] = product_policy.canonical_digest(document)
     path = _write(tmp_path, document)
     monkeypatch.setattr(product_policy, "default_policy_path", lambda: path)
@@ -251,7 +258,7 @@ def test_admission_fails_closed(request, fixture, code, tmp_path: Path) -> None:
     assert not (tmp_path / "tasks").exists()
 
 
-@pytest.mark.parametrize("version", [2, 0, True, "1", 1.0, None])
+@pytest.mark.parametrize("version", [3, 0, True, "1", 1.0, None])
 def test_wrong_schema_version_is_refused(tmp_path: Path, version) -> None:
     document = _stub_document()
     document["schema_version"] = version

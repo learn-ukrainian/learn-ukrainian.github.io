@@ -54,10 +54,14 @@ Every check must be evaluated and recorded in the checks object as clean or as a
 5. `sequencing`: Each lesson's job is reachable from the planned learner state before it — including material an earlier, non-neighbouring position was supposed to teach and did not (the reviewer has the full prior planned learner state for this); steps go from small theory to practice (R-27); nothing marked chunk in the arc is analysed; nothing the arc places later is taught here.
 6. `sizing`: Both directions: a lesson that crams (too much new inventory for about 45 minutes of total learner work; guidance, not a quota) and a lesson that drags (its job could be a step of its neighbour).
 7. `inventory`: Core words are worth teaching at this point (CEFR level and frequency from the word records), incidental words are truly incidental, recycling brings back what the learner is about to forget.
-8. `activities`: Each focus tests the step it belongs to; types follow R-19 (quiz and find-and-fix as models; no dull true-false / fill-in runs); the model exercise is a fair model — the type allowlist and practice linkage are the script's, not repeated here. For A1, record the following judgements under this check:
+8. `activities`: Each focus tests the step it belongs to; types follow R-19 (quiz and find-and-fix as models; no dull true-false / fill-in runs); the model exercise is a fair model — the type allowlist and practice linkage are the script's, not repeated here.
+{% if manifest.level == "a1" %}
+   For A1, record the following judgements under this check:
    - Read the plan-stage activity report. Judge rotation of workbook types across the module's lessons and whether task operations differ (recognise, choose a form, sort, order, produce, find and fix).
    - Decide whether repeated types serve a stated learning progression rather than merely raising the count. Where the level and material allow it, look for an R-19 engaging model in a lesson's workbook. A distribution metric is evidence, not an automatic pass or a hard adjacency/share cutoff.
+{% else %}
    - Compare the fresh module's workbook activities and response opportunities with its mapped v1 module, using the "Mapped v1 Module Activity Totals" section beside the plan-validate report. Any reduction needs a stated pedagogical reason in the plan review, not an automatic failure. If the comparison is unavailable at this stage, state that evidence gap rather than invent totals.
+{% endif %}
 9. `evidence_fit`: Each cited quote really supports the point it is cited for.
 10. `standard_and_ulp`: What this position owes to the Standard is served by some lesson; anything taught early has its ULP evidence id (R-32) — the id's presence is the script's, its adequacy the reviewer's.
 
@@ -82,6 +86,9 @@ guidance does not broaden isolated access beyond the manifest's permitted inputs
 You have read access to the repository checkout, the textbook
 corpus and the resource catalogue (`docs/resources/` and `search_resources`).
 Use them as context to check the plan or lesson.
+{% if manifest.level == "a1" %}
+For A1, limit curriculum context to the fresh edition, including when using the catalogue or Git history.
+{% endif %}
 The checkout's git history is additional context only on harnesses that grant read-only Git
 access; AGY does not.
 
@@ -91,7 +98,7 @@ including approval-critical checks: use `verify_words` (VESUM) for forms,
 and corpus support, and `search_resources` for catalogue checks. For Russianism
 checks query both `search_style_guide` and `search_text` with
 `source_file='antonenko-davydovych-yak-my-hovorymo'`; check heritage before
-rejecting an unfamiliar word. `check_russian_shadow` is suspicion only.
+rejecting an unfamiliar word.
 
 Only ledgered sources receipts are citable evidence. Repository, corpus,
 catalogue and permitted git reads provide context; confirm anything relied on through a
@@ -109,6 +116,14 @@ attempt and ledger explicitly pinned by its manifest, and cite those receipts
 only under the existing resolved/persisting finding rule.
 
 {% endif %}
+Every review, with full or isolated access, runs three Sources operations on the
+Ukrainian items it relies on: `verify_words` (forms), `query_cefr_level` (level; a miss
+is missing coverage, never permission to assign a level) and `check_russian_shadow`.
+An APPROVE whose ledger has no successful receipt of each is rejected. A
+`check_russian_shadow` match is suspicion only: confirm it through `search_heritage`
+and both Антоненко-Давидович queries (`search_style_guide`, and `search_text` with
+`source_file='antonenko-davydovych-yak-my-hovorymo'`) before any Russianism verdict.
+
 The reviewer has tools from REVIEW_TOOLS:
 {% for tool in review_tools %}
 - `{{ tool }}`
@@ -246,12 +261,14 @@ The requirements, the arc source table, the reports and the full prior planned l
 ### Plan Validate Report
 {{ validate_report_text | fence("json") }}
 
+{% if manifest.level != "a1" %}
 ### Mapped v1 Module Activity Totals
 Activity volume and workbook variety are judged against these totals, beside the plan-stage activity report above (the `activity_report` of the plan-validate report). The acceptance criterion (#8889 §A3): "A fresh module below its v1 counterpart is a plan-review finding that needs a stated reason; it is not a gate." There is no numeric threshold. The totals count activities and response opportunities (items) by placement and type; `v1_module.status` says whether a mapped v1 module exists.
 {% if v1_totals_text is not none %}
 {{ v1_totals_text | fence("yaml") }}
 {% else %}
 This manifest pins no v1 totals (it was written before the input existed). The comparison is unavailable for this attempt: record it as an evidence gap.
+{% endif %}
 {% endif %}
 
 ### Pack Verify Report

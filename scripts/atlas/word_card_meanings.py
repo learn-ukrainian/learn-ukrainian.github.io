@@ -372,7 +372,7 @@ def candidates(sources: src.PilotSources, spelling: str, *, a1_rules: bool = Fal
                 "locator": f"sum20_slovnyk_mirror:sum20_mirror_articles:id:{row['id']} [article_text:{start}:{end}]",
                 "snapshot": "sum20-mirror-article@sha256:" + foundation.digest(row), "url": row["source_url"]})
     rows = [src.row_dict(r) for r in sources.sources.execute(
-        "SELECT * FROM slovnyk_me_entries WHERE dictionary_slug='vts' AND normalized_word=? ORDER BY id",
+        "SELECT * FROM slovnyk_me_entries WHERE +dictionary_slug='vts' AND normalized_word=? ORDER BY id",
         (spelling,))]
     sources._use(f"meaning:vts:{spelling}", rows)
     for row in rows:

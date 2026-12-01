@@ -4,15 +4,28 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sqlite3
 import unicodedata
+from pathlib import Path
+
+import yaml
 
 from scripts.curriculum.resolver.tokenize import lookup_form, tokenize
 
-from . import sources
+from . import lock, publication, sources
 
 METHOD = "formula_row.v1"
 TERMINAL = frozenset("!.?…")
+ATTESTATION_INVALID = "formula_attestation_invalid"
+_BALLA_ENGLISH = r"[A-Za-z~][A-Za-z0-9~’'?!.,() -]*?"
+# End at a printed section/sense marker, another pair, or the end of the definition.
+_BALLA_PAIR = re.compile(
+    rf"(?<!\S)({_BALLA_ENGLISH}) — "
+    rf"([^A-Za-z0-9~\[\]—]+?)(?=$| ?\[m\d+\]| (?:\d+\)|{_BALLA_ENGLISH} — ))"
+)
+_BALLA_LABEL = re.compile(r"^(?:(?:[IVX]+|\d+\.|n\.?|v\.?|int\.?|interj\.?|розм\.|заст\.|діал\.)\s+)+")
+_BALLA_ALTERNATIVES = re.compile(r"(?<=[.!?…])[,;]\s*")
 
 
 def definition(word: dict) -> dict:
@@ -34,6 +47,136 @@ def headword(text: str) -> str:
 
 def printed_headword(text: str) -> str:
     return headword(text.rstrip().rstrip("".join(sorted(TERMINAL))))
+
+
+def _printed_variants(text: str) -> tuple[str, str]:
+    # A parenthetical word immediately after another word can print an alternative.
+    alternate = r"[^\W\d_]+\s+\(([^\W\d_]+)\)"
+    return re.sub(r"\s+\([^\W\d_]+\)", "", text), re.sub(alternate, r"\1", text)
+
+
+def _balla_gloss(form: str, quote: str, row: dict) -> str | None:
+    """Use a whole printed translation item or a whole bilingual example."""
+    name, definition = row["word"], row["definition"]
+    if not isinstance(name, str) or not isinstance(definition, str):
+        return None
+    text = " ".join(definition.split())
+    quote = " ".join(quote.split())
+    pairs = list(_BALLA_PAIR.finditer(text))
+    if " — " in quote:
+        pair = next((match for match in pairs if match[0].strip() == quote), None)
+        if pair is None:
+            return None
+        english, ukrainian = pair.groups()
+        gloss = english.replace("~", name)
+    else:
+        # A headword translation sits in the definitions before the first example.
+        primary = text[: pairs[0].start()] if pairs else text
+        items = re.split(r"\[m\d+\]|\b\d+\)|(?<=[.!?…])[,;]", primary)
+        if quote not in {_BALLA_LABEL.sub("", item.strip()) for item in items}:
+            return None
+        ukrainian, gloss = quote, name
+    if any(
+        printed_headword(variant) == form
+        for item in _BALLA_ALTERNATIVES.split(ukrainian)
+        for variant in _printed_variants(item)
+    ):
+        return gloss
+    return None
+
+
+def attestation_ref(
+    word: dict, receipt: dict, api: sources.Sources, level: str, evidence_dir: Path | None, repo_root: Path | None
+) -> dict:
+    """Replay a formula attestation on the pinned Sources snapshot and the locked evidence pack."""
+    if not isinstance(receipt, dict) or not all(isinstance(value, str) and value.strip() for value in receipt.values()):
+        raise ValueError(ATTESTATION_INVALID)
+    eid = receipt.get("evidence_id", "")
+    kind, _, key = eid.partition(":")
+    fields = {"evidence_id", "row_sha256", "quote", "gloss"}
+    if kind == "textbook":
+        fields |= {"pack", "text_id"}
+    if (
+        kind not in {"vts", "balla", "textbook"}
+        or set(receipt) != fields
+        or not re.fullmatch(r"[0-9a-f]{64}", receipt["row_sha256"])
+        or not sources.is_learner_gloss(receipt["gloss"])
+        or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_:-]*", key)
+    ):
+        raise ValueError(ATTESTATION_INVALID)
+
+    quote = receipt["quote"]
+    form = printed_headword(word["text"])
+    if kind != "balla" and not any(sources.contains_evidence_form(text, form) for text in _printed_variants(quote)):
+        raise ValueError(ATTESTATION_INVALID)
+
+    if kind == "textbook":
+        row = _dialogue_row(receipt, key, api, level, evidence_dir, repo_root)
+    else:
+        rows = api.resolve_evidence_ids([eid]).raw[eid]
+        if len(rows) != 1:
+            raise ValueError(ATTESTATION_INVALID)
+        row = rows[0]
+        if kind == "vts" and (
+            row.get("use_role") != "reference"
+            or row.get("is_modern") != 1
+            or row.get("is_russianism") != 0
+            or row.get("sovietization_risk") != 0
+        ):
+            raise ValueError(ATTESTATION_INVALID)
+        if kind == "balla":
+            expected_gloss = _balla_gloss(form, quote, row)
+            if expected_gloss is None or headword(receipt["gloss"]) != headword(expected_gloss):
+                raise ValueError(ATTESTATION_INVALID)
+        else:
+            text = row["text"]
+            if not isinstance(text, str) or " ".join(quote.split()) not in " ".join(text.split()):
+                raise ValueError(ATTESTATION_INVALID)
+
+    if sources.row_digest(row) != receipt["row_sha256"]:
+        raise ValueError(ATTESTATION_INVALID)
+    return {"evidence_id": eid, "row_sha256": receipt["row_sha256"], "span": receipt["gloss"]}
+
+
+def _dialogue_row(
+    receipt: dict, chunk: str, api: sources.Sources, level: str, evidence_dir: Path | None, repo_root: Path | None
+) -> dict:
+    slug = receipt["pack"]
+    if (
+        evidence_dir is None
+        or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug)
+        or not re.fullmatch(r"T-[0-9]+", receipt["text_id"])
+    ):
+        raise ValueError(ATTESTATION_INVALID)
+    path = evidence_dir / f"{slug}.yaml"
+    lock.require(path)
+    pack = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if pack["module"] != f"{level}/{slug}":
+        raise ValueError(ATTESTATION_INVALID)
+    texts = [record for record in pack["texts"] if record["id"] == receipt["text_id"]]
+    if len(texts) != 1:
+        raise ValueError(ATTESTATION_INVALID)
+    record = texts[0]
+    source = record["source"]
+    row = api.get_textbook_chunk(chunk)
+    quote = receipt["quote"]
+    pack_quote = record["quote"]
+    if (
+        row is None
+        or source["kind"] != "textbook"
+        or source["chunk_id"] != chunk
+        or source["file"] != row["source_file"]
+        or source["page"] != row["page"]
+        or source["row_sha256"] != receipt["row_sha256"]
+        or not isinstance(pack_quote, str)
+        or not isinstance(row["text"], str)
+        or hashlib.sha256(pack_quote.encode()).hexdigest() != record["sha256"]
+        or " ".join(quote.split()) not in " ".join(pack_quote.split())
+        or " ".join(quote.split()) not in " ".join(row["text"].split())
+    ):
+        raise ValueError(ATTESTATION_INVALID)
+    publication.quote_attribution({**record, "quote": quote}, repo_root=repo_root)
+    return row
 
 
 def tokens(text: str) -> list:

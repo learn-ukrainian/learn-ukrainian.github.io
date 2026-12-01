@@ -11,7 +11,7 @@ For GPT-6.2 Sol (`gpt-6.2-sol`), use `high`, including advisory and
 escalation turns. This overrides the shared effort above for Sol only;
 other providers retain their effort rules and explicit overrides.
 
-This skill covers plans under `curriculum/l2-uk-en/plans/{track}/` and V7-built modules.
+**Core A1 refused (#10171):** Refuse any request targeting core A1 (`a1`, `a1-v1`, `curriculum/l2-uk-en/plans/a1/`, or other obsolete core A1 inputs); stop before reading those files. This skill covers plans under `curriculum/l2-uk-en/plans/{track}/` (A2–C2) and V7-built modules.
 Fresh-build lessons are reviewed under Contract 2
 (`docs/epics/fresh-build-review-contracts.md`) with the `lesson-review` skill (WP 24),
 not with this skill.
@@ -20,9 +20,9 @@ not with this skill.
 
 The user provides one of these argument patterns:
 
-1. **Full path**: `curriculum/l2-uk-en/a1/the-cyrillic-code-i.md`
-2. **Track + slug**: `a1 the-cyrillic-code-i`
-3. **Track + sequence**: `a1 1`
+1. **Full path**: `curriculum/l2-uk-en/a2/aspect-concept.md`
+2. **Track + slug**: `a2 aspect-concept`
+3. **Track + sequence**: `a2 1`
 
 Parse the arguments to locate the module's files:
 

@@ -338,6 +338,9 @@ def _dump(data: object) -> bytes:
 
 
 def write_world(root: Path, plan: dict, pack: dict, words: dict, slug: str = SLUG) -> World:
+    from tests.build.test_fresh_assemble import seed_publication_registry
+
+    seed_publication_registry(root)  # C7 reads the plan tree's publication policy (#13494 item e)
     base = root / "curriculum/l2-uk-en"
     plan_dir = base / "lesson-plans" / LEVEL
     evidence_dir = base / "evidence" / LEVEL

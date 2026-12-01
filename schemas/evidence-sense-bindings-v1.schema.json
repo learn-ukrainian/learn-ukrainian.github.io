@@ -53,7 +53,7 @@
           "gloss": {
             "type": "string",
             "minLength": 1,
-            "description": "ohoiko_reference only: the English shown to the learner. With match dictionary it is an open-dictionary candidate's displayed gloss; with match book it is the A1 reference dictionary's own short gloss, the only private text a binding may carry."
+            "description": "ohoiko_reference only: the English shown to the learner. With match dictionary it is an open-dictionary candidate's displayed gloss; with match book it is the A1 reference dictionary's own short gloss."
           },
           "match": {
             "enum": [
@@ -68,13 +68,15 @@
             "type": "string",
             "minLength": 1
           },
-          "commitment": {
+          "meaning": {
             "type": "string",
-            "pattern": "^[0-9a-f]{64}$"
+            "minLength": 1,
+            "description": "The A1 reference dictionary's meaning at locator, exactly as extracted from the owner's copy of the book; pack-verify re-derives the binding from the extracted meanings file and requires equality."
           },
-          "key_id": {
+          "credit": {
             "type": "string",
-            "pattern": "^[a-zA-Z0-9_-]+$"
+            "minLength": 1,
+            "description": "Author and title of the A1 reference book, as registry/sources/owned-rights.yaml records owned-oho-a1-workbook."
           },
           "reviewer": {
             "type": "object",
@@ -138,6 +140,26 @@
           "candidates_sha256": {
             "type": "string",
             "pattern": "^[0-9a-f]{64}$"
+          },
+          "receipt_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "attestation": {
+            "type": "object",
+            "properties": {
+              "evidence_id": {"type": "string", "pattern": "^(vts|balla|textbook):[a-zA-Z0-9][a-zA-Z0-9_:-]*$"},
+              "row_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+              "quote": {"type": "string", "minLength": 1},
+              "gloss": {"type": "string", "minLength": 1},
+              "pack": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+              "text_id": {"type": "string", "pattern": "^T-[0-9]+$"}
+            },
+            "required": ["evidence_id", "row_sha256", "quote", "gloss"],
+            "additionalProperties": false,
+            "if": {"properties": {"evidence_id": {"pattern": "^textbook:"}}},
+            "then": {"required": ["pack", "text_id"]},
+            "else": {"not": {"anyOf": [{"required": ["pack"]}, {"required": ["text_id"]}]}}
           }
         },
         "required": [
@@ -146,6 +168,22 @@
         ],
         "additionalProperties": false,
         "allOf": [
+          {
+            "if": {"required": ["attestation"]},
+            "then": {
+              "properties": {"method": {"const": "formula_row.v1"}},
+              "required": ["receipt_sha256"],
+              "not": {
+                "anyOf": [
+                  {"required": ["table"]}, {"required": ["id"]}, {"required": ["row_sha256"]},
+                  {"required": ["span"]}, {"required": ["span_index"]}, {"required": ["atom_index"]},
+                  {"required": ["inventory"]}, {"required": ["locator"]}, {"required": ["meaning"]},
+                  {"required": ["credit"]}, {"required": ["candidates_sha256"]}
+                ]
+              }
+            },
+            "else": {"not": {"required": ["receipt_sha256"]}}
+          },
           {
             "if": {
               "properties": {
@@ -160,8 +198,8 @@
                 "match",
                 "inventory",
                 "locator",
-                "commitment",
-                "key_id"
+                "meaning",
+                "credit"
               ],
               "not": {
                 "anyOf": [
@@ -204,14 +242,10 @@
               }
             },
             "else": {
-              "required": [
-                "table",
-                "id",
-                "row_sha256",
-                "span_index",
-                "span",
-                "atom_index"
-              ],
+              "if": {"not": {"required": ["attestation"]}},
+              "then": {
+                "required": ["table", "id", "row_sha256", "span_index", "span", "atom_index"]
+              },
               "not": {
                 "anyOf": [
                   {
@@ -240,8 +274,8 @@
               "required": [
                 "inventory",
                 "locator",
-                "commitment",
-                "key_id"
+                "meaning",
+                "credit"
               ],
               "not": {
                 "required": [
@@ -275,12 +309,12 @@
                     },
                     {
                       "required": [
-                        "commitment"
+                        "meaning"
                       ]
                     },
                     {
                       "required": [
-                        "key_id"
+                        "credit"
                       ]
                     }
                   ]
@@ -304,10 +338,9 @@
               }
             },
             "then": {
-              "required": [
-                "definition_sha256",
-                "candidates_sha256"
-              ]
+              "required": ["definition_sha256"],
+              "if": {"not": {"required": ["attestation"]}},
+              "then": {"required": ["candidates_sha256"]}
             },
             "else": {
               "not": {
@@ -338,23 +371,23 @@
               "dependentRequired": {
                 "locator": [
                   "inventory",
-                  "commitment",
-                  "key_id"
+                  "meaning",
+                  "credit"
                 ],
                 "inventory": [
                   "locator",
-                  "commitment",
-                  "key_id"
+                  "meaning",
+                  "credit"
                 ],
-                "commitment": [
+                "meaning": [
                   "inventory",
                   "locator",
-                  "key_id"
+                  "credit"
                 ],
-                "key_id": [
+                "credit": [
                   "inventory",
                   "locator",
-                  "commitment"
+                  "meaning"
                 ]
               }
             }

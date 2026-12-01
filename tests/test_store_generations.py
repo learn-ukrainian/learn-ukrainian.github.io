@@ -1,8 +1,10 @@
-"""Sources store generations: publication under live readers and writers.
+"""Sources store generations: publication under live readers, and the rebuild publisher.
 
 Every interleaving is coordinated with events between real processes (never
-sleeps): a reader or writer pauses at a named point, the parent publishes, and
-the paused process continues. All stores are synthetic and live under tmp_path.
+sleeps): a reader pauses at a named point, the parent publishes, and the
+paused process continues. All stores are synthetic and live under tmp_path.
+Staged write sessions, publication failures and the write guard are machinery
+behaviour, tested in lu-machinery's tests/storage_callers/.
 """
 
 from __future__ import annotations
@@ -10,15 +12,12 @@ from __future__ import annotations
 import multiprocessing
 import os
 import sqlite3
-import subprocess
-import sys
 from contextlib import closing
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
-from lu_machinery.lib.readonly_sqlite import CorpusDatabaseWriteRefused, open_readonly, refuse_writable_corpus_database
-from lu_machinery.storage import cli as storage_cli
+from lu_machinery.lib.readonly_sqlite import open_readonly
 from lu_machinery.storage import generations
 from lu_machinery.storage import topology as storage_topology
 
@@ -105,47 +104,6 @@ def reader_child(selector: str, point: str, ready, go, out) -> None:
                 conn.execute("COMMIT")
                 out.put(f"{first}|{second}")
     except BaseException as error:  # report, so the parent fails with the cause
-        ready.set()
-        out.put(f"error:{error!r}")
-
-
-def _write_row(target: Path, value: str) -> None:
-    # A declared store writer opens the connection, so the guard sees the lock.
-    from scripts.lexicon.runner.fetch_ulif_homonyms import prepare_database
-
-    conn = prepare_database(target)
-    try:
-        conn.execute("INSERT INTO w VALUES (?)", (value,))
-        conn.commit()
-    finally:
-        conn.close()
-
-
-def stale_writer_child(selector: str, ready, go, out) -> None:
-    try:
-        stale = Path(selector).resolve()
-        ready.set()
-        assert go.wait(WAIT)
-        try:
-            _write_row(stale, "stale")
-            out.put("stale-open-allowed")
-        except CorpusDatabaseWriteRefused as error:
-            out.put(f"refused:{error}")
-        with generations.store_writer(selector) as target:
-            _write_row(target, "late")
-            out.put(f"wrote:{target.name}")
-    except BaseException as error:
-        out.put(f"error:{error!r}")
-
-
-def locked_writer_child(selector: str, ready, go, out) -> None:
-    try:
-        with generations.store_writer(selector) as target:
-            _write_row(target, "under-lock")
-            ready.set()
-            assert go.wait(WAIT)
-        out.put("released")
-    except BaseException as error:
         ready.set()
         out.put(f"error:{error!r}")
 
@@ -263,62 +221,7 @@ def test_paused_readers_see_only_their_generation_across_publications(selector, 
         expected_old = value
 
 
-def test_sidecars_stay_with_their_generation(selector):
-    old = selector.resolve()
-    with closing(open_readonly(selector, isolation_level=None)) as held_reader:
-        # A first read attaches the reader to the WAL index, so the writer's
-        # close is not the last one and does not checkpoint the WAL away.
-        assert held_reader.execute("SELECT v FROM t").fetchone()[0] == "g0"
-        with generations.store_writer(selector) as target:
-            from scripts.lexicon.runner.fetch_ulif_homonyms import prepare_database
-
-            conn = prepare_database(target)
-            conn.execute("PRAGMA wal_autocheckpoint=0")
-            conn.execute("UPDATE t SET v = 'committed-in-wal'")
-            conn.commit()
-            conn.close()
-        assert Path(f"{old}-wal").stat().st_size > 0  # committed pages still in the WAL
-        held_reader.execute("BEGIN")
-        assert held_reader.execute("SELECT v FROM t").fetchone()[0] == "committed-in-wal"
-        with generations.writer_lock(selector) as held:
-            stage = held.data_dir / "stage.db"
-            with closing(open_readonly(held.generation)) as source, closing(sqlite3.connect(stage)) as copy:
-                source.backup(copy)
-            new = generations.publish_generation(stage, held).generation
-        assert not Path(f"{new}-wal").exists() and not Path(f"{new}-shm").exists()
-        with generations.store_writer(selector) as target:
-            _write_row(target, "only-new")
-        assert held_reader.execute("SELECT COUNT(*) FROM w").fetchone()[0] == 0
-        held_reader.execute("COMMIT")
-    assert Path(f"{old}-wal").stat().st_size > 0
-    with closing(open_readonly(selector)) as fresh:
-        assert fresh.execute("SELECT v FROM t").fetchone()[0] == "committed-in-wal"
-        assert fresh.execute("SELECT v FROM w").fetchall() == [("only-new",)]
-    with closing(open_readonly(old)) as previous:
-        assert previous.execute("SELECT COUNT(*) FROM w").fetchone()[0] == 0
-
-
 # --- writers ---------------------------------------------------------------------------
-
-
-def test_writer_that_resolved_before_a_switch_is_refused_then_reresolves(selector):
-    process, go, out = _run(stale_writer_child, str(selector))
-    new = publish(selector, "g1").generation
-    refused, wrote = _finish(process, go, out, count=2)
-    assert refused.startswith("refused:") and "writer_lock_not_held" in refused
-    assert wrote == f"wrote:{new.name}"
-    with closing(open_readonly(selector)) as conn:
-        assert conn.execute("SELECT v FROM w").fetchall() == [("late",)]
-
-
-def test_publication_refuses_while_a_writer_holds_the_lock(selector):
-    process, go, out = _run(locked_writer_child, str(selector))
-    with pytest.raises(generations.GenerationError, match="writer_lock_busy"):
-        publish(selector, "g1")
-    assert _finish(process, go, out) == ["released"]
-    publish(selector, "g1")
-    with closing(open_readonly(selector)) as conn:  # built from the current generation
-        assert conn.execute("SELECT v FROM w").fetchall() == [("under-lock",)]
 
 
 def test_publication_refuses_when_the_current_generation_changed_under_the_lock(selector):
@@ -331,34 +234,24 @@ def test_publication_refuses_when_the_current_generation_changed_under_the_lock(
     assert _value(selector) == "g0"
 
 
-def test_writable_open_needs_the_lock_and_the_selected_generation(selector):
-    old = selector.resolve()
-    for path in (selector, old):
-        with pytest.raises(CorpusDatabaseWriteRefused, match="writer_lock_not_held"):
-            _write_row(path, "unlocked")
-    with pytest.raises(CorpusDatabaseWriteRefused, match=r"corpus database sources\.db"):
-        refuse_writable_corpus_database(old)  # no declared writer on the stack
-    publish(selector, "g1")
-    with generations.writer_lock(selector):
-        assert generations.writable_open_refusal(selector) is None
-        assert generations.writable_open_refusal(selector.resolve()) is None
-        assert generations.writable_open_refusal(old) == "not_selected_generation"
-    with pytest.raises(generations.GenerationError, match="generation_named_directly"):
-        with generations.store_writer(old):
-            pass
-
-
 def test_only_the_canonical_selector_carries_the_lock(selector, monkeypatch):
     old = selector.resolve()
     publish(selector, "g1")
     previous = selector.with_name("previous.db")
     previous.symlink_to(f"sources-generations/{old.name}")
     with pytest.raises(generations.GenerationError, match="selector_not_canonical"):
-        with generations.writer_lock(previous, lift=True):
+        with generations.writer_lock(previous):
             pass
     assert generations.is_held(old)
     with generations.writer_lock(selector) as held:
-        # A child told to use another link in the same directory is not authorized.
+        # A child told to use another link in the same directory is not authorized. The child also
+        # gets a valid bound stage, which a staged session passes down with the lock (lu-machinery
+        # 0.1.90; earlier releases ignore it), so only the selector link differs.
+        stage = selector.parent / ".sources-staging.0123456789abcdef.db"
+        stage.write_bytes(b"")
+        bound = stage.lstat()
+        monkeypatch.setenv("LU_SOURCES_STAGING", str(stage))
+        monkeypatch.setenv("LU_SOURCES_STAGING_ID", f"{bound.st_dev}:{bound.st_ino}")
         monkeypatch.setenv(generations.ENV_WRITER_FD, str(held.fd))
         monkeypatch.setenv(generations.ENV_WRITER_SELECTOR, str(previous))
         assert generations._current(selector.parent) is held  # this process still holds it
@@ -369,124 +262,7 @@ def test_only_the_canonical_selector_carries_the_lock(selector, monkeypatch):
         assert readonly_sqlite.inherited_store_writer(selector.parent) is not None
 
 
-def test_lock_release_closes_tracked_connections_and_holds_again(selector):
-    from scripts.lexicon.runner.fetch_ulif_homonyms import prepare_database
-
-    with generations.store_writer(selector) as target:
-        assert not generations.is_held(target)
-        conn = prepare_database(target)
-    with pytest.raises(sqlite3.ProgrammingError):
-        conn.execute("SELECT 1")
-    assert generations.is_held(target)
-
-
-# --- failure injection -----------------------------------------------------------------
-
-
-def test_failure_while_persisting_the_generation_keeps_the_old_selection(selector, monkeypatch):
-    real = generations._fsync_path
-
-    def fail_on_generation(path, *, directory=False):
-        if not directory and generations.is_generation_name(Path(path).name):
-            raise OSError("injected fsync failure")
-        real(path, directory=directory)
-
-    now = datetime(2026, 1, 1, tzinfo=UTC)
-    with generations.writer_lock(selector) as held:
-        stage = _stage(held, "g1")
-        monkeypatch.setattr(generations, "_fsync_path", fail_on_generation)
-        with pytest.raises(OSError, match="injected"):
-            generations.publish_generation(stage, held, now=now)
-        assert _value(selector) == "g0"
-        monkeypatch.setattr(generations, "_fsync_path", real)
-        publication = generations.publish_generation(stage, held, now=now)  # the retry reuses its link
-    assert _value(selector) == "g1" and not stage.exists()
-    assert generations.read_receipt(publication.generation)["state"] == "published"
-
-
-def test_failure_replacing_the_selector_keeps_the_old_selection(selector, monkeypatch):
-    real = os.replace
-
-    def fail_on_selector(source, target):
-        if Path(target) == selector:
-            raise OSError("injected replace failure")
-        real(source, target)
-
-    with generations.writer_lock(selector) as held:
-        stage = _stage(held, "g1")
-        monkeypatch.setattr(generations.os, "replace", fail_on_selector)
-        with pytest.raises(OSError, match="injected"):
-            generations.publish_generation(stage, held)
-        monkeypatch.setattr(generations.os, "replace", real)
-    assert _value(selector) == "g0"
-    assert not list(selector.parent.glob(".sources.db.*.link"))
-    staged = [row for row in generations.generation_status(selector)["generations"] if not row["selected"]]
-    assert [row["receipt_state"] for row in staged] == ["staged"]  # an orphan, never selected
-
-
-def test_failure_completing_the_receipt_after_the_switch_is_recovered(selector, monkeypatch):
-    real = generations._complete_receipt
-    first = publish(selector, "g1").generation
-
-    def fail_for(generation):
-        if generation != first:
-            raise OSError("injected receipt failure")
-        real(generation)
-
-    with generations.writer_lock(selector) as held:
-        stage = _stage(held, "g2")
-        monkeypatch.setattr(generations, "_complete_receipt", fail_for)
-        with pytest.raises(OSError, match="injected"):
-            generations.publish_generation(stage, held, now=datetime.now(UTC) + timedelta(seconds=1))
-    monkeypatch.setattr(generations, "_complete_receipt", real)
-    assert _value(selector) == "g2"  # the switch is the commit point
-    second = selector.resolve()
-    assert generations.read_receipt(second)["state"] == "staged"
-    publish(selector, "g3", now=datetime.now(UTC) + timedelta(seconds=2))
-    assert generations.read_receipt(second)["state"] == "published"
-    assert generations.read_receipt(selector.resolve())["previous"] == second.name
-
-
-def test_publication_refuses_without_free_space(selector, monkeypatch):
-    monkeypatch.delenv("LU_EVIDENCE_FREE_DISK_FLOOR_BYTES")
-    monkeypatch.delenv("LU_EVIDENCE_WAL_CEILING_BYTES")
-    usage = generations.shutil.disk_usage(selector.parent)
-    margin = 14 * 1024**3
-    monkeypatch.setattr(generations.shutil, "disk_usage", lambda path: usage._replace(free=margin))
-    with pytest.raises(generations.GenerationError, match="insufficient_free_space"):
-        publish(selector, "g1")
-    assert _value(selector) == "g0"
-
-
-# --- hold, lift, write, rebuild --------------------------------------------------------
-
-
-def test_lift_and_hold_act_on_the_selected_generation_under_the_lock(selector, capsys):
-    old = selector.resolve()
-    assert storage_cli.main(["lift", str(selector)]) == 0
-    assert not generations.is_held(old)
-    with pytest.raises(generations.GenerationError, match="current_generation_writable"):
-        publish(selector, "g1")
-    assert storage_cli.main(["hold", str(selector)]) == 0
-    assert storage_cli.main(["lift", str(old)]) == 3
-    assert "generation_named_directly" in capsys.readouterr().err
-    with generations.writer_lock(selector):
-        assert storage_cli.main(["hold", str(selector)]) == 3
-
-
-def test_write_runs_a_writer_with_the_inherited_lock(selector, tmp_path, monkeypatch):
-    monkeypatch.setenv("PYTHONPATH", str(Path(__file__).resolve().parents[1]))
-    out = tmp_path / "child.txt"
-    probe = (
-        "import sys, pathlib; from lu_machinery.storage import generations; "
-        "pathlib.Path(sys.argv[2]).write_text(str(generations.writable_open_refusal(sys.argv[1])))"
-    )
-    command = [sys.executable, "-c", probe, str(selector), str(out)]
-    subprocess.run(command, check=True, timeout=WAIT)
-    assert out.read_text() == "writer_lock_not_held"
-    assert storage_cli.main(["write", "--store", str(selector), "--", *command]) == 0
-    assert out.read_text() == "None"
-    assert generations.is_held(selector.resolve())  # held again after the writer
+# --- rebuild ---------------------------------------------------------------------------
 
 
 def test_rebuild_publishes_a_generation_and_refuses_the_legacy_live_file(
@@ -500,23 +276,20 @@ def test_rebuild_publishes_a_generation_and_refuses_the_legacy_live_file(
     data.mkdir()
     legacy = data / "sources.db"
     bdb.build(legacy, *inputs)  # an ordinary path: the in-place build is unchanged
+    # Still an ordinary path: mark the file that becomes the generation the rebuild replaces.
+    with closing(sqlite3.connect(legacy)) as conn:
+        conn.execute("CREATE TABLE marker (v TEXT)")
+        conn.execute("INSERT INTO marker VALUES ('old generation')")
+        conn.commit()
     monkeypatch.setattr(storage_topology, "live_store_path", lambda: legacy)
     with pytest.raises(generations.GenerationError, match="rebuild_requires_selector"):
         bdb.build(legacy, *inputs, force=True)
     generations.hold_database(legacy, strict=False)
     with generations.writer_lock(legacy) as held:
         generations.checkpoint_legacy_store(held)
-        # The rebuild below is byte-identical; an earlier stamp keeps its name distinct.
+        # A fixed earlier stamp keeps the bootstrap generation's name distinct from the rebuild's.
         generations.publish_generation(legacy, held, mode="bootstrap", now=datetime(2026, 1, 1, tzinfo=UTC))
     old = legacy.resolve()
-    from scripts.lexicon.runner.fetch_ulif_homonyms import prepare_database
-
-    with generations.store_writer(legacy) as target:
-        conn = prepare_database(target)
-        conn.execute("CREATE TABLE marker (v TEXT)")
-        conn.execute("INSERT INTO marker VALUES ('old generation')")
-        conn.commit()
-        conn.close()
     with closing(open_readonly(legacy, isolation_level=None)) as reader:
         reader.execute("BEGIN")
         assert reader.execute("SELECT v FROM marker").fetchone()[0] == "old generation"
@@ -529,5 +302,4 @@ def test_rebuild_publishes_a_generation_and_refuses_the_legacy_live_file(
     assert generations.is_held(legacy.resolve())
     assert generations.read_receipt(legacy.resolve())["previous"] == old.name
     with closing(open_readonly(legacy)) as conn:
-        assert conn.execute("PRAGMA journal_mode").fetchone()[0] == "wal"
         assert conn.execute("SELECT COUNT(*) FROM sum11").fetchone()[0] == 1

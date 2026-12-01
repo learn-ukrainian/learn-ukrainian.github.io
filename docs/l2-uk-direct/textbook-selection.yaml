@@ -5349,14 +5349,39 @@ sources:
       imprint_year: 2026
       basis: title_page_imprint
       year_text: Київ Видавничий дім «Освіта» 2026
+  # Owned Ukrainian Lessons / Anna Ohoiko sources (#10106). Excerpts print only when admitted
+  # below by exact chunk_id and sha256 of the excerpt, as an example sentence or gloss (the
+  # ulp_private display rule); entries are reviewed registry edits, never writer or pack claims.
+  # Limits are NFC code points of the original excerpt; canonical_chars and unit_chars count
+  # full textbook_sections text (never overlapping retrieval windows). Course cap per source:
+  # min(course.max_chars, canonical_chars // course.per_chars); per logical unit (section):
+  # min(unit.max_chars, unit_chars // unit.per_chars). Equality passes. Every planned print
+  # counts (quote needs; recap learner_reads, a word selection by the words it prints), plus
+  # tracked site-data sentences: a site row maps to a unit only through the admission for its
+  # exact chunk, otherwise it counts against every unit of its source, and a row without a
+  # locator against every source and unit. A unit must be the admitted chunk's parent section,
+  # or the only section containing the excerpt. These sources' `examples` records never print.
+  # Enforced by pack-verify, preflight and assembly; report: python -m scripts.curriculum.evidence
+  # excerpt-report.
   ulp-1-00-lesson-notes:
     kind: textbook
     file: ulp-1-00-lesson-notes
     publish:
-      allowed: false
+      allowed: true
+      display_rule: ulp_private
+      kinds: [example_sentence, gloss]
+      limit_chars: 200
+      lesson: {count: 2, chars: 300}
+      lesson_group: {count: 3, chars: 500}
+      course: {max_chars: 2000, per_chars: 100}
+      unit: {max_chars: 300, per_chars: 10}
+      canonical_chars: 443622
+      attribution: resource-credit
+      admitted_excerpts: []
     title: null
     resource_credit:
-      title: "Ukrainian Lessons Podcast — Анна Огойко"
+      title: "Ukrainian Lessons Podcast, Season 1 lesson notes"
+      author: Anna Ohoiko
       url: https://www.ukrainianlessons.com/
       episode_links: true
 
@@ -5364,10 +5389,21 @@ sources:
     kind: textbook
     file: ulp-2-00-lesson-notes
     publish:
-      allowed: false
+      allowed: true
+      display_rule: ulp_private
+      kinds: [example_sentence, gloss]
+      limit_chars: 200
+      lesson: {count: 2, chars: 300}
+      lesson_group: {count: 3, chars: 500}
+      course: {max_chars: 2000, per_chars: 100}
+      unit: {max_chars: 300, per_chars: 10}
+      canonical_chars: 636857
+      attribution: resource-credit
+      admitted_excerpts: []
     title: null
     resource_credit:
-      title: "Ukrainian Lessons Podcast — Анна Огойко"
+      title: "Ukrainian Lessons Podcast, Season 2 lesson notes"
+      author: Anna Ohoiko
       url: https://www.ukrainianlessons.com/
       episode_links: true
 
@@ -5375,10 +5411,21 @@ sources:
     kind: textbook
     file: ulp-3-00-lesson-notes
     publish:
-      allowed: false
+      allowed: true
+      display_rule: ulp_private
+      kinds: [example_sentence, gloss]
+      limit_chars: 200
+      lesson: {count: 2, chars: 300}
+      lesson_group: {count: 3, chars: 500}
+      course: {max_chars: 2000, per_chars: 100}
+      unit: {max_chars: 300, per_chars: 10}
+      canonical_chars: 895486
+      attribution: resource-credit
+      admitted_excerpts: []
     title: null
     resource_credit:
-      title: "Ukrainian Lessons Podcast — Анна Огойко"
+      title: "Ukrainian Lessons Podcast, Season 3 lesson notes"
+      author: Anna Ohoiko
       url: https://www.ukrainianlessons.com/
       episode_links: true
 
@@ -5386,10 +5433,21 @@ sources:
     kind: textbook
     file: ulp-4-00-lesson-notes
     publish:
-      allowed: false
+      allowed: true
+      display_rule: ulp_private
+      kinds: [example_sentence, gloss]
+      limit_chars: 200
+      lesson: {count: 2, chars: 300}
+      lesson_group: {count: 3, chars: 500}
+      course: {max_chars: 2000, per_chars: 100}
+      unit: {max_chars: 300, per_chars: 10}
+      canonical_chars: 1005138
+      attribution: resource-credit
+      admitted_excerpts: []
     title: null
     resource_credit:
-      title: "Ukrainian Lessons Podcast — Анна Огойко"
+      title: "Ukrainian Lessons Podcast, Season 4 lesson notes"
+      author: Anna Ohoiko
       url: https://www.ukrainianlessons.com/
       episode_links: true
 
@@ -5397,10 +5455,21 @@ sources:
     kind: textbook
     file: ulp-5-00-lesson-notes
     publish:
-      allowed: false
+      allowed: true
+      display_rule: ulp_private
+      kinds: [example_sentence, gloss]
+      limit_chars: 200
+      lesson: {count: 2, chars: 300}
+      lesson_group: {count: 3, chars: 500}
+      course: {max_chars: 2000, per_chars: 100}
+      unit: {max_chars: 300, per_chars: 10}
+      canonical_chars: 1260915
+      attribution: resource-credit
+      admitted_excerpts: []
     title: null
     resource_credit:
-      title: "Ukrainian Lessons Podcast — Анна Огойко"
+      title: "Ukrainian Lessons Podcast, Season 5 lesson notes"
+      author: Anna Ohoiko
       url: https://www.ukrainianlessons.com/
       episode_links: true
 
@@ -5408,12 +5477,184 @@ sources:
     kind: textbook
     file: ulp-6-00-lesson-notes
     publish:
-      allowed: false
+      allowed: true
+      display_rule: ulp_private
+      kinds: [example_sentence, gloss]
+      limit_chars: 200
+      lesson: {count: 2, chars: 300}
+      lesson_group: {count: 3, chars: 500}
+      course: {max_chars: 2000, per_chars: 100}
+      unit: {max_chars: 300, per_chars: 10}
+      canonical_chars: 1477129
+      attribution: resource-credit
+      admitted_excerpts: []
     title: null
     resource_credit:
-      title: "Ukrainian Lessons Podcast — Анна Огойко"
+      title: "Ukrainian Lessons Podcast, Season 6 lesson notes"
+      author: Anna Ohoiko
       url: https://www.ukrainianlessons.com/
       episode_links: true
+
+  owned-oho-a1-workbook:
+    kind: textbook
+    file: owned-oho-a1-workbook
+    publish:
+      allowed: true
+      display_rule: ulp_private
+      kinds: [example_sentence, gloss]
+      limit_chars: 200
+      lesson: {count: 2, chars: 300}
+      lesson_group: {count: 3, chars: 500}
+      course: {max_chars: 2000, per_chars: 100}
+      unit: {max_chars: 300, per_chars: 10}
+      canonical_chars: 657040
+      attribution: resource-credit
+      # a1/things-have-gender (#13494): 3 glosses and 7 example sentences retrieved through the Sources MCP
+      # from Unit 18 (p53) and Unit 24 (p67); forms checked against VESUM, Правопис 2019, the stress
+      # oracle and Russian shadow. sha256 is of the exact span a pack's first_words..last_words yields;
+      # the excerpt text stays in the corpus (#10106 AC-04).
+      admitted_excerpts:
+      - chunk_id: owned-oho-a1-workbook_f1_p0053_c0001
+        sha256: 9300614313608158a218f00f704c56208a74787e1d29028fad71c36b0c2f11a1
+        kind: gloss
+        unit: 57197
+        unit_chars: 1788
+      - chunk_id: owned-oho-a1-workbook_f1_p0053_c0001
+        sha256: b570f4dfa73c4127475e65907a841594c6d38143ff60cef2b1517a8612feebe7
+        kind: gloss
+        unit: 57197
+        unit_chars: 1788
+      - chunk_id: owned-oho-a1-workbook_f1_p0053_c0001
+        sha256: e917058a895942375c62ecc251b4a06e0da901018e5de0e1e385191f17d4b75e
+        kind: gloss
+        unit: 57197
+        unit_chars: 1788
+      - chunk_id: owned-oho-a1-workbook_f1_p0053_c0001
+        sha256: 58f5ae873d55f60d7c75c4e9585292a150329417306e3fff8a6b0e9d73c6c80d
+        kind: example_sentence
+        unit: 57197
+        unit_chars: 1788
+      - chunk_id: owned-oho-a1-workbook_f1_p0053_c0001
+        sha256: fa3b9920af023ae026308cdc89043638c58a4597ca24765cea4221a315dc814a
+        kind: example_sentence
+        unit: 57197
+        unit_chars: 1788
+      - chunk_id: owned-oho-a1-workbook_f1_p0053_c0001
+        sha256: f2a72d44c6be52c6e40ab323b1872f7f768c73cf916da58d53b826419fa2a615
+        kind: example_sentence
+        unit: 57197
+        unit_chars: 1788
+      - chunk_id: owned-oho-a1-workbook_f1_p0053_c0001
+        sha256: 8ff72e4c4f5112d8b0957ce66d2ba87af3cdf2b78417ce76711ff599891df180
+        kind: example_sentence
+        unit: 57197
+        unit_chars: 1788
+      - chunk_id: owned-oho-a1-workbook_f1_p0053_c0001
+        sha256: 9b4a77d9b2af25c11e236a30f881b9ec7269909127797f1f580538233a9b80f4
+        kind: example_sentence
+        unit: 57197
+        unit_chars: 1788
+      - chunk_id: owned-oho-a1-workbook_f1_p0053_c0001
+        sha256: a7d27ca0947b3bc7f33f8df0db336dea693d6601e9258e08bc162d923190e222
+        kind: example_sentence
+        unit: 57197
+        unit_chars: 1788
+      - chunk_id: owned-oho-a1-workbook_f1_p0067_c0001
+        sha256: 68bd11f054f0d8824d276b43792599c3ee616f66e0e79150912d7742e054442c
+        kind: example_sentence
+        unit: 57211
+        unit_chars: 1803
+    title: null
+    resource_credit:
+      title: "Ого! Ukrainian Grammar & Workbook. Level A1"
+      author: Anna Ohoiko
+      url: https://www.ukrainianlessons.com/oho-a1/
+
+  owned-oho-a1-transcripts:
+    kind: textbook
+    file: owned-oho-a1-transcripts
+    publish:
+      allowed: true
+      display_rule: ulp_private
+      # Transcripts and charts are private kinds under ulp_private: no excerpt is admissible.
+      kinds: []
+      limit_chars: 200
+      lesson: {count: 2, chars: 300}
+      lesson_group: {count: 3, chars: 500}
+      course: {max_chars: 2000, per_chars: 100}
+      unit: {max_chars: 300, per_chars: 10}
+      canonical_chars: 13965
+      attribution: resource-credit
+      admitted_excerpts: []
+    title: null
+    resource_credit:
+      title: "Ого! Ukrainian Grammar & Workbook. Level A1 — Transcripts"
+      author: Anna Ohoiko
+      url: https://www.ukrainianlessons.com/oho-a1/
+
+  owned-ulp-charts:
+    kind: textbook
+    file: owned-ulp-charts
+    publish:
+      allowed: true
+      display_rule: ulp_private
+      # Transcripts and charts are private kinds under ulp_private: no excerpt is admissible.
+      kinds: []
+      limit_chars: 200
+      lesson: {count: 2, chars: 300}
+      lesson_group: {count: 3, chars: 500}
+      course: {max_chars: 2000, per_chars: 100}
+      unit: {max_chars: 300, per_chars: 10}
+      canonical_chars: 17992
+      attribution: resource-credit
+      admitted_excerpts: []
+    title: null
+    resource_credit:
+      title: "Ukrainian Lessons charts (adjectives; verbs of motion with prefixes)"
+      author: Anna Ohoiko, Kateryna Smuk
+      url: https://www.ukrainianlessons.com/
+
+  owned-fmu-1-premium:
+    kind: textbook
+    file: owned-fmu-1-premium
+    publish:
+      allowed: true
+      display_rule: ulp_private
+      kinds: [example_sentence, gloss]
+      limit_chars: 200
+      lesson: {count: 2, chars: 300}
+      lesson_group: {count: 3, chars: 500}
+      course: {max_chars: 2000, per_chars: 100}
+      unit: {max_chars: 300, per_chars: 10}
+      canonical_chars: 229865
+      attribution: resource-credit
+      admitted_excerpts: []
+    title: null
+    resource_credit:
+      title: "5 Minute Ukrainian, season 1 Premium"
+      author: Anna Ohoiko
+      url: https://www.ukrainianlessons.com/
+
+  owned-yak-inozemtsi-kozaka-riatuvaly:
+    kind: textbook
+    file: owned-yak-inozemtsi-kozaka-riatuvaly
+    publish:
+      allowed: true
+      display_rule: ulp_private
+      kinds: [example_sentence, gloss]
+      limit_chars: 200
+      lesson: {count: 2, chars: 300}
+      lesson_group: {count: 3, chars: 500}
+      course: {max_chars: 2000, per_chars: 100}
+      unit: {max_chars: 300, per_chars: 10}
+      canonical_chars: 782111
+      attribution: resource-credit
+      admitted_excerpts: []
+    title: null
+    resource_credit:
+      title: "Як іноземці козака рятували"
+      author: Natalia Pendiur
+      url: https://www.ukrainianlessons.com/cossack/
 
   anna-ohoiko-1000-words-2nd-ed:
     kind: textbook

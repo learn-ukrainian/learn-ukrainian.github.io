@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Ingest bounded slovnyk.me per-word verification snapshots into sources.db."""
+"""Ingest slovnyk.me per-word verification snapshots into sources.db.
+
+Offline cache and staging imports store the exact full article text with its SHA-256.
+The live per-word fetch stores bounded text and no content hash, so the upsert
+will not let it replace a row that already has one.
+"""
 
 from __future__ import annotations
 
@@ -45,7 +50,9 @@ REPO = Path(__file__).resolve().parents[2]
 DEFAULT_DB = None  # Selected by the connection owner at call time.
 DEFAULT_NOTES = REPO / "docs" / "audits" / "slovnyk-me-ingestion-feasibility.md"
 
-IMPORTER_VERSION = "slovnyk-cache-ingest/2"
+IMPORTER_VERSION = "slovnyk-cache-ingest/3"
+SNIPPET_CHARS = 200  # preview stored beside the full text by the offline imports
+LIVE_TEXT_CHARS = 200  # default text bound of the live per-word fetch
 CACHE_LOCATOR_PARTS = ("data", "lexicon", "slovnyk_cache")
 
 _ENTRY_COLUMNS = (
@@ -55,11 +62,14 @@ _ENTRY_COLUMNS = (
     "use_role", "content_sha256", "cache_path", "importer_version",
 )
 _ENTRY_KEY = ("normalized_word", "dictionary_slug", "source_url")
+# A hashless row may insert, or refresh a row that is itself hashless. It must
+# not replace a row that already has a content hash: that row holds a full article.
 INSERT_SQL = f"""
 INSERT INTO slovnyk_me_entries ({", ".join(_ENTRY_COLUMNS)})
 VALUES ({", ".join("?" for _ in _ENTRY_COLUMNS)})
 ON CONFLICT({", ".join(_ENTRY_KEY)}) DO UPDATE SET
     {", ".join(f"{c} = excluded.{c}" for c in _ENTRY_COLUMNS if c not in _ENTRY_KEY)}
+WHERE excluded.content_sha256 != '' OR slovnyk_me_entries.content_sha256 = ''
 """
 
 _MISS_COLUMNS = (
@@ -147,7 +157,8 @@ def ingest_words(
     max_text_chars: int,
     db_role: str = "active",
     create: bool = False,
-) -> int:
+) -> tuple[int, int]:
+    """Return (written, skipped) for the live upsert. A dry run writes nothing."""
     request = _prepare_store_write_target(
         "sources", Path(__file__).resolve().parents[2], intent="create" if create else "update",
         target=None if db_path is None else ExplicitStoreWriteTarget(db_path, db_role),
@@ -178,7 +189,7 @@ def ingest_words(
 
     if dry_run:
         print(f"[dry-run] would upsert {len(rows)} row(s) into {db_path}")
-        return len(rows)
+        return 0, 0
 
     with store_writer(request.location):
         binding = resolve_store_for_write(
@@ -191,9 +202,18 @@ def ingest_words(
         conn = sqlite3.connect(binding.sqlite_uri, uri=True)
         try:
             ensure_slovnyk_me_schema(conn)
-            with conn:
-                conn.executemany(INSERT_SQL, [_entry_values(row) for row in rows])
-            return len(rows)
+            written = 0
+            if rows:
+                # rowcount sums the upserts that inserted or updated. changes() is
+                # only the last statement, and total_changes includes FTS triggers.
+                with conn:
+                    cursor = conn.executemany(INSERT_SQL, [_entry_values(row) for row in rows])
+                    written = cursor.rowcount
+                if written < 0 or written > len(rows):
+                    raise ValueError(
+                        f"upsert reported {written} written rows for {len(rows)} fetched rows"
+                    )
+            return written, len(rows) - written
         finally:
             conn.close()
 
@@ -250,7 +270,7 @@ def _snapshot_fetched_at(cache: dict) -> str:
 
 
 def _positive_row(slug: str, lookup: dict, cache: dict, *, name: str, locator: str, fetched_at: str,
-                  lemma: str, max_text_chars: int) -> dict:
+                  lemma: str) -> dict:
     if lookup.get("dictionary_slug") != slug or slug not in SLOVNYK_ME_DICTS:
         raise ValueError(f"{name}: cache dictionary identity mismatch for {slug}")
     if not all(isinstance(lookup.get(key), str) and lookup[key] for key in ("word", "text", "source_url")):
@@ -260,14 +280,15 @@ def _positive_row(slug: str, lookup: dict, cache: dict, *, name: str, locator: s
         raise ValueError(f"{name}: cache source URL is not a direct dictionary entry for {slug}")
     if not fetched_at:
         raise ValueError(f"{name}: cache snapshot lacks original fetch timestamp")
-    text = _truncate(lookup["text"], max_text_chars)
-    modern, dialect, russianism, risk, keywords = _classify_flags(slug, lookup["text"])
+    text = lookup["text"]  # never cleaned or cut: content_sha256 must hash the stored bytes
+    modern, dialect, russianism, risk, keywords = _classify_flags(slug, text)
     return {
-        **lookup, "query": lemma, "text": text, "snippet": text, "fetched_at": fetched_at,
+        **lookup, "query": lemma, "text": text, "snippet": _truncate(text, SNIPPET_CHARS),
+        "fetched_at": fetched_at,
         "is_modern": modern, "is_dialect": dialect, "is_russianism": russianism,
         "sovietization_risk": risk, "sovietization_keywords": keywords,
         "source_type": _source_type(slug, modern, dialect, russianism),
-        "content_sha256": _sha256(lookup["text"]), "cache_path": locator,
+        "content_sha256": _sha256(text), "cache_path": locator,
         "importer_version": IMPORTER_VERSION,
     }
 
@@ -286,7 +307,7 @@ def _miss_row(slug: str, evidence: dict, *, locator: str, fetched_at: str, lemma
 
 
 def read_cache(
-    cache_dir: Path, *, words: list[str], dictionaries: list[str] | None, max_text_chars: int,
+    cache_dir: Path, *, words: list[str], dictionaries: list[str] | None,
 ) -> tuple[list[dict], list[dict], CacheImportReport]:
     """Validate every snapshot and return (entries, misses, report); nothing is written.
 
@@ -318,7 +339,7 @@ def read_cache(
                     raise ValueError(f"{path.name}: cache dictionary identity mismatch for {slug}")
                 entries.append(_positive_row(
                     slug, lookup, cache, name=path.name, locator=locator, fetched_at=fetched_at,
-                    lemma=lemma, max_text_chars=max_text_chars,
+                    lemma=lemma,
                 ))
                 report.entries[slug] += 1
                 continue
@@ -451,11 +472,9 @@ def read_staging(staging: Path) -> tuple[list[dict], StagingImportReport]:
             row = _positive_row(
                 slug, {**article, "source_url": payload.get("source_url")}, {},
                 name=f"staging position {position}", locator=f"staging:{slug}#position={position}",
-                fetched_at=payload.get("fetched_at") or "", lemma=key, max_text_chars=len(article["text"]),
+                fetched_at=payload.get("fetched_at") or "", lemma=key,
             )
-            # Store the exact witness: Atlas verifies the stored text against its SHA-256.
-            row.update(text=article["text"], snippet=_truncate(article["text"], 200),
-                       importer_version=STAGING_IMPORTER_VERSION, normalized_word=key)
+            row.update(importer_version=STAGING_IMPORTER_VERSION, normalized_word=key)
             entries.append(row)
         report.mapped = len(entries)
         report.identity = {
@@ -622,23 +641,21 @@ def _table_count(conn: SQLiteConnection, table: str) -> int:
 
 def ingest_cache(
     db_path: Path, cache_dir: Path, *, words: list[str], dictionaries: list[str] | None,
-    dry_run: bool, max_text_chars: int, backup_dir: Path | None = None,
+    dry_run: bool, backup_dir: Path | None = None,
     db_role: str = "active",
     create: bool = False,
 ) -> CacheImportReport:
     """Upsert every cached dictionary lookup (one row per word x dictionary), offline.
 
     Follows the #1715 per-word recipe; the cache is read, never fetched or changed.
-    Original source URLs and fetched_at survive, each row names its cache file, the
-    full-text SHA-256 and the importer version, and observed 404s become rows in
-    ``slovnyk_me_lookup_misses``. A malformed snapshot refuses before any write; an
-    existing database gets a temporary local copy first, deleted only as the last
-    step after the commit and every report read, and kept, with its path, if any
-    step fails.
+    Original source URLs and fetched_at survive, each row stores the exact cached
+    article text and its SHA-256, names its cache file and the importer version,
+    and observed 404s become rows in ``slovnyk_me_lookup_misses``. A malformed
+    snapshot refuses before any write; an existing database gets a temporary local
+    copy first, deleted only as the last step after the commit and every report
+    read, and kept, with its path, if any step fails.
     """
-    entries, misses, report = read_cache(
-        cache_dir, words=words, dictionaries=dictionaries, max_text_chars=max_text_chars,
-    )
+    entries, misses, report = read_cache(cache_dir, words=words, dictionaries=dictionaries)
     if dry_run:
         return report
     request = _prepare_store_write_target(
@@ -692,7 +709,8 @@ def build_parser() -> argparse.ArgumentParser:
     dict_list = ", ".join(DEFAULT_SLOVNYK_ME_DICTS)
     parser = argparse.ArgumentParser(
         description=(
-            "Fetch explicit slovnyk.me direct-entry pages and store bounded verification snapshots.\n"
+            "Store slovnyk.me verification snapshots: import cached or staged articles offline, "
+            "or fetch explicit direct-entry pages.\n"
             "Use for a curated word list; do NOT use as a sitemap crawler or full-dictionary mirror."
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -706,10 +724,14 @@ def build_parser() -> argparse.ArgumentParser:
 
 Outputs:
   Creates/updates the slovnyk_me_entries table plus FTS5 index in data/sources.db by default.
-  Stores bounded snippets/text for explicit words only; no /search crawl and no sitemap ingest.
+  --cache-dir and --staging store the exact full article text, its SHA-256 and a {SNIPPET_CHARS}-character
+  snippet preview. A live fetch stores bounded text and snippet (--max-text-chars) for explicit
+  words only; no /search crawl and no sitemap ingest. It has no content hash, so it
+  cannot replace a row that already has one.
 
 Exit codes:
-  0 on successful ingest; 2 when no words are supplied; >=1 on network, SQLite, or argument errors.
+  0 on successful ingest; 2 when no words are supplied or options conflict;
+  >=1 on network, SQLite, or argument errors.
 
 Related:
   GitHub issue #1715; feasibility notes: {DEFAULT_NOTES}
@@ -725,6 +747,7 @@ Related:
         "--cache-dir",
         type=Path,
         help="Import existing schema-v4 per-word JSON snapshots offline; no network requests. "
+        "Stores the full cached article text. "
         "Every cached dictionary is imported unless --dict narrows it; observed 404s are stored "
         "in slovnyk_me_lookup_misses. Positional words/--words-file optionally restrict the words.",
     )
@@ -776,8 +799,8 @@ Related:
     parser.add_argument(
         "--max-text-chars",
         type=int,
-        default=200,
-        help="Maximum entry text characters stored per row. Default: 200.",
+        help="Live fetch only: maximum entry text characters stored per row. "
+        f"Default: {LIVE_TEXT_CHARS}. Refused with --cache-dir or --staging, which store the full text.",
     )
     parser.add_argument(
         "--user-agent",
@@ -792,6 +815,13 @@ Related:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     words = _read_words(args)
+    if args.max_text_chars is not None and (args.cache_dir is not None or args.staging is not None):
+        print(
+            "--max-text-chars applies only to a live fetch; --cache-dir and --staging store the full "
+            "article text that content_sha256 hashes.",
+            file=sys.stderr,
+        )
+        return 2
     if args.staging is not None:
         if words or args.cache_dir is not None or args.dicts:
             print("--staging takes no words, --cache-dir or --dict.", file=sys.stderr)
@@ -810,8 +840,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.cache_dir is not None:
         report = ingest_cache(
             args.db, args.cache_dir, words=words, dictionaries=args.dicts,
-            dry_run=args.dry_run, max_text_chars=max(1, args.max_text_chars),
-            backup_dir=args.backup_dir,
+            dry_run=args.dry_run, backup_dir=args.backup_dir,
          db_role=getattr(args, "db_role", "active"), create=getattr(args, "create_db", False))
         print(report.summary())
         if args.dry_run:
@@ -836,16 +865,23 @@ def main(argv: list[str] | None = None) -> int:
                 f"`{OVERLAP_BLOCKED_DICTS[canonical]}` instead.",
                 file=sys.stderr,
             )
-    loaded = ingest_words(
+    written, skipped = ingest_words(
         args.db,
         words,
         dictionaries=dicts,
         dry_run=args.dry_run,
         sleep_s=max(0.0, args.sleep),
         user_agent=args.user_agent,
-        max_text_chars=max(1, args.max_text_chars),
-     db_role=getattr(args, "db_role", "active"), create=getattr(args, "create_db", False))
-    print(f"Loaded {loaded} slovnyk.me row(s).")
+        max_text_chars=LIVE_TEXT_CHARS if args.max_text_chars is None else max(1, args.max_text_chars),
+        db_role=getattr(args, "db_role", "active"),
+        create=getattr(args, "create_db", False),
+    )
+    if args.dry_run:
+        return 0
+    loaded = f"Loaded {written} slovnyk.me row(s)."
+    if skipped:
+        loaded += f" Skipped {skipped} hashless row(s) that would replace a hashed article."
+    print(loaded)
     return 0
 
 

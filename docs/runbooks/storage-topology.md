@@ -123,14 +123,14 @@ an accident of whichever ingest last touched the file (#8527):
   explicit deferred `BEGIN` whose first read fixes the read mark, held until the tool
   closes. In WAL a writer keeps committing past a pinned reader and the reader keeps
   seeing the rows it started with. In **DELETE (rollback-journal) mode the same pinned
-  read holds a SHARED lock**: the ULIF walk's commit waits `busy_timeout` and then
+  read holds a SHARED lock**: the ULIF parse's commit waits `busy_timeout` and then
   raises `database is locked` — a snapshot reader would stall the writer.
 - **Who declares it.** The generation publisher (`lu_machinery/storage/generations.py`)
   puts every candidate in WAL before it publishes it, so a published generation
   is always WAL. `scripts/wiki/build_sources_db.py` folds its temp DB back to
   DELETE mode and, for any target other than the live store, re-enables WAL
   after the atomic rename (`declare_wal`). `scripts/lexicon/runner/fetch_ulif_homonyms.py`
-  `prepare_database` sets `PRAGMA journal_mode=WAL` on every walk start. Both assert the
+  `prepare_database` sets `PRAGMA journal_mode=WAL` on every `parse` start. Both assert the
   PRAGMA **returns** `wal` and fail loudly otherwise. WAL is a persistent file property,
   so these are no-ops on a file that is already WAL.
 - **Cost of a pinned reader.** A pinned reader prevents checkpointing past
@@ -184,8 +184,9 @@ lock is the refusal `writer_lock_busy`.
 
 - **In-process writers** use `generations.store_writer(path)`. It locks, makes
   the selected generation writable, yields it, and on exit closes tracked
-  connections and holds the generation again. The ULIF walk (`run`, `walk`,
-  `parse`) and `.venv/bin/python -m scripts.wiki.sources_db --migrate` do this.
+  connections and holds the generation again. ULIF `parse` and
+  `.venv/bin/python -m scripts.wiki.sources_db --migrate` do this. ULIF `run` and
+  `walk` write only the raw cache and their ledger and never open the store.
 - **Every other script** that opens the store writable calls the write guard
   (`lu_machinery.lib.readonly_sqlite.refuse_writable_corpus_database`) first. For
   the store it refuses unless this process holds the lock, and only the

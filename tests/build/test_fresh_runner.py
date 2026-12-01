@@ -26,6 +26,7 @@ from tests.build.test_fresh_assemble import (
     make_text_record,
     make_word_record,
     make_words_store,
+    seed_publication_registry,
     validate_fixture_draft,
     validate_fixture_pack,
     validate_fixture_plan,
@@ -519,6 +520,7 @@ def _run_contract(
             ]
         }
 
+    seed_publication_registry(tmp_path)
     state = tmp_path / "state"
     state.mkdir(exist_ok=True)
     (state / f"lesson-{n}.writer.yaml").write_text("model: gpt-6.1-sol\n", encoding="utf-8")
@@ -797,6 +799,58 @@ def test_runner_check_5_missing_record(tmp_path, monkeypatch):
     report, _, _ = _run_contract(tmp_path, monkeypatch, draft, plan, pack, words)
     bad = next(row for row in report["checks"] if row["status"] == "failed")
     assert (bad["check"], bad["layer"]) == (5, "pack")
+
+
+def test_reused_draft_checks_excerpt_caps_against_the_build_repo_root(tmp_path, monkeypatch):
+    """#10106 r3-F2 defect class: a reused draft is checked against the import checkout's course tree.
+
+    run_lesson must measure owned-excerpt course caps in the --repo-root tree it builds, not the tree the
+    engine was imported from; here only the build root's site data puts the source over its course cap.
+    """
+    import hashlib
+
+    from scripts.curriculum.evidence import publication
+
+    file = "ulp-1-00-lesson-notes"
+    draft, plan, pack, words = _fixture()
+    record = {
+        "id": "T-1",
+        "source": {"kind": "textbook", "file": file, "chunk_id": f"{file}_l0001_w001"},
+        "quote": "Synthetic gloss",
+        "sha256": "0" * 64,
+        "supports": "concept",
+    }
+    pack["texts"] = [record]
+    plan["lessons"][0]["steps"][0]["needs"] = ["quote"]
+    plan["lessons"][0]["steps"][0]["evidence"].append("T-1")
+    draft["steps"][0]["blocks"].append({"kind": "quote", "ref": "T-1"})
+    registry = publication.load_registry()
+    registry[file]["publish"]["admitted_excerpts"] = [
+        {
+            "chunk_id": record["source"]["chunk_id"],
+            "sha256": hashlib.sha256(record["quote"].encode("utf-8")).hexdigest(),
+            "kind": "gloss",
+            "unit": 1,
+            "unit_chars": 3000,
+        }
+    ]
+    import_root, build_root = tmp_path / "import", tmp_path / "build"
+    # The admission lives only in the build root's registry: this checkout's registry would refuse the quote.
+    seed_publication_registry(build_root, registry)
+    for root, rows in (
+        (import_root, []),
+        (build_root, [{"sentence": "s" * 1990, "provenance": {"locator": f"{file}_l0002_w001"}}]),
+    ):
+        data = root / "site/src/data"
+        data.mkdir(parents=True)
+        (data / "lexicon-daily-pool.json").write_text("[]", encoding="utf-8")
+        (data / "lexicon-sentence-inventory.json").write_text(json.dumps({"rows": rows}), encoding="utf-8")
+    monkeypatch.setattr(publication, "REPO_ROOT", import_root)
+    report, _, _ = _run_contract(build_root, monkeypatch, draft, plan, pack, words)
+    bad = next((row for row in report["checks"] if row["status"] == "failed"), None)
+    assert bad is not None, "the build root's site data puts the source over its course cap"
+    assert (bad["check"], bad["layer"]) == (5, "pack")
+    assert bad["reason"].startswith("excerpt_course_budget:")
 
 
 def test_runner_check_7_source_unavailable_has_gate_report(tmp_path, monkeypatch):

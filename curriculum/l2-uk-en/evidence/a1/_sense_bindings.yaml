@@ -1,1178 +1,1178 @@
 bindings:
-- commitment: f672862cedca0d2c9fc0b70141d9707c8ab2cb444ccbe116c72e5b47af41bdc8
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: we
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p200 Словничок#48
   match: dictionary
+  meaning: we
   method: ohoiko_reference
   word: W-006
-- commitment: 1cc85e731760bc93cf9100cf6a37e422aa70cd8fe957b71dee6a64fb3ee0bd60
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: from
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p203 Словничок#357
   match: dictionary
+  meaning: with, from
   method: ohoiko_reference
   word: W-021
-- commitment: ba3736182101d218d7363ba606a02b0f74f13ac0db6a3823ab39fde50bab5127
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: 'on'
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p206 Словничок#686
   match: book
+  meaning: 'on'
   method: ohoiko_reference
   word: W-025
-- commitment: 9165dad2fc3bd005992f2b1c908811058a09c736c8bbd74a393a8d125d2cd49d
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: to
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p203 Словничок#355
   match: dictionary
+  meaning: to
   method: ohoiko_reference
   word: W-026
-- commitment: 67b69862ff06076f241f173b70236b8feea2eeb311c6233c3283585214522e98
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: for
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p203 Словничок#354
   match: dictionary
+  meaning: for
   method: ohoiko_reference
   word: W-029
-- commitment: 0398d6bebfaa0a07ef9727200a44adeddc350e66a0c3f764b7e1e5b0d1850810
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: before
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p214 Словничок#1576
   match: dictionary
+  meaning: before
   method: ohoiko_reference
   word: W-038
-- commitment: 31389adc4a4fc80450d3a86c49eff3a9cc7de4d70ca2b63a4adf04b1e02d9be1
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: after
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p210 Словничок#1204
   match: dictionary
+  meaning: after
   method: ohoiko_reference
   word: W-041
-- commitment: 3aa54e92aa871f53a3ea13b7a2d8c57244b557daa5f9c6de39cb5f213f665bc7
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: near
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p210 Словничок#1136
   match: dictionary
+  meaning: near
   method: ohoiko_reference
   word: W-044
-- commitment: ba495fe9eb3b8fa9996e657cf8e064246cc5727fdc2a0386a2ae8205b292b78d
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: through
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p215 Словничок#1645
   match: dictionary
+  meaning: through, in (some time)
   method: ohoiko_reference
   word: W-045
-- commitment: 1b4fb079cb79390b61eac90c4942dc1d19a0decf1246557de28cea2bd4aefb0a
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: about
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p204 Словничок#502
   match: dictionary
+  meaning: about
   method: ohoiko_reference
   word: W-046
-- commitment: 977699297bea7f901ddcb1bbd22a91c521ec7ce1a20cbc842ab99b61bcc197bf
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: but
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p204 Словничок#469
   match: dictionary
+  meaning: but
   method: ohoiko_reference
   word: W-054
-- commitment: a2765b78ddf7aa004433f0299a0095ab01a0cb86bce8bf496dac9dcc2e4f5a4d
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: or
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p200 Словничок#16
   match: dictionary
+  meaning: or
   method: ohoiko_reference
   word: W-056
-- commitment: ef565cbe22359888c6680f6d58f37a1cd31d16a4e5cfb6e8f9b4c80dad5399eb
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: here it is
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p202 Словничок#307
   match: book
+  meaning: here it is
   method: ohoiko_reference
   word: W-065
-- commitment: e8cfebfed6852a2aeee759fee96ab1dd182a34bf28fcec4ee8ddd5857b941efb
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: yet
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p213 Словничок#1492
   match: dictionary
+  meaning: yet
   method: ohoiko_reference
   word: W-066
-- commitment: dd79e9f09a42b212a131129b5bc18c3006e0368f142e950ef0c3270daa442fa8
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: already
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p206 Словничок#710
   match: dictionary
+  meaning: already
   method: ohoiko_reference
   word: W-068
-- commitment: a27ed57f41579b041cd12a9d6090c1c2816a2baf7832177be59887cc3a792aac
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: only
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p213 Словничок#1506
   match: book
+  meaning: only
   method: ohoiko_reference
   word: W-070
-- commitment: d2bc4605fb2bc49b056ab1a78e066a08e0624db8a4433702fe47e194d72a21f5
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: only
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p203 Словничок#394
   match: book
+  meaning: only
   method: ohoiko_reference
   word: W-072
-- commitment: 725207a35fe40ecbb1316c06d1a4eecc57a9e60b8d8654d403579af9b96203d1
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: day
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p200 Словничок#4
   match: dictionary
+  meaning: day
   method: ohoiko_reference
   word: W-076
-- commitment: aa4690e0d85d5fda3c88ccf2c73debdc06b31a093eec2e347d095435b9f2fba3
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: mom
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p200 Словничок#47
   match: dictionary
+  meaning: mom
   method: ohoiko_reference
   word: W-081
-- commitment: 034714fc0a51395f6c26d30a47ee8e4dde8b0ab2fb309cfec10908bd0261ada4
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: plum
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p202 Словничок#269
   match: dictionary
+  meaning: plum
   method: ohoiko_reference
   word: W-083
-- commitment: 7f8d199c55b3113dd9fef196a2d1f9687d8ed83f921257b051c2f9245f5a75ec
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: hand
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p201 Словничок#145
   match: dictionary
+  meaning: arm, hand
   method: ohoiko_reference
   word: W-084
-- commitment: db5cbb311e3906b5a27ec5a3a64d1cb9bbc6f2f2a52d2a365d4490f5cf461b5e
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: to hear
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p223 Додаток#2040
   match: dictionary
+  meaning: to hear
   method: ohoiko_reference
   word: W-086
-- commitment: 8c495bf522dd53cd60caa252c8db230b0d2cca1b73c7a79edaeefb87c530ca93
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: to see
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p204 Словничок#526
   match: dictionary
+  meaning: to see
   method: ohoiko_reference
   word: W-087
-- commitment: 6a0fd7b627bc8a99cb98494cf745beb53a628929d278812a91983b647276efc2
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: to read
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p223 Додаток#2037
   match: dictionary
+  meaning: to read
   method: ohoiko_reference
   word: W-088
-- commitment: 2ac14837062fa164ad2c7c731831ed786055eb5a31ddcbbe3d6de891191db7cb
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: to write
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p221 Додаток#1926
   match: dictionary
+  meaning: to write
   method: ohoiko_reference
   word: W-089
-- commitment: c2cc4556915f06ed9bb42ab507284b7fa85f646c6e82e983088d92264b611555
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: 'yes'
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p204 Словничок#547
   match: dictionary
+  meaning: 'yes'
   method: ohoiko_reference
   word: W-096
-- commitment: 225385eb02e56c6df182cff614c6beb71ed4da546f46b5b8805bdf7d7b139792
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: braid
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p202 Словничок#259
   match: dictionary
+  meaning: scythe, braid
   method: ohoiko_reference
   word: W-097
-- commitment: 414d3a9247226012f3e2d484639474052cc2b723718f634559d6e868f69ab900
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: dad
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p205 Словничок#644
   match: dictionary
+  meaning: dad
   method: ohoiko_reference
   word: W-101
-- commitment: b54a90d0a0d648ab9403222f34ea112b7b683301306dd0338ffb8f5eb6671238
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: roof
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p212 Словничок#1364
   match: dictionary
+  meaning: roof
   method: ohoiko_reference
   word: W-103
-- commitment: 2112fe44fdb4dd0cee4651a90b3d272958e6f572e004401c42dc3f1868d50e5b
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: winter
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p201 Словничок#109
   match: dictionary
+  meaning: winter
   method: ohoiko_reference
   word: W-104
-- commitment: b778bf488e7ccac6526872b8cdda6c1c9dd0b3544edfc1e0a61a186f94297595
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: squirrel
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p214 Словничок#1582
   match: dictionary
+  meaning: squirrel
   method: ohoiko_reference
   word: W-105
-- commitment: cf8c431507da61129fc6bfc086e86514e871ca5016d1b0d14db3e8948ed946f6
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: tea
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p204 Словничок#519
   match: dictionary
+  meaning: tea
   method: ohoiko_reference
   word: W-109
-- commitment: a2938d3e50422537a3ba01bf69fd8573d01564b3868ee866c42b7151c499bf5c
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: bread
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p204 Словничок#515
   match: dictionary
+  meaning: bread
   method: ohoiko_reference
   word: W-110
-- commitment: ce4e2707cebe03e40427992e350e42cf911985e22a4d05893523cbee1a3c62d5
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: tooth
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p202 Словничок#255
   match: dictionary
+  meaning: tooth
   method: ohoiko_reference
   word: W-118
-- commitment: 18c1a76202485a5e14c9cf9efc678bd2972a9aee98f5dcb0660eaceab4bf3baa
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: wattle fence
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p202 Словничок#324
   match: book
+  meaning: wattle fence
   method: ohoiko_reference
   word: W-119
-- commitment: 88b487b6e4cfb3dca94d65793d4bfbb9204b765f2367ddd778d6e8a40b7704ce
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: shadow
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p201 Словничок#155
   match: dictionary
+  meaning: shadow
   method: ohoiko_reference
   word: W-120
-- commitment: deb5686486c4ea9d811bcf7d24ac560be09be60458290aa9f9c28b7a705e2ed7
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: food
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p201 Словничок#175
   match: dictionary
+  meaning: food
   method: ohoiko_reference
   word: W-121
-- commitment: 1befe7de16cf897d90b018b33aeb87f5f0c4d61abb21f879e7b21c4864b2e088
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: baby
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p201 Словничок#192
   match: dictionary
+  meaning: baby
   method: ohoiko_reference
   word: W-123
-- commitment: 05dbac3ea7f0e1ecabaee4d646068b92a1e67114051da6f63d3630de048bcb29
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: blue
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p202 Словничок#210
   match: book
+  meaning: blue
   method: ohoiko_reference
   word: W-126
-- commitment: 8db0e848fb11984eb3a298e44d5af2ec105e42689b93a7180e1b0ec711f905b7
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: raccoon
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p201 Словничок#172
   match: dictionary
+  meaning: raccoon
   method: ohoiko_reference
   word: W-127
-- commitment: e760ce5f9bd49a8be3a30465a64ce30267800490c7285350047207f4e1de2aa2
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: rain
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p202 Словничок#251
   match: dictionary
+  meaning: rain
   method: ohoiko_reference
   word: W-130
-- commitment: 36f236d929c884b983e67f5fa7236430b9c73d60e154939b2adb87d2c6049fe3
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: farm
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p213 Словничок#1486
   match: dictionary
+  meaning: farm
   method: ohoiko_reference
   word: W-131
-- commitment: 93b3751cc622dc63811ea15777de5aabe02f061ddbf73edf916ed31b6edfbf5f
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: to drink
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p221 Додаток#1930
   match: dictionary
+  meaning: to drink
   method: ohoiko_reference
   word: W-137
-- commitment: 0b1b3c1c1e8a7ac55428e8dbc279eaa5b16cec3c8cf4f734e7f6f7feb27dc1df
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: family
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p200 Словничок#63
   match: dictionary
+  meaning: family
   method: ohoiko_reference
   word: W-138
-- commitment: 6d1d7f49a65af7d07f0a4548caa251c57c02915a190af82b173c6825b6495271
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: ball
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p203 Словничок#417
   match: dictionary
+  meaning: ball
   method: ohoiko_reference
   word: W-139
-- commitment: c1879499897ed8a473a279669a60e374859d114f94b10fd93cec3f0fdcf348ef
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: to rejoice
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p210 Словничок#1132
   match: dictionary
+  meaning: to rejoice
   method: ohoiko_reference
   word: W-140
-- commitment: c4734e598e13405221b4d96df282002c3c2167c393197ec6cfe9414de0ab7c5e
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: purée
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p201 Словничок#206
   match: dictionary
+  meaning: purée
   method: ohoiko_reference
   word: W-143
-- commitment: 2f2ebab746f603e27ce5dc4a428b07349347c64a548c46d90da098178cd13a9d
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: beech
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p201 Словничок#91
   match: dictionary
+  meaning: beech
   method: ohoiko_reference
   word: W-148
-- commitment: bd4f0444ea4e4fc2034ffa8b77be7e834091bba1244ef366e5a39da498804323
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: to play
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p204 Словничок#478
   match: dictionary
+  meaning: to play
   method: ohoiko_reference
   word: W-149
-- commitment: 3239b1601af476b976f7b608803806bab28ff275a248c46d35df8c5f3b8543da
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: son
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p201 Словничок#147
   match: dictionary
+  meaning: son
   method: ohoiko_reference
   word: W-158
-- commitment: 7abfe1ecb60da32e9e4e5ca28ed80b616663089c9ad601f8a4437f725be6c6b3
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: spring
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p201 Словничок#95
   match: dictionary
+  meaning: spring
   method: ohoiko_reference
   word: W-160
-- commitment: 8e0932834addfca11c2d31b8f85c23273753ea6120ecbc6c772cb59965a638c1
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: who
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p205 Словничок#596
   match: dictionary
+  meaning: who
   method: ohoiko_reference
   word: W-162
-- commitment: 1712e94ef752ac025bd8dc70525c370d333d8ae39adc80eee2447d1e1e1a32d8
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: where
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p202 Словничок#240
   match: dictionary
+  meaning: where
   method: ohoiko_reference
   word: W-163
-- commitment: e7e58b4c4a56588cf9393d3140a4eff14293c03bdf4d244f06d522d27f80cb49
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: what
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p202 Словничок#279
   match: dictionary
+  meaning: what
   method: ohoiko_reference
   word: W-164
-- commitment: 458bb4b2d87fcb0abf384dad6c2efc22228c462c5560395942e37fcc45b0a0ff
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: to love
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p220 Додаток#1875
   match: dictionary
+  meaning: to love
   method: ohoiko_reference
   word: W-165
-- commitment: 76be52cceb10d8000bbf157062c7c1f93b2dd4c3b8d51e5680e77080ba2ee4fe
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: time
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p202 Словничок#275
   match: dictionary
+  meaning: time
   method: ohoiko_reference
   word: W-170
-- commitment: f579f06c190430549999d049c4c5ac0d86c0028fa6fa91e4f3dc6afed1a9c5c2
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: letter
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p201 Словничок#92
   match: dictionary
+  meaning: letter
   method: ohoiko_reference
   word: W-171
-- commitment: 0955a008af8949d6b7400866d7092e6930951e1f13b29c5278b1019f3565ef39
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: blueness
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p202 Словничок#316
   match: book
+  meaning: blueness
   method: ohoiko_reference
   word: W-176
-- commitment: 31d1e4cb886b20f19299203198f203a86abece223c291023f8a1cbc4d66db266
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: rice
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p202 Словничок#314
   match: dictionary
+  meaning: rice
   method: ohoiko_reference
   word: W-177
-- commitment: 8a8700e970ca8d96059255a6e999141259085dfc4e166ea417f10a9905826890
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: lynx
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p202 Словничок#315
   match: dictionary
+  meaning: lynx
   method: ohoiko_reference
   word: W-178
-- commitment: 95c9b9e84abe311e72501daa9f65629ea19c4abe2833a04f49639d5e3d2180a5
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: to beat
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p202 Словничок#230
   match: dictionary
+  meaning: to beat
   method: ohoiko_reference
   word: W-180
-- commitment: b4bd83e5635d6b41262a913922eef8e8cec3754be582af5e3e426dc2a73d18af
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: holiday
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p203 Словничок#433
   match: dictionary
+  meaning: holiday
   method: ohoiko_reference
   word: W-181
-- commitment: da8ee065c77f33e343263223c23533e2ce6c5b668ed1a2d537273131f4ef22ef
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: Ukraine
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p200 Словничок#69
   match: dictionary
+  meaning: Ukraine
   method: ohoiko_reference
   word: W-183
-- commitment: c40819479ff1ccec588c1ed4a943987448998751eec9cf04e89a7edd14b4948f
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: Kyiv
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p200 Словничок#39
   match: dictionary
+  meaning: Kyiv (capital of Ukraine)
   method: ohoiko_reference
   word: W-184
-- commitment: 5c2429162da7245b82c522b31520ab9b831fb55909722b6c65a3d09947f9e874
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: embroidered shirt
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p200 Словничок#1
   match: book
+  meaning: embroidered shirt
   method: ohoiko_reference
   word: W-188
-- commitment: 83bfd3977f28ed85251335eb5b13762ed7a4b0e80a00182a21d86c485a88f6eb
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: coat of arms
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p200 Словничок#3
   match: dictionary
+  meaning: coat of arms
   method: ohoiko_reference
   word: W-189
-- commitment: 49071333f56bb6644d84f471d6ebff93eb9bf49f472012135a2d70c80aef61f6
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: name
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p200 Словничок#5
   match: dictionary
+  meaning: name
   method: ohoiko_reference
   word: W-190
-- commitment: 78f31915ac7b798a96bcb1fe36579d374e8229db6111e228dca94f106485bcf9
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: viburnum
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p200 Словничок#6
   match: dictionary
+  meaning: viburnum
   method: ohoiko_reference
   word: W-191
-- commitment: 32a60e53395e9562cf3ebd989451c07d0b2d9a2c288558fcfa1752f249b685e0
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: stork
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p200 Словничок#7
   match: dictionary
+  meaning: stork
   method: ohoiko_reference
   word: W-192
-- commitment: 890113e8850610a6bcfbad605f2068f5d96f6466c5d7c1a13e064d6bd10a6d1d
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: Ukrainian Easter egg
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p200 Словничок#11
   match: book
+  meaning: Ukrainian Easter egg
   method: ohoiko_reference
   word: W-193
-- commitment: 9e4c854b52ff5131dc3d31b268bf80605acee7ee0a1e1312fcc1d671113895fa
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: flag
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p200 Словничок#12
   match: dictionary
+  meaning: flag
   method: ohoiko_reference
   word: W-194
-- commitment: f3c9e15ae7cefcaaf1cb2ad4eb6fb40b3dec39ab57674224e7dcbba74ee0efb4
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: Canada
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p200 Словничок#35
   match: dictionary
+  meaning: Canada
   method: ohoiko_reference
   word: W-195
-- commitment: c1f7d33d837b3e547223027c5cf89a80fc062890197e893bd79bf2d48744bffe
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: language
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p200 Словничок#51
   match: dictionary
+  meaning: language
   method: ohoiko_reference
   word: W-196
-- commitment: 2ac2c1a89de8e7589729555d0bb4ba2ee499728e5a53de506c2c7162baa6407f
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: Poland
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p200 Словничок#55
   match: dictionary
+  meaning: Poland
   method: ohoiko_reference
   word: W-197
-- commitment: adbad0ed8dc3b2a57c552bb7bf69d1cd1122643d4c0c1fcbd59c6fe4275a2764
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: Ukrainian
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p200 Словничок#70
   match: book
+  meaning: Ukrainian
   method: ohoiko_reference
   word: W-198
-- commitment: a9ee5889f447fda56aa15295ca3003a0fe4824364e1b50cde616705a94736d44
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: Ukrainian
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p200 Словничок#71
   match: book
+  meaning: Ukrainian
   method: ohoiko_reference
   word: W-199
-- commitment: f9327fc6e67df746f9d954bf6c52e0df06645c5c281de31d885055b2bdb151ef
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: evening
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p201 Словничок#96
   match: dictionary
+  meaning: evening
   method: ohoiko_reference
   word: W-200
-- commitment: e22db1457eb0863976435ee79634c7b894be73f782d769f565f44d335957cd62
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: smoke
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p201 Словничок#103
   match: dictionary
+  meaning: smoke
   method: ohoiko_reference
   word: W-201
-- commitment: d2892f080eddd238ecfd9f00d199f83b55aaea87abf47ebae86ae38da18ed702
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: child
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p201 Словничок#104
   match: dictionary
+  meaning: child
   method: ohoiko_reference
   word: W-202
-- commitment: ba47c4ad0b8405959e758403893e69ea117bcd3a47c3d667af568a8b086d5a71
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: cat
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p201 Словничок#118
   match: dictionary
+  meaning: cat
   method: ohoiko_reference
   word: W-203
-- commitment: 27773811a9c0a89e7eb761c49b24a54e95cedcee9eeac7efcc640b8866042437
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: book
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p201 Словничок#119
   match: dictionary
+  meaning: book
   method: ohoiko_reference
   word: W-204
-- commitment: 5e271a62a5d458404f4f54614237ee50694c81cb105dc8ebd7e1688e0f97dcae
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: family
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p201 Словничок#144
   match: dictionary
+  meaning: family
   method: ohoiko_reference
   word: W-205
-- commitment: 8bcb5c93b03b5f8eefd600dc8b475757be11dd4fed48fcb405c038fcb21a0afc
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: sister
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p201 Словничок#146
   match: dictionary
+  meaning: sister
   method: ohoiko_reference
   word: W-206
-- commitment: cbc4b0bcb963276b335e0c4b89ab13a63a52e47a14d76ff0bbe26a9d40ca1b22
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: phone
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p201 Словничок#154
   match: book
+  meaning: phone
   method: ohoiko_reference
   word: W-207
-- commitment: 38fda8c17525c8d7ffab18ece41766b336d4273b3be0bbf07d0660a4e73f60a6
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: closet
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p201 Словничок#164
   match: dictionary
+  meaning: closet
   method: ohoiko_reference
   word: W-208
-- commitment: 0ed9565d8545191ac7542d94b9d255abe1a4b9c5b2bb3815ed44741b932b8ea2
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: computer
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p201 Словничок#186
   match: dictionary
+  meaning: computer
   method: ohoiko_reference
   word: W-209
-- commitment: 36e79428d91ef2618d9d985e954ea7e5bd0e36b3ea33d5159c94108e2a2eaeb1
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: backpack
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p202 Словничок#209
   match: dictionary
+  meaning: backpack
   method: ohoiko_reference
   word: W-211
-- commitment: f79077eb8f471fe9c660c721000717916ea0a484bcbfd99db8911d55fb555cf6
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: France
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p202 Словничок#217
   match: dictionary
+  meaning: France
   method: ohoiko_reference
   word: W-212
-- commitment: 6eecff2867a1570682dfb181697946412bd0812fbb168e68cfa657ae852ae817
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: lawyer
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p202 Словничок#221
   match: dictionary
+  meaning: lawyer
   method: ohoiko_reference
   word: W-213
-- commitment: 7caa5c368a8efcae7eb5816a6a0fe6312d8ee9216ea78b76ca72aa80fd4fe664
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: lawyer
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p202 Словничок#222
   match: dictionary
+  meaning: lawyer
   method: ohoiko_reference
   word: W-214
-- commitment: c981f2e064a996052f79aa2e4105adab5682ce812a1fc1f42738e90553ef4096
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: soup
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p202 Словничок#223
   match: dictionary
+  meaning: soup, broth
   method: ohoiko_reference
   word: W-215
-- commitment: 2dc2c07062d765b8f7d92c9f2ba40c538ecee6edc6bb75db97a9f83c8c51902b
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: button
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p202 Словничок#239
   match: dictionary
+  meaning: button
   method: ohoiko_reference
   word: W-216
-- commitment: 8e62ebc18b04ae489a8ef2336fbb3cd07894b21f4e9ba2519fe75ee6f523db97
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: bell
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p202 Словничок#246
   match: dictionary
+  meaning: bell
   method: ohoiko_reference
   word: W-217
-- commitment: 1cb7eabfb7ebd7392640abbe600e8cbc8a6f1977010c11c12bc51bbf0cf7215b
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: mirror
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p202 Словничок#249
   match: dictionary
+  meaning: mirror
   method: ohoiko_reference
   word: W-218
-- commitment: 428d55692c9d9acd6f986b94d7ba607766f3cadb043b6b0cb0836d7beb201aa5
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: beetle
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p202 Словничок#253
   match: dictionary
+  meaning: bug, beetle
   method: ohoiko_reference
   word: W-219
-- commitment: f0104ec5f2fc087f0cd1705666d301e7c949085eb27ee033613a4d622c74f162
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: night
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p202 Словничок#262
   match: dictionary
+  meaning: night
   method: ohoiko_reference
   word: W-220
-- commitment: 5be1628c56a71a8f420af42d11ea78247d1194f1e937f4683d40c4fda246fc90
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: pen
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p202 Словничок#268
   match: dictionary
+  meaning: pen
   method: ohoiko_reference
   word: W-221
-- commitment: f0aff688218bf84d7ac8064d24d131ec3cd5c9f97ff88ac347ecd1e915f406ce
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: father
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p202 Словничок#282
   match: dictionary
+  meaning: father
   method: ohoiko_reference
   word: W-222
-- commitment: 77a1e343ec2cccfadcee08edd91e662b6821788d3542999b91c027e17810454a
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: bubble
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p202 Словничок#287
   match: dictionary
+  meaning: bubble
   method: ohoiko_reference
   word: W-223
-- commitment: 8d4dda248eb234c7b295e2f633546029a3b4d7853e12ae40b70cf542f9416645
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: lamp
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p202 Словничок#297
   match: dictionary
+  meaning: lamp
   method: ohoiko_reference
   word: W-224
-- commitment: 1bfaaf66b3e371b2f1113586881308e294cd53d6b3e4fea4984788ddc143532a
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: table
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p202 Словничок#318
   match: dictionary
+  meaning: table
   method: ohoiko_reference
   word: W-225
-- commitment: fb9660c79fdca4b3b3c5ea8c269841a3b47e0c48c1610238adcf73807ff1d762
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: student
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p202 Словничок#320
   match: dictionary
+  meaning: student
   method: ohoiko_reference
   word: W-226
-- commitment: cd88cefa60d8565d5729100b68a6ba0ff74d8659350b163bf0c8dea997350cb4
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: student
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p202 Словничок#321
   match: dictionary
+  meaning: student
   method: ohoiko_reference
   word: W-227
-- commitment: daf63b4d88e2006ffdfe0e9ca876bdb77b30ac31b546876a0a70d7ac657521c8
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: wallet
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p203 Словничок#344
   match: dictionary
+  meaning: wallet
   method: ohoiko_reference
   word: W-228
-- commitment: d0e1e2904590cf611c1c33614ab398e0451e6c9f379eaa2a70ae125b559f4e1d
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: daughter
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p203 Словничок#356
   match: dictionary
+  meaning: daughter
   method: ohoiko_reference
   word: W-229
-- commitment: 83b5a3fbea0748e0931ee27314640b3da2da813a5e593f756a38bccc7dd440f2
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: pencil
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p203 Словничок#373
   match: dictionary
+  meaning: pencil
   method: ohoiko_reference
   word: W-230
-- commitment: 13852b603ec305e6b38d614af8678a126d1fc1c3a9fe01f746c8a6f815d6b306
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: chair
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p203 Словничок#387
   match: dictionary
+  meaning: chair
   method: ohoiko_reference
   word: W-231
-- commitment: ddaad6ecbf10c0d718104bf41ba981e3c35a516e66851495d0effee96e471240
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: his
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p203 Словничок#410
   match: dictionary
+  meaning: his
   method: ohoiko_reference
   word: W-232
-- commitment: f2bfd290414b6dd6fd80e6cf22bb7cfbb64392fc70d9520fa46776d4f6e563b0
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: man
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p204 Словничок#466
   match: dictionary
+  meaning: man
   method: ohoiko_reference
   word: W-233
-- commitment: f3b0e288ad29c28d396e91081b2fd3a80678d2c7c52c1ec81bf7dc5519114996
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: grandmother
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p204 Словничок#525
   match: dictionary
+  meaning: grandmother
   method: ohoiko_reference
   word: W-234
-- commitment: c50a8fd6b8e0a657bc272a7cbde31e3a7a759421aadb51222618a10d1c58a5e9
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: grandfather
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p204 Словничок#528
   match: dictionary
+  meaning: grandfather
   method: ohoiko_reference
   word: W-235
-- commitment: 99d640f119ba0d8f5de8bcacbcc3acd752790192132307317d320e54851bbe7c
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: good
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p204 Словничок#529
   match: book
+  meaning: good
   method: ohoiko_reference
   word: W-236
-- commitment: 53858c0c0f14e389ec3a0e707210117fa9afcb47fda1991d7b4e489c48bec687
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: morning
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p204 Словничок#546
   match: dictionary
+  meaning: morning
   method: ohoiko_reference
   word: W-237
-- commitment: 76ee783d71a376f4a22b90a7550451436fd078f78b297e38218391ee5a77126a
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: great
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p204 Словничок#551
   match: book
+  meaning: great
   method: ohoiko_reference
   word: W-238
-- commitment: 3a5a0cd0319a3a91d4e385d9599fc9820740cfd55467004957a16a0eb685d68e
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: brother
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p205 Словничок#556
   match: dictionary
+  meaning: brother
   method: ohoiko_reference
   word: W-239
-- commitment: fc412b496ddebe9c2e9a6ce5b52ea8bc220e37bb0e98b2b508b3843fc1abed15
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: wife
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p205 Словничок#561
   match: dictionary
+  meaning: wife
   method: ohoiko_reference
   word: W-240
-- commitment: 3cf4483e4f1eeff067f7ef2c2189cd14e0b8e7ce9f1764782fce6d1ab95154fd
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: book
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p205 Словничок#564
   match: dictionary
+  meaning: book
   method: ohoiko_reference
   word: W-241
-- commitment: 2ea3b408e9ec110c987ac445201b638b95ccb7a8fa4c3722b16fc4dc867cdae2
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: mace
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p205 Словничок#574
   match: dictionary
+  meaning: mace
   method: ohoiko_reference
   word: W-242
-- commitment: 6b7126356581af7e2ccb4214e8a1623b01563b577b6c84626501e56cef6767a7
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: university teacher
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p205 Словничок#622
   match: book
+  meaning: university teacher
   method: ohoiko_reference
   word: W-243
-- commitment: 4fc3aba1652e98418cc6bd16ec5d901d83b9df62d06b38fca2f9e7bb851b9929
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: university teacher
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p205 Словничок#623
   match: book
+  meaning: university teacher
   method: ohoiko_reference
   word: W-244
-- commitment: 4d415b30c2390ac71c4d28fa1f311c711d178c04e951d6fb201d393ea40c047b
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: doctor
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p205 Словничок#632
   match: dictionary
+  meaning: doctor
   method: ohoiko_reference
   word: W-245
-- commitment: 8629de21f05e79bae95c00cb6220df8074d3ee9dbcf0d3021befd99913833314
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: doctor
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p205 Словничок#633
   match: book
+  meaning: doctor
   method: ohoiko_reference
   word: W-246
-- commitment: 6cf30c2653759e59804382496b16203959f66b8b860e1f421d97da27674435a3
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: dog
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p205 Словничок#653
   match: dictionary
+  meaning: dog
   method: ohoiko_reference
   word: W-247
-- commitment: f01de4ca0e716f477aa405e7ff591a76715bff460bd8d4c3998f643edc9d9323
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: bed
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p206 Словничок#681
   match: dictionary
+  meaning: bed
   method: ohoiko_reference
   word: W-248
-- commitment: d70a370f6d2c6bf657b5115f139b44e1c1be73f842382fe11b2ae1fd1fd39a5a
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: paper
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p207 Словничок#811
   match: dictionary
+  meaning: paper
   method: ohoiko_reference
   word: W-249
-- commitment: 07677948785601da0099e791777b0aa34bc1aa9a1e25784ebd9e5244afbc725d
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: sleep
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p207 Словничок#817
   match: dictionary
+  meaning: sleep
   method: ohoiko_reference
   word: W-250
-- commitment: 37e2ea87d742031a5766a96925d59e5f11e36cc21a83845bb6dd424f02bee58f
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: window
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p207 Словничок#875
   match: dictionary
+  meaning: window
   method: ohoiko_reference
   word: W-251
-- commitment: 082b4ee222949273a395ae901a5c21157b38750824035fff4a155e8e7de55803
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: textbook
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p207 Словничок#886
   match: dictionary
+  meaning: textbook
   method: ohoiko_reference
   word: W-252
-- commitment: f92b72ec75825cde237ab6b5b2b3f5cb71c178b75d0d7f1c80274b794d176f40
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: oak
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p208 Словничок#943
   match: dictionary
+  meaning: oak
   method: ohoiko_reference
   word: W-253
-- commitment: 7d5222a556bdf68e73ee9096d24256027d18147d62b68f5b87db9b03e843d723
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: sofa
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p210 Словничок#1116
   match: dictionary
+  meaning: sofa
   method: ohoiko_reference
   word: W-254
-- commitment: 3fe5bea435e524d2fb4801d1f8aee2ecabd19455fd3b9f389f2ff55e5d3669ae
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: notebook
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p210 Словничок#1117
   match: dictionary
+  meaning: notebook
   method: ohoiko_reference
   word: W-255
-- commitment: 79be094efc75855b50b2fb5d5aff15a6293381c42edb62bbf1036bc5cd1652c2
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: dictionary
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p210 Словничок#1183
   match: dictionary
+  meaning: dictionary
   method: ohoiko_reference
   word: W-256
-- commitment: 03787ad595b029a1823149b6ab4ac3eb667212ce1ab946cf8c31233b0e52e183
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: board
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p215 Словничок#1688
   match: dictionary
+  meaning: board
   method: ohoiko_reference
   word: W-257
-- commitment: 9986f358bcf9e7dc4447961d2cfc9a0335085aa96f9eb19444be122139a38da7
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: inconvenience
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p216 Словничок#1739
   match: dictionary
+  meaning: inconvenience
   method: ohoiko_reference
   word: W-258
-- commitment: f9c582114cbbbdb1f3c9284215853d10fe71a0cad551888f99ae5ae49b2de53b
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: to forgive
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p217 Додаток#1775
   match: dictionary
+  meaning: to forgive
   method: ohoiko_reference
   word: W-263
-- commitment: df9600ad1ed194cf41df09fbf23fcf7a5c5daf27e46b167f85100ad4247ee5fe
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: to thank
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p218 Додаток#1820
   match: dictionary
+  meaning: to thank
   method: ohoiko_reference
   word: W-264
-- commitment: 0a1b9f09fc2887b8138abfb9e19c2b993472c7a2486a20f3ab02f862f87aabaf
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: to visit
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p212 Словничок#1424
   match: dictionary
+  meaning: to be, to visit
   method: ohoiko_reference
   word: W-265
-- commitment: e14a623f221820b1fc814e88324cdc6b4e61bef397138e7c6aaa2d72306533aa
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: to greet
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p211 Словничок#1317
   match: dictionary
+  meaning: to greet, to congratulate
   method: ohoiko_reference
   word: W-266
-- commitment: f83ac85a3046d46802b18c648791359672316d56bac8255f8a574ec7c522acb5
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: to be
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p217 Додаток#1764
   match: dictionary
+  meaning: to be
   method: ohoiko_reference
   word: W-267
-- commitment: 627efdd959282d34a6de35aa89db301492fb97b950dbd9175228876766cf7332
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: new
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p207 Словничок#905
   match: dictionary
+  meaning: new
   method: ohoiko_reference
   word: W-275
-- commitment: f50aa575d500370f7cdd5f3775cafbc6c0da8e3ff3a16c2064258048edc318e1
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: very
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p204 Словничок#482
   match: dictionary
+  meaning: very
   method: ohoiko_reference
   word: W-276
-- commitment: 47ebf463968ba1c8a7964dc5ed2c3a0ddc133757531b2ecef3365fced7e4eb6e
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: nice
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p205 Словничок#649
   match: dictionary
+  meaning: nice
   method: ohoiko_reference
   word: W-277
-- commitment: b28d8e36bfc51355b74524c0b8af8cf85e13b67fcbf0c449eeb2dbf0f334b95e
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: her
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p201 Словничок#176
   match: dictionary
+  meaning: her
   method: ohoiko_reference
   word: W-278
-- commitment: e36804f8dda7bd9ae1ef18d02c700eb3519c2c5f0c2353126df3c20c2ce0476b
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: to give
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p218 Додаток#1809
   match: dictionary
+  meaning: to give
   method: ohoiko_reference
   word: W-282
-- commitment: 8a6caeb8ad80ea4bbe502389878e62adf37446de9de777e3aaac16408aa03f32
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: five
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p201 Словничок#198
   match: dictionary
+  meaning: five
   method: ohoiko_reference
   word: W-283
-- commitment: c2cc4556915f06ed9bb42ab507284b7fa85f646c6e82e983088d92264b611555
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: 'yes'
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p204 Словничок#547
   match: book
+  meaning: 'yes'
   method: ohoiko_reference
   word: W-285
-- commitment: 3c5f12fe2ea6d2ee071026c11e1235c64dd05e476a6c919f4e911096df9f4b3a
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: this
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p202 Словничок#218
   match: dictionary
+  meaning: this
   method: ohoiko_reference
   word: W-286
 - atom_index: 0
@@ -1325,20 +1325,20 @@ bindings:
   span_index: 0
   table: dmklinger_uk_en
   word: W-306
-- commitment: 24ada36b76a3e5cf39e6914c1af2a9fd0cd2e9405e734788212b9e1c6d7cb03e
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: Kyiv
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p200 Словничок#40
   match: book
+  meaning: Kyiv
   method: ohoiko_reference
   word: W-310
-- commitment: 78917c420c05c49d01a1175da304017283b11eb03c479af8e7477893ccdc28d5
+- credit: Anna Ohoiko, Oho! Ukrainian Grammar & Workbook A1
   gloss: Ukrainian
   inventory: registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml
-  key_id: a1-book-1
   locator: p200 Словничок#72
   match: dictionary
+  meaning: Ukrainian
   method: ohoiko_reference
   word: W-311
 bindings_schema: 1

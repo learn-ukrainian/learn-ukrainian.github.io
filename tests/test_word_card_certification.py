@@ -4,14 +4,22 @@ from __future__ import annotations
 
 import copy
 import json
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
 
 from scripts.atlas import word_card_certification as cert
 from scripts.atlas import word_card_golden_set as gold
+from scripts.projects.open_model_data.word_cards import dataset_projection
 from tests.test_word_card_golden_set import write
-from tests.word_card_certification_fixtures import CertificationFixture, certification_fixture  # noqa: F401
+from tests.word_card_certification_fixtures import (
+    CertificationFixture,
+    approve_synthetic_range,
+    certification_fixture,  # noqa: F401
+)
 
 
 @pytest.fixture
@@ -19,6 +27,59 @@ def packet(tmp_path, certification):
     root = tmp_path / "phase5"
     root.mkdir()
     return CertificationFixture(root, certification)
+
+
+def test_certification_fingerprint_includes_exact_replay_import_closure():
+    """Defect class: the certification fingerprint omits code the replay runs."""
+    measured = subprocess.check_output(
+        [sys.executable, "-I", "-B", "-c", """
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, sys.argv[1])
+import scripts.atlas.word_card_certification
+import scripts.atlas.word_card_assembly
+import scripts.atlas.word_card_assertion_check
+import scripts.atlas.a1_slice3_inputs
+import scripts.atlas.a1_slice4_inputs
+import scripts.atlas.a1_slice5_inputs
+import scripts.atlas.a1_slice6_inputs
+import scripts.atlas.word_card_human_audit
+import scripts.atlas.word_card_universe
+import scripts.projects.open_model_data.word_cards.dataset_projection
+import scripts.review.receipts.outcomes
+import lu_machinery.agent_runtime.adapters.agy
+import lu_machinery.review.record_cf_verdict
+from lu_machinery.common.repo_root import machinery_root
+from lu_machinery.dispatcher.providers import agy
+
+# Exercise the lazy validator used for original50 attestation.
+agy.identity_failure("fixture-unknown", None)
+checkout = Path(sys.argv[1])
+runtime = Path(sys.prefix).resolve()
+paths = set()
+for module in tuple(sys.modules.values()):
+    origin = getattr(module, "__file__", None)
+    if origin is not None:
+        path = Path(origin).resolve()
+        if path.is_relative_to(machinery_root()) or path.is_relative_to(checkout) and not path.is_relative_to(runtime):
+            paths.add(str(path))
+print(json.dumps(sorted(paths)))
+""", str(cert.PROJECT_ROOT)],
+        text=True,
+        timeout=30,
+    )
+    expected = set(map(Path, json.loads(measured)))
+    assert cert.PROJECT_ROOT / "scripts/wiki/sum20_official.py" in expected
+    assert cert.PROJECT_ROOT / "scripts/atlas/a1_card_projection.py" not in expected
+    assert cert.PROJECT_ROOT / "scripts/atlas/a1_card_examples.py" not in expected
+    assert set(cert.replay_implementation_paths()) == expected
+    authority = cert.CertificationAuthority()
+    assert authority.replay_implementation == authority.fingerprint((
+        *expected, cert.PROJECT_ROOT / "uv.lock", cert.PROJECT_ROOT / ".python-version",
+        cert.PROJECT_ROOT / "scripts/config/vesum_source.lock.json",
+    ))
 
 
 def _native50_engine_shape(tmp_path):
@@ -295,6 +356,16 @@ def test_exact_artifact_changes_invalidate_receipt(packet, fault, monkeypatch):
         path.write_bytes(b"{}")
     with pytest.raises((ValueError, KeyError)):
         cert.verify_certification_receipt(ref, packet.root)
+    if fault in {"parser", "overlay", "suppression"}:
+        card, _, current = approve_synthetic_range(packet, monkeypatch)
+        if fault == "parser":
+            packet.authority.code.write_text("changed parser again after range certification")
+        else:
+            path = current["overlay" if fault == "overlay" else "suppressions"]
+            original = json.loads(path.read_bytes())
+            write(path, {**original, "entries": ["new removal authority"]})
+        with pytest.raises(cert.UncertifiedCardRefusal):
+            cert.load_certified_card_for_export(card)
 
 
 @pytest.mark.parametrize("fault", ["case", "item", "evaluator", "facet", "claim", "card-hash", "spec-hash", "inspection",
@@ -454,7 +525,7 @@ def test_failed_summary_retains_material_finding_counts(packet):
     assert summary["finding_codes"] == {"wrong_identity": 1}
 
 
-def test_receipt_cannot_unlock_an_unevaluated_card(packet):
+def test_receipt_cannot_unlock_an_unevaluated_card(packet, monkeypatch):
     packet.approve()
     other = copy.deepcopy(packet.card)
     other["card_id"] = "wc_abcdef012345"
@@ -463,6 +534,26 @@ def test_receipt_cannot_unlock_an_unevaluated_card(packet):
     write(packet.authority.ledger_path, packet.authority.ledger)
     with pytest.raises(cert.UncertifiedCardRefusal, match="outside exact-artifact"):
         cert.load_certified_card_for_export(other)
+
+    card, approval, _ = approve_synthetic_range(packet, monkeypatch)
+    assert card["card_id"] not in {row["card_id"] for row in packet.authority.ledger["approved_reviews"]}
+    assert cert.load_certified_card_for_export(card) == card
+    release = dataset_projection.create_release([card], release_version="v0.1.0-fixture")
+    row = json.loads(release.dataset)
+    assert row["status"] == "CERTIFIED" and row["card_id"] == card["card_id"]
+    assert [field["citation"]["source_id"] for field in row["fields"]] == ["sum20"]
+    with pytest.raises(cert.UncertifiedCardRefusal, match="inapplicable range approval"):
+        cert.load_certified_card_for_export(card, required_approval="site")
+    other = {**card, "card_id": "wc_abcdefg01234"}
+    with pytest.raises(cert.UncertifiedCardRefusal, match="outside exact range"):
+        cert.load_certified_card_for_export(other)
+    changed = {**card, "build": {**card["build"], "card_version": "cv_" + "0" * 24}}
+    with pytest.raises(cert.UncertifiedCardRefusal, match="outside exact range"):
+        cert.load_certified_card_for_export(changed)
+    approval["status"] = "withdrawn"
+    write(packet.authority.ledger_path, packet.authority.ledger)
+    with pytest.raises(cert.UncertifiedCardRefusal, match="withdrawn"):
+        cert.load_certified_card_for_export(card)
 
 
 @pytest.mark.parametrize("fault", ["duplicate-item", "duplicate-facet", "duplicate-case", "missing-gold-field",
@@ -568,21 +659,26 @@ def test_receipt_replay_is_type_exact(packet, replacement):
         cert.certification_summary(ref, packet.root)
 
 
+def _cli_spec(frozen):
+    """A schema-valid code-first spec whose non-nullable inputs are all absent."""
+    absent = {"path": "absent.json", "sha256": "a" * 64}
+    return {"schema_version": "word-card-certification-spec.v2", "frozen": frozen,
+            "author": {"id": "author", "family": "family-a"},
+            "batches": [{"batch": "slice2", "assembly": absent, "sources": {**absent, "path": "sources.json"}}],
+            "original50_receipt": None, "complete_data_receipt": None, "mechanics_receipt": None,
+            "original50_selection": {**absent, "path": "selection.json"},
+            "original50_input": {**absent, "path": "input.json"}, "removal_snapshots": None}
+
+
 def test_certification_cli_refuses_repository_output_and_stale_or_missing_inputs_without_writing(
         certification, tmp_path, capsys):
     """Defect class: the CLI writes a private receipt into a repository checkout, or writes one (or exits 0)
     when the frozen fingerprint is stale or a non-nullable input is absent."""
     authority = cert.CertificationAuthority()
     steward = tmp_path / "steward"
-    absent = {"path": "absent.json", "sha256": "a" * 64}
-    current = {"implementation_sha256": authority.implementation, "rules_sha256": authority.rules,
+    current = {"implementation_sha256": authority.replay_implementation, "rules_sha256": authority.rules,
                "inputs_sha256": "c" * 64}
-    spec = {"schema_version": "word-card-certification-spec.v2", "frozen": current,
-            "author": {"id": "author", "family": "family-a"},
-            "batches": [{"batch": "slice2", "assembly": absent, "sources": {**absent, "path": "sources.json"}}],
-            "original50_receipt": None, "complete_data_receipt": None, "mechanics_receipt": None,
-            "original50_selection": {**absent, "path": "selection.json"},
-            "original50_input": {**absent, "path": "input.json"}, "removal_snapshots": None}
+    spec = _cli_spec(current)
     missing = ["missing non-nullable input " + name for name in (
         "batches[slice2].assembly", "batches[slice2].sources", "original50_selection", "original50_input")]
 
@@ -601,3 +697,49 @@ def test_certification_cli_refuses_repository_output_and_stale_or_missing_inputs
     err = run(stale, steward / "receipt.json")
     assert "frozen.implementation_sha256 does not match" in err and "frozen.rules_sha256 does not match" in err
     assert all(line in err for line in missing)
+
+
+# Runs the real command in its own process, so Python's exit-time flush of a failed stdout counts. Only the
+# evaluation is replaced, by a stub that returns the requested status.
+_PRINT_FAILURE_CHILD = """
+import sys
+from scripts.atlas import word_card_certification as cert
+status, failure, *argv = sys.argv[1:]
+cert._code_first_preflight = lambda spec, base: []
+cert.evaluate_certification = lambda *args: {"status": status}
+
+
+def summary(ref, base):
+    if failure == "write_error":
+        sys.stdout.close()  # Closed just before the rename, so the summary print raises ValueError.
+    return {"status": status}
+
+
+cert.certification_summary = summary
+raise SystemExit(cert.main(argv))
+"""
+
+
+@pytest.mark.parametrize("status, code", [("CERTIFIED", 0), ("HELD", 3)])
+@pytest.mark.parametrize("failure", ["broken_pipe", "write_error"])
+def test_certification_cli_keeps_receipt_exit_code_when_summary_print_fails(tmp_path, failure, status, code):
+    """Defect class: post-rename print failure misreports the receipt (exit 120 or 1 while a receipt exists)."""
+    spec = _cli_spec({key: "a" * 64 for key in ("implementation_sha256", "rules_sha256", "inputs_sha256")})
+    pin = write(tmp_path / "steward" / "spec.json", spec)["sha256"]
+    output = tmp_path / "steward" / "receipt.json"
+    argv = [sys.executable, "-c", _PRINT_FAILURE_CHILD, status, failure,
+            "--spec", str(tmp_path / "steward" / "spec.json"), "--spec-sha256", pin, "--output", str(output)]
+    read_end, write_end = os.pipe()
+    if failure == "broken_pipe":
+        os.close(read_end)  # Nothing will read, so the summary write fails with EPIPE.
+    try:
+        result = subprocess.run(argv, cwd=cert.PROJECT_ROOT, stdout=write_end, stderr=subprocess.PIPE, text=True,
+                                timeout=120, check=False)
+    finally:
+        os.close(write_end)
+        if failure != "broken_pipe":
+            os.close(read_end)
+    assert result.returncode == code, result.stderr
+    assert f"CERTIFICATION_SUMMARY_NOT_PRINTED: the {status} receipt was written" in result.stderr
+    assert json.loads(output.read_text()) == {"status": status}
+    assert not list(output.parent.glob(".*.pending"))

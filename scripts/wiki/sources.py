@@ -7,12 +7,106 @@ compilation into wiki articles.
 
 import json
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from pathlib import Path
 
 import yaml
 
 from .config import CURRICULUM_DIR, LITERARY_DIR, PROJECT_ROOT, TEXTBOOK_CHUNKS_DIR
+
+_KEBAB_NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+
+
+def core_a1_refusal_for(names: Iterable[str], *, tool: str) -> str | None:
+    """Return the shared core-A1 refusal when any directory name is core A1, else None (#10171).
+
+    ``names`` are directory names of a resolved path (``dir_names_below``) or of
+    a wiki domain. Each lowercase kebab-case name goes through V7's
+    ``core_a1_refusal``, so ``a1`` and manifest aliases of it such as ``a1-v1``
+    are refused with the same message. Other names (``.reviews``, ``_archive``,
+    ``l2-uk-en``, seminar tracks) are not levels and pass. Track and slug
+    arguments use ``core_a1_track_refusal`` instead, which refuses non-kebab input.
+    """
+    from scripts.build.v7_build import core_a1_refusal
+
+    for name in names:
+        name = str(name).lower()
+        if _KEBAB_NAME.fullmatch(name):
+            refusal = core_a1_refusal(name, "all", tool=tool)
+            if refusal is not None:
+                return refusal
+    return None
+
+
+def core_a1_track_refusal(track: str, *, tool: str, slug: str = "all") -> str | None:
+    """Return the shared refusal for a track (and slug) argument, else None (#10171).
+
+    This is V7's ``core_a1_refusal`` unchanged: core A1 and its aliases are refused,
+    and so is any track or slug that is not plain kebab-case (``a1/``, ``./a1``,
+    ``a2/../a1``, a slug of ``../a1/x``), because the readers join both into paths.
+    """
+    from scripts.build.v7_build import core_a1_refusal
+
+    refusal: str | None = core_a1_refusal(str(track), str(slug), tool=tool)
+    return refusal
+
+
+def dir_names_below(path: Path, root: Path) -> tuple[str, ...]:
+    """Directory names of ``path`` below ``root``, or below the last part named like ``root``.
+
+    The second form covers the same tree in another checkout (a worktree
+    reading the primary checkout's ``wiki/`` or ``curriculum/l2-uk-en/``).
+    Paths outside both forms have no names to check.
+    """
+    resolved = Path(path).resolve()
+    try:
+        return resolved.relative_to(root.resolve()).parts[:-1]
+    except ValueError:
+        pass
+    parts = resolved.parts[:-1]
+    anchors = [index for index, part in enumerate(parts) if part == root.name]
+    return parts[anchors[-1] + 1 :] if anchors else ()
+
+
+class CoreA1Refused(ValueError):
+    """A wiki or retrieval tool was asked to read retired core A1 input (#10171)."""
+
+
+if __name__ != "scripts.wiki.sources":
+    # With scripts/ on sys.path this file also loads as ``wiki.sources``. Both copies
+    # share the canonical class, so ``except CoreA1Refused`` matches either copy's refusal.
+    try:
+        from scripts.wiki import sources as _canonical_sources
+    except ImportError:  # the repository root is not importable, so this copy is the only one
+        pass
+    else:
+        CoreA1Refused = _canonical_sources.CoreA1Refused  # type: ignore[misc]
+
+
+def require_non_core_a1(
+    *,
+    tool: str,
+    tracks: Iterable[str] = (),
+    slug: str = "all",
+    paths: Iterable[Path] = (),
+    root: Path = CURRICULUM_DIR,
+    names: Iterable[str] = (),
+) -> None:
+    """Raise ``CoreA1Refused`` with the shared refusal when any input is core A1 (#10171).
+
+    ``tracks`` (with ``slug``) are arguments and are checked strictly
+    (``core_a1_track_refusal``); ``paths`` are resolved and checked by their
+    directory names below ``root``; ``names`` are directory names already split.
+    """
+    refusal = next(
+        (found for track in tracks if (found := core_a1_track_refusal(track, tool=tool, slug=slug))),
+        None,
+    )
+    if refusal is None:
+        dir_names = [*names, *(name for path in paths for name in dir_names_below(path, root))]
+        refusal = core_a1_refusal_for(dir_names, tool=tool)
+    if refusal is not None:
+        raise CoreA1Refused(refusal)
 
 LITERARY_LANGUAGE_PERIODS = ("modern", "middle_ukrainian", "old_east_slavic")
 _LANGUAGE_PERIOD_ALIASES = {
@@ -207,8 +301,10 @@ def list_textbook_sources(*, grades: list[int] | None = None,
 def load_discovery(track: str, slug: str) -> dict | None:
     """Load a single discovery file for a track module.
 
-    Returns the parsed YAML or None if not found.
+    Returns the parsed YAML or None if not found. Core A1 is refused, existing
+    discovery files included: they derive from the retired ``plans/a1`` (#10171).
     """
+    require_non_core_a1(tool="wiki_sources", tracks=[track], slug=slug)
     path = CURRICULUM_DIR / track / "discovery" / f"{slug}.yaml"
     if not path.exists():
         return None
@@ -259,8 +355,9 @@ def list_discovery_slugs(track: str) -> list[str]:
     later-added plans (bio-181..310), not just the slugs that happened to have
     a discovery file at seed time. ``list_discovery_slugs_readonly`` provides
     the same reconciled view without the on-disk side effect for callers that
-    must not write.
+    must not write. Core A1 is refused: its plans are retired (#10171).
     """
+    require_non_core_a1(tool="wiki_sources", tracks=[track])
     discovery_dir = CURRICULUM_DIR / track / "discovery"
 
     plan_files = _plan_files(track)
@@ -279,8 +376,14 @@ def _auto_generate_discovery(
     """Generate discovery files from plan data when none exist.
 
     Extracts keywords from plan title, section names, objectives,
-    and vocabulary hints to create minimal discovery files.
+    and vocabulary hints to create minimal discovery files. Core A1 is refused (#10171):
+    the track, any plan file in a core-A1 directory and a core-A1 target directory.
     """
+    require_non_core_a1(
+        tool="wiki_sources",
+        tracks=[track],
+        paths=[*map(Path, plan_files), discovery_dir / "target.yaml"],  # a file inside the target
+    )
     from datetime import UTC, datetime
 
     from pipeline.vocab_helpers import extract_vocab_words

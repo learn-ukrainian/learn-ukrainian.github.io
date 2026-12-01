@@ -92,45 +92,34 @@
     "@types/better-sqlite3": "^9.6.0",
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^26.6.6",
-    "@typescript-eslint/eslint-plugin": "^8.72.2",
-    "@typescript-eslint/parser": "^8.72.2",
     "c8": "^12.0.0",
-    "eslint": "^10.14.0",
+    "eslint": "^10.15.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-jsdoc": "^65.4.8",
     "eslint-plugin-prettier": "^5.5.7",
     "js-yaml": "^4.3.2",
-    "markdownlint-cli2": "^0.24.0",
-    "picomatch": "file:site/vendor/picomatch/learn-ukrainian-picomatch-4.0.7-lu.1.tgz",
+    "markdownlint-cli2": "^0.24.2",
     "prettier": "^3.10.1",
-    "puppeteer": "^25.17.0",
+    "puppeteer": "^25.18.1",
     "ts-node": "^10.9.2",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.72.2",
+    "typescript-eslint": "^8.73.0",
     "yaml-language-server": "^2.0.0"
   },
   "dependencies": {
     "better-sqlite3": "^13.2.0"
   },
   "overrides": {
-    "uuid": "11.1.1",
-    "js-yaml": "^4.3.2",
-    "brace-expansion@1": "1.1.21",
-    "brace-expansion@2": "2.1.7",
-    "markdown-it": "^14.3.1",
-    "adm-zip": "0.6.0",
     "katex": "0.18.2",
-    "re2js": "2.8.7",
     "glob": "^14.0.6",
     "test-exclude": {
-      "minimatch": "^11.0.4"
+      "minimatch": "^11.0.5"
     },
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "^11.0.4"
+      "minimatch": "^11.0.5"
     },
     "eslint": {
-      "minimatch": "^11.0.4"
-    },
-    "picomatch": "$picomatch"
+      "minimatch": "^11.0.5"
+    }
   }
 }

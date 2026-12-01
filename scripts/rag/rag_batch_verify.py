@@ -3,16 +3,16 @@
 
 Extracts all Ukrainian words from a module's prose (.md), vocabulary (.yaml),
 and activities (.yaml), then checks each against VESUM (local SQLite) and
-RAG textbook/literary collections (Qdrant). Produces a machine-readable
-audit report.
+local SQLite FTS5 textbook/literary sources (`data/sources.db`). Produces a
+machine-readable audit report.
 
-VESUM-first, RAG-fallback: VESUM lookup is local (fast). RAG requires
-network calls to Qdrant (slow). Only VESUM misses go to RAG.
+VESUM-first, sources-DB fallback: VESUM batch lookup runs first; only
+VESUM misses are checked against `data/sources.db` via `rag.query`.
 
 Usage:
-    .venv/bin/python scripts/rag_batch_verify.py curriculum/l2-uk-en/a1/this-is-i-am.md
-    .venv/bin/python scripts/rag_batch_verify.py curriculum/l2-uk-en/a1/this-is-i-am.md --json
-    .venv/bin/python scripts/rag_batch_verify.py curriculum/l2-uk-en/a1/this-is-i-am.md --no-rag
+    .venv/bin/python scripts/rag/rag_batch_verify.py curriculum/l2-uk-en/a1/this-is-i-am.md
+    .venv/bin/python scripts/rag/rag_batch_verify.py curriculum/l2-uk-en/a1/this-is-i-am.md --json
+    .venv/bin/python scripts/rag/rag_batch_verify.py curriculum/l2-uk-en/a1/this-is-i-am.md --no-rag
 """
 
 import argparse
@@ -308,7 +308,7 @@ def vesum_batch_lookup(words: list[str], batch_size: int = 500) -> dict[str, lis
 
 
 # ---------------------------------------------------------------------------
-# RAG verification (Qdrant fallback)
+# RAG verification (SQLite sources.db fallback)
 # ---------------------------------------------------------------------------
 
 def _word_boundary_match(word: str, text: str) -> bool:
@@ -356,7 +356,7 @@ def rag_verify_words(words: list[str], use_literary: bool = True) -> dict[str, d
         return {w: {"textbook": False, "literary": False, "error": True} for w in words}
 
     results: dict[str, dict] = {}
-    qdrant_error = False
+    rag_error_logged = False
 
     for word in words:
         textbook_found = False
@@ -372,9 +372,9 @@ def rag_verify_words(words: list[str], use_literary: bool = True) -> dict[str, d
                     textbook_found = True
                     break
         except Exception as e:
-            if not qdrant_error:
+            if not rag_error_logged:
                 print(f"  WARNING: RAG query failed: {e}", file=sys.stderr)
-                qdrant_error = True
+                rag_error_logged = True
             error = True
 
         # Literary search (only if textbook miss and requested)
@@ -571,7 +571,7 @@ def generate_report(slug: str, results: list[dict], stats: dict, output_path: Pa
         f"- ❌ Not found: {stats['not_found']}",
     ]
     if stats.get("rag_errors"):
-        lines.append(f"- ❓ RAG error (Qdrant unreachable): {stats['rag_errors']}")
+        lines.append(f"- ❓ RAG error (sources DB unavailable): {stats['rag_errors']}")
     lines.append("")
 
     # ❌ Not Found section
@@ -629,7 +629,7 @@ def generate_report(slug: str, results: list[dict], stats: dict, output_path: Pa
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Verify Ukrainian word forms in a module against VESUM + RAG.",
-        epilog="Example: .venv/bin/python scripts/rag_batch_verify.py curriculum/l2-uk-en/a1/this-is-i-am.md",
+        epilog="Example: .venv/bin/python scripts/rag/rag_batch_verify.py curriculum/l2-uk-en/a1/this-is-i-am.md",
     )
     parser.add_argument("md_file", type=Path, help="Path to module .md file")
     parser.add_argument("--json", action="store_true", help="Output JSON instead of markdown report")

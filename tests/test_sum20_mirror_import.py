@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 import multiprocessing
+import os
 import sqlite3
 from contextlib import closing
 from pathlib import Path
@@ -20,6 +21,7 @@ from lu_machinery.storage import generations
 
 from scripts.ingest import sum20_mirror_import as importer
 from scripts.lexdata import generation, transforms
+from scripts.lexdata.canonical import sha256_canonical
 from scripts.lexicon import sum20_lookup
 from scripts.lexicon.sum20_store import Sum20StoreError
 from scripts.wiki import sources_db, sum20_mirror
@@ -418,6 +420,11 @@ def test_lexdata_official_rows_still_get_mirror_rows_from_sources(store, monkeyp
             "VALUES (30, 'берег', 'БЕРЕГ', 'БЕРЕГ', '', 'Different lexdata text.', 'u', 'f', 'd', ?)",
             (PARSER_VERSION,),
         )
+        digest = "a" * 64
+        manifest = {"sources": {
+            source_id: {"digest": digest, "selected_rows_sha256": digest}
+            for source_id in transforms.DEFAULT_BINDING.sources
+        }, "stores": []}
         meta = {
             "singleton": 1,
             "generation": "fixture",
@@ -425,10 +432,13 @@ def test_lexdata_official_rows_still_get_mirror_rows_from_sources(store, monkeyp
             "generation_schema_version": __import__("scripts.lexdata.schema", fromlist=["x"]).GENERATION_SCHEMA_VERSION,
             "normalizer_digest": transforms.normalizer_digest(transforms.DEFAULT_BINDING),
             "l1_transform_digests": json.dumps(generation.current_transform_digests(transforms.DEFAULT_BINDING)),
+            "input_manifest": json.dumps(manifest),
+            "input_manifest_sha256": sha256_canonical(manifest),
+            "logical_sha256": digest,
+            "verify_receipt_sha256": digest,
             **{
                 key: "{}"
                 for key in (
-                    "input_manifest",
                     "transform_manifest",
                     "normalizer_manifest",
                     "store_fingerprints",
@@ -467,36 +477,55 @@ def test_stores_without_mirror_tables_serve_no_mirror_rows(store):
 def test_a_failed_staging_snapshot_removes_its_partial_file(store, monkeypatch):
     target, sha = store
     previous = _selected(target)
+    real_fsync = importer.os.fsync
+    failed = []
 
     def disk_full(fd):
-        raise OSError(28, "No space left on device")
+        # Only the snapshot copy's fsync fails; the writer lock's own directory fsyncs still run.
+        if Path(os.readlink(f"/proc/self/fd/{fd}")).name.startswith(f".{importer.STAGING_NAME}."):
+            failed.append(fd)
+            raise OSError(28, "No space left on device")
+        real_fsync(fd)
 
     monkeypatch.setattr(importer.os, "fsync", disk_full)
     with pytest.raises(OSError):
         importer.run_import(target, sha)
-    assert _selected(target) == previous and not _leftovers(target)
+    assert failed and _selected(target) == previous and not _leftovers(target)
 
 
 def test_an_error_after_the_selector_switch_is_reported_as_published(store, monkeypatch, capsys):
     target, sha = store
     previous = _selected(target)
-    real_complete = generations._complete_receipt
-    calls = []
+    real_fsync_path = generations._fsync_path
+    injected = OSError(5, "injected data-directory fsync failure after the selector switch")
+    raised = []
 
-    def fail_after_the_switch(generation):
-        calls.append(generation)
-        if len(calls) > 1:  # the publisher's first call completes the previous receipt, before the switch
-            raise generations.GenerationError("receipt_write_failed")
-        real_complete(generation)
+    def fail_after_the_switch(path, *, directory=False):
+        # The data-directory fsync that makes the selector switch durable, once the switch has taken effect.
+        if directory and Path(path) == target.data_dir and _selected(target) != previous:
+            raise injected
+        real_fsync_path(path, directory=directory)
 
-    monkeypatch.setattr(generations, "_complete_receipt", fail_after_the_switch)
+    real_publish = generations.publish_generation
+
+    def publish(*args, **kwargs):
+        try:
+            return real_publish(*args, **kwargs)
+        except Exception as error:
+            raised.append(error)
+            raise
+
+    monkeypatch.setattr(generations, "_fsync_path", fail_after_the_switch)
+    monkeypatch.setattr(generations, "publish_generation", publish)
     assert importer.main(["import", "--expect-staging-sha256", sha], test_data_dir=target.data_dir) == 3
     report = json.loads(capsys.readouterr().out)
     selected = _selected(target)
     assert selected != previous and not _leftovers(target)
+    [error] = raised
+    assert injected in (error, error.__cause__)  # the publisher's failure is the injected post-switch fault
     assert report == {
         "status": "published_post_switch_failed",
-        "reason": "receipt_write_failed",
+        "reason": getattr(error, "reason", type(error).__name__),  # the publisher's own reason, passed through
         "generation": selected.name,
         "previous": previous.name,
     }

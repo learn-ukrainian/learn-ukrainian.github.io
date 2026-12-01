@@ -2,13 +2,16 @@
 
 from __future__ import annotations
 
+import json
 import shutil
 from contextlib import closing
 
 import pytest
 from lu_machinery.lib.readonly_sqlite import open_readonly
+from lu_machinery.storage import generations
 
-from scripts.lexdata import verify
+from scripts.lexdata import build_store, verify
+from scripts.lexdata.canonical import sha256_file
 from tests.lexdata._support import FixtureStage, fixture_binding, mutate_sqlite
 
 pytestmark = pytest.mark.usefixtures("local_fs")
@@ -71,3 +74,26 @@ def test_split_needs_two_children(published_copy) -> None:
     report = _verify(published_copy)
     assert report.violations["l2_split_without_two_children"] == 1
     assert report.violations["l1_row_sha256_mismatch"] == 1  # the member binding is in the row hash
+
+def test_a_one_byte_tamper_or_drifted_input_is_refused(harness) -> None:
+    """Even same-size changes to an input must fail the receipt check."""
+    store = harness.sources_path
+    receipt = generations.receipt_path(store)
+    original = store.read_bytes()
+    receipt.write_text(json.dumps({
+        "schema": generations.RECEIPT_SCHEMA,
+        "generation": store.name,
+        "state": "published",
+        "size_bytes": len(original),
+        "sha256": sha256_file(store),
+    }), encoding="utf-8")
+    harness.build()
+    before = harness.published_sha()
+    store.write_bytes(original[:-1] + bytes([original[-1] ^ 1]))
+    with pytest.raises(build_store.BuildRefused, match="sources_receipt_sha256_mismatch"):
+        harness.build()
+    store.write_bytes(original)
+    mutate_sqlite(store, "UPDATE fixture_words SET word = 'мама' WHERE id = 3")
+    with pytest.raises(build_store.BuildRefused, match="sources_receipt_sha256_mismatch"):
+        harness.build()
+    assert harness.published_sha() == before

@@ -803,6 +803,25 @@ def _split_printed_homonym(headword: str) -> tuple[str, str | None]:
     return match.group(1), match.group(2)
 
 
+def _printed_homonym_from_article(article: Tag, *, check_word_node: bool = True) -> str | None:
+    """Return ULIF's printed homonym number from an already-parsed article tag."""
+    if check_word_node:
+        word_node = article.select_one(".word_style")
+        if word_node is not None:
+            _, printed = _split_printed_homonym(_direct_text(word_node))
+            if printed is not None:
+                return printed
+    chunks: list[str] = []
+    for selector in (".word_style", ".gram_style", ".comment_style"):
+        for node in article.select(selector):
+            chunks.append(_ulif_text(node))
+    header = " ".join(chunks)
+    match = _PRINTED_HOMONYM_LABEL_RE.search(header)
+    if match is None:
+        return None
+    return next(group for group in match.groups() if group)
+
+
 def printed_homonym_number(html: str) -> str | None:
     """Return ULIF's own homonym number when the entry header prints one.
 
@@ -814,20 +833,7 @@ def printed_homonym_number(html: str) -> str | None:
     article = soup.find(id="ContentPlaceHolder1_article")
     if article is None:
         return None
-    word_node = article.select_one(".word_style")
-    if word_node is not None:
-        _, printed = _split_printed_homonym(_direct_text(word_node))
-        if printed is not None:
-            return printed
-    chunks: list[str] = []
-    for selector in (".word_style", ".gram_style", ".comment_style"):
-        for node in article.select(selector):
-            chunks.append(_ulif_text(node))
-    header = " ".join(chunks)
-    match = _PRINTED_HOMONYM_LABEL_RE.search(header)
-    if match is None:
-        return None
-    return next(group for group in match.groups() if group)
+    return _printed_homonym_from_article(article)
 
 
 def _article_identity(html: str) -> dict[str, Any]:
@@ -854,7 +860,7 @@ def _article_identity(html: str) -> dict[str, Any]:
     raw_headword = _direct_text(word_node) if word_node is not None else ""
     headword, printed = _split_printed_homonym(raw_headword)
     if printed is None:
-        printed = printed_homonym_number(html)
+        printed = _printed_homonym_from_article(article, check_word_node=False)
     grammar = _LEADING_DASH_RE.sub("", _ulif_text(gram_node)).strip() if gram_node is not None else ""
     notes = []
     for node in article.select(".comment_style"):

@@ -104,6 +104,28 @@ def test_apply_stress_refuses_a_different_surface():
 # --- Canonical Schema-Valid Fixture Builders ---
 
 
+def seed_publication_registry(root: Path, registry: dict[str, Any] | None = None) -> None:
+    """Give a synthetic build root its own source registry and owned-rights overlay.
+
+    Publication checks read both from the build root (#13494 item e), so a synthetic root
+    carries copies of this checkout's files (``registry`` replaces the source registry).
+    """
+    from scripts.curriculum.evidence import publication
+
+    for name, source in (
+        (publication.REGISTRY_FILE, publication.REGISTRY_PATH),
+        (publication.OWNED_RIGHTS_FILE, publication.OWNED_RIGHTS_PATH),
+    ):
+        target = root / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if not target.exists():
+            target.write_bytes(source.read_bytes())
+    if registry is not None:
+        (root / publication.REGISTRY_FILE).write_text(
+            yaml.safe_dump({"sources": registry}, allow_unicode=True), encoding="utf-8"
+        )
+
+
 def make_pack(
     *,
     texts: list[dict[str, Any]] | None = None,
@@ -2192,7 +2214,7 @@ def test_true_false_boolean_answer_and_correct_produce_no_answer_units_and_rende
     "file,expected",
     [
         ("1-klas-bukvar-zaharijchuk-2025-1", "Захарійчук, «Українська мова. Буквар», 1 клас, ч. 1, 2025, с. 12"),
-        ("ulp-1-00-lesson-notes", "Ukrainian Lessons Podcast — Анна Огойко"),
+        ("ulp-1-00-lesson-notes", "Anna Ohoiko, «Ukrainian Lessons Podcast, Season 1 lesson notes»"),
         ("anna-ohoiko-500-verbs", "Anna Ohoiko — 500+ Ukrainian Verbs: Conjugation and Examples of Use"),
         ("9-klas-tekhnolohiyi-bilenko-2026", None),
         ("uni-unregistered", None),
@@ -2202,6 +2224,7 @@ def test_true_false_boolean_answer_and_correct_produce_no_answer_units_and_rende
 def test_grounding_only_resource_reaches_render_and_build_report(tmp_path, monkeypatch, file, expected):
     from scripts.build.fresh.assemble import CheckResult
 
+    seed_publication_registry(tmp_path)
     text = make_text_record(1, "PRIVATE TEXT MUST NEVER PRINT", page=12)
     text["source"]["file"] = file
     text["supports"] = "PRIVATE SUPPORTS MUST NEVER PRINT"
@@ -2485,3 +2508,43 @@ def test_expansion_preserves_existing_activity_key_roles(kind, item):
     assert [s["is_key"] for s in options] == [True, False]
     assert all(s["option_origin"] == "writer_typed" and s["step"] == "s1" for s in options)
     assert all(u["text"] for u in expanded["units"])
+
+
+def test_assembly_rechecks_owned_excerpt_course_caps_for_reused_drafts(tmp_path, monkeypatch):
+    """#10106: a reused draft skips preflight, so check 5 refuses it once site data pushes the source over cap."""
+    import hashlib
+
+    from scripts.build.fresh.assemble import _excerpt_course_failure, check_5_assembly
+    from scripts.curriculum.evidence import publication
+
+    file = "ulp-1-00-lesson-notes"
+    record = {
+        "id": "T-001",
+        "source": {"kind": "textbook", "file": file, "chunk_id": f"{file}_l0001_w001"},
+        "quote": "Synthetic gloss",
+    }
+    registry = publication.load_registry()
+    registry[file]["publish"]["admitted_excerpts"] = [
+        {
+            "chunk_id": record["source"]["chunk_id"],
+            "sha256": hashlib.sha256(record["quote"].encode("utf-8")).hexdigest(),
+            "kind": "gloss",
+            "unit": 1,
+            "unit_chars": 3000,
+        }
+    ]
+    # The admission lives only in the build root's registry, never in this checkout's (#13494 item e).
+    seed_publication_registry(tmp_path, registry)
+    plan = {"lessons": [{"n": 1, "steps": [{"id": "s1", "needs": ["quote"], "evidence": ["T-001"]}]}]}
+    data = tmp_path / "site/src/data"
+    data.mkdir(parents=True)
+    (data / "lexicon-daily-pool.json").write_text("[]")
+    later = [{"sentence": "s" * 1990, "provenance": {"locator": f"{file}_l0002_w001"}}]
+    for rows, code in (([], None), (later, "excerpt_course_budget")):
+        (data / "lexicon-sentence-inventory.json").write_text(json.dumps({"rows": rows}))
+        failure = _excerpt_course_failure(plan, {"texts": [record]}, "a1", "syn", 1, tmp_path)
+        assert (failure or {}).get("code") == code
+    # run_lesson reuses a current draft through check_5_assembly directly, never assemble_lesson.
+    draft = {"status": "ok", "steps": []}
+    result = check_5_assembly(draft, plan, {"texts": [record]}, {}, "a1", "syn", 1, repo_root=tmp_path)
+    assert not result.passed and result.reason.startswith("excerpt_course_budget:") and result.layer == "pack"

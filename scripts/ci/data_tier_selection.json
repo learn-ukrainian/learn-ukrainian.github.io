@@ -127,7 +127,6 @@
     "tests/test_vocab_gen.py::TestVesumEnrichment::test_noun_gets_pos_and_gender",
     "tests/wiki/diagnostics/test_corpus_gaps.py::test_load_coverage_map_resolves_the_published_artifact",
     "tests/wiki/test_grade_filter.py::test_search_textbooks_does_not_apply_hard_grade_filter",
-    "tests/wiki/test_t1_t2_pipeline.py::test_t1_t2_pipeline_surfaces_section_level_a1_evidence",
     "tests/test_esum_search.py::test_search_esum_sibir_is_outside_volume_one_scope",
     "tests/verification/test_antonenko_patterns.py::test_live_all_checks_clean_corpus",
     "tests/verification/test_antonenko_patterns.py::test_live_recommendations_vesum",
@@ -182,7 +181,6 @@
     "tests/test_vocab_gen.py",
     "tests/wiki/diagnostics/test_corpus_gaps.py",
     "tests/wiki/test_grade_filter.py",
-    "tests/wiki/test_t1_t2_pipeline.py",
     "tests/verification/test_antonenko_patterns.py"
   ],
   "bulk_nodeids": [],

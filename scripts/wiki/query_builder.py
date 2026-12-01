@@ -8,6 +8,7 @@ from pathlib import Path
 import yaml
 
 from .config import CURRICULUM_DIR
+from .sources import require_non_core_a1
 
 _CYRILLIC_RE = re.compile(r"[А-Яа-яІіЇїЄєҐґ]")
 _TOKEN_RE = re.compile(r"[А-Яа-яІіЇїЄєҐґ'’ʼ`-]{4,}")
@@ -18,8 +19,19 @@ def build_query_buckets(discovery_yaml_path: str | Path, track: str) -> tuple[li
 
     Bucket A keeps exact Ukrainian phrases from discovery/plan text.
     Bucket B is the flattened 4+ char Cyrillic token set used for broad recall.
+
+    Raises ``CoreA1Refused`` for a core-A1 or non-kebab ``track`` (an empty one is
+    allowed), or a discovery or plan path in a core-A1 directory of the curriculum
+    tree (``plans/a1``, ``a1-v1/discovery``): their plan objectives and discovery
+    keywords are retired inputs (#10171).
     """
     discovery_path = Path(discovery_yaml_path)
+    require_non_core_a1(
+        tool="sources_query",
+        tracks=[track] if track else [],  # the sources MCP passes an empty track
+        paths=[discovery_path, _plan_path_for(discovery_path, track)],
+        root=CURRICULUM_DIR,
+    )
     discovery = _load_yaml(discovery_path)
     plan = _load_yaml(_plan_path_for(discovery_path, track))
 

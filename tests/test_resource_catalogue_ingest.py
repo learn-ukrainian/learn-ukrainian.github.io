@@ -893,35 +893,48 @@ def test_publish_records_post_switch_failure_without_retry(publish_store, monkey
     from lu_machinery.storage import generations
 
     selector, generation, root = publish_store
-    real_complete = generations._complete_receipt
+    real_fsync_path = generations._fsync_path
+    real_publish = generations.publish_generation
     real_ingest = catalogue.ingest
-    receipts, ingests = [], []
+    injected = OSError(5, "injected data-directory fsync failure after the selector switch")
+    ingests, raised = [], []
 
-    def fail_after_the_switch(path):
-        receipts.append(path)
-        if len(receipts) > 1:  # the first call completes the previous receipt, before the switch
-            raise generations.GenerationError("receipt_write_failed")
-        real_complete(path)
+    def fail_after_the_switch(path, *, directory=False):
+        # The data-directory fsync that makes the selector switch durable, once the switch has taken effect.
+        if directory and Path(path) == selector.parent and generations.inspect_selector(selector).generation != generation:
+            raise injected
+        real_fsync_path(path, directory=directory)
+
+    def publish(*args, **kwargs):
+        try:
+            return real_publish(*args, **kwargs)
+        except Exception as error:
+            raised.append(error)
+            raise
 
     def counted(*args, **kwargs):
         ingests.append(args)
         return real_ingest(*args, **kwargs)
 
-    monkeypatch.setattr(generations, "_complete_receipt", fail_after_the_switch)
+    monkeypatch.setattr(generations, "_fsync_path", fail_after_the_switch)
+    monkeypatch.setattr(generations, "publish_generation", publish)
     monkeypatch.setattr(catalogue, "ingest", counted)
     assert catalogue.main(_publish_args(selector, generation, root)) == 3
     selected, files = _store_files(selector)
     assert selected != generation.name and len(ingests) == 1
+    [error] = raised
+    assert injected in (error, error.__cause__)  # the publisher's failure is the injected post-switch fault
     assert _failed(capsys) == {
         "status": "published_post_switch_failed",
-        "reason": "receipt_write_failed",
+        "reason": getattr(error, "reason", type(error).__name__),  # the publisher's own reason, passed through
         "generation": selected,
         "previous": generation.name,
     }
     assert not [name for name in files if name.endswith(catalogue.CANDIDATE_SUFFIX)]
     assert generation.exists() and generations.is_held(generation)
     # An error raised while the writer lock is released, after a complete publication, is post-switch too.
-    monkeypatch.setattr(generations, "_complete_receipt", real_complete)
+    monkeypatch.setattr(generations, "_fsync_path", real_fsync_path)
+    monkeypatch.setattr(generations, "publish_generation", real_publish)
     real_lock = generations.writer_lock
 
     @contextmanager

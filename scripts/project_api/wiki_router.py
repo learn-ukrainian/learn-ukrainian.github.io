@@ -95,6 +95,13 @@ def _ensure_track_exists(track: str, ctx: MonitorContext) -> None:
         raise HTTPException(status_code=404, detail=f"Track not found: {track}")
 
 
+def _refuse_core_a1(track: str) -> None:
+    """Refuse an endpoint that would read retired core A1 wiki inputs (410 Gone, #10171)."""
+    refusal = monitor_surface.wiki_core_a1_refusal(track)
+    if refusal is not None:
+        raise HTTPException(status_code=410, detail=refusal)
+
+
 def _track_slugs(track: str) -> list[str]:
     try:
         return cast("list[str]", monitor_surface.list_discovery_slugs_readonly(track))
@@ -283,6 +290,7 @@ def wiki_status_track(track: str, ctx: MonitorContext = Depends(get_ctx)):
 @router.get("/article/{track}/{slug}")
 def wiki_article(track: str, slug: str, ctx: MonitorContext = Depends(get_ctx)):
     """Single article metadata plus a short preview."""
+    _refuse_core_a1(track)  # before the track lookup, so aliases and checkouts without plans/a1 get 410 too
     _ensure_track_exists(track, ctx)
     if slug not in _track_slugs(track):
         raise HTTPException(status_code=404, detail=f"Article not found: {track}/{slug}")
@@ -386,6 +394,7 @@ def wiki_sources_module(
     track: str, slug: str, ctx: MonitorContext = Depends(get_ctx)
 ):
     """Source availability for a single module."""
+    _refuse_core_a1(track)  # before the track lookup, so aliases and checkouts without plans/a1 get 410 too
     _ensure_track_exists(track, ctx)
     if slug not in _track_slugs(track):
         raise HTTPException(status_code=404, detail=f"Article not found: {track}/{slug}")

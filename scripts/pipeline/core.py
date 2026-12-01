@@ -1403,7 +1403,7 @@ def _get_textbook_grade(ctx: ModuleContext) -> str:
       C2                       → Grades 10-11 (mastery, rare forms)
       Seminars (HIST, BIO...) → Grades 9-11 (full advanced range)
 
-    Grade is a HARD FILTER in Qdrant — only chunks tagged with matching
+    Grade is a HARD FILTER in textbook search — only chunks tagged with matching
     grade(s) are returned.  Overly wide ranges pull in too-complex material.
     """
     base = ctx.track.split("-")[0]

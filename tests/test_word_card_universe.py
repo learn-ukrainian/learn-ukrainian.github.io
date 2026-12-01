@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import re
 import sqlite3
 from functools import cache
 from pathlib import Path
@@ -15,8 +16,12 @@ from scripts.atlas import word_card_assembly as assembly
 from scripts.atlas import word_card_certification as cert
 from scripts.atlas import word_card_golden_set as gold
 from scripts.atlas import word_card_universe as universe
-from tests.test_word_card_golden_set import write
-from tests.word_card_certification_fixtures import CertificationFixture, certification_fixture
+from tests.test_word_card_golden_set import GoldFixture, write
+from tests.word_card_certification_fixtures import (
+    CertificationFixture,
+    approve_synthetic_range,
+    certification_fixture,
+)
 
 
 @pytest.fixture(scope="module")
@@ -169,6 +174,7 @@ class UniverseFixture:
     def refresh(self):
         self.spec["inventory"] = write(self.inventory_path, self.inventory)
         self.spec["plan"] = write(self.plan_path, self.plan)
+        self.resources["source_unit_count"] = len(self.units)
         rows = [{**{key: row[key] for key in ("unit_key", "status", "reason", "owner", "dependency", "evidence")},
                  "source": self.units[row["unit_key"]],
                  "card_ids": [self.card["card_id"]] if row["cards"] else [],
@@ -184,7 +190,7 @@ class UniverseFixture:
         self.pin = write(self.spec_path, self.spec)["sha256"]
         self.proof = {
             "schema_version": "word-card-universe-reconciliation.v1", "spec_sha256": self.pin,
-            "source_unit_count": 144, "dispositions_sha256": hashlib.sha256(self.output).hexdigest(),
+            "source_unit_count": len(self.units), "dispositions_sha256": hashlib.sha256(self.output).hexdigest(),
             "cards_sha256": hashlib.sha256(gold.canonical(self.card)).hexdigest(),
             "accepted_by": {"id": "held-out-reviewer", "family": "independent-family"},
             "inspections": [{"unit_key": key, "check": check, "verdict": "pass",
@@ -228,7 +234,7 @@ def universe_template(tmp_path_factory, validation_cache):
         template = UniverseFixture(root / "universe", authority)
         bindings = {name: getattr(cert, name) for name in (
             "PROJECT_ROOT", "SCHEMA_PATH", "REVIEW_EVIDENCE_PATH", "PERMISSIONS_REGISTER_PATH",
-            "IMPLEMENTATION_PATHS", "RULE_PATHS",
+            "IMPLEMENTATION_PATHS", "RULE_PATHS", "replay_implementation_paths", "REPLAY_RUNTIME_LOCKS",
         )}
     files = {path: path.read_bytes() for path in root.rglob("*") if path.is_file()}
     return template, bindings, files, copy.deepcopy(authority.ledger)
@@ -275,6 +281,23 @@ def test_frozen_denominator_and_independent_reconciliation(packet):
     assert result["by_source"]["range-0"]["source_units"] == 3
     assert result["by_stratum"]["identity"]["source_units"] == 3
     assert list(result["certifications"].values()) == [{packet.card["card_id"]: cert.digest(packet.card)}]
+
+
+def test_range_certification_for_another_source_universe_is_refused(packet, monkeypatch):
+    _, approval, _ = approve_synthetic_range(packet.phase5, monkeypatch)
+    other_root = packet.root / "other-source"
+    other_root.mkdir()
+    other = GoldFixture(other_root)
+    source = {"schema_version": "a1-complete-data-replay.v1",
+              **{name: other.spec[name] for name in ("inputs", "candidate_entry_count", "universe_count")},
+              "roles": {"assembler": other.spec["roles"]["assembler"]}}
+    gold.complete_data(source, other.spec_path.parent)
+    packet.spec.update(schema_version="word-card-universe-spec.v2",
+                       source_spec=write(other.spec_path, source),
+                       certifications=[approval["certification_receipt"]])
+    with pytest.raises(gold.Refusal, match="Certification covers another source universe"):
+        universe._plan(packet.spec, packet.root, packet.units, packet.inventory, source)
+    assert not packet.checkpoint.exists()
 
 
 @pytest.mark.parametrize("point", [1, 7, 71, 143, 144, 145],
@@ -598,10 +621,60 @@ def test_checkpoint_cannot_write_into_tracked_checkout(packet):
     assert not target.exists()
 
 
-def test_resource_trial_can_measure_harness_but_cannot_claim_acceptance(packet):
+def test_resource_trial_can_measure_harness_but_cannot_claim_acceptance(packet, monkeypatch):
+    card, approval, _ = approve_synthetic_range(packet.phase5, monkeypatch)
+    receipt_ref = approval["certification_receipt"]
+    receipt = gold.decode(gold.reference(receipt_ref, packet.root))
+    range_spec = gold.decode(gold.reference(receipt["spec"], Path(receipt_ref["path"]).parent))
+    ranges = packet.phase5.gold.source.docs["source_manifest"]["ranges"][:3]
+    requirements = {row["range_id"]: row["requirement_id"] for row in ranges}
+    packet.spec.update(schema_version=universe.RANGE_SPEC_VERSION, certifications=[receipt_ref],
+                       source_spec=range_spec["complete_data_receipt"], range_ids=list(requirements),
+                       baseline_manifest=packet.phase5.gold.spec["inputs"]["source_manifest"])
+    packet.units = {key: {**unit, "requirement_id": requirements[unit["source_unit"]["range_id"]]}
+                    for key, unit in packet.units.items() if unit["source_unit"]["range_id"] in requirements}
+    packet.inventory["strata"] = [row for row in packet.inventory["strata"] if row["unit_key"] in packet.units]
+    packet.inventory["members"][0]["card_ids"] = [card["card_id"]]
+    rows = packet.plan["dispositions"]
+    packet.plan["dispositions"] = [row for row in rows if row["unit_key"] in packet.units]
+    mapped = next(row for row in rows if row["status"] == "mapped")
+    mapped["cards"] = [write(packet.root / "range-card.json", card)]
+    held = next(row for row in rows if row["unit_key"] in packet.units and row["status"] == "unresolved"
+                and packet.units[row["unit_key"]]["requirement_id"] == "SRC-VESUM")
+    held.update(status="excluded", reason="nonlexical_source_record")
+    packet.card = card
+    packet.resources["interrupted_after"] = [2]
+    packet.refresh()
+
+    # This fixture has one distinct synthetic source key in each of the two entry sources.
+    monkeypatch.setattr(universe, "ENTRY_KEYS", dict.fromkeys(universe.ENTRY_COUNTS, re.compile("fixture-key")))
+    with pytest.raises(gold.Refusal, match="SRC-VESUM entry denominator mismatch: expected 442458, found 1"):
+        packet.freeze()
+    monkeypatch.setattr(universe, "ENTRY_COUNTS", dict.fromkeys(universe.ENTRY_COUNTS, 1))
+    with pytest.raises(gold.Refusal, match="hold unsupported identities"):
+        packet.build(resource_trial=True)
+    assert not packet.checkpoint.exists()
+    held.update(status="unresolved", reason="missing independent source alignment")
+    excluded = next(row for row in rows if row["unit_key"] in packet.units
+                    and packet.units[row["unit_key"]]["requirement_id"] == "SRC-SUM20")
+    excluded.update(status="excluded", reason="nonlexical_source_record")
+    packet.refresh()
+    packet.resources["rss_budget_bytes"] = universe.RANGE_RSS_LIMIT + 1
+    packet.refresh()
+    with pytest.raises(gold.Refusal, match="5 GiB ceiling"):
+        packet.freeze()
+    packet.resources["rss_budget_bytes"] = 2048
+    packet.refresh()
+    assert packet.freeze()["counts"]["source_units"] == 5
+    assert packet.build()["accounted_units"] == 5
+    receipt = packet.reconcile()
+    assert receipt["partitions"] == {"mapped": 1, "unresolved": 3, "excluded": 1}
+    assert receipt["exclusions_by_reason"] == {"nonlexical_source_record": 1}
+
+    packet.checkpoint = packet.root / "trial.sqlite3"
     packet.spec["resource_acceptance"] = {"path": "not-yet-accepted.json", "sha256": "a" * 64}
     packet.pin = write(packet.spec_path, packet.spec)["sha256"]
-    assert packet.build(resource_trial=True, max_units=7)["status"] == "RESOURCE_TRIAL_INTERRUPTED"
+    assert packet.build(resource_trial=True, max_units=2)["status"] == "RESOURCE_TRIAL_INTERRUPTED"
     assert packet.build(resource_trial=True)["status"] == "RESOURCE_TRIAL_BUILT_UNRECONCILED"
     with pytest.raises(OSError):
         packet.freeze()

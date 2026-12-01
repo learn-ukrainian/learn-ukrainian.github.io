@@ -43,6 +43,8 @@ def certification_fixture(tmp_path, monkeypatch):
     monkeypatch.setattr(cert, "REVIEW_EVIDENCE_PATH", ledger_path)
     monkeypatch.setattr(cert, "PERMISSIONS_REGISTER_PATH", register)
     monkeypatch.setattr(cert, "IMPLEMENTATION_PATHS", (code,))
+    monkeypatch.setattr(cert, "replay_implementation_paths", lambda: (code,))
+    monkeypatch.setattr(cert, "REPLAY_RUNTIME_LOCKS", ())
     monkeypatch.setattr(cert, "RULE_PATHS", (rules, schema))
     bindings, inputs, snapshots = {}, {}, {}
     for category, names in {"S": ["source"], "V": ["vesum"], "I": ["registry"],
@@ -260,3 +262,113 @@ class CertificationFixture:
         self.authority.approve_review(self.card)
         self.authority.ledger["approved_reviews"][0]["certification_receipt"] = self.receipt()
         write(self.authority.ledger_path, self.authority.ledger)
+
+
+def approve_synthetic_range(packet, monkeypatch):
+    """Replay the range assembler and all local evidence. Stub sealed A1 runner custody."""
+    from scripts.atlas import word_card_assembly as assembly
+    from scripts.atlas import word_card_foundation as foundation
+    from scripts.atlas.a1_card_receipts import make_receipt
+    from tests.test_word_card_assembly import LABEL_F, A, World
+
+    authority = packet.authority
+    root = authority.ledger_path.parent
+    authority.register.write_bytes((foundation.ROOT / "docs/sources/permissions-register.yaml").read_bytes())
+    world = World()
+    lemma, quote = "альфа", "Fixture definition."
+    unit = world.ulif(1, lemma, f"а{A}льфа", LABEL_F)
+    world.finish({})
+    entry, = world.entries
+    for key in entry["key_at_creation"]["source_keys"]:
+        key["snapshot_id"] = world.records[0]["snapshot_id"]
+    registry = {"schema_version": "1", "registry_version": 1, "entries": world.entries,
+                "events": world.events, "source_records": world.sr}
+    for conn in (world.sources, world.vesum, world.raw):
+        conn.close()
+    url, locator = "https://sum20ua.com/?wordid=1", "sum20:article:1"
+    fetched, article_hash = "2026-01-01T00:00:00Z", "a" * 64
+    body = (f"**Official СУМ-20 entries for '{lemma}'**\n\n**{lemma.upper()}** (noun)\n"
+            f"**Source**: СУМ-20\n**URL**: {url}\n"
+            f"**Record**: 1 · retrieved {fetched} · sha256 {article_hash} · sum20_official_v4 · ok\n1. {quote}")
+    response = {"content": [{"type": "text", "text": body}], "isError": False}
+    payload = {"text": body}
+    call = {"tool": "query_sum20", "arguments": {"word": lemma}, "response": response}
+    record = {"source_id": "sum20", "source_role": "official", "snapshot_id": "sum20@sha256:" + sha(payload),
+              "locator": locator, "source_url": url, "retrieved_at": fetched, "content_sha256": article_hash,
+              "parser_version": "sum20_official_v4", "tool": call["tool"], "arguments": call["arguments"],
+              "payload": payload, "response_sha256": sha(response), "call_key": "sum20"}
+    sources = {"calls": {"sum20": call}, "records": {"sum20": record}}
+    span, sense_key = [body.index(quote), len(body)], "sum20:sense:1/1"
+    receipt = make_receipt("sum20", record, "/text", span, entry["card_id"], sense_key)
+    selection = {"schema_version": cert.RANGE_BUILD_VERSION, "registry_sha256": sha(registry), "units": [{
+        "unit_key": unit["unit_key"], "card_id": entry["card_id"], "anchor_locator": unit["anchor_locator"],
+        "definition": {"sense_id": entry["senses"][0]["sense_id"], "record_key": "sum20", "locator": locator,
+                       "source_sense_key": sense_key, "span": span, "receipt_sha256": sha(receipt)},
+    }]}
+    suppressions = {"schema_version": "1", "entries": []}
+    range_inputs = {"selection": selection, "registry": registry, "sources": sources, "suppressions": suppressions}
+    refs = {name: write(root / f"range-{name}.json", value) for name, value in range_inputs.items()}
+    current = {"overlay": root / "current-overlay.json", "suppressions": root / "current-suppressions.json"}
+    write(current["overlay"], {"entries": []})
+    write(current["suppressions"], suppressions)
+    bindings = {name: Path(ref["path"]).name for name, ref in refs.items()}
+    bindings.update({name: path.name for name, path in current.items()})
+    for category, name, key in (("S", "range:fixture:capture", "sources"), ("I", "range:fixture:registry", "registry"),
+                                ("O", "range:fixture:selection", "selection"), ("O", "overlay", "overlay"),
+                                ("O", "suppressions", "suppressions")):
+        authority.ledger["snapshot_bindings"][category][name] = {
+            "path": bindings[key], "canonical_json": True,
+        }
+    write(authority.ledger_path, authority.ledger)
+    rebuilt = assembly.build_range(selection, registry, sources, foundation.load_register(authority.register),
+                                   suppressions)
+    card, = rebuilt["cards"].values()
+    build_id = rebuilt["report"]["build_id"]
+    range_refs = {name: refs[name] for name in range_inputs}
+    removals = {"overlay": sha({"entries": []}), "suppressions": sha(suppressions)}
+    current_authority = cert.CertificationAuthority()
+    frozen = {"implementation_sha256": current_authority.replay_implementation,
+              "rules_sha256": current_authority.rules,
+              "inputs_sha256": sha({"batch": "fixture", "author": packet.spec["author"], "assembly": sha(rebuilt),
+                                    "range": {name: ref["sha256"] for name, ref in range_refs.items()},
+                                    "removal_snapshots": removals})}
+    spec = {"schema_version": cert.RANGE_SPEC_VERSION, "batch": "fixture", "frozen": frozen,
+            "author": packet.spec["author"], "range": range_refs, "assembly_sha256": sha(rebuilt),
+            "removal_snapshots": removals, "audit_selection": None,
+            **dict.fromkeys(cert.RANGE_PREREQUISITES)}
+    spec_path = root / "range-spec.json"
+    held = cert.evaluate_certification(spec_path, write(spec_path, spec)["sha256"], None, None)
+    assert held["status"] == "HELD" and held["case_count"] == 1
+    spec["human_audit"] = write(root / "range-audit.json", {
+        "packet_sha256": sha(held["human_packet"]), "reviewer_record": "synthetic-only",
+        "decisions": [{"card_id": card["card_id"], "verdict": "accept", "field": None,
+                       "reason": "Synthetic audit of a source-free fixture."}],
+    })
+    spec["mechanics_receipt"] = write(root / "range-mechanics.json",
+                                     {**packet.mechanics, "frozen": frozen, "cards_sha256": sha([card])})
+    spec["complete_data_receipt"] = write(root / "range-data.json", {
+        "schema_version": "a1-complete-data-replay.v1",
+        **{key: packet.gold.spec[key] for key in ("inputs", "candidate_entry_count", "universe_count")},
+        "roles": {"assembler": packet.gold.spec["roles"]["assembler"]},
+    })
+    a1_spec = write(root / "fixture-a1-spec.json", {"schema_version": "word-card-certification-spec.v2"})
+    a1_receipt = {"schema_version": "word-card-certification-receipt.v2", "spec": a1_spec, "status": "CERTIFIED",
+                  **dict.fromkeys(("frozen", "case_count", "assertion_counts", "assertion_decisions",
+                                   "human_packet", "human_audit_status", "holds", "cards", "original50_refusal"))}
+
+    def replay_a1(path, pin, _spec):
+        assert (path, pin) == (Path(a1_spec["path"]), a1_spec["sha256"])
+        return a1_receipt
+
+    monkeypatch.setattr(cert, "_evaluate_code_first", replay_a1)
+    spec["original50_receipt"] = write(root / "fixture-a1-receipt.json", a1_receipt)
+    approval = {"status": "active", "record": "synthetic-steward", "lane": "fixture", "approved_for": ["dataset"],
+                "certification_receipt": None,
+                "prerequisites": {"frozen": frozen, **{key: spec[key] for key in cert.RANGE_PREREQUISITES}}}
+    authority.ledger["approved_batches"] = {build_id: approval}
+    write(authority.ledger_path, authority.ledger)
+    result = cert.evaluate_certification(spec_path, write(spec_path, spec)["sha256"], None, None)
+    assert result["status"] == "CERTIFIED" and result["cards"] == {card["card_id"]: sha(card)}
+    approval["certification_receipt"] = write(root / "range-receipt.json", result)
+    write(authority.ledger_path, authority.ledger)
+    return card, approval, current

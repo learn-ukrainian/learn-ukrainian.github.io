@@ -2213,7 +2213,10 @@ def scratch_host_binding(_isolate_dispatch_task_store: Path, monkeypatch: pytest
     binding.chmod(0o600)
     context = host_context.load_host_context(role="state", env={host_context.CONTEXT_ENV: str(binding)})
     monkeypatch.setattr(agy_hook_config, "hook_interpreter", lambda: context.runtime.python)
-    monkeypatch.setattr(agy_hook_config, "configure_native_hook_roots", host_context.invocation_checkout)
+    # The launch-roots seam is ``project_launch_roots`` from lu-machinery 0.1.90 (machinery #1817) and
+    # ``configure_native_hook_roots`` before it. A release with neither fails setup here (raising=True).
+    roots_seam = "project_launch_roots" if hasattr(agy_hook_config, "project_launch_roots") else "configure_native_hook_roots"
+    monkeypatch.setattr(agy_hook_config, roots_seam, host_context.invocation_checkout)
     return context
 
 

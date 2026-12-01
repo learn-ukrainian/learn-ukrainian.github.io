@@ -206,8 +206,10 @@ from scripts.generate_mdx.unit_map import (
     CODEC_JS_JSON_STRING,
     CODEC_PLAIN,
     LOST_REMOVED,
+    Edit,
     LessonUnitMap,
     UnitMapError,
+    apply_edits,
     encode_js_json_string,
 )
 
@@ -400,8 +402,10 @@ def plan_arc_position(plan: dict[str, Any]) -> int:
     return position
 
 
-def learner_text_permission(path: str, record: dict[str, Any]) -> str | dict[str, str] | None:
-    """Use registry-owned permission for both excerpts and resource URLs.
+def learner_text_permission(
+    path: str, record: dict[str, Any], *, repo_root: Path | None = None
+) -> str | dict[str, str] | None:
+    """Use the build root's registry-owned permission for both excerpts and resource URLs.
 
     Quote rights and episode-link rights are distinct registry permissions:
     linking a no-copy source never grants permission to publish its excerpt.
@@ -410,22 +414,22 @@ def learner_text_permission(path: str, record: dict[str, Any]) -> str | dict[str
         raise AssemblerError("learner_text_not_allowed", f"unclassified learner text: {path}", layer="engine")
     try:
         if path == "pack.texts.*.quote":
-            return publication.quote_attribution(record)
+            return publication.quote_attribution(record, repo_root=repo_root)
         if path in {"pack.texts.*.episode_url", "pack.texts.*.url"}:
-            return publication.resource_citation(record)
+            return publication.resource_citation(record, repo_root=repo_root)
     except ValueError as exc:
         raise AssemblerError(str(exc).split(":", 1)[0], str(exc)) from exc
     return None
 
 
-def learner_text_allowed(path: str, record: dict[str, Any] | None = None) -> bool:
+def learner_text_allowed(path: str, record: dict[str, Any] | None = None, *, repo_root: Path | None = None) -> bool:
     """Admission for a metadata leaf; unknown paths and unpermitted URLs fail closed."""
     if path not in LEARNER_TEXT_ALLOWLIST:
         return False
     if path.startswith("pack.texts."):
         if record is None:
             return False
-        permission = learner_text_permission(path, record)
+        permission = learner_text_permission(path, record, repo_root=repo_root)
         if path.endswith(".quote"):
             return bool(permission)
         url = record.get(path.rsplit(".", 1)[-1])
@@ -433,7 +437,9 @@ def learner_text_allowed(path: str, record: dict[str, Any] | None = None) -> boo
     return True
 
 
-def recap_learner_print(selection: str | dict, evidence: list[str], pack: dict) -> tuple[str, str | None]:
+def recap_learner_print(
+    selection: str | dict, evidence: list[str], pack: dict, *, repo_root: Path | None = None
+) -> tuple[str, str | None]:
     """Check every source field before selecting recap print; retain quote attribution."""
     from scripts.curriculum.validate.review_gates import _print_holds
 
@@ -450,7 +456,7 @@ def recap_learner_print(selection: str | dict, evidence: list[str], pack: dict) 
     attribution = None
     for key in ("quote", "text", "items_sample"):
         if key in record:
-            permission = learner_text_permission(f"pack.{section}.*.{key}", record)
+            permission = learner_text_permission(f"pack.{section}.*.{key}", record, repo_root=repo_root)
             if key == field:
                 attribution = permission
     text = record.get(field)
@@ -969,6 +975,8 @@ def assemble_expanded_document(
     level: str,
     slug: str,
     lesson_n: int,
+    *,
+    repo_root: Path | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Assemble lesson draft into expanded document and provenance structures.
 
@@ -988,6 +996,14 @@ def assemble_expanded_document(
             break
     if not lesson_entry:
         raise AssemblerError("lesson_not_found", f"lesson {lesson_n} not found in plan")
+    texts = {record["id"]: record for record in pack.get("texts") or [] if isinstance(record, dict) and "id" in record}
+    examples = {record["id"]: record for record in pack.get("examples") or [] if isinstance(record, dict) and "id" in record}
+    try:
+        excerpt_errors = publication.printed_excerpt_errors(draft, lesson_entry, texts, examples, repo_root=repo_root)
+    except ValueError as exc:
+        raise AssemblerError(str(exc).split(":", 1)[0], str(exc), layer="pack") from exc
+    if excerpt_errors:
+        raise AssemblerError(publication.codes.EXCERPT_LESSON_BUDGET, excerpt_errors[0], layer="writer")
 
     planned_tasks = {step["id"]: step["task"] for step in lesson_entry.get("steps", []) if "task" in step} if level == "a1" else {}
     if planned_tasks and [step.get("id") for step in draft.get("steps", [])] != [step["id"] for step in lesson_entry["steps"]]:
@@ -1290,7 +1306,7 @@ def assemble_expanded_document(
             for i, selection in enumerate(task["learner_reads"]):
                 ref = selection if isinstance(selection, str) else selection["ref"]
                 evidence = next(st for st in lesson_entry["steps"] if st["id"] == step_id).get("evidence", [])
-                selected, attribution = recap_learner_print(selection, evidence, pack)
+                selected, attribution = recap_learner_print(selection, evidence, pack, repo_root=repo_root)
                 add_unit("urok", step_id, None, None, f"recap_print_{i}", "record_print", page_text(selected), source="record", ref=ref)
                 if attribution:
                     add_unit("urok", step_id, None, None, f"recap_attribution_{i}", "vesum_exempt",
@@ -1749,7 +1765,7 @@ def assemble_expanded_document(
             add_unit("slovnyk", None, None, None, f"inc_{wid}", "record_print", lemma, source="record", ref=wid)
 
     # 4. Tab: resursy (Resources) - CITED ids only
-    for cid, section, resource in build_resursy_entries(lesson_entry, pack):
+    for cid, section, resource in build_resursy_entries(lesson_entry, pack, repo_root=repo_root):
         # Resource metadata is exempt from vocabulary checks; quote prose is not.
         role = "vesum_exempt" if section == "books" else "record_print"
         add_unit("resursy", None, None, None, f"res_{cid}", role, resource["title"], source="record", ref=cid)
@@ -1914,10 +1930,22 @@ def check_5_assembly(
     lesson_n: int,
     *,
     output_dir: Path | None = None,
+    repo_root: Path | None = None,
 ) -> CheckResult:
-    """Check 5: Assemble draft to expanded document, validate schema and accent ban."""
+    """Check 5: Assemble draft to expanded document, validate schema and accent ban.
+
+    Every draft, a reused one that skipped preflight included, first rechecks its owned-excerpt
+    prints against the lesson budget and the combined-tree course caps (#10106).
+    """
+    excerpt_failure = _excerpt_course_failure(plan, pack, level, slug, lesson_n, repo_root)
+    if excerpt_failure is not None:
+        return CheckResult(
+            check=5, passed=False, reason=excerpt_failure["reason"], layer="pack", step=excerpt_failure["step"] or None
+        )
     try:
-        expanded_doc, provenance_doc = assemble_expanded_document(draft, plan, pack, words_store, level, slug, lesson_n)
+        expanded_doc, provenance_doc = assemble_expanded_document(
+            draft, plan, pack, words_store, level, slug, lesson_n, repo_root=repo_root
+        )
     except AssemblerError as exc:
         return CheckResult(check=5, passed=False, reason=f"{exc.code}: {exc.message}", layer=exc.layer)
     except Exception as exc:
@@ -2154,6 +2182,7 @@ def build_resursy_entries(
     pack: dict[str, Any],
     *,
     warnings: list[dict[str, str]] | None = None,
+    repo_root: Path | None = None,
 ) -> list[tuple[str, str, dict[str, Any]]]:
     """Build Resursy entries from cited pack records only, as (record id, section, entry)."""
     entries: list[tuple[str, str, dict[str, Any]]] = []
@@ -2200,7 +2229,7 @@ def build_resursy_entries(
         t_rec = texts_by_id.get(cid)
         if t_rec is None:
             raise AssemblerError(TEXT_NOT_FOUND, f"cited text record {cid} not found in pack")
-        citation = learner_text_permission("pack.texts.*.url", t_rec)
+        citation = learner_text_permission("pack.texts.*.url", t_rec, repo_root=repo_root)
         if citation is None:
             if warnings is not None:
                 warnings.append(
@@ -2234,10 +2263,12 @@ def build_resursy_entries(
 def build_resursy_tab(
     lesson_plan: dict[str, Any],
     pack: dict[str, Any],
+    *,
+    repo_root: Path | None = None,
 ) -> dict[str, list[dict[str, Any]]]:
     """Build Resursy external resources dictionary from cited pack records only."""
     result: dict[str, list[dict[str, Any]]] = {}
-    for _rid, section, entry in build_resursy_entries(lesson_plan, pack):
+    for _rid, section, entry in build_resursy_entries(lesson_plan, pack, repo_root=repo_root):
         result.setdefault(section, []).append(entry)
     return result
 
@@ -2306,6 +2337,7 @@ def _render_urok_markdown(
     words_store: dict[str, Any],
     *,
     include_english: bool | None = None,
+    repo_root: Path | None = None,
 ) -> tuple[str, LessonUnitMap]:
     """Render Tab 1 (Urok) markdown from draft and stressed units.
 
@@ -2399,7 +2431,7 @@ def _render_urok_markdown(
                 ref_id = block.get("ref", "")
                 t_rec = texts_by_id.get(ref_id)
                 if t_rec:
-                    attr = learner_text_permission("pack.texts.*.quote", t_rec)
+                    attr = learner_text_permission("pack.texts.*.quote", t_rec, repo_root=repo_root)
                     w.line("> ", *block_fragments(step_id, block_idx, str(t_rec.get("quote", ""))))
                     if attr:
                         w.line(">")
@@ -2548,6 +2580,39 @@ def _render_urok_markdown(
     # Only the renderer's own trailing block separators are dropped; a unit's bytes (including
     # edge whitespace) are emitted exactly as mapped, so the mapping describes the output.
     return w.finish()
+
+
+def _render_activity_credits(
+    mdx: str, unit_map: LessonUnitMap, plan_acts_by_id: dict[str, dict], pack: dict[str, Any], repo_root: Path
+) -> str:
+    """Put the source credit after each rendered activity, using its mapped MDX range."""
+    activity_reads = {aid: act["learner_reads"] for aid, act in plan_acts_by_id.items() if act.get("learner_reads")}
+    if not activity_reads:
+        return mdx
+    owned = publication.load_owned_rights(repo_root)
+    texts = {
+        record["id"]: record
+        for record in pack.get("texts") or []
+        if (record.get("source") or {}).get("file") in owned
+    }
+    edits = []
+    for key, unit in unit_map.units.items():
+        if not isinstance(key, tuple) or key[0] != "activity" or unit.end is None:
+            continue
+        lines = []
+        for selection in activity_reads.get(key[1], []):
+            ref = selection if isinstance(selection, str) else selection["ref"]
+            if ref in texts:
+                credit = publication.quote_attribution(texts[ref], repo_root=repo_root)
+                lines.append(f"> — *{mdx_safe_text(credit)}*")
+        if lines:
+            edits.append(Edit(unit.end, unit.end, "\n\n" + "\n\n".join(lines)))
+    if not edits:
+        return mdx
+    edits.sort(key=lambda edit: edit.start)
+    credited = apply_edits(mdx, edits)
+    unit_map.carry(mdx, credited, "activity_credits", edits)
+    return credited
 
 
 def expand_payload_text(value: Any, replace_gloss: Any) -> Any:
@@ -2779,7 +2844,7 @@ def check_9_stress_and_render(
     slovnyk_entries = build_slovnyk_entries(lesson_entry, words_store, stream)
     vocab_items = [item for _wid, item in slovnyk_entries]
     resource_warnings: list[dict[str, str]] = []
-    resursy_entries = build_resursy_entries(lesson_entry, pack, warnings=resource_warnings)
+    resursy_entries = build_resursy_entries(lesson_entry, pack, warnings=resource_warnings, repo_root=repo_root)
     external_resources: dict[str, list[dict[str, Any]]] = {}
     for _rid, section, entry in resursy_entries:
         external_resources.setdefault(section, []).append(entry)
@@ -2914,7 +2979,9 @@ def check_9_stress_and_render(
             if field_name in reading:
                 reading[field_name] = mdx_safe_text(reading[field_name])
 
-    urok_md, unit_map = _render_urok_markdown(draft, stressed_doc, pack, words_store, include_english=include_english)
+    urok_md, unit_map = _render_urok_markdown(
+        draft, stressed_doc, pack, words_store, include_english=include_english, repo_root=repo_root
+    )
 
     plan_acts_by_id = {
         act["id"]: act for act in lesson_entry.get("activities", []) if isinstance(act, dict) and "id" in act
@@ -3019,6 +3086,11 @@ def check_9_stress_and_render(
         )
     except Exception as exc:
         return CheckResult(check=9, passed=False, reason=f"MDX rendering failed: {exc}", layer="writer")
+
+    try:
+        mdx_content = _render_activity_credits(mdx_content, unit_map, plan_acts_by_id, pack, repo_root)
+    except ValueError as exc:
+        return CheckResult(check=9, passed=False, reason=str(exc), layer="pack")
 
     # Inspect the source before entities/JSON can conceal a missed print marker.
     payloads = [stressed_activities, meta_data, vocab_items, external_resources]
@@ -3148,6 +3220,45 @@ def check_11_render(
     )
 
 
+def _excerpt_course_failure(
+    plan: dict[str, Any], pack: dict[str, Any], level: str, slug: str, lesson_n: int, root: Path | None
+) -> dict[str, Any] | None:
+    """Typed check-5 failure when this lesson's owned-excerpt prints break a budget or cap now."""
+    lesson = next((entry for entry in plan.get("lessons", []) if isinstance(entry, dict) and entry.get("n") == lesson_n), None)
+    if lesson is None:
+        return None  # assembly reports lesson_not_found itself
+    texts = {record["id"]: record for record in pack.get("texts") or [] if isinstance(record, dict) and "id" in record}
+    examples = {record["id"]: record for record in pack.get("examples") or [] if isinstance(record, dict) and "id" in record}
+    exercises = {
+        record["id"]: record for record in pack.get("exercises") or [] if isinstance(record, dict) and "id" in record
+    }
+    module = f"{level}/{slug}"
+    try:
+        if root is not None:
+            # An explicit build root's policy files must hold even when this lesson prints nothing (#13494).
+            publication.load_owned_rights(root)
+            publication.load_registry(repo_root=root)
+        if not publication.plan_occurrences({"lessons": [lesson]}):
+            return None
+        registry = publication.load_registry(repo_root=root)
+        _usages, found = publication.lesson_print_errors(
+            module,
+            {"lessons": [lesson]},
+            texts,
+            examples,
+            registry,
+            exercises=exercises,
+            replaces=(module, str(lesson_n)),
+            repo_root=root,
+        )
+    except ValueError as exc:
+        found = [("", str(exc))]
+    if not found:
+        return None
+    step, reason = found[0]
+    return {"check": 5, "passed": False, "reason": reason, "layer": "pack", "code": reason.split(":", 1)[0], "step": step}
+
+
 def assemble_lesson(
     level: str,
     slug: str,
@@ -3233,7 +3344,7 @@ def assemble_lesson(
         }
 
     # Check 5: Assembly
-    c5 = check_5_assembly(draft, plan, pack, words_store, level, slug, lesson_n, output_dir=state_dir)
+    c5 = check_5_assembly(draft, plan, pack, words_store, level, slug, lesson_n, output_dir=state_dir, repo_root=root)
     if not c5.passed:
         return {"ok": False, "failure": c5.to_dict()}
 

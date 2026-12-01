@@ -18,6 +18,7 @@ import {
   type Card as FsrsCard,
   type FSRSParameters,
   type Grade,
+  type State,
 } from 'ts-fsrs';
 import type { PracticeMode, PracticeRating } from './srs';
 import {
@@ -111,7 +112,7 @@ export interface FoldedCardState {
   learning_steps: number;
   reps: number;
   lapses: number;
-  state: number;
+  state: State;
   last_review?: number;
 }
 
@@ -801,7 +802,8 @@ function cardFromFsrs(card: FsrsCard): FoldedCardState {
     due: card.due.getTime(),
     stability: card.stability,
     difficulty: card.difficulty,
-    elapsed_days: card.elapsed_days,
+    // ts-fsrs 6 dropped elapsed_days; the stored shape keeps it as an unread 0.
+    elapsed_days: 0,
     scheduled_days: card.scheduled_days,
     learning_steps: card.learning_steps,
     reps: card.reps,
@@ -816,7 +818,6 @@ function fsrsFromFolded(card: FoldedCardState): FsrsCard {
     due: new Date(card.due),
     stability: card.stability,
     difficulty: card.difficulty,
-    elapsed_days: card.elapsed_days,
     scheduled_days: card.scheduled_days,
     learning_steps: card.learning_steps,
     reps: card.reps,

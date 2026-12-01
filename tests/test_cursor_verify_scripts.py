@@ -6,10 +6,11 @@ import shutil
 import signal
 import subprocess
 import sys
-import time
 from pathlib import Path
 
 import pytest
+
+from tests.wait_helpers import wait_for_line
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "agents_extensions/cursor/skills/verify-learn-ukrainian"
@@ -161,12 +162,14 @@ def test_doctor_checks_real_child_listener_group(sandbox, foreign):
     _, _, _, env = sandbox
     ready = Path(env["TMPDIR"]) / "listener-ready"
     server_code = (
-        "import http.server, pathlib, sys; "
+        "import http.server, os, pathlib, sys; "
         "handler = type('Handler', (http.server.BaseHTTPRequestHandler,), "
         "{'do_GET': lambda self: (self.send_response(200), self.end_headers()), "
         "'log_message': lambda *args: None}); "
         "server = http.server.HTTPServer(('127.0.0.1', 0), handler); "
-        "pathlib.Path(sys.argv[1]).write_text(str(server.server_port)); "
+        "partial = pathlib.Path(sys.argv[1] + '.tmp'); "
+        "partial.write_text(f'{server.server_port}\\n'); "
+        "os.replace(partial, sys.argv[1]); "
         "server.serve_forever()"
     )
     parent_code = (
@@ -181,18 +184,14 @@ def test_doctor_checks_real_child_listener_group(sandbox, foreign):
             start_new_session=True,
         )
         processes.append(leader)
-        for _ in range(100):
-            if ready.exists():
-                break
-            time.sleep(0.02)
-        assert ready.exists(), "child listener did not become ready"
+        port = int(wait_for_line(ready))
         if foreign:
             leader = subprocess.Popen(["/bin/sleep", "60"], start_new_session=True)
             processes.append(leader)
         pid_file = Path(env["TMPDIR"]) / "site.pid"
         pid_file.write_text(str(leader.pid))
         env.update(LU_VERIFY_PID_FILE=str(pid_file), LU_VERIFY_HOST="127.0.0.1",
-                   LU_VERIFY_PORT=ready.read_text())
+                   LU_VERIFY_PORT=str(port))
         result = run(sandbox, "doctor.sh")
         assert result.returncode == int(foreign), result.stdout + result.stderr
         if foreign:

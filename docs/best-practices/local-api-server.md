@@ -160,8 +160,8 @@ The full route and playground consumer inventory lives in
   `ORDER BY` clauses.
 - Use `connect_sqlite()` from `lu_machinery/api/resilience.py` for SQLite inside
   API code so slow queries are visible in logs and `/api/health`.
-- Endpoints that depend on optional local services, such as Qdrant, must fail
-  fast when the service is down.
+- Endpoints that depend on optional local services or stores (such as the
+  Sources MCP server or local SQLite databases) must fail fast when unavailable.
 - Filesystem scans that aggregate all tracks should use summary data when the
   UI only needs counts.
 - Log readers should read bounded tails unless the endpoint is explicitly an

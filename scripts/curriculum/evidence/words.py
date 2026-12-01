@@ -74,7 +74,7 @@ def cited_rows(word: dict[str, Any]) -> list[tuple[str, str]]:
     pairs: list[tuple[str, str]] = []
     gloss = word.get("gloss_ref", word.get("gloss_source"))
     if isinstance(gloss, dict) and gloss.get("row_sha256"):
-        pairs.append((f"{gloss.get('table')}:{gloss.get('id')}", gloss["row_sha256"]))
+        pairs.append((gloss.get("evidence_id") or f"{gloss.get('table')}:{gloss.get('id')}", gloss["row_sha256"]))
     cefr = word.get("cefr")
     if isinstance(cefr, dict) and cefr.get("row_sha256"):
         pairs.append((f"puls_cefr:{cefr.get('row_id', word.get('lemma'))}", cefr["row_sha256"]))
@@ -171,9 +171,7 @@ def build_words(
     stamp: bool = False,
     mcp_commit: str | None = None,
     report: Callable[[str], None] | None = None,
-    private_input: Path | None = None,
-    key: bytes | None = None,
-    key_id: str | None = None,
+    reference_meanings: Path | None = None,
 ) -> dict[str, Any]:
     """Build or update a level word store from a validated request file."""
     plans_base = Path(plans_dir) if plans_dir is not None else REPO_ROOT / "curriculum/l2-uk-en/lesson-plans" / level
@@ -558,17 +556,12 @@ def build_words(
 
             words_out[word_id] = word_doc
 
-        private = None
+        book = None
         bindings_changed = False
-        if private_input is not None and (
+        if reference_meanings is not None and (
             formula_requests or any(w.get("kind") == "formula" for w in words_out.values())
         ):
-            from scripts.ingest.build_ohoiko_a1_reference import require_private_path
-
-            require_private_path(private_input, Path.cwd())
-            private = sense_bindings.private_entries(private_input, binding_context.inventory)
-            if not dry_run and (key is None or not key_id):
-                raise ValueError("commitment_key_required")
+            book = sense_bindings.reference_meanings(reference_meanings, binding_context.inventory)
 
         # Formula definitions survive while their gloss is withheld. Process lexical
         # requests first so part resolution is independent of request ordering.
@@ -601,13 +594,11 @@ def build_words(
             formulas.validate(old, words_out, sources_instance)
             rows = sources_instance.formula_rows(old).raw
             if wid not in binding_context.entries and not binding_context.invalid:
-                binding, _decision = sense_bindings.auto_formula_binding(
-                    old, rows, binding_context.inventory, private, key, key_id
-                )
+                binding, _decision = sense_bindings.auto_formula_binding(old, rows, binding_context.inventory, book)
                 if binding:
                     binding_context.entries[wid] = binding
                     bindings_changed = True
-            selection = binding_context.select(old, rows, None)
+            selection = binding_context.select(old, rows, None, api=sources_instance)
             updated = {
                 k: v for k, v in old.items() if k not in {"gloss_en", "gloss_source", "gloss_ref", "gloss_basis"}
             }
@@ -846,10 +837,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--vesum-db", type=Path, default=None, help="Override VESUM database path")
 
     parser.add_argument(
-        "--private-input", type=Path, help="Optional private reference JSONL for formula selection; outside Git"
+        "--reference-meanings",
+        type=Path,
+        help=f"Extracted book meanings JSONL for formula selection, e.g. {sense_bindings.MEANINGS_FILE}",
     )
-    parser.add_argument("--key-file", type=Path, help="Host-local key for formula reference commitments")
-    parser.add_argument("--key-id", help="Public key identifier for formula reference commitments")
     args = parser.parse_args(argv)
 
     report = lambda msg: print(f"progress: {msg}", file=sys.stderr)  # noqa: E731
@@ -867,9 +858,7 @@ def main(argv: list[str] | None = None) -> int:
             dry_run=args.dry_run,
             stamp=args.stamp,
             report=report,
-            private_input=args.private_input,
-            key=args.key_file.read_bytes() if args.key_file else None,
-            key_id=args.key_id,
+            reference_meanings=args.reference_meanings,
         )
     except Exception as exc:
         if args.json:

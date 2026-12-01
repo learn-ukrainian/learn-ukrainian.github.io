@@ -218,11 +218,13 @@ def verify_words_store(
             if word.get("kind") == "formula":
                 try:
                     sense_bindings.formulas.validate(word, {w["id"]: w for w in words_list}, sources_instance)
-                    selection = binding_context.select(word, sense_bindings.rows_for(word, sources_instance), None)
+                    selection = binding_context.select(
+                        word, sense_bindings.rows_for(word, sources_instance), None, api=sources_instance
+                    )
                     if selection.reason:
                         (
                             errors
-                            if word.get("gloss_en") or selection.reason == "formula_binding_invalid"
+                            if word.get("gloss_en") or selection.reason != "formula_binding_missing"
                             else warnings
                         ).append(f"{word['id']}: {selection.reason}")
                     if (
@@ -546,9 +548,9 @@ def verify_words_store(
             "source_version_changed": source_version_changed,
             "sources_db_scheme": scheme,
             "cited_rows_drifted_words": rows_drifted_total,
-            "private_commitments": {"status": "unverifiable_in_ci", "local_receipt_required": True}
+            "book_meanings": {"status": "unverifiable_in_ci", "meanings_file_required": True}
             if any(
-                sense_bindings.LOCAL_PROOF_METHODS.get(w.get("gloss_basis", {}).get("method")) == "private_commitment"
+                sense_bindings.LOCAL_PROOF_METHODS.get(w.get("gloss_basis", {}).get("method")) == "book_meaning"
                 for w in words_list
             )
             else {"status": "not_applicable"},
@@ -718,7 +720,8 @@ def verify_plan_glosses(
             errors.append(f"{codes.GLOSS_NOT_LEARNER_SENSE}: {label}: {stored!r}")
         if word not in common:
             continue
-        if word.get("kind") == "formula":
+        is_formula = word.get("kind") == "formula"
+        if is_formula:
             try:
                 sense_bindings.formulas.validate(word, by_id, api)
             except (ValueError, OSError, KeyError) as exc:
@@ -726,8 +729,9 @@ def verify_plan_glosses(
                 continue
         selection = binding_context.select(
             word,
-            api.formula_rows(word).raw if word.get("kind") == "formula" else rows.get((word["lemma"], word["pos"]), []),
+            api.formula_rows(word).raw if is_formula else rows.get((word["lemma"], word["pos"]), []),
             payloads.get(word.get("lemma")),
+            api=api,
             ulif_entries=ulif.get(word.get("lemma"), []),
         )
         if (
@@ -737,16 +741,68 @@ def verify_plan_glosses(
                 stored != selection.gloss
                 or word.get("gloss_basis") != selection.basis
                 or (selection.ref and selection.ref.get("span") and word.get("gloss_ref") != selection.ref)
+                or (is_formula and word.get("gloss_source") != selection.source)
             )
         ):
             errors.append(f"{codes.GLOSS_MISMATCH}: {label}: selected_gloss_changed")
-        if selection.reason in {"reference_binding_invalid", "formula_binding_missing", "formula_binding_invalid"}:
+        if selection.reason in {
+            "reference_binding_invalid",
+            "formula_binding_missing",
+            "formula_binding_invalid",
+            sense_bindings.formulas.ATTESTATION_INVALID,
+        }:
             errors.append(f"{codes.GLOSS_MISSING}: {label}: {selection.reason}")
         elif selection.reason == codes.GLOSS_SENSE_UNRESOLVED:
             errors.append(f"{codes.GLOSS_SENSE_UNRESOLVED}: {label}: candidates={list(selection.candidates)!r}")
         elif not stored or not isinstance(stored, str) or not stored.strip():
             errors.append(f"{codes.GLOSS_MISSING}: {label}: builder reason={selection.reason or 'gloss_not_stored'}")
     return errors
+
+
+def _excerpt_budget_errors(
+    module: str, plan_doc: dict, pack_doc: dict, registry: dict, api: sources.Sources, repo_root: Path | None = None
+) -> list[str]:
+    """Owned attributed excerpts (#10106): print rights, lesson budgets, course caps, denominators.
+
+    Quote-need refusals are already reported by ``quote_attribution`` above; the shared
+    ``lesson_print_errors`` adds every other print and the aggregate caps, and the database
+    checks cover the denominators and canonical sections of the sources this module prints.
+    The course caps count the tree under ``repo_root`` (default: this checkout).
+    """
+    texts = {text["id"]: text for text in pack_doc.get("texts", []) if isinstance(text, dict) and "id" in text}
+    examples = {ex["id"]: ex for ex in pack_doc.get("examples", []) if isinstance(ex, dict) and "id" in ex}
+    exercises = {ex["id"]: ex for ex in pack_doc.get("exercises", []) if isinstance(ex, dict) and "id" in ex}
+    usages, found = publication.lesson_print_errors(
+        module, plan_doc, texts, examples, registry, exercises=exercises, replaces=(module, None), repo_root=repo_root
+    )
+    errors = list(dict.fromkeys(message for _step, message in found))
+    if usages:
+        execute = api._db().execute
+        errors += publication.denominator_drift(
+            execute, registry, sorted({usage.file for usage in usages}), repo_root=repo_root
+        )
+        errors += publication.unit_mapping_errors(execute, usages, texts)
+    return errors
+
+
+def _plan_cited_refs(plan: Any) -> set[str]:
+    """Every string in the plan: each pack record id it names, in any field (#13494 F6).
+
+    A cited record can reach a learner page by many fields: quote, example and recap prints, any step
+    ``evidence`` ref a draft block prints (fresh-build check 3), Resources credits (step ``evidence``,
+    ``explains``, ``ref``) and activity reads. Naming no field keeps a new one from escaping the check.
+    """
+    found: set[str] = set()
+    stack = [plan]
+    while stack:
+        value = stack.pop()
+        if isinstance(value, str):
+            found.add(value)
+        elif isinstance(value, dict):
+            stack.extend(value.values())
+        elif isinstance(value, list):
+            stack.extend(value)
+    return found
 
 
 def verify_pack(
@@ -761,7 +817,8 @@ def verify_pack(
     strict: bool = False,
     require_plan: bool = True,
     report: Callable[[str], None] | None = None,
-    sense_proof_dir: Path | None = None,
+    reference_meanings: Path | None = None,
+    repo_root: Path | None = None,
 ) -> dict[str, Any]:
     """Verify integrity of a module evidence pack against sources, locks, and State Standard.
 
@@ -769,12 +826,15 @@ def verify_pack(
     ``require_plan=False`` reports an absent plan's planned quote use as not_checked. Plan
     review keeps the default and fails closed on it; an existing unreadable plan always fails.
     A cited gloss whose sense binding CI cannot check is checked against its host-local proof
-    when one is present (``sense_bindings.LocalProof``; ``sense_proof_dir``, else
-    LU_SENSE_PROOF_DIR, and the dispatch task store); with none it stays a CI notice warning.
+    when one is present (``sense_bindings.LocalProof``: the extracted book meanings,
+    ``reference_meanings`` else ``sense_bindings.meanings_path()``, and the dispatch task store);
+    with none it stays a CI notice warning.
+    ``repo_root`` is the curriculum tree whose source registry, owned-rights overlay, plans and
+    site data the publication checks and owned-excerpt course caps read (#10106); default: this checkout.
+    ``plans_dir`` and ``evidence_dir`` default to that tree; an explicit root must hold both policy files.
     """
-    plans_base = (
-        Path(plans_dir) if plans_dir is not None else REPO_ROOT / "curriculum/l2-uk-en/lesson-plans" / level
-    )
+    tree = Path(repo_root) if repo_root is not None else REPO_ROOT
+    plans_base = Path(plans_dir) if plans_dir is not None else tree / "curriculum/l2-uk-en/lesson-plans" / level
     retirement_record(plans_base)
     plan_path = plans_base / f"{slug}.yaml"
     if plan_path.is_file():
@@ -792,12 +852,18 @@ def verify_pack(
             "not_checked": [],
         }
 
-    evidence_base = (
-        Path(evidence_dir) if evidence_dir is not None else REPO_ROOT / "curriculum/l2-uk-en/evidence" / level
-    )
+    evidence_base = Path(evidence_dir) if evidence_dir is not None else tree / "curriculum/l2-uk-en/evidence" / level
     pack_path = evidence_base / f"{slug}.yaml"
 
     errors: list[str] = []
+    if repo_root is not None:
+        # An explicit tree is the publication policy for everything below; a missing or malformed policy
+        # file fails here even when this pack prints nothing (#13494).
+        for load in (lambda: publication.load_registry(repo_root=tree), lambda: publication.load_owned_rights(tree)):
+            try:
+                load()
+            except ValueError as exc:
+                errors.append(str(exc))
     warnings: list[str] = []
     reports: list[str] = []
     chunk_id_moved: list[str] = []
@@ -935,10 +1001,18 @@ def verify_pack(
             # quote fallback: a missing or changed row is drift even when the quote
             # survives elsewhere in the file (chunk_id_moved stays an extra report).
             cited_row_check(item_id, source, chunk)
-            if item_id in quote_refs and chunk is not None and chunk.get("source_file") != source_file:
-                errors.append(f"{codes.PUBLICATION_RIGHT}: {item_id} source file differs from its cited row")
-            if item_id in quote_refs and chunk is not None and chunk.get("page") != source.get("page"):
-                errors.append(f"{codes.PUBLICATION_ATTRIBUTION}: {item_id} page differs from its cited row")
+            # A plan-cited record's declared source selects its publication policy and attribution, so it must be
+            # the cited row's own file (and, for a text, page); without the row it is refused (#13494 F6).
+            if item_id in cited_refs:
+                if chunk is None:
+                    errors.append(
+                        f"{codes.PUBLICATION_RIGHT}: {item_id} source identity cannot be established: "
+                        f"no {table} row at its chunk_id"
+                    )
+                elif chunk.get("source_file") != source_file:
+                    errors.append(f"{codes.PUBLICATION_RIGHT}: {item_id} source file differs from its cited row")
+                elif item_id in text_ids and chunk.get("page") != source.get("page"):
+                    errors.append(f"{codes.PUBLICATION_ATTRIBUTION}: {item_id} page differs from its cited row")
 
             found_in_chunk = False
             if chunk is not None:
@@ -965,23 +1039,24 @@ def verify_pack(
 
         # 4. Texts
         quote_refs = {}
+        cited_refs: set[str] = set()
+        text_ids = {t["id"] for t in pack_doc.get("texts", [])}
+        budget_plan = None
         try:
             plan_doc = yaml.safe_load(read_plan_text(plan_path))
             if not isinstance(plan_doc, dict):
                 raise ValueError("plan must be a mapping")
             quote_refs = publication.quoted_records(plan_doc)
+            cited_refs = _plan_cited_refs(plan_doc)
+            budget_plan = plan_doc
             if cited_gloss_ids(plan_doc):
                 try:
                     store = yaml.safe_load((evidence_base / "_words.yaml").read_text(encoding="utf-8"))
                     if not isinstance(store, dict):
                         raise ValueError("word store must be a mapping")
-                    context = sense_bindings.Context.read(level, evidence_base)
+                    context = sense_bindings.Context.read(level, evidence_base, repo_root=tree)
                     proof = sense_bindings.LocalProof(
-                        level,
-                        evidence_base,
-                        context.inventory,
-                        sense_bindings.LocalProof.directory_from(sense_proof_dir),
-                        tasks_dir(),
+                        level, context.inventory, sense_bindings.meanings_path(reference_meanings), tasks_dir
                     )
                     words_by_id = {word.get("id"): word for word in store.get("words", []) if isinstance(word, dict)}
                     for wid in sorted(cited_gloss_ids(plan_doc)):
@@ -1004,7 +1079,7 @@ def verify_pack(
                             store,
                             f"{level}/{slug}",
                             sources_instance,
-                            binding_context=sense_bindings.Context.read(level, evidence_base),
+                            binding_context=context,
                         )
                     )
                 except (OSError, ValueError, yaml.YAMLError, KeyError, TypeError) as exc:
@@ -1025,8 +1100,10 @@ def verify_pack(
             errors.append(
                 f"{codes.PUBLICATION_PLAN_UNRESOLVED}: cannot resolve planned quote use: {type(exc).__name__}"
             )
+        registry_loaded = False
         try:
-            publication_registry = publication.load_registry()
+            publication_registry = publication.load_registry(repo_root=repo_root)
+            registry_loaded = True
         except ValueError as exc:
             errors.append(str(exc))
             publication_registry = {}
@@ -1034,11 +1111,20 @@ def verify_pack(
             verify_quote(t["id"], t["quote"], t["sha256"], t["source"], table="textbooks")
             if t["id"] in quote_refs:
                 try:
-                    publication.quote_attribution(t, publication_registry)
+                    publication.quote_attribution(t, publication_registry, repo_root=repo_root)
                 except ValueError as exc:
                     errors.append(str(exc))
         for ref in quote_refs.keys() - {t["id"] for t in pack_doc.get("texts", [])}:
             errors.append(f"{codes.PUBLICATION_RIGHT}: planned quote {ref} missing from pack")
+        if budget_plan is not None and registry_loaded:  # an empty, valid registry still checks every print
+            try:
+                errors.extend(
+                    _excerpt_budget_errors(
+                        f"{level}/{slug}", budget_plan, pack_doc, publication_registry, sources_instance, repo_root
+                    )
+                )
+            except ValueError as exc:
+                errors.append(str(exc))
 
         # 5. Exercises
         for x in pack_doc.get("exercises", []):
@@ -1186,6 +1272,84 @@ def verify_pack(
             sources_instance.close()
 
 
+def main_excerpt_report(argv: list[str] | None = None) -> int:
+    """Metadata-only course report of owned attributed excerpts per named source (#10106)."""
+    parser = argparse.ArgumentParser(
+        prog="python -m scripts.curriculum.evidence excerpt-report",
+        description=(
+            "Report, per owned Ukrainian Lessons / Anna Ohoiko source, the course-wide excerpted share against its cap.\n"
+            "Use before admitting an excerpt or to audit site data; it prints counts and characters, never source text."
+        ),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=(
+            "Examples:\n"
+            "  .venv/bin/python -m scripts.curriculum.evidence excerpt-report\n"
+            "  .venv/bin/python -m scripts.curriculum.evidence excerpt-report --json\n"
+            "  .venv/bin/python -m scripts.curriculum.evidence excerpt-report --no-db\n\n"
+            "Counts: every planned quote print in every active lesson plan, plus tracked site-data sentences\n"
+            "(site/src/data/lexicon-sentence-inventory.json, lexicon-daily-pool.json). A site row without a\n"
+            "locator is unresolved provenance and counts against every named source, never as zero.\n"
+            "With a sources database, registry denominators are checked against full sections.\n\n"
+            "Outputs:\n"
+            "  JSON or a table on stdout; no files written, read-only.\n\n"
+            "Exit codes:\n"
+            "  0: report produced and every cap holds (a source over cap through site data alone is reported\n"
+            "     over_cap and admits no new excerpt, without failing)\n"
+            "  1: a cap is exceeded by lesson prints, a policy is invalid, usage is unresolvable or a denominator drifted\n\n"
+            "Related: docs/l2-uk-direct/textbook-selection.yaml, registry/sources/owned-rights.yaml, issue #10106.\n\n"
+            "Outcome Codes:\n"
+            f"{codes.help_text()}\n"
+        ),
+    )
+    parser.add_argument("--json", action="store_true", help="Emit the machine-readable report as JSON on stdout")
+    parser.add_argument(
+        "--sources-db",
+        type=Path,
+        default=None,
+        help="Sources database for the denominator check (default: data/sources.db when present)",
+    )
+    parser.add_argument(
+        "--no-db", action="store_true", help="Skip the database denominator check (report shows not_checked)"
+    )
+    args = parser.parse_args(argv)
+
+    api = None
+    if not args.no_db:
+        candidate = sources.Sources(sources_db=args.sources_db) if args.sources_db else sources.Sources()
+        if candidate.sources_db.is_file():
+            api = candidate
+        else:
+            candidate.close()
+            if args.sources_db is not None:
+                print(f"Error: {codes.SOURCE_UNAVAILABLE}: sources database not found", file=sys.stderr)
+                return 1
+    try:
+        result = publication.course_report(execute=None if api is None else api._db().execute)
+    except ValueError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 1
+    finally:
+        if api is not None:
+            api.close()
+    if args.json:
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+    else:
+        print(f"Owned excerpt course report: status={result['status'].upper()} denominators={result['denominators']}")
+        for row in result["sources"]:
+            if "course_cap" not in row:
+                print(f"  {row['source']}: {row['status']}")
+                continue
+            print(
+                f"  {row['source']}: {row.get('status')} total={row.get('total_chars')} cap={row['course_cap']} "
+                f"site={row.get('site_chars')} lessons={row['lesson_chars']} admitted={row['admitted_excerpts']} "
+                f"kinds={','.join(row['kinds']) or 'none'}"
+            )
+        print(f"Unresolved site provenance: {result['unresolved_site_provenance']}")
+        for err in result["errors"]:
+            print(f"ERROR: {err}", file=sys.stderr)
+    return 1 if result["status"] == "failed" else 0
+
+
 def main_pack(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m scripts.curriculum.evidence pack-verify",
@@ -1200,13 +1364,20 @@ def main_pack(argv: list[str] | None = None) -> int:
             "  .venv/bin/python -m scripts.curriculum.evidence pack-verify a1 alphabet --strict\n"
             "  .venv/bin/python -m scripts.curriculum.evidence pack-verify a1 alphabet --offline\n"
             "  .venv/bin/python -m scripts.curriculum.evidence pack-verify a1 alphabet --json\n"
-            "  .venv/bin/python -m scripts.curriculum.evidence pack-verify a1 alphabet --sense-proof-dir PRIVATE_DIR\n\n"
+            "  .venv/bin/python -m scripts.curriculum.evidence pack-verify a1 alphabet --reference-meanings /path/meanings.jsonl\n"
+            "  .venv/bin/python -m scripts.curriculum.evidence pack-verify a1 alphabet --repo-root ../other-tree\n\n"
+            "Publication policy:\n"
+            "  Quote rights, owned excerpts and credits come from the --repo-root tree's\n"
+            "  docs/l2-uk-direct/textbook-selection.yaml and registry/sources/owned-rights.yaml; its plans and\n"
+            "  evidence are the default inputs. --plans-dir and --evidence-dir override only the input\n"
+            "  directories, never the policy tree. A --repo-root without both policy files fails.\n\n"
             "Sense bindings:\n"
-            "  A cited gloss whose binding CI cannot check (private commitment, review provenance) is\n"
-            "  checked against its host-local proof when present: the level receipt, key and private\n"
-            f"  meanings in --sense-proof-dir (else ${sense_bindings.PROOF_DIR_ENV}), or the review dispatch\n"
-            "  in the task store. Absent: a CI notice warning, never a pass. Present but not verifying:\n"
-            f"  {codes.SENSE_PROOF_INVALID}. Messages never name the directory or print private bytes.\n\n"
+            "  A cited gloss whose binding CI cannot check (book meaning, review provenance) is checked\n"
+            "  against its host-local proof when present: a book-backed binding must equal what selection\n"
+            f"  derives from the extracted book meanings (--reference-meanings, else {sense_bindings.MEANINGS_FILE}\n"
+            "  in this checkout or the main checkout), and a reviewed binding needs its review dispatch in\n"
+            "  the task store. Absent: a CI notice warning, never a pass. Present but not verifying:\n"
+            f"  {codes.SENSE_PROOF_INVALID}.\n\n"
             "Outputs:\n"
             "  None (read-only verification check)\n\n"
             "Exit codes:\n"
@@ -1225,16 +1396,21 @@ def main_pack(argv: list[str] | None = None) -> int:
     parser.add_argument("--evidence-dir", type=Path, default=None, help="Override evidence output directory")
     parser.add_argument("--plans-dir", type=Path, default=None, help="Override lesson plans directory")
     parser.add_argument(
+        "--repo-root",
+        type=Path,
+        default=None,
+        help="Curriculum tree whose publication policy, plans and evidence are read (default: this checkout)",
+    )
+    parser.add_argument(
         "--sources-db", type=Path, default=None, help="Override sources database path (default: data/sources.db)"
     )
     parser.add_argument("--vesum-db", type=Path, default=None, help="Override VESUM database path")
     parser.add_argument("--standard-path", type=Path, default=None, help="Override State Standard file path")
     parser.add_argument(
-        "--sense-proof-dir",
+        "--reference-meanings",
         type=Path,
         default=None,
-        help=f"Host-local sense-binding proof directory (default: ${sense_bindings.PROOF_DIR_ENV}); "
-        "absent keeps the CI notice",
+        help=f"Extracted book meanings JSONL (default: {sense_bindings.MEANINGS_FILE}); absent keeps the CI notice",
     )
 
     args = parser.parse_args(argv)
@@ -1261,7 +1437,8 @@ def main_pack(argv: list[str] | None = None) -> int:
             strict=args.strict,
             require_plan=False,
             report=report,
-            sense_proof_dir=args.sense_proof_dir,
+            reference_meanings=args.reference_meanings,
+            repo_root=args.repo_root,
         )
     except Exception as exc:
         if args.json:

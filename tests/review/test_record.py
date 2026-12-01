@@ -40,6 +40,33 @@ PROSE = "lesson prose alpha"
 ITEM = "alpha-item-text"
 
 
+# What a successful call of each rule-required Sources operation returns (rules core P2).
+REQUIRED_SOURCE_RESULTS = {
+    "verify_words": "Found: 1/1",
+    "query_cefr_level": "Found 1 results in **PULS CEFR**",
+    "check_russian_shadow": '{"matches_russian": false, "confidence": 0.0}',
+}
+
+
+def required_receipts(
+    ledger: Path,
+    digest: str,
+    review_id: str,
+    attempt_id: str,
+    tools: tuple[str, ...] = record.REQUIRED_APPROVAL_SOURCES,
+) -> None:
+    """Ledger one successful call of each required operation, as a review that ran them does."""
+    for tool in tools:
+        _record(
+            ledger,
+            manifest=digest,
+            result=REQUIRED_SOURCE_RESULTS[tool],
+            attempt_id=attempt_id,
+            review_id=review_id,
+            tool=tool,
+        )
+
+
 class World:
     """A tmp repository with a three-lesson module, its manifests, dispatch records and a database."""
 
@@ -120,12 +147,17 @@ class World:
         ids: tuple[str, str] | None = None,
         manifest: str | None = None,
         previous: str | None = None,
+        sources: tuple[str, ...] = record.REQUIRED_APPROVAL_SOURCES,
     ) -> dict[str, Any]:
-        """Write a review return, its ledger and (for the receipts a finding names) ledger records; returns the paths."""
+        """Write a review return, its ledger and (for the receipts a finding names) ledger records; returns the paths.
+
+        The ledger holds a successful call of each operation in ``sources`` (default: every rule-required one).
+        """
         review_id, attempt_id = ids or self.next_ids()
         digest = manifest or self.digest(n)
         ledger = self.ledgers / review_id / f"{attempt_id}.jsonl"
         create_empty_ledger(ledger)
+        required_receipts(ledger, digest, review_id, attempt_id, sources)
         checks = {name: "clean" for name in LESSON_CHECKS}
         if n == 3:
             checks["recap"] = "clean"
@@ -314,6 +346,37 @@ def test_an_accepted_return_writes_the_saved_return_the_verdict_file_and_one_row
     assert (attempt["level"], attempt["slug"], attempt["lesson_n"], attempt["kind"]) == (LEVEL, SLUG, 2, "lesson")
     assert attempt["manifest_sha256"] == world.digest(2) and attempt["task_id"] == "review-claude"
     assert len(world.db_rows("findings")) == 2
+
+
+@pytest.mark.parametrize(
+    ("findings", "missing", "recorded"),
+    [
+        *(
+            pytest.param([], (tool,), "REJECTED", id=f"approve-without-{tool}")
+            for tool in record.REQUIRED_APPROVAL_SOURCES
+        ),
+        pytest.param([], (), "APPROVE", id="approve-with-all-three"),
+        pytest.param(
+            [finding("F-01", severity="MAJOR")], record.REQUIRED_APPROVAL_SOURCES, "REVISE", id="revise-without-any"
+        ),
+    ],
+)
+def test_ukrainian_approval_recorded_without_the_rule_required_sources_operations_is_refused(
+    world: World, findings: list[dict[str, Any]], missing: tuple[str, ...], recorded: str
+) -> None:
+    """Defect class: a Ukrainian approval recorded without the rule-required Sources operations (rules core P2).
+
+    An APPROVE needs a successful verify_words, query_cefr_level and check_russian_shadow receipt in its own
+    ledger; each one missing refuses it with a code naming that operation. A REVISE records without them.
+    """
+    present = tuple(tool for tool in record.REQUIRED_APPROVAL_SOURCES if tool not in missing)
+    outcome = world.record(world.make_return(2, findings, sources=present))
+    assert outcome.verdict == recorded
+    assert outcome.accepted is (recorded != "REJECTED")
+    expected = [f"{record.REQUIRED_SOURCE_MISSING}{tool}" for tool in missing] if recorded == "REJECTED" else []
+    assert list(outcome.rejection_codes or []) == expected
+    [attempt] = world.db_rows("attempts")
+    assert attempt["verdict"] == recorded
 
 
 def test_identities_come_from_the_dispatch_record_not_from_the_return(world: World) -> None:
@@ -1223,6 +1286,7 @@ def test_a_plan_verdict_written_by_record_is_accepted_by_plan_promote(
     ledger = tmp_path / "review-receipts" / "review-p" / "attempt-p.jsonl"
     create_empty_ledger(ledger)
     _record(ledger, manifest=digest, result="attested result", attempt_id="attempt-p", review_id="review-p")
+    required_receipts(ledger, digest, "review-p", "attempt-p")
     review = tmp_path / "plan.return.yaml"
     _dump(
         review,
@@ -1853,6 +1917,101 @@ def test_a_placeholder_line_the_recorder_cannot_replace_refuses_before_saving(wo
     _assert_unattestable_records_nothing(world, made, task_id="review-attested", cause="not in the form")
 
 
+def test_a_bare_exact_placeholder_is_attested(world: World) -> None:
+    """#13530: a seat that drops the template's quotes (``prompt_sha256: <prompt_sha256>``) is attested, not refused."""
+    made = world.make_return(2)
+    sent = _rendered(world, made)
+    world.task("review-attested", "claude", "claude-sonnet-5", prompt_sha256=sent, review_attempt=_bound(world, made))
+    _with_placeholder_prompt_sha(made)
+    text = made["review"].read_text(encoding="utf-8")
+    made["review"].write_text(text.replace('"<prompt_sha256>"', "<prompt_sha256>"), encoding="utf-8")
+    outcome = world.record(made, task_id="review-attested")
+    assert outcome.accepted, outcome.rejection_codes
+    saved = yaml.safe_load((world.root / outcome.saved_return).read_text(encoding="utf-8"))
+    assert saved["reviewer"]["prompt_sha256"] == sent
+
+
+_REAL = "ef" * 32
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        pytest.param("reviewer:\n  prompt_sha256: <prompt_sha256>  # seat\n", id="bare-trailing-comment"),
+        pytest.param('reviewer:\n  prompt_sha256: "<prompt_sha256>" # seat\n', id="quoted-trailing-comment"),
+        pytest.param("reviewer:\n  prompt_sha256: x<prompt_sha256>\n", id="char-before"),
+        pytest.param("reviewer:\n  prompt_sha256: <prompt_sha256>x\n", id="char-after"),
+        pytest.param('reviewer:\n  prompt_sha256: " <prompt_sha256>"\n', id="space-inside-quotes"),
+        pytest.param("reviewer:\n  prompt_sha256: <prompt_sha256>>\n", id="doubled-bracket"),
+        pytest.param(
+            f'reviewer:\n  prompt_sha256: "{_REAL}"\n  prompt_sha256: <prompt_sha256>\n', id="second-key-after-real"
+        ),
+        pytest.param(
+            f'reviewer:\n  prompt_sha256: "{_REAL}"\n  prompt_sha256: "<prompt_sha256>"\n',
+            id="second-key-after-real-quoted",
+        ),
+        pytest.param(
+            "reviewer:\n  prompt_sha256: <prompt_sha256>\n  prompt_sha256: <prompt_sha256>\n", id="second-key-twice"
+        ),
+        pytest.param(
+            f'reviewer:\n  "prompt_sha256": "{_REAL}"\n  prompt_sha256: <prompt_sha256>\n', id="second-key-quoted"
+        ),
+        pytest.param(
+            f"reviewer:\n  ? prompt_sha256\n  : {_REAL}\n  prompt_sha256: <prompt_sha256>\n", id="second-key-explicit"
+        ),
+        pytest.param(
+            f'reviewer:\n  "prompt\\x5fsha256": "{_REAL}"\n  prompt_sha256: <prompt_sha256>\n', id="second-key-escaped"
+        ),
+        pytest.param(
+            f"base: &b\n  prompt_sha256: {_REAL}\nreviewer:\n  <<: *b\n  prompt_sha256: <prompt_sha256>\n",
+            id="second-key-merged",
+        ),
+        pytest.param(
+            "reviewer:\n  prompt_sha256: <prompt_sha256>\nreviewer:\n  prompt_sha256: <prompt_sha256>\n",
+            id="second-reviewer-mapping",
+        ),
+        pytest.param(
+            f'reviewer:\n  prompt_sha256: <prompt_sha256>\n<<:\n  reviewer:\n    prompt_sha256: "{_REAL}"\n',
+            id="second-reviewer-merged-at-top",
+        ),
+        pytest.param(
+            f'reviewer:\n  prompt_sha256: <prompt_sha256>\n"<<":\n  reviewer:\n    prompt_sha256: "{_REAL}"\n',
+            id="second-reviewer-quoted-merge-at-top",
+        ),
+        pytest.param(
+            f'reviewer:\n  "\\x3c<": {{prompt_sha256: "{_REAL}"}}\n  prompt_sha256: <prompt_sha256>\n',
+            id="second-key-escaped-merge",
+        ),
+        pytest.param(
+            f"reviewer:\n  !!str <<: {{prompt_sha256: {_REAL}}}\n  prompt_sha256: <prompt_sha256>\n",
+            id="second-key-str-tagged-merge",
+        ),
+        pytest.param(
+            f"reviewer:\n  !!binary cHJvbXB0X3NoYTI1Ng==: {_REAL}\n  prompt_sha256: <prompt_sha256>\n",
+            id="second-key-binary-tag",
+        ),
+        pytest.param(
+            f"!!binary cmV2aWV3ZXI=:\n  prompt_sha256: {_REAL}\nreviewer:\n  prompt_sha256: <prompt_sha256>\n",
+            id="second-reviewer-binary-tag",
+        ),
+        pytest.param("reviewer:\n  prompt_sha256: <prompt_sha256>\n".encode("utf-16"), id="not-utf-8"),
+        pytest.param("reviewer:\n  model: m\nprompt_sha256: <prompt_sha256>\n", id="outside-reviewer-top-level"),
+        pytest.param(
+            "reviewer:\n  model: m\nchecks:\n  prompt_sha256: <prompt_sha256>\n", id="outside-reviewer-other-map"
+        ),
+        pytest.param("reviewer: {model: m, prompt_sha256: <prompt_sha256>}\n", id="flow-style"),
+        pytest.param("reviewer:\nprompt_sha256: <prompt_sha256>\n", id="indent-zero"),
+        pytest.param("reviewer:\n  model: m\n    prompt_sha256: <prompt_sha256>\n", id="indent-over"),
+        pytest.param(f"reviewer:\n  prompt_sha256: {_REAL}\n", id="real-digest-bare"),
+        pytest.param(f"reviewer:\n  prompt_sha256: '{_REAL}'\n", id="real-digest-quoted"),
+    ],
+)
+def test_a_placeholder_that_is_not_the_single_exact_reviewer_line_is_never_attested(text: str | bytes) -> None:
+    """#13530 held-out set: only the one reviewer prompt_sha256 line whose value is exactly the placeholder is filled."""
+    data = text if isinstance(text, bytes) else text.encode()
+    assert record.attest_prompt_sha256(data, "cd" * 32) == data
+
+
 def _attestable_placeholder_return(world: World) -> dict[str, Any]:
     made = world.make_return(2)
     sent = _rendered(world, made)
@@ -1861,6 +2020,34 @@ def _attestable_placeholder_return(world: World) -> dict[str, Any]:
     world.capture_result(made, "review-attested")
     made["sent"] = sent
     return made
+
+
+@pytest.mark.parametrize(
+    ("line_end", "prefix", "comment"),
+    [
+        pytest.param(b"\r\n", b"", b"", id="crlf"),
+        pytest.param(b"\r", b"", b"", id="cr"),
+        pytest.param(b"\n", b"\xef\xbb\xbf", b"", id="utf8-bom"),
+        pytest.param(b"\n", b"", "# Seat’s comment\n".encode(), id="column-zero-comment"),
+    ],
+)
+def test_recorder_attests_placeholder_in_alternate_layouts(
+    world: World, line_end: bytes, prefix: bytes, comment: bytes,
+) -> None:
+    """#13533 regression: placeholder location depends on line-ending/BOM/comment layout."""
+    made = _attestable_placeholder_return(world)
+    path = made["review"]
+    doc = yaml.safe_load(path.read_bytes())
+    text = yaml.safe_dump({"reviewer": doc.pop("reviewer"), **doc}, sort_keys=False, allow_unicode=True).encode()
+    data = prefix + text.replace(b"  prompt_sha256:", comment + b"  prompt_sha256:", 1).replace(b"\n", line_end)
+    path.write_bytes(data)
+    world.capture_result(made, "review-attested")
+
+    outcome = world.record(made, task_id="review-attested")
+
+    assert outcome.accepted, outcome.rejection_codes
+    saved = (world.root / outcome.saved_return).read_bytes()
+    assert saved == data.replace(b"<prompt_sha256>", f'"{made["sent"]}"'.encode(), 1)
 
 
 def test_a_relative_manifest_path_attests_like_an_absolute_one(

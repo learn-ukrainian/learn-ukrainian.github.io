@@ -108,6 +108,12 @@ open_questions:
   Культура слова (3), and literary corpora outside the Ukrlib collection (e.g. izbornyk.org.ua). (Note: Великий
   тлумачний словник сучасної української мови / ВТС was admitted and registered under #8977 / #6321 as vts_busel_slovnyk_me).
   Each remaining unregistered source needs its own entry.'
+- 'Owned-book credits unverified (#13506): no source page attests these three credits, so they stay unverified
+  until a title, imprint or credit page is ingested. owned-fmu-1-premium (ulp_private; credit from its registry
+  resource_credit): Sources holds its episode pages, whose running header gives the title, but no title, imprint or
+  credit page, so the author credit is unattested. owned-yabluko-advanced and owned-hto-bachyv-khomiaka (cite-only,
+  not quotable, no entry here; credit from registry/sources/owned-rights.yaml, no author recorded): Sources holds
+  only the vocabulary lists of the first, with no title, imprint or credit page, and no chunk of the second.'
 sources:
 - id: ulif
   permission_status: verbal-granted-written-pending
@@ -1790,10 +1796,14 @@ sources:
   - internal
   - site
   appears_note: >-
-    Public learner pages (lexicon and word cards) may quote her example sentences and glosses with visible
-    credit to Anna Ohoiko and the book title, linked to her work where possible. Her teaching content is never
-    republished as our own. We learn from her teaching methods as from any other teacher and author
-    our own curriculum, following docs/best-practices/ulp-presentation-pattern.md.
+    Public learner pages (lexicon, word cards and fresh-build lessons) may quote example sentences and glosses
+    from these works, never from the transcripts or charts, with visible credit to each work's authors as
+    published and its title, linked to the work where possible: «Як іноземці козака рятували» is by Natalia
+    Pendiur, with Anna Ohoiko as production editor and publisher; the other quotable works are by Anna Ohoiko.
+    Resource lists credit the Ukrainian Lessons charts to Anna Ohoiko and Kateryna Smuk. Lessons quote only excerpts that docs/l2-uk-direct/textbook-selection.yaml admits one by one
+    as an example sentence or gloss, within its per-excerpt, per-lesson and course-wide caps (#10106). The
+    authors' teaching content is never republished as our own. We learn from their teaching methods as from any
+    other teacher and author our own curriculum, following docs/best-practices/ulp-presentation-pattern.md.
   stored_in:
   - data/sources.db textbooks/textbook_sections (L0, unchanged)
   - data/lexdata.db L1 (derived)
@@ -1826,11 +1836,13 @@ sources:
     searched: []
   citation:
     form: >-
-      Mark quoted example sentences and glosses as quotations and display "Anna Ohoiko, <book title>" beside
-      them, linked to her work where possible. Keep the source locator for each quotation. Visible attribution
-      credits and promotes her work without presenting it as our own teaching content. Anna Ohoiko directly
-      consented to citation display on 2026-10-20 after reviewing example citations from her books.
-    shown_label: Anna Ohoiko, <book title>
+      Mark quoted example sentences and glosses as quotations and display "<authors as published>, «<title>»"
+      beside them, linked to the work where possible; the authors and title come from the work's registry
+      resource_credit in docs/l2-uk-direct/textbook-selection.yaml. Keep the source locator for each quotation.
+      Visible attribution credits and promotes the authors' work without presenting it as our own teaching
+      content. Anna Ohoiko directly consented to citation display on 2026-10-20 after reviewing example
+      citations from her books.
+    shown_label: <authors as published>, «<title>»
   removal:
     route: https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues
     scope: the Atlas/practice fields carrying this source's label; the same fields in the open dataset export; the
