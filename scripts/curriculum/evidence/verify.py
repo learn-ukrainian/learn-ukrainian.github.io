@@ -761,8 +761,9 @@ def _excerpt_budget_errors(
     """
     texts = {text["id"]: text for text in pack_doc.get("texts", []) if isinstance(text, dict) and "id" in text}
     examples = {ex["id"]: ex for ex in pack_doc.get("examples", []) if isinstance(ex, dict) and "id" in ex}
+    exercises = {ex["id"]: ex for ex in pack_doc.get("exercises", []) if isinstance(ex, dict) and "id" in ex}
     usages, found = publication.lesson_print_errors(
-        module, plan_doc, texts, examples, registry, replaces=(module, None), repo_root=repo_root
+        module, plan_doc, texts, examples, registry, exercises=exercises, replaces=(module, None), repo_root=repo_root
     )
     errors = list(dict.fromkeys(message for _step, message in found))
     if usages:

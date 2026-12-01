@@ -150,6 +150,7 @@ def _excerpt_budget_gaps(
     """Owned-excerpt and recap print rights, lesson budgets and course caps, as publication_right gaps."""
     texts = {rid: rec for rid, rec in pack_records.items() if record_list_map.get(rid) == "texts"}
     examples = {rid: rec for rid, rec in pack_records.items() if record_list_map.get(rid) == "examples"}
+    exercises = {rid: rec for rid, rec in pack_records.items() if record_list_map.get(rid) == "exercises"}
     lesson = {"lessons": [plan_entry]}
     try:
         if repo_root is not None:
@@ -172,7 +173,7 @@ def _excerpt_budget_gaps(
     lesson_key = str(plan_entry.get("n", 1))
     try:
         _usages, found = publication.lesson_print_errors(
-            module, lesson, texts, examples, registry, replaces=(module, lesson_key), repo_root=repo_root
+            module, lesson, texts, examples, registry, exercises=exercises, replaces=(module, lesson_key), repo_root=repo_root
         )
     except ValueError as exc:  # e.g. an unreadable owned-rights overlay
         return [Gap(step=first_step_id, need="publication_right", detail=str(exc))]

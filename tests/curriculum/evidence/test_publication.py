@@ -736,7 +736,8 @@ def test_activity_learner_reads_are_charged_to_excerpt_caps(tmp_path, selection)
     plan["lessons"][0]["activities"].append({"id": "a2", "learner_reads": ["T-001"]})
     _tree(tmp_path, {})  # an empty synthetic course: no site data, no other plans
     _usages, found = publication.lesson_print_errors(
-        "a1/syn", plan, {"T-001": a, "T-002": b}, {}, entries, replaces=("a1/syn", None), repo_root=tmp_path
+        "a1/syn", plan, {"T-001": a, "T-002": b}, {}, entries,
+        exercises={}, replaces=("a1/syn", None), repo_root=tmp_path
     )
     assert ("s1", "excerpt_lesson_budget") in [(step, message.split(":", 1)[0]) for step, message in found]
 
@@ -772,7 +773,8 @@ def test_owned_source_examples_and_unregistered_recap_prints_refuse():
         ]
     }
     usages, found = publication.lesson_print_errors(
-        "a1/syn", plan, {"T-002": alias}, {"EX-001": example}, publication.load_registry(), replaces=("a1/syn", None)
+        "a1/syn", plan, {"T-002": alias}, {"EX-001": example}, publication.load_registry(),
+        exercises={}, replaces=("a1/syn", None)
     )
     assert usages == []
     assert [(step, message.split(":", 1)[0]) for step, message in found] == [
@@ -783,6 +785,111 @@ def test_owned_source_examples_and_unregistered_recap_prints_refuse():
     draft = {"steps": [{"id": "s1", "blocks": [{"kind": "example", "ref": "EX-001"}]}]}
     errors = publication.printed_excerpt_errors(draft, plan["lessons"][0], {}, {"EX-001": example})
     assert errors and errors[0].startswith("excerpt_lesson_budget:")
+
+
+def test_owned_exercise_learner_reads_refuse_at_all_publication_gates(tmp_path):
+    """Defect class (#13506 item 6): uncharged owned exercise print."""
+    from scripts.build.fresh.assemble import check_5_assembly
+    from scripts.build.fresh.preflight import preflight_lesson
+    from scripts.curriculum.evidence.verify import _excerpt_budget_errors
+
+    owned = excerpt_record(S1, "Synthetic print", rid="X-001")
+    public = excerpt_record(BOOK, "Synthetic print", rid="X-002")
+    pack = {"exercises": [owned, public]}
+    lesson_entry = {
+        "n": 1,
+        "steps": [
+            {"id": "s1", "task": {"learner_reads": ["X-001", "X-002"]}},
+            {"id": "s2", "practice": ["a1"]},
+            {"id": "s3", "practice": ["a1"]},
+        ],
+        "activities": [{"id": "a1", "learner_reads": [{"ref": "X-001", "words": ["Synthetic"]}, "X-002"]}],
+    }
+    plan = {"lessons": [lesson_entry]}
+    entries = admitted(owned)
+    _tree(tmp_path, {})
+    (tmp_path / publication.REGISTRY_FILE).parent.mkdir(parents=True)
+    (tmp_path / publication.REGISTRY_FILE).write_text(yaml.safe_dump({"sources": entries}))
+
+    preflight = preflight_lesson(lesson_entry, pack=pack, word_store={"words": []}, repo_root=tmp_path)
+    gaps = [(gap.step, gap.detail) for gap in preflight.gaps if gap.need == "publication_right"]
+    check_5 = check_5_assembly({"status": "ok", "steps": []}, plan, pack, {}, "a1", "syn", 1, repo_root=tmp_path)
+    pack_errors = _excerpt_budget_errors("a1/syn", plan, pack, entries, None, tmp_path)
+    refusal = (
+        "owned_quote_refused: X-001 owned-source exercise records never print; "
+        "quote a registry-admitted text record instead"
+    )
+    assert (gaps, check_5.reason, pack_errors) == (
+        [("s1", refusal), ("s2", refusal)],
+        refusal,
+        [refusal],
+    )
+
+
+def test_owned_activity_reads_print_registry_credit_beside_component(tmp_path, monkeypatch):
+    """Defect class (#13506 item 7): missing attribution next to an owned activity read."""
+    from types import SimpleNamespace
+
+    from scripts.build.fresh import assemble
+
+    owned = excerpt_record(S1, "Synthetic print")
+    entries = admitted(owned)
+    entries[S1]["resource_credit"] = {
+        "author": "Fixture & Author",
+        "title": "Synthetic source",
+        "url": "https://example.com/source",
+    }
+    _tree(tmp_path, {})
+    (tmp_path / publication.REGISTRY_FILE).parent.mkdir(parents=True)
+    (tmp_path / publication.REGISTRY_FILE).write_text(yaml.safe_dump({"sources": entries}))
+    pack = {"texts": [owned]}
+    words = {"words": []}
+    lesson_entry = {
+        "n": 1,
+        "title": "Synthetic lesson",
+        "steps": [{"id": "s1", "practice": ["inline"]}],
+        "activities": [
+            {"id": "inline", "type": "true-false", "placement": "inline", "learner_reads": ["T-001"]},
+            {"id": "workbook", "type": "true-false", "placement": "workbook",
+             "learner_reads": [{"ref": "T-001", "words": ["Synthetic"]}]},
+            {"id": "uncredited", "type": "true-false", "placement": "workbook"},
+        ],
+    }
+    plan = {"arc_ref": {"position": 1}, "lessons": [lesson_entry]}
+    draft = {
+        "status": "ok",
+        "inputs": {"lesson_lock_entry_sha256": "fixture"},
+        "steps": [{"id": "s1", "blocks": [{"kind": "activity", "ref": "inline"}]}],
+        "activities": [
+            {"id": activity_id, "items": [{"statement": text, "correct": True}]}
+            for activity_id, text in (
+                ("inline", "Synthetic print"),
+                ("workbook", "Synthetic"),
+                ("uncredited", "Uncredited"),
+            )
+        ],
+    }
+    monkeypatch.setattr(assemble, "planned_state", lambda *args, **kwargs: SimpleNamespace(
+        cumulative_core_count=0, waiver=None
+    ))
+    monkeypatch.setattr(assemble, "compute_lesson_immersion_band", lambda **kwargs: SimpleNamespace(
+        band_key="a1-orientation"
+    ))
+    monkeypatch.setattr(assemble.lesson_lock, "check_lesson_lock", lambda *args, **kwargs: (True, ""))
+    monkeypatch.setattr(assemble.lesson_lock, "compute_lesson_lock", lambda *args, **kwargs: {
+        "lessons": [{"n": 1, "entry_sha256": "fixture"}]
+    })
+    expanded, provenance = assemble.assemble_expanded_document(draft, plan, pack, words, "a1", "syn", 1)
+    result = assemble.check_9_stress_and_render(
+        expanded, draft, plan, pack, words, SimpleNamespace(tokens=[]), "a1", "syn", 1,
+        provenance_doc=provenance, repo_root=tmp_path, site_dir=tmp_path / "output",
+    )
+    assert result.passed, result.reason
+    mdx = (tmp_path / "output/1.mdx").read_text()
+    components = mdx.split("<TrueFalse ")[1:]
+    credit = "\n\n> — *Fixture &amp; Author, «Synthetic source»*"
+    assert len(components) == 3
+    assert [part.partition("/>")[2].startswith(credit) for part in components] == [True, True, False]
 
 
 def test_recap_word_selection_is_charged_for_what_it_prints(tmp_path):
@@ -803,7 +910,8 @@ def test_recap_word_selection_is_charged_for_what_it_prints(tmp_path):
     plan["lessons"][0]["steps"][1]["task"]["learner_reads"][0]["words"] = ["word"] * 30
     _tree(tmp_path, {})  # an empty synthetic course: no site data, no other plans
     _usages, found = publication.lesson_print_errors(
-        "a1/syn", plan, {"T-001": record}, {}, entries, replaces=("a1/syn", None), repo_root=tmp_path
+        "a1/syn", plan, {"T-001": record}, {}, entries,
+        exercises={}, replaces=("a1/syn", None), repo_root=tmp_path
     )
     assert [(step, message.split(":", 1)[0]) for step, message in found] == [("s1", "publication_limit")]
 
