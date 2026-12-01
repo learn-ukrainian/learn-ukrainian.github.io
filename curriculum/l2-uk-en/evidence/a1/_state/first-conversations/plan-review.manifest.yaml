@@ -34,7 +34,7 @@ inputs:
     sha256: d22c3b64cbc468d3d9e5dbb99cc7c7d1e635148d872cf007403c69c62a528976
   validate_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/first-conversations/plan-validate.report.json
-    sha256: 4ecc0275f724499f5d045d6fbb39ed18f9d2fb5eef62d4f9d8fcf21743ea2732
+    sha256: e653466e158135c522564f6baad3321685eb483a6919627382c7824ba0f286a1
   words:
     path: curriculum/l2-uk-en/evidence/a1/_words.yaml
     sha256: d918d3155c15d290e57204b5c6a80c3b575d8f3a55a538c176e213f6d39615e4
