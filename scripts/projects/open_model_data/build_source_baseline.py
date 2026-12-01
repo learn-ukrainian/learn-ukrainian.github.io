@@ -10,10 +10,11 @@ import argparse
 import hashlib
 import json
 import resource
-import sqlite3
 import time
 from pathlib import Path
 from typing import Any
+
+from lu_machinery.lib.readonly_sqlite import open_readonly
 
 STAGES = (
     "acquisition",
@@ -92,12 +93,6 @@ def write_raw(path: Path, raw: bytes) -> tuple[str, int]:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(raw)
     return sha256_bytes(raw), len(raw)
-
-
-def open_ro(path: Path) -> sqlite3.Connection:
-    con = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
-    con.execute("PRAGMA query_only = ON")
-    return con
 
 
 def strip_stress(text: str) -> str:
@@ -358,9 +353,9 @@ def build_requirements(repo_root: Path) -> dict[str, Any]:
 
 
 def rebuild_cohort_123(
-    scon: sqlite3.Connection,
-    vcon: sqlite3.Connection,
-    acon: sqlite3.Connection,
+    scon,
+    vcon,
+    acon,
     atlas_manifest_lemmas: set[str],
     input_hashes: dict[str, str],
 ) -> tuple[dict[str, Any], dict[str, Any], list[dict[str, Any]], set[int]]:
@@ -552,7 +547,7 @@ def make_range(
     }
 
 
-def extract_vesum_entry_blocks(vcon: sqlite3.Connection, entry_ids: list[int]) -> dict[int, dict[str, Any]]:
+def extract_vesum_entry_blocks(vcon, entry_ids: list[int]) -> dict[int, dict[str, Any]]:
     target = set(entry_ids)
     by_eid: dict[int, list[tuple[Any, ...]]] = {eid: [] for eid in entry_ids}
     all_form_ids: list[int] = []
@@ -619,11 +614,11 @@ def main() -> int:
     atlas_manifest_doc = json.loads(args.atlas_manifest.read_text(encoding="utf-8"))
     atlas_manifest_lemmas = {e["lemma"] for e in atlas_manifest_doc["entries"]}
 
-    scon = open_ro(args.primary_root / "data/sources.db")
-    vcon = open_ro(args.primary_root / "data/vesum.db")
-    rcon = open_ro(args.primary_root / "data/lexicon/cache/ulif_raw.sqlite")
-    acon = open_ro(args.primary_root / "data/atlas.db")
-    gcon = open_ro(args.primary_root / "data/grac_frequency.db")
+    scon = open_readonly(args.primary_root / "data/sources.db")
+    vcon = open_readonly(args.primary_root / "data/vesum.db")
+    rcon = open_readonly(args.primary_root / "data/lexicon/cache/ulif_raw.sqlite")
+    acon = open_readonly(args.primary_root / "data/atlas.db")
+    gcon = open_readonly(args.primary_root / "data/grac_frequency.db")
 
     try:
         # 1. Rebuild 123-case cohort & post-cutoff residual
