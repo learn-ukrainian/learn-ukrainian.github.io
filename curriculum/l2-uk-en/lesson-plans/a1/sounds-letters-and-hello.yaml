@@ -3,7 +3,7 @@ module: sounds-letters-and-hello
 level: a1
 sequence: 2
 slug: sounds-letters-and-hello
-version: '15.0'
+version: '16.0'
 title: Привіт!
 subtitle: Useful spoken greetings, staged sound-letter links, stress and speech melody
 focus: Adult first encounters with English support, an alphabet overview, twelve acquired letters, greetings
@@ -38,6 +38,9 @@ changelog:
 - '15.0 (2026-12-01): Bind publisher letter models under DEC-A3A0-A1LISTEN. Use the dedicated recordings
   for listening and keep early phrase practice by ear. Vary sound-letter practice and give the recap a concrete
   offer to answer. Teach the W-294 farewell sense in the lesson context and track the formula binding separately.'
+- '16.0 (2026-12-01): Apply the independent plan review. Keep the whole-video contour example unscored,
+  align courtesy responses and time-of-day consolidation with their situations, and apply the stress cue
+  to the familiar greeting only.'
 arc_ref:
   level: a1
   position: 2
@@ -47,7 +50,7 @@ evidence_ref:
 lessons:
 - n: 1
   slug: hello-and-alphabet
-  title: Привіт!
+  title: First greeting by ear
   kind: teach
   job: Hear and practise a peer greeting, then connect the first four written letters to their spoken models.
   rationale: Begin with a useful spoken turn. Use English for the situation, meaning and feedback. Show
@@ -96,8 +99,9 @@ lessons:
     needs: []
     teach: Give a familiar-peer arrival situation and its meaning in English. Play the dedicated V-105 greeting,
       let the learner echo it, and compare the sound they heard with the idea of a written letter. Keep
-      the written Ukrainian greeting out of this lesson's models, options and feedback. If the recording
-      cannot play, the learner can match the greeting's English meaning to the situation.
+      the written Ukrainian greeting out of the worked models, answer options and feedback until lesson
+      3. Treat the module and lesson headings as navigation. If playback is unavailable, match the greeting's
+      English meaning to the situation.
     introduces:
       letters: []
       grammar:
@@ -696,10 +700,11 @@ lessons:
     - a1
     needs: []
     teach: Play V-105 before showing the written greeting. Let the learner hear and echo its strong beat,
-      then reveal the engine-marked word. In the first peer exchange of V-103, point out the greeting, the
-      question about how the peer is doing, and the peer's reply. Replay the exchange and trace the voice
-      on each turn. Give only English meanings for the question and reply, and keep both outside the word
-      inventory. Use T-104 and T-105 for the three visual contour models.
+      then show the engine-marked word. Use T-104 and T-105 to model and explain statement, question and
+      exclamation contours with three pitch drawings and short English situations. In the opening peer exchange
+      of V-103, invite the learner to notice when a speaker greets, asks a question and answers. Give English
+      meanings for the question and reply. Keep the whole exchange unscored because the pack has no verified
+      playback intervals.
     introduces:
       letters: []
       grammar:
@@ -759,10 +764,11 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: Tap the stronger beat in V-105, then check it against the engine-marked greeting. Replay the
-      first peer exchange in V-103 and follow its question and reply. Trace the voice on a worked contour
-      drawing as each turn plays. Without audio, trace the drawings and say the decodable greeting using
-      the stress mark.
+    focus: Tap the stronger beat in V-105 and check it against the engine-marked greeting. Use T-104 and
+      T-105 to match three worked pitch drawings to English statement, question and exclamation situations.
+      On the optional replay of the V-103 peer exchange, trace the speaker's voice using the drawings for
+      reference. Keep that whole-video replay unscored. Without audio, trace the drawings and use the stress
+      mark to say the decodable greeting.
     targets:
     - W-074
     learner_reads: []
@@ -780,10 +786,10 @@ lessons:
   - id: a3
     type: quiz
     placement: workbook
-    focus: With V-105, choose which beat is stronger before revealing the written stress mark. With V-103,
-      use English situation cues to follow the opening peer exchange. Choose the pitch drawing for one turn
-      after hearing it. Practise the three contours in the text route with the visible pitch drawings and
-      without punctuation as an answer cue.
+    focus: With V-105, choose which beat is stronger before revealing the written stress mark. In a separate
+      set of items, match each visible pitch drawing to its English situation. Use statement, question and
+      exclamation as different communicative intentions. Show why the drawing fits the intention in feedback.
+      Score the bound V-105 stress task and the visual matching only.
     targets:
     - W-074
     learner_reads: []
@@ -792,9 +798,10 @@ lessons:
   - id: a4
     type: observe
     placement: workbook
-    focus: 'Choose and rehearse a response to a concrete adult situation: someone has just helped you, you
-      need to interrupt, or you accidentally bump into them. Show the English reason for each selection
-      and offer replay of the matching Ukrainian recording.'
+    focus: For three new adult situations, add the polite marker to an English-supported request to pass
+      a pen, thank someone who has just helped, or apologise for bumping into someone. Give the English
+      reason for each selection and replay its dedicated phrase if available. Each situation has its own
+      target.
     targets:
     - W-291
     - W-292
@@ -803,17 +810,17 @@ lessons:
     model: X-101
   videos:
   - evidence: V-103
-    use: Use the opening peer exchange to hear a greeting, a question and a reply.
+    use: Unscored listening to the opening peer exchange for speech contours.
   - evidence: V-104
     use: Optional whole-video exposure to courtesy.
   - evidence: V-105
     use: Play this model for stress, speech melody or the courtesy response.
   - evidence: V-114
-    use: Play this model for stress, speech melody or the courtesy response.
+    use: Dedicated spoken model for the courtesy response.
   - evidence: V-115
-    use: Play this model for stress, speech melody or the courtesy response.
+    use: Dedicated spoken model for the courtesy response.
   - evidence: V-116
-    use: Play this model for stress, speech melody or the courtesy response.
+    use: Dedicated spoken model for the courtesy response.
   practice:
     vocabulary: core
     stress: []
@@ -960,23 +967,31 @@ lessons:
     learner_reads: []
     model: X-101
   - id: a3
+    type: observe
+    placement: workbook
+    focus: Hear V-117 through V-120 and choose an opening or a closing for new English scenes. Include a
+      morning arrival at reception, an evening arrival at reception, an ordinary daytime arrival and a departure.
+      Keep the Ukrainian formulas by ear. With playback unavailable, match the English meaning cards to
+      the situations. Explain why the time and the relationship matter for each answer.
+    targets:
+    - W-287
+    - W-288
+    - W-289
+    - W-290
+    learner_reads: []
+    model: X-101
+  - id: a4
     type: order
     placement: workbook
-    focus: Order three shuffled cards for a short adult encounter. Read the familiar greeting and negative
-      response in Ukrainian. Put the English offer card between them. Then say the two learned Ukrainian
-      turns and explain which turn opened the encounter and which declined the offer.
+    focus: Reassemble a short reception exchange from English situation cards for the opening, the seat
+      offer, the reply and the closing. Choose an appropriate learned greeting and farewell for the chosen
+      time of day. Replay and say those two Ukrainian turns when audio is available. The English cards let
+      the learner plan the same exchange without seeing untaught spellings.
     targets:
-    - W-074
-    - W-062
-    learner_reads: []
-  - id: a4
-    type: odd-one-out
-    placement: workbook
-    focus: Inspect groups of the acquired greeting’s glyphs; identify the single source spelling mismatch,
-      then read the correct word and use it for a chosen recipient. Wrong variants remain visibly labelled
-      letter-tile puzzles, never taught as Ukrainian words.
-    targets:
-    - W-074
+    - W-287
+    - W-288
+    - W-289
+    - W-290
     learner_reads: []
   videos:
   - evidence: V-102
@@ -1100,14 +1115,17 @@ lessons:
       context_en: Choose a familiar peer or an unfamiliar receptionist. Pick morning or evening. They ask,
         “Would you like a seat?” Decide whether to accept or decline.
       instruction_en: Greet the person at that time of day, accept or decline the seat, thank them, and
-        say goodbye. Replay the matching phrase recordings for rehearsal. If playback is unavailable, use
-        the English cue cards to decide on each turn and the already decodable greeting and negative reply
-        to practise those turns aloud. Check the worked exchange after you choose.
+        say goodbye. Replay the matching phrase recordings for rehearsal. Without playback, choose the turns
+        from the English cue cards and recall the corresponding learned spoken models. For a familiar peer,
+        use the stress-marked familiar greeting when that is the chosen opening. For a receptionist, use
+        the time-appropriate formal greeting and farewell from lesson 5. Check the worked exchange for your
+        chosen situation after you respond.
       response_mode: spoken
       success_criteria_en:
       - The opening and farewell fit the relationship and the chosen time.
       - The answer matches the learner's decision about the seat and the exchange includes thanks.
-      - The spoken rehearsal uses the taught models, with the stress cue present on the decodable greeting.
+      - The spoken rehearsal uses the taught models. Use the stress cue when the opening is the familiar
+        peer greeting.
       learner_reads: []
   consolidation: []
   activities: []

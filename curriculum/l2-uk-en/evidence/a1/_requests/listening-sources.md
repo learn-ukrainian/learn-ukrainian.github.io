@@ -48,7 +48,7 @@ Plan v15 uses the r6 request and pack. V-121 through V-132 link directly to the 
 
 V-133 previews the sixth vowel sound. The written letter is acquired in position 3. T-107 grounds the six vowel sounds. T-108 uses the Litvinova textbook table to ground the distinction between speaker and addressee.
 
-V-105 models the greeting’s stress. The opening peer exchange in V-103, indexed at `ext-ulp_youtube-64`, supplies a greeting, a question and a reply for listening to contour. T-104 and T-105 ground the accompanying visual models. The exchange is used for contour, with English cues and no assessed new phrases.
+V-105 models the greeting’s stress. The opening peer exchange in V-103, indexed at `ext-ulp_youtube-64`, supplies a greeting, a question and a reply for listening to contour. T-104 and T-105 ground the accompanying visual models. The exchange is unscored. Pitch-drawing practice uses the textbook models. The scored listening task uses the dedicated V-105 stress model.
 
 Before all letters of a phrase are taught, the listening model supplies the Ukrainian and the activity gives the meaning and situation in English. The letter, context and copying tasks work with text when playback is unavailable.
 
