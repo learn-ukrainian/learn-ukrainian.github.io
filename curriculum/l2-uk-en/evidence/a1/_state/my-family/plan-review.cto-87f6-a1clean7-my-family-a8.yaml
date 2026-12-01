@@ -1,0 +1,85 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: cto-87f6-a1clean7-my-family-a8
+  attempt_id: cto-87f6-a1clean7-my-family-a8
+  manifest_sha256: 91fb3cff1e180d9cd38e2373a02e6192cd516018618f001a57368dcd84147c9c
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "298b3750ac5d7699ce0dcb57a23a01eafcfb6bcc69031407fa02f8703c7058c4"
+checks:
+  closing_shape: clean
+  title_describes_job:
+  - F-1
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities:
+  - F-3
+  evidence_fit:
+  - F-2
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 2
+    field: title
+    quote: сім’я
+  dimension: job
+  severity: MINOR
+  claim: 'Lesson 2''s title names only the apostrophe word. The lesson''s job is broader:
+    ''Read a family word with the apostrophe and choose labels for children, spouses
+    or partners''. It introduces eight core labels, and verify_words (rr-402c7f5122d4e68793b8)
+    attests сім''я, дитина, син, донька, дружина, чоловік, коханий and кохана as separate
+    lemmas. Under R-07 the title should describe the lesson''s work, as the other
+    lesson titles in this module do with English descriptions. For example: ''The
+    apostrophe and labels for children and partners''.'
+  evidence:
+    receipt: rr-402c7f5122d4e68793b8
+- id: F-2
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: Teach mother and father captions as whole speaker pairs from T-303 and
+      T-304.
+  dimension: evidence_use
+  severity: MINOR
+  claim: 'Lesson 1 grounds the father captions («мій тато», «твій тато») in T-303
+    and T-304. Neither pack quote contains тато: T-303 is the mother dialogue, and
+    T-304 is the possessive paradigm table. The attested father caption is T-312 (bolshakova
+    2-klas-ukrmova-bolshakova-2019-1_s0092). search_text rr-e74b202c2b921e766302 confirms
+    it contains ''Мій тато завжди'', but the plan cites T-312 only in the lesson 5
+    recap. Lesson 1 s1 should add T-312 to its evidence so that the father caption
+    is source-grounded where it is first taught.'
+  evidence:
+    receipt: rr-e74b202c2b921e766302
+  expected: Мій тато завжди
+- id: F-3
+  status: active
+  locations:
+  - lesson: 5
+    step: s1
+    quote: Pick two whole captions from the practised mother and father pairs.
+  dimension: recap
+  severity: MINOR
+  claim: 'The recap context tells learners to ''choose two people to introduce ...
+    from your own photo'', and the lesson''s job is ''Introduce selected people in
+    a chosen photo''. The instruction then limits both captions to the mother and
+    father pairs. Yet the module has already modelled whole possessive captions for
+    other people: «мій син» / «моя донька» in lesson 2 s1, and «моя сестра» / «твоя
+    сестра» / «мій брат» / «твій брат» in lesson 3 s1. All of these forms are attested
+    in verify_words rr-402c7f5122d4e68793b8. As written, a learner whose chosen photo
+    shows a sibling or child cannot do the personal choice the task promises. The
+    task should either allow any whole caption modelled in lessons 1–3 (with their
+    learner_reads grounding) or drop the ''own photo'' framing. This also touches
+    recap usefulness under the A1 practical recap rule (#10105).'
+  evidence:
+    receipt: rr-402c7f5122d4e68793b8
