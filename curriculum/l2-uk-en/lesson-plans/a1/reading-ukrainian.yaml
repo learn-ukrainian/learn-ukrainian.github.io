@@ -3,12 +3,11 @@ module: reading-ukrainian
 level: a1
 sequence: 5
 slug: reading-ukrainian
-version: '10.0'
+version: '11.0'
 title: Алфавіт
 subtitle: Useful labels, complete letter acquisition and handwritten recognition
-focus: Complete the alphabet through useful labels and short exchanges; decode unfamiliar combinations
-  of taught letters Adult or teen situations retain English support. Private-book wording is not teaching
-  material. Unresolved formula ids remain withheld from teaching and scoring.
+focus: Complete the alphabet through useful labels and short exchanges. Decode new combinations of
+  acquired letters and use the alphabet to find a name and prepare a label. English supports the tasks.
 objectives:
 - Acquire the remaining seven letters and recognise the joined digraph sounds.
 - Read useful labels and distinguish the completed consonant pairs.
@@ -21,6 +20,8 @@ register: neutral
 changelog:
 - '10.0 (2026-10-31): Independently authored for #8425 steps 1-4 under the approved r6 arc. Plans only;
   no lesson builds.'
+- '11.0 (2026-12-01): Bind publisher models for the seven remaining letters and let learners use
+  source diagrams and print cues to practise independently.'
 arc_ref:
   level: a1
   position: 5
@@ -79,11 +80,11 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Connect all seven remaining letter shapes to teacher-modelled sounds, then decode the three
-      source-verified culture labels. Contrast Ґ/К, Ж/Ш, ДЖ/Ч and ДЗ/Ц from T-403, without claiming that
-      a two-letter joined sound is an additional alphabet letter. The teacher models Ґ, Ж, Ч, Ш, Щ, Ц,
-      Ф before the learner repeats each sound and connects it to its printed capital and small form. The
-      collected whole video is additional listening exposure, not a verified recording of each target.
+    teach: Connect the seven remaining letters to the publisher models V-402 through V-408 and to their
+      printed forms in T-401. Use the source cues in T-402 and T-403 to compare the sound pairs Ґ/К,
+      Ж/Ш, ДЖ/Ч and ДЗ/Ц. Show which member uses voice and have the learner compare throat vibration.
+      Keep the print cues and worked comparisons visible when the recordings are skipped. Read the
+      three source-verified culture labels after the letter practice.
     introduces:
       letters: *id001
       grammar: &id002
@@ -104,6 +105,13 @@ lessons:
     - T-403
     - V-203
     - V-401
+    - V-402
+    - V-403
+    - V-404
+    - V-405
+    - V-406
+    - V-407
+    - V-408
     practice:
     - a1
     needs: []
@@ -128,9 +136,9 @@ lessons:
   - id: a1
     type: image-to-letter
     placement: inline
-    focus: Recognise Ґ, Ж, Ч, Ш, Щ, Ц, Ф and their small forms in useful museum-label print after hearing
-      the teacher models. Distinguish the completed sound pairs orally; glyph choice options contain acquired
-      letters only.
+    focus: Match Ґ, Ж, Ч, Ш, Щ, Ц, Ф and their small forms to the visible source cues. Use the publisher
+      recordings for optional replay. Compare the sound pairs with their voice or noise marks before
+      choosing a glyph and checking the worked answer.
     targets:
     - W-188
     - W-189
@@ -159,11 +167,23 @@ lessons:
     - мова
   videos:
   - evidence: V-203
-    use: 'Lesson 1 s1: supported listening with the complete collected video visibly playing. Listen for
-      the lesson situation, then rehearse with the teacher. The video is not a bounded word-level model.'
+    use: Optional overview of the complete alphabet.
   - evidence: V-401
-    use: 'Lesson 1 s1: supported listening with the complete collected video visibly playing. Listen for
-      the lesson situation, then rehearse with the teacher. The video is not a bounded word-level model.'
+    use: Optional preview of handwritten forms.
+  - evidence: V-402
+    use: Optional replay of Ґ.
+  - evidence: V-403
+    use: Optional replay of Ж.
+  - evidence: V-404
+    use: Optional replay of Ч.
+  - evidence: V-405
+    use: Optional replay of Ш.
+  - evidence: V-406
+    use: Optional replay of Щ.
+  - evidence: V-407
+    use: Optional replay of Ц.
+  - evidence: V-408
+    use: Optional replay of Ф.
   practice:
     vocabulary: core
     stress: []
@@ -212,7 +232,8 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Use T-402 to distinguish Щ from Ш and Ч in acquired print and in teacher-modelled sound. Decode
+    teach: Use T-402 to distinguish Щ from Ш and Ч with printed sound cues and optional recordings.
+      Decode
       the Easter-egg, viburnum and stork labels from their word records, and select a label for an adult
       event display. Use dictionary meanings without extra cultural claims.
     introduces:
@@ -233,6 +254,9 @@ lessons:
     - T-402
     - T-403
     - V-203
+    - V-404
+    - V-405
+    - V-406
     practice:
     - a1
     needs: []
@@ -257,9 +281,8 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: Observe the different acquired hushing-letter shapes and hear the teacher model their sounds,
-      then read the acquired display labels aloud. The sound comparison uses T-402 rather than guessed
-      phonetic spellings.
+    focus: Compare Ч, Ш and Щ using the printed sound cues from T-402. Show which letter combines two
+      sounds. Replay the three letter models if helpful, then read the acquired display labels aloud.
     targets:
     - W-193
     - W-191
@@ -281,8 +304,13 @@ lessons:
     learner_reads: []
   videos:
   - evidence: V-203
-    use: 'Lesson 2 s1: supported listening with the complete collected video visibly playing. Listen for
-      the lesson situation, then rehearse with the teacher. The video is not a bounded word-level model.'
+    use: Optional alphabet overview.
+  - evidence: V-404
+    use: Optional replay of Ч for the comparison.
+  - evidence: V-405
+    use: Optional replay of Ш for the comparison.
+  - evidence: V-406
+    use: Optional replay of Щ for the comparison.
   practice:
     vocabulary: core
     stress: []
@@ -331,9 +359,9 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: The teacher models the joined digraphs in the exact source words in T-402 and T-403, then rehearses
-      the bell, mirror and button labels from the word store. Explain that the alphabet still has 33 letters,
-      and that a prefix boundary can make the two letters separate sounds; no morphology system is taught.
+    teach: Show the joined digraphs using the worked spellings and sound marks in T-402 and T-403.
+      Rehearse the bell, mirror and button labels from the word store. Explain that the alphabet has
+      33 letters and reserve the examples with a prefix boundary for the writer's source notes.
     introduces:
       letters: *id007
       grammar: &id008
@@ -376,9 +404,8 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: See the source digraph spellings and hear the teacher model their joined sounds. Say the acquired
-      bell and mirror labels, then locate the digraph in their print. Teacher-only source examples are
-      not scored vocabulary.
+    focus: Trace the digraph on a printed label and compare it with the source diagram for its joined
+      sound. Read the worked bell and mirror labels and point to the letters that form the single sound.
     targets:
     - W-217
     - W-218
@@ -400,8 +427,7 @@ lessons:
     learner_reads: []
   videos:
   - evidence: V-203
-    use: 'Lesson 3 s1: supported listening with the complete collected video visibly playing. Listen for
-      the lesson situation, then rehearse with the teacher. The video is not a bounded word-level model.'
+    use: Optional alphabet overview.
   practice:
     vocabulary: core
     stress: []
@@ -409,7 +435,7 @@ lessons:
     - a2
 - n: 4
   slug: names-labels-and-alphabet
-  title: Алфавіт
+  title: Finding a name in alphabet order
   kind: teach
   job: Use alphabet order and letter names to locate a name, recognise handwriting and write a supported
     label.
@@ -556,8 +582,7 @@ lessons:
     learner_reads: []
   videos:
   - evidence: V-401
-    use: 'Lesson 4 s1: supported listening with the complete collected video visibly playing. Listen for
-      the lesson situation, then rehearse with the teacher. The video is not a bounded word-level model.'
+    use: Optional replay of the handwritten alphabet before comparing the worked print and handwritten forms.
   practice:
     vocabulary: core
     stress: []
@@ -565,7 +590,7 @@ lessons:
     - a2
 - n: 5
   slug: my-useful-reading-route
-  title: Алфавіт
+  title: Reading and labelling a display
   kind: recap
   job: Read useful labels and prepare a supported name entry for an adult directory.
   rationale: Use acquired language to accomplish a chosen adult purpose. The learner makes meaningful

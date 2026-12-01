@@ -1,0 +1,119 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: cto-87f6-a1clean7-my-family-a2
+  attempt_id: cto-87f6-a1clean7-my-family-a2
+  manifest_sha256: c7bb6da59f7c1a9d671dc4ae6c24490e4db5ddc679eed6df09dfcf978d360ae5
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "222dd246a1ad65c8baa40ef51e165c57fd364a25b036bd8dc3c6cee3d92bcb11"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities:
+  - F-1
+  - F-2
+  - F-4
+  evidence_fit: clean
+  standard_and_ulp:
+  - F-3
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 1
+    activity: a3
+    quote: Match each of Й, Ї, Ю and Є to its lowercase form
+  dimension: activity
+  severity: MAJOR
+  claim: 'Lesson 1 says the learner acquires Й, Ї, Ю and Є, but the only workbook
+    practice for the four letters is a3. In a3 the learner matches each capital to
+    its small letter, which has nearly the same shape. Matching capitals to small
+    letters is also a position-5 duty in arc r4 (sequencing). The point that G-a1-019
+    actually teaches gets almost no practice with feedback: whether each letter stands
+    for one sound or two. That point is tested only by the single Ї item. No word
+    the learner reads anywhere in the module contains Ї, Ю or Є. The words are мама,
+    тато, родина, мій/твій/моя/твоя, сім’я, дитина, син, донька, сестра, брат, бабуся,
+    дідусь and кіт; only мій/твій exercise Й. The pack already has a decodable model
+    built on a core lemma: T-302 (search_text 5-klas-ukrmova-zabolotnyi-2023_s0063)
+    gives моє [мойе] as the two-sound case after a vowel. VESUM rr-2b56e73d441f42aa64d8
+    attests моє and мої as forms of мій, and Ї appears in мої. Regenerate a3 so the
+    learner works out the sound value of each letter in words, for example by reading
+    моє/мої, instead of matching letter shapes.'
+  evidence:
+    receipt: rr-304adf55bed372861d48
+  expected: моє [мойе]
+  could_be_a_gate: 'no'
+- id: F-2
+  status: active
+  locations:
+  - lesson: 3
+    activity: a3
+    quote: Sort the worked Б and П letter cues into voice and noise-only groups.
+  dimension: activity
+  severity: MAJOR
+  claim: 'The lesson''s job is to distinguish the б–п family, and a3 is its only workbook
+    practice for that. A group-sort with only two letter cues gives itself away: once
+    one cue is placed, the other has to go in the other group, so the learner never
+    has to discriminate anything. T-305 (search_text 5-klas-ukrmova-avramenko-2022_s0078)
+    gives the ''голос + шум'' versus ''шум'' contrast for the full pair table, including
+    д–т, з–с and г–х, which the learner acquired at position 3 (G-a1-018). The learner
+    also already reads words with б and п: брат, бабуся, па-па (W-274) and привіт
+    (W-074). Sort known words by their voiced or voiceless sound, and include the
+    earlier pairs, so the task really requires discrimination and recycles G-a1-018.'
+  evidence:
+    receipt: rr-acae60e7643358937f4d
+  expected: голос + шум шум
+  could_be_a_gate: 'no'
+- id: F-3
+  status: active
+  locations: []
+  scope:
+    lesson: 3
+  dimension: evidence_gap
+  severity: MAJOR
+  claim: 'The accepted arc revision r6 assigns чоловік, дружина, наш and ваш, among
+    other kinship items, to position 4 in its subsection (a), and states that no ledger
+    entry is unplaced. Its subsection (g) requires position 4 to frame family as adult
+    personal circles, naming partner and spouse. The plan has no partner or spouse
+    label and no наш/ваш chunk, so an adult learner cannot caption the most likely
+    adult family photo. PULS rates чоловік as A1 (this receipt) and дружина as A1
+    (rr-060ef064f17312a79144), and VESUM attests all four forms (rr-2b56e73d441f42aa64d8).
+    The pack has no word records for these items. This is a pack-builder task: add
+    the partner/spouse records, and наш/ваш if position 4 keeps their chunk duty.
+    Then place them in a lesson; lesson 3 or lesson 2 would fit. The plan should not
+    invent them.'
+  evidence:
+    receipt: rr-0cd949593f4418a8f3c8
+  expected: чоловік (A1, іменник)
+  could_be_a_gate: yes — compare position-owned ledger entries in docs/epics/a1-oho-vocabulary-ledger.yaml
+    against the position's plan core/recycled lists
+- id: F-4
+  status: active
+  locations:
+  - lesson: 4
+    step: s1
+    quote: Ask about one person with the practised question
+  dimension: recap
+  severity: MINOR
+  claim: 'The recap asks the learner to ask about a person using the ''practised''
+    question contour. No step in lessons 1–3 models or practises a question about
+    a person. Lesson 1 a1 and lesson 2 s1 practise only choosing a caption. Without
+    a model, the learner has to build the exchange alone, which is close to an untaught
+    recombination. Add one modelled exchange in lesson 1 s1, using the whole chunks
+    the lesson already teaches (VESUM rr-2b56e73d441f42aa64d8 attests твоя/моя): a
+    question with the твоя caption and question intonation, answered with так/ні and
+    the моя caption. This would also recycle так/ні, which plan-validate reports as
+    earlier core words not recycled (inventory).'
+  evidence:
+    receipt: rr-2b56e73d441f42aa64d8
+  could_be_a_gate: 'no'

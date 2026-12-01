@@ -1,5 +1,5 @@
 built_with:
-  mcp_commit: 4c9fe205a34ca39f44686c42c0fee5e30078b4b3
+  mcp_commit: 54d70e57296578ed88ef1e86b0ee322f57be9d8d
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
   sources_db: e7931c495f3e6293222b5de214dd3f014e57bed1499e9bad0cd366f8ec7b9244
@@ -420,7 +420,8 @@ videos:
     segment: null
     words: []
   url: https://www.youtube.com/watch?v=aq0cjB90s3w
-  use: Optional Й pronunciation model. Publisher alphabet, heading Й й and its video embed.
+  use: Optional Й pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/, heading Й й and its
+    video embed. Publisher-page SHA-256 3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
 - channel: Ukrainian Lessons
   checked:
     content_type: text/html
@@ -434,7 +435,8 @@ videos:
     segment: null
     words: []
   url: https://www.youtube.com/watch?v=UcjdjQXhAY8
-  use: Optional Ї pronunciation model. Publisher alphabet, heading Ї ї and its video embed.
+  use: Optional Ї pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/, heading Ї ї and its
+    video embed. Publisher-page SHA-256 3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
 - channel: Ukrainian Lessons
   checked:
     content_type: text/html
@@ -448,7 +450,8 @@ videos:
     segment: null
     words: []
   url: https://www.youtube.com/watch?v=9JdIBYCTWGw
-  use: Optional Ю pronunciation model. Publisher alphabet, heading Ю ю and its video embed.
+  use: Optional Ю pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/, heading Ю ю and its
+    video embed. Publisher-page SHA-256 3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
 - channel: Ukrainian Lessons
   checked:
     content_type: text/html
@@ -462,7 +465,8 @@ videos:
     segment: null
     words: []
   url: https://www.youtube.com/watch?v=O0bwRyyBQSc
-  use: Optional Є pronunciation model. Publisher alphabet, heading Є є and its video embed.
+  use: Optional Є pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/, heading Є є and its
+    video embed. Publisher-page SHA-256 3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
 - channel: Ukrainian Lessons
   checked:
     content_type: text/html
@@ -476,4 +480,5 @@ videos:
     segment: null
     words: []
   url: https://www.youtube.com/watch?v=V1hxBE_JbGg
-  use: Optional Б pronunciation model. Publisher alphabet, heading Б б and its video embed.
+  use: Optional Б pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/, heading Б б and its
+    video embed. Publisher-page SHA-256 3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.

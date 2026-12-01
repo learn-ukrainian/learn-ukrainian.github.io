@@ -1,11 +1,11 @@
 built_with:
-  mcp_commit: c7e4971b4866a404564a93624f6403d78225770a
+  mcp_commit: 54d70e57296578ed88ef1e86b0ee322f57be9d8d
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
-  russian_patterns: cea20f621ff446aa37345c57d23b1a5123c0496abe60530c1a9978f63c0f0803
+  russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
   sources_db: fed7d933d736d5b1fa3065b63b44b661c3989cfeac0d8205befaffd4db983e98
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
-  trie: cf809c8520d4e8cf6233101649e89e001a7e3faf26aea8d8aeb72d234ce613f2
+  trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
   ulif_forms: pending
   vesum: 53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680
 evidence_schema: 1
@@ -308,8 +308,8 @@ unsupported:
 
 
     Current r6 disposition: preserved historical negative search. The replacement plan makes no English sound-equivalence
-    claim; T-402 and T-403 ground Ukrainian distinctions, which the teacher models. V-203 remains whole visible listening
-    exposure without exact target timings.'
+    claim. T-402 and T-403 ground the printed comparisons. V-402 through V-408 are optional publisher letter models. V-203
+    remains whole-video exposure.'
   searches:
   - query: regex pleasure|measure|vision|shop|church|cheese|Bach|loch|boy|yes|like the English|pronounced like|sounds like
       near Ж Ш Ч Х Й Г
@@ -361,8 +361,8 @@ unsupported:
 
 
     Current r6 disposition: preserved historical missing-recording obligation. Retired by-ear whole-word and primer-syllable
-    tasks are not carried into the replacement. The acquired print is practised with offline teacher read-aloud; no new recording
-    is inferred. T-402/T-403 are print and norm evidence only.'
+    tasks are retired. Learners practise acquired print with worked cues. The publisher clips model letters. T-402 and T-403
+    provide print and pronunciation evidence.'
   searches:
   - query: All podcast JSON/YAML and raw lists, all 672 external resource modules, ulp-resources, ulp-articles-index, ulp-article-mappings
       and trusted_sources; 480 ULP public corpus rows. See _requests/listening-sources.md for exact requirements and rejected
@@ -453,7 +453,7 @@ videos:
 - channel: Red Purple Ukrainian
   checked:
     content_type: text/html
-    date: '2026-10-31'
+    date: '2026-12-01'
     final_url: https://www.youtube.com/watch?v=2tEPOopp7-I
     http_status: 200
   id: V-401
@@ -467,7 +467,7 @@ videos:
 - channel: Speak Ukrainian
   checked:
     content_type: text/html
-    date: '2026-10-31'
+    date: '2026-12-01'
     final_url: https://www.youtube.com/watch?v=Gt7O4FLGxjI
     http_status: 200
   id: V-203
@@ -478,3 +478,108 @@ videos:
   url: https://www.youtube.com/watch?v=Gt7O4FLGxjI
   use: Collected alphabet video, reused as a listening overview alongside teacher modelling of only the staged letters. Show
     the whole video visibly with sound and picture. No verified word-level timing or models.words is claimed.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: text/html
+    date: '2026-12-01'
+    final_url: https://www.youtube.com/watch?v=gNjHqjTW9WQ
+    http_status: 200
+  id: V-402
+  models:
+    letters:
+    - Ґ
+    segment: null
+    words: []
+  url: https://www.youtube.com/watch?v=gNjHqjTW9WQ
+  use: Optional Ґ pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/, heading Ґ ґ and its
+    video embed. Publisher-page SHA-256 3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: text/html
+    date: '2026-12-01'
+    final_url: https://www.youtube.com/watch?v=dIrGVcqPwqM
+    http_status: 200
+  id: V-403
+  models:
+    letters:
+    - Ж
+    segment: null
+    words: []
+  url: https://www.youtube.com/watch?v=dIrGVcqPwqM
+  use: Optional Ж pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/, heading Ж ж and its
+    video embed. Publisher-page SHA-256 3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: text/html
+    date: '2026-12-01'
+    final_url: https://www.youtube.com/watch?v=UsJkbdsY2RA
+    http_status: 200
+  id: V-404
+  models:
+    letters:
+    - Ч
+    segment: null
+    words: []
+  url: https://www.youtube.com/watch?v=UsJkbdsY2RA
+  use: Optional Ч pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/, heading Ч ч and its
+    video embed. Publisher-page SHA-256 3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: text/html
+    date: '2026-12-01'
+    final_url: https://www.youtube.com/watch?v=1D-6MIw3OXY
+    http_status: 200
+  id: V-405
+  models:
+    letters:
+    - Ш
+    segment: null
+    words: []
+  url: https://www.youtube.com/watch?v=1D-6MIw3OXY
+  use: Optional Ш pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/, heading Ш ш and its
+    video embed. Publisher-page SHA-256 3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: text/html
+    date: '2026-12-01'
+    final_url: https://www.youtube.com/watch?v=QmBLieIuf6Q
+    http_status: 200
+  id: V-406
+  models:
+    letters:
+    - Щ
+    segment: null
+    words: []
+  url: https://www.youtube.com/watch?v=QmBLieIuf6Q
+  use: Optional Щ pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/, heading Щ щ and its
+    video embed. Publisher-page SHA-256 3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: text/html
+    date: '2026-12-01'
+    final_url: https://www.youtube.com/watch?v=u44eCjR2Oz8
+    http_status: 200
+  id: V-407
+  models:
+    letters:
+    - Ц
+    segment: null
+    words: []
+  url: https://www.youtube.com/watch?v=u44eCjR2Oz8
+  use: Optional Ц pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/, heading Ц ц and its
+    video embed. Publisher-page SHA-256 3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: text/html
+    date: '2026-12-01'
+    final_url: https://www.youtube.com/watch?v=haHRsFFZRQI
+    http_status: 200
+  id: V-408
+  models:
+    letters:
+    - Ф
+    segment: null
+    words: []
+  url: https://www.youtube.com/watch?v=haHRsFFZRQI
+  use: Optional Ф pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/, heading Ф ф and its
+    video embed. Publisher-page SHA-256 3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.

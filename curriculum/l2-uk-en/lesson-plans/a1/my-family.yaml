@@ -3,7 +3,7 @@ module: my-family
 level: a1
 sequence: 4
 slug: my-family
-version: '2.0'
+version: '3.0'
 title: родина
 subtitle: Family photo captions, five new letters, the apostrophe and the b/p sound pair
 focus: Introduce people in a chosen family photo or equivalent using supported possessive phrases.
@@ -23,6 +23,8 @@ changelog:
   no lesson builds.'
 - '2.0 (2026-12-01): Practise letters, apostrophe placement and voicing with feedback. Reuse stress
   and intonation, teach complete family captions, and give the recap a solo route.'
+- '3.0 (2026-12-01): Practise sound values in words, sort voiced and voiceless sounds across
+  familiar pairs, and model the photo question and its reply.'
 arc_ref:
   level: a1
   position: 4
@@ -73,6 +75,9 @@ lessons:
         forms:
         - adj:m:v_naz:pron:pos
         - adj:f:v_naz:pron:pos
+        - adj:n:v_naz:pron:pos
+        - adj:p:v_naz:pron:pos
+        - adj:f:v_zna:pron:pos
       - lemma: твій
         evidence: W-011
         forms:
@@ -84,19 +89,23 @@ lessons:
       - W-002
       - W-091
       - W-093
+      - W-096
+      - W-062
   steps:
   - id: s1
     kind: teach
-    teach: Connect Й, Ї, Ю and Є with the sound cues in T-302 and match each capital to its small
-      form. Offer V-302 through V-305 for optional replay. In «мій» the learner reads Й in an acquired
-      label. Use Ї, Ю and Є as recognition cues
-      before asking for independent reading in words. Teach the mother and father captions as whole
+    teach: Connect the letters with their sound cues in T-302. Read «мій» for one sound at Й.
+      Read «мої» for two sounds at Ї, and «мою» and «моє» for the two sounds of Ю and Є after a vowel.
+      Present the last three as fixed sound examples. Offer V-302 through V-305 for optional replay.
+      Teach the mother and father captions as whole
       speaker pairs from the patterns in T-303 and T-304. Model «моя мама» and «твоя мама» for the
       mother, «мій тато» and «твій тато» for the father. Use the speaker arrow on the caption card
-      to choose a whole label. Save the agreement explanation for position 8.
+      to choose a whole label. Ask «Твоя мама?» with the familiar question contour and answer
+      «Так, моя мама.» with the statement contour. Replay and say both turns with the visible contour
+      cues. Save the agreement explanation for position 8.
     introduces:
       letters: *id001
-      grammar: &id002
+      grammar:
       - G-a1-019
       vocabulary:
       - W-081
@@ -105,12 +114,15 @@ lessons:
       - W-010
       - W-011
     uses:
-      grammar: []
+      grammar:
+      - G-a1-014
       vocabulary:
       - W-001
       - W-002
       - W-091
       - W-093
+      - W-096
+      - W-062
     evidence: &id003
     - T-302
     - T-303
@@ -126,7 +138,9 @@ lessons:
   - id: s2
     kind: practice
     uses:
-      grammar: *id002
+      grammar:
+      - G-a1-019
+      - G-a1-014
       vocabulary:
       - W-081
       - W-101
@@ -137,6 +151,8 @@ lessons:
       - W-002
       - W-091
       - W-093
+      - W-096
+      - W-062
     evidence: *id003
     practice:
     - a2
@@ -149,15 +165,17 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: Follow a worked photo card with two speakers. Read the English situation cue, point to the
-      intended person and say the whole caption for that speaker. Compare Й, Ї, Ю, Є and their small forms
-      with the source-based print cues.
+    focus: Follow a worked photo card with two speakers. Model the question and reply, and mark their
+      speech contours. Point to a person's place on the card, ask the two-word question and choose a
+      known affirmative or negative response using its English cue and the matching whole caption.
     targets:
     - W-081
     - W-101
     - W-205
     - W-010
     - W-011
+    - W-096
+    - W-062
     learner_reads: []
   - id: a2
     type: match-up
@@ -178,10 +196,12 @@ lessons:
   - id: a3
     type: quiz
     placement: workbook
-    focus: Match each of Й, Ї, Ю and Є to its lowercase form on a shuffled letter card. Give the
-      paired forms in feedback and replay a model when available. Use the two-sound cue for Ї in
-      a separate item based on the source diagram.
-    targets: []
+    focus: Highlight the last letter in each of «мій», «мої», «мою» and «моє» in shuffled order.
+      Choose how many sounds that letter represents in the word. Use the T-302 diagram for feedback
+      and show the one sound or two sounds of that specific example. Compare with the worked graphic
+      before saying each cue. Optional recordings illustrate the letters.
+    targets:
+    - W-010
     learner_reads: []
   videos:
   - evidence: V-301
@@ -405,6 +425,8 @@ lessons:
       - W-202
       - W-158
       - W-229
+      - W-074
+      - W-274
   steps:
   - id: s1
     kind: teach
@@ -416,7 +438,7 @@ lessons:
       sister and grandmother labels using their verified word records and tap their strongest beat.
     introduces:
       letters: *id007
-      grammar: &id008
+      grammar:
       - G-a1-021
       vocabulary:
       - W-206
@@ -427,6 +449,7 @@ lessons:
     uses:
       grammar:
       - G-a1-014
+      - G-a1-018
       vocabulary:
       - W-081
       - W-101
@@ -437,6 +460,8 @@ lessons:
       - W-202
       - W-158
       - W-229
+      - W-074
+      - W-274
     evidence: &id009
     - T-305
     - T-303
@@ -449,7 +474,9 @@ lessons:
   - id: s2
     kind: practice
     uses:
-      grammar: *id008
+      grammar:
+      - G-a1-021
+      - G-a1-018
       vocabulary:
       - W-206
       - W-239
@@ -465,6 +492,8 @@ lessons:
       - W-202
       - W-158
       - W-229
+      - W-074
+      - W-274
     evidence: *id009
     practice:
     - a2
@@ -505,12 +534,18 @@ lessons:
   - id: a3
     type: group-sort
     placement: workbook
-    focus: Sort the worked Б and П letter cues into voice and noise-only groups. Say each cue and
-      compare throat vibration. Give the letter, group and reason in feedback. Finish by tapping
-      the strongest beat in each of two known family words, then compare with the stress-marked models.
+    focus: Sort the opening sounds of «брат», «бабуся», «привіт», «па-па», «дідусь» and «тато»
+      by voice or noise alone. Shuffle the words and give the opening sound, group and reason for
+      each answer. Use T-305 to review throat vibration and the Д/Т pair from position 3. Finish by
+      tapping the strongest beat in two family words and comparing with the stress-marked models.
     targets:
     - W-206
+    - W-239
     - W-234
+    - W-235
+    - W-101
+    - W-074
+    - W-274
     learner_reads: []
   videos:
   - evidence: V-301

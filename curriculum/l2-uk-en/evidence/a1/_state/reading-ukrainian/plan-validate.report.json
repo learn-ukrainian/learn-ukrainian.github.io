@@ -148,19 +148,19 @@
   },
   "failures": [],
   "inputs": {
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "8ff6f38e34eedc3151bf15f3c622ed318113a5d7e94eb2880c7b14e2ba86f761",
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "0581c149864df57af58f0b8675a88924869a212d4f21ddaa6103d3223213aa40",
-    "curriculum/l2-uk-en/evidence/a1/reading-ukrainian.yaml": "b78431b72e66063e678e721af28a40a4ba7858f81f81b4678d6378f3ffd87a8c",
-    "curriculum/l2-uk-en/evidence/a1/reading-ukrainian.yaml.lock": "3fc4db01cfe080b47218cbdca1c0a5c69bbfb0af34b24517264f581da4f48b4f",
-    "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "9e5045eae540ea7e3d702a6ecd9f4b28ebddfc27795e1211f8d7fe9b39a28dbe",
-    "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "cd2e56038a00c1d274f603dfba42b47c0e20745db11ae60b48da368ec5e6f334",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "32c7f43e1e55fb426ae2df5c39f4e883cf8e82d7562e50b8928036f0bfbed27c",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "98ba320982350c26c5f62a6d874eaaf87ff2fa341b6af3b63c1c8f89a196131f",
+    "curriculum/l2-uk-en/evidence/a1/reading-ukrainian.yaml": "f8f151a30154fb5137ebd4aa2b9b601d78172f7c83735c4d651998385e32e7d5",
+    "curriculum/l2-uk-en/evidence/a1/reading-ukrainian.yaml.lock": "b9e3983e6159b31deefce0fbf243b14022c5709a636a908658b7172ce6a6db6c",
+    "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "ff1a22c4572d5a0b1668641c5c31c3e5e1fb63b899e7e6cde7a6a3a533a27457",
+    "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/reading-ukrainian.yaml": "c3c82c346c13fffcd14f630136b28416d2c8ba64dcaa09fc08eb5db63a2c68be",
     "curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml": "7fff0950d868daf93fe15d89b0ff10dd7b4f8f4bea71ab45f76e415d8a275002",
-    "curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml": "416a649be45428bd790c35101d0ca7df4246ab35c6e605aa06b63f57606c905e",
-    "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "6607064f306b1180ab6097df32aeb3df2783dd3bee4122962eea088dc928eb03",
-    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "e5e29a1eb7142cf8307359c618dad9775aae4710d782d982b2bdc916819bfddb",
-    "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "d2294865c0c383e9c1ac2bf18922aeed4219d07b9a19f7d7579e6cd451386ba7",
-    "docs/epics/fresh-build-a1-arc.md": "03231e48867ce384f73ccfa02c56885b640279dc350d2c61cddf6afaf0366e3d",
+    "curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml": "c6f4812d3d3b0f7797ee44818dc027268cc4530ba55cdfce8f3a0daa61028d7f",
+    "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "504d2018a22f50f98240065b9919331f99c5422a0b132f0f7774447103d1710c",
+    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "02e6ad53a2daada878da69e13e25439cde479e84d2bd530baf9f2025e3a2163f",
+    "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "e5979f0d4a7494ee8f7337cf3591032ec65f5eae03c5dfa5bf232a68800ac050",
+    "docs/epics/fresh-build-a1-arc.md": "98fe11dfd67f439bd51f2f82183aa351ab5c6cfdb85006101da69865fbdb8454",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "76b37333253ba1519ff19a6384b1ae4c065292bf64066b463cbe0ace45d06222",
     "schemas/arc.schema.json": "af1c1ee66c1e58fda00c975663fe409ad1e2b6033b699c916f36b23fdd5d75b2",
@@ -193,7 +193,7 @@
     {
       "code": "pending_promotion",
       "lesson": null,
-      "message": "evidence_ref.sha256 is 0000000000000000000000000000000000000000000000000000000000000000 and the provisional pack's sha256 is b78431b72e66063e678e721af28a40a4ba7858f81f81b4678d6378f3ffd87a8c; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
+      "message": "evidence_ref.sha256 is b78431b72e66063e678e721af28a40a4ba7858f81f81b4678d6378f3ffd87a8c and the provisional pack's sha256 is f8f151a30154fb5137ebd4aa2b9b601d78172f7c83735c4d651998385e32e7d5; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
       "step": null
     },
     {
@@ -249,50 +249,8 @@
     {
       "code": "earlier_core_not_recycled",
       "lesson": null,
-      "message": "37 of 42 core records of earlier positions appear in no recycled list of this module: W-001 'я' (position 2), W-002 'ти' (position 2), W-010 'мій' (position 4), W-011 'твій' (position 4), W-062 'ні' (position 2), W-074 'привіт' (position 2), W-076 'день' (position 2), W-081 'мама' (position 4), W-096 'так' (position 2), W-101 'тато' (position 4), W-138 \"сім'я\" (position 4), W-158 'син' (position 4), W-200 'вечір' (position 2), W-202 'дитина' (position 4), W-203 'кіт' (position 4), W-206 'сестра' (position 4), W-220 'ніч' (position 2), W-226 'студент' (position 3), W-227 'студентка' (position 3), W-229 'донька' (position 4), W-234 'бабуся' (position 4), W-235 'дідусь' (position 4), W-237 'ранок' (position 2), W-239 'брат' (position 4), W-245 'лікар' (position 3), W-246 'лікарка' (position 3), W-274 'па-па' (position 2), W-287 'Добрий день!' (position 2), W-288 'Доброго ранку!' (position 2), W-289 'Добрий вечір!' (position 2), W-290 'До побачення!' (position 2), W-291 'Будь ласка!' (position 2), W-292 'Дякую!' (position 2), W-293 'Вибачте!' (position 2), W-294 'Бувай!' (position 2), W-295 'Вітаю!' (position 2), W-296 'Мене звати...' (position 3) (#9487 C6)",
+      "message": "40 of 45 core records of earlier positions appear in no recycled list of this module: W-001 'я' (position 2), W-002 'ти' (position 2), W-010 'мій' (position 4), W-011 'твій' (position 4), W-062 'ні' (position 2), W-074 'привіт' (position 2), W-076 'день' (position 2), W-081 'мама' (position 4), W-096 'так' (position 2), W-101 'тато' (position 4), W-138 \"сім'я\" (position 4), W-158 'син' (position 4), W-200 'вечір' (position 2), W-202 'дитина' (position 4), W-203 'кіт' (position 4), W-206 'сестра' (position 4), W-220 'ніч' (position 2), W-226 'студент' (position 3), W-227 'студентка' (position 3), W-229 'донька' (position 4), W-234 'бабуся' (position 4), W-235 'дідусь' (position 4), W-236 'добре' (position 2), W-237 'ранок' (position 2), W-239 'брат' (position 4), W-245 'лікар' (position 3), W-246 'лікарка' (position 3), W-274 'па-па' (position 2), W-287 'Добрий день!' (position 2), W-288 'Доброго ранку!' (position 2), W-289 'Добрий вечір!' (position 2), W-290 'До побачення!' (position 2), W-291 'Будь ласка!' (position 2), W-292 'Дякую!' (position 2), W-293 'Вибачте!' (position 2), W-294 'Бувай!' (position 2), W-295 'Вітаю!' (position 2), W-296 'Мене звати...' (position 3), W-298 'Як вас звати?' (position 3), W-312 'Аргентина' (position 3) (#9487 C6)",
       "step": null
-    },
-    {
-      "code": "letter_teacher_modeled_only",
-      "lesson": 1,
-      "message": "step s1 introduces Ґ, which no recording the lesson cites models (V-203, V-401); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
-      "step": "s1"
-    },
-    {
-      "code": "letter_teacher_modeled_only",
-      "lesson": 1,
-      "message": "step s1 introduces Ж, which no recording the lesson cites models (V-203, V-401); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
-      "step": "s1"
-    },
-    {
-      "code": "letter_teacher_modeled_only",
-      "lesson": 1,
-      "message": "step s1 introduces Ч, which no recording the lesson cites models (V-203, V-401); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
-      "step": "s1"
-    },
-    {
-      "code": "letter_teacher_modeled_only",
-      "lesson": 1,
-      "message": "step s1 introduces Ш, which no recording the lesson cites models (V-203, V-401); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
-      "step": "s1"
-    },
-    {
-      "code": "letter_teacher_modeled_only",
-      "lesson": 1,
-      "message": "step s1 introduces Щ, which no recording the lesson cites models (V-203, V-401); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
-      "step": "s1"
-    },
-    {
-      "code": "letter_teacher_modeled_only",
-      "lesson": 1,
-      "message": "step s1 introduces Ц, which no recording the lesson cites models (V-203, V-401); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
-      "step": "s1"
-    },
-    {
-      "code": "letter_teacher_modeled_only",
-      "lesson": 1,
-      "message": "step s1 introduces Ф, which no recording the lesson cites models (V-203, V-401); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
-      "step": "s1"
     }
   ],
   "slug": "reading-ukrainian",

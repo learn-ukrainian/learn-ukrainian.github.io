@@ -66,6 +66,76 @@ videos:
     letters: []
     words: []
     segment: null
+- id: V-402
+  url: https://www.youtube.com/watch?v=gNjHqjTW9WQ
+  channel: Ukrainian Lessons
+  use: Optional Ґ pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/,
+    heading Ґ ґ and its video embed. Publisher-page SHA-256
+    3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
+  models:
+    letters: [Ґ]
+    words: []
+    segment: null
+- id: V-403
+  url: https://www.youtube.com/watch?v=dIrGVcqPwqM
+  channel: Ukrainian Lessons
+  use: Optional Ж pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/,
+    heading Ж ж and its video embed. Publisher-page SHA-256
+    3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
+  models:
+    letters: [Ж]
+    words: []
+    segment: null
+- id: V-404
+  url: https://www.youtube.com/watch?v=UsJkbdsY2RA
+  channel: Ukrainian Lessons
+  use: Optional Ч pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/,
+    heading Ч ч and its video embed. Publisher-page SHA-256
+    3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
+  models:
+    letters: [Ч]
+    words: []
+    segment: null
+- id: V-405
+  url: https://www.youtube.com/watch?v=1D-6MIw3OXY
+  channel: Ukrainian Lessons
+  use: Optional Ш pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/,
+    heading Ш ш and its video embed. Publisher-page SHA-256
+    3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
+  models:
+    letters: [Ш]
+    words: []
+    segment: null
+- id: V-406
+  url: https://www.youtube.com/watch?v=QmBLieIuf6Q
+  channel: Ukrainian Lessons
+  use: Optional Щ pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/,
+    heading Щ щ and its video embed. Publisher-page SHA-256
+    3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
+  models:
+    letters: [Щ]
+    words: []
+    segment: null
+- id: V-407
+  url: https://www.youtube.com/watch?v=u44eCjR2Oz8
+  channel: Ukrainian Lessons
+  use: Optional Ц pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/,
+    heading Ц ц and its video embed. Publisher-page SHA-256
+    3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
+  models:
+    letters: [Ц]
+    words: []
+    segment: null
+- id: V-408
+  url: https://www.youtube.com/watch?v=haHRsFFZRQI
+  channel: Ukrainian Lessons
+  use: Optional Ф pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/,
+    heading Ф ф and its video embed. Publisher-page SHA-256
+    3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
+  models:
+    letters: [Ф]
+    words: []
+    segment: null
 standard:
 - id: S-401
   lines: 571-572
@@ -87,8 +157,8 @@ unsupported:
 
 
     Current r6 disposition: preserved historical negative search. The replacement plan makes no English
-    sound-equivalence claim; T-402 and T-403 ground Ukrainian distinctions, which the teacher models.
-    V-203 remains whole visible listening exposure without exact target timings.'
+    sound-equivalence claim. T-402 and T-403 ground the printed comparisons. V-402 through V-408
+    are optional publisher letter models. V-203 remains whole-video exposure.'
   searches:
   - query: regex pleasure|measure|vision|shop|church|cheese|Bach|loch|boy|yes|like the English|pronounced
       like|sounds like near Ж Ш Ч Х Й Г
@@ -142,9 +212,8 @@ unsupported:
 
 
     Current r6 disposition: preserved historical missing-recording obligation. Retired by-ear whole-word
-    and primer-syllable tasks are not carried into the replacement. The acquired print is practised with
-    offline teacher read-aloud; no new recording is inferred. T-402/T-403 are print and norm evidence
-    only.'
+    and primer-syllable tasks are retired. Learners practise acquired print with worked cues. The
+    publisher clips model letters. T-402 and T-403 provide print and pronunciation evidence.'
   searches:
   - query: All podcast JSON/YAML and raw lists, all 672 external resource modules, ulp-resources, ulp-articles-index,
       ulp-article-mappings and trusted_sources; 480 ULP public corpus rows. See _requests/listening-sources.md

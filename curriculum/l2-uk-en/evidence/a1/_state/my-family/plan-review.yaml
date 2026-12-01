@@ -1,8 +1,8 @@
 access: full
-attempt_id: cto-87f6-a1clean7-my-family-a1
+attempt_id: cto-87f6-a1clean7-my-family-a2
 harness: claude
-manifest_sha256: 9caabcaa6d26c5982931202e5eeaed7c6929260899364748bff4ed9c5129d0b2
+manifest_sha256: c7bb6da59f7c1a9d671dc4ae6c24490e4db5ddc679eed6df09dfcf978d360ae5
 reviewer_family: anthropic
 reviewer_model: claude-opus-5-5
-validated_at: '2026-12-01T09:53:25+00:00'
+validated_at: '2026-12-01T10:02:34+00:00'
 verdict: REVISE
