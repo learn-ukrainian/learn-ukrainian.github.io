@@ -1,5 +1,5 @@
 built_with:
-  mcp_commit: 8197b6dabe58333df4ffe639085bad7d045fca51
+  mcp_commit: 2bce2bcbd7e6277542e32840a539ab2a983ef38c
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
   sources_db: b95906a49a55b19b8ffbd974d2fdc1228a04c397df293340c438a82dd247e1d9
@@ -406,8 +406,7 @@ unsupported:
 
 
     Current r6 disposition: preserved historical negative search. The replacement plan makes no English sound-equivalence
-    claim. T-402 and T-403 ground the printed comparisons. V-402 through V-408 are optional publisher letter models. V-203
-    remains whole-video exposure.'
+    claim. T-402 and T-403 ground the printed comparisons. V-402 through V-409 are optional publisher letter models.'
   searches:
   - query: regex pleasure|measure|vision|shop|church|cheese|Bach|loch|boy|yes|like the English|pronounced like|sounds like
       near Ж Ш Ч Х Й Г
@@ -496,8 +495,7 @@ unsupported:
 
 
     Current r6 disposition: preserved historical absence of whole-primer-sentence recordings. The new practical recap selects
-    useful labels and a supported badge, not the retired sentence replay. V-401 is the visible handwritten-alphabet listening
-    input, not evidence of those sentences.'
+    useful labels and a supported hand-printed badge from admitted print models.'
   searches:
   - query: All podcast JSON/YAML and raw lists, all 672 external resource modules, ulp-resources, ulp-articles-index, ulp-article-mappings
       and trusted_sources; 480 ULP public corpus rows. See _requests/listening-sources.md for exact requirements and rejected
@@ -548,34 +546,6 @@ unsupported:
     tool: sources.search_external + tracked docs/resources catalogs (round 2)
   status: resolved
 videos:
-- channel: Red Purple Ukrainian
-  checked:
-    content_type: text/html
-    date: '2026-12-01'
-    final_url: https://www.youtube.com/watch?v=2tEPOopp7-I
-    http_status: 200
-  id: V-401
-  models:
-    letters: []
-    segment: null
-    words: []
-  url: https://www.youtube.com/watch?v=2tEPOopp7-I
-  use: Collected handwritten alphabet video, used for listening to names while matching printed and handwritten capital and
-    small forms. Show the whole video visibly with sound and picture. No verified word-level timing or models.words is claimed.
-- channel: Speak Ukrainian
-  checked:
-    content_type: text/html
-    date: '2026-12-01'
-    final_url: https://www.youtube.com/watch?v=Gt7O4FLGxjI
-    http_status: 200
-  id: V-203
-  models:
-    letters: []
-    segment: null
-    words: []
-  url: https://www.youtube.com/watch?v=Gt7O4FLGxjI
-  use: Collected alphabet video, reused as a listening overview alongside teacher modelling of only the staged letters. Show
-    the whole video visibly with sound and picture. No verified word-level timing or models.words is claimed.
 - channel: Ukrainian Lessons
   checked:
     content_type: text/html
@@ -680,4 +650,19 @@ videos:
     words: []
   url: https://www.youtube.com/watch?v=haHRsFFZRQI
   use: Optional Ф pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/, heading Ф ф and its
+    video embed. Publisher-page SHA-256 3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: text/html
+    date: '2026-12-01'
+    final_url: https://www.youtube.com/watch?v=gVnclpSI0DU
+    http_status: 200
+  id: V-409
+  models:
+    letters:
+    - Г
+    segment: null
+    words: []
+  url: https://www.youtube.com/watch?v=gVnclpSI0DU
+  use: Optional Г pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/, heading Г г and its
     video embed. Publisher-page SHA-256 3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.

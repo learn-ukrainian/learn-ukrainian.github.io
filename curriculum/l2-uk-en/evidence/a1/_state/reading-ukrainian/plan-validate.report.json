@@ -84,14 +84,16 @@
           },
           "workbook": {
             "by_type": {
-              "order": 1
+              "order": 1,
+              "quiz": 1
             },
-            "total": 1
+            "total": 2
           }
         },
         "distinct_types": [
           "match-up",
-          "order"
+          "order",
+          "quiz"
         ],
         "has_workbook": true,
         "is_recap": false,
@@ -121,20 +123,22 @@
         "group-sort",
         "image-to-letter",
         "match-up",
-        "order"
+        "order",
+        "quiz"
       ],
       "inline_activities": 4,
       "largest_workbook_type": "group-sort",
-      "largest_workbook_type_share": 0.5,
+      "largest_workbook_type_share": 0.4,
       "longest_same_type_workbook_run": 1,
       "longest_same_type_workbook_run_type": "group-sort",
       "non_recap_lessons": 4,
       "non_recap_lessons_with_workbook": 4,
-      "workbook_activities": 4,
+      "workbook_activities": 5,
       "workbook_distinct_types": [
         "group-sort",
         "match-up",
-        "order"
+        "order",
+        "quiz"
       ],
       "workbook_presence_complete": true
     },
@@ -147,14 +151,14 @@
   "inputs": {
     "curriculum/l2-uk-en/evidence/a1/_words.yaml": "d918d3155c15d290e57204b5c6a80c3b575d8f3a55a538c176e213f6d39615e4",
     "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "8f8f8f97747901c54e029efd32fe6ca4e95b698a5893ea1d1c00decf597db92d",
-    "curriculum/l2-uk-en/evidence/a1/reading-ukrainian.yaml": "bd44477bb84f718279408430475ca81b8138d7b1f117d18209a34bb7c9c4b295",
-    "curriculum/l2-uk-en/evidence/a1/reading-ukrainian.yaml.lock": "4875ecadd48d701afcbc75674d39e5f8f3048bcaf2be0b9efe497ceac4810406",
+    "curriculum/l2-uk-en/evidence/a1/reading-ukrainian.yaml": "5e86982156972f7069624de270720d153070be96591469ab555458e565e88f29",
+    "curriculum/l2-uk-en/evidence/a1/reading-ukrainian.yaml.lock": "ff17bb83264f5349d532728a4b6a3dd10b859bc84ca40cad3da8e5cb8444700c",
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "ff1a22c4572d5a0b1668641c5c31c3e5e1fb63b899e7e6cde7a6a3a533a27457",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/reading-ukrainian.yaml": "108ad65a90ad732a66f25d3d9c47848918b9c6b1ce5cf3c6e370430794ade42d",
     "curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml": "7fff0950d868daf93fe15d89b0ff10dd7b4f8f4bea71ab45f76e415d8a275002",
     "curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml": "a2f811c293f9ff88d42153525b3e64a3c57e6f5463cf7db82cbd7b4acaa2187c",
-    "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "148d999d8797990a6f40a6723457c988b4d82d53c8621de84b8ff90fc6b6acb2",
+    "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "1af99c59d43c1cf2eaefcfaf5a94391179cffb5eef45c23854dca2e805ae69cc",
     "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "02e6ad53a2daada878da69e13e25439cde479e84d2bd530baf9f2025e3a2163f",
     "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "426b52f742d8b3477213d60b33eca480dfce0f415ad4e19edccda3dee86efa4b",
     "docs/epics/fresh-build-a1-arc.md": "98fe11dfd67f439bd51f2f82183aa351ab5c6cfdb85006101da69865fbdb8454",
@@ -190,14 +194,8 @@
     {
       "code": "token_unresolved",
       "lesson": 1,
-      "message": "step s1 teach text quotes 'ґанок', which resolve to no record of the level word store; a syllable or a sound is not a word, so a person confirms these (gate M3)",
+      "message": "step s1 teach text quotes 'ґанок', 'гасити', which resolve to no record of the level word store; a syllable or a sound is not a word, so a person confirms these (gate M3)",
       "step": "s1"
-    },
-    {
-      "code": "token_unresolved",
-      "lesson": 1,
-      "message": "activity a1 focus quotes 'ґанок', which resolve to no record of the level word store; a syllable or a sound is not a word, so a person confirms these (gate M3)",
-      "step": null
     },
     {
       "code": "token_unresolved",
@@ -209,12 +207,6 @@
       "code": "token_unresolved",
       "lesson": 3,
       "message": "step s1 teach text quotes 'ходжу', which resolve to no record of the level word store; a syllable or a sound is not a word, so a person confirms these (gate M3)",
-      "step": "s1"
-    },
-    {
-      "code": "token_unresolved",
-      "lesson": 4,
-      "message": "step s1 teach text quotes 'тарас', 'шевченко', which resolve to no record of the level word store; a syllable or a sound is not a word, so a person confirms these (gate M3)",
       "step": "s1"
     },
     {
@@ -318,7 +310,7 @@
     {
       "code": "earlier_core_not_recycled",
       "lesson": null,
-      "message": "50 of 63 core records of earlier positions appear in no recycled list of this module: W-001 'я' (position 2), W-002 'ти' (position 2), W-010 'мій' (position 4), W-011 'твій' (position 4), W-013 'наш' (position 4), W-014 'ваш' (position 4), W-062 'ні' (position 2), W-074 'привіт' (position 2), W-076 'день' (position 2), W-081 'мама' (position 4), W-096 'так' (position 2), W-101 'тато' (position 4), W-138 \"сім'я\" (position 4), W-158 'син' (position 4), W-202 'дитина' (position 4), W-203 'кіт' (position 4), W-206 'сестра' (position 4), W-210 'мати' (position 4), W-222 'батько' (position 4), W-226 'студент' (position 3), W-227 'студентка' (position 3), W-229 'донька' (position 4), W-234 'бабуся' (position 4), W-235 'дідусь' (position 4), W-236 'добре' (position 2), W-237 'ранок' (position 2), W-239 'брат' (position 4), W-243 'викладач' (position 3), W-245 'лікар' (position 3), W-246 'лікарка' (position 3), W-247 'пес' (position 4), W-260 'інженер' (position 3), W-261 'дизайнер' (position 3), W-274 'па-па' (position 2), W-287 'Добрий день!' (position 2), W-288 'Доброго ранку!' (position 2), W-289 'Добрий вечір!' (position 2), W-290 'До побачення!' (position 2), W-291 'Будь ласка!' (position 2), W-292 'Дякую!' (position 2), W-293 'Вибачте!' (position 2), W-294 'Бувай!' (position 2), W-295 'Вітаю!' (position 2), W-297 'Моє прізвище...' (position 3), W-301 'У мене є...' (position 4), W-312 'Аргентина' (position 3), W-313 'коханий' (position 4), W-314 'кохана' (position 4), W-318 'домашня тварина' (position 4), W-319 'домашній улюбленець' (position 4) (#9487 C6)",
+      "message": "49 of 63 core records of earlier positions appear in no recycled list of this module: W-001 'я' (position 2), W-002 'ти' (position 2), W-010 'мій' (position 4), W-011 'твій' (position 4), W-013 'наш' (position 4), W-014 'ваш' (position 4), W-062 'ні' (position 2), W-074 'привіт' (position 2), W-076 'день' (position 2), W-081 'мама' (position 4), W-096 'так' (position 2), W-101 'тато' (position 4), W-138 \"сім'я\" (position 4), W-158 'син' (position 4), W-202 'дитина' (position 4), W-203 'кіт' (position 4), W-206 'сестра' (position 4), W-210 'мати' (position 4), W-222 'батько' (position 4), W-226 'студент' (position 3), W-227 'студентка' (position 3), W-229 'донька' (position 4), W-234 'бабуся' (position 4), W-235 'дідусь' (position 4), W-236 'добре' (position 2), W-237 'ранок' (position 2), W-239 'брат' (position 4), W-243 'викладач' (position 3), W-245 'лікар' (position 3), W-246 'лікарка' (position 3), W-247 'пес' (position 4), W-260 'інженер' (position 3), W-261 'дизайнер' (position 3), W-274 'па-па' (position 2), W-287 'Добрий день!' (position 2), W-288 'Доброго ранку!' (position 2), W-289 'Добрий вечір!' (position 2), W-290 'До побачення!' (position 2), W-291 'Будь ласка!' (position 2), W-292 'Дякую!' (position 2), W-293 'Вибачте!' (position 2), W-294 'Бувай!' (position 2), W-295 'Вітаю!' (position 2), W-301 'У мене є...' (position 4), W-312 'Аргентина' (position 3), W-313 'коханий' (position 4), W-314 'кохана' (position 4), W-318 'домашня тварина' (position 4), W-319 'домашній улюбленець' (position 4) (#9487 C6)",
       "step": null
     }
   ],
