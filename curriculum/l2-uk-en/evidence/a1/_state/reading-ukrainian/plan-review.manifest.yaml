@@ -34,7 +34,7 @@ inputs:
     sha256: 108ad65a90ad732a66f25d3d9c47848918b9c6b1ce5cf3c6e370430794ade42d
   validate_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/plan-validate.report.json
-    sha256: 15a32c2b446b372517312c899b2d9814c4634c063c7a7deb87812cb08c7df6ed
+    sha256: 4bc3f66ed8cb576ac0e121d901eac28d35c687be5338bb5179d7f835387c2cfc
   words:
     path: curriculum/l2-uk-en/evidence/a1/_words.yaml
     sha256: d918d3155c15d290e57204b5c6a80c3b575d8f3a55a538c176e213f6d39615e4
