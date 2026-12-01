@@ -1080,10 +1080,10 @@ def judgment_index(doc: dict) -> dict[tuple[str, str], dict]:
         raise JudgmentRefusal("judgment_batch_malformed")
     index = {}
     for item in doc["judgments"]:
-        if (not isinstance(item, dict) or set(item) != JUDGMENT_KEYS or item["field"] not in JUDGMENT_FIELDS
-                or item["decision"] not in {"select", "abstain"} or not isinstance(item["choices"], list)
+        if (not isinstance(item, dict) or set(item) != JUDGMENT_KEYS or not isinstance(item["choices"], list)
                 or not all(isinstance(item[k], str) and item[k]
-                           for k in ("card_id", "candidate_set_sha256", "evidence_sha256"))):
+                           for k in ("card_id", "field", "decision", "candidate_set_sha256", "evidence_sha256"))
+                or item["field"] not in JUDGMENT_FIELDS or item["decision"] not in {"select", "abstain"}):
             raise JudgmentRefusal("judgment_malformed")
         card_id, field = item["card_id"], item["field"]
         keys = CHOICE_KEYS | ({"sense_id"} if field in SENSE_JUDGMENT_FIELDS else set())
