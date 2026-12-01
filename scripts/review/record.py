@@ -1077,7 +1077,7 @@ def _terminal_now(
                 "detail": f"{where}: REVISE round {budget['revise_rounds']} exceeds {params['max_revise_rounds']}; no further round is allowed",
             }
         )
-    if findings_db.review_failure_terminal(conn, level, slug, target, params):  # an unspent grant lifts it once
+    if fixloop.review_failure_terminal(conn, level, slug, target, params):
         found.append(
             {
                 "transition": fixloop.TERMINAL,

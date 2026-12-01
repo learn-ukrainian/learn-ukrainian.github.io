@@ -693,6 +693,45 @@ def latest_first_attempts(conn: SQLiteConnection, level: str, slug: str) -> dict
     return latest
 
 
+_LATEST_BUDGETED_ATTEMPT = """
+    SELECT * FROM attempts
+    WHERE level = :level AND slug = :slug AND lesson_n IS NULLIF(:n, :plan_n)
+      AND kind = CASE WHEN :n = :plan_n THEN 'plan' ELSE 'lesson' END
+      AND role = 'first' AND seed_id IS NULL
+    ORDER BY seq DESC LIMIT 1
+"""
+
+
+def latest_budgeted_attempt(conn: SQLiteConnection, level: str, slug: str, n: int) -> sqlite3.Row | None:
+    """The latest first-seat, non-seeded attempt of lesson ``n`` (0: the plan), whatever its verdict."""
+    params = {"level": level, "slug": slug, "n": n, "plan_n": findings_db.PLAN_LESSON_N}
+    row: sqlite3.Row | None = conn.execute(_LATEST_BUDGETED_ATTEMPT, params).fetchone()
+    return row
+
+
+def review_failure_terminal(conn: SQLiteConnection, level: str, slug: str, n: int, params: dict[str, Any]) -> bool:
+    """Whether lesson ``n`` (0: the plan) is stopped for review failures (#13531).
+
+    ``findings_db.review_failure_terminal`` decides it while a recorded grant is unspent: the stop
+    is lifted for exactly one further attempt, which spends the grant whatever its verdict. The
+    failure counter is never reset, so when that granted attempt returns a review (APPROVE or
+    REVISE) the stop stays lifted for as long as the latest attempt is an accepted review that
+    follows a grant; the next failed or rejected attempt reinstates it. That clause belongs in the
+    machinery check (agentic-machinery/machinery#1866); remove it here once a release carrying the fix is adopted.
+    """
+    if not findings_db.review_failure_terminal(cast(sqlite3.Connection, conn), level, slug, n, params):
+        return False
+    latest = latest_budgeted_attempt(conn, level, slug, n)
+    if latest is None or latest["verdict"] not in ("APPROVE", "REVISE") or latest["failure_reason"] is not None:
+        return True
+    granted = conn.execute(
+        "SELECT 1 FROM review_failure_grants WHERE level = ? AND slug = ? AND lesson_n = ? AND after_attempt_seq < ?"
+        " LIMIT 1",
+        (level, slug, n, latest["seq"]),
+    ).fetchone()
+    return granted is None
+
+
 def terminal_transitions(
     conn: SQLiteConnection,
     level: str,
@@ -715,7 +754,7 @@ def terminal_transitions(
                     n,
                 )
             )
-        if findings_db.review_failure_terminal(cast(sqlite3.Connection, conn), level, slug, n, params):
+        if review_failure_terminal(conn, level, slug, n, params):
             found.append(
                 _terminal(
                     REASON_REVIEW_FAILURE,
@@ -859,20 +898,8 @@ def module_verdict_fingerprint_inputs(
             "SELECT * FROM budget_decisions WHERE level = ? AND slug = ? ORDER BY seq", (level, slug)
         ).fetchall()
     ]
-    latest_budgeted = {  # an unspent review-failure grant is one that no later budgeted attempt has spent
-        str(row["lesson_n"]): _row_dict(
-            conn.execute(
-                "SELECT * FROM attempts WHERE level = ? AND slug = ? AND lesson_n IS NULLIF(?, ?) AND kind = ?"
-                " AND role = 'first' AND seed_id IS NULL ORDER BY seq DESC LIMIT 1",
-                (
-                    level,
-                    slug,
-                    row["lesson_n"],
-                    findings_db.PLAN_LESSON_N,
-                    "plan" if row["lesson_n"] == findings_db.PLAN_LESSON_N else "lesson",
-                ),
-            ).fetchone()
-        )
+    latest_budgeted = {
+        str(row["lesson_n"]): _row_dict(latest_budgeted_attempt(conn, level, slug, row["lesson_n"]))
         for row in budget_rows
     }
     grants = [
