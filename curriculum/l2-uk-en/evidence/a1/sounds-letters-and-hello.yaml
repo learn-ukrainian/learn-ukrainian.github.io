@@ -1,8 +1,8 @@
 built_with:
-  mcp_commit: 6c82e8fef92f7d6ba8407dbdb23b00cecc8b38aa
+  mcp_commit: 786dd5e9889620fd99ae739148cdcbd7a5a88a02
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: d6a5a92920053e4b9274a2bbc46e5f074679dc86ae607697437038a9e77796cf
+  sources_db: a440711d901abae074dd21acbbfb44936a721c263b5125a2789470d3e04cae08
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
   trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
@@ -299,6 +299,43 @@ texts:
     row_sha256: feb76ce1322581f2b9a04d16e667f1c8fd972325369b73cf9485ee7b39e51de8
     section_id: 26260
   supports: The two-sound cue [йа] for word-initial Я. Only Я enters the lesson inventory here.
+- id: T-111
+  quote: 'В усному мовленні в кінці розповідного речення тон понижуємо.
+
+    У питальному – у кінці речення тон підвищуємо, а також інтонаційно
+
+    виокремлюємо слово, у якому міститься суть запитання. В окличних
+
+    реченнях позитивні емоції виражаємо рівною висхідною інтонацією,
+
+    а негативні – висхідно-низхідною інтонацією.'
+  sha256: 1322920050e87cf4184f301a79337520c97c513188e827435994c98ba5317dd6
+  source:
+    author: zabolotnyi
+    chunk_id: 8-klas-ukrmova-zabolotnyi-2025_s0047
+    file: 8-klas-ukrmova-zabolotnyi-2025
+    grade: '8'
+    kind: textbook
+    page: 51
+    row_sha256: bfb641c2c416fc52aee37885580413b82f68755a03c9f35e6969b0c1bd489a94
+    section_id: 51411
+  supports: Grounds the falling statement, rising question and rise-fall negative exclamation in the three newly drawn pitch
+    diagrams for the familiar one-word reply.
+- id: T-112
+  quote: 'звуки [е], [и] у ненаголошеній пози-
+
+    ції уподібнюються один одному:'
+  sha256: 3b78485cd5a751d9cfc0652582bb887c5a217bcff04fc1c58a2aaa4d1a86ee47
+  source:
+    author: karaman
+    chunk_id: 10-klas-ukrmova-karaman-2018_s0109
+    file: 10-klas-ukrmova-karaman-2018
+    grade: '10'
+    kind: textbook
+    page: 61
+    row_sha256: 8216262c8af76f85dff091cfdf0f0349ee7a391359f9b828baa5e71a766cdc80
+    section_id: 50093
+  supports: Unstressed Е and И can sound closer. Use clear isolated or stressed vowel cues for early discrimination.
 unsupported:
 - claim: No confirmed free recording models the exact primer CV/VC/CVC combinations required to be heard in lesson 3 s1 and
     lesson 5 s1, or the W-084/W-085 and before-І contrasts in lessons 4 s2 and 5 s2. The letter videos establish their named
@@ -648,8 +685,8 @@ videos:
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_a_ananas.mp3
   use: Ukrainian Lessons public alphabet audio for А. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row A
     а -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256
-    bb489654a5a2340eaf7ec072c50070619afbde6a77412e4185ca914bf9ca1981. The recording gives the letter and an example word.
-    Listen to the example's initial sound. Other words in the clip are listening exposure only.
+    bb489654a5a2340eaf7ec072c50070619afbde6a77412e4185ca914bf9ca1981. Use the isolated vowel cue. The example word is listening
+    exposure.
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
@@ -665,8 +702,8 @@ videos:
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/12_i_ihrashka.mp3
   use: Ukrainian Lessons public alphabet audio for І. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row І
     і -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256
-    4e12606f909f6d8ae70dc3e6a3dc720bad8ced2439564a36a5798819fc74d728. The recording gives the letter and an example word.
-    Listen to the example's initial sound. Other words in the clip are listening exposure only.
+    4e12606f909f6d8ae70dc3e6a3dc720bad8ced2439564a36a5798819fc74d728. Use the isolated vowel cue. The example word is listening
+    exposure.
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
@@ -717,8 +754,8 @@ videos:
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/7_e_enerhi%D1%96a.mp3
   use: Ukrainian Lessons public alphabet audio for Е. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row Е
     е -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256
-    0c4e45281cafa97b8ebe41572875cc08a7f6115690d87423240630152ac44d12. The recording gives the letter and an example word.
-    Listen to the example's initial sound. Other words in the clip are listening exposure only.
+    0c4e45281cafa97b8ebe41572875cc08a7f6115690d87423240630152ac44d12. Use the isolated Е cue. The first vowel of ене́ргія
+    is unstressed and is listening exposure.
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
@@ -751,8 +788,8 @@ videos:
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/19_o_ohirok.mp3
   use: Ukrainian Lessons public alphabet audio for О. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row О
     о -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256
-    ec5e421dc305dbc0b4874c388fbfc9e2eaf1315a6fefd82f41152ab64bbefec6. The recording gives the letter and an example word.
-    Listen to the example's initial sound. Other words in the clip are listening exposure only.
+    ec5e421dc305dbc0b4874c388fbfc9e2eaf1315a6fefd82f41152ab64bbefec6. Use the isolated vowel cue. The example word is listening
+    exposure.
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
@@ -853,9 +890,8 @@ videos:
   url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/24_u_ukraina.mp3
   use: Ukrainian Lessons public alphabet audio for У. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row У
     у -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256
-    4d28705334cec9b95c0f342cf468e9214960bd5244278123c50d9c56f0187657. The recording gives the letter and an example word.
-    Listen to the example's initial sound. Other words in the clip are listening exposure only. Preview the vowel sound only.
-    Position 3 teaches the written letter.
+    4d28705334cec9b95c0f342cf468e9214960bd5244278123c50d9c56f0187657. Preview the isolated vowel cue. The example word is
+    listening exposure. Position 3 teaches the written letter.
 - channel: Shtooka Project, via Wikimedia Commons
   checked:
     content_type: application/ogg

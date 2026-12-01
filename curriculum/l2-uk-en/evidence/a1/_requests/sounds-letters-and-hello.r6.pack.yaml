@@ -87,6 +87,23 @@ texts:
     first_words: '[йа], [йу], [йе] — два звуки:'
     last_words: 'на початку слова:'
   supports: The two-sound cue [йа] for word-initial Я. Only Я enters the lesson inventory here.
+- id: T-111
+  source:
+    table: textbooks
+    chunk_id: 8-klas-ukrmova-zabolotnyi-2025_s0047
+  span:
+    first_words: В усному мовленні в кінці розповідного речення тон понижуємо.
+    last_words: висхідно-низхідною інтонацією.
+  supports: Grounds the falling statement, rising question and rise-fall negative exclamation in the three
+    newly drawn pitch diagrams for the familiar one-word reply.
+- id: T-112
+  source:
+    table: textbooks
+    chunk_id: 10-klas-ukrmova-karaman-2018_s0109
+  span:
+    first_words: 'звуки [е], [и] у ненаголошеній пози-'
+    last_words: 'ції уподібнюються один одному:'
+  supports: Unstressed Е and И can sound closer. Use clear isolated or stressed vowel cues for early discrimination.
 exercises:
 - id: X-101
   source:
@@ -307,9 +324,8 @@ videos:
   channel: Ukrainian Lessons
   use: Ukrainian Lessons public alphabet audio for А. Publisher https://www.ukrainianlessons.com/ph-alphabet/,
     table row A а -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea.
-    MP3 SHA-256 bb489654a5a2340eaf7ec072c50070619afbde6a77412e4185ca914bf9ca1981. The recording gives the letter
-    and an example word. Listen to the example's initial sound. Other words in the clip are listening exposure
-    only.
+    MP3 SHA-256 bb489654a5a2340eaf7ec072c50070619afbde6a77412e4185ca914bf9ca1981. Use the isolated vowel cue.
+    The example word is listening exposure.
   models:
     letters:
     - А
@@ -320,9 +336,8 @@ videos:
   channel: Ukrainian Lessons
   use: Ukrainian Lessons public alphabet audio for І. Publisher https://www.ukrainianlessons.com/ph-alphabet/,
     table row І і -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea.
-    MP3 SHA-256 4e12606f909f6d8ae70dc3e6a3dc720bad8ced2439564a36a5798819fc74d728. The recording gives the letter
-    and an example word. Listen to the example's initial sound. Other words in the clip are listening exposure
-    only.
+    MP3 SHA-256 4e12606f909f6d8ae70dc3e6a3dc720bad8ced2439564a36a5798819fc74d728. Use the isolated vowel cue.
+    The example word is listening exposure.
   models:
     letters:
     - І
@@ -359,9 +374,8 @@ videos:
   channel: Ukrainian Lessons
   use: Ukrainian Lessons public alphabet audio for Е. Publisher https://www.ukrainianlessons.com/ph-alphabet/,
     table row Е е -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea.
-    MP3 SHA-256 0c4e45281cafa97b8ebe41572875cc08a7f6115690d87423240630152ac44d12. The recording gives the letter
-    and an example word. Listen to the example's initial sound. Other words in the clip are listening exposure
-    only.
+    MP3 SHA-256 0c4e45281cafa97b8ebe41572875cc08a7f6115690d87423240630152ac44d12. Use the isolated Е cue.
+    The first vowel of ене́ргія is unstressed and is listening exposure.
   models:
     letters:
     - Е
@@ -385,9 +399,8 @@ videos:
   channel: Ukrainian Lessons
   use: Ukrainian Lessons public alphabet audio for О. Publisher https://www.ukrainianlessons.com/ph-alphabet/,
     table row О о -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea.
-    MP3 SHA-256 ec5e421dc305dbc0b4874c388fbfc9e2eaf1315a6fefd82f41152ab64bbefec6. The recording gives the letter
-    and an example word. Listen to the example's initial sound. Other words in the clip are listening exposure
-    only.
+    MP3 SHA-256 ec5e421dc305dbc0b4874c388fbfc9e2eaf1315a6fefd82f41152ab64bbefec6. Use the isolated vowel cue.
+    The example word is listening exposure.
   models:
     letters:
     - О
@@ -463,9 +476,8 @@ videos:
   channel: Ukrainian Lessons
   use: Ukrainian Lessons public alphabet audio for У. Publisher https://www.ukrainianlessons.com/ph-alphabet/,
     table row У у -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea.
-    MP3 SHA-256 4d28705334cec9b95c0f342cf468e9214960bd5244278123c50d9c56f0187657. The recording gives the letter
-    and an example word. Listen to the example's initial sound. Other words in the clip are listening exposure
-    only. Preview the vowel sound only. Position 3 teaches the written letter.
+    MP3 SHA-256 4d28705334cec9b95c0f342cf468e9214960bd5244278123c50d9c56f0187657. Preview the isolated vowel cue.
+    The example word is listening exposure. Position 3 teaches the written letter.
   models:
     letters:
     - У
