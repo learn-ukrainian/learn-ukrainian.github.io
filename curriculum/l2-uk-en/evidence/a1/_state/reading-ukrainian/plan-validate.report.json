@@ -182,7 +182,7 @@
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/reading-ukrainian.yaml": "108ad65a90ad732a66f25d3d9c47848918b9c6b1ce5cf3c6e370430794ade42d",
     "curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml": "7fff0950d868daf93fe15d89b0ff10dd7b4f8f4bea71ab45f76e415d8a275002",
     "curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml": "a2f811c293f9ff88d42153525b3e64a3c57e6f5463cf7db82cbd7b4acaa2187c",
-    "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "30ca9e739954640598ac9d0fbd8e2195adf3acd7331beaf4a98bb4088948bb07",
+    "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "b85ccf5bd0ee61456c92a160f54244a46f2110d56f19f6bc21cbf1ed19d2b9cf",
     "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "02e6ad53a2daada878da69e13e25439cde479e84d2bd530baf9f2025e3a2163f",
     "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "426b52f742d8b3477213d60b33eca480dfce0f415ad4e19edccda3dee86efa4b",
     "docs/epics/fresh-build-a1-arc.md": "98fe11dfd67f439bd51f2f82183aa351ab5c6cfdb85006101da69865fbdb8454",
@@ -229,6 +229,12 @@
     },
     {
       "code": "token_unresolved",
+      "lesson": 1,
+      "message": "activity a1 focus quotes 'тризуб', which resolve to no record of the level word store; a syllable or a sound is not a word, so a person confirms these (gate M3)",
+      "step": null
+    },
+    {
+      "code": "token_unresolved",
       "lesson": 2,
       "message": "step s1 teach text quotes 'чехія', which resolve to no record of the level word store; a syllable or a sound is not a word, so a person confirms these (gate M3)",
       "step": "s1"
@@ -242,8 +248,14 @@
     {
       "code": "token_unresolved",
       "lesson": 4,
-      "message": "step s1 teach text quotes 'леся', 'тарас', 'шевченко', which resolve to no record of the level word store; a syllable or a sound is not a word, so a person confirms these (gate M3)",
+      "message": "step s1 teach text quotes 'тарас', 'шевченко', 'леся', which resolve to no record of the level word store; a syllable or a sound is not a word, so a person confirms these (gate M3)",
       "step": "s1"
+    },
+    {
+      "code": "token_unresolved",
+      "lesson": 4,
+      "message": "activity a3 focus quotes 'тарас', 'шевченко', 'леся', which resolve to no record of the level word store; a syllable or a sound is not a word, so a person confirms these (gate M3)",
+      "step": null
     },
     {
       "code": "token_unresolved",
@@ -358,7 +370,7 @@
     {
       "code": "recap_task_quoted_ukrainian",
       "lesson": 6,
-      "message": "Quoted Ukrainian ['Київ', 'Україна', 'київський', 'український']: teacher metalanguage, not learner print or inventory evidence; review must confirm each form and construction is taught before this step",
+      "message": "Quoted Ukrainian ['Г', 'ДЖ', 'ДЗ', 'Київ', 'Україна', 'Щ', 'дзвінок', 'жук', 'київський', 'українець', 'українка', 'український', 'щука', 'Ґ', 'ґудзик']: teacher metalanguage, not learner print or inventory evidence; review must confirm each form and construction is taught before this step",
       "step": "s1"
     },
     {
