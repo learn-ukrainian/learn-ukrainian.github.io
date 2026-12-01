@@ -10,6 +10,46 @@ texts:
     last_words: (усно). Вико- ристайте по три-чотири репліки до кожного сюжету. 8
   supports: A purposeful first-contact exchange; checkpoint uses only inventory acquired in positions
     2-6.
+- id: T-603
+  source:
+    table: textbooks
+    chunk_id: 5-klas-ukrmova-avramenko-2022_s0081
+  span:
+    first_words: Аа Бб Вв Гг Ґґ Дд Ее Єє Жж Зз Ии Іі Її
+    last_words: Ґанок, гасити, ґатунок, гасіння, доміно, думка, ялівець, базилік, осно-
+  supports: Gives the printed alphabet reference for matching capital and small letters.
+- id: T-604
+  source:
+    table: textbooks
+    chunk_id: 2-klas-ukrmova-vashulenko-2019-1_s0052
+  span:
+    first_words: Перегляньте портрети видатних українців. Назвіть їхні імена, користуючись довідкою.
+    last_words: Петро Сагайдачний, Леся Українка, Іван Мазепа.
+  supports: Gives the printed name and surname example. Show only the selected proper name.
+- id: T-605
+  source:
+    table: textbooks
+    chunk_id: 2-klas-ukrmova-bolshakova-2019-1_s0092
+  span:
+    first_words: Мій тато завжди
+    last_words: Мій тато завжди
+  supports: Gives the father caption opening. Show only the first two words.
+- id: T-606
+  source:
+    table: textbooks
+    chunk_id: ulp-1-00-lesson-notes_l0004_w010
+  span:
+    first_words: Я з… I am from…
+    last_words: • Аргенти́ни • Argentina
+  supports: Gives the fixed origin frame already practised on the course profiles.
+- id: T-607
+  source:
+    table: textbooks
+    chunk_id: ulp-1-00-lesson-notes_l0008_w003
+  span:
+    first_words: structure —
+    last_words: '“Subject — profession”:'
+  supports: Gives the occupation reply frame. Fill it with the acquired profession records.
 videos:
 - id: V-601
   url: https://www.youtube.com/watch?v=3zZWCCS7igw
@@ -42,4 +82,13 @@ videos:
     letters: []
     words: [W-296]
     segment: 0–1.336213
+# Reuses the complete publisher recording admitted as V-119 in position 2.
+- id: V-604
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/4_dobryi_vechir.mp3
+  channel: Ukrainian Lessons
+  use: Hear the evening greeting and listen for the first-syllable stress in the word for evening.
+  models:
+    letters: []
+    words: [W-289]
+    segment: 0–1.016689
 standard: []
