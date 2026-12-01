@@ -1,0 +1,144 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: turn-a1-9-13527-reading-ukrainian-a1
+  attempt_id: turn-a1-9-13527-reading-ukrainian-a1
+  manifest_sha256: 3f608e2795b251785f55f926b429a28523d391fffffd8bd22f200af275a544ab
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "d09c1a2caa32a20b9244b3281c59adfe26bda99294165d47439f8e77b79165f6"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities:
+  - F-01
+  - F-05
+  - F-06
+  evidence_fit:
+  - F-03
+  - F-04
+  standard_and_ulp:
+  - F-02
+findings:
+- id: F-01
+  status: active
+  locations:
+  - lesson: 1
+    activity: a1
+    quote: embroidered shirt and flag) to their target letters Г, Ж or Ш
+  dimension: activity
+  severity: MAJOR
+  claim: 'Lesson 1 inline activity a1 asks the learner to match five pictured objects
+    to Г, Ж or Ш. But the flag label прапор (W-194) contains none of these letters:
+    VESUM rr-f3b9f295987acf66b6d3 confirms the spelling п-р-а-п-о-р. One item has
+    no correct answer, so the key would be false or arbitrary. The other four are
+    valid: герб→Г, жук→Ж, юшка→Ш, вишиванка→Ш. Remove the flag from this match, or
+    move it to the trident/coat-of-arms reading part, which has no target letter.'
+  evidence:
+    receipt: rr-f3b9f295987acf66b6d3
+- id: F-02
+  status: active
+  locations:
+  - lesson: 5
+    step: s2
+    quote: mapping each sound of a personal
+  dimension: evidence_gap
+  severity: MAJOR
+  claim: 'Lesson 5 s2 serves S-402 (write your own name and surname). It has an adult
+    English speaker map each sound of their own name onto Ukrainian letters, then
+    self-check ''letter by letter against T-406 and V-410''. Those checks only confirm
+    that each glyph exists and is shaped correctly. They cannot show whether the rendering
+    follows the conventions for English names. Pravopys 2019 §124 (rr-b74b03f9fb951478681e)
+    sets those conventions: w is usually в, th is usually т or з. The pack has no
+    record for this, so a learner who writes a nonstandard rendering would pass the
+    self-check, and the recap criterion repeats the same gap. Pack-builder task: add
+    Pravopys §§124–135 records (or an equivalent ULP/OHO name-writing model) and refer
+    to them in s2, a2, a3 and the recap criterion.'
+  expected: Англійську букву w на позначення
+  evidence:
+    receipt: rr-b74b03f9fb951478681e
+- id: F-03
+  status: active
+  locations:
+  - lesson: 4
+    step: s1
+    quote: for personal names and surnames
+  dimension: fact
+  severity: MINOR
+  claim: The plan presents «Леся Українка» as a personal name and surname. Pravopys
+    2019 §146 (rr-92de93c555ccb6d203bc) lists Леся Українка among pseudonyms built
+    as name plus surname. The capitalisation rule does not change. But the writer
+    should not call Українка a surname. The same lesson also teaches the lowercase
+    nationality noun українка (W-199), so the writer should state this capitalised/lowercase
+    contrast explicitly. Otherwise a learner may read the contrast as arbitrary.
+  expected: псевдоніми, що побудовані як поєднання імені та прі-
+  evidence:
+    receipt: rr-92de93c555ccb6d203bc
+- id: F-04
+  status: active
+  locations:
+  - lesson: 4
+    step: s1
+    quote: T-405 for the city versus
+  dimension: evidence_use
+  severity: MINOR
+  claim: 'T-405 is cited for both «Київ» vs «київський» and «Україна» vs «український».
+    The T-405 quote supports only київський (київський → Київщина). Neither T-405
+    nor S-401 shows the lowercase adjective український; S-401 has Україна and українець.
+    The form is correct, but this half of the contrast has no cited support. Pravopys
+    searches returned §60 and §153, which do not state the lowercase rule for the
+    adjective. Pack-builder: add a record that attests it.'
+  unsupported_by_source:
+    searches:
+    - receipt: rr-c335887436c2e75d3b3a
+      outcome: hits_but_no_support
+    - receipt: rr-f0f900f3e9ec54ff3a4b
+      outcome: hits_but_no_support
+- id: F-05
+  status: active
+  locations:
+  - lesson: 4
+    activity: a1
+    quote: Choose the capitalised proper name or the lowercase nationality noun or
+      derived
+  dimension: activity
+  severity: MINOR
+  claim: 'Lesson 4''s job is to apply capitalisation. In a1, each option is already
+    printed in its correct case, so the learner chooses a word by meaning, not a case.
+    a2 (order) and a3 (category match) do not ask for a case decision either. The
+    learner first has to decide case themselves in the recap. Textbook practice has
+    the learner decide case directly, e.g. Avramenko grade 7 vowel/Вітер with a blank
+    initial letter (rr-3127a9fbffc58b945a82). R-19''s find-and-fix model fits naturally
+    here: fix «київ», «Київський» or «Українець» on a display caption. The module
+    currently has no find-and-fix activity.'
+  expected: Прокоментуйте написання слова вітер / Вітер (з малої і великої букви)
+  evidence:
+    receipt: rr-3127a9fbffc58b945a82
+- id: F-06
+  status: active
+  locations:
+  - lesson: 6
+    step: s1
+    quote: The selected labels identify the objects shown in the worked key.
+  dimension: recap
+  severity: MINOR
+  claim: 'The recap task is useful and personalised: a display and a name badge. But
+    none of its five success criteria checks the module''s core sound work (G-a1-022–024):
+    Ґ vs Г, voiced vs voiceless pairs, the two sounds of Щ, and the joined ДЖ/ДЗ.
+    The instruction says to read labels aloud, yet the only label criterion is about
+    meaning. The source warns against exactly the error this would catch: devoicing
+    дужка (rr-d9d3ddedd5c503f867d9). Add one observable criterion for reading the
+    chosen labels aloud, e.g. дзвінок, ґудзик, жук: the voiced sounds stay voiced
+    and Щ is two sounds, checked against the publisher audio.'
+  expected: дужка [дужка] (не [душка])
+  evidence:
+    receipt: rr-d9d3ddedd5c503f867d9
