@@ -233,6 +233,8 @@ def test_cli_help(capsys):
         assert text in help_text
 
 
+# Host-only: a build and verify's rebuild, each scanning the example corpora once.
+@pytest.mark.timeout(900)
 def test_real_150_card_batch_with_readonly_sources(host_output):
     primary = batch.main_checkout_root(batch.ROOT)
     stores = {name: primary / "data" / f"{name}.db" for name in ("sources", "vesum", "atlas")}

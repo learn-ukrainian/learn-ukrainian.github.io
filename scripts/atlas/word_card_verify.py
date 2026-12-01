@@ -67,6 +67,8 @@ class Resolver:
             return None if any(c["locator"] == a["locator"] and c["snapshot"] == a["snapshot_id"]
                                and c["text"] == a["value"] and not c["reason"]
                                for c in candidates[a["source_id"]]) else "meaning_witness_mismatch"
+        if a["source_id"] in wa.SUPPLEMENTAL_SOURCES:
+            return self.supplemental_value(card, a)
         locator = a["locator"]
         match = LOCATOR.match(locator)
         if not match:
@@ -103,6 +105,41 @@ class Resolver:
             return None if src.nfc(json.loads(record["raw_row"]["payload_json"])["form"]) == src.nfc(value) \
                 else "value_mismatch"
         return "locator_unsupported"
+
+    def supplemental_value(self, card: dict, a: dict) -> str | None:
+        """Store-direct witnesses: GRAC frequency is re-read from the offline snapshot; a gloss or example must be a
+        current store candidate of the card, selected with its exact text by the committed judgment batch."""
+        field, value = a["field"], a["value"]
+        if a["source_id"] == "grac":
+            lemma = a["locator"].removeprefix("grac:items:lemma:")
+            if field != "frequency" or a["subject"] != {"kind": "card", "id": card["card_id"]} or \
+                    lemma == a["locator"] or lemma.casefold() != card["key_at_creation"]["spelling"].casefold():
+                return "locator_outside_subject"
+            row = self.sources.grac_lemma(lemma)
+            snapshot = "grac@sha256:" + self.sources.grac_snapshot()["sha256"][:16]
+            return None if row and str(row["frq"]) == value and a["snapshot_id"] == snapshot else "value_mismatch"
+        if field not in wa.JUDGMENT_FIELDS or (a["source_id"] in wa.GLOSS_SOURCES) != (field == "english_gloss"):
+            return "field_unsupported"
+        judgment = self.inputs.judgments.get((card["card_id"], field))
+        wanted = wa.candidate(card["card_id"], field, a["source_id"], a["locator"], value, a["snapshot_id"])
+        sense = a["subject"]["id"] if field in wa.SENSE_JUDGMENT_FIELDS else None
+        if judgment is None or judgment["decision"] != "select" or not any(
+                c["candidate_id"] == wanted["candidate_id"] and c["expected_text"] == value
+                and c.get("sense_id") == sense for c in judgment["choices"]):
+            return "judgment_unbound"
+        if field == "english_gloss":
+            found, _ = wa.gloss_candidates(self.inputs, card)
+            return None if any(c["locator"] == a["locator"] and c["text"] == value
+                               and c["snapshot_id"] == a["snapshot_id"] for c in found) else "value_mismatch"
+        match = re.fullmatch(r"(textbooks|literary_texts):(.+):(\d+) \[text:(\d+):(\d+)\]", a["locator"])
+        if not match or {"textbooks": "textbooks", "literary_texts": "literary_corpus"}[match.group(1)] != \
+                a["source_id"]:
+            return "locator_grammar"
+        table, row_id, start, end = match.group(1), int(match.group(3)), int(match.group(4)), int(match.group(5))
+        row = self.row(table, row_id)
+        if row is None or f"{row['source_file']}:{row['chunk_id']}" != match.group(2):
+            return "row_missing"
+        return None if " ".join(row["text"][start:end].replace(src.ACUTE, "").split()) == value else "value_mismatch"
 
     def entry_value(self, a, row, part, card):
         field, value = a["field"], a["value"]
@@ -661,7 +698,7 @@ def verify(inputs: wa.Inputs, result: dict, again: dict | None = None, suppressi
                 match = LOCATOR.fullmatch(a["locator"])
                 sr_errors["vesum_entry_mismatch"] += vesum_entry is None or match is None or (
                     match.group("head") != f"vesum:entry:{vesum_entry}")
-            elif a["source_id"] in meanings.SOURCES:
+            elif a["source_id"] in meanings.SOURCES or a["source_id"] in wa.SUPPLEMENTAL_SOURCES:
                 # Supplemental witnesses follow the existing VESUM pattern:
                 # immutable content/locator binding, without invented sr_ IDs.
                 # meaning_conservation independently checks complete coverage,

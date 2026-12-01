@@ -18,6 +18,7 @@ import unicodedata
 from collections import OrderedDict, defaultdict
 from pathlib import Path
 from typing import TypeVar
+from urllib.parse import quote
 
 from lu_machinery.lib.readonly_sqlite import SQLiteConnection
 
@@ -55,7 +56,15 @@ EXTRACTION = {
     "puls": "puls-cefr-v1",
     "frazeolohichnyi": "frazeolohichnyi-v1",
     "uws": "atlas0-migration",
+    "grac": "grac-lemma-snapshot-v1",
+    "dmklinger": "dmklinger-uk-en-v1",
+    "slovnyk_me": "slovnyk-ukreng-literal-v1",
+    "textbooks": "example-sentence-span-v1",
+    "literary_corpus": "example-sentence-span-v1",
 }
+# Spelling-keyed tables read by exact word (`entry_rows`).
+ENTRY_TABLES = frozenset({"grinchenko", "dmklinger_uk_en", "sum11"})
+ROMAN_PARTITION = re.compile(r"(?:^|\s)([IVX]+)(?=[.\s])")
 
 
 class SourceAuthenticityError(foundation.Refusal):
@@ -154,18 +163,22 @@ class PilotSources:
     _CACHE_LIMIT = 4096
 
     def __init__(self, sources: SQLiteConnection, vesum: SQLiteConnection, raw_cache: SQLiteConnection,
-                 meaning_cache_root: Path | None = None):
+                 meaning_cache_root: Path | None = None, grac: SQLiteConnection | None = None):
         self.sources = sources
         self.vesum = vesum
         self.raw_cache = raw_cache
         self.meaning_cache_root = meaning_cache_root
+        self.grac = grac
         self.sources.row_factory = sqlite3.Row
         self.vesum.row_factory = sqlite3.Row
+        if grac is not None:
+            grac.row_factory = sqlite3.Row
         self._forms: OrderedDict[int, dict] = OrderedDict()
         self._homonyms: OrderedDict[str, list[dict]] = OrderedDict()
         self._vesum: OrderedDict[str, list[dict]] = OrderedDict()
         self._parsed_ulif: OrderedDict[tuple[str, int, bool], dict] = OrderedDict()
         self._esum_by_lemma: dict[str, list[dict]] | None = None
+        self._grac_snapshot: dict | None = None
         self.consumed: dict[str, str] = {}
 
     def _cache_get(self, cache: OrderedDict[_K, _V], key: _K) -> _V | None:
@@ -363,6 +376,86 @@ class PilotSources:
             "SELECT value FROM vesum_build_metadata WHERE key='canonical_jsonl_sha256'"
         ).fetchone()
         return row[0]
+
+    # --- spelling-keyed dictionary rows (English glosses, heritage, contrast)
+    def entry_rows(self, table: str, lemma: str) -> list[dict]:
+        """Exact-spelling rows of one spelling-keyed table, in row order (empty results recorded too).
+
+        The word indexes use COLLATE NOCASE; the indexed NOCASE probe is paired with an exact match.
+        """
+        if table not in ENTRY_TABLES:
+            raise ValueError(f"unsupported entry table {table}")
+        rows = [row_dict(r) for r in self.sources.execute(
+            f"SELECT rowid AS record_id,* FROM {table} WHERE word=? COLLATE NOCASE AND word=? ORDER BY rowid",
+            (lemma, lemma))]
+        self._use(f"projection:{table}:{lemma}", rows)
+        return rows
+
+    def slovnyk_rows(self, lemma: str) -> defaultdict[str, list[dict]]:
+        """slovnyk.me reference rows of the spelling for the synonym, phraseology, proverb and ukreng dictionaries."""
+        rows: defaultdict[str, list[dict]] = defaultdict(list)
+        for row in self.sources.execute(
+            "SELECT * FROM slovnyk_me_entries WHERE normalized_word=? "
+            "AND +dictionary_slug IN ('synonyms','phraseology','proverbs','ukreng') ORDER BY id", (lemma,),
+        ):
+            item = row_dict(row)
+            rows[item["dictionary_slug"]].append(item)
+        self._use(f"projection:slovnyk:{lemma}", dict(rows))
+        return rows
+
+    def slovnyk_full(self, row: dict) -> tuple[str | None, str | None]:
+        """The authenticated full slovnyk.me witness of a row, or the reason it is unavailable (never fetched)."""
+        from scripts.atlas import word_card_meanings as meanings
+
+        text, reason = meanings.full_slovnyk(row, self.meaning_cache_root)
+        self._use(f"projection:slovnyk_full:{row['id']}", {"text": text, "reason": reason})
+        return text, reason
+
+    # --- GRAC frequency (offline wordlist snapshot, scripts/ingest/grac_frequency_ingest.py)
+    def _grac_conn(self) -> SQLiteConnection:
+        if self.grac is None:
+            raise SourceAuthenticityError("The GRAC frequency snapshot is not bound; frequency is read only offline")
+        return self.grac
+
+    def grac_snapshot(self) -> dict:
+        """The snapshot's identity: retrieval provenance, request bounds, cursors and per-attribute counts.
+
+        Read once per held connection (the snapshot is read-only) and recorded as a consumed read on every call.
+        """
+        from scripts.rag.source_query import GRAC_CORPUS
+
+        if self._grac_snapshot is not None:
+            self._use("grac_snapshot", self._grac_snapshot)
+            return self._grac_snapshot
+        conn = self._grac_conn()
+        tables = {name: [list(r) for r in conn.execute(f"SELECT * FROM {name} ORDER BY {order}")]
+                  for name, order in (("provenance", "attr, page"), ("request_bounds", "attr, page"),
+                                      ("checkpoint", "attr"), ("frequency_cursor", "attr"))}
+        counts = [list(r) for r in conn.execute("SELECT attr, COUNT(*) FROM items GROUP BY attr ORDER BY attr")]
+        cursor = conn.execute("SELECT next_max_freq FROM frequency_cursor WHERE attr='lemma'").fetchone()
+        done = conn.execute("SELECT complete FROM checkpoint WHERE attr='lemma'").fetchone()
+        floor = conn.execute("SELECT MIN(min_freq) FROM provenance WHERE attr='lemma' AND corpus=?",
+                             (GRAC_CORPUS,)).fetchone()[0]
+        if cursor is None or done is None or floor is None:
+            raise SourceAuthenticityError("The GRAC frequency snapshot holds no lemma wordlist")
+        complete = bool(done[0])
+        snapshot = {"sha256": foundation.digest({"tables": tables, "counts": counts}), "corpus": GRAC_CORPUS,
+                    "complete": complete, "floor": int(floor) if complete else int(cursor[0]) + 1}
+        self._grac_snapshot = snapshot
+        self._use("grac_snapshot", snapshot)
+        return snapshot
+
+    def grac_lemma(self, lemma: str) -> dict | None:
+        """The exact lemma row of the snapshot with its retrieval provenance, or None (unknown, never zero)."""
+        from scripts.rag.source_query import GRAC_CORPUS
+
+        row = self._grac_conn().execute(
+            "SELECT i.str, i.frq, i.relfreq, i.page, p.corpus, p.api_version, p.manatee_version, p.min_freq "
+            "FROM items i JOIN provenance p ON p.attr=i.attr AND p.page=i.page "
+            "WHERE i.attr='lemma' AND i.str=? AND p.corpus=?", (lemma, GRAC_CORPUS)).fetchone()
+        row = row_dict(row) if row else None
+        self._use(f"grac_lemma:{lemma}", row)
+        return row
 
 
 # --- ULIF paradigm model --------------------------------------------------------------------------
@@ -610,6 +703,96 @@ def match_identity(target_id: int, ulif_homonyms: dict[int, dict], vesum_entries
             "basis": "paradigm", "evidence": evidence,
             "notes": ["dictionary-division split: several ULIF homonyms with identical stress and paradigm map to one "
                       "VESUM entry (identity.md §5 case D)"]}
+
+
+# --- literal English glosses of a slovnyk.me ukreng article -----------------------------------------------
+
+def ukreng_partitions(text: str) -> list[str]:
+    """The Roman-numeral homonym partitions an article prints, in order (empty when it is unsplit)."""
+    from scripts.atlas import word_card_meanings as meanings
+
+    body = meanings.SOURCE_TAIL.sub("", text).partition(" ")[2]
+    if not re.match(r"\s*[IVX]+(?=[.\s])", body):
+        return []
+    return list(dict.fromkeys(m.group(1) for m in ROMAN_PARTITION.finditer(body)))
+
+
+def _slice_ukreng_roman_partition(body: str, partition: str) -> str | None:
+    """Slice one verbatim Roman-numeral partition out of a ukreng article body."""
+    markers = list(ROMAN_PARTITION.finditer(body))
+    for idx, match in enumerate(markers):
+        if match.group(1) == partition:
+            start = match.end()
+            end = markers[idx + 1].start() if idx + 1 < len(markers) else len(body)
+            sliced = body[start:end].lstrip(". ").strip()
+            return sliced or None
+    return None
+
+
+def literal_ukreng_glosses(row, text, lemma, *, partition_choice=None, require_pronoun=False,
+                           possessive_genitive=False):
+    """Read literal glosses only inside the exact captured, unsplit article (or reviewed Roman partition)."""
+    from scripts.atlas import word_card_meanings as meanings
+    from scripts.lexicon.enrich_manifest import _slovnyk_ukreng_glosses
+
+    article = meanings.SOURCE_TAIL.sub("", text)
+    head, _, body = article.partition(" ")
+    if (head != lemma or row["word"] != lemma
+            or row["source_url"] != "https://slovnyk.me/dict/ukreng/" + quote(lemma, safe="")):
+        return [], "bilingual_ukreng_article_mismatch"
+    if require_pronoun and "займ." not in body:
+        return [], "entry_witness_unbound"
+    if re.match(r"\s*[IVX]+(?=[.\s])", body):
+        if partition_choice is None:
+            return [], "bilingual_homonym_partition_unresolved"
+        sliced = _slice_ukreng_roman_partition(body, partition_choice["partition"])
+        if sliced is None:
+            return [], "bilingual_homonym_partition_unresolved"
+        body = sliced
+    # Normalize leading personal-pronoun label ("особ. займ."), split numbered
+    # senses cleanly, and drop idiom translation clauses after "—" so they do
+    # not leak as headword glosses. Every returned gloss is still verified
+    # verbatim against the unmodified ``body`` below.
+    clean_body = re.sub(r"^\s*(?:особ\.\s+)?займ\.\s+", "", body)
+    clean_body = re.sub(r"\s+(?=\d+\)\s)", "; ", clean_body)
+    filtered_segments = []
+    in_idiom = False
+    for segment in re.split(r";|\n", clean_body):
+        seg = segment.strip()
+        if not seg:
+            continue
+        if re.match(r"^(?:\d+\)|\([А-Яа-яЄєІіЇїҐґ])", seg):
+            in_idiom = False
+        if possessive_genitive and re.match(r"^\(знах\.\s*відм\.\)", seg):
+            in_idiom = True
+            continue
+        if in_idiom:
+            continue
+        if "—" in seg:
+            # Keep only the part before a Cyrillic phrase idiom; trailing "; ..."
+            # clauses are alternate translations of that idiom, not headword glosses.
+            before_dash = seg.split("—", 1)[0]
+            if re.search(r"[A-Za-z]", before_dash):
+                filtered_segments.append(before_dash.strip())
+            in_idiom = True
+            continue
+        filtered_segments.append(seg)
+    clean_article = f"{lemma} {'; '.join(filtered_segments)}"
+    glosses = _slovnyk_ukreng_glosses({**row, "text": clean_article}, lemma, limit=len(clean_article))
+    verified = []
+    for gloss in glosses:
+        # _slovnyk_ukreng_glosses strips a leading "(" from optional prefixes
+        # such as "(tele)phone number"; restore the verbatim source substring
+        # when present, and refuse any remaining unbalanced-parenthesis fragment.
+        if gloss.count(")") == gloss.count("(") + 1:
+            restored = "(" + gloss
+            if re.search(rf"(?<![\w'’‐‑-]){re.escape(restored)}(?![\w'’‐‑-])", body):
+                gloss = restored
+        if gloss.count("(") != gloss.count(")"):
+            continue
+        if re.search(rf"(?<![\w'’‐‑-]){re.escape(gloss)}(?![\w'’‐‑-])", body):
+            verified.append(gloss)
+    return verified, "no_literal_bilingual_gloss"
 
 
 # --- extraction of the held rows the WP3 ingestion modules read ---------------------------------------
