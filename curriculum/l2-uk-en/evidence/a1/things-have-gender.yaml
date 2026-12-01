@@ -1,11 +1,11 @@
 built_with:
-  mcp_commit: c7e4971b4866a404564a93624f6403d78225770a
+  mcp_commit: 68957c3d0fefa972d97f7e951df30308ae37bbaa
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
-  russian_patterns: cea20f621ff446aa37345c57d23b1a5123c0496abe60530c1a9978f63c0f0803
-  sources_db: e93cdcf9e76336a73809720421f97c89edeec0bc7016411805058e76fa0ba4ee
+  russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
+  sources_db: 2d197ad3047368b11859b1511fbfacbf8848d5882771c830a344dcff118943f9
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
-  trie: cf809c8520d4e8cf6233101649e89e001a7e3faf26aea8d8aeb72d234ce613f2
+  trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
   ulif_forms: pending
   vesum: 53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680
 evidence_schema: 1
@@ -233,11 +233,41 @@ texts:
     section_id: 28832
   supports: His and her possessive uses differ from object-pronoun uses; use only the possessive labels and retain the distinction
     without teaching an oblique-case system.
+- id: T-704
+  quote: 'Мають лише форму множини
+
+    1. Назви почуттів, емоцій, станів: радощі, веселощі,
+
+    лінощі.
+
+    2. Назви речовин, продуктів: ліки, вершки, мака-
+
+    рони.
+
+    3. Власні географічні назви: Суми, Карпати, Афіни.
+
+    4. Назви сукупності чогось: фінанси, копалини,
+
+    джунглі.
+
+    5. Назви парних предметів: окуляри, двері, терези.'
+  sha256: fd35624afc7e78a1537aa51a6fc27cc92eb0f11882fd3f38352c6e6c00a9dff3
+  source:
+    author: litvinova
+    chunk_id: 6-klas-ukrmova-litvinova-2023_s0139
+    file: 6-klas-ukrmova-litvinova-2023
+    grade: '6'
+    kind: textbook
+    page: 134
+    row_sha256: 5d94db7c8f5b7b42ae5e23f7982fdbc2e11fbd7a581742e9e7b0035bd9c7002a
+    section_id: 47336
+  supports: Gives a plural-only noun for the door pictured in the study room. Show only that noun to the learner and explain
+    why it falls outside the singular gender sort.
 videos:
 - channel: Learn Ukrainian with Vakulenko
   checked:
     content_type: text/html
-    date: '2026-10-31'
+    date: '2026-12-01'
     final_url: https://www.youtube.com/watch?v=Vl5MAW3AYoU
     http_status: 200
   id: V-701
@@ -252,7 +282,7 @@ videos:
 - channel: VERBA SCHOOL
   checked:
     content_type: text/html
-    date: '2026-10-31'
+    date: '2026-12-01'
     final_url: https://www.youtube.com/watch?v=LARvKb7D38M
     http_status: 200
   id: V-702

@@ -3,7 +3,7 @@ module: things-have-gender
 level: a1
 sequence: 8
 slug: things-have-gender
-version: '5.0'
+version: '6.0'
 title: Рід іменників
 subtitle: Familiar belongings, noun gender and the complete singular possessive set
 focus: Identify familiar belongings using noun gender and the complete singular possessive set, including
@@ -28,12 +28,16 @@ changelog:
 - '4.0 (2026-12-01): Check the first gender contrast with a keyed match.'
 - '5.0 (2026-12-01): Restore assigned classroom, desk and household nouns to the teaching and
   practice steps, and name each lesson for its job.'
+- '6.0 (2026-12-01): DEC-BC2F-DVERI authorizes a checked recognition example with the door noun in
+  the locked pack. Active practice for this noun and the W-278 usage-note correction belong in the
+  next approved shared vocabulary update. Evidence: Litvinova grade 6 p. 134 (Sources row
+  100698), VESUM nominative plural-only, PULS A1 row 4831 and ULIF stress.'
 arc_ref:
   level: a1
   position: 8
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/things-have-gender.yaml
-  sha256: '34d289bdda9ca3f3a82c7439240fcff001d3e2fa791df097b44a7b2c04fec6b7'
+  sha256: '7725676a7bddfad0d9da6a1fc42b9c7f5274f1b32bb9fc345b800ebd0fe06f47'
 lessons:
 - n: 1
   slug: familiar-things-and-gender
@@ -102,7 +106,10 @@ lessons:
     teach: Use T-701 to distinguish masculine, feminine and neuter singular noun classes. Present the
       book, phone and window labels with their third-person pronouns. Present the chair, notebook and
       board on a second picture of a study space, and say each label before showing it in print.
-      Compare endings as a first clue and check each noun against its record.
+      Compare endings as a first clue and check each noun against its record. Give the door in
+      the study-room picture the exact printed label from T-704 and explain that this word has
+      only plural forms. Leave it outside the three columns for singular nouns. Ask learners to
+      recognise the printed label and its exception without asking them to say or write it.
     introduces:
       letters: *id001
       grammar: &id002
@@ -122,10 +129,12 @@ lessons:
       vocabulary: []
     evidence: &id003
     - T-701
+    - T-704
     - S-701
     - V-701
     practice:
     - a1
+    - a3
     needs: []
   - id: s2
     kind: practice
@@ -175,6 +184,18 @@ lessons:
     - W-255
     - W-257
     learner_reads: []
+  - id: a3
+    type: quiz
+    placement: inline
+    focus: Show the study-room picture with its printed door label from T-704. Ask what to do with
+      the label in the singular gender sort. Offer the three gender columns and leaving it out.
+      Key leaving it out and explain that the noun has no singular form, even when the picture
+      shows one door. The learner answers by selecting a choice.
+    targets: []
+    learner_reads:
+    - ref: T-704
+      words:
+      - двері
   videos:
   - evidence: V-701
     use: Listen for familiar object names, then use the labelled picture to check the words you recognise.
