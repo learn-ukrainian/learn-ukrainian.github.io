@@ -1,8 +1,8 @@
-attempt_id: cto-87f6-a1clean7-sounds-letters-and-hello-a1
+attempt_id: cto-87f6-a1clean7-sounds-letters-and-hello-a2
 harness: claude
-manifest_sha256: 75c1cb53c7d5433d74d104993972e0ddaea51375e1f97d7b5e865bfcfa096246
+manifest_sha256: 275a418a92bdae0b49726d4dbfdb04216e4a3ac7efcdb2313a68725e979f4ac3
 pack_sha256: ebda26e99d6d4784b35b00c70b8e70a16221083db71cfa1024759031a834270d
-promoted_at: '2026-12-01T09:31:33+00:00'
+promoted_at: '2026-12-01T11:30:45+00:00'
 promoted_plan_sha256: 02e6ad53a2daada878da69e13e25439cde479e84d2bd530baf9f2025e3a2163f
 review_access: full
 reviewed_plan_sha256: 02e6ad53a2daada878da69e13e25439cde479e84d2bd530baf9f2025e3a2163f
