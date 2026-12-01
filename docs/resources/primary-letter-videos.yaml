@@ -1,0 +1,319 @@
+# Letter-teaching videos for A1: owner-selected source, per-letter coverage and rejected candidates (#13549).
+# Checked 2026-12-01. Not read by scripts/ingest/resource_catalogue_ingest.py; the selected videos are
+# registered in docs/resources/ulp-alphabet.yaml.
+
+version: 1
+issue: 13549
+decision: 'Owner, 2026-12-01 (relayed by claude-cto): Anna Ohoiko''s Ukrainian Lessons (ULP) alphabet videos are
+  the letter-teaching videos. The other channels found are rejected and get no per-letter rows.'
+denominator: '33 letters of the Ukrainian alphabet (the soft sign Ь is one of them) plus the apostrophe: 34 items.'
+selected_source:
+  name: Ukrainian Lessons (Anna Ohoiko) alphabet videos
+  registration: docs/resources/ulp-alphabet.yaml
+  publisher_page: https://www.ukrainianlessons.com/ukrainian-alphabet/
+  note: Evidence and letter pairing live in the registration; this file only links to it and re-checks access.
+coverage:
+  А:
+    status: covered
+    ulp_alphabet: docs/resources/ulp-alphabet.yaml#/resources/0
+    url: https://www.youtube.com/watch?v=hvB3VpcR3ZE
+    public_recheck:
+      oembed_status: 200
+      oembed_author: Ukrainian Lessons
+      observed_at: '2026-12-01T10:53:53Z'
+  Б:
+    status: covered
+    ulp_alphabet: docs/resources/ulp-alphabet.yaml#/resources/1
+    url: https://www.youtube.com/watch?v=V1hxBE_JbGg
+    public_recheck:
+      oembed_status: 200
+      oembed_author: Ukrainian Lessons
+      observed_at: '2026-12-01T10:53:53Z'
+  В:
+    status: covered
+    ulp_alphabet: docs/resources/ulp-alphabet.yaml#/resources/2
+    url: https://www.youtube.com/watch?v=aFcvYfvQ2X4
+    public_recheck:
+      oembed_status: 200
+      oembed_author: Ukrainian Lessons
+      observed_at: '2026-12-01T10:53:53Z'
+  Г:
+    status: covered
+    ulp_alphabet: docs/resources/ulp-alphabet.yaml#/resources/3
+    url: https://www.youtube.com/watch?v=gVnclpSI0DU
+    public_recheck:
+      oembed_status: 200
+      oembed_author: Ukrainian Lessons
+      observed_at: '2026-12-01T10:53:53Z'
+  Ґ:
+    status: covered
+    ulp_alphabet: docs/resources/ulp-alphabet.yaml#/resources/4
+    url: https://www.youtube.com/watch?v=gNjHqjTW9WQ
+    public_recheck:
+      oembed_status: 200
+      oembed_author: Ukrainian Lessons
+      observed_at: '2026-12-01T10:53:54Z'
+  Д:
+    status: covered
+    ulp_alphabet: docs/resources/ulp-alphabet.yaml#/resources/5
+    url: https://www.youtube.com/watch?v=g4Bh-lqzd48
+    public_recheck:
+      oembed_status: 200
+      oembed_author: Ukrainian Lessons
+      observed_at: '2026-12-01T10:53:54Z'
+  Е:
+    status: covered
+    ulp_alphabet: docs/resources/ulp-alphabet.yaml#/resources/6
+    url: https://www.youtube.com/watch?v=KFlsroBW0dk
+    public_recheck:
+      oembed_status: 200
+      oembed_author: Ukrainian Lessons
+      observed_at: '2026-12-01T10:53:54Z'
+  Є:
+    status: covered
+    ulp_alphabet: docs/resources/ulp-alphabet.yaml#/resources/7
+    url: https://www.youtube.com/watch?v=O0bwRyyBQSc
+    public_recheck:
+      oembed_status: 200
+      oembed_author: Ukrainian Lessons
+      observed_at: '2026-12-01T10:53:54Z'
+  Ж:
+    status: covered
+    ulp_alphabet: docs/resources/ulp-alphabet.yaml#/resources/8
+    url: https://www.youtube.com/watch?v=dIrGVcqPwqM
+    public_recheck:
+      oembed_status: 200
+      oembed_author: Ukrainian Lessons
+      observed_at: '2026-12-01T10:53:54Z'
+  З:
+    status: covered
+    ulp_alphabet: docs/resources/ulp-alphabet.yaml#/resources/9
+    url: https://www.youtube.com/watch?v=BhASNxitC1A
+    public_recheck:
+      oembed_status: 200
+      oembed_author: Ukrainian Lessons
+      observed_at: '2026-12-01T10:53:55Z'
+  И:
+    status: covered
+    ulp_alphabet: docs/resources/ulp-alphabet.yaml#/resources/10
+    url: https://www.youtube.com/watch?v=W-1rCu0indE
+    public_recheck:
+      oembed_status: 200
+      oembed_author: Ukrainian Lessons
+      observed_at: '2026-12-01T10:53:55Z'
+  І:
+    status: covered
+    ulp_alphabet: docs/resources/ulp-alphabet.yaml#/resources/11
+    url: https://www.youtube.com/watch?v=Z9TH0H4ShGo
+    public_recheck:
+      oembed_status: 200
+      oembed_author: Ukrainian Lessons
+      observed_at: '2026-12-01T10:53:55Z'
+  Ї:
+    status: covered
+    ulp_alphabet: docs/resources/ulp-alphabet.yaml#/resources/12
+    url: https://www.youtube.com/watch?v=UcjdjQXhAY8
+    public_recheck:
+      oembed_status: 200
+      oembed_author: Ukrainian Lessons
+      observed_at: '2026-12-01T10:53:55Z'
+  Й:
+    status: covered
+    ulp_alphabet: docs/resources/ulp-alphabet.yaml#/resources/13
+    url: https://www.youtube.com/watch?v=aq0cjB90s3w
+    public_recheck:
+      oembed_status: 200
+      oembed_author: Ukrainian Lessons
+      observed_at: '2026-12-01T10:53:55Z'
+  К:
+    status: covered
+    ulp_alphabet: docs/resources/ulp-alphabet.yaml#/resources/14
+    url: https://www.youtube.com/watch?v=J7sGEI4-xJo
+    public_recheck:
+      oembed_status: 200
+      oembed_author: Ukrainian Lessons
+      observed_at: '2026-12-01T10:53:56Z'
+  Л:
+    status: covered
+    ulp_alphabet: docs/resources/ulp-alphabet.yaml#/resources/15
+    url: https://www.youtube.com/watch?v=v6-3Xg52Buk
+    public_recheck:
+      oembed_status: 200
+      oembed_author: Ukrainian Lessons
+      observed_at: '2026-12-01T10:53:56Z'
+  М:
+    status: covered
+    ulp_alphabet: docs/resources/ulp-alphabet.yaml#/resources/16
+    url: https://www.youtube.com/watch?v=Ez95H4ibuJo
+    public_recheck:
+      oembed_status: 200
+      oembed_author: Ukrainian Lessons
+      observed_at: '2026-12-01T10:53:56Z'
+  Н:
+    status: covered
+    ulp_alphabet: docs/resources/ulp-alphabet.yaml#/resources/17
+    url: https://www.youtube.com/watch?v=vNUfiKHPYaU
+    public_recheck:
+      oembed_status: 200
+      oembed_author: Ukrainian Lessons
+      observed_at: '2026-12-01T10:53:56Z'
+  О:
+    status: covered
+    ulp_alphabet: docs/resources/ulp-alphabet.yaml#/resources/18
+    url: https://www.youtube.com/watch?v=gJFxRIPRZbI
+    public_recheck:
+      oembed_status: 200
+      oembed_author: Ukrainian Lessons
+      observed_at: '2026-12-01T10:53:56Z'
+  П:
+    status: covered
+    ulp_alphabet: docs/resources/ulp-alphabet.yaml#/resources/19
+    url: https://www.youtube.com/watch?v=JksSjjxyW5Y
+    public_recheck:
+      oembed_status: 200
+      oembed_author: Ukrainian Lessons
+      observed_at: '2026-12-01T10:53:57Z'
+  Р:
+    status: covered
+    ulp_alphabet: docs/resources/ulp-alphabet.yaml#/resources/20
+    url: https://www.youtube.com/watch?v=fMGsQ5KPQgg
+    public_recheck:
+      oembed_status: 200
+      oembed_author: Ukrainian Lessons
+      observed_at: '2026-12-01T10:53:57Z'
+  С:
+    status: covered
+    ulp_alphabet: docs/resources/ulp-alphabet.yaml#/resources/21
+    url: https://www.youtube.com/watch?v=7UsFBgSL91E
+    public_recheck:
+      oembed_status: 200
+      oembed_author: Ukrainian Lessons
+      observed_at: '2026-12-01T10:53:57Z'
+  Т:
+    status: covered
+    ulp_alphabet: docs/resources/ulp-alphabet.yaml#/resources/22
+    url: https://www.youtube.com/watch?v=m-jcLR_gK0k
+    public_recheck:
+      oembed_status: 200
+      oembed_author: Ukrainian Lessons
+      observed_at: '2026-12-01T10:53:57Z'
+  У:
+    status: covered
+    ulp_alphabet: docs/resources/ulp-alphabet.yaml#/resources/23
+    url: https://www.youtube.com/watch?v=VB1O6PmtYRU
+    public_recheck:
+      oembed_status: 200
+      oembed_author: Ukrainian Lessons
+      observed_at: '2026-12-01T10:53:58Z'
+  Ф:
+    status: covered
+    ulp_alphabet: docs/resources/ulp-alphabet.yaml#/resources/24
+    url: https://www.youtube.com/watch?v=haHRsFFZRQI
+    public_recheck:
+      oembed_status: 200
+      oembed_author: Ukrainian Lessons
+      observed_at: '2026-12-01T10:53:58Z'
+  Х:
+    status: covered
+    ulp_alphabet: docs/resources/ulp-alphabet.yaml#/resources/25
+    url: https://www.youtube.com/watch?v=vpr58zJSJKc
+    public_recheck:
+      oembed_status: 200
+      oembed_author: Ukrainian Lessons
+      observed_at: '2026-12-01T10:53:58Z'
+  Ц:
+    status: covered
+    ulp_alphabet: docs/resources/ulp-alphabet.yaml#/resources/26
+    url: https://www.youtube.com/watch?v=u44eCjR2Oz8
+    public_recheck:
+      oembed_status: 200
+      oembed_author: Ukrainian Lessons
+      observed_at: '2026-12-01T10:53:58Z'
+  Ч:
+    status: covered
+    ulp_alphabet: docs/resources/ulp-alphabet.yaml#/resources/27
+    url: https://www.youtube.com/watch?v=UsJkbdsY2RA
+    public_recheck:
+      oembed_status: 200
+      oembed_author: Ukrainian Lessons
+      observed_at: '2026-12-01T10:53:58Z'
+  Ш:
+    status: covered
+    ulp_alphabet: docs/resources/ulp-alphabet.yaml#/resources/28
+    url: https://www.youtube.com/watch?v=1D-6MIw3OXY
+    public_recheck:
+      oembed_status: 200
+      oembed_author: Ukrainian Lessons
+      observed_at: '2026-12-01T10:53:59Z'
+  Щ:
+    status: covered
+    ulp_alphabet: docs/resources/ulp-alphabet.yaml#/resources/29
+    url: https://www.youtube.com/watch?v=QmBLieIuf6Q
+    public_recheck:
+      oembed_status: 200
+      oembed_author: Ukrainian Lessons
+      observed_at: '2026-12-01T10:53:59Z'
+  Ь:
+    status: covered
+    ulp_alphabet: docs/resources/ulp-alphabet.yaml#/resources/30
+    url: https://www.youtube.com/watch?v=cJlal8XKBxo
+    public_recheck:
+      oembed_status: 200
+      oembed_author: Ukrainian Lessons
+      observed_at: '2026-12-01T10:53:59Z'
+  Ю:
+    status: covered
+    ulp_alphabet: docs/resources/ulp-alphabet.yaml#/resources/31
+    url: https://www.youtube.com/watch?v=9JdIBYCTWGw
+    public_recheck:
+      oembed_status: 200
+      oembed_author: Ukrainian Lessons
+      observed_at: '2026-12-01T10:53:59Z'
+  Я:
+    status: covered
+    ulp_alphabet: docs/resources/ulp-alphabet.yaml#/resources/32
+    url: https://www.youtube.com/watch?v=yhSAf41LX8I
+    public_recheck:
+      oembed_status: 200
+      oembed_author: Ukrainian Lessons
+      observed_at: '2026-12-01T10:53:59Z'
+  '''':
+    status: gap
+    note: The publisher's alphabet page has no apostrophe section with a video (HTTP 200, sha256 0ae2fd7db7cb5d97fb615fd456a8c70e3bd7af0d896a305a1418ec22432a4335,
+      2026-12-01T10:54:00Z).
+gaps:
+- ''''
+rejected_candidates:
+- name: МійКлас
+  channel_url: https://www.youtube.com/@miyklas
+  channel_id: UCHaoJmmegQe6bx4RITNYZeQ
+  reason: 'owner 2026-12-01: aimed at young children, not our learners'
+  evidence: 'Official: https://www.miyklas.com.ua/info/help (HTTP 200, sha256 0f25cc0c4371af836fd3e738983222d0fc255e9a1beb0af1d17c4d80a73785b2,
+    2026-12-01T10:01:22Z) links watch?v=FvwupKtmBlw, whose oEmbed author_url is the channel. No per-letter videos:
+    82 channel videos (webinars and platform how-tos), 9 playlists; the 27 grade-1 letter pages under /p/navchannya-gramoti/1-klas/zvuki-i-bukvi-383807/
+    and their 278 subpages embed no video.'
+- name: Електронні книги "РАНОК"
+  channel_url: https://www.youtube.com/channel/UCeFZd8UVIhapGoVVcpN6HDQ
+  channel_id: UCeFZd8UVIhapGoVVcpN6HDQ
+  reason: 'owner 2026-12-01: aimed at young children, not our learners'
+  evidence: 'Series ''<letter> Буква до букви'': 33 videos, one per letter, 1:29-3:08, oEmbed HTTP 200 on 2026-12-01.
+    Official status unverified: ranok.com.ua links only UCjwhiFY4rt9tpzalApKaSkQ and embeds a video of @ranok_publish;
+    nothing found links this channel.'
+- name: Нова Школа 1 клас
+  channel_url: https://www.youtube.com/channel/UCAu_hCCOp_LvqYluOe8wolg
+  channel_id: UCAu_hCCOp_LvqYluOe8wolg
+  reason: 'owner 2026-12-01: aimed at young children, not our learners'
+  evidence: '#чатурок grade-1 videos for 16 letters (А В Д Е З И І К Л М Н О П С Т У), oEmbed HTTP 200 on 2026-12-01.
+    Official status unverified: the channel links novashkola.ua, the site does not link back, and the channel says
+    it also collects other channels'' videos.'
+- name: MON UKRAINE
+  channel_url: https://www.youtube.com/channel/UCQR9sMWcZshAwYX-EYH0qiA
+  channel_id: UCQR9sMWcZshAwYX-EYH0qiA
+  reason: No per-letter series.
+  evidence: Of 2,542 videos, grade-1 Ukrainian distance lessons name a single letter only for Ї and Ю (15-19 minute
+    lessons). mon.gov.ua refused the unauthenticated fetch (HTTP 403).
+- name: Всеукраїнська школа онлайн
+  channel_url: https://www.youtube.com/channel/UCqSeppXKUO6x8FSCWiMD1zA
+  channel_id: UCqSeppXKUO6x8FSCWiMD1zA
+  reason: No per-letter series.
+  evidence: 5,093 videos; a title search (букв, 1 клас) found no grade-1 letter video.

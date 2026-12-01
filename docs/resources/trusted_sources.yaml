@@ -11,7 +11,7 @@
 # query_function refers to the Python function in rag.source_query
 
 version: "1.0"
-updated: "2026-12-01"
+updated: "2026-03-03"
 
 sources:
   # ── RAG-indexed (local Qdrant) ────────────────────────────────
@@ -119,19 +119,6 @@ sources:
     coverage: Grammar rules, phonetics, morphology, syntax (Grades 5-11)
     index: registry/miyklas/grammar_index.yaml
     query_function: miyklas_match
-    youtube_channel: https://www.youtube.com/@miyklas
-    youtube_channel_id: UCHaoJmmegQe6bx4RITNYZeQ
-    youtube_channel_official_evidence: >
-      Checked 2026-12-01. https://www.miyklas.com.ua/info/help (HTTP 200,
-      sha256 0f25cc0c4371af836fd3e738983222d0fc255e9a1beb0af1d17c4d80a73785b2,
-      fetched 2026-12-01T10:01:22Z) links https://www.youtube.com/watch?v=FvwupKtmBlw,
-      whose YouTube oEmbed (HTTP 200) gives author_url https://www.youtube.com/@miyklas;
-      the channel's About page links back to miyklas.com.ua.
-    letter_videos: >
-      No per-letter videos; checked 2026-12-01 (82 channel videos, 27 site letter pages).
-      The channel holds webinars and platform how-tos (9 playlists, no Shorts or Streams
-      tab). The 27 grade-1 letter pages under /p/navchannya-gramoti/1-klas/zvuki-i-bukvi-383807/
-      and their subpages embed no video. Not a letter-video source (#13549).
 
   # ── Reference sources ─────────────────────────────────────────
   - id: pravopys
