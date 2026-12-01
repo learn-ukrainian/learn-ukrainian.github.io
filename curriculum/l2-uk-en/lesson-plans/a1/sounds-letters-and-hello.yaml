@@ -3,14 +3,12 @@ module: sounds-letters-and-hello
 level: a1
 sequence: 2
 slug: sounds-letters-and-hello
-version: '12.0'
+version: '13.0'
 title: Привіт!
 subtitle: Useful spoken greetings, staged sound-letter links, stress and speech melody
-focus: Adult first encounters with English scaffolding; full alphabet overview, twelve acquired letters,
-  fixed oral greetings and courtesy, and supported reading and copying of acquired print. V-102, V-103 and V-104
-  are whole visible exposure only, not verified word-level listening models. Timed pronunciation evidence
-  for their withdrawn words remains a residual owned by claude-cto; teacher-led oral rehearsal is explicit
-  and is never claimed as a recording.
+focus: Adult first encounters with English support, a full alphabet overview, twelve acquired
+  letters, oral greetings and courtesy, and supported reading and copying. Dedicated word
+  recordings give learners a model before they greet and respond to someone.
 objectives:
 - Choose and say a suitable greeting, courtesy chunk and farewell for a real recipient.
 - Distinguish hearing a sound from reading a letter, using the full alphabet as an overview while acquiring
@@ -32,6 +30,9 @@ changelog:
   word recordings with measured full-file intervals as the audio models; retain the whole videos for exposure.'
 - '12.0 (2026-12-01): Apply Contract 1 findings on sound-to-letter practice, activity variation,
   supported copying, vocabulary timing and the oral recap.'
+- '13.0 (2026-12-01): Apply Contract 1 findings on decodable print and dedicated recordings. The
+  three whole greeting and courtesy videos remain optional exposure; their word timestamps are
+  unverified. Bring the recap job into line with the oral task.'
 arc_ref:
   level: a1
   position: 2
@@ -47,10 +48,7 @@ lessons:
     overview.
   rationale: 'A whole alphabet overview is a navigation aid, not acquired reading. A useful first spoken
     turn anchors sound before print. All instructions, meanings and feedback are in English; no printed
-    greeting is scored before its letters are acquired. Withdrawing an unverified video model does not
-    prove the word is heard there: timed evidence for V-102..V-104 remains a named residual. Dedicated
-    publisher-linked word recordings supply the verified audio models; the whole videos remain visible
-    exposure. Teacher rehearsal is supplementary.'
+    greeting is scored before its letters are acquired.'
   inventory:
     phonetics:
       letters:
@@ -150,11 +148,8 @@ lessons:
   - id: a1
     type: watch-and-repeat
     placement: inline
-    focus: Watch the entire visible V-103, then repeat its familiar greeting for a peer. The picture and
-      sound remain together. Treat the remaining expressions as listening exposure, with no acquisition
-      claim. The whole video is unscored exposure. Use the separate dedicated word recordings linked in
-      the step for the exact target pronunciation, then rehearse with the teacher. No unverified timed
-      segment is assigned to a YouTube video.
+    focus: Listen to V-105 and repeat the familiar greeting for a peer. Watch V-103 as optional
+      whole-video exposure with picture and sound together.
     targets:
     - W-074
     learner_reads: []
@@ -190,7 +185,7 @@ lessons:
     use: 'Lesson 1 s2: whole visible listening preview next to the full alphabet chart, with only four
       letters acquired.'
   - evidence: V-103
-    use: 'Lesson 1 s1/a1: familiar peer greeting heard in the collected video, then repeated aloud.'
+    use: Optional whole-video exposure to greetings.
   - evidence: V-105
     use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
       lesson’s adult encounter. Whole videos are additional visible listening input.
@@ -206,10 +201,7 @@ lessons:
     meanings in spoken greeting chunks.
   rationale: 'Hearing vowel differences precedes decoding every vowel spelling. The vowel sound whose
     letter belongs to position 3 is heard but its letter is not acquired here. The four time words are
-    met through their recorded greeting forms, without case rules or word-division drills. Withdrawing
-    an unverified video model does not prove the word is heard there: timed evidence for V-102..V-104
-    remains a named residual. Dedicated publisher-linked word recordings supply the verified audio models;
-    the whole videos remain visible exposure. Teacher rehearsal is supplementary.'
+    met as standalone words in the dedicated recordings, without case rules or word-division drills.'
   inventory:
     phonetics:
       letters:
@@ -359,9 +351,10 @@ lessons:
   - id: a3
     type: group-sort
     placement: workbook
-    focus: Sort the three already decodable source labels by their role in a friendly check-in. Use
-      English category labels for referring to yourself, referring to your peer and accepting an
-      offer. After sorting, read the positive response aloud to accept the teacher’s offer.
+    focus: Sort the two printed source labels by whether an English check-in scene refers to the
+      speaker or their peer. Change who is speaking between scenes. Then listen to V-110 and
+      say the positive response to accept an offer. Use that response by ear and leave it off
+      the printed cards.
     targets:
     - W-001
     - W-002
@@ -411,10 +404,7 @@ lessons:
     spoken greeting for a real recipient.
   rationale: 'The printed greeting is introduced only now, when all its letters are acquired. Neutral
     and casual alternatives remain oral where they contain later letters. The learner reads useful small
-    words rather than a primer story. Withdrawing an unverified video model does not prove the word is
-    heard there: timed evidence for V-102..V-104 remains a named residual. Dedicated publisher-linked
-    word recordings supply the verified audio models; the whole videos remain visible exposure. Teacher
-    rehearsal is supplementary.'
+    words rather than a primer story.'
   inventory:
     phonetics:
       letters:
@@ -481,17 +471,16 @@ lessons:
     evidence:
     - T-106
     - X-101
-    - V-103
-    - V-113
-    - V-112
+    - V-105
     - V-111
+    - V-112
+    - V-113
     practice:
     - a2
     needs: []
-    teach: Use the neutral greeting and casual farewells as fixed spoken chunks, chosen for a peer or
-      a new acquaintance; do not analyse verb endings. The collected V-103 models the neutral greeting;
-      the other chunks are sourced teacher models, not claimed recording bindings. Learn the negative-response
-      token only now that its spelling is decodable.
+    teach: Listen to the neutral greeting and casual farewells in the dedicated recordings V-111,
+      V-112 and V-113. Choose the fixed chunks for a peer or new acquaintance. Introduce the
+      negative response only now that its spelling is decodable.
     introduces:
       letters: []
       grammar: []
@@ -538,11 +527,9 @@ lessons:
   - id: a2
     type: watch-and-repeat
     placement: inline
-    focus: Watch the whole visible V-103, repeat the familiar and neutral greeting, and choose one for
-      a peer versus a new acquaintance. Rehearse the sourced casual farewells after the teacher; no scored
-      listening item claims an unverified recording. The whole video is unscored exposure. Use the separate
-      dedicated word recordings linked in the step for the exact target pronunciation, then rehearse with
-      the teacher. No unverified timed segment is assigned to a YouTube video.
+    focus: Repeat the familiar greeting from V-105 and the neutral greeting from V-111. Choose one
+      for a peer or a new acquaintance. Rehearse each casual farewell with V-112 and V-113. The
+      whole V-103 video is optional exposure.
     targets:
     - W-074
     - W-295
@@ -577,17 +564,16 @@ lessons:
   - id: a5
     type: observe
     placement: workbook
-    focus: Take a short English situation card and say the appropriate familiar greeting or negative
-      reply aloud without printed choices. The partner identifies whether the speaker opened an
-      encounter or declined an offer. Swap roles, then compare the response with its source model.
+    focus: Pick an English situation and say the familiar greeting or negative reply before
+      checking the worked response for that situation. Use V-105 as the greeting model and compare
+      the other reply to the already taught negative-response word record.
     targets:
     - W-062
     - W-074
     learner_reads: []
   videos:
   - evidence: V-103
-    use: 'Lesson 3 s1-s2/a2: whole visible familiar and neutral greeting model; print recognition is restricted
-      to acquired letters.'
+    use: Optional whole-video exposure to greetings.
   - evidence: V-105
     use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
       lesson’s adult encounter. Whole videos are additional visible listening input.
@@ -612,10 +598,7 @@ lessons:
     exclamation contours.
   rationale: 'Prosody has been heard from the first turn and is now made explicit in English. Written
     stress is shown only on the already decodable familiar greeting; other courtesy chunks stay oral and
-    fixed. No grammatical case or imperative system is explained. Withdrawing an unverified video model
-    does not prove the word is heard there: timed evidence for V-102..V-104 remains a named residual.
-    Dedicated publisher-linked word recordings supply the verified audio models; the whole videos remain
-    visible exposure. Teacher rehearsal is supplementary.'
+    fixed. No grammatical case or imperative system is explained.'
   inventory:
     phonetics:
       letters: []
@@ -630,7 +613,7 @@ lessons:
       - T-105
       - S-101
       - S-102
-      - V-103
+      - V-105
     vocabulary:
       core:
       - lemma: Будь ласка!
@@ -685,8 +668,8 @@ lessons:
     practice:
     - a2
     needs: []
-    teach: Hear and rehearse thanks, please and excuse-me as courtesy chunks in the whole visible V-104.
-      Choose one for a small real situation, without analysing its verb form.
+    teach: Rehearse thanks, please and excuse-me with the dedicated recordings V-114, V-115 and
+      V-116. Choose a suitable fixed chunk for a real situation.
     introduces:
       letters: []
       grammar: []
@@ -723,22 +706,17 @@ lessons:
   - id: a1
     type: watch-and-repeat
     placement: inline
-    focus: Repeat the familiar greeting after V-103 with its sourced stress, then model a statement, question
-      and exclamation in a familiar exchange. Keep videos whole and visible; no hidden sound player. The
-      whole video is unscored exposure. Use the separate dedicated word recordings linked in the step
-      for the exact target pronunciation, then rehearse with the teacher. No unverified timed segment
-      is assigned to a YouTube video.
+    focus: Listen to the familiar greeting in V-105 and repeat its stress. Compare a statement,
+      question and exclamation using the contour examples cited in the step, then practise each
+      contour in a familiar exchange.
     targets:
     - W-074
     learner_reads: []
   - id: a2
     type: watch-and-repeat
     placement: inline
-    focus: Watch V-104 whole and visible; select and rehearse only its excuse-me, please and thanks chunks.
-      Other vocabulary is exposure, with English framing and no acquisition claim. The whole video is
-      unscored exposure. Use the separate dedicated word recordings linked in the step for the exact target
-      pronunciation, then rehearse with the teacher. No unverified timed segment is assigned to a YouTube
-      video.
+    focus: Listen to V-114, V-115 and V-116. Select and say the appropriate courtesy chunk for an
+      English situation. Watch V-104 as optional whole-video exposure.
     targets:
     - W-291
     - W-292
@@ -771,9 +749,9 @@ lessons:
     model: X-101
   videos:
   - evidence: V-103
-    use: 'Lesson 4 s1: whole visible familiar greeting for audible word stress.'
+    use: Optional whole-video exposure to greetings.
   - evidence: V-104
-    use: 'Lesson 4 s2/a2: whole visible courtesy listening model; only the bound chunks are targets.'
+    use: Optional whole-video exposure to courtesy.
   - evidence: V-105
     use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
       lesson’s adult encounter. Whole videos are additional visible listening input.
@@ -798,10 +776,7 @@ lessons:
     spoken turn.
   rationale: 'The time words already have meanings; this lesson combines them as unanalysed formulas.
     Greetings containing later letters remain by ear. The workbook reuses the acquired printed greeting
-    and negative token, with distinct operations and no requirement to read unacquired print. Withdrawing
-    an unverified video model does not prove the word is heard there: timed evidence for V-102..V-104
-    remains a named residual. Dedicated publisher-linked word recordings supply the verified audio models;
-    the whole videos remain visible exposure. Teacher rehearsal is supplementary.'
+    and negative token, with distinct operations and no requirement to read unacquired print.'
   inventory:
     phonetics:
       letters: []
@@ -857,8 +832,8 @@ lessons:
     practice:
     - a1
     needs: []
-    teach: Learn the morning, general day and evening greetings and the neutral farewell as fixed spoken
-      formulas in the whole visible V-102; choose by time and relationship, not by a case-ending rule.
+    teach: Learn the morning, general day and evening greetings and the neutral farewell from V-117,
+      V-118, V-119 and V-120. Choose these fixed spoken formulas by time and relationship.
     introduces:
       letters: []
       grammar: []
@@ -904,11 +879,9 @@ lessons:
   - id: a1
     type: watch-and-repeat
     placement: inline
-    focus: Watch V-102 whole and visible. Rehearse the four bound greeting/farewell chunks; choose the
-      time-appropriate one for the imagined adult encounter. Do not decode or analyse the new printed
-      phrases. The whole video is unscored exposure. Use the separate dedicated word recordings linked
-      in the step for the exact target pronunciation, then rehearse with the teacher. No unverified timed
-      segment is assigned to a YouTube video.
+    focus: Use V-117, V-118, V-119 and V-120 to hear and rehearse the four full greetings and
+      farewells. Choose and say the one that fits the moment in an imagined adult encounter.
+      Teach the new formulas by ear. V-102 is optional whole-video exposure.
     targets:
     - W-287
     - W-288
@@ -935,9 +908,10 @@ lessons:
   - id: a3
     type: order
     placement: workbook
-    focus: Read two shuffled study cards and order the turns in a short adult exchange. A familiar
-      peer opens the exchange and the other speaker declines an offer. Use the familiar greeting
-      and negative response alone as the printed cards. Give feedback on what each turn does.
+    focus: Order three shuffled cards for a short adult encounter. Read the familiar greeting and
+      negative response in Ukrainian. Put the English offer card between them. Then say the two
+      learned Ukrainian turns and explain which turn opened the encounter and which declined
+      the offer.
     targets:
     - W-074
     - W-062
@@ -953,7 +927,7 @@ lessons:
     learner_reads: []
   videos:
   - evidence: V-102
-    use: 'Lesson 5 s1/a1: whole visible recorded time-of-day greetings, thanks and neutral farewell.'
+    use: Optional whole-video exposure to greetings and farewells.
   - evidence: V-105
     use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
       lesson’s adult encounter. Whole videos are additional visible listening input.
@@ -998,13 +972,11 @@ lessons:
   slug: my-first-spoken-encounter
   title: Моя розмова
   kind: recap
-  job: Choose and carry out a first spoken encounter with a peer or receptionist, then use the acquired
-    print as a useful study reminder.
+  job: Choose and carry out a first spoken encounter with a peer or receptionist using an
+    appropriate greeting, response and farewell.
   rationale: 'The learner chooses a real context and an appropriate greeting, courtesy response and farewell.
     No new vocabulary, grammar or letters are introduced, and no separate workbook set replaces the practical
-    task. Withdrawing an unverified video model does not prove the word is heard there: timed evidence
-    for V-102..V-104 remains a named residual. Dedicated publisher-linked word recordings supply the verified
-    audio models; the whole videos remain visible exposure. Teacher rehearsal is supplementary.'
+    task.'
   inventory:
     grammar: []
     vocabulary:
@@ -1102,11 +1074,11 @@ lessons:
   activities: []
   videos:
   - evidence: V-102
-    use: Optional whole visible model for the chosen time-of-day encounter.
+    use: Optional whole-video exposure to time-of-day encounters.
   - evidence: V-103
-    use: Optional whole visible familiar/neutral greeting model.
+    use: Optional whole-video exposure to greetings.
   - evidence: V-104
-    use: Optional whole visible courtesy model.
+    use: Optional whole-video exposure to courtesy.
   - evidence: V-105
     use: Listen to the complete short word recording as the pronunciation model, then rehearse it in this
       lesson’s adult encounter. Whole videos are additional visible listening input.
