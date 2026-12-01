@@ -1,8 +1,8 @@
 access: full
-attempt_id: a7
+attempt_id: cto-87f6-a1clean7-sounds-letters-and-hello-a1
 harness: claude
-manifest_sha256: 74f41730b4946a0d2872871ead07f433a6bc309cf3e0a3c4c96c08dd6c5b9ad0
+manifest_sha256: 75c1cb53c7d5433d74d104993972e0ddaea51375e1f97d7b5e865bfcfa096246
 reviewer_family: anthropic
 reviewer_model: claude-opus-5-5
-validated_at: '2026-12-01T07:19:26+00:00'
+validated_at: '2026-12-01T09:31:12+00:00'
 verdict: APPROVE
