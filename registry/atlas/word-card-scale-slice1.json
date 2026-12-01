@@ -1,0 +1,7 @@
+{
+  "schema_version": "word-card-range.v1",
+  "registry_sha256": "a3e870b5189fcdcf5f648bd0f45f47618c8ad95843cac4aca1c06593b0f5822a",
+  "units": [
+    {"unit_key":"ulif:partition:бабин:ба́бин:прикметник:2","card_id":"wc_96p4nx83f894","anchor_locator":"ulif:ulif_dictua_entries:id:20369","definition":{"sense_id":"ws_pgf33w2anf08","record_key":"sum20:бабин","locator":"sum20:article:1957","source_sense_key":"sum20:sense:1957/1","span":[379,415],"receipt_sha256":"f212fa96e4cc2559aaf6d0a949b8fe49e612e4960803b5e9737afc07760a757d"}}
+  ]
+}
