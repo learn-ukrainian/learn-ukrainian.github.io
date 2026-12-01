@@ -3,7 +3,7 @@ module: first-conversations
 level: a1
 sequence: 6
 slug: first-conversations
-version: '7.0'
+version: '8.0'
 title: Дуже приємно!
 subtitle: Purposeful first conversations and appropriate endings
 focus: Sustain a scaffolded 4-6-turn conversation with greetings, Добраніч, personal data, family and
@@ -33,6 +33,11 @@ changelog:
   L2 a2 option punctuation (F-02), recycle W-292 across L1-L4 (F-03), cite S-501 and recycle
   W-289 in L3 (F-04), replace L3 binary/duplicate match-ups with a five-option quiz and
   message-ordering task (F-06), and recycle W-188 instead of phonetic demo nouns in L2/L4 (F-07).'
+- '8.0 (2026-12-01): Repair Contract 1 a2 findings: require explicit recipient register
+  (formal vs informal), time of day, greeting-vs-farewell role and daytime-wish intent in
+  every L3 a1/a2 scene and key so each option is uniquely determined (F-01); align L1-L3
+  titles to describe each lesson job cleanly (F-04); recycle W-288, W-293, W-200, W-220,
+  W-245 and W-259 across L1-L4 (F-05).'
 arc_ref:
   level: a1
   position: 6
@@ -42,7 +47,7 @@ evidence_ref:
 lessons:
 - n: 1
   slug: a-formal-first-conversation
-  title: Дуже приємно!
+  title: A formal first meeting and vowel stress
   kind: teach
   job: Sustain a supported formal first meeting and distinguish stressed from unstressed е and и.
   rationale: The learner now decodes the full alphabet, so print supports a whole exchange. The two vowel
@@ -92,9 +97,12 @@ lessons:
       - W-195
       - W-226
       - W-227
+      - W-245
+      - W-259
       - W-206
       - W-236
       - W-292
+      - W-293
   steps:
   - id: s1
     kind: teach
@@ -123,6 +131,7 @@ lessons:
       - W-287
       - W-290
       - W-292
+      - W-293
       - W-296
       - W-298
       - W-076
@@ -130,6 +139,8 @@ lessons:
       - W-195
       - W-226
       - W-227
+      - W-245
+      - W-259
       - W-206
       - W-236
     evidence: &id003
@@ -165,11 +176,14 @@ lessons:
       - W-287
       - W-290
       - W-292
+      - W-293
       - W-296
       - W-298
       - W-195
       - W-226
       - W-227
+      - W-245
+      - W-259
       - W-206
     evidence: *id003
     practice:
@@ -221,7 +235,7 @@ lessons:
     - a2
 - n: 2
   slug: a-friendly-follow-up
-  title: Так собі.
+  title: Adapting a conversation for a peer
   kind: teach
   job: Adapt a four-to-six-turn exchange to a peer, a family photo or a familiar belonging.
   rationale: Changing relationship and purpose makes recycling communicative. A polite regret and a neutral
@@ -393,7 +407,7 @@ lessons:
     - a2
 - n: 3
   slug: leaving-for-the-night
-  title: добраніч
+  title: Choosing a close and writing a short message
   kind: teach
   job: Choose a suitable night-time or daytime close and complete a short written message.
   rationale: A farewell depends on the situation rather than on memorising a list. The attested night-time
@@ -415,10 +429,14 @@ lessons:
       incidental: []
       recycled:
       - W-287
+      - W-288
       - W-289
       - W-290
       - W-292
+      - W-293
       - W-294
+      - W-200
+      - W-220
       - W-305
       - W-306
       - W-303
@@ -430,11 +448,14 @@ lessons:
   - id: s1
     kind: teach
     teach: Model the night-time farewell interjection W-273 («Добраніч!») from S-501 and its word
-      record, explicitly contrasting it as a farewell with the evening greeting W-289 («Добрий
-      вечір!») from T-502 and with the acquired daytime and general farewells (W-306, W-290, W-294).
-      Use the familiar courtesy sequence in T-502, then write a supported short message with a
-      chosen greeting, a personal detail, thanks (W-292) and an appropriate close. Do not introduce
-      the separate unresolved sweet-dreams expression.
+      record, explicitly contrasting it as a bedtime farewell with the time-of-day greetings
+      (W-288 «Доброго ранку!», W-287, W-289 «Добрий вечір!», T-502; recycling W-200 «вечір» and
+      W-220 «ніч») and with the acquired farewells separated by register and communicative intent —
+      formal neutral goodbye W-290 («До побачення!» for ви), informal peer goodbye W-294 («Бувай!»
+      for ти), and daytime good-day wish W-306 («Гарного дня!»). Use the familiar courtesy sequence
+      in T-502 (including W-292 thanks and W-293 apology where relevant), then write a supported
+      short message with a chosen greeting, a personal detail, thanks (W-292) and an appropriate
+      close. Do not introduce the separate unresolved sweet-dreams expression.
     introduces:
       letters: *id007
       grammar: &id008 []
@@ -444,10 +465,14 @@ lessons:
       grammar: []
       vocabulary:
       - W-287
+      - W-288
       - W-289
       - W-290
       - W-292
+      - W-293
       - W-294
+      - W-200
+      - W-220
       - W-305
       - W-306
       - W-303
@@ -472,10 +497,14 @@ lessons:
       vocabulary:
       - W-273
       - W-287
+      - W-288
       - W-289
       - W-290
       - W-292
+      - W-293
       - W-294
+      - W-200
+      - W-220
       - W-305
       - W-306
       - W-303
@@ -493,11 +522,14 @@ lessons:
   - id: a1
     type: quiz
     placement: inline
-    focus: Choose the appropriate evening greeting or daytime, general or bedtime farewell across
-      five contrasting adult scenes so every item requires a real situational choice rather than a
-      binary guess. Contrast evening arrival («Добрий вечір!», T-502) with bedtime parting
-      («Добраніч!», S-501) and daytime or general farewells (W-306, W-290, W-294). Say each chosen
-      formula aloud and explain the time-of-day and greeting-versus-farewell reason in the key.
+    focus: Choose the one fitting evening greeting or farewell across five distinct adult scenes
+      where every scene specifies (a) arrival versus parting, (b) time of day or bedtime, (c)
+      recipient register (formal ви versus informal ти) and (d) whether the speaker is giving a
+      daytime good-day wish or a neutral goodbye so every item has a unique key — evening arrival
+      («Добрий вечір!», T-502), bedtime parting («Добраніч!», S-501), daytime well-wishing parting
+      («Гарного дня!», W-306), formal ви neutral farewell («До побачення!», T-502), and informal
+      ти neutral peer farewell («Бувай!», T-502). Say each chosen formula aloud and explain the
+      greeting-versus-farewell, time-of-day, register and intent cues in the key.
     targets:
     - W-273
     - W-289
@@ -514,11 +546,12 @@ lessons:
   - id: a2
     type: fill-in
     placement: workbook
-    focus: Complete short written messages for contrasting adult recipients and times of day by
-      choosing the fitting greeting, thanks or closing from the option bank (contrasting evening
-      arrival W-289 with bedtime parting W-273 and daytime or general farewells W-306, W-290,
-      W-294), and fix a mismatched closing in a worked message prompt. Explain why the chosen
-      formula matches S-501 and T-502.
+    focus: Complete short written messages for contrasting adult recipients and times of day from
+      the option bank, where every prompt explicitly states recipient register (formal ви versus
+      informal ти), time of day, slot role (evening arrival greeting, thanks, neutral farewell,
+      daytime good-day wish or bedtime parting) so only one option fits each blank, and fix a
+      mismatched closing in a worked message prompt. Explain how recipient register, time of day
+      and communicative role determine the unique key under S-501 and T-502.
     targets:
     - W-273
     - W-289
@@ -566,15 +599,21 @@ lessons:
       - W-062
       - W-074
       - W-287
+      - W-288
       - W-289
       - W-290
       - W-292
+      - W-293
       - W-294
       - W-296
       - W-298
       - W-195
+      - W-200
+      - W-220
       - W-226
       - W-227
+      - W-245
+      - W-259
       - W-205
       - W-081
       - W-101
@@ -602,15 +641,21 @@ lessons:
       - W-062
       - W-074
       - W-287
+      - W-288
       - W-289
       - W-290
       - W-292
+      - W-293
       - W-294
       - W-296
       - W-298
       - W-195
+      - W-200
+      - W-220
       - W-226
       - W-227
+      - W-245
+      - W-259
       - W-205
       - W-081
       - W-101

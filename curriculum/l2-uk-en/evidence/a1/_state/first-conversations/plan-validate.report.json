@@ -129,7 +129,7 @@
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "ff1a22c4572d5a0b1668641c5c31c3e5e1fb63b899e7e6cde7a6a3a533a27457",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/first-conversations.yaml": "d22c3b64cbc468d3d9e5dbb99cc7c7d1e635148d872cf007403c69c62a528976",
-    "curriculum/l2-uk-en/lesson-plans/a1/first-conversations.yaml": "ff85de9aec5752444bee919d19e75167d9061d3b8ee1ce0481d8c0dcfa0d0337",
+    "curriculum/l2-uk-en/lesson-plans/a1/first-conversations.yaml": "6c632193b9c978d46f661847f33dfecf7c2b4b833abf09edea767f174d1e9eaa",
     "curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml": "7fff0950d868daf93fe15d89b0ff10dd7b4f8f4bea71ab45f76e415d8a275002",
     "curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml": "a2f811c293f9ff88d42153525b3e64a3c57e6f5463cf7db82cbd7b4acaa2187c",
     "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "b85ccf5bd0ee61456c92a160f54244a46f2110d56f19f6bc21cbf1ed19d2b9cf",
@@ -188,13 +188,55 @@
     {
       "code": "token_not_allowed",
       "lesson": 3,
+      "message": "step s1 teach text quotes 'доброго', which resolves to W-075 — no record of lesson 3's allowed set (gate M3)",
+      "step": "s1"
+    },
+    {
+      "code": "token_not_allowed",
+      "lesson": 3,
       "message": "step s1 teach text quotes 'добрий', which resolves to W-075 — no record of lesson 3's allowed set (gate M3)",
       "step": "s1"
     },
     {
       "code": "token_not_allowed",
       "lesson": 3,
+      "message": "step s1 teach text quotes 'побачення', which resolves to W-269 — no record of lesson 3's allowed set (gate M3)",
+      "step": "s1"
+    },
+    {
+      "code": "token_not_allowed",
+      "lesson": 3,
+      "message": "step s1 teach text quotes 'бувай', which resolves to W-265 — no record of lesson 3's allowed set (gate M3)",
+      "step": "s1"
+    },
+    {
+      "code": "token_not_allowed",
+      "lesson": 3,
+      "message": "step s1 teach text quotes 'гарного', which resolves to W-277 — no record of lesson 3's allowed set (gate M3)",
+      "step": "s1"
+    },
+    {
+      "code": "token_not_allowed",
+      "lesson": 3,
       "message": "activity a1 focus quotes 'добрий', which resolves to W-075 — no record of lesson 3's allowed set (gate M3)",
+      "step": null
+    },
+    {
+      "code": "token_not_allowed",
+      "lesson": 3,
+      "message": "activity a1 focus quotes 'гарного', which resolves to W-277 — no record of lesson 3's allowed set (gate M3)",
+      "step": null
+    },
+    {
+      "code": "token_not_allowed",
+      "lesson": 3,
+      "message": "activity a1 focus quotes 'побачення', which resolves to W-269 — no record of lesson 3's allowed set (gate M3)",
+      "step": null
+    },
+    {
+      "code": "token_not_allowed",
+      "lesson": 3,
+      "message": "activity a1 focus quotes 'бувай', which resolves to W-265 — no record of lesson 3's allowed set (gate M3)",
       "step": null
     },
     {
@@ -206,7 +248,7 @@
     {
       "code": "earlier_core_not_recycled",
       "lesson": null,
-      "message": "58 of 82 core records of earlier positions appear in no recycled list of this module: W-013 'наш' (position 4), W-014 'ваш' (position 4), W-091 'Ніна' (position 3), W-093 'Іван' (position 3), W-096 'так' (position 2), W-121 'їжа' (position 5), W-138 \"сім'я\" (position 4), W-158 'син' (position 4), W-183 'Україна' (position 5), W-184 'Київ' (position 5), W-189 'герб' (position 5), W-191 'калина' (position 5), W-192 'лелека' (position 5), W-193 'писанка' (position 5), W-194 'прапор' (position 5), W-196 'мова' (position 3), W-198 'українець' (position 5), W-199 'українка' (position 5), W-200 'вечір' (position 2), W-203 'кіт' (position 4), W-210 'мати' (position 4), W-215 'юшка' (position 5), W-216 'ґудзик' (position 5), W-217 'дзвінок' (position 5), W-218 'дзеркало' (position 5), W-219 'жук' (position 5), W-220 'ніч' (position 2), W-222 'батько' (position 4), W-229 'донька' (position 4), W-233 'чоловік' (position 4), W-234 'бабуся' (position 4), W-235 'дідусь' (position 4), W-237 'ранок' (position 2), W-239 'брат' (position 4), W-240 'дружина' (position 4), W-242 'булава' (position 5), W-243 'викладач' (position 3), W-245 'лікар' (position 3), W-246 'лікарка' (position 3), W-247 'пес' (position 4), W-259 'айтівець' (position 3), W-260 'інженер' (position 3), W-261 'дизайнер' (position 3), W-274 'па-па' (position 2), W-288 'Доброго ранку!' (position 2), W-291 'Будь ласка!' (position 2), W-293 'Вибачте!' (position 2), W-295 'Вітаю!' (position 2), W-297 'Моє прізвище...' (position 3), W-301 'У мене є...' (position 4), W-310 'київський' (position 5), W-311 'український' (position 5), W-312 'Аргентина' (position 3), W-313 'коханий' (position 4), W-314 'кохана' (position 4), W-318 'домашня тварина' (position 4), W-319 'домашній улюбленець' (position 4), W-320 'журналіст' (position 3) (#9487 C6)",
+      "message": "52 of 82 core records of earlier positions appear in no recycled list of this module: W-013 'наш' (position 4), W-014 'ваш' (position 4), W-091 'Ніна' (position 3), W-093 'Іван' (position 3), W-096 'так' (position 2), W-121 'їжа' (position 5), W-138 \"сім'я\" (position 4), W-158 'син' (position 4), W-183 'Україна' (position 5), W-184 'Київ' (position 5), W-189 'герб' (position 5), W-191 'калина' (position 5), W-192 'лелека' (position 5), W-193 'писанка' (position 5), W-194 'прапор' (position 5), W-196 'мова' (position 3), W-198 'українець' (position 5), W-199 'українка' (position 5), W-203 'кіт' (position 4), W-210 'мати' (position 4), W-215 'юшка' (position 5), W-216 'ґудзик' (position 5), W-217 'дзвінок' (position 5), W-218 'дзеркало' (position 5), W-219 'жук' (position 5), W-222 'батько' (position 4), W-229 'донька' (position 4), W-233 'чоловік' (position 4), W-234 'бабуся' (position 4), W-235 'дідусь' (position 4), W-237 'ранок' (position 2), W-239 'брат' (position 4), W-240 'дружина' (position 4), W-242 'булава' (position 5), W-243 'викладач' (position 3), W-246 'лікарка' (position 3), W-247 'пес' (position 4), W-260 'інженер' (position 3), W-261 'дизайнер' (position 3), W-274 'па-па' (position 2), W-291 'Будь ласка!' (position 2), W-295 'Вітаю!' (position 2), W-297 'Моє прізвище...' (position 3), W-301 'У мене є...' (position 4), W-310 'київський' (position 5), W-311 'український' (position 5), W-312 'Аргентина' (position 3), W-313 'коханий' (position 4), W-314 'кохана' (position 4), W-318 'домашня тварина' (position 4), W-319 'домашній улюбленець' (position 4), W-320 'журналіст' (position 3) (#9487 C6)",
       "step": null
     },
     {
