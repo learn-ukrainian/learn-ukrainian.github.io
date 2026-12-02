@@ -1,0 +1,74 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-13-13527-cont-03
+  attempt_id: b2
+  manifest_sha256: 0e620ade76e0e49c58bbd0b59cb16b6e4ad55baaa32655d0517cfd104fe34674
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "69619774f0b02e4d1f0cdd759e54bb163ac5235f788a175f555e4b2203a6a046"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-1
+  activities:
+  - F-2
+  evidence_fit: clean
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 3
+    quote: викладач
+  - lesson: 2
+    quote: Моє прізвище...
+  dimension: plan_defect
+  severity: MAJOR
+  claim: 'The plan teaches the four recorded occupations by ear only, so they cannot
+    also be printed core practice items. These are викладач (contains Ч, acquired
+    at position 5), інженер and журналіст (Ж, position 5) and дизайнер (Й, position
+    4). Lesson 3 s1 presents them as recordings with pictures and English labels.
+    Lesson 4 a3 places a picture rather than a printed role for them. Lesson 3 nevertheless
+    lists them as core vocabulary and declares practice vocabulary: core, so the generated
+    Словник and the practice deck would print them before their letters are acquired.
+    The same applies to the lesson 2 core formula «Моє прізвище...» (Є at position
+    4, Щ at position 5), which the plan says to keep ''by ear''. This breaks the arc
+    r4 rule that printed words follow the introduction of their letters. It also contradicts
+    the plan''s own version 10.0 change, which dropped W-259 from the vocabulary and
+    the deck for the same ear-only reason. Fix: keep these items audio-only in the
+    deck and Словник, or declare them oral, so no generated artifact prints them.
+    This also touches sequencing.'
+  evidence:
+    receipt: rr-996cbae44f639b9e6d52
+  could_be_a_gate: yes — check that every core or practice-deck word printed in a
+    lesson uses only letters acquired by that lesson
+- id: F-2
+  status: active
+  locations:
+  - lesson: 5
+    quote: recall how to get the receptionist's attention
+  dimension: recap
+  severity: MINOR
+  claim: 'The recap task tells the learner to recall the position 2 pen-borrowing
+    example and how to get the receptionist''s attention. In position 2 that is «Вибачте!»
+    (W-293), an imperative that VESUM attests. W-293 is missing from the recap step''s
+    uses and from its recycled list. The position 2 courtesy recordings are not in
+    the step''s evidence either, and «Дякую!» (W-292), the natural courtesy for a
+    reception exchange, is not recycled. Under coverage rule R-28 the writer cannot
+    model the turn the instruction asks for, and none of the success criteria checks
+    it. Fix: add W-293 (and W-292) to the step''s uses with their recordings, or drop
+    the instruction. This also touches inventory recycling (11 of the 19 position
+    2 core items are not recycled).'
+  evidence:
+    receipt: rr-dc6f8ba8bc295dccb958
+  could_be_a_gate: 'no'

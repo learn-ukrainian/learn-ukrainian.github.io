@@ -159,10 +159,10 @@
     "curriculum/l2-uk-en/evidence/a1/who-am-i.yaml.lock": "f4504c5fe54ca9562e8b676222862e9215d4a7f556689f2ab9885073d7cfc8ca",
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "9257cd528e39cfe258aa7420615b3f056455f4cb0cd1ecfd6eee0d284e0fe54a",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
-    "curriculum/l2-uk-en/lesson-plans/a1/_scope/who-am-i.yaml": "746895a9f39077e9be7c9653c2652efa5e449000ed38a60364038e4000294350",
+    "curriculum/l2-uk-en/lesson-plans/a1/_scope/who-am-i.yaml": "8163a6ebe38428e7a3ef1a72429b332f8dedfbbc3bd83f6afc360b49942b3b33",
     "curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml": "4596ace245bc0ad6d4464a51e185c6666eeaae45cddc3ae6d77d74241b60db9f",
     "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "7912c8d9af1127d19f0e8392aba3094acb794bf8610d96ca219e8f73ab0d1dec",
-    "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "92293dede34f8aec46266966f3127912e6da3b9a21f653b8bfb3a567810795ca",
+    "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "2e5fc6bc9bba8a024b13d52a05d267839d76c664604f528c8f5e288492fad681",
     "docs/epics/fresh-build-a1-arc.md": "df63865db33e6734f0262c27ea75e30ef2c6e686f8e9fb2b0057ff01c373b139",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "76b37333253ba1519ff19a6384b1ae4c065292bf64066b463cbe0ace45d06222",
@@ -208,7 +208,7 @@
     {
       "code": "mechanical_rule_not_checked",
       "lesson": null,
-      "message": "gate M5 was not checked: core word records carry no CEFR level: W-091, W-093, W-195, W-296, W-297, W-298, W-312",
+      "message": "gate M5 was not checked: core word records carry no CEFR level: W-091, W-093, W-195, W-296, W-298, W-312",
       "step": null
     }
   ],
@@ -226,28 +226,10 @@
       "step": "s1"
     },
     {
-      "code": "core_cefr_above_module",
-      "lesson": 3,
-      "message": "core lemma 'дизайнер' (W-261) is A2 in the word store, 1 band above the module's level A1 (gate M5)",
-      "step": null
-    },
-    {
       "code": "earlier_core_not_recycled",
       "lesson": null,
       "message": "11 of 19 core records of earlier positions appear in no recycled list of this module: W-062 'ні' (position 2), W-200 'вечір' (position 2), W-220 'ніч' (position 2), W-236 'добре' (position 2), W-237 'ранок' (position 2), W-288 'Доброго ранку!' (position 2), W-289 'Добрий вечір!' (position 2), W-291 'Будь ласка!' (position 2), W-292 'Дякую!' (position 2), W-293 'Вибачте!' (position 2), W-295 'Вітаю!' (position 2) (#9487 C6)",
       "step": null
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 3,
-      "message": "C29: W-260 інженер: absent from the A1 reference inventory; teaching replacements: авокадо, авто, автор (#9582; enforcement=advisory)",
-      "step": "s1"
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 3,
-      "message": "C29: W-261 дизайнер: absent from the A1 reference inventory; teaching replacements: авокадо, авто, автор (#9582; enforcement=advisory)",
-      "step": "s1"
     }
   ],
   "slug": "who-am-i",

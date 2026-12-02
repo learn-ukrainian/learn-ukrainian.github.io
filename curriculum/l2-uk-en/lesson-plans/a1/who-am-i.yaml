@@ -3,7 +3,7 @@ module: who-am-i
 level: a1
 sequence: 3
 slug: who-am-i
-version: '11.0'
+version: '12.0'
 title: Мене звати...
 subtitle: Names, occupations, origin, syllables and consonant contrasts
 focus: Introduce yourself and ask about identity in an adult or teen first meeting. Use English support
@@ -43,6 +43,8 @@ changelog:
 - '10.0 (2026-12-02): Keep V-223 for listening recognition and drop W-259 from vocabulary, written practice and the deck.'
 - '11.0 (2026-12-02): Reuse the surname and courtesy openings aloud, clarify the voicing-pair gloss
   and give the recap its origin cue.'
+- '12.0 (2026-12-02): Teach the surname opening and later-letter occupations from recordings
+  without adding printed vocabulary or deck cards. Use the rehearsed, evidenced recap turns.'
 arc_ref:
   level: a1
   position: 3
@@ -252,9 +254,6 @@ lessons:
       - lemma: Як вас звати?
         evidence: W-298
         forms: []
-      - lemma: Моє прізвище...
-        evidence: W-297
-        forms: []
       incidental: []
       recycled:
       - W-001
@@ -274,7 +273,7 @@ lessons:
       use W-296 to answer each. Reuse the occupation model from lesson 1 with the two student labels.
       For a reception card with a separate surname field, play V-218 and give the meaning of its
       fixed opening. Pair it with the modelled surname from T-213. Let the learner say the whole
-      reply. Keep the opening by ear until the learner has acquired Щ.
+      reply. Keep the opening by ear and out of the vocabulary tab and deck until Щ is acquired.
       Use T-201 to show the two tongue positions. Compare the hard initial Н modelled in V-217
       with the final soft Н in день. Use T-207 to show that ь marks
       the preceding consonant's softness and has no separate sound. Match З, У, Х, ь and Г to
@@ -288,7 +287,6 @@ lessons:
       - W-227
       - W-296
       - W-298
-      - W-297
     uses:
       grammar: []
       vocabulary:
@@ -329,7 +327,6 @@ lessons:
       - W-227
       - W-296
       - W-298
-      - W-297
       - W-001
       - W-002
       - W-091
@@ -357,7 +354,6 @@ lessons:
     - W-227
     - W-296
     - W-298
-    - W-297
     learner_reads: []
   - id: a2
     type: quiz
@@ -453,18 +449,6 @@ lessons:
         forms:
         - noun:inanim:f:v_naz:prop:geo
         - noun:inanim:f:v_rod:prop:geo
-      - lemma: викладач
-        evidence: W-243
-        forms: [noun:anim:m:v_naz]
-      - lemma: інженер
-        evidence: W-260
-        forms: [noun:anim:m:v_naz]
-      - lemma: дизайнер
-        evidence: W-261
-        forms: [noun:anim:m:v_naz]
-      - lemma: журналіст
-        evidence: W-320
-        forms: [noun:anim:m:v_naz]
       incidental: []
       recycled:
       - W-001
@@ -486,7 +470,8 @@ lessons:
       through V-222 with the matching pictures and English labels. Use V-223 separately for
       listening recognition of an IT professional. Show only the picture and its English label.
       Reuse the T-209 occupation reply. Each learner chooses a rehearsed role for their profile,
-      hears its whole job label and says it with the acquired first-person opening.
+      hears its whole job label and says it with the acquired first-person opening. Keep these five
+      recordings out of printed vocabulary and deck entries.
     introduces:
       letters: *id007
       grammar: &id008
@@ -495,10 +480,6 @@ lessons:
       - W-196
       - W-312
       - W-195
-      - W-243
-      - W-260
-      - W-261
-      - W-320
     uses:
       grammar: []
       vocabulary:
@@ -534,10 +515,6 @@ lessons:
       - W-226
       - W-227
       - W-296
-      - W-243
-      - W-260
-      - W-261
-      - W-320
     evidence: *id009
     practice:
     - a2
@@ -577,11 +554,8 @@ lessons:
       Select its picture from at least two worked role cards, then replay the recording for
       feedback. Shuffle the choices and label the pictures in English. Use V-223 only for
       listening recognition. Practise the first-person reply with one of V-219 through V-222.
-    targets:
-    - W-243
-    - W-260
-    - W-261
-    - W-320
+      Without playback, use the pictures as worked role examples without scoring.
+    targets: []
     learner_reads: []
   videos:
   - evidence: V-201
@@ -640,10 +614,6 @@ lessons:
       - W-227
       - W-296
       - W-196
-      - W-243
-      - W-260
-      - W-261
-      - W-320
   steps:
   - id: s1
     kind: teach
@@ -677,10 +647,6 @@ lessons:
       - W-227
       - W-296
       - W-196
-      - W-243
-      - W-260
-      - W-261
-      - W-320
     evidence: &id012
     - T-202
     - T-206
@@ -712,10 +678,6 @@ lessons:
       - W-227
       - W-296
       - W-196
-      - W-243
-      - W-260
-      - W-261
-      - W-320
     evidence: *id012
     practice:
     - a2
@@ -768,10 +730,6 @@ lessons:
     - W-226
     - W-227
     - W-196
-    - W-243
-    - W-260
-    - W-261
-    - W-320
     learner_reads: []
   videos:
   - evidence: V-201
@@ -820,14 +778,9 @@ lessons:
       - W-226
       - W-227
       - W-296
-      - W-297
       - W-298
       - W-196
       - W-312
-      - W-243
-      - W-260
-      - W-261
-      - W-320
   steps:
   - id: s1
     kind: recap
@@ -852,14 +805,9 @@ lessons:
       - W-226
       - W-227
       - W-296
-      - W-297
       - W-298
       - W-196
       - W-312
-      - W-243
-      - W-260
-      - W-261
-      - W-320
     evidence:
     - T-204
     - T-205
@@ -882,10 +830,9 @@ lessons:
         one of the worked course profiles. You may substitute your own given name.
       instruction_en: Use the completed course card from lesson 4 as your cue (female personas use
         the paired doctor or student roles with both gender forms taught; the four rehearsed
-        masculine roles pair strictly with masculine profiles). For the reception scene, first revisit the
-        spoken pen-borrowing example from position 2 and recall how to get the receptionist's attention.
-        For a reception card with a separate surname field, replay V-218 and echo the opening W-297 with
-        the lesson 2 worked surname. Keep these rehearsals spoken and outside the print cards and scoring. Greet the
+        masculine roles pair strictly with masculine profiles). For a reception card with a separate
+        surname field, replay V-218 and echo the opening with the lesson 2 worked surname. Keep the surname
+        rehearsal spoken and outside the print cards and scoring. Greet the
         person and ask their name. Use the printed question for the receptionist or choose the peer
         exchange if you can recall its spoken question. Read the scripted reply, then use your profile
         to give your name and occupation. For a masculine profile using one of the recorded roles, use
