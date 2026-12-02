@@ -3,7 +3,7 @@ module: who-am-i
 level: a1
 sequence: 3
 slug: who-am-i
-version: '13.0'
+version: '14.0'
 title: Мене звати...
 subtitle: Names, occupations, origin, syllables and consonant contrasts
 focus: Introduce yourself and ask about identity in an adult or teen first meeting. Use English support
@@ -47,6 +47,8 @@ changelog:
   without adding printed vocabulary or deck cards. Use the rehearsed, evidenced recap turns.'
 - '13.0 (2026-12-02): Limit scored origin replies to the two verified profiles, allow the learner''s
   own origin in English and match the farewell to the listener.'
+- '14.0 (2026-12-02): Ask names on a first meeting and keep the opening and closing turns within
+  the bound recordings.'
 arc_ref:
   level: a1
   position: 3
@@ -269,8 +271,8 @@ lessons:
   - id: s1
     kind: teach
     teach: Model a two-turn name exchange with T-205 and W-296. Teach «Як вас звати?» (W-298)
-      as a whole question for an unfamiliar adult. Model «Як тебе звати?» in a familiar-peer exchange
-      as an oral variant from T-205. Keep the peer variant out of learner reading and copying because
+      as a whole question for an unfamiliar adult. Model «Як тебе звати?» as an oral variant from
+      T-205 for a peer you are meeting for the first time in an informal setting. Keep the peer variant out of learner reading and copying because
       its Б is acquired in the next module. Give the same English meaning for both questions and
       use W-296 to answer each. Reuse the occupation model from lesson 1 with the two student labels.
       For a reception card with a separate surname field, play V-218 and give the meaning of its
@@ -758,7 +760,8 @@ lessons:
   kind: recap
   job: Complete a short first-meeting exchange with a peer or a receptionist.
   rationale: Use the chosen profile and the practised turns in one exchange, then check the result
-    against the four criteria. The learner needs only the choices and cues already rehearsed.
+    against the four criteria. Recycle the bound greeting and farewells from position 2. Additional
+    courtesy turns await their own usable evidence.
   inventory:
     phonetics:
       letters: []
@@ -830,21 +833,22 @@ lessons:
     task:
       id: my-first-introduction-task
       action: personalize
-      context_en: At a community course, choose a familiar peer or an unfamiliar receptionist. Pick
+      context_en: At a community course, meet a peer for the first time in an informal setting or meet
+        an unfamiliar receptionist. Pick
         one of the worked course profiles. You may substitute your own given name and add your actual
         origin in English on a separate line.
       instruction_en: Use the completed course card from lesson 4 as your cue (female personas use
         the paired doctor or student roles with both gender forms taught; the four rehearsed
         masculine roles pair strictly with masculine profiles). For a reception card with a separate
         surname field, replay V-218 and echo the opening with the lesson 2 worked surname. Keep the surname
-        rehearsal spoken and outside the print cards and scoring. Greet the
-        person and ask their name. Use the printed question for the receptionist or choose the peer
+        rehearsal spoken and outside the print cards and scoring. Use the greeting from V-214 and ask
+        the person's name. Use the printed question for the receptionist or choose the peer
         exchange if you can recall its spoken question. Read the scripted reply, then use your profile
         to give your name and occupation. For a masculine profile using one of the recorded roles, use
         its picture cue and say the role aloud. Replay its model if helpful. Use the Canada or Argentina
         cue from the matching lesson 3 profile to say the practised origin reply. Keep any personal English
         origin entry as an unscored note. Use the formal farewell from V-215 with the receptionist or
-        the informal farewell from V-216 with the familiar peer.
+        the informal farewell from V-216 with the peer.
         Use the worked exchange to mark each criterion met in your full spoken exchange. Try again
         with a different profile or a different listener.
       response_mode: spoken
