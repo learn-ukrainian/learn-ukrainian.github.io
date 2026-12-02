@@ -407,6 +407,53 @@ def test_preflight_cited_forms_pending_stress(clean_pack):
     assert "'теста' (noun:inanim:m:v_rod)" in res.gaps[1].detail
 
 
+@pytest.mark.parametrize(
+    ("use", "pending", "expected_gaps"),
+    [
+        ("activity_target", True, ["cited_form_stress_pending"]),
+        ("recycled", True, ["cited_form_stress_pending"]),
+        ("activity_target", False, []),
+    ],
+)
+def test_preflight_printed_form_outside_core_cannot_escape_stress_check(
+    clean_word_store, clean_pack, use, pending, expected_gaps
+):
+    word = clean_word_store["words"][0]
+    lemma_form, other_form = word["forms"]
+    # This inflection is absent from the plan in all three cases.
+    other_form.update(stress_source="pending", stressed=None)
+    if pending:
+        lemma_form.update(stress_source="pending", stressed=None)
+    else:
+        word["forms"].append(
+            {
+                **lemma_form,
+                "tags": f"{other_form['tags']}:subst",
+                "learner": False,
+                "markers": ["subst"],
+                "stress_source": "pending",
+                "stressed": None,
+            }
+        )
+    plan_entry = {
+        "steps": [{"id": "s1", "practice": ["a1"]}],
+        "inventory": {"vocabulary": {"core": []}},
+        "activities": [{"id": "a1", "type": "group-sort", "placement": "workbook"}],
+    }
+    if use == "activity_target":
+        plan_entry["activities"][0]["targets"] = [word["id"]]
+    else:
+        plan_entry["inventory"]["vocabulary"]["recycled"] = [word["id"]]
+
+    result = preflight_lesson(plan_entry, pack=clean_pack, word_store=clean_word_store)
+
+    assert result.passed is (not pending)
+    assert [gap.need for gap in result.gaps] == expected_gaps
+    for gap in result.gaps:
+        assert word["id"] in gap.detail
+        assert lemma_form["tags"] in gap.detail
+
+
 def test_homograph_list_restricted_to_lesson_words(clean_pack):
     """Finding 12: Homograph list is computed over the lesson's allowed words rather than entire _words.yaml."""
     store = {

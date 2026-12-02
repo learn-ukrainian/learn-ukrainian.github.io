@@ -21,6 +21,7 @@ Before any paid writer call, verifies availability of evidence records:
 
 from __future__ import annotations
 
+from collections import defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -30,9 +31,11 @@ import yaml
 
 from scripts.curriculum.evidence import lesson_lock, lock, publication
 from scripts.curriculum.evidence import pack as pack_module
+from scripts.curriculum.evidence.word_records import printed
 from scripts.curriculum.resolver.ambiguity import readings
 from scripts.curriculum.resolver.inputs import Allowlist
-from scripts.curriculum.resolver.narrow import FormIndex
+from scripts.curriculum.resolver.narrow import FormIndex, learner_usable
+from scripts.curriculum.resolver.tokenize import lookup_form
 from scripts.curriculum.validate import quote_bytes
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -273,6 +276,8 @@ def preflight_lesson(
     for step in steps:
         step_id = step.get("id", "")
         needs = step.get("needs") or []
+        if step.get("paradigm") and "paradigm" not in needs:
+            needs = [*needs, "paradigm"]
         step_evidence = step.get("evidence") or []
         step_ref = step.get("ref")
         step_explains = step.get("explains") or []
@@ -403,27 +408,58 @@ def preflight_lesson(
                 quote_records.setdefault(rid, linked_at.get(activity.get("id"), first_step_id))
     gaps += _quote_byte_gaps(quote_records, pack_records, store_records, quote_word_lookup)
 
-    # 5. Check all cited forms in lesson for non-pending stress (R-23)
+    # 5. Check forms bound by the plan for non-pending stress (R-23). A bare word ID
+    # cites its printed headword. The post-draft gate checks inflections the writer chooses.
     inv = plan_entry.get("inventory") or {}
     vocab = inv.get("vocabulary") or {}
-    core_items = vocab.get("core") or []
-    for item in core_items:
-        if isinstance(item, dict):
-            wid = item.get("evidence")
-            if wid and wid in store_records:
-                w_rec = store_records[wid]
-                store_forms_by_tag = {f["tags"]: f for f in w_rec.get("forms") or []}
-                for ftag in item.get("forms") or []:
-                    if ftag in store_forms_by_tag:
-                        f_spec = store_forms_by_tag[ftag]
-                        if f_spec.get("stress_source") == "pending":
-                            gaps.append(
-                                Gap(
-                                    step=first_step_id,
-                                    need="cited_form_stress_pending",
-                                    detail=f"word_store: cited form {f_spec.get('form')!r} ({ftag}) of word {wid} ({w_rec.get('lemma')}) has pending stress",
-                                )
-                            )
+    cited_tags: dict[str, set[str]] = defaultdict(set)
+    cited_words: dict[str, None] = {}
+    for field in ("core", "incidental"):
+        for item in vocab.get(field) or []:
+            if isinstance(item, dict) and (wid := item.get("evidence")):
+                cited_words[wid] = None
+                if field == "core":
+                    cited_tags[wid].update(item.get("forms") or [])
+    for activity in plan_entry.get("activities") or []:
+        cited_words.update(dict.fromkeys(activity.get("targets") or []))
+    cited_words.update(dict.fromkeys(vocab.get("recycled") or []))
+    cited_words.update(dict.fromkeys((plan_entry.get("practice") or {}).get("stress") or []))
+
+    cited_spellings: dict[str, set[str]] = defaultdict(set)
+    for wid in cited_words:
+        record = store_records.get(wid, {})
+        if record.get("kind") == "formula":
+            for part in record["parts"]:
+                cited_spellings[part["word"]].add(lookup_form(part["form"]).casefold())
+        elif headword := printed(record):
+            cited_spellings[wid].add(lookup_form(headword).casefold())
+    dialogue = plan_entry.get("dialogue") or {}
+    for field in ("speakers", "places"):
+        for item in dialogue.get(field) or []:
+            if (wid := item.get("evidence")) and (name := item.get("name")):
+                cited_spellings[wid].add(lookup_form(name).casefold())
+
+    for wid in dict.fromkeys((*cited_tags, *cited_spellings)):
+        record = store_records.get(wid, {})
+        forms = record.get("forms") or []
+        forms_by_tag = {form["tags"]: form for form in forms}
+        tags = cited_tags.get(wid, set())
+        spellings = cited_spellings.get(wid, set())
+        for form in forms:
+            if form.get("stress_source") != "pending":
+                continue
+            tag = form["tags"]
+            spelling = form["form"]
+            matches_tag = tag in tags and form is forms_by_tag[tag]
+            matches_spelling = learner_usable(form) and lookup_form(spelling).casefold() in spellings
+            if matches_tag or matches_spelling:
+                gaps.append(
+                    Gap(
+                        step=first_step_id,
+                        need="cited_form_stress_pending",
+                        detail=f"word_store: cited form {spelling!r} ({tag}) of word {wid} ({record.get('lemma')}) has pending stress",
+                    )
+                )
 
     # 6. Compute homographs via resolver restricted to lesson's allowed words (#8431 §8.2, Finding 12)
     if allowlist is not None:
