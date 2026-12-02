@@ -1,10 +1,10 @@
-attempt_id: a1-12-13527-reading-ukrainian-a1
+attempt_id: b1
 harness: claude
-manifest_sha256: feb4e8ed5903575f23e4d186cfff69c39e1f37361317a33112eef5cdb250adac
+manifest_sha256: 4431acdb7c8c14e3204ddda778c1cb295a87004ac8dfea03fd8995f4fa20c743
 pack_sha256: 9eb86eccc55f5e035d6ab7cb3faeda31ec9acb9086dc0b12b9ae643f6619bf41
-promoted_at: '2026-12-02T00:44:37+00:00'
-promoted_plan_sha256: 43ad713003ca62b430a3633d87ec0acdd1c02393dfb757c17295581eae02c8dd
+promoted_at: '2026-12-02T13:57:45+00:00'
+promoted_plan_sha256: 43d706cf7d936bb0d78ec367eef9108c81a0a1e3ce6824fdc5245ba8020fdbb9
 review_access: full
-reviewed_plan_sha256: 261ad7c5546bd08d6d61173195a6c8e19ba484413ee06c85ef750d1e2215ae4a
+reviewed_plan_sha256: 43d706cf7d936bb0d78ec367eef9108c81a0a1e3ce6824fdc5245ba8020fdbb9
 reviewer_family: anthropic
 reviewer_model: claude-opus-5-5
