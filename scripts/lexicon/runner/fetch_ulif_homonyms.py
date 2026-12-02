@@ -35,15 +35,25 @@ from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from bs4 import BeautifulSoup
 
 if __package__ in (None, ""):  # run as a file: put the repository root on sys.path
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
+from lu_machinery.lib.readonly_sqlite import (
+    CorpusDatabaseWriteRefused,
+    refuse_writable_corpus_database,
+)
 from lu_machinery.lib.readonly_sqlite import open_readonly as _shared_open_readonly
 from lu_machinery.storage.generations import GenerationError, store_writer
+from lu_machinery.storage.topology import (
+    ExplicitStoreWriteTarget,
+    StoreRefusal,
+    _prepare_store_write_target,
+    resolve_store_for_write,
+)
 
 from scripts.lexicon import ulif_raw_cache
 from scripts.lexicon.runner.ulif_dictua_parse import (
@@ -5185,8 +5195,19 @@ Related:
     parse.add_argument(
         "--db",
         type=Path,
-        required=True,
-        help="Sources SQLite database receiving parsed entries (raw bodies are in the ULIF cache; e.g. data/sources.db)",
+        default=None,
+        help="Sources SQLite database receiving parsed entries (default: LU_SOURCES_DB or data/sources.db; raw bodies are in the ULIF cache)",
+    )
+    parse.add_argument(
+        "--db-role",
+        choices=("active", "staging", "shadow"),
+        default="active",
+        help="Target role (default: active); use staging or shadow for a separate output",
+    )
+    parse.add_argument(
+        "--create-db",
+        action="store_true",
+        help="Permit creation of a staging/shadow database (default: update only)",
     )
     parse.add_argument(
         "--empty-headwords-only",
@@ -5552,20 +5573,51 @@ Related:
         finally:
             _restore_sigterm_handler(sigterm_handler)
     if args.command == "parse":
+        repo_root = Path(__file__).resolve().parents[3]
+        intent: Literal["create", "update"] = "create" if args.create_db else "update"
+        db_role: Literal["active", "staging", "shadow"] = args.db_role
+        request = _prepare_store_write_target(
+            "sources",
+            repo_root,
+            intent=intent,
+            target=None if args.db is None else ExplicitStoreWriteTarget(args.db, db_role),
+        )
+        if isinstance(request, StoreRefusal):
+            print(f"refusing to write the Sources store: {request.reason}", file=sys.stderr)
+            return EXIT_USAGE
         try:
-            with store_writer(args.db):
-                cache = prepare_database(args.db)
-                ledger = SpellingLedger(args.state_dir / "ledger.sqlite")
-                try:
-                    try:
+            with store_writer(request.location):
+                binding = resolve_store_for_write(
+                    "sources",
+                    repo_root,
+                    intent=intent,
+                    target=request,
+                )
+                if isinstance(binding, StoreRefusal):
+                    raise GenerationError(binding.reason)
+                if binding.sqlite_uri is None:
+                    raise GenerationError("missing_sqlite_uri")
+                refuse_writable_corpus_database(str(binding.path))
+                cache = sqlite3.connect(binding.sqlite_uri, uri=True)
+                with contextlib.closing(cache):
+                    cache.row_factory = sqlite3.Row
+                    cache.execute("PRAGMA busy_timeout = 30000")
+                    from scripts.wiki.sources_db import (
+                        ULIF_DICTUA_MIGRATE_MESSAGE,
+                        _ulif_dictua_schema_current,
+                        _ulif_table_exists,
+                        ensure_ulif_dictua_schema,
+                    )
+
+                    if _ulif_table_exists(cache, "ulif_dictua_entries") and not _ulif_dictua_schema_current(cache):
+                        raise RuntimeError(ULIF_DICTUA_MIGRATE_MESSAGE)
+                    ensure_ulif_dictua_schema(cache)
+                    with contextlib.closing(SpellingLedger(args.state_dir / "ledger.sqlite")) as ledger:
                         differing = parse_stored(ledger, cache, empty_headwords_only=args.empty_headwords_only)
-                    except ValueError as exc:
-                        print(f"refusing to parse: {exc}", file=sys.stderr)
-                        return EXIT_USAGE
-                finally:
-                    cache.close()
-                    ledger.close()
-        except GenerationError as exc:
+        except ValueError as exc:
+            print(f"refusing to parse: {exc}", file=sys.stderr)
+            return EXIT_USAGE
+        except (GenerationError, CorpusDatabaseWriteRefused) as exc:
             print(f"refusing to write the Sources store: {exc}", file=sys.stderr)
             return EXIT_USAGE
         print(f"differing_content_hashes={differing}")
