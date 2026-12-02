@@ -3,7 +3,7 @@ module: things-have-gender
 level: a1
 sequence: 8
 slug: things-have-gender
-version: '9.0'
+version: '10.0'
 title: Рід іменників
 subtitle: Familiar belongings, noun gender and singular possessive labels
 focus: Identify familiar belongings using noun gender and singular possessives, including наш, ваш,
@@ -45,6 +45,8 @@ changelog:
   recap and add W-232/W-278 forms to L5 T-702 learner_reads (F-4).'
 - '9.0 (2026-12-02): Teach invariant agreement with the verified form for her. The form for his
   (W-232) awaits exact-form stress verification.'
+- '10.0 (2026-12-02): Keep the registry definition of the invariant possessives and practise
+  the verified example.'
 arc_ref:
   level: a1
   position: 8
@@ -668,8 +670,8 @@ lessons:
       sounds: []
     grammar:
     - id: G-a1-030
-      point: The possessive for her keeps its form across singular noun genders. The agreeing
-        possessives change with noun gender.
+      point: The possessives for his and her keep their form across singular noun genders; they are distinguished
+        from the agreeing possessive set.
       evidence:
       - T-703
       - T-702

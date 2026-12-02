@@ -3,7 +3,7 @@ module: reading-ukrainian
 level: a1
 sequence: 5
 slug: reading-ukrainian
-version: '22.0'
+version: '23.0'
 title: Алфавіт
 subtitle: Useful labels, complete letter acquisition and handwritten recognition
 focus: Complete the alphabet through useful labels and short exchanges. Decode new combinations of
@@ -56,7 +56,9 @@ changelog:
   writing in L5 s3/a3 and L6 recap criteria to fulfil S-402 in full (F-2); move free personal-name
   writing out of scored L5 match-up a2 and quiz a4 into unscored inline observe step s3/a3 so
   scored activities keep closed answer sets (F-3).'
-- '22.0 (2026-12-02): Use the sourced country label to practise Ц and remove W-259 from print and recycling.'
+- '22.0 (2026-12-02): Use the sourced country label for the voiceless affricate and remove W-259 from
+  print and recycling.'
+- '23.0 (2026-12-02): Record the sound change in English for the plan changelog.'
 arc_ref:
   level: a1
   position: 5
