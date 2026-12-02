@@ -20,6 +20,7 @@ import json
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
+from typing import cast
 
 from jsonschema import Draft202012Validator
 
@@ -558,7 +559,7 @@ def withdrawal(cards: dict, takedown: list[dict], suppressions: dict | None, sou
     selector reached exactly the assertions it was meant to (`intended_matches`, worked out independently)."""
     errors = Counter()
     entries = {t["suppression_id"]: t for t in takedown}
-    declared = (suppressions or {}).get("entries", [])
+    declared = [] if suppressions is None else suppressions["entries"]
     errors["takedown_vs_selectors"] += sorted(entries) != sorted(e["suppression_id"] for e in declared)
     inventory = {a["assertion_id"]: (dict(a, source_record_id=record_bindings.get(a["assertion_id"]))
                                    if record_bindings is not None else a, card["key_at_creation"]["spelling"])
@@ -654,6 +655,11 @@ def verify(inputs: wa.Inputs, result: dict, again: dict | None = None, suppressi
         inputs.check_allocation()
     except foundation.Refusal:
         return {"input_allocation": {"passed": False, "errors": {"allocation_refused": 1}}, "passed": False}
+    if suppressions is not None:
+        try:
+            foundation.schema(suppressions, "word-card-suppression-v1.schema.json")
+        except foundation.Refusal:
+            return {"withdrawal": {"passed": False, "errors": {"invalid_suppressions": 1}}, "passed": False}
     cards = result["cards"]
     validator = Draft202012Validator(json.loads(SCHEMA.read_text(encoding="utf-8")))
     report: dict = {"input_allocation": {"passed": True}}
@@ -875,7 +881,6 @@ def rehearse(inputs: wa.Inputs) -> dict:
         suppressions = {"schema_version": "1", "entries": entries}
         withdrawn = wa.build(inputs, suppressions)
         stable = wa.build(inputs, suppressions)  # rollback / reimport: same inputs, current selectors applied
-        lifted = wa.build(inputs, None)
         checks = verify(inputs, withdrawn, stable, suppressions)
         suppressed_ids = {a["assertion_id"] for c in withdrawn["cards"].values() for a in c["assertions"]
                           if a["status"] == "suppressed"}
@@ -888,10 +893,12 @@ def rehearse(inputs: wa.Inputs) -> dict:
             "withdrawn_build_verifies": checks["passed"],
             "verify_failures": sorted(k for k, v in checks.items() if isinstance(v, dict) and not v["passed"]),
             "rebuild_with_selectors_identical": _digest(withdrawn) == _digest(stable),
-            "lifted_selector_restores_baseline": _digest(lifted) == _digest(baseline),
             "withdrawn_differs_from_baseline": _semantic(withdrawn) != _semantic(baseline),
             "semantic_digest": _semantic(withdrawn),
         }
+    restored = _digest(wa.build(inputs)) == _digest(baseline)
+    for scenario in cast(dict[str, dict], out["scenarios"]).values():
+        scenario["lifted_selector_restores_baseline"] = restored
     pairs = [("overlap_source_then_record", "overlap_record_then_source")]
     out["order_independent"] = all(
         out["scenarios"][a]["semantic_digest"] == out["scenarios"][b]["semantic_digest"]

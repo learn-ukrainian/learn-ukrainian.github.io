@@ -33,12 +33,12 @@ RECEIPT = Path("registry/atlas/pilot/batch1_manifest.json")
 BATCH_SIZE = 150
 
 
-def assemble(inputs: assembly.Inputs) -> tuple[dict, dict, dict]:
+def assemble(inputs: assembly.Inputs, *, check_replay: bool = True) -> tuple[dict, dict, dict]:
     """Build and independently check the complete frozen batch before any output."""
     assembly.need(len(inputs.units) == BATCH_SIZE, "Batch 1 requires exactly 150 frozen units")
     result = assembly.build(inputs)
     assembly.need(len(result["cards"]) == BATCH_SIZE, "Batch 1 requires exactly 150 cards")
-    report = verifier.verify(inputs, result, assembly.build(inputs))
+    report = verifier.verify(inputs, result, assembly.build(inputs) if check_replay else None)
     assembly.need(report["passed"], "Batch 1 integrity verification failed; no output written")
     cards = []
     for card_id, card in sorted(result["cards"].items()):
@@ -101,7 +101,8 @@ Related: #9402; scripts/atlas/word_card_assembly.py; docs/atlas/word-cards/schem
             inputs = assembly.load_inputs(
                 ROOT / PILOT, ROOT / REGISTRY, ROOT / REGISTER,
                 args.sources_db, args.vesum_db, args.atlas_db, stack, scratch, args.heldout_manifest)
-            result, report, receipt = assemble(inputs)
+            # A pinned receipt is already an independent replay of the complete batch.
+            result, report, receipt = assemble(inputs, check_replay=not args.check)
             # Use the same deterministic serializer for comparison and publication.
             candidate = scratch / "receipt.json"
             foundation.write(candidate, receipt)

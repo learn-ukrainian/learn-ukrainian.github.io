@@ -169,15 +169,26 @@ def test_committed_receipt_accounts_for_frozen_allocations():
 
 def test_cli_build_check_and_tampered_receipt(inputs, host_output, monkeypatch, capsys):
     monkeypatch.setattr(assembly, "load_inputs", lambda *args: inputs)
+    real_build = assembly.build
+    builds = 0
+
+    def count_build(*args):
+        nonlocal builds
+        builds += 1
+        return real_build(*args)
+
+    monkeypatch.setattr(assembly, "build", count_build)
     output, receipt = host_output / "batch1", host_output / "receipt.json"
     args = ["--output", str(output), "--receipt", str(receipt)]
     assert batch.main(args) == 0
+    assert builds == 2
     summary = json.loads(capsys.readouterr().out)
     assert summary["cards"] == 150 and summary["certified"] is False
     cards = {p.stem: foundation.load(p) for p in (output / "cards").glob("*.json")}
     assert_receipt({"cards": cards}, foundation.load(receipt))
     snapshot = {p: p.read_bytes() for p in output.rglob("*.json")}
     assert batch.main([*args, "--check"]) == 0
+    assert builds == 3
     assert {p: p.read_bytes() for p in output.rglob("*.json")} == snapshot
     absent = host_output / "check-does-not-create-output"
     assert batch.main(["--output", str(absent), "--receipt", str(receipt), "--check"]) == 0
@@ -233,7 +244,7 @@ def test_cli_help(capsys):
         assert text in help_text
 
 
-# Host-only: a build and verify's rebuild, each scanning the example corpora once.
+# Host-only: one verified rebuild against the committed receipt.
 @pytest.mark.timeout(900)
 def test_real_150_card_batch_with_readonly_sources(host_output):
     primary = batch.main_checkout_root(batch.ROOT)
@@ -244,11 +255,10 @@ def test_real_150_card_batch_with_readonly_sources(host_output):
         inputs = assembly.load_inputs(batch.ROOT / batch.PILOT, batch.ROOT / batch.REGISTRY,
                                       batch.ROOT / batch.REGISTER, stores["sources"], stores["vesum"],
                                       stores["atlas"], stack, host_output)
-        result, report, receipt = batch.assemble(inputs)
+        result, report, receipt = batch.assemble(inputs, check_replay=False)
         assert report["passed"] is True
         assert report["schema"]["cards"] == report["conservation"]["cards"] == 150
         assert report["locators"]["errors"] == {}
-        assert report["determinism"]["passed"] is True
         assert_receipt(result, receipt)
         committed = foundation.load(batch.ROOT / batch.RECEIPT)
         # Later source versions require an explicit receipt rebuild.
