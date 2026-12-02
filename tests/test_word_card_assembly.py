@@ -29,6 +29,7 @@ from scripts.atlas import allocate_pilot_identities as allocator
 from scripts.atlas import word_card_assembly as wa
 from scripts.atlas import word_card_foundation as foundation
 from scripts.atlas import word_card_meanings as meanings
+from scripts.atlas import word_card_parity as parity
 from scripts.atlas import word_card_sources as src
 from scripts.atlas import word_card_verify as verify
 from scripts.atlas.a1_card_receipts import digest as receipt_digest
@@ -37,6 +38,7 @@ from scripts.atlas.allocate_pilot_identities import BUILD_PREFIX, HOLDING_BASIS,
 from scripts.atlas.word_card_resolver import _project, aid, card_version
 from scripts.ingest import grac_frequency_ingest as grac_ingest
 from scripts.wiki import sum20_mirror
+from tests.test_word_card_parity import _make_card
 from tests.test_word_card_sources import (
     ENTRY_DDL,
     FAILURES_DDL,
@@ -2467,3 +2469,113 @@ def test_w5_a1_puls_cefr_binds_unique_pos_pronoun_and_pronominal_adv_and_fails_c
         lambda field, source, reason, count=0, locator=None: held_dyak.append((locator, reason)),
     )
     assert added_dyak == [] and held_dyak == [("puls_cefr:4563", "entry_witness_unbound")]
+
+
+def test_assemble_a1_lexeme_pins_ulif_stress_fallback_and_puls_cefr_call_sites(monkeypatch):
+    """Defect class: A1 call-site wiring lost.
+
+    `assemble_a1_lexeme` must assert ULIF headword stress from the fallback when identity does not
+    bind a candidate, and must assert A1 PULS CEFR from `a1_puls_cefr`. Removing either call site
+    drops the corresponding assertion.
+    """
+    lemma, target = "альфа", 4242
+    head = f"а{A}льфа"
+
+    def homonym(uid):
+        return {
+            "head": head,
+            "row": {"id": uid, "content_sha256": f"sha-{uid}", "status": "ok"},
+            "raw": {"paradigm": "sha256:" + "1" * 64},
+            "replay": {"content_sha256": f"sha-{uid}", "canonical_headword": head,
+                       "forms": [{"is_lemma": True, "form_stressed": head}]},
+            "candidates": [target],
+            "paradigm": None,
+        }
+
+    class Sources:
+        def vesum_forms(self, spelling):
+            assert spelling == lemma
+            return [{"entry_id": target, "word_form": lemma, "lemma": lemma, "pos": "noun",
+                     "tags": "noun:inanim:n:v_naz", "source_comment": ""}]
+
+        def grac_snapshot(self):
+            return {"complete": False, "floor": 5, "sha256": "ab" * 32}
+
+        def grac_lemma(self, spelling):
+            return None
+
+    monkeypatch.setattr(
+        "scripts.atlas.a1_card_projection.ulif_candidates",
+        lambda sources, spelling, by_entry: {101: homonym(101), 102: homonym(102)},
+    )
+    inputs = type("Inputs", (), {})()
+    inputs.register = {source: {"appears_in": ["internal"]} for source in ("vesum", "ulif", "puls")}
+    inputs.register_version = 2
+    inputs.sources = Sources()
+    inputs.hashes = {"vesum_canonical": "5" * 64}
+    entry = {"card_id": "wc_wiringfixture1", "card_kind": "lexeme",
+             "key_at_creation": {"spelling": lemma, "pos": "noun"}}
+    puls_rows = [{"id": 7, "word": lemma, "guideword": "", "level": "A1", "pos": "іменник", "source": "PULS"}]
+    ledger = wa.Ledger()
+    builder, _match, candidate, reason = wa.assemble_a1_lexeme(
+        inputs, {"vesum_entry": target, "unit_key": "W-wiring"}, entry, ledger, {}, puls_rows,
+    )
+    assert candidate is None and reason == "ulif_identity_unresolved"
+    stress = [item for item in builder.assertions.values() if item["field"] == "stress"]
+    assert stress and {item["source_id"] for item in stress} == {"ulif"}
+    assert {item["value"] for item in stress} == {head}
+    assert {item["locator"] for item in stress} == {
+        "ulif:ulif_dictua_entries:id:101 [canonical_headword]",
+        "ulif:ulif_dictua_entries:id:102 [canonical_headword]",
+    }
+    cefr = [item for item in builder.assertions.values() if item["field"] == "cefr"]
+    assert len(cefr) == 1 and cefr[0]["source_id"] == "puls" and cefr[0]["value"] == "A1"
+    assert cefr[0]["locator"] == "puls:puls_cefr:id:7 [level]"
+    assert ledger.cards[entry["card_id"]]["fields"]["stress"]["disposition"] == "asserted"
+    assert ledger.cards[entry["card_id"]]["fields"]["cefr"]["disposition"] == "asserted"
+
+
+def test_parity_separates_slot_key_only_paradigm_differences_from_form_differences():
+    """Defect class: key-format-only paradigm differences stay in the unresolved class."""
+    card_id = "wc_slotkey00001"
+    membership = [{"slice": "slice3", "card_id": card_id, "vesum_entry_id": 1, "word_id": "W-001",
+                   "status": "matched", "reason": "same_card_id_and_vesum_entry"}]
+
+    def one(pos, old, new, **kwargs):
+        recovered = _make_card(card_id, spelling="альфа", pos=pos, paradigm=old, **kwargs)
+        built = _make_card(card_id, spelling="альфа", pos=pos, paradigm=new, **kwargs)
+        _rows, found = parity.compare(membership, {card_id: recovered}, {card_id: built})
+        paradigm = [item for item in found if item["field"] == "paradigm"]
+        assert len(paradigm) == 1
+        return paradigm[0]
+
+    noun = one("noun", {"noun:anim:f:v_dav": ["альфі"]}, {"v_dav.s": ["альфі"]})
+    assert noun["class"] == "slot_key_only"
+    assert noun["old"]["values"] != noun["new"]["values"]
+    assert parity.difference_counts([noun]) == {
+        "differences": 1,
+        "unresolved_differences": 0,
+        "slot_key_only_differences": 1,
+        "difference_classes": {"slot_key_only": 1},
+    }
+
+    adjective = one("adj", {"adj:f:v_naz": ["синя"], "adj:m:v_naz": ["синій"]},
+                    {"v_naz.s.f": ["синя"], "v_naz.s.m": ["синій"]}, gender=None)
+    assert adjective["class"] == "slot_key_only"
+
+    collapsed = one("noun", {"noun:anim:m:v_naz": ["альфа"], "noun:inanim:m:v_naz": ["альфе"]},
+                    {"v_naz.s": ["альфа", "альфе"]})
+    assert collapsed["class"] == "slot_key_only"
+
+    verb = one("verb", {"verb:perf:impers": ["дано"]}, {"impers": ["дано"]}, gender=None, aspect="perf")
+    assert verb["class"] == "slot_key_only"
+
+    extra_form = one("noun", {"noun:anim:f:v_dav": ["альфі"]}, {"v_dav.s": ["альфі", "альфові"]})
+    assert extra_form["class"] == "unresolved"
+
+    dropped_slot = one("verb", {"inf": ["дати"], "impers": ["дано"]}, {"inf": ["дати"]},
+                       gender=None, aspect="perf")
+    assert dropped_slot["class"] == "unresolved"
+
+    unmapped = one("noun", {"not-a-slot": ["альфа"]}, {"v_naz.s": ["альфа"]})
+    assert unmapped["class"] == "unresolved"
