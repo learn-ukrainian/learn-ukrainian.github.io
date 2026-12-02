@@ -420,7 +420,30 @@ def _staging_key(word: str, lookup: str, target: str) -> tuple[str | None, str]:
     return None, "key_mismatch"
 
 
-def read_staging(staging: Path) -> tuple[list[dict], StagingImportReport]:
+def _frozen_positions(manifest: Path, slug: str) -> tuple[dict[str, int], str]:
+    """Return ({source headword: frozen position}, manifest SHA-256) for ``slug``'s full manifest.
+
+    Positions follow the acquisition job's numbering: the first occurrence of each
+    headword, in manifest order. Anything but a source-headword manifest of ``slug``
+    refuses, because a staging row could not be placed in it.
+    """
+    if not manifest.is_file():
+        raise ValueError("frozen manifest unavailable")
+    raw = manifest.read_bytes()
+    data = json.loads(raw)
+    entries = data.get("entries") if isinstance(data, dict) else None
+    if not isinstance(entries, list) or data.get("source_headwords") is not True or data.get("dictionary") != slug:
+        raise ValueError(f"frozen manifest is not a {slug} source-headword manifest")
+    positions: dict[str, int] = {}
+    for entry in entries:
+        lemma = entry.get("lemma") if isinstance(entry, dict) else None
+        if not isinstance(lemma, str) or not lemma.strip():
+            raise ValueError("frozen manifest has an entry without a headword")
+        positions.setdefault(lemma, len(positions))
+    return positions, hashlib.sha256(raw).hexdigest()
+
+
+def read_staging(staging: Path, manifest: Path) -> tuple[list[dict], StagingImportReport]:
     """Map every positive staged article to a slovnyk_me_entries row; nothing is written.
 
     The staging job keys on exact source headwords; the store keys on learner-lemma
@@ -433,8 +456,11 @@ def read_staging(staging: Path) -> tuple[list[dict], StagingImportReport]:
     The file opens read-only and is read in short position-ordered chunks, never in one
     long transaction, so a live acquisition job keeps committing. Positive rows are
     final, so rows the job adds meanwhile are either read or left for the next run.
-    The row locator names the dictionary and the frozen manifest position, never the
-    file's local path, so identical copies (server or Mac) compare unchanged.
+    The row locator names the dictionary and the row's position in ``manifest``, the
+    dictionary's frozen full manifest, never the file's local path, so identical copies
+    (server or Mac) compare unchanged. A split job numbers its own part from 0, so the
+    position is found by the row's source headword, not taken from the staging row;
+    a headword the frozen manifest lacks is rejected as ``not_in_manifest``.
     """
     if not staging.is_file():
         raise ValueError("staging file unavailable")
@@ -450,21 +476,25 @@ def read_staging(staging: Path) -> tuple[list[dict], StagingImportReport]:
         if slug not in SLOVNYK_ME_DICTS or spec.get("lookup_mode") != "source_headword":
             raise ValueError("staging is not a slovnyk.me source-headword acquisition")
         report.dictionary = slug
+        frozen, frozen_sha256 = _frozen_positions(manifest, slug)
         rows_digest = hashlib.sha256()
         positions: list[int] = []
-        for position, target, lookup, raw in _positive_chunks(conn):
+        for staged_position, target, lookup, raw in _positive_chunks(conn):
             payload = json.loads(raw)
             article = payload.get("article") if isinstance(payload, dict) else None
             if not isinstance(article, dict) or not isinstance(article.get("text"), str):
-                raise ValueError(f"staging position {position}: positive row lacks its article")
+                raise ValueError(f"staging position {staged_position}: positive row lacks its article")
             if payload.get("content_sha256") != _sha256(article["text"]):
-                raise ValueError(f"staging position {position}: article text does not match its SHA-256")
+                raise ValueError(f"staging position {staged_position}: article text does not match its SHA-256")
             report.staged_positive += 1
-            positions.append(position)
-            rows_digest.update(f"{position}\t{payload['content_sha256']}\n".encode())
-            raw_word = article.get("word")
-            word = raw_word if isinstance(raw_word, str) else ""
-            key, reason = _staging_key(word, lookup, target)
+            position = frozen.get(target)
+            if position is None:
+                key, reason = None, "not_in_manifest"
+            else:
+                positions.append(position)
+                rows_digest.update(f"{position}\t{payload['content_sha256']}\n".encode())
+                raw_word = article.get("word")
+                key, reason = _staging_key(raw_word if isinstance(raw_word, str) else "", lookup, target)
             if key is None:
                 report.rejected[reason] += 1
                 samples = report.reject_samples.setdefault(reason, [])
@@ -483,6 +513,8 @@ def read_staging(staging: Path) -> tuple[list[dict], StagingImportReport]:
             "job_fingerprint": job[1],
             "manifest_sha256": spec.get("manifest_sha256", ""),
             "denominator": spec.get("denominator", ""),
+            "frozen_manifest_sha256": frozen_sha256,
+            "frozen_denominator": len(frozen),
             "positions": f"{min(positions)}-{max(positions)}" if positions else "none",
             "positive_rows_sha256": rows_digest.hexdigest(),
         }
@@ -534,17 +566,21 @@ def _classify_staged(conn: SQLiteConnection, entries: list[dict], report: Stagin
 
 def ingest_staging(
     db_path: Path | None, staging: Path, *, dry_run: bool, backup_dir: Path | None = None,
-    db_role: Literal["active", "staging", "shadow"] = "active",
+    db_role: Literal["active", "staging", "shadow"] = "active", manifest: Path | None = None,
 ) -> StagingImportReport:
     """Import positive dictionary-acquisition staging articles into slovnyk_me_entries, offline.
 
-    Re-runnable on any staging copy, live or synced: rows are upserted
+    Re-runnable on any staging copy, live or synced, whole or split: rows are upserted
     on (normalized_word, dictionary_slug, source_url), and a run with nothing new or
-    changed writes nothing. The staging file is never written.
+    changed writes nothing. ``manifest`` is the dictionary's frozen full manifest that
+    places every row (see ``read_staging``). The staging file is never written.
     """
     if db_path is None and db_role != "active":
         raise ValueError(f"refusing to write the Sources store: --db-role {db_role} requires explicit --db")
-    entries, report = read_staging(staging)
+    if manifest is None:
+        raise ValueError("refusing to import staging without --manifest: rows would keep the staging job's "
+                         "own positions, which a split job numbers from 0")
+    entries, report = read_staging(staging, manifest)
     if dry_run:
         read_binding = resolve_store(
             "sources", REPO, binding=None if db_path is None else StoreBinding("sources", db_path)
@@ -726,7 +762,8 @@ def build_parser() -> argparse.ArgumentParser:
   .venv/bin/python scripts/ingest/slovnyk_me_ingest.py --dry-run --dict newsum блакитний
   .venv/bin/python scripts/ingest/slovnyk_me_ingest.py --cache-dir data/lexicon/slovnyk_cache --dry-run
   .venv/bin/python scripts/ingest/slovnyk_me_ingest.py --cache-dir data/lexicon/slovnyk_cache --dict vts
-  .venv/bin/python scripts/ingest/slovnyk_me_ingest.py --staging <acquisition-root>/vts/staging.sqlite3 --dry-run
+  .venv/bin/python scripts/ingest/slovnyk_me_ingest.py --staging <acquisition-root>/vts/staging.sqlite3 \
+      --manifest <acquisition-root>/vts-source-headwords-20261028.json --dry-run
 
 Outputs:
   Creates/updates the slovnyk_me_entries table plus FTS5 index in data/sources.db by default.
@@ -763,7 +800,14 @@ Related:
         help="Import every positive article from a dictionary-acquisition staging.sqlite3 (server or "
         "Mac copy) offline. Reads a consistent snapshot, never writes the staging file, stores full "
         "article text, rejects rows whose headword does not normalize to the learner lookup key, and "
-        "writes only new or changed rows; safe to re-run as data arrives.",
+        "writes only new or changed rows; safe to re-run as data arrives. Requires --manifest.",
+    )
+    parser.add_argument(
+        "--manifest",
+        type=Path,
+        help="Required with --staging: the dictionary's frozen full source-headword manifest JSON. Each row is "
+        "stored under its position there, found by its headword (a split job numbers its own part from 0); "
+        "rows whose headword it lacks are rejected as not_in_manifest. Default: none.",
     )
     parser.add_argument(
         "--words-file",
@@ -832,14 +876,20 @@ def main(argv: list[str] | None = None) -> int:
         if words or args.cache_dir is not None or args.dicts:
             print("--staging takes no words, --cache-dir or --dict.", file=sys.stderr)
             return 2
+        if args.manifest is None:
+            print("--staging requires --manifest, the dictionary's frozen full manifest.", file=sys.stderr)
+            return 2
         staging_report = ingest_staging(
             args.db, args.staging, dry_run=args.dry_run, backup_dir=args.backup_dir,
-            db_role=getattr(args, "db_role", "active"),
+            db_role=getattr(args, "db_role", "active"), manifest=args.manifest,
         )
         print(staging_report.summary())
         print("[dry-run] nothing written" if args.dry_run else
               f"backup: {'removed after successful commit' if staging_report.backup_removed else 'none (nothing to write)'}")
         return 0
+    if args.manifest is not None:
+        print("--manifest applies only to --staging.", file=sys.stderr)
+        return 2
     if not words and args.cache_dir is None:
         print("No words supplied. Pass positional words or --words-file.", file=sys.stderr)
         return 2

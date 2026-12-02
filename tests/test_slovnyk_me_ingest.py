@@ -448,6 +448,13 @@ def _staging_file(path, rows):
     conn.close()
 
 
+def _frozen_manifest(path, headwords):
+    """The dictionary's frozen full source-headword manifest, in the acquisition's JSON shape."""
+    path.write_text(json.dumps({"dictionary": "vts", "source_headwords": True,
+                                "entries": [{"lemma": headword} for headword in headwords]}), encoding="utf-8")
+    return path
+
+
 def _empty_store(path):
     from scripts.wiki.slovnyk_me import ensure_slovnyk_me_schema
 
@@ -468,15 +475,18 @@ def test_staging_import_maps_source_headwords_and_rejects_unmatched_keys(tmp_pat
         ("ла[-_][_]я", "ла[-_][_]я", "ла[/'][']я", "positive"),  # bracketed variants: rejected
         ("пізніше", "пізніше", "", "pending"),             # not fetched yet: not read
     ])
+    manifest = _frozen_manifest(tmp_path / "manifest.json",
+                                ["Індій", "аве_марія", "об_яв", "авто_ea0", "авто", "ла[-_][_]я", "пізніше"])
     before = staging.read_bytes()
     db = tmp_path / "sources.db"
     _empty_store(db)
-    report = ingest.ingest_staging(db, staging, dry_run=True, db_role="staging")
+    report = ingest.ingest_staging(db, staging, dry_run=True, db_role="staging", manifest=manifest)
     assert (report.staged_positive, report.mapped, report.new, report.written) == (6, 4, 4, 0)
     assert report.rejected == {"prefix_entry": 1, "key_mismatch": 1}
     with sqlite3.connect(db) as conn:
         assert conn.execute("SELECT count(*) FROM slovnyk_me_entries").fetchone()[0] == 0
-    assert ingest.main(["--staging", str(staging), "--db", str(db), "--db-role", "staging"]) == 0
+    assert ingest.main(["--staging", str(staging), "--manifest", str(manifest), "--db", str(db),
+                        "--db-role", "staging"]) == 0
     with sqlite3.connect(db) as conn:
         rows = conn.execute(
             "SELECT normalized_word, source_url, text, content_sha256, fetched_at, importer_version, cache_path"
@@ -495,13 +505,14 @@ def test_staging_import_rerun_changes_nothing_and_upgrades_truncated_rows(tmp_pa
     staging = tmp_path / "vts" / "staging.sqlite3"
     staging.parent.mkdir()
     _staging_file(staging, [("слово", "слово", "слово", "positive"), ("нове", "нове", "нове", "positive")])
+    manifest = _frozen_manifest(tmp_path / "manifest.json", ["слово", "нове"])
     db = tmp_path / "sources.db"
     write_cache(tmp_path / "cache", snapshot(word="слово"))
     ingest.ingest_cache(db, tmp_path / "cache", words=[], dictionaries=None, dry_run=False,
                         db_role="staging", create=True)
     with sqlite3.connect(db) as conn:  # a row as the former 200-character cache default left it
         conn.execute("UPDATE slovnyk_me_entries SET text = substr(text, 1, 199) || '…'")
-    first = ingest.ingest_staging(db, staging, dry_run=False, db_role="staging")
+    first = ingest.ingest_staging(db, staging, dry_run=False, db_role="staging", manifest=manifest)
     assert (first.new, first.updated, first.unchanged, first.written) == (1, 1, 0, 2)
     with sqlite3.connect(db) as conn:
         snapshot_rows = conn.execute("SELECT * FROM slovnyk_me_entries ORDER BY id").fetchall()
@@ -510,8 +521,47 @@ def test_staging_import_rerun_changes_nothing_and_upgrades_truncated_rows(tmp_pa
     copy.parent.mkdir()
     copy.write_bytes(staging.read_bytes())
     for source in (staging, copy):
-        again = ingest.ingest_staging(db, source, dry_run=False, db_role="staging")
+        again = ingest.ingest_staging(db, source, dry_run=False, db_role="staging", manifest=manifest)
         assert (again.new, again.updated, again.unchanged, again.written) == (0, 0, 2, 0)
         assert not again.backup_removed  # nothing to write: no backup taken
     with sqlite3.connect(db) as conn:
         assert conn.execute("SELECT * FROM slovnyk_me_entries ORDER BY id").fetchall() == snapshot_rows
+
+
+def test_split_staging_rows_keep_frozen_manifest_positions_not_their_own_row_numbers(tmp_path):
+    """Defect class: a split staging file numbers its part from 0, and its rows are stored under those numbers.
+
+    Two split parts then claim the same frozen-manifest positions for different headwords.
+    """
+    manifest = _frozen_manifest(tmp_path / "manifest.json", ["перше", "друге", "третє", "четверте", "п'яте"])
+    db = tmp_path / "sources.db"
+    _empty_store(db)
+    for part, headwords in (("A", ["друге", "третє"]), ("B", ["четверте", "п'яте"])):
+        staging = tmp_path / part / "staging.sqlite3"
+        staging.parent.mkdir()
+        _staging_file(staging, [(word, word, word, "positive") for word in headwords])  # positions 0 and 1
+        assert ingest.main(["--staging", str(staging), "--manifest", str(manifest), "--db", str(db),
+                            "--db-role", "staging"]) == 0
+    with sqlite3.connect(db) as conn:
+        stored = dict(conn.execute("SELECT normalized_word, cache_path FROM slovnyk_me_entries").fetchall())
+    assert stored == {
+        "друге": "staging:vts#position=1", "третє": "staging:vts#position=2",
+        "четверте": "staging:vts#position=3", "п'яте": "staging:vts#position=4",
+    }
+
+
+def test_staging_row_whose_headword_is_not_in_the_frozen_manifest_is_refused(tmp_path):
+    """Defect class: a staged row the frozen manifest cannot place is imported under a made-up position."""
+    manifest = _frozen_manifest(tmp_path / "manifest.json", ["слово"])
+    staging = tmp_path / "vts" / "staging.sqlite3"
+    staging.parent.mkdir()
+    _staging_file(staging, [("слово", "слово", "слово", "positive"), ("чуже", "чуже", "чуже", "positive")])
+    db = tmp_path / "sources.db"
+    _empty_store(db)
+    assert ingest.main(["--staging", str(staging), "--manifest", str(manifest), "--db", str(db),
+                        "--db-role", "staging"]) == 0
+    report = ingest.ingest_staging(db, staging, dry_run=True, db_role="staging", manifest=manifest)
+    assert (report.staged_positive, report.mapped, report.rejected) == (2, 1, {"not_in_manifest": 1})
+    with sqlite3.connect(db) as conn:
+        stored = conn.execute("SELECT normalized_word, cache_path FROM slovnyk_me_entries").fetchall()
+    assert stored == [("слово", "staging:vts#position=0")]

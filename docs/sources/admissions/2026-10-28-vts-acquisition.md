@@ -109,7 +109,12 @@ Positive rows are final; rows the job adds meanwhile are read now or by the next
 run. Each row keeps the observed source URL,
 the original `fetched_at` and the full article text with its SHA-256.
 `importer_version` is `slovnyk-staging-ingest/1`, and `cache_path` names
-`staging:vts#position=N`, the frozen manifest position, which is independent of where a copy lives. Atlas `full_vts` authenticates the text
+`staging:vts#position=N`, the row's position in the frozen 202,270-headword
+manifest, which is independent of where a copy lives. The importer requires that
+manifest as `--manifest` and finds each row's position by its exact source
+headword. It never takes the staging row's own position, because a split job
+numbers its part from 0. A row whose headword the frozen manifest lacks is
+rejected as `not_in_manifest`. Atlas `full_vts` authenticates the text
 from the row alone.
 
 Staging keys on exact source headwords, while the store keys on learner-lemma
@@ -146,18 +151,20 @@ size of the current generation, about 7.1 GB.
 1. Dry run, then import, for new server data:
 
    ```bash
-   .venv/bin/python scripts/ingest/slovnyk_me_ingest.py --staging "$ACQ_ROOT/vts/staging.sqlite3" --dry-run
-   .venv/bin/python scripts/ingest/slovnyk_me_ingest.py --staging "$ACQ_ROOT/vts/staging.sqlite3"
+   M="$ACQ_ROOT/vts-source-headwords-20261028.json"
+   .venv/bin/python scripts/ingest/slovnyk_me_ingest.py --staging "$ACQ_ROOT/vts/staging.sqlite3" --manifest "$M" --dry-run
+   .venv/bin/python scripts/ingest/slovnyk_me_ingest.py --staging "$ACQ_ROOT/vts/staging.sqlite3" --manifest "$M"
    ```
 
    The live acquisition can keep running, because the importer holds only
    brief per-chunk read locks.
-2. For the Mac copy, sync its `staging.sqlite3` into a separate local
-   directory, never over the server file. Then run the same two commands with
-   that path. Rows from either copy share the store key, so they reconcile by
+2. For the Mac copy or a split part, sync its staging file into a separate
+   local directory, never over the server file. Then run the same two commands
+   with that path and the same frozen manifest, never the part's own manifest. Rows from either copy share the store key, so they reconcile by
    upsert: the same article unchanged, a refetched article updated.
-3. Record the printed identity line (job fingerprint, manifest SHA-256,
-   positions and positive-row digest), the generation and the counts below.
+3. Record the printed identity line (job fingerprint, job and frozen manifest
+   SHA-256, positions and positive-row digest), the generation and the counts below.
+   `rejected not_in_manifest` must be 0.
    A second run must report `new=0 updated=0 written=0`.
 
 ### Reconciliation proof
@@ -182,3 +189,34 @@ The pre-merge dry run ran on 2026-11-13 at 10:02 UTC against generation
 Of the 31,687 earlier rows, 8,865 are cache words not yet staged, and they
 remain unchanged. The first real import runs after this writer lands, against
 a later snapshot. Its counts are recorded in the import closeout.
+
+### Split-file coverage and corrected import (#13622)
+
+The server job settled frozen positions 0–132,891, then stopped. Two split jobs
+fetched the rest, each from its own sub-manifest numbered from 0: part A2
+(34,109 headwords, frozen positions 132,892–167,000, manifest
+`211c8ff5487d7d866d06eb9139a6e02e296b4a3fbe0395094f5cdd5592d6bf3a`) and part B
+(35,269 headwords, positions 167,001–202,269, manifest
+`0532eeb5eccf622367b26c2b6d53100dadf22cbd6ee71d4f07d08c12e24468ad`). A
+read-only proof on 2026-12-02 showed that the three staging files cover all
+202,270 frozen positions exactly once, and that every staged headword equals the
+frozen manifest headword at its position.
+
+The earlier import of the split files stored each part's 0-based row number as
+the frozen position. In the active generation 35,255 position values were then
+shared by more than one headword. The importer now places every row by headword
+in the frozen manifest. The pre-merge dry run below ran on 2026-12-02 at 21:15 UTC
+against generation `sources.20261030T191244Z-485bfef02834.db`, with frozen
+manifest `066fe4f1…c46b`. It wrote nothing.
+
+| Staging file | Positions | Staged | Mapped | `not_in_manifest` | `prefix_entry` | `key_mismatch` | New | Updated | Unchanged |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| server | 0–132,891 | 132,892 | 132,778 | 0 | 106 | 8 | 590 | 100 | 132,088 |
+| A2 | 132,892–167,000 | 34,109 | 34,101 | 0 | 6 | 2 | 7,793 | 26,308 | 0 |
+| B | 167,001–202,269 | 35,269 | 35,231 | 0 | 29 | 9 | 0 | 35,231 | 0 |
+
+The 202,110 mapped rows occupy 202,110 distinct positions, and none is shared by
+two headwords. With the 160 rejected rows they account for all 202,270 positions.
+Every one of the 192,502 staging-located ВТС rows in the active generation is
+rewritten by these three files, so none keeps a wrong position. The corrected
+rows reach readers only in a new Sources generation, published separately.
