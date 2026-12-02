@@ -65,7 +65,7 @@ A1_SELECTION_VERSION = "atlas-a1-selection.v1"
 A1_SELECTION_SHA256 = "a74d6d4b07016c0bc8122c722f00c9f37cf0c1246ad774c52320da3c1f86d4eb"
 A1_SENSE_COMPANION = Path("registry/atlas/identity/a1-selection-senses.json")
 A1_SENSE_ALLOCATION_VERSION = "atlas-a1-selection-senses.v1"
-A1_SENSE_ALLOCATION_SHA256 = "979a82d7c1ebbdb3a1d140432c47f4be7b289a2c5a91c3303b70705d8ec278de"
+A1_SENSE_ALLOCATION_SHA256 = "0a0a46cfaa2ead17cfddcf4ac0e0e6e9956bcb2d73951016b5f8255006e412fb"
 RANGE_VERSION = "word-card-range.v1"
 # CTO proper-name scope (#8977 / #8981, OO-38). Add learner names explicitly;
 # source CEFR evidence alone never expands this set.
@@ -995,6 +995,9 @@ def a1_ulif_identity(sources: src.PilotSources, lemma: str, target: int, by_entr
     """Use the existing A1 matching rules and authenticate the head and gloss against the held raw page."""
     from scripts.atlas import a1_card_projection as projection
 
+    # A shared paradigm cannot establish that the ULIF homonym is a personal name.
+    if any({"fname", "lname", "pname"}.intersection(row["tags"].split(":")) for row in by_entry[target]):
+        return None, "ulif_proper_name_kind_unbound"
     homonyms = projection.ulif_candidates(sources, lemma, by_entry)
     if not homonyms:
         return None, "ulif_entry_absent"
@@ -1024,9 +1027,12 @@ def a1_source_senses(candidate: dict, proper: bool) -> tuple[list[tuple[dict, st
     locator = f"ulif:ulif_dictua_entries:id:{row['id']}"
     snapshot = "ulif-entry-page@" + candidate["raw"]["paradigm"]
     anchor = {"locator": locator, "raw_row": row}
+    units = seeds(None, anchor, proper)
+    if any(re.match(r"(?:від\s*:|див\.|пор\.)", text.casefold()) for _, _, text in units):
+        return [], "ulif_sense_cross_reference"
     return [({"locator": f"{locator} [{key.split(' ', 1)[1]}]", "snapshot_id": snapshot,
               "row_sha256": foundation.digest(row)}, text)
-            for _, key, text in seeds(None, anchor, proper)], None
+            for _, key, text in units], None
 
 
 def assemble_a1_lexeme(inputs: Inputs, unit: dict, entry: dict, ledger: Ledger, owners: dict, puls_rows: list):

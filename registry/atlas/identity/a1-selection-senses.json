@@ -3,9 +3,6 @@
   "selection_sha256": "a74d6d4b07016c0bc8122c722f00c9f37cf0c1246ad774c52320da3c1f86d4eb",
   "base_sha256": "52e8693ffa7d32f46a13cdd86cfd5d87b97576c5e1485131c72eb334694c7e83",
   "cards": {
-    "wc_c2y8pz4hq7v8": [
-      {"locator":"ulif:ulif_dictua_entries:id:123101 [sense_gloss[0]]","snapshot_id":"ulif-entry-page@sha256:ee632b862f843e096c10078286626aced1ef5aed4d1e604ea6a8b605255f7320","row_sha256":"dd5df823140dcf273f6bf722317bd4fe8bb978a269b5b9d8ec026af550395419","sense_id":"ws_gexds7ws5fw8"}
-    ],
     "wc_eqhd6pm3d2n4": [
       {"locator":"ulif:ulif_dictua_entries:id:108232 [sense_gloss[0]]","snapshot_id":"ulif-entry-page@sha256:388607ba0617588dad041221ed213e3ef5ce766386a75cb1aeb8ca730d17007f","row_sha256":"09a15d484547493e30fae4007574ad9a475a9ccced8c41a1dcc641dd1185fea9","sense_id":"ws_hkf6cadwbpsb"},
       {"locator":"ulif:ulif_dictua_entries:id:108232 [sense_gloss[1]]","snapshot_id":"ulif-entry-page@sha256:388607ba0617588dad041221ed213e3ef5ce766386a75cb1aeb8ca730d17007f","row_sha256":"09a15d484547493e30fae4007574ad9a475a9ccced8c41a1dcc641dd1185fea9","sense_id":"ws_v7gmfjsrykxk"}
@@ -18,9 +15,6 @@
     ],
     "wc_jz7kgbr5tpbx": [
       {"locator":"ulif:ulif_dictua_entries:id:216277 [sense_gloss[0]]","snapshot_id":"ulif-entry-page@sha256:fd12be7e17feffe2f9c591a7a9574bea88f83e08cc65750334a009f8e35ce3a6","row_sha256":"ffd6938fcb28a31954e9df0d14012429e037251dfe358d53013a634eee2350fc","sense_id":"ws_0fmjmatz7g72"}
-    ],
-    "wc_kmf8pknjaapq": [
-      {"locator":"ulif:ulif_dictua_entries:id:1731 [sense_gloss[0]]","snapshot_id":"ulif-entry-page@sha256:4d2f960625f96ba91722677880506bf0a7c7b52c8e1711f34371c85ed2858586","row_sha256":"d8f6395fc8eedd9f61a26be384e5e4fe31e1065765c9bc5e4000d31665b14a75","sense_id":"ws_rtp8vf4rt4zg"}
     ],
     "wc_whvtf2v8947y": [
       {"locator":"ulif:ulif_dictua_entries:id:70921 [sense_gloss[0]]","snapshot_id":"ulif-entry-page@sha256:158b933427dd5f8e491592d194a1431a0c2491faeb32bbf2cd1a2104400240bb","row_sha256":"9ea7e7ab70e63cc6687e4cb9746a19db80f4162cd463b50a519c616f819f24d1","sense_id":"ws_dyk691b7a24n"}
