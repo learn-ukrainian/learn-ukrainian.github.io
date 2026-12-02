@@ -3,7 +3,7 @@ module: introduction-to-ukrainian
 level: a1
 sequence: 1
 slug: introduction-to-ukrainian
-version: '9.0'
+version: '10.0'
 title: Українська мова
 subtitle: An English orientation to the language and your own study routine
 focus: Language identity, a brief literary milestone, use in Ukraine and historical diaspora examples, the alphabet as an overview,
@@ -37,6 +37,7 @@ changelog:
   reflection as a question in the personal recap.'
 - '9.0 (2026-12-02): Name the history and alphabet in the first lesson job. Use the workbook to diagnose
   a study routine and show the repair in feedback.'
+- '10.0 (2026-12-02): Isolate the speaking action in the workbook skills match.'
 arc_ref:
   level: a1
   position: 1
@@ -149,9 +150,9 @@ lessons:
     type: match-up
     placement: workbook
     focus: Pair English descriptions of adult situations with listening, speaking, reading or writing. Include finding
-      the time in a colleague's voice message, returning a neighbour's greeting face to face, finding your stop on a station
-      sign, and adding a name by hand to a photo card. In feedback, identify whether the person hears or says sounds,
-      or sees or writes letters, as in T-005. Use the English situations as written prompts.
+      the time in a colleague's voice message, starting a conversation with a few words of greeting to a neighbour,
+      finding your stop on a station sign, and adding a name by hand to a photo card. In feedback, identify whether
+      the person hears or says sounds, or sees or writes letters, as in T-005. Use the English situations as written prompts.
     targets: []
     learner_reads: []
   videos:
