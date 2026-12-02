@@ -3,7 +3,7 @@ module: introduction-to-ukrainian
 level: a1
 sequence: 1
 slug: introduction-to-ukrainian
-version: '8.0'
+version: '9.0'
 title: Українська мова
 subtitle: An English orientation to the language and your own study routine
 focus: Language identity, a brief literary milestone, use in Ukraine and historical diaspora examples, the alphabet as an overview,
@@ -35,6 +35,8 @@ changelog:
   Give the workbook a separate transfer scenario.'
 - '8.0 (2026-12-02): Ground the study-skills feedback in the letter and sound references. Use the textbook
   reflection as a question in the personal recap.'
+- '9.0 (2026-12-02): Name the history and alphabet in the first lesson job. Use the workbook to diagnose
+  a study routine and show the repair in feedback.'
 arc_ref:
   level: a1
   position: 1
@@ -44,10 +46,10 @@ evidence_ref:
 lessons:
 - n: 1
   slug: language-and-learning
-  title: Ukrainian and your first learning goals
+  title: Ukrainian language, alphabet and study goals
   kind: teach
-  job: Identify Ukrainian's language family, state-language status and documented diaspora use, then match course
-    outcomes and oral or written practice to learning goals.
+  job: Identify Ukrainian's language family, state-language status, documented diaspora use and 1798 literary milestone,
+    distinguish sounds from letters in an alphabet overview, and match course outcomes to learning goals.
   rationale: An adult can begin without decoding Cyrillic. Brief English checks ground the language identity, history
     and uses before the learner chooses study goals. The alphabet is an overview, with acquired sound-letter work
     beginning at position 2.
@@ -230,15 +232,14 @@ lessons:
     learner_reads: []
     options: []
   - id: a2
-    type: quiz
+    type: group-sort
     placement: workbook
     focus: A learner wants to greet a volunteer and complete a name field at a community event. They have a short study
-      period and a filled-out sample form. Give several English routine options with different actions and time needs.
-      Ask which routine serves both goals in the available time. Explain which goal or time constraint rules out each
-      distractor. Keep the form and greetings as English-described resources.
+      period and a filled-out sample form. Sort flawed English routine cards by what each misses, the oral goal, the
+      writing goal or the available time. Every card misses exactly one requirement. In feedback, identify the clue
+      and show a small repair for each routine. Keep the form and greetings as English-described resources.
     targets: []
     learner_reads: []
-    options: []
   videos: []
   practice:
     vocabulary: core
