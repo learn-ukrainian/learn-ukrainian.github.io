@@ -3,7 +3,7 @@ module: sounds-letters-and-hello
 level: a1
 sequence: 2
 slug: sounds-letters-and-hello
-version: '29.0'
+version: '30.0'
 title: Ukrainian sounds and first greetings
 subtitle: Useful spoken greetings, staged sound-letter links, stress and speech melody
 focus: Adult first encounters with English support, an alphabet overview, twelve acquired letters, greetings
@@ -67,6 +67,7 @@ changelog:
   reply for lesson 3 and retrieve the recorded night-time word in lesson 5.'
 - '29.0 (2026-12-02): Reuse the new-acquaintance greeting in lesson 5 and use the stress source
   for prominence in lesson 4.'
+- '30.0 (2026-12-02): Teach V-111 as a general greeting and identify the initial sound in V-129.'
 arc_ref:
   level: a1
   position: 2
@@ -538,7 +539,7 @@ lessons:
     teach: Play V-129 through V-132 and use the initial sounds in the examples as the models for Н, В, П
       and Р. Pair those sound cues with capital and small forms. Use the visible models without playback.
       Show the decodable greeting and read it with V-105. Find the new letters that occur in it, then use
-      an isolated model for Н.
+      the initial sound of the V-129 example for Н.
     introduces:
       letters:
       - Н
@@ -563,7 +564,8 @@ lessons:
     practice:
     - a2
     needs: []
-    teach: Play V-111 for greeting a new acquaintance. Play V-112 when saying goodbye to one familiar
+    teach: Play V-111 as a general polite greeting, for example when meeting a new acquaintance.
+      Play V-112 when saying goodbye to one familiar
       peer and V-113 for recognising another informal goodbye.
       Keep each fixed chunk intact and by ear. Position 2 owns the V-113 farewell as a recognition
       item pending exact-form stress verification. Play that recording and show its meaning in English.
@@ -618,15 +620,16 @@ lessons:
     type: letter-grid
     placement: inline
     focus: Match the written signs to the sound cues from the four demonstrations. Find В, П and Р in the
-      visible familiar greeting and read it. Use a separate Н/н model for that sound.
+      visible familiar greeting and read it. Hear Н at the start of the V-129 example and match Н/н.
     targets:
     - W-074
     learner_reads: []
   - id: a2
     type: quiz
     placement: inline
-    focus: Hear the bound models with English meanings. On replay, pick an opening for a new acquaintance
-      or familiar peer and an informal farewell for a familiar peer. Use English feedback. Leave words
+    focus: Hear the bound models with English meanings. On replay, decide which clips open a meeting
+      and which close it. Show V-111 as a general greeting and accept it in scenes with a new
+      acquaintance or a familiar peer. Use English feedback. Leave words
       with later letters out of the visible choices and feedback. Give “bye”, said to one familiar
       person, in the English feedback for V-112. For V-113, check the listening choice in English.
     targets:
@@ -1033,8 +1036,8 @@ lessons:
     placement: inline
     focus: Compare two worked exchanges, one with a familiar peer and one with a receptionist. Notice how
       the opening and farewell change with the relationship and time. The English captions give the
-      meanings, and recordings let the learner echo the worked turns. Then change the familiar peer to
-      a new acquaintance. Recall the greeting from lesson 3 and replay V-111 with its English cue to check.
+      meanings, and recordings let the learner echo the worked turns. Recall the general greeting from
+      lesson 3. Replay V-111 with its English cue, then try it when meeting either person.
     targets:
     - W-074
     - W-295
@@ -1090,7 +1093,7 @@ lessons:
   - evidence: V-109
     use: Optional source recording for pronunciation practice.
   - evidence: V-111
-    use: Replay the new-acquaintance greeting after learners recall it.
+    use: Replay the general greeting after learners recall it.
   - evidence: V-114
     use: Optional source recording for pronunciation practice.
   - evidence: V-115
