@@ -1,6 +1,7 @@
 """Public writer entry points preserve transactions and close before lock release."""
 
 import ast
+import collections
 import contextlib
 import hashlib
 import importlib.util
@@ -130,28 +131,33 @@ def _esum_cli(module, role, inputs):
 
 
 def _discover_target_sites():
-    """Every ``ExplicitStoreWriteTarget(...)`` call under scripts/, as (repo-relative path, enclosing function)."""
-    found = set()
+    """Count every ``ExplicitStoreWriteTarget(...)`` call under scripts/ by (repo-relative path, enclosing function).
+
+    Aliased imports (``import ... as``) count too, so a renamed constructor cannot hide a site.
+    """
+    found = collections.Counter()
     for path in sorted((REPO / "scripts").rglob("*.py")):
         text = path.read_text(encoding="utf-8")
-        if "ExplicitStoreWriteTarget(" not in text:
+        if "ExplicitStoreWriteTarget" not in text:
             continue
+        tree = ast.parse(text)
+        names = {"ExplicitStoreWriteTarget"} | {
+            alias.asname for node in ast.walk(tree) if isinstance(node, ast.ImportFrom)
+            for alias in node.names if alias.name == "ExplicitStoreWriteTarget" and alias.asname}
         stack = []
 
-        def visit(node, path=path, stack=stack):
+        def visit(node, path=path, stack=stack, names=names):
             scope = isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef)
             if scope:
                 stack.append(node.name)
-            if isinstance(node, ast.Call):
-                callee = node.func
-                if getattr(callee, "id", getattr(callee, "attr", None)) == "ExplicitStoreWriteTarget":
-                    found.add((path.relative_to(REPO).as_posix(), ".".join(stack)))
+            if isinstance(node, ast.Call) and getattr(node.func, "id", getattr(node.func, "attr", None)) in names:
+                found[(path.relative_to(REPO).as_posix(), ".".join(stack))] += 1
             for child in ast.iter_child_nodes(node):
                 visit(child)
             if scope:
                 stack.pop()
 
-        visit(ast.parse(text))
+        visit(tree)
     return found
 
 
@@ -249,10 +255,14 @@ def _site_module(name, monkeypatch):
 
 
 DISCOVERED_TARGET_SITES = _discover_target_sites()
-REGISTERED_TARGET_SITES = {(_site_path(module), function) for module, function, _call in EXPLICIT_TARGET_SITES.values()}
+# An entry keyed ``*_cli`` or ``*_check`` is a second way into an already listed site, so it covers no extra call.
+LISTED_TARGET_SITES = collections.Counter(
+    (_site_path(module), function) for key, (module, function, _call) in EXPLICIT_TARGET_SITES.items()
+    if not key.endswith(("_cli", "_check")))
 # Discovered sites nobody listed become cases of their own, so adding a site without its guard run fails here.
-UNLISTED_TARGET_SITES = [f"unlisted {path}::{function}" for path, function in sorted(
-    DISCOVERED_TARGET_SITES - REGISTERED_TARGET_SITES - UNCONDITIONAL_TARGET_SITES)]
+UNLISTED_TARGET_SITES = [f"unlisted {path}::{function}" for (path, function), count in sorted(
+    DISCOVERED_TARGET_SITES.items())
+    if (path, function) not in UNCONDITIONAL_TARGET_SITES and count > LISTED_TARGET_SITES[(path, function)]]
 
 
 @pytest.mark.parametrize("role", ["staging", "shadow", "active"])
@@ -268,6 +278,7 @@ def test_non_active_role_without_explicit_store_is_refused_before_store_selectio
     # Scratch stores only: any selection that escaped the spy would land here, never on a live store.
     monkeypatch.setenv(topology.STORE_FILES["sources"][1], str(tmp_path / "scratch-sources.db"))
     monkeypatch.setenv(topology.STORE_FILES["vesum"][1], str(tmp_path / "scratch-vesum.db"))
+    assert set(DISCOVERED_TARGET_SITES) >= UNCONDITIONAL_TARGET_SITES, "stale UNCONDITIONAL_TARGET_SITES entry"
     assert site in EXPLICIT_TARGET_SITES, f"{site}: add it to EXPLICIT_TARGET_SITES with a call that omits --db"
     module_name, function, call = EXPLICIT_TARGET_SITES[site]
     assert (_site_path(module_name), function) in DISCOVERED_TARGET_SITES, f"{site}: no such target site (stale entry)"
