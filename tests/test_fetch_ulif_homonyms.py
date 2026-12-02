@@ -964,8 +964,12 @@ def test_discarded_parse_leaves_replay_eligibility_unchanged(tmp_path, monkeypat
         parsed["printed_homonym_number"] = "2" if homonym_index == 1 else "1"
         return parsed
 
+    sessions = 0
+
     @contextmanager
     def discarded_session(db_path):
+        nonlocal sessions
+        sessions += 1
         yield db_path
         raise GenerationError("publish_failed_retryable", "test discards the session")
 
@@ -976,6 +980,7 @@ def test_discarded_parse_leaves_replay_eligibility_unchanged(tmp_path, monkeypat
         finally:
             ledger.close()
 
+    prepare_database(tmp_path / "cache.db").close()
     monkeypatch.setattr(mod, "parse_ulif_entry", flipped)
     monkeypatch.setattr(mod, "store_writer", discarded_session)
     before = eligibility()
@@ -986,6 +991,7 @@ def test_discarded_parse_leaves_replay_eligibility_unchanged(tmp_path, monkeypat
     assert eligibility() == before
     assert main(argv) == EXIT_USAGE
     assert eligibility() == before
+    assert sessions == 2
 
 
 def test_walk_printed_number_mismatch_records_and_saves_group(tmp_path, monkeypatch):
@@ -3290,3 +3296,229 @@ def test_progress_ledger_error_warns_once_per_interval_and_continues(tmp_path, c
         assert int(opened.meta("requests_made", "0") or "0") == len(handler.calls)
     finally:
         opened.close()
+
+
+def test_homonyms_parse_publishes_generation_instead_of_opening_selector_writable(tmp_path, monkeypatch, capsys):
+    """Defect class: homonyms parse opens the Sources selector writable instead of publishing a generation."""
+    from contextlib import closing
+
+    from lu_machinery.lib.readonly_sqlite import open_readonly
+    from lu_machinery.storage import generations, topology
+
+    import scripts.lexicon.runner.fetch_ulif_homonyms as mod
+
+    monkeypatch.delenv("LU_ULIF_RAW_CACHE", raising=False)
+    monkeypatch.delenv("LU_SOURCES_DB", raising=False)
+    monkeypatch.setenv("LU_EVIDENCE_FREE_DISK_FLOOR_BYTES", "0")
+    monkeypatch.setenv("LU_EVIDENCE_WAL_CEILING_BYTES", "0")
+    monkeypatch.setenv("LU_SOURCES_STAGE_GROWTH_BYTES", "0")
+    for key in (
+        generations.ENV_WRITER_FD,
+        generations.ENV_WRITER_SELECTOR,
+        generations.ENV_WRITER_STAGING,
+        generations.ENV_WRITER_STAGING_ID,
+    ):
+        monkeypatch.delenv(key, raising=False)
+
+    def make_store(root: Path, *, legacy_wal: bool = False) -> tuple[Path, Path]:
+        data_dir = root / "data"
+        data_dir.mkdir(parents=True, exist_ok=True)
+        selector = data_dir / topology.SELECTOR_NAME
+        seed = data_dir / "seed.db"
+        with closing(sqlite3.connect(seed)) as conn:
+            assert conn.execute("PRAGMA journal_mode=WAL").fetchone()[0] == "wal"
+            conn.execute("CREATE TABLE sentinel (v TEXT)")
+            conn.execute("INSERT INTO sentinel VALUES ('init')")
+            conn.commit()
+        seed.rename(selector)
+        generations.hold_database(selector)
+        with generations.writer_lock(selector) as held:
+            generations.checkpoint_legacy_store(held)
+            pub = generations.publish_generation(selector, held, mode="bootstrap")
+            if legacy_wal:
+                return selector, pub.generation
+            candidate = data_dir / "candidate.db"
+            with closing(open_readonly(pub.generation)) as src, closing(sqlite3.connect(candidate)) as dst:
+                src.backup(dst)
+                dst.execute("INSERT INTO sentinel VALUES ('delete-gen')")
+                dst.commit()
+            published = generations.publish_generation(candidate, held, mode="publish")
+            return selector, published.generation
+
+    sel, sel_gen_before = make_store(tmp_path / "healthy")
+    wal_sel, wal_gen = make_store(tmp_path / "legacy-wal", legacy_wal=True)
+    _foreign_sel, foreign_gen = make_store(tmp_path / "foreign")
+    monkeypatch.setattr(topology, "live_store_path", lambda: sel)
+
+    own_alias_dir = tmp_path / "own-alias"
+    own_alias_dir.mkdir()
+    own_alias = own_alias_dir / "alias.db"
+    os.link(sel_gen_before, own_alias)
+
+    foreign_alias_dir = tmp_path / "foreign-alias"
+    foreign_alias_dir.mkdir()
+    foreign_alias = foreign_alias_dir / "alias.db"
+    os.link(foreign_gen, foreign_alias)
+
+    # Acquire one stored spelling against the healthy selector (raw cache beside selector, store untouched).
+    state_dir = tmp_path / "state"
+    spellings = _write_spellings(tmp_path / "spellings.txt", ["ішим"])
+    monkeypatch.setattr(mod, "_requests_transport", lambda _ua: _ishym_handler)
+    monkeypatch.setattr(mod.time, "sleep", lambda _seconds: None)
+    assert main(["run", "--spellings-file", str(spellings), "--state-dir", str(state_dir), "--db", str(sel)]) == EXIT_OK
+    capsys.readouterr()
+
+    sel_gen_before_bytes = sel_gen_before.read_bytes()
+    sel_receipt_before = generations.receipt_path(sel_gen_before).read_bytes()
+    wal_gen_bytes = wal_gen.read_bytes()
+    foreign_gen_bytes = foreign_gen.read_bytes()
+
+    # Case 1a: healthy DELETE selector via explicit --db publishes a new generation and leaves the previous one byte-identical.
+    code = main(["parse", "--state-dir", str(state_dir), "--db", str(sel)])
+    captured = capsys.readouterr()
+    assert code == EXIT_OK, captured.err
+    assert "Traceback" not in captured.err
+    sel_gen_after = sel.resolve()
+    assert sel_gen_after != sel_gen_before
+    assert sel_gen_before.read_bytes() == sel_gen_before_bytes
+    assert generations.receipt_path(sel_gen_before).read_bytes() == sel_receipt_before
+    after_receipt = generations.read_receipt(sel_gen_after)
+    assert after_receipt is not None and after_receipt["state"] == "published"
+    assert after_receipt["previous"] == sel_gen_before.name
+    assert sel_gen_after.read_bytes()[18:20] == b"\x01\x01"
+    with closing(open_readonly(sel)) as conn:
+        rows = conn.execute(
+            "SELECT homonym_index, canonical_headword FROM ulif_dictua_entries "
+            "WHERE normalized_query = 'ішим' ORDER BY homonym_index"
+        ).fetchall()
+    assert [tuple(row) for row in rows] == [(1, "Іши́м"), (2, "Іши́м")]
+
+    # Case 1b: healthy DELETE selector via LU_SOURCES_DB (no --db) also publishes a new generation.
+    sel2, sel2_gen_before = make_store(tmp_path / "healthy-env")
+    sel2_state = tmp_path / "state-env"
+    assert main(["run", "--spellings-file", str(spellings), "--state-dir", str(sel2_state), "--db", str(sel2)]) == EXIT_OK
+    capsys.readouterr()
+    sel2_gen_before_bytes = sel2_gen_before.read_bytes()
+    sel2_receipt_before = generations.receipt_path(sel2_gen_before).read_bytes()
+    monkeypatch.setenv("LU_SOURCES_DB", str(sel2))
+    try:
+        code_env = main(["parse", "--state-dir", str(sel2_state)])
+        captured_env = capsys.readouterr()
+    finally:
+        monkeypatch.delenv("LU_SOURCES_DB", raising=False)
+    assert code_env == EXIT_OK, captured_env.err
+    assert "Traceback" not in captured_env.err
+    sel2_gen_after = sel2.resolve()
+    assert sel2_gen_after != sel2_gen_before
+    assert sel2_gen_before.read_bytes() == sel2_gen_before_bytes
+    assert generations.receipt_path(sel2_gen_before).read_bytes() == sel2_receipt_before
+    after_env_receipt = generations.read_receipt(sel2_gen_after)
+    assert after_env_receipt is not None and after_env_receipt["state"] == "published"
+    assert after_env_receipt["previous"] == sel2_gen_before.name
+
+    # Cases 2-4: legacy WAL selector, own-generation alias, and foreign alias refuse with named errors, no traceback,
+    # for both the explicit --db form and the LU_SOURCES_DB form.
+    for target_path, expected_reason in (
+        (wal_sel, "selected_generation_legacy_wal"),
+        (own_alias, "generation_named_directly"),
+        (foreign_alias, "store_alias"),
+    ):
+        rc = main(["parse", "--state-dir", str(state_dir), "--db", str(target_path)])
+        out = capsys.readouterr()
+        assert rc == EXIT_USAGE, f"--db {target_path}: expected EXIT_USAGE, got {rc}"
+        assert expected_reason in out.err, f"--db {target_path}: expected {expected_reason!r} in stderr, got {out.err!r}"
+        assert "Traceback" not in out.err
+
+        monkeypatch.setenv("LU_SOURCES_DB", str(target_path))
+        try:
+            rc_env = main(["parse", "--state-dir", str(state_dir)])
+            out_env = capsys.readouterr()
+        finally:
+            monkeypatch.delenv("LU_SOURCES_DB", raising=False)
+        assert rc_env == EXIT_USAGE, f"LU_SOURCES_DB={target_path}: expected EXIT_USAGE, got {rc_env}"
+        assert expected_reason in out_env.err, (
+            f"LU_SOURCES_DB={target_path}: expected {expected_reason!r} in stderr, got {out_env.err!r}"
+        )
+        assert "Traceback" not in out_env.err
+    assert wal_gen.read_bytes() == wal_gen_bytes
+    assert foreign_gen.read_bytes() == foreign_gen_bytes
+    assert sel.resolve() == sel_gen_after
+
+    # F1: staging/shadow without explicit --db must refuse instead of publishing to LU_SOURCES_DB.
+    for role in ("staging", "shadow"):
+        monkeypatch.setenv("LU_SOURCES_DB", str(sel))
+        try:
+            rc_role = main(["parse", "--state-dir", str(state_dir), "--db-role", role])
+            out_role = capsys.readouterr()
+        finally:
+            monkeypatch.delenv("LU_SOURCES_DB", raising=False)
+        assert rc_role == EXIT_USAGE
+        assert "requires explicit --db" in out_role.err
+        assert "Traceback" not in out_role.err
+    assert sel.resolve() == sel_gen_after
+
+    # F2: documented relative --db path publishes on a healthy scratch store; traversal/URI stay refused.
+    sel3, sel3_gen_before = make_store(tmp_path / "healthy-rel")
+    sel3_state = tmp_path / "state-rel"
+    assert main(["run", "--spellings-file", str(spellings), "--state-dir", str(sel3_state), "--db", str(sel3)]) == EXIT_OK
+    capsys.readouterr()
+    monkeypatch.chdir(sel3.parent.parent)
+    rel_selector = os.path.join("data", topology.SELECTOR_NAME)
+    rc_rel = main(["parse", "--state-dir", str(sel3_state), "--db", rel_selector])
+    out_rel = capsys.readouterr()
+    assert rc_rel == EXIT_OK, out_rel.err
+    assert sel3.resolve() != sel3_gen_before
+    for bad_rel, expected_bad in (
+        (os.path.join("data", "..", "data", topology.SELECTOR_NAME), "invalid_target"),
+        (f"file:{rel_selector}", "uri_override"),
+    ):
+        rc_bad = main(["parse", "--state-dir", str(sel3_state), "--db", bad_rel])
+        out_bad = capsys.readouterr()
+        assert rc_bad == EXIT_USAGE
+        assert expected_bad in out_bad.err
+
+    # F3 & F4: standalone --db-role staging --create-db creates 0600 WAL DB (coexists with pinned reader)
+    # and preserves existing file permissions on subsequent runs.
+    standalone_dir = tmp_path / "standalone"
+    standalone_dir.mkdir()
+    standalone = standalone_dir / "stage.db"
+    standalone_state = tmp_path / "state-standalone"
+    assert main(["run", "--spellings-file", str(spellings), "--state-dir", str(standalone_state), "--db", str(standalone)]) == EXIT_OK
+    capsys.readouterr()
+    old_umask = os.umask(0o022)
+    try:
+        rc_create = main(
+            ["parse", "--state-dir", str(standalone_state), "--db", str(standalone), "--db-role", "staging", "--create-db"]
+        )
+        out_create = capsys.readouterr()
+    finally:
+        os.umask(old_umask)
+    assert rc_create == EXIT_OK, out_create.err
+    assert standalone.stat().st_mode & 0o777 == 0o600
+    assert standalone.read_bytes()[18:20] == b"\x02\x02"
+    with closing(open_readonly(standalone, isolation_level=None)) as pinned:
+        pinned.execute("BEGIN")
+        assert pinned.execute("SELECT COUNT(*) FROM ulif_dictua_entries").fetchone()[0] == 2
+        rc_pinned = main(
+            ["parse", "--state-dir", str(standalone_state), "--db", str(standalone), "--db-role", "staging"]
+        )
+        out_pinned = capsys.readouterr()
+        assert rc_pinned == EXIT_OK, out_pinned.err
+        pinned.execute("COMMIT")
+    # Pre-existing standalone file mode is preserved (never re-chmodded).
+    old_umask = os.umask(0o027)
+    try:
+        existing_standalone = standalone_dir / "existing.db"
+        with closing(sqlite3.connect(existing_standalone)) as seed_existing:
+            seed_existing.execute("CREATE TABLE t (x INT)")
+            seed_existing.commit()
+        existing_mode_before = existing_standalone.stat().st_mode & 0o777
+        assert existing_mode_before == 0o640
+        rc_existing = main(
+            ["parse", "--state-dir", str(standalone_state), "--db", str(existing_standalone), "--db-role", "staging"]
+        )
+        out_existing = capsys.readouterr()
+        assert rc_existing == EXIT_OK, out_existing.err
+        assert existing_standalone.stat().st_mode & 0o777 == existing_mode_before
+    finally:
+        os.umask(old_umask)

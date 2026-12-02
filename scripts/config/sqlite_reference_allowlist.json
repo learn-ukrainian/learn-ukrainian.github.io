@@ -505,12 +505,13 @@
   },
   {
     "path": "scripts/lexicon/runner/fetch_ulif_homonyms.py",
-    "reference_count": 8,
+    "reference_count": 9,
     "kind": "writer",
-    "target_db": "runner ledger DB",
-    "reason": "persists resumable crawler state",
+    "target_db": "runner ledger DB; sources.db",
+    "reason": "persists resumable crawler state and parses ULIF entries into sources.db",
     "calls": [
-      "sqlite3.connect(path)"
+      "sqlite3.connect(path)",
+      "sqlite3.connect(binding.sqlite_uri, uri=True)"
     ]
   },
   {

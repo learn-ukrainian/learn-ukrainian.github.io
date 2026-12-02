@@ -336,6 +336,7 @@ SOURCE_INGEST_BUILD_WRITERS = {
     "scripts/ingest/zno_ingest.py",
     "scripts/lexicon/load_relation_candidates.py",
     "scripts/lexicon/migrate_sum11_sovietization.py",
+    "scripts/lexicon/runner/fetch_ulif_homonyms.py",
     "scripts/lexicon/runner/ulif_forms.py",
     "scripts/lexicon/teacher_deck.py",
     "scripts/lexicon/tools/migrate_ulif_raw.py",
