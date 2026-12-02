@@ -3,7 +3,7 @@ module: sounds-letters-and-hello
 level: a1
 sequence: 2
 slug: sounds-letters-and-hello
-version: '28.0'
+version: '29.0'
 title: Ukrainian sounds and first greetings
 subtitle: Useful spoken greetings, staged sound-letter links, stress and speech melody
 focus: Adult first encounters with English support, an alphabet overview, twelve acquired letters, greetings
@@ -65,6 +65,8 @@ changelog:
   and remove the unrelated model from the courtesy ordering activity.'
 - '28.0 (2026-12-02): Use the full printed alphabet as an unscored reference, model the affirmative
   reply for lesson 3 and retrieve the recorded night-time word in lesson 5.'
+- '29.0 (2026-12-02): Reuse the new-acquaintance greeting in lesson 5 and use the stress source
+  for prominence in lesson 4.'
 arc_ref:
   level: a1
   position: 2
@@ -718,7 +720,6 @@ lessons:
         speech contours.
       evidence:
       - T-103
-      - T-104
       - T-111
       - S-101
       - S-102
@@ -752,7 +753,6 @@ lessons:
       - W-200
     evidence:
     - T-103
-    - T-104
     - T-111
     - S-101
     - S-102
@@ -764,7 +764,7 @@ lessons:
     needs: []
     teach: Play V-105, V-107 and V-108 with English meaning cues. Tap the later beat in the greeting and
       the earlier beats in “morning” and “evening,” then show the engine-marked decodable greeting. Use
-      T-104 for the voice cue. Use the statement, question and exclamation descriptions (T-111)
+      T-103 to explain stress prominence. Use the statement, question and exclamation descriptions (T-111)
       as an unscored preview.
     introduces:
       letters: []
@@ -811,7 +811,6 @@ lessons:
       - W-293
     evidence:
     - T-103
-    - T-104
     - X-101
     - X-102
     - V-105
@@ -935,6 +934,7 @@ lessons:
       - W-200
       - W-220
       - W-074
+      - W-295
       - W-291
       - W-292
       - W-293
@@ -982,6 +982,7 @@ lessons:
       grammar: []
       vocabulary:
       - W-074
+      - W-295
       - W-287
       - W-288
       - W-289
@@ -993,6 +994,7 @@ lessons:
     - X-101
     - V-102
     - V-105
+    - V-111
     - V-117
     - V-118
     - V-119
@@ -1031,9 +1033,11 @@ lessons:
     placement: inline
     focus: Compare two worked exchanges, one with a familiar peer and one with a receptionist. Notice how
       the opening and farewell change with the relationship and time. The English captions give the
-      meanings, and recordings let the learner echo the worked turns.
+      meanings, and recordings let the learner echo the worked turns. Then change the familiar peer to
+      a new acquaintance. Recall the greeting from lesson 3 and replay V-111 with its English cue to check.
     targets:
     - W-074
+    - W-295
     - W-287
     - W-288
     - W-289
@@ -1085,6 +1089,8 @@ lessons:
     use: Optional source recording for pronunciation practice.
   - evidence: V-109
     use: Optional source recording for pronunciation practice.
+  - evidence: V-111
+    use: Replay the new-acquaintance greeting after learners recall it.
   - evidence: V-114
     use: Optional source recording for pronunciation practice.
   - evidence: V-115
