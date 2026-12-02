@@ -13,16 +13,14 @@
           },
           "workbook": {
             "by_type": {
-              "match-up": 1,
-              "odd-one-out": 1
+              "match-up": 1
             },
-            "total": 2
+            "total": 1
           }
         },
         "distinct_types": [
           "match-up",
           "observe",
-          "odd-one-out",
           "quiz"
         ],
         "has_workbook": true,
@@ -37,14 +35,18 @@
             "total": 0
           },
           "workbook": {
-            "by_type": {},
-            "total": 0
+            "by_type": {
+              "odd-one-out": 1
+            },
+            "total": 1
           }
         },
-        "distinct_types": [],
-        "has_workbook": false,
-        "is_recap": true,
-        "kind": "recap",
+        "distinct_types": [
+          "odd-one-out"
+        ],
+        "has_workbook": true,
+        "is_recap": false,
+        "kind": "teach",
         "n": 2
       }
     ],
@@ -60,8 +62,8 @@
       "largest_workbook_type_share": 0.5,
       "longest_same_type_workbook_run": 1,
       "longest_same_type_workbook_run_type": "match-up",
-      "non_recap_lessons": 1,
-      "non_recap_lessons_with_workbook": 1,
+      "non_recap_lessons": 2,
+      "non_recap_lessons_with_workbook": 2,
       "workbook_activities": 2,
       "workbook_distinct_types": [
         "match-up",
@@ -83,7 +85,7 @@
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "3c2a77e7a18af6103725f93a89185e0bf64c0649887b263e6c9535fbf290b841",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/introduction-to-ukrainian.yaml": "a191226dd4df0b4b43834f3c196c8ab9803b382d70c2112e2e3837ed5c0504f2",
-    "curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml": "7fff0950d868daf93fe15d89b0ff10dd7b4f8f4bea71ab45f76e415d8a275002",
+    "curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml": "5b495bfb552725f8c214ff228beddb3a012d797c61d618bcef9b73038af6edaf",
     "docs/epics/fresh-build-a1-arc.md": "e1d342f2dcbd026d0e4e3c71086c7525610d27c5d72e394c3a03a47fa4ce410b",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "76b37333253ba1519ff19a6384b1ae4c065292bf64066b463cbe0ace45d06222",
@@ -115,7 +117,14 @@
       "step": null
     }
   ],
-  "notes": [],
+  "notes": [
+    {
+      "code": "closing_shape_b_needs_plan_review",
+      "lesson": 2,
+      "message": "the module closes with a teach lesson carrying closes_with_recap; the plan review must confirm this closing shape (rule 1b)",
+      "step": null
+    }
+  ],
   "slug": "introduction-to-ukrainian",
   "status": "pass",
   "validator": "plan-validate: the §6 gate of docs/epics/fresh-build-plan-schema.md — §2 rules 1–7 with the semantics of §2a (single-plan and cross-plan). not_checked items are reported, never passed silently.",

@@ -3,16 +3,17 @@ module: introduction-to-ukrainian
 level: a1
 sequence: 1
 slug: introduction-to-ukrainian
-version: '1.0'
+version: '2.0'
 title: Українська мова
 subtitle: An English orientation to the language and your own study routine
-focus: Language identity, a brief literary milestone, use in Ukraine and the diaspora, the alphabet as an overview,
+focus: Language identity, a brief literary milestone, use in Ukraine and historical diaspora examples, the alphabet as an overview,
   and practical study choices. All explanation and responses are in English; no Ukrainian production or decoding
   is required.
 objectives:
 - Recognise Ukrainian as a language in its own right, in the Slavic group of the Indo-European family.
 - Distinguish a milestone of the literary language from the origin of the spoken language.
-- Identify Ukraine and documented diaspora contexts as places where Ukrainian is used.
+- Identify Ukraine as a place where Ukrainian is used and recognise historical documentation of its use in the diaspora.
+- Name a practical outcome of this A1 course that matters to the learner.
 - Distinguish listening and speaking from reading and writing, and choose a balanced personal learning routine.
 connects_to:
 - sounds-letters-and-hello
@@ -21,6 +22,8 @@ register: neutral
 changelog:
 - '1.0 (2026-10-30): Independently authored under #8425 from arc r6 and Sources evidence; English orientation with
   no acquired inventory.'
+- '2.0 (2026-12-02): Set out the course outcomes, date the diaspora evidence and make lesson 2 a worked study-routine
+  lesson that closes with the personal recap task.'
 arc_ref:
   level: a1
   position: 1
@@ -30,7 +33,7 @@ evidence_ref:
 lessons:
 - n: 1
   slug: language-and-learning
-  title: Українська мова
+  title: Ukrainian and your first learning goals
   kind: teach
   job: Choose a realistic first reason to use Ukrainian and distinguish the oral and written parts of learning it.
   rationale: An adult can begin without decoding Cyrillic. English explains language identity and a short history
@@ -45,8 +48,8 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Ukrainian is a Slavic language in the Indo-European family, used in Ukraine and in diaspora communities
-      including the United States and Canada.
+    teach: Ukrainian is a Slavic language in the Indo-European family and is used in Ukraine. A study published in 1964
+      documented Ukrainian in the United States and Canada (T-003).
     introduces:
       letters: &id001 []
       grammar: &id002 []
@@ -78,7 +81,9 @@ lessons:
     needs: []
   - id: s3
     kind: teach
-    teach: The alphabet has 33 letters; hearing and saying sounds differ from seeing and writing letters.
+    teach: The alphabet has 33 letters. Hearing and saying sounds differ from seeing and writing letters. Preview
+      three outcomes from the A1 arc in English. Learners will greet someone, introduce themselves and take part
+      in a short everyday exchange. Have the learner choose the outcome that fits the reason they identified in a1.
     introduces:
       letters: *id001
       grammar: *id002
@@ -95,14 +100,13 @@ lessons:
     - a3
     - a4
     needs: []
-  consolidation:
-  - a5
+  consolidation: []
   activities:
   - id: a1
     type: observe
     placement: inline
-    focus: Use an English-labelled map to connect Ukraine and the documented diaspora settings to a personal reason
-      for studying. The learner chooses a relevant setting, without memorising population or geography trivia.
+    focus: Use an English-labelled map to show Ukraine and the diaspora settings documented in T-003. Have the learner
+      choose a personal reason for studying, using the map for context.
     targets: []
     learner_reads: []
   - id: a2
@@ -132,15 +136,6 @@ lessons:
     targets: []
     learner_reads: []
     model: X-001
-  - id: a5
-    type: odd-one-out
-    placement: workbook
-    focus: 'English-only scenario: a learner wants oral practice and chooses among listening to a whole video, repeating
-      what the speaker says, rehearsing a spoken response, or silently copying printed letters. Choose the action
-      that does not meet the stated immediate goal and explain why. No option vaguely says learning phrases; every
-      operation is explicit.'
-    targets: []
-    learner_reads: []
   videos:
   - evidence: V-001
     use: 'Lesson 1, step s3, activity a3: optional whole-video listening input and alphabet overview. Sound and
@@ -153,14 +148,34 @@ lessons:
 - n: 2
   slug: my-study-plan
   title: Мій план навчання
-  kind: recap
+  kind: teach
+  closes_with_recap: true
   job: Make an English study plan that fits a real situation in which you want to use Ukrainian.
-  rationale: The closing task uses the orientation to make a personal decision. It is a brief planning workshop,
-    not a second factual lesson or a Ukrainian production test. There is no mapped v1 orientation module and no
-    inherited workbook quota.
+  rationale: Lesson 1 establishes the difference between oral and written practice. A worked routine here shows how
+    to choose a practice action for a real goal and fit it into an available study period. The recap applies that
+    method to the learner's own situation in English.
   inventory: *id006
   steps:
   - id: s1
+    kind: teach
+    teach: Work through a routine for a learner who wants to greet a colleague and recognise a familiar printed label.
+      The learner can listen to a greeting model and rehearse a reply at home, then match the printed label to its
+      meaning using a reference. Show how each action serves one goal and fits an available study period. Compare the
+      choices in a1 before making a personal routine. Use English descriptions throughout.
+    introduces:
+      letters: *id001
+      grammar: *id002
+      vocabulary: *id003
+    uses:
+      grammar: *id004
+      vocabulary: *id005
+    evidence:
+    - T-005
+    - X-001
+    practice:
+    - a1
+    needs: []
+  - id: s2
     kind: recap
     uses:
       grammar: *id004
@@ -175,9 +190,9 @@ lessons:
       action: personalize
       context_en: You have one regular study opportunity and a specific reason to use Ukrainian. Choose a real person
         or situation that matters to you, such as speaking with a colleague or reading a familiar label.
-      instruction_en: Write or say your plan in English. Choose a personal goal, a time you can use, one listening
-        or speaking action and one reading or writing action. Explain how each action helps your chosen goal. You
-        may use the whole-video listening preview as a resource.
+      instruction_en: Write or say your plan in English. Choose a personal goal from the course preview, a time you
+        can use, one listening or speaking action and one reading or writing action. Explain how each action helps
+        your goal. Use the worked routine and the checklist to improve your plan before you finish.
       response_mode: spoken_or_written
       success_criteria_en:
       - The goal refers to a real situation chosen by the learner.
@@ -186,8 +201,17 @@ lessons:
       - The learner selects a feasible study opportunity and explains their choices in English; no Ukrainian production
         is required.
       learner_reads: []
-  consolidation: []
-  activities: []
+  consolidation:
+  - a1
+  activities:
+  - id: a1
+    type: odd-one-out
+    placement: workbook
+    focus: 'English-only scenario: a learner wants oral practice and chooses among listening to a whole video, repeating
+      what the speaker says, rehearsing a spoken response, or silently copying printed letters. Choose the action
+      that does not meet the stated immediate goal. In feedback, explain when copying would help.'
+    targets: []
+    learner_reads: []
   videos: []
   practice:
     vocabulary: core
