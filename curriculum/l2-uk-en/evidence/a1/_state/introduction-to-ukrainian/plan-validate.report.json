@@ -6,8 +6,8 @@
         "activities": {
           "inline": {
             "by_type": {
-              "observe": 2,
-              "quiz": 1
+              "observe": 1,
+              "quiz": 2
             },
             "total": 3
           },
@@ -36,13 +36,13 @@
           },
           "workbook": {
             "by_type": {
-              "odd-one-out": 1
+              "quiz": 1
             },
             "total": 1
           }
         },
         "distinct_types": [
-          "odd-one-out"
+          "quiz"
         ],
         "has_workbook": true,
         "is_recap": false,
@@ -54,7 +54,6 @@
       "all_distinct_types": [
         "match-up",
         "observe",
-        "odd-one-out",
         "quiz"
       ],
       "inline_activities": 3,
@@ -67,7 +66,7 @@
       "workbook_activities": 2,
       "workbook_distinct_types": [
         "match-up",
-        "odd-one-out"
+        "quiz"
       ],
       "workbook_presence_complete": true
     },
@@ -85,7 +84,7 @@
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "3c2a77e7a18af6103725f93a89185e0bf64c0649887b263e6c9535fbf290b841",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/introduction-to-ukrainian.yaml": "a191226dd4df0b4b43834f3c196c8ab9803b382d70c2112e2e3837ed5c0504f2",
-    "curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml": "4a046853300a8429166b4c9a97cee982c8f127314bc635dba80a0da6d4a07f76",
+    "curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml": "a5929e36954ebef3e7f0a82a10cf405ed1a28a83e4c42fcb4e6f7befd461ea9c",
     "docs/epics/fresh-build-a1-arc.md": "e1d342f2dcbd026d0e4e3c71086c7525610d27c5d72e394c3a03a47fa4ce410b",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "76b37333253ba1519ff19a6384b1ae4c065292bf64066b463cbe0ace45d06222",

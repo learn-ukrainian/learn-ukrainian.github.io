@@ -3,7 +3,7 @@ module: introduction-to-ukrainian
 level: a1
 sequence: 1
 slug: introduction-to-ukrainian
-version: '4.0'
+version: '5.0'
 title: Українська мова
 subtitle: An English orientation to the language and your own study routine
 focus: Language identity, a brief literary milestone, use in Ukraine and historical diaspora examples, the alphabet as an overview,
@@ -11,7 +11,7 @@ focus: Language identity, a brief literary milestone, use in Ukraine and histori
   is required.
 objectives:
 - Recognise Ukrainian as a language in its own right, in the Slavic group of the Indo-European family.
-- Distinguish a milestone of the literary language from the origin of the spoken language.
+- Explain what the 1798 publication dates in the account of the modern Ukrainian literary language.
 - Identify Ukrainian as the state language of Ukraine and recognise historical documentation of its use in the diaspora.
 - Name a practical outcome of this A1 course that matters to the learner.
 - Distinguish listening and speaking from reading and writing, and choose a balanced personal learning routine.
@@ -27,6 +27,8 @@ changelog:
 - '3.0 (2026-12-02): Source the state-language status, apply the four study skills to everyday situations and make
   the recap success criteria the self-check.'
 - '4.0 (2026-12-02): Use an English title for lesson 2 and identify the video as a partial listening preview.'
+- '5.0 (2026-12-02): Clarify the 1798 milestone, link the course outcomes to a closed response and rehearse
+  all three study-routine decisions before the personal recap.'
 arc_ref:
   level: a1
   position: 1
@@ -38,7 +40,7 @@ lessons:
   slug: language-and-learning
   title: Ukrainian and your first learning goals
   kind: teach
-  job: Choose a realistic first reason to use Ukrainian and distinguish the oral and written parts of learning it.
+  job: Match a practical goal to a course outcome and distinguish the oral and written parts of learning Ukrainian.
   rationale: An adult can begin without decoding Cyrillic. English explains language identity and a short history
     before the learner chooses a practical goal; facts are not turned into a school history examination. The alphabet
     is an overview, with acquired sound-letter work beginning at position 2.
@@ -53,7 +55,8 @@ lessons:
     kind: teach
     teach: Ukrainian is a Slavic language in the Indo-European family (T-001). Article 10 of Ukraine's Constitution
       identifies Ukrainian as the state language of Ukraine (T-006). A study published in 1964 documented Ukrainian
-      in the United States and Canada (T-003).
+      in the United States and Canada (T-003). Preview three A1 course outcomes in English. Learners will greet someone,
+      introduce themselves and take part in a short everyday exchange. Show how each outcome fits a different practical goal.
     introduces:
       letters: &id001 []
       grammar: &id002 []
@@ -70,8 +73,9 @@ lessons:
     needs: []
   - id: s2
     kind: teach
-    teach: Kotliarevskyi's 1798 publication is a literary milestone; it does not mean that spoken Ukrainian began
-      in that year.
+    teach: T-002 dates the beginning of the modern Ukrainian literary language to Kotliarevskyi's 1798 publication.
+      Explain that the date marks a change in the literary tradition. It gives no date for the first Ukrainian writing
+      or the beginning of spoken Ukrainian.
     introduces:
       letters: *id001
       grammar: *id002
@@ -86,12 +90,8 @@ lessons:
     needs: []
   - id: s3
     kind: teach
-    teach: Use T-004 to explain that the alphabet has 33 letters. Hearing and saying sounds differ from seeing and
-      writing letters. Preview
-      three outcomes from the A1 arc in English. Learners will greet someone, introduce themselves and take part
-      in a short everyday exchange. Have the learner choose the outcome that fits the reason they identified in a1.
-      After the alphabet preview, use X-001 for a reflection on why letters help with a practical task such as finding
-      the name of a stop on a sign.
+    teach: Use T-004 to explain that the alphabet has 33 letters. Use T-005 to distinguish hearing and saying sounds
+      from seeing and writing letters. Use X-001 to frame the reason given in a4 feedback for using a shared set of letters.
     introduces:
       letters: *id001
       grammar: *id002
@@ -111,18 +111,20 @@ lessons:
   consolidation: []
   activities:
   - id: a1
-    type: observe
+    type: quiz
     placement: inline
-    focus: Use an English-labelled map to show Ukraine and the diaspora settings documented in T-003. Have the learner
-      choose a personal reason for studying, using the map for context.
+    focus: Give short English situations at a community course. Ask which course outcome fits each person's immediate
+      goal. Distinguish exchanging a first greeting, giving one's name, and keeping a short exchange going. State why
+      the keyed outcome fits each goal in the feedback.
     targets: []
     learner_reads: []
+    options: []
   - id: a2
     type: quiz
     placement: inline
-    focus: 'English-only choice: decide what a literary publication date can establish. Contrast a milestone in
-      writing with the incorrect claims that the spoken language was invented then or that no one spoke before printing.
-      The stem does not identify its answer.'
+    focus: 'English-only choice: decide what T-002 dates to 1798. Contrast the start of the modern literary tradition
+      with the incorrect claims that Ukrainian was first written then or that spoken Ukrainian began then. Explain
+      the distinction in feedback. Keep the answer out of the stem.'
     targets: []
     learner_reads: []
     options: []
@@ -139,7 +141,8 @@ lessons:
     focus: Pair English descriptions of adult situations with listening, speaking, reading or writing. Include finding
       the time in a colleague's voice message, returning a neighbour's greeting face to face, finding your stop on a station
       sign, and adding a name by hand to a photo card. In feedback, explain what the person receives or produces and whether
-      it is sound or print. Use the English situations as written prompts.
+      it is sound or written language. Use the X-001 reflection to explain why a shared set of letters helps in the sign
+      and photo-card situations. Use the English situations as written prompts.
     targets: []
     learner_reads: []
   videos:
@@ -210,13 +213,15 @@ lessons:
   - a1
   activities:
   - id: a1
-    type: odd-one-out
+    type: quiz
     placement: workbook
-    focus: 'English-only scenario: a learner wants oral practice and chooses among listening to a whole video, repeating
-      what the speaker says, rehearsing a spoken response, or silently copying printed letters. Choose the action
-      that does not meet the stated immediate goal. In feedback, explain when copying would help.'
+    focus: Give three short English situations with closed choices. In the first, choose an action for recognising a
+      familiar greeting by ear. In the second, choose an action for recognising a familiar printed label. In the third,
+      choose a pair of actions that serves both goals and fits a stated available study period. Give plausible choices
+      with one defensible answer per situation. Explain the goal and time cues in feedback.
     targets: []
     learner_reads: []
+    options: []
   videos: []
   practice:
     vocabulary: core
