@@ -1,0 +1,45 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-13-13527-cont-02
+  attempt_id: b7
+  manifest_sha256: 741f908156cfc412c5e02042ef863eb46bcd50355ebcc9a1345a2c71eb67962b
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "5dec221c30de9a3f5a9df2f525276824ff780cd7affd03b657a901567de7489c"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-1
+  activities: clean
+  evidence_fit: clean
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations: []
+  scope:
+    lesson: 4
+  dimension: plan_defect
+  severity: MINOR
+  claim: 'Lesson 4 is the module''s stress lesson. Its activities a1 and a3 drill
+    stress placement on the familiar greeting, and s1 shows the engine-marked decodable
+    greeting. Yet the lesson declares practice.stress: [], so the R-33 deck gets no
+    stress item from the one lesson that teaches stress. The greeting is fully decodable
+    by lesson 4, and its stress is source-verified as a single reading on the second
+    syllable. W-074 can therefore enter practice.stress without breaking letter staging.
+    ранок and вечір contain letters not yet acquired and can reasonably stay out.
+    This also affects the activities check, because patterns stays empty.'
+  evidence:
+    receipt: rr-966e150d266b1f42fbc2
+  expected: приві́т
+  could_be_a_gate: 'no'
