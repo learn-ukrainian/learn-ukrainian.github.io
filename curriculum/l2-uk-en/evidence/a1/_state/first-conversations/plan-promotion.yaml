@@ -1,10 +1,10 @@
-attempt_id: a1-12-13527-first-conversations-a2
+attempt_id: b2
 harness: claude
-manifest_sha256: b2dc954d53a2feecdc4180f56ecf42baadb7198da4de5cfe983c126bbf9acd05
+manifest_sha256: 6bee7fe49b28993e43f26ca277120f953a00ed7bfee2577bd2e7b662cbc28847
 pack_sha256: 09386a627d4d6fc68e4929a023bc7137b2f78d34b6bbabe22e5688f87ec6f811
-promoted_at: '2026-12-02T01:05:22+00:00'
-promoted_plan_sha256: 0606fb4aa8c9dd2906a6bbc721c5ba2ebb2de4a1234f061fdd90be5de1e540d3
+promoted_at: '2026-12-02T14:16:05+00:00'
+promoted_plan_sha256: 1c9ab141605f444f7e01278a63b01e4a6dfbf11681580f8560d7ad91e0f77821
 review_access: full
-reviewed_plan_sha256: 0606fb4aa8c9dd2906a6bbc721c5ba2ebb2de4a1234f061fdd90be5de1e540d3
+reviewed_plan_sha256: 1c9ab141605f444f7e01278a63b01e4a6dfbf11681580f8560d7ad91e0f77821
 reviewer_family: anthropic
 reviewer_model: claude-opus-5-5
