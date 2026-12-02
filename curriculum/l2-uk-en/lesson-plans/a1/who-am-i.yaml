@@ -3,7 +3,7 @@ module: who-am-i
 level: a1
 sequence: 3
 slug: who-am-i
-version: '15.0'
+version: '16.0'
 title: Мене звати...
 subtitle: Names, occupations, origin, syllables and consonant contrasts
 focus: Introduce yourself and ask about identity in an adult or teen first meeting. Use English support
@@ -50,6 +50,8 @@ changelog:
 - '14.0 (2026-12-02): Ask names on a first meeting and keep the opening and closing turns within
   the bound recordings.'
 - '15.0 (2026-12-02): Give each recap listener an appropriate greeting and state the courtesy deferral.'
+- '16.0 (2026-12-02): Keep the printed name question in reception, use the same paired occupations
+  for all scored profiles, and recycle the yes and no replies in the badge check.'
 arc_ref:
   level: a1
   position: 3
@@ -268,14 +270,16 @@ lessons:
       - W-245
       - W-246
       - W-076
+      - W-062
+      - W-096
   steps:
   - id: s1
     kind: teach
     teach: Model a two-turn name exchange with T-205 and W-296. Teach «Як вас звати?» (W-298)
-      as a whole question for an unfamiliar adult. Model «Як тебе звати?» as an oral variant from
-      T-205 for a peer you are meeting for the first time in an informal setting. Keep the peer variant out of learner reading and copying because
-      its Б is acquired in the next module. Give the same English meaning for both questions and
-      use W-296 to answer each. Reuse the occupation model from lesson 1 with the two student labels.
+      as the receptionist's whole question. Use W-296 to answer it. In the informal example,
+      show two peers giving their names in turn with W-296. Compare a worked name reply with a
+      badge and choose the practised yes or no response. Reuse the lesson 1 occupation model
+      with the two student labels.
       For a reception card with a separate surname field, play V-218 and give the meaning of its
       fixed opening. Pair it with the modelled surname from T-213. Let the learner say the whole
       reply. Keep the opening by ear and out of the vocabulary tab and deck until Щ is acquired.
@@ -302,6 +306,8 @@ lessons:
       - W-245
       - W-246
       - W-076
+      - W-062
+      - W-096
     evidence: &id006
     - T-201
     - T-204
@@ -339,6 +345,8 @@ lessons:
       - W-245
       - W-246
       - W-076
+      - W-062
+      - W-096
     evidence: *id006
     practice:
     - a2
@@ -351,8 +359,8 @@ lessons:
     placement: inline
     focus: Match З, У, Х, ь and Г to the worked print cues before using them in acquired words.
       Rehearse both roles in the receptionist's name exchange with the printed question and a worked
-      reply. Give the profile's occupation using the model from lesson 1. Rehearse the peer question
-      as a whole spoken model when available. For the reception card with a surname field, replay
+      reply. Give the profile's occupation using the model from lesson 1. For the informal route,
+      rehearse giving the worked names in turn. For the reception card with a surname field, replay
       the recorded opening and append the worked surname aloud.
     targets:
     - W-226
@@ -364,8 +372,9 @@ lessons:
     type: quiz
     placement: workbook
     focus: Choose the printed occupation or name matching each adult profile. Decide whether to ask the
-      unfamiliar course partner's name or answer with your own name in two distinct situations.
-      Shuffle acquired-word choices and explain why each option fits or misses the context.
+      course participant's name as the receptionist or answer with your own name as the participant.
+      Use one matching and one mismatched badge to practise choosing yes or no after reading a name
+      reply. Shuffle acquired-word choices and explain why each option fits or misses the context.
     targets:
     - W-226
     - W-227
@@ -374,6 +383,8 @@ lessons:
     - W-001
     - W-002
     - W-091
+    - W-062
+    - W-096
     learner_reads: []
     options:
     - студент
@@ -383,6 +394,8 @@ lessons:
     - я
     - ти
     - Ніна
+    - ні
+    - так
   - id: a3
     type: quiz
     placement: inline
@@ -460,6 +473,8 @@ lessons:
       - W-226
       - W-227
       - W-296
+      - W-245
+      - W-246
   steps:
   - id: s1
     kind: teach
@@ -471,14 +486,11 @@ lessons:
       origin as a separate unscored English note.
       Use T-203 to mark the beats in both replies' country forms and compare them with the verified
       stress. Say each whole reply for its profile.
-      Offer masculine adult profiles as university instructors, engineers,
-      designers or journalists. For female personas, offer the doctor or student roles with
-      both masculine and feminine forms taught (W-245/W-246 and W-226/W-227). Play V-219
-      through V-222 with the matching pictures and English labels. Use V-223 separately for
-      listening recognition of an IT professional. Show only the picture and its English label.
-      Reuse the T-209 occupation reply. Each learner chooses a rehearsed role for their profile,
-      hears its whole job label and says it with the acquired first-person opening. Keep these five
-      recordings out of printed vocabulary and deck entries.
+      Offer the doctor and student roles for every profile, using the taught forms in W-245/W-246
+      and W-226/W-227. Reuse the T-209 occupation reply with the selected label and the acquired
+      first-person opening. Play V-219 through V-222 as examples of other occupation labels with
+      pictures and English labels. Use V-223 separately for listening recognition. Keep these
+      five recordings out of printed vocabulary and deck entries.
     introduces:
       letters: *id007
       grammar: &id008
@@ -494,6 +506,8 @@ lessons:
       - W-226
       - W-227
       - W-296
+      - W-245
+      - W-246
     evidence: &id009
     - T-203
     - S-201
@@ -557,10 +571,10 @@ lessons:
   - id: a3
     type: quiz
     placement: inline
-    focus: Play a recorded occupation for a masculine adult profile (V-219 through V-223).
-      Select its picture from at least two worked role cards, then replay the recording for
-      feedback. Shuffle the choices and label the pictures in English. Use V-223 only for
-      listening recognition. Practise the first-person reply with one of V-219 through V-222.
+    focus: Play one of the recorded occupation labels V-219 through V-223. Select its picture
+      from at least two worked role cards, then replay the recording for feedback. Shuffle the
+      choices and label the pictures in English. In the worked examples, learners may echo V-219
+      through V-222. Use V-223 only for listening recognition.
       Without playback, use the pictures as worked role examples without scoring.
     targets: []
     learner_reads: []
@@ -630,12 +644,9 @@ lessons:
       T-212, T-206 (lowercase «везти» per T-216) and T-211 (lowercase «голод» per T-215). Mark only the
       differing consonant and give a brief English meaning cue for each word. In T-212 use “I will give”
       for дам, the future form of дати. These are sound models. Then rehearse the acquired identity
-      words and recall the textbook's statement and question descriptions from position 2. Copy the given name and a decodable
-      occupation (from the paired doctor or student roles for any persona, including female
-      personas) into a blank course card from the visible word bank. For a masculine adult profile
-      choosing a recorded role rehearsed in lesson 3, put its English-labelled picture in the
-      occupation field and rehearse the Ukrainian reply aloud with the original model. Compare
-      each copied letter with its model.
+      words and recall the textbook's statement and question descriptions from position 2. Copy
+      the given name and the taught doctor or student label from the visible word bank into a
+      blank course card. Rehearse the reply and compare each copied letter with its model.
       Find the field labelled мова and select the English language-name card for the course support.
     introduces:
       letters: *id010
@@ -664,10 +675,6 @@ lessons:
     - T-205
     - S-202
     - V-201
-    - V-219
-    - V-220
-    - V-221
-    - V-222
     practice:
     - a1
     needs: []
@@ -724,10 +731,8 @@ lessons:
     type: match-up
     placement: inline
     focus: Match the chosen profile's name and occupation to the English fields on a blank
-      course card. Offer paired doctor and student roles for female personas. Offer the four
-      recorded roles rehearsed in lesson 3 for masculine profiles. Copy the given name and check
-      it letter for letter. Copy a practised printed role or place its matching picture for a
-      recorded role. Replay the model for a picture choice and rehearse the reply. Find the field
+      course card. Offer the doctor and student roles for every profile. Copy the given name
+      and the practised occupation from the model. Check each letter. Find the field
       marked мова and place the supplied English label for your course support language there.
     targets:
     - W-091
@@ -742,14 +747,6 @@ lessons:
   - evidence: V-201
     use: 'Lesson 4 s1: optional whole-video exposure to the first-meeting situation. Rehearse the taught turns
       with the visible cues.'
-  - evidence: V-219
-    use: Replay the university instructor role when chosen for the course card.
-  - evidence: V-220
-    use: Replay the engineer role when chosen for the course card.
-  - evidence: V-221
-    use: Replay the designer role when chosen for the course card.
-  - evidence: V-222
-    use: Replay the journalist role when chosen for the course card.
   practice:
     vocabulary: core
     stress: []
@@ -826,10 +823,6 @@ lessons:
     - V-215
     - V-216
     - V-218
-    - V-219
-    - V-220
-    - V-221
-    - V-222
     practice: []
     needs: []
     task:
@@ -839,16 +832,14 @@ lessons:
         an unfamiliar receptionist. Pick
         one of the worked course profiles. You may substitute your own given name and add your actual
         origin in English on a separate line.
-      instruction_en: Use the completed course card from lesson 4 as your cue (female personas use
-        the paired doctor or student roles with both gender forms taught; the four rehearsed
-        masculine roles pair strictly with masculine profiles). For a reception card with a separate
+      instruction_en: Use the completed course card from lesson 4 as your cue. Choose either the
+        doctor or the student role for your profile. For a reception card with a separate
         surname field, replay V-218 and echo the opening with the lesson 2 worked surname. Keep the surname
         rehearsal spoken and outside the print cards and scoring. Greet the receptionist with V-214
-        or the peer with the acquired printed greeting W-074. Then ask the person's name. Use the
-        printed question for the receptionist or choose the peer
-        exchange if you can recall its spoken question. Read the scripted reply, then use your profile
-        to give your name and occupation. For a masculine profile using one of the recorded roles, use
-        its picture cue and say the role aloud. Replay its model if helpful. Use the Canada or Argentina
+        or the peer with the acquired printed greeting W-074. At reception, read the worked
+        question as the receptionist and answer it with your profile as the participant. With a
+        peer, read their worked name reply, then give your own name. Give your occupation from
+        your profile. Use the Canada or Argentina
         cue from the matching lesson 3 profile to say the practised origin reply. Keep any personal English
         origin entry as an unscored note. Use the formal farewell from V-215 with the receptionist or
         the informal farewell from V-216 with the peer.
@@ -857,7 +848,8 @@ lessons:
       response_mode: spoken
       success_criteria_en:
       - The greeting fits the listener.
-      - The name question fits the listener. The name and occupation in your reply match your profile.
+      - You answer the receptionist's question or give your name after your peer. The name and
+        occupation in your reply match your profile.
       - The origin reply matches the selected Canada or Argentina example and uses the practised stress.
       - The farewell fits the listener.
       learner_reads: []
@@ -874,14 +866,6 @@ lessons:
     use: Optional replay of the informal farewell before the peer exchange.
   - evidence: V-218
     use: Replay the fixed surname opening for spoken rehearsal from the worked reception card.
-  - evidence: V-219
-    use: Optional university instructor model before the scored exchange.
-  - evidence: V-220
-    use: Optional engineer model before the scored exchange.
-  - evidence: V-221
-    use: Optional designer model before the scored exchange.
-  - evidence: V-222
-    use: Optional journalist model before the scored exchange.
   practice:
     vocabulary: core
     stress: []

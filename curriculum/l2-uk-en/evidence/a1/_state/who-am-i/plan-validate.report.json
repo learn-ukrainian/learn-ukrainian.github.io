@@ -162,7 +162,7 @@
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/who-am-i.yaml": "8163a6ebe38428e7a3ef1a72429b332f8dedfbbc3bd83f6afc360b49942b3b33",
     "curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml": "5bc4cc36b705e7cc64e9b75ec7a7a03bfe8439f1feb235a59cc5533466a9c732",
     "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "020091b402f4c45aa92da0a7f44a3b71d93c694f1bf4f48a544092fff2723cf2",
-    "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "18925d3b91a88dae2bf8db56c00a006cc311035af6ded8e5b0100a4cb75e79f4",
+    "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "76a5d1dd020bdf486da75629986418ae9fa15841e08774c4631f0ae0702ad241",
     "docs/epics/fresh-build-a1-arc.md": "6a228971fde445f8844d8121f57f287d41abcc8ae4094e7e3e22cf62c7e30335",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "76b37333253ba1519ff19a6384b1ae4c065292bf64066b463cbe0ace45d06222",
@@ -228,7 +228,7 @@
     {
       "code": "earlier_core_not_recycled",
       "lesson": null,
-      "message": "11 of 19 core records of earlier positions appear in no recycled list of this module: W-062 'ні' (position 2), W-200 'вечір' (position 2), W-220 'ніч' (position 2), W-236 'добре' (position 2), W-237 'ранок' (position 2), W-288 'Доброго ранку!' (position 2), W-289 'Добрий вечір!' (position 2), W-291 'Будь ласка!' (position 2), W-292 'Дякую!' (position 2), W-293 'Вибачте!' (position 2), W-295 'Вітаю!' (position 2) (#9487 C6)",
+      "message": "10 of 19 core records of earlier positions appear in no recycled list of this module: W-200 'вечір' (position 2), W-220 'ніч' (position 2), W-236 'добре' (position 2), W-237 'ранок' (position 2), W-288 'Доброго ранку!' (position 2), W-289 'Добрий вечір!' (position 2), W-291 'Будь ласка!' (position 2), W-292 'Дякую!' (position 2), W-293 'Вибачте!' (position 2), W-295 'Вітаю!' (position 2) (#9487 C6)",
       "step": null
     }
   ],

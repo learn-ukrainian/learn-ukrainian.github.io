@@ -1,0 +1,98 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-13-13527-cont-03
+  attempt_id: b7
+  manifest_sha256: 09dc06a874be7385d486e2bbc701b2dfc0787a70b6fd9aa1548f37172b36506a
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "98e8b543b097f77e8daf290232fe6ad7929472ac66e76aad73045923d4e9b62f"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-2
+  - F-3
+  activities:
+  - F-1
+  evidence_fit: clean
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 2
+    step: s1
+    quote: Model «Як тебе звати?» as an oral variant from
+  - lesson: 5
+    step: s1
+    quote: exchange if you can recall its spoken question.
+  dimension: evidence_gap
+  severity: MAJOR
+  claim: Lesson 2 teaches the peer question «Як тебе звати?» only as an oral variant.
+    Its only cited model is T-205, which is printed textbook text, and the plan keeps
+    it out of learner print because Б comes at position 4. The pack binds no recording
+    of the question (V-201 explicitly claims no word-level models), so the learner
+    never hears or sees a model. That breaks arc r4's rule that oral chunks before
+    decoding must be supported. Lesson 2 a1 also hedges with 'when available'. The
+    recap's peer branch then depends on recalling a question the learner never received,
+    while its criterion 'The name question fits the listener' scores that choice.
+    A learner who falls back on «Як вас звати?» with a peer they greeted with Привіт
+    and leave with Бувай fails the criterion by design. Lesson 2 a2 adds to the confusion
+    by treating an unfamiliar course partner as a вас addressee. This also touches
+    sequencing. The catalogue lists free-audio candidates for introductions mapped
+    to who-am-i (ULP 1-03 'How to Introduce Yourself in Ukrainian', id 342; FMU 1-21,
+    id 436). The pack builder should bind a timed recording of the peer question,
+    or the plan should drop the peer question from the recap's scored path.
+  evidence:
+    receipt: rr-9afafccf38bb8f38862c
+  could_be_a_gate: yes — any spoken-only chunk a plan step names for rehearsal must
+    have a bound V- record whose models.words lists its formula id
+- id: F-2
+  status: active
+  locations:
+  - lesson: 3
+    step: s1
+    quote: For female personas, offer the doctor or student roles with
+  dimension: learner_fit
+  severity: MINOR
+  claim: Female personas get only two occupation choices (лікарка, студентка), while
+    masculine profiles also get the university instructor, engineer, designer and
+    journalist roles plus listening recognition of the IT professional. In an adult
+    first-meeting module, this sends a female learner the message that the professional
+    roles are male. The feminine counterparts викладачка, інженерка, дизайнерка and
+    журналістка are attested marker-free in VESUM. Arc r6 (a) assigns викладачка to
+    position 3. The bound publisher clips V-219 to V-222 come from files whose names
+    pair the masculine and feminine labels (for example 51_vykladach_vykladachka.mp3),
+    but each segment is cut to the masculine form only. Binding the feminine segments
+    as ear-only models, under the same rules as the masculine ones, would remove the
+    asymmetry without adding printed vocabulary. This is a pack-builder task.
+  evidence:
+    receipt: rr-3caaa283eb996796e150
+  could_be_a_gate: 'no'
+- id: F-3
+  status: active
+  locations:
+  - lesson: 5
+    quote: Defer the additional courtesy formulas here.
+  dimension: learner_fit
+  severity: MINOR
+  claim: 'The deferral explains why the courtesy formulas from position 2 are not
+    recycled: unacquired letters and recordings bound elsewhere. It does not cover
+    the polar particle ні (W-062). ні is fully decodable at position 3, is attested
+    marker-free (VESUM part), and is natural in an identity exchange, for example
+    a ''no, I am a doctor'' correction turn after a wrong guess about someone''s occupation.
+    Its pair так is recycled only in lesson 1. A short yes/no identity check in lesson
+    2 or 3, or in the recap, would bring back a high-frequency position 2 item the
+    learner is otherwise likely to forget before position 6.'
+  evidence:
+    receipt: rr-3caaa283eb996796e150
+  could_be_a_gate: 'no'
