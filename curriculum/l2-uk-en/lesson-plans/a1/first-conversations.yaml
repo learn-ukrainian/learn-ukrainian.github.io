@@ -3,7 +3,7 @@ module: first-conversations
 level: a1
 sequence: 6
 slug: first-conversations
-version: '11.0'
+version: '12.0'
 title: Дуже приємно!
 subtitle: Purposeful first conversations and appropriate endings
 focus: Sustain a scaffolded 4-6-turn conversation with greetings, Добраніч, personal data, family and
@@ -12,6 +12,7 @@ focus: Sustain a scaffolded 4-6-turn conversation with greetings, Добрані
 objectives:
 - Sustain and adapt a scaffolded four-to-six-turn exchange in formal and informal contexts.
 - Combine acquired identity, family and belonging labels with sourced status and courtesy chunks.
+- Recognise the pitch movement in the recorded formal name question.
 - Compare stressed and unstressed е and и, then read and write a supported short message.
 connects_to:
 - checkpoint-first-contact
@@ -46,6 +47,8 @@ changelog:
   so it tests discrimination beyond the four taught examples (F-1), and populate L1
   practice.stress with W-202, W-206, W-074 and W-226 (F-2).'
 - '11.0 (2026-12-02): Remove the final vowel from L1 a1 and retire W-259 from recycled practice.'
+- '12.0 (2026-12-02): Assess question intonation from the recorded formal name question. Use print
+  stress cues for transfer words without a bound recording.'
 arc_ref:
   level: a1
   position: 6
@@ -55,9 +58,10 @@ evidence_ref:
 lessons:
 - n: 1
   slug: a-formal-first-conversation
-  title: A formal first meeting and vowel stress
+  title: A formal first meeting, vowel stress and question intonation
   kind: teach
-  job: Sustain a supported formal first meeting and distinguish stressed from unstressed е and и.
+  job: Sustain a supported formal first meeting, distinguish stressed from unstressed е and и, and
+    recognise the pitch movement in the recorded formal name question.
   rationale: The learner now decodes the full alphabet, so print supports a whole exchange. The two vowel
     families are heard in familiar words rather than taught as a spelling algorithm. English explains
     the task and the source-grounded model. Spoken rehearsal precedes supported print. New words are chosen
@@ -116,7 +120,9 @@ lessons:
     teach: Compare the stressed «е» in «день» with the unstressed «е» in «сестра». Hear both occurrences
       of «и» in «дитина» and point to the second as the stronger beat. Pair the source recordings with marked
       print, then explain the vowel tendencies from T-501 while keeping Ukrainian spelling unchanged.
-      Hear the familiar formal name question and the start of the reply. Show a worked formal greeting,
+      Play the familiar formal name question (V-506). Replay it with a simple line that follows
+      the speaker's early lift and lower ending. Present the line as a guide to this recording.
+      Play the start of the reply (V-507). Show a worked formal greeting,
       name, origin and close using the complete name and origin chunks from position 3. Model the
       formal check-in «Як ви?» with W-279 and W-007.
       Rehearse the brief responses paired with thanks (W-292) and the pleasant-meeting formula with the appropriate turns.
@@ -193,6 +199,7 @@ lessons:
     evidence: *id003
     practice:
     - a2
+    - a3
     needs: []
   consolidation:
   - a2
@@ -204,10 +211,10 @@ lessons:
       unavailable) and sort highlighted non-final vowel occurrences into clear stressed vowels
       versus approximated unstressed vowels (T-501), combining the worked items—stressed «е» in
       «день», unstressed «е» in «сестра», unstressed first «и» and stressed second «и» in
-      «дитина»—with acquired transfer items not labelled in s1—unstressed first «е» in «мене» (V-507, W-296),
-      unstressed «и» in «привіт» (W-074) and stressed «е» in
-      «студент» (W-226), avoiding word endings per T-501 so neither recall nor syllable count
-      gives away the key. Explain each vowel's pronunciation tendency in the key while keeping
+      «дитина»—with the unstressed first «е» in «мене» (V-507, W-296) as listening transfer. Avoid
+      word endings per T-501 so syllable count does not give away the key. Use verified print stress
+      cues for a separate text application with «привіт» (W-074) and «студент» (W-226). Explain
+      each vowel's pronunciation tendency in the key while keeping
       spelling unchanged. After the check, hear the name question and rehearse a reply opening
       from the model card. Rehearse the exchange from the same card if playback is unavailable.
     targets:
@@ -235,9 +242,22 @@ lessons:
     - W-074
     - W-292
     learner_reads: []
+  - id: a3
+    type: quiz
+    placement: inline
+    focus: Play V-506 again without the worked pitch line. Choose between two unlabelled lines for the
+      same question. One shows the early lift and lower ending heard in V-506. The other shows a lift
+      at the end. Score the match to that recording. Give feedback by replaying the recording with
+      the correct line. If playback is unavailable, show the worked line as an unscored preview.
+    targets:
+    - W-298
+    learner_reads: []
+    options: []
   videos:
   - evidence: V-501
     use: Listen for familiar greetings, then practise a first meeting with the worked dialogue.
+  - evidence: V-506
+    use: Model the formal name question's pitch movement and replay it for the listening quiz.
   practice:
     vocabulary: core
     stress:
