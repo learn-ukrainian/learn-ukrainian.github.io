@@ -559,7 +559,7 @@ def scrape_category(
     create: bool = False,
 ) -> int:
     """Scrape one Wikisource folk category to JSONL, optionally replacing DB rows."""
-    if ingest and db_path is None and db_role != "active":  # refuse before scraping, not after
+    if ingest and not dry_run and db_path is None and db_role != "active":  # refuse before scraping, not after
         raise ValueError(f"refusing to write the Sources store: --db-role {db_role} requires explicit --db")
     output_path = _folk_output_path(category)
     worklist = build_worklist(category, skip_titles_file=skip_titles_file, limit=limit)

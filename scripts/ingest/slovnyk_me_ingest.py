@@ -659,7 +659,7 @@ def ingest_cache(
     copy first, deleted only as the last step after the commit and every report
     read, and kept, with its path, if any step fails.
     """
-    if db_path is None and db_role != "active":
+    if not dry_run and db_path is None and db_role != "active":  # a dry run selects no store
         raise ValueError(f"refusing to write the Sources store: --db-role {db_role} requires explicit --db")
     entries, misses, report = read_cache(cache_dir, words=words, dictionaries=dictionaries)
     if dry_run:

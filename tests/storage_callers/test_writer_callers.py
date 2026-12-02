@@ -121,6 +121,13 @@ def test_live_writer_connection_closes_before_lock_release(tmp_path, monkeypatch
         assert connection.execute("SELECT value FROM proof").fetchall() == [("committed",)]
 
 
+def _esum_cli(module, role, inputs):
+    """The ESUM CLI checks its input file before loading, so the census needs one that exists."""
+    jsonl = inputs / "e.jsonl"
+    jsonl.write_text("", encoding="utf-8")
+    return module.main(["--jsonl", str(jsonl), "--db-role", role])
+
+
 # Every script that builds ``ExplicitStoreWriteTarget`` with a ``None`` fallback (#13614), one entry per
 # call site: (module, how to call it with no explicit store for ``role``, input directory ``t``).
 EXPLICIT_TARGET_SITES = {
@@ -137,6 +144,7 @@ EXPLICIT_TARGET_SITES = {
     "dictionary_ingest": ("scripts.ingest.dictionary_ingest",
                           lambda m, r, t: m.ingest(Adapter(), t / "in.txt", None, dry_run=False, force=False, db_role=r)),
     "esum_load": ("scripts.ingest.esum_load", lambda m, r, t: m.load_esum(t / "e.jsonl", None, db_role=r)),
+    "esum_load_cli": ("scripts.ingest.esum_load", lambda m, r, t: _esum_cli(m, r, t)),
     "goroh_etymology": ("scripts.ingest.goroh_etymology_ingest",
                         lambda m, r, t: m.ingest_goroh_etymology(None, [], refresh=False, dry_run=False, sleep_s=0,
                                                                  user_agent="test", timeout=1, max_text_chars=1,

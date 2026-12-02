@@ -178,7 +178,7 @@ def main(argv: list[str] | None = None) -> int:
     if not args.jsonl.exists():
         print(f"JSONL file not found: {args.jsonl}", file=sys.stderr)
         return 1
-    if not args.db.exists():
+    if args.db is not None and not args.db.exists():  # an omitted --db is selected (or refused) by load_esum
         print(f"SQLite DB not found: {args.db}", file=sys.stderr)
         return 1
     if not MIGRATION.exists():
