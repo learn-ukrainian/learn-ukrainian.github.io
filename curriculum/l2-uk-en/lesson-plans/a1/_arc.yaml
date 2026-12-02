@@ -2,7 +2,7 @@ arc_schema: 1
 level: a1
 source:
   path: docs/epics/fresh-build-a1-arc.md
-  sha256: e1d342f2dcbd026d0e4e3c71086c7525610d27c5d72e394c3a03a47fa4ce410b
+  sha256: df63865db33e6734f0262c27ea75e30ef2c6e686f8e9fb2b0057ff01c373b139
 est_lessons_total: 162
 positions:
 - position: 1
@@ -20,7 +20,7 @@ positions:
   slug: sounds-letters-and-hello
   est_lessons: 5
   job: Greet and take a first spoken turn; connect useful words with letters and supported writing
-  inventory_text: '**12 letters**: А Е И І О М Н В П Р Т Я; hear word stress in recorded speech (`:586`); preview descriptions of statement, question and exclamation contours without scoring (`:596`, §13)'
+  inventory_text: 'Unscored full printed alphabet reference (§13); **12 letters**: А Е И І О М Н В П Р Т Я; hear word stress in recorded speech (`:586`); preview descriptions of statement, question and exclamation contours without scoring (`:596`, §13)'
   phase: A1.1
   skills_text: Li, S, W (supported copying)
   skills:
@@ -93,7 +93,7 @@ positions:
   slug: reading-ukrainian
   est_lessons: 5
   job: Complete the alphabet through useful labels and short exchanges; decode unfamiliar combinations of taught letters
-  inventory_text: '**7 letters**: Ґ Ж Ч Ш Щ Ц Ф; дж and дз; complete voiced/voiceless base-pair families ґ–к, ж–ш, дж–ч, дз–ц; alphabet order and letter names; capital/small letters and recognising handwritten letters (`:571-572`)'
+  inventory_text: '**7 letters**: Ґ Ж Ч Ш Щ Ц Ф; дж and дз; complete voiced/voiceless base-pair families ґ–к, ж–ш, дж–ч, дз–ц; alphabet order, first letter-name instruction and first modelled handwritten forms (`:571-572`, §13)'
   phase: A1.1
   skills_text: Li, S, R, W (match printed/handwritten capitals and small letters; use capitals in Київ/київський and Україна/українець; complete writing own and other names/surnames; copy familiar labels; `:343-344`, `:362-365`)
   skills:
