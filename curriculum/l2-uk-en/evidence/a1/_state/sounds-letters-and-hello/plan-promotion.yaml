@@ -1,10 +1,10 @@
-attempt_id: cto-87f6-a1clean7-sounds-letters-and-hello-a3
+attempt_id: b8
 harness: claude
-manifest_sha256: ee797e7cba47c121dda63744f82b26e290b0a535b468fe6f87457e4f4557a2e5
+manifest_sha256: 31a52da71844d31115e732762eee3622b763b9d9d522b4f8b3fae60193ae73b9
 pack_sha256: ebda26e99d6d4784b35b00c70b8e70a16221083db71cfa1024759031a834270d
-promoted_at: '2026-12-01T12:06:23+00:00'
-promoted_plan_sha256: 02e6ad53a2daada878da69e13e25439cde479e84d2bd530baf9f2025e3a2163f
+promoted_at: '2026-12-02T11:36:29+00:00'
+promoted_plan_sha256: 7912c8d9af1127d19f0e8392aba3094acb794bf8610d96ca219e8f73ab0d1dec
 review_access: full
-reviewed_plan_sha256: 02e6ad53a2daada878da69e13e25439cde479e84d2bd530baf9f2025e3a2163f
+reviewed_plan_sha256: 7912c8d9af1127d19f0e8392aba3094acb794bf8610d96ca219e8f73ab0d1dec
 reviewer_family: anthropic
 reviewer_model: claude-opus-5-5

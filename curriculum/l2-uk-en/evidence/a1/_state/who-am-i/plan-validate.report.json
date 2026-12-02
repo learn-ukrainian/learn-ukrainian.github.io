@@ -157,13 +157,13 @@
     "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "8f8f8f97747901c54e029efd32fe6ca4e95b698a5893ea1d1c00decf597db92d",
     "curriculum/l2-uk-en/evidence/a1/who-am-i.yaml": "f53acd73d7ad5613b08b60f59a23e0097326ea59594a71a6ccbacbdc04ac7993",
     "curriculum/l2-uk-en/evidence/a1/who-am-i.yaml.lock": "f4504c5fe54ca9562e8b676222862e9215d4a7f556689f2ab9885073d7cfc8ca",
-    "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "ff1a22c4572d5a0b1668641c5c31c3e5e1fb63b899e7e6cde7a6a3a533a27457",
+    "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "9257cd528e39cfe258aa7420615b3f056455f4cb0cd1ecfd6eee0d284e0fe54a",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
-    "curriculum/l2-uk-en/lesson-plans/a1/_scope/who-am-i.yaml": "47d21932d8a15c8938f7079bb344c0376c9ef3eb8f01d9bb61feca16fb98da64",
-    "curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml": "7fff0950d868daf93fe15d89b0ff10dd7b4f8f4bea71ab45f76e415d8a275002",
-    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "02e6ad53a2daada878da69e13e25439cde479e84d2bd530baf9f2025e3a2163f",
-    "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "f9c1ec69b97d4c42b741b7bc68051de436ce0646cda9b5c9937c79b986b9b021",
-    "docs/epics/fresh-build-a1-arc.md": "98fe11dfd67f439bd51f2f82183aa351ab5c6cfdb85006101da69865fbdb8454",
+    "curriculum/l2-uk-en/lesson-plans/a1/_scope/who-am-i.yaml": "746895a9f39077e9be7c9653c2652efa5e449000ed38a60364038e4000294350",
+    "curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml": "4596ace245bc0ad6d4464a51e185c6666eeaae45cddc3ae6d77d74241b60db9f",
+    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "7912c8d9af1127d19f0e8392aba3094acb794bf8610d96ca219e8f73ab0d1dec",
+    "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "16b1d3f14d792ecb4e45b8e50035bbed1e7f3e2b4d71c384250044b540addf6e",
+    "docs/epics/fresh-build-a1-arc.md": "df63865db33e6734f0262c27ea75e30ef2c6e686f8e9fb2b0057ff01c373b139",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "76b37333253ba1519ff19a6384b1ae4c065292bf64066b463cbe0ace45d06222",
     "schemas/arc.schema.json": "af1c1ee66c1e58fda00c975663fe409ad1e2b6033b699c916f36b23fdd5d75b2",
@@ -194,12 +194,6 @@
       "step": null
     },
     {
-      "code": "pending_promotion",
-      "lesson": null,
-      "message": "evidence_ref.sha256 is 956c167d8c7fe6ce2d2b133eeefbe27f8866f91386aff6b3d199cf633e349946 and the provisional pack's sha256 is f53acd73d7ad5613b08b60f59a23e0097326ea59594a71a6ccbacbdc04ac7993; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
-      "step": null
-    },
-    {
       "code": "token_unresolved",
       "lesson": 2,
       "message": "step s1 teach text quotes 'як', spelled with letters lesson 2 has taught and one vowel, and matching only word records outside its allowed set; it may be a syllable the plan teaches rather than that word, so a person confirms these (gate M3)",
@@ -214,7 +208,7 @@
     {
       "code": "mechanical_rule_not_checked",
       "lesson": null,
-      "message": "gate M5 was not checked: core word records carry no CEFR level: W-091, W-093, W-195, W-259, W-296, W-297, W-298, W-312",
+      "message": "gate M5 was not checked: core word records carry no CEFR level: W-091, W-093, W-195, W-296, W-297, W-298, W-312",
       "step": null
     }
   ],
@@ -240,7 +234,7 @@
     {
       "code": "earlier_core_not_recycled",
       "lesson": null,
-      "message": "12 of 20 core records of earlier positions appear in no recycled list of this module: W-062 'ні' (position 2), W-200 'вечір' (position 2), W-220 'ніч' (position 2), W-236 'добре' (position 2), W-237 'ранок' (position 2), W-274 'па-па' (position 2), W-288 'Доброго ранку!' (position 2), W-289 'Добрий вечір!' (position 2), W-291 'Будь ласка!' (position 2), W-292 'Дякую!' (position 2), W-293 'Вибачте!' (position 2), W-295 'Вітаю!' (position 2) (#9487 C6)",
+      "message": "11 of 19 core records of earlier positions appear in no recycled list of this module: W-062 'ні' (position 2), W-200 'вечір' (position 2), W-220 'ніч' (position 2), W-236 'добре' (position 2), W-237 'ранок' (position 2), W-288 'Доброго ранку!' (position 2), W-289 'Добрий вечір!' (position 2), W-291 'Будь ласка!' (position 2), W-292 'Дякую!' (position 2), W-293 'Вибачте!' (position 2), W-295 'Вітаю!' (position 2) (#9487 C6)",
       "step": null
     },
     {
@@ -253,12 +247,6 @@
       "code": "a1_reference_word_missing",
       "lesson": 3,
       "message": "C29: W-261 дизайнер: absent from the A1 reference inventory; teaching replacements: авокадо, авто, автор (#9582; enforcement=advisory)",
-      "step": "s1"
-    },
-    {
-      "code": "a1_reference_word_missing",
-      "lesson": 3,
-      "message": "C29: W-259 айтівець: absent from the A1 reference inventory; teaching replacements: авокадо, авто, автор (#9582; enforcement=advisory)",
       "step": "s1"
     }
   ],
