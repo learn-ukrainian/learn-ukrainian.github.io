@@ -1,10 +1,10 @@
-attempt_id: a1-10-13527-things-have-gender-a2
+attempt_id: a1-12-13527-things-have-gender-a2
 harness: claude
-manifest_sha256: 0c58ca4cbc5f49d119d016946da6bfeae83b944c68bd9b7c41a9692f4bf7e2eb
+manifest_sha256: 4561e2f74fd56123009654643e79e72acf1fc84ef9521234561de3fe03d77ae2
 pack_sha256: 7725676a7bddfad0d9da6a1fc42b9c7f5274f1b32bb9fc345b800ebd0fe06f47
-promoted_at: '2026-12-01T22:02:56+00:00'
-promoted_plan_sha256: 9d8712559959de9a943c275222f791730cb9188b9164918d31bcd27c41738956
+promoted_at: '2026-12-02T01:07:57+00:00'
+promoted_plan_sha256: 7954d6eb16c19d9d1d40df353c6b712b2dc85269a795a57fc6e897f3eed28431
 review_access: full
-reviewed_plan_sha256: 9d8712559959de9a943c275222f791730cb9188b9164918d31bcd27c41738956
+reviewed_plan_sha256: 7954d6eb16c19d9d1d40df353c6b712b2dc85269a795a57fc6e897f3eed28431
 reviewer_family: anthropic
 reviewer_model: claude-opus-5-5

@@ -1,0 +1,63 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-12-13527-things-have-gender-a2"
+  attempt_id: "a1-12-13527-things-have-gender-a2"
+  manifest_sha256: "4561e2f74fd56123009654643e79e72acf1fc84ef9521234561de3fe03d77ae2"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "claude-opus-5-5"
+  harness: "claude-code"
+  family: "anthropic"
+  prompt_sha256: "4384b41c734f2b961c5306abe3036963638a9899bacb2f684e2e9bb672bb5252"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  # quoted_forms: verify_words receipt rr-e0d6db322ee6e438e5e7 — 48/48 found, marker-free in the lesson sense:
+  # all 22 position-8 nouns with the plan's gender, двері = noun:inanim:p:v_naz:ns (plural-only),
+  # all 15 agreeing possessive forms, його/її as adj:...:nv:pron:pos, мама/тато/сестра/дитина/кіт, Рід іменників.
+  # Russian shadow: check_russian_shadow гаманець rr-ddf50094747e61b86132, ноутбук rr-2b49459b5ed0c7d94abf — no match.
+  quoted_forms: clean
+  sequencing:
+    - F-1
+  sizing: clean
+  # CEFR: query_cefr_level тато rr-81f54e267bae35bfdd1c (A1); студентка rr-24a30c3a82239db692e6 (A1).
+  # The A2 core nouns (книга, рюкзак, ноутбук, гаманець) are assigned to position 8 by the accepted arc r6 (a)/(g).
+  inventory:
+    - F-2
+  activities: clean
+  evidence_fit:
+    - F-3
+  standard_and_ulp: clean
+findings:
+  - id: F-1
+    status: active
+    locations:
+      - { lesson: 2, step: "s1", quote: "«мій тато»" }
+    dimension: learner_fit
+    severity: MINOR
+    claim: "Lesson 1's rationale says an ending is only a clue and not a reliable rule. However, every singular noun in Lesson 1 follows the ending clue, so nothing shows the clue failing. Lesson 2 s1 then brings back «мій тато». VESUM (verify_words, rr-e0d6db322ee6e438e5e7) tags тато masculine (noun:anim:m:v_naz) even though it ends in -о, which the Lesson 1 clue links to neuter. The step names «дитина» as its proof that grammatical class belongs to the noun but does not name тато. Learners who have just been taught the -о clue are likely to produce *моє тато. The plan should tell the writer to present тато explicitly as the -о masculine case that shows why the source record, not the ending, settles the gender."
+    evidence: { receipt: "rr-e0d6db322ee6e438e5e7" }
+    could_be_a_gate: "no"
+  - id: F-2
+    status: active
+    locations:
+      - { lesson: 4, activity: "a3", quote: "named owner on each card" }
+    dimension: learner_fit
+    severity: MINOR
+    claim: "His and her labels need a clearly male or female owner. The owner cards in Lesson 4 and the recap draw their recycled owners only from position-4 family nouns. Position-3 person nouns are A1 core (query_cefr_level студентка, rr-24a30c3a82239db692e6: A1) and are among the earlier records this module never recycles. Examples are студент/студентка and викладач, which fit a shared study space. They would make natural owner cards here (for example, a student's laptop labelled його or її) and would revive vocabulary at risk of being forgotten. This also touches the activities check."
+    evidence: { receipt: "rr-24a30c3a82239db692e6" }
+    could_be_a_gate: "no"
+  - id: F-3
+    status: active
+    locations:
+      - { lesson: 1, quote: "Listen for familiar object names" }
+    dimension: evidence_use
+    severity: MINOR
+    claim: "The use line for V-701 tells learners to listen for familiar object names, and Lesson 4 reuses it to 'Revisit familiar object names'. The only record found is the catalogue entry, which identifies the video only as 'Gender of Ukrainian Nouns' (search_resources, rr-da240d84361e2a33c410). The pack also records that no words are modelled for V-701 (models.words: []). Nothing confirms that the video says this lesson's object nouns. The use line should describe general listening for gender, or the pack should verify the word segments."
+    unsupported_by_source:
+      searches:
+        - { receipt: "rr-da240d84361e2a33c410", outcome: "hits_but_no_support" }
+    could_be_a_gate: "yes — compare words named in a video's use line against the pack's models.words for that video"
