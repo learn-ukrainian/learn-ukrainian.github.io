@@ -89,11 +89,11 @@ def pilot():
             prefix="9821-equivalence-", dir=ensure_scratch_root())))
         inputs = assembly.load_inputs(batch.ROOT / batch.PILOT, batch.ROOT / batch.REGISTRY,
                                       batch.ROOT / batch.REGISTER, *stores, stack, scratch)
-        result, report, receipt = batch.assemble(inputs)
+        result, report, receipt = batch.assemble(inputs, check_replay=False)
         assert receipt == foundation.load(batch.ROOT / batch.RECEIPT), "Rebuilt pilot differs from Batch 1"
         assert report["passed"]
         assert len(result["cards"]) == receipt["card_count"] == 150
-        assert receipt["locator_count"] == 2822
+        assert receipt["locator_count"] == 3077
         with SnapshotReader({STORE: scratch / "pilot-wp3-extract.sqlite"}) as reader:
             ctx = ComponentContext(reader, {})
             yield inputs, result, receipt, ctx

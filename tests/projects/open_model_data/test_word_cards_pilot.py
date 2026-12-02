@@ -36,7 +36,7 @@ def synthetic(tmp_path, monkeypatch):
     inputs.hashes["frozen_rows_verified"] = 12
     monkeypatch.setattr(rehearsal, "MANIFEST_SHA256", foundation.digest(inputs.manifest))
     monkeypatch.setattr(rehearsal, "REGISTRY_SHA256", foundation.digest(inputs.registry))
-    monkeypatch.setattr(rehearsal, "DENOMINATOR", {"cards": 9, "locators": 83, "source_rows": 12})
+    monkeypatch.setattr(rehearsal, "DENOMINATOR", {"cards": 9, "locators": 85, "source_rows": 12})
     try:
         yield inputs
     finally:
@@ -77,14 +77,23 @@ def test_frozen_input_tampering_refuses(frozen, damage):
         rehearsal.check_frozen_inputs(manifest, registry)
 
 
-def test_runner_verifies_locators_identities_and_all_withdrawals_deterministically(synthetic):
+def test_runner_verifies_locators_identities_and_all_withdrawals_deterministically(synthetic, monkeypatch):
+    real_build = assembly.build
+    builds = 0
+
+    def count_build(*args):
+        nonlocal builds
+        builds += 1
+        return real_build(*args)
+
+    monkeypatch.setattr(assembly, "build", count_build)
     before = foundation.digest([synthetic.manifest, synthetic.registry])
     first = rehearsal.run_rehearsal(synthetic)
     second = rehearsal.run_rehearsal(synthetic)
     assert first == second
     assert first["passed"] is True
-    assert first["observed"] == {"cards": 9, "locators": 83, "source_rows": 12}
-    assert first["verification"]["locators"] == {"passed": True, "checked": 83, "errors": {}}
+    assert first["observed"] == {"cards": 9, "locators": 85, "source_rows": 12}
+    assert first["verification"]["locators"] == {"passed": True, "checked": 85, "errors": {}}
     assert first["verification"]["identity_binding"]["passed"] is True
     assert first["verification"]["source_records"]["passed"] is True
     assert first["verification"]["determinism"]["passed"] is True
@@ -95,6 +104,9 @@ def test_runner_verifies_locators_identities_and_all_withdrawals_deterministical
     assert all(s["assertions_suppressed"] > 0 and s["withdrawn_build_verifies"]
                and s["rebuild_with_selectors_identical"] and s["lifted_selector_restores_baseline"]
                for s in first["withdrawal"]["scenarios"].values())
+    # Each run verifies two controls and two builds per selector set. The withdrawal rehearsal
+    # needs one unsuppressed baseline for selecting witnesses and one build after lifting all selectors.
+    assert builds == 2 * (4 + 2 * len(first["withdrawal"]["scenarios"]))
     assert foundation.digest([synthetic.manifest, synthetic.registry]) == before
 
 

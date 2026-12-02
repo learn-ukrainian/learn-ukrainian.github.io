@@ -202,7 +202,7 @@ def _outcome_shown(outcome: str, record: dict[str, Any]) -> bool:
 
         tool = record.get("tool", "")
         result_text = record.get("result", "")
-        facts = classify_outcome(tool, call_status or "ok", result_text)
+        facts = classify_outcome(tool, call_status or "ok", result_text, arguments=record.get("arguments") or {})
 
     if outcome == "error":
         return call_status == "error" or facts.get("status") == "error"
@@ -213,7 +213,9 @@ def _outcome_shown(outcome: str, record: dict[str, Any]) -> bool:
     if facts.get("unavailable"):
         return False
     if outcome == "no_hits":
-        return facts.get("hits") == 0
+        from scripts.review.receipts.outcomes import unattested_filtered_miss
+
+        return facts.get("hits") == 0 and not unattested_filtered_miss(record)
     if outcome == "hits_but_no_support":
         return (facts.get("hits") or 0) > 0
     return False
