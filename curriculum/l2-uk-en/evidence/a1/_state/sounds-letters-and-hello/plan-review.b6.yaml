@@ -1,0 +1,74 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-13-13527-cont-02
+  attempt_id: b6
+  manifest_sha256: d3242eb9671160cd9401bfbbceb7390716f1dca5007b8808d1bfffbc23581526
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "85fde6f0221291cb83246fe36b71e573c4b42ac10cf2661f19261b30adf68608"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities:
+  - F-1
+  - F-2
+  evidence_fit: clean
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 4
+    activity: a4
+    quote: Use English cue cards to order three turns while borrowing a pen.
+  dimension: activity
+  severity: MINOR
+  claim: The scored operation in lesson 4 a4 is ordering English cue cards (interrupt,
+    request, thank). That sequence follows from English discourse logic alone. The
+    Ukrainian formulas W-291/W-292/W-293 are only replayed and rehearsed after the
+    answer is fixed, so the learner can complete the scored order without processing
+    any Ukrainian. Lesson 5 a4 repeats the same order-English-cards operation in the
+    next lesson, with the same weakness. The textbook etiquette model found (Glazova
+    grade 11, chunk 11-klas-ukrajinska-mova-glazova-2019_s0281) has learners compose
+    and role-play the Ukrainian formulas themselves, not order situations. A fairer
+    model makes the learner assign the recordings V-114 to V-116 to the turns, or
+    order the recordings themselves, so the scored choice depends on the Ukrainian.
+    Lesson 5 a4 could then move up to the longer reception exchange that progression
+    requires. No source states an ordering-task rule, so this stays a MINOR quality
+    point.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-9e21b8433cec29a6ab8f
+      outcome: hits_but_no_support
+- id: F-2
+  status: active
+  locations:
+  - lesson: 2
+    activity: a2
+    quote: In the text route, build the schedule from English
+  dimension: activity
+  severity: MINOR
+  claim: Lesson 2 a2 is a time-word listening quiz (targets W-076, W-237, W-200, W-220).
+    Its text route builds the schedule from English cues only and then adds reading
+    the speaker and peer labels я/ти. Those labels belong to a3's speaker/addressee
+    sort, not to this quiz's schedule focus. Without playback the item tests no Ukrainian
+    time word, and the unrelated label reading muddles the activity's purpose for
+    the writer. The time-word forms are attested (VESUM receipt), but their letters
+    (Д, Н, К, Ч, Ь) are not acquired at lesson 2 per the scope sidecar, so a printed
+    text route is correctly excluded. The text route should be stated plainly as an
+    English-only schedule rehearsal, or present the item as a worked example as lesson
+    5 a1 does, with no extra label reading.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-bb591c98422464f48109
+      outcome: hits_but_no_support
