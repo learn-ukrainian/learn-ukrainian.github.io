@@ -159,6 +159,8 @@ def ingest_words(
     create: bool = False,
 ) -> tuple[int, int]:
     """Return (written, skipped) for the live upsert. A dry run writes nothing."""
+    if db_path is None and db_role != "active":
+        raise ValueError(f"refusing to write the Sources store: --db-role {db_role} requires explicit --db")
     request = _prepare_store_write_target(
         "sources", Path(__file__).resolve().parents[2], intent="create" if create else "update",
         target=None if db_path is None else ExplicitStoreWriteTarget(db_path, db_role),
@@ -540,6 +542,8 @@ def ingest_staging(
     on (normalized_word, dictionary_slug, source_url), and a run with nothing new or
     changed writes nothing. The staging file is never written.
     """
+    if db_path is None and db_role != "active":
+        raise ValueError(f"refusing to write the Sources store: --db-role {db_role} requires explicit --db")
     entries, report = read_staging(staging)
     if dry_run:
         read_binding = resolve_store(
@@ -655,6 +659,8 @@ def ingest_cache(
     copy first, deleted only as the last step after the commit and every report
     read, and kept, with its path, if any step fails.
     """
+    if not dry_run and db_path is None and db_role != "active":  # a dry run selects no store
+        raise ValueError(f"refusing to write the Sources store: --db-role {db_role} requires explicit --db")
     entries, misses, report = read_cache(cache_dir, words=words, dictionaries=dictionaries)
     if dry_run:
         return report

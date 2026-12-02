@@ -503,6 +503,8 @@ def _write_folk_jsonl(
 
 
 def ingest_jsonl(jsonl_path: Path, db_path: Path, *, db_role: str = "active", create: bool = False) -> int:
+    if db_path is None and db_role != "active":
+        raise ValueError(f"refusing to write the Sources store: --db-role {db_role} requires explicit --db")
     request = _prepare_store_write_target(
         "sources", Path(__file__).resolve().parents[2], intent="create" if create else "update",
         target=None if db_path is None else ExplicitStoreWriteTarget(db_path, db_role),
@@ -557,6 +559,8 @@ def scrape_category(
     create: bool = False,
 ) -> int:
     """Scrape one Wikisource folk category to JSONL, optionally replacing DB rows."""
+    if ingest and not dry_run and db_path is None and db_role != "active":  # refuse before scraping, not after
+        raise ValueError(f"refusing to write the Sources store: --db-role {db_role} requires explicit --db")
     output_path = _folk_output_path(category)
     worklist = build_worklist(category, skip_titles_file=skip_titles_file, limit=limit)
     resolved_genre = genre or genre_from_category(category)

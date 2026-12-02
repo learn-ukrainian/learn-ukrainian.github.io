@@ -166,6 +166,8 @@ def backfill_from_jsonl(
 
 def run_migration(db_path: Path, *, dry_run: bool = False, db_role: str = "active", create: bool = False) -> dict[str, Any]:
     """Perform the column add (if needed) + backfill. Returns summary for tests/CI."""
+    if db_path is None and db_role != "active":
+        raise ValueError(f"refusing to write the Sources store: --db-role {db_role} requires explicit --db-path")
     request = _prepare_store_write_target(
         "sources", Path(__file__).resolve().parents[2], intent="create" if create else "update",
         target=None if db_path is None else ExplicitStoreWriteTarget(db_path, db_role),

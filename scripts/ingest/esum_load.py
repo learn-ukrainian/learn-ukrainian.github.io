@@ -69,6 +69,8 @@ def _entry_hash(row: dict[str, Any]) -> str:
 
 
 def load_esum(jsonl: Path, db: Path, *, db_role: str = "active", create: bool = False) -> int:
+    if db is None and db_role != "active":
+        raise ValueError(f"refusing to write the Sources store: --db-role {db_role} requires explicit --db")
     request = _prepare_store_write_target(
         "sources", Path(__file__).resolve().parents[2], intent="create" if create else "update",
         target=None if db is None else ExplicitStoreWriteTarget(db, db_role),
@@ -176,7 +178,7 @@ def main(argv: list[str] | None = None) -> int:
     if not args.jsonl.exists():
         print(f"JSONL file not found: {args.jsonl}", file=sys.stderr)
         return 1
-    if not args.db.exists():
+    if args.db is not None and not args.db.exists():  # an omitted --db is selected (or refused) by load_esum
         print(f"SQLite DB not found: {args.db}", file=sys.stderr)
         return 1
     if not MIGRATION.exists():

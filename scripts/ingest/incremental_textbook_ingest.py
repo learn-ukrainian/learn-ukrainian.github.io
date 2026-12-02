@@ -441,6 +441,8 @@ def ingest(
     production, so MCP readers are not blocked by this writer; still,
     prefer running while no build/review dispatch is mid-flight.
     """
+    if db_path is None and db_role != "active":
+        raise ValueError(f"refusing to write the Sources store: --db-role {db_role} requires explicit --db")
     request = _prepare_store_write_target(
         "sources", Path(__file__).resolve().parents[2], intent="create" if create else "update",
         target=None if db_path is None else ExplicitStoreWriteTarget(db_path, db_role),
@@ -809,6 +811,8 @@ def quarantine_native_anomaly_chunks(
     create: bool = False,
 ) -> dict[str, Any]:
     """Atomically remove only hash-bound anomalous chunks from production search."""
+    if db_path is None and db_role != "active":
+        raise ValueError(f"refusing to write the Sources store: --db-role {db_role} requires explicit --db")
     request = _prepare_store_write_target(
         "sources", Path(__file__).resolve().parents[2], intent="create" if create else "update",
         target=None if db_path is None else ExplicitStoreWriteTarget(db_path, db_role),

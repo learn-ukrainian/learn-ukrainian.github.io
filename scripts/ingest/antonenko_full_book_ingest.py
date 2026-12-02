@@ -224,6 +224,8 @@ def ingest_pages(
 
 
 def _run(*, db_path: Path, dry_run: bool, force: bool, db_role: str = "active", create: bool = False) -> int:
+    if db_path is None and db_role != "active":
+        raise ValueError(f"refusing to write the Sources store: --db-role {db_role} requires explicit --db")
     request = _prepare_store_write_target(
         "sources", Path(__file__).resolve().parents[2], intent="create" if create else "update",
         target=None if db_path is None else ExplicitStoreWriteTarget(db_path, db_role),

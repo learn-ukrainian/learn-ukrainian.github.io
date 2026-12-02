@@ -157,6 +157,8 @@ def write_season_jsonl(book: ulp.BookConfig, rows: Sequence[Mapping[str, Any]], 
 
 def ingest_jsonl(path: Path, *, db_path: Path, force: bool, db_role: str = "active", create: bool = False) -> dict[str, int]:
     """Replace textbooks rows for this source_file from JSONL."""
+    if db_path is None and db_role != "active":
+        raise ValueError(f"refusing to write the Sources store: --db-role {db_role} requires explicit --db")
     request = _prepare_store_write_target(
         "sources", Path(__file__).resolve().parents[2], intent="create" if create else "update",
         target=None if db_path is None else ExplicitStoreWriteTarget(db_path, db_role),
