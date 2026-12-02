@@ -1,0 +1,93 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-13-13527-cont-01
+  attempt_id: b2
+  manifest_sha256: a7ef181465622a4c62ca9edd2059e29b0da9ae2eb8dd59b0eef44adfac63c3bf
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "c1e467a8155b899b2fd92a491f7085cb2797a577f47a24ca8f6a5b92e35efe14"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities:
+  - F-02
+  - F-03
+  evidence_fit:
+  - F-01
+  standard_and_ulp: clean
+findings:
+- id: F-01
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: is used in Ukraine
+  dimension: evidence_gap
+  severity: MINOR
+  claim: 'Step s1 states that Ukrainian "is used in Ukraine" and cites T-001 and T-003.
+    Neither supports that point. T-001 gives only the Slavic / Indo-European classification,
+    and T-003 is about the 1964 study of Ukrainian in the USA and Canada. "Where spoken"
+    is part of this position''s arc job and should have its own source. The corpus
+    has a better one: Article 10 of the Constitution, quoted in search_text rr-534a6e2cc591843ae932
+    (chunk 5-klas-ukrmova-avramenko-2022_s0005, p. 7; also 5-klas-ukrmova-zabolotnyi-2023_s0008).
+    It establishes Ukrainian as the state language of Ukraine, which is a stronger
+    and properly decolonised framing than "is used". Pack-builder task: add this quote
+    as a T-record and cite it from s1, and have the writer present the state-language
+    status.'
+  evidence:
+    receipt: rr-534a6e2cc591843ae932
+  expected: Державною мовою в Україні є українська мова.
+  could_be_a_gate: 'no'
+- id: F-02
+  status: active
+  locations:
+  - lesson: 1
+    activity: a4
+    quote: hearing a recorded voice, saying a phrase aloud, decoding visible letters,
+      and writing a label
+  dimension: activity
+  severity: MINOR
+  claim: 'The workbook match-up answers itself. Each description already contains
+    the verb of its category (hearing → listening, saying → speaking, decoding letters
+    → reading, writing → writing). These are the same four operations as the T-005
+    maxim (search_text rr-b49a9fbfb18b816b61b5, chunk 5-klas-ukrmova-zabolotnyi-2023_s0062),
+    so the learner only matches words and never decides anything, which falls short
+    of R-19. X-001 is a reflection prompt about why an alphabet matters, not a match-up,
+    so it gives no model for the pairing operation. Fix: use adult situations that
+    do not name the operation (for example, following a voice message, replying to
+    a neighbour''s greeting, finding your stop name on a sign, labelling a photo),
+    with feedback that gives the reason, and keep the X-001 reflection as a "why"
+    prompt.'
+  evidence:
+    receipt: rr-b49a9fbfb18b816b61b5
+  expected: Звуки ми чуємо й вимовляємо, а букви бачимо й пишемо
+  could_be_a_gate: 'no'
+- id: F-03
+  status: active
+  locations:
+  - lesson: 2
+    step: s2
+    quote: Use the worked routine and the checklist to improve your plan
+  dimension: plan_defect
+  severity: MINOR
+  claim: The recap instruction tells the learner to use "the checklist", but no checklist
+    is defined anywhere in the plan, its steps or its activities, and the resource
+    catalogue has none (search_resources rr-43cb56ff1b11923c90b3, no hits). The writer
+    would have to invent it, or guess that it means success_criteria_en. The plan
+    should say what the checklist is, most likely the three success criteria as a
+    learner-facing self-check, so the recap's self-assessment is fixed in the plan.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-43cb56ff1b11923c90b3
+      outcome: no_hits
+  could_be_a_gate: 'no'
