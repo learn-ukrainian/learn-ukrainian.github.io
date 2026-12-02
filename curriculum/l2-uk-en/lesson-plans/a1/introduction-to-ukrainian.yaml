@@ -3,7 +3,7 @@ module: introduction-to-ukrainian
 level: a1
 sequence: 1
 slug: introduction-to-ukrainian
-version: '7.0'
+version: '8.0'
 title: Українська мова
 subtitle: An English orientation to the language and your own study routine
 focus: Language identity, a brief literary milestone, use in Ukraine and historical diaspora examples, the alphabet as an overview,
@@ -33,6 +33,8 @@ changelog:
   written goal from the course preview through the worked routine and personal recap.'
 - '7.0 (2026-12-02): Preview supported writing and put the worked routine practice inline before the recap.
   Give the workbook a separate transfer scenario.'
+- '8.0 (2026-12-02): Ground the study-skills feedback in the letter and sound references. Use the textbook
+  reflection as a question in the personal recap.'
 arc_ref:
   level: a1
   position: 1
@@ -97,7 +99,7 @@ lessons:
   - id: s3
     kind: teach
     teach: Use T-004 to explain that the alphabet has 33 letters. Use T-005 to distinguish hearing and saying sounds
-      from seeing and writing letters. Use X-001 to frame the reason given in a4 feedback for using a shared set of letters.
+      from seeing and writing letters.
     introduces:
       letters: *id001
       grammar: *id002
@@ -108,7 +110,6 @@ lessons:
     evidence:
     - T-004
     - T-005
-    - X-001
     - V-001
     practice:
     - a3
@@ -147,9 +148,8 @@ lessons:
     placement: workbook
     focus: Pair English descriptions of adult situations with listening, speaking, reading or writing. Include finding
       the time in a colleague's voice message, returning a neighbour's greeting face to face, finding your stop on a station
-      sign, and adding a name by hand to a photo card. In feedback, explain what the person receives or produces and whether
-      it is sound or written language. Use the X-001 reflection to explain why a shared set of letters helps in the sign
-      and photo-card situations. Use the English situations as written prompts.
+      sign, and adding a name by hand to a photo card. In feedback, identify whether the person hears or says sounds,
+      or sees or writes letters, as in T-005. Use the English situations as written prompts.
     targets: []
     learner_reads: []
   videos:
@@ -186,7 +186,6 @@ lessons:
       vocabulary: *id005
     evidence:
     - T-005
-    - X-001
     practice:
     - a1
     needs: []
@@ -207,7 +206,8 @@ lessons:
         Use the course preview to choose an oral goal and a written-language goal for that situation.
       instruction_en: Write or say your plan in English. For each goal, choose one practice action and explain how
         it helps. Set a study time that fits both actions. Compare your choices with the worked routine. Use the three
-        success criteria below to check and improve your plan.
+        success criteria below to check and improve your plan. Use the question from X-001 to consider where knowing
+        the alphabet would help in your situation.
       response_mode: spoken_or_written
       success_criteria_en:
       - Both goals refer to the real situation chosen by the learner.
