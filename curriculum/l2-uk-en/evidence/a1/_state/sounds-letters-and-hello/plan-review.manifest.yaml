@@ -1,13 +1,13 @@
 inputs:
   arc:
     path: curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml
-    sha256: 9257cd528e39cfe258aa7420615b3f056455f4cb0cd1ecfd6eee0d284e0fe54a
+    sha256: 8d90727122e2446379c9287907078e02a8281a4751e85a746da69d35aebfade1
   arc_source:
     path: docs/epics/fresh-build-a1-arc.md
-    sha256: df63865db33e6734f0262c27ea75e30ef2c6e686f8e9fb2b0057ff01c373b139
+    sha256: 6a228971fde445f8844d8121f57f287d41abcc8ae4094e7e3e22cf62c7e30335
   decisions:
     path: curriculum/l2-uk-en/lesson-plans/a1/_decisions.yaml
-    sha256: 7e98b1f4b7d98a04d503a8531bd78841d289742d04275b247b4aabfd1b4c36ef
+    sha256: 618cd9691f054944a128b21a18cdd259f718439366eb6372a67821bed3a111fc
   grammar:
     path: curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml
     sha256: 64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a
@@ -34,7 +34,7 @@ inputs:
     sha256: f5ca4e8e8fc3e8555a4d7f8f0cc9ecee9b8b555f39ef65269beed5ca9f67b6c4
   validate_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/plan-validate.report.json
-    sha256: 5f78420c14269536592c8947886d88bff0aa25f7c9e2eb3582d838c97586cc77
+    sha256: 5f799058b0e36b5e61cf856b9eebeeab57afbfe49a24249d26a43a309e12cf95
   words:
     path: curriculum/l2-uk-en/evidence/a1/_words.yaml
     sha256: d918d3155c15d290e57204b5c6a80c3b575d8f3a55a538c176e213f6d39615e4
