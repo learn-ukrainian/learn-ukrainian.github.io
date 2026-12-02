@@ -999,6 +999,10 @@ def test_source_record_withdrawal_recomputes_and_tombstones(inputs, result):
     assert not [m for s in public["senses"] for m in s["sense_map"] if m["mapped_by"] == wa.SENSE_RULE_HOLDING]
     # Lifting the selector restores the previous bytes: rollback needs no other state.
     assert foundation.digest(wa.build(inputs, None)["cards"]) == foundation.digest(result["cards"])
+    assert wa.build(inputs, {"schema_version": "1", "entries": []})["build_id"] == result["build_id"]
+    with pytest.raises(foundation.Refusal, match="Invalid word-card-suppression"):
+        wa.build(inputs, {})
+    assert verify.verify(inputs, result, suppressions={})["withdrawal"]["errors"] == {"invalid_suppressions": 1}
     again = wa.build(inputs, suppression(selector_for(inputs, locator)))
     assert foundation.digest(again["cards"]) == foundation.digest(withdrawn["cards"])
 
@@ -2130,7 +2134,8 @@ def test_r3_output_rejects_common_noun_vesum_entry_on_proper_name(inputs, result
 def test_r3f1_record_withdrawal_cannot_certify_an_escaped_assertion(inputs, result):
     target = alpha_ulif_spelling(result)
     selectors = suppression({"kind": "source_record", "source_id": "ulif",
-                             "source_record_id": target["source_record_id"]})
+                             "source_record_id": target["source_record_id"],
+                             "on_ambiguous": "suppress_all_candidates"})
     control = wa.build(inputs, selectors)
     assert alpha_ulif_spelling(control)["status"] == "suppressed"
     assert verify.verify(inputs, control, None, selectors)["passed"]
@@ -2317,6 +2322,19 @@ def test_r3f1_cli_verify_rejects_independent_disk_tampering(world, host_scratch,
     assert wa.main(["verify", *args]) == 1
     assert json.loads(capsys.readouterr().out)["on_disk"]["decision_queue"] is False
     queue.write_bytes(built_queue)
+    for name in ("ledger.json", "build-manifest.json", "report.json", "meanings.json"):
+        path = output / name
+        original = path.read_bytes()
+        path.write_text("{}\n")
+        assert wa.main(["verify", *args]) == 1
+        assert json.loads(capsys.readouterr().out)["on_disk"]["files"][name] is False
+        path.write_bytes(original)
+    report_path = output / "report.json"
+    report = foundation.load(report_path)
+    report["observed_store_file_sha256"]["sources"] = "0" * 64
+    foundation.write(report_path, report)
+    assert wa.main(["verify", *args]) == 0
+    assert json.loads(capsys.readouterr().out)["on_disk"]["files"]["report.json"] is True
     for edit in (tamper_sense, forge_homograph_swap):
         cards = copy.deepcopy(built)
         for card in edit(cards):
@@ -2329,3 +2347,14 @@ def test_r3f1_cli_verify_rejects_independent_disk_tampering(world, host_scratch,
         for key, card in built.items():
             foundation.write(paths[key], card)
     assert wa.main(["verify", *args]) == 0
+    capsys.readouterr()
+
+    selectors = host_scratch / "selectors.json"
+    foundation.write(selectors, suppression({"kind": "source", "source_id": "ukrainian_word_stress"}))
+    with_suppressions = [*args, "--suppressions", str(selectors)]
+    assert wa.main(["build", *with_suppressions]) == 0
+    assert wa.main(["verify", *with_suppressions]) == 0
+    capsys.readouterr()
+    (output / "takedown-report.json").write_text("{}\n")
+    assert wa.main(["verify", *with_suppressions]) == 1
+    assert json.loads(capsys.readouterr().out)["on_disk"]["files"]["takedown-report.json"] is False

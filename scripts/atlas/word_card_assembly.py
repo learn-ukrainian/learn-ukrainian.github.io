@@ -1619,7 +1619,7 @@ def apply_suppressions(cards: dict[str, dict], suppressions: dict, source_record
     selector that reached it; the assertion's single `suppression_ref` is the smallest matching suppression id.
     Returns the takedown report.
     """
-    entries = suppressions.get("entries", [])
+    entries = suppressions["entries"]
     ids = [e["suppression_id"] for e in entries]
     need(len(ids) == len(set(ids)), "Duplicate suppression id")
     records = {sr["source_record_id"]: sr for sr in source_records}
@@ -1670,7 +1670,10 @@ def apply_suppressions(cards: dict[str, dict], suppressions: dict, source_record
 
 def build(inputs: Inputs, suppressions: dict | None = None) -> dict:
     """Pure assembly over loaded inputs. Returns {cards, ledger, build_id, takedown, block}."""
-    suppressions = suppressions or {"schema_version": "1", "entries": []}
+    if suppressions is None:
+        suppressions = {"schema_version": "1", "entries": []}
+    else:
+        foundation.schema(suppressions, "word-card-suppression-v1.schema.json")
     inputs.check_allocation()  # the registry and every view as they are NOW, before any source read
     allocated_cards = {e["card_id"] for e in inputs.registry["entries"]}
     need(len(inputs.units) == len(set(inputs.entry_by_unit)), "Duplicate frozen unit key")
@@ -1735,6 +1738,7 @@ def build_range(frozen: dict, registry: dict, sources: dict, register: dict, sup
     from scripts.atlas.word_card_assertion_check import Refusal as ReceiptRefusal
     from scripts.atlas.word_card_assertion_check import frozen_definition_receipt
 
+    foundation.schema(suppressions, "word-card-suppression-v1.schema.json")
     foundation.fields(frozen, ("schema_version", "registry_sha256", "units"))
     need(frozen["schema_version"] == RANGE_VERSION, "Unsupported word-card range version")
     need(foundation.digest(registry) == frozen["registry_sha256"], "Frozen range registry digest mismatch")
@@ -1977,7 +1981,7 @@ def write_host_only(output: Path, files: dict[str, dict], cards: dict[str, dict]
         foundation.write(output / name, value)
 
 
-def write_output(output: Path, result: dict, report: dict, anchor: Path | None = None) -> None:
+def output_payload(result: dict, report: dict) -> tuple[dict, dict]:
     cards = learner_cards(result["cards"])
     files = {"ledger.json": {"build_id": result["build_id"], "cards": result["ledger"].cards,
                              "unattached": result["ledger"].unattached,
@@ -1989,7 +1993,29 @@ def write_output(output: Path, result: dict, report: dict, anchor: Path | None =
              "decision-queue.json": result["queue"]}
     if result["takedown"]:
         files["takedown-report.json"] = {"build_id": result["build_id"], "suppressions": result["takedown"]}
+    return cards, files
+
+
+def write_output(output: Path, result: dict, report: dict, anchor: Path | None = None) -> None:
+    cards, files = output_payload(result, report)
     write_host_only(output, files, cards, anchor)
+
+
+def replay_report_matches(actual: object, expected: dict, integrity: dict) -> bool:
+    if not isinstance(actual, dict):
+        return False
+    # Batch 1 emits the integrity checks as its report.
+    if foundation.digest(actual) == foundation.digest(integrity):
+        return True
+    # A republished store can preserve every consumed row with different file bytes.
+    # The build manifest pins those reads. Compare all report fields except these observations.
+    observed_key = "observed_store_file_sha256"
+    observed = actual.get(observed_key)
+    current = expected[observed_key]
+    return (isinstance(observed, dict) and observed.keys() == current.keys()
+            and all(isinstance(value, str) and re.fullmatch(r"[a-f0-9]{64}", value)
+                    for value in observed.values())
+            and foundation.digest(actual | {observed_key: current}) == foundation.digest(expected))
 
 
 def meaning_report(result: dict) -> dict:
@@ -2070,7 +2096,7 @@ Related: #8981 (pilot), #12658 and #10512 (word-card scale and completeness).
     commands = parser.add_subparsers(dest="operation", required=True)
     help_text = {
         "build": "assemble the pilot cards into --output (host-only, ignored tree)",
-        "verify": "re-read every locator, recheck identities, determinism and the on-disk cards; exit 1 on failure",
+        "verify": "re-read every locator, recheck identities, determinism and on-disk outputs; exit 1 on failure",
         "rehearse": "withdrawal and rollback rehearsal against the frozen pilot; writes takedown-rehearsal.json",
     }
     for name, text in help_text.items():
@@ -2122,6 +2148,15 @@ Related: #8981 (pilot), #12658 and #10512 (word-card scale and completeness).
                 args.manifest, args.registry, args.register, store_path("sources", args.sources_db),
                 store_path("vesum", args.vesum_db), store_path("atlas", args.atlas_db), stack, scratch,
                 args.heldout_manifest, grac_db=args.grac_db, judgments_path=args.judgments)
+            from scripts.atlas import word_card_verify as verifier
+
+            if args.operation == "rehearse":
+                if suppressions["entries"]:
+                    build(inputs, suppressions)  # Check that explicitly supplied selectors still bind.
+                outcome = verifier.rehearse(inputs)
+                write_host_only(args.output, {"takedown-rehearsal.json": outcome})
+                print(json.dumps(outcome, ensure_ascii=False, sort_keys=True))
+                return 0 if outcome["passed"] else 1
             result = build(inputs, suppressions)
             report = learner_accounting(result) | {"build_id": result["build_id"], "heldout_isolation": inputs.heldout,
                                            "frozen_rows_verified": inputs.hashes["frozen_rows_verified"],
@@ -2132,22 +2167,22 @@ Related: #8981 (pilot), #12658 and #10512 (word-card scale and completeness).
                 write_output(args.output, result, report)
                 print(json.dumps(report, ensure_ascii=False, sort_keys=True))
                 return 0
-            from scripts.atlas import word_card_verify as verifier
-
-            if args.operation == "rehearse":
-                outcome = verifier.rehearse(inputs)
-                write_host_only(args.output, {"takedown-rehearsal.json": outcome})
-                print(json.dumps(outcome, ensure_ascii=False, sort_keys=True))
-                return 0 if outcome["passed"] else 1
             outcome = verifier.verify(inputs, result, build(inputs, suppressions), suppressions)
             on_disk = {p.stem: foundation.load(p) for p in (args.output / "cards").glob("*.json")}
-            expected_cards = learner_cards(result["cards"])
-            queue_path = args.output / "decision-queue.json"
-            queue_ok = queue_path.is_file() and foundation.digest(foundation.load(queue_path)) == foundation.digest(
-                result["queue"])
+            expected_cards, files = output_payload(result, report)
+            matches = {}
+            for name, expected in files.items():
+                path = args.output / name
+                if not path.is_file():
+                    matches[name] = False
+                    continue
+                actual = foundation.load(path)
+                matches[name] = (replay_report_matches(actual, expected, outcome) if name == "report.json"
+                                 else foundation.digest(actual) == foundation.digest(expected))
             outcome["on_disk"] = {"passed": set(on_disk) == set(expected_cards) and all(
                 foundation.digest(on_disk[k]) == foundation.digest(v) for k, v in expected_cards.items())
-                and queue_ok, "cards": len(on_disk), "decision_queue": queue_ok}
+                and all(matches.values()), "cards": len(on_disk), "decision_queue": matches["decision-queue.json"],
+                "files": matches}
             outcome["passed"] = outcome["passed"] and outcome["on_disk"]["passed"]
             print(json.dumps(outcome, ensure_ascii=False, sort_keys=True))
             return 0 if outcome["passed"] else 1
