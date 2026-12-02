@@ -131,9 +131,11 @@ def _esum_cli(module, role, inputs):
 
 
 def _discover_target_sites():
-    """Count every ``ExplicitStoreWriteTarget(...)`` call under scripts/ by (repo-relative path, enclosing function).
+    """Count every use of ``ExplicitStoreWriteTarget`` under scripts/ by (repo-relative path, enclosing function).
 
-    Aliased imports (``import ... as``) count too, so a renamed constructor cannot hide a site.
+    Fail closed: any bare name, ``module.name`` attribute, ``from ... import ... as`` alias or string naming the
+    constructor counts, not only direct calls, so an assignment to another name, ``getattr`` or ``partial`` cannot
+    hide a site. Import statements themselves do not count.
     """
     found = collections.Counter()
     for path in sorted((REPO / "scripts").rglob("*.py")):
@@ -150,7 +152,8 @@ def _discover_target_sites():
             scope = isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef)
             if scope:
                 stack.append(node.name)
-            if isinstance(node, ast.Call) and getattr(node.func, "id", getattr(node.func, "attr", None)) in names:
+            if (getattr(node, "id", None) in names or getattr(node, "attr", None) in names
+                    or (isinstance(node, ast.Constant) and node.value in names)):
                 found[(path.relative_to(REPO).as_posix(), ".".join(stack))] += 1
             for child in ast.iter_child_nodes(node):
                 visit(child)
@@ -162,7 +165,8 @@ def _discover_target_sites():
 
 
 # Sites that always pass a fixed role and a required location, so no omitted --db can drop the role.
-UNCONDITIONAL_TARGET_SITES = {("scripts/rag/vesum_reingest.py", "build_shadow_database")}
+# Each exemption covers exactly this many uses, so a second use in the same function still fails the census.
+UNCONDITIONAL_TARGET_SITES = {("scripts/rag/vesum_reingest.py", "build_shadow_database"): 1}
 
 # One entry per call site found by ``_discover_target_sites`` (#13614, #13619):
 # (module, enclosing function, how to call it with no explicit store for ``role``, input directory ``t``).
@@ -262,7 +266,7 @@ LISTED_TARGET_SITES = collections.Counter(
 # Discovered sites nobody listed become cases of their own, so adding a site without its guard run fails here.
 UNLISTED_TARGET_SITES = [f"unlisted {path}::{function}" for (path, function), count in sorted(
     DISCOVERED_TARGET_SITES.items())
-    if (path, function) not in UNCONDITIONAL_TARGET_SITES and count > LISTED_TARGET_SITES[(path, function)]]
+    if count > LISTED_TARGET_SITES[(path, function)] + UNCONDITIONAL_TARGET_SITES.get((path, function), 0)]
 
 
 @pytest.mark.parametrize("role", ["staging", "shadow", "active"])
@@ -278,7 +282,8 @@ def test_non_active_role_without_explicit_store_is_refused_before_store_selectio
     # Scratch stores only: any selection that escaped the spy would land here, never on a live store.
     monkeypatch.setenv(topology.STORE_FILES["sources"][1], str(tmp_path / "scratch-sources.db"))
     monkeypatch.setenv(topology.STORE_FILES["vesum"][1], str(tmp_path / "scratch-vesum.db"))
-    assert set(DISCOVERED_TARGET_SITES) >= UNCONDITIONAL_TARGET_SITES, "stale UNCONDITIONAL_TARGET_SITES entry"
+    assert all(DISCOVERED_TARGET_SITES[key] >= count for key, count in UNCONDITIONAL_TARGET_SITES.items()), (
+        "stale UNCONDITIONAL_TARGET_SITES entry")
     assert site in EXPLICIT_TARGET_SITES, f"{site}: add it to EXPLICIT_TARGET_SITES with a call that omits --db"
     module_name, function, call = EXPLICIT_TARGET_SITES[site]
     assert (_site_path(module_name), function) in DISCOVERED_TARGET_SITES, f"{site}: no such target site (stale entry)"
