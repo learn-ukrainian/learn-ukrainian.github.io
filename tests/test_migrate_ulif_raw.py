@@ -259,3 +259,29 @@ def test_lookup_sample_keeps_rare_status_after_large_section_strata(tmp_path: Pa
     assert any(word.startswith("missing_") for word in sample)
     for kind in sources_db.ULIF_DICTUA_SECTION_KINDS:
         assert any(word.startswith(f"{kind}_") for word in sample)
+
+
+def test_hard_link_alias_store_is_refused_before_rename(tmp_path: Path):
+    """Defect class: alias store kind passes the rename preflight (#13577).
+
+    A hard link is another name of a store file that no name check can see; the
+    Sources classifier calls an unmatched multiply linked file ``alias``. The
+    migration renames a compacted copy over its target, so it must refuse every
+    non-``other`` store kind before copying, dropping or renaming anything.
+    """
+    db = tmp_path / "sources.db"
+    with closing(sqlite3.connect(db)) as source:
+        source.execute(ulif_raw_cache.RAW_SCHEMA)
+        source.commit()
+    peer = tmp_path / "elsewhere.db"
+    peer.hardlink_to(db)
+    before = (db.stat().st_ino, db.read_bytes())
+
+    with pytest.raises(RuntimeError, match="kind alias"):
+        migrate_ulif_raw.migrate(db, ulif_raw_cache.cache_path(db))
+
+    assert (db.stat().st_ino, db.read_bytes()) == before
+    assert peer.stat().st_ino == before[0]
+    assert not db.with_name("sources.db.new").exists()
+    assert not db.with_name("sources.db.pre-8800").exists()
+    assert not ulif_raw_cache.cache_path(db).exists()

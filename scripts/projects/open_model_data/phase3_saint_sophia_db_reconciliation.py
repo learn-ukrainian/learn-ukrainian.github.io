@@ -449,8 +449,9 @@ def reconcile(
     # The atomic replace renames a candidate over the target; under the
     # generation layout that would replace the selector link itself.
     require(
-        not apply or store_kind(target).kind not in {"selector", "generation"},
-        "sources.db is a generation selector; use --apply-in-place under the store writer lock",
+        not apply or store_kind(target).kind == "other",
+        f"{target} is a Sources store file (kind {store_kind(target).kind}); "
+        "use --apply-in-place under the store writer lock",
     )
     candidate: Path | None = None
     candidate_ingest_receipt: Path | None = None
