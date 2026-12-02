@@ -5702,11 +5702,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml",
-      "sha256": "ff1a22c4572d5a0b1668641c5c31c3e5e1fb63b899e7e6cde7a6a3a533a27457"
+      "sha256": "8d90727122e2446379c9287907078e02a8281a4751e85a746da69d35aebfade1"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_decisions.yaml",
-      "sha256": "f22f6507d70c3ba26253a2757994c04714d9d633c8071c17c4dc8e64ab230960"
+      "sha256": "618cd9691f054944a128b21a18cdd259f718439366eb6372a67821bed3a111fc"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml",
@@ -5730,7 +5730,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_scope/my-family.yaml",
-      "sha256": "2ae89379cb04f329110e594c354170270d3338d3251a523fbc3bf51bffa09acb"
+      "sha256": "f58dc19aaed2172999fea956c458f777576d437ac1e953438a3abca5ceb2a23b"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_scope/reading-ukrainian.yaml",
@@ -5738,7 +5738,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_scope/sounds-letters-and-hello.yaml",
-      "sha256": "2a2c2049a109a3a46fd6308d3db26c8ede255fc1e44bc0f46180b3272b54ed4b"
+      "sha256": "f5ca4e8e8fc3e8555a4d7f8f0cc9ecee9b8b555f39ef65269beed5ca9f67b6c4"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_scope/special-signs.yaml",
@@ -5746,11 +5746,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_scope/things-have-gender.yaml",
-      "sha256": "7de4e79b4fdcb8bfad6c95d805292622cac0d826f66ea34b777dc815db19f745"
+      "sha256": "02098bfea99849b1c997963c0bf11e8888c823c950f8b8a1f912fe781c106026"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_scope/who-am-i.yaml",
-      "sha256": "47d21932d8a15c8938f7079bb344c0376c9ef3eb8f01d9bb61feca16fb98da64"
+      "sha256": "8163a6ebe38428e7a3ef1a72429b332f8dedfbbc3bd83f6afc360b49942b3b33"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_titles_en.yaml",
@@ -5762,23 +5762,23 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/first-conversations.yaml",
-      "sha256": "0606fb4aa8c9dd2906a6bbc721c5ba2ebb2de4a1234f061fdd90be5de1e540d3"
+      "sha256": "52d9292a6e92b6e72275e69f86e01a5412ccc0686fafa9e80e07bb57a82cc6a0"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml",
-      "sha256": "7fff0950d868daf93fe15d89b0ff10dd7b4f8f4bea71ab45f76e415d8a275002"
+      "sha256": "5bc4cc36b705e7cc64e9b75ec7a7a03bfe8439f1feb235a59cc5533466a9c732"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml",
-      "sha256": "a2f811c293f9ff88d42153525b3e64a3c57e6f5463cf7db82cbd7b4acaa2187c"
+      "sha256": "225246e2a6b229e7431e3aacaad394d8a69b4456642076ae34b99008e57cedfe"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml",
-      "sha256": "43ad713003ca62b430a3633d87ec0acdd1c02393dfb757c17295581eae02c8dd"
+      "sha256": "7efeb787a575d578c4d26c4373f86c5e2d7343dfefa8d184fab885ea889e6153"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml",
-      "sha256": "02e6ad53a2daada878da69e13e25439cde479e84d2bd530baf9f2025e3a2163f"
+      "sha256": "020091b402f4c45aa92da0a7f44a3b71d93c694f1bf4f48a544092fff2723cf2"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml",
@@ -5786,11 +5786,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/things-have-gender.yaml",
-      "sha256": "7954d6eb16c19d9d1d40df353c6b712b2dc85269a795a57fc6e897f3eed28431"
+      "sha256": "d913d07397daf99acd62c3648e04d66f75c41266cc80757d00e4023737418f7c"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml",
-      "sha256": "9105166c81cd0f89c9e3b876b18e70439207799111de765964a3152764977f04"
+      "sha256": "18925d3b91a88dae2bf8db56c00a006cc311035af6ded8e5b0100a4cb75e79f4"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a2/_arc.yaml",
@@ -14014,7 +14014,7 @@
     },
     {
       "path": "site/src/content/docs/a1/first-conversations/index.mdx",
-      "sha256": "4fd9e68093f64ed8fdef49e6bbaee48e82e69beb086006895130cf20ce3d8655"
+      "sha256": "61e5112800a95f0709569010b2f64abe0fdf0c3367702e01b57f36329a21beb3"
     },
     {
       "path": "site/src/content/docs/a1/food-and-drink/index.mdx",
@@ -14110,7 +14110,7 @@
     },
     {
       "path": "site/src/content/docs/a1/sounds-letters-and-hello/index.mdx",
-      "sha256": "8091388b3ffd0f8131f5b35ff2751cc59317267e43dc3895dfd7efd051f90327"
+      "sha256": "aefa823eb39f5d46f1f4aa4c349448a51024b2f2fde1b632dceca2cec89b3c8f"
     },
     {
       "path": "site/src/content/docs/a1/special-signs/index.mdx",
@@ -14182,7 +14182,7 @@
     },
     {
       "path": "site/src/content/docs/a1/who-am-i/index.mdx",
-      "sha256": "f5ebc3273ec03c7771144b8dd8337bb408b98b3dd6972c3bbc5007f7624666c1"
+      "sha256": "fcfd56cc42813e02188a7465d99c4031cb5deb5fefa8eb6632ef3dac1e96a43a"
     },
     {
       "path": "site/src/content/docs/a1/yesterday/index.mdx",

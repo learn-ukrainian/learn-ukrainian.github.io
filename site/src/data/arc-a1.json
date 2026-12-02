@@ -18,8 +18,8 @@
         2
       ],
       "lesson_titles": [
-        "Українська мова",
-        "Мій план навчання"
+        "Ukrainian language, alphabet and study goals",
+        "My study plan"
       ],
       "scope": {
         "letters": 0,
@@ -33,7 +33,7 @@
       "position": 2,
       "slug": "sounds-letters-and-hello",
       "phase": "A1.1",
-      "title_uk": "Привіт!",
+      "title_uk": "Ukrainian sounds and first greetings",
       "title_en": "Sounds, letters and hello",
       "job": "Greet and take a first spoken turn; connect useful words with letters and supported writing",
       "skills": [
@@ -55,16 +55,16 @@
       ],
       "lesson_titles": [
         "First greeting by ear",
-        "Голосні на слух",
-        "Читаємо й пишемо «Привіт!»",
-        "Наголос та інтонація",
-        "Добрий день!",
-        "Моя розмова"
+        "Vowels, time words and first replies",
+        "Read a greeting and respond to a peer",
+        "Courtesy, stress and speech melody",
+        "Greet and take leave by time of day",
+        "Rehearse a first encounter"
       ],
       "scope": {
         "letters": 12,
         "grammar_points": 3,
-        "core_lemmas": 20
+        "core_lemmas": 19
       },
       "state": "plan_reviewed",
       "previous_edition_href": "/a1-v1/sounds-letters-and-hello/"
@@ -75,7 +75,7 @@
       "phase": "A1.1",
       "title_uk": "Мене звати...",
       "title_en": "Who am I?",
-      "job": "Introduce yourself and ask identity; common professions and origin phrases",
+      "job": "Introduce yourself and ask identity; common professions and two fixed origin replies (§13)",
       "skills": [
         "Li",
         "S",
@@ -102,9 +102,9 @@
       "scope": {
         "letters": 9,
         "grammar_points": 4,
-        "core_lemmas": 17
+        "core_lemmas": 11
       },
-      "state": "plan_reviewed",
+      "state": "planned",
       "previous_edition_href": "/a1-v1/who-am-i/"
     },
     {
@@ -140,9 +140,9 @@
       "scope": {
         "letters": 5,
         "grammar_points": 3,
-        "core_lemmas": 26
+        "core_lemmas": 24
       },
-      "state": "plan_reviewed",
+      "state": "planned",
       "previous_edition_href": "/a1-v1/my-family/"
     },
     {
@@ -183,7 +183,7 @@
         "grammar_points": 4,
         "core_lemmas": 19
       },
-      "state": "plan_reviewed",
+      "state": "planned",
       "previous_edition_href": "/a1-v1/reading-ukrainian/"
     },
     {
@@ -192,7 +192,7 @@
       "phase": "A1.1",
       "title_uk": "Дуже приємно!",
       "title_en": "First conversations",
-      "job": "Sustain a scaffolded 4-6-turn conversation with greetings, Добраніч, personal data, family and belongings; practise stressed/unstressed [е], [и]",
+      "job": "Sustain a scaffolded 4-6-turn conversation with greetings, Добраніч, personal data, family and belongings; practise stressed/unstressed [е], [и] and recognise the pitch movement of a recorded formal question",
       "skills": [
         "Li",
         "S",
@@ -210,7 +210,7 @@
         4
       ],
       "lesson_titles": [
-        "A formal first meeting and vowel stress",
+        "A formal first meeting, vowel stress and question intonation",
         "Adapting a conversation for a peer",
         "Choosing a close and writing a short message",
         "A first meeting and follow-up"
@@ -220,7 +220,7 @@
         "grammar_points": 1,
         "core_lemmas": 8
       },
-      "state": "plan_reviewed",
+      "state": "planned",
       "previous_edition_href": null
     },
     {
@@ -251,7 +251,7 @@
         "grammar_points": 0,
         "core_lemmas": 0
       },
-      "state": "plan_reviewed",
+      "state": "planned",
       "previous_edition_href": "/a1-v1/checkpoint-first-contact/"
     },
     {
@@ -281,15 +281,15 @@
         "Find the gender of familiar nouns",
         "Say which things are mine or yours",
         "Say which things belong to a group",
-        "Say which things are his or hers",
+        "Say which things are hers",
         "Return things to their owners"
       ],
       "scope": {
         "letters": 0,
         "grammar_points": 4,
-        "core_lemmas": 27
+        "core_lemmas": 26
       },
-      "state": "plan_reviewed",
+      "state": "planned",
       "previous_edition_href": "/a1-v1/things-have-gender/"
     },
     {
