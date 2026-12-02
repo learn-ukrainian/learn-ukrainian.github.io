@@ -1,0 +1,101 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: takeover-a1-13527-p8
+  attempt_id: b4
+  manifest_sha256: 3c6e8fdb83021a26341038925150aa110b6e47e5d87f9dd3f145b9155908ad52
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "70d59d55ce410d8b59c775f5fc459502241ef3472aa1f990eea25b2a8f30fc88"
+checks:
+  closing_shape: clean
+  title_describes_job:
+  - F-3
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing:
+  - F-1
+  - F-2
+  sizing: clean
+  inventory: clean
+  activities: clean
+  evidence_fit: clean
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 2
+    step: s1
+    quote: «мій кіт»
+  - lesson: 2
+    step: s1
+    quote: «твоя дитина»
+  dimension: plan_defect
+  severity: MINOR
+  claim: 'L2 s1 calls «мій кіт» and «твоя дитина» "position-4 family and pet chunks",
+    but position 4 never modelled them. Its plan (my-family.yaml, L3 s1 and L2 s1)
+    models «моя мама»/«твоя мама», «мій тато»/«твій тато», «мій син», «моя донька»,
+    «моя сестра»/«твоя сестра», «мій брат»/«твій брат» and «наш/ваш дідусь». It introduces
+    кіт and дитина only as bare labels. The writer would tell learners they have already
+    heard two labels that are in fact new combinations. Both labels are grammatical:
+    VESUM gives кіт as masculine and дитина as noun:anim:f. They are good agreement
+    material, and the feminine-дитина point is worth keeping. The fix is to bridge
+    from labels the learner actually heard (e.g. «мій брат», «твоя сестра») and to
+    present «мій кіт» and «твоя дитина» as the first new combinations. The learner-state
+    side also touches inventory recycling.'
+  evidence:
+    receipt: rr-473cd743c810514f9027
+  could_be_a_gate: yes — compare the possessive+noun chunks a plan says were met earlier
+    against the quoted chunks in the earlier plans' teach fields
+- id: F-2
+  status: active
+  locations:
+  - lesson: 4
+    step: s1
+    quote: Use the T-703 example for her to introduce W-278.
+  - lesson: 4
+    activity: a3
+    quote: Give one woman a wallet, wardrobe and sofa
+  dimension: learner_fit
+  severity: MINOR
+  claim: L4 has no theory step for the her-possessive, so the learner meets it without
+    explanation. L4 a3 then sets її гаманець / її шафа / її диван beside the agreeing
+    їхній гаманець / їхня шафа / їхнє вікно. This comes straight after two lessons
+    drilling that the possessive changes with noun gender, so the contrast invites
+    exactly the question the plan never answers. VESUM tags the her-possessive indeclinable
+    for every gender (adj:…:nv:pron:pos). T-702 prints it as a single form beside
+    the three-form families. That fact can be stated in one sentence without the pending
+    his form. Without it, learners may suspect an error or invent agreeing forms,
+    contrary to R-27 (small theory step before practice). The fix is to let L4 s1
+    state that this label stays the same with every noun, keeping practice limited
+    to the rehearsed labels.
+  evidence:
+    receipt: rr-473cd743c810514f9027
+- id: F-3
+  status: active
+  locations:
+  - lesson: 4
+    field: slug
+    quote: his-hers-and-my-desk
+  dimension: plan_defect
+  severity: MINOR
+  claim: 'After revisions 9.0–13.0, L4 teaches only the her-possessive plus шафа,
+    олівець, гаманець and диван. It teaches no his form and no desk (стіл belongs
+    to L2), yet the slug, which learners see in the URL, still reads his-hers-and-my-desk.
+    The grammar registry has the same stale scope: G-a1-030 ("his and her keep their
+    form… introduced_at position 8, lesson his-hers-and-my-desk") is still recorded
+    as introduced here, but L4 introduces no grammar and the scope sidecar lists only
+    G-a1-027..029. Later positions that read the registry could therefore assume an
+    invariance point that was never taught; this also touches sequencing. The VESUM
+    receipt confirms the lesson''s only third-person possessive is її. The fix is
+    to rename the slug to match the title and to defer or unassign G-a1-030 until
+    the his form is verified.'
+  evidence:
+    receipt: rr-473cd743c810514f9027
+  could_be_a_gate: yes — flag registry grammar ids whose introduced_at lesson introduces
+    no matching id, and slugs whose tokens are absent from the lesson's title/job
