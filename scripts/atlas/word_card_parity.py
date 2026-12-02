@@ -9,6 +9,7 @@ from collections import Counter
 from pathlib import Path
 
 from scripts.atlas import word_card_foundation as foundation
+from scripts.atlas import word_card_sources as src
 from scripts.atlas.a1_word_cards import selected_assertions
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -121,6 +122,97 @@ def built_cards(directory):
     return cards, {"build_id": build_ids.pop(), "cards_sha256": foundation.digest(hashes)}
 
 
+def canonical_paradigm_slot(slot: str, *, keep_gender: bool) -> str | None:
+    """Map a raw VESUM tag or a builder slot name onto the builder's canonical slot name.
+
+    Historical paradigm assertions store the raw tag (`noun:anim:f:v_dav`). The builder stores
+    the `vesum_slot` name (`v_dav.s`). A key that is not a grammatical slot stays unclassified.
+    """
+    if not isinstance(slot, str) or not slot:
+        return None
+    if ":" in slot:
+        mapped = src.vesum_slot(slot.split(":"), keep_gender, include_related=True)
+    else:
+        tokens = slot.split(".")
+        if not tokens or any(token not in src.SLOT_ORDER for token in tokens):
+            return None
+        mapped = src.slot_key(tokens)
+    if not mapped:
+        return None
+    name = src.slot_name(mapped)
+    if isinstance(name, str) and name:
+        return name
+    return None
+
+
+def _card_pos(card: dict) -> str | None:
+    card_id = card.get("card_id")
+    for assertion in card.get("assertions", ()):
+        if assertion.get("field") != "pos" or assertion.get("subject") != {"kind": "card", "id": card_id}:
+            continue
+        value = assertion.get("value")
+        if isinstance(value, str) and value:
+            return value
+    key = card.get("key_at_creation")
+    pos = key.get("pos") if isinstance(key, dict) else None
+    if isinstance(pos, str) and pos:
+        return pos
+    return None
+
+
+def _canonical_paradigm_values(values: dict, *, keep_gender: bool) -> dict | None:
+    folded: dict[str, set] = {}
+    for slot, forms in values.items():
+        name = canonical_paradigm_slot(slot, keep_gender=keep_gender)
+        if name is None:
+            return None
+        folded.setdefault(name, set()).update(forms)
+    return {key: sorted(folded[key]) for key in sorted(folded)}
+
+
+def _canonical_slots(slots, *, keep_gender: bool) -> list | None:
+    names = []
+    for slot in slots:
+        name = canonical_paradigm_slot(slot, keep_gender=keep_gender)
+        if name is None:
+            return None
+        names.append(name)
+    return sorted(names)
+
+
+def paradigm_difference_class(old: dict, new: dict, before: dict, after: dict) -> str:
+    """Separate a slot-key spelling difference from a form-set difference.
+
+    `slot_key_only` when both sides name the same canonical slots with the same forms and the
+    same field state. Anything else, including a key that will not map, stays `unresolved`.
+    """
+    pos = _card_pos(new) or _card_pos(old)
+    if pos is None:
+        return "unresolved"
+    keep_gender = pos in {"adj", "verb"}
+    old_values = _canonical_paradigm_values(before["values"], keep_gender=keep_gender)
+    new_values = _canonical_paradigm_values(after["values"], keep_gender=keep_gender)
+    old_conflicts = _canonical_slots(before["conflict_slots"], keep_gender=keep_gender)
+    new_conflicts = _canonical_slots(after["conflict_slots"], keep_gender=keep_gender)
+    same_forms = (old_values is not None and old_values == new_values and before["state"] == after["state"]
+                  and old_conflicts is not None and old_conflicts == new_conflicts)
+    key_spelling_differs = before["values"] != after["values"] or before["conflict_slots"] != after["conflict_slots"]
+    if same_forms and key_spelling_differs:
+        return "slot_key_only"
+    return "unresolved"
+
+
+def difference_counts(differences: list) -> dict:
+    """Count parity differences by class. Key-format-only rows are not unresolved."""
+    classes = Counter(item["class"] for item in differences)
+    return {
+        "differences": len(differences),
+        "unresolved_differences": classes["unresolved"],
+        "slot_key_only_differences": classes["slot_key_only"],
+        "difference_classes": dict(sorted(classes.items())),
+    }
+
+
 def field_value(card, field, assertions):
     """Read the selected literal values, retaining all alternatives when the field conflicts."""
     resolution = card["fields"].get(field, {})
@@ -174,7 +266,8 @@ def compare(membership, recovered, built):
             before, before_sources = field_value(old, field, indexes[0])
             after, after_sources = field_value(new, field, indexes[1])
             if before != after:
-                differences.append({"card_id": card_id, "field": field, "class": "unresolved", "old": before,
+                kind = paradigm_difference_class(old, new, before, after) if field == "paradigm" else "unresolved"
+                differences.append({"card_id": card_id, "field": field, "class": kind, "old": before,
                                     "new": after, "old_witnesses": before_sources, "new_witnesses": after_sources})
     return rows, differences
 
@@ -215,8 +308,7 @@ Related: #13581, docs/atlas/word-cards/a1-v1-inventory.md.""",
             report["membership"], report["differences"] = compare(report["membership"], old, new)
             report["counts"].update(built=len(new), compared=len(old.keys() & new.keys()),
                                     missing_built_cards=len(old.keys() - new.keys()),
-                                    differences=len(report["differences"]),
-                                    unresolved_differences=len(report["differences"]))
+                                    **difference_counts(report["differences"]))
         sys.stdout.buffer.write(foundation.canonical(report) + b"\n")
         return 0
     except foundation.Refusal as error:
