@@ -3,7 +3,7 @@ module: checkpoint-first-contact
 level: a1
 sequence: 7
 slug: checkpoint-first-contact
-version: '6.0'
+version: '7.0'
 title: First contact checkpoint
 subtitle: First-contact checkpoint with acquired language
 focus: Complete an integrated first-contact task with previously introduced language. Adult or teen situations
@@ -30,6 +30,7 @@ changelog:
   notes (T-601, T-603..T-607) out of learner-facing s2 task instruction_en into rationale (F-1),
   and recycle W-306 in s1/a1 and s2 so position 6 closing wishes stay active in the checkpoint
   (F-2).'
+- '7.0 (2026-12-02): Use previously introduced vocabulary for the printed occupation cue.'
 arc_ref:
   level: a1
   position: 7
@@ -74,7 +75,6 @@ lessons:
       - W-195
       - W-200
       - W-245
-      - W-260
       - W-312
       - W-081
       - W-101
@@ -100,7 +100,6 @@ lessons:
       - W-195
       - W-200
       - W-245
-      - W-260
       - W-312
       - W-081
       - W-101
@@ -138,7 +137,6 @@ lessons:
       - W-298
       - W-195
       - W-245
-      - W-260
       - W-312
       - W-081
       - W-101
@@ -223,7 +221,6 @@ lessons:
     - W-195
     - W-200
     - W-245
-    - W-260
     - W-312
     - W-081
     - W-101

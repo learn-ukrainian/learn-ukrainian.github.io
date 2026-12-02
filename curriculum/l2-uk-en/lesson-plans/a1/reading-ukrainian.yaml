@@ -3,7 +3,7 @@ module: reading-ukrainian
 level: a1
 sequence: 5
 slug: reading-ukrainian
-version: '23.0'
+version: '24.0'
 title: Алфавіт
 subtitle: Useful labels, complete letter acquisition and handwritten recognition
 focus: Complete the alphabet through useful labels and short exchanges. Decode new combinations of
@@ -59,6 +59,8 @@ changelog:
 - '22.0 (2026-12-02): Use the sourced country label for the voiceless affricate and remove W-259 from
   print and recycling.'
 - '23.0 (2026-12-02): Record the sound change in English for the plan changelog.'
+- '24.0 (2026-12-02): Defer W-188 until its stress is reviewed. Introduce the printed
+  journalist label and surname reply after teaching their last new letters.'
 arc_ref:
   level: a1
   position: 5
@@ -92,10 +94,6 @@ lessons:
       - T-406
     vocabulary:
       core:
-      - lemma: вишиванка
-        evidence: W-188
-        forms:
-        - noun:inanim:f:v_naz
       - lemma: герб
         evidence: W-189
         forms:
@@ -112,13 +110,16 @@ lessons:
         evidence: W-215
         forms:
         - noun:inanim:f:v_naz
+      - lemma: журналіст
+        evidence: W-320
+        forms:
+        - noun:anim:m:v_naz
       incidental: []
       recycled:
       - W-205
       - W-195
       - W-196
       - W-240
-      - W-320
   steps:
   - id: s1
     kind: teach
@@ -127,9 +128,9 @@ lessons:
       «ґанок» (printed lowercase per T-413) and «гасити» from T-406 as printed contrast examples
       alongside the native audio models. Use T-403 to compare Ґ/К and Ж/Ш.
       Show which member uses voice and have the learner compare throat vibration.
-      Decode the fixed example «ґанок» from T-413 and T-406, then read «жук», «юшка» and «вишиванка»
-      on display cards. Read the already familiar wife and journalist labels for the first time and
-      locate Ж in each. Keep the print cues and worked comparisons visible when playback is skipped.
+      Decode the fixed example «ґанок» from T-413 and T-406, then read «жук» and «юшка»
+      on display cards. Read the wife label and introduce the printed journalist label from W-320.
+      Locate Ж in each. Keep the print cues and worked comparisons visible when playback is skipped.
       Match a trident image to the acquired coat-of-arms label, read the flag display label
       («прапор»), and read the exact trident label from T-408.
     introduces:
@@ -137,11 +138,11 @@ lessons:
       grammar: &id002
       - G-a1-022
       vocabulary:
-      - W-188
       - W-189
       - W-194
       - W-219
       - W-215
+      - W-320
     uses:
       grammar: []
       vocabulary:
@@ -149,7 +150,6 @@ lessons:
       - W-195
       - W-196
       - W-240
-      - W-320
     evidence: &id003
     - T-403
     - T-406
@@ -167,7 +167,6 @@ lessons:
     uses:
       grammar: *id002
       vocabulary:
-      - W-188
       - W-189
       - W-194
       - W-219
@@ -188,13 +187,12 @@ lessons:
     type: image-to-letter
     placement: inline
     focus: Listen to the isolated publisher recordings V-402 and V-409 and choose Ґ or Г without
-      visible word-spelling cues. Then match pictures of the four practised display objects whose
-      labels contain Г, Ж or Ш (coat of arms, beetle, soup and embroidered shirt) to their target
+      visible word-spelling cues. Then match pictures of the three practised display objects whose
+      labels contain Г, Ж or Ш (coat of arms, beetle and soup) to their target
       letters Г, Ж or Ш, and read the flag label («прапор») and the trident label («тризуб») by
       their pictures. Give a sound cue and the correct glyph in feedback using T-406 and the
       publisher models.
     targets:
-    - W-188
     - W-189
     - W-194
     - W-219
@@ -212,7 +210,6 @@ lessons:
       throat-vibration cue in the key. Repeat with the acquired labels that contain Ж or Ш. Match
       one display label to its picture after the sound check.
     targets:
-    - W-188
     - W-189
     - W-194
     - W-219
@@ -288,24 +285,25 @@ lessons:
         evidence: W-242
         forms:
         - noun:inanim:f:v_naz
+      - lemma: Моє прізвище...
+        evidence: W-297
+        forms: []
       incidental: []
       recycled:
-      - W-188
       - W-189
       - W-194
       - W-215
       - W-220
       - W-200
       - W-233
-      - W-297
   steps:
   - id: s1
     kind: teach
     teach: Introduce Ч and Щ with T-402 and V-404 through V-406. Read the familiar night, evening
       and spouse words with Ч, and compare them with the single Ш sound in the soup label.
       Decode «щука» from T-402 and «Польща» from T-411 with the two sounds of Щ. Read «Чехія»
-      from the same country list for another Ч example. Read the already practised surname
-      reply and find the same two sounds in its surname word. Then read the Easter-egg, viburnum, stork,
+      from the same country list for another Ч example. Introduce the printed surname reply from W-297
+      and find the same two sounds in its surname word. Then read the Easter-egg, viburnum, stork,
       food and mace display labels from their word records, using pictures and dictionary meanings.
     introduces:
       letters: *id004
@@ -317,17 +315,16 @@ lessons:
       - W-192
       - W-121
       - W-242
+      - W-297
     uses:
       grammar: []
       vocabulary:
-      - W-188
       - W-189
       - W-194
       - W-215
       - W-220
       - W-200
       - W-233
-      - W-297
     evidence: &id006
     - T-402
     - T-403
@@ -348,7 +345,6 @@ lessons:
       - W-192
       - W-121
       - W-242
-      - W-188
       - W-189
       - W-194
       - W-215
@@ -461,7 +457,6 @@ lessons:
       - lemma: алфавіт
         evidence: W-173
       recycled:
-      - W-188
       - W-194
       - W-193
       - W-220
@@ -487,7 +482,6 @@ lessons:
     uses:
       grammar: []
       vocabulary:
-      - W-188
       - W-194
       - W-193
       - W-220
@@ -509,7 +503,6 @@ lessons:
       - W-217
       - W-218
       - W-216
-      - W-188
       - W-194
       - W-193
       - W-220
@@ -546,7 +539,6 @@ lessons:
     - W-217
     - W-218
     - W-216
-    - W-188
     - W-194
     - W-193
     - W-220
@@ -627,7 +619,6 @@ lessons:
       recycled:
       - W-091
       - W-093
-      - W-188
       - W-194
       - W-193
       - W-297
@@ -666,7 +657,6 @@ lessons:
       vocabulary:
       - W-091
       - W-093
-      - W-188
       - W-194
       - W-193
       - W-297
@@ -698,7 +688,6 @@ lessons:
       - W-311
       - W-091
       - W-093
-      - W-188
       - W-194
       - W-193
       - W-297
@@ -760,7 +749,6 @@ lessons:
     - W-311
     - W-091
     - W-093
-    - W-188
     learner_reads: []
   - id: a3
     type: match-up
@@ -829,7 +817,6 @@ lessons:
       - lemma: алфавіт
         evidence: W-173
       recycled:
-      - W-188
       - W-191
       - W-192
       - W-193
@@ -850,7 +837,7 @@ lessons:
       letters (1:16 А а through 4:33 Я я), highlighting visually deceptive cursive shapes at
       their start times (Г г 1:39, Ґ ґ 1:45, Д д 1:53, И и 2:23, Л л 2:53, М м 2:58, П п 3:18,
       Т т 3:33, Ш ш 4:08, Щ щ 4:18). Practise reading handwritten cursive forms built solely
-      from letters in 1:16-4:38 for familiar module words («вишиванка», «калина», «лелека»,
+      from letters in 1:16-4:38 for familiar module words («калина», «лелека»,
       «писанка», «прапор», «Україна», «Київ», «алфавіт») and the supplied directory names
       («Леся Українка» from T-407, «Тарас Шевченко» and «Іван Франко» from T-410) and matching
       them to printed entries.
@@ -862,7 +849,6 @@ lessons:
       grammar:
       - G-a1-025
       vocabulary:
-      - W-188
       - W-191
       - W-192
       - W-193
@@ -941,7 +927,6 @@ lessons:
       grammar:
       - G-a1-025
       vocabulary:
-      - W-188
       - W-191
       - W-192
       - W-193
@@ -975,7 +960,6 @@ lessons:
       cards of familiar labels and the supplied names from T-407 and T-410 to their printed
       entries. Explain in feedback which handwritten stroke distinguishes each match from print.
     targets:
-    - W-188
     - W-191
     - W-192
     - W-193
@@ -1040,7 +1024,6 @@ lessons:
       from T-407 and T-410) for initial capitals (T-407) and exact letter correspondence (T-406)
       using closed printed options. Keep free handwriting out of this scored quiz.
     targets:
-    - W-188
     - W-191
     - W-192
     - W-193
@@ -1056,7 +1039,6 @@ lessons:
       - Тарас Шевченко
       - Іван Франко
     options:
-    - вишиванка
     - калина
     - лелека
     - писанка
@@ -1095,7 +1077,6 @@ lessons:
       core: []
       incidental: []
       recycled:
-      - W-188
       - W-189
       - W-194
       - W-193
@@ -1126,7 +1107,6 @@ lessons:
       - G-a1-024
       - G-a1-025
       vocabulary:
-      - W-188
       - W-189
       - W-194
       - W-193

@@ -3,7 +3,7 @@ module: first-conversations
 level: a1
 sequence: 6
 slug: first-conversations
-version: '12.0'
+version: '13.0'
 title: Дуже приємно!
 subtitle: Purposeful first conversations and appropriate endings
 focus: Sustain a scaffolded 4-6-turn conversation with greetings, Добраніч, personal data, family and
@@ -49,6 +49,7 @@ changelog:
 - '11.0 (2026-12-02): Remove the final vowel from L1 a1 and retire W-259 from recycled practice.'
 - '12.0 (2026-12-02): Assess question intonation from the recorded formal name question. Use print
   stress cues for transfer words without a bound recording.'
+- '13.0 (2026-12-02): Use the familiar family-photo route while the word-store stress for W-188 is pending.'
 arc_ref:
   level: a1
   position: 6
@@ -310,7 +311,6 @@ lessons:
       - W-101
       - W-010
       - W-011
-      - W-188
   steps:
   - id: s1
     kind: teach
@@ -318,8 +318,7 @@ lessons:
       a short response paired with thanks (W-292), and a suitable close. Build the check-in with
       W-279 and W-002. Add the sourced neutral status, polite regret (paired with W-062 «ні» as
       «Ні, на жаль.» rather than a stand-alone fragment) and good-day formulas as whole chunks.
-      Identify a culturally grounded familiar belonging (W-188 «вишиванка») with the previously
-      supported possessive label, keeping the family-photo route available. Change an owner or
+      Use a familiar family photo with the previously supported possessive phrase. Change an owner or
       interlocutor and adapt the exchange; no unavailable formula is taught.
     introduces:
       letters: *id004
@@ -346,7 +345,6 @@ lessons:
       - W-101
       - W-010
       - W-011
-      - W-188
     evidence: &id006
     - T-502
     - T-504
@@ -381,7 +379,6 @@ lessons:
       - W-101
       - W-010
       - W-011
-      - W-188
     evidence: *id006
     practice:
     - a2
@@ -652,7 +649,6 @@ lessons:
       - W-101
       - W-010
       - W-011
-      - W-188
       - W-238
       - W-236
       - W-305
@@ -693,7 +689,6 @@ lessons:
       - W-101
       - W-010
       - W-011
-      - W-188
       - W-238
       - W-236
       - W-305
