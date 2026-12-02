@@ -3,7 +3,7 @@ module: sounds-letters-and-hello
 level: a1
 sequence: 2
 slug: sounds-letters-and-hello
-version: '23.0'
+version: '24.0'
 title: Привіт!
 subtitle: Useful spoken greetings, staged sound-letter links, stress and speech melody
 focus: Adult first encounters with English support, an alphabet overview, twelve acquired letters, greetings
@@ -55,6 +55,8 @@ changelog:
   from unstressed vowels in example words.'
 - '22.0 (2026-12-02): Use V-113 for listening-only farewell recognition and keep it out of the vocabulary deck.'
 - '23.0 (2026-12-02): Check stress on a listening example that the lesson has not already marked.'
+- '24.0 (2026-12-02): Use English lesson headings, include courtesy in the lesson 4 job,
+  explain why W-274 stays listening-only here and remove an unrelated citation from lesson 2.'
 arc_ref:
   level: a1
   position: 2
@@ -114,7 +116,7 @@ lessons:
     teach: Give a familiar-peer arrival situation and its meaning in English. Play the dedicated V-105 greeting,
       let the learner echo it, and compare the sound they heard with the idea of a written letter. Keep
       the written Ukrainian greeting out of the worked models, answer options and feedback until lesson
-      3. Treat the module and lesson headings as navigation. Pair each worked scene with its English
+      3. Pair each worked scene with its English
       meaning so it can also be studied without playback.
     introduces:
       letters: []
@@ -237,7 +239,7 @@ lessons:
     patterns: []
 - n: 2
   slug: vowels-and-first-words
-  title: Голосні на слух
+  title: Hear and identify the vowels
   kind: teach
   job: Connect the heard vowel sounds to the staged signs, recognise Т and learn everyday time words by
     ear.
@@ -334,7 +336,6 @@ lessons:
       grammar: []
       vocabulary: []
     evidence:
-    - T-106
     - V-106
     - V-110
     - V-108
@@ -465,7 +466,7 @@ lessons:
     patterns: []
 - n: 3
   slug: greetings-in-print
-  title: Читаємо й пишемо «Привіт!»
+  title: Read and copy the familiar greeting
   kind: teach
   job: Read and copy the familiar greeting after learning its remaining letters, then select an opening
     for a familiar peer or new acquaintance and an informal farewell for a familiar peer.
@@ -551,8 +552,9 @@ lessons:
     - a2
     needs: []
     teach: Play V-111 for greeting a new acquaintance and V-112 and V-113 when leaving familiar peers.
-      Keep each fixed chunk intact and by ear. Use V-113 only to recognise a familiar-peer farewell.
-      Show its meaning in English. The text route uses English situation cues and the already
+      Keep each fixed chunk intact and by ear. Position 2 owns the V-113 farewell as a recognition
+      item pending exact-form stress verification. Play that recording and show its meaning in English.
+      The text route uses English situation cues and the already
       decodable greeting and negative response. Teach the formula in V-112 (W-294) as an informal farewell to one person, “bye”,
       following the ВТС entry for бувати and Balla’s informal farewell sense at “so long”. Use that meaning
       in the model and feedback. Introduce W-236 as “well” or “fine” in reply to an English check-in.
@@ -686,12 +688,13 @@ lessons:
     patterns: []
 - n: 4
   slug: stress-and-speech-melody
-  title: Наголос та інтонація
+  title: Courtesy, stress and speech melody
   kind: teach
-  job: Hear contrasting stress positions and say a familiar Ukrainian response with statement, question
-    and exclamation contours.
-  rationale: Compare real stress examples from the bound phrases. Draw the three speech contours and rehearse
-    them with a decodable response. Use an English speaking situation for each contour.
+  job: Hear contrasting stress positions, practise statement, question and exclamation contours,
+    and use the three courtesy formulas in context.
+  rationale: Compare stress examples from the recordings. Draw the three speech contours and rehearse
+    them with a decodable response. Use English situations to choose a contour and to practise
+    thanking, requesting, responding to thanks and apologising.
   inventory:
     phonetics:
       letters: []
@@ -897,7 +900,7 @@ lessons:
     patterns: []
 - n: 5
   slug: greeting-and-leaving
-  title: Добрий день!
+  title: Greet and take leave by time of day
   kind: teach
   job: Choose a time-appropriate greeting and farewell for an adult peer or receptionist, and take a short
     spoken turn.
@@ -1098,7 +1101,7 @@ lessons:
     patterns: []
 - n: 6
   slug: my-first-spoken-encounter
-  title: Моя розмова
+  title: Rehearse a first encounter
   kind: recap
   job: Carry out a first encounter with a peer or receptionist. Greet them, answer a check-in and a seat
     offer, give thanks and take leave. Read and copy the familiar peer greeting from its model.
