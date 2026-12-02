@@ -175,7 +175,7 @@
         "One or two hushing sounds",
         "Joined sounds in object labels",
         "Alphabet order and capital letters",
-        "Handwritten letters and writing your name",
+        "Handwritten letters and writing names",
         "Reading and labelling a display"
       ],
       "scope": {
@@ -183,7 +183,7 @@
         "grammar_points": 4,
         "core_lemmas": 19
       },
-      "state": "planned",
+      "state": "plan_reviewed",
       "previous_edition_href": "/a1-v1/reading-ukrainian/"
     },
     {
@@ -220,7 +220,7 @@
         "grammar_points": 1,
         "core_lemmas": 8
       },
-      "state": "planned",
+      "state": "plan_reviewed",
       "previous_edition_href": null
     },
     {
@@ -251,7 +251,7 @@
         "grammar_points": 0,
         "core_lemmas": 0
       },
-      "state": "planned",
+      "state": "plan_reviewed",
       "previous_edition_href": "/a1-v1/checkpoint-first-contact/"
     },
     {
@@ -289,7 +289,7 @@
         "grammar_points": 4,
         "core_lemmas": 27
       },
-      "state": "planned",
+      "state": "plan_reviewed",
       "previous_edition_href": "/a1-v1/things-have-gender/"
     },
     {
