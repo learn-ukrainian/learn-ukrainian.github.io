@@ -6,6 +6,7 @@ import contextlib
 import hashlib
 import importlib.util
 import json
+import re
 import sqlite3
 import sys
 from datetime import UTC, datetime
@@ -131,16 +132,20 @@ def _esum_cli(module, role, inputs):
 
 
 def _discover_target_sites():
-    """Count every use of ``ExplicitStoreWriteTarget`` under scripts/ by (repo-relative path, enclosing function).
+    """Find every use of ``ExplicitStoreWriteTarget`` under scripts/, by (repo-relative path, enclosing function).
 
-    Fail closed: any bare name, ``module.name`` attribute, ``from ... import ... as`` alias or string naming the
-    constructor counts, not only direct calls, so an assignment to another name, ``getattr`` or ``partial`` cannot
-    hide a site. Import statements themselves do not count.
+    Returns ``(calls, indirect)`` counters. A *call* is the constructor (bare name, ``module.name`` or a
+    ``from ... import ... as`` alias) called directly. Anything else that names it, such as an assignment to another
+    name, ``getattr``, ``partial``, an annotation, or a string (adjacent literals are joined by the parser), is an
+    *indirect* use: calls through the new name are invisible, so the census refuses it. A file is skipped only when the
+    name cannot occur in it even after adjacent string literals are joined. Import statements themselves do not count.
     """
-    found = collections.Counter()
+    calls, indirect = collections.Counter(), collections.Counter()
     for path in sorted((REPO / "scripts").rglob("*.py")):
         text = path.read_text(encoding="utf-8")
-        if "ExplicitStoreWriteTarget" not in text:
+        # Parsing every script costs a minute; skip a file only when no spelling of the name can occur in it, so the
+        # quotes, spaces and line continuations that split adjacent string literals are dropped before the search.
+        if "ExplicitStoreWriteTarget" not in re.sub(r"[\s'\"\\]+", "", text):
             continue
         tree = ast.parse(text)
         names = {"ExplicitStoreWriteTarget"} | {
@@ -148,20 +153,29 @@ def _discover_target_sites():
             for alias in node.names if alias.name == "ExplicitStoreWriteTarget" and alias.asname}
         stack = []
 
-        def visit(node, path=path, stack=stack, names=names):
+        def named(node, names=names):
+            return (getattr(node, "id", None) in names or getattr(node, "attr", None) in names
+                    or (isinstance(node, ast.Constant) and node.value in names))
+
+        def visit(node, path=path, stack=stack, named=named):
             scope = isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef)
             if scope:
                 stack.append(node.name)
-            if (getattr(node, "id", None) in names or getattr(node, "attr", None) in names
-                    or (isinstance(node, ast.Constant) and node.value in names)):
-                found[(path.relative_to(REPO).as_posix(), ".".join(stack))] += 1
-            for child in ast.iter_child_nodes(node):
+            key = (path.relative_to(REPO).as_posix(), ".".join(stack))
+            if isinstance(node, ast.Call) and named(node.func):
+                calls[key] += 1
+                children = [*node.args, *node.keywords]
+            else:
+                if named(node):
+                    indirect[key] += 1
+                children = list(ast.iter_child_nodes(node))
+            for child in children:
                 visit(child)
             if scope:
                 stack.pop()
 
         visit(tree)
-    return found
+    return calls, indirect
 
 
 # Sites that always pass a fixed role and a required location, so no omitted --db can drop the role.
@@ -258,15 +272,16 @@ def _site_module(name, monkeypatch):
     return module
 
 
-DISCOVERED_TARGET_SITES = _discover_target_sites()
+DISCOVERED_TARGET_SITES, INDIRECT_TARGET_USES = _discover_target_sites()
 # An entry keyed ``*_cli`` or ``*_check`` is a second way into an already listed site, so it covers no extra call.
 LISTED_TARGET_SITES = collections.Counter(
     (_site_path(module), function) for key, (module, function, _call) in EXPLICIT_TARGET_SITES.items()
     if not key.endswith(("_cli", "_check")))
-# Discovered sites nobody listed become cases of their own, so adding a site without its guard run fails here.
-UNLISTED_TARGET_SITES = [f"unlisted {path}::{function}" for (path, function), count in sorted(
-    DISCOVERED_TARGET_SITES.items())
-    if count > LISTED_TARGET_SITES[(path, function)] + UNCONDITIONAL_TARGET_SITES.get((path, function), 0)]
+# Discovered sites nobody listed, and every indirect use, become cases of their own, so a site without its guard run fails here.
+UNLISTED_TARGET_SITES = [
+    *(f"unlisted {path}::{function}" for (path, function), count in sorted(DISCOVERED_TARGET_SITES.items())
+      if count > LISTED_TARGET_SITES[(path, function)] + UNCONDITIONAL_TARGET_SITES.get((path, function), 0)),
+    *(f"indirect {path}::{function}" for path, function in sorted(INDIRECT_TARGET_USES))]
 
 
 @pytest.mark.parametrize("role", ["staging", "shadow", "active"])
@@ -284,7 +299,9 @@ def test_non_active_role_without_explicit_store_is_refused_before_store_selectio
     monkeypatch.setenv(topology.STORE_FILES["vesum"][1], str(tmp_path / "scratch-vesum.db"))
     assert all(DISCOVERED_TARGET_SITES[key] >= count for key, count in UNCONDITIONAL_TARGET_SITES.items()), (
         "stale UNCONDITIONAL_TARGET_SITES entry")
-    assert site in EXPLICIT_TARGET_SITES, f"{site}: add it to EXPLICIT_TARGET_SITES with a call that omits --db"
+    assert site in EXPLICIT_TARGET_SITES, (
+        f"{site}: call ExplicitStoreWriteTarget directly and list that call in EXPLICIT_TARGET_SITES with a call "
+        "that omits --db; an indirect use (assignment, getattr, partial, annotation, string) is refused")
     module_name, function, call = EXPLICIT_TARGET_SITES[site]
     assert (_site_path(module_name), function) in DISCOVERED_TARGET_SITES, f"{site}: no such target site (stale entry)"
     module = _site_module(module_name, monkeypatch)
