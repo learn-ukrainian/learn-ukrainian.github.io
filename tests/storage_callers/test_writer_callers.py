@@ -2,7 +2,6 @@
 
 import contextlib
 import hashlib
-import importlib
 import importlib.util
 import json
 import sqlite3
@@ -11,6 +10,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
+from lu_machinery.lib.readonly_sqlite import import_named_module
 from lu_machinery.storage import generations, topology
 
 from scripts.ingest import dictionary_ingest as writer
@@ -195,7 +195,7 @@ EXPLICIT_TARGET_SITES = {
 
 def _site_module(name, monkeypatch):
     if not name.endswith(".py"):
-        return importlib.import_module(name)
+        return import_named_module(name)
     spec = importlib.util.spec_from_file_location(f"_explicit_target_{Path(name).stem.replace('-', '_')}", REPO / name)
     module = importlib.util.module_from_spec(spec)
     monkeypatch.setitem(sys.modules, spec.name, module)
