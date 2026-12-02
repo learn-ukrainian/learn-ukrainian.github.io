@@ -582,10 +582,10 @@ def _evidence_cases(root: Path) -> list[dict[str, Any]]:
                 manifest_sha256=MANIFEST_SHA,
                 tool=receipt_tool,
                 server_version="fixture",
-                arguments={"query": "p"},
+                arguments={"query": "sounds"},
                 snapshots={},
                 status="ok",
-                result="Found 1 results for: p\nprinted page 13: sounds before letters",
+                result="Found 1 results for: sounds\nprinted page 13: sounds before letters",
             )
             receipts = [rid]
             used[0] |= {"receipt": rid, "quote": "sounds before letters"}
@@ -1146,7 +1146,7 @@ def _vesum_batch(words: list[str]) -> str:
 
 def _textbook(n: int) -> str:
     return (
-        f'Found 1 results for: "q{n}"\n\n### Result 1\n- **Chunk ID**: `chunk-{n:02d}`\n'
+        f'Found 1 results for: "sentence {n:02d}"\n\n### Result 1\n- **Chunk ID**: `chunk-{n:02d}`\n'
         f"- **Text**:\nsentence {n:02d} of the page"
     )
 
@@ -1187,7 +1187,7 @@ def _writer_claims(fx: Fixture, batched_role: str, words: list[str], claims: lis
                 )
             )
     for n, claim in enumerate(claims, 1):
-        rid = fx.call("judge", "search_text", {"query": f"q{n}"}, _textbook(n))
+        rid = fx.call("judge", "search_text", {"query": f"sentence {n:02d}"}, _textbook(n))
         slots.append({"slot_id": f"i{n}", "facet": "naturalness"})
         assertions.append(
             _assertion(
@@ -1326,7 +1326,7 @@ def _max_review(root: Path, family: str) -> tuple[Fixture, str, list, list, Any]
             for part in PEDAGOGY_ANCHORS[defect]:
                 kind = part[0]
                 if kind == "textbook_page":
-                    rid = fx.call("candidate", "search_text", {"query": f"q{n}"}, _textbook(n))
+                    rid = fx.call("candidate", "search_text", {"query": f"sentence {n:02d}"}, _textbook(n))
                     receipts.append(rid)
                     anchors.append({"kind": kind, "evidence": None, "receipt": rid, "quote": f"sentence {n:02d}"})
                 elif kind == "learner_state":

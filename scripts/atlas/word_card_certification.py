@@ -593,7 +593,7 @@ def _native50_sources(score: dict, facet: str, lemma: str, calls: dict) -> None:
                      and isinstance(body, str) and bool(body.strip()) and not call.get("output_missing")
                      and _SAVED_OUTPUT_POINTER_RE.search(body) is None,
                      "original50_per_card_sources_missing")
-        outcome = classify_outcome(tool, "ok", body)
+        outcome = classify_outcome(tool, "ok", body, arguments=arguments)
         start, end = reference["span"]
         gold.require(outcome["status"] == "hits_found" and outcome["hits"] > 0
                      and 0 <= start < end <= len(body) and body[start:end] == reference["quote"],

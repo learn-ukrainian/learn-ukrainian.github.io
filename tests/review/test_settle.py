@@ -100,11 +100,13 @@ class World:
             snapshots={},
             status=status,
             result=result,
+            # Facts as the Sources recorder stores them, filter attestation included.
             outcome_facts={
                 "call_status": "ok",
                 "hits": hits,
                 "status": "hits_found" if hits else "no_hits",
                 "unavailable": False,
+                "filters_resolved": True,
             },
         )
 
@@ -278,13 +280,13 @@ def _broadened(
     world: World, *, result: str | None = None, status: str = "ok", category_only: str | None = None
 ) -> list[dict[str, str]]:
     calls = [
-        ("lemma", "inspect_word", {}),
-        ("construction", "search_style_guide", {}),
-        ("style_prose", "search_text", {"source_file": "antonenko-davydovych-yak-my-hovorymo"}),
-        ("ua_gec_context", "search_ua_gec_errors", {}),
-        ("grac", "query_grac", {}),
-        ("pravopys", "query_pravopys", {}),
-        ("counterevidence", "query_sum20", {}),
+        ("lemma", "inspect_word", {"word": "construction"}),
+        ("construction", "search_style_guide", {"query": "construction"}),
+        ("style_prose", "search_text", {"query": "construction", "source_file": "antonenko-davydovych-yak-my-hovorymo"}),
+        ("ua_gec_context", "search_ua_gec_errors", {"query": "construction"}),
+        ("grac", "query_grac", {"query": "construction"}),
+        ("pravopys", "query_pravopys", {"topic": "construction"}),
+        ("counterevidence", "query_sum20", {"word": "construction"}),
     ]
     searches = []
     for category, tool, arguments in calls:

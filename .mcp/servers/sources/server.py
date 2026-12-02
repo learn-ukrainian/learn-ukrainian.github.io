@@ -1539,6 +1539,13 @@ async def handle_verify_quote(args: dict) -> list[TextContent]:
             }
         )
 
+    if not candidates:
+        from wiki.sources_db import literary_authors
+
+        authors = await asyncio.to_thread(literary_authors)
+        if author_query not in {_normalize_author_name(author) for author in authors}:
+            unresolved = [f"unknown author {args.get('author')!r}"]
+            return [TextContent(type="text", text=_unresolved_filter_text("verify_quote", unresolved))]
     candidates.sort(key=lambda item: item["confidence"], reverse=True)
     matched = bool(candidates and candidates[0]["confidence"] >= min_confidence)
     result = {
@@ -1884,11 +1891,13 @@ def _review_record(
     it instead of deriving it. None when no outcome name applies (refused call).
     """
     from scripts.review.receipts.ledger import freeze_arguments
-    from scripts.review.receipts.outcomes import classify_outcome, search_outcome
+    from scripts.review.receipts.outcomes import FILTERS_RESOLVED, classify_outcome, search_outcome
 
     try:
         result_text = _review_result_text(content)
-        facts = classify_outcome(name, status, result_text)
+        facts = classify_outcome(name, status, result_text, arguments=freeze_arguments(arguments))
+        # This server answers a filter value that names nothing with invalid_input (#13469).
+        facts[FILTERS_RESOLVED] = True
         receipt_id = recorder.record(
             tool=name,
             arguments=freeze_arguments(arguments),
@@ -2526,6 +2535,14 @@ async def _execute_tool_call(_ctx: Any, params: CallToolRequestParams) -> CallTo
 server = Server("sources", on_list_tools=_on_list_tools, on_call_tool=_on_call_tool)
 
 
+def _unresolved_filter_text(tool: str, unresolved: list[str]) -> str:
+    """The answer to a filter value that names nothing in its source (#13469).
+
+    Such a search is vacuous, so it must not share the tool's miss text.
+    """
+    return f"invalid_input: {tool} filter names nothing to search: {'; '.join(unresolved)}."
+
+
 async def handle_search_text(args: dict):
     query = args["query"]
     limit = min(args.get("limit", 5), 20)
@@ -2534,11 +2551,29 @@ async def handle_search_text(args: dict):
     include_superseded = args.get("include_superseded", False) is True
     query_obj = {"query": query, "limit": limit, "subject": subject, "source_file": source_file, "include_superseded": include_superseded}
 
-    from wiki.sources_db import search_textbooks
+    from wiki.sources_db import search_textbooks, unresolved_textbook_filters
 
     keywords, dropped = split_fts_keywords(query)
     hits = await asyncio.to_thread(search_textbooks, keywords, limit, subject=subject, source_file=source_file, include_superseded=include_superseded)
 
+    unresolved = (
+        []
+        if hits
+        else await asyncio.to_thread(
+            unresolved_textbook_filters, subject, source_file, include_superseded=include_superseded
+        )
+    )
+    if unresolved:
+        prose = _unresolved_filter_text("search_text", unresolved)
+        envelope = build_search_envelope(
+            tool="search_text",
+            query=query_obj,
+            hits=[],
+            summary_prose=prose,
+            status="error",
+            error_code="invalid_input",
+        )
+        return [TextContent(type="text", text=prose)], envelope
     if not hits:
         prose = "No results found."
         envelope = build_search_envelope(
@@ -2643,6 +2678,23 @@ async def handle_search_literary(args: dict):
     return [TextContent(type="text", text=prose)], envelope
 
 
+def _unresolved_resource_filters(level: object, module: object) -> list[str]:
+    """``level`` and ``module`` values no catalogue resource carries, matched as ``search_resources`` matches them."""
+    from wiki.sources_db import _get_conn
+
+    unresolved = []
+    for name, column, value in (
+        ("level", "levels", level.upper() if isinstance(level, str) else level),
+        ("module", "modules", module),
+    ):
+        if value and _get_conn().execute(
+            f"SELECT 1 FROM resource_catalogue r WHERE EXISTS (SELECT 1 FROM json_each(r.{column}) WHERE value=?) LIMIT 1",
+            (value,),
+        ).fetchone() is None:
+            unresolved.append(f"unknown {name} {value!r}")
+    return unresolved
+
+
 async def handle_search_resources(args: dict):
     from scripts.ingest.resource_catalogue_ingest import ResourceCatalogueMissingError, search_resources
     from wiki.sources_db import _get_conn
@@ -2668,6 +2720,18 @@ async def handle_search_resources(args: dict):
             summary_prose=prose,
             status="error",
             error_code="resource_catalogue_missing",
+        )
+        return [TextContent(type="text", text=prose)], envelope
+    unresolved = [] if hits else await asyncio.to_thread(_unresolved_resource_filters, query["level"], query["module"])
+    if unresolved:
+        prose = _unresolved_filter_text("search_resources", unresolved)
+        envelope = build_search_envelope(
+            tool="search_resources",
+            query=query,
+            hits=[],
+            summary_prose=prose,
+            status="error",
+            error_code="invalid_input",
         )
         return [TextContent(type="text", text=prose)], envelope
     lines = [f"Found {len(hits)} catalogue resources (returned ranking order):"] if hits else []
@@ -2734,12 +2798,20 @@ async def handle_search_ua_gec_errors(args: dict) -> list[TextContent]:
     tag_filter = args.get("tag_filter")
     require_native_author = args.get("require_native_author", False)
 
-    from wiki.sources_db import search_ua_gec_errors
+    from wiki.sources_db import search_ua_gec_errors, ua_gec_error_types
 
     hits = await asyncio.to_thread(
         search_ua_gec_errors, query, tag_filter=tag_filter, limit=limit, require_native_author=require_native_author
     )
 
+    if not hits and tag_filter:
+        if isinstance(tag_filter, list):
+            known = await asyncio.to_thread(ua_gec_error_types)
+            unresolved = [f"unknown tag {tag!r}" for tag in tag_filter if not isinstance(tag, str) or tag not in known]
+        else:
+            unresolved = [f"tag_filter {tag_filter!r} is not a list"]
+        if unresolved:
+            return [TextContent(type="text", text=_unresolved_filter_text("search_ua_gec_errors", unresolved))]
     if not hits:
         return [TextContent(type="text", text=f'No UA-GEC results found for: "{query}"')]
 
@@ -2978,12 +3050,78 @@ async def handle_check_modern_form(args: dict):
     return await v4_handlers.handle_check_modern_form(args)
 
 
+_VESUM_POS_SETS: dict[tuple[object, ...], frozenset[str]] = {}
+_VESUM_POS_LOCK = threading.Lock()
+
+
+def _vesum_pos_values(view: str) -> frozenset[str]:
+    """Every ``pos`` in a VESUM view, built once per VESUM file identity (#13469).
+
+    ``forms`` is what verify_word and verify_words read; ``forms_all`` is what
+    the inspect lookups read, marked analyses included.
+    """
+    import os
+
+    from scripts.verification.vesum import get_vesum_connection
+
+    with get_vesum_connection() as conn:
+        path = next((str(row[2]) for row in conn.execute("PRAGMA database_list") if row[1] == "main"), "")
+        try:
+            stat = os.stat(path) if path else None
+        except OSError:
+            stat = None
+        if stat is None:  # an in-memory or unstatable store has no identity to cache under
+            return frozenset(str(row[0]) for row in conn.execute(f"SELECT DISTINCT pos FROM {view}"))
+        identity = (path, stat.st_ino, stat.st_mtime_ns)
+        with _VESUM_POS_LOCK:
+            cached = _VESUM_POS_SETS.get((view, *identity))
+        if cached is None:
+            cached = frozenset(str(row[0]) for row in conn.execute(f"SELECT DISTINCT pos FROM {view}"))
+            with _VESUM_POS_LOCK:
+                # Both views of the generation being read stay; other generations go.
+                for stale in [key for key in _VESUM_POS_SETS if key[1:] != identity]:
+                    del _VESUM_POS_SETS[stale]
+                _VESUM_POS_SETS[(view, *identity)] = cached
+    return cached
+
+
+def _unknown_vesum_pos(args: object, view: str) -> str | None:
+    """The refusal phrase for a ``pos_filter`` no VESUM row of ``view`` carries, else None.
+
+    Checked only after a miss: the lookups compare it by equality and answer
+    NOT FOUND, which would read as the word's absence.
+    """
+    pos_filter = args.get("pos_filter") if isinstance(args, dict) else None
+    if pos_filter in (None, ""):
+        return None
+    if isinstance(pos_filter, str) and pos_filter in _vesum_pos_values(view):
+        return None
+    return f"unknown pos_filter {pos_filter!r}"
+
+
+async def _vesum_with_pos_check(tool: str, args: dict, handler: Any):
+    """Run a v4 VESUM handler; a miss under an unknown ``pos_filter`` becomes its invalid_input response."""
+    returned = await handler(args)
+    outcome = returned[1] if isinstance(returned, tuple) and len(returned) == 2 else None
+    # Only a genuine miss: verify_word's not_found, or verify_words with no word found.
+    if not isinstance(outcome, dict) or outcome.get("match_count") != 0:
+        return returned
+    if outcome.get("disposition") not in {"not_found", "partial"}:
+        return returned
+    unknown = await asyncio.to_thread(_unknown_vesum_pos, args, "forms")
+    if unknown is None:
+        return returned
+    query = {key: args.get(key) for key in ("word", "words", "pos_filter") if key in args}
+    refusal = {"tool": tool, "disposition": "invalid_input", "success": False, "evidence_identifiers": []}
+    return v4_handlers._vesum_response(refusal, query=query, hits=[], prose=_unresolved_filter_text(tool, [unknown]))
+
+
 async def handle_verify_word(args: dict):
-    return await v4_handlers.handle_verify_word(args)
+    return await _vesum_with_pos_check("verify_word", args, v4_handlers.handle_verify_word)
 
 
 async def handle_verify_words(args: dict):
-    return await v4_handlers.handle_verify_words(args)
+    return await _vesum_with_pos_check("verify_words", args, v4_handlers.handle_verify_words)
 
 
 def _compact_vocabulary_value(value: object, *, max_chars: int | None = None) -> str:
@@ -3097,6 +3235,10 @@ async def handle_inspect_word(args: dict):
     if not isinstance(word, str) or not word.strip():
         return [TextContent(type="text", text="invalid_input: word is required")]
     result = await asyncio.to_thread(inspect_word, word.strip(), pos_filter=pos_filter)
+    if result.status.value == "NOT_FOUND" and (
+        unknown := await asyncio.to_thread(_unknown_vesum_pos, args, "forms_all")
+    ):
+        return [TextContent(type="text", text=_unresolved_filter_text("inspect_word", [unknown]))]
     res_dict = result.as_dict()
     prose = (
         f"'{result.word}' — Status: {result.status.value}\n"
@@ -3145,6 +3287,10 @@ async def handle_inspect_words(args: dict):
     submitted = len(words)
     checked_words = words[:_INSPECT_WORDS_CAP]
     results = await asyncio.to_thread(inspect_words, checked_words, pos_filter=pos_filter)
+    if all(results.get(w) is None or results[w].status.value == "NOT_FOUND" for w in checked_words) and (
+        unknown := await asyncio.to_thread(_unknown_vesum_pos, args, "forms_all")
+    ):
+        return [TextContent(type="text", text=_unresolved_filter_text("inspect_words", [unknown]))]
     lines = []
     if submitted > len(checked_words):
         lines.append(f"Note: received {submitted} words; processed the first {_INSPECT_WORDS_CAP} (hard cap).")
@@ -3734,6 +3880,8 @@ async def handle_query_grac(args: dict) -> list[TextContent]:
         grac_lemma_frequency,
     )
 
+    if mode not in {"frequency", "lemma_forms", "concordance", "collocations"}:
+        return [TextContent(type="text", text=f"invalid_input: unknown query_grac mode {mode!r}.")]
     cache_only = bool(args.get("cache_only"))
     if cache_only:
         # Concordance/collocations have no local snapshot. Frequency misses
@@ -4482,6 +4630,9 @@ async def handle_search_slovnyk_me(args: dict) -> list[TextContent]:
         live=live,
     )
     outage_note = _slovnyk_outage_note(outages) if outages else ""
+    unresolved = [] if hits or not dictionaries else sdb.unresolved_slovnyk_dicts(dictionaries)
+    if unresolved:
+        return [TextContent(type="text", text=_unresolved_filter_text("search_slovnyk_me", unresolved))]
     if not hits:
         if outages:
             return [

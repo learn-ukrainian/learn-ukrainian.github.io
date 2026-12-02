@@ -197,7 +197,8 @@ def _record(
         manifest_sha256=manifest,
         tool=tool,
         server_version="ef" * 32,
-        arguments={"words": ["placeholder"]},
+        # Every recorded tool reads its query from one of these keys.
+        arguments={"words": ["placeholder"], "word": "placeholder", "query": "placeholder", "topic": "placeholder"},
         snapshots=SNAPSHOTS,
         status=status,
         result=result,
@@ -776,7 +777,7 @@ def test_check_text_outcome_classification() -> None:
         {"provenance": {}, "summary": {}, "problems": [], "suspicions": []},
         ensure_ascii=False,
     )
-    clean_facts = classify_outcome("check_text", "ok", clean)
+    clean_facts = classify_outcome("check_text", "ok", clean, arguments={})
     assert clean_facts == {"call_status": "ok", "hits": 0, "status": "no_hits", "unavailable": False}
 
     problems = json.dumps(
@@ -786,7 +787,7 @@ def test_check_text_outcome_classification() -> None:
         },
         ensure_ascii=False,
     )
-    problem_facts = classify_outcome("check_text", "ok", problems)
+    problem_facts = classify_outcome("check_text", "ok", problems, arguments={})
     assert problem_facts == {"call_status": "ok", "hits": 1, "status": "hits_found", "unavailable": False}
 
     missing = json.dumps(
@@ -797,7 +798,7 @@ def test_check_text_outcome_classification() -> None:
         },
         ensure_ascii=False,
     )
-    missing_facts = classify_outcome("check_text", "ok", missing)
+    missing_facts = classify_outcome("check_text", "ok", missing, arguments={})
     assert missing_facts["unavailable"] is True
     assert missing_facts["status"] == "unavailable"
     assert missing_facts["hits"] == 0
@@ -811,7 +812,7 @@ def test_check_text_outcome_classification() -> None:
         },
         ensure_ascii=False,
     )
-    assert classify_outcome("check_text", "ok", invalid_input) == error_facts
+    assert classify_outcome("check_text", "ok", invalid_input, arguments={}) == error_facts
 
     accent_in_input = json.dumps(
         {
@@ -821,7 +822,7 @@ def test_check_text_outcome_classification() -> None:
         },
         ensure_ascii=False,
     )
-    assert classify_outcome("check_text", "ok", accent_in_input) == error_facts
+    assert classify_outcome("check_text", "ok", accent_in_input, arguments={}) == error_facts
 
     # max_findings=1 can keep a suspicion and drop the problems the summary still counts.
     truncated = json.dumps(
@@ -840,7 +841,7 @@ def test_check_text_outcome_classification() -> None:
         },
         ensure_ascii=False,
     )
-    truncated_facts = classify_outcome("check_text", "ok", truncated)
+    truncated_facts = classify_outcome("check_text", "ok", truncated, arguments={})
     assert truncated_facts == {"call_status": "ok", "hits": 3, "status": "hits_found", "unavailable": False}
     assert truncated_facts["status"] != "no_hits"
 
@@ -855,7 +856,7 @@ def test_check_text_outcome_classification() -> None:
         },
         ensure_ascii=False,
     )
-    assert classify_outcome("check_text", "ok", truncated_only)["status"] != "no_hits"
+    assert classify_outcome("check_text", "ok", truncated_only, arguments={})["status"] != "no_hits"
 
     suspicions_only = json.dumps(
         {
@@ -873,7 +874,7 @@ def test_check_text_outcome_classification() -> None:
         },
         ensure_ascii=False,
     )
-    suspicions_facts = classify_outcome("check_text", "ok", suspicions_only)
+    suspicions_facts = classify_outcome("check_text", "ok", suspicions_only, arguments={})
     assert suspicions_facts == {"call_status": "ok", "hits": 1, "status": "hits_found", "unavailable": False}
 
 
@@ -979,7 +980,8 @@ TOOL_NO_RESULT_FIXTURES: list[tuple[str, str]] = [
         'Batch inspection: 1 words\n\n- **неслово** — NOT FOUND\n\nRaw payload:\n{"words": {"неслово": {"status": "NOT_FOUND"}}}',
     ),
     ("verify_stress", "неслово — not_found"),
-    ("query_grac", "**неслово**: frequency = 0, relative = 0.00 per million"),
+    # The header echoes the recorded query (`_record` records "placeholder").
+    ("query_grac", "**placeholder**: frequency = 0, relative = 0.00 per million"),
     ("query_r2u", "No r2u translation found for: 'неслово'"),
     (
         "query_sum20",
@@ -1522,7 +1524,7 @@ def test_printed_outcome_is_the_one_the_validator_accepts(
         return [TextContent(type="text", text=handled)]
 
     monkeypatch.setattr(server_module, f"handle_{tool}", fake)
-    res = _run(server_module._on_call_tool(None, CallToolRequestParams(name=tool, arguments={"text": "x"})))
+    res = _run(server_module._on_call_tool(None, CallToolRequestParams(name=tool, arguments={"text": "x", "query": "fixture"})))
 
     receipt, printed = _printed_receipt(res.content[-1].text)
     record = lookup(ledger, receipt)
@@ -1634,23 +1636,93 @@ def test_facet_tool_real_handler_outputs_classify_misses_and_hits(server_module,
         output = _run(server_module.handle_dict_search({"query": "fixture"}, collection, label))
     content = output[0] if isinstance(output, tuple) else output
     result = "\n".join(item.text for item in content)
-    facts = classify_outcome(tool, "ok", result)
+    facts = classify_outcome(tool, "ok", result, arguments={"query": "fixture", "word": "fixture", "lemma": "fixture"})
+    if tool == "search_esum" and not has_hits:
+        # ЕСУМ answers an empty lookup with status not_implemented: no evidence either way.
+        assert facts == {**facts, "status": "error", "hits": 0, "reason": "not_performed"}, result
+        return
     assert facts["status"] == ("hits_found" if has_hits else "no_hits"), result
     assert (facts["hits"] > 0) is has_hits
+
+
+def _handler_text(output) -> str:
+    content = output[0] if isinstance(output, tuple) else output
+    return "\n".join(item.text for item in content)
+
+
+def test_an_unperformed_lookup_is_never_counted_as_evidence(server_module, monkeypatch) -> None:
+    """Defect class: a lookup that never ran was recorded as no_hits, i.e. as evidence of absence.
+
+    ЕСУМ declares it (status not_implemented); search_text drops every token
+    shorter than three letters and answers with its ordinary miss text.
+    """
+    from wiki import sources_db
+
+    monkeypatch.setattr(sources_db, "search_esum", lambda *_args: [])
+    monkeypatch.setattr(sources_db, "search_textbooks", lambda *_args, **_kwargs: [])
+    for tool, arguments, handler in (
+        ("search_esum", {"query": "fixture"}, server_module.handle_search_esum),
+        ("search_text", {"query": "я є до"}, server_module.handle_search_text),
+    ):
+        result = _handler_text(_run(handler(arguments)))
+        facts = classify_outcome(tool, "ok", result, arguments=arguments)
+        assert facts == {**facts, "status": "error", "hits": 0, "unavailable": False, "reason": "not_performed"}, result
+        assert search_outcome("ok", facts) == "error"
+    # The same miss text after a searchable query is a real miss.
+    assert classify_outcome("search_text", "ok", "No results found.", arguments={"query": "дерево"})["status"] == "no_hits"
+
+
+def test_a_usable_result_mentioning_an_outage_is_not_discarded_as_unavailable(server_module, monkeypatch) -> None:
+    """Defect class: a usable result was discarded as unavailable because its text mentions an outage.
+
+    slovnyk.me and heritage print a partial live-lookup notice beside their
+    hits; GRAC prints a missing form breakdown beside a real frequency.
+    """
+    import rag.source_query as source_query
+    from wiki import sources_db
+
+    row = {"word": "fixture", "dictionary_slug": "sum", "snippet": "fixture entry", "score": 1.0}
+    outage = {"dictionary_slug": "vts", "error": "timeout"}
+
+    def heritage(*_args, outages, **_kwargs):
+        outages.append(outage)
+        return [{"word": "fixture", "source": "Грінченко", "text": "fixture entry", "score": 1.0}]
+
+    monkeypatch.setattr(sources_db, "search_slovnyk_me_with_status", lambda *_args, **_kwargs: ([row], [outage]))
+    monkeypatch.setattr(sources_db, "search_heritage", heritage)
+    monkeypatch.setattr(
+        source_query,
+        "grac_lemma_frequency",
+        lambda *_args, **_kwargs: {"lemma": "fixture", "total_freq": 12, "forms_available": False, "forms": []},
+    )
+    calls = (
+        ("search_slovnyk_me", {"query": "fixture"}, server_module.handle_search_slovnyk_me),
+        ("search_heritage", {"query": "fixture"}, server_module.handle_search_heritage),
+        ("query_grac", {"query": "fixture", "mode": "lemma_forms"}, server_module.handle_query_grac),
+    )
+    for tool, arguments, handler in calls:
+        result = _handler_text(_run(handler(arguments)))
+        assert "unavailable" in result.casefold(), result
+        facts = classify_outcome(tool, "ok", result, arguments=arguments)
+        assert facts["status"] == "hits_found" and facts["hits"] >= 1 and not facts["unavailable"], result
+    # With no hit at all, the same outage is the whole answer.
+    monkeypatch.setattr(sources_db, "search_slovnyk_me_with_status", lambda *_args, **_kwargs: ([], [outage]))
+    result = _handler_text(_run(server_module.handle_search_slovnyk_me({"query": "fixture"})))
+    assert classify_outcome("search_slovnyk_me", "ok", result, arguments={"query": "fixture"})["status"] == "unavailable"
 
 
 @pytest.mark.parametrize("tool,key", [("verify_word", "matches"), ("verify_lemma", "forms")])
 @pytest.mark.parametrize("has_hits", [False, True])
 def test_facet_vesum_structured_results(tool, key, has_hits):
     for payload in ({key: [{}] if has_hits else []}, {"result": {key: [{}] if has_hits else []}}):
-        facts = classify_outcome(tool, "ok", json.dumps(payload))
+        facts = classify_outcome(tool, "ok", json.dumps(payload), arguments={})
         assert facts["status"] == ("hits_found" if has_hits else "no_hits")
 
 
 @pytest.mark.parametrize("state", ["hit", "miss", "stale", "negative", "unavailable"])
 def test_cached_wikipedia_receipt_uses_status_not_prose(state):
     result = json.dumps({"status": state, "response": "An article about unavailable services." if state == "hit" else None})
-    facts = classify_outcome("query_wikipedia_cached", "ok", result)
+    facts = classify_outcome("query_wikipedia_cached", "ok", result, arguments={})
     assert facts["hits"] == (1 if state == "hit" else 0)
     assert facts["status"] == {"hit": "hits_found", "negative": "no_hits"}.get(state, "unavailable")
 
@@ -1677,7 +1749,7 @@ def test_ulif_records_receipt_requires_complete_verified_evidence(state):
         entry["identity_from_raw"]["error"] = "raw_entry_page_absent"
     elif state == "missing_identity":
         entry.pop("identity_from_raw")
-    facts = classify_outcome("query_ulif_records", "ok", json.dumps({"records": [record]}))
+    facts = classify_outcome("query_ulif_records", "ok", json.dumps({"records": [record]}), arguments={})
     assert facts["hits"] == (1 if state == "ok" else 0)
     assert facts["status"] == ("hits_found" if state == "ok" else "unavailable")
 
@@ -1686,21 +1758,23 @@ def test_ulif_leftover_live_negative_is_not_source_absence():
     negative = {"status": "not_found", "retrieved_at": "2026-10-01T00:00:00Z"}
     for local_copy in ({"state": "building", "complete": False}, {"state": "complete", "complete": True}):
         result = json.dumps({"local_copy": local_copy, "records": [{"status": "unverified", "entries": [negative]}]})
-        assert classify_outcome("query_ulif_records", "ok", result)["status"] == "unavailable"
-    assert classify_outcome("query_ulif_records", "ok", "Sources database not found.")["status"] == "unavailable"
+        assert classify_outcome("query_ulif_records", "ok", result, arguments={})["status"] == "unavailable"
+    assert classify_outcome("query_ulif_records", "ok", "Sources database not found.", arguments={})["status"] == "unavailable"
 
 
 @pytest.mark.parametrize("complete", [True, False])
 def test_ulif_records_miss_is_a_negative_only_on_a_complete_local_copy(complete):
     miss = {"status": "not_found", "authoritative": complete, "verified": False, "entries": []}
     result = json.dumps({"local_copy": {"state": "complete" if complete else "building", "complete": complete}, "records": [miss]})
-    assert classify_outcome("query_ulif_records", "ok", result)["status"] == ("no_hits" if complete else "unavailable")
+    assert classify_outcome("query_ulif_records", "ok", result, arguments={})["status"] == ("no_hits" if complete else "unavailable")
     # A record-level flag without the response's complete-copy receipt proves nothing.
-    assert classify_outcome("query_ulif_records", "ok", json.dumps({"records": [{**miss, "authoritative": True}]}))["status"] == "unavailable"
+    assert classify_outcome(
+        "query_ulif_records", "ok", json.dumps({"records": [{**miss, "authoritative": True}]}), arguments={}
+    )["status"] == "unavailable"
 
 
 def test_ulif_good_word_cannot_launder_an_unverified_quote():
     good = {"status": "ok", "verified": True, "entries": [{"status": "ok", "verified": True, "forms_state": "complete", "sections_state": "complete", "retrieved_at": "2026-10-01T00:00:00Z", "content_sha256": "a" * 64, "identity_from_raw": {"stored_matches_raw": True}, "sections": {"paradigm": [{"rows": [["fixture"]]}]}}]}
     bad = {"status": "unverified", "verified": False, "entries": [{"canonical_headword": "bad quote", "verified": False}]}
-    facts = classify_outcome("query_ulif_records", "ok", json.dumps({"records": [good, bad]}))
+    facts = classify_outcome("query_ulif_records", "ok", json.dumps({"records": [good, bad]}), arguments={})
     assert facts == {"call_status": "ok", "hits": 0, "status": "unavailable", "unavailable": True}
