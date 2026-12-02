@@ -236,7 +236,7 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--coverage-receipt", type=Path, required=True)
     parser.add_argument("--output-receipt", type=Path, required=True)
     parser.add_argument("--dry-run", action="store_true")
-    parser.add_argument("--db-role", choices=("active", "staging", "shadow"), default="active")
+    parser.add_argument("--db-role", choices=("active", "staging", "shadow"), default="active", help="Target role (default: active); staging and shadow require an explicit --db.")
     parser.add_argument("--create-db", action="store_true")
     return parser.parse_args(argv)
 

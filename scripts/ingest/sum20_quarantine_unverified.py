@@ -101,9 +101,9 @@ def _has_column(conn: sqlite3.Connection) -> bool:
 
 def quarantine(db_path: Path | None, *, apply: bool, expected: Mapping[int, str] = EXPECTED_ROWS, db_role: str = "active", create: bool = False) -> dict[str, object]:
     """Check (and with ``apply``, mark) the unverified rows; return a receipt."""
+    if db_path is None and db_role != "active":  # check mode would otherwise read the active store
+        raise QuarantineError(f"refusing to use the Sources store: --db-role {db_role} requires explicit --db")
     if apply:
-        if db_path is None and db_role != "active":
-            raise QuarantineError(f"refusing to write the Sources store: --db-role {db_role} requires explicit --db")
         request = _prepare_store_write_target("sources", REPO, intent="create" if create else "update",
             target=None if db_path is None else ExplicitStoreWriteTarget(db_path, db_role))
         if isinstance(request, StoreRefusal):
@@ -176,7 +176,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--db", type=Path, default=DEFAULT_DB, help="sources.db to check (default: data/sources.db)")
     parser.add_argument("--apply", action="store_true", help="write the quarantine marks (default: dry-run)")
-    parser.add_argument("--db-role", choices=("active", "staging", "shadow"), default="active", help="Target role (default: active)")
+    parser.add_argument("--db-role", choices=("active", "staging", "shadow"), default="active", help="Target role (default: active); staging and shadow require an explicit --db.")
     parser.add_argument("--create-db", action="store_true", help="Permit a separate staging/shadow target to be created (default: update)")
     args = parser.parse_args(argv)
     try:

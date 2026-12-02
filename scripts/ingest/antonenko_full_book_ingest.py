@@ -362,7 +362,7 @@ def main(argv: list[str] | None = None) -> int:
         default=DB_PATH,
         help="Override target DB path (testing only).",
     )
-    parser.add_argument("--db-role", choices=("active", "staging", "shadow"), default="active", help="Target role (default: active); staging and shadow must be separate outputs.")
+    parser.add_argument("--db-role", choices=("active", "staging", "shadow"), default="active", help="Target role (default: active); staging and shadow require an explicit --db.")
     parser.add_argument("--create-db", action="store_true", help="Permit creation of a separate staging/shadow database (default: update only).")
     args = parser.parse_args(argv)
     return _run(db_path=args.db, dry_run=args.dry_run, force=args.force, db_role=getattr(args, "db_role", "active"), create=getattr(args, "create_db", False))

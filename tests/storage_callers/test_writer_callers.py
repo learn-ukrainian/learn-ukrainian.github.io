@@ -1,5 +1,6 @@
 """Public writer entry points preserve transactions and close before lock release."""
 
+import ast
 import contextlib
 import hashlib
 import importlib.util
@@ -128,77 +129,113 @@ def _esum_cli(module, role, inputs):
     return module.main(["--jsonl", str(jsonl), "--db-role", role])
 
 
-# Every script that builds ``ExplicitStoreWriteTarget`` with a ``None`` fallback (#13614), one entry per
-# call site: (module, how to call it with no explicit store for ``role``, input directory ``t``).
+def _discover_target_sites():
+    """Every ``ExplicitStoreWriteTarget(...)`` call under scripts/, as (repo-relative path, enclosing function)."""
+    found = set()
+    for path in sorted((REPO / "scripts").rglob("*.py")):
+        text = path.read_text(encoding="utf-8")
+        if "ExplicitStoreWriteTarget(" not in text:
+            continue
+        stack = []
+
+        def visit(node, path=path, stack=stack):
+            scope = isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef)
+            if scope:
+                stack.append(node.name)
+            if isinstance(node, ast.Call):
+                callee = node.func
+                if getattr(callee, "id", getattr(callee, "attr", None)) == "ExplicitStoreWriteTarget":
+                    found.add((path.relative_to(REPO).as_posix(), ".".join(stack)))
+            for child in ast.iter_child_nodes(node):
+                visit(child)
+            if scope:
+                stack.pop()
+
+        visit(ast.parse(text))
+    return found
+
+
+# Sites that always pass a fixed role and a required location, so no omitted --db can drop the role.
+UNCONDITIONAL_TARGET_SITES = {("scripts/rag/vesum_reingest.py", "build_shadow_database")}
+
+# One entry per call site found by ``_discover_target_sites`` (#13614, #13619):
+# (module, enclosing function, how to call it with no explicit store for ``role``, input directory ``t``).
+# A new site fails the census until it is listed here, and listing it runs its guard.
 EXPLICIT_TARGET_SITES = {
-    "extract_cognate_forms": ("scripts.etymology.extract_cognate_forms",
+    "extract_cognate_forms": ("scripts.etymology.extract_cognate_forms", "extract_database",
                               lambda m, r, t: m.extract_database(None, t / "t.json", db_role=r)),
-    "recover_latin_cognates": ("scripts.etymology.recover_latin_cognates",
+    "recover_latin_cognates": ("scripts.etymology.recover_latin_cognates", "recover_database",
                                lambda m, r, t: m.recover_database(None, db_role=r)),
-    "antonenko_full_book": ("scripts.ingest.antonenko_full_book_ingest",
+    "antonenko_full_book": ("scripts.ingest.antonenko_full_book_ingest", "_run",
                             lambda m, r, t: m._run(db_path=None, dry_run=False, force=False, db_role=r)),
-    "backfill_lesson_sections": ("scripts.ingest.backfill_lesson_sections",
+    "backfill_lesson_sections": ("scripts.ingest.backfill_lesson_sections", "main",
                                  lambda m, r, t: m.main(["--db-role", r])),
-    "backfill_school_textbook_orphans": ("scripts.ingest.backfill_school_textbook_orphans",
+    "backfill_school_textbook_orphans": ("scripts.ingest.backfill_school_textbook_orphans", "main",
                                          lambda m, r, t: m.main(["--db-role", r])),
-    "dictionary_ingest": ("scripts.ingest.dictionary_ingest",
+    "dictionary_ingest": ("scripts.ingest.dictionary_ingest", "ingest",
                           lambda m, r, t: m.ingest(Adapter(), t / "in.txt", None, dry_run=False, force=False, db_role=r)),
-    "esum_load": ("scripts.ingest.esum_load", lambda m, r, t: m.load_esum(t / "e.jsonl", None, db_role=r)),
-    "esum_load_cli": ("scripts.ingest.esum_load", lambda m, r, t: _esum_cli(m, r, t)),
-    "goroh_etymology": ("scripts.ingest.goroh_etymology_ingest",
+    "esum_load": ("scripts.ingest.esum_load", "load_esum", lambda m, r, t: m.load_esum(t / "e.jsonl", None, db_role=r)),
+    "esum_load_cli": ("scripts.ingest.esum_load", "load_esum", lambda m, r, t: _esum_cli(m, r, t)),
+    "goroh_etymology": ("scripts.ingest.goroh_etymology_ingest", "ingest_goroh_etymology",
                         lambda m, r, t: m.ingest_goroh_etymology(None, [], refresh=False, dry_run=False, sleep_s=0,
                                                                  user_agent="test", timeout=1, max_text_chars=1,
                                                                  db_role=r)),
-    "incremental_historical": ("scripts.ingest.incremental_historical_source_ingest",
+    "incremental_historical": ("scripts.ingest.incremental_historical_source_ingest", "ingest",
                                lambda m, r, t: m.ingest(db_path=None, jsonl_path=t / "h.jsonl",
                                                         coverage_receipt_path=t / "c.json",
                                                         output_receipt_path=t / "o.json", db_role=r)),
-    "incremental_textbook": ("scripts.ingest.incremental_textbook_ingest",
+    "incremental_textbook": ("scripts.ingest.incremental_textbook_ingest", "ingest",
                              lambda m, r, t: m.ingest([], db_path=None, dry_run=False, db_role=r)),
-    "incremental_textbook_quarantine": ("scripts.ingest.incremental_textbook_ingest",
+    "incremental_textbook_quarantine": ("scripts.ingest.incremental_textbook_ingest", "quarantine_native_anomaly_chunks",
                                         lambda m, r, t: m.quarantine_native_anomaly_chunks(
                                             audit_path=t / "a.json", chunks_root=t, quarantine_dir=t / "q",
                                             db_path=None, dry_run=False, db_role=r)),
-    "ohoiko_books": ("scripts.ingest.ohoiko_books_ingest",
+    "ohoiko_books": ("scripts.ingest.ohoiko_books_ingest", "main",
                      lambda m, r, t: m.main(["--book", sorted(m.BOOKS)[0], "--db-role", r])),
-    "ohoiko_to_jsonl": ("scripts.ingest.ohoiko_to_jsonl",
+    "ohoiko_to_jsonl": ("scripts.ingest.ohoiko_to_jsonl", "ingest_jsonl",
                         lambda m, r, t: m.ingest_jsonl(t / "x.jsonl", db_path=None, force=False, db_role=r)),
-    "ohoiko_verbs": ("scripts.ingest.ohoiko_verbs_ingest", lambda m, r, t: m.main(["--db-role", r])),
-    "slovnyk_me_words": ("scripts.ingest.slovnyk_me_ingest",
+    "ohoiko_verbs": ("scripts.ingest.ohoiko_verbs_ingest", "main", lambda m, r, t: m.main(["--db-role", r])),
+    "slovnyk_me_words": ("scripts.ingest.slovnyk_me_ingest", "ingest_words",
                          lambda m, r, t: m.ingest_words(None, [], dictionaries=[], dry_run=False, sleep_s=0,
                                                         user_agent="test", max_text_chars=1, db_role=r)),
-    "slovnyk_me_staging": ("scripts.ingest.slovnyk_me_ingest",
+    "slovnyk_me_staging": ("scripts.ingest.slovnyk_me_ingest", "ingest_staging",
                            lambda m, r, t: m.ingest_staging(None, t / "staging.db", dry_run=False, db_role=r)),
-    "slovnyk_me_cache": ("scripts.ingest.slovnyk_me_ingest",
+    "slovnyk_me_cache": ("scripts.ingest.slovnyk_me_ingest", "ingest_cache",
                          lambda m, r, t: m.ingest_cache(None, t / "cache", words=[], dictionaries=None,
                                                         dry_run=False, db_role=r)),
-    "sum20_official": ("scripts.ingest.sum20_official_ingest", lambda m, r, t: m.ingest_wordids(None, db_role=r)),
-    "sum20_quarantine": ("scripts.ingest.sum20_quarantine_unverified",
+    "sum20_official": ("scripts.ingest.sum20_official_ingest", "ingest_wordids", lambda m, r, t: m.ingest_wordids(None, db_role=r)),
+    "sum20_quarantine": ("scripts.ingest.sum20_quarantine_unverified", "quarantine",
                          lambda m, r, t: m.quarantine(None, apply=True, db_role=r)),
-    "ulp_lesson_notes": ("scripts.ingest.ulp_lesson_notes_ingest",
+    "sum20_quarantine_check": ("scripts.ingest.sum20_quarantine_unverified", "quarantine",
+                               lambda m, r, t: m.quarantine(None, apply=False, db_role=r)),
+    "ulp_lesson_notes": ("scripts.ingest.ulp_lesson_notes_ingest", "_run_book",
                          lambda m, r, t: m._run_book(next(iter(m.BOOKS.values())), db_path=None, dry_run=False,
                                                      force=False, db_role=r)),
-    "ulp_to_jsonl": ("scripts.ingest.ulp_to_jsonl",
+    "ulp_to_jsonl": ("scripts.ingest.ulp_to_jsonl", "ingest_jsonl",
                      lambda m, r, t: m.ingest_jsonl(t / "x.jsonl", db_path=None, force=False, db_role=r)),
-    "wiktionary_etymology": ("scripts.ingest.wiktionary_etymology_ingest",
+    "wiktionary_etymology": ("scripts.ingest.wiktionary_etymology_ingest", "ingest_wiktionary_etymology",
                              lambda m, r, t: m.ingest_wiktionary_etymology(None, t / "dump", [], refresh=False,
                                                                            dry_run=False, max_text_chars=1,
                                                                            db_role=r)),
-    "fetch_ulif_homonyms_parse": ("scripts.lexicon.runner.fetch_ulif_homonyms",
+    "fetch_ulif_homonyms_parse": ("scripts.lexicon.runner.fetch_ulif_homonyms", "main",
                                   lambda m, r, t: m.main(["parse", "--state-dir", str(t / "state"), "--db-role", r])),
-    "migration_author_uk": ("scripts/migrations/2026-05-15-add-author-uk-to-textbooks.py",
+    "migration_author_uk": ("scripts/migrations/2026-05-15-add-author-uk-to-textbooks.py", "main",
                             lambda m, r, t: m.main(["--db-role", r])),
-    "migration_subject": ("scripts/migrations/2026-07-06-add-subject-to-textbooks.py",
+    "migration_subject": ("scripts/migrations/2026-07-06-add-subject-to-textbooks.py", "main",
                           lambda m, r, t: m.main(["--db-role", r])),
-    "activate_vesum": ("scripts.rag.activate_vesum_db",
+    "activate_vesum": ("scripts.rag.activate_vesum_db", "activate_database",
                        lambda m, r, t: m.activate_database(t / "shadow.db", None, db_role=r)),
-    "rollback_vesum": ("scripts.rag.activate_vesum_db",
+    "rollback_vesum": ("scripts.rag.activate_vesum_db", "rollback_database",
                        lambda m, r, t: m.rollback_database(t / "backup.db", target_path=None, db_role=r)),
-    "literary_source_url": ("scripts.rag.migrate_add_literary_source_url",
+    "literary_source_url": ("scripts.rag.migrate_add_literary_source_url", "run_migration",
                             lambda m, r, t: m.run_migration(None, db_role=r)),
-    "scrape_wikisource": ("scripts.rag.scrape_wikisource",
+    "scrape_wikisource": ("scripts.rag.scrape_wikisource", "ingest_jsonl",
                           lambda m, r, t: m.ingest_jsonl(t / "x.jsonl", None, db_role=r)),
 }
+
+
+def _site_path(name):
+    return name if name.endswith(".py") else name.replace(".", "/") + ".py"
 
 
 def _site_module(name, monkeypatch):
@@ -211,8 +248,15 @@ def _site_module(name, monkeypatch):
     return module
 
 
+DISCOVERED_TARGET_SITES = _discover_target_sites()
+REGISTERED_TARGET_SITES = {(_site_path(module), function) for module, function, _call in EXPLICIT_TARGET_SITES.values()}
+# Discovered sites nobody listed become cases of their own, so adding a site without its guard run fails here.
+UNLISTED_TARGET_SITES = [f"unlisted {path}::{function}" for path, function in sorted(
+    DISCOVERED_TARGET_SITES - REGISTERED_TARGET_SITES - UNCONDITIONAL_TARGET_SITES)]
+
+
 @pytest.mark.parametrize("role", ["staging", "shadow", "active"])
-@pytest.mark.parametrize("site", sorted(EXPLICIT_TARGET_SITES))
+@pytest.mark.parametrize("site", sorted(EXPLICIT_TARGET_SITES) + UNLISTED_TARGET_SITES)
 def test_non_active_role_without_explicit_store_is_refused_before_store_selection(site, role, tmp_path, monkeypatch,
                                                                                   capsys):
     """Defect class: a non-active Sources role without --db writes to a store the caller did not name.
@@ -224,7 +268,9 @@ def test_non_active_role_without_explicit_store_is_refused_before_store_selectio
     # Scratch stores only: any selection that escaped the spy would land here, never on a live store.
     monkeypatch.setenv(topology.STORE_FILES["sources"][1], str(tmp_path / "scratch-sources.db"))
     monkeypatch.setenv(topology.STORE_FILES["vesum"][1], str(tmp_path / "scratch-vesum.db"))
-    module_name, call = EXPLICIT_TARGET_SITES[site]
+    assert site in EXPLICIT_TARGET_SITES, f"{site}: add it to EXPLICIT_TARGET_SITES with a call that omits --db"
+    module_name, function, call = EXPLICIT_TARGET_SITES[site]
+    assert (_site_path(module_name), function) in DISCOVERED_TARGET_SITES, f"{site}: no such target site (stale entry)"
     module = _site_module(module_name, monkeypatch)
     selections = []
 

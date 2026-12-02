@@ -232,7 +232,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--force", action="store_true", help="Replace existing DB rows for source_file")
     p.add_argument("--db", type=Path, default=DEFAULT_DB)
     p.add_argument("--dry-run", action="store_true")
-    p.add_argument("--db-role", choices=("active", "staging", "shadow"), default="active", help="Target role (default: active); use staging for a separate output")
+    p.add_argument("--db-role", choices=("active", "staging", "shadow"), default="active", help="Target role (default: active); staging and shadow require an explicit --db.")
     p.add_argument("--create-db", action="store_true", help="Permit creation of a staging/shadow database (default: update only)")
     return p
 
