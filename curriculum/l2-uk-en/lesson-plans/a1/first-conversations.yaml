@@ -3,7 +3,7 @@ module: first-conversations
 level: a1
 sequence: 6
 slug: first-conversations
-version: '13.0'
+version: '14.0'
 title: Дуже приємно!
 subtitle: Purposeful first conversations and appropriate endings
 focus: Sustain a scaffolded 4-6-turn conversation with greetings, Добраніч, personal data, family and
@@ -50,6 +50,8 @@ changelog:
 - '12.0 (2026-12-02): Assess question intonation from the recorded formal name question. Use print
   stress cues for transfer words without a bound recording.'
 - '13.0 (2026-12-02): Use the familiar family-photo route while the word-store stress for W-188 is pending.'
+- '14.0 (2026-12-02): Score the recorded pitch peak, distinguish neutral and casual farewells,
+  and reuse W-193 in the belongings exchange.'
 arc_ref:
   level: a1
   position: 6
@@ -68,6 +70,10 @@ lessons:
     the task and the source-grounded model. Spoken rehearsal precedes supported print. New words are chosen
     for this adult purpose rather than to fill a vocabulary quota; no activity prompt gives its answer,
     and choice order is shuffled.
+    For the V-506 diagram, the bound segment has an early peak around 327 Hz at 0.25–0.35 seconds.
+    The last voiced section at 1.10–1.28 seconds is around 160–178 Hz, with a small lift.
+    These are estimates from 40 ms normalised autocorrelation frames of the publisher MP3
+    (SHA-256 430ef142be97b3c4d877dbdc8147ac0657b0a84eb412dadcdcd0453e94097a43).
   inventory:
     phonetics:
       letters: &id001 []
@@ -122,7 +128,8 @@ lessons:
       of «и» in «дитина» and point to the second as the stronger beat. Pair the source recordings with marked
       print, then explain the vowel tendencies from T-501 while keeping Ukrainian spelling unchanged.
       Play the familiar formal name question (V-506). Replay it with a simple line that follows
-      the speaker's early lift and lower ending. Present the line as a guide to this recording.
+      the speaker's high point near the beginning and the lower pitch at the end. Include the small
+      final lift in the worked line. Present the line as a guide to this recording.
       Play the start of the reply (V-507). Show a worked formal greeting,
       name, origin and close using the complete name and origin chunks from position 3. Model the
       formal check-in «Як ви?» with W-279 and W-007.
@@ -246,10 +253,11 @@ lessons:
   - id: a3
     type: quiz
     placement: inline
-    focus: Play V-506 again without the worked pitch line. Choose between two unlabelled lines for the
-      same question. One shows the early lift and lower ending heard in V-506. The other shows a lift
-      at the end. Score the match to that recording. Give feedback by replaying the recording with
-      the correct line. If playback is unavailable, show the worked line as an unscored preview.
+    focus: Play V-506 again without the worked pitch line. Choose between two unlabelled lines for
+      the same recording. One has its highest point near the beginning, followed by a much lower
+      ending with a small lift. The other has its highest point at the end. Score the location of
+      the highest point. Replay the recording with the matching line in feedback. If playback is
+      unavailable, show the worked line as an unscored preview.
     targets:
     - W-298
     learner_reads: []
@@ -311,6 +319,7 @@ lessons:
       - W-101
       - W-010
       - W-011
+      - W-193
   steps:
   - id: s1
     kind: teach
@@ -318,8 +327,8 @@ lessons:
       a short response paired with thanks (W-292), and a suitable close. Build the check-in with
       W-279 and W-002. Add the sourced neutral status, polite regret (paired with W-062 «ні» as
       «Ні, на жаль.» rather than a stand-alone fragment) and good-day formulas as whole chunks.
-      Use a familiar family photo with the previously supported possessive phrase. Change an owner or
-      interlocutor and adapt the exchange; no unavailable formula is taught.
+      Use a familiar family photo or the decorated egg label from W-193 with a previously practised
+      feminine possessive phrase. Change the owner or interlocutor and adapt the exchange.
     introduces:
       letters: *id004
       grammar: &id005 []
@@ -345,6 +354,7 @@ lessons:
       - W-101
       - W-010
       - W-011
+      - W-193
     evidence: &id006
     - T-502
     - T-504
@@ -379,6 +389,7 @@ lessons:
       - W-101
       - W-010
       - W-011
+      - W-193
     evidence: *id006
     practice:
     - a2
@@ -390,15 +401,16 @@ lessons:
     type: phrase-table
     placement: inline
     focus: Use a small table of acquired greeting, identity, status, thanks and closing alternatives
-      to rehearse different purposeful peer exchanges. Every printed option is an acquired record or
-      a source-grounded combination of acquired words; columns express communicative role, not
-      grammatical case.
+      to rehearse purposeful peer exchanges. Offer a photo caption or the W-193 belonging label
+      with a practised possessive phrase for the personal detail. Every printed option uses
+      acquired words. Columns group the phrases by what they do in the exchange.
     targets:
     - W-303
     - W-304
     - W-306
     - W-062
     - W-292
+    - W-193
     learner_reads: []
   - id: a2
     type: quiz
@@ -481,9 +493,9 @@ lessons:
     teach: Model the night-time farewell interjection W-273 («Добраніч!») from S-501 and its word
       record, explicitly contrasting it as a bedtime farewell with the time-of-day greetings
       (W-288 «Доброго ранку!», W-287, W-289 «Добрий вечір!», T-502; recycling W-200 «вечір» and
-      W-220 «ніч») and with the acquired farewells separated by register and communicative intent —
-      formal neutral goodbye W-290 («До побачення!» for ви), informal peer goodbye W-294 («Бувай!»
-      for ти), and daytime good-day wish W-306 («Гарного дня!»). Use the familiar courtesy sequence
+      W-220 «ніч») and with the acquired closings. Model W-290 («До побачення!») as a neutral
+      goodbye for familiar and unfamiliar listeners. Model W-294 («Бувай!») as a short casual
+      goodbye to one familiar person and W-306 («Гарного дня!») as a daytime wish. Use the familiar courtesy sequence
       in T-502 (including W-292 thanks and W-293 apology where relevant), then write a supported
       short message with a chosen greeting, a personal detail, thanks (W-292) and an appropriate
       close. Do not introduce the separate unresolved sweet-dreams expression.
@@ -553,20 +565,18 @@ lessons:
   - id: a1
     type: quiz
     placement: inline
-    focus: Choose the one fitting evening greeting or farewell across five distinct adult scenes
-      where every scene specifies (a) arrival versus parting, (b) time of day or bedtime, (c)
-      recipient register (formal ви versus informal ти) and (d) whether the speaker is giving a
-      daytime good-day wish or a neutral goodbye so every item has a unique key — evening arrival
-      («Добрий вечір!», T-502), bedtime parting («Добраніч!», S-501), daytime well-wishing parting
-      («Гарного дня!», W-306), formal ви neutral farewell («До побачення!», T-502), and informal
-      ти neutral peer farewell («Бувай!», T-502). Say each chosen formula aloud and explain the
-      greeting-versus-farewell, time-of-day, register and intent cues in the key.
+    focus: Choose a greeting or closing for each adult scene. Cue an evening arrival, a bedtime
+      parting, a daytime well-wish, a neutral goodbye and a short one-word casual farewell to one
+      familiar person. Give each scene its own shuffled options, with acquired distractors that can
+      reappear. Ask for the casual wording explicitly in that scene. Neutral goodbyes can also be
+      used with familiar people. Say each chosen formula aloud and explain the cue in feedback.
     targets:
     - W-273
     - W-289
     - W-306
     - W-290
     - W-294
+    - W-287
     learner_reads: []
     options:
     - Добрий вечір!
@@ -574,15 +584,15 @@ lessons:
     - Гарного дня!
     - До побачення!
     - Бувай!
+    - Добрий день!
   - id: a2
     type: fill-in
     placement: workbook
-    focus: Complete short written messages for contrasting adult recipients and times of day from
-      the option bank, where every prompt explicitly states recipient register (formal ви versus
-      informal ти), time of day, slot role (evening arrival greeting, thanks, neutral farewell,
-      daytime good-day wish or bedtime parting) so only one option fits each blank, and fix a
-      mismatched closing in a worked message prompt. Explain how recipient register, time of day
-      and communicative role determine the unique key under S-501 and T-502.
+    focus: Complete short written messages for contrasting adult recipients and times of day. Give
+      each blank two to four independent options. Cue the role of the blank, such as a greeting,
+      thanks, a neutral goodbye, a good-day wish or a bedtime farewell. When testing the casual
+      farewell, ask for a short one-word closing to one familiar person. Explain the cue in each
+      key, and fix a mismatched closing in a worked message.
     targets:
     - W-273
     - W-289
@@ -649,6 +659,7 @@ lessons:
       - W-101
       - W-010
       - W-011
+      - W-193
       - W-238
       - W-236
       - W-305
@@ -689,6 +700,7 @@ lessons:
       - W-101
       - W-010
       - W-011
+      - W-193
       - W-238
       - W-236
       - W-305
