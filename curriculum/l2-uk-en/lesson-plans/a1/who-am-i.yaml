@@ -3,7 +3,7 @@ module: who-am-i
 level: a1
 sequence: 3
 slug: who-am-i
-version: '14.0'
+version: '15.0'
 title: Мене звати...
 subtitle: Names, occupations, origin, syllables and consonant contrasts
 focus: Introduce yourself and ask about identity in an adult or teen first meeting. Use English support
@@ -49,6 +49,7 @@ changelog:
   own origin in English and match the farewell to the listener.'
 - '14.0 (2026-12-02): Ask names on a first meeting and keep the opening and closing turns within
   the bound recordings.'
+- '15.0 (2026-12-02): Give each recap listener an appropriate greeting and state the courtesy deferral.'
 arc_ref:
   level: a1
   position: 3
@@ -760,8 +761,9 @@ lessons:
   kind: recap
   job: Complete a short first-meeting exchange with a peer or a receptionist.
   rationale: Use the chosen profile and the practised turns in one exchange, then check the result
-    against the four criteria. Recycle the bound greeting and farewells from position 2. Additional
-    courtesy turns await their own usable evidence.
+    against the four criteria. Recycle the bound greeting and farewells from position 2 and the acquired
+    printed peer greeting. Defer the additional courtesy formulas here. Their recordings are bound to
+    position 2, and their spellings still use unacquired letters at position 3.
   inventory:
     phonetics:
       letters: []
@@ -841,8 +843,9 @@ lessons:
         the paired doctor or student roles with both gender forms taught; the four rehearsed
         masculine roles pair strictly with masculine profiles). For a reception card with a separate
         surname field, replay V-218 and echo the opening with the lesson 2 worked surname. Keep the surname
-        rehearsal spoken and outside the print cards and scoring. Use the greeting from V-214 and ask
-        the person's name. Use the printed question for the receptionist or choose the peer
+        rehearsal spoken and outside the print cards and scoring. Greet the receptionist with V-214
+        or the peer with the acquired printed greeting W-074. Then ask the person's name. Use the
+        printed question for the receptionist or choose the peer
         exchange if you can recall its spoken question. Read the scripted reply, then use your profile
         to give your name and occupation. For a masculine profile using one of the recorded roles, use
         its picture cue and say the role aloud. Replay its model if helpful. Use the Canada or Argentina

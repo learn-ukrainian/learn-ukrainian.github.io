@@ -1,0 +1,68 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-13-13527-cont-03
+  attempt_id: b5
+  manifest_sha256: 84f77a6dacd5f92565ca3567906374a32fef270f3d7179ad19714f607cf9b448
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "bec2164cb2637657e2ffda0b0a73f3ca4d7d4fcf75f726ad95a12d8fe45f7a1b"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-2
+  activities:
+  - F-1
+  evidence_fit: clean
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 5
+    step: s1
+    quote: Use the greeting from V-214
+  dimension: activity
+  severity: MINOR
+  claim: The recap's first success criterion ("The greeting fits the listener.") asks
+    the learner to fit the greeting to the listener, but the instruction gives only
+    one greeting (Добрий день! via V-214) for both the receptionist and the peer.
+    The criterion therefore has no real contextual choice. The lesson already lists
+    W-074 привіт as recycled and never uses it. The textbook etiquette source sorts
+    Привіт! with greetings for private, familiar conversation. Offering Привіт! for
+    the informal peer and Добрий день! for the receptionist would make the criterion
+    discriminate, as the question and farewell choices already do. This also touches
+    `inventory` because W-074 is declared recycled but unused.
+  evidence:
+    receipt: rr-c1cca4af1536e396310e
+  expected: Привіт! Салют! Вітаю! Здоров був!
+  could_be_a_gate: yes — a recycled id listed for a recap lesson that its task text
+    never references
+- id: F-2
+  status: active
+  locations:
+  - lesson: 5
+    field: rationale
+    quote: Additional courtesy turns await their own usable evidence.
+  dimension: learner_fit
+  severity: MINOR
+  claim: The first-meeting recap recycles only a greeting and two farewells from position
+    2. It leaves out the courtesy core the learner already acquired there, such as
+    W-292 Дякую! (PULS A1 for дякувати). Thanking the receptionist after the reply
+    is natural in this exchange. These records are already core at position 2 with
+    their own evidence, so the rationale's statement that courtesy turns lack usable
+    evidence does not hold for them. Recycling Дякую! (and Вітаю! as a greeting option)
+    would bring back items that position 3 otherwise never revisits.
+  evidence:
+    receipt: rr-7932678ef9997596669a
+  expected: дякувати (A1, дієслово (недок.))
+  could_be_a_gate: 'no'
