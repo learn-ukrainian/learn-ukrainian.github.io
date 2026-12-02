@@ -116,9 +116,13 @@ part of routine cache reclaim.
 ## Journal mode
 
 Published generations behind `data/sources.db` are sealed in **DELETE** journal
-mode (`0444`, no `-wal`/`-shm`/`-journal` sidecars). WAL mode is used only for
-standalone non-Sources targets (`store_kind == "other"`) and legacy
-pre-rebaseline generations from `bootstrap`:
+mode (`0444`, no `-wal`/`-shm`/`-journal` sidecars), and managed `store_writer`
+/ `storage write` stages stay in DELETE mode through sealing. Private
+pre-publication candidates (such as `build_sources_db.py`'s temp DB or
+`resource_catalogue_ingest.py` / `sum20_mirror_import.py` candidates) may use
+WAL before `publish_generation` checkpoints and seals them to DELETE. WAL
+persists only on standalone non-Sources targets (`store_kind == "other"`) and
+legacy pre-rebaseline generations from `bootstrap`:
 
 - **Why published generations use DELETE.** Writers never mutate a selected
   generation in place. They write to a private stage (kept in DELETE mode for
@@ -155,15 +159,21 @@ pre-rebaseline generations from `bootstrap`:
     it atomically replaces the file and calls `declare_wal`, asserting
     `PRAGMA journal_mode=WAL` returns `wal`.
   - `scripts/ingest/resource_catalogue_ingest.py --publish` and
-    `scripts/ingest/sum20_mirror_import.py` build a verified candidate and
-    publish it through `publish_generation`, which seals the published
-    generation to DELETE.
+    `scripts/ingest/sum20_mirror_import.py` build a verified private candidate
+    (which `sum20_mirror_import._seal` places in WAL to close sidecars) and
+    publish it through `publish_generation`, which checkpoints any WAL and
+    seals the published generation to DELETE.
   - `scripts/wiki/sources_db.py --migrate` and the pattern-A ingest/migration
     writers use `store_writer` and keep the stage in DELETE mode.
 - **Legacy WAL generations.** `bootstrap` produces a legacy WAL generation;
   existing legacy WAL generations remain readable and restorable (live WAL
-  restores require held `-shm` and empty `-wal`), but writers and
-  `verify_run --area sources` refuse them until converted with `rebaseline`.
+  restores require both `-shm` and an empty `-wal` to be held read-only, else
+  `restore_wal_without_sidecars`). Staged writers (`store_writer` and
+  `storage write`) and `verify_run --area sources` refuse a selected legacy
+  WAL generation (`selected_generation_legacy_wal`) until it is replaced by a
+  sealed DELETE generation—either with `rebaseline` or by publishing a fresh
+  candidate through `publish_generation` (for example, a full
+  `build_sources_db.py` rebuild).
 - **Cost of a pinned reader.** A published DELETE generation has no `-wal`
   sidecar (`wal_bytes` is 0), so pinned readers cause no WAL growth. On a
   standalone or legacy WAL database, a pinned reader prevents checkpointing
@@ -175,9 +185,10 @@ pre-rebaseline generations from `bootstrap`:
   prints `journal_mode: delete` from the SQLite header (bytes 18–19 = `1 1`;
   `2 2` is WAL) without opening a connection; by hand:
   `od -A d -t u1 -j 18 -N 2 data/sources.db` → `1 1`.
-- **Never** switch a `store_writer` stage to WAL (`stage_journal_mode_changed`),
-  mutate a published generation in place, or leave the live selected generation
-  in legacy WAL (`selected_generation_legacy_wal`).
+- **Never** switch a `store_writer` / `storage write` stage to WAL
+  (`stage_journal_mode_changed`), mutate a published generation in place, or
+  leave the live selected generation in legacy WAL (refused by staged writers
+  and `verify_run --area sources` with `selected_generation_legacy_wal`).
 
 ## Sources store generations
 
@@ -201,7 +212,11 @@ from `bootstrap` remain readable and restorable; SQLite names any `-wal` and
 `-shm` sidecars after the generation file.
 
 Before the bootstrap (below), `data/sources.db` is still one regular file.
-Everything in this section also accepts that layout, except publication.
+Read-only inspection (`resolve_store`, `status`, `generations`) and `bootstrap`
+accept that layout. Staged writers (`store_writer`, `storage write`),
+`publish_generation(mode="publish")`, and `rebaseline` all require the selector
+symlink and refuse the pre-bootstrap file with `selector_is_regular_file`
+(`build_sources_db.py` refuses it with `rebuild_requires_selector`).
 
 ### Readers
 
@@ -245,21 +260,29 @@ generation in place.
   lock holder's (or inherited child's) bound private stage, matched by exact
   path and `(st_dev, st_ino)` (otherwise `writer_lock_not_held` or
   `not_staging_target`).
-- **Subprocess wrapper (`storage write`).** Run a writer under a managed stage
-  session with:
+- **Subprocess wrapper (`storage write`).** Run a stage-aware writer under a
+  managed stage session with:
 
   ```bash
-  scripts/pre_commit/project_python.sh -I -m lu_machinery.storage write -- .venv/bin/python scripts/ingest/<script>.py --db data/sources.db
+  scripts/pre_commit/project_python.sh -I -m lu_machinery.storage write -- \
+    .venv/bin/python -m scripts.lexicon.runner.fetch_ulif_homonyms parse \
+    --state-dir batch_state/ulif-homonyms/state --db data/sources.db
   ```
 
   `write` refuses if the lock is busy, copies the verified DELETE generation to
-  a private stage, runs the command in its own session with the locked
-  descriptor, selector, and bound stage path/inode inherited via environment
-  variables, and kills and reaps the process group on exit or `--timeout` (exit
-  124). An inherited child receives the parent's bound stage and never publishes
-  itself. Exit 0 seals and publishes a new generation (skipping a byte-identical
-  no-op); non-zero exit or timeout discards the stage and leaves the selector
-  unchanged.
+  a private stage, passes the command's argv through unchanged, and exports the
+  locked descriptor, selector, and bound stage path/inode via environment
+  variables (`LU_SOURCES_WRITER_FD`, `LU_SOURCES_WRITER_SELECTOR`,
+  `LU_SOURCES_STAGING`, `LU_SOURCES_STAGING_ID`). The child must resolve and
+  open that inherited stage (via `store_writer` or `resolve_store_for_write`)
+  and keep it in DELETE mode through exit; a script that opens `data/sources.db`
+  directly is refused (`selected_generation_immutable`), and one that switches
+  the stage to WAL fails publication (`stage_journal_mode_changed`). An
+  inherited child receives the parent's bound stage and never publishes itself.
+  `write` runs the child in its own session and kills and reaps the process
+  group on exit or `--timeout` (exit 124). Exit 0 seals and publishes a new
+  generation (skipping a byte-identical no-op); non-zero exit or timeout
+  discards the stage and leaves the selector unchanged.
 - Fixtures, staged copies, and standalone databases (`store_kind == "other"`)
   are yielded unchanged with no lock.
 
@@ -278,7 +301,8 @@ as a closed file on the store's filesystem (never a store file itself:
    (`current_generation_changed`), when it is writable
    (`current_generation_writable`), or when the selector is still a regular file
    (`selector_is_regular_file`; only `bootstrap` accepts that).
-2. Seals the candidate through `_seal_candidate`: checkpoints any WAL, sets
+2. Seals the private candidate (accepting a `wal` or `delete` SQLite file)
+   through `_seal_candidate`: checkpoints any WAL, sets
    `PRAGMA journal_mode=DELETE` with no sidecars, runs `PRAGMA quick_check`,
    holds it read-only (`0444`), proves quiescence via `F_SETLEASE`, re-checks
    the sealed bytes, and hashes it.
@@ -383,10 +407,12 @@ once, from the primary checkout, with every Sources reader and writer stopped.
 6. **Verify.** `generations` must show `layout: selector`, `held=True` and
    `receipt=published`; `status` must show `journal_mode: wal` (bootstrap links
    the legacy WAL file as-is); `readlink data/sources.db` must print
-   `sources-generations/<that name>`. Because `store_writer` and
-   `verify_run --area sources` refuse a selected legacy WAL generation
-   (`selected_generation_legacy_wal`), run `lu_machinery.storage rebaseline`
-   (above) before normal writes.
+   `sources-generations/<that name>`. Because staged writers (`store_writer`
+   and `storage write`) and `verify_run --area sources` refuse a selected
+   legacy WAL generation (`selected_generation_legacy_wal`), replace it with a
+   DELETE-sealed generation—via `lu_machinery.storage rebaseline` (above) or a
+   full `publish_generation` rebuild—before running staged writes or
+   verification.
 
    ```bash
    scripts/pre_commit/project_python.sh -I -m lu_machinery.storage generations --json

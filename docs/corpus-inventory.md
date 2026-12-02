@@ -18,15 +18,20 @@
   mode** with no sidecars (grown from 1.8 GB by the ULIF DictUA walk's cached entries
   and raw responses, 2026-09). The MCP `sources` server (port 8766) reads it; every
   `mcp__sources__*` tool, `verify_quote`, `search_literary`, etc. hit this store.
-- **Published generations are sealed in DELETE mode by the generation publisher;
-  only standalone non-Sources targets use WAL.** In-process writers (including
-  `fetch_ulif_homonyms.py parse`, `scripts.wiki.sources_db --migrate`, and ingest
-  scripts) write to a private staged copy through `generations.store_writer`, which
-  keeps the stage in DELETE mode, seals it (`0444`, no sidecars), and atomically
-  switches `data/sources.db`; `build_sources_db.py`, `resource_catalogue_ingest.py
-  --publish`, and `sum20_mirror_import.py` publish candidates through
-  `publish_generation` (also sealed to DELETE). For standalone non-Sources
-  databases (`store_kind == "other"`), `fetch_ulif_homonyms.py parse` and
+- **Published generations are sealed in DELETE mode by the generation publisher,
+  and managed `store_writer` stages stay in DELETE mode; private pre-publication
+  candidates may use WAL before sealing, and standalone non-Sources targets keep
+  WAL.** Stage-aware in-process writers (including `fetch_ulif_homonyms.py parse`,
+  `scripts.wiki.sources_db --migrate`, and pattern-A ingest/migration scripts)
+  write to a private staged copy through `generations.store_writer`, which keeps
+  the stage in DELETE mode, seals it (`0444`, no sidecars), and atomically
+  switches `data/sources.db`. Candidate-based publishers (`build_sources_db.py`,
+  which builds its temp DB in WAL and folds it back to DELETE, plus
+  `resource_catalogue_ingest.py --publish` and `sum20_mirror_import.py`, whose
+  candidate helper places the private candidate in WAL before handoff) publish
+  through `publish_generation`, which seals the published generation to DELETE
+  (`0444`, no sidecars). For standalone non-Sources databases
+  (`store_kind == "other"`), `fetch_ulif_homonyms.py parse` and
   `build_sources_db.py` (`declare_wal`) set and assert `PRAGMA journal_mode=WAL`.
   Evidence readers (`build-words`, `words-verify`, `build-pack`, `pack-verify`)
   **pin one snapshot per session**: against published generations they hold an
@@ -236,9 +241,11 @@ and the generation layout in `docs/runbooks/storage-topology.md`:
   the selector and runs this ingest on the candidate only. The candidate must pass
   a full `integrity_check`, an unchanged schema and row-count inventory of every
   non-catalogue table, an unchanged full-row `external_articles` digest, FTS row
-  coverage and source-entry reconciliation. After candidate verification and the
-  repeated space check with actual sizes, `publish_generation` seals the candidate
-  to DELETE (`0444`, no sidecars) and switches the selector under the same lock.
+  coverage and source-entry reconciliation. After candidate verification (the
+  helper places the private candidate in WAL to clear sidecars) and the repeated
+  space check with actual sizes, `publish_generation` checkpoints and seals the
+  candidate to DELETE (`0444`, no sidecars) and switches the selector under the
+  same lock.
 - **Outcomes.** It prints one JSON object. Exit 0 means published, with the new
   and previous generation names. Exit 1 means the ingest or verification failed,
   and exit 2 means the run was refused. In both cases the selection is unchanged,
