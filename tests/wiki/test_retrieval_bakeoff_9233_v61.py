@@ -365,7 +365,7 @@ def test_item6_guarded_launcher_success_resume_and_exhausted_deadline(frozen, mo
     process.join = lambda **kw: events.append("join")
     def launch(*args):
         events.append("start")
-        return process, parent, "rss_watchdog"
+        return process, parent, "systemd_scope"
     monkeypatch.setattr(b, "_launch_heavy", launch)
     monkeypatch.setattr(b, "_admission_probe", lambda: True)
     def supervise(proc, pipe, state, projection, **kwargs):
@@ -535,37 +535,6 @@ def test_r2_preview_merging_tokenizer_enforces_reencoded_budget():
     preview, truncated, retained = b._passage(text, tokenizer, budget=512, tail=True)
     assert " … " in preview and len(tokenizer.encode(preview)) <= 512
     assert truncated and retained == len(preview) - 3
-
-
-def test_r2_rss_watchdog_kills_above_resident_ceiling():
-    clock, state, process = [0.], {"memory_enforcement": "rss_watchdog"}, Process()
-    process.join = lambda **kwargs: None
-    process.is_alive = lambda: not process.killed
-    with pytest.raises(RuntimeError, match="MEMORY_LIMIT"):
-        b._supervise(process, Pipe(clock), state, 10000, clock=lambda: clock[0], rss=lambda *a: b.MEMORY_BYTES + 1)
-    assert process.terminated and process.killed and state["status"] == "MEMORY_LIMIT"
-    state = {"memory_enforcement": "rss_watchdog"}
-    message = {"ok": True, "result": {}}
-    assert b._supervise(Process(), Pipe(clock, message, 0), state, 10000, clock=lambda: clock[0], rss=lambda *a: b.MEMORY_BYTES) == message
-
-
-def test_r2_rss_includes_child_processes_and_tolerates_exit(monkeypatch):
-    import psutil
-    class Fake:
-        def __init__(self, pid):
-            self.pid = pid
-        def children(self, **kwargs):
-            return [Fake(2), Fake(3)]
-        def memory_info(self):
-            if self.pid == 3:
-                raise psutil.NoSuchProcess(3)
-            return SimpleNamespace(rss=self.pid * 100)
-    monkeypatch.setattr(psutil, "Process", Fake)
-    assert b._resident_bytes(SimpleNamespace(pid=1)) == 300
-    def gone(pid):
-        raise psutil.NoSuchProcess(pid)
-    monkeypatch.setattr(psutil, "Process", gone)
-    assert b._resident_bytes(SimpleNamespace(pid=1)) == 0
 
 
 def test_r2_lexical_timing_is_measured_and_overrides_typed_input(frozen, monkeypatch):

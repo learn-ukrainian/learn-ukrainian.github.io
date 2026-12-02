@@ -11,7 +11,6 @@ from lu_machinery.common.repo_root import machinery_path
 
 from tests.helpers import machinery_package
 from tests.launcher_sandbox import launcher_environment
-from tests.wait_helpers import wait_until
 
 
 @pytest.fixture
@@ -157,6 +156,7 @@ SOAK_MAX = 192 * 1024 * 1024
 
 
 SOAK_LOAD_CEILING = 18.0
+SOAK_TIMEOUT = 600
 
 
 SOAK_SERVICES = (
@@ -188,15 +188,19 @@ def soak_hog(tmp_path: Path) -> tuple[Path, Path]:
     proof = tmp_path / "hog-proof.json"
     expected = {"memory.high": str(SOAK_HIGH), "memory.max": str(SOAK_MAX), "memory.swap.max": "0"}
     hog.write_text(f"""import json
+import mmap
 from pathlib import Path
 cg = Path('/sys/fs/cgroup' + Path('/proc/self/cgroup').read_text().strip().split('::')[-1])
 limits = {{name: (cg / name).read_text().strip() for name in {sorted(expected)!r}}}
 assert limits == {expected!r}, limits
 Path('/proc/self/oom_score_adj').write_text('1000')
 Path({str(proof)!r}).write_text(json.dumps({{'unit': cg.name, 'limits': limits}}))
-blocks = []
-while True:
-    blocks.append(bytearray(16 * 1024 * 1024))
+# Prefault writable anonymous pages as one bounded request. The kernel
+# applies memory.high throttling before the memory.max OOM can occur.
+with mmap.mmap(-1, {SOAK_MAX}, flags=mmap.MAP_PRIVATE | mmap.MAP_ANONYMOUS | mmap.MAP_POPULATE) as region:
+    for offset in range(0, len(region), mmap.PAGESIZE):
+        region[offset] = 1
+    raise AssertionError('allocation survived the cgroup cap')
 """)
     return hog, proof
 
@@ -238,15 +242,17 @@ def _require_pool_headroom(env: dict[str, str]) -> None:
         timeout=10,
     ).stdout.strip()
     if not shown:
-        return
+        pytest.fail("the shared memory pool has no active cgroup")
     pool = Path("/sys/fs/cgroup" + shown)
     current = int((pool / "memory.current").read_text())
-    for name in ("memory.high", "memory.max"):
-        limit = (pool / name).read_text().strip()
-        if limit != "max":
-            if int(limit) - current < 2 * SOAK_MAX:
-                pytest.fail(f"lu.slice {name} leaves {int(limit) - current} bytes; the soak needs {2 * SOAK_MAX}")
-            return
+    maximum = (pool / "memory.max").read_text().strip()
+    swap = (pool / "memory.swap.max").read_text().strip()
+    if not maximum.isdecimal() or int(maximum) == 0 or not swap.isdecimal():
+        pytest.fail("the shared memory pool needs finite memory and swap limits")
+    high = (pool / "memory.high").read_text().strip()
+    for name, limit in (("memory.max", maximum), ("memory.high", high)):
+        if limit != "max" and int(limit) - current < 2 * SOAK_MAX:
+            pytest.fail(f"lu.slice {name} leaves {int(limit) - current} bytes; the soak needs {2 * SOAK_MAX}")
 
 
 def run_live_soak(
@@ -255,63 +261,20 @@ def run_live_soak(
     """Run one launcher under the real manager in the safe envelope and prove containment."""
     import fcntl
     import json
-    import uuid
-
 
     load = os.getloadavg()[0]
     if load > SOAK_LOAD_CEILING:
         pytest.fail(f"one-minute load {load:.1f} is above {SOAK_LOAD_CEILING}; soak refused")
     with open(Path(env["XDG_RUNTIME_DIR"]) / "lu-scope-soak.lock", "w") as lock:
-
-        def acquired() -> bool:
-            try:
-                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            except BlockingIOError:
-                return False
-            return True
-
-        wait_until(acquired, timeout=600, interval=1, message="the soak lock (one run at a time)")
-        _require_pool_headroom(env)
-        # A temporary keeper activates the otherwise uninstalled empty test slice.
-        # No user-unit installation or persistent configuration is performed.
-        keeper_unit = f"lu-driver-soak-keeper-{uuid.uuid4().hex}.scope"
-        keeper = subprocess.Popen(
-            [
-                "systemd-run",
-                "--user",
-                "--scope",
-                "--collect",
-                "--quiet",
-                "--slice=lu-driver.slice",
-                f"--unit={keeper_unit}",
-                "--property=MemoryMax=33554432",
-                "--property=MemorySwapMax=0",
-                "--",
-                "sleep",
-                "60",
-            ],
-            env=env,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-        )
         try:
-
-            def keeper_active() -> bool:
-                if keeper.poll() is not None:
-                    raise AssertionError("cannot activate bounded test slice: " + keeper.stderr.read().decode())
-                state = subprocess.run(
-                    ["systemctl", "--user", "show", keeper_unit, "-p", "ActiveState", "--value"],
-                    env=env,
-                    capture_output=True,
-                    text=True,
-                    timeout=10,
-                )
-                return state.stdout.strip() == "active"
-
-            wait_until(keeper_active, timeout=10, interval=0.05, message="test slice activation")
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            pytest.fail("another live containment soak holds the lock")
+        _require_pool_headroom(env)
+        try:
             before = _service_snapshot(env)
             global_before = _global_oom_kills()
-            result = subprocess.run(argv, cwd=cwd, env=env, capture_output=True, text=True, timeout=120)
+            result = subprocess.run(argv, cwd=cwd, env=env, capture_output=True, text=True, timeout=SOAK_TIMEOUT)
             after = _service_snapshot(env)
             global_after = _global_oom_kills()
             receipt = json.loads(proof.read_text())
@@ -331,8 +294,6 @@ def run_live_soak(
                 subprocess.run(
                     ["systemctl", "--user", "stop", unit], env=env, capture_output=True, timeout=10, check=False
                 )
-            keeper.terminate()
-            keeper.communicate(timeout=10)
     assert receipt["limits"] == {"memory.high": str(SOAK_HIGH), "memory.max": str(SOAK_MAX), "memory.swap.max": "0"}
     assert "OOM" in journal.stdout or "oom" in journal.stdout, journal.stdout
     assert global_after - global_before == 1

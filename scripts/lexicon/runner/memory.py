@@ -8,11 +8,13 @@ Polling is telemetry only. Limits are enforced by the OS:
   sibling of the caller's scope inside the caller's slice, so it stays in
   the slice's accounting and limit. Systemd sets the dedicated scope's
   ``MemoryHigh`` and ``MemoryMax``; the worker never writes cgroup files.
-  If a scope cannot be created, the child uses ``RLIMIT_AS``.
+  The scope verifier reads back placement, memory and swap limits before
+  the workload starts. If no verified scope can be created, the synchronous
+  child uses ``RLIMIT_AS``.
   ``MemorySwapMax=0`` is set on the scope because
   ``memory.max`` alone is absorbed by swap. The scope is stopped in a
   ``finally`` on normal exit, exceptions, and ``KeyboardInterrupt``.
-  ``--slice`` is omitted when the caller's cgroup has no ``user@`` segment.
+  With no caller slice, the scope is placed directly in ``lu.slice``.
   The in-scope shell records ``memory.events`` ``oom_kill`` before exit.
   A scope SIGKILL counts as OOM only when that count is positive; an
   external scope kill cannot masquerade as OOM when the shell is killed too.
@@ -49,7 +51,7 @@ from typing import ClassVar, Literal
 if __package__ in (None, ""):  # run as a file: put the repository root on sys.path
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-from lu_machinery.common.repo_root import project_interpreter
+from lu_machinery.common.repo_root import machinery_path, project_interpreter
 
 from scripts.lexicon.runner.contracts import DEFAULT_MEMORY_HIGH_BYTES, DEFAULT_MEMORY_MAX_BYTES
 
@@ -207,8 +209,8 @@ def slice_name_from_cgroup_relative(relative: str) -> str | None:
     ``.../user@1000.service/lu.slice/lu-dispatch.slice/<scope>.scope`` yields
     ``lu-dispatch.slice``, the slice a dispatch worker must pass to
     ``systemd-run --slice``. A cgroup with no ``user@`` segment (an ssh
-    session scope, a system slice) returns None so the caller omits
-    ``--slice`` instead of inventing a slice inside the user manager.
+    session scope, a system slice) returns None. The scope then uses the
+    verified shared pool as its default slice.
     """
     parts = [part for part in relative.split("/") if part]
     service_at: int | None = None
@@ -358,9 +360,8 @@ def _scope_argv(
         "--collect",
         "--quiet",
         f"--unit={unit}",
+        f"--slice={slice_name or 'lu.slice'}",
     ]
-    if slice_name:
-        argv.append(f"--slice={slice_name}")
     argv.extend(
         [
             "-p",
@@ -375,7 +376,9 @@ def _scope_argv(
         argv.extend(["-p", "OOMPolicy=continue"])
     if timeout_s is not None:
         argv.extend(["-p", f"RuntimeMaxSec={timeout_s}s"])
-    argv.extend(["--", *cmd])
+    argv.extend([
+        "--", "/bin/bash", str(machinery_path("lib/job_memory_scope.sh")), str(policy.max_bytes), "--", *cmd,
+    ])
     return argv
 
 
