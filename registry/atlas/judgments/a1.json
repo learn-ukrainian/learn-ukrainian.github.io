@@ -35,11 +35,6 @@
       "decision": "select",
       "choices": [
         {
-          "candidate_id": "wcc_257ff400f9bb2303f9751159",
-          "expected_text": "У тебе є двоюрідний брат?",
-          "sense_id": "ws_mfqkfxqmge7r"
-        },
-        {
           "candidate_id": "wcc_2afcc8dd1c7bd24e73f5d089",
           "expected_text": "Брат із сестрою малювали.",
           "sense_id": "ws_mfqkfxqmge7r"
@@ -149,19 +144,8 @@
       "field": "examples",
       "candidate_set_sha256": "9c865673a6a785b21acf38e66e8d6db14c5b9d0361b73353180b4ed23490ccfb",
       "evidence_sha256": "bd129b35defbb71d76cec3b21cc405298f2e6ca69e44b7c5543ff73920289690",
-      "decision": "select",
-      "choices": [
-        {
-          "candidate_id": "wcc_2ebaa6d66f1f911c8f7ab919",
-          "expected_text": "Намалюй цю історію.",
-          "sense_id": "ws_1fdmndkna7gw"
-        },
-        {
-          "candidate_id": "wcc_f2064625ab71f205e59ad7b5",
-          "expected_text": "Продовжуйте цю гарну традицію.",
-          "sense_id": "ws_1fdmndkna7gw"
-        }
-      ]
+      "decision": "abstain",
+      "choices": []
     },
     {
       "card_id": "wc_1nf7n6beqbnw",
@@ -268,14 +252,8 @@
       "field": "examples",
       "candidate_set_sha256": "6927b1d64abb76c21a7b7790e21079f4ab384b880db31f4cdba77b1baedd65c6",
       "evidence_sha256": "b028ffb5f266174c08daaf8d5d5886984570a4c27f34c59f98d60c667865015b",
-      "decision": "select",
-      "choices": [
-        {
-          "candidate_id": "wcc_2d6e930a6f2fdec7566b291e",
-          "expected_text": "Не буде хліба.",
-          "sense_id": "ws_a97e8v62tej4"
-        }
-      ]
+      "decision": "abstain",
+      "choices": []
     },
     {
       "card_id": "wc_2q6j2kfsx9nh",
@@ -388,11 +366,6 @@
       "decision": "select",
       "choices": [
         {
-          "candidate_id": "wcc_01c11c215b64748a3195557f",
-          "expected_text": "Читай кожного\nдня.",
-          "sense_id": "ws_cs4j2dbwdg3d"
-        },
-        {
           "candidate_id": "wcc_13026ffffe54e615b8736fcd",
           "expected_text": "Додому хлопчик повернувся о третій годині дня.",
           "sense_id": "ws_cs4j2dbwdg3d"
@@ -443,13 +416,8 @@
       "field": "english_gloss",
       "candidate_set_sha256": "91d75fd42c87764a15b847ef987abc4eda18febc6d4f6d59b3372bee8b8d326c",
       "evidence_sha256": "90cde8835542e9cb56db73db044fbb0584d6b5d95212402dbf90977b25eb4359",
-      "decision": "select",
-      "choices": [
-        {
-          "candidate_id": "wcc_a67ae86c8bbd5dae84ca716e",
-          "expected_text": "yours"
-        }
-      ]
+      "decision": "abstain",
+      "choices": []
     },
     {
       "card_id": "wc_4m61x36fvpyg",
@@ -458,11 +426,6 @@
       "evidence_sha256": "8decbd0893963a92b6a79d1f22ae8a854ba7272db0ea445e6e9295092cbdb214",
       "decision": "select",
       "choices": [
-        {
-          "candidate_id": "wcc_0c6eeea4e31cc3a75fc869a9",
-          "expected_text": "Намалюй твоє місто у зошиті.",
-          "sense_id": "ws_yw1aqb3br3fz"
-        },
         {
           "candidate_id": "wcc_db02ba1be0de9a0876a23c89",
           "expected_text": "Якою є історія твоєї школи?",
@@ -577,11 +540,6 @@
         {
           "candidate_id": "wcc_9680e11621e21cd67cbb2c0a",
           "expected_text": "Брат із сестрою малювали.",
-          "sense_id": "ws_dy644rdevc12"
-        },
-        {
-          "candidate_id": "wcc_159070659f34189666135326",
-          "expected_text": "В коридорі він зустрів двох сестер.",
           "sense_id": "ws_dy644rdevc12"
         }
       ]
@@ -842,11 +800,6 @@
         {
           "candidate_id": "wcc_d9f9119af5bc09a3b5ae851f",
           "expected_text": "Намалюй у зошиті.",
-          "sense_id": "ws_b02bq7jmx65r"
-        },
-        {
-          "candidate_id": "wcc_2edee0445d24130dc1eae912",
-          "expected_text": "Намалюй твоє місто у зошиті.",
           "sense_id": "ws_b02bq7jmx65r"
         }
       ]
@@ -1111,11 +1064,6 @@
       "evidence_sha256": "6a0369669ced43814f8b163037b98460635cd40e181a2db0d8b5a8524d6daa96",
       "decision": "select",
       "choices": [
-        {
-          "candidate_id": "wcc_ff4701510fae2f255ada7a6a",
-          "expected_text": "Чи подобається вона вам?",
-          "sense_id": "ws_n7bm5yxhv7zy"
-        },
         {
           "candidate_id": "wcc_bac09cc12f6795315cf6f920",
           "expected_text": "Ні, не казатиме вона казку!",
@@ -1637,8 +1585,8 @@
       "decision": "select",
       "choices": [
         {
-          "candidate_id": "wcc_ce49b744643cdeed3cfba3d5",
-          "expected_text": "rejoice"
+          "candidate_id": "wcc_7072f5f7c695662aa5937b5f",
+          "expected_text": "be glad"
         }
       ]
     },
@@ -1835,8 +1783,8 @@
       "decision": "select",
       "choices": [
         {
-          "candidate_id": "wcc_0809d04386c92f7f43d61e79",
-          "expected_text": "regret (instance of such an emotion)"
+          "candidate_id": "wcc_e23354bddc308ed0753152e8",
+          "expected_text": "grief (sadness)"
         }
       ]
     },
@@ -3331,8 +3279,8 @@
       "decision": "select",
       "choices": [
         {
-          "candidate_id": "wcc_065aca8446ed11c84b683c0c",
-          "expected_text": "be"
+          "candidate_id": "wcc_d16d766621e0a097f7b0bc7f",
+          "expected_text": "be sometimes"
         }
       ]
     },
@@ -3459,13 +3407,8 @@
       "field": "english_gloss",
       "candidate_set_sha256": "c655129916f42ddd09b58dcc1bb1367d1e00dca327934a095cf4b5f1a318322a",
       "evidence_sha256": "116695b444ed85adbf85bcfe875184bdfd30f0dc31d11482bd9adcd684f99cbf",
-      "decision": "select",
-      "choices": [
-        {
-          "candidate_id": "wcc_25626e6fa2834532053f3e82",
-          "expected_text": "Wonderfully"
-        }
-      ]
+      "decision": "abstain",
+      "choices": []
     },
     {
       "card_id": "wc_ywmmhsmkckx8",
