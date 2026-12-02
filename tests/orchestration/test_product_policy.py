@@ -193,9 +193,12 @@ def test_review_receipt_decision(policy, case, authors, expected) -> None:
     if expected not in (LOOKALIKE, INVALID):
         contributing, remaining = ukrainian_seats.ukrainian_quorum(authors, ukrainian_seats.UKRAINIAN_SEAT_FAMILIES)
         if case == "mixed-authors":
-            # Machinery 0.1.88 gate (CTO ruling): an openai+google head leaves only anthropic, so the quorum
-            # is unreachable and must fail closed. The product policy's default receipts are not a quorum.
-            assert (contributing, remaining) == (("anthropic",), 1)
+            # Designated approval C-9148 (machinery #1906) replaced the 0.1.88 ruling: with openai and google both
+            # authors, the one independent family left (anthropic) is the quorum from 0.1.92 (remaining 0); 0.1.91
+            # still reports 1. Pin only what holds in both: anthropic alone contributes, no author family does.
+            assert contributing == ("anthropic",)
+            assert not set(contributing) & authors
+            assert remaining in (0, 1)
         else:
             assert remaining == 0 and frozenset(contributing) == frozenset(expected)
 
