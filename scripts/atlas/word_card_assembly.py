@@ -1,8 +1,8 @@
-"""Assemble word cards over the frozen pilot inventory or a pinned post-A1 lexeme range.
+"""Assemble word cards over the frozen pilot, the reviewed A1 selection or a pinned post-A1 range.
 
-Reads the admitted pilot manifest, the frozen identity registry, the held `sources.db` / `vesum.db` / ULIF raw
-cache and the permissions register; audits one schema-valid card per frozen unit and emits the source-scoped
-learner subset plus a field-accounting ledger that records every excluded identity.
+Reads the admitted inventory, the frozen identity registry, the held `sources.db` / `vesum.db` / ULIF raw cache
+and the permissions register. The pilot emits its source-scoped learner subset. The A1 selection emits private
+cards and decision-queue coverage for every selected identity, including named holds.
 Every Ukrainian value is a verbatim source value with its exact locator; nothing is generated, translated or
 paraphrased. Derived ULIF forms are attached only after they authenticate against the held raw page.
 Frequency is the lemma row of the offline GRAC wordlist snapshot (never a live call; a miss is held as unknown).
@@ -11,10 +11,9 @@ English gloss and example candidates come from the pinned stores with stable can
 (`--judgments`) selects current candidates with their exact store text and current digests, otherwise it is held
 `judgment_pending`, and a judgment that does not bind refuses the build with a typed reason.
 
-Assembly never mints identities (it refuses cards, senses and holding senses the registry does not allocate) and
-consumes only the frozen identity allocation: every persistent card, sense and source-record id must agree with its
-creation and mint evidence, checked at load, at construction and again before every build and verification.
-never writes to the sources, and is deterministic: the same inputs give byte-identical cards. Its build id covers
+Assembly consumes the frozen identity allocation and the reviewed A1 sense companion. It checks each persistent
+identity against its creation and mint evidence at load, at construction and before every build and verification.
+It reads sources without modifying them. The same inputs give byte-identical cards. The build id covers
 every row and query result it consumed. Cards are host-only build output: every write and deletion is refused in
 the primary checkout and in every sibling worktree, and inside the running checkout only into git-ignored paths.
 
@@ -55,11 +54,18 @@ from scripts.atlas.allocate_pilot_identities import (
     is_proper_name,
     label_pos,
     normalize_mwe_form,
+    seeds,
 )
 from scripts.atlas.word_card_resolver import CONF_ORDER, _project, _recompute, aid, card_version
 from scripts.lexicon import ulif_raw_cache
 
 ASSEMBLER_VERSION = "pilot-assembly-v9"
+A1_ASSEMBLER_VERSION = "a1-selection-assembly.v1"
+A1_SELECTION_VERSION = "atlas-a1-selection.v1"
+A1_SELECTION_SHA256 = "a74d6d4b07016c0bc8122c722f00c9f37cf0c1246ad774c52320da3c1f86d4eb"
+A1_SENSE_COMPANION = Path("registry/atlas/identity/a1-selection-senses.json")
+A1_SENSE_ALLOCATION_VERSION = "atlas-a1-selection-senses.v1"
+A1_SENSE_ALLOCATION_SHA256 = "797a95e7caabcb3d78e7e99affc83314d4cd0728cd90a00b2f67cb4813746881"
 RANGE_VERSION = "word-card-range.v1"
 # CTO proper-name scope (#8977 / #8981, OO-38). Add learner names explicitly;
 # source CEFR evidence alone never expands this set.
@@ -193,8 +199,9 @@ class Inputs:
     """Everything `build` reads, loaded once and read-only."""
 
     def __init__(self, manifest, registry, register, sources, hashes, wp3_units, heldout="unverified", *,
-                 judgments=None, books=None):
+                 judgments=None, books=None, a1=False):
         self.manifest = manifest
+        self.a1 = a1
         self.registry = registry
         self.register_doc = register
         self.register = {s["id"]: s for s in register["sources"]}
@@ -209,24 +216,16 @@ class Inputs:
         self.hashes = hashes
         self.wp3_units = wp3_units
         self.heldout = heldout
-        self.records = {r["locator"]: r for r in manifest["selection"]["source_records"]}
-        self.units = manifest["selection"]["units"]
-        build = BUILD_PREFIX + manifest["manifest_sha256"]
-        builds = {build, HOLDING_BUILD_PREFIX + manifest["manifest_sha256"]}
-        self.entry_by_unit = {}
-        for unit in self.units:
-            matches = [e for e in registry["entries"]
-                       if unit["unit_key"] in foundation.source_keys(e) and e["created_in_build"] == build]
-            need(len(matches) == 1, "Pilot unit has no single allocated card; run allocation first")
-            self.entry_by_unit[unit["unit_key"]] = matches[0]
-        self.record_ids = {
-            (record["source_id"], record["locator"]): bound_source_record(registry, record)
-            for record in manifest["selection"]["source_records"]}
-        # Seed senses (the pilot allocation) and appended holding senses (the registry's append-only step).
-        self.sense_events = {}
-        for event in registry["events"]:
-            if event["kind"] == "sense_mint" and event["build_id"] in builds:
-                self.sense_events[event["to"][0]] = json.loads(event["evidence"])
+        if a1:
+            self.units, self.entry_by_unit, self.sense_events = a1_allocation(manifest, registry)
+            self.records, self.record_ids = {}, {}
+        else:
+            selection = manifest["selection"]
+            self.units = selection["units"]
+            self.records = {r["locator"]: r for r in selection["source_records"]}
+            self.entry_by_unit, self.sense_events = pilot_allocation(manifest, registry)
+            self.record_ids = {(r["source_id"], r["locator"]): bound_source_record(registry, r)
+                               for r in selection["source_records"]}
         self.check_allocation()
 
     def check_allocation(self) -> None:
@@ -236,6 +235,13 @@ class Inputs:
         refused with a fixed diagnostic, never refreshed, and no earlier success is cached.
         """
         try:
+            if self.a1:
+                allocated(foundation.digest(self.manifest) == self.hashes["manifest"]
+                          and foundation.digest(self.registry) == self.hashes["registry_file"]
+                          and (self.units, self.entry_by_unit, self.sense_events)
+                          == a1_allocation(self.manifest, self.registry)
+                          and not self.records and not self.record_ids)
+                return
             audit_allocation(self.registry, self.manifest)
             selection = self.manifest["selection"]
             entry_by_unit, sense_events = pilot_allocation(self.manifest, self.registry)
@@ -249,6 +255,94 @@ class Inputs:
         except (KeyError, TypeError, AttributeError, ValueError) as error:  # malformed inputs or views
             raise MissingAllocation(ALLOCATION_REFUSAL) from error
         allocated(current == expected)
+
+
+def a1_allocation(selection: dict, registry: dict) -> tuple[list, dict, dict]:
+    """Bind the selected rows to the effective registry and its existing sense mints."""
+    entries = {entry["card_id"]: entry for entry in registry["entries"]}
+    units, entry_by_unit = [], {}
+    sense_ids: set[str] = set()
+    for row in selection["records"]:
+        if row["status"] != "selected":
+            continue
+        entry = entries[row["card_id"]]
+        key = entry["key_at_creation"]
+        allocated(entry["state"] == "active" and entry["card_kind"] in {"lexeme", "proper_name"}
+                  and (key["spelling"], key["pos"]) == (row["text"], row["pos"]))
+        unit = {"unit_key": row["word_id"], "entry_type": "lexeme_candidate",
+                "vesum_entry": row["entry"]["entry_id"]}
+        units.append(unit)
+        entry_by_unit[unit["unit_key"]] = entry
+        sense_ids.update(sense["sense_id"] for sense in entry["senses"])
+    allocated(len(units) == selection["counts"]["selected"] == len(entry_by_unit)
+              == len({entry["card_id"] for entry in entry_by_unit.values()}))
+    sense_events = {event["to"][0]: json.loads(event["evidence"]) for event in registry["events"]
+                    if event["kind"] == "sense_mint" and event["to"][0] in sense_ids}
+    allocated(set(sense_events) == sense_ids)
+    return units, entry_by_unit, sense_events
+
+
+def load_a1_registry(selection: dict, base: dict) -> dict:
+    """Admit the reviewed W2 input and replay its pinned allocation read-only."""
+    from scripts.atlas import a1_selection
+
+    foundation.fields(selection, ("schema_version", "word_store", "identity", "counts", "records"))
+    for row in selection["records"]:
+        common = ("status", "text", "word_id", "word_sha256")
+        if row["status"] == "selected":
+            foundation.fields(row, (*common, "entry", "pos", "card_id", "mapping"))
+        else:
+            foundation.fields(row, (*common, "reason"), ("entry", "pos", "candidate_card_ids"))
+    need(foundation.digest(selection) == A1_SELECTION_SHA256, "A1 selection differs from the reviewed W2 input")
+
+    root = Path(__file__).resolve().parents[2]
+    need(base == foundation.load(root / "registry/atlas/identity/registry.json"),
+         "A1 selection requires the reviewed base identity registry")
+    prior, _ = a1_selection.prior_allocation(root)
+    companion_path = root / a1_selection.COMPANION
+    identity = selection["identity"]
+    need(foundation.digest(prior) == identity["base_sha256"]
+         and foundation.file_digest(companion_path) == identity["companion_sha256"],
+         "A1 selection allocation evidence differs from W2")
+    companion = foundation.load(companion_path)
+    effective = dict(prior, entries=prior["entries"] + companion["entries"], events=prior["events"] + companion["events"])
+    foundation.registry_check(effective)
+    return effective
+
+
+def apply_a1_sense_companion(selection: dict, registry: dict, companion: dict) -> dict:
+    """Replay the reviewed opaque sense IDs only onto selected, previously unsensed cards."""
+    foundation.fields(companion, ("schema_version", "selection_sha256", "base_sha256", "cards"))
+    allocated(companion["schema_version"] == A1_SENSE_ALLOCATION_VERSION
+              and companion["selection_sha256"] == foundation.digest(selection)
+              and companion["base_sha256"] == foundation.digest(registry))
+    _, entries_by_unit, _ = a1_allocation(selection, registry)
+    eligible = {entry["card_id"] for entry in entries_by_unit.values() if not entry["senses"]}
+    additions = companion["cards"]
+    allocated(isinstance(additions, dict) and set(additions) <= eligible)
+    next_event = max(int(event["event_id"][3:]) for event in registry["events"]) + 1
+    build = "a1-selection-senses@sha256:" + foundation.digest(companion)
+    events = []
+    senses_by_card: dict[str, list[dict]] = {}
+    for card_id, senses in sorted(additions.items()):
+        allocated(isinstance(senses, list) and bool(senses))
+        senses_by_card[card_id] = []
+        for order, sense in enumerate(senses, 1):
+            foundation.fields(sense, ("sense_id", "locator", "snapshot_id", "row_sha256"), ("label_hold",))
+            allocated(foundation.hex_digest(sense["row_sha256"])
+                      and ("label_hold" not in sense or sense["label_hold"] == "ulif_source_label_case_error"))
+            senses_by_card[card_id].append({"sense_id": sense["sense_id"], "order": order, "state": "active"})
+            evidence = {**sense, "card_id": card_id, "source_id": "ulif", "source_sense_key": sense["locator"]}
+            events.append({"event_id": f"ie_{next_event:04d}", "kind": "sense_mint", "cards": [card_id],
+                           "to": [sense["sense_id"]], "build_id": build,
+                           "evidence": foundation.canonical(evidence).decode()})
+            next_event += 1
+    effective = dict(registry, registry_version=registry["registry_version"] + 1,
+                     entries=[dict(entry, senses=senses_by_card[entry["card_id"]])
+                              if entry["card_id"] in senses_by_card else entry for entry in registry["entries"]],
+                     events=registry["events"] + events)
+    foundation.registry_check(effective)
+    return effective
 
 
 def pilot_allocation(manifest: dict, registry: dict) -> tuple[dict, dict]:
@@ -335,24 +429,36 @@ def raw_cache_path(sources_db: Path) -> Path:
 
 def load_inputs(manifest_path, registry_path, register_path, sources_db, vesum_db, atlas_db, stack: ExitStack,
                 scratch: Path, heldout_manifest=None, *, grac_db: Path | None = None,
-                judgments_path: Path | None = None):
+                judgments_path: Path | None = None, allow_a1: bool = True):
     """Load and authenticate the frozen inputs. Source rows are re-read and compared to the frozen literal rows.
 
     The GRAC frequency snapshot is required (frequency is read offline only; default: the resolved local snapshot);
     the judgment batch is optional (no batch: every judgment field with candidates is held `judgment_pending`).
     """
     manifest = foundation.load(manifest_path)
-    foundation.manifest_check(manifest, manifest_path)
+    a1 = isinstance(manifest, dict) and manifest.get("schema_version") == A1_SELECTION_VERSION
     registry = foundation.load(registry_path)
-    foundation.allocation_check(manifest, registry)
-    audit_allocation(registry, manifest)  # before any source store is opened or the extract is written
+    if a1:
+        need(allow_a1, "The A1 selection is supported by build and verify")
+        registry = load_a1_registry(manifest, registry)
+        companion = foundation.load(foundation.ROOT / A1_SENSE_COMPANION)
+        need(foundation.digest(companion) == A1_SENSE_ALLOCATION_SHA256,
+             "A1 sense companion differs from the reviewed allocation")
+        registry = apply_a1_sense_companion(manifest, registry, companion)
+        frozen_records = []
+    else:
+        foundation.manifest_check(manifest, manifest_path)
+        foundation.allocation_check(manifest, registry)
+        audit_allocation(registry, manifest)  # before any source store is opened or the extract is written
+        frozen_records = manifest["selection"]["source_records"]
     judgments = load_judgments(judgments_path)
     books = foundation.load_register(Path(__file__).resolve().parents[2] / TEXTBOOK_SELECTION).get("sources")
     need(isinstance(books, dict), "The textbook selection has no sources mapping")
     register = foundation.load_register(register_path)
     # The register file may grow after the freeze; the referenced entries are pinned, not the whole file.
-    counts = foundation.selection_check(manifest["selection"], {s["id"] for s in register["sources"]})
-    foundation.register_pin_check(manifest, register, manifest_path, counts)
+    if not a1:
+        counts = foundation.selection_check(manifest["selection"], {s["id"] for s in register["sources"]})
+        foundation.register_pin_check(manifest, register, manifest_path, counts)
     heldout = foundation.isolation([manifest, registry], heldout_manifest, ("registry",))
     bindings = {name: resolve_store(name, Path(__file__).resolve().parents[2], binding=StoreBinding(name, path))
                 for name, path in (("sources", sources_db), ("vesum", vesum_db))}
@@ -360,13 +466,13 @@ def load_inputs(manifest_path, registry_path, register_path, sources_db, vesum_d
     sources_db, vesum_db = bindings["sources"].path, bindings["vesum"].path
     sources_conn = foundation.readonly(stack, sources_db)
     vesum_conn = foundation.readonly(stack, vesum_db)
-    atlas_conn = foundation.readonly(stack, atlas_db)
+    atlas_conn = None if a1 else foundation.readonly(stack, atlas_db)
     raw_path = raw_cache_path(sources_db)
     need(raw_path.is_absolute() and raw_path.is_file(),
          "The ULIF raw-response cache of the sources store is missing; derived forms cannot be authenticated")
     raw_conn = foundation.readonly(stack, raw_path)
     drift = 0
-    for record in manifest["selection"]["source_records"]:
+    for record in frozen_records:
         conn = atlas_conn if record.get("database") == "atlas" else sources_conn
         observed = foundation.rows(conn, record["table"], record["row_key"])
         need(observed == [record["raw_row"]] and foundation.digest(observed[0]) == record["content_sha256"],
@@ -379,26 +485,31 @@ def load_inputs(manifest_path, registry_path, register_path, sources_db, vesum_d
     grac_conn = foundation.readonly(stack, grac_db)
     sources = src.PilotSources(sources_conn, vesum_conn, raw_conn, store_data_dir(sources_db).parent,
                                grac=grac_conn)
-    entry_ids = sorted(r["raw_row"]["id"] for r in manifest["selection"]["source_records"]
-                       if r["table"] == "ulif_dictua_entries")
-    extract = scratch / "pilot-wp3-extract.sqlite"
-    require_host_only([extract])
-    extracted = src.write_extract(sources_conn, entry_ids, extract)
-    wp3 = wp3_card_units(extract, set(entry_ids))
+    vesum_sha = sources.vesum_canonical_sha()
+    if a1:
+        need(vesum_sha == manifest["word_store"]["vesum_sha256"], "VESUM snapshot differs from the W2 selection")
+        wp3, extracted = [], {"tables": {}, "content_sha256": foundation.digest({})}
+    else:
+        entry_ids = sorted(r["raw_row"]["id"] for r in frozen_records if r["table"] == "ulif_dictua_entries")
+        extract = scratch / "pilot-wp3-extract.sqlite"
+        require_host_only([extract])
+        extracted = src.write_extract(sources_conn, entry_ids, extract)
+        wp3 = wp3_card_units(extract, set(entry_ids))
+    source_ids = {r["source_id"] for r in frozen_records} | set(meanings.SOURCES) | SUPPLEMENTAL_SOURCES
+    if a1:
+        source_ids |= {"vesum", "puls", "ulif"}
     hashes = {
         "sources_file": sha_of_file(sources_db),
-        "vesum_canonical": sources.vesum_canonical_sha(),
-        "atlas_file": sha_of_file(atlas_db),
-        "registry_file": sha_of_file(registry_path),
-        "register_entries": foundation.register_entries_digest(
-            register, sorted({r["source_id"] for r in manifest["selection"]["source_records"]} | set(meanings.SOURCES)
-                             | SUPPLEMENTAL_SOURCES)),
-        "manifest": manifest["manifest_sha256"],
+        "vesum_canonical": vesum_sha,
+        "atlas_file": sha_of_file(atlas_db) if not a1 else None,
+        "registry_file": foundation.digest(registry) if a1 else sha_of_file(registry_path),
+        "register_entries": foundation.register_entries_digest(register, sorted(source_ids)),
+        "manifest": foundation.digest(manifest) if a1 else manifest["manifest_sha256"],
         "frozen_rows_verified": drift,
         "extract_rows": extracted["tables"],
         "extract_sha256": extracted["content_sha256"],
     }
-    return Inputs(manifest, registry, register, sources, hashes, wp3, heldout, judgments=judgments, books=books)
+    return Inputs(manifest, registry, register, sources, hashes, wp3, heldout, judgments=judgments, books=books, a1=a1)
 
 
 def wp3_card_units(extract: Path, entry_ids: set[int]):
@@ -870,6 +981,160 @@ def frequency(inputs: Inputs, b: Builder, card_id: str, lemma: str, ambiguous: b
     ledger.field(card_id, "frequency", "asserted", spelling_ambiguous=ambiguous)
 
 
+def ulif_owners(registry: dict) -> dict[int, set[str]]:
+    """A checked ULIF partition already owned by another card cannot seed this one."""
+    owners: dict[int, set[str]] = defaultdict(set)
+    for entry in registry["entries"]:
+        for key in foundation.source_keys(entry):
+            match = re.fullmatch(r"ulif:(?:ulif_dictua_entries:id|entry):(\d+)", key)
+            if match:
+                owners[int(match[1])].add(entry["card_id"])
+    return owners
+
+
+def a1_ulif_identity(sources: src.PilotSources, lemma: str, target: int, by_entry: dict) -> tuple[dict | None, str | None]:
+    """Use the existing A1 matching rules and authenticate the head and gloss against the held raw page."""
+    from scripts.atlas import a1_card_projection as projection
+
+    # A shared paradigm cannot establish that the ULIF homonym is a personal name.
+    if any({"fname", "lname", "pname"}.intersection(row["tags"].split(":")) for row in by_entry[target]):
+        return None, "ulif_proper_name_kind_unbound"
+    homonyms = projection.ulif_candidates(sources, lemma, by_entry)
+    if not homonyms:
+        return None, "ulif_entry_absent"
+    keep_gender = by_entry[target][0]["pos"] in {"verb", "adj"}
+    paradigms = src.vesum_paradigm([row for rows in by_entry.values() for row in rows], keep_gender)
+    uid = projection.bound_ulif(homonyms, paradigms, target)
+    if uid is None:
+        uid = projection.definition_ulif_entry(homonyms, target, lemma, paradigms[target]["stress"], frozenset())
+    if uid is None:
+        return None, "ulif_identity_unresolved"
+    candidate = homonyms[uid]
+    if not candidate["replay"] or candidate["replay"]["content_sha256"] != candidate["row"]["content_sha256"]:
+        return None, "ulif_entry_unverified"
+    return candidate, None
+
+
+def a1_source_senses(candidate: dict, proper: bool) -> tuple[list[tuple[dict, str]], str | None]:
+    """Read the exact structured ULIF sense units. A bare entry cannot seed a sense."""
+    row = candidate["row"]
+    gloss = row["sense_gloss"]
+    if not gloss:
+        return [], "ulif_structured_sense_absent"
+    if not (gloss.startswith("(") and gloss.endswith(")") and all(unit.strip() for unit in gloss[1:-1].split(";"))):
+        return [], "ulif_sense_structure_unresolved"
+    if proper and ";" in gloss:
+        return [], "ulif_proper_name_disambiguator"
+    locator = f"ulif:ulif_dictua_entries:id:{row['id']}"
+    snapshot = "ulif-entry-page@" + candidate["raw"]["paradigm"]
+    anchor = {"locator": locator, "raw_row": row}
+    units = seeds(None, anchor, proper)
+    if any(re.match(r"(?:від\s*:|див\.|пор\.)", text.casefold()) for _, _, text in units):
+        return [], "ulif_sense_cross_reference"
+    return [({"locator": f"{locator} [{key.split(' ', 1)[1]}]", "snapshot_id": snapshot,
+              "row_sha256": foundation.digest(row)}, text)
+            for _, key, text in units], None
+
+
+def assemble_a1_lexeme(inputs: Inputs, unit: dict, entry: dict, ledger: Ledger, owners: dict, puls_rows: list):
+    """Assemble one W2-selected identity from its exact VESUM entry and available checked witnesses."""
+    from scripts.atlas.a1_card_projection import puls_witnesses
+
+    card_id = entry["card_id"]
+    lemma, pos = (entry["key_at_creation"][key] for key in ("spelling", "pos"))
+    proper = entry["card_kind"] == "proper_name"
+    target = unit["vesum_entry"]
+    by_entry = src.group_by(inputs.sources.vesum_forms(lemma), lambda row: row["entry_id"])
+    rows = by_entry.get(target, [])
+    need(rows and all(row["pos"] == pos and ("prop" in row["tags"].split(":")) == proper for row in rows)
+         and any(row["word_form"] == lemma for row in rows), "W2 VESUM entry does not bind to its selected card")
+    candidate, reason = a1_ulif_identity(inputs.sources, lemma, target, by_entry)
+    if candidate is not None and owners.get(candidate["row"]["id"], set()) - {card_id}:
+        candidate, reason = None, "ulif_entry_owned_by_other_card"
+    builder = Builder(inputs.register, inputs.register_version)
+    ledger.start(card_id, unit["unit_key"])
+    snapshot = "vesum@" + inputs.hashes["vesum_canonical"][:16]
+    locator = f"vesum:entry:{target}"
+
+    def vesum_field(field, value, norm, part):
+        builder.add("card", card_id, field, value, norm, "vesum", snapshot,
+                    f"{locator} [{part}]", src.EXTRACTION["vesum"])
+        ledger.field(card_id, field, "asserted")
+
+    vesum_field("spelling", rows[0]["lemma"], lemma, "lemma")
+    vesum_field("pos", rows[0]["pos"], pos, "pos")
+    citation = [row for row in rows if row["word_form"] == lemma]
+    if genders := vesum_gender(citation):
+        vesum_field("gender", genders, "|".join(genders), "tags")
+    if aspect := vesum_aspect(rows):
+        vesum_field("aspect", aspect, aspect, "tags")
+    paradigm = src.vesum_paradigm(rows, keep_gender=pos in {"adj", "verb"})[target]
+    for slot, item in sorted(paradigm["slots"].items()):
+        name, forms = src.slot_name(slot), sorted(item["forms"])
+        vesum_field("paradigm", {"slot": name, "forms": forms, "tags": sorted(item["tags"])},
+                    f"{name}=" + "|".join(forms), f"slot {name}")
+    stress = sorted(paradigm["stress"])
+    if stress:
+        vesum_field("stress", stress if len(stress) > 1 else stress[0], declared(stress, proper), "source_comment")
+    if candidate is not None and src.ACUTE in candidate["head"]:
+        readings = src.stress_forms(candidate["head"])
+        row = candidate["row"]
+        builder.add("card", card_id, "stress", readings if len(readings) > 1 else readings[0],
+                    declared(readings, proper), "ulif", "ulif-entry-page@" + candidate["raw"]["paradigm"],
+                    f"ulif:ulif_dictua_entries:id:{row['id']} [canonical_headword]", src.EXTRACTION["ulif_entry"])
+        ledger.field(card_id, "stress", "asserted")
+
+    by_id = {f"puls_cefr:{row['id']}": row for row in puls_rows}
+
+    def add_cefr(field, source, key, level, *, label):
+        row = by_id[key]
+        builder.add("card", card_id, field, level, level, source, "puls-row@sha256:" + foundation.digest(row),
+                    f"puls:puls_cefr:id:{row['id']} [level]", src.EXTRACTION["puls"], "high",
+                    mapping=mapping("medium", "spelling"))
+        ledger.field(card_id, field, "asserted")
+
+    puls_witnesses(puls_rows, lemma, len(by_entry) == 1 and candidate is not None, citation, add_cefr,
+                   lambda field, source, reason, count=0, locator=None: ledger.hold(card_id, field, reason,
+                                                                                 locator=locator))
+    frequency(inputs, builder, card_id, lemma, len(by_entry) > 1, ledger)
+    return builder, {"vesum_entry": target, "confidence": "high", "method": "unique_match", "basis": "entry",
+                     "notes": []}, candidate, reason
+
+
+def a1_sense_inventory(inputs: Inputs, entry: dict, builder: Builder, ledger: Ledger, candidate, reason) -> dict:
+    """Check proposed sense witnesses against the companion before offering their IDs to a judgment."""
+    card_id = entry["card_id"]
+    added = [sense for sense in entry["senses"] if "row_sha256" in inputs.sense_events[sense["sense_id"]]]
+    if entry["senses"] and not added:
+        return {"status": "existing"}
+    witnesses, reason = a1_source_senses(candidate, entry["card_kind"] == "proper_name") if candidate else ([], reason)
+    if not added:
+        reason = "sense_allocation_missing" if witnesses else reason
+        ledger.hold(card_id, "sense_inventory", reason)
+        ledger.field(card_id, "sense_label", "held", reason)
+        return {"status": "held", "reason": reason}
+    need(len(added) == len(witnesses), "A1 sense allocation differs from its checked ULIF source")
+    proven, held_labels = [], []
+    for sense, (witness, text) in zip(added, witnesses, strict=True):
+        sense_id = sense["sense_id"]
+        event = inputs.sense_events[sense_id]
+        need(all(event[key] == value for key, value in witness.items()),
+             "A1 sense allocation differs from its checked ULIF source")
+        proof = {"sense_id": sense_id, "source_id": "ulif", **witness}
+        if label_hold := event.get("label_hold"):
+            proof["label_hold"] = label_hold
+            held_labels.append(label_hold)
+            ledger.hold(card_id, "sense_label", label_hold, sense_id=sense_id, locator=witness["locator"])
+        else:
+            builder.add("sense", sense_id, "sense_label", text, src.norm_v1(text), "ulif", witness["snapshot_id"],
+                        witness["locator"], src.EXTRACTION["ulif_entry"])
+        proven.append(proof)
+    all_labels_held = len(held_labels) == len(added)
+    ledger.field(card_id, "sense_label", "held" if all_labels_held else "asserted",
+                 held_labels[0] if all_labels_held else None, senses=len(added))
+    return {"status": "allocated", "witnesses": proven}
+
+
 def lemma_row_head(forms: list[dict]) -> str:
     """The stressed lemma printed in a checked entry whose header cell was not parsed (identity.md §2.2)."""
     return next((src.nfc(f["form_stressed"]) for f in forms if f["is_lemma"] and f["form_stressed"]), "")
@@ -1053,13 +1318,14 @@ def unstressed_idiom(text: str) -> str:
     return src.nfc(text.replace(src.ACUTE, "")).rstrip(". ").strip()
 
 
-def account_remaining_fields(ledger: Ledger, card_id: str, card_kind: str):
+def account_remaining_fields(ledger: Ledger, card_id: str, card_kind: str, *, a1=False):
     """Every applicable field not decided above is a field no frozen input supplies."""
     names = (MWE_FIELDS if card_kind == "mwe" else CARD_FIELDS) + SENSE_FIELDS
     fields = ledger.cards[card_id]["fields"]
     for name in names:
-        fields.setdefault(name, {"disposition": "not_in_frozen_inputs", "reason": NOT_IN_FROZEN_INPUTS.get(
-            name, "no frozen pilot input supplies this field")})
+        reason = "no selected A1 input supplies this field" if a1 else NOT_IN_FROZEN_INPUTS.get(
+            name, "no frozen pilot input supplies this field")
+        fields.setdefault(name, {"disposition": "not_in_frozen_inputs", "reason": reason})
 
 
 # --- judgment fields: store candidates, the decision queue and the committed judgment batch ----------------
@@ -1328,12 +1594,18 @@ def card_json(inputs: Inputs, entry: dict, builder: Builder, match: dict):
     sense_rows = []
     for sense in entry["senses"]:
         event = inputs.sense_events[sense["sense_id"]]
-        smap = [{"source_id": "ulif" if event["source_unit"].startswith("ulif:") else "frazeolohichnyi",
-                 "source_sense_key": event["source_unit"], "mapped_by": "registry:" + event.get("rules_version", "")}]
+        if "source_unit" in event:
+            source_unit = event["source_unit"]
+            source_id = "ulif" if source_unit.startswith("ulif:") else "frazeolohichnyi"
+            version = event.get("rules_version", "")
+        else:
+            source_id, source_unit = event["source_id"], event["source_sense_key"]
+            version = A1_ASSEMBLER_VERSION
+        smap = [{"source_id": source_id, "source_sense_key": source_unit, "mapped_by": "registry:" + version}]
         row = {"sense_id": sense["sense_id"], "order": sense["order"], "state": sense["state"], "merged_into": None,
                "sense_map": smap, "fields": {}}
-        if sense["state"] == "active" and event.get("literal_gloss_unit"):
-            row["seeded_from"] = "ulif_sense_gloss:" + event["source_unit"]
+        if sense["state"] == "active" and (event.get("literal_gloss_unit") or "row_sha256" in event):
+            row["seeded_from"] = "ulif_sense_gloss:" + source_unit
         sense_rows.append(row)
     key = entry["key_at_creation"]
     identity_keys = [dict(k) for k in key["source_keys"]]
@@ -1342,7 +1614,8 @@ def card_json(inputs: Inputs, entry: dict, builder: Builder, match: dict):
                               "match_note": f"{match['method']}; basis {match['basis']}"})
     identity = {
         "confidence": match["confidence"], "method": match["method"],
-        "decided_by": f"rules:{inputs.manifest['rules_version']}/{ASSEMBLER_VERSION}",
+        "decided_by": (f"rules:{A1_ASSEMBLER_VERSION}" if inputs.a1
+                       else f"rules:{inputs.manifest['rules_version']}/{ASSEMBLER_VERSION}"),
         "source_keys": identity_keys, "notes": list(match["notes"]),
     }
     out = card_with_assertions(entry, builder, identity, sense_rows)
@@ -1436,16 +1709,44 @@ def homograph_links(cards: dict[str, dict]) -> None:
 
 def build_id_of(inputs: Inputs, suppressions: dict, consumed: str) -> str:
     """Content address of every input the build consumed, supplemental candidate and absence evidence included."""
-    material = {"manifest": inputs.manifest["manifest_sha256"], "registry": inputs.hashes["registry_file"],
+    version = A1_ASSEMBLER_VERSION if inputs.a1 else ASSEMBLER_VERSION
+    material = {"manifest": inputs.hashes["manifest"], "registry": inputs.hashes["registry_file"],
                 "register": inputs.hashes["register_entries"], "vesum": inputs.hashes["vesum_canonical"],
                 "consumed": consumed, "extract": inputs.hashes["extract_sha256"],
-                "suppressions": foundation.digest(suppressions), "assembler": ASSEMBLER_VERSION,
+                "suppressions": foundation.digest(suppressions), "assembler": version,
                 "judgments": inputs.judgments_sha256, "textbook_selection": inputs.books_sha256}
-    return "pilot-assembly@sha256:" + foundation.digest(material)
+    prefix = A1_ASSEMBLER_VERSION if inputs.a1 else "pilot-assembly"
+    return prefix + "@sha256:" + foundation.digest(material)
 
 
 def build_block(inputs: Inputs, suppressions: dict, build_id: str, consumed: str, reads: int) -> dict:
     h = inputs.hashes
+    if inputs.a1:
+        return {
+            "build_id": build_id, "rules_version": A1_ASSEMBLER_VERSION, "card_version": "cv_" + "0" * 24,
+            "inputs": {
+                "S": {source: {"ref": f"{source} source rows and queries in consumed", "content_sha256": consumed}
+                      for source in sorted({"ulif", "puls"} | SUPPLEMENTAL_SOURCES)} | {
+                    "consumed": {"ref": "every source row and query, including empty results",
+                                 "content_sha256": consumed, "note": f"{reads} reads"}},
+                "V": {"vesum": {"ref": "vesum_build_metadata.canonical_jsonl_sha256",
+                                "content_sha256": h["vesum_canonical"]}},
+                "I": {"identity_registry": {"ref": "effective W2 registry plus reviewed sense companion",
+                                            "content_sha256": h["registry_file"]},
+                      "sense_allocation": {"ref": A1_SENSE_COMPANION.as_posix(),
+                                           "content_sha256": A1_SENSE_ALLOCATION_SHA256}},
+                "O": {"selection": {"ref": "registry/atlas/a1/selection.json", "content_sha256": h["manifest"]},
+                      "judgments": {"ref": JUDGMENTS_VERSION, "content_sha256": inputs.judgments_sha256},
+                      "suppressions": {"ref": "suppression selectors", "content_sha256": foundation.digest(suppressions)}},
+                "R": {"assembler": {"ref": "scripts/atlas/word_card_assembly.py", "version": A1_ASSEMBLER_VERSION},
+                      "forms_parser": {"ref": "scripts/lexicon/runner/ulif_dictua_parse.py",
+                                       "version": src.FORMS_PARSER_VERSION},
+                      "register": {"ref": "docs/sources/permissions-register.yaml referenced entries",
+                                   "content_sha256": h["register_entries"]},
+                      "textbook_selection": {"ref": TEXTBOOK_SELECTION.as_posix(),
+                                             "content_sha256": inputs.books_sha256}},
+            },
+        }
     frozen_sources = inputs.manifest["database_file_sha256"]["sources"]
     frozen_atlas = inputs.manifest["database_file_sha256"]["atlas"]
     return {
@@ -1685,7 +1986,15 @@ def build(inputs: Inputs, suppressions: dict | None = None) -> dict:
     idiom_units = [u for u in inputs.wp3_units if u.candidate.operation == "idiom_definition"]
     cards: dict[str, dict] = {}
     match_cache: dict = {}
-    assembled, gaps = [], {}
+    assembled, gaps, sense_inventory = [], {}, {}
+    puls_by_word: dict[str, list[dict]] = defaultdict(list)
+    if inputs.a1:
+        from scripts.wiki.sources_db import _fold_dict_key
+
+        owners = ulif_owners(inputs.registry)
+        for row in inputs.sources.sources.execute("SELECT * FROM puls_cefr ORDER BY id"):
+            puls_by_word[_fold_dict_key(row["word"])].append(src.row_dict(row))
+        inputs.sources._use("a1:puls_cefr_by_word", dict(puls_by_word))
     for unit in inputs.units:
         entry = inputs.entry_by_unit[unit["unit_key"]]
         if entry["card_id"] not in allocated_cards:
@@ -1695,8 +2004,13 @@ def build(inputs: Inputs, suppressions: dict | None = None) -> dict:
         if unit["entry_type"] == "mwe_candidate":
             builder = assemble_mwe(inputs, unit, entry, ledger, idiom_units)
             match = mwe_identity()
+        elif inputs.a1:
+            builder, match, candidate, reason = assemble_a1_lexeme(
+                inputs, unit, entry, ledger, owners, puls_by_word[_fold_dict_key(entry["key_at_creation"]["spelling"])])
+            sense_inventory[entry["card_id"]] = a1_sense_inventory(inputs, entry, builder, ledger, candidate, reason)
         else:
             builder, match = assemble_lexeme(inputs, unit, entry, ledger, spelling_count, match_cache)
+        if unit["entry_type"] != "mwe_candidate" and (not inputs.a1 or entry["senses"]):
             gap = example_gap(inputs, entry, match)
             if gap is not None:
                 gaps[entry["card_id"]] = gap
@@ -1708,10 +2022,12 @@ def build(inputs: Inputs, suppressions: dict | None = None) -> dict:
         card_id = entry["card_id"]
         judged_field(inputs, builder, entry, "english_gloss", gloss_candidates(inputs, entry), ledger, queue, used)
         if entry["card_kind"] != "mwe":
+            unavailable = None if card_id in gaps else "no matched VESUM entry: example readings cannot be bound to this card"
+            if inputs.a1 and not entry["senses"]:
+                unavailable = sense_inventory[card_id]["reason"]
             judged_field(inputs, builder, entry, "examples", found_examples.get(card_id, ([], Counter())), ledger,
-                         queue, used, None if card_id in gaps else
-                         "no matched VESUM entry: example readings cannot be bound to this card")
-        account_remaining_fields(ledger, card_id, entry["card_kind"])
+                         queue, used, unavailable)
+        account_remaining_fields(ledger, card_id, entry["card_kind"], a1=inputs.a1)
         cards[card_id] = card_json(inputs, entry, builder, match)
     unknown = sorted(set(inputs.judgments) - used)
     if unknown:
@@ -1727,10 +2043,15 @@ def build(inputs: Inputs, suppressions: dict | None = None) -> dict:
     for card in cards.values():
         card["build"] = json.loads(json.dumps(block))
         card["build"]["card_version"] = card_version(_project(card))
+    decision_queue = {"schema_version": QUEUE_VERSION, "build_id": build_id, "judgments_sha256": inputs.judgments_sha256,
+                      "items": sorted(queue, key=lambda q: (q["card_id"], q["field"]))}
+    if inputs.a1:
+        decision_queue["coverage"] = {
+            card_id: {"word_id": ledger.cards[card_id]["unit_key"], "sense_inventory": sense_inventory[card_id],
+                      "fields": {field: ledger.cards[card_id]["fields"][field] for field in JUDGMENT_FIELDS}}
+            for card_id in sorted(cards)}
     return {"cards": cards, "ledger": ledger, "build_id": build_id, "takedown": takedown, "block": block,
-            "consumed": dict(inputs.sources.consumed),
-            "queue": {"schema_version": QUEUE_VERSION, "build_id": build_id, "judgments_sha256": inputs.judgments_sha256,
-                      "items": sorted(queue, key=lambda q: (q["card_id"], q["field"]))}}
+            "consumed": dict(inputs.sources.consumed), "queue": decision_queue}
 
 
 def build_range(frozen: dict, registry: dict, sources: dict, register: dict, suppressions: dict) -> dict:
@@ -1982,15 +2303,18 @@ def write_host_only(output: Path, files: dict[str, dict], cards: dict[str, dict]
 
 
 def output_payload(result: dict, report: dict) -> tuple[dict, dict]:
-    cards = learner_cards(result["cards"])
+    is_a1 = "coverage" in result["queue"]
+    cards = result["cards"] if is_a1 else learner_cards(result["cards"])
     files = {"ledger.json": {"build_id": result["build_id"], "cards": result["ledger"].cards,
                              "unattached": result["ledger"].unattached,
                              "excluded_cards": {key: "proper_name_excluded_by_learner_rule"
                                                 for key in result["cards"] if key not in cards}},
              "build-manifest.json": {"build_id": result["build_id"], "inputs": result["block"]["inputs"],
                                      "rules_version": result["block"]["rules_version"]},
-             "report.json": report, "meanings.json": meaning_report(result),
+             "report.json": report,
              "decision-queue.json": result["queue"]}
+    if not is_a1:
+        files["meanings.json"] = meaning_report(result)
     if result["takedown"]:
         files["takedown-report.json"] = {"build_id": result["build_id"], "suppressions": result["takedown"]}
     return cards, files
@@ -2016,6 +2340,65 @@ def replay_report_matches(actual: object, expected: dict, integrity: dict) -> bo
             and all(isinstance(value, str) and re.fullmatch(r"[a-f0-9]{64}", value)
                     for value in observed.values())
             and foundation.digest(actual | {observed_key: current}) == foundation.digest(expected))
+
+
+def a1_accounting(result: dict) -> dict:
+    inventory = [row["sense_inventory"] for row in result["queue"]["coverage"].values()]
+    counts = Counter(row["status"] for row in inventory)
+    return accounting(result) | {"sense_inventory": {
+        "existing_cards": counts["existing"],
+        "previously_unsensed_cards": counts["allocated"] + counts["held"],
+        "allocated_cards": counts["allocated"],
+        "allocated_senses": sum(len(row.get("witnesses", [])) for row in inventory),
+        "held_cards": counts["held"],
+        "held_by_reason": dict(sorted(Counter(row["reason"] for row in inventory if row["status"] == "held").items())),
+    }}
+
+
+def verify_a1(inputs: Inputs, result: dict, suppressions: dict) -> dict:
+    """Check selected identity conservation and resolve assertion values from the held stores."""
+    from scripts.atlas import word_card_verify as verifier
+
+    inputs.check_allocation()
+    cards, coverage = result["cards"], result["queue"]["coverage"]
+    expected = {inputs.entry_by_unit[unit["unit_key"]]["card_id"]: unit for unit in inputs.units}
+    errors: Counter[str] = Counter()
+    if not (cards.keys() == coverage.keys() == expected.keys() == result["ledger"].cards.keys()):
+        return {"conservation": {"passed": False, "cards": len(cards), "selected": len(expected)}, "passed": False}
+    resolver = verifier.Resolver(inputs)
+    validator = verifier.Draft202012Validator(foundation.load(verifier.SCHEMA))
+    count = 0
+    for card_id, card in cards.items():
+        unit = expected[card_id]
+        entry = inputs.entry_by_unit[unit["unit_key"]]
+        errors["card_schema"] += not validator.is_valid(card)
+        errors["identity"] += any(card[field] != entry[field] for field in ("card_id", "card_kind", "key_at_creation"))
+        errors["queue_word_id"] += coverage[card_id]["word_id"] != unit["unit_key"]
+        errors["sense_inventory"] += [
+            {key: sense[key] for key in ("sense_id", "order", "state")} for sense in card["senses"]
+        ] != entry["senses"]
+        senses = {sense["sense_id"] for sense in card["senses"]}
+        errors.update(verifier.public_tombstones(card))
+        for assertion in card["assertions"]:
+            count += 1
+            subject = assertion["subject"]
+            errors["assertion_subject"] += subject["id"] not in (senses if subject["kind"] == "sense" else {card_id})
+            field, source, locator = (assertion[key] for key in ("field", "source_id", "locator"))
+            errors["assertion_id"] += assertion["assertion_id"] != aid(
+                source, assertion["snapshot_id"], locator, subject, field, assertion["value_norm"],
+                assertion["extraction_version"])
+            if source == "vesum":
+                errors["vesum_entry"] += not locator.startswith(f"vesum:entry:{unit['vesum_entry']} [")
+            if field == "examples":
+                # The two builds separately bind the reviewed judgment against the current candidate set.
+                errors["example_span"] += inputs.sources.example_span(locator) != assertion["value"]
+            elif problem := resolver.check(card, assertion):
+                errors[f"{source}:{field}:{problem}"] += 1
+    withdrawal = verifier.withdrawal(cards, result["takedown"], suppressions, inputs.registry["source_records"])
+    failures = {key: value for key, value in errors.items() if value}
+    return {"passed": not failures and withdrawal["passed"],
+            "conservation": {"passed": not failures, "cards": len(cards), "selected": len(expected)},
+            "locators_checked": count, "errors": failures, "withdrawal": withdrawal}
 
 
 def meaning_report(result: dict) -> dict:
@@ -2083,7 +2466,10 @@ def store_path(name: str, explicit: Path | None) -> Path:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog="""Example:
+        epilog="""Examples:
+  .venv/bin/python -m scripts.atlas.word_card_assembly build \\
+    --manifest registry/atlas/a1/selection.json --registry registry/atlas/identity/registry.json \\
+    --register docs/sources/permissions-register.yaml --output "$TMPDIR/a1-word-cards"
   .venv/bin/python -m scripts.atlas.word_card_assembly build-range \\
     --range registry/atlas/word-card-scale-slice1.json --range-sha256 "$RANGE_SHA256" \\
     --registry registry/atlas/identity/registry.json --register docs/sources/permissions-register.yaml \\
@@ -2095,16 +2481,18 @@ Related: #8981 (pilot), #12658 and #10512 (word-card scale and completeness).
     )
     commands = parser.add_subparsers(dest="operation", required=True)
     help_text = {
-        "build": "assemble the pilot cards into --output (host-only, ignored tree)",
+        "build": "assemble the frozen pilot or A1 selection into --output (host-only, ignored tree)",
         "verify": "re-read every locator, recheck identities, determinism and on-disk outputs; exit 1 on failure",
         "rehearse": "withdrawal and rollback rehearsal against the frozen pilot; writes takedown-rehearsal.json",
     }
     for name, text in help_text.items():
         command = commands.add_parser(name, help=text, description=text)
-        command.add_argument("--manifest", type=Path, required=True, help="Frozen pilot inventory JSON")
+        command.add_argument("--manifest", type=Path, required=True,
+                             help="Frozen pilot inventory JSON" if name == "rehearse" else
+                             f"Frozen pilot inventory or reviewed {A1_SELECTION_VERSION} JSON")
         command.add_argument("--registry", type=Path, required=True, help="Frozen v1 identity registry JSON")
         command.add_argument("--register", type=Path, required=True, help="Source permissions register YAML")
-        command.add_argument("--output", type=Path, required=True, help="Private pilot output directory")
+        command.add_argument("--output", type=Path, required=True, help="Private output directory")
         command.add_argument("--suppressions", type=Path, help="Frozen suppression selectors YAML/JSON (default: none)")
         command.add_argument("--heldout-manifest", type=Path, help="Held-out isolation manifest JSON (default: none)")
         command.add_argument("--judgments", type=Path,
@@ -2147,7 +2535,8 @@ Related: #8981 (pilot), #12658 and #10512 (word-card scale and completeness).
             inputs = load_inputs(
                 args.manifest, args.registry, args.register, store_path("sources", args.sources_db),
                 store_path("vesum", args.vesum_db), store_path("atlas", args.atlas_db), stack, scratch,
-                args.heldout_manifest, grac_db=args.grac_db, judgments_path=args.judgments)
+                args.heldout_manifest, grac_db=args.grac_db, judgments_path=args.judgments,
+                allow_a1=args.operation != "rehearse")
             from scripts.atlas import word_card_verify as verifier
 
             if args.operation == "rehearse":
@@ -2158,16 +2547,19 @@ Related: #8981 (pilot), #12658 and #10512 (word-card scale and completeness).
                 print(json.dumps(outcome, ensure_ascii=False, sort_keys=True))
                 return 0 if outcome["passed"] else 1
             result = build(inputs, suppressions)
-            report = learner_accounting(result) | {"build_id": result["build_id"], "heldout_isolation": inputs.heldout,
-                                           "frozen_rows_verified": inputs.hashes["frozen_rows_verified"],
-                                           "observed_store_file_sha256": {
-                                               "sources": inputs.hashes["sources_file"],
-                                               "atlas": inputs.hashes["atlas_file"]}}
+            observed = {"sources": inputs.hashes["sources_file"]}
+            if not inputs.a1:
+                observed["atlas"] = inputs.hashes["atlas_file"]
+            report = (a1_accounting(result) if inputs.a1 else learner_accounting(result)) | {
+                "build_id": result["build_id"], "heldout_isolation": inputs.heldout,
+                "frozen_rows_verified": inputs.hashes["frozen_rows_verified"], "observed_store_file_sha256": observed,
+            }
             if args.operation == "build":
                 write_output(args.output, result, report)
                 print(json.dumps(report, ensure_ascii=False, sort_keys=True))
                 return 0
-            outcome = verifier.verify(inputs, result, build(inputs, suppressions), suppressions)
+            outcome = (verify_a1(inputs, result, suppressions) if inputs.a1
+                       else verifier.verify(inputs, result, build(inputs, suppressions), suppressions))
             on_disk = {p.stem: foundation.load(p) for p in (args.output / "cards").glob("*.json")}
             expected_cards, files = output_payload(result, report)
             matches = {}
