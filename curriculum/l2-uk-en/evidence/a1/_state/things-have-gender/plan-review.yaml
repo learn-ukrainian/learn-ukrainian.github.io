@@ -1,8 +1,8 @@
 access: full
-attempt_id: a1-12-13527-things-have-gender-a2
+attempt_id: b1
 harness: claude
-manifest_sha256: 4561e2f74fd56123009654643e79e72acf1fc84ef9521234561de3fe03d77ae2
+manifest_sha256: 72682163aa1a6d8661da15e94d93e8aa06dc850811d59943b2b85792a6a1f582
 reviewer_family: anthropic
 reviewer_model: claude-opus-5-5
-validated_at: '2026-12-02T01:07:29+00:00'
-verdict: APPROVE
+validated_at: '2026-12-02T14:30:11+00:00'
+verdict: REVISE

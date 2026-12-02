@@ -1,0 +1,65 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: takeover-a1-13527-p8
+  attempt_id: b1
+  manifest_sha256: 72682163aa1a6d8661da15e94d93e8aa06dc850811d59943b2b85792a6a1f582
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "621c4aac664cdd9ae8e7cefd48d312be82327c38d6e92d98753e9f794091f5c8"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing:
+  - F-1
+  sizing: clean
+  inventory:
+  - F-2
+  activities: clean
+  evidence_fit: clean
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 4
+    quote: The possessives for his and her keep their form
+  dimension: plan_defect
+  severity: MAJOR
+  claim: 'Lesson 4 declares grammar point G-a1-030 as "his and her". Its steps, inventory,
+    activities and recap introduce only її (W-278). The form for his is a separate
+    attested possessive lemma (verify_words rr-819c5c28551051bd3436: його adj:*:nv:pron:pos).
+    It is not introduced anywhere in the plan, which in changelog 9.0 defers it because
+    stress verification is pending. Recording G-a1-030 at this lesson would put "his"
+    into the planned learner state without teaching it. The writer would also receive
+    a point telling it to teach a form whose stress is unverified. Fix: narrow the
+    lesson''s point to her (and the registry entry, through its owner). Alternatively,
+    teach його once W-232 has verified stress. This also affects title_describes_job,
+    since the point disagrees with the job "Identify her belongings".'
+  evidence:
+    receipt: rr-819c5c28551051bd3436
+  could_be_a_gate: yes — a script could check that every grammar point naming a form
+    or owner has a matching introduced word record in the lesson
+- id: F-2
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: without asking them to say or write it
+  dimension: evidence_gap
+  severity: MINOR
+  claim: Arc r6 §12(a) assigns двері to position 8. PULS rates it A1 (query_cefr_level
+    rr-ae9a0bcfe8a69cbeed30, row 4831), and VESUM attests it as plural-only (rr-819c5c28551051bd3436,
+    noun:inanim:p:v_naz:ns). The plan can only offer it as recognition, because the
+    shared word store has no record for it (changelog 6.0). The pack builder needs
+    to add that word-store record so a later revision can practise the word. The plan's
+    current recognition-only handling is correct.
+  evidence:
+    receipt: rr-ae9a0bcfe8a69cbeed30
+  could_be_a_gate: 'no'

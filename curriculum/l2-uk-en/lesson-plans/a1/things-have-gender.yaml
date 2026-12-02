@@ -3,7 +3,7 @@ module: things-have-gender
 level: a1
 sequence: 8
 slug: things-have-gender
-version: '10.0'
+version: '11.0'
 title: Рід іменників
 subtitle: Familiar belongings, noun gender and singular possessive labels
 focus: Identify familiar belongings using noun gender and singular possessives, including наш, ваш,
@@ -47,6 +47,8 @@ changelog:
   (W-232) awaits exact-form stress verification.'
 - '10.0 (2026-12-02): Keep the registry definition of the invariant possessives and practise
   the verified example.'
+- '11.0 (2026-12-02): Practise the verified form for her as a whole possessive label.
+  Record the paired grammar point after the form for his has verified stress.'
 arc_ref:
   level: a1
   position: 8
@@ -668,13 +670,7 @@ lessons:
     phonetics:
       letters: &id011 []
       sounds: []
-    grammar:
-    - id: G-a1-030
-      point: The possessives for his and her keep their form across singular noun genders; they are distinguished
-        from the agreeing possessive set.
-      evidence:
-      - T-703
-      - T-702
+    grammar: []
     vocabulary:
       core:
       - lemma: її
@@ -724,8 +720,7 @@ lessons:
       close-up. Say the new object labels and show who owns each item.
     introduces:
       letters: *id011
-      grammar: &id012
-      - G-a1-030
+      grammar: []
       vocabulary:
       - W-278
       - W-208
@@ -762,7 +757,7 @@ lessons:
   - id: s2
     kind: practice
     uses:
-      grammar: *id012
+      grammar: []
       vocabulary:
       - W-278
       - W-208
@@ -991,7 +986,6 @@ lessons:
       - G-a1-027
       - G-a1-028
       - G-a1-029
-      - G-a1-030
       vocabulary:
       - W-204
       - W-207
