@@ -3,7 +3,7 @@ module: who-am-i
 level: a1
 sequence: 3
 slug: who-am-i
-version: '12.0'
+version: '13.0'
 title: Мене звати...
 subtitle: Names, occupations, origin, syllables and consonant contrasts
 focus: Introduce yourself and ask about identity in an adult or teen first meeting. Use English support
@@ -45,6 +45,8 @@ changelog:
   and give the recap its origin cue.'
 - '12.0 (2026-12-02): Teach the surname opening and later-letter occupations from recordings
   without adding printed vocabulary or deck cards. Use the rehearsed, evidenced recap turns.'
+- '13.0 (2026-12-02): Limit scored origin replies to the two verified profiles, allow the learner''s
+  own origin in English and match the farewell to the listener.'
 arc_ref:
   level: a1
   position: 3
@@ -459,9 +461,11 @@ lessons:
   - id: s1
     kind: teach
     teach: Show two course profiles with a name, an occupation and a field labelled мова. Use its English
-      cue to locate where a learner can select a language for course support. Model «Я з Канади» and
-      «Я з Аргентини» as two memorised replies using T-208 and V-204. Use the country names as card
-      labels. Teach the replies as fixed chunks, with no explanation of the change in ending.
+      cue to locate where a learner can select a language for course support. Model «Я з Канади» from
+      the fixed reply frame in T-208 and the verified country form in W-195. Model «Я з Аргентини»
+      from T-208 and W-312. Use V-204 as optional whole-video exposure to the construction. Use the
+      country names as card labels. Teach the two replies as fixed chunks. Let learners add their actual
+      origin as a separate unscored English note.
       Use T-203 to mark the beats in both replies' country forms and compare them with the verified
       stress. Say each whole reply for its profile.
       Offer masculine adult profiles as university instructors, engineers,
@@ -827,7 +831,8 @@ lessons:
       id: my-first-introduction-task
       action: personalize
       context_en: At a community course, choose a familiar peer or an unfamiliar receptionist. Pick
-        one of the worked course profiles. You may substitute your own given name.
+        one of the worked course profiles. You may substitute your own given name and add your actual
+        origin in English on a separate line.
       instruction_en: Use the completed course card from lesson 4 as your cue (female personas use
         the paired doctor or student roles with both gender forms taught; the four rehearsed
         masculine roles pair strictly with masculine profiles). For a reception card with a separate
@@ -836,15 +841,17 @@ lessons:
         person and ask their name. Use the printed question for the receptionist or choose the peer
         exchange if you can recall its spoken question. Read the scripted reply, then use your profile
         to give your name and occupation. For a masculine profile using one of the recorded roles, use
-        its picture cue and say the role aloud. Replay its model if helpful. Use the country cue from
-        the matching lesson 3 profile to say the practised origin reply. Take leave with the familiar closing.
+        its picture cue and say the role aloud. Replay its model if helpful. Use the Canada or Argentina
+        cue from the matching lesson 3 profile to say the practised origin reply. Keep any personal English
+        origin entry as an unscored note. Use the formal farewell from V-215 with the receptionist or
+        the informal farewell from V-216 with the familiar peer.
         Use the worked exchange to mark each criterion met in your full spoken exchange. Try again
         with a different profile or a different listener.
       response_mode: spoken
       success_criteria_en:
       - The greeting fits the listener.
       - The name question fits the listener. The name and occupation in your reply match your profile.
-      - The origin reply matches the profile and uses the practised stress.
+      - The origin reply matches the selected Canada or Argentina example and uses the practised stress.
       - The farewell fits the listener.
       learner_reads: []
   consolidation: []

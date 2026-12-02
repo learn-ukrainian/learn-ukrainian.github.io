@@ -2,7 +2,7 @@ arc_schema: 1
 level: a1
 source:
   path: docs/epics/fresh-build-a1-arc.md
-  sha256: df63865db33e6734f0262c27ea75e30ef2c6e686f8e9fb2b0057ff01c373b139
+  sha256: 6a228971fde445f8844d8121f57f287d41abcc8ae4094e7e3e22cf62c7e30335
 est_lessons_total: 162
 positions:
 - position: 1
@@ -48,7 +48,7 @@ positions:
 - position: 3
   slug: who-am-i
   est_lessons: 4
-  job: Introduce yourself and ask identity; common professions and origin phrases
+  job: Introduce yourself and ask identity; common professions and two fixed origin replies (§13)
   inventory_text: '**9 letters**: Д З К Л С У Х ь Г; hard/soft contrast and hardness before [е]; introduce voiced/voiceless base-pair families д–т, з–с, г–х; recycle stress and intonation; syllables (`:588`)'
   phase: A1.1
   skills_text: Li, S, W (`:485`)

@@ -122,7 +122,7 @@ pedagogy grounds the progression only and is never copied as learner text.
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | `introduction-to-ukrainian` | A1.1 | Orient yourself in English: language identity, brief history, where spoken, alphabet overview, study method and outcomes | Overview only; no acquired letters | — | 2 |
 | 2 | `sounds-letters-and-hello` | A1.1 | Greet and take a first spoken turn; connect useful words with letters and supported writing | Unscored full printed alphabet reference (§13); **12 letters**: А Е И І О М Н В П Р Т Я; hear word stress in recorded speech (`:586`); preview descriptions of statement, question and exclamation contours without scoring (`:596`, §13) | Li, S, W (supported copying) | 5 |
-| 3 | `who-am-i` | A1.1 | Introduce yourself and ask identity; common professions and origin phrases | **9 letters**: Д З К Л С У Х ь Г; hard/soft contrast and hardness before [е]; introduce voiced/voiceless base-pair families д–т, з–с, г–х; recycle stress and intonation; syllables (`:588`) | Li, S, W (`:485`) | 4 |
+| 3 | `who-am-i` | A1.1 | Introduce yourself and ask identity; common professions and two fixed origin replies (§13) | **9 letters**: Д З К Л С У Х ь Г; hard/soft contrast and hardness before [е]; introduce voiced/voiceless base-pair families д–т, з–с, г–х; recycle stress and intonation; syllables (`:588`) | Li, S, W (`:485`) | 4 |
 | 4 | `my-family` | A1.1 | Introduce people in a chosen family photo or equivalent using supported possessive phrases | **5 letters**: Б Й Ї Ю Є; apostrophe; continue voiced/voiceless base-pair family б–п; recycle stress and intonation | Li, S, W (captions) | 4 |
 | 5 | `reading-ukrainian` | A1.1 | Complete the alphabet through useful labels and short exchanges; decode unfamiliar combinations of taught letters | **7 letters**: Ґ Ж Ч Ш Щ Ц Ф; дж and дз; complete voiced/voiceless base-pair families ґ–к, ж–ш, дж–ч, дз–ц; alphabet order, first letter-name instruction and first modelled handwritten forms (`:571-572`, §13) | Li, S, R, W (match printed/handwritten capitals and small letters; use capitals in Київ/київський and Україна/українець; complete writing own and other names/surnames; copy familiar labels; `:343-344`, `:362-365`) | 5 |
 
@@ -647,7 +647,7 @@ Each of the seven subsections (a)–(g) below reflects the OHO baseline and inco
     - Positions 8–10 (belongings, descriptions, colors): Everyday adult items (*телефон, ноутбук, рюкзак, паспорт, ключ, гаманець, лампа*), practical descriptions of belongings and personal appearance.
     - Syllables and phonetics: Explicitly framed as pronunciation and rhythm aids (as in OHO Lesson 09), eliminating primary-school hyphenation/line-breaking drills in early literacy positions 1–10 (while position 20 systematically covers line-breaking divisions per State Standard A1 `:588`).
 
-## 13. Intonation and alphabet evidence amendments (#8397)
+## 13. A1 evidence amendments (#8397)
 
 ### Decision A. Intonation assessment
 
@@ -665,3 +665,24 @@ alphabet as an unscored reference and keeps its 12-letter acquisition set. Posit
 modelled handwritten forms and teaches the letter names. Its bound V-410 video models all 33
 handwritten letters, with only the lowercase form of the soft sign, and T-406 supplies the printed
 capital and small letter pairs and their names. Position 2's pack has no full handwritten model.
+
+### Decision C. Origin and nationality evidence
+
+Approved 2026-12-02. Position 3 scores only the fixed Canada and Argentina replies, using the
+reviewed country forms W-195 and W-312. The course profile can carry the learner's actual origin
+as an English note outside the scored Ukrainian exchange. Keep that note in English.
+
+The following position-3 entries in §12(a) and its vocabulary ledger await reviewed word-store
+records for the intended forms. Position 3 retains ledger ownership. Position 34 (`where-from`)
+owns downstream origin and address instruction. Position 52 (`my-story`) owns downstream written
+nationality and profile instruction.
+
+| Group | Deferred forms | Downstream position |
+| --- | --- | --- |
+| Countries | Греція, Іспанія, Польща, Україна, Франція | 34 |
+| Nationalities | австралієць, австралійка, іспанець, іспанка, канадець, канадка, українець, українка, американець, американка | 52 |
+| Nationality adjectives | іспанський, український, французький | 52 |
+| Related origin and profile fields | країна, національність, місце народження, рідна мова | 34 for origin, 52 for profile fields |
+
+T-208 also attests the example form Америки. Eligibility for a third scored country reply requires
+a reviewed word-store record for that form.
