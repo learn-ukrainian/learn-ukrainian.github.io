@@ -3025,11 +3025,12 @@ def test_actual_missing_user_bus_runs_each_serial_check_once(repo, ending, monke
     _assert_queue_released(gate.state_dir(repo))
 
 
-POOL_RELATIVE = "/user.slice/user-4242.slice/user@4242.service/lu.slice"
+RUNNING_UID = os.geteuid()
+POOL_RELATIVE = f"/user.slice/user-{RUNNING_UID}.slice/user@{RUNNING_UID}.service/lu.slice"
 
 
-def _fake_cgroup(root, unit):
-    group = root / POOL_RELATIVE.lstrip("/") / unit
+def _fake_cgroup(root, unit, pool_relative=POOL_RELATIVE):
+    group = root / pool_relative.lstrip("/") / unit
     group.mkdir(parents=True)
     (group / "memory.max").write_text(str(gate.SCOPE_MEMORY_MAX))
     (group / "memory.swap.max").write_text("0")
@@ -3076,6 +3077,26 @@ def qualified_cgroups(tmp_path, monkeypatch):
         gate, "admission_resources", lambda: {"qualified": True, "load_1m": 0.5, "mem_available_bytes": 9 * 1024**3}
     )
     return groups
+
+
+@pytest.mark.parametrize(
+    ("slice_offset", "service_offset", "supported"),
+    [
+        pytest.param(0, 0, True, id="running-uid"),
+        pytest.param(1, 1, False, id="another-uid"),
+        pytest.param(0, 1, False, id="mismatched-service-uid"),
+        pytest.param(1, 0, False, id="mismatched-slice-uid"),
+    ],
+)
+def test_scope_supported_binds_both_uids(qualified_cgroups, slice_offset, service_offset, supported):
+    """Reject the defect class: scope path UID components not bound to the running UID."""
+    slice_uid = RUNNING_UID + slice_offset
+    service_uid = RUNNING_UID + service_offset
+    pool = f"/user.slice/user-{slice_uid}.slice/user@{service_uid}.service/lu.slice"
+    unit = "fixture.scope"
+    _fake_cgroup(qualified_cgroups, unit, pool)
+
+    assert gate.scope_supported(f"{pool}/{unit}", unit) is supported
 
 
 def test_two_scoped_holders_exclude_third_and_serial_legacy(qualified_cgroups, tmp_path):
