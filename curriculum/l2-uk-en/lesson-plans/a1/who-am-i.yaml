@@ -3,7 +3,7 @@ module: who-am-i
 level: a1
 sequence: 3
 slug: who-am-i
-version: '10.0'
+version: '11.0'
 title: Мене звати...
 subtitle: Names, occupations, origin, syllables and consonant contrasts
 focus: Introduce yourself and ask about identity in an adult or teen first meeting. Use English support
@@ -41,6 +41,8 @@ changelog:
   scope the five ear-only masculine occupation recordings (V-219..V-223) strictly to masculine
   adult profiles (such as Ivan), and note that W-259 is ear-only via V-223 with no stressed print.'
 - '10.0 (2026-12-02): Keep V-223 for listening recognition and drop W-259 from vocabulary, written practice and the deck.'
+- '11.0 (2026-12-02): Reuse the surname and courtesy openings aloud, clarify the voicing-pair gloss
+  and give the recap its origin cue.'
 arc_ref:
   level: a1
   position: 3
@@ -648,9 +650,10 @@ lessons:
     teach: Show the three pairs Д and Т, З and С, Г and Х from T-202 with a visible mark for the member
       with voice. Have the learner alternate the two cues with a hand against the throat to feel whether
       their vocal folds vibrate. Show the real pairs дам/там, везти/вести and голод/холод from
-      T-212, T-206 (lowercase «везти» per T-216) and T-211 (lowercase «голод» per T-215). Mark only the differing consonant and give a brief English meaning
-      cue for each word. These are sound models. Then rehearse the acquired identity words and recall
-      the statement and question contours from position 2. Copy the given name and a decodable
+      T-212, T-206 (lowercase «везти» per T-216) and T-211 (lowercase «голод» per T-215). Mark only the
+      differing consonant and give a brief English meaning cue for each word. In T-212 use “I will give”
+      for дам, the future form of дати. These are sound models. Then rehearse the acquired identity
+      words and recall the textbook's statement and question descriptions from position 2. Copy the given name and a decodable
       occupation (from the paired doctor or student roles for any persona, including female
       personas) into a blank course card from the visible word bank. For a masculine adult profile
       choosing a recorded role rehearsed in lesson 3, put its English-labelled picture in the
@@ -817,6 +820,7 @@ lessons:
       - W-226
       - W-227
       - W-296
+      - W-297
       - W-298
       - W-196
       - W-312
@@ -848,6 +852,7 @@ lessons:
       - W-226
       - W-227
       - W-296
+      - W-297
       - W-298
       - W-196
       - W-312
@@ -863,6 +868,7 @@ lessons:
     - V-214
     - V-215
     - V-216
+    - V-218
     - V-219
     - V-220
     - V-221
@@ -876,13 +882,15 @@ lessons:
         one of the worked course profiles. You may substitute your own given name.
       instruction_en: Use the completed course card from lesson 4 as your cue (female personas use
         the paired doctor or student roles with both gender forms taught; the four rehearsed
-        masculine roles pair strictly with masculine profiles). Greet the person and ask
-        their name. Read their scripted reply and use your profile to give your name and occupation.
-        For a masculine profile using one of the recorded roles, use its picture cue and say the
-        role aloud. Replay its model if helpful.
-        Say the practised origin reply and take leave. Use the printed question for the receptionist.
-        Choose the peer exchange if you can recall its spoken name question. Use the English situation
-        cards to recall the courtesy phrases aloud. Replay the dedicated courtesy recordings if helpful.
+        masculine roles pair strictly with masculine profiles). For the reception scene, first revisit the
+        spoken pen-borrowing example from position 2 and recall how to get the receptionist's attention.
+        For a reception card with a separate surname field, replay V-218 and echo the opening W-297 with
+        the lesson 2 worked surname. Keep these rehearsals spoken and outside the print cards and scoring. Greet the
+        person and ask their name. Use the printed question for the receptionist or choose the peer
+        exchange if you can recall its spoken question. Read the scripted reply, then use your profile
+        to give your name and occupation. For a masculine profile using one of the recorded roles, use
+        its picture cue and say the role aloud. Replay its model if helpful. Use the country cue from
+        the matching lesson 3 profile to say the practised origin reply. Take leave with the familiar closing.
         Use the worked exchange to mark each criterion met in your full spoken exchange. Try again
         with a different profile or a different listener.
       response_mode: spoken
@@ -903,6 +911,8 @@ lessons:
     use: Optional replay of the formal farewell before the reception exchange.
   - evidence: V-216
     use: Optional replay of the informal farewell before the peer exchange.
+  - evidence: V-218
+    use: Replay the fixed surname opening for spoken rehearsal from the worked reception card.
   - evidence: V-219
     use: Optional university instructor model before the scored exchange.
   - evidence: V-220
