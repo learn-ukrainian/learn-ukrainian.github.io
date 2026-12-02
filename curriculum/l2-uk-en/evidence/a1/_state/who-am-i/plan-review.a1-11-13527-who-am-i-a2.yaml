@@ -1,0 +1,52 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-11-13527-who-am-i-a2"
+  attempt_id: "a1-11-13527-who-am-i-a2"
+  manifest_sha256: "140707e264a2dae2ef126354229f21d45f0040d7fc4db7a25eeae2c3d99bcbb1"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "claude-opus-5-5"
+  harness: "claude-code"
+  family: "anthropic"
+  prompt_sha256: "ef05b2dc408ad1dc190ea8b0f12d492f77d4a1a92c3e0b43aba8eb2403c36c61"
+checks:
+  closing_shape: clean
+  # L5 recap gives the learner real choices: a peer or a receptionist (which sets the greeting, question and farewell register), a profile, and an optional own name. Its English criteria are observable, and every quoted chunk is taught in L1–L4.
+  title_describes_job: clean
+  title_quantities: clean
+  # Titles carry no inventory quantities. L1 job "four new letters" = L1 letters Д К Л С. L4 "three consonant pairs" = д–т, з–с, г–х (arc r4.1). Scope sidecar letters count 9 = 4 + 5.
+  quoted_forms: clean
+  # verify_words rr-c86b1b4b3497cdc4d733: лікар, лікарка, студент, студентка, викладач, інженер, дизайнер, журналіст, айтівець, мова, Канади (v_rod), Аргентини (v_rod), мене, звати, прізвище, везти, вести, голод, холод, дам, там, день all FOUND with marker-free analyses. "ле"/"лі" are syllable cues, not words (лі NOT FOUND, ле noninfl:foreign) — used as sound cues only, acceptable.
+  # verify_stress rr-a476f31e9879ee8ecec3: "Канади — ok: Кана́ди"; rr-6920bcece4e8cb7b7950: "Аргентини — ok: Аргенти́ни" — supports the L3 stressed-beat item.
+  # check_russian_shadow rr-a4abd2f6a31c4d338ac7 (айтівець): matches_russian false.
+  sequencing: clean
+  # Every printed word decodes from the letters taught so far (Канади, Аргентини, голод, холод, везти, вести, дам, там and студент all use only acquired letters by their lesson). Unacquired-letter items (Моє прізвище, Як тебе звати, and the five recorded professions) are ear-only. The genitive country forms are fixed chunks with no analysis (D3).
+  sizing: clean
+  inventory: [F-1]
+  activities: [F-2]
+  evidence_fit: clean
+  # T-202 supports voice+noise vs noise and vocal-fold vibration. T-206/T-211/T-212/T-215/T-216 attest the three printed pairs. T-213 attests «Моє прізвище — Ковтун». T-205 attests «Як тебе (вас) звати?». T-208 attests «Я з… Аргенти́ни». T-207 attests that ь has no sound. T-210/T-214 attest hard л, з, с before е.
+  standard_and_ulp: clean
+  # S-201 (:588 syllables) is served by L3 G-a1-017 without line breaking (deferred to pos 20 per arc). S-202 (:485 professions) is served by L1–L4. Arc r4.1 voicing families д–т, з–с, г–х are served by L4. Hard/soft and hardness before [е] are served by L1–L2.
+findings:
+  - id: F-1
+    status: active
+    locations:
+      - { lesson: 3, step: "s1", quote: "keeping female personas" }
+    dimension: learner_fit
+    severity: MINOR
+    claim: "The v9 repair limits female personas to two occupations (doctor, student), while male personas get seven. The module's core job is 'introduce yourself … with a common profession', so an adult woman learner gets far fewer real choices than a man. A cheap, sourced fix exists. викладачка is PULS A1 and VESUM-attested. The accepted r6 ledger assigns it to position 3 (owning_position: 3). The pack's own V-219 file is a paired recording (51_vykladach_vykladachka.mp3), but the plan trims it to the masculine segment 0–0.94. Add викладачка by ear from the remaining V-219 segment, in the same mode as the other recorded roles, so female personas get at least one adult professional role beyond doctor and student. This also touches the activities check: L3 a3, L4 a3 and the L5 task would include it."
+    expected: "викладачка (A1, іменник)"
+    could_be_a_gate: "yes — compare the plan's core lemmas against ledger entries with owning_position equal to the module position and report omitted ones"
+    evidence: { receipt: "rr-b90ebaa6d07e4a6c7892" }
+  - id: F-2
+    status: active
+    locations:
+      - { lesson: 3, activity: "a1", quote: "Read the two country forms from the worked origin replies." }
+    dimension: activity
+    severity: MINOR
+    claim: "G-a1-017 (a vowel forms a syllable; segmenting supports pronunciation and stress) is practised on only two words. The count-syllables activity a1 and the stress item in a2 both use only Канади and Аргентини. A two-item count does not let the learner apply the vowel-equals-syllable rule; it lets them memorise two answers. The source exercises the plan cites for this point give the rule and then practise it on 11–18 words. Several decodable, already-taught words are available: мова, лікар, лікарка, студент, студентка, Ніна, Іван. Add them to a1 (counting only; no line breaking) so the rule is practised before it is used for the stress choice in a2."
+    expected: "У слові стільки складів, скільки в ньому голосних зву-\nків."
+    evidence: { receipt: "rr-18d2e5dae838cf87facc" }
