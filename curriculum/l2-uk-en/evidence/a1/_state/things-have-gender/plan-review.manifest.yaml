@@ -25,7 +25,7 @@ inputs:
     sha256: 5fe4e611651a522925aef5ad70920b7c302d092817409c337eadfdc4fbe3d66c
   plan:
     path: curriculum/l2-uk-en/lesson-plans/a1/things-have-gender.yaml
-    sha256: 431e3e878b6c393de41adc2566880a169224eb824b81031b323430a76439e37f
+    sha256: c0b9d8b4b1b21bb71a13f75dffb80c244b36b5baabd02b8a9adb988ca490aa92
   requirements:
     path: docs/epics/fresh-build-requirements.md
     sha256: fbbe55990264441591b3158adb928621da26bf726c620729bcddd4f6b17ed67f
@@ -34,7 +34,7 @@ inputs:
     sha256: 21e57c559a11c079d806afdeabf98265143306efde909c245d91cfcd0257a20b
   validate_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/things-have-gender/plan-validate.report.json
-    sha256: e78671475997f7a5b5315a5a019eb956449cedfcd022ff162afb51de8da08e77
+    sha256: ba46bc125a4575c66e9ec345e2b9311de59a66955608b79df1eb1df488038265
   words:
     path: curriculum/l2-uk-en/evidence/a1/_words.yaml
     sha256: d918d3155c15d290e57204b5c6a80c3b575d8f3a55a538c176e213f6d39615e4

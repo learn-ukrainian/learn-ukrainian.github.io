@@ -1,0 +1,81 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: takeover-a1-13527-p8
+  attempt_id: b3
+  manifest_sha256: 898053a9e6fb1bdc01b1f620f7747f27dc8d631636f96506077b08f22f7bfce5
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "644a67eb30f5651759d71b8403143e97fc02c61d969e407d3efa4e5d5677714f"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing:
+  - F-2
+  sizing: clean
+  inventory: clean
+  activities:
+  - F-1
+  evidence_fit: clean
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 4
+    activity: a3
+    quote: Give one woman a wallet, a wardrobe and a window so the nouns cover three
+      genders
+  - lesson: 4
+    activity: a2
+    quote: її книжка
+  dimension: activity
+  severity: MAJOR
+  claim: 'Lesson 4 tests a grammar point it does not teach. Version 11.0 removed G-a1-030
+    (invariant his/her), and L4 declares grammar: []. Step s1 rehearses only four
+    whole labels for her: wardrobe, sofa, pencil and wallet. None of those nouns is
+    neuter. Activity a3 then pairs її with window "so the nouns cover three genders".
+    The a2 option pool pairs її with книжка, телефон and вікно, none of which was
+    a worked label. L2 and L3 just taught that every possessive changes with the noun''s
+    gender. A learner who applies that rule cannot know that її стays the same with
+    masculine and neuter nouns. Without the rule, these items become a guess, or the
+    learner wrongly rejects correct labels as agreement errors. VESUM confirms that
+    її is indeclinable in all three genders. Recommended fix: declare G-a1-030 for
+    її alone, with one explicit sentence that її does not change with the noun. Its
+    stress is verified in the W-278 record, and його can follow once its stress is
+    verified (verify_stress rr-189ac29b322b696dcf6d still returns pending). The minimum
+    alternative is to limit a2/a3 her-labels to the four worked labels and drop the
+    three-gender design. This also affects sequencing (an untaught point is tested).'
+  evidence:
+    receipt: rr-c91392e28b283a886322
+  could_be_a_gate: yes — flag activity targets or options that combine W-278 with
+    nouns absent from the lesson's worked labels while the lesson declares no grammar
+    id for invariant possessives
+- id: F-2
+  status: active
+  locations:
+  - lesson: 4
+    quote: his-hers-and-my-desk
+  dimension: engine_or_gate
+  severity: MINOR
+  claim: The grammar registry still lists G-a1-030 ("The possessives for his and her
+    keep their form…") as introduced at position 8, lesson his-hers-and-my-desk. This
+    plan's L4 declares no grammar, the scope sidecar counts 3 grammar ids (027–029),
+    and L4 teaches neither "his" nor "my desk". Later positions' learner state may
+    therefore treat invariant his/her as taught when it is not. The registry entry,
+    and the slug if it is shown to learners, should match what L4 actually teaches
+    (or follow the F-1 fix). The registry and slug are repository data, not Sources
+    data, so no source receipt can support this. The only receipt is the його stress
+    lookup, which shows why "his" is still deferred.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-189ac29b322b696dcf6d
+      outcome: no_hits
+  could_be_a_gate: yes — cross-check each registry introduced_at against the declared
+    grammar ids of the named plan lesson and the scope sidecar

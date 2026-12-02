@@ -3,7 +3,7 @@ module: things-have-gender
 level: a1
 sequence: 8
 slug: things-have-gender
-version: '12.0'
+version: '13.0'
 title: Рід іменників
 subtitle: Familiar belongings, noun gender and singular possessive labels
 focus: Identify familiar belongings using noun gender and singular possessives, including наш, ваш,
@@ -51,6 +51,8 @@ changelog:
   Record the paired grammar point after the form for his has verified stress.'
 - '12.0 (2026-12-02): Rehearse complete labels for her belongings. Limit the recap
   to owners learners can identify using the possessive labels already practised.'
+- '13.0 (2026-12-02): Score only the complete labels for her that were rehearsed.
+  Keep the three-gender agreement practice on labels for the other owners.'
 arc_ref:
   level: a1
   position: 8
@@ -791,8 +793,8 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: Listen to the complete labels for her belongings. Point to a pictured object and say
-      its worked label. Say an already practised label for an object on another owner's card.
+    focus: Listen to each complete label for her belongings from s1, point to the pictured object
+      and repeat the label. Say an already practised label for an object on another owner's card.
     targets:
     - W-278
     - W-208
@@ -804,9 +806,10 @@ lessons:
     type: quiz
     placement: workbook
     focus: Select a complete singular label from a mixed owner-and-object context. Cover the five
-      agreeing possessive families and the worked labels for her across the set. Each item has
-      distractors with the wrong owner or an error in the previously taught agreeing forms. Shuffle
-      choices and explain how to find the label that matches the pictured item and owner.
+      agreeing possessive families across the set. For her, use the rehearsed wardrobe and pencil
+      labels in questions and choices. Each item has distractors with the wrong owner or an error
+      in the previously taught agreeing forms. Shuffle choices and explain how to find the label
+      that matches the pictured item and owner.
     targets:
     - W-010
     - W-011
@@ -898,15 +901,13 @@ lessons:
     - їхнє вікно
     - її шафа
     - її олівець
-    - її книжка
-    - її телефон
-    - її вікно
   - id: a3
     type: match-up
     placement: workbook
-    focus: Match pictured belongings to complete labels. Give one woman a wallet, a wardrobe and a
-      window so the nouns cover three genders. Give a second set to two named co-owners and use
-      the agreeing labels for their belongings. Explain how each label identifies the owner and object.
+    focus: Match pictured belongings to complete labels. Give one woman a wallet, wardrobe and
+      sofa using the three labels rehearsed in a1. Give the wallet, wardrobe and window to two
+      named co-owners on a separate card, and use the agreeing labels for their belongings.
+      Explain how each label identifies the owner and object.
     targets:
     - W-015
     - W-278
