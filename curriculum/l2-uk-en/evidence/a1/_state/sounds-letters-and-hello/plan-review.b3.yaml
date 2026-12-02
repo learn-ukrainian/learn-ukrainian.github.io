@@ -1,0 +1,109 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-13-13527-cont-02
+  attempt_id: b3
+  manifest_sha256: d24eb2a1e2a884dba6a885ea3b670bd6fbe279c34500a989f4572b724d409b4d
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "f601ee6aaaf13b660bc99fc884d61535a5dcba2ab6a8746a9fb9fd3142d91a37"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-3
+  activities:
+  - F-2
+  - F-4
+  evidence_fit: clean
+  standard_and_ulp:
+  - F-1
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 1
+    step: s2
+    quote: Use the chart as a reference.
+  dimension: plan_defect
+  severity: MINOR
+  claim: Arc r6(d), an accepted decision, has position 2 present the full alphabet
+    overview with printed and cursive letter models and letter names. The OHO overview
+    it follows (search_text, owned-oho-a1-workbook_f1_p0015_c0001) shows printed and
+    handwritten letters and letter names together. Lesson 1 s2 cites S-103 ('Друковані
+    та писані літери'), but its teach text describes only a chart of capital and small
+    shapes, so the writer is not told to show handwritten forms or letter names in
+    the overview. Any such display is overview only; acquisition stays limited to
+    the 12 letters.
+  evidence:
+    receipt: rr-e8ade4a184c3d618b42e
+  expected: 'Alphabet: printed and handwritten letters'
+- id: F-2
+  status: active
+  locations:
+  - lesson: 2
+    field: job
+    quote: identify the speaker and peer labels and the affirmative reply
+  dimension: job
+  severity: MINOR
+  claim: Lesson 2's job promises that the learner identifies the affirmative reply
+    (W-096), but no lesson 2 activity asks them to do that. In a3, V-110 is only played
+    in a separate worked example and a3 targets only W-001 and W-002. a2 covers the
+    time words and a4 the letters. The first scored choice involving так is lesson
+    3 a5. Either add a short recognition item for так in lesson 2, or change the job
+    to say that так is modelled by ear here and practised in lesson 3. This also touches
+    title_describes_job. The plan's job/activity mismatch is not a claim a Sources
+    tool can check; the CEFR search only confirms так is A1.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-02849906577c747610e1
+      outcome: hits_but_no_support
+- id: F-3
+  status: active
+  locations:
+  - lesson: 5
+    activity: a3
+    quote: Use evening, daytime, morning
+  dimension: learner_fit
+  severity: MINOR
+  claim: 'W-220 ніч is core in lesson 2 (A1 in PULS). It is practised only once, in
+    the inline schedule quiz a2. Lesson 5 lists it in s1 uses, but none of the lesson
+    5 activities needs it: a3 explicitly limits contexts to evening, daytime, morning
+    and leaving. The recap (lesson 6) does not use it either. A core word introduced
+    by ear with one exposure and no later retrieval is likely to be forgotten. Give
+    it a retrieval point, for example a night-time context as a distractor or a mismatch
+    repair in lesson 5 a1 or a3. The CEFR receipt supports the word''s level, not
+    the recycling gap, which is a judgement of the plan''s structure.'
+  unsupported_by_source:
+    searches:
+    - receipt: rr-3f881aedd89e6477858b
+      outcome: hits_but_no_support
+- id: F-4
+  status: active
+  locations:
+  - lesson: 5
+    field: rationale
+    quote: The workbook reuses the acquired printed greeting
+  dimension: plan_defect
+  severity: MINOR
+  claim: Lesson 5's rationale says the workbook reuses the acquired printed greeting
+    and the negative token, but neither workbook activity does. a3 is a listening
+    repair quiz with English meaning options, and a4 orders English cue cards with
+    recorded models. Neither targets W-074 or W-062 or has learner_reads. A writer
+    following the rationale could add print practice the plan does not schedule, or
+    the reader is misled. Either align the rationale with the by-ear workbook, or
+    add the reuse to a workbook focus, for example the familiar-peer exchange where
+    a peer offers the opening. The receipt only verifies the two forms; the mismatch
+    itself is internal to the plan.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-d25400482a95ab5a81e1
+      outcome: hits_but_no_support
