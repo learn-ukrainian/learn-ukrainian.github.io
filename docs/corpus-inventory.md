@@ -13,17 +13,30 @@
 
 ## TL;DR
 
-- The live store is **`data/sources.db`** — a **9.4 GB SQLite + FTS5** database in
-  **WAL journal mode** (grown from 1.8 GB by the ULIF DictUA walk's cached entries and
-  raw responses, 2026-09). The MCP `sources` server (port 8766) reads it; every
-  `mcp__sources__*` tool, `verify_quote`, `search_literary`, etc. hit this file.
-- **Journal mode is WAL and is declared by the writers** (`build_sources_db.py` right after
-  its atomic swap, `fetch_ulif_homonyms.py prepare_database` on every `parse` start; each
-  asserts the PRAGMA returns `wal`). Evidence readers (`build-words`, `words-verify`,
-  `build-pack`, `pack-verify`) **pin one snapshot per session**: a long read transaction
-  that in WAL costs a concurrent writer nothing. In DELETE mode the same pinned read holds
-  a SHARED lock and blocks the walk's commits — see `docs/runbooks/storage-topology.md`
-  § Journal mode.
+- The live store is **`data/sources.db`** — a selector symlink to an immutable,
+  read-only (`0444`) **9.4 GB SQLite + FTS5** generation sealed in **DELETE journal
+  mode** with no sidecars (grown from 1.8 GB by the ULIF DictUA walk's cached entries
+  and raw responses, 2026-09). The MCP `sources` server (port 8766) reads it; every
+  `mcp__sources__*` tool, `verify_quote`, `search_literary`, etc. hit this store.
+- **Published generations are sealed in DELETE mode by the generation publisher,
+  and managed `store_writer` stages stay in DELETE mode; private pre-publication
+  candidates may use WAL before sealing, and standalone non-Sources targets keep
+  WAL.** Stage-aware in-process writers (including `fetch_ulif_homonyms.py parse`,
+  `scripts.wiki.sources_db --migrate`, and pattern-A ingest/migration scripts)
+  write to a private staged copy through `generations.store_writer`, which keeps
+  the stage in DELETE mode, seals it (`0444`, no sidecars), and atomically
+  switches `data/sources.db`. Candidate-based publishers (`build_sources_db.py`,
+  which builds its temp DB in WAL and folds it back to DELETE, plus
+  `resource_catalogue_ingest.py --publish` and `sum20_mirror_import.py`, whose
+  candidate helper places the private candidate in WAL before handoff) publish
+  through `publish_generation`, which seals the published generation to DELETE
+  (`0444`, no sidecars). For standalone non-Sources databases
+  (`store_kind == "other"`), `fetch_ulif_homonyms.py parse` and
+  `build_sources_db.py` (`declare_wal`) set and assert `PRAGMA journal_mode=WAL`.
+  Evidence readers (`build-words`, `words-verify`, `build-pack`, `pack-verify`)
+  **pin one snapshot per session**: against published generations they hold an
+  immutable file, so writers never block on them — see
+  `docs/runbooks/storage-topology.md` § Journal mode.
 - It holds **137.7K literary chunks + 55.0K textbook chunks + ~1M dictionary rows +
   22.4K wiki + Wikipedia** across ~27 content/dictionary tables.
 - It is **BUILT from the bulk raw-source root** (SMB mirror preferred, Google Drive
@@ -50,7 +63,7 @@
         │ reads literary + textbooks ← GDRIVE_DATA  ←  bulk raw-source root (see below)
         │ reads external             ← data/external_articles/  (local)
         ▼
-  data/sources.db  (9.4 GB SQLite + FTS5, WAL)  ←  what the MCP `sources` server serves
+  data/sources.db  (9.4 GB SQLite + FTS5, DELETE generations)  ←  what the MCP `sources` server serves
                                                     (ALWAYS local — never open from SMB)
 ```
 
@@ -63,11 +76,12 @@
 - **Readers pin one snapshot per session.** `scripts/curriculum/evidence/sources.py` opens
   `sources.db` read-only with an explicit deferred `BEGIN` and keeps that read transaction
   for the whole build/verify; the identity a lock records is the digest of the rows it
-  cites (`built_with.sources_db_scheme: rows-v2`), never a digest of the file. While a
-  session is open the WAL cannot be checkpointed past its read mark, so the reader stops
-  itself (`snapshot_limit`) if `sources.db-wal` exceeds 4 GiB or free disk on the data
-  volume drops below 10 GiB (`lu_machinery/storage/generations.py`; env overrides
-  `LU_EVIDENCE_WAL_CEILING_BYTES` / `LU_EVIDENCE_FREE_DISK_FLOOR_BYTES`).
+  cites (`built_with.sources_db_scheme: rows-v2`), never a digest of the file. Published
+  DELETE generations carry no `-wal` sidecar (`wal_bytes` is 0); on a standalone or
+  legacy WAL database a pinned session prevents checkpointing past its read mark, so the
+  reader still stops itself (`snapshot_limit`) if `-wal` exceeds 4 GiB or free disk on
+  the data volume drops below 10 GiB (`lu_machinery/storage/generations.py`; env
+  overrides `LU_EVIDENCE_WAL_CEILING_BYTES` / `LU_EVIDENCE_FREE_DISK_FLOOR_BYTES`).
 - **Bulk raw-source root** (legacy name `GDRIVE_DATA` in `scripts/wiki/config.py`)
   is resolved by `lu_machinery.storage.topology.resolve_bulk_root`:
   1. `LU_BULK_ROOT` when marker-valid
@@ -227,9 +241,11 @@ and the generation layout in `docs/runbooks/storage-topology.md`:
   the selector and runs this ingest on the candidate only. The candidate must pass
   a full `integrity_check`, an unchanged schema and row-count inventory of every
   non-catalogue table, an unchanged full-row `external_articles` digest, FTS row
-  coverage and source-entry reconciliation. After it is sealed and the space check
-  is repeated with actual sizes, `publish_generation` switches the selector under
-  the same lock.
+  coverage and source-entry reconciliation. After candidate verification (the
+  helper places the private candidate in WAL to clear sidecars) and the repeated
+  space check with actual sizes, `publish_generation` checkpoints and seals the
+  candidate to DELETE (`0444`, no sidecars) and switches the selector under the
+  same lock.
 - **Outcomes.** It prints one JSON object. Exit 0 means published, with the new
   and previous generation names. Exit 1 means the ingest or verification failed,
   and exit 2 means the run was refused. In both cases the selection is unchanged,
