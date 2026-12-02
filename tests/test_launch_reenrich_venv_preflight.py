@@ -9,11 +9,9 @@ preferred, ``$CODE_ROOT/.venv`` fallback) can ``import yaml`` and
 ``import jsonschema``. If either import fails, the launcher points to the locked
 Python setup in CONTRIBUTING.md.
 
-Like the target-detection suite, this drives the real launcher via subprocess
-against a fully stubbed tmp tree (stub venv python, stub driver/data files),
-so no systemd or SSH side effect is possible: on a host without systemctl the
-launcher falls through to its nohup path, and the stub python exits 0
-immediately when invoked as the "driver".
+The tests drive the real launcher against a temporary tree with a stub venv,
+driver, data files and user manager. When the manager is unavailable, the
+launcher refuses before starting a detached job.
 """
 
 from __future__ import annotations
@@ -61,9 +59,10 @@ def _build_fixture(tmp_path: Path, *, repo_stub: str | None, code_stub: str | No
     pkg.mkdir(parents=True)
     (pkg / "enrich_manifest.py").write_text("# synced package\n", encoding="utf-8")
 
-    (repo / "data").mkdir(parents=True)
-    (repo / "data" / "sources.db").write_bytes(b"stub")
-    kaikki = repo / "data" / "lexicon" / "kaikki_uk_lookup.json"
+    fixture_data = repo / "data"
+    fixture_data.mkdir(parents=True)
+    (fixture_data / "sources.db").write_bytes(b"stub")
+    kaikki = fixture_data / "lexicon" / "kaikki_uk_lookup.json"
     kaikki.parent.mkdir(parents=True)
     kaikki.write_text("{}\n", encoding="utf-8")
 
@@ -179,6 +178,19 @@ def test_detached_launcher_requests_pool_and_verifies_before_driver(tmp_path: Pa
     assert argv[entry_at].endswith("/lu_machinery/lib/job_memory_scope.sh")
     assert argv[entry_at + 1:entry_at + 3] == [str(1792 * 1024**2), "--"]
     assert argv[entry_at + 3] in ("/usr/bin/nice", "/bin/bash")
+    if launcher == "launch_reenrich_class_b.sh":
+        # Execute the service command with a verifier that refuses before the
+        # workload, the stage where WRAPPED has not redirected stderr yet.
+        refusing_verifier = tmp_path / "refusing-verifier.sh"
+        refusal = "JOB_SCOPE_REFUSED reason=limits-mismatch"
+        refusing_verifier.write_text(f"#!/bin/bash\nprintf '%s\\n' '{refusal}' >&2\nexit 6\n")
+        argv[entry_at] = str(refusing_verifier)
+        command = argv[argv.index("/bin/bash"):]
+        service = subprocess.run(command, env=env, capture_output=True, text=True, timeout=15, check=False)
+        assert service.returncode == 6, service.stdout + service.stderr
+        assert service.stderr == ""
+        job_log = Path(env["ATLAS_RE_ENRICH_WORK_DIR"]) / "reenrich.log"
+        assert refusal in job_log.read_text()
 
 
 @pytest.mark.parametrize("launcher", ["launch_enrich.sh", "launch_reduce.sh", "launch_reenrich_class_b.sh"])

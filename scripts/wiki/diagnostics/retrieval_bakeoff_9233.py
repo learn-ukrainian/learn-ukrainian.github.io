@@ -640,23 +640,6 @@ def _launch_heavy(function: Any, args: tuple, kwargs: dict, work: Path) -> tuple
     return _HeavyProcess(process), _ResultFile(result_path), enforcement
 
 
-def _resident_bytes(process: Any) -> int:
-    import psutil
-
-    try:
-        parent = psutil.Process(process.pid)
-        processes = [parent, *parent.children(recursive=True)]
-    except psutil.NoSuchProcess:
-        return 0
-    total = 0
-    for child in processes:
-        try:
-            total += child.memory_info().rss
-        except psutil.NoSuchProcess:
-            continue
-    return total
-
-
 @contextmanager
 def _heavy_lock():
     # One host-wide lock across work directories and linked worktrees.
@@ -690,7 +673,7 @@ def _heavy_worker(connection: Any, function: Any, args: tuple, kwargs: dict) -> 
         connection.close()
 
 
-def _supervise(process: Any, pipe: Any, state: dict[str, Any], projection: float, *, clock: Any = time.monotonic, probe: Any = None, window_end: float | None = None, wall_clock: Any = time.time, rss: Any = None) -> dict[str, Any]:
+def _supervise(process: Any, pipe: Any, state: dict[str, Any], projection: float, *, clock: Any = time.monotonic, probe: Any = None, window_end: float | None = None, wall_clock: Any = time.time) -> dict[str, Any]:
     probe = probe or _admission_probe
     started = clock()
     previous_running = float(state.get("running_seconds", 0))
@@ -707,8 +690,6 @@ def _supervise(process: Any, pipe: Any, state: dict[str, Any], projection: float
                 refused_since = None if healthy else now if refused_since is None else refused_since
                 next_probe = now + 300
             reason = _stop_reason(previous_running + now - started, projection, refused_since, now)
-            if state.get("memory_enforcement") == "rss_watchdog" and (rss or _resident_bytes)(process) > MEMORY_BYTES:
-                reason = "MEMORY_LIMIT"
             if window_end is not None and wall_clock() >= window_end:
                 reason = "QUIET_WINDOW_ENDED"
             if reason:
