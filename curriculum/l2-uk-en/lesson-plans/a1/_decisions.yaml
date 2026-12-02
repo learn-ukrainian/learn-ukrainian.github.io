@@ -10,7 +10,7 @@ sources:
   accepted_evidence:
     doc: docs/epics/fresh-build-build-program.md
     line: '| Arcs A1, A2, B1, B2 | `docs/epics/fresh-build-{a1,a2,b1,b2}-arc.md` | all four accepted by the operator 2026-09-21; only A1 has its generated `_arc.yaml` |'
-  doc_sha256: 98fe11dfd67f439bd51f2f82183aa351ab5c6cfdb85006101da69865fbdb8454
+  doc_sha256: e1d342f2dcbd026d0e4e3c71086c7525610d27c5d72e394c3a03a47fa4ce410b
   section_sha256: 00fed5fff3c40c72a392710fe16d7641be380cbfb8c8179ffede60d07d12fd5d
   text: |+
     ## 2. Decisions
@@ -75,7 +75,7 @@ sources:
   accepted_evidence:
     doc: docs/epics/fresh-build-a1-arc.md
     line: '## 6. Decisions on the six open questions (operator accepted the driver''s proposals, 2026-09-21; the reviewer independently recommended the same on 2–6)'
-  doc_sha256: 98fe11dfd67f439bd51f2f82183aa351ab5c6cfdb85006101da69865fbdb8454
+  doc_sha256: e1d342f2dcbd026d0e4e3c71086c7525610d27c5d72e394c3a03a47fa4ce410b
   section_sha256: dcb7c50f6fce61ff44312d31a5c8c38484c9618dc0bda1eaada15a23bd3c7d67
   text: |+
     ## 6. Decisions on the six open questions (operator accepted the driver's proposals, 2026-09-21; the reviewer independently recommended the same on 2–6)
@@ -95,7 +95,7 @@ sources:
   accepted_evidence:
     doc: docs/epics/fresh-build-a1-arc.md
     line: 'Accepted: 2026-10-08 (designated approval: Sol 6.1 and Opus 5.5; #10108)'
-  doc_sha256: 98fe11dfd67f439bd51f2f82183aa351ab5c6cfdb85006101da69865fbdb8454
+  doc_sha256: e1d342f2dcbd026d0e4e3c71086c7525610d27c5d72e394c3a03a47fa4ce410b
   section_sha256: 68be6519acea2552fb29ffea396de48249dcd5ba59271189a5f018ce1d087976
   text: |+
     ## 8. Revision r4 (#10108)
@@ -152,7 +152,7 @@ sources:
   accepted_evidence:
     doc: docs/epics/fresh-build-a1-arc.md
     line: 'Accepted: 2026-10-08 (designated approval: Sol 6.1 and Opus 5.5; #10105)'
-  doc_sha256: 98fe11dfd67f439bd51f2f82183aa351ab5c6cfdb85006101da69865fbdb8454
+  doc_sha256: e1d342f2dcbd026d0e4e3c71086c7525610d27c5d72e394c3a03a47fa4ce410b
   section_sha256: aff360b85ef72a42ab69d7f71f6491b7cb47935d4d25c15d9d8b657117ce0d86
   text: |
     ## 9. Revision r3.1: A1 practical recap (#10105)
@@ -182,7 +182,7 @@ sources:
   accepted_evidence:
     doc: docs/epics/fresh-build-a1-arc.md
     line: 'Accepted: 2026-10-09 (designated approval: Sol 6.1 and Opus 5.5; #10108)'
-  doc_sha256: 98fe11dfd67f439bd51f2f82183aa351ab5c6cfdb85006101da69865fbdb8454
+  doc_sha256: e1d342f2dcbd026d0e4e3c71086c7525610d27c5d72e394c3a03a47fa4ce410b
   section_sha256: 5e3e01c2a07a36eaf3e9d187522e236ba94706a2dbe2a2310e774fd358f634eb
   text: |+
     ## 10. Revision r4.1: Staged phonetic facets (#10108)
@@ -228,9 +228,9 @@ sources:
   accepted_evidence:
     doc: docs/epics/fresh-build-a1-arc.md
     line: Operator decision 2026-10-30
-  doc_sha256: 98fe11dfd67f439bd51f2f82183aa351ab5c6cfdb85006101da69865fbdb8454
-  section_sha256: 5ae03a20af21f6241fca507bb65331218f2632ab1aae80c54d64b49bcffbfc8a
-  text: |
+  doc_sha256: e1d342f2dcbd026d0e4e3c71086c7525610d27c5d72e394c3a03a47fa4ce410b
+  section_sha256: 97a84735ec056cfeec3f1097cdf9127b8506c83834a0e260fe5565195d0e8b8a
+  text: |+
     ## 12. Revision r6 (OHO)
 
     Operator decision 2026-10-30
@@ -345,6 +345,7 @@ sources:
         - Position 4 (family): Adult personal circles (partner, spouse, children, friends, house, car), allowing personal variation beyond nuclear family drawings.
         - Positions 8–10 (belongings, descriptions, colors): Everyday adult items (*телефон, ноутбук, рюкзак, паспорт, ключ, гаманець, лампа*), practical descriptions of belongings and personal appearance.
         - Syllables and phonetics: Explicitly framed as pronunciation and rhythm aids (as in OHO Lesson 09), eliminating primary-school hyphenation/line-breaking drills in early literacy positions 1–10 (while position 20 systematically covers line-breaking divisions per State Standard A1 `:588`).
+
 - doc: docs/epics/fresh-build-plan-schema.md
   heading: '## 7. Design decisions (operator accepted the driver''s recommendations, 2026-09-21)'
   accepted: '2026-09-21'

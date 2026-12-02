@@ -3,7 +3,7 @@ module: sounds-letters-and-hello
 level: a1
 sequence: 2
 slug: sounds-letters-and-hello
-version: '25.0'
+version: '26.0'
 title: Привіт!
 subtitle: Useful spoken greetings, staged sound-letter links, stress and speech melody
 focus: Adult first encounters with English support, an alphabet overview, twelve acquired letters, greetings
@@ -59,6 +59,8 @@ changelog:
   explain why W-274 stays listening-only here and remove an unrelated citation from lesson 2.'
 - '25.0 (2026-12-02): Preview speech contours without scoring them. Introduce the negative reply
   before the seat offer and give the informal farewell a one-person context.'
+- '26.0 (2026-12-02): Present T-111 as descriptions. Position 6 gives the first scored question
+  contour item using a recording, as assigned by the arc.'
 arc_ref:
   level: a1
   position: 2
@@ -756,8 +758,8 @@ lessons:
     needs: []
     teach: Play V-105, V-107 and V-108 with English meaning cues. Tap the later beat in the greeting and
       the earlier beats in “morning” and “evening,” then show the engine-marked decodable greeting. Use
-      T-104 for the voice cue. Briefly describe how pitch moves in the textbook's statement, question
-      and exclamation examples (T-111). Use the descriptions as an unscored preview.
+      T-104 for the voice cue. Use the statement, question and exclamation descriptions (T-111)
+      as an unscored preview.
     introduces:
       letters: []
       grammar:
