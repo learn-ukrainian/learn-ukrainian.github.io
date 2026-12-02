@@ -1,0 +1,117 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: takeover-a1-13527-p8
+  attempt_id: b2
+  manifest_sha256: 364dee9f2da960bb09a6ee252c37df03493978e483f6adb0e451fcdd2f715338
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "459beaded724f215e2e9e36ad7eaf9415482f0d4835114f23f19537037adef19"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-2
+  activities:
+  - F-1
+  - F-3
+  evidence_fit:
+  - F-4
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 5
+    step: s1
+    quote: assign them to yourself, another person (such as a named owner or recycled
+      family card) or a group
+  dimension: activity
+  severity: MAJOR
+  claim: 'The Phase 2 recap lets the learner assign items to ''another person'', using
+    the recycled family cards as examples. Those cards include male owners: тато (W-101)
+    and кіт (W-203), both recycled in this lesson. The module teaches only the third-person
+    form for her. VESUM (verify_words rr-d9989fbe496db9b28e31) lists його as its own
+    indeclinable possessive (adj:m:v_naz:nv:pron:pos). It is not in this module''s
+    inventory, and verify_stress for його is still pending (rr-4ec9528b3f5f75bb35cf).
+    So a learner who picks тато''s or the cat''s belonging must produce a form the
+    module never taught, and cannot meet the criterion ''The Phase 2 possessive meaning
+    identifies the intended owner.'' That is an invitation to use an untaught construction
+    (#10105 recap judgment). Fix: limit singular third-person owners in Phase 2 to
+    female owners (her) or route male owners into a group (their). Adding ''his''
+    is not the fix while its stress stays unverified.'
+  evidence:
+    receipt: rr-d9989fbe496db9b28e31
+  could_be_a_gate: 'no'
+- id: F-2
+  status: active
+  locations:
+  - lesson: 4
+    step: s1
+    quote: Change the singular noun through all three genders while preserving the
+      possessive form.
+  dimension: plan_defect
+  severity: MAJOR
+  claim: 'Lesson 4 explicitly teaches a grammar point: the possessive for her stays
+    the same across noun genders, in contrast to the agreeing possessives. Objective
+    3 and the recap criterion ''The label for her keeps its possessive form when the
+    noun gender changes'' both depend on it. VESUM confirms the analysis: її has adj:{m,f,n}:v_naz:nv:pron:pos
+    (verify_words rr-d9989fbe496db9b28e31). Yet the lesson declares grammar: []. Meanwhile
+    the grammar registry records G-a1-030 (''The possessives for his and her keep
+    their form…'') as introduced at position 8, lesson his-hers-and-my-desk, and no
+    plan lesson declares it. The result: the planned learner state for position 9
+    onward drops a point this lesson explains, and the registry claims ''his'' was
+    taught when it was not. Fix: declare a her-only invariant-possessive grammar id
+    on L4, or narrow G-a1-030, so the registry and plan agree. This also touches the
+    sequencing check (learner state for later positions).'
+  evidence:
+    receipt: rr-d9989fbe496db9b28e31
+  could_be_a_gate: yes — compare each grammar-registry introduced_at (position, lesson)
+    against the grammar ids declared in that plan lesson's inventory
+- id: F-3
+  status: active
+  locations:
+  - lesson: 1
+    activity: a2
+    quote: group all six singular labels by gender
+  dimension: activity
+  severity: MINOR
+  claim: Lesson 1 has one neuter noun, вікно, across all its practice. VESUM (rr-d9989fbe496db9b28e31)
+    gives книжка and дошка as f, телефон, стілець and зошит as m, and вікно as n.
+    So the six-item group-sort has three masculine, two feminine and one neuter item.
+    The neuter column holds the single noun the learner already matched to воно in
+    a1, so it is solved by recall, not by applying the gender clue. Neuter ліжко (W-248,
+    noun:inanim:n:v_naz) is already in the module but first appears in L2. Adding
+    it, or another sourced neuter, to the L1 sort would make all three categories
+    real decisions. The sort still tests masculine against feminine, hence MINOR.
+  evidence:
+    receipt: rr-d9989fbe496db9b28e31
+  could_be_a_gate: 'no'
+- id: F-4
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: Present the book, phone and window labels with their third-person pronouns.
+  dimension: evidence_gap
+  severity: MINOR
+  claim: 'L1 s1 and a1 use the він/вона/воно pronoun test as the gender support. The
+    only grammar evidence they cite is T-701 (Літвінова 6, p. 129), and its quote
+    has no pronoun test. The corpus does contain that test: Захарійчук grade 4, chunk
+    4-klas-ukrayinska-mova-zaharijchuk-2021-1_s0037, and Пономарова grade 4, chunk
+    4-klas-ukrayinska-mova-ponomarova-2021-1_s0033 (search_text rr-40510059f7e6a3e06951).
+    The plan''s content is correct; the pack just lacks the record that supports it.
+    This is a pack-builder task: add one of these chunks and cite it on G-a1-027 and
+    L1 s1.'
+  evidence:
+    receipt: rr-40510059f7e6a3e06951
+  expected: Ч. р. (він, мій); ж. р. (вона, моя); с. р. (воно, моє).
+  could_be_a_gate: 'no'

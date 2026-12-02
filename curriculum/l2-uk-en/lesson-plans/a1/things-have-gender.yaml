@@ -3,7 +3,7 @@ module: things-have-gender
 level: a1
 sequence: 8
 slug: things-have-gender
-version: '11.0'
+version: '12.0'
 title: Рід іменників
 subtitle: Familiar belongings, noun gender and singular possessive labels
 focus: Identify familiar belongings using noun gender and singular possessives, including наш, ваш,
@@ -12,7 +12,7 @@ focus: Identify familiar belongings using noun gender and singular possessives, 
 objectives:
 - Identify familiar belongings with sourced masculine, feminine and neuter singular noun classes.
 - Use all singular-gender forms of my, your, our, polite/plural your and their.
-- Use the invariant label for her and distinguish owner meaning from noun agreement.
+- Recognize the taught labels for her belongings and use one to identify an owner.
 - Read and produce useful labels that allow another person to identify an object and its owner.
 connects_to:
 - what-is-it-like
@@ -49,6 +49,8 @@ changelog:
   the verified example.'
 - '11.0 (2026-12-02): Practise the verified form for her as a whole possessive label.
   Record the paired grammar point after the form for his has verified stress.'
+- '12.0 (2026-12-02): Rehearse complete labels for her belongings. Limit the recap
+  to owners learners can identify using the possessive labels already practised.'
 arc_ref:
   level: a1
   position: 8
@@ -662,10 +664,10 @@ lessons:
   slug: his-hers-and-my-desk
   title: Say which things are hers
   kind: teach
-  job: Identify her belongings and compare the invariant owner label with the agreeing possessive forms.
-  rationale: One person can own objects with different grammatical genders. The label for her keeps
-    the same form across those nouns. Reusing the nouns with another owner shows where agreement
-    matters. English explains the task and the source-grounded model. Spoken rehearsal precedes print.
+  job: Use familiar labels to identify which items belong to her.
+  rationale: Pictures let learners identify each object and its owner. Rehearse the complete labels
+    before learners match them to the belongings. English explains the task and the source-grounded
+    example. Spoken rehearsal precedes print.
   inventory:
     phonetics:
       letters: &id011 []
@@ -714,10 +716,9 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Use the T-703 example for her to introduce W-278. Change the singular noun through all
-      three genders while preserving the possessive form. Compare with the agreeing possessives
-      from T-702. Show the wardrobe and sofa in a room picture and the pencil and wallet in a
-      close-up. Say the new object labels and show who owns each item.
+    teach: Use the T-703 example for her to introduce W-278. Show the wardrobe and sofa in a room
+      picture and the pencil and wallet in a close-up. Say each complete label together and point
+      to the object and its owner. Use worked labels from T-702 for the other owners.
     introduces:
       letters: *id011
       grammar: []
@@ -790,9 +791,8 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: Observe a singular noun of each gender with the possessive form for her. Say a chosen
-      label, then change the noun and notice which part stays the same. Compare with an agreeing
-      my or their label using the same nouns.
+    focus: Listen to the complete labels for her belongings. Point to a pictured object and say
+      its worked label. Say an already practised label for an object on another owner's card.
     targets:
     - W-278
     - W-208
@@ -804,9 +804,9 @@ lessons:
     type: quiz
     placement: workbook
     focus: Select a complete singular label from a mixed owner-and-object context. Cover the five
-      agreeing possessive families and the invariant label for her across the set. Each item has
-      distractors with the wrong owner or agreement and one key. Shuffle choices and explain the
-      source-grounded reason in feedback.
+      agreeing possessive families and the worked labels for her across the set. Each item has
+      distractors with the wrong owner or an error in the previously taught agreeing forms. Shuffle
+      choices and explain how to find the label that matches the pictured item and owner.
     targets:
     - W-010
     - W-011
@@ -1034,22 +1034,22 @@ lessons:
       action: personalize
       context_en: You and other adults (or family members from the recycled owner cards) share a
         work or study space. You first sort worked item cards back to their shown owners, then
-        pick three familiar classroom, desk or home objects to relabel for yourself, another
-        person or a group.
+        pick three familiar classroom, desk or home objects to relabel for yourself, a woman
+        shown on an owner card or a group.
       instruction_en: 'Phase 1 (keyed placement): read the worked label cards, place each pictured
         item with its shown owner, and check those placements against the owner key. Phase 2
         (personalized relabelling): pick three familiar singular belongings, assign them to
-        yourself, another person (such as a named owner or recycled family card) or a group, and
-        create your own spoken or written labels. Change an owner and a noun, then adapt the
-        labels. Include at least one label for her and at least one agreeing possessive label.
-        Compare both to the worked labels to explain what changes with the noun’s gender.'
+        yourself, a woman shown on an owner card or a group, and create your own spoken or written
+        labels. Use an object from a worked label for her on the woman’s card. Include at least
+        one agreeing label for yourself or a group. Change the owner and object on one of those
+        agreeing labels, then adapt it.'
       response_mode: spoken_or_written
       success_criteria_en:
       - Phase 1 placements match the pictured items to the owners shown on the worked key.
       - The Phase 2 noun labels identify the intended familiar objects.
       - The Phase 2 possessive meaning identifies the intended owner.
       - Agreeing possessives match the possessed singular noun’s sourced gender.
-      - The label for her keeps its possessive form when the noun gender changes.
+      - The worked label for her matches the woman’s card and the familiar object.
       - Changing an owner and a noun produces a newly adapted label rather than a copied model.
       learner_reads:
       - ref: T-702
