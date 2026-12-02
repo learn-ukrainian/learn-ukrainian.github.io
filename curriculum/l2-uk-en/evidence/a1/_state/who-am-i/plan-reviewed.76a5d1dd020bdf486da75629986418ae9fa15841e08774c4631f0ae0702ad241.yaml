@@ -1,0 +1,872 @@
+plan_schema: 2
+module: who-am-i
+level: a1
+sequence: 3
+slug: who-am-i
+version: '16.0'
+title: Мене звати...
+subtitle: Names, occupations, origin, syllables and consonant contrasts
+focus: Introduce yourself and ask about identity in an adult or teen first meeting. Use English support
+  for occupations, origin, and hard and soft or voiced and voiceless consonants.
+objectives:
+- Introduce yourself or a chosen persona with a name, common profession and supported origin phrase.
+- Ask for a name in a first meeting and answer with the name formula.
+- Copy a chosen name and occupation from a word bank into a course profile.
+- Acquire the nine declared letters and distinguish the staged hard/soft and voiced/voiceless contrasts.
+- Use spoken syllables and verified stress to make a first introduction clear.
+connects_to:
+- my-family
+prerequisites:
+- sounds-letters-and-hello
+register: neutral
+changelog:
+- '1.0 (2026-10-31): Independently authored for #8425 steps 1-4 under the approved r6 arc. Plans only;
+  no lesson builds.'
+- '2.0 (2026-12-01): Ground consonant practice and the origin reply in sources, practise stress
+  inside the origin reply, and check a complete first-meeting exchange in a short recap.'
+- '3.0 (2026-12-01): Teach and practise the attested name question, then use it in the recap.'
+- '4.0 (2026-12-01): Model the occupation reply before asking learners to produce it, concentrate
+  origin replies in lesson 3, and add supported profile writing in lesson 4.'
+- '5.0 (2026-12-01): Ground voicing in word pairs, clarify the source rule and fixed origin replies,
+  and keep the scored exchange within the practised profiles.'
+- '6.0 (2026-12-01): Teach the attested surname opening and broaden adult occupation choices
+  with original recordings.'
+- '7.0 (2026-12-01): Reuse the new job options in the course card and the scored exchange.
+  Mark the exact voicing contrasts and support both hard consonant cues directly.'
+- '8.0 (2026-12-01): Fix Class (a) list-initial capitalisation in lesson 4 a1 learner_reads:
+  bind T-215 (Holub grade 5 s0073) and T-216 (Vashulenko grade 2 s0074) so the voiced/voiceless
+  minimal-pair words print lowercase in learner_reads without list-initial capitals.'
+- '9.0 (2026-12-01): Repair Contract 1 REVISE finding F-1 in L3/L4/L5: restrict female personas
+  (such as Nina) to the paired occupations with both forms taught (W-245/W-246, W-226/W-227),
+  scope the five ear-only masculine occupation recordings (V-219..V-223) strictly to masculine
+  adult profiles (such as Ivan), and note that W-259 is ear-only via V-223 with no stressed print.'
+- '10.0 (2026-12-02): Keep V-223 for listening recognition and drop W-259 from vocabulary, written practice and the deck.'
+- '11.0 (2026-12-02): Reuse the surname and courtesy openings aloud, clarify the voicing-pair gloss
+  and give the recap its origin cue.'
+- '12.0 (2026-12-02): Teach the surname opening and later-letter occupations from recordings
+  without adding printed vocabulary or deck cards. Use the rehearsed, evidenced recap turns.'
+- '13.0 (2026-12-02): Limit scored origin replies to the two verified profiles, allow the learner''s
+  own origin in English and match the farewell to the listener.'
+- '14.0 (2026-12-02): Ask names on a first meeting and keep the opening and closing turns within
+  the bound recordings.'
+- '15.0 (2026-12-02): Give each recap listener an appropriate greeting and state the courtesy deferral.'
+- '16.0 (2026-12-02): Keep the printed name question in reception, use the same paired occupations
+  for all scored profiles, and recycle the yes and no replies in the badge check.'
+arc_ref:
+  level: a1
+  position: 3
+evidence_ref:
+  path: curriculum/l2-uk-en/evidence/a1/who-am-i.yaml
+  sha256: 'f53acd73d7ad5613b08b60f59a23e0097326ea59594a71a6ccbacbdc04ac7993'
+lessons:
+- n: 1
+  slug: names-and-professions
+  title: Name badges and occupations
+  kind: teach
+  job: Read a name badge, say your occupation from a model, and connect four new letters to sound.
+  rationale: Begin with a name badge and useful occupation labels. Compare hard articulation before the
+    already acquired e vowel without teaching a full consonant chart. English explains the task and the
+    source-grounded model. Spoken rehearsal precedes supported print. New words are chosen for this adult
+    purpose rather than to fill a vocabulary quota; no activity prompt gives its answer, and choice order
+    is shuffled.
+  inventory:
+    phonetics:
+      letters: &id001
+      - Д
+      - К
+      - Л
+      - С
+      sounds: []
+    grammar:
+    - id: G-a1-031
+      point: Consonants stay hard before the vowel written with Cyrillic e (U+0435) in the source models.
+      evidence:
+      - T-201
+      - T-210
+      - T-214
+    vocabulary:
+      core:
+      - lemma: лікар
+        evidence: W-245
+        forms:
+        - noun:anim:m:v_naz
+      - lemma: лікарка
+        evidence: W-246
+        forms:
+        - noun:anim:f:v_naz
+      - lemma: Ніна
+        evidence: W-091
+        forms:
+        - noun:anim:f:v_naz:prop:fname
+      - lemma: Іван
+        evidence: W-093
+        forms:
+        - noun:anim:m:v_naz:prop:fname
+      incidental: []
+      recycled:
+      - W-001
+      - W-074
+      - W-096
+  steps:
+  - id: s1
+    kind: teach
+    teach: Use a chosen name badge and the doctor labels as identification models. Use T-209 to
+      model the occupation replies «Я лікар» and «Я лікарка» as whole statements. Say one reply
+      for each worked profile. Use T-201's mouth-position comparison. Say the short cues ле and лі
+      and ask the learner to notice the tongue position. Use T-210 and T-214 to model Л and С hard
+      before е. Match Д, К, Л and С to their small forms and printed sound cues.
+      Offer the publisher clips for optional replay. Keep their example words as listening exposure.
+    introduces:
+      letters: *id001
+      grammar: &id002
+      - G-a1-031
+      vocabulary:
+      - W-245
+      - W-246
+      - W-091
+      - W-093
+    uses:
+      grammar: []
+      vocabulary:
+      - W-001
+      - W-074
+      - W-096
+    evidence: &id003
+    - T-201
+    - T-210
+    - T-214
+    - T-205
+    - T-209
+    - V-201
+    - V-203
+    - V-205
+    - V-206
+    - V-207
+    - V-208
+    practice:
+    - a1
+    - a3
+    needs: []
+  - id: s2
+    kind: practice
+    uses:
+      grammar: *id002
+      vocabulary:
+      - W-245
+      - W-246
+      - W-091
+      - W-093
+      - W-001
+      - W-074
+      - W-096
+    evidence: *id003
+    practice:
+    - a2
+    needs: []
+  consolidation:
+  - a2
+  activities:
+  - id: a1
+    type: image-to-letter
+    placement: inline
+    focus: Connect Д, К, Л, С and their small forms to the printed sound cues and identify them in a
+      name-badge layout. Then say the worked name and one occupation label.
+    targets:
+    - W-245
+    - W-246
+    - W-091
+    - W-093
+    learner_reads: []
+  - id: a2
+    type: match-up
+    placement: workbook
+    focus: Pair the doctor labels and the selected names with the matching adult profile or badge. Both
+      form sides bind their word records; contextual English support is available. Point to a matched
+      badge and say its worked occupation reply using the visible model.
+    targets:
+    - W-245
+    - W-246
+    - W-091
+    - W-093
+    - W-001
+    - W-074
+    - W-096
+    learner_reads: []
+  - id: a3
+    type: quiz
+    placement: inline
+    focus: Compare the printed Н syllables in мене and Ніна against two mouth-position diagrams
+      based on T-201. Choose which cue goes with each syllable and say both. Explain the
+      difference in the answer feedback.
+    targets:
+    - W-001
+    - W-091
+    learner_reads: []
+    options: []
+  videos:
+  - evidence: V-201
+    use: 'Lesson 1 s1: optional whole-video exposure to the first-meeting situation. Rehearse the taught turns
+      with the visible cues.'
+  - evidence: V-203
+    use: Optional alphabet overview.
+  - evidence: V-205
+    use: Optional pronunciation replay for Д.
+  - evidence: V-206
+    use: Optional pronunciation replay for К.
+  - evidence: V-207
+    use: Optional pronunciation replay for Л before і.
+  - evidence: V-208
+    use: Optional pronunciation replay for С.
+  practice:
+    vocabulary: core
+    stress: []
+    patterns:
+    - a2
+- n: 2
+  slug: origin-and-softness
+  title: Asking names and hearing soft consonants
+  kind: teach
+  job: Ask for and give a name, and distinguish hard and soft consonants.
+  rationale: The remaining new letters make the formal name question readable. The soft sign is a
+    pronunciation cue. Use English situations and worked replies to practise both sides of the exchange.
+  inventory:
+    phonetics:
+      letters: &id004
+      - З
+      - У
+      - Х
+      - ь
+      - Г
+      sounds: []
+    grammar:
+    - id: G-a1-016
+      point: Hard and soft consonants are contrasted by hearing; the soft sign marks softness and has
+        no sound of its own.
+      evidence:
+      - T-201
+      - T-207
+    vocabulary:
+      core:
+      - lemma: студент
+        evidence: W-226
+        forms:
+        - noun:anim:m:v_naz
+      - lemma: студентка
+        evidence: W-227
+        forms:
+        - noun:anim:f:v_naz
+      - lemma: Мене звати...
+        evidence: W-296
+        forms: []
+      - lemma: Як вас звати?
+        evidence: W-298
+        forms: []
+      incidental: []
+      recycled:
+      - W-001
+      - W-002
+      - W-091
+      - W-093
+      - W-245
+      - W-246
+      - W-076
+      - W-062
+      - W-096
+  steps:
+  - id: s1
+    kind: teach
+    teach: Model a two-turn name exchange with T-205 and W-296. Teach «Як вас звати?» (W-298)
+      as the receptionist's whole question. Use W-296 to answer it. In the informal example,
+      show two peers giving their names in turn with W-296. Compare a worked name reply with a
+      badge and choose the practised yes or no response. Reuse the lesson 1 occupation model
+      with the two student labels.
+      For a reception card with a separate surname field, play V-218 and give the meaning of its
+      fixed opening. Pair it with the modelled surname from T-213. Let the learner say the whole
+      reply. Keep the opening by ear and out of the vocabulary tab and deck until Щ is acquired.
+      Use T-201 to show the two tongue positions. Compare the hard initial Н modelled in V-217
+      with the final soft Н in день. Use T-207 to show that ь marks
+      the preceding consonant's softness and has no separate sound. Match З, У, Х, ь and Г to
+      their printed cues. Offer the publisher recordings as optional pronunciation help.
+    introduces:
+      letters: *id004
+      grammar: &id005
+      - G-a1-016
+      vocabulary:
+      - W-226
+      - W-227
+      - W-296
+      - W-298
+    uses:
+      grammar: []
+      vocabulary:
+      - W-001
+      - W-002
+      - W-091
+      - W-093
+      - W-245
+      - W-246
+      - W-076
+      - W-062
+      - W-096
+    evidence: &id006
+    - T-201
+    - T-204
+    - T-205
+    - T-207
+    - T-209
+    - T-213
+    - S-202
+    - V-201
+    - V-203
+    - V-209
+    - V-210
+    - V-211
+    - V-212
+    - V-213
+    - V-217
+    - V-218
+    practice:
+    - a1
+    - a3
+    needs: []
+  - id: s2
+    kind: practice
+    uses:
+      grammar: *id005
+      vocabulary:
+      - W-226
+      - W-227
+      - W-296
+      - W-298
+      - W-001
+      - W-002
+      - W-091
+      - W-093
+      - W-245
+      - W-246
+      - W-076
+      - W-062
+      - W-096
+    evidence: *id006
+    practice:
+    - a2
+    needs: []
+  consolidation:
+  - a2
+  activities:
+  - id: a1
+    type: observe
+    placement: inline
+    focus: Match З, У, Х, ь and Г to the worked print cues before using them in acquired words.
+      Rehearse both roles in the receptionist's name exchange with the printed question and a worked
+      reply. Give the profile's occupation using the model from lesson 1. For the informal route,
+      rehearse giving the worked names in turn. For the reception card with a surname field, replay
+      the recorded opening and append the worked surname aloud.
+    targets:
+    - W-226
+    - W-227
+    - W-296
+    - W-298
+    learner_reads: []
+  - id: a2
+    type: quiz
+    placement: workbook
+    focus: Choose the printed occupation or name matching each adult profile. Decide whether to ask the
+      course participant's name as the receptionist or answer with your own name as the participant.
+      Use one matching and one mismatched badge to practise choosing yes or no after reading a name
+      reply. Shuffle acquired-word choices and explain why each option fits or misses the context.
+    targets:
+    - W-226
+    - W-227
+    - W-296
+    - W-298
+    - W-001
+    - W-002
+    - W-091
+    - W-062
+    - W-096
+    learner_reads: []
+    options:
+    - студент
+    - студентка
+    - Мене звати...
+    - Як вас звати?
+    - я
+    - ти
+    - Ніна
+    - ні
+    - так
+  - id: a3
+    type: quiz
+    placement: inline
+    focus: Use the two mouth-position diagrams based on T-201 to compare the hard opening Н in V-217
+      with the soft final Н of день in V-213. Select the diagram that matches the final consonant,
+      then select the glyph that marks it in print. Explain in feedback which consonant is soft
+      and why ь adds no sound. Say both cues.
+    targets:
+    - W-076
+    learner_reads: []
+    options: []
+  videos:
+  - evidence: V-201
+    use: 'Lesson 2 s1: optional whole-video exposure to the first-meeting situation. Rehearse the taught turns
+      with the visible cues.'
+  - evidence: V-203
+    use: Optional alphabet overview.
+  - evidence: V-209
+    use: Optional pronunciation replay for З.
+  - evidence: V-210
+    use: Optional pronunciation replay for У.
+  - evidence: V-211
+    use: Optional pronunciation replay for Х.
+  - evidence: V-212
+    use: Optional pronunciation replay for Г.
+  - evidence: V-213
+    use: Optional replay of the final soft consonant in день.
+  - evidence: V-217
+    use: Optional replay of the hard initial Н to compare with the soft final consonant.
+  - evidence: V-218
+    use: Model the surname opening by ear before the reception-card reply.
+  practice:
+    vocabulary: core
+    stress: []
+    patterns:
+    - a2
+- n: 3
+  slug: syllables-for-speaking
+  title: Saying where you are from and what you do
+  kind: teach
+  job: Choose and say an origin reply and a supported occupation for a course profile.
+  rationale: Learners use syllable beats and stress to make the origin part of an introduction clear.
+    A course profile gives the word for language a practical use as a field label. English explains
+    the situation and decodable print supports the spoken reply.
+  inventory:
+    phonetics:
+      letters: &id007 []
+      sounds: []
+    grammar:
+    - id: G-a1-017
+      point: A spoken syllable contains a vowel sound; segmenting a familiar word supports pronunciation
+        and stress without teaching line breaking.
+      evidence:
+      - T-203
+      - S-201
+    vocabulary:
+      core:
+      - lemma: мова
+        evidence: W-196
+        forms:
+        - noun:inanim:f:v_naz
+      - lemma: Аргентина
+        evidence: W-312
+        forms:
+        - noun:inanim:f:v_naz:prop:geo
+        - noun:inanim:f:v_rod:prop:geo
+      - lemma: Канада
+        evidence: W-195
+        forms:
+        - noun:inanim:f:v_naz:prop:geo
+        - noun:inanim:f:v_rod:prop:geo
+      incidental: []
+      recycled:
+      - W-001
+      - W-226
+      - W-227
+      - W-296
+      - W-245
+      - W-246
+  steps:
+  - id: s1
+    kind: teach
+    teach: Show two course profiles with a name, an occupation and a field labelled мова. Use its English
+      cue to locate where a learner can select a language for course support. Model «Я з Канади» from
+      the fixed reply frame in T-208 and the verified country form in W-195. Model «Я з Аргентини»
+      from T-208 and W-312. Use V-204 as optional whole-video exposure to the construction. Use the
+      country names as card labels. Teach the two replies as fixed chunks. Let learners add their actual
+      origin as a separate unscored English note.
+      Use T-203 to mark the beats in both replies' country forms and compare them with the verified
+      stress. Say each whole reply for its profile.
+      Offer the doctor and student roles for every profile, using the taught forms in W-245/W-246
+      and W-226/W-227. Reuse the T-209 occupation reply with the selected label and the acquired
+      first-person opening. Play V-219 through V-222 as examples of other occupation labels with
+      pictures and English labels. Use V-223 separately for listening recognition. Keep these
+      five recordings out of printed vocabulary and deck entries.
+    introduces:
+      letters: *id007
+      grammar: &id008
+      - G-a1-017
+      vocabulary:
+      - W-196
+      - W-312
+      - W-195
+    uses:
+      grammar: []
+      vocabulary:
+      - W-001
+      - W-226
+      - W-227
+      - W-296
+      - W-245
+      - W-246
+    evidence: &id009
+    - T-203
+    - S-201
+    - T-205
+    - T-208
+    - T-209
+    - V-201
+    - V-204
+    - V-219
+    - V-220
+    - V-221
+    - V-222
+    - V-223
+    practice:
+    - a1
+    needs: []
+  - id: s2
+    kind: practice
+    uses:
+      grammar: *id008
+      vocabulary:
+      - W-196
+      - W-312
+      - W-195
+      - W-001
+      - W-226
+      - W-227
+      - W-296
+    evidence: *id009
+    practice:
+    - a2
+    - a3
+    needs: []
+  consolidation:
+  - a2
+  activities:
+  - id: a1
+    type: count-syllables
+    placement: inline
+    focus: Read the two country forms from the worked origin replies. Tap each vowel beat and count
+      the spoken syllables. Find the language field on each profile using its worked label.
+    targets:
+    - W-196
+    - W-195
+    - W-312
+    learner_reads: []
+  - id: a2
+    type: quiz
+    placement: workbook
+    focus: Pick the complete reply that fits the course profile. In a separate item, use English
+      syllable numbers to choose the stressed beat in the country form from each reply. Show the
+      verified stress on the printed form in feedback. Say the selected reply aloud.
+    targets:
+    - W-196
+    - W-195
+    - W-312
+    learner_reads: []
+    options:
+    - Я з Канади
+    - Я з Аргентини
+  - id: a3
+    type: quiz
+    placement: inline
+    focus: Play one of the recorded occupation labels V-219 through V-223. Select its picture
+      from at least two worked role cards, then replay the recording for feedback. Shuffle the
+      choices and label the pictures in English. In the worked examples, learners may echo V-219
+      through V-222. Use V-223 only for listening recognition.
+      Without playback, use the pictures as worked role examples without scoring.
+    targets: []
+    learner_reads: []
+  videos:
+  - evidence: V-201
+    use: 'Lesson 3 s1: optional whole-video exposure to the first-meeting situation. Rehearse the taught turns
+      with the visible cues.'
+  - evidence: V-204
+    use: Optional replay of the origin construction in Ukrainian Lessons Podcast 1-04.
+  - evidence: V-219
+    use: Model the university instructor role by ear.
+  - evidence: V-220
+    use: Model the engineer role by ear.
+  - evidence: V-221
+    use: Model the designer role by ear.
+  - evidence: V-222
+    use: Model the journalist role by ear.
+  - evidence: V-223
+    use: Play for listening-only recognition of the IT professional.
+  practice:
+    vocabulary: core
+    stress:
+    - W-195
+    - W-312
+    patterns:
+    - a2
+- n: 4
+  slug: voiced-and-voiceless-pairs
+  title: Voicing contrasts and a course card
+  kind: teach
+  job: Keep the three consonant pairs distinct, then prepare a written name and occupation for a first introduction.
+  rationale: Use the throat-vibration demonstration in T-202 to make the voice and noise contrast tangible.
+    English gives the instructions for comparing the cues and preparing the spoken exchange.
+    The written profile turns the practised names and occupations into something the learner can hand over.
+  inventory:
+    phonetics:
+      letters: &id010 []
+      sounds: []
+    grammar:
+    - id: G-a1-018
+      point: The source-paired consonant families for the three newly acquired voiced letters contrast
+        voice and noise with noise alone.
+      evidence:
+      - T-202
+      - T-206
+      - T-211
+      - T-212
+    vocabulary:
+      core: []
+      incidental: []
+      recycled:
+      - W-091
+      - W-093
+      - W-245
+      - W-246
+      - W-195
+      - W-226
+      - W-227
+      - W-296
+      - W-196
+  steps:
+  - id: s1
+    kind: teach
+    teach: Show the three pairs Д and Т, З and С, Г and Х from T-202 with a visible mark for the member
+      with voice. Have the learner alternate the two cues with a hand against the throat to feel whether
+      their vocal folds vibrate. Show the real pairs дам/там, везти/вести and голод/холод from
+      T-212, T-206 (lowercase «везти» per T-216) and T-211 (lowercase «голод» per T-215). Mark only the
+      differing consonant and give a brief English meaning cue for each word. In T-212 use “I will give”
+      for дам, the future form of дати. These are sound models. Then rehearse the acquired identity
+      words and recall the textbook's statement and question descriptions from position 2. Copy
+      the given name and the taught doctor or student label from the visible word bank into a
+      blank course card. Rehearse the reply and compare each copied letter with its model.
+      Find the field labelled мова and select the English language-name card for the course support.
+    introduces:
+      letters: *id010
+      grammar: &id011
+      - G-a1-018
+      vocabulary: []
+    uses:
+      grammar: []
+      vocabulary:
+      - W-091
+      - W-093
+      - W-245
+      - W-246
+      - W-195
+      - W-226
+      - W-227
+      - W-296
+      - W-196
+    evidence: &id012
+    - T-202
+    - T-206
+    - T-211
+    - T-212
+    - T-215
+    - T-216
+    - T-205
+    - S-202
+    - V-201
+    practice:
+    - a1
+    needs: []
+  - id: s2
+    kind: practice
+    uses:
+      grammar: *id011
+      vocabulary:
+      - W-091
+      - W-093
+      - W-245
+      - W-246
+      - W-195
+      - W-226
+      - W-227
+      - W-296
+      - W-196
+    evidence: *id012
+    practice:
+    - a2
+    - a3
+    needs: []
+  consolidation:
+  - a2
+  activities:
+  - id: a1
+    type: observe
+    placement: inline
+    focus: Read and say the three worked word pairs printed lowercase (дам/там from T-212,
+      везти/вести from T-216 and T-206, and голод/холод from T-215 and T-211). Locate the letter
+      that changes, feel the difference in throat vibration, and say whether the changed sound is
+      at the start or inside the word. Rehearse the supported introduction afterward.
+    targets: []
+    learner_reads:
+    - ref: T-212
+      words: [дам, там]
+    - ref: T-216
+      words: [везти]
+    - ref: T-206
+      words: [вести]
+    - ref: T-215
+      words: [голод]
+    - ref: T-211
+      words: [холод]
+  - id: a2
+    type: odd-one-out
+    placement: workbook
+    focus: Read three words from the worked cards, with the letter that changes in each source pair
+      already underlined. Choose the word whose marked sound differs in throat vibration from the
+      other two. Shuffle the choices. In feedback, say the three sounds and name their shared feature.
+    targets: []
+    learner_reads: []
+  - id: a3
+    type: match-up
+    placement: inline
+    focus: Match the chosen profile's name and occupation to the English fields on a blank
+      course card. Offer the doctor and student roles for every profile. Copy the given name
+      and the practised occupation from the model. Check each letter. Find the field
+      marked мова and place the supplied English label for your course support language there.
+    targets:
+    - W-091
+    - W-093
+    - W-245
+    - W-246
+    - W-226
+    - W-227
+    - W-196
+    learner_reads: []
+  videos:
+  - evidence: V-201
+    use: 'Lesson 4 s1: optional whole-video exposure to the first-meeting situation. Rehearse the taught turns
+      with the visible cues.'
+  practice:
+    vocabulary: core
+    stress: []
+    patterns:
+    - a2
+- n: 5
+  slug: my-first-introduction
+  title: Мене звати...
+  kind: recap
+  job: Complete a short first-meeting exchange with a peer or a receptionist.
+  rationale: Use the chosen profile and the practised turns in one exchange, then check the result
+    against the four criteria. Recycle the bound greeting and farewells from position 2 and the acquired
+    printed peer greeting. Defer the additional courtesy formulas here. Their recordings are bound to
+    position 2, and their spellings still use unacquired letters at position 3.
+  inventory:
+    phonetics:
+      letters: []
+      sounds: []
+    grammar: []
+    vocabulary:
+      core: []
+      incidental: []
+      recycled:
+      - W-074
+      - W-287
+      - W-290
+      - W-294
+      - W-001
+      - W-002
+      - W-091
+      - W-093
+      - W-245
+      - W-246
+      - W-195
+      - W-226
+      - W-227
+      - W-296
+      - W-298
+      - W-196
+      - W-312
+  steps:
+  - id: s1
+    kind: recap
+    uses:
+      grammar:
+      - G-a1-031
+      - G-a1-016
+      - G-a1-017
+      - G-a1-018
+      vocabulary:
+      - W-074
+      - W-287
+      - W-290
+      - W-294
+      - W-001
+      - W-002
+      - W-091
+      - W-093
+      - W-245
+      - W-246
+      - W-195
+      - W-226
+      - W-227
+      - W-296
+      - W-298
+      - W-196
+      - W-312
+    evidence:
+    - T-204
+    - T-205
+    - T-208
+    - V-201
+    - V-214
+    - V-215
+    - V-216
+    - V-218
+    practice: []
+    needs: []
+    task:
+      id: my-first-introduction-task
+      action: personalize
+      context_en: At a community course, meet a peer for the first time in an informal setting or meet
+        an unfamiliar receptionist. Pick
+        one of the worked course profiles. You may substitute your own given name and add your actual
+        origin in English on a separate line.
+      instruction_en: Use the completed course card from lesson 4 as your cue. Choose either the
+        doctor or the student role for your profile. For a reception card with a separate
+        surname field, replay V-218 and echo the opening with the lesson 2 worked surname. Keep the surname
+        rehearsal spoken and outside the print cards and scoring. Greet the receptionist with V-214
+        or the peer with the acquired printed greeting W-074. At reception, read the worked
+        question as the receptionist and answer it with your profile as the participant. With a
+        peer, read their worked name reply, then give your own name. Give your occupation from
+        your profile. Use the Canada or Argentina
+        cue from the matching lesson 3 profile to say the practised origin reply. Keep any personal English
+        origin entry as an unscored note. Use the formal farewell from V-215 with the receptionist or
+        the informal farewell from V-216 with the peer.
+        Use the worked exchange to mark each criterion met in your full spoken exchange. Try again
+        with a different profile or a different listener.
+      response_mode: spoken
+      success_criteria_en:
+      - The greeting fits the listener.
+      - You answer the receptionist's question or give your name after your peer. The name and
+        occupation in your reply match your profile.
+      - The origin reply matches the selected Canada or Argentina example and uses the practised stress.
+      - The farewell fits the listener.
+      learner_reads: []
+  consolidation: []
+  activities: []
+  videos:
+  - evidence: V-201
+    use: Optional replay of the first-meeting setting.
+  - evidence: V-214
+    use: Optional replay of the daytime greeting before the reception exchange.
+  - evidence: V-215
+    use: Optional replay of the formal farewell before the reception exchange.
+  - evidence: V-216
+    use: Optional replay of the informal farewell before the peer exchange.
+  - evidence: V-218
+    use: Replay the fixed surname opening for spoken rehearsal from the worked reception card.
+  practice:
+    vocabulary: core
+    stress: []
+    patterns: []
