@@ -102,6 +102,8 @@ def _has_column(conn: sqlite3.Connection) -> bool:
 def quarantine(db_path: Path | None, *, apply: bool, expected: Mapping[int, str] = EXPECTED_ROWS, db_role: str = "active", create: bool = False) -> dict[str, object]:
     """Check (and with ``apply``, mark) the unverified rows; return a receipt."""
     if apply:
+        if db_path is None and db_role != "active":
+            raise QuarantineError(f"refusing to write the Sources store: --db-role {db_role} requires explicit --db")
         request = _prepare_store_write_target("sources", REPO, intent="create" if create else "update",
             target=None if db_path is None else ExplicitStoreWriteTarget(db_path, db_role))
         if isinstance(request, StoreRefusal):

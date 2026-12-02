@@ -127,6 +127,8 @@ def ingest(
     db_role: str = "active",
     create: bool = False,
 ) -> dict[str, Any]:
+    if db_path is None and db_role != "active":
+        raise ValueError(f"refusing to write the Sources store: --db-role {db_role} requires explicit --db")
     rows = load_rows(jsonl_path)
     collection_id = str(rows[0][0])
     source_ids = [str(row[1]) for row in rows]

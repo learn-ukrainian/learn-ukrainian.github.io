@@ -274,6 +274,8 @@ def _load_forms(raw_json: str) -> dict[str, Any]:
 
 def recover_database(db_path: Path, dry_run: bool = False, *, db_role: str = "active", create: bool = False) -> dict[str, int | float]:
     """Populate esum_cognate_forms.cognate_forms_recovered from cognate_forms."""
+    if db_path is None and db_role != "active":
+        raise ValueError(f"refusing to write the Sources store: --db-role {db_role} requires explicit --db")
     request = _prepare_store_write_target(
         "sources", Path(__file__).resolve().parents[2], intent="create" if create else "update",
         target=None if db_path is None else ExplicitStoreWriteTarget(db_path, db_role),

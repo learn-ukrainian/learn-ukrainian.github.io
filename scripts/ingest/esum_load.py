@@ -69,6 +69,8 @@ def _entry_hash(row: dict[str, Any]) -> str:
 
 
 def load_esum(jsonl: Path, db: Path, *, db_role: str = "active", create: bool = False) -> int:
+    if db is None and db_role != "active":
+        raise ValueError(f"refusing to write the Sources store: --db-role {db_role} requires explicit --db")
     request = _prepare_store_write_target(
         "sources", Path(__file__).resolve().parents[2], intent="create" if create else "update",
         target=None if db is None else ExplicitStoreWriteTarget(db, db_role),

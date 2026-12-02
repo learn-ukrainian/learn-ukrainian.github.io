@@ -87,6 +87,8 @@ def ingest_wordids(
     that wordid.  Thus neither can become a negative cache entry and the next
     invocation retries exactly the failed wordid.
     """
+    if db_path is None and db_role != "active":
+        raise ValueError(f"refusing to write the Sources store: --db-role {db_role} requires explicit --db")
     request = _prepare_store_write_target(
         "sources", Path(__file__).resolve().parents[2], intent="create" if create else "update",
         target=None if db_path is None else ExplicitStoreWriteTarget(db_path, db_role),
@@ -215,7 +217,10 @@ Related: scripts.ingest.dictionary_acquisition; docs/runbooks/dictionary-acquisi
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.db is None and args.db_role != "active":  # the generic handler below would hide the reason
+        parser.error(f"--db-role {args.db_role} requires explicit --db")
     try:
         counts = ingest_wordids(
             args.db,

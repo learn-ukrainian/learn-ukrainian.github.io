@@ -188,6 +188,8 @@ def activate_database(
     create: bool = False,
 ) -> dict[str, Any]:
     """Atomically activate shadow database into target path with pre/post verification."""
+    if target_path is None and db_role != "active":
+        raise ActivationError(f"refusing to write the VESUM store: --db-role {db_role} requires explicit --target")
     binding = resolve_store_for_write("vesum", PROJECT_ROOT, intent="create" if create else "update",
         operation="replace", target=None if target_path is None else ExplicitStoreWriteTarget(target_path, db_role))
     if isinstance(binding, StoreRefusal):
@@ -252,6 +254,8 @@ def rollback_database(
     *, db_role: str = "active", create: bool = False,
 ) -> dict[str, Any]:
     """Roll back production database to a specified backup."""
+    if target_path is None and db_role != "active":
+        raise ActivationError(f"refusing to write the VESUM store: --db-role {db_role} requires explicit --target")
     binding = resolve_store_for_write("vesum", PROJECT_ROOT, intent="create" if create else "update",
         operation="replace", target=None if target_path is None else ExplicitStoreWriteTarget(target_path, db_role))
     if isinstance(binding, StoreRefusal):
@@ -306,6 +310,8 @@ def main() -> None:
     args = parser.parse_args()
     if not args.rollback and args.shadow is None:
         parser.error("activation requires an explicit --shadow input")
+    if args.target is None and args.db_role != "active":
+        parser.error(f"--db-role {args.db_role} requires explicit --target")
 
     if args.rollback:
         receipt = rollback_database(args.rollback, target_path=args.target, db_role=args.db_role, create=args.create_db)

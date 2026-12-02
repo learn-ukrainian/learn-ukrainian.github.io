@@ -258,6 +258,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--db-role", choices=("active", "staging", "shadow"), default="active", help="Target role (default: active); staging and shadow must be separate outputs.")
     parser.add_argument("--create-db", action="store_true", help="Permit creation of a separate staging/shadow database (default: update only).")
     args = parser.parse_args(argv)
+    if args.db is None and args.db_role != "active":
+        raise ValueError(f"refusing to write the Sources store: --db-role {args.db_role} requires explicit --db")
     request = _prepare_store_write_target(
         "sources", Path(__file__).resolve().parents[2], intent="create" if args.create_db else "update",
         target=None if args.db is None else ExplicitStoreWriteTarget(args.db, args.db_role),
