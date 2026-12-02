@@ -1,0 +1,70 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-11-13527-reading-ukrainian-a1"
+  attempt_id: "a1-11-13527-reading-ukrainian-a1"
+  manifest_sha256: "a49bf3d83d4b0f6a6a0a869274979418a5dd01ddd5c0ffac8db176ec26404fda"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "claude-opus-5-5"
+  harness: "claude-code"
+  family: "anthropic"
+  prompt_sha256: "18441efdb8556940f58e69d7438c165d077d86a6dbd1dc5c80a1dfa51d51f4d3"
+checks:
+  # Recap lesson 6 is a full closing lesson with a personalised badge/display task (#10105 D4); module has 6 lessons, so shape (b) is justified.
+  closing_shape: clean
+  # Every prose field is single-language; English sentences quote Ukrainian only about the item taught.
+  title_describes_job: clean
+  # Objectives "remaining seven letters" = scope letters.count 7; L1 "three new letters" (Ґ Ж Ш), L2 "two new hushing letters" (Ч Щ), L4 "33-letter alphabet" match T-401/T-406.
+  title_quantities: clean
+  # verify_words rr-b97cd5c9b33c6cc67bd7: 37/37 quoted forms found with marker-free analyses in the lesson sense (прапор also has an animate slang reading, but the inanimate 'flag' reading is marker-free).
+  # check_russian_shadow rr-e12f1a18b78f61dd1b55 (юшка) and rr-24cebe485a0558f3bc40 (ґудзик): no Russian shadow.
+  # query_pravopys rr-8151fa60af2db95e5cd1 (§49.1 lists «Ле́ся Украї́нка» among pseudonyms; §49.6 gives lowercase «украї́́нка»); rr-d96b74700fe4aee729ca (§45 sentence/text-initial capital) supports the non-initial-position rule.
+  quoted_forms: clean
+  # Every printed word uses letters acquired by then: Ж (L1) appears before їжа (L2) and ходжу (L3), and Ц (L3) appears before айтівець is re-read. The arc's pair families (ґ–к, ж–ш in L1; дж–ч, дз–ц in L3) are in order.
+  sequencing: clean
+  sizing: clean
+  # Core words above A1 (e.g. жук B1 per query_cefr_level rr-320f1082797a5c4f6f35; прапор A1 per rr-c47fe0601cea5c336d3b) are assigned to position 5 by the operator-accepted arc r6 §(a), so they are not flagged here.
+  inventory: clean
+  activities:
+  - F-3
+  evidence_fit:
+  - F-1
+  standard_and_ulp:
+  - F-2
+findings:
+- id: F-1
+  status: active
+  locations:
+  - { lesson: 4, step: "s1", quote: "T-412 (Pravopys 2019 §153)" }
+  - { lesson: 4, activity: "a1", quote: "T-412 (Pravopys 2019 §153)" }
+  - { lesson: 4, activity: "a3", quote: "T-412 (Pravopys 2019 §153)" }
+  - { lesson: 6, step: "s1", quote: "Pravopys 2019 §153" }
+  dimension: evidence_use
+  severity: MAJOR
+  claim: "The plan tells the writer to explain why київський and український are written lowercase by citing Pravopys 2019 §153. It uses this citation in the L4 s1 teaching step, in the L4 a1 and a3 feedback, and in the L6 recap instruction. But query_pravopys for §153 (locator 'Український правопис. Київ: Наукова думка, 2019, § 153, с. 190–192') returns a section on how the suffixes of such adjectives are spelled (-инськ-/-інськ-, -івськ-, and the г/ж/з, к/ц/ч, с/х/ш consonant changes before -ськ-). It contains no capitalisation rule. Learners would therefore see an official section number cited for a rule it does not state. The lowercase point itself is correct and already supported by S-401 (Київ, київський) and the T-412 textbook quote ('пишемо їх переважно з малої літери'). Fix: delete the §153 attribution from the plan prose and from the T-412 'supports' note, or replace it with a Pravopys section that actually states the case rule. Also touches the quoted_forms and standard_and_ulp explanations."
+  evidence: { receipt: "rr-3dbf4c401b7aad92b95a" }
+  expected: "Правопис прикметникових форм від географічних назв і від назв народів"
+  could_be_a_gate: "yes — resolve each 'Pravopys 2019 §N' cited in plan prose with query_pravopys and check that the section title or text contains the rule keyword (e.g. 'велик'/'мал' буква) being claimed"
+- id: F-2
+  status: active
+  locations: []
+  scope: { lesson: 5, step: "s2" }
+  dimension: job
+  severity: MAJOR
+  claim: "The arc gives position 5 the job 'complete writing own and other names/surnames', and S-402 (Standard lines 343–344) requires writing 'імена і прізвища знайомих чи відомих людей' as well as one's own name. In this plan the learner only ever writes their own name: L5 s2/a2/a3 and the L6 badge. Other people's names («Леся Українка», «Тарас Шевченко», the directory names) are only spelled aloud with letter names, matched between cursive and print, ordered, or checked on a worked badge. Nothing asks the learner to write or copy another person's name. A source model for this exists in the corpus: Большакова grade 2 (chunk 2-klas-ukrmova-bolshakova-2019-2_s0022) gives 'Напиши ім’я, по батькові, прізвище своїх рідних' and 'Запиши повні імена своїх учителів'. Add a supported writing step in L5 and a recap criterion in L6 where the learner copies a known or supplied person's name with initial capitals."
+  evidence: { receipt: "rr-ba10f72e9164fc69931e" }
+  expected: "Напиши ім’я,\nпо батькові, прізвище своїх рідних."
+  could_be_a_gate: "no"
+- id: F-3
+  status: active
+  locations:
+  - { lesson: 5, activity: "a2", quote: "then copy a reference-provided or standard Ukrainian spelling" }
+  - { lesson: 5, activity: "a3", quote: "After the scored check, copy a reference-provided or standard" }
+  dimension: activity
+  severity: MINOR
+  claim: "L5 puts the free-writing task (copy your own first name and surname, then self-check it) inside a match-up (a2) and a quiz (a3). Neither activity type can collect or check free handwriting, so the writer must either drop the writing or attach an ungraded instruction to a scored item. The corpus model treats name writing as a separate writing task ('Напиши своє прізвище, ім’я, по батькові' in Большакова grade 2). Make the own-name copy its own step or a writing response (as L6's spoken_or_written task already does), and keep a2 and a3 focused on what they can score: letter-name pairing and cursive-to-print identification."
+  evidence: { receipt: "rr-ba10f72e9164fc69931e" }
+  expected: "Напиши своє прізвище, ім’я, по батькові."
+  could_be_a_gate: "no"

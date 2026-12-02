@@ -1,0 +1,57 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-11-13527-my-family-a1"
+  attempt_id: "a1-11-13527-my-family-a1"
+  manifest_sha256: "75f4eec563b813dc430558f7381da8282ba3d5804cd817cce80c57ade7fd86d3"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "claude-opus-5-5"
+  harness: "claude-code"
+  family: "anthropic"
+  prompt_sha256: "cc441c3cb8204b64f7281942965c992939dfc70f66cce14b2a8dc7c4d4d1d2bd"
+checks:
+  # Closing shape: lesson 5 is a separate practical recap. It declares a task, introduces nothing and recombines the captions, the stress beat, the contours and the possession chunk. This fits arc section 9 (#10105).
+  closing_shape: clean
+  # The module title «родина», the English subtitle and the lesson titles are each in one language, and the subtitle names the five letters, the apostrophe and the б–п pair that lessons 1–3 teach.
+  title_describes_job: clean
+  # "five new letters" in the subtitle equals scope sidecar letters.count 5 (Й Ї Ю Є Б).
+  title_quantities: clean
+  # verify_words (VESUM) found all 41 forms quoted in prose fields, marker-free in the lesson senses, with 41 of 41 found: мій/мої/мою/моє/моя/твоя/твій, мама, мати (noun:anim:f:v_naz), тато, батько, родина, сім'я (xp1), пюре, п'ю (пити 1sg), дитина, діти, син, донька, дружина, чоловік, коханий/кохана (noun:anim), сестра, брат, бабуся, дідусь, кіт, пес, наш, ваш, так, ні, привіт, па-па, мене, є, домашня, тварина, домашній, улюбленець. Receipt rr-e275733f584b6f0abcdc.
+  # verify_stress (ULIF) gives бабу́ся (entry бабуся#2) and сестра́ (entry сестра#2), matching the stress-marked practice items. Receipts rr-73753354c1a2c77df378 and rr-c3f7c9e1d7208daf85cb.
+  # query_sum20 (mirror) for коханий gives "у знач. ім. ... Той (та), кого кохають", which supports the cues "beloved man" and "beloved woman". Receipt rr-adc73dcea314e28f785b.
+  # check_russian_shadow found no match for коханий, улюбленець or донька. Receipts rr-3bc9547bf599c1c52769, rr-2a36800a3c537fea4249 and rr-be7783926306cd0d8c57.
+  quoted_forms: clean
+  # Every printed word uses letters acquired by its lesson. Words that need letters not yet acquired stay by ear until those letters arrive: дружина and чоловік wait for Ж/Ч, наш and ваш for Ш, and both pet labels for Ш. Possessives are whole chunks until position 8, and у мене є is a chunk as the arc table requires for position 4.
+  sequencing: clean
+  # Core words per lesson: 6 plus 4 letters, then 8 plus the apostrophe, then 9 plus Б and voicing, then 3. These are reasonable loads for about 45 minutes. Lesson 4 is small but carries a separate oral exchange.
+  sizing: clean
+  # query_cefr_level (PULS) rates родина A2 (receipt rr-6a3b099379b5b651449a) and коханий A2 (receipt rr-6eb23795e55c6c0209c1). Both are kept because the operator-accepted r6(a) OHO ledger assigns this kinship set to position 4.
+  inventory: clean
+  activities: [F-1, F-2]
+  # The cited texts fit their points: T-302 for the one- and two-sound values with моє [мойе]; T-301 and T-307 for the apostrophe with п'ю and сім'я; T-305 for voice plus noise against noise only, with vocal-cord vibration; T-303 and T-312 for the mother and father captions; T-306 for наш дідусь and дружина; T-309 for У мене є.
+  evidence_fit: clean
+  # What the arc owes at position 4 is served: Б Й Ї Ю Є, the apostrophe, the б–п pair, stress (lesson 3) and intonation (lesson 1), with possessives taught as chunks ahead of position 8 as the arc table records.
+  standard_and_ulp: clean
+findings:
+  - id: F-1
+    status: active
+    locations:
+      - { lesson: 1, activity: "a2", quote: "Match acquired family labels to the selected people on a fictional profile" }
+    dimension: activity
+    severity: MINOR
+    claim: "Lesson 1 introduces W-205 родина and targets it in a2, but a2 asks the learner to match labels to individual people on a profile. СУМ-20 sense 1 (query_sum20 родина, slovnyk.me mirror) defines родина as a group of people; using it for one person is only the colloquial sense 3. As written, a2 has no correct person-level key for this target. The lesson-1 s1 teach text also never says how родина is presented. Lesson 2's a2 already uses a 'person or group' frame; use the same frame here, for example the whole profile captioned as the family. This also touches sequencing."
+    evidence: { receipt: "rr-43e910f60fe964639edb" }
+    expected: "Група людей, що складається з чоловіка, дружини, дітей та інших близьких родичів, які живуть разом; сім'я."
+    could_be_a_gate: "no"
+  - id: F-2
+    status: active
+    locations:
+      - { lesson: 5, step: "s1", quote: "Pick two whole captions from the practised mother and father pairs." }
+    dimension: learner_fit
+    severity: MINOR
+    claim: "The recap is framed as introducing 'my chosen circle', but both captions must come from the mother and father pairs. Lesson 3 already models «моя сестра», «твоя сестра», «мій брат» and «твій брат» as whole chunks, and ULP S1 L7 attests sibling captions in this introducing-family use (search_text, chunk ulp-1-00-lesson-notes_l0007_w002). Leaving them out of the caption bank makes the personal choice depend on household shape. Lesson 1's rationale and arc r6(g) say the module should avoid that. Add the practised sibling pairs to the recap's permitted print."
+    evidence: { receipt: "rr-298b70b99b865b9f4211" }
+    expected: "Мій брат — моя сестра"
+    could_be_a_gate: "no"

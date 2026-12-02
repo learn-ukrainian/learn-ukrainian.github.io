@@ -1,8 +1,8 @@
 access: full
-attempt_id: a1-10-13527-reading-ukrainian-a1
+attempt_id: a1-11-13527-reading-ukrainian-a1
 harness: claude
-manifest_sha256: a823278ce81e6514bf3e37e8e9ed492d0ae07237c1435ebddbc56e5cf7e1b59b
+manifest_sha256: a49bf3d83d4b0f6a6a0a869274979418a5dd01ddd5c0ffac8db176ec26404fda
 reviewer_family: anthropic
 reviewer_model: claude-opus-5-5
-validated_at: '2026-12-01T21:17:43+00:00'
+validated_at: '2026-12-02T00:07:57+00:00'
 verdict: REVISE
