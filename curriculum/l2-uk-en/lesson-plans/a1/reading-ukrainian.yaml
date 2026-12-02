@@ -61,7 +61,7 @@ arc_ref:
   position: 5
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/reading-ukrainian.yaml
-  sha256: '5e86982156972f7069624de270720d153070be96591469ab555458e565e88f29'
+  sha256: '9eb86eccc55f5e035d6ab7cb3faeda31ec9acb9086dc0b12b9ae643f6619bf41'
 lessons:
 - n: 1
   slug: last-consonants

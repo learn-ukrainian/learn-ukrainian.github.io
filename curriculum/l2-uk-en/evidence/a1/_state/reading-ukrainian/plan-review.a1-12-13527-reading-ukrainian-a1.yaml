@@ -1,0 +1,55 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-12-13527-reading-ukrainian-a1"
+  attempt_id: "a1-12-13527-reading-ukrainian-a1"
+  manifest_sha256: "feb4e8ed5903575f23e4d186cfff69c39e1f37361317a33112eef5cdb250adac"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "claude-opus-5-5"
+  harness: "claude-code"
+  family: "claude"
+  prompt_sha256: "3607342322b8ba95868e76bee9f3488c2d0c8d6d668da3245e19b6144a95f525"
+checks:
+  # Recap lesson 6 ends the module with a practical, personalised adult task (labels, a capitalisation choice,
+  # a directory lookup, a supplied-name badge and the learner's own-name badge). It meets arc §9 D4 and introduces nothing.
+  closing_shape: clean
+  # The Ukrainian title "Алфавіт" plus the English subtitle describe the job (all seven remaining letters, labels,
+  # handwritten recognition). Every prose sentence is in one language; Ukrainian is quoted only when it is the item discussed.
+  title_describes_job: clean
+  # No inventory quantity appears in the titles. Objective "remaining seven letters" = scope sidecar letters.count 7.
+  title_quantities: clean
+  # verify_words receipt rr-a530649538231e5fdddb: 39/39 quoted forms found (ґанок, гасити, ґуля, куля, дужка, душка,
+  # тризуб, щука, Польща, Чехія, Франція, ходжу [ходити verb:imperf:pres:s:1], дзиґа, Тарас, Шевченко, Леся,
+  # Українка [prop:lname], Іван, Франко, київський, український, українець, українка, Україна, Київ, прапор
+  # [inanim sense marker-free], герб, жук, юшка, вишиванка, писанка, калина, лелека, їжа, булава, дзвінок, дзеркало,
+  # ґудзик, алфавіт). Every analysis matching the plan's sense is marker-free.
+  # check_russian_shadow receipt rr-ec069d2856e4297c8222: ґудзик matches_russian false.
+  quoted_forms: clean
+  # Every printed word uses only letters acquired by that lesson (Ґ/Ж/Ш in L1, Ч/Щ in L2, Ц/Ф in L3, Й/Ї/Ю/Є/Б by position 4).
+  # Digraphs are kept to fixed source examples, and the prefix boundary stays in the writer's notes. Cursive work comes after
+  # all letters are acquired. The L4 note on initial capitals cites Pravopys 2019 §45 "Велика буква на початку речення",
+  # item 1 "Перше слово, яким починається текст" (query_pravopys receipt rr-c2048b7c5b290b845c51).
+  sequencing: clean
+  # L1–L3 each add 2–3 letters and 3–5 labels. L4 (order + four capitalisation categories) and L5 (cursive + name
+  # writing) are separated so neither crams, and none drags.
+  sizing: clean
+  # Core realia and phonetic words are owned by position 5 under the operator-accepted arc r6(a). PULS levels confirm:
+  # прапор A1 (query_cefr_level receipt rr-d765fd5ea8d205c8931e), жук B1 (rr-91bec6d164ba20b3fb9e). Adult cultural
+  # display purpose; this is an accepted decision, not a reviewer change.
+  inventory: clean
+  # Workbook types rotate group-sort → match-up → group-sort → order+match-up → quiz (longest run 1). The repeated
+  # voice sort in L1/L3 moves on through new pair families (ґ–к, ж–ш → дж–ч, дз–ц). The quiz model appears in L4 and L5.
+  # Scored activities keep closed answer sets; free name writing is the unscored observe step L5 a3.
+  activities: clean
+  # T-403 pairs (Ґуля — куля, дужка — душка), T-402 (щ two sounds; дж/дз joined), T-407 name/surname capital rule,
+  # T-409 lowercase українець/українка, T-404 Україна, T-412 lowercase -ськ- adjectives, T-406 letter-name table:
+  # each supports the point it is cited for.
+  evidence_fit: clean
+  # S-401 (alphabet, printed/handwritten, Київ/київський, Україна/українець) → L4, L5. S-402 (own and others' names) →
+  # L5 s3/a3, L6. S-403 copying a familiar label → L6. The apostrophe half of S-403 is owned by position 4
+  # (family-and-apostrophe). Arc position-5 duties дж/дз, voice-pair completion, alphabet order and letter names are all
+  # served.
+  standard_and_ulp: clean
+findings: []

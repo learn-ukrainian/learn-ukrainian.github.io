@@ -25,7 +25,7 @@ inputs:
     sha256: 2a5cfcf212de6c494bd5312574b8d9f2a989c36577b0d848296f4130a17029fc
   plan:
     path: curriculum/l2-uk-en/lesson-plans/a1/first-conversations.yaml
-    sha256: 6c632193b9c978d46f661847f33dfecf7c2b4b833abf09edea767f174d1e9eaa
+    sha256: ba77e1e16d8e0e764907c2ef0319471b50e2e64fa4ad386a3985f42624ce8310
   requirements:
     path: docs/epics/fresh-build-requirements.md
     sha256: fbbe55990264441591b3158adb928621da26bf726c620729bcddd4f6b17ed67f
@@ -34,7 +34,7 @@ inputs:
     sha256: d22c3b64cbc468d3d9e5dbb99cc7c7d1e635148d872cf007403c69c62a528976
   validate_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/first-conversations/plan-validate.report.json
-    sha256: f4e01d8bc3c46e41ff263837684be865abf5d1ed4de6fc985e1fce8920efa0fa
+    sha256: 875575bc99ec87dc111251747e949b568b0dc29464378d3b836f7ef14dcf7acf
   words:
     path: curriculum/l2-uk-en/evidence/a1/_words.yaml
     sha256: d918d3155c15d290e57204b5c6a80c3b575d8f3a55a538c176e213f6d39615e4
