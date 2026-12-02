@@ -60,7 +60,7 @@ Same result: PocketBase on `127.0.0.1:8090`, repo migration + hook mounted
 read-only, state in the `pb_data` volume.
 
 The [Dockerfile](Dockerfile) pins the Alpine 3.21 image by digest. The build
-installs the BusyBox packages pinned to the fixed version for CVE-2026-140044.
+upgrades the BusyBox packages to version 1.37.0-r15 or later to fix CVE-2026-140044.
 It uses Alpine's CA bundle and BusyBox tools to download the PocketBase release,
 verify its SHA-256 checksum, and unpack it.
 
