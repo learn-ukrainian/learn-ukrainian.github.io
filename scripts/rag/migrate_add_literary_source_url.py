@@ -243,7 +243,7 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Add source_url to literary_texts + backfill from JSONL")
     p.add_argument("--db-path", type=Path, default=DEFAULT_DB_PATH, help="Path to sources.db (default: data/sources.db)")
     p.add_argument("--dry-run", action="store_true", help="Add column if needed but skip UPDATE backfill")
-    p.add_argument("--db-role", choices=("active", "staging", "shadow"), default="active")
+    p.add_argument("--db-role", choices=("active", "staging", "shadow"), default="active", help="Target role (default: active); staging and shadow require an explicit --db-path.")
     p.add_argument("--create-db", action="store_true")
     return p.parse_args(argv)
 

@@ -168,7 +168,7 @@ Related:
         default=DEFAULT_DB,
         help=f"SQLite sources.db path to update. Default: {DEFAULT_DB}",
     )
-    parser.add_argument("--db-role", choices=("active", "staging", "shadow"), default="active", help="Target role (default: active); use staging for a separate output")
+    parser.add_argument("--db-role", choices=("active", "staging", "shadow"), default="active", help="Target role (default: active); staging and shadow require an explicit --db.")
     parser.add_argument("--create-db", action="store_true", help="Permit creation of a staging/shadow database (default: update only)")
     return parser
 

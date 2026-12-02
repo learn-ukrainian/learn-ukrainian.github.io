@@ -211,7 +211,7 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Report what would change without writing.",
     )
-    parser.add_argument("--db-role", choices=("active", "staging", "shadow"), default="active", help="Target role (default: active); staging and shadow must be separate outputs.")
+    parser.add_argument("--db-role", choices=("active", "staging", "shadow"), default="active", help="Target role (default: active); staging and shadow require an explicit --db.")
     parser.add_argument("--create-db", action="store_true", help="Permit creation of a separate staging/shadow database (default: update only).")
     args = parser.parse_args(argv)
     if args.db is None and args.db_role != "active":

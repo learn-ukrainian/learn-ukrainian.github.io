@@ -175,7 +175,7 @@ def main(argv: list[str] | None = None) -> int:
             "Limit backfill to this source_file. Repeat to target several. Defaults to all 7 known orphan source_files."
         ),
     )
-    parser.add_argument("--db-role", choices=("active", "staging", "shadow"), default="active", help="Target role (default: active); staging and shadow must be separate outputs.")
+    parser.add_argument("--db-role", choices=("active", "staging", "shadow"), default="active", help="Target role (default: active); staging and shadow require an explicit --db.")
     parser.add_argument("--create-db", action="store_true", help="Permit creation of a separate staging/shadow database (default: update only).")
     args = parser.parse_args(argv)
     if args.db is None and args.db_role != "active":

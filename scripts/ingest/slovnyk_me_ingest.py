@@ -813,7 +813,7 @@ Related:
         default=DEFAULT_USER_AGENT,
         help=f"HTTP User-Agent for direct-entry requests. Default: {DEFAULT_USER_AGENT}",
     )
-    parser.add_argument("--db-role", choices=("active", "staging", "shadow"), default="active", help="Target role (default: active); use staging for a separate output")
+    parser.add_argument("--db-role", choices=("active", "staging", "shadow"), default="active", help="Target role (default: active); staging and shadow require an explicit --db.")
     parser.add_argument("--create-db", action="store_true", help="Permit creation of a staging/shadow database (default: update only)")
     return parser
 

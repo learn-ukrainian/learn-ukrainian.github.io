@@ -211,7 +211,7 @@ Related: scripts.ingest.dictionary_acquisition; docs/runbooks/dictionary-acquisi
         default=2.0,
         help="Initial exponential-backoff delay in seconds (default: 2.0).",
     )
-    parser.add_argument("--db-role", choices=("active", "staging", "shadow"), default="active", help="Target role (default: active); use staging for a separate output")
+    parser.add_argument("--db-role", choices=("active", "staging", "shadow"), default="active", help="Target role (default: active); staging and shadow require an explicit --db.")
     parser.add_argument("--create-db", action="store_true", help="Permit creation of a staging/shadow database (default: update only)")
     return parser
 

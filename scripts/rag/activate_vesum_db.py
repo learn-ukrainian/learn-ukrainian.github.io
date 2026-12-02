@@ -305,7 +305,7 @@ def main() -> None:
     parser.add_argument("--lock", type=Path, default=DEFAULT_LOCK_PATH, help="Source lockfile path")
     parser.add_argument("--no-backup", action="store_true", help="Skip creating backup of target database")
     parser.add_argument("--rollback", type=Path, help="Roll back target database from specified backup path")
-    parser.add_argument("--db-role", choices=("active", "staging", "shadow"), default="active", help="Replacement target role (default: active)")
+    parser.add_argument("--db-role", choices=("active", "staging", "shadow"), default="active", help="Replacement target role (default: active); staging and shadow require an explicit --target.")
     parser.add_argument("--create-db", action="store_true", help="Permit a separate shadow replacement target to be created (default: update)")
     args = parser.parse_args()
     if not args.rollback and args.shadow is None:

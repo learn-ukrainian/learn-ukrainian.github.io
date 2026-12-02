@@ -231,7 +231,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     p.add_argument("--words", action="store_true")
     p.add_argument("--verbs", action="store_true")
     p.add_argument("--dry-run", action="store_true")
-    p.add_argument("--db-role", choices=("active", "staging", "shadow"), default="active", help="Target role (default: active); staging and shadow must be separate outputs.")
+    p.add_argument("--db-role", choices=("active", "staging", "shadow"), default="active", help="Target role (default: active); staging and shadow require an explicit --db.")
     p.add_argument("--create-db", action="store_true", help="Permit creation of a separate staging/shadow database (default: update only).")
     args = p.parse_args(argv)
     if not (args.all or args.words or args.verbs):
