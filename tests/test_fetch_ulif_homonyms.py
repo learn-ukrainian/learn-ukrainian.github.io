@@ -3443,3 +3443,82 @@ def test_homonyms_parse_publishes_generation_instead_of_opening_selector_writabl
     assert wal_gen.read_bytes() == wal_gen_bytes
     assert foreign_gen.read_bytes() == foreign_gen_bytes
     assert sel.resolve() == sel_gen_after
+
+    # F1: staging/shadow without explicit --db must refuse instead of publishing to LU_SOURCES_DB.
+    for role in ("staging", "shadow"):
+        monkeypatch.setenv("LU_SOURCES_DB", str(sel))
+        try:
+            rc_role = main(["parse", "--state-dir", str(state_dir), "--db-role", role])
+            out_role = capsys.readouterr()
+        finally:
+            monkeypatch.delenv("LU_SOURCES_DB", raising=False)
+        assert rc_role == EXIT_USAGE
+        assert "requires explicit --db" in out_role.err
+        assert "Traceback" not in out_role.err
+    assert sel.resolve() == sel_gen_after
+
+    # F2: documented relative --db path publishes on a healthy scratch store; traversal/URI stay refused.
+    sel3, sel3_gen_before = make_store(tmp_path / "healthy-rel")
+    sel3_state = tmp_path / "state-rel"
+    assert main(["run", "--spellings-file", str(spellings), "--state-dir", str(sel3_state), "--db", str(sel3)]) == EXIT_OK
+    capsys.readouterr()
+    monkeypatch.chdir(sel3.parent.parent)
+    rel_selector = os.path.join("data", topology.SELECTOR_NAME)
+    rc_rel = main(["parse", "--state-dir", str(sel3_state), "--db", rel_selector])
+    out_rel = capsys.readouterr()
+    assert rc_rel == EXIT_OK, out_rel.err
+    assert sel3.resolve() != sel3_gen_before
+    for bad_rel, expected_bad in (
+        (os.path.join("data", "..", "data", topology.SELECTOR_NAME), "invalid_target"),
+        (f"file:{rel_selector}", "uri_override"),
+    ):
+        rc_bad = main(["parse", "--state-dir", str(sel3_state), "--db", bad_rel])
+        out_bad = capsys.readouterr()
+        assert rc_bad == EXIT_USAGE
+        assert expected_bad in out_bad.err
+
+    # F3 & F4: standalone --db-role staging --create-db creates 0600 WAL DB (coexists with pinned reader)
+    # and preserves existing file permissions on subsequent runs.
+    standalone_dir = tmp_path / "standalone"
+    standalone_dir.mkdir()
+    standalone = standalone_dir / "stage.db"
+    standalone_state = tmp_path / "state-standalone"
+    assert main(["run", "--spellings-file", str(spellings), "--state-dir", str(standalone_state), "--db", str(standalone)]) == EXIT_OK
+    capsys.readouterr()
+    old_umask = os.umask(0o022)
+    try:
+        rc_create = main(
+            ["parse", "--state-dir", str(standalone_state), "--db", str(standalone), "--db-role", "staging", "--create-db"]
+        )
+        out_create = capsys.readouterr()
+    finally:
+        os.umask(old_umask)
+    assert rc_create == EXIT_OK, out_create.err
+    assert standalone.stat().st_mode & 0o777 == 0o600
+    assert standalone.read_bytes()[18:20] == b"\x02\x02"
+    with closing(open_readonly(standalone, isolation_level=None)) as pinned:
+        pinned.execute("BEGIN")
+        assert pinned.execute("SELECT COUNT(*) FROM ulif_dictua_entries").fetchone()[0] == 2
+        rc_pinned = main(
+            ["parse", "--state-dir", str(standalone_state), "--db", str(standalone), "--db-role", "staging"]
+        )
+        out_pinned = capsys.readouterr()
+        assert rc_pinned == EXIT_OK, out_pinned.err
+        pinned.execute("COMMIT")
+    # Pre-existing standalone file mode is preserved (never re-chmodded).
+    old_umask = os.umask(0o027)
+    try:
+        existing_standalone = standalone_dir / "existing.db"
+        with closing(sqlite3.connect(existing_standalone)) as seed_existing:
+            seed_existing.execute("CREATE TABLE t (x INT)")
+            seed_existing.commit()
+        existing_mode_before = existing_standalone.stat().st_mode & 0o777
+        assert existing_mode_before == 0o640
+        rc_existing = main(
+            ["parse", "--state-dir", str(standalone_state), "--db", str(existing_standalone), "--db-role", "staging"]
+        )
+        out_existing = capsys.readouterr()
+        assert rc_existing == EXIT_OK, out_existing.err
+        assert existing_standalone.stat().st_mode & 0o777 == existing_mode_before
+    finally:
+        os.umask(old_umask)

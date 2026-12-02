@@ -53,6 +53,7 @@ from lu_machinery.storage.topology import (
     StoreRefusal,
     _prepare_store_write_target,
     resolve_store_for_write,
+    store_kind,
 )
 
 from scripts.lexicon import ulif_raw_cache
@@ -5202,7 +5203,7 @@ Related:
         "--db-role",
         choices=("active", "staging", "shadow"),
         default="active",
-        help="Target role (default: active); use staging or shadow for a separate output",
+        help="Target role (default: active); staging and shadow require explicit --db",
     )
     parse.add_argument(
         "--create-db",
@@ -5576,11 +5577,27 @@ Related:
         repo_root = Path(__file__).resolve().parents[3]
         intent: Literal["create", "update"] = "create" if args.create_db else "update"
         db_role: Literal["active", "staging", "shadow"] = args.db_role
+        if args.db is None and db_role != "active":
+            print(
+                f"refusing to write the Sources store: --db-role {db_role} requires explicit --db",
+                file=sys.stderr,
+            )
+            return EXIT_USAGE
+        db_target: Path | None = args.db
+        if db_target is not None and db_role == "active":
+            raw_db = os.fspath(db_target)
+            if (
+                raw_db.strip()
+                and not raw_db.lstrip().lower().startswith("file:")
+                and ".." not in db_target.parts
+                and not db_target.is_absolute()
+            ):
+                db_target = Path(os.path.abspath(db_target))
         request = _prepare_store_write_target(
             "sources",
             repo_root,
             intent=intent,
-            target=None if args.db is None else ExplicitStoreWriteTarget(args.db, db_role),
+            target=None if db_target is None else ExplicitStoreWriteTarget(db_target, db_role),
         )
         if isinstance(request, StoreRefusal):
             print(f"refusing to write the Sources store: {request.reason}", file=sys.stderr)
@@ -5598,10 +5615,26 @@ Related:
                 if binding.sqlite_uri is None:
                     raise GenerationError("missing_sqlite_uri")
                 refuse_writable_corpus_database(str(binding.path))
+                is_standalone = store_kind(binding.path).kind == "other"
+                if is_standalone and intent == "create" and not binding.path.exists():
+                    try:
+                        fd = os.open(binding.path, os.O_CREAT | os.O_EXCL | os.O_RDWR | os.O_NOFOLLOW, 0o600)
+                    except FileExistsError:
+                        pass
+                    else:
+                        os.close(fd)
+                        _ensure_private_file(binding.path)
                 cache = sqlite3.connect(binding.sqlite_uri, uri=True)
                 with contextlib.closing(cache):
                     cache.row_factory = sqlite3.Row
                     cache.execute("PRAGMA busy_timeout = 30000")
+                    if is_standalone:
+                        mode = str(cache.execute("PRAGMA journal_mode=WAL").fetchone()[0]).lower()
+                        if mode != "wal":
+                            raise RuntimeError(
+                                f"{binding.path} is in journal_mode={mode!r}, expected 'wal'; parse must not "
+                                "run in a mode where pinned readers block its commits"
+                            )
                     from scripts.wiki.sources_db import (
                         ULIF_DICTUA_MIGRATE_MESSAGE,
                         _ulif_dictua_schema_current,
