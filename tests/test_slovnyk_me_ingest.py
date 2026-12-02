@@ -448,10 +448,17 @@ def _staging_file(path, rows):
     conn.close()
 
 
-def _frozen_manifest(path, headwords):
-    """The dictionary's frozen full source-headword manifest, in the acquisition's JSON shape."""
+def _manifest(path, headwords):
+    """A source-headword manifest in the acquisition's JSON shape."""
     path.write_text(json.dumps({"dictionary": "vts", "source_headwords": True,
                                 "entries": [{"lemma": headword} for headword in headwords]}), encoding="utf-8")
+    return path
+
+
+def _frozen_manifest(path, headwords, monkeypatch):
+    """The test's frozen full manifest, bound as the ВТС manifest of record."""
+    _manifest(path, headwords)
+    monkeypatch.setitem(ingest.FROZEN_SOURCE_MANIFESTS, "vts", hashlib.sha256(path.read_bytes()).hexdigest())
     return path
 
 
@@ -462,7 +469,7 @@ def _empty_store(path):
         ensure_slovnyk_me_schema(conn)
 
 
-def test_staging_import_maps_source_headwords_and_rejects_unmatched_keys(tmp_path):
+def test_staging_import_maps_source_headwords_and_rejects_unmatched_keys(tmp_path, monkeypatch):
     """Defect class: staged source headwords keyed wrongly, truncated, or silently dropped."""
     staging = tmp_path / "vts" / "staging.sqlite3"
     staging.parent.mkdir()
@@ -476,7 +483,7 @@ def test_staging_import_maps_source_headwords_and_rejects_unmatched_keys(tmp_pat
         ("пізніше", "пізніше", "", "pending"),             # not fetched yet: not read
     ])
     manifest = _frozen_manifest(tmp_path / "manifest.json",
-                                ["Індій", "аве_марія", "об_яв", "авто_ea0", "авто", "ла[-_][_]я", "пізніше"])
+                                ["Індій", "аве_марія", "об_яв", "авто_ea0", "авто", "ла[-_][_]я", "пізніше"], monkeypatch)
     before = staging.read_bytes()
     db = tmp_path / "sources.db"
     _empty_store(db)
@@ -500,12 +507,12 @@ def test_staging_import_maps_source_headwords_and_rejects_unmatched_keys(tmp_pat
     assert staging.read_bytes() == before
 
 
-def test_staging_import_rerun_changes_nothing_and_upgrades_truncated_rows(tmp_path):
+def test_staging_import_rerun_changes_nothing_and_upgrades_truncated_rows(tmp_path, monkeypatch):
     """Defect class: a re-run or another copy's location rewrites rows, or a truncated row stays truncated."""
     staging = tmp_path / "vts" / "staging.sqlite3"
     staging.parent.mkdir()
     _staging_file(staging, [("слово", "слово", "слово", "positive"), ("нове", "нове", "нове", "positive")])
-    manifest = _frozen_manifest(tmp_path / "manifest.json", ["слово", "нове"])
+    manifest = _frozen_manifest(tmp_path / "manifest.json", ["слово", "нове"], monkeypatch)
     db = tmp_path / "sources.db"
     write_cache(tmp_path / "cache", snapshot(word="слово"))
     ingest.ingest_cache(db, tmp_path / "cache", words=[], dictionaries=None, dry_run=False,
@@ -528,18 +535,23 @@ def test_staging_import_rerun_changes_nothing_and_upgrades_truncated_rows(tmp_pa
         assert conn.execute("SELECT * FROM slovnyk_me_entries ORDER BY id").fetchall() == snapshot_rows
 
 
-def test_split_staging_rows_keep_frozen_manifest_positions_not_their_own_row_numbers(tmp_path):
+def test_split_staging_rows_keep_frozen_manifest_positions_not_their_own_row_numbers(tmp_path, monkeypatch):
     """Defect class: a split staging file numbers its part from 0, and its rows are stored under those numbers.
 
-    Two split parts then claim the same frozen-manifest positions for different headwords.
+    Two split parts then claim the same frozen-manifest positions for different headwords, whether the
+    staging position is taken as is or placed in the split job's own manifest.
     """
-    manifest = _frozen_manifest(tmp_path / "manifest.json", ["перше", "друге", "третє", "четверте", "п'яте"])
+    manifest = _frozen_manifest(tmp_path / "manifest.json", ["перше", "друге", "третє", "четверте", "п'яте"],
+                                monkeypatch)
     db = tmp_path / "sources.db"
     _empty_store(db)
     for part, headwords in (("A", ["друге", "третє"]), ("B", ["четверте", "п'яте"])):
         staging = tmp_path / part / "staging.sqlite3"
         staging.parent.mkdir()
         _staging_file(staging, [(word, word, word, "positive") for word in headwords])  # positions 0 and 1
+        own = _manifest(tmp_path / part / "split-manifest.json", headwords)
+        with pytest.raises(ValueError, match="not the frozen vts manifest of record"):
+            ingest.ingest_staging(db, staging, dry_run=False, db_role="staging", manifest=own)
         assert ingest.main(["--staging", str(staging), "--manifest", str(manifest), "--db", str(db),
                             "--db-role", "staging"]) == 0
     with sqlite3.connect(db) as conn:
@@ -550,9 +562,9 @@ def test_split_staging_rows_keep_frozen_manifest_positions_not_their_own_row_num
     }
 
 
-def test_staging_row_whose_headword_is_not_in_the_frozen_manifest_is_refused(tmp_path):
+def test_staging_row_whose_headword_is_not_in_the_frozen_manifest_is_refused(tmp_path, monkeypatch):
     """Defect class: a staged row the frozen manifest cannot place is imported under a made-up position."""
-    manifest = _frozen_manifest(tmp_path / "manifest.json", ["слово"])
+    manifest = _frozen_manifest(tmp_path / "manifest.json", ["слово"], monkeypatch)
     staging = tmp_path / "vts" / "staging.sqlite3"
     staging.parent.mkdir()
     _staging_file(staging, [("слово", "слово", "слово", "positive"), ("чуже", "чуже", "чуже", "positive")])

@@ -111,8 +111,10 @@ the original `fetched_at` and the full article text with its SHA-256.
 `importer_version` is `slovnyk-staging-ingest/1`, and `cache_path` names
 `staging:vts#position=N`, the row's position in the frozen 202,270-headword
 manifest, which is independent of where a copy lives. The importer requires that
-manifest as `--manifest` and finds each row's position by its exact source
-headword. It never takes the staging row's own position, because a split job
+manifest as `--manifest` and refuses any file whose SHA-256 is not the one bound
+above, recorded in the importer's `FROZEN_SOURCE_MANIFESTS`. A split job's own
+manifest is a valid manifest too, so only that record tells the full one apart.
+The importer finds each row's position by its exact source headword. It never takes the staging row's own position, because a split job
 numbers its part from 0. A row whose headword the frozen manifest lacks is
 rejected as `not_in_manifest`. Atlas `full_vts` authenticates the text
 from the row alone.
@@ -217,6 +219,8 @@ manifest `066fe4f1…c46b`. It wrote nothing.
 
 The 202,110 mapped rows occupy 202,110 distinct positions, and none is shared by
 two headwords. With the 160 rejected rows they account for all 202,270 positions.
-Every one of the 192,502 staging-located ВТС rows in the active generation is
-rewritten by these three files, so none keeps a wrong position. The corrected
+The import would insert 8,383 rows and update 61,639; 132,088 rows are already
+identical. Each of the 192,502 staging-located ВТС rows in the active generation
+shares its store key with a row these three files produce, so the import either
+updates it or finds it already correct, and none keeps a wrong position. The corrected
 rows reach readers only in a new Sources generation, published separately.

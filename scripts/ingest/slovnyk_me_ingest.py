@@ -420,16 +420,32 @@ def _staging_key(word: str, lookup: str, target: str) -> tuple[str | None, str]:
     return None, "key_mismatch"
 
 
+# SHA-256 of each dictionary's frozen full source-headword manifest, as its admission doc
+# binds it. A split or redownload job's own manifest is also a valid source-headword
+# manifest that numbers its part from 0, so only this record tells the full one apart.
+FROZEN_SOURCE_MANIFESTS = {
+    "vts": "066fe4f1455ada3fddea25d4975651c0e38f5c45baa5f2bf6ad5b5c7d814c46b",  # 2026-10-28-vts-acquisition.md
+}
+
+
 def _frozen_positions(manifest: Path, slug: str) -> tuple[dict[str, int], str]:
     """Return ({source headword: frozen position}, manifest SHA-256) for ``slug``'s full manifest.
 
     Positions follow the acquisition job's numbering: the first occurrence of each
-    headword, in manifest order. Anything but a source-headword manifest of ``slug``
-    refuses, because a staging row could not be placed in it.
+    headword, in manifest order. Anything but the frozen manifest of record for ``slug``
+    (``FROZEN_SOURCE_MANIFESTS``) refuses, because its positions are not the frozen ones.
     """
+    expected = FROZEN_SOURCE_MANIFESTS.get(slug)
+    if expected is None:
+        raise ValueError(f"no frozen manifest of record for {slug}: bind its SHA-256 in its admission doc "
+                         "and FROZEN_SOURCE_MANIFESTS before importing its staging")
     if not manifest.is_file():
         raise ValueError("frozen manifest unavailable")
     raw = manifest.read_bytes()
+    actual = hashlib.sha256(raw).hexdigest()
+    if actual != expected:
+        raise ValueError(f"--manifest SHA-256 {actual} is not the frozen {slug} manifest of record {expected}; "
+                         "a split or redownload job's own manifest numbers its part from 0")
     data = json.loads(raw)
     entries = data.get("entries") if isinstance(data, dict) else None
     if not isinstance(entries, list) or data.get("source_headwords") is not True or data.get("dictionary") != slug:
@@ -440,7 +456,7 @@ def _frozen_positions(manifest: Path, slug: str) -> tuple[dict[str, int], str]:
         if not isinstance(lemma, str) or not lemma.strip():
             raise ValueError("frozen manifest has an entry without a headword")
         positions.setdefault(lemma, len(positions))
-    return positions, hashlib.sha256(raw).hexdigest()
+    return positions, actual
 
 
 def read_staging(staging: Path, manifest: Path) -> tuple[list[dict], StagingImportReport]:
@@ -805,9 +821,10 @@ Related:
     parser.add_argument(
         "--manifest",
         type=Path,
-        help="Required with --staging: the dictionary's frozen full source-headword manifest JSON. Each row is "
-        "stored under its position there, found by its headword (a split job numbers its own part from 0); "
-        "rows whose headword it lacks are rejected as not_in_manifest. Default: none.",
+        help="Required with --staging: the dictionary's frozen full source-headword manifest JSON, whose SHA-256 "
+        "must equal its manifest of record (a split job's own manifest is refused). Each row is stored under its "
+        "position there, found by its headword; rows whose headword it lacks are rejected as not_in_manifest. "
+        "Default: none.",
     )
     parser.add_argument(
         "--words-file",
