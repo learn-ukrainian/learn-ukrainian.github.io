@@ -1,5 +1,5 @@
 built_with:
-  mcp_commit: c647fb3e5abed80a569a569106afbe6921941f46
+  mcp_commit: 8d8da18b5980cacd85840ee9e0d85f72d58b185b
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
   sources_db: 53c0532518608eb8a68ad5e273f9d5912281b61f7b55dadefae51a725d661622
@@ -409,9 +409,8 @@ texts:
     page: 97
     row_sha256: e71339b92159755481f5d6322242d4d1cbc9b8b1eea3c45234e041593ba8284c
     section_id: 47299
-  supports: 'States that adjectives formed with -ськ-, -цьк-, -зьк- from proper names are written in lowercase, matching Pravopys
-    2019 §153 (Київ, Наукова думка, 2019, с. 190–192: adjectives formed with -ськ- from geographic names and names of peoples,
-    e.g. Одеса — одеський, Львів — львівський, are written in lowercase). Cite for lowercase «київський» and «український».'
+  supports: States that adjectives formed with -ськ-, -цьк-, -зьк- from proper names are written in lowercase. Cite alongside
+    S-401 for lowercase «київський» and «український».
 - id: T-413
   quote: 'До речі… Слів із буквою ґ в українській мові не так і багато. Їх треба
 
@@ -622,7 +621,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: text/html
-    date: '2026-12-01'
+    date: '2026-12-02'
     final_url: https://www.youtube.com/watch?v=gNjHqjTW9WQ
     http_status: 200
   id: V-402
@@ -637,7 +636,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: text/html
-    date: '2026-12-01'
+    date: '2026-12-02'
     final_url: https://www.youtube.com/watch?v=dIrGVcqPwqM
     http_status: 200
   id: V-403
@@ -652,7 +651,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: text/html
-    date: '2026-12-01'
+    date: '2026-12-02'
     final_url: https://www.youtube.com/watch?v=UsJkbdsY2RA
     http_status: 200
   id: V-404
@@ -667,7 +666,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: text/html
-    date: '2026-12-01'
+    date: '2026-12-02'
     final_url: https://www.youtube.com/watch?v=1D-6MIw3OXY
     http_status: 200
   id: V-405
@@ -682,7 +681,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: text/html
-    date: '2026-12-01'
+    date: '2026-12-02'
     final_url: https://www.youtube.com/watch?v=QmBLieIuf6Q
     http_status: 200
   id: V-406
@@ -697,7 +696,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: text/html
-    date: '2026-12-01'
+    date: '2026-12-02'
     final_url: https://www.youtube.com/watch?v=u44eCjR2Oz8
     http_status: 200
   id: V-407
@@ -712,7 +711,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: text/html
-    date: '2026-12-01'
+    date: '2026-12-02'
     final_url: https://www.youtube.com/watch?v=haHRsFFZRQI
     http_status: 200
   id: V-408
@@ -727,7 +726,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: text/html
-    date: '2026-12-01'
+    date: '2026-12-02'
     final_url: https://www.youtube.com/watch?v=gVnclpSI0DU
     http_status: 200
   id: V-409
@@ -742,7 +741,7 @@ videos:
 - channel: Red Purple Ukrainian
   checked:
     content_type: text/html
-    date: '2026-12-01'
+    date: '2026-12-02'
     final_url: https://www.youtube.com/watch?v=2tEPOopp7-I
     http_status: 200
   id: V-410

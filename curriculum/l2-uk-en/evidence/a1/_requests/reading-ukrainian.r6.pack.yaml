@@ -105,9 +105,7 @@ texts:
     last_words: 'їх переважно з малої літери: Буг — бузький.'
   supports: >-
     States that adjectives formed with -ськ-, -цьк-, -зьк- from proper names are written in
-    lowercase, matching Pravopys 2019 §153 (Київ, Наукова думка, 2019, с. 190–192: adjectives
-    formed with -ськ- from geographic names and names of peoples, e.g. Одеса — одеський,
-    Львів — львівський, are written in lowercase). Cite for lowercase «київський» and «український».
+    lowercase. Cite alongside S-401 for lowercase «київський» and «український».
 - id: T-413
   source:
     table: textbooks

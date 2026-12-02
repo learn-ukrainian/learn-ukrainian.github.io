@@ -3,7 +3,7 @@ module: first-conversations
 level: a1
 sequence: 6
 slug: first-conversations
-version: '8.0'
+version: '9.0'
 title: Дуже приємно!
 subtitle: Purposeful first conversations and appropriate endings
 focus: Sustain a scaffolded 4-6-turn conversation with greetings, Добраніч, personal data, family and
@@ -38,6 +38,9 @@ changelog:
   every L3 a1/a2 scene and key so each option is uniquely determined (F-01); align L1-L3
   titles to describe each lesson job cleanly (F-04); recycle W-288, W-293, W-200, W-220,
   W-245 and W-259 across L1-L4 (F-05).'
+- '9.0 (2026-12-02): CLASS-FIRST F-3 sibling cleanup: remove the trailing open personal
+  performance prompt from scored L1 a2 order activity so L1 a2 stays a closed turn-ordering
+  check (personal exchange production remains in L2 a1 phrase-table and L4 recap).'
 arc_ref:
   level: a1
   position: 6
@@ -212,8 +215,7 @@ lessons:
     placement: workbook
     focus: Order acquired conversational turns to make a purposeful four-to-six-turn meeting,
       including a check-in reply with thanks (W-292). Several orders may be natural; bind each
-      scored sequence to a clear context and explain why the key fits, then perform a personal
-      version.
+      scored sequence to a clear context and explain why the key fits.
     targets:
     - W-238
     - W-236

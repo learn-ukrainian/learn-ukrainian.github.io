@@ -104,9 +104,10 @@
         "activities": {
           "inline": {
             "by_type": {
-              "match-up": 2
+              "match-up": 2,
+              "observe": 1
             },
-            "total": 2
+            "total": 3
           },
           "workbook": {
             "by_type": {
@@ -117,6 +118,7 @@
         },
         "distinct_types": [
           "match-up",
+          "observe",
           "quiz"
         ],
         "has_workbook": true,
@@ -147,10 +149,11 @@
         "group-sort",
         "image-to-letter",
         "match-up",
+        "observe",
         "order",
         "quiz"
       ],
-      "inline_activities": 6,
+      "inline_activities": 7,
       "largest_workbook_type": "group-sort",
       "largest_workbook_type_share": 0.3333333333333333,
       "longest_same_type_workbook_run": 1,
@@ -175,14 +178,14 @@
   "inputs": {
     "curriculum/l2-uk-en/evidence/a1/_words.yaml": "d918d3155c15d290e57204b5c6a80c3b575d8f3a55a538c176e213f6d39615e4",
     "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "8f8f8f97747901c54e029efd32fe6ca4e95b698a5893ea1d1c00decf597db92d",
-    "curriculum/l2-uk-en/evidence/a1/reading-ukrainian.yaml": "09875914673afaddafec5278173ed0ff5d64af51ca399e80e19f602e073aece0",
-    "curriculum/l2-uk-en/evidence/a1/reading-ukrainian.yaml.lock": "a282eec8a979238cea42a58912e571e2ef03b1782bd5a9b61c0cf2fcf6e41bed",
+    "curriculum/l2-uk-en/evidence/a1/reading-ukrainian.yaml": "9eb86eccc55f5e035d6ab7cb3faeda31ec9acb9086dc0b12b9ae643f6619bf41",
+    "curriculum/l2-uk-en/evidence/a1/reading-ukrainian.yaml.lock": "4076583bd75913c6d0f9c0def2ec746942a73ffb3f9c32d3222e596c5d9cc463",
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "ff1a22c4572d5a0b1668641c5c31c3e5e1fb63b899e7e6cde7a6a3a533a27457",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/reading-ukrainian.yaml": "108ad65a90ad732a66f25d3d9c47848918b9c6b1ce5cf3c6e370430794ade42d",
     "curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml": "7fff0950d868daf93fe15d89b0ff10dd7b4f8f4bea71ab45f76e415d8a275002",
     "curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml": "a2f811c293f9ff88d42153525b3e64a3c57e6f5463cf7db82cbd7b4acaa2187c",
-    "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "4963a81719a8629eb7da82710480814aa46de05b839fdf0de702fa30eb8b9c21",
+    "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "261ad7c5546bd08d6d61173195a6c8e19ba484413ee06c85ef750d1e2215ae4a",
     "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "02e6ad53a2daada878da69e13e25439cde479e84d2bd530baf9f2025e3a2163f",
     "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "9105166c81cd0f89c9e3b876b18e70439207799111de765964a3152764977f04",
     "docs/epics/fresh-build-a1-arc.md": "98fe11dfd67f439bd51f2f82183aa351ab5c6cfdb85006101da69865fbdb8454",
@@ -218,7 +221,7 @@
     {
       "code": "pending_promotion",
       "lesson": null,
-      "message": "evidence_ref.sha256 is 5e86982156972f7069624de270720d153070be96591469ab555458e565e88f29 and the provisional pack's sha256 is 09875914673afaddafec5278173ed0ff5d64af51ca399e80e19f602e073aece0; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
+      "message": "evidence_ref.sha256 is 5e86982156972f7069624de270720d153070be96591469ab555458e565e88f29 and the provisional pack's sha256 is 9eb86eccc55f5e035d6ab7cb3faeda31ec9acb9086dc0b12b9ae643f6619bf41; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
       "step": null
     },
     {
@@ -266,19 +269,31 @@
     {
       "code": "token_unresolved",
       "lesson": 5,
-      "message": "step s1 teach text quotes 'леся', 'тарас', 'шевченко', which resolve to no record of the level word store; a syllable or a sound is not a word, so a person confirms these (gate M3)",
+      "message": "step s1 teach text quotes 'леся', 'тарас', 'шевченко', 'франко', which resolve to no record of the level word store; a syllable or a sound is not a word, so a person confirms these (gate M3)",
       "step": "s1"
     },
     {
       "code": "token_unresolved",
       "lesson": 5,
-      "message": "step s2 teach text quotes 'леся', 'тарас', 'шевченко', which resolve to no record of the level word store; a syllable or a sound is not a word, so a person confirms these (gate M3)",
+      "message": "step s2 teach text quotes 'леся', 'тарас', 'шевченко', 'франко', which resolve to no record of the level word store; a syllable or a sound is not a word, so a person confirms these (gate M3)",
       "step": "s2"
     },
     {
       "code": "token_unresolved",
       "lesson": 5,
-      "message": "activity a2 focus quotes 'леся', 'тарас', 'шевченко', which resolve to no record of the level word store; a syllable or a sound is not a word, so a person confirms these (gate M3)",
+      "message": "step s3 teach text quotes 'тарас', 'шевченко', 'франко', 'леся', which resolve to no record of the level word store; a syllable or a sound is not a word, so a person confirms these (gate M3)",
+      "step": "s3"
+    },
+    {
+      "code": "token_unresolved",
+      "lesson": 5,
+      "message": "activity a2 focus quotes 'леся', 'тарас', 'шевченко', 'франко', which resolve to no record of the level word store; a syllable or a sound is not a word, so a person confirms these (gate M3)",
+      "step": null
+    },
+    {
+      "code": "token_unresolved",
+      "lesson": 5,
+      "message": "activity a3 focus quotes 'леся', 'тарас', 'шевченко', 'франко', which resolve to no record of the level word store; a syllable or a sound is not a word, so a person confirms these (gate M3)",
       "step": null
     },
     {
@@ -376,7 +391,7 @@
     {
       "code": "recap_task_quoted_ukrainian",
       "lesson": 6,
-      "message": "Quoted Ukrainian ['Г', 'ДЖ', 'ДЗ', 'Київ', 'Україна', 'Щ', 'дзвінок', 'жук', 'київський', 'українець', 'українка', 'український', 'щука', 'Ґ', 'ґудзик']: teacher metalanguage, not learner print or inventory evidence; review must confirm each form and construction is taught before this step",
+      "message": "Quoted Ukrainian ['Іван', 'Г', 'ДЖ', 'ДЗ', 'Київ', 'Леся', 'Тарас', 'Україна', 'Українка', 'Франко', 'Шевченко', 'Щ', 'дзвінок', 'жук', 'київський', 'українець', 'українка', 'український', 'щука', 'Ґ', 'ґудзик']: teacher metalanguage, not learner print or inventory evidence; review must confirm each form and construction is taught before this step",
       "step": "s1"
     },
     {
