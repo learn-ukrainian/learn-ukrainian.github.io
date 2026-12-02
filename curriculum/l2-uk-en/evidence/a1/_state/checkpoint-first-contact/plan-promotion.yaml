@@ -1,10 +1,10 @@
-attempt_id: a1-12-13527-checkpoint-first-contact-a2
+attempt_id: b1
 harness: claude
-manifest_sha256: 3add7d4c875fd6ace8fa9a304a792eea1c4035db059be33550c5eed80cce0f44
+manifest_sha256: 611a577c069aad59ac5a493fffdb5bb9abb9887a68f2f08b1418f765d889b151
 pack_sha256: 5c3eb847cd1cf1aabd10753a72cc345d3a5bb66953dffec7ffddd3ab21769b81
-promoted_at: '2026-12-02T01:06:40+00:00'
-promoted_plan_sha256: 82097401ebb61d7068c04078cd14420ad8892c34aebb8297558ffb54b21a4bd9
+promoted_at: '2026-12-02T14:22:29+00:00'
+promoted_plan_sha256: 7b94daf901d8d84af207c03227fc53ff914409493a683374daf37a055e70883d
 review_access: full
-reviewed_plan_sha256: 82097401ebb61d7068c04078cd14420ad8892c34aebb8297558ffb54b21a4bd9
+reviewed_plan_sha256: 7b94daf901d8d84af207c03227fc53ff914409493a683374daf37a055e70883d
 reviewer_family: anthropic
 reviewer_model: claude-opus-5-5

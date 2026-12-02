@@ -1,8 +1,8 @@
 access: full
-attempt_id: a1-12-13527-checkpoint-first-contact-a2
+attempt_id: b1
 harness: claude
-manifest_sha256: 3add7d4c875fd6ace8fa9a304a792eea1c4035db059be33550c5eed80cce0f44
+manifest_sha256: 611a577c069aad59ac5a493fffdb5bb9abb9887a68f2f08b1418f765d889b151
 reviewer_family: anthropic
 reviewer_model: claude-opus-5-5
-validated_at: '2026-12-02T01:06:14+00:00'
+validated_at: '2026-12-02T14:22:05+00:00'
 verdict: APPROVE

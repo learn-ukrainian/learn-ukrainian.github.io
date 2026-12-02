@@ -1,0 +1,67 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: takeover-a1-13527-p7
+  attempt_id: b1
+  manifest_sha256: 611a577c069aad59ac5a493fffdb5bb9abb9887a68f2f08b1418f765d889b151
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "2e1c0d7a047e294ad69d70406fedb503ea30bda0c557236b127eb2ba0f4df606"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-1
+  activities:
+  - F-2
+  evidence_fit: clean
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 1
+    activity: a2
+    quote: a printed name and occupation cue
+  dimension: learner_fit
+  severity: MINOR
+  claim: 'Position 3 (who-am-i lesson 1) taught the paired doctor labels «Я лікар»
+    and «Я лікарка» for every worked profile, and offered the student roles (W-226/W-227).
+    The checkpoint recycles only W-245 лікар, but its adult profiles include the female
+    name Ніна (W-091). The a2 occupation cue and the s2 registration turn therefore
+    have no recycled feminine occupation form. A writer may pair Ніна with лікар,
+    which breaks the gender-matched replies the learner practised, or may drop her
+    occupation. Add W-246 лікарка, which PULS lists as A1, and optionally the student
+    pair to the s1/s2 uses and recycled lists. Related check: sequencing.'
+  evidence:
+    receipt: rr-779efbdfa3e3e8dd1226
+  expected: лікарка (A1, іменник)
+- id: F-2
+  status: active
+  locations:
+  - lesson: 1
+    activity: a1
+    quote: Match worked greeting, thanks
+  dimension: activity
+  severity: MINOR
+  claim: 'Both workbook activities ask the learner only to recognise or choose: a1
+    is a match-up and a2 is a quiz. The module''s second objective is choosing register
+    and a suitable close. Before the s2 production task, the self-check never asks
+    the learner to find and fix a mismatched greeting or farewell, for example an
+    informal greeting to registration staff or an evening greeting in a morning cue.
+    The A1 activity schema allows error-correction, R-19 names find-and-fix as a model
+    type, and the corpus models this exact operation as etiquette editing (Avramenko
+    grade 11, chunk 11-klas-ukrajinska-mova-avramenko-2019_s0285). Replacing or supplementing
+    one recognition item with a register find-and-fix would vary the task operations
+    and test the skill the task scores.'
+  evidence:
+    receipt: rr-e02dc45d0cac88fc23c2
+  expected: у якому тексті порушено етикет? Б. Відредагуйте його.
