@@ -1,0 +1,47 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-13-13527-sounds
+  attempt_id: a1
+  manifest_sha256: 5c920baeee95b7ba64a5c6db673b62d34c906f30ccfe31907a3d111c99105bfe
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "cdf74471eb6069b733691fb0d648116607001c4fd4037fa9f2e2aa8eb02524b9"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities:
+  - F-1
+  evidence_fit: clean
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 4
+    activity: a3
+    quote: With V-105, V-107 and V-108 in a new order, choose which beat is stronger
+  dimension: activity
+  severity: MINOR
+  claim: The only scored stress practice uses the same three words (привіт, ранок,
+    вечір) whose strong beats s1 and a1 have just marked and tapped. Changing the
+    order turns the task into recall of known answers. It does not check the G-a1-014
+    skill of hearing the stressed syllable in a word not yet analysed. The pack already
+    binds other publisher recordings that the learner hears by ear, and these include
+    words stressed on a non-initial syllable, e.g. валі́за in V-130 (also дити́на
+    in V-126 and огіро́к in V-127). At least one by-ear item from these recordings
+    would let a3 test perception rather than memory, without new print or new inventory.
+    This finding also touches sizing, because the workbook stress set is thin.
+  evidence:
+    receipt: rr-b618752f6b2c7c2bf591
+  expected: валі́за
+  could_be_a_gate: 'no'

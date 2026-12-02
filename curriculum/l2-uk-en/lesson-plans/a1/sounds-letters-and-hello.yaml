@@ -3,7 +3,7 @@ module: sounds-letters-and-hello
 level: a1
 sequence: 2
 slug: sounds-letters-and-hello
-version: '22.0'
+version: '23.0'
 title: Привіт!
 subtitle: Useful spoken greetings, staged sound-letter links, stress and speech melody
 focus: Adult first encounters with English support, an alphabet overview, twelve acquired letters, greetings
@@ -54,6 +54,7 @@ changelog:
 - '21.0 (2026-12-01): Bind the textbook contour descriptions and distinguish the isolated vowel models
   from unstressed vowels in example words.'
 - '22.0 (2026-12-02): Use V-113 for listening-only farewell recognition and keep it out of the vocabulary deck.'
+- '23.0 (2026-12-02): Check stress on a listening example that the lesson has not already marked.'
 arc_ref:
   level: a1
   position: 2
@@ -809,6 +810,7 @@ lessons:
     - V-114
     - V-115
     - V-116
+    - V-130
     practice:
     - a3
     - a4
@@ -847,9 +849,11 @@ lessons:
     type: quiz
     placement: workbook
     focus: With V-105, V-107 and V-108 in a new order, choose which beat is stronger before revealing the
-      cue. Then choose the T-111-based pitch drawing for a new English scene and say ні with that contour. Feedback
-      explains why the drawing fits. Score the audible beat choices and visual contour matches. The learner
-      checks their own delivery by tracing the feedback drawing while repeating the word.
+      cue. Add a listening item using the suitcase example in V-130. Ask which beat is strongest before
+      showing any cue, then replay the recording and mark the second beat on a numbered diagram.
+      Keep this example by ear. Choose the T-111-based pitch drawing for a new English scene and say ні
+      with that contour. Feedback explains why the drawing fits. Score the audible beat choices and
+      visual contour matches. The learner checks their delivery by tracing the drawing and repeating the word.
     targets:
     - W-074
     - W-062
@@ -885,6 +889,8 @@ lessons:
     use: Dedicated spoken model for the courtesy response.
   - evidence: V-116
     use: Dedicated spoken model for the courtesy response.
+  - evidence: V-130
+    use: Replay the publisher's letter and example recording for an audio-only stress choice on the suitcase word.
   practice:
     vocabulary: core
     stress: []
