@@ -65,7 +65,7 @@ A1_SELECTION_VERSION = "atlas-a1-selection.v1"
 A1_SELECTION_SHA256 = "a74d6d4b07016c0bc8122c722f00c9f37cf0c1246ad774c52320da3c1f86d4eb"
 A1_SENSE_COMPANION = Path("registry/atlas/identity/a1-selection-senses.json")
 A1_SENSE_ALLOCATION_VERSION = "atlas-a1-selection-senses.v1"
-A1_SENSE_ALLOCATION_SHA256 = "0a0a46cfaa2ead17cfddcf4ac0e0e6e9956bcb2d73951016b5f8255006e412fb"
+A1_SENSE_ALLOCATION_SHA256 = "797a95e7caabcb3d78e7e99affc83314d4cd0728cd90a00b2f67cb4813746881"
 RANGE_VERSION = "word-card-range.v1"
 # CTO proper-name scope (#8977 / #8981, OO-38). Add learner names explicitly;
 # source CEFR evidence alone never expands this set.
@@ -328,8 +328,9 @@ def apply_a1_sense_companion(selection: dict, registry: dict, companion: dict) -
         allocated(isinstance(senses, list) and bool(senses))
         senses_by_card[card_id] = []
         for order, sense in enumerate(senses, 1):
-            foundation.fields(sense, ("sense_id", "locator", "snapshot_id", "row_sha256"))
-            allocated(foundation.hex_digest(sense["row_sha256"]))
+            foundation.fields(sense, ("sense_id", "locator", "snapshot_id", "row_sha256"), ("label_hold",))
+            allocated(foundation.hex_digest(sense["row_sha256"])
+                      and ("label_hold" not in sense or sense["label_hold"] == "ulif_source_label_case_error"))
             senses_by_card[card_id].append({"sense_id": sense["sense_id"], "order": order, "state": "active"})
             evidence = {**sense, "card_id": card_id, "source_id": "ulif", "source_sense_key": sense["locator"]}
             events.append({"event_id": f"ie_{next_event:04d}", "kind": "sense_mint", "cards": [card_id],
@@ -1113,16 +1114,24 @@ def a1_sense_inventory(inputs: Inputs, entry: dict, builder: Builder, ledger: Le
         ledger.field(card_id, "sense_label", "held", reason)
         return {"status": "held", "reason": reason}
     need(len(added) == len(witnesses), "A1 sense allocation differs from its checked ULIF source")
-    proven = []
+    proven, held_labels = [], []
     for sense, (witness, text) in zip(added, witnesses, strict=True):
         sense_id = sense["sense_id"]
         event = inputs.sense_events[sense_id]
         need(all(event[key] == value for key, value in witness.items()),
              "A1 sense allocation differs from its checked ULIF source")
-        builder.add("sense", sense_id, "sense_label", text, src.norm_v1(text), "ulif", witness["snapshot_id"],
-                    witness["locator"], src.EXTRACTION["ulif_entry"])
-        proven.append({"sense_id": sense_id, "source_id": "ulif", **witness})
-    ledger.field(card_id, "sense_label", "asserted", senses=len(added))
+        proof = {"sense_id": sense_id, "source_id": "ulif", **witness}
+        if label_hold := event.get("label_hold"):
+            proof["label_hold"] = label_hold
+            held_labels.append(label_hold)
+            ledger.hold(card_id, "sense_label", label_hold, sense_id=sense_id, locator=witness["locator"])
+        else:
+            builder.add("sense", sense_id, "sense_label", text, src.norm_v1(text), "ulif", witness["snapshot_id"],
+                        witness["locator"], src.EXTRACTION["ulif_entry"])
+        proven.append(proof)
+    all_labels_held = len(held_labels) == len(added)
+    ledger.field(card_id, "sense_label", "held" if all_labels_held else "asserted",
+                 held_labels[0] if all_labels_held else None, senses=len(added))
     return {"status": "allocated", "witnesses": proven}
 
 
