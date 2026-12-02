@@ -3,7 +3,7 @@ module: introduction-to-ukrainian
 level: a1
 sequence: 1
 slug: introduction-to-ukrainian
-version: '2.0'
+version: '3.0'
 title: Українська мова
 subtitle: An English orientation to the language and your own study routine
 focus: Language identity, a brief literary milestone, use in Ukraine and historical diaspora examples, the alphabet as an overview,
@@ -12,7 +12,7 @@ focus: Language identity, a brief literary milestone, use in Ukraine and histori
 objectives:
 - Recognise Ukrainian as a language in its own right, in the Slavic group of the Indo-European family.
 - Distinguish a milestone of the literary language from the origin of the spoken language.
-- Identify Ukraine as a place where Ukrainian is used and recognise historical documentation of its use in the diaspora.
+- Identify Ukrainian as the state language of Ukraine and recognise historical documentation of its use in the diaspora.
 - Name a practical outcome of this A1 course that matters to the learner.
 - Distinguish listening and speaking from reading and writing, and choose a balanced personal learning routine.
 connects_to:
@@ -24,6 +24,8 @@ changelog:
   no acquired inventory.'
 - '2.0 (2026-12-02): Set out the course outcomes, date the diaspora evidence and make lesson 2 a worked study-routine
   lesson that closes with the personal recap task.'
+- '3.0 (2026-12-02): Source the state-language status, apply the four study skills to everyday situations and make
+  the recap success criteria the self-check.'
 arc_ref:
   level: a1
   position: 1
@@ -48,8 +50,9 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Ukrainian is a Slavic language in the Indo-European family and is used in Ukraine. A study published in 1964
-      documented Ukrainian in the United States and Canada (T-003).
+    teach: Ukrainian is a Slavic language in the Indo-European family (T-001). Article 10 of Ukraine's Constitution
+      identifies Ukrainian as the state language of Ukraine (T-006). A study published in 1964 documented Ukrainian
+      in the United States and Canada (T-003).
     introduces:
       letters: &id001 []
       grammar: &id002 []
@@ -60,6 +63,7 @@ lessons:
     evidence:
     - T-001
     - T-003
+    - T-006
     practice:
     - a1
     needs: []
@@ -84,6 +88,8 @@ lessons:
     teach: The alphabet has 33 letters. Hearing and saying sounds differ from seeing and writing letters. Preview
       three outcomes from the A1 arc in English. Learners will greet someone, introduce themselves and take part
       in a short everyday exchange. Have the learner choose the outcome that fits the reason they identified in a1.
+      After the alphabet preview, use X-001 for a reflection on why letters help with a practical task such as finding
+      the name of a stop on a sign.
     introduces:
       letters: *id001
       grammar: *id002
@@ -129,13 +135,12 @@ lessons:
   - id: a4
     type: match-up
     placement: workbook
-    focus: 'Pair English descriptions of observable study actions with listening, speaking, reading or writing:
-      hearing a recorded voice, saying a phrase aloud, decoding visible letters, and writing a label. Use text descriptions
-      rather than new Cyrillic; the descriptions identify operations, not generic phrases. State a reason for each
-      pair. Adapt the reflection of X-001 rather than its school setting.'
+    focus: Pair English descriptions of adult situations with listening, speaking, reading or writing. Include finding
+      the time in a colleague's voice message, returning a neighbour's greeting face to face, finding your stop on a station
+      sign, and adding a name by hand to a photo card. In feedback, explain what the person receives or produces and whether
+      it is sound or print. Use the English situations as written prompts.
     targets: []
     learner_reads: []
-    model: X-001
   videos:
   - evidence: V-001
     use: 'Lesson 1, step s3, activity a3: optional whole-video listening input and alphabet overview. Sound and
@@ -192,7 +197,7 @@ lessons:
         or situation that matters to you, such as speaking with a colleague or reading a familiar label.
       instruction_en: Write or say your plan in English. Choose a personal goal from the course preview, a time you
         can use, one listening or speaking action and one reading or writing action. Explain how each action helps
-        your goal. Use the worked routine and the checklist to improve your plan before you finish.
+        your goal. Compare it with the worked routine. Use the three success criteria below to check and improve your plan.
       response_mode: spoken_or_written
       success_criteria_en:
       - The goal refers to a real situation chosen by the learner.
