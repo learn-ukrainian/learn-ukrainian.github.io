@@ -1,0 +1,47 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-13-13527-cont-02
+  attempt_id: b9
+  manifest_sha256: e93c7693a249bd08206bb96fcf4bcd3d995bf40bef3c8884b240a324a52e5cf2
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "9c4d6755eaeb60846ffa5cba77dbb9089bb09fdbcf811c0bcde79c115b188fda"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities: clean
+  evidence_fit:
+  - F-01
+  standard_and_ulp: clean
+findings:
+- id: F-01
+  status: active
+  locations:
+  - lesson: 4
+    step: s1
+    quote: Use the statement, question and exclamation descriptions (T-111)
+  dimension: evidence_use
+  severity: MINOR
+  claim: 'The plan correctly uses T-111 as an unscored preview of sentence-level contour
+    descriptions (search_text 8-klas-ukrmova-zabolotnyi-2025_s0047 gives the rules
+    for розповідне/питальне/окличне речення). The pack record''s ''supports'' field
+    is stale: it still says T-111 grounds ''three newly drawn pitch diagrams for the
+    familiar one-word reply''. Changelog 25.0/26.0 withdrew that, and the source describes
+    whole sentences, not a one-word reply. The writer receives the pack record, so
+    the stale note could lead to pitch diagrams on a single word, which neither the
+    plan nor the source supports. The fix is in the evidence pack (rewrite T-111 ''supports''
+    to match the plan''s descriptive preview); the plan wording needs no change.'
+  evidence:
+    receipt: rr-3b176dd114762355303d
+  expected: В усному мовленні в кінці розповідного речення тон понижуємо.
+  could_be_a_gate: 'no'
