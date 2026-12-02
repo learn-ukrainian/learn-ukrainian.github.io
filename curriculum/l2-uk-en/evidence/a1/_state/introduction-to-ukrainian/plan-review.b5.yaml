@@ -1,0 +1,106 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-13-13527-cont-01
+  attempt_id: b5
+  manifest_sha256: 72c193351c492e493b12b134d8b5e22c4fcdfa6135e39e1dd2748645b299b158
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "70d284d1c6f3ed4c0d35f0b197a69d467c2ef4480ab23497bc05ec3e5631accd"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing:
+  - F-02
+  sizing: clean
+  inventory: clean
+  activities:
+  - F-01
+  evidence_fit:
+  - F-03
+  standard_and_ulp: clean
+findings:
+- id: F-01
+  status: active
+  locations:
+  - field: objectives
+    quote: Recognise Ukrainian as a language in its own right, in the Slavic group
+      of the Indo-European family.
+  - field: objectives
+    quote: Identify Ukrainian as the state language of Ukraine and recognise historical
+      documentation of its use in the diaspora.
+  dimension: job
+  severity: MAJOR
+  claim: Two of the five module objectives have no practice or feedback anywhere in
+    the module. These are language identity (Slavic group, Indo-European family; T-001)
+    and state-language status plus diaspora documentation (T-006, T-003). All three
+    facts are taught in lesson 1 step s1, but that step's only practice is a1, and
+    a1 tests only which course outcome fits a goal. Lesson 1's job line does not mention
+    these facts either. The plan's rationale says facts are not turned into a history
+    examination, yet a2 does test the 1798 fact, so the rule is applied unevenly.
+    The non-negotiable rule calls for aligned practice with feedback. The fix is one
+    short English recognition item, for example in a1 or a new closed quiz, that checks
+    the identity and state-language points with explained feedback. This also touches
+    title_describes_job, because lesson 1's job omits the content of s1.
+  evidence:
+    receipt: rr-4dd86d05aeba18f0b36d
+  could_be_a_gate: yes — check that each module objective maps to at least one activity
+    focus through the steps that teach it
+- id: F-02
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: Learners will greet someone, introduce themselves and take part in a short
+      everyday exchange.
+  - lesson: 2
+    step: s2
+    quote: Choose a personal goal from the course preview
+  dimension: plan_defect
+  severity: MAJOR
+  claim: 'The course preview in lesson 1 s1 lists only oral outcomes: greet someone,
+    introduce yourself, take part in a short exchange. Lesson 2 builds the routine
+    on a reading goal that the preview never offered (''recognise a familiar printed
+    label''). The recap then requires a goal ''from the course preview'' plus a written-language
+    action ''connected to the goal''. A learner who obeys the instruction can only
+    pick an oral goal and must then tie a reading or writing action to it with no
+    model for doing so. The recap''s own example, ''reading a familiar label'', is
+    not in the preview, which shows the conflict. The preview also misstates what
+    A1 delivers: the arc assigns supported writing from position 2 and real-world
+    reading. The source the plan cites already separates hearing and saying sounds
+    from seeing and writing letters. The fix is to add at least one written-language
+    outcome to the s1 preview (for example, recognising a familiar sign or label,
+    or writing your name). Do this so a1, the lesson 2 worked routine and the recap
+    criteria all draw on the same outcome set.'
+  evidence:
+    receipt: rr-fc19efbc5ea58d67d2be
+  expected: Звуки ми чуємо й вимовляємо, а букви бачимо й пишемо
+  could_be_a_gate: 'no'
+- id: F-03
+  status: active
+  locations:
+  - lesson: 1
+    step: s2
+    quote: T-002 dates the beginning of the modern Ukrainian literary language to
+      Kotliarevskyi's 1798 publication.
+  dimension: evidence_use
+  severity: MINOR
+  claim: T-002 dates 1798 as 'початок нової української літературної мови' (the new
+    literary language). In the same chunk (uni-ukrmova-prof-haluzynska-2006_s0009),
+    the source names Shevchenko as founder of the 'сучасної' (contemporary) literary
+    language. The plan renders 'нової' as 'modern', both here and in the objective.
+    That merges two stages the cited source keeps apart. A learner may later meet
+    the standard account that names Shevchenko as founder of the modern standard and
+    see a contradiction. The step should say 'new literary language' and could add
+    'the start of the modern tradition'. It should not say that 1798 began the modern
+    standard as such.
+  evidence:
+    receipt: rr-d886de5ac683a4e17fa6
+  expected: Основоположником сучасної української літературної мови вважають Тараса
+  could_be_a_gate: 'no'
