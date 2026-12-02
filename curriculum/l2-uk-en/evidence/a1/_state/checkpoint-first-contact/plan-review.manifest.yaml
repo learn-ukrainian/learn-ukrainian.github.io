@@ -25,7 +25,7 @@ inputs:
     sha256: 67c954aa3491c0af045a710275691be3eb2f07f86e734c78345bc6dd1d5c7314
   plan:
     path: curriculum/l2-uk-en/lesson-plans/a1/checkpoint-first-contact.yaml
-    sha256: 735bad7675c68ba8a9310d3ea01f6c95b86f94aa47c7e8d7d529df9c5b983ed0
+    sha256: 82097401ebb61d7068c04078cd14420ad8892c34aebb8297558ffb54b21a4bd9
   requirements:
     path: docs/epics/fresh-build-requirements.md
     sha256: fbbe55990264441591b3158adb928621da26bf726c620729bcddd4f6b17ed67f
@@ -34,7 +34,7 @@ inputs:
     sha256: e695ef74a9ee5af4c8c5af38d3afa6e1071177a9cfaf0e82988d85160abc272c
   validate_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/checkpoint-first-contact/plan-validate.report.json
-    sha256: e5889bc0ac2e293891fa66dc94c568c7ef00feae4142bb10e36940b3d6fcfb7b
+    sha256: 65ea21e772ce732b821d09c5a7ed6944ff738a22c544f3091c6d2dd4a328a05d
   words:
     path: curriculum/l2-uk-en/evidence/a1/_words.yaml
     sha256: d918d3155c15d290e57204b5c6a80c3b575d8f3a55a538c176e213f6d39615e4

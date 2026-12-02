@@ -3,7 +3,7 @@ module: first-conversations
 level: a1
 sequence: 6
 slug: first-conversations
-version: '9.0'
+version: '10.0'
 title: Дуже приємно!
 subtitle: Purposeful first conversations and appropriate endings
 focus: Sustain a scaffolded 4-6-turn conversation with greetings, Добраніч, personal data, family and
@@ -41,6 +41,10 @@ changelog:
 - '9.0 (2026-12-02): CLASS-FIRST F-3 sibling cleanup: remove the trailing open personal
   performance prompt from scored L1 a2 order activity so L1 a2 stays a closed turn-ordering
   check (personal exchange production remains in L2 a1 phrase-table and L4 recap).'
+- '10.0 (2026-12-02): Repair Contract 1 REVISE findings F-1 and F-2: add acquired transfer vowel
+  tokens (W-296 via V-507, W-074 and W-226, avoiding word endings per T-501) to L1 a1 group-sort
+  so it tests discrimination beyond the four taught examples (F-1), and populate L1
+  practice.stress with W-202, W-206, W-074 and W-226 (F-2).'
 arc_ref:
   level: a1
   position: 6
@@ -198,17 +202,23 @@ lessons:
   - id: a1
     type: group-sort
     placement: inline
-    focus: Listen to V-503 through V-505 (or use the T-501 stress cues if playback is unavailable)
-      and sort the four highlighted vowel occurrences—stressed «е» in «день», unstressed «е» in
-      «сестра», unstressed first «и» in «дитина» and stressed second «и» in «дитина»—into clear
-      stressed vowels versus approximated unstressed vowels (T-501), so syllable count cannot give
-      away the key. Explain each vowel's pronunciation tendency in the key while keeping spelling
-      unchanged. After the check, hear the name question and rehearse a reply opening from the
-      model card. Rehearse the exchange from the same card if playback is unavailable.
+    focus: Listen to V-503 through V-505 and V-507 (or use the T-501 stress cues if playback is
+      unavailable) and sort highlighted non-final vowel occurrences into clear stressed vowels
+      versus approximated unstressed vowels (T-501), combining the worked items—stressed «е» in
+      «день», unstressed «е» in «сестра», unstressed first «и» and stressed second «и» in
+      «дитина»—with acquired transfer items not labelled in s1—unstressed first «е» and stressed
+      second «е» in «мене» (V-507, W-296), unstressed «и» in «привіт» (W-074) and stressed «е» in
+      «студент» (W-226), avoiding word endings per T-501 so neither recall nor syllable count
+      gives away the key. Explain each vowel's pronunciation tendency in the key while keeping
+      spelling unchanged. After the check, hear the name question and rehearse a reply opening
+      from the model card. Rehearse the exchange from the same card if playback is unavailable.
     targets:
     - W-076
     - W-206
     - W-202
+    - W-296
+    - W-074
+    - W-226
     learner_reads: []
   - id: a2
     type: order
@@ -232,7 +242,11 @@ lessons:
     use: Listen for familiar greetings, then practise a first meeting with the worked dialogue.
   practice:
     vocabulary: core
-    stress: []
+    stress:
+    - W-202
+    - W-206
+    - W-074
+    - W-226
     patterns:
     - a2
 - n: 2

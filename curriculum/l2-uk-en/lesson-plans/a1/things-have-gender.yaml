@@ -3,7 +3,7 @@ module: things-have-gender
 level: a1
 sequence: 8
 slug: things-have-gender
-version: '7.0'
+version: '8.0'
 title: Рід іменників
 subtitle: Familiar belongings, noun gender and the complete singular possessive set
 focus: Identify familiar belongings using noun gender and the complete singular possessive set, including
@@ -37,6 +37,12 @@ changelog:
   W-248) with shared nouns across owners and shared owners across genders; add neuter W-248 and
   shared-noun owner contrast to L2 a3; explicitly note in L2 s1 that W-241 and W-204 both mean
   book and are both feminine.'
+- '8.0 (2026-12-02): Address Contract 1 MINOR findings F-1..F-4: recycle position-4 family/pet
+  nouns (W-081, W-101, W-206, W-202, W-203) in L2 and L5 to connect position-4 chunks to
+  explicit agreement (F-1); specify 2-4 per-item options in L3 a2 fill-in (F-2); remove
+  possessive-pronoun record S-701 from L1 noun-gender G-a1-027 while keeping S-701 on L2/L3
+  possessive steps (F-3); separate keyed placement from free personalized relabelling in L5
+  recap and add W-232/W-278 forms to L5 T-702 learner_reads (F-4).'
 arc_ref:
   level: a1
   position: 8
@@ -64,7 +70,6 @@ lessons:
         settle the gender rather than the physical object.
       evidence:
       - T-701
-      - S-701
     vocabulary:
       core:
       - lemma: книжка
@@ -135,7 +140,6 @@ lessons:
     evidence: &id003
     - T-701
     - T-704
-    - S-701
     - V-701
     practice:
     - a1
@@ -260,6 +264,11 @@ lessons:
       recycled:
       - W-010
       - W-011
+      - W-081
+      - W-101
+      - W-206
+      - W-202
+      - W-203
       - W-204
       - W-207
       - W-251
@@ -269,14 +278,16 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Use the public matrix in T-702 and word-store forms to teach all masculine, feminine and neuter
-      singular forms of the acquired my and your possessives. Keep the owner fixed while changing the
-      table, lamp or bed noun, then keep the noun fixed and change owner. Use a textbook, a book and a
-      stack of paper as the next practice set. Explicitly explain in one sentence that both «книга»
-      (W-241) and «книжка» (W-204 from lesson 1) mean "book" and are both feminine singular nouns,
-      whereas «підручник» (W-252) is a course textbook; give the textbook a recognisable course
-      cover and the book a different cover. Link each new label to its illustration before showing
-      the complete possessive label. Keep the labels singular.
+    teach: Bridge from the position-4 family and pet chunks («мій тато», «мій кіт», «моя мама»,
+      «моя сестра», «твоя дитина»—noting feminine «дитина» as proof that grammatical class belongs
+      to the noun) to the full masculine, feminine and neuter singular forms of the acquired my and
+      your possessives using the public matrix in T-702 and word-store forms. Keep the owner fixed
+      while changing the table, lamp or bed noun, then keep the noun fixed and change owner. Use a
+      textbook, a book and a stack of paper as the next practice set. Explicitly explain in one
+      sentence that both «книга» (W-241) and «книжка» (W-204 from lesson 1) mean "book" and are
+      both feminine singular nouns, whereas «підручник» (W-252) is a course textbook; give the
+      textbook a recognisable course cover and the book a different cover. Link each new label to
+      its illustration before showing the complete possessive label. Keep the labels singular.
     introduces:
       letters: *id004
       grammar: &id005
@@ -293,6 +304,11 @@ lessons:
       vocabulary:
       - W-010
       - W-011
+      - W-081
+      - W-101
+      - W-206
+      - W-202
+      - W-203
       - W-204
       - W-207
       - W-251
@@ -320,6 +336,11 @@ lessons:
       - W-249
       - W-010
       - W-011
+      - W-081
+      - W-101
+      - W-206
+      - W-202
+      - W-203
       - W-204
       - W-207
       - W-251
@@ -338,12 +359,18 @@ lessons:
   - id: a1
     type: phrase-table
     placement: inline
-    focus: Build singular labels by choosing an owner and a source-verified noun. The table presents all
-      three gender forms of the two possessive records; choose a label, say it and change one feature
-      at a time.
+    focus: Build singular labels by choosing an owner and a source-verified noun, starting from a
+      recycled position-4 family or pet noun (мама, тато, сестра, дитина, кіт) and moving to the
+      belonging nouns. The table presents all three gender forms of the two possessive records;
+      choose a label, say it and change one feature at a time.
     targets:
     - W-010
     - W-011
+    - W-081
+    - W-101
+    - W-206
+    - W-202
+    - W-203
     - W-225
     - W-224
     - W-248
@@ -584,14 +611,16 @@ lessons:
   - id: a2
     type: fill-in
     placement: workbook
-    focus: Fill in the agreeing singular possessive form from the option bank (all masculine,
-      feminine and neuter forms of наш, ваш and їхній) for each owner-and-object prompt across all
-      three singular genders — masculine (backpack, laptop, desktop computer, dictionary), feminine
-      (pen, book) and neuter (window W-251, bed W-248). Reuse the same noun across different owners
-      and the same owner across different noun genders so neither noun alone nor owner alone gives
-      away the key, forcing explicit gender-agreement decisions for наш/наша/наше, ваш/ваша/ваше
-      and їхній/їхня/їхнє. Bind every form to its word record and explain the owner and noun gender
-      in the key.
+    focus: Fill in the agreeing singular possessive form by selecting from 2-4 store-generated
+      options per item drawn from the nine-form pool (masculine, feminine and neuter forms of наш,
+      ваш and їхній; never show all nine options at once) for each owner-and-object prompt across
+      all three singular genders — masculine (backpack, laptop, desktop computer, dictionary),
+      feminine (pen, book) and neuter (window W-251, bed W-248) — including at least one item
+      where the learner replaces a mismatched possessive label on an owner card using 2-4 closed
+      options. Reuse the same noun across different owners and the same owner across different
+      noun genders so neither noun alone nor owner alone gives away the key, forcing explicit
+      gender-agreement decisions for наш/наша/наше, ваш/ваша/ваше and їхній/їхня/їхнє. Bind every
+      form to its word record and explain the owner and noun gender in the key.
     targets:
     - W-013
     - W-014
@@ -965,6 +994,11 @@ lessons:
       - W-256
       - W-228
       - W-254
+      - W-081
+      - W-101
+      - W-206
+      - W-202
+      - W-203
   steps:
   - id: s1
     kind: recap
@@ -1006,6 +1040,11 @@ lessons:
       - W-256
       - W-228
       - W-254
+      - W-081
+      - W-101
+      - W-206
+      - W-202
+      - W-203
     evidence:
     - T-701
     - T-702
@@ -1016,21 +1055,25 @@ lessons:
     task:
       id: our-shared-space-task
       action: personalize
-      context_en: You and other adults share a work or study space. Pick three cards from the familiar
-        classroom, desk and home objects and assign the items to yourself, another person or a group.
-      instruction_en: Use the worked label cards to place pictured items by their owners. Check the
-        placements against the owner key. Create your own spoken or written labels for selected singular
-        belongings. Change an owner and a noun, then adapt the labels. Include a his or her label and
-        an agreeing possessive label. Compare both to the worked labels to explain what changes with
-        the noun’s gender.
+      context_en: You and other adults (or family members from the recycled owner cards) share a
+        work or study space. You first sort worked item cards back to their shown owners, then
+        pick three familiar classroom, desk or home objects to relabel for yourself, another
+        person or a group.
+      instruction_en: 'Phase 1 (keyed placement): read the worked label cards, place each pictured
+        item with its shown owner, and check those placements against the owner key. Phase 2
+        (personalized relabelling): pick three familiar singular belongings, assign them to
+        yourself, another person (such as a named owner or recycled family card) or a group, and
+        create your own spoken or written labels. Change an owner and a noun, then adapt the
+        labels. Include at least one his or her label and at least one agreeing possessive label.
+        Compare both to the worked labels to explain what changes with the noun’s gender.'
       response_mode: spoken_or_written
       success_criteria_en:
-      - The noun labels identify the intended familiar objects.
-      - The possessive meaning identifies the intended owner.
+      - Phase 1 placements match the pictured items to the owners shown on the worked key.
+      - The Phase 2 noun labels identify the intended familiar objects.
+      - The Phase 2 possessive meaning identifies the intended owner.
       - Agreeing possessives match the possessed singular noun’s sourced gender.
       - His and her keep their form when the noun gender changes.
-      - The labels place the familiar objects with the owners shown on the key.
-      - The changed owner and noun lead to a newly chosen label rather than a copied model.
+      - Changing an owner and a noun produces a newly adapted label rather than a copied model.
       learner_reads:
       - ref: T-702
         words:
@@ -1049,6 +1092,8 @@ lessons:
         - їхній
         - їхня
         - їхнє
+        - його
+        - її
   consolidation: []
   activities: []
   videos:
