@@ -1,0 +1,3595 @@
+{
+  "schema_version": "atlas-word-card-judgments.v1",
+  "judgments": [
+    {
+      "card_id": "wc_0133n45abd7p",
+      "field": "english_gloss",
+      "candidate_set_sha256": "859861098d9fe9901feefcaa6632b5c782390320a9c6fda985d005c2816688ac",
+      "evidence_sha256": "c75ddbc6d88f11fb98e8ae6c2a88bafff1e34b0c81c5ee64e7e254762807eb36",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_91d4a1360c096c2832723368",
+          "expected_text": "sour"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_01xyq71mcrcy",
+      "field": "english_gloss",
+      "candidate_set_sha256": "342c81abcf8fca97f954ba81a1172901f580585d0b34bcfd627c88d6af7e6c1b",
+      "evidence_sha256": "0d2ed93c112ddb01939e0b0ab6df666e36e799d9e41cc1980602c06bd8df1556",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_bd690157a297336cf8bbc122",
+          "expected_text": "brother"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_01xyq71mcrcy",
+      "field": "examples",
+      "candidate_set_sha256": "c25ef97951459a3ff8d33830eec6314af0debf046d0449f64cf47dcc125ae869",
+      "evidence_sha256": "08a36b35b56073e2ba8f4ddef4166e999a06e6022b03818c34d70bed20b1fab2",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_2afcc8dd1c7bd24e73f5d089",
+          "expected_text": "Брат із сестрою малювали.",
+          "sense_id": "ws_mfqkfxqmge7r"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_02jam7k0br5x",
+      "field": "english_gloss",
+      "candidate_set_sha256": "c8a32964a9dd6b68457729f4c68fcd95823cb5822eaa83d48e79a501dec84b48",
+      "evidence_sha256": "46a5f0e928eb632e85ad94bb9e010516bbeb27b10efcccff7bd6cfa93d626e79",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_55e32f6f38b8c2049f4ee3d2",
+          "expected_text": "coat of arms"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_08svjhdbe0fq",
+      "field": "english_gloss",
+      "candidate_set_sha256": "ab6725aa7b3559d8351527e4b7b0d8844c316ab0ff9d72d5de69558060bbaf15",
+      "evidence_sha256": "85a93a55d4511edd097d1d3f6a7bdf416d65914c6ca014f38b1cba64a234b6a7",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_bd7f65ca540128346c302ed8",
+          "expected_text": "yet"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_08svjhdbe0fq",
+      "field": "examples",
+      "candidate_set_sha256": "208cd2f6cdb8f88c9481d782f69973e6d1fc6185cf47779afdc621372495e76e",
+      "evidence_sha256": "37e1c9e40a27ad3bc449b946cb2ae92706baaa16e7638c6926b57484b8768020",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_62120b26147a55e8a97f2e4c",
+          "expected_text": "Такого він ще не бачив.",
+          "sense_id": "ws_5743402e32kj"
+        },
+        {
+          "candidate_id": "wcc_acd8172f5ffb114a1e3a7643",
+          "expected_text": "Я тебе ще з осені чекаю!",
+          "sense_id": "ws_2keh7gh0jeny"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_0jxmzmqps2kx",
+      "field": "english_gloss",
+      "candidate_set_sha256": "068eb4bcb60fe3ef4964730df036e7e736f9786e6026bb6f8d2690181be21b6a",
+      "evidence_sha256": "d208f4ea028e55759af4f89cf696069ba5f082edea5c7725cbbe78fe8cdb9129",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_0d6a8d1da479f706d6e70b09",
+          "expected_text": "billion"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_0qkwey5d2v9j",
+      "field": "english_gloss",
+      "candidate_set_sha256": "9a80bf14ac85a5f37fb4f406bf0d85a6b1697b1f300c39ecf55b8567c44fef59",
+      "evidence_sha256": "f38086b4b35dbe8727a59b733294fb963be995532ee05a1895349e2ab9ac5599",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_070f7ddd25273535857673bf",
+          "expected_text": "Winter"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_11stp8sq75ka",
+      "field": "english_gloss",
+      "candidate_set_sha256": "661a1979b09804310187e593dc781cda6ec592950364efd9d07638795ba016f7",
+      "evidence_sha256": "4be3606ca30abafa9d4703e4863af8ffe1c64d9ec1a8d4687e2b1e88d7f42226",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_39fa3a5e828dffe7cf3a66ba",
+          "expected_text": "Son"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_11stp8sq75ka",
+      "field": "examples",
+      "candidate_set_sha256": "f64df54a9c16a070c90f632d819fcca8cd3dd7d95f728b04f729822c8d40196d",
+      "evidence_sha256": "a11ae5ed67d14f07ab4b198542237c5b67e14749010218909eaec58e50529da6",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_623b35ca49c5f211b0dc0b3f",
+          "expected_text": "Сини були герої.",
+          "sense_id": "ws_synb33ts1x1b"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_16se443s25m6",
+      "field": "examples",
+      "candidate_set_sha256": "9c865673a6a785b21acf38e66e8d6db14c5b9d0361b73353180b4ed23490ccfb",
+      "evidence_sha256": "bd129b35defbb71d76cec3b21cc405298f2e6ca69e44b7c5543ff73920289690",
+      "decision": "abstain",
+      "choices": []
+    },
+    {
+      "card_id": "wc_1nf7n6beqbnw",
+      "field": "english_gloss",
+      "candidate_set_sha256": "cbb697cf9cd5b4bf1c78790824f69799208c200b4c00b7e951149c5d5ac6edef",
+      "evidence_sha256": "05dfffb370ec41580fa27f90c84ca31ea7ec17a1a290541558282a4a1ccef594",
+      "decision": "abstain",
+      "choices": []
+    },
+    {
+      "card_id": "wc_1p5p4tstj3d3",
+      "field": "english_gloss",
+      "candidate_set_sha256": "f54684903d5ab8216f1cd16763e2bf0ab497319c6c17abdfa035e6b7ef7113ae",
+      "evidence_sha256": "25048745aa8355edec57f3749aceb66a269c7ed78feb89e21cdb08fecc79348a",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_571bb0b25e2096af774e4749",
+          "expected_text": "Rice"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_21cbx08fthn0",
+      "field": "english_gloss",
+      "candidate_set_sha256": "36853eeed8711d621f6da2014654accedb22fd3399a94b285f3dacd5cb45484d",
+      "evidence_sha256": "bb16cab6c8724ab06ac9e2d68ac665ea086103ee36307a005613842b2252d28d",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_086d156dd4e8149a5f5e77f1",
+          "expected_text": "give"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_22htgem6q79s",
+      "field": "english_gloss",
+      "candidate_set_sha256": "8d208eaa2f0ec5c08c10fcecd7138fa2c04fec07e2d41e35b8b10b0026bcfbb1",
+      "evidence_sha256": "f11689b4fa52f1ae70861848f28b624494a841cc14c19417aaab41d797c3ab09",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_902ba2cf7d29467ed1520919",
+          "expected_text": "Night"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_22htgem6q79s",
+      "field": "examples",
+      "candidate_set_sha256": "0f0850ce3f5b29fd3e1f09f15f4ee639cc5521e68089d20d82561f4e05b37d17",
+      "evidence_sha256": "facd1bec00a604bf31aa97c0adbc23a3207b3f4b35638f7fefca49098c71b085",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_310a1d7367d637642539651a",
+          "expected_text": "Це були дивні ночі.",
+          "sense_id": "ws_503hzfaf6n9e"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_2bms3z5tgfap",
+      "field": "english_gloss",
+      "candidate_set_sha256": "8997acaddd4ef06d8f5f9d82840f833e6d0c0fceee81826a66706183c6b2d777",
+      "evidence_sha256": "5d1912bf9516976eb747cc6428ba997a4ed7174deeff492b0f3bdc8c98393f1f",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_91c50ff5eedcc3d00b1c3332",
+          "expected_text": "baby"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_2eay37bkxw5j",
+      "field": "english_gloss",
+      "candidate_set_sha256": "23d3c0e4323395c8a2ab29caf4b68566c2f8a881b9bdbc2a057ea8cce4f60aa6",
+      "evidence_sha256": "1f95abb6646a758da63b581e0ba133dd09e4f222b8e5d51b51836a70ad8e1b50",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_a1599b08ec88f8c9033607cc",
+          "expected_text": "oak"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_2pz4fz2mf1ye",
+      "field": "english_gloss",
+      "candidate_set_sha256": "9d68911f1dde50d4e4a973a5a8493078cbebfcda2006f441f604993905f23d76",
+      "evidence_sha256": "3f719241e82b09998a0aeb215ab87d5a5d7fac100c7cf96e01001e642a9f7031",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_c263dccb945e8f1c28f7c08a",
+          "expected_text": "Bread"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_2pz4fz2mf1ye",
+      "field": "examples",
+      "candidate_set_sha256": "6927b1d64abb76c21a7b7790e21079f4ab384b880db31f4cdba77b1baedd65c6",
+      "evidence_sha256": "b028ffb5f266174c08daaf8d5d5886984570a4c27f34c59f98d60c667865015b",
+      "decision": "abstain",
+      "choices": []
+    },
+    {
+      "card_id": "wc_2q6j2kfsx9nh",
+      "field": "english_gloss",
+      "candidate_set_sha256": "c61298571759a1708e930953ef62d27568f8ed97ffc561a88ccbcb60d1a60c84",
+      "evidence_sha256": "61bfa1e8986ac1a8f22f07f2d45cc7250832a41dea0cccfaf7c0f12919237647",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_8840afc930b9d9c48c88973b",
+          "expected_text": "be"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_2qm4y2v41d81",
+      "field": "english_gloss",
+      "candidate_set_sha256": "4b35cf31ed0f5cec915cf22d4e3a12fd37fa5f4624eba363d8d4d3f1d69c1b66",
+      "evidence_sha256": "e72ad623736fc8c054ce2dc44326dfcc80ab11b653c19fece28424557a10ddba",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_17b482008bffacd6f7013f97",
+          "expected_text": "You"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_2qm4y2v41d81",
+      "field": "examples",
+      "candidate_set_sha256": "8e2ec588e8bea1d29dfbbcd2292760da96a8f86ac05a5688317c0c8b2fcf5a5e",
+      "evidence_sha256": "f54f1a4e0ab8dc8c02acf4afb97bcfd0124644a3eed1eb364309b87106153be0",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_4444a991d74174f4fd33dfdd",
+          "expected_text": "Ти побачиш багато малюнків, букв, текстів.",
+          "sense_id": "ws_w2rj8jd2rm6p"
+        },
+        {
+          "candidate_id": "wcc_197409e775f44fadefb79e50",
+          "expected_text": "Які уроки тобі подобаються?",
+          "sense_id": "ws_w2rj8jd2rm6p"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_2yhq1s90qd3x",
+      "field": "english_gloss",
+      "candidate_set_sha256": "50a81c869c8b49c36219aa8bad9063869da97a10677fc4675aad74c4b2fa998d",
+      "evidence_sha256": "5a1ebcab1bd22a73e935acfb87b0b85a69a6758f16304d26e0343c1c26841bea",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_f5d11a55b666fde85b9126c7",
+          "expected_text": "what"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_33qv20nmgm94",
+      "field": "english_gloss",
+      "candidate_set_sha256": "c34c3fe6803b7c47fa315170e3713150f1f1afd7dbfe2840e17fe1c980dff506",
+      "evidence_sha256": "06a19fb77707ccc2e686262b950875c1f98fc2da2cdcab0c6dae3ae1ed591cd3",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_c8b37dda3be3158581188662",
+          "expected_text": "who"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_33qv20nmgm94",
+      "field": "examples",
+      "candidate_set_sha256": "d04668560d93c4b396b10ebfcfb9bcfd2ddb625d7c3d722cb51291bf57579af1",
+      "evidence_sha256": "9de713de4b86d5ffb8a6a46a37a17cba6746e5809688886f5a74e21064a889bd",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_480a8fafdbb3b8aca1d5abc8",
+          "expected_text": "Хто тобі сподобався більше?",
+          "sense_id": "ws_byas06qy605q"
+        },
+        {
+          "candidate_id": "wcc_827b304b8857caf213b2185f",
+          "expected_text": "Ким ти є в театрі?",
+          "sense_id": "ws_byas06qy605q"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_3n0n401kcgyz",
+      "field": "english_gloss",
+      "candidate_set_sha256": "6b741453acf8b8aafd53c8f355b082260bc75960d42337aff80f2e18c5a58743",
+      "evidence_sha256": "bd9cfcd227021e3ed5a9123bfd937aa39615d4d15c89c79e3495d7b37450bf28",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_812a13f536cfecd8bcddf989",
+          "expected_text": "Day"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_3n0n401kcgyz",
+      "field": "examples",
+      "candidate_set_sha256": "fa4598d1584bf73cac553fab0e9d7bf6a5f79ccdc6380961820b79e025db2951",
+      "evidence_sha256": "d1595a522925a03d98fd1535292604f3d05c04fc0548ea224b37a7170f18a821",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_13026ffffe54e615b8736fcd",
+          "expected_text": "Додому хлопчик повернувся о третій годині дня.",
+          "sense_id": "ws_cs4j2dbwdg3d"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_43c2p3mmv5jh",
+      "field": "english_gloss",
+      "candidate_set_sha256": "ebf426202fdda025047b6b9c3355d1b219912f2f0a74b8fee15f20aa16ebe9e7",
+      "evidence_sha256": "3a2f10ef1eb9c9ddab918254cc6b2588aa4aecb0b7c42eb465820f6fd32fd321",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_07f985280e42dc0bbbc09a6f",
+          "expected_text": "braid"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_444tyr4bp2q8",
+      "field": "english_gloss",
+      "candidate_set_sha256": "1ede7c01d6e09c6b7291c26c9b945bbedb7537c34ef30dbf28d444089429aa47",
+      "evidence_sha256": "662ee5bde0abb43763f780dbcb70e0dc8e1ed3add7fb039705b89006192b2439",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_4a1922ccaa2aa72ea487ba43",
+          "expected_text": "already"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_4653n4fkgz2n",
+      "field": "english_gloss",
+      "candidate_set_sha256": "7c485841f85146c61933205bbe0894aa362236e53fb32d061404c76da3cbb0d3",
+      "evidence_sha256": "12f5be8de18068f4711527f3dde8f135e87bed7062b11449789fbf213d4c455d",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_b3373515b9d5f24f8f98e19e",
+          "expected_text": "how"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_4m61x36fvpyg",
+      "field": "english_gloss",
+      "candidate_set_sha256": "91d75fd42c87764a15b847ef987abc4eda18febc6d4f6d59b3372bee8b8d326c",
+      "evidence_sha256": "90cde8835542e9cb56db73db044fbb0584d6b5d95212402dbf90977b25eb4359",
+      "decision": "abstain",
+      "choices": []
+    },
+    {
+      "card_id": "wc_4m61x36fvpyg",
+      "field": "examples",
+      "candidate_set_sha256": "fe9c5e648e83016c265b0c84265b316976655dd1a6d34a75700198ce5fd4fe74",
+      "evidence_sha256": "8decbd0893963a92b6a79d1f22ae8a854ba7272db0ea445e6e9295092cbdb214",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_db02ba1be0de9a0876a23c89",
+          "expected_text": "Якою є історія твоєї школи?",
+          "sense_id": "ws_yw1aqb3br3fz"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_4q9w3j4e77gt",
+      "field": "english_gloss",
+      "candidate_set_sha256": "60cbb4b0dd797f1c2e40394380ff2bdcd2cbe0c1dd23da5382fcea21edd71cd8",
+      "evidence_sha256": "8351c23643f1d671eefb3ee1306eaecddb349c169faee543ba4cc563901c6f25",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_20653683333d3de9af376f67",
+          "expected_text": "love"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_4q9w3j4e77gt",
+      "field": "examples",
+      "candidate_set_sha256": "7e32f78336cce233640cf59f4d680ec708de4c0e684d2637c1c5a15f91112513",
+      "evidence_sha256": "9867b47a1721be0f93b09d8554936e94251bedc277e940af509d4de7dccbf580",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_da1f376bf5424b1ceabc4782",
+          "expected_text": "Люблю вас всіх!",
+          "sense_id": "ws_fa15kxayn8zt"
+        },
+        {
+          "candidate_id": "wcc_c045a54be84b5a035ec41b08",
+          "expected_text": "Ти любиш\nїсти борщ?",
+          "sense_id": "ws_rckst3bfp0pg"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_51cntm76qtsc",
+      "field": "english_gloss",
+      "candidate_set_sha256": "474c80ec1f8678ae293c39d819d1a16c061023230a2ec359cb0b9a06872e215b",
+      "evidence_sha256": "1d1b325cb9ff2494b872239e7f9406c466218692ad40c97adcbe8980ab758f39",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_3150c13a9084970d75122990",
+          "expected_text": "thank"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_51dxc9zjfy9y",
+      "field": "english_gloss",
+      "candidate_set_sha256": "9c068f687a1b4d032effbb50ca92c453f5d97e6dd88c7988e5e8f9b0bb416f72",
+      "evidence_sha256": "4900b90b6d7ab2980bf46d5f763d608d620619f5df3d96f9a6f073e687671b27",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_90875ad7a0267d167efffbb8",
+          "expected_text": "High boot"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_5aj7xj8rxgbs",
+      "field": "english_gloss",
+      "candidate_set_sha256": "2cd9df74eb3f87b0736e7136a94c591708e4b917fca1371b6d3552a79f216a18",
+      "evidence_sha256": "997ed0fc608b732d60f015b018c5e8f5e85e1ef4a8f8f08b456386ac9f08925e",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_cf79ad084fa291826b69afa1",
+          "expected_text": "backpack"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_5c349pzzgarg",
+      "field": "english_gloss",
+      "candidate_set_sha256": "45ccf04a8cb541973396a5e8bb02460ebf3d3e8259cab1de3c0fa47dd463c7aa",
+      "evidence_sha256": "522de35ea5b58ea3e44702d1623bec3eaded63a65a776d0bd6a5917735d51282",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_b81ead481483c199630aa642",
+          "expected_text": "Where"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_5rny178g4z4b",
+      "field": "english_gloss",
+      "candidate_set_sha256": "0274fc02a8e838de11177f03e9a391b16477577794f10c105184ccd757bbada6",
+      "evidence_sha256": "b5892117abff16bff207c5ae95bae8c4207c6c42d4db903aa52662e8c0ef9fdf",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_48258d646e0211e90a5b38ce",
+          "expected_text": "Sister"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_5rny178g4z4b",
+      "field": "examples",
+      "candidate_set_sha256": "8d9baf6f9fefeeeada6b5a403a6167bf4ba84c5dcb982907b8eb2ed7a1ba24b1",
+      "evidence_sha256": "4980540c0f33169f5f1ecf4923157bb48c52e95a8ba3eb17fef130379092db0c",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_9680e11621e21cd67cbb2c0a",
+          "expected_text": "Брат із сестрою малювали.",
+          "sense_id": "ws_dy644rdevc12"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_5s6jgcn5qp8n",
+      "field": "english_gloss",
+      "candidate_set_sha256": "1e17760835e1111ee4b40abd250ea1d9b260b5fcca990dff6f689614d72604e5",
+      "evidence_sha256": "5ed6d1e640e4fe51207c4c2987e342433b8ed3dd2b0721a4268e273fe3870266",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_6f66b7c9f4c19102a25c0afb",
+          "expected_text": "near"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_5x2f1333rs8a",
+      "field": "english_gloss",
+      "candidate_set_sha256": "e782dd5502efb7357a9434ab88426f78cf91057ba8083813134c71765816d620",
+      "evidence_sha256": "2e2f35104a5eb046ae15b75216e46679ab03bc5a7c1e416936fba68d8644d18d",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_716012020abbcd32e37f7c2a",
+          "expected_text": "Meeting"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_63hk85yd0b50",
+      "field": "english_gloss",
+      "candidate_set_sha256": "67d29691c51c1510b1e9f98242f4b049b6fd550453fc520e52395bd243fbdba2",
+      "evidence_sha256": "6ca247b248f5966c7529105153e47d8b85da1f96d7e4d78aad1a64e87e75368a",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_4e584931b4880eed77b7ad9b",
+          "expected_text": "Here"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_63rhtjgq3btb",
+      "field": "english_gloss",
+      "candidate_set_sha256": "b896690fed4d93be7e4f9a026401caaf48977c18afad9d9ec2f5b5154c199ad4",
+      "evidence_sha256": "539cb4273c6b1cd942e37ff0cde26868edaac88909b97286093e3604966bfc37",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_b0b61416fa36b3137c61d71d",
+          "expected_text": "stork"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_6m9dycc5sme0",
+      "field": "english_gloss",
+      "candidate_set_sha256": "8144d5c514852ef86b3b15d0fdfc07166b34cefc758834e055c2bfbd3114176d",
+      "evidence_sha256": "101cb22b58f36211576bdecdd0246345a288b60f3fb674ec349f20f70a930c21",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_f29fa666fb9ed9842a63b7a0",
+          "expected_text": "Yurt"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_6zctbdgkh9dj",
+      "field": "english_gloss",
+      "candidate_set_sha256": "ea063f338288a58bbad843679dcda1c2eead4f854881ef76e86726e86ac0c157",
+      "evidence_sha256": "508e4d77c96ba61a45999045db1732f59d6b9626e6321d1f8e9de4a080800441",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_274e0501d8ab363323d0f128",
+          "expected_text": "pit"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_71q9a3zrbfbm",
+      "field": "english_gloss",
+      "candidate_set_sha256": "50b5884ce9d765bd0d783c830eb8e52a0f492c4430a8f53ba53feba26238b3f1",
+      "evidence_sha256": "0271307be364111e26510b04b647612acf18453a8a6ae44f91951650a5ccc0a6",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_31ac3d4f8f59312d3979e7e3",
+          "expected_text": "at"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_74jjcax3mr8a",
+      "field": "english_gloss",
+      "candidate_set_sha256": "d3f4855375cd9ccad6ceeeb4da9be7e21eb2c714bb57dc039f78aa369828df0d",
+      "evidence_sha256": "9d207354891a65b7dab0271aae297d163fd0d3ee420ce4eab1155d21e7648794",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_46747288b205c6fbcad200c8",
+          "expected_text": "maple"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_75hgxg6s9p6f",
+      "field": "english_gloss",
+      "candidate_set_sha256": "7dc64e1af0ab2209675d4508692f2955b57bd63f04476b549fb2a91588f3d536",
+      "evidence_sha256": "947c86a1a454cffb4126b104ebbde93177983a9472639ad18d374810766f9c96",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_a833d9743d0e278900f92afd",
+          "expected_text": "Repetition"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_76vs7kdw5jmm",
+      "field": "english_gloss",
+      "candidate_set_sha256": "b88be26992b37563211ca9651b54490b1feb680d5efb92528d47ec1947eb26f6",
+      "evidence_sha256": "6e1c8fcabc323bec3277e16d4b8da3fdad5b28f01bb3dcbde84529563aa6b25f",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_096df65a8bf4ad98dda469a6",
+          "expected_text": "Child"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_76vs7kdw5jmm",
+      "field": "examples",
+      "candidate_set_sha256": "b590b48389fa622304c6bfd25a8d5cd9bd3e8927f02f4a46e4ebdf5c9bd9e90e",
+      "evidence_sha256": "ef1ce93fd2cf67ece8b69007062ada3811aada57216c35fd3acda6096f83a2ec",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_7d036cd32ab78c5f32f5aea3",
+          "expected_text": "Дитина плакала.",
+          "sense_id": "ws_vb2rh55a8yhf"
+        },
+        {
+          "candidate_id": "wcc_f164bb338763b6133519a4f9",
+          "expected_text": "Знаєш, скільком дітям я допоміг?",
+          "sense_id": "ws_vb2rh55a8yhf"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_7c1dqf8tc980",
+      "field": "english_gloss",
+      "candidate_set_sha256": "fedc84745632ad49bc485c88eff7a6a7d9267664cef93112a7af6c2ca3b9bd7b",
+      "evidence_sha256": "c5eb7275fcf1cd991c6e9e9b3be410883f5a7fd1abd208813bec08504f683eca",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_40cba301c552838836bbcaf8",
+          "expected_text": "for"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_7je4p6gv77tg",
+      "field": "english_gloss",
+      "candidate_set_sha256": "0a6f4a05b448a5aeadb74c1104c15c647e33844fac19df2b7148f32aa93aa2f4",
+      "evidence_sha256": "f9d502a879e114404b0ce8c815664e6794085ee5d611a0a4a94d34594d3c27e4",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_52bd5a08711f47fcb9d6582e",
+          "expected_text": "book"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_7je4p6gv77tg",
+      "field": "examples",
+      "candidate_set_sha256": "e1ae413852e8700ce2ccb45fad8b48987121d4bf4aff08e04a65b00f1f067435",
+      "evidence_sha256": "e7abd6a65e5f9509f1264ed72c40cbfd2de7e35c4bd6daad02bf583821e50cd1",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_dd31252fc930e56123e13892",
+          "expected_text": "Які книжки я люблю читати?",
+          "sense_id": "ws_mtdf847xe0b2"
+        },
+        {
+          "candidate_id": "wcc_260c8c33f71d2e77c28a9ba0",
+          "expected_text": "Дідусь купив мені книжку.",
+          "sense_id": "ws_mtdf847xe0b2"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_7tz2fj0jds88",
+      "field": "english_gloss",
+      "candidate_set_sha256": "10dc8d8a0d857d5309e0affaefa44ba2c882c540b6d2c4da7176c1735b4262d5",
+      "evidence_sha256": "9cce0985df653d66e5567cc140b1aa8a7b2ec2becbd3bd8559fb57a7eeeb53df",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_a4e0582adf0ad5929f595490",
+          "expected_text": "morning"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_7w96j5krtk57",
+      "field": "english_gloss",
+      "candidate_set_sha256": "ab720529f4be2eaad6ead589033afb80eb1e0f29fcea4f45fdb3462eacaebf8d",
+      "evidence_sha256": "31439e2520929abd28e6230db9728f0a3d65529472af8edbdbc5ed39e2e4e233",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_c811fa07e56a78f420468a0d",
+          "expected_text": "greet"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_7x7524cbthbk",
+      "field": "english_gloss",
+      "candidate_set_sha256": "a3092e774c32e32edd37f26afdc466a0ef39404ae7e8918cccc78d14059e2912",
+      "evidence_sha256": "6c595c35bb7ecd16afdfde4554e0a1aeeb4c5b0c6d30d965dd63cac0da500397",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_2476129ff704a3ac87571801",
+          "expected_text": "dictionary"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_80w8202kdfmp",
+      "field": "english_gloss",
+      "candidate_set_sha256": "8492b2a90ea2791d2b073e53d6bd74d1275603d6614520359a125944390c4981",
+      "evidence_sha256": "fb4e1b0e54c268d1a7bbf3222fd3719b52e17c72a3d8a6592daf0eb22cd8f3ad",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_d4b886b6de4f0c66c8c4b233",
+          "expected_text": "Notebook"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_80w8202kdfmp",
+      "field": "examples",
+      "candidate_set_sha256": "be56f4ee716b1c6e4c395a723196f7ce9bba40b536ae9b5da9341fd9c927c213",
+      "evidence_sha256": "44012828d4d6b5c2c69f527c80062125bebcae6ff6c65b068502127bacfbf26e",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_d9f9119af5bc09a3b5ae851f",
+          "expected_text": "Намалюй у зошиті.",
+          "sense_id": "ws_b02bq7jmx65r"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_82twc1q4ht7f",
+      "field": "english_gloss",
+      "candidate_set_sha256": "8234d658064609fab6d11a57622c11052a2946930840769cb89f4782953aad03",
+      "evidence_sha256": "82e1edf999cfc309802397199ea23bb9af0281d81f0291cae2c27cbf6efe20e3",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_4417aa00fad8e9b2d88028ae",
+          "expected_text": "through"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_88d5ezdcf7vr",
+      "field": "english_gloss",
+      "candidate_set_sha256": "7d6c56c41813f3deaf15d65d75c436d0fb128589bde0adbe3897c8c375d9f36e",
+      "evidence_sha256": "ba0753a3670e5f5b597531f0108354a709986a87af132fdf169047353f1b9fcb",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_d244e97535e89b0131d69ed3",
+          "expected_text": "Jam"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_8hsn1p78p71x",
+      "field": "english_gloss",
+      "candidate_set_sha256": "754519c7145296432e258f43e5abc030cc80bbda1d035de2adf1d4752b79d045",
+      "evidence_sha256": "7d22e202247c6c6f4d7dc3e6b4b6f2c0563ab304c2ef8d69f66a1ddde3c228e7",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_14c156565335f0be294ecc77",
+          "expected_text": "bell"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_96dghrwzk254",
+      "field": "english_gloss",
+      "candidate_set_sha256": "6f20169e8028e13f20e510086a1b769cd378c71326664146ea3c1900ba9af17b",
+      "evidence_sha256": "0357e67c50c4290d7e6e72667ff73619902ddd6dfd82def27d737316efc44e72",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_9f454eb2a66279fe4bf23a14",
+          "expected_text": "they"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_9cv96acr1frj",
+      "field": "english_gloss",
+      "candidate_set_sha256": "dc63ca3d8ba08bc99afe85af29a038d785e0c11fe2c8822069a81aba6ea3e9bc",
+      "evidence_sha256": "1be7cfbbda9fe78d0620a834b53dc91088833bc823be767d7b43e1cb96970e9b",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_a5ff3e1bc1ec57b6a25fc77d",
+          "expected_text": "Chair"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_9cv96acr1frj",
+      "field": "examples",
+      "candidate_set_sha256": "49e9ca859771fb76ba727b7659248b22caf67bc8556dddd44f51f21ab6dd6293",
+      "evidence_sha256": "027c52f0a1237b1a4d7252f1b53a238f506f9e579edf7ddb0ef6d6dff5406c5c",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_d35dcdab056593f360a38b09",
+          "expected_text": "Ні стола, ні стільця не було.",
+          "sense_id": "ws_9bwacnh6cd6z"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_9dxss4qn8h3d",
+      "field": "english_gloss",
+      "candidate_set_sha256": "189458a10d95a73e667583aa414f4ff26e7314b74a592d9bb93ca71dd9b41254",
+      "evidence_sha256": "15d00283dc860742e5e9682ea7032d1b0b4a951d0c7bec2a1126ea540fbe55f6",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_c7cbd3c582ad1f79d8f747c3",
+          "expected_text": "lamp"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_9fhkdaedphth",
+      "field": "english_gloss",
+      "candidate_set_sha256": "5e540abf149bca95cf0148e8b1ebc045caa45dcd7f2e0da61ab09f387a0d0b75",
+      "evidence_sha256": "9119aa138aaa4ca52fe21e39a9acf03c82bcd44ee905c3282bf0eaeb5fc82de4",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_cb55a8fb4952f9d185fb982d",
+          "expected_text": "telephone"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_9fhkdaedphth",
+      "field": "examples",
+      "candidate_set_sha256": "9a97bd00f746f4a6556f41c7a064601513d06853b48e8681a82145a79d142b26",
+      "evidence_sha256": "24d6b7f89599bf9f55ae6409be31a8dcf6d0d89562fd1c0d8ffdb047471743c7",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_d3ddd6ded03d491e933377bd",
+          "expected_text": "Скажи номер\nтелефону.",
+          "sense_id": "ws_wffve5hxqs6v"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_9hjj9v32w391",
+      "field": "english_gloss",
+      "candidate_set_sha256": "caa393e1c598bcc1bcb4b0a3ad0b881c7bd55fb887cc4527ec4a277b3624097c",
+      "evidence_sha256": "bc769af64665e7b06fa3045f90af7eb5b8455229ddae648ce487778a4b477cc6",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_cac7979832388837d98ccdc0",
+          "expected_text": "Cat"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_9qm42jg3ewwa",
+      "field": "english_gloss",
+      "candidate_set_sha256": "bcd06dfe3d39ab833e817ecf05e41d7ab50e48a1e9fb184d51d665281ddc5c5e",
+      "evidence_sha256": "7c222fc463aa7d7b0311c9b684915fe684f629c291723607a8490e9eb3b3f52b",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_a65ed6a6987a5376077d8a01",
+          "expected_text": "in"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_9sx49mn7gh14",
+      "field": "english_gloss",
+      "candidate_set_sha256": "a53d6955ca9738258e740d28b26fdc81f90689be87643910438b9c6c64d5f4a4",
+      "evidence_sha256": "815273dc4163b7a05195a247a3b7eac0a2baa1f58431fc99b8534f2e1c20bb23",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_69bdfa2704ce6ecb52e0e9ba",
+          "expected_text": "tea"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_9sx49mn7gh14",
+      "field": "examples",
+      "candidate_set_sha256": "0b34f5b17e6f90b6f6c50ba104955f1530cb37e6b6305ef206486c9a1f3d5332",
+      "evidence_sha256": "2fbd71f87f14fa7f8204b6df4733d582d722d230f3c993b7ffa97b4cd24e55a8",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_595fbf483358ab7d2fc372e0",
+          "expected_text": "Ти приготував чай?",
+          "sense_id": "ws_wwqf7yd6mfsg"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_a6x3pvdcka7r",
+      "field": "english_gloss",
+      "candidate_set_sha256": "e24cde39255f660f51c09c4a6838e3e490dc6ac34c9b9bef1b5e1d3dd94f1512",
+      "evidence_sha256": "b30512e98e5c3c3de3bf12052094a7db4525b4b97f0c57e6ba715503192307db",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_7cd1665e8c31a377f9d1c164",
+          "expected_text": "fence made out of vines and branches; wattle"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_adye2qsgz27s",
+      "field": "english_gloss",
+      "candidate_set_sha256": "4cb142809ea77401c91fa689ccad510bf92d70ff0ca373148856998c9404d12a",
+      "evidence_sha256": "d0dbfa1638256bed67a43c20f741d7b4c0fd7fd279f5be85309cff579cc253ac",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_772ccd473087ffa75d074bca",
+          "expected_text": "For"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_ap31z5gc2j5z",
+      "field": "english_gloss",
+      "candidate_set_sha256": "c6b973094359220f8d94a0da468bbfe0a2669067935174202046887fbf670f68",
+      "evidence_sha256": "30da50c92e6ce0d34124fba265d99cb6bb8c4e28ed04f09f29426bacf5f826de",
+      "decision": "abstain",
+      "choices": []
+    },
+    {
+      "card_id": "wc_az8qj61kayfk",
+      "field": "english_gloss",
+      "candidate_set_sha256": "f1a68aea0faf06c65182340b88c102602acabcebda31a5510acbc4f9a6e3efa0",
+      "evidence_sha256": "a0a1477c5b0d5191b7c3eb443188a343781b6053877d661ed3ced1faa40b8178",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_f3132e0187116e751e9aed91",
+          "expected_text": "flag"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_bn25dzcyp6px",
+      "field": "english_gloss",
+      "candidate_set_sha256": "6b8f3753bc0cdaf8a0b9b1fc4ca02316c207ffb2d093b74a54cf6f0392e693d9",
+      "evidence_sha256": "97cc37789626c28113dad0f7f8ff6b10c50d9ef120781ab585fcb0cf6f55f195",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_8c6228b1a671996a103f9da3",
+          "expected_text": "exactly"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_btgc8qjcgezd",
+      "field": "english_gloss",
+      "candidate_set_sha256": "4dbc0ff08a287cd240222a234fc105d543338136b6f09beea64cf1403db91f5e",
+      "evidence_sha256": "6828a730315de2e0fe77ffd9cd165da631c0edab719519010f5971a51fa0f022",
+      "decision": "abstain",
+      "choices": []
+    },
+    {
+      "card_id": "wc_c1vmktebvgsd",
+      "field": "english_gloss",
+      "candidate_set_sha256": "e42b50d0dae4e4b3de3788e1cdb3247b4b18cc6d1ff0cd6e52f987b2d7899c0d",
+      "evidence_sha256": "2d305c67db2372b8d1e501fb449108f28ad030e06d5d3a2bc7b5ab8518fc25b4",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_05140dec09bbdf1619c71cbd",
+          "expected_text": "she"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_c1vmktebvgsd",
+      "field": "examples",
+      "candidate_set_sha256": "cb3d581973659f545622a6a15fec2e68cd64bd9a075ad188f4249e3b71fbbb56",
+      "evidence_sha256": "6a0369669ced43814f8b163037b98460635cd40e181a2db0d8b5a8524d6daa96",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_bac09cc12f6795315cf6f920",
+          "expected_text": "Ні, не казатиме вона казку!",
+          "sense_id": "ws_n7bm5yxhv7zy"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_c2wqq0y4tdf3",
+      "field": "examples",
+      "candidate_set_sha256": "8db737d6959de62b6ec8cf7d29cbcf0c55013ee20b4a0db6f2b5ddd4309b239a",
+      "evidence_sha256": "3094752ae6c12b1434e2626fab3f7c00dc0a2e42cb2f91555b27d3c5c269c5e8",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_dba051e6272a112060ed3bb8",
+          "expected_text": "Мій тато завжди\nдопомагає мені в цьому.",
+          "sense_id": "ws_5vrr7t7yeadd"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_cahfacc2r044",
+      "field": "english_gloss",
+      "candidate_set_sha256": "0020ee2f6d9bb9a194438354ccfc7b59b8000b43ac8c2f7ca7aaa879a0415567",
+      "evidence_sha256": "6d762b8caa0cf8775c774275c27187f5428e5254a8e9f6b6b108e03062e4f018",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_608c6c1b749c2e6ef55003ec",
+          "expected_text": "drink"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_cahfacc2r044",
+      "field": "examples",
+      "candidate_set_sha256": "3ea0ec54c57f5271f0d80def03fba7a8e1f7fd7b9e3ad6fd67703fb57305bc33",
+      "evidence_sha256": "3e2af591bec41fd4f8fb6c662fb715e13ce8ef65082524e14cbccbe1b126be3d",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_dd49159812cee041df5b6847",
+          "expected_text": "Пий, пий іще!",
+          "sense_id": "ws_n6z6wmyzpa24"
+        },
+        {
+          "candidate_id": "wcc_b0bc4069bece52553dd5e168",
+          "expected_text": "Не пийте!",
+          "sense_id": "ws_n6z6wmyzpa24"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_cb293gm63402",
+      "field": "english_gloss",
+      "candidate_set_sha256": "fa9c280228911e69a72c50c3b48f41b4aa37dd5e90f06d448f5d5c446486c3f8",
+      "evidence_sha256": "8730ca57fe0f951b0625c07b27b7f64ed2b39b3c81f7ed9af46b335ae02a36ad",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_d9e6f0e57b06b37f87260795",
+          "expected_text": "dulcimer"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_ccskdp7tg7fr",
+      "field": "english_gloss",
+      "candidate_set_sha256": "5bb3f76c16ce105ccddde14143b32f31d83f19964797a07672178c5f999df069",
+      "evidence_sha256": "86a09a48fd32ea28619059199ee85d4434d79db73e2f7476ab0bceb875c2b996",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_b74899c89a12eefb3e393615",
+          "expected_text": "Food"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_ccskdp7tg7fr",
+      "field": "examples",
+      "candidate_set_sha256": "d2815afee1637eca83ad7b011af73a2521a8965b5105c33759c8d943da7bc723",
+      "evidence_sha256": "8b58f212a07adef59f396d16b6f5599ec141ffa4f3506444120588a6779214a9",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_f45c4a93c936a28d9b5c1ed9",
+          "expected_text": "Від живої природи людина отримує їжу.",
+          "sense_id": "ws_f23m3dr6fwfr"
+        },
+        {
+          "candidate_id": "wcc_830930bfd9d86201f5086456",
+          "expected_text": "Океани дають нам їжу.",
+          "sense_id": "ws_f23m3dr6fwfr"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_cg1z7vxwe7ts",
+      "field": "english_gloss",
+      "candidate_set_sha256": "e741fcb24bc545fd3671ea033485f1b966c8c426108abdd1e6b1a3a18eb001bb",
+      "evidence_sha256": "3aec84221d12a2e4037e4abe415210f25eaa616427969c0586993046da84ad73",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_a8e7ed6370e160baa15edd0e",
+          "expected_text": "evening"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_cg1z7vxwe7ts",
+      "field": "examples",
+      "candidate_set_sha256": "296df438e5bcda40a13bff87cadeee3a3707be2d9cd4c23f41f82262f8d0efdb",
+      "evidence_sha256": "517d8052339764b5d5ae6be82cbe41861a3b48e55134737b7a106334092740ff",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_a1332424208c86c7b5540fd6",
+          "expected_text": "Був вечір.",
+          "sense_id": "ws_tarh10y0stdt"
+        },
+        {
+          "candidate_id": "wcc_a9d0b97830ab8020322532d3",
+          "expected_text": "Заходьте вечором, прошу вас.",
+          "sense_id": "ws_tarh10y0stdt"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_cjwcmtrnends",
+      "field": "english_gloss",
+      "candidate_set_sha256": "86ae5207d3ee1e66151e181eb053b1684733c349b2fc581830bc9717b4a044a4",
+      "evidence_sha256": "a742afdd3b944d21446285ef66119c848681e31eb16bf000583e1f9dda4686c6",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_162cbda7443606d59457e08a",
+          "expected_text": "His"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_cmqq2k3f69dq",
+      "field": "english_gloss",
+      "candidate_set_sha256": "fabbc56d7e2c07a9d8d3382b562df4852285829d960f98091a7d9d31c4e4ae84",
+      "evidence_sha256": "fb6154be65320b57eb989b05301694356a214b6a36768b4f92f82e174b113863",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_c8ecf4a8c9d2941d5dc0476f",
+          "expected_text": "from"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_cnpwkwp3yqdk",
+      "field": "english_gloss",
+      "candidate_set_sha256": "e807ea239c247b8946d68fa2108be8c7067847769a1a0a4be98a91107106e736",
+      "evidence_sha256": "7f9b1b4839c94d842e69ef18edb62e958ae8abb1f00298b554fffde628d5a5e9",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_e2c35eaafb53939799bfcf50",
+          "expected_text": "without"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_da7t5vpprjw3",
+      "field": "english_gloss",
+      "candidate_set_sha256": "d9086acd88ad903e2c9bcb21e9a95ce9a240b9e309f0b30537527633e843ada5",
+      "evidence_sha256": "eac0bbfa338b397993ae7915cf124c6d32af70db08ad3f14c2e25a012fac3f7b",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_2dbc4987caa0d72eb43aa4a1",
+          "expected_text": "If"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_da7t5vpprjw3",
+      "field": "examples",
+      "candidate_set_sha256": "ca062746689935cff057e2e474ed99efb718a6903a29a30323c513e19870f51a",
+      "evidence_sha256": "e9d06f4b7ea9b11996c54befdaf77a7e67c11dcc561d3b3bf15e69e72337487b",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_5684d1b69211e8aae9534f86",
+          "expected_text": "Якщо будемо\nкупувати разом, зможемо отримати знижку.",
+          "sense_id": "ws_30rcqnyr84d2"
+        },
+        {
+          "candidate_id": "wcc_119457802f91ca620af1dd02",
+          "expected_text": "Ти не проти, якщо\nя тут сяду?",
+          "sense_id": "ws_30rcqnyr84d2"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_drbm1k1rjqvn",
+      "field": "english_gloss",
+      "candidate_set_sha256": "05acc042b4a5c6596e21a5484cbde65ada68e861887ae7fb147227cd31a8809f",
+      "evidence_sha256": "c272a2703cd2ae5723aac66cb239a89b1f8531938f76a77cca1e23b415c68538",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_ef206e73e8c75326a3ec6b7c",
+          "expected_text": "crow"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_dwgwzb3d8631",
+      "field": "english_gloss",
+      "candidate_set_sha256": "90adc7524f45384c8f2ec86777f01a299cd259fe952f4de38dfdf9589859f2c2",
+      "evidence_sha256": "495d0928f74c2dac3d8cf27f052d812efeb55e468a146b514ed3f1799167db91",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_a85bb38b792918dfd065d05c",
+          "expected_text": "until"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_e7m163zkwvvq",
+      "field": "english_gloss",
+      "candidate_set_sha256": "a3f96430035a5effda3dbd791761d34abe7159350ea7a3711226bfdc6380c650",
+      "evidence_sha256": "730182ab6a8dd5afcfd75df624bef927c6ee454ae15fac32474d294709214a7f",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_0700397ac2ffa7ed353e1a3c",
+          "expected_text": "Thunder"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_e8gws0zdcfzz",
+      "field": "english_gloss",
+      "candidate_set_sha256": "f3875b66bfca5f0d1cd1d825bf3391220d1c836cd1073ef83932aad7580b5563",
+      "evidence_sha256": "cf72e43f76350cb5b890d88213923f6fe01d757c92e3eb4c7278438a8e9c7d92",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_b5f75554c0281a4170ef95ee",
+          "expected_text": "Pleasantly"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_ebfszea20br7",
+      "field": "english_gloss",
+      "candidate_set_sha256": "11f2623a61dc9570ea3b2f26ee99fd1d17f22e4eb570354c1752b514e569d98a",
+      "evidence_sha256": "ac5ea12a5375bb6c1419eb962ce8aeef221605429501db7eb03512af4f1b9ec8",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_19bb86f13afd1ddfc36969fe",
+          "expected_text": "reed"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_eds4h3bkzatn",
+      "field": "english_gloss",
+      "candidate_set_sha256": "a8ad6019540b023b2566524ec58a98a90a51045fa64454b9b062c2d12854a55a",
+      "evidence_sha256": "0e67cd82a951f64d07c18c1711c9e17b8074e6c818a601258af6b7cf58f93ee6",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_b5c4125ed43bdc3701f503df",
+          "expected_text": "so that"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_efv99zryce4s",
+      "field": "english_gloss",
+      "candidate_set_sha256": "32d262129e34d6c9c678cde72d0571d989b4ea0a5c1339a21a2931f381d4bd1d",
+      "evidence_sha256": "431101f1484b08c7c2cc5af4f46443c11bac81b0c5276eef71f47485f377837b",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_e19fe183d230ebbb16594c93",
+          "expected_text": "spring"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_ej8v791n10g9",
+      "field": "english_gloss",
+      "candidate_set_sha256": "cffae104c1705677e1aae5f13ee75316f37121ef3b274565ccbcfd72ca01fd12",
+      "evidence_sha256": "862914233f4c9e472346e1daf1396cef71bae3f857e26df956e9a5ebec56bb7a",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_f0767b8d449fa2573aa27245",
+          "expected_text": "well"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_ejj7gqp8emsa",
+      "field": "english_gloss",
+      "candidate_set_sha256": "1238a05a5aa3245612d98186002e8a5b56ec2880f72b5b6b1fb7e825774dfa7a",
+      "evidence_sha256": "1763db8c1ab88841c42a6785d157dd19ae43a023e4fb10e8daf433959c37dba2",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_d1929e4de0562686b9bdd328",
+          "expected_text": "in"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_eqhd6pm3d2n4",
+      "field": "english_gloss",
+      "candidate_set_sha256": "94505fe73a57abf12d79f6165aaab99d660a101592bf2ba8e962566b99628db1",
+      "evidence_sha256": "cce8f8b8bf0d0cf364c769f9ab0f4222eb7a8751122abe008c297d15c3da1b6b",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_67e0b0a90a4a2a634d4bf3a1",
+          "expected_text": "kindness"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_et5wqctgxsmx",
+      "field": "english_gloss",
+      "candidate_set_sha256": "28ae4f7917e31220e19235170dfab5e36536b39f4be97fa70449baec1fa80f0a",
+      "evidence_sha256": "0f1802751f8af113193b28bf8f61d5b3e7f1be19b7cd971b74b87f9830b22967",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_c6f3bbab98f6a2c0b903d893",
+          "expected_text": "own"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_ezw2j6fng108",
+      "field": "examples",
+      "candidate_set_sha256": "adc4941a53d2f7e5120021cfac4d28a1a4ea850bc67992795c9132ebbefef278",
+      "evidence_sha256": "362e0f7a5963ee6ff952d826f131612887b1b9ff231f265b524a6fac245ab685",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_39e4dd8c008440dcb6030631",
+          "expected_text": "Над Києвом стояла чудова весняна ніч.",
+          "sense_id": "ws_t0y2k72jrgqc"
+        },
+        {
+          "candidate_id": "wcc_c78d9848fa08651d3b454e43",
+          "expected_text": "Такого Київ ще не бачив.",
+          "sense_id": "ws_t0y2k72jrgqc"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_f7p0qfvfbjjs",
+      "field": "english_gloss",
+      "candidate_set_sha256": "f4645341a0f8bae357c970778f5935b60a3816003fbe5511cada83aa6f8399e6",
+      "evidence_sha256": "72fedb1e177bf350a701ec507c811c5c16368975e0c587db772bd07468cdc70b",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_cd14d1d907bcfc33edf5bb06",
+          "expected_text": "excuse"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_f88pcfwnvwr4",
+      "field": "english_gloss",
+      "candidate_set_sha256": "8477a3c8f08237b330bf6aebedac8ab3637224055ac5c33e581186fca2b9b2a4",
+      "evidence_sha256": "34ff4f62b87f57b29ce549ef68cc90260b1bb03d653fa1e211f35785f8c37270",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_5f587cbb3815fef103b575ce",
+          "expected_text": "Bed"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_f88pcfwnvwr4",
+      "field": "examples",
+      "candidate_set_sha256": "88bce23b22a9c8cbf672f77819a556047fbfe45840133e1ee9f578745706a57b",
+      "evidence_sha256": "33a536393f7bf7afba8abf615d183780f5f5e55a2778986b520f27b935d4fb8e",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_23dda429cbde20112299fec5",
+          "expected_text": "Праворуч від ліжка стояло велике дзеркало.",
+          "sense_id": "ws_8zn1gk8brxdq"
+        },
+        {
+          "candidate_id": "wcc_b6b23e0bc802db4977ba82f9",
+          "expected_text": "Я ще був у ліжку.",
+          "sense_id": "ws_8zn1gk8brxdq"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_fbr2nmz9z513",
+      "field": "english_gloss",
+      "candidate_set_sha256": "4026e706d2a30d51e8edec0627844a193533934dcdeb77716d6512a10c2a5993",
+      "evidence_sha256": "6ca964d1c594499c67b0e9b389fa1139ea2a910b785d1b120617534aff37ed20",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_4fe80a96f118ea9441709d84",
+          "expected_text": "Father"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_ff19r4yyc22d",
+      "field": "english_gloss",
+      "candidate_set_sha256": "f27e1e00593d6e17278e586102113e4827ee41b7a799b08c7883684175090084",
+      "evidence_sha256": "bab0aec68442bd8cf5096b485e58df5c241ec1ba095561c9781ef297ff046985",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_faa9e3ca13820000d3e08fe0",
+          "expected_text": "ball (object for playing games)"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_fmkgjrdd62j4",
+      "field": "english_gloss",
+      "candidate_set_sha256": "a72a3706a14e11e666d99100a33da3d4b0035426c07d82fe41b1187a2aacc739",
+      "evidence_sha256": "a5e610ffa7a5a9d1f48cb894c187c6a1d5f0f799a1c3c3adf338e7631b584940",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_276d103f95896d65bed436db",
+          "expected_text": "Already"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_fpqf4tvz9y1a",
+      "field": "english_gloss",
+      "candidate_set_sha256": "ba0832317fb8d29844deac16e093e822202709b477c28f3b39f2b4f83a1ef5e0",
+      "evidence_sha256": "fba90ed2a450108cb7fe01ac02d33ba4e2ea0b0eec6147449f5ec077ef43e778",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_dbeb74bdd4041cd75d553df1",
+          "expected_text": "(dark) blue"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_fpqf4tvz9y1a",
+      "field": "examples",
+      "candidate_set_sha256": "7d862042d850af8dace3a5df518bc55e07cdf21cac6160709204b1178fe7dfb2",
+      "evidence_sha256": "5af65956153fdca35efc1d7d57c6e512867d9484b791ef02a446e925ae07ec81",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_8a461b1b03035718823b8be2",
+          "expected_text": "Я малюю синє\nнебо.",
+          "sense_id": "ws_zc6h97fz7v5v"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_fsfsswg766nf",
+      "field": "english_gloss",
+      "candidate_set_sha256": "57f0c5e87c37401336c2c43857d5462ef6cd88f5535683abd8caf34c71cb9357",
+      "evidence_sha256": "8c27d0642356a39e1370a7789db1215509b0aadb10a46492e2cb51990f69bf67",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_667dbc426d3415f0b7004538",
+          "expected_text": "plum"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_fwmv055j4gay",
+      "field": "english_gloss",
+      "candidate_set_sha256": "d17c2fc186eaf3472d277bb1364957728700de1fc7ea719f0d3f52da8765be5d",
+      "evidence_sha256": "62132328a784c401e3fa669af290a906881d2b2350b0e1026b4a7c100ec1c27e",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_ea23bce80fa9c396fa28c3e6",
+          "expected_text": "Inconvenience"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_g4h2984d26p9",
+      "field": "english_gloss",
+      "candidate_set_sha256": "e8189050ee6ddca1cde672ea61bbc7898c9d6a766ed5e805daf128f3c70f1ba8",
+      "evidence_sha256": "22866987924432803dae1c6c0020ae621d84185386dcb606cf350b2e7a7c9c95",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_b4afba371c6ccb12bb62aba1",
+          "expected_text": "after"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_gazdjhenkfq4",
+      "field": "english_gloss",
+      "candidate_set_sha256": "de24a1b434f77c6a99f95eae49e9009819a24eafaec7d23dca970452acd95841",
+      "evidence_sha256": "9034bc05d70c06e93360f34b95f85908ebb6f9710f7e00f53152987b4de118df",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_7072f5f7c695662aa5937b5f",
+          "expected_text": "be glad"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_ge2yhhdpc85b",
+      "field": "english_gloss",
+      "candidate_set_sha256": "27f45705c65110c8a73d2eda97cf5c908a33fc1f1e64d06394a91e328b89bc95",
+      "evidence_sha256": "a056cb810f3aa524d3cbb450c970b4bbfa13a55cdc3ddaa7a77cd6738ed07660",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_cd72a1cb240778dc03c94937",
+          "expected_text": "embroidered shirt"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_gft9yet8t8sm",
+      "field": "english_gloss",
+      "candidate_set_sha256": "11cdb22024ee7dcd7d5c1190fed9f5dad450967e11a755c3bc249414fdc28ac9",
+      "evidence_sha256": "112a3b15c6c68d793dd695a657f273d1b15cd8eacba79b34fc939fd5f00fffbd",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_7e44f20c927616acf6eed621",
+          "expected_text": "Our"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_gn9j4k4701nf",
+      "field": "english_gloss",
+      "candidate_set_sha256": "9883c1261b371a772c3f4b2e9a6bd5401b4cc3c33fd7b5d27fa0508192a22433",
+      "evidence_sha256": "1fefbb6fb898a0084d157253b59b0408435505f05cea8b8374d79f335ff0b111",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_724608b2e689ff132c99304a",
+          "expected_text": "Your"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_gpyen7vrnybr",
+      "field": "english_gloss",
+      "candidate_set_sha256": "b869df9004d0764afb1d7de51b29d6ecbe8d708a87b498dd132776b5dc56cd91",
+      "evidence_sha256": "8ed6609ecd58d044cf03ac5906b6bba77c8158b41c30981cb32a955b15696c9f",
+      "decision": "abstain",
+      "choices": []
+    },
+    {
+      "card_id": "wc_gsawj9bsnmxf",
+      "field": "english_gloss",
+      "candidate_set_sha256": "e4ceea7aed9be9013774f4440ac091bf97bf2b070a5b64efa521c4a4ba14a725",
+      "evidence_sha256": "8d6383f2617db0996b75acb25999044cab475247c8eb6f92bbb819ff90effa3a",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_a25a842a4f4c437e22896d1a",
+          "expected_text": "Dad"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_gsawj9bsnmxf",
+      "field": "examples",
+      "candidate_set_sha256": "0dd76bdeeb449f7c9c3a529adfa10ea0c82c5373b521ce4008e604195d281c44",
+      "evidence_sha256": "bc8cba18f88e3b371b723c05cca4eddf7ceee2365308d91c02df5b8f06c5fec0",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_b7b7dd7218cd3b4757ec36d1",
+          "expected_text": "Мій тато завжди\nдопомагає мені в цьому.",
+          "sense_id": "ws_5d6bsg0eak48"
+        },
+        {
+          "candidate_id": "wcc_b3ff875793bf685e2818fe73",
+          "expected_text": "Тато твій зможе?",
+          "sense_id": "ws_5d6bsg0eak48"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_h68c0wajss51",
+      "field": "english_gloss",
+      "candidate_set_sha256": "a6414632f4b9e219d05199ee0ede7bba9d64adabdca9e42701f20ba400548eff",
+      "evidence_sha256": "4878124660ab14915be27fffe46964ce4f3e22963b228074876c84914be541a9",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_4591bb0f1ddd350ac7d9b1c3",
+          "expected_text": "tooth"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_hfx4yt9p4kwv",
+      "field": "english_gloss",
+      "candidate_set_sha256": "05cff7fe5c0b4cfbd2103aa8d55f4d316284e17c667691a27e6b87755b8a7a52",
+      "evidence_sha256": "e37f29a5222219e2b32c61d40552a15645d0ea2a6d08fc5d552b10c97753d8a9",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_25afd895aebd9a403e1fe1cb",
+          "expected_text": "nice"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_hky57016s62m",
+      "field": "english_gloss",
+      "candidate_set_sha256": "83e1717b68ec44411b41f409d62c4bea3609551c6edf008e143421a98f994fb7",
+      "evidence_sha256": "2293be591039c4a5f542cc80f4b47d074e54d5af0d7a4e46c159137b5f69eaf3",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_071f340cef3477bbd72c362c",
+          "expected_text": "beetle"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_hn6g7zbfx7vj",
+      "field": "english_gloss",
+      "candidate_set_sha256": "19c7fb4172ef2437ed3cd6eddcf5bdfb736a5cf98b2a810e78fbf12a8a3d7cd1",
+      "evidence_sha256": "bb5731760906beca1d067a3150cc90a554f2c591eeba88aa720ac9d6886e95ab",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_46cfc315bb24d4ef21349d56",
+          "expected_text": "Student"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_hn6g7zbfx7vj",
+      "field": "examples",
+      "candidate_set_sha256": "f715dff6be8dab016040fabda891a201ed342509851d84a294bb23871af086a5",
+      "evidence_sha256": "519ff2fe9886cd5cad883d7d8108f81adfe7cf4992418658734721742fc1ef98",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_6e840ccfe76383559b31e929",
+          "expected_text": "Студенти засміялись.",
+          "sense_id": "ws_0h0t0xf4m3s7"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_hqegd3tewbkh",
+      "field": "examples",
+      "candidate_set_sha256": "912af3915d31e19c3a54464d7879948ca128652594106948ea1eefb3239d4e57",
+      "evidence_sha256": "1c68e4c6b33a89db32dc9a7ddde37eae903bb865e065e4be4c19d97bb91175e3",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_2c80b2eb514f7600e2398ea5",
+          "expected_text": "Він тепер отам у тій хаті сидить.",
+          "sense_id": "ws_v0r72qwhbz8r"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_jd2z5wgbgarw",
+      "field": "english_gloss",
+      "candidate_set_sha256": "601646f928abc2591f99f88fbfe6342811408a895da8aa66467463d0f4dfd92a",
+      "evidence_sha256": "d29dc1aaf147725273768f0cd1b7d5db623a908065b7ef3999ee36f507a8b402",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_76e41404bfeaa864545139b0",
+          "expected_text": "pumpkin"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_jf3xk0vjr9vh",
+      "field": "english_gloss",
+      "candidate_set_sha256": "44cf47642caf2e534d2c5ab43cd88d869265816b8cc930318531588358681e3d",
+      "evidence_sha256": "111065c8eda872fc8f5f955bb8169ffd68cef531989b6889645737fdd1b5d351",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_4e28eeda72efbcd2d1947d96",
+          "expected_text": "near"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_jg09xyxsd301",
+      "field": "english_gloss",
+      "candidate_set_sha256": "326242ed2e7f949a2b1aaf51de55078bbef42d4b3f51a37e0e977d6f8bdab158",
+      "evidence_sha256": "719a1a2fc4b5c0aba5b224ac357361810eed21b73bf2d0a39e404d890094fb9d",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_e23354bddc308ed0753152e8",
+          "expected_text": "grief (sadness)"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_jj5r8r01mb5y",
+      "field": "english_gloss",
+      "candidate_set_sha256": "48ca9c4f31acc024ec73a6b7962a21171062f6a633a50c9ec716a0bea7c92f9a",
+      "evidence_sha256": "9d830f3f92a6a7d0590c028c0f07136d5b3af2df7fe7ec7ace5c227191692dd0",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_3a7b331a7321c6c6e3add1d4",
+          "expected_text": "on"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_jqew4381q230",
+      "field": "english_gloss",
+      "candidate_set_sha256": "e512ca793f48ce0c6c4b868a4981c5827a7906f7b6a6a758fda08b9887fbc626",
+      "evidence_sha256": "b7c867b23c685697c61fcd660c36c79d74a42f79d6affbfe4c112381f4410a0f",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_9c20fec05740558c8f790323",
+          "expected_text": "Engineer"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_jqew4381q230",
+      "field": "examples",
+      "candidate_set_sha256": "ed517540f0214ed6f04ae82d027068b4f380ea565af81bbe7aab5a08b6f3fce3",
+      "evidence_sha256": "c70581f1e5184e6657d810c788f9ab768baf0d6f3a2ac082243902f9e0d7667e",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_9eb05cef3863a3dfcb362d1c",
+          "expected_text": "Інженер не відповідав.",
+          "sense_id": "ws_jq8zh4vv8xw9"
+        },
+        {
+          "candidate_id": "wcc_afd045613ecb51b92003e9ac",
+          "expected_text": "Прибули перші інженери.",
+          "sense_id": "ws_jq8zh4vv8xw9"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_jz7kgbr5tpbx",
+      "field": "examples",
+      "candidate_set_sha256": "80804317e9d3193fa0e123b0b0f12294fb437829f98563ab3edc41442e186718",
+      "evidence_sha256": "06dcdc91ff5e3d8c6b84a3acb5b9c5d2001260b692f27fbf796ea494824bd3aa",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_b7b9ebc9383686272b77cccc",
+          "expected_text": "Спортом займаються цілими сім’ями.",
+          "sense_id": "ws_0fmjmatz7g72"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_k08rwgw12b23",
+      "field": "english_gloss",
+      "candidate_set_sha256": "16ad8ef49675179ccc0951852ab6995edd86507a627c22390c458e082d8a0dc4",
+      "evidence_sha256": "e92ab5088510ba93331474a80786898ca21d55573f39bc0b07bf54c04992b00a",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_28a16e1b8f9e2d38dab01d3b",
+          "expected_text": "wife"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_k2yrx6s9cy3q",
+      "field": "english_gloss",
+      "candidate_set_sha256": "9946310d3bca761b04eaa68e8e6eab86821cba4e7ff38cc20ce639db5b42aab4",
+      "evidence_sha256": "fa77b44e401f49d2237e7311c9061f871b34b351ba35c3f1717293129e921025",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_6655791423064b153c3af69e",
+          "expected_text": "there"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_kejkzc45p460",
+      "field": "english_gloss",
+      "candidate_set_sha256": "d289aee6d58facb1d7ba63a7177cb64429b6776288f9c977f57d7e61240a1d4a",
+      "evidence_sha256": "93b14699e50a0aebff73ecf1836dc30f094163a1ea2b7632d306ad667a967960",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_e6d1f24f38a96c7e21f37dfb",
+          "expected_text": "Ukrainian"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_kfzkdtc6gtab",
+      "field": "english_gloss",
+      "candidate_set_sha256": "bebfd86005fa6a28ac698284732de7ce4f74694e9b1cc20479b3eb0721a49d35",
+      "evidence_sha256": "a54fcb545776bbf715fe71f0aa3b1c26a1949aa1fde88cceeba949f2221fe536",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_f0afa7ed5f35a685232eeaa1",
+          "expected_text": "Only"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_kkaz8n9rwpay",
+      "field": "english_gloss",
+      "candidate_set_sha256": "e11cc1aba35af07d5453eaa59d982984226f4c86b183aab3f6a8022a974a41dc",
+      "evidence_sha256": "233857c5aa22e06ffe6c49ff853effab06fb25dd11a128b194faa42e4eac51e3",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_83da62050584f5e1edb3c396",
+          "expected_text": "Button"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_kpafsy0mfg2a",
+      "field": "english_gloss",
+      "candidate_set_sha256": "f2e95c538232add4e1ecd08184446f3eb4dfbcc3b295441f46300b40c9e8e83a",
+      "evidence_sha256": "cf830c712dcf9a27bfd1f0a09944953843665a26bd74dab1141e3801ad933268",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_c6fe65b4738d2cfcd4a2a9a8",
+          "expected_text": "Ukrainian"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_kpafsy0mfg2a",
+      "field": "examples",
+      "candidate_set_sha256": "e4ba109cd3a863877331c782d4921c0ccd82066ccf2ba96312c0acf7149b30c4",
+      "evidence_sha256": "11c2b02f8e5ad4f16ad24d18245d8cc28f7f9bfceb43d1dc5129e15d7b16c803",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_6fbecc35aeab4fb74035c532",
+          "expected_text": "Запрошуємо в чарівний світ українського слова.",
+          "sense_id": "ws_fkyx00tmh8ff"
+        },
+        {
+          "candidate_id": "wcc_1468e5bde5bd7769426b4048",
+          "expected_text": "Які українські музиканти вам подобаються найбільше?",
+          "sense_id": "ws_fkyx00tmh8ff"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_kqamzct8hh5t",
+      "field": "english_gloss",
+      "candidate_set_sha256": "d4410e23d06b62d5333d569a2ae33e954a05bc7008205676d082d9a0d831152f",
+      "evidence_sha256": "7d5f26ff506470d562f49f0c5d2c7bcbfb7af15f65de59803beda09eaca49a34",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_401f658f6726b10025d00a63",
+          "expected_text": "language"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_ksw6w6wfh77q",
+      "field": "english_gloss",
+      "candidate_set_sha256": "6cb778485f76e39f4422d8a62ca6ec7982d1f6ae5d3cc69c1082ddb4384cde74",
+      "evidence_sha256": "1bb95d9339dbe60108acfd172a7e65189ca0d771306263fc52ba7c6066e301a2",
+      "decision": "abstain",
+      "choices": []
+    },
+    {
+      "card_id": "wc_m18aqrm2pzjz",
+      "field": "english_gloss",
+      "candidate_set_sha256": "ab895d7d27e09de036bdca334514250e1ec75c7fa82b2520184a8022e56bb326",
+      "evidence_sha256": "700a9590c3ec393af5126531143ee614395008b621b69cff246eccf71cb37ba2",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_a2ceadb370a82d3e2dfccce2",
+          "expected_text": "forge"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_m1bccqsq14cx",
+      "field": "english_gloss",
+      "candidate_set_sha256": "844b8ebea098ce4060e123d50c0b020da94acad991708c8208b547c0040d6c58",
+      "evidence_sha256": "e4723e6140fdd0d3e9a4af48008ae725f802d09cb011a64513c9c4672cc44945",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_bc1757442a8cce1433e5d184",
+          "expected_text": "doctor"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_m1bccqsq14cx",
+      "field": "examples",
+      "candidate_set_sha256": "27a1331fb880217842f0a11422761279aa61d91adbf4133e7d402df1eff41710",
+      "evidence_sha256": "0575af8e360683a983f852396f34a1fed15aa139a70a3747cc7b0ddefe885075",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_4992b0e7d29d44acb3fcdc06",
+          "expected_text": "Синку, це наш лікар телефонував.",
+          "sense_id": "ws_4rfax4w0663c"
+        },
+        {
+          "candidate_id": "wcc_5c998cdd66966e57e65aae58",
+          "expected_text": "Дякуємо вам, лікарі!",
+          "sense_id": "ws_4rfax4w0663c"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_m1c9b97e30xw",
+      "field": "english_gloss",
+      "candidate_set_sha256": "b0bbec2bd552b1372e01067513c1432a34130792353b3667734e3ea2cefb3c6d",
+      "evidence_sha256": "5c8def720998bc0d8d062ef54ff51fa859d562880d37e9a030a8e803ff93a4d3",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_a3ab2a3f7ef6f9a2cd2ea06e",
+          "expected_text": "Book"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_m1c9b97e30xw",
+      "field": "examples",
+      "candidate_set_sha256": "bf9846cb8e11f8ee3a3f904bb959d119679b629690e1843139e0c6fc49595b53",
+      "evidence_sha256": "7732bc327af4d64e457f40d28edacf4599c6374f1edb5b0e4122c4bf6cf46feb",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_cff1bdbefd944ef7f55a9e4a",
+          "expected_text": "Які в тебе є книги\nпро природу?",
+          "sense_id": "ws_tt8qhs72c8qg"
+        },
+        {
+          "candidate_id": "wcc_f199ecfbfa731cd529c8ae04",
+          "expected_text": "Які книги любиш читати?",
+          "sense_id": "ws_tt8qhs72c8qg"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_m3m8szjcrpwb",
+      "field": "english_gloss",
+      "candidate_set_sha256": "c973ce26006d23ff4a0ccbacade9c370634f924f3bdd1338675187c5171e5a6e",
+      "evidence_sha256": "fd7506742e70bb4e1cc0accb2a12b7f22fbb8ca9e01a489d2507fa553bf62d77",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_ce4609f1aebec8140bd70afa",
+          "expected_text": "Home"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_m3m8szjcrpwb",
+      "field": "examples",
+      "candidate_set_sha256": "a1f1201e4e8a342f2aa4c48cdbeefe5ac0b7bb22fe2af0b13cc75c459dfc72a2",
+      "evidence_sha256": "5f17c66d6d38ca34894c986f10b14c1143817ac11dbede33c213a183bbb08dee",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_67a9c173d9deecf886a58542",
+          "expected_text": "Додому я їжджу автобусом.",
+          "sense_id": "ws_7egs9677vp6x"
+        },
+        {
+          "candidate_id": "wcc_1f32cd2b7f9c88fd5bf5d1b0",
+          "expected_text": "Додому хлопчик повернувся о третій годині дня.",
+          "sense_id": "ws_7egs9677vp6x"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_m3nfhh9bzsdj",
+      "field": "examples",
+      "candidate_set_sha256": "95b7778006c5c23c4b8037fa56920e11e33399936439e41ede199ea45dacb4a9",
+      "evidence_sha256": "bc198e23e3610f39ca330afe46f9156332326845768c8b224878bce84e53b780",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_4c30453cd58aff29f50987f2",
+          "expected_text": "Щодня хлопця відвідувала лікарка.",
+          "sense_id": "ws_vvxyvdrwdks2"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_m5tzc8t3ck7z",
+      "field": "english_gloss",
+      "candidate_set_sha256": "1bdf6b74d265a08b88314dceb289e07e52e2fbdd5c0b6c72a7c4317ab514ef29",
+      "evidence_sha256": "0298ca5c0561d28b4a6a2dec586e36bbfaa977990d13b7ac96935c405d122d9d",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_8be160223aed9c313a72c866",
+          "expected_text": "window"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_m5tzc8t3ck7z",
+      "field": "examples",
+      "candidate_set_sha256": "52ebb011e1521bcaa4d314ca87322006c6f5c821a2a8f9c2839159918b5b6d8d",
+      "evidence_sha256": "e448cb497f0c53a4f69fa5637e69fe8a162e58fc136338de85b300d70d829315",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_9d3690f09fca07701a82704f",
+          "expected_text": "Відчинив вікно.",
+          "sense_id": "ws_311bp37g4j0z"
+        },
+        {
+          "candidate_id": "wcc_e90ae86e84336bc7bf92a4c1",
+          "expected_text": "Дивлюсь у вікно.",
+          "sense_id": "ws_311bp37g4j0z"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_m73xnbcmtfp4",
+      "field": "english_gloss",
+      "candidate_set_sha256": "a69b0529805c4e689c79afadb6a923c36632a9898b72b4916b63538184fbf59c",
+      "evidence_sha256": "b6669c10147996fc818de16b0feb6ef877ceae3418aa0ea30fa8e272f937f8b3",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_9d2f7848adaad1ee9abb47e4",
+          "expected_text": "River"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_medpnn5g4x38",
+      "field": "english_gloss",
+      "candidate_set_sha256": "b0f64036009f6f55dc61914910190613a81efdf977314f5a29578b57a3f890ab",
+      "evidence_sha256": "95d38270884928fae19b0eaede13d8ee5159ed3008a03cf8921d1613372f8167",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_55e163f0a67ce21475daeb30",
+          "expected_text": "and"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_mgfdwbd809wm",
+      "field": "english_gloss",
+      "candidate_set_sha256": "81fd5bdbea20e25210a08cec198c84b9e0ea91fa70a20b6ada5d09f50cff26cf",
+      "evidence_sha256": "c41a448d56036348a45b377d8de0f8827a5aa02f73bc0a964dd117c38d4a6de6",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_6b8b62e49b78ec21de2df0fd",
+          "expected_text": "sound"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_mksarbeeytde",
+      "field": "english_gloss",
+      "candidate_set_sha256": "550bd6e2710678e17b6ca8f5b004ea2cd1ed12fb7ffbb897ca022d9d3c117be2",
+      "evidence_sha256": "92d6203bb13f0c006fad0a1c99f4f8cd1b8e35e167fb620b83ae38612946df46",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_f95cd6d6d0ca3ef6aa86575a",
+          "expected_text": "write"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_mksarbeeytde",
+      "field": "examples",
+      "candidate_set_sha256": "140ca733184e6d1daa8b76e9e6098c0efa27680eac99db5e192f81bef72c6ed0",
+      "evidence_sha256": "bf7294392ef59fe6dec4a6590b3a3708ccb8768d26a68c25027457a4288e8ef6",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_8cffd938d352bb9717c77e2a",
+          "expected_text": "Я пишу.",
+          "sense_id": "ws_fyq1mxvtrhga"
+        },
+        {
+          "candidate_id": "wcc_d2948dc607af8939fbfaef33",
+          "expected_text": "Чи правильно я пишу\nслово?",
+          "sense_id": "ws_fyq1mxvtrhga"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_mpwj0hhy71b0",
+      "field": "english_gloss",
+      "candidate_set_sha256": "96dd04a2839360d4bfe186f6b70d4313e565f50e443a0d93274974a961569f79",
+      "evidence_sha256": "cd01b768f73da15ba62a70dbb0b8c37fe16e1c47b6aaea99e74b13b20ab5336d",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_ae87de16e5dcbc0c818e1578",
+          "expected_text": "Board"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_mzy5xjzm7561",
+      "field": "english_gloss",
+      "candidate_set_sha256": "7d293113ba466a77273b6ed5fac3fcc85dc0d1fba9c9bce566aac0940ead78c2",
+      "evidence_sha256": "ca73d60b0691c44d81ddbd14affedb29f32fbdbb2e17ed22e5a517965a05db88",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_b0b74aedf3ec6d2ae8fcedd7",
+          "expected_text": "pass"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_n1kd5yjsendz",
+      "field": "english_gloss",
+      "candidate_set_sha256": "ec6b311267da5a75606b1ec8813e730a8aaee512cbebf1d497ccbff7486b511e",
+      "evidence_sha256": "aee05f10b44035f99b41e87a6aedcf4b72f20c9bb909cfefdbe920d0b139cc8c",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_c15fdc77dd9cc08eaeb22dd0",
+          "expected_text": "he"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_n1kd5yjsendz",
+      "field": "examples",
+      "candidate_set_sha256": "9214f7513ca733835d3232dc13fde4a8cdc40a8f963ef479eb6ef9f85b8e3cf8",
+      "evidence_sha256": "35a62c454fa9f735818d2b234f4e815bf1ae059ce0369e47e3ec0b973066d032",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_606f66fd813a22d21bc4ad11",
+          "expected_text": "Такого він ще не бачив.",
+          "sense_id": "ws_d3d82v15ra94"
+        },
+        {
+          "candidate_id": "wcc_b920660705fa77fc9c53049b",
+          "expected_text": "Він щодня грає у футбол.",
+          "sense_id": "ws_d3d82v15ra94"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_n58zrh2bcsja",
+      "field": "english_gloss",
+      "candidate_set_sha256": "d85820e05a3c0c014ac9d923c488d0bb0c98d1880d5d25170e9dcc45c7342e69",
+      "evidence_sha256": "512b81e795e888c7e3338cbcf3430f63d2d40d546bfb667a28ca579e18e8765e",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_6589c0154c83b2a579fee1ed",
+          "expected_text": "sofa"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_n6abane3mfjc",
+      "field": "english_gloss",
+      "candidate_set_sha256": "23e905cf7eb1f463f31f81cc296debc27ba95cfabe31b14a83e0b26d4e3eeaed",
+      "evidence_sha256": "f5e93e21fe10b7843b3cc35dd4e246e383caeafdddf530a845b1fae2e4e3a67b",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_7d55e33209af98c09f96a36d",
+          "expected_text": "come"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_n6nyzrerzhf5",
+      "field": "english_gloss",
+      "candidate_set_sha256": "947325f4d6d458db9fdec92ea1da5f7d3b398d1c469e83daa901951e982b5cc2",
+      "evidence_sha256": "bdf43bc1ff0b5d753bdd5c3cd49168338f9e45661b9265abee61e5331477b141",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_ce1671eef93ea57ab2aaf5bf",
+          "expected_text": "Textbook"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_nj86cj7g771m",
+      "field": "english_gloss",
+      "candidate_set_sha256": "107720e2d141aa84000fb14ac97009f8859187fa69a43b275e4724f32af72feb",
+      "evidence_sha256": "72107181c30922964c6e572c0aa98faac2238d1807e40db6ddd5a710d18adbbe",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_706b6d4e82313e293498cd0c",
+          "expected_text": "Alphabet"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_nmyn89e5gcd4",
+      "field": "english_gloss",
+      "candidate_set_sha256": "f26c9e06ee8f1818e89b1227be5c927a5c3a40c4f2b912ded21c81bb17496e45",
+      "evidence_sha256": "1103e0384c69f94aa1335290ad0d8b55c1885a8b8efdc1e359e60e4ab474cb03",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_412d6d093d23c9457219bf31",
+          "expected_text": "Family"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_nmyn89e5gcd4",
+      "field": "examples",
+      "candidate_set_sha256": "870d260db12e07341e3cedb379222d4c1b89d4029f9f662f916acafd095282e6",
+      "evidence_sha256": "cca77c3de11f650278c37393072024ceef9d1887571a6634312c2a0d16708726",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_d4845ed2981a7bc37d8ea2b0",
+          "expected_text": "У кожної родини є свої традиції.",
+          "sense_id": "ws_tc3pjdhtn52s"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_npespt2997q4",
+      "field": "examples",
+      "candidate_set_sha256": "90cd7819a2ec767ebc43f2091c42bc81cb0951ae83c8483260c4840a4415ab30",
+      "evidence_sha256": "2345b495f1bac482c9fc3eca771c1d6e53ff3c49c505ec4c857c9d732a68e6c5",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_b8e80ad889788cdc49331e07",
+          "expected_text": "Спи, донько, спи!",
+          "sense_id": "ws_12gbg8v29spe"
+        },
+        {
+          "candidate_id": "wcc_313b4cdf11c769585f1726dd",
+          "expected_text": "Забула, чия ти донька.",
+          "sense_id": "ws_12gbg8v29spe"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_npxdxswb1mm1",
+      "field": "english_gloss",
+      "candidate_set_sha256": "8e31ff5dd901e954243ebea762d2db7975a1db6cc00a86b78a5417aa63ad0401",
+      "evidence_sha256": "30a5b49cb32ff507bbb3409f9d357ee8341e7d7b862f6bbfb94851cbb825f669",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_365a0427d25428d49027491b",
+          "expected_text": "Roof"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_nq34w7sx5k5d",
+      "field": "examples",
+      "candidate_set_sha256": "8e642721881bdea9853cccdce6b356da7353c021c86ca95e78b7ed4eb2c69a71",
+      "evidence_sha256": "3ef390e548bfad3bf9f95a19d4e34cc771addc3bb1c9f37cfe8c9ab8e629f68c",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_e9816ef7820c66e754e19107",
+          "expected_text": "Які міста України\nти ще знаєш?",
+          "sense_id": "ws_2ad5v275vjkm"
+        },
+        {
+          "candidate_id": "wcc_53eacf16764fd1dbfc8650ed",
+          "expected_text": "В Україні є багато річок.",
+          "sense_id": "ws_2ad5v275vjkm"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_ns710bkz7bcn",
+      "field": "english_gloss",
+      "candidate_set_sha256": "53fda05c7c8e611352df803c4dd368c9735b35224105d05e57af95dcffeebae7",
+      "evidence_sha256": "43d04018f7214ae28c1fd38cd04e8c7e669f50c83b2ee41a7ccb9fad46bbe7b2",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_ab9576b0e3aaf242ce474a2e",
+          "expected_text": "one"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_nyb2hw5v8fpn",
+      "field": "english_gloss",
+      "candidate_set_sha256": "0c71ab27160227e41d9cca7d2e4decc4525cae3cb2ba4c88ada35508fb47f150",
+      "evidence_sha256": "a4758cb1f7920adb5336efc3c081a542ca84e17f9485f33c4b06adcae90aaf30",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_e985c02114988798347d7d0e",
+          "expected_text": "no"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_nyb2hw5v8fpn",
+      "field": "examples",
+      "candidate_set_sha256": "3b2ae89d4e86c40031126989bd8d6345a258636d0f1ca0103f888f201fc5c9c8",
+      "evidence_sha256": "11c682a2271a0df36544d1a20313bc2c08ee8996ef43771311c675f980a5886f",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_be6d68174e9976d42c3d8f47",
+          "expected_text": "Ні, мамо, поїдемо звідси!",
+          "sense_id": "ws_8webf8g7ess6"
+        },
+        {
+          "candidate_id": "wcc_4171e39636ee28b55587c772",
+          "expected_text": "Ні, не забула!",
+          "sense_id": "ws_8webf8g7ess6"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_nymmen8y09sc",
+      "field": "english_gloss",
+      "candidate_set_sha256": "e81a7707ba467f1440b48af7e897b37410ba3bff1596216629ed633c5ea1ee54",
+      "evidence_sha256": "e86ded5b7f5cb0aeff314b2b1d42197e5610948f0a0b4b0606918338ed68ea27",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_53e26af52ffae2701ecfaf59",
+          "expected_text": "Designer"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_nzm44b3dvme7",
+      "field": "english_gloss",
+      "candidate_set_sha256": "85545f0f41ebacfc37e26d0d9b840fe83ebf39dfeff7342523c2da6e2d616d48",
+      "evidence_sha256": "f014beec9dc610a180f7c3ef66c223874d0c5f61ce7b2ebedfe35541c87100b1",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_5a72f221ed4e4b639ccc1684",
+          "expected_text": "Letter"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_p0hqc4n7kjar",
+      "field": "english_gloss",
+      "candidate_set_sha256": "38797f592d3e02e58021d041581ce5f3c12087a1427e5f5b3755308ac3a9d22b",
+      "evidence_sha256": "3caee7618ee85895a6a47c0885226f61ff2408fe473195767691e3c874cf385c",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_b0f27b0adb375477da778327",
+          "expected_text": "Sweet"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_p67a7pk4rhqg",
+      "field": "english_gloss",
+      "candidate_set_sha256": "364fc47f5a5c448722eb7e730346ec30a118c528c69f2c1099b29e3c0060ceb9",
+      "evidence_sha256": "635b9f83b997432b614de3e85bbcf3ef915d67e36b421d1aa4fbe5bdeecdd446",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_e3b40937fea9f10966ad695b",
+          "expected_text": "Name"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_pcq7637gsqmw",
+      "field": "english_gloss",
+      "candidate_set_sha256": "58fe998de359221b0d1d0e1c0a79d26c73d705b9c2b754bcc5404443eb0c5c7d",
+      "evidence_sha256": "46f157f9aa21c210cb0b209771bd4f73a368b1a9253e971d8a2a9e9bfb309366",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_4b6f59c43b84c45fb35a6868",
+          "expected_text": "travel"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_pct9kpg6zb3a",
+      "field": "english_gloss",
+      "candidate_set_sha256": "578a9a3cb17731efa13ea4550a2cf8262223e76140e90683c8f129414cfec32b",
+      "evidence_sha256": "d49722f91c4ef1bef376e40013afc80bc1030b15eede963effc05b70f4091c6a",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_6f012fa5c738e5e5027d6352",
+          "expected_text": "above"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_pkyb0g5p4ga9",
+      "field": "english_gloss",
+      "candidate_set_sha256": "dbeee9ee16344d19b30ede84e476536fd3c2d2d825089c444f2dbb300fa84596",
+      "evidence_sha256": "cf6b75d2ec9e3e47c84c526a884e9dc5c0dce23ae04bd4871e4d9155ec54c69c",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_e51708dc04aa78525ad37890",
+          "expected_text": "but"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_pncma3ek9w1m",
+      "field": "english_gloss",
+      "candidate_set_sha256": "3167984f7c06e9c7b8fc818453af9e6d9f0c2673b6516dc419f37c93135d94b2",
+      "evidence_sha256": "1a2a80e5867162a2b3613550ed9c38671a0ac68a7c619c49e2ee01e0eb17fddc",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_050ef945c0a52d48de9f671c",
+          "expected_text": "call"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_pw1v6jjnpjv9",
+      "field": "english_gloss",
+      "candidate_set_sha256": "a4814a3c80d00947569032c978d8b6a03ae583744bef7f00e7dc7439a5ddbcaf",
+      "evidence_sha256": "34d447c205db6787ce4119d8287bc5f1a15a497db23f7b6f4b0ad63839b3e16d",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_fa0f9d79d9f9344f29e590dd",
+          "expected_text": "shadow"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_py0epqn7swtw",
+      "field": "english_gloss",
+      "candidate_set_sha256": "926ef9e02b8ef6b61571c20d65575dd5ca333d3c298b305eb873079b40f0d0fa",
+      "evidence_sha256": "6d44fcfa118547f5b3c70f19652cf72f2caaa949f5d790917be458efcf839d1c",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_64a8dc69c5c7bab3f034e5e1",
+          "expected_text": "Coffee"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_py0epqn7swtw",
+      "field": "examples",
+      "candidate_set_sha256": "1b837e0782fb586c495a38f0089971952fc839075c245e402b338e109cff4959",
+      "evidence_sha256": "82ce0c63e633d3df91ee7cdc97b93b5160140588488bb6c886717d7efd02892d",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_3f8e0f704e1b39783d090593",
+          "expected_text": "Він вип’є свою каву.",
+          "sense_id": "ws_sanbarh801y0"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_pzy0qpr66qg7",
+      "field": "english_gloss",
+      "candidate_set_sha256": "ec1e726a60c7295b6d18210397316588d75fe989d06bf910a9a373086fcb4eeb",
+      "evidence_sha256": "1a3edcb11bfba62f0bcafb53089371989da05ed465d50383bfa523536ac357be",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_a652a368afd52493c09b931f",
+          "expected_text": "hand"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_q3a3vqef00h0",
+      "field": "english_gloss",
+      "candidate_set_sha256": "b16d246518ec54a7b928b2228dec2511aaa22149d990a3fa6ade42fb33cb53ee",
+      "evidence_sha256": "53b0608121dbbbf1d2fef377c9b70b4855ff4c8085974d19e37b54fcfac73ae3",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_c9c37e48f3c7290163a64098",
+          "expected_text": "Ukrainian"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_qaptfs6a3rpg",
+      "field": "english_gloss",
+      "candidate_set_sha256": "b323bbd107c2e093f0049e9bd700397ff095b8e93d90813a7071d82e7c85cf23",
+      "evidence_sha256": "244eb67b5ef33a02122f9fbe2259dcf9b03268b1cfdad5f324222742b367d79f",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_a19028100bcb375b4cb5b392",
+          "expected_text": "Smoke"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_qx6g6av4pwne",
+      "field": "english_gloss",
+      "candidate_set_sha256": "b83234f54a1b5977a700307269987b783e3ea36b3c0ab826f99b39cdb05842d7",
+      "evidence_sha256": "51749fd9651a940bd074119114a0b41c27d2e642be73f13ef24d26d29bbeedac",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_139c42d8f1cb78f2b9ee794d",
+          "expected_text": "family name"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_qy8tmv262hn8",
+      "field": "english_gloss",
+      "candidate_set_sha256": "b91c6a3f0120ad742fed131ea3dcc1acd37c8681c37daca1a48efff81e1bf322",
+      "evidence_sha256": "69a85b4ad455d72b983072cb26e4a27e86542da26e26b22317d253bec1c49ecd",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_c435a8b9bc9b900f63d93b2a",
+          "expected_text": "Purse"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_qz16batq2e3r",
+      "field": "english_gloss",
+      "candidate_set_sha256": "90a3ebe98eb20d502c849bae7d2449913b2f20cd8ceaf07ec638c35723814733",
+      "evidence_sha256": "16d821bf383c33b1dfd069a2ef400189a875c2c20d8faeef442754308c9bd0da",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_fbf5075ddb901487c397b071",
+          "expected_text": "not"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_r7vzrv0h1m49",
+      "field": "english_gloss",
+      "candidate_set_sha256": "689d1dad650fb9603cc01eb8ee8b933eee7f618b7b57482b92a730cb0600cdb0",
+      "evidence_sha256": "f7b8f2c98211a471342d3cf8fd2512e5a5abfe0cc2a4f7f9df29b7535b02c8ca",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_acb5533fa91d46c9477eac83",
+          "expected_text": "lynx"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_rnw54fmgz75k",
+      "field": "english_gloss",
+      "candidate_set_sha256": "9c24cbe00e9ab9c5765a99a10d59f4a11c20a58e2840917d01bff02f8baca533",
+      "evidence_sha256": "c9902fe6d5b403f34784c75abe1e267025bf7da0af59343e085aceb956b5feff",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_c26dd94f25b2f43c0f94992d",
+          "expected_text": "sleep"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_rqnzzbcjwdbn",
+      "field": "english_gloss",
+      "candidate_set_sha256": "e91598e5e97d721a009d44c6f5bfda763190079d4841065622a47c6c4db6b8bc",
+      "evidence_sha256": "ed00747f91d0bef83059c5258b260129b5eee8438f5e176e3669ae362a96e6ee",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_eb3e4304b6fa69def5e97fc6",
+          "expected_text": "her"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_s353zbqd3pbt",
+      "field": "english_gloss",
+      "candidate_set_sha256": "f537265070a72d8bac4bf044879289ebf48ae40472b55ad9bc5310e2aea82879",
+      "evidence_sha256": "81ed07848a51760e9c6f379f4c48f3a26822df21c1fbd27b027c1fef8b0d6446",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_c5062e697915c54c8bc28e7a",
+          "expected_text": "beat"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_s8wvcp7aycnz",
+      "field": "english_gloss",
+      "candidate_set_sha256": "0d59afc229bce8e91927e820de573e11af3c0259b63992ba8320aabfd8780bf1",
+      "evidence_sha256": "93393785741e1ba28b0957b65fb1eba9087208a95456d978595777ace16377a6",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_c0ad39d006d7080f58e9b910",
+          "expected_text": "paper"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_sndmx9jfb42p",
+      "field": "english_gloss",
+      "candidate_set_sha256": "5fe9a7224ca3201a0e883a2de1b971bfbdf375b2803c34c46934a9e18e9c31eb",
+      "evidence_sha256": "5afbd03805eef7e50f26b54852aade5883421fa04c71bfd5c6b4c591410aacb1",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_c98e48c383097eb4cff07674",
+          "expected_text": "from"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_ssd5vacc61jx",
+      "field": "english_gloss",
+      "candidate_set_sha256": "7a518bce69450e7d0719b85b7d7ef833411615418f1ff43ec8f48270c615ee9a",
+      "evidence_sha256": "e14f7f62cf1418be2f8d32df984d65c129e3659f83e3da65f455acffbbbe632e",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_d4dd9f02630f4f217785af55",
+          "expected_text": "beech"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_t15tmv74fxas",
+      "field": "english_gloss",
+      "candidate_set_sha256": "b13833030fb322df2606f92f1e207b1de1e7d24a1bde1352e4871fe64a7729c0",
+      "evidence_sha256": "b8289529c7c9ec11ae0cf2185280b10b13bf13cf95a3a7585c6d15c5acf10d73",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_badeff0e432b7db72620e762",
+          "expected_text": "time"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_t2m1695zt4xt",
+      "field": "english_gloss",
+      "candidate_set_sha256": "4f2b681496ac199d994654b305489d0ceb6b792b18d1088ef1baef843590fe94",
+      "evidence_sha256": "aaba41daa99cd20518ac47e3a2cbef8a1d03ee75c2c68c71dd2fb61e0073235d",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_a171be9c657162b115ede719",
+          "expected_text": "rain"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_t6ygt6bjm8sn",
+      "field": "english_gloss",
+      "candidate_set_sha256": "3ebef6d25ade8a9039f81e40b76864a2c995fb998c0292b85a02334c88a22c3f",
+      "evidence_sha256": "bccd2653073883d96043c2da52f00b5d85810f12ab8277e88e92e96a878f95f1",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_418f9ee0aad6a8fa2a4c66e4",
+          "expected_text": "Dog"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_t9h79v5h4fmf",
+      "field": "english_gloss",
+      "candidate_set_sha256": "4e14f8aa70e481c0c8741d9e8d9a0c8af68cef4b4993c5d066b814975a384df1",
+      "evidence_sha256": "04e869ba1558da08426a3d264c06de7e1d0f506c83925923c8258a0585bead63",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_b900e31377e92f94a1a6fe9d",
+          "expected_text": "bumblebee"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_taa4wktn255b",
+      "field": "english_gloss",
+      "candidate_set_sha256": "71ba77ef1614ac901ca51e2f1138ff14ea4b4b4f2e4cece8b33371e726441165",
+      "evidence_sha256": "9c42498c8e21d1e0cd09a97069a09bc14c2b7f2ec1809175e2c0bed5300317f7",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_b2defb4e089ef38011c27c5c",
+          "expected_text": "under"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_tdpr4c96sg4p",
+      "field": "english_gloss",
+      "candidate_set_sha256": "26001475c12582ed9779149bfb9df9793c3f64ec7355d47eb003438c8a9a60c5",
+      "evidence_sha256": "c0f09f77a92e1c42ac14f199c5d112df5bc3b0a42049bf2d7c3b14500fd46675",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_3d7138bf3a9a877f79db53ae",
+          "expected_text": "so"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_tyz825604r3a",
+      "field": "english_gloss",
+      "candidate_set_sha256": "7a38081265daec86ccf8e60020aa8617815f2d510ac05970932975863627b7fb",
+      "evidence_sha256": "98b225604b65048250487a62f25172792729e9b43c4727b9117e8192dc59cea8",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_5c28dc05d657053bf1116d4e",
+          "expected_text": "and"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_v7je2518g4sx",
+      "field": "english_gloss",
+      "candidate_set_sha256": "e131924f5542f31e64a55a0bf2407a4a84b6428a3633e748bbdba9afd62ecb00",
+      "evidence_sha256": "715ccebc555ddd4cf30d52df5bb9feb6683b9326c3f69bf4cbf0fef08b0e5b67",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_b369d1a1520364dbed870783",
+          "expected_text": "mace"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_va9z5zm60y4s",
+      "field": "english_gloss",
+      "candidate_set_sha256": "25f32011108f40883e4dc39d6ff5df89654f2028532f933dc14532d3f29fedc1",
+      "evidence_sha256": "99b2a27331c3070c338b34dceb98a6578cb48d11a8f6b263f4e07650bb3e13c5",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_2fe712af0cf61d9803d62919",
+          "expected_text": "lawyer"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_ve9skh79tx3v",
+      "field": "english_gloss",
+      "candidate_set_sha256": "5bf262d0b1565f8ab3e8c47e0535faf825acdc492c324eded55cf45e7a8a0cc1",
+      "evidence_sha256": "d6af9197b25c78a1bd04d86a96ef848821fb24b2b10f6e2a54e00026a59bd1cd",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_9ff85d6d62845bbe4f1cf2ab",
+          "expected_text": "Bubble"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_veegp1dr41hd",
+      "field": "english_gloss",
+      "candidate_set_sha256": "bc15a30a7e9ded860275d4594e47285cb7616ecd5e3961f3347636705c90597c",
+      "evidence_sha256": "58acd7c252defcf1fd85dcfe48ae1379d51e4595054114d8b0aa849e766d642a",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_49c457c447464f1a1fef0994",
+          "expected_text": "table"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_veegp1dr41hd",
+      "field": "examples",
+      "candidate_set_sha256": "004fa8f64db28a10e1ab67b8bd0be4a3b05dad8410dab2a7ac56aab11872ca52",
+      "evidence_sha256": "78f16894914f8391747a38da1dcba26c878b43d05fd8894f37b3ab5ad7544d94",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_614ff4bc46d9992e3f9edcab",
+          "expected_text": "Потім вона взяла із столу портрет матері.",
+          "sense_id": "ws_5dd8tf605fxb"
+        },
+        {
+          "candidate_id": "wcc_4ac4c401fcb15e19616fc951",
+          "expected_text": "Ні стола, ні стільця не було.",
+          "sense_id": "ws_5dd8tf605fxb"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_vgrg51anqdt8",
+      "field": "english_gloss",
+      "candidate_set_sha256": "ad872a1f083a3e01206a6c1e67f5f2d9c8f3e3f4ec164c93a45f463058776a26",
+      "evidence_sha256": "b56829a817154707f9685ef67f80530e73f4a245e9a678a38782f49046ddb87e",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_ce30e5c1ed5b7e30cbf03406",
+          "expected_text": "Very"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_vh6m2cat8bq5",
+      "field": "english_gloss",
+      "candidate_set_sha256": "a293bf656eb9729c8900b73f3d499118e927c99d0cc500f18f4cb9ec5e3c344e",
+      "evidence_sha256": "bfb9682a4b372cddd5b2a43594ba5fefdf31f42be8c9bb2709e57cb8fc7bcdaf",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_5da66d21feb6eb194c1ab956",
+          "expected_text": "pike"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_vqtdnv1j5pzv",
+      "field": "english_gloss",
+      "candidate_set_sha256": "c3af54051c21deae31b56ddbf043fefae48983cb5b6988ee66ca6b730bb5962f",
+      "evidence_sha256": "50eda25688ebbc9f3b0f00902cca62cacbf02e022208e28be053e417799b7fa0",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_767464ca3c292845ba1aca66",
+          "expected_text": "lecturer"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_vs8gtcqnyb1d",
+      "field": "english_gloss",
+      "candidate_set_sha256": "d4b08731317c4bb18c4ad37009c4dbf6797242cb7499f3db511cfc961b5f6f12",
+      "evidence_sha256": "355e1373473c29beb69e7f50e9c909f460482057ef80111de9f2b0ef6f510a56",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_7931905c2dc44b2d5df88a40",
+          "expected_text": "ground"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_wcrhcrz7nn2m",
+      "field": "english_gloss",
+      "candidate_set_sha256": "c0e193f6d02b60f0f2cf6f08e4f0e3a4bc55b709b4f8c37960268507f1aad32a",
+      "evidence_sha256": "9c5297dd857d909b83611f3c866cf602da2c20a70ad1e6d0edc049678fde46a8",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_690c1b6346f627131f198cce",
+          "expected_text": "Bird"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_wey6n7jxk79v",
+      "field": "english_gloss",
+      "candidate_set_sha256": "d90db4ef873a1299a250ccfbe420333e519a91c89045db1b5dce87331f1b593b",
+      "evidence_sha256": "a514b8e7b7ad61d10683f65488a65e5a14687e0d2b390d8cc5b5ba7debe3dba8",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_77d6ad7f7d5ad81c24e03c41",
+          "expected_text": "and"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_whvtf2v8947y",
+      "field": "english_gloss",
+      "candidate_set_sha256": "67c23578e0fd69b2569709f47c1da36fe0fdb6b49dd52929f3d3c2382c267957",
+      "evidence_sha256": "3c54b76d6feff83d39eb0198a38e0c7026db0b0517333d03a63f27d446245f72",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_67eb65ffbacd22bf91f9fa43",
+          "expected_text": "Rye"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_whvtf2v8947y",
+      "field": "examples",
+      "candidate_set_sha256": "eb265d7ad07fc107d11d481739fe9228264c1fb5ca3bc4c797c64c990b5f4a02",
+      "evidence_sha256": "18cfa621fd63e87907174fe21902c1dad9c2a8c52108c72560850f655b9367c5",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_b16402222a2d78a412701d57",
+          "expected_text": "Добре жито буде!",
+          "sense_id": "ws_dyk691b7a24n"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_wm7mmb0j706h",
+      "field": "english_gloss",
+      "candidate_set_sha256": "9a6b603f03f085432db8036274baebdc26a2c5c8468b68ec9cd782d58ffba0d2",
+      "evidence_sha256": "918d010b623c0d73a5ac100f7cedc9a19d856643c16ab07806ea30dcc662d449",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_f2c264aecb5440ebf1910a30",
+          "expected_text": "Holiday"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_wmqrn30c224z",
+      "field": "english_gloss",
+      "candidate_set_sha256": "694ae5ade927256d14f53b527207a174b3bdf8dea39dd9c94d481e0892e7358f",
+      "evidence_sha256": "acf15612fb50412665868c3d763a93130fe4f883aa799852fcbfdab44e3f4476",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_b1d60e70e6f6f31e5ddea6d7",
+          "expected_text": "pen"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_wmqrn30c224z",
+      "field": "examples",
+      "candidate_set_sha256": "c7184dac206b34f04fc82b3b3a09287a1a8afe9acbae6576639857b11fbb18fe",
+      "evidence_sha256": "13f6ffe5acd38deca0cfa058538a542622e3d5222b4869ad8004148c07c99b68",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_f7dc0f5e9bc01c625ca08220",
+          "expected_text": "Я пишу ручкою.",
+          "sense_id": "ws_zmxma85nvp1z"
+        },
+        {
+          "candidate_id": "wcc_5d2fb7f23ac1aea85a5189f3",
+          "expected_text": "Ти пишеш слова ручкою\nв зошиті.",
+          "sense_id": "ws_zmxma85nvp1z"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_wwhtmamsgd0q",
+      "field": "english_gloss",
+      "candidate_set_sha256": "589fa23341fdf7f896aa1b258af09c466f99cccb2dbda30788f24a66846d8f9b",
+      "evidence_sha256": "8f47611d9a77b86397b2b06b8c1ba4f635b9c5b8246db0991fadb9860958d0b5",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_c5f9c11ea8056fedf352d3d3",
+          "expected_text": "You"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_wwme9a9temxy",
+      "field": "english_gloss",
+      "candidate_set_sha256": "7188d1579f19f20ff05f2e8b3723a2714ce82cdd7e72a270575c1accc2a42ddd",
+      "evidence_sha256": "4b9f8973e006f18db0ed9bdd95b23ad444cb9aa3ac930da437977fdee90e7913",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_d0e50a1bc7bd51b57e8899f8",
+          "expected_text": "Bean"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_x2dqyqg7arhv",
+      "field": "english_gloss",
+      "candidate_set_sha256": "c475931deac02debcca4691b250d8c32b09685ea90c1651e5079ca150142f8c6",
+      "evidence_sha256": "e9030b29280c70ea6241e0cf017c611f6a43249183c632ff2070bcf7af530527",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_0eeccf7408e5bb40c978e3a7",
+          "expected_text": "Their"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_x659asbnjbfj",
+      "field": "english_gloss",
+      "candidate_set_sha256": "b397d8a64b51cc6bcf7938b1ed8a52f1e33b0d4e9b7cd7939656bcd9fb29bc07",
+      "evidence_sha256": "6673bb0a6eb3a9c84e7ff5602c8d87f716d9781a62c0204e620249b230f45c2c",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_780c178764b8e23a5622d7e2",
+          "expected_text": "Mirror"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_x659asbnjbfj",
+      "field": "examples",
+      "candidate_set_sha256": "fb0e3929222fe7b2b35d3f03faeb4a534186f78317a181881566e5c1a36ba89b",
+      "evidence_sha256": "be6cbe7024f1e3f063410482d02a079f65653809f2b214892efc8848ab81cecc",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_6b821ac3bc2802d6aeae1853",
+          "expected_text": "Кого ти бачиш у дзеркалі?",
+          "sense_id": "ws_6n4fg1t4errk"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_x88rb37sz9mg",
+      "field": "english_gloss",
+      "candidate_set_sha256": "c662b1624d11e2a2acc846425454f4b7d0a38787ddb546218a3156c63ce88ed4",
+      "evidence_sha256": "8201a033a19bf4b81ab1c17d3bbb4101cf4ead14e482160f604241813664aff9",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_69b61e8535b5461bb4f419bb",
+          "expected_text": "squirrel"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_xbsn7xgtjx16",
+      "field": "english_gloss",
+      "candidate_set_sha256": "10d83e7f62aff88e81ddac40a756bc8f5084d3f6387282822cd76fe34b7ca416",
+      "evidence_sha256": "dd99b45d21682ae0a2848754feada71d80a5b672277c23b8ce2cf2c99af88581",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_69ff64c916057ee9b1cacf48",
+          "expected_text": "viburnum"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_xghxye2wjv5h",
+      "field": "english_gloss",
+      "candidate_set_sha256": "cd3e2eb749091c708754a41cb71d500f53e62cedc9964a4cb5377baa14aa31da",
+      "evidence_sha256": "94f978d92322f87bb83dab6f06bede1f53188cabe476d7b426e7d577dc556e55",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_f1752f434197ff3a09484ef9",
+          "expected_text": "soup"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_xh60dj0gpaqa",
+      "field": "english_gloss",
+      "candidate_set_sha256": "63fd14113eb2ba3194369e85b5f1629e86d460d03a451a8e06aa806eb3ecb58d",
+      "evidence_sha256": "5b24ade49d57b106005d68be603f97bbaa778c42b86556776fa9c0c5b4338478",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_5c82fec1e2617596ede47077",
+          "expected_text": "only"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_xk5x9nbt53hf",
+      "field": "english_gloss",
+      "candidate_set_sha256": "9f7b243f2eaa0ee19813b02cffc9f34e17911cd4a4112a824c0a7310cafcebb8",
+      "evidence_sha256": "c454f596f9fb44d17d1ebe774e222f82f1a785ba3556954ad826ee13424f0ac2",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_5c8ebe896a8e4bb0df181e18",
+          "expected_text": "Student"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_xmhmw1hr5a0v",
+      "field": "english_gloss",
+      "candidate_set_sha256": "7b40b6c54070b89d37dfebe81763cf86974a4b7972816096a992738229b53e63",
+      "evidence_sha256": "154873d4f08d4df534d8a8b9df7fe2433dbc9e0879756a9e4659bcb87a996142",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_f820a1edf7ba6defddf45f36",
+          "expected_text": "between"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_xqw0a1593rz9",
+      "field": "english_gloss",
+      "candidate_set_sha256": "64e91c5381dda491b0aa6dc8d704b59541d85c6043d059523ea51480802c3712",
+      "evidence_sha256": "56f3d287ed98a85067a639d5a15027a6f64e9ea9e7663795ffb21363f0950252",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_63f6f76cb77941d5107a15c9",
+          "expected_text": "snail"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_y1bpp3k9sbyt",
+      "field": "english_gloss",
+      "candidate_set_sha256": "3b21837d52fe6b7f65054af84e0a781f2c12074cd4f85238a2236aa33d66cf47",
+      "evidence_sha256": "edd2a7790245f6b20933ad4c15014269065e977d06a9d58a4b0336a41b10bedc",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_c1ac22b2a35c877d7ed648d9",
+          "expected_text": "Ice"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_y1ngntdr6gde",
+      "field": "english_gloss",
+      "candidate_set_sha256": "883b5c430decc6a87653b1d5b310f49efcb27ad9a71baa6c9d8725b816e3bd26",
+      "evidence_sha256": "5fd96157e16fc6e23f24babca4b7954415f9d947e1abb06468c5a191f5c840e0",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_0539482faf0b6f6fc0832999",
+          "expected_text": "consonant"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_y4ryc0tmjb7m",
+      "field": "english_gloss",
+      "candidate_set_sha256": "057ba432bde11bc35b0719aa7cc9c23d8b9e813a4a5aa31f1665f2391256517e",
+      "evidence_sha256": "650b85a7d24ca204d4b90213530525224facec00512a2bb8ad69219becda08ed",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_48398e477c7f73218a18ca80",
+          "expected_text": "firewood"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_y59apanbc96r",
+      "field": "english_gloss",
+      "candidate_set_sha256": "375572d3fbee5ce584fe0a822e1879054c1ccb04a933bce29f0eba381c30ffd4",
+      "evidence_sha256": "352f0d110b4534cd0d669c756d5c2b68615e980ba81d6d3f867f9fd4a06042ef",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_10e7c002962714b3a70a3abf",
+          "expected_text": "and"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_y5z6rzcf009h",
+      "field": "english_gloss",
+      "candidate_set_sha256": "0cb4511a5d9ae235077583a9eb93e2b1461b31eeaea97c86cd36567d62a04359",
+      "evidence_sha256": "08308b1e8f767a9a16e5260c4dcd0a4035a3746af5f4033369336b57f217e544",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_866662fca32499503343cf02",
+          "expected_text": "tank"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_y62460pxjta7",
+      "field": "english_gloss",
+      "candidate_set_sha256": "db78a89811c0ab9853db8931ae31be7cb601801a3f46ab4a6f4dfd8242962665",
+      "evidence_sha256": "3d112c8f276bc777c3ae69d67551a569b034a941e0ec0569140cd3600b4a2554",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_d16d766621e0a097f7b0bc7f",
+          "expected_text": "be sometimes"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_y6cvy2qm1x09",
+      "field": "english_gloss",
+      "candidate_set_sha256": "7d728928c59bf58db06f9c79b79aa45ca504ae3a466c549a0805d0c13451a1a0",
+      "evidence_sha256": "60ac4b5a6733df7e14eaf1bdeef624e599a5ce14150cca956ef375941679a459",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_917fab165ff9ab628614519b",
+          "expected_text": "We"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_yb4w7vkzt33g",
+      "field": "english_gloss",
+      "candidate_set_sha256": "c6e560716da8c813f792806fb1aa768c8011f0044d452f469ff60dca5fb8b466",
+      "evidence_sha256": "8969db4440e345a3c0d1a740f2e9942e485ce83d7beb21263a459c0da8d4236c",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_395b5369e50d42154470d98e",
+          "expected_text": "symbol"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_ybgvcsz134pk",
+      "field": "english_gloss",
+      "candidate_set_sha256": "a36cdc855eab54686751d30348bc106d5011ef11190e547e6c89ec70bbbd57f7",
+      "evidence_sha256": "a4694845a105fe75ec6841d326570b77c6f71bbd3f025f3922e2fd6d6f0af3b0",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_5f9a13eea42b45e688642c23",
+          "expected_text": "bureau"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_ycs4jxsz4fzm",
+      "field": "english_gloss",
+      "candidate_set_sha256": "235105c6b6443b9426a2bb01091a4c6c6ded23039d18ad5d581e3cdb200c94c1",
+      "evidence_sha256": "373a736ffdad11f08e7d4b5ea32019b06b84f5383bf5852e59045ead1aef8472",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_3b8320f0bef77fdf5b70feac",
+          "expected_text": "fly in"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_ym7059rgw2y5",
+      "field": "english_gloss",
+      "candidate_set_sha256": "505d9e8f75731592094b52cd15964e5f02b525decde15cc069d1e207e02523b1",
+      "evidence_sha256": "75ef9b1c9ed504b552dcf53b493819f2b91580f8bf02fda5694dba07758d6fe1",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_a441cc75be120a8352e36f9e",
+          "expected_text": "farm"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_yngf4ew3x0m6",
+      "field": "english_gloss",
+      "candidate_set_sha256": "edeb4fa9e51589233e203512062d6b5e08deb8b33cc0ebd936ce08c5b8cb893b",
+      "evidence_sha256": "c93ac401a1ea0ab28313c01f944344041eeade8981dd7d2b8d61bb9ff16ff167",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_60d99797374d871ff2753297",
+          "expected_text": "vowel"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_ypzn1h33by3s",
+      "field": "english_gloss",
+      "candidate_set_sha256": "4d7521b66fd4cb77a719136164787b11ad1664675d6a071e2533a75650af45f5",
+      "evidence_sha256": "e91acebb518679edd36edc0c7116741c24a3624338413f10afa4f16f8b97c159",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_a43a8cb25d1a7bc5746a0fa6",
+          "expected_text": "see"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_ypzn1h33by3s",
+      "field": "examples",
+      "candidate_set_sha256": "af0aa3a033697f8a52873c11224f553d8f5c7d885aa34a924b43f3b9e84236b9",
+      "evidence_sha256": "caf6498cfc439b1fe0346e1ad9a5f378fb283174251b3a826140ff727b9f0d57",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_e9bc36629454786fee29a0eb",
+          "expected_text": "Такого він ще не бачив.",
+          "sense_id": "ws_3f4zrg016vrx"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_yr7f3dmtf2d1",
+      "field": "english_gloss",
+      "candidate_set_sha256": "2642e17fd73dea15bdccc2d20590a4088dac4c4bd04e92959d15a4e042600de1",
+      "evidence_sha256": "172404e97f412f3e4c3dbd7c244ade40a64ee9cb8befd0772a96c273cd5d76a1",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_e661ff9aa53e8c911331ee92",
+          "expected_text": "to"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_yrpf92376k5r",
+      "field": "english_gloss",
+      "candidate_set_sha256": "c655129916f42ddd09b58dcc1bb1367d1e00dca327934a095cf4b5f1a318322a",
+      "evidence_sha256": "116695b444ed85adbf85bcfe875184bdfd30f0dc31d11482bd9adcd684f99cbf",
+      "decision": "abstain",
+      "choices": []
+    },
+    {
+      "card_id": "wc_ywmmhsmkckx8",
+      "field": "english_gloss",
+      "candidate_set_sha256": "abf6ac3c0aadd3749b46319fef2b790455fb17f5405fa7c4ab671d85b0bcbfb5",
+      "evidence_sha256": "6e9191fa1b7f3434d7f022faf837fbfe16946d493a862975e30df42a82727f52",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_e4fe293ec017560329bac3ce",
+          "expected_text": "portable computer"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_z07tpc58nvy1",
+      "field": "english_gloss",
+      "candidate_set_sha256": "8987c1485bcf22533b16d3b13d7ee8a728ab834ec706a3f03d97025ea1259ecf",
+      "evidence_sha256": "4d4897f464be62bee0bb148a6bcd843df3a64797f080db694cf1e72f5617e037",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_f62ec7ffb6545ed154ae8971",
+          "expected_text": "before"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_z1h9xpm1dx62",
+      "field": "english_gloss",
+      "candidate_set_sha256": "a21fdff99b2d3eab6c5b6ac05cfea5633bbc9771c78518823ad27e4687d0c1f2",
+      "evidence_sha256": "8d5b229336aaa46721401b7a0bf6ddb4cf9ee0eeb5bbde8e729da903fb8c57f8",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_e505842492f0607e66bef46a",
+          "expected_text": "because"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_z437naq20d94",
+      "field": "english_gloss",
+      "candidate_set_sha256": "1a22b206c76ff63580b5c9e0f1b76575f8d64aedcaf44e18432d14eee7253706",
+      "evidence_sha256": "1e5a15aa9c875dc20e734b5c56ad1f41d4b44f95c90fb03954b9e5ccfc4a501e",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_ede9d106f19847bea516ff21",
+          "expected_text": "it"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_z437naq20d94",
+      "field": "examples",
+      "candidate_set_sha256": "7d88584674c6c5c3aefcf824233b7925e4d5b3e282385b3818fe6743f38a4925",
+      "evidence_sha256": "cefa7018965cfcf0dbe2a8736ca7df775f43e47fb125406a6112bf658cbfdbf2",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_f48763185a67e60ff1a00315",
+          "expected_text": "Сьогодні воно загубило маму.",
+          "sense_id": "ws_hb9d9tmjm37d"
+        },
+        {
+          "candidate_id": "wcc_3c48f549dd9939423b7eeb58",
+          "expected_text": "Що для тебе\nвоно означає?",
+          "sense_id": "ws_hb9d9tmjm37d"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_zcbh1yxrx2hd",
+      "field": "english_gloss",
+      "candidate_set_sha256": "fa6d1d505f4f703564cb102d78c2763c73481b3de453f84a4235951f6da9f667",
+      "evidence_sha256": "fcefae9d8c182002d19cc06211ca9ceb826cc2bcf90a568c448ba715ec1bae98",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_5a875488352f8ddf5bdcb941",
+          "expected_text": "yes"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_zcjyvkafs1dp",
+      "field": "english_gloss",
+      "candidate_set_sha256": "ee98f31d14052076410c6de4c57ca891048271586d510b3713a619f74cbc49e5",
+      "evidence_sha256": "af395fc653b8b58d3c2d82a173b1a260003a99b5ddd1f6345f779cd267a5ed0f",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_9ddd462d5d70c471badcfd17",
+          "expected_text": "grandfather"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_zcjyvkafs1dp",
+      "field": "examples",
+      "candidate_set_sha256": "cacf246271f9642eb6c98dfe66dc015910ae79eeec3a6686c3fe8816fd7d6afe",
+      "evidence_sha256": "c1df95f6a4e11b2e39debb91c31c26ed2ea512673f65dbbb3e80753324912cc3",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_bba5094969c1d07c2d3b2b9e",
+          "expected_text": "Дідусь працює водієм трамвая.",
+          "sense_id": "ws_vjzn19yjb33a"
+        },
+        {
+          "candidate_id": "wcc_49abd7793a622ac0a3115fa9",
+          "expected_text": "Дідусь із лимонів зробив лимонад.",
+          "sense_id": "ws_vjzn19yjb33a"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_zd0q2nffhnqv",
+      "field": "english_gloss",
+      "candidate_set_sha256": "7eb8a5065a5f5bff0e2f7b85c6cff156a0daeaeec6934aa604f92b3be6a278e7",
+      "evidence_sha256": "e2b0b1b9a684fbeb7410fb63a028bb0f150a1c275b7eaa091de64a4efa625fe0",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_5c209f59d7aa5fc091094315",
+          "expected_text": "near"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_zd1wrgc94qyn",
+      "field": "english_gloss",
+      "candidate_set_sha256": "1f785a6231162ff0131f1b9b7d6d686dc80605c3566ceb8906fbb4118af62b06",
+      "evidence_sha256": "2c1bf56baad85d0e3efc6f6c41b7598f20f64fa9d9a8b7ca23a09e2bda52c09f",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_d800819038b462ff79633a73",
+          "expected_text": "Pencil"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_zgm0fzmxh12w",
+      "field": "english_gloss",
+      "candidate_set_sha256": "5f944a91a1f4e5197797e961ca70ad0029a762ec4db6eb6a9e09471e39f23721",
+      "evidence_sha256": "cf7f5dfba70c68a565d686fd15a0a1e01f3d38790f1a154b665a1cac5f68502b",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_1ab21167cca8bf3e39561139",
+          "expected_text": "play"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_zr1fmzbg2g3q",
+      "field": "english_gloss",
+      "candidate_set_sha256": "38401d9cdef8e3b54380e996f658a529d050459771f154632746c034f91ce06f",
+      "evidence_sha256": "c39170218936b330f24ed406df1dc474ae86f09632215460175c3bd10210fffd",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_50525d74d6b930a78ba0966d",
+          "expected_text": "raspberry"
+        }
+      ]
+    },
+    {
+      "card_id": "wc_zrdxgnb0j88c",
+      "field": "english_gloss",
+      "candidate_set_sha256": "5076478d002facefd4483402b5073dd3b4edd0fdcdaab9c53a74506f7f37aa4a",
+      "evidence_sha256": "bdacedc637fbfd7f3523769c5083172c9a5809822f87f234b84e3893b2d7aa10",
+      "decision": "select",
+      "choices": [
+        {
+          "candidate_id": "wcc_03e35f9ba3de7cda83e2b55c",
+          "expected_text": "Letter"
+        }
+      ]
+    }
+  ]
+}
