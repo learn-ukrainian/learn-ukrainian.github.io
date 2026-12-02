@@ -988,3 +988,5 @@ data/datasets/word-cards/releases/*
 !data/datasets/word-cards/releases/v0.1.0-pilot/
 data/datasets/word-cards/releases/v0.1.0-pilot/*
 !data/datasets/word-cards/releases/v0.1.0-pilot/pairing-atlas0.json
+# Host-only word-card assembly builds; backed up via backup-allowlist.json path data/datasets; not versioned in git (#13568).
+data/datasets/word-cards/builds/

@@ -35,6 +35,7 @@ from scripts.atlas.a1_card_receipts import digest as receipt_digest
 from scripts.atlas.a1_card_receipts import make_receipt
 from scripts.atlas.allocate_pilot_identities import BUILD_PREFIX, HOLDING_BASIS, HOLDING_BUILD_PREFIX
 from scripts.atlas.word_card_resolver import _project, aid, card_version
+from scripts.ingest import grac_frequency_ingest as grac_ingest
 from scripts.wiki import sum20_mirror
 from tests.test_word_card_sources import (
     ENTRY_DDL,
@@ -104,6 +105,20 @@ class World:
                              "pos TEXT, type TEXT, text TEXT, source TEXT)")
         self.sources.execute("CREATE TABLE frazeolohichnyi (id INTEGER PRIMARY KEY, word TEXT, definition TEXT, "
                              "text TEXT, source TEXT)")
+        self.sources.execute("CREATE TABLE dmklinger_uk_en (id INTEGER PRIMARY KEY, word TEXT NOT NULL, pos TEXT, "
+                             "translations TEXT, text TEXT NOT NULL DEFAULT '', source TEXT)")
+        self.sources.execute("CREATE TABLE textbooks (id INTEGER PRIMARY KEY, chunk_id TEXT, source_file TEXT, "
+                             "title TEXT, text TEXT, grade TEXT)")
+        self.sources.execute("CREATE TABLE literary_texts (id INTEGER PRIMARY KEY, chunk_id TEXT, source_file TEXT, "
+                             "text TEXT, author TEXT, work TEXT, work_id TEXT, source_url TEXT, "
+                             "language_period TEXT, genre TEXT)")
+        # The offline GRAC wordlist snapshot (scripts/ingest/grac_frequency_ingest.py schema): one partial lemma
+        # band, complete down to frequency 50.
+        self.grac = sqlite3.connect(":memory:")
+        self.grac.executescript(grac_ingest.SCHEMA)
+        self.grac.execute("INSERT INTO provenance VALUES ('lemma',1,'grac19a','api','manatee',5,1000,'fixture',1)")
+        self.grac.execute("INSERT INTO checkpoint VALUES ('lemma',1,0)")
+        self.grac.execute("INSERT INTO frequency_cursor VALUES ('lemma',49,9000)")
         self.vesum.executescript(VESUM_DDL + f"INSERT INTO vesum_build_metadata VALUES ('canonical_jsonl_sha256', "
                                              f"'{'5' * 64}');")
         self.vesum_id = 0
@@ -111,6 +126,9 @@ class World:
     def next(self):
         self.counter += 1
         return self.counter
+
+    def grac_lemma(self, lemma, frq):
+        self.grac.execute("INSERT INTO items VALUES ('lemma',?,?,?,1)", (lemma, frq, frq / 1000))
 
     def vesum_form(self, entry, lemma, form, tags, comment=None, pos="noun"):
         self.vesum_id += 1
@@ -210,6 +228,7 @@ class World:
             entry["key_at_creation"]["pos"] = pos_by_unit.get(unit["unit_key"], entry["key_at_creation"]["pos"] or "noun")
         self.sources.commit()
         self.vesum.commit()
+        self.grac.commit()
 
 
 def build_world():
@@ -269,11 +288,16 @@ def build_world():
     w.mwe(1, "<ID>1</ID>|<fna>перша фраза</fna>|<fras>}}|перша фраза {{</fras>}}",
           "пер[']ш[/']а фраза. Означення першої фрази. Цитата першої фрази (Автор Один).")
     w.mwe(2, "друга фраза {{</fras>}}", "друга фраза. Зовсім інший текст (Автор Три).")
+    w.grac_lemma("альфа", 1234)
+    insert(w.sources, "dmklinger_uk_en", {"id": 1, "word": "бета", "pos": "noun",
+                                          "translations": json.dumps(["beta one", "beta two"]), "text": "бета"})
+    insert(w.sources, "dmklinger_uk_en", {"id": 2, "word": "бета", "pos": "verb",
+                                          "translations": json.dumps(["to beta"]), "text": "бета"})
     w.finish({"ulif:partition:дельта:5": "adv"})
     return w
 
 
-def make_inputs(w, scratch, registry=None):
+def make_inputs(w, scratch, registry=None, judgments=None):
     manifest = {"manifest_sha256": MANIFEST_SHA, "rules_version": "rules-v1-draft", "normaliser_version": "norm-v1",
                 "selection": {"units": w.units, "source_records": w.records},
                 "database_file_sha256": {"sources": "a" * 64, "atlas": "b" * 64, "vesum": "c" * 64}}
@@ -282,7 +306,7 @@ def make_inputs(w, scratch, registry=None):
     register = {"schema_version": 2, "sources": [
         {"id": s, "appears_in": ["internal", "site", "dataset"]}
         for s in ("ulif", "vesum", "puls", "frazeolohichnyi", "ukrainian_word_stress", "sum20",
-                  "sum20_slovnyk_mirror", "vts_busel_slovnyk_me")]}
+                  "sum20_slovnyk_mirror", "vts_busel_slovnyk_me", *sorted(wa.SUPPLEMENTAL_SOURCES))]}
     scratch.mkdir(parents=True, exist_ok=True)
     extract = scratch / "extract.sqlite"
     entry_ids = sorted(r["raw_row"]["id"] for r in w.records if r["table"] == "ulif_dictua_entries")
@@ -290,8 +314,9 @@ def make_inputs(w, scratch, registry=None):
     hashes = {"vesum_canonical": "5" * 64, "registry_file": "e" * 64, "register_entries": "f" * 64,
               "sources_file": "a" * 64, "atlas_file": "b" * 64, "manifest": MANIFEST_SHA, "frozen_rows_verified": 0,
               "extract_rows": extracted["tables"], "extract_sha256": extracted["content_sha256"]}
-    sources = src.PilotSources(w.sources, w.vesum, w.raw)
-    return wa.Inputs(manifest, registry, register, sources, hashes, wa.wp3_card_units(extract, set(entry_ids)))
+    sources = src.PilotSources(w.sources, w.vesum, w.raw, grac=w.grac)
+    return wa.Inputs(manifest, registry, register, sources, hashes, wa.wp3_card_units(extract, set(entry_ids)),
+                     judgments=judgments)
 
 
 @pytest.fixture(scope="module")
@@ -749,6 +774,114 @@ def test_ledger_covers_every_applicable_field(result):
         card = result["cards"][card_id]
         names = set(wa.MWE_FIELDS if card["card_kind"] == "mwe" else wa.CARD_FIELDS) | set(wa.SENSE_FIELDS)
         assert names <= set(item["fields"])
+
+
+def gloss_item(result, spelling="бета"):
+    card = card_of(result, spelling)
+    return card, next(i for i in result["queue"]["items"]
+                      if i["card_id"] == card["card_id"] and i["field"] == "english_gloss")
+
+
+def select(item, *candidates, text=None):
+    return {"schema_version": wa.JUDGMENTS_VERSION, "judgments": [{
+        "card_id": item["card_id"], "field": item["field"], "candidate_set_sha256": item["candidate_set_sha256"],
+        "evidence_sha256": item["evidence_sha256"], "decision": "select",
+        "choices": [{"candidate_id": c["candidate_id"], "expected_text": text or c["text"]} for c in candidates]}]}
+
+
+def test_multi_candidate_field_without_judgment_is_held_pending(result):
+    """Defect class: silent auto-pick. A field with several store candidates and no committed judgment is queued and
+    held `judgment_pending`; the builder never asserts any candidate by itself."""
+    card, item = gloss_item(result)
+    assert [(c["source_id"], c["text"]) for c in item["candidates"]] == [("dmklinger", "beta one"),
+                                                                         ("dmklinger", "beta two")]
+    assert item["status"] == "judgment_pending"
+    field = result["ledger"].cards[card["card_id"]]["fields"]["english_gloss"]
+    assert (field["disposition"], field["reason"], field["candidates"]) == ("held", "judgment_pending", 2)
+    assert field["excluded"] == {"dmklinger:part_of_speech_mismatch": 1}
+    assert not [a for c in result["cards"].values() for a in c["assertions"]
+                if a["field"] in wa.JUDGMENT_FIELDS and a["source_id"] in wa.SUPPLEMENTAL_SOURCES]
+
+
+@pytest.mark.parametrize("damage, reason", [
+    ("text", "judgment_expected_text_mismatch"),
+    ("candidate", "judgment_unknown_candidate"),
+    ("set", "judgment_candidate_set_changed"),
+    ("evidence", "judgment_evidence_changed"),
+    ("batch", "judgment_batch_malformed"),
+    ("null_file", "judgment_batch_malformed"),
+])
+def test_judgment_expected_text_differing_from_store_refuses(world, result, tmp_path, damage, reason):
+    """Defect class: judgment drift accepted silently. A judgment whose copied text differs from the store, that
+    names a candidate the store no longer offers, or that was made against another candidate set refuses the build
+    with a typed reason instead of asserting."""
+    _, item = gloss_item(result)
+    judgments = select(item, item["candidates"][0], text="beta one (edited)" if damage == "text" else None)
+    choice = judgments["judgments"][0]
+    if damage == "candidate":
+        choice["choices"][0]["candidate_id"] = "wcc_" + "0" * 24
+    if damage == "set":
+        choice["candidate_set_sha256"] = "0" * 64
+    if damage == "evidence":
+        choice["evidence_sha256"] = "0" * 64
+    if damage == "batch":
+        judgments = False  # a falsy malformed batch is refused, never read as "no judgments"
+    with pytest.raises(wa.JudgmentRefusal) as refused:
+        if damage == "null_file":  # a supplied file holding JSON null is malformed, not an omitted batch
+            (tmp_path / "null.json").write_text("null")
+            wa.load_judgments(tmp_path / "null.json")
+        wa.build(make_inputs(world, tmp_path / "judged", judgments=judgments))
+    assert refused.value.reason == reason
+
+
+def test_selected_judgment_asserts_and_verifies(world, result, tmp_path):
+    """Defect class: judged value unverifiable or unbound. A valid judgment asserts exactly the chosen store text on the
+    card, verification re-reads it and requires the judgment that selected it, and the same result checked without
+    that judgment fails its locator check."""
+    card, item = gloss_item(result)
+    judged_inputs = make_inputs(world, tmp_path / "judged", judgments=select(item, item["candidates"][1]))
+    judged = wa.build(judged_inputs)
+    card = judged["cards"][card["card_id"]]
+    (gloss,) = assertions(card, "english_gloss")
+    assert (gloss["source_id"], gloss["value"], gloss["subject"]) == (
+        "dmklinger", "beta two", {"kind": "card", "id": card["card_id"]})
+    assert judged["ledger"].cards[card["card_id"]]["fields"]["english_gloss"]["disposition"] == "asserted"
+    assert judged["build_id"] != result["build_id"]
+    assert verify.verify(judged_inputs, judged, wa.build(judged_inputs))["passed"] is True
+    unbound = verify.verify(make_inputs(world, tmp_path / "plain"), judged)["locators"]
+    assert unbound["errors"] == {"dmklinger:english_gloss:judgment_unbound": 1}
+    # The verifier re-binds the judgment to the current candidates and compares the whole assertion content.
+    stale = select(item, item["candidates"][1])
+    stale["judgments"][0]["evidence_sha256"] = "0" * 64
+    assert verify.verify(make_inputs(world, tmp_path / "stale", judgments=stale), judged)["locators"]["errors"] == {
+        "dmklinger:english_gloss:judgment_unbound": 1}
+    altered = copy.deepcopy(judged)
+    (moved,) = assertions(altered["cards"][card["card_id"]], "english_gloss")
+    moved["value_norm"] = "beta one"
+    assert verify.verify(judged_inputs, altered)["locators"]["errors"] == {
+        "dmklinger:english_gloss:judgment_unbound": 1}
+
+
+def test_frequency_reads_offline_snapshot_and_holds_absence(world, result, tmp_path, monkeypatch):
+    """Defect class: live or zero-as-absent frequency. Frequency is the offline snapshot's lemma row; a lemma outside
+    the partial snapshot is held as unknown with the snapshot floor, never zero; no live GRAC call is made; an
+    unbound snapshot refuses the build."""
+    from scripts.rag import source_query
+
+    monkeypatch.setattr(source_query, "_get", lambda *a, **k: pytest.fail("live GRAC request"))
+    rebuilt = wa.build(make_inputs(world, tmp_path / "offline"))
+    alpha = card_of(rebuilt, "альфа")
+    assert [(a["source_id"], a["value"], a["locator"]) for a in assertions(alpha, "frequency")] == [
+        ("grac", "1234", "grac:items:lemma:альфа")]
+    beta = card_of(rebuilt, "бета")
+    assert not assertions(beta, "frequency")
+    held = rebuilt["ledger"].cards[beta["card_id"]]["fields"]["frequency"]
+    assert (held["disposition"], held["reason"], held["snapshot_complete"], held["snapshot_floor"]) == (
+        "held", "frequency_not_in_snapshot", False, 50)
+    unbound = make_inputs(world, tmp_path / "unbound")
+    unbound.sources.grac = None
+    with pytest.raises(src.SourceAuthenticityError):
+        wa.build(unbound)
 
 
 def test_unallocated_card_is_refused(inputs):
@@ -1443,10 +1576,11 @@ def test_cli_rehearse_and_build_writes_are_guarded(monkeypatch, tmp_path):
     assert calls and tmp_path / "rehearse" / "takedown-rehearsal.json" in calls[0]
     calls.clear()
     result = {"build_id": "b", "ledger": wa.Ledger(), "block": {"inputs": {}, "rules_version": "r"}, "takedown": [],
-              "cards": {"wc_x": {"card_kind": "lexeme", "links": []}}}
+              "cards": {"wc_x": {"card_kind": "lexeme", "links": []}}, "queue": {"items": []}}
     monkeypatch.setattr(wa, "meaning_report", lambda _: {"lexemes": 1})
     wa.write_output(tmp_path / "build", result, {})
     assert tmp_path / "build" / "cards" / "wc_x.json" in calls[0]
+    assert tmp_path / "build" / "decision-queue.json" in calls[0]
 
 
 @pytest.fixture
@@ -1482,6 +1616,8 @@ def host_store_paths():
 
 
 @pytest.mark.usefixtures("committed_pilot")  # the real pilot under the production allocation pin
+# Host-only: three full builds (build, then verify's rebuild pair), each scanning the example corpora once.
+@pytest.mark.timeout(900)
 def test_host_pilot_builds_and_verifies_end_to_end(host_scratch, capsys, monkeypatch):
     """Host-only product proof through the real CLI: the frozen pilot assembles over the canonical read-only
     stores, every locator resolves, derived forms authenticate, relation units are conserved, rebuild is identical."""
@@ -2160,7 +2296,7 @@ def test_r3f1_cli_allocation_refusal_preserves_existing_output(committed_pilot, 
 
 def test_r3f1_cli_verify_rejects_independent_disk_tampering(world, host_scratch, monkeypatch, capsys):
     # Bounded local inputs: the synthetic world stands in for the loader; build, verify and on-disk checks are real.
-    monkeypatch.setattr(wa, "load_inputs", lambda *args: make_inputs(world, args[7]))
+    monkeypatch.setattr(wa, "load_inputs", lambda *args, **kwargs: make_inputs(world, args[7]))
     output = host_scratch / "pilot"
     stores = [arg for name in ("sources", "vesum", "atlas") for arg in (f"--{name}-db", str(host_scratch / name))]
     args = ["--manifest", "m.json", "--registry", "r.json", "--register", "g.yaml", "--output", str(output), *stores]
@@ -2175,6 +2311,12 @@ def test_r3f1_cli_verify_rejects_independent_disk_tampering(world, host_scratch,
         card["senses"][0]["state"] = "active"
         return [card]
 
+    queue = output / "decision-queue.json"
+    built_queue = queue.read_bytes()
+    queue.write_text("{}\n")
+    assert wa.main(["verify", *args]) == 1
+    assert json.loads(capsys.readouterr().out)["on_disk"]["decision_queue"] is False
+    queue.write_bytes(built_queue)
     for edit in (tamper_sense, forge_homograph_swap):
         cards = copy.deepcopy(built)
         for card in edit(cards):

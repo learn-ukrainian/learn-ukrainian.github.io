@@ -130,7 +130,7 @@ def test_excluded_names_remain_accounted_for(pilot_cards, tmp_path):
                      sources={source: {"has": False, "used": False, "reason": "identity_unresolved"}
                               for source in wa.meanings.SOURCES}, identity_status="unresolved")
     result = {"cards": pilot_cards, "ledger": ledger, "build_id": "fixture",
-              "block": {"inputs": {}, "rules_version": "fixture"}, "takedown": []}
+              "block": {"inputs": {}, "rules_version": "fixture"}, "takedown": [], "queue": {"items": []}}
     wa.write_output(tmp_path, result, {})
     written = foundation.load(tmp_path / "ledger.json")
     assert set(written["excluded_cards"]) == {f"name-{i}" for i in range(12)}

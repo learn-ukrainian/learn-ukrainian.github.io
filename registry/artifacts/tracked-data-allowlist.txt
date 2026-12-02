@@ -9,6 +9,7 @@ data/datasets/hramatka_uk_pedagogy_v1/README.md
 data/datasets/hramatka_uk_pedagogy_v1/hramatka_uk_pedagogy_v1.jsonl
 data/datasets/word-cards/receipts/a1-candidate-bridge.json
 data/datasets/word-cards/receipts/a1-original50-recovery.json
+data/datasets/word-cards/receipts/source-baseline-legacy123-rebuild.json
 data/datasets/word-cards/releases/v0.1.0-pilot/pairing-atlas0-held43.json
 data/datasets/word-cards/releases/v0.1.0-pilot/pairing-atlas0.json
 data/processed/esum_vol1.jsonl

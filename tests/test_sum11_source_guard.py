@@ -115,6 +115,28 @@ OPEN_MODEL_CONTEXT_LINES = {
         'sum11_normative_hits = []',
         'sum11_normative_hits.append(f"Line {r.line_number}: cites Soviet СУМ-11 as normative authority")',
     }),
+    # Tracked legacy123 builder: these lines name the contrast packet only.
+    # SUM-11 is never a source of meaning, norm, stress, or verification here.
+    'scripts/projects/open_model_data/build_source_baseline.py': frozenset({
+        '"SRC-SUM11",',
+        '"G-SUM11",',
+        '"reason": "SUM-11 supplies contrastive Sovietization context only, never modern norm/meaning/stress",',
+        '"reason": "SUM-11 is prohibited as a modern normative authority per P5 and P9",',
+        '# --- SRC-SUM11 (packet: sum11 id=1901 бабин, contrast context only) ---',
+        '"FROM sum11 WHERE id = 1901"',
+        '"range-sum11-packet",',
+        '"sum11",',
+        '"schema_version": "sum11-contrast-extract.v1",',
+        'identity={"key": "бабин", "homonym": None, "sense": None, "path": ["sum11", "contrast_only"], "occurrence": 0},',
+        'locator="sum11:contrast:id:1901",',
+        'ev_schema="sum11-contrast-extract.v1",',
+        'range_id="range-sum11-packet",',
+        'requirement_id="SRC-SUM11",',
+        'edition="СУМ-11 (1970-1980, contrastive Sovietization context only)",',
+        'range_desc="Packet SUM-11 historical contrast record id=1901 (бабин)",',
+        'source_locator="sum11:packet-1901",',
+        '{"range_id": "range-sum11-packet", "identity": s11_unit["identity"]},',
+    }),
     'scripts/projects/open_model_data/freeze_phase3_p1_universe.py': frozenset({
         '"lexical_sum11": "normative_lexical",',
     }),
