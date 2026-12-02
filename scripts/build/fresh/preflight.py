@@ -34,7 +34,7 @@ from scripts.curriculum.evidence import pack as pack_module
 from scripts.curriculum.evidence.word_records import printed
 from scripts.curriculum.resolver.ambiguity import readings
 from scripts.curriculum.resolver.inputs import Allowlist
-from scripts.curriculum.resolver.narrow import FormIndex
+from scripts.curriculum.resolver.narrow import FormIndex, learner_usable
 from scripts.curriculum.resolver.tokenize import lookup_form
 from scripts.curriculum.validate import quote_bytes
 
@@ -450,7 +450,9 @@ def preflight_lesson(
                 continue
             tag = form["tags"]
             spelling = form["form"]
-            if (tag in tags and form is forms_by_tag[tag]) or lookup_form(spelling).casefold() in spellings:
+            matches_tag = tag in tags and form is forms_by_tag[tag]
+            matches_spelling = learner_usable(form) and lookup_form(spelling).casefold() in spellings
+            if matches_tag or matches_spelling:
                 gaps.append(
                     Gap(
                         step=first_step_id,

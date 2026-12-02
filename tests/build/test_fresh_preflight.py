@@ -424,6 +424,17 @@ def test_preflight_printed_form_outside_core_cannot_escape_stress_check(
     other_form.update(stress_source="pending", stressed=None)
     if pending:
         lemma_form.update(stress_source="pending", stressed=None)
+    else:
+        word["forms"].append(
+            {
+                **lemma_form,
+                "tags": f"{other_form['tags']}:subst",
+                "learner": False,
+                "markers": ["subst"],
+                "stress_source": "pending",
+                "stressed": None,
+            }
+        )
     plan_entry = {
         "steps": [{"id": "s1", "practice": ["a1"]}],
         "inventory": {"vocabulary": {"core": []}},
