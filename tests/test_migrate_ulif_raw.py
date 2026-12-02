@@ -15,6 +15,13 @@ from scripts.lexicon.tools import migrate_ulif_raw
 from scripts.wiki import sources_db
 
 
+@pytest.fixture(autouse=True)
+def _cache_follows_fixture_db(monkeypatch: pytest.MonkeyPatch) -> None:
+    # LU_ULIF_RAW_CACHE always wins in cache_path; without this a configured
+    # cache outside tmp_path would receive these tests' raw rows.
+    monkeypatch.delenv("LU_ULIF_RAW_CACHE", raising=False)
+
+
 def test_migration_preserves_lookups_and_swaps_cleanly(tmp_path: Path, capsys):
     db = tmp_path / "sources.db"
     sources_db.store_ulif_dictua_entry(

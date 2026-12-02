@@ -450,8 +450,7 @@ def reconcile(
     # generation layout that would replace the selector link itself.
     require(
         not apply or store_kind(target).kind == "other",
-        f"{target} is a Sources store file (kind {store_kind(target).kind}); "
-        "use --apply-in-place under the store writer lock",
+        f"{target} is a Sources store file (kind {store_kind(target).kind}); --apply must not rename over it",
     )
     candidate: Path | None = None
     candidate_ingest_receipt: Path | None = None
