@@ -1,0 +1,51 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-13-13527-cont-01
+  attempt_id: b12
+  manifest_sha256: 3c5a34f2ff70a23b417d1754760977570f29a9a3ce3cde759e5bf09038dc983b
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "559e7928ffa8e5f784449864164c9d839618e13c89ec3d6172d92ed863330c46"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities: clean
+  evidence_fit:
+  - F-01
+  standard_and_ulp: clean
+findings:
+- id: F-01
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: Preview A1 course outcomes in English.
+  dimension: evidence_gap
+  severity: MINOR
+  claim: 'Lesson 1 s1 presents five first-contact skills as ''A1 course outcomes'':
+    greeting, self-introduction, a short exchange, recognising a printed label and
+    writing one''s name on a form. No evidence record supports this list. s1 cites
+    only T-001, T-003 and T-006, which cover language family, diaspora and state status.
+    The list also understates the A1 course, which the arc continues through time,
+    shopping, health, past/future and emergencies (positions 22–54). An adult could
+    take these five items as the whole goal of A1. The searches found no source for
+    an A1 outcome list. The fix is for the pack builder to add a sourced outcome record,
+    or for the plan to label these as early-course outcomes. Lesson 2''s recap draws
+    its goals from this same preview, so this also bears on activities.'
+  unsupported_by_source:
+    searches:
+    - receipt: rr-6f347ed9d6d046371ba8
+      outcome: hits_but_no_support
+    - receipt: rr-56315ae2f18e055605aa
+      outcome: no_hits
+  could_be_a_gate: 'no'

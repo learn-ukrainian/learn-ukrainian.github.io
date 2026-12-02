@@ -3,7 +3,7 @@ module: introduction-to-ukrainian
 level: a1
 sequence: 1
 slug: introduction-to-ukrainian
-version: '10.0'
+version: '11.0'
 title: Українська мова
 subtitle: An English orientation to the language and your own study routine
 focus: Language identity, a brief literary milestone, use in Ukraine and historical diaspora examples, the alphabet as an overview,
@@ -13,7 +13,7 @@ objectives:
 - Recognise Ukrainian as a language in its own right, in the Slavic group of the Indo-European family.
 - Explain what the 1798 publication dates in the account of the new Ukrainian literary language.
 - Identify Ukrainian as the state language of Ukraine and recognise historical documentation of its use in the diaspora.
-- Choose practical oral and written A1 course outcomes for a real situation.
+- Choose early oral and written course goals for a real situation.
 - Distinguish listening and speaking from reading and writing, and choose a balanced personal learning routine.
 connects_to:
 - sounds-letters-and-hello
@@ -38,6 +38,7 @@ changelog:
 - '9.0 (2026-12-02): Name the history and alphabet in the first lesson job. Use the workbook to diagnose
   a study routine and show the repair in feedback.'
 - '10.0 (2026-12-02): Isolate the speaking action in the workbook skills match.'
+- '11.0 (2026-12-02): Name the first-contact goals as early examples and preview later course tasks.'
 arc_ref:
   level: a1
   position: 1
@@ -50,7 +51,7 @@ lessons:
   title: Ukrainian language, alphabet and study goals
   kind: teach
   job: Identify Ukrainian's language family, state-language status, documented diaspora use and 1798 literary milestone,
-    distinguish sounds from letters in an alphabet overview, and match course outcomes to learning goals.
+    distinguish sounds from letters in an alphabet overview, and match early course tasks to learning goals.
   rationale: An adult can begin without decoding Cyrillic. Brief English checks ground the language identity, history
     and uses before the learner chooses study goals. The alphabet is an overview, with acquired sound-letter work
     beginning at position 2.
@@ -65,9 +66,11 @@ lessons:
     kind: teach
     teach: Ukrainian is a Slavic language in the Indo-European family (T-001). Article 10 of Ukraine's Constitution
       identifies Ukrainian as the state language of Ukraine (T-006). A study published in 1964 documented Ukrainian
-      in the United States and Canada (T-003). Preview A1 course outcomes in English. Learners will greet someone,
-      introduce themselves, take part in a short everyday exchange, recognise a familiar printed label and write their
-      name on a supported form. Show how each outcome fits a different practical goal.
+      in the United States and Canada (T-003). Preview the early first-contact goals from the course arc in English.
+      Learners will greet someone, introduce themselves, take part in a short everyday exchange, recognise a familiar
+      printed label and write their name on a supported form. Show how each example fits a practical goal. Use the
+      course map to preview later tasks such as telling the time, shopping, making a short personal profile and
+      explaining what hurts at a health appointment.
     introduces:
       letters: &id001 []
       grammar: &id002 []
