@@ -698,8 +698,9 @@ def scope_supported(relative: str, unit: str) -> bool:
     try:
         group = scope_cgroup(relative)
         pool = scope_cgroup(relative.split("/lu.slice/", 1)[0] + "/lu.slice")
+        uid = os.geteuid()
         return (
-            re.fullmatch(r"/user\.slice/user-\d+\.slice/user@\d+\.service/lu\.slice/[^/]+", relative) is not None
+            re.fullmatch(rf"/user\.slice/user-{uid}\.slice/user@{uid}\.service/lu\.slice/[^/]+", relative) is not None
             and group.name == unit
             and int((group / "memory.max").read_text()) == SCOPE_MEMORY_MAX
             and int((group / "memory.swap.max").read_text()) == 0
