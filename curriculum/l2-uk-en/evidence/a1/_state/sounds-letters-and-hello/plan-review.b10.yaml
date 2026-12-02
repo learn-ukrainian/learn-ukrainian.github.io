@@ -1,0 +1,49 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-13-13527-cont-02
+  attempt_id: b10
+  manifest_sha256: 9b37fd064fac0789cd453366c28d22432aac248097d6d6eacb1883d22d0f9fe2
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "45b980c800e54ee8cf4cef725ff16523ae298db5a263c85d464b3dfe1f45a851"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities: clean
+  evidence_fit:
+  - F-1
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 4
+    step: s1
+    quote: This instruction supersedes the older three-diagram note in the evidence
+      record.
+  dimension: evidence_use
+  severity: MINOR
+  claim: T-111 (8-klas-ukrmova-zabolotnyi-2025_s0047, search_text receipt) describes
+    falling and rising tone at the end of whole statement, question and exclamation
+    sentences. The pack record's supports line still says it grounds 'three newly
+    drawn pitch diagrams for the familiar one-word reply'. L4 s1 correctly overrides
+    this and limits T-111 to unscored descriptions of whole sentences. However, the
+    writer receives both the plan instruction and the conflicting pack note, which
+    risks a one-word or scored contour item that the arc's :596 preview rule forbids.
+    The fix is to reword the T-111 supports line in the evidence pack (a pack-builder
+    task); the plan itself needs no change.
+  expected: В усному мовленні в кінці розповідного речення тон понижуємо.
+  evidence:
+    receipt: rr-936dd3e0fb7a18a4d21e
+  could_be_a_gate: yes — flag a plan step that declares it supersedes a cited pack
+    record's supports text while that record is unchanged
