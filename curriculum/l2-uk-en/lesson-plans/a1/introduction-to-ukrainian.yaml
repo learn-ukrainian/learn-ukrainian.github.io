@@ -3,7 +3,7 @@ module: introduction-to-ukrainian
 level: a1
 sequence: 1
 slug: introduction-to-ukrainian
-version: '3.0'
+version: '4.0'
 title: Українська мова
 subtitle: An English orientation to the language and your own study routine
 focus: Language identity, a brief literary milestone, use in Ukraine and historical diaspora examples, the alphabet as an overview,
@@ -26,6 +26,7 @@ changelog:
   lesson that closes with the personal recap task.'
 - '3.0 (2026-12-02): Source the state-language status, apply the four study skills to everyday situations and make
   the recap success criteria the self-check.'
+- '4.0 (2026-12-02): Use an English title for lesson 2 and identify the video as a partial listening preview.'
 arc_ref:
   level: a1
   position: 1
@@ -85,7 +86,8 @@ lessons:
     needs: []
   - id: s3
     kind: teach
-    teach: The alphabet has 33 letters. Hearing and saying sounds differ from seeing and writing letters. Preview
+    teach: Use T-004 to explain that the alphabet has 33 letters. Hearing and saying sounds differ from seeing and
+      writing letters. Preview
       three outcomes from the A1 arc in English. Learners will greet someone, introduce themselves and take part
       in a short everyday exchange. Have the learner choose the outcome that fits the reason they identified in a1.
       After the alphabet preview, use X-001 for a reflection on why letters help with a practical task such as finding
@@ -127,9 +129,8 @@ lessons:
   - id: a3
     type: observe
     placement: inline
-    focus: Listen to the collected alphabet video in full with sound and picture visible, as an optional listening
-      preview. Notice the difference between heard sounds and visible letter shapes; no Ukrainian repetition, recognition
-      test or acquired-letter claim.
+    focus: Play V-001 with sound and picture as an optional preview of some letter sounds. Notice the difference
+      between heard sounds and visible letter shapes. Keep this as observation without testing recognition or repetition.
     targets: []
     learner_reads: []
   - id: a4
@@ -143,16 +144,15 @@ lessons:
     learner_reads: []
   videos:
   - evidence: V-001
-    use: 'Lesson 1, step s3, activity a3: optional whole-video listening input and alphabet overview. Sound and
-      picture remain visible together. The learner notices sound versus print without decoding or acquiring the
-      displayed alphabet.'
+    use: Optional listening preview of some letter sounds in lesson 1 a3. Keep sound and picture together so the
+      learner can notice sounds and letter shapes without having to read the letters.
   practice:
     vocabulary: core
     stress: []
     patterns: []
 - n: 2
   slug: my-study-plan
-  title: Мій план навчання
+  title: My study plan
   kind: teach
   closes_with_recap: true
   job: Make an English study plan that fits a real situation in which you want to use Ukrainian.
