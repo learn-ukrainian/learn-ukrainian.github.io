@@ -3,7 +3,7 @@ module: first-conversations
 level: a1
 sequence: 6
 slug: first-conversations
-version: '10.0'
+version: '11.0'
 title: Дуже приємно!
 subtitle: Purposeful first conversations and appropriate endings
 focus: Sustain a scaffolded 4-6-turn conversation with greetings, Добраніч, personal data, family and
@@ -45,6 +45,7 @@ changelog:
   tokens (W-296 via V-507, W-074 and W-226, avoiding word endings per T-501) to L1 a1 group-sort
   so it tests discrimination beyond the four taught examples (F-1), and populate L1
   practice.stress with W-202, W-206, W-074 and W-226 (F-2).'
+- '11.0 (2026-12-02): Remove the final vowel from L1 a1 and retire W-259 from recycled practice.'
 arc_ref:
   level: a1
   position: 6
@@ -105,7 +106,6 @@ lessons:
       - W-226
       - W-227
       - W-245
-      - W-259
       - W-206
       - W-236
       - W-292
@@ -147,7 +147,6 @@ lessons:
       - W-226
       - W-227
       - W-245
-      - W-259
       - W-206
       - W-236
     evidence: &id003
@@ -190,7 +189,6 @@ lessons:
       - W-226
       - W-227
       - W-245
-      - W-259
       - W-206
     evidence: *id003
     practice:
@@ -206,8 +204,8 @@ lessons:
       unavailable) and sort highlighted non-final vowel occurrences into clear stressed vowels
       versus approximated unstressed vowels (T-501), combining the worked items—stressed «е» in
       «день», unstressed «е» in «сестра», unstressed first «и» and stressed second «и» in
-      «дитина»—with acquired transfer items not labelled in s1—unstressed first «е» and stressed
-      second «е» in «мене» (V-507, W-296), unstressed «и» in «привіт» (W-074) and stressed «е» in
+      «дитина»—with acquired transfer items not labelled in s1—unstressed first «е» in «мене» (V-507, W-296),
+      unstressed «и» in «привіт» (W-074) and stressed «е» in
       «студент» (W-226), avoiding word endings per T-501 so neither recall nor syllable count
       gives away the key. Explain each vowel's pronunciation tendency in the key while keeping
       spelling unchanged. After the check, hear the name question and rehearse a reply opening
@@ -629,7 +627,6 @@ lessons:
       - W-226
       - W-227
       - W-245
-      - W-259
       - W-205
       - W-081
       - W-101
@@ -671,7 +668,6 @@ lessons:
       - W-226
       - W-227
       - W-245
-      - W-259
       - W-205
       - W-081
       - W-101

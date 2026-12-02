@@ -3,16 +3,16 @@ module: things-have-gender
 level: a1
 sequence: 8
 slug: things-have-gender
-version: '8.0'
+version: '9.0'
 title: Рід іменників
-subtitle: Familiar belongings, noun gender and the complete singular possessive set
-focus: Identify familiar belongings using noun gender and the complete singular possessive set, including
-  наш, ваш, їхній. Read and make labels for the things people use at home and in a shared study space,
+subtitle: Familiar belongings, noun gender and singular possessive labels
+focus: Identify familiar belongings using noun gender and singular possessives, including наш, ваш,
+  їхній. Read and make labels for the things people use at home and in a shared study space,
   with English support.
 objectives:
 - Identify familiar belongings with sourced masculine, feminine and neuter singular noun classes.
 - Use all singular-gender forms of my, your, our, polite/plural your and their.
-- Use invariant his and her labels and distinguish owner meaning from noun agreement.
+- Use the invariant label for her and distinguish owner meaning from noun agreement.
 - Read and produce useful labels that allow another person to identify an object and its owner.
 connects_to:
 - what-is-it-like
@@ -43,6 +43,8 @@ changelog:
   possessive-pronoun record S-701 from L1 noun-gender G-a1-027 while keeping S-701 on L2/L3
   possessive steps (F-3); separate keyed placement from free personalized relabelling in L5
   recap and add W-232/W-278 forms to L5 T-702 learner_reads (F-4).'
+- '9.0 (2026-12-02): Teach invariant agreement with the verified form for her. The form for his
+  (W-232) awaits exact-form stress verification.'
 arc_ref:
   level: a1
   position: 8
@@ -654,34 +656,25 @@ lessons:
     - a2
 - n: 4
   slug: his-hers-and-my-desk
-  title: Say which things are his or hers
+  title: Say which things are hers
   kind: teach
-  job: Identify belongings with his and her and distinguish these invariant forms from the agreeing possessive
-    families.
-  rationale: The invariant forms complete the singular possessive set. Owner meaning changes the label
-    while noun gender leaves these two forms unchanged. A mixed set checks the pattern without adding
-    oblique-pronoun grammar. English explains the task and the source-grounded model. Spoken rehearsal
-    precedes supported print. New words are chosen for this adult purpose rather than to fill a vocabulary
-    quota; no activity prompt gives its answer, and choice order is shuffled.
+  job: Identify her belongings and compare the invariant owner label with the agreeing possessive forms.
+  rationale: One person can own objects with different grammatical genders. The label for her keeps
+    the same form across those nouns. Reusing the nouns with another owner shows where agreement
+    matters. English explains the task and the source-grounded model. Spoken rehearsal precedes print.
   inventory:
     phonetics:
       letters: &id011 []
       sounds: []
     grammar:
     - id: G-a1-030
-      point: The possessives for his and her keep their form across singular noun genders; they are distinguished
-        from the agreeing possessive set.
+      point: The possessive for her keeps its form across singular noun genders. The agreeing
+        possessives change with noun gender.
       evidence:
       - T-703
       - T-702
     vocabulary:
       core:
-      - lemma: його
-        evidence: W-232
-        forms:
-        - adj:m:v_naz:nv:pron:pos
-        - adj:f:v_naz:nv:pron:pos
-        - adj:n:v_naz:nv:pron:pos
       - lemma: її
         evidence: W-278
         forms:
@@ -723,18 +716,15 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Use the possessive column and examples in T-703 to introduce W-232 and W-278 as independent
-      possessive labels for his and her. Change the singular noun through all three genders while
-      preserving the possessive form. Contrast
-      with the agreeing possessives from T-702. Show the wardrobe and sofa in a room picture and
-      the pencil and wallet in a close-up. Say the new object labels and show which items belong
-      to each of two people. Keep the focus on possessive labels.
+    teach: Use the T-703 example for her to introduce W-278. Change the singular noun through all
+      three genders while preserving the possessive form. Compare with the agreeing possessives
+      from T-702. Show the wardrobe and sofa in a room picture and the pencil and wallet in a
+      close-up. Say the new object labels and show who owns each item.
     introduces:
       letters: *id011
       grammar: &id012
       - G-a1-030
       vocabulary:
-      - W-232
       - W-278
       - W-208
       - W-230
@@ -772,7 +762,6 @@ lessons:
     uses:
       grammar: *id012
       vocabulary:
-      - W-232
       - W-278
       - W-208
       - W-230
@@ -804,11 +793,10 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: Observe three singular nouns with each invariant possessive. Say a chosen label, then change
-      the noun and notice which part stays the same. Compare with an agreeing my or their label using
-      the same acquired nouns.
+    focus: Observe a singular noun of each gender with the possessive form for her. Say a chosen
+      label, then change the noun and notice which part stays the same. Compare with an agreeing
+      my or their label using the same nouns.
     targets:
-    - W-232
     - W-278
     - W-208
     - W-230
@@ -818,16 +806,16 @@ lessons:
   - id: a2
     type: quiz
     placement: workbook
-    focus: Select a complete singular label from a mixed owner-and-object context using all seven possessive
-      families across the set. Each item has clearly wrong owner or agreement distractors and one key;
-      shuffle choices and explain the source-grounded reason without revealing the answer in the prompt.
+    focus: Select a complete singular label from a mixed owner-and-object context. Cover the five
+      agreeing possessive families and the invariant label for her across the set. Each item has
+      distractors with the wrong owner or agreement and one key. Shuffle choices and explain the
+      source-grounded reason in feedback.
     targets:
     - W-010
     - W-011
     - W-013
     - W-014
     - W-015
-    - W-232
     - W-278
     - W-208
     - W-230
@@ -911,11 +899,6 @@ lessons:
     - їхнє книжка
     - їхнє телефон
     - їхнє вікно
-    - його шафа
-    - його олівець
-    - його книжка
-    - його телефон
-    - його вікно
     - її шафа
     - її олівець
     - її книжка
@@ -924,11 +907,11 @@ lessons:
   - id: a3
     type: match-up
     placement: workbook
-    focus: Match pictured wallets and sofas to their complete labels using his or her, with a
-      named owner on each card. Include a different familiar noun gender for the same owner.
-      Explain which part of the phrase follows the owner and stays the same across the nouns.
+    focus: Match pictured belongings to complete labels. Give one woman a wallet, a wardrobe and a
+      window so the nouns cover three genders. Give a second set to two named co-owners and use
+      the agreeing labels for their belongings. Explain how each label identifies the owner and object.
     targets:
-    - W-232
+    - W-015
     - W-278
     - W-228
     - W-254
@@ -939,7 +922,7 @@ lessons:
   - evidence: V-701
     use: Revisit familiar object names before comparing labels for two owners.
   - evidence: V-702
-    use: Listen for familiar ownership words, then compare the worked labels for his and her belongings.
+    use: Listen for familiar ownership words, then compare the worked labels for her belongings.
   practice:
     vocabulary: core
     stress: []
@@ -978,7 +961,6 @@ lessons:
       - W-211
       - W-221
       - W-262
-      - W-232
       - W-278
       - W-208
       - W-230
@@ -1024,7 +1006,6 @@ lessons:
       - W-211
       - W-221
       - W-262
-      - W-232
       - W-278
       - W-208
       - W-230
@@ -1064,7 +1045,7 @@ lessons:
         (personalized relabelling): pick three familiar singular belongings, assign them to
         yourself, another person (such as a named owner or recycled family card) or a group, and
         create your own spoken or written labels. Change an owner and a noun, then adapt the
-        labels. Include at least one his or her label and at least one agreeing possessive label.
+        labels. Include at least one label for her and at least one agreeing possessive label.
         Compare both to the worked labels to explain what changes with the noun’s gender.'
       response_mode: spoken_or_written
       success_criteria_en:
@@ -1072,7 +1053,7 @@ lessons:
       - The Phase 2 noun labels identify the intended familiar objects.
       - The Phase 2 possessive meaning identifies the intended owner.
       - Agreeing possessives match the possessed singular noun’s sourced gender.
-      - His and her keep their form when the noun gender changes.
+      - The label for her keeps its possessive form when the noun gender changes.
       - Changing an owner and a noun produces a newly adapted label rather than a copied model.
       learner_reads:
       - ref: T-702
@@ -1092,7 +1073,6 @@ lessons:
         - їхній
         - їхня
         - їхнє
-        - його
         - її
   consolidation: []
   activities: []

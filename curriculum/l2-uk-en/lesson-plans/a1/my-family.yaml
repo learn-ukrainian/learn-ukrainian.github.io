@@ -3,7 +3,7 @@ module: my-family
 level: a1
 sequence: 4
 slug: my-family
-version: '11.0'
+version: '12.0'
 title: родина
 subtitle: Family photo captions, five new letters, the apostrophe and the b/p sound pair
 focus: Introduce people in a chosen family photo or equivalent using supported possessive phrases.
@@ -41,6 +41,8 @@ changelog:
   name the work of the third lesson.'
 - '11.0 (2026-12-01): Offer both practised parent caption pairs in the recap
   and ground the romantic noun cues in their attested meaning.'
+- '12.0 (2026-12-02): Use five stress-verified words in the opening-sound sort and preserve the
+  child and spouse tasks while the two romantic nouns await exact-form stress verification.'
 arc_ref:
   level: a1
   position: 4
@@ -249,7 +251,7 @@ lessons:
   slug: family-and-apostrophe
   title: сім’я
   kind: teach
-  job: Read a family word with the apostrophe and choose labels for children, spouses or partners.
+  job: Read a family word with the apostrophe and choose labels for children and spouses.
   rationale: Separate pronunciation has an immediate use in a familiar family label. The source rules
     are reduced to the encountered pattern; no exhaustive spelling exceptions or line-break drills appear.
     English explains the task and the source-grounded model. Spoken rehearsal precedes supported print.
@@ -292,14 +294,6 @@ lessons:
         evidence: W-233
         forms:
         - noun:anim:m:v_naz
-      - lemma: коханий
-        evidence: W-313
-        forms:
-        - noun:anim:m:v_naz
-      - lemma: кохана
-        evidence: W-314
-        forms:
-        - noun:anim:f:v_naz
       incidental: []
       recycled:
       - W-081
@@ -319,8 +313,7 @@ lessons:
       «моя донька», then show the matching your captions. Reuse the speaker arrow from lesson 1.
       Offer the wife and husband labels in two worked adult spouse profiles. Play V-307 and V-310
       with each photo cue. Teach the spouse meanings here and keep the labels by ear until Ж and Ч
-      are acquired. On separate romantic-profile cards, use the two printed nouns with their
-      attested English cues, “beloved man” and “beloved woman”. Let the learner choose the scenario.
+      are acquired. Let the learner choose a worked adult profile.
     introduces:
       letters: *id004
       grammar: &id005
@@ -332,8 +325,6 @@ lessons:
       - W-229
       - W-240
       - W-233
-      - W-313
-      - W-314
     uses:
       grammar: []
       vocabulary:
@@ -365,8 +356,6 @@ lessons:
       - W-229
       - W-240
       - W-233
-      - W-313
-      - W-314
       - W-081
       - W-101
       - W-205
@@ -386,8 +375,7 @@ lessons:
     placement: inline
     focus: Observe the apostrophe in the source-attested family word. Use the two separate print cues
       from T-301 and say the worked form. Use the word as the title of a family photo. Match the English
-      spouse cues to their two adult photos and rehearse the oral models. Match the separate print
-      cards to the profiles that explicitly cue the beloved man or woman.
+      spouse cues to their two adult photos and rehearse the oral models.
     targets:
     - W-138
     - W-202
@@ -395,17 +383,14 @@ lessons:
     - W-229
     - W-240
     - W-233
-    - W-313
-    - W-314
     learner_reads: []
   - id: a2
     type: quiz
     placement: workbook
     focus: Select a label matching a person or group on a fictional family card. Include the one-child
-      and group-photo contrast. Each item has at least
-      two plausible printed choices with exactly one contextual key. Keep the two words for a family out
-      of the same item. Use the precise English meaning “beloved man” or “beloved woman” for the
-      two romantic nouns. Shuffle the choices and explain the relationship in feedback.
+      and group-photo contrast. Each item has at least two plausible printed choices with exactly one
+      contextual key. Put the two words for a family in separate items. Shuffle the choices and explain
+      the relationship in feedback.
     targets:
     - W-138
     - W-202
@@ -414,8 +399,6 @@ lessons:
     - W-081
     - W-101
     - W-205
-    - W-313
-    - W-314
     learner_reads: []
     options:
     - сім’я
@@ -426,8 +409,6 @@ lessons:
     - донька
     - мама
     - тато
-    - коханий
-    - кохана
   - id: a3
     type: quiz
     placement: workbook
@@ -522,7 +503,6 @@ lessons:
       - W-158
       - W-229
       - W-074
-      - W-274
   steps:
   - id: s1
     kind: teach
@@ -566,7 +546,6 @@ lessons:
       - W-158
       - W-229
       - W-074
-      - W-274
     evidence: &id009
     - T-305
     - T-303
@@ -605,7 +584,6 @@ lessons:
       - W-158
       - W-229
       - W-074
-      - W-274
     evidence: *id009
     practice:
     - a2
@@ -654,7 +632,7 @@ lessons:
   - id: a3
     type: group-sort
     placement: workbook
-    focus: Sort the opening sounds of «брат», «бабуся», «привіт», «па-па», «дідусь» and «тато»
+    focus: Sort the opening sounds of «брат», «бабуся», «привіт», «дідусь» and «тато»
       by voice or noise alone. Shuffle the words and give the opening sound, group and reason for
       each answer. Use T-305 to review throat vibration and the Д/Т pair from position 3. Finish by
       tapping the strongest beat in two family words and comparing with the stress-marked models.
@@ -665,7 +643,6 @@ lessons:
     - W-235
     - W-101
     - W-074
-    - W-274
     learner_reads: []
   videos:
   - evidence: V-301

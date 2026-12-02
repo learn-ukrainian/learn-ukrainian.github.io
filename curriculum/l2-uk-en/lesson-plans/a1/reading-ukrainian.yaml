@@ -3,7 +3,7 @@ module: reading-ukrainian
 level: a1
 sequence: 5
 slug: reading-ukrainian
-version: '21.0'
+version: '22.0'
 title: Алфавіт
 subtitle: Useful labels, complete letter acquisition and handwritten recognition
 focus: Complete the alphabet through useful labels and short exchanges. Decode new combinations of
@@ -56,6 +56,7 @@ changelog:
   writing in L5 s3/a3 and L6 recap criteria to fulfil S-402 in full (F-2); move free personal-name
   writing out of scored L5 match-up a2 and quiz a4 into unscored inline observe step s3/a3 so
   scored activities keep closed answer sets (F-3).'
+- '22.0 (2026-12-02): Use the sourced country label to practise Ц and remove W-259 from print and recycling.'
 arc_ref:
   level: a1
   position: 5
@@ -461,7 +462,6 @@ lessons:
       - W-188
       - W-194
       - W-193
-      - W-259
       - W-220
   steps:
   - id: s1
@@ -473,7 +473,7 @@ lessons:
       Use these as fixed sound examples from T-402. Then use T-403 to compare the newly joined sounds
       with Ч and Ц, using a throat-vibration cue and the worked voice key. Rehearse the bell, mirror
       and button labels from the word store. Compare them with Ч in the acquired night word and
-      Ц in the acquired IT specialist label. Keep prefix-boundary examples in the writer's source notes.
+      Ц in the fixed country label from T-409. Keep prefix-boundary examples in the writer's source notes.
     introduces:
       letters: *id007
       grammar: &id008
@@ -488,7 +488,6 @@ lessons:
       - W-188
       - W-194
       - W-193
-      - W-259
       - W-220
     evidence: &id009
     - T-401
@@ -511,7 +510,6 @@ lessons:
       - W-188
       - W-194
       - W-193
-      - W-259
       - W-220
     evidence: *id009
     practice:
@@ -539,9 +537,9 @@ lessons:
     type: group-sort
     placement: workbook
     focus: Use T-403's voice-pair model to compare ДЖ with Ч and ДЗ with Ц. Read the fixed digraph
-      models and acquired words aloud. Sort their highlighted sounds by voice, then check each
-      classification with the sound and throat-vibration cue. Match one object label to its picture
-      after the sound check.
+      models, the country label from T-409, and the acquired words aloud. Sort their highlighted
+      sounds by voice, then check each classification with the sound and throat-vibration cue.
+      Match one object label to its picture after the sound check.
     targets:
     - W-217
     - W-218
@@ -549,13 +547,15 @@ lessons:
     - W-188
     - W-194
     - W-193
-    - W-259
     - W-220
     learner_reads:
     - ref: T-402
       words:
       - ходжу
       - дзиґа
+    - ref: T-409
+      words:
+      - Франція
   videos:
   - evidence: V-407
     use: Replay Ц to check its sound in the country label.
