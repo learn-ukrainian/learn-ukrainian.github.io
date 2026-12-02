@@ -423,22 +423,31 @@ def _staging_key(word: str, lookup: str, target: str) -> tuple[str | None, str]:
 # SHA-256 of each dictionary's frozen full source-headword manifest, as its admission doc
 # binds it. A split or redownload job's own manifest is also a valid source-headword
 # manifest that numbers its part from 0, so only this record tells the full one apart.
+# A dictionary listed here imports only with that manifest; any other keeps its staging
+# job's own positions, as before #13622.
 FROZEN_SOURCE_MANIFESTS = {
     "vts": "066fe4f1455ada3fddea25d4975651c0e38f5c45baa5f2bf6ad5b5c7d814c46b",  # 2026-10-28-vts-acquisition.md
 }
 
 
-def _frozen_positions(manifest: Path, slug: str) -> tuple[dict[str, int], str]:
+def _frozen_positions(manifest: Path | None, slug: str) -> tuple[dict[str, int] | None, str]:
     """Return ({source headword: frozen position}, manifest SHA-256) for ``slug``'s full manifest.
 
     Positions follow the acquisition job's numbering: the first occurrence of each
-    headword, in manifest order. Anything but the frozen manifest of record for ``slug``
-    (``FROZEN_SOURCE_MANIFESTS``) refuses, because its positions are not the frozen ones.
+    headword, in manifest order. For a dictionary in ``FROZEN_SOURCE_MANIFESTS`` the
+    manifest is required and anything but its manifest of record refuses, because its
+    positions are not the frozen ones. A dictionary without one returns ``(None, "none")``
+    and refuses a manifest, which nothing could verify.
     """
     expected = FROZEN_SOURCE_MANIFESTS.get(slug)
     if expected is None:
-        raise ValueError(f"no frozen manifest of record for {slug}: bind its SHA-256 in its admission doc "
-                         "and FROZEN_SOURCE_MANIFESTS before importing its staging")
+        if manifest is not None:
+            raise ValueError(f"no frozen manifest of record for {slug}, so --manifest cannot be verified: omit it, "
+                             "and rows keep the staging job's own positions")
+        return None, "none"
+    if manifest is None:
+        raise ValueError(f"--manifest is required for {slug}: its frozen manifest of record {expected} places "
+                         "every row, because a split job numbers its own part from 0")
     if not manifest.is_file():
         raise ValueError("frozen manifest unavailable")
     raw = manifest.read_bytes()
@@ -459,7 +468,7 @@ def _frozen_positions(manifest: Path, slug: str) -> tuple[dict[str, int], str]:
     return positions, actual
 
 
-def read_staging(staging: Path, manifest: Path) -> tuple[list[dict], StagingImportReport]:
+def read_staging(staging: Path, manifest: Path | None = None) -> tuple[list[dict], StagingImportReport]:
     """Map every positive staged article to a slovnyk_me_entries row; nothing is written.
 
     The staging job keys on exact source headwords; the store keys on learner-lemma
@@ -472,11 +481,12 @@ def read_staging(staging: Path, manifest: Path) -> tuple[list[dict], StagingImpo
     The file opens read-only and is read in short position-ordered chunks, never in one
     long transaction, so a live acquisition job keeps committing. Positive rows are
     final, so rows the job adds meanwhile are either read or left for the next run.
-    The row locator names the dictionary and the row's position in ``manifest``, the
-    dictionary's frozen full manifest, never the file's local path, so identical copies
-    (server or Mac) compare unchanged. A split job numbers its own part from 0, so the
-    position is found by the row's source headword, not taken from the staging row;
-    a headword the frozen manifest lacks is rejected as ``not_in_manifest``.
+    The row locator names the dictionary and a position, never the file's local path,
+    so identical copies (server or Mac) compare unchanged. For a dictionary with a
+    frozen manifest of record, ``manifest`` must be that manifest: a split job numbers
+    its own part from 0, so the position is found by the row's source headword, not
+    taken from the staging row, and a headword the manifest lacks is rejected as
+    ``not_in_manifest``. Any other dictionary keeps the staging row's own position.
     """
     if not staging.is_file():
         raise ValueError("staging file unavailable")
@@ -503,7 +513,7 @@ def read_staging(staging: Path, manifest: Path) -> tuple[list[dict], StagingImpo
             if payload.get("content_sha256") != _sha256(article["text"]):
                 raise ValueError(f"staging position {staged_position}: article text does not match its SHA-256")
             report.staged_positive += 1
-            position = frozen.get(target)
+            position = staged_position if frozen is None else frozen.get(target)
             if position is None:
                 key, reason = None, "not_in_manifest"
             else:
@@ -530,7 +540,7 @@ def read_staging(staging: Path, manifest: Path) -> tuple[list[dict], StagingImpo
             "manifest_sha256": spec.get("manifest_sha256", ""),
             "denominator": spec.get("denominator", ""),
             "frozen_manifest_sha256": frozen_sha256,
-            "frozen_denominator": len(frozen),
+            "frozen_denominator": "none" if frozen is None else len(frozen),
             "positions": f"{min(positions)}-{max(positions)}" if positions else "none",
             "positive_rows_sha256": rows_digest.hexdigest(),
         }
@@ -589,13 +599,10 @@ def ingest_staging(
     Re-runnable on any staging copy, live or synced, whole or split: rows are upserted
     on (normalized_word, dictionary_slug, source_url), and a run with nothing new or
     changed writes nothing. ``manifest`` is the dictionary's frozen full manifest that
-    places every row (see ``read_staging``). The staging file is never written.
+    places every row, where it has one (see ``read_staging``). The staging file is never written.
     """
     if db_path is None and db_role != "active":
         raise ValueError(f"refusing to write the Sources store: --db-role {db_role} requires explicit --db")
-    if manifest is None:
-        raise ValueError("refusing to import staging without --manifest: rows would keep the staging job's "
-                         "own positions, which a split job numbers from 0")
     entries, report = read_staging(staging, manifest)
     if dry_run:
         read_binding = resolve_store(
@@ -816,14 +823,15 @@ Related:
         help="Import every positive article from a dictionary-acquisition staging.sqlite3 (server or "
         "Mac copy) offline. Reads a consistent snapshot, never writes the staging file, stores full "
         "article text, rejects rows whose headword does not normalize to the learner lookup key, and "
-        "writes only new or changed rows; safe to re-run as data arrives. Requires --manifest.",
+        "writes only new or changed rows; safe to re-run as data arrives. vts also needs --manifest.",
     )
     parser.add_argument(
         "--manifest",
         type=Path,
-        help="Required with --staging: the dictionary's frozen full source-headword manifest JSON, whose SHA-256 "
-        "must equal its manifest of record (a split job's own manifest is refused). Each row is stored under its "
-        "position there, found by its headword; rows whose headword it lacks are rejected as not_in_manifest. "
+        help="With --staging, for a dictionary that has a frozen manifest of record (vts): that full source-headword "
+        "manifest JSON, required, whose SHA-256 must match (a split job's own manifest is refused). Each row is "
+        "stored under its position there, found by its headword; rows whose headword it lacks are rejected as "
+        "not_in_manifest. Refused for any other dictionary, whose rows keep the staging job's own positions. "
         "Default: none.",
     )
     parser.add_argument(
@@ -892,9 +900,6 @@ def main(argv: list[str] | None = None) -> int:
     if args.staging is not None:
         if words or args.cache_dir is not None or args.dicts:
             print("--staging takes no words, --cache-dir or --dict.", file=sys.stderr)
-            return 2
-        if args.manifest is None:
-            print("--staging requires --manifest, the dictionary's frozen full manifest.", file=sys.stderr)
             return 2
         staging_report = ingest_staging(
             args.db, args.staging, dry_run=args.dry_run, backup_dir=args.backup_dir,

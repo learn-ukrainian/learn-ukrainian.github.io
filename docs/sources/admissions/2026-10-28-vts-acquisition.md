@@ -114,7 +114,9 @@ manifest, which is independent of where a copy lives. The importer requires that
 manifest as `--manifest` and refuses any file whose SHA-256 is not the one bound
 above, recorded in the importer's `FROZEN_SOURCE_MANIFESTS`. A split job's own
 manifest is a valid manifest too, so only that record tells the full one apart.
-The importer finds each row's position by its exact source headword. It never takes the staging row's own position, because a split job
+The importer finds each row's position by its exact source headword. A dictionary
+without a manifest of record imports without `--manifest` and keeps its staging
+job's own positions. It never takes the staging row's own position, because a split job
 numbers its part from 0. A row whose headword the frozen manifest lacks is
 rejected as `not_in_manifest`. Atlas `full_vts` authenticates the text
 from the row alone.
