@@ -4231,3 +4231,13 @@ def _hermetic_agy_claude_window(monkeypatch):
 
     wrapped.__wrapped__ = real
     monkeypatch.setattr(mp, "routing_budget_used_pct", wrapped)
+
+
+@pytest.fixture(autouse=True)
+def _isolate_ulif_raw_cache(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Keep tests off any ambient ``LU_ULIF_RAW_CACHE`` override (#13605).
+
+    Tests that set ``LU_ULIF_RAW_CACHE`` themselves run after this autouse
+    fixture, so their temporary-path override wins.
+    """
+    monkeypatch.delenv("LU_ULIF_RAW_CACHE", raising=False)
