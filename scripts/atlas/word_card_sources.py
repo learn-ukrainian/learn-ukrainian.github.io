@@ -541,8 +541,8 @@ def ulif_paradigm(forms: list[dict], *, pronoun: bool = False, numeral: bool = F
             "uncertain_only": {slot: item for slot, item in slots.items() if not item["forms"]}}
 
 
-def vesum_slot(tokens: list[str], keep_gender: bool) -> tuple[str, ...] | None:
-    chosen = [t for t in tokens if t in SLOT_VOCABULARY]
+def vesum_slot(tokens: list[str], keep_gender: bool, *, include_related: bool = False) -> tuple[str, ...] | None:
+    chosen = [t for t in tokens if t in SLOT_VOCABULARY or (include_related and t == "impers")]
     if {"pron", "pers"} <= set(tokens):
         chosen = [t for t in chosen if t not in PERSONS]
     if not chosen:
@@ -580,7 +580,7 @@ def vesum_paradigm(rows: list[dict], keep_gender: bool) -> dict[int, dict]:
         tokens = row["tags"].split(":")
         entry["tags"].append(row["tags"])
         entry["flags"].update(t for t in tokens if t in {"prop", "abbr"} or t in VARIANT_TAGS)
-        slot = vesum_slot(tokens, keep_gender)
+        slot = vesum_slot(tokens, keep_gender, include_related=True)
         if slot is not None:
             item = entry["slots"].setdefault(slot, {"forms": set(), "tags": set()})
             item["forms"].add(unstressed(row["word_form"]))
@@ -610,7 +610,8 @@ def compare_paradigms(ulif: dict | None, vesum: dict) -> dict:
         return {"relation": "unknown", "slots": {}}
     u = {slot: set(item["forms"]) for slot, item in ulif["slots"].items()
          if not set(slot).intersection(RELATED_FORMS)}
-    v = {slot: set(item["forms"]) for slot, item in vesum["slots"].items()}
+    v = {slot: set(item["forms"]) for slot, item in vesum["slots"].items()
+         if not set(slot).intersection(RELATED_FORMS)}
     # A case-only ULIF pronoun table has an implicit number only when the
     # corresponding VESUM personal-pronoun entry gives one number throughout.
     numbers = {token for slot in v for token in slot if token in {"s", "p"}}

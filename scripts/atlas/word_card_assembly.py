@@ -992,14 +992,17 @@ def ulif_owners(registry: dict) -> dict[int, set[str]]:
     return owners
 
 
-def a1_ulif_identity(sources: src.PilotSources, lemma: str, target: int, by_entry: dict) -> tuple[dict | None, str | None]:
+def a1_ulif_identity(
+    sources: src.PilotSources, lemma: str, target: int, by_entry: dict, *, homonyms: dict | None = None,
+) -> tuple[dict | None, str | None]:
     """Use the existing A1 matching rules and authenticate the head and gloss against the held raw page."""
     from scripts.atlas import a1_card_projection as projection
 
     # A shared paradigm cannot establish that the ULIF homonym is a personal name.
     if any({"fname", "lname", "pname"}.intersection(row["tags"].split(":")) for row in by_entry[target]):
         return None, "ulif_proper_name_kind_unbound"
-    homonyms = projection.ulif_candidates(sources, lemma, by_entry)
+    if homonyms is None:
+        homonyms = projection.ulif_candidates(sources, lemma, by_entry)
     if not homonyms:
         return None, "ulif_entry_absent"
     keep_gender = by_entry[target][0]["pos"] in {"verb", "adj"}
@@ -1013,6 +1016,100 @@ def a1_ulif_identity(sources: src.PilotSources, lemma: str, target: int, by_entr
     if not candidate["replay"] or candidate["replay"]["content_sha256"] != candidate["row"]["content_sha256"]:
         return None, "ulif_entry_unverified"
     return candidate, None
+
+
+def a1_ulif_stress_entries(
+    homonyms: dict, target: int, lemma: str, vesum_stress: set[str], foreign_ulif: frozenset[int],
+) -> list[dict]:
+    """Authenticated ULIF entries whose headwords agree on one explicit stress for this VESUM entry."""
+    from scripts.atlas import a1_card_projection as projection
+
+    resolved, _reason, _ids = projection.headword_ulif_stress(
+        homonyms, target, lemma, vesum_stress, foreign_ulif,
+    )
+    if resolved is None:
+        return []
+    locator = resolved[1]
+    prefix, suffix = "ulif_dictua_entries:", "/canonical_headword"
+    if not (locator.startswith(prefix) and locator.endswith(suffix)):
+        return []
+    raw_ids = locator.removeprefix(prefix).removesuffix(suffix).split(",")
+    entries = []
+    for raw_id in raw_ids:
+        uid = int(raw_id)
+        entry = homonyms.get(uid)
+        if (entry is None or not entry["replay"]
+                or entry["replay"]["content_sha256"] != entry["row"]["content_sha256"]
+                or src.ACUTE not in entry["head"]):
+            return []
+        entries.append(entry)
+    return entries
+
+
+def _a1_puls_pos(citation: list[dict]) -> str | None:
+    """PULS part-of-speech class for a VESUM entry: noun/adj pronouns map to pron; adv:pron stays adv."""
+    if not citation:
+        return None
+    pos = citation[0]["pos"]
+    if not isinstance(pos, str):
+        return None
+    tags = {token for row in citation for token in row["tags"].split(":")}
+    if "pron" in tags and pos in {"noun", "adj"}:
+        return "pron"
+    return pos
+
+
+def a1_puls_cefr(
+    puls_rows: list[dict], lemma: str, proper: bool, target: int, by_entry: dict,
+    citation: list[dict], homonyms: dict, add_cefr, hold_cefr,
+) -> None:
+    """Attach exact PULS CEFR rows when the card's VESUM class is unambiguous for the spelling."""
+    if not puls_rows:
+        hold_cefr("cefr", "puls", "checked_none")
+        return
+    tags = {token for row in citation for token in row["tags"].split(":")}
+    target_pos = _a1_puls_pos(citation)
+    target_aspect = vesum_aspect(by_entry[target])
+    same_class = [
+        eid for eid, erows in by_entry.items()
+        if any("prop" in row["tags"].split(":") for row in erows) == proper
+        and _a1_puls_pos([row for row in erows if row["word_form"] == lemma] or erows) == target_pos
+        and src.aspect_compatible(vesum_aspect(erows), target_aspect)
+    ]
+    matched_heads = {
+        src.nfc(entry["head"]) for entry in homonyms.values()
+        if entry["candidates"] and target in entry["candidates"] and entry["head"]
+    }
+    unauth_ok = any(
+        entry["row"].get("status") == "ok" and entry["candidates"] is None and entry["replay"] is None
+        for entry in homonyms.values()
+    )
+    bound = len(same_class) == 1 and len(matched_heads) <= 1 and not unauth_ok
+    eligible = []
+    for row in puls_rows:
+        label = row["pos"] or ""
+        source_pos = label_pos(label) or {
+            "займенник": "pron", "вигук": "intj", "частка": "part", "числівник": "numr",
+        }.get(label)
+        if source_pos == "numr" and row["guideword"] == "порядковий числівник" and "numr" in tags:
+            source_pos = "adj"
+        source_aspect = "imperf" if "(недок.)" in label else "perf" if "(док.)" in label else None
+        locator = f"puls_cefr:{row['id']}"
+        if not bound:
+            hold_cefr("cefr", "puls", "entry_witness_unbound", 1, locator)
+        elif (source_pos != target_pos or not src.aspect_compatible(source_aspect, target_aspect)
+              or not puls_matches_identity(row, lemma, proper)):
+            hold_cefr("cefr", "puls", "entry_witness_grammar_mismatch", 1, locator)
+        elif row["level"] not in {"A1", "A2", "B1", "B2", "C1"}:
+            hold_cefr("cefr", "puls", "invalid_cefr_level", 1, locator)
+        else:
+            eligible.append((locator, row))
+    conflicting = len({row["level"] for _, row in eligible}) > 1
+    for locator, row in eligible:
+        if conflicting:
+            hold_cefr("cefr", "puls", "conflicting_cefr_levels", 1, locator)
+        else:
+            add_cefr("cefr", "puls", locator, row["level"], label=row["source"])
 
 
 def a1_source_senses(candidate: dict, proper: bool) -> tuple[list[tuple[dict, str]], str | None]:
@@ -1038,7 +1135,7 @@ def a1_source_senses(candidate: dict, proper: bool) -> tuple[list[tuple[dict, st
 
 def assemble_a1_lexeme(inputs: Inputs, unit: dict, entry: dict, ledger: Ledger, owners: dict, puls_rows: list):
     """Assemble one W2-selected identity from its exact VESUM entry and available checked witnesses."""
-    from scripts.atlas.a1_card_projection import puls_witnesses
+    from scripts.atlas import a1_card_projection as projection
 
     card_id = entry["card_id"]
     lemma, pos = (entry["key_at_creation"][key] for key in ("spelling", "pos"))
@@ -1048,7 +1145,9 @@ def assemble_a1_lexeme(inputs: Inputs, unit: dict, entry: dict, ledger: Ledger, 
     rows = by_entry.get(target, [])
     need(rows and all(row["pos"] == pos and ("prop" in row["tags"].split(":")) == proper for row in rows)
          and any(row["word_form"] == lemma for row in rows), "W2 VESUM entry does not bind to its selected card")
-    candidate, reason = a1_ulif_identity(inputs.sources, lemma, target, by_entry)
+    personal_name = any({"fname", "lname", "pname"}.intersection(row["tags"].split(":")) for row in rows)
+    homonyms = {} if personal_name else projection.ulif_candidates(inputs.sources, lemma, by_entry)
+    candidate, reason = a1_ulif_identity(inputs.sources, lemma, target, by_entry, homonyms=homonyms)
     if candidate is not None and owners.get(candidate["row"]["id"], set()) - {card_id}:
         candidate, reason = None, "ulif_entry_owned_by_other_card"
     builder = Builder(inputs.register, inputs.register_version)
@@ -1076,11 +1175,17 @@ def assemble_a1_lexeme(inputs: Inputs, unit: dict, entry: dict, ledger: Ledger, 
     stress = sorted(paradigm["stress"])
     if stress:
         vesum_field("stress", stress if len(stress) > 1 else stress[0], declared(stress, proper), "source_comment")
-    if candidate is not None and src.ACUTE in candidate["head"]:
-        readings = src.stress_forms(candidate["head"])
-        row = candidate["row"]
+    foreign_ulif = frozenset(uid for uid, cids in owners.items() if cids - {card_id})
+    stress_entries = (
+        [candidate] if candidate is not None and src.ACUTE in candidate["head"] else
+        a1_ulif_stress_entries(homonyms, target, lemma, {s.casefold() for s in stress}, foreign_ulif)
+        if not personal_name and candidate is None else []
+    )
+    for stress_entry in stress_entries:
+        readings = src.stress_forms(stress_entry["head"])
+        row = stress_entry["row"]
         builder.add("card", card_id, "stress", readings if len(readings) > 1 else readings[0],
-                    declared(readings, proper), "ulif", "ulif-entry-page@" + candidate["raw"]["paradigm"],
+                    declared(readings, proper), "ulif", "ulif-entry-page@" + stress_entry["raw"]["paradigm"],
                     f"ulif:ulif_dictua_entries:id:{row['id']} [canonical_headword]", src.EXTRACTION["ulif_entry"])
         ledger.field(card_id, "stress", "asserted")
 
@@ -1093,9 +1198,9 @@ def assemble_a1_lexeme(inputs: Inputs, unit: dict, entry: dict, ledger: Ledger, 
                     mapping=mapping("medium", "spelling"))
         ledger.field(card_id, field, "asserted")
 
-    puls_witnesses(puls_rows, lemma, len(by_entry) == 1 and candidate is not None, citation, add_cefr,
-                   lambda field, source, reason, count=0, locator=None: ledger.hold(card_id, field, reason,
-                                                                                 locator=locator))
+    a1_puls_cefr(puls_rows, lemma, proper, target, by_entry, citation, homonyms, add_cefr,
+                 lambda field, source, hold_reason, count=0, locator=None: ledger.hold(card_id, field, hold_reason,
+                                                                                       locator=locator))
     frequency(inputs, builder, card_id, lemma, len(by_entry) > 1, ledger)
     return builder, {"vesum_entry": target, "confidence": "high", "method": "unique_match", "basis": "entry",
                      "notes": []}, candidate, reason

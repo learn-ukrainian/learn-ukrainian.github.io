@@ -2358,3 +2358,112 @@ def test_r3f1_cli_verify_rejects_independent_disk_tampering(world, host_scratch,
     (output / "takedown-report.json").write_text("{}\n")
     assert wa.main(["verify", *with_suppressions]) == 1
     assert json.loads(capsys.readouterr().out)["on_disk"]["files"]["takedown-report.json"] is False
+
+
+def test_w5_a1_ulif_stress_resolves_agreed_same_target_homonyms_and_fails_closed():
+    """Defect class: A1 builder drops ULIF headword stress on agreed same-target homonym splits."""
+    head = f"ру{A}чка"
+    homonyms = {
+        209222: {
+            "head": head,
+            "row": {"id": 209222, "content_sha256": "sha-a", "grammatical_label": "іменник жіночого роду"},
+            "raw": {"paradigm": "sha256:" + "1" * 64},
+            "replay": {"content_sha256": "sha-a", "canonical_headword": head,
+                       "forms": [{"is_lemma": True, "form_stressed": head}]},
+            "candidates": [348397],
+            "reason": None,
+        },
+        209223: {
+            "head": head,
+            "row": {"id": 209223, "content_sha256": "sha-b", "grammatical_label": "іменник жіночого роду"},
+            "raw": {"paradigm": "sha256:" + "2" * 64},
+            "replay": {"content_sha256": "sha-b", "canonical_headword": head,
+                       "forms": [{"is_lemma": True, "form_stressed": head}]},
+            "candidates": [348397],
+            "reason": None,
+        },
+    }
+    resolved = wa.a1_ulif_stress_entries(homonyms, 348397, "ручка", set(), frozenset())
+    assert [entry["row"]["id"] for entry in resolved] == [209222, 209223]
+    # Fail closed on conflicting homonym stress (e.g. дя́кувати vs дякува́ти).
+    conflicting = copy.deepcopy(homonyms)
+    alt = f"ручка{A}"
+    conflicting[209223]["head"] = alt
+    conflicting[209223]["replay"]["canonical_headword"] = alt
+    conflicting[209223]["replay"]["forms"] = [{"is_lemma": True, "form_stressed": alt}]
+    assert wa.a1_ulif_stress_entries(conflicting, 348397, "ручка", set(), frozenset()) == []
+    # Fail closed on raw replay digest mismatch.
+    tampered = copy.deepcopy(homonyms)
+    tampered[209222]["replay"]["content_sha256"] = "sha-wrong"
+    assert wa.a1_ulif_stress_entries(tampered, 348397, "ручка", set(), frozenset()) == []
+
+
+def test_w5_a1_puls_cefr_binds_unique_pos_pronoun_and_pronominal_adv_and_fails_closed():
+    """Defect class: A1 builder drops PULS CEFR on unique-class cross-POS, pronoun, or adv:pron entries."""
+    # Cross-POS pronominal adverb (як: adv:pron:int vs conj/noun/part) must match PULS прислівник.
+    by_entry_yak = {
+        436942: [{"entry_id": 436942, "word_form": "як", "lemma": "як", "pos": "adv", "tags": "adv:pron:int"}],
+        436943: [{"entry_id": 436943, "word_form": "як", "lemma": "як", "pos": "conj", "tags": "conj:subord"}],
+        436944: [{"entry_id": 436944, "word_form": "як", "lemma": "як", "pos": "noun", "tags": "noun:anim:m:v_naz"}],
+    }
+    puls_yak = [
+        {"id": 25, "word": "як", "guideword": "", "level": "B1", "pos": "частка", "source": "PULS"},
+        {"id": 26, "word": "як", "guideword": "", "level": "A1", "pos": "прислівник", "source": "PULS"},
+        {"id": 27, "word": "як", "guideword": "", "level": "A2", "pos": "сполучник", "source": "PULS"},
+    ]
+    added, held = [], []
+    wa.a1_puls_cefr(
+        puls_yak, "як", False, 436942, by_entry_yak, by_entry_yak[436942], {},
+        lambda field, source, key, level, *, label: added.append((key, level)),
+        lambda field, source, reason, count=0, locator=None: held.append((locator, reason)),
+    )
+    assert added == [("puls_cefr:26", "A1")]
+    assert held == [("puls_cefr:25", "entry_witness_grammar_mismatch"),
+                    ("puls_cefr:27", "entry_witness_grammar_mismatch")]
+
+    # Pronoun with ULIF parse_error (він) binds to PULS займенник.
+    by_entry_vin = {
+        60367: [{"entry_id": 60367, "word_form": "він", "lemma": "він", "pos": "noun", "tags": "noun:unanim:m:v_naz:pron:pers:3"}],
+    }
+    homonyms_parse_err = {
+        43617: {"head": "", "row": {"status": "parse_error"}, "candidates": None, "replay": None},
+    }
+    puls_vin = [{"id": 5223, "word": "він", "guideword": "", "level": "A1", "pos": "займенник", "source": "PULS"}]
+    added_vin, held_vin = [], []
+    wa.a1_puls_cefr(
+        puls_vin, "він", False, 60367, by_entry_vin, by_entry_vin[60367], homonyms_parse_err,
+        lambda field, source, key, level, *, label: added_vin.append((key, level)),
+        lambda field, source, reason, count=0, locator=None: held_vin.append((locator, reason)),
+    )
+    assert added_vin == [("puls_cefr:5223", "A1")] and held_vin == []
+
+    # Same-POS multi-entry VESUM homograph (сон) fails closed as entry_witness_unbound.
+    by_entry_son = {
+        1: [{"entry_id": 1, "word_form": "сон", "lemma": "сон", "pos": "noun", "tags": "noun:inanim:m:v_naz"}],
+        2: [{"entry_id": 2, "word_form": "сон", "lemma": "сон", "pos": "noun", "tags": "noun:inanim:m:v_naz"}],
+    }
+    puls_son = [{"id": 1053, "word": "сон", "guideword": "", "level": "A2", "pos": "іменник", "source": "PULS"}]
+    added_son, held_son = [], []
+    wa.a1_puls_cefr(
+        puls_son, "сон", False, 1, by_entry_son, by_entry_son[1], {},
+        lambda field, source, key, level, *, label: added_son.append((key, level)),
+        lambda field, source, reason, count=0, locator=None: held_son.append((locator, reason)),
+    )
+    assert added_son == [] and held_son == [("puls_cefr:1053", "entry_witness_unbound")]
+
+    # Conflicting ULIF stress homonyms (дя́кувати vs дякува́ти) fail closed as entry_witness_unbound.
+    by_entry_dyak = {
+        107353: [{"entry_id": 107353, "word_form": "дякувати", "lemma": "дякувати", "pos": "verb", "tags": "verb:imperf:inf"}],
+    }
+    homonyms_dyak = {
+        66678: {"head": f"дя{A}кувати", "row": {"status": "ok"}, "candidates": [107353], "replay": {"content_sha256": "a"}},
+        66679: {"head": f"дякува{A}ти", "row": {"status": "ok"}, "candidates": [107353], "replay": {"content_sha256": "b"}},
+    }
+    puls_dyak = [{"id": 4563, "word": "дякувати", "guideword": "", "level": "A1", "pos": "дієслово (недок.)", "source": "PULS"}]
+    added_dyak, held_dyak = [], []
+    wa.a1_puls_cefr(
+        puls_dyak, "дякувати", False, 107353, by_entry_dyak, by_entry_dyak[107353], homonyms_dyak,
+        lambda field, source, key, level, *, label: added_dyak.append((key, level)),
+        lambda field, source, reason, count=0, locator=None: held_dyak.append((locator, reason)),
+    )
+    assert added_dyak == [] and held_dyak == [("puls_cefr:4563", "entry_witness_unbound")]

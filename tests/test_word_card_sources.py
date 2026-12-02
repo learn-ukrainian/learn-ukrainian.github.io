@@ -161,6 +161,8 @@ def test_vesum_slot_adds_implicit_singular_and_drops_gender_for_nouns():
     assert src.vesum_slot(["noun", "inanim", "m", "v_naz"], keep_gender=False) == ("v_naz", "s")
     assert src.vesum_slot(["adj", "m", "v_naz"], keep_gender=True) == ("v_naz", "s", "m")
     assert src.vesum_slot(["verb", "imperf", "past", "m"], keep_gender=True) == ("past", "s", "m")
+    assert src.vesum_slot(["verb", "imperf", "impers"], keep_gender=True) is None
+    assert src.vesum_slot(["verb", "imperf", "impers"], keep_gender=True, include_related=True) == ("impers",)
     assert src.vesum_slot(["adv"], keep_gender=False) is None
 
 
@@ -188,8 +190,11 @@ def test_related_verb_forms_have_distinct_display_slots(slot_sources):
     assert sorted(row for item in slots.values() for row in item["rows"]) == sorted(
         row["id"] for row in witness["ulif_forms"] if not row["is_lemma"])
     vesum = src.vesum_paradigm(witness["vesum_forms"], keep_gender=True)[420694]
+    assert vesum["slots"][("impers",)]["forms"] == {"читано"}
+    assert vesum["slots"][("impers",)]["tags"] == {"verb:imperf:impers"}
     compared = src.compare_paradigms(paradigm, vesum)
     assert compared["relation"] == "differs"
+    assert ("impers",) not in compared["slots"]
     assert {src.slot_name(key) for key, value in compared["slots"].items() if value == "differs"} == {
         "inf", "pres.p.1", "pres.s.3"}
     assert "ulif_only_slot" not in compared["slots"].values()
