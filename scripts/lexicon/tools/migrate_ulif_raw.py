@@ -80,10 +80,14 @@ def _checkpoint(conn: sqlite3.Connection, db: Path) -> None:
 
 
 def _preflight(db: Path) -> dict[str, int]:
-    if store_kind(db).kind in {"selector", "generation"}:
-        # This migration renames a compacted copy over the file; under the
-        # generation layout that would replace the selector link itself.
-        raise RuntimeError("sources.db is a generation selector; this migration must not rename over it")
+    kind = store_kind(db).kind
+    if kind != "other":
+        # This migration renames a compacted copy over the file. Any path the
+        # Sources classifier recognises (selector, generation, stage, the
+        # pre-bootstrap live file, or a hard-link alias of a store file) must
+        # never be renamed over: that would replace the selector link or
+        # detach a published inode. Only an unrelated file ("other") may be.
+        raise RuntimeError(f"{db} is a Sources store file (kind {kind}); this migration must not rename over it")
     if not db.is_file():
         raise RuntimeError(f"sources database missing: {db}")
     _no_holders(db)
