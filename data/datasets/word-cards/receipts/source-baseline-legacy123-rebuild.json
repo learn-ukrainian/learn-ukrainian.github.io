@@ -1,5 +1,9 @@
 {
   "schema_version": "word-card-source-baseline-rebuild-receipt.v1",
+  "builder": {
+    "path": "scripts/projects/open_model_data/build_source_baseline.py",
+    "sha256": "52d69694a96c20074ef72dbbb11698c9028d08e0c5e9afaeb18be4c2dba91ad1"
+  },
   "issue": "#13562",
   "owner_decision": "2026-12-01: original #9401 123-case inputs are unrecoverable; rebuild cohort from current ULIF copy with cutoff, extraction method, and every input hash documented and pinned.",
   "source_commit": "99f4f835a8911ab3c7d3621dc42004ac6be4ad40",
