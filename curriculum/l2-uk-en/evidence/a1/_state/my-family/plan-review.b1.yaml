@@ -1,0 +1,81 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: takeover-a1-13527-p4
+  attempt_id: b1
+  manifest_sha256: d6ff20bd969c48da0272efbe2c314cd9f1689a87ea811485275ce2bc9f18fa65
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "823da2b3b9acb44befd89dff9e94319705eb4d5190b17c1e25a14e81fe761006"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities:
+  - F-1
+  evidence_fit: clean
+  standard_and_ulp:
+  - F-2
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 5
+    step: s1
+    quote: Pick two whole captions from the practised mother and father pairs.
+  dimension: activity
+  severity: MINOR
+  claim: 'The recap''s job is "Introduce selected people in a chosen photo or fictional
+    circle", and its context asks the learner to "choose two people to introduce".
+    But the instruction restricts the captions to the four lesson-1 parent phrases
+    (моя мама / твоя мама / мій тато / твій тато). Lessons 2–3 explicitly model further
+    whole possessive captions: «мій син», «моя донька» with the matching your-captions,
+    and «моя сестра», «твоя сестра», «мій брат», «твій брат». The recap does not offer
+    any of them as captions. The result is that the child, son, daughter and grandparent
+    labels from lessons 2–3 never appear in the closing production, although they
+    are listed in the step''s uses. The "chosen circle" choice also shrinks to picking
+    two out of four fixed parent phrases, which comes close to copying the model.
+    This works against lesson 1''s own rationale of avoiding assumptions about the
+    learner''s household. VESUM attests every one of these caption forms with marker-free
+    analyses (receipt rr-807c7ee5df5e0385de4a: син, донька, сестра, брат, моя, мій,
+    твоя, твій). The fix keeps changelog 9.0''s limit to "whole possessive phrases
+    already modelled in the module" and widens the caption bank to all the phrases
+    those lessons modelled. It also touches the sequencing check, through recycling
+    of lesson 2–3 inventory.'
+  evidence:
+    receipt: rr-807c7ee5df5e0385de4a
+- id: F-2
+  status: active
+  locations: []
+  scope:
+    lesson: 2
+  dimension: evidence_gap
+  severity: MINOR
+  claim: 'The accepted arc revision r6 (a) assigns «коханий» and «кохана» to position
+    4 within the kinship-and-possession set. Section (g) also asks position 4 to cover
+    adult personal circles, including a partner. Plan v12.0 removed both nouns, and
+    its changelog says they "await exact-form stress verification". The plan names
+    no later owner or destination, so these arc-owned items currently have no position
+    that teaches them. The sources confirm the gap is real: VESUM attests both nouns
+    (rr-807c7ee5df5e0385de4a), but verify_stress gives an ambiguous result for both
+    forms. It returns the participle and adjective readings ко́ханий/коха́ний and
+    ко́хана/коха́на, and leaves the noun analyses uncovered (rr-5b4a30e3b1d981b172c8,
+    rr-a53ecec57ed66549d40a). PULS places коханий at A2 (rr-150aa4ab6d44da01e85d).
+    This is a task for the pack builder: obtain source-verified noun-sense stress
+    and add word records, then reinstate the partner labels in lesson 2''s spouse
+    step. Otherwise the arc owner needs to record an explicit reassignment. The reviewer
+    does not demand content without a source.'
+  unsupported_by_source:
+    searches:
+    - receipt: rr-5b4a30e3b1d981b172c8
+      outcome: hits_but_no_support
+    - receipt: rr-a53ecec57ed66549d40a
+      outcome: hits_but_no_support
