@@ -274,9 +274,12 @@ EOS
   if [[ -n "${ATLAS_RE_ENRICH_RUNTIME_MAX_SEC:-}" ]]; then
     SYSTEMD_PROPS+=(--property="RuntimeMaxSec=${ATLAS_RE_ENRICH_RUNTIME_MAX_SEC}")
   fi
+  # Redirect inside the service so the scope verifier can log a refusal before
+  # WRAPPED runs. The outer redirect also keeps systemd-run's own diagnostics.
   nohup systemd-run --user --wait --collect --unit="${UNIT%.service}" \
     --working-directory="$REPO" \
     "${SYSTEMD_PROPS[@]}" \
+    /bin/bash -ec 'exec 2>>"$1"; shift; exec "$@"' class-b-scope "$LOG" \
     /bin/bash "$SCOPE_ENTRY" "$((JOB_MEMORY_MAX_MIB * 1024 * 1024))" -- \
     /bin/bash -c "$WRAPPED" >> "$LOG" 2>&1 &
   wrapper_pid=$!

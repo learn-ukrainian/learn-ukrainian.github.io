@@ -140,14 +140,14 @@ def test_slice_name_from_dispatch_cgroup() -> None:
         "lu-dispatch.slice/lu-worker-fix.scope"
     )
     assert slice_name_from_cgroup_relative(dispatch) == "lu-dispatch.slice"
-    # No user@ segment: an ssh session or a system slice must not invent --slice.
+    # An ssh session or a system slice does not have a caller user slice.
     assert slice_name_from_cgroup_relative("/user.slice/user-1000.slice/session-3.scope") is None
     assert slice_name_from_cgroup_relative("/app.slice/run-p1.scope") is None
     assert slice_name_from_cgroup_relative("/user.slice/user-1000.slice/user@1000.service") is None
     unit = f"{scope_unit_prefix()}-x"
-    omitted = _scope_argv(["/bin/true"], MemoryPolicy(), unit, None)
-    assert not any(part.startswith("--slice=") for part in omitted)
-    assert "OOMPolicy=continue" in omitted
+    default = _scope_argv(["/bin/true"], MemoryPolicy(), unit, None)
+    assert "--slice=lu.slice" in default
+    assert "OOMPolicy=continue" in default
     placed = _scope_argv(["/bin/true"], MemoryPolicy(), unit, "lu-dispatch.slice")
     assert "--slice=lu-dispatch.slice" in placed
     timed = _scope_argv(["/bin/true"], MemoryPolicy(), unit, None, timeout_s=3)
@@ -195,6 +195,10 @@ def test_scope_probe_retries_without_unsupported_oom_policy(monkeypatch: pytest.
         assert "MemorySwapMax=0" in argv
         assert "RuntimeMaxSec=17s" in argv
         assert "--slice=lu-dispatch.slice" in argv
+        split = argv.index("--")
+        assert argv[split + 1] == "/bin/bash"
+        assert argv[split + 2].endswith("/lib/job_memory_scope.sh")
+        assert argv[split + 3:] == ["2000", "--", "/bin/true"]
     assert "OOMPolicy=continue" in calls[0]
     assert "OOMPolicy=continue" not in calls[1]
 
@@ -322,12 +326,13 @@ def test_worker_scope_placement_follows_caller_slice(
     assert child_parts[-1].startswith(f"{scope_unit_prefix()}-")
     assert child_parts[-1].endswith(".scope")
     assert len(launched) == 1
-    if slice_name is None:
-        assert not any(arg.startswith("--slice=") for arg in launched[0])
-    else:
-        assert f"--slice={slice_name}" in launched[0]
-        assert child_parts[-2] == slice_name
-        assert child_parts[-1] != parent_parts[-1]
+    assert f"--slice={slice_name or 'lu.slice'}" in launched[0]
+    assert child_parts[-2] == (slice_name or "lu.slice")
+    assert child_parts[-1] != parent_parts[-1]
+    assert "lu.slice" in child_parts
+    entry_at = launched[0].index("--") + 2
+    assert launched[0][entry_at].endswith("/lib/job_memory_scope.sh")
+    assert launched[0][entry_at + 1] == str(memory.MemoryPolicy().max_bytes)
 
 
 def test_worker_scope_without_caller_slice(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -356,7 +361,8 @@ def test_worker_scope_without_caller_slice(tmp_path: Path, monkeypatch: pytest.M
     assert result.memory_mechanism == "systemd_scope"
     assert result.message.split("/")[-1].startswith(f"{scope_unit_prefix()}-")
     assert len(launched) == 1
-    assert not any(arg.startswith("--slice=") for arg in launched[0])
+    assert "--slice=lu.slice" in launched[0]
+    assert result.message.split("/")[-2] == "lu.slice"
 
 
 @pytest.mark.parametrize("attempt", range(5))
