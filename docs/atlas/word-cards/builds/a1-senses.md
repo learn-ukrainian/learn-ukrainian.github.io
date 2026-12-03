@@ -33,7 +33,9 @@ Inputs: product base `d12f80e9c4`, Sources generation `f08e0c616bf2`
    (operator decision 2026-09-29: no cross-source sense alignment; schema.md
    §6, §16.3 item 1). The build checks the mint's source, partition locator,
    snapshot and row digest against the partition it binds, and refuses on any
-   difference.
+   difference. A card that already had senses from an earlier A1 slice keeps
+   them unchanged. The definitions go on its appended holding sense, never on
+   one of its earlier senses.
 4. **Verify** re-reads every СУМ-20, mirror and ВТС assertion from its
    authenticated served row. It checks the snapshot and the exact span text.
 
@@ -46,15 +48,29 @@ Inputs: product base `d12f80e9c4`, Sources generation `f08e0c616bf2`
   --register docs/sources/permissions-register.yaml
 ```
 
-Starting from the merge-base companion, it minted 111 holding senses: СУМ-20 1,
-СУМ-20 mirror 79 and ВТС 31. The new companion digest is
-`c14441588079e2a4a7befe270bbe62d7687361fdaa54ced09f35ca1a4ec6f40f`, and
-`A1_SENSE_ALLOCATION_SHA256` now pins it. The change only appends to
-`registry/atlas/identity/a1-selection-senses.json`, and `git diff` shows no
-removed line. Each new ID is checked against every card, sense, source-record
-and event ID in the effective identity registry and the companion. Mints are
-limited to previously unsensed cards that the build holds with
-`sense_allocation_missing`. Running the command again mints nothing.
+The command mints for two kinds of card:
+
+- **Previously unsensed cards** that the build holds with
+  `sense_allocation_missing`. The card's only sense is the holding sense.
+- **Cards that already have senses** from an earlier A1 slice. The build
+  reports these as `existing_inventory_holding_sense_unallocated`. Their
+  earlier senses keep their IDs, order and state. The holding sense is added
+  after them, so its order is one more than the number of earlier senses.
+
+The first mint (#13633) started from the merge-base companion and added 111
+holding senses, all to previously unsensed cards: СУМ-20 1, СУМ-20 mirror 79
+and ВТС 31 (companion digest
+`c14441588079e2a4a7befe270bbe62d7687361fdaa54ced09f35ca1a4ec6f40f`). The
+second mint added 47 holding senses to the 47 cards with earlier senses:
+СУМ-20 mirror 29 and ВТС 18. Of those cards, 46 had one earlier active sense
+and `бачити` had two. The new companion digest is
+`325496cfc036cf1be039273451e00ab03932202fca9b1c897d7b08b47af42aef`, and
+`A1_SENSE_ALLOCATION_SHA256` now pins it.
+
+Both mints only append to `registry/atlas/identity/a1-selection-senses.json`.
+The second added 141 lines and removed none. Each new ID is checked against
+every card, sense, source-record and event ID in the effective identity
+registry and the companion. Running the command again mints nothing.
 
 ## Result over the 279 selected cards
 
@@ -62,27 +78,26 @@ limited to previously unsensed cards that the build holds with
 | --- | ---: |
 | ULIF (`sense_label`) | 4 |
 | СУМ-20 official (`definition_uk`) | 1 |
-| СУМ-20 mirror (`definition_uk`) | 79 |
-| ВТС (`definition_uk`) | 31 |
-| **Total cited** | **115** |
+| СУМ-20 mirror (`definition_uk`) | 108 |
+| ВТС (`definition_uk`) | 49 |
+| **Total cited** | **162** |
 
 | Specific hold | Count |
 | --- | ---: |
 | `ulif_structured_sense_absent` (no modern source binds) | 66 |
-| `existing_inventory_holding_sense_unallocated` (a modern source binds; the card's earlier inventory has no holding sense) | 47 |
 | `ulif_identity_unresolved` (no modern source binds) | 24 |
 | `ulif_proper_name_kind_unbound` (personal names) | 10 |
 | `modern_source_unbound` (existing inventory, no source binds) | 9 |
 | `ulif_entry_absent` (no modern source binds) | 4 |
 | `ulif_seeded_inventory` (existing ULIF-seeded senses) | 3 |
 | `ulif_label_held` (`ulif_source_label_case_error`) | 1 |
-| **Total held** | **164** |
+| **Total held** | **117** |
 
 The modern-source reasons for the held cards (one card can list several) are
-as follows. СУМ-20 official: `capture_absent` 160. Mirror: `capture_absent` 53,
-`source_partition_unresolved` 36, `unbound_partition` 32,
-`mirror_definition_unresolved` 15, `source_partially_withheld` 6,
-`mirror_definition_truncated` 2 and `source_partitions_not_unique` 1. ВТС:
+as follows. СУМ-20 official: `capture_absent` 113. Mirror: `capture_absent` 42,
+`source_partition_unresolved` 35, `unbound_partition` 28,
+`mirror_definition_unresolved` 14, `source_partially_withheld` 5,
+`mirror_definition_truncated` 1 and `source_partitions_not_unique` 1. ВТС:
 `source_partition_unresolved` 61, `unbound_partition` 35 and
 `ВТС not captured` 17. These counts are in `report.json`
 (`sense_inventory.uncited_modern_source_reasons`).
@@ -97,14 +112,25 @@ on any of them.** On 48 the existing partition reader refuses the article
 article, with the following outcomes:
 
 - On `зв'язок` and `дякувати` neither section binds (`unbound_partition`).
-- On `вона` only section II, the pronoun, binds. The card already has a
-  СУМ-20 mirror source that ranks first, and its existing inventory has no
-  holding sense, so the card is held.
+- On `вона` only section II, the pronoun, binds. The СУМ-20 mirror ranks
+  first and binds its own pronoun section (`ВОНА́`, row 20332
+  `[article_text:401:2321]`; its currency-noun section `ВО́НА` stays unbound),
+  so the card cites the mirror and ВТС is not reached.
 
-Three of the 51 cite the СУМ-20 mirror and two cite ULIF. The mirror binds
-both homonym sections of ферма, бак, кувати and на for the card's one VESUM
-identity but parses definitions for only one of them, so those cards are held
-(`source_partially_withheld`) rather than shown one homonym.
+Five of the 51 cite the СУМ-20 mirror (вона, той, без, або, птах) and two cite
+ULIF. The other 44 are held.
+
+The mirror binds both homonym sections of ферма, бак and кувати for the
+card's one VESUM identity, but it parses definitions for only one of them
+(`mirror_definition_unresolved`). Those cards are held
+(`source_partially_withheld`) rather than shown one homonym. W-025 на is held
+for a different reason. Mirror row 57403 has four sections: НА¹ (preposition),
+НА² (particle) and НА³, НА⁴ (interjections). Only НА¹ binds to the card's
+identity; the other three are `unbound_partition`. Inside НА¹, two definitions
+are cut short in the mirror text (`mirror_definition_truncated` at
+`[article_text:125:160]` and `[article_text:956:1008]`). The card is held
+(`source_partially_withheld`) rather than shown part of НА¹. Its ВТС article is
+`source_partition_unresolved`.
 
 Witness W-032 `під` (ВТС row 9787) has a noun section I («Низинне місце;
 западина.») and a preposition section II. It is held. The mirror's section I
@@ -115,8 +141,8 @@ whose headers II–IV print no headword) is held as
 
 | W | word | ВТС row | sections | cited source | hold | ВТС reason (when reached) |
 | --- | --- | ---: | ---: | --- | --- | --- |
-| W-004 | вона | 1018 | 2 | — | existing_inventory_holding_sense_unallocated | — |
-| W-017 | той | 11707 | 2 | — | existing_inventory_holding_sense_unallocated | — |
+| W-004 | вона | 1018 | 2 | sum20_slovnyk_mirror | — | — |
+| W-017 | той | 11707 | 2 | sum20_slovnyk_mirror | — | — |
 | W-018 | у | 11912 | 3 | — | ulif_structured_sense_absent | source_partition_unresolved |
 | W-019 | в | 558 | 2 | — | ulif_structured_sense_absent | source_partition_unresolved |
 | W-021 | з | 3237 | 2 | — | ulif_structured_sense_absent | source_partition_unresolved |
@@ -183,22 +209,32 @@ These commands are run with the pinned inputs above (see
   --register docs/sources/permissions-register.yaml --output "$TMPDIR/a1-build"
 ```
 
-The build produces 279 cards and 4,735 assertions with build id
-`a1-selection-assembly.v1@sha256:90bc2192c00478d976cf4ac229ff3521aaf23f6ef371212405e8d85ffc9c0b0e`.
-`verify` passes. It re-reads all 4,735 locators with 0 errors, rebuilds the
+The build produces 279 cards and 4,852 assertions with build id
+`a1-selection-assembly.v1@sha256:a1e7175a2979dd8568d0b8d8d7571df1d179b9aea56155883cfa157f22bfac20`.
+`verify` passes. It re-reads all 4,852 locators with 0 errors, rebuilds the
 cards and finds them byte-identical to the written output. Two separate builds
 produce identical SHA-256 digests:
 
-- `build-manifest.json`: `285000fd60c3430f1d48305faf2bcda36ebcd85cfd22a73822240bae23ff9e1b`
-- `decision-queue.json`: `8e6f5cc06debaf7b15390098e21dcbb957cefe2b03d0e50c7777987680b48007`
-- `ledger.json`: `9ce0a5317e065a8e716faee102fe304abe615640b1f91c63f84e6a6b4578d030`
-- cards (concatenated in file-name order): `b88227f694f982fc67dc3ad4b3fcfd6537e8f621a654463c02899b3c1be9c7d8`
+- `build-manifest.json`: `a61aba0cc5f470afe9b48bdb31a60439d4f64848122a727573d16fb30b644719`
+- `decision-queue.json`: `66040c82e040facd2fb54a05e5b7e1925a17baeaf730d4bdfab65b9bb1e78957`
+- `ledger.json`: `34899d8d362bdc6588b96f9cda1ad57825926109d5ae7cea40b728a1af300914`
+- cards (concatenated in file-name order): `45f49c86c637cfef019265f24e77abed87533fd9e5348e19b6e6c17f5becf3ba`
+
+Compared with the build before the second mint, only the 47 newly allocated
+cards change, apart from the build block every card carries. Each keeps its
+earlier senses and assertions and gains one holding sense with 117
+`definition_uk` assertions in total.
 
 ## Remaining holds
 
-The 47 `existing_inventory_holding_sense_unallocated` cards already had sense
-IDs from earlier A1 slices, mostly seeded from ВТС sense units. A modern source
-binds for each of them. Attaching the definitions needs one more appended
-holding sense per card from the same mint command, which this change does not
-allocate. The other 117 holds have no fully bound source partition in this
-generation.
+All 117 holds come from the sources or from the ULIF-first rule; none waits
+for an allocation:
+
+- **113 cards: no modern dictionary section binds fully** in this generation.
+  These are `ulif_structured_sense_absent` 66, `ulif_identity_unresolved` 24,
+  `ulif_proper_name_kind_unbound` 10, `modern_source_unbound` 9 and
+  `ulif_entry_absent` 4. Their per-source reasons are listed above.
+- **3 cards keep their earlier ULIF-seeded senses** (`ulif_seeded_inventory`:
+  ще, якщо, Україна). ULIF ranks first, so no later source is consulted.
+- **1 card has its ULIF label held** (`ulif_label_held`: Київ,
+  `ulif_source_label_case_error`).

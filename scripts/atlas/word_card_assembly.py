@@ -65,7 +65,10 @@ A1_SELECTION_VERSION = "atlas-a1-selection.v1"
 A1_SELECTION_SHA256 = "a74d6d4b07016c0bc8122c722f00c9f37cf0c1246ad774c52320da3c1f86d4eb"
 A1_SENSE_COMPANION = Path("registry/atlas/identity/a1-selection-senses.json")
 A1_SENSE_ALLOCATION_VERSION = "atlas-a1-selection-senses.v1"
-A1_SENSE_ALLOCATION_SHA256 = "c14441588079e2a4a7befe270bbe62d7687361fdaa54ced09f35ca1a4ec6f40f"
+A1_SENSE_ALLOCATION_SHA256 = "325496cfc036cf1be039273451e00ab03932202fca9b1c897d7b08b47af42aef"
+# Build holds that `mint-a1-senses` resolves with one appended `unsplit` holding sense (inventory status, reason).
+A1_MINTABLE_HOLDS = frozenset({("held", "sense_allocation_missing"),
+                               ("existing", "existing_inventory_holding_sense_unallocated")})
 RANGE_VERSION = "word-card-range.v1"
 # CTO proper-name scope (#8977 / #8981, OO-38). Add learner names explicitly;
 # source CEFR evidence alone never expands this set.
@@ -316,20 +319,21 @@ def load_a1_registry(selection: dict, base: dict) -> dict:
 
 
 def apply_a1_sense_companion(selection: dict, registry: dict, companion: dict) -> dict:
-    """Replay the reviewed opaque sense IDs only onto selected, previously unsensed cards.
+    """Replay the reviewed opaque sense IDs onto selected cards.
 
-    Such a card receives either its checked ULIF sense units as active senses, or one `unsplit` holding sense
-    minted for the bound СУМ-20 or ВТС source partition that carries its definitions (schema.md §6; no
-    cross-source alignment, operator decision 2026-09-29).
+    A previously unsensed card receives either its checked ULIF sense units as active senses, or one `unsplit`
+    holding sense minted for the bound СУМ-20 or ВТС source partition that carries its definitions (schema.md §6;
+    no cross-source alignment, operator decision 2026-09-29). A card whose earlier A1 slice already gave it senses
+    keeps them unchanged and may receive only that one holding sense, ordered after them.
     """
     foundation.fields(companion, ("schema_version", "selection_sha256", "base_sha256", "cards"))
     allocated(companion["schema_version"] == A1_SENSE_ALLOCATION_VERSION
               and companion["selection_sha256"] == foundation.digest(selection)
               and companion["base_sha256"] == foundation.digest(registry))
     _, entries_by_unit, _ = a1_allocation(selection, registry)
-    eligible = {entry["card_id"] for entry in entries_by_unit.values() if not entry["senses"]}
+    prior = {entry["card_id"]: entry["senses"] for entry in entries_by_unit.values()}
     additions = companion["cards"]
-    allocated(isinstance(additions, dict) and set(additions) <= eligible)
+    allocated(isinstance(additions, dict) and set(additions) <= set(prior))
     next_event = max(int(event["event_id"][3:]) for event in registry["events"]) + 1
     build = "a1-selection-senses@sha256:" + foundation.digest(companion)
     events = []
@@ -337,8 +341,9 @@ def apply_a1_sense_companion(selection: dict, registry: dict, companion: dict) -
     for card_id, senses in sorted(additions.items()):
         allocated(isinstance(senses, list) and bool(senses))
         holding = len(senses) == 1 and senses[0].get("state") == "unsplit"
-        senses_by_card[card_id] = []
-        for order, sense in enumerate(senses, 1):
+        allocated(holding or not prior[card_id])
+        senses_by_card[card_id] = list(prior[card_id])
+        for order, sense in enumerate(senses, len(prior[card_id]) + 1):
             if holding:
                 foundation.fields(sense, ("sense_id", "source_id", "locator", "snapshot_id", "row_sha256", "state"))
                 allocated(sense["source_id"] in meanings.SOURCES and foundation.hex_digest(sense["row_sha256"]))
@@ -1357,11 +1362,13 @@ def a1_active_senses(entry: dict) -> list[dict]:
 
 
 def mint_a1_holding_senses(inputs: Inputs, companion: dict, choose=None) -> tuple[dict, list[dict]]:
-    """Append one `unsplit` holding sense per previously unsensed card whose bound sense source is СУМ-20 or ВТС.
+    """Append one `unsplit` holding sense per A1 card whose bound sense source is СУМ-20 or ВТС and that has none.
 
-    The cards are those the current build holds with `sense_allocation_missing`; each mint records the source,
-    the bound partition locator, its snapshot and row digest. Existing companion entries are never changed. A new
-    id is refused unless it is absent from the whole effective identity registry and the companion.
+    The cards are those the current build holds with `sense_allocation_missing` (previously unsensed) or
+    `existing_inventory_holding_sense_unallocated` (senses from an earlier A1 slice, kept unchanged); each mint
+    records the source, the bound partition locator, its snapshot and row digest. Existing companion entries are
+    never changed. A new id is refused unless it is absent from the whole effective identity registry and the
+    companion.
     """
     import secrets
 
@@ -1375,7 +1382,7 @@ def mint_a1_holding_senses(inputs: Inputs, companion: dict, choose=None) -> tupl
     cards, minted = dict(companion["cards"]), []
     for card_id, row in sorted(coverage.items()):
         inventory = row["sense_inventory"]
-        if inventory["status"] != "held" or inventory["reason"] != "sense_allocation_missing" \
+        if (inventory["status"], inventory.get("reason")) not in A1_MINTABLE_HOLDS \
                 or inventory.get("source") not in meanings.SOURCES:
             continue
         need(card_id not in cards, "A1 sense companion already allocates this card")
@@ -1422,16 +1429,17 @@ def a1_meaning_inventory(inputs: Inputs, entry: dict, builder: Builder, ledger: 
         ledger.field(card_id, "sense_label", "held", ulif_reason)
     if meaning is None or source is None or not holding:
         need(not holding, "A1 holding sense allocated without a bound source partition")
-        # An inventory seeded before this build keeps its senses: a bound definition would need a cross-source
-        # alignment (operator decision 2026-09-29), so it is held until a holding sense is allocated.
+        # An inventory seeded before this build keeps its senses: attaching a bound definition to one of them would
+        # need a cross-source alignment (operator decision 2026-09-29), so it waits for an appended holding sense.
         reason = ("modern_source_unbound" if source is None else
                   "existing_inventory_holding_sense_unallocated" if existing else "sense_allocation_missing")
         a1_definition_held(ledger, card_id, reason, meaning)
         if existing:
-            return {"status": "existing", "reason": reason, "source": source, "meanings": reasons}
-        held = ulif_reason if source is None else reason
-        ledger.hold(card_id, "sense_inventory", held)
-        out = {"status": "held", "reason": held, "source": source, "meanings": reasons}
+            out = {"status": "existing", "reason": reason, "source": source, "meanings": reasons}
+        else:
+            held = ulif_reason if source is None else reason
+            ledger.hold(card_id, "sense_inventory", held)
+            out = {"status": "held", "reason": held, "source": source, "meanings": reasons}
         if meaning is not None and source is not None:
             out["witness"] = meaning["witness"]
         return out
