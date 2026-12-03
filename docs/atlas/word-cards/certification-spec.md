@@ -115,16 +115,18 @@ scope check compares against the steward-pinned `heldout_selection` and
 (`word_card_certification.py:521-533`). The per-card `approved_reviews`
 admission rows (`word_card_certification.py:664,666-669`) become part of the
 batch entry: the inspection reference, its authors and its freezer are
-admitted there with the other prerequisites. The producer rule also stays: a
-finished `google` task through native AGY, outside every author family
-(`word_card_certification.py:626-633`). That rule is narrower than rules core
-P2, which also seats Sol and native Opus for Ukrainian review. Widening it
-needs parsers for other transcripts. That is a separate decision; this design
-does not make it. Until then, AGY capacity limits every A1 certification.
+admitted there with the other prerequisites. As implemented, the producer
+must be a finished `google` task through native AGY, outside every author
+family (`word_card_certification.py:635-642` at `161e447416`). No seat can
+meet that rule for the A1 batch today. The approved author-set and producer
+rules, not yet implemented, are in § Prerequisite rules for the A1 batch
+below.
 
 **Human residual audit.** The selection has 279 cards, below the 299-card
 census threshold, so the packet includes every judgment card (§ Human residual
-audit). Neither existing packet builder fits. `make_packet` reads v2 slice
+audit). The operator has changed this for the A1 batch to an automated full
+review plus an owner sample (prerequisite rules below); the text in this
+paragraph describes the code as it is. Neither existing packet builder fits. `make_packet` reads v2 slice
 receipts (`word_card_human_audit.py:49`), and `_range_human_packet` reads
 the range `receipts` and bundle `records` (`word_card_certification.py:854-878`),
 which `build` does not produce (`word_card_assembly.py:2158-2159`). The
@@ -171,10 +173,74 @@ the whole build.
 `current_selection_snapshot_changed`, `current_removal_authority_missing`,
 `selection_overlay_replay_unsupported`, `selection_did_not_apply_current_suppressions`,
 `no_auditable_active_selection_cards`, `mechanics_independent_acceptance_unbound`
-and `MATERIAL_FINDING_HOLDS_BATCH`. The 2026-12-03 replay above had no card with
-a judgment field, so today it holds with `no_auditable_active_selection_cards`.
+and `MATERIAL_FINDING_HOLDS_BATCH`. The replay above ran without the judgment
+batch and found no card with a judgment field. A build of the same selection
+with `registry/atlas/judgments/a1.json` on 2026-12-03 (`main` `6e03a627`,
+after #13633) has 161 judgment cards, so `no_auditable_active_selection_cards`
+no longer applies when the spec pins that judgment batch.
 A changed build, a failed `verify_a1` or a broken denominator raises; it never
 produces a receipt.
+
+**Prerequisite rules for the A1 batch (#13639).** Authors, producer and
+mechanics acceptor: approved with conditions by designated approval on
+2026-12-03 (Opus 5.5 author, `gpt-6.2-sol` approval). Seats, complete data
+and dataset scope: approved by the operator the same day. The full review
+and owner spot check: an operator policy change the same day. None of this
+is in the certifier yet. Evidence, options and seats are in
+[`a1-certification-path.md`](a1-certification-path.md#decision-the-v4-prerequisites-the-a1-batch-can-meet-13639).
+
+- *Authors.* Every task that supplied a discretionary lexical decision
+  carried into the build, whether it entered directly as data, encoded in a
+  generator, inherited from an upstream input such as the word store, or
+  introduced during review. Builder code that only replays, copies or
+  re-reads sources adds no author, and neither does a review sign-off alone.
+  Before admission, the steward reconciles `heldout_authors` against the
+  frozen selection, the upstream word store, the identity and sense inputs
+  and the judgment batch. The certifier authenticates the listed tasks but
+  cannot find an omitted one.
+- *Producer.* A finished, qualified Ukrainian review task, either `google`
+  through native AGY or `openai` Sol through Codex, whose family supplied
+  none of those decisions. Every other inspection check stays as it is. A
+  Codex producer is refused until a certifier reader exists and a proof on a
+  real retained Codex review log shows parity with the AGY checks: runner
+  log, result and executed model bound to one run; all 50 cards; call IDs
+  reconciled with the runner count; full result bodies; exact quoted spans.
+- *Mechanics acceptor.* From a family that wrote none of the builder code
+  and not from the complete-data assembler's family: Grok on attested
+  Cursor or an authenticated operator; the operator chose Grok for A1. The
+  steward's admitted evidence names
+  every builder author family. The code already refuses an acceptor that
+  matches the spec `author`, the complete-data assembler or an admitted
+  held-out author in ID or family (`word_card_certification.py:788-808`).
+  The `author` field holds one actor, so it cannot establish independence
+  from every builder contributor by itself.
+- *Seats.* The steward is `claude-cto`, acting through reviewed ledger PRs.
+  The mechanics acceptor is Grok on attested Cursor. The freezer is a
+  separate dispatched task that is neither an author nor the producer.
+- *Full review and owner spot check (operator policy change).* The
+  population is every active card with an active assertion in
+  `CONTEXT_FIELDS` or in a field the judgment batch decides (today
+  `english_gloss`). Two qualified Ukrainian review seats from two different
+  families, each outside every author family, review every card in it
+  against Sources results, with quoted spans, under the held-out
+  inspection's custody and transcript rules. Both must accept every card;
+  any reject holds the batch (`MATERIAL_FINDING_HOLDS_BATCH`). A new
+  `full_review_receipt` prerequisite carries their results, with holds
+  `missing_full_review_receipt` and `full_review_refused:<exception type>`.
+  After both are pinned, the owner reviews a uniform sample of at least 30
+  cards drawn with a steward seed. That draw is new sampler behaviour:
+  today `select_cards` returns a census at 299 cards or fewer and otherwise
+  draws 299 (§ Human residual audit). This needs certifier and packet
+  changes; until they land, the owner's census applies.
+- *Complete data.* An A1-scoped `a1-complete-data-replay.v1`: the existing
+  accounting and replay over the 311 selection words, the applicable
+  requirements, an independent reconciliation and a non-assembler
+  clearance. The whole-vocabulary clearance stays for later ranges. The
+  clearance schema needs an A1 variant before this can replay. Its named
+  prerequisite is an official СУМ-20 coverage check against the upstream
+  site for every A1 headword: an article the site holds and we lack, or an
+  unresolved lookup, blocks the receipt; an article the site does not hold is
+  recorded as absent upstream with the retained lookup.
 
 **Version 3 anchor.** `original50_receipt` in a v3 spec must replay a
 `CERTIFIED` **v4** receipt instead of a v2 receipt
@@ -465,6 +531,18 @@ class. Class extras do not increase the random denominator. The A1 slice
 batch readers keep their fixed populations. Version 4 admits one new cohort,
 the A1 selection build. Its 279 cards are below the threshold, so it is a
 census.
+
+**Operator policy change for the A1 batch (2026-12-03, #13639).** The owner
+no longer reviews the census. An automated full review by two independent
+seats covers the whole population (§ A1 selection contract, version 4,
+prerequisite rules), and the owner reviews a uniform sample of at least 30
+of those cards, drawn with a steward seed issued after both review receipts
+are pinned, plus cards until each judgment field present appears at least
+twice. An owner reject holds the batch, as above. This draw is not the
+sampler described above, which returns a census at 299 cards or fewer and
+ignores the seed; the implementing card adds it. The certifier and the
+packet builder still implement the census; this change applies once they
+implement it.
 
 The private packet preserves original50 as a separate obligation, including
 overlapping cards. Original versions are never replaced by current versions.

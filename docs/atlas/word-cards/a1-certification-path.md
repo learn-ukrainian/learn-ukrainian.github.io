@@ -18,9 +18,11 @@ references in this section point to `main` at `64135354af`.
 (`registry/atlas/a1/selection.json`). Today that selection has 311 words,
 279 selected cards and 32 held words. They are certified as one batch under
 `word-card-certification-spec.v4`, as defined in
-[`certification-spec.md`](certification-spec.md#a1-selection-contract-version-4-decided-not-implemented).
-The certifier does not accept this build yet. The changes are listed in the
-[follow-up card](#follow-up-card-certifier-changes) below.
+[`certification-spec.md`](certification-spec.md#a1-selection-contract-version-4).
+The certifier accepts version 4 since #13630 (PR #13632, `main` `6e03a627`).
+What still stands between this build and a certified card is the
+prerequisites. Who can meet them is in the
+[next decision](#decision-the-v4-prerequisites-the-a1-batch-can-meet-13639).
 
 **Disposition of #12638: retire it.** `claude-cto` closes #12638 as not
 planned and cites this decision. Its parts move as follows:
@@ -28,7 +30,7 @@ planned and cites this decision. Its parts move as follows:
 | #12638 part | Goes to |
 | --- | --- |
 | AC-01: freeze the 236-card artifact | Obsolete. The freeze becomes the version 4 freeze of the selection build. |
-| AC-02: at least 50 held-out cards reviewed by Gemini through AGY with Sources | The version 4 `heldout_receipt`, over held-out cards of the selection build. The producer rule is unchanged. |
+| AC-02: at least 50 held-out cards reviewed by Gemini through AGY with Sources | The version 4 `heldout_receipt`, over held-out cards of the selection build. The producer rule is set by the [#13639 decision](#decision-the-v4-prerequisites-the-a1-batch-can-meet-13639). |
 | AC-03: guarded visibility, practice and lesson links | A visibility card for selection cards that `claude-cto` files. That work is outside #13625. |
 | AC-04: review, landing and deploy | The same visibility card. Deploy still needs a current operator GO. |
 | Parent #11943 obligations (2,144 inventory rows, 150 #11361 dispositions, nine criteria) | Unchanged. They stay on #11943. |
@@ -53,7 +55,7 @@ planned and cites this decision. Its parts move as follows:
 4. A freeze needs every module in the replay import closure to stop
    changing. That closure includes the builder and the certifier, and versions
    2–4 hash it (`word_card_certification.py:86-143,182-184`). The held-out
-   review needs AGY capacity.
+   review needs qualified Ukrainian review capacity.
    Both are scarce, so they should go to the cards the curriculum ships, once.
 
 **Cohort cards outside the selection.** 172 of the 236 cohort card IDs are not
@@ -67,20 +69,447 @@ in the five slice manifests.
 **Order before the freeze.** The replay fingerprint covers the builder and
 the certifier, so the freeze comes after every change to either:
 
-1. #13622 (ВТС positions) and a new Sources generation with a matching receipt.
+Status on 2026-12-03 (`main` `161e447416`) is given in brackets.
+
+1. #13622 (ВТС positions) and a new Sources generation with a matching
+   receipt. [Done: #13622 closed.]
 2. PR #13527 lands and the selection is regenerated from the merged word
    store. This gives a new `A1_SELECTION_SHA256` (`word_card_assembly.py:65`).
+   [Open.]
 3. The builder card that seeds senses and Ukrainian meaning (ULIF, then
    СУМ-20, then ВТС). A replay of the selection build on 2026-12-02 found 215
-   cards with no sense and no assertion from СУМ-20 or ВТС.
-4. The A1 build manifest with stored output (#13568).
-5. The certifier follow-up below. It can be built in parallel with steps 1–4,
-   but it must land before the freeze.
+   cards with no sense and no assertion from СУМ-20 or ВТС. [#13633 merged;
+   the 47 remaining cards are PR #13637, open.]
+4. The A1 build manifest with stored output (#13568). [Open.]
+5. The certifier follow-up below. [Done: #13630, PR #13632. The v4 human-audit
+   renderer landed with PR #13635.]
+6. The certifier changes that the
+   [#13639 decision](#decision-the-v4-prerequisites-the-a1-batch-can-meet-13639)
+   orders, once it is approved. They change the replay fingerprint, so they
+   also land before the freeze.
 
 After the freeze, in order: the steward binds the snapshots, a non-author
-freezes the held-out 50, the AGY inspection runs, the human residual audit
-(census) runs, the remaining prerequisites are recorded, and then the batch is
+freezes the held-out 50, the held-out inspection runs, the automated full
+review and the owner's spot check run (R5 of the #13639 decision; until that
+lands in the certifier, the owner's census), the remaining prerequisites are
+recorded, and then the batch is
 admitted. G4–G7 below still apply to version 4.
+
+## Decision: the v4 prerequisites the A1 batch can meet (#13639)
+
+**Status.** R1–R3: **APPROVED WITH CONDITIONS** by designated approval on
+2026-12-03 (Opus 5.5 author; `gpt-6.2-sol` approval, task
+`cto-c45e-certapprove-sol`, recorded by `claude-cto` as C-9292). The
+conditions are written into R1–R3 below. R4, R6 and the dataset scope:
+**APPROVED by the operator** on 2026-12-03 (relayed by `claude-cto`, C-9294).
+R5: **operator policy change** in the same answer: the owner spot-checks a
+sample instead of auditing every card, and an automated full review covers
+every card. R5 below is the design that answer asked for; it is not in the
+certifier yet. Line references point to `main` at `161e447416`.
+
+**Decision in brief.** Count as *authors* every task that supplied a
+discretionary lexical decision carried into the build, traced through
+generated and upstream artifacts (R1). Let Sol through Codex produce the
+held-out inspection, beside Gemini through AGY, when the producer's family
+supplied none of those decisions, once the Codex route is proven on a real
+review log (R2). Have the build mechanics accepted by a family that wrote none
+of the builder (Grok on attested Cursor) (R3). `claude-cto` is the steward and
+a separate dispatched task the freezer (R4). Two independent automated seats
+review every card that carries a judgment field or a judgment-batch decision
+(240 today) against Sources, and the owner spot-checks a seeded sample of at
+least 30 (R5). Certify A1 against an A1-scoped complete-data receipt whose
+named prerequisite is an official СУМ-20 coverage check against the upstream
+site, with the whole-vocabulary receipt kept for later ranges (R6). With these
+rules, every hold the A1 batch can raise has a named producer and seat (table
+below). Whether a producer and two review seats are reachable for A1 depends
+on the R1 reconciliation, which is not done yet.
+
+**Measured state.** A scratch build of the selection with its judgment batch
+(`word_card_assembly build --manifest registry/atlas/a1/selection.json
+--judgments registry/atlas/judgments/a1.json …`, exit 0, 2 min 6 s,
+2026-12-03) gave build ID
+`a1-selection-assembly.v1@sha256:7bd84d51c7fd232ec53df6d838eb0b386bd07fe8a714d0d3cfab9108eff470f9`:
+279 cards, 161 judgment cards (`select_cards` returns a census), 3,428
+active assertions on those cards (277 active `definition_uk`, 78 active
+`examples`), and 144 active cards that carry both a meaning (`definition_uk`
+or `english_gloss`) and a stress. So the builder hold
+`no_auditable_active_selection_cards` is cleared on `main`. What blocks a
+certified card is that no seat can meet the prerequisites as written:
+
+1. The held-out inspection must come from a finished `google` task through
+   AGY whose family is outside every author family
+   (`word_card_certification.py:635-642`). A1 work was done by all three
+   Ukrainian-qualified families: Sol (openai) generated the selection and
+   identities (#13572, #13592), Neon (google) chose the 265 English glosses
+   and examples (#13612) and fixed the builder (#13613, #13490), and Opus
+   (anthropic) wrote sense and gloss builder code (#13574, #13633, PR #13637).
+   Nothing defines who counts as an author, so an honest list that includes
+   code authors contains `google`, and the only allowed producer is refused
+   (`original50_untrusted_producer`).
+2. The mechanics acceptor must differ in ID and family from the spec author,
+   the complete-data assembler and every inspection author
+   (`word_card_certification.py:788-808`). Nobody is named.
+3. No steward or freezer is named. The review ledger has 0
+   `approved_reviews`, 0 `snapshot_bindings` and no `approved_batches`
+   (`review-evidence-ledger.json`).
+4. Complete data is the whole-vocabulary clearance: the clearance schema
+   fixes `candidate` to "Candidate A Lexical Universe v1" and both phases to
+   `COMPLETE` (`word_card_golden_set.py:61-72`), and the replay requires zero
+   accounting gaps over that universe (`word_card_golden_set.py:157-191`).
+   That is #10512, which waits on #9401, #8400 and #8579 and on 123 legacy
+   obligations (`source_completeness_manifest.py:127-133,754-768`). It was
+   last updated on 2026-11-13.
+
+**The simplest option, and why it is not chosen.** Keep every rule as
+written. Have Sol re-author the 265 judgments so that Google authored no
+content, and let Neon inspect through AGY. That needs no certifier change for
+the producer. It fails for three reasons:
+
+- It does not remove Google from an unscoped author set: Neon also wrote
+  builder code (#13613, #13490). So R1 is needed anyway.
+- Re-authoring would be a relabel. Sol already reviewed all 265 judgments
+  with Sources and approved 265 of 265 in round 2 (#13612: 1,510 Sources
+  calls). A re-author that starts from Neon's file records Sol as the author
+  of Neon's choices, and Neon would then inspect decisions it made itself.
+  That is independence on paper only. A blind redo is a new judgment batch
+  and a new review, which is not simpler than R2.
+- It keeps one provider as the only producer. On 2026-10-28 this host refused
+  AGY read-only dispatches (`read_only_unenforceable`). A dry run on
+  2026-12-03 (`dispatch.py dispatch --agent agy --model gemini-4-neon-high
+  --mode read-only --dry-run`) admitted the command, but no live AGY review of
+  this kind has been proven since.
+
+### R1. Author set
+
+| Option | Effect |
+| --- | --- |
+| (a) Every family that wrote code or data in the replay closure | `{openai, google, anthropic}`. No Ukrainian-qualified producer can ever qualify, so the rule deadlocks every batch. Rejected. |
+| (b) **Every task that supplied a discretionary lexical decision carried into the build** | Builder code that only replays, copies or re-reads sources adds no author, and neither does a review sign-off alone. A decision counts wherever it entered: written directly into data, encoded in a generator, inherited from an upstream input, or introduced during review. **Approved with conditions.** |
+| (c) Authors per facet and per claim | Needs per-assertion authorship that no artifact records. Rejected. |
+
+**Condition (approval, R1).** Before the batch is admitted, the steward
+reconciles `heldout_authors` against every input that carries lexical
+decisions into the build, and the producer is refused if its family supplied
+any of them. Generation alone does not make an artifact mechanical. The
+selection generator reads the upstream word store, whose rows carry a chosen
+VESUM entry per word, and the prior identity allocation
+(`scripts/atlas/a1_selection.py:160-199`). The reconciliation covers at
+least:
+
+| Input | Decisions to trace | Known candidates |
+| --- | --- | --- |
+| Judgment batch `registry/atlas/judgments/a1.json` | 265 gloss and example choices and abstentions | Neon (google), #13612. Round 1 of its review produced 13 findings that changed decisions; whether the reviewing task (Sol, openai) introduced decisions there must be settled from the review record. |
+| Upstream word store (`word_store` in the selection) | Which words are A1, and which VESUM entry each one binds | The authors of the word store version the selection pins (PR #13527 lineage); not yet traced. |
+| Selection and identity companion (#13572, #13592) | Any rule in the generator that chooses among candidates, and any hand edit | Sol (openai); to be traced. |
+| Sense companion (#13633, PR #13637) and the base identity registry | Any non-mechanical sense or identity choice | Opus (anthropic); to be traced. |
+
+The steward lists the result as real task identities in `heldout_authors`.
+The certifier authenticates each listed task and compares families
+(`word_card_certification.py:616-642`), but it cannot find a task the steward
+leaves out, so the list must come from this reconciliation.
+
+Until the reconciliation is done, nobody may declare the A1 author set to be
+`{google}`, and no producer is eligible unconditionally. If it shows that
+Google and OpenAI both supplied decisions, R2(b) has no eligible producer for
+A1, and the choice falls back to R2(c) or to re-authoring the affected
+decisions.
+
+The cost of (b) is that the inspecting family may have written builder code
+that replays identity, sense or stress rules. Two checks cover that risk: the
+mechanics acceptor comes from a family that wrote none of the builder (R3),
+and two automated seats from families outside every author family review
+every card in the R5 population, with the owner spot-checking a seeded sample
+(R5).
+
+### R2. Held-out producer
+
+| Option | Reachable for A1 today? | Change needed |
+| --- | --- | --- |
+| (a) Google through AGY only (as written) | No. Neon (google) supplied the judgment decisions (R1). | None. |
+| (b) **Google through AGY, or OpenAI Sol through Codex, outside every author family** | Pending: only if the R1 reconciliation finds no OpenAI decision, and only after the Codex proof below. | A Codex reader in `_verify_native50`. Codex `exec --json` already reports each MCP call with its server, tool, arguments and result (`lu_machinery/agent_runtime/tool_calls.py:298-308`), and the Codex provider counts completed Sources calls (`lu_machinery/dispatcher/providers/codex.py:444-453`). `NATIVE_CALL` keys calls by an AGY conversation and step (`word_card_certification.py:487`), so a Codex call needs its own key (the item ID). |
+| (c) As (b), plus native Opus | Only if R1 finds no Anthropic decision. Kept as the fallback if R1 rules out both Google and OpenAI. | A third transcript reader. The steward (R4) is also in the Claude family. |
+
+**Approved: (b), with a condition.** It is the smallest change that can make
+the rule reachable, and it matches rules core P2, which seats Neon, Sol and
+native Opus as Ukrainian reviewers. Everything else stays as it is: task
+custody, the transcript bound to the runner log, the result bound to the
+task, the model attestation, one meaning and one stress judgment per card
+with completed Sources calls and quoted spans, and the allowed tools
+(`word_card_certification.py:574-603,643-677`). The producer must still be a
+qualified Ukrainian review task (`is_ukrainian_review`), and its family must
+be outside every family the R1 reconciliation finds. A review sign-off alone
+does not make Sol an author of the judgment batch; a decision Sol's review
+introduced does (R1). The 50 cards are drawn after the freeze, by someone
+else (R4).
+
+**Condition (approval, R2).** The Codex route stays refused until a proof on
+a real, retained Codex review log shows parity with the AGY checks. The proof
+binds the runner log, the task result and the executed Sol model to one run.
+It replays all 50 held-out cards, with one meaning and one stress judgment
+per card. Every citation resolves to a successful Sources call with the
+matching lemma, an allowed tool, a retained result body that classifies as a
+hit, and an exact quoted span. Unique call IDs are reconciled against the
+runner's count. Conflicting IDs, missing or truncated bodies, saved-output
+pointers, and model or result mismatches are refused
+(`lu_machinery/agent_runtime/tool_calls.py:298-308`,
+`lu_machinery/dispatcher/providers/codex.py:421-453`,
+`word_card_certification.py:574-602,643-676`). The code read for this
+decision shows that the event fields exist. It does not show that a retained
+log keeps full result bodies or that the runtime model is attested on this
+route. Until the proof passes, Sol's eligibility for A1 is pending.
+
+### R3. Mechanics acceptor
+
+The code refuses an acceptor whose ID or family matches the spec `author`, the
+complete-data assembler, or an admitted held-out inspection author
+(`word_card_certification.py:788-808`). The spec `author` field holds one
+actor, but the builder has authors in all three families (#13592 Sol, #13574
+and #13633 Opus, #13613 and #13490 Neon). A builder contributor left out of
+that one field is not checked, so the field alone cannot establish
+independence.
+
+**Approved, with a condition.** The acceptor comes from a family that wrote
+none of the builder: Grok 4.7-high on attested native Cursor (rules core P2
+seats it for code and infrastructure review at any risk), or an authenticated
+operator (family `human`). The acceptance reviews the mechanics (replay,
+determinism, denominator, accounting), never Ukrainian.
+
+**Condition (approval, R3).** The steward's admitted mechanics evidence binds
+the frozen build and names every builder author family. An acceptor from any
+of those families, or from the complete-data assembler's family, is refused,
+on top of the existing ID and family checks against the spec author, the
+assembler and the held-out authors. The implementing card shows two refusals:
+a builder contributor who is not the spec `author`, and an acceptor from the
+assembler's family. If R6 changes who assembles the complete-data receipt,
+the assembler check is rechecked.
+
+### R4. Steward, acceptor and freezer (operator: approved)
+
+- **Steward: `claude-cto`** (operator, C-9294). Pins every spec input; binds
+  the six `selection:` snapshots plus `O/overlay` (empty) and
+  `O/suppressions`; reconciles and authenticates authors (R1); authenticates
+  the freezer, producer, review seats and acceptor; admits the batch entry;
+  records the receipt and `approved_for`. The steward must not be a content
+  author, the producer, a review seat or the acceptor. It acts only through
+  ledger PRs, each with an exact-head review outside the Claude family.
+  `claude-cto` dispatched the A1 work but authored none of it.
+- **Mechanics acceptor: Grok 4.7-high on attested native Cursor** (operator,
+  C-9294), under the R3 conditions.
+- **Freezer.** Draws the 50 held-out cards after the build freeze and writes
+  `heldout_selection` and `heldout_input`. The code requires the freezer to
+  differ from every author task and from the producer, and allows the same
+  family (`word_card_certification.py:556-571,630-634`). **Recommend** a
+  separate task that the steward dispatches, on the mechanical route of rules
+  core P2 (Haiku first), so that task custody binds its run nonce. It draws
+  from the cards that carry an active meaning and an active stress (144 today)
+  with a seed it records after the freeze. The freezer follows the existing
+  code rule and needs no new decision.
+
+### R5. Automated full review and owner spot check (operator policy change)
+
+**Operator policy change (C-9294, 2026-12-03).** For the A1 batch, this
+replaces the census by the project owner (#12658 AC6 amendment; today
+`select_cards` makes the packet a census below 300 judgment cards,
+`word_card_human_audit.py:33-43`). The owner now spot-checks a sample, and an
+automated full review covers every judgment card. The certifier does not
+implement this yet: until it does, a v4 receipt still needs the owner's
+census, so this change gates on its implementing card.
+
+**Population.** Every active card of the frozen build with an active
+assertion in a judgment field: `CONTEXT_FIELDS` (`definition_uk`, `examples`,
+`gloss_en`, `register`, `synonyms`, `antonyms`, `collocations`,
+`russification_exposed`; `word_card_assertion_check.py:29`) **plus every
+field the judgment batch decides**, which today adds `english_gloss`. The
+packet today selects on `CONTEXT_FIELDS` only
+(`word_card_human_audit.py:38`), and the English gloss is a card field
+outside it. On the scratch build, 79 active cards carry a gloss chosen in the
+judgment batch and no `CONTEXT_FIELDS` assertion, so neither the owner's
+census nor a review over `CONTEXT_FIELDS` would ever see those choices. With
+`english_gloss` added, the population is 240 cards and 4,612 active
+assertions (161 cards and 3,428 assertions without it). The v4 packet already
+quotes the source text behind each assertion (`human.selection_packet`,
+`word_card_human_audit.py:152`); the review reads the same packet, widened to
+this population.
+
+| Option | Independence | Rejected because |
+| --- | --- | --- |
+| (a) One automated seat over every card | One model family | The likely seat, Sol, already reviewed and approved the 265 judgments in #13612. One pass re-confirms its earlier view. The owner's census was a second, non-model check; one seat replaces two independent looks with one. |
+| (b) **Two automated seats from two different families, each over every card** | Two model families, plus the owner's sample | — **Recommended.** |
+| (c) One seat over every card plus a second seat on a sample | Two families on the sample only | Cards outside the sample get one look; it saves little, because the packet is small. |
+
+**Seats.** Two qualified Ukrainian review seats from rules core P2 (Neon
+through AGY, Sol through Codex, native Opus), from two different families,
+each outside every author family that the R1 reconciliation finds. Each seat
+reviews every card; the work may be split into chunks, and every chunk is a
+finished task with the same custody, transcript, model and result binding as
+the held-out producer (R2). A seat's transcript route must be proven the way
+R2 proves the Codex route before the certifier accepts it. If R1 finds
+authors in Google only, the seats are Sol and native Opus, which needs both
+the Codex reader and a Claude transcript reader. If fewer than two families
+remain eligible, the review cannot pass, and the batch holds until the
+affected decisions are re-authored or a new designated decision is made.
+The held-out producer (R2) may also be one of these seats; the held-out 50
+stay a separate #11943 AC-07 obligation.
+
+**What each seat checks, per card, against Sources results.** Each check
+cites at least one completed Sources call made for the card's lemma, with an
+exact quoted span, as the held-out inspection does
+(`word_card_certification.py:574-602`).
+
+| Field | Check |
+| --- | --- |
+| `definition_uk` | The quoted source text is the definition of this card's entry and homonym (`query_sum20`, `query_ulif_records`, `search_slovnyk_me`), and the asserted value matches it. |
+| `gloss_en` and `english_gloss` | The gloss translates the bound sense, not another homonym or part of speech, and is fit for learners (the #13612 offensive-gloss class). |
+| `examples` | The quoted sentence uses the lemma in the bound sense and is fit for A1 learners. |
+| `synonyms`, `antonyms`, `collocations`, `register`, `russification_exposed` (when present) | The value is what the cited ULIF or dictionary record says for this entry. |
+| Stress (every judgment card) | The stressed headword agrees with `verify_stress` and the ULIF or СУМ-20 record. |
+
+**Pass rule.** The review passes only when both seats accept every card in
+the population, each with its Sources evidence. Any reject by either seat
+holds the whole batch (`MATERIAL_FINDING_HOLDS_BATCH`), as a human rejection
+does now. A card missing from either seat's results, a refused transcript or
+a version mismatch also holds. There is no majority vote, and no rerun may
+replace a reject. A reject is resolved by fixing the card under a new build
+and reviewing it again.
+
+**Owner spot check.** After both review receipts are pinned, the steward
+issues a seed and draws **30 cards** from the population uniformly without
+replacement, adding cards until each judgment field present in the
+population appears in at least two sampled cards. This is new sampler
+behaviour for the implementing card. Today `select_cards` returns a census
+when the population has at most 299 cards and ignores the seed
+(`word_card_human_audit.py:41-43`); above that it draws 299 and adds up to
+12 per field (`word_card_human_audit.py:51-55`). Neither is this draw, so
+the current function cannot serve the spot check. The new draw keeps its
+seed rule: a steward seed issued after the freeze, here also after both
+review receipts are pinned (`word_card_human_audit.py:44-50`). With 240 cards, zero owner rejects in 30 uniform
+draws means, at 95% confidence, that no more than 21 cards (8.8%) carry a
+defect both seats missed; 50 draws would bound it at 12 cards (5.0%)
+(hypergeometric bounds, computed for this design). The owner can raise the
+sample size; it cannot go below 30. The owner's sample
+packet shows each card's assertions, the quoted sources and both seats'
+verdicts. The owner accepts each card or rejects it with a field and reason.
+An owner reject holds the batch and means the automated review missed a
+defect, so the whole stratum is investigated before any new review.
+
+**Evidence the certifier reads.** Two inputs replace the census:
+`full_review_receipt`, which references both seats' chunks (task identities,
+retained transcripts, results) and binds the frozen fingerprint and a digest
+of the judgment-card population; and the existing `human_audit` submission
+(`packet_sha256`, `reviewer_record`, `decisions`), now over the spot-check
+sample. Each seat's results list, per card, the card version, `accept` or
+`reject`, the field and reason for a reject, and the cited calls per check.
+The certifier replays both like the held-out inspection: custody, transcript,
+calls, quoted spans and the full denominator. New holds:
+`missing_full_review_receipt` and `full_review_refused:<exception type>`.
+
+### R6. Complete data (operator: approved)
+
+| Option | Effect |
+| --- | --- |
+| (a) The whole-vocabulary receipt (#10512), as written | No code. Its completion date is unknown: #9401, #8400, #8579 and 123 legacy obligations come first. |
+| (b) **An A1-scoped receipt through the existing accounting and replay** | The lexical universe is the 311 selection words. The requirements are those of the frozen matrix that apply to a field the A1 build emits. The independent reconciliation and a clearance by someone other than the assembler stay. The legacy requirement (`SRC-LEGACY123`, the 123 legacy cases of #9401) stays with #10512. **Approved by the operator (C-9294).** |
+| (c) Drop the prerequisite for A1 | Lowers a gate. Rejected. |
+| (d) Derive completeness from the build's own source report | Uses assembler output as its own completeness proof, which #10512 AC-04 forbids. Rejected. |
+
+(b) needs code in a follow-up card: an A1 clearance variant (the
+`candidate` and phase constants at `word_card_golden_set.py:61-72`, the
+census binding at `:174-178`) and an A1 form of the legacy constants
+(`source_completeness_manifest.py:131,768,790-794`). It is not a paper
+gate. On today's build, 160 of 279 cards report official СУМ-20
+`capture_absent` and 17 report `ВТС not captured` (`report.json` of the
+scratch build). So the receipt first needs a targeted capture of official
+СУМ-20 articles for the A1 headwords; a recon step sizes it. **Seats:** the
+assembler is a Sources-lane worker; the reconciliation runs in a different
+family from the assembler; the steward approves the clearance (the code only
+requires a different ID from the assembler, `word_card_golden_set.py:184`).
+
+**Named prerequisite: СУМ-20 upstream coverage check (operator order,
+C-9294).** СУМ-20 is still incomplete upstream, so "not captured" and "not
+published" must be told apart before the receipt can say A1 data is
+complete. For every A1 headword, the check records what the official
+СУМ-20 site holds and compares it with our captured articles:
+
+| Upstream | Our capture | Outcome |
+| --- | --- | --- |
+| Has an article | Captured, same article | Covered |
+| Has an article | Missing or different | Gap: blocks the receipt until it is captured |
+| No article (a recorded `not_found`, or the headword falls outside the published volumes) | — | Absent upstream, with the retained lookup as evidence; never inferred from our own store |
+| Lookup failed or was ambiguous | — | Unresolved: blocks the receipt |
+
+Each row keeps the retained upstream response, the lookup key and the
+capture identity. A Sources-lane worker runs the check; a different family
+reconciles it; its result is the stage evidence for the СУМ-20 rows of the
+A1 receipt. The receipt cannot clear while any row is a gap or unresolved.
+The slovnyk.me copy does not stand in for an official article: it is a
+separate source in the register.
+
+### Every v4 hold and who clears it
+
+| Hold (`_evaluate_selection`, `word_card_certification.py:879-967`) | Cleared by | Rule |
+| --- | --- | --- |
+| `no_auditable_active_selection_cards` | Already clear: 161 judgment cards | — |
+| `current_removal_authority_missing`, `selection_overlay_replay_unsupported`, `selection_did_not_apply_current_suppressions` | Steward binds `O/overlay` (empty) and `O/suppressions` and pins `removal_snapshots` | R4 |
+| `current_selection_snapshot_authority_missing`, `current_selection_snapshot_changed` | Steward binds the six `selection:` snapshots of the frozen build | R4 |
+| `selection_prerequisites_not_steward_admitted` | Steward admits the batch entry | R4 |
+| `missing_heldout_receipt`, `heldout_refused:…` | Steward reconciles authors (R1); freezer draws the 50 (R4); an eligible producer inspects (R2, Sol only after the Codex proof); steward admits | R1, R2, R4 |
+| `missing_complete_data_receipt` | СУМ-20 upstream coverage check, then the Sources-lane assembler, cross-family reconciliation and steward clearance | R6 |
+| `missing_mechanics_receipt`, `mechanics_independent_acceptance_unbound` | Grok on attested Cursor, after the held-out inspection is admitted | R3, R4 |
+| `missing_full_review_receipt`, `full_review_refused:…` (new, R5) | Two automated review seats over the whole population; steward admits | R5 |
+| `missing_human_audit`, `MATERIAL_FINDING_HOLDS_BATCH` | The project owner's spot check of 30 cards; any seat or owner reject holds | R5 |
+
+### Operator answers (2026-12-03, relayed by `claude-cto`, C-9294)
+
+- **Complete data:** yes. The A1 batch may be certified against a check
+  covering only its 311 words, with the same source checks and the same
+  independent reconciliation; later ranges keep the whole-vocabulary
+  receipt. **New order:** before anything is certified complete, verify
+  that we hold everything the official СУМ-20 site holds for the A1 words
+  (R6, named prerequisite).
+- **Steward and acceptor:** yes. `claude-cto` is the steward, and Grok on
+  attested Cursor accepts the build mechanics under the R3 conditions.
+- **Human audit:** changed. The owner only spot-checks; an automated full
+  review of every A1 card with a meaning or an example replaces the census.
+  This is an operator policy change (R5).
+- **Dataset scope:** yes. The slovnyk.me copy of СУМ-20 and the literary
+  examples may go into the A1 dataset. ВТС stays "checking only"
+  (`docs/projects/open-model-data/PLAN.md:67`). Today the register keeps all
+  three out of `dataset` (`docs/sources/permissions-register.yaml`,
+  `appears_in: [internal, site]`); a separate card changes the register.
+
+### What follows approval
+
+`claude-cto` files:
+
+1. The R1 provenance reconciliation for the frozen A1 inputs.
+2. The certifier change for R2, R3, R5 and R6 (security code, reviewed at
+   `--risk critical`): the Codex reader and its proof on a real retained
+   review log, a Claude transcript reader if R1 makes native Opus a seat, the
+   two R3 refusals, the `full_review_receipt` prerequisite and its holds, the
+   widened population and the seeded 30-card owner sample, and the A1
+   complete-data clearance variant.
+3. The automated full review builder: it splits the population into chunks,
+   briefs the two seats on the per-field checks above, and assembles the
+   review receipt.
+4. The СУМ-20 upstream coverage check, with the recon step and the targeted
+   capture of official articles it finds missing.
+5. The A1 complete-data receipt.
+6. The register change that puts the slovnyk.me copy of СУМ-20 and the
+   literary examples into `dataset`.
+7. The steward's ledger bindings, then the certification run (freeze,
+   held-out inspection, full review, mechanics, owner spot check, admission).
+
+Every new discretionary lexical decision on A1 cards removes its family from
+the eligible producers and review seats (R1, R5). Until the reconciliation is
+done, route such work to a family that is already an author (today Google,
+through Neon), so that Sol and native Opus stay eligible.
+
+**Not checked.** Whether a retained Codex log keeps every Sources result
+body whole (the certifier refuses saved-output pointers,
+`word_card_certification.py:596`); the R2 condition makes this a gate.
+Who authored the word store version the selection pins, and whether Sol's
+round-1 review of #13612 introduced decisions (R1 reconciliation). Whether
+PR #13527 changes the 311 words.
 
 Historical line references below this section point to `main` at
 `53278ef1fcb9a5af4b5c65a37dd14dad2beb4dd6`.
@@ -303,7 +732,7 @@ version 2.
 ## Gaps (AC-6)
 
 Under version 4, G2, G3, G8, G9 and G12 are replaced by the follow-up card
-and the held-out inspection of the selection build. G1, G4–G7, G10, G11 and
+(#13630) and the held-out inspection of the selection build. G1, G4–G7, G10, G11 and
 G13 still apply. For G13, versions 2–4 hash the replay import closure, not
 every `scripts/atlas/*.py` file. That file list is the v1 fingerprint
 (`word_card_certification.py:37-60,178-180`).
@@ -323,7 +752,7 @@ issue. The receipt v2 search returned only the #6321 epic.
 | G4 | No complete-data receipt | source owner | #10512 |
 | G5 | No mechanics acceptance receipt | open-model-data | #12658 |
 | G6 | No removal snapshots (overlay, suppressions) | open-model-data | #8980 |
-| G7 | No human residual audit decisions | project owner via steward | #12658 AC6 |
+| G7 | No human residual audit decisions. For the A1 batch: no automated full review and no owner spot check (#13639 R5) | project owner via steward; review seats per R5 | #12658 AC6; #13639 |
 | G8 | Certification needs a replayable spec input packet with the matching slice assemblies and Sources bundles, plus the pinned `original50_selection` and `original50_input` files. | Atlas | #12638 AC-01, #11943 AC-07 |
 | G9 | 488 preview cards (27 complete) have no allocated identity; the spec enum admits only `slice2`–`slice6`; `population` reads only slices 2–6 (1005) | Atlas | #11943 AC-02 |
 | G10 | No A1 v1 producer for relations, etymology, heritage, proverbs or wiki reference. Five preview facets also have no v1 field name, so carrying them needs a schema, resolver and checker change (see the field map) | Atlas; the schema change needs designated approval | #11943, #12288 |
@@ -371,8 +800,10 @@ to the single `G-ULIF` lineage.
 
 Under version 4, a selection card reaches `CERTIFIED` through the dataset
 projection after the steward admits the build's batch entry and its v4
-receipt replays at export time. The follow-up card, G1, G4–G7 and G13 block
-that milestone. Run certification from a pinned
+receipt replays at export time. The certifier follow-up landed (#13630).
+G1, G4–G7, G13 and the prerequisites in the
+[#13639 decision](#decision-the-v4-prerequisites-the-a1-batch-can-meet-13639)
+block that milestone. Run certification from a pinned
 checkout whose implementation and rules fingerprints match the ledger.
 See the [certification command](certification-spec.md#certification-command).
 
@@ -382,8 +813,8 @@ records or reuse of `word_card_assembly`.
 
 ## Follow-up card: certifier changes
 
-`claude-cto` files this card after the decision above is approved. It
-implements version 4 and nothing else.
+Implemented by #13630 (PR #13632). The card text below is kept as the record
+of what was ordered; its line numbers point to `main` at `64135354af`.
 
 **Title.** Word cards: certifier accepts the A1 selection build
 (`word-card-certification-spec.v4`) and retires spec v2.
