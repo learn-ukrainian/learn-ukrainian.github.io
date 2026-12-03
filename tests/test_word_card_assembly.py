@@ -771,6 +771,118 @@ def test_vts_definition_boundaries_exclude_mirror_key_and_footer():
     assert "Джерело:" not in partition["text"] and not partition["text"].startswith("швидка ")
 
 
+# Literal ВТС articles (Великий тлумачний словник, slovnyk.me cache), copied byte for byte from Sources generation
+# f08e0c616bf2: slovnyk_me_entries id, the article's content_sha256 and its printed Roman sections with spans.
+VTS_VONA = (  # id 1018, sha256 01f46990…b18c: I [5:64] noun «Грошова одиниця Кореї…», II [65:497] personal pronoun
+    "вона I в`она-и, ж. Грошова одиниця Кореї, що дорівнює 100 чонів. II вон`аїї (з прийм. до неї, від неї і т. "
+    "ін.), займ. особ. 3 ос. одн., ж. 1》 Уживається на позначення предмета мовлення, вираженого іменником жіночого "
+    "роду однини в попередньому реченні або після цього займенника. || у знач. ім. Означає особу жіночої статі як "
+    "об'єкт чийого-небудь кохання. || у знач. ім., розм. Уживається для визначення статі людини в дитячому віці. "
+    "2》 тільки род. в. Уживається в значенні присвійного займенника. Джерело: Великий тлумачний словник сучасної "
+    "української мови на Slovnyk.me")
+VTS_DYAKUVATY = (  # id 2702, sha256 2f8063ec…29e3: I [9:213] and II [214:270], both «-ую, -уєш, недок.» verbs
+    "дякувати I д`якувати-ую, -уєш, недок., кому, чому, без додатка і з спол. що. Висловлювати, виражати подяку, "
+    "бути вдячним за щось. || Уживається як слово, яким виражають вдячність за зроблене добро, виявлену увагу. "
+    "II дякув`ати-ую, -уєш, недок., розм., рідко. Бути дяком. Джерело: Великий тлумачний словник сучасної "
+    "української мови на Slovnyk.me")
+VTS_KOSA = (  # id 5755, sha256 005f300e…477e: four sections I–IV whose headers II–IV print no headword
+    "коса коса́ I -и, ж. 1》 Заплетене волосся. 2》 перев. мн. Довге волосся. II -и, ж. Сільськогосподарське "
+    "знаряддя для косіння трави, збіжжя тощо, що має вигляд вузького зігнутого леза, прикріпленого до держака. "
+    "|| Ніж косарки. III -и, ж. Вузька намивна смуга суходолу в морі, річці тощо, сполучена одним кінцем із "
+    "берегом; мис. IV -и, ж., діал. Селезінка. Джерело: Великий тлумачний словник сучасної української мови на "
+    "Slovnyk.me")
+VTS_LABEL = "Великий тлумачний словник сучасної української мови"
+VTS_ROWS = {1018: ("вона", VTS_VONA, "01f46990c4ad63536226803e3877bbd626819287dfcc7dd7bbcd127d5892b18c"),
+            2702: ("дякувати", VTS_DYAKUVATY, "2f8063ec63ae5c7112dc4942c3998ac984d807c41c7fe033bcd34418bc6729e3"),
+            5755: ("коса", VTS_KOSA, "005f300e945cb9b0be48f752f5258b95bc270499cf26c8b471a36bd11917477e")}
+
+
+@pytest.fixture
+def vts_inputs(tmp_path):
+    """The literal ВТС rows above; no СУМ-20 article or mirror page, so ВТС is the bound source if any."""
+    w = build_world()
+    w.sources.executescript(sum20_mirror.SCHEMA_SQL)
+    w.sources.execute("ALTER TABLE slovnyk_me_entries ADD COLUMN dictionary_label TEXT")
+    for row_id, (word, text, sha) in VTS_ROWS.items():
+        assert hashlib.sha256(text.encode()).hexdigest() == sha
+        insert(w.sources, "slovnyk_me_entries", {"id": row_id, "word": word, "normalized_word": word,
+            "dictionary_slug": "vts", "dictionary_label": VTS_LABEL, "text": text, "content_sha256": sha,
+            "cache_path": "",
+            "source_url": f"https://slovnyk.me/dict/vts/{word}"})
+    yield make_inputs(w, tmp_path)
+    w.sources.close()
+    w.vesum.close()
+    w.raw.close()
+
+
+def a1_meaning_with(monkeypatch, inputs, lemma, label, head, aspect=None, target_rows=()):
+    """`a1_modern_meanings` over the real partition reader and correspondence rules (`modern_meanings`), for a card
+    already bound to one ULIF identity; only the projection's VESUM/ULIF identity search is replaced."""
+    from scripts.atlas import a1_card_projection as projection
+
+    homonyms = {1: {"row": {"grammatical_label": label}, "head": head, "aspect": aspect, "forms": [],
+                    "candidates": [1], "reason": None}}
+
+    def card_values(sources, word, target, register, puls_rows, unique, anchor, foreign):
+        values, decisions = [], []
+        projection.modern_meanings(
+            sources, word, homonyms, 1, set(),
+            lambda field, source, locator, value, **_: values.append(
+                {"field": field, "source_id": source, "locator": locator, "value": value}),
+            lambda field, source, reason, count=0, locator=None: decisions.append(
+                {"field": field, "source": source, "reason": reason, "locator": locator}),
+            target_rows=target_rows)
+        return target, values, decisions, []
+
+    monkeypatch.setattr(projection, "card_values", card_values)
+    return wa.a1_modern_meanings(inputs, lemma, 1, [], True, frozenset())
+
+
+def test_a1_vts_meaning_never_attaches_the_leading_wrong_homonym(vts_inputs, monkeypatch):
+    """Defect class: a first-section (or whole-row) lookup attaches section I's noun to the pronoun вона."""
+    meaning = a1_meaning_with(monkeypatch, vts_inputs, "вона", "займенник", f"вона{A}")
+    assert meaning["source"] == "vts_busel_slovnyk_me"
+    ((locator, _, text),) = meaning["units"]
+    assert locator == "vts_busel_slovnyk_me:slovnyk_me_entries:id:1018 [full_text:65:497]"
+    assert text == VTS_VONA[65:497] and text.startswith("II вон`аїї")
+    assert "Грошова одиниця Кореї" not in text and "Джерело:" not in text
+
+
+def test_a1_vts_meaning_attaches_a_uniquely_bindable_section(vts_inputs, monkeypatch):
+    """Defect class: an article with several Roman sections is refused although exactly one section binds."""
+    meaning = a1_meaning_with(monkeypatch, vts_inputs, "вона", "займенник", f"вона{A}")
+    assert meaning["witness"] == {
+        "source_id": "vts_busel_slovnyk_me",
+        "locator": "vts_busel_slovnyk_me:slovnyk_me_entries:id:1018 [full_text:65:497]",
+        "snapshot_id": "vts-article@sha256:" + foundation.digest(dict(vts_inputs.sources.sources.execute(
+            "SELECT * FROM slovnyk_me_entries WHERE id=1018").fetchone())),
+        "row_sha256": foundation.digest(dict(vts_inputs.sources.sources.execute(
+            "SELECT * FROM slovnyk_me_entries WHERE id=1018").fetchone()))}
+    # The other identity of the spelling, the noun (VESUM genitive вони), binds section I and never section II.
+    noun = a1_meaning_with(monkeypatch, vts_inputs, "вона", LABEL_F, f"во{A}на",
+                           target_rows=[{"word_form": "вони", "tags": "noun:inanim:f:v_rod"}])
+    assert [locator for locator, _, _ in noun["units"]] == [
+        "vts_busel_slovnyk_me:slovnyk_me_entries:id:1018 [full_text:5:64]"]
+
+
+@pytest.mark.parametrize(("lemma", "label", "head", "aspect", "reason"), [
+    # Same POS and aspect in both sections; the card's ULIF head prints no stress to choose between them.
+    ("дякувати", "дієслово недоконаного виду", "дякувати", "imperf", "unbound_partition"),
+    # Implicit section headers (no printed headword after II–IV): no section can be bound to the noun.
+    ("коса", LABEL_F, f"коса{A}", None, "source_partition_unresolved"),
+])
+def test_a1_vts_meaning_holds_same_pos_or_implicit_header_ambiguity(vts_inputs, monkeypatch, lemma, label, head,
+                                                                    aspect, reason):
+    """Defect class: an ambiguity between same-POS or implicit-header sections is attached instead of held."""
+    meaning = a1_meaning_with(monkeypatch, vts_inputs, lemma, label, head, aspect)
+    assert meaning["source"] is None and meaning["units"] == []
+    assert meaning["reasons"]["vts_busel_slovnyk_me"] == [reason]
+    if lemma == "дякувати":  # the printed stress alone separates them once the card's head carries it
+        bound = a1_meaning_with(monkeypatch, vts_inputs, lemma, label, f"дя{A}кувати", aspect)
+        assert [locator for locator, _, _ in bound["units"]] == [
+            "vts_busel_slovnyk_me:slovnyk_me_entries:id:2702 [full_text:9:213]"]
+
+
 def test_ledger_covers_every_applicable_field(result):
     for card_id, item in result["ledger"].cards.items():
         card = result["cards"][card_id]

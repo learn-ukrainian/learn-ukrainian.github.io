@@ -65,7 +65,7 @@ A1_SELECTION_VERSION = "atlas-a1-selection.v1"
 A1_SELECTION_SHA256 = "a74d6d4b07016c0bc8122c722f00c9f37cf0c1246ad774c52320da3c1f86d4eb"
 A1_SENSE_COMPANION = Path("registry/atlas/identity/a1-selection-senses.json")
 A1_SENSE_ALLOCATION_VERSION = "atlas-a1-selection-senses.v1"
-A1_SENSE_ALLOCATION_SHA256 = "797a95e7caabcb3d78e7e99affc83314d4cd0728cd90a00b2f67cb4813746881"
+A1_SENSE_ALLOCATION_SHA256 = "8bb4a43588bc3c5bebec12f3d54a6665a9b71955cfc203277107860d9fa09322"
 RANGE_VERSION = "word-card-range.v1"
 # CTO proper-name scope (#8977 / #8981, OO-38). Add learner names explicitly;
 # source CEFR evidence alone never expands this set.
@@ -143,6 +143,9 @@ NOT_IN_FROZEN_INPUTS = {
 }
 # Normaliser versions this build carries (schema.md §12.1: every version a selector may pin stays available in R).
 NORMALISERS = {"norm-v1": src.norm_v1}
+# A1 sense source order after ULIF (#13624). СУМ-11 is never a meaning source.
+A1_MEANING_ORDER = meanings.SOURCES
+A1_MEANING_VERSION = "a1-modern-meanings.v1"
 SENSE_RULE_ALIGNED = "rules:one-unit-alignment"
 SENSE_RULE_HOLDING = "rules:unsplit-holding"
 
@@ -311,7 +314,12 @@ def load_a1_registry(selection: dict, base: dict) -> dict:
 
 
 def apply_a1_sense_companion(selection: dict, registry: dict, companion: dict) -> dict:
-    """Replay the reviewed opaque sense IDs only onto selected, previously unsensed cards."""
+    """Replay the reviewed opaque sense IDs only onto selected, previously unsensed cards.
+
+    Such a card receives either its checked ULIF sense units as active senses, or one `unsplit` holding sense
+    minted for the bound СУМ-20 or ВТС source partition that carries its definitions (schema.md §6; no
+    cross-source alignment, operator decision 2026-09-29).
+    """
     foundation.fields(companion, ("schema_version", "selection_sha256", "base_sha256", "cards"))
     allocated(companion["schema_version"] == A1_SENSE_ALLOCATION_VERSION
               and companion["selection_sha256"] == foundation.digest(selection)
@@ -326,13 +334,20 @@ def apply_a1_sense_companion(selection: dict, registry: dict, companion: dict) -
     senses_by_card: dict[str, list[dict]] = {}
     for card_id, senses in sorted(additions.items()):
         allocated(isinstance(senses, list) and bool(senses))
+        holding = len(senses) == 1 and senses[0].get("state") == "unsplit"
         senses_by_card[card_id] = []
         for order, sense in enumerate(senses, 1):
-            foundation.fields(sense, ("sense_id", "locator", "snapshot_id", "row_sha256"), ("label_hold",))
-            allocated(foundation.hex_digest(sense["row_sha256"])
-                      and ("label_hold" not in sense or sense["label_hold"] == "ulif_source_label_case_error"))
-            senses_by_card[card_id].append({"sense_id": sense["sense_id"], "order": order, "state": "active"})
-            evidence = {**sense, "card_id": card_id, "source_id": "ulif", "source_sense_key": sense["locator"]}
+            if holding:
+                foundation.fields(sense, ("sense_id", "source_id", "locator", "snapshot_id", "row_sha256", "state"))
+                allocated(sense["source_id"] in meanings.SOURCES and foundation.hex_digest(sense["row_sha256"]))
+                evidence = {**sense, "card_id": card_id, "source_sense_key": sense["locator"]}
+            else:
+                foundation.fields(sense, ("sense_id", "locator", "snapshot_id", "row_sha256"), ("label_hold",))
+                allocated(foundation.hex_digest(sense["row_sha256"])
+                          and ("label_hold" not in sense or sense["label_hold"] == "ulif_source_label_case_error"))
+                evidence = {**sense, "card_id": card_id, "source_id": "ulif", "source_sense_key": sense["locator"]}
+            senses_by_card[card_id].append({"sense_id": sense["sense_id"], "order": order,
+                                            "state": "unsplit" if holding else "active"})
             events.append({"event_id": f"ie_{next_event:04d}", "kind": "sense_mint", "cards": [card_id],
                            "to": [sense["sense_id"]], "build_id": build,
                            "evidence": foundation.canonical(evidence).decode()})
@@ -1206,18 +1221,86 @@ def assemble_a1_lexeme(inputs: Inputs, unit: dict, entry: dict, ledger: Ledger, 
                      "notes": []}, candidate, reason
 
 
-def a1_sense_inventory(inputs: Inputs, entry: dict, builder: Builder, ledger: Ledger, candidate, reason) -> dict:
-    """Check proposed sense witnesses against the companion before offering their IDs to a judgment."""
+def a1_modern_meanings(inputs: Inputs, lemma: str, target: int, puls_rows: list, unique: bool,
+                       foreign_ulif: frozenset[int]) -> dict:
+    """The first of СУМ-20, its mirror and ВТС whose source partition the A1 projection binds to this identity.
+
+    Binding is `a1_card_projection.card_values`: its partition reader and correspondence rules, unchanged. A source
+    contributes only definitions inside ONE bound source-local partition, each with its exact span; several bound
+    partitions, or none, hold the source. СУМ-11 is not a candidate.
+    """
+    from scripts.atlas import a1_card_projection as projection
+
+    _, values, decisions, _ = projection.card_values(inputs.sources, lemma, target, inputs.register_doc, puls_rows,
+                                                     unique, None, foreign_ulif)
+    reasons: dict[str, list[str]] = {}
+    for source in A1_MEANING_ORDER:
+        chosen = [v for v in values if v["field"] == "definition_uk" and v["source_id"] == source]
+        held = sorted({d["reason"] for d in decisions if d["field"] == "definition_uk" and d["source"] == source})
+        if not chosen:
+            reasons[source] = held or ["source_unbound"]
+            continue
+        parts = meanings.candidates(inputs.sources, meanings.key(lemma), a1_rules=True)[source]
+        owners = {id(part): part for value in chosen for part in parts if a1_value_in_partition(source, value, part)}
+        if len(owners) != 1 or any(sum(a1_value_in_partition(source, v, p) for p in parts) != 1 for v in chosen):
+            reasons[source] = ["source_partitions_not_unique"]
+            continue
+        part = next(iter(owners.values()))
+        witness = {"source_id": source, "locator": part["locator"], "snapshot_id": part["snapshot"],
+                   "row_sha256": foundation.digest(part["row"])}
+        units = [(a1_meaning_locator(source, v["locator"]), part["snapshot"], v["value"]) for v in chosen]
+        return {"source": source, "witness": witness, "units": units, "reasons": reasons}
+    return {"source": None, "witness": None, "units": [], "reasons": reasons}
+
+
+def a1_meaning_locator(source: str, locator: str) -> str:
+    """Projection locators name their table; the assertion locator also names its register source."""
+    return locator if locator.startswith(source + ":") else f"{source}:{locator}"
+
+
+def a1_value_in_partition(source: str, value: dict, part: dict) -> bool:
+    """A projected definition lies inside exactly this partition of its source row (span containment)."""
+    if part["reason"] or not part["text"]:
+        return False
+    locator: str = value["locator"]
+    if source == "sum20":
+        return locator.startswith(str(part["locator"]) + "/sense/")
+    if source == meanings.SOURCES[2]:
+        return locator == str(part["locator"])
+    match = re.fullmatch(r"sum20_mirror_articles:(\d+) \[article_text:(\d+):(\d+)\]", locator)
+    start, end = part["span"]
+    return bool(match and int(match[1]) == part["row"]["id"] and start <= int(match[2]) <= int(match[3]) <= end)
+
+
+def a1_sense_inventory(inputs: Inputs, entry: dict, builder: Builder, ledger: Ledger, candidate, reason,
+                       meaning: dict | None = None) -> dict:
+    """Check proposed sense witnesses against the companion before offering their IDs to a judgment.
+
+    The sense source order is ULIF, then СУМ-20 (official, then its mirror), then ВТС. A card with checked ULIF
+    sense units, or whose existing inventory was seeded from ULIF, keeps ULIF. Otherwise the first bound modern
+    dictionary partition carries the card's definitions on its allocated `unsplit` holding sense.
+    """
     card_id = entry["card_id"]
-    added = [sense for sense in entry["senses"] if "row_sha256" in inputs.sense_events[sense["sense_id"]]]
-    if entry["senses"] and not added:
-        return {"status": "existing"}
+    events = inputs.sense_events
+    holding = [s for s in entry["senses"]
+               if s["state"] == "unsplit" and events[s["sense_id"]].get("source_id") in meanings.SOURCES]
+    added = [sense for sense in entry["senses"]
+             if "row_sha256" in events[sense["sense_id"]] and events[sense["sense_id"]]["source_id"] == "ulif"]
+    existing = [s for s in entry["senses"] if s not in holding and s not in added]
     witnesses, reason = a1_source_senses(candidate, entry["card_kind"] == "proper_name") if candidate else ([], reason)
-    if not added:
-        reason = "sense_allocation_missing" if witnesses else reason
+    if not added and any(a1_ulif_seeded(events[s["sense_id"]]) for s in existing):
+        need(not holding, "A1 holding sense allocated to a ULIF-seeded card")
+        a1_definition_held(ledger, card_id, "ulif_seeded_inventory", meaning)
+        return {"status": "existing", "source": "ulif"}
+    if not added and not existing and witnesses:
+        need(not holding, "A1 holding sense allocated to a card with checked ULIF senses")
+        reason = "sense_allocation_missing"
         ledger.hold(card_id, "sense_inventory", reason)
         ledger.field(card_id, "sense_label", "held", reason)
+        a1_definition_held(ledger, card_id, "ulif_sense_unallocated", meaning)
         return {"status": "held", "reason": reason}
+    if not added:
+        return a1_meaning_inventory(inputs, entry, builder, ledger, reason, meaning, holding, existing)
     need(len(added) == len(witnesses), "A1 sense allocation differs from its checked ULIF source")
     proven, held_labels = [], []
     for sense, (witness, text) in zip(added, witnesses, strict=True):
@@ -1237,7 +1320,112 @@ def a1_sense_inventory(inputs: Inputs, entry: dict, builder: Builder, ledger: Le
     all_labels_held = len(held_labels) == len(added)
     ledger.field(card_id, "sense_label", "held" if all_labels_held else "asserted",
                  held_labels[0] if all_labels_held else None, senses=len(added))
-    return {"status": "allocated", "witnesses": proven}
+    a1_definition_held(ledger, card_id, "ulif_seeded_inventory", meaning)
+    return {"status": "allocated", "source": "ulif", "witnesses": proven}
+
+
+def a1_active_senses(entry: dict) -> list[dict]:
+    """Examples wait for an active sense; a holding sense alone does not open the example search."""
+    return [s for s in entry["senses"] if s["state"] == "active"]
+
+
+def mint_a1_holding_senses(inputs: Inputs, companion: dict, choose=None) -> tuple[dict, list[dict]]:
+    """Append one `unsplit` holding sense per previously unsensed card whose bound sense source is СУМ-20 or ВТС.
+
+    The cards are those the current build holds with `sense_allocation_missing`; each mint records the source,
+    the bound partition locator, its snapshot and row digest. Existing companion entries are never changed. A new
+    id is refused unless it is absent from the whole effective identity registry and the companion.
+    """
+    import secrets
+
+    choose = choose or (lambda: "ws_" + "".join(secrets.choice(foundation.ALPHABET) for _ in range(12)))
+    coverage = build(inputs)["queue"]["coverage"]
+    occupied = {e["card_id"] for e in inputs.registry["entries"]}
+    occupied |= {s["sense_id"] for e in inputs.registry["entries"] for s in e["senses"]}
+    occupied |= {r["source_record_id"] for r in inputs.registry["source_records"]}
+    occupied |= {target for event in inputs.registry["events"] for target in event.get("to", []) + event.get("cards", [])}
+    occupied |= {s["sense_id"] for senses in companion["cards"].values() for s in senses}
+    cards, minted = dict(companion["cards"]), []
+    for card_id, row in sorted(coverage.items()):
+        inventory = row["sense_inventory"]
+        if inventory["status"] != "held" or inventory["reason"] != "sense_allocation_missing" \
+                or inventory.get("source") not in meanings.SOURCES:
+            continue
+        need(card_id not in cards, "A1 sense companion already allocates this card")
+        sense_id = choose()
+        need(re.fullmatch(r"ws_[a-z0-9]{12}", sense_id) and sense_id not in occupied,
+             "Random identifier reuse; allocation refused without write")
+        occupied.add(sense_id)
+        cards[card_id] = [{"sense_id": sense_id, **inventory["witness"], "state": "unsplit"}]
+        minted.append({"card_id": card_id, "word_id": row["word_id"], "sense_id": sense_id, **inventory["witness"]})
+    return dict(companion, cards=dict(sorted(cards.items()))), minted
+
+
+def companion_bytes(companion: dict) -> bytes:
+    """The sense companion's committed layout: one compact JSON line per sense, so an append adds lines only."""
+    head = [f"  {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}," for k, v in companion.items() if k != "cards"]
+    lines = ["{", *head, '  "cards": {']
+    items = list(companion["cards"].items())
+    for i, (card_id, senses) in enumerate(items):
+        lines.append(f"    {json.dumps(card_id)}: [")
+        lines += ["      " + json.dumps(sense, ensure_ascii=False, separators=(",", ":"))
+                  + ("," if j < len(senses) - 1 else "") for j, sense in enumerate(senses)]
+        lines.append("    ]" + ("," if i < len(items) - 1 else ""))
+    return ("\n".join([*lines, "  }", "}"]) + "\n").encode()
+
+
+def a1_ulif_seeded(event: dict) -> bool:
+    """A registry sense whose mint names a ULIF sense unit (ULIF is first in the A1 sense order)."""
+    return bool(event.get("literal_gloss_unit") or event.get("source_id") == "ulif"
+                or str(event.get("source_unit", "")).startswith("ulif:"))
+
+
+def a1_definition_held(ledger: Ledger, card_id: str, reason: str, meaning: dict | None) -> None:
+    ledger.field(card_id, "definition_uk", "held", reason, withheld=meaning["reasons"] if meaning else {})
+
+
+def a1_meaning_inventory(inputs: Inputs, entry: dict, builder: Builder, ledger: Ledger, ulif_reason: str | None,
+                         meaning: dict | None, holding: list[dict], existing: list[dict]) -> dict:
+    """Attach the bound modern-dictionary partition to the card's allocated `unsplit` holding sense, or hold."""
+    card_id = entry["card_id"]
+    need(len(holding) <= 1, "A1 card has more than one allocated holding sense")
+    source = meaning["source"] if meaning else None
+    reasons = meaning["reasons"] if meaning else {}
+    if not existing:
+        ledger.field(card_id, "sense_label", "held", ulif_reason)
+    if meaning is None or source is None or not holding:
+        need(not holding, "A1 holding sense allocated without a bound source partition")
+        # An inventory seeded before this build keeps its senses: a bound definition would need a cross-source
+        # alignment (operator decision 2026-09-29), so it is held until a holding sense is allocated.
+        reason = ("modern_source_unbound" if source is None else
+                  "existing_inventory_holding_sense_unallocated" if existing else "sense_allocation_missing")
+        a1_definition_held(ledger, card_id, reason, meaning)
+        if existing:
+            return {"status": "existing", "reason": reason, "source": source, "meanings": reasons}
+        held = ulif_reason if source is None else reason
+        ledger.hold(card_id, "sense_inventory", held)
+        out = {"status": "held", "reason": held, "source": source, "meanings": reasons}
+        if meaning is not None and source is not None:
+            out["witness"] = meaning["witness"]
+        return out
+    sense_id = holding[0]["sense_id"]
+    witness = meaning["witness"]
+    event = inputs.sense_events[sense_id]
+    need(all(event[key] == value for key, value in witness.items()),
+         "A1 holding sense allocation differs from its bound source partition")
+    for locator, snapshot, text in meaning["units"]:
+        builder.add("sense", sense_id, "definition_uk", text, src.norm_v1(text), source, snapshot, locator,
+                    A1_MEANING_VERSION,
+                    mapping=mapping("unresolved", "sense", ambiguous=True,
+                                    note="resolved lexeme; source partition retained without cross-source sense "
+                                         "alignment"))
+    ledger.field(card_id, "definition_uk", "asserted", source=source, units=len(meaning["units"]),
+                 partition=witness["locator"], withheld=reasons)
+    out = {"status": "existing" if existing else "allocated", "source": source,
+           "witnesses": [{"sense_id": sense_id, **witness}], "meanings": reasons}
+    if not existing:
+        out["ulif_reason"] = ulif_reason
+    return out
 
 
 def lemma_row_head(forms: list[dict]) -> str:
@@ -1831,7 +2019,7 @@ def build_block(inputs: Inputs, suppressions: dict, build_id: str, consumed: str
             "build_id": build_id, "rules_version": A1_ASSEMBLER_VERSION, "card_version": "cv_" + "0" * 24,
             "inputs": {
                 "S": {source: {"ref": f"{source} source rows and queries in consumed", "content_sha256": consumed}
-                      for source in sorted({"ulif", "puls"} | SUPPLEMENTAL_SOURCES)} | {
+                      for source in sorted({"ulif", "puls"} | set(meanings.SOURCES) | SUPPLEMENTAL_SOURCES)} | {
                     "consumed": {"ref": "every source row and query, including empty results",
                                  "content_sha256": consumed, "note": f"{reads} reads"}},
                 "V": {"vesum": {"ref": "vesum_build_metadata.canonical_jsonl_sha256",
@@ -2100,6 +2288,8 @@ def build(inputs: Inputs, suppressions: dict | None = None) -> dict:
         for row in inputs.sources.sources.execute("SELECT * FROM puls_cefr ORDER BY id"):
             puls_by_word[_fold_dict_key(row["word"])].append(src.row_dict(row))
         inputs.sources._use("a1:puls_cefr_by_word", dict(puls_by_word))
+        a1_spellings = Counter(_fold_dict_key(inputs.entry_by_unit[u["unit_key"]]["key_at_creation"]["spelling"])
+                               for u in inputs.units)
     for unit in inputs.units:
         entry = inputs.entry_by_unit[unit["unit_key"]]
         if entry["card_id"] not in allocated_cards:
@@ -2110,12 +2300,17 @@ def build(inputs: Inputs, suppressions: dict | None = None) -> dict:
             builder = assemble_mwe(inputs, unit, entry, ledger, idiom_units)
             match = mwe_identity()
         elif inputs.a1:
-            builder, match, candidate, reason = assemble_a1_lexeme(
-                inputs, unit, entry, ledger, owners, puls_by_word[_fold_dict_key(entry["key_at_creation"]["spelling"])])
-            sense_inventory[entry["card_id"]] = a1_sense_inventory(inputs, entry, builder, ledger, candidate, reason)
+            lemma = entry["key_at_creation"]["spelling"]
+            puls_rows = puls_by_word[_fold_dict_key(lemma)]
+            builder, match, candidate, reason = assemble_a1_lexeme(inputs, unit, entry, ledger, owners, puls_rows)
+            foreign = frozenset(uid for uid, cids in owners.items() if cids - {entry["card_id"]})
+            meaning = a1_modern_meanings(inputs, lemma, unit["vesum_entry"], puls_rows,
+                                         a1_spellings[_fold_dict_key(lemma)] == 1, foreign)
+            sense_inventory[entry["card_id"]] = a1_sense_inventory(inputs, entry, builder, ledger, candidate, reason,
+                                                                   meaning)
         else:
             builder, match = assemble_lexeme(inputs, unit, entry, ledger, spelling_count, match_cache)
-        if unit["entry_type"] != "mwe_candidate" and (not inputs.a1 or entry["senses"]):
+        if unit["entry_type"] != "mwe_candidate" and (not inputs.a1 or a1_active_senses(entry)):
             gap = example_gap(inputs, entry, match)
             if gap is not None:
                 gaps[entry["card_id"]] = gap
@@ -2128,8 +2323,9 @@ def build(inputs: Inputs, suppressions: dict | None = None) -> dict:
         judged_field(inputs, builder, entry, "english_gloss", gloss_candidates(inputs, entry), ledger, queue, used)
         if entry["card_kind"] != "mwe":
             unavailable = None if card_id in gaps else "no matched VESUM entry: example readings cannot be bound to this card"
-            if inputs.a1 and not entry["senses"]:
-                unavailable = sense_inventory[card_id]["reason"]
+            if inputs.a1 and not a1_active_senses(entry):
+                inventory = sense_inventory[card_id]
+                unavailable = inventory["ulif_reason"] if "ulif_reason" in inventory else inventory["reason"]
             judged_field(inputs, builder, entry, "examples", found_examples.get(card_id, ([], Counter())), ledger,
                          queue, used, unavailable)
         account_remaining_fields(ledger, card_id, entry["card_kind"], a1=inputs.a1)
@@ -2457,7 +2653,28 @@ def a1_accounting(result: dict) -> dict:
         "allocated_senses": sum(len(row.get("witnesses", [])) for row in inventory),
         "held_cards": counts["held"],
         "held_by_reason": dict(sorted(Counter(row["reason"] for row in inventory if row["status"] == "held").items())),
+        **a1_sense_sources(inventory),
     }}
+
+
+def a1_sense_sources(inventory: list[dict]) -> dict:
+    """Cards citing a sense per source (ULIF, then СУМ-20, its mirror, ВТС), and the specific reason for the rest."""
+    cited: Counter[str] = Counter()
+    uncited: Counter[str] = Counter()
+    withheld: dict[str, Counter[str]] = {source: Counter() for source in A1_MEANING_ORDER}
+    for row in inventory:
+        if any("label_hold" not in witness for witness in row.get("witnesses", [])):
+            cited[row["source"]] += 1
+            continue
+        reason = row.get("reason") or ("ulif_label_held" if row.get("witnesses") else "ulif_seeded_inventory"
+                                       if row.get("source") == "ulif" else "existing_inventory")
+        uncited[reason] += 1
+        for source, reasons in row.get("meanings", {}).items():
+            withheld[source].update(reasons)
+    return {"cited_cards_by_source": dict(sorted(cited.items())),
+            "uncited_cards_by_reason": dict(sorted(uncited.items())),
+            "uncited_modern_source_reasons": {source: dict(sorted(counts.items()))
+                                              for source, counts in withheld.items()}}
 
 
 def verify_a1(inputs: Inputs, result: dict, suppressions: dict) -> dict:
@@ -2497,6 +2714,9 @@ def verify_a1(inputs: Inputs, result: dict, suppressions: dict) -> dict:
             if field == "examples":
                 # The two builds separately bind the reviewed judgment against the current candidate set.
                 errors["example_span"] += inputs.sources.example_span(locator) != assertion["value"]
+            elif source in meanings.SOURCES:
+                if problem := a1_meaning_span(inputs, card, assertion):
+                    errors[f"{source}:{field}:{problem}"] += 1
             elif problem := resolver.check(card, assertion):
                 errors[f"{source}:{field}:{problem}"] += 1
     withdrawal = verifier.withdrawal(cards, result["takedown"], suppressions, inputs.registry["source_records"])
@@ -2504,6 +2724,45 @@ def verify_a1(inputs: Inputs, result: dict, suppressions: dict) -> dict:
     return {"passed": not failures and withdrawal["passed"],
             "conservation": {"passed": not failures, "cards": len(cards), "selected": len(expected)},
             "locators_checked": count, "errors": failures, "withdrawal": withdrawal}
+
+
+A1_MEANING_LOCATORS = {
+    "sum20": re.compile(r"sum20:sum20_articles:id:(\d+) \[article_text\]/sense/(\d+)"),
+    "sum20_slovnyk_mirror": re.compile(r"sum20_slovnyk_mirror:sum20_mirror_articles:(\d+) \[article_text:(\d+):(\d+)\]"),
+    "vts_busel_slovnyk_me": re.compile(r"vts_busel_slovnyk_me:slovnyk_me_entries:id:(\d+) \[full_text:(\d+):(\d+)\]"),
+}
+
+
+def a1_meaning_span(inputs: Inputs, card: dict, assertion: dict) -> str | None:
+    """Re-read one A1 definition from its authenticated served row: the exact span and the row snapshot."""
+    source, value = assertion["source_id"], assertion["value"]
+    if assertion["field"] != "definition_uk" or assertion["subject"]["kind"] != "sense":
+        return "meaning_field_or_subject"
+    match = A1_MEANING_LOCATORS[source].fullmatch(assertion["locator"])
+    if not match:
+        return "locator_grammar"
+    spelling = meanings.key(card["key_at_creation"]["spelling"])
+    rows = {part["row"]["id"]: part for part in meanings.candidates(inputs.sources, spelling, a1_rules=True)[source]}
+    part = rows.get(int(match[1]))
+    if part is None:
+        return "row_missing"
+    if assertion["snapshot_id"] != part["snapshot"]:
+        return "snapshot_mismatch"
+    row = part["row"]
+    if source == "sum20":
+        text = next((r["definition"] for r in inputs.sources.sources.execute(
+            "SELECT * FROM sum20_senses WHERE article_id=? AND sense_order=? ORDER BY id", (row["id"], int(match[2])))),
+            None)
+    elif source == "sum20_slovnyk_mirror":
+        if hashlib.sha256(row["article_text"].encode()).hexdigest() != row["content_sha256"]:
+            return "row_digest_mismatch"
+        text = row["article_text"][int(match[2]):int(match[3])]
+    else:
+        full, reason = meanings.full_vts(row, inputs.sources.meaning_cache_root)
+        if full is None:
+            return reason
+        text = full[int(match[2]):int(match[3])]
+    return None if text == value else "span_text_mismatch"
 
 
 def meaning_report(result: dict) -> dict:
@@ -2610,6 +2869,17 @@ Related: #8981 (pilot), #12658 and #10512 (word-card scale and completeness).
             command.add_argument(f"--{store}-db", type=Path, help=f"{store} database (default: the primary store); "
                                  "the ULIF raw cache is the one ulif_raw_cache.cache_path() binds to --sources-db"
                                  if store == "sources" else f"{store} database (default: the primary store)")
+    command = commands.add_parser(
+        "mint-a1-senses", help="append unsplit holding senses for A1 cards whose sense source is СУМ-20 or ВТС",
+        description="Append one opaque unsplit holding sense per previously unsensed A1 card the build holds with "
+                    "sense_allocation_missing to the sense companion (append only), then print the minted rows and "
+                    "the new companion digest for A1_SENSE_ALLOCATION_SHA256.")
+    command.add_argument("--manifest", type=Path, required=True, help=f"Reviewed {A1_SELECTION_VERSION} JSON")
+    command.add_argument("--registry", type=Path, required=True, help="Base v1 identity registry JSON")
+    command.add_argument("--register", type=Path, required=True, help="Source permissions register YAML")
+    command.add_argument("--dry-run", action="store_true", help="Print the mints without writing the companion")
+    for store in ("sources", "vesum", "grac"):
+        command.add_argument(f"--{store}-db", type=Path, help=f"{store} database (default: the primary store)")
     command = commands.add_parser("build-range", help="assemble a pinned post-A1 lexeme range",
                                   description="Replay pinned lexeme definitions and write private cards and holds.")
     command.add_argument("--range", type=Path, required=True, help="Frozen word-card-range.v1 selection JSON")
@@ -2621,6 +2891,23 @@ Related: #8981 (pilot), #12658 and #10512 (word-card scale and completeness).
     command.add_argument("--output", type=Path, required=True, help="New private directory for cards, receipts and ledger")
     args = parser.parse_args(argv)
     try:
+        if args.operation == "mint-a1-senses":
+            with ExitStack() as stack:
+                scratch = Path(stack.enter_context(
+                    tempfile.TemporaryDirectory(prefix="word-card-assembly-", dir=ensure_scratch_root())))
+                inputs = load_inputs(args.manifest, args.registry, args.register, store_path("sources", args.sources_db),
+                                     store_path("vesum", args.vesum_db), None, stack, scratch, grac_db=args.grac_db)
+                need(inputs.a1, "mint-a1-senses needs the A1 selection")
+                path = foundation.ROOT / A1_SENSE_COMPANION
+                companion, minted = mint_a1_holding_senses(inputs, foundation.load(path))
+            data = companion_bytes(companion)
+            if not args.dry_run:
+                path.write_bytes(data)
+            print(json.dumps({"minted": minted, "cards": len(minted),
+                              "by_source": dict(sorted(Counter(m["source_id"] for m in minted).items())),
+                              "companion_sha256": foundation.digest(companion), "written": not args.dry_run},
+                             ensure_ascii=False, sort_keys=True))
+            return 0
         if args.operation != "verify":
             require_host_only([args.output])
         suppressions = load_suppressions(args.suppressions)
