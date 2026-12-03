@@ -600,7 +600,7 @@ jobs:
         env:
           ASTRO_PREVIEW_BACKGROUND: '0'
           PYTHON: ${{ github.workspace }}/.venv/bin/python
-        run: ./node_modules/.bin/playwright test --workers=2 --forbid-only
+        run: ./node_modules/.bin/playwright test --workers=4 --forbid-only
 
   # A PR that changes pytest infrastructure runs guards only in pr-affected, so it runs
   # the full pytest shards; the installed gate reads this job's output and requires them.
