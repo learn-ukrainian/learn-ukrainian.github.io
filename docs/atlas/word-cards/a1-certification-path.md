@@ -95,21 +95,26 @@ admitted. G4–G7 below still apply to version 4.
 
 ## Decision: the v4 prerequisites the A1 batch can meet (#13639)
 
-**Status: PROPOSED.** This section needs designated approval (Opus 5.5
-author, Sol 6.2 approval) for the rules R1–R3, and the operator's answers to
-the questions at the end, recorded on its PR. Until then nothing here is in
-force. Line references point to `main` at `161e447416`.
+**Status.** R1–R3: **APPROVED WITH CONDITIONS** by designated approval on
+2026-12-03 (Opus 5.5 author; `gpt-6.2-sol` approval, task
+`cto-c45e-certapprove-sol`, recorded by `claude-cto` as C-9292). The
+conditions are written into R1–R3 below. R4–R6 and the questions at the end:
+**PROPOSED, awaiting operator answer.** Line references point to `main` at
+`161e447416`.
 
-**Recommendation.** Count as *authors* only the tasks that made Ukrainian
-content decisions the build reads as data (R1). Let Sol through Codex produce
-the held-out inspection, beside Gemini through AGY, whenever the producer's
-family authored none of that content (R2). Have the build mechanics accepted
-by a family that wrote none of the builder (Grok on attested Cursor, or the
-operator) (R3). Make `claude-cto` the steward and a separate dispatched task
-the freezer (R4). The project owner audits every judgment card (R5). Certify
-A1 against an A1-scoped complete-data receipt, with the whole-vocabulary
-receipt kept for later ranges (R6). With these rules, every hold the A1 batch
-can raise has a named producer and seat (table below).
+**Recommendation.** Count as *authors* every task that supplied a
+discretionary lexical decision carried into the build, traced through
+generated and upstream artifacts (R1). Let Sol through Codex produce the
+held-out inspection, beside Gemini through AGY, when the producer's family
+supplied none of those decisions, once the Codex route is proven on a real
+review log (R2). Have the build mechanics accepted by a family that wrote none
+of the builder (Grok on attested Cursor, or the operator) (R3). Make
+`claude-cto` the steward and a separate dispatched task the freezer (R4). The
+project owner audits every judgment card (R5). Certify A1 against an A1-scoped
+complete-data receipt, with the whole-vocabulary receipt kept for later ranges
+(R6). With these rules, every hold the A1 batch can raise has a named producer
+and seat (table below). Whether a producer is reachable for A1 depends on the
+R1 reconciliation, which is not done yet.
 
 **Measured state.** A scratch build of the selection with its judgment batch
 (`word_card_assembly build --manifest registry/atlas/a1/selection.json
@@ -153,8 +158,7 @@ content, and let Neon inspect through AGY. That needs no certifier change for
 the producer. It fails for three reasons:
 
 - It does not remove Google from an unscoped author set: Neon also wrote
-  builder code (#13613, #13490). So R1 is needed anyway, and once R1 holds,
-  the only conflict left is the judgment batch.
+  builder code (#13613, #13490). So R1 is needed anyway.
 - Re-authoring would be a relabel. Sol already reviewed all 265 judgments
   with Sources and approved 265 of 265 in round 2 (#13612: 1,510 Sources
   calls). A re-author that starts from Neon's file records Sol as the author
@@ -172,16 +176,38 @@ the producer. It fails for three reasons:
 | Option | Effect |
 | --- | --- |
 | (a) Every family that wrote code or data in the replay closure | `{openai, google, anthropic}`. No Ukrainian-qualified producer can ever qualify, so the rule deadlocks every batch. Rejected. |
-| (b) **The tasks that made Ukrainian content decisions which the build reads as data and cannot re-derive from sources** | Today: the task or tasks that wrote `registry/atlas/judgments/a1.json` (#13612, Neon), so `{google}`. Artifacts that code generates from sources are mechanics, not content: the selection and identities (`scripts/atlas/a1_selection.py`, #13572), the minted sense companion (`word_card_assembly mint-a1-senses`, #13633 and PR #13637), and all builder code. **Recommended.** |
+| (b) **Every task that supplied a discretionary lexical decision carried into the build** | Builder code that only replays, copies or re-reads sources adds no author, and neither does a review sign-off alone. A decision counts wherever it entered: written directly into data, encoded in a generator, inherited from an upstream input, or introduced during review. **Approved with conditions.** |
 | (c) Authors per facet and per claim | Needs per-assertion authorship that no artifact records. Rejected. |
 
-Under (b), any later judgment batch, or any hand-edited identity, sense or
-selection decision, adds its tasks to the author set. The steward lists the
-authors as real task identities in `heldout_authors`; the certifier already
-replays each one (`word_card_certification.py:616-623`).
+**Condition (approval, R1).** Before the batch is admitted, the steward
+reconciles `heldout_authors` against every input that carries lexical
+decisions into the build, and the producer is refused if its family supplied
+any of them. Generation alone does not make an artifact mechanical. The
+selection generator reads the upstream word store, whose rows carry a chosen
+VESUM entry per word, and the prior identity allocation
+(`scripts/atlas/a1_selection.py:160-199`). The reconciliation covers at
+least:
 
-The cost of (b) is that the inspecting family may have written builder rules
-that bind identity, sense or stress. Two existing checks cover that risk: the
+| Input | Decisions to trace | Known candidates |
+| --- | --- | --- |
+| Judgment batch `registry/atlas/judgments/a1.json` | 265 gloss and example choices and abstentions | Neon (google), #13612. Round 1 of its review produced 13 findings that changed decisions; whether the reviewing task (Sol, openai) introduced decisions there must be settled from the review record. |
+| Upstream word store (`word_store` in the selection) | Which words are A1, and which VESUM entry each one binds | The authors of the word store version the selection pins (PR #13527 lineage); not yet traced. |
+| Selection and identity companion (#13572, #13592) | Any rule in the generator that chooses among candidates, and any hand edit | Sol (openai); to be traced. |
+| Sense companion (#13633, PR #13637) and the base identity registry | Any non-mechanical sense or identity choice | Opus (anthropic); to be traced. |
+
+The steward lists the result as real task identities in `heldout_authors`.
+The certifier authenticates each listed task and compares families
+(`word_card_certification.py:616-642`), but it cannot find a task the steward
+leaves out, so the list must come from this reconciliation.
+
+Until the reconciliation is done, nobody may declare the A1 author set to be
+`{google}`, and no producer is eligible unconditionally. If it shows that
+Google and OpenAI both supplied decisions, R2(b) has no eligible producer for
+A1, and the choice falls back to R2(c) or to re-authoring the affected
+decisions.
+
+The cost of (b) is that the inspecting family may have written builder code
+that replays identity, sense or stress rules. Two checks cover that risk: the
 mechanics acceptor comes from a family that wrote none of the builder (R3),
 and the project owner audits every judgment card (R5).
 
@@ -189,36 +215,65 @@ and the project owner audits every judgment card (R5).
 
 | Option | Reachable for A1 today? | Change needed |
 | --- | --- | --- |
-| (a) Google through AGY only (as written) | No. Google is an author under R1(b). | None. |
-| (b) **Google through AGY, or OpenAI Sol through Codex, outside every author family** | Yes. Sol (openai) is outside `{google}`. | A Codex reader in `_verify_native50`. Codex `exec --json` already reports each MCP call with its server, tool, arguments and result (`lu_machinery/agent_runtime/tool_calls.py:298-308`), and the Codex provider counts completed Sources calls (`lu_machinery/dispatcher/providers/codex.py:444-453`). `NATIVE_CALL` keys calls by an AGY conversation and step (`word_card_certification.py:487`), so a Codex call needs its own key (the item ID). |
-| (c) As (b), plus native Opus | Yes, but not needed for A1. | A third transcript reader. The steward (R4) is also in the Claude family. |
+| (a) Google through AGY only (as written) | No. Neon (google) supplied the judgment decisions (R1). | None. |
+| (b) **Google through AGY, or OpenAI Sol through Codex, outside every author family** | Pending: only if the R1 reconciliation finds no OpenAI decision, and only after the Codex proof below. | A Codex reader in `_verify_native50`. Codex `exec --json` already reports each MCP call with its server, tool, arguments and result (`lu_machinery/agent_runtime/tool_calls.py:298-308`), and the Codex provider counts completed Sources calls (`lu_machinery/dispatcher/providers/codex.py:444-453`). `NATIVE_CALL` keys calls by an AGY conversation and step (`word_card_certification.py:487`), so a Codex call needs its own key (the item ID). |
+| (c) As (b), plus native Opus | Only if R1 finds no Anthropic decision. Kept as the fallback if R1 rules out both Google and OpenAI. | A third transcript reader. The steward (R4) is also in the Claude family. |
 
-**Recommend (b).** It is the smallest change that makes the rule reachable,
-and it matches rules core P2, which seats Neon, Sol and native Opus as
-Ukrainian reviewers. Everything else stays as it is: task custody, the
-transcript bound to the runner log, the result bound to the task, the model
-attestation, one meaning and one stress judgment per card with completed
-Sources calls and quoted spans, and the allowed tools
+**Approved: (b), with a condition.** It is the smallest change that can make
+the rule reachable, and it matches rules core P2, which seats Neon, Sol and
+native Opus as Ukrainian reviewers. Everything else stays as it is: task
+custody, the transcript bound to the runner log, the result bound to the
+task, the model attestation, one meaning and one stress judgment per card
+with completed Sources calls and quoted spans, and the allowed tools
 (`word_card_certification.py:574-603,643-677`). The producer must still be a
 qualified Ukrainian review task (`is_ukrainian_review`), and its family must
-be outside the R1 author families. Sol reviewed the judgment batch in #13612.
-A reviewer is not an author, so Sol may inspect. The 50 cards are drawn after
-the freeze, by someone else (R4).
+be outside every family the R1 reconciliation finds. A review sign-off alone
+does not make Sol an author of the judgment batch; a decision Sol's review
+introduced does (R1). The 50 cards are drawn after the freeze, by someone
+else (R4).
+
+**Condition (approval, R2).** The Codex route stays refused until a proof on
+a real, retained Codex review log shows parity with the AGY checks. The proof
+binds the runner log, the task result and the executed Sol model to one run.
+It replays all 50 held-out cards, with one meaning and one stress judgment
+per card. Every citation resolves to a successful Sources call with the
+matching lemma, an allowed tool, a retained result body that classifies as a
+hit, and an exact quoted span. Unique call IDs are reconciled against the
+runner's count. Conflicting IDs, missing or truncated bodies, saved-output
+pointers, and model or result mismatches are refused
+(`lu_machinery/agent_runtime/tool_calls.py:298-308`,
+`lu_machinery/dispatcher/providers/codex.py:421-453`,
+`word_card_certification.py:574-602,643-676`). The code read for this
+decision shows that the event fields exist. It does not show that a retained
+log keeps full result bodies or that the runtime model is attested on this
+route. Until the proof passes, Sol's eligibility for A1 is pending.
 
 ### R3. Mechanics acceptor
 
-The code checks only the one actor named as spec `author`
-(`word_card_certification.py:788`). The builder, however, has authors in all
-three families (#13592 Sol, #13574 and #13633 Opus, #13613 and #13490 Neon).
-**Recommend:** the acceptor comes from a family that wrote none of the
-builder: Grok 4.7-high on attested native Cursor (rules core P2 seats it for
-code and infrastructure review at any risk), or the operator (family `human`).
-The steward then names as spec `author` the actor of the builder change at the
-freeze-ready head. Because the acceptor is outside all three families, that
-choice does not weaken independence. The acceptance reviews the mechanics
-(replay, determinism, denominator, accounting), never Ukrainian.
+The code refuses an acceptor whose ID or family matches the spec `author`, the
+complete-data assembler, or an admitted held-out inspection author
+(`word_card_certification.py:788-808`). The spec `author` field holds one
+actor, but the builder has authors in all three families (#13592 Sol, #13574
+and #13633 Opus, #13613 and #13490 Neon). A builder contributor left out of
+that one field is not checked, so the field alone cannot establish
+independence.
 
-### R4. Steward and freezer
+**Approved, with a condition.** The acceptor comes from a family that wrote
+none of the builder: Grok 4.7-high on attested native Cursor (rules core P2
+seats it for code and infrastructure review at any risk), or an authenticated
+operator (family `human`). The acceptance reviews the mechanics (replay,
+determinism, denominator, accounting), never Ukrainian.
+
+**Condition (approval, R3).** The steward's admitted mechanics evidence binds
+the frozen build and names every builder author family. An acceptor from any
+of those families, or from the complete-data assembler's family, is refused,
+on top of the existing ID and family checks against the spec author, the
+assembler and the held-out authors. The implementing card shows two refusals:
+a builder contributor who is not the spec `author`, and an acceptor from the
+assembler's family. If R6 changes who assembles the complete-data receipt,
+the assembler check is rechecked.
+
+### R4. Steward and freezer (PROPOSED, awaiting operator answer)
 
 - **Steward.** Pins every spec input; binds the six `selection:` snapshots
   plus `O/overlay` (empty) and `O/suppressions`; authenticates authors,
@@ -237,14 +292,14 @@ choice does not weaken independence. The acceptance reviews the mechanics
   from the cards that carry an active meaning and an active stress (144 today)
   with a seed it records after the freeze.
 
-### R5. Human residual audit
+### R5. Human residual audit (PROPOSED, awaiting operator answer)
 
 Below 300 judgment cards, the packet is a census (`word_card_human_audit.py:33-43`).
 Today that is 161 cards and 3,428 quoted assertions, and more after PR #13637.
 The reviewer of record is the project owner (#12658 AC6 amendment). No model
 substitutes for this audit. The question for the operator is whether and when.
 
-### R6. Complete data
+### R6. Complete data (PROPOSED, awaiting operator answer)
 
 | Option | Effect |
 | --- | --- |
@@ -273,7 +328,7 @@ requires a different ID from the assembler, `word_card_golden_set.py:184`).
 | `current_removal_authority_missing`, `selection_overlay_replay_unsupported`, `selection_did_not_apply_current_suppressions` | Steward binds `O/overlay` (empty) and `O/suppressions` and pins `removal_snapshots` | R4 |
 | `current_selection_snapshot_authority_missing`, `current_selection_snapshot_changed` | Steward binds the six `selection:` snapshots of the frozen build | R4 |
 | `selection_prerequisites_not_steward_admitted` | Steward admits the batch entry | R4 |
-| `missing_heldout_receipt`, `heldout_refused:…` | Freezer (R4), then the producer (R2) over authors (R1); steward admits | R1, R2, R4 |
+| `missing_heldout_receipt`, `heldout_refused:…` | Steward reconciles authors (R1); freezer draws the 50 (R4); an eligible producer inspects (R2, Sol only after the Codex proof); steward admits | R1, R2, R4 |
 | `missing_complete_data_receipt` | Sources-lane assembler, cross-family reconciliation, steward clearance | R6 |
 | `missing_mechanics_receipt`, `mechanics_independent_acceptance_unbound` | Grok on attested Cursor or the operator, after the held-out inspection is admitted | R3 |
 | `missing_human_audit`, `MATERIAL_FINDING_HOLDS_BATCH` | The project owner | R5 |
@@ -301,19 +356,22 @@ requires a different ID from the assembler, `word_card_golden_set.py:184`).
 
 ### What follows approval
 
-`claude-cto` files: the certifier change for R2 and R6 (security code,
-reviewed at `--risk critical`); the targeted official СУМ-20 capture with
-its recon step; the A1 complete-data receipt; the steward's ledger bindings;
-and the certification run (freeze, held-out inspection, mechanics, human
-audit, admission). Until this decision is approved, no new Ukrainian content
-decision on A1 cards goes to a Google seat, because each one widens the R1
-author set.
+`claude-cto` files: the R1 provenance reconciliation for the frozen A1
+inputs; the certifier change for R2, R3 and R6 (security code, reviewed at
+`--risk critical`), including the Codex proof on a real retained review log
+and the two R3 refusals; the targeted official СУМ-20 capture with its recon
+step; the A1 complete-data receipt; the steward's ledger bindings; and the
+certification run (freeze, held-out inspection, mechanics, human audit,
+admission). Every new discretionary lexical decision on A1 cards removes its
+family from the eligible producers (R1). Until the reconciliation names the
+producer, route such work to a family that is not a planned producer.
 
 **Not checked.** Whether a retained Codex log keeps every Sources result
 body whole (the certifier refuses saved-output pointers,
-`word_card_certification.py:596`). The certifier card must prove this on a
-real Codex review log before it relies on R2. Whether PR #13527 changes the
-311 words.
+`word_card_certification.py:596`); the R2 condition makes this a gate.
+Who authored the word store version the selection pins, and whether Sol's
+round-1 review of #13612 introduced decisions (R1 reconciliation). Whether
+PR #13527 changes the 311 words.
 
 Historical line references below this section point to `main` at
 `53278ef1fcb9a5af4b5c65a37dd14dad2beb4dd6`.

@@ -178,25 +178,37 @@ no longer applies when the spec pins that judgment batch.
 A changed build, a failed `verify_a1` or a broken denominator raises; it never
 produces a receipt.
 
-**Prerequisite rules for the A1 batch (PROPOSED, #13639).** Not in force until
-designated approval and the operator's answers are recorded on the #13639 PR.
-Evidence, options and seats are in
+**Prerequisite rules for the A1 batch (#13639).** Authors, producer and
+mechanics acceptor: approved with conditions by designated approval on
+2026-12-03 (Opus 5.5 author, `gpt-6.2-sol` approval). Seats and complete
+data: proposed, awaiting the operator's answer. None of this is in the
+certifier yet. Evidence, options and seats are in
 [`a1-certification-path.md`](a1-certification-path.md#decision-the-v4-prerequisites-the-a1-batch-can-meet-13639).
 
-- *Authors.* The held-out inspection's authors are the tasks that made
-  Ukrainian content decisions which the build reads as data and cannot
-  re-derive from sources: today, the tasks that wrote the judgment batch.
-  Artifacts that code generates from sources (the selection, identities and
-  minted senses) and the builder code are mechanics, which the acceptor
-  rule below covers.
+- *Authors.* Every task that supplied a discretionary lexical decision
+  carried into the build, whether it entered directly as data, encoded in a
+  generator, inherited from an upstream input such as the word store, or
+  introduced during review. Builder code that only replays, copies or
+  re-reads sources adds no author, and neither does a review sign-off alone.
+  Before admission, the steward reconciles `heldout_authors` against the
+  frozen selection, the upstream word store, the identity and sense inputs
+  and the judgment batch. The certifier authenticates the listed tasks but
+  cannot find an omitted one.
 - *Producer.* A finished, qualified Ukrainian review task, either `google`
-  through native AGY or `openai` Sol through Codex, whose family is outside
-  every author family. Every other inspection check stays as it is. The
-  Codex path needs a transcript reader in the certifier; until it lands, a
-  Codex producer is refused.
-- *Mechanics acceptor.* From a family that wrote none of the builder code.
-  For A1 that is Grok on attested Cursor or the operator. This is stricter
-  than the code check, which compares only against the one spec `author`.
+  through native AGY or `openai` Sol through Codex, whose family supplied
+  none of those decisions. Every other inspection check stays as it is. A
+  Codex producer is refused until a certifier reader exists and a proof on a
+  real retained Codex review log shows parity with the AGY checks: runner
+  log, result and executed model bound to one run; all 50 cards; call IDs
+  reconciled with the runner count; full result bodies; exact quoted spans.
+- *Mechanics acceptor.* From a family that wrote none of the builder code
+  and not from the complete-data assembler's family; for A1, Grok on
+  attested Cursor or the operator. The steward's admitted evidence names
+  every builder author family. The code already refuses an acceptor that
+  matches the spec `author`, the complete-data assembler or an admitted
+  held-out author in ID or family (`word_card_certification.py:788-808`).
+  The `author` field holds one actor, so it cannot establish independence
+  from every builder contributor by itself.
 - *Seats.* The steward is `claude-cto`, acting through reviewed ledger PRs.
   The freezer is a separate dispatched task that is neither an author nor
   the producer. The human audit reviewer of record is the project owner.
