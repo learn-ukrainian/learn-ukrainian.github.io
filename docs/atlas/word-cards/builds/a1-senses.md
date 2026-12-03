@@ -22,8 +22,9 @@ Inputs: product base `d12f80e9c4`, Sources generation `f08e0c616bf2`
    otherwise that source is held (`source_partitions_not_unique`). A partition
    is read under its own row's headword, so a possessive sub-entry such as
    `її` cites its parent pronoun's page. The projection may withhold part of
-   what it bound, for example a second bound homonym section without
-   definitions, or a truncated sense. In that case the source is held
+   what it bound, for example a second bound homonym section its parser
+   extracts no definitions from, or a sense its parser stops short of the
+   end (`mirror_definition_truncated`). In that case the source is held
    (`source_partially_withheld`), unless every withheld decision places the
    partition with another identity (`unbound_partition`,
    `vts_header_genitive_conflicts_with_bound_entry`). Whole-row and
@@ -120,17 +121,21 @@ article, with the following outcomes:
 Five of the 51 cite the СУМ-20 mirror (вона, той, без, або, птах) and two cite
 ULIF. The other 44 are held.
 
-The mirror binds both homonym sections of ферма, бак and кувати for the
-card's one VESUM identity, but it parses definitions for only one of them
-(`mirror_definition_unresolved`). Those cards are held
-(`source_partially_withheld`) rather than shown one homonym. W-025 на is held
-for a different reason. Mirror row 57403 has four sections: НА¹ (preposition),
-НА² (particle) and НА³, НА⁴ (interjections). Only НА¹ binds to the card's
-identity; the other three are `unbound_partition`. Inside НА¹, two definitions
-are cut short in the mirror text (`mirror_definition_truncated` at
-`[article_text:125:160]` and `[article_text:956:1008]`). The card is held
-(`source_partially_withheld`) rather than shown part of НА¹. Its ВТС article is
-`source_partition_unresolved`.
+For ферма, бак and кувати, both homonym sections of the mirror article bind
+to the card's one VESUM identity, but the projection's mirror parser extracts
+definitions from only one of them (`mirror_definition_unresolved`). Those
+cards are held (`source_partially_withheld`) rather than shown one homonym.
+
+W-025 на is held for a different reason. Mirror row 57403 has four sections:
+НА¹ (preposition), НА² (particle) and НА³, НА⁴ (interjections). Only НА¹ binds
+to the card's identity; the other three are `unbound_partition`. In two places
+inside НА¹ the dictionary text gives a sense, then a semicolon, then a
+subordinate sense marked `//`. The projection's mirror parser ends each of
+those two definitions at the semicolon. It therefore reports them as
+incomplete extractions (`mirror_definition_truncated` at
+`[article_text:125:160]` and `[article_text:956:1008]`). The dictionary text
+itself is complete. The card is held (`source_partially_withheld`) rather than
+shown part of НА¹. Its ВТС article is `source_partition_unresolved`.
 
 Witness W-032 `під` (ВТС row 9787) has a noun section I («Низинне місце;
 западина.») and a preposition section II. It is held. The mirror's section I
