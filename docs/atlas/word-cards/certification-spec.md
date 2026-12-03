@@ -10,7 +10,195 @@ It does not certify Ukrainian, establish complete source acquisition, accept a
 pilot, or authorize publication. The committed review ledger grants no cards
 approval until an independent authority admits their evidence.
 
-## Code-first A1 contract, version 2
+## A1 selection contract, version 4 (decided, not implemented)
+
+Issue #13625 decides how the A1 selection build is certified. This section is a
+design. At `main` `64135354af`, `evaluate_certification` accepts only spec v2
+and v3 for code-first evaluation (`word_card_certification.py:993-1000`), and
+the export loader routes only `word-card-range.v1` and `a1-slice2-v1`…`a1-slice6-v1`
+cards (`word_card_certification.py:289-293`). A selection-build card carries
+`build.rules_version` `a1-selection-assembly.v1`
+(`word_card_assembly.py:63,1831`). It therefore falls to the legacy branch,
+which refuses everything except `rules-v1` (`word_card_certification.py:304`).
+The certifier changes are listed as a follow-up card in
+[`a1-certification-path.md`](a1-certification-path.md#follow-up-card-certifier-changes).
+
+**Subject.** One frozen output of `word_card_assembly build` on a reviewed
+`atlas-a1-selection.v1` file (`word_card_assembly.py:439-450,2077`). Today's
+pinned selection has 311 words: 279 selected cards and 32 held words
+(`registry/atlas/a1/selection.json` `counts`). The selection digest is a code
+constant (`A1_SELECTION_SHA256`, `word_card_assembly.py:65,296`), so a
+regenerated selection is a new subject with a new build ID.
+
+**Why a new version and not v2 or v3.**
+
+- v2 replays the slice readers through `a1_word_cards.build`
+  (`word_card_certification.py:713-744`), and its batch enum is closed to
+  `slice2`…`slice6` (`word_card_certification.py:448`). The selection build is
+  a different builder with different inputs: it adds a sense companion,
+  judgments, GRAC and textbook selection (`word_card_assembly.py:1827-1856`).
+  Adding `selection` to the v2 enum would still need a second replay, packet and
+  per-card ledger path.
+- v3 replays `build_range` from a captured sources bundle
+  (`word_card_certification.py:923-925`). `build_range` takes no judgments or
+  sense companion (`word_card_assembly.py:2162`) and stamps its cards
+  `word-card-range.v1` (`word_card_assembly.py:2249`). Re-running the A1 words
+  through it would certify different cards from the ones the W-plan builds
+  and checks for parity. v3 also requires a certified **v2** receipt as its A1
+  anchor (`word_card_certification.py:950`).
+- v4 is v3's batch contract with a different replay. It reuses the batch
+  approval, the receipt shape, the human audit, the mechanics and complete-data
+  adapters and the export loader, all of which already exist for v3
+  (`word_card_certification.py:354-365,470-488,880-978`). Only the replay and
+  the held-out inspection binding are new.
+
+**Fields** (closed schema `word-card-certification-spec.v4`):
+
+| Field | Binding |
+| --- | --- |
+| `batch` | Stable steward-assigned name for looking up current snapshots. |
+| `selection` | Exact-byte references to the `selection` (`atlas-a1-selection.v1`), base identity `registry`, `judgments` batch and `suppressions`, passed to `load_inputs` and `build`. `load_inputs` takes no sense companion argument: it reads `registry/atlas/identity/a1-selection-senses.json` itself and checks it against `A1_SENSE_ALLOCATION_SHA256`. It also checks the selection against `A1_SELECTION_SHA256` and the registry against the checkout's `registry.json` (`word_card_assembly.py:296-300,443-447`). Those constants are in the replay fingerprint, so the spec does not pin the companion again. |
+| `stores` | Host-only paths to the Sources, VESUM and GRAC stores that the replay opens read-only. They are not pinned by bytes. The build ID binds every consumed read (next row), and a store republished with the same rows replays unchanged (`word_card_assembly.py:2433-2448`). |
+| `build_id` | The ID `build_id_of` returns. It hashes the selection, registry, register entries, VESUM canonical digest, every consumed source read, suppressions, assembler version, judgments and textbook selection (`word_card_assembly.py:1815-1825`). |
+| `assembly_sha256` | `digest({"cards": cards, "files": files})`, where `cards, files = output_payload(result, {})` and `report.json` is removed from `files` (`word_card_assembly.py:2410-2425`). `build` returns a dict whose `ledger` value is a `Ledger` object (`word_card_assembly.py:2077,2158-2159`); `output_payload` copies `result["ledger"].cards` and `.unattached` into `files["ledger.json"]` (`word_card_assembly.py:2413-2416`). The report is left out because it records the observed store file digest, which may change when a store is republished. |
+| `frozen` | Replay implementation and rules fingerprints. `inputs_sha256` is `digest` of `batch`, `author`, `build_id`, `assembly_sha256`, each `selection` reference's SHA-256 and `removal_snapshots`. |
+| `author` | Actor and family of the selection-builder author, authenticated by the steward. |
+| `heldout_selection`, `heldout_input` | Steward-pinned references to the held-out membership and its exact card versions. They replace the slice-cohort constants `ORIGINAL50_SELECTION_SHA256` and `ORIGINAL50_INPUT_SHA256` (`word_card_certification.py:517-518,521-526`). |
+| `heldout_receipt` | Native `a1-original50-inspection.v1` over the held-out cards of this build, or null with a hold. |
+| `complete_data_receipt`, `mechanics_receipt`, `human_audit`, `removal_snapshots`, `audit_selection` | As in version 3. Mechanics binds `digest(cards)` in sorted card ID order. Mechanics independence is stricter than in version 3 (next paragraph). |
+
+**Replay.** The evaluator calls `word_card_assembly.load_inputs` with the
+pinned files and the named stores, and then `build(inputs, suppressions)`. It
+refuses unless the rebuilt `build_id` equals the spec, the digest above
+equals `assembly_sha256`, and `verify_a1` passes (`word_card_assembly.py:2463`).
+`verify_a1` rechecks identity conservation and re-reads every assertion
+locator from the held stores. The denominator is every record in the
+selection: each selected record has exactly one card, and each held record
+keeps its reason. A card the replay does not produce has no certification.
+The replay time per run has not been measured. The follow-up must measure it,
+because export replays the receipt once per run.
+
+**Mechanics independence.** The accepting actor must differ in ID and family
+from the spec author, the complete-data assembler and every author of the
+held-out inspection. Version 3 checks only the first two
+(`word_card_certification.py:951-965`). Version 2 also checks the inspection
+authors that the adapter returns (`word_card_certification.py:673,828-838`),
+and version 4 keeps that check. When the held-out receipt is null or refused,
+no inspection authors are authenticated, so mechanics holds with
+`mechanics_independent_acceptance_unbound`, as in version 2
+(`word_card_certification.py:833-834`).
+
+**Snapshot authority.** Use the ledger's `snapshot_bindings` with
+batch-qualified names. The values are the card `build.inputs` digests the
+builder emits (`word_card_assembly.py:1830-1856`):
+`S/selection:<batch>:consumed`, `V/selection:<batch>:vesum`,
+`I/selection:<batch>:identity_registry`, `I/selection:<batch>:sense_allocation`,
+`O/selection:<batch>:selection`, `O/selection:<batch>:judgments`, plus
+`O/overlay` and `O/suppressions`. The selection build has no overlay input,
+so, as in version 3, the replay requires a current empty overlay
+(`{"entries":[]}`). A missing or changed binding holds the receipt. That is
+six `selection:` bindings plus `O/overlay` and `O/suppressions`. The
+`identity_registry` value is the digest of the effective registry (the base
+registry plus the selection's allocations and the sense companion), not the
+bytes of `registry.json` (`word_card_assembly.py:505,1839-1840`). Every `S`
+entry the builder emits carries the same `consumed` digest, so one `S`
+binding covers them (`word_card_assembly.py:1832-1836`).
+
+**Held-out Sources inspection.** #11943 AC-07 still applies: a non-author
+freezes at least 50 held-out exact-version cards of this build after the
+build freeze, and a qualified reviewer inspects meaning and stress with real
+Sources calls. These adapter checks are reused unchanged: task custody,
+freezer independence, AGY transcript, model and result binding, Sources call
+capture and one meaning and stress judgment per card with quoted spans
+(`word_card_certification.py:572-601,603-663,665,670-672`). Two parts change. The
+scope check compares against the steward-pinned `heldout_selection` and
+`heldout_input` instead of module constants, over this build's cards
+(`word_card_certification.py:521-533`). The per-card `approved_reviews`
+admission rows (`word_card_certification.py:664,666-669`) become part of the
+batch entry: the inspection reference, its authors and its freezer are
+admitted there with the other prerequisites. The producer rule also stays: a
+finished `google` task through native AGY, outside every author family
+(`word_card_certification.py:626-633`). That rule is narrower than rules core
+P2, which also seats Sol and native Opus for Ukrainian review. Widening it
+needs parsers for other transcripts. That is a separate decision; this design
+does not make it. Until then, AGY capacity limits every A1 certification.
+
+**Human residual audit.** The selection has 279 cards, below the 299-card
+census threshold, so the packet includes every judgment card (§ Human residual
+audit). Neither existing packet builder fits. `make_packet` reads v2 slice
+receipts (`word_card_human_audit.py:49`), and `_range_human_packet` reads
+the range `receipts` and bundle `records` (`word_card_certification.py:854-878`),
+which `build` does not produce (`word_card_assembly.py:2158-2159`). The
+consumed-read ledger keeps only digests of each read
+(`word_card_sources.py:203-204`), so it cannot supply source text either.
+Version 4 therefore needs its own packet builder. Examples quote the string
+`inputs.sources.example_span` returns (`word_card_sources.py:417`). Every
+other active assertion quotes the source field that its
+`word_card_verify.Resolver` reader compares, taken from `Resolver.row`
+(`word_card_verify.py:61-63`) or the store value that reader checks. The
+value readers return `None` or a reason code
+(`word_card_verify.py:111-139,160-249`), which is not source text. The
+builder highlights the asserted value in the quoted text. An assertion is
+`missing` when `Resolver.check` returns `row_missing` or
+`locator_unsupported` (`word_card_verify.py:84-109`). Missing rows stay
+visible in the packet and hold the batch. The same builder emits the held-out rows
+that the scope check reads (`word_card_certification.py:527-531,658`): card
+ID, card version, `current_version_matches` (the pinned version equals the
+rebuilt one) and the assertions with their `missing` flags.
+
+**Approval and export.** The steward admits the prerequisites and the exact
+`frozen` mapping in one `approved_batches` entry keyed by the build ID, as in
+version 3. The ledger's build-ID pattern must also accept
+`a1-selection-assembly.v1@sha256:<64 hex>` (`word_card_certification.py:83,470-480`).
+The entry's closed `prerequisites` schema is fixed to the v3 names today
+(`word_card_certification.py:478`). For a selection build ID it must instead
+take `frozen`, `heldout_receipt`, `complete_data_receipt`,
+`mechanics_receipt` and `human_audit`, plus the held-out inspection's
+`heldout_authors` and `heldout_freezer`. Otherwise `CertificationAuthority`
+refuses every v4 entry when it loads the ledger
+(`word_card_certification.py:173`).
+The export loader routes `a1-selection-assembly.v1` cards to the batch loader
+and replays the pinned `word-card-certification-receipt.v4`. The card must
+match `receipt["cards"][card_id]`. A held receipt or a withdrawn entry blocks
+the whole build.
+
+**Holds.** `missing_<prerequisite>` for each null prerequisite,
+`heldout_refused:<exception type>`, `selection_prerequisites_not_steward_admitted`,
+`current_selection_snapshot_authority_missing`,
+`current_selection_snapshot_changed`, `current_removal_authority_missing`,
+`selection_overlay_replay_unsupported`, `mechanics_independent_acceptance_unbound`
+and `MATERIAL_FINDING_HOLDS_BATCH`.
+A changed build, a failed `verify_a1` or a broken denominator raises; it never
+produces a receipt.
+
+**Version 3 anchor.** `original50_receipt` in a v3 spec must replay a
+`CERTIFIED` **v4** receipt instead of a v2 receipt
+(`word_card_certification.py:950`). The field name stays. No v3 spec instance
+exists to migrate (the ledger has no `approved_batches` key).
+
+**Version 2 retirement.** After v4 lands, the follow-up deletes the v2 path:
+the schema, `_evaluate_code_first`, `evaluate_a1_assertions`, the slice export
+route, the v2 receipt and summary shapes, and the v2 branches of the CLI
+(`_required_replay_inputs`, the spec and prerequisite choice in `main` and the
+help text) (`word_card_certification.py:292-293,334-351,444-457,713-851,993-996,1151-1156,1199-1203,1214-1220,1255,1261,1273,1289-1296`).
+`make_packet` has no other caller, so it goes too
+(`word_card_human_audit.py:49`). `RANGE_PREREQUISITES` is built from
+`CODE_FIRST_PREREQUISITES`, so its names are inlined first
+(`word_card_certification.py:457-458`). In the replay import closure, the direct slice
+reader imports (`word_card_certification.py:96-99`) are replaced by the two
+modules the v4 replay loads lazily: `scripts.atlas.a1_selection`, which
+imports the slice6 reader chain (`word_card_assembly.py:287`,
+`a1_selection.py:14`), and `scripts.atlas.word_card_verify`
+(`word_card_assembly.py:2465`). Without them, an edit to those modules would
+not change the fingerprint. Slice cards then fail closed at the
+legacy branch (`word_card_certification.py:304`). No v2 spec, receipt or
+ledger row exists (the review ledger has 0 `approved_reviews` and 0
+`snapshot_bindings`), so nothing certified is withdrawn.
+
+## Code-first A1 contract, version 2 (retiring)
+
+Version 4 replaces this contract (see above). The text below records the
+current code until the follow-up deletes it.
 
 Issue #12658 adds `word-card-certification-spec.v2` for the real A1 slice2–slice6
 receipt format. Version 1 below remains the legacy exact-card evaluation
@@ -149,7 +337,7 @@ accounts for every selected unit. A held unit has no exportable card.
 | `assembly_sha256` | `digest` of the complete delivered range assembly, including its `cards`, `receipts`, `report`, `takedown`, and `ledger` values. Key cards by card ID. |
 | `frozen` | The replay implementation and rules fingerprints. Compute `inputs_sha256` as `digest` of an object with `batch`, `author`, `assembly` (the assembly digest), `range` (each reference name and its SHA-256), and `removal_snapshots`. |
 | `author` | The actor and family of the range author, authenticated by the steward. |
-| `original50_receipt` | A replayable, certified A1 version 2 receipt. It retains the original50 membership, versions, and independent Sources evidence. |
+| `original50_receipt` | A replayable, certified A1 version 2 receipt (current code). It retains the original50 membership, versions, and independent Sources evidence. Version 4 replaces it with a certified version 4 receipt (§ A1 selection contract, version 4). |
 | `complete_data_receipt` | Existing `a1-complete-data-replay.v1` evidence. The evaluator replays complete-data accounting and clearance. |
 | `mechanics_receipt` | Existing independent mechanics receipt binding the exact frozen range and `digest(cards)` in sorted card ID order. |
 | `removal_snapshots` | Current canonical overlay and suppression digests. The replay applies the supplied suppression selectors and requires a current empty overlay (`{"entries":[]}`) because the range assembler has no overlay input. |
@@ -176,12 +364,13 @@ Export requires a current active approval for the requested projection and
 replays its pinned version 3 receipt. Each exported card must match the digest
 at `receipt["cards"][card_id]`, including its build and content. The loader
 reuses the replay once per acceptance or export run. The ledger contains no
-per-card approval rows for the range. Fixed A1 cards continue to use their
-version 2 per-card approvals. The legacy pilot still uses version 1.
+per-card approval rows for the range. Slice-cohort A1 cards use version 2
+per-card approvals until version 2 is deleted. A1 selection cards use a
+version 4 batch entry. The legacy pilot still uses version 1.
 
 ## Code-first replay fingerprint
 
-Versions 2 and 3 hash the checkout and installed machinery files imported in
+Versions 2, 3 and 4 hash the checkout and installed machinery files imported in
 a fresh interpreter by the replay, native evidence readers, and acceptance
 entry points. Read `replay_implementation` and `rules` from
 `CertificationAuthority()` in the same checkout and runtime as the replay.
@@ -194,8 +383,10 @@ under this fingerprint. Version 1 retains its original dependency inventory.
 
 ## Certification command
 
-Use the same command for a frozen A1 specification (version 2) or a frozen
-range specification (version 3).
+Use the same command for a frozen A1 slice specification (version 2) or a
+frozen range specification (version 3). After the follow-up lands, the same
+command takes a frozen A1 selection specification (version 4), prints
+`word-card-certification-summary.v4`, and no longer accepts version 2.
 
 ```bash
 .venv/bin/python -m scripts.atlas.word_card_certification \
@@ -242,7 +433,7 @@ that a hidden `.pending` file was left. Exit code 3 means a `HELD` receipt was
 written. Exit code 0 means a `CERTIFIED` receipt was written. Exit code 1 is
 Python's code for an uncaught exception and never means a receipt exists.
 
-**Measured on 2026-11-29.** On this host, a slice2–slice6 spec that points at
+**Measured on 2026-11-29 (version 2, retiring).** On this host, a slice2–slice6 spec that points at
 the documented `batch_state/a1*/` locations exits with code 2. It names all
 twelve non-nullable inputs as missing: `batches[slice2…slice6].assembly`,
 `batches[slice2…slice6].sources`, `original50_selection` and
@@ -262,9 +453,10 @@ The changed-card cap is 10,000 under one frozen fingerprint. Through 299
 judgment cards, the packet includes every judgment card. Above that threshold,
 `select_cards` requires a steward-held seed issued after the freeze and draws
 299 uniformly without replacement, then adds up to 12 per present judgment
-class. Class extras do not increase the random denominator. The currently
-admitted A1 batch readers retain their fixed populations; this contract does
-not admit new cohorts.
+class. Class extras do not increase the random denominator. The A1 slice
+batch readers keep their fixed populations. Version 4 admits one new cohort,
+the A1 selection build. Its 279 cards are below the threshold, so it is a
+census.
 
 The private packet preserves original50 as a separate obligation, including
 overlapping cards. Original versions are never replaced by current versions.

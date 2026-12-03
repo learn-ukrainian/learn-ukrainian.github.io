@@ -7,7 +7,83 @@ and epic #6321. It describes what a card from `scripts.atlas.a1_card_projection`
 [`word-card-v1`](../../../schemas/word-card-v1.schema.json) record. It also
 records a local candidate export through the dataset projection CLI.
 
-Historical line references point to `main` at `53278ef1fcb9a5af4b5c65a37dd14dad2beb4dd6`.
+## Decision: certify the A1 selection build (#13625)
+
+This decision replaces the earlier order "certify the existing 236-card slice
+cohort first". It needs designated approval, recorded on its PR. Line
+references in this section point to `main` at `64135354af`.
+
+**Route.** The A1 cards that get certified are the cards
+`word_card_assembly build` produces from the reviewed W-plan selection
+(`registry/atlas/a1/selection.json`). Today that selection has 311 words,
+279 selected cards and 32 held words. They are certified as one batch under
+`word-card-certification-spec.v4`, as defined in
+[`certification-spec.md`](certification-spec.md#a1-selection-contract-version-4-decided-not-implemented).
+The certifier does not accept this build yet. The changes are listed in the
+[follow-up card](#follow-up-card-certifier-changes) below.
+
+**Disposition of #12638: retire it.** `claude-cto` closes #12638 as not
+planned and cites this decision. Its parts move as follows:
+
+| #12638 part | Goes to |
+| --- | --- |
+| AC-01: freeze the 236-card artifact | Obsolete. The freeze becomes the version 4 freeze of the selection build. |
+| AC-02: at least 50 held-out cards reviewed by Gemini through AGY with Sources | The version 4 `heldout_receipt`, over held-out cards of the selection build. The producer rule is unchanged. |
+| AC-03: guarded visibility, practice and lesson links | A visibility card for selection cards that `claude-cto` files. That work is outside #13625. |
+| AC-04: review, landing and deploy | The same visibility card. Deploy still needs a current operator GO. |
+| Parent #11943 obligations (2,144 inventory rows, 150 #11361 dispositions, nine criteria) | Unchanged. They stay on #11943. |
+
+**Why.**
+
+1. Two A1 builders would certify the same card IDs. 64 of the 279 selection
+   card IDs also appear in the slice2–slice6 manifests, which are built by a
+   different builder under different rules versions
+   (`word_card_assembly.py:1831` and `word_card_certification.py:292`).
+   `certified_inventory` refuses a duplicate ID only within one inventory
+   (`word_card_certification.py:393-394`). Nothing would choose between two
+   certified versions of one card.
+2. No certification work is lost. The review ledger has 0
+   `approved_reviews` and 0 `snapshot_bindings`. No original50 inspection was
+   ever accepted (certification-spec.md § Code-first A1 contract, version 2).
+   The 2026-11-29 probe could not find the twelve v2 inputs at their documented
+   paths.
+3. The selection is the current A1 subject. It pins the lesson word store
+   (`word_store` in the selection). The slices come from the older 2,144-row
+   inventory.
+4. A freeze needs every module in the replay import closure to stop
+   changing. That closure includes the builder and the certifier, and versions
+   2–4 hash it (`word_card_certification.py:86-143,182-183`). The held-out
+   review needs AGY capacity.
+   Both are scarce, so they should go to the cards the curriculum ships, once.
+
+**Cohort cards outside the selection.** 172 of the 236 cohort card IDs are not
+selected. Five of them are candidates for words the selection holds, and 167
+are outside its 311 words. Their identities stay allocated in the registry,
+and no card or identity is deleted. They are not A1-certified. A later
+selection or range that includes their lemmas certifies them. Counts were
+measured at `64135354af` by reading the selection records and every `card_id`
+in the five slice manifests.
+
+**Order before the freeze.** The replay fingerprint covers the builder and
+the certifier, so the freeze comes after every change to either:
+
+1. #13622 (ВТС positions) and a new Sources generation with a matching receipt.
+2. PR #13527 lands and the selection is regenerated from the merged word
+   store. This gives a new `A1_SELECTION_SHA256` (`word_card_assembly.py:65`).
+3. The builder card that seeds senses and Ukrainian meaning (ULIF, then
+   СУМ-20, then ВТС). A replay of the selection build on 2026-12-02 found 215
+   cards with no sense and no assertion from СУМ-20 or ВТС.
+4. The A1 build manifest with stored output (#13568).
+5. The certifier follow-up below. It can be built in parallel with steps 1–4,
+   but it must land before the freeze.
+
+After the freeze, in order: the steward binds the snapshots, a non-author
+freezes the held-out 50, the AGY inspection runs, the human residual audit
+(census) runs, the remaining prerequisites are recorded, and then the batch is
+admitted. G4–G7 below still apply to version 4.
+
+Historical line references below this section point to `main` at
+`53278ef1fcb9a5af4b5c65a37dd14dad2beb4dd6`.
 
 ## Bottom line
 
@@ -31,9 +107,10 @@ The historical preview's 40 complete cards fell into three groups:
 | Frozen pilot ID in slice 1 only | 2 | Legacy `rules-v1` pilot path (#11627) |
 | `candidate-…` ID with no allocated identity | 27 | None. They need identity allocation and a new batch |
 
-The recommended order follows the owner decision that one cohort is certified
-end to end before scale: certify the existing 236-card slice cohort first.
-Allocate the identity-less complete cards as a new batch only after that.
+The earlier recommendation here was to certify the existing 236-card slice
+cohort first. [The decision above](#decision-certify-the-a1-selection-build-13625)
+replaces it. The cohort that is certified end to end before scale is now the
+A1 selection build.
 
 ## Measured state and exporter probe (AC-4)
 
@@ -155,7 +232,11 @@ The `values[]` items and the facets they carry:
 | Citations and licence | `EntryValue.locator`/`source_label`, and `source_reads_sha256` as a digest only | `source_record_id`, `source_record_key`, `licence_ref` (`a1_word_cards.py:450–462`) | Permissions register | `wr_` receipt, register digest in `build.inputs.R` | No retained records bundle behind the preview |
 | Relations | `ulif_groups` (322) synonyms, antonyms, phraseology as `source_group` values; slovnyk.me synonyms, phraseology, proverbs | None on the A1 path. `links` is `[]` (`a1_word_cards.py:410`). Slice claims carry no synonym, antonym, phraseology, etymology or heritage fields. The pilot assembler only derives `homograph_of` (`word_card_assembly.py:1074`) | ULIF, Фразеологічний, slovnyk.me | none | No v1 producer for relation facets on A1 |
 
-## The certification step (AC-3)
+## The certification step (AC-3, version 2 route, retiring)
+
+This section records the slice route that the decision above retires. The
+version 4 route for the selection build reuses its prerequisites, apart from
+the per-card ledger rows and the fixed original50 pins.
 
 The path is defined in `scripts/atlas/word_card_certification.py` and
 [`certification-spec.md`](certification-spec.md) § Code-first A1 contract,
@@ -169,12 +250,16 @@ version 2.
    That check requires an active ledger row approved for `dataset`, with a
    matching `card_version`, `build_sha256`, implementation and rules
    fingerprints, and a replayable receipt naming the card's exact digest.
-2. **Authority.** `CertificationAuthority` (78–138) reads the
-   `word-card-review-evidence.v1` ledger. It fingerprints every
-   `scripts/atlas/*.py` file and the other `IMPLEMENTATION_PATHS` (29–52), plus
-   `RULE_PATHS` (53–66). Any later edit to a file under `scripts/atlas/`
-   invalidates a frozen certification, including commits on the live A1 card
-   paths. A freeze needs those paths to stop changing.
+2. **Authority.** `CertificationAuthority` reads the
+   `word-card-review-evidence.v1` ledger. At `64135354af` (class at
+   `word_card_certification.py:155`), versions 2 and 3 store
+   `replay_implementation` (`word_card_certification.py:182-184`, used at 344
+   and 765). That is the hash of the replay import closure
+   (`word_card_certification.py:86-143`) and the runtime locks, plus
+   `RULE_PATHS`. `IMPLEMENTATION_PATHS`, which covers every `scripts/atlas/*.py`
+   file (`word_card_certification.py:37-60`, property at 178-180), is the
+   version-1 fingerprint only. A freeze needs every module in the replay
+   closure to stop changing.
 3. **Specification and receipt.** A `word-card-certification-spec.v2`
    (`CODE_FIRST_SPEC`, 330–342) names batches from the closed enum
    `slice2`…`slice6` (334). `_evaluate_code_first` (601–708) rebuilds each batch
@@ -215,6 +300,12 @@ version 2.
 
 ## Gaps (AC-6)
 
+Under version 4, G2, G3, G8, G9 and G12 are replaced by the follow-up card
+and the held-out inspection of the selection build. G1, G4–G7, G10, G11 and
+G13 still apply. For G13, versions 2–4 hash the replay import closure, not
+every `scripts/atlas/*.py` file. That file list is the v1 fingerprint
+(`word_card_certification.py:37-60,178-180`).
+
 Searched with `gh issue list --state open --search` for: word card
 certification, original50, word-card-v1 A1, identity allocation A1 cards,
 full-data preview, Sources-qualified review capacity, complete-data replay,
@@ -236,7 +327,7 @@ issue. The receipt v2 search returned only the #6321 epic.
 | G10 | No A1 v1 producer for relations, etymology, heritage, proverbs or wiki reference. Five preview facets also have no v1 field name, so carrying them needs a schema, resolver and checker change (see the field map) | Atlas; the schema change needs designated approval | #11943, #12288 |
 | G11 | Preview records live-read digests, not retained source records | Atlas | #11943 |
 | G12 | Two slice-1 pilot cards depend on the legacy `rules-v1` path | Atlas | #11627 |
-| G13 | Implementation fingerprint covers all of `scripts/atlas/*.py`, so active A1 card work invalidates any freeze | open-model-data with Atlas | #12658 |
+| G13 | The replay fingerprint covers every module in the replay import closure, including the A1 builder and the certifier, so active A1 card work invalidates any freeze | open-model-data with Atlas | #12658 |
 
 The November 29, 2026 certification probe reported missing inputs at the
 paths named by its spec. The candidate replay found digest-matched archive
@@ -276,12 +367,141 @@ to the single `G-ULIF` lineage.
 
 ## Certification milestone in #12658
 
-The same real card reaches `CERTIFIED` through the dataset projection after
-the steward admits the exact card and its v2 receipt replays at export time.
-G1–G8 and G13 above block that milestone. Run certification from a pinned
+Under version 4, a selection card reaches `CERTIFIED` through the dataset
+projection after the steward admits the build's batch entry and its v4
+receipt replays at export time. The follow-up card, G1, G4–G7 and G13 block
+that milestone. Run certification from a pinned
 checkout whose implementation and rules fingerprints match the ledger.
 See the [certification command](certification-spec.md#certification-command).
 
 Before the universe-intake PR, #12658 needs a designated decision on the
 post-A1 assembler. The options are v1 assembly from retained preview source
 records or reuse of `word_card_assembly`.
+
+## Follow-up card: certifier changes
+
+`claude-cto` files this card after the decision above is approved. It
+implements version 4 and nothing else.
+
+**Title.** Word cards: certifier accepts the A1 selection build
+(`word-card-certification-spec.v4`) and retires spec v2.
+
+**Outcome.** `scripts.atlas.word_card_certification` evaluates a frozen v4
+spec over one selection build and writes a `word-card-certification-receipt.v4`.
+The export loader accepts a selection card only through an active batch entry
+and a replayed v4 receipt that contains the card's exact digest. Spec v2 and
+the slice export route are deleted. Version 3 takes a v4 receipt as its A1
+anchor.
+
+**Owned paths.** `scripts/atlas/word_card_certification.py`,
+`scripts/atlas/word_card_human_audit.py`,
+`tests/test_word_card_certification.py`,
+`tests/word_card_certification_fixtures.py`,
+`docs/atlas/word-cards/certification-spec.md` (status lines only).
+
+**Changes** (line numbers at `main` `64135354af`):
+
+1. Add the closed `word-card-certification-spec.v4` schema next to
+   `RANGE_SPEC` (`word_card_certification.py:459-469`). Add
+   `_evaluate_selection`, which replays `word_card_assembly.load_inputs`, then
+   `build`, then `verify_a1` (`word_card_assembly.py:430,2077,2463`), checks
+   `build_id`, `assembly_sha256` and the selection denominator, and shares
+   v3's mechanics, complete-data and human-audit code
+   (`word_card_certification.py:942-973`). Do not copy that code. The shared
+   mechanics check must also reject an accepting actor whose ID or family
+   matches any held-out inspection author the adapter returns
+   (`word_card_certification.py:673`), as v2 does
+   (`word_card_certification.py:828-838`). Without authenticated inspection
+   authors it holds with `mechanics_independent_acceptance_unbound`.
+   `assembly_sha256` uses the exact envelope in the spec, over
+   `output_payload` (`word_card_assembly.py:2410-2425`).
+2. Add a batch-qualified snapshot check for the six `selection:` bindings
+   (including `identity_registry`, the effective-registry digest) plus
+   `O/overlay` and `O/suppressions`, with the empty overlay, sharing
+   `_check_range_snapshots` (`word_card_certification.py:880-903`).
+3. Add the v4 packet builder to `word_card_human_audit.py`. Examples quote
+   the string `inputs.sources.example_span` returns (`word_card_sources.py:417`).
+   Every other active assertion quotes the source field that its
+   `word_card_verify.Resolver` reader compares, taken from `Resolver.row`
+   (`word_card_verify.py:61-63`) or the store value that reader checks. The
+   value readers return `None` or a reason code
+   (`word_card_verify.py:111-139,160-249`), which is not source text. An
+   assertion is `missing` when `Resolver.check` returns `row_missing` or
+   `locator_unsupported` (`word_card_verify.py:84-109`). The builder also
+   emits the held-out rows the scope check reads
+   (`word_card_certification.py:527-531,658`).
+4. Rebind the held-out adapter: the scope check takes the spec's
+   `heldout_selection` and `heldout_input` pins and this build's cards
+   (`word_card_certification.py:517-533`). The admission check reads the
+   batch entry instead of per-card `approved_reviews` rows
+   (`word_card_certification.py:664,666-669`). Custody, transcript and Sources
+   checks stay as they are (`word_card_certification.py:572-663,665`).
+5. Dispatch v4 in `evaluate_certification` (`word_card_certification.py:993-1000`).
+   Add the v4 receipt shape to `_read_certification_receipt`
+   (`word_card_certification.py:1141-1167`) and a v4 summary to
+   `certification_summary` (`word_card_certification.py:1184-1211`). Make
+   `_required_replay_inputs` and `main` select the v4 schema, its
+   non-nullable inputs (`selection.*` and `heldout_*`) and its prerequisite
+   names (`word_card_certification.py:1214-1220,1289-1296`). Otherwise a v4
+   spec reaches the v2 branch, which fails with a `KeyError`.
+6. Extend the batch build-ID pattern to `a1-selection-assembly.v1@sha256:`
+   (`word_card_certification.py:83,470-480`). Route
+   `a1-selection-assembly.v1` cards in `load_certified_card_for_export` to the
+   batch loader with the v4 receipt version (`word_card_certification.py:289-293,354-365`).
+   For selection build IDs, the closed `prerequisites` schema of the batch
+   entry takes `frozen`, `heldout_receipt`, `complete_data_receipt`,
+   `mechanics_receipt`, `human_audit`, `heldout_authors` and
+   `heldout_freezer` (`word_card_certification.py:478`). Otherwise
+   `CertificationAuthority` refuses the ledger (`word_card_certification.py:173`).
+7. Make the v3 `original50_receipt` replay require
+   `word-card-certification-receipt.v4` (`word_card_certification.py:950`).
+8. Delete v2: `CODE_FIRST_SPEC`, `CODE_FIRST_PREREQUISITES` (inline its
+   names into `RANGE_PREREQUISITES`, `word_card_certification.py:458`),
+   `evaluate_a1_assertions`, `_evaluate_code_first`, `_load_code_first_card`,
+   the slice route, the v2 receipt and summary shapes, the v2 branches of
+   `_required_replay_inputs` and `main`, and the v2 help text
+   (`word_card_certification.py:292-293,334-351,444-457,713-851,993-996,1151-1156,1199-1203,1214-1220,1255,1261,1273,1289-1296`).
+   Delete `make_packet`, which has no other caller (`word_card_human_audit.py:49`).
+   In `_replay_import_paths`, replace the slice reader imports
+   (`word_card_certification.py:96-99`) with `scripts.atlas.a1_selection` and
+   `scripts.atlas.word_card_verify`. The v4 replay loads both lazily
+   (`word_card_assembly.py:287,2465`), and `a1_selection` imports the slice6
+   reader chain (`a1_selection.py:14`). Delete the v2 tests with the reason in
+   the commit.
+9. Measure one full replay of the selection build and record the time in
+   `certification-spec.md`, because export replays once per run.
+
+**Proposed tests.** Each one needs `claude-cto` approval before it is added.
+Each must be able to fail for the defect class it names. They use synthetic
+fixtures and a fake `load_inputs`/`build` seam, never the live stores.
+
+| Test | Defect class it catches |
+| --- | --- |
+| v4 refuses a delivered assembly whose digest differs from the replay | Delivered-artifact drift |
+| v4 refuses a spec whose `build_id` differs from the replayed build | Input substitution (changed reads, judgments or selection) |
+| v4 refuses when a selected record has no card, or a card has no selected record | Denominator loss |
+| v4 holds with `missing_heldout_receipt` when `heldout_receipt` is null, and with `heldout_refused:…` for a producer from an author family or outside AGY | Self-review or unqualified Ukrainian review |
+| v4 holds when one `selection:` snapshot binding is missing or changed | Stale source authority |
+| v4 refuses mechanics accepted by a held-out inspection author or that author's family, and holds when no inspection authors are authenticated | Self-accepted mechanics |
+| Export refuses a selection card without an active batch entry, and one whose digest is not in the replayed v4 receipt | Borrowed or unapproved certification |
+| Export refuses a slice-cohort (`a1-slice*-v1`) card after v2 is deleted | Retired route still admitting |
+| v3 refuses a v2 receipt as its A1 anchor | Stale anchor version |
+| The v4 replay fingerprint changes when `a1_selection.py` or `word_card_verify.py` changes | Executed module outside the fingerprint |
+| The ledger accepts a v4 batch entry with the v4 prerequisites and refuses one with v3 names | Prerequisite schema mismatch |
+
+**Non-goals.** Builder changes, visibility, dataset release, widening the
+held-out producer beyond AGY, and Ukrainian content.
+
+**Verify.** The changed tests and the tests that import the certifier, then
+Ruff. CI runs the rest.
+
+**Acceptance criteria.** AC-01: every change above lands with its approved
+tests. AC-02: a synthetic v4 spec reaches `CERTIFIED` end to end, and each
+falsifier above refuses or holds. AC-03: exact-head review, a green CI Gate
+on the same head, landed through the queue, closeout OK.
+
+**Review.** The certifier is an admission gate, so it is routed as security
+code: the author is Opus 5.5, Sol 6.2 or Neon, and the reviewer is resolved
+at `--risk critical`.
+
+**Dependency.** This decision, landed with designated approval.
