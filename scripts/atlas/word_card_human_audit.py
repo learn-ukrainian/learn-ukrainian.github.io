@@ -215,33 +215,6 @@ def decision_records(packet, submission):
     return records
 
 
-def audit_status(packet, ledger):
-    """Read only steward-admitted exact-version decisions from the existing ledger."""
-    selected = {row["card_id"]: row for row in packet["judgment_cards"]}
-    packet_sha = digest(packet)
-    accepted = set()
-    for row in ledger["approved_reviews"]:
-        audit = row.get("human_audit", {})
-        if audit.get("batch_fingerprint") != packet["batch_fingerprint"]:
-            continue
-        if audit.get("verdict") == "reject":
-            return "MATERIAL_FINDING_HOLDS_BATCH"
-        item = selected.get(row["card_id"])
-        if (item is None or row.get("status") != "active" or row.get("lane") != "human"
-                or row.get("card_version") != item["card_version"] or not row.get("record")
-                or audit.get("schema_version") != "word-card-human-decision.v1"
-                or audit.get("reviewer_kind") != "human" or audit.get("verdict") != "accept"
-                or not isinstance(audit.get("reason"), str) or not audit["reason"].strip()
-                or audit.get("packet_sha256") != packet_sha
-                or audit.get("evidence_sha256") != item["evidence_sha256"]
-                or audit.get("assertion_scope") != [r["assertion"]["assertion_id"] for r in item["assertions"]]):
-            return "MISSING_STALE_OR_WITHDRAWN_HUMAN_DECISION"
-        if any(r["missing"] or not r["decision"] or r["decision"]["extraction"] != "exact" for r in item["assertions"]):
-            return "MISSING_SOURCE_EVIDENCE"
-        accepted.add(row["card_id"])
-    return "HUMAN_AUDIT_ACCEPTED" if accepted == set(selected) else "PENDING_HUMAN"
-
-
 def render_packet(packet):
     """Render all captured context locally, without external assets or truncation."""
     def esc(value):

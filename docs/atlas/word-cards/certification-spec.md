@@ -74,8 +74,8 @@ keeps its reason. A card the replay does not produce has no certification.
 Export replays the receipt once per run. One replay of today's selection build
 (279 cards, no judgment batch) took 119 seconds on 2026-12-03 at `main`
 `d12f80e9c4`: 34 s to load and check the inputs, 81 s to build, 4 s for
-`verify_a1`, and under 1 s for the human packet. It opened the stores
-read-only and wrote nothing.
+`verify_a1`, and under 1 s for the human packet. A second run with a warm
+file cache took 85 s. Both opened the stores read-only and wrote nothing.
 
 **Mechanics independence.** The accepting actor must differ in ID and family
 from the spec author, the complete-data assembler and every author of the
@@ -384,8 +384,11 @@ entry points. Read `replay_implementation` and `rules` from
 The existing relative-path hash format also binds
 `.python-version`, `uv.lock`, and the VESUM runtime lock. The rules hash
 binds schemas, policies, and the permissions register. A changed shared parser
-invalidates the frozen fingerprint. Lazy preview and example modules are
-outside the replay closure. Reissue older version 2 pins after a fresh replay
+invalidates the frozen fingerprint. The version 4 replay also loads the A1
+builder's lazy modules (`a1_card_projection`, `a1_card_examples`,
+`scripts.rag.source_query`, `scripts.rag.word_identity`), so the closure names
+them as entry points. A real replay on 2026-12-03 loaded no other checkout
+module outside the closure. Reissue older version 2 pins after a fresh replay
 under this fingerprint. Version 1 retains its original dependency inventory.
 
 ## Certification command

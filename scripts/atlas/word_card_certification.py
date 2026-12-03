@@ -98,15 +98,20 @@ def _replay_import_paths() -> list[str]:
     from lu_machinery.dispatcher.providers import agy as agy_provider  # noqa: F401
     from lu_machinery.review import record_cf_verdict  # noqa: F401
 
+    # The A1 selection replay (version 4) loads the last six lazily: word_card_assembly's A1 identity, stress,
+    # sense and example code, verify_a1 and the GRAC reader. a1_selection imports the slice6 reader chain.
     from scripts.atlas import (  # noqa: F401
-        a1_selection,  # Loaded lazily by the selection replay; imports the slice6 reader chain.
+        a1_card_examples,
+        a1_card_projection,
+        a1_selection,
         word_card_assembly,
         word_card_assertion_check,
         word_card_human_audit,
         word_card_universe,
-        word_card_verify,  # Loaded lazily by verify_a1.
+        word_card_verify,
     )
     from scripts.projects.open_model_data.word_cards import dataset_projection  # noqa: F401
+    from scripts.rag import source_query, word_identity  # noqa: F401
     from scripts.review.receipts import outcomes  # noqa: F401
 
     package_root = machinery_root()

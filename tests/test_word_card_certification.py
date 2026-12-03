@@ -44,9 +44,13 @@ sys.path.insert(0, sys.argv[1])
 import scripts.atlas.word_card_certification
 import scripts.atlas.word_card_assembly
 import scripts.atlas.word_card_assertion_check
+import scripts.atlas.a1_card_examples
+import scripts.atlas.a1_card_projection
 import scripts.atlas.a1_selection
 import scripts.atlas.word_card_verify
 import scripts.atlas.word_card_human_audit
+import scripts.rag.source_query
+import scripts.rag.word_identity
 import scripts.atlas.word_card_universe
 import scripts.projects.open_model_data.word_cards.dataset_projection
 import scripts.review.receipts.outcomes
@@ -73,11 +77,15 @@ print(json.dumps(sorted(paths)))
     )
     expected = set(map(Path, json.loads(measured)))
     assert cert.PROJECT_ROOT / "scripts/wiki/sum20_official.py" in expected
-    # The selection replay runs these lazily; a change to either must change the v4 fingerprint.
-    assert {cert.PROJECT_ROOT / "scripts/atlas/a1_selection.py", cert.PROJECT_ROOT / "scripts/atlas/word_card_verify.py",
-            cert.PROJECT_ROOT / "scripts/atlas/a1_slice6_inputs.py"} <= expected
-    assert cert.PROJECT_ROOT / "scripts/atlas/a1_card_projection.py" not in expected
-    assert cert.PROJECT_ROOT / "scripts/atlas/a1_card_examples.py" not in expected
+    # Every module a real v4 selection replay loaded outside the earlier closure (measured 2026-12-03): a change to
+    # any of them must change the fingerprint.
+    assert {cert.PROJECT_ROOT / path for path in (
+        "scripts/atlas/a1_selection.py", "scripts/atlas/a1_slice6_inputs.py", "scripts/atlas/word_card_verify.py",
+        "scripts/atlas/a1_card_projection.py", "scripts/atlas/a1_card_capture.py", "scripts/atlas/atlas_db.py",
+        "scripts/atlas/a1_card_examples.py", "scripts/audit/generate_sentence_inventory.py",
+        "scripts/rag/source_query.py", "scripts/rag/word_identity.py")} <= expected
+    # The pilot-only WP3 reader is never executed by a replay, so it stays outside.
+    assert cert.PROJECT_ROOT / "scripts/projects/open_model_data/review_build/components/c3_relations.py" not in expected
     assert set(cert.replay_implementation_paths()) == expected
     authority = cert.CertificationAuthority()
     assert authority.replay_implementation == authority.fingerprint((
