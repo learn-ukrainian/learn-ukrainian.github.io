@@ -13,8 +13,11 @@ from datetime import datetime
 from pathlib import Path
 
 from scripts.atlas import word_card_golden_set as gold
-from scripts.atlas.a1_card_receipts import _BINDING_FIELDS, _payload_text, digest, verify_receipt
-from scripts.atlas.word_card_assertion_check import CONTEXT_FIELDS, canonical_source
+from scripts.atlas.a1_card_receipts import digest
+from scripts.atlas.word_card_assertion_check import CONTEXT_FIELDS
+
+# A reader result that means the cited source row is gone or cannot be read: the assertion has no evidence.
+MISSING_SOURCE = frozenset({"row_missing", "locator_unsupported"})
 
 
 def select_cards(cards, decisions, *, frozen_at=None, seed=None, seed_issued_at=None):
@@ -46,80 +49,135 @@ def select_cards(cards, decisions, *, frozen_at=None, seed=None, seed_issued_at=
         "seed_issued_at": seed_issued_at}
 
 
-def make_packet(cards, decisions, batches, register, frozen, original_selection, original_input, *, selection=None):
-    """Place exact captured evidence beside every judgment and original50 assertion."""
+def _quoted(reader, text, value):
+    """The store text, and the span of the asserted value when it appears there literally.
+
+    A derived value (for example `pos` from a ULIF grammatical label) has no span; the reader still compares it.
+    """
+    span = None
+    if isinstance(text, str) and isinstance(value, str) and value and value in text:
+        start = text.index(value)
+        span = [start, start + len(value)]
+    return {"reader": reader, "text": text, "span": span}
+
+
+def _source_quote(resolver, card, assertion):
+    """The store text that the assertion's `word_card_verify.Resolver` reader compares.
+
+    Never the reader's own result: that is None or a reason code, not source text.
+    """
+    from scripts.atlas import word_card_assembly as wa
+    from scripts.atlas import word_card_meanings as meanings
+    from scripts.atlas import word_card_sources as src
+    from scripts.atlas import word_card_verify as verifier
+
+    sources, field, value, locator = resolver.sources, assertion["field"], assertion["value"], assertion["locator"]
+    if field == "examples":
+        try:
+            return _quoted("example_span", sources.example_span(locator), value)
+        except src.SourceAuthenticityError:
+            return _quoted("example_span", None, value)
+    if assertion["source_id"] in meanings.SOURCES:
+        found = meanings.candidates(sources, meanings.key(card["key_at_creation"]["spelling"]))[assertion["source_id"]]
+        texts = [c["text"] for c in found if c["locator"] == locator and c["snapshot"] == assertion["snapshot_id"]]
+        return _quoted("meaning_candidate.text", texts[0] if texts else None, value)
+    if assertion["source_id"] == "grac":
+        row = sources.grac_lemma(locator.removeprefix("grac:items:lemma:"))
+        return _quoted("grac.items.frq", None if row is None else str(row["frq"]), value)
+    if assertion["source_id"] in wa.SUPPLEMENTAL_SOURCES:
+        texts = ([c["text"] for c in resolver.current_candidates(card, field) if c["locator"] == locator]
+                 if field == "english_gloss" else [])
+        return _quoted("judgment_candidate.text", texts[0] if texts else None, value)
+    match = verifier.LOCATOR.match(locator)
+    if match is None:
+        return _quoted(None, None, value)
+    head, part = match.group("head"), match.group("part") or ""
+    if head.startswith("atlas0:enrichment:"):
+        record = resolver.inputs.records.get(head)
+        form = json.loads(record["raw_row"]["payload_json"])["form"] if record else None
+        return _quoted("atlas0.enrichment.form", form, value)
+    table, row_id = head.split(":")[1], int(head.split(":")[-1])
+    if head.startswith("vesum:entry:"):
+        rows = [r for r in sources.vesum_forms(card["key_at_creation"]["spelling"]) if r["entry_id"] == row_id]
+        if part.startswith("slot "):
+            wanted = set(value["tags"]) if isinstance(value, dict) else set()
+            rows, column = [r for r in rows if r["tags"] in wanted], "word_form"
+        else:
+            column = part if part in {"lemma", "pos", "source_comment", "tags"} else None
+        texts = [str(r[column]) for r in rows if column and r[column] is not None]
+        return _quoted(f"vesum.forms_all.{column}", "; ".join(dict.fromkeys(texts)) or None, value)
+    if head.startswith("ulif:ulif_forms:entry:"):
+        cited = set(value["row_ids"]) if isinstance(value, dict) else set()
+        texts = [r["form_stressed"] for r in sources.forms(row_id) or [] if r["id"] in cited]
+        return _quoted("ulif_forms.form_stressed", "; ".join(texts) or None, value)
+    columns = {"ulif_dictua_entries": "sense_gloss" if part.startswith("sense_gloss[") else part,
+               "ulif_dictua_sections": "payload_json", "puls_cefr": "level", "frazeolohichnyi": "word"}
+    row = resolver.row(table, row_id) if table in columns and head.split(":")[2] == "id" else None
+    if row is None:
+        return _quoted(None, None, value)
+    if table == "ulif_dictua_sections":
+        text = verifier.squeezed(verifier.plain_text(json.loads(row["payload_json"])["raw_html"]))
+        return _quoted("ulif_dictua_sections.payload_json#/raw_html", text, value)
+    text = row.get(columns[table])
+    return _quoted(f"{table}.{columns[table]}", None if text is None else str(text), value)
+
+
+def _selection_row(resolver, card, assertion):
+    from scripts.atlas import word_card_sources as src
+
+    if assertion["field"] == "examples":  # verify_a1 binds examples through example_span, not the Resolver.
+        try:
+            problem = None if resolver.sources.example_span(assertion["locator"]) == assertion["value"] \
+                else "value_mismatch"
+        except src.SourceAuthenticityError:
+            problem = "row_missing"
+    else:
+        problem = resolver.check(card, assertion)
+    # `exact`: the reader confirmed the asserted value against the quoted store text.
+    return {"assertion": assertion, "source": _source_quote(resolver, card, assertion),
+            "decision": {"extraction": "exact"} if problem is None else {"extraction": "unresolved", "reason": problem},
+            "missing": [{"reason": problem}] if problem in MISSING_SOURCE else []}
+
+
+def selection_packet(inputs, cards, frozen, heldout_selection, heldout_input, *, selection=None):
+    """Quote the store text behind every active assertion of the judgment and held-out cards (spec version 4).
+
+    The consumed-read ledger keeps only digests, so the text is read again from the held stores. A row that no
+    longer resolves stays visible as missing and blocks a human acceptance. Held-out rows carry the pinned card
+    versions and whether this build reproduced them.
+    """
+    from scripts.atlas import word_card_verify as verifier
+
     by_card = {card["card_id"]: card for card in cards}
     gold.require(len(by_card) == len(cards), "Duplicate human-packet card")
+    gold.require(heldout_selection["selected"] == len(heldout_input["cards"]) == 50
+                 and len(heldout_selection["versions"]) == 50
+                 and {c["card_id"] for c in heldout_input["cards"]} == set(heldout_selection["versions"])
+                 and heldout_input["selection"] == heldout_selection, "Held-out membership changed")
+    resolver = verifier.Resolver(inputs)
+
+    def rows(card):
+        return [_selection_row(resolver, card, a) for a in card["assertions"] if a["status"] == "active"]
+
+    decisions = [{"card_id": card["card_id"], "field": a["field"]}
+                 for card in cards for a in card["assertions"] if a["status"] == "active"]
     chosen, sampling = select_cards(cards, decisions, **(selection or {}))
-    gold.require(original_selection["selected"] == len(original_input["cards"]) == 50
-                 and len(original_selection["versions"]) == 50
-                 and {c["card_id"] for c in original_input["cards"]} == set(original_selection["versions"])
-                 and original_input["selection"] == original_selection, "Original50 membership changed")
-    records, receipts = {}, {}
-    links = {}
-    for assembly, sources in batches:
-        for record in sources["records"].values():
-            key = digest({field: record[field] for field in _BINDING_FIELDS})
-            if key in records:
-                gold.require(records[key]["payload"] == record["payload"], "Ambiguous captured source body")
-            records[key] = record
-        for receipt in assembly["receipts"]:
-            gold.require(receipt["receipt_id"] not in receipts or receipts[receipt["receipt_id"]] == receipt,
-                         "Ambiguous human-packet receipt")
-            receipts[receipt["receipt_id"]] = receipt
-        links.update(assembly["assertion_receipts"])
-    evidence, bodies = {}, {}
-    decision_by_id = {row["assertion_id"]: row for row in decisions}
-
-    def item(card, assertion, item_receipts, item_links):
-        assertion_id = assertion["assertion_id"]
-        decision = decision_by_id.get(assertion_id)
-        additional = {r["receipt_id"]: r for r in (decision or {}).get("additional_receipts", [])}
-        refs, unavailable = [], []
-        for rid in dict.fromkeys([*item_links.get(assertion_id, []), *additional]):
-            receipt = item_receipts.get(rid, additional.get(rid))
-            if receipt is None:
-                unavailable.append({"receipt_id": rid, "reason": "receipt_missing"})
-                continue
-            key = digest({field: receipt[field] for field in _BINDING_FIELDS})
-            record = records.get(key)
-            if record is None:
-                unavailable.append({"receipt_id": rid, "reason": "captured_body_missing"})
-                continue
-            verify_receipt(receipt, {receipt["record_key"]: record}, receipt["entry_id"], receipt["sense_key"])
-            source = canonical_source(record["source_id"], register)
-            body_id = digest(record["payload"])
-            bodies[body_id] = record["payload"]
-            source = {key: source[key] for key in ("id", "name", "role", "fields_used") if key in source} if source else None
-            value = {"receipt": receipt, "source": source,
-                     "source_role": record.get("source_role") or (source or {}).get("role"),
-                     "facet": assertion["field"], "body_sha256": body_id,
-                     "context": _payload_text(record["payload"], receipt["payload_pointer"])}
-            evidence_id = digest(value)
-            evidence[evidence_id] = value
-            refs.append(evidence_id)
-        return {"assertion": assertion, "decision": decision, "evidence": refs,
-                "missing": unavailable or ([] if refs else [{"reason": "receipt_missing"}])}
-
     judgment = []
     for card_id in chosen:
         card = by_card[card_id]
-        rows = [item(card, a, receipts, links) for a in card["assertions"] if a["field"] in CONTEXT_FIELDS]
-        judgment.append({"card_id": card_id, "card_version": card["build"]["card_version"],
-                         "card": card, "assertions": rows, "evidence_sha256": digest(rows)})
-    original = []
-    for card in original_input["cards"]:
+        assertions = rows(card)
+        judgment.append({"card_id": card_id, "card_version": card["build"]["card_version"], "card": card,
+                         "assertions": assertions, "evidence_sha256": digest(assertions)})
+    heldout = []
+    for card in heldout_input["cards"]:
         cid, version = card["card_id"], card["build"]["card_version"]
-        gold.require(original_selection["versions"].get(cid) == version, "Original50 version changed")
-        original.append({"card_id": cid, "card_version": version,
-            "current_version_matches": cid in by_card and by_card[cid]["build"]["card_version"] == version,
-            "card": card, "assertions": [item(card, a, original_input["receipts"], original_input["assertion_receipts"])
-                                          for a in card["assertions"]]})
-    return {"schema_version": "word-card-human-packet.v1", "frozen": frozen,
-            "batch_fingerprint": digest({"frozen": frozen, "cards": {c["card_id"]: digest(c) for c in cards}}),
-            "card_count": len(cards), "assertion_count": len(decisions), "sampling": sampling,
-            "judgment_cards": judgment, "original50": original, "evidence": evidence, "bodies": bodies,
-            "decision_status": "PENDING_HUMAN", "original50_status": "SEPARATE_OBLIGATION_PENDING"}
+        gold.require(heldout_selection["versions"][cid] == version, "Held-out version changed")
+        heldout.append({"card_id": cid, "card_version": version,
+                        "current_version_matches": cid in by_card and by_card[cid]["build"]["card_version"] == version,
+                        "card": card, "assertions": rows(card)})
+    return {"schema_version": "word-card-selection-human-packet.v1", "frozen": frozen,
+            "batch_fingerprint": digest(frozen), "card_count": len(cards), "sampling": sampling,
+            "judgment_cards": judgment, "heldout": heldout}
 
 
 def decision_records(packet, submission):
@@ -155,33 +213,6 @@ def decision_records(packet, submission):
                 "assertion_scope": [r["assertion"]["assertion_id"] for r in item["assertions"]],
                 "evidence_sha256": item["evidence_sha256"], **decision}})
     return records
-
-
-def audit_status(packet, ledger):
-    """Read only steward-admitted exact-version decisions from the existing ledger."""
-    selected = {row["card_id"]: row for row in packet["judgment_cards"]}
-    packet_sha = digest(packet)
-    accepted = set()
-    for row in ledger["approved_reviews"]:
-        audit = row.get("human_audit", {})
-        if audit.get("batch_fingerprint") != packet["batch_fingerprint"]:
-            continue
-        if audit.get("verdict") == "reject":
-            return "MATERIAL_FINDING_HOLDS_BATCH"
-        item = selected.get(row["card_id"])
-        if (item is None or row.get("status") != "active" or row.get("lane") != "human"
-                or row.get("card_version") != item["card_version"] or not row.get("record")
-                or audit.get("schema_version") != "word-card-human-decision.v1"
-                or audit.get("reviewer_kind") != "human" or audit.get("verdict") != "accept"
-                or not isinstance(audit.get("reason"), str) or not audit["reason"].strip()
-                or audit.get("packet_sha256") != packet_sha
-                or audit.get("evidence_sha256") != item["evidence_sha256"]
-                or audit.get("assertion_scope") != [r["assertion"]["assertion_id"] for r in item["assertions"]]):
-            return "MISSING_STALE_OR_WITHDRAWN_HUMAN_DECISION"
-        if any(r["missing"] or not r["decision"] or r["decision"]["extraction"] != "exact" for r in item["assertions"]):
-            return "MISSING_SOURCE_EVIDENCE"
-        accepted.add(row["card_id"])
-    return "HUMAN_AUDIT_ACCEPTED" if accepted == set(selected) else "PENDING_HUMAN"
 
 
 def render_packet(packet):
