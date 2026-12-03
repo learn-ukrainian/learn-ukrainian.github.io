@@ -377,16 +377,16 @@ def approve_synthetic_range(packet, monkeypatch):
     return card, approval, current
 
 
-REVIEW_FINISHED_AT = "2026-12-03T06:00:00Z"
+# Dispatcher-written task times: the freezer finishes before review tasks start, which finish before the seed.
+FREEZER_FINISHED_AT, REVIEW_STARTED_AT, REVIEW_FINISHED_AT = (
+    "2026-12-03T01:00:00Z", "2026-12-03T02:00:00Z", "2026-12-03T06:00:00Z")
 
 
 def _task_root(root, monkeypatch):
-    from lu_machinery.review import record_cf_verdict as reviews
-
-    primary = root / "engine-primary"
-    task_root = primary / "batch_state/tasks"
+    """A private task store standing in for the dispatcher's (`cert._task_root` resolves the real one)."""
+    task_root = root / "engine-tasks"
     (task_root / "logs").mkdir(parents=True, exist_ok=True)
-    monkeypatch.setattr(reviews, "_review_repository_root", lambda *_args: primary)
+    monkeypatch.setattr(cert, "_task_root", lambda: task_root)
     return task_root
 
 
@@ -398,20 +398,20 @@ def _task_record(task_root, actor, agent, output, **extra):
         "resolved_model_known": True, "returncode": 0, "error": None, "review_profile": "ukrainian",
         "agent": agent, "run_nonce": actor["run_nonce"], "model": actor["model"], "resolved_model": actor["model"],
         "result_sha256": gold.sha(output), "resolved_model_source": f"{agent}-stream-json",
-        "finished_at": REVIEW_FINISHED_AT, **extra}))
+        "started_at": REVIEW_STARTED_AT, "finished_at": REVIEW_FINISHED_AT, **extra}))
 
 
 def agy_review_task(task_root, producer, payload, lemmas, *, agent="agy"):
-    """A finished AGY review task whose transcript completes one Sources call per (step, lemma) in `lemmas`.
+    """A finished AGY review task whose transcript completes one Sources call per (step, lemma[, tool]).
 
     Engine records only: no task approval, live authority or cohort certification.
     """
     text = json.dumps(payload)
     events = [{"event": "init", "init": {"model": producer["model"]}}]
-    for step, lemma in lemmas:
+    for step, lemma, *tool in lemmas:
         events.append({"event": "step_update", "step_update": {
             "conversation_id": "ENGINE", "state": "DONE", "step_index": step, "tool_name": "call_mcp_tool",
-            "tool_info": {"parameters": {"ServerName": "sources", "ToolName": "query_sum20",
+            "tool_info": {"parameters": {"ServerName": "sources", "ToolName": (tool or ["query_sum20"])[0],
                                          "Arguments": {"word": lemma}},
                           "output": "ENGINE source capture\u0085with Unicode separators"}}})
     events.append({"event": "result", "result": {"status": "SUCCESS", "response": text}})
@@ -429,7 +429,8 @@ def _call(step):
 
 def native_inspection(root, monkeypatch, rows, frozen, selection_sha256, input_sha256, *,
                       author_model="gpt-6.1-sol", producer_agent="agy", producer_model="gemini-4-neon-high",
-                      author_id="engine-author", freezer_is_task=True):
+                      author_id="engine-author", freezer_is_task=True, freezer_frozen=None,
+                      freezer_finished_at=FREEZER_FINISHED_AT):
     """A complete AGY task-custody protocol over held-out packet rows for the real inspection adapter.
 
     Engine records only: no task approval, live authority or cohort certification.
@@ -461,8 +462,11 @@ def native_inspection(root, monkeypatch, rows, frozen, selection_sha256, input_s
             lemmas.append((step, row["card"]["key_at_creation"]["spelling"]))
         judgments["items"].append(item)
     transcript, result = agy_review_task(task_root, producer, judgments, lemmas, agent=producer_agent)
-    for actor in (author, freezer_task):
-        _task_record(task_root, actor, "codex", b"ENGINE_FIXTURE_NOT_HUMAN_APPROVAL")
+    _task_record(task_root, author, "codex", b"ENGINE_FIXTURE_NOT_HUMAN_APPROVAL")
+    # The freezer's retained result is its draw for this freeze (R4).
+    draw = {"schema_version": "a1-heldout-freeze.v1", "frozen": freezer_frozen or frozen,
+            "heldout_selection_sha256": selection_sha256, "heldout_input_sha256": input_sha256}
+    _task_record(task_root, freezer_task, "codex", json.dumps(draw).encode(), finished_at=freezer_finished_at)
     return {"schema_version": "a1-original50-inspection.v1", "frozen": frozen,
             "selection_sha256": selection_sha256, "input_sha256": input_sha256, "scope_sha256": scope,
             "authors": [author], "freezer": freezer, "producer": producer,
@@ -474,15 +478,22 @@ def native_inspection(root, monkeypatch, rows, frozen, selection_sha256, input_s
 SEATS = (("engine-seat-google", "gemini-4-neon-high"), ("engine-seat-anthropic", "claude-opus-5-5"))
 
 
-def full_review(root, monkeypatch, packet, frozen, *, seats=SEATS, verdicts=None, skip=None, forged=None):
+def full_review(root, monkeypatch, packet, frozen, *, seats=SEATS, verdicts=None, skip=None, forged=None,
+                bind_frozen=None, stress_tools=("verify_stress", "query_sum20")):
     """Both seats' finished chunk tasks over the whole review population, and the receipt that names them.
 
     A seat is (task ID, model[, agent]). `verdicts` maps (seat index, card_id) to a reject field; `skip` drops
     one (seat index, card_id) item; `forged` gives that item's first check a quote its Sources call never returned.
+    `bind_frozen` makes the chunks bind another freeze's population digest (a result reused across freezes); each
+    stress check cites one call per `stress_tools`.
     """
     from lu_machinery.review import record_cf_verdict as reviews
 
+    from scripts.atlas import word_card_human_audit as human
+
     task_root = _task_root(root, monkeypatch)
+    bound = (human.population_digest(bind_frozen, packet["judgment_cards"]) if bind_frozen
+             else packet["population_sha256"])
     rows = []
     for index, (task_id, model, *agent) in enumerate(seats):
         producer = {"task_id": task_id, "run_nonce": "c" * 32, "model": model,
@@ -493,8 +504,11 @@ def full_review(root, monkeypatch, packet, frozen, *, seats=SEATS, verdicts=None
                 continue
             checks = []
             for field in [*card["fields"], "stress"]:
-                lemmas.append((len(lemmas), card["card"]["key_at_creation"]["spelling"]))
-                checks.append({"field": field, "calls": [_call(len(lemmas) - 1)]})
+                cited = []
+                for tool in stress_tools if field == "stress" else ("query_sum20",):
+                    lemmas.append((len(lemmas), card["card"]["key_at_creation"]["spelling"], tool))
+                    cited.append(_call(len(lemmas) - 1))
+                checks.append({"field": field, "calls": cited})
             if forged == (index, card["card_id"]):
                 checks[0]["calls"][0]["quote"] = "FORGED"
             rejected = (verdicts or {}).get((index, card["card_id"]))
@@ -502,7 +516,7 @@ def full_review(root, monkeypatch, packet, frozen, *, seats=SEATS, verdicts=None
                           "verdict": "reject" if rejected else "accept", "field": rejected,
                           "reason": "ENGINE_FIXTURE_NOT_A_REVIEW", "checks": checks})
         payload = {"schema_version": "a1-full-review-judgments.v1",
-                   "population_sha256": packet["population_sha256"], "items": items}
+                   "population_sha256": bound, "items": items}
         transcript, result = agy_review_task(task_root, producer, payload, lemmas, agent=(agent or ["agy"])[0])
         rows.append({"family": producer["family"],
                      "chunks": [{"producer": producer, "transcript": transcript, "result": result}]})
@@ -530,6 +544,24 @@ def a1_complete_data(root, selection, selection_ref, *, outcomes=None, universe=
     docs["source_manifest"]["ranges"] = [row for row in ranges if row["requirement_id"] != "SRC-LEGACY123"]
     kept = {row["range_id"] for row in docs["source_manifest"]["ranges"]}
     docs["stage_evidence"]["records"] = [row for row in docs["stage_evidence"]["records"] if row["range_id"] in kept]
+    # Our captured official СУМ-20 articles: one accounted SRC-SUM20 unit per covered headword, every stage complete.
+    from tests.projects.open_model_data.test_source_completeness_manifest import STAGES
+
+    covered = sorted({record["text"] for record in selection["records"] if record["word_id"] != drop
+                      and (outcomes or {}).get(record["word_id"], "covered") == "covered"})
+    sum20_index = next(i for i, row in enumerate(docs["source_manifest"]["ranges"])
+                       if row["requirement_id"] == "SRC-SUM20")
+    sum20 = docs["source_manifest"]["ranges"][sum20_index]
+    sum20["units"] = [{"identity": {"key": text, "homonym": None, "sense": None, "path": [], "occurrence": 0},
+                       "locator": f"fixture:sum20/{index}", "sha256": source.ref["sha256"]}
+                      for index, text in enumerate(covered)]
+    source.source_index(sum20_index)
+    docs["stage_evidence"]["records"] = [row for row in docs["stage_evidence"]["records"]
+                                         if row["range_id"] != sum20["range_id"]] + [
+        {"range_id": sum20["range_id"], "identity": unit["identity"], "source_unit_sha256": unit["sha256"],
+         "field": "value", "stage": stage, "state": "verified-complete", "reason": "literal structural fixture evidence",
+         "evidence": [dict(source.ref)], "absence_evidence": None}
+        for unit in sum20["units"] for stage in STAGES]
     unit = ranges[0]["units"][0]
     members = [{"member_id": word_id, "locator": "selection:" + word_id,
                 "source_units": [{"range_id": ranges[0]["range_id"], "identity": unit["identity"]}]}
@@ -557,7 +589,7 @@ def a1_complete_data(root, selection, selection_ref, *, outcomes=None, universe=
     refs = {name: {"path": str(path), "sha256": gold.sha(path.read_bytes())} for name, path in paths.items()}
     refs["accounting_receipt"] = write(directory / "manifest-receipt.json", receipt)
     lookup = write(root / "a1-sum20-lookup.json", {"fixture": "retained upstream response"})
-    capture = write(root / "a1-sum20-capture.json", {"fixture": "captured official article"})
+    capture = {"path": str(source.raw), "sha256": source.ref["sha256"]}
     rows = []
     for record in selection["records"]:
         if record["word_id"] == drop:
@@ -799,8 +831,11 @@ class SelectionFixture:
         if review is not False:
             self.spec["full_review_receipt"] = write(self.base / "full-review.json", full_review(
                 self.base, self.monkeypatch, packet, self.spec["frozen"], **(review or {})))
+        # The steward's seed record names the pinned full review it follows (no receipt: a placeholder digest).
+        pinned = self.spec["full_review_receipt"]["sha256"] if review is not False else "0" * 64
         self.spec["audit_selection"] = {"frozen_at": "2026-12-03T00:00:00Z", "seed": "fixture-owner-seed",
-                                        "seed_issued_at": "2026-12-03T12:00:00Z", "sample_size": 30, **(owner or {})}
+                                        "seed_issued_at": "2026-12-03T12:00:00Z", "sample_size": 30,
+                                        "full_review_sha256": pinned, **(owner or {})}
         packet = self.record(record)["human_packet"]
         sample = packet["owner_sample"]
         decided = sample["card_ids"] if sample else [row["card_id"] for row in packet["judgment_cards"]]

@@ -64,7 +64,7 @@ regenerated selection is a new subject with a new build ID.
 | `complete_data_receipt` | `a1-selection-complete-data-replay.v1`: the A1-scoped complete data of § Prerequisite rules (R6), replayed by `word_card_golden_set.complete_data_a1`. |
 | `full_review_receipt` | `a1-full-review.v1`: both automated review seats over the whole review population (R5), or null with a hold. |
 | `mechanics_receipt`, `human_audit`, `removal_snapshots` | As in version 3. Mechanics binds `digest(cards)` in sorted card ID order. Mechanics independence is stricter than in version 3 (next paragraph). The human audit covers the owner's sample only. |
-| `audit_selection` | Null, or the steward's `frozen_at`, `seed`, `seed_issued_at` and `sample_size` (at least 30) for the owner's spot check. |
+| `audit_selection` | Null, or the steward's seed record for the owner's spot check: `frozen_at`, `seed`, `seed_issued_at`, `sample_size` (at least 30) and `full_review_sha256`, the pinned full-review receipt the seed follows. |
 
 **Replay.** The evaluator calls `word_card_assembly.load_inputs` with the
 pinned files and the named stores, and then `build(inputs, suppressions)`. It
@@ -124,7 +124,12 @@ author-set and producer rules (§ Prerequisite rules for the A1 batch below).
 only `google` through native AGY today. A Codex or Claude producer is refused
 with `original50_producer_route_unproven` until its reader is proven (#13652
 for Codex). The freezer must be a dispatched task
-(`original50_freezer_not_a_dispatched_task`).
+(`original50_freezer_not_a_dispatched_task`) whose retained result is its
+draw, `a1-heldout-freeze.v1` binding the frozen mapping and both held-out
+pins (`original50_freezer_draw_unbound`), and it must finish before the
+producer task starts (`original50_freezer_after_inspection`). Task records
+are read from the dispatcher's task store (`tasks_dir()`), not from the
+checkout.
 
 **Human residual audit.** The selection has 279 cards, below the 299-card
 census threshold, so the packet includes every judgment card (§ Human residual
@@ -247,8 +252,13 @@ readers. Evidence, options and seats are in
   today `select_cards` returns a census at 299 cards or fewer and otherwise
   draws 299 (§ Human residual audit). #13650 implements the draw: the seed
   must follow the freeze and the `finished_at` of every review chunk task,
-  and `audit_selection.sample_size` is at least 30. Each seat cites a
-  Sources call per audit field of the card and for stress. Until the seed
+  its record must name the pinned full-review receipt digest, and
+  `audit_selection.sample_size` is at least 30. Each chunk result binds
+  `population_sha256`, the digest of the freeze and of each population
+  card's version and quoted evidence, so results cannot move to another
+  freeze. Each seat cites a Sources call per audit field of the card; the
+  stress check cites `verify_stress` and a ULIF or СУМ-20 record call, and a
+  stress reject holds the batch like any other. Until the seed
   and both verified reviews exist, a supplied human audit holds with
   `owner_sample_not_drawn`. Only the AGY reader exists, so a real batch
   cannot get two eligible seat families until a second reader lands.
@@ -262,10 +272,15 @@ readers. Evidence, options and seats are in
   unresolved lookup, blocks the receipt; an article the site does not hold is
   recorded as absent upstream with the retained lookup. The code reads it as
   `sum20-upstream-coverage.v1` (one row per selection word: `covered` with
-  our capture, or `absent_upstream`); the clearance is
-  `word-card-complete-data.a1.v1`, reconciled by another family than the
-  assembler. The accounting runs with `--scope a1`
-  (`registry/atlas/source-completeness/manifest-contract.md`).
+  our capture, or `absent_upstream`; the lookup key is the headword, and a
+  covered capture must be a `SRC-SUM20` unit of the replayed A1 accounting
+  keyed by that headword). Reading the retained upstream response is left to
+  the reconciliation and clearance until #13642 defines its format. The
+  clearance is `word-card-complete-data.a1.v1`, reconciled by another
+  family than the assembler. The accounting runs with `--scope a1` (see the
+  `source_completeness_manifest --help` text): four inputs and no legacy
+  membership, `SRC-LEGACY123` wholly not applicable, `SRC-SUM20` kept
+  applicable. A universe receipt keeps its original bytes.
 
 **Version 3 anchor.** `original50_receipt` in a v3 spec must replay a
 `CERTIFIED` **v4** receipt instead of a v2 receipt

@@ -195,7 +195,8 @@ def _replay_accounting(refs: dict, base: Path, scope: str,
         require(receipt["inputs"][name]["sha256"] == refs[name]["sha256"], "Accounting input changed during replay")
     _, supplied = read(base / refs["accounting_receipt"]["path"], refs["accounting_receipt"]["sha256"])
     require(canonical(receipt) == canonical(supplied), "Accounting receipt replay mismatch")
-    require(receipt["scope"] == scope and receipt["status"] == "STRUCTURALLY_ACCOUNTED" and receipt["gap_count"] == 0,
+    require(receipt.get("scope", "universe") == scope and receipt["status"] == "STRUCTURALLY_ACCOUNTED"
+            and receipt["gap_count"] == 0,
             "Complete-data gate: source accounting has unresolved gaps")
     for output in receipt["outputs"]:
         raw = (base / refs["accounting_receipt"]["path"]).parent.joinpath(output["path"]).read_bytes()
@@ -232,7 +233,9 @@ def complete_data_a1(spec: dict, base: Path, selection: dict, selection_sha256: 
     """Replay the A1-scoped complete-data receipt against the pinned A1 selection (#13639 R6).
 
     The lexical universe is exactly the selection's words; every word has an official СУМ-20 upstream row that is
-    covered or absent upstream with its retained lookup. A gap or an unresolved lookup refuses the receipt.
+    covered or absent upstream with its retained lookup. A gap or an unresolved lookup refuses the receipt. A
+    covered row's capture must be a SRC-SUM20 unit of the replayed accounting keyed by that headword. Reading the
+    retained upstream response itself stays with the cross-family reconciliation and the steward's clearance (R6).
     """
     refs = spec["inputs"]
     _, receipt = _replay_accounting(refs, base, "a1")
@@ -250,9 +253,18 @@ def complete_data_a1(spec: dict, base: Path, selection: dict, selection_sha256: 
             and sorted(row["word_id"] for row in rows) == sorted(words)
             and all(row["headword"] == words[row["word_id"]] for row in rows),
             "СУМ-20 upstream coverage does not cover the pinned A1 selection")
+    _, manifest = read(base / refs["source_manifest"]["path"], refs["source_manifest"]["sha256"])
+    captured: dict[str, set[str]] = {}
+    for source_range in manifest["ranges"]:
+        if source_range["requirement_id"] == accounting.A1_REQUIRED:
+            for unit in source_range["units"]:
+                captured.setdefault(unit["identity"]["key"], set()).add(unit["sha256"])
     for row in rows:
         require(row["outcome"] in SUM20_CLEARING, "Complete-data gate: official СУМ-20 coverage has a gap or an "
                                                   "unresolved lookup")
+        require(row["lookup_key"] == row["headword"], "СУМ-20 upstream lookup key is not the headword")
+        require(row["capture"] is None or row["capture"]["sha256"] in captured.get(row["headword"], set()),
+                "Covered СУМ-20 article is not an accounted capture of this headword")
         require((row["capture"] is not None) == (row["outcome"] == "covered"),
                 "СУМ-20 coverage row must name our capture exactly when the article is covered")
         for ref in (row["lookup"], row["capture"]):

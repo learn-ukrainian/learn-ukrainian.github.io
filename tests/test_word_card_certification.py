@@ -757,6 +757,9 @@ def selection(packet, monkeypatch):
     return SelectionFixture(packet, monkeypatch)
 
 
+OTHER_FREEZE = {"implementation_sha256": "0" * 64, "rules_sha256": "0" * 64, "inputs_sha256": "0" * 64}
+
+
 def _selection_card(selection, index=0):
     cards = selection.replay()["cards"]
     return cards[sorted(cards)[index]]
@@ -854,6 +857,9 @@ def test_selection_holds_without_a_heldout_receipt(selection):
      "original50_producer_route_unproven"),
     # The freezer is a separate dispatched task whose custody binds its run nonce (R4).
     ("freezer-not-a-task", {"freezer_is_task": False}, "original50_freezer_not_a_dispatched_task"),
+    # The freezer's retained result is its draw for this freeze, made before the inspection (round-1 F3).
+    ("freezer-draw-for-another-freeze", {"freezer_frozen": OTHER_FREEZE}, "original50_freezer_draw_unbound"),
+    ("freezer-after-inspection", {"freezer_finished_at": "2026-12-03T03:00:00Z"}, "original50_freezer_after_inspection"),
 ])
 def test_selection_holds_when_the_heldout_producer_is_an_author_family_or_outside_agy(selection, fault, options,
                                                                                     detail):
@@ -976,6 +982,11 @@ def test_ledger_accepts_a_selection_batch_entry_only_with_v4_prerequisites(selec
                      "review": {"seats": (SEATS[0], ("engine-seat-sol", "gpt-6.2-sol", "codex"))}},
      "full_review_producer_route_unproven"),
     ("seat-reject", {"review": {"verdicts": {(1, "wc_000000000011"): "examples"}}}, None),
+    # A chunk the runner sealed for an earlier freeze, repackaged under this one (round-1 F4).
+    ("chunk-from-another-freeze", {"review": {"bind_frozen": OTHER_FREEZE}}, "full_review_population_changed"),
+    # The stress check must cite verify_stress and a ULIF or СУМ-20 record (round-1 F7).
+    ("stress-without-the-oracle", {"review": {"stress_tools": ("query_sum20",)}}, "full_review_stress_evidence_missing"),
+    ("stress-reject", {"review": {"verdicts": {(0, "wc_000000000005"): "stress"}}}, None),
 ])
 def test_selection_full_review_holds_or_refuses_incomplete_review(selection, fault, options, detail):
     """Defect class: an incomplete, forged or non-independent automated review admitted (#13639 R5). Two seats of
@@ -986,7 +997,7 @@ def test_selection_full_review_holds_or_refuses_incomplete_review(selection, fau
     assert result["status"] == "HELD"
     if fault == "missing":
         assert result["holds"] == ["missing_full_review_receipt", "owner_sample_not_drawn"]
-    elif fault == "seat-reject":
+    elif fault in {"seat-reject", "stress-reject"}:
         assert result["holds"] == ["MATERIAL_FINDING_HOLDS_BATCH"] and result["full_review_refusal"] is None
         reviews = result["human_packet"]["owner_sample"]["reviews"]
         assert all(len(rows) == 2 for rows in reviews.values())
@@ -996,7 +1007,7 @@ def test_selection_full_review_holds_or_refuses_incomplete_review(selection, fau
 
 
 @pytest.mark.parametrize("fault", ["seed-before-a-review-finished", "sample-below-30", "decision-outside-the-sample",
-                                   "owner-reject"])
+                                   "owner-reject", "seed-names-another-review"])
 def test_selection_owner_sample_is_seeded_after_reviews(selection, fault):
     """Defect class: owner spot check drawn early, too small, or ignored (#13639 R5): the seed must follow the
     freeze and every review chunk, the sample has at least 30 cards, the owner decides exactly the sample, and an
@@ -1005,6 +1016,11 @@ def test_selection_owner_sample_is_seeded_after_reviews(selection, fault):
         # The review chunks finished at 06:00; the seed follows the 00:00 freeze but not the reviews.
         with pytest.raises(ValueError, match="Steward seed must follow the freeze"):
             selection.prerequisites(owner={"seed_issued_at": "2026-12-03T05:00:00Z"})
+        return
+    if fault == "seed-names-another-review":
+        # The seed record must commit to the pinned full-review receipt (round-1 F6).
+        with pytest.raises(ValueError, match="Steward seed must commit to the pinned full review"):
+            selection.prerequisites(owner={"full_review_sha256": "0" * 64})
         return
     if fault == "sample-below-30":
         with pytest.raises(ValueError, match="Invalid selection certification specification"):

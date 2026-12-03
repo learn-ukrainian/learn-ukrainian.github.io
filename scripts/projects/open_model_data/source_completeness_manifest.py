@@ -806,14 +806,15 @@ def account(
     if puls is not None:
         outputs["puls-census.json"] = _bytes(_puls_census(puls, inputs, ordered, ranges))
     status = "INCOMPLETE_DIAGNOSTIC" if gaps else "STRUCTURALLY_ACCOUNTED"
-    legacy = (
+    # A universe receipt keeps its original bytes, so existing bundles still replay; only an A1 receipt names
+    # its scope, and it has no legacy obligation (it stays with #10512).
+    scoped = (
         {"legacy_member_count": members_out["legacy_membership"]["member_count"], "legacy_expected_obligation": 123}
         if scope == "universe"
-        else {}
+        else {"scope": scope}
     )
     receipt = {
         "schema_version": VERSION,
-        "scope": scope,
         "status": status,
         "inputs": inputs.bindings,
         "artifacts": inputs.artifacts,
@@ -827,7 +828,7 @@ def account(
         "required_requirement_count": 20,
         "supplied_unit_count": sum(len(r["units"]) for r in ranges.values()),
         "lexical_member_count": members_out["lexical_universe"]["member_count"],
-        **legacy,
+        **scoped,
         "programme_completeness": "UNRESOLVED",
         "external_prerequisites": [
             "source-authority edition/range/field/universe approval",
@@ -907,7 +908,7 @@ A1 selection scope (#13639 R6): --scope a1 without --legacy-membership; the
 lexical universe is the A1 selection words, SRC-LEGACY123 must be wholly not
 applicable (it stays with #10512) and SRC-SUM20 must stay applicable.
 Outputs: SRC-*.json ordered manifests, members.json, manifest-receipt.json last
-(its "scope" names universe or a1).
+(an A1 receipt carries "scope": "a1" and no legacy counts).
 With --atlas-manifest, also atlas-census.json (atlas-census.v1); with --puls-entries,
 also puls-census.json (puls-census.v1, adds per-level counts): ordered entries,
 exact-key observations for all 20 sources, input/matrix/contract hashes. Unknown

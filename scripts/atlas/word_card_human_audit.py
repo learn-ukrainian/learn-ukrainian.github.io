@@ -86,11 +86,13 @@ def select_cards(cards, decisions, *, frozen_at=None, seed=None, seed_issued_at=
         "seed_issued_at": seed_issued_at}
 
 
-def owner_sample(packet, reviews, *, frozen_at, seed, seed_issued_at, sample_size, reviews_finished_at):
+def owner_sample(packet, reviews, *, frozen_at, seed, seed_issued_at, sample_size, reviews_finished_at,
+                 full_review_sha256):
     """The owner's spot check over a v4 population (#13639 R5); returns the packet with `owner_sample` set.
 
     A uniform draw of `sample_size` (at least 30) cards without replacement, seeded by the steward after the freeze
-    and after every automated review task finished, then extra cards until each audit field present in the
+    and after every automated review task finished (and committed to the pinned review receipt,
+    `full_review_sha256`), then extra cards until each audit field present in the
     population appears on at least two sampled cards. `reviews` holds each seat's verdict per card; the sampled
     cards carry them so the owner sees what both seats decided.
     """
@@ -111,6 +113,7 @@ def owner_sample(packet, reviews, *, frozen_at, seed, seed_issued_at, sample_siz
               "random_count": len(drawn), "field_extras": sorted(chosen - drawn),
               "seed_sha256": hashlib.sha256(seed.encode()).hexdigest(), "frozen_at": frozen_at,
               "seed_issued_at": seed_issued_at, "reviews_finished_at": reviews_finished_at,
+              "full_review_sha256": full_review_sha256,
               "card_ids": sorted(chosen), "reviews": {card: reviews[card] for card in sorted(chosen)}}
     return {**packet, "owner_sample": sample}
 
@@ -247,13 +250,18 @@ def selection_packet(inputs, cards, frozen, heldout_selection, heldout_input):
     return {"schema_version": SELECTION_PACKET, "frozen": frozen,
             "batch_fingerprint": digest(frozen), "card_count": len(cards),
             "sampling": {"method": "population", "population": len(judgment)},
-            "population_sha256": population_digest(judgment), "judgment_cards": judgment, "heldout": heldout,
+            "population_sha256": population_digest(frozen, judgment), "judgment_cards": judgment, "heldout": heldout,
             "owner_sample": None}
 
 
-def population_digest(judgment_cards):
-    """What both review seats bind: the exact card versions of the whole review population, in card order."""
-    return digest([{"card_id": row["card_id"], "card_version": row["card_version"]} for row in judgment_cards])
+def population_digest(frozen, judgment_cards):
+    """What both review seats bind: the freeze, and each population card's exact version and quoted evidence.
+
+    Card versions exclude the build block, so the freeze is bound separately; a rebuild that keeps every card
+    version still changes this digest.
+    """
+    return digest({"frozen": frozen, "cards": [{"card_id": row["card_id"], "card_version": row["card_version"],
+                                                "evidence_sha256": row["evidence_sha256"]} for row in judgment_cards]})
 
 
 def decision_records(packet, submission):
