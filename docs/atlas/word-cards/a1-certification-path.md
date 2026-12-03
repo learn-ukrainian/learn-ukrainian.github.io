@@ -399,7 +399,12 @@ anchor.
    `build`, then `verify_a1` (`word_card_assembly.py:430,2077,2463`), checks
    `build_id`, `assembly_sha256` and the selection denominator, and shares
    v3's mechanics, complete-data and human-audit code
-   (`word_card_certification.py:942-973`). Do not copy that code.
+   (`word_card_certification.py:942-973`). Do not copy that code. The shared
+   mechanics check must also reject an accepting actor whose ID or family
+   matches any held-out inspection author the adapter returns
+   (`word_card_certification.py:673`), as v2 does
+   (`word_card_certification.py:828-838`). Without authenticated inspection
+   authors it holds with `mechanics_independent_acceptance_unbound`.
 2. Add a batch-qualified snapshot check for the eight `selection:` bindings
    and the empty overlay, sharing `_check_range_snapshots`
    (`word_card_certification.py:880-903`).
@@ -438,6 +443,7 @@ fixtures and a fake `load_inputs`/`build` seam, never the live stores.
 | v4 refuses when a selected record has no card, or a card has no selected record | Denominator loss |
 | v4 holds with `missing_heldout_receipt` when `heldout_receipt` is null, and with `heldout_refused:…` for a producer from an author family or outside AGY | Self-review or unqualified Ukrainian review |
 | v4 holds when one `selection:` snapshot binding is missing or changed | Stale source authority |
+| v4 refuses mechanics accepted by a held-out inspection author or that author's family, and holds when no inspection authors are authenticated | Self-accepted mechanics |
 | Export refuses a selection card without an active batch entry, and one whose digest is not in the replayed v4 receipt | Borrowed or unapproved certification |
 | Export refuses a slice-cohort (`a1-slice*-v1`) card after v2 is deleted | Retired route still admitting |
 | v3 refuses a v2 receipt as its A1 anchor | Stale anchor version |

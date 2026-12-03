@@ -65,7 +65,7 @@ regenerated selection is a new subject with a new build ID.
 | `author` | Actor and family of the selection-builder author, authenticated by the steward. |
 | `heldout_selection`, `heldout_input` | Steward-pinned references to the held-out membership and its exact card versions. They replace the slice-cohort constants `ORIGINAL50_SELECTION_SHA256` and `ORIGINAL50_INPUT_SHA256` (`word_card_certification.py:517-518,521-526`). |
 | `heldout_receipt` | Native `a1-original50-inspection.v1` over the held-out cards of this build, or null with a hold. |
-| `complete_data_receipt`, `mechanics_receipt`, `human_audit`, `removal_snapshots`, `audit_selection` | As in version 3. Mechanics binds `digest(cards)` in sorted card ID order. |
+| `complete_data_receipt`, `mechanics_receipt`, `human_audit`, `removal_snapshots`, `audit_selection` | As in version 3. Mechanics binds `digest(cards)` in sorted card ID order. Mechanics independence is stricter than in version 3 (next paragraph). |
 
 **Replay.** The evaluator calls `word_card_assembly.load_inputs` with the
 pinned files and the named stores, and then `build(inputs, suppressions)`. It
@@ -77,6 +77,16 @@ selection: each selected record has exactly one card, and each held record
 keeps its reason. A card the replay does not produce has no certification.
 The replay time per run has not been measured. The follow-up must measure it,
 because export replays the receipt once per run.
+
+**Mechanics independence.** The accepting actor must differ in ID and family
+from the spec author, the complete-data assembler and every author of the
+held-out inspection. Version 3 checks only the first two
+(`word_card_certification.py:951-965`). Version 2 also checks the inspection
+authors that the adapter returns (`word_card_certification.py:673,828-838`),
+and version 4 keeps that check. When the held-out receipt is null or refused,
+no inspection authors are authenticated, so mechanics holds with
+`mechanics_independent_acceptance_unbound`, as in version 2
+(`word_card_certification.py:833-834`).
 
 **Snapshot authority.** Use the ledger's `snapshot_bindings` with
 batch-qualified names. The values are the card `build.inputs` digests the
@@ -126,7 +136,8 @@ the whole build.
 `heldout_refused:<exception type>`, `selection_prerequisites_not_steward_admitted`,
 `current_selection_snapshot_authority_missing`,
 `current_selection_snapshot_changed`, `current_removal_authority_missing`,
-`selection_overlay_replay_unsupported` and `MATERIAL_FINDING_HOLDS_BATCH`.
+`selection_overlay_replay_unsupported`, `mechanics_independent_acceptance_unbound`
+and `MATERIAL_FINDING_HOLDS_BATCH`.
 A changed build, a failed `verify_a1` or a broken denominator raises; it never
 produces a receipt.
 
