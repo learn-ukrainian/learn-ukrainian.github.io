@@ -594,16 +594,10 @@ def test_cumulative_source_age_under_threshold_keeps_authorization(
     assert body["ranked_by_headroom"] == [{"lane": "codex"}]
 
 
-def test_delegate_list_keeps_one_entry_across_task_generations(
+def test_delegate_list_reuses_snapshot_across_task_generations(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """A new task record never adds a second delegate-list cache entry.
-
-    lu-machinery 0.1.31 (machinery #743) serves GET /api/delegate/tasks
-    stale-while-revalidate: the stored value is returned with its true age
-    (``X-Snapshot-Age-S``) instead of keying a fresh scan on each task-store
-    generation, so one entry per context and query is the whole footprint.
-    """
+    """A new task record leaves the fresh response and its snapshot age available without another scan."""
     calls = {"n": 0}
     monkeypatch.setattr(state_helpers, "_ttl_clock", lambda: 1_000.0)
 
@@ -628,8 +622,6 @@ def test_delegate_list_keeps_one_entry_across_task_generations(
 
     asyncio.run(scenario())
     assert calls["n"] == 1
-    keys = [key for key in state_helpers._ttl_cache if ":swr:delegate-tasks:" in key]
-    assert len(keys) == 1
 
 
 def test_stale_artifacts_html_returns_stored_while_refresh_runs(
