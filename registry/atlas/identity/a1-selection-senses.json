@@ -12,6 +12,9 @@
     "wc_02jam7k0br5x": [
       {"sense_id":"ws_r5jag13jmg5m","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:28924 [article_text:5:867]","snapshot_id":"sum20-mirror-article@sha256:97e80b43fcb9aa75a2caf0571564d4902fad6f7ae084762c33f6e9c65734ff28","row_sha256":"97e80b43fcb9aa75a2caf0571564d4902fad6f7ae084762c33f6e9c65734ff28","state":"unsplit"}
     ],
+    "wc_08svjhdbe0fq": [
+      {"sense_id":"ws_gr991bd1vesx","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:161765 [article_text:3:10258]","snapshot_id":"sum20-mirror-article@sha256:4183f2716c1b562346de394b45459d8866cf06c9506e682719e29ff7b4f54b56","row_sha256":"4183f2716c1b562346de394b45459d8866cf06c9506e682719e29ff7b4f54b56","state":"unsplit"}
+    ],
     "wc_0jj7h4yc4ybb": [
       {"sense_id":"ws_bvsdw4r2jz56","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:112311 [article_text:6:1518]","snapshot_id":"sum20-mirror-article@sha256:d30e9e5d478702b90ad1e7032ae93549ad712531f1bec3c49ad22a6f2090940e","row_sha256":"d30e9e5d478702b90ad1e7032ae93549ad712531f1bec3c49ad22a6f2090940e","state":"unsplit"}
     ],
@@ -179,6 +182,9 @@
     ],
     "wc_cnpwkwp3yqdk": [
       {"sense_id":"ws_m9jjby6qzqyz","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:5816 [article_text:4:724]","snapshot_id":"sum20-mirror-article@sha256:e5400ce9b0e99eabf494d5fe9d416a7418ec1a9f3b1bb149643d5df75b9c0466","row_sha256":"e5400ce9b0e99eabf494d5fe9d416a7418ec1a9f3b1bb149643d5df75b9c0466","state":"unsplit"}
+    ],
+    "wc_da7t5vpprjw3": [
+      {"sense_id":"ws_00avffptwpe4","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:162703 [article_text:5:1629]","snapshot_id":"sum20-mirror-article@sha256:9d6f91ecb577e5449aae051b5a07b38cff0bb49d72e14fe6e5df6daa3df9753d","row_sha256":"9d6f91ecb577e5449aae051b5a07b38cff0bb49d72e14fe6e5df6daa3df9753d","state":"unsplit"}
     ],
     "wc_drbm1k1rjqvn": [
       {"sense_id":"ws_6ry7sjfnnxt3","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:164676 [article_text:5:555]","snapshot_id":"sum20-mirror-article@sha256:5697677c6f852951e63aae0bd6090f67c2dda558c5e72d40465a21b4a44f9da7","row_sha256":"5697677c6f852951e63aae0bd6090f67c2dda558c5e72d40465a21b4a44f9da7","state":"unsplit"}

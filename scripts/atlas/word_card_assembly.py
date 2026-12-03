@@ -60,12 +60,14 @@ from scripts.atlas.word_card_resolver import CONF_ORDER, _project, _recompute, a
 from scripts.lexicon import ulif_raw_cache
 
 ASSEMBLER_VERSION = "pilot-assembly-v9"
-A1_ASSEMBLER_VERSION = "a1-selection-assembly.v1"
+A1_ASSEMBLER_VERSION = "a1-selection-assembly.v2"
+# Registry mappings track the sense allocation rule, independently of assembly replay rules.
+A1_SENSE_MAP_VERSION = "a1-selection-assembly.v1"
 A1_SELECTION_VERSION = "atlas-a1-selection.v1"
 A1_SELECTION_SHA256 = "a74d6d4b07016c0bc8122c722f00c9f37cf0c1246ad774c52320da3c1f86d4eb"
 A1_SENSE_COMPANION = Path("registry/atlas/identity/a1-selection-senses.json")
 A1_SENSE_ALLOCATION_VERSION = "atlas-a1-selection-senses.v1"
-A1_SENSE_ALLOCATION_SHA256 = "325496cfc036cf1be039273451e00ab03932202fca9b1c897d7b08b47af42aef"
+A1_SENSE_ALLOCATION_SHA256 = "1d16a78cdb0cc79891825f1d3778b554fca157724616ff15996121d3e682fab9"
 # Build holds that `mint-a1-senses` resolves with one appended `unsplit` holding sense (inventory status, reason).
 A1_MINTABLE_HOLDS = frozenset({("held", "sense_allocation_missing"),
                                ("existing", "existing_inventory_holding_sense_unallocated")})
@@ -1347,9 +1349,9 @@ def a1_sense_inventory(inputs: Inputs, entry: dict, builder: Builder, ledger: Le
                        meaning: dict | None = None) -> dict:
     """Check proposed sense witnesses against the companion before offering their IDs to a judgment.
 
-    The sense source order is ULIF, then СУМ-20 (official, then its mirror), then ВТС. A card with checked ULIF
-    sense units, or whose existing inventory was seeded from ULIF, keeps ULIF. Otherwise the first bound modern
-    dictionary partition carries the card's definitions on its allocated `unsplit` holding sense.
+    The sense source order is ULIF, then СУМ-20 (official, then its mirror), then ВТС. Earlier ULIF seeds keep
+    priority unless every seed is explicitly unaligned and the checked entry yields no structured sense units.
+    Then the first bound modern dictionary partition can supply definitions on a separate `unsplit` holding sense.
     """
     card_id = entry["card_id"]
     events = inputs.sense_events
@@ -1359,10 +1361,15 @@ def a1_sense_inventory(inputs: Inputs, entry: dict, builder: Builder, ledger: Le
              if "row_sha256" in events[sense["sense_id"]] and events[sense["sense_id"]]["source_id"] == "ulif"]
     existing = [s for s in entry["senses"] if s not in holding and s not in added]
     witnesses, reason = a1_source_senses(candidate, entry["card_kind"] == "proper_name") if candidate else ([], reason)
-    if not added and any(a1_ulif_seeded(events[s["sense_id"]]) for s in existing):
-        need(not holding, "A1 holding sense allocated to a ULIF-seeded card")
-        a1_definition_held(ledger, card_id, "ulif_seeded_inventory", meaning)
-        return {"status": "existing", "source": "ulif"}
+    ulif_seeds = [events[s["sense_id"]] for s in existing if a1_ulif_seeded(events[s["sense_id"]])]
+    if not added and ulif_seeds:
+        unaligned = all(event.get("basis") == "unaligned source unit; no structured seed"
+                        and "literal_gloss_unit" in event and event["literal_gloss_unit"] is None
+                        for event in ulif_seeds)
+        if candidate is None or witnesses or not unaligned:
+            need(not holding, "A1 holding sense allocated to a ULIF-seeded card")
+            a1_definition_held(ledger, card_id, "ulif_seeded_inventory", meaning)
+            return {"status": "existing", "source": "ulif"}
     if not added and not existing and witnesses:
         need(not holding, "A1 holding sense allocated to a card with checked ULIF senses")
         reason = "sense_allocation_missing"
@@ -1967,7 +1974,7 @@ def card_json(inputs: Inputs, entry: dict, builder: Builder, match: dict):
             version = event.get("rules_version", "")
         else:
             source_id, source_unit = event["source_id"], event["source_sense_key"]
-            version = A1_ASSEMBLER_VERSION
+            version = A1_SENSE_MAP_VERSION
         smap = [{"source_id": source_id, "source_sense_key": source_unit, "mapped_by": "registry:" + version}]
         row = {"sense_id": sense["sense_id"], "order": sense["order"], "state": sense["state"], "merged_into": None,
                "sense_map": smap, "fields": {}}
@@ -2982,9 +2989,9 @@ Related: #8981 (pilot), #12658 and #10512 (word-card scale and completeness).
                                  if store == "sources" else f"{store} database (default: the primary store)")
     command = commands.add_parser(
         "mint-a1-senses", help="append unsplit holding senses for A1 cards whose sense source is СУМ-20 or ВТС",
-        description="Append one opaque unsplit holding sense per previously unsensed A1 card the build holds with "
-                    "sense_allocation_missing to the sense companion (append only), then print the minted rows and "
-                    "the new companion digest for A1_SENSE_ALLOCATION_SHA256.")
+        description="Append one opaque unsplit holding sense per A1 card with a bound СУМ-20 or ВТС partition and "
+                    "a sense_allocation_missing or existing_inventory_holding_sense_unallocated hold. Print the "
+                    "minted rows and the new companion digest for A1_SENSE_ALLOCATION_SHA256.")
     command.add_argument("--manifest", type=Path, required=True, help=f"Reviewed {A1_SELECTION_VERSION} JSON")
     command.add_argument("--registry", type=Path, required=True, help="Base v1 identity registry JSON")
     command.add_argument("--register", type=Path, required=True, help="Source permissions register YAML")

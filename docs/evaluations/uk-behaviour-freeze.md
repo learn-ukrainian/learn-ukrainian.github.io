@@ -27,6 +27,9 @@ to the `lu-machinery` release, whose wheel digest is pinned in `uv.lock`.
 The runtime seal in G4 must still identify the rules and settings used for an
 actual run. G2 still requires the retained qualification evidence.
 
+The #13664 refresh uses the assembler and this specification from that
+change. The other asset pins use the bytes at `observed_base_sha`.
+
 ## Production families and denominators
 
 An item is one complete production request, never one model claim or tool call.

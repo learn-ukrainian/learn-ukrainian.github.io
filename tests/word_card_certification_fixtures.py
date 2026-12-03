@@ -354,7 +354,7 @@ def approve_synthetic_range(packet, monkeypatch):
     })
     a1_spec = write(root / "fixture-a1-spec.json", {"schema_version": cert.SELECTION_SPEC_VERSION})
     a1_receipt = {"schema_version": cert.SELECTION_RECEIPT_VERSION, "spec": a1_spec, "status": "CERTIFIED",
-                  "frozen": frozen, "build_id": "a1-selection-assembly.v1@sha256:" + "a" * 64, "case_count": 1,
+                  "frozen": frozen, "build_id": cert.SELECTION_BUILD_VERSION + "@sha256:" + "a" * 64, "case_count": 1,
                   "selection_count": 1, "held_count": 0, "human_packet": None, "heldout_refusal": None,
                   "full_review_refusal": None,
                   "holds": [], "cards": {}}

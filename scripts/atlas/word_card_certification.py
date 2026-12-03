@@ -82,10 +82,10 @@ RANGE_SPEC_VERSION = "word-card-certification-spec.v3"
 RANGE_RECEIPT_VERSION = "word-card-certification-receipt.v3"
 RANGE_BUILD_ID = {"type": "string", "pattern": r"^word-card-range\.v1@sha256:[0-9a-f]{64}$"}
 # The A1 selection build (`word_card_assembly.A1_ASSEMBLER_VERSION`), certified as one batch.
-SELECTION_BUILD_VERSION = "a1-selection-assembly.v1"
+SELECTION_BUILD_VERSION = "a1-selection-assembly.v2"
 SELECTION_SPEC_VERSION = "word-card-certification-spec.v4"
 SELECTION_RECEIPT_VERSION = "word-card-certification-receipt.v4"
-SELECTION_BUILD_ID = {"type": "string", "pattern": r"^a1-selection-assembly\.v1@sha256:[0-9a-f]{64}$"}
+SELECTION_BUILD_ID = {"type": "string", "pattern": r"^a1-selection-assembly\.v2@sha256:[0-9a-f]{64}$"}
 BATCH_RECEIPTS = {RANGE_BUILD_VERSION: RANGE_RECEIPT_VERSION, SELECTION_BUILD_VERSION: SELECTION_RECEIPT_VERSION}
 
 

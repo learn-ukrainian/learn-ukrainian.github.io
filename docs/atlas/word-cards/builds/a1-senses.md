@@ -10,13 +10,17 @@ Inputs: product base `d12f80e9c4`, Sources generation `f08e0c616bf2`
 
 ## Rule
 
-1. **ULIF.** A card whose checked ULIF entry has structured sense units keeps
-   them as active senses with `sense_label` assertions (unchanged), and so does
-   a card whose existing inventory was seeded from ULIF.
-2. **СУМ-20, its slovnyk.me mirror, then ВТС.** Otherwise the build asks
-   `a1_card_projection.card_values` for `definition_uk` values. Its partition
-   reader and correspondence rules are unchanged: a source-local homonym
-   section is used only when it binds to the card's VESUM/ULIF identity. The
+1. **ULIF.** Checked ULIF sense units have priority. Earlier ULIF-seeded senses
+   also keep priority unless the build adds no ULIF sense units, every earlier
+   ULIF seed records a null `literal_gloss_unit` and the basis
+   `unaligned source unit; no structured seed`, and the checked ULIF entry
+   produces no structured sense witness. A card meeting all of these conditions
+   can use a bound modern dictionary partition under rule 2 (#13664).
+2. **СУМ-20, its slovnyk.me mirror, then ВТС.** The build probes
+   `a1_card_projection.card_values` for `definition_uk` values before choosing
+   the sense inventory. It uses those values when ULIF does not keep priority.
+   A source-local homonym section qualifies only when it binds to the card's
+   VESUM/ULIF identity. The
    first source that binds supplies the card's definitions, each with its exact
    source span. Values must fall inside exactly one bound partition of one row,
    otherwise that source is held (`source_partitions_not_unique`). A partition
@@ -66,13 +70,20 @@ and ВТС 31 (companion digest
 second mint added 47 holding senses to the 47 cards with earlier senses:
 СУМ-20 mirror 29 and ВТС 18. Of those cards, 46 had one earlier active sense
 and `бачити` had two. The new companion digest is
-`325496cfc036cf1be039273451e00ab03932202fca9b1c897d7b08b47af42aef`, and
-`A1_SENSE_ALLOCATION_SHA256` now pins it.
+`325496cfc036cf1be039273451e00ab03932202fca9b1c897d7b08b47af42aef`.
 
-Both mints only append to `registry/atlas/identity/a1-selection-senses.json`.
-The second added 141 lines and removed none. Each new ID is checked against
+The third mint (#13664) adds one mirror-local holding sense each to якщо and
+ще. Their ULIF entries replay without structured sense units. The new
+definitions are on the two appended senses. The previously selected examples
+still belong to the existing ВТС senses, and the holding senses are excluded
+from meaning practice. The companion digest is
+`1d16a78cdb0cc79891825f1d3778b554fca157724616ff15996121d3e682fab9`.
+
+Each mint appends to `registry/atlas/identity/a1-selection-senses.json`.
+Each new ID is checked against
 every card, sense, source-record and event ID in the effective identity
-registry and the companion. Running the command again mints nothing.
+registry and the companion. `A1_SENSE_ALLOCATION_SHA256` pins the current
+companion. Running the command again mints nothing.
 
 ## Result over the 279 selected cards
 
@@ -80,9 +91,9 @@ registry and the companion. Running the command again mints nothing.
 | --- | ---: |
 | ULIF (`sense_label`) | 4 |
 | СУМ-20 official (`definition_uk`) | 1 |
-| СУМ-20 mirror (`definition_uk`) | 108 |
+| СУМ-20 mirror (`definition_uk`) | 110 |
 | ВТС (`definition_uk`) | 49 |
-| **Total cited** | **162** |
+| **Total cited** | **164** |
 
 | Specific hold | Count |
 | --- | ---: |
@@ -91,9 +102,9 @@ registry and the companion. Running the command again mints nothing.
 | `ulif_proper_name_kind_unbound` (personal names) | 10 |
 | `modern_source_unbound` (existing inventory, no source binds) | 9 |
 | `ulif_entry_absent` (no modern source binds) | 4 |
-| `ulif_seeded_inventory` (existing ULIF-seeded senses) | 3 |
+| `ulif_seeded_inventory` (structured ULIF seed) | 1 |
 | `ulif_label_held` (`ulif_source_label_case_error`) | 1 |
-| **Total held** | **117** |
+| **Total held** | **115** |
 
 The modern-source reasons for the held cards (one card can list several) are
 as follows. СУМ-20 official: `capture_absent` 113. Mirror: `capture_absent` 42,
@@ -212,14 +223,26 @@ These commands are run with the pinned inputs above (see
 .venv/bin/python -m scripts.atlas.word_card_assembly build \
   --manifest registry/atlas/a1/selection.json \
   --registry registry/atlas/identity/registry.json \
-  --register docs/sources/permissions-register.yaml --output "$TMPDIR/a1-build"
+  --register docs/sources/permissions-register.yaml \
+  --judgments registry/atlas/judgments/a1.json --output "$TMPDIR/a1-build"
 .venv/bin/python -m scripts.atlas.word_card_assembly verify \
   --manifest registry/atlas/a1/selection.json \
   --registry registry/atlas/identity/registry.json \
-  --register docs/sources/permissions-register.yaml --output "$TMPDIR/a1-build"
+  --register docs/sources/permissions-register.yaml \
+  --judgments registry/atlas/judgments/a1.json --output "$TMPDIR/a1-build"
 ```
 
-The build produces 279 cards and 6,568 assertions with build id
+The #13664 build with committed judgments produces 279 cards and 6,860
+assertions under
+`a1-selection-assembly.v2@sha256:7ee56df5b96067bfa76d983c8714f3c877c490fb8a6342ebc8669c89d0d2e78a`.
+The same judged inputs on the #13660 baseline produced 6,852 assertions.
+The eight new assertions are one definition span from mirror row 162703
+for якщо and seven from row 161765 for ще. The verifier re-read all 6,860
+locators and matched all 279 rebuilt cards and their build records to the
+written output. The other 277 cards match the baseline apart from the
+build block and the version in `identity.decided_by`.
+
+The #13660 baseline without judgments produced 279 cards and 6,568 assertions with build ID
 `a1-selection-assembly.v1@sha256:a1e7175a2979dd8568d0b8d8d7571df1d179b9aea56155883cfa157f22bfac20`.
 `verify` passes. It re-reads all 6,568 locators with 0 errors, rebuilds the
 cards and finds them byte-identical to the written output. Two separate builds
@@ -255,14 +278,14 @@ earlier senses and assertions and gains one holding sense with 117
 
 ## Remaining holds
 
-All 117 holds come from the sources or from the ULIF-first rule; none waits
-for an allocation:
+All 115 holds come from the sources or from the ULIF-first rule.
 
 - **113 cards: no modern dictionary section binds fully** in this generation.
   These are `ulif_structured_sense_absent` 66, `ulif_identity_unresolved` 24,
   `ulif_proper_name_kind_unbound` 10, `modern_source_unbound` 9 and
   `ulif_entry_absent` 4. Their per-source reasons are listed above.
-- **3 cards keep their earlier ULIF-seeded senses** (`ulif_seeded_inventory`:
-  ще, якщо, Україна). ULIF ranks first, so no later source is consulted.
+- **Україна keeps its ULIF-seeded inventory** (`ulif_seeded_inventory`).
+  Its ULIF entry yields a structured proper-name label. The assembler probes
+  later sources and keeps the ULIF disposition.
 - **1 card has its ULIF label held** (`ulif_label_held`: Київ,
   `ulif_source_label_case_error`).

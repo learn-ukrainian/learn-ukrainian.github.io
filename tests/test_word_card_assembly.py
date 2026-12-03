@@ -902,6 +902,59 @@ def test_a1_vts_meaning_attaches_a_uniquely_bindable_section(vts_inputs, monkeyp
         "vts_busel_slovnyk_me:slovnyk_me_entries:id:1018 [full_text:5:64]"]
 
 
+@pytest.mark.parametrize(("gloss", "second_seed", "eligible"), [
+    ("", {}, True),
+    ("", {"literal_gloss_unit": "sense_gloss[0]"}, False),
+    ("", {"literal_gloss_unit": None}, False),
+    ("", {"basis": "unaligned source unit; no structured seed"}, False),
+    ("(fixture label)", {}, False),
+    (None, {}, False),
+])
+def test_a1_unstructured_ulif_seed_allows_a_source_local_holding_sense(
+    vts_inputs, monkeypatch, gloss, second_seed, eligible,
+):
+    """Unaligned ULIF seeds can hide cited definitions, while structured or unverified seeds must keep priority."""
+    meaning = a1_meaning_with(monkeypatch, vts_inputs, "вона", "займенник", f"вона{A}")
+    prior_id, other_id, holding_id = (opaque("ws", i) for i in (1, 2, 3))
+    entry = {"card_id": opaque("wc", 1), "card_kind": "lexeme",
+             "senses": [{"sense_id": prior_id, "order": 1, "state": "unsplit"}]}
+    vts_inputs.sense_events = {
+        prior_id: {"source_unit": "ulif:entry:1#unsplit", "literal_gloss_unit": None,
+                   "basis": "unaligned source unit; no structured seed"},
+    }
+    if second_seed:
+        entry["senses"].append({"sense_id": other_id, "order": 2, "state": "active"})
+        vts_inputs.sense_events[other_id] = {"source_unit": "ulif:entry:1#sense", **second_seed}
+    candidate = None if gloss is None else {
+        "row": {"id": 1, "sense_gloss": gloss}, "raw": {"paradigm": "fixture"},
+    }
+    builder = wa.Builder({meaning["source"]: {"appears_in": ["internal"]}}, 1)
+    ledger = wa.Ledger()
+    card_id = entry["card_id"]
+    ledger.start(card_id, "W-fixture")
+
+    def inventory():
+        return wa.a1_sense_inventory(vts_inputs, entry, builder, ledger, candidate, None, meaning)
+
+    before_mint = inventory()
+    assert not builder.assertions
+    if not eligible:
+        assert before_mint == {"status": "existing", "source": "ulif"}
+        assert ledger.cards[card_id]["fields"]["definition_uk"]["reason"] == "ulif_seeded_inventory"
+        return
+
+    assert before_mint.get("reason") == "existing_inventory_holding_sense_unallocated"
+    entry["senses"].append({"sense_id": holding_id, "order": 2, "state": "unsplit"})
+    vts_inputs.sense_events[holding_id] = meaning["witness"]
+    assert inventory()["source"] == "vts_busel_slovnyk_me"
+    (assertion,) = builder.assertions.values()
+    assert assertion["subject"] == {"kind": "sense", "id": holding_id}
+    assert assertion["locator"] == "vts_busel_slovnyk_me:slovnyk_me_entries:id:1018 [full_text:65:497]"
+    assert assertion["value"] == VTS_VONA[65:497]
+    assert assertion["mapping"]["confidence"] == "unresolved" and assertion["mapping"]["ambiguous"] is True
+    assert wa.a1_active_senses(entry) == []
+
+
 @pytest.mark.parametrize(("lemma", "label", "head", "aspect", "reason"), [
     # Same POS and aspect in both sections; the card's ULIF head prints no stress to choose between them.
     ("дякувати", "дієслово недоконаного виду", "дякувати", "imperf", "unbound_partition"),
