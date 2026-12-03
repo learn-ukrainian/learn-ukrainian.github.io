@@ -50,9 +50,10 @@ planned and cites this decision. Its parts move as follows:
 3. The selection is the current A1 subject. It pins the lesson word store
    (`word_store` in the selection). The slices come from the older 2,144-row
    inventory.
-4. A freeze needs every `scripts/atlas/*.py` file to stop changing, because
-   all of them are in the implementation fingerprint
-   (`word_card_certification.py:38`). The held-out review needs AGY capacity.
+4. A freeze needs every module in the replay import closure to stop
+   changing. That closure includes the builder and the certifier, and versions
+   2–4 hash it (`word_card_certification.py:86-143,182-183`). The held-out
+   review needs AGY capacity.
    Both are scarce, so they should go to the cards the curriculum ships, once.
 
 **Cohort cards outside the selection.** 172 of the 236 cohort card IDs are not
@@ -297,7 +298,9 @@ version 2.
 
 Under version 4, G2, G3, G8, G9 and G12 are replaced by the follow-up card
 and the held-out inspection of the selection build. G1, G4–G7, G10, G11 and
-G13 still apply.
+G13 still apply. For G13, versions 2–4 hash the replay import closure, not
+every `scripts/atlas/*.py` file. That file list is the v1 fingerprint
+(`word_card_certification.py:36-38`).
 
 Searched with `gh issue list --state open --search` for: word card
 certification, original50, word-card-v1 A1, identity allocation A1 cards,
@@ -387,6 +390,7 @@ the slice export route are deleted. Version 3 takes a v4 receipt as its A1
 anchor.
 
 **Owned paths.** `scripts/atlas/word_card_certification.py`,
+`scripts/atlas/word_card_human_audit.py`,
 `tests/test_word_card_certification.py`,
 `tests/word_card_certification_fixtures.py`,
 `docs/atlas/word-cards/certification-spec.md` (status lines only).
@@ -405,31 +409,59 @@ anchor.
    (`word_card_certification.py:673`), as v2 does
    (`word_card_certification.py:828-838`). Without authenticated inspection
    authors it holds with `mechanics_independent_acceptance_unbound`.
-2. Add a batch-qualified snapshot check for the eight `selection:` bindings
-   and the empty overlay, sharing `_check_range_snapshots`
-   (`word_card_certification.py:880-903`).
-3. Rebind the held-out adapter: the scope check takes the spec's
+   `assembly_sha256` uses the exact envelope in the spec, over
+   `output_payload` (`word_card_assembly.py:2410-2425`).
+2. Add a batch-qualified snapshot check for the six `selection:` bindings
+   (including `identity_registry`, the effective-registry digest) plus
+   `O/overlay` and `O/suppressions`, with the empty overlay, sharing
+   `_check_range_snapshots` (`word_card_certification.py:880-903`).
+3. Add the v4 packet builder to `word_card_human_audit.py`. It re-reads
+   each active assertion's source through the same `word_card_verify.Resolver`
+   readers that `verify_a1` uses (`row`, `entry_value`, `section_value`,
+   `forms_value`, `vesum_value` and `supplemental_value`,
+   `word_card_verify.py:61-250`), and each example span with
+   `inputs.sources.example_span` (`word_card_assembly.py:2499`). It marks a
+   locator with no reader as `missing`, and it emits the held-out rows the
+   scope check reads (`word_card_certification.py:527-531,658`).
+4. Rebind the held-out adapter: the scope check takes the spec's
    `heldout_selection` and `heldout_input` pins and this build's cards
    (`word_card_certification.py:517-533`). The admission check reads the
    batch entry instead of per-card `approved_reviews` rows
-   (`word_card_certification.py:665-669`). Custody, transcript and Sources
-   checks stay as they are (`word_card_certification.py:572-664`).
-4. Dispatch v4 in `evaluate_certification` (`word_card_certification.py:993-1000`).
+   (`word_card_certification.py:664,666-669`). Custody, transcript and Sources
+   checks stay as they are (`word_card_certification.py:572-663,665`).
+5. Dispatch v4 in `evaluate_certification` (`word_card_certification.py:993-1000`).
    Add the v4 receipt shape to `_read_certification_receipt`
    (`word_card_certification.py:1141-1167`) and a v4 summary to
-   `certification_summary` (`word_card_certification.py:1184-1211`).
-5. Extend the batch build-ID pattern to `a1-selection-assembly.v1@sha256:`
+   `certification_summary` (`word_card_certification.py:1184-1211`). Make
+   `_required_replay_inputs` and `main` select the v4 schema, its
+   non-nullable inputs (`selection.*` and `heldout_*`) and its prerequisite
+   names (`word_card_certification.py:1214-1220,1289-1296`). Otherwise a v4
+   spec reaches the v2 branch, which fails with a `KeyError`.
+6. Extend the batch build-ID pattern to `a1-selection-assembly.v1@sha256:`
    (`word_card_certification.py:83,470-480`). Route
    `a1-selection-assembly.v1` cards in `load_certified_card_for_export` to the
    batch loader with the v4 receipt version (`word_card_certification.py:289-293,354-365`).
-6. Make the v3 `original50_receipt` replay require
+   For selection build IDs, the closed `prerequisites` schema of the batch
+   entry takes `frozen`, `heldout_receipt`, `complete_data_receipt`,
+   `mechanics_receipt`, `human_audit`, `heldout_authors` and
+   `heldout_freezer` (`word_card_certification.py:478`). Otherwise
+   `CertificationAuthority` refuses the ledger (`word_card_certification.py:173`).
+7. Make the v3 `original50_receipt` replay require
    `word-card-certification-receipt.v4` (`word_card_certification.py:950`).
-7. Delete v2: `CODE_FIRST_SPEC`, `evaluate_a1_assertions`,
-   `_evaluate_code_first`, `_load_code_first_card`, the slice route, the v2
-   receipt and summary shapes, the slice readers in `_replay_import_paths`
-   and the CLI help mention (`word_card_certification.py:96-99,292-293,334-351,444-456,713-851,993-996,1151-1156,1199-1203,1273`).
-   Delete the v2 tests with the reason in the commit.
-8. Measure one full replay of the selection build and record the time in
+8. Delete v2: `CODE_FIRST_SPEC`, `CODE_FIRST_PREREQUISITES` (inline its
+   names into `RANGE_PREREQUISITES`, `word_card_certification.py:458`),
+   `evaluate_a1_assertions`, `_evaluate_code_first`, `_load_code_first_card`,
+   the slice route, the v2 receipt and summary shapes, the v2 branches of
+   `_required_replay_inputs` and `main`, and the v2 help text
+   (`word_card_certification.py:292-293,334-351,444-457,713-851,993-996,1151-1156,1199-1203,1214-1220,1255,1261,1273,1289-1296`).
+   Delete `make_packet`, which has no other caller (`word_card_human_audit.py:49`).
+   In `_replay_import_paths`, replace the slice reader imports
+   (`word_card_certification.py:96-99`) with `scripts.atlas.a1_selection` and
+   `scripts.atlas.word_card_verify`. The v4 replay loads both lazily
+   (`word_card_assembly.py:287,2465`), and `a1_selection` imports the slice6
+   reader chain (`a1_selection.py:14`). Delete the v2 tests with the reason in
+   the commit.
+9. Measure one full replay of the selection build and record the time in
    `certification-spec.md`, because export replays once per run.
 
 **Proposed tests.** Each one needs `claude-cto` approval before it is added.
@@ -447,6 +479,8 @@ fixtures and a fake `load_inputs`/`build` seam, never the live stores.
 | Export refuses a selection card without an active batch entry, and one whose digest is not in the replayed v4 receipt | Borrowed or unapproved certification |
 | Export refuses a slice-cohort (`a1-slice*-v1`) card after v2 is deleted | Retired route still admitting |
 | v3 refuses a v2 receipt as its A1 anchor | Stale anchor version |
+| The v4 replay fingerprint changes when `a1_selection.py` or `word_card_verify.py` changes | Executed module outside the fingerprint |
+| The ledger accepts a v4 batch entry with the v4 prerequisites and refuses one with v3 names | Prerequisite schema mismatch |
 
 **Non-goals.** Builder changes, visibility, dataset release, widening the
 held-out producer beyond AGY, and Ukrainian content.

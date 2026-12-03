@@ -57,10 +57,10 @@ regenerated selection is a new subject with a new build ID.
 | Field | Binding |
 | --- | --- |
 | `batch` | Stable steward-assigned name for looking up current snapshots. |
-| `selection` | Exact-byte references to the `selection` (`atlas-a1-selection.v1`), base identity `registry`, `sense_allocation` companion, `judgments` batch and `suppressions`. |
+| `selection` | Exact-byte references to the `selection` (`atlas-a1-selection.v1`), base identity `registry`, `judgments` batch and `suppressions`, passed to `load_inputs` and `build`. `load_inputs` takes no sense companion argument: it reads `registry/atlas/identity/a1-selection-senses.json` itself and checks it against `A1_SENSE_ALLOCATION_SHA256`. It also checks the selection against `A1_SELECTION_SHA256` and the registry against the checkout's `registry.json` (`word_card_assembly.py:296-300,443-447`). Those constants are in the replay fingerprint, so the spec does not pin the companion again. |
 | `stores` | Host-only paths to the Sources, VESUM and GRAC stores that the replay opens read-only. They are not pinned by bytes. The build ID binds every consumed read (next row), and a store republished with the same rows replays unchanged (`word_card_assembly.py:2433-2448`). |
 | `build_id` | The ID `build_id_of` returns. It hashes the selection, registry, register entries, VESUM canonical digest, every consumed source read, suppressions, assembler version, judgments and textbook selection (`word_card_assembly.py:1815-1825`). |
-| `assembly_sha256` | `digest` of the delivered build as `output_payload` writes it: the cards keyed by card ID plus every file except `report.json` (`word_card_assembly.py:2410-2425`). The report is left out because it records the observed store file digest, which may change when a store is republished. |
+| `assembly_sha256` | `digest({"cards": cards, "files": files})`, where `cards, files = output_payload(result, {})` and `report.json` is removed from `files` (`word_card_assembly.py:2410-2425`). `build` returns a `Ledger` object, which is not JSON; `output_payload` serialises it as `ledger.json`. The report is left out because it records the observed store file digest, which may change when a store is republished. |
 | `frozen` | Replay implementation and rules fingerprints. `inputs_sha256` is `digest` of `batch`, `author`, `build_id`, `assembly_sha256`, each `selection` reference's SHA-256 and `removal_snapshots`. |
 | `author` | Actor and family of the selection-builder author, authenticated by the steward. |
 | `heldout_selection`, `heldout_input` | Steward-pinned references to the held-out membership and its exact card versions. They replace the slice-cohort constants `ORIGINAL50_SELECTION_SHA256` and `ORIGINAL50_INPUT_SHA256` (`word_card_certification.py:517-518,521-526`). |
@@ -69,7 +69,7 @@ regenerated selection is a new subject with a new build ID.
 
 **Replay.** The evaluator calls `word_card_assembly.load_inputs` with the
 pinned files and the named stores, and then `build(inputs, suppressions)`. It
-refuses unless the rebuilt `build_id` equals the spec, `digest` of the result
+refuses unless the rebuilt `build_id` equals the spec, the digest above
 equals `assembly_sha256`, and `verify_a1` passes (`word_card_assembly.py:2463`).
 `verify_a1` rechecks identity conservation and re-reads every assertion
 locator from the held stores. The denominator is every record in the
@@ -92,11 +92,17 @@ no inspection authors are authenticated, so mechanics holds with
 batch-qualified names. The values are the card `build.inputs` digests the
 builder emits (`word_card_assembly.py:1830-1856`):
 `S/selection:<batch>:consumed`, `V/selection:<batch>:vesum`,
-`I/selection:<batch>:registry`, `I/selection:<batch>:sense_allocation`,
+`I/selection:<batch>:identity_registry`, `I/selection:<batch>:sense_allocation`,
 `O/selection:<batch>:selection`, `O/selection:<batch>:judgments`, plus
 `O/overlay` and `O/suppressions`. The selection build has no overlay input,
 so, as in version 3, the replay requires a current empty overlay
-(`{"entries":[]}`). A missing or changed binding holds the receipt.
+(`{"entries":[]}`). A missing or changed binding holds the receipt. That is
+six `selection:` bindings plus `O/overlay` and `O/suppressions`. The
+`identity_registry` value is the digest of the effective registry (the base
+registry plus the selection's allocations and the sense companion), not the
+bytes of `registry.json` (`word_card_assembly.py:505,1839-1840`). Every `S`
+entry the builder emits carries the same `consumed` digest, so one `S`
+binding covers them (`word_card_assembly.py:1832-1836`).
 
 **Held-out Sources inspection.** #11943 AC-07 still applies: a non-author
 freezes at least 50 held-out exact-version cards of this build after the
@@ -104,11 +110,11 @@ build freeze, and a qualified reviewer inspects meaning and stress with real
 Sources calls. These adapter checks are reused unchanged: task custody,
 freezer independence, AGY transcript, model and result binding, Sources call
 capture and one meaning and stress judgment per card with quoted spans
-(`word_card_certification.py:572-601,603-664,670-672`). Two parts change. The
+(`word_card_certification.py:572-601,603-663,665,670-672`). Two parts change. The
 scope check compares against the steward-pinned `heldout_selection` and
 `heldout_input` instead of module constants, over this build's cards
 (`word_card_certification.py:521-533`). The per-card `approved_reviews`
-admission rows (`word_card_certification.py:665-669`) become part of the
+admission rows (`word_card_certification.py:664,666-669`) become part of the
 batch entry: the inspection reference, its authors and its freezer are
 admitted there with the other prerequisites. The producer rule also stays: a
 finished `google` task through native AGY, outside every author family
@@ -119,14 +125,35 @@ does not make it. Until then, AGY capacity limits every A1 certification.
 
 **Human residual audit.** The selection has 279 cards, below the 299-card
 census threshold, so the packet includes every judgment card (§ Human residual
-audit). Each packet row carries the assertion together with the source text
-that the replay re-read at its locator, through the reader `verify_a1` uses
-(`word_card_assembly.py:2473`).
+audit). Neither existing packet builder fits. `make_packet` reads v2 slice
+receipts (`word_card_human_audit.py:49`), and `_range_human_packet` reads
+the range `receipts` and bundle `records` (`word_card_certification.py:854-878`),
+which `build` does not produce (`word_card_assembly.py:2158-2159`). The
+consumed-read ledger keeps only digests of each read
+(`word_card_sources.py:203-204`), so it cannot supply source text either.
+Version 4 therefore needs its own packet builder. For each active assertion it
+re-reads the source through the same `word_card_verify.Resolver` readers that
+`verify_a1` uses (`row`, `entry_value`, `section_value`, `forms_value`,
+`vesum_value` and `supplemental_value`, `word_card_verify.py:61-250`). For examples
+it reads the span with `inputs.sources.example_span`
+(`word_card_assembly.py:2499`). It then highlights the asserted value in that
+text. A locator with no reader is marked `missing`. Missing rows stay visible
+in the packet and hold the batch. The same builder emits the held-out rows
+that the scope check reads (`word_card_certification.py:527-531,658`): card
+ID, card version, `current_version_matches` (the pinned version equals the
+rebuilt one) and the assertions with their `missing` flags.
 
 **Approval and export.** The steward admits the prerequisites and the exact
 `frozen` mapping in one `approved_batches` entry keyed by the build ID, as in
 version 3. The ledger's build-ID pattern must also accept
 `a1-selection-assembly.v1@sha256:<64 hex>` (`word_card_certification.py:83,470-480`).
+The entry's closed `prerequisites` schema is fixed to the v3 names today
+(`word_card_certification.py:478`). For a selection build ID it must instead
+take `frozen`, `heldout_receipt`, `complete_data_receipt`,
+`mechanics_receipt` and `human_audit`, plus the held-out inspection's
+`heldout_authors` and `heldout_freezer`. Otherwise `CertificationAuthority`
+refuses every v4 entry when it loads the ledger
+(`word_card_certification.py:173`).
 The export loader routes `a1-selection-assembly.v1` cards to the batch loader
 and replays the pinned `word-card-certification-receipt.v4`. The card must
 match `receipt["cards"][card_id]`. A held receipt or a withdrawn entry blocks
@@ -148,10 +175,19 @@ exists to migrate (the ledger has no `approved_batches` key).
 
 **Version 2 retirement.** After v4 lands, the follow-up deletes the v2 path:
 the schema, `_evaluate_code_first`, `evaluate_a1_assertions`, the slice export
-route and the v2 receipt and summary shapes
-(`word_card_certification.py:292-293,334-351,444-456,713-851,993-996,1151-1156,1199-1203`).
-It also removes the slice readers from the replay import closure
-(`word_card_certification.py:96-99`). Slice cards then fail closed at the
+route, the v2 receipt and summary shapes, and the v2 branches of the CLI
+(`_required_replay_inputs`, the spec and prerequisite choice in `main` and the
+help text) (`word_card_certification.py:292-293,334-351,444-457,713-851,993-996,1151-1156,1199-1203,1214-1220,1255,1261,1273,1289-1296`).
+`make_packet` has no other caller, so it goes too
+(`word_card_human_audit.py:49`). `RANGE_PREREQUISITES` is built from
+`CODE_FIRST_PREREQUISITES`, so its names are inlined first
+(`word_card_certification.py:457-458`). In the replay import closure, the direct slice
+reader imports (`word_card_certification.py:96-99`) are replaced by the two
+modules the v4 replay loads lazily: `scripts.atlas.a1_selection`, which
+imports the slice6 reader chain (`word_card_assembly.py:287`,
+`a1_selection.py:14`), and `scripts.atlas.word_card_verify`
+(`word_card_assembly.py:2465`). Without them, an edit to those modules would
+not change the fingerprint. Slice cards then fail closed at the
 legacy branch (`word_card_certification.py:304`). No v2 spec, receipt or
 ledger row exists (the review ledger has 0 `approved_reviews` and 0
 `snapshot_bindings`), so nothing certified is withdrawn.
