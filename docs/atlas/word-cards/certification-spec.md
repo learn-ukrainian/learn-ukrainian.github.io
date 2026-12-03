@@ -157,8 +157,9 @@ asserted value need not appear in the source text. An assertion is
 `locator_unsupported` (`word_card_verify.py:84-109`). Missing rows stay
 visible in the packet and hold the batch. The same builder emits the held-out rows
 that the scope check reads (`word_card_certification.py:527-531,658`): card
-ID, card version, `current_version_matches` (the pinned version equals the
-rebuilt one) and the assertions with their `missing` flags.
+ID, card version, `current_version_matches` (since #13650: the pinned card
+equals the rebuilt card by canonical digest, not only by version label) and
+the assertions with their `missing` flags.
 
 **Approval and export.** The steward admits the prerequisites and the exact
 `frozen` mapping in one `approved_batches` entry keyed by the build ID, as in

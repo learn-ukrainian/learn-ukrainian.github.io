@@ -860,12 +860,17 @@ def test_selection_holds_without_a_heldout_receipt(selection):
     # The freezer's retained result is its draw for this freeze, made before the inspection (round-1 F3).
     ("freezer-draw-for-another-freeze", {"freezer_frozen": OTHER_FREEZE}, "original50_freezer_draw_unbound"),
     ("freezer-after-inspection", {"freezer_finished_at": "2026-12-03T03:00:00Z"}, "original50_freezer_after_inspection"),
+    # A held-out card with the rebuilt card's ID and version label but another body (round-2 F8).
+    ("stale-heldout-body", {}, "original50_membership_version_or_source_changed"),
 ])
 def test_selection_holds_when_the_heldout_producer_is_an_author_family_or_outside_agy(selection, fault, options,
                                                                                     detail):
     """Defect class: self-review or unqualified Ukrainian review (a held-out producer from an author family, or
-    not a native AGY task). The refused inspection authenticates no author, so the full review and mechanics are
-    unbound too."""
+    not a native AGY task); a freezer that is not the dispatched task behind the draw; and held-out evidence
+    credited to a card body the build did not produce. The refused inspection authenticates no author, so the full
+    review and mechanics are unbound too."""
+    if fault == "stale-heldout-body":
+        selection.stale_heldout()
     selection.prerequisites(**options)
     result = selection.evaluate()
     assert result["status"] == "HELD"

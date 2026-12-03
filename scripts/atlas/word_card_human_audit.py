@@ -244,9 +244,13 @@ def selection_packet(inputs, cards, frozen, heldout_selection, heldout_input):
     for card in heldout_input["cards"]:
         cid, version = card["card_id"], card["build"]["card_version"]
         gold.require(heldout_selection["versions"][cid] == version, "Held-out version changed")
-        heldout.append({"card_id": cid, "card_version": version,
-                        "current_version_matches": cid in by_card and by_card[cid]["build"]["card_version"] == version,
-                        "card": card, "assertions": rows(card)})
+        # A version label is not the card: the supplied held-out card must be the rebuilt card, whole, or the
+        # inspection would be credited for a body this build did not produce.
+        rebuilt = by_card.get(cid)
+        matches = rebuilt is not None and digest(rebuilt) == digest(card)
+        shown = rebuilt if matches else card
+        heldout.append({"card_id": cid, "card_version": version, "current_version_matches": matches,
+                        "card": shown, "assertions": rows(shown)})
     return {"schema_version": SELECTION_PACKET, "frozen": frozen,
             "batch_fingerprint": digest(frozen), "card_count": len(cards),
             "sampling": {"method": "population", "population": len(judgment)},

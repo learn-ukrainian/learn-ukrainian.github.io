@@ -686,6 +686,14 @@ class SelectionFixture:
         return {"heldout_selection": write(self.base / "heldout-selection.json", selection),
                 "heldout_input": write(self.base / "heldout-input.json", {"selection": selection, "cards": cards})}
 
+    def stale_heldout(self):
+        """Pin a held-out input whose first card keeps its ID and version label but carries another body."""
+        replayed = self.replay()["cards"]
+        cards = [copy.deepcopy(replayed[card_id]) for card_id in sorted(replayed)]
+        cards[0]["key_at_creation"]["spelling"] = "STALE"
+        self.spec.update(self.heldout(cards))
+        self.save()
+
     def load_inputs(self, manifest_path, registry_path, register_path, sources_db, vesum_db, atlas_db, stack,
                     scratch, heldout_manifest=None, *, grac_db=None, judgments_path=None, allow_a1=True):
         assert atlas_db is None and isinstance(scratch, Path) and not any(scratch.iterdir()) and allow_a1
