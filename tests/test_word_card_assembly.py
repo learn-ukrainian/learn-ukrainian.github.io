@@ -2635,8 +2635,8 @@ def test_assemble_a1_lexeme_pins_ulif_stress_fallback_and_puls_cefr_call_sites(m
     """Defect class: A1 call-site wiring lost.
 
     `assemble_a1_lexeme` must assert ULIF headword stress from the fallback when identity does not
-    bind a candidate, and must assert A1 PULS CEFR from `a1_puls_cefr`. Removing either call site
-    drops the corresponding assertion.
+    bind a candidate, must assert A1 PULS CEFR from `a1_puls_cefr`, and must hold the ULIF paradigm
+    with the binding reason. Removing any call site drops the corresponding assertion or hold.
     """
     lemma, target = "альфа", 4242
     head = f"а{A}льфа"
@@ -2693,6 +2693,99 @@ def test_assemble_a1_lexeme_pins_ulif_stress_fallback_and_puls_cefr_call_sites(m
     assert cefr[0]["locator"] == "puls:puls_cefr:id:7 [level]"
     assert ledger.cards[entry["card_id"]]["fields"]["stress"]["disposition"] == "asserted"
     assert ledger.cards[entry["card_id"]]["fields"]["cefr"]["disposition"] == "asserted"
+    # No ULIF entry binds, so no ULIF slot is emitted and the paradigm records why.
+    assert not [item for item in builder.assertions.values()
+                if item["field"] == "paradigm" and item["source_id"] == "ulif"]
+    assert {"kind": "paradigm", "reason": "ulif_identity_unresolved", "source": "ulif"} in ledger.cards[
+        entry["card_id"]]["held"]
+
+
+def test_a1_bound_ulif_entry_emits_or_holds_every_slot(monkeypatch):
+    """Defect class: an A1 card's bound ULIF slot is dropped, taken from another entry, or left with neither an
+    assertion nor a hold. The bound entry emits its stressed slots and holds withheld and asterisk-only slots;
+    unauthenticated forms hold the entry; verification flags each way a slot can go unaccounted."""
+    lemma, target, uid = "альфа", 4242, 7
+    head = f"а{A}льфа"
+
+    def form(row_id, tags, stressed, *, lemma_row=False, asterisk=False, preposition=None):
+        return {"id": row_id, "is_lemma": lemma_row, "grammatical_tags": json.dumps(tags),
+                "form_stressed": stressed, "form_unstressed": src.unstressed(stressed), "marked_asterisk": asterisk,
+                "preposition": preposition, "unmapped_labels": "[]"}
+
+    forms = [form(1, ["v_naz", "s"], head, lemma_row=True), form(2, ["v_rod", "s"], f"а{A}льфи"),
+             form(3, ["v_naz", "p"], f"а{A}льфи"), form(4, ["v_mis", "s"], f"а{A}льфі", preposition="на"),
+             form(5, ["v_kly", "s"], f"а{A}льфо", asterisk=True)]
+    candidate = {"head": head, "row": {"id": uid, "content_sha256": "sha", "status": "ok"},
+                 "raw": {"paradigm": "sha256:" + "1" * 64}, "replay": {"content_sha256": "sha"},
+                 "candidates": [target], "paradigm": src.ulif_paradigm(forms)}
+
+    class Sources:
+        status = None
+
+        def vesum_forms(self, spelling):
+            return [{"entry_id": target, "word_form": lemma, "lemma": lemma, "pos": "noun",
+                     "tags": "noun:inanim:f:v_naz", "source_comment": ""}]
+
+        def grac_snapshot(self):
+            return {"complete": False, "floor": 5, "sha256": "ab" * 32}
+
+        def grac_lemma(self, spelling):
+            return None
+
+        def forms(self, entry_id):
+            assert entry_id == uid
+            return None if self.status else forms
+
+        def forms_status(self, entry_id):
+            return self.status
+
+        def forms_failed(self, entry_id):
+            return None
+
+    monkeypatch.setattr("scripts.atlas.a1_card_projection.ulif_candidates", lambda *_: {uid: candidate})
+    monkeypatch.setattr(wa, "a1_ulif_identity", lambda *_args, **_kwargs: (candidate, None))
+    inputs = type("Inputs", (), {})()
+    inputs.register = {source: {"appears_in": ["internal"]} for source in ("vesum", "ulif", "puls")}
+    inputs.register_version = 2
+    inputs.sources = Sources()
+    inputs.hashes = {"vesum_canonical": "5" * 64}
+    entry = {"card_id": "wc_boundslots001", "card_kind": "lexeme", "key_at_creation": {"spelling": lemma, "pos": "noun"}}
+    unit = {"vesum_entry": target, "unit_key": "W-bound"}
+
+    def assemble():
+        ledger = wa.Ledger()
+        builder = wa.assemble_a1_lexeme(inputs, unit, entry, ledger, {}, [])[0]
+        card = {"card_id": entry["card_id"], "key_at_creation": entry["key_at_creation"],
+                "assertions": list(builder.assertions.values())}
+        return card, ledger.cards[entry["card_id"]]["held"]
+
+    def slots(card):
+        return {a["value"]["slot"]: a for a in card["assertions"] if a["field"] == "paradigm" and a["source_id"] == "ulif"}
+
+    card, held = assemble()
+    emitted = slots(card)
+    assert {name: a["value"]["forms"] for name, a in emitted.items()} == {
+        "v_rod.s": [f"а{A}льфи"], "v_naz.p": [f"а{A}льфи"]}
+    assert {a["locator"] for a in emitted.values()} == {
+        f"ulif:ulif_forms:entry:{uid}:slot:v_rod.s", f"ulif:ulif_forms:entry:{uid}:slot:v_naz.p"}
+    assert sorted((h["slot"], h["reason"]) for h in held if h["kind"] == "paradigm_slot") == [
+        ("v_kly.s", "asterisk_marked"), ("v_mis.s", "preposition_bound")]
+    assert wa.a1_ulif_paradigm_problem(inputs, card, unit, held, {}) is None
+
+    dropped = {**card, "assertions": [a for a in card["assertions"] if a is not emitted["v_rod.s"]]}
+    assert wa.a1_ulif_paradigm_problem(inputs, dropped, unit, held, {}) == "slot_not_accounted"
+    unheld = [h for h in held if h.get("slot") != "v_kly.s"]
+    assert wa.a1_ulif_paradigm_problem(inputs, card, unit, unheld, {}) == "slot_not_accounted"
+    moved = {**card, "assertions": [{**a, "locator": a["locator"].replace(f"entry:{uid}:", "entry:8:")}
+                                    if a is emitted["v_rod.s"] else a for a in card["assertions"]]}
+    assert wa.a1_ulif_paradigm_problem(inputs, moved, unit, held, {}) == "entry_or_snapshot_unbound"
+
+    inputs.sources.status = "stale_source_snapshot"
+    card, held = assemble()
+    assert not slots(card)
+    assert [h["reason"] for h in held if h["kind"] == "paradigm"] == ["forms_unauthenticated"]
+    assert wa.a1_ulif_paradigm_problem(inputs, card, unit, held, {}) is None
+    assert wa.a1_ulif_paradigm_problem(inputs, card, unit, [], {}) == "refused_forms_not_held"
 
 
 def test_parity_separates_slot_key_only_paradigm_differences_from_form_differences():
