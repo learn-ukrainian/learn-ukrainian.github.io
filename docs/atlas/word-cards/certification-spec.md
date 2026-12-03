@@ -115,12 +115,11 @@ scope check compares against the steward-pinned `heldout_selection` and
 (`word_card_certification.py:521-533`). The per-card `approved_reviews`
 admission rows (`word_card_certification.py:664,666-669`) become part of the
 batch entry: the inspection reference, its authors and its freezer are
-admitted there with the other prerequisites. The producer rule also stays: a
-finished `google` task through native AGY, outside every author family
-(`word_card_certification.py:626-633`). That rule is narrower than rules core
-P2, which also seats Sol and native Opus for Ukrainian review. Widening it
-needs parsers for other transcripts. That is a separate decision; this design
-does not make it. Until then, AGY capacity limits every A1 certification.
+admitted there with the other prerequisites. As implemented, the producer
+must be a finished `google` task through native AGY, outside every author
+family (`word_card_certification.py:635-642` at `161e447416`). No seat can
+meet that rule for the A1 batch today. The proposed author-set and producer
+rules are in § Prerequisite rules for the A1 batch below.
 
 **Human residual audit.** The selection has 279 cards, below the 299-card
 census threshold, so the packet includes every judgment card (§ Human residual
@@ -171,10 +170,41 @@ the whole build.
 `current_selection_snapshot_changed`, `current_removal_authority_missing`,
 `selection_overlay_replay_unsupported`, `selection_did_not_apply_current_suppressions`,
 `no_auditable_active_selection_cards`, `mechanics_independent_acceptance_unbound`
-and `MATERIAL_FINDING_HOLDS_BATCH`. The 2026-12-03 replay above had no card with
-a judgment field, so today it holds with `no_auditable_active_selection_cards`.
+and `MATERIAL_FINDING_HOLDS_BATCH`. The replay above ran without the judgment
+batch and found no card with a judgment field. A build of the same selection
+with `registry/atlas/judgments/a1.json` on 2026-12-03 (`main` `6e03a627`,
+after #13633) has 161 judgment cards, so `no_auditable_active_selection_cards`
+no longer applies when the spec pins that judgment batch.
 A changed build, a failed `verify_a1` or a broken denominator raises; it never
 produces a receipt.
+
+**Prerequisite rules for the A1 batch (PROPOSED, #13639).** Not in force until
+designated approval and the operator's answers are recorded on the #13639 PR.
+Evidence, options and seats are in
+[`a1-certification-path.md`](a1-certification-path.md#decision-the-v4-prerequisites-the-a1-batch-can-meet-13639).
+
+- *Authors.* The held-out inspection's authors are the tasks that made
+  Ukrainian content decisions which the build reads as data and cannot
+  re-derive from sources: today, the tasks that wrote the judgment batch.
+  Artifacts that code generates from sources (the selection, identities and
+  minted senses) and the builder code are mechanics, which the acceptor
+  rule below covers.
+- *Producer.* A finished, qualified Ukrainian review task, either `google`
+  through native AGY or `openai` Sol through Codex, whose family is outside
+  every author family. Every other inspection check stays as it is. The
+  Codex path needs a transcript reader in the certifier; until it lands, a
+  Codex producer is refused.
+- *Mechanics acceptor.* From a family that wrote none of the builder code.
+  For A1 that is Grok on attested Cursor or the operator. This is stricter
+  than the code check, which compares only against the one spec `author`.
+- *Seats.* The steward is `claude-cto`, acting through reviewed ledger PRs.
+  The freezer is a separate dispatched task that is neither an author nor
+  the producer. The human audit reviewer of record is the project owner.
+- *Complete data.* An A1-scoped `a1-complete-data-replay.v1`: the existing
+  accounting and replay over the 311 selection words, the applicable
+  requirements, an independent reconciliation and a non-assembler
+  clearance. The whole-vocabulary clearance stays for later ranges. The
+  clearance schema needs an A1 variant before this can replay.
 
 **Version 3 anchor.** `original50_receipt` in a v3 spec must replay a
 `CERTIFIED` **v4** receipt instead of a v2 receipt
