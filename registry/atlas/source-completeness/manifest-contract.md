@@ -38,7 +38,7 @@ The driver obtains independent exact-head, exact-input reconciliation and review
 
 ## Invocation and storage
 
-All five input files and an output directory are required:
+In the default `universe` scope, all five input files and an output directory are required:
 
 ```bash
 .venv/bin/python -m scripts.projects.open_model_data.source_completeness_manifest \
@@ -74,6 +74,21 @@ damaged or partial directory is refused; use a fresh explicit output path.
 An invalid rerun preserves prior committed artifacts and their original input
 bindings; it does not produce a new receipt. Readers must check receipt hashes
 before using manifests. Generated evidence is never committed to Git.
+
+## A1 selection scope
+
+`--scope a1` accounts only the A1 selection words, for the A1-scoped complete-data
+receipt of the word-card certifier (#13639 R6). It takes the other four inputs and
+refuses `--legacy-membership`: the 123 legacy cases stay with #10512. The
+requirements keep all twenty matrix rows in order. `SRC-LEGACY123` must be wholly
+not applicable, and `SRC-SUM20` must keep an applicable field, because official
+СУМ-20 coverage is that receipt's named prerequisite. Any other row whose fields
+the A1 build does not emit may be wholly not applicable, each field with its
+reason; the independent reconciliation checks that choice. A requirement with no
+applicable field has no source range in either scope. The receipt's `scope` is
+`a1`, it omits the two legacy counts, and `members.json` has no legacy membership.
+The default `universe` scope is unchanged and still refuses a requirement whose
+fields are all not applicable.
 
 ## Candidate A census (optional)
 

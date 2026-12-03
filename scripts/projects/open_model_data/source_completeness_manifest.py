@@ -24,6 +24,11 @@ STATES = ("verified-complete", "missing", "corrupt", "quarantined", "genuinely_a
 STAGES = ("acquisition", "raw_custody", "parsing", "admission")
 PULS_LEVELS = ("A1", "A2", "B1", "B2", "C1")
 VERSION = "source-completeness.v1"
+# `universe` is the whole-vocabulary obligation of #10512. `a1` accounts the A1 selection words only (#13639 R6):
+# the 123 legacy cases stay with #10512, and official СУМ-20 coverage is its named prerequisite.
+SCOPES = ("universe", "a1")
+A1_EXCLUDED = "SRC-LEGACY123"
+A1_REQUIRED = "SRC-SUM20"
 TEXT = {"type": "string", "minLength": 1, "pattern": r"\S"}
 DIGEST = {"type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[0-9a-f]{64}$"}
 EvidenceValidator = validators.extend(
@@ -258,7 +263,7 @@ class Inputs:
         return None
 
 
-def _matrix_requirements(requirements: dict) -> list[dict]:
+def _matrix_requirements(requirements: dict, scope: str) -> list[dict]:
     raw = MATRIX.read_bytes()
     if requirements["matrix_sha256"] != _sha(raw):
         raise InvalidEvidence("canonical requirements matrix digest mismatch")
@@ -271,7 +276,15 @@ def _matrix_requirements(requirements: dict) -> list[dict]:
             raise InvalidEvidence("matrix gap owner must remain open-model-data")
         _distinct([f["name"] for f in row["fields"]], "requirement field")
         _distinct(row["consumers"], "consumer")
-        if not any(f["applicability"] == "applicable" for f in row["fields"]):
+        applicable = any(f["applicability"] == "applicable" for f in row["fields"])
+        if scope == "a1":
+            # The A1 receipt keeps every matrix row. A row whose fields the A1 build does not emit is wholly
+            # not applicable, each field with its reason; the independent reconciliation checks that choice.
+            if row["requirement_id"] == A1_EXCLUDED and applicable:
+                raise InvalidEvidence("the 123 legacy cases stay with #10512 and are not applicable in the A1 scope")
+            if row["requirement_id"] == A1_REQUIRED and not applicable:
+                raise InvalidEvidence("official СУМ-20 coverage is a named prerequisite of the A1 scope")
+        elif not applicable:
             raise InvalidEvidence("a source requirement cannot be removed through not-applicable fields")
     return actual
 
@@ -284,6 +297,8 @@ def _ranges(inputs: Inputs, base: Path, requirements: dict) -> dict[str, dict]:
     for row in source["ranges"]:
         if row["range_id"] in result or row["requirement_id"] not in requirements:
             raise InvalidEvidence("duplicate range or extra requirement")
+        if not any(f["applicability"] == "applicable" for f in requirements[row["requirement_id"]]["fields"]):
+            raise InvalidEvidence("a requirement with no applicable field has no source range")
         try:
             if not row["retrieved_at"].endswith("Z"):
                 raise ValueError("UTC required")
@@ -603,23 +618,38 @@ def _puls_census(rows: list[dict], inputs: Inputs, ordered: list[dict], ranges: 
     }
 
 
+def scope_inputs(scope: str) -> tuple[str, ...]:
+    """The explicit input artifacts of one accounting scope; the A1 scope has no legacy membership."""
+    if scope not in SCOPES:
+        raise InvalidEvidence("unknown accounting scope")
+    return tuple(name for name in SCHEMAS if scope == "universe" or name != "legacy_membership")
+
+
 def account(
-    paths: dict[str, Path], *, atlas_manifest: Path | None = None, puls_entries: Path | None = None
+    paths: dict[str, Path],
+    *,
+    scope: str = "universe",
+    atlas_manifest: Path | None = None,
+    puls_entries: Path | None = None,
 ) -> tuple[dict[str, bytes], dict]:
     """Validate independent inventories and account for all supplied units and members."""
-    if set(paths) != set(SCHEMAS):
-        raise InvalidEvidence("all five explicit input artifacts are required")
+    names = scope_inputs(scope)
+    if set(paths) != set(names):
+        raise InvalidEvidence(
+            "all five explicit input artifacts are required"
+            if scope == "universe"
+            else "the A1 scope takes exactly four inputs and no legacy membership"
+        )
     inputs = Inputs(paths)
-    ordered = _matrix_requirements(inputs.documents["requirements"])
+    ordered = _matrix_requirements(inputs.documents["requirements"], scope)
     requirements = {r["requirement_id"]: r for r in ordered}
     source_sha = inputs.bindings["source_manifest"]["sha256"]
-    for name in ("stage_evidence", "lexical_universe", "legacy_membership"):
+    memberships = tuple(name for name in ("lexical_universe", "legacy_membership") if name in names)
+    for name in ("stage_evidence", *memberships):
         if inputs.documents[name]["source_manifest_sha256"] != source_sha:
             raise InvalidEvidence(f"{name} source-manifest digest mismatch")
     ranges = _ranges(inputs, paths["source_manifest"].parent, requirements)
-    membership = {
-        name: _members(inputs, name, paths[name].parent, ranges) for name in ("lexical_universe", "legacy_membership")
-    }
+    membership = {name: _members(inputs, name, paths[name].parent, ranges) for name in memberships}
     records = _records(inputs, paths["stage_evidence"].parent, ranges, requirements)
     gaps: list[dict] = []
 
@@ -765,7 +795,8 @@ def account(
         for member in members:
             if not member["source_units"]:
                 gap(requirement, member["member_id"], name, "member source linkage unresolved", [])
-    members_out["legacy_membership"]["expected_obligation"] = 123
+    if scope == "universe":
+        members_out["legacy_membership"]["expected_obligation"] = 123
     outputs["members.json"] = _bytes({"schema_version": VERSION, **members_out})
     # Bind every census input before building any census so all censuses share one input set.
     atlas = _load_atlas(atlas_manifest, inputs) if atlas_manifest is not None else None
@@ -775,8 +806,14 @@ def account(
     if puls is not None:
         outputs["puls-census.json"] = _bytes(_puls_census(puls, inputs, ordered, ranges))
     status = "INCOMPLETE_DIAGNOSTIC" if gaps else "STRUCTURALLY_ACCOUNTED"
+    legacy = (
+        {"legacy_member_count": members_out["legacy_membership"]["member_count"], "legacy_expected_obligation": 123}
+        if scope == "universe"
+        else {}
+    )
     receipt = {
         "schema_version": VERSION,
+        "scope": scope,
         "status": status,
         "inputs": inputs.bindings,
         "artifacts": inputs.artifacts,
@@ -790,8 +827,7 @@ def account(
         "required_requirement_count": 20,
         "supplied_unit_count": sum(len(r["units"]) for r in ranges.values()),
         "lexical_member_count": members_out["lexical_universe"]["member_count"],
-        "legacy_member_count": members_out["legacy_membership"]["member_count"],
-        "legacy_expected_obligation": 123,
+        **legacy,
         "programme_completeness": "UNRESOLVED",
         "external_prerequisites": [
             "source-authority edition/range/field/universe approval",
@@ -867,12 +903,17 @@ def main(argv: list[str] | None = None) -> int:
     --legacy-membership legacy.json --output-dir "$TMPDIR/accounting"
 Add --atlas-manifest site/src/data/lexicon-manifest.json and --puls-entries
 data/puls/entries.jsonl to census the two Candidate A populations.
-Outputs: SRC-*.json ordered manifests, members.json, manifest-receipt.json last.
+A1 selection scope (#13639 R6): --scope a1 without --legacy-membership; the
+lexical universe is the A1 selection words, SRC-LEGACY123 must be wholly not
+applicable (it stays with #10512) and SRC-SUM20 must stay applicable.
+Outputs: SRC-*.json ordered manifests, members.json, manifest-receipt.json last
+(its "scope" names universe or a1).
 With --atlas-manifest, also atlas-census.json (atlas-census.v1); with --puls-entries,
 also puls-census.json (puls-census.v1, adds per-level counts): ordered entries,
 exact-key observations for all 20 sources, input/matrix/contract hashes. Unknown
 source coverage stays null. Matches never prove source/field completeness or an
-approved lexical universe. All five independent accounting inputs remain required.
+approved lexical universe. All five independent accounting inputs remain required
+in the universe scope; the A1 scope takes the other four.
 No source/store writes. Existing byte-identical outputs are verified on rerun.
 Exit codes: 0 STRUCTURALLY_ACCOUNTED; 2 INCOMPLETE_DIAGNOSTIC;
 3 INVALID_EVIDENCE; 4 PUBLICATION_FAILURE. Neither 0 nor 2 certifies completeness.
@@ -882,10 +923,17 @@ Related: registry/atlas/source-completeness/manifest-contract.md; #10512, #9401.
     for name in SCHEMAS:
         parser.add_argument(
             "--" + name.replace("_", "-"),
-            required=True,
+            required=name != "legacy_membership",
             type=Path,
-            help=f"Explicit {name.replace('_', ' ')} JSON v1 input, e.g. {name}.json; see contract.",
+            help=f"Explicit {name.replace('_', ' ')} JSON v1 input, e.g. {name}.json; see contract."
+            + (" Required in the universe scope, refused with --scope a1." if name == "legacy_membership" else ""),
         )
+    parser.add_argument(
+        "--scope",
+        choices=SCOPES,
+        default="universe",
+        help="universe (default): the whole-vocabulary #10512 accounting; a1: the A1 selection words only.",
+    )
     parser.add_argument(
         "--atlas-manifest",
         type=Path,
@@ -905,7 +953,8 @@ Related: registry/atlas/source-completeness/manifest-contract.md; #10512, #9401.
     try:
         args = parser.parse_args(argv)
         outputs, receipt = account(
-            {name: getattr(args, name) for name in SCHEMAS},
+            {name: getattr(args, name) for name in SCHEMAS if getattr(args, name) is not None},
+            scope=args.scope,
             atlas_manifest=args.atlas_manifest,
             puls_entries=args.puls_entries,
         )

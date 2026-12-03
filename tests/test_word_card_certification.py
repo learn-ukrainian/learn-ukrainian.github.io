@@ -17,6 +17,7 @@ from scripts.atlas import word_card_human_audit as human
 from scripts.projects.open_model_data.word_cards import dataset_projection
 from tests.test_word_card_golden_set import write
 from tests.word_card_certification_fixtures import (
+    SEATS,
     CertificationFixture,
     SelectionFixture,
     approve_synthetic_range,
@@ -767,18 +768,18 @@ def test_selection_build_certifies_end_to_end_and_exports(selection, tmp_path, c
     held = selection.evaluate()
     assert (held["status"], held["case_count"], held["selection_count"], held["held_count"]) == ("HELD", 50, 51, 1)
     assert held["holds"] == ["selection_prerequisites_not_steward_admitted", "missing_heldout_receipt",
-                             "missing_complete_data_receipt", "missing_mechanics_receipt", "missing_human_audit"]
+                             "missing_complete_data_receipt", "missing_mechanics_receipt",
+                             "missing_full_review_receipt", "missing_human_audit"]
     rows = held["human_packet"]["judgment_cards"][0]["assertions"]
     assert [row["source"] for row in rows] == [
         {"reader": "puls_cefr.level", "text": "A1", "span": [0, 2]},
         {"reader": "example_span", "text": selection.example, "span": [0, len(selection.example)]}]
     assert all(row["missing"] == [] and row["decision"] == {"extraction": "exact"} for row in rows)
     assert len(held["human_packet"]["heldout"]) == 50
-    rendered = human.render_packet(held["human_packet"])
-    assert "Held-out inspection remains a separate obligation." in rendered
-    assert "<h2>Held-out inspection</h2>" in rendered
-    assert "<mark>A1</mark>" in rendered
-    assert rendered.count('class="decision"') == len(held["human_packet"]["judgment_cards"])
+    # No owner spot check exists before the seed and both verified reviews.
+    assert held["human_packet"]["owner_sample"] is None
+    with pytest.raises(gold.Refusal, match="Owner sample has not been drawn"):
+        human.render_packet(held["human_packet"])
     unknown = {**held["human_packet"], "schema_version": "unknown"}
     with pytest.raises(gold.Refusal, match="unsupported_human_packet_version"):
         human.render_packet(unknown)
@@ -790,6 +791,13 @@ def test_selection_build_certifies_end_to_end_and_exports(selection, tmp_path, c
     assert not audit_output.exists()
     result = selection.certify()
     assert result["holds"] == [] and len(result["cards"]) == 50
+    sample = result["human_packet"]["owner_sample"]
+    assert (sample["population"], sample["random_count"], len(sample["card_ids"])) == (50, 30, 30)
+    assert all(len(sample["reviews"][card_id]) == 2 for card_id in sample["card_ids"])
+    rendered = human.render_packet(result["human_packet"])
+    assert "<h2>Owner spot check</h2>" in rendered and "<h2>Held-out inspection</h2>" in rendered
+    assert "<mark>A1</mark>" in rendered and "anthropic: accept" in rendered
+    assert rendered.count('class="decision"') == 30
     card = _selection_card(selection)
     assert cert.load_certified_card_for_export(card) == card
     ref = selection.authority.ledger["approved_batches"][selection.spec["build_id"]]["certification_receipt"]
@@ -833,30 +841,47 @@ def test_selection_holds_without_a_heldout_receipt(selection):
     assert selection.prerequisites(inspection=False) is None
     result = selection.evaluate()
     assert result["status"] == "HELD"
-    assert result["holds"] == ["missing_heldout_receipt", "mechanics_independent_acceptance_unbound"]
+    # With no authenticated author, neither the full review nor the mechanics acceptance is independent.
+    assert result["holds"] == ["missing_heldout_receipt", "full_review_refused:Refusal",
+                               "mechanics_independent_acceptance_unbound", "owner_sample_not_drawn"]
+    assert result["full_review_refusal"] == {"type": "Refusal", "detail": "full_review_authors_unbound"}
 
 
-@pytest.mark.parametrize("fault, options", [
-    ("author-family", {"author_model": "gemini-4-neon-high"}),
-    ("outside-agy", {"producer_agent": "codex", "producer_model": "gpt-6.2-sol", "author_model": "claude-opus-5-5"}),
+@pytest.mark.parametrize("fault, options, detail", [
+    ("author-family", {"author_model": "gemini-4-neon-high"}, "original50_untrusted_producer"),
+    # Sol through Codex stays refused until a real retained Codex review log proves parity (#13652).
+    ("outside-agy", {"producer_agent": "codex", "producer_model": "gpt-6.2-sol", "author_model": "claude-opus-5-5"},
+     "original50_producer_route_unproven"),
+    # The freezer is a separate dispatched task whose custody binds its run nonce (R4).
+    ("freezer-not-a-task", {"freezer_is_task": False}, "original50_freezer_not_a_dispatched_task"),
 ])
-def test_selection_holds_when_the_heldout_producer_is_an_author_family_or_outside_agy(selection, fault, options):
+def test_selection_holds_when_the_heldout_producer_is_an_author_family_or_outside_agy(selection, fault, options,
+                                                                                    detail):
     """Defect class: self-review or unqualified Ukrainian review (a held-out producer from an author family, or
-    not a native AGY task). The refused inspection authenticates no author, so mechanics is unbound too."""
+    not a native AGY task). The refused inspection authenticates no author, so the full review and mechanics are
+    unbound too."""
     selection.prerequisites(**options)
     result = selection.evaluate()
     assert result["status"] == "HELD"
-    assert result["holds"] == ["heldout_refused:Refusal", "mechanics_independent_acceptance_unbound"]
-    assert result["heldout_refusal"] == {"type": "Refusal", "detail": "original50_untrusted_producer"}
+    assert result["holds"] == ["heldout_refused:Refusal", "full_review_refused:Refusal",
+                               "mechanics_independent_acceptance_unbound", "owner_sample_not_drawn"]
+    assert result["heldout_refusal"] == {"type": "Refusal", "detail": detail}
 
 
-@pytest.mark.parametrize("fault", ["id", "family"])
+@pytest.mark.parametrize("fault", ["id", "family", "builder-family", "assembler-family", "builder-authors-unbound"])
 def test_selection_refuses_mechanics_accepted_by_a_heldout_inspection_author(selection, fault):
     """Defect class: self-accepted mechanics (the accepting actor is an authenticated held-out inspection author,
-    by ID or by family)."""
-    accepted_by = ({"id": "engine-author", "family": "independent-family"} if fault == "id"
-                   else {"id": "mechanics-reviewer", "family": "openai"})
+    by ID or by family; from a builder author family other than the spec author; or from the A1 complete-data
+    assembler's family), and acceptance left unbound when no builder author family is admitted (R3)."""
+    family = {"family": "openai", "builder-family": "builder-family",
+              "assembler-family": "assembler-family"}.get(fault, "independent-family")
+    accepted_by = {"id": "engine-author" if fault == "id" else "mechanics-reviewer", "family": family}
+    if fault == "builder-authors-unbound":
+        selection.builder_authors = None
     selection.prerequisites(mechanics_by=accepted_by)
+    if fault == "builder-authors-unbound":
+        assert selection.evaluate()["holds"] == ["mechanics_independent_acceptance_unbound"]
+        return
     with pytest.raises(ValueError, match="Self-accepted selection mechanics"):
         selection.evaluate()
 
@@ -937,3 +962,107 @@ def test_ledger_accepts_a_selection_batch_entry_only_with_v4_prerequisites(selec
         write(selection.authority.ledger_path, selection.authority.ledger)
         with pytest.raises(ValueError, match="Invalid batch review evidence"):
             cert.CertificationAuthority()
+
+
+@pytest.mark.parametrize("fault, options, detail", [
+    ("missing", {"review": False}, None),
+    ("seat-in-an-author-family", {"review": {"seats": (SEATS[0], ("engine-seat-openai", "gpt-6.2-sol"))}},
+     "full_review_seats_not_independent"),
+    ("both-seats-one-family", {"review": {"seats": (SEATS[0], ("engine-seat-google-2", "gemini-4-neon-high"))}},
+     "full_review_seats_not_independent"),
+    ("card-missing-from-a-seat", {"review": {"skip": (1, "wc_000000000007")}}, "full_review_denominator"),
+    ("forged-quote", {"review": {"forged": (0, "wc_000000000003")}}, "full_review_source_quote_unsupported"),
+    ("codex-chunk", {"author_model": "claude-opus-5-5",
+                     "review": {"seats": (SEATS[0], ("engine-seat-sol", "gpt-6.2-sol", "codex"))}},
+     "full_review_producer_route_unproven"),
+    ("seat-reject", {"review": {"verdicts": {(1, "wc_000000000011"): "examples"}}}, None),
+])
+def test_selection_full_review_holds_or_refuses_incomplete_review(selection, fault, options, detail):
+    """Defect class: an incomplete, forged or non-independent automated review admitted (#13639 R5). Two seats of
+    two families, each outside every author family, must accept every population card with real Sources quotes;
+    a missing receipt, a refused replay or any seat reject holds the batch."""
+    selection.prerequisites(**options)
+    result = selection.evaluate()
+    assert result["status"] == "HELD"
+    if fault == "missing":
+        assert result["holds"] == ["missing_full_review_receipt", "owner_sample_not_drawn"]
+    elif fault == "seat-reject":
+        assert result["holds"] == ["MATERIAL_FINDING_HOLDS_BATCH"] and result["full_review_refusal"] is None
+        reviews = result["human_packet"]["owner_sample"]["reviews"]
+        assert all(len(rows) == 2 for rows in reviews.values())
+    else:
+        assert result["holds"] == ["full_review_refused:Refusal", "owner_sample_not_drawn"]
+        assert result["full_review_refusal"] == {"type": "Refusal", "detail": detail}
+
+
+@pytest.mark.parametrize("fault", ["seed-before-a-review-finished", "sample-below-30", "decision-outside-the-sample",
+                                   "owner-reject"])
+def test_selection_owner_sample_is_seeded_after_reviews(selection, fault):
+    """Defect class: owner spot check drawn early, too small, or ignored (#13639 R5): the seed must follow the
+    freeze and every review chunk, the sample has at least 30 cards, the owner decides exactly the sample, and an
+    owner reject holds the batch."""
+    if fault == "seed-before-a-review-finished":
+        # The review chunks finished at 06:00; the seed follows the 00:00 freeze but not the reviews.
+        with pytest.raises(ValueError, match="Steward seed must follow the freeze"):
+            selection.prerequisites(owner={"seed_issued_at": "2026-12-03T05:00:00Z"})
+        return
+    if fault == "sample-below-30":
+        with pytest.raises(ValueError, match="Invalid selection certification specification"):
+            selection.prerequisites(owner={"sample_size": 29})
+        return
+    inspection = selection.prerequisites()
+    packet = selection.evaluate()["human_packet"]
+    sampled = packet["owner_sample"]["card_ids"]
+    outside = next(row["card_id"] for row in packet["judgment_cards"] if row["card_id"] not in sampled)
+    decisions = [{"card_id": card_id, "verdict": "accept", "field": None, "reason": "Synthetic owner check."}
+                 for card_id in sampled]
+    if fault == "decision-outside-the-sample":
+        decisions[0]["card_id"] = outside
+    else:
+        decisions[0].update(verdict="reject", field="examples")
+    selection.spec["human_audit"] = write(selection.base / "audit.json", {
+        "packet_sha256": cert.digest(packet), "reviewer_record": "synthetic-only", "decisions": decisions})
+    selection.save()
+    selection.admit(inspection=inspection)
+    if fault == "decision-outside-the-sample":
+        with pytest.raises(ValueError, match="Incomplete or duplicate human decision coverage"):
+            selection.evaluate()
+    else:
+        assert selection.evaluate()["holds"] == ["MATERIAL_FINDING_HOLDS_BATCH"]
+
+
+def test_selection_population_includes_gloss_only_cards(selection):
+    """Defect class: gloss-only cards (the 79-card A1 class) and their english_gloss evidence missing from the
+    review population. A card whose only judgment is an English gloss joins the population, its packet row quotes
+    the judged candidate text, both seats check the gloss, and the owner sample holds it at least twice."""
+    gloss_only = sorted(selection.replay()["cards"])[:3]
+    selection.gloss_only.update(gloss_only)
+    selection.freeze()
+    replayed = selection.replay()["cards"]
+    selection.spec.update(selection.heldout([replayed[card_id] for card_id in sorted(replayed)]))
+    selection.save()
+    selection.certify()
+    packet = selection.evaluate()["human_packet"]
+    rows = {row["card_id"]: row for row in packet["judgment_cards"]}
+    assert len(rows) == 50
+    for card_id in gloss_only:
+        assert rows[card_id]["fields"] == ["english_gloss"]
+        gloss, = (row for row in rows[card_id]["assertions"] if row["assertion"]["field"] == "english_gloss")
+        assert gloss["source"] == {"reader": "judgment_candidate.text", "text": "engine", "span": [0, 6]}
+        assert gloss["decision"] == {"extraction": "exact"} and gloss["missing"] == []
+    sampled = packet["owner_sample"]["card_ids"]
+    assert sum(card_id in sampled for card_id in gloss_only) >= 2
+    review = json.loads(Path(selection.spec["full_review_receipt"]["path"]).read_bytes())
+    for seat in review["seats"]:
+        items = json.loads(Path(seat["chunks"][0]["result"]["path"]).read_bytes())["items"]
+        assert all({check["field"] for check in item["checks"]} == {"english_gloss", "stress"}
+                   for item in items if item["card_id"] in gloss_only)
+
+
+@pytest.mark.parametrize("role", ["engine-seat-google", "engine-producer", "mechanics-reviewer", "builder-author"])
+def test_selection_steward_must_hold_no_other_role(selection, role):
+    """Defect class: steward doubling as review seat, held-out producer, mechanics acceptor or builder author
+    (#13639 R4)."""
+    selection.steward = {"id": role, "family": "anthropic"}
+    selection.prerequisites()
+    assert selection.evaluate()["holds"] == ["steward_not_independent"]

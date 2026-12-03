@@ -431,9 +431,15 @@ CERTIFICATION_SPEC = gold.obj({
                                     "class": {"enum": list(CONTROL_FACETS)}, "card": gold.REF}), 3),
 })
 RANGE_PREREQUISITES = ("original50_receipt", "complete_data_receipt", "mechanics_receipt", "human_audit")
-SELECTION_PREREQUISITES = ("heldout_receipt", "complete_data_receipt", "mechanics_receipt", "human_audit")
+SELECTION_PREREQUISITES = ("heldout_receipt", "complete_data_receipt", "mechanics_receipt", "full_review_receipt",
+                           "human_audit")
 AUDIT_SELECTION = {"anyOf": [
     {"type": "null"}, gold.obj({"frozen_at": gold.TEXT, "seed": gold.TEXT, "seed_issued_at": gold.TEXT}),
+]}
+# Version 4: the steward's seed for the owner's spot check, issued after the freeze and both automated reviews.
+OWNER_SELECTION = {"anyOf": [
+    {"type": "null"}, gold.obj({"frozen_at": gold.TEXT, "seed": gold.TEXT, "seed_issued_at": gold.TEXT,
+                                "sample_size": {"type": "integer", "minimum": 30}}),
 ]}
 RANGE_SPEC = gold.obj({
     "schema_version": {"const": RANGE_SPEC_VERSION},
@@ -454,7 +460,7 @@ SELECTION_SPEC = gold.obj({
     "build_id": SELECTION_BUILD_ID, "assembly_sha256": gold.SHA,
     "heldout_selection": gold.REF, "heldout_input": gold.REF,
     "removal_snapshots": REMOVAL_SNAPSHOTS,
-    "audit_selection": AUDIT_SELECTION,
+    "audit_selection": OWNER_SELECTION,
     **dict.fromkeys(SELECTION_PREREQUISITES, NULLABLE_REF),
 })
 RANGE_AUDIT = gold.obj({
@@ -493,6 +499,25 @@ NATIVE_JUDGMENTS = gold.obj({"schema_version": {"const": "a1-original50-judgment
 CODE_FIRST_DATA = gold.obj({"schema_version": {"const": "a1-complete-data-replay.v1"},
     "inputs": gold.obj(dict.fromkeys(gold.INPUT_NAMES, gold.REF)), "universe_count": gold.COUNT,
     "candidate_entry_count": gold.COUNT, "roles": gold.obj({"assembler": gold.ACTOR})})
+# Version 4 complete data covers only the A1 selection words (#13639 R6); ranges keep the whole vocabulary.
+A1_DATA = gold.obj({"schema_version": {"const": "a1-selection-complete-data-replay.v1"},
+    "inputs": gold.obj(dict.fromkeys(gold.A1_INPUT_NAMES, gold.REF)), "universe_count": gold.COUNT,
+    "roles": gold.obj({"assembler": gold.ACTOR})})
+# Held-out producers and review seats: transcript reader -> families it may attest. Only the AGY reader exists.
+# Sol through Codex (#13639 R2) stays refused until a real retained Codex review log proves parity (#13652).
+PRODUCER_ROUTES = {"agy": frozenset({"google"})}
+UNPROVEN_PRODUCER_ROUTES = frozenset({"codex", "claude"})
+# The automated full review (#13639 R5): two seats, each a set of finished chunk tasks over the whole population.
+REVIEW_CHECK = gold.obj({"field": gold.TEXT, "calls": gold.array(NATIVE_CALL)})
+REVIEW_JUDGMENTS = gold.obj({"schema_version": {"const": "a1-full-review-judgments.v1"},
+    "population_sha256": gold.SHA, "items": gold.array(gold.obj({
+        "card_id": gold.TEXT, "card_version": gold.TEXT, "verdict": {"enum": ["accept", "reject"]},
+        "field": {"type": ["string", "null"]}, "reason": gold.TEXT, "checks": gold.array(REVIEW_CHECK)}))})
+FULL_REVIEW = gold.obj({
+    "schema_version": {"const": "a1-full-review.v1"}, "frozen": FROZEN, "population_sha256": gold.SHA,
+    "seats": {**gold.array(gold.obj({"family": gold.ACTOR_ID, "chunks": gold.array(gold.obj({
+        "producer": TASK_ACTOR, "transcript": gold.REF, "result": gold.REF}))}), 2), "maxItems": 2},
+})
 
 
 def _batch_approval(prerequisites: dict) -> dict:
@@ -513,9 +538,14 @@ BATCH_APPROVALS = {
         RANGE_BUILD_ID["pattern"]: _batch_approval(dict.fromkeys(RANGE_PREREQUISITES, NULLABLE_REF)),
         SELECTION_BUILD_ID["pattern"]: _batch_approval({
             **dict.fromkeys(SELECTION_PREREQUISITES, NULLABLE_REF),
-            # The held-out inspection's authors and freezer, admitted with the other prerequisites.
+            # The held-out inspection's authors and freezer, admitted with the other prerequisites. The authors are
+            # the steward's reconciliation of every task that supplied a lexical decision to the build (R1).
             "heldout_authors": {"anyOf": [gold.array(TASK_ACTOR), {"type": "null"}]},
             "heldout_freezer": {"anyOf": [FREEZER, {"type": "null"}]},
+            # Every family that wrote builder code (R3); no mechanics acceptor may come from one of them.
+            "builder_authors": {"anyOf": [gold.array(gold.ACTOR), {"type": "null"}]},
+            # The steward who admits this entry; it holds no other role in the batch (R4).
+            "steward": gold.ACTOR,
         }),
     },
 }
@@ -571,12 +601,12 @@ def _native50_freezer(freezer: dict, authors: list[dict], producer: dict, base: 
                  "original50_freezer_not_independent")
 
 
-def _native50_sources(score: dict, facet: str, lemma: str, calls: dict) -> None:
+def _native50_sources(score: dict, facet: str, lemma: str, calls: dict, code: str = "original50") -> None:
     from lu_machinery.agent_runtime.adapters.agy import _SAVED_OUTPUT_POINTER_RE
 
     from scripts.review.receipts.outcomes import classify_outcome
 
-    gold.require(bool(score["reason"].strip()) and bool(score["calls"]), "original50_per_card_sources_missing")
+    gold.require(bool(score["reason"].strip()) and bool(score["calls"]), code + "_per_card_sources_missing")
     for reference in score["calls"]:
         call = calls.get((reference["conversation_id"], reference["step_index"]), {})
         parameters = call.get("parameters", {})
@@ -594,12 +624,58 @@ def _native50_sources(score: dict, facet: str, lemma: str, calls: dict) -> None:
                      and lemma in subjects
                      and isinstance(body, str) and bool(body.strip()) and not call.get("output_missing")
                      and _SAVED_OUTPUT_POINTER_RE.search(body) is None,
-                     "original50_per_card_sources_missing")
+                     code + "_per_card_sources_missing")
         outcome = classify_outcome(tool, "ok", body, arguments=arguments)
         start, end = reference["span"]
         gold.require(outcome["status"] == "hits_found" and outcome["hits"] > 0
                      and 0 <= start < end <= len(body) and body[start:end] == reference["quote"],
-                     "original50_source_quote_unsupported")
+                     code + "_source_quote_unsupported")
+
+
+def _producer_evidence(producer: dict, transcript_ref: dict, result_ref: dict, base: Path, task_root: Path,
+                       authors: list[dict], code: str) -> tuple[bytes, dict, dict]:
+    """Replay one finished qualified Ukrainian review task: custody, route, transcript, result and Sources calls.
+
+    Shared by the held-out inspection and every full-review chunk. The task's family must be outside every author
+    family (R1, R2). Returns the result bytes, the completed Sources calls keyed by AGY conversation and step, and
+    the task record.
+    """
+    from lu_machinery.dispatcher.providers import agy
+    from lu_machinery.review import record_cf_verdict as reviews
+
+    task, reply = _native_task(producer, task_root, qualified_reviewer=True)
+    agent = task.get("agent")
+    gold.require(agent not in UNPROVEN_PRODUCER_ROUTES, code + "_producer_route_unproven")
+    gold.require(agent == "agy" and producer["family"] in PRODUCER_ROUTES.get(agent, ())
+                 and producer["family"] not in {a["family"] for a in authors}
+                 and producer["task_id"] not in {a["task_id"] for a in authors}
+                 and reviews.is_ukrainian_review(task)
+                 and task.get("resolved_model_known") is True
+                 and task.get("resolved_model_source") == agy.MODEL_SOURCE
+                 and task.get("resolved_model") == producer["model"], code + "_untrusted_producer")
+    transcript = gold.reference(transcript_ref, base)
+    log = reviews._hot_or_archived(task_root, "logs/" + producer["task_id"] + ".stdout.log")
+    gold.require(transcript == log.read_bytes(), code + "_transcript_not_runner_bound")
+    result = gold.reference(result_ref, base)
+    gold.require(gold.sha(result) == task["result_sha256"] and gold.decode(result) == json.loads(reply),
+                 code + "_result_not_task_bound")
+    parsed = agy.parse(transcript.decode("utf-8"), "", 0, None)
+    gold.require(not parsed.error and parsed.text == reply and parsed.resolved_model == producer["model"]
+                 and agy.identity_failure(task["model"], parsed.resolved_model) is None,
+                 code + "_transcript_model_or_result_mismatch")
+    calls: dict[tuple, dict] = {}
+    for line in jsonl_lines(transcript.decode("utf-8")):
+        if not line.strip():
+            continue
+        event = json.loads(line)
+        key = agy._completed_sources_call(event)
+        if key is not None:
+            gold.require(key not in calls or calls[key] == event["step_update"]["tool_info"],
+                         code + "_conflicting_sources_call")
+            calls[key] = event["step_update"]["tool_info"]
+    gold.require(task.get("sources_mcp_call_count") == parsed.sources_mcp_call_count == len(calls),
+                 code + "_sources_capture_count_mismatch")
+    return result, calls, task
 
 
 def _verify_native50(inspection: dict, packet: dict, spec: dict, base: Path, admission: dict) -> list[dict]:
@@ -607,12 +683,8 @@ def _verify_native50(inspection: dict, packet: dict, spec: dict, base: Path, adm
 
     `admission` is the build's steward batch entry, which must admit this exact inspection, its authors and freezer.
     """
-    from lu_machinery.dispatcher.providers import agy
-    from lu_machinery.review import record_cf_verdict as reviews
-
     scope = _native50_scope(inspection, packet, spec)
-    primary = reviews._review_repository_root("learn-ukrainian/learn-ukrainian.github.io", PROJECT_ROOT)
-    task_root = primary / "batch_state/tasks"
+    task_root = _task_root()
     authors = inspection["authors"]
     gold.require(len({a["task_id"] for a in authors}) == len(authors), "original50_duplicate_authors")
     admitted = admission.get("prerequisites") or {}
@@ -623,45 +695,18 @@ def _verify_native50(inspection: dict, packet: dict, spec: dict, base: Path, adm
     author_tasks = [_native_task(author, task_root)[0] for author in authors]
     freezer, producer = inspection["freezer"], inspection["producer"]
     _native50_freezer(freezer, authors, producer, base)
-    if freezer["task"] is not None:
-        _native_task(freezer["task"], task_root)
-        gold.require((freezer["identity"], freezer["model"]) ==
-                     (freezer["task"]["task_id"], freezer["task"]["model"]), "original50_freezer_identity_mismatch")
+    # The freezer is a separate dispatched task, so task custody binds its run nonce (R4).
+    gold.require(freezer["task"] is not None, "original50_freezer_not_a_dispatched_task")
+    _native_task(freezer["task"], task_root)
+    gold.require((freezer["identity"], freezer["model"]) ==
+                 (freezer["task"]["task_id"], freezer["task"]["model"]), "original50_freezer_identity_mismatch")
     identities = {a["task_id"] for a in authors} | {producer["task_id"]}
     identities.update(t["task_identity"]["task_id"] for t in author_tasks
                       if isinstance(t.get("task_identity"), dict) and t["task_identity"].get("task_id"))
     gold.require(freezer["identity"].removeprefix("session:") not in
                  {identity.removeprefix("session:") for identity in identities}, "original50_freezer_not_independent")
-    task, reply = _native_task(producer, task_root, qualified_reviewer=True)
-    gold.require(task.get("agent") == "agy" and producer["family"] == "google"
-                 and producer["family"] not in {a["family"] for a in authors}
-                 and producer["task_id"] not in {a["task_id"] for a in authors}
-                 and reviews.is_ukrainian_review(task)
-                 and task.get("resolved_model_known") is True
-                 and task.get("resolved_model_source") == agy.MODEL_SOURCE
-                 and task.get("resolved_model") == producer["model"], "original50_untrusted_producer")
-    transcript = gold.reference(inspection["transcript"], base)
-    log = reviews._hot_or_archived(task_root, "logs/" + producer["task_id"] + ".stdout.log")
-    gold.require(transcript == log.read_bytes(), "original50_transcript_not_runner_bound")
-    result = gold.reference(inspection["result"], base)
-    gold.require(gold.sha(result) == task["result_sha256"] and gold.decode(result) == json.loads(reply),
-                 "original50_result_not_task_bound")
-    parsed = agy.parse(transcript.decode("utf-8"), "", 0, None)
-    gold.require(not parsed.error and parsed.text == reply and parsed.resolved_model == producer["model"]
-                 and agy.identity_failure(task["model"], parsed.resolved_model) is None,
-                 "original50_transcript_model_or_result_mismatch")
-    calls: dict[tuple, dict] = {}
-    for line in jsonl_lines(transcript.decode("utf-8")):
-        if not line.strip():
-            continue
-        event = json.loads(line)
-        key = agy._completed_sources_call(event)
-        if key is not None:
-            gold.require(key not in calls or calls[key] == event["step_update"]["tool_info"],
-                         "original50_conflicting_sources_call")
-            calls[key] = event["step_update"]["tool_info"]
-    gold.require(task.get("sources_mcp_call_count") == parsed.sources_mcp_call_count == len(calls),
-                 "original50_sources_capture_count_mismatch")
+    result, calls, _ = _producer_evidence(producer, inspection["transcript"], inspection["result"], base, task_root,
+                                          authors, "original50")
     judgments = gold.decode(result)
     gold.validate(judgments, NATIVE_JUDGMENTS, "native original50 judgments")
     expected = {row["card_id"]: row for row in packet["heldout"]}
@@ -675,6 +720,79 @@ def _verify_native50(inspection: dict, packet: dict, spec: dict, base: Path, adm
         for facet in ("meaning", "stress"):
             _native50_sources(row[facet], facet, lemma, calls)
     return [{"id": a["task_id"], "family": a["family"]} for a in authors]
+
+
+def _task_root() -> Path:
+    from lu_machinery.review import record_cf_verdict as reviews
+
+    primary = reviews._review_repository_root("learn-ukrainian/learn-ukrainian.github.io", PROJECT_ROOT)
+    return primary / "batch_state/tasks"
+
+
+def _verify_full_review(review: dict, packet: dict, spec: dict, base: Path, authors: list[dict]) -> dict:
+    """Replay both automated review seats over the whole population (#13639 R5); write no authority.
+
+    `authors` are the authenticated held-out authors: the steward's reconciliation of every lexical decision.
+    Each seat is one family outside every author family, the two families differ, and every chunk is replayed
+    like the held-out producer. Each seat must judge every population card exactly once, at its exact version,
+    with a cited Sources check per audit field of the card and for stress. Returns each card's seat verdicts,
+    whether any seat rejected, and when the last chunk task finished.
+    """
+    from datetime import datetime
+
+    gold.validate(review, FULL_REVIEW, "full review receipt")
+    gold.require(bool(authors), "full_review_authors_unbound")
+    gold.require(review["frozen"] == spec["frozen"] and review["population_sha256"] == packet["population_sha256"],
+                 "full_review_population_changed")
+    families = [seat["family"] for seat in review["seats"]]
+    gold.require(len(set(families)) == 2 and not set(families) & {a["family"] for a in authors},
+                 "full_review_seats_not_independent")
+    population = {row["card_id"]: row for row in packet["judgment_cards"]}
+    task_root = _task_root()
+    verdicts: dict[str, list[dict]] = {card_id: [] for card_id in population}
+    finished, tasks = [], set()
+    for seat in review["seats"]:
+        seen: set[str] = set()
+        for chunk in seat["chunks"]:
+            producer = chunk["producer"]
+            gold.require(producer["family"] == seat["family"] and producer["task_id"] not in tasks,
+                         "full_review_chunk_not_seat_bound")
+            tasks.add(producer["task_id"])
+            result, calls, task = _producer_evidence(producer, chunk["transcript"], chunk["result"], base, task_root,
+                                                     authors, "full_review")
+            when = task.get("finished_at")
+            if not isinstance(when, str):
+                raise gold.Refusal("full_review_task_time_unknown")
+            finished_at = datetime.fromisoformat(when.replace("Z", "+00:00"))
+            gold.require(finished_at.tzinfo is not None, "full_review_task_time_unknown")
+            finished.append(finished_at)
+            judgments = gold.decode(result)
+            gold.validate(judgments, REVIEW_JUDGMENTS, "full review judgments")
+            gold.require(judgments["population_sha256"] == packet["population_sha256"], "full_review_population_changed")
+            for item in judgments["items"]:
+                card = population.get(item["card_id"])
+                if card is None or item["card_id"] in seen:
+                    raise gold.Refusal("full_review_denominator")
+                seen.add(item["card_id"])
+                gold.require(item["card_version"] == card["card_version"], "full_review_version_changed")
+                required = {*card["fields"], "stress"}
+                checked = [check["field"] for check in item["checks"]]
+                gold.require(len(checked) == len(set(checked)) and set(checked) == required,
+                             "full_review_check_coverage")
+                gold.require((item["field"] in card["fields"]) if item["verdict"] == "reject"
+                             else item["field"] is None, "full_review_reject_without_field")
+                lemma = card["card"]["key_at_creation"]["spelling"]
+                for check in item["checks"]:
+                    _native50_sources({"reason": item["reason"], "calls": check["calls"]},
+                                      "stress" if check["field"] == "stress" else "meaning", lemma, calls,
+                                      "full_review")
+                verdicts[item["card_id"]].append({"family": seat["family"], "verdict": item["verdict"],
+                                                  "field": item["field"], "reason": item["reason"]})
+        gold.require(seen == set(population), "full_review_denominator")
+    return {"verdicts": verdicts, "rejected": any(row["verdict"] == "reject" for rows in verdicts.values()
+                                                  for row in rows),
+            "finished_at": max(finished).isoformat().replace("+00:00", "Z")}
+
 FINDING = gold.obj({"code": {"enum": ["invented_ukrainian", "wrong_identity", "material"]},
                     "owner": gold.TEXT, "dependency": gold.TEXT, "evidence": gold.REF})
 SCORE = gold.obj({"facet": {"enum": list(FACETS)}, "verdict": {"enum": ["pass", "fail"]},
@@ -778,31 +896,40 @@ def _batch_admission(authority: CertificationAuthority, kind: str, build_id: str
 
 
 def _batch_evidence(kind: str, spec: dict, base: Path, frozen: dict, cards: list[dict], packet: dict | None,
-                    prerequisites: dict, inspection_authors: list[dict] | None = None) -> list[str]:
+                    prerequisites: dict, *, selection: tuple[dict, str] | None = None,
+                    independent_of: list[dict] | None = None) -> tuple[list[str], list[dict]]:
     """Replay complete data, mechanics and the human audit; shared by versions 3 and 4.
 
-    `inspection_authors` (version 4 only) are the authenticated held-out inspection authors. The accepting
-    mechanics actor must differ from each in ID and family; with none authenticated, independence is unbound.
+    Version 4 passes `selection`, the pinned A1 selection and its digest, which selects the A1-scoped complete-data
+    replay (R6), and `independent_of`: the authenticated held-out authors and the steward-admitted builder authors.
+    The accepting mechanics actor must differ from each in ID and family (R3); `[]` means one of the two sets is
+    unbound, which holds acceptance as unbound. Returns the holds and the actors this evidence names.
     """
     holds = []
     authors = [spec["author"]]
+    named = []
     complete_data, mechanics, audit = (prerequisites[name] for name in
                                        ("complete_data_receipt", "mechanics_receipt", "human_audit"))
     if complete_data is not None:
         data = gold.decode(gold.reference(complete_data, base))
-        gold.validate(data, CODE_FIRST_DATA, kind + " complete-data replay")
-        gold.complete_data(data, (base / complete_data["path"]).parent)
+        gold.validate(data, CODE_FIRST_DATA if selection is None else A1_DATA, kind + " complete-data replay")
+        if selection is None:
+            gold.complete_data(data, (base / complete_data["path"]).parent)
+        else:
+            gold.complete_data_a1(data, (base / complete_data["path"]).parent, *selection)
         authors.append(data["roles"]["assembler"])
+        named.append(data["roles"]["assembler"])
     if mechanics is not None:
         evidence = gold.decode(gold.reference(mechanics, base))
         gold.validate(evidence, MECHANICS, kind + " mechanics acceptance")
         gold.require(evidence["frozen"] == frozen and evidence["cards_sha256"] == digest(cards),
                      "Mechanics binds another " + kind)
-        if inspection_authors is not None:
-            if not inspection_authors:
+        if independent_of is not None:
+            if not independent_of:
                 holds.append("mechanics_independent_acceptance_unbound")
-            authors.extend(inspection_authors)
+            authors.extend(independent_of)
         accepted_by = evidence["accepted_by"]
+        named.append(accepted_by)
         gold.require(all(accepted_by["id"] != author["id"] and accepted_by["family"] != author["family"]
                          for author in authors),
                      f"Self-accepted {kind} mechanics")
@@ -813,10 +940,14 @@ def _batch_evidence(kind: str, spec: dict, base: Path, frozen: dict, cards: list
 
         submission = gold.decode(gold.reference(audit, base))
         gold.validate(submission, RANGE_AUDIT, kind + " human audit")
-        human.decision_records(packet, submission)
-        if any(row["verdict"] == "reject" for row in submission["decisions"]):
-            holds.append("MATERIAL_FINDING_HOLDS_BATCH")
-    return holds
+        if packet.get("owner_sample", False) is None:
+            # Version 4: no seeded owner sample exists until the seed and both verified reviews do.
+            holds.append("owner_sample_not_drawn")
+        else:
+            human.decision_records(packet, submission)
+            if any(row["verdict"] == "reject" for row in submission["decisions"]):
+                holds.append("MATERIAL_FINDING_HOLDS_BATCH")
+    return holds, named
 
 
 def _evaluate_range(spec_path: Path, spec_sha256: str, spec: dict) -> dict:
@@ -864,7 +995,7 @@ def _evaluate_range(spec_path: Path, spec_sha256: str, spec: dict) -> dict:
     if prerequisites["original50_receipt"] is not None:
         # The A1 anchor is a certified A1 selection (version 4) receipt; the field name is historical.
         _replayed_receipt(authority, prerequisites["original50_receipt"], base, version=SELECTION_RECEIPT_VERSION)
-    holds.extend(_batch_evidence("range", spec, base, frozen, cards, packet, prerequisites))
+    holds.extend(_batch_evidence("range", spec, base, frozen, cards, packet, prerequisites)[0])
     return {"schema_version": RANGE_RECEIPT_VERSION, "status": "HELD" if holds else "CERTIFIED",
             "spec": {"path": spec_path.name, "sha256": spec_sha256}, "frozen": frozen, "build_id": build_id,
             "case_count": len(cards), "unit_count": unit_count, "unit_hold_count": unit_hold_count,
@@ -936,8 +1067,7 @@ def _evaluate_selection(spec_path: Path, spec_sha256: str, spec: dict) -> dict:
                      and {entry["content_sha256"] for entry in block["inputs"]["S"].values()}
                      == {block["inputs"]["S"]["consumed"]["content_sha256"]}, "Invalid selection replay card")
         active = [card for card in cards if card["state"] == "active"]
-        packet = human.selection_packet(inputs, active, frozen, heldout_selection, heldout_input,
-                                        selection=spec["audit_selection"]) if active else None
+        packet = human.selection_packet(inputs, active, frozen, heldout_selection, heldout_input) if active else None
     inputs_block, batch = block["inputs"], "selection:" + spec["batch"]
     holds = _check_batch_snapshots(authority, "selection", spec["removal_snapshots"], [
         (category, f"{batch}:{name}", inputs_block[category][name]["content_sha256"])
@@ -946,8 +1076,11 @@ def _evaluate_selection(spec_path: Path, spec_sha256: str, spec: dict) -> dict:
         holds.append("no_auditable_active_selection_cards")
     prerequisites = {name: spec[name] for name in SELECTION_PREREQUISITES}
     admission, admission_holds = _batch_admission(authority, "selection", spec["build_id"], frozen, prerequisites,
-                                                  ("heldout_authors", "heldout_freezer"))
+                                                  ("heldout_authors", "heldout_freezer", "builder_authors", "steward"))
     holds.extend(admission_holds)
+    admitted = admission.get("prerequisites") or {}
+    # Every identity holding a role in this batch, for the steward's independence (R4).
+    roles = [spec["author"]["id"], *(actor["id"] for actor in admitted.get("builder_authors") or [])]
     inspection_authors, heldout_refusal = [], None
     if spec["heldout_receipt"] is not None:
         try:
@@ -956,14 +1089,43 @@ def _evaluate_selection(spec_path: Path, spec_sha256: str, spec: dict) -> dict:
                 raise gold.Refusal("original50_membership_version_or_source_changed")
             inspection_authors = _verify_native50(inspection, packet, spec,
                                                   (base / spec["heldout_receipt"]["path"]).parent, admission)
+            roles.extend([*(a["id"] for a in inspection_authors), inspection["producer"]["task_id"],
+                          inspection["freezer"]["identity"]])
         except (OSError, ValueError, TypeError, KeyError, RecordError) as exc:
             holds.append("heldout_refused:" + type(exc).__name__)
             heldout_refusal = {"type": type(exc).__name__, "detail": str(exc)}
-    holds.extend(_batch_evidence("selection", spec, base, frozen, cards, packet, prerequisites, inspection_authors))
+    review, full_review_refusal = None, None
+    if spec["full_review_receipt"] is not None:
+        try:
+            document = gold.decode(gold.reference(spec["full_review_receipt"], base))
+            if packet is None:  # No active card, so no population to review.
+                raise gold.Refusal("full_review_population_changed")
+            # Independence is from the authenticated held-out authors: the reconciled lexical decision authors.
+            review = _verify_full_review(document, packet, spec, (base / spec["full_review_receipt"]["path"]).parent,
+                                         [{"task_id": a["id"], "family": a["family"]} for a in inspection_authors])
+            roles.extend(chunk["producer"]["task_id"] for seat in document["seats"] for chunk in seat["chunks"])
+        except (OSError, ValueError, TypeError, KeyError, RecordError) as exc:
+            holds.append("full_review_refused:" + type(exc).__name__)
+            full_review_refusal = {"type": type(exc).__name__, "detail": str(exc)}
+    if review is not None and review["rejected"]:
+        holds.append("MATERIAL_FINDING_HOLDS_BATCH")  # Any seat reject holds the whole batch; no vote, no rerun.
+    if review is not None and packet is not None and spec["audit_selection"] is not None:
+        packet = human.owner_sample(packet, review["verdicts"], **spec["audit_selection"],
+                                    reviews_finished_at=review["finished_at"])
+    builder_authors = admitted.get("builder_authors")
+    evidence_holds, named = _batch_evidence(
+        "selection", spec, base, frozen, cards, packet, prerequisites,
+        selection=(pinned["selection"], refs["selection"]["sha256"]),
+        independent_of=[*inspection_authors, *builder_authors] if inspection_authors and builder_authors else [])
+    holds.extend(evidence_holds)
+    roles.extend(actor["id"] for actor in named)
+    if "steward" in admitted and admitted["steward"]["id"] in roles:
+        holds.append("steward_not_independent")
     return {"schema_version": SELECTION_RECEIPT_VERSION, "status": "HELD" if holds else "CERTIFIED",
             "spec": {"path": spec_path.name, "sha256": spec_sha256}, "frozen": frozen, "build_id": spec["build_id"],
             "case_count": len(cards), "selection_count": len(records), "held_count": len(held),
-            "human_packet": packet, "heldout_refusal": heldout_refusal, "holds": holds,
+            "human_packet": packet, "heldout_refusal": heldout_refusal, "full_review_refusal": full_review_refusal,
+            "holds": sorted(set(holds), key=holds.index),
             "cards": {card["card_id"]: digest(card) for card in cards}}
 
 
@@ -1144,8 +1306,8 @@ def _read_certification_receipt(ref: dict, base: Path) -> tuple[dict, Path]:
         selection_shape = gold.obj({
             **batch_shape, "schema_version": {"const": SELECTION_RECEIPT_VERSION}, "build_id": SELECTION_BUILD_ID,
             "selection_count": gold.COUNT, "held_count": OFFSET,
-            "heldout_refusal": {"anyOf": [gold.obj({"type": gold.TEXT, "detail": {"type": "string"}}),
-                                          {"type": "null"}]},
+            **{key: {"anyOf": [gold.obj({"type": gold.TEXT, "detail": {"type": "string"}}), {"type": "null"}]}
+               for key in ("heldout_refusal", "full_review_refusal")},
         })
         gold.validate(receipt, {"oneOf": [legacy_shape, range_shape, selection_shape]}, "exact-artifact receipt")
     except (OSError, ValueError, TypeError) as exc:

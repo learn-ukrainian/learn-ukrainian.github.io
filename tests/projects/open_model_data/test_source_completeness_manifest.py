@@ -1175,3 +1175,45 @@ def test_diagnostic_bundle_is_deterministic_across_hash_seeds(fixture, monkeypat
         ("raw_custody", "open-model-data"),
         ("parsing", "open-model-data"),
     ]
+
+
+@pytest.mark.parametrize("fault", [None, "legacy-input", "legacy-applicable", "sum20-dropped"])
+def test_a1_scope_keeps_every_obligation_but_legacy123(fixture, fault):
+    """Defect class: the A1 scope dropping a required source or keeping the #10512 legacy obligation (#13639 R6).
+    The A1 scope takes no legacy membership, requires SRC-LEGACY123 wholly not applicable, keeps SRC-SUM20
+    applicable, and the universe scope still refuses a requirement removed through not-applicable fields."""
+    requirements = {row["requirement_id"]: row for row in fixture.docs["requirements"]["requirements"]}
+    requirements["SRC-LEGACY123"]["fields"] = [
+        {"name": "value", "applicability": "not_applicable", "reason": "stays with #10512"}]
+    fixture.docs["source_manifest"]["ranges"] = [
+        row for row in fixture.docs["source_manifest"]["ranges"] if row["requirement_id"] != "SRC-LEGACY123"]
+    fixture.docs["stage_evidence"]["records"] = [
+        row for row in fixture.docs["stage_evidence"]["records"] if row["range_id"] != "range-19"]
+    if fault == "legacy-applicable":
+        requirements["SRC-LEGACY123"]["fields"][0]["applicability"] = "applicable"
+    if fault == "sum20-dropped":
+        requirements["SRC-SUM20"]["fields"] = [
+            {"name": "value", "applicability": "not_applicable", "reason": "dropped"}]
+    fixture.save()
+    paths = {name: path for name, path in fixture.paths.items() if fault == "legacy-input" or name != "legacy_membership"}
+    if fault is not None:
+        message = {"legacy-input": "exactly four inputs and no legacy membership",
+                   "legacy-applicable": "123 legacy cases stay with #10512",
+                   "sum20-dropped": "СУМ-20 coverage is a named prerequisite"}[fault]
+        with pytest.raises(manifest.InvalidEvidence, match=message):
+            manifest.account(paths, scope="a1")
+        return
+    outputs, receipt = manifest.account(paths, scope="a1")
+    assert (receipt["scope"], receipt["status"], receipt["gap_count"]) == ("a1", "STRUCTURALLY_ACCOUNTED", 0)
+    assert "legacy_member_count" not in receipt and "legacy_membership" not in json.loads(outputs["members.json"])
+    legacy = next(row for row in receipt["requirements"] if row["requirement_id"] == "SRC-LEGACY123")
+    assert (legacy["supplied_unit_count"], legacy["gap_count"]) == (0, 0)
+    with pytest.raises(manifest.InvalidEvidence, match="cannot be removed through not-applicable fields"):
+        manifest.account(fixture.paths)
+    args = [sys.executable, "-m", MODULE, "--scope", "a1", "--output-dir", str(fixture.root / "a1-output")]
+    for name, path in paths.items():
+        args += ["--" + name.replace("_", "-"), str(path)]
+    run = subprocess.run(args, capture_output=True, text=True, env={**os.environ, "TMPDIR": str(fixture.root)},
+                         check=False, timeout=60)
+    assert run.returncode == 0, run.stderr
+    assert json.loads((fixture.root / "a1-output" / "manifest-receipt.json").read_text())["scope"] == "a1"

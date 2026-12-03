@@ -356,6 +356,7 @@ def approve_synthetic_range(packet, monkeypatch):
     a1_receipt = {"schema_version": cert.SELECTION_RECEIPT_VERSION, "spec": a1_spec, "status": "CERTIFIED",
                   "frozen": frozen, "build_id": "a1-selection-assembly.v1@sha256:" + "a" * 64, "case_count": 1,
                   "selection_count": 1, "held_count": 0, "human_packet": None, "heldout_refusal": None,
+                  "full_review_refusal": None,
                   "holds": [], "cards": {}}
 
     def replay_a1(path, pin, _spec):
@@ -376,65 +377,209 @@ def approve_synthetic_range(packet, monkeypatch):
     return card, approval, current
 
 
+REVIEW_FINISHED_AT = "2026-12-03T06:00:00Z"
+
+
+def _task_root(root, monkeypatch):
+    from lu_machinery.review import record_cf_verdict as reviews
+
+    primary = root / "engine-primary"
+    task_root = primary / "batch_state/tasks"
+    (task_root / "logs").mkdir(parents=True, exist_ok=True)
+    monkeypatch.setattr(reviews, "_review_repository_root", lambda *_args: primary)
+    return task_root
+
+
+def _task_record(task_root, actor, agent, output, **extra):
+    """A finished task record and result, as the dispatcher retains them."""
+    (task_root / (actor["task_id"] + ".result")).write_bytes(output)
+    (task_root / (actor["task_id"] + ".json")).write_text(json.dumps({
+        "status": "done", "review_branch": "engine-control", "repository": "learn-ukrainian/learn-ukrainian.github.io",
+        "resolved_model_known": True, "returncode": 0, "error": None, "review_profile": "ukrainian",
+        "agent": agent, "run_nonce": actor["run_nonce"], "model": actor["model"], "resolved_model": actor["model"],
+        "result_sha256": gold.sha(output), "resolved_model_source": f"{agent}-stream-json",
+        "finished_at": REVIEW_FINISHED_AT, **extra}))
+
+
+def agy_review_task(task_root, producer, payload, lemmas, *, agent="agy"):
+    """A finished AGY review task whose transcript completes one Sources call per (step, lemma) in `lemmas`.
+
+    Engine records only: no task approval, live authority or cohort certification.
+    """
+    text = json.dumps(payload)
+    events = [{"event": "init", "init": {"model": producer["model"]}}]
+    for step, lemma in lemmas:
+        events.append({"event": "step_update", "step_update": {
+            "conversation_id": "ENGINE", "state": "DONE", "step_index": step, "tool_name": "call_mcp_tool",
+            "tool_info": {"parameters": {"ServerName": "sources", "ToolName": "query_sum20",
+                                         "Arguments": {"word": lemma}},
+                          "output": "ENGINE source capture\u0085with Unicode separators"}}})
+    events.append({"event": "result", "result": {"status": "SUCCESS", "response": text}})
+    transcript = task_root / "logs" / (producer["task_id"] + ".stdout.log")
+    transcript.write_text("\n".join(json.dumps(event, ensure_ascii=False) for event in events) + "\n")
+    _task_record(task_root, producer, agent, text.encode(), sources_mcp_call_count=len(lemmas))
+    result = task_root / (producer["task_id"] + ".result")
+    return ({"path": str(transcript), "sha256": gold.sha(transcript.read_bytes())},
+            {"path": str(result), "sha256": gold.sha(result.read_bytes())})
+
+
+def _call(step):
+    return {"conversation_id": "ENGINE", "step_index": step, "quote": "ENGINE", "span": [0, 6]}
+
+
 def native_inspection(root, monkeypatch, rows, frozen, selection_sha256, input_sha256, *,
                       author_model="gpt-6.1-sol", producer_agent="agy", producer_model="gemini-4-neon-high",
-                      author_id="engine-author"):
+                      author_id="engine-author", freezer_is_task=True):
     """A complete AGY task-custody protocol over held-out packet rows for the real inspection adapter.
 
     Engine records only: no task approval, live authority or cohort certification.
     """
     from lu_machinery.review import record_cf_verdict as reviews
 
-    primary = root / "engine-primary"
-    task_root = primary / "batch_state/tasks"
-    (task_root / "logs").mkdir(parents=True)
-    monkeypatch.setattr(reviews, "_review_repository_root", lambda *_args: primary)
+    task_root = _task_root(root, monkeypatch)
     author = {"task_id": author_id, "run_nonce": "b" * 32, "model": author_model,
               "family": reviews.resolve_author_family(author_model)}
-    producer = {"task_id": "ENGINE-PRODUCER", "run_nonce": "b" * 32, "model": producer_model,
+    producer = {"task_id": "engine-producer", "run_nonce": "b" * 32, "model": producer_model,
                 "family": reviews.resolve_author_family(producer_model)}
     record = root / "engine-freeze.txt"
     record.write_text("ENGINE-FREEZER gpt-6.1-sol")
     pin = {"path": str(record), "sha256": gold.sha(record.read_bytes())}
-    freezer = {"identity": "ENGINE-FREEZER", "model": "gpt-6.1-sol", "task": None, "record": pin, "model_record": pin,
-               "identity_span": [0, 14], "model_identity_span": [0, 14], "model_span": [15, 26]}
+    # The freezer is a separate dispatched task (#13639 R4).
+    freezer_task = {"task_id": "ENGINE-FREEZER", "run_nonce": "b" * 32, "model": "gpt-6.1-sol", "family": "openai"}
+    freezer = {"identity": "ENGINE-FREEZER", "model": "gpt-6.1-sol", "task": freezer_task if freezer_is_task else None,
+               "record": pin,
+               "model_record": pin, "identity_span": [0, 14], "model_identity_span": [0, 14], "model_span": [15, 26]}
     scope = cert.digest({"frozen": frozen, "heldout": rows})
     judgments = {"schema_version": "a1-original50-judgments.v1", "scope_sha256": scope, "items": []}
-    events = [{"event": "init", "init": {"model": producer["model"]}}]
+    lemmas = []
     for index, row in enumerate(rows):
-        lemma = row["card"]["key_at_creation"]["spelling"]
         item = {"card_id": row["card_id"], "card_version": row["card_version"]}
         for offset, facet in enumerate(("meaning", "stress")):
             step = index * 2 + offset
             item[facet] = {"verdict": "pass", "reason": "ENGINE_FIXTURE_NOT_HUMAN_APPROVAL", "findings": [],
-                           "calls": [{"conversation_id": "ENGINE", "step_index": step, "quote": "ENGINE",
-                                      "span": [0, 6]}]}
-            events.append({"event": "step_update", "step_update": {
-                "conversation_id": "ENGINE", "state": "DONE", "step_index": step, "tool_name": "call_mcp_tool",
-                "tool_info": {"parameters": {"ServerName": "sources", "ToolName": "query_sum20",
-                                             "Arguments": {"word": lemma}},
-                              "output": "ENGINE source capture\u0085with Unicode separators"}}})
+                           "calls": [_call(step)]}
+            lemmas.append((step, row["card"]["key_at_creation"]["spelling"]))
         judgments["items"].append(item)
-    text = json.dumps(judgments)
-    events.append({"event": "result", "result": {"status": "SUCCESS", "response": text}})
-    transcript = task_root / "logs" / (producer["task_id"] + ".stdout.log")
-    transcript.write_text("\n".join(json.dumps(event, ensure_ascii=False) for event in events) + "\n")
-    task = {"status": "done", "review_branch": "engine-control", "repository": "learn-ukrainian/learn-ukrainian.github.io",
-            "resolved_model_known": True, "returncode": 0, "error": None, "review_profile": "ukrainian",
-            "sources_mcp_call_count": 2 * len(rows)}
-    for actor, agent, output in ((author, "codex", b"ENGINE_FIXTURE_NOT_HUMAN_APPROVAL"),
-                                 (producer, producer_agent, text.encode())):
-        (task_root / (actor["task_id"] + ".result")).write_bytes(output)
-        (task_root / (actor["task_id"] + ".json")).write_text(json.dumps({
-            **task, "agent": agent, "run_nonce": actor["run_nonce"], "model": actor["model"],
-            "resolved_model": actor["model"], "result_sha256": gold.sha(output),
-            "resolved_model_source": f"{agent}-stream-json"}))
-    result = task_root / (producer["task_id"] + ".result")
+    transcript, result = agy_review_task(task_root, producer, judgments, lemmas, agent=producer_agent)
+    for actor in (author, freezer_task):
+        _task_record(task_root, actor, "codex", b"ENGINE_FIXTURE_NOT_HUMAN_APPROVAL")
     return {"schema_version": "a1-original50-inspection.v1", "frozen": frozen,
             "selection_sha256": selection_sha256, "input_sha256": input_sha256, "scope_sha256": scope,
             "authors": [author], "freezer": freezer, "producer": producer,
-            "transcript": {"path": str(transcript), "sha256": gold.sha(transcript.read_bytes())},
-            "result": {"path": str(result), "sha256": gold.sha(result.read_bytes())}}
+            "transcript": transcript, "result": result}
+
+
+# Two automated review seats from two families outside the fixture's author family (openai). The certifier
+# proves only the AGY reader for google; the second family is a test stand-in for a not-yet-proven reader.
+SEATS = (("engine-seat-google", "gemini-4-neon-high"), ("engine-seat-anthropic", "claude-opus-5-5"))
+
+
+def full_review(root, monkeypatch, packet, frozen, *, seats=SEATS, verdicts=None, skip=None, forged=None):
+    """Both seats' finished chunk tasks over the whole review population, and the receipt that names them.
+
+    A seat is (task ID, model[, agent]). `verdicts` maps (seat index, card_id) to a reject field; `skip` drops
+    one (seat index, card_id) item; `forged` gives that item's first check a quote its Sources call never returned.
+    """
+    from lu_machinery.review import record_cf_verdict as reviews
+
+    task_root = _task_root(root, monkeypatch)
+    rows = []
+    for index, (task_id, model, *agent) in enumerate(seats):
+        producer = {"task_id": task_id, "run_nonce": "c" * 32, "model": model,
+                    "family": reviews.resolve_author_family(model)}
+        items, lemmas = [], []
+        for card in packet["judgment_cards"]:
+            if skip == (index, card["card_id"]):
+                continue
+            checks = []
+            for field in [*card["fields"], "stress"]:
+                lemmas.append((len(lemmas), card["card"]["key_at_creation"]["spelling"]))
+                checks.append({"field": field, "calls": [_call(len(lemmas) - 1)]})
+            if forged == (index, card["card_id"]):
+                checks[0]["calls"][0]["quote"] = "FORGED"
+            rejected = (verdicts or {}).get((index, card["card_id"]))
+            items.append({"card_id": card["card_id"], "card_version": card["card_version"],
+                          "verdict": "reject" if rejected else "accept", "field": rejected,
+                          "reason": "ENGINE_FIXTURE_NOT_A_REVIEW", "checks": checks})
+        payload = {"schema_version": "a1-full-review-judgments.v1",
+                   "population_sha256": packet["population_sha256"], "items": items}
+        transcript, result = agy_review_task(task_root, producer, payload, lemmas, agent=(agent or ["agy"])[0])
+        rows.append({"family": producer["family"],
+                     "chunks": [{"producer": producer, "transcript": transcript, "result": result}]})
+    return {"schema_version": "a1-full-review.v1", "frozen": frozen,
+            "population_sha256": packet["population_sha256"], "seats": rows}
+
+
+def a1_complete_data(root, selection, selection_ref, *, outcomes=None, universe=None, reconciler=None,
+                     approver=None, drop=None):
+    """An A1-scoped complete-data receipt over the selection words, replayable by gold.complete_data_a1.
+
+    The accounting is the source-free 20-requirement fixture in the A1 scope: no legacy membership, SRC-LEGACY123
+    wholly not applicable, and a lexical universe of exactly the selection's word IDs (or `universe`).
+    """
+    from scripts.projects.open_model_data import source_completeness_manifest as accounting
+    from tests.projects.open_model_data.test_source_completeness_manifest import Fixture
+
+    evidence = root / "a1-evidence"
+    evidence.mkdir(exist_ok=True)
+    source = Fixture(evidence)
+    docs = source.docs
+    legacy = docs["requirements"]["requirements"][-1]
+    legacy["fields"] = [{"name": "value", "applicability": "not_applicable", "reason": "stays with #10512"}]
+    ranges = docs["source_manifest"]["ranges"]
+    docs["source_manifest"]["ranges"] = [row for row in ranges if row["requirement_id"] != "SRC-LEGACY123"]
+    kept = {row["range_id"] for row in docs["source_manifest"]["ranges"]}
+    docs["stage_evidence"]["records"] = [row for row in docs["stage_evidence"]["records"] if row["range_id"] in kept]
+    unit = ranges[0]["units"][0]
+    members = [{"member_id": word_id, "locator": "selection:" + word_id,
+                "source_units": [{"range_id": ranges[0]["range_id"], "identity": unit["identity"]}]}
+               for word_id in (universe or [row["word_id"] for row in selection["records"]])]
+    index = {"schema_version": "membership-index.v1", "origin": "source_side", "members": members,
+             "provenance": {"source_locator": "fixture:a1/selection", "source_snapshot": "fixture-source-version",
+                            "consumer_version": "fixture-consumer-v1", "role": "lexical_universe"}}
+    universe_doc = docs["lexical_universe"]
+    universe_doc.update(members=members, index={**universe_doc["index"],
+                                                "sha256": write(evidence / "a1-universe-index.json", index)["sha256"],
+                                                "path": "a1-universe-index.json"})
+    paths = {name: source.paths[name] for name in accounting.scope_inputs("a1")}
+    requirements = write(paths["requirements"], docs["requirements"])["sha256"]
+    docs["source_manifest"]["requirements_sha256"] = requirements
+    manifest = write(paths["source_manifest"], docs["source_manifest"])["sha256"]
+    for name in ("stage_evidence", "lexical_universe"):
+        docs[name]["source_manifest_sha256"] = manifest
+        write(paths[name], docs[name])
+    outputs, receipt = accounting.account(paths, scope="a1")
+    receipt.pop("_input_paths")
+    directory = root / "a1-accounting"
+    directory.mkdir(exist_ok=True)
+    for name, raw in outputs.items():
+        (directory / name).write_bytes(raw)
+    refs = {name: {"path": str(path), "sha256": gold.sha(path.read_bytes())} for name, path in paths.items()}
+    refs["accounting_receipt"] = write(directory / "manifest-receipt.json", receipt)
+    lookup = write(root / "a1-sum20-lookup.json", {"fixture": "retained upstream response"})
+    capture = write(root / "a1-sum20-capture.json", {"fixture": "captured official article"})
+    rows = []
+    for record in selection["records"]:
+        if record["word_id"] == drop:
+            continue
+        outcome = (outcomes or {}).get(record["word_id"], "covered")
+        rows.append({"word_id": record["word_id"], "headword": record["text"], "outcome": outcome, "lookup": lookup,
+                     "lookup_key": record["text"], "capture": capture if outcome == "covered" else None})
+    refs["sum20_coverage"] = write(root / "a1-sum20-coverage.json", {
+        "schema_version": "sum20-upstream-coverage.v1", "selection_sha256": selection_ref["sha256"], "rows": rows})
+    opaque = write(root / "a1-independent-proof.txt", {"fixture": "external authority proof placeholder"})
+    refs["complete_data_receipt"] = write(root / "a1-clearance.json", {
+        "schema_version": "word-card-complete-data.a1.v1", "status": "COMPLETE_DATA_APPROVED", "scope": "A1 selection",
+        "accounting_sha256": refs["accounting_receipt"]["sha256"],
+        "lexical_universe_sha256": refs["lexical_universe"]["sha256"], "selection_sha256": selection_ref["sha256"],
+        "sum20_coverage_sha256": refs["sum20_coverage"]["sha256"],
+        "approved_by": approver or {"id": "claude-cto", "family": "anthropic"},
+        "reconciled_by": reconciler or {"id": "a1-reconciler", "family": "reconciler-family"},
+        "prerequisites": dict.fromkeys(("source_authority", "snapshot_boundary", "lexical_fidelity",
+                                        "a1_reconciliation"), opaque)})
+    return {"schema_version": "a1-selection-complete-data-replay.v1", "inputs": refs,
+            "universe_count": len(selection["records"]),
+            "roles": {"assembler": {"id": "a1-assembler", "family": "assembler-family"}}}
 
 
 class SelectionFixture:
@@ -455,6 +600,9 @@ class SelectionFixture:
         # Fault switches for the fake seams.
         self.consumed = {"reads": "synthetic consumed reads v1"}
         self.dropped, self.extra, self.verify_passes = set(), [], True
+        # Cards whose only judgment is an English gloss chosen in the judgment batch (the #13650 regression class).
+        self.gloss_only: set[str] = set()
+        self.gloss_row = {"record_id": 1, "pos": "noun", "translations": json.dumps(["engine"])}
         self.sources = sqlite3.connect(":memory:")
         self.sources.row_factory = sqlite3.Row
         self.sources.execute("CREATE TABLE puls_cefr (id INTEGER PRIMARY KEY, word TEXT, level TEXT)")
@@ -474,6 +622,10 @@ class SelectionFixture:
         monkeypatch.setattr(assembly, "load_inputs", self.load_inputs)
         monkeypatch.setattr(assembly, "build", self.build)
         monkeypatch.setattr(assembly, "verify_a1", lambda _inputs, _result, _suppressions: {"passed": self.verify_passes})
+        # Stand in a second reviewer family on the AGY reader; production proves only google (#13652 adds Codex).
+        monkeypatch.setattr(cert, "PRODUCER_ROUTES", {"agy": frozenset({"google", "anthropic"})})
+        self.builder_authors = [{"id": "builder-author", "family": "builder-family"}]
+        self.steward = {"id": "claude-cto", "family": "anthropic"}
         result = self.replay()
         block = result["block"]["inputs"]
         self.lock = {name: block[category][name]["content_sha256"] for category, name in cert.SELECTION_BINDINGS}
@@ -486,17 +638,21 @@ class SelectionFixture:
         bindings["O"]["suppressions"] = {"path": "selection-batch/suppressions.json", "canonical_json": True}
         write(self.authority.ledger_path, self.authority.ledger)
         cards = [result["cards"][card_id] for card_id in sorted(result["cards"])]
-        heldout_selection = {"selected": 50, "versions": {c["card_id"]: c["build"]["card_version"] for c in cards}}
         self.spec_path = self.base / "spec.json"
         self.spec = {
             "schema_version": cert.SELECTION_SPEC_VERSION, "batch": "fixture", "author": packet.spec["author"],
             "selection": self.refs, "stores": {name: name + ".db" for name in ("sources", "vesum", "grac")},
-            "heldout_selection": write(self.base / "heldout-selection.json", heldout_selection),
-            "heldout_input": write(self.base / "heldout-input.json", {"selection": heldout_selection, "cards": cards}),
+            **self.heldout(cards),
             "removal_snapshots": {"overlay": sha({"entries": []}), "suppressions": sha(documents["suppressions"])},
             "audit_selection": None, **dict.fromkeys(cert.SELECTION_PREREQUISITES),
         }
         self.freeze()
+
+    def heldout(self, cards):
+        """The freezer's pins: the held-out membership and exact versions of these 50 cards."""
+        selection = {"selected": 50, "versions": {c["card_id"]: c["build"]["card_version"] for c in cards}}
+        return {"heldout_selection": write(self.base / "heldout-selection.json", selection),
+                "heldout_input": write(self.base / "heldout-input.json", {"selection": selection, "cards": cards})}
 
     def load_inputs(self, manifest_path, registry_path, register_path, sources_db, vesum_db, atlas_db, stack,
                     scratch, heldout_manifest=None, *, grac_db=None, judgments_path=None, allow_a1=True):
@@ -505,9 +661,26 @@ class SelectionFixture:
         judgments = json.loads(Path(judgments_path).read_bytes())
         hashes = {"manifest": sha(manifest), "registry_file": sha({"effective": "registry"}),
                   "vesum_canonical": sha({"vesum": "canonical"}), "register_entries": sha({"register": "entries"})}
-        return SimpleNamespace(a1=True, manifest=manifest, judgments={}, judgments_sha256=sha(judgments),
-                               books_sha256=sha({}), hashes=hashes, records={},
-                               sources=SimpleNamespace(sources=self.sources, example_span=self.example_span))
+        sources = SimpleNamespace(
+            sources=self.sources, example_span=self.example_span, slovnyk_rows=lambda _spelling: {"ukreng": []},
+            entry_rows=lambda table, _spelling: [self.gloss_row] if table == "dmklinger_uk_en" else [])
+        return SimpleNamespace(a1=True, manifest=manifest, judgments_sha256=sha(judgments),
+                               judgments={(card_id, "english_gloss"): self.gloss_judgment(card_id)
+                                          for card_id in self.gloss_only},
+                               books_sha256=sha({}), hashes=hashes, records={}, sources=sources)
+
+    def gloss_candidate(self, card_id):
+        from scripts.atlas import word_card_foundation as foundation
+
+        return self.assembly.candidate(card_id, "english_gloss", "dmklinger", "dmklinger_uk_en:1/translations/0",
+                                       "engine", "dmklinger@sha256:" + foundation.digest(self.gloss_row)[:16])
+
+    def gloss_judgment(self, card_id):
+        """A committed `select` judgment for the card's one gloss candidate, as the judgment batch records it."""
+        chosen = self.gloss_candidate(card_id)
+        set_sha, evidence_sha = self.assembly.candidate_digests({chosen["candidate_id"]: chosen})
+        return {"decision": "select", "choices": [{"candidate_id": chosen["candidate_id"], "expected_text": "engine"}],
+                "candidate_set_sha256": set_sha, "evidence_sha256": evidence_sha}
 
     def example_span(self, locator):
         from scripts.atlas.word_card_sources import SourceAuthenticityError
@@ -550,6 +723,14 @@ class SelectionFixture:
             {**common, "field": "examples", "value": self.example, "value_norm": self.example,
              "source_id": "textbooks", "locator": "textbooks:fixture:1:1 [text:0:24]"},
         ]
+        if card_id in self.gloss_only:
+            from scripts.atlas import word_card_sources as src
+
+            chosen = self.gloss_candidate(card_id)
+            card["assertions"][1] = {
+                **common, "field": "english_gloss", "value": chosen["text"], "value_norm": src.norm_v1(chosen["text"]),
+                "source_id": chosen["source_id"], "snapshot_id": chosen["snapshot_id"], "locator": chosen["locator"],
+                "extraction_version": src.EXTRACTION[chosen["source_id"]]}
         for assertion in card["assertions"]:
             assertion["assertion_id"] = "wa_" + sha({**assertion, "card": card_id})[:24]
         return card
@@ -589,34 +770,52 @@ class SelectionFixture:
                  "prerequisites": {"frozen": self.spec["frozen"],
                                    **{name: self.spec[name] for name in cert.SELECTION_PREREQUISITES},
                                    "heldout_authors": inspection["authors"] if inspection else None,
-                                   "heldout_freezer": inspection["freezer"] if inspection else None}}
+                                   "heldout_freezer": inspection["freezer"] if inspection else None,
+                                   "builder_authors": self.builder_authors, "steward": self.steward}}
         self.authority.ledger["approved_batches"] = {self.spec["build_id"]: entry}
         write(self.authority.ledger_path, self.authority.ledger)
         return entry
 
-    def prerequisites(self, *, inspection=True, mechanics_by=None, **inspection_options):
-        """Record every prerequisite as the steward would; returns the inspection (or None)."""
-        held = self.evaluate()
-        packet = held["human_packet"]
+    def record(self, inspection):
+        """Save the spec and admit it; returns the evaluation."""
+        self.save()
+        self.admit(inspection=inspection)
+        return self.evaluate()
+
+    def prerequisites(self, *, inspection=True, mechanics_by=None, review=None, owner=None, data=None,
+                      **inspection_options):
+        """Record every prerequisite as the steward would; returns the inspection (or None).
+
+        `review` passes options to `full_review` (None for the default two seats, False for no receipt), `owner`
+        overrides the owner-sample seed and `data` the A1 complete-data options.
+        """
+        packet = self.evaluate()["human_packet"]
         record = None
         if inspection:
             record = native_inspection(self.base, self.monkeypatch, packet["heldout"], self.spec["frozen"],
                                        self.spec["heldout_selection"]["sha256"], self.spec["heldout_input"]["sha256"],
                                        **inspection_options)
             self.spec["heldout_receipt"] = write(self.base / "heldout-inspection.json", record)
+        if review is not False:
+            self.spec["full_review_receipt"] = write(self.base / "full-review.json", full_review(
+                self.base, self.monkeypatch, packet, self.spec["frozen"], **(review or {})))
+        self.spec["audit_selection"] = {"frozen_at": "2026-12-03T00:00:00Z", "seed": "fixture-owner-seed",
+                                        "seed_issued_at": "2026-12-03T12:00:00Z", "sample_size": 30, **(owner or {})}
+        packet = self.record(record)["human_packet"]
+        sample = packet["owner_sample"]
+        decided = sample["card_ids"] if sample else [row["card_id"] for row in packet["judgment_cards"]]
         self.spec["human_audit"] = write(self.base / "audit.json", {
             "packet_sha256": sha(packet), "reviewer_record": "synthetic-only",
-            "decisions": [{"card_id": row["card_id"], "verdict": "accept", "field": None,
-                           "reason": "Synthetic audit of a source-free fixture."} for row in packet["judgment_cards"]]})
+            "decisions": [{"card_id": card_id, "verdict": "accept", "field": None,
+                           "reason": "Synthetic audit of a source-free fixture."} for card_id in decided]})
         replayed = self.replay()["cards"]
         cards = [replayed[card_id] for card_id in sorted(replayed)]
         self.spec["mechanics_receipt"] = write(self.base / "mechanics.json", {
             **self.packet.mechanics, "frozen": self.spec["frozen"], "cards_sha256": sha(cards),
             "accepted_by": mechanics_by or self.packet.mechanics["accepted_by"]})
-        self.spec["complete_data_receipt"] = write(self.base / "data.json", {
-            "schema_version": "a1-complete-data-replay.v1",
-            **{key: self.packet.gold.spec[key] for key in ("inputs", "candidate_entry_count", "universe_count")},
-            "roles": {"assembler": self.packet.gold.spec["roles"]["assembler"]}})
+        selection = json.loads((self.base / "selection.json").read_bytes())
+        self.spec["complete_data_receipt"] = write(self.base / "data.json", a1_complete_data(
+            self.base, selection, self.refs["selection"], **(data or {})))
         self.save()
         self.admit(inspection=record)
         return record
