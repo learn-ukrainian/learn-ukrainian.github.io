@@ -52,7 +52,7 @@ planned and cites this decision. Its parts move as follows:
    inventory.
 4. A freeze needs every module in the replay import closure to stop
    changing. That closure includes the builder and the certifier, and versions
-   2–4 hash it (`word_card_certification.py:86-143,182-183`). The held-out
+   2–4 hash it (`word_card_certification.py:86-143,182-184`). The held-out
    review needs AGY capacity.
    Both are scarce, so they should go to the cards the curriculum ships, once.
 
@@ -252,14 +252,16 @@ version 2.
    fingerprints, and a replayable receipt naming the card's exact digest.
 2. **Authority.** `CertificationAuthority` reads the
    `word-card-review-evidence.v1` ledger. At `64135354af` (class at
-   `word_card_certification.py:155`), versions 2 and 3 store
-   `replay_implementation` (`word_card_certification.py:182-184`, used at 344
-   and 765). That is the hash of the replay import closure
-   (`word_card_certification.py:86-143`) and the runtime locks, plus
-   `RULE_PATHS`. `IMPLEMENTATION_PATHS`, which covers every `scripts/atlas/*.py`
-   file (`word_card_certification.py:37-60`, property at 178-180), is the
-   version-1 fingerprint only. A freeze needs every module in the replay
-   closure to stop changing.
+   `word_card_certification.py:155`), versions 2 and 3 freeze two separate
+   values. `implementation_sha256` is `replay_implementation`
+   (`word_card_certification.py:182-184`, checked at 344 and 765), the hash of
+   the replay import closure (`word_card_certification.py:86-143`) and the
+   runtime locks. `rules_sha256` is `rules`, the hash of `RULE_PATHS`
+   (`word_card_certification.py:175`). `IMPLEMENTATION_PATHS`, which covers
+   every `scripts/atlas/*.py` file (`word_card_certification.py:37-60`,
+   property at 178-180), is the version-1 fingerprint only. A freeze needs
+   every module in the replay closure, the runtime locks and the rule paths to
+   stop changing.
 3. **Specification and receipt.** A `word-card-certification-spec.v2`
    (`CODE_FIRST_SPEC`, 330–342) names batches from the closed enum
    `slice2`…`slice6` (334). `_evaluate_code_first` (601–708) rebuilds each batch
@@ -327,7 +329,7 @@ issue. The receipt v2 search returned only the #6321 epic.
 | G10 | No A1 v1 producer for relations, etymology, heritage, proverbs or wiki reference. Five preview facets also have no v1 field name, so carrying them needs a schema, resolver and checker change (see the field map) | Atlas; the schema change needs designated approval | #11943, #12288 |
 | G11 | Preview records live-read digests, not retained source records | Atlas | #11943 |
 | G12 | Two slice-1 pilot cards depend on the legacy `rules-v1` path | Atlas | #11627 |
-| G13 | The replay fingerprint covers every module in the replay import closure, including the A1 builder and the certifier, so active A1 card work invalidates any freeze | open-model-data with Atlas | #12658 |
+| G13 | An edit to any file in the measured replay import closure or a runtime lock invalidates the implementation pin. The closure includes the A1 builder and the certifier, so active builder work invalidates a freeze; modules outside it, such as `a1_card_projection.py` and `a1_card_examples.py`, do not (`tests/test_word_card_certification.py:75-76`) | open-model-data with Atlas | #12658 |
 
 The November 29, 2026 certification probe reported missing inputs at the
 paths named by its spec. The candidate replay found digest-matched archive

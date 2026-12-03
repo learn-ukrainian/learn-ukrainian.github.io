@@ -138,7 +138,11 @@ other active assertion quotes the source field that its
 (`word_card_verify.py:61-63`) or the store value that reader checks. The
 value readers return `None` or a reason code
 (`word_card_verify.py:111-139,160-249`), which is not source text. The
-builder highlights the asserted value in the quoted text. An assertion is
+builder highlights the source span or field that supports the assertion and
+shows the asserted value beside it. A value can be derived rather than
+quoted: `pos` is `label_pos` of the ULIF grammatical label
+(`word_card_verify.py:172-180`, `word_card_assembly.py:836-840`), so the
+asserted value need not appear in the source text. An assertion is
 `missing` when `Resolver.check` returns `row_missing` or
 `locator_unsupported` (`word_card_verify.py:84-109`). Missing rows stay
 visible in the packet and hold the batch. The same builder emits the held-out rows
