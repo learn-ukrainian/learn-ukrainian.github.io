@@ -6,6 +6,9 @@
     "wc_0133n45abd7p": [
       {"sense_id":"ws_24n55djhy4d5","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:41355 [article_text:7:2580]","snapshot_id":"sum20-mirror-article@sha256:d3aa2931185c1249b9324c22f65f20deeca5ccef1fb206163f6dd8190b47a5e1","row_sha256":"d3aa2931185c1249b9324c22f65f20deeca5ccef1fb206163f6dd8190b47a5e1","state":"unsplit"}
     ],
+    "wc_01xyq71mcrcy": [
+      {"sense_id":"ws_smnjbgzckkc3","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:8762 [article_text:5:7309]","snapshot_id":"sum20-mirror-article@sha256:50bad0f1ca51d355732d04f6aa26789439b1bc8010710c3955d1b9f47fa2eaea","row_sha256":"50bad0f1ca51d355732d04f6aa26789439b1bc8010710c3955d1b9f47fa2eaea","state":"unsplit"}
+    ],
     "wc_02jam7k0br5x": [
       {"sense_id":"ws_r5jag13jmg5m","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:28924 [article_text:5:867]","snapshot_id":"sum20-mirror-article@sha256:97e80b43fcb9aa75a2caf0571564d4902fad6f7ae084762c33f6e9c65734ff28","row_sha256":"97e80b43fcb9aa75a2caf0571564d4902fad6f7ae084762c33f6e9c65734ff28","state":"unsplit"}
     ],
@@ -18,17 +21,38 @@
     "wc_0qkwey5d2v9j": [
       {"sense_id":"ws_dg11e4p7nq61","source_id":"vts_busel_slovnyk_me","locator":"vts_busel_slovnyk_me:slovnyk_me_entries:id:4303 [full_text:5:97]","snapshot_id":"vts-article@sha256:a6649705272d5bc24caf760060ad5060ddfb12c4c13792c88fbef76858075c47","row_sha256":"a6649705272d5bc24caf760060ad5060ddfb12c4c13792c88fbef76858075c47","state":"unsplit"}
     ],
+    "wc_11stp8sq75ka": [
+      {"sense_id":"ws_16nzkfffhy6e","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:126417 [article_text:4:9801]","snapshot_id":"sum20-mirror-article@sha256:7db0a3fb5bd2e8cba6ef0e2c7809f3aba587bcb551e2db60a03414dc1c6ef0fe","row_sha256":"7db0a3fb5bd2e8cba6ef0e2c7809f3aba587bcb551e2db60a03414dc1c6ef0fe","state":"unsplit"}
+    ],
+    "wc_16se443s25m6": [
+      {"sense_id":"ws_77ry0zekh98s","source_id":"vts_busel_slovnyk_me","locator":"vts_busel_slovnyk_me:slovnyk_me_entries:id:12476 [full_text:0:1742]","snapshot_id":"vts-article@sha256:1c78aa57c9ee846b92adcbdf27103909a111cf4e76899b128cb3bb2bead2ff9e","row_sha256":"1c78aa57c9ee846b92adcbdf27103909a111cf4e76899b128cb3bb2bead2ff9e","state":"unsplit"}
+    ],
     "wc_1nf7n6beqbnw": [
       {"sense_id":"ws_rq1ade0pv91y","source_id":"vts_busel_slovnyk_me","locator":"vts_busel_slovnyk_me:slovnyk_me_entries:id:12992 [full_text:5:156]","snapshot_id":"vts-article@sha256:c2c17ceeb67c0db60a0dea5d49c98dce8abee2ef9b0dfe4806a73a4ceb82f7f9","row_sha256":"c2c17ceeb67c0db60a0dea5d49c98dce8abee2ef9b0dfe4806a73a4ceb82f7f9","state":"unsplit"}
     ],
     "wc_1p5p4tstj3d3": [
       {"sense_id":"ws_mya2gzggns1d","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:115437 [article_text:4:623]","snapshot_id":"sum20-mirror-article@sha256:b5eadf7954accd98a09d3ab1ccb6fc86728d4e879d6995eab8b3eb326ce7b7ec","row_sha256":"b5eadf7954accd98a09d3ab1ccb6fc86728d4e879d6995eab8b3eb326ce7b7ec","state":"unsplit"}
     ],
+    "wc_22htgem6q79s": [
+      {"sense_id":"ws_eg34bfkzcv15","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:69579 [article_text:4:5887]","snapshot_id":"sum20-mirror-article@sha256:dbd9a399b5ca0a354e06843980817a6c53485e82f6dff9195f899bf92230a83d","row_sha256":"dbd9a399b5ca0a354e06843980817a6c53485e82f6dff9195f899bf92230a83d","state":"unsplit"}
+    ],
     "wc_2bms3z5tgfap": [
       {"sense_id":"ws_92pb3bafcq7p","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:52169 [article_text:5:1025]","snapshot_id":"sum20-mirror-article@sha256:e10ebf15dc7a148ef35c40401c36149d7761a88d3d0343a3bc188d8e757ef980","row_sha256":"e10ebf15dc7a148ef35c40401c36149d7761a88d3d0343a3bc188d8e757ef980","state":"unsplit"}
     ],
+    "wc_2pz4fz2mf1ye": [
+      {"sense_id":"ws_t5y8k2c05et5","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:152594 [article_text:5:15571]","snapshot_id":"sum20-mirror-article@sha256:d2bb16bd631519faa73fef08ee4343dce312639acec1d930ccfe10534e29f8b9","row_sha256":"d2bb16bd631519faa73fef08ee4343dce312639acec1d930ccfe10534e29f8b9","state":"unsplit"}
+    ],
+    "wc_2qm4y2v41d81": [
+      {"sense_id":"ws_zbr84731b86v","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:139433 [article_text:3:13179]","snapshot_id":"sum20-mirror-article@sha256:3d44f8cd166718ba75a962200c077e2465b294b560c822b2b82db56fb1d1ed1d","row_sha256":"3d44f8cd166718ba75a962200c077e2465b294b560c822b2b82db56fb1d1ed1d","state":"unsplit"}
+    ],
+    "wc_33qv20nmgm94": [
+      {"sense_id":"ws_a720xnq76965","source_id":"vts_busel_slovnyk_me","locator":"vts_busel_slovnyk_me:slovnyk_me_entries:id:12431 [full_text:0:1267]","snapshot_id":"vts-article@sha256:667a115ffe349a87028a4899cc50fa3ccdd987f884b28b317ee5a152dc71ec74","row_sha256":"667a115ffe349a87028a4899cc50fa3ccdd987f884b28b317ee5a152dc71ec74","state":"unsplit"}
+    ],
     "wc_3fpr8sr6w3kh": [
       {"sense_id":"ws_sbcesjqyk3xy","source_id":"vts_busel_slovnyk_me","locator":"vts_busel_slovnyk_me:slovnyk_me_entries:id:207176 [full_text:7:1582]","snapshot_id":"vts-article@sha256:c4b9a2fd78a1ff22c2f971f54ed7a0f2301a52ef27db7a6a6f2e1039e943449f","row_sha256":"c4b9a2fd78a1ff22c2f971f54ed7a0f2301a52ef27db7a6a6f2e1039e943449f","state":"unsplit"}
+    ],
+    "wc_3n0n401kcgyz": [
+      {"sense_id":"ws_pcbafb9kn1m8","source_id":"vts_busel_slovnyk_me","locator":"vts_busel_slovnyk_me:slovnyk_me_entries:id:1958 [full_text:0:901]","snapshot_id":"vts-article@sha256:ed9cc51c672c827bbc7997ec3da871b6afb8a30652abe9c2998bd1e120b01295","row_sha256":"ed9cc51c672c827bbc7997ec3da871b6afb8a30652abe9c2998bd1e120b01295","state":"unsplit"}
     ],
     "wc_45dx1e27dmhq": [
       {"sense_id":"ws_n9hmsbkqzfm5","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:103560 [article_text:4:2604]","snapshot_id":"sum20-mirror-article@sha256:39cf636cdc8e0eda9227bed3d98e829e2395dd02e61a9cfacdac0eb5ac870faa","row_sha256":"39cf636cdc8e0eda9227bed3d98e829e2395dd02e61a9cfacdac0eb5ac870faa","state":"unsplit"}
@@ -36,8 +60,14 @@
     "wc_4h8x3k83jf6q": [
       {"sense_id":"ws_pjvy3jamcbax","source_id":"vts_busel_slovnyk_me","locator":"vts_busel_slovnyk_me:slovnyk_me_entries:id:45145 [full_text:9:160]","snapshot_id":"vts-article@sha256:61408da06e1133a4ad88fa3a9ff7983953643513f0494375b694936e6f629630","row_sha256":"61408da06e1133a4ad88fa3a9ff7983953643513f0494375b694936e6f629630","state":"unsplit"}
     ],
+    "wc_4m61x36fvpyg": [
+      {"sense_id":"ws_h37ye1et6j9f","source_id":"vts_busel_slovnyk_me","locator":"vts_busel_slovnyk_me:slovnyk_me_entries:id:11546 [full_text:0:765]","snapshot_id":"vts-article@sha256:fb68567b5c7a77811f97c99d4710e386db135370f4948f1c17e8e00205366640","row_sha256":"fb68567b5c7a77811f97c99d4710e386db135370f4948f1c17e8e00205366640","state":"unsplit"}
+    ],
     "wc_5aj7xj8rxgbs": [
       {"sense_id":"ws_3wzwvhpvhvj1","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:122507 [article_text:7:154]","snapshot_id":"sum20-mirror-article@sha256:d58d4f933afb3c35885aa8a6328163d7d16ec0203a3c3384235674a6b0713b8b","row_sha256":"d58d4f933afb3c35885aa8a6328163d7d16ec0203a3c3384235674a6b0713b8b","state":"unsplit"}
+    ],
+    "wc_5rny178g4z4b": [
+      {"sense_id":"ws_yew2c2s71fk0","source_id":"vts_busel_slovnyk_me","locator":"vts_busel_slovnyk_me:slovnyk_me_entries:id:10681 [full_text:7:1181]","snapshot_id":"vts-article@sha256:fa9d16ffda896bfd39e2c12125310e0671396ba3dceb16329e6f50279b8e51b2","row_sha256":"fa9d16ffda896bfd39e2c12125310e0671396ba3dceb16329e6f50279b8e51b2","state":"unsplit"}
     ],
     "wc_5s6jgcn5qp8n": [
       {"sense_id":"ws_vatxcegddsx6","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:10516 [article_text:5:1541]","snapshot_id":"sum20-mirror-article@sha256:26d04d89b8a460c17b4b0a180c79410602e6c5649aa799b12606ccb5c38d32ba","row_sha256":"26d04d89b8a460c17b4b0a180c79410602e6c5649aa799b12606ccb5c38d32ba","state":"unsplit"}
@@ -60,6 +90,12 @@
     "wc_75hgxg6s9p6f": [
       {"sense_id":"ws_9nhqcp2ae4dg","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:88047 [article_text:11:859]","snapshot_id":"sum20-mirror-article@sha256:83cceb0460ee5983a77f36f3477ce0b57989a8f5da3c4bc651cb6035fe360d80","row_sha256":"83cceb0460ee5983a77f36f3477ce0b57989a8f5da3c4bc651cb6035fe360d80","state":"unsplit"}
     ],
+    "wc_76vs7kdw5jmm": [
+      {"sense_id":"ws_45sbe16hdz7x","source_id":"vts_busel_slovnyk_me","locator":"vts_busel_slovnyk_me:slovnyk_me_entries:id:2166 [full_text:7:263]","snapshot_id":"vts-article@sha256:8f07e46046c050c08d1375afd1197aca0c3166a4e28b339c3255df3692319a8e","row_sha256":"8f07e46046c050c08d1375afd1197aca0c3166a4e28b339c3255df3692319a8e","state":"unsplit"}
+    ],
+    "wc_7je4p6gv77tg": [
+      {"sense_id":"ws_w281nne0ddh9","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:42080 [article_text:7:5611]","snapshot_id":"sum20-mirror-article@sha256:989076ef207e9b2b7deb05ff0312f85e0c84b3efb1978363d8e26293db466002","row_sha256":"989076ef207e9b2b7deb05ff0312f85e0c84b3efb1978363d8e26293db466002","state":"unsplit"}
+    ],
     "wc_7tz2fj0jds88": [
       {"sense_id":"ws_371bqa591wxk","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:113496 [article_text:6:2900]","snapshot_id":"sum20-mirror-article@sha256:60b2ed9b03f42b1684da8d0f69e6649d60b584551e709c3a05342ad519c1c125","row_sha256":"60b2ed9b03f42b1684da8d0f69e6649d60b584551e709c3a05342ad519c1c125","state":"unsplit"}
     ],
@@ -68,6 +104,9 @@
     ],
     "wc_7x7524cbthbk": [
       {"sense_id":"ws_pgpzebs4qyqr","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:128751 [article_text:8:2400]","snapshot_id":"sum20-mirror-article@sha256:5e63e3fc369b1fb9e118cf7b22ddde968a9b70edf469113910332efc0f4e1061","row_sha256":"5e63e3fc369b1fb9e118cf7b22ddde968a9b70edf469113910332efc0f4e1061","state":"unsplit"}
+    ],
+    "wc_80w8202kdfmp": [
+      {"sense_id":"ws_kk490je7ygba","source_id":"vts_busel_slovnyk_me","locator":"vts_busel_slovnyk_me:slovnyk_me_entries:id:4596 [full_text:6:184]","snapshot_id":"vts-article@sha256:b243db854fed2f96293579ebff29b443935d14e62159b4a52912681a24456526","row_sha256":"b243db854fed2f96293579ebff29b443935d14e62159b4a52912681a24456526","state":"unsplit"}
     ],
     "wc_82twc1q4ht7f": [
       {"sense_id":"ws_2vk5zz2egr4z","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:156471 [article_text:6:6232]","snapshot_id":"sum20-mirror-article@sha256:460f80401fd4c0d6e6d19d9fe70be56515afc23c93c5f995d78d23b14d2606fc","row_sha256":"460f80401fd4c0d6e6d19d9fe70be56515afc23c93c5f995d78d23b14d2606fc","state":"unsplit"}
@@ -81,11 +120,23 @@
     "wc_96dghrwzk254": [
       {"sense_id":"ws_z87200z1pvqj","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:20333 [article_text:5:1133]","snapshot_id":"sum20-mirror-article@sha256:72afdcaea31dc265d040856196470b30fc828718b937e26dcf1bf85792418ef7","row_sha256":"72afdcaea31dc265d040856196470b30fc828718b937e26dcf1bf85792418ef7","state":"unsplit"}
     ],
+    "wc_9cv96acr1frj": [
+      {"sense_id":"ws_meyjx0zra1bc","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:134866 [article_text:8:1313]","snapshot_id":"sum20-mirror-article@sha256:b2d80288f5ebf9eb36ed8c8b439db89ea4b23d4bf760d1f14460a397163bb662","row_sha256":"b2d80288f5ebf9eb36ed8c8b439db89ea4b23d4bf760d1f14460a397163bb662","state":"unsplit"}
+    ],
+    "wc_9dxss4qn8h3d": [
+      {"sense_id":"ws_etf0etvrt0yf","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:48439 [article_text:6:3417]","snapshot_id":"sum20-mirror-article@sha256:fb639ca5221410b2cde431d6d5c73ca6b47e7a161e9ffd38c4b43593b5869e55","row_sha256":"fb639ca5221410b2cde431d6d5c73ca6b47e7a161e9ffd38c4b43593b5869e55","state":"unsplit"}
+    ],
+    "wc_9fhkdaedphth": [
+      {"sense_id":"ws_fhazb12qjh7k","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:138414 [article_text:8:3377]","snapshot_id":"sum20-mirror-article@sha256:a2d1b32dda2a7de89662a31ec440c7b904edca38672f3c2242f0fce63435621b","row_sha256":"a2d1b32dda2a7de89662a31ec440c7b904edca38672f3c2242f0fce63435621b","state":"unsplit"}
+    ],
     "wc_9gaycsfqq3jc": [
       {"sense_id":"ws_vp966vv32vk8","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:50515 [article_text:6:416]","snapshot_id":"sum20-mirror-article@sha256:edc88909cf4a64bfc42de329f33d6520287a7b59ebb96e8e77731671df35d9d0","row_sha256":"edc88909cf4a64bfc42de329f33d6520287a7b59ebb96e8e77731671df35d9d0","state":"unsplit"}
     ],
     "wc_9hjj9v32w391": [
       {"sense_id":"ws_8txg443vw6p1","source_id":"vts_busel_slovnyk_me","locator":"vts_busel_slovnyk_me:slovnyk_me_entries:id:6049 [full_text:0:124]","snapshot_id":"vts-article@sha256:2068493cbdeab4dd82ec491e63eb887db47266e0228fd1eb405b2eab54e32d7c","row_sha256":"2068493cbdeab4dd82ec491e63eb887db47266e0228fd1eb405b2eab54e32d7c","state":"unsplit"}
+    ],
+    "wc_9sx49mn7gh14": [
+      {"sense_id":"ws_hac6530kv7re","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:155738 [article_text:4:3477]","snapshot_id":"sum20-mirror-article@sha256:f5dce49340c738485bca207295b63cdbf57aeda6dcb6e150a7358f07ea228359","row_sha256":"f5dce49340c738485bca207295b63cdbf57aeda6dcb6e150a7358f07ea228359","state":"unsplit"}
     ],
     "wc_9xmdrk4yxz4g": [
       {"sense_id":"ws_4bw7phsgr25h","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:112315 [article_text:8:272]","snapshot_id":"sum20-mirror-article@sha256:b78fbd79c10a72df2feac6b413d2aedc4d201af341ad662fa3890bf4216316e2","row_sha256":"b78fbd79c10a72df2feac6b413d2aedc4d201af341ad662fa3890bf4216316e2","state":"unsplit"}
@@ -102,11 +153,26 @@
     "wc_bqsdwnq1ghr1": [
       {"sense_id":"ws_1wqvjpyz5prt","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:40911 [article_text:10:1026]","snapshot_id":"sum20-mirror-article@sha256:2308f967fc5de811765c5c64a553a7b803d1db4a8f114f7e524242bf3f44a695","row_sha256":"2308f967fc5de811765c5c64a553a7b803d1db4a8f114f7e524242bf3f44a695","state":"unsplit"}
     ],
+    "wc_c1vmktebvgsd": [
+      {"sense_id":"ws_4gxbfbw3btyk","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:20332 [article_text:401:2321]","snapshot_id":"sum20-mirror-article@sha256:552c5b49f1a190c75efc4b06718b06938f9369f05bc9871cbb6fc713b6c74551","row_sha256":"552c5b49f1a190c75efc4b06718b06938f9369f05bc9871cbb6fc713b6c74551","state":"unsplit"}
+    ],
+    "wc_c2wqq0y4tdf3": [
+      {"sense_id":"ws_67b6vd6fbwcq","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:56640 [article_text:4:5519]","snapshot_id":"sum20-mirror-article@sha256:441c63ae38e0821fb6051ac16566b9646d56b57a5bcd9e23e84e55e86c3c5219","row_sha256":"441c63ae38e0821fb6051ac16566b9646d56b57a5bcd9e23e84e55e86c3c5219","state":"unsplit"}
+    ],
     "wc_c2y8pz4hq7v8": [
       {"sense_id":"ws_pwpddb6vrx8j","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:57348 [article_text:10:56]","snapshot_id":"sum20-mirror-article@sha256:753d3c86a177b9b1c54b9adcc1987f6281e5e8430d7ed39e4b857ccdb8158e46","row_sha256":"753d3c86a177b9b1c54b9adcc1987f6281e5e8430d7ed39e4b857ccdb8158e46","state":"unsplit"}
     ],
+    "wc_cahfacc2r044": [
+      {"sense_id":"ws_bk9map5epj91","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:85926 [article_text:5:6488]","snapshot_id":"sum20-mirror-article@sha256:b5cf8d537f9fa0c7aba5d5eed5b1be1862de4884439ce7c5652664f275978ba9","row_sha256":"b5cf8d537f9fa0c7aba5d5eed5b1be1862de4884439ce7c5652664f275978ba9","state":"unsplit"}
+    ],
     "wc_cb293gm63402": [
       {"sense_id":"ws_we14p51w51hm","source_id":"vts_busel_slovnyk_me","locator":"vts_busel_slovnyk_me:slovnyk_me_entries:id:12502 [full_text:8:188]","snapshot_id":"vts-article@sha256:c6f21c2ab8a4c4cf3ecd235dc9337e4756f0f442b263638757d07cc59021cb87","row_sha256":"c6f21c2ab8a4c4cf3ecd235dc9337e4756f0f442b263638757d07cc59021cb87","state":"unsplit"}
+    ],
+    "wc_ccskdp7tg7fr": [
+      {"sense_id":"ws_xwqn085jtwae","source_id":"vts_busel_slovnyk_me","locator":"vts_busel_slovnyk_me:slovnyk_me_entries:id:13158 [full_text:4:109]","snapshot_id":"vts-article@sha256:0559f77e7bca13093f62854800a1669a75d8e8c03270cd4399749d55f2343db7","row_sha256":"0559f77e7bca13093f62854800a1669a75d8e8c03270cd4399749d55f2343db7","state":"unsplit"}
+    ],
+    "wc_cg1z7vxwe7ts": [
+      {"sense_id":"ws_84frkbcxp44e","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:13511 [article_text:6:4050]","snapshot_id":"sum20-mirror-article@sha256:24f987ebd0e5f248cf5c323746c1b0f8d0b5bfe9d493e7e063af97cf63cd02d1","row_sha256":"24f987ebd0e5f248cf5c323746c1b0f8d0b5bfe9d493e7e063af97cf63cd02d1","state":"unsplit"}
     ],
     "wc_cmqq2k3f69dq": [
       {"sense_id":"ws_e5hxv7ehx5a9","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:22811 [article_text:4:7204]","snapshot_id":"sum20-mirror-article@sha256:c43bdc67ae0ec00db1646be8f9ff4dd7126c57cbb51a5cbcd82e5423d9849dfe","row_sha256":"c43bdc67ae0ec00db1646be8f9ff4dd7126c57cbb51a5cbcd82e5423d9849dfe","state":"unsplit"}
@@ -132,6 +198,9 @@
     "wc_efv99zryce4s": [
       {"sense_id":"ws_9herrv9a1agn","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:13432 [article_text:6:1185]","snapshot_id":"sum20-mirror-article@sha256:1ef76ffea45da35d2a705487f728fdf82e089514a02800857b057dbd801b30da","row_sha256":"1ef76ffea45da35d2a705487f728fdf82e089514a02800857b057dbd801b30da","state":"unsplit"}
     ],
+    "wc_ej8v791n10g9": [
+      {"sense_id":"ws_r0na0n5h3805","source_id":"vts_busel_slovnyk_me","locator":"vts_busel_slovnyk_me:slovnyk_me_entries:id:2215 [full_text:6:272]","snapshot_id":"vts-article@sha256:f8b830523c4ce31b8fb9edb3837bb579ae131c4a2c914aed3dd30769bcdc0df6","row_sha256":"f8b830523c4ce31b8fb9edb3837bb579ae131c4a2c914aed3dd30769bcdc0df6","state":"unsplit"}
+    ],
     "wc_eqhd6pm3d2n4": [
       {"locator":"ulif:ulif_dictua_entries:id:108232 [sense_gloss[0]]","snapshot_id":"ulif-entry-page@sha256:388607ba0617588dad041221ed213e3ef5ce766386a75cb1aeb8ca730d17007f","row_sha256":"09a15d484547493e30fae4007574ad9a475a9ccced8c41a1dcc641dd1185fea9","sense_id":"ws_hkf6cadwbpsb"},
       {"locator":"ulif:ulif_dictua_entries:id:108232 [sense_gloss[1]]","snapshot_id":"ulif-entry-page@sha256:388607ba0617588dad041221ed213e3ef5ce766386a75cb1aeb8ca730d17007f","row_sha256":"09a15d484547493e30fae4007574ad9a475a9ccced8c41a1dcc641dd1185fea9","sense_id":"ws_v7gmfjsrykxk"}
@@ -141,6 +210,9 @@
     ],
     "wc_ezw2j6fng108": [
       {"locator":"ulif:ulif_dictua_entries:id:13603 [sense_gloss[0]]","snapshot_id":"ulif-entry-page@sha256:a84b0a56228b6e8ad6f04f697844c251b53f7d9661f19a0e04571ca190f69415","row_sha256":"b57a830500c64f452b817d0383e8f0113a4e6b48aed0f40426cf9cf277dc6f29","sense_id":"ws_t0y2k72jrgqc","label_hold":"ulif_source_label_case_error"}
+    ],
+    "wc_f88pcfwnvwr4": [
+      {"sense_id":"ws_eezgy3r94gdm","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:50797 [article_text:6:1612]","snapshot_id":"sum20-mirror-article@sha256:23ea35032f4f3b4dc67bfaa916c131cb296b4e665e855a47bf8594bce77932b1","row_sha256":"23ea35032f4f3b4dc67bfaa916c131cb296b4e665e855a47bf8594bce77932b1","state":"unsplit"}
     ],
     "wc_fbr2nmz9z513": [
       {"sense_id":"ws_5d4yjvnc1mgx","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:5647 [article_text:7:6025]","snapshot_id":"sum20-mirror-article@sha256:360ea05df403de1721441180d0919dea57bc08261cc085118788247f1ad4963d","row_sha256":"360ea05df403de1721441180d0919dea57bc08261cc085118788247f1ad4963d","state":"unsplit"}
@@ -163,6 +235,9 @@
     "wc_gazdjhenkfq4": [
       {"sense_id":"ws_e4h97vw78b22","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:113288 [article_text:7:1771]","snapshot_id":"sum20-mirror-article@sha256:d8b6a137bd7c9f464b07b2abf7c7d676910564361ba28637ab4e095d452f96f0","row_sha256":"d8b6a137bd7c9f464b07b2abf7c7d676910564361ba28637ab4e095d452f96f0","state":"unsplit"}
     ],
+    "wc_ge2yhhdpc85b": [
+      {"sense_id":"ws_fb26rcq59n93","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:18471 [article_text:10:324]","snapshot_id":"sum20-mirror-article@sha256:f5966c5508dae1ddbd4b34dfcce4a5f5478d6117ab1d487677a4a540798db171","row_sha256":"f5966c5508dae1ddbd4b34dfcce4a5f5478d6117ab1d487677a4a540798db171","state":"unsplit"}
+    ],
     "wc_gft9yet8t8sm": [
       {"sense_id":"ws_1sbeq96wqyd1","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:63547 [article_text:4:5641]","snapshot_id":"sum20-mirror-article@sha256:991b5a75923a855711e99725a686b2f39c3bd6e477e2dd39b9e8bc25a68f743a","row_sha256":"991b5a75923a855711e99725a686b2f39c3bd6e477e2dd39b9e8bc25a68f743a","state":"unsplit"}
     ],
@@ -172,11 +247,26 @@
     "wc_gpyen7vrnybr": [
       {"sense_id":"ws_s3nzxxah7ram","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:125117 [article_text:5:20476]","snapshot_id":"sum20-mirror-article@sha256:dca119f0277a8493b930cc7d5ce9e9f4af67313cac0e8fce7b8e170452734ce2","row_sha256":"dca119f0277a8493b930cc7d5ce9e9f4af67313cac0e8fce7b8e170452734ce2","state":"unsplit"}
     ],
+    "wc_gsawj9bsnmxf": [
+      {"sense_id":"ws_3t099vs05aw6","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:137819 [article_text:5:744]","snapshot_id":"sum20-mirror-article@sha256:c37b8d9b578bd5cbf2febcf5e20b1e54dcccc542002c93e30af202242a8abba2","row_sha256":"c37b8d9b578bd5cbf2febcf5e20b1e54dcccc542002c93e30af202242a8abba2","state":"unsplit"}
+    ],
     "wc_hky57016s62m": [
       {"locator":"ulif:ulif_dictua_entries:id:71359 [sense_gloss[0]]","snapshot_id":"ulif-entry-page@sha256:6189a6e281c30d02f401f793fe62ad558675f99411aaf4b80eea6f3ee8b240e3","row_sha256":"256b7f7bbad8f0806fab3ccafc9d1896dfbf5350661107d88f6e209756f7f52b","sense_id":"ws_kcb9m119rc09"}
     ],
+    "wc_hn6g7zbfx7vj": [
+      {"sense_id":"ws_pre80g48em09","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:134643 [article_text:8:516]","snapshot_id":"sum20-mirror-article@sha256:aed02bdb71176c8d11f7689ee4624135381008dfa928bb3c16a8067d4bd02b18","row_sha256":"aed02bdb71176c8d11f7689ee4624135381008dfa928bb3c16a8067d4bd02b18","state":"unsplit"}
+    ],
+    "wc_hqegd3tewbkh": [
+      {"sense_id":"ws_8yybzqdqsmh3","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:140077 [article_text:4:31505]","snapshot_id":"sum20-mirror-article@sha256:3aa25f81fd3f060c4f6e56a4efe15d74d98fc2549f679365b1b1a048a3febc83","row_sha256":"3aa25f81fd3f060c4f6e56a4efe15d74d98fc2549f679365b1b1a048a3febc83","state":"unsplit"}
+    ],
+    "wc_jqew4381q230": [
+      {"sense_id":"ws_d7qbxxwxry7k","source_id":"vts_busel_slovnyk_me","locator":"vts_busel_slovnyk_me:slovnyk_me_entries:id:13066 [full_text:8:60]","snapshot_id":"vts-article@sha256:b8d13a19b60a399e1f827e5232a606a51220f93c3b3c6d3cf65c49c7618ec087","row_sha256":"b8d13a19b60a399e1f827e5232a606a51220f93c3b3c6d3cf65c49c7618ec087","state":"unsplit"}
+    ],
     "wc_jz7kgbr5tpbx": [
       {"locator":"ulif:ulif_dictua_entries:id:216277 [sense_gloss[0]]","snapshot_id":"ulif-entry-page@sha256:fd12be7e17feffe2f9c591a7a9574bea88f83e08cc65750334a009f8e35ce3a6","row_sha256":"ffd6938fcb28a31954e9df0d14012429e037251dfe358d53013a634eee2350fc","sense_id":"ws_0fmjmatz7g72"}
+    ],
+    "wc_jzzzhhz6gbkd": [
+      {"sense_id":"ws_69rr2d5p7n8e","source_id":"vts_busel_slovnyk_me","locator":"vts_busel_slovnyk_me:slovnyk_me_entries:id:8522 [full_text:8:257]","snapshot_id":"vts-article@sha256:37b5748efa8fe2fcb94f6ae35f30e5950fccad7841abfa851a658e5df94f0866","row_sha256":"37b5748efa8fe2fcb94f6ae35f30e5950fccad7841abfa851a658e5df94f0866","state":"unsplit"}
     ],
     "wc_k2yrx6s9cy3q": [
       {"sense_id":"ws_4scqa0ca6vd6","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:75147 [article_text:3:3672]","snapshot_id":"sum20-mirror-article@sha256:f9316ba429d3fe9abf94b9d2b9622026d54edf1a97aaa929157c710f198a25af","row_sha256":"f9316ba429d3fe9abf94b9d2b9622026d54edf1a97aaa929157c710f198a25af","state":"unsplit"}
@@ -184,8 +274,26 @@
     "wc_kkaz8n9rwpay": [
       {"sense_id":"ws_wxghxcsckbty","source_id":"vts_busel_slovnyk_me","locator":"vts_busel_slovnyk_me:slovnyk_me_entries:id:13180 [full_text:7:252]","snapshot_id":"vts-article@sha256:cb21f592e3e12df7ae6ab959377a494e7c12115d383c415de8139f94d30086b8","row_sha256":"cb21f592e3e12df7ae6ab959377a494e7c12115d383c415de8139f94d30086b8","state":"unsplit"}
     ],
+    "wc_kpafsy0mfg2a": [
+      {"sense_id":"ws_jn2w41dqmrds","source_id":"vts_busel_slovnyk_me","locator":"vts_busel_slovnyk_me:slovnyk_me_entries:id:11966 [full_text:12:193]","snapshot_id":"vts-article@sha256:9878a26eef69e01d6dd753969d1a27803e42ebfadd3b1f6587d68a607ca64d06","row_sha256":"9878a26eef69e01d6dd753969d1a27803e42ebfadd3b1f6587d68a607ca64d06","state":"unsplit"}
+    ],
     "wc_kqamzct8hh5t": [
       {"sense_id":"ws_0d8zmmpm4300","source_id":"vts_busel_slovnyk_me","locator":"vts_busel_slovnyk_me:slovnyk_me_entries:id:6687 [full_text:5:2060]","snapshot_id":"vts-article@sha256:fe8c65bad20494c9203497036ac654529875c064e309f46366135a697e408bba","row_sha256":"fe8c65bad20494c9203497036ac654529875c064e309f46366135a697e408bba","state":"unsplit"}
+    ],
+    "wc_m1bccqsq14cx": [
+      {"sense_id":"ws_v9bs1nf4ym08","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:50832 [article_text:6:985]","snapshot_id":"sum20-mirror-article@sha256:24feb724276a2a701a0119b1c31490ef4ad944b772ef7e402d57b122bdf959d7","row_sha256":"24feb724276a2a701a0119b1c31490ef4ad944b772ef7e402d57b122bdf959d7","state":"unsplit"}
+    ],
+    "wc_m1c9b97e30xw": [
+      {"sense_id":"ws_f60nm7fg1vgq","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:42045 [article_text:6:6618]","snapshot_id":"sum20-mirror-article@sha256:f639e0a53a009c6bd532bc8a7b7668d7f4f7c5bf880f2a7ff6228ac782af6b01","row_sha256":"f639e0a53a009c6bd532bc8a7b7668d7f4f7c5bf880f2a7ff6228ac782af6b01","state":"unsplit"}
+    ],
+    "wc_m3m8szjcrpwb": [
+      {"sense_id":"ws_yjqq05hws44g","source_id":"vts_busel_slovnyk_me","locator":"vts_busel_slovnyk_me:slovnyk_me_entries:id:2303 [full_text:7:101]","snapshot_id":"vts-article@sha256:7c20d82ecc7e3ed28fe6a9439d2459f7abfef68667c55089284b70fbdfb61881","row_sha256":"7c20d82ecc7e3ed28fe6a9439d2459f7abfef68667c55089284b70fbdfb61881","state":"unsplit"}
+    ],
+    "wc_m3nfhh9bzsdj": [
+      {"sense_id":"ws_0npak97n51nz","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:50833 [article_text:8:651]","snapshot_id":"sum20-mirror-article@sha256:a5d59891f7c4620897b05bb6bb61d87093658541d71a34817dd6ede445e8d9cb","row_sha256":"a5d59891f7c4620897b05bb6bb61d87093658541d71a34817dd6ede445e8d9cb","state":"unsplit"}
+    ],
+    "wc_m5tzc8t3ck7z": [
+      {"sense_id":"ws_jw33jy1rrcyy","source_id":"vts_busel_slovnyk_me","locator":"vts_busel_slovnyk_me:slovnyk_me_entries:id:1255 [full_text:6:914]","snapshot_id":"vts-article@sha256:9dfeab6828060ebe70a2cd27ba017ea66dd1ca43babe80c26b96928fe158b637","row_sha256":"9dfeab6828060ebe70a2cd27ba017ea66dd1ca43babe80c26b96928fe158b637","state":"unsplit"}
     ],
     "wc_m73xnbcmtfp4": [
       {"sense_id":"ws_48wq6kk1vcdv","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:123024 [article_text:5:2449]","snapshot_id":"sum20-mirror-article@sha256:b7da184228760f410f9173d333aedef9e21c4f66c9eb85b5639795abbe3e5b66","row_sha256":"b7da184228760f410f9173d333aedef9e21c4f66c9eb85b5639795abbe3e5b66","state":"unsplit"}
@@ -193,8 +301,14 @@
     "wc_m7matzge7php": [
       {"sense_id":"ws_hr2svk9vdn25","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:126628 [article_text:5:918]","snapshot_id":"sum20-mirror-article@sha256:5374376a95258fef0ce55c27751560d65fecb3cab0c1271534e10fccd134e6e2","row_sha256":"5374376a95258fef0ce55c27751560d65fecb3cab0c1271534e10fccd134e6e2","state":"unsplit"}
     ],
+    "wc_mksarbeeytde": [
+      {"sense_id":"ws_gmjjyw32809w","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:85858 [article_text:7:7090]","snapshot_id":"sum20-mirror-article@sha256:9811ce2b0d4ce657369c89e1fb06fa5a4f9718d0d69a06087163ea90e29451af","row_sha256":"9811ce2b0d4ce657369c89e1fb06fa5a4f9718d0d69a06087163ea90e29451af","state":"unsplit"}
+    ],
     "wc_mpwj0hhy71b0": [
       {"sense_id":"ws_cspn3d60239t","source_id":"vts_busel_slovnyk_me","locator":"vts_busel_slovnyk_me:slovnyk_me_entries:id:2531 [full_text:6:286]","snapshot_id":"vts-article@sha256:3fdc64c1e865f2392060fefd25433a84da960639e14e3a2ec3c8190e55e47f68","row_sha256":"3fdc64c1e865f2392060fefd25433a84da960639e14e3a2ec3c8190e55e47f68","state":"unsplit"}
+    ],
+    "wc_n1kd5yjsendz": [
+      {"sense_id":"ws_fts38a7kn8ap","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:26323 [article_text:4:8089]","snapshot_id":"sum20-mirror-article@sha256:e463555dc5b04d88c73d5f984cbe4fdaccd111cbff30c6310738423631989926","row_sha256":"e463555dc5b04d88c73d5f984cbe4fdaccd111cbff30c6310738423631989926","state":"unsplit"}
     ],
     "wc_n6nyzrerzhf5": [
       {"sense_id":"ws_frfv235y50za","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:111027 [article_text:10:657]","snapshot_id":"sum20-mirror-article@sha256:e27dc637741485c45e21870ca16afdb8001c1b87ae85ac5a2b1ba6359579a2fa","row_sha256":"e27dc637741485c45e21870ca16afdb8001c1b87ae85ac5a2b1ba6359579a2fa","state":"unsplit"}
@@ -204,6 +318,12 @@
     ],
     "wc_nj86cj7g771m": [
       {"sense_id":"ws_wcz7bwszj3ne","source_id":"sum20","locator":"sum20:sum20_articles:id:1016 [article_text]","snapshot_id":"sum20-article@sha256:3bd624ba6b83b7e4ddcd1340676592504dac7c2130092032a6ab264d6fb11e91","row_sha256":"abfe1f7c76e0b868a02b8d1042392dbc0cefc3fa39c028e52393e452a85ea068","state":"unsplit"}
+    ],
+    "wc_nmyn89e5gcd4": [
+      {"sense_id":"ws_5xvcmze61es0","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:115718 [article_text:7:2461]","snapshot_id":"sum20-mirror-article@sha256:457f03b2d4f433a28d4ba235389aa309130d058ebb7df332ff237365efb97562","row_sha256":"457f03b2d4f433a28d4ba235389aa309130d058ebb7df332ff237365efb97562","state":"unsplit"}
+    ],
+    "wc_npespt2997q4": [
+      {"sense_id":"ws_cy56wdgzazrd","source_id":"vts_busel_slovnyk_me","locator":"vts_busel_slovnyk_me:slovnyk_me_entries:id:2391 [full_text:7:47]","snapshot_id":"vts-article@sha256:9c024ba55b2b1f2760096baf87e8ae5e7aee5efb93922806a7479a47f9fc604d","row_sha256":"9c024ba55b2b1f2760096baf87e8ae5e7aee5efb93922806a7479a47f9fc604d","state":"unsplit"}
     ],
     "wc_nymmen8y09sc": [
       {"sense_id":"ws_vfrv3hrp7h83","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:33535 [article_text:9:480]","snapshot_id":"sum20-mirror-article@sha256:ab7df417ee85b2bfb32bd19fd9949be1ff900a0d9dd156bfae93a13c2f7a931a","row_sha256":"ab7df417ee85b2bfb32bd19fd9949be1ff900a0d9dd156bfae93a13c2f7a931a","state":"unsplit"}
@@ -237,6 +357,9 @@
     ],
     "wc_pzy0qpr66qg7": [
       {"sense_id":"ws_kyppt9c6321e","source_id":"vts_busel_slovnyk_me","locator":"vts_busel_slovnyk_me:slovnyk_me_entries:id:10390 [full_text:5:3901]","snapshot_id":"vts-article@sha256:9dfe7ed6e16bb86946e3bc078421d6a4d54de79ec182dec4585379dc56b7a701","row_sha256":"9dfe7ed6e16bb86946e3bc078421d6a4d54de79ec182dec4585379dc56b7a701","state":"unsplit"}
+    ],
+    "wc_qx6g6av4pwne": [
+      {"sense_id":"ws_0h5nqmgber4f","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:108016 [article_text:9:1264]","snapshot_id":"sum20-mirror-article@sha256:be4706fd76cde30261e3582c330b9568600c17b803dd4acad0337928a3319f85","row_sha256":"be4706fd76cde30261e3582c330b9568600c17b803dd4acad0337928a3319f85","state":"unsplit"}
     ],
     "wc_qy8tmv262hn8": [
       {"sense_id":"ws_7wfams7m4qwy","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:27812 [article_text:9:1300]","snapshot_id":"sum20-mirror-article@sha256:560b887d1ffe5e48fd0386ed708a0f80a72bd4a4649119e957551da89d37d2b3","row_sha256":"560b887d1ffe5e48fd0386ed708a0f80a72bd4a4649119e957551da89d37d2b3","state":"unsplit"}
@@ -292,6 +415,9 @@
     "wc_whvtf2v8947y": [
       {"locator":"ulif:ulif_dictua_entries:id:70921 [sense_gloss[0]]","snapshot_id":"ulif-entry-page@sha256:158b933427dd5f8e491592d194a1431a0c2491faeb32bbf2cd1a2104400240bb","row_sha256":"9ea7e7ab70e63cc6687e4cb9746a19db80f4162cd463b50a519c616f819f24d1","sense_id":"ws_dyk691b7a24n"}
     ],
+    "wc_wmqrn30c224z": [
+      {"sense_id":"ws_bwj843md46fz","source_id":"vts_busel_slovnyk_me","locator":"vts_busel_slovnyk_me:slovnyk_me_entries:id:10424 [full_text:6:367]","snapshot_id":"vts-article@sha256:28d673081541d3282df9c9aab66dfae11dc4d500ae25d7ac9b04cfbb1c040350","row_sha256":"28d673081541d3282df9c9aab66dfae11dc4d500ae25d7ac9b04cfbb1c040350","state":"unsplit"}
+    ],
     "wc_wwhtmamsgd0q": [
       {"sense_id":"ws_p03v8qrzs1fx","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:13791 [article_text:3:352]","snapshot_id":"sum20-mirror-article@sha256:a3fa36a15c9fbbf681a4240af5b81241da1bb23f3d4ed8f07ca4563e9f8f8ca4","row_sha256":"a3fa36a15c9fbbf681a4240af5b81241da1bb23f3d4ed8f07ca4563e9f8f8ca4","state":"unsplit"}
     ],
@@ -301,6 +427,9 @@
     "wc_x2dqyqg7arhv": [
       {"sense_id":"ws_tj3e1vmsgbeq","source_id":"vts_busel_slovnyk_me","locator":"vts_busel_slovnyk_me:slovnyk_me_entries:id:13168 [full_text:6:46]","snapshot_id":"vts-article@sha256:f6aa1d933d35b181cf12b357f32ff0f3a9b574fd22808dda30d08d0bc5a16f62","row_sha256":"f6aa1d933d35b181cf12b357f32ff0f3a9b574fd22808dda30d08d0bc5a16f62","state":"unsplit"}
     ],
+    "wc_x659asbnjbfj": [
+      {"sense_id":"ws_f3avnxf9336h","source_id":"vts_busel_slovnyk_me","locator":"vts_busel_slovnyk_me:slovnyk_me_entries:id:2060 [full_text:9:469]","snapshot_id":"vts-article@sha256:b61bad24f6e327d02eb3569d884561622b345746dcb24bc5b8c6c9bde4a23d4d","row_sha256":"b61bad24f6e327d02eb3569d884561622b345746dcb24bc5b8c6c9bde4a23d4d","state":"unsplit"}
+    ],
     "wc_x88rb37sz9mg": [
       {"sense_id":"ws_ms7mxrxhzvt8","source_id":"vts_busel_slovnyk_me","locator":"vts_busel_slovnyk_me:slovnyk_me_entries:id:27151 [full_text:6:93]","snapshot_id":"vts-article@sha256:28f602e394cb68f9731f905164f887705e6fff39952094d53b8c79a1fbcfbdaf","row_sha256":"28f602e394cb68f9731f905164f887705e6fff39952094d53b8c79a1fbcfbdaf","state":"unsplit"}
     ],
@@ -309,6 +438,9 @@
     ],
     "wc_xghxye2wjv5h": [
       {"sense_id":"ws_26pxm6hwg4b8","source_id":"vts_busel_slovnyk_me","locator":"vts_busel_slovnyk_me:slovnyk_me_entries:id:12914 [full_text:5:186]","snapshot_id":"vts-article@sha256:c59a51e8c29a8c060d4b76206ff029be82f8cdbe994a34c380d6838d2f0c39cd","row_sha256":"c59a51e8c29a8c060d4b76206ff029be82f8cdbe994a34c380d6838d2f0c39cd","state":"unsplit"}
+    ],
+    "wc_xk5x9nbt53hf": [
+      {"sense_id":"ws_5y34acyhgjym","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:134645 [article_text:10:325]","snapshot_id":"sum20-mirror-article@sha256:7a28ffbb89d9bcc1c07cf43d66e1171392b3fa72427c41089f3dfa60b073bd78","row_sha256":"7a28ffbb89d9bcc1c07cf43d66e1171392b3fa72427c41089f3dfa60b073bd78","state":"unsplit"}
     ],
     "wc_xmhmw1hr5a0v": [
       {"sense_id":"ws_ja7xjj3ebgm2","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:56480 [article_text:4:4422]","snapshot_id":"sum20-mirror-article@sha256:6ef886e294bedd008da4ad6d564bc30ad528e3e3b58ed982e2bc01835f8bcc92","row_sha256":"6ef886e294bedd008da4ad6d564bc30ad528e3e3b58ed982e2bc01835f8bcc92","state":"unsplit"}
@@ -331,11 +463,20 @@
     "wc_ybgvcsz134pk": [
       {"sense_id":"ws_59d7863njpxr","source_id":"vts_busel_slovnyk_me","locator":"vts_busel_slovnyk_me:slovnyk_me_entries:id:26826 [full_text:5:318]","snapshot_id":"vts-article@sha256:7a0396511143f31145a7b5572462f07badb0ac4fd82741b91b2be148b68c67cd","row_sha256":"7a0396511143f31145a7b5572462f07badb0ac4fd82741b91b2be148b68c67cd","state":"unsplit"}
     ],
+    "wc_ypzn1h33by3s": [
+      {"sense_id":"ws_ghf2bjsm3gtr","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:5703 [article_text:7:10208]","snapshot_id":"sum20-mirror-article@sha256:005b57c9836b9a998900a0232bd9020d0a7b37437116f0b9ea7a3925df97841a","row_sha256":"005b57c9836b9a998900a0232bd9020d0a7b37437116f0b9ea7a3925df97841a","state":"unsplit"}
+    ],
     "wc_yrpf92376k5r": [
       {"sense_id":"ws_vfqbmkg7h45h","source_id":"vts_busel_slovnyk_me","locator":"vts_busel_slovnyk_me:slovnyk_me_entries:id:12692 [full_text:7:257]","snapshot_id":"vts-article@sha256:dbebdf07a7700ab235a85edfe929fa7426d93dd59641cc67f88013eb64f89022","row_sha256":"dbebdf07a7700ab235a85edfe929fa7426d93dd59641cc67f88013eb64f89022","state":"unsplit"}
     ],
     "wc_ywmmhsmkckx8": [
       {"sense_id":"ws_z21dan4g3jke","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:69103 [article_text:8:122]","snapshot_id":"sum20-mirror-article@sha256:e67dd4a5c0876ec497db244909b10575a969a47641f00a4e9a5bf5669a531010","row_sha256":"e67dd4a5c0876ec497db244909b10575a969a47641f00a4e9a5bf5669a531010","state":"unsplit"}
+    ],
+    "wc_z437naq20d94": [
+      {"sense_id":"ws_wrqn3fc0tped","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:20334 [article_text:5:5673]","snapshot_id":"sum20-mirror-article@sha256:eed5e18f6d1f1d487c40076b63fd7ebd766fe617b36402bde50af41530374aff","row_sha256":"eed5e18f6d1f1d487c40076b63fd7ebd766fe617b36402bde50af41530374aff","state":"unsplit"}
+    ],
+    "wc_zcjyvkafs1dp": [
+      {"sense_id":"ws_1745wp25js0r","source_id":"vts_busel_slovnyk_me","locator":"vts_busel_slovnyk_me:slovnyk_me_entries:id:2746 [full_text:7:51]","snapshot_id":"vts-article@sha256:0c00eb2190d79e8eb0c9d35bab495baa9a7a5b748c2c448dda4b3dc5ddd05ead","row_sha256":"0c00eb2190d79e8eb0c9d35bab495baa9a7a5b748c2c448dda4b3dc5ddd05ead","state":"unsplit"}
     ],
     "wc_zd0q2nffhnqv": [
       {"sense_id":"ws_1t0zds599xxj","source_id":"sum20_slovnyk_mirror","locator":"sum20_slovnyk_mirror:sum20_mirror_articles:id:100044 [article_text:4:3087]","snapshot_id":"sum20-mirror-article@sha256:220e530c77a06da483410813aa30f13db70ccc0024f951fe7e4c8e51152751e3","row_sha256":"220e530c77a06da483410813aa30f13db70ccc0024f951fe7e4c8e51152751e3","state":"unsplit"}
