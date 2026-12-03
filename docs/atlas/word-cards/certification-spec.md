@@ -227,9 +227,11 @@ is in the certifier yet. Evidence, options and seats are in
   any reject holds the batch (`MATERIAL_FINDING_HOLDS_BATCH`). A new
   `full_review_receipt` prerequisite carries their results, with holds
   `missing_full_review_receipt` and `full_review_refused:<exception type>`.
-  After both are pinned, the owner reviews a sample of at least 30 cards
-  drawn with a steward seed (§ Human residual audit). This needs certifier
-  and packet changes; until they land, the owner's census applies.
+  After both are pinned, the owner reviews a uniform sample of at least 30
+  cards drawn with a steward seed. That draw is new sampler behaviour:
+  today `select_cards` returns a census at 299 cards or fewer and otherwise
+  draws 299 (§ Human residual audit). This needs certifier and packet
+  changes; until they land, the owner's census applies.
 - *Complete data.* An A1-scoped `a1-complete-data-replay.v1`: the existing
   accounting and replay over the 311 selection words, the applicable
   requirements, an independent reconciliation and a non-assembler
@@ -536,9 +538,11 @@ seats covers the whole population (§ A1 selection contract, version 4,
 prerequisite rules), and the owner reviews a uniform sample of at least 30
 of those cards, drawn with a steward seed issued after both review receipts
 are pinned, plus cards until each judgment field present appears at least
-twice. An owner reject holds the batch, as above. The certifier and the packet
-builder still implement the census; this change applies once they implement
-it.
+twice. An owner reject holds the batch, as above. This draw is not the
+sampler described above, which returns a census at 299 cards or fewer and
+ignores the seed; the implementing card adds it. The certifier and the
+packet builder still implement the census; this change applies once they
+implement it.
 
 The private packet preserves original50 as a separate obligation, including
 overlapping cards. Original versions are never replaced by current versions.

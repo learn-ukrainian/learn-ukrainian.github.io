@@ -18,7 +18,7 @@ references in this section point to `main` at `64135354af`.
 (`registry/atlas/a1/selection.json`). Today that selection has 311 words,
 279 selected cards and 32 held words. They are certified as one batch under
 `word-card-certification-spec.v4`, as defined in
-[`certification-spec.md`](certification-spec.md#a1-selection-contract-version-4-decided-not-implemented).
+[`certification-spec.md`](certification-spec.md#a1-selection-contract-version-4).
 The certifier accepts version 4 since #13630 (PR #13632, `main` `6e03a627`).
 What still stands between this build and a certified card is the
 prerequisites. Who can meet them is in the
@@ -217,7 +217,9 @@ decisions.
 The cost of (b) is that the inspecting family may have written builder code
 that replays identity, sense or stress rules. Two checks cover that risk: the
 mechanics acceptor comes from a family that wrote none of the builder (R3),
-and the project owner audits every judgment card (R5).
+and two automated seats from families outside every author family review
+every card in the R5 population, with the owner spot-checking a seeded sample
+(R5).
 
 ### R2. Held-out producer
 
@@ -372,9 +374,15 @@ and reviewing it again.
 
 **Owner spot check.** After both review receipts are pinned, the steward
 issues a seed and draws **30 cards** from the population uniformly without
-replacement (the existing seeded sampler, `word_card_human_audit.py:44-51`),
-adding cards until each judgment field present in the population appears in
-at least two sampled cards. With 240 cards, zero owner rejects in 30 uniform
+replacement, adding cards until each judgment field present in the
+population appears in at least two sampled cards. This is new sampler
+behaviour for the implementing card. Today `select_cards` returns a census
+when the population has at most 299 cards and ignores the seed
+(`word_card_human_audit.py:41-43`); above that it draws 299 and adds up to
+12 per field (`word_card_human_audit.py:51-55`). Neither is this draw, so
+the current function cannot serve the spot check. The new draw keeps its
+seed rule: a steward seed issued after the freeze, here also after both
+review receipts are pinned (`word_card_human_audit.py:44-50`). With 240 cards, zero owner rejects in 30 uniform
 draws means, at 95% confidence, that no more than 21 cards (8.8%) carry a
 defect both seats missed; 50 draws would bound it at 12 cards (5.0%)
 (hypergeometric bounds, computed for this design). The owner can raise the
