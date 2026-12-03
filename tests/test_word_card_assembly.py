@@ -791,6 +791,30 @@ VTS_KOSA = (  # id 5755, sha256 005f300e…477e: four sections I–IV whose head
     "|| Ніж косарки. III -и, ж. Вузька намивна смуга суходолу в морі, річці тощо, сполучена одним кінцем із "
     "берегом; мис. IV -и, ж., діал. Селезінка. Джерело: Великий тлумачний словник сучасної української мови на "
     "Slovnyk.me")
+# СУМ-20 mirror page бак (sum20_mirror_articles id 4838, sha256 a8bdfecb…70e6), served as mirror-only: БАК¹ [4:364]
+# «Велика закрита металева ємність…» and БАК² [365:676] «Передня (носова) частина судна.». Its staged senses_json
+# parses only БАК¹, so the projection binds both sections but emits definitions for the first alone.
+MIRROR_BAK = (
+    "бак БАК¹, а, ч. Велика закрита металева ємність для зберігання, перевезення рідин, відходів і т. ін."
+    " Танк чомусь не спалахнув, як звичайно, може, тому, що бак з пальним зостався неушкоджений... (І. Ба"
+    "гряний); У високих зелених баках були запаси бензину, нафти, масла (В. Собко); Лежить за іржавими ко"
+    "ліями великий залізний бак зваленої водокачки (Григір Тютюнник). БАК², а, ч., мор. Передня (носова) "
+    "частина судна. Вахтенні на салінгах, на баці, біля бортів, очі всіх спрямовані на південь (О. Довжен"
+    "ко); Бак на судні служить для захисту верхньої палуби від заливання на зустрічній хвилі, а також для"
+    " підвищення плавучості та для розміщення службових приміщень (з навч. літ.). Джерело: Словник україн"
+    "ської мови (СУМ-20) на Slovnyk.me")
+MIRROR_BAK_SENSES = (
+    "{\"headword\": \"БАК¹\", \"header_grammar\": \"а, ч.\", \"entry_type\": \"monosemous\", \"cross_reference_target\""
+    ": null, \"senses\": [{\"sense_num\": 1, \"labels\": \"\", \"definition\": \"Велика закрита металева ємність для"
+    " зберігання, перевезення рідин, відходів і т. ін.\", \"raw_text\": \"Велика закрита металева ємність для"
+    " зберігання, перевезення рідин, відходів і т. ін.\", \"examples\": [\"Танк чомусь не спалахнув, як звича"
+    "йно, може, тому, що бак з пальним зостався неушкоджений... (І. Багряний);\", \"У високих зелених баках"
+    " були запаси бензину, нафти, масла (В. Собко);\", \"Лежить за іржавими коліями великий залізний бак зв"
+    "аленої водокачки (Григір Тютюнник).\", \"БАК², а, ч., мор.\", \"Передня (носова) частина судна.\", \"Вахте"
+    "нні на салінгах, на баці, біля бортів, очі всіх спрямовані на південь (О. Довженко);\", \"Бак на судні"
+    " служить для захисту верхньої палуби від заливання на зустрічній хвилі, а також для підвищення плаву"
+    "чості та для розміщення службових приміщень (з навч. літ.).\"], \"sub_senses\": []}], \"phraseology\": []"
+    "}")
 VTS_LABEL = "Великий тлумачний словник сучасної української мови"
 VTS_ROWS = {1018: ("вона", VTS_VONA, "01f46990c4ad63536226803e3877bbd626819287dfcc7dd7bbcd127d5892b18c"),
             2702: ("дякувати", VTS_DYAKUVATY, "2f8063ec63ae5c7112dc4942c3998ac984d807c41c7fe033bcd34418bc6729e3"),
@@ -809,29 +833,42 @@ def vts_inputs(tmp_path):
             "dictionary_slug": "vts", "dictionary_label": VTS_LABEL, "text": text, "content_sha256": sha,
             "cache_path": "",
             "source_url": f"https://slovnyk.me/dict/vts/{word}"})
+    insert(w.sources, "sum20_mirror_imports", {"id": 1, "generation": "fixture", "rule_version": "fixture",
+        "staging_sha256": "0" * 64, "staging_records": 1, "checkpoint_count": 1, "checkpoint_last_url": "fixture",
+        "checkpoint_updated_at": "fixture", "official_digest": "fixture", "relation_counts": "{}",
+        "imported_at": "fixture"})
+    assert hashlib.sha256(MIRROR_BAK.encode()).hexdigest() == (
+        "a8bdfecbee35bff11817297902f873045f2ec5617be476260ce6e7cbe29b70e6")
+    insert(w.sources, "sum20_mirror_articles", {"id": 4838, "mirror_url": "https://slovnyk.me/dict/newsum/бак",
+        "source_url": "https://slovnyk.me/dict/newsum/бак", "mirror": "slovnyk.me newsum", "lemma": "бак",
+        "headword": "бак", "normalized_lookup_key": "бак", "title": "бак", "article_text": MIRROR_BAK,
+        "senses_json": MIRROR_BAK_SENSES, "fetched_at": "2026-09-06", "import_id": 1,
+        "content_sha256": "a8bdfecbee35bff11817297902f873045f2ec5617be476260ce6e7cbe29b70e6"})
     yield make_inputs(w, tmp_path)
     w.sources.close()
     w.vesum.close()
     w.raw.close()
 
 
-def a1_meaning_with(monkeypatch, inputs, lemma, label, head, aspect=None, target_rows=()):
+def a1_meaning_with(monkeypatch, inputs, lemma, label, head, aspect=None, target_rows=(), homonyms=None, entry_id=1,
+                    **bound):
     """`a1_modern_meanings` over the real partition reader and correspondence rules (`modern_meanings`), for a card
-    already bound to one ULIF identity; only the projection's VESUM/ULIF identity search is replaced."""
+    already bound to its ULIF identity; only the projection's VESUM/ULIF identity search is replaced."""
     from scripts.atlas import a1_card_projection as projection
 
-    homonyms = {1: {"row": {"grammatical_label": label}, "head": head, "aspect": aspect, "forms": [],
-                    "candidates": [1], "reason": None}}
+    homonyms = homonyms or {1: {"row": {"grammatical_label": label}, "head": head, "aspect": aspect, "forms": [],
+                                "candidates": [1], "reason": None}}
 
     def card_values(sources, word, target, register, puls_rows, unique, anchor, foreign):
         values, decisions = [], []
         projection.modern_meanings(
-            sources, word, homonyms, 1, set(),
+            sources, word, homonyms, entry_id, set(),
             lambda field, source, locator, value, **_: values.append(
                 {"field": field, "source_id": source, "locator": locator, "value": value}),
             lambda field, source, reason, count=0, locator=None: decisions.append(
-                {"field": field, "source": source, "reason": reason, "locator": locator}),
-            target_rows=target_rows)
+                {"field": field, "source": source, "reason": reason, "locator": locator,
+                 "status": "withheld" if count else "missing"}),
+            target_rows=target_rows, **bound)
         return target, values, decisions, []
 
     monkeypatch.setattr(projection, "card_values", card_values)
@@ -881,6 +918,17 @@ def test_a1_vts_meaning_holds_same_pos_or_implicit_header_ambiguity(vts_inputs, 
         bound = a1_meaning_with(monkeypatch, vts_inputs, lemma, label, f"дя{A}кувати", aspect)
         assert [locator for locator, _, _ in bound["units"]] == [
             "vts_busel_slovnyk_me:slovnyk_me_entries:id:2702 [full_text:9:213]"]
+
+
+def test_a1_mirror_meaning_holds_a_second_bound_same_pos_homonym(vts_inputs, monkeypatch):
+    """Defect class (same-POS ambiguity): both mirror sections of бак bind the card's VESUM identity (two ULIF
+    homonyms, one target); the second yields no definitions, so attaching the first alone would drop a homonym."""
+    two = {uid: {"row": {"grammatical_label": LABEL_M}, "head": "бак", "aspect": None, "forms": [],
+                 "candidates": [1], "reason": None} for uid in (1, 2)}
+    meaning = a1_meaning_with(monkeypatch, vts_inputs, "бак", LABEL_M, "бак", homonyms=two, entry_id=None,
+                              same_target_entries=frozenset({1, 2}))
+    assert meaning["source"] is None and meaning["units"] == []
+    assert meaning["reasons"]["sum20_slovnyk_mirror"] == ["source_partially_withheld", "mirror_definition_unresolved"]
 
 
 def test_ledger_covers_every_applicable_field(result):

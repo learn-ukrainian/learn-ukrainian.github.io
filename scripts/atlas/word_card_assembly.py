@@ -65,7 +65,7 @@ A1_SELECTION_VERSION = "atlas-a1-selection.v1"
 A1_SELECTION_SHA256 = "a74d6d4b07016c0bc8122c722f00c9f37cf0c1246ad774c52320da3c1f86d4eb"
 A1_SENSE_COMPANION = Path("registry/atlas/identity/a1-selection-senses.json")
 A1_SENSE_ALLOCATION_VERSION = "atlas-a1-selection-senses.v1"
-A1_SENSE_ALLOCATION_SHA256 = "8bb4a43588bc3c5bebec12f3d54a6665a9b71955cfc203277107860d9fa09322"
+A1_SENSE_ALLOCATION_SHA256 = "c14441588079e2a4a7befe270bbe62d7687361fdaa54ced09f35ca1a4ec6f40f"
 RANGE_VERSION = "word-card-range.v1"
 # CTO proper-name scope (#8977 / #8981, OO-38). Add learner names explicitly;
 # source CEFR evidence alone never expands this set.
@@ -146,6 +146,8 @@ NORMALISERS = {"norm-v1": src.norm_v1}
 # A1 sense source order after ULIF (#13624). СУМ-11 is never a meaning source.
 A1_MEANING_ORDER = meanings.SOURCES
 A1_MEANING_VERSION = "a1-modern-meanings.v1"
+# Projection decisions that place a partition with another identity; any other withheld decision is partial evidence.
+A1_OTHER_IDENTITY = frozenset({"unbound_partition", "vts_header_genitive_conflicts_with_bound_entry"})
 SENSE_RULE_ALIGNED = "rules:one-unit-alignment"
 SENSE_RULE_HOLDING = "rules:unsplit-holding"
 
@@ -1236,13 +1238,21 @@ def a1_modern_meanings(inputs: Inputs, lemma: str, target: int, puls_rows: list,
     reasons: dict[str, list[str]] = {}
     for source in A1_MEANING_ORDER:
         chosen = [v for v in values if v["field"] == "definition_uk" and v["source_id"] == source]
-        held = sorted({d["reason"] for d in decisions if d["field"] == "definition_uk" and d["source"] == source})
+        own = [d for d in decisions if d["field"] == "definition_uk" and d["source"] == source]
+        held = sorted({d["reason"] for d in own})
         if not chosen:
             reasons[source] = held or ["source_unbound"]
             continue
-        parts = meanings.candidates(inputs.sources, meanings.key(lemma), a1_rules=True)[source]
-        owners = {id(part): part for value in chosen for part in parts if a1_value_in_partition(source, value, part)}
-        if len(owners) != 1 or any(sum(a1_value_in_partition(source, v, p) for p in parts) != 1 for v in chosen):
+        # Anything the projection bound but withheld (a second bound homonym section without definitions, a
+        # truncated or unreplayed sense, a licence refusal) makes the emitted subset partial: hold the source.
+        withheld = sorted({d["reason"] for d in own if d["status"] == "withheld" and d["reason"] not in A1_OTHER_IDENTITY})
+        if withheld:
+            reasons[source] = ["source_partially_withheld", *withheld]
+            continue
+        within = [[part for part in a1_cited_partitions(inputs, source, value["locator"], lemma)
+                   if a1_value_in_partition(source, value, part)] for value in chosen]
+        owners = {part["locator"]: part for parts in within for part in parts}
+        if len(owners) != 1 or any(len(parts) != 1 for parts in within):
             reasons[source] = ["source_partitions_not_unique"]
             continue
         part = next(iter(owners.values()))
@@ -1251,6 +1261,23 @@ def a1_modern_meanings(inputs: Inputs, lemma: str, target: int, puls_rows: list,
         units = [(a1_meaning_locator(source, v["locator"]), part["snapshot"], v["value"]) for v in chosen]
         return {"source": source, "witness": witness, "units": units, "reasons": reasons}
     return {"source": None, "witness": None, "units": [], "reasons": reasons}
+
+
+def a1_cited_partitions(inputs: Inputs, source: str, locator: str, lemma: str) -> list[dict]:
+    """The served partitions of the row a definition cites, read under that row's own headword.
+
+    A possessive sub-entry (`її`) cites the parent pronoun's СУМ-20 mirror page (`вона`); every other definition
+    cites a row of the card's own spelling.
+    """
+    spelling = lemma
+    match = A1_MEANING_LOCATORS[source].fullmatch(a1_meaning_locator(source, locator))
+    if source == "sum20_slovnyk_mirror" and match:
+        row = inputs.sources.sources.execute("SELECT headword FROM sum20_mirror_articles WHERE id=?",
+                                             (int(match[1]),)).fetchone()
+        if row is None:
+            return []
+        spelling = row["headword"]
+    return list(meanings.candidates(inputs.sources, meanings.key(spelling), a1_rules=True)[source])
 
 
 def a1_meaning_locator(source: str, locator: str) -> str:
@@ -2741,8 +2768,8 @@ def a1_meaning_span(inputs: Inputs, card: dict, assertion: dict) -> str | None:
     match = A1_MEANING_LOCATORS[source].fullmatch(assertion["locator"])
     if not match:
         return "locator_grammar"
-    spelling = meanings.key(card["key_at_creation"]["spelling"])
-    rows = {part["row"]["id"]: part for part in meanings.candidates(inputs.sources, spelling, a1_rules=True)[source]}
+    rows = {part["row"]["id"]: part for part in a1_cited_partitions(
+        inputs, source, assertion["locator"], card["key_at_creation"]["spelling"])}
     part = rows.get(int(match[1]))
     if part is None:
         return "row_missing"
