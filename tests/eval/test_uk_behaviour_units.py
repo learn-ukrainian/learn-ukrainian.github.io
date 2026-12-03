@@ -483,3 +483,8 @@ def test_manifest_matches_the_scorer_and_pins_its_code() -> None:
     # each phase by verify-pins instead, so an unrelated production change cannot fail this suite.
     owned = ("asset scripts/eval/", "asset docs/evaluations/")
     assert [problem for problem in found if not problem.startswith("asset ") or problem.startswith(owned)] == []
+
+    assembly = "scripts/atlas/word_card_assembly.py"
+    asset = next(asset for asset in manifest["assets"] if asset["path"] == assembly)
+    asset["sha256"] = "0" * 64
+    assert f"asset {assembly} differs from its pin" in pins.problems(manifest)
