@@ -2,7 +2,14 @@
 
 Use for mechanics-only pilot replay, never linguistic certification or publication.
 Card bodies and verification details remain host-only; the receipt contains only
-identities, counts and canonical content hashes.
+identities, counts and canonical content hashes (schema_version="1", batch="batch1",
+status="mechanics_only_uncertified", pilot_manifest_sha256, build_id, card_count,
+locator_count, cards, cards_sha256).
+
+Supported producer & validator: ``.venv/bin/python -m scripts.atlas.word_card_batch1``.
+Default receipt path: ``registry/atlas/pilot/batch1_manifest.json``.
+With ``--check``, fails closed before opening databases when ``--receipt`` is missing,
+and exits 1 when the receipt differs from the verified rebuild.
 """
 
 from __future__ import annotations
@@ -18,7 +25,6 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import yaml
-from lu_machinery.common.repo_root import main_checkout_root
 from lu_machinery.common.scratch import ensure_scratch_root
 
 from scripts.atlas import word_card_assembly as assembly
@@ -60,15 +66,18 @@ def assemble(inputs: assembly.Inputs, *, check_replay: bool = True) -> tuple[dic
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog="""Examples:
+        epilog=f"""Examples:
   .venv/bin/python -m scripts.atlas.word_card_batch1 --output data/word_cards/batch1
   .venv/bin/python -m scripts.atlas.word_card_batch1 --output data/word_cards/batch1 --check
 
+Producer: this module writes the content-free deterministic receipt (default: {RECEIPT};
+schema_version="1", batch="batch1", status="mechanics_only_uncertified", keyed by
+pilot_manifest_sha256, build_id, card_count, locator_count, cards, cards_sha256).
 Outputs: host-only cards/, ledger.json, build-manifest.json and report.json under
 --output; a content-free deterministic --receipt, or comparison only with --check.
-Exit codes: 0 verified build and receipt; 1 refused input or receipt mismatch;
+Exit codes: 0 verified build and receipt; 1 refused input, missing receipt or receipt mismatch;
 2 invalid arguments. No source database is modified.
-Related: #9402; scripts/atlas/word_card_assembly.py; docs/atlas/word-cards/schema.md
+Related: #9402; #13645; scripts/atlas/word_card_assembly.py; docs/atlas/word-cards/schema.md
 """)
     parser.add_argument("--output", required=True, type=Path,
                         help="Host-only ignored output directory, e.g. data/word_cards/batch1")
@@ -78,12 +87,9 @@ Related: #9402; scripts/atlas/word_card_assembly.py; docs/atlas/word-cards/schem
                         help="Compare rebuilt receipt bytes to --receipt without writing any output (default: off)")
     parser.add_argument("--heldout-manifest", type=Path,
                         help="Optional private held-out manifest for isolation checking (default: unverified)")
-    # The dispatch contract binds database reads to the primary checkout. Resolve
-    # from this module, never relative to the worker's cwd or a worktree-local DB.
-    primary = main_checkout_root(ROOT)
     for name in ("sources", "vesum", "atlas"):
-        parser.add_argument(f"--{name}-db", type=Path, default=primary / "data" / f"{name}.db",
-                            help=f"Read-only {name} database (default: primary data/{name}.db); "
+        parser.add_argument(f"--{name}-db", type=Path, default=None,
+                            help=f"Read-only {name} database (default: resolved primary store); "
                                  f"example: /path/to/{name}.db")
     args = parser.parse_args(argv)
     try:
@@ -92,22 +98,30 @@ Related: #9402; scripts/atlas/word_card_assembly.py; docs/atlas/word-cards/schem
         assembly.need(not args.receipt.resolve().is_relative_to(args.output.resolve()),
                       "The receipt must be separate from host-only card output")
         protected = [ROOT / PILOT, ROOT / REGISTRY, ROOT / REGISTER,
-                     args.sources_db, args.vesum_db, args.atlas_db]
+                     *(p for p in (args.sources_db, args.vesum_db, args.atlas_db) if p is not None)]
         assembly.need(args.receipt.resolve() not in {p.resolve() for p in protected},
                       "The receipt must not overwrite an assembly input")
+        if args.check:
+            assembly.need(args.receipt.is_file(), "Batch 1 receipt is missing")
         with ExitStack() as stack:
             scratch = Path(stack.enter_context(tempfile.TemporaryDirectory(
                 prefix="word-card-batch1-", dir=ensure_scratch_root())))
+            sources_db = assembly.store_path("sources", args.sources_db)
+            vesum_db = assembly.store_path("vesum", args.vesum_db)
+            atlas_db = assembly.store_path("atlas", args.atlas_db)
+            assembly.need(args.receipt.resolve() not in {sources_db.resolve(), vesum_db.resolve(), atlas_db.resolve()},
+                          "The receipt must not overwrite an assembly input")
+            expected_receipt = args.receipt.read_bytes() if args.check else None
             inputs = assembly.load_inputs(
                 ROOT / PILOT, ROOT / REGISTRY, ROOT / REGISTER,
-                args.sources_db, args.vesum_db, args.atlas_db, stack, scratch, args.heldout_manifest)
+                sources_db, vesum_db, atlas_db, stack, scratch, args.heldout_manifest)
             # A pinned receipt is already an independent replay of the complete batch.
             result, report, receipt = assemble(inputs, check_replay=not args.check)
             # Use the same deterministic serializer for comparison and publication.
             candidate = scratch / "receipt.json"
             foundation.write(candidate, receipt)
             if args.check:
-                assembly.need(args.receipt.read_bytes() == candidate.read_bytes(),
+                assembly.need(expected_receipt == candidate.read_bytes(),
                               "Batch 1 receipt differs from the verified rebuild")
             else:
                 assembly.write_output(args.output, result, report)

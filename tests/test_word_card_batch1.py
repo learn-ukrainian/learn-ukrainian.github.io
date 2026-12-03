@@ -1,6 +1,7 @@
 """Batch-1 delivery, replay and refusal tests; synthetic words are placeholders.
 
-The host test also checks all 150 real pilot cards against read-only sources.
+Current, stale and missing receipt validation runs on the owned 150-card fixture in CI
+and workers; the host smoke also checks all 150 real pilot cards against read-only stores.
 Neither synthetic checks nor locator authentication certify linguistic accuracy.
 """
 
@@ -179,7 +180,10 @@ def test_cli_build_check_and_tampered_receipt(inputs, host_output, monkeypatch, 
 
     monkeypatch.setattr(assembly, "build", count_build)
     output, receipt = host_output / "batch1", host_output / "receipt.json"
-    args = ["--output", str(output), "--receipt", str(receipt)]
+    db_args = ["--sources-db", str(host_output / "sources.db"),
+               "--vesum-db", str(host_output / "vesum.db"),
+               "--atlas-db", str(host_output / "atlas.db")]
+    args = ["--output", str(output), "--receipt", str(receipt), *db_args]
     assert batch.main(args) == 0
     assert builds == 2
     summary = json.loads(capsys.readouterr().out)
@@ -191,12 +195,31 @@ def test_cli_build_check_and_tampered_receipt(inputs, host_output, monkeypatch, 
     assert builds == 3
     assert {p: p.read_bytes() for p in output.rglob("*.json")} == snapshot
     absent = host_output / "check-does-not-create-output"
-    assert batch.main(["--output", str(absent), "--receipt", str(receipt), "--check"]) == 0
+    assert batch.main(["--output", str(absent), "--receipt", str(receipt), *db_args, "--check"]) == 0
+    assert builds == 4
     assert not absent.exists()
+    # Valid-shape stale receipt (e.g. from an earlier sources generation) fails --check.
+    stale_receipt = host_output / "stale-receipt.json"
+    stale_payload = foundation.load(receipt)
+    stale_payload["build_id"] = "pilot-assembly@sha256:" + "0" * 64
+    stale_payload["cards_sha256"] = "0" * 64
+    foundation.write(stale_receipt, stale_payload)
+    stale_bytes = stale_receipt.read_bytes()
+    assert batch.main(["--output", str(output), "--receipt", str(stale_receipt), *db_args, "--check"]) == 1
+    assert "Batch 1 receipt differs from the verified rebuild" in capsys.readouterr().err
+    assert builds == 5
+    assert stale_receipt.read_bytes() == stale_bytes
     receipt.write_text("{}\n")
     assert batch.main([*args, "--check"]) == 1
     assert "receipt differs" in capsys.readouterr().err
+    assert builds == 6
     assert receipt.read_text() == "{}\n"
+    # Missing receipt fails closed before store resolution, database opens or assembly.
+    missing = host_output / "missing-receipt.json"
+    assert batch.main(["--output", str(output), "--receipt", str(missing), "--check"]) == 1
+    assert "Batch 1 receipt is missing" in capsys.readouterr().err
+    assert builds == 6
+    assert not missing.exists()
 
 
 def test_cli_failure_preserves_existing_output(host_output, monkeypatch, capsys):
@@ -209,7 +232,12 @@ def test_cli_failure_preserves_existing_output(host_output, monkeypatch, capsys)
     def refuse(*args):
         raise assembly.AssemblyError("Frozen source row drift")
     monkeypatch.setattr(assembly, "load_inputs", refuse)
-    assert batch.main(["--output", str(output), "--receipt", str(receipt)]) == 1
+    assert batch.main([
+        "--output", str(output), "--receipt", str(receipt),
+        "--sources-db", str(host_output / "sources.db"),
+        "--vesum-db", str(host_output / "vesum.db"),
+        "--atlas-db", str(host_output / "atlas.db"),
+    ]) == 1
     assert sentinel.read_text() == "prior output\n"
     assert receipt.read_text() == "prior receipt\n"
     assert "Frozen source row drift" in capsys.readouterr().err
@@ -240,26 +268,39 @@ def test_cli_help(capsys):
         batch.main(["--help"])
     assert error.value.code == 0
     help_text = capsys.readouterr().out
-    for text in ("Outputs:", "Exit codes:", "Related:", "--check", "--receipt", "--sources-db"):
+    for text in ("Producer:", "Outputs:", "Exit codes:", "Related:", "--check", "--receipt",
+                 "--sources-db", str(batch.RECEIPT), "missing receipt"):
         assert text in help_text
 
 
-# Host-only: one verified rebuild against the committed receipt.
+# Host-only: one verified rebuild against current read-only stores (frozen pilot identities only;
+# explicit CLI --check validates the static Git receipt against live stores).
 @pytest.mark.timeout(900)
-def test_real_150_card_batch_with_readonly_sources(host_output):
-    primary = batch.main_checkout_root(batch.ROOT)
-    stores = {name: primary / "data" / f"{name}.db" for name in ("sources", "vesum", "atlas")}
-    if not all(path.is_file() for path in stores.values()) or not assembly.raw_cache_path(stores["sources"]).is_file():
-        pytest.skip("Canonical source databases and raw cache are host-only")
+def test_real_150_card_batch_with_readonly_sources(host_output, data_store_factory):
+    # Resolve GRAC before data_store_factory exports LU_SOURCES_DB to a sources-generations target.
+    try:
+        grac_db = assembly.store_path("grac", None)
+    except foundation.Refusal:
+        grac_db = None
+    sources_db = data_store_factory("sources")
+    vesum_db = data_store_factory("vesum")
+    atlas_db = assembly.store_path("atlas", None)
+    if (
+        grac_db is None
+        or not grac_db.is_file()
+        or not atlas_db.is_file()
+        or not assembly.raw_cache_path(sources_db).is_file()
+    ):
+        pytest.skip("Canonical atlas, GRAC snapshot and raw cache are host-only")
     with ExitStack() as stack:
         inputs = assembly.load_inputs(batch.ROOT / batch.PILOT, batch.ROOT / batch.REGISTRY,
-                                      batch.ROOT / batch.REGISTER, stores["sources"], stores["vesum"],
-                                      stores["atlas"], stack, host_output)
+                                      batch.ROOT / batch.REGISTER, sources_db, vesum_db,
+                                      atlas_db, stack, host_output, grac_db=grac_db)
         result, report, receipt = batch.assemble(inputs, check_replay=False)
         assert report["passed"] is True
         assert report["schema"]["cards"] == report["conservation"]["cards"] == 150
         assert report["locators"]["errors"] == {}
         assert_receipt(result, receipt)
         committed = foundation.load(batch.ROOT / batch.RECEIPT)
-        # Later source versions require an explicit receipt rebuild.
-        assert receipt == committed
+        assert receipt["pilot_manifest_sha256"] == committed["pilot_manifest_sha256"]
+        assert [c["card_id"] for c in receipt["cards"]] == [c["card_id"] for c in committed["cards"]]
