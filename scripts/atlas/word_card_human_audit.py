@@ -18,6 +18,16 @@ from scripts.atlas.word_card_assertion_check import CONTEXT_FIELDS
 
 # A reader result that means the cited source row is gone or cannot be read: the assertion has no evidence.
 MISSING_SOURCE = frozenset({"row_missing", "locator_unsupported"})
+LEGACY_PACKET = "word-card-human-packet.v1"
+RANGE_PACKET = "word-card-range-human-packet.v1"
+SELECTION_PACKET = "word-card-selection-human-packet.v1"
+
+
+def _packet_schema(packet):
+    gold.require(isinstance(packet, dict), "invalid_human_packet")
+    schema = packet.get("schema_version")
+    gold.require(schema in (LEGACY_PACKET, RANGE_PACKET, SELECTION_PACKET), "unsupported_human_packet_version")
+    return schema
 
 
 def select_cards(cards, decisions, *, frozen_at=None, seed=None, seed_issued_at=None):
@@ -175,7 +185,7 @@ def selection_packet(inputs, cards, frozen, heldout_selection, heldout_input, *,
         heldout.append({"card_id": cid, "card_version": version,
                         "current_version_matches": cid in by_card and by_card[cid]["build"]["card_version"] == version,
                         "card": card, "assertions": rows(card)})
-    return {"schema_version": "word-card-selection-human-packet.v1", "frozen": frozen,
+    return {"schema_version": SELECTION_PACKET, "frozen": frozen,
             "batch_fingerprint": digest(frozen), "card_count": len(cards), "sampling": sampling,
             "judgment_cards": judgment, "heldout": heldout}
 
@@ -217,15 +227,42 @@ def decision_records(packet, submission):
 
 def render_packet(packet):
     """Render all captured context locally, without external assets or truncation."""
+    schema = _packet_schema(packet)
+
     def esc(value):
         return html.escape(str(value))
-    parts = ['<!doctype html><html lang="en"><meta charset="utf-8"><title>A1 human source review</title>',
+
+    def json_text(value):
+        return esc(json.dumps(value, ensure_ascii=False, indent=2))
+
+    def source_text(context, span):
+        if context is None:
+            return "<p>Source text unavailable.</p>"
+        if span is None:
+            return f"<pre>{esc(context)}</pre>"
+        start, end = span
+        return f"<pre>{esc(context[:start])}<mark>{esc(context[start:end])}</mark>{esc(context[end:])}</pre>"
+
+    population = packet["sampling"]["population"]
+    sections = [("Judgment audit", packet["judgment_cards"])]
+    summary = f'Judgment population {esc(population)}.'
+    if schema == LEGACY_PACKET:
+        sections.append(("Original50 separate obligation", packet["original50"]))
+        summary = (f'{esc(packet["card_count"])} cards, {esc(packet["assertion_count"])} assertions. '
+                   f'{summary} Original50 remains a separate obligation.')
+    elif schema == SELECTION_PACKET:
+        sections.append(("Held-out inspection", packet["heldout"]))
+        summary = f'{esc(packet["card_count"])} cards. {summary} Held-out inspection remains a separate obligation.'
+    title = "Range human source review" if schema == RANGE_PACKET else "A1 human source review"
+    parts = [f'<!doctype html><html lang="en"><meta charset="utf-8"><title>{title}</title>',
         '<style>body{font:17px system-ui;max-width:1100px;margin:2em auto;padding:1em}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f4f4;padding:1em}article{border-top:2px solid #555;margin-top:2em}label{display:block;margin:1em}textarea{width:95%;min-height:4em}mark{background:#fff39c}</style>',
-        '<h1>A1 human source review</h1><p>Decisions are pending. Downloading decisions creates a proposal for the steward. It does not update the review ledger or approve publication.</p>',
-        f'<p>Batch {esc(packet["batch_fingerprint"])}. {packet["card_count"]} cards, {packet["assertion_count"]} assertions. Judgment population {packet["sampling"]["population"]}. Original50 remains a separate obligation.</p>',
+        f'<h1>{title}</h1><p>Decisions are pending. Downloading decisions creates a proposal for the steward. It does not update the review ledger or approve publication.</p>',
+        f'<p>Batch {esc(packet["batch_fingerprint"])}. {summary}</p>',
         '<label>Human reviewer record or decision reference <input id="reviewer"></label>',
         '<button id="download">Download human decision proposal</button><p id="error"></p>']
-    for obligation, cards in (("Judgment audit", packet["judgment_cards"]), ("Original50 separate obligation", packet["original50"])):
+    if schema == RANGE_PACKET:
+        parts.append(f'<details><summary>Unit holds</summary><pre>{json_text(packet["unit_holds"])}</pre></details>')
+    for obligation, cards in sections:
         parts.append(f'<h2>{obligation}</h2>')
         for card in cards:
             cid = card["card_id"]
@@ -234,24 +271,38 @@ def render_packet(packet):
                 parts.append('<p>UNRESOLVED: original version differs from current population.</p>')
             for row in card["assertions"]:
                 assertion = row["assertion"]
-                parts.append(f'<h4>{esc(assertion["field"])} · {esc(assertion["assertion_id"])}</h4><pre>{esc(json.dumps(assertion["value"], ensure_ascii=False, indent=2))}</pre>')
-                decision = row["decision"] or {"status": "unresolved", "reason": "decision_missing"}
-                parts.append(f'<p>{esc(decision["status"])}: {esc(decision["reason"])}. Missing evidence: {esc(row["missing"])}</p>')
-                for eid in row["evidence"]:
-                    evidence = packet["evidence"][eid]
-                    receipt, context = evidence["receipt"], evidence["context"]
-                    start, end = receipt["span"]
-                    source = evidence["source"] or {"name": "Unknown source"}
-                    parts.append(f'<p>{esc(source["name"])} · {esc(evidence["facet"])} · {esc(evidence["source_role"])}</p><pre>{esc(context[:start])}<mark>{esc(context[start:end])}</mark>{esc(context[end:])}</pre>')
-                    parts.append(f'<details><summary>Exact receipt and source identity</summary><pre>{esc(json.dumps(evidence, ensure_ascii=False, indent=2))}</pre></details><p><a href="#body-{esc(evidence["body_sha256"])}">Complete captured source body</a></p>')
-            parts.append(f'<details><summary>Complete exact card</summary><pre>{esc(json.dumps(card["card"],ensure_ascii=False,indent=2))}</pre></details>')
+                parts.append(f'<h4>{esc(assertion["field"])} · {esc(assertion["assertion_id"])}</h4>'
+                             f'<pre>{json_text(assertion["value"])}</pre>')
+                decision = row["decision"] or {"reason": "decision_missing"}
+                outcome = decision["status" if schema == LEGACY_PACKET else "extraction"] if row["decision"] else "unresolved"
+                reason = f': {esc(decision["reason"])}' if "reason" in decision else ""
+                parts.append(f'<p>{esc(outcome)}{reason}. Missing evidence: {esc(row["missing"])}</p>')
+                if schema == RANGE_PACKET:
+                    parts.append(f'<details open><summary>Exact receipt and captured source record</summary>'
+                                 f'<pre>{json_text(row["receipt"])}</pre><pre>{json_text(row["record"])}</pre></details>')
+                elif schema == SELECTION_PACKET:
+                    source = row["source"]
+                    parts.append(f'<p>Source reader {esc(source["reader"])}</p>'
+                                 + source_text(source["text"], source["span"]))
+                else:
+                    for eid in row["evidence"]:
+                        evidence = packet["evidence"][eid]
+                        receipt, context = evidence["receipt"], evidence["context"]
+                        source = evidence["source"] or {"name": "Unknown source"}
+                        parts.append(f'<p>{esc(source["name"])} · {esc(evidence["facet"])} · '
+                                     f'{esc(evidence["source_role"])}</p>' + source_text(context, receipt["span"]))
+                        parts.append(f'<details><summary>Exact receipt and source identity</summary>'
+                                     f'<pre>{json_text(evidence)}</pre></details>'
+                                     f'<p><a href="#body-{esc(evidence["body_sha256"])}">Complete captured source body</a></p>')
+            parts.append(f'<details><summary>Complete exact card</summary><pre>{json_text(card["card"])}</pre></details>')
             if obligation == "Judgment audit":
                 parts.append(f'<div class="decision" data-card="{esc(cid)}"><label>Decision <select><option value="">Pending</option><option>accept</option><option>reject</option></select></label><label>Rejected field <input class="field"></label><label>Inspection reason <textarea></textarea></label></div>')
             parts.append('</article>')
     fingerprint = json.dumps(digest(packet))
-    parts.append('<h2>Complete captured source bodies</h2>')
-    for key, body in packet["bodies"].items():
-        parts.append(f'<details id="body-{esc(key)}"><summary>Source body SHA-256 {esc(key)}</summary><pre>{esc(json.dumps(body,ensure_ascii=False,indent=2))}</pre></details>')
+    if schema == LEGACY_PACKET:
+        parts.append('<h2>Complete captured source bodies</h2>')
+        for key, body in packet["bodies"].items():
+            parts.append(f'<details id="body-{esc(key)}"><summary>Source body SHA-256 {esc(key)}</summary><pre>{json_text(body)}</pre></details>')
     parts.append('''<script>
 document.getElementById('download').onclick=()=>{try{
  const reviewer_record=document.getElementById('reviewer').value.trim();
@@ -272,7 +323,7 @@ document.getElementById('download').onclick=()=>{try{
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Render a private source-complete human audit or validate a ledger proposal.\nUse only for frozen certification evidence; this never records live approval.",
+    parser = argparse.ArgumentParser(description="Render a private human audit from a v1, v3 range, or v4 A1 selection packet, or validate a ledger proposal.\nUse only for frozen certification evidence; this never records live approval.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""Examples:
   .venv/bin/python -m scripts.atlas.word_card_human_audit --packet packet.json --sha256 HASH --output packet.html
@@ -288,12 +339,12 @@ Related: #12658, docs/atlas/word-cards/certification-spec.md
     args = parser.parse_args(argv)
     try:
         _, packet = gold.read(args.packet, args.sha256)
-        gold.require(packet['schema_version'] == 'word-card-human-packet.v1', 'Unsupported human packet')
         gold.require(args.output.resolve() not in {args.packet.resolve(), args.decisions.resolve() if args.decisions else None},
                      'Output must not replace frozen evidence')
         from scripts.atlas import word_card_assembly as assembly
         assembly.require_host_only([args.output])
         if args.decisions:
+            _packet_schema(packet)
             _, submission = gold.read(args.decisions)
             output = json.dumps({'schema_version': 'word-card-human-ledger-proposal.v1',
                                  'approved_reviews': decision_records(packet, submission)}, ensure_ascii=False, indent=2)
