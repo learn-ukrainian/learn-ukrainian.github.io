@@ -16,6 +16,19 @@ release_input = release_fixtures.release_input
 synthetic_mount = release_fixtures.synthetic_mount
 
 
+def _bind_selection_register(card):
+    """A1 selection shape: S except the read log, plus V, are the bound entries."""
+    card["build"]["inputs"]["S"] = {
+        "ulif": {"ref": "ulif rows", "content_sha256": "a" * 64},
+        "sum11": {"ref": "sum rows", "content_sha256": "b" * 64},
+        "consumed": {"ref": "read log", "content_sha256": "c" * 64},
+    }
+    card["build"]["inputs"]["V"] = {
+        "vesum": {"ref": "vesum canonical", "content_sha256": "d" * 64},
+    }
+    return ["sum11", "ulif", "vesum"]
+
+
 @pytest.fixture
 def entries_input(release_input, tmp_path, monkeypatch):
     register = yaml.safe_load(release_input.register.read_bytes())
@@ -31,12 +44,14 @@ def entries_input(release_input, tmp_path, monkeypatch):
     return release_input, register
 
 
-@pytest.mark.parametrize("basis", ["file", "all_entries", "assertions", "pilot"])
+@pytest.mark.parametrize("basis", ["file", "all_entries", "assertions", "pilot", "selection"])
 def test_register_digest_bases(entries_input, basis):
     fixture, register = entries_input
     card = fixture.card
     ids = {"all_entries": [s["id"] for s in register["sources"]],
            "assertions": ["vesum", "ulif"], "pilot": ["vesum", "ulif", "internal"]}
+    if basis == "selection":
+        ids["selection"] = _bind_selection_register(card)
     card["build"]["inputs"]["R"]["register"]["content_sha256"] = (
         projection.sha256(fixture.register.read_bytes()) if basis == "file"
         else foundation.register_entries_digest(register, ids[basis])
@@ -55,7 +70,7 @@ def test_register_digest_bases(entries_input, basis):
     assert result.manifest["permissions_register_sha256"] == projection.sha256(fixture.register.read_bytes())
 
 
-@pytest.mark.parametrize("basis", ["assertions", "pilot"])
+@pytest.mark.parametrize("basis", ["assertions", "pilot", "selection"])
 @pytest.mark.parametrize("change", ["unrelated", "referenced", "legal_reference", "missing_source"])
 def test_entries_digest_register_drift(entries_input, basis, change):
     fixture, register = entries_input
@@ -66,6 +81,8 @@ def test_entries_digest_register_drift(entries_input, basis, change):
         card["build"]["inputs"]["R"]["assembler"] = {
             "ref": "scripts/atlas/word_card_assembly.py", "version": "fixture-v1",
         }
+    elif basis == "selection":
+        source_ids = _bind_selection_register(card)
     card["build"]["inputs"]["R"]["register"]["content_sha256"] = foundation.register_entries_digest(
         register, source_ids,
     )

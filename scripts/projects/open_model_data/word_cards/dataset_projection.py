@@ -34,6 +34,9 @@ from scripts.projects.open_model_data.review_build.output import OutputGuard
 SCHEMA_VERSION = "word-card-dataset.v1"
 PILOT_REGISTER_PIN_PATH = ROOT / "registry/atlas/pilot/pilot-v1.register-pin.json"
 _HISTORICAL_SOURCE_ID = "".join(("sum", "11"))
+# The build records every source read, including empty results, under this key.
+# It is not a permissions-register source.
+_READ_LOG_INPUT_KEY = "consumed"
 
 
 class ProjectionRefusal(ValueError):
@@ -148,6 +151,26 @@ def _filter_reason(assertion: dict, source: dict | None, withdrawals: list[dict]
     return None
 
 
+def _bound_register_source_ids(card: dict) -> list[str] | None:
+    """Register sources an assembled card binds: ``S`` except the read log, plus ``V``.
+
+    A1 selection cards pin ``register_entries_digest`` over that set (the
+    builder's frozen sources, meaning sources, supplemental sources, and
+    VESUM). A key that is not a register source fails closed in
+    ``register_entries_digest`` and does not match.
+    """
+    inputs = card.get("build", {}).get("inputs")
+    if not isinstance(inputs, dict):
+        return None
+    sources, validation = inputs.get("S"), inputs.get("V")
+    if not isinstance(sources, dict) or not isinstance(validation, dict):
+        return None
+    source_ids = (set(sources) - {_READ_LOG_INPUT_KEY}) | set(validation)
+    if not source_ids or any(not isinstance(item, str) or not item.strip() for item in source_ids):
+        return None
+    return sorted(source_ids)
+
+
 def _register_matches(card: dict, register: dict, register_hash: str) -> bool:
     expected = card["build"]["inputs"]["R"]["register"]["content_sha256"]
     if expected in {register_hash, foundation.digest(register)}:
@@ -160,6 +183,9 @@ def _register_matches(card: dict, register: dict, register_hash: str) -> bool:
         # Assembly pins the whole pilot selection, including sources absent
         # from an individual card. VESUM validation assertions are separate.
         source_sets.append(json.loads(PILOT_REGISTER_PIN_PATH.read_bytes())["source_ids"])
+    bound = _bound_register_source_ids(card)
+    if bound is not None:
+        source_sets.append(bound)
     for source_ids in source_sets:
         try:
             if expected == foundation.register_entries_digest(register, source_ids):
