@@ -909,28 +909,8 @@ def assemble_lexeme(inputs: Inputs, unit: dict, entry: dict, ledger: Ledger, hom
     section_locator = next((k for k in unit["source_record_keys"]
                             if inputs.records[k]["table"] == "ulif_dictua_sections"), None)
     forms_record = inputs.record_ids[("ulif", section_locator)] if section_locator else srec
-    failed = sources.forms_failed(entry_id)
-    refused = sources.forms_status(entry_id)
-    withheld_slots = {}
-    if refused:
-        ledger.hold(card_id, "paradigm", "forms_unauthenticated", detail=refused,
-                    locator=f"ulif:ulif_forms:entry:{entry_id}", source_record_id=forms_record["source_record_id"])
-    elif failed:
-        ledger.hold(card_id, "paradigm", "forms_entry_failed", detail=failed)
-    else:
-        forms_snapshot = "ulif-forms@sha256:" + foundation.digest(sources.forms(entry_id))
-        for slot, item in sorted(paradigm["slots"].items()):
-            name = src.slot_name(slot)
-            if item["withheld"]:
-                withheld_slots[name] = item["withheld"]
-                ledger.hold(card_id, "paradigm_slot", ",".join(item["withheld"]), slot=name, source="ulif")
-                continue
-            b.add("card", card_id, "paradigm", {"slot": name, "forms": item["stressed"], "row_ids": item["rows"]},
-                  f"{name}=" + "|".join(item["forms"]), "ulif", forms_snapshot,
-                  f"ulif:ulif_forms:entry:{entry_id}:slot:{name}", src.EXTRACTION["ulif_forms"], "high",
-                  record=forms_record)
-        for slot in sorted(paradigm.get("uncertain_only", {})):
-            ledger.hold(card_id, "paradigm_slot", "asterisk_marked", slot=src.slot_name(slot), source="ulif")
+    refused, failed, withheld_slots = ulif_paradigm_slots(b, ledger, sources, card_id, entry_id, paradigm,
+                                                          forms_record)
     if vparadigm:
         for slot, item in sorted(vparadigm["slots"].items()):
             name = src.slot_name(slot)
@@ -983,6 +963,42 @@ def assemble_lexeme(inputs: Inputs, unit: dict, entry: dict, ledger: Ledger, hom
         if name in CARD_FIELDS:
             ledger.field(card_id, name, "not_in_frozen_inputs", NOT_IN_FROZEN_INPUTS[name])
     return b, match
+
+
+def ulif_paradigm_slots(b: Builder, ledger: Ledger, sources: src.PilotSources, card_id: str, entry_id: int,
+                        paradigm: dict | None, record: dict | None = None) -> tuple[str | None, str | None, dict]:
+    """Emit each slot of one bound ULIF entry with its stressed forms, or hold it.
+
+    Rows that do not authenticate against the held raw page hold the whole entry (`forms_unauthenticated`), as does
+    a recorded materializer failure (`forms_entry_failed`). A slot with an asterisk-marked, preposition-bound or
+    unmapped-label row holds with those reasons, and a slot with only asterisk-marked forms holds `asterisk_marked`.
+    Returns (refusal, failure, withheld slots).
+    """
+    failed = sources.forms_failed(entry_id)
+    refused = sources.forms_status(entry_id)
+    withheld_slots: dict[str, list[str]] = {}
+    locator = f"ulif:ulif_forms:entry:{entry_id}"
+    if refused:
+        ledger.hold(card_id, "paradigm", "forms_unauthenticated", detail=refused, locator=locator,
+                    **({"source_record_id": record["source_record_id"]} if record else {}))
+    elif failed:
+        ledger.hold(card_id, "paradigm", "forms_entry_failed", detail=failed)
+    elif paradigm is None:
+        raise AssemblyError("Authenticated ULIF forms have no grouped paradigm")
+    else:
+        forms_snapshot = "ulif-forms@sha256:" + foundation.digest(sources.forms(entry_id))
+        for slot, item in sorted(paradigm["slots"].items()):
+            name = src.slot_name(slot)
+            if item["withheld"]:
+                withheld_slots[name] = item["withheld"]
+                ledger.hold(card_id, "paradigm_slot", ",".join(item["withheld"]), slot=name, source="ulif")
+                continue
+            b.add("card", card_id, "paradigm", {"slot": name, "forms": item["stressed"], "row_ids": item["rows"]},
+                  f"{name}=" + "|".join(item["forms"]), "ulif", forms_snapshot, f"{locator}:slot:{name}",
+                  src.EXTRACTION["ulif_forms"], "high", record=record)
+        for slot in sorted(paradigm.get("uncertain_only", {})):
+            ledger.hold(card_id, "paradigm_slot", "asterisk_marked", slot=src.slot_name(slot), source="ulif")
+    return refused, failed, withheld_slots
 
 
 def frequency(inputs: Inputs, b: Builder, card_id: str, lemma: str, ambiguous: bool, ledger: Ledger) -> None:
@@ -1155,10 +1171,25 @@ def a1_source_senses(candidate: dict, proper: bool) -> tuple[list[tuple[dict, st
             for _, key, text in units], None
 
 
-def assemble_a1_lexeme(inputs: Inputs, unit: dict, entry: dict, ledger: Ledger, owners: dict, puls_rows: list):
-    """Assemble one W2-selected identity from its exact VESUM entry and available checked witnesses."""
+def a1_bound_ulif(
+    sources: src.PilotSources, lemma: str, target: int, by_entry: dict, card_id: str, owners: dict,
+) -> tuple[dict, dict | None, str | None]:
+    """The card's ULIF homonyms and its one bound, authenticated ULIF entry, else the reason none binds.
+
+    A personal name reads no ULIF homonyms; an entry another allocated card owns never binds here.
+    """
     from scripts.atlas import a1_card_projection as projection
 
+    personal_name = any({"fname", "lname", "pname"}.intersection(row["tags"].split(":")) for row in by_entry[target])
+    homonyms = {} if personal_name else projection.ulif_candidates(sources, lemma, by_entry)
+    candidate, reason = a1_ulif_identity(sources, lemma, target, by_entry, homonyms=homonyms)
+    if candidate is not None and owners.get(candidate["row"]["id"], set()) - {card_id}:
+        candidate, reason = None, "ulif_entry_owned_by_other_card"
+    return homonyms, candidate, reason
+
+
+def assemble_a1_lexeme(inputs: Inputs, unit: dict, entry: dict, ledger: Ledger, owners: dict, puls_rows: list):
+    """Assemble one W2-selected identity from its exact VESUM entry and available checked witnesses."""
     card_id = entry["card_id"]
     lemma, pos = (entry["key_at_creation"][key] for key in ("spelling", "pos"))
     proper = entry["card_kind"] == "proper_name"
@@ -1168,10 +1199,7 @@ def assemble_a1_lexeme(inputs: Inputs, unit: dict, entry: dict, ledger: Ledger, 
     need(rows and all(row["pos"] == pos and ("prop" in row["tags"].split(":")) == proper for row in rows)
          and any(row["word_form"] == lemma for row in rows), "W2 VESUM entry does not bind to its selected card")
     personal_name = any({"fname", "lname", "pname"}.intersection(row["tags"].split(":")) for row in rows)
-    homonyms = {} if personal_name else projection.ulif_candidates(inputs.sources, lemma, by_entry)
-    candidate, reason = a1_ulif_identity(inputs.sources, lemma, target, by_entry, homonyms=homonyms)
-    if candidate is not None and owners.get(candidate["row"]["id"], set()) - {card_id}:
-        candidate, reason = None, "ulif_entry_owned_by_other_card"
+    homonyms, candidate, reason = a1_bound_ulif(inputs.sources, lemma, target, by_entry, card_id, owners)
     builder = Builder(inputs.register, inputs.register_version)
     ledger.start(card_id, unit["unit_key"])
     snapshot = "vesum@" + inputs.hashes["vesum_canonical"][:16]
@@ -1194,6 +1222,17 @@ def assemble_a1_lexeme(inputs: Inputs, unit: dict, entry: dict, ledger: Ledger, 
         name, forms = src.slot_name(slot), sorted(item["forms"])
         vesum_field("paradigm", {"slot": name, "forms": forms, "tags": sorted(item["tags"])},
                     f"{name}=" + "|".join(forms), f"slot {name}")
+    # The bound ULIF entry's stressed slot forms beside VESUM's, with the pilot's entry and slot holds.
+    if candidate is None:
+        ledger.hold(card_id, "paradigm", reason, source="ulif")
+    else:
+        refused, _failed, withheld = ulif_paradigm_slots(builder, ledger, inputs.sources, card_id,
+                                                         candidate["row"]["id"], candidate["paradigm"])
+        if any(a["field"] == "paradigm" for a in builder.assertions.values()):
+            ledger.field(card_id, "paradigm", "asserted", **({"withheld_slots": withheld} if withheld else {}))
+        elif refused:
+            ledger.field(card_id, "paradigm", "held",
+                         "derived ULIF forms did not authenticate against the held raw page", detail=refused)
     stress = sorted(paradigm["stress"])
     if stress:
         vesum_field("stress", stress if len(stress) > 1 else stress[0], declared(stress, proper), "source_comment")
@@ -2724,10 +2763,13 @@ def verify_a1(inputs: Inputs, result: dict, suppressions: dict) -> dict:
         return {"conservation": {"passed": False, "cards": len(cards), "selected": len(expected)}, "passed": False}
     resolver = verifier.Resolver(inputs)
     validator = verifier.Draft202012Validator(foundation.load(verifier.SCHEMA))
+    owners = ulif_owners(inputs.registry)
     count = 0
     for card_id, card in cards.items():
         unit = expected[card_id]
         entry = inputs.entry_by_unit[unit["unit_key"]]
+        if problem := a1_ulif_paradigm_problem(inputs, card, unit, result["ledger"].cards[card_id]["held"], owners):
+            errors[f"ulif:paradigm:{problem}"] += 1
         errors["card_schema"] += not validator.is_valid(card)
         errors["identity"] += any(card[field] != entry[field] for field in ("card_id", "card_kind", "key_at_creation"))
         errors["queue_word_id"] += coverage[card_id]["word_id"] != unit["unit_key"]
@@ -2759,6 +2801,40 @@ def verify_a1(inputs: Inputs, result: dict, suppressions: dict) -> dict:
     return {"passed": not failures and withdrawal["passed"],
             "conservation": {"passed": not failures, "cards": len(cards), "selected": len(expected)},
             "locators_checked": count, "errors": failures, "withdrawal": withdrawal}
+
+
+def a1_ulif_paradigm_problem(inputs: Inputs, card: dict, unit: dict, held: list[dict], owners: dict) -> str | None:
+    """Account for every ULIF slot of the card's bound entry against the store.
+
+    The bound entry is re-derived from the selected VESUM entry. An unbound card or an entry whose forms do not
+    authenticate carries no ULIF slot and holds the paradigm. Otherwise the emitted slots are exactly the entry's
+    unwithheld slots, and the slot holds are exactly its withheld and asterisk-only slots. Values are re-read by the
+    Resolver.
+    """
+    sources, card_id = inputs.sources, card["card_id"]
+    lemma = card["key_at_creation"]["spelling"]
+    by_entry = src.group_by(sources.vesum_forms(lemma), lambda row: row["entry_id"])
+    _, bound, _ = a1_bound_ulif(sources, lemma, unit["vesum_entry"], by_entry, card_id, owners)
+    emitted = [a for a in card["assertions"] if a["field"] == "paradigm" and a["source_id"] == "ulif"]
+    slot_holds = sorted(h["slot"] for h in held if h["kind"] == "paradigm_slot" and h.get("source") == "ulif")
+    entry_held = any(h["kind"] == "paradigm" for h in held)
+    if bound is None:
+        return None if entry_held and not emitted and not slot_holds else "unbound_entry_not_held"
+    uid = bound["row"]["id"]
+    if sources.forms_status(uid) or sources.forms_failed(uid):
+        return None if entry_held and not emitted and not slot_holds else "refused_forms_not_held"
+    forms = sources.forms(uid)
+    snapshot = "ulif-forms@sha256:" + foundation.digest(forms)
+    if any(a["locator"] != f"ulif:ulif_forms:entry:{uid}:slot:{a['value']['slot']}" or a["snapshot_id"] != snapshot
+           for a in emitted):
+        return "entry_or_snapshot_unbound"
+    paradigm = src.ulif_paradigm(forms)
+    accepted = sorted(src.slot_name(slot) for slot, item in paradigm["slots"].items() if not item["withheld"])
+    withheld = sorted([src.slot_name(slot) for slot, item in paradigm["slots"].items() if item["withheld"]]
+                      + [src.slot_name(slot) for slot in paradigm["uncertain_only"]])
+    if sorted(a["value"]["slot"] for a in emitted) != accepted or slot_holds != withheld or entry_held:
+        return "slot_not_accounted"
+    return None
 
 
 A1_MEANING_LOCATORS = {
