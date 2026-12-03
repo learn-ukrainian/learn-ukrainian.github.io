@@ -219,16 +219,34 @@ These commands are run with the pinned inputs above (see
   --register docs/sources/permissions-register.yaml --output "$TMPDIR/a1-build"
 ```
 
-The build produces 279 cards and 4,852 assertions with build id
+The build produces 279 cards and 6,568 assertions with build id
 `a1-selection-assembly.v1@sha256:a1e7175a2979dd8568d0b8d8d7571df1d179b9aea56155883cfa157f22bfac20`.
-`verify` passes. It re-reads all 4,852 locators with 0 errors, rebuilds the
+`verify` passes. It re-reads all 6,568 locators with 0 errors, rebuilds the
 cards and finds them byte-identical to the written output. Two separate builds
 produce identical SHA-256 digests:
 
 - `build-manifest.json`: `a61aba0cc5f470afe9b48bdb31a60439d4f64848122a727573d16fb30b644719`
 - `decision-queue.json`: `66040c82e040facd2fb54a05e5b7e1925a17baeaf730d4bdfab65b9bb1e78957`
-- `ledger.json`: `34899d8d362bdc6588b96f9cda1ad57825926109d5ae7cea40b728a1af300914`
-- cards (concatenated in file-name order): `45f49c86c637cfef019265f24e77abed87533fd9e5348e19b6e6c17f5becf3ba`
+- `ledger.json`: `aacb3ff4b50b8e003c7d4f0fea244af3e27ac9b6440192681b0f9fbfb87aa9d6`
+- cards (concatenated in file-name order): `f026624b47befde8300b2d327773d7bb2ce3d9e3c8c0f5ce453eed25de8275c6`
+
+**ULIF slot forms (#13660).** Each card with a bound ULIF entry also carries
+that entry's stressed slot forms beside the VESUM slots. The pilot's
+authentication, entry and slot holds apply. Every card is accounted for:
+
+- **146 cards** carry 1,716 ULIF slot assertions.
+- **56 cards** have a bound, authenticated entry with no inflected slot.
+- **28 cards** hold the whole ULIF paradigm as `forms_unauthenticated`
+  (all `stale_source_snapshot`).
+- **49 cards** bind no ULIF entry and hold the paradigm with the reason:
+  `ulif_identity_unresolved` 34, `ulif_proper_name_kind_unbound` 10 and
+  `ulif_entry_absent` 5.
+
+Within emitted entries, 431 slots are held: `preposition_bound` 284,
+`asterisk_marked` 143 and `unmapped_label` 4. `verify` checks that each
+card's ULIF slots and slot holds are exactly those of its re-derived bound
+entry. Nothing outside the ULIF paradigm assertions and paradigm ledger
+entries differs from the 4,852-assertion build.
 
 Compared with the build before the second mint, only the 47 newly allocated
 cards change, apart from the build block every card carries. Each keeps its
