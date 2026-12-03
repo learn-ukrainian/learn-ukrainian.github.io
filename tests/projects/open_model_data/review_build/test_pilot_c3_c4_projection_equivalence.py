@@ -18,7 +18,7 @@ from pathlib import Path
 import pytest
 from lu_machinery.common.repo_root import main_checkout_root
 from lu_machinery.common.scratch import ensure_scratch_root
-from lu_machinery.storage.topology import StoreBinding, resolve_store
+from lu_machinery.storage.topology import StoreBinding, resolve_store, store_data_dir
 
 from scripts.atlas import word_card_assembly as assembly
 from scripts.atlas import word_card_batch1 as batch
@@ -89,19 +89,26 @@ def pilot():
     sources_db = bindings["sources"].path
     vesum_db = bindings["vesum"].path
     atlas_db = assembly.store_path("atlas", None)
-    if not atlas_db.is_file() or not assembly.raw_cache_path(sources_db).is_file():
-        pytest.skip("Canonical pilot source stores and raw cache are host-only")
-    try:
-        grac_db = assembly.store_path("grac", None)
-    except foundation.Refusal:
-        pytest.skip("Canonical pilot source stores and raw cache are host-only")
-    if not grac_db.is_file():
+    if os.environ.get("LU_GRAC_FREQUENCY_DB"):
+        try:
+            grac_db = assembly.store_path("grac", None)
+        except foundation.Refusal:
+            grac_db = None
+    else:
+        grac_db = store_data_dir(sources_db) / "grac_frequency.db"
+    if (
+        grac_db is None
+        or not grac_db.is_file()
+        or not atlas_db.is_file()
+        or not assembly.raw_cache_path(sources_db).is_file()
+    ):
         pytest.skip("Canonical pilot source stores and raw cache are host-only")
     with ExitStack() as stack:
         scratch = Path(stack.enter_context(tempfile.TemporaryDirectory(
             prefix="9821-equivalence-", dir=ensure_scratch_root())))
         inputs = assembly.load_inputs(batch.ROOT / batch.PILOT, batch.ROOT / batch.REGISTRY,
-                                      batch.ROOT / batch.REGISTER, sources_db, vesum_db, atlas_db, stack, scratch)
+                                      batch.ROOT / batch.REGISTER, sources_db, vesum_db, atlas_db, stack, scratch,
+                                      grac_db=grac_db)
         result, report, receipt = batch.assemble(inputs, check_replay=False)
         assert report["passed"]
         assert len(result["cards"]) == receipt["card_count"] == 150

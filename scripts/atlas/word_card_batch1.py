@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import tempfile
 from contextlib import ExitStack
@@ -25,6 +26,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import yaml
+from lu_machinery.common.repo_root import main_checkout_root
 from lu_machinery.common.scratch import ensure_scratch_root
 
 from scripts.atlas import word_card_assembly as assembly
@@ -95,12 +97,21 @@ Related: #9402; #13645; scripts/atlas/word_card_assembly.py; docs/atlas/word-car
     try:
         # Refuse protected card destinations before opening the databases.
         assembly.require_host_only([args.output])
-        assembly.need(not args.receipt.resolve().is_relative_to(args.output.resolve()),
+        receipt_resolved = args.receipt.resolve()
+        receipt_abs = Path(os.path.abspath(args.receipt))
+        assembly.need(not receipt_resolved.is_relative_to(args.output.resolve()),
                       "The receipt must be separate from host-only card output")
-        protected = [ROOT / PILOT, ROOT / REGISTRY, ROOT / REGISTER,
-                     *(p for p in (args.sources_db, args.vesum_db, args.atlas_db) if p is not None)]
-        assembly.need(args.receipt.resolve() not in {p.resolve() for p in protected},
-                      "The receipt must not overwrite an assembly input")
+        primary = main_checkout_root(ROOT)
+        protected = [
+            ROOT / PILOT, ROOT / REGISTRY, ROOT / REGISTER,
+            *(primary / "data" / f"{name}.db" for name in ("sources", "vesum", "atlas")),
+            *(p for p in (args.sources_db, args.vesum_db, args.atlas_db) if p is not None),
+        ]
+        assembly.need(
+            receipt_resolved not in {p.resolve() for p in protected}
+            and receipt_abs not in {Path(os.path.abspath(p)) for p in protected},
+            "The receipt must not overwrite an assembly input",
+        )
         if args.check:
             assembly.need(args.receipt.is_file(), "Batch 1 receipt is missing")
         with ExitStack() as stack:
@@ -109,9 +120,12 @@ Related: #9402; #13645; scripts/atlas/word_card_assembly.py; docs/atlas/word-car
             sources_db = assembly.store_path("sources", args.sources_db)
             vesum_db = assembly.store_path("vesum", args.vesum_db)
             atlas_db = assembly.store_path("atlas", args.atlas_db)
-            assembly.need(args.receipt.resolve() not in {sources_db.resolve(), vesum_db.resolve(), atlas_db.resolve()},
-                          "The receipt must not overwrite an assembly input")
-            expected_receipt = args.receipt.read_bytes() if args.check else None
+            resolved_stores = (sources_db, vesum_db, atlas_db)
+            assembly.need(
+                receipt_resolved not in {p.resolve() for p in resolved_stores}
+                and receipt_abs not in {Path(os.path.abspath(p)) for p in resolved_stores},
+                "The receipt must not overwrite an assembly input",
+            )
             inputs = assembly.load_inputs(
                 ROOT / PILOT, ROOT / REGISTRY, ROOT / REGISTER,
                 sources_db, vesum_db, atlas_db, stack, scratch, args.heldout_manifest)
@@ -121,7 +135,8 @@ Related: #9402; #13645; scripts/atlas/word_card_assembly.py; docs/atlas/word-car
             candidate = scratch / "receipt.json"
             foundation.write(candidate, receipt)
             if args.check:
-                assembly.need(expected_receipt == candidate.read_bytes(),
+                assembly.need(args.receipt.is_file(), "Batch 1 receipt is missing")
+                assembly.need(args.receipt.read_bytes() == candidate.read_bytes(),
                               "Batch 1 receipt differs from the verified rebuild")
             else:
                 assembly.write_output(args.output, result, report)
