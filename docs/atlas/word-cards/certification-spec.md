@@ -10,17 +10,13 @@ It does not certify Ukrainian, establish complete source acquisition, accept a
 pilot, or authorize publication. The committed review ledger grants no cards
 approval until an independent authority admits their evidence.
 
-## A1 selection contract, version 4 (decided, not implemented)
+## A1 selection contract, version 4
 
-Issue #13625 decides how the A1 selection build is certified. This section is a
-design. At `main` `64135354af`, `evaluate_certification` accepts only spec v2
-and v3 for code-first evaluation (`word_card_certification.py:993-1000`), and
-the export loader routes only `word-card-range.v1` and `a1-slice2-v1`…`a1-slice6-v1`
-cards (`word_card_certification.py:289-293`). A selection-build card carries
-`build.rules_version` `a1-selection-assembly.v1`
-(`word_card_assembly.py:63,1831`). It therefore falls to the legacy branch,
-which refuses everything except `rules-v1` (`word_card_certification.py:304`).
-The certifier changes are listed as a follow-up card in
+Issue #13625 decides how the A1 selection build is certified. Issue #13630
+implements it: `evaluate_certification` accepts spec v3 and v4, and the export
+loader routes `word-card-range.v1` and `a1-selection-assembly.v1` cards to the
+batch loader. Version 2 is deleted. The line references below point to `main`
+at `64135354af`, before that change. The change list is the follow-up card in
 [`a1-certification-path.md`](a1-certification-path.md#follow-up-card-certifier-changes).
 
 **Subject.** One frozen output of `word_card_assembly build` on a reviewed
@@ -75,8 +71,11 @@ equals `assembly_sha256`, and `verify_a1` passes (`word_card_assembly.py:2463`).
 locator from the held stores. The denominator is every record in the
 selection: each selected record has exactly one card, and each held record
 keeps its reason. A card the replay does not produce has no certification.
-The replay time per run has not been measured. The follow-up must measure it,
-because export replays the receipt once per run.
+Export replays the receipt once per run. One replay of today's selection build
+(279 cards, no judgment batch) took 119 seconds on 2026-12-03 at `main`
+`d12f80e9c4`: 34 s to load and check the inputs, 81 s to build, 4 s for
+`verify_a1`, and under 1 s for the human packet. It opened the stores
+read-only and wrote nothing.
 
 **Mechanics independence.** The accepting actor must differ in ID and family
 from the spec author, the complete-data assembler and every author of the
@@ -170,8 +169,10 @@ the whole build.
 `heldout_refused:<exception type>`, `selection_prerequisites_not_steward_admitted`,
 `current_selection_snapshot_authority_missing`,
 `current_selection_snapshot_changed`, `current_removal_authority_missing`,
-`selection_overlay_replay_unsupported`, `mechanics_independent_acceptance_unbound`
-and `MATERIAL_FINDING_HOLDS_BATCH`.
+`selection_overlay_replay_unsupported`, `selection_did_not_apply_current_suppressions`,
+`no_auditable_active_selection_cards`, `mechanics_independent_acceptance_unbound`
+and `MATERIAL_FINDING_HOLDS_BATCH`. The 2026-12-03 replay above had no card with
+a judgment field, so today it holds with `no_auditable_active_selection_cards`.
 A changed build, a failed `verify_a1` or a broken denominator raises; it never
 produces a receipt.
 
@@ -180,7 +181,7 @@ produces a receipt.
 (`word_card_certification.py:950`). The field name stays. No v3 spec instance
 exists to migrate (the ledger has no `approved_batches` key).
 
-**Version 2 retirement.** After v4 lands, the follow-up deletes the v2 path:
+**Version 2 retirement.** Issue #13630 deleted the v2 path:
 the schema, `_evaluate_code_first`, `evaluate_a1_assertions`, the slice export
 route, the v2 receipt and summary shapes, and the v2 branches of the CLI
 (`_required_replay_inputs`, the spec and prerequisite choice in `main` and the
@@ -199,10 +200,11 @@ legacy branch (`word_card_certification.py:304`). No v2 spec, receipt or
 ledger row exists (the review ledger has 0 `approved_reviews` and 0
 `snapshot_bindings`), so nothing certified is withdrawn.
 
-## Code-first A1 contract, version 2 (retiring)
+## Code-first A1 contract, version 2 (retired)
 
-Version 4 replaces this contract (see above). The text below records the
-current code until the follow-up deletes it.
+Version 4 replaced this contract (see above), and #13630 deleted its code. The
+text below is a historical record. The certifier refuses version 2 specs and
+receipts.
 
 Issue #12658 adds `word-card-certification-spec.v2` for the real A1 slice2–slice6
 receipt format. Version 1 below remains the legacy exact-card evaluation
@@ -341,7 +343,7 @@ accounts for every selected unit. A held unit has no exportable card.
 | `assembly_sha256` | `digest` of the complete delivered range assembly, including its `cards`, `receipts`, `report`, `takedown`, and `ledger` values. Key cards by card ID. |
 | `frozen` | The replay implementation and rules fingerprints. Compute `inputs_sha256` as `digest` of an object with `batch`, `author`, `assembly` (the assembly digest), `range` (each reference name and its SHA-256), and `removal_snapshots`. |
 | `author` | The actor and family of the range author, authenticated by the steward. |
-| `original50_receipt` | A replayable, certified A1 version 2 receipt (current code). It retains the original50 membership, versions, and independent Sources evidence. Version 4 replaces it with a certified version 4 receipt (§ A1 selection contract, version 4). |
+| `original50_receipt` | A replayable, certified A1 selection receipt (version 4, § A1 selection contract, version 4). It retains the held-out membership, versions, and independent Sources evidence. The field name is historical. |
 | `complete_data_receipt` | Existing `a1-complete-data-replay.v1` evidence. The evaluator replays complete-data accounting and clearance. |
 | `mechanics_receipt` | Existing independent mechanics receipt binding the exact frozen range and `digest(cards)` in sorted card ID order. |
 | `removal_snapshots` | Current canonical overlay and suppression digests. The replay applies the supplied suppression selectors and requires a current empty overlay (`{"entries":[]}`) because the range assembler has no overlay input. |
@@ -368,9 +370,10 @@ Export requires a current active approval for the requested projection and
 replays its pinned version 3 receipt. Each exported card must match the digest
 at `receipt["cards"][card_id]`, including its build and content. The loader
 reuses the replay once per acceptance or export run. The ledger contains no
-per-card approval rows for the range. Slice-cohort A1 cards use version 2
-per-card approvals until version 2 is deleted. A1 selection cards use a
-version 4 batch entry. The legacy pilot still uses version 1.
+per-card approval rows for the range. A1 selection cards use a version 4
+batch entry and replay its version 4 receipt the same way. Slice-cohort A1
+cards (`a1-slice2-v1`…`a1-slice6-v1`) have no export route since version 2 was
+deleted. The legacy pilot still uses version 1.
 
 ## Code-first replay fingerprint
 
@@ -387,10 +390,8 @@ under this fingerprint. Version 1 retains its original dependency inventory.
 
 ## Certification command
 
-Use the same command for a frozen A1 slice specification (version 2) or a
-frozen range specification (version 3). After the follow-up lands, the same
-command takes a frozen A1 selection specification (version 4), prints
-`word-card-certification-summary.v4`, and no longer accepts version 2.
+Use the same command for a frozen A1 selection specification (version 4) or a
+frozen range specification (version 3). It refuses version 2.
 
 ```bash
 .venv/bin/python -m scripts.atlas.word_card_certification \
@@ -401,7 +402,7 @@ command takes a frozen A1 selection specification (version 4), prints
 The spec and every file it references live in a host-only directory outside
 all repository checkouts. The command accepts no evaluation, status or approval
 input. It writes the receipt to `--output` and prints
-`word-card-certification-summary.v2` for A1 or
+`word-card-certification-summary.v4` for the A1 selection or
 `word-card-certification-summary.v3` for a range. Both report status, hold
 codes, counts, and the receipt digest. It writes no ledger rows, approvals, cards or
 registry files. A `CERTIFIED` receipt still needs steward admission before any
@@ -437,7 +438,7 @@ that a hidden `.pending` file was left. Exit code 3 means a `HELD` receipt was
 written. Exit code 0 means a `CERTIFIED` receipt was written. Exit code 1 is
 Python's code for an uncaught exception and never means a receipt exists.
 
-**Measured on 2026-11-29 (version 2, retiring).** On this host, a slice2–slice6 spec that points at
+**Measured on 2026-11-29 (version 2, now retired).** On this host, a slice2–slice6 spec that points at
 the documented `batch_state/a1*/` locations exits with code 2. It names all
 twelve non-nullable inputs as missing: `batches[slice2…slice6].assembly`,
 `batches[slice2…slice6].sources`, `original50_selection` and

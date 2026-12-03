@@ -3,6 +3,7 @@
 import copy
 import hashlib
 import json
+import sqlite3
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -351,16 +352,17 @@ def approve_synthetic_range(packet, monkeypatch):
         **{key: packet.gold.spec[key] for key in ("inputs", "candidate_entry_count", "universe_count")},
         "roles": {"assembler": packet.gold.spec["roles"]["assembler"]},
     })
-    a1_spec = write(root / "fixture-a1-spec.json", {"schema_version": "word-card-certification-spec.v2"})
-    a1_receipt = {"schema_version": "word-card-certification-receipt.v2", "spec": a1_spec, "status": "CERTIFIED",
-                  **dict.fromkeys(("frozen", "case_count", "assertion_counts", "assertion_decisions",
-                                   "human_packet", "human_audit_status", "holds", "cards", "original50_refusal"))}
+    a1_spec = write(root / "fixture-a1-spec.json", {"schema_version": cert.SELECTION_SPEC_VERSION})
+    a1_receipt = {"schema_version": cert.SELECTION_RECEIPT_VERSION, "spec": a1_spec, "status": "CERTIFIED",
+                  "frozen": frozen, "build_id": "a1-selection-assembly.v1@sha256:" + "a" * 64, "case_count": 1,
+                  "selection_count": 1, "held_count": 0, "human_packet": None, "heldout_refusal": None,
+                  "holds": [], "cards": {}}
 
     def replay_a1(path, pin, _spec):
         assert (path, pin) == (Path(a1_spec["path"]), a1_spec["sha256"])
         return a1_receipt
 
-    monkeypatch.setattr(cert, "_evaluate_code_first", replay_a1)
+    monkeypatch.setattr(cert, "_evaluate_selection", replay_a1)
     spec["original50_receipt"] = write(root / "fixture-a1-receipt.json", a1_receipt)
     approval = {"status": "active", "record": "synthetic-steward", "lane": "fixture", "approved_for": ["dataset"],
                 "certification_receipt": None,
@@ -372,3 +374,258 @@ def approve_synthetic_range(packet, monkeypatch):
     approval["certification_receipt"] = write(root / "range-receipt.json", result)
     write(authority.ledger_path, authority.ledger)
     return card, approval, current
+
+
+def native_inspection(root, monkeypatch, rows, frozen, selection_sha256, input_sha256, *,
+                      author_model="gpt-6.1-sol", producer_agent="agy", producer_model="gemini-4-neon-high",
+                      author_id="engine-author"):
+    """A complete AGY task-custody protocol over held-out packet rows for the real inspection adapter.
+
+    Engine records only: no task approval, live authority or cohort certification.
+    """
+    from lu_machinery.review import record_cf_verdict as reviews
+
+    primary = root / "engine-primary"
+    task_root = primary / "batch_state/tasks"
+    (task_root / "logs").mkdir(parents=True)
+    monkeypatch.setattr(reviews, "_review_repository_root", lambda *_args: primary)
+    author = {"task_id": author_id, "run_nonce": "b" * 32, "model": author_model,
+              "family": reviews.resolve_author_family(author_model)}
+    producer = {"task_id": "ENGINE-PRODUCER", "run_nonce": "b" * 32, "model": producer_model,
+                "family": reviews.resolve_author_family(producer_model)}
+    record = root / "engine-freeze.txt"
+    record.write_text("ENGINE-FREEZER gpt-6.1-sol")
+    pin = {"path": str(record), "sha256": gold.sha(record.read_bytes())}
+    freezer = {"identity": "ENGINE-FREEZER", "model": "gpt-6.1-sol", "task": None, "record": pin, "model_record": pin,
+               "identity_span": [0, 14], "model_identity_span": [0, 14], "model_span": [15, 26]}
+    scope = cert.digest({"frozen": frozen, "heldout": rows})
+    judgments = {"schema_version": "a1-original50-judgments.v1", "scope_sha256": scope, "items": []}
+    events = [{"event": "init", "init": {"model": producer["model"]}}]
+    for index, row in enumerate(rows):
+        lemma = row["card"]["key_at_creation"]["spelling"]
+        item = {"card_id": row["card_id"], "card_version": row["card_version"]}
+        for offset, facet in enumerate(("meaning", "stress")):
+            step = index * 2 + offset
+            item[facet] = {"verdict": "pass", "reason": "ENGINE_FIXTURE_NOT_HUMAN_APPROVAL", "findings": [],
+                           "calls": [{"conversation_id": "ENGINE", "step_index": step, "quote": "ENGINE",
+                                      "span": [0, 6]}]}
+            events.append({"event": "step_update", "step_update": {
+                "conversation_id": "ENGINE", "state": "DONE", "step_index": step, "tool_name": "call_mcp_tool",
+                "tool_info": {"parameters": {"ServerName": "sources", "ToolName": "query_sum20",
+                                             "Arguments": {"word": lemma}},
+                              "output": "ENGINE source capture\u0085with Unicode separators"}}})
+        judgments["items"].append(item)
+    text = json.dumps(judgments)
+    events.append({"event": "result", "result": {"status": "SUCCESS", "response": text}})
+    transcript = task_root / "logs" / (producer["task_id"] + ".stdout.log")
+    transcript.write_text("\n".join(json.dumps(event, ensure_ascii=False) for event in events) + "\n")
+    task = {"status": "done", "review_branch": "engine-control", "repository": "learn-ukrainian/learn-ukrainian.github.io",
+            "resolved_model_known": True, "returncode": 0, "error": None, "review_profile": "ukrainian",
+            "sources_mcp_call_count": 2 * len(rows)}
+    for actor, agent, output in ((author, "codex", b"ENGINE_FIXTURE_NOT_HUMAN_APPROVAL"),
+                                 (producer, producer_agent, text.encode())):
+        (task_root / (actor["task_id"] + ".result")).write_bytes(output)
+        (task_root / (actor["task_id"] + ".json")).write_text(json.dumps({
+            **task, "agent": agent, "run_nonce": actor["run_nonce"], "model": actor["model"],
+            "resolved_model": actor["model"], "result_sha256": gold.sha(output),
+            "resolved_model_source": f"{agent}-stream-json"}))
+    result = task_root / (producer["task_id"] + ".result")
+    return {"schema_version": "a1-original50-inspection.v1", "frozen": frozen,
+            "selection_sha256": selection_sha256, "input_sha256": input_sha256, "scope_sha256": scope,
+            "authors": [author], "freezer": freezer, "producer": producer,
+            "transcript": {"path": str(transcript), "sha256": gold.sha(transcript.read_bytes())},
+            "result": {"path": str(result), "sha256": gold.sha(result.read_bytes())}}
+
+
+class SelectionFixture:
+    """A synthetic A1 selection build behind fake load_inputs, build and verify_a1 seams.
+
+    No real store is opened: the fake Sources store is an in-memory table and a fixed example text.
+    """
+
+    CARDS = 50
+
+    def __init__(self, packet, monkeypatch):
+        from scripts.atlas import word_card_assembly as assembly
+
+        self.packet, self.authority, self.monkeypatch = packet, packet.authority, monkeypatch
+        self.assembly = assembly
+        self.base = self.authority.root / "selection-batch"
+        self.base.mkdir()
+        # Fault switches for the fake seams.
+        self.consumed = {"reads": "synthetic consumed reads v1"}
+        self.dropped, self.extra, self.verify_passes = set(), [], True
+        self.sources = sqlite3.connect(":memory:")
+        self.sources.row_factory = sqlite3.Row
+        self.sources.execute("CREATE TABLE puls_cefr (id INTEGER PRIMARY KEY, word TEXT, level TEXT)")
+        self.sources.execute("INSERT INTO puls_cefr VALUES (1, 'ENGINE', 'A1')")
+        self.example = "ENGINE example sentence."
+        ids = [f"wc_{index:012d}" for index in range(self.CARDS)]
+        records = [{"status": "selected", "text": "ENGINE", "word_id": f"w{index}", "word_sha256": "0" * 64,
+                    "entry": {"entry_id": index}, "pos": "noun", "card_id": card_id, "mapping": "fixture"}
+                   for index, card_id in enumerate(ids)]
+        records.append({"status": "held", "text": "HELD", "word_id": "w-held", "word_sha256": "1" * 64,
+                        "reason": "synthetic_hold"})
+        documents = {"selection": {"schema_version": assembly.A1_SELECTION_VERSION, "records": records},
+                     "registry": {"schema_version": "1", "entries": []},
+                     "judgments": assembly.empty_judgments(),
+                     "suppressions": {"schema_version": "1", "entries": []}}
+        self.refs = {name: write(self.base / f"{name}.json", value) for name, value in documents.items()}
+        monkeypatch.setattr(assembly, "load_inputs", self.load_inputs)
+        monkeypatch.setattr(assembly, "build", self.build)
+        monkeypatch.setattr(assembly, "verify_a1", lambda _inputs, _result, _suppressions: {"passed": self.verify_passes})
+        result = self.replay()
+        block = result["block"]["inputs"]
+        self.lock = {name: block[category][name]["content_sha256"] for category, name in cert.SELECTION_BINDINGS}
+        write(self.base / "lock.json", self.lock)
+        write(self.base / "current-overlay.json", {"entries": []})
+        bindings = self.authority.ledger["snapshot_bindings"]
+        for category, name in cert.SELECTION_BINDINGS:
+            bindings[category]["selection:fixture:" + name] = {"path": "selection-batch/lock.json", "json_keys": [name]}
+        bindings["O"]["overlay"] = {"path": "selection-batch/current-overlay.json", "canonical_json": True}
+        bindings["O"]["suppressions"] = {"path": "selection-batch/suppressions.json", "canonical_json": True}
+        write(self.authority.ledger_path, self.authority.ledger)
+        cards = [result["cards"][card_id] for card_id in sorted(result["cards"])]
+        heldout_selection = {"selected": 50, "versions": {c["card_id"]: c["build"]["card_version"] for c in cards}}
+        self.spec_path = self.base / "spec.json"
+        self.spec = {
+            "schema_version": cert.SELECTION_SPEC_VERSION, "batch": "fixture", "author": packet.spec["author"],
+            "selection": self.refs, "stores": {name: name + ".db" for name in ("sources", "vesum", "grac")},
+            "heldout_selection": write(self.base / "heldout-selection.json", heldout_selection),
+            "heldout_input": write(self.base / "heldout-input.json", {"selection": heldout_selection, "cards": cards}),
+            "removal_snapshots": {"overlay": sha({"entries": []}), "suppressions": sha(documents["suppressions"])},
+            "audit_selection": None, **dict.fromkeys(cert.SELECTION_PREREQUISITES),
+        }
+        self.freeze()
+
+    def load_inputs(self, manifest_path, registry_path, register_path, sources_db, vesum_db, atlas_db, stack,
+                    scratch, heldout_manifest=None, *, grac_db=None, judgments_path=None, allow_a1=True):
+        assert atlas_db is None and isinstance(scratch, Path) and not any(scratch.iterdir()) and allow_a1
+        manifest = json.loads(Path(manifest_path).read_bytes())
+        judgments = json.loads(Path(judgments_path).read_bytes())
+        hashes = {"manifest": sha(manifest), "registry_file": sha({"effective": "registry"}),
+                  "vesum_canonical": sha({"vesum": "canonical"}), "register_entries": sha({"register": "entries"})}
+        return SimpleNamespace(a1=True, manifest=manifest, judgments={}, judgments_sha256=sha(judgments),
+                               books_sha256=sha({}), hashes=hashes, records={},
+                               sources=SimpleNamespace(sources=self.sources, example_span=self.example_span))
+
+    def example_span(self, locator):
+        from scripts.atlas.word_card_sources import SourceAuthenticityError
+
+        if not locator.startswith("textbooks:fixture:"):
+            raise SourceAuthenticityError("Example locator does not resolve to its source row")
+        return self.example
+
+    def build(self, inputs, suppressions):
+        consumed = sha(self.consumed)
+        build_id = self.assembly.A1_ASSEMBLER_VERSION + "@sha256:" + sha({
+            "manifest": inputs.hashes["manifest"], "judgments": inputs.judgments_sha256,
+            "suppressions": sha(suppressions), "consumed": consumed})
+        block = self.assembly.build_block(inputs, suppressions, build_id, consumed, 1)
+        selected = {row["card_id"]: row["word_id"] for row in inputs.manifest["records"] if row["status"] == "selected"}
+        ledger, cards = self.assembly.Ledger(), {}
+        for card_id in [*(c for c in selected if c not in self.dropped), *self.extra]:
+            card = self.card(card_id)
+            card["build"] = {**copy.deepcopy(block),
+                             "card_version": "cv_" + sha({k: v for k, v in card.items() if k != "build"})[:24]}
+            cards[card_id] = card
+            ledger.start(card_id, selected.get(card_id, "extra"))
+        queue = {"schema_version": self.assembly.QUEUE_VERSION, "build_id": build_id, "items": [],
+                 "coverage": {card_id: {"word_id": selected.get(card_id, "extra")} for card_id in sorted(cards)}}
+        return {"cards": cards, "ledger": ledger, "build_id": build_id, "takedown": [], "block": block,
+                "consumed": {}, "queue": queue}
+
+    def card(self, card_id):
+        card = copy.deepcopy(self.authority.card)
+        card.pop("build")
+        card["card_id"] = card_id
+        card["key_at_creation"]["spelling"] = "ENGINE"
+        common = {"subject": {"kind": "card", "id": card_id}, "snapshot_id": "fixture-v1",
+                  "extraction_version": "fixture-v1", "extraction_confidence": "high",
+                  "producer": {"kind": "source_extract", "name": "fixture"}, "review": {"status": "none"},
+                  "licence_ref": {"register_source_id": "fixture", "register_version": 1}, "status": "active"}
+        card["assertions"] = [
+            {**common, "field": "cefr", "value": "A1", "value_norm": "A1", "source_id": "puls",
+             "locator": "puls:puls_cefr:id:1"},
+            {**common, "field": "examples", "value": self.example, "value_norm": self.example,
+             "source_id": "textbooks", "locator": "textbooks:fixture:1:1 [text:0:24]"},
+        ]
+        for assertion in card["assertions"]:
+            assertion["assertion_id"] = "wa_" + sha({**assertion, "card": card_id})[:24]
+        return card
+
+    def replay(self):
+        scratch = self.base / "replay-scratch"
+        scratch.mkdir(exist_ok=True)
+        inputs = self.load_inputs(self.base / "selection.json", None, None, None, None, None, None, scratch,
+                                  judgments_path=self.base / "judgments.json")
+        return self.build(inputs, json.loads((self.base / "suppressions.json").read_bytes()))
+
+    def freeze(self):
+        """The author's freeze: pin the delivered build as the fake seams now produce it."""
+        result = self.replay()
+        cards, files = self.assembly.output_payload(result, {})
+        files.pop("report.json")
+        self.spec.update(build_id=result["build_id"], assembly_sha256=sha({"cards": cards, "files": files}))
+        self.save()
+
+    def save(self):
+        authority = cert.CertificationAuthority()
+        self.spec["frozen"] = {
+            "implementation_sha256": authority.replay_implementation, "rules_sha256": authority.rules,
+            "inputs_sha256": sha({"batch": self.spec["batch"], "author": self.spec["author"],
+                                  "build_id": self.spec["build_id"], "assembly_sha256": self.spec["assembly_sha256"],
+                                  "selection": {name: ref["sha256"] for name, ref in self.spec["selection"].items()},
+                                  "removal_snapshots": self.spec["removal_snapshots"]})}
+        self.spec_sha = write(self.spec_path, self.spec)["sha256"]
+
+    def evaluate(self):
+        return cert.evaluate_certification(self.spec_path, self.spec_sha, None, None)
+
+    def admit(self, approved_for=(), receipt=None, inspection=None):
+        """The steward's batch entry for the current spec, with this inspection's authors and freezer."""
+        entry = {"status": "active", "record": "synthetic-steward", "lane": "fixture",
+                 "approved_for": list(approved_for), "certification_receipt": receipt,
+                 "prerequisites": {"frozen": self.spec["frozen"],
+                                   **{name: self.spec[name] for name in cert.SELECTION_PREREQUISITES},
+                                   "heldout_authors": inspection["authors"] if inspection else None,
+                                   "heldout_freezer": inspection["freezer"] if inspection else None}}
+        self.authority.ledger["approved_batches"] = {self.spec["build_id"]: entry}
+        write(self.authority.ledger_path, self.authority.ledger)
+        return entry
+
+    def prerequisites(self, *, inspection=True, mechanics_by=None, **inspection_options):
+        """Record every prerequisite as the steward would; returns the inspection (or None)."""
+        held = self.evaluate()
+        packet = held["human_packet"]
+        record = None
+        if inspection:
+            record = native_inspection(self.base, self.monkeypatch, packet["heldout"], self.spec["frozen"],
+                                       self.spec["heldout_selection"]["sha256"], self.spec["heldout_input"]["sha256"],
+                                       **inspection_options)
+            self.spec["heldout_receipt"] = write(self.base / "heldout-inspection.json", record)
+        self.spec["human_audit"] = write(self.base / "audit.json", {
+            "packet_sha256": sha(packet), "reviewer_record": "synthetic-only",
+            "decisions": [{"card_id": row["card_id"], "verdict": "accept", "field": None,
+                           "reason": "Synthetic audit of a source-free fixture."} for row in packet["judgment_cards"]]})
+        replayed = self.replay()["cards"]
+        cards = [replayed[card_id] for card_id in sorted(replayed)]
+        self.spec["mechanics_receipt"] = write(self.base / "mechanics.json", {
+            **self.packet.mechanics, "frozen": self.spec["frozen"], "cards_sha256": sha(cards),
+            "accepted_by": mechanics_by or self.packet.mechanics["accepted_by"]})
+        self.spec["complete_data_receipt"] = write(self.base / "data.json", {
+            "schema_version": "a1-complete-data-replay.v1",
+            **{key: self.packet.gold.spec[key] for key in ("inputs", "candidate_entry_count", "universe_count")},
+            "roles": {"assembler": self.packet.gold.spec["roles"]["assembler"]}})
+        self.save()
+        self.admit(inspection=record)
+        return record
+
+    def certify(self):
+        """Every prerequisite admitted and the CERTIFIED receipt recorded for dataset export."""
+        inspection = self.prerequisites()
+        result = self.evaluate()
+        assert result["status"] == "CERTIFIED", result["holds"]
+        receipt = write(self.base / "receipt.json", result)
+        self.admit(approved_for=["dataset"], receipt=receipt, inspection=inspection)
+        return result

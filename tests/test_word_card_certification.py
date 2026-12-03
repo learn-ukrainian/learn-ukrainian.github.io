@@ -17,8 +17,10 @@ from scripts.projects.open_model_data.word_cards import dataset_projection
 from tests.test_word_card_golden_set import write
 from tests.word_card_certification_fixtures import (
     CertificationFixture,
+    SelectionFixture,
     approve_synthetic_range,
     certification_fixture,  # noqa: F401
+    native_inspection,
 )
 
 
@@ -30,7 +32,8 @@ def packet(tmp_path, certification):
 
 
 def test_certification_fingerprint_includes_exact_replay_import_closure():
-    """Defect class: the certification fingerprint omits code the replay runs."""
+    """Defect class: the certification fingerprint omits code the replay runs (an executed module outside the
+    fingerprint), including the modules the v4 selection replay loads lazily."""
     measured = subprocess.check_output(
         [sys.executable, "-I", "-B", "-c", """
 import json
@@ -41,10 +44,8 @@ sys.path.insert(0, sys.argv[1])
 import scripts.atlas.word_card_certification
 import scripts.atlas.word_card_assembly
 import scripts.atlas.word_card_assertion_check
-import scripts.atlas.a1_slice3_inputs
-import scripts.atlas.a1_slice4_inputs
-import scripts.atlas.a1_slice5_inputs
-import scripts.atlas.a1_slice6_inputs
+import scripts.atlas.a1_selection
+import scripts.atlas.word_card_verify
 import scripts.atlas.word_card_human_audit
 import scripts.atlas.word_card_universe
 import scripts.projects.open_model_data.word_cards.dataset_projection
@@ -72,6 +73,9 @@ print(json.dumps(sorted(paths)))
     )
     expected = set(map(Path, json.loads(measured)))
     assert cert.PROJECT_ROOT / "scripts/wiki/sum20_official.py" in expected
+    # The selection replay runs these lazily; a change to either must change the v4 fingerprint.
+    assert {cert.PROJECT_ROOT / "scripts/atlas/a1_selection.py", cert.PROJECT_ROOT / "scripts/atlas/word_card_verify.py",
+            cert.PROJECT_ROOT / "scripts/atlas/a1_slice6_inputs.py"} <= expected
     assert cert.PROJECT_ROOT / "scripts/atlas/a1_card_projection.py" not in expected
     assert cert.PROJECT_ROOT / "scripts/atlas/a1_card_examples.py" not in expected
     assert set(cert.replay_implementation_paths()) == expected
@@ -86,9 +90,9 @@ def _native50_engine_shape(tmp_path):
     """Parser controls only: no task approval, live authority, or cohort certification."""
     frozen = {key: "a" * 64 for key in ("implementation_sha256", "rules_sha256", "inputs_sha256")}
     spec = {"frozen": frozen,
-            "original50_selection": {"path": "ENGINE", "sha256": cert.ORIGINAL50_SELECTION_SHA256},
-            "original50_input": {"path": "ENGINE", "sha256": cert.ORIGINAL50_INPUT_SHA256}}
-    population = {"original50": [{"card_id": f"ENGINE-{i}", "card_version": "ENGINE-v1",
+            "heldout_selection": {"path": "ENGINE", "sha256": "d" * 64},
+            "heldout_input": {"path": "ENGINE", "sha256": "e" * 64}}
+    population = {"heldout": [{"card_id": f"ENGINE-{i}", "card_version": "ENGINE-v1",
         "current_version_matches": True, "assertions": [],
         "card": {"key_at_creation": {"spelling": "ENGINE"}}} for i in range(50)]}
     actor = {"task_id": "ENGINE-AUTHOR", "run_nonce": "b" * 32, "model": "gpt-6.1-sol", "family": "openai"}
@@ -100,8 +104,8 @@ def _native50_engine_shape(tmp_path):
                "model_record": {"path": str(record), "sha256": gold.sha(record.read_bytes())}}
     opaque = {"path": "ENGINE", "sha256": "c" * 64}
     inspection = {"schema_version": "a1-original50-inspection.v1", "frozen": frozen,
-        "selection_sha256": cert.ORIGINAL50_SELECTION_SHA256, "input_sha256": cert.ORIGINAL50_INPUT_SHA256,
-        "scope_sha256": cert.digest({"frozen": frozen, "original50": population["original50"]}),
+        "selection_sha256": "d" * 64, "input_sha256": "e" * 64,
+        "scope_sha256": cert.digest({"frozen": frozen, "heldout": population["heldout"]}),
         "authors": [actor], "freezer": freezer, "producer": {**actor, "task_id": "ENGINE-PRODUCER", "family": "google"},
         "transcript": opaque, "result": opaque}
     return inspection, population, spec
@@ -114,13 +118,17 @@ def test_native_original50_membership_version_and_source_drift_refuse(tmp_path):
     for fault in ("membership", "version", "source"):
         changed = copy.deepcopy(population)
         if fault == "membership":
-            changed["original50"].pop()
+            changed["heldout"].pop()
         elif fault == "version":
-            changed["original50"][0]["card_version"] = "ENGINE-v2"
+            changed["heldout"][0]["card_version"] = "ENGINE-v2"
         else:
-            changed["original50"][0]["assertions"] = [{"source_changed": True}]
+            changed["heldout"][0]["assertions"] = [{"source_changed": True}]
         with pytest.raises(ValueError, match="original50_membership_version_or_source_changed"):
             cert._native50_scope(inspection, changed, spec)
+    # The steward-pinned held-out membership and input bind the inspection, not module constants.
+    for name in ("heldout_selection", "heldout_input"):
+        with pytest.raises(ValueError, match="original50_selection_or_input_changed"):
+            cert._native50_scope(inspection, population, {**spec, name: {"path": "ENGINE", "sha256": "f" * 64}})
 
 
 def test_native_original50_untrusted_identity_freezer_and_per_card_sources_refuse(tmp_path, monkeypatch):
@@ -175,54 +183,27 @@ def test_native_original50_untrusted_identity_freezer_and_per_card_sources_refus
                 cert._native50_sources(score, facet, "ENGINE", {} if fault == "absent" else {("ENGINE", 1): altered})
     # A complete engine protocol exercises the real custody/parser boundary.
     # These temporary records cannot enter evaluate_certification's real A1 path.
-    from types import SimpleNamespace
-
-    primary = tmp_path / "engine-primary"
-    task_root = primary / "batch_state/tasks"
-    (task_root / "logs").mkdir(parents=True)
-    monkeypatch.setattr(reviews, "_review_repository_root", lambda *_args: primary)
-    inspection, population, spec = _native50_engine_shape(tmp_path)
-    producer = inspection["producer"]
-    producer.update(model="gemini-4-neon-high", family="google")
-    judgments = {"schema_version": "a1-original50-judgments.v1", "scope_sha256": inspection["scope_sha256"], "items": []}
-    events = [{"event": "init", "init": {"model": producer["model"]}}]
-    for index, card in enumerate(population["original50"]):
-        row = {"card_id": card["card_id"], "card_version": card["card_version"]}
-        for offset, facet in enumerate(("meaning", "stress")):
-            step = index * 2 + offset
-            row[facet] = {"verdict": "pass", "reason": "ENGINE_FIXTURE_NOT_HUMAN_APPROVAL", "findings": [],
-                "calls": [{"conversation_id": "ENGINE", "step_index": step, "quote": "ENGINE", "span": [0, 6]}]}
-            events.append({"event": "step_update", "step_update": {"conversation_id": "ENGINE", "state": "DONE",
-                "step_index": step, "tool_name": "call_mcp_tool", "tool_info": {
-                    "parameters": {"ServerName": "sources", "ToolName": "query_sum20", "Arguments": {"word": "ENGINE"}},
-                    "output": "ENGINE source capture\u0085with\u2028Unicode\u2029separators"}}})
-        judgments["items"].append(row)
-    text = json.dumps(judgments)
-    events.append({"event": "result", "result": {"status": "SUCCESS", "response": text}})
-    transcript = task_root / "logs" / (producer["task_id"] + ".stdout.log")
-    transcript.write_text("\n".join(json.dumps(event, ensure_ascii=False) for event in events) + "\n")
-    for actor in [*inspection["authors"], producer]:
-        output = text.encode() if actor is producer else reply
-        (task_root / (actor["task_id"] + ".result")).write_bytes(output)
-        record = {**task, "run_nonce": actor["run_nonce"], "model": actor["model"], "resolved_model": actor["model"],
-            "agent": "agy" if actor is producer else "codex", "result_sha256": gold.sha(output),
-            "resolved_model_source": "agy-stream-json" if actor is producer else "codex-stream-json",
-            "review_profile": "ukrainian", "sources_mcp_call_count": 100}
-        (task_root / (actor["task_id"] + ".json")).write_text(json.dumps(record))
-    result = task_root / (producer["task_id"] + ".result")
-    inspection.update(transcript={"path": str(transcript), "sha256": gold.sha(transcript.read_bytes())},
-                      result={"path": str(result), "sha256": gold.sha(result.read_bytes())})
-    spec["original50_receipt"] = {"path": "ENGINE_INSPECTION", "sha256": cert.digest(inspection)}
-    authority = SimpleNamespace(reviews={c["card_id"]: {"status": "active", "card_version": c["card_version"],
-        "record": "ENGINE_FIXTURE_NOT_HUMAN_APPROVAL", "original50_inspection": spec["original50_receipt"],
-        "original50_authors": inspection["authors"], "original50_freezer": inspection["freezer"]}
-        for c in population["original50"]})
-    assert cert._verify_native50(inspection, population, spec, tmp_path, authority) == [
+    _, population, spec = _native50_engine_shape(tmp_path)
+    engine = tmp_path / "engine"
+    engine.mkdir()
+    inspection = native_inspection(engine, monkeypatch, population["heldout"], spec["frozen"],
+                                   spec["heldout_selection"]["sha256"], spec["heldout_input"]["sha256"])
+    spec["heldout_receipt"] = {"path": "ENGINE_INSPECTION", "sha256": cert.digest(inspection)}
+    admission = {"status": "active", "record": "ENGINE_FIXTURE_NOT_HUMAN_APPROVAL",
+                 "prerequisites": {"heldout_receipt": spec["heldout_receipt"], "heldout_authors": inspection["authors"],
+                                   "heldout_freezer": inspection["freezer"]}}
+    assert cert._verify_native50(inspection, population, spec, tmp_path, admission) == [
         {"id": inspection["authors"][0]["task_id"], "family": "openai"}]
     broken = copy.deepcopy(inspection)
     broken["transcript"]["sha256"] = "0" * 64
     with pytest.raises(ValueError):
-        cert._verify_native50(broken, population, spec, tmp_path, authority)
+        cert._verify_native50(broken, population, spec, tmp_path, admission)
+    # The batch entry, not per-card review rows, must admit this inspection, its authors and freezer.
+    for key in ("heldout_receipt", "heldout_authors", "heldout_freezer"):
+        unadmitted = copy.deepcopy(admission)
+        unadmitted["prerequisites"][key] = None
+        with pytest.raises(ValueError, match="original50_not_steward_admitted"):
+            cert._verify_native50(inspection, population, spec, tmp_path, unadmitted)
 
 
 def test_exact_receipt_and_export(packet):
@@ -660,14 +641,17 @@ def test_receipt_replay_is_type_exact(packet, replacement):
 
 
 def _cli_spec(frozen):
-    """A schema-valid code-first spec whose non-nullable inputs are all absent."""
+    """A schema-valid A1 selection (v4) spec whose non-nullable inputs are all absent."""
     absent = {"path": "absent.json", "sha256": "a" * 64}
-    return {"schema_version": "word-card-certification-spec.v2", "frozen": frozen,
+    return {"schema_version": cert.SELECTION_SPEC_VERSION, "batch": "fixture", "frozen": frozen,
             "author": {"id": "author", "family": "family-a"},
-            "batches": [{"batch": "slice2", "assembly": absent, "sources": {**absent, "path": "sources.json"}}],
-            "original50_receipt": None, "complete_data_receipt": None, "mechanics_receipt": None,
-            "original50_selection": {**absent, "path": "selection.json"},
-            "original50_input": {**absent, "path": "input.json"}, "removal_snapshots": None}
+            "selection": {name: {**absent, "path": name + ".json"}
+                          for name in ("selection", "registry", "judgments", "suppressions")},
+            "stores": {name: name + ".db" for name in ("sources", "vesum", "grac")},
+            "build_id": cert.SELECTION_BUILD_VERSION + "@sha256:" + "b" * 64, "assembly_sha256": "b" * 64,
+            "heldout_selection": {**absent, "path": "heldout-selection.json"},
+            "heldout_input": {**absent, "path": "heldout-input.json"},
+            "removal_snapshots": None, "audit_selection": None, **dict.fromkeys(cert.SELECTION_PREREQUISITES)}
 
 
 def test_certification_cli_refuses_repository_output_and_stale_or_missing_inputs_without_writing(
@@ -680,7 +664,8 @@ def test_certification_cli_refuses_repository_output_and_stale_or_missing_inputs
                "inputs_sha256": "c" * 64}
     spec = _cli_spec(current)
     missing = ["missing non-nullable input " + name for name in (
-        "batches[slice2].assembly", "batches[slice2].sources", "original50_selection", "original50_input")]
+        "selection.selection", "selection.registry", "selection.judgments", "selection.suppressions",
+        "heldout_selection", "heldout_input")]
 
     def run(value, output):
         pin = write(steward / "spec.json", value)["sha256"]
@@ -743,3 +728,180 @@ def test_certification_cli_keeps_receipt_exit_code_when_summary_print_fails(tmp_
     assert f"CERTIFICATION_SUMMARY_NOT_PRINTED: the {status} receipt was written" in result.stderr
     assert json.loads(output.read_text()) == {"status": status}
     assert not list(output.parent.glob(".*.pending"))
+
+
+# Version 4: the A1 selection build, replayed through fake load_inputs/build/verify_a1 seams.
+
+
+@pytest.fixture
+def selection(packet, monkeypatch):
+    return SelectionFixture(packet, monkeypatch)
+
+
+def _selection_card(selection, index=0):
+    cards = selection.replay()["cards"]
+    return cards[sorted(cards)[index]]
+
+
+def test_selection_build_certifies_end_to_end_and_exports(selection):
+    """Defect class: a fully evidenced selection build cannot reach CERTIFIED or export (positive control for
+    every falsifier below), or its packet quotes something other than the store text each reader compares."""
+    held = selection.evaluate()
+    assert (held["status"], held["case_count"], held["selection_count"], held["held_count"]) == ("HELD", 50, 51, 1)
+    assert held["holds"] == ["selection_prerequisites_not_steward_admitted", "missing_heldout_receipt",
+                             "missing_complete_data_receipt", "missing_mechanics_receipt", "missing_human_audit"]
+    rows = held["human_packet"]["judgment_cards"][0]["assertions"]
+    assert [row["source"] for row in rows] == [
+        {"reader": "puls_cefr.level", "text": "A1", "span": [0, 2]},
+        {"reader": "example_span", "text": selection.example, "span": [0, len(selection.example)]}]
+    assert all(row["missing"] == [] and row["decision"] == {"extraction": "exact"} for row in rows)
+    assert len(held["human_packet"]["heldout"]) == 50
+    result = selection.certify()
+    assert result["holds"] == [] and len(result["cards"]) == 50
+    card = _selection_card(selection)
+    assert cert.load_certified_card_for_export(card) == card
+    ref = selection.authority.ledger["approved_batches"][selection.spec["build_id"]]["certification_receipt"]
+    summary = cert.certification_summary(ref, selection.base)
+    assert summary == {"schema_version": "word-card-certification-summary.v4", "status": "CERTIFIED",
+                       "receipt_sha256": ref["sha256"], "case_count": 50,
+                       "selection_count": 51, "held_count": 1, "holds": []}
+
+
+def test_selection_refuses_a_delivered_assembly_whose_digest_differs_from_the_replay(selection):
+    """Defect class: delivered-artifact drift (the frozen assembly digest is not what the replay delivers)."""
+    selection.spec["assembly_sha256"] = "0" * 64
+    selection.save()
+    with pytest.raises(ValueError, match="Delivered selection assembly changed"):
+        selection.evaluate()
+
+
+def test_selection_refuses_a_spec_whose_build_id_differs_from_the_replayed_build(selection):
+    """Defect class: input substitution (the replay consumed other reads, judgments or selection)."""
+    selection.consumed = {"reads": "a republished store answers differently"}
+    with pytest.raises(ValueError, match="Selection build inputs changed"):
+        selection.evaluate()
+
+
+@pytest.mark.parametrize("fault", ["selected-record-without-card", "card-without-selected-record"])
+def test_selection_refuses_a_broken_denominator(selection, fault):
+    """Defect class: denominator loss (a selected record without exactly one card, or a card without a record),
+    even when the author froze that build consistently."""
+    if fault == "selected-record-without-card":
+        selection.dropped.add(_selection_card(selection, 7)["card_id"])
+    else:
+        selection.extra.append("wc_0000000extra")
+    selection.freeze()
+    with pytest.raises(ValueError, match="Selection replay denominator changed"):
+        selection.evaluate()
+
+
+def test_selection_holds_without_a_heldout_receipt(selection):
+    """Defect class: self-review or unqualified Ukrainian review (certifying with no held-out inspection), and
+    self-accepted mechanics left unbound when no inspection author is authenticated."""
+    assert selection.prerequisites(inspection=False) is None
+    result = selection.evaluate()
+    assert result["status"] == "HELD"
+    assert result["holds"] == ["missing_heldout_receipt", "mechanics_independent_acceptance_unbound"]
+
+
+@pytest.mark.parametrize("fault, options", [
+    ("author-family", {"author_model": "gemini-4-neon-high"}),
+    ("outside-agy", {"producer_agent": "codex", "producer_model": "gpt-6.2-sol", "author_model": "claude-opus-5-5"}),
+])
+def test_selection_holds_when_the_heldout_producer_is_an_author_family_or_outside_agy(selection, fault, options):
+    """Defect class: self-review or unqualified Ukrainian review (a held-out producer from an author family, or
+    not a native AGY task). The refused inspection authenticates no author, so mechanics is unbound too."""
+    selection.prerequisites(**options)
+    result = selection.evaluate()
+    assert result["status"] == "HELD"
+    assert result["holds"] == ["heldout_refused:Refusal", "mechanics_independent_acceptance_unbound"]
+    assert result["heldout_refusal"] == {"type": "Refusal", "detail": "original50_untrusted_producer"}
+
+
+@pytest.mark.parametrize("fault", ["id", "family"])
+def test_selection_refuses_mechanics_accepted_by_a_heldout_inspection_author(selection, fault):
+    """Defect class: self-accepted mechanics (the accepting actor is an authenticated held-out inspection author,
+    by ID or by family)."""
+    accepted_by = ({"id": "engine-author", "family": "independent-family"} if fault == "id"
+                   else {"id": "mechanics-reviewer", "family": "openai"})
+    selection.prerequisites(mechanics_by=accepted_by)
+    with pytest.raises(ValueError, match="Self-accepted selection mechanics"):
+        selection.evaluate()
+
+
+@pytest.mark.parametrize("fault", ["missing", "changed"])
+@pytest.mark.parametrize("binding", cert.SELECTION_BINDINGS)
+def test_selection_holds_on_a_missing_or_changed_snapshot_binding(selection, binding, fault):
+    """Defect class: stale source authority (a selection input no longer matches current steward bindings)."""
+    selection.prerequisites()
+    category, name = binding
+    if fault == "missing":
+        del selection.authority.ledger["snapshot_bindings"][category]["selection:fixture:" + name]
+        write(selection.authority.ledger_path, selection.authority.ledger)
+    else:
+        write(selection.base / "lock.json", {**selection.lock, name: "0" * 64})
+    hold = "current_selection_snapshot_" + ("authority_missing" if fault == "missing" else "changed")
+    assert selection.evaluate()["holds"] == [hold]
+
+
+def test_selection_export_refuses_without_an_active_batch_entry_or_outside_the_receipt(selection):
+    """Defect class: borrowed or unapproved certification (no active batch entry for the build, or a card whose
+    exact digest is not in the replayed v4 receipt)."""
+    selection.certify()
+    card = _selection_card(selection)
+    changed = copy.deepcopy(card)
+    changed["assertions"][0]["value"] = "A2"
+    with pytest.raises(cert.UncertifiedCardRefusal, match="outside exact selection certification"):
+        cert.load_certified_card_for_export(changed)
+    with pytest.raises(cert.UncertifiedCardRefusal, match="outside exact selection certification"):
+        cert.load_certified_card_for_export({**card, "card_id": "wc_0000000extra"})
+    with pytest.raises(cert.UncertifiedCardRefusal, match="inapplicable selection approval"):
+        cert.load_certified_card_for_export(card, required_approval="site")
+    entry = selection.authority.ledger["approved_batches"][selection.spec["build_id"]]
+    entry["status"] = "withdrawn"
+    write(selection.authority.ledger_path, selection.authority.ledger)
+    with pytest.raises(cert.UncertifiedCardRefusal, match="withdrawn"):
+        cert.load_certified_card_for_export(card)
+    selection.authority.ledger["approved_batches"] = {}
+    write(selection.authority.ledger_path, selection.authority.ledger)
+    with pytest.raises(cert.UncertifiedCardRefusal, match="inapplicable selection approval"):
+        cert.load_certified_card_for_export(card)
+
+
+@pytest.mark.parametrize("batch", [f"a1-slice{index}-v1" for index in range(2, 7)])
+def test_slice_cohort_card_is_refused_after_v2_deletion(certification, batch):
+    """Defect class: a retired route still admitting (an a1-slice*-v1 card with a per-card approval row)."""
+    card = copy.deepcopy(certification.card)
+    card["build"]["rules_version"] = batch
+    certification.approve_review(card)
+    with pytest.raises(cert.UncertifiedCardRefusal, match="does not match artifact, implementation or rules"):
+        cert.load_certified_card_for_export(card)
+
+
+def test_range_refuses_a_v2_receipt_as_its_a1_anchor(packet, monkeypatch):
+    """Defect class: stale anchor version (a v3 range anchored on a retired v2 A1 receipt)."""
+    approve_synthetic_range(packet, monkeypatch)
+    spec_path = packet.authority.ledger_path.parent / "range-spec.json"
+    spec = json.loads(spec_path.read_bytes())
+    anchor = json.loads(Path(spec["original50_receipt"]["path"]).read_bytes())
+    retired = {"schema_version": "word-card-certification-receipt.v2", "spec": anchor["spec"], "status": "CERTIFIED",
+               **dict.fromkeys(("frozen", "case_count", "assertion_counts", "assertion_decisions", "human_packet",
+                                "human_audit_status", "holds", "cards", "original50_refusal"))}
+    spec["original50_receipt"] = write(spec_path.parent / "retired-a1-receipt.json", retired)
+    with pytest.raises(cert.UncertifiedCardRefusal, match="Invalid exact-artifact receipt"):
+        cert.evaluate_certification(spec_path, write(spec_path, spec)["sha256"], None, None)
+
+
+def test_ledger_accepts_a_selection_batch_entry_only_with_v4_prerequisites(selection):
+    """Defect class: prerequisite schema mismatch (a selection batch entry under v3 names, or under a range ID)."""
+    selection.prerequisites()
+    cert.CertificationAuthority()
+    batches = selection.authority.ledger["approved_batches"]
+    entry = batches[selection.spec["build_id"]]
+    v3_names = {**entry, "prerequisites": {"frozen": entry["prerequisites"]["frozen"],
+                                           **dict.fromkeys(cert.RANGE_PREREQUISITES)}}
+    for invalid in ({selection.spec["build_id"]: v3_names}, {"word-card-range.v1@sha256:" + "a" * 64: entry}):
+        selection.authority.ledger["approved_batches"] = invalid
+        write(selection.authority.ledger_path, selection.authority.ledger)
+        with pytest.raises(ValueError, match="Invalid batch review evidence"):
+            cert.CertificationAuthority()
