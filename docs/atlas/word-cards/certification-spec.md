@@ -60,7 +60,7 @@ regenerated selection is a new subject with a new build ID.
 | `selection` | Exact-byte references to the `selection` (`atlas-a1-selection.v1`), base identity `registry`, `judgments` batch and `suppressions`, passed to `load_inputs` and `build`. `load_inputs` takes no sense companion argument: it reads `registry/atlas/identity/a1-selection-senses.json` itself and checks it against `A1_SENSE_ALLOCATION_SHA256`. It also checks the selection against `A1_SELECTION_SHA256` and the registry against the checkout's `registry.json` (`word_card_assembly.py:296-300,443-447`). Those constants are in the replay fingerprint, so the spec does not pin the companion again. |
 | `stores` | Host-only paths to the Sources, VESUM and GRAC stores that the replay opens read-only. They are not pinned by bytes. The build ID binds every consumed read (next row), and a store republished with the same rows replays unchanged (`word_card_assembly.py:2433-2448`). |
 | `build_id` | The ID `build_id_of` returns. It hashes the selection, registry, register entries, VESUM canonical digest, every consumed source read, suppressions, assembler version, judgments and textbook selection (`word_card_assembly.py:1815-1825`). |
-| `assembly_sha256` | `digest({"cards": cards, "files": files})`, where `cards, files = output_payload(result, {})` and `report.json` is removed from `files` (`word_card_assembly.py:2410-2425`). `build` returns a `Ledger` object, which is not JSON; `output_payload` serialises it as `ledger.json`. The report is left out because it records the observed store file digest, which may change when a store is republished. |
+| `assembly_sha256` | `digest({"cards": cards, "files": files})`, where `cards, files = output_payload(result, {})` and `report.json` is removed from `files` (`word_card_assembly.py:2410-2425`). `build` returns a dict whose `ledger` value is a `Ledger` object (`word_card_assembly.py:2077,2158-2159`); `output_payload` copies `result["ledger"].cards` and `.unattached` into `files["ledger.json"]` (`word_card_assembly.py:2413-2416`). The report is left out because it records the observed store file digest, which may change when a store is republished. |
 | `frozen` | Replay implementation and rules fingerprints. `inputs_sha256` is `digest` of `batch`, `author`, `build_id`, `assembly_sha256`, each `selection` reference's SHA-256 and `removal_snapshots`. |
 | `author` | Actor and family of the selection-builder author, authenticated by the steward. |
 | `heldout_selection`, `heldout_input` | Steward-pinned references to the held-out membership and its exact card versions. They replace the slice-cohort constants `ORIGINAL50_SELECTION_SHA256` and `ORIGINAL50_INPUT_SHA256` (`word_card_certification.py:517-518,521-526`). |
@@ -131,14 +131,17 @@ the range `receipts` and bundle `records` (`word_card_certification.py:854-878`)
 which `build` does not produce (`word_card_assembly.py:2158-2159`). The
 consumed-read ledger keeps only digests of each read
 (`word_card_sources.py:203-204`), so it cannot supply source text either.
-Version 4 therefore needs its own packet builder. For each active assertion it
-re-reads the source through the same `word_card_verify.Resolver` readers that
-`verify_a1` uses (`row`, `entry_value`, `section_value`, `forms_value`,
-`vesum_value` and `supplemental_value`, `word_card_verify.py:61-250`). For examples
-it reads the span with `inputs.sources.example_span`
-(`word_card_assembly.py:2499`). It then highlights the asserted value in that
-text. A locator with no reader is marked `missing`. Missing rows stay visible
-in the packet and hold the batch. The same builder emits the held-out rows
+Version 4 therefore needs its own packet builder. Examples quote the string
+`inputs.sources.example_span` returns (`word_card_sources.py:417`). Every
+other active assertion quotes the source field that its
+`word_card_verify.Resolver` reader compares, taken from `Resolver.row`
+(`word_card_verify.py:61-63`) or the store value that reader checks. The
+value readers return `None` or a reason code
+(`word_card_verify.py:111-139,160-249`), which is not source text. The
+builder highlights the asserted value in the quoted text. An assertion is
+`missing` when `Resolver.check` returns `row_missing` or
+`locator_unsupported` (`word_card_verify.py:84-109`). Missing rows stay
+visible in the packet and hold the batch. The same builder emits the held-out rows
 that the scope check reads (`word_card_certification.py:527-531,658`): card
 ID, card version, `current_version_matches` (the pinned version equals the
 rebuilt one) and the assertions with their `missing` flags.

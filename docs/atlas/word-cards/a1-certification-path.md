@@ -250,12 +250,16 @@ version 2.
    That check requires an active ledger row approved for `dataset`, with a
    matching `card_version`, `build_sha256`, implementation and rules
    fingerprints, and a replayable receipt naming the card's exact digest.
-2. **Authority.** `CertificationAuthority` (78–138) reads the
-   `word-card-review-evidence.v1` ledger. It fingerprints every
-   `scripts/atlas/*.py` file and the other `IMPLEMENTATION_PATHS` (29–52), plus
-   `RULE_PATHS` (53–66). Any later edit to a file under `scripts/atlas/`
-   invalidates a frozen certification, including commits on the live A1 card
-   paths. A freeze needs those paths to stop changing.
+2. **Authority.** `CertificationAuthority` reads the
+   `word-card-review-evidence.v1` ledger. At `64135354af` (class at
+   `word_card_certification.py:155`), versions 2 and 3 store
+   `replay_implementation` (`word_card_certification.py:182-184`, used at 344
+   and 765). That is the hash of the replay import closure
+   (`word_card_certification.py:86-143`) and the runtime locks, plus
+   `RULE_PATHS`. `IMPLEMENTATION_PATHS`, which covers every `scripts/atlas/*.py`
+   file (`word_card_certification.py:37-60`, property at 178-180), is the
+   version-1 fingerprint only. A freeze needs every module in the replay
+   closure to stop changing.
 3. **Specification and receipt.** A `word-card-certification-spec.v2`
    (`CODE_FIRST_SPEC`, 330–342) names batches from the closed enum
    `slice2`…`slice6` (334). `_evaluate_code_first` (601–708) rebuilds each batch
@@ -300,7 +304,7 @@ Under version 4, G2, G3, G8, G9 and G12 are replaced by the follow-up card
 and the held-out inspection of the selection build. G1, G4–G7, G10, G11 and
 G13 still apply. For G13, versions 2–4 hash the replay import closure, not
 every `scripts/atlas/*.py` file. That file list is the v1 fingerprint
-(`word_card_certification.py:36-38`).
+(`word_card_certification.py:37-60,178-180`).
 
 Searched with `gh issue list --state open --search` for: word card
 certification, original50, word-card-v1 A1, identity allocation A1 cards,
@@ -323,7 +327,7 @@ issue. The receipt v2 search returned only the #6321 epic.
 | G10 | No A1 v1 producer for relations, etymology, heritage, proverbs or wiki reference. Five preview facets also have no v1 field name, so carrying them needs a schema, resolver and checker change (see the field map) | Atlas; the schema change needs designated approval | #11943, #12288 |
 | G11 | Preview records live-read digests, not retained source records | Atlas | #11943 |
 | G12 | Two slice-1 pilot cards depend on the legacy `rules-v1` path | Atlas | #11627 |
-| G13 | Implementation fingerprint covers all of `scripts/atlas/*.py`, so active A1 card work invalidates any freeze | open-model-data with Atlas | #12658 |
+| G13 | The replay fingerprint covers every module in the replay import closure, including the A1 builder and the certifier, so active A1 card work invalidates any freeze | open-model-data with Atlas | #12658 |
 
 The November 29, 2026 certification probe reported missing inputs at the
 paths named by its spec. The candidate replay found digest-matched archive
@@ -415,14 +419,17 @@ anchor.
    (including `identity_registry`, the effective-registry digest) plus
    `O/overlay` and `O/suppressions`, with the empty overlay, sharing
    `_check_range_snapshots` (`word_card_certification.py:880-903`).
-3. Add the v4 packet builder to `word_card_human_audit.py`. It re-reads
-   each active assertion's source through the same `word_card_verify.Resolver`
-   readers that `verify_a1` uses (`row`, `entry_value`, `section_value`,
-   `forms_value`, `vesum_value` and `supplemental_value`,
-   `word_card_verify.py:61-250`), and each example span with
-   `inputs.sources.example_span` (`word_card_assembly.py:2499`). It marks a
-   locator with no reader as `missing`, and it emits the held-out rows the
-   scope check reads (`word_card_certification.py:527-531,658`).
+3. Add the v4 packet builder to `word_card_human_audit.py`. Examples quote
+   the string `inputs.sources.example_span` returns (`word_card_sources.py:417`).
+   Every other active assertion quotes the source field that its
+   `word_card_verify.Resolver` reader compares, taken from `Resolver.row`
+   (`word_card_verify.py:61-63`) or the store value that reader checks. The
+   value readers return `None` or a reason code
+   (`word_card_verify.py:111-139,160-249`), which is not source text. An
+   assertion is `missing` when `Resolver.check` returns `row_missing` or
+   `locator_unsupported` (`word_card_verify.py:84-109`). The builder also
+   emits the held-out rows the scope check reads
+   (`word_card_certification.py:527-531,658`).
 4. Rebind the held-out adapter: the scope check takes the spec's
    `heldout_selection` and `heldout_input` pins and this build's cards
    (`word_card_certification.py:517-533`). The admission check reads the
