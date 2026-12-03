@@ -289,29 +289,37 @@ _EVENTS = {
 
 
 def _simulate(
-    github: dict[str, Any], *, failures: set[str] | None = None, full_suite: str = "false"
+    github: dict[str, Any],
+    *,
+    failures: set[str] | None = None,
+    full_suite: str = "false",
+    playwright_required: str = "true",
+    playwright_control: bool = False,
 ) -> tuple[dict[str, str], dict[str, str]]:
     """Return (job id -> success|skipped, job id -> evaluated check name) for ci.yml.
 
     Follows GitHub's rule: a job whose `if` has no status function carries an
     implicit success() and is skipped when any `needs` job did not succeed.
     Every job that runs is assumed to succeed unless a failure is injected.
-    A pr-scope job that succeeds reports ``full-suite=<full_suite>``; a skipped
-    one has no outputs.
+    Successful scope jobs report their decisions. Skipped jobs have no outputs.
     """
     results: dict[str, str] = {}
     names: dict[str, str] = {}
+    outputs = {
+        "pr-scope": {"full-suite": full_suite},
+        "frontend": {"playwright-required": playwright_required},
+    }
     for job_id, job in _load("ci.yml")["jobs"].items():
         needs = job.get("needs") or []
         needs = [needs] if isinstance(needs, str) else needs
         context = {
             "github": github,
+            "inputs": {"playwright_control": playwright_control} if github["event_name"] == "workflow_dispatch" else {},
             "matrix": {},
             "needs": {
                 need: {
                     "result": results[need],
-                    "outputs": {"full-suite": full_suite}
-                    if need == "pr-scope" and results[need] == "success" else {},
+                    "outputs": outputs.get(need, {}) if results[need] == "success" else {},
                 }
                 for need in needs
             },
@@ -395,6 +403,10 @@ def test_every_event_runs_every_job(event: str, full_suite: str) -> None:
         expected |= {"pr-invariants", "pr-scope"}
     assert skipped == expected
     assert names["ci-gate"] == "CI Gate"
+    scoped_out, _ = _simulate(_EVENTS[event], full_suite=full_suite, playwright_required="false")
+    assert scoped_out == {**results, "playwright-shards": "skipped"}
+    control, _ = _simulate(_EVENTS[event], full_suite=full_suite, playwright_control=True)
+    assert control == ({**results, "playwright-shards": "skipped"} if event == "workflow_dispatch" else results)
 
 
 def test_merge_queue_always_executes_full_suite() -> None:
@@ -463,7 +475,13 @@ _GREEN = {
 
 
 def _run_gate(
-    event: str, *, action: str = "opened", full_suite: str = "false", **results: str
+    event: str,
+    *,
+    action: str = "opened",
+    full_suite: str = "false",
+    playwright_required: str = "true",
+    playwright_control: bool = False,
+    **results: str,
 ) -> subprocess.CompletedProcess[str]:
     # Candidate identity and ancestry belong to this fixture, not the source
     # checkout, which may contain only HEAD in a real queue shard.
@@ -494,6 +512,8 @@ def _run_gate(
         elif event == "workflow_dispatch":
             payload["ref"] = "refs/heads/main"
         jobs = {**_GREEN, "REFRESH": "success", "METADATA_SCAN": "success" if event == "merge_group" else "skipped"}
+        control = event == "workflow_dispatch" and playwright_control
+        jobs["PLAYWRIGHT_SHARDS"] = "success" if playwright_required == "true" and not control else "skipped"
         if event == "pull_request":
             jobs["PR_SCOPE"] = "success"
             if full_suite != "true":
@@ -511,6 +531,7 @@ def _run_gate(
             "HYDRATE": "hydrate-release-assets",
             "CHECKS": "checks",
             "FRONTEND": "frontend",
+            "PLAYWRIGHT_SHARDS": "playwright-shards",
             "FLEET_SECURITY": "fleet-security",
             "DEPENDENCY_AUDIT": "dependency-audit",
             "REFRESH": "refresh-pytest-durations",
@@ -520,13 +541,14 @@ def _run_gate(
             "PR_SCOPE": "pr-scope",
         }
         needs = {mapping.get(name, name): {"result": value} for name, value in jobs.items()}
+        needs["frontend"]["outputs"] = {"playwright-required": playwright_required}
         if needs["pr-scope"]["result"] == "success":
             needs["pr-scope"]["outputs"] = {"full-suite": full_suite}
         event_path = Path(directory) / "event.json"
         event_path.write_text(raw_payload)
         result = subprocess.run(
             ["bash", "-e", "-c", _gate_script()], cwd=_REPO_ROOT, check=False, capture_output=True, text=True,
-            env={**os.environ, "GIT_DIR": str(repo / ".git"), "GIT_WORK_TREE": str(repo), "PYTHON_BIN": sys.executable, "EVENT_NAME": event, "GITHUB_EVENT_PATH": str(event_path), "GITHUB_SHA": actual, "GITHUB_REF": ref, "GITHUB_STEP_SUMMARY": str(Path(directory) / "summary"), "NEEDS_JSON": json.dumps(needs), **overrides}, timeout=30,
+            env={**os.environ, "GIT_DIR": str(repo / ".git"), "GIT_WORK_TREE": str(repo), "PYTHON_BIN": sys.executable, "EVENT_NAME": event, "GITHUB_EVENT_PATH": str(event_path), "GITHUB_SHA": actual, "GITHUB_REF": ref, "GITHUB_STEP_SUMMARY": str(Path(directory) / "summary"), "NEEDS_JSON": json.dumps(needs), "PLAYWRIGHT_CONTROL": str(playwright_control).lower(), **overrides}, timeout=30,
         )
         if result.returncode == 0:
             summary = (Path(directory) / "summary").read_text()
@@ -580,6 +602,12 @@ def test_gate_requires_the_shards_when_pr_scope_reports_full_suite() -> None:
 def test_gate_requires_real_event_and_candidate_identity() -> None:
     for event in ("pull_request", "merge_group", "schedule", "workflow_dispatch"):
         assert _run_gate(event).returncode == 0
+        assert _run_gate(event, playwright_required="false").returncode == 0
+        assert _run_gate(event, playwright_required="").returncode != 0
+        for status in ("failure", "skipped", "cancelled", "unknown"):
+            result = _run_gate(event, PLAYWRIGHT_SHARDS=status)
+            assert result.returncode != 0
+            assert f"Playwright shards: {status}, expected success" in result.stderr
         for status in ("failure", "skipped", "cancelled", "unknown"):
             fleet = _run_gate(event, FLEET_SECURITY=status)
             assert fleet.returncode != 0
@@ -597,6 +625,8 @@ def test_gate_requires_real_event_and_candidate_identity() -> None:
     for ref in ("main", "refs/heads/main"):
         payload = {"repository": {"default_branch": "main"}, "ref": ref, "inputs": None}
         assert _run_gate("workflow_dispatch", GITHUB_EVENT_JSON=json.dumps(payload)).returncode == 0
+    assert _run_gate("workflow_dispatch", playwright_control=True).returncode == 0
+    assert _run_gate("pull_request", playwright_control=True, PLAYWRIGHT_SHARDS="skipped").returncode != 0
     for event in ("", "push", "pull_request_target", "unknown", "merge_group\n$(false)"):
         assert _run_gate(event).returncode != 0
 

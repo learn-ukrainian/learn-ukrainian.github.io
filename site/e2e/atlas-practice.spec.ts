@@ -1312,7 +1312,8 @@ test.describe('#10706 audio:', () => {
 
   for (const activation of ['pointer', 'Enter', 'Space'] as const) {
     test(`P01 playback and completion / ${activation}`, async ({ page }) => {
-      await observePracticeAudio(page);
+      // Keep the short WAV playing while the test observes the live controls.
+      await observePracticeAudio(page, true);
       await routeGoodAudio(page);
       await openAtlasAudio(page);
       expect(await page.evaluate(() => window.practiceAudioProbe.media)).toEqual([]);
@@ -1327,6 +1328,7 @@ test.describe('#10706 audio:', () => {
       expect(decoded.resource).toBe(`/audio/pronunciation/${AUDIO_FILE}`);
       expect(decoded.duration).toBeCloseTo(9728 / 22050, 5);
       expect(await audioLearningState(page)).toEqual(before);
+      await page.evaluate(() => { window.practiceAudioProbe.media[0].element.loop = false; });
       await expect.poll(() => page.evaluate(() => window.practiceAudioProbe.media[0].events)).toContain('ended');
       await expect(audioButton(page)).toHaveText('Play pronunciation');
       expect(await audioLearningState(page)).toEqual(before);
