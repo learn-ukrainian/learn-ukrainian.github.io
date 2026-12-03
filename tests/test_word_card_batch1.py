@@ -268,7 +268,7 @@ def test_cli_refuses_tracked_card_output_before_source_reads(monkeypatch, capsys
 
 
 @pytest.mark.parametrize("target", ["output", "input"])
-def test_cli_refuses_receipt_over_an_input_or_card_output(target, host_output, monkeypatch, capsys):
+def test_cli_refuses_receipt_over_an_input_or_card_output(target, host_output, tmp_path, monkeypatch, capsys):
     def forbidden(*args):
         pytest.fail("Receipt target must be checked before source access")
     monkeypatch.setattr(assembly, "load_inputs", forbidden)
@@ -279,10 +279,12 @@ def test_cli_refuses_receipt_over_an_input_or_card_output(target, host_output, m
     assert not output.exists()
     if target == "input":
         # Primary database selectors stay protected even when an alternate store path is supplied.
-        primary_sources = batch.main_checkout_root(batch.ROOT) / "data" / "sources.db"
+        fake_primary = tmp_path / "primary"
+        monkeypatch.setattr(batch, "main_checkout_root", lambda _root: fake_primary)
+        primary_sources = fake_primary / "data" / "sources.db"
         assert batch.main([
             "--output", str(output), "--receipt", str(primary_sources),
-            "--sources-db", str(host_output / "alt-sources.db"),
+            "--sources-db", str(tmp_path / "alt-sources.db"),
         ]) == 1
         assert "receipt must" in capsys.readouterr().err
         assert not output.exists()
