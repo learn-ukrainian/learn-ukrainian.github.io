@@ -466,3 +466,30 @@ def test_json_pointer_escaping_and_noncontainer_refusal():
         gold.pointer_value({"field": "literal"}, "/field/nested")
     with pytest.raises(gold.Refusal):
         gold.pointer_value({}, "/invalid~escape")
+
+
+@pytest.mark.parametrize("fault, options, message", [
+    (None, {}, None),
+    ("sum20-gap", {"outcomes": {"W-001": "gap"}}, "coverage has a gap or an unresolved lookup"),
+    ("unresolved-lookup", {"outcomes": {"W-002": "unresolved"}}, "coverage has a gap or an unresolved lookup"),
+    ("missing-headword", {"drop": "W-000"}, "does not cover the pinned A1 selection"),
+    ("universe-not-the-selection", {"universe": ["W-000", "W-001", "W-other"]}, "not the pinned selection"),
+    ("reconciler-in-assembler-family", {"reconciler": {"id": "reconciler", "family": "assembler-family"}},
+     "another family than the assembler"),
+    ("assembler-clears", {"approver": {"id": "a1-assembler", "family": "assembler-family"}},
+     "Assembler cannot clear source data"),
+])
+def test_a1_complete_data_refuses_incomplete_official_coverage(tmp_path, fault, options, message):
+    """Defect class: A1 complete data cleared over incomplete official coverage or another universe (#13639 R6).
+    Every selection word needs a covered or absent-upstream СУМ-20 row; the universe is exactly the selection; the
+    reconciliation comes from another family and the clearance from someone other than the assembler."""
+    from tests.word_card_certification_fixtures import a1_complete_data
+
+    selection = {"records": [{"word_id": f"W-{index:03d}", "text": f"ENGINE-{index}"} for index in range(3)]}
+    selection_ref = write(tmp_path / "selection.json", selection)
+    data = a1_complete_data(tmp_path, selection, selection_ref, **options)
+    if fault is None:
+        gold.complete_data_a1(data, tmp_path, selection, selection_ref["sha256"])
+        return
+    with pytest.raises(gold.Refusal, match=message):
+        gold.complete_data_a1(data, tmp_path, selection, selection_ref["sha256"])

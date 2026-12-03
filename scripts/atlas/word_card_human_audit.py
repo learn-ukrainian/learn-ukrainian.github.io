@@ -30,24 +30,51 @@ def _packet_schema(packet):
     return schema
 
 
+# An owner spot check never draws fewer cards than this (#13639 R5).
+OWNER_SAMPLE_MINIMUM = 30
+
+
+def audit_fields():
+    """Fields a human or review seat must judge: every context field and every field the judgment batch decides.
+
+    The judgment batch chooses `english_gloss` (and `examples`). Without it, cards whose only judgment is the
+    gloss would never reach any review (#13650: 79 such cards in the A1 build).
+    """
+    from scripts.atlas.word_card_assembly import JUDGMENT_FIELDS
+
+    return CONTEXT_FIELDS | frozenset(JUDGMENT_FIELDS)
+
+
+def judgment_population(decisions):
+    """card_id -> the audit fields of its active assertions, for every card with at least one."""
+    fields = audit_fields()
+    by_card = {}
+    for row in decisions:
+        if row["field"] in fields:
+            by_card.setdefault(row["card_id"], set()).add(row["field"])
+    return by_card
+
+
+def _seed_after(seed, issued_at, *events):
+    """The steward's seed, parsed timestamps and the rule that the seed postdates every named event."""
+    gold.require(isinstance(seed, str) and bool(seed) and isinstance(issued_at, str)
+                 and all(isinstance(event, str) for event in events), "A post-freeze steward seed is required")
+    issued = datetime.fromisoformat(issued_at.replace("Z", "+00:00"))
+    times = [datetime.fromisoformat(event.replace("Z", "+00:00")) for event in events]
+    gold.require(issued.tzinfo is not None and all(t.tzinfo is not None and issued > t for t in times),
+                 "Steward seed must follow the freeze")
+    return random.Random(int(hashlib.sha256(seed.encode()).hexdigest(), 16))
+
+
 def select_cards(cards, decisions, *, frozen_at=None, seed=None, seed_issued_at=None):
     """Census through 299, otherwise steward-seeded uniform sampling and class extras."""
     gold.require(0 < len(cards) <= 10000, "Changed-card batch must contain 1..10000 cards")
-    by_card = {}
-    for row in decisions:
-        if row["field"] in CONTEXT_FIELDS:
-            by_card.setdefault(row["card_id"], set()).add(row["field"])
+    by_card = judgment_population(decisions)
     population = sorted(by_card)
     if len(population) <= 299:
         return population, {"method": "census", "population": len(population), "random_count": len(population),
                             "class_extras": [], "seed_sha256": None}
-    gold.require(isinstance(seed, str) and bool(seed) and frozen_at and seed_issued_at,
-                 "A post-freeze steward seed is required")
-    frozen = datetime.fromisoformat(frozen_at.replace("Z", "+00:00"))
-    issued = datetime.fromisoformat(seed_issued_at.replace("Z", "+00:00"))
-    gold.require(frozen.tzinfo is not None and issued.tzinfo is not None and issued > frozen,
-                 "Steward seed must follow the freeze")
-    rng = random.Random(int(hashlib.sha256(seed.encode()).hexdigest(), 16))
+    rng = _seed_after(seed, seed_issued_at, frozen_at)
     selected = set(rng.sample(population, 299))
     extras = set()
     for field in sorted({field for fields in by_card.values() for field in fields}):
@@ -57,6 +84,38 @@ def select_cards(cards, decisions, *, frozen_at=None, seed=None, seed_issued_at=
         "population": len(population), "random_count": 299, "class_extras": sorted(extras - selected),
         "seed_sha256": hashlib.sha256(seed.encode()).hexdigest(), "frozen_at": frozen_at,
         "seed_issued_at": seed_issued_at}
+
+
+def owner_sample(packet, reviews, *, frozen_at, seed, seed_issued_at, sample_size, reviews_finished_at,
+                 full_review_sha256):
+    """The owner's spot check over a v4 population (#13639 R5); returns the packet with `owner_sample` set.
+
+    A uniform draw of `sample_size` (at least 30) cards without replacement, seeded by the steward after the freeze
+    and after every automated review task finished (and committed to the pinned review receipt,
+    `full_review_sha256`), then extra cards until each audit field present in the
+    population appears on at least two sampled cards. `reviews` holds each seat's verdict per card; the sampled
+    cards carry them so the owner sees what both seats decided.
+    """
+    gold.require(packet["schema_version"] == SELECTION_PACKET, "Owner sample needs an A1 selection packet")
+    gold.require(type(sample_size) is int and sample_size >= OWNER_SAMPLE_MINIMUM,
+                 f"Owner sample must draw at least {OWNER_SAMPLE_MINIMUM} cards")
+    rng = _seed_after(seed, seed_issued_at, frozen_at, reviews_finished_at)
+    fields = {row["card_id"]: set(row["fields"]) for row in packet["judgment_cards"]}
+    population = sorted(fields)
+    drawn = set(rng.sample(population, min(sample_size, len(population))))
+    chosen = set(drawn)
+    for field in sorted(set().union(*fields.values())):
+        stratum = [card for card in population if field in fields[card]]
+        while sum(card in chosen for card in stratum) < min(2, len(stratum)):
+            chosen.add(rng.choice([card for card in stratum if card not in chosen]))
+    gold.require(set(reviews) == set(population), "Owner sample needs both seats' verdicts on every card")
+    sample = {"method": "uniform-without-replacement-plus-field-pairs", "population": len(population),
+              "random_count": len(drawn), "field_extras": sorted(chosen - drawn),
+              "seed_sha256": hashlib.sha256(seed.encode()).hexdigest(), "frozen_at": frozen_at,
+              "seed_issued_at": seed_issued_at, "reviews_finished_at": reviews_finished_at,
+              "full_review_sha256": full_review_sha256,
+              "card_ids": sorted(chosen), "reviews": {card: reviews[card] for card in sorted(chosen)}}
+    return {**packet, "owner_sample": sample}
 
 
 def _quoted(reader, text, value):
@@ -149,12 +208,14 @@ def _selection_row(resolver, card, assertion):
             "missing": [{"reason": problem}] if problem in MISSING_SOURCE else []}
 
 
-def selection_packet(inputs, cards, frozen, heldout_selection, heldout_input, *, selection=None):
-    """Quote the store text behind every active assertion of the judgment and held-out cards (spec version 4).
+def selection_packet(inputs, cards, frozen, heldout_selection, heldout_input):
+    """Quote the store text behind every active assertion of the review population and held-out cards (spec v4).
 
-    The consumed-read ledger keeps only digests, so the text is read again from the held stores. A row that no
-    longer resolves stays visible as missing and blocks a human acceptance. Held-out rows carry the pinned card
-    versions and whether this build reproduced them.
+    The population is every card with an active assertion in an audit field (`audit_fields`); both automated
+    review seats judge all of it, and `population_sha256` binds their results to it. The owner's sample is drawn
+    later (`owner_sample`). The consumed-read ledger keeps only digests, so the text is read again from the held
+    stores. A row that no longer resolves stays visible as missing and blocks an acceptance. Held-out rows carry
+    the pinned card versions and whether this build reproduced them.
     """
     from scripts.atlas import word_card_verify as verifier
 
@@ -169,25 +230,42 @@ def selection_packet(inputs, cards, frozen, heldout_selection, heldout_input, *,
     def rows(card):
         return [_selection_row(resolver, card, a) for a in card["assertions"] if a["status"] == "active"]
 
-    decisions = [{"card_id": card["card_id"], "field": a["field"]}
-                 for card in cards for a in card["assertions"] if a["status"] == "active"]
-    chosen, sampling = select_cards(cards, decisions, **(selection or {}))
+    gold.require(0 < len(cards) <= 10000, "Changed-card batch must contain 1..10000 cards")
+    population = judgment_population({"card_id": card["card_id"], "field": a["field"]}
+                                     for card in cards for a in card["assertions"] if a["status"] == "active")
     judgment = []
-    for card_id in chosen:
+    for card_id in sorted(population):
         card = by_card[card_id]
         assertions = rows(card)
         judgment.append({"card_id": card_id, "card_version": card["build"]["card_version"], "card": card,
-                         "assertions": assertions, "evidence_sha256": digest(assertions)})
+                         "fields": sorted(population[card_id]), "assertions": assertions,
+                         "evidence_sha256": digest(assertions)})
     heldout = []
     for card in heldout_input["cards"]:
         cid, version = card["card_id"], card["build"]["card_version"]
         gold.require(heldout_selection["versions"][cid] == version, "Held-out version changed")
-        heldout.append({"card_id": cid, "card_version": version,
-                        "current_version_matches": cid in by_card and by_card[cid]["build"]["card_version"] == version,
-                        "card": card, "assertions": rows(card)})
+        # A version label is not the card: the supplied held-out card must be the rebuilt card, whole, or the
+        # inspection would be credited for a body this build did not produce.
+        rebuilt = by_card.get(cid)
+        matches = rebuilt is not None and digest(rebuilt) == digest(card)
+        shown = rebuilt if matches else card
+        heldout.append({"card_id": cid, "card_version": version, "current_version_matches": matches,
+                        "card": shown, "assertions": rows(shown)})
     return {"schema_version": SELECTION_PACKET, "frozen": frozen,
-            "batch_fingerprint": digest(frozen), "card_count": len(cards), "sampling": sampling,
-            "judgment_cards": judgment, "heldout": heldout}
+            "batch_fingerprint": digest(frozen), "card_count": len(cards),
+            "sampling": {"method": "population", "population": len(judgment)},
+            "population_sha256": population_digest(frozen, judgment), "judgment_cards": judgment, "heldout": heldout,
+            "owner_sample": None}
+
+
+def population_digest(frozen, judgment_cards):
+    """What both review seats bind: the freeze, and each population card's exact version and quoted evidence.
+
+    Card versions exclude the build block, so the freeze is bound separately; a rebuild that keeps every card
+    version still changes this digest.
+    """
+    return digest({"frozen": frozen, "cards": [{"card_id": row["card_id"], "card_version": row["card_version"],
+                                                "evidence_sha256": row["evidence_sha256"]} for row in judgment_cards]})
 
 
 def decision_records(packet, submission):
@@ -198,6 +276,9 @@ def decision_records(packet, submission):
                  "Actual human reviewer record is required")
     rows = submission["decisions"]
     expected = {row["card_id"]: row for row in packet["judgment_cards"]}
+    if _packet_schema(packet) == SELECTION_PACKET:  # The owner decides the seeded sample, never the census.
+        gold.require(packet["owner_sample"] is not None, "Owner sample has not been drawn")
+        expected = {card_id: expected[card_id] for card_id in packet["owner_sample"]["card_ids"]}
     observed = {row["card_id"] for row in rows}
     rejected = any(row.get("verdict") == "reject" for row in rows)
     gold.require(len(rows) == len(observed) and observed <= set(expected)
@@ -244,8 +325,21 @@ def render_packet(packet):
         return f"<pre>{esc(context[:start])}<mark>{esc(context[start:end])}</mark>{esc(context[end:])}</pre>"
 
     population = packet["sampling"]["population"]
-    sections = [("Judgment audit", packet["judgment_cards"])]
+    decided = "Judgment audit"
+    sections = [(decided, packet["judgment_cards"])]
     summary = f'Judgment population {esc(population)}.'
+    reviews = {}
+    if schema == SELECTION_PACKET:
+        # The owner sees only the seeded sample, with both automated seats' verdicts beside each card.
+        gold.require(packet["owner_sample"] is not None, "Owner sample has not been drawn")
+        sample = packet["owner_sample"]
+        reviews = sample["reviews"]
+        chosen = set(sample["card_ids"])
+        decided = "Owner spot check"
+        sections = [(decided, [row for row in packet["judgment_cards"] if row["card_id"] in chosen])]
+        summary = (f'Review population {esc(population)}; owner sample {esc(len(chosen))} '
+                   f'({esc(sample["random_count"])} drawn uniformly, {esc(len(sample["field_extras"]))} added '
+                   f'so that each judgment field appears twice).')
     if schema == LEGACY_PACKET:
         sections.append(("Original50 separate obligation", packet["original50"]))
         summary = (f'{esc(packet["card_count"])} cards, {esc(packet["assertion_count"])} assertions. '
@@ -269,6 +363,11 @@ def render_packet(packet):
             parts.append(f'<article><h3>{esc(card["card"]["key_at_creation"]["spelling"])} · {esc(cid)}</h3><p>Version {esc(card["card_version"])}</p>')
             if card.get("current_version_matches") is False:
                 parts.append('<p>UNRESOLVED: original version differs from current population.</p>')
+            if obligation == decided and cid in reviews:
+                parts.append('<h4>Automated review verdicts</h4><ul>' + ''.join(
+                    f'<li>{esc(row["family"])}: {esc(row["verdict"])}'
+                    f'{" · " + esc(row["field"]) if row["field"] else ""} · {esc(row["reason"])}</li>'
+                    for row in reviews[cid]) + '</ul>')
             for row in card["assertions"]:
                 assertion = row["assertion"]
                 parts.append(f'<h4>{esc(assertion["field"])} · {esc(assertion["assertion_id"])}</h4>'
@@ -295,7 +394,7 @@ def render_packet(packet):
                                      f'<pre>{json_text(evidence)}</pre></details>'
                                      f'<p><a href="#body-{esc(evidence["body_sha256"])}">Complete captured source body</a></p>')
             parts.append(f'<details><summary>Complete exact card</summary><pre>{json_text(card["card"])}</pre></details>')
-            if obligation == "Judgment audit":
+            if obligation == decided:
                 parts.append(f'<div class="decision" data-card="{esc(cid)}"><label>Decision <select><option value="">Pending</option><option>accept</option><option>reject</option></select></label><label>Rejected field <input class="field"></label><label>Inspection reason <textarea></textarea></label></div>')
             parts.append('</article>')
     fingerprint = json.dumps(digest(packet))

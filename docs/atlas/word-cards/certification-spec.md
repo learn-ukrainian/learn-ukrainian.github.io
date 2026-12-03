@@ -61,7 +61,10 @@ regenerated selection is a new subject with a new build ID.
 | `author` | Actor and family of the selection-builder author, authenticated by the steward. |
 | `heldout_selection`, `heldout_input` | Steward-pinned references to the held-out membership and its exact card versions. They replace the slice-cohort constants `ORIGINAL50_SELECTION_SHA256` and `ORIGINAL50_INPUT_SHA256` (`word_card_certification.py:517-518,521-526`). |
 | `heldout_receipt` | Native `a1-original50-inspection.v1` over the held-out cards of this build, or null with a hold. |
-| `complete_data_receipt`, `mechanics_receipt`, `human_audit`, `removal_snapshots`, `audit_selection` | As in version 3. Mechanics binds `digest(cards)` in sorted card ID order. Mechanics independence is stricter than in version 3 (next paragraph). |
+| `complete_data_receipt` | `a1-selection-complete-data-replay.v1`: the A1-scoped complete data of § Prerequisite rules (R6), replayed by `word_card_golden_set.complete_data_a1`. |
+| `full_review_receipt` | `a1-full-review.v1`: both automated review seats over the whole review population (R5), or null with a hold. |
+| `mechanics_receipt`, `human_audit`, `removal_snapshots` | As in version 3. Mechanics binds `digest(cards)` in sorted card ID order. Mechanics independence is stricter than in version 3 (next paragraph). The human audit covers the owner's sample only. |
+| `audit_selection` | Null, or the steward's seed record for the owner's spot check: `frozen_at`, `seed`, `seed_issued_at`, `sample_size` (at least 30) and `full_review_sha256`, the pinned full-review receipt the seed follows. |
 
 **Replay.** The evaluator calls `word_card_assembly.load_inputs` with the
 pinned files and the named stores, and then `build(inputs, suppressions)`. It
@@ -115,18 +118,24 @@ scope check compares against the steward-pinned `heldout_selection` and
 (`word_card_certification.py:521-533`). The per-card `approved_reviews`
 admission rows (`word_card_certification.py:664,666-669`) become part of the
 batch entry: the inspection reference, its authors and its freezer are
-admitted there with the other prerequisites. As implemented, the producer
-must be a finished `google` task through native AGY, outside every author
-family (`word_card_certification.py:635-642` at `161e447416`). No seat can
-meet that rule for the A1 batch today. The approved author-set and producer
-rules, not yet implemented, are in § Prerequisite rules for the A1 batch
-below.
+admitted there with the other prerequisites. #13650 implements the approved
+author-set and producer rules (§ Prerequisite rules for the A1 batch below).
+`PRODUCER_ROUTES` names the transcript reader and the families it may attest:
+only `google` through native AGY today. A Codex or Claude producer is refused
+with `original50_producer_route_unproven` until its reader is proven (#13652
+for Codex). The freezer must be a dispatched task
+(`original50_freezer_not_a_dispatched_task`) whose retained result is its
+draw, `a1-heldout-freeze.v1` binding the frozen mapping and both held-out
+pins (`original50_freezer_draw_unbound`), and it must finish before the
+producer task starts (`original50_freezer_after_inspection`). Task records
+are read from the dispatcher's task store (`tasks_dir()`), not from the
+checkout.
 
 **Human residual audit.** The selection has 279 cards, below the 299-card
 census threshold, so the packet includes every judgment card (§ Human residual
-audit). The operator has changed this for the A1 batch to an automated full
-review plus an owner sample (prerequisite rules below); the text in this
-paragraph describes the code as it is. Neither existing packet builder fits. `make_packet` reads v2 slice
+audit). #13650 replaces that census for the A1 batch with an automated full
+review plus an owner sample (prerequisite rules below). Neither earlier packet
+builder fits. `make_packet` reads v2 slice
 receipts (`word_card_human_audit.py:49`), and `_range_human_packet` reads
 the range `receipts` and bundle `records` (`word_card_certification.py:854-878`),
 which `build` does not produce (`word_card_assembly.py:2158-2159`). The
@@ -148,8 +157,9 @@ asserted value need not appear in the source text. An assertion is
 `locator_unsupported` (`word_card_verify.py:84-109`). Missing rows stay
 visible in the packet and hold the batch. The same builder emits the held-out rows
 that the scope check reads (`word_card_certification.py:527-531,658`): card
-ID, card version, `current_version_matches` (the pinned version equals the
-rebuilt one) and the assertions with their `missing` flags.
+ID, card version, `current_version_matches` (since #13650: the pinned card
+equals the rebuilt card by canonical digest, not only by version label) and
+the assertions with their `missing` flags.
 
 **Approval and export.** The steward admits the prerequisites and the exact
 `frozen` mapping in one `approved_batches` entry keyed by the build ID, as in
@@ -172,8 +182,9 @@ the whole build.
 `current_selection_snapshot_authority_missing`,
 `current_selection_snapshot_changed`, `current_removal_authority_missing`,
 `selection_overlay_replay_unsupported`, `selection_did_not_apply_current_suppressions`,
-`no_auditable_active_selection_cards`, `mechanics_independent_acceptance_unbound`
-and `MATERIAL_FINDING_HOLDS_BATCH`. The replay above ran without the judgment
+`no_auditable_active_selection_cards`, `mechanics_independent_acceptance_unbound`,
+`full_review_refused:<exception type>`, `owner_sample_not_drawn`,
+`steward_not_independent` and `MATERIAL_FINDING_HOLDS_BATCH`. The replay above ran without the judgment
 batch and found no card with a judgment field. A build of the same selection
 with `registry/atlas/judgments/a1.json` on 2026-12-03 (`main` `6e03a627`,
 after #13633) has 161 judgment cards, so `no_auditable_active_selection_cards`
@@ -185,8 +196,9 @@ produces a receipt.
 mechanics acceptor: approved with conditions by designated approval on
 2026-12-03 (Opus 5.5 author, `gpt-6.2-sol` approval). Seats, complete data
 and dataset scope: approved by the operator the same day. The full review
-and owner spot check: an operator policy change the same day. None of this
-is in the certifier yet. Evidence, options and seats are in
+and owner spot check: an operator policy change the same day. #13650
+implements them in the certifier, apart from the Codex and Claude transcript
+readers. Evidence, options and seats are in
 [`a1-certification-path.md`](a1-certification-path.md#decision-the-v4-prerequisites-the-a1-batch-can-meet-13639).
 
 - *Authors.* Every task that supplied a discretionary lexical decision
@@ -197,7 +209,9 @@ is in the certifier yet. Evidence, options and seats are in
   Before admission, the steward reconciles `heldout_authors` against the
   frozen selection, the upstream word store, the identity and sense inputs
   and the judgment batch. The certifier authenticates the listed tasks but
-  cannot find an omitted one.
+  cannot find an omitted one. The batch entry's `heldout_authors` carries
+  that list; the held-out producer and both review seats must come from
+  families outside it.
 - *Producer.* A finished, qualified Ukrainian review task, either `google`
   through native AGY or `openai` Sol through Codex, whose family supplied
   none of those decisions. Every other inspection check stays as it is. A
@@ -213,14 +227,21 @@ is in the certifier yet. Evidence, options and seats are in
   matches the spec `author`, the complete-data assembler or an admitted
   held-out author in ID or family (`word_card_certification.py:788-808`).
   The `author` field holds one actor, so it cannot establish independence
-  from every builder contributor by itself.
+  from every builder contributor by itself. The batch entry's
+  `builder_authors` names every builder author family; the acceptor must
+  differ from each in ID and family. Without it, mechanics holds with
+  `mechanics_independent_acceptance_unbound`.
 - *Seats.* The steward is `claude-cto`, acting through reviewed ledger PRs.
   The mechanics acceptor is Grok on attested Cursor. The freezer is a
-  separate dispatched task that is neither an author nor the producer.
+  separate dispatched task that is neither an author nor the producer. The
+  batch entry names the `steward`; a steward ID that is also an author,
+  freezer, producer, review seat, acceptor or assembler holds with
+  `steward_not_independent`.
 - *Full review and owner spot check (operator policy change).* The
   population is every active card with an active assertion in
   `CONTEXT_FIELDS` or in a field the judgment batch decides (today
-  `english_gloss`). Two qualified Ukrainian review seats from two different
+  `english_gloss`; the code adds every `word_card_assembly.JUDGMENT_FIELDS`
+  member). Two qualified Ukrainian review seats from two different
   families, each outside every author family, review every card in it
   against Sources results, with quoted spans, under the held-out
   inspection's custody and transcript rules. Both must accept every card;
@@ -230,8 +251,18 @@ is in the certifier yet. Evidence, options and seats are in
   After both are pinned, the owner reviews a uniform sample of at least 30
   cards drawn with a steward seed. That draw is new sampler behaviour:
   today `select_cards` returns a census at 299 cards or fewer and otherwise
-  draws 299 (§ Human residual audit). This needs certifier and packet
-  changes; until they land, the owner's census applies.
+  draws 299 (§ Human residual audit). #13650 implements the draw: the seed
+  must follow the freeze and the `finished_at` of every review chunk task,
+  its record must name the pinned full-review receipt digest, and
+  `audit_selection.sample_size` is at least 30. Each chunk result binds
+  `population_sha256`, the digest of the freeze and of each population
+  card's version and quoted evidence, so results cannot move to another
+  freeze. Each seat cites a Sources call per audit field of the card; the
+  stress check cites `verify_stress` and a ULIF or СУМ-20 record call, and a
+  stress reject holds the batch like any other. Until the seed
+  and both verified reviews exist, a supplied human audit holds with
+  `owner_sample_not_drawn`. Only the AGY reader exists, so a real batch
+  cannot get two eligible seat families until a second reader lands.
 - *Complete data.* An A1-scoped `a1-complete-data-replay.v1`: the existing
   accounting and replay over the 311 selection words, the applicable
   requirements, an independent reconciliation and a non-assembler
@@ -240,7 +271,17 @@ is in the certifier yet. Evidence, options and seats are in
   prerequisite is an official СУМ-20 coverage check against the upstream
   site for every A1 headword: an article the site holds and we lack, or an
   unresolved lookup, blocks the receipt; an article the site does not hold is
-  recorded as absent upstream with the retained lookup.
+  recorded as absent upstream with the retained lookup. The code reads it as
+  `sum20-upstream-coverage.v1` (one row per selection word: `covered` with
+  our capture, or `absent_upstream`; the lookup key is the headword, and a
+  covered capture must be a `SRC-SUM20` unit of the replayed A1 accounting
+  keyed by that headword). Reading the retained upstream response is left to
+  the reconciliation and clearance until #13642 defines its format. The
+  clearance is `word-card-complete-data.a1.v1`, reconciled by another
+  family than the assembler. The accounting runs with `--scope a1` (see the
+  `source_completeness_manifest --help` text): four inputs and no legacy
+  membership, `SRC-LEGACY123` wholly not applicable, `SRC-SUM20` kept
+  applicable. A universe receipt keeps its original bytes.
 
 **Version 3 anchor.** `original50_receipt` in a v3 spec must replay a
 `CERTIFIED` **v4** receipt instead of a v2 receipt
@@ -540,9 +581,8 @@ of those cards, drawn with a steward seed issued after both review receipts
 are pinned, plus cards until each judgment field present appears at least
 twice. An owner reject holds the batch, as above. This draw is not the
 sampler described above, which returns a census at 299 cards or fewer and
-ignores the seed; the implementing card adds it. The certifier and the
-packet builder still implement the census; this change applies once they
-implement it.
+ignores the seed. #13650 implements this draw for version 4; version 3
+keeps the census and the 299 draw above.
 
 The private packet preserves original50 as a separate obligation, including
 overlapping cards. Original versions are never replaced by current versions.

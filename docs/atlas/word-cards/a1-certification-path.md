@@ -86,7 +86,8 @@ Status on 2026-12-03 (`main` `161e447416`) is given in brackets.
 6. The certifier changes that the
    [#13639 decision](#decision-the-v4-prerequisites-the-a1-batch-can-meet-13639)
    orders, once it is approved. They change the replay fingerprint, so they
-   also land before the freeze.
+   also land before the freeze. [Done by #13650, apart from the Codex
+   transcript reader (#13652).]
 
 After the freeze, in order: the steward binds the snapshots, a non-author
 freezes the held-out 50, the held-out inspection runs, the automated full
@@ -104,8 +105,10 @@ conditions are written into R1–R3 below. R4, R6 and the dataset scope:
 **APPROVED by the operator** on 2026-12-03 (relayed by `claude-cto`, C-9294).
 R5: **operator policy change** in the same answer: the owner spot-checks a
 sample instead of auditing every card, and an automated full review covers
-every card. R5 below is the design that answer asked for; it is not in the
-certifier yet. Line references point to `main` at `161e447416`.
+every card. R5 below is the design that answer asked for. #13650 implements
+R1–R6 in the certifier, apart from the Codex and Claude transcript readers;
+see [`certification-spec.md`](certification-spec.md#a1-selection-contract-version-4)
+for the fields and holds. Line references point to `main` at `161e447416`.
 
 **Decision in brief.** Count as *authors* every task that supplied a
 discretionary lexical decision carried into the build, traced through
@@ -311,9 +314,8 @@ the assembler check is rechecked.
 replaces the census by the project owner (#12658 AC6 amendment; today
 `select_cards` makes the packet a census below 300 judgment cards,
 `word_card_human_audit.py:33-43`). The owner now spot-checks a sample, and an
-automated full review covers every judgment card. The certifier does not
-implement this yet: until it does, a v4 receipt still needs the owner's
-census, so this change gates on its implementing card.
+automated full review covers every judgment card. #13650 implements it: a
+v4 receipt needs the `full_review_receipt` and the owner's seeded sample.
 
 **Population.** Every active card of the frozen build with an active
 assertion in a judgment field: `CONTEXT_FIELDS` (`definition_uk`, `examples`,
@@ -456,7 +458,8 @@ separate source in the register.
 | `missing_complete_data_receipt` | СУМ-20 upstream coverage check, then the Sources-lane assembler, cross-family reconciliation and steward clearance | R6 |
 | `missing_mechanics_receipt`, `mechanics_independent_acceptance_unbound` | Grok on attested Cursor, after the held-out inspection is admitted | R3, R4 |
 | `missing_full_review_receipt`, `full_review_refused:…` (new, R5) | Two automated review seats over the whole population; steward admits | R5 |
-| `missing_human_audit`, `MATERIAL_FINDING_HOLDS_BATCH` | The project owner's spot check of 30 cards; any seat or owner reject holds | R5 |
+| `missing_human_audit`, `owner_sample_not_drawn`, `MATERIAL_FINDING_HOLDS_BATCH` | The project owner's spot check of 30 cards, after the steward's seed; any seat or owner reject holds | R5 |
+| `steward_not_independent` | A steward that holds no other role in the batch | R4 |
 
 ### Operator answers (2026-12-03, relayed by `claude-cto`, C-9294)
 

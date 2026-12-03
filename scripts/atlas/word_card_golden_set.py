@@ -70,6 +70,30 @@ CLEARANCE = obj({
         "candidate_a_reconciliation",
     )}),
 })
+# The A1-scoped clearance (#13639 R6): the A1 selection words, the A1 accounting scope, an independent
+# reconciliation in another family than the assembler, and the official СУМ-20 upstream coverage check.
+A1_INPUT_NAMES = (*accounting.scope_inputs("a1"), "accounting_receipt", "sum20_coverage", "complete_data_receipt")
+A1_CLEARANCE = obj({
+    "schema_version": {"const": "word-card-complete-data.a1.v1"},
+    "status": {"const": "COMPLETE_DATA_APPROVED"},
+    "scope": {"const": "A1 selection"},
+    "accounting_sha256": SHA, "lexical_universe_sha256": SHA, "selection_sha256": SHA, "sum20_coverage_sha256": SHA,
+    "approved_by": ACTOR, "reconciled_by": ACTOR,
+    "prerequisites": obj({name: REF for name in (
+        "source_authority", "snapshot_boundary", "lexical_fidelity", "a1_reconciliation",
+    )}),
+})
+# Outcomes of the upstream check. Only covered and absent_upstream let the receipt clear.
+SUM20_CLEARING = ("covered", "absent_upstream")
+SUM20_COVERAGE = obj({
+    "schema_version": {"const": "sum20-upstream-coverage.v1"},
+    "selection_sha256": SHA,
+    "rows": array(obj({
+        "word_id": TEXT, "headword": TEXT, "outcome": {"enum": [*SUM20_CLEARING, "gap", "unresolved"]},
+        # The retained upstream response and lookup key; a covered row also names our captured article.
+        "lookup": REF, "lookup_key": TEXT, "capture": {"anyOf": [REF, {"type": "null"}]},
+    })),
+})
 CLAIM = obj({"value": {}, "reference": REF, "pointer": TEXT, "scope": TEXT, "source_unit": accounting.LINK})
 EXPECTATION = obj({
     "field": TEXT, "state": {"enum": ["value", "conflict", "abstention"]},
@@ -154,23 +178,37 @@ def reference(ref: dict, base: Path) -> bytes:
     return raw
 
 
-def complete_data(spec: dict, base: Path) -> tuple[dict, set[str]]:
-    """Replay accounting rather than trusting receipt status strings or output hashes."""
-    refs = spec["inputs"]
+def _replay_accounting(refs: dict, base: Path, scope: str,
+                       atlas_manifest: Path | None = None) -> tuple[dict[str, bytes], dict]:
+    """Replay one accounting scope and require the supplied receipt and outputs to be its exact, gap-free result."""
     for ref in refs.values():
         reference(ref, base)
-    paths = {name: base / refs[name]["path"] for name in accounting.SCHEMAS}
-    outputs, receipt = accounting.account(paths, atlas_manifest=base / refs["atlas_manifest"]["path"])
+    names = accounting.scope_inputs(scope)
+    paths = {name: base / refs[name]["path"] for name in names}
+    # The universe replay keeps its original call (the default scope); the A1 scope has no census.
+    if scope == "universe":
+        outputs, receipt = accounting.account(paths, atlas_manifest=atlas_manifest)
+    else:
+        outputs, receipt = accounting.account(paths, scope=scope, atlas_manifest=atlas_manifest)
     receipt.pop("_input_paths")
-    for name in (*accounting.SCHEMAS, "atlas_manifest"):
+    for name in (*names, *(("atlas_manifest",) if atlas_manifest is not None else ())):
         require(receipt["inputs"][name]["sha256"] == refs[name]["sha256"], "Accounting input changed during replay")
     _, supplied = read(base / refs["accounting_receipt"]["path"], refs["accounting_receipt"]["sha256"])
     require(canonical(receipt) == canonical(supplied), "Accounting receipt replay mismatch")
-    require(receipt["status"] == "STRUCTURALLY_ACCOUNTED" and receipt["gap_count"] == 0,
+    require(receipt.get("scope", "universe") == scope and receipt["status"] == "STRUCTURALLY_ACCOUNTED"
+            and receipt["gap_count"] == 0,
             "Complete-data gate: source accounting has unresolved gaps")
     for output in receipt["outputs"]:
         raw = (base / refs["accounting_receipt"]["path"]).parent.joinpath(output["path"]).read_bytes()
         require(raw == outputs[output["path"]], "Accounting output replay mismatch")
+    return outputs, receipt
+
+
+def complete_data(spec: dict, base: Path) -> tuple[dict, set[str]]:
+    """Replay accounting rather than trusting receipt status strings or output hashes."""
+    refs = spec["inputs"]
+    outputs, receipt = _replay_accounting(refs, base, "universe", atlas_manifest=base / refs["atlas_manifest"]["path"])
+    paths = {name: base / refs[name]["path"] for name in accounting.SCHEMAS}
     census_raw = reference(refs["census"], base)
     require(census_raw == outputs.get("atlas-census.json"), "Candidate A census replay mismatch")
     census = json.loads(census_raw)
@@ -189,6 +227,63 @@ def complete_data(spec: dict, base: Path) -> tuple[dict, set[str]]:
     authenticated = {row["sha256"] for row in receipt["artifacts"]}
     authenticated.update(refs[name]["sha256"] for name in accounting.SCHEMAS)
     return universe, authenticated
+
+
+def complete_data_a1(spec: dict, base: Path, selection: dict, selection_sha256: str) -> None:
+    """Replay the A1-scoped complete-data receipt against the pinned A1 selection (#13639 R6).
+
+    The lexical universe is exactly the selection's words; every word has an official СУМ-20 upstream row that is
+    covered or absent upstream with its retained lookup. A gap or an unresolved lookup refuses the receipt. A
+    covered row's capture must be a SRC-SUM20 unit of the replayed accounting keyed by that headword. Reading the
+    retained upstream response itself stays with the cross-family reconciliation and the steward's clearance (R6).
+    """
+    refs = spec["inputs"]
+    _, receipt = _replay_accounting(refs, base, "a1")
+    words = {row["word_id"]: row["text"] for row in selection["records"]}
+    require(len(words) == len(selection["records"]) == spec["universe_count"] == receipt["lexical_member_count"],
+            "Frozen A1 universe denominator mismatch")
+    _, universe = read(base / refs["lexical_universe"]["path"], refs["lexical_universe"]["sha256"])
+    require(sorted(member["member_id"] for member in universe["members"]) == sorted(words),
+            "A1 lexical universe is not the pinned selection")
+    coverage_path = base / refs["sum20_coverage"]["path"]
+    _, coverage = read(coverage_path, refs["sum20_coverage"]["sha256"])
+    validate(coverage, SUM20_COVERAGE, "СУМ-20 upstream coverage check")
+    rows = coverage["rows"]
+    require(coverage["selection_sha256"] == selection_sha256
+            and sorted(row["word_id"] for row in rows) == sorted(words)
+            and all(row["headword"] == words[row["word_id"]] for row in rows),
+            "СУМ-20 upstream coverage does not cover the pinned A1 selection")
+    _, manifest = read(base / refs["source_manifest"]["path"], refs["source_manifest"]["sha256"])
+    captured: dict[str, set[str]] = {}
+    for source_range in manifest["ranges"]:
+        if source_range["requirement_id"] == accounting.A1_REQUIRED:
+            for unit in source_range["units"]:
+                captured.setdefault(unit["identity"]["key"], set()).add(unit["sha256"])
+    for row in rows:
+        require(row["outcome"] in SUM20_CLEARING, "Complete-data gate: official СУМ-20 coverage has a gap or an "
+                                                  "unresolved lookup")
+        require(row["lookup_key"] == row["headword"], "СУМ-20 upstream lookup key is not the headword")
+        require(row["capture"] is None or row["capture"]["sha256"] in captured.get(row["headword"], set()),
+                "Covered СУМ-20 article is not an accounted capture of this headword")
+        require((row["capture"] is not None) == (row["outcome"] == "covered"),
+                "СУМ-20 coverage row must name our capture exactly when the article is covered")
+        for ref in (row["lookup"], row["capture"]):
+            if ref is not None:
+                reference(ref, coverage_path.parent)
+    _, clearance = read(base / refs["complete_data_receipt"]["path"], refs["complete_data_receipt"]["sha256"])
+    validate(clearance, A1_CLEARANCE, "A1 complete-data receipt")
+    for key, value in (("accounting_sha256", refs["accounting_receipt"]["sha256"]),
+                       ("lexical_universe_sha256", refs["lexical_universe"]["sha256"]),
+                       ("selection_sha256", selection_sha256),
+                       ("sum20_coverage_sha256", refs["sum20_coverage"]["sha256"])):
+        require(clearance[key] == value, "Complete-data receipt binding mismatch")
+    assembler, reconciler = spec["roles"]["assembler"], clearance["reconciled_by"]
+    require(clearance["approved_by"]["id"] != assembler["id"], "Assembler cannot clear source data")
+    require(reconciler["id"] != assembler["id"] and reconciler["family"] != assembler["family"],
+            "A1 reconciliation must come from another family than the assembler")
+    clearance_base = (base / refs["complete_data_receipt"]["path"]).parent
+    for ref in clearance["prerequisites"].values():
+        reference(ref, clearance_base)
 
 
 def load_spec(path: Path, expected_sha256: str) -> tuple[dict, dict, set[str]]:
