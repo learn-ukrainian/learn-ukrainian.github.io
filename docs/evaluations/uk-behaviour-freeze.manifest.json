@@ -1,7 +1,7 @@
 {
   "schema": "uk-behaviour-freeze/2",
   "status": "PROTOCOL_FROZEN_DATA_UNSEALED",
-  "observed_base_sha": "4ba600e9824b5e2a58d46d59d5ddbff20d2f0eda",
+  "observed_base_sha": "a15d89a78926643351f273dc1061f4d71401bd84",
   "protocol": "uk-behaviour/2",
   "scorer": "uk-behaviour-score/2",
   "baseline_authorized_by_this_artifact": false,
@@ -660,7 +660,7 @@
     },
     {
       "path": "docs/evaluations/uk-behaviour-freeze.md",
-      "sha256": "2801ace94376ef9bf08bd270fc6b6e17bdd07f6783000bdedc160171f897a8e4"
+      "sha256": "153e45197b9e156b18d18440b082c4854e238b750f0cae4c5aec7717757452fe"
     },
     {
       "path": "docs/projects/ua-eval-harness/V0_2_EVIDENCE_PLAN.md",
@@ -680,19 +680,15 @@
     },
     {
       "path": "tests/test_heritage_classifier.py",
-      "sha256": "bf9ce6e2d389097eaedd36c0ca5e77e858787886a7a7f8478dcf5118107b81cd"
+      "sha256": "0ccd0eb5e8e4dcc2a259cedef0fb294e4e50c60e7b7aaaec9542b4591d70fbd7"
     },
     {
       "path": "tests/test_ulif_stress_oracle.py",
       "sha256": "c132eeca3aff2b8911383ffe8e4d8ad0150adf88d1cb6fdb036eb2d7155e4941"
     },
     {
-      "path": "agents_extensions/shared/rules/core.md",
-      "sha256": "eea64a0574eef4c1ea65bef96272aecb5c41762449a73aef112d126422739f48"
-    },
-    {
       "path": "agents_extensions/shared/rules/core-curriculum.md",
-      "sha256": "1797271b152a5aace3ee6ec301d7ce789892faf6b5d24ea11ff22e9ff0691b52"
+      "sha256": "9f681497734fd6253f195579f105396754e79d5a0dda9d966643b65e9590bdc6"
     },
     {
       "path": "agents_extensions/shared/rules/mcp-sources-and-dictionaries.md",
@@ -700,23 +696,15 @@
     },
     {
       "path": "agents_extensions/shared/rules/ukrainian-linguistics.md",
-      "sha256": "6c3d9873099a2a00714ac3bb02ec71c68f09a03df05306c170b2d3bfec05b3f2"
-    },
-    {
-      "path": "agents_extensions/shared/rules/storage-topology.md",
-      "sha256": "72284564fc69c574f59d07bdf4f6e3abdf75f93d156cedd740ca5bd80b2d8483"
+      "sha256": "c4aa4281b55ea5e54374eab034d5849f08ff6fd7861f709d8fec597d6f522c42"
     },
     {
       "path": "agents_extensions/shared/agents/curriculum-writer.md",
-      "sha256": "0ded8fb60fea6dd34459b11fd573dc65424dae0f6c6276814e7b846a6afc8d83"
+      "sha256": "ce4c81deb653d1a25d2ffdfd2745ebe369ad7530ac39b815e1458630977e697e"
     },
     {
       "path": "agents_extensions/shared/skills/content-review/content-review-prompt.md",
-      "sha256": "585705337e8e4428d19a85a3ca01b0452d4baed93eff8e80d65cc4361c87e1e9"
-    },
-    {
-      "path": "agents_extensions/shared/skills/review-loop/references/ukrainian.md",
-      "sha256": "9344bf994c1667b811d908689466f7f78845129f92f1870e88481b54eab051a8"
+      "sha256": "64ab5f7ebf0f64f53a52407dc4d4506e52337be82c62b60a6d59dc363f98d752"
     },
     {
       "path": "docs/epics/fresh-build-writer-contract.md",
@@ -724,15 +712,15 @@
     },
     {
       "path": "scripts/build/fresh/writer.py",
-      "sha256": "884e5ba31c4ea079f1e2af1f912cab6b954dc4eab76cc4af61238bcd633f286e"
+      "sha256": "42016aee3b2e977ad8c9579174228f064a48fc31f26730e6b10e9b976d5f79ee"
     },
     {
       "path": "scripts/build/fresh/prompts/lesson-writer.md.j2",
-      "sha256": "aaed7266f8ad68d2c4d9fe6ba1627f91fc5a59869dcee2e655f8b32729edf9b6"
+      "sha256": "e1740a46b2cb6e11c39fe2d08e9c808418cf0a0844be1e0addc70fa7ce6dd207"
     },
     {
       "path": "scripts/atlas/word_card_assembly.py",
-      "sha256": "c8742ceb06607404ea2d420fbd7b6d342e3f88213c7ff582739ee009f67b72ba"
+      "sha256": "01634a2b9391df7aeab6ae84a7beef85a554bc6f8f9aad956f613b10183396b8"
     },
     {
       "path": "scripts/atlas/word_card_contrasts.py",
@@ -740,11 +728,11 @@
     },
     {
       "path": "scripts/review/receipts/ledger.py",
-      "sha256": "b259e2b35ab101227b692191f63152e9ddc09a2d66fda86ce29ad43011a3adad"
+      "sha256": "bf606138e8131e87ba4a214467aa71263aaaeef88be5576b981e1247d4b88114"
     },
     {
       "path": "scripts/review/receipts/outcomes.py",
-      "sha256": "cfa806c9af821ef3c060b97b54b059fed7b808eb5c190128f76f58b456db5420"
+      "sha256": "c4efde563260dc4cded2b4d8f10e807c9e6af7337f4e9756df5b2c1a33c906f6"
     },
     {
       "path": "scripts/eval/uk_preamble/__init__.py",
@@ -788,7 +776,7 @@
     },
     {
       "path": "docs/north-star.md",
-      "sha256": "88da2a708cdee5a6c7141444e6ff83a7f23867cf0897c23ddef6d12c2f215af9"
+      "sha256": "63a2a8e52b44bc3147e3d62a4ca6e4880160dc34c21a47baba762d0f29d2092c"
     },
     {
       "path": "docs/best-practices/ulp-presentation-pattern.md",
@@ -804,7 +792,7 @@
     },
     {
       "path": "docs/epics/fresh-build-a1-arc.md",
-      "sha256": "6059900baab73cbf142b65c83e7ba828538b48528d4a05f978050b20d9c33b10"
+      "sha256": "03231e48867ce384f73ccfa02c56885b640279dc350d2c61cddf6afaf0366e3d"
     },
     {
       "path": "docs/resources/external_resources.yaml",

@@ -19,6 +19,14 @@ source-adjudicated private benchmark is claimed. Missing hashes are explicit
 the gaps below. A protocol amendment needs a new version and advisor review;
 a data seal may fill the frozen slots, but cannot change their counts or rules.
 
+`observed_base_sha` identifies the product revision used to refresh the asset
+pins. The manifest also hashes this specification as shipped with the refresh.
+`verify-pins` checks `assets[]` against files in the product checkout. PR #13100
+moved `core.md`, `storage-topology.md` and the Ukrainian `review-loop` reference
+to the `lu-machinery` release, whose wheel digest is pinned in `uv.lock`.
+The runtime seal in G4 must still identify the rules and settings used for an
+actual run. G2 still requires the retained qualification evidence.
+
 ## Production families and denominators
 
 An item is one complete production request, never one model claim or tool call.
@@ -671,7 +679,7 @@ Keep results and preservation gates separate by model.
 | --- | --- |
 | `uk-preamble.md` and `scripts/eval/uk_preamble/` | Private I/O, manifests, frozen execution, repeats, token alignment and uncertainty. Its adoption rule permits +2 false alarms per 100 spans; this protocol replaces that tolerance. Its generic writing prompts and paired judges do not implement production-shaped single-condition scoring or receipt wiring. Do not invoke its legacy adoption report as this protocol's verdict. |
 | `lesson-ab.md` | Blind ordering, family exclusion and native-expert calibration. Imported writer outputs are not execution-attested; paired exploratory comparisons are not absolute baseline certification. |
-| Reviewer qualification result in `review-loop/references/ukrainian.md` | A result summary for 27 errors and two clean passages. Underlying matching packet, labels and exposure history were not located in the tracked evaluation assets or targeted task-name search. Not reusable gold or qualification proof. |
+| [Historical reviewer qualification summary](https://github.com/learn-ukrainian/learn-ukrainian.github.io/blob/1117ce63407ba98de4d4f46908e0f81c1b754b21/agents_extensions/shared/skills/review-loop/references/ukrainian.md#L46-L48) | A result summary for 27 errors and two clean passages. Underlying matching packet, labels and exposure history were not located in the tracked evaluation assets or targeted task-name search. Not reusable gold or qualification proof. |
 | `calibration-cases-h2c.jsonl` and README | Forty exposed calibration cases, 32 dirty and eight clean lures. Development seeds only after fresh authority adjudication; none automatically occupies a frozen slot. |
 | `V0_2_EVIDENCE_PLAN.md` | UA-GEC design and preservation gaps. Private project artifacts exist in the primary data store although absent from this worktree; their existence does not establish reviewed controls or a sealed protected set. Previously exposed outputs remain development only. |
 | `golden-set-spec.md` | Source-bound card expectations, adjudication and contamination controls. Infrastructure, not proof that a complete linguistic gold set exists. Do not bypass its complete-data prerequisites. |
