@@ -12,12 +12,16 @@ approval until an independent authority admits their evidence.
 
 ## A1 selection contract, version 4
 
-Issue #13625 decides how the A1 selection build is certified. Issue #13630
-implements it: `evaluate_certification` accepts spec v3 and v4, and the export
-loader routes `word-card-range.v1` and `a1-selection-assembly.v1` cards to the
-batch loader. Version 2 is deleted. The line references below point to `main`
-at `64135354af`, before that change. The change list is the follow-up card in
+Issue #13625 defined how to certify the A1 selection build. Issue #13630 added
+spec v4 and first routed `a1-selection-assembly.v1` cards through the batch
+loader alongside `word-card-range.v1` cards. It removed certification spec v2.
+The historical line references below point to `main` at `64135354af`.
+The change list is the follow-up card in
 [`a1-certification-path.md`](a1-certification-path.md#follow-up-card-certifier-changes).
+
+The current A1 selection assembler is `a1-selection-assembly.v2` (#13664).
+It uses the same v4 certification contract. The rules version changes the
+build ID, so certification requires newly frozen v2 evidence.
 
 **Subject.** One frozen output of `word_card_assembly build` on a reviewed
 `atlas-a1-selection.v1` file (`word_card_assembly.py:439-450,2077`). Today's
@@ -164,7 +168,7 @@ the assertions with their `missing` flags.
 **Approval and export.** The steward admits the prerequisites and the exact
 `frozen` mapping in one `approved_batches` entry keyed by the build ID, as in
 version 3. The ledger's build-ID pattern must also accept
-`a1-selection-assembly.v1@sha256:<64 hex>` (`word_card_certification.py:83,470-480`).
+`a1-selection-assembly.v2@sha256:<64 hex>`.
 The entry's closed `prerequisites` schema is fixed to the v3 names today
 (`word_card_certification.py:478`). For a selection build ID it must instead
 take `frozen`, `heldout_receipt`, `complete_data_receipt`,
@@ -172,7 +176,7 @@ take `frozen`, `heldout_receipt`, `complete_data_receipt`,
 `heldout_authors` and `heldout_freezer`. Otherwise `CertificationAuthority`
 refuses every v4 entry when it loads the ledger
 (`word_card_certification.py:173`).
-The export loader routes `a1-selection-assembly.v1` cards to the batch loader
+The export loader routes `a1-selection-assembly.v2` cards to the batch loader
 and replays the pinned `word-card-certification-receipt.v4`. The card must
 match `receipt["cards"][card_id]`. A held receipt or a withdrawn entry blocks
 the whole build.

@@ -1,7 +1,7 @@
 {
   "schema": "uk-behaviour-freeze/2",
   "status": "PROTOCOL_FROZEN_DATA_UNSEALED",
-  "observed_base_sha": "a15d89a78926643351f273dc1061f4d71401bd84",
+  "observed_base_sha": "339fa8be40fb08fbddbc81461a5d799c70e70edd",
   "protocol": "uk-behaviour/2",
   "scorer": "uk-behaviour-score/2",
   "baseline_authorized_by_this_artifact": false,
@@ -660,7 +660,7 @@
     },
     {
       "path": "docs/evaluations/uk-behaviour-freeze.md",
-      "sha256": "153e45197b9e156b18d18440b082c4854e238b750f0cae4c5aec7717757452fe"
+      "sha256": "719808ea5cfb1941b985e6c07c6b9140a9006ca4063c4adde0beef1f939773f5"
     },
     {
       "path": "docs/projects/ua-eval-harness/V0_2_EVIDENCE_PLAN.md",
@@ -720,7 +720,7 @@
     },
     {
       "path": "scripts/atlas/word_card_assembly.py",
-      "sha256": "01634a2b9391df7aeab6ae84a7beef85a554bc6f8f9aad956f613b10183396b8"
+      "sha256": "af6bbb0426d36e78f744ae745599341908b271833e12eb501938da7416399eb4"
     },
     {
       "path": "scripts/atlas/word_card_contrasts.py",
