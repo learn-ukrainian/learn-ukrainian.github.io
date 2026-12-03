@@ -469,6 +469,8 @@ class _recovery_Transport:
 
 HANDLING = {
     "lu_machinery/api/git_hygiene_router.py": "display-label",
+    # Review admission excludes its own status from the required CI checks.
+    "lu_machinery/dispatcher/checks.py": "ignore",
     "lu_machinery/orchestration/merge_queue_keeper.py": "accept-as-approval",
     "lu_machinery/orchestration/integration_sweep.py": "accept-as-approval",
     "lu_machinery/orchestration/stalled_work.py": "ignore",
