@@ -13,6 +13,7 @@ import pytest
 
 from scripts.atlas import word_card_certification as cert
 from scripts.atlas import word_card_golden_set as gold
+from scripts.atlas import word_card_human_audit as human
 from scripts.projects.open_model_data.word_cards import dataset_projection
 from tests.test_word_card_golden_set import write
 from tests.word_card_certification_fixtures import (
@@ -525,6 +526,15 @@ def test_receipt_cannot_unlock_an_unevaluated_card(packet, monkeypatch):
         cert.load_certified_card_for_export(other)
 
     card, approval, _ = approve_synthetic_range(packet, monkeypatch)
+    human_packet = json.loads(Path(approval["certification_receipt"]["path"]).read_bytes())["human_packet"]
+    audit_input = packet.root / "range-human-packet.json"
+    audit_output = packet.root / "range-human-packet.html"
+    pin = write(audit_input, human_packet)["sha256"]
+    assert human.main(["--packet", str(audit_input), "--sha256", pin, "--output", str(audit_output)]) == 0
+    rendered = audit_output.read_text()
+    assert "Exact receipt and captured source record" in rendered
+    assert "record_key" in rendered and "Unit holds" in rendered
+    assert 'class="decision"' in rendered
     assert card["card_id"] not in {row["card_id"] for row in packet.authority.ledger["approved_reviews"]}
     assert cert.load_certified_card_for_export(card) == card
     release = dataset_projection.create_release([card], release_version="v0.1.0-fixture")
@@ -751,7 +761,7 @@ def _selection_card(selection, index=0):
     return cards[sorted(cards)[index]]
 
 
-def test_selection_build_certifies_end_to_end_and_exports(selection):
+def test_selection_build_certifies_end_to_end_and_exports(selection, tmp_path, capsys):
     """Defect class: a fully evidenced selection build cannot reach CERTIFIED or export (positive control for
     every falsifier below), or its packet quotes something other than the store text each reader compares."""
     held = selection.evaluate()
@@ -764,6 +774,20 @@ def test_selection_build_certifies_end_to_end_and_exports(selection):
         {"reader": "example_span", "text": selection.example, "span": [0, len(selection.example)]}]
     assert all(row["missing"] == [] and row["decision"] == {"extraction": "exact"} for row in rows)
     assert len(held["human_packet"]["heldout"]) == 50
+    rendered = human.render_packet(held["human_packet"])
+    assert "Held-out inspection remains a separate obligation." in rendered
+    assert "<h2>Held-out inspection</h2>" in rendered
+    assert "<mark>A1</mark>" in rendered
+    assert rendered.count('class="decision"') == len(held["human_packet"]["judgment_cards"])
+    unknown = {**held["human_packet"], "schema_version": "unknown"}
+    with pytest.raises(gold.Refusal, match="unsupported_human_packet_version"):
+        human.render_packet(unknown)
+    audit_input = tmp_path / "unknown-human-packet.json"
+    audit_output = tmp_path / "unknown-human-packet.html"
+    pin = write(audit_input, unknown)["sha256"]
+    assert human.main(["--packet", str(audit_input), "--sha256", pin, "--output", str(audit_output)]) == 1
+    assert "Human audit refused: unsupported_human_packet_version" in capsys.readouterr().out
+    assert not audit_output.exists()
     result = selection.certify()
     assert result["holds"] == [] and len(result["cards"]) == 50
     card = _selection_card(selection)
