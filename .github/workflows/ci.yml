@@ -31,6 +31,10 @@ on:
   merge_group:
   workflow_dispatch:
     inputs:
+      playwright_control:
+        description: Run the matched Playwright control with two workers on one runner
+        type: boolean
+        default: false
       secret_scan_mode:
         description: Secret scan coverage (full-history-audit scans all history)
         type: choice
@@ -484,11 +488,10 @@ jobs:
     needs: [hydrate-release-assets]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
-    # Hydrate, the Astro build, unit tests, shard export and the full Playwright
-    # suite. A 2-worker Chromium run of that suite took 16.1 minutes on the
-    # shared host (2026-11-21). The old 25 minute budget covered only
-    # e2e/origin-allowlist.spec.ts.
     timeout-minutes: 60
+    outputs:
+      playwright-required: ${{ steps.scope.outputs.run }}
+      playwright-dist-sha256: ${{ steps.e2e-suite.outputs.dist-sha256 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -595,12 +598,119 @@ jobs:
             --verify
 
       - if: steps.scope.outputs.run == 'true'
-        name: Playwright suite against dist
+        name: List the Playwright test inventory
         working-directory: site
         env:
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/playwright-inventory.json
+        run: ./node_modules/.bin/playwright test --list --workers=2 --forbid-only --reporter=json
+      - if: steps.scope.outputs.run == 'true'
+        name: ${{ inputs.playwright_control && 'Playwright control suite against dist' || 'Package the verified Playwright build' }}
+        id: e2e-suite
+        working-directory: site
+        env:
+          PLAYWRIGHT_CONTROL: ${{ inputs.playwright_control || false }}
           ASTRO_PREVIEW_BACKGROUND: '0'
           PYTHON: ${{ github.workspace }}/.venv/bin/python
-        run: ./node_modules/.bin/playwright test --workers=2 --forbid-only
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          if [[ "$PLAYWRIGHT_CONTROL" == true ]]; then
+            report="$RUNNER_TEMP/playwright-control.json"
+            PLAYWRIGHT_JSON_OUTPUT_FILE="$report" ./node_modules/.bin/playwright test --workers=2 --forbid-only --reporter=github,list,json
+            printf 'artifact=%s\n' "$report" >> "$GITHUB_OUTPUT"
+          else
+            # Fixture builds also read the hydrated src/data tree. Ship the exact
+            # input files from the build instead of regenerating them on every shard.
+            archive="$RUNNER_TEMP/playwright-dist.tar.zst"
+            tar --zstd -cf "$archive" dist src/data
+            digest=$(sha256sum < "$archive")
+            printf 'artifact=%s\ndist-sha256=%s\n' "$archive" "${digest%% *}" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.scope.outputs.run == 'true'
+        name: Publish the Playwright inventory
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: ${{ runner.temp }}/playwright-inventory.json
+          archive: false
+          if-no-files-found: error
+          overwrite: true
+      - if: steps.scope.outputs.run == 'true'
+        name: Publish the Playwright build or control report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: ${{ steps.e2e-suite.outputs.artifact }}
+          archive: false
+          if-no-files-found: error
+          overwrite: true
+
+  playwright-shards:
+    name: Playwright (${{ matrix.shard }}/4)
+    needs: [frontend]
+    if: needs.frontend.outputs.playwright-required == 'true' && !inputs.playwright_control
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Take the verified Playwright build
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: playwright-dist.tar.zst
+          path: ${{ runner.temp }}
+          digest-mismatch: error
+      - name: Verify the tested commit and build contents
+        working-directory: site
+        env:
+          DIST_SHA256: ${{ needs.frontend.outputs.playwright-dist-sha256 }}
+        run: |
+          set -euo pipefail
+          if [[ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]]; then
+            echo '::error::Playwright checkout does not match the tested commit.'
+            exit 1
+          fi
+          archive="$RUNNER_TEMP/playwright-dist.tar.zst"
+          printf '%s  %s\n' "$DIST_SHA256" "$archive" | sha256sum --check --strict
+          tar --zstd -xf "$archive"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: '.nvmrc'
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Python CI environment
+        uses: ./.github/actions/python-ci-env
+        with:
+          hydrate-manifest: 'false'
+      - name: Install site toolchain
+        working-directory: site
+        run: |
+          npm --version
+          npm ci --ignore-scripts --prefer-offline --no-audit --no-fund
+          npm rebuild --ignore-scripts=false
+          git diff --exit-code HEAD -- package-lock.json
+      - name: Verify installed Google Chrome
+        run: /opt/google/chrome/chrome --version
+      - name: Playwright shard against dist
+        working-directory: site
+        env:
+          SHARD: ${{ matrix.shard }}
+          ASTRO_PREVIEW_BACKGROUND: '0'
+          PYTHON: ${{ github.workspace }}/.venv/bin/python
+          PLAYWRIGHT_DIST_SHA256: ${{ needs.frontend.outputs.playwright-dist-sha256 }}
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/playwright-shard-${{ matrix.shard }}.json
+        run: ./node_modules/.bin/playwright test --workers=2 --forbid-only --shard="$SHARD/4" --reporter=github,list,json
+      - if: ${{ !cancelled() }}
+        name: Publish the Playwright shard report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: ${{ runner.temp }}/playwright-shard-${{ matrix.shard }}.json
+          archive: false
+          if-no-files-found: error
+          overwrite: true
 
   # A PR that changes pytest infrastructure runs guards only in pr-affected, so it runs
   # the full pytest shards; the installed gate reads this job's output and requires them.
@@ -1230,7 +1340,7 @@ jobs:
     # always(): a skipped required check would count as passing on GitHub.
     if: always()
     # Every dependency must finish with the result required by its event tier.
-    needs: [queue-metadata-scan, secret-scan, hydrate-release-assets, checks, frontend, fleet-security, dependency-audit, pr-affected, pr-invariants, pr-scope, refresh-pytest-durations, pytest, pytest-report]
+    needs: [queue-metadata-scan, secret-scan, hydrate-release-assets, checks, frontend, playwright-shards, fleet-security, dependency-audit, pr-affected, pr-invariants, pr-scope, refresh-pytest-durations, pytest, pytest-report]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -1311,6 +1421,7 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           NEEDS_JSON: ${{ toJSON(needs) }}
+          PLAYWRIGHT_CONTROL: ${{ inputs.playwright_control || false }}
           PYTHON_BIN: ${{ steps.setup-python-gate.outputs.python-path }}
           LU_PRODUCT_ROOT: ${{ github.workspace }}
           LEARN_UKRAINIAN_PRIMARY_REPO_ROOT: ${{ github.workspace }}
@@ -1333,11 +1444,104 @@ jobs:
           print(f"pr-invariants: {result}, expected {expected}", file=sys.stderr)
           if result != expected:
               sys.exit(1)
+          shard_result = needs.pop("playwright-shards")['result']
+          frontend = needs["frontend"]
+          if frontend["result"] == "success":
+              required = frontend.get("outputs", {}).get("playwright-required")
+              if required not in {"true", "false"}:
+                  sys.exit("::error::Frontend did not report whether Playwright was required.")
+              control = os.environ["EVENT_NAME"] == "workflow_dispatch" and os.environ["PLAYWRIGHT_CONTROL"] == "true"
+              expected_shards = "success" if required == "true" and not control else "skipped"
+              if shard_result != expected_shards:
+                  sys.exit(f"::error::Playwright shards: {shard_result}, expected {expected_shards}")
           print(json.dumps(needs))
           PY
           )"
           export NEEDS_JSON
           "$PYTHON_BIN" -m lu_machinery.ci.gate
+      - if: needs.frontend.outputs.playwright-required == 'true'
+        name: Take the full Playwright inventory
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: playwright-inventory.json
+          path: ${{ runner.temp }}/e2e-suite
+      - if: needs.frontend.outputs.playwright-required == 'true'
+        name: Take the Playwright results
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: ${{ inputs.playwright_control && 'playwright-control.json' || 'playwright-shard-*.json' }}
+          path: ${{ runner.temp }}/e2e-suite
+          merge-multiple: true
+      - if: needs.frontend.outputs.playwright-required == 'true'
+        name: Verify the Playwright identity union and outcomes
+        env:
+          PLAYWRIGHT_CONTROL: ${{ inputs.playwright_control || false }}
+          PLAYWRIGHT_DIST_SHA256: ${{ needs.frontend.outputs.playwright-dist-sha256 }}
+          PYTHON_BIN: ${{ steps.setup-python-gate.outputs.python-path }}
+        run: |
+          "$PYTHON_BIN" - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          def identities(suite, titles=()):
+              for spec in suite.get("specs", []):
+                  for test in spec["tests"]:
+                      yield (test["projectName"], spec["file"], *titles, spec["title"]), test
+              for child in suite.get("suites", []):
+                  yield from identities(child, (*titles, child["title"]))
+
+          def read_tests(path, dist_sha256=None):
+              if not path.is_file():
+                  raise SystemExit(f"::error::Missing Playwright report: {path.name}")
+              report = json.loads(path.read_text(encoding="utf-8"))
+              metadata = report["config"]["metadata"]
+              if metadata.get("testedCommit") != os.environ["GITHUB_SHA"] or metadata.get("distSha256") != dist_sha256:
+                  raise SystemExit(f"::error::Playwright commit or build digest mismatch in {path.name}")
+              if report["errors"]:
+                  raise SystemExit(f"::error::{path.name} contains Playwright errors")
+              tests = {}
+              for suite in report["suites"]:
+                  for identity, test in identities(suite):
+                      if identity in tests:
+                          raise SystemExit(f"::error::Repeated Playwright identity in {path.name}: {identity!r}")
+                      tests[identity] = test
+              if not tests:
+                  raise SystemExit(f"::error::Empty Playwright report: {path.name}")
+              return tests
+
+          root = Path(os.environ["RUNNER_TEMP"]) / "e2e-suite"
+          listed = read_tests(root / "playwright-inventory.json")
+          expected = {identity: {"passed": "expected", "skipped": "skipped"}[test["expectedStatus"]]
+                      for identity, test in listed.items()}
+          control = os.environ["PLAYWRIGHT_CONTROL"] == "true"
+          digest = None if control else os.environ["PLAYWRIGHT_DIST_SHA256"]
+          reports = ["playwright-control.json"] if control else [f"playwright-shard-{shard}.json" for shard in range(1, 5)]
+          observed = {}
+          for name in reports:
+              tests = read_tests(root / name, digest)
+              overlap = observed.keys() & tests.keys()
+              if overlap:
+                  raise SystemExit(f"::error::Overlapping Playwright identities in {name}: {sorted(overlap)!r}")
+              for identity, test in tests.items():
+                  status = test["status"]
+                  if status not in {"expected", "skipped"} or (
+                      status == "expected" and [result["status"] for result in test["results"]] != ["passed"]
+                  ):
+                      raise SystemExit(f"::error::Playwright test did not pass cleanly in {name}: {identity!r} ({status})")
+                  observed[identity] = status
+          missing = expected.keys() - observed.keys()
+          extra = observed.keys() - expected.keys()
+          changed = [identity for identity in expected.keys() & observed.keys() if expected[identity] != observed[identity]]
+          if missing or extra or changed:
+              raise SystemExit(f"::error::Playwright inventory mismatch: missing={sorted(missing)!r}, "
+                               f"extra={sorted(extra)!r}, outcome changes={sorted(changed)!r}")
+          skips = sum(status == "skipped" for status in observed.values())
+          summary = f"Playwright: {len(observed)} identities, {len(observed) - skips} passed, {skips} skipped."
+          print(summary)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as file:
+              print(summary, file=file)
+          PY
       # Hash-pinned wheels from uv.lock, as in the machinery attribution runbook.
       - name: Install the locked attribution parser
         if: github.event_name == 'pull_request' || github.event_name == 'merge_group'

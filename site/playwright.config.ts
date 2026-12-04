@@ -13,6 +13,10 @@ export default defineConfig({
     timeout: 10_000,
   },
   reporter: process.env.CI ? [['github'], ['list']] : 'list',
+  metadata: {
+    testedCommit: process.env.GITHUB_SHA,
+    distSha256: process.env.PLAYWRIGHT_DIST_SHA256,
+  },
   use: {
     baseURL,
     trace: 'retain-on-failure',
