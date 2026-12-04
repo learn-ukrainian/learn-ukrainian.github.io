@@ -89,6 +89,7 @@ from scripts.build.fresh.regeneration import (
 )
 from scripts.build.fresh.writer import strip_markdown_fence
 from scripts.curriculum.evidence import lock
+from scripts.curriculum.evidence import pack as pack_module
 from scripts.curriculum.evidence.tags import to_oracle
 from scripts.curriculum.evidence.word_records import printed
 from scripts.curriculum.learner_state import codes as learner_codes
@@ -1004,6 +1005,30 @@ def _structural_activity_error(activity: dict[str, Any], typ: str, records: dict
     return None
 
 
+def check_image_files(lesson: dict[str, Any], pack: dict[str, Any], repo_root: Path) -> dict[str, Any] | None:
+    """Re-verify every picture the lesson cites against its locked digest; return a failure row or None.
+
+    Preflight runs this check before a writer call, but a build of a saved draft skips preflight, and
+    a committed picture can change without changing any hashed build input (#13687). The cited set is
+    preflight's: each step's evidence, explains and ref.
+    """
+    images = {i["id"]: i for i in pack.get("images") or [] if isinstance(i, dict) and "id" in i}
+    for step in lesson.get("steps") or []:
+        cited = [*(step.get("evidence") or []), *(step.get("explains") or [])]
+        if step.get("ref"):
+            cited.append(step["ref"])
+        for rid in dict.fromkeys(cited):
+            if not str(rid).startswith("I-"):
+                continue
+            if rid not in images:
+                return failure(4, f"image record {rid} missing from pack images", "pack", code="image_not_found", step=step.get("id"), token=rid)
+            try:
+                pack_module.image_file_digest(images[rid], repo_root=repo_root)
+            except ValueError as exc:
+                return failure(4, str(exc), "pack", code="image_file_unverified", step=step.get("id"), token=rid)
+    return None
+
+
 def check_4_activities(
     draft: dict[str, Any],
     lesson: dict[str, Any],
@@ -1027,9 +1052,13 @@ def check_4_activities(
             if block.get("kind") == "image" and block.get("target_record"):
                 # The row claims to show one word, so every picture in it must depict that word (#13687).
                 target = block["target_record"]
+                # A missing record is the pack's; a present record that does not depict the
+                # writer's chosen target is the writer's, so the draft can be regenerated.
                 for ref in block.get("refs") or []:
-                    if target not in (images.get(ref) or {}).get("depicts", []):
-                        return failure(4, "image_target_not_depicted", "pack", code="image_target_not_depicted", step=step.get("id"), token=ref), {}
+                    if ref not in images:
+                        return failure(4, "image_not_found", "pack", code="image_not_found", step=step.get("id"), token=ref), {}
+                    if target not in images[ref].get("depicts", []):
+                        return failure(4, "image_target_not_depicted", "writer", code="image_target_not_depicted", step=step.get("id"), token=ref), {}
             if block.get("kind") == "video" and block.get("target_record"):
                 ref = block.get("ref")
                 if ref not in {v.get("evidence") for v in lesson.get("videos") or []}:
@@ -1634,6 +1663,8 @@ def run_lesson(
     row, form_options = check_4_activities(draft, lesson, words, pack, level=level)
     if row["status"] == "failed":
         return finish(row)
+    if (image_failure := check_image_files(lesson, pack, repo_root)) is not None:
+        return finish(image_failure)
     if level == "a1":
         row["details"] = {"draft_report": draft_report(plan, [draft])}
     rows.append(row)

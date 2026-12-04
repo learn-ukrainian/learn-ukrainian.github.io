@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import os
 import subprocess
@@ -1195,6 +1196,28 @@ def _image_fixture(refs, *, planned, target=None):
     return draft, plan, pack, words
 
 
+def test_run_lesson_refuses_changed_image_file(tmp_path, monkeypatch):
+    """Defect class: a saved-draft build renders a picture whose committed bytes no longer match its locked record (#13687).
+
+    A build of a saved draft skips writer preflight, and replacing a committed picture changes no
+    hashed build input, so the runner itself must re-verify the file before assembly.
+    """
+    draft, plan, pack, words = _image_fixture(["I-1"], planned=["I-1"], target="W-1")
+    picture = tmp_path / pack["images"][0]["file"]
+    picture.parent.mkdir(parents=True)
+    picture.write_bytes(b"locked picture bytes")
+    pack["images"][0]["sha256"] = hashlib.sha256(b"locked picture bytes").hexdigest()
+    assert runner.check_image_files(plan["lessons"][0], pack, tmp_path) is None
+
+    picture.write_bytes(b"replacement picture bytes")
+    report, _state, _seen = _run_contract(tmp_path, monkeypatch, draft, plan, pack, words)
+
+    failed = next(row for row in report["checks"] if row["status"] == "failed")
+    assert (failed["check"], failed["code"], failed["layer"], failed["token"]) == (4, "image_file_unverified", "pack", "I-1")
+    assert "lock_mismatch" in failed["reason"]
+    assert not (tmp_path / "site" / "1.mdx").exists()
+
+
 @pytest.mark.parametrize("target", [None, "W-1"], ids=["no_target", "with_target"])
 def test_check_3_rejects_unplanned_image_ref(target):
     """Defect class: a writer places a picture the plan does not put in that step (#13687 AC-03).
@@ -1225,4 +1248,10 @@ def test_check_4_rejects_image_target_not_depicted(row_refs):
     assert runner.check_4_activities(draft, lesson, words, pack, level="a1")[0]["status"] == "passed"
     pack["images"][-1]["depicts"] = ["W-9"]
     result, _ = runner.check_4_activities(draft, lesson, words, pack, level="a1")
-    assert (result["status"], result["code"], result["token"]) == ("failed", "image_target_not_depicted", row_refs[-1])
+    # A present record that does not depict the writer's chosen target is the writer's to regenerate.
+    assert (result["status"], result["code"], result["token"], result["layer"]) == (
+        "failed",
+        "image_target_not_depicted",
+        row_refs[-1],
+        "writer",
+    )
