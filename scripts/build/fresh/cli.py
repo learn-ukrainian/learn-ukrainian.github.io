@@ -324,6 +324,7 @@ def _build_parser() -> argparse.ArgumentParser:
             "Outputs:\n"
             "  Prints a JSON gate report; writes lesson-<n>.gates.yaml and other lesson state files under evidence/<level>/_state/<slug>/.\n"
             "  --output-dir reads the draft saved by write and runs checks 1–11 once, storing the results in scratch.\n"
+            "  Scratch check 11 reports MDX compilation and island checks for that page only.\n"
             "  --module also refuses completion (exit 1, stderr) when module-verdict.yaml already exists and\n"
             "  disagrees with a fresh recomputation (scripts.review.fixloop.module_verdict_problems): the gate\n"
             "  that keeps a stale APPROVE from reaching the content PR (#8774 r5).\n\n"

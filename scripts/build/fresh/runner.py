@@ -1830,24 +1830,34 @@ def run_lesson(
         assembled.artifacts["provenance"] = rendered.artifacts["provenance"]
     rows.append(_pass(9))
     rows.append({"check": 10, "status": "not_checked", "reason": "grammar_checker_undecided"})
-    (repo_root / "batch_state" / "verify_shippable").mkdir(parents=True, exist_ok=True)
+    if publish_manifest:
+        (repo_root / "batch_state" / "verify_shippable").mkdir(parents=True, exist_ok=True)
+    lesson_scope = {"through_lesson": n} if publish_manifest else {"only_lesson": n}
     try:
         rendered_check = render_check(
-            level, slug, astro_build=True, module_dir=site_dir, plan_path=plans_dir / f"{slug}.yaml", through_lesson=n
+            level,
+            slug,
+            astro_build=publish_manifest,
+            module_dir=site_dir,
+            plan_path=plans_dir / f"{slug}.yaml",
+            **lesson_scope,
         )
     except (OSError, subprocess.TimeoutExpired) as err:
         return finish(failure(11, f"verify_shippable_environment_error: {err}", "harness"))
     except Exception as err:
         return finish(failure(11, f"verify_shippable_error: {err}", "engine"))
+    render_details = {"verify_shippable": rendered_check.artifacts.get("verify_shippable", {})}
+    if not publish_manifest:
+        render_details["render_scope"] = "page_compilation_and_island_checks"
     if not rendered_check.passed:
         row = failure(
             11,
             rendered_check.reason or "verify_shippable_failed",
             "harness" if rendered_check.layer == "harness" else "engine",
         )
-        row["details"] = {"verify_shippable": rendered_check.artifacts.get("verify_shippable", {})}
+        row["details"] = render_details
         return finish(row)
-    rows.append(_pass(11, {"verify_shippable": rendered_check.artifacts.get("verify_shippable", {})}))
+    rows.append(_pass(11, render_details))
     gate = finish()
     if not publish_manifest:
         return gate

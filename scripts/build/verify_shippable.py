@@ -174,8 +174,10 @@ def _site_mdx_path(level: str, slug: str) -> Path:
     return SITE_DOCS / level / f"{slug}.mdx"
 
 
-def _fresh_lesson_checks(module_dir: Path, plan_path: Path, through_lesson: int | None = None) -> list[dict]:
-    """Require planned pages and four tabs, optionally through a planned number."""
+def _fresh_lesson_checks(
+    module_dir: Path, plan_path: Path, through_lesson: int | None = None, *, only_lesson: int | None = None,
+) -> list[dict]:
+    """Require planned pages and four tabs in the selected lesson scope."""
     from scripts.curriculum.validate.loader import PlanError, load_plan
 
     try:
@@ -192,19 +194,21 @@ def _fresh_lesson_checks(module_dir: Path, plan_path: Path, through_lesson: int 
         return [{"step": "fresh_lessons", "passed": False, "reason": "invalid_lesson_plan", "detail": str(exc)}]
 
     planned_count = len(ids)
-    if through_lesson is not None:
-        if type(through_lesson) is not int or through_lesson not in ids:
+    target = only_lesson if only_lesson is not None else through_lesson
+    if target is not None:
+        if type(target) is not int or target not in ids:
+            scope = "only_lesson" if only_lesson is not None else "through_lesson"
             return [
                 {
                     "step": "fresh_lessons",
                     "passed": False,
                     "reason": "invalid_lesson_scope",
-                    "through_lesson": through_lesson,
+                    scope: target,
                     "planned_lesson_ids": ids,
-                    "detail": f"through lesson {through_lesson} is not a planned lesson number; ids {ids}",
+                    "detail": f"{scope.replace('_', ' ')} {target} is not a planned lesson number; ids {ids}",
                 }
             ]
-        ids = [n for n in ids if n <= through_lesson]
+        ids = [target] if only_lesson is not None else [n for n in ids if n <= target]
 
     missing = [n for n in ids if not (module_dir / f"{n}.mdx").is_file()]
     steps = [
@@ -341,8 +345,9 @@ def verify(
     astro_build: bool = False,
     fresh: bool = False,
     through_lesson: int | None = None,
+    only_lesson: int | None = None,
 ) -> dict:
-    """Run the shippability predicate. Returns a structured report dict."""
+    """Run the shippability predicate or check one fresh scratch page."""
     # Import lazily — linear_pipeline pulls in a heavy graph.
     from scripts.build.linear_pipeline import (
         assemble_mdx,
@@ -358,6 +363,17 @@ def verify(
 
     def add(name: str, passed: bool | None, detail: str) -> None:
         steps.append({"step": name, "passed": passed, "detail": detail})
+
+    if only_lesson is not None and (not fresh or through_lesson is not None or astro_build):
+        steps.append(
+            {
+                "step": "inputs",
+                "passed": False,
+                "reason": "invalid_lesson_scope",
+                "detail": "only_lesson requires fresh=True and page compilation without a through-lesson or Astro build",
+            }
+        )
+        return _finalize(level, slug, steps)
 
     if through_lesson is not None and not fresh:
         steps.append(
@@ -379,14 +395,14 @@ def verify(
         return _finalize(level, slug, steps)
 
     if fresh:
-        steps.extend(_fresh_lesson_checks(module_dir, plan_path, through_lesson))
-        if through_lesson is not None:
+        steps.extend(_fresh_lesson_checks(module_dir, plan_path, through_lesson, only_lesson=only_lesson))
+        if through_lesson is not None or only_lesson is not None:
             if steps[0].get("reason") in {"invalid_lesson_scope", "invalid_lesson_plan"}:
                 return _finalize(level, slug, steps)
             mdx_files = [
                 module_dir / f"{n}.mdx" for n in steps[0]["required_lesson_ids"] if (module_dir / f"{n}.mdx").is_file()
             ]
-            if (module_dir / "index.mdx").is_file():
+            if only_lesson is None and (module_dir / "index.mdx").is_file():
                 mdx_files.append(module_dir / "index.mdx")
         else:
             mdx_files = sorted(module_dir.glob("*.mdx"))
