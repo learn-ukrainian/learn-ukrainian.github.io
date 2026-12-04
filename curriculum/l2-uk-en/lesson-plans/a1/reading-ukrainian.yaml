@@ -3,7 +3,7 @@ module: reading-ukrainian
 level: a1
 sequence: 5
 slug: reading-ukrainian
-version: '24.0'
+version: '25.0'
 title: Алфавіт
 subtitle: Useful labels, complete letter acquisition and handwritten recognition
 focus: Complete the alphabet through useful labels and short exchanges. Decode new combinations of
@@ -61,6 +61,7 @@ changelog:
 - '23.0 (2026-12-02): Record the sound change in English for the plan changelog.'
 - '24.0 (2026-12-02): Defer W-188 until its stress is reviewed. Introduce the printed
   journalist label and surname reply after teaching their last new letters.'
+- '25.0 (2026-12-04): Give an unscored worked fallback for the consonant check and key the country-label task to visible letters.'
 arc_ref:
   level: a1
   position: 5
@@ -186,12 +187,11 @@ lessons:
   - id: a1
     type: image-to-letter
     placement: inline
-    focus: Listen to the isolated publisher recordings V-402 and V-409 and choose Ґ or Г without
-      visible word-spelling cues. Then match pictures of the three practised display objects whose
-      labels contain Г, Ж or Ш (coat of arms, beetle and soup) to their target
-      letters Г, Ж or Ш, and read the flag label («прапор») and the trident label («тризуб») by
-      their pictures. Give a sound cue and the correct glyph in feedback using T-406 and the
-      publisher models.
+    focus: Listen to the two modelled publisher recordings V-402 and V-409 and choose Ґ or Г without a
+      visible word-spelling cue. Without playback, skip scoring that choice and show the worked print
+      contrast from s1. In either route, match the coat-of-arms, beetle and soup pictures to the target
+      letters Г, Ж or Ш, and read the pictured flag and trident labels. Give the sound cue and correct
+      glyph in feedback using T-406 and the publisher models.
     targets:
     - W-189
     - W-194
@@ -382,7 +382,7 @@ lessons:
   - id: a2
     type: match-up
     placement: workbook
-    focus: Match a highlighted spelling in a worked word to its sound cue. Compare the single Ч
+    focus: Match a highlighted spelling in a worked word to its printed sound cue. Compare the single Ч
       or Ш sound with the two sounds represented by Щ, then match the separate display labels
       to pictures. Give a sound or meaning explanation for every pair.
     targets:
@@ -516,9 +516,9 @@ lessons:
   - id: a1
     type: image-to-letter
     placement: inline
-    focus: Select Ц and Ф at their positions in the pictured country label and locate Ф in the
-      incidental alphabet word. Give the corresponding sound for each selection using V-407
-      and V-408 or the printed cues. Point out the joined digraphs in the worked words before
+    focus: Select Ц and Ф in the printed country label and locate Ф in the printed incidental alphabet
+      word. Score the visual selections only. After checking them, give each sound with the taught
+      printed cue or replay V-407 and V-408. Point out the joined digraphs in the worked words before
       starting the workbook contrast.
     targets:
     - W-217

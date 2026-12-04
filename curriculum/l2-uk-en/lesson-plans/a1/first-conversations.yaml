@@ -3,7 +3,7 @@ module: first-conversations
 level: a1
 sequence: 6
 slug: first-conversations
-version: '14.0'
+version: '15.0'
 title: Дуже приємно!
 subtitle: Purposeful first conversations and appropriate endings
 focus: Sustain a scaffolded 4-6-turn conversation with greetings, Добраніч, personal data, family and
@@ -52,6 +52,7 @@ changelog:
 - '13.0 (2026-12-02): Use the familiar family-photo route while the word-store stress for W-188 is pending.'
 - '14.0 (2026-12-02): Score the recorded pitch peak, distinguish neutral and casual farewells,
   and reuse W-193 in the belongings exchange.'
+- '15.0 (2026-12-04): Present a worked unscored route for the vowel listening sort when playback is unavailable.'
 arc_ref:
   level: a1
   position: 6
@@ -124,9 +125,10 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Compare the stressed «е» in «день» with the unstressed «е» in «сестра». Hear both occurrences
-      of «и» in «дитина» and point to the second as the stronger beat. Pair the source recordings with marked
-      print, then explain the vowel tendencies from T-501 while keeping Ukrainian spelling unchanged.
+    teach: Play V-503 and V-504 to compare the stressed «е» in «день» with the unstressed «е» in
+      «сестра». Play V-505 and point to the second «и» in «дитина» as the stronger beat. Pair the
+      recordings with marked print, then explain the vowel tendencies from T-501 while keeping
+      Ukrainian spelling unchanged.
       Play the familiar formal name question (V-506). Replay it with a simple line that follows
       the speaker's high point near the beginning and the lower pitch at the end. Include the small
       final lift in the worked line. Present the line as a guide to this recording.
@@ -215,16 +217,15 @@ lessons:
   - id: a1
     type: group-sort
     placement: inline
-    focus: Listen to V-503 through V-505 and V-507 (or use the T-501 stress cues if playback is
-      unavailable) and sort highlighted non-final vowel occurrences into clear stressed vowels
-      versus approximated unstressed vowels (T-501), combining the worked items—stressed «е» in
-      «день», unstressed «е» in «сестра», unstressed first «и» and stressed second «и» in
-      «дитина»—with the unstressed first «е» in «мене» (V-507, W-296) as listening transfer. Avoid
-      word endings per T-501 so syllable count does not give away the key. Use verified print stress
-      cues for a separate text application with «привіт» (W-074) and «студент» (W-226). Explain
-      each vowel's pronunciation tendency in the key while keeping
-      spelling unchanged. After the check, hear the name question and rehearse a reply opening
-      from the model card. Rehearse the exchange from the same card if playback is unavailable.
+    focus: Play V-503 through V-505 and V-507 with unmarked print and the target vowels highlighted.
+      Sort the highlighted non-final vowels by what the learner hears, clear stressed vowels or
+      approximated unstressed vowels from T-501. Use the worked stressed «е» in «день», unstressed «е»
+      in «сестра», and the first and second «и» in «дитина». Then use the first «е» in «мене» (V-507,
+      W-296) as listening transfer. Avoid word endings. Replay each cue with its stress mark and
+      explain the pronunciation tendency while keeping spelling unchanged. Without playback, show the
+      marked examples as an unscored preview. Keep the separate text application with the verified
+      stress cues for «привіт» (W-074) and «студент» (W-226). Rehearse a reply opening from the model
+      card in either route.
     targets:
     - W-076
     - W-206
@@ -265,8 +266,16 @@ lessons:
   videos:
   - evidence: V-501
     use: Listen for familiar greetings, then practise a first meeting with the worked dialogue.
+  - evidence: V-503
+    use: Model the stressed vowel before the listening sort.
+  - evidence: V-504
+    use: Model the unstressed first vowel before the listening sort.
+  - evidence: V-505
+    use: Model the contrast between the two vowels in the child label before the listening sort.
   - evidence: V-506
     use: Model the formal name question's pitch movement and replay it for the listening quiz.
+  - evidence: V-507
+    use: Model the reply opening and use its first vowel as the transfer item in the listening sort.
   practice:
     vocabulary: core
     stress:

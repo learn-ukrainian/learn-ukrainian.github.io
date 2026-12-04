@@ -3,7 +3,7 @@ module: checkpoint-first-contact
 level: a1
 sequence: 7
 slug: checkpoint-first-contact
-version: '7.0'
+version: '8.0'
 title: First contact checkpoint
 subtitle: First-contact checkpoint with acquired language
 focus: Complete an integrated first-contact task with previously introduced language. Adult or teen situations
@@ -31,6 +31,7 @@ changelog:
   and recycle W-306 in s1/a1 and s2 so position 6 closing wishes stay active in the checkpoint
   (F-2).'
 - '7.0 (2026-12-02): Use previously introduced vocabulary for the printed occupation cue.'
+- '8.0 (2026-12-04): Score profile and stress review from taught print cues and use recordings for unscored replay.'
 arc_ref:
   level: a1
   position: 7
@@ -208,12 +209,14 @@ lessons:
   - id: a2
     type: quiz
     placement: workbook
-    focus: Use separate keyed questions with two to four options each. Pair the opening in V-603 with
-      a printed name and occupation cue and select the correct course profile. Choose the caption for the supplied
-      family photo. Use the real example name in T-604 to identify the capital and the corresponding
-      small letter from T-603. Match marked Ш in the example surname and Ч in the evening greeting
-      to the distinct sounds from position 5. Play V-604 and ask which syllable carries the beat in
-      the word for evening, using the verified stress of W-200. Give a short explanation for each key.
+    focus: Use separate keyed questions with two to four options each. Read a printed introduction with
+      a name and occupation and select the corresponding course profile. Choose the caption for the
+      supplied family photo. Use the real example name in T-604 to identify the capital and the
+      corresponding small letter from T-603. Match marked Ш in the example surname and Ч in the evening
+      greeting to the taught print sound cues from position 5. Show the word for evening with its
+      verified W-200 stress mark and match the marked beat to its syllable number. Give a short
+      explanation for each key. If playback is available, replay V-603 and V-604 after the print check
+      as unscored models of the reply opening and evening greeting.
     targets:
     - W-091
     - W-093
@@ -235,6 +238,12 @@ lessons:
   videos:
   - evidence: V-601
     use: Revisit a first meeting as an optional warm-up before the checkpoint.
+  - evidence: V-602
+    use: Optional rehearsal model for the name question in s2.
+  - evidence: V-603
+    use: Optional rehearsal model for the reply opening after the print check.
+  - evidence: V-604
+    use: Optional rehearsal model for the evening greeting after the print check.
   practice:
     vocabulary: core
     stress: []

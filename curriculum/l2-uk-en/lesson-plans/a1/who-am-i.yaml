@@ -3,7 +3,7 @@ module: who-am-i
 level: a1
 sequence: 3
 slug: who-am-i
-version: '16.0'
+version: '17.0'
 title: Мене звати...
 subtitle: Names, occupations, origin, syllables and consonant contrasts
 focus: Introduce yourself and ask about identity in an adult or teen first meeting. Use English support
@@ -52,6 +52,7 @@ changelog:
 - '15.0 (2026-12-02): Give each recap listener an appropriate greeting and state the courtesy deferral.'
 - '16.0 (2026-12-02): Keep the printed name question in reception, use the same paired occupations
   for all scored profiles, and recycle the yes and no replies in the badge check.'
+- '17.0 (2026-12-04): Model both consonant cues by ear, give an unscored playback fallback, and score country stress from marked print.'
 arc_ref:
   level: a1
   position: 3
@@ -284,8 +285,8 @@ lessons:
       fixed opening. Pair it with the modelled surname from T-213. Let the learner say the whole
       reply. Keep the opening by ear and out of the vocabulary tab and deck until Щ is acquired.
       Use T-201 to show the two tongue positions. Compare the hard initial Н modelled in V-217
-      with the final soft Н in день. Use T-207 to show that ь marks
-      the preceding consonant's softness and has no separate sound. Match З, У, Х, ь and Г to
+      with the final soft Н in день, using V-213. Replay both clips with the matching diagrams. Use
+      T-207 to show that ь marks the preceding consonant's softness and has no separate sound. Match З, У, Х, ь and Г to
       their printed cues. Offer the publisher recordings as optional pronunciation help.
     introduces:
       letters: *id004
@@ -399,10 +400,10 @@ lessons:
   - id: a3
     type: quiz
     placement: inline
-    focus: Use the two mouth-position diagrams based on T-201 to compare the hard opening Н in V-217
-      with the soft final Н of день in V-213. Select the diagram that matches the final consonant,
-      then select the glyph that marks it in print. Explain in feedback which consonant is soft
-      and why ь adds no sound. Say both cues.
+    focus: Replay the worked hard opening Н in V-217 and soft final Н of день in V-213. Choose the
+      T-201 diagram that matches the final consonant, then choose the glyph that marks it in print. In
+      feedback, point to the soft consonant and explain why ь adds no sound. Without playback, show the
+      two worked diagrams and the printed cue without scoring.
     targets:
     - W-076
     learner_reads: []
@@ -489,8 +490,8 @@ lessons:
       Offer the doctor and student roles for every profile, using the taught forms in W-245/W-246
       and W-226/W-227. Reuse the T-209 occupation reply with the selected label and the acquired
       first-person opening. Play V-219 through V-222 as examples of other occupation labels with
-      pictures and English labels. Use V-223 separately for listening recognition. Keep these
-      five recordings out of printed vocabulary and deck entries.
+      pictures and English labels. Give V-223 its own worked picture and English meaning before
+      the listening check. Keep these five recordings out of printed vocabulary and deck entries.
     introduces:
       letters: *id007
       grammar: &id008
@@ -557,9 +558,9 @@ lessons:
   - id: a2
     type: quiz
     placement: workbook
-    focus: Pick the complete reply that fits the course profile. In a separate item, use English
-      syllable numbers to choose the stressed beat in the country form from each reply. Show the
-      verified stress on the printed form in feedback. Say the selected reply aloud.
+    focus: Pick the complete printed reply that fits the course profile. In a separate print item, give
+      the country form with its verified stress mark visible. Match the marked beat to its syllable
+      number. Point to the printed mark in feedback, then invite the learner to say the selected reply.
     targets:
     - W-196
     - W-195

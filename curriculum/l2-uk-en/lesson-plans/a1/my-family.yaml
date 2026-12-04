@@ -3,7 +3,7 @@ module: my-family
 level: a1
 sequence: 4
 slug: my-family
-version: '12.0'
+version: '13.0'
 title: родина
 subtitle: Family photo captions, five new letters, the apostrophe and the b/p sound pair
 focus: Introduce people in a chosen family photo or equivalent using supported possessive phrases.
@@ -43,6 +43,7 @@ changelog:
   and ground the romantic noun cues in their attested meaning.'
 - '12.0 (2026-12-02): Use five stress-verified words in the opening-sound sort and preserve the
   child and spouse tasks while the two romantic nouns await exact-form stress verification.'
+- '13.0 (2026-12-04): Bind the animal-label check to its recordings and make print cues explicit for the sound sorts.'
 arc_ref:
   level: a1
   position: 4
@@ -412,10 +413,10 @@ lessons:
   - id: a3
     type: quiz
     placement: workbook
-    focus: Match each of the two T-307 sound examples to its joined or separate diagram. Explain
-      in feedback what the apostrophe changes before Ю. Then show the letters of the family word as
-      tiles with the apostrophe misplaced. Select the repair, assemble the word in its correct order,
-      and check the gap against the split pronunciation diagram.
+    focus: Match the two printed T-307 examples to the joined or separate diagram using the worked
+      print cues. Explain what the apostrophe changes before Ю. Then show the letters of the family
+      word as tiles with the apostrophe misplaced. Select the repair, assemble the word in its correct
+      order, and check the gap against the split pronunciation diagram.
     targets:
     - W-138
     learner_reads:
@@ -632,10 +633,10 @@ lessons:
   - id: a3
     type: group-sort
     placement: workbook
-    focus: Sort the opening sounds of «брат», «бабуся», «привіт», «дідусь» and «тато»
-      by voice or noise alone. Shuffle the words and give the opening sound, group and reason for
-      each answer. Use T-305 to review throat vibration and the Д/Т pair from position 3. Finish by
-      tapping the strongest beat in two family words and comparing with the stress-marked models.
+    focus: Sort the printed cards «брат», «бабуся», «привіт», «дідусь» and «тато» by the voice cue
+      of their first letter. Use the T-305 throat-vibration reference and the worked Д/Т pair from
+      position 3. Shuffle the cards and give the opening sound, group and reason for each answer.
+      Finish with an unscored rehearsal using the two stress-marked family word models.
     targets:
     - W-206
     - W-239
@@ -773,10 +774,11 @@ lessons:
   - id: a3
     type: quiz
     placement: inline
-    focus: Play one original recording from V-311 or V-312. Choose its matching English meaning
-      from the two labels, with the photo used for context. Give the matching meaning after the
-      choice and replay the recorded words. Vary the order of the recordings and the choices.
-      Keep the two Ukrainian labels out of the printed options.
+    focus: Play one original recording from V-311 or V-312. Choose its matching English meaning from
+      the two labels, with the photo used for context. Give the matching meaning after the choice and
+      replay the recorded words. Vary the order of the recordings and the choices. Keep the two
+      Ukrainian labels out of the printed options. Without playback, show both English meanings with
+      the worked photo as an unscored preview.
     targets:
     - W-318
     - W-319
