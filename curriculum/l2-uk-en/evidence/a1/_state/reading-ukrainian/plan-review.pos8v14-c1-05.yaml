@@ -1,0 +1,52 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-pos8v14-c1-05
+  attempt_id: pos8v14-c1-05
+  manifest_sha256: 195071b6234815a36a88ee54212d7ab7774e83d6af697c7ad70664cfa289c007
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "58ce27059cb381965a6befd90cba9fe02ef149c00e5dbd1f807308c4cd2c2671"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing:
+  - F-1
+  sizing: clean
+  inventory: clean
+  activities: clean
+  evidence_fit: clean
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 3
+    step: s1
+    quote: show both letters in the fixed country
+  dimension: evidence_gap
+  severity: MINOR
+  claim: 'Lesson 3 introduces Ц with only one printed word, «Франція» (T-409). The
+    lesson''s inline check and its ДЗ–Ц voice sort both depend on that one word. Ц
+    does not appear in print again until «українець» in lesson 4. A newly acquired
+    letter therefore gets one decoding instance in its own lesson, which is thin practice
+    after the small theory step (R-27). Ф gets two words (Франція, алфавіт). The pack
+    holds no other Ц word for this lesson, and two textbook searches found no sourced
+    Ц page to bind. The fix is a pack-builder task: add a sourced, decodable everyday
+    Ц word or label so lesson 3 can practise the letter. This also touches the activities
+    check, because the a2 sort has a single Ц target.'
+  unsupported_by_source:
+    searches:
+    - receipt: rr-de2f7c3e86492d7380bc
+      outcome: hits_but_no_support
+    - receipt: rr-0b3cbcec8a0e74d2a2b7
+      outcome: hits_but_no_support
+  could_be_a_gate: yes — count the printed learner_reads and core words in each introducing
+    lesson that contain each newly introduced letter, and flag any letter with fewer
+    than two

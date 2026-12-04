@@ -1,0 +1,107 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-pos8v14-c1-06
+  attempt_id: pos8v14-c1-06
+  manifest_sha256: d8b6d5667488986d986bbc3bafe503ba7831a826d7458142f5c2376f8cc96fe1
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "e0bf966be130e4db6c3de0cf95c7a46fa566e6af58a445841097913e84ecd690"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing:
+  - F-1
+  sizing: clean
+  inventory:
+  - F-2
+  - F-3
+  activities: clean
+  evidence_fit:
+  - F-4
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 2
+    step: s1
+    quote: good-day formulas as whole chunks
+  dimension: learner_fit
+  severity: MINOR
+  claim: 'L2 s1 first presents «Гарного дня!» (W-306) only as one of the "good-day
+    formulas". It does not tell the writer that this is a parting wish and never a
+    greeting. Only L3 frames it as a daytime wish, and L3 a1 places it next to «Добрий
+    день!». The corpus explicitly lists the parallel genitive greeting «Доброго дня…»
+    as a non-normative greeting form (7-klas Avramenko s0010, search_text rr-a343c9bf73c94a8cf8fa).
+    An A1 learner who meets «Гарного дня!» unframed in L2 can easily carry the genitive
+    pattern into greetings. Fix in the plan: in L2 s1, introduce W-306 as a closing
+    wish that contrasts with the greeting «Добрий день!». This also touches the activities
+    check (L2 a1 column grouping).'
+  evidence:
+    receipt: rr-a343c9bf73c94a8cf8fa
+  expected: «Доброго дня, шановна редакціє!»
+  could_be_a_gate: 'no'
+- id: F-2
+  status: active
+  locations:
+  - lesson: 3
+    step: s1
+    quote: thanks (W-292) and an appropriate
+  dimension: learner_fit
+  severity: MINOR
+  claim: 'Every lesson pairs replies with «Дякую!» (W-292), and L3 builds a courtesy
+    sequence. Yet the position-2 courtesy core «Будь ласка!» (W-291), the standard
+    reply to «Дякую!» (ULP S2 L54, search_text rr-a343c9bf73c94a8cf8fa), is recycled
+    in no lesson''s list. Plan-validate likewise lists W-291 among the 45 unrecycled
+    earlier records. The same report also lists other personal-data items that this
+    personal-data module could naturally bring back: W-297 «Моє прізвище...» and W-096
+    «так». This leaves the thanks–reply turn pair, which the 4–6-turn exchange needs,
+    unpractised before the checkpoint at position 7.'
+  evidence:
+    receipt: rr-a343c9bf73c94a8cf8fa
+  expected: Будь ласка (You are welcome)!
+  could_be_a_gate: 'no'
+- id: F-3
+  status: active
+  locations:
+  - lesson: 1
+    quote: як
+  dimension: engine_or_gate
+  severity: MINOR
+  claim: 'Word record W-279 binds its CEFR level to PULS row 25 (як, B1, частка).
+    The plan, however, teaches the interrogative adverb (forms: adv:pron:int:rel),
+    and PULS row 26 rates that sense A1. Plan-validate''s note "core_cefr_above_module
+    … як (W-279) is B1" is therefore a word-store sense-binding error, not a real
+    level problem. The word store should rebind W-279 to the adverb row. Learner content
+    is unaffected.'
+  evidence:
+    receipt: rr-aa92cc855f31893c0516
+  expected: як (A1, прислівник)
+  could_be_a_gate: yes — check that a word record's CEFR row part of speech matches
+    the part of speech of its VESUM forms tags
+- id: F-4
+  status: active
+  locations:
+  - lesson: 3
+    step: s1
+    quote: Use the familiar courtesy sequence
+  dimension: evidence_use
+  severity: MINOR
+  claim: L3 s1 cites T-502 for a courtesy sequence "including W-292 thanks and W-293
+    apology". The cited chunk (6-klas Avramenko s0007) organises its etiquette formulas
+    under greeting, introduction and help only. Its greeting list holds greetings
+    and farewells, with no thanks or apology formula. T-502 supports the time-of-day
+    greetings and closings, but not the thanks/apology part of the sequence. The writer
+    would be citing a quote for something it does not say. Cite a source that covers
+    thanks and apology, or limit the T-502 citation to greetings and farewells.
+  evidence:
+    receipt: rr-22717cdf5ca8df9d1f3e
+  expected: вітання знайомство допомога
+  could_be_a_gate: 'no'
