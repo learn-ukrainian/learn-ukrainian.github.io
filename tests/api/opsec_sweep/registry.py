@@ -149,10 +149,11 @@ class ExactReadOutcome:
     Unlike ``EXERCISED_READ_5XX_REASONS`` (which opens the generic documented
     allowance, 500 included), an exact outcome accepts nothing else, so an
     unhandled failure on the route's typed error path fails the sweep.
+    ``detail`` is ``None`` only for a bodiless status such as 204.
     """
 
     status: int
-    detail: Mapping[str, str]
+    detail: Mapping[str, str] | None
     reason: str
 
 
@@ -163,6 +164,13 @@ EXACT_READ_OUTCOMES: dict[str, ExactReadOutcome] = {
         # root; the global handler replaces the message, so no path escapes.
         detail={"code": "CalledProcessError", "message": "request rejected"},
         reason="isolated fixture root is not a Git repository, so the locator returns its typed 503",
+    ),
+    # lu-machinery 0.1.97 (machinery #2097) answers a browser's own favicon probe with a bodiless
+    # 204; the route is schema-hidden, so it documents no status of its own.
+    "GET /favicon.ico": ExactReadOutcome(
+        status=204,
+        detail=None,
+        reason="pages declare an inline icon, so the browser's favicon probe gets an empty 204",
     ),
 }
 

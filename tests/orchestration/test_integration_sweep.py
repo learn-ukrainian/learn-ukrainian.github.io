@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import inspect
 import json
 from datetime import UTC, datetime
 from pathlib import Path
@@ -15,6 +16,16 @@ from lu_machinery.review.record_cf_verdict import build_comment
 SHA = "a" * 40
 OTHER = "b" * 40
 START = "2026-09-23T12:00:00.000001+00:00"
+PRODUCT_REPOSITORY = "learn-ukrainian/learn-ukrainian.github.io"
+# lu-machinery 0.1.97 (machinery #2104) classifies learner content per repository and treats a
+# missing repository as Ukrainian content (fail closed); 0.1.96 has no ``repository`` parameter.
+# These tests classify this product's own paths, so they name this repository whenever the
+# installed classifier accepts one. Drop the probe once the pin reaches 0.1.97.
+PRODUCT_CLASSIFIER_KWARGS = (
+    {"repository": PRODUCT_REPOSITORY}
+    if "repository" in inspect.signature(sweep.changes_learner_content).parameters
+    else {}
+)
 
 
 @pytest.fixture(autouse=True)
@@ -183,7 +194,7 @@ def test_learner_content_needs_its_ukrainian_seats_without_a_ukrainian_verdict(r
         with pytest.raises(ValueError, match=state):
             sweep.pr_file_paths(rows)
         return
-    content = sweep.changes_learner_content(sweep.pr_file_paths(rows))
+    content = sweep.changes_learner_content(sweep.pr_file_paths(rows), **PRODUCT_CLASSIFIER_KWARGS)
     comments = [comment(), gemini_seat()] if seated else [comment()]
     verdict = sweep.lookup_verdict(comments, SHA, "fleet", learner_content=content)
     assert verdict.state == state
@@ -206,8 +217,8 @@ def test_learner_content_needs_its_ukrainian_seats_without_a_ukrainian_verdict(r
 )
 def test_metadata_only_manifests_do_not_change_learner_content(paths, learner_content):
     """Metadata-only manifests avoid language review; payloads and lookalikes still require it."""
-    assert sweep.changes_learner_content(paths) is learner_content
-    assert sweep.requires_ukrainian_behavior_receipt(paths) is learner_content
+    assert sweep.changes_learner_content(paths, **PRODUCT_CLASSIFIER_KWARGS) is learner_content
+    assert sweep.requires_ukrainian_behavior_receipt(paths, **PRODUCT_CLASSIFIER_KWARGS) is learner_content
 
 
 def pr(**updates):
