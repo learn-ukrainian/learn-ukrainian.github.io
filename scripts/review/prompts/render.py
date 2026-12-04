@@ -599,7 +599,7 @@ def render(
     else:
         raise RenderError(f"invalid manifest source: {type(manifest_source)}")
 
-    refusals = pin_refusals(manifest_doc, root)
+    refusals = pin_refusals(manifest_doc, root, review_access=review_access)
     if refusals:
         raise PinIneligibleError(refusals)
     sources = template_sources(p_dir)

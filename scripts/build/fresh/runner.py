@@ -76,7 +76,7 @@ from scripts.build.fresh.draft_schema import validate_draft
 from scripts.build.fresh.listening import choice_error as listening_choice_error
 from scripts.build.fresh.listening import model_target as listening_model_target
 from scripts.build.fresh.manifest import unlink_current, write_manifest, write_manifest_error
-from scripts.build.fresh.path_guard import checked_existing_path, public_diagnostic
+from scripts.build.fresh.path_guard import canary_state_dir, checked_existing_path, public_diagnostic
 from scripts.build.fresh.regeneration import (
     invalidate_lesson_resolution,
     load_ledger,
@@ -1513,6 +1513,9 @@ def run_lesson(
     from scripts.curriculum.evidence.sources import Sources
     from scripts.curriculum.resolver.stream import load_allowlist
 
+    canary = None if publish_manifest else canary_state_dir(repo_root.resolve(), level, slug, state_dir)
+    if canary and (canary.resolve() != canary or site_dir != canary / "site" or site_dir.resolve() != site_dir):
+        raise ValueError("canary_path_invalid: use the draft directory and its own site subdirectory")
     state_dir.mkdir(parents=True, exist_ok=True)
     unlink_current(state_dir, n)
     rows: list[dict[str, Any]] = []
@@ -1859,7 +1862,7 @@ def run_lesson(
         return finish(row)
     rows.append(_pass(11, render_details))
     gate = finish()
-    if not publish_manifest:
+    if not publish_manifest and canary is None:
         return gate
     try:
         manifest, digest = write_manifest(
@@ -1896,7 +1899,8 @@ def run_lesson(
             "reason": reason,
             "manifest_sha256": None,
         }
-    draft_path = state_dir / f"lesson-{n}.draft.yaml"
-    success_inputs = {**ledger_inputs, "draft_sha256": hashlib.sha256(draft_path.read_bytes()).hexdigest()}
-    record_success(ledger_path, slug, n, success_inputs)
-    return {**gate, "passed_through": 12, "manifest_sha256": digest, "manifest": manifest}
+    if publish_manifest:
+        draft_path = state_dir / f"lesson-{n}.draft.yaml"
+        success_inputs = {**ledger_inputs, "draft_sha256": hashlib.sha256(draft_path.read_bytes()).hexdigest()}
+        record_success(ledger_path, slug, n, success_inputs)
+    return {**gate, "passed_through": 12 if publish_manifest else 11, "manifest_sha256": digest, "manifest": manifest}

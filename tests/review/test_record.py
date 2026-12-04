@@ -348,6 +348,83 @@ def test_an_accepted_return_writes_the_saved_return_the_verdict_file_and_one_row
     assert len(world.db_rows("findings")) == 2
 
 
+def test_scratch_manifest_keeps_the_digest_and_review_artifacts_out_of_canonical_state(world: World) -> None:
+    from scripts.review.prompts.eligibility import pin_refusals
+
+    canary = world.state_dir / "canary/a1-16/d01"
+    site = canary / "site"
+    site.mkdir(parents=True)
+    shutil.copyfile(world.page_dir / "1.mdx", site / "1.mdx")
+    for name in ("lesson-1.provenance.yaml", "lesson-1.gates.yaml"):
+        shutil.copyfile(world.state_dir / name, canary / name)
+    canonical_digest = world.state_dir / "digest-upto-1.yaml"
+    canonical_digest.write_bytes(b"existing canonical digest\n")
+
+    doc, sha = _write(LEVEL, SLUG, 1, canary, world.plan_dir, world.evidence_dir, site, world.root)
+
+    manifest = canary / "lesson-1.manifest.yaml"
+    assert hashlib.sha256(manifest.read_bytes()).hexdigest() == sha
+    assert (canary / "lesson-1.manifest.sha256").read_text().strip() == sha
+    assert doc["module_digest"]["path"] == (canary / "digest-upto-1.yaml").relative_to(world.root).as_posix()
+    assert lock.check(canary / "digest-upto-1.yaml")
+    assert not pin_refusals(doc, world.root, review_access="isolated")
+    assert pin_refusals(doc, world.root, review_access="full")
+    assert canonical_digest.read_bytes() == b"existing canonical digest\n"
+
+
+def test_canary_verdict_recording_keeps_the_return_verdict_and_database_local(world: World, monkeypatch) -> None:
+    canary = world.state_dir / "canary/a1-16/d01"
+    site = canary / "site"
+    site.mkdir(parents=True)
+    page = site / "1.mdx"
+    shutil.copyfile(world.page_dir / "1.mdx", page)
+    (canary / "lesson-1.writer.yaml").write_text("model: gemini-4-neon-high\n", encoding="utf-8")
+    doc = yaml.safe_load(world.manifest(1).read_bytes())
+    doc["inputs"]["lesson"]["path"] = page.relative_to(world.root).as_posix()
+    for pin in (
+        doc["inputs"]["learner_state"], doc["inputs"]["provenance"], doc["inputs"]["gate_report"],
+        doc["module_digest"],
+    ):
+        source = world.root / pin["path"]
+        target = canary / source.name
+        shutil.copyfile(source, target)
+        pin["path"] = target.relative_to(world.root).as_posix()
+    manifest = canary / "lesson-1.manifest.yaml"
+    content = lock.yaml_bytes(doc)
+    digest = hashlib.sha256(content).hexdigest()
+    manifest.write_bytes(content)
+    (canary / "lesson-1.manifest.sha256").write_text(f"{digest}\n", encoding="ascii")
+    made = world.make_return(1, manifest=digest)
+    monkeypatch.setattr(findings_db, "db_path", lambda *args: world.db)
+    world.verdict_file(1).write_bytes(b"existing canonical verdict\n")
+
+    kwargs: dict[str, Any] = {
+        "manifest_path": manifest,
+        "document_path": world.expanded(1),
+        "ledger_path": made["ledger"],
+        "task_id": "review-claude",
+        "repo_root": world.root,
+        "tasks_dir": world.tasks_dir,
+    }
+    outcome = record.record_return(made["review"], **kwargs)
+
+    assert outcome.accepted and outcome.verdict == "APPROVE"
+    assert world.verdict_file(1).read_bytes() == b"existing canonical verdict\n"
+    saved = canary / f"lesson-1.review.{made['attempt_id']}.yaml"
+    assert (world.root / outcome.saved_return) == saved
+    assert saved.read_bytes() == made["review"].read_bytes()
+    verdict = canary / "lesson-1.verdict.yaml"
+    assert (world.root / outcome.verdict_file) == verdict
+    assert yaml.safe_load(verdict.read_bytes())["manifest_sha256"] == digest
+    assert not world.db.exists()
+    [attempt] = _rows(canary / "review-findings.sqlite", "attempts")
+    assert attempt["writer_family"] == "google"
+    verdict.unlink()
+    replay = record.record_return(made["review"], **kwargs)
+    assert replay.replay and verdict.is_file()
+    assert world.verdict_file(1).read_bytes() == b"existing canonical verdict\n"
+
+
 @pytest.mark.parametrize(
     ("findings", "missing", "recorded"),
     [

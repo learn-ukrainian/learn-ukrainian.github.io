@@ -63,7 +63,16 @@ def checked_existing_path(repo_root: Path, path: Path, allowed_root: str | Path)
     return checked_path(repo_root, relative, allowed_root)
 
 
-def checked_scratch_path(repo_root: Path, path: Path) -> Path:
+def canary_state_dir(repo_root: Path, level: str, slug: str, directory: Path) -> Path | None:
+    """Recognize the expected repository-relative shape for one anonymized draft."""
+    base = repo_root / "curriculum/l2-uk-en/evidence" / level / "_state" / slug / "canary"
+    if not directory.is_relative_to(base):
+        return None
+    labels = directory.relative_to(base).parts
+    return directory if len(labels) == 2 and all(SLUG_RE.fullmatch(label) for label in labels) else None
+
+
+def checked_scratch_path(repo_root: Path, path: Path, *, canary_dir: Path | None = None) -> Path:
     """Keep explicit canary inputs and outputs in the task's scratch directory."""
     scratch = Path(os.environ.get("LU_TASK_SCRATCH", ""))
     if not scratch.is_absolute() or not scratch.is_dir():
@@ -72,6 +81,9 @@ def checked_scratch_path(repo_root: Path, path: Path) -> Path:
     resolved = path.resolve()
     if not resolved.is_relative_to(root):
         raise ValueError("path_outside_scratch: canary files must be inside LU_TASK_SCRATCH")
-    if resolved.is_relative_to(repo_root) and not resolved.is_relative_to(repo_root / "batch_state"):
-        raise ValueError("scratch_path_invalid: use a path outside the checkout or under batch_state")
+    if canary_dir is not None:
+        if not path.is_relative_to(canary_dir) or resolved != path:
+            raise ValueError("canary_path_invalid: use the draft directory and its own site subdirectory")
+    elif resolved.is_relative_to(repo_root) and not resolved.is_relative_to(repo_root / "batch_state"):
+        raise ValueError("scratch_path_invalid: use a path outside the checkout, under batch_state, or a canary draft")
     return resolved

@@ -93,6 +93,7 @@ class _Module:
     slug: str
     lesson: int | None
     attempt: str | None
+    canary: str | None = None
 
     @property
     def state(self) -> str:
@@ -110,6 +111,14 @@ class _Module:
     def pages(self) -> str:
         return f"site/src/content/docs/{re.escape(self.level)}/{re.escape(self.slug)}"
 
+    @property
+    def attempt_state(self) -> str:
+        return re.escape(self.canary) if self.canary else self.state
+
+    @property
+    def attempt_pages(self) -> str:
+        return f"{self.attempt_state}/site" if self.canary else self.pages
+
 
 # Each location maps to a function giving the full-match regex of the one path it may have.
 _Table = dict[str, Callable[[_Module, dict[str, Any]], str]]
@@ -123,20 +132,20 @@ LESSON_LOCATIONS: _Table = {
     "inputs.pack_lock": lambda m, e: f"{m.evidence}/{re.escape(m.slug)}\\.yaml\\.lock",
     "inputs.words": lambda m, e: f"{m.evidence}/_words\\.yaml",
     "inputs.words_lock": lambda m, e: f"{m.evidence}/_words\\.yaml\\.lock",
-    "inputs.learner_state": lambda m, e: f"{m.state}/lesson-{m.lesson}\\.learner-state\\.yaml",
+    "inputs.learner_state": lambda m, e: f"{m.attempt_state}/lesson-{m.lesson}\\.learner-state\\.yaml",
     "inputs.lessons_lock": lambda m, e: f"{m.state}/lessons\\.lock\\.yaml",
-    "inputs.lesson": lambda m, e: f"{m.pages}/{m.lesson}\\.mdx",
-    "inputs.provenance": lambda m, e: f"{m.state}/lesson-{m.lesson}\\.provenance\\.yaml",
+    "inputs.lesson": lambda m, e: f"{m.attempt_pages}/{m.lesson}\\.mdx",
+    "inputs.provenance": lambda m, e: f"{m.attempt_state}/lesson-{m.lesson}\\.provenance\\.yaml",
     # No ``inputs.activity_data[]`` entry on purpose: the engine emits no data imports today (activity data
     # is inline component props), so any such pin is refused (``pin_activity_data_unsupported``). When the
     # engine does emit them, add a positive per-module location rule here (see
     # ``scripts/generate_mdx/core.py:781-822`` and ``_activity_imports`` in ``scripts/build/fresh/manifest.py``).
-    "inputs.gate_report": lambda m, e: f"{m.state}/lesson-{m.lesson}\\.gates\\.yaml",
+    "inputs.gate_report": lambda m, e: f"{m.attempt_state}/lesson-{m.lesson}\\.gates\\.yaml",
     "inputs.style_card": lambda m, e: (
         f"docs/style-cards/{BAND_CARD_MAP.get(m.level.lower().split('-')[0], 'b1plus')}\\.md"
     ),
     "inputs.decisions": lambda m, e: f"{m.plans}/_decisions\\.yaml",
-    "module_digest": lambda m, e: f"{m.state}/digest-upto-{m.lesson}\\.yaml",
+    "module_digest": lambda m, e: f"{m.attempt_state}/digest-upto-{m.lesson}\\.yaml",
     "upstream_lessons[]": lambda m, e: f"{m.pages}/{re.escape(str(e.get('n')))}\\.mdx",
     "diff": lambda m, e: f"{m.state}/lesson-{m.lesson}\\.diff\\.{re.escape(str(m.attempt))}\\.[0-9a-f]{{16}}\\.patch",
     "previous_attempt.review": lambda m, e: (
@@ -437,7 +446,7 @@ def activity_data_refusals(manifest: dict[str, Any], repo_root: Path) -> list[Re
     return refusals
 
 
-def pin_refusals(manifest: dict[str, Any], repo_root: Path) -> list[Refusal]:
+def pin_refusals(manifest: dict[str, Any], repo_root: Path, *, review_access: str = "full") -> list[Refusal]:
     """Every pin that may not reach the reviewer, each with its rule's code; empty when all are eligible.
 
     The manifest must match its schema first. The per-pin rules judge the recorded paths against the
@@ -455,8 +464,13 @@ def pin_refusals(manifest: dict[str, Any], repo_root: Path) -> list[Refusal]:
     previous = manifest.get("previous_attempt")
     attempt = previous.get("attempt_id") if isinstance(previous, dict) else None
     lesson = manifest.get("lesson")
+    root = repo_root.resolve()
+    canary_dir = lesson_manifest.canary_manifest_directory(manifest, root)
+    canary = canary_dir.relative_to(root).as_posix() if canary_dir else None
+    if canary and (review_access != "isolated" or previous is not None):
+        return [Refusal(PIN_OUTSIDE_MODULE_PATHS, "manifest", canary, "canary reviews require an isolated first attempt")]
     module = _Module(
-        level, slug, lesson if isinstance(lesson, int) else None, attempt if isinstance(attempt, str) else None
+        level, slug, lesson if isinstance(lesson, int) else None, attempt if isinstance(attempt, str) else None, canary
     )
     refusals: list[Refusal] = []
     for location, entry in pinned_entries(manifest):

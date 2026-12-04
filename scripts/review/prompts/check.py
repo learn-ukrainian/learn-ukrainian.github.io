@@ -561,7 +561,7 @@ def check_prompt(
             return result()
 
     # 1. Pin eligibility: which documents may reach the reviewer (nothing is read yet)
-    errors.extend(str(refusal) for refusal in pin_refusals(manifest_doc, root))
+    errors.extend(str(refusal) for refusal in pin_refusals(manifest_doc, root, review_access=review_access))
     if errors:
         return result()
 
