@@ -4,6 +4,7 @@ import hashlib
 import json
 import shutil
 from pathlib import Path
+from zipfile import ZipFile
 
 import pytest
 import yaml
@@ -266,8 +267,18 @@ PROTECTED_INPUT_SHA256 = {
 
 def test_preserved_original_blobs():
     root = Path(__file__).resolve().parents[2]
-    for relative, digest in PROTECTED_INPUT_SHA256.items():
-        assert hashlib.sha256((root / relative).read_bytes()).hexdigest() == digest, relative
+    snapshot = Path(__file__).parent / "fixtures/retired_plans/reused-slug-evidence.zip"
+    reused_slugs = {"reading-ukrainian", "sounds-letters-and-hello"}
+    snapshot_paths = {
+        relative
+        for relative in PROTECTED_INPUT_SHA256
+        if reused_slugs.intersection(Path(relative).parts) or Path(relative).stem in reused_slugs
+    }
+    with ZipFile(snapshot) as archived:
+        assert sorted(archived.namelist()) == sorted(snapshot_paths)
+        for relative, digest in PROTECTED_INPUT_SHA256.items():
+            original = archived.read(relative) if relative in snapshot_paths else (root / relative).read_bytes()
+            assert hashlib.sha256(original).hexdigest() == digest, relative
 
 
 @pytest.mark.parametrize(

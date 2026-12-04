@@ -1,0 +1,83 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-12-13527-first-conversations-a2"
+  attempt_id: "a1-12-13527-first-conversations-a2"
+  manifest_sha256: "b2dc954d53a2feecdc4180f56ecf42baadb7198da4de5cfe983c126bbf9acd05"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "claude-opus-5-5"
+  harness: "claude-code"
+  family: "anthropic"
+  prompt_sha256: "34e51b2fa52fbc62a17d0f00f43a249c44cb5c2732150e75b0c5ff6cc2ea0ae4"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  # verify_words rr-da8f12e6a8d62ff726f6: 27/27 quoted forms found, marker-free in lesson sense
+  # (день, сестра, дитина, мене, привіт, студент, добраніч, чудово, вишиванка, гарного, дня,
+  # побачення, бувай, добрий, вечір, доброго, ранку, жаль, собі, дякую, добре, дуже, приємно, як, ви, ти, ні)
+  # check_russian_shadow rr-aadbdff835ce19cf8b65 (добраніч), rr-897e549c33aebfa028c4 (чудово),
+  # rr-590192f85623b2eb73ea (вишиванка): matches_russian false
+  # search_heritage rr-95c568755d634a44e83a: Голоскевич 1929 "Добра́ніч, на добра́ніч"
+  # verify_stress rr-d79e4510619d40e80858: мене́ (ULIF я#1)
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  # query_cefr_level rr-25178b1dcc609afc437b: чудово A1; rr-43c46301a185dc26245a: як (adverb) A1
+  inventory:
+    - F-3
+    - F-5
+  activities:
+    - F-1
+    - F-2
+  evidence_fit: clean
+  standard_and_ulp:
+    - F-4
+findings:
+  - id: F-1
+    status: active
+    locations:
+      - { lesson: 1, activity: a1, quote: "second «е» in «мене»" }
+    dimension: activity
+    severity: MINOR
+    claim: "L1 a1 asks the learner to sort only non-final vowels and to avoid word endings per T-501. One of its transfer items breaks that rule. The stressed second «е» in «мене» is the last letter of the word: verify_stress rr-d79e4510619d40e80858 returns мене́, with the stress on the final vowel. The key itself is still right, because a stressed vowel is clear. The problem is that the focus contradicts itself. A writer may either drop the item or keep it under a rule it breaks. And T-501 itself says that word-final vowels behave differently. Fix: keep only the unstressed first «е» of «мене» as a sortable token, or reword the restriction to 'avoiding unstressed word endings'."
+    evidence: { receipt: "rr-d79e4510619d40e80858" }
+    expected: "мене́"
+  - id: F-2
+    status: active
+    locations:
+      - { lesson: 3, activity: a1, quote: "Choose the one fitting evening greeting or farewell" }
+    dimension: activity
+    severity: MINOR
+    claim: "The L3 a1 focus calls all five scenes 'evening'. One of its keys, however, is the daytime wish «Гарного дня!». Separately, «добраніч» is not limited to bedtime. The СУМ-20 citation in search_heritage rr-95c568755d634a44e83a (Стельмах) shows it used as a night-time parting at a door: «Юрію, на добраніч!». So if a writer follows the 'evening' framing and sets the formal «До побачення!» scene or the informal «Бувай!» scene in the evening, «Добраніч!» also fits and the key is no longer unique. The same risk applies to the L3 a2 fill-in blanks. Fix: drop 'evening' from the focus, and state that the neutral-farewell scenes are set in daytime rather than at night."
+    evidence: { receipt: "rr-95c568755d634a44e83a" }
+    expected: "Юрію, на добраніч!"
+  - id: F-3
+    status: active
+    locations:
+      - { lesson: 1, step: "s1", quote: "Model the formal check-in «Як ви?» with W-279 and W-007." }
+    dimension: engine_or_gate
+    severity: MINOR
+    claim: "The word store links W-279 як to PULS row 25. That row is the B1 particle sense. The plan, however, uses the interrogative adverb (forms: adv:pron:int:rel), and PULS lists that sense as A1 in row 26 (query_cefr_level rr-43c46301a185dc26245a). Because of the wrong link, gate M5 raises a false 'core_cefr_above_module' warning. As a pedagogical matter, як is well placed at A1 position 6. Fix: relink W-279 to the A1 adverb row in the word store. The plan itself does not need to change."
+    evidence: { receipt: "rr-43c46301a185dc26245a" }
+    expected: "як (A1, прислівник)"
+  - id: F-4
+    status: active
+    locations:
+      - { field: focus, quote: "Unresolved formula ids remain withheld from teaching and scoring." }
+    dimension: evidence_gap
+    severity: MINOR
+    claim: "Arc r6 §12(c) assigns these formulas to position 6: «Що нового?», «Солодких снів!», «дати п’ять» and «передати привіт». The plan withholds all four as unresolved, and the pack has no records for them. The corpus does contain ULP material framed around «що нового» (search_text rr-102c00db1b634221c279, ulp-5-00-lesson-notes_l0161). This is a gap for the pack builder to close, not something to fix in the plan. Until formula records exist, the arc's status-inquiry inventory for this position is only partly covered, and checkpoint-first-contact (position 7) will inherit the gap."
+    evidence: { receipt: "rr-102c00db1b634221c279" }
+    expected: "Як у мене справи і що нового в Ukrainian Lessons"
+  - id: F-5
+    status: active
+    locations: []
+    scope: { lesson: 2 }
+    dimension: learner_fit
+    severity: MINOR
+    claim: "Several conversational chunks from positions 2–3 appear in no recycled list, even though this module's job is sustained conversation: так (W-096), «Будь ласка!» (W-291), «Вітаю!» (W-295) and «Моє прізвище...» (W-297). L2 pairs «ні» with «на жаль» but never practises the matching «так» reply. «Моє прізвище...» is the personal-data turn that a 4–6-turn first meeting needs, and position 7 is a checkpoint that will test these chunks. так is A1 (query_cefr_level rr-4f137fcd9186c69ef611). Fix: add these items to the L2 phrase table and recycled list, and to the L4 recap list."
+    evidence: { receipt: "rr-4f137fcd9186c69ef611" }
+    expected: "так (A1, частка)"

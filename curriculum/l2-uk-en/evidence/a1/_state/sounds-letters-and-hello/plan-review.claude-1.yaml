@@ -1,0 +1,84 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-14-13527-land-p2
+  attempt_id: claude-1
+  manifest_sha256: cbc59fdd59a565123acb41b01900952b539d5152e983be7ba50e77493d15aabb
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: claude
+  prompt_sha256: "ecab38685c47e1ef2dee4956aa309f1d924318cc3345b6fef70454b79824a813"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities:
+  - F-2
+  - F-3
+  evidence_fit:
+  - F-1
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 4
+    step: s1
+    quote: This instruction supersedes the older three-diagram note in the evidence
+      record.
+  dimension: evidence_use
+  severity: MINOR
+  claim: T-111 is a textbook description of whole-sentence intonation (search_text
+    rr-395a4b640e8d62533e4e, chunk 8-klas-ukrmova-zabolotnyi-2025_s0047). The plan
+    uses it correctly, for an unscored English preview of statement, question and
+    exclamation contours. But the locked pack record's `supports` field still says
+    it grounds "three newly drawn pitch diagrams for the familiar one-word reply".
+    The writer will receive both inputs, and they contradict each other. The plan
+    has to override its own evidence in prose. The pack record should be corrected
+    (pack-builder task) so that it describes the use the plan makes of it.
+  expected: В усному мовленні в кінці розповідного речення тон понижуємо.
+  evidence:
+    receipt: rr-395a4b640e8d62533e4e
+- id: F-2
+  status: active
+  locations:
+  - lesson: 4
+    activity: a3
+    quote: Play V-105, V-107 and V-108 in a new order and ask which beat is strongest
+  dimension: activity
+  severity: MINOR
+  claim: 'The only scored stress task replays exactly the three clips whose beat diagrams
+    were just shown in s1 and a1. The learner can answer from memory of the diagrams,
+    so the task does not test the lesson job, "identify contrasting stress positions
+    in recordings". The module already has lesson-model recordings with source-verified
+    stress on other syllables: V-116 ви́бачте (first of three, verify_stress rr-d79672f8c9eb271bda48)
+    and V-111 віта́ю (second of three, rr-3d171b9c56836d6bd3d9). Including one or
+    two of them would turn recall into transfer without leaving the bound lesson models.'
+  expected: 'вибачте — ok: ви́бачте'
+  evidence:
+    receipt: rr-d79672f8c9eb271bda48
+- id: F-3
+  status: active
+  locations:
+  - lesson: 1
+    activity: a4
+    quote: Replay the worked cues from V-121, V-122 and V-123.
+  dimension: activity
+  severity: MINOR
+  claim: The odd-one-out pool is fixed to the А, І and Я cues, so Я is always the
+    answer, and s2 has just taught that answer explicitly. In practice the activity
+    yields one item and cannot produce varied practice. It would work better folded
+    into the a3 match-up feedback, or replaced with an operation that gives several
+    distinct items, for example finding which acquired letter starts a replayed example.
+    This is a design judgement; no source governs it.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-7d6b4207eb2743d459c1
+      outcome: hits_but_no_support

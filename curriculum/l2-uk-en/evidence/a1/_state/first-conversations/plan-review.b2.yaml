@@ -1,0 +1,111 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: takeover-a1-13527-p6
+  attempt_id: b2
+  manifest_sha256: 6bee7fe49b28993e43f26ca277120f953a00ed7bfee2577bd2e7b662cbc28847
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "973e56c4afdba370baadce339423fc0e3fc3dc0bd3e317dffcdc2dac97bc56b1"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-3
+  - F-4
+  activities:
+  - F-2
+  evidence_fit: clean
+  standard_and_ulp:
+  - F-1
+findings:
+- id: F-1
+  status: active
+  locations: []
+  scope:
+    lesson: 3
+  dimension: evidence_gap
+  severity: MINOR
+  claim: 'Arc r6 (c), an operator decision, assigns «Солодких снів!», «Що нового?»,
+    «дати п''ять» and «передати привіт» to position 6, ahead of checkpoint 7, which
+    introduces nothing. The plan withholds all four as unresolved formulas, so A1
+    never teaches them. For «Солодких снів!» a public textbook chunk exists: search_text
+    rr-2a506e1a0608ab1ccc48 shows 2-klas-ukrmova-bolshakova-2019-2_s0037, which pairs
+    «— На добраніч…» with «— Солодких снів...». That is the same bedtime-farewell
+    context L3 teaches. «Що нового» returns only ULP Season 5 notes (search_text rr-623c19880f49049fdcc7).
+    This is a pack-builder task, not a writer fix: resolve the sweet-dreams formula
+    from the public chunk, and resolve or formally re-home the other three.'
+  evidence:
+    receipt: rr-2a506e1a0608ab1ccc48
+  expected: — Солодких снів...
+  could_be_a_gate: yes — compare arc-assigned formula items for a position against
+    the plan's core and recycled ids and report unowned ones
+- id: F-2
+  status: active
+  locations:
+  - lesson: 2
+    activity: a2
+    quote: Так собі.
+  - lesson: 2
+    activity: a2
+    quote: Добре, дякую!
+  dimension: activity
+  severity: MINOR
+  claim: 'The L2 a2 focus requires uniform punctuation across all options so that
+    formatting gives no cue. The listed options break this: «Так собі.» and «Ні, на
+    жаль.» end with a full stop, and the four positive or courtesy options end with
+    «!». The ending therefore marks exactly the mood contrast the item tests, and
+    the learner can split the options into negative and positive without reading them.
+    The forms themselves are sound (verify_words rr-3e86ca0f9a2bf3c34b83); only the
+    formatting is at fault. Fix: normalise the option punctuation in the plan (for
+    example, all with a full stop) or drop the uniformity instruction and rely on
+    the stated speaker intention.'
+  evidence:
+    receipt: rr-3e86ca0f9a2bf3c34b83
+  could_be_a_gate: yes — check that a quiz's options share terminal punctuation when
+    its focus asks for uniform formatting
+- id: F-3
+  status: active
+  locations: []
+  scope:
+    lesson: 2
+  dimension: learner_fit
+  severity: MINOR
+  claim: The module recycles «ні» (W-062) as the polite negative reply but never recycles
+    «так» (W-096, position 2), the yes reply needed for the same yes/no turns in a
+    4–6-turn exchange. PULS rates the particle A1 (query_cefr_level rr-fe017e3773688401eab5).
+    Two other personal-data chunks from earlier positions, «Моє прізвище...» (W-297)
+    and «У мене є...» (W-301), are also absent, although the arc job names personal
+    data and belongings. Adding W-096 (and W-301 for the belongings turn) to L2's
+    recycled set would make the yes/no and belongings turns natural rather than one-sided.
+  evidence:
+    receipt: rr-fe017e3773688401eab5
+  expected: так (A1, частка)
+  could_be_a_gate: 'no'
+- id: F-4
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: Як ви?
+  dimension: engine_or_gate
+  severity: MINOR
+  claim: 'Gate M5 reports core lemma «як» (W-279) as B1, two bands above the module.
+    The word record''s CEFR row_id 25 is the PULS particle sense. The plan teaches
+    the interrogative adverb (forms adv:pron:int:rel), which PULS rates A1 (query_cefr_level
+    rr-891fe4534de0ad991605: row 25 «як (B1, частка)», row 26 «як (A1, прислівник)»).
+    The M5 warning is a false alarm caused by the word-store sense binding, not a
+    plan defect. Rebind W-279''s CEFR to row 26.'
+  evidence:
+    receipt: rr-891fe4534de0ad991605
+  expected: як (A1, прислівник)
+  could_be_a_gate: yes — require the CEFR row's part of speech to match the word record's
+    form tags

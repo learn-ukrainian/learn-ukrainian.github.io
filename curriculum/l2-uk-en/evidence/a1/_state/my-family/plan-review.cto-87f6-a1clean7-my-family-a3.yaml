@@ -1,0 +1,151 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: cto-87f6-a1clean7-my-family-a3
+  attempt_id: cto-87f6-a1clean7-my-family-a3
+  manifest_sha256: 2367f799bfe09811a806b56d32bf2269fc2096bdffec66e05f1ba8c5de7894b8
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "a3f8eaeef9e8b1633c97e4f56cf155f88c54412b8ac4631d6781523b0cb31043"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing:
+  - F-4
+  sizing: clean
+  inventory:
+  - F-5
+  activities:
+  - F-1
+  - F-2
+  - F-3
+  - F-6
+  evidence_fit: clean
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 2
+    activity: a3
+    quote: Show the acquired letters of the family word as separate tiles.
+  dimension: activity
+  severity: MAJOR
+  claim: 'G-a1-020 teaches that after an apostrophe the consonant stays hard and the
+    iotated letter gives two sounds. The lesson practises this with one word only:
+    an observe step and a one-item gap choice in сім’я. Nothing contrasts separate
+    pronunciation with merged pronunciation, so the learner sees the apostrophe but
+    cannot test the distinction it marks. The lesson''s own source, T-301 (search_text
+    rr-61b7ae31e06535ff1ed7, chunk 5-klas-ukrmova-avramenko-2022_s0133), gives the
+    contrast pair пюре — п’ю. Every letter in that pair (П, Ю, Р, Е) is acquired by
+    lesson 2. The plan could use it as fixed sound examples, as lesson 1 already does
+    with мою and моє. A find-and-fix item (сімя → сім’я) would also give the R-19
+    model that this module lacks so far. Fix this in the plan''s lesson 2 practice.
+    It adds no new core vocabulary.'
+  evidence:
+    receipt: rr-61b7ae31e06535ff1ed7
+  expected: 'Порівняйте пари слів: бюро — б’ю, пюре — п’ю, свято — зв’язок.'
+  could_be_a_gate: 'no'
+- id: F-2
+  status: active
+  locations:
+  - lesson: 2
+    activity: a2
+    quote: Keep the two words for a family
+  dimension: activity
+  severity: MINOR
+  claim: Lesson 2 a2 lists W-205 (родина) as a target, and its focus says to keep
+    the two family words (сім’я and родина, both attested, verify_words rr-7470a09c6dd5fc7a801b)
+    out of the same item. But the options list has сім’я and no родина. The writer
+    therefore cannot build any item keyed to родина, so either the target or the options
+    list is wrong.
+  evidence:
+    receipt: rr-7470a09c6dd5fc7a801b
+  could_be_a_gate: yes — when an activity lists options, every targeted word with
+    a printed form must appear among them
+- id: F-3
+  status: active
+  locations:
+  - lesson: 1
+    activity: a1
+    quote: known affirmative or negative response using its English cue and the matching
+      whole caption.
+  dimension: activity
+  severity: MINOR
+  claim: Lesson 1 a1 asks the learner to choose an affirmative or a negative reply.
+    Step s1 models only the affirmative «Так, моя мама.». The source negative in T-303
+    (search_text rr-718187686e97c8f69ab4, 1-klas-bukvar-zaharijchuk-2025-2_s0099)
+    is «Ні, це не моя мама!». It contains це, which needs Ц (acquired at position
+    5), and не, which is not in this lesson's inventory. The plan should name the
+    negative whole reply in s1, for example a bare «Ні.» followed by the correct caption,
+    so the writer does not have to invent an unmodelled construction.
+  evidence:
+    receipt: rr-718187686e97c8f69ab4
+  expected: — Ні, це не моя мама!
+  could_be_a_gate: 'no'
+- id: F-4
+  status: active
+  locations:
+  - lesson: 1
+    quote: Optional replay of Й before matching the capital and small forms.
+  dimension: plan_defect
+  severity: MINOR
+  claim: The video uses for V-302, V-304 and V-305 point to a task of matching capital
+    and small letter forms. No lesson 1 activity does this, and arc r4 assigns capital/small
+    letters to position 5. A writer following these lines would either refer to a
+    task that does not exist or invent one that teaches later material now. The fix
+    is to reword the uses as optional sound replays. The arc is the authority here
+    and is not a Sources record. A textbook search found no support that would move
+    this task to position 4.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-ccfa9bab9aa926af9a21
+      outcome: hits_but_no_support
+  could_be_a_gate: yes — a video use line that names an activity type or letter task
+    absent from the lesson's activities is flagged
+- id: F-5
+  status: active
+  locations:
+  - lesson: 2
+    step: s1
+    quote: Offer the wife label W-240 in a chosen adult spouse profile.
+  dimension: evidence_gap
+  severity: MINOR
+  claim: 'Arc r6 (a) gives чоловік (husband) to position 4, and r6 (g) asks for adult
+    personal circles that include a partner or spouse. The plan offers only the wife
+    label. A learner introducing a husband or male partner has no caption in the label
+    bank. PULS rates чоловік A1 (query_cefr_level rr-d7cb9ef2271dd319c312). Its letter
+    Ч arrives at position 5, so like дружина it would be an oral-only label. The pack
+    has no record or audio for it, so this is a task for the pack builder: add a sourced
+    oral model for the husband label, then offer it next to W-240.'
+  evidence:
+    receipt: rr-d7cb9ef2271dd319c312
+  expected: чоловік (A1, іменник)
+  could_be_a_gate: 'no'
+- id: F-6
+  status: active
+  locations:
+  - lesson: 4
+    step: s1
+    quote: compare your captions with the visible label bank and point to each person
+      they identify.
+  dimension: plan_defect
+  severity: MINOR
+  claim: 'Overall the recap task is a sound practical recap. The learner chooses the
+    people to introduce, recombines whole possessive chunks, and uses the question
+    and statement contours, all with English criteria. One part is inconsistent: the
+    task''s permitted learner print (learner_reads) lists only «твоя мама» and «моя
+    мама» from T-303 (rr-718187686e97c8f69ab4). Yet the instruction and success criteria
+    depend on a visible label bank of every taught family label, including сім’я with
+    its apostrophe. The plan should list the label bank as permitted print, so the
+    writer neither drops it nor prints words beyond what the task allows.'
+  evidence:
+    receipt: rr-718187686e97c8f69ab4
+  could_be_a_gate: yes — words named in a recap task's success criteria as printed
+    should be within its learner_reads

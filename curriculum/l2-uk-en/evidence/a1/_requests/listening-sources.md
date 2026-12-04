@@ -42,6 +42,20 @@ Every sublesson is included. The final recording table resolves each V ID to its
 | 3 / 7 | s1/a2: all 33 T-012 letter names and glyphs, distinguished from sounds | V-002 for alphabet sounds; T-012 for names in print | Y for sounds. No confirmed complete letter-name recording, U-007. |
 | 3 / 8 | s1/a2: custom story and substantive heard **or printed** options; recall pair and sentence aloud | Printed story/options are permitted; existing sound/greeting records support recall | No recording is asserted for an unwritten custom story. A heard-option implementation would still need a suitable recording; the permitted printed implementation avoids that dependency. |
 
+## Position 2 listening in the clean-start plan
+
+The r6 request and pack bind V-121 through V-132 to the audio behind each acquired letter's Play button in Ukrainian Lessons’ [public alphabet phrasebook](https://www.ukrainianlessons.com/ph-alphabet/). V-133 is a preview from the same source. Each record names its table row, publisher-page digest and MP3 digest. All thirteen MP3s returned HTTP 200 and started playback in a Chromium check on 2026-12-01. The pack uses these direct recordings after three sampled embeds from the publisher’s alphabet guide timed out in the browser check. The consonant clips use the example's first sound. The V-123 example яблуко models Я with the two opening sounds [йа] together. T-110 grounds that cue. The V-126 example дити́на models И in its stressed second syllable. The other vowel clips use the isolated vowel at the start of the clip. T-112 explains why the unstressed initial sound of ене́ргія in V-125 serves as exposure.
+
+V-133 previews the sixth vowel sound. The written letter is acquired in position 3. T-107 grounds the six vowel sounds. T-108 uses the Litvinova textbook table to ground the distinction between speaker and addressee.
+
+V-105 models stress on the second syllable of the peer greeting. V-107 and V-108 contrast it with first-syllable stress. T-104 shows how one utterance can be spoken with different intentions. T-111 describes the falling statement, rising question and rise-fall negative exclamation. Learners trace diagrams of these contours while saying the familiar response ні. The diagrams provide the feedback. V-103 remains optional whole-video exposure for greetings.
+
+V-134 binds the isolated native pronunciation of добре from the Shtooka Project. The [Wikimedia Commons file record](https://commons.wikimedia.org/w/index.php?oldid=1118859417&title=File%3AUk-%D0%B4%D0%BE%D0%B1%D1%80%D0%B5.ogg) credits Галя Раптова and Nicolas Vion and records its [CC BY 3.0 US licence](https://creativecommons.org/licenses/by/3.0/us/). The check-in scene supplies the “well/fine” meaning. Position 2 keeps the Ukrainian response by ear and uses English meaning cues in the text route. Position 6 recycles the response in a longer exchange.
+
+Before all letters of a phrase are taught, the listening model supplies the Ukrainian and the activity gives the meaning and situation in English. The letter, context and copying tasks work with text when playback is unavailable.
+
+For W-294, V-112 supplies the spoken farewell. The lesson gives the meaning “bye” to one familiar person. The ВТС entry for [бувати](https://slovnyk.me/dict/vts/бувати) records the one-person farewell, and Балла’s “so long” entry supports the informal farewell sense. [#13537](https://github.com/learn-ukrainian/learn-ukrainian.github.io/issues/13537) tracks the separate word-store binding correction.
+
 ## Whole-word bindings
 
 `EX-003` copies the complete T-018 word row without shortening it. `EX-004` copies the complete X-002 Г/Ґ row. They bind the source words to store records without adding them to a plan's inventory.

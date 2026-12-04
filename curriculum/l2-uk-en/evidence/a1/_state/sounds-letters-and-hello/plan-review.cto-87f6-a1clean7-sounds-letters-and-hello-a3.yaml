@@ -1,0 +1,89 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: cto-87f6-a1clean7-sounds-letters-and-hello-a3
+  attempt_id: cto-87f6-a1clean7-sounds-letters-and-hello-a3
+  manifest_sha256: ee797e7cba47c121dda63744f82b26e290b0a535b468fe6f87457e4f4557a2e5
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "fc26e0d88f8abf08302b85f494ad89e174ff76622e1ecb3d2d9d5b2c19d2c22d"
+checks:
+  closing_shape: clean
+  title_describes_job:
+  - F-1
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-2
+  activities: clean
+  evidence_fit: clean
+  standard_and_ulp:
+  - F-3
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 4
+    field: title
+    quote: Наголос та інтонація
+  - lesson: 2
+    field: title
+    quote: Голосні на слух
+  dimension: job
+  severity: MINOR
+  claim: Two lesson titles name only the phonetic half of their jobs. Lesson 4 also
+    introduces the module's three core courtesy formulas (W-291, W-292, W-293) in
+    s2, a2 and a4. Lesson 2 also teaches Т, the four time words and the speaker/addressee
+    labels (s2, a2, a3). A learner looking for 'thank you / please / excuse me' would
+    not find it under «Наголос та інтонація». The title words are verified as meaning
+    stress/intonation and vowels by ear (verify_words rr-343dff916ef1b078b836). Retitle
+    or widen each title so it names the lesson's communicative content.
+  evidence:
+    receipt: rr-343dff916ef1b078b836
+  could_be_a_gate: 'no'
+- id: F-2
+  status: active
+  locations:
+  - lesson: 5
+    activity: a3
+    quote: Use evening, daytime, morning
+  dimension: learner_fit
+  severity: MINOR
+  claim: ніч (W-220) is a PULS A1 core noun taught by ear in lesson 2 (query_cefr_level
+    rr-cd1af023fd5df70139b1). After lesson 2 a2, no activity targets it. Lesson 5
+    lists it as recycled and in s1 uses, but a1 and a3 use only morning, evening,
+    daytime and leaving contexts. The recap does not bring it back either. The word
+    is likely to fade before its next use. Add a night-time scene that reuses it without
+    new vocabulary, for example leaving at night, where the learner picks a farewell
+    rather than a time greeting.
+  evidence:
+    receipt: rr-cd1af023fd5df70139b1
+  expected: ніч (A1, іменник)
+  could_be_a_gate: yes — every core lemma introduced in lesson n is targeted by at
+    least one activity in a later lesson of the module or the recap
+- id: F-3
+  status: active
+  locations:
+  - lesson: 1
+    step: s2
+    quote: Use the chart as a reference.
+  dimension: plan_defect
+  severity: MINOR
+  claim: Arc r6 (d) gives position 2 a full alphabet overview with printed and handwritten
+    letter models. It follows OHO Lesson 01, whose overview shows both forms (search_text
+    rr-69694f474d9fb7cf1385, owned-oho-a1-workbook p0015). L1 s2 cites S-103 ('Друковані
+    та писані літери'), but its teach text directs only 'each capital and small shape'
+    and 'the chart'. Nothing tells the writer to show handwritten forms in the overview.
+    State that the reference chart shows the printed and handwritten capital and small
+    forms as overview only. Handwriting recognition and practice still belong to position
+    5.
+  evidence:
+    receipt: rr-69694f474d9fb7cf1385
+  expected: 'Alphabet: printed and handwritten letters'
+  could_be_a_gate: 'no'

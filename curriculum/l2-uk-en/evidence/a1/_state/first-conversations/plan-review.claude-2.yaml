@@ -1,0 +1,107 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-14-13527-land-p6
+  attempt_id: claude-2
+  manifest_sha256: f753a3c348f28b3ae5126777673704f9e38f203313ad30d6114b92f89fd607d1
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "a1b4d281d7969ba32d0ba0d8807ae183e7703cb2423d7fa01268d8c455a7bb83"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-2
+  - F-3
+  activities: clean
+  evidence_fit:
+  - F-1
+  standard_and_ulp:
+  - F-4
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 3
+    step: s1
+    quote: including W-292 thanks and W-293 apology where relevant
+  dimension: evidence_use
+  severity: MINOR
+  claim: 'Lesson 3 s1 tells the writer to use ''the familiar courtesy sequence in
+    T-502'', including thanks (W-292) and an apology (W-293). The T-502 source chunk
+    (search_text, chunk 6-klas-ukrmova-avramenko-2023_s0007) does list greetings,
+    farewells, ''Дуже приємно.'' and ''Як тебе (вас) звати?''. It contains neither
+    дякую nor вибачте. So T-502 does not support the thanks or apology turns it is
+    cited for. The writer would attach a citation to material the quote does not contain.
+    Fix: cite thanks and apology to their own word records or position-2 evidence
+    only, and keep T-502 for the greetings and farewells.'
+  evidence:
+    receipt: rr-118ce1034094de596e99
+  could_be_a_gate: 'no'
+- id: F-2
+  status: active
+  locations:
+  - lesson: 2
+    step: s1
+    quote: polite regret (paired with W-062 «ні» as
+  dimension: learner_fit
+  severity: MINOR
+  claim: The module's job is to combine personal data, family and belongings in conversation.
+    Lesson 2 teaches the regret reply «Ні, на жаль.», but no recycled list in the
+    module includes the acquired possession frame W-301 'У мене є...' (position 4),
+    the yes token W-096 'так' (position 2) or the reply to thanks W-291 'Будь ласка!'
+    (position 2). The validator's earlier_core_not_recycled note lists all three.
+    Without a question like 'У тебе є …?', the L2 a2 quiz has no natural acquired
+    turn that makes «Ні, на жаль.» the only fitting reply. Thanks exchanges also go
+    unanswered. PULS rates the particle так as A1. Recycle W-301, W-096 and W-291
+    in L2 and L4 so the regret and thanks turns have natural partners.
+  evidence:
+    receipt: rr-79457f480c7cc0285d4c
+  expected: так (A1, частка)
+  could_be_a_gate: 'no'
+- id: F-3
+  status: active
+  locations:
+  - lesson: 1
+    quote: adv:pron:int:rel
+  dimension: evidence_gap
+  severity: MINOR
+  claim: Core word W-279 'як' is taught with the form adv:pron:int:rel (interrogative
+    'how' in «Як ви?»). Its word record binds PULS row_id 25, which is the B1 particle
+    sense. PULS rates the adverb sense the plan teaches as A1 (row 26). This mis-binding
+    causes the validator's false core_cefr_above_module (B1) note. Choosing 'як' at
+    this point is right; the word-store CEFR binding should be corrected to the adverb
+    row. This is a pack-builder task.
+  evidence:
+    receipt: rr-aea26952ed1edfa37803
+  expected: як (A1, прислівник)
+  could_be_a_gate: yes — compare the POS of the bound PULS row with the record's VESUM
+    POS and flag a CEFR binding to a different sense
+- id: F-4
+  status: active
+  locations:
+  - field: focus
+    quote: Unresolved formula ids remain withheld from teaching and scoring.
+  dimension: evidence_gap
+  severity: MINOR
+  claim: Accepted arc revision r6 §(a) and §(c) assign 'Що нового?', 'Солодких снів!',
+    'дати п’ять' and 'передати привіт' to position 6, to complete the conversational
+    inventory before checkpoint 7. The plan correctly withholds them because their
+    formula records are unresolved. This review may not demand unsourced content.
+    But nothing in the plan or pack schedules them, so they would leave A1 with no
+    owner. A corpus search for 'Що нового' found it only in an advanced ULP lesson
+    title (ULP lesson 161), not at an A1-matching point. The pack builder must either
+    resolve the four formulas with sources or record their reassignment through the
+    arc process.
+  evidence:
+    receipt: rr-457b0e593d180092e7ca
+  could_be_a_gate: yes — a script could list arc-ledger items owned by a position
+    that appear in no plan inventory and no unresolved-formula register entry

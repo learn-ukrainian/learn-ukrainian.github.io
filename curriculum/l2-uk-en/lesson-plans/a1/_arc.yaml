@@ -2,7 +2,7 @@ arc_schema: 1
 level: a1
 source:
   path: docs/epics/fresh-build-a1-arc.md
-  sha256: 03231e48867ce384f73ccfa02c56885b640279dc350d2c61cddf6afaf0366e3d
+  sha256: 6a228971fde445f8844d8121f57f287d41abcc8ae4094e7e3e22cf62c7e30335
 est_lessons_total: 162
 positions:
 - position: 1
@@ -20,7 +20,7 @@ positions:
   slug: sounds-letters-and-hello
   est_lessons: 5
   job: Greet and take a first spoken turn; connect useful words with letters and supported writing
-  inventory_text: '**12 letters**: А Е И І О М Н В П Р Т Я; stress and intonation from first speech; statement, question and exclamation contours (`:586`, `:596`)'
+  inventory_text: 'Unscored full printed alphabet reference (§13); **12 letters**: А Е И І О М Н В П Р Т Я; hear word stress in recorded speech (`:586`); preview descriptions of statement, question and exclamation contours without scoring (`:596`, §13)'
   phase: A1.1
   skills_text: Li, S, W (supported copying)
   skills:
@@ -48,7 +48,7 @@ positions:
 - position: 3
   slug: who-am-i
   est_lessons: 4
-  job: Introduce yourself and ask identity; common professions and origin phrases
+  job: Introduce yourself and ask identity; common professions and two fixed origin replies (§13)
   inventory_text: '**9 letters**: Д З К Л С У Х ь Г; hard/soft contrast and hardness before [е]; introduce voiced/voiceless base-pair families д–т, з–с, г–х; recycle stress and intonation; syllables (`:588`)'
   phase: A1.1
   skills_text: Li, S, W (`:485`)
@@ -93,7 +93,7 @@ positions:
   slug: reading-ukrainian
   est_lessons: 5
   job: Complete the alphabet through useful labels and short exchanges; decode unfamiliar combinations of taught letters
-  inventory_text: '**7 letters**: Ґ Ж Ч Ш Щ Ц Ф; дж and дз; complete voiced/voiceless base-pair families ґ–к, ж–ш, дж–ч, дз–ц; alphabet order and letter names; capital/small letters and recognising handwritten letters (`:571-572`)'
+  inventory_text: '**7 letters**: Ґ Ж Ч Ш Щ Ц Ф; дж and дз; complete voiced/voiceless base-pair families ґ–к, ж–ш, дж–ч, дз–ц; alphabet order, first letter-name instruction and first modelled handwritten forms (`:571-572`, §13)'
   phase: A1.1
   skills_text: Li, S, R, W (match printed/handwritten capitals and small letters; use capitals in Київ/київський and Україна/українець; complete writing own and other names/surnames; copy familiar labels; `:343-344`, `:362-365`)
   skills:
@@ -119,7 +119,7 @@ positions:
 - position: 6
   slug: first-conversations
   est_lessons: 3
-  job: Sustain a scaffolded 4-6-turn conversation with greetings, Добраніч, personal data, family and belongings; practise stressed/unstressed [е], [и]
+  job: Sustain a scaffolded 4-6-turn conversation with greetings, Добраніч, personal data, family and belongings; practise stressed/unstressed [е], [и] and recognise the pitch movement of a recorded formal question
   inventory_text: null
   phase: A1.1
   skills_text: Li, S, R, W (`:459`, `:239-243`, `:268-270`, `:410-432`, `:578-579`)

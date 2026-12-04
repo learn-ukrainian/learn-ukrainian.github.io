@@ -1,0 +1,72 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-13-13527-cont-02
+  attempt_id: b1
+  manifest_sha256: 1d76e2b644acd2b9c46601cf76bc9d4e1a4703d9fa70182b04b4f3967eb0e634
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "39f7193649f23bd658be65cb544b5bd402120a0a28617f4bf63fb7b85450f0eb"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities: clean
+  evidence_fit:
+  - F-2
+  standard_and_ulp:
+  - F-1
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 4
+    step: s1
+    quote: Use the descriptions as an unscored preview.
+  dimension: evidence_gap
+  severity: MAJOR
+  claim: 'The arc assigns statement, question and exclamation contours to position
+    2, with listening and speaking skills (`:596`, S-102). In this plan, lesson 4
+    s1 is the only place contours appear: a brief English description with no recording,
+    no rehearsal, no activity and no feedback. G-a1-014 is therefore introduced with
+    only half of its point practised. The stress half is drilled in a1 and a3; the
+    contour half is never heard or produced. The catalogue holds a candidate audible
+    source with free audio: ULP 1-35 includes a pronunciation trainer on intonation
+    (search_resources, resource id 348). The pack builder should bind a short contour
+    model suitable for position 2. The plan should then let the learner hear and echo
+    one statement/question contrast on a taught word and get feedback. If no suitable
+    model exists, the plan should say that position 3 owns the first audible contour
+    practice.'
+  evidence:
+    receipt: rr-f3b93b978d34148d2f37
+  expected: ULP 1-35 Question words in Ukrainian + Pronunciation trainer (intonation)
+  could_be_a_gate: 'no'
+- id: F-2
+  status: active
+  locations:
+  - lesson: 4
+    step: s1
+    quote: exclamation examples (T-111)
+  dimension: evidence_use
+  severity: MINOR
+  claim: Lesson 4 s1 tells the writer to describe pitch in "the textbook's statement,
+    question and exclamation examples (T-111)". The T-111 quote in the pack has only
+    the descriptive rule (falling statement, rising question, level-rising or rise-fall
+    exclamation), with no examples. The exclamation examples on that page («Який світ
+    широкий!», «Знущання це!», chunk 8-klas-ukrmova-zabolotnyi-2025_s0047) fall outside
+    the quoted span. T-104's examples cover a statement, a question and an imperative,
+    with no exclamation. A writer who receives only the pack cannot find the examples
+    the step promises. The step should say "descriptions (T-111)", or the pack quote
+    should include the examples.
+  evidence:
+    receipt: rr-d5f62e4b0f0bfa059534
+  expected: В усному мовленні в кінці розповідного речення тон понижуємо.
+  could_be_a_gate: 'no'

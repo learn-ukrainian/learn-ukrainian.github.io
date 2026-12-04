@@ -1,0 +1,49 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1clean5-sounds-letters-and-hello
+  attempt_id: a7
+  manifest_sha256: 74f41730b4946a0d2872871ead07f433a6bc309cf3e0a3c4c96c08dd6c5b9ad0
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "75cfddc2c0ca88c4d343a17e7308e9a766b0c554d36a72b4016416589018403d"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities: clean
+  evidence_fit:
+  - F-01
+  standard_and_ulp: clean
+findings:
+- id: F-01
+  status: active
+  locations:
+  - lesson: 3
+    step: s2
+    quote: as an informal farewell to one person
+  dimension: evidence_gap
+  severity: MINOR
+  claim: 'The plan teaches W-294 (Бувай!) as "bye" said to one person, citing the
+    ВТС entry for бувати. That sense is correct: search_slovnyk_me rr-964419e1f7ed9b3bec9e
+    returns ВТС бувати with "Бувай [здорова] — усталена формула прощання з однією
+    особою" and Балла "бувай здоров!! ... — goodbye!". But the evidence pack has no
+    record of that entry, so the step cannot cite it under R-28. The word-store record
+    W-294 still carries gloss_en "cheers". The generated Словник and practice deck
+    take that sourced gloss, so learners would see "cheers" beside lesson text that
+    says "bye". This is a pack and word-store task: add the ВТС/Балла record and rebind
+    the W-294 gloss. The plan''s teaching sense does not need to change.'
+  expected: Бувай [здорова] — усталена формула прощання з однією особою
+  could_be_a_gate: yes — a script could flag a plan teach field that names a gloss
+    or dictionary entry with no pack record, or whose word-store gloss_en differs
+    from the gloss the plan teaches
+  evidence:
+    receipt: rr-964419e1f7ed9b3bec9e

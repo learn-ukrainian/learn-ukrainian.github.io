@@ -1,0 +1,111 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-10-13527-first-conversations-a2"
+  attempt_id: "a1-10-13527-first-conversations-a2"
+  manifest_sha256: "00413b28fd9164a3e0ac0eb7f5ec415696baa0a66113b601b92213ef46afce7d"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "claude-opus-5-5"
+  harness: "claude-code"
+  family: "anthropic"
+  prompt_sha256: "41a4440d78433029206d96aea8b359439f840075144391b29ebfd454feeb113d"
+checks:
+  # Closing shape: L4 is a separate recap lesson with an approved personalize task, which introduces nothing new.
+  closing_shape: clean
+  title_describes_job: [F-04]
+  # Neither the title nor the subtitle states an inventory quantity. The scope sidecar lists 0 letters, 1 grammar point and 8 core items.
+  title_quantities: clean
+  # verify_words rr-a2f22f6bfb278c79a76b: 24/24 quoted forms found, with no bad/subst/arch markers in the senses used
+  # (чудово adv, приємно adv, добраніч intj, жаль adv:predic/noun, гарного adj, ні part, бувай verb impr).
+  # check_russian_shadow: добраніч rr-fe19297eed8fdbe06e9c, чудово rr-1f0afcd1b0c2bd1dcb71 and приємно rr-98538585d5c466c3cfe3 all returned matches_russian false.
+  quoted_forms: clean
+  # Every L1–L3 chunk is either a recycled position 2–5 core item or introduced in this module. W-075 добрий and W-280 жаль appear only inside formula records W-289 and W-304, not analysed.
+  sequencing: clean
+  # L1 has 4 core items plus one grammar slice, L2 has 3 chunks and L3 has 1 item plus a writing task. Each lesson fits a 45-minute guide, and no lesson is a step of its neighbour.
+  sizing: clean
+  inventory: [F-02, F-05]
+  activities: [F-01]
+  # verify_stress shows дити́на rr-f7b743180845cf7dde7d and сестра́ rr-d33f9498c35bef366bc1.
+  # This places the unstressed е of сестра, the unstressed first и of дитина and the stressed second и where T-501/S-505 describe them, so L1 a1 fits its evidence.
+  evidence_fit: clean
+  standard_and_ulp: [F-03]
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - { lesson: 3, activity: a1, quote: "explain the time-of-day and greeting-versus-farewell reason in the key" }
+    dimension: activity
+    severity: MAJOR
+    claim: >-
+      The L3 a1 quiz offers До побачення!, Бувай! and Гарного дня! as answer options. The focus tells the key to explain only the
+      time-of-day and greeting-versus-farewell reasons. Those two cues cannot separate the three options: all are
+      daytime or general farewells. The only real discriminator between До побачення! and Бувай! is register
+      (formal ви versus informal ти). The cited source T-502 itself lists them side by side as «Бувай (бувайте)! До побачення!».
+      As planned, a scene such as "leaving a colleague in the afternoon" would accept two or three options. The key would
+      then mark a correct formula wrong, and the learner would learn a false restriction. The plan should require each scene to
+      state the recipient's register as well as the time, and the key to name register as a cue. L3 a2 uses the same option bank
+      and the same explanation frame («Explain why the chosen formula matches S-501 and T-502»), so it shares this ambiguity.
+    evidence: { receipt: "rr-3bdcb37d70b0568d1538" }
+    expected: "Бувай (бувайте)! До"
+  - id: F-02
+    status: active
+    locations:
+      - { lesson: 1, quote: "«Як ви?» with W-279 and W-007" }
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      Word record W-279 (як) is bound to PULS row 25, which is the B1 particle sense. The lesson uses the interrogative adverb
+      sense (form tag adv:pron:int:rel, gloss "how"). PULS rates that sense A1 as a separate row. As a result, the validator's
+      core_cefr_above_module note on L1 is spurious, and the word card would show learners the wrong level. Pack-builder task: rebind
+      W-279's CEFR to the adverb row (A1). The plan's choice of як as core is sound.
+    evidence: { receipt: "rr-c3b520e9b151e880a7c0" }
+    expected: "як (A1, прислівник)"
+  - id: F-03
+    status: active
+    locations:
+      - { field: focus, quote: "Unresolved formula ids remain withheld from teaching and scoring." }
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      Arc r6 (a)/(c) assigns these courtesy items to position 6, ahead of the checkpoint at position 7: Що нового?, Солодких снів!,
+      дати п'ять and передати привіт. The plan withholds all of them as unresolved formulas, so the checkpoint inherits the gap.
+      For Солодких снів! the corpus already holds a public, non-private source: Bolshakova's grade-2 textbook
+      (2-klas-ukrmova-bolshakova-2019-2_s0037) pairs «— На добраніч…» with «— Солодких снів...». That is exactly the
+      bedtime-farewell context L3 teaches. Що нового? appears only in the private OHO glossary and in ULP Season 5 notes.
+      Pack-builder task: resolve Солодких снів! from the public chunk. Then either resolve the other three items or record an approved arc
+      deferral, so the item is not silently dropped. No content change is demanded here.
+    evidence: { receipt: "rr-d9a28549e091d3556c2a" }
+    expected: "— Солодких снів..."
+  - id: F-04
+    status: active
+    locations:
+      - { lesson: 3, field: title, quote: "добраніч" }
+    dimension: language
+    sub_dimension: orthography
+    severity: MINOR
+    claim: >-
+      The L3 title is a one-word exclamative formula printed in lowercase («добраніч»). Its sibling titles are capitalised and punctuated
+      («Дуже приємно!», «Так собі.»). Pravopys 2019 §45 capitalises the first word of a sentence, and the lesson's own
+      models print «Добраніч!». The capitalisation also hides the fact that the title is the formula itself. On R-07:
+      the titles of L2 («Так собі.») and L3 each name one chunk rather than their jobs (adapting an exchange to a new interlocutor;
+      choosing a close and writing a message). L1 repeats the module title. These titles under-describe what the lessons do.
+    evidence: { receipt: "rr-bc2f7a6e55fb3190c73c" }
+    expected: "2. Перше слово в реченні:"
+  - id: F-05
+    status: active
+    locations: []
+    scope: { lesson: 3 }
+    dimension: learner_fit
+    severity: MINOR
+    claim: >-
+      L3 is the time-of-day lesson: it contrasts the evening greeting with daytime, general and bedtime farewells. It does not recycle
+      the morning greeting Доброго ранку! (W-288), вечір (W-200) or ніч (W-220). All three were taught at position 2 and are absent from
+      every recycled list in this module. Its own source T-502 lists Доброго ранку! in the same greeting set it cites, so the
+      contrast is incomplete where retrieval would cost nothing. Likewise, no lesson recycles Вибачте! (W-293), although S-504,
+      which the plan cites, names apology alongside greeting, farewell, thanks and wishes. The professions from position 3
+      (W-243, W-245, W-259 and others) would also serve the "personal data" turns better than recycling only студент/студентка. A few of
+      these position 2–3 items should be added to the recycled lists in L1–L3.
+    evidence: { receipt: "rr-3bdcb37d70b0568d1538" }
+    expected: "Привіт! Вітаю! Доброго"

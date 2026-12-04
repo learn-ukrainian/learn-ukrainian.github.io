@@ -1,0 +1,111 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-10-13527-checkpoint-first-contact-a1"
+  attempt_id: "a1-10-13527-checkpoint-first-contact-a1"
+  manifest_sha256: "82948084f1b9898617e5f7f9fdacb4264beefe43510e08c6d5fb87a216c65cc9"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "claude-opus-5-5"
+  harness: "claude-code"
+  family: "anthropic"
+  prompt_sha256: "926b4342976eb1f3aabbd3496825d8401360d6b171321317fd277aa520722200"
+checks:
+  # One checkpoint lesson. Its self-check (a1, a2) is step s1 and the integrated task is the last step, s2.
+  # It introduces nothing (the scope sidecar shows 0 letters, 0 grammar and 0 core words). The rationale justifies
+  # replacing a second exercise set with the task (R-02, D4 as revised by arc section 9).
+  closing_shape: clean
+  # The title and subtitle name a first-contact checkpoint. Each prose field is in one language. The only Ukrainian
+  # quoted in English focus prose is the letters Ш and Ч, which are the items being taught.
+  title_describes_job: clean
+  # The title and subtitle state no inventory quantity.
+  title_quantities: clean
+  # verify_words rr-96144967502a34e5ff98 (status ok): мій adj:m:v_naz:pron:pos, тато noun:anim:m:v_naz, and прізвище, бувай, дякую and звати found with no markers.
+  # verify_words rr-06bee6f43e130e6786d0: Тарас noun:anim:m:v_naz:prop:fname, Шевченко noun:anim:m:v_naz:prop:lname, and вечір, привіт, лікар, інженер, Канада, Аргентина, Ніна and Іван found.
+  # The capitalised "Мій" missed there only because of case; it is attested lowercase in rr-96144967502a34e5ff98.
+  # verify_stress rr-2226b49dc3854451e042: вечір — ok: ве́чір (ULIF). This supports the first-syllable stress item in a2.
+  # check_russian_shadow rr-d5e856138c8778d05857 (прізвище) and rr-dfc297a3436e3fe287e2 (бувай): matches_russian false.
+  quoted_forms: clean
+  # Every letter in the learner print Тарас Шевченко and Мій тато was acquired by position 5 (Ш at 5/1, Ч at 5/2).
+  # All 22 recycled ids are in the base set or in the earlier core set. The origin reply with з + genitive was
+  # practised as a chunk at position 3 (W-195, W-312) and is not analysed here. The lesson orders the self-check
+  # practice before the integrated task.
+  sequencing: clean
+  # Two workbook activities and one integrated task fit a checkpoint of about 45 minutes. It neither crams nor drags.
+  sizing: clean
+  # query_cefr_level rr-7fc522030119e32ccd93 (вечір A1) and rr-091a9e1940d2e1427b95 (прізвище A1). The rest of the word records carry PULS A1 rows.
+  inventory:
+    - F-2
+  activities:
+    - F-1
+    - F-3
+  # search_text rr-5026b753b36bcd8eb54f returns chunk 6-klas-ukrmova-avramenko-2023_s0007 verbatim as T-601:
+  # role-play dialogues of five to six turns with etiquette formulas. It fits the task's role purposes.
+  # T-603 (letter names, capital and small letters), T-604 (the printed name), V-602, V-603 and V-604 (name question,
+  # reply opening and evening greeting audio) each support the point they are cited for.
+  evidence_fit: clean
+  # The checkpoint has no Standard lines. The arc's Li, S, R and W skills are all served: listening through V-602
+  # and V-603, speaking through the meeting, reading through the badge or caption, and writing through the follow-up.
+  # Nothing is taught early.
+  standard_and_ulp: clean
+findings:
+  - id: F-1
+    status: active
+    locations:
+      - lesson: 1
+        step: s2
+        quote: "Use T-601 to give each role a purpose and prepare two worked examples with different listeners."
+    dimension: plan_defect
+    severity: MINOR
+    claim: >-
+      The task's instruction_en is supposed to be the English instruction the learner follows (plan schema section 2c).
+      Here it mixes learner steps ("Play both roles…", "Then write a short follow-up…") with writer directives that
+      cite evidence ids ("Use T-601 to give each role a purpose", "Provide a printed surname example from T-604",
+      "Use T-603 to check the print"). A writer that renders this field as written would show learners pack ids and
+      authoring steps. Because the two audiences are not separated, it is also unclear which worked examples the
+      learner prepares and which the lesson supplies. The writer directives should move to the step's evidence use,
+      and instruction_en should keep only the learner's actions. This also touches the job check. The search is
+      context only: T-601 is the role-play source the directive points to, and no source settles the field's audience.
+    unsupported_by_source:
+      searches:
+        - receipt: "rr-5026b753b36bcd8eb54f"
+          outcome: hits_but_no_support
+    could_be_a_gate: "yes — reject evidence-id patterns (T-/V-/W-NNN) inside task instruction_en"
+  - id: F-2
+    status: active
+    locations:
+      - lesson: 1
+        step: s2
+        quote: "a familiar peer at the course welcome table"
+    dimension: learner_fit
+    severity: MINOR
+    claim: >-
+      The peer branch of the task gets only the formal name question W-298 «Як вас звати?». None of position 6's
+      peer-conversation formulas are recycled: W-238 чудово, W-303 Так собі., W-304 На жаль., W-306 Гарного дня!
+      and W-273 добраніч are all missing (plan-validate note earlier_core_not_recycled). Position 6 is the module just
+      before this one, and its job is the sustained 4–6-turn exchange this checkpoint integrates. Without those
+      formulas, an informal meeting with a peer either reuses formal вас or reduces the register choice to
+      Привіт/Бувай alone. The plan's own role-play source pairs peer introductions with the informal and formal name
+      questions side by side. Recycling W-238, W-303, W-304 and W-306 would give the peer branch a real register and
+      closing choice using only taught inventory.
+    evidence: { receipt: "rr-5026b753b36bcd8eb54f" }
+    expected: "Як тебе (вас) звати?"
+  - id: F-3
+    status: active
+    locations:
+      - lesson: 1
+        activity: a2
+        quote: "Match marked Ш in the example surname and Ч in the evening greeting"
+    dimension: activity
+    severity: MINOR
+    claim: >-
+      The a2 quiz asks the learner to match Ш in the surname Шевченко to its sound. The step's evidence has no audio
+      model for that word: V-602, V-603 and V-604 cover only the name question, the reply opening and «Добрий вечір».
+      Only the Ч item has a sound model the learner can hear. Without audio, the Ш item can only test letter
+      recognition, so it does not check sound discrimination fairly. Either cite an audio model with Ш for this item
+      or recast it as a letter-recognition item. The corpus search found no sound model for the surname.
+    unsupported_by_source:
+      searches:
+        - receipt: "rr-c114c1b41cc5c90abd3a"
+          outcome: hits_but_no_support

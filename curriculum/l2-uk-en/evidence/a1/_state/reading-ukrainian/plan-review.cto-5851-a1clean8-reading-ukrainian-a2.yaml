@@ -1,0 +1,177 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: cto-5851-a1clean8-reading-ukrainian-a2
+  attempt_id: cto-5851-a1clean8-reading-ukrainian-a2
+  manifest_sha256: 4d869fe4ae63810e596ff2c07d9a017380921a00aa9e29ccedfed0a709b6b5f6
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "681fb8542f1baec80704dc8a7783c72ef3ce599b8bb620c351f0d8ecaedda4e9"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing:
+  - F-6
+  inventory:
+  - F-5
+  activities:
+  - F-4
+  - F-7
+  evidence_fit:
+  - F-3
+  standard_and_ulp:
+  - F-1
+  - F-2
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 4
+    step: s1
+    quote: Keep this check to the hand-printed shapes the learner has copied.
+  - field: subtitle
+    quote: handwritten recognition
+  dimension: evidence_gap
+  severity: MAJOR
+  claim: Position 5 owes the Standard's printed and handwritten (писані) letters (S-401,
+    lines 571-572) and the arc's 'recognising handwritten letters' / r6 (d) 'cursive
+    recognition'. The plan cuts this down to the learner comparing their own hand-printed
+    copy with the printed table in T-406. T-406 has no handwritten letter forms, so
+    the learner never sees a Ukrainian cursive letter, and G-a1-025 and the subtitle
+    promise something no lesson teaches. This also breaks title_describes_job (R-07).
+    The pack has no cursive model, but the corpus does. OHO Unit 01 (search_text rr-78d50b20925b9157561f,
+    owned-oho-a1-workbook_f1_p0015_c0001) has a printed/handwritten letter chart.
+    OHO p0016 (rr-21c144c80d56689e5088, owned-oho-a1-workbook_f1_p0016_c0001) sets
+    matching printed and handwritten letters and rewriting this module's own realia
+    (лелека, калина, вишиванка, писанка, Тарас Шевченко, Тризуб) from cursive into
+    print. The pack builder should add that model so that lesson 4 can teach real
+    cursive recognition.
+  evidence:
+    receipt: rr-21c144c80d56689e5088
+  expected: Match the printed and handwritten letters.
+  could_be_a_gate: yes — a G-id whose point names handwritten letters must cite at
+    least one pack record tagged as a handwritten/cursive letter model
+- id: F-2
+  status: active
+  locations:
+  - lesson: 5
+    step: s1
+    quote: Choose a sourced persona or your own name with the alphabet reference available.
+  - lesson: 4
+    step: s1
+    quote: Hand-print one name and surname
+  dimension: job
+  severity: MAJOR
+  claim: 'The arc''s skills line for position 5 says ''complete writing own and other
+    names/surnames'', and the plan cites S-402 (''написати власне прізвище та ім’я'').
+    Yet no lesson has the learner write their own first name and surname in Ukrainian
+    letters. Lesson 4 only copies the two supplied names (Леся Українка, Тарас Шевченко).
+    The recap offers ''your own name'' as an option, but no earlier step models or
+    checks how an adult English speaker spells their name in Cyrillic, so the recap
+    asks for something untaught. ULP/OHO Unit 01 makes this the core task: answer
+    with your first and last name, then write it (search_text rr-21c144c80d56689e5088,
+    owned-oho-a1-workbook_f1_p0016_c0001). Lesson 4 needs a supported own-name step
+    (a worked model plus a letter-by-letter check against the letter-name table) before
+    the recap relies on it.'
+  evidence:
+    receipt: rr-21c144c80d56689e5088
+  expected: respond with your first and last name
+- id: F-3
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: to distinguish the stopped and continuous sounds
+  dimension: evidence_use
+  severity: MINOR
+  claim: 'The stopped-versus-continuous description of Ґ and Г is credited to T-406.
+    T-406 is only an alphabet and letter-name table with a word list to put in order,
+    and it says nothing about how either sound is made. The claim itself is correct
+    and has a source in the corpus: Pohribnyi 1992 p. 19 describes [ґ] as a back-tongue
+    voiced stop and lists ґанок and ґудзик (search_text rr-7fb67b95985870d61f2b, pohribnyi-ukrainska-literaturna-vymova-1992_p19).
+    The pack should cite that, or the writer will ground a phonetic claim in a record
+    that does not support it.'
+  evidence:
+    receipt: rr-7fb67b95985870d61f2b
+  expected: задньоязиковий зімкнено-проривний дзвінкий звук
+- id: F-4
+  status: active
+  locations:
+  - lesson: 1
+    activity: a1
+    quote: Choose Г or Ґ for the first sound in the two worked T-406 words.
+  dimension: activity
+  severity: MINOR
+  claim: 'The inline Г/Ґ check reuses the same two words that s1 just worked through
+    in print (Ґанок, гасити, both in learner_reads). The pack has no recording of
+    either word: V-402 and V-409 model the letters only (words: []). The learner can
+    therefore pick the letter by copying the visible spelling, so the activity does
+    not test the sound contrast it names. A fair model would use a picture-cued word
+    the learner has not just seen spelled, such as the core ґудзик, which VESUM attests
+    (rr-076d4f3a7328dedced69), or a self-recorded contrast. The source pair Ґуля–куля
+    in a2 is the better sound test.'
+  unsupported_by_source:
+    searches:
+    - receipt: rr-076d4f3a7328dedced69
+      outcome: hits_but_no_support
+- id: F-5
+  status: active
+  locations:
+  - lesson: 3
+    step: s1
+    quote: show both letters in the fixed country label «Франція» from T-409
+  dimension: learner_fit
+  severity: MINOR
+  claim: In the whole module, Ф is decoded in exactly one word, Франція, and it never
+    comes back in lesson 4 or the recap. That is thin practice for a newly acquired
+    letter. Arc r6 (d) says survival cognates such as кафе and офіс were met with
+    audio before full letter mastery. Once Ф is acquired, they are the obvious decodable
+    labels to recycle. Both are attested in VESUM (rr-076d4f3a7328dedced69), and кафе
+    is A1 in PULS.
+  evidence:
+    receipt: rr-29791775e5778834d6ee
+  expected: кафе (A1, іменник)
+- id: F-6
+  status: active
+  locations:
+  - lesson: 4
+    quote: locate a name, recognise handwriting
+  dimension: learner_fit
+  severity: MINOR
+  claim: Lesson 4 crams. It covers alphabet-order lookup, spelling by letter names,
+    a course-desk exchange, four capitalisation categories (personal names, countries,
+    nationality nouns, city vs derived adjective), handwriting, six new core words
+    (two of them adjectives) and three activities. Lesson 2 adds two letters and core
+    words that have neither of them. F-1 and F-2 would add cursive recognition and
+    own-name writing to lesson 4 on top of that. OHO keeps the alphabet with printed/handwritten
+    letters (Unit 01) separate from capital and lowercase letters (Unit 02; rr-21c144c80d56689e5088,
+    owned-oho-a1-workbook_f1_p0017_c0001). The plan should split the capitalisation
+    contrast from the alphabet/handwriting/name work.
+  evidence:
+    receipt: rr-21c144c80d56689e5088
+  expected: Capital and lowercase letters
+- id: F-7
+  status: active
+  locations:
+  - lesson: 5
+    step: s1
+    quote: The source-grounded proper-name and derived-word distinction is applied.
+  dimension: recap
+  severity: MINOR
+  claim: 'One recap success criterion requires the proper-name versus derived-word
+    distinction (Київ/київський, Україна/український). No action in instruction_en
+    asks the learner to make that choice: they place labels, copy a label, look up
+    a name, spell it and hand-print a badge. The criterion cannot be observed. Either
+    add a label choice that needs the capital/lowercase decision or drop the criterion.
+    OHO shows the distinction as a practical contrast (proper nouns vs ''adjectives
+    from proper nouns'', owned-oho-a1-workbook_f1_p0017_c0001, rr-21c144c80d56689e5088).'
+  evidence:
+    receipt: rr-21c144c80d56689e5088
+  expected: Common nouns and adjectives from proper nouns

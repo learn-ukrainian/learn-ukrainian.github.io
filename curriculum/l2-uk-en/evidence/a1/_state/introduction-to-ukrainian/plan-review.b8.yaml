@@ -1,0 +1,68 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-13-13527-cont-01
+  attempt_id: b8
+  manifest_sha256: 549c242412f06bc51f309b2c46c707f7609ff91bc3cc2947d0a9278a4ce9a5cc
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "b478ccefde32052ba9006d9436954c132f2157f4692165a28535da09f4820e3b"
+checks:
+  closing_shape: clean
+  title_describes_job:
+  - F-1
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities:
+  - F-2
+  evidence_fit: clean
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 1
+    field: job
+    quote: Identify Ukrainian's language family, state-language status and documented
+      diaspora use, then match course outcomes and oral or written practice to learning
+      goals.
+  dimension: plan_defect
+  severity: MINOR
+  claim: 'Lesson 1''s job leaves out two things the lesson teaches: s2, the 1798 literary-language
+    milestone (module objective 2, T-002), and s3, the 33-letter alphabet overview
+    with the sound/letter distinction (T-004/T-005). The search_text receipt confirms
+    s2''s source content: haluzynska_s0009 dates 1798 as ''початок нової української
+    літературної мови''. The writer and the reviewer read the job as the lesson''s
+    contract (R-06/R-07), so the job should name every step it governs. Fix: add the
+    milestone and the alphabet overview to the job sentence. Sizing is unaffected.'
+  evidence:
+    receipt: rr-ad85db04813c865b04c4
+- id: F-2
+  status: active
+  locations:
+  - lesson: 2
+    activity: a2
+    quote: Ask which routine serves both goals in the available time.
+  dimension: activity
+  severity: MINOR
+  claim: 'Every activity in lesson 2 is a closed-choice quiz. The workbook a2 asks
+    for the same operation as the third situation of inline a1 (''choose a pair of
+    actions that serves the two stated goals and fits the available study period'').
+    Only the context changes, so the task operation does not progress. Across the
+    module the operations are choose (four quizzes), observe and match; the plan has
+    no sort, order or find-and-fix. This English-only material lends itself to an
+    R-19 find-and-fix model: for example, the learner spots why a sample routine fails
+    its oral or written goal or its time limit, and fixes it. That would test the
+    worked-routine method from a different angle before the personal recap. This is
+    a pedagogical judgement, and no source receipt bears on it directly.'
+  unsupported_by_source:
+    searches:
+    - receipt: rr-a9e2567eb44b5e543906
+      outcome: hits_but_no_support

@@ -1,11 +1,11 @@
 built_with:
-  mcp_commit: 2cc87076e63df2781675f07df0020ff61e9742ad
+  mcp_commit: af3e405680ff903fddd812d91ea25ccc42a1c88b
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
-  russian_patterns: cea20f621ff446aa37345c57d23b1a5123c0496abe60530c1a9978f63c0f0803
-  sources_db: e9f9da3ca796cd1d6aab403c96bc02c0e2fcd36e3d4650cb4537d366b94e85f1
+  russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
+  sources_db: d1acb077971d1824a8390708ecceffe49d5a90cb294575e71672f807b475aa04
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
-  trie: cf809c8520d4e8cf6233101649e89e001a7e3faf26aea8d8aeb72d234ce613f2
+  trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
   ulif_forms: pending
   vesum: 53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680
 evidence_schema: 1
@@ -122,11 +122,24 @@ texts:
     section_id: 38992
   supports: Listening and speaking operate on sounds; reading and writing operate on visible letters. This distinction guides
     a balanced personal study plan, without prescribing one mandatory daily order.
+- id: T-006
+  quote: Стаття 10. Державною мовою в Україні є українська мова.
+  sha256: d0f40109a2a89c106ebab42ff9399fc702a844cda12b3ad10da0289cc7d07cea
+  source:
+    author: avramenko
+    chunk_id: 5-klas-ukrmova-avramenko-2022_s0005
+    file: 5-klas-ukrmova-avramenko-2022
+    grade: '5'
+    kind: textbook
+    page: 7
+    row_sha256: 0588b943edd76701c195721a4e6332703319da9cf031ac063ccf7a0900a8e431
+    section_id: 26185
+  supports: Article 10 of Ukraine's Constitution establishes Ukrainian as the state language of Ukraine.
 videos:
 - channel: Speak Ukrainian
   checked:
     content_type: text/html
-    date: '2026-10-31'
+    date: '2026-12-02'
     final_url: https://www.youtube.com/watch?v=Gt7O4FLGxjI
     http_status: 200
   id: V-001

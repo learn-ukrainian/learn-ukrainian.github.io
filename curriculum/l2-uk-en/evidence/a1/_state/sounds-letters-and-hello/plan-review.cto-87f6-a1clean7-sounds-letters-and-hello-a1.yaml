@@ -1,0 +1,70 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: cto-87f6-a1clean7-sounds-letters-and-hello-a1
+  attempt_id: cto-87f6-a1clean7-sounds-letters-and-hello-a1
+  manifest_sha256: 75c1cb53c7d5433d74d104993972e0ddaea51375e1f97d7b5e865bfcfa096246
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "3088deedc9cc5613627569a7f1e88dc5cd1335abea27556f63484cbeb99f529a"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities:
+  - F-1
+  - F-2
+  evidence_fit: clean
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 4
+    activity: a3
+    quote: With V-105, V-107 and V-108 in a new order
+  dimension: activity
+  severity: MINOR
+  claim: The scored stress task in the lesson 4 workbook only reorders the three recordings
+    already answered in the worked example a1. Learners can recall the shown answers
+    instead of hearing the beat. Привіт is also the only word with a later beat, so
+    learners may conclude that stress is first unless the word is the greeting. The
+    pack has other bounded one-word recordings of items taught in lesson 3. V-111
+    (Вітаю, stressed віта́ю per ULIF) and V-134 (добре, stressed до́бре per ULIF rr-72c2af3e04d93cf54234)
+    would give a fresh second-syllable and first-syllable contrast. This follows the
+    X-102 model of finding the stressed syllable in words the learner has not just
+    been shown.
+  evidence:
+    receipt: rr-3dfe771ada571e3c78f2
+  expected: 'вітаю — ok: віта́ю'
+  could_be_a_gate: 'no'
+- id: F-2
+  status: active
+  locations:
+  - lesson: 3
+    step: s2
+    quote: Play V-111 for greeting a new acquaintance
+  - lesson: 3
+    activity: a2
+    quote: pick an opening for a new acquaintance
+  dimension: fact
+  severity: MINOR
+  claim: The plan ties «Вітаю!» to greeting a new acquaintance and builds a scored
+    choice on that split. The СУМ-20 sense of вітати is a general friendly greeting
+    with no limit to new acquaintances. If the quiz marks «Привіт» wrong for a new
+    peer, or «Вітаю» wrong for a familiar person, it teaches a register rule that
+    no source supports. The scenes and feedback should present «Вітаю!» as a neutral
+    greeting that suits a new acquaintance, and should mark an option wrong only when
+    the scene's relationship clearly decides it. This also bears on evidence_fit.
+  evidence:
+    receipt: rr-a55d20feb0a910ccf329
+  expected: Звертатися до кого-небудь з привітом, виявляючи доброзичливість
+  could_be_a_gate: 'no'

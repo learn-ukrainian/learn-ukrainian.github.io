@@ -1,0 +1,101 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: turn-a1-9-13527-introduction-to-ukrainian-a1
+  attempt_id: turn-a1-9-13527-introduction-to-ukrainian-a1
+  manifest_sha256: e02a9aade6a7b60467563dda4cfb97467ef21de3e11d6a72db6f1f8843500ebc
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "a0e3fb29c20fb68e633a4e6608b24dd46184be6476b8e5a74bb2a55e3db92dc9"
+checks:
+  closing_shape:
+  - F-3
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities:
+  - F-2
+  evidence_fit:
+  - F-1
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: used in Ukraine and in diaspora communities including the United States
+      and Canada
+  dimension: evidence_use
+  severity: MINOR
+  claim: Step s1 makes a present-tense claim that Ukrainian is used in diaspora communities
+    in the United States and Canada. Its only diaspora evidence, T-003, is the title
+    of Zhluktenko's 1964 monograph inside a passage about Soviet-era sociolinguistics
+    (Masenko, chunk uni-ukrmova-sociolinguistics-masenko-2010_s0030). The pack's own
+    `supports` field for T-003 repeats the book title instead of stating the point
+    it supports. The quote supports the claim indirectly, through bilingualism of
+    Ukrainians in the English-speaking world, and the claim is not false. The same
+    search returns a contemporary corpus witness for North American Ukrainian communities
+    (Бойко, 10-klas-geografija-bojko-2018_s0217). The pack builder should add or swap
+    in that witness and state T-003's `supports` as a claim. This is a pack-builder
+    task, not a change to learner content.
+  evidence:
+    receipt: rr-6be96a819e78a386405e
+  expected: гебрейська, китайська, українська громади
+  could_be_a_gate: 'no'
+- id: F-2
+  status: active
+  locations:
+  - lesson: 1
+    activity: a4
+    quote: hearing a recorded voice, saying a phrase aloud, decoding visible letters,
+      and writing a label
+  dimension: activity
+  severity: MINOR
+  claim: 'The a4 match-up descriptions give away their answers in their own wording:
+    "hearing" pairs with listening, "saying" with speaking and "writing a label" with
+    writing. An adult matches them from English word overlap without using the sound-versus-letter
+    distinction that step s3 teaches (T-005). "State a reason" adds some depth, but
+    the pairing itself is near-tautological, and a5 then tests the same oral versus
+    written split again. The corpus has a fairer R-19 quiz model for this exact point:
+    Авраменко 5-klas-ukrmova-avramenko-2022_s0074 asks which properties belong to
+    sounds and which to letters (e.g. voiced or voiceless versus capital or small,
+    black or white). An English adaptation would make the learner discriminate instead
+    of match synonyms. Descriptions should name operations without echoing the skill
+    word, for example "following a podcast while driving" or "filling in a form",
+    so the match requires judgement.'
+  evidence:
+    receipt: rr-5fc9de70aeb3d11272f6
+  expected: Звуки ми чуємо й вимовляємо (голосні, приголосні; дзвінкі, глухі
+  could_be_a_gate: 'no'
+- id: F-3
+  status: active
+  locations:
+  - lesson: 2
+    quote: It is a brief planning workshop,
+  dimension: plan_defect
+  severity: MINOR
+  claim: 'The module closes with shape (a): a separate `kind: recap` lesson. Shape
+    (b), lesson 1 closing with an embedded recap step, is the better fit here. Lesson
+    2 is one personal-planning task with no activities, and its own rationale calls
+    it "brief". Lesson 1 is three short English teach steps, five activities and an
+    optional video. Together they plausibly fit inside one ~45-minute guide. R-03
+    provides for exactly this: in a short module, a recap section closes the last
+    lesson so the module is not dragged out. A standalone lesson 2 drags (it also
+    touches the `sizing` check). The arc''s est_lessons: 2 is an estimate (R-02),
+    not a binding count, so moving the task into lesson 1 as a final recap step (`closes_with_recap:
+    true`) reorders nothing in the arc. The task content itself is sound: a real,
+    personal English plan with observable oral and written actions and no Ukrainian
+    production, as a1-orientation requires.'
+  unsupported_by_source:
+    searches:
+    - receipt: rr-5fc9de70aeb3d11272f6
+      outcome: hits_but_no_support
+  could_be_a_gate: 'no'

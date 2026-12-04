@@ -1,0 +1,72 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-12-13527-checkpoint-first-contact-a1"
+  attempt_id: "a1-12-13527-checkpoint-first-contact-a1"
+  manifest_sha256: "89c5ed9e42c1db7b539e8741275409911c76ab36300431646f1d25fc06fac838"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "claude-opus-5-5"
+  harness: "claude-code"
+  family: "anthropic"
+  prompt_sha256: "61e6409d82cc1cc4a031eeb7f4fce48f7298d777998e5940bf4fa3b8943e30dc"
+checks:
+  # One checkpoint lesson whose s2 is the approved practical task (arc §9 D4, R-03); the task self-check (compare with worked example against criteria) closes it.
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  # verify_words rr-04822866d1498427e185: Тарас (noun:anim:m:v_naz:prop:fname), Шевченко (prop:lname), тато (noun:anim:m:v_naz), вечір, Канади, Аргентини — no markers.
+  # verify_words rr-478e50612db3aa902784: мій (adj:m:v_naz:pron:pos), добрий, прізвище — no markers.
+  # check_russian_shadow rr-afdd6179c6ce4814e5ed (тато) and rr-bfa10ca4d47217dbd87e (прізвище): matches_russian false.
+  quoted_forms: clean
+  # Letters Т, Ш, Ч, capital/small (G-a1-025) acquired by position 5; surname reply W-297 and origin chunks «Я з Канади»/«Я з Аргентини» taught at position 3; Тарас Шевченко badge already practised at position 5.
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-2
+  activities:
+  - F-1
+  # verify_stress rr-7b17ad8934d78f327163: вечір — ok: ве́чір (first syllable), matching the V-604 use and the a2 stress item.
+  # query_cefr_level rr-3c4520b9aad8784c3511 (вечір A1) and rr-3bf41dc9257d0257079b (тато A1).
+  evidence_fit: clean
+  # Li (V-602/V-603/V-604), S (role play), R (badge and caption), W (follow-up) all served; position 7 carries no Standard line refs; nothing taught early.
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - { lesson: 1, step: "s2", quote: "Use T-601 to give each role a purpose" }
+  dimension: plan_defect
+  severity: MINOR
+  claim: >-
+    The task instruction_en for s2 mixes notes meant for the lesson writer (evidence ids T-601,
+    T-603, T-604, "Provide a printed surname example", "prepare two worked examples") with
+    the learner's own steps (hear, reply, play both roles, write, compare). T-601 is a grade-6
+    native-speaker etiquette-dialogue exercise (search_text rr-cd69f32af3718def67df, chunk
+    6-klas-ukrmova-avramenko-2023_s0007). Its formula list includes untaught items
+    («Моє вам шанування!», «Вітаннячко!»). It is grounding for the writer and must not become
+    learner instruction. Split the field: learner-facing English steps go in instruction_en, and
+    the writer's preparation of profiles, photo and examples goes in the evidence and rationale.
+    Otherwise pack ids and writer duties may leak into the learner's task text.
+  evidence: { receipt: "rr-cd69f32af3718def67df" }
+  expected: "Складіть і розіграйте діалог у трьох групах із використанням етикетних"
+  could_be_a_gate: "yes — flag evidence ids (T-/V-/W-nnn) appearing inside task instruction_en or success_criteria_en"
+- id: F-2
+  status: active
+  locations: []
+  scope: { lesson: 1 }
+  dimension: learner_fit
+  severity: MINOR
+  claim: >-
+    The checkpoint integrates positions 2–6 but recycles only one position-6 formula (W-305).
+    It leaves out the closing wish «Гарного дня!» (W-306) and the check-in that position 6's
+    own recap task used for the four-to-six-turn exchange. The match-up a1 targets and the
+    "suitable closing" criterion are therefore narrower than what the learner practised one
+    position earlier, and the most recent conversation-sustaining inventory gets no retrieval
+    at the checkpoint. ULP teaches «Гарного дня!» as a way to finish a conversation
+    (search_text rr-13412177cbb678e4f2dd, chunk ulp-1-00-lesson-notes_l0002_w004).
+    Add W-306 to the recycled list and allow it as a close option in a1 and in the task.
+  evidence: { receipt: "rr-13412177cbb678e4f2dd" }
+  expected: "In the dialogue, they used one more way to finish a"
+  could_be_a_gate: "no"

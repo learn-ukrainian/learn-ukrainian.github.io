@@ -1,0 +1,107 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: cto-5851-a1clean8-things-have-gender-a1
+  attempt_id: cto-5851-a1clean8-things-have-gender-a1
+  manifest_sha256: 4a1977abe540d412184665b69d8fbb326f924880173b543339ebc490a687449f
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "0c42fac8b6dd9273a0616e9b48f4572d2ca48fc852ac139fa9c8f3d3ff68c0f6"
+checks:
+  closing_shape: clean
+  title_describes_job:
+  - F-3
+  - F-4
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing:
+  - F-2
+  sizing: clean
+  inventory:
+  - F-1
+  activities: clean
+  evidence_fit: clean
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations: []
+  scope:
+    lesson: 1
+  dimension: learner_fit
+  severity: MAJOR
+  claim: 'The accepted arc revision r6 (a) lists 22 classroom, desk and household
+    nouns as owned by position 8. The OHO vocabulary ledger (docs/epics/a1-oho-vocabulary-ledger.yaml,
+    owning_position: 8, owning_slug: things-have-gender) records the same assignment
+    and adds downstream reuse schedules, for example гаманець reused at 31 and 55.
+    The plan admits only 11 of these nouns. стілець, двері, зошит, підручник, книга,
+    словник, дошка, папір, комп’ютер, диван and гаманець appear in no lesson''s core,
+    incidental or recycled list, so the ledger''s owner for these words never teaches
+    them. VESUM attests all 11 (verify_words rr-ecf1252ea501871a43d1, 11/11 found).
+    PULS rates зошит and двері A1 (rr-e745ef462d98a24ff2ce, rr-d551cc96a77c1edbdc58),
+    so they are worth teaching at this point. There is room for them: lessons 1 and
+    2 each introduce only three new nouns, and lesson 1''s practice is a 3-pair match
+    plus a 5-item sort in which two items are recycled. This also touches sizing,
+    because lesson 1 is underfed for about 45 minutes. Fix in the plan: distribute
+    the omitted ledger nouns, or record an approved deferral with a new owner.'
+  evidence:
+    receipt: rr-ecf1252ea501871a43d1
+  could_be_a_gate: yes — compare each plan's introduced lemmas against ledger entries
+    with owning_position equal to the plan's position
+- id: F-2
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: exclude plural-only nouns rather than guessing their gender
+  dimension: learner_fit
+  severity: MINOR
+  claim: Lesson 1 s1 teaches the learner to exclude plural-only nouns. Yet no plural-only
+    noun is in the lesson's inventory, in its recycled list or in the prior learner
+    state, so the point has no example the learner can see or practise. The sources
+    name двері as the standard plural-only household noun (Litvinova grade 6, chunk
+    6-klas-ukrmova-litvinova-2023_s0139), and VESUM tags it plural-only, "ns" (rr-ecf1252ea501871a43d1).
+    двері is also one of the position-8 ledger nouns the plan omits (F-1). Add двері
+    to lesson 1, or drop the point until a plural-only noun is available.
+  evidence:
+    receipt: rr-2a3aca9c339f2b12699f
+  expected: окуляри, двері, терези
+- id: F-3
+  status: active
+  locations:
+  - field: focus
+    quote: Unresolved formula ids remain withheld from teaching and scoring.
+  dimension: plan_defect
+  severity: MINOR
+  claim: 'The module focus ends with pipeline process directives ("Private-book wording
+    is not teaching material. Unresolved formula ids remain withheld from teaching
+    and scoring.") instead of describing what the lessons do. The withheld-formula
+    clause is also ambiguous against W-278 її. Its word-store note calls it a "Fixed
+    formula constituent for pilot #8425; not introduced independently into learner
+    state", while lesson 4 introduces it as core and scores it in the a2 quiz. A writer
+    could read the focus as an instruction to withhold її, which would break lesson
+    4. VESUM gives її full possessive analyses (adj:...:nv:pron:pos), so the stale
+    note, not the word, is the defect. Remove the process sentences from focus and
+    refresh the W-278 note.'
+  evidence:
+    receipt: rr-5ab31b64b828ba39c084
+- id: F-4
+  status: active
+  locations:
+  - lesson: 1
+    field: title
+    quote: книжка
+  dimension: job
+  severity: MINOR
+  claim: 'Lesson titles are single inventory words: книжка (lesson 1), мій (2), їхній
+    (3), його (4). They do not describe what the lessons do (R-07, plan schema "must
+    describe what the lesson does"). Lesson 1 teaches grammatical gender across three
+    nouns, but its title names one feminine noun (VESUM noun:inanim:f:v_naz, rr-5ab31b64b828ba39c084),
+    which may suggest a vocabulary lesson about books. Lesson 5 is titled in English
+    while lessons 1–4 are titled in Ukrainian. Give each lesson a job-describing title.'
+  evidence:
+    receipt: rr-5ab31b64b828ba39c084

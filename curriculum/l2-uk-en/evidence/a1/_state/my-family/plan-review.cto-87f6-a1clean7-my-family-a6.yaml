@@ -1,0 +1,93 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: cto-87f6-a1clean7-my-family-a6
+  attempt_id: cto-87f6-a1clean7-my-family-a6
+  manifest_sha256: 21bce6042463d8d5ee5c0f2e5d867949bdf1af70543c6a109f3db9dd002dc09f
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "805c56b6e96b2776852aad11b7cdeae3e14775c82cb61c16d0f528a6030cd775"
+checks:
+  closing_shape: clean
+  title_describes_job:
+  - F-2
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities:
+  - F-1
+  evidence_fit:
+  - F-3
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 5
+    step: s1
+    quote: Choose from the six whole mother, sister and brother phrases you practised
+      in lessons 1–3.
+  - lesson: 3
+    activity: a2
+    quote: Match each person or pet label to its profile entry.
+  dimension: recap
+  severity: MAJOR
+  claim: The recap asks the learner to choose from 'six whole mother, sister and brother
+    phrases you practised' and requires 'whole practised phrases'. Only the two mother
+    captions are practised. Lesson 3 s1 models «моя сестра», «твоя сестра», «мій брат»
+    and «твій брат», but no lesson-3 activity practises them. The targets of a1, a2
+    and a3 contain neither W-010 nor W-011, and a2 matches bare labels. The recap's
+    learner_reads also prints only «твоя мама» and «моя мама», so the 'bank' cannot
+    show the other four captions. Without practice, choosing моя versus мій for сестра
+    or брат means applying agreement, which the plan defers to position 8 (this also
+    affects sequencing). The fix is to practise the sister and brother captions in
+    lesson 3 and add a pack record that carries them. ULP S1 L7 lesson notes model
+    exactly these captions (chunk ulp-1-00-lesson-notes_l0007_w002).
+  expected: Мій брат — моя сестра
+  evidence:
+    receipt: rr-4ca4724eb05b090f23a1
+  could_be_a_gate: yes — every whole phrase in a recap task's caption bank must appear
+    in a preceding activity's targets and in the recap's learner_reads
+- id: F-2
+  status: active
+  locations:
+  - lesson: 3
+    field: title
+    quote: брат
+  dimension: job
+  severity: MINOR
+  claim: The lesson-3 title is the single noun «брат» ('brother'; VESUM gives one
+    analysis, noun:anim:m:v_naz). The lesson's job is to introduce siblings, grandparents
+    or a pet and to contrast the б–п voice pair, and it also models the наш/ваш grandfather
+    captions. Lessons 1 and 4 have English titles that describe their jobs. This one-word
+    title names one item, not what the lesson does (R-07). The title should name the
+    people and pets and the б/п contrast.
+  evidence:
+    receipt: rr-66ab44cfcb6cfdac7084
+  could_be_a_gate: 'no'
+- id: F-3
+  status: active
+  locations:
+  - lesson: 4
+    step: s1
+    quote: Use the fixed opening «У мене є» from T-309.
+  dimension: evidence_gap
+  severity: MINOR
+  claim: Lesson 4 grounds the fixed possession opening in T-309, a grade-5 literary
+    sentence about a brooch. That sentence attests the chunk but gives no family model
+    for this lesson. The arc's chunk table names ULP S1 L6 as the ULP precedent for
+    «у мене є» at position 4. ULP S1 L6 notes ('Talking About Family in Ukrainian
+    + I have', chunk ulp-1-00-lesson-notes_l0006_w002) model «У мене є брат» in a
+    family dialogue, which is the adult-L2 model this step needs. The pack builder
+    should add this record and the plan should cite it for s1 and the recap. This
+    is a pack-builder task; the current citation is not wrong.
+  expected: У мене є брат
+  evidence:
+    receipt: rr-5420f98c14b20f22ef15
+  could_be_a_gate: 'no'

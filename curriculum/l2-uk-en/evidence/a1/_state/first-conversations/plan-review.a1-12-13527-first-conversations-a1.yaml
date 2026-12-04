@@ -1,0 +1,85 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-12-13527-first-conversations-a1"
+  attempt_id: "a1-12-13527-first-conversations-a1"
+  manifest_sha256: "fdc94d349b592b2e519ffc1f74ae967f94f48e11f16468bb21981b21cd6e02e4"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "claude-opus-5-5"
+  harness: "claude-code"
+  family: "anthropic"
+  prompt_sha256: "084500c00585aff7ee9024e8ca976ba7eae9823c72973b751878cbb9fec3ee8d"
+checks:
+  # Module uses shape (a): L4 kind recap (plan-schema rule 1); shape (b) is not invoked, nothing to justify.
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  # verify_words rr-325d4f0cd8f03217cac5: добраніч intj, чудово, дуже, приємно, так, собі, на, жаль, гарного, дня, сестра, дитина, день, як, ви, вишиванка, бувай, побачення all found, marker-free.
+  # verify_words rr-6fd1e1d98860efef6593: ранку, доброго, добрий, дякую, мене, привіт, вечір, ніч, ні, добре all found, marker-free.
+  # check_russian_shadow rr-1c5a07ca523ca469248e (добраніч) and rr-f258db0de0a8a05eec52 (чудово): no match.
+  quoted_forms: clean
+  # verify_stress rr-36150ae05110090f1eeb дити́на (first и unstressed, second stressed) and rr-ce41e1399c65e01b8e0b сестра́ (е unstressed) match the L1 s1 and a1 claims.
+  sequencing: clean
+  sizing: clean
+  # query_cefr_level rr-7b30b4c787ecfc357c13 чудово A1; rr-1db452488f7a07e121e1 добраніч no PULS coverage (missing coverage, not a level).
+  inventory:
+    - F-3
+  activities:
+    - F-1
+    - F-2
+  evidence_fit: clean
+  standard_and_ulp: clean
+findings:
+  - id: F-1
+    status: active
+    locations:
+      - { lesson: 1, activity: a1, quote: "sort the four highlighted vowel occurrences" }
+    dimension: activity
+    severity: MAJOR
+    claim: >-
+      L1 a1 is the only practice for G-a1-026, and it sorts exactly the four vowel tokens that
+      the L1 s1 teach step has already labelled (stressed е in день, unstressed е in сестра, and
+      the first and second и in дитина). The learner recalls the model's labels and never
+      discriminates a stressed from an unstressed vowel on a new word. The job "distinguish
+      stressed from unstressed е and и" is therefore not practised. Acquired transfer items
+      exist: мене́ (verify_stress rr-2ea7fb0114be250d53e7, ULIF я#1) has an unstressed first е
+      and has its own recording in V-507. приє́мно (rr-0fc2918e5e1ab51d7531) has an unstressed
+      и in при- and is in this lesson's core W-305. Add at least one or two transfer tokens,
+      avoiding word endings per T-501, so the sort tests discrimination instead of recall.
+    expected: "мене́"
+    evidence: { receipt: "rr-2ea7fb0114be250d53e7" }
+    could_be_a_gate: "no"
+  - id: F-2
+    status: active
+    locations: []
+    scope: { lesson: 1 }
+    dimension: plan_defect
+    severity: MINOR
+    claim: >-
+      L1's job is the stressed/unstressed vowel contrast, yet practice.stress is empty, so the
+      R-33 practice deck carries nothing from the lesson's own grammar point into spaced review.
+      The recap criterion "The two vowel families and familiar stress remain intelligible"
+      depends on it. Source-stressed items are available, e.g. дити́на
+      (verify_stress rr-36150ae05110090f1eeb).
+    evidence: { receipt: "rr-36150ae05110090f1eeb" }
+    could_be_a_gate: "yes — a lesson that introduces a stress/phonetics grammar id must name at least one practice.stress item"
+  - id: F-3
+    status: active
+    locations:
+      - { field: focus, quote: "Unresolved formula ids remain withheld from teaching and scoring." }
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      Arc r6 §(c) assigns to position 6 the status question «Що нового?» and the courtesy
+      formulas «Солодких снів!», «дати п'ять» and «передати привіт». It describes them as
+      "completing the communicative prerequisite inventory prior to position 7". The plan
+      correctly withholds them because their formula records are unresolved. The gap therefore
+      carries into checkpoint 7. The phrase is attested in corpus ULP notes (search_text
+      rr-5b926f647588ee9d534b, section "Як у мене справи і що нового"), so a pack-builder task
+      should resolve at least «Що нового?» with a sourced record. This is not a writer
+      change.
+    expected: "Як у мене справи і що нового в Ukrainian Lessons"
+    evidence: { receipt: "rr-5b926f647588ee9d534b" }
+    could_be_a_gate: "no"

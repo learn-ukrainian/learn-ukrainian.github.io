@@ -89,11 +89,11 @@ learner_state:
     W-220:
       lesson: 2
       position: 2
+    W-236:
+      lesson: 3
+      position: 2
     W-237:
       lesson: 2
-      position: 2
-    W-274:
-      lesson: 3
       position: 2
     W-287:
       lesson: 5

@@ -46,6 +46,67 @@ texts:
     last_words: плоди — плоти, дужка — душка, дам — там. 77
   supports: The b/p family is rehearsed with the newly acquired b letter; no unrelated pair families are
     introduced.
+- id: T-306
+  source:
+    table: textbooks
+    chunk_id: ulp-1-00-lesson-notes_l0007_w008
+  span:
+    first_words: В) Це (наш, наше, наші) дідусь Олег.
+    last_words: Е) Це (ваш, ваша, ваше) дружина?
+  supports: Gives the adult spouse label and the photo context for the fixed oral our-grandfather
+    chunk. The source choices and the agreement explanation are reserved for later study.
+- id: T-307
+  source:
+    table: textbooks
+    chunk_id: 5-klas-ukrmova-avramenko-2022_s0133
+  span:
+    first_words: Апостроф позначає роздільну вимову твердих приголосних із такими
+    last_words: п, в, м, ф б’єш, п’ю, в’ялий, сім’я, солов’ї
+  supports: Gives the joined and split examples for the apostrophe exercise and the attested family
+    heading for the closing label bank.
+- id: T-308
+  source:
+    table: textbooks
+    chunk_id: 6-klas-ukrmova-litvinova-2023_s0264
+  span:
+    first_words: Особові Присвійні Особові Присвійні я мій, моя, моє,
+    last_words: ти твій, твоя, твоє, твої ви ваш, ваша, ваше, ваші
+  supports: Gives the two practised caption openings selected for the closing label bank.
+- id: T-309
+  source:
+    table: textbooks
+    chunk_id: 5-klas-ukrmova-golub-2022_s0136
+  span:
+    first_words: У мене є брошка, нічого особливого,
+    last_words: можна сказати, непри- мітна.
+  supports: A public example of the fixed possession opening, used without a case
+    lesson.
+- id: T-310
+  source:
+    table: textbooks
+    chunk_id: 11-klas-pravoznavstvo-narovlianskyi-2019_s0193
+  span:
+    first_words: 3. Особа, у якої залишена бездоглядна домашня тварина, відповідає
+      за її
+    last_words: лише в разі свого умислу або грубої необережності.
+  supports: Attests the singular domestic-animal label. The surrounding legal prose
+    is source context.
+- id: T-311
+  source:
+    table: textbooks
+    chunk_id: 2-klas-ukrmova-bolshakova-2019-2_s0031
+  span:
+    first_words: анкета «мій домашній улюбленець» запитання відповіді
+    last_words: в тебе або у твоїх рідних?
+  supports: Attests the singular pet label in a worked pet profile.
+- id: T-312
+  source:
+    table: textbooks
+    chunk_id: 2-klas-ukrmova-bolshakova-2019-1_s0092
+  span:
+    first_words: Мій тато завжди
+    last_words: Мій тато завжди
+  supports: Gives the father caption opening. Show only the first two words to the learner.
 videos:
 - id: V-301
   url: https://www.youtube.com/watch?v=LARvKb7D38M
@@ -57,4 +118,118 @@ videos:
     letters: []
     words: []
     segment: null
+- id: V-302
+  url: https://www.youtube.com/watch?v=aq0cjB90s3w
+  channel: Ukrainian Lessons
+  use: Optional Й pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/,
+    heading Й й and its video embed. Publisher-page SHA-256
+    3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
+  models:
+    letters: [Й]
+    words: []
+    segment: null
+- id: V-303
+  url: https://www.youtube.com/watch?v=UcjdjQXhAY8
+  channel: Ukrainian Lessons
+  use: Optional Ї pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/,
+    heading Ї ї and its video embed. Publisher-page SHA-256
+    3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
+  models:
+    letters: [Ї]
+    words: []
+    segment: null
+- id: V-304
+  url: https://www.youtube.com/watch?v=9JdIBYCTWGw
+  channel: Ukrainian Lessons
+  use: Optional Ю pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/,
+    heading Ю ю and its video embed. Publisher-page SHA-256
+    3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
+  models:
+    letters: [Ю]
+    words: []
+    segment: null
+- id: V-305
+  url: https://www.youtube.com/watch?v=O0bwRyyBQSc
+  channel: Ukrainian Lessons
+  use: Optional Є pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/,
+    heading Є є and its video embed. Publisher-page SHA-256
+    3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
+  models:
+    letters: [Є]
+    words: []
+    segment: null
+- id: V-306
+  url: https://www.youtube.com/watch?v=V1hxBE_JbGg
+  channel: Ukrainian Lessons
+  use: Optional Б pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/,
+    heading Б б and its video embed. Publisher-page SHA-256
+    3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
+  models:
+    letters: [Б]
+    words: []
+    segment: null
+# V-307 through V-309 come from the Play buttons on the corresponding rows of
+# https://www.ukrainianlessons.com/ph-essential/. Publisher-page SHA-256:
+# d5447ddad464161e47c7dd1d730eb5b2b980572122474172a487a6cdb8f6d609
+# V-307 (wife): 748b5bf5c050f75784f6915c7b36bac0f3f2f2da357e7bbbc5bb932dca9f11c2
+# V-308 (our): 44196d12223d5f0b1bd4f466c14168521fd0d07d036b378d11654e39ed201faf
+# V-309 (formal or plural your): e057c385f14837d17ce4447eccc218a6b4a65c5e213db78462f299f48fbfab58
+- id: V-307
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/66_druzhyna.mp3
+  channel: Ukrainian Lessons
+  use: Listen to the word for wife and choose the matching photo cue.
+  models:
+    letters: []
+    words: [W-240]
+    segment: 0–1.278118
+- id: V-308
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/62_nash.mp3
+  channel: Ukrainian Lessons
+  use: Listen to the word for our and combine it with the familiar grandfather label.
+  models:
+    letters: []
+    words: [W-013]
+    segment: 0–1.190975
+- id: V-309
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/63_vash.mp3
+  channel: Ukrainian Lessons
+  use: Listen to the word for your and combine it with the grandfather label when speaking to the family.
+  models:
+    letters: []
+    words: [W-014]
+    segment: 0–1.132880
+# V-310 is the husband row Play button in the publisher phrasebook:
+# https://www.ukrainianlessons.com/ph-essential/
+# Publisher-page SHA-256: d5447ddad464161e47c7dd1d730eb5b2b980572122474172a487a6cdb8f6d609
+# MP3 SHA-256: 04bd093e501be663dbed60f25d21b5c5e248a6d46f12d509f7c11fb2600a8307
+- id: V-310
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/67_cholovik.mp3
+  channel: Ukrainian Lessons
+  use: Listen to the word for husband and choose the matching photo cue.
+  models:
+    letters: []
+    words: [W-233]
+    segment: 0–1.074762
+# V-311 is the narrated title phrase in the Kunsht publisher episode:
+# https://bude-tobi-nauka.simplecast.com/episodes/donor-R3Eqv0Ju
+# MP3 SHA-256: f87451f0c62c4171e80d3fea94d7dd8df423a54b91474a8345a0f7ae3ff706b1
+- id: V-311
+  url: https://cdn.simplecast.com/audio/b7e970e8-0e04-475e-a4ac-1d4724cbba9b/episodes/b8f666d8-d247-41c8-a024-39ce7b61313a/audio/c2e3e5a5-7577-46ff-9bef-767474b79c47/default_tc.mp3?aid=rss_feed&feed=UWFdAM_Z#t=0.83,1.71
+  channel: Kunsht
+  use: Replay the bounded original model for the domestic-animal label.
+  models:
+    letters: []
+    words: [W-318]
+    segment: 0.83–1.71
+# V-312 is Svitlana Bila's original radio model, with the phrase in the publisher transcript:
+# https://hromadske.radio/podcasts/oshatna-ukrainska/probachte-mene-chy-meni
+# MP3 SHA-256: 67373888d75e6b88d87d068fa64da7e5266821884a71870590010e40ee5e62da
+- id: V-312
+  url: https://static.hromadske.radio/2026/07/hr-oshatna-ukr-2026-07-27-21.mp3#t=1408.40,1410.17
+  channel: Hromadske Radio
+  use: Replay the bounded original model for the pet label.
+  models:
+    letters: []
+    words: [W-319]
+    segment: 1408.40–1410.17
 standard: []

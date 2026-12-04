@@ -45,6 +45,14 @@ texts:
     last_words: пишемо­ .
   supports: Listening and speaking operate on sounds; reading and writing operate on visible letters.
     This distinction guides a balanced personal study plan, without prescribing one mandatory daily order.
+- id: T-006
+  source:
+    table: textbooks
+    chunk_id: 5-klas-ukrmova-avramenko-2022_s0005
+  span:
+    first_words: Стаття 10. Державною мовою
+    last_words: є українська мова.
+  supports: Article 10 of Ukraine's Constitution establishes Ukrainian as the state language of Ukraine.
 exercises:
 - id: X-001
   source:

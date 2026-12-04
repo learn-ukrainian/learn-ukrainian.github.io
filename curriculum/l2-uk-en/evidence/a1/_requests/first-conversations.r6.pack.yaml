@@ -67,6 +67,54 @@ videos:
     letters: []
     words: []
     segment: null
+# The following clips come from the matching rows of the publisher phrasebook.
+# https://www.ukrainianlessons.com/ph-essential/
+# Publisher-page SHA-256: d5447ddad464161e47c7dd1d730eb5b2b980572122474172a487a6cdb8f6d609
+# V-503 (day) MP3 SHA-256: 4405d24d183f90dd0be027a1674e0d4c5404f0c34d6b6ebeff4fc3cbefe6ec1e
+- id: V-503
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/88_den.mp3
+  channel: Ukrainian Lessons
+  use: Listen for the stressed vowel in the recorded day label.
+  models:
+    letters: []
+    words: [W-076]
+    segment: 0–0.900476
+# V-504 (sister) MP3 SHA-256: a9b8940765280a9c589a585f4e54398e7e22008aab463945841dcb674e47350c
+- id: V-504
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/76_sestra.mp3
+  channel: Ukrainian Lessons
+  use: Listen to the first, unstressed vowel and the last, stressed vowel in the sister label.
+  models:
+    letters: []
+    words: [W-206]
+    segment: 0–1.016689
+# V-505 (child) MP3 SHA-256: 3229386bfd6191ce750163eb96c6c0b8cc8e039fd6bdce15e0b6777cc15ec732
+- id: V-505
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/68_dytyna.mp3
+  channel: Ukrainian Lessons
+  use: Listen to the two occurrences of the same vowel in the child label and point to the stronger beat.
+  models:
+    letters: []
+    words: [W-202]
+    segment: 0–1.249070
+# V-506 (name question) MP3 SHA-256: 430ef142be97b3c4d877dbdc8147ac0657b0a84eb412dadcdcd0453e94097a43
+- id: V-506
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/13_yak_vas_zvaty.mp3
+  channel: Ukrainian Lessons
+  use: Hear the formal name question and answer with a chosen name.
+  models:
+    letters: []
+    words: [W-298]
+    segment: 0–1.437891
+# V-507 (name reply) MP3 SHA-256: 9fbb378ddaa3af615374df96a9272bd25a372396e8113513b11576afc08d3d30
+- id: V-507
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/12_mene_zvaty.mp3
+  channel: Ukrainian Lessons
+  use: Hear the start of the reply and compare it with your own.
+  models:
+    letters: []
+    words: [W-296]
+    segment: 0–1.336213
 standard:
 - id: S-501
   lines: 459-459

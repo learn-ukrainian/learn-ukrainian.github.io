@@ -1,5 +1,9 @@
 # A1-v1 input to the fresh lesson engine
 
+> **Superseded on 2026-11-30 by operator decision DEC-397F-A1CLEAN.** See the
+> [A1 clean-start rule](fresh-build-requirements.md#build-engine). The design
+> below records the former import proposal.
+
 Design for #10881, recorded at 2026-10-16 22:58:09 UTC (`date -u`).
 Code anchors use base `066525c9ad3282a3ebedd43a38b31c5b4fe05158`.
 Unqualified code filenames below are under `scripts/build/fresh/`.

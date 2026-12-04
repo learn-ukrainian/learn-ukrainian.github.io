@@ -102,7 +102,7 @@ learner_state:
       lesson: 2
       position: 4
     W-195:
-      lesson: 2
+      lesson: 3
       position: 3
     W-196:
       lesson: 3
@@ -122,9 +122,15 @@ learner_state:
     W-206:
       lesson: 3
       position: 4
+    W-210:
+      lesson: 1
+      position: 4
     W-220:
       lesson: 2
       position: 2
+    W-222:
+      lesson: 3
+      position: 4
     W-226:
       lesson: 2
       position: 3
@@ -134,17 +140,26 @@ learner_state:
     W-229:
       lesson: 2
       position: 4
+    W-233:
+      lesson: 2
+      position: 4
     W-234:
       lesson: 3
       position: 4
     W-235:
       lesson: 3
       position: 4
+    W-236:
+      lesson: 3
+      position: 2
     W-237:
       lesson: 2
       position: 2
     W-239:
       lesson: 3
+      position: 4
+    W-240:
+      lesson: 2
       position: 4
     W-245:
       lesson: 1
@@ -152,9 +167,9 @@ learner_state:
     W-246:
       lesson: 1
       position: 3
-    W-274:
+    W-247:
       lesson: 3
-      position: 2
+      position: 4
     W-287:
       lesson: 5
       position: 2
@@ -185,7 +200,22 @@ learner_state:
     W-296:
       lesson: 2
       position: 3
-  cumulative_core_count: 37
+    W-298:
+      lesson: 2
+      position: 3
+    W-301:
+      lesson: 4
+      position: 4
+    W-312:
+      lesson: 3
+      position: 3
+    W-318:
+      lesson: 4
+      position: 4
+    W-319:
+      lesson: 4
+      position: 4
+  cumulative_core_count: 47
   grammar_ids:
     G-a1-012:
       lesson: 1
@@ -196,9 +226,6 @@ learner_state:
     G-a1-014:
       lesson: 4
       position: 2
-    G-a1-015:
-      lesson: 1
-      position: 3
     G-a1-016:
       lesson: 2
       position: 3
@@ -217,6 +244,9 @@ learner_state:
     G-a1-021:
       lesson: 3
       position: 4
+    G-a1-031:
+      lesson: 1
+      position: 3
   lesson_n: 1
   letters:
     А:
@@ -282,9 +312,6 @@ learner_state:
     Г:
       lesson: 2
       position: 3
-    Б:
-      lesson: 1
-      position: 4
     Й:
       lesson: 1
       position: 4
@@ -296,6 +323,9 @@ learner_state:
       position: 4
     Є:
       lesson: 1
+      position: 4
+    Б:
+      lesson: 3
       position: 4
   level: a1
   name_ids: {}

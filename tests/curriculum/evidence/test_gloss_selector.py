@@ -3,6 +3,8 @@
 import json
 import sqlite3
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock
 
 import pytest
 import yaml
@@ -179,7 +181,21 @@ def a1_formula_context():
     return sense_bindings.Context.read("a1", root / "curriculum/l2-uk-en/evidence/a1")
 
 
-def test_current_a1_selection_and_source_span_property(a1_source_capture, a1_formula_context):
+@pytest.fixture(scope="module")
+def a1_formula_sources(a1_source_capture):
+    _, captured = a1_source_capture
+    api = Mock(spec=sources.Sources)
+    api.resolve_evidence_ids.return_value = SimpleNamespace(raw={"vts:472": [captured["W-294"]["attestation_row"]]})
+    textbook_rows = {
+        row["chunk_id"]: row
+        for record in captured.values()
+        if (row := record.get("attestation_row")) and "chunk_id" in row
+    }
+    api.get_textbook_chunk.side_effect = textbook_rows.get
+    return api
+
+
+def test_current_a1_selection_and_source_span_property(a1_source_capture, a1_formula_context, a1_formula_sources):
     records, captured = a1_source_capture
     assert {w["id"] for w in records} == set(captured)
     lexical = [entry for entry in captured.values() if entry.get("kind") != "formula"]
@@ -189,7 +205,7 @@ def test_current_a1_selection_and_source_span_property(a1_source_capture, a1_for
         if word.get("kind") == "formula":
             c = captured[word["id"]]
             assert (c["kind"], c["text"]) == ("formula", word["text"])
-            builder = a1_formula_context.select(word, c["rows"], c["kaikki"])
+            builder = a1_formula_context.select(word, c["rows"], c["kaikki"], api=a1_formula_sources)
             assert builder.gloss == word.get("gloss_en"), word["id"]
             if builder.gloss is None:
                 assert builder.reason == "formula_binding_missing", word["id"]
@@ -198,9 +214,12 @@ def test_current_a1_selection_and_source_span_property(a1_source_capture, a1_for
                 assert sources.is_learner_gloss(builder.gloss), word["id"]
                 assert builder.gloss == builder.ref["span"]
                 assert builder.ref == word["gloss_ref"], word["id"]
-                cited = next(r for r in c["rows"] if r["id"] == builder.ref["id"])
-                assert builder.ref["row_sha256"] == sources.row_digest(cited)
-                assert any(builder.gloss in span for span in json.loads(cited["translations"])), word["id"]
+                if "attestation_row" in c:
+                    assert builder.ref["row_sha256"] == sources.row_digest(c["attestation_row"])
+                else:
+                    cited = next(r for r in c["rows"] if r["id"] == builder.ref["id"])
+                    assert builder.ref["row_sha256"] == sources.row_digest(cited)
+                    assert any(builder.gloss in span for span in json.loads(cited["translations"])), word["id"]
             continue
         matched = rows[word["lemma"], word["pos"]]
         builder = sources.select_gloss(
@@ -227,7 +246,7 @@ def test_current_a1_selection_and_source_span_property(a1_source_capture, a1_for
         assert sources.select_gloss(word, rows[lemma, pos], kaikki[lemma]).gloss == expected
 
 
-def test_all_records_are_glossed_unless_no_source_row_aligns(a1_source_capture, a1_formula_context):
+def test_all_records_are_glossed_unless_no_source_row_aligns(a1_source_capture, a1_formula_context, a1_formula_sources):
     """Lexical gaps need a missing learner head; formulas need an exact row binding."""
     records, captured = a1_source_capture
     assert len(records) == len(captured)
@@ -236,7 +255,7 @@ def test_all_records_are_glossed_unless_no_source_row_aligns(a1_source_capture, 
     for word in records:
         c = captured[word["id"]]
         if word.get("kind") == "formula":
-            result = a1_formula_context.select(word, c["rows"], c["kaikki"])
+            result = a1_formula_context.select(word, c["rows"], c["kaikki"], api=a1_formula_sources)
             if result.gloss is None:
                 assert result.reason == "formula_binding_missing", word["id"]
                 assert word.get("gloss_en") is None, word["id"]
@@ -257,7 +276,7 @@ def test_all_records_are_glossed_unless_no_source_row_aligns(a1_source_capture, 
             assert rows or not aligned, (word["id"], result.reason)
         assert result.reason != codes.GLOSS_SENSE_UNRESOLVED
     assert len(withheld) <= 28
-    assert withheld_formulas == {"W-297", "W-298", "W-299", "W-301", "W-302", "W-307", "W-308", "W-309"}
+    assert withheld_formulas == {"W-299", "W-302", "W-307", "W-308", "W-309"}
 
 
 @pytest.mark.parametrize("provider", ["dmk", "kaikki"])

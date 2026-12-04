@@ -1,0 +1,111 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-14-13527-land-p8
+  attempt_id: claude-1
+  manifest_sha256: b076c62a0d32f355021f0f8a04b711e44b06830f11166995d4bb4ef05d1433d0
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: claude
+  prompt_sha256: "68667e034e74cbbbbdb2b22e33aa12bbe694fac2d5dc698c6e2bf995b688b3b3"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing:
+  - F-3
+  - F-4
+  sizing: clean
+  inventory: clean
+  activities:
+  - F-1
+  evidence_fit:
+  - F-2
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 4
+    activity: a2
+    quote: For her, use the rehearsed wardrobe and pencil
+  dimension: learner_fit
+  severity: MINOR
+  claim: 'The L4 a2 quiz keys the label for her with both a feminine noun (шафа) and
+    a masculine noun (олівець). This comes straight after L2–L3 drilled gender agreement.
+    VESUM tags її as indeclinable (nv) with the same form for masculine, feminine
+    and neuter nominative. L4 has grammar: [], and no step tells the learner, even
+    as a chunk-level note, that her stays the same with every noun. A learner who
+    reasons from the agreement rule may therefore reject the keyed answers or invent
+    agreeing forms. The required explanation ("how to find the label") cannot be fair
+    without that one-line awareness note. Fix: add a plan line that her does not change,
+    stated for її alone, without the his/her system. Related check: sequencing.'
+  evidence:
+    receipt: rr-0ffdfeb23648d5814033
+  could_be_a_gate: 'no'
+- id: F-2
+  status: active
+  locations:
+  - lesson: 4
+    step: s1
+    quote: Use the T-703 example for her to introduce W-278.
+  dimension: evidence_use
+  severity: MINOR
+  claim: 'T-703 (Авраменко 6, chunk 6-klas-ukrmova-avramenko-2023_s0181) gives three
+    possessive examples for her: "її пенал", "її флешка" and "зачіска (чия?) її".
+    Each uses a noun outside this lesson''s inventory, and incidental is []. "The
+    T-703 example for her" therefore points the writer at an untaught noun (пенал,
+    verified as noun:inanim:m in rr-0ffdfeb23648d5814033) or at a grade-6 personal-versus-possessive
+    contrast. The plan should name what T-703 is cited for (attesting the possessive
+    use of її) and say that the learner-facing example uses an inventory noun, such
+    as шафа.'
+  evidence:
+    receipt: rr-79788b1ed7e11b39b635
+  could_be_a_gate: 'no'
+- id: F-3
+  status: active
+  locations:
+  - lesson: 2
+    step: s1
+    quote: «мій тато», «мій кіт», «моя мама»
+  dimension: learner_fit
+  severity: MINOR
+  claim: 'The L2 bridge has two problems. (a) It calls «мій кіт» and «твоя дитина»
+    position-4 chunks, but the position-4 plan (my-family s1, read as context) models
+    моя/твоя мама, мій/твій тато, моя/твоя сестра, мій/твій брат and наш/ваш дідусь.
+    The cat and child nouns appear there without possessives. The writer would claim
+    recall of combinations the learner never met. (b) L1 teaches endings as a first
+    gender clue. тато ends in -о but is masculine (VESUM noun:anim:m:v_naz), and дитина
+    is feminine (noun:anim:f:v_naz). The plan flags дитина as the proof that gender
+    belongs to the noun but leaves «мій тато» unflagged, though it is the most direct
+    counterexample to the -о clue. Fix: present those two as new combinations of known
+    words, and name тато beside дитина.'
+  evidence:
+    receipt: rr-0ffdfeb23648d5814033
+  could_be_a_gate: 'no'
+- id: F-4
+  status: active
+  locations:
+  - lesson: 4
+    field: slug
+    quote: his-hers-and-my-desk
+  dimension: engine_or_gate
+  severity: MINOR
+  claim: The grammar registry records G-a1-030 (his and her possessives keep one form
+    across genders) as introduced at position 8, lesson his-hers-and-my-desk. Plan
+    v13 L4 introduces no grammar and no form for his, and the scope sidecar lists
+    only G-a1-027..029. A learner state derived from the registry would mark the invariant-possessive
+    point and "his" as taught when the planned lessons teach neither. The slug also
+    still promises "his". The changelog defers this until the form for his has verified
+    stress. The registry's introduced_at should be cleared, or moved to the position
+    that will teach it, so later positions do not assume it.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-0ffdfeb23648d5814033
+      outcome: hits_but_no_support
+  could_be_a_gate: yes — compare each _grammar.yaml introduced_at (position, lesson)
+    against the grammar ids that plan lesson introduces

@@ -133,13 +133,13 @@ def test_unbackticked_line_ref_fails_generation(tmp_path: Path) -> None:
 
 
 def test_backticked_ref_en_dash_fails_generation(tmp_path: Path) -> None:
-    mutated = _mutated_doc(tmp_path, "handwritten letters (`:571-572`)", "handwritten letters (`:571–572`)")
+    mutated = _mutated_doc(tmp_path, "handwritten forms (`:571-572`, §13)", "handwritten forms (`:571–572`, §13)")
     with pytest.raises(generate_arc.ArcGenerationError, match="ASCII hyphen"):
         generate_arc.generate_yaml(mutated)
 
 
 def test_inverted_line_ref_range_fails_generation(tmp_path: Path) -> None:
-    mutated = _mutated_doc(tmp_path, "handwritten letters (`:571-572`)", "handwritten letters (`:572-571`)")
+    mutated = _mutated_doc(tmp_path, "handwritten forms (`:571-572`, §13)", "handwritten forms (`:572-571`, §13)")
     with pytest.raises(generate_arc.ArcGenerationError, match="inverted range"):
         generate_arc.generate_yaml(mutated)
 

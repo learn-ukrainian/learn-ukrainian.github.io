@@ -1,0 +1,72 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-13-13527-cont-03
+  attempt_id: b8
+  manifest_sha256: 84c9d07ff08ac7ec70ac0458b88771d6dfbe7258f2171e13598e072bcb3e99fe
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "c47fee706b4a69d71a69e5db52a6abf895a78da9d9c4c468475ab3d070058277"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities: clean
+  evidence_fit:
+  - F-2
+  standard_and_ulp:
+  - F-1
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 4
+    step: s1
+    quote: recall the textbook's statement and question descriptions from position
+      2
+  dimension: plan_defect
+  severity: MINOR
+  claim: 'Arc position 3 asks the module to recycle intonation as well as stress.
+    Stress is practised in lesson 3, but intonation gets only one line in the lesson
+    4 teach text, and no evidence id in lesson 4 supports it. Nothing practises question
+    intonation either: not lesson 2, where «Як вас звати?» is taught, and not the
+    recap criteria. Under R-26 the writer cannot quote a textbook it is not given,
+    so this duty would be either skipped or written from memory. A source exists that
+    the pack could bind: search_text rr-420f5278be40db34512e (8-klas-ukrmova-zabolotnyi-2025_s0047)
+    says that in a question the tone rises at the end and the word carrying the point
+    of the question is set apart by intonation. Binding that source and practising
+    it on the name question in lesson 2 or the recap would serve this duty. This also
+    touches the sequencing check.'
+  could_be_a_gate: 'no'
+  evidence:
+    receipt: rr-420f5278be40db34512e
+- id: F-2
+  status: active
+  locations:
+  - lesson: 4
+    step: s1
+    quote: differing consonant and give a brief English meaning cue for each word
+  dimension: evidence_gap
+  severity: MINOR
+  claim: 'Lesson 4 asks for an English meaning cue for each of the six printed pair
+    words. Only дам gets a gloss in the plan ("I will give"). The cited quotes T-206,
+    T-211, T-212, T-215 and T-216 show print and the pairs, not meanings, and the
+    validator reports that везти and голод match no word-store record. The writer
+    would therefore gloss везти, вести, голод, холод and там from memory. The choice
+    matters: СУМ-20 (mirror, rr-b0153dd489e22dd37dbf) lists two senses for везти,
+    transport by vehicle and the impersonal colloquial ''be lucky'', so the gloss
+    needs a source. This is a pack-builder task: bind sourced glosses for the pair
+    words. They should not become core vocabulary, because arc r4.1 says these examples
+    are not admitted learner vocabulary.'
+  could_be_a_gate: yes — every word the plan tells the writer to gloss resolves to
+    a word-store record or pack entry carrying a sourced gloss
+  evidence:
+    receipt: rr-b0153dd489e22dd37dbf

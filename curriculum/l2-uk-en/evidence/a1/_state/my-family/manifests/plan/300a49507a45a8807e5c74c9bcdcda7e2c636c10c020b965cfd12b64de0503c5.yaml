@@ -1,0 +1,51 @@
+inputs:
+  arc:
+    path: curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml
+    sha256: ff1a22c4572d5a0b1668641c5c31c3e5e1fb63b899e7e6cde7a6a3a533a27457
+  arc_source:
+    path: docs/epics/fresh-build-a1-arc.md
+    sha256: 98fe11dfd67f439bd51f2f82183aa351ab5c6cfdb85006101da69865fbdb8454
+  decisions:
+    path: curriculum/l2-uk-en/lesson-plans/a1/_decisions.yaml
+    sha256: f22f6507d70c3ba26253a2757994c04714d9d633c8071c17c4dc8e64ab230960
+  grammar:
+    path: curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml
+    sha256: 64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a
+  learner_state:
+    path: curriculum/l2-uk-en/evidence/a1/_state/my-family/plan-review.learner-state.yaml
+    sha256: ab470cb83b2c1633cd17983aecd93fdf7c85cc89af22ffd48a6ff5e6d0cfacf7
+  pack:
+    path: curriculum/l2-uk-en/evidence/a1/my-family.yaml
+    sha256: 9af2c970f3711a0972325fed6742c49cf70ec5c38c416cc23798b54ce5e6f637
+  pack_lock:
+    path: curriculum/l2-uk-en/evidence/a1/my-family.yaml.lock
+    sha256: d5b7d85f8f67a578ec482e37362dc10fbc430f2d30d2b9ecdea55d02c105e9fc
+  pack_verify_report:
+    path: curriculum/l2-uk-en/evidence/a1/_state/my-family/pack-verify.report.json
+    sha256: bc909ca11140c3862551daaa2a452681aaab46b3be812042ecb33158e08596a5
+  plan:
+    path: curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml
+    sha256: 279e198ce8d83e0da6cacc65ac15e6bba91d6346b6f42172b890f1f7e1ede2b2
+  requirements:
+    path: docs/epics/fresh-build-requirements.md
+    sha256: fbbe55990264441591b3158adb928621da26bf726c620729bcddd4f6b17ed67f
+  scope:
+    path: curriculum/l2-uk-en/lesson-plans/a1/_scope/my-family.yaml
+    sha256: 2ae89379cb04f329110e594c354170270d3338d3251a523fbc3bf51bffa09acb
+  validate_report:
+    path: curriculum/l2-uk-en/evidence/a1/_state/my-family/plan-validate.report.json
+    sha256: c9dbf71f93127867bfa89000a61f97e55c6c64157d5ec4e410d748716d348fde
+  words:
+    path: curriculum/l2-uk-en/evidence/a1/_words.yaml
+    sha256: 322d5a1d899b9cb5b88c6f216e653a735c3654ec1646ecf027efb8fe98c974f2
+  words_lock:
+    path: curriculum/l2-uk-en/evidence/a1/_words.yaml.lock
+    sha256: 513cedd5c012492a550426321e292982be6a0811d89cfd580b85017720d155ee
+kind: plan
+learner_state:
+  sha256: 362a2cc64c1d9100bdeb58d5e35db19f26861927aca098e1e2fc8c89ffafa91d
+  source: planned_state
+level: a1
+manifest_schema: 1
+position: 4
+slug: my-family

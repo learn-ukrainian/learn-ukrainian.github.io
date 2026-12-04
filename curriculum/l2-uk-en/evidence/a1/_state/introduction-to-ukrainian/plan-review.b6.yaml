@@ -1,0 +1,70 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-13-13527-cont-01
+  attempt_id: b6
+  manifest_sha256: 05113666fd6306ccc2008948c81135c315824d6c0f9b368d46a834ec045d1c02
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "9302bfaa8e0bd920a5b89d06fdd497984192a177e21f14543f5408711b1e4cfd"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing:
+  - F-2
+  sizing: clean
+  inventory: clean
+  activities: clean
+  evidence_fit: clean
+  standard_and_ulp:
+  - F-1
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: Preview four A1 course outcomes in English.
+  dimension: job
+  severity: MINOR
+  claim: 'The course-outcome preview names only greeting, self-introduction, a short
+    exchange and recognising a printed label. Its only written-language outcome is
+    recognition, and no writing outcome appears. Arc D2.4 makes writing (forms, postcard,
+    SMS), listening and real-world reading A1 lesson duties. Objective 4 promises
+    "oral and written A1 course outcomes", and the lesson 2 recap''s "written-language
+    goal" can only be drawn from this preview. Learners may therefore set goals from
+    a narrower A1 than the course delivers. Suggested fix: frame the four as first-weeks
+    outcomes, or add one supported-writing outcome (for example, writing one''s name
+    on a form). The search found no Standard text in the corpus to cite, so this stays
+    unsupported and MINOR. It also bears on title_describes_job (objective 4).'
+  unsupported_by_source:
+    searches:
+    - receipt: rr-23e60200d1413f1c21c5
+      outcome: hits_but_no_support
+- id: F-2
+  status: active
+  locations:
+  - lesson: 2
+    step: s1
+    quote: Compare the choices in a1 before making a personal routine.
+  dimension: activity
+  severity: MINOR
+  claim: 'Lesson 2''s only practice for the worked routine (a1, the three-situation
+    quiz) has placement workbook, yet s1 says learners compare a1''s choices before
+    the personal recap in s2. Changelog 5.0 also says all three decisions are rehearsed
+    before the recap. In the lesson layout the recap sits in the lesson body and the
+    workbook is a separate tab, so learners may reach the recap without the rehearsal.
+    This breaks the R-27 order of small theory, then practice, then the larger task.
+    Fix: make a1 inline between s1 and s2, and keep a separate workbook item so the
+    A1 workbook-presence rule is still met. This is plan-structural, with no source
+    to cite, so it stays MINOR.'
+  unsupported_by_source:
+    searches:
+    - receipt: rr-ef72a46680e69ad86679
+      outcome: hits_but_no_support

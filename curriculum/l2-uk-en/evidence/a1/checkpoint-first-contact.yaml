@@ -1,11 +1,11 @@
 built_with:
-  mcp_commit: c7e4971b4866a404564a93624f6403d78225770a
+  mcp_commit: 61cbc7229319c80c2e2c743ff529d1838efb49a8
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
-  russian_patterns: cea20f621ff446aa37345c57d23b1a5123c0496abe60530c1a9978f63c0f0803
-  sources_db: 7a123613fe1f8296a3b1e43498f55854aabfd0cf4438efbd2a058e41d9af7ee8
+  russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
+  sources_db: 05a4c255729059812bc2b1440789cbc8ae2c87e0702a9552de5c419d97466164
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
-  trie: cf809c8520d4e8cf6233101649e89e001a7e3faf26aea8d8aeb72d234ce613f2
+  trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
   ulif_forms: pending
   vesum: 53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680
 evidence_schema: 1
@@ -110,74 +110,108 @@ texts:
     row_sha256: 348ae03ef66d40ffd9bb6bdcdd70019249522c6963aba3b7e75007ca81397ebb
     section_id: 28663
   supports: A purposeful first-contact exchange; checkpoint uses only inventory acquired in positions 2-6.
-- id: T-602
-  quote: '— Доброго ранку! Ти не бачило
+- id: T-603
+  quote: 'Аа Бб Вв Гг Ґґ Дд Ее Єє Жж Зз Ии Іі Її
 
-    мою маму?
+    (а) (бе) (ве) (ге) (ґе) (де) (е) (є) (же) (зе) (и) (і) (ї)
 
-    — А яка твоя мама?
+    Йй Кк Лл Мм Нн Оо Пп Рр Сс Тт Уу Фф
 
-    — Моя мама найкраща! Вона добра
+    (йот) (ка) (ел) (ем) (ен) (о) (пе) (ер) (ес) (те) (у) (еф)
 
-    й ласкава. У неї гарний голос.
+    Хх Цц Чч Шш Щщ Ьь Юю Яя
 
-    — Ось твоя мама!
+    (ха) (це) (че) (ша) (ща) (м’який знак) (ю) (я)
 
-    — Ні, це не моя мама!
+    Знаки письма вивчає розділ науки про мову, що має назву графіка.
 
-    — Я знаю, де твоя мама! Ідемо,
+    За алфавітом розташовано слова в словниках, довідниках, списках та
 
-    покажу.
+    ін. Знання алфавіту спрощує пошук потрібного слова чи прізвища.
 
-    — Ось твоя мама!
+    2. Розташуйте слова за алфавітом.
 
-    Пухнастик так злякався великої білої
-
-    свині, що кинувся тікати. Його побачив
-
-    Барвистий Метелик.
-
-    — Біжи за мною. Я приведу тебе
-
-    до мами.
-
-    Pidruchnyk.com.ua
-
-    — Матусю! Я дуже радий тебе ба-
-
-    чити! Ти найкраща, наймиліша, най-
-
-    добріша мама у світі! (за Юлією Карпен-
-
-    ко).
-
-    Яка пригода сталася з кошеням? До кого
-
-    воно зверталося за допомогою? Чому всі зві-
-
-    рята приводили його до своїх мам? Хто до-
-
-    поміг Пухнастику? Які слова він сказав, коли
-
-    зустрів свою маму?
-
-    100'
-  sha256: 862eab57781013abddcaa3c256fac24249a6f3be211011b4362d8d745710d0ab
+    Ґанок, гасити, ґатунок, гасіння, доміно, думка, ялівець, базилік, осно-'
+  sha256: fe6f90a0e2474e55f3d2a8645079efe2330183ee6629e94f2f622f726bd1a40a
   source:
-    author: zaharijchuk
-    chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0099
-    file: 1-klas-bukvar-zaharijchuk-2025-2
-    grade: '1'
+    author: avramenko
+    chunk_id: 5-klas-ukrmova-avramenko-2022_s0081
+    file: 5-klas-ukrmova-avramenko-2022
+    grade: '5'
     kind: textbook
-    page: 102
-    row_sha256: 090bdf75a8a0484dab81ccf6b55269d8cfbf32bc0bb0fefe4778b43c1e3f484b
-    section_id: 13161
-  supports: Previously acquired family labels used for an optional photograph or fictional profile.
+    page: 80
+    row_sha256: 0302d10ff5cfd49faa3167bca68f94bd0f0c2f41cc7f9c521c42741749e738d8
+    section_id: 26258
+  supports: Gives the printed alphabet reference for matching capital and small letters.
+- id: T-604
+  quote: 'Перегляньте портрети видатних українців.
+
+    Назвіть їхні імена, користуючись довідкою.
+
+    Довідка
+
+    Тарас Шевченко, Богдан Хмельницький, Іван Франко,
+
+    Петро Сагайдачний, Леся Українка, Іван Мазепа.'
+  sha256: 9f395b12e4977eddd2deb96b9846200b2c523189aed6eddb477ea8dff6d66e25
+  source:
+    author: vashulenko
+    chunk_id: 2-klas-ukrmova-vashulenko-2019-1_s0052
+    file: 2-klas-ukrmova-vashulenko-2019-1
+    grade: '2'
+    kind: textbook
+    page: 54
+    row_sha256: dd12da48f8b125365bf1f27e512da7134add38a1cd5ad60635626d58a5573be1
+    section_id: 22052
+  supports: Gives the printed name and surname example. Show only the selected proper name.
+- id: T-605
+  quote: Мій тато завжди
+  sha256: 4ab579a79e567f543a894cbd6d19aeca10e15a2654b2a1fa7e46ea5822793ea3
+  source:
+    author: bolshakova
+    chunk_id: 2-klas-ukrmova-bolshakova-2019-1_s0092
+    file: 2-klas-ukrmova-bolshakova-2019-1
+    grade: '2'
+    kind: textbook
+    page: 92
+    row_sha256: 34f8163b6adebbbbe649ff76eba0e367daab1e5c2a48a9d00c3780a2e73aaa73
+    section_id: 50622
+  supports: Gives the father caption opening. Show only the first two words.
+- id: T-606
+  quote: "Я з…                                              I am from…\n              • Аме́рики                         \
+    \               • America (USA)\n              • Австра́лії                                      • Australia\n       \
+    \       • А́нглії                                         • England\n              • По́льщі                         \
+    \                • Poland\n              • Брази́лії                                       • Brazil\n              • Аргенти́ни\
+    \                                      • Argentina"
+  sha256: ce420b11f53645202a76fce328b7bbefcd83bed3303275f448dc0d2a30f0a149
+  source:
+    author: Ukrainian Lessons Podcast
+    chunk_id: ulp-1-00-lesson-notes_l0004_w010
+    file: ulp-1-00-lesson-notes
+    grade: ''
+    kind: textbook
+    page: null
+    row_sha256: 41b234bfa28c69a23da820aefb9e76f5a1c922289a262e7c664f0b853cfff452
+    section_id: null
+  supports: Gives the fixed origin frame already practised on the course profiles.
+- id: T-607
+  quote: 'structure — “Subject — profession”:'
+  sha256: 270c34ec146d025bea6f6b14b5633b6915bf91a3982b32bf3f408531b601c637
+  source:
+    author: Ukrainian Lessons Podcast
+    chunk_id: ulp-1-00-lesson-notes_l0008_w003
+    file: ulp-1-00-lesson-notes
+    grade: ''
+    kind: textbook
+    page: null
+    row_sha256: 7d0d478899c16dffe478fa2e58450dc30a0a6caf30eaa6b8e2088916cb2a8d65
+    section_id: null
+  supports: Gives the occupation reply frame. Fill it with the acquired profession records.
 videos:
 - channel: Ukrainian with Olha
   checked:
     content_type: text/html
-    date: '2026-10-31'
+    date: '2026-12-01'
     final_url: https://www.youtube.com/watch?v=3zZWCCS7igw
     http_status: 200
   id: V-601
@@ -189,3 +223,45 @@ videos:
   use: Collected first-introduction video, used as supported listening input before a live adult introduction. Untaught words
     remain exposure. Show the whole video visibly with sound and picture. No verified word-level timing or models.words is
     claimed.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-01'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/13_yak_vas_zvaty.mp3
+    http_status: 200
+  id: V-602
+  models:
+    letters: []
+    segment: 0–1.437891
+    words:
+    - W-298
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/13_yak_vas_zvaty.mp3
+  use: Hear the formal name question and answer with a chosen name.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-01'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/12_mene_zvaty.mp3
+    http_status: 200
+  id: V-603
+  models:
+    letters: []
+    segment: 0–1.336213
+    words:
+    - W-296
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/12_mene_zvaty.mp3
+  use: Hear the start of the reply and compare it with your own.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: audio/mpeg
+    date: '2026-12-01'
+    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/4_dobryi_vechir.mp3
+    http_status: 200
+  id: V-604
+  models:
+    letters: []
+    segment: 0–1.016689
+    words:
+    - W-289
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/4_dobryi_vechir.mp3
+  use: Hear the evening greeting and listen for the first-syllable stress in the word for evening.

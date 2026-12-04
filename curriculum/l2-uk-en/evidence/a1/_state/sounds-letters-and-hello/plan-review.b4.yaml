@@ -1,0 +1,68 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-13-13527-cont-02
+  attempt_id: b4
+  manifest_sha256: 2e86d66fd38b1e2d86e29f03d188d1447b9022ebe3e0ed8fe1393e80b45dc280
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "18629df6d25cd0ea5a30919e8720fc718cecbd22cbfc2a8b7628605b2c47a007"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-1
+  activities: clean
+  evidence_fit:
+  - F-2
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 3
+    step: s2
+    quote: Play V-111 for greeting a new acquaintance.
+  dimension: learner_fit
+  severity: MINOR
+  claim: W-295 «Вітаю!» is a core item introduced in lesson 3 for greeting a new acquaintance,
+    but it never comes back. It is missing from the recycled lists and steps of lessons
+    4 and 5, and from the lesson 6 recap, where the receptionist opening is limited
+    to the time-of-day formulas. PULS rates вітати A1 (query_cefr_level rr-e51cab8bad75ccb56da1),
+    so the item is worth keeping active. Recycle it in L5 (for example as an alternative
+    opening in the a2 receptionist exchange or as a repair option in a3) or offer
+    it in the L6 opening choice.
+  expected: вітати (A1, дієслово (недок.))
+  evidence:
+    receipt: rr-e51cab8bad75ccb56da1
+  could_be_a_gate: yes — flag any core id introduced in a non-recap lesson that appears
+    in no later lesson's uses or recycled list within the module
+- id: F-2
+  status: active
+  locations:
+  - lesson: 4
+    step: s1
+    quote: T-104 for the voice cue
+  dimension: evidence_use
+  severity: MINOR
+  claim: In the stress step, T-104 is cited as 'the voice cue', but its source text
+    (search_text rr-b138c48b844d49220a47, chunk 5-klas-ukrmova-zabolotnyi-2023_s0134)
+    is a sentence-purpose intonation exercise (statement, question and command), not
+    a stress cue. Stress prominence is T-103's role. Its sample sentences also contain
+    letters outside the 12 acquired at this position (Д, Ч, Ю, С, Х, Ж), so the instruction
+    leaves the writer free either to print undecodable Ukrainian or to use the evidence
+    for something it does not show. State T-104's role explicitly (the same words
+    voiced as a statement versus a question, described in English and heard, never
+    printed) or remove it from s1.
+  expected: Діти читають сучасні художні твори.
+  evidence:
+    receipt: rr-b138c48b844d49220a47
+  could_be_a_gate: 'no'

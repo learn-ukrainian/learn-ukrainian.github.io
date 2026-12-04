@@ -1,0 +1,80 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-10-13527-things-have-gender-a2"
+  attempt_id: "a1-10-13527-things-have-gender-a2"
+  manifest_sha256: "0c58ca4cbc5f49d119d016946da6bfeae83b944c68bd9b7c41a9692f4bf7e2eb"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "claude-opus-5-5"
+  harness: "claude-code"
+  family: "anthropic"
+  prompt_sha256: "30b41a873746e8ac210dffea23ff08a0848b0cc58e00e2382efc24f45de326f3"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  # quoted_forms: verify_words (VESUM) rr-d3378cd79f9f626662bc found 42/42 forms with no bad/subst/alt/arch/dialect marker in the lesson sense:
+  # книга, книжка, підручник (noun:inanim:f/m:v_naz); мій/моя/моє, твій/твоя/твоє, наш/наша/наше, ваш/ваша/ваше, їхній/їхня/їхнє (adj:m/f/n:v_naz:pron:pos);
+  # його, її (adj:*:v_naz:nv:pron:pos, invariant); двері (noun:inanim:p:v_naz:ns, plural-only); all 22 object nouns and він/вона/воно match the plan's gender tags.
+  # check_russian_shadow: їхній rr-70ec89d485264d727278 (no_hits), книга rr-523fd15455c4ee7412fb (no_hits).
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  # inventory: query_cefr_level книга -> A2 (PULS id 3767) rr-0f17a651424d15f12da7; їхній -> A1 (PULS id 3941) rr-232285600b58445f6d31.
+  # The A2 core nouns (книга, рюкзак, ноутбук, гаманець) are assigned to position 8 by the accepted arc r6 §12(a)/(g) OHO ledger. That is an operator decision and is not reopened here.
+  inventory: clean
+  activities:
+    - F-1
+    - F-2
+  # evidence_fit: search_text 6-klas-ukrmova-litvinova-2023_s0264 rr-c13b61dbfe7c36ba686d returns the T-702 owner→possessive matrix (мій…їхнє, його, її) cited for L2–L4.
+  # search_text 6-klas-ukrmova-avramenko-2023_s0181 rr-d20a1d4ba0cae1cbe181 returns the T-703 personal-vs-possessive його/її contrast ("його відповідь", "її пенал") cited for L4.
+  # verify_words rr-d3378cd79f9f626662bc tags двері as noun:inanim:p:v_naz:ns, which matches T-704's use for the plural-only exclusion.
+  evidence_fit: clean
+  # standard_and_ulp: S-701 (Standard :661-662, possessive gender forms мій…їхнє) is served by L2 (мій/твій), L3 (наш/ваш/їхній) and L4 (його/її contrast). The arc table places the possessive system at position 8 with chunks at 4, so nothing is taught earlier than the Standard places it.
+  standard_and_ulp: clean
+findings:
+  - id: F-1
+    status: active
+    locations:
+      - { lesson: 5, step: "s1", quote: "Include a his or her label and an agreeing possessive label." }
+    dimension: plan_defect
+    severity: MINOR
+    claim: >-
+      The recap task requires a his-or-her label, and its criteria require that "His and her keep their
+      form when the noun gender changes". The learner is told to compare these labels with the worked
+      label cards. However, the task's learner_reads for T-702 lists only the fifteen agreeing forms
+      (мій … їхнє) and omits його and її. The same T-702 source matrix prints "його, її" in the very row
+      the plan draws on (search_text rr-c13b61dbfe7c36ba686d, chunk 6-klas-ukrmova-litvinova-2023_s0264).
+      As planned, the permitted learner print for the recap leaves out exactly the invariant forms the
+      task and two success criteria depend on. A writer could then drop his/her from the printed worked
+      cards, so the comparison criterion could not be checked in writing. Fix: add його and її to the
+      learner_reads words for T-702. Both are taught core in L4 (W-232, W-278) and VESUM-attested as
+      invariant possessives (verify_words rr-d3378cd79f9f626662bc). This finding belongs under
+      activities as part of the A1 practical-recap judgement.
+    expected: "вона його, її вони їхній, їхня,"
+    evidence: { receipt: "rr-c13b61dbfe7c36ba686d" }
+    could_be_a_gate: "yes — every Ukrainian form a recap task's criteria or instruction require from a cited text record appears in that task's learner_reads words"
+  - id: F-2
+    status: active
+    locations:
+      - { lesson: 3, activity: "a2", quote: "Fill in the agreeing singular possessive form from the option bank" }
+    dimension: activity
+    severity: MINOR
+    claim: >-
+      L3 teaches the largest grammar load in the module: nine new agreement forms of наш/ваш/їхній, the
+      owner-versus-object number distinction and five new nouns. Its only workbook activity is a fill-in,
+      the type R-19 names as the dull example. Under the WP 23 in-place redesign, the operator accepted
+      fill-in only in constrained form, with 2–4 store-generated options per item. L2 a2 states "two to
+      four" options per item, but L3 a2 states only a nine-form option bank and gives no per-item limit.
+      As written, every blank could offer all nine forms. The task would then turn into scanning a list
+      rather than a focused owner-plus-gender choice. Fix: state 2–4 per-item options drawn from the bank.
+      Where the pack allows it, give L3's workbook an R-19 engaging model. A find-and-fix of possessive
+      agreement errors fits this material, and a textbook source for that operation exists in the corpus
+      (Avramenko grade 6 p. 182, chunk 6-klas-ukrmova-avramenko-2023_s0185, a correction item on
+      possessive misuse). The pack currently carries no exercises (pack-verify exercises_count 0), so
+      adding that model is an evidence_gap task for the pack builder, not a demand on the writer.
+    expected: "5. Це їх особиста справа."
+    evidence: { receipt: "rr-d20a1d4ba0cae1cbe181" }
+    could_be_a_gate: "yes — a fill-in activity declares a per-item option count between 2 and 4"

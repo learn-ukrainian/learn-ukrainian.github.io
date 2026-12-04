@@ -1,0 +1,149 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: takeover-a1-13527-p6
+  attempt_id: b1
+  manifest_sha256: 281ad0009f4530f18aa3d32f1c03b604f9ebbd2f508fff5696b2f30ff92d6acb
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "74d03bda2300cc6755d70d8a9eb97dc511115e075ca2954017169863303cf785"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-3
+  - F-5
+  activities:
+  - F-1
+  evidence_fit:
+  - F-2
+  standard_and_ulp:
+  - F-4
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 3
+    activity: a1
+    quote: formal ви neutral farewell («До побачення!», T-502)
+  - lesson: 3
+    step: s1
+    quote: («До побачення!» for ви)
+  dimension: activity
+  severity: MAJOR
+  claim: 'L3 makes «До побачення!» uniquely correct for a formal ви parting and «Бувай!»
+    uniquely correct for an informal ти parting. The same register split drives the
+    L3 a2 fill-in key. СУМ-20 (query_sum20 побачення, mirror article, receipt rr-634fdc5c16bfcde547fb)
+    describes «До побачення» as a general fixed farewell formula with no restriction
+    to ви. The source T-502 also lists «Бувай (бувайте)!» and «До побачення!» side
+    by side without a register split. So in the informal ти scene «До побачення!»
+    is also a correct reply, and the scored key would mark a correct answer wrong.
+    That teaches a false restriction. In addition, five scenes map one-to-one to five
+    options, so the last item can be solved by elimination. The a1 focus also calls
+    every option an "evening greeting or farewell", although it includes the daytime
+    «Гарного дня!». Fix: present «Бувай!» as the more casual choice without excluding
+    «До побачення!» from ти contexts, and give the informal scene a cue that rules
+    «До побачення!» out, or accept both answers. Use one more option than there are
+    scenes, or reuse options, to prevent elimination.'
+  evidence:
+    receipt: rr-634fdc5c16bfcde547fb
+  expected: усталена формула прощання
+  could_be_a_gate: 'no'
+- id: F-2
+  status: active
+  locations:
+  - lesson: 1
+    activity: a3
+    quote: early lift and lower ending heard in V-506
+  dimension: evidence_use
+  severity: MAJOR
+  claim: 'The scored L1 a3 quiz, and the worked pitch line in s1, depend on V-506
+    having an early lift and a lower ending. The distractor line has a lift at the
+    end. No cited pack record documents this contour: the V-506 record says only "Hear
+    the formal name question and answer with a chosen name" and has no pitch description.
+    A corpus source (search_text, Мариненко 2021, uni-ukrmova-punctuation-marynenko-2021_s0048,
+    receipt rr-01a95abefb273efd4708) says that questions highlight the question word
+    (it lists як) and also have a rise in pitch at the end. So the distractor contour
+    may also describe a natural reading of this question type. Авраменко grade 5 (same
+    receipt, chunk 5-klas-ukrmova-avramenko-2022_s0018) supports only the emphasis
+    on the question word. Without a source or a measured pitch track for V-506, the
+    key may be unfair or false. The pack builder should add a record that documents
+    the V-506 contour, or the plan should score only recognition of the emphasised
+    question word, which the source does support.'
+  evidence:
+    receipt: rr-01a95abefb273efd4708
+  expected: а також підвищення тону голосу наприкінці
+  could_be_a_gate: 'no'
+- id: F-3
+  status: active
+  locations:
+  - lesson: 2
+    quote: a family photo or a familiar belonging
+  - field: objectives
+    quote: Combine acquired identity, family and belonging labels
+  dimension: job
+  severity: MAJOR
+  claim: 'The arc job for position 6, the module focus, the objectives, the L2 job
+    and rationale, and the L4 task all promise belongings. After version 13.0 removed
+    W-188 (вишиванка) from practice, no belonging label remains in any lesson''s recycled
+    or uses list. L2 recycles only family labels and possessives (W-205, W-081, W-101,
+    W-010, W-011). The writer''s allowed set (gate M3) therefore holds no record for
+    the belonging route, so the belonging half of the arc job cannot be taught. This
+    also touches standard_and_ulp, because the arc job lists "family and belongings".
+    Acquired, VESUM-attested object labels from earlier positions are available, e.g.
+    дзеркало (W-218), ґудзик (W-216) and писанка (W-193) (verify_words, receipt rr-d7ed0208869f1d536de3).
+    Alternatively, record W-188 as pending stress rather than dropping the route.
+    Fix: recycle at least one acquired belonging label in L2 and L4, or remove the
+    belonging promise from the plan fields and record the arc residual.'
+  evidence:
+    receipt: rr-d7ed0208869f1d536de3
+  could_be_a_gate: yes — every inventory noun class named in the arc job must have
+    at least one recycled or introduced record in the plan
+- id: F-4
+  status: active
+  locations: []
+  scope:
+    lesson: 2
+  dimension: evidence_gap
+  severity: MINOR
+  claim: Arc r6 §(c), an operator decision, assigns «Що нового?» together with «Солодких
+    снів!», «дати п'ять» and «передати привіт» to position 6, before checkpoint 7,
+    which introduces nothing. The plan withholds all four as unresolved formula ids,
+    so the communicative prerequisites the arc owes position 7 are incomplete, and
+    nothing records who now owns them. The corpus has learner-facing Ukrainian Lessons
+    Podcast (ULP) use of «що нового» (search_text, chunk ulp-5-00-lesson-notes_l0161_w001
+    and siblings, receipt rr-044b595bbaa23af15807). This is a pack-builder and formula-binding
+    task, not a demand on this plan, but the residual needs a named owner before position
+    7 is planned.
+  evidence:
+    receipt: rr-044b595bbaa23af15807
+  expected: що нового
+  could_be_a_gate: yes — arc-owned formulas withheld from a position must be re-owned
+    by a later position or recorded as an accepted residual
+- id: F-5
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: with W-279 and W-007
+  dimension: engine_or_gate
+  severity: MINOR
+  claim: The plan validator note core_cefr_above_module flags W-279 як as B1 because
+    the word store binds PULS row 25, which is the particle sense. The lesson uses
+    як as an interrogative adverb («Як ви?», tagged adv:pron:int:rel in the record).
+    PULS rates that sense A1 (query_cefr_level як, row 26, receipt rr-c786937d14f5e9a4eb28).
+    The core choice is appropriate. The store's CEFR binding is wrong, and the gate's
+    warning is a false alarm.
+  evidence:
+    receipt: rr-c786937d14f5e9a4eb28
+  expected: як (A1, прислівник)
+  could_be_a_gate: yes — the word-store CEFR row's part of speech must match the record's
+    part of speech and tags

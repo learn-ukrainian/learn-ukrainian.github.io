@@ -1,0 +1,51 @@
+inputs:
+  arc:
+    path: curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml
+    sha256: ff1a22c4572d5a0b1668641c5c31c3e5e1fb63b899e7e6cde7a6a3a533a27457
+  arc_source:
+    path: docs/epics/fresh-build-a1-arc.md
+    sha256: 98fe11dfd67f439bd51f2f82183aa351ab5c6cfdb85006101da69865fbdb8454
+  decisions:
+    path: curriculum/l2-uk-en/lesson-plans/a1/_decisions.yaml
+    sha256: f22f6507d70c3ba26253a2757994c04714d9d633c8071c17c4dc8e64ab230960
+  grammar:
+    path: curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml
+    sha256: 64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a
+  learner_state:
+    path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/plan-review.learner-state.yaml
+    sha256: 07f25c9b111820148a789f7666c1e4a808c2654a3cc209b81cb3ff8c07f85236
+  pack:
+    path: curriculum/l2-uk-en/evidence/a1/reading-ukrainian.yaml
+    sha256: dc7e438f98f1772c076e922144fc82aa1ab4af6f9dc85a80f54a0e17d8022832
+  pack_lock:
+    path: curriculum/l2-uk-en/evidence/a1/reading-ukrainian.yaml.lock
+    sha256: c7a8f2091594edf8a736eb9ace23726940bfc59b2bb305ac563b8aa4122d78bf
+  pack_verify_report:
+    path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/pack-verify.report.json
+    sha256: 001e9bf6f55233a525f828ddb64faa0ca28f4096efa9b95513f715df8175f8c6
+  plan:
+    path: curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml
+    sha256: 30ca9e739954640598ac9d0fbd8e2195adf3acd7331beaf4a98bb4088948bb07
+  requirements:
+    path: docs/epics/fresh-build-requirements.md
+    sha256: fbbe55990264441591b3158adb928621da26bf726c620729bcddd4f6b17ed67f
+  scope:
+    path: curriculum/l2-uk-en/lesson-plans/a1/_scope/reading-ukrainian.yaml
+    sha256: 108ad65a90ad732a66f25d3d9c47848918b9c6b1ce5cf3c6e370430794ade42d
+  validate_report:
+    path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/plan-validate.report.json
+    sha256: 5c39ad2a98297640d4e04627e5d0dec27bb1b72174fedad506df14d04d6e74c3
+  words:
+    path: curriculum/l2-uk-en/evidence/a1/_words.yaml
+    sha256: d918d3155c15d290e57204b5c6a80c3b575d8f3a55a538c176e213f6d39615e4
+  words_lock:
+    path: curriculum/l2-uk-en/evidence/a1/_words.yaml.lock
+    sha256: 8f8f8f97747901c54e029efd32fe6ca4e95b698a5893ea1d1c00decf597db92d
+kind: plan
+learner_state:
+  sha256: 9673b0df1f1a057a5843ccc71d08799e8597ae96684335bf3bc8ba40b051b1ce
+  source: planned_state
+level: a1
+manifest_schema: 1
+position: 5
+slug: reading-ukrainian

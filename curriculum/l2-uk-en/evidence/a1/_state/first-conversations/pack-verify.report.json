@@ -9,7 +9,7 @@
     "texts_count": 5,
     "unsupported_open_count": 0,
     "unsupported_resolved_count": 0,
-    "videos_count": 2
+    "videos_count": 7
   },
   "errors": [],
   "kind": "pack-verify",
@@ -17,11 +17,11 @@
   "not_checked": [],
   "pack": {
     "path": "curriculum/l2-uk-en/evidence/a1/first-conversations.yaml",
-    "sha256": "d8afd475d303a0d364d8c73f3c52267f3ec964c8d857c2861b741e4373a72fc7"
+    "sha256": "09386a627d4d6fc68e4929a023bc7137b2f78d34b6bbabe22e5688f87ec6f811"
   },
   "pack_lock": {
     "path": "curriculum/l2-uk-en/evidence/a1/first-conversations.yaml.lock",
-    "sha256": "3acfab1128843c4a411307251eefdc801654eae08c10f452d08a74ab327e79a2"
+    "sha256": "fad853825b4cfbfc63cd1bab0322f0477aed27ff87a232787ccaa95ee1584424"
   },
   "report_schema": 1,
   "reports": [],

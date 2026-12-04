@@ -1,0 +1,153 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: cto-87f6-a1clean7-who-am-i-a3
+  attempt_id: cto-87f6-a1clean7-who-am-i-a3
+  manifest_sha256: 005db82eb865b71152634643641573b11fe08402f7f0ad4f585a8bd0affcaebc
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: claude
+  prompt_sha256: "a7e0c9a03e4c2b60230820a65534d51b8d6681457ad446f04ed03ec28d5d09cf"
+checks:
+  closing_shape: clean
+  title_describes_job:
+  - F-4
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing:
+  - F-6
+  sizing: clean
+  inventory: clean
+  activities:
+  - F-2
+  - F-3
+  evidence_fit:
+  - F-5
+  standard_and_ulp:
+  - F-1
+findings:
+- id: F-1
+  status: active
+  locations:
+  - field: objectives
+    quote: Introduce yourself or a chosen persona with a name, common profession and
+      supported origin phrase.
+  dimension: learner_fit
+  severity: MAJOR
+  claim: 'Position 3 owes the Standard line :485 ("найпоширеніші професії і види занять",
+    pack S-202). It also owes the adult-profession framing that accepted arc r6 (g)
+    names for this position: айтівець, інженер, викладач, дизайнер, лікар, студент,
+    журналіст. The plan teaches only two occupations, each as a gender pair: лікар/лікарка
+    and студент/студентка. It teaches two origin countries and no surname formula.
+    The accepted r6 (a) ledger (docs/epics/a1-oho-vocabulary-ledger.yaml) gives position
+    3 seventy-seven owning entries, including Моє прізвище..., викладач, інженер,
+    айтівець, юрист and Україна. The plan admits eleven core items, so the remainder
+    is orphaned. The level word store already holds records for these items: W-243
+    викладач (gloss "teacher"), W-260 інженер, W-259 айтівець, W-213 юрист, W-183
+    Україна and W-297 Моє прізвище.... PULS rates викладач A1 (receipt). An adult
+    learner who is a teacher or an engineer cannot state their own occupation. Arc
+    r4 allows supported oral chunks before decoding, so undecodable professions can
+    be taught orally, as the plan already does for «Як тебе звати?». Lessons 3 and
+    4 are light (three core words and zero core words), so they have room for this;
+    this also bears on sizing. W-297 has no bound gloss, so admitting it is a pack-builder
+    evidence gap rather than a writer task.'
+  evidence:
+    receipt: rr-1fd25f7042360df99baf
+  expected: викладач (A1, іменник)
+  could_be_a_gate: yes — compare plan core lemmas with ledger entries whose owning_position
+    equals the plan's position
+- id: F-2
+  status: active
+  locations:
+  - lesson: 5
+    step: s1
+    quote: one of the worked course profiles or use your own details if you wish.
+  dimension: activity
+  severity: MINOR
+  claim: 'The recap offers "use your own details". However, only two origin replies
+    are taught, with the genitive forms Кана́ди and Аргенти́ни verified (receipt),
+    and only four occupation labels. A learner who takes their own details would have
+    to produce an untaught genitive country form or an untaught profession. They then
+    could not meet the criteria "The origin reply matches the profile and uses the
+    practised stress" or "The name and occupation in your reply match your profile".
+    The #10105 recap rule rejects tasks that invite untaught constructions. Limit
+    personalisation to the learner''s own name, or teach the needed items (see F-1).'
+  evidence:
+    receipt: rr-e4481e6d2d75494b2262
+- id: F-3
+  status: active
+  locations:
+  - lesson: 4
+    step: s1
+    quote: Show the three pairs Д and Т, З and С, Г and Х from T-202 with a visible
+      mark for the member
+  dimension: activity
+  severity: MINOR
+  claim: 'The voicing contrast is taught and practised only with isolated sound cues.
+    In the a2 odd-one-out the learner says "three familiar sound cues". Х, a letter
+    acquired in lesson 2, appears in no learner word anywhere in the module, and Д
+    and С appear in no word in lesson 1, where they are introduced. The cited sources
+    teach voicing through minimal word pairs: T-202 "дам — там" and T-206 "Хід – хіт".
+    Arc r4.1 names діло–тіло as printable at position 3. With the letters acquired
+    by lesson 4, all six forms are decodable and found in VESUM (receipt). Used as
+    demonstration pairs, not admitted vocabulary, they would anchor Х and the д–т
+    and г–х families in real print. Without them the odd-one-out tests isolated sounds
+    rather than word recognition.'
+  evidence:
+    receipt: rr-66a827fcc70c66a0afda
+  expected: хіт
+- id: F-4
+  status: active
+  locations:
+  - lesson: 1
+    field: title
+    quote: лікар
+  dimension: job
+  severity: MINOR
+  claim: The lesson 1 title is the single noun лікар (VESUM noun:anim:m:v_naz, receipt).
+    The lesson's job is to read a name badge, say an occupation from a model and connect
+    Д, К, Л, С to their sounds. The title names one of four core words and none of
+    the badge or letter work (R-07). The other teach lessons use English titles that
+    describe their job. Retitle lesson 1 in the same way, for example a name-badge
+    and occupation title.
+  evidence:
+    receipt: rr-26d8b7db292ee390be8f
+- id: F-5
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: Apply the hard-before-е examples in T-206
+  dimension: evidence_use
+  severity: MINOR
+  claim: The stored T-206 quote is OCR-linearised. Its headers read ПРАВИЛЬНО НЕПРАВИЛЬНО
+    ПРАВИЛЬНО НЕПРАВИЛЬНО. Read in order, the soft transcriptions ([т′]еатр, [с′]ектор)
+    fall under the second ПРАВИЛЬНО and the hard ones under НЕПРАВИЛЬНО, the reverse
+    of the norm the plan teaches. A writer who reads the quote literally could invert
+    the rule. The same textbook states the rule unambiguously in chunk 5-klas-ukrmova-zabolotnyi-2023_s0108,
+    with a two-column ПРАВИЛЬНО ба[л]ет / НЕПРАВИЛЬНО ба[л′]ет table (receipt). Add
+    that chunk to the pack for G-a1-031, or annotate T-206's column mapping.
+  evidence:
+    receipt: rr-35f315778535173ff07a
+  expected: Вимовляйте [л] перед [е] твердо
+  could_be_a_gate: 'no'
+- id: F-6
+  status: active
+  locations:
+  - lesson: 3
+    step: s1
+    quote: label and «Канади» inside the fixed reply
+  dimension: learner_fit
+  severity: MINOR
+  claim: Lesson 3 places «Канада» next to «Канади», a genitive form (VESUM v_rod,
+    receipt). The arc's system-or-chunk table makes the genitive "chunk only" at A1,
+    and D3 permits a chunk only when the plan marks it as a chunk and the lesson does
+    not analyse it. The plan neither marks the origin reply as a chunk nor tells the
+    writer not to explain the ending change. The side-by-side display invites an explanation.
+    Mark «Я з Канади» and «Я з Аргентини» as memorised chunks and state that the form
+    difference is not explained.
+  evidence:
+    receipt: rr-26d8b7db292ee390be8f

@@ -1,0 +1,189 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: cto-87f6-a1clean7-reading-ukrainian-a1
+  attempt_id: cto-87f6-a1clean7-reading-ukrainian-a1
+  manifest_sha256: 72b9bf407af2dd184d836bc3546a77ae6e02fe8e7648a4d8bce1868661a35f88
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "ec0951d756e614b8f2682df3d17cbe82ae26fd714f8a9c6fa70e3b7f0a1b2714"
+checks:
+  closing_shape: clean
+  title_describes_job:
+  - F-6
+  - F-8
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing:
+  - F-3
+  inventory:
+  - F-1
+  activities:
+  - F-2
+  evidence_fit:
+  - F-5
+  standard_and_ulp:
+  - F-4
+  - F-7
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: Read the three source-verified culture labels after the letter practice.
+  dimension: learner_fit
+  severity: MAJOR
+  claim: 'Lesson 1 acquires Ґ, Ж, Ч, Ш, Щ, Ц and Ф, but no core or recycled word anywhere
+    in the module contains Ж, Ч, Щ or Ф. Ш appears only in вишиванка, Ц only in українець,
+    and Ґ only in ґудзик. The learner therefore never decodes a printed word with
+    four of the seven new letters, which defeats the arc job "decode unfamiliar combinations
+    of taught letters". The operator-accepted arc r6 §12(a) assigns жук, юшка, їжа,
+    булава, тризуб and Тарас Шевченко to position 5. The plan omits all six, although
+    the level word store already holds жук (W-219), юшка (W-215), їжа (W-121) and
+    булава (W-242). VESUM attests жук, юшка, їжа, щука, булава, Польща and Франція
+    with marker-free noun analyses (verify_words rr-9023ac72bee8343717d4). PULS places
+    жук at B1 (query_cefr_level rr-7b2e907201c363a37aaa), the same band as the admitted
+    ґудзик and дзвінок. Fix: add these r6-owned words, recycle Тарас Шевченко in the
+    directory task, and print Франція/Польща now that Ф and Щ are acquired.'
+  evidence:
+    receipt: rr-9023ac72bee8343717d4
+- id: F-2
+  status: active
+  locations:
+  - lesson: 2
+    activity: a2
+    quote: Reconstruct acquired display-label words from their letters
+  - lesson: 1
+    activity: a1
+    quote: Match Ґ, Ж, Ч, Ш, Щ, Ц, Ф and their small forms to the visible source cues.
+  dimension: activity
+  severity: MAJOR
+  claim: 'Lesson 2''s job is to keep Щ distinct from Ш and Ч, but its workbook anagram
+    targets contain no Щ or Ч. The targets are писанка, калина, лелека, вишиванка,
+    герб and прапор; only вишиванка has Ш. Lesson 1''s letter-matching activity targets
+    W-188, W-189 and W-194, which together contain only one of the seven letters it
+    drills (Ш). So neither activity tests its step. Sourced practice words exist:
+    щука appears in the Заболотний orthoepic trainer and щастя in Авраменко (search_text
+    rr-a74bde16d99abee85f78). The related missing-inventory problem is F-1 under inventory.'
+  evidence:
+    receipt: rr-a74bde16d99abee85f78
+  expected: 'щ [шч]: щастя [шчаст′а], дощ [дошч]'
+- id: F-3
+  status: active
+  locations:
+  - lesson: 1
+    field: job
+    quote: Read useful culture labels with the remaining seven letters and distinguish
+      two single-letter voice pairs.
+  - lesson: 2
+    field: job
+    quote: Read and say short culture labels while keeping the last hushing letter
+      distinct.
+  dimension: learner_fit
+  severity: MAJOR
+  claim: 'The letter load is lopsided. Lesson 1 crams all seven new glyphs, both voice-pair
+    contrasts (ґ–к, ж–ш) and three new words into one ~45-minute lesson; earlier positions
+    introduced 4–5 letters per lesson. Lesson 2 introduces no letter at all, and its
+    only point (Щ = [шч]) could be one step of a neighbour. Spreading the letters
+    would let each lesson print words with its own letters, which also fixes F-1 and
+    F-2. Example split: Ґ, Ж, Ш with ґ–к and ж–ш in lesson 1; Ч and Щ in lesson 2;
+    Ц and Ф alongside дж–ч and дз–ц in lesson 3. The source trainer groups the material
+    the same way (search_text rr-a74bde16d99abee85f78, 5-klas-ukrmova-zabolotnyi-2023_s0061).'
+  evidence:
+    receipt: rr-a74bde16d99abee85f78
+- id: F-4
+  status: active
+  locations:
+  - lesson: 4
+    step: s1
+    quote: Name acquired letters and locate words in alphabet order using T-401.
+  dimension: evidence_gap
+  severity: MAJOR
+  claim: 'The arc requires letter names at position 5, and the recap criterion requires
+    a name "spelled with letter names". No pack record gives the Ukrainian letter
+    names. T-401 only tells pupils to name letters, and V-203 and V-401 carry no verified
+    models (models.letters is empty). The writer would therefore have to supply the
+    names from memory. A corpus source exists: Вашуленко grade 2 (2-klas-ukrmova-vashulenko-2019-1_s0024)
+    models letter names (search_text rr-a74bde16d99abee85f78). The pack builder should
+    add a complete sourced letter-name record.'
+  evidence:
+    receipt: rr-a74bde16d99abee85f78
+  expected: А, бе, е, те, ка, а.
+- id: F-5
+  status: active
+  locations:
+  - lesson: 4
+    step: s1
+    quote: Use T-404 for proper-name capitals and T-405 for the attested derived-adjective
+      contrast.
+  dimension: evidence_use
+  severity: MINOR
+  claim: The capitalisation evidence does not cover what lesson 4 teaches. T-404 covers
+    only names of states. T-405 is a word-formation table (київський → Київщина),
+    not a capitalisation rule, and invites teaching Київщина. Nothing in the pack
+    explains the lowercase person nouns українець/українка or the capitals in personal
+    names and surnames, though the lesson and recap ask for both. Правопис 2019 §49.1
+    (capitals for names and surnames) and §49.6 (lowercase nouns for nationality)
+    state both rules (query_pravopys rr-0e6bb15a28c67c1ebc10). Cite §49 alongside
+    S-401 instead of relying on T-405.
+  evidence:
+    receipt: rr-0e6bb15a28c67c1ebc10
+  expected: Назви народів, племен, а також людей за національною
+- id: F-6
+  status: active
+  locations:
+  - field: focus
+    quote: Complete the alphabet through useful labels and short exchanges.
+  dimension: job
+  severity: MINOR
+  claim: 'The focus (and the arc job) promises short exchanges, but no lesson plans
+    one: there is no dialogue, and the recap is a solo task. T-401 itself models an
+    exchange in which a doctor asks the patient to name letters (search_text rr-a74bde16d99abee85f78).
+    A spelling-your-name exchange that recycles Як вас звати? / Мене звати... (W-298,
+    W-296, neither recycled here) would fulfil the promise and serve the letter-name
+    goal.'
+  evidence:
+    receipt: rr-a74bde16d99abee85f78
+  expected: назвати букви, які ви
+- id: F-7
+  status: active
+  locations:
+  - lesson: 5
+    step: s1
+    quote: write the supported name and surname for a badge
+  dimension: job
+  severity: MINOR
+  claim: The arc's skills line for this position includes "copy familiar labels" (Standard
+    S-403, переписати знайомі слова й короткі фрази … написи). No step has the learner
+    copy a label. Lesson 4 copies a name; the recap writes a name and only reads and
+    places labels. A step where the learner copies the chosen label onto the display
+    card would cover S-403. This is a plan-coverage judgement with no direct tool
+    source.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-a74bde16d99abee85f78
+      outcome: hits_but_no_support
+- id: F-8
+  status: active
+  locations:
+  - lesson: 1
+    field: title
+    quote: прапор
+  - lesson: 2
+    field: title
+    quote: писанка
+  dimension: job
+  severity: MINOR
+  claim: The titles of lessons 1 and 2 do not show their jobs. прапор contains none
+    of the seven letters lesson 1 acquires. писанка contains no hushing letter, although
+    lesson 2 is about keeping Щ distinct. Both forms are attested (verify_words rr-9023ac72bee8343717d4);
+    the issue is fit, not form. A title word containing the lesson's target letters
+    (for example from the F-1 words) would describe the job.
+  evidence:
+    receipt: rr-9023ac72bee8343717d4

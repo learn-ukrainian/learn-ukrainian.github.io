@@ -3,16 +3,16 @@ module: things-have-gender
 level: a1
 sequence: 8
 slug: things-have-gender
-version: '1.0'
+version: '13.0'
 title: Рід іменників
-subtitle: Familiar belongings, noun gender and the complete singular possessive set
-focus: Identify familiar belongings using noun gender and the complete singular possessive set, including
-  наш, ваш, їхній Adult or teen situations retain English support. Private-book wording is not teaching
-  material. Unresolved formula ids remain withheld from teaching and scoring.
+subtitle: Familiar belongings, noun gender and singular possessive labels
+focus: Identify familiar belongings using noun gender and singular possessives, including наш, ваш,
+  їхній. Read and make labels for the things people use at home and in a shared study space,
+  with English support.
 objectives:
 - Identify familiar belongings with sourced masculine, feminine and neuter singular noun classes.
 - Use all singular-gender forms of my, your, our, polite/plural your and their.
-- Use invariant his and her labels and distinguish owner meaning from noun agreement.
+- Recognize the taught labels for her belongings and use one to identify an owner.
 - Read and produce useful labels that allow another person to identify an object and its owner.
 connects_to:
 - what-is-it-like
@@ -22,16 +22,47 @@ register: neutral
 changelog:
 - '1.0 (2026-10-31): Independently authored for #8425 steps 1-4 under the approved r6 arc. Plans only;
   no lesson builds.'
+- '2.0 (2026-12-01): Recycle the two fixed oral possessives from position 4 in the existing
+  systematic singular-agreement lesson.'
+- '3.0 (2026-12-01): Give the shared-space task a worked solo route and purpose-specific listening cues.'
+- '4.0 (2026-12-01): Check the first gender contrast with a keyed match.'
+- '5.0 (2026-12-01): Restore assigned classroom, desk and household nouns to the teaching and
+  practice steps, and name each lesson for its job.'
+- '6.0 (2026-12-01): DEC-BC2F-DVERI authorizes a checked recognition example with the door noun in
+  the locked pack. Active practice for this noun and the W-278 usage-note correction belong in the
+  next approved shared vocabulary update. Evidence: Litvinova grade 6 p. 134 (Sources row
+  100698), VESUM nominative plural-only, PULS A1 row 4831 and ULIF stress.'
+- '7.0 (2026-12-01): Repair Contract 1 REVISE findings F-1 and F-2: convert L3 a2 to a
+  fill-in agreement check covering masculine, feminine and neuter targets (including W-251 and
+  W-248) with shared nouns across owners and shared owners across genders; add neuter W-248 and
+  shared-noun owner contrast to L2 a3; explicitly note in L2 s1 that W-241 and W-204 both mean
+  book and are both feminine.'
+- '8.0 (2026-12-02): Address Contract 1 MINOR findings F-1..F-4: recycle position-4 family/pet
+  nouns (W-081, W-101, W-206, W-202, W-203) in L2 and L5 to connect position-4 chunks to
+  explicit agreement (F-1); specify 2-4 per-item options in L3 a2 fill-in (F-2); remove
+  possessive-pronoun record S-701 from L1 noun-gender G-a1-027 while keeping S-701 on L2/L3
+  possessive steps (F-3); separate keyed placement from free personalized relabelling in L5
+  recap and add W-232/W-278 forms to L5 T-702 learner_reads (F-4).'
+- '9.0 (2026-12-02): Teach invariant agreement with the verified form for her. The form for his
+  (W-232) awaits exact-form stress verification.'
+- '10.0 (2026-12-02): Keep the registry definition of the invariant possessives and practise
+  the verified example.'
+- '11.0 (2026-12-02): Practise the verified form for her as a whole possessive label.
+  Record the paired grammar point after the form for his has verified stress.'
+- '12.0 (2026-12-02): Rehearse complete labels for her belongings. Limit the recap
+  to owners learners can identify using the possessive labels already practised.'
+- '13.0 (2026-12-02): Score only the complete labels for her that were rehearsed.
+  Keep the three-gender agreement practice on labels for the other owners.'
 arc_ref:
   level: a1
   position: 8
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/things-have-gender.yaml
-  sha256: '34d289bdda9ca3f3a82c7439240fcff001d3e2fa791df097b44a7b2c04fec6b7'
+  sha256: '7725676a7bddfad0d9da6a1fc42b9c7f5274f1b32bb9fc345b800ebd0fe06f47'
 lessons:
 - n: 1
   slug: familiar-things-and-gender
-  title: книжка
+  title: Find the gender of familiar nouns
   kind: teach
   job: Identify familiar belongings and associate each singular noun with its sourced grammatical gender.
   rationale: A grammatical class belongs to the noun rather than to the physical object. Begin with a
@@ -49,7 +80,6 @@ lessons:
         settle the gender rather than the physical object.
       evidence:
       - T-701
-      - S-701
     vocabulary:
       core:
       - lemma: книжка
@@ -64,6 +94,18 @@ lessons:
         evidence: W-251
         forms:
         - noun:inanim:n:v_naz
+      - lemma: стілець
+        evidence: W-231
+        forms:
+        - noun:inanim:m:v_naz
+      - lemma: зошит
+        evidence: W-255
+        forms:
+        - noun:inanim:m:v_naz
+      - lemma: дошка
+        evidence: W-257
+        forms:
+        - noun:inanim:f:v_naz
       - lemma: він
         evidence: W-003
         forms:
@@ -77,17 +119,17 @@ lessons:
         forms:
         - noun:unanim:n:v_naz:pron:pers:3
       incidental: []
-      recycled:
-      - W-218
-      - W-216
-      - W-010
+      recycled: []
   steps:
   - id: s1
     kind: teach
     teach: Use T-701 to distinguish masculine, feminine and neuter singular noun classes. Present the
-      book, phone and window labels with the matching speaker-reference pronouns from their sourced records.
-      Compare endings as a first clue, check each noun against its record, and exclude plural-only nouns
-      rather than guessing their gender.
+      book, phone and window labels with their third-person pronouns. Present the chair, notebook and
+      board on a second picture of a study space, and say each label before showing it in print.
+      Compare endings as a first clue and check each noun against its record. Give the door in
+      the study-room picture the exact printed label from T-704 and explain that this word has
+      only plural forms. Leave it outside the three columns for singular nouns. Ask learners to
+      recognise the printed label and its exception without asking them to say or write it.
     introduces:
       letters: *id001
       grammar: &id002
@@ -96,21 +138,22 @@ lessons:
       - W-204
       - W-207
       - W-251
+      - W-231
+      - W-255
+      - W-257
       - W-003
       - W-004
       - W-005
     uses:
       grammar: []
-      vocabulary:
-      - W-218
-      - W-216
-      - W-010
+      vocabulary: []
     evidence: &id003
     - T-701
-    - S-701
+    - T-704
     - V-701
     practice:
     - a1
+    - a3
     needs: []
   - id: s2
     kind: practice
@@ -120,12 +163,12 @@ lessons:
       - W-204
       - W-207
       - W-251
+      - W-231
+      - W-255
+      - W-257
       - W-003
       - W-004
       - W-005
-      - W-218
-      - W-216
-      - W-010
     evidence: *id003
     practice:
     - a2
@@ -134,11 +177,10 @@ lessons:
   - a2
   activities:
   - id: a1
-    type: observe
+    type: match-up
     placement: inline
-    focus: Observe a familiar item and its sourced noun label with the gender-support pronoun. Say the
-      label and choose another object carrying the same noun class; do not equate physical ownership or
-      a person’s identity with grammatical gender.
+    focus: Match each of the three pictured noun labels to its gender-support pronoun. Give the
+      correct grammatical gender and the reason for each pair in the key. Say each matched noun.
     targets:
     - W-204
     - W-207
@@ -150,20 +192,32 @@ lessons:
   - id: a2
     type: group-sort
     placement: workbook
-    focus: Group the singular book, phone, window, mirror and button records by Gender with values Masc,
-      Fem and Neut. Bind every entry to its word record and explain why. Use only the context-specific
-      marker-free analysis; replace any unresolved ambiguous entry rather than guessing a key.
+    focus: Show the chair, notebook and board pictures with their worked labels, then group all six
+      singular labels by gender. Use the book, phone and window from the first
+      picture alongside the three new labels. Bind every entry to its word record and explain the key.
     targets:
     - W-204
     - W-207
     - W-251
-    - W-218
-    - W-216
+    - W-231
+    - W-255
+    - W-257
     learner_reads: []
+  - id: a3
+    type: quiz
+    placement: inline
+    focus: Show the study-room picture with its printed door label from T-704. Ask what to do with
+      the label in the singular gender sort. Offer the three gender columns and leaving it out.
+      Key leaving it out and explain that the noun has no singular form, even when the picture
+      shows one door. The learner answers by selecting a choice.
+    targets: []
+    learner_reads:
+    - ref: T-704
+      words:
+      - двері
   videos:
   - evidence: V-701
-    use: 'Lesson 1 s1: supported listening with the complete collected video visibly playing. Listen for
-      the lesson situation, then rehearse with the teacher. The video is not a bounded word-level model.'
+    use: Listen for familiar object names, then use the labelled picture to check the words you recognise.
   practice:
     vocabulary: core
     stress: []
@@ -171,7 +225,7 @@ lessons:
     - a2
 - n: 2
   slug: mine-and-yours
-  title: мій
+  title: Say which things are mine or yours
   kind: teach
   job: Identify an item as mine or yours using the possessed noun’s singular gender.
   rationale: 'Previously supported family labels now become an explicit agreement pattern. Contrast owner
@@ -204,10 +258,27 @@ lessons:
         evidence: W-248
         forms:
         - noun:inanim:n:v_naz
+      - lemma: підручник
+        evidence: W-252
+        forms:
+        - noun:inanim:m:v_naz
+      - lemma: книга
+        evidence: W-241
+        forms:
+        - noun:inanim:f:v_naz
+      - lemma: папір
+        evidence: W-249
+        forms:
+        - noun:inanim:m:v_naz:xp1
       incidental: []
       recycled:
       - W-010
       - W-011
+      - W-081
+      - W-101
+      - W-206
+      - W-202
+      - W-203
       - W-204
       - W-207
       - W-251
@@ -217,10 +288,16 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Use the public matrix in T-702 and word-store forms to teach all masculine, feminine and neuter
-      singular forms of the acquired my and your possessives. Keep the owner fixed while changing the
-      table, lamp or bed noun; then keep the noun fixed and change owner. Do not teach plural agreement
-      or adjective agreement as a general system.
+    teach: Bridge from the position-4 family and pet chunks («мій тато», «мій кіт», «моя мама»,
+      «моя сестра», «твоя дитина»—noting feminine «дитина» as proof that grammatical class belongs
+      to the noun) to the full masculine, feminine and neuter singular forms of the acquired my and
+      your possessives using the public matrix in T-702 and word-store forms. Keep the owner fixed
+      while changing the table, lamp or bed noun, then keep the noun fixed and change owner. Use a
+      textbook, a book and a stack of paper as the next practice set. Explicitly explain in one
+      sentence that both «книга» (W-241) and «книжка» (W-204 from lesson 1) mean "book" and are
+      both feminine singular nouns, whereas «підручник» (W-252) is a course textbook; give the
+      textbook a recognisable course cover and the book a different cover. Link each new label to
+      its illustration before showing the complete possessive label. Keep the labels singular.
     introduces:
       letters: *id004
       grammar: &id005
@@ -229,11 +306,19 @@ lessons:
       - W-225
       - W-224
       - W-248
+      - W-252
+      - W-241
+      - W-249
     uses:
       grammar: []
       vocabulary:
       - W-010
       - W-011
+      - W-081
+      - W-101
+      - W-206
+      - W-202
+      - W-203
       - W-204
       - W-207
       - W-251
@@ -256,8 +341,16 @@ lessons:
       - W-225
       - W-224
       - W-248
+      - W-252
+      - W-241
+      - W-249
       - W-010
       - W-011
+      - W-081
+      - W-101
+      - W-206
+      - W-202
+      - W-203
       - W-204
       - W-207
       - W-251
@@ -267,22 +360,33 @@ lessons:
     evidence: *id006
     practice:
     - a2
+    - a3
     needs: []
   consolidation:
   - a2
+  - a3
   activities:
   - id: a1
     type: phrase-table
     placement: inline
-    focus: Build singular labels by choosing an owner and a source-verified noun. The table presents all
-      three gender forms of the two possessive records; choose a label, say it and change one feature
-      at a time.
+    focus: Build singular labels by choosing an owner and a source-verified noun, starting from a
+      recycled position-4 family or pet noun (мама, тато, сестра, дитина, кіт) and moving to the
+      belonging nouns. The table presents all three gender forms of the two possessive records;
+      choose a label, say it and change one feature at a time.
     targets:
     - W-010
     - W-011
+    - W-081
+    - W-101
+    - W-206
+    - W-202
+    - W-203
     - W-225
     - W-224
     - W-248
+    - W-252
+    - W-241
+    - W-249
     - W-204
     - W-207
     - W-251
@@ -340,18 +444,34 @@ lessons:
     - твоє книжка
     - твоє телефон
     - твоє вікно
+  - id: a3
+    type: match-up
+    placement: workbook
+    focus: Match each owner-and-picture cue for a textbook, a book, paper or a bed (covering
+      masculine, feminine and neuter singular nouns) to a complete singular label. Reuse the same
+      noun with different owners (my versus your) so the learner cannot match by noun alone, and
+      explain how the noun gender controls the possessive form. Bind all labels to the noun and
+      possessive records.
+    targets:
+    - W-010
+    - W-011
+    - W-252
+    - W-241
+    - W-249
+    - W-248
+    learner_reads: []
   videos:
   - evidence: V-702
-    use: 'Lesson 2 s1: supported listening with the complete collected video visibly playing. Listen for
-      the lesson situation, then rehearse with the teacher. The video is not a bounded word-level model.'
+    use: Notice who owns an item, then use the worked labels to say which things are mine or yours.
   practice:
     vocabulary: core
     stress: []
     patterns:
     - a2
+    - a3
 - n: 3
   slug: ours-yours-and-theirs
-  title: їхній
+  title: Say which things belong to a group
   kind: teach
   job: Identify shared belongings with our, polite or plural your, and their singular possessive forms.
   rationale: A shared workspace gives the three owner groups a practical contrast. All three forms per
@@ -372,18 +492,12 @@ lessons:
       - T-701
     vocabulary:
       core:
-      - lemma: наш
-        evidence: W-013
-        forms: &id007
+      - lemma: їхній
+        evidence: W-015
+        forms:
         - adj:m:v_naz:pron:pos
         - adj:f:v_naz:pron:pos
         - adj:n:v_naz:pron:pos
-      - lemma: ваш
-        evidence: W-014
-        forms: *id007
-      - lemma: їхній
-        evidence: W-015
-        forms: *id007
       - lemma: рюкзак
         evidence: W-211
         forms:
@@ -396,10 +510,20 @@ lessons:
         evidence: W-262
         forms:
         - noun:inanim:m:v_naz
+      - lemma: комп'ютер
+        evidence: W-209
+        forms:
+        - noun:inanim:m:v_naz
+      - lemma: словник
+        evidence: W-256
+        forms:
+        - noun:inanim:m:v_naz
       incidental: []
       recycled:
       - W-010
       - W-011
+      - W-013
+      - W-014
       - W-204
       - W-207
       - W-251
@@ -409,26 +533,30 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Use T-702 to introduce all singular-gender forms of our, polite/plural your and their. Distinguish
+    teach: Recall the fixed oral our and polite or plural your captions from position 4. Use T-702 to
+      teach the full singular agreement system for those possessives and their. Distinguish
       a plural or polite owner from multiple possessed objects. Label a backpack, pen or laptop for the
-      chosen owner, then vary the noun across the already acquired masculine, feminine and neuter set.
+      chosen owner. Show a desktop computer beside the laptop and a dictionary by the pen, naming
+      both new objects. Vary the noun across the masculine, feminine and neuter set for each owner.
       Use only nominative singular objects.
     introduces:
       letters: *id008
       grammar: &id009
       - G-a1-029
       vocabulary:
-      - W-013
-      - W-014
       - W-015
       - W-211
       - W-221
       - W-262
+      - W-209
+      - W-256
     uses:
       grammar: []
       vocabulary:
       - W-010
       - W-011
+      - W-013
+      - W-014
       - W-204
       - W-207
       - W-251
@@ -454,6 +582,8 @@ lessons:
       - W-211
       - W-221
       - W-262
+      - W-209
+      - W-256
       - W-010
       - W-011
       - W-204
@@ -473,7 +603,7 @@ lessons:
     type: phrase-table
     placement: inline
     focus: Use an owner card and an acquired noun to build a singular possessive label. Present the three
-      gender forms of each new possessive record, then contrast the polite recipient with a group of owners
+      gender forms of all three possessives, then contrast the polite recipient with a group of owners
       without introducing plural object agreement.
     targets:
     - W-013
@@ -482,16 +612,25 @@ lessons:
     - W-211
     - W-221
     - W-262
+    - W-209
+    - W-256
     - W-204
     - W-207
     - W-251
     learner_reads: []
   - id: a2
-    type: match-up
+    type: fill-in
     placement: workbook
-    focus: Match each owner-and-object context to its complete sourced singular label. Bind form sides
-      to their word records, state why the owner and noun gender fit, and include contrasting contexts
-      so matching does not reduce to identical words.
+    focus: Fill in the agreeing singular possessive form by selecting from 2-4 store-generated
+      options per item drawn from the nine-form pool (masculine, feminine and neuter forms of наш,
+      ваш and їхній; never show all nine options at once) for each owner-and-object prompt across
+      all three singular genders — masculine (backpack, laptop, desktop computer, dictionary),
+      feminine (pen, book) and neuter (window W-251, bed W-248) — including at least one item
+      where the learner replaces a mismatched possessive label on an owner card using 2-4 closed
+      options. Reuse the same noun across different owners and the same owner across different
+      noun genders so neither noun alone nor owner alone gives away the key, forcing explicit
+      gender-agreement decisions for наш/наша/наше, ваш/ваша/ваше and їхній/їхня/їхнє. Bind every
+      form to its word record and explain the owner and noun gender in the key.
     targets:
     - W-013
     - W-014
@@ -499,14 +638,25 @@ lessons:
     - W-211
     - W-221
     - W-262
-    - W-010
-    - W-011
+    - W-209
+    - W-256
     - W-204
+    - W-251
+    - W-248
     learner_reads: []
+    options:
+    - наш
+    - наша
+    - наше
+    - ваш
+    - ваша
+    - ваше
+    - їхній
+    - їхня
+    - їхнє
   videos:
   - evidence: V-702
-    use: 'Lesson 3 s1: supported listening with the complete collected video visibly playing. Listen for
-      the lesson situation, then rehearse with the teacher. The video is not a bounded word-level model.'
+    use: Listen for possessive words you recognise, then use the picture to identify shared belongings.
   practice:
     vocabulary: core
     stress: []
@@ -514,34 +664,19 @@ lessons:
     - a2
 - n: 4
   slug: his-hers-and-my-desk
-  title: його
+  title: Say which things are hers
   kind: teach
-  job: Identify belongings with his and her and distinguish these invariant forms from the agreeing possessive
-    families.
-  rationale: The invariant forms complete the singular possessive set. Owner meaning changes the label
-    while noun gender leaves these two forms unchanged. A mixed set checks the pattern without adding
-    oblique-pronoun grammar. English explains the task and the source-grounded model. Spoken rehearsal
-    precedes supported print. New words are chosen for this adult purpose rather than to fill a vocabulary
-    quota; no activity prompt gives its answer, and choice order is shuffled.
+  job: Use familiar labels to identify which items belong to her.
+  rationale: Pictures let learners identify each object and its owner. Rehearse the complete labels
+    before learners match them to the belongings. English explains the task and the source-grounded
+    example. Spoken rehearsal precedes print.
   inventory:
     phonetics:
       letters: &id011 []
       sounds: []
-    grammar:
-    - id: G-a1-030
-      point: The possessives for his and her keep their form across singular noun genders; they are distinguished
-        from the agreeing possessive set.
-      evidence:
-      - T-703
-      - T-702
+    grammar: []
     vocabulary:
       core:
-      - lemma: його
-        evidence: W-232
-        forms:
-        - adj:m:v_naz:nv:pron:pos
-        - adj:f:v_naz:nv:pron:pos
-        - adj:n:v_naz:nv:pron:pos
       - lemma: її
         evidence: W-278
         forms:
@@ -556,6 +691,14 @@ lessons:
         evidence: W-230
         forms:
         - noun:inanim:m:v_naz
+      - lemma: гаманець
+        evidence: W-228
+        forms:
+        - noun:inanim:m:v_naz
+      - lemma: диван
+        evidence: W-254
+        forms:
+        - noun:inanim:m:v_naz:xp1
       incidental: []
       recycled:
       - W-010
@@ -575,19 +718,18 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Use the possessive column and examples in T-703 to introduce his and her labels. Change the
-      possessed singular noun through all three genders while preserving the possessive form. Contrast
-      with all acquired agreeing possessives from T-702, and use the wardrobe or pencil labels as meaningful
-      additions. Do not analyse personal-pronoun objects or the source’s full case contrasts.
+    teach: Use the T-703 example for her to introduce W-278. Show the wardrobe and sofa in a room
+      picture and the pencil and wallet in a close-up. Say each complete label together and point
+      to the object and its owner. Use worked labels from T-702 for the other owners.
     introduces:
       letters: *id011
-      grammar: &id012
-      - G-a1-030
+      grammar: []
       vocabulary:
-      - W-232
       - W-278
       - W-208
       - W-230
+      - W-228
+      - W-254
     uses:
       grammar: []
       vocabulary:
@@ -618,12 +760,13 @@ lessons:
   - id: s2
     kind: practice
     uses:
-      grammar: *id012
+      grammar: []
       vocabulary:
-      - W-232
       - W-278
       - W-208
       - W-230
+      - W-228
+      - W-254
       - W-010
       - W-011
       - W-013
@@ -641,35 +784,38 @@ lessons:
     evidence: *id013
     practice:
     - a2
+    - a3
     needs: []
   consolidation:
   - a2
+  - a3
   activities:
   - id: a1
     type: observe
     placement: inline
-    focus: Observe three singular nouns with each invariant possessive. Say a chosen label, then change
-      the noun and notice which part stays the same. Compare with an agreeing my or their label using
-      the same acquired nouns.
+    focus: Listen to each complete label for her belongings from s1, point to the pictured object
+      and repeat the label. Say an already practised label for an object on another owner's card.
     targets:
-    - W-232
     - W-278
     - W-208
     - W-230
+    - W-228
+    - W-254
     learner_reads: []
   - id: a2
     type: quiz
     placement: workbook
-    focus: Select a complete singular label from a mixed owner-and-object context using all seven possessive
-      families across the set. Each item has clearly wrong owner or agreement distractors and one key;
-      shuffle choices and explain the source-grounded reason without revealing the answer in the prompt.
+    focus: Select a complete singular label from a mixed owner-and-object context. Cover the five
+      agreeing possessive families across the set. For her, use the rehearsed wardrobe and pencil
+      labels in questions and choices. Each item has distractors with the wrong owner or an error
+      in the previously taught agreeing forms. Shuffle choices and explain how to find the label
+      that matches the pictured item and owner.
     targets:
     - W-010
     - W-011
     - W-013
     - W-014
     - W-015
-    - W-232
     - W-278
     - W-208
     - W-230
@@ -753,31 +899,37 @@ lessons:
     - їхнє книжка
     - їхнє телефон
     - їхнє вікно
-    - його шафа
-    - його олівець
-    - його книжка
-    - його телефон
-    - його вікно
     - її шафа
     - її олівець
-    - її книжка
-    - її телефон
-    - її вікно
+  - id: a3
+    type: match-up
+    placement: workbook
+    focus: Match pictured belongings to complete labels. Give one woman a wallet, wardrobe and
+      sofa using the three labels rehearsed in a1. Give the wallet, wardrobe and window to two
+      named co-owners on a separate card, and use the agreeing labels for their belongings.
+      Explain how each label identifies the owner and object.
+    targets:
+    - W-015
+    - W-278
+    - W-228
+    - W-254
+    - W-208
+    - W-251
+    learner_reads: []
   videos:
   - evidence: V-701
-    use: 'Lesson 4 s1: supported listening with the complete collected video visibly playing. Listen for
-      the lesson situation, then rehearse with the teacher. The video is not a bounded word-level model.'
+    use: Revisit familiar object names before comparing labels for two owners.
   - evidence: V-702
-    use: 'Lesson 4 s1: supported listening with the complete collected video visibly playing. Listen for
-      the lesson situation, then rehearse with the teacher. The video is not a bounded word-level model.'
+    use: Listen for familiar ownership words, then compare the worked labels for her belongings.
   practice:
     vocabulary: core
     stress: []
     patterns:
     - a2
+    - a3
 - n: 5
   slug: our-shared-space
-  title: їхній
+  title: Return things to their owners
   kind: recap
   job: Identify and label familiar belongings for the people sharing a space.
   rationale: Use acquired language to accomplish a chosen adult purpose. The learner makes meaningful
@@ -807,12 +959,26 @@ lessons:
       - W-211
       - W-221
       - W-262
-      - W-232
       - W-278
       - W-208
       - W-230
       - W-010
       - W-011
+      - W-231
+      - W-255
+      - W-257
+      - W-252
+      - W-241
+      - W-249
+      - W-209
+      - W-256
+      - W-228
+      - W-254
+      - W-081
+      - W-101
+      - W-206
+      - W-202
+      - W-203
   steps:
   - id: s1
     kind: recap
@@ -821,7 +987,6 @@ lessons:
       - G-a1-027
       - G-a1-028
       - G-a1-029
-      - G-a1-030
       vocabulary:
       - W-204
       - W-207
@@ -838,12 +1003,26 @@ lessons:
       - W-211
       - W-221
       - W-262
-      - W-232
       - W-278
       - W-208
       - W-230
       - W-010
       - W-011
+      - W-231
+      - W-255
+      - W-257
+      - W-252
+      - W-241
+      - W-249
+      - W-209
+      - W-256
+      - W-228
+      - W-254
+      - W-081
+      - W-101
+      - W-206
+      - W-202
+      - W-203
     evidence:
     - T-701
     - T-702
@@ -854,21 +1033,25 @@ lessons:
     task:
       id: our-shared-space-task
       action: personalize
-      context_en: You and other adults share a work or study space. Choose a set of acquired objects and
-        decide which belong to you, your partner, another person or a group.
-      instruction_en: Read a partner’s acquired labels and return the objects to the intended owners.
-        Create your own spoken or written labels for selected singular belongings. Change an owner and
-        a noun, then adapt the labels. Include an invariant his/her label and an agreeing possessive label,
-        and explain the choice using the noun’s sourced gender. Use the other acquired possessive families
-        as needed for your chosen people.
+      context_en: You and other adults (or family members from the recycled owner cards) share a
+        work or study space. You first sort worked item cards back to their shown owners, then
+        pick three familiar classroom, desk or home objects to relabel for yourself, a woman
+        shown on an owner card or a group.
+      instruction_en: 'Phase 1 (keyed placement): read the worked label cards, place each pictured
+        item with its shown owner, and check those placements against the owner key. Phase 2
+        (personalized relabelling): pick three familiar singular belongings, assign them to
+        yourself, a woman shown on an owner card or a group, and create your own spoken or written
+        labels. Use an object from a worked label for her on the woman’s card. Include at least
+        one agreeing label for yourself or a group. Change the owner and object on one of those
+        agreeing labels, then adapt it.'
       response_mode: spoken_or_written
       success_criteria_en:
-      - The noun labels identify the intended familiar objects.
-      - The possessive meaning identifies the intended owner.
+      - Phase 1 placements match the pictured items to the owners shown on the worked key.
+      - The Phase 2 noun labels identify the intended familiar objects.
+      - The Phase 2 possessive meaning identifies the intended owner.
       - Agreeing possessives match the possessed singular noun’s sourced gender.
-      - His and her keep their form when the noun gender changes.
-      - The partner can act on the labels to return an object.
-      - The changed owner and noun lead to a newly chosen label rather than a copied model.
+      - The worked label for her matches the woman’s card and the familiar object.
+      - Changing an owner and a noun produces a newly adapted label rather than a copied model.
       learner_reads:
       - ref: T-702
         words:
@@ -887,12 +1070,12 @@ lessons:
         - їхній
         - їхня
         - їхнє
+        - її
   consolidation: []
   activities: []
   videos:
   - evidence: V-701
-    use: 'Lesson 5 s1: revisit the collected whole visible video as familiar listening before the practical
-      task. No new inventory is acquired or tested from it.'
+    use: Revisit the object video as an optional warm-up before you return the items.
   practice:
     vocabulary: core
     stress: []

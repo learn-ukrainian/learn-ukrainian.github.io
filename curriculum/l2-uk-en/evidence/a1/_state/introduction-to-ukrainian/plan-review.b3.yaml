@@ -1,0 +1,68 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-13-13527-cont-01
+  attempt_id: b3
+  manifest_sha256: 65a3dc9faabf4200e6fc68505fc3902e1ec7540c8372e2df7b3114dbe6379743
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "9587666e7f20adaaa56c6c39fe20170b09801b522c0e2129309315be26eb1278"
+checks:
+  closing_shape: clean
+  title_describes_job:
+  - F-1
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities: clean
+  evidence_fit:
+  - F-2
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 2
+    field: title
+    quote: Мій план навчання
+  dimension: learner_fit
+  severity: MINOR
+  claim: Lesson 2's title is in Ukrainian, but the learner at the a1-orientation position
+    cannot decode Cyrillic yet. The plan's own rationale says the learner begins 'without
+    decoding Cyrillic'. The title also uses навчання, which PULS (query_cefr_level
+    rr-56cf628c4cf3e2716018) lists at B1, and the empty inventory admits no word.
+    Lesson 1 has an English title, and lesson 2's job, steps and recap are entirely
+    English. An English title such as 'My study plan' would describe the job to this
+    learner. The Ukrainian forms themselves are correct (verify_words rr-f7ef10e1a2ca4ea2a722),
+    so this is a learner-fit issue, not a language error.
+  evidence:
+    receipt: rr-56cf628c4cf3e2716018
+  expected: навчання (B1, іменник)
+  could_be_a_gate: 'no'
+- id: F-2
+  status: active
+  locations:
+  - lesson: 1
+    activity: a3
+    quote: collected alphabet video
+  dimension: evidence_use
+  severity: MINOR
+  claim: 'Activity a3 and the V-001 video use line call V-001 the ''collected alphabet
+    video'' and an ''alphabet overview'', and step s3 places it right after ''The
+    alphabet has 33 letters''. The catalogue record for this URL (search_resources
+    rr-146bd3957c19c8b871af) is titled as Part I of a series, and it records no letter
+    coverage (letters: []). A search for a Part II (rr-ec92d674554a8ee08e0e) returned
+    no hits. The evidence therefore does not establish that the video presents the
+    whole alphabet. The writer should describe it as a partial listening preview of
+    letter sounds, as the pack''s own V-001 ''use'' field does, and must not imply
+    it shows all 33 letters.'
+  evidence:
+    receipt: rr-146bd3957c19c8b871af
+  expected: Cyrillic Letters. Part I
+  could_be_a_gate: 'no'

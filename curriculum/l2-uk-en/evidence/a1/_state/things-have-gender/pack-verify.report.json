@@ -6,7 +6,7 @@
     "exercises_count": 0,
     "notes_count": 0,
     "standard_count": 1,
-    "texts_count": 3,
+    "texts_count": 4,
     "unsupported_open_count": 0,
     "unsupported_resolved_count": 0,
     "videos_count": 2
@@ -17,11 +17,11 @@
   "not_checked": [],
   "pack": {
     "path": "curriculum/l2-uk-en/evidence/a1/things-have-gender.yaml",
-    "sha256": "34d289bdda9ca3f3a82c7439240fcff001d3e2fa791df097b44a7b2c04fec6b7"
+    "sha256": "7725676a7bddfad0d9da6a1fc42b9c7f5274f1b32bb9fc345b800ebd0fe06f47"
   },
   "pack_lock": {
     "path": "curriculum/l2-uk-en/evidence/a1/things-have-gender.yaml.lock",
-    "sha256": "866f355a98705f993a2e4fb1cf6d7d3024a8233c77c4b622d85baac8b2a7294a"
+    "sha256": "2885f550308f6bd503530089837c32278f8056278f1402f7ab89361bc38ed283"
   },
   "report_schema": 1,
   "reports": [],

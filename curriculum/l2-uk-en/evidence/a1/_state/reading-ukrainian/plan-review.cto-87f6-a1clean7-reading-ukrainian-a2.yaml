@@ -1,0 +1,172 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: cto-87f6-a1clean7-reading-ukrainian-a2
+  attempt_id: cto-87f6-a1clean7-reading-ukrainian-a2
+  manifest_sha256: 49e0de8ad6c1db0a1e2392e796a7932d8799394400611c214f41a12c981c97ea
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "4fd12e00fe33cec74709a63527a301329a0b776bbb362a75ad03e70d79480eed"
+checks:
+  closing_shape: clean
+  title_describes_job:
+  - F-6
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-2
+  - F-3
+  activities:
+  - F-1
+  - F-4
+  evidence_fit: clean
+  standard_and_ulp:
+  - F-5
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 1
+    activity: a2
+    quote: Choose the culture-label word that matches a museum or community-event
+      image
+  - lesson: 3
+    activity: a2
+    quote: Pair the acquired doorbell, mirror and button words with useful object
+      labels or English meanings
+  dimension: activity
+  severity: MAJOR
+  claim: 'Lessons 1 and 3 each have one consolidation activity (a2), and step s2 of
+    each says it uses the lesson''s sound point (G-a1-022: the Ґ/К and Ж/Ш voice pairs;
+    G-a1-024: the ДЖ/Ч and ДЗ/Ц pairs). Both a2 activities only match words to images
+    or meanings, and lesson 1 a2 even says not to test cultural history. The sound
+    contrast that is each lesson''s job gets no workbook practice, and the only inline
+    check is choosing a letter in four words. The pack''s own T-403 source models
+    the practice that fits: read voiced/voiceless minimal pairs aloud and say which
+    sound differs. Fix: give each s2 a voice-pair task built from T-403''s pair model
+    and the acquired words, e.g. sort or choose between Ґ/К, Ж/Ш, ДЖ/Ч, ДЗ/Ц, and
+    keep the meaning-matching as a secondary item.'
+  evidence:
+    receipt: rr-5951677a08e7dc888657
+  expected: Ґуля — куля, плоди — плоти, дужка — душка, дам — там.
+  could_be_a_gate: 'no'
+- id: F-2
+  status: active
+  locations:
+  - lesson: 2
+    field: rationale
+    quote: Newly decodable, meaningful labels give hushing practice a purpose.
+  - lesson: 2
+    step: s1
+    quote: Decode the Easter-egg, viburnum, stork, food and mace display labels from
+      their word records.
+  dimension: job
+  severity: MAJOR
+  claim: 'Lesson 2''s job is to read short words with the two new hushing letters,
+    Ч and Щ. None of its five new core words contains either letter: писанка, калина,
+    лелека, їжа, булава (VESUM forms in the cited receipt). Four of them were decodable
+    since positions 3–4, and їжа since lesson 1, so the rationale''s claim that these
+    labels are newly decodable and give hushing practice a purpose is false. Ч and
+    Щ appear only in the recycled ніч and the two fixed place labels Чехія and Польща.
+    Щ, the letter the lesson''s grammar point is about, occurs in a single word. Fix:
+    build the decoding block around acquired words that contain Ч/Щ (see F-3), correct
+    the rationale, and place the arc''s culture labels where they still fit.'
+  evidence:
+    receipt: rr-425580efc9116c070a40
+  could_be_a_gate: yes — for each teach step introducing letters, check that at least
+    N of its introduced or recycled printed words contain an introduced letter
+- id: F-3
+  status: active
+  locations: []
+  scope:
+    lesson: 2
+  dimension: learner_fit
+  severity: MINOR
+  claim: 'The learner already knows orally several core words that contain this module''s
+    new letters, and this module is their first chance to read them in print: вечір
+    and чоловік (Ч), дружина and журналіст (Ж), айтівець (Ц). All are attested in
+    VESUM per the cited receipt and come from positions 2–4 of the prior learner state.
+    The plan recycles none of them; the validator reports 55 of 63 earlier core words
+    unrecycled. Decoding known words is the arc''s stated job (decode unfamiliar combinations
+    of taught letters) and is cheaper than new vocabulary rated B1 in PULS. Lessons
+    1–3 should recycle some of them as print practice. This touches inventory and
+    sequencing; it is filed under inventory.'
+  evidence:
+    receipt: rr-e242334b3b20016407fd
+  could_be_a_gate: 'no'
+- id: F-4
+  status: active
+  locations:
+  - lesson: 2
+    activity: a1
+    quote: read and match the new display labels
+  - lesson: 3
+    activity: a1
+    quote: point to the two letters
+  - lesson: 4
+    activity: a1
+    quote: spell one supplied name and identify its printed badge
+  dimension: activity
+  severity: MINOR
+  claim: 'In lessons 2–4, the only practice after each teaching step is type observe.
+    In the A1 activity schema, observe has only examples and a discovery prompt: no
+    answer key, no choice and no feedback. Yet each focus asks the learner to match,
+    point to or identify something, which observe cannot check. Lessons 2–4 therefore
+    have no checked inline practice right after the theory step (R-27). Use a checked
+    type for these operations (match-up, image-to-letter, quiz), or keep observe for
+    noticing only and add a checked item.'
+  unsupported_by_source:
+    searches:
+    - receipt: rr-5951677a08e7dc888657
+      outcome: hits_but_no_support
+  could_be_a_gate: yes — flag an observe activity whose focus contains match/choose/identify/point
+    verbs
+- id: F-5
+  status: active
+  locations:
+  - lesson: 4
+    step: s1
+    quote: Use the worked print and handwritten models
+  dimension: evidence_gap
+  severity: MINOR
+  claim: 'The arc gives position 5 the job of recognising handwritten letters, and
+    the recap criterion says the printed and handwritten entries identify the same
+    person. The pack has no handwritten letter models: no text record, and the only
+    source is the optional video V-401, whose models.letters is empty. The catalogue
+    search for a handwritten or cursive alphabet returned nothing, and the textbook
+    search found no record the pack could cite. A writer cannot invent cursive glyphs,
+    so this is a pack-builder task: add a sourced printed-to-handwritten model (image
+    or reference) before the lesson 4 and 5 builds.'
+  unsupported_by_source:
+    searches:
+    - receipt: rr-48fe91014bd35844102c
+      outcome: no_hits
+    - receipt: rr-ee3fb860976823150427
+      outcome: hits_but_no_support
+  could_be_a_gate: 'no'
+- id: F-6
+  status: active
+  locations:
+  - lesson: 3
+    field: job
+    quote: read a country label with the final two letters
+  - lesson: 3
+    activity: a1
+    quote: Find the final two letters in the named country label
+  dimension: job
+  severity: MINOR
+  claim: 'The phrase ''the final two letters'' is meant as the last two letters this
+    module acquires (Ц, Ф). It reads naturally as the last two letters of the alphabet:
+    the T-406 table ends with Ю and Я. Франція also literally ends in -ія, so a learner
+    told to find its final two letters will point to і and я. Name the letters Ц and
+    Ф explicitly in the job and the activity focus.'
+  evidence:
+    receipt: rr-dd079a7b90181e7e1f25
+  expected: (ща) (м’який знак) (ю) (я)
+  could_be_a_gate: 'no'

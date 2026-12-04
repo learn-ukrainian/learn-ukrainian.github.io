@@ -5,23 +5,8 @@ disposition: <!-- VERIFY --> No selected Sources-backed bilingual gloss. Retain 
   not a selected gloss.
 owner: claude-cto
 items:
-- id: W-297
-  text: Моє прізвище...
-  status: unresolved
-  required: Sources-backed bilingual formula sense and citation, selected through the word-store tools
-  use: withheld pending verification
-- id: W-298
-  text: Як вас звати?
-  status: unresolved
-  required: Sources-backed bilingual formula sense and citation, selected through the word-store tools
-  use: withheld pending verification
 - id: W-299
   text: Хто це?
-  status: unresolved
-  required: Sources-backed bilingual formula sense and citation, selected through the word-store tools
-  use: withheld pending verification
-- id: W-301
-  text: У мене є...
   status: unresolved
   required: Sources-backed bilingual formula sense and citation, selected through the word-store tools
   use: withheld pending verification

@@ -1,0 +1,73 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-13-13527-cont-03
+  attempt_id: b3
+  manifest_sha256: ee9c4e39a9fa331f6d603457db3fe7d159f1d00443c554666048c7120e9efbaf
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "b8d65569886490c7df2ffa439c2e026276543c06b951642c41214d8841c2635f"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-2
+  activities:
+  - F-1
+  evidence_fit: clean
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 5
+    step: s1
+    field: task.instruction_en
+    quote: Take leave with the familiar closing.
+  dimension: recap
+  severity: MAJOR
+  claim: 'The recap task lets the learner choose an unfamiliar receptionist. It then
+    tells every learner to ''Take leave with the familiar closing.'' That contradicts
+    the task''s own criterion ''The farewell fits the listener'' and the formal-farewell
+    video V-215, whose stated use is the reception exchange. A learner who follows
+    the instruction would say the informal Бувай! to a receptionist, which is the
+    wrong register for that listener. The source marks До побачення! as the formal
+    goodbye (search_text rr-13eb1fc5271a58b17ea7, chunk owned-fmu-1-premium_f1.221_p0001_c0001).
+    The instruction should match the farewell to the listener: До побачення! for the
+    receptionist and Бувай! for the peer.'
+  expected: Good bye! (formal)
+  evidence:
+    receipt: rr-13eb1fc5271a58b17ea7
+- id: F-2
+  status: active
+  locations:
+  - lesson: 3
+    step: s1
+    quote: as two memorised replies using T-208 and V-204
+  dimension: evidence_gap
+  severity: MAJOR
+  claim: 'The origin inventory is much narrower than what position 3 owns and than
+    the pack''s own source supports. Arc r6 (a), accepted by the operator on 2026-10-30,
+    assigns position 3 the countries and nationalities (Україна, Канада, Аргентина,
+    Іспанія, канадка, американка, іспанка and others). The plan teaches only Канада
+    and Аргентина, does not record where the other position-3 items go, and gives
+    no nationality word at all. Some of the missing items can already be decoded with
+    the letters acquired by lesson 3. VESUM attests Америки (genitive), Іспанія, канадка,
+    американка and іспанка (verify_words rr-259c6a234d322eb7c804), and verify_stress
+    confirms Аме́рики (rr-326fb4af1589093d8e15). Америки also appears in T-208, which
+    the plan already cites, whereas the Канади reply is not in T-208. With only two
+    fixed origin replies, most learners cannot state a plausible origin of their own,
+    which also weakens the recap''s personalisation (activities check). Fix: the pack
+    builder adds word records for the decodable owned items (at least Америка), and
+    the plan either teaches them or records a deferral for each item the arc assigns
+    to position 3.'
+  evidence:
+    receipt: rr-259c6a234d322eb7c804

@@ -1,0 +1,47 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-13-13527-cont-01
+  attempt_id: b9
+  manifest_sha256: 213e45dd6807387b1c5b3c247d4cfb7cb61d5dc643ca247efb95847f7e8bb50c
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "70b7738cde7cf96fb120a9371dc8df05467bc2082cc6e012ff0b59702677317e"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities:
+  - F-01
+  evidence_fit: clean
+  standard_and_ulp: clean
+findings:
+- id: F-01
+  status: active
+  locations:
+  - lesson: 1
+    activity: a4
+    quote: returning a neighbour's greeting face to face
+  dimension: activity
+  severity: MINOR
+  claim: 'The a4 match-up pairs each adult situation with exactly one of listening,
+    speaking, reading or writing. Feedback then names whether the person hears or
+    says sounds, following T-005 (search_text 5-klas-ukrmova-zabolotnyi-2023_s0062:
+    "Звуки ми чуємо й вимовляємо"). The greeting situation needs both hearing the
+    neighbour''s greeting and saying a reply, so it has two defensible answers. Learners
+    can reach "speaking" only by elimination, because the voice-message item already
+    takes "listening". That weakens the sound/letter distinction the step is meant
+    to practise. Fix: word the situation so that it isolates saying, for example greeting
+    a neighbour first, or have feedback state that a greeting exchange uses both skills.
+    The other three situations each map cleanly to one skill.'
+  evidence:
+    receipt: rr-91af98561c8f1e018231
+  could_be_a_gate: 'no'

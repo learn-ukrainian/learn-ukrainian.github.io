@@ -1,0 +1,55 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-13-13527-cont-02
+  attempt_id: b5
+  manifest_sha256: f45ac45149fcdedc0b2bccd3ce93dfa99d0d9306b62837b1efabb427ea12c407
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: claude
+  prompt_sha256: "e9a55af4c9f7ee07e706faa5744f3d18657567395e566f88b0d0dc157c7ff950"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities:
+  - F-01
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities: clean
+  evidence_fit: clean
+  standard_and_ulp: clean
+findings:
+- id: F-01
+  status: active
+  locations:
+  - lesson: 3
+    step: s2
+    quote: Play V-111 for greeting a new acquaintance.
+  - lesson: 5
+    activity: a2
+    quote: Then change the familiar peer to a new acquaintance.
+  dimension: fact
+  severity: MINOR
+  claim: 'The plan ties Вітаю! (W-295) to one relationship, greeting a new acquaintance
+    (L3 s2 and a2; L5 a2 swaps the familiar peer for a new acquaintance and recalls
+    this greeting). No cited source supports that restriction. The СУМ-20 mirror entry
+    for вітати, sense 1 (query_sum20 rr-472273438ed5a7c0f7c5), defines a general greeting
+    addressed to anyone, in a letter or at a meeting. The W-295 word record glosses
+    it only as ''hello'', and a textbook search (search_text rr-7ea02d69acf852ef42fc)
+    found no source limiting it to new acquaintances. A learner taught it as the ''new
+    acquaintance'' greeting may think it is wrong in other settings. Present it as
+    a general polite greeting that suits a new acquaintance among other situations,
+    and keep the scored choice in L3 a2 open to that. Related check: inventory (sense
+    taught for a core item).'
+  expected: Звертатися до кого-небудь з привітом, виявляючи доброзичливість
+  unsupported_by_source:
+    searches:
+    - receipt: rr-472273438ed5a7c0f7c5
+      outcome: hits_but_no_support
+    - receipt: rr-7ea02d69acf852ef42fc
+      outcome: hits_but_no_support

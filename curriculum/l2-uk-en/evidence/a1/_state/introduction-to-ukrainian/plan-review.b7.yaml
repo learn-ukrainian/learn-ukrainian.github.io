@@ -1,0 +1,50 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-13-13527-cont-01
+  attempt_id: b7
+  manifest_sha256: 1af097fd5070e51f26a10fb456b3bb25e4cc3ad8c49bd29263c91d02002fbe79
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "26e31d952076923f3cec83dd6046ce12f3c5f2e5c43c4e52a5dffe98d030a9c1"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities: clean
+  evidence_fit:
+  - F-1
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 1
+    activity: a4
+    quote: Use the X-001 reflection to explain why a shared set of letters helps
+  dimension: evidence_use
+  severity: MINOR
+  claim: 'X-001 is a reflection question (exercise 196, "для чого потрібно знати алфавіт").
+    It does not state a reason, so it cannot support the a4 feedback explanation of
+    why "a shared set of letters" helps with the station sign and the photo card.
+    In the cited chunk, 5-klas-ukrmova-zabolotnyi-2023_s0062, the only purpose given
+    is ordering: words are arranged alphabetically in dictionaries, lists and catalogues.
+    No pack record states the sign/photo-card reason. The writer would therefore write
+    an unsourced explanation into feedback. Two fixes are possible. Ground the feedback
+    in what T-004 and T-005 actually say (letters are what we see and write, and the
+    alphabet is a fixed set of 33). Or keep X-001 as an open reflection and assert
+    no answer. The s3 step "Use X-001 to frame the reason given in a4 feedback" has
+    the same gap.'
+  unsupported_by_source:
+    searches:
+    - receipt: rr-084433d8a0911978da98
+      outcome: hits_but_no_support
+  could_be_a_gate: 'no'

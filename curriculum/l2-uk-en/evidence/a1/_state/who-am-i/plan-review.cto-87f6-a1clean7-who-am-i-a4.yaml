@@ -1,0 +1,105 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: cto-87f6-a1clean7-who-am-i-a4
+  attempt_id: cto-87f6-a1clean7-who-am-i-a4
+  manifest_sha256: 1604471519485bdda52a36f75c6a8d22f7a0b23c0fe6d8a313b03c4d0154768c
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "c86ad1995c925feee17762ebd30a00f03df0e7f675b6f4816b54237110509f44"
+checks:
+  closing_shape: clean
+  title_describes_job:
+  - F-03
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-01
+  activities:
+  - F-02
+  evidence_fit:
+  - F-04
+  standard_and_ulp: clean
+findings:
+- id: F-01
+  status: active
+  locations:
+  - lesson: 5
+    step: s1
+    quote: Use the completed course card from lesson 4 as your cue.
+  dimension: learner_fit
+  severity: MAJOR
+  claim: Lesson 3 introduces five adult occupations as core words (W-243 викладач,
+    W-260 інженер, W-261 дизайнер, W-320 журналіст, W-259 айтівець) and practises
+    them only in the inline quiz a3. They are absent from lesson 3 s2 uses, from every
+    lesson 4 uses list and from the recap's uses list. The lesson 4 course card and
+    the recap cue limit the learner's occupation to лікар/лікарка/студент/студентка.
+    So a learner who picks an engineer or designer profile in lesson 3, as changelog
+    6.0 intends, cannot use it in the module's closing exchange. These core words
+    get no in-module recycling. These words are PULS A1 (інженер), so they are worth
+    teaching now. The recap (and lesson 4 rehearsal) should allow the oral occupation
+    reply with the lesson 3 roles, kept by ear as lesson 3 already does.
+  evidence:
+    receipt: rr-33a9610c4b037b07d2df
+  expected: інженер (A1, іменник)
+  could_be_a_gate: yes — flag core words introduced in a module that appear in no
+    later step's uses list of the same module, including the recap
+- id: F-02
+  status: active
+  locations:
+  - lesson: 4
+    activity: a2
+    quote: Underline the practice letter in each word.
+  dimension: activity
+  severity: MINOR
+  claim: 'The odd-one-out item is ambiguous for the source words. ''The practice letter''
+    is not unique in four of the six printed words: холод contains voiceless х and
+    voiced д, голод contains г and д, and везти contains з and т. A learner who underlines
+    the final д in холод gets the wrong throat-vibration judgement. The focus should
+    name the letter that differs within its source pair as the one to underline, or
+    restrict items to words with a single practice consonant.'
+  evidence:
+    receipt: rr-75a6cdba9317bac6990c
+  expected: 1. Голод – холод.
+  could_be_a_gate: 'no'
+- id: F-03
+  status: active
+  locations:
+  - lesson: 4
+    field: title
+    quote: Voiced and voiceless pairs
+  dimension: job
+  severity: MINOR
+  claim: Lesson 4's job and half of its steps and activities (s1 profile copying,
+    a3 course-card match-up) prepare a written name and occupation. The title names
+    only the voicing contrast, so it does not describe what the lesson does (R-07).
+    A title such as 'Voiced pairs and a written course card' would match the job.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-75a6cdba9317bac6990c
+      outcome: hits_but_no_support
+  could_be_a_gate: 'no'
+- id: F-04
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: for the teacher's cue
+  dimension: evidence_use
+  severity: MINOR
+  claim: G-a1-031 states that consonants in general stay hard before е, and lesson
+    1 applies it to Н in мене. T-210 states the rule only for [л] ('Вимовляйте [л]
+    перед [е] твердо'), and T-201 does not mention е. The general claim is correct,
+    but its cited evidence covers one consonant. The corpus has a direct general statement
+    (Караман 10-klas, chunk 10-klas-ukrmova-karaman-2018_s0031) that the pack could
+    add to support the rule as taught.
+  evidence:
+    receipt: rr-85ad317ef45621de9b98
+  expected: мові перед звуками е та и приголосні вимовляються так само
+  could_be_a_gate: 'no'

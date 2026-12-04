@@ -29,6 +29,15 @@ texts:
     last_words: Визначте, якими членами речення є ці займенники. Підкресліть їх. 178
   supports: His and her possessive uses differ from object-pronoun uses; use only the possessive labels
     and retain the distinction without teaching an oblique-case system.
+- id: T-704
+  source:
+    table: textbooks
+    chunk_id: 6-klas-ukrmova-litvinova-2023_s0139
+  span:
+    first_words: Мають лише форму множини 1.
+    last_words: '5. Назви парних предметів: окуляри, двері, терези.'
+  supports: Gives a plural-only noun for the door pictured in the study room. Show only that noun
+    to the learner and explain why it falls outside the singular gender sort.
 videos:
 - id: V-701
   url: https://www.youtube.com/watch?v=Vl5MAW3AYoU

@@ -1,0 +1,124 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-12-13527-things-have-gender-a1"
+  attempt_id: "a1-12-13527-things-have-gender-a1"
+  manifest_sha256: "ddafcc8e22fc74cf2a7b55a1f5af28462155d734f01c59d755f6b493359b1404"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "claude-opus-5-5"
+  harness: "claude-code"
+  family: "anthropic"
+  prompt_sha256: "35400be6a88a64a1ccd88aaf1f68ad26e163eb3d29d15c6996015616002dd74c"
+checks:
+  closing_shape: clean
+  # L5 is a standalone recap lesson after four teach lessons; it introduces nothing and declares a practical personalize task (arc §9 D4).
+  title_describes_job: clean
+  title_quantities: clean
+  # No inventory quantity appears in title or subtitle; "all seven possessive families" (L4 a2 focus) = мій, твій, наш, ваш, їхній, його, її, all attested in verify_words rr-279b3226f754d136eb6a.
+  quoted_forms: clean
+  # verify_words rr-279b3226f754d136eb6a: 42/42 found, all marker-free in the sense used (книжка/книга noun:inanim:f:v_naz; їхній/їхня/їхнє adj:*:v_naz:pron:pos; його/її adj:*:v_naz:nv:pron:pos; двері noun:inanim:p:v_naz:ns plural-only).
+  # check_russian_shadow: їхній rr-6de77f7f28d9e68275a6, книжка rr-00ada71e40269585dcc7, рюкзак rr-0419085c98924204ece5 — all matches_russian false.
+  # query_cefr_level: книга A2 rr-4bea084ac81f747b0f2b; двері A1 rr-748a0c3b9657e4aee3d4; мама A1 rr-a8e900ebd952f21a1276.
+  # query_sum20 книжка rr-a668cfcb7237eb4bbd1d (mirror): sense 2 "Те саме, що кни́га 2" supports the L2 s1 note that both words mean book.
+  sequencing: clean
+  sizing: clean
+  inventory:
+    - F-1
+  activities:
+    - F-2
+    - F-4
+  evidence_fit:
+    - F-3
+  standard_and_ulp: clean
+findings:
+  - id: F-1
+    status: active
+    locations:
+      - lesson: 2
+        field: rationale
+        quote: "Previously supported family labels now become an explicit agreement pattern"
+    dimension: learner_fit
+    severity: MINOR
+    claim: >-
+      L2's rationale says the possessive family labels from position 4 now become an explicit
+      agreement pattern. However, no lesson recycles a single noun from positions 2–6. Every
+      recycled list holds only the possessives and position-8 nouns, and plan-validate reports
+      that 86 of 90 earlier core records are unrecycled. So the bridge from the position-4 chunks
+      is never built. The family nouns the learner already knows are the core-domain source model
+      for мій/моя/моє (search_text rr-23f9005ad4d31374bbc3, chunk
+      owned-oho-a1-workbook_f1_p0053_c0001: мій кіт, твій батько, твоя дитина, моя мама). These
+      are батько/тато, мама, сестра, дитина and кіт; мама is A1 per query_cefr_level
+      rr-a8e900ebd952f21a1276. Fix: add a few of them to L2's recycled list and to the
+      L2 s1/a1 contrast, and to the L5 owner cards. Дитина (feminine) also makes the rationale's
+      "class belongs to the noun" point well.
+    evidence:
+      receipt: "rr-23f9005ad4d31374bbc3"
+    expected: "Here is how it works with the pronouns мій (my) and твій (your, singular informal):"
+    could_be_a_gate: "no"
+  - id: F-2
+    status: active
+    locations:
+      - lesson: 3
+        activity: a2
+        quote: "Fill in the agreeing singular possessive form from the option bank"
+    dimension: activity
+    severity: MINOR
+    claim: >-
+      L3 adds nine agreeing forms (наш/ваш/їхній × three genders) and five nouns. Its only
+      workbook practice is a single fill-in that draws from a nine-form bank. L2 and L4 each have
+      two workbook activities, one of them an R-19 model quiz. The decided fill-in redesign calls
+      for 2–4 options per item, and the plan wording ("from the option bank (all ... forms)")
+      invites showing all nine at once. Fix: specify 2–4 options per item. Also add a
+      find-and-fix item over owner labels, e.g. a mis-agreed наша/ваш label to correct. The
+      textbooks use exactly this format: search_text rr-6409d7bc20f0b32de36e, chunk
+      6-klas-ukrmova-litvinova-2023_s0205, Вправа 396.
+    evidence:
+      receipt: "rr-6409d7bc20f0b32de36e"
+    expected: "Виправте помилки. Запишіть відредагований варіант."
+    could_be_a_gate: "yes — per-item option count of 2–4 for fill-in activities at A1"
+  - id: F-3
+    status: active
+    locations:
+      - lesson: 1
+        step: s1
+        quote: "S-701"
+    dimension: evidence_use
+    severity: MINOR
+    claim: >-
+      L1 cites S-701 (Standard lines 661–662) as evidence for G-a1-027, noun gender. S-701 is
+      about the gender forms of possessive pronouns, not noun gender. The noun-gender point is
+      actually supported by T-701, which search_text rr-23f9005ad4d31374bbc3 confirms (chunk
+      6-klas-ukrmova-litvinova-2023_s0134). The arc's system table puts noun gender at positions
+      8–10 under Standard §4.2.1 (:603-650), but the pack has no record for that line. This is
+      also an evidence_gap for the pack builder, which bears on standard_and_ulp. Fix: drop S-701
+      from G-a1-027, and add the Standard noun-gender line to the pack.
+    evidence:
+      receipt: "rr-23f9005ad4d31374bbc3"
+    could_be_a_gate: "no"
+  - id: F-4
+    status: active
+    locations:
+      - lesson: 5
+        step: s1
+        quote: "assign the items to yourself, another person or a group."
+      - lesson: 5
+        step: s1
+        quote: "The labels place the familiar objects with the owners shown on the key."
+    dimension: activity
+    severity: MINOR
+    claim: >-
+      The recap's context has the learner freely assign three cards to owners. One success
+      criterion, though, checks placement against a fixed owner key. A free assignment cannot be
+      checked against a predetermined key, so the writer gets two incompatible instructions. Fix:
+      state two phases. First, a keyed placement where the learner reads the worked labels.
+      Second, a free personalized relabelling, checked against the agreement and invariance
+      criteria rather than the key. Also, the task requires a his or her label, but the step's
+      learner_reads lists only the 15 agreeing forms and omits його and її. Those forms are in
+      the same T-702 matrix.
+    unsupported_by_source:
+      searches:
+        - receipt: "rr-23f9005ad4d31374bbc3"
+          outcome: hits_but_no_support
+    could_be_a_gate: "no"

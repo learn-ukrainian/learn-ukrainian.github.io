@@ -1,0 +1,111 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-13-13527-cont-01
+  attempt_id: b1
+  manifest_sha256: 7ab2abbac9bdcf28d5e840a71b5dd192c1794a431ae1dc8e6662f11c98def960
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: claude
+  prompt_sha256: "20ee637fac64714ca8d1f8912d7d5d69cbcaff7368ec24c8b4b3737263e3c953"
+checks:
+  closing_shape:
+  - F-01
+  title_describes_job:
+  - F-02
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities: clean
+  evidence_fit:
+  - F-04
+  standard_and_ulp:
+  - F-03
+findings:
+- id: F-01
+  status: active
+  locations:
+  - lesson: 2
+    field: rationale
+    quote: It is a brief planning workshop
+  dimension: plan_defect
+  severity: MINOR
+  claim: 'Closing shape (a) is used: lesson 2 is a standalone recap lesson with one
+    step and one personalize task, which takes roughly 10–15 minutes. This is a short
+    orientation module, and R-03 provides shape (b) for this case: a recap section
+    closing the last lesson, so that a short module is not dragged out. Moving the
+    personal-study-routine task into lesson 1 as a closing recap step would make lesson
+    1 about 45 minutes, which is within the guide. Without it, the standalone lesson
+    2 drags (also a sizing concern). Arc est_lessons 2 is an estimate, not a binding
+    count. This is a structural judgement; no Sources record covers it.'
+  unsupported_by_source:
+    searches:
+    - receipt: rr-4832b91fde9034853c82
+      outcome: hits_but_no_support
+    - receipt: rr-f604f6da06a2defa5fc3
+      outcome: no_hits
+  could_be_a_gate: 'no'
+- id: F-02
+  status: active
+  locations:
+  - lesson: 1
+    field: title
+    quote: Українська мова
+  dimension: job
+  severity: MINOR
+  claim: Lesson 1's title repeats the module title word for word and does not describe
+    its job (choosing a first reason to use Ukrainian and telling the oral and written
+    parts of learning apart). R-07 asks titles to state what the lesson does. On the
+    module landing page, two units with the same name give the learner no signal about
+    what distinguishes them. A title that names the job is needed (for example, in
+    English or with taught-safe exemplar wording).
+  unsupported_by_source:
+    searches:
+    - receipt: rr-f604f6da06a2defa5fc3
+      outcome: no_hits
+  could_be_a_gate: yes — compare each lesson title with the module title and flag
+    exact duplicates
+- id: F-03
+  status: active
+  locations: []
+  scope:
+    lesson: 1
+  dimension: job
+  severity: MINOR
+  claim: The arc job for position 1 ends with 'study method and outcomes'. The plan
+    covers study method (s3, a4, a5, the recap task) but no step, objective or activity
+    tells the learner what they will be able to do by the end of A1, such as greeting,
+    introducing themselves and handling everyday exchanges. An adult orienting to
+    the course needs that expectation to set a realistic goal in the recap task. One
+    teach sentence in lesson 1, or a point in the recap context, would close the gap.
+    No Sources record supplies outcome wording; this is an evidence gap for the pack
+    builder if a cited source is required.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-eacf60ffd1e32867c3c8
+      outcome: no_hits
+  could_be_a_gate: 'no'
+- id: F-04
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: including the United States and Canada
+  dimension: evidence_use
+  severity: MINOR
+  claim: T-003 (Masenko p. 18, chunk uni-ukrmova-sociolinguistics-masenko-2010_s0030,
+    search_text receipt) cites the title of Zhluktenko's 1964 study and notes his
+    analysis of Ukrainians' bilingualism in the English-speaking world. That supports
+    the historical presence of Ukrainian in the US and Canada. It does not establish
+    present-day diaspora use, which s1 states in the present tense. The pack's 'supports'
+    field also only repeats the book title rather than stating the claim. The claim
+    is not false, so this is not a BLOCKER. A current source, or wording that the
+    writer keeps historical, would make the evidence fit the claim.
+  evidence:
+    receipt: rr-d18f17c908162907dd7f
+  could_be_a_gate: 'no'

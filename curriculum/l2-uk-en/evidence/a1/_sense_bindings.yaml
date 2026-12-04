@@ -1245,15 +1245,14 @@ bindings:
   span_index: 1
   table: dmklinger_uk_en
   word: W-293
-- atom_index: 0
-  candidates_sha256: a4557434f0c7f5bc41fc8c6629c055f7cc94f8676bde2b39eed9cd934036d0ee
+- attestation:
+    evidence_id: vts:472
+    gloss: bye
+    quote: Бувай [здорова] — усталена формула прощання з однією особою.
+    row_sha256: d4bf69e92865f54f2d579dd71bb620b8aca5a45bea59ce71bcc899e673308ef5
   definition_sha256: 7b70a3f36d66a767f6104fd62a6e2c20161614e21f084f33d70ec7d7622df7d1
-  id: 20063
   method: formula_row.v1
-  row_sha256: 5f84320291d202becd2f57c2b26c1c7d6d829e0c2b615f8cafd50bb781f19c31
-  span: cheers
-  span_index: 0
-  table: dmklinger_uk_en
+  receipt_sha256: d3328f12c2ee7920f07d95ed04207d65e0f917623e5709368c0c6dc823318026
   word: W-294
 - atom_index: 0
   candidates_sha256: cc5042186a811424912d729d20f1156b47b93196fd060ad0be7732f1db985005
@@ -1275,6 +1274,28 @@ bindings:
   span_index: 0
   table: dmklinger_uk_en
   word: W-296
+- attestation:
+    evidence_id: textbook:5-klas-ukrmova-avramenko-2022_s0081
+    gloss: My surname is...
+    pack: who-am-i
+    quote: Моє прізвище — Ковтун.
+    row_sha256: 0302d10ff5cfd49faa3167bca68f94bd0f0c2f41cc7f9c521c42741749e738d8
+    text_id: T-213
+  definition_sha256: 8188aed89b3d1e5d3c8c4cbbebdc1be435f37ca71b7f4681c4e687aff0d1a995
+  method: formula_row.v1
+  receipt_sha256: 76cedbc994e093740e45cb17a11cf33ed96c975e0949974854465af6d48f3cd5
+  word: W-297
+- attestation:
+    evidence_id: textbook:6-klas-ukrmova-avramenko-2023_s0007
+    gloss: what's your name?
+    pack: who-am-i
+    quote: Як тебе (вас) звати?
+    row_sha256: 348ae03ef66d40ffd9bb6bdcdd70019249522c6963aba3b7e75007ca81397ebb
+    text_id: T-205
+  definition_sha256: d1447791d803c3908bea711a610956653e362b4f76aff151cedb220a458002f3
+  method: formula_row.v1
+  receipt_sha256: 0db731b4628943f88011ab9edb2a7bdf15df694da8147d17c1fcbd86383e7e6c
+  word: W-298
 - atom_index: 0
   candidates_sha256: 34bb549ac65879a51f058060e81e24dbaf2593681df89fcd1a71bd12c85f9a63
   definition_sha256: 614cde06b74b8f7666376d6ecf96a45154b1ac158681821ca67f542542043aec
@@ -1285,6 +1306,17 @@ bindings:
   span_index: 0
   table: dmklinger_uk_en
   word: W-300
+- attestation:
+    evidence_id: textbook:5-klas-ukrmova-golub-2022_s0136
+    gloss: I have...
+    pack: my-family
+    quote: У мене є брошка
+    row_sha256: 75383f1e3c6ae1ab7f31565744477a7326a729b3ffbe00448f6d8ae5c40381ab
+    text_id: T-309
+  definition_sha256: 0d37c84154bc0177f6e0482b60eeef640c9840e9dedce3e6f568ef2d7a0e0ea7
+  method: formula_row.v1
+  receipt_sha256: f7d4f082b134123bf376a9ebd17a660eb86a9ece654cb58d68e796ef5f54850a
+  word: W-301
 - atom_index: 0
   candidates_sha256: 85ecec0993093d638c48ba4f8ffa4c3c41aa689c9fc366ffc5cb71ce20cf80c2
   definition_sha256: 2c24d058910e42c396fa9d05e17076be5f62c5803964c24f34e682171c835669
@@ -1341,6 +1373,28 @@ bindings:
   meaning: Ukrainian
   method: ohoiko_reference
   word: W-311
+- attestation:
+    evidence_id: textbook:11-klas-pravoznavstvo-narovlianskyi-2019_s0193
+    gloss: domestic animal
+    pack: my-family
+    quote: домашня тварина
+    row_sha256: 5faae5c51b445275ec23276241414214c5241d4d560f10094aee493a700d4eb5
+    text_id: T-310
+  definition_sha256: 2811f7a43ad5c01951d2f668ecda903c5867dd76b80c7fbf83e1ff52b7e7897b
+  method: formula_row.v1
+  receipt_sha256: 598a207c6b4d091476b2ff601c63dec2b89f6db78fe15f72ba2fd5849e0fa7bf
+  word: W-318
+- attestation:
+    evidence_id: textbook:2-klas-ukrmova-bolshakova-2019-2_s0031
+    gloss: pet
+    pack: my-family
+    quote: домашній улюбленець
+    row_sha256: 1ab3e88579b6a620d34fecd84fa89147412b1445673c4ecd4470cf728666c546
+    text_id: T-311
+  definition_sha256: 788b7c2d943616064289fe4dd90b8a26ac50f00ab8584aa36f7b9a88ce5b2987
+  method: formula_row.v1
+  receipt_sha256: 28ae7963902606e57b79482d226eb3b5e63a2c63154c3bc1ca9d611e556aa7c4
+  word: W-319
 bindings_schema: 1
 level: a1
 matcher: reference_sense_v1

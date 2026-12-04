@@ -1,0 +1,115 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-13-13527-cont-01
+  attempt_id: b4
+  manifest_sha256: bf530bfa7840827237d639530dd675ae337727c8d7653ea42b36fdd554c84865
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "a6736b5b9685865aed1396383d9dbc8f49fb94fbcc5afd568467ec436345e9f3"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities:
+  - F-02
+  - F-03
+  - F-04
+  evidence_fit:
+  - F-01
+  standard_and_ulp: clean
+findings:
+- id: F-01
+  status: active
+  locations:
+  - lesson: 1
+    step: s2
+    quote: is a literary milestone
+  dimension: fact
+  severity: MINOR
+  claim: 'T-002 says 1798 begins the NEW Ukrainian literary language ("початок нової
+    української літературної мови"). The same chunk (uni-ukrmova-prof-haluzynska-2006_s0009)
+    also lists 17th–18th-century printing, grammars and dictionaries that standardised
+    the written language. The plan''s s2 teach and the objective call it simply "a
+    literary milestone" / "a milestone of the literary language", and quiz a2 only
+    contrasts it with the origin of the spoken language. A writer following the plan
+    can therefore leave learners thinking that written or literary Ukrainian began
+    in 1798, which is false and a colonial trope. Fix: say in s2 (and the objective)
+    that 1798 marks the start of the modern/new literary language, and add a distractor
+    to a2 that excludes "no writing in Ukrainian before 1798". Also bears on sequencing/fact
+    accuracy.'
+  evidence:
+    receipt: rr-5243dc5fbfa4299386b9
+  expected: початок нової української літературної
+  could_be_a_gate: 'no'
+- id: F-02
+  status: active
+  locations:
+  - lesson: 1
+    step: s3
+    quote: Have the learner choose the outcome that fits the reason they identified
+      in a1.
+  dimension: activity
+  severity: MINOR
+  claim: 'Step s3 asks for two learner actions that no listed activity carries. The
+    first is choosing one of the three previewed course outcomes. The second is the
+    X-001 reflection on why letters help with a practical task (Zabolotnyi ex. 196,
+    chunk 5-klas-ukrmova-zabolotnyi-2023_s0062). Its practice list holds only a3 (video
+    observe, explicitly untested) and a4 (skills match-up). The writer must improvise
+    these responses, yet lesson 2''s recap depends on the outcome choice ("Choose
+    a personal goal from the course preview"). The step also bundles the alphabet
+    count, the sound/letter distinction, the outcome preview and the reflection, so
+    it borders on cramming (sizing). Fix: link the outcome choice and the reflection
+    to an activity, for example a quiz or ordering activity for the outcome and a
+    short reflection prompt, or split s3.'
+  evidence:
+    receipt: rr-3b4f3ae8f8d572629c7d
+  could_be_a_gate: 'no'
+- id: F-03
+  status: active
+  locations:
+  - lesson: 1
+    activity: a1
+    quote: Use an English-labelled map
+  dimension: activity
+  severity: MINOR
+  claim: 'Activity a1 is an `observe` type, but its focus asks the learner to make
+    a choice ("choose a personal reason for studying"), and observe collects no response.
+    It also depends on an English-labelled map. The pack has no map or image record,
+    and T-003 is a bibliographic reference to a 1964 sociolinguistic study (Masenko
+    chunk s0030), not a geographic source for "diaspora settings". The writer must
+    either invent the asset or drop it. Fix: make the reason-choice a response type,
+    and either source the map in the pack or drop the map requirement.'
+  unsupported_by_source:
+    searches:
+    - receipt: rr-617b68b8e334cd526053
+      outcome: hits_but_no_support
+  could_be_a_gate: 'no'
+- id: F-04
+  status: active
+  locations:
+  - lesson: 2
+    activity: a1
+    quote: Choose the action that does not meet the stated immediate goal.
+  dimension: activity
+  severity: MINOR
+  claim: 'Lesson 2 s1 models three decisions: one oral action, one written-language
+    action, and fitting both into an available study period. The only practice before
+    the recap is a1 odd-one-out, and its four options vary only in whether an action
+    serves oral practice. Its answer (silently copying letters) is also obvious from
+    the stem. The written-action choice and the time-fitting decision, both of which
+    recap criterion 2–3 grades, are never practised with feedback before the learner
+    is assessed on them. T-005 (sounds heard and spoken vs letters seen and written)
+    supports both halves. Fix: give a1 a second scenario with a written-language goal,
+    or add an item that asks which pair of actions fits a stated study period.'
+  evidence:
+    receipt: rr-3b4f3ae8f8d572629c7d
+  could_be_a_gate: 'no'

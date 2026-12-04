@@ -1,10 +1,10 @@
 built_with:
   kaikki_attribution: Wiktionary via Kaikki.org, CC BY-SA 3.0
   kaikki_content_sha256: f46d122c51fda2c6972674a544583c9137efb3ace435256dbe37abf6f8a3e5d3
-  mcp_commit: 3a81d6eae2d67030e26447d135fe10e2555e21c2
+  mcp_commit: 05d665fe688086868edd79ffd4107f1d65da040f
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
-  russian_patterns: cea20f621ff446aa37345c57d23b1a5123c0496abe60530c1a9978f63c0f0803
-  sources_db: d146436ff501d1ea1c1acc5c414c7d87e82e4a91c030e74e84fdb9cb3f1c13c5
+  russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
+  sources_db: 21a261e8afb0814345f6eeb6b165b45d82e246be238f594680a42c6806903790
   sources_db_scheme: rows-v2
   trie: c84b7add428b9fc1698b3abdac5a13f53361114d687eaa9b5e6116f1ca4fbbec
   ulif_forms: 7487d5ea22eb68949087667f5a84edd7c9f897ddf78be61a8cef5fe1e0a28493
@@ -26324,7 +26324,7 @@ words:
       origin: tag
     stress_source: pending
     tags: noun:anim:p:v_zna:subst
-  gloss_en: man
+  gloss_en: husband
   gloss_ref:
     id: 495
     row_sha256: 432e6eb2d5841299ab408442ae3d908fac5ccc1532ac1c5ab1d3623d25788771
@@ -26332,8 +26332,8 @@ words:
   gloss_source: dmklinger_uk_en
   id: W-233
   lemma: чоловік
-  meaning: man
-  note: 'Pilot #8425 arc r6 position 4; VESUM analysis and ULIF local-copy evidence checked through Sources.'
+  meaning: husband
+  note: The Ukrainian Lessons Essential Words and Phrases family table gives husband for the adult spouse sense.
   pos: noun
   shadow:
     russian_shadow: false
@@ -33809,15 +33809,13 @@ words:
   gloss_basis:
     binding: _sense_bindings.yaml#W-294
     method: formula_row.v1
-  gloss_en: cheers
+  gloss_en: bye
   gloss_ref:
-    atom_index: 0
-    id: 20063
-    row_sha256: 5f84320291d202becd2f57c2b26c1c7d6d829e0c2b615f8cafd50bb781f19c31
-    span: cheers
-    span_index: 0
-    table: dmklinger_uk_en
-  gloss_source: dmklinger_uk_en
+    evidence_id: vts:472
+    receipt_sha256: d3328f12c2ee7920f07d95ed04207d65e0f917623e5709368c0c6dc823318026
+    row_sha256: d4bf69e92865f54f2d579dd71bb620b8aca5a45bea59ce71bcc899e673308ef5
+    span: bye
+  gloss_source: vts
   id: W-294
   kind: formula
   note: Fixed expression; gloss only from the validated public formula-row binding. Unbound expressions remain withheld in
@@ -33877,6 +33875,16 @@ words:
 - definition_sha256: 8188aed89b3d1e5d3c8c4cbbebdc1be435f37ca71b7f4681c4e687aff0d1a995
   entry:
     source: formula
+  gloss_basis:
+    binding: _sense_bindings.yaml#W-297
+    method: formula_row.v1
+  gloss_en: My surname is...
+  gloss_ref:
+    evidence_id: textbook:5-klas-ukrmova-avramenko-2022_s0081
+    receipt_sha256: 76cedbc994e093740e45cb17a11cf33ed96c975e0949974854465af6d48f3cd5
+    row_sha256: 0302d10ff5cfd49faa3167bca68f94bd0f0c2f41cc7f9c521c42741749e738d8
+    span: My surname is...
+  gloss_source: textbook
   id: W-297
   kind: formula
   note: Fixed expression; gloss only from the validated public formula-row binding. Unbound expressions remain withheld in
@@ -33890,6 +33898,16 @@ words:
 - definition_sha256: d1447791d803c3908bea711a610956653e362b4f76aff151cedb220a458002f3
   entry:
     source: formula
+  gloss_basis:
+    binding: _sense_bindings.yaml#W-298
+    method: formula_row.v1
+  gloss_en: what's your name?
+  gloss_ref:
+    evidence_id: textbook:6-klas-ukrmova-avramenko-2023_s0007
+    receipt_sha256: 0db731b4628943f88011ab9edb2a7bdf15df694da8147d17c1fcbd86383e7e6c
+    row_sha256: 348ae03ef66d40ffd9bb6bdcdd70019249522c6963aba3b7e75007ca81397ebb
+    span: what's your name?
+  gloss_source: textbook
   id: W-298
   kind: formula
   note: Fixed expression; gloss only from the validated public formula-row binding. Unbound expressions remain withheld in
@@ -33943,6 +33961,16 @@ words:
 - definition_sha256: 0d37c84154bc0177f6e0482b60eeef640c9840e9dedce3e6f568ef2d7a0e0ea7
   entry:
     source: formula
+  gloss_basis:
+    binding: _sense_bindings.yaml#W-301
+    method: formula_row.v1
+  gloss_en: I have...
+  gloss_ref:
+    evidence_id: textbook:5-klas-ukrmova-golub-2022_s0136
+    receipt_sha256: f7d4f082b134123bf376a9ebd17a660eb86a9ece654cb58d68e796ef5f54850a
+    row_sha256: 75383f1e3c6ae1ab7f31565744477a7326a729b3ffbe00448f6d8ae5c40381ab
+    span: I have...
+  gloss_source: textbook
   id: W-301
   kind: formula
   note: Fixed expression; gloss only from the validated public formula-row binding. Unbound expressions remain withheld in
@@ -34536,4 +34564,1081 @@ words:
     - украї́нський
     - 2
     row_sha256: 3bf4a696ac5f2ca9b404eb0ad602fc4ec9756b3f9065852fc0950a12cc6cf471
+    source: ulif
+- entry:
+    entry_id: 10944
+    source: vesum
+  forms:
+  - form: Аргентині
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Аргенти́ні
+    tags: noun:inanim:f:v_dav:prop:geo
+  - form: Аргентино
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Аргенти́но
+    tags: noun:inanim:f:v_kly:prop:geo
+  - form: Аргентині
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Аргенти́ні
+    tags: noun:inanim:f:v_mis:prop:geo
+  - form: Аргентина
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Аргенти́на
+    tags: noun:inanim:f:v_naz:prop:geo
+  - form: Аргентиною
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Аргенти́ною
+    tags: noun:inanim:f:v_oru:prop:geo
+  - form: Аргентини
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Аргенти́ни
+    tags: noun:inanim:f:v_rod:prop:geo
+  - form: Аргентину
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: Аргенти́ну
+    tags: noun:inanim:f:v_zna:prop:geo
+  gloss_en: Argentina
+  gloss_ref:
+    id: 8409
+    row_sha256: d6ec622e9de74ace5d61071e7008da9607f0446dfb8ec0cdf63817e71986e2a4
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-312
+  lemma: Аргентина
+  meaning: Argentina
+  note: ULP 1-04 bonus vocabulary models the genitive in the fixed origin reply.
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - Аргенти́на
+    - 1
+    row_sha256: 2aef7d7268379bcde894250c2712a8581615eec63da1074f9c7397e18f951217
+    source: ulif
+- cefr:
+    level: A2
+    row_id: 3609
+    row_sha256: 31e216ce90a51ce7ac8eeb5c9e54637dfdfd8502d0699cd63938c99321bceb48
+    source: puls
+  entry:
+    entry_id: 176931
+    source: vesum
+  forms:
+  - form: коханому
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:m:v_dav
+  - form: коханий
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:m:v_kly
+  - form: коханому
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:m:v_mis
+  - form: коханім
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:m:v_mis
+  - form: коханий
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:m:v_naz
+  - form: коханим
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:m:v_oru
+  - form: коханого
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:m:v_rod
+  - form: коханого
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:m:v_zna
+  - form: коханим
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:p:v_dav
+  - form: кохані
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: кохані́
+    tags: noun:anim:p:v_kly
+  - form: коханих
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:p:v_mis
+  - form: кохані
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: кохані́
+    tags: noun:anim:p:v_naz
+  - form: коханими
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:p:v_oru
+  - form: коханих
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:p:v_rod
+  - form: коханих
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:p:v_zna
+  - form: кохані
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:p:v_zna:rare
+  gloss_en: beloved man
+  gloss_source: request_meaning
+  id: W-313
+  lemma: коханий
+  meaning: beloved man
+  note: The marker-free substantive denotes a man whom someone loves.
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif: pending
+- cefr:
+    level: A2
+    row_id: 3611
+    row_sha256: 977ecbf2196d0d15a0d65beefd78682ad7ee08408c24506ae47327a34f5f2764
+    source: puls
+  entry:
+    entry_id: 176921
+    source: vesum
+  forms:
+  - form: коханій
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:f:v_dav
+  - form: кохана
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:f:v_kly
+  - form: коханій
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:f:v_mis
+  - form: кохана
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:f:v_naz
+  - form: коханою
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:f:v_oru
+  - form: коханої
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:f:v_rod
+  - form: кохану
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:f:v_zna
+  gloss_en: beloved woman
+  gloss_source: request_meaning
+  id: W-314
+  lemma: кохана
+  meaning: beloved woman
+  note: The marker-free substantive denotes a woman whom someone loves.
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif: pending
+- cefr:
+    level: A1
+    row_id: 4638
+    row_sha256: 7038243c18662a4df23d114a0a39d6782816375a365428ca3d231e0128b3f339
+    source: puls
+  entry:
+    entry_id: 101300
+    source: vesum
+  forms:
+  - form: домашній
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дома́шній
+    tags: adj:f:v_dav
+  - form: домашня
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: дома́шня
+    tags: adj:f:v_kly
+  - form: домашній
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дома́шній
+    tags: adj:f:v_mis
+  - form: домашня
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дома́шня
+    tags: adj:f:v_naz
+  - form: домашньою
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дома́шньою
+    tags: adj:f:v_oru
+  - form: домашньої
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дома́шньої
+    tags: adj:f:v_rod
+  - form: домашню
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дома́шню
+    tags: adj:f:v_zna
+  - form: домашньому
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дома́шньому
+    tags: adj:m:v_dav
+  - form: домашній
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дома́шній
+    tags: adj:m:v_kly
+  - form: домашньому
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дома́шньому
+    tags: adj:m:v_mis
+  - form: домашнім
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дома́шнім
+    tags: adj:m:v_mis
+  - form: домашній
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дома́шній
+    tags: adj:m:v_naz
+  - form: домашнім
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дома́шнім
+    tags: adj:m:v_oru
+  - form: домашнього
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дома́шнього
+    tags: adj:m:v_rod
+  - form: домашнього
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дома́шнього
+    tags: adj:m:v_zna:ranim
+  - form: домашній
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дома́шній
+    tags: adj:m:v_zna:rinanim
+  - form: домашньому
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дома́шньому
+    tags: adj:n:v_dav
+  - form: домашнє
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: дома́шнє
+    tags: adj:n:v_kly
+  - form: домашньому
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дома́шньому
+    tags: adj:n:v_mis
+  - form: домашнім
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дома́шнім
+    tags: adj:n:v_mis
+  - form: домашнє
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дома́шнє
+    tags: adj:n:v_naz
+  - form: домашнім
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дома́шнім
+    tags: adj:n:v_oru
+  - form: домашнього
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дома́шнього
+    tags: adj:n:v_rod
+  - form: домашнє
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дома́шнє
+    tags: adj:n:v_zna
+  - form: домашнім
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дома́шнім
+    tags: adj:p:v_dav
+  - form: домашні
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: дома́шні
+    tags: adj:p:v_kly
+  - form: домашніх
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дома́шніх
+    tags: adj:p:v_mis
+  - form: домашні
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дома́шні
+    tags: adj:p:v_naz
+  - form: домашніми
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дома́шніми
+    tags: adj:p:v_oru
+  - form: домашніх
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дома́шніх
+    tags: adj:p:v_rod
+  - form: домашніх
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дома́шніх
+    tags: adj:p:v_zna:ranim
+  - form: домашні
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дома́шні
+    tags: adj:p:v_zna:rinanim
+  gloss_en: domestic
+  gloss_ref:
+    id: 2606
+    row_sha256: 87a1ef6edd81cf3887c7a438741ed691d15cf3f7ed10a32f4265cedb1c39f3d8
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-315
+  lemma: домашній
+  meaning: domestic
+  note: Component of the family pet labels.
+  pos: adj
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - дома́шній
+    - 1
+    row_sha256: 72657cc7105f14069cc6d89ab7937f9e04716ae40223b95976814002a39ba63e
+    source: ulif
+- cefr:
+    level: A1
+    row_id: 744
+    row_sha256: 20d0473a70a8715e25a146cdcd3d8ae9fd967ce12a47a96b2b2f9e52cd96469f
+    source: puls
+  entry:
+    entry_id: 382373
+    source: vesum
+  forms:
+  - form: тварині
+    learner: true
+    markers: []
+    stress_candidates:
+    - override_applied: false
+      required_tags:
+      - Animacy=Anim
+      - Case=Dat
+      - Gender=Fem
+      - Number=Sing
+      - upos=NOUN
+      stressed_form: твари́ні
+      unstressed_form: тварині
+      vesum: &id051
+        lemma: тварина
+        pos: noun
+        tags: noun:anim:f:v_dav
+      vowel_index: 4
+      vowel_indices:
+      - 4
+    - override_applied: false
+      required_tags:
+      - Case=Dat
+      - Gender=Fem
+      - Number=Sing
+      - upos=NOUN
+      stressed_form: тварині́
+      unstressed_form: тварині
+      vesum: *id051
+      vowel_index: 6
+      vowel_indices:
+      - 6
+    stress_source: pending
+    tags: noun:anim:f:v_dav
+  - form: тварино
+    learner: true
+    markers: []
+    stress_candidates:
+    - override_applied: false
+      required_tags:
+      - Animacy=Anim
+      - Case=Voc
+      - Gender=Fem
+      - Number=Sing
+      - upos=NOUN
+      stressed_form: твари́но
+      unstressed_form: тварино
+      vesum: &id052
+        lemma: тварина
+        pos: noun
+        tags: noun:anim:f:v_kly
+      vowel_index: 4
+      vowel_indices:
+      - 4
+    - override_applied: false
+      required_tags:
+      - Case=Voc
+      - Gender=Fem
+      - Number=Sing
+      - upos=NOUN
+      stressed_form: тварино́
+      unstressed_form: тварино
+      vesum: *id052
+      vowel_index: 6
+      vowel_indices:
+      - 6
+    stress_source: pending
+    tags: noun:anim:f:v_kly
+  - form: тварині
+    learner: true
+    markers: []
+    stress_candidates:
+    - override_applied: false
+      required_tags:
+      - Animacy=Anim
+      - Case=Loc
+      - Gender=Fem
+      - Number=Sing
+      - upos=NOUN
+      stressed_form: твари́ні
+      unstressed_form: тварині
+      vesum: &id053
+        lemma: тварина
+        pos: noun
+        tags: noun:anim:f:v_mis
+      vowel_index: 4
+      vowel_indices:
+      - 4
+    - override_applied: false
+      required_tags:
+      - Case=Loc
+      - Gender=Fem
+      - Number=Sing
+      - upos=NOUN
+      stressed_form: тварині́
+      unstressed_form: тварині
+      vesum: *id053
+      vowel_index: 6
+      vowel_indices:
+      - 6
+    stress_source: pending
+    tags: noun:anim:f:v_mis
+  - form: тварина
+    learner: true
+    markers: []
+    stress_candidates:
+    - override_applied: false
+      required_tags:
+      - Animacy=Anim
+      - Case=Nom
+      - Gender=Fem
+      - Number=Sing
+      - upos=NOUN
+      stressed_form: твари́на
+      unstressed_form: тварина
+      vesum: &id054
+        lemma: тварина
+        pos: noun
+        tags: noun:anim:f:v_naz
+      vowel_index: 4
+      vowel_indices:
+      - 4
+    - override_applied: false
+      required_tags:
+      - Case=Nom
+      - Gender=Fem
+      - Number=Sing
+      - upos=NOUN
+      stressed_form: тварина́
+      unstressed_form: тварина
+      vesum: *id054
+      vowel_index: 6
+      vowel_indices:
+      - 6
+    stress_source: pending
+    tags: noun:anim:f:v_naz
+  - form: твариною
+    learner: true
+    markers: []
+    stress_candidates:
+    - override_applied: false
+      required_tags:
+      - Animacy=Anim
+      - Case=Ins
+      - Gender=Fem
+      - Number=Sing
+      - upos=NOUN
+      stressed_form: твари́ною
+      unstressed_form: твариною
+      vesum: &id055
+        lemma: тварина
+        pos: noun
+        tags: noun:anim:f:v_oru
+      vowel_index: 4
+      vowel_indices:
+      - 4
+    - override_applied: false
+      required_tags:
+      - Case=Ins
+      - Gender=Fem
+      - Number=Sing
+      - upos=NOUN
+      stressed_form: тварино́ю
+      unstressed_form: твариною
+      vesum: *id055
+      vowel_index: 6
+      vowel_indices:
+      - 6
+    stress_source: pending
+    tags: noun:anim:f:v_oru
+  - form: тварини
+    learner: true
+    markers: []
+    stress_candidates:
+    - override_applied: false
+      required_tags:
+      - Animacy=Anim
+      - Case=Gen
+      - Gender=Fem
+      - Number=Sing
+      - upos=NOUN
+      stressed_form: твари́ни
+      unstressed_form: тварини
+      vesum: &id056
+        lemma: тварина
+        pos: noun
+        tags: noun:anim:f:v_rod
+      vowel_index: 4
+      vowel_indices:
+      - 4
+    - override_applied: false
+      required_tags:
+      - Case=Gen
+      - Gender=Fem
+      - Number=Sing
+      - upos=NOUN
+      stressed_form: тварини́
+      unstressed_form: тварини
+      vesum: *id056
+      vowel_index: 6
+      vowel_indices:
+      - 6
+    stress_source: pending
+    tags: noun:anim:f:v_rod
+  - form: тварину
+    learner: true
+    markers: []
+    stress_candidates:
+    - override_applied: false
+      required_tags:
+      - Animacy=Anim
+      - Case=Acc
+      - Gender=Fem
+      - Number=Sing
+      - upos=NOUN
+      stressed_form: твари́ну
+      unstressed_form: тварину
+      vesum: &id057
+        lemma: тварина
+        pos: noun
+        tags: noun:anim:f:v_zna
+      vowel_index: 4
+      vowel_indices:
+      - 4
+    - override_applied: false
+      required_tags:
+      - Case=Acc
+      - Gender=Fem
+      - Number=Sing
+      - upos=NOUN
+      stressed_form: тварину́
+      unstressed_form: тварину
+      vesum: *id057
+      vowel_index: 6
+      vowel_indices:
+      - 6
+    stress_source: pending
+    tags: noun:anim:f:v_zna
+  - form: тваринам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: твари́нам
+    tags: noun:anim:p:v_dav
+  - form: тварини
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: твари́ни
+    tags: noun:anim:p:v_kly
+  - form: тваринах
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: твари́нах
+    tags: noun:anim:p:v_mis
+  - form: тварини
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: твари́ни
+    tags: noun:anim:p:v_naz
+  - form: тваринами
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: твари́нами
+    tags: noun:anim:p:v_oru
+  - form: тварин
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: твари́н
+    tags: noun:anim:p:v_rod
+  - form: тварин
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: твари́н
+    tags: noun:anim:p:v_zna
+  - form: тварини
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: твари́ни
+    tags: noun:anim:p:v_zna:rare
+  gloss_en: animal
+  gloss_ref:
+    id: 1791
+    row_sha256: 3969c9838ce3ee366b168322b5a33b84eeeb3fbbaa3dbf29fea5b372d491d2b4
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-316
+  lemma: тварина
+  meaning: animal
+  note: Component of the family pet label.
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif: pending
+- cefr:
+    level: B1
+    row_id: 521
+    row_sha256: e3f73a37f921868653b1f83763af4ace3f71f37382ca26af297596199006d98b
+    source: puls
+  entry:
+    entry_id: 398287
+    source: vesum
+  forms:
+  - form: улюбленцеві
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: улю́бленцеві
+    tags: noun:anim:m:v_dav
+  - form: улюбленцю
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: улю́бленцю
+    tags: noun:anim:m:v_dav
+  - form: улюбленцю
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: улю́бленцю
+    tags: noun:anim:m:v_kly
+  - form: улюбленче
+    learner: true
+    markers: []
+    stress_source: pending
+    tags: noun:anim:m:v_kly
+  - form: улюбленцеві
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: улю́бленцеві
+    tags: noun:anim:m:v_mis
+  - form: улюбленцю
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: улю́бленцю
+    tags: noun:anim:m:v_mis
+  - form: улюбленці
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: улю́бленці
+    tags: noun:anim:m:v_mis
+  - form: улюбленець
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: улю́бленець
+    tags: noun:anim:m:v_naz
+  - form: улюбленцем
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: улю́бленцем
+    tags: noun:anim:m:v_oru
+  - form: улюбленця
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: улю́бленця
+    tags: noun:anim:m:v_rod
+  - form: улюбленця
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: улю́бленця
+    tags: noun:anim:m:v_zna
+  - form: улюбленцям
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: улю́бленцям
+    tags: noun:anim:p:v_dav
+  - form: улюбленці
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: улю́бленці
+    tags: noun:anim:p:v_kly
+  - form: улюбленцях
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: улю́бленцях
+    tags: noun:anim:p:v_mis
+  - form: улюбленці
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: улю́бленці
+    tags: noun:anim:p:v_naz
+  - form: улюбленцями
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: улю́бленцями
+    tags: noun:anim:p:v_oru
+  - form: улюбленців
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: улю́бленців
+    tags: noun:anim:p:v_rod
+  - form: улюбленців
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: улю́бленців
+    tags: noun:anim:p:v_zna
+  - form: улюбленці
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: улю́бленці
+    tags: noun:anim:p:v_zna:rare
+  gloss_en: favourite
+  gloss_ref:
+    id: 8546
+    row_sha256: a78d3b7ba26c1c0b89b7c3048bab6d7524b0fe75cc243b25fd4b7eec5d0d21c6
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-317
+  lemma: улюбленець
+  meaning: favourite
+  note: Component of the family pet label.
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - улю́бленець
+    - 1
+    row_sha256: 26c654781fe8a17576481941863deca4dc9fbe44df460b2a4efde059959f15de
+    source: ulif
+- definition_sha256: 2811f7a43ad5c01951d2f668ecda903c5867dd76b80c7fbf83e1ff52b7e7897b
+  entry:
+    source: formula
+  gloss_basis:
+    binding: _sense_bindings.yaml#W-318
+    method: formula_row.v1
+  gloss_en: domestic animal
+  gloss_ref:
+    evidence_id: textbook:11-klas-pravoznavstvo-narovlianskyi-2019_s0193
+    receipt_sha256: 598a207c6b4d091476b2ff601c63dec2b89f6db78fe15f72ba2fd5849e0fa7bf
+    row_sha256: 5faae5c51b445275ec23276241414214c5241d4d560f10094aee493a700d4eb5
+    span: domestic animal
+  gloss_source: textbook
+  id: W-318
+  kind: formula
+  note: Fixed pet label with an attested phrase meaning.
+  parts:
+  - form: домашня
+    word: W-315
+  - form: тварина
+    word: W-316
+  text: домашня тварина
+- definition_sha256: 788b7c2d943616064289fe4dd90b8a26ac50f00ab8584aa36f7b9a88ce5b2987
+  entry:
+    source: formula
+  gloss_basis:
+    binding: _sense_bindings.yaml#W-319
+    method: formula_row.v1
+  gloss_en: pet
+  gloss_ref:
+    evidence_id: textbook:2-klas-ukrmova-bolshakova-2019-2_s0031
+    receipt_sha256: 28ae7963902606e57b79482d226eb3b5e63a2c63154c3bc1ca9d611e556aa7c4
+    row_sha256: 1ab3e88579b6a620d34fecd84fa89147412b1445673c4ecd4470cf728666c546
+    span: pet
+  gloss_source: textbook
+  id: W-319
+  kind: formula
+  note: Fixed pet label with an attested phrase meaning.
+  parts:
+  - form: домашній
+    word: W-315
+  - form: улюбленець
+    word: W-317
+  text: домашній улюбленець
+- cefr:
+    level: A1
+    row_id: 4457
+    row_sha256: 70c8cc4aad2f7951980fef09105ec9211c020769e49c324a1d6e2f7f9bbc3845
+    source: puls
+  entry:
+    entry_id: 117452
+    source: vesum
+  forms:
+  - form: журналістові
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: журналі́стові
+    tags: noun:anim:m:v_dav
+  - form: журналісту
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: журналі́сту
+    tags: noun:anim:m:v_dav
+  - form: журналісте
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: журналі́сте
+    tags: noun:anim:m:v_kly
+  - form: журналістові
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: журналі́стові
+    tags: noun:anim:m:v_mis
+  - form: журналісту
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: журналі́сту
+    tags: noun:anim:m:v_mis
+  - form: журналісті
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: журналі́сті
+    tags: noun:anim:m:v_mis
+  - form: журналіст
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: журналі́ст
+    tags: noun:anim:m:v_naz
+  - form: журналістом
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: журналі́стом
+    tags: noun:anim:m:v_oru
+  - form: журналіста
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: журналі́ста
+    tags: noun:anim:m:v_rod
+  - form: журналіста
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: журналі́ста
+    tags: noun:anim:m:v_zna
+  - form: журналістам
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: журналі́стам
+    tags: noun:anim:p:v_dav
+  - form: журналісти
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: журналі́сти
+    tags: noun:anim:p:v_kly
+  - form: журналістах
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: журналі́стах
+    tags: noun:anim:p:v_mis
+  - form: журналісти
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: журналі́сти
+    tags: noun:anim:p:v_naz
+  - form: журналістами
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: журналі́стами
+    tags: noun:anim:p:v_oru
+  - form: журналістів
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: журналі́стів
+    tags: noun:anim:p:v_rod
+  - form: журналістів
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: журналі́стів
+    tags: noun:anim:p:v_zna
+  - form: журналісти
+    learner: true
+    markers: []
+    stress_source: trie
+    stressed: журналі́сти
+    tags: noun:anim:p:v_zna:rare
+  gloss_en: journalist
+  gloss_ref:
+    id: 527
+    row_sha256: d95533c44d0bb4799c4d5e5155af3caefaac04b0a0a57dc5075eaae68a73ce93
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-320
+  lemma: журналіст
+  meaning: journalist
+  note: Adult profession in the approved A1 r6 arc, with the original Ukrainian Lessons Work and Employment recording.
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - журналі́ст
+    - 1
+    row_sha256: 99f4d3f241f2af64194014d72cbcb37f83a67e43da106a0cd0bd0d282e4c3129
     source: ulif

@@ -1,0 +1,98 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-13-13527-cont-03
+  attempt_id: b1
+  manifest_sha256: dfc942631c278e644743c3bd477007280354a1c376e30c6ac6f560098bf95e10
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "39269d7da81b88a8fe24c7f90af41bbd9ade9ecb633cc0aa20f790af8e6278d5"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms:
+  - F-3
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-1
+  - F-2
+  activities:
+  - F-4
+  evidence_fit: clean
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 2
+    step: s1
+    quote: Keep the opening by ear until the learner has acquired Щ.
+  dimension: learner_fit
+  severity: MINOR
+  claim: W-297 «Моє прізвище...» is declared a core item in lesson 2 (and so enters
+    the practice deck), but it is rehearsed only once by ear in lesson 2 a1 and is
+    absent from every later recycled list and from the lesson 5 exchange. A core item
+    met once and never brought back is likely to be forgotten before position 4. Either
+    recycle it (for example, the reception card's surname field in lesson 4 or the
+    receptionist exchange in lesson 5) or demote it to incidental exposure. VESUM
+    attests прізвище as a neuter noun (verify_words rr-6c70a7157c1385957093).
+  evidence:
+    receipt: rr-6c70a7157c1385957093
+- id: F-2
+  status: active
+  locations: []
+  scope:
+    lesson: 5
+  dimension: recap
+  severity: MINOR
+  claim: Position 2's courtesy formulas W-292 «Дякую!», W-291 «Будь ласка!» and W-293
+    «Вибачте!» are not recycled anywhere in this module (plan-validate note earlier_core_not_recycled).
+    The lesson 5 reception exchange is the natural place to bring back at least «Дякую!»,
+    yet its instruction asks the learner to 'recall the courtesy phrases aloud' without
+    naming any beyond the greeting and farewell records listed in its uses. PULS gave
+    no CEFR row for дякую, so this recommendation rests on the plan's own inventory
+    rather than on a level source.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-5d68b7f2f4f575919ba8
+      outcome: no_hits
+- id: F-3
+  status: active
+  locations:
+  - lesson: 4
+    step: s1
+    quote: give a brief English meaning
+  dimension: learner_fit
+  severity: MINOR
+  claim: The lesson 4 sound-model pair дам/там is to carry an English meaning cue,
+    but VESUM analyses дам both as the genitive/accusative plural of дама and as the
+    first-person future of дати. The plan should name the intended sense (дати, 'I
+    will give', the T-212 pair) so the writer does not gloss it as 'ladies' or leave
+    the cue ambiguous.
+  evidence:
+    receipt: rr-6c70a7157c1385957093
+- id: F-4
+  status: active
+  locations:
+  - lesson: 5
+    step: s1
+    quote: Use the completed course card from lesson 4 as your cue
+  dimension: recap
+  severity: MINOR
+  claim: The recap tells the learner to use the lesson 4 course card as the cue, but
+    that card holds only the name, the occupation and the мова field. Lesson 4 never
+    adds an origin field, and its recycled list omits W-312 Аргентина. Yet the third
+    success criterion requires 'The origin reply matches the profile.' The task should
+    say that the origin comes from the chosen lesson 3 profile, or the card should
+    carry the country label, so the scored criterion has a visible cue. The practised
+    stress of the target forms is confirmed (Кана́ди, verify_stress rr-f11620a27d6b98bd2ae7).
+  unsupported_by_source:
+    searches:
+    - receipt: rr-f11620a27d6b98bd2ae7
+      outcome: hits_but_no_support

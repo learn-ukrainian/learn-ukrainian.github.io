@@ -1,0 +1,47 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-12-13527-checkpoint-first-contact-a2"
+  attempt_id: "a1-12-13527-checkpoint-first-contact-a2"
+  manifest_sha256: "3add7d4c875fd6ace8fa9a304a792eea1c4035db059be33550c5eed80cce0f44"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "claude-opus-5-5"
+  harness: "claude-code"
+  family: "claude"
+  prompt_sha256: "241eccbba99e8bd4784d6d0576f8b59d9f21451c4b78620fa7669d2bff5a7b35"
+checks:
+  # One checkpoint lesson that introduces nothing new (scope sidecar: letters 0, grammar 0, core 0). Its s1 is a short self-check and its s2 is the integrated practical task (arc §9 D4). A second recap lesson would only repeat s2, so shape (b) is justified.
+  closing_shape: clean
+  # Every prose field is in one language. The only Ukrainian appears in learner_reads; the letters Ш and Ч in the a2 focus are quoted only when the sentence is about those letters.
+  title_describes_job: clean
+  # The title and subtitle state no inventory quantity; the sidecar lists 0 letters, 0 grammar items and 0 core words.
+  title_quantities: clean
+  # verify_words rr-93195ed87bd9eff1fbd8: мій adj:m:v_naz:pron:pos; тато noun:anim:m:v_naz; neither form carries a marker.
+  # verify_words rr-b27b995879727778d0d4: Тарас noun:anim:m:v_naz:prop:fname; Шевченко noun:anim:m:v_naz:prop:lname (the lowercase query misses, as expected for a proper name).
+  # check_russian_shadow rr-0d88ac8881698dc39644 matched «Шевченко». This is suspicion only. Under P9 a proper noun is never called a Russianism, VESUM attests it as lname, and no Russianism verdict is issued.
+  # check_russian_shadow rr-8f43b0efbfc45921a3d0: тато no match. query_cefr_level rr-08824876c50528516de3: тато A1; rr-04a9c1c4a481f14e6930: вечір A1.
+  # verify_stress rr-e99d42635e7de20b26eb: ве́чір (ULIF vowel_index 1), which matches the first-syllable stress the a2 V-604 item asks about.
+  quoted_forms: clean
+  # Capital and small letters and the distinct Ш and Ч sounds were taught at position 5 (G-a1-022, G-a1-023, G-a1-025). Stress was taught at position 2 (G-a1-014). The name, occupation and origin frames come from position 3, family captions from position 4 and the good-day wish W-306 from position 6. All letters on the printed reads were acquired by position 5.
+  sequencing: clean
+  # No new inventory. s1 has two workbook self-checks and s2 has one multi-skill task, which fits about 45 minutes. Folding this into position 6 would remove the arc's checkpoint, so the lesson does not drag.
+  sizing: clean
+  inventory:
+  - F-1
+  # The workbook operations differ: a1 matches cue to function, and a2 answers keyed questions on profile, caption, capital/small letter, sound and stress. The s2 task gives a real choice of listener, profile and time and requires personalisation. Its English context, instructions and criteria suit early A1, and it has no story-question closure.
+  activities: clean
+  # T-603 supports the capital/small-letter reference. T-604 gives the printed name. T-605 gives the opening of the father caption. T-606 and T-607 give the origin and occupation frames. T-601 is used only to frame purposeful roles, and the plan explicitly excludes its formulas.
+  evidence_fit: clean
+  # The position has no standard lines (standard_line_refs: []). The s2 task covers Li (V-602), S (role play), R (badge and caption) and W (follow-up). No content is taught early.
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+    - { lesson: 1, step: "s2", quote: "use a name and a captioned family detail with a peer" }
+  dimension: learner_fit
+  severity: MINOR
+  claim: "The familiar-peer branch of the checkpoint recycles nothing specific to the informal register beyond greetings and farewells. Neither s1 nor s2 recycles W-002 «ти». Position 3 (who-am-i s1) modelled «Як тебе звати?» for a familiar peer, and position 6 (first-conversations s1) built the informal check-in «Як ти?» from W-279 and W-002. The position-6 status replies W-238 «чудово», W-303 and W-304 are also absent from every uses and recycled list. The objective 'Choose register' therefore depends only on greeting and farewell choice. The sustained-conversation job of position 6, the learner's most recent prior inventory, is not consolidated: the peer learner cannot ask the peer's name in register, or check in, from the plan's recycled set. Suggested fix: add W-002, W-279, W-238 and W-303/W-304 to s2 uses, and allow an informal name question or check-in turn in the peer route. VESUM attests the forms: тебе noun:anim:s:v_zna:pron:pers:2, ти v_naz, чудово adv:compb:predic. This finding also touches the activities check, because the register choice is part of the s2 task."
+  evidence: { receipt: "rr-93195ed87bd9eff1fbd8" }

@@ -91,6 +91,7 @@
   introduced_at:
     position: 3
     lesson: names-and-professions
+  superseded_by: G-a1-031
 - id: G-a1-016
   point: Hard and soft consonants are contrasted by hearing; the soft sign marks softness and has no sound of its
     own.
@@ -180,3 +181,8 @@
   introduced_at:
     position: 8
     lesson: his-hers-and-my-desk
+- id: G-a1-031
+  point: Consonants stay hard before the vowel written with Cyrillic e (U+0435) in the source models.
+  introduced_at:
+    position: 3
+    lesson: names-and-professions

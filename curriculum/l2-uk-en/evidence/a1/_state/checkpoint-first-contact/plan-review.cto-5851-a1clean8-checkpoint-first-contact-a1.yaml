@@ -1,0 +1,97 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: cto-5851-a1clean8-checkpoint-first-contact-a1
+  attempt_id: cto-5851-a1clean8-checkpoint-first-contact-a1
+  manifest_sha256: 89c67ff14bf46e87d4fe6fa07085c4c8c6863e840a4f3015ef6c9d51a8c41935
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "d4ddbc8fd0c7f203f6ca3981bd4169403d4445ae966b096af9a428e7575b4506"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-1
+  activities:
+  - F-2
+  evidence_fit:
+  - F-3
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 1
+    step: s2
+    quote: acquired belonging
+  dimension: learner_fit
+  severity: MAJOR
+  claim: 'The s2 recycled set offers the position-5 phonetic demonstration nouns ґудзик
+    (W-216, PULS B1 per query_cefr_level rr-8c129c53e7245fa53238) and дзеркало (W-218,
+    PULS A2, rr-c1a86354c8eed98f681e) as the "acquired belonging" focus of an adult
+    first meeting. A button or a mirror gives an adult introduction no real purpose.
+    Meanwhile the set leaves out what positions 2-3 taught for exactly this situation:
+    the occupations лікар (A1, rr-d85eb261ad19783de006), викладач, інженер, айтівець,
+    дизайнер and журналіст (W-243, W-245, W-246, W-259-W-261, W-320); origin (W-198,
+    W-199, W-183); the names Ніна and Іван (W-091, W-093; name_ids is empty); Дякую!
+    (W-292) for the follow-up message; and the time-of-day greetings Доброго ранку!
+    and Добрий вечір! (W-288, W-289). The success criterion "The register and closing
+    fit the chosen relationship and time" depends on those greetings. The validator
+    note confirms 64 of 90 earlier core records are not recycled. Fix: swap the phonetic
+    demo nouns for occupation, origin, time-of-day and thanks records in the s2 uses.'
+  evidence:
+    receipt: rr-8c129c53e7245fa53238
+  expected: ґудзик (B1, іменник)
+- id: F-2
+  status: active
+  locations:
+  - lesson: 1
+    activity: a1
+    quote: then use a different reply in your own purposeful exchange
+  dimension: activity
+  severity: MAJOR
+  claim: 'The module''s only practice activity is a match-up, and its focus also asks
+    for free production and a stated reason, which a match-up item cannot hold or
+    score. The sourced model T-601 (search_text rr-3e2c1c4147fd3e42ed3e, chunk 6-klas-ukrmova-avramenko-2023_s0007)
+    keeps these as separate jobs: formulas grouped by function, then a staged dialogue.
+    The match-up also targets only nine greeting and closing formulas. The checkpoint
+    therefore has no mixed review or self-check of the other strands it gathers: reading
+    acquired print and the stress and sound contrasts of positions 2-5, family captions,
+    and identity replies. There is no R-19 engaging model either (no quiz, no find-and-fix,
+    for example of a wrong register or closing). Fix: give production and reasons
+    to the s2 task, and add one recognition item set in a different operation (a quiz
+    or a find-the-wrong-register item) covering identity, family and reading.'
+  evidence:
+    receipt: rr-3e2c1c4147fd3e42ed3e
+  expected: Складіть і розіграйте діалог у трьох групах із використанням етикетних
+- id: F-3
+  status: active
+  locations:
+  - lesson: 1
+    step: s2
+    quote: sourced fictional profile
+  - lesson: 1
+    step: s2
+    quote: worked meeting cards
+  dimension: evidence_gap
+  severity: MINOR
+  claim: 'The s2 task requires a sourced fictional profile, a supplied badge or caption,
+    and two worked meeting cards. The step cites only T-601 (a list of grade-6 native
+    etiquette formulas that includes untaught ones such as «Дозвольте представитися»
+    and «Як ся маєш?») plus V-601, V-602 and V-603. The pack holds no examples (examples_count
+    0) and no profile or card records, so the writer, who does not search (R-26),
+    would have to invent them. A corpus search found no source for badge or profile
+    material. This is a pack-builder task: add the worked profiles, badges and meeting
+    cards that positions 3-5 already practised as pack records and cite them in s2.'
+  unsupported_by_source:
+    searches:
+    - receipt: rr-380fc80b6cc6974752aa
+      outcome: hits_but_no_support

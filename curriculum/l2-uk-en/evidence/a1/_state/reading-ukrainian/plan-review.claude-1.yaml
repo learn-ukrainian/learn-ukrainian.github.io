@@ -1,0 +1,66 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-14-13527-land-p5
+  attempt_id: claude-1
+  manifest_sha256: 7693ba0a8170b8b239724c73c2c2d36e5bfc89c57af36a2909c28c03060d9689
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: claude
+  prompt_sha256: "db631f2978f659fe3c1edea90fbefbe575b89233fd28c2260c9d5649b1fcf643"
+checks:
+  closing_shape: clean
+  title_describes_job:
+  - F-2
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities: clean
+  evidence_fit:
+  - F-1
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 4
+    step: s1
+    quote: lowercase -ськ- derived
+  dimension: fact
+  severity: MINOR
+  claim: Lesson 4 cites T-412 for a categorical rule that -ськ- adjectives formed
+    from proper names are lowercase, but T-412 says 'переважно' (mostly), and search_text
+    rr-8505d85dcd534f9969c9 (10-klas-ukrajinska-mova-avramenko-2018_s0162) shows -ськ-
+    adjectives capitalised when they mean 'імені / на честь' (Шевченківська премія).
+    Restricting the contrast to київський and український is fine at A1, but the rule
+    taught in s1 and explained in a1/a3 should be limited to these adjectives in ordinary
+    captions, not stated as universal, so learners do not over-generalise to names
+    built on such adjectives.
+  evidence:
+    receipt: rr-8505d85dcd534f9969c9
+  expected: Шевченкові слова, Шевченківська премія (бо
+  could_be_a_gate: 'no'
+- id: F-2
+  status: active
+  locations:
+  - lesson: 3
+    field: title
+    quote: Joined sounds in object labels
+  dimension: job
+  severity: MINOR
+  claim: Lesson 3's title and job promise joined digraph sounds in object labels,
+    but every object label (дзвінок, дзеркало, ґудзик) contains only ДЗ; ДЖ is modelled
+    solely by the verb form «ходжу». T-403 (5-klas-ukrmova-avramenko-2022_s0078, search_text
+    rr-17123a2361ced414da07), already cited in this lesson, also gives джміль as a
+    ДЖ model built from acquired letters. Add it as a second fixed sound example,
+    or retitle the lesson so the dzh-ch pair the arc requires is not carried by one
+    verb token. This also touches the recap criterion 'joined ДЖ/ДЗ' (closing_shape).
+  evidence:
+    receipt: rr-17123a2361ced414da07
+  expected: 'дужкою над ними: джміль'
+  could_be_a_gate: 'no'

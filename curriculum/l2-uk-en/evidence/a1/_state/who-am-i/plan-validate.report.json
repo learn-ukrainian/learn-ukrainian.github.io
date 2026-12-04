@@ -6,9 +6,10 @@
         "activities": {
           "inline": {
             "by_type": {
-              "image-to-letter": 1
+              "image-to-letter": 1,
+              "quiz": 1
             },
-            "total": 1
+            "total": 2
           },
           "workbook": {
             "by_type": {
@@ -19,7 +20,8 @@
         },
         "distinct_types": [
           "image-to-letter",
-          "match-up"
+          "match-up",
+          "quiz"
         ],
         "has_workbook": true,
         "is_recap": false,
@@ -30,9 +32,10 @@
         "activities": {
           "inline": {
             "by_type": {
-              "observe": 1
+              "observe": 1,
+              "quiz": 1
             },
-            "total": 1
+            "total": 2
           },
           "workbook": {
             "by_type": {
@@ -54,20 +57,21 @@
         "activities": {
           "inline": {
             "by_type": {
-              "count-syllables": 1
+              "count-syllables": 1,
+              "quiz": 1
             },
-            "total": 1
+            "total": 2
           },
           "workbook": {
             "by_type": {
-              "pick-syllables": 1
+              "quiz": 1
             },
             "total": 1
           }
         },
         "distinct_types": [
           "count-syllables",
-          "pick-syllables"
+          "quiz"
         ],
         "has_workbook": true,
         "is_recap": false,
@@ -78,9 +82,10 @@
         "activities": {
           "inline": {
             "by_type": {
-              "watch-and-repeat": 1
+              "match-up": 1,
+              "observe": 1
             },
-            "total": 1
+            "total": 2
           },
           "workbook": {
             "by_type": {
@@ -90,8 +95,9 @@
           }
         },
         "distinct_types": [
-          "odd-one-out",
-          "watch-and-repeat"
+          "match-up",
+          "observe",
+          "odd-one-out"
         ],
         "has_workbook": true,
         "is_recap": false,
@@ -123,22 +129,19 @@
         "match-up",
         "observe",
         "odd-one-out",
-        "pick-syllables",
-        "quiz",
-        "watch-and-repeat"
+        "quiz"
       ],
-      "inline_activities": 4,
-      "largest_workbook_type": "match-up",
-      "largest_workbook_type_share": 0.25,
-      "longest_same_type_workbook_run": 1,
-      "longest_same_type_workbook_run_type": "match-up",
+      "inline_activities": 8,
+      "largest_workbook_type": "quiz",
+      "largest_workbook_type_share": 0.5,
+      "longest_same_type_workbook_run": 2,
+      "longest_same_type_workbook_run_type": "quiz",
       "non_recap_lessons": 4,
       "non_recap_lessons_with_workbook": 4,
       "workbook_activities": 4,
       "workbook_distinct_types": [
         "match-up",
         "odd-one-out",
-        "pick-syllables",
         "quiz"
       ],
       "workbook_presence_complete": true
@@ -150,17 +153,17 @@
   },
   "failures": [],
   "inputs": {
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "8ff6f38e34eedc3151bf15f3c622ed318113a5d7e94eb2880c7b14e2ba86f761",
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "0581c149864df57af58f0b8675a88924869a212d4f21ddaa6103d3223213aa40",
-    "curriculum/l2-uk-en/evidence/a1/who-am-i.yaml": "58384afe8da0c643fd941dab5db62fcd209301ebe2d4f3e74d394c4c456af2c6",
-    "curriculum/l2-uk-en/evidence/a1/who-am-i.yaml.lock": "1b697e54c2558479d6c38974f77fb5c631737cca76c9799b7e7815a9eb7c51fd",
-    "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "9e5045eae540ea7e3d702a6ecd9f4b28ebddfc27795e1211f8d7fe9b39a28dbe",
-    "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "cd2e56038a00c1d274f603dfba42b47c0e20745db11ae60b48da368ec5e6f334",
-    "curriculum/l2-uk-en/lesson-plans/a1/_scope/who-am-i.yaml": "9b7692cbd53886f2eb6d8f0e5c5f27c9dc81f4d7248d8608c3a60b4c45517012",
-    "curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml": "7fff0950d868daf93fe15d89b0ff10dd7b4f8f4bea71ab45f76e415d8a275002",
-    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "e5e29a1eb7142cf8307359c618dad9775aae4710d782d982b2bdc916819bfddb",
-    "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "eeeb52c15150be2107d40c1cf5bff30667dafa77bbe97fa0912c1d64ec499ec3",
-    "docs/epics/fresh-build-a1-arc.md": "03231e48867ce384f73ccfa02c56885b640279dc350d2c61cddf6afaf0366e3d",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "d918d3155c15d290e57204b5c6a80c3b575d8f3a55a538c176e213f6d39615e4",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "8f8f8f97747901c54e029efd32fe6ca4e95b698a5893ea1d1c00decf597db92d",
+    "curriculum/l2-uk-en/evidence/a1/who-am-i.yaml": "f53acd73d7ad5613b08b60f59a23e0097326ea59594a71a6ccbacbdc04ac7993",
+    "curriculum/l2-uk-en/evidence/a1/who-am-i.yaml.lock": "f4504c5fe54ca9562e8b676222862e9215d4a7f556689f2ab9885073d7cfc8ca",
+    "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "8d90727122e2446379c9287907078e02a8281a4751e85a746da69d35aebfade1",
+    "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
+    "curriculum/l2-uk-en/lesson-plans/a1/_scope/who-am-i.yaml": "8163a6ebe38428e7a3ef1a72429b332f8dedfbbc3bd83f6afc360b49942b3b33",
+    "curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml": "5bc4cc36b705e7cc64e9b75ec7a7a03bfe8439f1feb235a59cc5533466a9c732",
+    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "486947303131539091c4736be82328189289a604594a3834a67ce65431e43a7b",
+    "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "fd752e73a30cd964d17050a9f1e4efeeb3214dfa4b049ba76a41a20a976bfc4f",
+    "docs/epics/fresh-build-a1-arc.md": "6a228971fde445f8844d8121f57f287d41abcc8ae4094e7e3e22cf62c7e30335",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "76b37333253ba1519ff19a6384b1ae4c065292bf64066b463cbe0ace45d06222",
     "schemas/arc.schema.json": "af1c1ee66c1e58fda00c975663fe409ad1e2b6033b699c916f36b23fdd5d75b2",
@@ -191,102 +194,42 @@
       "step": null
     },
     {
-      "code": "pending_promotion",
-      "lesson": null,
-      "message": "evidence_ref.sha256 is 0000000000000000000000000000000000000000000000000000000000000000 and the provisional pack's sha256 is 58384afe8da0c643fd941dab5db62fcd209301ebe2d4f3e74d394c4c456af2c6; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
-      "step": null
+      "code": "token_unresolved",
+      "lesson": 2,
+      "message": "step s1 teach text quotes 'як', spelled with letters lesson 2 has taught and one vowel, and matching only word records outside its allowed set; it may be a syllable the plan teaches rather than that word, so a person confirms these (gate M3)",
+      "step": "s1"
+    },
+    {
+      "code": "token_unresolved",
+      "lesson": 4,
+      "message": "step s1 teach text quotes 'везти', 'голод', which resolve to no record of the level word store; a syllable or a sound is not a word, so a person confirms these (gate M3)",
+      "step": "s1"
     },
     {
       "code": "mechanical_rule_not_checked",
       "lesson": null,
-      "message": "gate M5 was not checked: core word records carry no CEFR level: W-091, W-093, W-195, W-296",
+      "message": "gate M5 was not checked: core word records carry no CEFR level: W-091, W-093, W-195, W-296, W-298, W-312",
       "step": null
     }
   ],
   "notes": [
     {
-      "code": "step_letter_not_practised",
-      "lesson": 2,
-      "message": "step s1 introduces the letter З, but no activity in its practice (a1) names З in its focus; the focus may describe the practice without the glyph, so the plan review confirms it (gate M1)",
-      "step": "s1"
+      "code": "options_missing",
+      "lesson": 3,
+      "message": "activity a3 requires options (PR1 advisory)",
+      "step": null
     },
     {
-      "code": "step_letter_not_practised",
+      "code": "token_not_allowed",
       "lesson": 2,
-      "message": "step s1 introduces the letter У, but no activity in its practice (a1) names У in its focus; the focus may describe the practice without the glyph, so the plan review confirms it (gate M1)",
-      "step": "s1"
-    },
-    {
-      "code": "step_letter_not_practised",
-      "lesson": 2,
-      "message": "step s1 introduces the letter Х, but no activity in its practice (a1) names Х in its focus; the focus may describe the practice without the glyph, so the plan review confirms it (gate M1)",
-      "step": "s1"
-    },
-    {
-      "code": "step_letter_not_practised",
-      "lesson": 2,
-      "message": "step s1 introduces the letter Г, but no activity in its practice (a1) names Г in its focus; the focus may describe the practice without the glyph, so the plan review confirms it (gate M1)",
+      "message": "step s1 teach text quotes 'звати', which resolves to W-270 — no record of lesson 2's allowed set (gate M3)",
       "step": "s1"
     },
     {
       "code": "earlier_core_not_recycled",
       "lesson": null,
-      "message": "15 of 19 core records of earlier positions appear in no recycled list of this module: W-062 'ні' (position 2), W-076 'день' (position 2), W-200 'вечір' (position 2), W-220 'ніч' (position 2), W-237 'ранок' (position 2), W-274 'па-па' (position 2), W-287 'Добрий день!' (position 2), W-288 'Доброго ранку!' (position 2), W-289 'Добрий вечір!' (position 2), W-290 'До побачення!' (position 2), W-291 'Будь ласка!' (position 2), W-292 'Дякую!' (position 2), W-293 'Вибачте!' (position 2), W-294 'Бувай!' (position 2), W-295 'Вітаю!' (position 2) (#9487 C6)",
+      "message": "10 of 19 core records of earlier positions appear in no recycled list of this module: W-200 'вечір' (position 2), W-220 'ніч' (position 2), W-236 'добре' (position 2), W-237 'ранок' (position 2), W-288 'Доброго ранку!' (position 2), W-289 'Добрий вечір!' (position 2), W-291 'Будь ласка!' (position 2), W-292 'Дякую!' (position 2), W-293 'Вибачте!' (position 2), W-295 'Вітаю!' (position 2) (#9487 C6)",
       "step": null
-    },
-    {
-      "code": "letter_teacher_modeled_only",
-      "lesson": 1,
-      "message": "step s1 introduces Д, which no recording the lesson cites models (V-201, V-203); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
-      "step": "s1"
-    },
-    {
-      "code": "letter_teacher_modeled_only",
-      "lesson": 1,
-      "message": "step s1 introduces К, which no recording the lesson cites models (V-201, V-203); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
-      "step": "s1"
-    },
-    {
-      "code": "letter_teacher_modeled_only",
-      "lesson": 1,
-      "message": "step s1 introduces Л, which no recording the lesson cites models (V-201, V-203); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
-      "step": "s1"
-    },
-    {
-      "code": "letter_teacher_modeled_only",
-      "lesson": 1,
-      "message": "step s1 introduces С, which no recording the lesson cites models (V-201, V-203); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
-      "step": "s1"
-    },
-    {
-      "code": "letter_teacher_modeled_only",
-      "lesson": 2,
-      "message": "step s1 introduces З, which no recording the lesson cites models (V-201, V-203, V-204); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
-      "step": "s1"
-    },
-    {
-      "code": "letter_teacher_modeled_only",
-      "lesson": 2,
-      "message": "step s1 introduces У, which no recording the lesson cites models (V-201, V-203, V-204); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
-      "step": "s1"
-    },
-    {
-      "code": "letter_teacher_modeled_only",
-      "lesson": 2,
-      "message": "step s1 introduces Х, which no recording the lesson cites models (V-201, V-203, V-204); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
-      "step": "s1"
-    },
-    {
-      "code": "letter_teacher_modeled_only",
-      "lesson": 2,
-      "message": "step s1 introduces ь, which no recording the lesson cites models (V-201, V-203, V-204); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
-      "step": "s1"
-    },
-    {
-      "code": "letter_teacher_modeled_only",
-      "lesson": 2,
-      "message": "step s1 introduces Г, which no recording the lesson cites models (V-201, V-203, V-204); the teach text records the teacher modelling it, so the plan review confirms no recording is available (#9487 C27)",
-      "step": "s1"
     }
   ],
   "slug": "who-am-i",

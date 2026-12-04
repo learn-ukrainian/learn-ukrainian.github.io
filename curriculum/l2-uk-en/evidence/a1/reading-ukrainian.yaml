@@ -1,11 +1,11 @@
 built_with:
-  mcp_commit: c7e4971b4866a404564a93624f6403d78225770a
+  mcp_commit: 8d8da18b5980cacd85840ee9e0d85f72d58b185b
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
-  russian_patterns: cea20f621ff446aa37345c57d23b1a5123c0496abe60530c1a9978f63c0f0803
-  sources_db: fed7d933d736d5b1fa3065b63b44b661c3989cfeac0d8205befaffd4db983e98
+  russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
+  sources_db: 53c0532518608eb8a68ad5e273f9d5912281b61f7b55dadefae51a725d661622
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
-  trie: cf809c8520d4e8cf6233101649e89e001a7e3faf26aea8d8aeb72d234ce613f2
+  trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
   ulif_forms: pending
   vesum: 53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680
 evidence_schema: 1
@@ -108,31 +108,7 @@ texts:
     section_id: 38992
   supports: Fixed alphabet order, naming letters and using an alphabet reference in a real lookup task.
 - id: T-402
-  quote: 'Букви та звуки
-
-    В українській мові здебільшого одній букві відповідає
-
-    один звук. НАПРИКЛАД: будинок [будинок].
-
-    Але є букви, які можуть позначати по два звуки. Або ж
-
-    дві букви позначають один звук.
-
-    Букви щ ї дж дз
-
-    Звуки [шч] [йі] [дж] [дз]
-
-    Букви я, ю, є можуть позначати два звуки або один:
-
-    Букви я ю є
-
-    Звуки [йа] [а] [йу] [у] [йе] [е]
-
-    СПІВВІДНОШЕННЯ ЗВУКІВ І БУКВ
-
-    Букви Що позначають
-
-    щ Два звуки [шч] : щука [шчука]
+  quote: 'щ Два звуки [шч] : щука [шчука]
 
     ї Два звуки [йі] : їсти [йѕсти]
 
@@ -173,7 +149,7 @@ texts:
     ь М’якість приголосного: день [ден′]
 
     84'
-  sha256: db3ea91bd51c98665cf79b0064909a86aebe9d208bbdbcb1f43e450e4f3e7f11
+  sha256: ec3cbf1c946bcdcbd802e615ed80dc5ceace2b9ad470586d47e6be20a8010985
   source:
     author: zabolotnyi
     chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0063
@@ -186,33 +162,7 @@ texts:
   supports: The last hushing letter has two sounds; digraphs represent joined sounds in the cited words, with the prefix-boundary
     qualification retained for the teacher.
 - id: T-403
-  quote: '§ 33. Приголосні дзвінкі та глухі
-
-    § 33. ПРИГОЛОСНІ ДЗВІНКІ ТА ГЛУХІ
-
-    1. Прочитайте діалог і виконайте завдання.
-
-    — У тебе гри[п]?
-
-    — Ні, я здоровий! Щойно з лісу повернувся. Зібрав багато лисичок, мас-
-
-    люків і підберезників.
-
-    А. Через яке слово виникло непорозуміння? Прокоментуйте мовну ситуацію.
-
-    Б. Як треба було вимовити це слово? У ньому останній звук має бути
-
-    глухий чи дзвінкий?
-
-    Приголосні звуки бувають дзвінкі та глухі.
-
-    Звуки дзвінкі глухі
-
-    Творення голос + шум шум
-
-    Приклади [ж], [д], [ґ] та ін. [ш], [т], [к] та ін.
-
-    Коли вимовляємо дзвінкі приголосні, голосові зв’язки вібрують,
+  quote: 'голосові зв’язки вібрують,
 
     а коли глухі — то вони непорушні.
 
@@ -240,10 +190,8 @@ texts:
 
     вони відрізняються. Визначте, який цей звук — дзвінкий чи глухий.
 
-    Ґуля — куля, плоди — плоти, дужка — душка, дам — там.
-
-    77'
-  sha256: ce3841c824d5205d563bb2a114076a0b8e09d6eaded3e74e4ab49025e450015a
+    Ґуля — куля, плоди — плоти, дужка — душка, дам — там.'
+  sha256: 2867614e763e36aeb3ff1e5b9ae7dd9e4f6017273ac5b929b3fd437cfab54853
   source:
     author: avramenko
     chunk_id: 5-klas-ukrmova-avramenko-2022_s0078
@@ -295,6 +243,228 @@ texts:
     section_id: 28716
   supports: The source attests the lowercase derived adjective for Kyiv alongside a proper derived place name; only capitalisation
     is compared, not word formation.
+- id: T-406
+  quote: 'Аа Бб Вв Гг Ґґ Дд Ее Єє Жж Зз Ии Іі Її
+
+    (а) (бе) (ве) (ге) (ґе) (де) (е) (є) (же) (зе) (и) (і) (ї)
+
+    Йй Кк Лл Мм Нн Оо Пп Рр Сс Тт Уу Фф
+
+    (йот) (ка) (ел) (ем) (ен) (о) (пе) (ер) (ес) (те) (у) (еф)
+
+    Хх Цц Чч Шш Щщ Ьь Юю Яя
+
+    (ха) (це) (че) (ша) (ща) (м’який знак) (ю) (я)
+
+    Знаки письма вивчає розділ науки про мову, що має назву графіка.
+
+    За алфавітом розташовано слова в словниках, довідниках, списках та
+
+    ін. Знання алфавіту спрощує пошук потрібного слова чи прізвища.
+
+    2. Розташуйте слова за алфавітом.
+
+    Ґанок, гасити, ґатунок, гасіння, доміно, думка, ялівець, базилік, осно-'
+  sha256: fe6f90a0e2474e55f3d2a8645079efe2330183ee6629e94f2f622f726bd1a40a
+  source:
+    author: avramenko
+    chunk_id: 5-klas-ukrmova-avramenko-2022_s0081
+    file: 5-klas-ukrmova-avramenko-2022
+    grade: '5'
+    kind: textbook
+    page: 80
+    row_sha256: 0302d10ff5cfd49faa3167bca68f94bd0f0c2f41cc7f9c521c42741749e738d8
+    section_id: 26258
+  supports: Gives all 33 letter names with paired printed forms and a source-attested word that starts with Ґ. Use the book's
+    letter-name table as a lookup reference.
+- id: T-407
+  quote: 'Імена, по батькові та прізвища
+
+    людей пиши з великої букви. пишу
+
+    правильно
+
+    20 Запиши речення про видатних українців. Поясни вживання
+
+    великої букви у словах.
+
+    Леся Українка — поетеса.'
+  sha256: 05cc015705897d1ed8194541aecf6d25b94b60afa0a842bb959859834cddf4b5
+  source:
+    author: vashulenko
+    chunk_id: 2-klas-ukrmova-vashulenko-2019-1_s0054
+    file: 2-klas-ukrmova-vashulenko-2019-1
+    grade: '2'
+    kind: textbook
+    page: 56
+    row_sha256: 8c14b6909a36182d30b4219b057dabe55ee7a7a8ca378f90798796af3e0b9276
+    section_id: 22054
+  supports: Gives the initial-capital rule for personal names and surnames, as in Pravopys 2019 section 49.1.
+- id: T-408
+  quote: '217 Поділіть слова на склади, запишіть фонетичною транскрипцією.
+
+    Цінності, Україна, пісня, тризуб, незалежність, спадщина,
+
+    історія, культура.'
+  sha256: 2722d10d07ed2d64e5c89199dacba6ebe4e45911cc0dad715af1a9f93fc1a6a6
+  source:
+    author: golub
+    chunk_id: 5-klas-ukrmova-golub-2022_s0086
+    file: 5-klas-ukrmova-golub-2022
+    grade: '5'
+    kind: textbook
+    page: 87
+    row_sha256: 5539522ca0eee27c26446fa62bf772bfc4b3ddda245ea3d6206a62e962bfff7a
+    section_id: 26472
+  supports: Gives the fixed trident label for the image of the coat of arms. Read this label alone.
+- id: T-409
+  quote: 'В українській мові є слова — загальні назви,
+
+    які пишуться з малої літери, і є слова — власні
+
+    назви, які пишуться з великої літери.
+
+    українець
+
+    українка
+
+    Додай свої
+
+    слова. у
+
+    Франція, Англія, Румунія, Італія, Угорщина, Іспанія,
+
+    Німеччина, Чехія.'
+  sha256: d9e480cace0ad08af6943182e19b136d593c6a71019cea4d370367eb532a2755
+  source:
+    author: vashulenko
+    chunk_id: 2-klas-ukrmova-vashulenko-2019-1_s0050
+    file: 2-klas-ukrmova-vashulenko-2019-1
+    grade: '2'
+    kind: textbook
+    page: 52
+    row_sha256: 39a8d118ad16c4d69b3cdf4ba0fb2776f888a14e97c3f30ca621bb69e51e21f5
+    section_id: 22050
+  supports: Gives the country name with Ф and Ц as a fixed read. Supports the lowercase common nationality names in Pravopys
+    2019 section 49.6.
+- id: T-410
+  quote: 'Перегляньте портрети видатних українців.
+
+    Назвіть їхні імена, користуючись довідкою.
+
+    Довідка
+
+    Тарас Шевченко, Богдан Хмельницький, Іван Франко,
+
+    Петро Сагайдачний, Леся Українка, Іван Мазепа.'
+  sha256: 9f395b12e4977eddd2deb96b9846200b2c523189aed6eddb477ea8dff6d66e25
+  source:
+    author: vashulenko
+    chunk_id: 2-klas-ukrmova-vashulenko-2019-1_s0052
+    file: 2-klas-ukrmova-vashulenko-2019-1
+    grade: '2'
+    kind: textbook
+    page: 54
+    row_sha256: dd12da48f8b125365bf1f27e512da7134add38a1cd5ad60635626d58a5573be1
+    section_id: 22052
+  supports: Supplies source-attested personal names for alphabet lookup and a model directory card.
+- id: T-411
+  quote: 'Запишіть назви країн Європи за алфавітом.
+
+    Україна
+
+    Німеччина
+
+    Австрія
+
+    Польща
+
+    Чехія
+
+    Словаччина'
+  sha256: a2457c163179833ca54240ee30241f26d73a99d9c24f549b0e4ee30bdbd4aab0
+  source:
+    author: vashulenko
+    chunk_id: 2-klas-ukrmova-vashulenko-2019-1_s0025
+    file: 2-klas-ukrmova-vashulenko-2019-1
+    grade: '2'
+    kind: textbook
+    page: 27
+    row_sha256: 2b5532a5d55807b32d8b2693dd81f4f98ce81e0528ae9ff4670f0155ef7ee56e
+    section_id: 22025
+  supports: Supplies source-attested country labels with Щ and Ч for recognition of the two written cues.
+- id: T-412
+  quote: 'Зверніть увагу! Якщо прикметники із суфіксами
+
+    -ськ-, -цьк-, -зьк- утворені від власних назв, пишемо
+
+    їх переважно з малої літери: Буг — бузький.'
+  sha256: 621b2969108857078fba991c75b041b2939e61e8311234116e02996004518415
+  source:
+    author: litvinova
+    chunk_id: 6-klas-ukrmova-litvinova-2023_s0102
+    file: 6-klas-ukrmova-litvinova-2023
+    grade: '6'
+    kind: textbook
+    page: 97
+    row_sha256: e71339b92159755481f5d6322242d4d1cbc9b8b1eea3c45234e041593ba8284c
+    section_id: 47299
+  supports: States that adjectives formed with -ськ-, -цьк-, -зьк- from proper names are written in lowercase. Cite alongside
+    S-401 for lowercase «київський» and «український».
+- id: T-413
+  quote: 'До речі… Слів із буквою ґ в українській мові не так і багато. Їх треба
+
+    запам’ятати. Ось найуживаніші з них.
+
+    аґрус
+
+    ґава
+
+    ґазда
+
+    ґандж
+
+    ґанок
+
+    ґатунок
+
+    ґвалт
+
+    ґедзь
+
+    ґелґотіти
+
+    ґиґнути
+
+    ґлей
+
+    ґніт (у лампі)
+
+    ґоґель-моґель
+
+    ґрати (іменник)
+
+    ґречний
+
+    ґринджоли
+
+    ґрунт
+
+    ґудзик
+
+    ґуля'
+  sha256: 00ed12707210d5f0c832cc20551a75cf619688c985a74d92cd70e944da852842
+  source:
+    author: avramenko
+    chunk_id: 5-klas-ukrmova-avramenko-2022_s0094
+    file: 5-klas-ukrmova-avramenko-2022
+    grade: '5'
+    kind: textbook
+    page: 93
+    row_sha256: 26cb150e82ab5c5bd91606f17c23b5fac04a319557e1c013ef6d1c4c300b8a8e
+    section_id: 26271
+  supports: Supplies source-attested lowercase print of common nouns with ґ (including «ґанок» and «ґуля») so isolated examples
+    and minimal pairs are printed lowercase rather than with list-initial capitals.
 unsupported:
 - claim: An English-speaker description of the sounds Ж, Ш, Ч, Х and Й (an English sound comparison or a typical English-reader
     difficulty for each). The sources give each Ukrainian sound (primer "Чую [ж]" lines, T-010 to T-014) and a native pronunciation
@@ -308,8 +478,7 @@ unsupported:
 
 
     Current r6 disposition: preserved historical negative search. The replacement plan makes no English sound-equivalence
-    claim; T-402 and T-403 ground Ukrainian distinctions, which the teacher models. V-203 remains whole visible listening
-    exposure without exact target timings.'
+    claim. T-402 and T-403 ground the printed comparisons. V-402 through V-409 are optional publisher letter models.'
   searches:
   - query: regex pleasure|measure|vision|shop|church|cheese|Bach|loch|boy|yes|like the English|pronounced like|sounds like
       near Ж Ш Ч Х Й Г
@@ -361,8 +530,8 @@ unsupported:
 
 
     Current r6 disposition: preserved historical missing-recording obligation. Retired by-ear whole-word and primer-syllable
-    tasks are not carried into the replacement. The acquired print is practised with offline teacher read-aloud; no new recording
-    is inferred. T-402/T-403 are print and norm evidence only.'
+    tasks are retired. Learners practise acquired print with worked cues. The publisher clips model letters. T-402 and T-403
+    provide print and pronunciation evidence.'
   searches:
   - query: All podcast JSON/YAML and raw lists, all 672 external resource modules, ulp-resources, ulp-articles-index, ulp-article-mappings
       and trusted_sources; 480 ULP public corpus rows. See _requests/listening-sources.md for exact requirements and rejected
@@ -398,8 +567,7 @@ unsupported:
 
 
     Current r6 disposition: preserved historical absence of whole-primer-sentence recordings. The new practical recap selects
-    useful labels and a supported badge, not the retired sentence replay. V-401 is the visible handwritten-alphabet listening
-    input, not evidence of those sentences.'
+    useful labels and a supported hand-printed badge from admitted print models.'
   searches:
   - query: All podcast JSON/YAML and raw lists, all 672 external resource modules, ulp-resources, ulp-articles-index, ulp-article-mappings
       and trusted_sources; 480 ULP public corpus rows. See _requests/listening-sources.md for exact requirements and rejected
@@ -450,31 +618,134 @@ unsupported:
     tool: sources.search_external + tracked docs/resources catalogs (round 2)
   status: resolved
 videos:
+- channel: Ukrainian Lessons
+  checked:
+    content_type: text/html
+    date: '2026-12-02'
+    final_url: https://www.youtube.com/watch?v=gNjHqjTW9WQ
+    http_status: 200
+  id: V-402
+  models:
+    letters:
+    - Ґ
+    segment: null
+    words: []
+  url: https://www.youtube.com/watch?v=gNjHqjTW9WQ
+  use: Optional Ґ pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/, heading Ґ ґ and its
+    video embed. Publisher-page SHA-256 3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: text/html
+    date: '2026-12-02'
+    final_url: https://www.youtube.com/watch?v=dIrGVcqPwqM
+    http_status: 200
+  id: V-403
+  models:
+    letters:
+    - Ж
+    segment: null
+    words: []
+  url: https://www.youtube.com/watch?v=dIrGVcqPwqM
+  use: Optional Ж pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/, heading Ж ж and its
+    video embed. Publisher-page SHA-256 3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: text/html
+    date: '2026-12-02'
+    final_url: https://www.youtube.com/watch?v=UsJkbdsY2RA
+    http_status: 200
+  id: V-404
+  models:
+    letters:
+    - Ч
+    segment: null
+    words: []
+  url: https://www.youtube.com/watch?v=UsJkbdsY2RA
+  use: Optional Ч pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/, heading Ч ч and its
+    video embed. Publisher-page SHA-256 3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: text/html
+    date: '2026-12-02'
+    final_url: https://www.youtube.com/watch?v=1D-6MIw3OXY
+    http_status: 200
+  id: V-405
+  models:
+    letters:
+    - Ш
+    segment: null
+    words: []
+  url: https://www.youtube.com/watch?v=1D-6MIw3OXY
+  use: Optional Ш pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/, heading Ш ш and its
+    video embed. Publisher-page SHA-256 3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: text/html
+    date: '2026-12-02'
+    final_url: https://www.youtube.com/watch?v=QmBLieIuf6Q
+    http_status: 200
+  id: V-406
+  models:
+    letters:
+    - Щ
+    segment: null
+    words: []
+  url: https://www.youtube.com/watch?v=QmBLieIuf6Q
+  use: Optional Щ pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/, heading Щ щ and its
+    video embed. Publisher-page SHA-256 3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: text/html
+    date: '2026-12-02'
+    final_url: https://www.youtube.com/watch?v=u44eCjR2Oz8
+    http_status: 200
+  id: V-407
+  models:
+    letters:
+    - Ц
+    segment: null
+    words: []
+  url: https://www.youtube.com/watch?v=u44eCjR2Oz8
+  use: Optional Ц pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/, heading Ц ц and its
+    video embed. Publisher-page SHA-256 3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: text/html
+    date: '2026-12-02'
+    final_url: https://www.youtube.com/watch?v=haHRsFFZRQI
+    http_status: 200
+  id: V-408
+  models:
+    letters:
+    - Ф
+    segment: null
+    words: []
+  url: https://www.youtube.com/watch?v=haHRsFFZRQI
+  use: Optional Ф pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/, heading Ф ф and its
+    video embed. Publisher-page SHA-256 3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
+- channel: Ukrainian Lessons
+  checked:
+    content_type: text/html
+    date: '2026-12-02'
+    final_url: https://www.youtube.com/watch?v=gVnclpSI0DU
+    http_status: 200
+  id: V-409
+  models:
+    letters:
+    - Г
+    segment: null
+    words: []
+  url: https://www.youtube.com/watch?v=gVnclpSI0DU
+  use: Optional Г pronunciation model. Publisher https://www.ukrainianlessons.com/ukrainian-alphabet/, heading Г г and its
+    video embed. Publisher-page SHA-256 3d3e3a4cdb28fada42422fb70fd7ef9a1556b51dc4060c90c0165ae9fd79d795.
 - channel: Red Purple Ukrainian
   checked:
     content_type: text/html
-    date: '2026-10-31'
+    date: '2026-12-02'
     final_url: https://www.youtube.com/watch?v=2tEPOopp7-I
     http_status: 200
-  id: V-401
-  models:
-    letters: []
-    segment: null
-    words: []
+  id: V-410
   url: https://www.youtube.com/watch?v=2tEPOopp7-I
-  use: Collected handwritten alphabet video, used for listening to names while matching printed and handwritten capital and
-    small forms. Show the whole video visibly with sound and picture. No verified word-level timing or models.words is claimed.
-- channel: Speak Ukrainian
-  checked:
-    content_type: text/html
-    date: '2026-10-31'
-    final_url: https://www.youtube.com/watch?v=Gt7O4FLGxjI
-    http_status: 200
-  id: V-203
-  models:
-    letters: []
-    segment: null
-    words: []
-  url: https://www.youtube.com/watch?v=Gt7O4FLGxjI
-  use: Collected alphabet video, reused as a listening overview alongside teacher modelling of only the staged letters. Show
-    the whole video visibly with sound and picture. No verified word-level timing or models.words is claimed.
+  use: Visual model showing all 33 printed and handwritten Ukrainian Cyrillic letters in standard school style (usable range
+    1:16-4:38, upper and lower case; Ь lower case only; apostrophe not shown; verified by eggbot off-host playback check 2026-12-01
+    18:51Z).

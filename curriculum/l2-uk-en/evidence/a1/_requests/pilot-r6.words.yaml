@@ -71,6 +71,14 @@ words:
   meaning: Canada
   note: 'Pilot #8425 arc r6 position 3; VESUM analysis and ULIF local-copy evidence
     checked through Sources.'
+- lemma: Аргентина
+  pos: noun
+  entry:
+    source: vesum
+    entry_id: 10944
+  want: new
+  meaning: Argentina
+  note: ULP 1-04 bonus vocabulary models the genitive in the fixed origin reply.
 - lemma: мова
   pos: noun
   entry:
@@ -407,9 +415,8 @@ words:
     source: vesum
     entry_id: 421109
   want: new
-  meaning: man
-  note: 'Pilot #8425 arc r6 position 4; VESUM analysis and ULIF local-copy evidence
-    checked through Sources.'
+  meaning: husband
+  note: The Ukrainian Lessons Essential Words and Phrases family table gives husband for the adult spouse sense.
 - lemma: бабуся
   pos: noun
   entry:
@@ -657,6 +664,14 @@ words:
   meaning: designer
   note: 'Pilot #8425 arc r6 position 3; VESUM analysis and ULIF local-copy evidence
     checked through Sources.'
+- lemma: журналіст
+  pos: noun
+  entry:
+    source: vesum
+    entry_id: 117452
+  want: new
+  meaning: journalist
+  note: Adult profession in the A1 r6 arc, with the original Ukrainian Lessons phrasebook recording.
 - lemma: ноутбук
   pos: noun
   entry:
@@ -808,3 +823,43 @@ words:
   meaning: her
   note: 'Fixed formula constituent for pilot #8425; not introduced independently into
     learner state.'
+- lemma: коханий
+  pos: noun
+  entry:
+    source: vesum
+    entry_id: 176931
+  want: new
+  meaning: beloved man
+  note: The marker-free substantive denotes a man whom someone loves.
+- lemma: кохана
+  pos: noun
+  entry:
+    source: vesum
+    entry_id: 176921
+  want: new
+  meaning: beloved woman
+  note: The marker-free substantive denotes a woman whom someone loves.
+- lemma: домашній
+  pos: adj
+  entry:
+    source: vesum
+    entry_id: 101300
+  want: new
+  meaning: domestic
+  note: Component of the family pet labels.
+- lemma: тварина
+  pos: noun
+  entry:
+    source: vesum
+    entry_id: 382373
+  want: new
+  meaning: animal
+  note: Component of the family pet label.
+- lemma: улюбленець
+  pos: noun
+  entry:
+    source: vesum
+    entry_id: 398287
+  want: new
+  meaning: favourite
+  note: Component of the family pet label.

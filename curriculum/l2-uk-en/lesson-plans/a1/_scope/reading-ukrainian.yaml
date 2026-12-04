@@ -6,8 +6,8 @@ letters:
   list:
   - Ґ
   - Ж
-  - Ч
   - Ш
+  - Ч
   - Щ
   - Ц
   - Ф
@@ -19,4 +19,4 @@ grammar:
   - G-a1-024
   - G-a1-025
 vocabulary:
-  core_count: 15
+  core_count: 20

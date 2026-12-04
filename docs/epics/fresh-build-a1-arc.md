@@ -9,6 +9,7 @@
 > `curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml` once accepted. Ownership examples in the
 > amendment (§11) come from the State Standard A1. Lesson-level forms, stress and examples
 > are settled in the evidence packs by tools and the language lanes.
+> The intonation assessment amendment is recorded in §13.
 
 ## 1. Evidence this arc is built on
 
@@ -120,13 +121,13 @@ pedagogy grounds the progression only and is never copied as learner text.
 | Pos | Slug | Phase | Job | Inventory (letters / signs) | Skills duty | Est. lessons |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | `introduction-to-ukrainian` | A1.1 | Orient yourself in English: language identity, brief history, where spoken, alphabet overview, study method and outcomes | Overview only; no acquired letters | — | 2 |
-| 2 | `sounds-letters-and-hello` | A1.1 | Greet and take a first spoken turn; connect useful words with letters and supported writing | **12 letters**: А Е И І О М Н В П Р Т Я; stress and intonation from first speech; statement, question and exclamation contours (`:586`, `:596`) | Li, S, W (supported copying) | 5 |
-| 3 | `who-am-i` | A1.1 | Introduce yourself and ask identity; common professions and origin phrases | **9 letters**: Д З К Л С У Х ь Г; hard/soft contrast and hardness before [е]; introduce voiced/voiceless base-pair families д–т, з–с, г–х; recycle stress and intonation; syllables (`:588`) | Li, S, W (`:485`) | 4 |
+| 2 | `sounds-letters-and-hello` | A1.1 | Greet and take a first spoken turn; connect useful words with letters and supported writing | Unscored full printed alphabet reference (§13); **12 letters**: А Е И І О М Н В П Р Т Я; hear word stress in recorded speech (`:586`); preview descriptions of statement, question and exclamation contours without scoring (`:596`, §13) | Li, S, W (supported copying) | 5 |
+| 3 | `who-am-i` | A1.1 | Introduce yourself and ask identity; common professions and two fixed origin replies (§13) | **9 letters**: Д З К Л С У Х ь Г; hard/soft contrast and hardness before [е]; introduce voiced/voiceless base-pair families д–т, з–с, г–х; recycle stress and intonation; syllables (`:588`) | Li, S, W (`:485`) | 4 |
 | 4 | `my-family` | A1.1 | Introduce people in a chosen family photo or equivalent using supported possessive phrases | **5 letters**: Б Й Ї Ю Є; apostrophe; continue voiced/voiceless base-pair family б–п; recycle stress and intonation | Li, S, W (captions) | 4 |
-| 5 | `reading-ukrainian` | A1.1 | Complete the alphabet through useful labels and short exchanges; decode unfamiliar combinations of taught letters | **7 letters**: Ґ Ж Ч Ш Щ Ц Ф; дж and дз; complete voiced/voiceless base-pair families ґ–к, ж–ш, дж–ч, дз–ц; alphabet order and letter names; capital/small letters and recognising handwritten letters (`:571-572`) | Li, S, R, W (match printed/handwritten capitals and small letters; use capitals in Київ/київський and Україна/українець; complete writing own and other names/surnames; copy familiar labels; `:343-344`, `:362-365`) | 5 |
+| 5 | `reading-ukrainian` | A1.1 | Complete the alphabet through useful labels and short exchanges; decode unfamiliar combinations of taught letters | **7 letters**: Ґ Ж Ч Ш Щ Ц Ф; дж and дз; complete voiced/voiceless base-pair families ґ–к, ж–ш, дж–ч, дз–ц; alphabet order, first letter-name instruction and first modelled handwritten forms (`:571-572`, §13) | Li, S, R, W (match printed/handwritten capitals and small letters; use capitals in Київ/київський and Україна/українець; complete writing own and other names/surnames; copy familiar labels; `:343-344`, `:362-365`) | 5 |
 
-All 33 letters are presented in an alphabet overview at position 2 per the adopted OHO approach,
-with phonetics and sound-letter associations staged across positions 2 to 5. Later positions recycle
+Position 2 shows all 33 printed letters as an unscored reference (§13). Phonetics and sound-letter
+associations are staged across positions 2 to 5. Later positions recycle
 them. Per the adopted decision, the pilot rule capping new letters at 3 per lesson no longer applies to
 positions 2 to 5; printed words follow their constituent letter introductions inside each module;
 audio-supported oral chunks may precede decoding. The module plan's evidence pack fixes
@@ -145,7 +146,7 @@ Skills duty = the Standard skill the module must exercise beyond its language po
 
 | Pos | Slug | Phase | One-sentence job | Skills duty | L |
 | --- | --- | --- | --- | --- | --- |
-| 6 | `first-conversations` | A1.1 | Sustain a scaffolded 4-6-turn conversation with greetings, Добраніч, personal data, family and belongings; practise stressed/unstressed [е], [и] | Li, S, R, W (`:459`, `:239-243`, `:268-270`, `:410-432`, `:578-579`) | 3 |
+| 6 | `first-conversations` | A1.1 | Sustain a scaffolded 4-6-turn conversation with greetings, Добраніч, personal data, family and belongings; practise stressed/unstressed [е], [и] and recognise the pitch movement of a recorded formal question | Li, S, R, W (`:459`, `:239-243`, `:268-270`, `:410-432`, `:578-579`) | 3 |
 | 7 | `checkpoint-first-contact` | A1.1 | Complete an integrated first-contact task with previously introduced language | Li, S, R, W | 2 |
 | 8 | `things-have-gender` | A1.2 | Identify familiar belongings using noun gender and the complete singular possessive set, including наш, ваш, їхній | Li, S, R (`:661-662`) | 3 |
 | 9 | `what-is-it-like` | A1.2 | Describe and identify familiar objects using nominative adjective agreement | Li, S, R, W (describe a familiar object with 1-2 features; `:358-360`) | 3 |
@@ -467,7 +468,7 @@ are local clause identifiers, not official Standard numbering.
 | `phonetics.stress` | 586 | 2; subsequent recycling |
 | `phonetics.syllable` | 588 | Syllables 3; line breaking 20 |
 | `phonetics.euphony` | 590–594 | 28 |
-| `phonetics.intonation` | 596 | 2; subsequent recycling |
+| `phonetics.intonation` | 596 | 2 described preview; 6 first scored recorded question; subsequent recycling (§13) |
 | `morphology.noun_declension` | 603–631 | Gender 8; plural/alternation 13; accusative 29–31, 37, 40; locative 38–40; vocative 42 |
 | `morphology.adjective_declension` | 633–650 | Nominative 9–10; plural 13; accusative 29–31, 37, 40; locative 38–40 |
 | `morphology.numeral` | 652–654 | Gender forms 22; date chunks 23 |
@@ -612,9 +613,8 @@ Each of the seven subsections (a)–(g) below reflects the OHO baseline and inco
 
 ### (e) Pacing rules made explicit
 
-- **OHO and pilot rubric evidence:** `docs/epics/fresh-build-a1-v1-import.md` lines 150–175 (the pilot rubric):
-  - With the full alphabet presented at Position 2 per the adopted OHO approach (subsection d), the pilot rule capping new letters at 3 per lesson is dropped for positions 2–5 per the adopted decision.
-  - At most one new grammar slice per lesson.
+- Positions 2–5 follow the alphabet pacing in subsection (d).
+- Each lesson introduces at most one new grammar slice.
 - **Positions 2–3 allocation:**
   - Communicative phrases in positions 2–3 (greetings, *Мене звати...*) are handled as fixed lexical chunks.
   - *Recap lesson integration:* Embedding recap and communicative integration within instructional lessons frees full instructional capacity for conversational practice, avoiding standalone dead-end recaps.
@@ -646,3 +646,43 @@ Each of the seven subsections (a)–(g) below reflects the OHO baseline and inco
     - Position 4 (family): Adult personal circles (partner, spouse, children, friends, house, car), allowing personal variation beyond nuclear family drawings.
     - Positions 8–10 (belongings, descriptions, colors): Everyday adult items (*телефон, ноутбук, рюкзак, паспорт, ключ, гаманець, лампа*), practical descriptions of belongings and personal appearance.
     - Syllables and phonetics: Explicitly framed as pronunciation and rhythm aids (as in OHO Lesson 09), eliminating primary-school hyphenation/line-breaking drills in early literacy positions 1–10 (while position 20 systematically covers line-breaking divisions per State Standard A1 `:588`).
+
+## 13. A1 evidence amendments (#8397)
+
+### Decision A. Intonation assessment
+
+Approved 2026-12-02. This amendment sets the assessment timing for the intonation coverage in §8
+and §12(d). Position 2 uses T-111 to preview descriptions of statement, question and exclamation
+contours. Its listening assessment uses recordings for word stress. Position 6 is the first scored
+question-intonation assessment. Play the formal name question V-506 to model its contour before
+assessing it with the same recording. Without playback, the learner sees the worked example as
+an unscored preview.
+
+### Decision B. Printed and handwritten alphabet
+
+Approved 2026-12-02. This amends the alphabet overview in §12(d). Position 2 shows the full printed
+alphabet as an unscored reference and keeps its 12-letter acquisition set. Position 5 first shows
+modelled handwritten forms and teaches the letter names. Its bound V-410 video models all 33
+handwritten letters, with only the lowercase form of the soft sign, and T-406 supplies the printed
+capital and small letter pairs and their names. Position 2's pack has no full handwritten model.
+
+### Decision C. Origin and nationality evidence
+
+Approved 2026-12-02. Position 3 scores only the fixed Canada and Argentina replies, using the
+reviewed country forms W-195 and W-312. The course profile can carry the learner's actual origin
+as an English note outside the scored Ukrainian exchange. Keep that note in English.
+
+The following position-3 entries in §12(a) and its vocabulary ledger await reviewed word-store
+records for the intended forms. Position 3 retains ledger ownership. Position 34 (`where-from`)
+owns downstream origin and address instruction. Position 52 (`my-story`) owns downstream written
+nationality and profile instruction.
+
+| Group | Deferred forms | Downstream position |
+| --- | --- | --- |
+| Countries | Греція, Іспанія, Польща, Україна, Франція | 34 |
+| Nationalities | австралієць, австралійка, іспанець, іспанка, канадець, канадка, українець, українка, американець, американка | 52 |
+| Nationality adjectives | іспанський, український, французький | 52 |
+| Related origin and profile fields | країна, національність, місце народження, рідна мова | 34 for origin, 52 for profile fields |
+
+T-208 also attests the example form Америки. Eligibility for a third scored country reply requires
+a reviewed word-store record for that form.
