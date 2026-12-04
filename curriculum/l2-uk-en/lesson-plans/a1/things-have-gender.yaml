@@ -3,7 +3,7 @@ module: things-have-gender
 level: a1
 sequence: 8
 slug: things-have-gender
-version: '14.0'
+version: '13.0'
 title: Рід іменників
 subtitle: Familiar belongings, noun gender and singular possessive labels
 focus: Identify familiar belongings using noun gender and singular possessives, including наш, ваш,
@@ -53,15 +53,12 @@ changelog:
   to owners learners can identify using the possessive labels already practised.'
 - '13.0 (2026-12-02): Score only the complete labels for her that were rehearsed.
   Keep the three-gender agreement practice on labels for the other owners.'
-- '14.0 (2026-12-04): Isolate the door quote, bind single forms in lessons 1 and 2, and
-  place their workbook activities once in consolidation. Fold empty practice steps into
-  their teaching steps to satisfy C25 (practice_step_empty).'
 arc_ref:
   level: a1
   position: 8
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/things-have-gender.yaml
-  sha256: 'd7d77c57b079e96e68df1633edd2988bfccbe0d1e2820295ec304bd03413dd7c'
+  sha256: '7725676a7bddfad0d9da6a1fc42b9c7f5274f1b32bb9fc345b800ebd0fe06f47'
 lessons:
 - n: 1
   slug: familiar-things-and-gender
@@ -121,20 +118,18 @@ lessons:
         evidence: W-005
         forms:
         - noun:unanim:n:v_naz:pron:pers:3
-      incidental:
-      - lemma: двері
-        evidence: W-321
+      incidental: []
       recycled: []
   steps:
   - id: s1
     kind: teach
-    teach: Explain the three singular noun classes using T-701 as grounding. Use the first picture
-      for the book, phone and window labels and their third-person pronouns. In the study-room
-      picture, play each sourced spoken model for the chair, notebook and board before revealing
-      its label. Compare endings as a first clue and check each noun against its record. Point to
-      one door in the study-room picture. Show T-705 as the attributed single-label quote before a3. Use
-      the door label for recognition only. Explain the plural-only exception and keep the label
-      outside the three singular columns. Use V-701 for general listening.
+    teach: Use T-701 to distinguish masculine, feminine and neuter singular noun classes. Present the
+      book, phone and window labels with their third-person pronouns. Present the chair, notebook and
+      board on a second picture of a study space, and say each label before showing it in print.
+      Compare endings as a first clue and check each noun against its record. Give the door in
+      the study-room picture the exact printed label from T-704 and explain that this word has
+      only plural forms. Leave it outside the three columns for singular nouns. Ask learners to
+      recognise the printed label and its exception without asking them to say or write it.
     introduces:
       letters: *id001
       grammar: &id002
@@ -152,14 +147,32 @@ lessons:
     uses:
       grammar: []
       vocabulary: []
-    evidence:
+    evidence: &id003
     - T-701
-    - T-705
+    - T-704
     - V-701
     practice:
     - a1
     - a3
-    needs: [video]
+    needs: []
+  - id: s2
+    kind: practice
+    uses:
+      grammar: *id002
+      vocabulary:
+      - W-204
+      - W-207
+      - W-251
+      - W-231
+      - W-255
+      - W-257
+      - W-003
+      - W-004
+      - W-005
+    evidence: *id003
+    practice:
+    - a2
+    needs: []
   consolidation:
   - a2
   activities:
@@ -179,9 +192,9 @@ lessons:
   - id: a2
     type: group-sort
     placement: workbook
-    focus: Revisit both worked picture sets before starting the workbook sort in consolidation.
-      Group the six singular labels by Gender. Bind each entry to its word record and explain
-      the key.
+    focus: Show the chair, notebook and board pictures with their worked labels, then group all six
+      singular labels by gender. Use the book, phone and window from the first
+      picture alongside the three new labels. Bind every entry to its word record and explain the key.
     targets:
     - W-204
     - W-207
@@ -193,15 +206,13 @@ lessons:
   - id: a3
     type: quiz
     placement: inline
-    focus: >-
-      Use kind: comprehension and quote host ref T-705. Show the quote beside the study-room
-      picture before a3. Ask where that label belongs in a singular gender sort. Offer the
-      three singular columns and leaving it out, in shuffled order. Key leaving it out and
-      explain that the noun has no singular form, even when the picture shows one door.
-      Give one reason per option. Use selection only.
+    focus: Show the study-room picture with its printed door label from T-704. Ask what to do with
+      the label in the singular gender sort. Offer the three gender columns and leaving it out.
+      Key leaving it out and explain that the noun has no singular form, even when the picture
+      shows one door. The learner answers by selecting a choice.
     targets: []
     learner_reads:
-    - ref: T-705
+    - ref: T-704
       words:
       - двері
   videos:
@@ -322,6 +333,35 @@ lessons:
     practice:
     - a1
     needs: []
+  - id: s2
+    kind: practice
+    uses:
+      grammar: *id005
+      vocabulary:
+      - W-225
+      - W-224
+      - W-248
+      - W-252
+      - W-241
+      - W-249
+      - W-010
+      - W-011
+      - W-081
+      - W-101
+      - W-206
+      - W-202
+      - W-203
+      - W-204
+      - W-207
+      - W-251
+      - W-003
+      - W-004
+      - W-005
+    evidence: *id006
+    practice:
+    - a2
+    - a3
+    needs: []
   consolidation:
   - a2
   - a3
@@ -354,14 +394,9 @@ lessons:
   - id: a2
     type: quiz
     placement: workbook
-    focus: >-
-      Complete a nominative singular label by choosing only its possessive. Give the owner cue
-      in English and print the fixed noun in a blank-plus-noun prompt. Use kind: form and test
-      Gender. Each item offers the three singular nominative forms for its cued owner, with one
-      W-010 or W-011 binding per option. Use each owner with all three genders across the six
-      noun contexts and repeat at least one noun with both owners. Confirm the full slot
-      requirements for each prompt, shuffle the options and explain every option. Say the
-      completed label after checking the key.
+    focus: Choose the complete label fitting an item and its stated owner. Give two to four store-generated
+      possessive forms across noun-gender contexts, with one matching key per item, shuffled options and
+      a sourced explanation for every wrong option.
     targets:
     - W-010
     - W-011
@@ -373,20 +408,50 @@ lessons:
     - W-251
     learner_reads: []
     options:
-    - мій
-    - моя
-    - моє
-    - твій
-    - твоя
-    - твоє
+    - мій стіл
+    - мій лампа
+    - мій ліжко
+    - мій книжка
+    - мій телефон
+    - мій вікно
+    - моя стіл
+    - моя лампа
+    - моя ліжко
+    - моя книжка
+    - моя телефон
+    - моя вікно
+    - моє стіл
+    - моє лампа
+    - моє ліжко
+    - моє книжка
+    - моє телефон
+    - моє вікно
+    - твій стіл
+    - твій лампа
+    - твій ліжко
+    - твій книжка
+    - твій телефон
+    - твій вікно
+    - твоя стіл
+    - твоя лампа
+    - твоя ліжко
+    - твоя книжка
+    - твоя телефон
+    - твоя вікно
+    - твоє стіл
+    - твоє лампа
+    - твоє ліжко
+    - твоє книжка
+    - твоє телефон
+    - твоє вікно
   - id: a3
     type: match-up
     placement: workbook
-    focus: Match a partial nominative label plus an English owner cue to the missing possessive.
-      Use question and form as the left and right roles. Give the fixed Ukrainian noun in each
-      cue. Use textbook for my, paper for your, and both owners for book and bed. Bind each
-      one-word right side to W-010 or W-011 and give one reason per pair. Have learners say the
-      complete label after matching.
+    focus: Match each owner-and-picture cue for a textbook, a book, paper or a bed (covering
+      masculine, feminine and neuter singular nouns) to a complete singular label. Reuse the same
+      noun with different owners (my versus your) so the learner cannot match by noun alone, and
+      explain how the noun gender controls the possessive form. Bind all labels to the noun and
+      possessive records.
     targets:
     - W-010
     - W-011
