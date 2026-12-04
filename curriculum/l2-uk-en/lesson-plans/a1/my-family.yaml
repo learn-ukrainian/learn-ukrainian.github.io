@@ -3,7 +3,7 @@ module: my-family
 level: a1
 sequence: 4
 slug: my-family
-version: '14.0'
+version: '15.0'
 title: родина
 subtitle: Family photo captions, five new letters, the apostrophe and the b/p sound pair
 focus: Introduce people in a chosen family photo or equivalent using supported possessive phrases.
@@ -45,6 +45,7 @@ changelog:
   child and spouse tasks while the two romantic nouns await exact-form stress verification.'
 - '13.0 (2026-12-04): Bind the animal-label check to its recordings and make print cues explicit for the sound sorts.'
 - '14.0 (2026-12-04): Let learners choose any two practised family photos for the closing captions.'
+- '15.0 (2026-12-04): Name the practised son and daughter captions in the recap.'
 arc_ref:
   level: a1
   position: 4
@@ -878,8 +879,8 @@ lessons:
         or your own photo. Pick which speaker to play. Use the supplied cards if you prefer to keep
         your circle private.
       instruction_en: Greet your peer. Choose any two people from the practised photos of a mother,
-        father, child, brother or sister. Say and write a whole "my" caption for each, using the
-        worked models and pointing to the person it identifies. Ask about one person with the practised
+        father, son, daughter, brother or sister. Say and write a whole "my" caption for each,
+        using the worked models and pointing to the person it identifies. Ask about one person with the practised
         question contour, then give the matching whole caption with the statement contour. Keep the
         strongest beat in one practised family word. Add one possession sentence about a sibling or
         pet. If working alone, play both roles and compare the two captions with the speaker-arrow
