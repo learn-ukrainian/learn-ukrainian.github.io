@@ -260,7 +260,8 @@ def projection_problem(directory: Path, kind: str, n: int | None, latest: sqlite
 
 
 def publish_projection(
-    conn: SQLiteConnection, root: Path, level: str, slug: str, kind: str, n: int | None
+    conn: SQLiteConnection, root: Path, level: str, slug: str, kind: str, n: int | None,
+    *, canary_dir: Path | None = None,
 ) -> Path | None:
     """Write the verdict file of a target from the database (temp file + atomic rename); None with no accepted attempt.
 
@@ -268,12 +269,13 @@ def publish_projection(
     lock, so two publishers cannot leave the older attempt in the file: the last one to write has
     read the last committed row.
     """
-    directory = state_dir(root, level, slug)
+    directory = canary_dir or state_dir(root, level, slug)
+    boundary = directory.relative_to(root) if canary_dir else f"{TREE}/evidence"
     with findings_db.transaction(conn):  # a mutex only: nothing here changes a row
         latest = findings_db.latest_accepted(conn, level, slug, kind, n)
         if latest is None:
             return None
-        path = checked_existing_path(Path(root).resolve(), directory / projection_name(kind, n), f"{TREE}/evidence")
+        path = checked_existing_path(Path(root).resolve(), directory / projection_name(kind, n), boundary)
         lock.atomic_write(path, lock.yaml_bytes(projection_document(latest)))
     return path
 

@@ -32,6 +32,7 @@ from scripts.build.fresh.immersion import lesson_immersion_payload
 from scripts.build.fresh.manifest import learner_state_sha256
 from scripts.build.fresh.path_guard import (
     SLUG_RE,
+    canary_state_dir,
     checked_existing_path,
     checked_path,
     checked_scratch_path,
@@ -325,6 +326,8 @@ def _build_parser() -> argparse.ArgumentParser:
             "  Prints a JSON gate report; writes lesson-<n>.gates.yaml and other lesson state files under evidence/<level>/_state/<slug>/.\n"
             "  --output-dir reads the draft saved by write and runs checks 1–11 once, storing the results in scratch.\n"
             "  Scratch check 11 reports MDX compilation and island checks for that page only.\n"
+            "  Use evidence/<level>/_state/<slug>/canary/<campaign>/<id> under the curriculum tree\n"
+            "  and inside LU_TASK_SCRATCH to also write a canary review manifest. Pages go in its site/ directory.\n"
             "  --module also refuses completion (exit 1, stderr) when module-verdict.yaml already exists and\n"
             "  disagrees with a fresh recomputation (scripts.review.fixloop.module_verdict_problems): the gate\n"
             "  that keeps a stale APPROVE from reaching the content PR (#8774 r5).\n\n"
@@ -782,6 +785,7 @@ def main(argv: list[str] | None = None) -> int:
     repo_root = _resolve_repo_root(args)
     scratch_options: set[str] = set()
     external_scratch_options: set[str] = set()
+    canary_dir = None
     if args.command == "write":
         if args.prompt_file is not None or args.task_namespace is not None:
             if not all((args.prompt_file, args.task_namespace, args.model, args.output_dir)):
@@ -806,6 +810,12 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         validate_module(args.level, args.slug)
+        if args.command == "build" and args.output_dir is not None:
+            canary_dir = canary_state_dir(repo_root, args.level, args.slug, repo_root / args.output_dir)
+            if canary_dir is not None:
+                args.site_dir = repo_root / args.site_dir if args.site_dir is not None else canary_dir / "site"
+                if args.site_dir != canary_dir / "site":
+                    raise ValueError("canary_path_invalid: --site-dir must be the draft's site subdirectory")
         plan_root = Path("curriculum/l2-uk-en/lesson-plans")
         evidence_root = Path("curriculum/l2-uk-en/evidence")
         plan = plan_root / args.level / f"{args.slug}.yaml"
@@ -836,7 +846,10 @@ def main(argv: list[str] | None = None) -> int:
                 scratch = option in scratch_options or (
                     option in external_scratch_options and not path.is_relative_to(repo_root)
                 )
-                checked = checked_scratch_path(repo_root, path) if scratch else checked_existing_path(repo_root, path, ".")
+                checked = (
+                    checked_scratch_path(repo_root, path, canary_dir=canary_dir)
+                    if scratch else checked_existing_path(repo_root, path, ".")
+                )
                 setattr(args, option, checked)
         if args.command == "assemble":
             checked_path(repo_root, state / f"lesson-{args.lesson}.draft.yaml", evidence_root)

@@ -38,7 +38,7 @@ import yaml
 from jsonschema import Draft202012Validator
 
 from scripts.build.fresh.immersion import lesson_immersion_payload
-from scripts.build.fresh.path_guard import checked_existing_path, checked_path, public_diagnostic
+from scripts.build.fresh.path_guard import canary_state_dir, checked_existing_path, checked_path, public_diagnostic
 from scripts.curriculum.evidence import lock
 from scripts.curriculum.learner_state.planned import PlannedStateError, planned_state
 from scripts.curriculum.validate.loader import PlanError, load_plan
@@ -236,12 +236,14 @@ def lesson_snapshot_path(state_dir: Path, n: int, digest: str) -> Path:
     return state_dir / "manifests" / f"lesson-{n}" / f"lesson.{digest}.mdx"
 
 
-def _keep_lesson_snapshot(root: Path, state_dir: Path, n: int, page: Path, entry: dict[str, str]) -> None:
+def _keep_lesson_snapshot(
+    root: Path, state_dir: Path, n: int, page: Path, entry: dict[str, str], boundary: str | Path
+) -> None:
     """Keep the exact bytes of the lesson this manifest records, addressed by their sha256."""
     data = page.read_bytes()
     if hashlib.sha256(data).hexdigest() != entry["sha256"]:
         raise ManifestInputError(page, "lesson changed while the manifest was written", root)
-    target = checked_existing_path(root, lesson_snapshot_path(state_dir, n, entry["sha256"]), EVIDENCE_ROOT)
+    target = checked_existing_path(root, lesson_snapshot_path(state_dir, n, entry["sha256"]), boundary)
     if target.exists() and target.read_bytes() != data:
         raise ManifestInputError(target, "lesson snapshot collision", root)
     if not target.exists():
@@ -390,6 +392,19 @@ def _activity_imports(mdx_path: Path, repo_root: Path) -> list[Path]:
     return sorted(paths)
 
 
+def canary_manifest_directory(doc: dict[str, Any], root: Path) -> Path | None:
+    """Derive the canary directory from the pinned lesson page."""
+    inputs = doc.get("inputs")
+    lesson = inputs.get("lesson") if isinstance(inputs, dict) else None
+    if doc.get("kind") != "lesson" or not isinstance(lesson, dict) or not isinstance(path := lesson.get("path"), str):
+        return None
+    page = root / path
+    directory = page.parent.parent
+    if page != directory / "site" / f"{doc['lesson']}.mdx":
+        return None
+    return canary_state_dir(root, doc["level"], doc["slug"], directory)
+
+
 def write_manifest(
     level: str,
     slug: str,
@@ -405,26 +420,39 @@ def write_manifest(
     previous_attempt: dict[str, Any] | None = None,
 ) -> tuple[dict[str, Any], str]:
     root = repo_root.resolve()
-    page_dir = site_dir or root / "site/src/content/docs" / level / slug
+    canonical_state = root / EVIDENCE_ROOT / level / "_state" / slug
+    canonical_pages = root / "site/src/content/docs" / level / slug
+    canary = canary_state_dir(root, level, slug, state_dir)
+    expected_pages = canary / "site" if canary else canonical_pages
+    page_dir = site_dir or expected_pages
     expected_paths = (
         (plans_dir, root / "curriculum/l2-uk-en/lesson-plans" / level),
         (evidence_dir, root / "curriculum/l2-uk-en/evidence" / level),
-        (state_dir, root / "curriculum/l2-uk-en/evidence" / level / "_state" / slug),
-        (page_dir, root / "site/src/content/docs" / level / slug),
+        (state_dir, canary or canonical_state),
+        (page_dir, expected_pages),
     )
     for path, expected in expected_paths:
         if path.resolve() != expected.resolve():
             raise ManifestInputError(path, "digest_path_mismatch", root)
-    # Validate the current lesson too, including lesson 1 whose reviewer digest
-    # is empty. Keep the reviewer's prior-lesson digest unchanged.
-    build_digest(level, slug, n + 1, repo_root=root)
+    boundary: str | Path = EVIDENCE_ROOT
+    if canary:
+        if canary.resolve() != canary or page_dir.resolve() != expected_pages or previous_attempt is not None:
+            raise ManifestInputError(state_dir, "canary_review_layout_invalid", root)
+        boundary = canary.relative_to(root)
+    else:
+        # Validate the current published lesson as well as the reviewer's prior-lesson digest.
+        build_digest(level, slug, n + 1, repo_root=root)
     digest_doc = build_digest(level, slug, n, repo_root=root)
-    digest_path, _ = write_digest(digest_doc, repo_root=root)
+    if canary:
+        digest_path = checked_existing_path(root, canary / f"digest-upto-{n}.yaml", boundary)
+        lock.write(digest_path, lock.yaml_bytes(digest_doc))
+    else:
+        digest_path, _ = write_digest(digest_doc, repo_root=root)
     page = page_dir / f"{n}.mdx"
     plan_path = plans_dir / f"{slug}.yaml"
     pack_path = evidence_dir / f"{slug}.yaml"
     words_path = evidence_dir / "_words.yaml"
-    lock_path = state_dir / "lessons.lock.yaml"
+    lock_path = (canonical_state if canary else state_dir) / "lessons.lock.yaml"
     gate_path = state_dir / f"lesson-{n}.gates.yaml"
     from scripts.build.fresh.prompt import BAND_CARD_MAP
 
@@ -441,14 +469,18 @@ def write_manifest(
     entry = next((item for item in lock_doc["lessons"] if item["n"] == n), None)
     if not entry or not entry.get("entry_sha256"):
         raise ValueError(f"missing lesson lock entry {n}: {lock_path}")
-    upstream = [{"n": k, **_input(page.parent / f"{k}.mdx", root)} for k in range(1, n)]
+    upstream_dir = canonical_pages if canary else page_dir
+    upstream = [{"n": k, **_input(upstream_dir / f"{k}.mdx", root)} for k in range(1, n)]
     state = planned_state(level, position, n, allow_missing_prior=True, plans_dir=plans_dir, evidence_dir=evidence_dir)
-    state_path = state_dir / f"lesson-{n}.learner-state.yaml"
+    state_path = checked_existing_path(root, state_dir / f"lesson-{n}.learner-state.yaml", boundary)
     try:
         immersion = lesson_immersion_payload(level, position, n, state)
     except Exception as err:
         raise ManifestInputError(state_path, f"immersion rule unavailable ({err})", root) from err
     state_input = materialize_learner_state(state_path, learner_state_document(state, immersion), root)
+    if canary:
+        page = checked_existing_path(root, page, boundary)
+        gate_path = checked_existing_path(root, gate_path, boundary)
     lesson_input = _input(page, root)
     previous_doc: dict[str, Any] | None = None
     diff_input: dict[str, str] | None = None
@@ -457,7 +489,7 @@ def write_manifest(
             previous_attempt, level=level, slug=slug, n=n, state_dir=state_dir, root=root, page=page
         )
         diff_input = _input(_write_diff(root, state_dir, n, previous_doc["attempt_id"], diff_bytes), root)
-    _keep_lesson_snapshot(root, state_dir, n, page, lesson_input)
+    _keep_lesson_snapshot(root, state_dir, n, page, lesson_input, boundary)
     doc = {
         "manifest_schema": 1,
         "kind": "lesson",
@@ -477,7 +509,7 @@ def write_manifest(
             "learner_state": state_input,
             "lessons_lock": _input(lock_path, root),
             "lesson": lesson_input,
-            "provenance": _input(state_dir / f"lesson-{n}.provenance.yaml", root),
+            "provenance": _input(checked_existing_path(root, state_dir / f"lesson-{n}.provenance.yaml", boundary), root),
             "activity_data": [_input(path, root) for path in _activity_imports(page, root)],
             "gate_report": _input(gate_path, root),
             "style_card": _input(card_path, root),
@@ -501,7 +533,7 @@ def write_manifest(
     content = lock.yaml_bytes(doc)
     digest = hashlib.sha256(content).hexdigest()
     history = checked_existing_path(
-        root, state_dir / "manifests" / f"lesson-{n}" / f"{digest}.yaml", "curriculum/l2-uk-en/evidence"
+        root, state_dir / "manifests" / f"lesson-{n}" / f"{digest}.yaml", boundary
     )
     if history.exists():
         if history.read_bytes() != content:
@@ -509,9 +541,9 @@ def write_manifest(
     else:
         lock.atomic_write(history, content)
     current, sidecar, error = current_paths(state_dir, n)
-    current = checked_existing_path(root, current, "curriculum/l2-uk-en/evidence")
-    sidecar = checked_existing_path(root, sidecar, "curriculum/l2-uk-en/evidence")
-    error = checked_existing_path(root, error, "curriculum/l2-uk-en/evidence")
+    current = checked_existing_path(root, current, boundary)
+    sidecar = checked_existing_path(root, sidecar, boundary)
+    error = checked_existing_path(root, error, boundary)
     lock.atomic_write(current, content)
     lock.atomic_write(sidecar, f"{digest}\n".encode("ascii"))
     error.unlink(missing_ok=True)

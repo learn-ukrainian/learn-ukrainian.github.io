@@ -104,7 +104,7 @@ def check_draft(
     site_dir: Path,
     question_seat: str | None,
 ) -> dict[str, Any]:
-    """Run the lesson checks on a saved canary draft through the render gate."""
+    """Run the lesson checks on a saved draft and write a manifest in the canary review layout."""
     from scripts.build.fresh.cli import _compute_input_hashes, _load_lesson_data
 
     plan, _, pack, words, paths = _load_lesson_data(level, slug, n, repo_root=repo_root)
