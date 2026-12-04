@@ -77,8 +77,9 @@ def _select_delete_generation(selector):
     content = seed.read_bytes()
     digest = hashlib.sha256(content).hexdigest()
     generation = directory / generations.generation_name(digest, datetime(2026, 1, 1, tzinfo=UTC))
+    # Hold the ordinary seed. hold_database refuses the path once it has a generation name.
+    generations.hold_database(seed)
     seed.rename(generation)
-    generations.hold_database(generation)
     receipt = {
         "schema": generations.RECEIPT_SCHEMA,
         "generation": generation.name,

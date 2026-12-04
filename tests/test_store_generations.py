@@ -284,7 +284,11 @@ def test_rebuild_publishes_a_generation_and_refuses_the_legacy_live_file(
     monkeypatch.setattr(storage_topology, "live_store_path", lambda: legacy)
     with pytest.raises(generations.GenerationError, match="rebuild_requires_selector"):
         bdb.build(legacy, *inputs, force=True)
-    generations.hold_database(legacy, strict=False)
+    # Held before checkpoint and publish. hold_database refuses the configured legacy file,
+    # so this disposable fixture sets 0444 itself, including sidecars the build left behind.
+    for candidate in (legacy, Path(f"{legacy}-wal"), Path(f"{legacy}-shm"), Path(f"{legacy}-journal")):
+        if candidate.is_file() and not candidate.is_symlink():
+            candidate.chmod(0o444)
     with generations.writer_lock(legacy) as held:
         generations.checkpoint_legacy_store(held)
         # A fixed earlier stamp keeps the bootstrap generation's name distinct from the rebuild's.
