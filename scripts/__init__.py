@@ -8,8 +8,12 @@ checkout's files: a value naming another checkout of this repository was inherit
 parent process that ran there (the dispatcher on the primary starting a worker in a linked
 worktree) and must not redirect it, so it is replaced. A value naming a directory outside this
 repository is the caller's explicit product (a launcher or a test product tree) and is kept.
-The shared-state anchor is the primary of that checkout unless the caller already set one (a
-launcher, a release snapshot's unit), as the in-tree machinery copy derived both.
+The shared-state anchor is the primary of that checkout when no host binding exists and the
+caller did not already set one (a launcher, a release snapshot's unit), as the in-tree
+machinery copy derived both. When a host binding exists (queried through
+``lu_machinery.common.repo_root.configured_host_state_root``), the binding itself supplies
+the shared-state anchor and asserts that legacy primary variables match the machinery
+checkout, so importing this package leaves ``LEARN_UKRAINIAN_PRIMARY_REPO_ROOT`` unset.
 
 This package still holds the retained in-tree machinery copy, and some product tools run on a
 bare interpreter (the OPSEC scans in CI). Where the release is not installed, importing the
@@ -21,11 +25,22 @@ import os
 from pathlib import Path
 
 if importlib.util.find_spec("lu_machinery") is not None:
-    from lu_machinery.common.repo_root import PRIMARY_ROOT_ENV, PRODUCT_ROOT_ENV, main_checkout_root
+    from lu_machinery.common.repo_root import (
+        PRIMARY_ROOT_ENV,
+        PRODUCT_ROOT_ENV,
+        StateRootError,
+        configured_host_state_root,
+        main_checkout_root,
+    )
 
     _CHECKOUT = Path(os.path.abspath(__file__)).parents[1]
     _INHERITED = os.environ.get(PRODUCT_ROOT_ENV)
     # Another checkout of this repository shares its primary; anything else is configuration.
     if not _INHERITED or main_checkout_root(Path(_INHERITED)) == main_checkout_root(_CHECKOUT):
         os.environ[PRODUCT_ROOT_ENV] = str(_CHECKOUT)
-    os.environ.setdefault(PRIMARY_ROOT_ENV, str(main_checkout_root(_CHECKOUT)))
+    try:
+        _HAS_HOST_BINDING = configured_host_state_root() is not None
+    except StateRootError:
+        _HAS_HOST_BINDING = True
+    if not _HAS_HOST_BINDING:
+        os.environ.setdefault(PRIMARY_ROOT_ENV, str(main_checkout_root(_CHECKOUT)))

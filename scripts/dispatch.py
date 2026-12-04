@@ -2,10 +2,13 @@
 
 The release derives no product checkout and no shared-state anchor from its own location
 (``lu_machinery.common.repo_root``). This entry names the primary checkout of the checkout that holds
-it as both, as the in-tree entry did by re-executing the primary's dispatcher: a linked worktree's
-files never become the dispatcher's product inputs (its OPSEC linter, MCP configuration or sources
-server). An inherited product root naming a directory outside this repository is a caller's explicit
-product and is kept, as ``scripts/__init__.py`` keeps it; an inherited shared-state anchor is kept.
+it as the product, and as the shared-state anchor only when no host binding exists, as the in-tree
+entry did by re-executing the primary's dispatcher: a linked worktree's files never become the
+dispatcher's product inputs (its OPSEC linter, MCP configuration or sources server). On a bound host,
+the host binding supplies the shared-state anchor and asserts that legacy primary variables match the
+machinery checkout, so this entry leaves ``LEARN_UKRAINIAN_PRIMARY_REPO_ROOT`` unset. An inherited
+product root naming a directory outside this repository is a caller's explicit product and is kept,
+as ``scripts/__init__.py`` keeps it; an inherited shared-state anchor is kept.
 
 The entry first re-executes itself under ``-I`` (which implies ``-E``, ``-P`` and ``-s``), so no
 ``lu_machinery`` import, here or in the release, can come from ``PYTHONPATH``, the user site or this
@@ -21,13 +24,24 @@ if __name__ == "__main__":
     if not sys.flags.isolated:
         argv = [sys.executable, "-I", os.path.abspath(__file__), *sys.argv[1:]]
         os.execv(sys.executable, argv)  # nosemgrep: python.lang.security.audit.dangerous-os-exec-audit
-    from lu_machinery.common.repo_root import PRIMARY_ROOT_ENV, PRODUCT_ROOT_ENV, main_checkout_root
+    from lu_machinery.common.repo_root import (
+        PRIMARY_ROOT_ENV,
+        PRODUCT_ROOT_ENV,
+        StateRootError,
+        configured_host_state_root,
+        main_checkout_root,
+    )
 
     primary = main_checkout_root(Path(os.path.abspath(__file__)).parents[1])
     inherited = os.environ.get(PRODUCT_ROOT_ENV)
     # Another checkout of this repository shares its primary; anything else is configuration.
     if not inherited or main_checkout_root(Path(inherited)) == primary:
         os.environ[PRODUCT_ROOT_ENV] = str(primary)
-    os.environ.setdefault(PRIMARY_ROOT_ENV, str(primary))
+    try:
+        has_host_binding = configured_host_state_root() is not None
+    except StateRootError:
+        has_host_binding = True
+    if not has_host_binding:
+        os.environ.setdefault(PRIMARY_ROOT_ENV, str(primary))
     argv = [sys.executable, "-I", "-m", "lu_machinery.dispatch", *sys.argv[1:]]
     os.execv(sys.executable, argv)  # nosemgrep: python.lang.security.audit.dangerous-os-exec-audit
