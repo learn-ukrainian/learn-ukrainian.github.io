@@ -35,12 +35,22 @@ if importlib.util.find_spec("lu_machinery") is not None:
 
     _CHECKOUT = Path(os.path.abspath(__file__)).parents[1]
     _INHERITED = os.environ.get(PRODUCT_ROOT_ENV)
-    # Another checkout of this repository shares its primary; anything else is configuration.
-    if not _INHERITED or main_checkout_root(Path(_INHERITED)) == main_checkout_root(_CHECKOUT):
-        os.environ[PRODUCT_ROOT_ENV] = str(_CHECKOUT)
+    # Validate this checkout against the host binding before keeping an inherited product root,
+    # so code loaded from an unregistered checkout cannot ride on a launcher-supplied primary.
     try:
-        _HAS_HOST_BINDING = configured_host_state_root() is not None
+        _HAS_HOST_BINDING = (
+            configured_host_state_root(env={**os.environ, PRODUCT_ROOT_ENV: str(_CHECKOUT)})
+            is not None
+        )
+        _CHECKOUT_VALID = True
     except StateRootError:
         _HAS_HOST_BINDING = True
+        _CHECKOUT_VALID = False
+    if (
+        not _CHECKOUT_VALID
+        or not _INHERITED
+        or main_checkout_root(Path(_INHERITED)) == main_checkout_root(_CHECKOUT)
+    ):
+        os.environ[PRODUCT_ROOT_ENV] = str(_CHECKOUT)
     if not _HAS_HOST_BINDING:
         os.environ.setdefault(PRIMARY_ROOT_ENV, str(main_checkout_root(_CHECKOUT)))

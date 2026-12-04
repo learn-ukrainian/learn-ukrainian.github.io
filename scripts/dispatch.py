@@ -32,15 +32,24 @@ if __name__ == "__main__":
         main_checkout_root,
     )
 
-    primary = main_checkout_root(Path(os.path.abspath(__file__)).parents[1])
+    checkout = Path(os.path.abspath(__file__)).parents[1]
+    primary = main_checkout_root(checkout)
     inherited = os.environ.get(PRODUCT_ROOT_ENV)
-    # Another checkout of this repository shares its primary; anything else is configuration.
-    if not inherited or main_checkout_root(Path(inherited)) == primary:
-        os.environ[PRODUCT_ROOT_ENV] = str(primary)
+    # Validate the invoking checkout against the host binding before substituting primary,
+    # so an unregistered linked worktree cannot bypass host-context containment.
     try:
-        has_host_binding = configured_host_state_root() is not None
+        has_host_binding = (
+            configured_host_state_root(env={**os.environ, PRODUCT_ROOT_ENV: str(checkout)})
+            is not None
+        )
+        checkout_valid = True
     except StateRootError:
         has_host_binding = True
+        checkout_valid = False
+    if has_host_binding and not checkout_valid:
+        os.environ[PRODUCT_ROOT_ENV] = str(checkout)
+    elif not inherited or main_checkout_root(Path(inherited)) == primary:
+        os.environ[PRODUCT_ROOT_ENV] = str(primary)
     if not has_host_binding:
         os.environ.setdefault(PRIMARY_ROOT_ENV, str(primary))
     argv = [sys.executable, "-I", "-m", "lu_machinery.dispatch", *sys.argv[1:]]

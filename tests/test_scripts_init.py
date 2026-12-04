@@ -1,4 +1,4 @@
-"""Regression test for product package import root-binding under host context (#1778)."""
+"""Regression test for product bootstrap root-binding under host context (#1778)."""
 
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS_INIT = REPO_ROOT / "scripts" / "__init__.py"
+SCRIPTS_DISPATCH = REPO_ROOT / "scripts" / "dispatch.py"
 
 _PROBE = """
 import json, os, sys
@@ -79,7 +80,18 @@ def _write_binding(base: Path, *, machinery: Path, product: Path, state_root: Pa
     return binding
 
 
-@pytest.mark.parametrize("case", ["bound_worktree", "bound_unregistered", "unbound_worktree"])
+@pytest.mark.parametrize(
+    "case",
+    [
+        "bound_worktree",
+        "bound_unregistered",
+        "bound_unregistered_inherited_primary",
+        "bound_unregistered_linked_worktree",
+        "unbound_worktree",
+        "bound_dispatch_worktree",
+        "bound_dispatch_unregistered_linked_worktree",
+    ],
+)
 def test_product_import_sets_shared_state_anchor_on_bound_host(tmp_path: Path, case: str) -> None:
     """Defect class: product import sets the shared-state anchor on a bound host."""
     base = tmp_path.resolve()
@@ -90,14 +102,18 @@ def test_product_import_sets_shared_state_anchor_on_bound_host(tmp_path: Path, c
     product = base / "product"
     (product / "scripts").mkdir(parents=True)
     shutil.copyfile(SCRIPTS_INIT, product / "scripts" / "__init__.py")
+    shutil.copyfile(SCRIPTS_DISPATCH, product / "scripts" / "dispatch.py")
     _git(product, "init", "-q", "-b", "main")
     _git(product, "config", "user.email", "test@example.com")
     _git(product, "config", "user.name", "Test")
-    _git(product, "add", "scripts/__init__.py")
+    _git(product, "add", "scripts/__init__.py", "scripts/dispatch.py")
     _git(product, "commit", "-q", "-m", "init")
 
     worktree = product / ".worktrees" / "dispatch" / "agy" / "task"
     _git(product, "worktree", "add", "-q", "-b", "agy/task", str(worktree))
+
+    dev_worktree = base / "dev-linked-worktree"
+    _git(product, "worktree", "add", "-q", "-b", "dev/outside-dispatch", str(dev_worktree))
 
     unregistered = base / "unregistered"
     (unregistered / "scripts").mkdir(parents=True)
@@ -108,12 +124,41 @@ def test_product_import_sets_shared_state_anchor_on_bound_host(tmp_path: Path, c
     binding = _write_binding(base, machinery=machinery, product=product, state_root=state_root)
 
     env = {k: v for k, v in os.environ.items() if k in {"PATH", "HOME", "LANG", "LC_ALL"}}
+
+    if case in {"bound_dispatch_worktree", "bound_dispatch_unregistered_linked_worktree"}:
+        checkout = worktree if case == "bound_dispatch_worktree" else dev_worktree
+        env["LU_HOST_CONTEXT"] = str(binding)
+        proc = subprocess.run(
+            [sys.executable, str(checkout / "scripts" / "dispatch.py"), "list"],
+            cwd=checkout,
+            env=env,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=30,
+        )
+        if case == "bound_dispatch_worktree":
+            assert proc.returncode == 0, proc.stderr
+        else:
+            assert proc.returncode == 2
+            assert "LU_PRODUCT_ROOT disagrees with host context" in proc.stderr
+        return
+
     if case == "bound_worktree":
         checkout = worktree
         env["LU_HOST_CONTEXT"] = str(binding)
         missing_default = ""
     elif case == "bound_unregistered":
         checkout = unregistered
+        env["LU_HOST_CONTEXT"] = str(binding)
+        missing_default = ""
+    elif case == "bound_unregistered_inherited_primary":
+        checkout = unregistered
+        env["LU_HOST_CONTEXT"] = str(binding)
+        env["LU_PRODUCT_ROOT"] = str(product)
+        missing_default = ""
+    elif case == "bound_unregistered_linked_worktree":
+        checkout = dev_worktree
         env["LU_HOST_CONTEXT"] = str(binding)
         missing_default = ""
     else:
@@ -138,7 +183,11 @@ def test_product_import_sets_shared_state_anchor_on_bound_host(tmp_path: Path, c
         assert result["primary_alias"] is None
         assert result["state_error"] is None
         assert result["state_root"] == str(state_root)
-    elif case == "bound_unregistered":
+    elif case in {
+        "bound_unregistered",
+        "bound_unregistered_inherited_primary",
+        "bound_unregistered_linked_worktree",
+    }:
         assert result["primary_alias"] is None
         assert result["state_root"] is None
         assert result["state_error"] == "LU_PRODUCT_ROOT disagrees with host context"
