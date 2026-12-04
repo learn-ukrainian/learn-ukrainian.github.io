@@ -557,6 +557,7 @@ def test_fresh_maximal_draft_formula_reference(level, render_environment):
     assert sum(u["role"] == "record_print" and u["text"] == "Добрий день!" for u in expanded["units"]) == 1
 
 
+@pytest.mark.site_toolchain
 def test_fresh_render_prints_image_and_inline_audio_with_credits(render_environment):
     """Defect class: a picture or recorded word reaches the page without its credit, as a click-away link,
     or with credit text tokenised as vocabulary (#13687 AC-05).
