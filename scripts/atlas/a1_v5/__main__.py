@@ -3,7 +3,7 @@
 Examples:
   .venv/bin/python -m scripts.atlas.a1_v5 build
   .venv/bin/python -m scripts.atlas.a1_v5 certify
-  .venv/bin/python -m scripts.atlas.a1_v5 preview --site-output /tmp/a1-v5-preview
+  .venv/bin/python -m scripts.atlas.a1_v5 preview --site-output "$(mktemp -d)/preview"
 
 build      compile the frozen pilot from the read-only Sources and VESUM stores and write
            registry/atlas/a1-v5/records.jsonl and ledger.jsonl.
@@ -37,7 +37,7 @@ def main(argv: list[str] | None = None) -> int:
                                 help="Compare with the committed receipt instead of writing it (default: off)")
     preview_parser = sub.add_parser("preview", help="Render the internal A1 preview from the records")
     preview_parser.add_argument("--site-output", type=Path, required=True,
-                                help="Host-only output directory outside every checkout, e.g. /tmp/a1-v5")
+                                help="Host-only output directory outside every checkout")
     args = parser.parse_args(argv)
     root = c.ROOT
     try:

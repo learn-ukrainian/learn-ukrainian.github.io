@@ -128,10 +128,11 @@ publication and decision counts. `certify --check` refuses a stale receipt.
 ## Commands
 
 ```bash
+work=$(mktemp -d)
 .venv/bin/python -m scripts.atlas.a1_v5 build
 .venv/bin/python -m scripts.atlas.a1_v5 certify
 .venv/bin/python -m scripts.atlas.a1_v5 certify --check
-.venv/bin/python -m scripts.atlas.a1_word_cards --batch v5-pilot --site-output /tmp/a1-v5-preview
+.venv/bin/python -m scripts.atlas.a1_word_cards --batch v5-pilot --site-output "$work/preview"
 ```
 
 The last command is the internal A1 preview. It runs `certify --check` first and renders the 20
