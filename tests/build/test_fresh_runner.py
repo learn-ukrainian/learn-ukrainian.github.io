@@ -494,6 +494,7 @@ def _run_contract(
     gloss_ids=frozenset(),
     question_dispatch=None,
     n=1,
+    publish_manifest=True,
 ):
     lvl = level or plan.get("level") or "a1"
     if lvl == "a1":
@@ -552,6 +553,7 @@ def _run_contract(
                 check=11, passed=True, artifacts={"verify_shippable": {"shippable": True}}
             )
         ),
+        publish_manifest=publish_manifest,
     )
     print(json.dumps(report, ensure_ascii=False, sort_keys=True))
     return report, state, questions_seen
@@ -568,6 +570,27 @@ def test_contract_fixture_same_stress_sense_through_checks_1_to_9(tmp_path, monk
     mdx = (tmp_path / "site" / "1.mdx").read_text(encoding="utf-8")
     assert "сло\u0301во" in mdx
     assert "other sense" in mdx
+
+
+def test_runner_canary_does_not_write_into_canonical_lesson_state(tmp_path, monkeypatch):
+    canonical = tmp_path / "curriculum/l2-uk-en/evidence/a1/_state/sample-slug"
+    canonical.mkdir(parents=True)
+    ledger = canonical / "lesson-1.regeneration.yaml"
+    ledger.write_bytes(b"existing canonical ledger\n")
+
+    def publish(*args, **kwargs):
+        ledger.write_bytes(b"overwritten by publication\n")
+        raise AssertionError("canary invoked the publication check")
+
+    report, state, _ = _run_contract(
+        tmp_path, monkeypatch, *_fixture(two_senses=True), publish_manifest=False, manifest_writer=publish,
+    )
+    assert report["passed"] and report["passed_through"] == 11
+    assert report["checks"][-1]["status"] == "passed"
+    assert report["manifest_sha256"] is None
+    assert lock.check(state / "lesson-1.gates.yaml")
+    assert (tmp_path / "site" / "1.mdx").is_file()
+    assert ledger.read_bytes() == b"existing canonical ledger\n"
 
 
 def test_check_11_failure_is_engine_layer_and_ledger_check_11(tmp_path, monkeypatch):

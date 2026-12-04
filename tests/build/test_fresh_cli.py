@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import copy
 import hashlib
+import json
 import re
 import stat
 import subprocess
@@ -290,7 +291,7 @@ def test_cli_render_prompt_end_to_end_synthetic_tree(tmp_path):
 
     Asserts that the rendered prompt contains every cited record id and real non-zero hashes.
     """
-    paths = _build_synthetic_tree(tmp_path)
+    _build_synthetic_tree(tmp_path)
     output_prompt = tmp_path / "rendered_prompt.md"
 
     code = main(
@@ -328,12 +329,31 @@ def test_cli_render_prompt_end_to_end_synthetic_tree(tmp_path):
     for h in ("plan_sha256:", "pack_lock:", "words_lock:", "lesson_lock_entry_sha256:", "learner_state_sha256:"):
         assert h in rendered
 
-    # Verify sha256 sidecar file was always recorded (#8431, Finding 11)
-    sha_file = paths["state_dir"] / "synthetic-mod" / "lesson-1.prompt.sha256"
+    # Explicit file output keeps the prompt and its hash together.
+    sha_file = output_prompt.with_suffix(".sha256")
     assert sha_file.is_file()
     recorded_sha = sha_file.read_text(encoding="ascii").strip()
     assert len(recorded_sha) == 64
     assert recorded_sha == hashlib.sha256(rendered.encode("utf-8")).hexdigest()
+
+
+def test_cli_render_canary_does_not_write_into_canonical_lesson_state(tmp_path, monkeypatch):
+    repo = tmp_path / "repo"
+    paths = _build_synthetic_tree(repo)
+    scratch = tmp_path / "scratch"
+    scratch.mkdir()
+    monkeypatch.setenv("LU_TASK_SCRATCH", str(scratch))
+    canonical = paths["state_dir"] / "synthetic-mod" / "lesson-1.prompt.sha256"
+    args = ["render-prompt", "a1", "synthetic-mod", "--lesson", "1", "--repo-root", str(repo)]
+    assert main(args) == 0
+    expected_hash = canonical.read_bytes()
+    canonical.write_bytes(b"existing canonical prompt hash\n")
+
+    prompt = scratch / "lesson-1.prompt.md"
+    assert main([*args, "--output", str(prompt)]) == 0
+    assert prompt.with_suffix(".sha256").read_bytes() == expected_hash
+    assert hashlib.sha256(prompt.read_bytes()).hexdigest() == expected_hash.decode().strip()
+    assert canonical.read_bytes() == b"existing canonical prompt hash\n"
 
 
 def test_cli_recap_fails_closed_when_built_lesson_missing(tmp_path, capsys):
@@ -497,6 +517,75 @@ result_path.write_text('''```yaml
         meta["prompt_sha256"],
     )
     assert meta["task_id"] == writer_task_id("a1", "synthetic-mod", 1, 1, effort, inputs)
+
+
+def test_cli_write_canary_does_not_write_into_canonical_lesson_state(tmp_path, monkeypatch):
+    repo = tmp_path / "repo"
+    paths = _build_synthetic_tree(repo)
+    scratch = tmp_path / "scratch"
+    scratch.mkdir()
+    monkeypatch.setenv("LU_TASK_SCRATCH", str(scratch))
+    canonical_state = paths["state_dir"] / "synthetic-mod"
+    before = {path.name: path.read_bytes() for path in canonical_state.iterdir()}
+    lesson_args = ["a1", "synthetic-mod", "--lesson", "1", "--repo-root", str(repo)]
+    frozen = scratch / "lesson-1.prompt.md"
+    assert main(["render-prompt", *lesson_args, "--output", str(frozen)]) == 0
+    # Deliberately distinguish the supplied bytes from a fresh render.
+    frozen_bytes = frozen.read_bytes() + b"\n"
+    frozen.write_bytes(frozen_bytes)
+    prompt_hash = hashlib.sha256(frozen_bytes).hexdigest()
+    fake = scratch / "seat.py"
+    fake.write_text(
+        "import sys\nfrom pathlib import Path\n"
+        f"assert Path(sys.argv[4]).read_bytes() == {frozen_bytes!r}\n"
+        f"Path(sys.argv[6]).write_text({_synthetic_draft_yaml()!r}, encoding='utf-8')\n",
+        encoding="utf-8",
+    )
+    inputs = writer_inputs(
+        {key: hashlib.sha256(paths[name].read_bytes()).hexdigest() for key, name in _INPUT_FILES.items()},
+        style_card_info("a1")[2], prompt_hash,
+    )
+    base_id = writer_task_id("a1", "synthetic-mod", 1, 1, None, inputs)
+    for seat, model in (("codex", "gpt-6.2-sol"), ("agy", "gemini-4-neon-high")):
+        output = scratch / seat
+        assert main([
+            "write", *lesson_args, "--writer", seat, "--model", model, "--task-namespace", seat,
+            "--output-dir", str(output), "--prompt-file", str(frozen), "--fake-seat", str(fake),
+        ]) == 0
+        meta = yaml.safe_load((output / "lesson-1.writer.yaml").read_text())
+        assert meta["model"] == model
+        assert meta["task_id"] == f"canary-{seat}.{base_id}"
+        assert meta["prompt_sha256"] == prompt_hash
+        assert (output / "lesson-1.prompt.md").read_bytes() == frozen_bytes
+        assert (output / "lesson-1.prompt.sha256").read_text().strip() == prompt_hash
+        assert lock.check(output / "lesson-1.draft.yaml")
+        assert (output / f"{meta['task_id']}.result").is_file()
+    assert {path.name: path.read_bytes() for path in canonical_state.iterdir()} == before
+    assert not (repo / "batch_state").exists()
+
+
+def test_cli_build_canary_does_not_write_into_canonical_lesson_state(tmp_path, monkeypatch, capsys):
+    repo = tmp_path / "repo"
+    paths = _build_synthetic_tree(repo)
+    scratch = tmp_path / "draft"
+    scratch.mkdir()
+    monkeypatch.setenv("LU_TASK_SCRATCH", str(scratch))
+    canonical = paths["state_dir"] / "synthetic-mod"
+    before = {path.name: path.read_bytes() for path in canonical.iterdir()}
+    args = ["a1", "synthetic-mod", "--lesson", "1", "--repo-root", str(repo)]
+    assert main(["render-prompt", *args, "-o", str(scratch / "lesson-1.prompt.md")]) == 0
+    # A well-formed YAML file with the wrong draft schema reaches check 1.
+    lock.write(scratch / "lesson-1.draft.yaml", b"status: invalid\n")
+    capsys.readouterr()
+
+    assert main(["build", *args, "--output-dir", str(scratch)]) == 1
+    report = json.loads(capsys.readouterr().out)
+    assert report["checks"][0]["check"] == 1
+    assert report["checks"][0]["status"] == "failed"
+    assert lock.check(scratch / "lesson-1.gates.yaml")
+    assert lock.check(scratch / "lesson-1.regeneration.yaml")
+    assert {path.name: path.read_bytes() for path in canonical.iterdir()} == before
+    assert not (repo / "site").exists()
 
 
 @pytest.mark.parametrize("module_first", [True, False])

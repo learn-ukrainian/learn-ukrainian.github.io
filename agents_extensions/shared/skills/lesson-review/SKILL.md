@@ -21,6 +21,7 @@ reviewer judges; this skill decides only the order of the commands and when a re
 | Target | Use |
 | --- | --- |
 | A built fresh-build lesson (`curriculum/l2-uk-en/evidence/<level>/_state/<slug>/lesson-<n>.*`), first review, recap included | this skill |
+| A fresh-build writer canary before review | Use `scripts.build.fresh.cli` and the help for `render-prompt`, `write` and `build` to freeze the prompt, write with a model pin and score each draft in scratch. |
 | A re-review of a lesson after REVISE | not yet supported (#13465); see step 1 |
 | A v1 CORE module (`curriculum/l2-uk-en/<track>/…`, `plans/<track>/<slug>.yaml`) | `content-review` |
 | A seminar module (FOLK, HIST, BIO, ISTORIO, LIT, OES, RUTH) | `seminar-content-review` |

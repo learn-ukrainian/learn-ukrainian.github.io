@@ -1365,13 +1365,14 @@ def check_7_deterministic(
     return _pass(7, {"tokens": len(stream.tokens), "open_questions": len(stream.open_tokens())})
 
 
-def dispatch_questions(batch: dict[str, Any], seat: str, *, repo_root: Path) -> dict[str, Any]:
+def dispatch_questions(
+    batch: dict[str, Any], seat: str, *, repo_root: Path, prompt_dir: Path | None = None
+) -> dict[str, Any]:
     """Dispatch a bounded language-seat question batch, await, and parse answers."""
     agent, separator, model = seat.partition(":")
     if not separator or not agent or not model:
         raise ValueError("question seat must be agent:model")
-    state = repo_root / "batch_state" / "tasks"
-    state.mkdir(parents=True, exist_ok=True)
+    state = prompt_dir or repo_root / "batch_state" / "tasks"
     task_id = (
         f"questions-{batch['lesson']['level']}-{batch['lesson']['slug']}-{batch['lesson']['n']}-{uuid.uuid4().hex[:8]}"
     )
@@ -1506,6 +1507,7 @@ def run_lesson(
     inventory_gate: Callable[..., Any] = check_lesson,
     observed_writer: Callable[..., Any] = write_observed,
     render_check: Callable[..., Any] = check_11_render,
+    publish_manifest: bool = True,
 ) -> dict[str, Any]:
     """Stop at the first failed check; write a schema-valid gate report each run."""
     from scripts.curriculum.evidence.sources import Sources
@@ -1660,16 +1662,22 @@ def run_lesson(
         if batch["questions"] and (question_seat.count(":") != 1 or not all(question_seat.split(":"))):
             return finish(failure(8, "question_seat_invalid", "driver"))
         try:
-            if batch["questions"]:
+            if batch["questions"] and question_seat:
                 # Resolution rows already have their identities in the stream.
                 # Release our pinned snapshot during the slow provider call;
                 # the receipt gate opens a fresh snapshot lazily through _db().
                 # Injected sessions belong to their caller and stay untouched.
                 if owns_sources:
                     sources.close()
-                answer_doc = (question_dispatch or (lambda b, s: dispatch_questions(b, s, repo_root=repo_root)))(
-                    batch, question_seat
-                )
+                if question_dispatch is not None:
+                    answer_doc = question_dispatch(batch, question_seat)
+                else:
+                    answer_doc = dispatch_questions(
+                        batch,
+                        question_seat,
+                        repo_root=repo_root,
+                        prompt_dir=None if publish_manifest else state_dir,
+                    )
                 selections = receipts.apply_answers(batch, answer_doc, question_seat.replace(":", "@"))
                 if len(selections) != len(batch["questions"]):
                     raise ResolverError(
@@ -1841,6 +1849,8 @@ def run_lesson(
         return finish(row)
     rows.append(_pass(11, {"verify_shippable": rendered_check.artifacts.get("verify_shippable", {})}))
     gate = finish()
+    if not publish_manifest:
+        return gate
     try:
         manifest, digest = write_manifest(
             level,

@@ -41,6 +41,7 @@ from scripts.build.fresh.draft_schema import (
     DraftValidationError,
     validate_draft,
 )
+from scripts.build.fresh.path_guard import SLUG_RE
 from scripts.build.fresh.preflight import PreflightResult
 from scripts.build.fresh.regeneration import (
     HARNESS_EXHAUSTED,
@@ -266,6 +267,7 @@ def dispatch_writer(
     schemas_dir: Path | None = None,
     model: str | None = None,
     effort: str | None = None,
+    task_namespace: str | None = None,
     inputs: Mapping[str, str],
     _on_dispatch: Callable[[], None] | None = None,
 ) -> dict[str, Any]:
@@ -296,6 +298,14 @@ def dispatch_writer(
     if inputs["prompt_sha256"] != prompt_sha256:
         raise ValueError("Writer inputs snapshot does not match prompt_sha256.")
     task_id = writer_task_id(level, slug, lesson_n, attempt, effort, inputs)
+    if task_namespace is not None:
+        if not SLUG_RE.fullmatch(task_namespace) or len(task_namespace) > 32:
+            raise ValueError("invalid_task_namespace: use 1–32 lowercase letters, digits or single hyphens")
+        if not model:
+            raise ValueError("canary_model_required: a canary writer requires an explicit model")
+        task_id = f"canary-{task_namespace}.{task_id}"
+        if len(task_id) > 128:
+            raise ValueError("canary_task_id_too_long: shorten the task namespace")
     del_script = delegate_script or (root / "scripts/dispatch.py")
 
     output_dir = Path(output_dir)
@@ -308,7 +318,7 @@ def dispatch_writer(
     # series that bounds its regeneration budget. Seal the augmented prompt
     # separately, and key its task by those exact bytes to prevent stale reuse.
     base_prompt_sha256 = prompt_sha256
-    if attempt > 1:
+    if attempt > 1 and task_namespace is None:
         ledger = load_ledger(output_dir / f"lesson-{lesson_n}.regeneration.yaml", slug, lesson_n, dict(inputs))
         feedback = [{key: row[key] for key in ("failed_check", "code", "reason")} for row in ledger["attempts"]]
         if feedback:
@@ -329,7 +339,8 @@ def dispatch_writer(
 
     # 1. Execute task (either through fake seat or real dispatch.py)
     if fake_seat is not None:
-        result_file = root / f"batch_state/tasks/{task_id}.result"
+        result_dir = output_dir if task_namespace is not None else root / "batch_state/tasks"
+        result_file = result_dir / f"{task_id}.result"
         result_file.parent.mkdir(parents=True, exist_ok=True)
         if _on_dispatch is not None:
             _on_dispatch()
@@ -471,6 +482,8 @@ def dispatch_writer(
         result_file = Path(result_path_str)
 
     seat_model = wait_state.get("resolved_model") or wait_state.get("model") or seat_model
+    if task_namespace is not None and seat_model != model:
+        raise WriterHarnessError("Canary writer returned a different or unverified model")
     seat_effort = wait_state.get("resolved_effort") or wait_state.get("effort")
     if not isinstance(seat_effort, str) or not seat_effort.strip():
         seat_effort = "unknown"

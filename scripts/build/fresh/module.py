@@ -33,6 +33,7 @@ from scripts.build.fresh.prompt import (
     grammar_points,
     render_lesson_prompt,
     render_recap_prompt,
+    style_card_info,
 )
 from scripts.build.fresh.regeneration import (
     HARNESS_EXHAUSTED,
@@ -91,6 +92,57 @@ def _stop(n: int, reason: str, *, check: int = 0, layer: str = "driver") -> dict
         "terminal_layer": None,
         "layer": layer,
     }
+
+
+def check_draft(
+    level: str,
+    slug: str,
+    n: int,
+    *,
+    repo_root: Path,
+    state_dir: Path,
+    site_dir: Path,
+    question_seat: str | None,
+) -> dict[str, Any]:
+    """Run the lesson checks on a saved canary draft through the render gate."""
+    from scripts.build.fresh.cli import _compute_input_hashes, _load_lesson_data
+
+    plan, _, pack, words, paths = _load_lesson_data(level, slug, n, repo_root=repo_root)
+    plans_dir, evidence_dir = paths["plan"].parent, paths["words"].parent
+    learner = planned_state(
+        level,
+        plan.get("arc_ref", {}).get("position", 1),
+        n,
+        allow_missing_prior=True,
+        plans_dir=plans_dir,
+        evidence_dir=evidence_dir,
+    )
+    expected = _compute_input_hashes(paths, n, learner)
+    cards_dir = repo_root / "docs/style-cards"
+    expected["style_card_sha256"] = style_card_info(level, cards_dir=cards_dir if cards_dir.is_dir() else None)[2]
+    prompt = state_dir / f"lesson-{n}.prompt.md"
+    expected["prompt_sha256"] = hashlib.sha256(prompt.read_bytes()).hexdigest()
+    if prompt.with_suffix(".sha256").read_text(encoding="ascii").strip() != expected["prompt_sha256"]:
+        raise ValueError("canary_prompt_hash_mismatch: saved prompt differs from its sidecar")
+    draft_path = state_dir / f"lesson-{n}.draft.yaml"
+    lock.require(draft_path)
+    return run_lesson(
+        level,
+        slug,
+        n,
+        draft=yaml.safe_load(draft_path.read_text(encoding="utf-8")),
+        plan=plan,
+        pack=pack,
+        words=words,
+        state_dir=state_dir,
+        site_dir=site_dir,
+        repo_root=repo_root,
+        plans_dir=plans_dir,
+        evidence_dir=evidence_dir,
+        question_seat=question_seat,
+        expected_inputs=expected,
+        publish_manifest=False,
+    )
 
 
 def build_module(
