@@ -1,0 +1,146 @@
+activities:
+- groups:
+  - label: Family and pets (review)
+    phrases:
+    - context: My dad
+      phrase: мій тато
+    - context: My cat
+      emoji: 🐱
+      phrase: мій кіт
+    - context: My mom
+      phrase: моя мама
+    - context: My sister
+      phrase: моя сестра
+    - context: Your child
+      phrase: твоя дитина
+  - label: Room items (same owner, changing item)
+    phrases:
+    - context: A table — belongs to me
+      phrase: мій стіл
+    - context: A lamp — belongs to me
+      emoji: 💡
+      phrase: моя лампа
+    - context: A bed — belongs to me
+      emoji: 🛏️
+      phrase: моє ліжко
+    - context: A phone — belongs to me
+      emoji: 📱
+      phrase: мій телефон
+    - context: A book with a general cover — belongs to me
+      emoji: 📖
+      phrase: моя книжка
+    - context: A window — belongs to me
+      emoji: 🪟
+      phrase: моє вікно
+  - label: Room items (same item, changing owner)
+    phrases:
+    - context: A table — belongs to you
+      phrase: твій стіл
+    - context: A lamp — belongs to you
+      emoji: 💡
+      phrase: твоя лампа
+    - context: A bed — belongs to you
+      emoji: 🛏️
+      phrase: твоє ліжко
+    - context: A phone — belongs to you
+      emoji: 📱
+      phrase: твій телефон
+    - context: A book with a general cover — belongs to you
+      emoji: 📖
+      phrase: твоя книжка
+    - context: A window — belongs to you
+      emoji: 🪟
+      phrase: твоє вікно
+  - label: Study items (textbook, book, and paper)
+    phrases:
+    - context: A course textbook with a numbered course cover — belongs to me
+      emoji: 📘
+      phrase: мій підручник
+    - context: A course textbook with a numbered course cover — belongs to you
+      emoji: 📘
+      phrase: твій підручник
+    - context: A general book with a plain hardcover — belongs to me
+      emoji: 📕
+      phrase: моя книга
+    - context: A general book with a plain hardcover — belongs to you
+      emoji: 📕
+      phrase: твоя книга
+    - context: A stack of paper — belongs to me
+      emoji: 📄
+      phrase: мій папір
+    - context: A stack of paper — belongs to you
+      emoji: 📄
+      phrase: твій папір
+  id: a1
+  instruction: Start from the familiar family and pet labels, then move to the room and study items. Choose a label, say it
+    aloud, and change one feature at a time (either the item or the owner).
+consolidation:
+  activities: []
+draft_schema: 1
+gaps:
+- detail: Activity a2 binds a closed options pool of two-word possessive phrases such as {{uk:мій стіл}} and {{uk:моя лампа}}
+    that have no single-word store form for A1 quiz kind form or vocabulary while single-word possessive forms are outside
+    that closed pool, and the plan also places a2 and a3 in both step s2 practice and consolidation against the single-placement
+    rule.
+  need: word_form
+  step: s2
+- detail: Activity a2 cannot use A1 quiz kind comprehension or listening because no dialogue is planned, neither T-701 nor
+    T-702 hosts ownership items for the target household and classroom nouns, and V-702 declares no modeled words.
+  need: quote
+  step: s2
+inputs:
+  learner_state_sha256: 0bdc52f5608eedb9d3818c2efc1328aa3f6c28ee377042e8be539dab78787930
+  lesson_lock_entry_sha256: 5e6e57ee36b88e179069ced4d747dccddf5293c639bed0f4487394358a6e599e
+  pack_lock: 7725676a7bddfad0d9da6a1fc42b9c7f5274f1b32bb9fc345b800ebd0fe06f47
+  plan_sha256: c0b9d8b4b1b21bb71a13f75dffb80c244b36b5baabd02b8a9adb988ca490aa92
+  style_card_sha256: ab80a17062fdd798da5ae913610458fba4c422cbd77602796516a11d22bbe25a
+  words_lock: d918d3155c15d290e57204b5c6a80c3b575d8f3a55a538c176e213f6d39615e4
+lesson:
+  module: a1/things-have-gender
+  n: 2
+status: evidence_gap
+steps:
+- blocks:
+  - kind: video
+    lead_in: Watch the full video with sound and picture first, and say the familiar family and pet labels aloud before studying
+      the full pattern in print.
+    ref: V-702
+  - explains:
+    - T-701
+    - T-702
+    - S-701
+    kind: prose
+    text: 'You already used familiar family and pet labels such as {{uk:мій тато}}, {{uk:мій кіт}}, {{uk:моя мама}}, {{uk:моя
+      сестра}}, and {{uk:твоя дитина}}. Notice {{uk:дитина}}: it is a feminine singular noun regardless of who the child is,
+      showing that grammatical gender belongs to the noun itself rather than to the person or object. Two choices build every
+      singular ownership label: who owns the item selects the possessive family ({{uk:мій}} for {{uk:я}}, {{uk:твій}} for
+      {{uk:ти}}), and the grammatical gender of the singular noun selects the exact form ({{uk:мій}} and {{uk:твій}} with
+      masculine {{uk:він}} nouns, {{uk:моя}} and {{uk:твоя}} with feminine {{uk:вона}} nouns, and {{uk:моє}} and {{uk:твоє}}
+      with neuter {{uk:воно}} nouns). Grammatical gender applies to singular nouns, so keep every label in this lesson singular.'
+  - kind: quote
+    ref: T-702
+  - explains:
+    - T-701
+    - T-702
+    - S-701
+    kind: prose
+    text: 'Start with three room items and picture each object before saying its full label: {{gloss:W-225}} is masculine
+      singular, {{gloss:W-224}} is feminine singular, and {{gloss:W-248}} is neuter singular. Keep the owner fixed as {{uk:я}}
+      while changing the noun to hear the possessive change with gender: {{uk:мій стіл}}, {{uk:моя лампа}}, {{uk:моє ліжко}}.
+      Then keep each noun fixed while changing the owner between {{uk:я}} and {{uk:ти}}: {{uk:мій стіл}} and {{uk:твій стіл}},
+      {{uk:моя лампа}} and {{uk:твоя лампа}}, {{uk:моє ліжко}} and {{uk:твоє ліжко}}.'
+  - explains:
+    - T-701
+    - T-702
+    kind: prose
+    text: 'Next, picture three study items before building their possessive labels: {{gloss:W-252}} (masculine singular, with
+      a recognisable course cover), {{gloss:W-241}} (feminine singular, with a different cover), and {{gloss:W-249}} (masculine
+      singular, a stack of paper). Both {{uk:книга}} and {{uk:книжка}} mean a general book and are feminine singular nouns,
+      whereas {{uk:підручник}} is a course textbook and is a masculine singular noun. Put them together with both owners as
+      {{uk:мій підручник}} and {{uk:твій підручник}}, {{uk:моя книга}} and {{uk:твоя книга}}, and {{uk:мій папір}} and {{uk:твій
+      папір}}, alongside familiar {{uk:телефон}}, {{uk:книжка}}, and {{uk:вікно}}.'
+  - kind: activity
+    ref: a1
+  id: s1
+- blocks: []
+  id: s2

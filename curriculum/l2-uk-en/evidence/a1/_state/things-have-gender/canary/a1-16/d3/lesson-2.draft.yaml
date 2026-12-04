@@ -1,0 +1,108 @@
+activities:
+- groups:
+  - label: Familiar family and pet labels
+    phrases:
+    - phrase: мій тато
+    - phrase: мій кіт
+    - phrase: моя мама
+    - phrase: моя сестра
+    - phrase: твоя дитина
+  - label: Name each object
+    phrases:
+    - emoji: ┌────┐
+      phrase: '{{gloss:W-225}}'
+    - emoji: 💡
+      phrase: '{{gloss:W-224}}'
+    - emoji: 🛏
+      phrase: '{{gloss:W-248}}'
+    - context: Blue course cover
+      emoji: 📘
+      phrase: '{{gloss:W-252}}'
+    - context: Orange book cover
+      emoji: 📙
+      phrase: '{{gloss:W-241}}'
+    - context: A stack of blank sheets
+      emoji: 📄📄📄
+      phrase: '{{gloss:W-249}}'
+  - label: Two book words and the course book
+    phrases:
+    - phrase: '{{uk:книга}} and {{uk:книжка}} both mean “book” and are both feminine singular nouns, while {{uk:підручник}}
+        names a course textbook.'
+  - label: My labels
+    phrases:
+    - phrase: мій стіл
+    - phrase: моя лампа
+    - phrase: моє ліжко
+    - phrase: мій підручник
+    - phrase: моя книга
+    - phrase: мій папір
+  - label: Your labels
+    phrases:
+    - phrase: твій стіл
+    - phrase: твоя лампа
+    - phrase: твоє ліжко
+    - phrase: твій підручник
+    - phrase: твоя книга
+    - phrase: твій папір
+  - label: Try the same switch with familiar objects
+    phrases:
+    - phrase: моя книжка
+    - phrase: твоя книжка
+    - phrase: мій телефон
+    - phrase: твій телефон
+    - phrase: моє вікно
+    - phrase: твоє вікно
+  id: a1
+  instruction: Say a family or pet label from memory, then check it against the first group. Point to each object illustration
+    and say its noun on its own. Next, say the complete labels for the table, lamp and bed with one owner. Go back through
+    the same three pictures and switch the owner while keeping each noun. Finish with the course textbook, the book and the
+    stack of paper. Choose an owner for each and say the label before checking the print.
+consolidation:
+  activities:
+  - a2
+  - a3
+draft_schema: 1
+gaps:
+- detail: Activity a2 requires complete two-word labels, but the A1 form-choice gate binds each option to one word record
+    and finds zero of the 36 allowed labels as store forms. The quiz needs a way to bind the possessive and noun separately
+    while displaying the complete label.
+  need: word_form
+  step: s2
+inputs:
+  learner_state_sha256: 0bdc52f5608eedb9d3818c2efc1328aa3f6c28ee377042e8be539dab78787930
+  lesson_lock_entry_sha256: 5e6e57ee36b88e179069ced4d747dccddf5293c639bed0f4487394358a6e599e
+  pack_lock: 7725676a7bddfad0d9da6a1fc42b9c7f5274f1b32bb9fc345b800ebd0fe06f47
+  plan_sha256: c0b9d8b4b1b21bb71a13f75dffb80c244b36b5baabd02b8a9adb988ca490aa92
+  style_card_sha256: ab80a17062fdd798da5ae913610458fba4c422cbd77602796516a11d22bbe25a
+  words_lock: d918d3155c15d290e57204b5c6a80c3b575d8f3a55a538c176e213f6d39615e4
+lesson:
+  module: a1/things-have-gender
+  n: 2
+status: evidence_gap
+steps:
+- blocks:
+  - kind: video
+    lead_in: Watch the whole video with sound and picture. When you finish, say a family or pet label you remember from the
+      earlier lesson.
+    ref: V-702
+  - explains:
+    - T-701
+    - T-702
+    kind: prose
+    text: Recall how {{uk:мій тато}} and {{uk:мій кіт}} start alike, and how {{uk:моя мама}} and {{uk:моя сестра}} share a
+      different start. In {{uk:твоя дитина}}, the noun {{uk:дитина}} is grammatically feminine for any child it describes.
+      The gender belongs to the noun.
+  - explains:
+    - T-701
+    - T-702
+    - S-701
+    kind: prose
+    text: For a label with one noun, make two choices. First decide whose it is. Use the {{uk:мій}} set for your own things
+      and the {{uk:твій}} set for the things of the person you are speaking to. Within that set, use the form that fits the
+      noun. Recall the three kinds from the last lesson. A masculine noun goes with the {{uk:він}} group, a feminine noun
+      with the {{uk:вона}} group, and a neuter noun with the {{uk:воно}} group. Each owner has one label form for each group.
+  - kind: activity
+    ref: a1
+  id: s1
+- blocks: []
+  id: s2

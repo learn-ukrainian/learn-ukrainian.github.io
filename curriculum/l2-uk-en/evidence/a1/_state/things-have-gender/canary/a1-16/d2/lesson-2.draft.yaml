@@ -1,0 +1,397 @@
+activities:
+- groups:
+  - label: Masculine singular (my / your)
+    phrases:
+    - context: my dad (familiar family word)
+      phrase: мій тато
+    - context: your dad (change owner)
+      phrase: твій тато
+    - context: my cat (familiar pet word)
+      emoji: 🐱
+      phrase: мій кіт
+    - context: your cat (change owner)
+      emoji: 🐱
+      phrase: твій кіт
+    - context: my table
+      phrase: мій стіл
+    - context: your table
+      phrase: твій стіл
+    - context: my phone
+      emoji: 📱
+      phrase: мій телефон
+    - context: your phone
+      emoji: 📱
+      phrase: твій телефон
+    - context: my course textbook (blue course cover)
+      emoji: 📘
+      phrase: мій підручник
+    - context: your course textbook (blue course cover)
+      emoji: 📘
+      phrase: твій підручник
+    - context: my paper (stack of sheets)
+      emoji: 📄
+      phrase: мій папір
+    - context: your paper (stack of sheets)
+      emoji: 📄
+      phrase: твій папір
+  - label: Feminine singular (my / your)
+    phrases:
+    - context: my mom (familiar family word)
+      phrase: моя мама
+    - context: your mom (change owner)
+      phrase: твоя мама
+    - context: my sister (familiar family word)
+      phrase: моя сестра
+    - context: your sister (change owner)
+      phrase: твоя сестра
+    - context: my child (familiar family word)
+      phrase: моя дитина
+    - context: your child (change owner)
+      phrase: твоя дитина
+    - context: my lamp
+      emoji: 💡
+      phrase: моя лампа
+    - context: your lamp
+      emoji: 💡
+      phrase: твоя лампа
+    - context: my book (from lesson 1)
+      emoji: 📕
+      phrase: моя книжка
+    - context: your book (from lesson 1)
+      emoji: 📕
+      phrase: твоя книжка
+    - context: my book (general cover)
+      emoji: 📕
+      phrase: моя книга
+    - context: your book (general cover)
+      emoji: 📕
+      phrase: твоя книга
+  - label: Neuter singular (my / your)
+    phrases:
+    - context: my bed
+      emoji: 🛏
+      phrase: моє ліжко
+    - context: your bed
+      emoji: 🛏
+      phrase: твоє ліжко
+    - context: my window
+      emoji: 🪟
+      phrase: моє вікно
+    - context: your window
+      emoji: 🪟
+      phrase: твоє вікно
+  id: a1
+  instruction: 'Choose a singular label from each group, say it aloud, and then change one feature at a time: switch the owner
+    while keeping the noun, or switch the noun while keeping the owner.'
+- id: a2
+  instruction: Choose the complete label that fits the item and its stated owner.
+  items:
+  - correct: 1
+    explanation: Because the table belongs to you ('my') and {{uk:стіл}} belongs to the {{uk:він}} group, the complete label
+      is {{uk:мій стіл}}.
+    kind: form
+    option_records:
+    - W-010
+    - W-010
+    - W-010
+    - W-011
+    option_why:
+    - '{{uk:моя}} goes with words in the {{uk:вона}} group like {{uk:лампа}}, not with {{uk:стіл}}.'
+    - '{{uk:стіл}} belongs to the {{uk:він}} group, so with ''my'' it takes {{uk:мій}}: {{uk:мій стіл}}.'
+    - '{{uk:моє}} goes with words in the {{uk:воно}} group like {{uk:ліжко}}, not with {{uk:стіл}}.'
+    - '{{uk:твій}} means ''your'', not ''my'', even though it matches the {{uk:він}} group of {{uk:стіл}}.'
+    options:
+    - моя стіл
+    - мій стіл
+    - моє стіл
+    - твій стіл
+    prompt: You point to a table that belongs to you. Which complete Ukrainian label fits?
+    requires:
+      Case: Nom
+      Gender: Masc
+      Number: Sing
+    tests_feature: Gender
+  - correct: 2
+    explanation: Because the lamp belongs to your friend ('your') and {{uk:лампа}} belongs to the {{uk:вона}} group, the complete
+      label is {{uk:твоя лампа}}.
+    kind: form
+    option_records:
+    - W-011
+    - W-011
+    - W-011
+    - W-010
+    option_why:
+    - '{{uk:твій}} goes with words in the {{uk:він}} group like {{uk:стіл}}, not with {{uk:лампа}}.'
+    - '{{uk:твоє}} goes with words in the {{uk:воно}} group like {{uk:ліжко}}, not with {{uk:лампа}}.'
+    - '{{uk:лампа}} belongs to the {{uk:вона}} group, so with ''your'' it takes {{uk:твоя}}: {{uk:твоя лампа}}.'
+    - '{{uk:моя}} means ''my'', not ''your'', even though it matches the {{uk:вона}} group of {{uk:лампа}}.'
+    options:
+    - твій лампа
+    - твоє лампа
+    - твоя лампа
+    - моя лампа
+    prompt: You point to a lamp that belongs to your friend (talking to them as {{uk:ти}}). Which complete Ukrainian label
+      fits?
+    requires:
+      Case: Nom
+      Gender: Fem
+      Number: Sing
+    tests_feature: Gender
+  - correct: 0
+    explanation: Because the bed belongs to you ('my') and {{uk:ліжко}} belongs to the {{uk:воно}} group, the complete label
+      is {{uk:моє ліжко}}.
+    kind: form
+    option_records:
+    - W-010
+    - W-010
+    - W-010
+    - W-011
+    option_why:
+    - '{{uk:ліжко}} belongs to the {{uk:воно}} group, so with ''my'' it takes {{uk:моє}}: {{uk:моє ліжко}}.'
+    - '{{uk:мій}} goes with words in the {{uk:він}} group like {{uk:стіл}}, not with {{uk:ліжко}}.'
+    - '{{uk:моя}} goes with words in the {{uk:вона}} group like {{uk:лампа}}, not with {{uk:ліжко}}.'
+    - '{{uk:твоє}} means ''your'', not ''my'', even though it matches the {{uk:воно}} group of {{uk:ліжко}}.'
+    options:
+    - моє ліжко
+    - мій ліжко
+    - моя ліжко
+    - твоє ліжко
+    prompt: You show a guest the bed that belongs to you. Which complete Ukrainian label fits?
+    requires:
+      Case: Nom
+      Gender: Neut
+      Number: Sing
+    tests_feature: Gender
+  - correct: 3
+    explanation: Because the book belongs to you ('my') and {{uk:книжка}} belongs to the {{uk:вона}} group, the complete label
+      is {{uk:моя книжка}}.
+    kind: form
+    option_records:
+    - W-010
+    - W-010
+    - W-011
+    - W-010
+    option_why:
+    - '{{uk:мій}} goes with words in the {{uk:він}} group like {{uk:телефон}}, not with {{uk:книжка}}.'
+    - '{{uk:моє}} goes with words in the {{uk:воно}} group like {{uk:вікно}}, not with {{uk:книжка}}.'
+    - '{{uk:твоя}} means ''your'', not ''my'', even though it matches the {{uk:вона}} group of {{uk:книжка}}.'
+    - '{{uk:книжка}} belongs to the {{uk:вона}} group, so with ''my'' it takes {{uk:моя}}: {{uk:моя книжка}}.'
+    options:
+    - мій книжка
+    - моє книжка
+    - твоя книжка
+    - моя книжка
+    prompt: You pick up a book that belongs to you. Which complete Ukrainian label fits?
+    requires:
+      Case: Nom
+      Gender: Fem
+      Number: Sing
+    tests_feature: Gender
+  - correct: 1
+    explanation: Because the phone belongs to your friend ('your') and {{uk:телефон}} belongs to the {{uk:він}} group, the
+      complete label is {{uk:твій телефон}}.
+    kind: form
+    option_records:
+    - W-011
+    - W-011
+    - W-011
+    - W-010
+    option_why:
+    - '{{uk:твоя}} goes with words in the {{uk:вона}} group like {{uk:книжка}}, not with {{uk:телефон}}.'
+    - '{{uk:телефон}} belongs to the {{uk:він}} group, so with ''your'' it takes {{uk:твій}}: {{uk:твій телефон}}.'
+    - '{{uk:твоє}} goes with words in the {{uk:воно}} group like {{uk:вікно}}, not with {{uk:телефон}}.'
+    - '{{uk:мій}} means ''my'', not ''your'', even though it matches the {{uk:він}} group of {{uk:телефон}}.'
+    options:
+    - твоя телефон
+    - твій телефон
+    - твоє телефон
+    - мій телефон
+    prompt: You hand back a phone that belongs to your friend (talking to them as {{uk:ти}}). Which complete Ukrainian label
+      fits?
+    requires:
+      Case: Nom
+      Gender: Masc
+      Number: Sing
+    tests_feature: Gender
+  - correct: 2
+    explanation: Because the window is on your friend's side ('your') and {{uk:вікно}} belongs to the {{uk:воно}} group, the
+      complete label is {{uk:твоє вікно}}.
+    kind: form
+    option_records:
+    - W-011
+    - W-011
+    - W-011
+    - W-010
+    option_why:
+    - '{{uk:твій}} goes with words in the {{uk:він}} group like {{uk:телефон}}, not with {{uk:вікно}}.'
+    - '{{uk:твоя}} goes with words in the {{uk:вона}} group like {{uk:книжка}}, not with {{uk:вікно}}.'
+    - '{{uk:вікно}} belongs to the {{uk:воно}} group, so with ''your'' it takes {{uk:твоє}}: {{uk:твоє вікно}}.'
+    - '{{uk:моє}} means ''my'', not ''your'', even though it matches the {{uk:воно}} group of {{uk:вікно}}.'
+    options:
+    - твій вікно
+    - твоя вікно
+    - твоє вікно
+    - моє вікно
+    prompt: You point to the window on your friend's side of the room (talking to them as {{uk:ти}}). Which complete Ukrainian
+      label fits?
+    requires:
+      Case: Nom
+      Gender: Neut
+      Number: Sing
+    tests_feature: Gender
+- id: a3
+  instruction: Match each owner-and-picture cue to the complete Ukrainian label. Notice that each item appears twice with
+    different owners, so check both the owner and the item group.
+  left_role: question
+  pairs:
+  - left: My course textbook (📘 blue course cover)
+    left_record: W-010
+    right: мій підручник
+    right_record: W-252
+    why: The owner is 'my' and {{uk:підручник}} belongs to the {{uk:він}} group, so the label is {{uk:мій підручник}}.
+  - left: Your course textbook (📘 blue course cover)
+    left_record: W-011
+    right: твій підручник
+    right_record: W-252
+    why: 'Switching the owner to ''your'' chooses {{uk:твій}}, while {{uk:підручник}} stays in the {{uk:він}} group: {{uk:твій
+      підручник}}.'
+  - left: My book (📕 red general cover)
+    left_record: W-010
+    right: моя книга
+    right_record: W-241
+    why: The owner is 'my' and {{uk:книга}} belongs to the {{uk:вона}} group, so the label is {{uk:моя книга}}.
+  - left: Your book (📕 red general cover)
+    left_record: W-011
+    right: твоя книга
+    right_record: W-241
+    why: 'Switching the owner to ''your'' chooses {{uk:твоя}}, while {{uk:книга}} stays in the {{uk:вона}} group: {{uk:твоя
+      книга}}.'
+  - left: My stack of paper (📄 white sheets)
+    left_record: W-010
+    right: мій папір
+    right_record: W-249
+    why: The owner is 'my' and {{uk:папір}} belongs to the {{uk:він}} group, so the label is {{uk:мій папір}}.
+  - left: Your stack of paper (📄 white sheets)
+    left_record: W-011
+    right: твій папір
+    right_record: W-249
+    why: 'Switching the owner to ''your'' chooses {{uk:твій}}, while {{uk:папір}} stays in the {{uk:він}} group: {{uk:твій
+      папір}}.'
+  - left: My bed (🛏 made-up bed)
+    left_record: W-010
+    right: моє ліжко
+    right_record: W-248
+    why: The owner is 'my' and {{uk:ліжко}} belongs to the {{uk:воно}} group, so the label is {{uk:моє ліжко}}.
+  - left: Your bed (🛏 made-up bed)
+    left_record: W-011
+    right: твоє ліжко
+    right_record: W-248
+    why: 'Switching the owner to ''your'' chooses {{uk:твоє}}, while {{uk:ліжко}} stays in the {{uk:воно}} group: {{uk:твоє
+      ліжко}}.'
+  right_role: answer
+consolidation:
+  activities:
+  - a2
+  - a3
+  lead_in: Complete both workbook exercises to practise choosing and matching singular labels across all three noun groups
+    and both owners.
+draft_schema: 1
+gaps: []
+inputs:
+  learner_state_sha256: 0bdc52f5608eedb9d3818c2efc1328aa3f6c28ee377042e8be539dab78787930
+  lesson_lock_entry_sha256: 5e6e57ee36b88e179069ced4d747dccddf5293c639bed0f4487394358a6e599e
+  pack_lock: 7725676a7bddfad0d9da6a1fc42b9c7f5274f1b32bb9fc345b800ebd0fe06f47
+  plan_sha256: c0b9d8b4b1b21bb71a13f75dffb80c244b36b5baabd02b8a9adb988ca490aa92
+  style_card_sha256: ab80a17062fdd798da5ae913610458fba4c422cbd77602796516a11d22bbe25a
+  words_lock: d918d3155c15d290e57204b5c6a80c3b575d8f3a55a538c176e213f6d39615e4
+lesson:
+  module: a1/things-have-gender
+  n: 2
+status: ok
+steps:
+- blocks:
+  - kind: video
+    lead_in: Watch the full video with sound and picture and repeat the familiar family expressions aloud before reading the
+      print patterns below.
+    ref: V-702
+  - explains:
+    - T-702
+    - T-701
+    - S-701
+    kind: prose
+    text: 'You already know familiar family and pet expressions: {{uk:мій тато}}, {{uk:мій кіт}}, {{uk:моя мама}}, {{uk:моя
+      сестра}}, and {{uk:твоя дитина}}. Notice {{uk:твоя дитина}}: the word {{uk:дитина}} is a feminine singular noun ({{uk:вона}})
+      for any child, which shows that grammatical gender belongs to the noun itself rather than to a person or object. Two
+      choices build every singular label. Changing the owner chooses the possessive family: {{uk:я}} pairs with {{uk:мій}},
+      {{uk:моя}}, {{uk:моє}} (my), and {{uk:ти}} pairs with {{uk:твій}}, {{uk:твоя}}, {{uk:твоє}} (your). Changing the singular
+      noun chooses its gender form: {{uk:він}} (masculine) takes {{uk:мій}} or {{uk:твій}}, {{uk:вона}} (feminine) takes {{uk:моя}}
+      or {{uk:твоя}}, and {{uk:воно}} (neuter) takes {{uk:моє}} or {{uk:твоє}}.'
+  - explains:
+    - T-702
+    - T-701
+    - S-701
+    kind: prose
+    text: 'Start with three room items and link each picture to its singular noun before adding an owner. Picture a four-legged
+      wooden table: {{gloss:W-225}} — {{uk:він}} (masculine). Picture a glowing desk lamp (💡): {{gloss:W-224}} — {{uk:вона}}
+      (feminine). Picture a made-up bed (🛏): {{gloss:W-248}} — {{uk:воно}} (neuter). First keep the owner fixed as {{uk:я}}
+      (my) while you change the noun, then keep each noun fixed while you switch the owner between {{uk:я}} (my) and {{uk:ти}}
+      (your).'
+  - en:
+    - my table (owner fixed, masculine noun)
+    - my lamp (owner fixed, feminine noun)
+    - my bed (owner fixed, neuter noun)
+    - your table (noun fixed, owner changes)
+    - your lamp (noun fixed, owner changes)
+    - your bed (noun fixed, owner changes)
+    kind: bilingual
+    uk:
+    - мій стіл
+    - моя лампа
+    - моє ліжко
+    - твій стіл
+    - твоя лампа
+    - твоє ліжко
+  - explains:
+    - T-702
+    - T-701
+    - S-701
+    kind: prose
+    text: 'Next, link three study items to their pictures before building the full singular labels. Picture a blue course
+      cover marked for study (📘): {{gloss:W-252}} — {{uk:він}} (masculine). Picture a red general book cover (📕): {{gloss:W-241}}
+      — {{uk:вона}} (feminine). Picture a neat stack of white sheets (📄): {{gloss:W-249}} — {{uk:він}} (masculine). Both {{uk:книга}}
+      and {{uk:книжка}} from the previous lesson mean ''book'' and are feminine singular nouns, whereas {{uk:підручник}} is
+      a course textbook with a recognisable study cover distinct from a general book.'
+  - en:
+    - my textbook (course cover)
+    - your textbook (course cover)
+    - my book (general cover)
+    - your book (general cover)
+    - my paper (stack of sheets)
+    - your paper (stack of sheets)
+    kind: bilingual
+    uk:
+    - мій підручник
+    - твій підручник
+    - моя книга
+    - твоя книга
+    - мій папір
+    - твій папір
+  - kind: activity
+    ref: a1
+  id: s1
+  lead_in: You can already sort singular Ukrainian nouns into three groups; now use that skill to say which everyday items
+    belong to you or to someone else.
+- blocks:
+  - explains:
+    - T-702
+    - T-701
+    - S-701
+    - V-702
+    kind: prose
+    text: In the workbook exercises, say each singular label aloud before choosing or matching it, checking both the owner
+      ({{uk:я}} or {{uk:ти}}) and the noun group ({{uk:він}}, {{uk:вона}}, or {{uk:воно}}) across familiar items such as {{uk:стіл}},
+      {{uk:лампа}}, {{uk:ліжко}}, {{uk:підручник}}, {{uk:книга}}, {{uk:папір}}, {{uk:книжка}}, {{uk:телефон}}, and {{uk:вікно}}.
+  - kind: tip
+    text: Say each complete two-word label out loud as you check your answers so the sound and print stay linked.
+  id: s2
+  lead_in: Now put the full pattern to work in the workbook tasks below.

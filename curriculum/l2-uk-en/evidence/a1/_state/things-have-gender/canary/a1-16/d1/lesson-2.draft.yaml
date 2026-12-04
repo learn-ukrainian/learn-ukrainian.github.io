@@ -1,0 +1,118 @@
+activities:
+- groups:
+  - label: Family and pets
+    phrases:
+    - мій тато
+    - мій кіт
+    - моя мама
+    - моя сестра
+    - твоя дитина
+  - label: Room items you claim
+    phrases:
+    - мій стіл
+    - моя лампа
+    - моє ліжко
+  - label: Room items you label for the other person
+    phrases:
+    - твій стіл
+    - твоя лампа
+    - твоє ліжко
+  - label: Study materials
+    phrases:
+    - мій підручник
+    - твоя книга
+    - мій папір
+    - моя книжка
+  - label: Two more things to label
+    phrases:
+    - твій телефон
+    - моє вікно
+  id: a1
+  instruction: Start with a familiar label and say it aloud. For each new item, point to its picture and say the noun before
+    saying the whole label. First keep the owner and change the object. Then keep the object and change the owner. Try both
+    switches with the study materials.
+consolidation:
+  activities:
+  - a2
+  - a3
+draft_schema: 1
+gaps:
+- detail: All 36 options in the a2 closed pool are two-word labels, and the A1 form quiz requires each option to be a single
+    form from its bound word record.
+  need: word_form
+  step: s2
+- detail: The a3 answer needs separate noun and possessive record bindings for each complete label, and the match-up payload
+    has one word-record binding per side.
+  need: word_form
+  step: s2
+inputs:
+  learner_state_sha256: 0bdc52f5608eedb9d3818c2efc1328aa3f6c28ee377042e8be539dab78787930
+  lesson_lock_entry_sha256: 5e6e57ee36b88e179069ced4d747dccddf5293c639bed0f4487394358a6e599e
+  pack_lock: 7725676a7bddfad0d9da6a1fc42b9c7f5274f1b32bb9fc345b800ebd0fe06f47
+  plan_sha256: c0b9d8b4b1b21bb71a13f75dffb80c244b36b5baabd02b8a9adb988ca490aa92
+  style_card_sha256: ab80a17062fdd798da5ae913610458fba4c422cbd77602796516a11d22bbe25a
+  words_lock: d918d3155c15d290e57204b5c6a80c3b575d8f3a55a538c176e213f6d39615e4
+lesson:
+  module: a1/things-have-gender
+  n: 2
+status: evidence_gap
+steps:
+- blocks:
+  - kind: video
+    lead_in: Watch the whole video with the sound on. Pause when you recognize a family label and try saying it aloud before
+      looking at the print below.
+    ref: V-702
+  - explains:
+    - T-702
+    - T-701
+    - S-701
+    kind: prose
+    text: Say the familiar labels aloud again. Listen for the shared first word in {{uk:мій тато}} and {{uk:мій кіт}}, then
+      in {{uk:моя мама}} and {{uk:моя сестра}}. In {{uk:твоя дитина}}, the noun {{uk:дитина}} is feminine for any child. For
+      each singular label, choose the “my” or “your” set based on who the item belongs to. Then choose the form within that
+      set by the gender of the noun.
+  - explains:
+    - T-702
+    - T-701
+    - S-701
+    kind: prose
+    text: Look at the first three picture cues and say each noun on its own. Imagine all three things are yours as you say
+      each label in the first room group. Listen to the first word as you move from the table to the lamp to the bed. In the
+      next group, relabel the same table for the person you are talking to.
+  - explains:
+    - T-702
+    - T-701
+    kind: table
+    rows:
+    - - Room picture
+      - Say the noun
+    - - ┌━━━━┐
+      - '{{gloss:W-225}}'
+    - - 🛋 Lamp by the sofa
+      - '{{gloss:W-224}}'
+    - - 🛏
+      - '{{gloss:W-248}}'
+  - explains:
+    - T-702
+    - T-701
+    kind: prose
+    text: Next, look at the study materials and say each noun on its own before adding the owner. {{uk:книга}} and {{uk:книжка}}
+      both mean “book” and are feminine singular nouns, while {{uk:підручник}} is a textbook for a course.
+  - explains:
+    - T-702
+    - T-701
+    kind: table
+    rows:
+    - - Study picture
+      - Say the noun
+    - - 📘 Course cover
+      - '{{gloss:W-252}}'
+    - - 📕 Illustrated cover
+      - '{{gloss:W-241}}'
+    - - 📄 Stack of loose sheets
+      - '{{gloss:W-249}}'
+  - kind: activity
+    ref: a1
+  id: s1
+- blocks: []
+  id: s2

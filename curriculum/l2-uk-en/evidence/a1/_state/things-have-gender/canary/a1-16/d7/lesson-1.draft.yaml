@@ -1,0 +1,38 @@
+activities: []
+consolidation:
+  activities:
+  - a2
+draft_schema: 1
+gaps:
+- detail: The evidence pack supplies neither the book, phone and window picture for a1 nor the study-room picture with the
+    exact door label for a3.
+  need: example
+  step: s1
+- detail: V-701 supports general noun-gender listening, and a spoken model for W-231, W-255 and W-257 before their labels
+    appear in print is missing.
+  need: video
+  step: s1
+- detail: Activity a3 needs a comprehension host that prints only the selected T-704 door label, and the quote block prints
+    the entire excerpt.
+  need: quote
+  step: s1
+- detail: The workbook sort a2 requires the two picture sets with the six worked labels, and the evidence pack supplies the
+    word records alone.
+  need: example
+  step: s2
+inputs:
+  learner_state_sha256: 268a19ae091ebbe9f75ed2507d67f13d04525cff6926001b64b2068bca427b79
+  lesson_lock_entry_sha256: 48a6f4ddbf6efebbeaeaec92d7a12dc13eced0e6c089b84436455a9130a13f03
+  pack_lock: 7725676a7bddfad0d9da6a1fc42b9c7f5274f1b32bb9fc345b800ebd0fe06f47
+  plan_sha256: c0b9d8b4b1b21bb71a13f75dffb80c244b36b5baabd02b8a9adb988ca490aa92
+  style_card_sha256: ab80a17062fdd798da5ae913610458fba4c422cbd77602796516a11d22bbe25a
+  words_lock: d918d3155c15d290e57204b5c6a80c3b575d8f3a55a538c176e213f6d39615e4
+lesson:
+  module: a1/things-have-gender
+  n: 1
+status: evidence_gap
+steps:
+- blocks: []
+  id: s1
+- blocks: []
+  id: s2

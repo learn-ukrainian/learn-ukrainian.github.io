@@ -1,0 +1,192 @@
+activities:
+- id: a1
+  instruction: Match each of the three pictured noun labels to its gender-support pronoun, then say each matched noun aloud.
+  left_role: form
+  pairs:
+  - left: книжка
+    left_record: W-204
+    right: вона
+    right_record: W-004
+    why: The dictionary record marks {{uk:книжка}} as feminine, matching its final vowel clue, so it pairs with {{uk:вона}}.
+  - left: вікно
+    left_record: W-251
+    right: воно
+    right_record: W-005
+    why: The dictionary record marks {{uk:вікно}} as neuter, matching its final vowel clue, so it pairs with {{uk:воно}}.
+  - left: телефон
+    left_record: W-207
+    right: він
+    right_record: W-003
+    why: The dictionary record marks {{uk:телефон}} as masculine, matching its consonant ending clue, so it pairs with {{uk:він}}.
+  right_role: form
+- grouping_feature: Gender
+  groups:
+  - items:
+    - record: W-207
+      text: телефон
+      why: The dictionary record confirms that {{uk:телефон}} is masculine, matching its consonant ending clue and pairing
+        with {{uk:він}}.
+    - record: W-231
+      text: стілець
+      why: The dictionary record confirms that {{uk:стілець}} is masculine, ending in a consonant with a soft sign and pairing
+        with {{uk:він}}.
+    - record: W-255
+      text: зошит
+      why: The dictionary record confirms that {{uk:зошит}} is masculine, matching its consonant ending clue and pairing with
+        {{uk:він}}.
+    label: Masculine
+    value: Masc
+  - items:
+    - record: W-204
+      text: книжка
+      why: The dictionary record confirms that {{uk:книжка}} is feminine, matching its final vowel clue and pairing with {{uk:вона}}.
+    - record: W-257
+      text: дошка
+      why: The dictionary record confirms that {{uk:дошка}} is feminine, matching its final vowel clue and pairing with {{uk:вона}}.
+    label: Feminine
+    value: Fem
+  - items:
+    - record: W-251
+      text: вікно
+      why: The dictionary record confirms that {{uk:вікно}} is neuter, matching its final vowel clue and pairing with {{uk:воно}}.
+    label: Neuter
+    value: Neut
+  id: a2
+  instruction: Review the worked labels for the chair, notebook, and board pictures together with the book, phone, and window
+    labels from the first picture, then sort all six singular labels into their gender groups.
+- id: a3
+  instruction: Look at the printed door label from the study-room picture in the textbook excerpt above and choose where it
+    belongs in the singular gender sort.
+  items:
+  - correct: 2
+    explanation: Leave this door label outside the three gender columns because the Ukrainian word has only plural forms and
+      no singular form, even when the picture shows one door.
+    host:
+      kind: quote
+      ref: T-704
+    kind: comprehension
+    option_why:
+    - The masculine column is for singular words, whereas this door word has no singular form.
+    - The feminine column is for singular words, whereas this door word exists only as a plural.
+    - This door word has only plural forms, so it does not belong in any of the three singular gender columns, even for one
+      door.
+    - The neuter column is for singular words, whereas this door word has no singular form at all.
+    options:
+    - Place it in the masculine column
+    - Place it in the feminine column
+    - Leave it outside the three columns
+    - Place it in the neuter column
+    question: In the study-room picture, one door carries the printed label from item 5 of the textbook excerpt above. What
+      should you do with this label in the three-column singular gender sort?
+consolidation:
+  activities:
+  - a2
+  lead_in: Open the workbook activity below to sort all six singular belongings from both pictures by gender.
+draft_schema: 1
+gaps: []
+inputs:
+  learner_state_sha256: 268a19ae091ebbe9f75ed2507d67f13d04525cff6926001b64b2068bca427b79
+  lesson_lock_entry_sha256: 48a6f4ddbf6efebbeaeaec92d7a12dc13eced0e6c089b84436455a9130a13f03
+  pack_lock: 7725676a7bddfad0d9da6a1fc42b9c7f5274f1b32bb9fc345b800ebd0fe06f47
+  plan_sha256: c0b9d8b4b1b21bb71a13f75dffb80c244b36b5baabd02b8a9adb988ca490aa92
+  style_card_sha256: ab80a17062fdd798da5ae913610458fba4c422cbd77602796516a11d22bbe25a
+  words_lock: d918d3155c15d290e57204b5c6a80c3b575d8f3a55a538c176e213f6d39615e4
+lesson:
+  module: a1/things-have-gender
+  n: 1
+status: ok
+steps:
+- blocks:
+  - kind: video
+    lead_in: Play the full video with sound and picture to hear how Ukrainian groups everyday nouns before you work through
+      the picture labels below.
+    ref: V-701
+  - explains:
+    - T-701
+    kind: prose
+    text: 'In Ukrainian, every singular noun belongs to one of three grammatical gender classes: masculine, feminine, or neuter.
+      Grammatical gender belongs to the word itself rather than to the physical object it names. Each singular noun pairs
+      with one third-person pronoun: {{gloss:W-003}} for masculine, {{gloss:W-004}} for feminine, and {{gloss:W-005}} for
+      neuter. Look at the first picture of three everyday belongings: {{gloss:W-207}}, {{gloss:W-204}}, and {{gloss:W-251}}.
+      Their dictionary records place {{uk:телефон}} with {{uk:він}}, {{uk:книжка}} with {{uk:вона}}, and {{uk:вікно}} with
+      {{uk:воно}}. Familiar singular nouns from earlier lessons work the same way: {{uk:кіт}} is masculine and pairs with
+      {{uk:він}}.'
+  - en:
+    - Here is a phone — masculine.
+    - Here is a book — feminine.
+    - Here is a window — neuter.
+    kind: bilingual
+    uk:
+    - Ось телефон — він.
+    - Ось книжка — вона.
+    - Ось вікно — воно.
+  - kind: activity
+    ref: a1
+  - explains:
+    - T-701
+    kind: prose
+    text: 'Now look at a second picture of a study space with a chair, a notebook, and a board. Say each Ukrainian label aloud
+      first, then check the printed word: {{gloss:W-231}}, {{gloss:W-255}}, and {{gloss:W-257}}. A word ending gives a useful
+      first clue, though the dictionary record always settles a noun''s gender. Words ending in a hard consonant such as {{uk:телефон}}
+      and {{uk:зошит}}, as well as {{uk:стілець}} ending in a consonant with a soft sign, are masculine in their records and
+      pair with {{uk:він}}. Words ending in the final vowel of {{uk:книжка}} and {{uk:дошка}} are feminine in their records
+      and pair with {{uk:вона}}, while {{uk:вікно}} is neuter in its record and pairs with {{uk:воно}}.'
+  - explains:
+    - T-701
+    kind: table
+    rows:
+    - - Gender
+      - Pronoun
+      - Ending clue
+      - Picture labels
+    - - Masculine
+      - '{{uk:він}}'
+      - Hard consonant or consonant with soft sign
+      - '{{uk:телефон}}, {{uk:зошит}}, {{uk:стілець}}'
+    - - Feminine
+      - '{{uk:вона}}'
+      - Same final vowel as {{uk:книжка}}
+      - '{{uk:книжка}}, {{uk:дошка}}'
+    - - Neuter
+      - '{{uk:воно}}'
+      - Same final vowel as {{uk:вікно}}
+      - '{{uk:вікно}}'
+  - en:
+    - Here is a chair — masculine.
+    - Here is a notebook — masculine.
+    - Here is a board — feminine.
+    kind: bilingual
+    uk:
+    - Ось стілець — він.
+    - Ось зошит — він.
+    - Ось дошка — вона.
+  - kind: quote
+    ref: T-704
+  - explains:
+    - T-701
+    - T-704
+    kind: prose
+    text: Not every noun fits into the three gender columns. Only nouns that have a singular form belong to masculine, feminine,
+      or neuter gender; a noun with only plural forms has no singular gender class. In the study-room picture, the door carries
+      the middle printed label in item 5 of the textbook excerpt above. That Ukrainian word for a door has only plural forms,
+      even when the picture shows one door, so it stays outside the three columns for singular nouns. Recognise that printed
+      label and remember why it stays outside the singular sort — you do not need to say or write it yet.
+  - kind: activity
+    ref: a3
+  id: s1
+  lead_in: Watch and listen to the whole video with sound and picture before looking closely at each label.
+- blocks:
+  - explains:
+    - T-701
+    - T-704
+    - V-701
+    kind: prose
+    text: Before sorting all six labels in the workbook, check how the two pictures connect. From the first picture, {{uk:телефон}}
+      is masculine, {{uk:книжка}} is feminine, and {{uk:вікно}} is neuter. From the study-space picture, {{uk:стілець}} and
+      {{uk:зошит}} are masculine, and {{uk:дошка}} is feminine. Use each ending as a first clue and confirm the gender against
+      its dictionary record, following the opening video and textbook explanation. Keep the plural-only door label from the
+      excerpt outside the three singular columns.
+  - kind: tip
+    text: Say each of the six singular labels aloud before placing it into its column in the workbook sort.
+  id: s2
+  lead_in: Bring both pictures together now and review all six singular labels before opening the workbook sort.

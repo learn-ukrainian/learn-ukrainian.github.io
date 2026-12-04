@@ -1,0 +1,78 @@
+activities:
+- grouping_feature: Gender
+  groups:
+  - items:
+    - record: W-207
+      text: телефон
+      why: '{{uk:телефон}} belongs in the masculine group, matching {{uk:він}} in its dictionary record.'
+    - record: W-231
+      text: стілець
+      why: '{{uk:стілець}} belongs in the masculine group, matching {{uk:він}} in its dictionary record.'
+    - record: W-255
+      text: зошит
+      why: '{{uk:зошит}} belongs in the masculine group, matching {{uk:він}} in its dictionary record.'
+    label: Masculine
+    value: Masc
+  - items:
+    - record: W-204
+      text: книжка
+      why: '{{uk:книжка}} belongs in the feminine group, matching {{uk:вона}} in its dictionary record.'
+    - record: W-257
+      text: дошка
+      why: '{{uk:дошка}} belongs in the feminine group, matching {{uk:вона}} in its dictionary record.'
+    label: Feminine
+    value: Fem
+  - items:
+    - record: W-251
+      text: вікно
+      why: '{{uk:вікно}} belongs in the neuter group, matching {{uk:воно}} in its dictionary record.'
+    label: Neuter
+    value: Neut
+  id: a2
+  instruction: Review the six pictured belongings with their labels, then sort the six Ukrainian nouns into the masculine,
+    feminine, and neuter groups.
+consolidation:
+  activities:
+  - a2
+  lead_in: Complete the workbook sort for all six pictured items.
+draft_schema: 1
+gaps:
+- detail: Step s1 and activity a3 require showing only the printed door label {{uk:двері}} from T-704 as a plural-only exception
+    outside the three singular gender columns, but no allowlist W- word record is supplied for {{uk:двері}} so it cannot be
+    written in s1 prose or a3 without violating the allowlist.
+  need: word_form
+  step: s1
+- detail: Activity a3 is a quiz with empty targets that needs an eligible comprehension host restricted to {{uk:двері}} from
+    T-704, but T-704 is a five-category excerpt containing fourteen additional untaught nouns so quoting T-704 verbatim expands
+    learner print beyond the declared single-word selection while omitting it leaves a3 without an eligible host.
+  need: quote
+  step: s1
+inputs:
+  learner_state_sha256: 268a19ae091ebbe9f75ed2507d67f13d04525cff6926001b64b2068bca427b79
+  lesson_lock_entry_sha256: 48a6f4ddbf6efebbeaeaec92d7a12dc13eced0e6c089b84436455a9130a13f03
+  pack_lock: 7725676a7bddfad0d9da6a1fc42b9c7f5274f1b32bb9fc345b800ebd0fe06f47
+  plan_sha256: c0b9d8b4b1b21bb71a13f75dffb80c244b36b5baabd02b8a9adb988ca490aa92
+  style_card_sha256: ab80a17062fdd798da5ae913610458fba4c422cbd77602796516a11d22bbe25a
+  words_lock: d918d3155c15d290e57204b5c6a80c3b575d8f3a55a538c176e213f6d39615e4
+lesson:
+  module: a1/things-have-gender
+  n: 1
+status: evidence_gap
+steps:
+- blocks: []
+  id: s1
+- blocks:
+  - kind: video
+    lead_in: Watch the video with sound and picture before sorting the six labels.
+    ref: V-701
+  - explains:
+    - T-701
+    - T-704
+    kind: prose
+    text: 'Review the six singular Ukrainian nouns for familiar belongings: {{gloss:W-204}}, {{gloss:W-207}}, {{gloss:W-251}},
+      {{gloss:W-231}}, {{gloss:W-255}}, and {{gloss:W-257}}. Sort each noun into the masculine, feminine, or neuter group
+      according to its dictionary record, and leave any plural-only noun outside the three singular groups.'
+  - kind: activity
+    ref: a2
+  id: s2
+  lead_in: Now bring all six pictured items together for sorting practice in the workbook.
