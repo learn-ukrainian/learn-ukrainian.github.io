@@ -148,6 +148,7 @@
                 "error",
                 "note",
                 "video",
+                "image",
                 "resource"
               ]
             },
@@ -230,6 +231,7 @@
                   "error",
                   "note",
                   "video",
+                  "image",
                   "resource"
                 ]
               }

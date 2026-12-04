@@ -65,10 +65,13 @@ import yaml
 from jsonschema import Draft202012Validator
 from lu_machinery.common.jsonl import jsonl_lines
 
+from scripts.build.activity_renderer import image_to_letter_image_kind
 from scripts.build.fresh.assemble import (
+    AssemblerError,
     check_5_assembly,
     check_9_stress_and_render,
     check_11_render,
+    image_public_src,
     plan_quote_units,
 )
 from scripts.build.fresh.candidates import classify_form_analyses, item_candidates, option_record_bindings
@@ -238,6 +241,12 @@ def check_3_structure(draft: dict[str, Any], lesson: dict[str, Any]) -> dict[str
             cited.update(block.get("explains") or [])
             if block.get("ref"):
                 cited.add(block["ref"])
+            if kind == "image":
+                # A picture is placed where the plan puts it: every ref is this step's evidence (#13687).
+                refs = block.get("refs") or []
+                if unplanned := sorted(set(refs) - expected):
+                    return failure(3, f"image_not_in_step: {unplanned}", "writer", step=sid)
+                cited.update(refs)
         if not expected <= cited:
             return failure(3, f"evidence_missing: {sorted(expected - cited)}", "writer", step=sid)
         used |= cited
@@ -1012,8 +1021,15 @@ def check_4_activities(
     records = {w["id"]: w for w in words.get("words") or []}
     errors = {e["id"]: e for e in pack.get("errors") or []}
     planned = {a["id"]: a for a in lesson.get("activities") or []}
+    images = {i["id"]: i for i in pack.get("images") or [] if isinstance(i, dict) and "id" in i}
     for step in draft.get("steps") or []:
         for block in step.get("blocks") or []:
+            if block.get("kind") == "image" and block.get("target_record"):
+                # The row claims to show one word, so every picture in it must depict that word (#13687).
+                target = block["target_record"]
+                for ref in block.get("refs") or []:
+                    if target not in (images.get(ref) or {}).get("depicts", []):
+                        return failure(4, "image_target_not_depicted", "pack", code="image_target_not_depicted", step=step.get("id"), token=ref), {}
             if block.get("kind") == "video" and block.get("target_record"):
                 ref = block.get("ref")
                 if ref not in {v.get("evidence") for v in lesson.get("videos") or []}:
@@ -1021,6 +1037,12 @@ def check_4_activities(
                 _, error = listening_model_target(block["target_record"], ref, pack, words)
                 if error:
                     return failure(4, error, "pack", code=error, step=step.get("id")), {}
+    cited_image_srcs: set[str] = set()
+    for rid in {e for s in lesson.get("steps") or [] for e in s.get("evidence") or [] if e in images}:
+        try:
+            cited_image_srcs.add(image_public_src(images[rid]))
+        except AssemblerError:
+            continue
     form_options: dict[tuple[str, int], list[dict[str, Any]]] = {}
     for activity in draft.get("activities") or []:
         aid = activity["id"]
@@ -1213,6 +1235,14 @@ def check_4_activities(
                     str_idx = matched[0]
                 if has_int and has_str and item["correct"] != str_idx:
                     return failure(4, "answer_key_conflict", "writer", activity=aid, token=str(idx)), {}
+
+            if (
+                typ == "image-to-letter"
+                and image_to_letter_image_kind(item.get("image")) == "asset"
+                and item["image"] not in cited_image_srcs
+            ):
+                # A fresh picture is a cited I- record's file, never a writer-typed path (#13687).
+                return failure(4, "image_not_cited_record", "writer", code="image_not_cited_record", activity=aid, token=str(idx)), {}
 
             if typ == "image-to-letter" and item.get("options"):
                 letter = item.get("letter")

@@ -47,6 +47,12 @@
         "$ref": "#/$defs/video_request"
       }
     },
+    "images": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/image_request"
+      }
+    },
     "standard": {
       "type": "array",
       "items": {
@@ -435,6 +441,114 @@
         "channel",
         "use"
       ],
+      "additionalProperties": false
+    },
+    "image_request": {
+      "type": "object",
+      "description": "A sourced, credited picture (#13687). The engine prints alt text and credit from this record; writers never type picture paths.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^I-[0-9]+$"
+        },
+        "file": {
+          "type": "string",
+          "pattern": "^site/public/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\\.(?:png|jpg|jpeg|webp|svg)$",
+          "description": "Repository-relative asset under site/public/; the page loads it from the same path without the site/public prefix."
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "Digest of the committed file bytes; the build fails closed when the file differs."
+        },
+        "source_url": {
+          "type": "string",
+          "pattern": "^https://\\S+$",
+          "description": "Public page the picture was taken from."
+        },
+        "author": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Credited author, printed in the caption."
+        },
+        "owner": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Credited rights holder or publisher, printed in the caption."
+        },
+        "license": {
+          "enum": [
+            "CC0-1.0",
+            "CC-BY-3.0-US",
+            "CC-BY-4.0",
+            "CC-BY-SA-3.0",
+            "CC-BY-SA-4.0",
+            "CC-BY-NC-SA-4.0"
+          ],
+          "description": "SPDX-style license id; any other license is refused."
+        },
+        "license_url": {
+          "type": "string",
+          "pattern": "^https://\\S+$"
+        },
+        "alt_en": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "English alt text describing the picture."
+        },
+        "depicts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^W-[0-9]+$"
+          },
+          "uniqueItems": true,
+          "description": "Level-store word ids the picture shows; an image block's target_record must be one of them."
+        },
+        "adapted": {
+          "type": "boolean"
+        },
+        "adaptation": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "What was changed from the source; required when adapted is true."
+        }
+      },
+      "required": [
+        "id",
+        "file",
+        "sha256",
+        "source_url",
+        "author",
+        "owner",
+        "license",
+        "license_url",
+        "alt_en",
+        "depicts",
+        "adapted"
+      ],
+      "if": {
+        "properties": {
+          "adapted": {
+            "const": true
+          }
+        },
+        "required": [
+          "adapted"
+        ]
+      },
+      "then": {
+        "required": [
+          "adaptation"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "adaptation"
+          ]
+        }
+      },
       "additionalProperties": false
     },
     "standard_request": {

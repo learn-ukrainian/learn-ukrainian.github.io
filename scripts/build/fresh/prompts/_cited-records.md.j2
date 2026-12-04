@@ -73,6 +73,12 @@
 - Models: undeclared (listening_model_undeclared)
 {%- endif %}
 - Link check: {% if r.record.checked %}HTTP {{ r.record.checked.http_status }} on {{ r.record.checked.date }}{% if r.record.checked.final_url != r.record.url %}, final URL {{ r.record.checked.final_url }}{% endif %}{% else %}not checked{% endif %}
+{%- elif r.kind == "image" %}
+- Depicts: {{ r.record.depicts | join(", ") if r.record.depicts else "no word" }}
+- Alt text (the engine prints it): {{ r.record.alt_en }}
+- Credit (the engine prints it): {{ r.record.author }}, {{ r.record.owner }}, {{ r.record.license }}
+- Place it with an `image` block (`refs: [{{ r.id }}]`); never type its file path.
+- Page path (image-to-letter `image` only): {{ r.record.file | replace('site/public/', '/', 1) }}
 {%- elif r.kind == "standard" %}
 - Source: State Standard, lines {{ r.record.lines }}
 - Text (verbatim):

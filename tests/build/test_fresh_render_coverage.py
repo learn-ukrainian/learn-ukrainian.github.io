@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 import subprocess
 import unicodedata
 from pathlib import Path
@@ -48,6 +49,10 @@ def maximal_draft(level):
                 block[key] = ["Translation first", "Translation second"]
             elif key == "lead_in":
                 block[key] = "Video lead in."
+            elif key == "refs":
+                block[key] = ["I-1"]
+            elif key == "target_record" and kind == "image":
+                block[key] = "W-1"
             elif key == "ref":
                 block[key] = {
                     "example": "EX-1",
@@ -120,6 +125,21 @@ def maximal_draft(level):
                 "use": "Video use.",
             }
         ],
+        "images": [
+            {
+                "id": "I-1",
+                "file": "site/public/letters/a.svg",
+                "sha256": "0" * 64,
+                "source_url": "https://example.org/picture",
+                "author": "Picture author",
+                "owner": "Picture owner",
+                "license": "CC-BY-NC-SA-4.0",
+                "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+                "alt_en": "Picture alt text",
+                "depicts": ["W-1"],
+                "adapted": False,
+            }
+        ],
         "errors": [
             {
                 "id": "E-001",
@@ -136,7 +156,7 @@ def maximal_draft(level):
             {
                 "id": "s1",
                 "practice": [first],
-                "evidence": ["T-1", "EX-1", "V-1"],
+                "evidence": ["T-1", "EX-1", "V-1", "I-1"],
                 "paradigm": {"id": "P-1", "word": "W-1", "forms": ["noun:inanim:m:v_naz"]},
             }
         ],
@@ -184,7 +204,7 @@ def test_fresh_maximal_draft_reaches_check_9(level, render_environment):
     assert {u["tab"] for u in expanded["units"]} == {"urok", "vpravy", "slovnyk", "resursy"}
     assert result.passed, result.to_dict()
     assert len(result.artifacts["provenance"]["spans"]) == len(expanded["units"])
-    assert set(result.artifacts["external_resources"]) == {"books", "youtube"}
+    assert set(result.artifacts["external_resources"]) == {"books", "youtube", "images"}
     assert {u["block"] for u in expanded["units"] if u["tab"] == "slovnyk"} == {"core_W-1", "inc_W-2"}
 
 
@@ -485,7 +505,7 @@ def test_fresh_every_plan_and_draft_text_field_is_mdx_safe(level, render_environ
             return [inject(v, (*path, i)) for i, v in enumerate(value)]
         keys = [p for p in path if isinstance(p, str)]
         if isinstance(value, str) and not any(k in structural or k.endswith("sha256") for k in keys):
-            if value in {"ok", "evidence_gap"} or value.startswith(("W-", "P-", "T-", "EX-", "E-", "V-")):
+            if value in {"ok", "evidence_gap"} or value.startswith(("W-", "P-", "T-", "EX-", "E-", "V-", "I-")):
                 return value
             visited.append(path)
             if keys[-1] == "image" and value.endswith(".svg"):
@@ -535,3 +555,45 @@ def test_fresh_maximal_draft_formula_reference(level, render_environment):
     assert [wid for wid, _ in vocab].count("W-3") == 1
     assert next(item for wid, item in vocab if wid == "W-3")["lemma"] == "Добрий день!"
     assert sum(u["role"] == "record_print" and u["text"] == "Добрий день!" for u in expanded["units"]) == 1
+
+
+def test_fresh_render_prints_image_and_inline_audio_with_credits(render_environment):
+    """Defect class: a picture or recorded word reaches the page without its credit, as a click-away link,
+    or with credit text tokenised as vocabulary (#13687 AC-05).
+
+    The image row prints <img> with the record's alt text and a caption credit (author, owner, license);
+    an audio-URL V- record plays inline in <audio controls> with its channel credit; Ресурси files both
+    outside the YouTube section; and no credit becomes a vocabulary unit.
+    """
+    draft, plan, pack, words = maximal_draft("a1")
+    audio_url = "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ab/Uk-test.ogg/Uk-test.ogg.mp3"
+    channel = "Speaker Name, The Shtooka Project, CC BY 3.0 US"
+    pack["videos"].append(
+        {"id": "V-2", "url": audio_url, "channel": channel, "use": "Word model.",
+         "models": {"letters": [], "words": ["W-1"], "segment": None}}
+    )
+    plan["lessons"][0]["steps"][0]["evidence"].append("V-2")
+    blocks = draft["steps"][0]["blocks"]
+    blocks.insert(next(i for i, b in enumerate(blocks) if b["kind"] == "image") + 1, {"kind": "video", "ref": "V-2"})
+    draft_validator("a1").validate(draft)
+
+    result, expanded = check_render((draft, plan, pack, words), "a1")
+
+    assert result.passed, result.to_dict()
+    mdx = result.artifacts["mdx"]
+    assert '<img src={"/letters/a.svg"} alt={"Picture alt text"} loading="lazy" />' in mdx
+    assert '<figcaption>{"Picture author, Picture owner (CC-BY-NC-SA-4.0)"} <a href={"https://example.org/picture"}>' in mdx
+    assert f'<audio controls preload="none" src={{"{audio_url}"}}></audio>' in mdx
+    assert f'<figcaption>{{"{channel}"}} <a href={{"{audio_url}"}}>file</a></figcaption>' in mdx
+    urok = re.search(r'<TabItem label="[^"]+">(.*?)</TabItem>', mdx, re.DOTALL).group(1)
+    assert audio_url in urok and f"[{channel}]" not in urok
+    resources = result.artifacts["external_resources"]
+    assert [entry["title"] for entry in resources["audio"]] == [channel]
+    assert [entry["title"] for entry in resources["images"]] == ["Picture author, Picture owner (CC-BY-NC-SA-4.0)"]
+    assert audio_url not in {entry["url"] for entry in resources["youtube"]}
+    credited = [u for u in expanded["units"] if "Picture author" in u["text"] or "Speaker Name" in u["text"]]
+    assert credited and all((u["tab"], u["role"]) == ("resursy", "vesum_exempt") for u in credited), credited
+    from scripts.build.mdx_render_gate import check_mdx_render
+
+    report = check_mdx_render(mdx)
+    assert report["passed"] is True, report["failures"]
