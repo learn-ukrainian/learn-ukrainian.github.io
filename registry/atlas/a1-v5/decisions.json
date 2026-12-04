@@ -1,0 +1,3346 @@
+{
+ "schema": "a1-v5-decisions.v1",
+ "provenance": "Fresh editorial choices transcribed unchanged from the approved v4 pilot packet (wc-demo-v4.md sha256 ee26d096e36450deac9622b2b066c0da0f3927fa950e8b17a2ff8a70ad478ee2). The compiler transcriber contributed no choice.",
+ "decisions": [
+  {
+   "decision_id": "W-002:sense",
+   "item": "W-002",
+   "facet": "sense",
+   "value": {
+    "kind": "source",
+    "table": "sum20_mirror_articles",
+    "article_id": 139433,
+    "article_sha256": "a3c2198b69cd2aaa8e110e451d3d48636acf7b8dc8e32c6b303b3ffbc49fb943",
+    "partition": "ТИ",
+    "sense": "1",
+    "offsets": [
+     80,
+     199
+    ],
+    "text": "Уживається при звертанні до однієї особи (звичайно близької, а також до будь-якої особи в грубому, фамільярному плані)."
+   },
+   "value_sha256": "ac6bfb93f56ac46a36386d94c76a8fc6c61aec35dab962b5a318fd33cb644ff7",
+   "depends_on": [],
+   "dependency_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "ac6bfb93f56ac46a36386d94c76a8fc6c61aec35dab962b5a318fd33cb644ff7",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "**ти** — FOUND (2 analyses (1 distinct lemma)): ти(noun), ти(noun); ти (A1, займенник); \"matches_russian\": false; ти ТИ, тебе́ (з прийм. від те́бе, до те́бе і т. ін.), займ. особ. 2 ос. одн. 1. Уживається при звертанні до однієї особи (звичайно близької, а також до будь-якої особи в грубому, фамільярному плані).",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-002:gloss",
+   "item": "W-002",
+   "facet": "gloss",
+   "value": {
+    "en": "you (familiar singular)",
+    "usage": "Addressing one person familiarly."
+   },
+   "value_sha256": "2c91f2746ffb9de2cfd6da28902475bf19619c9a74a6defc728473a0d742b221",
+   "depends_on": [
+    "W-002:sense"
+   ],
+   "dependency_sha256": "2128917bae824e228fc6e6754c746e87d8b030980bcf256b76be56a6f14c6b1d",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "2c91f2746ffb9de2cfd6da28902475bf19619c9a74a6defc728473a0d742b221",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "ти (A1, займенник); 1. Уживається при звертанні до однієї особи (звичайно близької, а також до будь-якої особи в грубому, фамільярному плані).; \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-002:example",
+   "item": "W-002",
+   "facet": "example",
+   "value": {
+    "table": "literary_texts",
+    "source_file": "ukrlib-samchuk",
+    "chunk_id": "66a026a8_c0117",
+    "row_id": 37082,
+    "chunk_sha256": "385389dc1a8399331b31c8d0517c1d32f14fdbc81d41e54a56386448633eb83c",
+    "offsets": [
+     1002,
+     1020
+    ],
+    "plain": "Ти мій друг чи ні?",
+    "passage_type": "literary_dialogue",
+    "why": "One character asks another about their friendship in a sustained exchange. The question directly addresses one familiar interlocutor."
+   },
+   "value_sha256": "48458781fd4852283aeb9b263a4585618e0150ed1c95c7357f9edfd954042f2a",
+   "depends_on": [
+    "W-002:sense"
+   ],
+   "dependency_sha256": "2128917bae824e228fc6e6754c746e87d8b030980bcf256b76be56a6f14c6b1d",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "48458781fd4852283aeb9b263a4585618e0150ed1c95c7357f9edfd954042f2a",
+    "passage_type": "literary_dialogue",
+    "finding": "none",
+    "sources": "**ти** — FOUND (2 analyses (1 distinct lemma)): ти(noun), ти(noun); **мій** — FOUND (3 analyses (1 distinct lemma)): мій(adj), мій(adj), мій(adj); **друг** — FOUND (1 analysis (1 distinct lemma)): друг(noun); **чи** — FOUND (3 analyses (1 distinct lemma)): чи(conj), чи(conj), чи(part); **ні** — FOUND (1 analysis (1 distinct lemma)): ні(part); ти (A1, займенник); \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-003:sense",
+   "item": "W-003",
+   "facet": "sense",
+   "value": {
+    "kind": "source",
+    "table": "sum20_mirror_articles",
+    "article_id": 26323,
+    "article_sha256": "426e2332ed3b1643f1fd725bf66ccc938ef94ee70f4c3b5e99c0f86031252aaf",
+    "partition": "ВІН",
+    "sense": "1",
+    "offsets": [
+     87,
+     224
+    ],
+    "text": "Уживається на означення предмета мовлення, вираженого іменником чоловічого роду однини в попередньому реченні або після цього займенника."
+   },
+   "value_sha256": "8fab0ace278c7499a14a6c0c4480c3f8088fd7d658e4915dc3280a84c9f82026",
+   "depends_on": [],
+   "dependency_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "8fab0ace278c7499a14a6c0c4480c3f8088fd7d658e4915dc3280a84c9f82026",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "**він** — FOUND (1 analysis (1 distinct lemma)): він(noun); він (A1, займенник); \"matches_russian\": false; він ВІН, його́ (з прийм. від ньо́го, у ньо́го і т. ін.), займ. особ. 3 ос. одн., ч. 1. Уживається на означення предмета мовлення, вираженого іменником чоловічого роду однини в попередньому реченні або після цього займенника.",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-003:gloss",
+   "item": "W-003",
+   "facet": "gloss",
+   "value": {
+    "en": "he; it (for a masculine noun)",
+    "usage": "The genitive and accusative share a bare form and an after-preposition form."
+   },
+   "value_sha256": "a0b157470a755a9e8615df01bfa877032899395fd81fa51c1744458f301fc757",
+   "depends_on": [
+    "W-003:sense"
+   ],
+   "dependency_sha256": "9fa4f78c6081f29f0d81bb0196c1e9933452950f61ca39e6d9c9329bc5a815d1",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "a0b157470a755a9e8615df01bfa877032899395fd81fa51c1744458f301fc757",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "він (A1, займенник); він ВІН, його́ (з прийм. від ньо́го, у ньо́го і т. ін.), займ. особ. 3 ос. одн., ч. 1. Уживається на означення предмета мовлення, вираженого іменником чоловічого роду однини в попередньому реченні або після цього займенника.; його  |  `noun:unanim:m:v_rod:pron:pers:3`; нього  |  `noun:unanim:m:v_rod:pron:pers:3`; його  |  `noun:unanim:m:v_zna:pron:pers:3`; нього  |  `noun:unanim:m:v_zna:pron:pers:3`",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-003:example",
+   "item": "W-003",
+   "facet": "example",
+   "value": {
+    "table": "literary_texts",
+    "source_file": "ukrlib-vinhranovskyi",
+    "chunk_id": "490a6e65_c0031",
+    "row_id": 40447,
+    "chunk_sha256": "dfcfeb7ab435d69d556fee9c7a6c3b14f174bfdc2160ff7b01546876f564c1f6",
+    "offsets": [
+     622,
+     635
+    ],
+    "plain": "Він мій друг.",
+    "passage_type": "literary_dialogue",
+    "why": "Sashko has just identified the wolf and then introduces him as a friend. The nominal sentence still expresses that relationship on its own."
+   },
+   "value_sha256": "ed2b5be09d6ed4d73973141f10316a20a3494808a2469b4e6f86019b23a8e3d6",
+   "depends_on": [
+    "W-003:sense"
+   ],
+   "dependency_sha256": "9fa4f78c6081f29f0d81bb0196c1e9933452950f61ca39e6d9c9329bc5a815d1",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "ed2b5be09d6ed4d73973141f10316a20a3494808a2469b4e6f86019b23a8e3d6",
+    "passage_type": "literary_dialogue",
+    "finding": "none",
+    "sources": "**він** — FOUND (1 analysis (1 distinct lemma)): він(noun); **мій** — FOUND (3 analyses (1 distinct lemma)): мій(adj), мій(adj), мій(adj); **друг** — FOUND (1 analysis (1 distinct lemma)): друг(noun); він (A1, займенник); \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-009:sense",
+   "item": "W-009",
+   "facet": "sense",
+   "value": {
+    "kind": "source",
+    "table": "sum20_mirror_articles",
+    "article_id": 125117,
+    "article_sha256": "6655caa16d06f0f6e11774bd0e6b86b08aba81d1f3d904600fa5725db27a5840",
+    "partition": "СЕБЕ́",
+    "sense": "unnumbered",
+    "offsets": [
+     55,
+     148
+    ],
+    "text": "Вказує на спрямованість дії на самого виконавця дії, заміняючи за змістом особові займенники."
+   },
+   "value_sha256": "00bfc22f5d2dc85e089487601877770bc6ad1386d0a812c47cb6eca753e875f5",
+   "depends_on": [],
+   "dependency_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "00bfc22f5d2dc85e089487601877770bc6ad1386d0a812c47cb6eca753e875f5",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "**себе** — FOUND (2 analyses (1 distinct lemma)): себе(noun), себе(noun); себе (A2, займенник); \"matches_russian\": false; себе СЕБЕ́, наз. в. нема, одн. і мн., займ. зворотний. Вказує на спрямованість дії на самого виконавця дії, заміняючи за змістом особові займенники.",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-009:gloss",
+   "item": "W-009",
+   "facet": "gloss",
+   "value": {
+    "en": "oneself",
+    "usage": "The object refers back to the subject. The forms serve both numbers."
+   },
+   "value_sha256": "a5076ebed3eb94ffad0af5e868dfdfbc107aecb22661feb84fb3e2fda65aef46",
+   "depends_on": [
+    "W-009:sense"
+   ],
+   "dependency_sha256": "55455b48b7ff7000b09fbceac1ad00433871864046d130bc90da3d2e9812dde6",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "a5076ebed3eb94ffad0af5e868dfdfbc107aecb22661feb84fb3e2fda65aef46",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "себе (A2, займенник); себе СЕБЕ́, наз. в. нема, одн. і мн., займ. зворотний. Вказує на спрямованість дії на самого виконавця дії, заміняючи за змістом особові займенники.; родовий | себе́, до́ себе; знахідний | себе́, на се́бе",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-009:example",
+   "item": "W-009",
+   "facet": "example",
+   "value": {
+    "table": "literary_texts",
+    "source_file": "ukrlib-andiyevska",
+    "chunk_id": "e4b5541c_c0038",
+    "row_id": 144,
+    "chunk_sha256": "d14548d125f33a006237779e0cf3512a5210bdf9a475c76c6d5aafb2a933995a",
+    "offsets": [
+     1488,
+     1519
+    ],
+    "plain": "Хіба людина до кінця себе знає?",
+    "passage_type": "literary_dialogue",
+    "why": "A character challenges another character’s claim to know himself. The explicit subject and reflexive make the coreference clear."
+   },
+   "value_sha256": "4a3c7b41f87e4e1f6036488fbe6647a9b40a53d7648f878b8e3b4765b78c064e",
+   "depends_on": [
+    "W-009:sense"
+   ],
+   "dependency_sha256": "55455b48b7ff7000b09fbceac1ad00433871864046d130bc90da3d2e9812dde6",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "4a3c7b41f87e4e1f6036488fbe6647a9b40a53d7648f878b8e3b4765b78c064e",
+    "passage_type": "literary_dialogue",
+    "finding": "none",
+    "sources": "**хіба** — FOUND (2 analyses (1 distinct lemma)): хіба(conj), хіба(part); **людина** — FOUND (1 analysis (1 distinct lemma)): людина(noun); **до** — FOUND (15 analyses (1 distinct lemma)): до(noun), до(noun), до(noun); **кінця** — FOUND (1 analysis (1 distinct lemma)): кінець(noun); **себе** — FOUND (2 analyses (1 distinct lemma)): себе(noun), себе(noun); **знає** — FOUND (1 analysis (1 distinct lemma)): знати(verb); себе (A2, займенник); \"stressed_form\": \"хіба́\"; \"stressed_form\": \"люди́на\"; \"stressed_form\": \"кінця́\"; \"stressed_form\": \"себе́\"; \"stressed_form\": \"зна́є\"; \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-010:sense",
+   "item": "W-010",
+   "facet": "sense",
+   "value": {
+    "kind": "source",
+    "table": "sum20_mirror_articles",
+    "article_id": 56640,
+    "article_sha256": "d37af7f4c56ab1f7d4d93e15609471db49d32f03ff760ba0c58cbf83e1ddb07c",
+    "partition": "МІЙ",
+    "sense": "1",
+    "offsets": [
+     24,
+     43
+    ],
+    "text": "Займ. присв. до я²."
+   },
+   "value_sha256": "c979e103f6864af993a0a435ba166981701409f178d6620b78022d3822a2bc67",
+   "depends_on": [],
+   "dependency_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "c979e103f6864af993a0a435ba166981701409f178d6620b78022d3822a2bc67",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "**мій** — FOUND (3 analyses (1 distinct lemma)): мій(adj), мій(adj), мій(adj); мій (A1, займенник); \"matches_russian\": false; мій МІЙ, моя́, моє́. 1. Займ. присв. до я².",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-010:gloss",
+   "item": "W-010",
+   "facet": "gloss",
+   "value": {
+    "en": "my; mine",
+    "usage": "The form agrees with the noun it goes with."
+   },
+   "value_sha256": "cf8b98c863fb3783e37c404e66d9c1e746f6745a64fd3d60257c3c56afcfb2d0",
+   "depends_on": [
+    "W-010:sense"
+   ],
+   "dependency_sha256": "3361674fcbc319d147d6151a1bd999450636b6e39e70719e958345a3df561cd8",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "cf8b98c863fb3783e37c404e66d9c1e746f6745a64fd3d60257c3c56afcfb2d0",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "мій (A1, займенник); мій МІЙ, моя́, моє́. 1. Займ. присв. до я².; \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-010:example",
+   "item": "W-010",
+   "facet": "example",
+   "value": {
+    "table": "textbooks",
+    "source_file": "7-klas-ukrlit-zabolotnyi-2024",
+    "chunk_id": "7-klas-ukrlit-zabolotnyi-2024_s0169",
+    "row_id": 101221,
+    "chunk_sha256": "6ced407d044be6fddc33f066328d1003bb5c654052715123a65a23f871fcf60d",
+    "offsets": [
+     174,
+     188
+    ],
+    "plain": "Це моя сестра!",
+    "passage_type": "textbook_reading",
+    "why": "The narrative explicitly names Klymko before he speaks. The complete nominal clause uses the feminine possessive to identify the person he is defending.",
+    "attribution": {
+     "row_id": 101196,
+     "chunk_id": "7-klas-ukrlit-zabolotnyi-2024_s0144",
+     "chunk_sha256": "189adc193fc2e912d44d6a63d19467ed2c000d70a9fbc8bfc16e97e4bfd45dab",
+     "author": {
+      "offsets": [
+       676,
+       691
+      ],
+      "text": "Григір Тютюнник"
+     },
+     "work": {
+      "offsets": [
+       471,
+       497
+      ],
+      "text": "Григора Тютюнника «Климко»"
+     }
+    }
+   },
+   "value_sha256": "dfe9310dad32d14c9737f56d75b84c90f6d9d58767fecd76b118be780be19b9d",
+   "depends_on": [
+    "W-010:sense"
+   ],
+   "dependency_sha256": "3361674fcbc319d147d6151a1bd999450636b6e39e70719e958345a3df561cd8",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign3-sol"
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-b8b2-wcredesign4-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "dfe9310dad32d14c9737f56d75b84c90f6d9d58767fecd76b118be780be19b9d",
+    "passage_type": "textbook_reading",
+    "finding": "none",
+    "sources": "**це** — FOUND (5 analyses (2 distinct lemmas)): це(noun), це(noun), це(part); **моя** — FOUND (2 analyses (1 distinct lemma)): мій(adj), мій(adj); **сестра** — FOUND (1 analysis (1 distinct lemma)): сестра(noun); мій (A1, займенник); \"stressed_form\": \"моя́\"; \"stressed_form\": \"сестра́\"; \"matches_russian\": false; – Пустіть її! Це моя сестра!",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-018:sense",
+   "item": "W-018",
+   "facet": "sense",
+   "value": {
+    "kind": "source",
+    "table": "sum20_mirror_articles",
+    "article_id": 10936,
+    "article_sha256": "b8a8c7e2c2b5305ac4f8a49134c5c67e218fe86647b7890779ab1b41cc1d2517",
+    "partition": "В²",
+    "sense": "spatial/1",
+    "offsets": [
+     279,
+     350
+    ],
+    "text": "із знах. і місц. в. Уживається на позначення предмета, місця, простору."
+   },
+   "value_sha256": "921347cb5c5c053a27eadf85d2240d78830bf253e9633a9a7cc17d7660f767af",
+   "depends_on": [],
+   "dependency_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "921347cb5c5c053a27eadf85d2240d78830bf253e9633a9a7cc17d7660f767af",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "**у** — FOUND (1 analysis (1 distinct lemma)): у(prep); No results in PULS CEFR for: \"у\"; \"matches_russian\": false; У² (В), рідко УВ, УВІ́ див. в².; В² (У), рідко УВ – із знах., місц. і род. в.; ц-с., уроч. ВО, рідко ВВІ (УВІ́), ВІ – із знах. і місц. в.; прийм. Сполучення з в (у) виражають: Просторові відношення 1. із знах. і місц. в. Уживається на позначення предмета, місця, простору.",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-018:gloss",
+   "item": "W-018",
+   "facet": "gloss",
+   "value": {
+    "en": "in",
+    "usage": "Location inside a place. This example uses the locative."
+   },
+   "value_sha256": "406fced67917b8e527aff15c215a9d82237ff1c68b520a0b8fc95a200748e2cb",
+   "depends_on": [
+    "W-018:sense"
+   ],
+   "dependency_sha256": "492a715c9e355e237fb37102fda54310e0383079777fe396c3c3c449a512006f",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "406fced67917b8e527aff15c215a9d82237ff1c68b520a0b8fc95a200748e2cb",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "**у** — FOUND (1 analysis (1 distinct lemma)): у(prep); Просторові відношення 1. із знах. і місц. в. Уживається на позначення предмета, місця, простору.; \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-018:example",
+   "item": "W-018",
+   "facet": "example",
+   "value": {
+    "table": "literary_texts",
+    "source_file": "ukrlib-yohansen",
+    "chunk_id": "9e55fb72_c0025",
+    "row_id": 45606,
+    "chunk_sha256": "bf64320845100388fc74198c540628500fdb91f94f18b603c7fc13f648e5580c",
+    "offsets": [
+     1684,
+     1700
+    ],
+    "plain": "У школі є театр.",
+    "passage_type": "literary_narration",
+    "why": "The narrator describes facilities in the school. The sentence independently locates the theatre using the locative."
+   },
+   "value_sha256": "32777bdbb5654a83946f60eb634f58d10e3a3c36fe1a9b3a25b0612d8fabe1dc",
+   "depends_on": [
+    "W-018:sense"
+   ],
+   "dependency_sha256": "492a715c9e355e237fb37102fda54310e0383079777fe396c3c3c449a512006f",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "32777bdbb5654a83946f60eb634f58d10e3a3c36fe1a9b3a25b0612d8fabe1dc",
+    "passage_type": "literary_narration",
+    "finding": "none",
+    "sources": "**у** — FOUND (1 analysis (1 distinct lemma)): у(prep); **школі** — FOUND (2 analyses (1 distinct lemma)): школа(noun), школа(noun); **є** — FOUND (6 analyses (1 distinct lemma)): бути(verb), бути(verb), бути(verb); **театр** — FOUND (2 analyses (1 distinct lemma)): театр(noun), театр(noun); \"stressed_form\": \"шко́лі\"; \"stressed_form\": \"теа́тр\"; \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-021:sense",
+   "item": "W-021",
+   "facet": "sense",
+   "value": {
+    "kind": "held",
+    "reason": "a1_meaning_source_missing",
+    "query_keys": [
+     "з",
+     "із",
+     "зі",
+     "зо"
+    ],
+    "detail": "Official and labelled mirror misses for the origin preposition and its variants. Правопис §25 and course usage verify the construction and orthography. ВТС is checking evidence only.",
+    "xref": null
+   },
+   "value_sha256": "dc787408ce486f78d469a7130223a0f3242c6f1dda4bf566f5e701c34f386d47",
+   "depends_on": [],
+   "dependency_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "held",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "dc787408ce486f78d469a7130223a0f3242c6f1dda4bf566f5e701c34f386d47",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "**з** — FOUND (1 analysis (1 distinct lemma)): з(prep); No results in PULS CEFR for: \"з\"; \"matches_russian\": false; No official offline СУМ-20 entry is currently ingested for 'з'.; No official offline СУМ-20 entry is currently ingested for 'із'.; No official offline СУМ-20 entry is currently ingested for 'зі'.; No official offline СУМ-20 entry is currently ingested for 'зо'.; § 25. Уживання прийменника З і його варіантів ІЗ, ЗІ (ЗО)",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-021:gloss",
+   "item": "W-021",
+   "facet": "gloss",
+   "value": {
+    "en": "from",
+    "usage": "Origin or movement away from a place. This example uses the genitive."
+   },
+   "value_sha256": "24e945b1c41a1387f3f7c10163e499fea4ec83d9104e683af5a8ed1fdc7b0d72",
+   "depends_on": [
+    "W-021:sense"
+   ],
+   "dependency_sha256": "47522f4dfb9379b10daa75341335c6eee4c4a1bcf76f63d744394e467ee7585f",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "held",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "24e945b1c41a1387f3f7c10163e499fea4ec83d9104e683af5a8ed1fdc7b0d72",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "**з** — FOUND (1 analysis (1 distinct lemma)): з(prep); No official offline СУМ-20 entry is currently ingested for 'з'.; No official offline СУМ-20 entry is currently ingested for 'із'.; No official offline СУМ-20 entry is currently ingested for 'зі'.; No official offline СУМ-20 entry is currently ingested for 'зо'.; \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-021:example",
+   "item": "W-021",
+   "facet": "example",
+   "value": {
+    "table": "literary_texts",
+    "source_file": "ukrlib-honchar",
+    "chunk_id": "6fbe59a5_c0194",
+    "row_id": 12530,
+    "chunk_sha256": "94674d8d4ec7071b8760ddc62c93a1fbef11fd50bb927b860e33851561ebdead",
+    "offsets": [
+     0,
+     35
+    ],
+    "plain": "По обіді він знову виходить з дому.",
+    "passage_type": "literary_narration",
+    "why": "The narrator follows a man leaving the house in the afternoon. The motion verb and genitive show origin."
+   },
+   "value_sha256": "cd4e0516866ab2b2db1b84f00f757b6fd78d57626ed839263db774c08421b113",
+   "depends_on": [
+    "W-021:sense"
+   ],
+   "dependency_sha256": "47522f4dfb9379b10daa75341335c6eee4c4a1bcf76f63d744394e467ee7585f",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "cd4e0516866ab2b2db1b84f00f757b6fd78d57626ed839263db774c08421b113",
+    "passage_type": "literary_narration",
+    "finding": "none",
+    "sources": "**по** — FOUND (1 analysis (1 distinct lemma)): по(prep); **обіді** — FOUND (1 analysis (1 distinct lemma)): обід(noun); **він** — FOUND (1 analysis (1 distinct lemma)): він(noun); **знову** — FOUND (1 analysis (1 distinct lemma)): знову(adv); **виходить** — FOUND (4 analyses (1 distinct lemma)): виходити(verb), виходити(verb), виходити(verb); **з** — FOUND (1 analysis (1 distinct lemma)): з(prep); **дому** — FOUND (3 analyses (1 distinct lemma)): дім(noun), дім(noun), дім(noun); \"stressed_form\": \"обі́ді\"; \"stressed_form\": \"зно́ву\"; \"stressed_form\": \"вихо́дить\"; \"stressed_form\": \"до́му\"; \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-050:sense",
+   "item": "W-050",
+   "facet": "sense",
+   "value": {
+    "kind": "source",
+    "table": "sum20_mirror_articles",
+    "article_id": 163231,
+    "article_sha256": "b4fca74211cd219553639487f2d3b0c8ef08d2d34677fbac1db22068e29417a0",
+    "partition": "І²",
+    "sense": "I/1",
+    "offsets": [
+     98,
+     130
+    ],
+    "text": "Поєднує однорідні члени речення."
+   },
+   "value_sha256": "3a90d0b377be402b291b640a04896f1d901eb9d0de167f15bc2f07a05d797149",
+   "depends_on": [],
+   "dependency_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "3a90d0b377be402b291b640a04896f1d901eb9d0de167f15bc2f07a05d797149",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "**і** — FOUND (2 analyses (1 distinct lemma)): і(conj), і(part); No results in PULS CEFR for: \"і\"; \"matches_russian\": false; і І² (Й), спол. I. єднальний. Уживається для поєднання двох рівноправних синтаксичних одиниць. 1. Поєднує однорідні члени речення.",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-050:gloss",
+   "item": "W-050",
+   "facet": "gloss",
+   "value": {
+    "en": "and",
+    "usage": "Connects two subjects in this example."
+   },
+   "value_sha256": "9c5776113f0649aa9c1180c97e2af192e076a80fd163db1f8ed12b67569e7852",
+   "depends_on": [
+    "W-050:sense"
+   ],
+   "dependency_sha256": "ecf345b362fe87b878f908660d6cec742fb10c6465e45fd68022ed4c3fbecdc0",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "9c5776113f0649aa9c1180c97e2af192e076a80fd163db1f8ed12b67569e7852",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "**і** — FOUND (2 analyses (1 distinct lemma)): і(conj), і(part); 1. Поєднує однорідні члени речення.; \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-050:example",
+   "item": "W-050",
+   "facet": "example",
+   "value": {
+    "table": "literary_texts",
+    "source_file": "ukrlib-franko",
+    "chunk_id": "d37e05e3_c0056",
+    "row_id": 7880,
+    "chunk_sha256": "029b86ad22c3aa8a783d41de1335953144d22348e5bf74037bb2d567dd938f28",
+    "offsets": [
+     1543,
+     1565
+    ],
+    "plain": "Син і батько замовкли.",
+    "passage_type": "literary_narration",
+    "why": "Narration after a dialogue: the sentence joins two subjects that share one predicate."
+   },
+   "value_sha256": "4c7199871d53b8638ef2d141dfd3fa260dc05110f728bd3224b317a07cf87932",
+   "depends_on": [
+    "W-050:sense"
+   ],
+   "dependency_sha256": "ecf345b362fe87b878f908660d6cec742fb10c6465e45fd68022ed4c3fbecdc0",
+   "contributors": [
+    {
+     "model": "claude-opus-5-5",
+     "family": "anthropic",
+     "harness": "claude-code",
+     "run": "cto-cf95-wcpilot-opus"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev3"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "4c7199871d53b8638ef2d141dfd3fa260dc05110f728bd3224b317a07cf87932",
+    "passage_type": "literary_narration",
+    "finding": "none",
+    "sources": "- **син** — FOUND (1 analysis (1 distinct lemma)): син(noun); - **і** — FOUND (2 analyses (1 distinct lemma)): і(conj), і(part); - **батько** — FOUND (1 analysis (1 distinct lemma)): батько(noun); - **замовкли** — FOUND (2 analyses (2 distinct lemmas)): замовкнути(verb), замовкти(verb); - **син** — CLEAN (clean=1, marked=0); - **і** — CLEAN (clean=2, marked=0); - **батько** — CLEAN (clean=1, marked=0); - **замовкли** — CLEAN (clean=2, marked=0); \"tags\": \"noun:anim:m:v_naz\"; \"tags\": \"conj:coord\"; \"tags\": \"verb:perf:past:p\"; син (A1, іменник); батько (A1, іменник); No results in PULS CEFR for: \"і\"; No results in PULS CEFR for: \"замовкнути\"; \"matches_russian\": false; Поєднує однорідні члени речення.; \"canonical_headword\": \"замо́вкнути\"; Син і батько замовкли. Тисячі почувань і здогадів мішалися в їх душах.",
+    "reply_sha256": "69b78eaf4735eae898fd18c73a28c06095092dc44ecc8bf9e8d2eb583aa3a044",
+    "tool_calls": {
+     "verify_words": 1,
+     "inspect_words": 1,
+     "check_russian_shadow": 6,
+     "query_cefr_level": 7,
+     "query_sum20": 3,
+     "query_ulif": 2,
+     "get_chunk_context": 2
+    }
+   }
+  },
+  {
+   "decision_id": "W-055:sense",
+   "item": "W-055",
+   "facet": "sense",
+   "value": {
+    "kind": "source",
+    "table": "sum20_mirror_articles",
+    "article_id": 7889,
+    "article_sha256": "81a48bb8e0f1ea58a20b9ca6595dc0c84e4e64a293157e9ce858004762030a08",
+    "partition": "БО¹",
+    "sense": "unnumbered",
+    "offsets": [
+     26,
+     169
+    ],
+    "text": "Уживається звичайно на початку підрядного речення, а іноді – після першого слова підрядного речення в знач., близькому до тому що, через те що."
+   },
+   "value_sha256": "fb0645a1c54a59087db37e9bd5557f391b4e8bb8ffd8ccfe2301d7b5a86300e8",
+   "depends_on": [],
+   "dependency_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "fb0645a1c54a59087db37e9bd5557f391b4e8bb8ffd8ccfe2301d7b5a86300e8",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "**бо** — FOUND (2 analyses (1 distinct lemma)): бо(conj), бо(part); бо (A1, сполучник); \"matches_russian\": false; бо БО¹, спол. причиновий. Уживається звичайно на початку підрядного речення, а іноді – після першого слова підрядного речення в знач., близькому до тому що, через те що.",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-055:gloss",
+   "item": "W-055",
+   "facet": "gloss",
+   "value": {
+    "en": "because",
+    "usage": "Introduces the reason for the statement in the preceding clause."
+   },
+   "value_sha256": "cc4a566836c58fc4b5532300a14844701caf89ba50811753d5c6e5362472e7b3",
+   "depends_on": [
+    "W-055:sense"
+   ],
+   "dependency_sha256": "3a6e89220644af580ee76a12b445ebf2470e7721183b1c1e12c3036467ad2009",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "cc4a566836c58fc4b5532300a14844701caf89ba50811753d5c6e5362472e7b3",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "бо (A1, сполучник); бо БО¹, спол. причиновий. Уживається звичайно на початку підрядного речення, а іноді – після першого слова підрядного речення в знач., близькому до тому що, через те що.; \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-055:example",
+   "item": "W-055",
+   "facet": "example",
+   "value": {
+    "table": "literary_texts",
+    "source_file": "ukrlib-bahryanyi",
+    "chunk_id": "4400fcb5_c0190",
+    "row_id": 1438,
+    "chunk_sha256": "a14762165892692a760f2d06e812b801bb98fdb73e26ffb83e8876304b0d2c8e",
+    "offsets": [
+     982,
+     1021
+    ],
+    "plain": "Але вони не квапились, бо було ще рано.",
+    "passage_type": "literary_narration",
+    "why": "The narrator follows two people looking around town. Both clauses survive extraction and the second gives the reason they were taking their time."
+   },
+   "value_sha256": "6b1df304e3a142aefa33d37b4595506ee66731ff5fe16f6bce7f34e398060724",
+   "depends_on": [
+    "W-055:sense"
+   ],
+   "dependency_sha256": "3a6e89220644af580ee76a12b445ebf2470e7721183b1c1e12c3036467ad2009",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "6b1df304e3a142aefa33d37b4595506ee66731ff5fe16f6bce7f34e398060724",
+    "passage_type": "literary_narration",
+    "finding": "none",
+    "sources": "**але** — FOUND (3 analyses (1 distinct lemma)): але(conj), але(intj), але(part); **вони** — FOUND (1 analysis (1 distinct lemma)): вони(noun); **не** — FOUND (1 analysis (1 distinct lemma)): не(part); **квапились** — FOUND (1 analysis (1 distinct lemma)): квапитися(verb); **бо** — FOUND (2 analyses (1 distinct lemma)): бо(conj), бо(part); **було** — FOUND (1 analysis (1 distinct lemma)): бути(verb); **ще** — FOUND (1 analysis (1 distinct lemma)): ще(adv); **рано** — FOUND (2 analyses (2 distinct lemmas)): рана(noun), рано(adv); бо (A1, сполучник); \"stressed_form\": \"але́\"; \"stressed_form\": \"вони́\"; \"stressed_form\": \"ква́пились\"; \"stressed_form\": \"було́\"; \"stressed_form\": \"ра́но\"; \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-075:sense",
+   "item": "W-075",
+   "facet": "sense",
+   "value": {
+    "kind": "held",
+    "reason": "a1_meaning_source_missing",
+    "query_keys": [
+     "добрий"
+    ],
+    "detail": "Official and labelled mirror lookup returned zero for the adjective. The course greeting and English witness support ‘good’. ВТС is checking evidence only.",
+    "xref": null
+   },
+   "value_sha256": "fefed1aab7cac8fe672bea40223c5e6f92cd574d0547d1542a9baf17758b85b7",
+   "depends_on": [],
+   "dependency_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "held",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "fefed1aab7cac8fe672bea40223c5e6f92cd574d0547d1542a9baf17758b85b7",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "**добрий** — FOUND (4 analyses (2 distinct lemmas)): добрий(adj), добрий(adj), добрий(adj); добрий (A1, прикметник); \"matches_russian\": false; No official offline СУМ-20 entry is currently ingested for 'добрий'.",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-075:gloss",
+   "item": "W-075",
+   "facet": "gloss",
+   "value": {
+    "en": "good",
+    "usage": "The adjective appears in the course greeting."
+   },
+   "value_sha256": "1c94ce69e530a343ba21dc5e25623d4854f03c291e920588dddc78c58a04f8be",
+   "depends_on": [
+    "W-075:sense"
+   ],
+   "dependency_sha256": "511cad9fb45e048cca84c3f3b32f50d5a1612bc2013f28a3eb47467a155f6c95",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "held",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "1c94ce69e530a343ba21dc5e25623d4854f03c291e920588dddc78c58a04f8be",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "добрий (A1, прикметник); No official offline СУМ-20 entry is currently ingested for 'добрий'.; \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-075:example",
+   "item": "W-075",
+   "facet": "example",
+   "value": {
+    "table": "literary_texts",
+    "source_file": "ukrlib-franko",
+    "chunk_id": "a093edb6_c0055",
+    "row_id": 5886,
+    "chunk_sha256": "c6e695b8a796f6ac08e41e206b072b48e8d33adbc6ec1878173c4e6594a7c461",
+    "offsets": [
+     468,
+     486
+    ],
+    "plain": "Добрий день, пані!",
+    "passage_type": "literary_dialogue",
+    "why": "Mykhas stands, offers his hand and speaks to a visitor. The complete greeting contains the course adjective in its intended formula."
+   },
+   "value_sha256": "fe87ea2b08ecd245726d69ff14e2dcfe5efdfc026529a26417a7c21007c2a72a",
+   "depends_on": [
+    "W-075:sense"
+   ],
+   "dependency_sha256": "511cad9fb45e048cca84c3f3b32f50d5a1612bc2013f28a3eb47467a155f6c95",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "fe87ea2b08ecd245726d69ff14e2dcfe5efdfc026529a26417a7c21007c2a72a",
+    "passage_type": "literary_dialogue",
+    "finding": "none",
+    "sources": "**добрий** — FOUND (4 analyses (2 distinct lemmas)): добрий(adj), добрий(adj), добрий(adj); **день** — FOUND (2 analyses (1 distinct lemma)): день(noun), день(noun); **пані** — FOUND (21 analyses (3 distinct lemmas)): пан(noun), пані(noun), пані(noun); добрий (A1, прикметник); день (A1, іменник); \"stressed_form\": \"до́брий\"; \"stressed_form\": \"па́ні\"; \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-081:sense",
+   "item": "W-081",
+   "facet": "sense",
+   "value": {
+    "kind": "source",
+    "table": "sum20_mirror_articles",
+    "article_id": 52194,
+    "article_sha256": "6da7d33e5b9b9c9d6386779ebb21b799746864e86f405f0a74e7e856a223d519",
+    "partition": "МА́МА",
+    "sense": "1",
+    "offsets": [
+     18,
+     62
+    ],
+    "text": "Ласкаве називання матері й звертання до неї."
+   },
+   "value_sha256": "77435b2fe795fdc724d33fb1d522c56d69c9b76cab15157aedd44a8686e3cbdf",
+   "depends_on": [],
+   "dependency_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "77435b2fe795fdc724d33fb1d522c56d69c9b76cab15157aedd44a8686e3cbdf",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "**мама** — FOUND (1 analysis (1 distinct lemma)): мама(noun); мама (A1, іменник); \"matches_russian\": false; мама МА́МА, и, ж. Ласкаве називання матері й звертання до неї.",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-081:gloss",
+   "item": "W-081",
+   "facet": "gloss",
+   "value": {
+    "en": "mom",
+    "usage": null
+   },
+   "value_sha256": "b573d5d457cd4bd826783a49606e2f62893349a6fb354b3e181e658652f871e1",
+   "depends_on": [
+    "W-081:sense"
+   ],
+   "dependency_sha256": "eb8385f6f1b2ba549bdb43da1020e5af33f90f302b37815c823e9b4e062de18b",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "b573d5d457cd4bd826783a49606e2f62893349a6fb354b3e181e658652f871e1",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "мама (A1, іменник); мама МА́МА, и, ж. Ласкаве називання матері й звертання до неї.; \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-081:example",
+   "item": "W-081",
+   "facet": "example",
+   "value": {
+    "table": "literary_texts",
+    "source_file": "ukrlib-honchar",
+    "chunk_id": "36657397_c0178",
+    "row_id": 10721,
+    "chunk_sha256": "cb1848a41e49c0f1e4888f28115d40c23335f0101433e0e5bfbdee03721b631a",
+    "offsets": [
+     1834,
+     1850
+    ],
+    "plain": "І мама твоя тут!",
+    "passage_type": "literary_dialogue",
+    "why": "Someone on a train recognizes Tania and tells her who is also there. The standalone nominal clause identifies the family relationship."
+   },
+   "value_sha256": "3b61641003636ab571c9009bcf325962da27583dc414c08b3654cb70c6081283",
+   "depends_on": [
+    "W-081:sense"
+   ],
+   "dependency_sha256": "eb8385f6f1b2ba549bdb43da1020e5af33f90f302b37815c823e9b4e062de18b",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "3b61641003636ab571c9009bcf325962da27583dc414c08b3654cb70c6081283",
+    "passage_type": "literary_dialogue",
+    "finding": "none",
+    "sources": "**і** — FOUND (2 analyses (1 distinct lemma)): і(conj), і(part); **мама** — FOUND (1 analysis (1 distinct lemma)): мама(noun); **твоя** — FOUND (2 analyses (1 distinct lemma)): твій(adj), твій(adj); **тут** — FOUND (1 analysis (1 distinct lemma)): тут(adv); мама (A1, іменник); \"stressed_form\": \"ма́ма\"; \"stressed_form\": \"твоя́\"; \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-085:sense",
+   "item": "W-085",
+   "facet": "sense",
+   "value": {
+    "kind": "source",
+    "table": "sum20_mirror_articles",
+    "article_id": 123024,
+    "article_sha256": "6213d598eeee126a9e0a25521421beeca0dac6c76fe77dc96a0b7ebbd2249918",
+    "partition": "РІКА́",
+    "sense": "1",
+    "offsets": [
+     22,
+     150
+    ],
+    "text": "Водний потік, що живиться із джерела або стоком атмосферних опадів і тече по видовжених зниженнях рельєфу від верхів'я до гирла."
+   },
+   "value_sha256": "5877f44f81503c9b36c6c68f8433ad93503ef7ff1a9df9bff85821a67bce0fc7",
+   "depends_on": [],
+   "dependency_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "5877f44f81503c9b36c6c68f8433ad93503ef7ff1a9df9bff85821a67bce0fc7",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "**ріка** — FOUND (1 analysis (1 distinct lemma)): ріка(noun); ріка (B1, іменник); \"matches_russian\": false; ріка РІКА́, и́, ж. 1. Водний потік, що живиться із джерела або стоком атмосферних опадів і тече по видовжених зниженнях рельєфу від верхів'я до гирла.",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-085:gloss",
+   "item": "W-085",
+   "facet": "gloss",
+   "value": {
+    "en": "river",
+    "usage": null
+   },
+   "value_sha256": "4978a5d937ad872683a5327107dc1b3c88264e89cde5f5ecf4c74279450314af",
+   "depends_on": [
+    "W-085:sense"
+   ],
+   "dependency_sha256": "8625b0338b3cbd68c14fb244f5c3630b28127d2311c1a20362d149ce7b15393a",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "4978a5d937ad872683a5327107dc1b3c88264e89cde5f5ecf4c74279450314af",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "ріка (B1, іменник); 1. Водний потік, що живиться із джерела або стоком атмосферних опадів і тече по видовжених зниженнях рельєфу від верхів'я до гирла.; \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-085:example",
+   "item": "W-085",
+   "facet": "example",
+   "value": {
+    "table": "literary_texts",
+    "source_file": "ukrlib-franko",
+    "chunk_id": "af980716_c0007",
+    "row_id": 5825,
+    "chunk_sha256": "7069ca7d25bb6ec25a82706254ee737ee47d6731955c7bf03026501f83d5adbc",
+    "offsets": [
+     1947,
+     1976
+    ],
+    "plain": "Недалеко був міст через ріку.",
+    "passage_type": "literary_narration",
+    "why": "A narrator describes a bridge in the approach to a village. The bridge construction establishes the physical stream sense even outside the regional dialogue."
+   },
+   "value_sha256": "77909d61f8185aed0893e4e23c2a1ac8a47293a0ba667a71b2fd4135d925c92d",
+   "depends_on": [
+    "W-085:sense"
+   ],
+   "dependency_sha256": "8625b0338b3cbd68c14fb244f5c3630b28127d2311c1a20362d149ce7b15393a",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "77909d61f8185aed0893e4e23c2a1ac8a47293a0ba667a71b2fd4135d925c92d",
+    "passage_type": "literary_narration",
+    "finding": "none",
+    "sources": "**недалеко** — FOUND (1 analysis (1 distinct lemma)): недалеко(adv); **був** — FOUND (1 analysis (1 distinct lemma)): бути(verb); **міст** — FOUND (3 analyses (2 distinct lemmas)): міст(noun), міст(noun), місто(noun); **через** — FOUND (1 analysis (1 distinct lemma)): через(prep); **ріку** — FOUND (1 analysis (1 distinct lemma)): ріка(noun); ріка (B1, іменник); \"stressed_form\": \"недале́ко\"; \"stressed_form\": \"че́рез\"; \"stressed_form\": \"ріку́\"; \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-099:example",
+   "item": "W-099",
+   "facet": "example",
+   "value": {
+    "table": "literary_texts",
+    "source_file": "ukrlib-vinhranovskyi",
+    "chunk_id": "ef99e7c4_c0005",
+    "row_id": 40816,
+    "chunk_sha256": "866e641e2b76607e3963757d759e001ce33c996f5cc4a033f8ad3a36a53bb9e6",
+    "offsets": [
+     94,
+     123
+    ],
+    "plain": "Поліна Петрівна принесла чай.",
+    "passage_type": "literary_memoir",
+    "why": "A first-person memoir recounts a visit to Dovzhenko. The host brings tea in a complete narrative sentence. The source’s prose form is visible in the whole chunk.",
+    "effective_genre": {
+     "genre": "memoir",
+     "corpus_genre": "poetry",
+     "basis": "source work designation «Спогад»",
+     "evidence": {
+      "table": "literary_texts",
+      "source_file": "ukrlib-vinhranovskyi",
+      "chunk_id": "ef99e7c4_c0000",
+      "row_id": 40811,
+      "chunk_sha256": "20a4a9b9a2487ff5545c7faa53ca6d52eaf499828afa45f83ac5261853a62fc8",
+      "text": "Спогад"
+     }
+    }
+   },
+   "value_sha256": "e127abf93ed641bc97e168052a47685c7061467cc7c134accb7a8a88bf155b97",
+   "depends_on": [],
+   "dependency_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "e127abf93ed641bc97e168052a47685c7061467cc7c134accb7a8a88bf155b97",
+    "passage_type": "literary_memoir",
+    "finding": "none",
+    "sources": "**Поліна** — FOUND (1 analysis (1 distinct lemma)): Поліна(noun); **Петрівна** — FOUND (1 analysis (1 distinct lemma)): Петрівна(noun); **принесла** — FOUND (1 analysis (1 distinct lemma)): принести(verb); **чай** — FOUND (2 analyses (1 distinct lemma)): чай(noun), чай(noun); No results in PULS CEFR for: \"Поліна\"; \"stressed_form\": \"Полі́на\"; \"stressed_form\": \"Петрі́вна\"; \"stressed_form\": \"принесла́\"; \"matches_russian\": false; **[ef99e7c4_c0000]** — Спогад",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-113:sense",
+   "item": "W-113",
+   "facet": "sense",
+   "value": {
+    "kind": "source",
+    "table": "sum20_mirror_articles",
+    "article_id": 101340,
+    "article_sha256": "7d65f99cc780e79ce9e4ec5e373a873f2d2f8ad7e94e383674502b385bdb15f1",
+    "partition": "ПРИЛІТА́ТИ / ПРИЛЕТІ́ТИ",
+    "sense": "1",
+    "offsets": [
+     74,
+     120
+    ],
+    "text": "З'являтися де-небудь, пересуваючись у повітрі."
+   },
+   "value_sha256": "6898e93f929b63686b6629f8d57caaf5d4ff7feddea0727154ea51469f8885e8",
+   "depends_on": [],
+   "dependency_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "6898e93f929b63686b6629f8d57caaf5d4ff7feddea0727154ea51469f8885e8",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "**прилетіти** — FOUND (1 analysis (1 distinct lemma)): прилетіти(verb); прилетіти (B1, дієслово (док.)); \"matches_russian\": false; ПРИЛЕТІ́ТИ див. приліта́ти.; прилітати ПРИЛІТА́ТИ, а́ю, а́єш, недок., ПРИЛЕТІ́ТИ, ечу́, ети́ш, док. 1. З'являтися де-небудь, пересуваючись у повітрі.",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-113:gloss",
+   "item": "W-113",
+   "facet": "gloss",
+   "value": {
+    "en": "fly in",
+    "usage": "A completed arrival by flying."
+   },
+   "value_sha256": "7de387ffd2b741ab50f0f06f2e5ad662d3d4c9c8c78d0665fe491a200b2e1ae9",
+   "depends_on": [
+    "W-113:sense"
+   ],
+   "dependency_sha256": "f24b54d4e0b31442c3dd89eaadef0f89f0017d2faa004c10a5d4666664a5b4c9",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "7de387ffd2b741ab50f0f06f2e5ad662d3d4c9c8c78d0665fe491a200b2e1ae9",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "прилетіти (B1, дієслово (док.)); ПРИЛІТА́ТИ, а́ю, а́єш, недок., ПРИЛЕТІ́ТИ, ечу́, ети́ш, док. 1. З'являтися де-небудь, пересуваючись у повітрі.; \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-113:example",
+   "item": "W-113",
+   "facet": "example",
+   "value": {
+    "table": "literary_texts",
+    "source_file": "ukrlib-vinhranovskyi",
+    "chunk_id": "490a6e65_c0023",
+    "row_id": 40439,
+    "chunk_sha256": "ca7e406348753b8bababb288a45f2c361a19416d9f305a3a3df9097110b5d9a2",
+    "offsets": [
+     94,
+     118
+    ],
+    "plain": "Чомусь прилетіла ворона.",
+    "passage_type": "literary_narration",
+    "why": "A crow flies in and circles the wolf. The subject and completed arrival convey the literal perfective use."
+   },
+   "value_sha256": "d9274d710a04aa153947614389d80e11fccf62bb56b12a42e4647d7d28ed72fd",
+   "depends_on": [
+    "W-113:sense"
+   ],
+   "dependency_sha256": "f24b54d4e0b31442c3dd89eaadef0f89f0017d2faa004c10a5d4666664a5b4c9",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "d9274d710a04aa153947614389d80e11fccf62bb56b12a42e4647d7d28ed72fd",
+    "passage_type": "literary_narration",
+    "finding": "none",
+    "sources": "**чомусь** — FOUND (3 analyses (2 distinct lemmas)): чомусь(adv), щось(noun), щось(noun); **прилетіла** — FOUND (1 analysis (1 distinct lemma)): прилетіти(verb); **ворона** — FOUND (6 analyses (3 distinct lemmas)): ворон(noun), ворон(noun), ворон(noun); прилетіти (B1, дієслово (док.)); ворона (B2, іменник): птах; \"stressed_form\": \"чому́сь\"; \"stressed_form\": \"прилеті́ла\"; \"stressed_form\": \"воро́на\"; \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-161:sense",
+   "item": "W-161",
+   "facet": "sense",
+   "value": {
+    "kind": "source",
+    "table": "sum20_mirror_articles",
+    "article_id": 108340,
+    "article_sha256": "8a24752a25577d543023dd8b74282f8b135df82b42838025867abd26fc740dfa",
+    "partition": "ПТАХ",
+    "sense": "1",
+    "offsets": [
+     25,
+     112
+    ],
+    "text": "Хребетна тварина, яка має тіло, вкрите пір'ям, дзьоб і замість передніх кінцівок крила."
+   },
+   "value_sha256": "d78ce46daea4a55b227349b35904f43aacde07d7007b65c4d0e2b912475992ab",
+   "depends_on": [],
+   "dependency_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "d78ce46daea4a55b227349b35904f43aacde07d7007b65c4d0e2b912475992ab",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "**птах** — FOUND (1 analysis (1 distinct lemma)): птах(noun); птах (A1, іменник); \"matches_russian\": false; птах ПТАХ, пта́ха, ч. 1. Хребетна тварина, яка має тіло, вкрите пір'ям, дзьоб і замість передніх кінцівок крила.",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-161:gloss",
+   "item": "W-161",
+   "facet": "gloss",
+   "value": {
+    "en": "bird",
+    "usage": null
+   },
+   "value_sha256": "0b2442e87ea36890a8f9434f1a95de8d54d1788696fde46d481a12c9c7979ff6",
+   "depends_on": [
+    "W-161:sense"
+   ],
+   "dependency_sha256": "997ee657c537f315d0e3e2da4f34d79a7a3826a20f2db85b682c6fa96bcdfbf1",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "0b2442e87ea36890a8f9434f1a95de8d54d1788696fde46d481a12c9c7979ff6",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "птах (A1, іменник); 1. Хребетна тварина, яка має тіло, вкрите пір'ям, дзьоб і замість передніх кінцівок крила.; \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-161:example",
+   "item": "W-161",
+   "facet": "example",
+   "value": {
+    "table": "literary_texts",
+    "source_file": "ukrlib-dovzhenko",
+    "chunk_id": "4103df1b_c0044",
+    "row_id": 3606,
+    "chunk_sha256": "1290d3786ad1befb6bcc6345963ab60b666f1b6997f63418424c2c661169d2a6",
+    "offsets": [
+     173,
+     187
+    ],
+    "plain": "Птахи кричать.",
+    "passage_type": "literary_narration",
+    "why": "The narration describes an ocean scene with birds and whales. The short complete clause names actual birds."
+   },
+   "value_sha256": "2a9967b57ef2e04712bb7fcf682396e28851b545e0b57fabb0a9cc1578b19f3c",
+   "depends_on": [
+    "W-161:sense"
+   ],
+   "dependency_sha256": "997ee657c537f315d0e3e2da4f34d79a7a3826a20f2db85b682c6fa96bcdfbf1",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "2a9967b57ef2e04712bb7fcf682396e28851b545e0b57fabb0a9cc1578b19f3c",
+    "passage_type": "literary_narration",
+    "finding": "none",
+    "sources": "**птахи** — FOUND (4 analyses (2 distinct lemmas)): птах(noun), птах(noun), птах(noun); **кричать** — FOUND (2 analyses (1 distinct lemma)): кричати(verb), кричати(verb); птах (A1, іменник); \"stressed_form\": \"птахи́\"; \"stressed_form\": \"крича́ть\"; \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-164:sense",
+   "item": "W-164",
+   "facet": "sense",
+   "value": {
+    "kind": "source",
+    "table": "sum20_mirror_articles",
+    "article_id": 161953,
+    "article_sha256": "9803f832fec23f2e787e75c889b8fd60b66eafe316c7d3374f0dc6e8a3b9cd63",
+    "partition": "ЩО¹",
+    "sense": "1",
+    "offsets": [
+     124,
+     181
+    ],
+    "text": "Означає загальне питання про предмет, явище, дію і т. ін."
+   },
+   "value_sha256": "dbd75df2774a138f8aef39c986f7611e919b52e8ac0c150468b8f2a58a25f573",
+   "depends_on": [],
+   "dependency_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "dbd75df2774a138f8aef39c986f7611e919b52e8ac0c150468b8f2a58a25f573",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "**що** — FOUND (3 analyses (1 distinct lemma)): що(conj), що(noun), що(noun); що (A1, займенник); \"matches_russian\": false; що ЩО¹, чого́, знах. в. що, а після прийм. за, про, через та ін. також ві́що, займ. 1. також з підсил. част. ж, б, то, пит. Означає загальне питання про предмет, явище, дію і т. ін.",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-164:gloss",
+   "item": "W-164",
+   "facet": "gloss",
+   "value": {
+    "en": "what",
+    "usage": "Asks about a thing or an action."
+   },
+   "value_sha256": "cfcbf395b0f1679fba3eb50771e4695a56240ccb55768d0e28de0c7b58506dff",
+   "depends_on": [
+    "W-164:sense"
+   ],
+   "dependency_sha256": "046843a53e09f1f81d1420492a003345d57df9c84ddce985fd600b5576fd314a",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "cfcbf395b0f1679fba3eb50771e4695a56240ccb55768d0e28de0c7b58506dff",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "що (A1, займенник); 1. також з підсил. част. ж, б, то, пит. Означає загальне питання про предмет, явище, дію і т. ін.; \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-164:example",
+   "item": "W-164",
+   "facet": "example",
+   "value": {
+    "table": "literary_texts",
+    "source_file": "ukrlib-andiyevska",
+    "chunk_id": "e4b5541c_c0059",
+    "row_id": 165,
+    "chunk_sha256": "9e94e65f144b6ea22d9dbbe5acdce9a50e6058303b58e77c39bf2536df830bcb",
+    "offsets": [
+     844,
+     864
+    ],
+    "plain": "А що ти зараз робиш?",
+    "passage_type": "literary_dialogue",
+    "why": "A character asks another about his current activity during their exchange. The target asks what he is doing."
+   },
+   "value_sha256": "8bd677add0666645ca6d6a574dc3b6643dbbfc1179d1d68598a623ab6de819a6",
+   "depends_on": [
+    "W-164:sense"
+   ],
+   "dependency_sha256": "046843a53e09f1f81d1420492a003345d57df9c84ddce985fd600b5576fd314a",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "8bd677add0666645ca6d6a574dc3b6643dbbfc1179d1d68598a623ab6de819a6",
+    "passage_type": "literary_dialogue",
+    "finding": "none",
+    "sources": "**а** — FOUND (3 analyses (1 distinct lemma)): а(conj), а(intj), а(part); **що** — FOUND (3 analyses (1 distinct lemma)): що(conj), що(noun), що(noun); **ти** — FOUND (2 analyses (1 distinct lemma)): ти(noun), ти(noun); **зараз** — FOUND (2 analyses (2 distinct lemmas)): зараз(adv), зараза(noun); **робиш** — FOUND (1 analysis (1 distinct lemma)): робити(verb); що (A1, займенник); \"stressed_form\": \"за́раз\"; \"stressed_form\": \"ро́биш\"; \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-167:sense",
+   "item": "W-167",
+   "facet": "sense",
+   "value": {
+    "kind": "source",
+    "table": "sum20_mirror_articles",
+    "article_id": 73393,
+    "article_sha256": "e130e339c3b87f2f681cf26b4be0d469779067064b1d7aca1c4c8014d6dbcf89",
+    "partition": "ОДИ́Н",
+    "sense": "1/quantity",
+    "offsets": [
+     186,
+     209
+    ],
+    "text": "Кількість із 1 одиниці."
+   },
+   "value_sha256": "fb416a96a167b6b4fd043d22a24c2b41ff9f1d3f877be33e60159d83043ed5ed",
+   "depends_on": [],
+   "dependency_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "fb416a96a167b6b4fd043d22a24c2b41ff9f1d3f877be33e60159d83043ed5ed",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "**один** — FOUND (2 analyses (1 distinct lemma)): один(numr), один(numr); один (A1, числівник): кількісний числівник; \"matches_russian\": false; один ОДИ́Н, одного́, ч.; ОДНА́, одніє́ї і одно́ї, ж.; ОДНО́ і ОДНЕ́, одного́, с. (мн. одні́, одни́х), числ. кільк. 1. Назва числа 1 і його цифрового позначення. До одного додати два; // Кількість із 1 одиниці.",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-167:gloss",
+   "item": "W-167",
+   "facet": "gloss",
+   "value": {
+    "en": "one",
+    "usage": "Counts one unit in this example."
+   },
+   "value_sha256": "e97548da9dc557da318b8f459d979da441c0cab5a288500b690116c1881840aa",
+   "depends_on": [
+    "W-167:sense"
+   ],
+   "dependency_sha256": "b010456a5beff5c27f0aeab25878cb16f287f1de88b4daa144fb170900d0b4f8",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "e97548da9dc557da318b8f459d979da441c0cab5a288500b690116c1881840aa",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "один (A1, числівник): кількісний числівник; // Кількість із 1 одиниці.; \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-167:example",
+   "item": "W-167",
+   "facet": "example",
+   "value": {
+    "table": "literary_texts",
+    "source_file": "ukrlib-samchuk",
+    "chunk_id": "22e255be_c0147",
+    "row_id": 34622,
+    "chunk_sha256": "8cd7d7cb7ed7ad1d2b57eb00236e3c094301ba7b6b5d26fffe1ab014290ccef1",
+    "offsets": [
+     684,
+     705
+    ],
+    "plain": "І минав ще один день.",
+    "passage_type": "literary_narration",
+    "why": "The narration moves from an afternoon walk to the next day. The numeral explicitly counts one day."
+   },
+   "value_sha256": "0b2546fc357f84def56332820a1d9459798a69c77a136449f0255b42d16b266d",
+   "depends_on": [
+    "W-167:sense"
+   ],
+   "dependency_sha256": "b010456a5beff5c27f0aeab25878cb16f287f1de88b4daa144fb170900d0b4f8",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "0b2546fc357f84def56332820a1d9459798a69c77a136449f0255b42d16b266d",
+    "passage_type": "literary_narration",
+    "finding": "none",
+    "sources": "**і** — FOUND (2 analyses (1 distinct lemma)): і(conj), і(part); **минав** — FOUND (1 analysis (1 distinct lemma)): минати(verb); **ще** — FOUND (1 analysis (1 distinct lemma)): ще(adv); **один** — FOUND (2 analyses (1 distinct lemma)): один(numr), один(numr); **день** — FOUND (2 analyses (1 distinct lemma)): день(noun), день(noun); один (A1, числівник): кількісний числівник; минати (B1, дієслово (недок.)); \"stressed_form\": \"мина́в\"; \"stressed_form\": \"оди́н\"; \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-203:sense",
+   "item": "W-203",
+   "facet": "sense",
+   "value": {
+    "kind": "source",
+    "table": "sum20_mirror_articles",
+    "article_id": 48078,
+    "article_sha256": "681e6c6b526c3e902b5f852f0fae4e0523b341768f38689f64ee83958a5cec83",
+    "partition": "КІТ",
+    "sense": "1",
+    "offsets": [
+     19,
+     65
+    ],
+    "text": "Свійська тварина родини котячих; самець кішки."
+   },
+   "value_sha256": "45ccd59d6732819fc3a6f89dc3648799919637074eef0b48728a7a59011d724f",
+   "depends_on": [],
+   "dependency_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "45ccd59d6732819fc3a6f89dc3648799919637074eef0b48728a7a59011d724f",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "**кіт** — FOUND (1 analysis (1 distinct lemma)): кіт(noun); кіт (A1, іменник); \"matches_russian\": false; кіт КІТ, кота́, ч. Свійська тварина родини котячих; самець кішки.",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-203:gloss",
+   "item": "W-203",
+   "facet": "gloss",
+   "value": {
+    "en": "cat",
+    "usage": null
+   },
+   "value_sha256": "6cbfd1c5a3ff9a5be082e27e09d9972ff8f00039cafb60542dea7c3f9721a249",
+   "depends_on": [
+    "W-203:sense"
+   ],
+   "dependency_sha256": "186ebd8f8572e30f2b0d0011e4d98620f0d9a147e1f45d786f68ed5c67330b6f",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "6cbfd1c5a3ff9a5be082e27e09d9972ff8f00039cafb60542dea7c3f9721a249",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "кіт (A1, іменник); кіт КІТ, кота́, ч. Свійська тварина родини котячих; самець кішки.; \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-203:example",
+   "item": "W-203",
+   "facet": "example",
+   "value": {
+    "table": "literary_texts",
+    "source_file": "ukrlib-yanovsky",
+    "chunk_id": "e06aead8_c0015",
+    "row_id": 43995,
+    "chunk_sha256": "a6b9bfcfe16e383ae38f218096a94c45fbc42639a2064a91381a6278ea77020d",
+    "offsets": [
+     1143,
+     1185
+    ],
+    "plain": "Який чудний кіт – он крадеться до горобця.",
+    "passage_type": "literary_dialogue",
+    "why": "Two characters watch an actual cat creeping toward a sparrow. The sentence shows the animal sense independently."
+   },
+   "value_sha256": "07d355bff8af4c7a87c4a3fe7e40b86b63f53f976de4faf799e53d03c5d4f6bb",
+   "depends_on": [
+    "W-203:sense"
+   ],
+   "dependency_sha256": "186ebd8f8572e30f2b0d0011e4d98620f0d9a147e1f45d786f68ed5c67330b6f",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "07d355bff8af4c7a87c4a3fe7e40b86b63f53f976de4faf799e53d03c5d4f6bb",
+    "passage_type": "literary_dialogue",
+    "finding": "none",
+    "sources": "**який** — FOUND (2 analyses (1 distinct lemma)): який(adj), який(adj); **чудний** — FOUND (3 analyses (1 distinct lemma)): чудний(adj), чудний(adj), чудний(adj); **кіт** — FOUND (1 analysis (1 distinct lemma)): кіт(noun); **он** — FOUND (1 analysis (1 distinct lemma)): он(part); **крадеться** — FOUND (1 analysis (1 distinct lemma)): крастися(verb); **до** — FOUND (15 analyses (1 distinct lemma)): до(noun), до(noun), до(noun); **горобця** — FOUND (2 analyses (1 distinct lemma)): горобець(noun), горобець(noun); кіт (A1, іменник); горобець (A2, іменник): птахи; \"stressed_form\": \"яки́й\"; \"stressed_form\": \"чудни́й\"; \"stressed_form\": \"кра́деться\"; \"stressed_form\": \"горобця́\"; \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-279:sense",
+   "item": "W-279",
+   "facet": "sense",
+   "value": {
+    "kind": "source",
+    "table": "sum20_mirror_articles",
+    "article_id": 162637,
+    "article_sha256": "914528827d81c9d9e99e9950f9e4c91c37df6c92f5fb61e0b31bf5651abc51cd",
+    "partition": "ЯК²",
+    "sense": "1",
+    "offsets": [
+     780,
+     840
+    ],
+    "text": "Означає питання про спосіб дії, стан, обставини; яким чином."
+   },
+   "value_sha256": "751b16913101b972525bbac000fc18d1803117d6a2ba118f86f5f1315b563b8a",
+   "depends_on": [],
+   "dependency_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "751b16913101b972525bbac000fc18d1803117d6a2ba118f86f5f1315b563b8a",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "**як** — FOUND (4 analyses (1 distinct lemma)): як(adv), як(conj), як(noun); як (A1, прислівник); \"matches_russian\": false; ЯК², присл. 1. пит. Означає питання про спосіб дії, стан, обставини; яким чином.",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-279:gloss",
+   "item": "W-279",
+   "facet": "gloss",
+   "value": {
+    "en": "how",
+    "usage": "The name question is idiomatically ‘What is your name?’ in English."
+   },
+   "value_sha256": "d7c9bb0c692c303756a203968e5bda51fc0696c65fbc4747e39b72dfb118c5e7",
+   "depends_on": [
+    "W-279:sense"
+   ],
+   "dependency_sha256": "ea573044e68bc43ec0f2137de63fdb4968c412b91569152f51149b2290418de1",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "d7c9bb0c692c303756a203968e5bda51fc0696c65fbc4747e39b72dfb118c5e7",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "як (A1, прислівник); ЯК², присл. 1. пит. Означає питання про спосіб дії, стан, обставини; яким чином.; \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-279:example",
+   "item": "W-279",
+   "facet": "example",
+   "value": {
+    "table": "literary_texts",
+    "source_file": "ukrlib-bahryanyi",
+    "chunk_id": "4400fcb5_c0055",
+    "row_id": 1303,
+    "chunk_sha256": "1ab9d5cb629e80e55119a3fd2b6500472be003426d493f4fea78ddd0b25aad89",
+    "offsets": [
+     1240,
+     1254
+    ],
+    "plain": "Як тебе звати?",
+    "passage_type": "literary_dialogue",
+    "why": "One character asks another for their name. The complete question shows the manner interrogative in the course’s introduction formula."
+   },
+   "value_sha256": "5f7858aebb2e6b57ba7535077a5d68b46b99141b2b01d08efe0731c58c5c1fb0",
+   "depends_on": [
+    "W-279:sense"
+   ],
+   "dependency_sha256": "ea573044e68bc43ec0f2137de63fdb4968c412b91569152f51149b2290418de1",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "5f7858aebb2e6b57ba7535077a5d68b46b99141b2b01d08efe0731c58c5c1fb0",
+    "passage_type": "literary_dialogue",
+    "finding": "none",
+    "sources": "**як** — FOUND (4 analyses (1 distinct lemma)): як(adv), як(conj), як(noun); **тебе** — FOUND (2 analyses (1 distinct lemma)): ти(noun), ти(noun); **звати** — FOUND (1 analysis (1 distinct lemma)): звати(verb); як (A1, прислівник); \"stressed_form\": \"тебе́\"; \"stressed_form\": \"зва́ти\"; \"stressed_form\": \"спра́ви\"; \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-286:sense",
+   "item": "W-286",
+   "facet": "sense",
+   "value": {
+    "kind": "held",
+    "reason": "a1_meaning_target_missing",
+    "query_keys": [
+     "цей"
+    ],
+    "detail": "The mirror’s demonstrative cross-reference resolves only as far as the printed pointer. No admitted article is served at its target; the adjacent particle partition cannot supply the demonstrative meaning.",
+    "xref": {
+     "table": "sum20_mirror_articles",
+     "article_id": 154340,
+     "article_sha256": "9420dc2fc9b72ef5a7ec68c1f1fd64ede8e10565236597f06c04cfad8172c9bd",
+     "offsets": [
+      2550,
+      2563
+     ],
+     "text": "ЦЕ² див. цей.",
+     "target": "цей"
+    }
+   },
+   "value_sha256": "0a8a2033d7ff22b9779564eded3da51676cc15ea724d6e594719e81a69afbe92",
+   "depends_on": [],
+   "dependency_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "held",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "0a8a2033d7ff22b9779564eded3da51676cc15ea724d6e594719e81a69afbe92",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "**це** — FOUND (5 analyses (2 distinct lemmas)): це(noun), це(noun), це(part); **цей** — FOUND (2 analyses (1 distinct lemma)): цей(adj), цей(adj); це (A1, займенник); \"matches_russian\": false; ЦЕ² див. цей.; No official offline СУМ-20 entry is currently ingested for 'цей'.",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-286:gloss",
+   "item": "W-286",
+   "facet": "gloss",
+   "value": {
+    "en": "this; this is",
+    "usage": "Use the plain nominative for identification as in the example."
+   },
+   "value_sha256": "db429663ede727f9aced198c121ca8897e6f2467e2e2c83e61b66107cbae7667",
+   "depends_on": [
+    "W-286:sense"
+   ],
+   "dependency_sha256": "45deca4a97c99b3634d7911af21344ec53f90c11c8e6e8b3237c689205f0ae03",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "held",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "db429663ede727f9aced198c121ca8897e6f2467e2e2c83e61b66107cbae7667",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "це (A1, займенник); ЦЕ² див. цей.; No official offline СУМ-20 entry is currently ingested for 'цей'.; \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-286:example",
+   "item": "W-286",
+   "facet": "example",
+   "value": {
+    "table": "literary_texts",
+    "source_file": "ukrlib-bahryanyi",
+    "chunk_id": "92bb2d2f_c0014",
+    "row_id": 1891,
+    "chunk_sha256": "555eeae3d33e2747077b086486c5e84c2ac6f0350b98ba9a4db2dba75a327bdb",
+    "offsets": [
+     595,
+     609
+    ],
+    "plain": "Це мій дядько!",
+    "passage_type": "literary_play_dialogue",
+    "why": "A character identifies their uncle for another speaker. The demonstrative is used in the identification construction taught in the course.",
+    "effective_genre": {
+     "genre": "play",
+     "corpus_genre": "prose",
+     "basis": "speaker labels and stage direction",
+     "evidence": {
+      "table": "literary_texts",
+      "source_file": "ukrlib-bahryanyi",
+      "chunk_id": "92bb2d2f_c0014",
+      "row_id": 1891,
+      "chunk_sha256": "555eeae3d33e2747077b086486c5e84c2ac6f0350b98ba9a4db2dba75a327bdb",
+      "offsets": [
+       515,
+       540
+      ]
+     }
+    }
+   },
+   "value_sha256": "a0fc1db2fcb92169f14df495e7282ddce7bdb56f1bc4f3aa0f2644a4da8dc561",
+   "depends_on": [
+    "W-286:sense"
+   ],
+   "dependency_sha256": "45deca4a97c99b3634d7911af21344ec53f90c11c8e6e8b3237c689205f0ae03",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    },
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-b8b2-wcredesign4-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "a0fc1db2fcb92169f14df495e7282ddce7bdb56f1bc4f3aa0f2644a4da8dc561",
+    "passage_type": "literary_play_dialogue",
+    "finding": "none",
+    "sources": "**це** — FOUND (5 analyses (2 distinct lemmas)): це(noun), це(noun), це(part); **мій** — FOUND (3 analyses (1 distinct lemma)): мій(adj), мій(adj), мій(adj); **дядько** — FOUND (1 analysis (1 distinct lemma)): дядько(noun); це (A1, займенник); дядько (A1, іменник); \"stressed_form\": \"дя́дько\"; \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-287:sense",
+   "item": "W-287",
+   "facet": "sense",
+   "value": {
+    "kind": "course_formula",
+    "reading": "situational greeting"
+   },
+   "value_sha256": "1588893cd05477e463ce403bf29a57f070f5032e813486b93679dd68d9523c13",
+   "depends_on": [],
+   "dependency_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "1588893cd05477e463ce403bf29a57f070f5032e813486b93679dd68d9523c13",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "**добрий** — FOUND (4 analyses (2 distinct lemmas)): добрий(adj), добрий(adj), добрий(adj); **день** — FOUND (2 analyses (1 distinct lemma)): день(noun), день(noun); добрий (A1, прикметник); день (A1, іменник); \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-287:gloss",
+   "item": "W-287",
+   "facet": "gloss",
+   "value": {
+    "en": "hello",
+    "usage": "A polite daytime greeting."
+   },
+   "value_sha256": "e415fd813ccec5db9d0359a05eeb211b3cbcb48b564ac3995a6ac31043d0434a",
+   "depends_on": [
+    "W-287:sense"
+   ],
+   "dependency_sha256": "76fc2170a20e7247ad297a5b87396a4ba32d9a50554d86fc2ead4d79ba289b8f",
+   "contributors": [
+    {
+     "model": "gpt-6.2-sol",
+     "family": "openai",
+     "harness": "codex",
+     "run": "cto-96a5-wcredesign2-sol"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev1"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "e415fd813ccec5db9d0359a05eeb211b3cbcb48b564ac3995a6ac31043d0434a",
+    "passage_type": null,
+    "finding": "none",
+    "sources": "добрий (A1, прикметник); день (A1, іменник); \"stressed_form\": \"до́брий\"; \"matches_russian\": false",
+    "reply_sha256": "a21bd0a4aa755f9a0160cb8f4103f255de5f47acc1e3b0e6adeda8c5763236b6",
+    "tool_calls": {
+     "verify_words": 2,
+     "verify_lemma": 1,
+     "verify_stresses": 1,
+     "query_cefr_level": 31,
+     "check_russian_shadow": 26,
+     "query_sum20": 26,
+     "query_ulif": 5,
+     "query_pravopys": 3,
+     "search_slovnyk_me": 3,
+     "get_chunk_context": 3,
+     "search_style_guide": 3,
+     "search_text": 3
+    }
+   }
+  },
+  {
+   "decision_id": "W-287:example",
+   "item": "W-287",
+   "facet": "example",
+   "value": {
+    "table": "literary_texts",
+    "source_file": "ukrlib-samchuk",
+    "chunk_id": "efaf690e_c0012",
+    "row_id": 33502,
+    "chunk_sha256": "f1db18ecc03b5364fbe85f768f287f3e7215ad4b231ef75ad7529b0665c37097",
+    "offsets": [
+     1679,
+     1701
+    ],
+    "plain": "Добрий день, Володьку!",
+    "passage_type": "literary_dialogue",
+    "why": "A boy greets Volodko by name while he plays outside during the day; Volodko answers the greeting."
+   },
+   "value_sha256": "a4908b1b7632f359ba6bd4ce95d32d9966108c110ca6cf0e3edc3f0300bc6b13",
+   "depends_on": [
+    "W-287:sense"
+   ],
+   "dependency_sha256": "76fc2170a20e7247ad297a5b87396a4ba32d9a50554d86fc2ead4d79ba289b8f",
+   "contributors": [
+    {
+     "model": "claude-opus-5-5",
+     "family": "anthropic",
+     "harness": "claude-code",
+     "run": "cto-cf95-wcpilot-opus"
+    }
+   ],
+   "state": "pending_independent",
+   "review": {
+    "reviewer": {
+     "model": "gemini-4-neon-high",
+     "family": "google",
+     "harness": "agy",
+     "run": "cto-cf95-wcpilot-opus-decrev4"
+    },
+    "verdict": "APPROVE",
+    "value_sha256": "a4908b1b7632f359ba6bd4ce95d32d9966108c110ca6cf0e3edc3f0300bc6b13",
+    "passage_type": "literary_dialogue",
+    "finding": "none",
+    "sources": "- **добрий** — FOUND (4 analyses (2 distinct lemmas)): добрий(adj), добрий(adj), добрий(adj); - **день** — FOUND (2 analyses (1 distinct lemma)): день(noun), день(noun); - **Володьку** — FOUND (4 analyses (2 distinct lemmas)): Володька(noun), Володько(noun), Володько(noun); adj:m:v_naz:compb; noun:inanim:m:v_naz; noun:anim:m:v_kly:prop:lname; добрий (A1, прикметник); день (A1, іменник); \"matches_russian\": false; \"russian_lemma\": \"володька\"; — Добрий день, Володьку!; No results in Антоненко-Давидович for: \"добрий день\"; Український правопис (2019), § 87. Кличний відмінок",
+    "reply_sha256": "b1bfe2a6016082961e93a8d1bb5d18682c9478980dcaa1bdc0b252daa762ca66",
+    "tool_calls": {
+     "verify_words": 1,
+     "inspect_words": 1,
+     "query_cefr_level": 2,
+     "check_russian_shadow": 3,
+     "get_chunk_context": 1,
+     "search_literary": 1,
+     "search_style_guide": 1,
+     "search_text": 1,
+     "query_sum20": 1,
+     "query_pravopys": 2
+    }
+   }
+  }
+ ]
+}

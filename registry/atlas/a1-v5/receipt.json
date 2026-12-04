@@ -1,0 +1,66 @@
+{
+ "certification": "pilot_replay_passed",
+ "compiler_revision": "17e225922b8f9ad8e04e1de18125463ac48e96edceabfaf980495b6d7b48a07d",
+ "coverage": {
+  "a1_meaning_holds": [
+   "W-021",
+   "W-075",
+   "W-286"
+  ],
+  "cohort_denominator": 311,
+  "expression": 1,
+  "held": 1,
+  "identity_holds": [
+   "W-081"
+  ],
+  "lesson_context": 1,
+  "linked": 17,
+  "pilot_items": 20
+ },
+ "decisions": {
+  "approved": 52,
+  "held": 6
+ },
+ "inputs": {
+  "decisions_sha256": "f190ba46acaf61d2410d4aac0cabf074fec6a71dc732cbfbd82a04c657f1a7b9",
+  "design_sha256": "9a610f38da2800d62a36bfdeacdd0fedca4d56d153f5c39907216cff72220041",
+  "inventory_sha256": "4cbcb769f0e8379d43a2cd86e48ef353e2328e0b5a895b410f540547cc409a59",
+  "pilot_sha256": "faab7f824832af84ed88d367c52dcd4d5b3851077d0d910dc9c98504862006d3",
+  "selection_sha256": "36792abc3396ffd02ef484a898b293454f52c9fcb74f3c376815da7a77c4ceac"
+ },
+ "ledger_sha256": "88d51e717b673f0172a949fe36cf4ed66f18b362903de4b97418e9071c77d504",
+ "publication": {
+  "blocked": 7,
+  "context_only": 3,
+  "ready": 10
+ },
+ "record_digests": {
+  "W-002": "8724859fed6aed2d039608e7fd440b9f2f0a9745cec824cd5d10e272e4441806",
+  "W-003": "cd6c1b2fb3ee5fffe3950fd6f07552309ce2437a3bbecfd3cab848f774d725f7",
+  "W-009": "858d26e35b9f2aaee51fb19f4d0711037a32e282b49868b65d72f910ec143c62",
+  "W-010": "7952c565c3bf6b2a6a3d6ae74c5f87e34bafb4d372412a9b42d7e185209f4d56",
+  "W-018": "ccd37cc6ccca947747e0613ec339f2a07534dfb38108c361f116df35dfcebf53",
+  "W-021": "a38d30194086c78cc637abe78e2ff6fb51d2bccb0cd45365a49f6579d1a54755",
+  "W-050": "c3dc10acb7b278cd9aed1b80e581bccb51e86617ce845597153f87ebeb719a83",
+  "W-055": "9383391497bf82e23d5201388db3576125a302521b1bd4d8f14d8fa17ff56d6c",
+  "W-075": "dfaabc55358e1a581a50115686945721b4df805f52efc4016feacbf12f484370",
+  "W-081": "953656556127a217e9eae5b577db225faf333b57006a2881bd593af25c28776e",
+  "W-085": "90a40238770114d6aad8c68d1d512d77289e501d6c0338b3ca0f10b8f04cbd9a",
+  "W-099": "6b3731ee3960c1afbcae8e806c2d71486d76507c84f75abf6d8ca2c4464960d2",
+  "W-113": "9c0df51f21f327d46220bd7b19b51078896aa8a37498c897fc5ec85a5c5dab98",
+  "W-161": "9ecae619ba4c703fd397e9e50ab6aae1ba1dbedbf72144c51aba26ae9281fac3",
+  "W-164": "5e57edeb4b45b63640be2a9673878f438f20e3fa099417b83715c78e11d232a9",
+  "W-167": "ccd2f679dc170e1951dff1b24126a56c3ae8b1a70efcd234221dac8a41372a87",
+  "W-203": "582d1e97042348081e55cc430ed7a68fd7ff68948fe141f5046c6d8aa162d75b",
+  "W-279": "27550a131824bf94d823716a653ff8121dc8bae920057d6ba96aba4175786394",
+  "W-286": "0d8afa8104a5ae5409f2ad5ee299c059bbceee87701ffcbedb54d9f1bbe73ef3",
+  "W-287": "227c874c8c25a8c5e26e4f5e462b4b92aa8f931cc0941c92c95c1fdbdc238b82"
+ },
+ "records_sha256": "fd0e8ff31eb099d6ee919103973186c5570b65d33e73b4e2b4a53373e205c571",
+ "schema": "word-card-certification-receipt.v5",
+ "source_pins": {
+  "sources_generation": "sources.20261202T222103Z-f08e0c616bf2",
+  "stress_oracle_sha256": "f1b177c08e9065e00feece6f492f507afe3f8371f8aa5f8d04713fbf9e41baf7",
+  "vesum_build_sha256": "4bf9f54fa803c64313c9bfadfe37e71585a6548d380b674614d9a396d65b7632"
+ }
+}
