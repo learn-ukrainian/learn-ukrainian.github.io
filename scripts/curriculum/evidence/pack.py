@@ -644,12 +644,16 @@ def image_file_digest(image: dict[str, Any], *, repo_root: Path | None = None) -
     and ``lock_mismatch`` when its bytes differ from ``sha256`` (#13687). The schemas own the
     license, attribution and path-shape rules.
     """
-    root = (repo_root or REPO_ROOT).resolve()
     rid = image.get("id")
-    path = (root / str(image.get("file") or "")).resolve()
-    if not path.is_relative_to(root) or not path.is_file():
-        raise ValueError(f"{codes.SOURCE_UNAVAILABLE}: image {rid} file {image.get('file')!r} not found")
-    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    try:
+        root = (repo_root or REPO_ROOT).resolve()
+        path = (root / str(image.get("file") or "")).resolve()
+        if not path.is_relative_to(root) or not path.is_file():
+            raise ValueError(f"{codes.SOURCE_UNAVAILABLE}: image {rid} file {image.get('file')!r} not found")
+        data = path.read_bytes()
+    except OSError as exc:  # symlink loop (OSError on 3.13+), permission or read failure
+        raise ValueError(f"{codes.SOURCE_UNAVAILABLE}: image {rid} file {image.get('file')!r} unreadable: {exc}") from exc
+    digest = hashlib.sha256(data).hexdigest()
     if digest != image.get("sha256"):
         raise ValueError(f"{codes.LOCK_MISMATCH}: image {rid} file {image.get('file')!r} sha256 {digest} != pinned {image.get('sha256')}")
     return digest
