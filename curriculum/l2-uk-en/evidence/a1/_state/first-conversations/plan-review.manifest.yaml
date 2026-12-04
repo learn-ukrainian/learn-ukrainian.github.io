@@ -34,13 +34,13 @@ inputs:
     sha256: d22c3b64cbc468d3d9e5dbb99cc7c7d1e635148d872cf007403c69c62a528976
   validate_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/first-conversations/plan-validate.report.json
-    sha256: f53e501822cdc91b6c586386ae6b76549195ace93fff51b9401aeffe80dffcf8
+    sha256: 1b0c1b42b5996387884ad022704b9fb02e597ad746c2e00dd27407017f2b3a85
   words:
     path: curriculum/l2-uk-en/evidence/a1/_words.yaml
-    sha256: d918d3155c15d290e57204b5c6a80c3b575d8f3a55a538c176e213f6d39615e4
+    sha256: 2cd918ed54d879cfeaeded39f3cb367e827ce159393a182c4266eb30685d2bcb
   words_lock:
     path: curriculum/l2-uk-en/evidence/a1/_words.yaml.lock
-    sha256: 8f8f8f97747901c54e029efd32fe6ca4e95b698a5893ea1d1c00decf597db92d
+    sha256: dcf134752cd941df791559fc640021a10fa44fa64b0adcfe2e695be0d161c0cf
 kind: plan
 learner_state:
   sha256: 2f16d52f1653a90cbb5bdfc0926085fbe86ee9f700d07fc31db03af9c2d89158

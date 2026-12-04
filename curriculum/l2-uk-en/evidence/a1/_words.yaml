@@ -1,10 +1,10 @@
 built_with:
   kaikki_attribution: Wiktionary via Kaikki.org, CC BY-SA 3.0
   kaikki_content_sha256: f46d122c51fda2c6972674a544583c9137efb3ace435256dbe37abf6f8a3e5d3
-  mcp_commit: 05d665fe688086868edd79ffd4107f1d65da040f
+  mcp_commit: d28e2f7948e67a4a22f5b142ae6997a23b682762
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: 21a261e8afb0814345f6eeb6b165b45d82e246be238f594680a42c6806903790
+  sources_db: f644e49a105684caa530a51f246d6f0a5432bf201f886eb47d347c15721dd198
   sources_db_scheme: rows-v2
   trie: c84b7add428b9fc1698b3abdac5a13f53361114d687eaa9b5e6116f1ca4fbbec
   ulif_forms: 7487d5ea22eb68949087667f5a84edd7c9f897ddf78be61a8cef5fe1e0a28493
@@ -35641,4 +35641,81 @@ words:
     - журналі́ст
     - 1
     row_sha256: 99f4d3f241f2af64194014d72cbcb37f83a67e43da106a0cd0bd0d282e4c3129
+    source: ulif
+- cefr:
+    level: A1
+    row_id: 4831
+    row_sha256: ea9341b86be32f2390088e554bd34a30f8daac23be83669879f4ea96919fe50e
+    source: puls
+  entry:
+    entry_id: 88280
+    source: vesum
+  forms:
+  - form: дверям
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: две́рям
+    tags: noun:inanim:p:v_dav:ns
+  - form: двері
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: две́рі
+    tags: noun:inanim:p:v_kly:ns
+  - form: дверях
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: две́рях
+    tags: noun:inanim:p:v_mis:ns
+  - form: двері
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: две́рі
+    tags: noun:inanim:p:v_naz:ns
+  - form: дверима
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: двери́ма
+    tags: noun:inanim:p:v_oru:ns
+  - form: дверми
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: дверми́
+    tags: noun:inanim:p:v_oru:ns
+  - form: дверей
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: двере́й
+    tags: noun:inanim:p:v_rod:ns
+  - form: двері
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: две́рі
+    tags: noun:inanim:p:v_zna:ns
+  gloss_en: door
+  gloss_ref:
+    id: 1747
+    row_sha256: 6d59aba8b90db38169b24d3236c3246c067df571ce14eb3768dd1f486b5ab8b0
+    table: dmklinger_uk_en
+  gloss_source: dmklinger_uk_en
+  id: W-321
+  lemma: двері
+  meaning: door
+  note: Position 8 lesson 1 incidental recognition. PULS row 4831 and DictUA двері#1 nominative form row 910772.
+  pos: noun
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - две́рі
+    - 1
+    row_sha256: 76e76b525c0fa56e8b8bc284695b07f483b21f785035b94c72b2d882937913bc
     source: ulif

@@ -81,8 +81,8 @@
   },
   "failures": [],
   "inputs": {
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "d918d3155c15d290e57204b5c6a80c3b575d8f3a55a538c176e213f6d39615e4",
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "8f8f8f97747901c54e029efd32fe6ca4e95b698a5893ea1d1c00decf597db92d",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "2cd918ed54d879cfeaeded39f3cb367e827ce159393a182c4266eb30685d2bcb",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "dcf134752cd941df791559fc640021a10fa44fa64b0adcfe2e695be0d161c0cf",
     "curriculum/l2-uk-en/evidence/a1/introduction-to-ukrainian.yaml": "e647a7732ddd77c8145b6e3c6ad643a5845a7bb1250261e327253414f10dbe63",
     "curriculum/l2-uk-en/evidence/a1/introduction-to-ukrainian.yaml.lock": "d5017bed5eceb49cca05283f64b07fd59182a23e0e456d56cc683537cd70e5fd",
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "8d90727122e2446379c9287907078e02a8281a4751e85a746da69d35aebfade1",

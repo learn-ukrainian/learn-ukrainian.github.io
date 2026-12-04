@@ -1,5 +1,5 @@
 built_with:
-  mcp_commit: 68957c3d0fefa972d97f7e951df30308ae37bbaa
+  mcp_commit: d28e2f7948e67a4a22f5b142ae6997a23b682762
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
   sources_db: 2d197ad3047368b11859b1511fbfacbf8848d5882771c830a344dcff118943f9
@@ -261,13 +261,51 @@ texts:
     page: 134
     row_sha256: 5d94db7c8f5b7b42ae5e23f7982fdbc2e11fbd7a581742e9e7b0035bd9c7002a
     section_id: 47336
-  supports: Gives a plural-only noun for the door pictured in the study room. Show only that noun to the learner and explain
-    why it falls outside the singular gender sort.
+  supports: Grounding and provenance for the plural-only door label. Keep the five-category excerpt out of learner print.
+- id: T-705
+  quote: двері
+  sha256: 01ecd73c4aab3d7c3519e6a2d33d0b605a46f414af0a5bb31409a1aabcb826e2
+  source:
+    author: litvinova
+    chunk_id: 6-klas-ukrmova-litvinova-2023_s0139
+    file: 6-klas-ukrmova-litvinova-2023
+    grade: '6'
+    kind: textbook
+    page: 134
+    row_sha256: 5d94db7c8f5b7b42ae5e23f7982fdbc2e11fbd7a581742e9e7b0035bd9c7002a
+    section_id: 47336
+  supports: Exact door label for L1 s1 and the quote host for a3.
+unsupported:
+- claim: L1 s1 needs a renderable book, phone and window panel before a1. Reuse the three worked labels before the workbook
+    sort.
+  id: U-701
+  searches:
+  - query: 2450 book, 25269 mobile phone, 2611 window
+    tool: arasaac_pictogram_catalogue
+  status: open
+- claim: L1 s1 needs a renderable study-room panel with one chair, one notebook, one board and one door. Place the T-705 text
+    beside the door before a3. Reuse the chair, notebook and board labels before the workbook sort.
+  id: U-702
+  searches:
+  - query: 3155 chair, 7142 notebook, 2526 chalkboard, 3244 door
+    tool: arasaac_pictogram_catalogue
+  - query: 6-klas-ukrmova-litvinova-2023_s0139
+    tool: sources.get_chunk_context
+  status: open
+- claim: L1 s1 needs a playable spoken model for W-231, W-255 and W-257 before each corresponding label appears in print.
+    V-701 is general listening.
+  id: U-703
+  searches:
+  - query: Commons file revisions 528995131 (W-231), 1139148352 (W-255), 1113645585 (W-257)
+    tool: shtooka_audio_corpus
+  - query: стілець / зошит / дошка
+    tool: sources.search_resources
+  status: open
 videos:
 - channel: Learn Ukrainian with Vakulenko
   checked:
     content_type: text/html
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://www.youtube.com/watch?v=Vl5MAW3AYoU
     http_status: 200
   id: V-701
@@ -282,7 +320,7 @@ videos:
 - channel: VERBA SCHOOL
   checked:
     content_type: text/html
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://www.youtube.com/watch?v=LARvKb7D38M
     http_status: 200
   id: V-702
