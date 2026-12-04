@@ -21,6 +21,7 @@ from tests.orchestration.test_task_lifecycle import (
     _behavior_receipt_reference,
     _identity,
     _observation,
+    _register_org_repo,  # noqa: F401 - autouse fixture: the org/repo subject is this product
 )
 
 RUN_URL = "https://github.com/org/repo/actions/runs/123"
