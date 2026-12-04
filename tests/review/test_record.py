@@ -348,7 +348,11 @@ def test_an_accepted_return_writes_the_saved_return_the_verdict_file_and_one_row
     assert len(world.db_rows("findings")) == 2
 
 
-def test_scratch_manifest_keeps_the_digest_and_review_artifacts_out_of_canonical_state(world: World) -> None:
+def test_scratch_manifest_keeps_the_digest_and_review_artifacts_out_of_canonical_state(
+    world: World, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from lu_machinery.agent_runtime.attempt_boundary import authorized_closure
+
     from scripts.review.prompts.eligibility import pin_refusals
 
     canary = world.state_dir / "canary/a1-16/d01"
@@ -367,18 +371,24 @@ def test_scratch_manifest_keeps_the_digest_and_review_artifacts_out_of_canonical
     assert (canary / "lesson-1.manifest.sha256").read_text().strip() == sha
     assert doc["module_digest"]["path"] == (canary / "digest-upto-1.yaml").relative_to(world.root).as_posix()
     assert lock.check(canary / "digest-upto-1.yaml")
-    assert not pin_refusals(doc, world.root, review_access="isolated")
-    assert pin_refusals(doc, world.root, review_access="full")
+    assert not pin_refusals(doc, world.root)
+    monkeypatch.setenv("LU_PRODUCT_ROOT", str(Path(__file__).resolve().parents[2]))
+    closure = authorized_closure(doc, world.root)
+    assert closure[doc["inputs"]["lesson"]["path"]] == (site / "1.mdx").read_bytes()
+    assert set(closure) == {entry["path"] for _, entry in fresh_manifest.pinned_entries(doc)}
     assert canonical_digest.read_bytes() == b"existing canonical digest\n"
 
 
-def test_canary_verdict_recording_keeps_the_return_verdict_and_database_local(world: World, monkeypatch) -> None:
+def test_canary_verdict_recording_keeps_the_return_verdict_and_database_local(
+    world: World, monkeypatch: pytest.MonkeyPatch, tmp_path_factory: pytest.TempPathFactory
+) -> None:
     canary = world.state_dir / "canary/a1-16/d01"
     site = canary / "site"
     site.mkdir(parents=True)
     page = site / "1.mdx"
     shutil.copyfile(world.page_dir / "1.mdx", page)
-    (canary / "lesson-1.writer.yaml").write_text("model: gemini-4-neon-high\n", encoding="utf-8")
+    writer_directory = tmp_path_factory.mktemp("canary-writer-record")
+    (writer_directory / "lesson-1.writer.yaml").write_text("model: gemini-4-neon-high\n", encoding="utf-8")
     doc = yaml.safe_load(world.manifest(1).read_bytes())
     doc["inputs"]["lesson"]["path"] = page.relative_to(world.root).as_posix()
     for pin in (
@@ -395,6 +405,15 @@ def test_canary_verdict_recording_keeps_the_return_verdict_and_database_local(wo
     manifest.write_bytes(content)
     (canary / "lesson-1.manifest.sha256").write_text(f"{digest}\n", encoding="ascii")
     made = world.make_return(1, manifest=digest)
+    world.task(
+        "review-claude", "claude", "claude-opus-5-5", review_access="full",
+        review_attempt={
+            "review_id": made["review_id"],
+            "attempt_id": made["attempt_id"],
+            "manifest_sha256": digest,
+        },
+    )
+    world.capture_result(made, "review-claude")
     monkeypatch.setattr(findings_db, "db_path", lambda *args: world.db)
     world.verdict_file(1).write_bytes(b"existing canonical verdict\n")
 
@@ -406,7 +425,10 @@ def test_canary_verdict_recording_keeps_the_return_verdict_and_database_local(wo
         "repo_root": world.root,
         "tasks_dir": world.tasks_dir,
     }
-    outcome = record.record_return(made["review"], **kwargs)
+    result = world.tasks_dir / "review-claude.result"
+    with pytest.raises(record.RecordError, match="canary_writer_path_invalid"):
+        record.record_return(result, writer_record_dir=canary, **kwargs)
+    outcome = record.record_return(result, writer_record_dir=writer_directory, **kwargs)
 
     assert outcome.accepted and outcome.verdict == "APPROVE"
     assert world.verdict_file(1).read_bytes() == b"existing canonical verdict\n"
@@ -420,7 +442,7 @@ def test_canary_verdict_recording_keeps_the_return_verdict_and_database_local(wo
     [attempt] = _rows(canary / "review-findings.sqlite", "attempts")
     assert attempt["writer_family"] == "google"
     verdict.unlink()
-    replay = record.record_return(made["review"], **kwargs)
+    replay = record.record_return(result, writer_record_dir=writer_directory, **kwargs)
     assert replay.replay and verdict.is_file()
     assert world.verdict_file(1).read_bytes() == b"existing canonical verdict\n"
 

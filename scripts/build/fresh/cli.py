@@ -327,7 +327,7 @@ def _build_parser() -> argparse.ArgumentParser:
             "  --output-dir reads the draft saved by write and runs checks 1–11 once, storing the results in scratch.\n"
             "  Scratch check 11 reports MDX compilation and island checks for that page only.\n"
             "  Use evidence/<level>/_state/<slug>/canary/<campaign>/<id> under the curriculum tree\n"
-            "  and inside LU_TASK_SCRATCH to also write a manifest for isolated review. Pages go in its site/ directory.\n"
+            "  and inside LU_TASK_SCRATCH to also write a canary review manifest. Pages go in its site/ directory.\n"
             "  --module also refuses completion (exit 1, stderr) when module-verdict.yaml already exists and\n"
             "  disagrees with a fresh recomputation (scripts.review.fixloop.module_verdict_problems): the gate\n"
             "  that keeps a stale APPROVE from reaching the content PR (#8774 r5).\n\n"

@@ -628,6 +628,7 @@ def record_return(
     repo_root: Path | None = None,
     db_path: Path | None = None,
     tasks_dir: Path | None = None,
+    writer_record_dir: Path | None = None,
     review_id: str | None = None,
     attempt_id: str | None = None,
     seed_id: str | None = None,
@@ -642,6 +643,11 @@ def record_return(
     lesson_n = manifest["lesson"] if kind == "lesson" else None
     canary = _canary_directory(root, manifest_path, manifest)
     directory = canary or fixloop.state_dir(root, level, slug)
+    writer_directory = directory
+    if writer_record_dir is not None:
+        writer_directory = writer_record_dir.resolve()
+        if canary is None or writer_directory.is_relative_to(root):
+            raise RecordError("a canary writer record must stay outside the review checkout", "canary_writer_path_invalid")
     moment = now or findings_db.now_iso()
 
     data = b""
@@ -669,16 +675,18 @@ def record_return(
     if canary:
         from scripts.review.prompts.eligibility import pin_refusals
 
-        refusals = pin_refusals(manifest, root, review_access=identity["access"])
+        refusals = pin_refusals(manifest, root)
         if refusals:
             raise RecordError(str(refusals[0]), refusals[0].code)
         if seed_id is not None or second:
             raise RecordError("canary recording supports first-seat attempts only", "canary_review_role_invalid")
+        if identity["access"] == "full" and writer_record_dir is None:
+            raise RecordError("full canary recording requires --writer-record-dir", "canary_writer_path_invalid")
         local_db = canary / "review-findings.sqlite"
         if db_path is not None and Path(os.path.abspath(db_path)) != local_db:
             raise RecordError("canary recording requires its local findings database", "canary_db_path_invalid")
         db_files = (Path(f"{local_db}{suffix}") for suffix in ("", "-journal", "-wal", "-shm"))
-        for path in (*db_files, canary / f"lesson-{lesson_n}.writer.yaml"):
+        for path in (*db_files, writer_directory / f"lesson-{lesson_n}.writer.yaml"):
             if path.resolve() != path:
                 raise RecordError(f"canary recording requires a local {path.name}", "canary_review_layout_invalid")
         db_path = local_db
@@ -716,7 +724,7 @@ def record_return(
                     root,
                     seed_id,
                     (level, slug, lesson_n),
-                    _writer_family(directory, lesson_n),
+                    _writer_family(writer_directory, lesson_n),
                     identity["family"],
                 )
             return _record_failure(
@@ -738,7 +746,7 @@ def record_return(
             )
         writer = None
         if existing is None and kind == "lesson":
-            writer = _writer_family(directory, lesson_n)
+            writer = _writer_family(writer_directory, lesson_n)
         if existing is None and seed_id is not None:
             _check_seed_identity(conn, root, seed_id, (level, slug, lesson_n), writer, identity["family"])
         name = f"lesson-{lesson_n}.review.{attempt_id}.yaml" if kind == "lesson" else f"plan-review.{attempt_id}.yaml"
@@ -1317,6 +1325,10 @@ def build_parser() -> argparse.ArgumentParser:
         help="findings database (default: batch_state/review-findings/<level>.sqlite, or review-findings.sqlite beside a canary manifest)",
     )
     parser.add_argument("--tasks-dir", type=Path, default=None, help="dispatch records (default: batch_state/tasks)")
+    parser.add_argument(
+        "--writer-record-dir", type=Path, default=None,
+        help="canary-only directory with lesson-<n>.writer.yaml, outside the review checkout; required for full access",
+    )
     return parser
 
 
@@ -1338,6 +1350,7 @@ def main(argv: list[str] | None = None) -> int:
             repo_root=args.repo_root,
             db_path=args.db,
             tasks_dir=args.tasks_dir,
+            writer_record_dir=args.writer_record_dir,
             review_id=args.review_id,
             attempt_id=args.attempt_id,
             seed_id=args.seed_id,

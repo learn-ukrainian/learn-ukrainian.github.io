@@ -446,7 +446,7 @@ def activity_data_refusals(manifest: dict[str, Any], repo_root: Path) -> list[Re
     return refusals
 
 
-def pin_refusals(manifest: dict[str, Any], repo_root: Path, *, review_access: str = "full") -> list[Refusal]:
+def pin_refusals(manifest: dict[str, Any], repo_root: Path) -> list[Refusal]:
     """Every pin that may not reach the reviewer, each with its rule's code; empty when all are eligible.
 
     The manifest must match its schema first. The per-pin rules judge the recorded paths against the
@@ -467,8 +467,8 @@ def pin_refusals(manifest: dict[str, Any], repo_root: Path, *, review_access: st
     root = repo_root.resolve()
     canary_dir = lesson_manifest.canary_manifest_directory(manifest, root)
     canary = canary_dir.relative_to(root).as_posix() if canary_dir else None
-    if canary and (review_access != "isolated" or previous is not None):
-        return [Refusal(PIN_OUTSIDE_MODULE_PATHS, "manifest", canary, "canary reviews require an isolated first attempt")]
+    if canary and previous is not None:
+        return [Refusal(PIN_OUTSIDE_MODULE_PATHS, "manifest", canary, "canary reviews require a first attempt")]
     module = _Module(
         level, slug, lesson if isinstance(lesson, int) else None, attempt if isinstance(attempt, str) else None, canary
     )
