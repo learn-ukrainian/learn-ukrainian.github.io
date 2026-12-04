@@ -3,7 +3,7 @@ module: first-conversations
 level: a1
 sequence: 6
 slug: first-conversations
-version: '15.0'
+version: '16.0'
 title: Дуже приємно!
 subtitle: Purposeful first conversations and appropriate endings
 focus: Sustain a scaffolded 4-6-turn conversation with greetings, Добраніч, personal data, family and
@@ -53,6 +53,8 @@ changelog:
 - '14.0 (2026-12-02): Score the recorded pitch peak, distinguish neutral and casual farewells,
   and reuse W-193 in the belongings exchange.'
 - '15.0 (2026-12-04): Present a worked unscored route for the vowel listening sort when playback is unavailable.'
+- '16.0 (2026-12-04): Distinguish the night wish from general goodbyes in both scored tasks and
+  remove terminal punctuation cues from the response options.'
 arc_ref:
   level: a1
   position: 6
@@ -424,9 +426,9 @@ lessons:
   - id: a2
     type: quiz
     placement: workbook
-    focus: Choose a complete response fitting the Ukrainian turn and the adult situation, using
-      uniform sentence capitalisation and punctuation across all options so formatting gives no
-      cue. Pair W-304 with W-062 («Ні, на жаль.») rather than offering a stand-alone fragment, and
+    focus: Choose a complete response fitting the Ukrainian turn and the adult situation. Start
+      each option with a capital and omit its final punctuation. Pair W-304 with W-062
+      («Ні, на жаль.») rather than offering a stand-alone fragment, and
       pair positive status replies with W-292. Give the speaker a clear intention or mood so only
       one reply fits each turn. Explain that cue in English after the choice and shuffle the reply
       order.
@@ -441,12 +443,12 @@ lessons:
     - W-305
     learner_reads: []
     options:
-    - Так собі.
-    - Ні, на жаль.
-    - Гарного дня!
-    - Добре, дякую!
-    - Чудово, дякую!
-    - Дуже приємно!
+    - Так собі
+    - Ні, на жаль
+    - Гарного дня
+    - Добре, дякую
+    - Чудово, дякую
+    - Дуже приємно
   videos:
   - evidence: V-501
     use: Revisit familiar greetings, then use the phrase table to rehearse greeting a peer.
@@ -499,8 +501,8 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Model the night-time farewell interjection W-273 («Добраніч!») from S-501 and its word
-      record, explicitly contrasting it as a bedtime farewell with the time-of-day greetings
+    teach: Model W-273 («Добраніч!») from S-501 and its word record as a wish for a good night
+      when saying goodbye at bedtime. Contrast it with the time-of-day greetings
       (W-288 «Доброго ранку!», W-287, W-289 «Добрий вечір!», T-502; recycling W-200 «вечір» and
       W-220 «ніч») and with the acquired closings. Model W-290 («До побачення!») as a neutral
       goodbye for familiar and unfamiliar listeners. Model W-294 («Бувай!») as a short casual
@@ -574,11 +576,11 @@ lessons:
   - id: a1
     type: quiz
     placement: inline
-    focus: Choose a greeting or closing for each adult scene. Cue an evening arrival, a bedtime
-      parting, a daytime well-wish, a neutral goodbye and a short one-word casual farewell to one
-      familiar person. Give each scene its own shuffled options, with acquired distractors that can
-      reappear. Ask for the casual wording explicitly in that scene. Neutral goodbyes can also be
-      used with familiar people. Say each chosen formula aloud and explain the cue in feedback.
+    focus: Choose a greeting or closing for each adult scene. Ask for the greeting that names the
+      evening, a wish for a good night at bedtime, a wish for a good day, a neutral goodbye suitable
+      for someone just met at any time of day, or a one-word casual goodbye to one familiar person
+      during the day. Give each scene its own shuffled options using acquired distractors. Say each
+      chosen formula aloud and explain the purpose in feedback.
     targets:
     - W-273
     - W-289
@@ -598,10 +600,11 @@ lessons:
     type: fill-in
     placement: workbook
     focus: Complete short written messages for contrasting adult recipients and times of day. Give
-      each blank two to four independent options. Cue the role of the blank, such as a greeting,
-      thanks, a neutral goodbye, a good-day wish or a bedtime farewell. When testing the casual
-      farewell, ask for a short one-word closing to one familiar person. Explain the cue in each
-      key, and fix a mismatched closing in a worked message.
+      each blank two to four independent options. Ask for an evening greeting, thanks, a wish for
+      a good day, or a wish for a good night at bedtime. For the neutral goodbye, ask for wording
+      suitable for someone just met at any time of day. For the casual goodbye, ask for one word
+      to close a daytime message to one familiar person. Explain each cue in the key, then fix a
+      mismatched closing in a worked message.
     targets:
     - W-273
     - W-289
