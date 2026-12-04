@@ -301,6 +301,9 @@
           "$ref": "#/$defs/block_video"
         },
         {
+          "$ref": "#/$defs/block_image"
+        },
+        {
           "$ref": "#/$defs/block_dialogue"
         },
         {
@@ -557,6 +560,35 @@
         }
       }
     },
+    "block_image": {
+      "type": "object",
+      "description": "A row of sourced pictures by I- id (#13687); the engine prints each picture with its alt text and credit from the pack. Never type a picture path; with no I- record, declare a gap with need image.",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "refs"
+      ],
+      "properties": {
+        "kind": {
+          "const": "image"
+        },
+        "refs": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^I-[0-9]+$"
+          }
+        },
+        "target_record": {
+          "type": "string",
+          "pattern": "^W-[0-9]*[1-9][0-9]*$",
+          "description": "Optional word ID the whole row shows; every picture in refs must list it in depicts."
+        }
+      }
+    },
     "block_dialogue": {
       "type": "object",
       "description": "Placed once, in the step the plan's dialogue.step names (structure gate); the lines are in the top-level `dialogue`.",
@@ -606,6 +638,7 @@
             "error",
             "word_form",
             "video",
+            "image",
             "standard_line",
             "publication_right"
           ]
