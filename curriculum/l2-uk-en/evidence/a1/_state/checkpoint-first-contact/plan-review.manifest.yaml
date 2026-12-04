@@ -34,7 +34,7 @@ inputs:
     sha256: e695ef74a9ee5af4c8c5af38d3afa6e1071177a9cfaf0e82988d85160abc272c
   validate_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/checkpoint-first-contact/plan-validate.report.json
-    sha256: bb9add8dfebe3618009fc27c3381b5991ff441b6268707a305a105854780500a
+    sha256: 315a6fca16a0fbf97365fd595f1ca4c019260f4464a66ce8641a2eaa6e1b3857
   words:
     path: curriculum/l2-uk-en/evidence/a1/_words.yaml
     sha256: d918d3155c15d290e57204b5c6a80c3b575d8f3a55a538c176e213f6d39615e4
