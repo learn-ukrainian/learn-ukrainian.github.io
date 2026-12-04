@@ -656,8 +656,9 @@ parity ledger and a local HTML preview. All stores open read-only.
 Exit codes: 0 verified output; 1 refused input or evidence; 2 usage error.
 Related: #11943, #12288, docs/atlas/word-cards/a1-v1-inventory.md
 """)
-    parser.add_argument("--batch", choices=("slice2", "slice3", "slice4", "slice5", "slice6", "ulif", "full-data"), default="slice2",
-                        help="Fixed slice to replay (default: slice2), ulif for source diagnostics, or full-data for A1 v2")
+    parser.add_argument("--batch", choices=("slice2", "slice3", "slice4", "slice5", "slice6", "ulif", "full-data", "v5-pilot"), default="slice2",
+                        help="Fixed slice to replay (default: slice2), ulif for source diagnostics, full-data for A1 v2, "
+                             "or v5-pilot to certify and preview the A1 v5 pilot records (needs only --site-output)")
     parser.add_argument("--sources", type=Path,
                         help="Frozen Sources JSON for slice replay or a frozen source pin for full-data")
     parser.add_argument("--output", type=Path,
@@ -669,6 +670,12 @@ Related: #11943, #12288, docs/atlas/word-cards/a1-v1-inventory.md
     parser.add_argument("--require-chain", action="store_true",
                         help="Refuse unless an actual card has meaning, stress, VESUM forms and an approved example (default: off)")
     args = parser.parse_args(argv)
+    if args.batch == "v5-pilot":
+        if args.site_output is None or any((args.sources, args.output, args.check, args.capture_sources, args.require_chain)):
+            parser.error("v5-pilot needs --site-output and accepts no other option")
+        from scripts.atlas.a1_v5.__main__ import main as v5_main
+
+        return v5_main(["certify", "--check"]) or v5_main(["preview", "--site-output", str(args.site_output)])
     if args.batch == "full-data":
         if args.site_output is None or args.require_chain or (args.capture_sources and args.check):
             parser.error("full-data needs --site-output and accepts --capture-sources or --check")
