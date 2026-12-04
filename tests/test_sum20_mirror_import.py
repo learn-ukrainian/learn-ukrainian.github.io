@@ -164,6 +164,21 @@ def _selected(target) -> Path:
     return generations.inspect_selector(target.selector).generation
 
 
+def _chmod_disposable(path: Path, mode: int) -> None:
+    """Set mode on a disposable database and any SQLite sidecars already beside it.
+
+    ``hold_database`` and ``lift_database`` refuse a published generation. The
+    fixture owns the file, so it changes the mode itself. ``is_held`` is false
+    when any companion is writable, and a write can create a companion, so the
+    restore has to cover whatever is present afterwards.
+    """
+    path.chmod(mode)
+    for suffix in ("-wal", "-shm", "-journal"):
+        companion = Path(f"{path}{suffix}")
+        if companion.is_file() and not companion.is_symlink():
+            companion.chmod(mode)
+
+
 def _import(target, sha):
     """Run the import; return its payload and the generation it published."""
     payload = importer.run_import(target, sha)
@@ -325,12 +340,13 @@ def test_import_refuses_a_busy_lock_a_pre_bootstrap_store_and_a_writable_generat
     with generations.writer_lock(target.selector):  # another writer holds the lock: refused, never waited for
         with pytest.raises(importer.Refused, match="writer_lock_busy"):
             importer.run_import(target, sha)
-    generations.lift_database(previous)
+    prior = previous.stat().st_mode & 0o777
+    _chmod_disposable(previous, 0o644)
     try:
         with pytest.raises(importer.Refused, match="current_generation_writable"):
             importer.run_import(target, sha)
     finally:
-        generations.hold_database(previous)
+        _chmod_disposable(previous, prior)
     assert _selected(target) == previous and not _leftovers(target)
 
     legacy = tmp_path / "legacy" / "data"  # before the operator's bootstrap the store is one regular file
@@ -375,11 +391,15 @@ def test_import_refuses_a_generation_changed_since_the_copy(store, monkeypatch):
     real_verify = importer.verify
 
     def write_behind_the_lock(*args):
-        generations.lift_database(previous)  # a writer that bypasses the lock (e.g. by mode bits)
-        with closing(sqlite3.connect(previous)) as conn:
-            conn.execute("INSERT INTO textbooks (text) VALUES ('a later write')")
-            conn.commit()
-        generations.hold_database(previous)
+        # A writer that bypasses the lock by mode bits. lift/hold refuse this generation.
+        prior = previous.stat().st_mode & 0o777
+        _chmod_disposable(previous, 0o644)
+        try:
+            with closing(sqlite3.connect(previous)) as conn:
+                conn.execute("INSERT INTO textbooks (text) VALUES ('a later write')")
+                conn.commit()
+        finally:
+            _chmod_disposable(previous, prior)
         return real_verify(*args)
 
     monkeypatch.setattr(importer, "verify", write_behind_the_lock)

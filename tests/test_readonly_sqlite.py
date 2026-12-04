@@ -597,18 +597,22 @@ def test_shared_reader_cursor_and_transaction_methods_preserve_results(database)
 
 def _generation_store(tmp_path):
     """A selector over two generations, held read-only, as the publisher leaves them."""
-    from lu_machinery.storage import generations
-
     data = tmp_path / "data"
     directory = data / "sources-generations"
     directory.mkdir(parents=True)
     names = ["sources.20260101T000000Z-000000000001.db", "sources.20260102T000000Z-000000000002.db"]
     for name in names:
-        with closing(sqlite3.connect(directory / name)) as conn:
+        closed = directory / name
+        with closing(sqlite3.connect(closed)) as conn:
             conn.execute("PRAGMA journal_mode=WAL")
             conn.execute("CREATE TABLE synthetic (id INTEGER)")
             conn.commit()
-        generations.hold_database(directory / name)
+        # A generation name is refused by hold_database. The fixture sets 0444 itself.
+        closed.chmod(0o444)
+        for suffix in ("-wal", "-shm", "-journal"):
+            companion = Path(f"{closed}{suffix}")
+            if companion.is_file() and not companion.is_symlink():
+                companion.chmod(0o444)
     (data / "sources.db").symlink_to(f"sources-generations/{names[1]}")
     return data / "sources.db", directory / names[0], directory / names[1]
 

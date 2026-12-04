@@ -802,7 +802,6 @@ def test_publish_refuses_input_manifest_drift(publish_store, monkeypatch, capsys
 def test_publish_refuses_changed_source_generation(publish_store, monkeypatch, capsys):
     """Defect class: publishing over a selection other than the expected, held, unchanged one."""
     from lu_machinery.storage import generations
-    from lu_machinery.storage.wal_permissions import hold_database, lift_database
 
     selector, generation, root = publish_store
     before = _store_files(selector)
@@ -817,12 +816,19 @@ def test_publish_refuses_changed_source_generation(publish_store, monkeypatch, c
     with generations.writer_lock(selector):
         assert catalogue.main(args) == 2
     assert _failed(capsys)["reason"] == "writer_lock_busy"
-    lift_database(generation)
+    # lift/hold refuse a published generation. The fixture makes this disposable file writable,
+    # then puts the prior mode back, including sidecars a reader may have left behind.
+    prior = generation.stat().st_mode & 0o777
+    generation.chmod(0o644)
     try:
         assert catalogue.main(args) == 2
         assert _failed(capsys)["reason"] == "current_generation_writable"
     finally:
-        hold_database(generation)
+        generation.chmod(prior)
+        for suffix in ("-wal", "-shm", "-journal"):
+            companion = Path(f"{generation}{suffix}")
+            if companion.is_file() and not companion.is_symlink():
+                companion.chmod(prior)
     real_ingest = catalogue.ingest
 
     def change_selected_generation(*a, **kw):
