@@ -30,7 +30,13 @@ if __package__ in (None, ""):  # run as a file: put the repository root on sys.p
 from scripts.build.fresh.draft_schema import LEVELS
 from scripts.build.fresh.immersion import lesson_immersion_payload
 from scripts.build.fresh.manifest import learner_state_sha256
-from scripts.build.fresh.path_guard import checked_existing_path, checked_path, validate_module
+from scripts.build.fresh.path_guard import (
+    SLUG_RE,
+    checked_existing_path,
+    checked_path,
+    checked_scratch_path,
+    validate_module,
+)
 from scripts.build.fresh.preflight import preflight_lesson
 from scripts.build.fresh.prompt import (
     check_rendered_prompt,
@@ -41,7 +47,7 @@ from scripts.build.fresh.prompt import (
     style_card_info,
 )
 from scripts.build.fresh.regeneration import writer_inputs
-from scripts.build.fresh.writer import ALLOWED_WRITERS, WRITER_EFFORTS, dispatch_writer
+from scripts.build.fresh.writer import ALLOWED_WRITERS, WRITER_EFFORTS, WriterCallError, dispatch_writer
 from scripts.curriculum.evidence import lesson_lock, lock
 from scripts.curriculum.evidence import pack as pack_module
 from scripts.curriculum.learner_state.planned import PlannedState, planned_state
@@ -110,10 +116,10 @@ def _build_parser() -> argparse.ArgumentParser:
         epilog=(
             "Examples:\n"
             "  .venv/bin/python -m scripts.build.fresh.cli render-prompt a1 sounds-letters-and-hello --lesson 1\n"
-            "  .venv/bin/python -m scripts.build.fresh.cli render-prompt a1 sounds-letters-and-hello --lesson 1 -o /tmp/prompt.md\n"
+            "  .venv/bin/python -m scripts.build.fresh.cli render-prompt a1 things-have-gender --lesson 1 -o \"$LU_TASK_SCRATCH/lesson-1.prompt.md\"\n"
             "  .venv/bin/python -m scripts.build.fresh.cli render-prompt a1 sounds-letters-and-hello --lesson 5 --recap\n\n"
             "Outputs:\n"
-            "  Rendered prompt written to specified --output path or printed to stdout.\n\n"
+            "  --output writes the prompt and a .sha256 sidecar beside it. Stdout mode records the hash in canonical state.\n\n"
             "Exit codes:\n"
             "  0: Prompt rendered successfully and passed rendered-prompt check\n"
             "  1: Prompt rendered but failed rendered-prompt check, or input loading failed\n\n"
@@ -125,7 +131,8 @@ def _build_parser() -> argparse.ArgumentParser:
     p_render.add_argument("slug", help="Module slug, e.g. 'sounds-letters-and-hello'")
     p_render.add_argument("--lesson", "-n", type=int, required=True, help="Lesson number (1-indexed), e.g. 1")
     p_render.add_argument(
-        "--output", "-o", type=Path, default=None, help="Output file path for rendered prompt (default: stdout)"
+        "--output", "-o", type=Path, default=None,
+        help="Prompt file (e.g. lesson-1.prompt.md) in the checkout or LU_TASK_SCRATCH. Default: stdout.",
     )
     p_render.add_argument(
         "--recap",
@@ -186,10 +193,11 @@ def _build_parser() -> argparse.ArgumentParser:
         epilog=(
             "Examples:\n"
             "  .venv/bin/python -m scripts.build.fresh.cli write a1 sounds-letters-and-hello --lesson 1 --writer agy\n"
-            "  .venv/bin/python -m scripts.build.fresh.cli write a1 sounds-letters-and-hello --lesson 1 --writer claude --attempt 2\n"
+            "  .venv/bin/python -m scripts.build.fresh.cli write a1 things-have-gender --lesson 1 --writer codex --model gpt-6.2-sol \\\n"
+            "    --prompt-file \"$LU_TASK_SCRATCH/lesson-1.prompt.md\" --task-namespace pos8-sol-1 --output-dir \"$LU_TASK_SCRATCH/sol-1\"\n"
             "  .venv/bin/python -m scripts.build.fresh.cli write a1 sounds-letters-and-hello --lesson 1 --writer codex --fake-seat ./fake.py\n\n"
             "Outputs:\n"
-            "  lesson-<n>.draft.yaml, lesson-<n>.raw.txt, and lesson-<n>.writer.yaml in state directory.\n\n"
+            "  Prompt, draft, raw reply and writer metadata in the state directory or --output-dir.\n\n"
             "Exit codes:\n"
             "  0: Writer finished, reply validated against draft schema, state files saved\n"
             "  1: Preflight failure, dispatch error, or draft schema validation failure (check 1)\n\n"
@@ -205,6 +213,18 @@ def _build_parser() -> argparse.ArgumentParser:
         choices=ALLOWED_WRITERS,
         required=True,
         help="Explicit writer seat (claude, codex, agy; code never auto-routes)",
+    )
+    p_write.add_argument("--model", help="Model pin, e.g. gemini-4-neon-high. Default: writer seat's configured model.")
+    p_write.add_argument(
+        "--prompt-file", type=Path,
+        help="Frozen UTF-8 prompt inside LU_TASK_SCRATCH, e.g. lesson-1.prompt.md. Default: render the prompt.",
+    )
+    p_write.add_argument(
+        "--task-namespace",
+        help=(
+            "Canary task namespace, e.g. pos8-neon-1 (1–32 lowercase letters, digits and hyphens). "
+            "Requires --model, --prompt-file and --output-dir inside LU_TASK_SCRATCH. Default: canonical task identity."
+        ),
     )
     p_write.add_argument(
         "--attempt", type=int, default=1, help="Attempt count for regeneration tracking (default: 1, e.g. 1 or 2)"
@@ -300,9 +320,11 @@ def _build_parser() -> argparse.ArgumentParser:
         epilog=(
             "Examples:\n"
             "  .venv/bin/python -m scripts.build.fresh build a1 sounds-letters-and-hello --lesson 1\n"
-            "  .venv/bin/python -m scripts.build.fresh build a1 sounds-letters-and-hello --lesson 1 --question-seat codex:gpt-6.2-sol\n\n"
+            "  .venv/bin/python -m scripts.build.fresh build a1 things-have-gender --lesson 1 --output-dir \"$LU_TASK_SCRATCH/sol-1\"\n\n"
             "Outputs:\n"
             "  Prints a JSON gate report; writes lesson-<n>.gates.yaml and other lesson state files under evidence/<level>/_state/<slug>/.\n"
+            "  --output-dir reads the draft saved by write and runs checks 1–11 once, storing the results in scratch.\n"
+            "  Scratch check 11 reports MDX compilation and island checks for that page only.\n"
             "  --module also refuses completion (exit 1, stderr) when module-verdict.yaml already exists and\n"
             "  disagrees with a fresh recomputation (scripts.review.fixloop.module_verdict_problems): the gate\n"
             "  that keeps a stale APPROVE from reaching the content PR (#8774 r5).\n\n"
@@ -318,6 +340,20 @@ def _build_parser() -> argparse.ArgumentParser:
     target = p_build.add_mutually_exclusive_group(required=True)
     target.add_argument("--lesson", "-n", type=int, help="Lesson number (1-indexed), e.g. 1")
     target.add_argument("--module", action="store_true", help="Build every lesson in order, recap last")
+    p_build.add_argument(
+        "--output-dir", type=Path,
+        help=(
+            "State directory of a saved canary draft inside LU_TASK_SCRATCH, e.g. sol-1. "
+            "Use with --lesson. Default: canonical lesson state."
+        ),
+    )
+    p_build.add_argument(
+        "--site-dir", type=Path,
+        help=(
+            "Directory for rendered canary pages inside LU_TASK_SCRATCH, e.g. sol-1/pages. "
+            "Requires --output-dir and defaults to its site subdirectory."
+        ),
+    )
     p_build.add_argument("--writer-seat", help="Explicit agent:model seat when a draft needs writing")
     p_build.add_argument(
         "--writer-effort",
@@ -744,6 +780,30 @@ def main(argv: list[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
     repo_root = _resolve_repo_root(args)
+    scratch_options: set[str] = set()
+    external_scratch_options: set[str] = set()
+    if args.command == "write":
+        if args.prompt_file is not None or args.task_namespace is not None:
+            if not all((args.prompt_file, args.task_namespace, args.model, args.output_dir)):
+                parser.error("canary write requires --prompt-file, --task-namespace, --model and --output-dir")
+            if len(args.task_namespace) > 32 or not SLUG_RE.fullmatch(args.task_namespace):
+                parser.error("--task-namespace must be a 1–32 character lowercase slug")
+            scratch_options.update(("prompt_file", "output_dir"))
+            external_scratch_options.add("fake_seat")
+        if args.model is not None and not args.model.strip():
+            parser.error("--model must name a model")
+    elif args.command == "build":
+        if args.site_dir is not None and args.output_dir is None:
+            parser.error("--site-dir requires --output-dir")
+        if args.output_dir is not None:
+            if args.module or args.writer_seat is not None or args.writer_effort is not None:
+                parser.error("--output-dir requires --lesson and an existing draft from write")
+            scratch_options.update(("output_dir", "site_dir"))
+    elif args.command == "render-prompt":
+        if args.output is not None and args.output.suffix == ".sha256":
+            parser.error("--output must name the prompt file rather than its .sha256 sidecar")
+        external_scratch_options.add("output")
+
     try:
         validate_module(args.level, args.slug)
         plan_root = Path("curriculum/l2-uk-en/lesson-plans")
@@ -769,14 +829,15 @@ def main(argv: list[str] | None = None) -> int:
             checked_path(repo_root, rel, allowed)
         checked_path(repo_root, "docs/style-cards", "docs/style-cards")
         checked_path(repo_root, Path("site/src/content/docs") / args.level / args.slug, "site/src/content/docs")
-        for option in ("output", "output_dir", "site_dir", "gap_report", "fake_seat", "answers"):
+        for option in ("output", "output_dir", "site_dir", "gap_report", "fake_seat", "answers", "prompt_file"):
             value = getattr(args, option, None)
             if value is not None:
-                setattr(
-                    args,
-                    option,
-                    checked_existing_path(repo_root, value if value.is_absolute() else repo_root / value, "."),
+                path = repo_root / value
+                scratch = option in scratch_options or (
+                    option in external_scratch_options and not path.is_relative_to(repo_root)
                 )
+                checked = checked_scratch_path(repo_root, path) if scratch else checked_existing_path(repo_root, path, ".")
+                setattr(args, option, checked)
         if args.command == "assemble":
             checked_path(repo_root, state / f"lesson-{args.lesson}.draft.yaml", evidence_root)
         if args.command in {"render-prompt", "preflight", "write", "assemble", "build", "plan-manifest", "plan-promote"}:
@@ -857,9 +918,22 @@ def main(argv: list[str] | None = None) -> int:
             return 1
 
     if args.command == "build":
-        from scripts.build.fresh.module import build_module
+        from scripts.build.fresh.module import build_module, check_draft
 
         try:
+            if args.output_dir is not None:
+                report = check_draft(
+                    args.level,
+                    args.slug,
+                    args.lesson,
+                    repo_root=repo_root,
+                    state_dir=args.output_dir,
+                    site_dir=args.site_dir or checked_scratch_path(repo_root, args.output_dir / "site"),
+                    question_seat=args.question_seat,
+                )
+                print(json.dumps(report, ensure_ascii=False, sort_keys=True))
+                return 0 if report["passed"] and not report.get("awaiting_requires_confirmation") else 1
+
             writer_options = {}
             if args.writer_effort is not None:
                 writer_options["writer_dispatch"] = partial(dispatch_writer, effort=args.writer_effort)
@@ -1013,17 +1087,14 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"  - {err}", file=sys.stderr)
             return 1
 
-        # Always record prompt sha256 (#8431, Finding 11)
-        state_dir = paths["state_dir"] / args.slug
-        state_dir.mkdir(parents=True, exist_ok=True)
-        sha_file = state_dir / f"lesson-{args.lesson}.prompt.sha256"
-        lock.atomic_write(sha_file, f"{check_res.prompt_sha256}\n".encode("ascii"))
-
+        prompt_sha_bytes = f"{check_res.prompt_sha256}\n".encode("ascii")
         if args.output:
-            args.output.parent.mkdir(parents=True, exist_ok=True)
             lock.atomic_write(args.output, rendered.encode("utf-8"))
+            lock.atomic_write(args.output.with_suffix(".sha256"), prompt_sha_bytes)
             print(f"Rendered prompt written to {args.output} (sha256: {check_res.prompt_sha256})")
         else:
+            sha_file = paths["state_dir"] / args.slug / f"lesson-{args.lesson}.prompt.sha256"
+            lock.atomic_write(sha_file, prompt_sha_bytes)
             print(rendered)
             print(f"# prompt sha256: {check_res.prompt_sha256}", file=sys.stderr)
 
@@ -1082,8 +1153,6 @@ def main(argv: list[str] | None = None) -> int:
             plans_dir=paths["plan"].parent,
             evidence_dir=paths["words"].parent,
         )
-        imm_payload = lesson_immersion_payload(args.level, pos, args.lesson, p_state)
-
         out_dir = args.output_dir or (paths["state_dir"] / args.slug)
         out_dir.mkdir(parents=True, exist_ok=True)
         gap_report_file = out_dir / f"lesson-{args.lesson}.gaps.yaml"
@@ -1120,15 +1189,9 @@ def main(argv: list[str] | None = None) -> int:
             )
             return 1
 
-        # 2. Render prompt with real cited records and hashes (Finding 1, MAJOR B)
-        cited_records = _load_cited_records(lesson_entry, pack_dict, words_dict)
         hashes = _compute_input_hashes(paths, args.lesson, p_state)
-        # What the learner-state block renders from; the check regenerates the block from the same (#9182)
-        state_sources = {
-            "word_store": words_dict,
-            "grammar_registry": grammar_points(paths["plan"].parent / "_grammar.yaml", args.level),
-        }
-
+        grammar_registry = grammar_points(paths["plan"].parent / "_grammar.yaml", args.level)
+        built = None
         if is_recap:
             try:
                 built = _load_recap_built_lessons(paths["state_dir"], args.level, args.slug, args.lesson, repo_root)
@@ -1136,38 +1199,23 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"Error loading recap built lessons: {err}", file=sys.stderr)
                 return 1
 
-            rendered_prompt = render_recap_prompt(
-                lesson_entry,
-                built_lessons=built,
-                cited_records=cited_records,
-                learner_state=p_state,
-                immersion=imm_payload,
-                level=args.level,
-                slug=args.slug,
-                lesson_n=args.lesson,
-                style_card_path=card_path,
-                plan_sha256=hashes["plan_sha256"],
-                pack_lock=hashes["pack_lock"],
-                words_lock=hashes["words_lock"],
-                lesson_lock_entry_sha256=hashes["lesson_lock_entry_sha256"],
-                learner_state_sha256=hashes["learner_state_sha256"],
-                **state_sources,
-            )
-            check_res = check_rendered_prompt(
-                rendered_prompt,
-                lesson_entry,
-                card_path,
-                is_recap=True,
-                built_lessons=built,
-                learner_state=p_state,
-                **state_sources,
-            )
+        if args.prompt_file is not None:
+            try:
+                rendered_prompt = args.prompt_file.read_bytes().decode("utf-8")
+            except (OSError, UnicodeError) as err:
+                print(f"frozen_prompt_unreadable: {err}", file=sys.stderr)
+                return 1
+            missing_hashes = [key for key, digest in hashes.items() if f'{key}: "{digest}"' not in rendered_prompt]
+            if missing_hashes:
+                print(f"frozen_prompt_input_mismatch: {', '.join(missing_hashes)}", file=sys.stderr)
+                return 1
         else:
-            rendered_prompt = render_lesson_prompt(
+            render = partial(render_recap_prompt, built_lessons=built) if built is not None else render_lesson_prompt
+            rendered_prompt = render(
                 lesson_entry,
-                cited_records=cited_records,
+                cited_records=_load_cited_records(lesson_entry, pack_dict, words_dict),
                 learner_state=p_state,
-                immersion=imm_payload,
+                immersion=lesson_immersion_payload(args.level, pos, args.lesson, p_state),
                 level=args.level,
                 slug=args.slug,
                 lesson_n=args.lesson,
@@ -1177,12 +1225,20 @@ def main(argv: list[str] | None = None) -> int:
                 words_lock=hashes["words_lock"],
                 lesson_lock_entry_sha256=hashes["lesson_lock_entry_sha256"],
                 learner_state_sha256=hashes["learner_state_sha256"],
-                **state_sources,
-            )
-            check_res = check_rendered_prompt(
-                rendered_prompt, lesson_entry, card_path, is_recap=False, learner_state=p_state, **state_sources
+                word_store=words_dict,
+                grammar_registry=grammar_registry,
             )
 
+        check_res = check_rendered_prompt(
+            rendered_prompt,
+            lesson_entry,
+            card_path,
+            is_recap=is_recap,
+            built_lessons=built,
+            learner_state=p_state,
+            word_store=words_dict,
+            grammar_registry=grammar_registry,
+        )
         if not check_res.passed:
             print("Rendered prompt check FAILED:", file=sys.stderr)
             for err in check_res.errors:
@@ -1199,22 +1255,30 @@ def main(argv: list[str] | None = None) -> int:
         plan_activity_types = {
             act["id"]: act["type"] for act in lesson_entry.get("activities", []) if "id" in act and "type" in act
         }
-        res = dispatch_writer(
-            writer=args.writer,
-            level=args.level,
-            slug=args.slug,
-            lesson_n=args.lesson,
-            prompt_file=prompt_file,
-            prompt_sha256=check_res.prompt_sha256,
-            output_dir=out_dir,
-            preflight_result=pre_res,
-            attempt=args.attempt,
-            plan_activity_types=plan_activity_types,
-            fake_seat=args.fake_seat,
-            effort=args.writer_effort,
-            repo_root=repo_root,
-            inputs=writer_inputs(hashes, card_sha, check_res.prompt_sha256),
-        )
+        try:
+            res = dispatch_writer(
+                writer=args.writer,
+                level=args.level,
+                slug=args.slug,
+                lesson_n=args.lesson,
+                prompt_file=prompt_file,
+                prompt_sha256=check_res.prompt_sha256,
+                output_dir=out_dir,
+                preflight_result=pre_res,
+                attempt=args.attempt,
+                plan_activity_types=plan_activity_types,
+                fake_seat=args.fake_seat,
+                model=args.model,
+                effort=args.writer_effort,
+                task_namespace=args.task_namespace,
+                repo_root=repo_root,
+                inputs=writer_inputs(hashes, card_sha, check_res.prompt_sha256),
+            )
+        except (OSError, ValueError, WriterCallError) as err:
+            if args.task_namespace is None:
+                raise
+            print(f"writer_failed: {err}", file=sys.stderr)
+            return 1
 
         print(f"Writer call succeeded for {args.level}/{args.slug} lesson {args.lesson} (seat: {args.writer}).")
         print(f"Draft saved to {res['draft_file']}")

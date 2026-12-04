@@ -5085,32 +5085,12 @@
     {
       "path": "scripts/build/fresh/cli.py",
       "code": "arg-type",
-      "message": "Argument 14 to \"render_lesson_prompt\" has incompatible type \"**dict[str, dict[str, Any]]\"; expected \"None | Path\""
-    },
-    {
-      "path": "scripts/build/fresh/cli.py",
-      "code": "arg-type",
-      "message": "Argument 15 to \"render_recap_prompt\" has incompatible type \"**dict[str, dict[str, Any]]\"; expected \"None | Path\""
-    },
-    {
-      "path": "scripts/build/fresh/cli.py",
-      "code": "arg-type",
       "message": "Argument 15 to \"render_recap_prompt\" has incompatible type \"**dict[str, dict[str, Any]]\"; expected \"None | Path\""
     },
     {
       "path": "scripts/build/fresh/cli.py",
       "code": "arg-type",
       "message": "Argument 6 to \"check_rendered_prompt\" has incompatible type \"**dict[str, dict[str, Any]]\"; expected \"None | Path\""
-    },
-    {
-      "path": "scripts/build/fresh/cli.py",
-      "code": "arg-type",
-      "message": "Argument 6 to \"check_rendered_prompt\" has incompatible type \"**dict[str, dict[str, Any]]\"; expected \"None | Path\""
-    },
-    {
-      "path": "scripts/build/fresh/cli.py",
-      "code": "arg-type",
-      "message": "Argument 6 to \"check_rendered_prompt\" has incompatible type \"**dict[str, dict[str, Any]]\"; expected \"None | list[dict[str, Any]]\""
     },
     {
       "path": "scripts/build/fresh/cli.py",
@@ -5121,11 +5101,6 @@
       "path": "scripts/build/fresh/cli.py",
       "code": "arg-type",
       "message": "Argument 7 to \"build_module\" has incompatible type \"**dict[str, partial[Any]]\"; expected \"None | dict[str, Any]\""
-    },
-    {
-      "path": "scripts/build/fresh/cli.py",
-      "code": "arg-type",
-      "message": "Argument 7 to \"check_rendered_prompt\" has incompatible type \"**dict[str, dict[str, Any]]\"; expected \"None | Path\""
     },
     {
       "path": "scripts/build/fresh/cli.py",
@@ -5360,11 +5335,6 @@
     {
       "path": "scripts/build/fresh/runner.py",
       "code": "arg-type",
-      "message": "Argument 2 has incompatible type \"None | str\"; expected \"str\""
-    },
-    {
-      "path": "scripts/build/fresh/runner.py",
-      "code": "arg-type",
       "message": "Argument 2 to \"_analyses\" has incompatible type \"None | str\"; expected \"str\""
     },
     {
@@ -5421,11 +5391,6 @@
       "path": "scripts/build/fresh/runner.py",
       "code": "union-attr",
       "message": "Item \"None\" of \"None | str\" has no attribute \"count\""
-    },
-    {
-      "path": "scripts/build/fresh/runner.py",
-      "code": "union-attr",
-      "message": "Item \"None\" of \"None | str\" has no attribute \"replace\""
     },
     {
       "path": "scripts/build/fresh/runner.py",

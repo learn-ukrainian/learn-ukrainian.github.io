@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import re
 from pathlib import Path
 
@@ -60,3 +61,17 @@ def checked_existing_path(repo_root: Path, path: Path, allowed_root: str | Path)
     except ValueError as err:
         raise ValueError(f"path_outside_allowed_root: {path}") from err
     return checked_path(repo_root, relative, allowed_root)
+
+
+def checked_scratch_path(repo_root: Path, path: Path) -> Path:
+    """Keep explicit canary inputs and outputs in the task's scratch directory."""
+    scratch = Path(os.environ.get("LU_TASK_SCRATCH", ""))
+    if not scratch.is_absolute() or not scratch.is_dir():
+        raise ValueError("scratch_directory_required: LU_TASK_SCRATCH must name an existing absolute directory")
+    root = scratch.resolve()
+    resolved = path.resolve()
+    if not resolved.is_relative_to(root):
+        raise ValueError("path_outside_scratch: canary files must be inside LU_TASK_SCRATCH")
+    if resolved.is_relative_to(repo_root) and not resolved.is_relative_to(repo_root / "batch_state"):
+        raise ValueError("scratch_path_invalid: use a path outside the checkout or under batch_state")
+    return resolved

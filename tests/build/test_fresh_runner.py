@@ -494,6 +494,7 @@ def _run_contract(
     gloss_ids=frozenset(),
     question_dispatch=None,
     n=1,
+    publish_manifest=True,
 ):
     lvl = level or plan.get("level") or "a1"
     if lvl == "a1":
@@ -552,6 +553,7 @@ def _run_contract(
                 check=11, passed=True, artifacts={"verify_shippable": {"shippable": True}}
             )
         ),
+        publish_manifest=publish_manifest,
     )
     print(json.dumps(report, ensure_ascii=False, sort_keys=True))
     return report, state, questions_seen
@@ -568,6 +570,55 @@ def test_contract_fixture_same_stress_sense_through_checks_1_to_9(tmp_path, monk
     mdx = (tmp_path / "site" / "1.mdx").read_text(encoding="utf-8")
     assert "сло\u0301во" in mdx
     assert "other sense" in mdx
+
+
+def test_runner_canary_does_not_write_into_canonical_lesson_state(tmp_path, monkeypatch):
+    from scripts.build import linear_pipeline, verify_shippable
+
+    canonical = tmp_path / "curriculum/l2-uk-en/evidence/a1/_state/sample-slug"
+    canonical.mkdir(parents=True)
+    ledger = canonical / "lesson-2.regeneration.yaml"
+    ledger.write_bytes(b"existing canonical ledger\n")
+
+    draft, plan, pack, words = _fixture(two_senses=True)
+    second = copy.deepcopy(plan["lessons"][0])
+    second.update(n=2, slug="second-lesson", title="Second lesson")
+    plan["lessons"].append(second)
+    draft["lesson"]["n"] = 2
+    (tmp_path / "sample-slug.yaml").write_bytes(lock.yaml_bytes(plan))
+
+    def publish(*args, **kwargs):
+        ledger.write_bytes(b"overwritten by publication\n")
+        raise AssertionError("canary invoked the publication check")
+
+    def full_astro_build(log):
+        raise AssertionError("canary invoked the canonical site build")
+
+    compiled = []
+
+    def compile_page(text):
+        compiled.append(text)
+        return {"passed": True}
+
+    monkeypatch.setattr(verify_shippable, "PROJECT_ROOT", tmp_path)
+    monkeypatch.setattr(verify_shippable, "_astro_build", full_astro_build)
+    monkeypatch.setattr(linear_pipeline, "run_mdx_render_gate", compile_page)
+    report, state, _ = _run_contract(
+        tmp_path, monkeypatch, draft, plan, pack, words, n=2,
+        publish_manifest=False, manifest_writer=publish, render_check=assemble.check_11_render,
+    )
+    assert report["passed"] and report["passed_through"] == 11
+    render = report["checks"][-1]
+    assert render["status"] == "passed"
+    assert render["details"]["render_scope"] == "page_compilation_and_island_checks"
+    actual = render["details"]["verify_shippable"]
+    assert actual["steps"][0]["required_lesson_ids"] == [2]
+    assert actual["render_fully_validated"] is False
+    assert report["manifest_sha256"] is None
+    assert lock.check(state / "lesson-2.gates.yaml")
+    assert list((tmp_path / "site").glob("*.mdx")) == [tmp_path / "site" / "2.mdx"]
+    assert compiled == [(tmp_path / "site" / "2.mdx").read_text(encoding="utf-8")]
+    assert ledger.read_bytes() == b"existing canonical ledger\n"
 
 
 def test_check_11_failure_is_engine_layer_and_ledger_check_11(tmp_path, monkeypatch):

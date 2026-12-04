@@ -3195,6 +3195,7 @@ def check_11_render(
     module_dir: Path | None = None,
     plan_path: Path | None = None,
     through_lesson: int | None = None,
+    only_lesson: int | None = None,
 ) -> CheckResult:
     """Check 11: verify_shippable --fresh on assembled site docs."""
     from scripts.build.verify_shippable import verify as vs_verify
@@ -3207,6 +3208,7 @@ def check_11_render(
         astro_build=astro_build,
         fresh=True,
         through_lesson=through_lesson,
+        only_lesson=only_lesson,
     )
     passed = bool(rep.get("shippable"))
     failures = [step for step in rep.get("steps", []) if step.get("passed") is not True]
