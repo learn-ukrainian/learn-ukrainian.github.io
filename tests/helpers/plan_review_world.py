@@ -64,14 +64,7 @@ def git(root: Path, *args: str) -> None:
     assert done.returncode == 0, done.stderr
 
 
-def build_env(root: Path, *, git_repo: bool = True) -> Env:
-    plan, pack, words = build_base()
-    words["words"][7]["pos"] = "noun"  # W-008 is the base layer of the planned learner state
-    world = write_world(root, plan, pack, words)
-    plan_doc = yaml.safe_load(world.plan_path.read_bytes())
-    plan_doc["evidence_ref"]["sha256"] = STALE_SHA  # the provisional pack is not promoted yet
-    world.plan_path.write_bytes(yaml.safe_dump(plan_doc, allow_unicode=True, sort_keys=False).encode("utf-8"))
-    plans_dir, evidence_dir = world.plan_path.parent, world.pack_path.parent
+def write_fixture_decisions(plans_dir: Path) -> None:
     arc = yaml.safe_load((plans_dir / "_arc.yaml").read_bytes())
     source = arc["source"]
     accepted = "## 2. Decisions\n\nFixture decision.\n"
@@ -89,6 +82,17 @@ def build_env(root: Path, *, git_repo: bool = True) -> Env:
         }),
         encoding="utf-8",
     )
+
+
+def build_env(root: Path, *, git_repo: bool = True) -> Env:
+    plan, pack, words = build_base()
+    words["words"][7]["pos"] = "noun"  # W-008 is the base layer of the planned learner state
+    world = write_world(root, plan, pack, words)
+    plan_doc = yaml.safe_load(world.plan_path.read_bytes())
+    plan_doc["evidence_ref"]["sha256"] = STALE_SHA  # the provisional pack is not promoted yet
+    world.plan_path.write_bytes(yaml.safe_dump(plan_doc, allow_unicode=True, sort_keys=False).encode("utf-8"))
+    plans_dir, evidence_dir = world.plan_path.parent, world.pack_path.parent
+    write_fixture_decisions(plans_dir)
     (root / "docs/epics/fresh-build-requirements.md").write_text("# fixture requirements\n", encoding="utf-8")
     (evidence_dir / "_base.request.yaml").write_text(
         yaml.safe_dump({"words": [{"lemma": "lemma-eight", "pos": "noun"}]}), encoding="utf-8"
