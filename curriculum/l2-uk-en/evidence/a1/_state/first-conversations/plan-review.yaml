@@ -1,8 +1,8 @@
 access: full
-attempt_id: b2
+attempt_id: claude-2
 harness: claude
-manifest_sha256: 6bee7fe49b28993e43f26ca277120f953a00ed7bfee2577bd2e7b662cbc28847
+manifest_sha256: f753a3c348f28b3ae5126777673704f9e38f203313ad30d6114b92f89fd607d1
 reviewer_family: anthropic
 reviewer_model: claude-opus-5-5
-validated_at: '2026-12-02T14:15:36+00:00'
+validated_at: '2026-12-04T09:45:31+00:00'
 verdict: APPROVE

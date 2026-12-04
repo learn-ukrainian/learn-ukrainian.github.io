@@ -1,0 +1,132 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-14-13527-land-p6
+  attempt_id: claude-1
+  manifest_sha256: add17de3e00299af47d9837b9182a0fcebc09d1035227eebec3d970fcb2a9a6c
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "05231fbbf4be5fa738415cfd2605ca2dbc446dfb2388530ae1c56de1ebdc76c1"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-3
+  - F-5
+  activities:
+  - F-1
+  - F-2
+  evidence_fit: clean
+  standard_and_ulp:
+  - F-4
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 3
+    activity: a1
+    quote: a bedtime parting
+  - lesson: 3
+    activity: a2
+    quote: a bedtime farewell
+  dimension: activity
+  severity: MAJOR
+  claim: 'The scored bedtime scene in L3 a1, and the bedtime-farewell blank in a2,
+    have more than one correct key. СУМ-20 (mirror, побачення; receipt rr-df71335e451acca89baf)
+    defines «До побачення» as a set farewell formula with no time restriction. S-501
+    lists «До побачення. Добраніч. Бувай» together as ways to say goodbye. The plan
+    also says that neutral goodbyes suit familiar people. A learner who answers «До
+    побачення!» at bedtime, or «Бувай!» to a familiar person, would be marked wrong
+    for a correct farewell. Because «Добраніч» is also one word, the casual «one-word»
+    scene needs a stated daytime setting. Otherwise «Добраніч!» also fits that scene.
+    Fix: cue a wish that names the night (or the night-specific farewell) for the
+    Добраніч key, and state daytime in the casual scene.'
+  expected: усталена формула прощання
+  evidence:
+    receipt: rr-df71335e451acca89baf
+  could_be_a_gate: 'no'
+- id: F-2
+  status: active
+  locations:
+  - lesson: 2
+    activity: a2
+    quote: uniform sentence capitalisation and punctuation across all options
+  dimension: plan_defect
+  severity: MINOR
+  claim: The L2 a2 focus requires uniform punctuation across all options so formatting
+    gives no cue. However, the plan's fixed option list ends «Так собі.» and «Ні,
+    на жаль.» with full stops and the other four options with exclamation marks. The
+    two full-stop options are also the only non-positive replies, so punctuation tracks
+    the answer class. The writer is given contradictory instructions. Either normalise
+    the options or drop the claim.
+  unsupported_by_source:
+    searches:
+    - receipt: rr-7c1e281e1cac499f7215
+      outcome: hits_but_no_support
+  could_be_a_gate: yes — compare terminal punctuation across a quiz's options when
+    the focus asserts uniformity
+- id: F-3
+  status: active
+  locations:
+  - lesson: 2
+    field: job
+    quote: a family photo or a familiar belonging
+  dimension: learner_fit
+  severity: MINOR
+  claim: 'The module promises personal data, family and belongings. Its recycled lists
+    still omit the acquired chunks that carry those turns: W-297 «Моє прізвище...»
+    (personal data, PULS A1 for прізвище) and W-301 «У мене є...» (family and belongings).
+    W-291 «Будь ласка!», the natural reply to the recycled «Дякую!», is also missing.
+    The plan-validate note confirms these are not recycled. Recycling them in L2 and
+    L4 would serve the job (S-503: personal data including сім''я) and the checkpoint
+    at position 7.'
+  expected: прізвище (A1, іменник)
+  evidence:
+    receipt: rr-bd82d9415ae4ebf56ea2
+  could_be_a_gate: 'no'
+- id: F-4
+  status: active
+  locations:
+  - field: focus
+    quote: Unresolved formula ids remain withheld from teaching and scoring.
+  dimension: evidence_gap
+  severity: MINOR
+  claim: 'Arc r6 §(c), an accepted operator decision, assigns «Що нового?», «Солодких
+    снів!», «дати п''ять» and «передати привіт» to position 6, before checkpoint 7.
+    The plan withholds all of them. For «Солодких снів!», search_text finds a public
+    school-textbook source: 2-klas-ukrmova-bolshakova-2019-2_s0037 pairs «— На добраніч…»
+    with «— Солодких снів...». That is the bedtime context L3 already teaches. «Що
+    нового?» appears only in the private OHO glossary and in ULP Season 5 notes (search_text
+    rr-4b883c77fb15556e9f6e). Pack-builder task: resolve «Солодких снів!» from the
+    public chunk. Then resolve the remaining items or record an arc-level disposition,
+    so the checkpoint does not inherit an unexplained gap. This is not a writer task.'
+  expected: — Солодких снів...
+  evidence:
+    receipt: rr-61a61d0b86fbaa47e220
+  could_be_a_gate: 'no'
+- id: F-5
+  status: active
+  locations:
+  - lesson: 1
+    step: s1
+    quote: with W-279 and W-007
+  dimension: engine_or_gate
+  severity: MINOR
+  claim: The gate-M5 note «core lemma 'як' (W-279) is B1» is a false alarm. The word
+    record binds PULS row 25, the particle sense (B1). The plan uses the interrogative
+    adverb (VESUM adv:pron:int:rel), which PULS row 26 places at A1. Як is worth teaching
+    here, since it is already part of the position-3 chunk «Як вас звати?». The word
+    store's CEFR binding should be matched to the record's part of speech.
+  expected: як (A1, прислівник)
+  evidence:
+    receipt: rr-aee7f2f20f1942ee01cb
+  could_be_a_gate: yes — require the PULS row's part of speech to match the word record's
+    VESUM part of speech before assigning CEFR

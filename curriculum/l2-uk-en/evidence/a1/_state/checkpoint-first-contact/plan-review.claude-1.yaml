@@ -1,0 +1,70 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-14-13527-land-p7
+  attempt_id: claude-1
+  manifest_sha256: b52293f498264068ee44a15a4a9d370921a8c2b11bfeec7bafd3c670af3e5eb9
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "6fa277d663f3ed8d691d072c1f8adeaa4bfbd59d22d883d1d2b261074e08607d"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-2
+  activities:
+  - F-1
+  evidence_fit: clean
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 1
+    step: s2
+    quote: Use the printed alternatives if playback is unavailable.
+  dimension: activity
+  severity: MINOR
+  claim: 'Objective 1 promises that the checkpoint integrates listening, and the arc
+    lists Li as a skill for position 7. Yet every recording in the plan is optional
+    or an unscored replay (videos V-601 to V-604, and the a2 replay of V-603 and V-604).
+    The s2 task also lets the learner skip the recorded name question by reading printed
+    alternatives, and none of the six success_criteria_en checks that a heard utterance
+    was understood. The textbook source defines аудіювання as hearing and understanding
+    at the same time (search_text rr-097eaec889d31f4476af, 5-klas-ukrmova-zabolotnyi-2023_s0182).
+    As written, the self-check measures speaking, reading and writing but never listening
+    comprehension. Suggested fix: add one observable criterion that the reply answers
+    the recorded question when playback is available, for example the right detail
+    for the heard question. Recordings can stay as they are; only the criterion is
+    missing. Related check: title_describes_job, because the objective promises more
+    than the task assesses.'
+  evidence:
+    receipt: rr-097eaec889d31f4476af
+- id: F-2
+  status: active
+  locations: []
+  scope:
+    lesson: 1
+    step: s2
+  dimension: learner_fit
+  severity: MINOR
+  claim: 'Position 6 lesson 3, the step just before this checkpoint, taught the informal
+    check-in «Як ти?» (W-279 + W-002) with its replies W-238 чудово, W-303 «Так собі.»
+    and W-304 «На жаль.» as a core first-conversation turn. Position 6''s recap task
+    also asks learners to use the practised check-in. In this plan neither lesson
+    1''s recycled list nor s2 uses these records, so the 4–6-turn meeting can only
+    be greeting, name, detail and closing. The most recently taught exchange is therefore
+    not recycled when the learner is about to forget it. These records are A1 (query_cefr_level
+    rr-66ac01e100363fd8572c: чудово A1) and acquired, so recycling them adds no new
+    inventory. Suggested fix: add the check-in as an optional turn, at least on the
+    peer route.'
+  evidence:
+    receipt: rr-66ac01e100363fd8572c

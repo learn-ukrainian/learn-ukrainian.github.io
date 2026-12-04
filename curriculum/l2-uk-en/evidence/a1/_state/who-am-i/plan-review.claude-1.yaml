@@ -1,0 +1,68 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-14-13527-land-p3
+  attempt_id: claude-1
+  manifest_sha256: ad123a180a80830420805bb29ff963ccc695def6e1ed331b13d9f69cf2fcea21
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "32fcacf4642b96086d89e988f9f5fa942377679710c7517f8e48ee1029631828"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-1
+  activities:
+  - F-2
+  evidence_fit: clean
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 5
+    field: rationale
+    quote: their spellings still use unacquired letters at position 3
+  dimension: evidence_gap
+  severity: MINOR
+  claim: 'The recap defers the position-2 courtesy formulas because their spellings
+    use letters not yet acquired. The same recap already uses Добрий день (V-214),
+    До побачення (V-215) and Бувай (V-216) through recordings, and those spellings
+    also contain unacquired letters (б, й, ч). Дякую and вибачте are no different.
+    VESUM receipt rr-2b9eebed6411d47d002b attests дякую, вибачте, будь, добрий, бувай
+    and вітаю. The real constraint is the evidence pack: it binds no recording for
+    these formulas. As a result, a reception exchange cannot close with thanks, and
+    10 of 16 position-2 core items go unrecycled (validator note earlier_core_not_recycled).
+    Pack-builder task: bind a recording for at least Дякую! so it can be recycled
+    orally in the recap, the same way as the other formulas. Then correct the rationale''s
+    stated reason. (Also touches standard_and_ulp through position-2 retention.)'
+  evidence:
+    receipt: rr-2b9eebed6411d47d002b
+  could_be_a_gate: 'no'
+- id: F-2
+  status: active
+  locations:
+  - lesson: 3
+    activity: a1
+    quote: Read the two country forms from the worked origin replies.
+  dimension: activity
+  severity: MINOR
+  claim: 'G-a1-017 teaches that segmenting a familiar word supports pronunciation
+    and stress. The only syllable-counting practice covers the two country forms the
+    learner has just met. None of the familiar, fully decodable words is included:
+    мова, лікар, лікарка, студент, студентка, Ніна, Іван. The source model (T-203,
+    Авраменко 5 кл. s0085) practises the rule by sorting a range of words by syllable
+    count. Adding the recycled identity words would align the practice with the teaching
+    point and give the stress item more than two exemplars. No new inventory is needed.'
+  evidence:
+    receipt: rr-f34c915652f5963bdeb2
+  expected: 'Запишіть слова в три колонки: 1) з двома складами; 2) з трьома складами;'
+  could_be_a_gate: 'no'
