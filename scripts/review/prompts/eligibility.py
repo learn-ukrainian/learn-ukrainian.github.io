@@ -452,7 +452,7 @@ def pin_refusals(manifest: dict[str, Any], repo_root: Path) -> list[Refusal]:
     The manifest must match its schema first. The per-pin rules judge the recorded paths against the
     module the manifest names and read nothing; a path whose symlinks lead somewhere else than the path
     says is refused. Only when every pin passed is the activity-data set compared with the lesson's imports.
-    A canary also refuses its sibling writer record before a full checkout can reach the reviewer.
+    A canary also refuses writer records in any draft under the module's canary directory.
     """
     invalid = schema_refusals(manifest)
     if invalid:
@@ -472,8 +472,8 @@ def pin_refusals(manifest: dict[str, Any], repo_root: Path) -> list[Refusal]:
         canary = canary_dir.relative_to(root).as_posix()
         if previous is not None:
             return [Refusal(PIN_OUTSIDE_MODULE_PATHS, "manifest", canary, "canary reviews require a first attempt")]
-        writer_record = canary_dir / f"lesson-{lesson}.writer.yaml"
-        if writer_record.exists() or writer_record.is_symlink():
+        # Match directory entries so even a dangling writer-record symlink is refused.
+        for writer_record in canary_dir.parent.parent.glob("*/*/lesson-*.writer.yaml"):
             return [
                 Refusal(
                     PIN_WRITER_MATERIAL,
