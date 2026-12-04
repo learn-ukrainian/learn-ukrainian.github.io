@@ -1,0 +1,49 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-pos8v14-c1-08
+  attempt_id: pos8v14-c1-08
+  manifest_sha256: 092ac748885f24cb02543fef449219b267ab2f587473eb57653498ce38ef4734
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "d2330454376dde5313e2f8efb20ddc63d5e829de7d29dc484963376e09ad7338"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing:
+  - F-1
+  sizing: clean
+  inventory: clean
+  activities: clean
+  evidence_fit: clean
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 2
+    step: s1
+    quote: Bridge from the position-4 family and pet chunks
+  dimension: plan_defect
+  severity: MINOR
+  claim: 'L2 s1 presents «мій кіт» and «твоя дитина» as recalled position-4 chunks.
+    The position-4 plan (my-family.yaml s1, lines 516-521, and the earlier мама/тато
+    captions at line 127) models only моя/твоя мама, мій/твій тато, моя/твоя сестра,
+    мій/твій брат, наш/ваш дідусь. The nouns кіт and дитина were taught there, but
+    neither was ever modelled with a possessive. VESUM tags дитина as noun:anim:f:v_naz,
+    so «твоя дитина» is exactly the new agreement decision this lesson teaches (grammatical
+    gender belongs to the noun), not something learners can recall. A writer told
+    to recall it as a familiar chunk would skip the explanation this lesson needs.
+    Fix: bridge from the chunks position 4 actually modelled (for example «моя сестра»,
+    «мій тато», «моя мама»), and introduce «твоя дитина» and «мій кіт» as new applications
+    of the pattern. This finding also touches the job of lesson 2.'
+  evidence:
+    receipt: rr-0748253eb42e8bea898b
+  could_be_a_gate: yes — a script could check that every Ukrainian chunk the plan
+    describes as recalled from position N appears in that position's plan text
