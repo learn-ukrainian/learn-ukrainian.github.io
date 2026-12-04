@@ -1243,3 +1243,85 @@ def test_load_words_reads_a_formula_record_as_its_printed_text(tmp_path):
         with pytest.raises(PlanError) as error:
             load_words(store(broken))
         assert error.value.code == codes.WORDS_MALFORMED
+
+
+@pytest.mark.parametrize(
+    ("payload", "step", "identity", "legacy"),
+    [
+        ({"inventory": {"vocabulary": {"core": [{"evidence": "W-901"}]}}}, None, "W-901", True),
+        ({"inventory": {"vocabulary": {"incidental": [{"evidence": "W-902"}]}}}, None, "W-902", True),
+        ({"inventory": {"vocabulary": {"recycled": ["W-903"]}}}, None, "W-903", True),
+        ({"steps": [{"id": "s1", "introduces": {"vocabulary": ["W-904"]}}]}, "s1", "W-904", False),
+        ({"steps": [{"id": "s2", "uses": {"vocabulary": ["W-905"]}}]}, "s2", "W-905", False),
+        ({"steps": [{"id": "s3", "paradigm": {"word": "W-906"}}]}, "s3", "W-906", True),
+        ({"steps": [{"id": "s4", "paradigm": {"id": "P-01"}}]}, "s4", "P-01", True),
+        ({"practice": {"stress": ["W-907"]}}, None, "W-907", False),
+        ({"dialogue": {"speakers": [{"evidence": "W-908"}]}}, None, "W-908", True),
+        ({"dialogue": {"places": [{"evidence": "W-909"}]}}, None, "W-909", True),
+        ({"dialogue": {"evidence": ["T-901"]}}, None, "T-901", True),
+        ({"steps": [{"id": "s5", "explains": ["EX-901"]}]}, "s5", "EX-901", True),
+        ({"steps": [{"id": "s6", "evidence": ["T-902"]}]}, "s6", "T-902", True),
+        ({"steps": [{"id": "s7", "ref": "T-903"}]}, "s7", "T-903", True),
+        ({"activities": [{"targets": ["W-910"]}]}, None, "W-910", True),
+        ({"activities": [{"error_refs": ["E-901"]}]}, None, "E-901", True),
+        ({"activities": [{"learner_reads": ["T-904"]}]}, None, "T-904", True),
+        ({"activities": [{"learner_reads": [{"ref": "T-905", "words": []}]}]}, None, "T-905", True),
+        ({"activities": [{"model": "X-901"}]}, None, "X-901", True),
+        ({"inventory": {"grammar": [{"id": "G-a1-999"}]}}, None, "G-a1-999", True),
+        ({"videos": [{"evidence": "V-901"}]}, None, "V-901", True),
+    ],
+    ids=[
+        "core", "incidental", "recycled", "introduces", "uses", "paradigm-word", "paradigm-id",
+        "stress", "dialogue-speaker", "dialogue-place", "dialogue-evidence", "step-explains",
+        "step-evidence", "step-ref", "activity-targets", "activity-errors", "learner-read-id",
+        "learner-read-selection", "activity-model", "inventory-grammar", "video",
+    ],
+)
+def test_dual_extractor_agreement_citation_field_omission(payload, step, identity, legacy):
+    from scripts.build.fresh.prompt import extract_plan_citations
+    from scripts.curriculum.validate.validate import _word_ids_in_plan, lesson_citations
+
+    lesson = {"n": 3, **payload}
+    assert lesson_citations(lesson) == [(step, identity)]
+    assert extract_plan_citations(lesson) == ({identity} if legacy else set())
+    assert _word_ids_in_plan({"lessons": [lesson]}) == ([(3, step, identity)] if identity.startswith("W-") else [])
+
+
+@pytest.mark.reads_content
+def test_dual_extractor_agreement_on_all_nine_a1_plans():
+    from scripts.build.fresh.prompt import extract_plan_citations
+    from scripts.curriculum.validate.validate import _word_ids_in_plan
+
+    directory = Path(__file__).resolve().parents[2] / "curriculum/l2-uk-en/lesson-plans/a1"
+    slugs = (
+        "introduction-to-ukrainian", "sounds-letters-and-hello", "who-am-i", "my-family", "reading-ukrainian",
+        "first-conversations", "checkpoint-first-contact", "things-have-gender", "special-signs",
+    )
+    # The nine checked-in files include the retired historical special-signs plan.
+    for slug in slugs:
+        plan = yaml.safe_load((directory / f"{slug}.yaml").read_bytes())
+        expected = set()
+        for lesson in plan["lessons"]:
+            n = lesson["n"]
+            vocabulary = lesson["inventory"]["vocabulary"]
+            legacy_validator = {
+                (n, None, record["evidence"]) for tier in ("core", "incidental") for record in vocabulary[tier]
+            }
+            legacy_validator.update((n, None, value) for value in vocabulary["recycled"])
+            legacy_validator.update((n, None, value) for value in (lesson.get("practice") or {}).get("stress", []))
+            dialogue = lesson.get("dialogue") or {}
+            legacy_validator.update(
+                (n, None, row["evidence"]) for key in ("speakers", "places")
+                for row in dialogue.get(key) or [] if "evidence" in row
+            )
+            for step in lesson["steps"]:
+                legacy_validator.update(
+                    (n, step["id"], value) for key in ("introduces", "uses")
+                    for value in (step.get(key) or {}).get("vocabulary", [])
+                )
+                if "paradigm" in step:
+                    legacy_validator.add((n, step["id"], step["paradigm"]["word"]))
+            expected.update(identity for _, _, identity in legacy_validator)
+            expected.update(identity for identity in extract_plan_citations(lesson) if identity.startswith("W-"))
+            assert legacy_validator <= set(_word_ids_in_plan(plan))
+        assert {identity for _, _, identity in _word_ids_in_plan(plan)} == expected

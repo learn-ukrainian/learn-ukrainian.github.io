@@ -10,7 +10,8 @@ to list the activity files that lesson imports.
 
 Each manifest kind has one table below (kind -> pin location -> the one path that location may
 have). The locations come from the manifest schemas (``schemas/lesson-review-manifest-v1.schema.json``,
-``schemas/plan-review-manifest-v1.schema.json``) and the contract sections cited on each table.
+``schemas/plan-review-manifest-v1.schema.json``, ``schemas/plan-review-manifest-v2.schema.json``) and the contract sections
+cited on each table.
 The settle task has one pinned disputed document and inline finding/search data in its own
 manifest. A kind without a table is refused.
 
@@ -172,6 +173,9 @@ PLAN_LOCATIONS: _Table = {
     "inputs.scope": lambda m, e: f"{m.plans}/_scope/{re.escape(m.slug)}\\.yaml",
     "inputs.grammar": lambda m, e: f"{m.plans}/_grammar\\.yaml",
     "inputs.validate_report": lambda m, e: f"{m.state}/plan-validate\\.report\\.json",
+    "inputs.shared_context": lambda m, e: (
+        rf"{m.state}/plan-review\.shared-context\.{re.escape(e['sha256'])}\.yaml"
+    ),
     "inputs.pack_verify_report": lambda m, e: f"{m.state}/pack-verify\\.report\\.json",
     # Counts of the mapped v1 module's activities (#9166), written by the engine into this module's state
     # directory; the v1 file itself is never a pin (``pin_v1_or_archive_tree``).
@@ -287,7 +291,9 @@ def _classify(
 
 
 #: The engine's review schemas. The settle task's small task manifest is checked inline below.
-SCHEMAS: dict[str, Path] = {"lesson": lesson_manifest.SCHEMA, "plan": plan_manifest.SCHEMA}
+SCHEMAS: dict[str, Path] = {
+    "lesson": lesson_manifest.SCHEMA, "plan": plan_manifest.SCHEMA, "plan-v2": plan_manifest.SCHEMA_V2
+}
 
 
 @functools.cache
@@ -388,6 +394,12 @@ def schema_refusals(manifest: dict[str, Any]) -> list[Refusal]:
                 )
             ]
         )
+    if kind == "plan":
+        version = manifest.get("manifest_schema")
+        if type(version) is not int or version not in {1, 2}:
+            return [Refusal(MANIFEST_SCHEMA_INVALID, "manifest_schema", "plan", "unsupported plan manifest version")]
+        if version == 2:
+            kind = "plan-v2"
     if kind not in SCHEMAS:
         return []
     return [
@@ -516,4 +528,9 @@ def pin_refusals(manifest: dict[str, Any], repo_root: Path) -> list[Refusal]:
             refusals.append(refusal)
     if not refusals and kind == "lesson":
         refusals.extend(activity_data_refusals(manifest, repo_root))
+    if not refusals and kind == "plan" and manifest["manifest_schema"] == 2:
+        refusals.extend(
+            Refusal("pin_shared_context_mismatch", "inputs.shared_context", path, reason)
+            for path, reason in plan_manifest.shared_context_problems(root, manifest).items()
+        )
     return refusals

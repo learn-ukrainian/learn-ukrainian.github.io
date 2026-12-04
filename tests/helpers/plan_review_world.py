@@ -72,7 +72,23 @@ def build_env(root: Path, *, git_repo: bool = True) -> Env:
     plan_doc["evidence_ref"]["sha256"] = STALE_SHA  # the provisional pack is not promoted yet
     world.plan_path.write_bytes(yaml.safe_dump(plan_doc, allow_unicode=True, sort_keys=False).encode("utf-8"))
     plans_dir, evidence_dir = world.plan_path.parent, world.pack_path.parent
-    (plans_dir / "_decisions.yaml").write_text("decisions: []\n", encoding="utf-8")
+    arc = yaml.safe_load((plans_dir / "_arc.yaml").read_bytes())
+    source = arc["source"]
+    accepted = "## 2. Decisions\n\nFixture decision.\n"
+    (plans_dir / "_decisions.yaml").write_text(
+        yaml.safe_dump({
+            "schema": 1,
+            "level": plans_dir.name,
+            "generator": {"path": "fixture.py", "sha256": "0" * 64},
+            "sources": [{
+                "doc": source["path"],
+                "doc_sha256": source["sha256"],
+                "section_sha256": hashlib.sha256(accepted.encode()).hexdigest(),
+                "text": accepted,
+            }],
+        }),
+        encoding="utf-8",
+    )
     (root / "docs/epics/fresh-build-requirements.md").write_text("# fixture requirements\n", encoding="utf-8")
     (evidence_dir / "_base.request.yaml").write_text(
         yaml.safe_dump({"words": [{"lemma": "lemma-eight", "pos": "noun"}]}), encoding="utf-8"

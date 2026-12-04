@@ -31,7 +31,7 @@ from tests.helpers.plan_review_world import STALE_SHA, Env, build_env, git, sha,
 
 pytestmark = pytest.mark.reads_content
 
-MANIFEST_SCHEMA = Path(__file__).resolve().parents[2] / "schemas" / "plan-review-manifest-v1.schema.json"
+MANIFEST_SCHEMA = Path(__file__).resolve().parents[2] / "schemas" / "plan-review-manifest-v2.schema.json"
 PLANS = f"curriculum/l2-uk-en/lesson-plans/{LEVEL}"
 EVIDENCE = f"curriculum/l2-uk-en/evidence/{LEVEL}"
 STATE = f"{EVIDENCE}/_state/{SLUG}"
@@ -90,6 +90,39 @@ def make_manifest(env: Env, capsys) -> str:
     return json.loads(out)["manifest_sha256"]
 
 
+def historical_manifest(env: Env, manifest: dict) -> tuple[dict, str]:
+    """Encode the pre-schema-2 contract for regression tests of recorded attempts."""
+    level = env.plans_dir.name
+    paths = {
+        "words": env.words_path,
+        "words_lock": Path(f"{env.words_path}.lock"),
+        "arc": env.plans_dir / "_arc.yaml",
+        "arc_source": env.root / f"docs/epics/fresh-build-{level}-arc.md",
+        "decisions": env.plans_dir / "_decisions.yaml",
+        "grammar": env.plans_dir / "_grammar.yaml",
+        "validate_report": env.state_dir / "plan-validate.report.json",
+    }
+    inputs = {key: pin for key, pin in manifest["inputs"].items() if key != "shared_context"}
+    inputs.update({key: {"path": env.rel(path), "sha256": sha(path)} for key, path in paths.items()})
+    document = {**manifest, "manifest_schema": 1, "inputs": inputs}
+    data = lock.yaml_bytes(document)
+    digest = plan_manifest.sha256_bytes(data)
+    current, sidecar = plan_manifest.manifest_paths(env.root, level, SLUG)
+    current.write_bytes(data)
+    sidecar.write_text(f"{digest}\n", encoding="ascii")
+    plan_manifest.history_path(env.root, level, SLUG, digest).write_bytes(data)
+    return document, digest
+
+
+def edit_decisions(env: Env) -> None:
+    path = env.plans_dir / "_decisions.yaml"
+    document = yaml.safe_load(path.read_bytes())
+    source = document["sources"][0]
+    source["text"] += "A changed decision.\n"
+    source["section_sha256"] = plan_manifest.sha256_bytes(source["text"].encode())
+    path.write_bytes(lock.yaml_bytes(document))
+
+
 def approve(env: Env, digest: str, *, verdict: str = "APPROVE") -> None:
     """Record a bound full-access review of manifest ``digest`` through the recorder (#12114).
 
@@ -137,7 +170,7 @@ def test_manifest_is_schema_valid_and_rerun_is_byte_identical(env: Env, capsys) 
     current = env.state_dir / "plan-review.manifest.yaml"
     manifest = yaml.safe_load(current.read_bytes())
     Draft202012Validator(json.loads(MANIFEST_SCHEMA.read_text(encoding="utf-8"))).validate(manifest)
-    assert manifest["kind"] == "plan"
+    assert (manifest["kind"], manifest["manifest_schema"]) == ("plan", 2)
     assert (manifest["level"], manifest["slug"], manifest["position"]) == (LEVEL, SLUG, 2)
     assert manifest["learner_state"]["source"] == "planned_state"
     assert len(manifest["learner_state"]["sha256"]) == 64
@@ -145,16 +178,10 @@ def test_manifest_is_schema_valid_and_rerun_is_byte_identical(env: Env, capsys) 
         "plan": f"{PLANS}/{SLUG}.yaml",
         "pack": f"{EVIDENCE}/{SLUG}.yaml",
         "pack_lock": f"{EVIDENCE}/{SLUG}.yaml.lock",
-        "words": f"{EVIDENCE}/_words.yaml",
-        "words_lock": f"{EVIDENCE}/_words.yaml.lock",
         "learner_state": f"{STATE}/plan-review.learner-state.yaml",
         "requirements": REQUIREMENTS,
-        "arc": f"{PLANS}/_arc.yaml",
-        "arc_source": ARC_SOURCE,
-        "decisions": f"{PLANS}/_decisions.yaml",
         "scope": f"{PLANS}/_scope/{SLUG}.yaml",
-        "grammar": f"{PLANS}/_grammar.yaml",
-        "validate_report": f"{STATE}/plan-validate.report.json",
+        "shared_context": f"{STATE}/plan-review.shared-context.{manifest['inputs']['shared_context']['sha256']}.yaml",
         "pack_verify_report": f"{STATE}/pack-verify.report.json",
     }
     for entry in manifest["inputs"].values():
@@ -220,7 +247,7 @@ def test_manifest_runs_pack_verify_strictly_on_the_exact_pack_and_stores_its_rep
 
 def test_a_changed_input_changes_the_manifest_sha(env: Env, capsys) -> None:
     first = make_manifest(env, capsys)
-    (env.plans_dir / "_decisions.yaml").write_text("decisions: [changed]\n", encoding="utf-8")
+    edit_decisions(env)
     code, out, err = run(env, capsys, "plan-manifest", LEVEL, SLUG)
     assert code == 0, err
     second = json.loads(out)["manifest_sha256"]
@@ -558,7 +585,7 @@ def test_promote_refuses_a_review_of_another_manifest(env: Env, capsys) -> None:
     digest = make_manifest(env, capsys)
     approve(env, digest)
     before = env.plan_path.read_bytes()
-    (env.plans_dir / "_decisions.yaml").write_text("decisions: [changed]\n", encoding="utf-8")
+    edit_decisions(env)
     assert run(env, capsys, "plan-manifest", LEVEL, SLUG)[0] == 0  # a new attempt: the approved manifest is not current
     code, _out, err = run(env, capsys, "plan-promote", LEVEL, SLUG)
     assert code == 1 and error(err)["code"] == plan_manifest.MANIFEST_HASH_MISMATCH
@@ -568,9 +595,18 @@ def test_promote_refuses_a_review_of_another_manifest(env: Env, capsys) -> None:
     assert code == 1 and error(err)["code"] == plan_manifest.MANIFEST_HASH_MISMATCH
 
 
+def approve_historical(env: Env, capsys) -> tuple[Env, str]:
+    make_manifest(env, capsys)
+    manifest = yaml.safe_load((env.state_dir / "plan-review.manifest.yaml").read_bytes())
+    _, digest = historical_manifest(env, manifest)
+    approve(env, digest)
+    return env, digest
+
+
 @pytest.fixture
-def approved_input_world(request, name):
-    return request.getfixturevalue("v1_approved" if name.startswith("v1_") else "approved")
+def approved_input_world(request, capsys, name):
+    env = request.getfixturevalue("v1_env" if name.startswith("v1_") else "env")
+    return approve_historical(env, capsys)
 
 
 @pytest.mark.parametrize("name", list(INPUT_CHANGES))
@@ -671,8 +707,8 @@ def test_status_walks_from_unreviewed_to_promoted(env: Env, capsys) -> None:
     }
 
 
-def test_status_before_promotion_is_stale_after_any_input_change(approved, capsys) -> None:
-    env, _digest = approved
+def test_status_before_promotion_is_stale_after_any_input_change(env: Env, capsys) -> None:
+    approve_historical(env, capsys)
     append_comment(env.plans_dir / "_arc.yaml")
     code, document = status(env, capsys)
     assert code == 1 and document["state"] == "stale" and f"{PLANS}/_arc.yaml" in document["stale"]
@@ -714,8 +750,8 @@ def test_status_of_a_promoted_plan_is_stale_after_any_further_change(approved_in
     assert expected in document["stale"], document
 
 
-def test_a_promotion_does_not_excuse_a_words_lock_or_arc_change_alone(approved, capsys) -> None:
-    env, _digest = approved
+def test_a_promotion_does_not_excuse_a_words_lock_or_arc_change_alone(env: Env, capsys) -> None:
+    approve_historical(env, capsys)
     assert run(env, capsys, "plan-promote", LEVEL, SLUG)[0] == 0
     edit_words(env)
     append_comment(env.plans_dir / "_arc.yaml")
@@ -742,7 +778,7 @@ def test_a_receipt_rewritten_to_match_an_edited_plan_proves_nothing(approved, ca
 def test_a_manifest_naming_a_path_outside_the_repository_is_invalid(approved, path: str) -> None:
     env, _digest = approved
     manifest = yaml.safe_load((env.state_dir / "plan-review.manifest.yaml").read_bytes())
-    manifest["inputs"]["arc"]["path"] = path
+    manifest["inputs"]["shared_context"]["path"] = path
     with pytest.raises(plan_manifest.PlanReviewError) as excinfo:
         plan_manifest.validate_manifest_document(manifest)
     assert excinfo.value.code == plan_manifest.MANIFEST_INVALID
@@ -921,6 +957,7 @@ def test_a_manifest_written_before_v1_totals_existed_stays_fresh_and_promotable(
     env = v1_env
     make_manifest(env, capsys)
     manifest = yaml.safe_load((env.state_dir / "plan-review.manifest.yaml").read_bytes())
+    manifest, _ = historical_manifest(env, manifest)
     del manifest["inputs"]["v1_totals"]
     plan_manifest.validate_manifest_document(manifest)
     content = lock.yaml_bytes(manifest)
@@ -963,3 +1000,176 @@ def test_every_plan_manifest_of_record_in_the_repository_still_validates() -> No
             ["git", "-C", str(repo), "cat-file", "blob", f":{record}"], capture_output=True, check=True, timeout=30
         ).stdout
         plan_manifest.validate_manifest_document(yaml.safe_load(content))
+
+
+def refresh(env: Env) -> int:
+    return validate_main([LEVEL, "--level-dir", str(env.plans_dir), "--refresh-reviewed", "--write-report"])
+
+
+def test_over_invalidation_uncited_store_edit_keeps_promoted_review(approved, capsys) -> None:
+    env, digest = approved
+    assert run(env, capsys, "plan-promote", LEVEL, SLUG)[0] == 0
+    words = yaml.safe_load(env.words_path.read_bytes())
+    words["words"].append({"id": "W-099", "lemma": "unreferenced", "forms": []})
+    lock.write(env.words_path, lock.yaml_bytes(words))
+    grammar_path = env.plans_dir / "_grammar.yaml"
+    grammar = yaml.safe_load(grammar_path.read_bytes())
+    grammar.append({"id": "G-a1-099", "point": "A later point.", "introduced_at": {"position": 3, "lesson": "later"}})
+    grammar_path.write_bytes(lock.yaml_bytes(grammar))
+    assert status(env, capsys)[1]["state"] == "stale"
+    assert refresh(env) == 0
+    report = json.loads((env.state_dir / plan_manifest.VALIDATE_REPORT_NAME).read_bytes())
+    assert report["inputs"][env.rel(env.plan_path)] == sha(env.plan_path)
+    assert status(env, capsys)[1] == {
+        "attempt_id": "attempt-1",
+        "manifest_sha256": digest,
+        "review_access": "full",
+        "stale": {},
+        "state": "reviewed_promoted",
+    }
+
+
+def test_under_invalidation_cited_record_edit_stales(approved, capsys) -> None:
+    env, _ = approved
+    words = yaml.safe_load(env.words_path.read_bytes())
+    next(row for row in words["words"] if row["id"] == "W-001")["gloss_en"] = "fixture gloss"
+    lock.write(env.words_path, lock.yaml_bytes(words))
+    assert refresh(env) == 0
+    code, document = status(env, capsys)
+    assert code == 1 and document["stale"] == {"shared_context.words": "shared_context_changed: W-001"}
+
+
+@pytest.mark.parametrize(
+    ("action", "expected"),
+    [("silent_drop", "cited_record_missing"), ("duplicate_word_id", "cited_record_ambiguous")],
+)
+def test_silent_drop_and_duplicate_word_id_refuse(approved, capsys, action, expected) -> None:
+    env, _ = approved
+    words = yaml.safe_load(env.words_path.read_bytes())
+    record = next(row for row in words["words"] if row["id"] == "W-006")
+    if action == "silent_drop":
+        words["words"].remove(record)
+    else:
+        words["words"].append(record)
+    lock.write(env.words_path, lock.yaml_bytes(words))
+    code, document = status(env, capsys)
+    assert code == 1
+    assert list(document["stale"].values()) == [f"{expected}: words: W-006"]
+    code, _, err = run(env, capsys, "plan-manifest", LEVEL, SLUG)
+    assert code == 1 and error(err)["code"] == expected
+
+
+def test_silent_drop_unresolved_grammar_citation_refuses(approved, capsys) -> None:
+    env, _ = approved
+    (env.plans_dir / "_grammar.yaml").write_text("[]\n", encoding="utf-8")
+    code, document = status(env, capsys)
+    assert code == 1
+    assert list(document["stale"].values()) == ["cited_record_missing: grammar: G-a1-001"]
+
+
+def test_gate_outcome_flip_added_homograph_stales(env, capsys) -> None:
+    token = plan_fixtures.LETTER_O.lower() * 2
+    plan = yaml.safe_load(env.plan_path.read_bytes())
+    plan["lessons"][0]["steps"][0]["teach"] += f" Read «{token}»."
+    env.plan_path.write_bytes(lock.yaml_bytes(plan))
+    words = yaml.safe_load(env.words_path.read_bytes())
+    words["words"][-1]["forms"].append({"tags": "tag-b", "form": token})
+    lock.write(env.words_path, lock.yaml_bytes(words))
+    digest = make_manifest(env, capsys)
+    approve(env, digest)
+    report_path = env.state_dir / plan_manifest.VALIDATE_REPORT_NAME
+    before = json.loads(report_path.read_bytes())
+    assert any(row["code"] == "token_not_allowed" and "W-009" in row["message"] for row in before["notes"])
+    words["words"].append({"id": "W-099", "lemma": "unreferenced", "forms": [{"tags": "tag-a", "form": token}]})
+    lock.write(env.words_path, lock.yaml_bytes(words))
+    assert refresh(env) == 0
+    after = json.loads(report_path.read_bytes())
+    assert any(row["code"] == "token_not_allowed" and "W-009, W-099" in row["message"] for row in after["notes"])
+    code, document = status(env, capsys)
+    assert code == 1
+    assert document["stale"] == {"shared_context.validate_outcome": "shared_context_changed: token_not_allowed"}
+
+
+def test_grammar_earlier_edit_stales_and_later_entry_keeps(env, capsys) -> None:
+    path = env.plans_dir / "_grammar.yaml"
+    grammar = yaml.safe_load(path.read_bytes())
+    earlier = {"id": "G-a1-002", "point": "An earlier point.", "introduced_at": {"position": 1, "lesson": "prior"}}
+    grammar.append(earlier)
+    path.write_bytes(lock.yaml_bytes(grammar))
+    digest = make_manifest(env, capsys)
+    approve(env, digest)
+    later = {"id": "G-a1-003", "point": "A later point.", "introduced_at": {"position": 3, "lesson": "later"}}
+    grammar.append(later)
+    path.write_bytes(lock.yaml_bytes(grammar))
+    assert refresh(env) == 0
+    assert status(env, capsys)[1]["state"] == "reviewed_pending_promotion"
+
+    earlier["superseded_by"] = "G-a1-003"
+    path.write_bytes(lock.yaml_bytes(grammar))
+    assert refresh(env) == 0
+    code, document = status(env, capsys)
+    assert code == 1
+    assert document["stale"] == {"shared_context.grammar": "shared_context_changed: G-a1-002"}
+
+
+def test_policy_requirements_edit_stales_schema_two(approved, capsys) -> None:
+    env, _ = approved
+    append_comment(env.root / REQUIREMENTS)
+    code, document = status(env, capsys)
+    assert code == 1 and document["stale"] == {REQUIREMENTS: "changed since the manifest"}
+
+
+def test_validate_report_dependency_omission_refuses(approved, capsys) -> None:
+    env, _ = approved
+    report_path = env.state_dir / plan_manifest.VALIDATE_REPORT_NAME
+    report = json.loads(report_path.read_bytes())
+    for dependency in report["inputs"]:
+        reduced = {key: value for key, value in report["inputs"].items() if key != dependency}
+        report_path.write_bytes(plan_manifest.json_bytes({**report, "inputs": reduced}))
+        code, document = status(env, capsys)
+        assert code == 1
+        assert document["stale"][dependency].endswith(f"validate_report_dependency_missing: {dependency}")
+
+    malformed = dict(report["inputs"])
+    malformed[env.rel(env.words_path)] = 23
+    report_path.write_bytes(plan_manifest.json_bytes({**report, "inputs": malformed}))
+    assert "malformed input path or sha256" in str(status(env, capsys)[1]["stale"])
+    report_path.write_bytes(plan_manifest.json_bytes({**report, "notes": {}}))
+    assert "malformed notes outcomes" in str(status(env, capsys)[1]["stale"])
+
+
+def test_position_8_right_neighbour_change_stales_via_arc_projection(env, capsys) -> None:
+    from scripts.curriculum.validate.scope import compute_scope, write_scope_sidecar
+
+    plan = yaml.safe_load(env.plan_path.read_bytes())
+    plan["arc_ref"]["position"] = 8
+    env.plan_path.write_bytes(lock.yaml_bytes(plan))
+    write_scope_sidecar(env.plan_path, SLUG, compute_scope(plan, LEVEL, SLUG))
+    arc_path = env.plans_dir / "_arc.yaml"
+    arc = yaml.safe_load(arc_path.read_bytes())
+    first, own = arc["positions"]
+    own["position"] = 8
+    for position in range(2, 8):
+        slug = f"prior-{position}"
+        prior = {"plan_schema": 2, "slug": slug, "arc_ref": {"level": LEVEL, "position": position}, "lessons": []}
+        (env.plans_dir / f"{slug}.yaml").write_bytes(lock.yaml_bytes(prior))
+    arc["positions"] = [
+        first, *({**first, "position": position, "slug": f"prior-{position}"} for position in range(2, 8)),
+        own, {**first, "position": 9, "slug": "position-nine"},
+    ]
+    arc["est_lessons_total"] = sum(row["est_lessons"] for row in arc["positions"])
+    arc_path.write_bytes(lock.yaml_bytes(arc))
+    grammar_path = env.plans_dir / "_grammar.yaml"
+    grammar_path.write_bytes(lock.yaml_bytes(plan_fixtures.derived_registry(plan)))
+    git(env.root, "add", "-A")
+    git(env.root, "commit", "-q", "-m", "position 8 fixture")
+    git(env.root, "update-ref", "refs/remotes/origin/main", "HEAD")
+
+    digest = make_manifest(env, capsys)
+    approve(env, digest)
+    arc["positions"][-1]["job"] = "Updated adjacent position job."
+    arc_path.write_bytes(lock.yaml_bytes(arc))
+    assert refresh(env) == 0
+    code, document = status(env, capsys)
+    assert code == 1
+    assert document["stale"] == {"shared_context.arc_neighbours": "shared_context_changed: 9"}
