@@ -13,6 +13,7 @@ import json
 import os
 import shutil
 import sqlite3
+import subprocess
 import sys
 import threading
 from pathlib import Path
@@ -435,6 +436,13 @@ def test_canary_verdict_recording_keeps_the_return_verdict_and_database_local(
     result = world.tasks_dir / "review-claude.result"
     with pytest.raises(record.RecordError, match="canary_writer_path_invalid"):
         record.record_return(result, writer_record_dir=canary, **kwargs)
+    foreign_writer = canary.with_name("d02") / "lesson-1.writer.yaml"
+    foreign_writer.parent.mkdir()
+    foreign_writer.touch()
+    with pytest.raises(record.RecordError, match="pin_writer_material"):
+        record.record_return(result, writer_record_dir=writer_directory, **kwargs)
+    assert not (canary / "review-findings.sqlite").exists()
+    foreign_writer.unlink()
     outcome = record.record_return(result, writer_record_dir=writer_directory, **kwargs)
 
     assert outcome.accepted and outcome.verdict == "APPROVE"
@@ -452,6 +460,51 @@ def test_canary_verdict_recording_keeps_the_return_verdict_and_database_local(
     replay = record.record_return(result, writer_record_dir=writer_directory, **kwargs)
     assert replay.replay and verdict.is_file()
     assert world.verdict_file(1).read_bytes() == b"existing canonical verdict\n"
+
+
+def test_foreign_draft_writer_record_is_not_admitted_into_a_canary_judge_checkout(
+    world: World, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from lu_machinery.agent_runtime.attempt_boundary import verify_full_review_tree
+    from lu_machinery.review.isolation import ReviewIsolationError
+
+    from scripts.review.prompts.check import check_prompt
+    from scripts.review.prompts.eligibility import pin_refusals
+    from scripts.review.prompts.render import PinIneligibleError, render_prompt
+
+    canary = world.state_dir / "canary/a1-16/d01"
+    site = canary / "site"
+    site.mkdir(parents=True)
+    shutil.copyfile(world.page_dir / "1.mdx", site / "1.mdx")
+    for name in ("lesson-1.provenance.yaml", "lesson-1.gates.yaml"):
+        shutil.copyfile(world.state_dir / name, canary / name)
+    doc, _ = _write(LEVEL, SLUG, 1, canary, world.plan_dir, world.evidence_dir, site, world.root)
+    manifest = canary / "lesson-1.manifest.yaml"
+    canonical = yaml.safe_load(world.manifest(1).read_bytes())
+    monkeypatch.setenv("LU_PRODUCT_ROOT", str(Path(__file__).resolve().parents[2]))
+    subprocess.run(["git", "init", "--quiet"], cwd=world.root, check=True, timeout=30)
+    verify_full_review_tree(manifest, world.root)
+
+    other_draft = canary.with_name("d02")
+    other_draft.mkdir()
+    existing_target = other_draft / "target.yaml"
+    existing_target.touch()
+    writer = other_draft / "lesson-1.writer.yaml"
+    writer.touch()
+    for target in (None, existing_target, other_draft / "missing.yaml"):
+        if target is not None:
+            writer.symlink_to(target)
+        [refusal] = pin_refusals(doc, world.root)
+        assert refusal.code == "pin_writer_material"
+        assert writer.relative_to(world.root).as_posix() in str(refusal)
+        with pytest.raises(PinIneligibleError, match="pin_writer_material"):
+            render_prompt(doc, repo_root=world.root)
+        checked = check_prompt("dummy prompt", doc, repo_root=world.root)
+        assert not checked.passed and any("pin_writer_material" in error for error in checked.errors)
+        with pytest.raises(ReviewIsolationError, match="full_review_manifest_ineligible"):
+            verify_full_review_tree(manifest, world.root)
+        assert not pin_refusals(canonical, world.root)
+        writer.unlink()
 
 
 @pytest.mark.parametrize(
