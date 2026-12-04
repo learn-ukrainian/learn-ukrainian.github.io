@@ -351,7 +351,8 @@ def test_an_accepted_return_writes_the_saved_return_the_verdict_file_and_one_row
 def test_scratch_manifest_keeps_the_digest_and_review_artifacts_out_of_canonical_state(
     world: World, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    from lu_machinery.agent_runtime.attempt_boundary import authorized_closure
+    from lu_machinery.agent_runtime.attempt_boundary import authorized_closure, verify_full_review_tree
+    from lu_machinery.review.isolation import ReviewIsolationError
 
     from scripts.review.prompts.eligibility import pin_refusals
 
@@ -377,6 +378,12 @@ def test_scratch_manifest_keeps_the_digest_and_review_artifacts_out_of_canonical
     assert closure[doc["inputs"]["lesson"]["path"]] == (site / "1.mdx").read_bytes()
     assert set(closure) == {entry["path"] for _, entry in fresh_manifest.pinned_entries(doc)}
     assert canonical_digest.read_bytes() == b"existing canonical digest\n"
+
+    (canary / "lesson-1.writer.yaml").touch()
+    [refusal] = pin_refusals(doc, world.root)
+    assert refusal.code == "pin_writer_material"
+    with pytest.raises(ReviewIsolationError, match="full_review_manifest_ineligible"):
+        verify_full_review_tree(manifest, world.root)
 
 
 def test_canary_verdict_recording_keeps_the_return_verdict_and_database_local(
