@@ -1,0 +1,84 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-pos8v14-c1-02
+  attempt_id: pos8v14-c1-02r1
+  manifest_sha256: a424db857efdc68da38cee8a37d3761eddcc1f5d3f52851be8a760f40402720f
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "c897f542314bf5d0801bf199a50d4869f3f58f09fcb14ed0813b70d417fb385b"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing:
+  - F-01
+  sizing: clean
+  inventory:
+  - F-03
+  activities:
+  - F-02
+  evidence_fit: clean
+  standard_and_ulp: clean
+findings:
+- id: F-01
+  status: active
+  locations:
+  - lesson: 2
+    step: s1
+    quote: In V-125 the example starts with an unstressed vowel.
+  - lesson: 2
+    activity: a4
+    quote: the stressed second syllable of the V-126 example
+  dimension: learner_fit
+  severity: MINOR
+  claim: Lesson 2 explains unstressed Е/И (T-112) and scores the И item on the stressed
+    second syllable of the V-126 example. The stressed/unstressed syllable concept
+    (G-a1-014, grounded in T-103) is introduced only in lesson 4 s1, so in lesson
+    2 the learner has no planned concept of a stressed syllable. Lesson 2 s1 should
+    give a one-line English explanation of the strong syllable, or the item should
+    use a cue that does not depend on stress.
+  evidence:
+    receipt: rr-e4928d7c90ef18134157
+  expected: Склад, на який падає наголос, називають наголошеним,
+  could_be_a_gate: 'no'
+- id: F-02
+  status: active
+  locations:
+  - lesson: 4
+    activity: a3
+    quote: Play V-105, V-107 and V-108 in a new order and ask which beat is strongest
+  dimension: activity
+  severity: MINOR
+  claim: 'The scored stress quiz uses only the three clips whose beats s1 and a1 have
+    just displayed as diagrams and a stress mark. A new order tests recall of the
+    worked answers, not hearing stress, which weakens the lesson''s job of identifying
+    stress positions in recordings. A bound lesson model with unmarked, source-verified
+    stress is available: V-134 добре (stressed on the first syllable). Adding one
+    such item would make the quiz a real perception check.'
+  evidence:
+    receipt: rr-28b22e2bd60df7633c22
+  expected: до́бре
+  could_be_a_gate: 'no'
+- id: F-03
+  status: active
+  locations: []
+  scope:
+    lesson: 3
+  dimension: learner_fit
+  severity: MINOR
+  claim: Lesson 3 lists W-001 я and W-002 ти as recycled and in s3 uses, but no lesson
+    3 teach text or activity (a1–a5) uses them, and lessons 4–6 never bring them back.
+    The A1 speaker/addressee words taught in lessons 1–2 are therefore not actually
+    recycled within the module. One lesson 3 scene, such as the check-in or seat offer,
+    should reuse them.
+  evidence:
+    receipt: rr-1f08f2254ba7e9c92568
+  expected: ти (A1, займенник)
+  could_be_a_gate: yes — compare each lesson's declared recycled ids with the ids
+    targeted by that lesson's activities or named in its teach text
