@@ -137,7 +137,7 @@ sources:
   accepted_evidence:
     doc: docs/epics/fresh-build-writer-contract.md
     line: '## Decisions of the operator, 2026-09-21 (unchanged in r3)'
-  doc_sha256: fc10912f38e551241fed996e3a4fca6839f69552c128fdbda8ac4edc1f619275
+  doc_sha256: 278af5b3c6b9f5c42d3279dc0ecd2dd1ec6a0174ec411847ed2a315915a686a0
   section_sha256: 285057bde594a5026ec9901179aa5df53c902268668b80e5945489336187a2b4
   text: |+
     ## Decisions of the operator, 2026-09-21 (unchanged in r3)

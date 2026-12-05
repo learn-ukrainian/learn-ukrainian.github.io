@@ -563,19 +563,25 @@ def test_fresh_render_prints_image_and_inline_audio_with_credits(render_environm
     or with credit text tokenised as vocabulary (#13687 AC-05).
 
     The image row prints <img> with the record's alt text and a caption credit (author, owner, license);
-    an audio-URL V- record plays inline in <audio controls> with its channel credit; Ресурси files both
-    outside the YouTube section; and no credit becomes a vocabulary unit.
+    a V- record whose URL is a same-origin audio clip plays inline in <audio controls> with its channel
+    credit, while an external audio URL (blocked by the lesson CSP, media-src 'self') stays the existing
+    link; Ресурси files the inline clip and the picture outside the YouTube section; and no credit
+    becomes a vocabulary unit.
     """
     draft, plan, pack, words = maximal_draft("a1")
-    audio_url = "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ab/Uk-test.ogg/Uk-test.ogg.mp3"
+    audio_url = "/media/a1/uk-test.mp3"
     channel = "Speaker Name, The Shtooka Project, CC BY 3.0 US"
-    pack["videos"].append(
-        {"id": "V-2", "url": audio_url, "channel": channel, "use": "Word model.",
-         "models": {"letters": [], "words": ["W-1"], "segment": None}}
-    )
-    plan["lessons"][0]["steps"][0]["evidence"].append("V-2")
+    external_url = "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ab/Uk-test.ogg/Uk-test.ogg.mp3"
+    external_channel = "External Speaker, CC BY 3.0 US"
+    for vid, url, chan in (("V-2", audio_url, channel), ("V-3", external_url, external_channel)):
+        pack["videos"].append(
+            {"id": vid, "url": url, "channel": chan, "use": "Word model.",
+             "models": {"letters": [], "words": ["W-1"], "segment": None}}
+        )
+        plan["lessons"][0]["steps"][0]["evidence"].append(vid)
     blocks = draft["steps"][0]["blocks"]
-    blocks.insert(next(i for i, b in enumerate(blocks) if b["kind"] == "image") + 1, {"kind": "video", "ref": "V-2"})
+    at = next(i for i, b in enumerate(blocks) if b["kind"] == "image") + 1
+    blocks[at:at] = [{"kind": "video", "ref": "V-2"}, {"kind": "video", "ref": "V-3"}]
     draft_validator("a1").validate(draft)
 
     result, expanded = check_render((draft, plan, pack, words), "a1")
@@ -588,10 +594,12 @@ def test_fresh_render_prints_image_and_inline_audio_with_credits(render_environm
     assert f'<figcaption>{{"{channel}"}} <a href={{"{audio_url}"}}>file</a></figcaption>' in mdx
     urok = re.search(r'<TabItem label="[^"]+">(.*?)</TabItem>', mdx, re.DOTALL).group(1)
     assert audio_url in urok and f"[{channel}]" not in urok
+    assert f"src={{\"{external_url}\"}}" not in mdx and f"[{external_channel}]({external_url})" in urok
     resources = result.artifacts["external_resources"]
     assert [entry["title"] for entry in resources["audio"]] == [channel]
     assert [entry["title"] for entry in resources["images"]] == ["Picture author, Picture owner (CC-BY-NC-SA-4.0)"]
     assert audio_url not in {entry["url"] for entry in resources["youtube"]}
+    assert external_url in {entry["url"] for entry in resources["youtube"]}
     credited = [u for u in expanded["units"] if "Picture author" in u["text"] or "Speaker Name" in u["text"]]
     assert credited and all((u["tab"], u["role"]) == ("resursy", "vesum_exempt") for u in credited), credited
     from scripts.build.mdx_render_gate import check_mdx_render
