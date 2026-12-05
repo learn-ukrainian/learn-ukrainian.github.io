@@ -60,6 +60,10 @@ COMBINING_ACCENTS = ("\u0300", "\u0301")
 CODE_CHECKS: tuple[tuple[str, str], ...] = (
     ("no_combining_accent", "no U+0300/U+0301 in any string of the draft, activity items included (§3)"),
     (
+        "no_markdown_image",
+        "no string of the draft carries Markdown image syntax `![`; a picture comes only from an `image` block (#13687)",
+    ),
+    (
         "inline_markup",
         "every string of the draft matches INLINE_MARKUP_RE; activity payload strings match ACTIVITY_MARKUP_RE (§1d, §6)",
     ),
@@ -687,6 +691,14 @@ def _code_errors(
                     "inline_markup",
                     path,
                     "string violates the inline-markup contract: only {{gloss:W-…}} and {{uk:…}} (plus the level schema's blank markers inside an activity payload), no nesting, no stray brace",
+                )
+            )
+        if "![" in text:
+            errors.append(
+                DraftError(
+                    "no_markdown_image",
+                    path,
+                    "Markdown image syntax in a draft string; a picture comes only from an `image` block citing an I- record (#13687)",
                 )
             )
 

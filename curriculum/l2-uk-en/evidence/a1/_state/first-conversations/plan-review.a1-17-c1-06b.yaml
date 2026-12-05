@@ -1,0 +1,102 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-17-c1-06b"
+  attempt_id: "a1-17-c1-06b"
+  manifest_sha256: "1008369997eae9cd3a5087a43c35024a14f445afde598d9d62c7802671e97981"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "5c0ebedab79a743d0cfc1cad20c8c1ef010bd52e00d009e5ff72f38f57ce56c0"
+checks:
+  # Lesson 4 gives learners a choice of recipient, detail and closing, then asks
+  # them to write a message for a changed situation. T-505 supports role-based dialogue.
+  # search_text, 6-klas-ukrmova-avramenko-2023_s0007, rr-c41eb303023063674b04.
+  closing_shape: clean
+  # The title names a formula learners use when they meet someone. The subtitle
+  # covers the exchanges and closings. Prose quotes Ukrainian as the item under study.
+  # query_sum20, ПРИЄ́МНО, formula sense 1, rr-0a8ebd8259c1b4dea6ca.
+  title_describes_job: clean
+  # Neither title field states an inventory quantity.
+  title_quantities: clean
+  # verify_words attests all 37 queried forms, including the chunk constituents.
+  # verify_words rr-933f0c9e81aa7cddf5e5 and inspect_words rr-5725ab0d2ae38f8e2569.
+  # verify_stress, W-202, W-206 and W-001 (мене), rr-676ac1450b64e77f0523,
+  # rr-69a414c00f97d7529d94 and rr-feb3efb903b2751cd41d.
+  # check_russian_shadow, W-273, rr-778583ac5f3df3e88595.
+  quoted_forms: clean
+  # Previously taught name, origin and possessive chunks support the exchanges.
+  # T-501 models a short pronunciation comparison before application.
+  # search_text, 5-klas-ukrmova-zabolotnyi-2023_s0076, rr-aabf8e64660a9938326c.
+  sequencing: clean
+  # Lesson 1 uses short pronunciation tasks within rehearsals of a familiar exchange.
+  # Lesson 3 gives the spoken farewell contrast a distinct written application.
+  # search_text, 6-klas-ukrmova-avramenko-2023_s0007, rr-c41eb303023063674b04.
+  sizing: clean
+  # query_cefr_level, W-238 and W-007, rr-b599aabce2047a571c40 and rr-9db274b419818f163f1c.
+  # PULS has no result for W-273 (rr-c774bc7b72faf6fc5f2e). Its communicative
+  # role is grounded by S-501 and search_slovnyk_me, ВТС добраніч, rr-6893cb08526538573c32.
+  inventory: [F-01]
+  # The activity report shows workbook rotation from turn ordering to response
+  # choice to completing written messages, with a worked repair of a mismatched close.
+  # The inline quizzes ask for different decisions about pitch and communicative intent.
+  # The recap requires a new detail and a changed recipient or time, with English
+  # instructions and observable criteria. ULP models turn ordering in a first meeting.
+  # search_text, ulp-1-00-lesson-notes_l0003_w005, rr-050b77513346eb88ac1f.
+  activities: clean
+  evidence_fit: [F-02, F-03]
+  # S-501 to S-505 map to the farewell, sustained exchanges and vowel work.
+  # search_text confirms early ULP precedents for good-night and daytime wishes
+  # and first meetings, ulp-1-00-lesson-notes_l0002_w006 and l0003_w005,
+  # rr-1a9812f2bb28982127f1 and rr-050b77513346eb88ac1f. The exact check-in
+  # precedent is grounding-only, owned-oho-a1-workbook_f1_p0037_c0001, rr-e65c08607b84f1f21bc3.
+  standard_and_ulp: clean
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - { lesson: 1, step: "s1", quote: "Model the formal check-in «Як ви?» with W-279 and W-007." }
+    dimension: evidence_use
+    severity: MAJOR
+    claim: >-
+      W-279 teaches the interrogative adverb in the check-in. Its PULS provenance
+      points to row 25, which classifies the particle as B1. Sources query_cefr_level
+      returns row 26 for the A1 adverb. The mismatched binding misclassifies the core
+      item and carries the wrong sense into the build evidence. Bind W-279 to the
+      adverb row and repin the plan inputs. The check-in itself fits this position.
+    evidence: { receipt: "rr-1c0b9255674d7889aa8d" }
+    expected: "як (A1, прислівник)"
+  - id: F-02
+    status: active
+    locations:
+      - { lesson: 1, activity: "a3", quote: "Score the location of the highest point." }
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      The pitch quiz scores the location of the peak in V-506. Sources search_resources
+      returned no catalogue record for the exact MP3. The search_text result at
+      ulp-1-00-lesson-notes_l0003_w005 attests the question wording. The pack builder
+      owns the ledgerable link from the locked segment to the pitch analysis.
+    unsupported_by_source:
+      searches:
+        - { receipt: "rr-b51a5f70026cef849032", outcome: "no_hits" }
+        - { receipt: "rr-30a00a6f3b04f14e10e0", outcome: "hits_but_no_support" }
+  - id: F-03
+    status: active
+    locations:
+      - { lesson: 2, quote: "then choose who to introduce from the picture." }
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      The V-502 use asks the solo learner to choose a person from a picture.
+      Sources search_resources catalogue record 796 identifies the family video.
+      The pinned pack leaves the picture for this choice unspecified. The pack
+      builder should identify the intended video cue or learner-provided photo,
+      or bind an attributed I-record if the lesson supplies the picture under R-36.
+    unsupported_by_source:
+      searches:
+        - { receipt: "rr-6fb8a4ff20aa50efdb92", outcome: "hits_but_no_support" }
+        - { receipt: "rr-10b765139a9f62a77778", outcome: "hits_but_no_support" }

@@ -102,6 +102,7 @@ RECORD_KINDS = {
     "E": "error",
     "N": "note",
     "V": "video",
+    "I": "image",
     "S": "standard",
     "U": "unsupported",
 }

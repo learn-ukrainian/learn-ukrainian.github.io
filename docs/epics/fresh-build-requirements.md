@@ -116,6 +116,10 @@ in a blind comparison and pass all existing gates.
 - **R-17 Exercise-rich.** Lessons carry many activities, inline and in the workbook tab.
 - **R-18 Video.** A lesson includes YouTube video where a suitable one exists; the plan names it.
   No video is invented or guessed; a lesson without a suitable video simply has none.
+- **R-36 Pictures.** Where a plan calls for pictures, a lesson shows sourced, attributed pictures
+  through `I-` evidence records, each carrying its source and credit. A picture path is never typed
+  by the writer, and no picture is invented or generated. A lesson whose plan calls for none has none.
+  R-18's found-video rule is unchanged. Added 2026-12-04 with the Q9 resolution (§4).
 - **R-19 Engaging activities.** Activities must be pleasant to use. **Quiz** and
   **find-and-fix-the-error** are the models. Today's **true-false** and **fill-in-the-blank** are
   the examples of a dull experience. Whether each is redesigned or retired is decided by a
@@ -243,7 +247,7 @@ each has a proposed default that applies unless corrected.
 | Q6 | Which video sources are acceptable? | Channels already in the corpus first (ULP and the others in `data/external_articles/`); anything else needs a recorded reason. Link rot is checked by a gate. |
 | Q7 | Should vocabulary cards link to the Atlas dictionary entry for the word? | **Operator:** yes, and a missing entry is generated through the Atlas pipeline — see R-34. |
 | Q8 | Should lessons feed spaced review (practice decks) across lessons and modules? | **Operator:** not later — decks are planned and built with the module — see R-33. |
-| Q9 | Audio: is recorded or synthesized pronunciation in scope for A1? | Out of scope here; videos carry pronunciation. Revisit after A1. |
+| Q9 | Audio: is recorded or synthesized pronunciation in scope for A1? | **Resolved 2026-12-04** (designated approval: author `claude-opus-5-5`, decision report; approver `gpt-6.2-sol`, APPROVE WITH CONDITIONS). Recordings of real human speakers from attributed sources are in scope for A1 word pronunciation, as locked `V-` records with `models.words`, the same recorded word audio that merged practice already ships (#12218). Synthesized audio is never in scope. Pictures: see R-36. |
 | Q10 | What does "better wiki" mean concretely? | **Operator:** no — no wiki is generated for core modules; the evidence pack replaces the wiki as the model's research input. |
 | Q11 | When A2 is rebuilt, is the current A2 archived like A1 (`/a2-v1/`)? | Yes, same pattern. |
 

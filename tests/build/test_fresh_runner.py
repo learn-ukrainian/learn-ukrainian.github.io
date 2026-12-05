@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import os
 import subprocess
@@ -1165,4 +1166,97 @@ def test_check_11_two_lesson_build_scopes_each_number_and_keeps_module_gate_stri
             "a1", "sample-slug", module_dir=tmp_path / "site", plan_path=tmp_path / "sample-slug.yaml"
         ).passed
         is True
+    )
+
+
+def _image_fixture(refs, *, planned, target=None):
+    """The runner fixture with an image row in s1 and locked-shape I- records that depict W-1."""
+    draft, plan, pack, words = _fixture()
+    pack["images"] = [
+        {
+            "id": rid,
+            "file": f"site/public/media/test/{rid}.png",
+            "sha256": "0" * 64,
+            "source_url": "https://example.org/picture",
+            "author": "Synthetic Author",
+            "owner": "Synthetic Owner",
+            "license": "CC-BY-NC-SA-4.0",
+            "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+            "alt_en": "A picture.",
+            "depicts": ["W-1"],
+            "adapted": False,
+        }
+        for rid in sorted({*refs, *planned})
+    ]
+    plan["lessons"][0]["steps"][0]["evidence"] += planned
+    block = {"kind": "image", "refs": list(refs)}
+    if target:
+        block["target_record"] = target
+    draft["steps"][0]["blocks"].insert(0, block)
+    return draft, plan, pack, words
+
+
+def test_run_lesson_refuses_changed_image_file(tmp_path, monkeypatch):
+    """Defect class: a saved-draft build renders a picture whose committed bytes no longer match its locked record (#13687).
+
+    A build of a saved draft skips writer preflight, and replacing a committed picture changes no
+    hashed build input, so the runner itself must re-verify the file before assembly. Restoring the
+    file changes no hashed input either, so the refusal must not leave the lesson terminal.
+    """
+    draft, plan, pack, words = _image_fixture(["I-1"], planned=["I-1"], target="W-1")
+    picture = tmp_path / pack["images"][0]["file"]
+    picture.parent.mkdir(parents=True)
+    picture.write_bytes(b"locked picture bytes")
+    pack["images"][0]["sha256"] = hashlib.sha256(b"locked picture bytes").hexdigest()
+    assert runner.check_image_files(plan["lessons"][0], pack, tmp_path) is None
+
+    picture.write_bytes(b"replacement picture bytes")
+    report, _state, _seen = _run_contract(tmp_path, monkeypatch, draft, plan, pack, words)
+
+    failed = next(row for row in report["checks"] if row["status"] == "failed")
+    assert (failed["check"], failed["code"], failed["layer"], failed["token"]) == (4, "image_file_unverified", "pack", "I-1")
+    assert "lock_mismatch" in failed["reason"]
+    assert not (tmp_path / "site" / "1.mdx").exists()
+
+    picture.write_bytes(b"locked picture bytes")
+    report, _state, _seen = _run_contract(tmp_path, monkeypatch, draft, plan, pack, words)
+    assert [row["status"] for row in report["checks"][:4]] == ["passed"] * 4, report
+
+
+@pytest.mark.parametrize("target", [None, "W-1"], ids=["no_target", "with_target"])
+def test_check_3_rejects_unplanned_image_ref(target):
+    """Defect class: a writer places a picture the plan does not put in that step (#13687 AC-03).
+
+    An I- ref outside the step's evidence fails with or without target_record, and a planned
+    picture the step never places fails as missing evidence.
+    """
+    draft, plan, _pack, _words = _image_fixture(["I-1", "I-2"], planned=["I-1"], target=target)
+    lesson = plan["lessons"][0]
+    row = runner.check_3_structure(draft, lesson)
+    assert row["status"] == "failed" and "image_not_in_step" in row["reason"] and "I-2" in row["reason"], row
+    draft["steps"][0]["blocks"][0]["refs"] = ["I-1"]
+    assert runner.check_3_structure(draft, lesson)["status"] == "passed"
+    draft["steps"][0]["blocks"].pop(0)
+    row = runner.check_3_structure(draft, lesson)
+    assert row["status"] == "failed" and "evidence_missing" in row["reason"] and "I-1" in row["reason"], row
+
+
+@pytest.mark.parametrize("row_refs", [["I-1"], ["I-1", "I-2"]], ids=["single_image", "multi_image_row"])
+def test_check_4_rejects_image_target_not_depicted(row_refs):
+    """Defect class: an image row claims a word that one of its pictures does not depict (#13687 AC-04).
+
+    The row's target_record must be in the depicts list of every picture in it, so one stray
+    picture in a multi-image row fails the row.
+    """
+    draft, plan, pack, words = _image_fixture(row_refs, planned=row_refs, target="W-1")
+    lesson = plan["lessons"][0]
+    assert runner.check_4_activities(draft, lesson, words, pack, level="a1")[0]["status"] == "passed"
+    pack["images"][-1]["depicts"] = ["W-9"]
+    result, _ = runner.check_4_activities(draft, lesson, words, pack, level="a1")
+    # A present record that does not depict the writer's chosen target is the writer's to regenerate.
+    assert (result["status"], result["code"], result["token"], result["layer"]) == (
+        "failed",
+        "image_target_not_depicted",
+        row_refs[-1],
+        "writer",
     )

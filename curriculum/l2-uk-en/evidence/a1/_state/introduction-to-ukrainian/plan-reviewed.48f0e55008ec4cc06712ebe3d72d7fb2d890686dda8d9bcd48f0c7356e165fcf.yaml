@@ -1,0 +1,253 @@
+plan_schema: 2
+module: introduction-to-ukrainian
+level: a1
+sequence: 1
+slug: introduction-to-ukrainian
+version: '13.0'
+title: Українська мова
+subtitle: An English orientation to the language and your own study routine
+focus: Language identity, a brief literary milestone, use in Ukraine and historical diaspora examples, the alphabet as an overview,
+  and practical study choices. All explanation and responses are in English; no Ukrainian production or decoding
+  is required.
+objectives:
+- Recognise Ukrainian as a language in its own right, in the Slavic group of the Indo-European family.
+- Explain what the 1798 publication dates in the account of the new Ukrainian literary language.
+- Identify Ukrainian as the state language of Ukraine and recognise historical documentation of its use in the diaspora.
+- Choose early oral and written course goals for a real situation.
+- Distinguish listening and speaking from reading and writing, and choose a balanced personal learning routine.
+connects_to:
+- sounds-letters-and-hello
+prerequisites: []
+register: neutral
+changelog:
+- '1.0 (2026-10-30): Independently authored under #8425 from arc r6 and Sources evidence; English orientation with
+  no acquired inventory.'
+- '2.0 (2026-12-02): Set out the course outcomes, date the diaspora evidence and make lesson 2 a worked study-routine
+  lesson that closes with the personal recap task.'
+- '3.0 (2026-12-02): Source the state-language status, apply the four study skills to everyday situations and make
+  the recap success criteria the self-check.'
+- '4.0 (2026-12-02): Use an English title for lesson 2 and identify the video as a partial listening preview.'
+- '5.0 (2026-12-02): Clarify the 1798 milestone, link the course outcomes to a closed response and rehearse
+  all three study-routine decisions before the personal recap.'
+- '6.0 (2026-12-02): Check the sourced language and diaspora facts with feedback. Carry one oral and one
+  written goal from the course preview through the worked routine and personal recap.'
+- '7.0 (2026-12-02): Preview supported writing and put the worked routine practice inline before the recap.
+  Give the workbook a separate transfer scenario.'
+- '8.0 (2026-12-02): Ground the study-skills feedback in the letter and sound references. Use the textbook
+  reflection as a question in the personal recap.'
+- '9.0 (2026-12-02): Name the history and alphabet in the first lesson job. Use the workbook to diagnose
+  a study routine and show the repair in feedback.'
+- '10.0 (2026-12-02): Isolate the speaking action in the workbook skills match.'
+- '11.0 (2026-12-02): Name the first-contact goals as early examples and preview later course tasks.'
+- '12.0 (2026-12-05): Re-type the A1 activities that no admitted item kind can represent (kind/host class census, a1-18-build) to English match-up items with question and answer roles and a why per pair, as approved by claude-cto under order C-9677 of the owner.'
+- '13.0 (2026-12-05): Make the L1 a2 match-up pairs independently answerable (Contract 1 a1-18-c1-01 F-01), as approved by turn-a1-18.'
+arc_ref:
+  level: a1
+  position: 1
+evidence_ref:
+  path: curriculum/l2-uk-en/evidence/a1/introduction-to-ukrainian.yaml
+  sha256: 'e647a7732ddd77c8145b6e3c6ad643a5845a7bb1250261e327253414f10dbe63'
+lessons:
+- n: 1
+  slug: language-and-learning
+  title: Ukrainian language, alphabet and study goals
+  kind: teach
+  job: Identify Ukrainian's language family, state-language status, documented diaspora use and 1798 literary milestone,
+    distinguish sounds from letters in an alphabet overview, and match early course tasks to learning goals.
+  rationale: An adult can begin without decoding Cyrillic. Brief English checks ground the language identity, history
+    and uses before the learner chooses study goals. The alphabet is an overview, with acquired sound-letter work
+    beginning at position 2.
+  inventory: &id006
+    grammar: []
+    vocabulary:
+      core: []
+      incidental: []
+      recycled: []
+  steps:
+  - id: s1
+    kind: teach
+    teach: Ukrainian is a Slavic language in the Indo-European family (T-001). Article 10 of Ukraine's Constitution
+      identifies Ukrainian as the state language of Ukraine (T-006). A study published in 1964 documented Ukrainian
+      in the United States and Canada (T-003). Preview the early first-contact goals from the course arc in English.
+      Learners will greet someone, introduce themselves, take part in a short everyday exchange, recognise a familiar
+      printed label and write their name on a supported form. Show how each example fits a practical goal. Use the
+      course map to preview later tasks such as telling the time, shopping, making a short personal profile and
+      explaining what hurts at a health appointment.
+    introduces:
+      letters: &id001 []
+      grammar: &id002 []
+      vocabulary: &id003 []
+    uses:
+      grammar: &id004 []
+      vocabulary: &id005 []
+    evidence:
+    - T-001
+    - T-003
+    - T-006
+    practice:
+    - a1
+    needs: []
+  - id: s2
+    kind: teach
+    teach: T-002 dates the beginning of the new Ukrainian literary language to Kotliarevskyi's 1798 publication.
+      Explain that the date marks a change in the literary tradition. It gives no date for the first Ukrainian writing
+      or the beginning of spoken Ukrainian.
+    introduces:
+      letters: *id001
+      grammar: *id002
+      vocabulary: *id003
+    uses:
+      grammar: *id004
+      vocabulary: *id005
+    evidence:
+    - T-002
+    practice:
+    - a2
+    needs: []
+  - id: s3
+    kind: teach
+    teach: Use T-004 to explain that the alphabet has 33 letters. Use T-005 to distinguish hearing and saying sounds
+      from seeing and writing letters.
+    introduces:
+      letters: *id001
+      grammar: *id002
+      vocabulary: *id003
+    uses:
+      grammar: *id004
+      vocabulary: *id005
+    evidence:
+    - T-004
+    - T-005
+    - V-001
+    practice:
+    - a3
+    - a4
+    needs: []
+  consolidation: []
+  activities:
+  - id: a1
+    type: match-up
+    placement: inline
+    focus: In English, match questions to answers. Ask which language family Ukrainian belongs to, what status Article
+      10 of Ukraine's Constitution gives it, and what the 1964 study documented; the answers are the Slavic group
+      of the Indo-European family (T-001), the state language of Ukraine (T-006) and Ukrainian in the United States
+      and Canada (T-003). Then pair short community-course situations with the immediate goal each serves, using the
+      oral and printed-label goals from the preview. Use left_role question and right_role answer with one key per
+      pair. Each pair's why cites T-001, T-006 or T-003 for a fact and the course preview for a goal.
+    targets: []
+    learner_reads: []
+  - id: a2
+    type: match-up
+    placement: inline
+    focus: English-only match-up on T-002's 1798 date with two pairs. Pair “What began with Kotliarevskyi's 1798 publication?”
+      with “the new Ukrainian literary language”, and “What does the 1798 date not tell you?” with “when Ukrainian was
+      first written or first spoken”. Use left_role question and right_role answer; each answer fits only its own question.
+      In each why, ground the distinction in T-002 and add that 1798 is not the start of spoken Ukrainian.
+    targets: []
+    learner_reads: []
+  - id: a3
+    type: observe
+    placement: inline
+    focus: Play V-001 with sound and picture as an optional preview of some letter sounds. Notice the difference
+      between heard sounds and visible letter shapes. Keep this as observation without testing recognition or repetition.
+    targets: []
+    learner_reads: []
+  - id: a4
+    type: match-up
+    placement: workbook
+    focus: Pair English descriptions of adult situations with listening, speaking, reading or writing. Include finding
+      the time in a colleague's voice message, starting a conversation with a few words of greeting to a neighbour,
+      finding your stop on a station sign, and adding a name by hand to a photo card. In feedback, identify whether
+      the person hears or says sounds, or sees or writes letters, as in T-005. Use the English situations as written prompts.
+    targets: []
+    learner_reads: []
+  videos:
+  - evidence: V-001
+    use: Optional listening preview of some letter sounds in lesson 1 a3. Keep sound and picture together so the
+      learner can notice sounds and letter shapes without having to read the letters.
+  practice:
+    vocabulary: core
+    stress: []
+    patterns: []
+- n: 2
+  slug: my-study-plan
+  title: My study plan
+  kind: teach
+  closes_with_recap: true
+  job: Make an English study plan with an oral goal and a written-language goal for a real situation.
+  rationale: Lesson 1 establishes the difference between oral and written practice. A worked routine here shows how
+    to choose a practice action for a real goal and fit it into an available study period. The recap applies that
+    method to the learner's own situation in English.
+  inventory: *id006
+  steps:
+  - id: s1
+    kind: teach
+    teach: Work through a routine for a learner joining a community course who wants to greet a classmate and recognise
+      a familiar room label. The learner can listen to a greeting model and rehearse a reply at home, then match the
+      printed label to its meaning using a reference. Show how each action serves its goal and fits an available study
+      period. Compare the choices in a1 before making a personal routine. Use English descriptions throughout.
+    introduces:
+      letters: *id001
+      grammar: *id002
+      vocabulary: *id003
+    uses:
+      grammar: *id004
+      vocabulary: *id005
+    evidence:
+    - T-005
+    practice:
+    - a1
+    needs: []
+  - id: s2
+    kind: recap
+    uses:
+      grammar: *id004
+      vocabulary: *id005
+    evidence:
+    - T-005
+    - X-001
+    practice: []
+    needs: []
+    task:
+      id: personal-study-routine
+      action: personalize
+      context_en: You have one regular study opportunity and a real situation where it would help to use Ukrainian.
+        Use the course preview to choose an oral goal and a written-language goal for that situation.
+      instruction_en: Write or say your plan in English. For each goal, choose one practice action and explain how
+        it helps. Set a study time that fits both actions. Compare your choices with the worked routine. Use the three
+        success criteria below to check and improve your plan. Use the question from X-001 to consider where knowing
+        the alphabet would help in your situation.
+      response_mode: spoken_or_written
+      success_criteria_en:
+      - Both goals refer to the real situation chosen by the learner.
+      - The plan links an observable oral action and an observable written-language action to their respective goals.
+      - The learner selects a feasible study opportunity and explains their choices in English; no Ukrainian production
+        is required.
+      learner_reads: []
+  consolidation:
+  - a2
+  activities:
+  - id: a1
+    type: match-up
+    placement: inline
+    focus: Match three short English situations to the action that serves each one. The first is recognising a familiar
+      greeting by ear. The second states one written-language goal, such as filling a name field with a model. The
+      third states two goals and the available study period; its answer is a pair of actions that fits that time.
+      Use left_role question and right_role answer with one defensible answer per situation. Explain the goal and
+      time cues in each pair's why.
+    targets: []
+    learner_reads: []
+  - id: a2
+    type: group-sort
+    placement: workbook
+    focus: A learner wants to greet a volunteer and complete a name field at a community event. They have a short study
+      period and a filled-out sample form. Sort flawed English routine cards by what each misses, the oral goal, the
+      writing goal or the available time. Every card misses exactly one requirement. In feedback, identify the clue
+      and show a small repair for each routine. Keep the form and greetings as English-described resources.
+    targets: []
+    learner_reads: []
+  videos: []
+  practice:
+    vocabulary: core
+    stress: []
+    patterns: []

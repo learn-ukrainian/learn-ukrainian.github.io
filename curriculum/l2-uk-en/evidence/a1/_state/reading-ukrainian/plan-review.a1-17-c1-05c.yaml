@@ -1,0 +1,169 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-17-c1-05c"
+  attempt_id: "a1-17-c1-05c"
+  manifest_sha256: "bab1dbcd808131c6ac078aeebb028c91eba180df448afc36d3c83b02806babde"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "68aba81b18b0f8b5f48343c3943bf68630bb9faee702a5e99e9bc43ae8137134"
+checks:
+  # Under R-03 and the current A1 D4, the display gives label selection, directory lookup
+  # and badge writing one purpose. search_text T-401, 5-klas-ukrmova-zabolotnyi-2023_s0062,
+  # rr-c8d995d6eaefbc7812c6, models alphabetical lookup with "списки, каталоги, довідники тощо."
+  closing_shape: clean
+  # The title and subtitle describe the reading and script work. The English prose
+  # quotes forms as material to inspect, read or write. query_sum20 entry 895,
+  # rr-f872d0d7cc83061c2cee, and search_text T-401, rr-c8d995d6eaefbc7812c6, support the title.
+  title_describes_job: clean
+  # The module title and subtitle state no inventory quantity.
+  title_quantities: clean
+  # verify_words rr-b18dcdf6c0233c64600d returned "Found: 53/53" after normalising
+  # sentence-initial common words. T-401 prints the title casing
+  # (search_text rr-c8d995d6eaefbc7812c6). T-410 prints the cited proper names
+  # (search_text rr-61fd07728a7d8efac0b9). check_russian_shadow for ґанок returned
+  # "matches_russian": false (rr-7525c7b8a4e996e79627). Shared-name hits were
+  # followed up in the heritage source and both style-guide searches.
+  quoted_forms: [F-06]
+  # The pinned learner state supports the sound work and name dialogue. Lesson 2
+  # supplies the printed surname reply before reuse and keeps it as a fixed expression.
+  # search_text T-406, 5-klas-ukrmova-avramenko-2022_s0081, rr-9cf6e8b1bad579c84183,
+  # attests "Моє прізвище — Ковтун."
+  sequencing: [F-01]
+  # Each sound lesson leads to decoding and practice. Lookup and capitalisation,
+  # cursive and badge writing, and the practical recap have distinct learner jobs.
+  sizing: clean
+  # query_cefr_level returns "журналіст (A1, іменник)" (rr-846b78bf2f3da2ea5a5c)
+  # and "ґудзик (B1, іменник)" (rr-3c26939b95b6fe278126). Higher-band items serve
+  # the accepted arc as display labels or decoding examples. search_text
+  # rr-bf5ae920caefae4d9cb2, Oho! A1 p0202, supports the digraph labels in adult A1.
+  # PULS misses leave the level unclassified. Cached GRAC frequency was unavailable
+  # for the sampled items, including ґудзик (query_grac rr-f8830ac1e931c5bebde8).
+  # The incidental alphabet heading supports decoding and cursive recognition.
+  # Recent identity and family words return in sound work and desk exchanges.
+  inventory: clean
+  # The plan-stage workbook report shows sort, match, sort, order and match, then quiz.
+  # The repeats serve different operations. Sorting moves from single-letter sounds
+  # to affricates. Matching moves from sound and meaning to capitalisation. Learners
+  # also recognise glyphs, choose case, order entries and produce a badge. Lesson 5's
+  # closed workbook quiz uses badge checking as an R-19 model. The recap makes label
+  # and badge choices meaningful. Its pronunciation route has the gap in F-02.
+  activities: [F-02, F-04]
+  # search_text T-412, 6-klas-ukrmova-litvinova-2023_s0102, rr-e28b6dc07f4df3493c3f,
+  # gives the qualified lowercase adjective rule. query_pravopys §45,
+  # rr-452befeda5bd79614cd8, supports keeping the case choice away from sentence
+  # starts. search_resources record 674, rr-14f98e8e2440fcf00dff, identifies V-410
+  # as "UKRAINIAN: handwritten cyrillic alphabet".
+  evidence_fit: [F-05]
+  # Lessons 4–5 serve S-401. The recap serves S-403 by copying a familiar display
+  # label. search_text rr-58bc61c9326294177722, Oho! A1 p0015–p0016, corroborates
+  # early print and cursive work. search_resources rr-4576f6d8f4bf9a345f4a,
+  # ULP catalogue record 954, corroborates the publisher's alphabet model.
+  standard_and_ulp: [F-03]
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - {lesson: 3, step: "s1", quote: "and Ц in the fixed country label from T-409."}
+      - {lesson: 3, activity: "a2", quote: "hard with hard and soft with soft."}
+      - {lesson: 3, quote: "Replay Ц to check its sound in the country label."}
+    dimension: learner_fit
+    severity: MAJOR
+    claim: >-
+      Lesson 3 uses the country label for the voiceless comparison in the worked
+      sound step, then limits it to letter recognition in the workbook. In
+      «Франція» (T-409), Ц stands before І and is soft. Comparing it with the
+      hard joined sound in the worked ДЗ model changes hardness as well as voicing.
+      Zabolotnyi's pronunciation rule (search_text, 5-klas-ukrmova-zabolotnyi-2023_s0057)
+      supports the workbook's restriction. Carry that restriction through the teaching
+      step and replay cue, and model the hard voice pair with like sounds.
+    expected: "Перед [і] приголосні м’які або напівпом’якшені."
+    evidence: {receipt: "rr-8b38de5a90faa14e5756"}
+  - id: F-02
+    status: active
+    locations:
+      - {lesson: 6, step: "s1", quote: "If your chosen labels include no joined ДЖ or no Ґ/Г pair"}
+      - {lesson: 6, step: "s1", quote: "and pronouncing Щ as two sounds"}
+    dimension: recap
+    severity: MAJOR
+    claim: >-
+      A learner may choose labels that contain neither joined ДЗ nor Щ, complete both
+      specified fallback readings, and still have no way to demonstrate those parts
+      of the pronunciation criterion. T-402 (search_text,
+      5-klas-ukrmova-zabolotnyi-2023_s0063) distinguishes the two-sound Щ model from
+      the joined ДЗ model. Keep the display choice and give a taught fallback for
+      each required sound contrast the selected labels leave out.
+    expected: "Два звуки [шч] : щука [шчука]"
+    evidence: {receipt: "rr-326e6079023fbe314717"}
+  - id: F-03
+    status: active
+    locations:
+      - {lesson: 5, step: "s3", quote: "or T-407 («Леся Українка») with initial capitals"}
+      - {lesson: 6, step: "s1", quote: "or «Леся Українка» from T-407) onto a guest or speaker badge"}
+    dimension: plan_defect
+    severity: MAJOR
+    claim: >-
+      Lesson 4 identifies «Леся Українка» as a literary pseudonym. Lesson 5 and
+      the recap let that pseudonym fulfil the first-name-and-surname criterion in
+      S-402. Pravopys 2019 §49.1 (query_pravopys) gives the pseudonym alongside
+      the person's name. Keep the pseudonym for the capitalisation contrast and
+      require one of the supplied first-name-and-surname pairs for the writing check.
+    expected: "Ле́ся Украї́нка (Лари́са Петрі́вна Ко́сач)"
+    evidence: {receipt: "rr-dcf0cf155a9c37e17bee"}
+  - id: F-04
+    status: active
+    locations:
+      - {lesson: 3, quote: "Recognise joined digraph sounds in object labels"}
+      - {lesson: 3, step: "s1", quote: "Rehearse the bell, mirror and button labels from the word store."}
+    dimension: activity
+    severity: MINOR
+    claim: >-
+      The object-label practice transfers joined ДЗ to three labels. Joined ДЖ
+      stays in the worked verb «ходжу» and its rehearsal. T-403 (search_text,
+      5-klas-ukrmova-avramenko-2022_s0078) already attests a noun that could serve
+      as a fixed reading label. Give the learner a chance to recognise joined ДЖ
+      in a label as the lesson job promises.
+    expected: "джміль [джм’іл′]"
+    evidence: {receipt: "rr-112cc78a68ea8410e563"}
+  - id: F-05
+    status: active
+    locations:
+      - {lesson: 1, activity: "a1", quote: "match the coat-of-arms, beetle and soup pictures"}
+      - {lesson: 2, activity: "a2", quote: "match the separate display labels to pictures."}
+      - {lesson: 3, activity: "a2", quote: "Match one object label to its picture"}
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      The pinned pack supplies text and video for these activities but carries
+      no I- records for the pictures they require under R-36. T-408 attests the
+      printed trident label. The Sources catalogue search for the Ukrainian
+      symbol terms returned ULP records 237 and 292, while the combined English
+      picture search returned no records. Neither search supplied the picture
+      assets and credits. The pack builder owns this gap.
+    unsupported_by_source:
+      searches:
+        - {receipt: "rr-c2d8d6bbb01230e6d0b4", outcome: "hits_but_no_support"}
+        - {receipt: "rr-34fe493ba046e74e6148", outcome: "no_hits"}
+  - id: F-06
+    status: active
+    locations:
+      - {lesson: 5, step: "s2", quote: "Іван Франко"}
+      - {lesson: 6, step: "s1", quote: "Іван Франко"}
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      <!-- VERIFY --> T-410 (search_text, 2-klas-ukrmova-vashulenko-2019-1_s0052)
+      attests the written name without stress marks. verify_stress still returns
+      two possible readings from ULIF, including entries франко#1 and франко#2,
+      after filtering for the masculine surname. The pack builder needs a
+      person-specific stress witness if the writer supplies a stressed or
+      spoken model of this name.
+    expected: "Франко — ambiguous: Фра́нко, Франко́"
+    unsupported_by_source:
+      searches:
+        - {receipt: "rr-49d79a7acdaacef85bec", outcome: "hits_but_no_support"}
+        - {receipt: "rr-61fd07728a7d8efac0b9", outcome: "hits_but_no_support"}

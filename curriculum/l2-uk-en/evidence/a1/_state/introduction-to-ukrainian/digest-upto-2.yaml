@@ -1,0 +1,20 @@
+digest_schema: 1
+generator_version: '3'
+lessons:
+- dialogue: null
+  grammar:
+    encountered_unexplained: []
+    taught: []
+  lesson: 1
+  names: []
+  occurrences: []
+level: a1
+plan_sha256: 6316f6471a554f4f5889d420b2f24db4152b0ab898a36eec2b9a3e62f5a575ac
+slug: introduction-to-ukrainian
+sources:
+- lesson: 1
+  mdx_sha256: 5a21c82724c19d011b8528bb8372b1f27f7359a53f30028b5605656ac7e77b43
+  observed_sha256: 6a45ae8fbf157aaa181a0ee0c05ac23db9fc93b309372568d0cddea32265dbcb
+  provenance_sha256: b3acbe443168ca00a25b8a86ae7d3d4089b40120eee3bfe9b5788d341e073bd2
+  resolutions_sha256: fa15319c044c034ebfc3bf31e16e6092a1333358268e055def0062f066298747
+up_to: 2

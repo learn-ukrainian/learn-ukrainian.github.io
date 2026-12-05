@@ -1,0 +1,141 @@
+---
+title: "My study plan"
+description: ""
+sidebar:
+  order: 2
+  label: "02. My study plan"
+pipeline: v7
+build_status: draft
+evidence:
+  lessons_lock_sha256: "06da8c6122b174f484d593ccefb02bf8772cd9362f273ecb999c5c2ba788c9a5"
+  lesson_entry_sha256: "133dc16743f6cabf97e6e477ad2e814a42a6efa9be82831067377fa1db3417dc"
+immersion: "a1-orientation"
+job: "Make an English study plan with an oral goal and a written-language goal for a real situation."
+prev: "/a1/introduction-to-ukrainian/1/"
+next: "/a1/introduction-to-ukrainian/"
+draft: true
+---
+
+import Quiz from '@site/src/components/Quiz';
+import MatchUp from '@site/src/components/MatchUp';
+import FillIn from '@site/src/components/FillIn';
+import TrueFalse from '@site/src/components/TrueFalse';
+import Unjumble from '@site/src/components/Unjumble';
+import GroupSort from '@site/src/components/GroupSort';
+import Anagram from '@site/src/components/Anagram';
+import ErrorCorrection from '@site/src/components/ErrorCorrection';
+import { ErrorCorrectionItem } from '@site/src/components/ErrorCorrection';
+import Cloze from '@site/src/components/Cloze';
+import Select from '@site/src/components/Select';
+import Translate from '@site/src/components/Translate';
+import MarkTheWords from '@site/src/components/MarkTheWords';
+import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
+import HighlightMorphemes from '@site/src/components/HighlightMorphemes';
+import { HighlightMorphemesActivity } from '@site/src/components/HighlightMorphemes';
+import EssayResponse from '@site/src/components/EssayResponse';
+import ComparativeStudy from '@site/src/components/ComparativeStudy';
+import ReadingActivity from '@site/src/components/ReadingActivity';
+import CriticalAnalysis from '@site/src/components/CriticalAnalysis';
+import AuthorialIntent from '@site/src/components/AuthorialIntent';
+import SourceEvaluation from '@site/src/components/SourceEvaluation';
+import Debate from '@site/src/components/Debate';
+import EtymologyTrace from '@site/src/components/EtymologyTrace';
+import GrammarIdentify from '@site/src/components/GrammarIdentify';
+import PaleographyAnalysis from '@site/src/components/PaleographyAnalysis';
+import DialectComparison from '@site/src/components/DialectComparison';
+import TranslationCritique from '@site/src/components/TranslationCritique';
+import Transcription from '@site/src/components/Transcription';
+import Observe from '@site/src/components/Observe';
+import Order from '@site/src/components/Order';
+import CountSyllables from '@site/src/components/CountSyllables';
+import DivideWords from '@site/src/components/DivideWords';
+import OddOneOut from '@site/src/components/OddOneOut';
+import PickSyllables from '@site/src/components/PickSyllables';
+import LetterGrid from '@site/src/components/LetterGrid';
+import FlashcardDeck from '@site/src/components/FlashcardDeck';
+import VocabCard from '@site/src/components/VocabCard';
+import DialogueBox from '@site/src/components/DialogueBox';
+import HashTabSync from '@site/src/components/HashTabSync';
+import ActivityHelp from '@site/src/components/ActivityHelp';
+import YouTubeVideo from '@site/src/components/YouTubeVideo';
+import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
+import Classify from '@site/src/components/Classify';
+import ImageToLetter from '@site/src/components/ImageToLetter';
+import ActivityPlaceholder from '@site/src/components/ActivityPlaceholder';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<Tabs syncKey="module-tab">
+<TabItem label="Урок — Lesson">
+
+In this step, you will turn everyday needs into a short study routine that fits the time you actually have.
+
+Listening and speaking work with sounds, whereas reading and writing work with visible letters. Because those two channels build different skills, a balanced study plan gives attention to both instead of relying on only one. There is no single required daily order: you choose actions that serve your real goals and arrange them to fit your schedule.
+
+Consider a learner joining a community course who has a 15-minute study period at home before class. This learner has two practical goals: to greet a classmate in person and to recognise a familiar room label on a door. To prepare for the spoken greeting, the learner spends 10 minutes listening to a greeting model and rehearsing a spoken reply aloud at home, training the ear and voice on sounds. To prepare for the room label, the learner spends 5 minutes matching the printed label to its meaning using a reference, training visual recognition of letters. Each action directly serves its goal, both fit inside the 15-minute window, and the learner could just as easily swap the order and check the printed label first.
+
+| Goal | Channel | Practice action | Time fit |
+| --- | --- | --- | --- |
+| Greet a classmate at a community course | Listening and speaking (sounds) | Listen to a greeting model and rehearse a spoken reply at home | 10 minutes |
+| Recognise a familiar room label | Reading and writing (visible letters) | Match the printed label to its meaning using a reference | 5 minutes |
+
+:::tip[💡 Tip]
+Before building your own routine, compare how different situations match specific practice actions and time windows in the exercise below.
+:::
+
+### Match Up
+
+<MatchUp client:only='react' pairs={JSON.parse(`[{"left": "You want to recognise a familiar greeting by ear when a co-worker says hello at the door.", "right": "Replay a short audio greeting model and practise spotting the spoken phrase without looking at text.", "why": "The goal cue is recognising a spoken greeting by ear, which is a single listening task with no timed multi-step requirement. Replaying an audio model directly trains sound recognition, whereas copying a name field or splitting a timed session serves different needs."}, {"left": "You need to fill in your name field accurately on a clinic check-in slip.", "right": "Practise writing the name field on a blank slip while checking each letter against a filled-out model.", "why": "The goal cue is completing a printed name field, which is a single written-language task with no multi-goal time split. Copying against a filled-out model directly trains the visible letters needed for that form."}, {"left": "You have 10 minutes before a neighbourhood book swap and want both to greet the host aloud and to recognise the printed drop-off table label.", "right": "Spend 6 minutes listening to a greeting model and rehearsing a spoken reply, then 4 minutes matching the printed table label to its meaning with a reference.", "why": "The cues are two goals—an oral greeting and a printed label—plus a 10-minute study period. Only this pair of actions covers both sounds and visible letters while fitting inside the 10-minute window (6 + 4 minutes)."}]`)} left_role={"question"} right_role={"answer"} instruction={"Match each study situation to the practice action that fits its goal and available time."} isUkrainian={true} />
+
+Now apply the same planning method to your own everyday situation.
+
+Knowing the alphabet serves a clear practical purpose for an adult learner: it lets you recognise printed signs, labels, and form fields and write down needed information yourself instead of relying only on memory by ear. Thinking about where printed Ukrainian matters in your own week helps you choose a concrete written-language goal.
+
+Pair that written-language goal with an oral goal built around listening and speaking, since sounds and visible letters require different kinds of practice. Fit both actions into a study period you genuinely have, in whichever order suits your day.
+
+| Routine check | Question to ask yourself |
+| --- | --- |
+| Oral goal (sounds) | Does this action practise listening to a model or speaking aloud? |
+| Written-language goal (visible letters) | Does this action use the alphabet to read or write something practical, such as a label or a form field? |
+| Available study period | Do both actions fit realistically inside the time you actually have, in whichever order works best? |
+
+You have one regular study opportunity and a real situation where it would help to use Ukrainian. Use the course preview to choose an oral goal and a written-language goal for that situation.
+
+Write or say your plan in English. For each goal, choose one practice action and explain how it helps. Set a study time that fits both actions. Compare your choices with the worked routine. Use the three success criteria below to check and improve your plan. Use the question from X-001 to consider where knowing the alphabet would help in your situation.
+
+Response: spoken or written
+
+Both goals refer to the real situation chosen by the learner.
+
+The plan links an observable oral action and an observable written-language action to their respective goals.
+
+The learner selects a feasible study opportunity and explains their choices in English; no Ukrainian production is required.
+
+In the workbook activity below, spot what is missing from three flawed study routines before you rely on your own plan.
+
+</TabItem>
+<TabItem label="Словник — Vocabulary">
+
+*No vocabulary for this module.*
+
+</TabItem>
+<TabItem label="Вправи — Activities">
+
+*(див. вкладку «Урок»)*
+
+### Match Up
+
+<MatchUp client:only='react' pairs={JSON.parse(`[{"left": "Routine card A (10 minutes total): Spend 5 minutes checking how the name field is laid out on the filled-out sample form, then 5 minutes copying your own name into a blank name field.", "right": "The oral goal", "why": "The clue is that both steps focus only on the printed form inside the 10-minute limit, leaving no listening or speaking practice for greeting the volunteer. Small repair: keep 5 minutes for copying the name field with the filled-out sample form, and use the other 5 minutes to listen to a greeting model and rehearse greeting the volunteer aloud."}, {"left": "Routine card B (10 minutes total): Spend 5 minutes listening to a spoken greeting model for meeting a volunteer, then 5 minutes rehearsing your spoken greeting aloud without looking at any printed form.", "right": "The writing goal", "why": "The clue is that both steps stay inside the 10-minute window and train the spoken greeting, while explicitly skipping the printed form and name field. Small repair: keep 5 minutes for listening and rehearsing the greeting aloud, and spend the other 5 minutes copying your name into a practice field beside the filled-out sample form."}, {"left": "Routine card C (45 minutes total): Spend 25 minutes listening to volunteer-greeting recordings and rehearsing spoken replies aloud, then 20 minutes copying the name field and every other line of the filled-out sample form twice.", "right": "The available time", "why": "The clue is the 45-minute total (25 + 20 minutes): the routine includes both greeting practice and name-field writing from the sample form, but it ignores the short 10-minute study period. Small repair: trim the routine to 5 minutes of listening and rehearsing one greeting aloud plus 5 minutes of copying only the name field using the filled-out sample form."}]`)} left_role={"question"} right_role={"answer"} instruction={"A learner wants to greet a volunteer and complete a name field at a community event, with a short 10-minute study period and a filled-out sample form. Match each flawed routine card to the one requirement it misses."} isUkrainian={true} />
+
+</TabItem>
+<TabItem label="Ресурси — Resources">
+
+:::info[🎧 🔗 External Resources]
+
+**📚 Books:**
+- 📚 **Заболотний, «Українська мова», 5 клас, 2022, с. 86**
+:::
+
+</TabItem>
+</Tabs>
+
+<HashTabSync />

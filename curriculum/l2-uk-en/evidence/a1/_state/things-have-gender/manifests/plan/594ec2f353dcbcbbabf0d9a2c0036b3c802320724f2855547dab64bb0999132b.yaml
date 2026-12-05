@@ -1,0 +1,33 @@
+inputs:
+  learner_state:
+    path: curriculum/l2-uk-en/evidence/a1/_state/things-have-gender/plan-review.learner-state.yaml
+    sha256: 3414c964b2f6d4bcff77ad2bb94408917126f12cda7d0df768b0036586251ab8
+  pack:
+    path: curriculum/l2-uk-en/evidence/a1/things-have-gender.yaml
+    sha256: 7725676a7bddfad0d9da6a1fc42b9c7f5274f1b32bb9fc345b800ebd0fe06f47
+  pack_lock:
+    path: curriculum/l2-uk-en/evidence/a1/things-have-gender.yaml.lock
+    sha256: 2885f550308f6bd503530089837c32278f8056278f1402f7ab89361bc38ed283
+  pack_verify_report:
+    path: curriculum/l2-uk-en/evidence/a1/_state/things-have-gender/pack-verify.report.json
+    sha256: 5fe4e611651a522925aef5ad70920b7c302d092817409c337eadfdc4fbe3d66c
+  plan:
+    path: curriculum/l2-uk-en/lesson-plans/a1/things-have-gender.yaml
+    sha256: c0b9d8b4b1b21bb71a13f75dffb80c244b36b5baabd02b8a9adb988ca490aa92
+  requirements:
+    path: docs/epics/fresh-build-requirements.md
+    sha256: 3d4957ce93d022065d0cdf3aa814a9ebbd07060ed0197acfb04cbbe74d12bd3e
+  scope:
+    path: curriculum/l2-uk-en/lesson-plans/a1/_scope/things-have-gender.yaml
+    sha256: 21e57c559a11c079d806afdeabf98265143306efde909c245d91cfcd0257a20b
+  shared_context:
+    path: curriculum/l2-uk-en/evidence/a1/_state/things-have-gender/plan-review.shared-context.65ab2d52d2a3657494b1d44fb3e4319e2484204041edc84cfb426427338e219f.yaml
+    sha256: 65ab2d52d2a3657494b1d44fb3e4319e2484204041edc84cfb426427338e219f
+kind: plan
+learner_state:
+  sha256: 268a19ae091ebbe9f75ed2507d67f13d04525cff6926001b64b2068bca427b79
+  source: planned_state
+level: a1
+manifest_schema: 2
+position: 8
+slug: things-have-gender

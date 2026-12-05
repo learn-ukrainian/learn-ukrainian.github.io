@@ -3,10 +3,10 @@ module: first-conversations
 level: a1
 sequence: 6
 slug: first-conversations
-version: '16.0'
+version: '17.0'
 title: Дуже приємно!
 subtitle: Purposeful first conversations and appropriate endings
-focus: Sustain a scaffolded 4-6-turn conversation with greetings, Добраніч, personal data, family and
+focus: Sustain a scaffolded 4-6-turn conversation with greetings, a good-night wish, personal data, family and
   belongings. Practise stressed and unstressed е and и. Adult or teen situations retain English support. Private-book
   wording is not teaching material. Unresolved formula ids remain withheld from teaching and scoring.
 objectives:
@@ -506,8 +506,7 @@ lessons:
       (W-288 «Доброго ранку!», W-287, W-289 «Добрий вечір!», T-502; recycling W-200 «вечір» and
       W-220 «ніч») and with the acquired closings. Model W-290 («До побачення!») as a neutral
       goodbye for familiar and unfamiliar listeners. Model W-294 («Бувай!») as a short casual
-      goodbye to one familiar person and W-306 («Гарного дня!») as a daytime wish. Use the familiar courtesy sequence
-      in T-502 (including W-292 thanks and W-293 apology where relevant), then write a supported
+      goodbye to one familiar person and W-306 («Гарного дня!») as a daytime wish. Use the greeting and farewell expressions from T-502, add W-292 thanks and W-293 apology from their word records where relevant as a worked adaptation, then write a supported
       short message with a chosen greeting, a personal detail, thanks (W-292) and an appropriate
       close. Do not introduce the separate unresolved sweet-dreams expression.
     introduces:
@@ -740,8 +739,7 @@ lessons:
         fictional detail, a response and a purposeful close. Use the practised check-in form for the
         chosen recipient if the exchange asks how they are. Include a family label or an acquired belonging
         label where it serves your chosen situation. Answer the recorded name question or read the worked
-        opening card. Play both roles or work with a partner. Then write a short message changing the
-        recipient or time of day. Check the reply and closing against the worked example for your situation.
+        opening card. Play both roles or work with a partner. Then write a short message changing the recipient or time of day. Read the finished message aloud once. Check the reply and closing against the worked example for your situation.
       response_mode: spoken_or_written
       success_criteria_en:
       - The exchange has four to six connected turns with a clear purpose.
@@ -749,7 +747,7 @@ lessons:
       - The reply provides the detail requested by the question or prompt card.
       - The closing fits the selected time and context.
       - The supported message communicates a chosen detail without copying a whole model.
-      - The two vowel families and familiar stress remain intelligible.
+      - The two vowel families and familiar stress remain intelligible in the spoken exchange and in the read-aloud message.
       learner_reads:
       - ref: T-502
         words:

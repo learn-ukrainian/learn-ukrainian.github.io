@@ -1,0 +1,128 @@
+```yaml
+draft_schema: 1
+lesson:
+  module: "a1/introduction-to-ukrainian"
+  n: 1
+inputs:
+  plan_sha256: "6316f6471a554f4f5889d420b2f24db4152b0ab898a36eec2b9a3e62f5a575ac"
+  pack_lock: "e647a7732ddd77c8145b6e3c6ad643a5845a7bb1250261e327253414f10dbe63"
+  words_lock: "2cd918ed54d879cfeaeded39f3cb367e827ce159393a182c4266eb30685d2bcb"
+  lesson_lock_entry_sha256: "43ed4024c9ee5053aeae1f45cf0e82b766584bb478385c5103b46461c808bd8b"
+  learner_state_sha256: "d26c8a7312023c6c1b4d85712b88bc067d182597ee5610907d658b88393599b3"
+  style_card_sha256: "ab80a17062fdd798da5ae913610458fba4c422cbd77602796516a11d22bbe25a"
+status: ok
+steps:
+  - id: s1
+    lead_in: "You can begin this course in English without decoding Cyrillic yet. Start with three core facts about Ukrainian and a preview of the practical goals ahead."
+    blocks:
+      - kind: prose
+        text: "Ukrainian belongs to the Slavic group of the Indo-European language family. Under Article 10 of Ukraine's Constitution, Ukrainian is the state language of Ukraine."
+        explains: [T-001, T-006]
+      - kind: culture
+        text: "Ukrainian is also used and studied outside Ukraine. A study published in 1964 documented Ukrainian in the United States and Canada, analysing bilingualism among Ukrainians in the English-speaking world and contact with English."
+        explains: [T-003]
+      - kind: callout
+        text: "Your early first-contact goals in this course are built around practical adult tasks. Greeting someone lets you open a polite conversation right away; introducing yourself lets you share who you are when meeting someone new; and taking part in a short everyday exchange helps you handle simple back-and-forth talk in daily life. On the written side, recognising a familiar printed label helps you spot useful words on everyday signs or packaging, and writing your name on a supported form lets you complete basic sign-in or registration lines with guidance."
+      - kind: tip
+        text: "Further along the course map, these early tasks grow into broader everyday communication. Later lessons build toward telling the time, shopping, making a short personal profile, and explaining what hurts at a health appointment."
+      - kind: activity
+        ref: a1
+  - id: s2
+    lead_in: "Before looking at the alphabet, take a moment to clarify one major date you will often see in descriptions of Ukrainian."
+    blocks:
+      - kind: prose
+        text: "The beginning of the new Ukrainian literary language is dated to 1798, when the first three parts of Kotliarevskyi's Eneida appeared in print. Kotliarevskyi is recognised as the founder of this new literary language because he brought rich, expressive spoken folk language into literature."
+        explains: [T-002]
+      - kind: culture
+        text: "The year 1798 marks a turning point in the literary tradition, not the birth of Ukrainian itself. This date gives no timeline for the first Ukrainian writing or the beginning of spoken Ukrainian."
+        explains: [T-002]
+      - kind: activity
+        ref: a2
+  - id: s3
+    lead_in: "Next, get a high-level view of the Ukrainian alphabet and the difference between spoken sounds and written letters before sound-letter work begins in the next module."
+    blocks:
+      - kind: prose
+        text: "In writing, sounds are represented by letters. An alphabet is the set of letters arranged in the established order for a language, and the Ukrainian alphabet has 33 letters. This step is an overview only, with no letters to memorise yet."
+        explains: [T-004]
+      - kind: prose
+        text: "Sounds and letters work through different channels. We hear and pronounce sounds when listening and speaking, whereas we see and write letters when reading and writing. Keeping that distinction in mind helps you build a balanced personal study plan across all four skills without needing one fixed daily order."
+        explains: [T-005]
+      - kind: table
+        rows:
+          - ["Unit", "What you do with it", "Everyday skills"]
+          - ["Sounds", "Hear and pronounce", "Listening and speaking"]
+          - ["Letters", "See and write", "Reading and writing"]
+        explains: [T-005]
+      - kind: video
+        ref: V-001
+        lead_in: "Play this optional video with both sound and picture on for a brief preview of some Ukrainian letter sounds alongside their visible letter shapes. There is no need to memorise letters, decode words, or repeat aloud yet."
+      - kind: activity
+        ref: a3
+      - kind: activity
+        ref: a4
+consolidation:
+  activities: []
+activities:
+  - id: a1
+    instruction: "Match each question about Ukrainian or a community-course situation to its matching answer."
+    left_role: question
+    right_role: answer
+    pairs:
+      - left: "Which language family does Ukrainian belong to?"
+        right: "The Slavic group of the Indo-European family"
+        why: "The language classification introduced in this step places Ukrainian in the Slavic group of the Indo-European family."
+      - left: "What status does Article 10 of Ukraine's Constitution give Ukrainian?"
+        right: "The state language of Ukraine"
+        why: "Article 10 of Ukraine's Constitution establishes Ukrainian as the state language of Ukraine."
+      - left: "What did the 1964 study introduced in this step document?"
+        right: "Ukrainian in the United States and Canada"
+        why: "The 1964 study presented in this step documented Ukrainian in the United States and Canada, focusing on Ukrainian-English bilingualism and language contact."
+      - left: "At the door of a community class, you say hello to a classmate you already know. Which early goal does this serve?"
+        right: "Greeting someone"
+        why: "In the course preview, greeting someone is the early spoken goal for opening a polite conversation."
+      - left: "You meet a new volunteer at the community centre and tell them who you are. Which early goal does this serve?"
+        right: "Introducing yourself"
+        why: "In the course preview, introducing yourself is the early spoken goal for sharing who you are when meeting someone new."
+      - left: "During the class break, you handle a brief back-and-forth chat over tea. Which early goal does this serve?"
+        right: "Taking part in a short everyday exchange"
+        why: "In the course preview, taking part in a short everyday exchange is the early spoken goal for simple back-and-forth talk in daily life."
+      - left: "You spot a familiar word printed on a community-centre room sign. Which early goal does this serve?"
+        right: "Recognising a familiar printed label"
+        why: "In the course preview, recognising a familiar printed label is the early reading goal for identifying familiar printed words on signs or packaging."
+  - id: a2
+    instruction: "Match each question about the 1798 milestone to its correct answer."
+    left_role: question
+    right_role: answer
+    pairs:
+      - left: "What began when the first three parts of Kotliarevskyi's Eneida appeared in print in 1798?"
+        right: "the new Ukrainian literary language"
+        why: "The 1798 publication of the first three parts of Kotliarevskyi's Eneida marks the beginning of the new Ukrainian literary language, when folk speech entered literature; 1798 is not the start of spoken Ukrainian."
+      - left: "What does the 1798 date not tell you?"
+        right: "when Ukrainian was first written or first spoken"
+        why: "The 1798 date marks a turning point in the Ukrainian literary tradition through Kotliarevskyi's Eneida, not when Ukrainian was first written, and 1798 is not the start of spoken Ukrainian."
+  - id: a3
+    instruction: "Watch and listen to the optional preview video above with both sound and picture on. Treat this as pure observation, without testing recognition or repeating aloud."
+    examples:
+      - "Heard sounds: notice the spoken sound each time the speaker presents a letter."
+      - "Visible shapes: notice the letter shape shown on screen beside that sound."
+      - "No test yet: keep this as a relaxed preview without trying to memorise or decode letters."
+    prompt: "While watching and listening, what stands out about noticing a spoken sound with your ears compared with noticing a written letter shape with your eyes?"
+  - id: a4
+    instruction: "Match each adult situation to the main language skill it uses: listening, speaking, reading, or writing."
+    left_role: question
+    right_role: answer
+    pairs:
+      - left: "Finding the time in a colleague's voice message"
+        right: "Listening"
+        why: "Listening to a voice message relies on hearing spoken sounds rather than looking at written letters."
+      - left: "Starting a conversation with a few words of greeting to a neighbour"
+        right: "Speaking"
+        why: "Greeting a neighbour aloud relies on saying spoken sounds."
+      - left: "Finding your stop on a station sign"
+        right: "Reading"
+        why: "Checking a station sign relies on seeing written letters."
+      - left: "Adding a name by hand to a photo card"
+        right: "Writing"
+        why: "Adding a name by hand relies on writing letters."
+gaps: []
+```

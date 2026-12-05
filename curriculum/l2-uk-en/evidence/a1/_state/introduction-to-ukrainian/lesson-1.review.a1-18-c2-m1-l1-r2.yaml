@@ -1,0 +1,88 @@
+review_schema: 1
+taxonomy: 1
+kind: lesson
+attempt:
+  review_id: "a1-18-c2-m1-l1"
+  attempt_id: "a1-18-c2-m1-l1-r2"
+  manifest_sha256: "802a7fce109e23c25ad89ceb7b2ff7ae3403f040d4a62f9ba0ee5cee4ccc00c9"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "4d180fa32407db74c5fc9ef478fb09f1b340fabaaa8e696fc355166d510cd902"
+checks:
+  job: clean
+  # The match-ups connect first-contact tasks to practical goals and apply the sound–letter
+  # distinction to adult situations. The publication attribution is recorded under fact.
+  # T-004/T-005, search_text, 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-d23fccf5a62f2fcbac39
+  # “В українському алфавіті 33 букви.” “Звуки ми чуємо й вимовляємо, а букви бачимо й пишемо”
+  language: clean
+  # Forms and orthography: verify_words rr-0e63e5833818c43634cb, “Found: 22/22” on lowercase forms.
+  # query_pravopys §62, rr-96b8f338e0d7fe82decd, lists “див.” as a graphic abbreviation.
+  # Russianism: inspect_words rr-27390a6fb78f725543dc, VESUM 400774 (урок, noun:inanim:m:v_naz)
+  # and 61900 (вкладку, noun:inanim:f:v_zna). check_russian_shadow rr-60003b289eb1545877dd
+  # and rr-811b5aacb33433e98a97 returned "matches_russian": false. search_heritage
+  # rr-6fe5b230ac108b7cb00f and rr-ddc02ab9923383a73a71 returned attestations.
+  # search_style_guide and full-book search_text respectively for урок:
+  # rr-d096bd70f41d0a9f4312 / rr-930e41fa1ffafe84167d, and for вкладка:
+  # rr-7842e41f8cac0dffc52e / rr-38b739f871bc027b5feb.
+  # Surzhyk: inspect_words rr-27390a6fb78f725543dc, “вкладку** — CLEAN”.
+  # search_ua_gec_errors rr-60aeaf4fcae36ec6d02e, “No UA-GEC results found” for вкладка.
+  # Calque: query_sum20 rr-14dc6342051568c13c3f (mirror, вкладка sense 5, contextual evidence).
+  # search_text, 4-klas-informatyka-vorontsova-2021_s0100, rr-7f9b6c16ba48c46ffe13, “вкладку «Файл»”.
+  # Paronym: search_text, 4-klas-informatyka-vorontsova-2021_s0062, rr-cea232b3ead9033a71df,
+  # distinguishes a bookmark from a tab in “закладку для цієї” followed by “вкладки”.
+  learner_fit: clean
+  # query_cefr_level, PULS id 507, rr-c4b3999c83a67fcc75b1, “урок (A1, іменник)”.
+  # This is an interface label. The orientation requires neither Cyrillic decoding nor Ukrainian production.
+  activity: clean
+  # The match-ups have distinct best matches. T-005, search_text, 5-klas-ukrmova-zabolotnyi-2023_s0062,
+  # rr-d23fccf5a62f2fcbac39, “Звуки ми чуємо й вимовляємо, а букви бачимо й пишемо”.
+  evidence_use: clean
+  # T-001, search_text, uni-ukrmova-prof-haluzynska-2006_s0007, rr-1a4644db2cb3868e53f4,
+  # “слов'янської групи індоєвропейської родини мов”. T-003, search_text,
+  # uni-ukrmova-sociolinguistics-masenko-2010_s0030, rr-023f69e8b2ec6da7fd49, “і Канаді» (1964)”.
+  # T-002 dates the first three parts to 1798. search_text, uni-ukrmova-prof-haluzynska-2006_s0009,
+  # rr-b0748fbbea7d0bd8c5ca, “Виходять друком перші 3 частини”. See F-1 for the publisher.
+  english: clean
+  # English narration and practice fit a1-orientation. The English sound–letter distinction
+  # follows T-005, rr-d23fccf5a62f2fcbac39.
+  fact: [F-1]
+  # State-language status verified by T-006, search_text, 5-klas-ukrmova-avramenko-2022_s0005,
+  # rr-4a5cda56e3b0c017713f, “Стаття 10. Державною мовою в Україні є українська мова.”
+  engine_or_gate: [F-2]
+findings:
+  - id: F-1
+    status: active
+    locations:
+      - tab: urok
+        quote: "In 1798, Ivan Kotliarevskyi published the first three parts of Eneida"
+    dimension: fact
+    severity: BLOCKER
+    claim: >-
+      The explanation assigns publication of the 1798 edition to its author, Ivan Kotliarevskyi.
+      Avramenko’s literature textbook (search_text, chunk 9-klas-ukrajinska-literatura-avramenko-2017_s0107)
+      credits Maksym Parpura and records that the edition appeared without Kotliarevskyi’s knowledge.
+    evidence:
+      receipt: "rr-8336e2b58e2780c48240"
+    expected: "«Енеїду» видав Максим Парпура"
+    could_be_a_gate: "no"
+  - id: F-2
+    status: active
+    locations: []
+    scope:
+      tab: vpravy
+      activity: a4
+    dimension: engine_or_gate
+    severity: MINOR
+    claim: >-
+      The pinned plan places a4 in the workbook. The rendered lesson places the playable four-skills
+      match-up in the Lesson tab, and the Activities tab only points learners back there.
+      The placement mismatch is visible in the manifest. The search_resources catalogue query
+      returned no record for the placement.
+    unsupported_by_source:
+      searches:
+        - receipt: "rr-456001c537b3f7375e88"
+          outcome: "no_hits"
+    could_be_a_gate: "yes — compare each planned workbook activity with the playable components in the rendered Activities tab"

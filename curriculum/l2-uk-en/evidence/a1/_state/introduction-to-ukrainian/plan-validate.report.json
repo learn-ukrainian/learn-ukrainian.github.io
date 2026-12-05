@@ -6,8 +6,8 @@
         "activities": {
           "inline": {
             "by_type": {
-              "observe": 1,
-              "quiz": 2
+              "match-up": 2,
+              "observe": 1
             },
             "total": 3
           },
@@ -20,8 +20,7 @@
         },
         "distinct_types": [
           "match-up",
-          "observe",
-          "quiz"
+          "observe"
         ],
         "has_workbook": true,
         "is_recap": false,
@@ -32,20 +31,19 @@
         "activities": {
           "inline": {
             "by_type": {
-              "quiz": 1
+              "match-up": 1
             },
             "total": 1
           },
           "workbook": {
             "by_type": {
-              "group-sort": 1
+              "match-up": 1
             },
             "total": 1
           }
         },
         "distinct_types": [
-          "group-sort",
-          "quiz"
+          "match-up"
         ],
         "has_workbook": true,
         "is_recap": false,
@@ -55,21 +53,18 @@
     ],
     "module": {
       "all_distinct_types": [
-        "group-sort",
         "match-up",
-        "observe",
-        "quiz"
+        "observe"
       ],
       "inline_activities": 4,
       "largest_workbook_type": "match-up",
-      "largest_workbook_type_share": 0.5,
-      "longest_same_type_workbook_run": 1,
+      "largest_workbook_type_share": 1.0,
+      "longest_same_type_workbook_run": 2,
       "longest_same_type_workbook_run_type": "match-up",
       "non_recap_lessons": 2,
       "non_recap_lessons_with_workbook": 2,
       "workbook_activities": 2,
       "workbook_distinct_types": [
-        "group-sort",
         "match-up"
       ],
       "workbook_presence_complete": true
@@ -88,12 +83,12 @@
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "8d90727122e2446379c9287907078e02a8281a4751e85a746da69d35aebfade1",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/introduction-to-ukrainian.yaml": "a191226dd4df0b4b43834f3c196c8ab9803b382d70c2112e2e3837ed5c0504f2",
-    "curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml": "5bc4cc36b705e7cc64e9b75ec7a7a03bfe8439f1feb235a59cc5533466a9c732",
+    "curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml": "6316f6471a554f4f5889d420b2f24db4152b0ab898a36eec2b9a3e62f5a575ac",
     "docs/epics/fresh-build-a1-arc.md": "6a228971fde445f8844d8121f57f287d41abcc8ae4094e7e3e22cf62c7e30335",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "76b37333253ba1519ff19a6384b1ae4c065292bf64066b463cbe0ace45d06222",
     "schemas/arc.schema.json": "af1c1ee66c1e58fda00c975663fe409ad1e2b6033b699c916f36b23fdd5d75b2",
-    "schemas/module-plan-v2.schema.json": "112982f5ff3a7477596a52dce0003e3c7cf9579c98a41eca068a31f6087776e2",
+    "schemas/module-plan-v2.schema.json": "74ad3816317c615a94e8721c4402d06750c50e9d52befb3765c8ba236dbc0090",
     "scripts/curriculum/validate/config.py": "18fb421107953159b11c01ebb4620ed3213e0a37491f85f1dce38b207cebd6b0",
     "scripts/curriculum/validate/data/a1-closed-class.yaml": "c64d951304b79000dda4222a9db9b5f358c748c4fe9ef82378a541e85c599582",
     "scripts/curriculum/validate/placement_table.yaml": "b3268a3feae54e4a91f28d5a0858989f291ed3280412345ef07f031075543234"

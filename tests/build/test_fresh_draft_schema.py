@@ -128,6 +128,17 @@ def test_accent_inside_an_activity_item_fails_by_code() -> None:
     assert checks(validate_draft(draft, "a1", activity_types=types)) == {"no_combining_accent"}
 
 
+def test_markdown_image_in_writer_text_fails_by_code() -> None:
+    """Defect class: writer text carries a Markdown image that bypasses the I- record (#13687).
+
+    The schema's text pattern admits ``![alt](url)``, which MDX would render as a picture with no
+    locked source or credit; the code check refuses it so the draft goes back to the writer.
+    """
+    draft, types = load_fixture("a1")
+    draft["steps"][0]["blocks"][0]["text"] = "Look: ![a chair](https://example.org/chair.png)"
+    assert checks(validate_draft(draft, "a1", activity_types=types)) == {"no_markdown_image"}
+
+
 # --- activities: the per-type binding -------------------------------------------------------------
 
 

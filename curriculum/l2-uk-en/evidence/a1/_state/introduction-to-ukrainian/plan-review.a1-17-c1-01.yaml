@@ -1,0 +1,75 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-17-c1-01"
+  attempt_id: "a1-17-c1-01"
+  manifest_sha256: "257484fd8bd66b3efed2b66989e5100ea2d5050edcd73830f77bcd80a40c35a8"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "0662d518730a037cff4b459b7ee6ad7f58ebfc44bf52008d1a8c8b907c7f5406"
+checks:
+  # Lesson 2 s1 models a routine. In s2 the learner chooses an oral goal and a
+  # written-language goal for their own situation, explains two practice actions,
+  # schedules both, and self-checks in English. This serves the arc §9 embedded
+  # orientation recap. The reflection adapts X-001, "для чого потрібно знати алфавіт"
+  # (search_text, 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-ba4d4ce892999fd2399a).
+  closing_shape: clean
+  # The headings match the language orientation and the personal study routine.
+  # The module title is Ukrainian. The subtitle and lesson prose are English.
+  title_describes_job: clean
+  # The headings state no inventory quantity. The 33-letter fact appears in s3
+  # as orientation (T-004). The scope sidecar reports zero acquired letters.
+  title_quantities: clean
+  # verify_words attests the title forms in lowercase (rr-4794adfd8efdc42fa74f).
+  # inspect_words gives the unmarked readings "adj:f:v_naz:compb" and
+  # "noun:inanim:f:v_naz" (VESUM 397346 and 205716, rr-baa42738989a8cf856a3).
+  # The capitalized phrase occurs in search_text, Haluzynska p. 5
+  # (uni-ukrmova-prof-haluzynska-2006_s0007, rr-966d74ebb7e17491ae55).
+  quoted_forms: clean
+  # From the position-1 entry state, the learner can answer the English checks,
+  # then apply the oral/written distinction to a worked routine and their own plan.
+  # The video is optional observation. Acquired sound-letter work starts at position 2.
+  sequencing: clean
+  # Lesson 1 groups brief orientation facts with immediate checks. Lesson 2
+  # gives the learner a worked choice, feedback, and a chance to apply the
+  # method independently. Each lesson has a distinct job at this scope.
+  sizing: clean
+  # The orientation has zero acquired vocabulary. The title labels the subject.
+  # query_cefr_level returns "мова (A1, іменник)" (PULS 3181, rr-1f4ba39ebfa8d5cda0bb).
+  # The adjective lookup returned no result (rr-d3f47e5e04b8661481a6).
+  # check_russian_shadow returns "matches_russian": false for both title items
+  # (rr-9fc3c89ba6b9ebb75fe9 and rr-98ddd271d7ad1e547074).
+  inventory: clean
+  # The plan-stage report shows workbook rotation from match-up to group-sort.
+  # Lesson 1 a4 identifies the skill in adult situations. Lesson 2 a2 asks the
+  # learner to diagnose a missed goal or time constraint and shows a repair in
+  # feedback, adapting the R-19 find-and-fix model to the orientation. Inline
+  # quizzes progress from recognizing facts and matching goals to choosing
+  # practice actions under a time constraint. The recap produces a personal plan.
+  # T-005 grounds the oral/written distinction (search_text,
+  # 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-3ae01d5d1c87181a3bf5,
+  # "Звуки ми чуємо й вимовляємо, а букви бачимо й пишемо").
+  activities: clean
+  # search_text supports T-001, "слов'янської групи індоєвропейської родини мов"
+  # (uni-ukrmova-prof-haluzynska-2006_s0007, rr-966d74ebb7e17491ae55), and T-002,
+  # "Виходять друком перші 3 частини “Енеїди”" in the 1798 entry
+  # (uni-ukrmova-prof-haluzynska-2006_s0009, rr-a08d7f98c8a0d3a0a17f).
+  # T-003 uses the dated diaspora example "і Канаді» (1964)"
+  # (uni-ukrmova-sociolinguistics-masenko-2010_s0030, rr-64e89eb77e21a7ebe209).
+  # T-004 says "В українському алфавіті 33 букви."
+  # (5-klas-ukrmova-zabolotnyi-2023_s0062, rr-2ca22d16218c7382a75a).
+  # T-005 and X-001 support the skill distinction and the reflection, respectively.
+  # T-006 quotes "Стаття 10. Державною мовою в Україні є українська мова."
+  # (5-klas-ukrmova-avramenko-2022_s0005, rr-0333981531ebf21a4c23).
+  # search_resources confirms the title and topic for V-001 (catalogue 762,
+  # rr-4c1def3f571393926761), "How to read the Ukrainian Alphabet. Cyrillic Letters. Part I".
+  evidence_fit: clean
+  # The pinned position-1 arc row assigns zero Standard lines. Greeting,
+  # supported writing, and the later course tasks appear as English previews.
+  # The plan teaches zero Ukrainian inventory items, so R-32 has no early teaching to justify.
+  standard_and_ulp: clean
+findings: []
