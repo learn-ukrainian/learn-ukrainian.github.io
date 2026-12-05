@@ -7,6 +7,7 @@ only for a proven structural absence; an unresolved cell says so and blocks publ
 
 from __future__ import annotations
 
+import re
 from html import escape
 from pathlib import Path
 from typing import Any
@@ -19,7 +20,9 @@ REASONS = {
     "required_stress_unresolved": "наголос обов'язкової форми не підтверджено (не вгадуємо)",
     "attested_slot_stress_unresolved": "наголос засвідченої форми не підтверджено (не вгадуємо)",
     "impr_absence_unreviewed": "наказовий спосіб не засвідчено у ВЕСУМ, обмеження не перевірено",
-    "noun_number_restriction_unreviewed": "множину не засвідчено, а позначки «тільки одн.» немає для кожного значення",
+    "noun_number_restriction_unreviewed": (
+        "форми множини ще не прив'язано до значень картки, а позначки «тільки одн.» немає для кожного значення"
+    ),
     "held:example_pending_independent": "приклад чекає незалежної перевірки",
     "held:example_rejected": "приклад відхилено рецензентом",
     "held:example_reopened": "приклад змінено після перевірки",
@@ -30,23 +33,21 @@ REASONS = {
     "held:dictionary_pos_mismatch": "частина мови у словнику не збігається",
     "optional_stress_unresolved": "наголос необов'язкової форми не підтверджено",
     "example_unavailable": "у першому значенні статті немає прикладу, доступного на рівні A1",
-    "example_candidate_pending_independent": "кандидат прикладу чекає незалежної перевірки",
-    "example_candidate_rejected": "кандидата прикладу відхилено",
-    "example_candidate_reopened": "кандидата прикладу змінено після перевірки",
+    "example_candidate_pending_admission": "кандидат прикладу чекає допуску уривка і незалежної перевірки",
 }
 CELL_REASONS = {
-    "ulif_slot_omitted": "у ULIF немає цієї форми",
-    "ulif_entry_missing": "немає статті ULIF",
+    "ulif_slot_omitted": "у словнику УМІФ немає цієї форми",
+    "ulif_entry_missing": "немає статті УМІФ",
     "trie_only": "лише резервний словник наголосів",
     "ambiguous_homograph": "омографи з різним наголосом",
     "component_stress_unresolved": "наголос складника не підтверджено",
     "required_form_missing": "форму не засвідчено",
     "plural_unattested_unverified": "множину цієї лексеми не підтверджено",
-    "ulif_entry_unparsed": "стаття ULIF без таблиці форм",
-    "aspect_label_conflict": "вид у ULIF не збігається з ВЕСУМ",
-    "pos_label_conflict": "частина мови в ULIF не збігається",
-    "vesum_impr_absent": "немає у ВЕСУМ і ULIF",
-    "impr_ulif_only": "є лише в ULIF, немає у ВЕСУМ",
+    "ulif_entry_unparsed": "стаття УМІФ без таблиці форм",
+    "aspect_label_conflict": "вид у словнику УМІФ не збігається з ВЕСУМ",
+    "pos_label_conflict": "частина мови у словнику УМІФ не збігається",
+    "vesum_impr_absent": "немає у ВЕСУМ і УМІФ",
+    "impr_ulif_only": "є лише у словнику УМІФ, немає у ВЕСУМ",
     "pluralia_tantum_unconfirmed": "не підтверджено як множинний іменник",
     "constituent_form_unresolved": "складник не засвідчено",
     "vesum_futr_synthetic_absent": "немає у ВЕСУМ",
@@ -68,6 +69,7 @@ VERB_SECTIONS = (
     ("advp", "Дієприслівник"),
     ("impers", "Безособова форма"),
 )
+GOVERNMENT_MARK = re.compile(r"(?<![\w-])(?:інфін\.|спол\.|дієсл\.)")
 PERSON_ROWS = ("я", "ти", "він, вона, воно", "ми", "ви", "вони")
 
 
@@ -83,7 +85,7 @@ def render_cell(cell: dict[str, Any] | None) -> str:
         return "<td></td>"
     state = cell["form_state"]
     if state.startswith("structurally_absent:"):
-        return f'<td class="wc-absent" title="{escape(state)}">—</td>'
+        return "<td class='wc-absent'>—</td>"
     if state.startswith("unresolved:"):
         if cell["obligation"] == "optional":
             return "<td></td>"
@@ -98,8 +100,7 @@ def render_cell(cell: dict[str, Any] | None) -> str:
         if form["stress"]["state"].startswith("unresolved:"):
             reason = form["stress"]["state"].split(":", 1)[1]
             text += (
-                f' <small class="wc-flag" title="{escape(form["stress"]["state"])}">'
-                f"наголос не підтверджено: {escape(CELL_REASONS.get(reason, reason))}</small>"
+                f" <small class='wc-flag'>наголос не підтверджено: {escape(CELL_REASONS.get(reason, reason))}</small>"
             )
         if form.get("condition"):
             text += f" <small>({escape(form['condition'])})</small>"
@@ -191,6 +192,11 @@ def render_nominal(paradigm: dict[str, Any]) -> str:
     return _table("Відмінювання", head, rows)
 
 
+def governs(sense: dict[str, Any]) -> bool:
+    """A sense whose qualifier prints government: a case frame, an infinitive, a clause or a verb form."""
+    return bool(sense["government"]) or bool(GOVERNMENT_MARK.search(sense["qualifier"]))
+
+
 def render_card(card: dict[str, Any]) -> str:
     grammar = card["grammar"]
     publication = card["publication"]
@@ -232,9 +238,11 @@ def render_card(card: dict[str, Any]) -> str:
     else:
         stress_line = escape(stress) if card["stress"]["state"] != "none" else escape(card["headword"])
     reasons = publication["blockers"] + publication["holds"]
+    codes = [f"<li>Коди стану: <code>{escape(', '.join(reasons))}</code></li>"] if reasons else []
     banner = f"<p class='wc-banner wc-{status}'><strong>{STATUS[status]}</strong>"
     if reasons:
-        banner += "<br>" + "; ".join(f"{escape(REASONS.get(r, r))} <code>{escape(r)}</code>" for r in reasons)
+        # Learner-facing text is Ukrainian only (design §2.A); the reason codes are in the audit details.
+        banner += "<br>" + "; ".join(escape(REASONS.get(r, r)) for r in reasons)
     banner += "</p>"
     fact_html = "".join(f"<div><dt>{escape(k)}</dt><dd>{escape(v)}</dd></div>" for k, v in facts)
     senses = card["senses"]
@@ -251,8 +259,9 @@ def render_card(card: dict[str, Any]) -> str:
     else:
         sense_html = "<h3>Значення</h3><p class='wc-unresolved'>Значення не прив'язано до словникової статті.</p>"
     gov_html = ""
+    # Each sense that prints government shows its whole verbatim qualifier, so no frame is clipped.
     gov_rows = [escape(g["reading"] or g["frame"]) for g in gov_all]
-    gov_rows += [f"{sense['number']}: {escape(g['frame'])}" for sense in senses for g in sense["government"]]
+    gov_rows += [f"{sense['number']}: {escape(sense['qualifier'])}" for sense in senses if governs(sense)]
     if gov_rows:
         gov_html = "<h3>Керування</h3><ul>" + "".join(f"<li>{row}</li>" for row in gov_rows) + "</ul>"
     if profile == "verb_paired":
@@ -275,12 +284,13 @@ def render_card(card: dict[str, Any]) -> str:
                 f"<p class='wc-credits'>{escape(SOURCE_NAMES.get(example['source'], ''))}</p>"
             )
         else:
-            candidates.append(f"<li>Кандидат прикладу, чекає незалежної перевірки: {quote}</li>")
+            candidates.append(f"<li>Кандидат прикладу, чекає допуску уривка і незалежної перевірки: {quote}</li>")
     withheld = card.get("withheld") or []
     restrictions = card.get("restrictions") or []
     audit_rows = [
         f"<li>Наголос: {escape(card['stress']['state'])}</li>",
         f"<li>Словник: <code>{escape(str(card['identity']['dictionary']))}</code></li>",
+        *codes,
     ]
     for partner in card["aspect_partners"]:
         audit_rows.append(
@@ -343,7 +353,7 @@ def render_page(cards: list[dict[str, Any]], receipt: dict[str, Any]) -> str:
         "<meta name='viewport' content='width=device-width, initial-scale=1'>"
         f"<title>Картки слів A1 (дизайн v9)</title><style>{css}{EXTRA_CSS}</style></head>"
         "<body class='word-card-preview'><h1 lang='uk'>Картки слів A1: дизайн v9</h1>"
-        f"<p class='wc-page-meta'>{escape(summary)}. Джерела: ВЕСУМ, ULIF, СУМ-20, ВТС; "
+        f"<p class='wc-page-meta'>{escape(summary)}. Джерела: ВЕСУМ, УМІФ (ULIF), СУМ-20, ВТС; "
         f"генерація джерел {escape(receipt['pins']['sources_generation'])}.</p>"
         f"<nav><ol class='wc-page-list'>{toc}</ol></nav>" + "".join(render_card(c) for c in cards) + "</body></html>"
     )

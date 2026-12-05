@@ -91,6 +91,11 @@ class StressContext:
     def helper(self, form: str, tags: str | None, lemma: str | None = None) -> dict[str, Any]:
         if syllables(form) <= 1:
             return {"state": "none", "readings": []}
+        binding_state = self.binding.get("state") or ""
+        if binding_state in ("unresolved:aspect_label_conflict", "unresolved:pos_label_conflict"):
+            # ULIF prints this spelling under another aspect or POS: no reading of it is evidence
+            # for this lexeme, and a fallback reading must not hide the conflict.
+            return {"state": binding_state, "readings": []}
         result = self.readers.stress(form.lower(), tags, lemma or self.lemma)
         if result["state"] == "marked":
             return {

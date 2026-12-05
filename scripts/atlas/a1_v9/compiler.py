@@ -2,8 +2,8 @@
 
 Mechanical facts (identity, POS, forms, stress, synthesized cells, dictionary partition,
 senses, government, aspect partners) come from read-only store readers. The one editorial
-choice on a card, its example, is published only after an independent review recorded in
-`reviews.json` binds its exact value digest. Ukrainian is the only card language: there are
+choice on a card, its example, stays a candidate off the learner card until the full-passage
+admission and independent review of design §6.A exist. Ukrainian is the only card language: there are
 no translations and the English toggle defaults to off everywhere.
 """
 
@@ -34,12 +34,10 @@ from .sources import ACUTE, Refusal, SourceReaders, digest, require
 ROOT = Path(__file__).resolve().parents[3]
 REGISTRY = "registry/atlas/a1-v9"
 PILOT = f"{REGISTRY}/pilot.json"
-REVIEWS = f"{REGISTRY}/reviews.json"
 RECORDS = f"{REGISTRY}/records.jsonl"
 RECEIPT = f"{REGISTRY}/receipt.json"
 SELECTION = "registry/atlas/a1/selection.json"
 SCHEMA = "word-card.v3"
-AUTHOR = {"model": "claude-opus-5-5", "family": "anthropic"}
 POS_LABELS = {
     "noun": "іменник",
     "adj": "прикметник",
@@ -121,10 +119,10 @@ def ulif_binding(readers: SourceReaders, lemma: str, teaching: str, aspect: str 
     """Bind the lexeme to one ULIF entry by POS (and, for verbs, by aspect label)."""
     fetched = readers.ulif_entries(lemma)
     entries = [e for e in fetched if e["status"] == "ok"]
-    if not fetched:
+    if all(e["status"] == "not_found" for e in fetched):
         return {"state": "unresolved:ulif_entry_missing", "candidates": []}
     if not entries:
-        # ULIF has the headword but its entry did not parse (він): no paradigm table to read.
+        # ULIF lists the headword but its entry did not parse (він): no paradigm table to read.
         return {"state": "unresolved:ulif_entry_unparsed", "candidates": [[e["id"], e["status"]] for e in fetched]}
     by_pos = [e for e in entries if e["label"].startswith(ULIF_POS[teaching])]
     if not by_pos:
@@ -433,32 +431,6 @@ def choose_example(readers: SourceReaders, block: dict[str, Any], forms: set[str
     return None
 
 
-def review_state(card_id: str, facet: str, value: dict[str, Any], reviews: list[dict[str, Any]]) -> dict[str, Any]:
-    value_sha = digest(value)
-    for review in reviews:
-        if review["card_id"] != card_id or review["facet"] != facet:
-            continue
-        if review["value_sha256"] != value_sha:
-            return {"state": "reopened", "reason": "value_changed_since_review", "value_sha256": value_sha}
-        require(review["reviewer"]["family"] != AUTHOR["family"], f"reviewer_not_independent:{card_id}:{facet}")
-        if review["verdict"] == "APPROVE":
-            require(review.get("sources"), f"approval_without_source_receipts:{card_id}:{facet}")
-            return {
-                "state": "approved",
-                "value_sha256": value_sha,
-                "reviewer": review["reviewer"],
-                "review_sha256": digest(review),
-            }
-        return {
-            "state": "rejected",
-            "reason": review.get("reason", "reviewer_rejected"),
-            "value_sha256": value_sha,
-            "reviewer": review["reviewer"],
-            "review_sha256": digest(review),
-        }
-    return {"state": "pending_independent", "value_sha256": value_sha}
-
-
 # ---------------------------------------------------------------------- card
 
 
@@ -477,7 +449,6 @@ def compile_card(
     selection: dict[str, Any],
     readers: SourceReaders,
     aux: AuxForms,
-    reviews: list[dict[str, Any]],
     selection_ids: dict[str, str],
 ) -> dict[str, Any]:
     lemma = selection["text"]
@@ -515,8 +486,13 @@ def compile_card(
     stress = StressContext(readers, lemma, binding)
     headword_stress = stress.helper(lemma, cite["tags"])
     head_readings = [r["reading"].lower() for r in headword_stress["readings"]]
-    block = dictionary_block(readers, lemma, teaching, head_readings)
-    if block["state"] != "bound":
+    if "held:meaning_form_link_unreviewed" in holds:
+        # Several clean VESUM entries split this spelling (дива́н -а / -у): until a review links a
+        # meaning to these forms, no dictionary homonym is bound to the card (design §4.A.3).
+        block: dict[str, Any] = {"state": "held_identity", "senses": []}
+    else:
+        block = dictionary_block(readers, lemma, teaching, head_readings)
+    if block["state"] not in ("bound", "held_identity"):
         holds.append("held:" + block["state"].removeprefix("unresolved:"))
     elif any(not sense["definition"] for sense in block["senses"]):
         # A sense whose definition did not parse is never shown blank: the card is held.
@@ -612,7 +588,12 @@ def compile_card(
     example = choose_example(readers, block, own_forms) if block["state"] == "bound" else None
     examples = []
     if example:
-        examples.append({**example, "review": review_state(selection["card_id"], "example", example, reviews)})
+        # Design §6.A admits an example only from a full-passage admission with an independent
+        # review bound to the example, its sense and its meaning-to-forms link. No such admission
+        # exists for dictionary illustrations here, so every example stays a candidate.
+        examples.append(
+            {**example, "review": {"state": "pending_admission", "reason": "design_6a_passage_admission_required"}}
+        )
     else:
         notes.append("example_unavailable")
     for sense in block.get("senses") or []:
@@ -676,8 +657,6 @@ def compile_pilot(root: Path, readers: SourceReaders) -> tuple[list[dict[str, An
     selection_ids = {
         r["text"]: r["card_id"] for r in selection_doc["records"] if r["status"] == "selected" and r.get("card_id")
     }
-    reviews_path = root / REVIEWS
-    reviews = json.loads(reviews_path.read_text())["reviews"] if reviews_path.exists() else []
     aux = AuxForms(readers)
     out = []
     for word_id in pilot["word_ids"]:
@@ -685,7 +664,7 @@ def compile_pilot(root: Path, readers: SourceReaders) -> tuple[list[dict[str, An
         if selection is None or selection["status"] != "selected" or not selection.get("card_id"):
             raise Refusal(f"selection_not_allocated:{word_id}")
         try:
-            out.append(compile_card(selection, readers, aux, reviews, selection_ids))
+            out.append(compile_card(selection, readers, aux, selection_ids))
         except Refusal as refusal:
             raise Refusal(f"{word_id}:{refusal}") from refusal
     receipt = {
@@ -693,7 +672,6 @@ def compile_pilot(root: Path, readers: SourceReaders) -> tuple[list[dict[str, An
         "pins": readers.pins(),
         "pilot_sha256": digest(pilot),
         "selection_sha256": digest(selection_doc),
-        "reviews_sha256": digest(reviews),
         "records_sha256": digest(out),
         "count": len(out),
         "status": {s: sum(1 for r in out if r["publication"]["status"] == s) for s in ("ready", "held", "blocked")},

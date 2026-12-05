@@ -75,11 +75,11 @@ def check_record(record: dict[str, Any], selection: dict[str, str], readers: Any
                 }
                 require(senses and senses <= covered, f"card_wide_plural_dash_without_every_sense:{card}")
     for example in record["examples"]:
-        if example["review"]["state"] != "approved":
-            require(
-                f"example_candidate_{example['review']['state']}" in record["publication"]["notices"],
-                f"unreviewed_example_not_flagged:{card}",
-            )
+        require(example["review"]["state"] == "pending_admission", f"example_admitted_without_passage_admission:{card}")
+        require(
+            "example_candidate_pending_admission" in record["publication"]["notices"],
+            f"unreviewed_example_not_flagged:{card}",
+        )
     own_blockers = sorted({code for cell in cells(record) for code in blockers(cell)})
     publication = record["publication"]
     require(publication["blockers"] == own_blockers, f"blockers_not_rederived:{card}")
