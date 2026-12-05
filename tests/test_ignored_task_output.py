@@ -806,9 +806,12 @@ def test_matching_archive_wins_over_unrelated_hot_record(checkout):
         patch.object(Path, "samefile", autospec=True, side_effect=Path.samefile) as samefile,
     ):
         ok, _, receipt = output.preserve_worktree_artifacts(repo, primary=primary, task_id="output-task", tasks_dir=tasks)
-    assert scan.call_count == 3  # Keep every existing current-byte inventory.
-    assert sum(call.args[0] == other for call in samefile.call_args_list) == 3
-    assert sum(call.args[0] == missing for call in samefile.call_args_list) == 3
+    # How many inventories a removal takes is the machinery's contract (one since lu-machinery
+    # 0.1.97, machinery #2120); this test pins only that each inventory checks a repeated
+    # runtime path once (negative memoization), never once per spelling.
+    assert scan.call_count >= 1
+    assert sum(call.args[0] == other for call in samefile.call_args_list) == scan.call_count
+    assert sum(call.args[0] == missing for call in samefile.call_args_list) == scan.call_count
     assert all(call.args[0] not in (str(other), str(missing)) for call in resolve.call_args_list)
     assert any(call.args[0] == canonical_spelling for call in resolve.call_args_list)
     assert ok and receipt["count"] == 2 and receipt["copied_bytes"] == 0
