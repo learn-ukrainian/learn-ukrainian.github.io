@@ -1206,6 +1206,15 @@ def verify_pack(
                 errors.append(f"{codes.FORM_MISMATCH}: video model word {ref} not in level word store")
         url_checks: list[dict[str, Any]] = []
         for vid_rec in pack_doc.get("videos", []):
+            # A same-origin audio clip is a committed file, checked as a file online and offline (#13687).
+            if (site_file := pack.site_audio_file(vid_rec["url"])) is not None:
+                try:
+                    pack.check_site_audio_file(site_file, vid_rec["id"], repo_root=tree)
+                    url_checks.append({"id": vid_rec["id"], "outcome": "ok", "site_file": site_file})
+                except ValueError as exc:
+                    url_checks.append({"id": vid_rec["id"], "outcome": codes.SOURCE_UNAVAILABLE})
+                    errors.append(str(exc))
+                continue
             if offline:
                 not_checked.append(vid_rec["id"])
                 reports.append(f"{codes.NOT_CHECKED}: video {vid_rec['id']} not checked (offline)")

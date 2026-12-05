@@ -421,6 +421,58 @@ def test_cli_write_fails_preflight_writes_gap_report_atomically(tmp_path, capsys
     assert content["status"] == "evidence_gap"
 
 
+@pytest.mark.parametrize("cited", [[], ["I-001", "I-002"]], ids=["no_image_cited", "one_valid_one_missing"])
+def test_cli_write_image_gap_makes_no_writer_call(tmp_path, capsys, monkeypatch, cited):
+    """Defect class: a step that needs a picture reaches the paid writer without valid locked I- records (#13687 AC-02).
+
+    A step with ``needs: [image]`` that cites no I- record, or that cites one valid record and one whose
+    committed file is missing, must stop at preflight with an ``image`` gap and never call the writer.
+    """
+    tree = _build_synthetic_tree(tmp_path)
+    picture = tmp_path / "site/public/media/test/chair.png"
+    picture.parent.mkdir(parents=True)
+    picture.write_bytes(b"\x89PNG synthetic chair")
+    pack_data = yaml.safe_load(tree["pack"].read_text(encoding="utf-8"))
+    pack_data["images"] = [
+        {
+            "id": "I-001",
+            "file": "site/public/media/test/chair.png",
+            "sha256": hashlib.sha256(picture.read_bytes()).hexdigest(),
+            "source_url": "https://example.org/chair",
+            "author": "Synthetic Author",
+            "owner": "Synthetic Owner",
+            "license": "CC-BY-NC-SA-4.0",
+            "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+            "alt_en": "A wooden chair.",
+            "depicts": ["W-001"],
+            "adapted": False,
+        }
+    ]
+    missing = {**pack_data["images"][0], "id": "I-002", "file": "site/public/media/test/table.png"}
+    pack_data["images"].append(missing)
+    lock.write(tree["pack"], lock.yaml_bytes(pack_data))
+    plan_data = yaml.safe_load(tree["plan"].read_text(encoding="utf-8"))
+    step = plan_data["lessons"][0]["steps"][0]
+    step["needs"] = [*step["needs"], "image"]
+    step["evidence"] = cited
+    tree["plan"].write_text(yaml.safe_dump(plan_data, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    lesson_lock.write_lesson_lock("a1", "synthetic-mod", repo_root=tmp_path)
+
+    def writer_called(*args, **kwargs):
+        raise AssertionError("the writer was called despite an image gap")
+
+    monkeypatch.setattr("scripts.build.fresh.cli.dispatch_writer", writer_called)
+    code = main(["write", "a1", "synthetic-mod", "--lesson", "1", "--writer", "agy", "--repo-root", str(tmp_path)])
+
+    assert code == 1
+    assert "Preflight FAILED" in capsys.readouterr().err
+    gaps = yaml.safe_load((tree["state_dir"] / "synthetic-mod" / "lesson-1.gaps.yaml").read_text(encoding="utf-8"))["gaps"]
+    image_gaps = [gap for gap in gaps if gap["need"] == "image"]
+    assert len(image_gaps) == 1, gaps
+    assert ("I-002" in image_gaps[0]["detail"]) == bool(cited)
+    assert "I-001" not in image_gaps[0]["detail"]
+
+
 def test_cli_write_refuses_cited_pending_form_before_prompt_render(tmp_path, capsys):
     tree = _build_synthetic_tree(tmp_path)
     words_path = tree["words"]
