@@ -177,7 +177,8 @@ from typing import Any
 import yaml
 from jsonschema import Draft202012Validator
 
-from scripts.audit.check_no_internal_ids import DOCS_DIR, scan_text
+from scripts.audit.check_no_internal_ids import DOCS_DIR, INTERNAL_ID_PATTERNS, scan_text
+from scripts.build.fresh.learner_record_ids import RAW_RECORD_ID, component_props_from_jsx, find_raw_record_id
 from scripts.build.fresh.path_guard import checked_existing_path
 from scripts.curriculum import pedagogy_config as config
 from scripts.curriculum.evidence import lesson_lock, lock, publication
@@ -236,6 +237,7 @@ LESSON_LOCK_ENTRY_MISSING = "lesson_lock_entry_missing"
 LESSON_LOCK_MISMATCH = "lesson_lock_mismatch"
 IMMERSION_BAND_FAILED = "immersion_band_failed"
 STREAM_BLOCKED = "stream_blocked"
+_AUDIT_ID_KINDS = frozenset(spec.kind for spec in INTERNAL_ID_PATTERNS)
 
 
 class AssemblerError(Exception):
@@ -507,41 +509,6 @@ def render_unit_piece(text: str, replace_gloss: Any) -> str:
     provenance file is verified against).
     """
     return _GLOSS_INLINE_RE.sub(replace_gloss, _UK_MARKUP_RE.sub(r"\1", text))
-
-
-# A component prop as `_activity_to_mdx` emits it: `name={JSON.parse(`...`)}` (a JSON payload
-# escaped for a template literal by `_dump_safe_json`), `name={"..."}` (a `json.dumps` string)
-# or `name="..."` (an `_escape_jsx` string, whose only decoded entity is `&quot;`).
-_JSX_PROP_RE = re.compile(
-    r'([A-Za-z_][A-Za-z0-9_]*)=(?:\{JSON\.parse\(`((?:[^`\\]|\\.)*)`\)\}|\{("(?:[^"\\]|\\.)*")\}|"([^"]*)")',
-    re.DOTALL,
-)
-_TEMPLATE_ESCAPE_RE = re.compile(r"\\(.)", re.DOTALL)
-
-
-def component_props_from_jsx(jsx: str) -> dict[str, Any]:
-    """Read back the props of the component JSX one activity renders to.
-
-    This is the payload the page's React component receives: `_dump_safe_json` doubles
-    backslashes and escapes backticks and `${` for the template literal, which the JS engine
-    cooks back to the `json.dumps` text before `JSON.parse`; string props are `json.dumps`
-    strings or JSX attribute strings (`&quot;` decoded, no backslash escapes).
-    """
-    props: dict[str, Any] = {}
-    heading = re.match(r"^### ([^\n]+)\n", jsx)
-    if heading:
-        # Some legacy components display instructions in the surrounding heading.
-        # Read that exact page location rather than treating an absent prop as proof.
-        props["_heading"] = html.unescape(heading.group(1))
-    for match in _JSX_PROP_RE.finditer(jsx):
-        name, template, json_str, jsx_str = match.groups()
-        if template is not None:
-            props[name] = json.loads(_TEMPLATE_ESCAPE_RE.sub(r"\1", template))
-        elif json_str is not None:
-            props[name] = json.loads(json_str)
-        else:
-            props[name] = html.unescape(jsx_str)
-    return props
 
 
 # Where each unit block lives in the component props, per activity type: the prop holding the
@@ -857,6 +824,7 @@ class CheckResult:
     reason: str | None = None
     layer: str | None = None
     artifacts: dict[str, Any] = field(default_factory=dict)
+    code: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         result: dict[str, Any] = {"check": self.check, "passed": self.passed}
@@ -870,6 +838,8 @@ class CheckResult:
             result["reason"] = self.reason
         if self.layer is not None:
             result["layer"] = self.layer
+        if self.code is not None:
+            result["code"] = self.code
         return result
 
 
@@ -1975,9 +1945,13 @@ def check_5_assembly(
 
     for idx, u in enumerate(expanded_doc.get("units", [])):
         txt = u.get("text", "")
-        findings = scan_text(txt, DOCS_DIR / level / slug / f"{lesson_n}.mdx")
-        if findings:
-            finding = findings[0]
+        # Check 9 attributes IDs after the final renderer has exposed them to learners.
+        finding = next(
+            (item for item in scan_text(txt, DOCS_DIR / level / slug / f"{lesson_n}.mdx")
+             if item.kind not in _AUDIT_ID_KINDS),
+            None,
+        )
+        if finding is not None:
             return CheckResult(
                 check=5, passed=False, layer="writer",
                 step=u.get("step"), activity=u.get("activity"), token=finding.value,
@@ -3098,6 +3072,12 @@ def check_9_stress_and_render(
         re.search(r"\{\{(?:gloss|uk):", json.dumps(payload, ensure_ascii=False)) for payload in payloads
     ):
         return CheckResult(check=9, passed=False, reason="unexpanded_print_placeholder", layer="engine")
+
+    leak = find_raw_record_id(mdx_content, lesson=lesson_entry, draft=draft)
+    if leak is not None:
+        return CheckResult(
+            check=9, passed=False, reason=leak.reason, layer=leak.layer, token=leak.record_id, code=RAW_RECORD_ID
+        )
 
     # Provenance is verified against what the page receives. Every urok unit is read back at
     # its own location in the final MDX (the renderer's mapping carried through every

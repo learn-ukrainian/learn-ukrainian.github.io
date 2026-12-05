@@ -1824,6 +1824,7 @@ def run_lesson(
                 9,
                 rendered.reason or "stress_or_render_failed",
                 layer,
+                code=rendered.code,
                 step=rendered.step,
                 activity=rendered.activity,
                 token=rendered.token,
