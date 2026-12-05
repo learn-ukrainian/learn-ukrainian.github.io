@@ -177,7 +177,7 @@ def _site_mdx_path(level: str, slug: str) -> Path:
 def _fresh_lesson_checks(
     module_dir: Path, plan_path: Path, through_lesson: int | None = None, *, only_lesson: int | None = None,
 ) -> list[dict]:
-    """Require planned pages and four tabs in the selected lesson scope."""
+    """Require planned pages and expected tabs (4 for active lessons, 3 without Вправи for about lessons)."""
     from scripts.curriculum.validate.loader import PlanError, load_plan
 
     try:
@@ -185,11 +185,13 @@ def _fresh_lesson_checks(
         if not isinstance(lessons, list) or not lessons:
             raise ValueError("lessons must be a nonempty list")
         ids = []
+        lesson_by_id: dict[int, dict] = {}
         for lesson in lessons:
             n = lesson.get("n") if isinstance(lesson, dict) else None
             if type(n) is not int or n < 1 or n in ids:
                 raise ValueError("lesson n must be a unique positive integer")
             ids.append(n)
+            lesson_by_id[n] = lesson
     except (OSError, PlanError, ValueError) as exc:
         return [{"step": "fresh_lessons", "passed": False, "reason": "invalid_lesson_plan", "detail": str(exc)}]
 
@@ -257,17 +259,36 @@ def _fresh_lesson_checks(
             for tabs in re.findall(r"<Tabs\b[^>]*>(.*?)</Tabs>", text, flags=re.S)
             for match in re.finditer(r"<TabItem\s+label=([\"'])(.*?)\1\s*>.*?</TabItem>", tabs, flags=re.S)
         }
-        missing_tabs = [name for name, variants in labels.items() if not variants.intersection(tab_labels)]
+        is_about = lesson_by_id[n].get("kind") == "about"
+        required_labels = (
+            {k: v for k, v in labels.items() if k != "Вправи"} if is_about else labels
+        )
+        missing_tabs = [name for name, variants in required_labels.items() if not variants.intersection(tab_labels)]
+        unexpected_activity_tab = is_about and bool(labels["Вправи"].intersection(tab_labels))
+        if missing_tabs:
+            passed = False
+            reason = "missing_lesson_tabs"
+            detail = f"lesson {n}: missing tabs {', '.join(missing_tabs)}"
+        elif unexpected_activity_tab:
+            passed = False
+            reason = "unexpected_activity_tab"
+            detail = f"lesson {n}: about lesson must not render a Вправи/Activities tab"
+        else:
+            passed = True
+            reason = "lesson_tabs_present"
+            detail = (
+                f"lesson {n}: all three about-lesson tabs present (no Вправи tab)"
+                if is_about
+                else f"lesson {n}: all four tabs present"
+            )
         steps.append(
             {
                 "step": f"fresh_tabs.{n}",
-                "passed": not missing_tabs,
-                "reason": "missing_lesson_tabs" if missing_tabs else "lesson_tabs_present",
+                "passed": passed,
+                "reason": reason,
                 "lesson_id": n,
                 "missing_tabs": missing_tabs,
-                "detail": f"lesson {n}: missing tabs {', '.join(missing_tabs)}"
-                if missing_tabs
-                else f"lesson {n}: all four tabs present",
+                "detail": detail,
             }
         )
     return steps

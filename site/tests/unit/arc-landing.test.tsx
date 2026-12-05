@@ -193,6 +193,24 @@ describe('ArcModule', () => {
     expect(screen.getByText('30 core words')).toBeTruthy();
     expect(screen.getByText('30 базових слів')).toBeTruthy();
   });
+
+  it('renders overview_en as module introduction when present and omits it when absent (defect class: arc_module_overview_en_omitted)', () => {
+    const overview =
+      'This module explains why Ukrainian sounds match its spelling.\n\nIt prepares learners for reading real words.';
+    const { container, rerender } = render(
+      <ArcModule level="a1" position={position({ overview_en: overview })} />,
+    );
+    const section = container.querySelector('[data-arc-overview]');
+    expect(section).toBeTruthy();
+    expect(section?.getAttribute('lang')).toBe('en');
+    const paragraphs = section?.querySelectorAll('p') ?? [];
+    expect(paragraphs).toHaveLength(2);
+    expect(paragraphs[0]?.textContent).toBe('This module explains why Ukrainian sounds match its spelling.');
+    expect(paragraphs[1]?.textContent).toBe('It prepares learners for reading real words.');
+
+    rerender(<ArcModule level="a1" position={position({ overview_en: null })} />);
+    expect(container.querySelector('[data-arc-overview]')).toBeNull();
+  });
 });
 
 describe('lesson links', () => {

@@ -54,6 +54,16 @@ def test_provisional_pack_still_fails_every_other_rule(env: Env) -> None:
     env.plan_path.write_bytes(yaml.safe_dump(plan, allow_unicode=True, sort_keys=False).encode("utf-8"))
     report = validate_plan(LEVEL, SLUG, plan_path=env.plan_path, provisional_pack=True)
     assert {outcome.code for outcome in report.failures} == {codes.UNKNOWN_PACK_ID}
+    # missing overview_en is required on new A1 Contract 1 provisional submissions
+    no_overview = yaml.safe_load(env.plan_path.read_bytes())
+    no_overview.pop("overview_en", None)
+    no_overview["lessons"][0]["steps"][0]["evidence"].remove("T-404")
+    missing_overview = validate_plan(
+        LEVEL, SLUG, plan_path=env.plan_path,
+        plan_bytes=yaml.safe_dump(no_overview, allow_unicode=True, sort_keys=False).encode("utf-8"),
+        provisional_pack=True,
+    )
+    assert {outcome.code for outcome in missing_overview.failures} == {codes.OVERVIEW_EN_MISSING}
     # a pack whose bytes disagree with its own lock is not excused by the provisional mode
     env.pack_path.write_bytes(env.pack_path.read_bytes() + b"# edited\n")
     stale = validate_plan(LEVEL, SLUG, plan_path=env.plan_path, provisional_pack=True)
@@ -164,8 +174,15 @@ def produced_provisional_codes(root: Path) -> set[str]:
     """The codes the provisional mode produces, for the every-code-is-produced registry test."""
     env = build_env(root)
     green = validate_plan(LEVEL, SLUG, plan_path=env.plan_path, provisional_pack=True).codes()
+    no_overview = yaml.safe_load(env.plan_path.read_bytes())
+    no_overview.pop("overview_en", None)
+    overview_codes = validate_plan(
+        LEVEL, SLUG, plan_path=env.plan_path,
+        plan_bytes=yaml.safe_dump(no_overview, allow_unicode=True, sort_keys=False).encode("utf-8"),
+        provisional_pack=True,
+    ).codes()
     _unrepresentable_a1_choices(env)
-    return green | validate_plan(LEVEL, SLUG, plan_path=env.plan_path, provisional_pack=True).codes()
+    return green | overview_codes | validate_plan(LEVEL, SLUG, plan_path=env.plan_path, provisional_pack=True).codes()
 
 
 def _unrepresentable_a1_choices(env: Env) -> None:

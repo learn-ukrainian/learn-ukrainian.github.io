@@ -68,6 +68,7 @@ UNKNOWN_WORD_ID = "unknown_word_id"
 
 # --- rule 6 (steps and activities) -----------------------------------------
 TEACH_STEP_WITHOUT_PRACTICE = "teach_step_without_practice"
+ABOUT_LESSON_HAS_ACTIVITIES = "about_lesson_has_activities"
 UNKNOWN_ACTIVITY_ID = "unknown_activity_id"
 DUPLICATE_ACTIVITY_ID = "duplicate_activity_id"
 DUPLICATE_STEP_ID = "duplicate_step_id"
@@ -231,6 +232,7 @@ OPTIONS_FORBIDDEN = "options_forbidden"
 A1_CHOICE_UNREPRESENTABLE = "a1_choice_unrepresentable"
 A1_CHOICE_UNDECLARED = "a1_choice_undeclared"
 A1_CHOICE_CHECKED = "a1_choice_checked"
+OVERVIEW_EN_MISSING = "overview_en_missing"
 LEARNER_READ_REF_NOT_PRINTABLE = "learner_read_ref_not_printable"
 LEARNER_READ_WORD_NOT_IN_PRINT = "learner_read_word_not_in_print"
 
@@ -284,8 +286,8 @@ DESCRIPTIONS = {
     LESSON_N_NOT_CONTIGUOUS: "failure (rule 1): lesson n values are not 1..N contiguous",
     CLOSING_SHAPE_INVALID: "failure (rule 1): the module closes in neither allowed shape (recap lesson, or teach + closes_with_recap)",
     CLOSES_WITH_RECAP_NOT_LAST: "failure (rule 1): closes_with_recap appears on a lesson that is not the last",
-    TEACH_STEP_OUTSIDE_TEACH_LESSON: "failure (§2a): a teach step exists outside a teach lesson",
-    NON_TEACH_LESSON_INTRODUCES: "failure (§2a): a practice/recap/checkpoint lesson has a non-empty phonetics, grammar or vocabulary.core",
+    TEACH_STEP_OUTSIDE_TEACH_LESSON: "failure (§2a): a teach step exists outside a teach or about lesson",
+    NON_TEACH_LESSON_INTRODUCES: "failure (§2a): a practice/recap/checkpoint/about lesson has a non-empty phonetics, grammar or vocabulary.core",
     CHECKPOINT_STEP_KIND: "failure (§2a): a checkpoint lesson has a step that is not practice",
     INTRODUCES_ON_NON_TEACH_STEP: "failure (§2a): a practice or recap step carries a non-empty introduces",
     INTRODUCED_TWICE: "failure (§2a): an item is introduced by two steps of the same lesson",
@@ -297,6 +299,7 @@ DESCRIPTIONS = {
     UNKNOWN_PACK_ID: "failure (rule 3): an evidence/model/error_refs id does not exist in the module pack",
     UNKNOWN_WORD_ID: "failure (rule 3): a W-… id does not exist in the level word store",
     TEACH_STEP_WITHOUT_PRACTICE: "failure (rule 6): a teach step lists no practice activity",
+    ABOUT_LESSON_HAS_ACTIVITIES: "failure (rule 6): an about lesson carries activities, consolidation, practice.patterns or step practice entries",
     UNKNOWN_ACTIVITY_ID: "failure (rule 6): a referenced activity id is not defined in the lesson",
     DUPLICATE_ACTIVITY_ID: "failure (rule 6): an activity id appears twice in the same lesson",
     DUPLICATE_STEP_ID: "failure (rule 6): a step id appears twice in the same lesson",
@@ -319,7 +322,7 @@ DESCRIPTIONS = {
     TRUE_FALSE_NOT_POST_TEXT: "failure (R-19): a true-false activity is outside the practice of a text-hosting step and outside consolidation of a lesson that has one",
     TRUE_FALSE_OVER_TEXT_COUNT: "failure (R-19): true-false activities in practice and consolidation together outnumber the lesson's text-hosting steps",
     TRUE_FALSE_RUN: "failure (R-19): two true-false activities are adjacent in consolidation",
-    WORKBOOK_ACTIVITY_MISSING: "failure (issue #8889 r5 §A1): a non-recap lesson has no placement: workbook activity",
+    WORKBOOK_ACTIVITY_MISSING: "failure (issue #8889 r5 §A1): a non-recap, non-about lesson has no placement: workbook activity",
     PLACEMENT_TABLE_UNAVAILABLE: "failure (issue #8889 r5 §B2): scripts/curriculum/validate/placement_table.yaml is missing or malformed",
     ACTIVITY_PLACEMENT_FORBIDDEN: "failure (issue #8889 r5 §B2): an activity's type is forbidden at this level by the generated placement table",
     ACTIVITY_PLACEMENT_NOT_ALLOWED: "failure (issue #8889 r5 §B2): an activity's placement (inline/workbook) is not the one the placement table allows for its type at this level",
@@ -421,6 +424,7 @@ DESCRIPTIONS = {
     A1_CHOICE_UNREPRESENTABLE: "failure: an A1 choice declaration does not admit a playable item from its records",
     A1_CHOICE_UNDECLARED: "failure on new provisional plans, not_checked on older promoted plans: choice item declarations are missing",
     A1_CHOICE_CHECKED: "note: a declared A1 choice item has an admitted kind and the required sources",
+    OVERVIEW_EN_MISSING: "failure on new A1 provisional plans, not_checked on older promoted plans: learner-facing overview_en is missing or blank",
     LEARNER_READ_REF_NOT_PRINTABLE: "failure (C21): learner_reads references a record without printable pack text",
     LEARNER_READ_WORD_NOT_IN_PRINT: "failure (C21): a learner_reads selection does not occur in the record's exact print",
 }

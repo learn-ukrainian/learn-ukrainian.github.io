@@ -16,6 +16,21 @@
   margin: 0;
 }
 
+.overview {
+  margin: 0 0 1.5rem 0;
+  max-width: 65ch;
+  line-height: 1.65;
+  color: var(--sl-color-text);
+}
+
+.overview p {
+  margin: 0 0 0.75rem 0;
+}
+
+.overview p:last-child {
+  margin-bottom: 0;
+}
+
 .previous {
   display: inline-block;
   margin-top: 0.6rem;

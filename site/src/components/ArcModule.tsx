@@ -20,6 +20,7 @@ export function ArcScopeCount({ kind, count }: { kind: ArcScopeKind; count: numb
 
 export default function ArcModule({ level, position }: ArcModuleProps): ReactNode {
   const { scope } = position;
+  const overview = position.overview_en?.trim() || null;
   return (
     <div className={layout.container} data-arc-module={position.slug}>
       <header className={styles.header}>
@@ -36,6 +37,14 @@ export default function ArcModule({ level, position }: ArcModuleProps): ReactNod
           {position.is_checkpoint && <span className={styles.checkpoint}><ChromeText k="arc.checkpoint" /></span>}
         </p>
       </header>
+
+      {overview && (
+        <section className={styles.overview} data-arc-overview lang="en">
+          {overview.split(/\n\s*\n/).map((paragraph, index) => (
+            <p key={index}>{paragraph.trim()}</p>
+          ))}
+        </section>
+      )}
 
       {scope && (
         <ul className={styles.scope}>

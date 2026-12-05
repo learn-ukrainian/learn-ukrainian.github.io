@@ -153,6 +153,8 @@ def check_choice_plans(
         else {}
     )
     for lesson in plan["lessons"]:
+        if lesson["kind"] == "about":
+            continue
         n = lesson["n"]
         records = (
             ChoiceRecords(lesson, evidence, {"words": store.choice_records}, repo_root=repo_root)

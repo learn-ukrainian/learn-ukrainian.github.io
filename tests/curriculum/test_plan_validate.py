@@ -408,6 +408,10 @@ def build_base() -> tuple[dict, dict, dict]:
     plan, pack, words = build_legacy_base()
     if plan["level"] != "a1":
         return plan, pack, words
+    plan["overview_en"] = (
+        "This module introduces the first fixture letters and core vocabulary "
+        "so learners can read simple words before moving on."
+    )
     first, recap = plan["lessons"]
     first_quiz, error_correction, dialogue_quiz = first["activities"]
     _declare_teach_choices(first["steps"][0], [first_quiz])
@@ -1198,7 +1202,59 @@ def test_code_registry_matches_produced_codes(tmp_path: Path) -> None:
     from tests.curriculum.test_plan_validate_review_of_record import produced_review_of_record_codes
 
     produced |= produced_review_of_record_codes(tmp_path / "review-of-record")
+    produced |= _produced_about_codes(tmp_path / "about")
     assert produced == set(codes.DESCRIPTIONS)
+
+
+def _about_plan(*, with_activity: bool = False) -> tuple[dict, dict, dict]:
+    """Build an all-about module fixture, optionally violating the zero-activity rule."""
+    plan, pack, words = build_legacy_base()
+    lesson: dict = {
+        "n": 1,
+        "slug": "about-ukrainian",
+        "title": "About Ukrainian",
+        "kind": "about",
+        "job": "Understand how the Ukrainian language works before reading.",
+        "rationale": "Orientation prose with no exercises.",
+        "inventory": {"grammar": [], "vocabulary": {"core": [], "incidental": [], "recycled": []}},
+        "steps": [
+            {
+                "id": "s1",
+                "kind": "teach",
+                "teach": "Explain the Cyrillic alphabet overview.",
+                "introduces": {"letters": [], "grammar": [], "vocabulary": []},
+                "uses": {"grammar": [], "vocabulary": []},
+                "evidence": ["T-001"],
+            }
+        ],
+    }
+    if with_activity:
+        lesson["steps"][0]["practice"] = ["a1"]
+        lesson["activities"] = [
+            {"id": "a1", "type": "quiz", "placement": "inline", "focus": "Disallowed quiz."}
+        ]
+        lesson["consolidation"] = ["a1"]
+        lesson["practice"] = {"vocabulary": "core", "stress": [], "patterns": ["a1"]}
+    plan["lessons"] = [lesson]
+    return plan, pack, words
+
+
+def _produced_about_codes(root: Path) -> set[str]:
+    world = write_world(root, *_about_plan(with_activity=True))
+    return validate_plan(LEVEL, SLUG, plan_path=world.plan_path).codes()
+
+
+def test_about_lesson_rejects_activities_defect_class(tmp_path: Path) -> None:
+    """Defect class: about_lesson_has_activities — an about lesson accepts teach steps with no activities and rejects any activity declaration."""
+    clean_world = write_world(tmp_path / "clean", *_about_plan(with_activity=False))
+    clean_report = validate_plan(LEVEL, SLUG, plan_path=clean_world.plan_path)
+    assert clean_report.ok, clean_report.render_text()
+
+    dirty_world = write_world(tmp_path / "dirty", *_about_plan(with_activity=True))
+    dirty_report = validate_plan(LEVEL, SLUG, plan_path=dirty_world.plan_path)
+    assert not dirty_report.ok
+    assert {o.code for o in dirty_report.failures} == {codes.ABOUT_LESSON_HAS_ACTIVITIES}, dirty_report.render_text()
+    assert len(dirty_report.failures) == 4  # activities, consolidation, practice.patterns, step.practice
 
 
 def test_cli_json_output(tmp_path: Path, capsys: pytest.CaptureFixture) -> None:

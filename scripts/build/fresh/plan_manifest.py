@@ -175,23 +175,48 @@ def sha256_bytes(data: bytes) -> str:
 #: scripts/curriculum/validate/placement_table.yaml (issue #8889 r5 §B2).
 _CODE_ROOTS = ("schemas", "scripts")
 _PLAN_SCHEMA_REL = "schemas/module-plan-v2.schema.json"
-# Receipt-proven A1 promotions from before revision 2 can retain these pins.
-# The generated records changed only documentation digests. Both ends are
-# pinned so a later input change still makes a review stale.
-_A1_CHOICE_REVISION_PINS = {
+_PRE_A1_CHOICE_SCHEMA_SHA = "112982f5ff3a7477596a52dce0003e3c7cf9579c98a41eca068a31f6087776e2"
+# Receipt-proven A1 promotions from before revision 2 (#13715) or before the
+# about-lesson / overview_en plan revision can retain these exact pins.
+# The generated decision records changed only documentation digests. Both ends
+# of every transition are pinned so any later input change still stales reviews.
+_A1_CHOICE_REVISION_PINS: dict[str, tuple[str, str] | tuple[tuple[str, str], ...]] = {
     _PLAN_SCHEMA_REL: (
-        "112982f5ff3a7477596a52dce0003e3c7cf9579c98a41eca068a31f6087776e2",
-        "c6fe7a400a722b8e0d2b2377bf6c7d230ed9605b78088bcc9e472dc0f014cfca",
+        (
+            _PRE_A1_CHOICE_SCHEMA_SHA,
+            "3eb298e345e5509f9c2dedbd4e528492ad82dfbb4c52f093846cde26663dba4f",
+        ),
+        (
+            "c6fe7a400a722b8e0d2b2377bf6c7d230ed9605b78088bcc9e472dc0f014cfca",
+            "3eb298e345e5509f9c2dedbd4e528492ad82dfbb4c52f093846cde26663dba4f",
+        ),
     ),
     "scripts/curriculum/validate/placement_table.yaml": (
         "b3268a3feae54e4a91f28d5a0858989f291ed3280412345ef07f031075543234",
         "3185bb890d208738677271dbaf3e09e48748329e73d66fbf74995407d50d9c1f",
     ),
     f"{TREE}/lesson-plans/a1/_decisions.yaml": (
-        "618cd9691f054944a128b21a18cdd259f718439366eb6372a67821bed3a111fc",
-        "fc9fe088811ce431e27244876f20ec3dfd8d61e9affa18c6d0544b5911147456",
+        (
+            "618cd9691f054944a128b21a18cdd259f718439366eb6372a67821bed3a111fc",
+            "75696f8c8726045b88f208edcc414497d98601255b1fb65a31039b0c385d4998",
+        ),
+        (
+            "fc9fe088811ce431e27244876f20ec3dfd8d61e9affa18c6d0544b5911147456",
+            "75696f8c8726045b88f208edcc414497d98601255b1fb65a31039b0c385d4998",
+        ),
     ),
 }
+
+
+def _matches_a1_revision_pin(path: str, recorded: str, actual: str | None) -> bool:
+    if actual is None:
+        return False
+    entry = _A1_CHOICE_REVISION_PINS.get(path)
+    if entry is None:
+        return False
+    if len(entry) == 2 and isinstance(entry[0], str):
+        return entry == (recorded, actual)
+    return (recorded, actual) in entry
 #: C29 reads this data from the installed repository, like code inputs, even
 #: when validating a separate curriculum tree. Other registry data stays local
 #: to that tree; do not broaden this exception to the registry directory.
@@ -369,7 +394,7 @@ def validate_report_problems(
         actual = current_sha(root, path)
         if actual == recorded:
             continue
-        if level == "a1" and plan_transition and _A1_CHOICE_REVISION_PINS.get(path) == (recorded, actual):
+        if level == "a1" and plan_transition and _matches_a1_revision_pin(path, recorded, actual):
             continue
         other = _other_plan(path, plan_rel)
         if other is None:
@@ -413,7 +438,7 @@ def _report_outcome(
         legacy_choices = (
             level == "a1"
             and promoted
-            and recorded_inputs.get(_PLAN_SCHEMA_REL) == _A1_CHOICE_REVISION_PINS[_PLAN_SCHEMA_REL][0]
+            and recorded_inputs.get(_PLAN_SCHEMA_REL) == _PRE_A1_CHOICE_SCHEMA_SHA
         )
         for path, digest in sorted(recorded_inputs.items()):
             relative = Path(path)
@@ -434,7 +459,7 @@ def _report_outcome(
             actual = sha256_bytes(data)
             if actual == digest:
                 continue
-            if legacy_choices and _A1_CHOICE_REVISION_PINS.get(path) == (digest, actual):
+            if level == "a1" and promoted and _matches_a1_revision_pin(path, digest, actual):
                 continue
             prior = _other_plan(path, plan_rel)
             why = ""
@@ -1093,7 +1118,7 @@ def plan_review_freshness(root: Path, manifest: dict, manifest_sha: str) -> Fres
         if actual is None:
             stale.setdefault(entry["path"], "missing")
         elif actual != entry["sha256"] and not (
-            level == "a1" and promoted and _A1_CHOICE_REVISION_PINS.get(entry["path"]) == (entry["sha256"], actual)
+            level == "a1" and promoted and _matches_a1_revision_pin(entry["path"], entry["sha256"], actual)
         ):
             stale.setdefault(entry["path"], "changed since the manifest")
 

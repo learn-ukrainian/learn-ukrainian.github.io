@@ -8,6 +8,7 @@
       "title_uk": "Українська мова",
       "title_en": "Introduction to Ukrainian",
       "job": "Orient yourself in English: language identity, brief history, where spoken, alphabet overview, study method and outcomes",
+      "overview_en": null,
       "skills": [],
       "is_checkpoint": false,
       "est_lessons": 2,
@@ -36,6 +37,7 @@
       "title_uk": "Ukrainian sounds and first greetings",
       "title_en": "Sounds, letters and hello",
       "job": "Greet and take a first spoken turn; connect useful words with letters and supported writing",
+      "overview_en": null,
       "skills": [
         "Li",
         "S",
@@ -76,6 +78,7 @@
       "title_uk": "Мене звати...",
       "title_en": "Who am I?",
       "job": "Introduce yourself and ask identity; common professions and two fixed origin replies (§13)",
+      "overview_en": null,
       "skills": [
         "Li",
         "S",
@@ -114,6 +117,7 @@
       "title_uk": "родина",
       "title_en": "My family",
       "job": "Introduce people in a chosen family photo or equivalent using supported possessive phrases",
+      "overview_en": null,
       "skills": [
         "Li",
         "S",
@@ -152,6 +156,7 @@
       "title_uk": "Алфавіт",
       "title_en": "Reading Ukrainian",
       "job": "Complete the alphabet through useful labels and short exchanges; decode unfamiliar combinations of taught letters",
+      "overview_en": null,
       "skills": [
         "Li",
         "S",
@@ -193,6 +198,7 @@
       "title_uk": "Дуже приємно!",
       "title_en": "First conversations",
       "job": "Sustain a scaffolded 4-6-turn conversation with greetings, Добраніч, personal data, family and belongings; practise stressed/unstressed [е], [и] and recognise the pitch movement of a recorded formal question",
+      "overview_en": null,
       "skills": [
         "Li",
         "S",
@@ -230,6 +236,7 @@
       "title_uk": "First contact checkpoint",
       "title_en": "Checkpoint: first contact",
       "job": "Complete an integrated first-contact task with previously introduced language",
+      "overview_en": null,
       "skills": [
         "Li",
         "S",
@@ -261,6 +268,7 @@
       "title_uk": "Рід іменників",
       "title_en": "Things have gender",
       "job": "Identify familiar belongings using noun gender and the complete singular possessive set, including наш, ваш, їхній",
+      "overview_en": null,
       "skills": [
         "Li",
         "S",
@@ -299,6 +307,7 @@
       "title_uk": null,
       "title_en": "What is it like?",
       "job": "Describe and identify familiar objects using nominative adjective agreement",
+      "overview_en": null,
       "skills": [
         "Li",
         "S",
@@ -322,6 +331,7 @@
       "title_uk": null,
       "title_en": "Colours",
       "job": "Use colours and agreeing hard/soft-group nominative descriptions of objects and appearance",
+      "overview_en": null,
       "skills": [
         "Li",
         "S",
@@ -345,6 +355,7 @@
       "title_uk": null,
       "title_en": "How many?",
       "job": "Understand and say fixed number phrases for prices, age, phone numbers",
+      "overview_en": null,
       "skills": [
         "Li"
       ],
@@ -365,6 +376,7 @@
       "title_uk": null,
       "title_en": "This and that",
       "job": "Point at things: цей / той in three genders",
+      "overview_en": null,
       "skills": [],
       "is_checkpoint": false,
       "est_lessons": 2,
@@ -383,6 +395,7 @@
       "title_uk": null,
       "title_en": "Many things",
       "job": "Go from one to many: nominative nouns with vowel alternation, agreeing adjectives, possessives and demonstratives",
+      "overview_en": null,
       "skills": [],
       "is_checkpoint": false,
       "est_lessons": 3,
@@ -401,6 +414,7 @@
       "title_uk": null,
       "title_en": "Checkpoint: my world",
       "job": "Self-check: describe, count, point",
+      "overview_en": null,
       "skills": [
         "R"
       ],
@@ -421,6 +435,7 @@
       "title_uk": null,
       "title_en": "What I like",
       "job": "Say what you like doing: infinitive, люблю + infinitive and direct object (люблю Україну)",
+      "overview_en": null,
       "skills": [],
       "is_checkpoint": false,
       "est_lessons": 3,
@@ -439,6 +454,7 @@
       "title_uk": null,
       "title_en": "Verbs, group one",
       "job": "Conjugate читати, працювати, жити, знати, іти, їхати in the present; transitive direct object with читати",
+      "overview_en": null,
       "skills": [],
       "is_checkpoint": false,
       "est_lessons": 3,
@@ -457,6 +473,7 @@
       "title_uk": null,
       "title_en": "Verbs, group two",
       "job": "Conjugate сидіти and дивитися in the present, including the reflexive paradigm; distinguish the two conjugations",
+      "overview_en": null,
       "skills": [],
       "is_checkpoint": false,
       "est_lessons": 3,
@@ -475,6 +492,7 @@
       "title_uk": null,
       "title_en": "I want, I can",
       "job": "Say what you want, can and must do using modal plus infinitive; conjugate могти in the present",
+      "overview_en": null,
       "skills": [],
       "is_checkpoint": false,
       "est_lessons": 3,
@@ -493,6 +511,7 @@
       "title_uk": null,
       "title_en": "Questions",
       "job": "Ask and answer simple questions; negate",
+      "overview_en": null,
       "skills": [
         "Li"
       ],
@@ -513,6 +532,7 @@
       "title_uk": null,
       "title_en": "My morning",
       "job": "Describe a morning routine with reflexive verbs; divide written words at line breaks using syllables from position 3",
+      "overview_en": null,
       "skills": [
         "W"
       ],
@@ -533,6 +553,7 @@
       "title_uk": null,
       "title_en": "Checkpoint: actions",
       "job": "Self-check: say what you do, want, ask",
+      "overview_en": null,
       "skills": [
         "R"
       ],
@@ -553,6 +574,7 @@
       "title_uk": null,
       "title_en": "What time is it?",
       "job": "Master systematic cardinal numerals (0–1000) and tell the time using ordinal forms in all three genders; reuse date phrases at 23",
+      "overview_en": null,
       "skills": [
         "Li",
         "R"
@@ -574,6 +596,7 @@
       "title_uk": null,
       "title_en": "Days and months",
       "job": "Use days, months, seasons and dates in set phrases",
+      "overview_en": null,
       "skills": [
         "R"
       ],
@@ -594,6 +617,7 @@
       "title_uk": null,
       "title_en": "Weather and nature",
       "job": "Talk about weather, plants, pets and landscape",
+      "overview_en": null,
       "skills": [
         "Li",
         "S",
@@ -616,6 +640,7 @@
       "title_uk": null,
       "title_en": "My day",
       "job": "Tell your day in order, including a work day, a day off, lunch break, and the start and end of work",
+      "overview_en": null,
       "skills": [
         "Li",
         "S",
@@ -639,6 +664,7 @@
       "title_uk": null,
       "title_en": "Free time",
       "job": "Talk about hobbies, sports and leisure venues; invite someone",
+      "overview_en": null,
       "skills": [
         "R",
         "W"
@@ -660,6 +686,7 @@
       "title_uk": null,
       "title_en": "Checkpoint: time and nature",
       "job": "Self-check: time, week plan, weather",
+      "overview_en": null,
       "skills": [
         "R"
       ],
@@ -680,6 +707,7 @@
       "title_uk": null,
       "title_en": "Euphony",
       "job": "Choose у / в, і / й, з / із / зі",
+      "overview_en": null,
       "skills": [],
       "is_checkpoint": false,
       "est_lessons": 2,
@@ -698,6 +726,7 @@
       "title_uk": null,
       "title_en": "Where is it?",
       "job": "Express destination and direction: accusative case with в, у, на and agreeing hard/soft-group adjectives in all three genders",
+      "overview_en": null,
       "skills": [],
       "is_checkpoint": false,
       "est_lessons": 4,
@@ -716,6 +745,7 @@
       "title_uk": null,
       "title_en": "My city",
       "job": "Name city institutions, worship buildings, public facilities and streets; directional motion and destinations in the city",
+      "overview_en": null,
       "skills": [
         "Li",
         "S",
@@ -739,6 +769,7 @@
       "title_uk": null,
       "title_en": "Where to?",
       "job": "Say where you are going: motion verbs (іти, їхати) with в, у, на and accusative direction",
+      "overview_en": null,
       "skills": [],
       "is_checkpoint": false,
       "est_lessons": 3,
@@ -757,6 +788,7 @@
       "title_uk": null,
       "title_en": "Transport",
       "job": "Get around: travel hubs including автовокзал, public transport and taxi; іти, їхати in basic phrases",
+      "overview_en": null,
       "skills": [
         "Li",
         "S",
@@ -780,6 +812,7 @@
       "title_uk": null,
       "title_en": "Around the city",
       "job": "Ask for and follow directions",
+      "overview_en": null,
       "skills": [
         "Li"
       ],
@@ -800,6 +833,7 @@
       "title_uk": null,
       "title_en": "Where from?",
       "job": "Say where you and things are from; parts of the world (continents); at the border",
+      "overview_en": null,
       "skills": [
         "W"
       ],
@@ -820,6 +854,7 @@
       "title_uk": null,
       "title_en": "Checkpoint: places",
       "job": "Self-check: find your way",
+      "overview_en": null,
       "skills": [
         "R"
       ],
@@ -840,6 +875,7 @@
       "title_uk": null,
       "title_en": "Food and drink",
       "job": "Name food and drink; say what Ukrainians eat",
+      "overview_en": null,
       "skills": [
         "R"
       ],
@@ -860,6 +896,7 @@
       "title_uk": null,
       "title_en": "I eat, I drink",
       "job": "Say what you eat and drink: food and beverage choices, ordering language, and transitive direct objects",
+      "overview_en": null,
       "skills": [],
       "is_checkpoint": false,
       "est_lessons": 3,
@@ -878,6 +915,7 @@
       "title_uk": null,
       "title_en": "At the café",
       "job": "Order and pay in a café; locative case of place with в, у, на in dining environments (у кафе, в ресторані)",
+      "overview_en": null,
       "skills": [
         "Li",
         "S",
@@ -901,6 +939,7 @@
       "title_uk": null,
       "title_en": "Shopping",
       "job": "Ask prices and buy food, toiletries including шампунь, and stationery; locative of place in shops and markets (у магазині, на базарі)",
+      "overview_en": null,
       "skills": [
         "Li",
         "S",
@@ -924,6 +963,7 @@
       "title_uk": null,
       "title_en": "People around me",
       "job": "Talk about people you see and know: accusative animate nouns and personal pronouns (мене, тебе, нас, вас); locative of place in personal settings (на роботі, у парку) and agreeing adjectives; про + accusative",
+      "overview_en": null,
       "skills": [],
       "is_checkpoint": false,
       "est_lessons": 3,
@@ -942,6 +982,7 @@
       "title_uk": null,
       "title_en": "Checkpoint: food and shopping",
       "job": "Self-check: order and buy",
+      "overview_en": null,
       "skills": [
         "R"
       ],
@@ -962,6 +1003,7 @@
       "title_uk": null,
       "title_en": "Hey, friend!",
       "job": "Address people by name: vocative",
+      "overview_en": null,
       "skills": [],
       "is_checkpoint": false,
       "est_lessons": 2,
@@ -980,6 +1022,7 @@
       "title_uk": null,
       "title_en": "Please do this",
       "job": "Ask someone to do something and prohibit an action; all Standard imperative pairs, second person singular and plural",
+      "overview_en": null,
       "skills": [
         "Li",
         "S",
@@ -1003,6 +1046,7 @@
       "title_uk": null,
       "title_en": "Linking ideas",
       "job": "Join ideas: і, а, але, бо, тому що",
+      "overview_en": null,
       "skills": [
         "W"
       ],
@@ -1023,6 +1067,7 @@
       "title_uk": null,
       "title_en": "When and where",
       "job": "Build first complex sentences with що, де, коли — talking about your home: housing, rooms, furniture, what is where",
+      "overview_en": null,
       "skills": [
         "R",
         "W"
@@ -1044,6 +1089,7 @@
       "title_uk": null,
       "title_en": "Holidays",
       "job": "Greet people on holidays; state and religious holidays, birthdays, weddings and gifts",
+      "overview_en": null,
       "skills": [
         "Li",
         "S",
@@ -1067,6 +1113,7 @@
       "title_uk": null,
       "title_en": "Checkpoint: communication",
       "job": "Self-check: address, ask, connect",
+      "overview_en": null,
       "skills": [
         "R",
         "W"
@@ -1088,6 +1135,7 @@
       "title_uk": null,
       "title_en": "What happened?",
       "job": "Say what happened using past forms, including reflexive verbs and бути",
+      "overview_en": null,
       "skills": [],
       "is_checkpoint": false,
       "est_lessons": 4,
@@ -1106,6 +1154,7 @@
       "title_uk": null,
       "title_en": "Yesterday",
       "job": "Tell yesterday as a connected story",
+      "overview_en": null,
       "skills": [
         "W"
       ],
@@ -1126,6 +1175,7 @@
       "title_uk": null,
       "title_en": "What will happen?",
       "job": "Say what will happen using all future forms of бути and the compound imperfective future",
+      "overview_en": null,
       "skills": [],
       "is_checkpoint": false,
       "est_lessons": 3,
@@ -1144,6 +1194,7 @@
       "title_uk": null,
       "title_en": "My plans",
       "job": "Make plans and arrange to meet using selected perfective futures зможу, скажете, прочитають; recycle at 52",
+      "overview_en": null,
       "skills": [
         "W"
       ],
@@ -1164,6 +1215,7 @@
       "title_uk": null,
       "title_en": "My story",
       "job": "Tell your life in three tenses and complete a personal profile, including gender, date/place of birth and education",
+      "overview_en": null,
       "skills": [
         "R",
         "W",
@@ -1186,6 +1238,7 @@
       "title_uk": null,
       "title_en": "Health",
       "job": "Say what hurts, including injury and high temperature; at the pharmacy and doctor",
+      "overview_en": null,
       "skills": [
         "Li",
         "S",
@@ -1209,6 +1262,7 @@
       "title_uk": null,
       "title_en": "Emergencies",
       "job": "Get help in an emergency",
+      "overview_en": null,
       "skills": [
         "Li",
         "S",
@@ -1232,6 +1286,7 @@
       "title_uk": null,
       "title_en": "A1 finale",
       "job": "Spend one full day in a Ukrainian city: integrated reuse of all taught Standard A1 intentions, themes and speech skills; no new language",
+      "overview_en": null,
       "skills": [
         "W",
         "Li",

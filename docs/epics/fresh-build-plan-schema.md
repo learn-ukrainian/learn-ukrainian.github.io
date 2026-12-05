@@ -79,6 +79,11 @@ and reviewed badges require `plan_review_status` freshness, never a bare verdict
 
 Top-level fields kept from v1: `module`, `level`, `sequence`, `slug`, `version`, `title`,
 `subtitle`, `focus`, `objectives`, `connects_to`, `prerequisites`, `register`, `changelog`.
+Optional v2 top-level field: `overview_en` (learner-facing English prose, `minLength: 40`, stating
+concretely what is taught — the actual sounds, words, forms, or cited facts — with no course,
+journey, or motivational filler talk; optional in schema so already-promoted plans stay valid,
+required on every new A1 Contract 1 `--provisional-pack` submission as `overview_en_missing`,
+copied into arc data by `build_arc_landing.py`, and rendered on the module page introduction).
 
 Removed from the plan (they move): `minutes` (computed, §2a); `content_outline` and the module-level `word_target`
 (→ per lesson); `references` and `vocabulary_hints` (→ evidence pack); `pedagogy: PPP` as a
@@ -86,6 +91,7 @@ module-wide label (→ lesson `shape`).
 
 ```yaml
 plan_schema: 2
+overview_en: "Concrete English overview of what this module teaches (sounds, words, forms; no course or journey talk)."   # optional in schema; required for new A1 Contract 1 submissions
 arc_ref: { level: a1, position: 1 }        # must match _arc.yaml
 evidence_ref: { path: evidence/a1/<slug>.yaml, sha256: <lock> }
 
@@ -93,7 +99,7 @@ lessons:
   - n: 1
     slug: sounds-and-letters                # stable; becomes /a1/<module>/<n>/
     title: "…"                              # Ukrainian; must describe what the lesson does (R-07)
-    kind: teach                             # teach | practice | recap | checkpoint (§2a)
+    kind: teach                             # teach | practice | recap | checkpoint | about (§2a)
     # closes_with_recap: true              # only on a last `teach` lesson that closes the module (rule 1b)
     job: "One sentence: what the learner can do after this lesson that they could not before."
     rationale: "Why here, why in this order; what English speakers get wrong."   # replaces wiki prose
@@ -163,7 +169,9 @@ Rules the validator enforces (all deterministic):
    carries `closes_with_recap: true` with a final `recap` step that introduces nothing — allowed
    only when the module has at most two teach lessons, and flagged for the plan review to confirm.
    Checkpoint modules are exempt from the closing-recap shapes: all their lessons are
-   `checkpoint`, with no new inventory.
+   `checkpoint`, with no new inventory. All-`about` modules (where every lesson has `kind: about`)
+   are likewise exempt from closing-recap shapes, and `closes_with_recap` is forbidden on `about`
+   lessons.
 2. The recap lesson has empty `inventory.vocabulary.core`, empty `phonetics` and `grammar`, and no `teach` steps (§2a).
 3. Every `evidence` id exists in the locked pack; the pack hash matches `evidence_ref.sha256`.
    Word ids (`W-…`) resolve in the shared level word store `evidence/<level>/_words.yaml`, which
@@ -181,8 +189,12 @@ Rules the validator enforces (all deterministic):
    letter list (a subtitle enumerating seven letters over lessons that teach 33 fails here);
    digit quantities are not parsed and are reported as not checked (§2a).
    Broader "does the title describe the job" is judged in the cross-family plan review.
-6. Every `teach` step has at least one practice activity; activity types are in the level's
-   allowlist; planned practice linkage and workbook presence are checked without count quotas.
+6. Every `teach` step in a non-`about` lesson has at least one practice activity; activity types
+   are in the level's allowlist; planned practice linkage and workbook presence are checked without
+   count quotas. An `about` lesson (language-about orientation/context, no exercises) carries **no**
+   activities: its `teach` steps need no `practice`, it is exempt from workbook presence, and any
+   non-empty `activities`, `consolidation`, `practice.patterns`, or `steps[].practice` fails
+   `plan-validate` with `about_lesson_has_activities`. Other lesson kinds keep rule 6 unchanged.
 7. No Ukrainian word form, stress or morphology appears in a plan except as a reference to a pack
    word record; every `forms` tag cited in a lesson must exist in that word record.
 
@@ -196,11 +208,14 @@ passes silently and never invents a value.
   there begins with an underscore and is never a plan: `_arc.yaml`, `_grammar.yaml`, and the folder
   `_scope/`. Every reader of plans must skip names that begin with `_`.
 - **Lesson kinds and step kinds.** Step kinds are `teach | practice | recap`. `teach` steps exist
-  only in `teach` lessons. A `practice`, `recap` or `checkpoint` lesson introduces nothing: its
-  `inventory` has empty `phonetics`, `grammar` and `vocabulary.core`, and none of its steps carries
-  `introduces`. A `recap` step is the closing step of rule 1(b) or a step of a `recap` lesson; a
-  `practice` step rehearses what is already introduced. A `checkpoint` lesson has `practice`
-  steps only, or none. Rule 1's closing shapes are unchanged.
+  only in `teach` or `about` lessons. A `practice`, `recap`, `checkpoint` or `about` lesson
+  introduces nothing: its `inventory` has empty `phonetics`, `grammar` and `vocabulary.core`, and
+  none of its steps carries `introduces`. An `about` lesson also forbids `activities`,
+  `consolidation`, `practice.patterns`, `steps[].practice` (`about_lesson_has_activities`) and
+  `closes_with_recap`, and is exempt from workbook presence. A `recap` step is the closing step of
+  rule 1(b) or a step of a `recap` lesson; a `practice` step rehearses what is already introduced.
+  A `checkpoint` lesson has `practice` steps only, or none. Rule 1's closing shapes apply to all
+  modules except checkpoint modules and all-`about` modules.
 - **"Introduces" is declared, not inferred.** A `teach` step
   carries `introduces: { letters, grammar, vocabulary }` (ids, any list may be empty) and may carry
   `uses: { grammar, vocabulary }`. A lesson's `inventory` must equal the union of its steps'
