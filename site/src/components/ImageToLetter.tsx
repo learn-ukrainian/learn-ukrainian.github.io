@@ -2,8 +2,16 @@ import React, { useState, useRef } from 'react';
 import styles from './Activities.module.css';
 import directStyles from './Direct.module.css';
 import { useShuffledChoices } from './utils';
+import type { ChoiceImage } from './Quiz';
 
 interface ImageToLetterItem {
+  /** @schemaDescription The cited picture's alt text and publication credit. */
+  cue_image?: ChoiceImage;
+  /**
+   * @schemaDescription The question shown with a record-bound picture.
+   * @ukrainianText true
+   */
+  question?: string;
   /**
    * @schemaDescription One emoji, or an image asset path (.png, .jpg, .jpeg, .webp, .svg) shown as a picture.
    * @ukrainianText false
@@ -194,16 +202,20 @@ export default function ImageToLetter({
       </div>
 
       <div className={directStyles.itlCard}>
+        {item.question && <p className={styles.questionText}>{item.question}</p>}
         {/* Large emoji, or the picture for an asset path (alt must not name the answer) */}
         {IMAGE_ASSET_PATH.test(item.emoji) ? (
           <img
             src={item.emoji}
-            alt="Picture prompt"
+            alt={item.cue_image?.alt ?? 'Picture prompt'}
             className={directStyles.itlImage}
             data-activity="itl-image"
           />
         ) : (
           <div className={directStyles.itlEmoji}>{item.emoji}</div>
+        )}
+        {item.cue_image && (
+          <small><a href={item.cue_image.credit_url}>{item.cue_image.credit}</a></small>
         )}
 
         {/* Hint: show the correct answer highlighted */}

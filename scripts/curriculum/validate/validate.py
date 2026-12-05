@@ -123,6 +123,12 @@ def _cyrillic_allowed(path: tuple) -> bool:
         or (len(rest) == 6 and rest[2] == "learner_reads" and rest[4] == "words")
     ):
         return True
+    if rest[0] == "activities" and rest[2:3] == ("item_kinds",) and rest[4:5] in {
+        ("target_record",), ("option_records",),
+    }:
+        # Letter selectors are validated against the lesson's phonetics
+        # inventory by the A1 choices gate.
+        return True
     if len(rest) >= 2 and rest[0] == "videos" and rest[2:] == ("use",):
         return True
     if rest[0] == "dialogue":
@@ -1104,6 +1110,7 @@ def _input_files(context: dict) -> set[Path]:
         REPO_ROOT / ARC_SCHEMA_PATH,
         context.get("activity_schema_path"),
         context.get("placement_table_path") or REPO_ROOT / PLACEMENT_TABLE_REL,
+        context.get("choice_constraints_path"),
         arc_path,
         registry_path_for(plan_path),
         scope_sidecar_path(plan_path, plan_path.stem),
@@ -1140,7 +1147,9 @@ def _collect_inputs(context: dict) -> dict[str, str]:
     return inputs
 
 
-def provisional_input_paths(plan_path: Path, level: str, position: int) -> set[str]:
+def provisional_input_paths(
+    plan_path: Path, level: str, position: int, *, legacy_a1_choices: bool = False,
+) -> set[str]:
     """Required inputs of a clean provisional report using the normal level files."""
     curriculum = evidence_root(plan_path)
     level_plans = load_level_plans(plan_path.parent)
@@ -1159,6 +1168,10 @@ def provisional_input_paths(plan_path: Path, level: str, position: int) -> set[s
     if level == "a1":
         # C29 records these in addition to the general validator inventory.
         files.update((a1_reference.INVENTORY_PATH, a1_reference.CLOSED_CLASS_PATH, Path(config.__file__)))
+        if not legacy_a1_choices:
+            from .a1_choices import CONSTRAINTS_PATH
+
+            files.add(CONSTRAINTS_PATH)
     return {_relative_input(path, curriculum.parent.parent) for path in files}
 
 
@@ -1289,6 +1302,14 @@ def _validate_plan_run(
     _check_dialogue_and_needs(report, plan)
     _check_true_false_placement(report, plan)
     report.activity_report = build_plan_report(plan)
+    if level == "a1":
+        from .a1_choices import CONSTRAINTS_PATH, check_choice_plans
+
+        context["choice_constraints_path"] = CONSTRAINTS_PATH
+        check_choice_plans(
+            report, plan, pack, store, provisional=provisional_pack, strict=strict,
+            repo_root=root.parents[1],
+        )
 
     if pack is not None and store is not None:
         pack_ids = pack.ids
@@ -1598,7 +1619,8 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="plan-review mode: evidence_ref.sha256 not matching the pack becomes not_checked "
         "'pending_promotion' (both hashes recorded) instead of failing pack_hash_mismatch; the "
-        "registry append-only check still runs; refused with --strict, --allow-missing-prior and --all",
+        "registry append-only check still runs; A1 choices require item_kinds and representable "
+        "record sources; refused with --strict, --allow-missing-prior and --all",
     )
     parser.add_argument(
         "--write-report",

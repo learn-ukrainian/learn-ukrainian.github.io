@@ -91,7 +91,7 @@ Ukrainian pedagogy's most iconic exercise has no schema type yet. A `dictation` 
 
 | Type | Purpose | Where |
 |---|---|---|
-| `image-to-letter` | Click the picture whose name starts with a given Cyrillic letter | A1 inline |
+| `image-to-letter` | Choose the first letter of the word named by the sourced picture | A1 inline |
 | `letter-grid` | Alphabet reference grid with hover/click audio | A1 inline |
 | `watch-and-repeat` | Pronunciation video with repeat prompt | A1 inline |
 | `divide-words` | Split a word into syllables visually | A1 inline + workbook |
@@ -107,7 +107,7 @@ Gone forever from A2 onward. Principle 2.
 | `anagram` | Unscramble letters into a word | A1 workbook only |
 | `unjumble` | Reorder shuffled words into a correct sentence | A1–B1 |
 | `order` | Put items in correct sequence (chronological, logical) | A1–B1 |
-| `odd-one-out` | Pick the item that doesn't belong with the rest | A1–B1 |
+| `odd-one-out` | Pick the item that doesn't belong with the rest. A1 can contrast letters from the lesson inventory. | A1–B1 |
 | `observe` | Study a picture/diagram and answer | A1–A2 |
 | `phrase-table` | Fill cells in a substitution table | A1–A2 |
 | `classify` | Legacy category assignment; deprecated in favor of `group-sort` and forbidden in new plans even where a legacy level schema defines it | — |

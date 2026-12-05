@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "blank_marker": "_{3,}|\\[blank\\]",
   "record_pattern": "^W-[0-9]*[1-9][0-9]*$",
   "answer_tags_min_length": 1,
@@ -169,6 +169,17 @@
           "host",
           "target_record"
         ]
+      },
+      "record_option_sources": {
+        "clips": "listening",
+        "glosses": "listening",
+        "images": "listening",
+        "letters": "letter",
+        "diagrams": "feature",
+        "beats": "feature",
+        "syllable-numbers": "feature",
+        "syllable-counts": "feature",
+        "teach-options": "teach-content"
       }
     },
     "odd-one-out-a1": {
@@ -194,6 +205,9 @@
         "comprehension": [
           "host"
         ]
+      },
+      "record_option_sources": {
+        "letters": "letter"
       }
     },
     "error-correction-a1": {
@@ -273,6 +287,9 @@
         "comprehension": [
           "host"
         ]
+      },
+      "record_option_sources": {
+        "letters": "letter"
       }
     },
     "group-sort-a1": {
@@ -337,5 +354,24 @@
     "classify-a1": {
       "forbidden": true
     }
+  },
+  "plan_option_sources": {
+    "form": [
+      "forms"
+    ],
+    "orthography": [
+      "orthography_lists"
+    ],
+    "vocabulary": [
+      "words"
+    ],
+    "comprehension": [
+      "text",
+      "boolean"
+    ],
+    "listening": [
+      "letters",
+      "words"
+    ]
   }
 }

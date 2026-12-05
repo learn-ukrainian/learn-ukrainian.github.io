@@ -36,6 +36,7 @@ interface OddOneOutProps {
      * @ukrainianText true
      */
     optionWhy?: string[];
+    kind?: 'letter' | 'form' | 'vocabulary' | 'comprehension';
   }[];
 }
 
@@ -200,6 +201,7 @@ export default function OddOneOut({ instruction, items: sourceItems }: OddOneOut
           return (
             <button
               key={idx}
+              lang={current.kind === 'letter' ? 'uk' : undefined}
               onClick={() => handleSelect(idx)}
               style={{
                 padding: '1rem',

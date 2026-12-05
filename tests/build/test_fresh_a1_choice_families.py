@@ -195,3 +195,227 @@ def test_multiple_choice_alias_keeps_existing_quiz_checks(tmp_path: Path) -> Non
         lesson_n=1,
     )
     assert row["code"] == "comprehension_host_ineligible"
+
+
+def _record_choice_world(tmp_path: Path) -> tuple[dict, dict, dict]:
+    """Synthetic store forms and media. These fixtures assert bindings, not language facts."""
+    import hashlib
+    import wave
+
+    from scripts.build.fresh.record_choices import VOWELS
+    from scripts.curriculum.evidence.publication import OWNED_RIGHTS_FILE, REGISTRY_FILE
+
+    letters = [letter.upper() for letter in sorted(VOWELS)[:3]]
+    first, second = (letter.lower() for letter in letters[:2])
+    form = first + second
+    words = {
+        "words": [
+            {
+                "id": "W-001", "lemma": form, "gloss_en": "first meaning",
+                "forms": [{"form": form, "tags": "fixture", "learner": True, "stressed": form + "\u0301", "stress_source": "ulif"}],
+            },
+            {
+                "id": "W-002", "lemma": second, "gloss_en": "second meaning",
+                "forms": [{"form": second, "tags": "fixture", "learner": True}],
+            },
+        ],
+    }
+    directory = tmp_path / "site" / "public"
+    directory.mkdir(parents=True, exist_ok=True)
+    for path, content in (
+        (OWNED_RIGHTS_FILE, "schema: 1\nsources: {fixture: {rights: owned_cite_only}}\n"),
+        (REGISTRY_FILE, "sources: {}\n"),
+    ):
+        policy = tmp_path / path
+        policy.parent.mkdir(parents=True, exist_ok=True)
+        policy.write_text(content, encoding="utf-8")
+    pack = {"videos": [], "images": [], "texts": [{"id": "T-201"}]}
+    for index in (1, 2):
+        word_id = f"W-{index:03d}"
+        with wave.open(str(directory / f"choice-{index}.wav"), "wb") as clip:
+            clip.setparams((1, 1, 8000, 0, "NONE", "not compressed"))
+            clip.writeframes(bytes([127 + index]) * 800)
+        pack["videos"].append({"id": f"V-{index}", "url": f"/choice-{index}.wav", "models": {"words": [word_id]}})
+        picture = directory / f"choice-{index}.svg"
+        picture.write_text(f'<svg xmlns="http://www.w3.org/2000/svg"><title>Card {index}</title></svg>', encoding="utf-8")
+        pack["images"].append({
+            "id": f"I-{index}", "file": f"site/public/{picture.name}", "sha256": hashlib.sha256(picture.read_bytes()).hexdigest(),
+            "alt_en": f"Card {index}", "depicts": [word_id], "author": "Fixture", "owner": "Fixture",
+            "license": "CC0-1.0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        })
+    lesson = {
+        "inventory": {
+            "phonetics": {"letters": letters},
+            "vocabulary": {"core": [{"evidence": "W-001"}, {"evidence": "W-002"}]},
+        },
+        "videos": [{"evidence": row["id"]} for row in pack["videos"]],
+        "steps": [{
+            "id": "s1", "kind": "teach", "evidence": ["I-1", "I-2", "T-201"], "practice": ["a1"],
+            "content_checks": [{
+                "id": "c1", "fact": "The line marks the exit.", "options": ["The entrance", "The exit"], "correct": 1,
+            }],
+        }],
+    }
+    return lesson, pack, words
+
+
+def _exercise_record_choice(tmp_path, typ, declaration, expected, key, mutate, reason):
+    from scripts.build.fresh.assemble import (
+        apply_stress,
+        apply_stress_to_activities,
+        check_5_assembly,
+        component_props_from_jsx,
+    )
+    from scripts.build.fresh.draft_schema import validate_draft
+    from scripts.build.fresh.record_choices import materialize_activities
+    from scripts.yaml_activities import ActivityParser
+    from tests.build.test_fresh_draft_schema import load_fixture
+
+    lesson, pack, words = _record_choice_world(tmp_path)
+    lesson["activities"] = [{"id": "a1", "type": typ, "item_kinds": [declaration]}]
+    item = {
+        "kind": declaration["kind"], "options_from": declaration["options_from"], "question": "Choose the match.",
+        "explanation": "Compare the model with the choices.", "option_why": ["Compare this choice."] * len(expected),
+    }
+    draft, _ = load_fixture("a1")
+    draft.pop("dialogue", None)
+    draft["activities"] = [{"id": "a1", "instruction": "Compare these choices.", "items": [item]}]
+    draft["consolidation"]["activities"] = []
+    draft["steps"] = [{
+        "id": "s1", "blocks": [
+            {"kind": "tip", "text": "The line marks the exit."},
+            {"kind": "video", "ref": "V-1"}, {"kind": "activity", "ref": "a1"},
+        ],
+    }]
+    assert validate_draft(draft, "a1", activity_types={"a1": typ}) == []
+
+    def check():
+        return runner.check_7_a1_choices(
+            draft, lesson, words, SimpleNamespace(tokens=[]), state_dir=tmp_path, lesson_n=1, sources=object(), pack=pack,
+        )
+
+    passed = check()
+    assert passed["status"] == "passed"
+    assembled = check_5_assembly(
+        draft, {"arc_ref": {"position": 2}, "lessons": [{**lesson, "n": 2}]},
+        pack, words, "a1", "fixture-module", 2, repo_root=tmp_path,
+    )
+    assert assembled.passed, assembled.reason
+    spans = [
+        span for span in assembled.artifacts["provenance"]["spans"]
+        if span["option_origin"] == "record_derived"
+    ]
+    assert [(span["text"], span["is_key"]) for span in spans] == [
+        (option, i == key) for i, option in enumerate(expected)
+    ]
+    rows, resolved = materialize_activities(draft, lesson, pack, words, repo_root=tmp_path)
+    choice = resolved["a1", 0]
+    assert ([option.text for option in choice.options], choice.key) == (expected, key)
+    if declaration["options_from"] in ("beats", "syllable-numbers"):
+        expanded = assembled.artifacts["expanded_doc"]
+        form = words["words"][0]["forms"][0]
+        index, cue = next(
+            (i, unit) for i, unit in enumerate(expanded["units"])
+            if unit["role"] == "item_prompt" and unit["text"].endswith(form["form"])
+        )
+        selected = {"stressed": form["stressed"]}
+        stressed = apply_stress(expanded, {"tokens": [{
+            "unit_index": index, "offset": cue["text"].rindex(form["form"]),
+            "token": form["form"], "selected": selected,
+        }]})
+        assert stressed["units"][index]["text"].endswith(form["stressed"])
+        rows, pieces = apply_stress_to_activities(rows, stressed, str, activity_types={"a1": typ})
+        assert pieces[index] == f"Choose the match. {form['form']}"
+    parser = ActivityParser()
+    props = component_props_from_jsx(parser.to_mdx([parser._parse_activity({**rows[0], "type": typ})]))
+    if typ == "quiz":
+        assert props["questions"][0]["options"] == [{"text": text, "correct": i == key} for i, text in enumerate(expected)]
+        if any(option.media for option in choice.options):
+            assert props["questions"][0]["option_media"] == [option.media for option in choice.options]
+        if declaration["options_from"] in ("beats", "syllable-numbers"):
+            assert props["questions"][0]["question"] == f"Choose the match. {form['form']}"
+    elif typ == "image-to-letter":
+        assert props["items"][0]["answer"] == expected[key]
+        assert props["items"][0]["cue_image"]["src"] == "/choice-1.svg"
+    else:
+        assert (props["items"][0]["words"], props["items"][0]["correct"]) == (expected, key)
+
+    mutate(draft, lesson, pack, words)
+    rejected = check()
+    assert (rejected["check"], rejected["status"], rejected["code"]) == (7, "failed", reason)
+    print(f"{typ}/{declaration['options_from']}: check_7 {passed['status']}; changed input {rejected['status']} {reason}")
+
+
+def test_listening_choices_refuse_uncited_clips_typed_glosses_and_unbound_pictures(tmp_path):
+    host = {"kind": "video", "ref": "V-1"}
+    base = {"kind": "listening", "target_record": "W-001"}
+    _exercise_record_choice(
+        tmp_path, "quiz", {**base, "options_from": "clips", "option_records": ["V-2", "V-1"]}, ["Clip 1", "Clip 2"], 1,
+        lambda draft, lesson, pack, words: lesson["videos"].pop(), "choice_video_not_cited",
+    )
+    _exercise_record_choice(
+        tmp_path, "quiz", {**base, "options_from": "clips", "option_records": ["V-1", "V-2"]}, ["Clip 1", "Clip 2"], 0,
+        lambda draft, lesson, pack, words: pack["videos"][0]["models"].update(words="W-001"), "listening_model_invalid",
+    )
+    _exercise_record_choice(
+        tmp_path, "quiz", {**base, "options_from": "glosses", "host": host, "option_records": ["W-002", "W-001"]},
+        ["second meaning", "first meaning"], 1,
+        lambda draft, lesson, pack, words: draft["activities"][0]["items"][0].update(options=["Typed", "Other"]),
+        "choice_writer_values_supplied",
+    )
+    _exercise_record_choice(
+        tmp_path, "quiz", {**base, "options_from": "images", "host": host, "option_records": ["I-2", "I-1"]},
+        ["Card 2", "Card 1"], 1,
+        lambda draft, lesson, pack, words: pack["images"][0].update(depicts=["W-002"]), "choice_key_not_unique",
+    )
+    _exercise_record_choice(
+        tmp_path, "quiz", {**base, "options_from": "clips", "option_records": ["V-1", "V-2"]}, ["Clip 1", "Clip 2"], 0,
+        lambda draft, lesson, pack, words: lesson["activities"][0]["item_kinds"][0].update(target_record=chr(0x44C)),
+        "listening_target_invalid",
+    )
+
+
+def test_letter_choices_refuse_an_outside_inventory_option_and_writer_key(tmp_path):
+    lesson, _, _ = _record_choice_world(tmp_path)
+    letters = lesson["inventory"]["phonetics"]["letters"]
+    base = {"kind": "letter", "options_from": "letters", "target_record": "W-001", "option_records": letters}
+    _exercise_record_choice(
+        tmp_path, "image-to-letter", {**base, "cue_record": "I-1"}, letters, 0,
+        lambda draft, lesson, pack, words: lesson["inventory"]["phonetics"]["letters"].pop(), "choice_letter_not_planned",
+    )
+    _exercise_record_choice(
+        tmp_path, "odd-one-out", base, letters, 0,
+        lambda draft, lesson, pack, words: draft["activities"][0]["items"][0].update(correct=1),
+        "choice_writer_values_supplied",
+    )
+
+
+def test_feature_choices_refuse_missing_stress_and_unbound_diagram_options(tmp_path):
+    base = {"kind": "feature", "target_record": "W-001"}
+    for source in ("beats", "syllable-numbers"):
+        _exercise_record_choice(
+            tmp_path, "quiz", {**base, "options_from": source}, ["1", "2"], 1,
+            lambda draft, lesson, pack, words: words["words"][0]["forms"][0].pop("stressed"),
+            "choice_stress_unavailable",
+        )
+    _exercise_record_choice(
+        tmp_path, "quiz", {**base, "options_from": "syllable-counts"}, ["1", "2", "3"], 1,
+        lambda draft, lesson, pack, words: lesson["activities"][0]["item_kinds"][0].update(option_records=["1", "2"]),
+        "choice_computed_options_supplied",
+    )
+    _exercise_record_choice(
+        tmp_path, "quiz", {**base, "options_from": "diagrams", "option_records": ["I-2", "I-1"], "cue_record": "T-201"},
+        ["Card 2", "Card 1"], 1,
+        lambda draft, lesson, pack, words: lesson["steps"][0]["evidence"].remove("T-201"),
+        "choice_diagram_source_not_cited",
+    )
+
+
+def test_teach_content_choices_refuse_a_fact_after_the_activity(tmp_path):
+    _exercise_record_choice(
+        tmp_path, "quiz", {
+            "kind": "teach-content", "options_from": "teach-options", "target_record": "c1",
+            "host": {"kind": "teach", "ref": "s1"},
+        }, ["The entrance", "The exit"], 1,
+        lambda draft, lesson, pack, words: draft["steps"][0]["blocks"].reverse(), "teach_content_not_visible",
+    )

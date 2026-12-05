@@ -1,0 +1,418 @@
+"""Resolve A1 choices from the reviewed plan and its locked records."""
+
+from __future__ import annotations
+
+import re
+import unicodedata
+from dataclasses import dataclass
+from hashlib import sha256
+from pathlib import Path
+from typing import Any, TypeGuard
+
+from scripts.build.fresh.draft_schema import FRESH_CONSTRAINTS_NAME, load_fresh_constraints
+from scripts.build.fresh.gen_draft_schemas import SCHEMAS_DIR
+from scripts.build.fresh.listening import LETTER_SOUNDS, matching_model, model_target
+from scripts.build.fresh.path_guard import checked_path
+from scripts.curriculum.resolver.tokenize import lookup_form
+
+CONSTRAINTS_PATH = SCHEMAS_DIR / FRESH_CONSTRAINTS_NAME
+# Use the same alphabet and vowel inventory as the fresh syllable rules.
+VOWELS = frozenset(
+    load_fresh_constraints(str(SCHEMAS_DIR))["by_type"]["count-syllables-a1"]["correct_equals_vowel_count"]
+)
+# Same-origin whole-clip and image paths, as in the pack media contract (#13687).
+_AUDIO_PATH = re.compile(r"/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.(?:mp3|ogg|oga|opus|wav|m4a)", re.IGNORECASE)
+_IMAGE_FILE = re.compile(r"site/public/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*[A-Za-z0-9_.-]+\.(?:png|jpe?g|webp|svg)")
+_RECORD_ITEM_FIELDS = frozenset({"kind", "options_from", "question", "explanation", "option_why"})
+REQUIRED_CHOICE_ACTIVITIES = frozenset({"quiz", "fill-in", "true-false", "image-to-letter", "odd-one-out"})
+OPTIONAL_CHOICE_ACTIVITIES = frozenset({"error-correction", "translate"})
+CHOICE_ACTIVITIES = REQUIRED_CHOICE_ACTIVITIES | OPTIONAL_CHOICE_ACTIVITIES
+
+
+class ChoiceError(ValueError):
+    """A stable reason for an unrepresentable or unbound choice."""
+
+
+def source_kind(activity_type: str, source: str) -> str | None:
+    rule = load_fresh_constraints(str(SCHEMAS_DIR))["by_type"].get(f"{activity_type}-a1", {})
+    kind = rule.get("record_option_sources", {}).get(source)
+    return kind if isinstance(kind, str) else None
+
+
+def citations(lesson: dict[str, Any]) -> set[str]:
+    """The authentications already required by the lesson prompt and plan validator."""
+    from scripts.curriculum.validate.validate import lesson_citations
+
+    return {ref for _, ref in lesson_citations(lesson)}
+
+
+def _english(value: object) -> TypeGuard[str]:
+    # Contract 2 judges the English wording. Here require Latin text and
+    # exclude other scripts and inline markup from fixed options and facts.
+    return (
+        isinstance(value, str)
+        and bool(re.search(r"[A-Za-z]", value))
+        and not any(ch.isalpha() and "LATIN" not in unicodedata.name(ch, "") for ch in value)
+        and not any(mark in value for mark in ("{{", "}}", "<", ">"))
+    )
+
+
+def _word_form(record: dict, tags: str | None) -> tuple[str, str | None]:
+    candidates = {
+        (
+            form["form"],
+            form["stressed"]
+            if isinstance(form.get("stressed"), str) and form.get("stress_source") not in (None, "pending")
+            else None,
+        )
+        for form in record.get("forms") or []
+        if form.get("learner") is True
+        and isinstance(form.get("form"), str)
+        and (form.get("tags") == tags if tags else form["form"] == record.get("lemma"))
+    }
+    texts = {form for form, _ in candidates}
+    if len(texts) != 1 or not next(iter(texts)):
+        raise ChoiceError("choice_word_form_unavailable")
+    stresses = {value for _, value in candidates if value}
+    return next(iter(texts)), next(iter(stresses)) if len(stresses) == 1 else None
+
+
+def _image_media(record: dict) -> dict:
+    file = record.get("file") or ""
+    if (
+        not isinstance(file, str)
+        or not _IMAGE_FILE.fullmatch(file)
+        or not all(
+            isinstance(record.get(key), str) and record[key].strip()
+            for key in ("alt_en", "author", "owner", "license", "license_url")
+        )
+        or not record["license_url"].startswith("https://")
+    ):
+        raise ChoiceError("choice_image_unavailable")
+    credit = f"{record['author']}, {record['owner']} ({record['license']})"
+    if record.get("adapted") and record.get("adaptation"):
+        credit += f"; adapted: {record['adaptation']}"
+    return {
+        "kind": "image",
+        "src": file.removeprefix("site/public"),
+        "alt": record["alt_en"],
+        "credit": credit,
+        "credit_url": record["license_url"],
+    }
+
+
+def _audio_media(record: dict, repo_root: Path | None) -> dict:
+    url = record.get("url") or ""
+    if not isinstance(url, str) or not _AUDIO_PATH.fullmatch(url) or {".", ".."}.intersection(url.split("/")):
+        raise ChoiceError("choice_clip_requires_local_audio")
+    if repo_root is not None:
+        try:
+            file = checked_path(repo_root, "site/public" + url, "site/public")
+        except OSError, RuntimeError, ValueError:
+            raise ChoiceError("choice_clip_requires_local_audio") from None
+        if not file.is_file():
+            raise ChoiceError("choice_clip_file_unavailable")
+    return {"kind": "audio", "src": url}
+
+
+@dataclass(frozen=True)
+class ChoiceOption:
+    text: str
+    ref: str
+    record_kind: str
+    media: dict | None = None
+
+
+@dataclass(frozen=True)
+class ResolvedChoice:
+    options: tuple[ChoiceOption, ...]
+    key: int
+    host: dict | None = None
+    image: dict | None = None
+    prompt_form: str | None = None
+    fact: str | None = None
+
+
+class ChoiceRecords:
+    """One lesson's certified option sources, shared by plan-validate and the writer gates."""
+
+    def __init__(self, lesson: dict, pack: dict, words: dict, *, repo_root: Path | None = None):
+        self.lesson = lesson
+        self.pack = pack
+        self.words = words
+        self.repo_root = repo_root
+        self.cited = citations(lesson)
+        self.word_records: dict[str, dict] = {word["id"]: word for word in words.get("words") or []}
+        self.videos: dict[str, dict] = {video["id"]: video for video in pack.get("videos") or []}
+        self.video_refs = {video["evidence"] for video in lesson.get("videos") or []}
+        self.images = {image["id"]: image for image in pack.get("images") or []}
+        self.texts = {record["id"]: record for record in pack.get("texts") or []}
+        self.steps = {step["id"]: step for step in lesson.get("steps") or []}
+        self.letters = {
+            letter.casefold(): letter
+            for letter in ((lesson.get("inventory") or {}).get("phonetics") or {}).get("letters") or []
+        }
+
+    def word(self, ref: str | None, *, cited: bool = True) -> dict:
+        if ref is None or ref not in self.word_records or (cited and ref not in self.cited):
+            raise ChoiceError("choice_word_not_cited")
+        return self.word_records[ref]
+
+    def video(self, ref: str | None) -> dict:
+        if ref is None or ref not in self.video_refs or ref not in self.videos:
+            raise ChoiceError("choice_video_not_cited")
+        record = self.videos[ref]
+        models = record.get("models")
+        if not isinstance(models, dict) or not (models.get("words") or models.get("letters")):
+            raise ChoiceError("listening_model_undeclared")
+        for field in ("words", "letters"):
+            values = models.get(field, [])
+            if not isinstance(values, list) or not all(isinstance(value, str) for value in values):
+                raise ChoiceError("listening_model_invalid")
+        return record
+
+    def video_host(self, host: dict, target: str | None) -> dict:
+        if host.get("kind") != "video":
+            raise ChoiceError("listening_host_ineligible")
+        video = self.video(host.get("ref"))
+        if not matching_model(target, video, self.words):
+            _, error = model_target(target, video["id"], self.pack, self.words)
+            raise ChoiceError(error or "listening_model_unverified")
+        return host
+
+    def image(self, ref: str | None) -> tuple[dict, dict]:
+        if ref not in self.cited or ref not in self.images:
+            raise ChoiceError("choice_image_not_cited")
+        record = self.images[ref]
+        depicts = record.get("depicts")
+        if not isinstance(depicts, list) or not depicts or not all(isinstance(word, str) for word in depicts):
+            raise ChoiceError("choice_image_model_undeclared")
+        media = _image_media(record)
+        if self.repo_root is not None:
+            try:
+                file = checked_path(self.repo_root, Path(record["file"]), "site/public")
+                if sha256(file.read_bytes()).hexdigest() != record.get("sha256"):
+                    raise ChoiceError("choice_image_unavailable")
+            except OSError, RuntimeError, ValueError:
+                raise ChoiceError("choice_image_unavailable") from None
+        return record, media
+
+    def resolve(self, activity_type: str, item: dict) -> ResolvedChoice:
+        source = item["options_from"]
+        if source_kind(activity_type, source) != item["kind"]:
+            raise ChoiceError("choice_source_not_admitted")
+        refs = item.get("option_records") or []
+        target = item.get("target_record")
+        host = item.get("host") or {}
+        cue = item.get("cue_record")
+        tags = item.get("form_tags")
+        image = prompt_form = fact = None
+        if cue and source != "diagrams" and (source, activity_type) != ("letters", "image-to-letter"):
+            raise ChoiceError("choice_cue_not_admitted")
+        if tags and source not in {"letters", "beats", "syllable-numbers", "syllable-counts"}:
+            raise ChoiceError("choice_form_selector_not_admitted")
+        if host and source == "letters":
+            raise ChoiceError("choice_host_not_admitted")
+        if item.get("mode"):
+            raise ChoiceError("choice_mode_not_admitted")
+
+        if source == "clips":
+            if target in self.word_records:
+                self.word(target)
+            elif not isinstance(target, str) or target.casefold() not in LETTER_SOUNDS:
+                raise ChoiceError("listening_target_invalid")
+            elif target.casefold() not in self.letters:
+                raise ChoiceError("listening_target_not_planned")
+            if host:
+                self.video_host(host, target)
+            clips = [self.video(ref) for ref in refs]
+            for record in clips:
+                models = record["models"]
+                targets = [*(models.get("words") or []), *(models.get("letters") or [])]
+                if not any(matching_model(value, record, self.words) for value in targets):
+                    raise ChoiceError("listening_model_unverified")
+            matches = [index for index, record in enumerate(clips) if matching_model(target, record, self.words)]
+            if len(matches) != 1:
+                raise ChoiceError("listening_key_not_unique")
+            if len({clip.get("url") for clip in clips}) != len(clips):
+                raise ChoiceError("choice_option_not_unique")
+            options = [
+                ChoiceOption(f"Clip {index + 1}", record["id"], "video", _audio_media(record, self.repo_root))
+                for index, record in enumerate(clips)
+            ]
+            key = matches[0]
+        elif source == "glosses":
+            self.word(target)
+            self.video_host(host, target)
+            options = []
+            for ref in refs:
+                gloss = self.word(ref).get("gloss_en")
+                if not _english(gloss):
+                    raise ChoiceError("choice_gloss_unavailable")
+                options.append(ChoiceOption(gloss, ref, "word"))
+            key = _unique_index(refs, target)
+        elif source in {"images", "diagrams"}:
+            self.word(target, cited=source == "diagrams" and not host)
+            if source == "images" or host:
+                self.video_host(host, target)
+            if source == "diagrams" and (cue not in self.cited or cue not in self.texts):
+                raise ChoiceError("choice_diagram_source_not_cited")
+            pictures = [self.image(ref) for ref in refs]
+            key = _unique_index([target in record.get("depicts", []) for record, _ in pictures], True)
+            if len({media["src"] for _, media in pictures}) != len(pictures):
+                raise ChoiceError("choice_option_not_unique")
+            options = [ChoiceOption(media["alt"], record["id"], "image", media) for record, media in pictures]
+        elif source == "letters":
+            if target in self.video_refs:
+                modeled = self.video(target)["models"].get("letters") or []
+                if len(modeled) != 1:
+                    raise ChoiceError("choice_letter_model_not_unique")
+                letter = modeled[0]
+            else:
+                form, _ = _word_form(self.word(target), tags)
+                letter = lookup_form(form)[:1]
+            letter = letter.casefold()
+            if any(ref.casefold() not in self.letters for ref in refs) or letter not in self.letters:
+                raise ChoiceError("choice_letter_not_planned")
+            options = [ChoiceOption(self.letters[ref.casefold()], ref.casefold(), "inventory_letter") for ref in refs]
+            key = _unique_index([ref.casefold() for ref in refs], letter)
+            if activity_type == "image-to-letter":
+                record, image = self.image(cue)
+                if target not in record.get("depicts", []):
+                    raise ChoiceError("choice_image_target_mismatch")
+        elif source in {"beats", "syllable-numbers", "syllable-counts"}:
+            if refs:
+                raise ChoiceError("choice_computed_options_supplied")
+            word = self.word(target)
+            form, stressed = _word_form(word, tags)
+            count = sum(letter in VOWELS for letter in form.casefold())
+            if not count or any(char.isspace() for char in form):
+                raise ChoiceError("choice_word_form_unavailable")
+            if host:
+                self.video_host(host, target)
+            else:
+                prompt_form = form
+            if source == "syllable-counts":
+                key = count - 1
+                size = max(count + 1, 2)
+            else:
+                # The sole accent in the verified store form follows its vowel.
+                text = unicodedata.normalize("NFD", stressed or "")
+                if (
+                    not stressed
+                    or text.count("\u0301") != 1
+                    or count < 2
+                    or unicodedata.normalize("NFC", text.replace("\u0301", "")) != unicodedata.normalize("NFC", form)
+                ):
+                    raise ChoiceError("choice_stress_unavailable")
+                before = unicodedata.normalize("NFC", text.split("\u0301", 1)[0])
+                if before[-1:].casefold() not in VOWELS:
+                    raise ChoiceError("choice_stress_unavailable")
+                key = sum(letter in VOWELS for letter in before.casefold()) - 1
+                size = count
+            options = [
+                ChoiceOption(
+                    str(i + 1),
+                    word["id"],
+                    "word",
+                    {"kind": "beat", "count": size, "position": i + 1} if source == "beats" else None,
+                )
+                for i in range(size)
+            ]
+        elif source == "teach-options":
+            if refs:
+                raise ChoiceError("teach_content_options_supplied")
+            step = self.steps.get(host.get("ref"), {})
+            if host.get("kind") != "teach" or step.get("kind") != "teach":
+                raise ChoiceError("teach_content_host_ineligible")
+            records = [row for row in step.get("content_checks") or [] if row["id"] == target]
+            if len(records) != 1:
+                raise ChoiceError("teach_content_record_not_unique")
+            record = records[0]
+            fact = record["fact"]
+            if not _english(fact) or not all(_english(option) for option in record["options"]):
+                raise ChoiceError("teach_content_requires_english")
+            key = record["correct"]
+            option_ref = f"{host['ref']}/{record['id']}"
+            options = [ChoiceOption(option, option_ref, "teach_content") for option in record["options"]]
+        else:
+            raise ChoiceError("choice_source_not_admitted")
+        if (
+            len(options) < (3 if activity_type == "odd-one-out" else 2)
+            or len({unicodedata.normalize("NFC", o.text).strip().casefold() for o in options}) != len(options)
+            or not 0 <= key < len(options)
+        ):
+            raise ChoiceError("choice_key_or_options_invalid")
+        return ResolvedChoice(tuple(options), key, host or None, image, prompt_form, fact)
+
+
+def _unique_index(values: list, target: Any) -> int:
+    matches = [index for index, value in enumerate(values) if value == target]
+    if len(matches) != 1:
+        raise ChoiceError("choice_key_not_unique")
+    return matches[0]
+
+
+def resolve_draft_choice(activity_type: str, item: dict, declaration: dict, records: ChoiceRecords) -> ResolvedChoice:
+    if item.keys() - _RECORD_ITEM_FIELDS:
+        raise ChoiceError("choice_writer_values_supplied")
+    if any(item.get(field) != declaration.get(field) for field in ("kind", "options_from")):
+        raise ChoiceError("choice_declaration_mismatch")
+    choice = records.resolve(activity_type, declaration)
+    if len(item.get("option_why") or []) != len(choice.options):
+        raise ChoiceError("choice_feedback_count_mismatch")
+    return choice
+
+
+def materialize_activities(
+    draft: dict,
+    lesson: dict,
+    pack: dict,
+    words: dict,
+    *,
+    repo_root: Path | None = None,
+) -> tuple[list[dict], dict[tuple[str, int], ResolvedChoice]]:
+    """Supply derived fields to the existing resolver, provenance and render paths."""
+    activities = draft.get("activities") or []
+    if not any(
+        "options_from" in item for act in activities for item in act.get("items") or [] if isinstance(item, dict)
+    ):
+        return activities, {}
+    records = ChoiceRecords(lesson, pack, words, repo_root=repo_root)
+    planned = {act["id"]: act for act in lesson.get("activities") or []}
+    materialized = []
+    resolved = {}
+    for activity in activities:
+        aid = activity["id"]
+        plan = planned[aid]
+        items = []
+        for index, item in enumerate(activity.get("items") or []):
+            if not isinstance(item, dict) or "options_from" not in item:
+                items.append(item)
+                continue
+            declarations = plan.get("item_kinds") or []
+            if index >= len(declarations):
+                raise ChoiceError("choice_declaration_missing")
+            typ = plan["type"]
+            choice = resolve_draft_choice(typ, item, declarations[index], records)
+            resolved[aid, index] = choice
+            options = [option.text for option in choice.options]
+            row = {**item}
+            if choice.prompt_form:
+                row["question"] += f" {choice.prompt_form}"
+            if choice.host:
+                row["host"] = choice.host
+            if typ == "odd-one-out":
+                row.update(words=options, correct=choice.key, prompt=row.pop("question"))
+            elif typ == "image-to-letter":
+                assert choice.image is not None
+                row.update(
+                    options=options, letter=options[choice.key], image=choice.image["src"], cue_image=choice.image
+                )
+            else:
+                row.update(options=options, correct=choice.key)
+                if any(option.media for option in choice.options):
+                    row["option_media"] = [option.media for option in choice.options]
+            items.append(row)
+        materialized.append({**activity, "items": items} if "items" in activity else activity)
+    return materialized, resolved

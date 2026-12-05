@@ -379,12 +379,48 @@ def write_world(root: Path, plan: dict, pack: dict, words: dict, slug: str = SLU
     return World(plan_path=plan_path, pack_path=pack_path, words_path=words_path)
 
 
-def build_base() -> tuple[dict, dict, dict]:
+def build_legacy_base() -> tuple[dict, dict, dict]:
     return base_plan(), base_pack(), base_words()
 
 
+def _declare_teach_choices(step: dict, activities: list[dict]) -> None:
+    step["content_checks"] = [
+        {
+            "id": "c1",
+            "fact": "The marker belongs on the first card.",
+            "options": ["First card", "Second card"],
+            "correct": 0,
+        }
+    ]
+    for activity in activities:
+        activity["item_kinds"] = [
+            {
+                "kind": "teach-content",
+                "options_from": "teach-options",
+                "host": {"kind": "teach", "ref": step["id"]},
+                "target_record": "c1",
+            }
+        ]
+
+
+def build_base() -> tuple[dict, dict, dict]:
+    """The shared fresh plan fixture, ready for provisional validation."""
+    plan, pack, words = build_legacy_base()
+    if plan["level"] != "a1":
+        return plan, pack, words
+    first, recap = plan["lessons"]
+    first_quiz, error_correction, dialogue_quiz = first["activities"]
+    _declare_teach_choices(first["steps"][0], [first_quiz])
+    error_correction["item_kinds"] = []
+    for activity in [dialogue_quiz, *recap["activities"]]:
+        activity["item_kinds"] = [
+            {"kind": "comprehension", "options_from": "text", "host": {"kind": "dialogue"}}
+        ]
+    return plan, pack, words
+
+
 def build_non_literacy() -> tuple[dict, dict, dict]:
-    plan, pack, words = build_base()
+    plan, pack, words = build_legacy_base()
     del plan["lessons"][0]["inventory"]["phonetics"]
     for step in plan["lessons"][0]["steps"]:
         step["introduces"]["letters"] = []
@@ -393,7 +429,7 @@ def build_non_literacy() -> tuple[dict, dict, dict]:
 
 def build_cyrillic_lemma() -> tuple[dict, dict, dict]:
     """A core lemma in Cyrillic that exactly matches the word-store record (rule 7)."""
-    plan, pack, words = build_base()
+    plan, pack, words = build_legacy_base()
     plan["lessons"][0]["inventory"]["vocabulary"]["core"][0]["lemma"] = LEMMA_MAMA
     words["words"][0]["lemma"] = LEMMA_MAMA
     # М is not among the lesson's letters, so the lesson's recording models the word (#9487 C10).
@@ -428,7 +464,7 @@ def _checkpoint_lesson(n: int = 1) -> dict:
 
 
 def build_checkpoint() -> tuple[dict, dict, dict]:
-    plan, pack, words = build_base()
+    plan, pack, words = build_legacy_base()
     plan["lessons"] = [_checkpoint_lesson()]
     return plan, pack, words
 
@@ -461,24 +497,28 @@ def _teach_close_lesson(n: int, slug: str) -> dict:
     }
 
 
-def _plain_teach_lesson(n: int, slug: str) -> dict:
+def _plain_teach_lesson(n: int, slug: str, *, legacy: bool = False) -> dict:
     lesson = _teach_close_lesson(n, slug)
     del lesson["closes_with_recap"]
     lesson["steps"] = lesson["steps"][:1]
+    if not legacy:
+        step = lesson["steps"][0]
+        step["kind"] = "teach"
+        _declare_teach_choices(step, lesson["activities"])
     return lesson
 
 
 def build_shape_b() -> tuple[dict, dict, dict]:
-    plan, pack, words = build_base()
+    plan, pack, words = build_legacy_base()
     plan["lessons"] = [plan["lessons"][0], _teach_close_lesson(2, "lesson-two")]
     return plan, pack, words
 
 
 def build_shape_b_three_teach() -> tuple[dict, dict, dict]:
-    plan, pack, words = build_base()
+    plan, pack, words = build_legacy_base()
     plan["lessons"] = [
         plan["lessons"][0],
-        _plain_teach_lesson(2, "lesson-two"),
+        _plain_teach_lesson(2, "lesson-two", legacy=True),
         _teach_close_lesson(3, "lesson-three"),
     ]
     return plan, pack, words
@@ -492,7 +532,7 @@ Kwargs = Callable[[World], dict]
 @dataclass(frozen=True)
 class Case:
     name: str
-    build: Callable[[], tuple[dict, dict, dict]] = build_base
+    build: Callable[[], tuple[dict, dict, dict]] = build_legacy_base
     mutate: Mutate | None = None
     post: Post | None = None
     kwargs: Kwargs | None = None

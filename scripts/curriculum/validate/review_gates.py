@@ -1497,11 +1497,20 @@ class ReviewGates(Gates):
     # -- C18 ------------------------------------------------------------------
 
     def check_choice_options_taught(self) -> None:
+        def declared_letters(activity: dict) -> list[str]:
+            return [
+                letter
+                for item in activity.get("item_kinds") or []
+                if (item.get("kind"), item.get("options_from")) == ("letter", "letters")
+                for letter in item.get("option_records") or []
+            ]
+
         lessons = [
             lesson
             for lesson in self.plan["lessons"]
             if any(
                 "options" in activity
+                or bool(declared_letters(activity))
                 or (
                     activity["type"] in _CHOICE_TYPES
                     and any(len(_word_letters(token)) >= 2 for token in _ROW_TOKEN.findall(activity["focus"]))
@@ -1518,10 +1527,12 @@ class ReviewGates(Gates):
             modelled = self._modelled(videos)
             taught_at = self._taught_at_steps(lesson)
             for activity in lesson.get("activities") or []:
-                if "options" in activity:
+                letter_options = declared_letters(activity)
+                if "options" in activity or letter_options:
                     step_id = self._activity_step(lesson, activity["id"])
                     at = taught_at.get(step_id, taught)
-                    missing = [option for option in activity["options"] if not self._readable(option, at)]
+                    options = dict.fromkeys([*(activity.get("options") or []), *letter_options])
+                    missing = [option for option in options if not self._readable(option, at)]
                     if missing:
                         self.fail(
                             codes.CHOICE_OPTION_NOT_DECODABLE,
