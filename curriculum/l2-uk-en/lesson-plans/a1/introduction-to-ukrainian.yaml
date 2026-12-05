@@ -3,7 +3,7 @@ module: introduction-to-ukrainian
 level: a1
 sequence: 1
 slug: introduction-to-ukrainian
-version: '11.0'
+version: '12.0'
 title: Українська мова
 subtitle: An English orientation to the language and your own study routine
 focus: Language identity, a brief literary milestone, use in Ukraine and historical diaspora examples, the alphabet as an overview,
@@ -39,6 +39,7 @@ changelog:
   a study routine and show the repair in feedback.'
 - '10.0 (2026-12-02): Isolate the speaking action in the workbook skills match.'
 - '11.0 (2026-12-02): Name the first-contact goals as early examples and preview later course tasks.'
+- '12.0 (2026-12-05): Re-type the A1 activities that no admitted item kind can represent (kind/host class census, a1-18-build) to English match-up items with question and answer roles and a why per pair, as approved by claude-cto under order C-9677 of the owner.'
 arc_ref:
   level: a1
   position: 1
@@ -124,24 +125,26 @@ lessons:
   consolidation: []
   activities:
   - id: a1
-    type: quiz
+    type: match-up
     placement: inline
-    focus: In English, check which description identifies Ukrainian's language family and its state-language status,
-      and what the 1964 study documents. Explain each answer using T-001, T-006 or T-003. Then give short situations at a
-      community course. Ask which outcome fits each immediate goal and give the reason in feedback. Use oral and printed
-      label goals from the preview.
+    focus: In English, match questions to answers. Ask which language family Ukrainian belongs to, what status Article
+      10 of Ukraine's Constitution gives it, and what the 1964 study documented; the answers are the Slavic group
+      of the Indo-European family (T-001), the state language of Ukraine (T-006) and Ukrainian in the United States
+      and Canada (T-003). Then pair short community-course situations with the immediate goal each serves, using the
+      oral and printed-label goals from the preview. Use left_role question and right_role answer with one key per
+      pair. Each pair's why cites T-001, T-006 or T-003 for a fact and the course preview for a goal.
     targets: []
     learner_reads: []
-    options: []
   - id: a2
-    type: quiz
+    type: match-up
     placement: inline
-    focus: 'English-only choice: decide what T-002 dates to 1798. Contrast the start of the new literary language
-      with the incorrect claims that Ukrainian was first written then or that spoken Ukrainian began then. Explain
-      the distinction in feedback. Keep the answer out of the stem.'
+    focus: 'English-only match-up on what T-002 dates to 1798. Pair three questions with their answers: what the date
+      marks (the beginning of the new Ukrainian literary language, with Kotliarevskyi''s publication), whether Ukrainian
+      was first written then (no: the date marks a change in the literary tradition) and whether spoken Ukrainian
+      began then (no: the date says nothing about the start of spoken Ukrainian). Use left_role question and right_role
+      answer, and keep each answer out of its question. Explain the distinction in each pair''s why, grounded in T-002.'
     targets: []
     learner_reads: []
-    options: []
   - id: a3
     type: observe
     placement: inline
@@ -225,16 +228,15 @@ lessons:
   - a2
   activities:
   - id: a1
-    type: quiz
+    type: match-up
     placement: inline
-    focus: Give three short English situations with closed choices. In the first, choose an action for recognising a
-      familiar greeting by ear. In the second, state one written-language goal and choose an action for it, such as filling
-      a name field with a model. In the third, choose a pair of actions that serves the two stated goals and fits the
-      available study period. Give plausible choices with one defensible answer per situation. Explain the goal and time
-      cues in feedback.
+    focus: Match three short English situations to the action that serves each one. The first is recognising a familiar
+      greeting by ear. The second states one written-language goal, such as filling a name field with a model. The
+      third states two goals and the available study period; its answer is a pair of actions that fits that time.
+      Use left_role question and right_role answer with one defensible answer per situation. Explain the goal and
+      time cues in each pair's why.
     targets: []
     learner_reads: []
-    options: []
   - id: a2
     type: group-sort
     placement: workbook
