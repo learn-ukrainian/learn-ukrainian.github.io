@@ -75,7 +75,12 @@ from scripts.build.fresh.candidates import classify_form_analyses, item_candidat
 from scripts.build.fresh.draft_schema import validate_draft
 from scripts.build.fresh.listening import choice_error as listening_choice_error
 from scripts.build.fresh.listening import model_target as listening_model_target
-from scripts.build.fresh.manifest import unlink_current, write_manifest, write_manifest_error
+from scripts.build.fresh.manifest import (
+    previous_attempt_after_revise,
+    unlink_current,
+    write_manifest,
+    write_manifest_error,
+)
 from scripts.build.fresh.path_guard import canary_state_dir, checked_existing_path, public_diagnostic
 from scripts.build.fresh.regeneration import (
     invalidate_lesson_resolution,
@@ -1877,6 +1882,8 @@ def run_lesson(
             evidence_dir=evidence_dir,
             position=plan.get("arc_ref", {}).get("position", 1),
             site_dir=site_dir,
+            # A lesson rebuilt after a REVISE gets a re-review manifest (#13465); a canary is always a first review.
+            previous_attempt=None if canary else previous_attempt_after_revise(state_dir, n, repo_root),
         )
     except Exception as err:
         reason = public_diagnostic(
