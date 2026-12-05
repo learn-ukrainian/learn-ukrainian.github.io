@@ -8,13 +8,13 @@ inputs:
     sha256: 1e30c42f0f81b0118731a88cdf3b24d6356a5bdb9085f927322b5d3b481c0b18
   gate_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/introduction-to-ukrainian/lesson-1.gates.yaml
-    sha256: c0d81eb4a630ddf355c50a8a558288dff5833d2c2ec5838e5920c947c352953d
+    sha256: e86968514d7f586e03827bd3237326ceb25521933979b9faea2c04fd0f4d2168
   learner_state:
     path: curriculum/l2-uk-en/evidence/a1/_state/introduction-to-ukrainian/lesson-1.learner-state.yaml
     sha256: 5b5b9d8d2e822c1cfdf0d2b7e1842cc85fbd14d48bcb7b5cef40fedc842df9b2
   lesson:
     path: site/src/content/docs/a1/introduction-to-ukrainian/1.mdx
-    sha256: d06d653ce555161dd12c5c37901c9e810442e3e960c56c34a50c17f61717ac96
+    sha256: 5a21c82724c19d011b8528bb8372b1f27f7359a53f30028b5605656ac7e77b43
   lessons_lock:
     path: curriculum/l2-uk-en/evidence/a1/_state/introduction-to-ukrainian/lessons.lock.yaml
     sha256: 06da8c6122b174f484d593ccefb02bf8772cd9362f273ecb999c5c2ba788c9a5
@@ -26,10 +26,10 @@ inputs:
     sha256: d5017bed5eceb49cca05283f64b07fd59182a23e0e456d56cc683537cd70e5fd
   plan:
     path: curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml
-    sha256: 48f0e55008ec4cc06712ebe3d72d7fb2d890686dda8d9bcd48f0c7356e165fcf
+    sha256: 6316f6471a554f4f5889d420b2f24db4152b0ab898a36eec2b9a3e62f5a575ac
   provenance:
     path: curriculum/l2-uk-en/evidence/a1/_state/introduction-to-ukrainian/lesson-1.provenance.yaml
-    sha256: a7b725d5298ab381957db2eb96f91364b764bdd6824884ad09ca12aae55725ca
+    sha256: b3acbe443168ca00a25b8a86ae7d3d4089b40120eee3bfe9b5788d341e073bd2
   style_card:
     path: docs/style-cards/a1.md
     sha256: ab80a17062fdd798da5ae913610458fba4c422cbd77602796516a11d22bbe25a
@@ -53,7 +53,7 @@ level: a1
 manifest_schema: 1
 module_digest:
   path: curriculum/l2-uk-en/evidence/a1/_state/introduction-to-ukrainian/digest-upto-1.yaml
-  sha256: c23078fc61a0d2576de68278edeacb0ca91a506df04c4fb58de5574aff8e06f4
+  sha256: f959eaab13cb81ac25695d518b91f80fd34b2d7cc48c7fb1f5cd4c1fc7225446
 previous_attempt: null
 recap: false
 review_eligible: true

@@ -2,42 +2,121 @@ checks:
 - check: 1
   status: passed
 - check: 2
-  code: '2'
-  layer: pack
-  reason: 'evidence_gap: [{"detail": "Consolidation activity a2 is planned as group-sort for English routine cards with empty
-    targets in an a1-orientation lesson, which conflicts with the A1 fresh-activity constraints and check 7 requiring a morphological
-    grouping_feature (Gender, Number, Case, Person, or VerbForm), group value, and W- word record with matching learner word
-    forms for every entry.", "need": "word_form", "step": "s2"}]'
-  status: failed
-  step: s2
+  status: passed
 - check: 3
-  reason: prior_check_failed
-  status: not_checked
+  status: passed
 - check: 4
-  reason: prior_check_failed
-  status: not_checked
+  details:
+    draft_report:
+      lessons:
+      - explanation_coverage: not_available_at_this_stage
+        n: 1
+        planned_workbook: 1
+        rendered_and_playable: not_available_at_this_stage
+        response_opportunities: not_available_at_this_stage
+      - explanation_coverage:
+          explained: 6
+          total: 6
+        n: 2
+        planned_workbook: 1
+        rendered_and_playable: not_available_at_this_stage
+        response_opportunities:
+          by_type:
+            match-up: 6
+          total: 6
+      module:
+        explanation_coverage: not_available_at_this_stage
+        inline_activities: 4
+        inline_response_opportunities_total: not_available_at_this_stage
+        planned_workbook_total: 2
+        rendered_and_playable_total: not_available_at_this_stage
+        response_opportunities_by_type: not_available_at_this_stage
+        response_opportunities_total: not_available_at_this_stage
+        workbook_activities: 2
+        workbook_response_opportunities_total: not_available_at_this_stage
+      module_slug: introduction-to-ukrainian
+      rendered: not_available_at_this_stage
+      stage: draft
+  status: passed
 - check: 5
-  reason: prior_check_failed
-  status: not_checked
+  status: passed
 - check: 6
-  reason: prior_check_failed
-  status: not_checked
+  details:
+    not_checked:
+    - lesson_structural_minimums_not_calibrated
+    ukrainian_share: 0.0
+    ukrainian_tokens: 0
+    urok_tokens: 608
+  status: passed
 - check: 7
-  reason: prior_check_failed
-  status: not_checked
+  details:
+    open_questions: 0
+    requirement_receipts: []
+    tokens: 962
+  status: passed
 - check: 8
-  reason: prior_check_failed
-  status: not_checked
+  details:
+    answered: 0
+    questions: 0
+  status: passed
 - check: 9
-  reason: prior_check_failed
-  status: not_checked
+  status: passed
 - check: 10
-  reason: prior_check_failed
+  reason: grammar_checker_undecided
   status: not_checked
 - check: 11
-  reason: prior_check_failed
-  status: not_checked
+  details:
+    verify_shippable:
+      corpus_hammer_required: true
+      level: a1
+      render_fully_validated: true
+      shippable: true
+      slug: introduction-to-ukrainian
+      steps:
+      - detail: all 2 planned lesson files present
+        missing_count: 0
+        missing_lesson_ids: []
+        passed: true
+        planned_count: 2
+        reason: planned_lessons_present
+        required_count: 2
+        required_lesson_ids:
+        - 1
+        - 2
+        step: fresh_lessons
+      - detail: 'lesson 1: all four tabs present'
+        lesson_id: 1
+        missing_tabs: []
+        passed: true
+        reason: lesson_tabs_present
+        step: fresh_tabs.1
+      - detail: 'lesson 2: all four tabs present'
+        lesson_id: 2
+        missing_tabs: []
+        passed: true
+        reason: lesson_tabs_present
+        step: fresh_tabs.2
+      - detail: page compiled with Astro MDX; all 4 JSON.parse(`…`) island prop(s) evaluate
+        layer: null
+        passed: true
+        step: mdx_compile.1
+      - detail: page compiled with Astro MDX; all 2 JSON.parse(`…`) island prop(s) evaluate
+        layer: null
+        passed: true
+        step: mdx_compile.2
+      - detail: page compiled with Astro MDX; all 0 JSON.parse(`…`) island prop(s) evaluate
+        layer: null
+        passed: true
+        step: mdx_compile.index
+      - detail: compiled and evaluated 3/3 fresh MDX pages
+        passed: true
+        step: mdx_render
+      - detail: astro build green
+        layer: null
+        passed: true
+        step: astro_build
+  status: passed
 level: a1
 n: 2
-passed: false
+passed: true
 slug: introduction-to-ukrainian

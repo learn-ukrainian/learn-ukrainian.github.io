@@ -70,7 +70,7 @@ Size the lesson to its job and content. About 45 minutes of total learner work, 
   - Binding targets: []. Scored keys and word target_record values come from these records; unscored presentations use these words. Distractors and excluded words are not targets. An empty list has no word targets; focus cannot override this declaration.
   - Binding learner_reads: []. The learner reads only this declared pack print (the complete record for an id, or its selected words); teacher framing and focus cannot expand it.
 
-- `a2`: type: `group-sort`, placement: `workbook`, focus: A learner wants to greet a volunteer and complete a name field at a community event. They have a short study period and a filled-out sample form. Sort flawed English routine cards by what each misses, the oral goal, the writing goal or the available time. Every card misses exactly one requirement. In feedback, identify the clue and show a small repair for each routine. Keep the form and greetings as English-described resources.
+- `a2`: type: `match-up`, placement: `workbook`, focus: A learner wants to greet a volunteer and complete a name field at a community event, with a short study period and a filled-out sample form. Give three flawed English routine cards, each missing exactly one requirement, and match each card to what it misses: the oral goal, the writing goal or the available time. Use left_role question for the routine card and right_role answer for the missing requirement, with one key per pair. In each pair's why, identify the clue and show a small repair for that routine. Keep the form and greetings as English-described resources.
   - Binding targets: []. Scored keys and word target_record values come from these records; unscored presentations use these words. Distractors and excluded words are not targets. An empty list has no word targets; focus cannot override this declaration.
   - Binding learner_reads: []. The learner reads only this declared pack print (the complete record for an id, or its selected words); teacher framing and focus cannot expand it.
 
@@ -585,7 +585,7 @@ lesson:
   module: "a1/introduction-to-ukrainian"
   n: 2
 inputs:
-  plan_sha256: "48f0e55008ec4cc06712ebe3d72d7fb2d890686dda8d9bcd48f0c7356e165fcf"
+  plan_sha256: "6316f6471a554f4f5889d420b2f24db4152b0ab898a36eec2b9a3e62f5a575ac"
   pack_lock: "e647a7732ddd77c8145b6e3c6ad643a5845a7bb1250261e327253414f10dbe63"
   words_lock: "2cd918ed54d879cfeaeded39f3cb367e827ce159393a182c4266eb30685d2bcb"
   lesson_lock_entry_sha256: "133dc16743f6cabf97e6e477ad2e814a42a6efa9be82831067377fa1db3417dc"

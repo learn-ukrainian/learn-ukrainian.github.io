@@ -48,7 +48,7 @@ Size the lesson to its job and content. About 45 minutes of total learner work, 
 
 #### Step `s2`
 - kind: teach
-- teach: T-002 dates the beginning of the new Ukrainian literary language to Kotliarevskyi's 1798 publication. Explain that the date marks a change in the literary tradition. It gives no date for the first Ukrainian writing or the beginning of spoken Ukrainian.
+- teach: T-002 dates the beginning of the new Ukrainian literary language to 1798, when the first three parts of Kotliarevskyi's Eneida appeared in print. Explain that the date marks a change in the literary tradition. It gives no date for the first Ukrainian writing or the beginning of spoken Ukrainian.
 
 
 
@@ -77,7 +77,7 @@ Size the lesson to its job and content. About 45 minutes of total learner work, 
   - Binding targets: []. Scored keys and word target_record values come from these records; unscored presentations use these words. Distractors and excluded words are not targets. An empty list has no word targets; focus cannot override this declaration.
   - Binding learner_reads: []. The learner reads only this declared pack print (the complete record for an id, or its selected words); teacher framing and focus cannot expand it.
 
-- `a2`: type: `match-up`, placement: `inline`, focus: English-only match-up on T-002's 1798 date with two pairs. Pair “What began with Kotliarevskyi's 1798 publication?” with “the new Ukrainian literary language”, and “What does the 1798 date not tell you?” with “when Ukrainian was first written or first spoken”. Use left_role question and right_role answer; each answer fits only its own question. In each why, ground the distinction in T-002 and add that 1798 is not the start of spoken Ukrainian.
+- `a2`: type: `match-up`, placement: `inline`, focus: English-only match-up on T-002's 1798 date with two pairs. Pair “What began when the first three parts of Kotliarevskyi's Eneida appeared in print in 1798?” with “the new Ukrainian literary language”, and “What does the 1798 date not tell you?” with “when Ukrainian was first written or first spoken”. Use left_role question and right_role answer; each answer fits only its own question. In each why, ground the distinction in T-002 and add that 1798 is not the start of spoken Ukrainian.
   - Binding targets: []. Scored keys and word target_record values come from these records; unscored presentations use these words. Distractors and excluded words are not targets. An empty list has no word targets; focus cannot override this declaration.
   - Binding learner_reads: []. The learner reads only this declared pack print (the complete record for an id, or its selected words); teacher framing and focus cannot expand it.
 
@@ -658,7 +658,7 @@ lesson:
   module: "a1/introduction-to-ukrainian"
   n: 1
 inputs:
-  plan_sha256: "48f0e55008ec4cc06712ebe3d72d7fb2d890686dda8d9bcd48f0c7356e165fcf"
+  plan_sha256: "6316f6471a554f4f5889d420b2f24db4152b0ab898a36eec2b9a3e62f5a575ac"
   pack_lock: "e647a7732ddd77c8145b6e3c6ad643a5845a7bb1250261e327253414f10dbe63"
   words_lock: "2cd918ed54d879cfeaeded39f3cb367e827ce159393a182c4266eb30685d2bcb"
   lesson_lock_entry_sha256: "43ed4024c9ee5053aeae1f45cf0e82b766584bb478385c5103b46461c808bd8b"

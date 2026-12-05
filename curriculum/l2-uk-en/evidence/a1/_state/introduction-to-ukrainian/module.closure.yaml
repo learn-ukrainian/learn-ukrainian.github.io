@@ -1,13 +1,43 @@
 closure_schema: 1
 lessons:
-- current_manifest_sha256: 802a7fce109e23c25ad89ceb7b2ff7ae3403f040d4a62f9ba0ee5cee4ccc00c9
+- current_manifest_sha256: e1d98c62b4fe3ebe2eb016e74bcb887fee739da242be133fd6fc595654f0cb3d
   kind: lesson
-  lesson_sha256: d06d653ce555161dd12c5c37901c9e810442e3e960c56c34a50c17f61717ac96
+  lesson_sha256: 5a21c82724c19d011b8528bb8372b1f27f7359a53f30028b5605656ac7e77b43
   n: 1
-- current_manifest_sha256: null
+- current_manifest_sha256: ffc2b38e26514594e68d31c04c84d863003521f38792c0c04eea868603344307
   kind: lesson
-  lesson_sha256: null
+  lesson_sha256: 1edb56eb902d4cba2fb6996883ef0e99e67e225a604ab4ef42258cff2b1e0813
   n: 2
 level: a1
 slug: introduction-to-ukrainian
-stale: []
+stale:
+- current_sha256: e86968514d7f586e03827bd3237326ceb25521933979b9faea2c04fd0f4d2168
+  input: inputs.gate_report
+  manifest_sha256: 802a7fce109e23c25ad89ceb7b2ff7ae3403f040d4a62f9ba0ee5cee4ccc00c9
+  n: 1
+  path: curriculum/l2-uk-en/evidence/a1/_state/introduction-to-ukrainian/lesson-1.gates.yaml
+  recorded_sha256: c0d81eb4a630ddf355c50a8a558288dff5833d2c2ec5838e5920c947c352953d
+- current_sha256: 5a21c82724c19d011b8528bb8372b1f27f7359a53f30028b5605656ac7e77b43
+  input: inputs.lesson
+  manifest_sha256: 802a7fce109e23c25ad89ceb7b2ff7ae3403f040d4a62f9ba0ee5cee4ccc00c9
+  n: 1
+  path: site/src/content/docs/a1/introduction-to-ukrainian/1.mdx
+  recorded_sha256: d06d653ce555161dd12c5c37901c9e810442e3e960c56c34a50c17f61717ac96
+- current_sha256: 6316f6471a554f4f5889d420b2f24db4152b0ab898a36eec2b9a3e62f5a575ac
+  input: inputs.plan
+  manifest_sha256: 802a7fce109e23c25ad89ceb7b2ff7ae3403f040d4a62f9ba0ee5cee4ccc00c9
+  n: 1
+  path: curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml
+  recorded_sha256: 48f0e55008ec4cc06712ebe3d72d7fb2d890686dda8d9bcd48f0c7356e165fcf
+- current_sha256: b3acbe443168ca00a25b8a86ae7d3d4089b40120eee3bfe9b5788d341e073bd2
+  input: inputs.provenance
+  manifest_sha256: 802a7fce109e23c25ad89ceb7b2ff7ae3403f040d4a62f9ba0ee5cee4ccc00c9
+  n: 1
+  path: curriculum/l2-uk-en/evidence/a1/_state/introduction-to-ukrainian/lesson-1.provenance.yaml
+  recorded_sha256: a7b725d5298ab381957db2eb96f91364b764bdd6824884ad09ca12aae55725ca
+- current_sha256: f959eaab13cb81ac25695d518b91f80fd34b2d7cc48c7fb1f5cd4c1fc7225446
+  input: module_digest
+  manifest_sha256: 802a7fce109e23c25ad89ceb7b2ff7ae3403f040d4a62f9ba0ee5cee4ccc00c9
+  n: 1
+  path: curriculum/l2-uk-en/evidence/a1/_state/introduction-to-ukrainian/digest-upto-1.yaml
+  recorded_sha256: c23078fc61a0d2576de68278edeacb0ca91a506df04c4fb58de5574aff8e06f4

@@ -1,19 +1,15 @@
-attempts:
-- at: '2026-12-05T14:00:57.908619Z'
-  attempt: 1
-  code: '2'
-  failed_check: 2
+attempts: []
+last_success:
+  at: '2026-12-05T14:51:07.826934Z'
   inputs:
     card_sha256: ab80a17062fdd798da5ae913610458fba4c422cbd77602796516a11d22bbe25a
+    draft_sha256: 7a218f4f7dd118fa91c18fe8d9691fd999c243af464aea8ca1f13b6b8d73dffe
     pack_lock: e647a7732ddd77c8145b6e3c6ad643a5845a7bb1250261e327253414f10dbe63
-    plan_sha256: 48f0e55008ec4cc06712ebe3d72d7fb2d890686dda8d9bcd48f0c7356e165fcf
-    prompt_sha256: e74e84a09146202606db50017f09ce830389d74a9396f929ae778768bb3f1c8c
+    plan_sha256: 6316f6471a554f4f5889d420b2f24db4152b0ab898a36eec2b9a3e62f5a575ac
+    prompt_sha256: e10962a3c86a92ab8a1c653f71026deb1b1ff8cdef96beafd4a9287fc0c231e8
     words_lock: 2cd918ed54d879cfeaeded39f3cb367e827ce159393a182c4266eb30685d2bcb
-  reason: 'evidence_gap: [{"detail": "Consolidation activity a2 is planned as group-sort for English routine cards with empty
-    targets in an a1-orientation lesson, which conflicts with the A1 fresh-activity constraints and check 7 requiring a morphological
-    grouping_feature (Gender, Number, Case, Person, or VerbForm), group value, and W- word record with matching learner word
-    forms for every entry.", "need": "word_form", "step": "s2"}]'
+  through_check: 12
 n: 2
 regenerations: 0
 slug: introduction-to-ukrainian
-terminal_layer: pack
+terminal_layer: null
