@@ -309,14 +309,25 @@ def derive_record_kind(ref: str | None, tab: str | None = None) -> str:
     raise AssemblerError("unknown_record_prefix", f"unknown record prefix in identifier {ref!r}", layer="engine")
 
 
-# Recorded word models hosted as plain audio files play inline; any other V- record stays a link (#13687).
+# A recorded word model committed to the site as a whole audio clip plays inline; any other V- record,
+# including every external URL and every segment, stays a link (#13687). The lesson layout's CSP
+# allows media only from the site's own origin (media-src 'self').
 _AUDIO_PATH_RE = re.compile(r"\.(?:mp3|ogg|oga|opus|wav|m4a)\Z", re.IGNORECASE)
 _IMAGE_PUBLIC_PREFIX = "site/public/"
 
 
 def is_audio_url(url: str) -> bool:
-    """True when a V- record's URL names an audio file the page can play with <audio>."""
-    return bool(_AUDIO_PATH_RE.search(urlsplit(url).path))
+    """True when a V- record's URL is a same-origin site path to a whole audio clip the page can play."""
+    parts = urlsplit(url)
+    return (
+        not parts.scheme
+        and not parts.netloc
+        and parts.path.startswith("/")
+        and not parts.path.startswith("//")
+        and not parts.query
+        and not parts.fragment
+        and bool(_AUDIO_PATH_RE.search(parts.path))
+    )
 
 
 def _jsx_text(value: str) -> str:
