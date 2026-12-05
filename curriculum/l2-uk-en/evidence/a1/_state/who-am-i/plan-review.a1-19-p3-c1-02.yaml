@@ -1,0 +1,74 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-19-p3-c1-02"
+  attempt_id: "a1-19-p3-c1-02"
+  manifest_sha256: "435a0b1dfbdc6da69f068b786eb1ad5e321de9565f8283886458612b781ac796"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "430aa1a770c10cb909468c0f1fa71cadd9197a93e9a039c714314043e3ea06ad"
+checks:
+  closing_shape: clean
+  # The standalone recap combines the course card, worked identity turns, and a change of profile or listener.
+  title_describes_job: clean
+  # The title uses the taught name formula. The subtitle covers the four teaching lessons.
+  # search_text, T-204 1-klas-bukvar-zaharijchuk-2025-2_s0061, rr-413d80fd67a8a75fed74, attests «Мене звати».
+  title_quantities: clean
+  # Neither title field makes an inventory-count claim.
+  quoted_forms: clean
+  # verify_words, W-001/W-195/W-245/W-246/W-298/W-312 and the T-202/T-206/T-211 pairs, rr-ef6592df9bb7108c80e7 and rr-9f4ca2225845155bec26.
+  # inspect_words, marker-free readings for the intended words, rr-03616ff25629d450c760. The sound cues are syllable models.
+  # verify_stress, W-195 "Канади — ok: Кана́ди", rr-e4b61c1ee24566bab3c9. W-312 "Аргентини — ok: Аргенти́ни", rr-8c69b275122eb2a0f2fd.
+  # search_text, T-205, 6-klas-ukrmova-avramenko-2023_s0007, rr-92bb56ff67efe7c0d6ec. T-213, 5-klas-ukrmova-avramenko-2022_s0081, rr-70a4ec4620738034544e.
+  # check_russian_shadow, W-246 rr-a6c41605c831f0735b85. W-195 rr-fd357f5ae5016743bd97 is a proper-name match.
+  # W-195 follow-up: search_heritage rr-ff248fb80b91171ebb37, search_style_guide rr-341b188ba8284642c236, search_text (Антоненко-Давидович) rr-8acdff0207f9c40964bf.
+  sequencing: clean
+  # The plan builds on position 2's letter, stress and greeting work, then moves through badges, name turns, fixed origin replies and the course card.
+  # search_text, T-208 ulp-1-00-lesson-notes_l0004_w010, rr-058ec48953ae45dc9a61, supports the fixed origin frame used in L3.
+  sizing: clean
+  # L2 has the heaviest new load. The surname is spoken rehearsal and the extra recordings offer optional replay.
+  # L4's copying prepares a reusable cue for the standalone exchange. The recap asks learners to recombine that material.
+  inventory: clean
+  # query_cefr_level, PULS A1 for W-245/W-246/W-226/W-227/W-196, rr-aa4c90a21073c0edad7f, rr-15d1415e7ae30223b15b, rr-ec0bf92c130eac44905d, rr-f7a80060bbe2fabac121, rr-00d68dd8a1c15f337eea.
+  # query_grac, W-245/W-246/W-226/W-227/W-196, rr-e85ec39d49c5bbf102f5, rr-2fc93fb90a6c9601dfce, rr-bda87869b287a24ba047, rr-589123f4c3b3a902c127, rr-fe565a77e699bda50cb9.
+  # PULS has no entries for the names, countries or formulas. search_text grounds W-091/W-093 (primer s0058, rr-4e4010eaae779b711a44), W-195/W-312 (ULP 1-04, rr-058ec48953ae45dc9a61) and W-296/W-298 (ULP 1-03, rr-8a209b058301867a78ad).
+  # The badges recycle the yes/no replies, and the recap recycles greetings and farewells. L3's extra role labels stay in supported listening.
+  activities: [F-01]
+  # Workbook rotation is match-up in L1, quiz and match-up in L2, quiz in L3, and match-up in L4. The repeated types progress from badge and turn recognition to origin and stress retrieval, then voicing classification.
+  # L3 a2 is a fair R-19 quiz. The worked profile supplies the country cue, and separate syllable-number items retrieve the verified stress (W-195/W-312 receipts above).
+  # L5 s1 uses English instructions and requires a spoken Ukrainian exchange. Changing profiles or listeners changes the name, occupation, origin or greeting and farewell the learner must retrieve.
+  # search_text, ULP 1-03 ulp-1-00-lesson-notes_l0003_w005, rr-8a209b058301867a78ad, and 6-klas-ukrmova-avramenko-2023_s0007, rr-92bb56ff67efe7c0d6ec, support role-based exchange practice.
+  # The accepted L1 a1 residual remains visible in the plan. Both doctor cards cue the same initial letter.
+  evidence_fit: clean
+  # search_text, T-217 uni-ukrmova-sulm-attestation-vspu-2021_p0013, rr-5a375fdc2a4148989d33, grounds the tongue movement.
+  # T-207 2-klas-ukrmova-bolshakova-2019-1_s0048, rr-f9433d2f46132eb56c6b, and query_pravopys § 26, rr-06edfc23d4b978771fc1, ground the soft sign.
+  # T-210/T-214 5-klas-ukrmova-zabolotnyi-2023_s0108, rr-d1315ce01f327e757c5d, ground hardness before the taught vowel. T-202/T-212 5-klas-ukrmova-avramenko-2022_s0078, rr-97a22198d9fb2ec36e6b, ground the voicing demonstration.
+  # search_resources, catalogue 951, rr-8653f3ee879cc185ed8d, verifies the publisher's letter pairing. Clip boundaries remain unverified through Sources.
+  standard_and_ulp: clean
+  # L3 serves S-201/line 588 with spoken syllables and L1–L3 serve S-202/line 485 with occupations. The arc assigns line breaking to a later position.
+  # search_text, T-203 5-klas-ukrmova-avramenko-2022_s0085, rr-2ffae73e6c5138e13bc3. T-208 ulp-1-00-lesson-notes_l0004_w010, rr-058ec48953ae45dc9a61. T-209 ulp-1-00-lesson-notes_l0008_w003, rr-ddff03d96e764b3eeb46.
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - { lesson: 1, activity: a3, quote: "First, choose which clip begins with the soft consonant Л before і." }
+      - { lesson: 2, activity: a3, quote: "First, listen to both clips and choose which clip contains the soft final Н of день." }
+    dimension: activity
+    severity: MAJOR
+    claim: >-
+      A learner can answer the scored choices without hearing the hard–soft distinction.
+      In lesson 1, V-205 and V-207 change both the consonant and the following vowel.
+      In lesson 2 item 1, V-217 places the target at the start and V-213 at the end,
+      and the prompt names the word to select. Lesson 2 item 2 checks letter identification.
+      The cited teaching model, search_text T-201 (5-klas-ukrmova-avramenko-2022_s0076),
+      directs attention to the first sound in both words and compares two versions of
+      the same consonant. The approved clips can support guided comparison. Treat these
+      results as clip recognition. A scored check of softness needs a sourced comparison
+      that keeps consonant identity and word position consistent and gives no word cue for the key.
+    evidence: { receipt: "rr-62450c32fc15bd6f7ef6" }
+    expected: "Коли вимовляєте перший звук у цих словах"
+    could_be_a_gate: "no"

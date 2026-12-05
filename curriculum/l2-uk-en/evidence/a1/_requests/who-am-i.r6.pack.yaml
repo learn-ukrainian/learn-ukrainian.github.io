@@ -184,8 +184,8 @@ videos:
     https://www.ukrainianlessons.com/ph-alphabet/, table row Д д, Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea.
     Focus on the hard opening consonant before е; the example word stays listening exposure. Same-origin lossless
     excerpt of https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/6_d_derevo.mp3 (source SHA-256
-    323dd68ba5cd1a02c578307f2974560e016a73a4205842dee9f39f9f4e035ee9; cut 1.05s to 1.92s via ffmpeg -i <source>
-    -ss 1.05 -to 1.92 -c:a copy v205-d.mp3; excerpt SHA-256 bd3a21fedf173703870895c0920b4d26c85d7594e6730e67ba9dbe86a152bd99).
+    323dd68ba5cd1a02c578307f2974560e016a73a4205842dee9f39f9f4e035ee9; cut 0.95s to 1.92s via ffmpeg -i <source>
+    -ss 0.95 -to 1.92 -c:a copy v205-d.mp3; excerpt SHA-256 689dd9f33c398cdef9fda67b49319a96650afdff8f1d200343ba23612729184b).
   models:
     letters:
     - Д
@@ -211,8 +211,8 @@ videos:
     https://www.ukrainianlessons.com/ph-alphabet/, table row Л л, Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea.
     Focus on the opening soft consonant before і; the example word stays listening exposure. Same-origin lossless
     excerpt of https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/16_l_litak.mp3 (source SHA-256
-    1acd53759c6ee66d5f1be1870a7d580e8239824a9fd5ef879ec218de37c381d2; cut 0.95s to 1.88s via ffmpeg -i <source>
-    -ss 0.95 -to 1.88 -c:a copy v207-l.mp3; excerpt SHA-256 a559b29592ebb7df77fad2e42ec931207f46f511cd7f80478bd6e135b57e0d5b).
+    1acd53759c6ee66d5f1be1870a7d580e8239824a9fd5ef879ec218de37c381d2; cut 0.90s to 1.88s via ffmpeg -i <source>
+    -ss 0.90 -to 1.88 -c:a copy v207-l.mp3; excerpt SHA-256 69a7678aa91e56357b5f48c356b31f77fb5369aaee6e6f2e44057a47f53a8dff).
   models:
     letters:
     - Л
@@ -234,11 +234,12 @@ videos:
 - id: V-209
   url: /audio/a1/who-am-i/v209-z.mp3
   channel: Ukrainian Lessons
-  use: Optional alphabet cue. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row З з, Play button.
-    Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256 922209e1284f455d80bb6717d83d75c7c293234248cabd7ae8b2ddd8bea28f5a.
-    Focus on the opening consonant of the example word. The example word is optional listening exposure. Same-origin
-    copy of https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/10_z_zub.mp3 (source and local SHA-256
-    922209e1284f455d80bb6717d83d75c7c293234248cabd7ae8b2ddd8bea28f5a).
+  use: Initial З in the example word «зуб» (word-only excerpt; letter-name lead-in excluded). Publisher
+    https://www.ukrainianlessons.com/ph-alphabet/, table row З з, Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea.
+    Focus on the opening consonant of the example word; the example word stays listening exposure. Same-origin lossless
+    excerpt of https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/10_z_zub.mp3 (source SHA-256
+    922209e1284f455d80bb6717d83d75c7c293234248cabd7ae8b2ddd8bea28f5a; cut 1.05s to 1.96s via ffmpeg -i <source>
+    -ss 1.05 -to 1.96 -c:a copy v209-z.mp3; excerpt SHA-256 bd2665ff112d0d6cfd086be184aec55592bbdbcea9480269bd500828f5cd22ac).
   models:
     letters:
     - З
@@ -334,7 +335,7 @@ videos:
     https://www.ukrainianlessons.com/ph-alphabet/, table row Н н, Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea.
     Focus on the hard initial consonant; the example word stays listening exposure. Same-origin lossless excerpt
     of https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/18_n_nozhytsi.mp3 (source SHA-256 6a7696925445eade19f709f90bb150b132bd2479726c5926fc1b28835f86730c;
-    cut 1.10s to 2.15s via ffmpeg -i <source> -ss 1.10 -to 2.15 -c:a copy v217-n.mp3; excerpt SHA-256 8f1729f6c874f2ee46908abf4c825acdf261a9f9a6a586ccc903117c90bf8959).
+    cut 1.00s to 2.15s via ffmpeg -i <source> -ss 1.00 -to 2.15 -c:a copy v217-n.mp3; excerpt SHA-256 36bf533a923cb56468449236f2a09312d0efc2755393549ab33c7bb25a515ca5).
   models:
     letters:
     - Н

@@ -3,7 +3,7 @@ module: who-am-i
 level: a1
 sequence: 3
 slug: who-am-i
-version: '21.0'
+version: '22.0'
 title: Мене звати...
 subtitle: Names, occupations, origin, syllables and consonant contrasts
 focus: Introduce yourself and ask about identity in an adult or teen first meeting. Use English support
@@ -55,6 +55,7 @@ changelog:
 - '17.0 (2026-12-04): Model both consonant cues by ear, give an unscored playback fallback, and score country stress from marked print.'
 - '20.0 (2026-12-05): Apply approved fixes for Contract 1 F-01 (ground L1 s1/a3 and L2 s1/a3 in T-217 palatalization raising of the middle of the tongue body toward the hard palate alongside T-201, with I-201/I-202 diagrams), F-02 (bind attributed I-205..I-209 role cards and same-origin audio for L3 a3), L2 a3 item 2 (owner Option A: replace soft-sign sound target with hard initial N in V-217), L5 s1 raw-ID wording fix (claude-cto 21:46Z: replace V-218, V-214, W-074, V-215, V-216 with plain English descriptions), #13715 revision-2 item_kinds declarations (L1 a1 letter/letters W-245/W-246 with I-203/I-204; L1 a3 and L2 a3 item 1 feature/diagrams; L2 a3 item 2 listening/letters; L3 a2 feature/syllable-numbers + vocabulary/words; L3 a3 listening/images), and claude-cto 22:10Z Options 1A/2A/3A + Owner R1-R3 audit (L1 a1/a2/a3 keep; L2 a1 keep, a2 split W-296/W-298 into workbook match-up a4 per Option 1A, a3 item 2 replaced; L3 a1/a3 keep, a2 item 1 uses W-195/W-312 genitive forms and item 2 recalls taught stress per Option 2A; L4 a1/a3 keep, a2 re-typed from odd-one-out to workbook match-up per Option 3A; L5 s1 task keep).'
 - '21.0 (2026-12-05): Repair Contract 1 pass-1 (a1-19-p3-c1-01) REVISE findings per turn-a1-19 22:45Z approval: F-01 Option (b) removes unsourced/inaccurate tongue diagrams I-201/I-202 from pack and L1/L2 s1 and re-types L1 a3 and L2 a3 item 1 from feature/diagrams to listening/clips (L1 a3 contrasts word-only V-205 hard initial D before e vs V-207 soft initial L before i; L2 a3 item 1 contrasts word-only V-217 hard initial N vs V-213 soft final N of W-076) while keeping the T-217/T-201 palatalization gesture in teach prose and feedback; F-02 trims letter-name lead-ins losslessly from V-217 (and V-205/V-207 as same-class fix) so clips contain only the spoken target word; F-03 MINOR (L1 a1 both doctor cards map to initial L) carried as approved residual.'
+- '22.0 (2026-12-05): Repair Contract 1 pass-2 (a1-19-p3-c1-02 F-01 MAJOR) and companion R6 audit (a1-19-p3-c1-02-r1r6) per turn-a1-19 23:12Z Option A approval: re-type L1 a3 from quiz to unscored observe (guided hard-vs-soft listening and T-217/T-201 tongue-body gesture on V-205 and V-207); convert L2 a3 to a 2-item listening/letters quiz (V-217 -> N from [N, Z, U, H] and word-only V-209 -> Z from [Z, U, Kh, H]) while keeping the V-217 vs V-213 hard/soft comparison as guided observation in L2 s1/a1 (hard/soft contrast is taught and observed, not scored, in L1-L2; carried as residual); re-trim V-205, V-207, V-209, V-217 cleanly inside raw silence gaps; fix R6 wording in L1/L2 V-203 use, L5 V-201 use, and L5 s1.task.instruction_en.'
 arc_ref:
   level: a1
   position: 3
@@ -219,32 +220,21 @@ lessons:
     - W-096
     learner_reads: []
   - id: a3
-    type: quiz
+    type: observe
     placement: inline
-    focus: Listen to the two worked word-only recordings V-205 (hard initial Д before е) and V-207 (soft
-      initial Л before і), worked in s1. First, choose which clip begins with the soft consonant Л before і.
-      Second, choose which clip begins with the hard consonant Д before е. Explain in the answer feedback
-      using T-217 and T-201 how raising the middle of the tongue body toward the hard palate distinguishes
-      the soft consonant from the hard consonant, and without playback show the printed contrast cues
-      without scoring.
+    focus: Guided hard-versus-soft listening and pronunciation check (unscored). Replay the two word-only
+      recordings V-205 (hard initial Д before е) and V-207 (soft initial Л before і), then say the taught
+      paired syllables ле and лі and не in мене versus Ні in Ніна aloud. Follow T-217 and T-201 to notice
+      how raising the middle of the tongue body toward the hard palate produces the soft consonant while
+      keeping the middle of the tongue body neutral produces the hard consonant.
     targets: []
     learner_reads: []
-    options: []
-    item_kinds:
-    - kind: listening
-      options_from: clips
-      target_record: Л
-      option_records: [V-205, V-207]
-    - kind: listening
-      options_from: clips
-      target_record: Д
-      option_records: [V-207, V-205]
   videos:
   - evidence: V-201
     use: 'Lesson 1 s1: optional whole-video exposure to the first-meeting situation. Rehearse the taught turns
       with the visible cues.'
   - evidence: V-203
-    use: Optional alphabet overview.
+    use: Listen to the Ukrainian alphabet recording and spot the four new letters Д, К, Л, and С.
   - evidence: V-205
     use: Word-only recording of hard initial Д before е for the hard-versus-soft consonant contrast.
   - evidence: V-206
@@ -325,7 +315,7 @@ lessons:
       Compare the word-only hard initial Н modelled in V-217 with the final soft Н in день, using V-213,
       and replay both clips so the learner hears the contrast directly. Use
       T-207 to show that ь marks the preceding consonant's softness and has no separate sound. Match З, У, Х, ь and Г to
-      their printed cues. Offer the same-origin recordings as optional pronunciation help.
+      their printed cues, play the word-only recording V-209 for initial З, and offer the remaining same-origin recordings as optional pronunciation help.
     introduces:
       letters: *id004
       grammar: &id005
@@ -407,7 +397,9 @@ lessons:
       Rehearse both roles in the receptionist's name exchange with the printed question and a worked
       reply. Give the profile's occupation using the model from lesson 1. For the informal route,
       rehearse giving the worked names in turn. For the reception card with a surname field, replay
-      the recorded opening and append the worked surname aloud.
+      the recorded opening and append the worked surname aloud. Replay the word-only hard initial Н
+      recording (V-217) beside the soft final Н of день (V-213) as guided listening and feel the middle
+      of the tongue body rise toward the hard palate on the soft final consonant (T-217, T-201, T-207).
     targets:
     - W-226
     - W-227
@@ -461,26 +453,21 @@ lessons:
   - id: a3
     type: quiz
     placement: inline
-    focus: Replay the worked word-only hard opening Н clip (V-217) and the soft final Н of день (V-213).
-      First, listen to both clips and choose which clip contains the soft final Н of день.
-      Second, listen to the word-only hard opening consonant in V-217 and choose the letter for that heard
-      sound from the printed choices. In feedback, explain using T-217 and T-201 that raising the middle of
-      the tongue body toward the hard palate makes the final Н of день soft—marked in print by ь, which adds
-      no sound of its own—while V-217 starts with hard Н. Without playback, show the printed contrast cues
-      without scoring.
-    targets:
-    - W-076
+    focus: Listen to two word-only recordings worked in s1 and identify each clip's opening consonant letter
+      from the printed choices. First, listen to V-217 and choose its opening letter Н from Н, З, У, Г.
+      Second, listen to V-209 and choose its opening letter З from З, У, Х, Г. In feedback, link each heard
+      initial consonant back to its printed letter cue from s1 (and remind the learner that V-217's opening
+      Н is hard before о, contrasting with the soft final Н of день heard in s1/a1). Without playback, show
+      the printed letter cues without scoring.
+    targets: []
     learner_reads: []
     options:
     - Н
     - З
     - У
     - Г
+    - Х
     item_kinds:
-    - kind: listening
-      options_from: clips
-      target_record: W-076
-      option_records: [V-217, V-213]
     - kind: listening
       options_from: letters
       host:
@@ -488,6 +475,13 @@ lessons:
         ref: V-217
       target_record: Н
       option_records: [Н, З, У, Г]
+    - kind: listening
+      options_from: letters
+      host:
+        kind: video
+        ref: V-209
+      target_record: З
+      option_records: [З, У, Х, Г]
   - id: a4
     type: match-up
     placement: workbook
@@ -504,9 +498,9 @@ lessons:
     use: 'Lesson 2 s1: optional whole-video exposure to the first-meeting situation. Rehearse the taught turns
       with the visible cues.'
   - evidence: V-203
-    use: Optional alphabet overview.
+    use: Listen to the Ukrainian alphabet recording and spot the new letters З, У, Х, ь, and Г.
   - evidence: V-209
-    use: Optional pronunciation replay for З.
+    use: Word-only recording of initial З for listening and letter identification.
   - evidence: V-210
     use: Optional pronunciation replay for У.
   - evidence: V-211
@@ -995,14 +989,14 @@ lessons:
         origin in English on a separate line.
       instruction_en: Use the completed course card from lesson 4 as your cue. Choose either the
         doctor or the student role for your profile. For a reception card with a separate
-        surname field, replay the recorded surname opening and echo the opening with the lesson 2 worked surname. Keep the surname
-        rehearsal spoken and outside the print cards and scoring. Greet the receptionist with the recorded daytime greeting
+        surname field, replay the recorded surname opening and echo the opening with the lesson 2 worked surname. Say the surname
+        reply aloud after the recording. Greet the receptionist with the recorded daytime greeting
         or the peer with the acquired printed peer greeting. At reception, read the worked
         question as the receptionist and answer it with your profile as the participant. With a
         peer, read their worked name reply, then give your own name. Give your occupation from
         your profile. Use the Canada or Argentina
-        cue from the matching lesson 3 profile to say the practised origin reply. Keep any personal English
-        origin entry as an unscored note. Use the recorded formal farewell with the receptionist or
+        cue from the matching lesson 3 profile to say the practised origin reply. Write any personal English
+        origin note on a separate line. Use the recorded formal farewell with the receptionist or
         the recorded informal farewell with the peer.
         Use the worked exchange to mark each criterion met in your full spoken exchange. Try again
         with a different profile or a different listener.
@@ -1018,7 +1012,7 @@ lessons:
   activities: []
   videos:
   - evidence: V-201
-    use: Optional replay of the first-meeting setting.
+    use: Replay the first-meeting dialogue and listen for the greeting, name question, and farewell.
   - evidence: V-214
     use: Optional replay of the daytime greeting before the reception exchange.
   - evidence: V-215
