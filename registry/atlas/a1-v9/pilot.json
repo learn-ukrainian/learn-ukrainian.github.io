@@ -32,5 +32,12 @@
     "W-061",
     "W-273"
   ],
-  "note": "Design v9 owner preview: 29 frozen A1 selections across all ten parts of speech, 10 verbs including прилетіти."
+  "note": "Design v9 owner preview: 29 frozen A1 selections across all ten parts of speech, 10 verbs including прилетіти.",
+  "homonym_decisions": {
+    "W-264": {
+      "ulif_entry_id": 66678,
+      "sense_gloss": "(складати подяку)",
+      "decided_by": "claude-cto order 2026-12-05T22:46Z: the A1 card sense is ULIF homonym 1"
+    }
+  }
 }

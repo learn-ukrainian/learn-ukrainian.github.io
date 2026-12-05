@@ -139,7 +139,28 @@ def sum20_homonym(
     return matched[0], heads[matched[0]["headword"].lower()]
 
 
-def ulif_binding(readers: SourceReaders, lemma: str, teaching: str, aspect: str | None) -> dict[str, Any]:
+def gloss_homonym(
+    candidates: list[dict[str, Any]], decision: dict[str, Any] | None
+) -> tuple[dict[str, Any] | None, str | None]:
+    """The ULIF homonym named by a recorded sense decision, checked against ULIF's own gloss.
+
+    The decision names the entry and quotes its `sense_gloss`; a decision whose entry is not a
+    candidate or whose gloss does not match the store exactly is refused, never trusted.
+    """
+    if decision is None:
+        return None, None
+    entry = next((e for e in candidates if e["id"] == decision["ulif_entry_id"]), None)
+    require(entry is not None, f"homonym_decision_entry_not_candidate:{decision['ulif_entry_id']}")
+    assert entry is not None
+    require(
+        entry["gloss"] and entry["gloss"] == decision["sense_gloss"], f"homonym_decision_gloss_mismatch:{entry['id']}"
+    )
+    return entry, f"ulif_dictua_entries:{entry['id']} sense_gloss {entry['gloss']} ({decision['decided_by']})"
+
+
+def ulif_binding(
+    readers: SourceReaders, lemma: str, teaching: str, aspect: str | None, decision: dict[str, Any] | None = None
+) -> dict[str, Any]:
     """Bind the lexeme to one ULIF entry by POS (and, for verbs, by aspect label)."""
     fetched = readers.ulif_entries(lemma)
     if all(e["status"] == "not_found" for e in fetched):
@@ -176,7 +197,10 @@ def ulif_binding(readers: SourceReaders, lemma: str, teaching: str, aspect: str 
             }
     decided_by = None
     if len(matching) > 1:
-        entry, decided_by = sum20_homonym(readers, lemma, matching)
+        # ULIF's own sense gloss decides when a recorded decision names it; СУМ-20 decides otherwise.
+        entry, decided_by = gloss_homonym(matching, decision)
+        if entry is None:
+            entry, decided_by = sum20_homonym(readers, lemma, matching)
         if entry is None:
             return {
                 "state": "unresolved:same_label_homonyms",
@@ -252,13 +276,15 @@ def dictionary_block(readers: SourceReaders, lemma: str, teaching: str, head_rea
 # ---------------------------------------------------------------------- verbs
 
 
-def verb_lexeme(readers: SourceReaders, aux: AuxForms, lemma: str, entries: list[int]) -> dict[str, Any]:
+def verb_lexeme(
+    readers: SourceReaders, aux: AuxForms, lemma: str, entries: list[int], decision: dict[str, Any] | None = None
+) -> dict[str, Any]:
     """One verb lexeme: its own aspect column(s) and ULIF binding(s)."""
     columns, bindings, withheld = [], [], []
     for entry in entries:
         forms = readers.entry_forms(entry)
         aspect = verb_aspect(citation(forms, lemma)["tags"])
-        binding = ulif_binding(readers, lemma, "verb", aspect)
+        binding = ulif_binding(readers, lemma, "verb", aspect, decision)
         ulif = readers.ulif_forms(binding["ulif_entry_id"]) if binding["state"] == "bound" else []
         derivatives, d_withheld = verb_derivatives(readers, ulif)
         stress = StressContext(readers, lemma, binding)
@@ -524,6 +550,7 @@ def compile_card(
     readers: SourceReaders,
     aux: AuxForms,
     selection_ids: dict[str, str],
+    homonym_decisions: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     lemma = selection["text"]
     entry_id = selection["entry"]["entry_id"]
@@ -556,7 +583,8 @@ def compile_card(
             own_entries = [entry_id]
     elif len(entries) > 1:
         holds.append("held:meaning_form_link_unreviewed")
-    binding = ulif_binding(readers, lemma, teaching, aspect)
+    decision = (homonym_decisions or {}).get(selection["word_id"])
+    binding = ulif_binding(readers, lemma, teaching, aspect, decision)
     stress = StressContext(readers, lemma, binding)
     headword_stress = stress.helper(lemma, cite["tags"])
     head_readings = [r["reading"].lower() for r in headword_stress["readings"]]
@@ -577,7 +605,7 @@ def compile_card(
     withheld: list[dict[str, Any]] = []
     parts = tag_parts(cite["tags"])
     if teaching == "verb":
-        lexeme = verb_lexeme(readers, aux, lemma, own_entries)
+        lexeme = verb_lexeme(readers, aux, lemma, own_entries, decision)
         paradigm = {"profile": "verb_paired", "own_columns": lexeme["columns"], "partner_columns": []}
         withheld = lexeme["withheld"]
         binding = {"by_aspect": lexeme["ulif"]}
@@ -745,7 +773,7 @@ def compile_pilot(root: Path, readers: SourceReaders) -> tuple[list[dict[str, An
         if selection is None or selection["status"] != "selected" or not selection.get("card_id"):
             raise Refusal(f"selection_not_allocated:{word_id}")
         try:
-            out.append(compile_card(selection, readers, aux, selection_ids))
+            out.append(compile_card(selection, readers, aux, selection_ids, pilot.get("homonym_decisions")))
         except Refusal as refusal:
             raise Refusal(f"{word_id}:{refusal}") from refusal
     receipt = {

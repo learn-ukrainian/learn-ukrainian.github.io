@@ -163,11 +163,14 @@ class SourceReaders:
 
     def ulif_entries(self, lemma: str) -> list[dict[str, Any]]:
         rows = self.sources.execute(
-            "SELECT id, canonical_headword, grammatical_label, content_sha256, status FROM ulif_dictua_entries "
+            "SELECT id, canonical_headword, grammatical_label, content_sha256, status, sense_gloss FROM ulif_dictua_entries "
             "WHERE normalized_query=? ORDER BY id",
             (lemma,),
         )
-        return [{"id": r[0], "headword": r[1], "label": r[2], "sha256": r[3], "status": r[4]} for r in rows]
+        return [
+            {"id": r[0], "headword": r[1], "label": r[2], "sha256": r[3], "status": r[4], "gloss": r[5] or ""}
+            for r in rows
+        ]
 
     def ulif_forms(self, entry_id: int) -> list[dict[str, Any]]:
         rows = self.sources.execute(

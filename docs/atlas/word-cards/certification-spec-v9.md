@@ -41,11 +41,14 @@ digests).
   recorded in `omitted_variants` as `omitted_unverified_variant` and never blocks: the plural
   variant дитини beside діти, and одно beside одне. A slot whose ULIF form has no confirmed stress still blocks, and a
   homograph that ULIF lists with competing stresses still blocks.
-- **ULIF homonyms with different stress.** СУМ-20 alone separates them. The homonym whose stressed
+- **ULIF homonyms with different stress.** First, ULIF's own sense gloss separates them when a
+  recorded decision in `pilot.json` (`homonym_decisions`) names the entry of the card sense and
+  quotes its `sense_gloss`. The compiler refuses a decision whose entry or gloss does not match
+  the store. дякувати binds ULIF 66678 «(складати подяку)», not 66679 «(бути за дяка)». When no
+  decision exists, СУМ-20 alone separates them. The homonym whose stressed
   headword is the only one printed as a СУМ-20 article head binds (`decided_by` holds that
-  locator), and every slot then takes its stress from that ULIF entry's own rows. Otherwise the
-  card is held with `held:ulif_homonyms_unseparated`: дякувати (дя́кувати / дякува́ти) has no
-  СУМ-20 article. Capitalised ULIF headwords are proper names and are not homonym candidates.
+  locator), and every slot then takes its stress from that ULIF entry's own rows. When neither
+  separates them, the card is held with `held:ulif_homonyms_unseparated`. Capitalised ULIF headwords are proper names and are not homonym candidates.
   Homonyms with the same stress need no separation.
 
 ## The two approval defects

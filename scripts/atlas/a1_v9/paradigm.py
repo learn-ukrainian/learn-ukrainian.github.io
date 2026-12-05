@@ -118,6 +118,8 @@ class StressContext:
         if self._entry_rows is None:
             self._entry_rows = self.readers.ulif_forms(self.binding["ulif_entry_id"])
         parts = set(tag_parts(tags or ""))
+        if parts & {"m", "f", "n"}:
+            parts.add("s")  # VESUM past and adjective genders imply the singular ULIF prints
         # A ULIF row fits when every slot tag it prints is in the VESUM analysis.
         rows = [
             row
