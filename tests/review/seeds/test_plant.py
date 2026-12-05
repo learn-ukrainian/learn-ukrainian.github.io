@@ -12,7 +12,7 @@ from scripts.build.fresh import manifest
 from scripts.curriculum.evidence import lock
 from scripts.review.prompts.render import render_prompt
 from tests.review.seeds.fixtures.plant import LEVEL, PAGE, SLUG, STATE, build_lesson
-from tests.review.test_prompts import _setup_plan_fixture, _write_rereview
+from tests.review.test_prompts import TEST_REVIEW_ID, _setup_plan_fixture, _write_rereview
 
 pytestmark = [pytest.mark.reads_content, pytest.mark.site_toolchain]
 
@@ -98,7 +98,8 @@ def test_scoring_manifest_is_private_and_absent_from_reviewer_prompts(tmp_path, 
         ("plan-review", plan_root, plan_manifest),
     ):
         prompt, _, reads = render_prompt(
-            entry, template, repo_root=root, review_id="fixture-review", attempt_id="fixture-attempt"
+            # A re-review reuses the previous attempt's review id, which the re-review fixture records.
+            entry, template, repo_root=root, review_id=TEST_REVIEW_ID, attempt_id="fixture-attempt"
         )
         if template == "lesson-review":
             assert "What does the quote contain?" in prompt
