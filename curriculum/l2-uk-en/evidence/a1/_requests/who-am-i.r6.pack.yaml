@@ -8,8 +8,8 @@ texts:
   span:
     first_words: § 32. Приголосні тверді, м’які й пом’якшені § 32. ПРИГОЛОСНІ
     last_words: по- треби в транскрипції використовувати риску для позначення м’якості. 75
-  supports: Hard and soft articulation; adapt the listening-and-comparison operation to adult names and
-    professions, without printing untaught source vocabulary.
+  supports: Hard and soft articulation; adapt the listening-and-comparison operation to adult names and professions,
+    without printing untaught source vocabulary.
 - id: T-202
   source:
     table: textbooks
@@ -17,8 +17,7 @@ texts:
   span:
     first_words: § 33. Приголосні дзвінкі та глухі § 33. ПРИГОЛОСНІ ДЗВІНКІ
     last_words: плоди — плоти, дужка — душка, дам — там. 77
-  supports: Voice and noise versus noise alone; only the d/t, z/s and h/kh families are taught at this
-    position.
+  supports: Voice and noise versus noise alone; only the d/t, z/s and h/kh families are taught at this position.
 - id: T-203
   source:
     table: textbooks
@@ -26,8 +25,7 @@ texts:
   span:
     first_words: Склад — це частина слова,
     last_words: ра-дість два склади, перший — відкритий, а дру- гий — закритий.
-  supports: A vowel forms a spoken syllable. Only pronunciation and rhythm are used; line breaking remains
-    deferred.
+  supports: A vowel forms a spoken syllable. Only pronunciation and rhythm are used; line breaking remains deferred.
 - id: T-204
   source:
     table: textbooks
@@ -35,8 +33,7 @@ texts:
   span:
     first_words: — Привіт! Мене звати
     last_words: Фунтик. Я живу на фермі.
-  supports: Attested self-introduction frame; the fictional dog context and later constructions are not
-    reproduced.
+  supports: Attested self-introduction frame; the fictional dog context and later constructions are not reproduced.
 - id: T-205
   source:
     table: textbooks
@@ -44,8 +41,8 @@ texts:
   span:
     first_words: РОЗВИТОК МОВЛЕННЯ § 3 СКЛАДАННЯ ДІАЛОГІВ ВІДПОВІДНО ДО СИТУАЦІЇ СПІЛКУВАННЯ
     last_words: (усно). Вико- ристайте по три-чотири репліки до кожного сюжету. 8
-  supports: An introduction is a purposeful exchange; adapt the adult sport-club situation and retain
-    only acquired language.
+  supports: An introduction is a purposeful exchange; adapt the adult sport-club situation and retain only acquired
+    language.
 - id: T-206
   source:
     table: textbooks
@@ -53,8 +50,8 @@ texts:
   span:
     first_words: 1. Хід – хіт. 2. Везти – вести.
     last_words: 3. Борт – порт.
-  supports: Only the selected з/с word pair is learner print. Use T-210 for the separate
-    hard-before-е pronunciation rule.
+  supports: Only the selected з/с word pair is learner print. Use T-210 for the separate hard-before-е pronunciation
+    rule.
 - id: T-207
   source:
     table: textbooks
@@ -62,8 +59,8 @@ texts:
   span:
     first_words: Знак м’якшення ь
     last_words: приголосний [л’].
-  supports: The soft sign marks the preceding consonant as soft and adds no sound of its own. Use the source
-    comparison as a model for the already acquired final consonant in день.
+  supports: The soft sign marks the preceding consonant as soft and adds no sound of its own. Use the source comparison
+    as a model for the already acquired final consonant in день.
 - id: T-208
   source:
     table: textbooks
@@ -79,8 +76,8 @@ texts:
   span:
     first_words: structure —
     last_words: '“Subject — profession”:'
-  supports: Gives the subject-plus-profession frame used to state an occupation. Substitute only
-    acquired names of professions.
+  supports: Gives the subject-plus-profession frame used to state an occupation. Substitute only acquired names
+    of professions.
 - id: T-210
   source:
     table: textbooks
@@ -96,8 +93,8 @@ texts:
   span:
     first_words: ЗРАЗОК. Діло
     last_words: 1. Голод – холод. 2. Проріз – проріс.
-  supports: Attests the real word pairs for the d/t and h/kh contrast; only the selected examples
-    are printed for learners.
+  supports: Attests the real word pairs for the d/t and h/kh contrast; only the selected examples are printed for
+    learners.
 - id: T-212
   source:
     table: textbooks
@@ -129,9 +126,8 @@ texts:
   span:
     first_words: 182 183 Замініть у словах першої колонки початковий приголосний
     last_words: голод газ
-  supports: Supplies source-attested lowercase print of the common noun «голод» in a voiced/voiceless
-    initial-consonant exercise so the lesson 4 contrast pair prints lowercase rather than with a
-    list-initial capital.
+  supports: Supplies source-attested lowercase print of the common noun «голод» in a voiced/voiceless initial-consonant
+    exercise so the lesson 4 contrast pair prints lowercase rather than with a list-initial capital.
 - id: T-216
   source:
     table: textbooks
@@ -139,15 +135,25 @@ texts:
   span:
     first_words: Прочитай. Визнач, скількома буквами різняться слова.
     last_words: нести — везти
-  supports: Supplies source-attested lowercase print of the verb «везти» in a word-pair reading
-    exercise so the lesson 4 contrast pair prints lowercase rather than with a list-initial capital.
+  supports: Supplies source-attested lowercase print of the verb «везти» in a word-pair reading exercise so the
+    lesson 4 contrast pair prints lowercase rather than with a list-initial capital.
+- id: T-217
+  source:
+    table: textbooks
+    chunk_id: uni-ukrmova-sulm-attestation-vspu-2021_p0013
+  span:
+    first_words: IV. За твердістю-м’якістю (палаталізація виникає внаслідок
+    last_words: дз-дз', (й-).
+  supports: Grounds palatalization in the additional raising of the middle of the tongue body toward the hard palate
+    and lists the hard/soft consonant correlation pairs (including д–д', т–т', з–з', с–с', н–н', л–л') for lessons
+    1 and 2.
 videos:
 - id: V-201
   url: https://www.youtube.com/watch?v=3zZWCCS7igw
   channel: Ukrainian with Olha
-  use: Collected first-introduction video, used as supported listening input before a live adult introduction.
-    Untaught words remain exposure. Show the whole video visibly with sound and picture. No verified word-level
-    timing or models.words is claimed.
+  use: Collected first-introduction video, used as supported listening input before a live adult introduction. Untaught
+    words remain exposure. Show the whole video visibly with sound and picture. No verified word-level timing or
+    models.words is claimed.
   models:
     letters: []
     words: []
@@ -155,9 +161,8 @@ videos:
 - id: V-203
   url: https://www.youtube.com/watch?v=Gt7O4FLGxjI
   channel: Speak Ukrainian
-  use: Collected alphabet video, reused as a listening overview alongside teacher modelling of only the
-    staged letters. Show the whole video visibly with sound and picture. No verified word-level timing
-    or models.words is claimed.
+  use: Collected alphabet video, reused as a listening overview alongside teacher modelling of only the staged letters.
+    Show the whole video visibly with sound and picture. No verified word-level timing or models.words is claimed.
   models:
     letters: []
     words: []
@@ -165,108 +170,122 @@ videos:
 - id: V-204
   url: https://www.youtube.com/watch?v=Ziw9g5jCpFM
   channel: Ukrainian Lessons
-  use: 'Public ULP 1-04 source, ext-ulp_youtube-300: listen to the whole visible video for its origin
-    construction, then teacher-model the dictionary-verified country substitution as an unanalyzed chunk.
-    No exact timed models.words claim.'
+  use: 'Public ULP 1-04 source, ext-ulp_youtube-300: listen to the whole visible video for its origin construction,
+    then teacher-model the dictionary-verified country substitution as an unanalyzed chunk. No exact timed models.words
+    claim.'
   models:
     letters: []
     words: []
     segment: null
 - id: V-205
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/6_d_derevo.mp3
+  url: /audio/a1/who-am-i/v205-d.mp3
   channel: Ukrainian Lessons
   use: Optional alphabet cue. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row Д д, Play button.
     Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256 323dd68ba5cd1a02c578307f2974560e016a73a4205842dee9f39f9f4e035ee9.
-    Focus on the opening consonant of the example word. The example word is optional listening exposure.
+    Focus on the opening consonant of the example word. The example word is optional listening exposure. Same-origin
+    copy of https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/6_d_derevo.mp3 (source and local SHA-256
+    323dd68ba5cd1a02c578307f2974560e016a73a4205842dee9f39f9f4e035ee9).
   models:
     letters:
     - Д
     words: []
     segment: null
 - id: V-206
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/15_k_knyzhka.mp3
+  url: /audio/a1/who-am-i/v206-k.mp3
   channel: Ukrainian Lessons
   use: Optional alphabet cue. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row К к, Play button.
     Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256 79f3a7c37dfa1bdefe1a203bf2be5704418219048e4604fbfab25b4cf38cc4f8.
-    Focus on the opening consonant of the example word. The example word is optional listening exposure.
+    Focus on the opening consonant of the example word. The example word is optional listening exposure. Same-origin
+    copy of https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/15_k_knyzhka.mp3 (source and local
+    SHA-256 79f3a7c37dfa1bdefe1a203bf2be5704418219048e4604fbfab25b4cf38cc4f8).
   models:
     letters:
     - К
     words: []
     segment: null
 - id: V-207
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/16_l_litak.mp3
+  url: /audio/a1/who-am-i/v207-l.mp3
   channel: Ukrainian Lessons
   use: Optional alphabet cue. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row Л л, Play button.
     Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256 1acd53759c6ee66d5f1be1870a7d580e8239824a9fd5ef879ec218de37c381d2.
-    Focus on the opening soft consonant before і in the example word. The example word is optional listening
-    exposure.
+    Focus on the opening soft consonant before і in the example word. The example word is optional listening exposure.
+    Same-origin copy of https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/16_l_litak.mp3 (source
+    and local SHA-256 1acd53759c6ee66d5f1be1870a7d580e8239824a9fd5ef879ec218de37c381d2).
   models:
     letters:
     - Л
     words: []
     segment: null
 - id: V-208
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/22_s_sumka.mp3
+  url: /audio/a1/who-am-i/v208-s.mp3
   channel: Ukrainian Lessons
   use: Optional alphabet cue. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row С с, Play button.
     Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256 47471fd10cb87331cd707e5629614989649eb3b63da8bf5b248bb36350af39c2.
-    Focus on the opening consonant of the example word. The example word is optional listening exposure.
+    Focus on the opening consonant of the example word. The example word is optional listening exposure. Same-origin
+    copy of https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/22_s_sumka.mp3 (source and local SHA-256
+    47471fd10cb87331cd707e5629614989649eb3b63da8bf5b248bb36350af39c2).
   models:
     letters:
     - С
     words: []
     segment: null
 - id: V-209
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/10_z_zub.mp3
+  url: /audio/a1/who-am-i/v209-z.mp3
   channel: Ukrainian Lessons
   use: Optional alphabet cue. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row З з, Play button.
     Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256 922209e1284f455d80bb6717d83d75c7c293234248cabd7ae8b2ddd8bea28f5a.
-    Focus on the opening consonant of the example word. The example word is optional listening exposure.
+    Focus on the opening consonant of the example word. The example word is optional listening exposure. Same-origin
+    copy of https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/10_z_zub.mp3 (source and local SHA-256
+    922209e1284f455d80bb6717d83d75c7c293234248cabd7ae8b2ddd8bea28f5a).
   models:
     letters:
     - З
     words: []
     segment: null
 - id: V-210
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/24_u_ukraina.mp3
+  url: /audio/a1/who-am-i/v210-u.mp3
   channel: Ukrainian Lessons
   use: Optional alphabet cue. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row У у, Play button.
     Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256 4d28705334cec9b95c0f342cf468e9214960bd5244278123c50d9c56f0187657.
-    Focus on the vowel cue. The example word is optional listening exposure.
+    Focus on the vowel cue. The example word is optional listening exposure. Same-origin copy of https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/24_u_ukraina.mp3
+    (source and local SHA-256 4d28705334cec9b95c0f342cf468e9214960bd5244278123c50d9c56f0187657).
   models:
     letters:
     - У
     words: []
     segment: null
 - id: V-211
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/26_h_hlib.mp3
+  url: /audio/a1/who-am-i/v211-kh.mp3
   channel: Ukrainian Lessons
   use: Optional alphabet cue. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row Х х, Play button.
     Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256 45c1949cec65c4208b182e1d4c6cbc6b4b17be7c2b04a0992a7afbe63e732fbd.
-    Focus on the opening consonant of the example word. The example word is optional listening exposure.
+    Focus on the opening consonant of the example word. The example word is optional listening exposure. Same-origin
+    copy of https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/26_h_hlib.mp3 (source and local SHA-256
+    45c1949cec65c4208b182e1d4c6cbc6b4b17be7c2b04a0992a7afbe63e732fbd).
   models:
     letters:
     - Х
     words: []
     segment: null
 - id: V-212
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/4_h_horikh.mp3
+  url: /audio/a1/who-am-i/v212-h.mp3
   channel: Ukrainian Lessons
-  use: Optional alphabet cue. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row Г г*, Play
-    button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256
-    8b50780b7bacffd230322355938d4f2dfbf5bd9fc185ab8ea89f40514355108f. Focus on the opening consonant of the
-    example word. The example word is optional listening exposure.
+  use: Optional alphabet cue. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row Г г*, Play button.
+    Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256 8b50780b7bacffd230322355938d4f2dfbf5bd9fc185ab8ea89f40514355108f.
+    Focus on the opening consonant of the example word. The example word is optional listening exposure. Same-origin
+    copy of https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/4_h_horikh.mp3 (source and local SHA-256
+    8b50780b7bacffd230322355938d4f2dfbf5bd9fc185ab8ea89f40514355108f).
   models:
     letters:
     - Г
     words: []
     segment: null
 - id: V-213
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/88_den.mp3
+  url: /audio/a1/who-am-i/v213-den.mp3
   channel: Ukrainian Lessons
   use: Publisher https://www.ukrainianlessons.com/ph-essential/. MP3 SHA-256 4405d24d183f90dd0be027a1674e0d4c5404f0c34d6b6ebeff4fc3cbefe6ec1e.
-    The full word models the final soft consonant marked by ь. The sign has no separate sound.
+    The full word models the final soft consonant marked by ь. The sign has no separate sound. Same-origin copy
+    of https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/88_den.mp3 (source and local SHA-256 4405d24d183f90dd0be027a1674e0d4c5404f0c34d6b6ebeff4fc3cbefe6ec1e).
   models:
     letters:
     - ь
@@ -274,110 +293,232 @@ videos:
     - W-076
     segment: 0–0.900476
 - id: V-214
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_dobryi_den.mp3
+  url: /audio/a1/who-am-i/v214-dobryi-den.mp3
   channel: Ukrainian Lessons
   use: Publisher https://www.ukrainianlessons.com/ph-essential/. MP3 SHA-256 7648d1def9d8e000922a493b83055bef5adf84f018f05299e6320e9d6d8f8e4b.
-    Optional replay of the daytime greeting for the reception exchange.
+    Optional replay of the daytime greeting for the reception exchange. Same-origin copy of https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_dobryi_den.mp3
+    (source and local SHA-256 7648d1def9d8e000922a493b83055bef5adf84f018f05299e6320e9d6d8f8e4b).
   models:
     letters: []
     words:
     - W-287
     segment: 0–1.278118
 - id: V-215
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_do_pobachennia.mp3
+  url: /audio/a1/who-am-i/v215-do-pobachennia.mp3
   channel: Ukrainian Lessons
   use: Publisher https://www.ukrainianlessons.com/ph-essential/. MP3 SHA-256 6b27008a94b035fa25d83060d316c81c53d9c03fa7a0b0c09979ece0c144c859.
-    Optional replay of the formal farewell for the reception exchange.
+    Optional replay of the formal farewell for the reception exchange. Same-origin copy of https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_do_pobachennia.mp3
+    (source and local SHA-256 6b27008a94b035fa25d83060d316c81c53d9c03fa7a0b0c09979ece0c144c859).
   models:
     letters: []
     words:
     - W-290
     segment: 0–1.190975
 - id: V-216
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2019/09/2.-buvaj.mp3
+  url: /audio/a1/who-am-i/v216-buvai.mp3
   channel: Ukrainian Lessons
   use: Publisher https://www.ukrainianlessons.com/goodbye-in-ukrainian/. MP3 SHA-256 2eefd1b2bd56e961917e2daa355c98974c7f05d463a8e13810c8af244166bf90.
-    Optional replay of the informal farewell for one familiar peer.
+    Optional replay of the informal farewell for one familiar peer. Same-origin copy of https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2019/09/2.-buvaj.mp3
+    (source and local SHA-256 2eefd1b2bd56e961917e2daa355c98974c7f05d463a8e13810c8af244166bf90).
   models:
     letters: []
     words:
     - W-294
     segment: 0–0.987710
 - id: V-217
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/18_n_nozhytsi.mp3
+  url: /audio/a1/who-am-i/v217-n.mp3
   channel: Ukrainian Lessons
-  use: Ukrainian Lessons public alphabet audio for Н. Publisher https://www.ukrainianlessons.com/ph-alphabet/,
-    table row Н н -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea.
+  use: Ukrainian Lessons public alphabet audio for Н. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table
+    row Н н -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea.
     MP3 SHA-256 6a7696925445eade19f709f90bb150b132bd2479726c5926fc1b28835f86730c. The recording gives the letter
-    and an example word. Listen to the example's initial sound. Other words in the clip are listening exposure
-    only. Optional comparison cue. Focus on the hard initial consonant of the example word.
+    and an example word. Listen to the example's initial sound. Other words in the clip are listening exposure only.
+    Optional comparison cue. Focus on the hard initial consonant of the example word. Same-origin copy of https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/18_n_nozhytsi.mp3
+    (source and local SHA-256 6a7696925445eade19f709f90bb150b132bd2479726c5926fc1b28835f86730c).
   models:
     letters:
     - Н
     words: []
     segment: null
-# V-218 is Inna Samoilova's first introduction in the original Speak Ukrainian podcast:
-# https://podcasters.spotify.com/pod/show/speak-ukrainian/episodes/Slow-Ukrainian-Listening-Exercise-1-Story-About-Me-and-My-Family-e1o90g6
-# MP3 SHA-256: 9433abd24ab98da31dabbdd95e1c80b3bd398893781afb69c667078d86fbde18
 - id: V-218
-  url: https://d3ctxlq1ktw2nl.cloudfront.net/staging/2022-8-23/fdc6960a-63b5-4994-ac77-828a838c0d70.mp3#t=99.43,102.25
+  url: /audio/a1/who-am-i/v218-moie-prizvyshche.mp3
   channel: Speak Ukrainian
-  use: Hear the fixed opening for saying a last name.
+  use: Hear the fixed opening for saying a last name. Same-origin lossless excerpt of https://d3ctxlq1ktw2nl.cloudfront.net/staging/2022-8-23/fdc6960a-63b5-4994-ac77-828a838c0d70.mp3
+    (source SHA-256 9433abd24ab98da31dabbdd95e1c80b3bd398893781afb69c667078d86fbde18; cut 99.43s to 102.25s via
+    ffmpeg -i <source> -ss 99.43 -to 102.25 -c:a copy v218-moie-prizvyshche.mp3; excerpt SHA-256 88a3797661bf7bb16eabc4ca78f5a9d1da6aec2437a87827e9fd4f2d43bb95ec).
   models:
     letters: []
-    words: [W-297]
-    segment: 99.43–102.25
-# V-219–V-222 are the first words in the original two-form rows:
-# https://www.ukrainianlessons.com/ph-work/
-# MP3 SHA-256: a4be95b32fb794f1f7c591d3542d641895e9536c8d109c6e0a424998b9da6a48
+    words:
+    - W-297
+    segment: 0–2.821
 - id: V-219
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/51_vykladach_vykladachka.mp3#t=0,0.94
+  url: /audio/a1/who-am-i/v219-vykladach.mp3
   channel: Ukrainian Lessons
-  use: Hear the university instructor label.
+  use: Hear the university instructor label. Same-origin lossless excerpt of https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/51_vykladach_vykladachka.mp3
+    (source SHA-256 a4be95b32fb794f1f7c591d3542d641895e9536c8d109c6e0a424998b9da6a48; cut 0s to 0.94s via ffmpeg
+    -i <source> -ss 0 -to 0.94 -c:a copy v219-vykladach.mp3; excerpt SHA-256 4ddb266529f7110ef1495825221ba5a74187a56e7a206a2da0b48dadbec14b5d).
   models:
     letters: []
-    words: [W-243]
+    words:
+    - W-243
     segment: 0–0.94
-# MP3 SHA-256: 52f707c7e24a16c80bd07c884a0f2c7d5fb44da45d74e711b2e4fa661e41b209
 - id: V-220
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/43_inzhener_inzhenerka.mp3#t=0,0.86
+  url: /audio/a1/who-am-i/v220-inzhener.mp3
   channel: Ukrainian Lessons
-  use: Hear the engineer label.
+  use: Hear the engineer label. Same-origin lossless excerpt of https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/43_inzhener_inzhenerka.mp3
+    (source SHA-256 52f707c7e24a16c80bd07c884a0f2c7d5fb44da45d74e711b2e4fa661e41b209; cut 0s to 0.86s via ffmpeg
+    -i <source> -ss 0 -to 0.86 -c:a copy v220-inzhener.mp3; excerpt SHA-256 e1f96be601099a0e606bc77ea06ae66ae3c6a756ca0f139b8f4a4d5447a19489).
   models:
     letters: []
-    words: [W-260]
-    segment: 0–0.86
-# MP3 SHA-256: 5ac6e6d1f7255e0ca930007a04faea1d9dc674196040c8bfdc2ef9d64ee5c6c5
+    words:
+    - W-260
+    segment: 0–0.862
 - id: V-221
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/39_dyzainer_dyzainerka.mp3#t=0,0.91
+  url: /audio/a1/who-am-i/v221-dyzainer.mp3
   channel: Ukrainian Lessons
-  use: Hear the designer label.
+  use: Hear the designer label. Same-origin lossless excerpt of https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/39_dyzainer_dyzainerka.mp3
+    (source SHA-256 5ac6e6d1f7255e0ca930007a04faea1d9dc674196040c8bfdc2ef9d64ee5c6c5; cut 0s to 0.91s via ffmpeg
+    -i <source> -ss 0 -to 0.91 -c:a copy v221-dyzainer.mp3; excerpt SHA-256 4d68a89ce43ba4e9c55f6904ffa2e506e9222d8d22d0657feccb3b9a6fa65fcb).
   models:
     letters: []
-    words: [W-261]
-    segment: 0–0.91
-# MP3 SHA-256: 32de8a273e7d8bf77cc02fe983736a9d0c30d619033e0ba4d57a2ced360095fd
+    words:
+    - W-261
+    segment: 0–0.914
 - id: V-222
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/44_zhurnalist_zhurnalistka.mp3#t=0,0.97
+  url: /audio/a1/who-am-i/v222-zhurnalist.mp3
   channel: Ukrainian Lessons
-  use: Hear the journalist label.
+  use: Hear the journalist label. Same-origin lossless excerpt of https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/44_zhurnalist_zhurnalistka.mp3
+    (source SHA-256 32de8a273e7d8bf77cc02fe983736a9d0c30d619033e0ba4d57a2ced360095fd; cut 0s to 0.97s via ffmpeg
+    -i <source> -ss 0 -to 0.97 -c:a copy v222-zhurnalist.mp3; excerpt SHA-256 ff843678fa05d71af1f8b8764986f0554d44875c413412b4f3c9eb43db6943d0).
   models:
     letters: []
-    words: [W-320]
-    segment: 0–0.97
-# V-223 is the host's question near the end of the original broadcast; the publisher
-# transcript gives the same occupation: https://hromadske.radio/podcasts/dobrovoltsi/1328926
-# MP3 SHA-256: 36279c814b23a6ca126bfaabf64868d7a5552a08c62205618332e395c4dcc66a
+    words:
+    - W-320
+    segment: 0–0.993
 - id: V-223
-  url: https://static.hromadske.radio/2024/04/hr-dobrovolci-24-04-11_kotlyrevskii.mp3#t=1282.12,1282.96
+  url: /audio/a1/who-am-i/v223-aitivets.mp3
   channel: Hromadske Radio
-  use: Hear the IT professional label in the bounded original excerpt.
+  use: Hear the IT professional label in the bounded original excerpt. Same-origin lossless excerpt of https://static.hromadske.radio/2024/04/hr-dobrovolci-24-04-11_kotlyrevskii.mp3
+    (source SHA-256 36279c814b23a6ca126bfaabf64868d7a5552a08c62205618332e395c4dcc66a; cut 1282.12s to 1282.96s via
+    ffmpeg -i <source> -ss 1282.12 -to 1282.96 -c:a copy v223-aitivets.mp3; excerpt SHA-256 481c415d61ef147e4450c03a40747ae6e965f03ccb0d372287a5fa367c0c6f69).
   models:
     letters: []
-    words: [W-259]
-    segment: 1282.12–1282.96
+    words:
+    - W-259
+    segment: 0–0.84
 standard:
 - id: S-201
   lines: 588-588
 - id: S-202
   lines: 485-485
+images:
+- id: I-201
+  file: site/public/media/a1/who-am-i/hard-n-tongue.svg
+  sha256: ec971797806c254c4b248040ae0b59f41e63c860caa5cb10c89419cc5eadbc12
+  source_url: https://commons.wikimedia.org/wiki/File:Voiced_denti-alveolar_nasal.svg
+  author: Tavin and Nardog (derived from VocalTract.svg)
+  owner: Wikimedia Commons contributors
+  license: CC-BY-SA-4.0
+  license_url: https://creativecommons.org/licenses/by-sa/4.0/
+  alt_en: Tongue tip at the upper teeth, middle of the tongue body low and neutral
+  depicts:
+  - W-001
+  adapted: true
+  adaptation: Added trailing newline for repository formatting
+- id: I-202
+  file: site/public/media/a1/who-am-i/soft-n-tongue.svg
+  sha256: 9da2e820bee9c0f0edab625d48f271c55ce6980c7d071dd1d57c9bc9a04cdeea
+  source_url: https://commons.wikimedia.org/wiki/File:Voiced_palatal_nasal.svg
+  author: Tavin and Nardog (derived from VocalTract.svg)
+  owner: Wikimedia Commons contributors
+  license: CC-BY-SA-4.0
+  license_url: https://creativecommons.org/licenses/by-sa/4.0/
+  alt_en: Middle of the tongue body raised toward the hard palate
+  depicts:
+  - W-091
+  - W-076
+  adapted: true
+  adaptation: Added trailing newline for repository formatting
+- id: I-203
+  file: site/public/media/a1/who-am-i/role-doctor-m.png
+  sha256: de583bdcb7126d38e6a2f704aefc001bf300da026a188d65c1a0edd587eac882
+  source_url: https://github.com/jdecked/twemoji/blob/main/assets/72x72/1f468-200d-2695-fe0f.png
+  author: Twitter, Inc. and contributors (Twemoji)
+  owner: Twitter, Inc.
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  alt_en: Doctor (male physician with stethoscope)
+  depicts:
+  - W-245
+  adapted: false
+- id: I-204
+  file: site/public/media/a1/who-am-i/role-doctor-f.png
+  sha256: bb714ce1bbdb8df10093d49fb01ec2ab98c4aa0a7150e25ba029fdfb1b27ec6d
+  source_url: https://github.com/jdecked/twemoji/blob/main/assets/72x72/1f469-200d-2695-fe0f.png
+  author: Twitter, Inc. and contributors (Twemoji)
+  owner: Twitter, Inc.
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  alt_en: Doctor (female physician with stethoscope)
+  depicts:
+  - W-246
+  adapted: false
+- id: I-205
+  file: site/public/media/a1/who-am-i/role-instructor.png
+  sha256: f6917bb765576cc304446d404c158c66258f1c40152e417c94af12d7b4b464f9
+  source_url: https://github.com/jdecked/twemoji/blob/main/assets/72x72/1f468-200d-1f3eb.png
+  author: Twitter, Inc. and contributors (Twemoji)
+  owner: Twitter, Inc.
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  alt_en: University instructor
+  depicts:
+  - W-243
+  adapted: false
+- id: I-206
+  file: site/public/media/a1/who-am-i/role-engineer.png
+  sha256: 9b13cf0a755845aa18084ee5299de7551182f5f209841ed04369daac8c6c7b1f
+  source_url: https://github.com/jdecked/twemoji/blob/main/assets/72x72/1f477-200d-2642-fe0f.png
+  author: Twitter, Inc. and contributors (Twemoji)
+  owner: Twitter, Inc.
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  alt_en: Engineer
+  depicts:
+  - W-260
+  adapted: false
+- id: I-207
+  file: site/public/media/a1/who-am-i/role-designer.png
+  sha256: 3cc6ddf71f9fe651fdf5bc5770e18324361db8e4b53f5569ca2737dd71ed7dc8
+  source_url: https://github.com/jdecked/twemoji/blob/main/assets/72x72/1f468-200d-1f3a8.png
+  author: Twitter, Inc. and contributors (Twemoji)
+  owner: Twitter, Inc.
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  alt_en: Designer
+  depicts:
+  - W-261
+  adapted: false
+- id: I-208
+  file: site/public/media/a1/who-am-i/role-journalist.png
+  sha256: ee2c61075a4b3acc9c36c113bd28b6c109195679917d9e8e466663af5c640f7c
+  source_url: https://github.com/jdecked/twemoji/blob/main/assets/72x72/1f4f0.png
+  author: Twitter, Inc. and contributors (Twemoji)
+  owner: Twitter, Inc.
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  alt_en: Journalist
+  depicts:
+  - W-320
+  adapted: false
+- id: I-209
+  file: site/public/media/a1/who-am-i/role-it.png
+  sha256: 20d7aa24bc397b41e6f22551c8d92a8b15c2f1becca4de4e28c89fdc40d26225
+  source_url: https://github.com/jdecked/twemoji/blob/main/assets/72x72/1f468-200d-1f4bb.png
+  author: Twitter, Inc. and contributors (Twemoji)
+  owner: Twitter, Inc.
+  license: CC-BY-4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  alt_en: IT professional
+  depicts:
+  - W-259
+  adapted: false
