@@ -1,0 +1,130 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-19-p3-c1-03"
+  attempt_id: "a1-19-p3-c1-03"
+  manifest_sha256: "fa55d03a5b0bf26064ab622a4fb05a7e2d1a0430e8542a93edfbb572f9bf16ae"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "f3df252c9056b6676747c54711f8b0ed7ac9d2794aee3ed31851d4163e7125d3"
+checks:
+  # Lesson 5 s1 uses an English scenario and observable criteria for a spoken
+  # exchange. The choice of listener changes the greeting, name turn and farewell.
+  # T-205, search_text 6-klas-ukrmova-avramenko-2023_s0007, rr-16ba742d99b80af6c64b.
+  closing_shape: clean
+  # W-296 names the opening used in the recap. The subtitle names the taught
+  # strands. Ukrainian strings in English prose identify the forms or labels at issue.
+  # ULP 1-03, search_text ulp-1-00-lesson-notes_l0003_w007, rr-d153f9a4cde0310802e6.
+  title_describes_job: clean
+  # Neither title field makes an inventory quantity claim against the scope sidecar.
+  title_quantities: clean
+  # VESUM verify_words rr-5b4d5aea2ede792d23c9 and marker-aware inspect_words
+  # rr-b77b3434e650f98cf474 support the quoted forms. T-206 and T-211 attest the
+  # sound-model pairs via search_text rr-3021036f5384d774ba5c and rr-9bbca766300ad65b04eb.
+  # W-195/W-312 per-form stress via verify_stress rr-faa69743caf506db071f
+  # and rr-1fcfecae10c9bed0b400. W-246 check_russian_shadow rr-91b952db614004c87c08.
+  quoted_forms: clean
+  # The recap reuses the position-2 greeting and farewells and lessons 1–4's
+  # identity and origin models. Names and origin stay fixed frames. T-205
+  # search_text rr-16ba742d99b80af6c64b and T-208 search_text rr-1794e6d375d47a1d9661.
+  sequencing: clean
+  # Letter work is split across the first two lessons. Origin and stress share
+  # one product, and the voicing and copying lesson prepares the closing exchange.
+  # Optional listening extends rehearsal. The jobs fit the sizing guide.
+  sizing: clean
+  # PULS query_cefr_level for W-245/W-246/W-226/W-227/W-196
+  # rr-935ebf10fcd66cbd4526, rr-4bf671bdedd9108726e0, rr-859146671581a0136702,
+  # rr-45e61556a429f35d3675, rr-7992cdbd3094210e1d5f. GRAC query_grac
+  # W-245 rr-6eb86faab16c8f62a285 and W-226 rr-fe860ea5a2b8d4d4c9e2.
+  # PULS misses leave the names, countries and formulas unclassified. The primer
+  # (search_text 1-klas-bukvar-zaharijchuk-2025-1_s0058, rr-1071070ba75af45cb104)
+  # and ULP 1-03/1-04 (rr-d153f9a4cde0310802e6, rr-1794e6d375d47a1d9661)
+  # support their use here. The earlier greeting and polar replies are reused in
+  # identity tasks. The additional role labels stay out of print and the deck.
+  inventory: clean
+  # The activity report shows match-up, quiz plus match-up, quiz, then match-up.
+  # The repeats serve different operations: badge matching, choice of reply,
+  # stress recall and classification by voicing. L2/L3 give workbook quiz models.
+  # L1/L2 use guided listening for hardness and softness. L2 a3 checks opening
+  # consonant identification on clips already modelled in s1.
+  # L5 s1 recombines a worked profile with listener-specific turns and a stressed
+  # origin reply. The separate English note leaves the Ukrainian turns intact.
+  activities: [F-01]
+  # The core phonetics fit their sources. T-217 search_text
+  # uni-ukrmova-sulm-attestation-vspu-2021_p0013, rr-864bc36c795570ead9ad.
+  # T-202 search_text 5-klas-ukrmova-avramenko-2022_s0078, rr-6b333e4eee1e7f77d1c7.
+  evidence_fit: [F-02]
+  # S-201 syllables are served by L3 with T-203, search_text
+  # 5-klas-ukrmova-avramenko-2022_s0085, rr-4ef589f3d7bd950dac69. S-202 professions
+  # are served by the worked replies with T-209, search_text
+  # ulp-1-00-lesson-notes_l0008_w003, rr-f24b39b34654a2faac6a. ULP 1-03
+  # and T-208 ULP 1-04 support the early identity and origin frames.
+  standard_and_ulp: [F-03]
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - lesson: 2
+        activity: a2
+        quote: "Choose the printed occupation, pronoun or name matching each adult profile"
+    dimension: activity
+    severity: MINOR
+    claim: >-
+      A profile identifies the person. The pronoun item also needs a cue showing
+      who is speaking to whom. For W-001 and W-002, inspect_words distinguishes
+      the nominative analyses by person, with tags noun:anim:s:v_naz:pron:pers:1
+      and noun:anim:s:v_naz:pron:pers:2. Use the rehearsed exchange to give the
+      item a visible speaker cue so there is one answer for the turn.
+    evidence: { receipt: "rr-b77b3434e650f98cf474" }
+  - id: F-02
+    status: active
+    locations:
+      - lesson: 1
+        field: videos.1.use
+        quote: "Listen to the Ukrainian alphabet recording and spot the four new letters"
+      - lesson: 2
+        field: videos.1.use
+        quote: "Listen to the Ukrainian alphabet recording and spot the new letters"
+      - lesson: 5
+        field: videos.0.use
+        quote: "listen for the greeting, name question, and farewell"
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      The pack binds whole videos, and the listening directions need evidence
+      for the specific targets. search_resources catalogue 762 identifies
+      V-203 as “How to read the Ukrainian Alphabet. Cyrillic Letters. Part I”
+      with no per-letter evidence. Catalogue 679 identifies V-201 as a greetings
+      and name-question resource. Its record leaves the presence of a farewell
+      unverified. The pack builder needs to confirm those targets against the
+      recordings.
+    unsupported_by_source:
+      searches:
+        - { receipt: "rr-17d3fae0f338c222a1cf", outcome: "hits_but_no_support" }
+        - { receipt: "rr-87b4a22ea08205ced2ba", outcome: "hits_but_no_support" }
+        - { receipt: "rr-6fe763b2002d0b2fb2db", outcome: "no_hits" }
+  - id: F-03
+    status: active
+    locations:
+      - lesson: 3
+        step: s1
+        quote: "Use its English cue to locate where a learner can select a language for course support."
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      The profile teaches W-196 as a course-support preference label. The arc
+      r6 §12(g) assignment for language abilities still needs a grounded learner
+      action. search_text ulp-1-00-lesson-notes_l0021_w008 and search_resources
+      catalogue 321 place “What languages do you speak?” in ULP 1-21. T-208's
+      ULP 1-04 excerpt supports origin replies. The searches leave an early
+      language-ability model for this position unverified. Send the gap to the
+      pack builder for settlement.
+    unsupported_by_source:
+      searches:
+        - { receipt: "rr-8c66f87321a2b3663ba7", outcome: "hits_but_no_support" }
+        - { receipt: "rr-826a50a51c5b2528547d", outcome: "hits_but_no_support" }
+        - { receipt: "rr-1794e6d375d47a1d9661", outcome: "hits_but_no_support" }

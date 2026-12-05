@@ -61,7 +61,7 @@ arc_ref:
   position: 3
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/who-am-i.yaml
-  sha256: 'f53acd73d7ad5613b08b60f59a23e0097326ea59594a71a6ccbacbdc04ac7993'
+  sha256: '24a1458f8bb05a93d3ddc2d62ae8f4e73f7a7f0329c3e63f624dd1134f95655d'
 lessons:
 - n: 1
   slug: names-and-professions
