@@ -1,0 +1,124 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-17-c1-03"
+  attempt_id: "a1-17-c1-03"
+  manifest_sha256: "c6b0ba2de1a47dbe1fb7071a11a1302db425621bb5f9bf968287766d2579412e"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "93269eab0ac0279445659bf7f7dfbb63b84ec5264c162cba11ce2266b427feb5"
+checks:
+  # Lesson 5 brings the badge, occupation, origin and listener roles together in one spoken task.
+  # T-205, search_text, 6-klas-ukrmova-avramenko-2023_s0007, rr-559fca21fb88a11fd516.
+  closing_shape: clean
+  # The title names the self-introduction frame and the subtitle describes the companion pronunciation work.
+  # W-296, search_text, ulp-1-00-lesson-notes_l0003_w005, rr-54df9b30652d64f58132.
+  title_describes_job: clean
+  title_quantities: clean
+  # verify_words found 42/42 checked forms, rr-9956e92a0178b6b8110e.
+  # inspect_words confirmed marker-free analyses, including W-091 and W-296 components, rr-3d2ae8322ac5a2b9604a.
+  # The origin stresses agree with verify_stress for ULIF канада#1, rr-d5583354ea482a5c151a,
+  # and аргентина#1, rr-cede8f9ad034f77c69d1.
+  quoted_forms: clean
+  sequencing: [F-01]
+  # The introduction of print, name exchange, origin and course-card work each serves a distinct job.
+  # The light recap has a distinct production job. Optional replays do not create a workload requirement.
+  sizing: clean
+  # PULS classifies the two printed occupation pairs and W-196 as A1. See query_cefr_level
+  # rows 3445/3443, rr-9576e527a2fc1e614004 and rr-31a6767b22cbf333052d,
+  # rows 865/863, rr-49aee0cd7cdd2d80d67d and rr-dad0c3d9a6c1cf992c47,
+  # and row 3181, rr-32b043a64331539e0138. Proper names and formulas have PULS coverage gaps.
+  # The A2 result for the designer label stays in supported listening, with optional echo,
+  # away from the written card and scored introduction. PULS row 4749, rr-3382fa73dfd66cddf6c4.
+  # The Канада shadow hit is heuristic. VESUM attests W-195. Both Antonenko searches
+  # returned no hits, rr-70dbd72a70d909e45955 and rr-44b0650a3a2d72dc6ff6.
+  # search_heritage, ЕСУМ лабрадор entry, rr-e97f183834a9fa53924b, attests the place name.
+  inventory: clean
+  # The workbook progression moves from badge matching to choosing an exchange turn,
+  # then selecting an origin reply and locating its marked stress, then sorting by voicing.
+  # The adjacent quizzes serve different operations and give explanatory feedback.
+  activities: [F-02]
+  evidence_fit: [F-03]
+  # T-203 supports syllable work, search_text, 5-klas-ukrmova-avramenko-2022_s0085, rr-231dc99c6baa45fa3e1c.
+  # T-209 supports the occupation frame, search_text, ulp-1-00-lesson-notes_l0008_w003, rr-e0b82d65e0f74d5ad994.
+  # ULP attests both fixed origins, search_text, ulp-1-00-lesson-notes_l0004_w009 and
+  # ulp-1-00-lesson-notes_l0004_w010, rr-1859ebcd37f9818c24cf and rr-ab3fddeac40bd2144276.
+  standard_and_ulp: [F-04]
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - {lesson: 1, step: s1, field: teach, quote: "Say the short cues ле and лі"}
+      - {lesson: 1, activity: a3, field: focus, quote: "Compare the printed Н syllables in мене and Ніна"}
+    dimension: learner_fit
+    severity: MAJOR
+    claim: >-
+      Lesson 1 models the contrast on Л, then asks beginners to choose diagrams for Н
+      before the plan has worked that application. The quiz also leaves the intended
+      syllable in Ніна implicit. T-201, search_text chunk
+      5-klas-ukrmova-avramenko-2022_s0076, models the exact contrast the learner is
+      asked to observe before drawing a conclusion. Have the first quiz use the
+      worked cues, or demonstrate and pinpoint the exact syllables before asking
+      learners to choose.
+    expected: "Вимовте пару слів лис — ліс і зробіть висновки на основі спостереження."
+    evidence: {receipt: "rr-4d7281b882fbe898f8c5"}
+  - id: F-02
+    status: active
+    locations:
+      - lesson: 5
+        step: s1
+        field: task.instruction_en
+        quote: "Greet the receptionist with V-214 or the peer with the acquired printed greeting W-074."
+    dimension: recap
+    severity: MINOR
+    claim: >-
+      The recap asks learners to combine a profile, occupation and origin in Ukrainian.
+      For the greeting and farewell criteria, the instructions already assign each
+      expression to its listener, so those criteria check execution of a cue. T-205,
+      search_text chunk 6-klas-ukrmova-avramenko-2023_s0007, models role-play by situation.
+      Give the learner the listener and the rehearsed options, then use the worked
+      exchange to confirm the choices after the attempt.
+    expected: "Складіть і розіграйте в парах діалог за однією із ситуацій"
+    evidence: {receipt: "rr-559fca21fb88a11fd516"}
+  - id: F-03
+    status: active
+    locations:
+      - {lesson: 1, activity: a3, field: focus, quote: "two mouth-position diagrams"}
+      - {lesson: 2, activity: a3, field: focus, quote: "show the two worked diagrams"}
+      - {lesson: 3, activity: a3, field: focus, quote: "Select its picture from at least two worked role cards"}
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      These activities depend on actual diagrams or occupational pictures, including
+      the no-playback fallback in lesson 2. The pinned evidence has no attributed
+      I-records for those visuals under R-36. T-201 grounds the mouth-position
+      comparison in text. The search_text query for articulation diagrams and
+      search_resources queries for palatalization diagrams and occupation pictures
+      yielded no usable artwork citation. The pack builder needs to resolve the
+      visual bindings for the planned operations.
+    unsupported_by_source:
+      searches:
+        - {receipt: "rr-ea7ffb8780ed4aea45af", outcome: "hits_but_no_support"}
+        - {receipt: "rr-ced61dbb2da0aaaa7a32", outcome: "no_hits"}
+        - {receipt: "rr-028eec71a01c09d5fc45", outcome: "no_hits"}
+  - id: F-04
+    status: active
+    locations:
+      - {lesson: 3, step: s1, field: teach, quote: "select a language for course support"}
+      - {lesson: 4, activity: a3, field: focus, quote: "your course support language there."}
+    dimension: job
+    severity: MINOR
+    claim: >-
+      Both uses of the language field ask for a course support preference. A learner
+      can complete them without identifying a language the chosen person speaks,
+      leaving the language-abilities part of the accepted r6 §12(g) identity framing
+      without practice. W-196 already supplies the label. query_sum20 entry 51912
+      attests the language and speaking senses. Use the existing field and English
+      language-name support to identify a language the profile speaks, within the
+      §13 deferrals.
+    expected: "Здатність людини говорити, висловлювати свої думки"
+    evidence: {receipt: "rr-7aa841fec90bbfabaafd"}
