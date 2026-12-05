@@ -1,10 +1,10 @@
-attempt_id: pos8v14-c1-01
-harness: claude
-manifest_sha256: 57931b530b061bcf30b51d6c92ec9474f506fec4ecaf0b904c078f5e37984e65
+attempt_id: a1-17-c1-01
+harness: codex
+manifest_sha256: 257484fd8bd66b3efed2b66989e5100ea2d5050edcd73830f77bcd80a40c35a8
 pack_sha256: e647a7732ddd77c8145b6e3c6ad643a5845a7bb1250261e327253414f10dbe63
-promoted_at: '2026-12-04T20:26:24+00:00'
+promoted_at: '2026-12-05T02:05:59+00:00'
 promoted_plan_sha256: 5bc4cc36b705e7cc64e9b75ec7a7a03bfe8439f1feb235a59cc5533466a9c732
 review_access: full
 reviewed_plan_sha256: 5bc4cc36b705e7cc64e9b75ec7a7a03bfe8439f1feb235a59cc5533466a9c732
-reviewer_family: anthropic
-reviewer_model: claude-opus-5-5
+reviewer_family: openai
+reviewer_model: gpt-6.2-sol

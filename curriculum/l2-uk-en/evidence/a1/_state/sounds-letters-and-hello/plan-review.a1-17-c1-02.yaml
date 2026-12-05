@@ -1,0 +1,117 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-17-c1-02"
+  attempt_id: "a1-17-c1-02"
+  manifest_sha256: "54f6b24e4ec5451ef77806bb49b7dd3d06e6c0bf6c00a0fa169bafc3269b0a07"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "c27e1072194a32e540bd48b899a69320917278a04751823501d2791082826071"
+checks:
+  # The choice of recipient, time and seat response gives the closing lesson a distinct job.
+  # X-101 models oral choice of etiquette formulas: search_text, 8-klas-ukrmova-avramenko-2025_s0104,
+  # rr-43e75f4f649ce3b3a70b. F-02 concerns the text route through that task.
+  closing_shape: clean
+  # The titles describe the spoken encounter and the sound-letter strand. Ukrainian forms
+  # in English prose are objects of instruction or dictionary headwords in source references.
+  # T-101: search_text, 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-76ff91350b9f2398242d.
+  title_describes_job: clean
+  # The title and subtitle state no inventory quantity. The number in the focus agrees with the sidecar.
+  title_quantities: clean
+  # verify_words rr-6d7b8f7a4ee1deb916e1 and inspect_words rr-7b05d850862f96c2a2aa attest the forms.
+  # T-109 attests the greeting use, "Вітання: Привіт!" (search_text,
+  # 8-klas-ukrmova-avramenko-2025_s0104, rr-43e75f4f649ce3b3a70b). For the negative reply,
+  # see query_sum20, mirror НІ¹ sense 2, rr-58c25f9cddc7bb0c50e2. check_russian_shadow
+  # returned "matches_russian": false for ні, rr-d26f4a2bea2f5eb79ca9.
+  quoted_forms: clean
+  sequencing: [F-01]
+  # Lesson 3 divides the densest work between one familiar print model and rehearsed spoken turns.
+  # Stress and courtesy have a distinct job from choosing time-appropriate greetings and farewells.
+  # The closing exchange adds recombination. These jobs justify the lesson boundaries.
+  sizing: clean
+  # PULS A1 attestations via query_cefr_level include добре rr-d38da8f9ad392d776dae,
+  # так rr-5434eb7ef402a0f2933d and ранок rr-b70773b56324518c130f. ULP resources 206 and 317
+  # establish early greeting and farewell use where exact PULS coverage is missing
+  # (search_resources, rr-713a595b393342f64838). The GRAC cache provides no frequency estimate
+  # for привіт, rr-1ccdc3cef0433a0763b9. Time-of-day words return in stress and schedule practice.
+  # W-274 remains recognition-only. verify_stress returned pending for па-па, rr-b6f8b3d01641a23b956c.
+  inventory: clean
+  # The plan-stage report shows six workbook types across eleven activities. The operations vary
+  # across sound discrimination, speaker sorting, letter ordering, copying, stress identification,
+  # contextual repair and exchange sequencing. Recurring quizzes generally serve different decisions.
+  # Lesson 4 a2 is a fair R-19 model: choosing the clip requires interpreting the situation and
+  # recognising the spoken formula. query_sum20, БУТИ expression 37, rr-4826add8088d619ae407.
+  activities: [F-02, F-03]
+  evidence_fit: [F-04]
+  # Lesson 4 serves S-101 and S-102. T-103 grounds audible prominence (search_text,
+  # 5-klas-ukrmova-zabolotnyi-2023_s0069, rr-5d168872d86c71f4c010). verify_stress confirms
+  # приві́т rr-4b0636b610dfa605a63a, ра́нок rr-fe110f090edb13393cfd and ве́чір rr-19f9c49f3b62ac815e96.
+  # T-111 grounds the unscored sentence-contour descriptions (search_text,
+  # 8-klas-ukrmova-zabolotnyi-2025_s0047, rr-76256b48fb7023f755cc). ULP S1 episodes 1 and 2
+  # support the early oral register sequence (search_resources, IDs 206 and 317,
+  # rr-713a595b393342f64838). Arc §13 governs the printed alphabet overview and contour preview.
+  standard_and_ulp: clean
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - { lesson: 3, step: s2, quote: "Blend the acquired Н and І cues to read it, then use it in a worked decline." }
+      - { lesson: 3, step: s1, quote: "the initial sound of the V-129 example for Н" }
+    dimension: learner_fit
+    severity: MAJOR
+    claim: >-
+      The blend for «ні» starts from the hard onset in the V-129 example. The printed reply
+      needs the soft onset identified in Zahariichuk's primer exercise (search_text,
+      1-klas-bukvar-zaharijchuk-2025-1_s0055). The learner has no whole-reply model or cue for
+      that onset before the spoken decline. Establish an accurate whole-word model before
+      the decline and keep the general hard/soft contrast at position 3.
+    expected: "У якому зі слів — на чи ні — є звук [н']?"
+    evidence: { receipt: "rr-1ab4fc4a5abfc43b8e52" }
+  - id: F-02
+    status: active
+    locations:
+      - { lesson: 6, step: s1, quote: "Choose the turns with the English cue cards and recall their spoken models in the text route." }
+      - { lesson: 6, step: s1, quote: "The spoken rehearsal uses the taught models." }
+    dimension: recap
+    severity: MAJOR
+    claim: >-
+      The audio route makes the recipient and seat decisions useful for recombining Ukrainian
+      turns. A learner who followed the text route throughout has English meanings for the
+      status reply, thanks and formal farewell and has never heard their Ukrainian models.
+      The recap still asks that learner to say those turns from recall. X-101 supplies the
+      Ukrainian formulas for its oral choice (search_text, 8-klas-ukrmova-avramenko-2025_s0104).
+      Mark the English cards as an unscored rehearsal and make completion of the spoken exchange
+      conditional on access to its Ukrainian models. Keep supported reading and copying available.
+    expected: "Визначте етикетні формули ділового спілкування (усно)."
+    evidence: { receipt: "rr-43e75f4f649ce3b3a70b" }
+  - id: F-03
+    status: active
+    locations:
+      - { lesson: 5, activity: a3, quote: "Choose its repair from English meaning options for the taught greetings and farewell." }
+    dimension: activity
+    severity: MAJOR
+    claim: >-
+      The scored repair can be answered from the English situation and English options alone.
+      In the planned evening-arrival item, the scene already identifies the replacement and
+      the learner can ignore the mismatched Ukrainian clip. The intended contextual contrast
+      is attested by search_text, uni-ukrmova-prof-haluzynska-2006_s0073. Have the learner identify
+      what they heard or why that specific clip is unsuitable before choosing its repair.
+    expected: "Вибір привітального виразу залежить від часу його вживання."
+    evidence: { receipt: "rr-687ef9736018311a564f" }
+  - id: F-04
+    status: active
+    locations:
+      - { lesson: 4, step: s2, quote: "as “you're welcome” after thanks" }
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      The second courtesy sense is supported by query_sum20, БУТИ expression 37(b), and is taught
+      and assessed. The pinned W-291 gloss binding supplies only “please” to generated vocabulary
+      and practice. The pack builder should bind the response-to-thanks sense so the learner can
+      revisit both taught uses of the same expression.
+    expected: "усталена форма вираження згоди або чемної відповіді на чиї-небудь слова вдячності"
+    evidence: { receipt: "rr-4826add8088d619ae407" }
