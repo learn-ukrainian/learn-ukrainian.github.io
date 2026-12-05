@@ -1,0 +1,112 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-17-c1-02b"
+  attempt_id: "a1-17-c1-02b"
+  manifest_sha256: "ad94a7b53618c588e3357f381bd0f2f18a26e4f8dbd0c3eaf19405120f602f53"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "a9bb492c1259b4e02df2bc34058ea780598922fc281761d2faef4fa295fa5607"
+checks:
+  closing_shape: clean
+  # The stand-alone recap combines recipient, time and reply choices with supported copying. F-01 addresses one response branch.
+  # search_text T-106/X-101, 8-klas-ukrmova-avramenko-2025_s0104, rr-26a010ba39b9f5308711, models greeting, thanks and farewell around a purpose.
+  title_describes_job: clean
+  # The English title and subtitle match the lessons. Cyrillic in the English prose names forms, letters, sounds or source entries.
+  # search_text T-101 rr-4ff1127756b586d9adbf, T-106 rr-26a010ba39b9f5308711 and T-111 rr-0e2d15128b03ee3aa442 ground those strands.
+  title_quantities: clean
+  # The title and subtitle state no inventory quantity. The twelve acquired letters in the focus agree with the pinned scope sidecar.
+  quoted_forms: clean
+  # verify_words VESUM rr-6bbd91fea35bcaf2fe48 found all 25 checked lowercase forms. inspect_words rr-dfbfcd750625d6d0113a supplies marker-aware analyses.
+  # search_text T-109 rr-26a010ba39b9f5308711 gives "Вітання: Привіт!". verify_stress W-074 rr-05c0f4331cb56dc9d3e3 gives "приві́т".
+  # check_russian_shadow W-074 rr-8dc5dacd507623fa41d3. Phrase hits were checked with search_heritage, search_style_guide and search_text in the full style book.
+  # W-291 rr-2e38e6bb8180484c1dd9, rr-a1c92f72f896bd3813e6, rr-83137e8ed2f1de9041c2. W-288 rr-c04d6daccfd76ed0a3e1, rr-67fa1b6c7f86eb429783, rr-a423f62cd52dedf94726.
+  # W-290 rr-f46bd78ceff0e01060e6, rr-eb941ad842838696e47f, rr-92f43a2362172badd377. The hits support no Russianism finding.
+  sequencing: [F-02]
+  # The prior learner state supplies no acquired print. Lessons 1–3 stage the familiar greeting from hearing to supported reading and copying.
+  # search_text T-101 rr-4ff1127756b586d9adbf and T-102 rr-69dc9c94388112ed8c58 support the sound-to-letter progression.
+  sizing: clean
+  # The sound, print and conversation jobs are distinct. Lesson 3 combines new letters and turns through separate worked steps.
+  # The recap earns its space by combining choices across the module. R-01 and R-04 guide the judgement of the work each lesson asks of a beginner.
+  inventory: [F-03]
+  # query_cefr_level PULS 1541/5508/771/2791 gives A1 for the schedule or reply items in rr-8c0052c139699ebf557f, rr-d7dbe91777a9463a3fbf, rr-425578c18b2a6a78ded3 and rr-19c4c5911123b500ee4b.
+  # PULS misses W-074 and several whole formulas. search_resources ULP S1L1/S1L2 rr-4c0192291b4e8a8affc0 and rr-c345a1a0ef6cdde0cfee and search_text T-106 supply early functional precedent.
+  # search_text Oho p. 37 rr-b02bfc34b21cdfa1dfad shows W-236 in a check-in. Local GRAC frequency was unavailable, including for W-074 in rr-cc49780b14461e5726e6.
+  # Schedule words return as stress and arrival cues. V-113 stays recognition-only while verify_stress for W-274 remains pending in rr-7763f48690c2d4d9f02f.
+  activities: [F-01]
+  # The plan report shows six workbook types. The recurring quizzes progress from sound-to-letter choices to contextual reply selection, stress and repair.
+  # Lesson 4 orders courtesy turns and lesson 5 orders a partly specified reception exchange. Lesson 5 a3 asks the learner to diagnose and repair a mismatch.
+  # search_text X-101 rr-26a010ba39b9f5308711 grounds the etiquette task. Lesson 6 has a real choice of person, time and reply.
+  evidence_fit: [F-04]
+  # search_text T-103 rr-c2fe95543275fefe3f2e and verify_stress W-074/W-237/W-200 rr-05c0f4331cb56dc9d3e3, rr-72a3c6459965a2c5d23f and rr-81c0ef00fd7f87f4ee32 support the contrast in lesson 4.
+  # search_text T-110 5-klas-ukrmova-avramenko-2022_s0083 rr-fd3a23e86666248b23dc supports the two sounds at word onset.
+  # search_text T-107 rr-7c2428a6cb1afda296c7 and T-112 rr-fc14d0cf559c616aae71 ground the vowel descriptions.
+  standard_and_ulp: clean
+  # Pinned S-101/S-102 and arc section 13 place stress listening and the unscored contour preview in lesson 4.
+  # search_text T-103 5-klas-ukrmova-zabolotnyi-2023_s0069 rr-c2fe95543275fefe3f2e and T-111 8-klas-ukrmova-zabolotnyi-2025_s0047 rr-0e2d15128b03ee3aa442 ground the teaching.
+  # search_resources IDs 206 and 317, rr-4c0192291b4e8a8affc0 and rr-c345a1a0ef6cdde0cfee, support early fixed greetings, farewells and pronoun exposure. F-02 covers the early consonant contrast.
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - {lesson: 6, step: s1, field: task.instruction_en, quote: "accept or decline the seat"}
+      - {lesson: 6, step: s1, field: task.instruction_en, quote: "complete and check the spoken exchange only with the Ukrainian recordings of those turns available"}
+      - {lesson: 3, activity: a5, quote: "Keep the separate decline choice in print"}
+    dimension: recap
+    severity: MAJOR
+    claim: >-
+      The learner can choose to decline the seat, but the recap conditions completion on a recording
+      for each chosen turn. V-110 models acceptance and the supplied pack has no W-062 recording.
+      Lesson 3 already supplies the decodable decline in its worked print route. Make that model usable
+      in the spoken recap so learners can complete either decision. The query_sum20 entry НІ¹, sense 2
+      (СУМ-20 mirror), attests the standalone negative reply.
+    expected: "Уживається у значенні неповного речення при заперечних відповідях."
+    evidence: {receipt: "rr-e48ae056f7f2069274a9"}
+  - id: F-02
+    status: active
+    locations:
+      - {lesson: 3, step: s2, quote: "Point out that Н sounds soft before І, unlike the hard Н at the start of the V-129 example"}
+    dimension: plan_defect
+    severity: MAJOR
+    claim: >-
+      The step explains a spelling-conditioned hard/soft contrast through two examples. The pinned arc
+      assigns that contrast to position 3. Keep the negative reply as the whole-word model at position 2
+      and defer the comparison. The search_text result owned-oho-a1-workbook_f1_p0025_c0001 places this
+      kind of comparison in its dedicated hard and soft consonant lesson.
+    expected: "Ukrainian consonants can be hard or soft."
+    evidence: {receipt: "rr-38f9c561deb8bc4c7743"}
+  - id: F-03
+    status: active
+    locations:
+      - {lesson: 4, step: s2, quote: "Show two uses of V-114"}
+      - {lesson: 4, activity: a2, quote: "responding to thanks"}
+    dimension: plan_defect
+    severity: MAJOR
+    claim: >-
+      The lesson teaches and checks the formula as a reply to thanks. Its core vocabulary and
+      generated practice point to W-291, whose only bound gloss is “please”. The accepted decision
+      to keep one record per sense requires a binding for the second taught use so the generated
+      vocabulary and practice represent what the learner is asked to use. query_sum20, БУ́ТИ
+      expression 37(b) in the СУМ-20 mirror, attests the distinct courtesy use.
+    expected: "чемної відповіді на чиї-небудь слова вдячності"
+    evidence: {receipt: "rr-05fb91887d4a1ee0f4fb"}
+  - id: F-04
+    status: active
+    locations:
+      - {lesson: 4, activity: a3, quote: "ask which beat is strongest before showing the beat diagram"}
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      X-102 is a plausible model for the stress quiz. This attempt's search_text lookups did not
+      retrieve its exact source, 1-klas-bukvar-zaharijchuk-2025-1_s0008. The nearby chunk in the
+      same primer, 1-klas-bukvar-zaharijchuk-2025-1_s0009, supports identifying the stressed
+      syllable after listening. Exact re-attestation of X-102 remains open.
+    expected: "Вимов наголошений склад."
+    unsupported_by_source:
+      searches:
+        - {receipt: "rr-348e786e1334975c24f3", outcome: "hits_but_no_support"}
+        - {receipt: "rr-8086a8c1ee9383a10b34", outcome: "no_hits"}

@@ -1,0 +1,129 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-17-c1-03b"
+  attempt_id: "a1-17-c1-03b"
+  manifest_sha256: "9cc8b1cf7d87d50ba360d96e3936908a586bd035d11d4e3d1a6ce0bc166477ba"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "657666ae64844a167efdb796a496d90e4fe3cb9bbf7e5bd20f4efd33cfd5c9e9"
+checks:
+  closing_shape: clean
+  # The standalone recap fits the module. Learners combine the course card and origin cue
+  # with a greeting and farewell chosen for the listener. search_text T-205,
+  # 6-klas-ukrmova-avramenko-2023_s0007, rr-69e8da32ae724d4d0d81:
+  # "Складіть і розіграйте діалог у трьох групах із використанням етикетних"
+  title_describes_job: clean
+  # The title names the introduction formula. The subtitle names the taught strands.
+  # The Ukrainian in English plan sentences is quoted as a form, cue or label.
+  # search_text T-204, 1-klas-bukvar-zaharijchuk-2025-2_s0061,
+  # rr-d888bf938b6fa5b12d3c: "— Привіт! Мене звати"
+  title_quantities: clean
+  quoted_forms: clean
+  # verify_words rr-afe830bdade0a840bbca: "Found: 42/42".
+  # inspect_words rr-dd39a7c1881dbe026df5, VESUM entries 436573 and 141291:
+  # "- **мене** — CLEAN (clean=2, marked=0)" and "- **звати** — CLEAN (clean=1, marked=0)".
+  # In Lesson 1, не and Ні are syllable cues inside the cited words.
+  sequencing: clean
+  # The name exchange precedes the recap. The origin replies stay fixed chunks.
+  # search_text Oho! A1 p. 39, owned-oho-a1-workbook_f1_p0039_c0001,
+  # rr-06c106a7cdf5f4572aff: "Як вас зва́ти?".
+  # query_pravopys § 26, rr-02af94abb2735cdf7501, supports the soft-sign cue.
+  sizing: clean
+  # The letter and name work in Lesson 2 is supported by worked models. The recap
+  # has a distinct job that combines decisions and spoken turns from the teaching lessons.
+  inventory: clean
+  # query_cefr_level PULS 3443 and 865, rr-540b2e57c4c3a45af767 and
+  # rr-35c32e8142b1a9944109: "лікарка (A1, іменник)" and "студент (A1, іменник)".
+  # PULS misses for the names, countries and formulas leave their levels unclassified.
+  # check_russian_shadow rr-f3876974b9573725f1ae flagged Канада as a surface match.
+  # VESUM 159689 identifies the place name. search_heritage rr-d1faf4bfabb8a062da79
+  # attests it in Ukrainian, and both Антоненко-Давидович searches returned no hits
+  # (rr-f4541e0532c1a1e6dbed and rr-fa9fca7ece5581eeca59).
+  activities: [F-01, F-02]
+  # The workbook rotates from matching profiles to choosing conversational turns,
+  # then selecting an origin reply and locating its marked stress, then classifying
+  # consonants. The adjacent quizzes serve different decisions. The recap requires
+  # spoken Ukrainian across the exchange and offers a second profile or listener.
+  evidence_fit: [F-03, F-04]
+  standard_and_ulp: clean
+  # S-201 is served by tapping vowel beats in Lesson 3. search_text T-203,
+  # 5-klas-ukrmova-avramenko-2022_s0085, rr-f2d766d7a6d5514d0059:
+  # "Склад утворює голосний звук." S-202 is served by the worked occupations.
+  # search_text T-209, ulp-1-00-lesson-notes_l0008_w003, rr-371130034808bbacac1e:
+  # "structure — “Subject — profession”:".
+  # ULP Lesson 4 directly attests both origin cues in chunks l0004_w009 and l0004_w010
+  # (rr-75f477ce1284ac455401 and rr-83a237207fe34a357495). verify_stress confirmed
+  # "Канади — ok: Кана́ди" (rr-f5ae809c851d8dd18cec, канада#1) and
+  # "Аргентини — ok: Аргенти́ни" (rr-f6fd83337c44ff2c359d, аргентина#1 and аргентина#2).
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - { lesson: 1, activity: a1, quote: "identify them in a name-badge layout" }
+    dimension: activity
+    severity: MAJOR
+    claim: >-
+      The four-letter hunt is only partly answerable with the worked badge text.
+      The two given names contain none of the four targets, and the two occupation
+      labels supply К and Л only. The learner needs a place to find Д and С.
+      verify_words confirms the four worked forms under W-091, W-093, W-245 and W-246,
+      including “- **Ніна** — FOUND (1 analysis (1 distinct lemma)): Ніна(noun)”
+      and “- **лікарка** — FOUND (1 analysis (1 distinct lemma)): лікарка(noun)”.
+      Use all four worked glyphs for the letter-identification part, then ask the
+      learner to find К and Л in the badge text.
+    evidence: { receipt: "rr-afe830bdade0a840bbca" }
+  - id: F-02
+    status: active
+    locations:
+      - { lesson: 4, activity: a2, quote: "In feedback, say the three sounds and name their shared feature." }
+    dimension: activity
+    severity: MINOR
+    claim: >-
+      The answer depends on two marked sounds sharing a voicing category while
+      the third differs. The feedback asks for a feature shared by all three,
+      which leaves the reason for the answer unclear. Name the voicing category
+      of the two that go together and say how the odd one differs. search_text
+      T-206, 5-klas-ukrmova-zabolotnyi-2023_s0059, gives the two categories:
+      “Дзвінкі приголосні – це звуки, утворені з голосу й шуму” and
+      “Глухі приголосні – це звуки, утворені тільки із шуму.”
+    evidence: { receipt: "rr-9e19799ed88a79f586ce" }
+  - id: F-03
+    status: active
+    locations:
+      - { lesson: 3, step: s1, quote: "Give V-223 its own worked picture" }
+      - { lesson: 3, activity: a3, quote: "Select its picture" }
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      The scored occupation-listening task requires pictures for its worked
+      choices. The pinned evidence binds V-219 through V-223 for audio and supplies
+      no attributed I- picture records for those choices as required by R-36.
+      search_resources for occupation role cards returned “No catalogue resources found.”
+      The professions search surfaced ULP catalogue record 397, which supports
+      the topic and supplies no picture binding for this activity. The pack
+      builder owns the missing picture evidence.
+    unsupported_by_source:
+      searches:
+        - { receipt: "rr-3eb832d2e84b8aaaaace", outcome: "no_hits" }
+        - { receipt: "rr-c3aade110af353d0fdc5", outcome: "hits_but_no_support" }
+  - id: F-04
+    status: active
+    locations:
+      - { lesson: 2, step: s1, quote: "Pair it with the modelled surname from T-213." }
+      - { lesson: 5, step: s1, quote: "echo the opening with the lesson 2 worked surname." }
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      The spoken surname rehearsal needs a model for the surname itself. V-218
+      binds only the opening. search_text T-213, 5-klas-ukrmova-avramenko-2022_s0081,
+      gives the unaccented line “— А я перед вами чи після? Моє прізвище — Ковтун.”
+      (rr-5be7fd186392e2b5731c). verify_stress for ULIF ковтун#1 returns
+      “Ковтун — ok: Ко́вту́н” and lists Ко́втун and Ковту́н as variants. The
+      sources support both readings. The pack builder needs to bind the reading
+      used by the worked profile or a recording of the complete reply.
+    evidence: { receipt: "rr-4709da901f4774cb45c5" }
