@@ -1,0 +1,127 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-19-p2-c1"
+  attempt_id: "a1-19-p2-c1-02"
+  manifest_sha256: "f6e33583bdf4c920f58f0e9454669761c340b5a7a47551ef1e08d38d02890ab4"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "b3040c3dc7ceec98c3de6a0422a77330987fcb3ac99ee1f9a2844b17806147cd"
+checks:
+  # Lesson 6 earns a standalone recap by combining choices about the recipient,
+  # time and seat offer with supported writing. X-101 supplies the conversation
+  # frame (search_text, 8-klas-ukrmova-avramenko-2025_s0104, rr-314caad3cf6cc334a96e).
+  closing_shape: clean
+  # The title and subtitle describe the spoken and literacy work. The Ukrainian
+  # quotations in English prose name the forms, sounds or glyphs being discussed.
+  title_describes_job: clean
+  # The titles state no inventory quantity. The twelve acquired letters in the
+  # objectives match the scope sidecar. T-101 supplies the full chart count
+  # (search_text, 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-8dcab5a2bd12e34f9c01).
+  title_quantities: clean
+  # verify_words found 31/31 (rr-ee08f3c2a86c5198614c). inspect_words found clean
+  # analyses for the quoted lexical items, including W-062/VESUM 239112,
+  # W-074/VESUM 310865 and бувати/VESUM 31043 (rr-0a0574891fbf4909c8c9).
+  # T-109 attests sentence-initial Привіт (search_text, rr-e0483d923918d59e8965).
+  # check_russian_shadow for ні and бувати returned "matches_russian": false
+  # (rr-649f2eb9279164b1bfa6, rr-5c258be7486ea7355e8e).
+  quoted_forms: clean
+  # Lesson 1 starts with oral practice. Lesson 3 completes the greeting's print
+  # inventory and models ні before the recap. T-108 grounds the role labels
+  # (search_text, 6-klas-ukrmova-litvinova-2023_s0261, rr-8376dc392ef3bdbbc244).
+  # W-062 has the negative-answer sense (query_sum20, НІ¹, sense 2, mirror, rr-cae9010f1c0eb4cd9dbe).
+  sequencing: clean
+  # Lesson 3 has the heaviest change of task. Reusing the opening and affirmative
+  # reply leaves room for the first supported reading, the remaining letters and
+  # the new oral replies. The other lessons have distinct practice jobs.
+  sizing: clean
+  # Time words return in the stress and greeting work. query_cefr_level confirms
+  # A1 for the schedule nouns and adverbial добре (PULS, rr-cd1f2c0eb2179b8bff38,
+  # rr-412a9299cacaba2c2323, rr-d5a2caf51e444b5224f0, rr-302302a897073a9a9040,
+  # rr-fe649f68309cd3c9f261). Early ULP use supports the greetings' communicative
+  # fit (search_resources, catalogue 206 and 317, rr-9235be523b61e2a69c2f).
+  inventory: [F-02]
+  # The workbook moves from matching and sound counting to role sorting, rebuilding
+  # a word, hearing stress, repairing a greeting and ordering turns. The quizzes
+  # serve different listening decisions. Lesson 4 a3 moves from worked examples to
+  # detecting prominence in a familiar recording with no cue shown before answering.
+  # T-103 and W-236 support that item (search_text, 5-klas-ukrmova-zabolotnyi-2023_s0069,
+  # rr-99493db033bc77eaad76. verify_stress, rr-1e3ccd15aedfe7ae5cc2).
+  activities: [F-01]
+  # T-107 supports six vowels and T-110 supports the two sounds at word onset
+  # (search_text, 2-klas-ukrmova-vashulenko-2019-1_s0002, rr-ab638818c5c771a69958
+  # and 5-klas-ukrmova-avramenko-2022_s0083, rr-7db25c8014c61f64ca14).
+  # W-294 fits the one-person farewell (search_slovnyk_me, ВТС бувати, rr-6032d9ac17470e755264).
+  evidence_fit: [F-03]
+  # Lesson 4 serves S-101 and S-102 through recorded word-stress practice and
+  # an unscored intonation preview as assigned by arc §13. T-103 and T-111 support
+  # that distinction (search_text, 5-klas-ukrmova-zabolotnyi-2023_s0069 and
+  # 8-klas-ukrmova-zabolotnyi-2025_s0047, rr-99493db033bc77eaad76 and rr-aeee45e6de4e54dbfa67).
+  # ULP S1 L1 and L2 support the early greeting and reply sequence (search_text,
+  # ulp-1-00-lesson-notes_l0001_w002 and ulp-1-00-lesson-notes_l0002_w002,
+  # rr-3f8aaa02120dcbc33842 and rr-f0a8729fbd8b4220cedf).
+  standard_and_ulp: clean
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - { lesson: 6, step: s1, field: task.instruction_en, quote: "and complete the Ukrainian print task by reading and copying the familiar peer greeting onto a study card while its model is visible" }
+      - { lesson: 6, step: s1, field: task.instruction_en, quote: "Compare every copied letter of the peer greeting with the visible model." }
+      - { lesson: 6, step: s1, field: task.success_criteria_en, quote: "The copied study card matches the visible greeting letter for letter." }
+    dimension: recap
+    severity: MAJOR
+    claim: >-
+      The only instruction to read the greeting and make the study card sits inside
+      the branch for learners without playback. The audio route leads from spoken
+      turns to checking a card it never asks the learner to make. The reading and
+      copying instruction needs to apply to both routes. T-109 already supplies the
+      shared model. search_text returns “Вітання: Привіт!” at
+      8-klas-ukrmova-avramenko-2025_s0104.
+    evidence: { receipt: "rr-e0483d923918d59e8965" }
+    could_be_a_gate: "no"
+  - id: F-02
+    status: active
+    locations:
+      - { lesson: 1, step: s1, field: teach, quote: "Play the dedicated V-105 greeting" }
+      - { lesson: 5, step: s1, field: teach, quote: "Use an English time cue and relationship to introduce each intact greeting and farewell" }
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      Lexical coverage is incomplete for W-074, W-288 and W-289. query_cefr_level
+      returned no PULS entry for these forms as taught, and the query_grac cache had
+      no frequency entry for them. The textbook and early ULP sources support their
+      communicative use. Their PULS levels and corpus frequencies remain unverified.
+    unsupported_by_source:
+      searches:
+        - { receipt: "rr-d1f5c1d76c48c13dc822", outcome: "no_hits" }
+        - { receipt: "rr-ea8849353d62dead4b7b", outcome: "no_hits" }
+        - { receipt: "rr-3bdd7fe8a49572e6838f", outcome: "no_hits" }
+        - { receipt: "rr-b71e5ae35649d9428f8a", outcome: "unavailable" }
+        - { receipt: "rr-81a927a4034f9b0c1fc9", outcome: "unavailable" }
+        - { receipt: "rr-278f30f1dd6f51a65f8c", outcome: "unavailable" }
+    could_be_a_gate: "no"
+  - id: F-03
+    status: active
+    locations:
+      - { lesson: 3, step: s2, field: teach, quote: "Position 2 owns the V-113 farewell as a recognition item pending exact-form stress verification." }
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      The regional lexicon supports the farewell sense of W-274/V-113. Its па-па
+      entry gives “форма прощання” (search_slovnyk_me, rr-44a8ad519cea91950f2e).
+      Exact-form stress for the word record remains pending in verify_stress.
+      query_ulif_records and query_sum20 yielded no entry. The planned listening
+      recognition fits the available evidence.
+    unsupported_by_source:
+      searches:
+        - { receipt: "rr-29961feecca382d2f22c", outcome: "no_hits" }
+        - { receipt: "rr-6ee6e05e7b2b4bfa1164", outcome: "no_hits" }
+        - { receipt: "rr-22b51ac168e0e56a1f83", outcome: "no_hits" }
+        - { receipt: "rr-44a8ad519cea91950f2e", outcome: "hits_but_no_support" }
+    could_be_a_gate: "no"
+# Local validation passed the return schema with the attestation placeholder
+# substituted, all ten check mappings, and every location quote against v38.0.
