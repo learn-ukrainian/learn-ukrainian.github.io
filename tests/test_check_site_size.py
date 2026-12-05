@@ -8,7 +8,8 @@ from pathlib import Path
 import pytest
 
 from scripts.deploy.check_site_size import (
-    GIB,
+    GITHUB_PAGES_BUDGET_BYTES,
+    GITHUB_PAGES_BUDGET_DENOMINATOR,
     GITHUB_PAGES_FAIL_BYTES,
     GITHUB_PAGES_HARD_CAP_BYTES,
     GITHUB_PAGES_WARN_BYTES,
@@ -52,21 +53,24 @@ def test_resolve_profile_fail_closed_on_missing_or_unknown() -> None:
 
 
 def test_github_pages_warn_between_70_and_90_percent() -> None:
-    size = int(GIB * 0.85)
+    assert GITHUB_PAGES_BUDGET_BYTES == 1_000_000_000
+    assert GITHUB_PAGES_WARN_BYTES == 700_000_000
+    size = 850_000_000
     assert GITHUB_PAGES_WARN_BYTES < size < GITHUB_PAGES_FAIL_BYTES
     report = _empty_report(total_bytes=size, file_count=1)
     profile = resolve_profile("github-pages")
     apply_profile(report, profile)
     assert report.ok is True
-    assert any("warn" in w for w in report.warnings)
+    assert any("warn" in w and "1,000,000,000 bytes" in w for w in report.warnings)
     assert report.failures == []
     rendered = format_report(report, profile)
-    assert "(90% of 1 GiB)" in rendered
-    assert "(70% of 1 GiB)" in rendered
+    assert "(90% of 1 GB)" in rendered
+    assert "(70% of 1 GB)" in rendered
+    assert "1,000,000,000 bytes" in rendered
 
 
 def test_github_pages_fail_at_or_above_90_percent() -> None:
-    assert GITHUB_PAGES_FAIL_BYTES == 966_367_641
+    assert GITHUB_PAGES_FAIL_BYTES == 900_000_000
     under = _empty_report(total_bytes=GITHUB_PAGES_FAIL_BYTES - 1, file_count=1)
     apply_profile(under, resolve_profile("github-pages"))
     assert under.ok is True
@@ -79,9 +83,9 @@ def test_github_pages_fail_at_or_above_90_percent() -> None:
 
 
 def test_github_pages_hard_cap_fails() -> None:
-    # Hard cap (1_000_000_000) is above the 90% fail line (966,367,641 bytes).
-    # Assert hard-cap message when total crosses the absolute ceiling.
-    assert GITHUB_PAGES_HARD_CAP_BYTES >= GITHUB_PAGES_FAIL_BYTES
+    # Hard cap equals the 90% block (900,000,000 bytes of the 1 GB = 1,000,000,000 byte limit).
+    assert GITHUB_PAGES_HARD_CAP_BYTES == 900_000_000
+    assert GITHUB_PAGES_HARD_CAP_BYTES == GITHUB_PAGES_FAIL_BYTES
     report = _empty_report(total_bytes=GITHUB_PAGES_HARD_CAP_BYTES, file_count=1)
     apply_profile(report, resolve_profile("github-pages"))
     assert report.ok is False
@@ -151,12 +155,13 @@ def test_summary_json_file_shape_and_states(tmp_path: Path) -> None:
     assert payload["state"] == "ok"
     assert payload["total_bytes"] == 9_500
     assert payload["file_count"] == 3
-    assert payload["budget_bytes"] == GIB
-    assert payload["percent_of_gib"] == round(100.0 * 9_500 / GIB, 2)
+    assert payload["budget_bytes"] == GITHUB_PAGES_BUDGET_BYTES
+    assert payload["budget_denominator"] == GITHUB_PAGES_BUDGET_DENOMINATOR
+    assert payload["percent_of_budget"] == round(100.0 * 9_500 / GITHUB_PAGES_BUDGET_BYTES, 2)
     assert payload["thresholds"] == {
-        "warn_bytes": GITHUB_PAGES_WARN_BYTES,
-        "fail_bytes": GITHUB_PAGES_FAIL_BYTES,
-        "hard_cap_bytes": GITHUB_PAGES_HARD_CAP_BYTES,
+        "warn_bytes": 700_000_000,
+        "fail_bytes": 900_000_000,
+        "hard_cap_bytes": 900_000_000,
         "max_files": None,
     }
     assert payload["warnings"] == []
@@ -167,18 +172,23 @@ def test_summary_json_file_shape_and_states(tmp_path: Path) -> None:
         "base",
     ]
     assert payload["largest_route_families"][0]["bytes"] == 6_000
+    assert payload["largest_route_families"][0]["percent_of_budget"] == round(
+        100.0 * 6_000 / GITHUB_PAGES_BUDGET_BYTES, 2
+    )
 
     profile = resolve_profile("github-pages")
-    warn_report = apply_profile(_empty_report(total_bytes=int(GIB * 0.85), file_count=1), profile)
+    warn_report = apply_profile(_empty_report(total_bytes=850_000_000, file_count=1), profile)
     warn_payload = build_summary_payload(warn_report, profile)
     assert warn_payload["state"] == "warn"
+    assert warn_payload["percent_of_budget"] == 85.0
     assert len(warn_payload["warnings"]) == 1
     assert warn_payload["failures"] == []
 
-    fail_report = apply_profile(_empty_report(total_bytes=GITHUB_PAGES_FAIL_BYTES, file_count=1), profile)
+    fail_report = apply_profile(_empty_report(total_bytes=900_000_000, file_count=1), profile)
     fail_payload = build_summary_payload(fail_report, profile)
     assert fail_payload["state"] == "fail"
-    assert len(fail_payload["failures"]) == 1
+    assert fail_payload["percent_of_budget"] == 90.0
+    assert len(fail_payload["failures"]) == 2
 
     # Empty --summary-json path must fail closed rather than targeting CWD.
     assert main([str(dist), "--profile", "github-pages", "--summary-json", ""]) == 1

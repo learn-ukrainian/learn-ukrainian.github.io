@@ -361,7 +361,7 @@ jobs:
 
       # #5274: fail-closed size gate (replaces advisory 70% warn-only). Runs after
       # build (+ optional atlas vendoring), before upload-pages-artifact — unknown
-      # profile or ≥90% of 1 GiB fails.
+      # profile or ≥90% of 1 GB (900,000,000 bytes) fails.
       - name: Check published-site size (fail-closed)
         id: site-size
         working-directory: .
