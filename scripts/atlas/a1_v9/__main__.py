@@ -64,7 +64,7 @@ def main(argv: list[str] | None = None) -> int:
                 )
             )
             return 0
-        records = [json.loads(line) for line in (ROOT / RECORDS).read_text().splitlines() if line]
+        records = [json.loads(line) for line in (ROOT / RECORDS).read_text().split("\n") if line]
         receipt = json.loads((ROOT / RECEIPT).read_text())
         args.out.write_text(render_page(records, receipt))
         print(args.out)
