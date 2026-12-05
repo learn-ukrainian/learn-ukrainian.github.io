@@ -444,8 +444,8 @@ def _build_parser() -> argparse.ArgumentParser:
         "plan-manifest",
         help="Write the plan-review attempt manifest (runs pack-verify --strict first)",
         description=(
-            "Write the plan-review attempt manifest (kind: plan): run pack-verify --strict in-process on the\n"
-            "provisional pack, store its report, then hash every input the plan review sees.\n"
+            "Write a schema-2 plan-review manifest: run pack-verify --strict in-process on the provisional pack,\n"
+            "store its report and pin the shared context shown to the reviewer.\n"
             "Use after the pack builder wrote the provisional pack and plan-validate --provisional-pack\n"
             "--write-report passed. Refuses a missing input (naming its path — a level with no grammar\n"
             "registry needs _grammar.yaml holding []), a pack-verify result that is not a strict pass, and a\n"
@@ -458,14 +458,15 @@ def _build_parser() -> argparse.ArgumentParser:
             "  .venv/bin/python -m scripts.build.fresh.cli plan-manifest a1 mod-two\n\n"
             "Outputs:\n"
             "  Under curriculum/l2-uk-en/evidence/<level>/_state/<slug>/: pack-verify.report.json,\n"
-            "  plan-review.manifest.yaml, plan-review.manifest.sha256 and manifests/plan/<sha>.yaml.\n"
+            "  plan-review.manifest.yaml, plan-review.manifest.sha256, manifests/plan/<sha>.yaml, and\n"
+            "  plan-review.shared-context.<sha>.yaml with a lock sidecar.\n"
             "  Prints {manifest_sha256, manifest} as JSON. A refusal removes the current manifest pointer.\n\n"
             "Exit codes:\n"
             "  0: Manifest written (a rerun with unchanged inputs writes identical bytes)\n"
             "  1: Refused (a code and the paths at fault are printed to stderr as JSON)\n\n"
             "Related:\n"
             "  docs/epics/fresh-build-review-contracts.md (review attempt manifest), scripts/build/fresh/plan_manifest.py,\n"
-            "  schemas/plan-review-manifest-v1.schema.json, issues #8397 #8430"
+            "  schemas/plan-review-manifest-v2.schema.json, issues #8397 #8430 #13691"
         ),
     )
     p_plan_promote = subparsers.add_parser(

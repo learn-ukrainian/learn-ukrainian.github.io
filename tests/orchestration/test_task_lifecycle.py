@@ -13,6 +13,42 @@ from pathlib import Path
 import pytest
 from lu_machinery.orchestration import task_closeout, task_identity, task_lifecycle
 
+from tests.orchestration.test_integration_sweep import PRODUCT_CLASSIFIER_KWARGS
+
+
+@pytest.fixture(autouse=True)
+def _register_org_repo(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Register the synthetic ``org/repo`` subject as a Ukrainian product repository.
+
+    lu-machinery 0.1.97 (machinery #2104) decides whether a behavior-proof receipt must be
+    Ukrainian from the subject repository's fleet row, and an unregistered repository counts as
+    Ukrainian content (fail closed). These ledgers model this product, so the row carries an
+    admission policy: product paths decide, exactly as every release before 0.1.97 decided.
+    The role stays off ``public-monorepo`` so the catalog keeps one stream owner.
+    """
+    from lu_machinery.orchestration import fleet_repos
+
+    real_load = fleet_repos.load_fleet_repos
+
+    def load(path: Path | None = None) -> dict[str, fleet_repos.FleetRepo]:
+        catalog = real_load(path)
+        if path is not None or "org-repo" in catalog:
+            return catalog
+        return {
+            **catalog,
+            "org-repo": fleet_repos.FleetRepo(
+                key="org-repo",
+                github="org/repo",
+                local_name="org-repo",
+                role="public-labs",
+                default=False,
+                admission_policy=fleet_repos.POLICY_REL,
+            ),
+        }
+
+    monkeypatch.setattr(fleet_repos, "load_fleet_repos", load)
+
+
 NOW = "2026-07-16T10:00:00Z"
 HEAD = "a" * 40
 MERGE = "b" * 40
@@ -3143,7 +3179,7 @@ def test_runtime_release_metadata_accepts_infra_proof_without_exempting_learner_
     payload = "curriculum/l2-uk-en/a2/liudyna-i-stosunky.mdx"
     lookalike = "registry/lexicon/atlas-runtime-release.jsonl"
     code = "scripts/deploy/prepare_atlas_runtime_release.py"
-    assert changes_learner_content([manifest]) is False
+    assert changes_learner_content([manifest], **PRODUCT_CLASSIFIER_KWARGS) is False
     decision = decide_auto_deploy([manifest])
     assert decision.deploy is False and decision.reason == "content_drift"
 

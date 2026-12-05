@@ -10,7 +10,8 @@ and never scans the text of a pinned input for leaks:
    required input is pinned); every pinned file is an input the contract
    lists for this manifest kind, at this module's own path for the current build. A v1 or archive
    path, another module's file, a writer file or a superseded snapshot is refused by a named code
-   before anything is read.
+   before anything is read. For schema-2 plan reviews, eligibility also compares the addressed shared
+   context with the current tree and its provisional validation report.
 2. **Exact render**: every pin's sha256 is verified, then the prompt is rendered again from the
    manifest through the same ``render.py`` path. The prompt file must equal that render byte for byte
    (and its ``.sha256`` sidecar its hash), so no appended or altered text, no fence trick, and no read

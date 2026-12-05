@@ -15,19 +15,17 @@ plan's own review of record and the pack its manifest of record pinned (#8425).
 The helpers of ``manifest.py`` are reused, including its private
 ``_input``.
 
-The manifest names every file the reviewer receives. Besides the plan, the pack
-and word store (each with its lock) and the reports, that includes the full prior
+The manifest names every file the reviewer receives, including the full prior
 planned learner state: the engine writes it as deterministic YAML
 (``plan-review.learner-state.yaml`` with its lock sidecar) and records it as
 ``inputs.learner_state``. ``learner_state.sha256`` stays the canonical-JSON
 identity of the same ``planned_state`` result the file holds.
 
-Contract 1 also hands the reviewer "the requirements and the arc's system-or-chunk
-table". The requirements are ``docs/epics/fresh-build-requirements.md``
-(``inputs.requirements``). ``_arc.yaml`` is a per-position extract that does not
-carry the system-or-chunk table, so the arc source document it names in
-``source.path`` (``docs/epics/fresh-build-<level>-arc.md``, section 3) is pinned as
-``inputs.arc_source``.
+Schema 2 pins the reviewer-visible projection of the cited word records, grammar,
+arc neighbours and system-or-chunk table, decisions and provisional validation
+outcomes. Eligibility and freshness compare that immutable snapshot with the
+current tree and a current provisional report. The whole requirements document
+stays pinned. Schema 1 reviews retain their original whole-file pins.
 
 Outside A1, the mapped v1 module's activity totals (#9166; #8889 §A3) are the
 ``plan-review.v1-totals.yaml`` document (deterministic YAML with its lock sidecar),
@@ -47,6 +45,7 @@ still checks the pins in historical manifests.
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import json
 import re
@@ -60,6 +59,7 @@ from typing import Any
 import yaml
 from jsonschema import Draft202012Validator
 
+from scripts.build.fresh import plan_context
 from scripts.build.fresh.manifest import _input, learner_state_document, learner_state_sha256, materialize_learner_state
 from scripts.build.fresh.manifest import sha256 as file_sha256
 from scripts.build.fresh.path_guard import checked_path, validate_module
@@ -67,12 +67,19 @@ from scripts.curriculum.evidence import lock
 from scripts.curriculum.learner_state.planned import PlannedStateError, planned_state
 from scripts.curriculum.validate.activity_report import v1_placements, v1_totals
 from scripts.curriculum.validate.loader import PlanError, load_plan
+from scripts.curriculum.validate.report import Report
 from scripts.curriculum.validate.validate import REPORT_NAME as VALIDATE_REPORT_NAME
-from scripts.curriculum.validate.validate import _declared_pack_path
+from scripts.curriculum.validate.validate import (
+    _declared_pack_path,
+    build_plan_report,
+    pending_promotion,
+    provisional_input_paths,
+)
 from scripts.level_config import PREVIOUS_EDITIONS
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 SCHEMA = REPO_ROOT / "schemas" / "plan-review-manifest-v1.schema.json"
+SCHEMA_V2 = REPO_ROOT / "schemas" / "plan-review-manifest-v2.schema.json"
 TREE = "curriculum/l2-uk-en"
 PACK_VERIFY_REPORT_NAME = "pack-verify.report.json"
 MANIFEST_NAME = "plan-review.manifest.yaml"
@@ -102,6 +109,8 @@ INPUT_NAMES = (
     "pack_verify_report",
     "v1_totals",
 )
+PROJECTED_INPUTS = frozenset({"words", "words_lock", "arc", "arc_source", "decisions", "grammar", "validate_report"})
+SCOPED_INPUT_NAMES = (*(name for name in INPUT_NAMES if name not in PROJECTED_INPUTS), "shared_context")
 #: Pins omitted by current A1 manifests or by manifests written before #9166.
 OPTIONAL_INPUT_NAMES = frozenset({"v1_totals"})
 _RECEIPT_KEYS = (
@@ -352,6 +361,170 @@ def validate_report_problems(
     return problems
 
 
+def _report_outcome(
+    root: Path,
+    level: str,
+    slug: str,
+    plan_path: Path,
+    plan: dict,
+    report_plan_hashes: dict[str, str],
+    pack_sha: str,
+) -> dict:
+    """Validate a live provisional report before taking its reviewer-visible outcomes."""
+    report_path = state_dir(root, level, slug) / VALIDATE_REPORT_NAME
+    try:
+        report = json.loads(
+            plan_context.read_tree_file(root, report_path), object_pairs_hook=plan_context.unique_mapping
+        )
+        if not isinstance(report, dict) or set(report) != set(Report(level, slug).to_json()):
+            raise ValueError("malformed provisional report fields")
+        if (report["level"], report["slug"], report["mode"]) != (level, slug, "provisional"):
+            raise ValueError("not a provisional-mode report for this module")
+        if not isinstance(report["validator"], str) or not report["validator"]:
+            raise ValueError("malformed validator field")
+        plan_rel = plan_path.relative_to(root).as_posix()
+        position = plan["arc_ref"]["position"]
+        recorded_inputs = report["inputs"]
+        if not isinstance(recorded_inputs, dict):
+            raise ValueError("malformed inputs map")
+        for path, digest in sorted(recorded_inputs.items()):
+            relative = Path(path)
+            if (
+                relative.is_absolute() or ".." in relative.parts or relative.as_posix() != path
+                or not isinstance(digest, str) or _SHA.fullmatch(digest) is None
+            ):
+                raise ValueError(f"malformed input path or sha256: {path}")
+            if path == plan_rel:
+                continue
+            code_owned = (relative.parts and relative.parts[0] in _CODE_ROOTS) or path in _CODE_OWNED_DATA_FILES
+            # The validator's code inputs are installed beside it for standalone curriculum fixture trees.
+            base = REPO_ROOT if code_owned and not (root / "scripts").is_dir() else root
+            try:
+                data = plan_context.read_tree_file(base, base / relative)
+            except FileNotFoundError:
+                raise PlanReviewError(VALIDATE_REPORT_REFUSED, f"{path}: missing validator input", [path]) from None
+            if sha256_bytes(data) == digest:
+                continue
+            prior = _other_plan(path, plan_rel)
+            why = ""
+            if prior is not None:
+                proved, why = _earlier_plan_proof(root, *prior, digest, data)
+                if proved:
+                    continue
+            detail = f" ({why})" if why else ""
+            raise PlanReviewError(
+                VALIDATE_REPORT_REFUSED, f"{path}: changed since the plan-validate report read it{detail}", [path]
+            )
+        missing = provisional_input_paths(plan_path, level, position) - recorded_inputs.keys()
+        if missing:
+            raise PlanReviewError(
+                VALIDATE_REPORT_REFUSED, "validate_report_dependency_missing: " + ", ".join(sorted(missing)),
+                sorted(missing),
+            )
+        recorded_plan = recorded_inputs[plan_rel]
+        if recorded_plan not in report_plan_hashes:
+            raise ValueError(f"{plan_rel}: the report read neither the reviewed plan nor its proven promotion")
+        for key in ("failures", "waivers", "notes", "not_checked"):
+            rows = report[key]
+            if not isinstance(rows, list) or not all(
+                isinstance(row, dict) and set(row) == {"code", "message", "lesson", "step"}
+                and isinstance(row["code"], str) and row["code"] and isinstance(row["message"], str)
+                and (row["lesson"] is None or (type(row["lesson"]) is int and row["lesson"] > 0))
+                and (row["step"] is None or isinstance(row["step"], str))
+                for row in rows
+            ):
+                raise ValueError(f"malformed {key} outcomes")
+        if report["status"] != "pass" or report["failures"] or report["waivers"]:
+            codes = sorted({row["code"] for key in ("failures", "waivers") for row in report[key]})
+            raise ValueError(f"not a clean pass ({report['status']}): " + ", ".join(codes))
+        evidence_sha = report_plan_hashes[recorded_plan]
+        expected_pending = (
+            [vars(pending_promotion(evidence_sha, pack_sha))] if evidence_sha != pack_sha else []
+        )
+        pending = [row for row in report["not_checked"] if row["code"] == "pending_promotion"]
+        if pending != expected_pending:
+            raise ValueError("pending_promotion does not describe the validated plan and pack")
+        if not isinstance(report["activity_report"], dict) or report["activity_report"] != build_plan_report(plan):
+            raise ValueError("activity_report does not describe the validated plan")
+        return {
+            **{key: value for key, value in report.items() if key not in {"inputs", "validator"}},
+            "not_checked": [row for row in report["not_checked"] if row["code"] != "pending_promotion"],
+        }
+    except PlanReviewError:
+        raise
+    except (OSError, ValueError, PlanError, yaml.YAMLError, KeyError, TypeError, AttributeError) as error:
+        raise PlanReviewError(
+            VALIDATE_REPORT_REFUSED, str(error), [report_path.relative_to(root).as_posix()]
+        ) from error
+
+
+def _project_shared_context(
+    root: Path, level: str, slug: str, position: int, reviewed_bytes: bytes, pack_sha: str,
+    *, promoted_sha: str | None = None,
+) -> bytes:
+    plan_path = root / TREE / "lesson-plans" / level / f"{slug}.yaml"
+    try:
+        plan = load_plan(plan_path, text=reviewed_bytes.decode("utf-8"))
+        evidence_sha = plan["evidence_ref"]["sha256"]
+        pack_path = root / TREE / "evidence" / level / f"{slug}.yaml"
+        pack_bytes = plan_context.read_tree_file(root, pack_path)
+        declared = _declared_pack_path(root / TREE, plan["evidence_ref"]["path"])
+        if (
+            position != plan["arc_ref"]["position"] or (level, slug) != (plan["level"], plan["slug"])
+            or sha256_bytes(pack_bytes) != pack_sha or declared != pack_path
+            or not isinstance(evidence_sha, str) or _SHA.fullmatch(evidence_sha) is None
+        ):
+            raise ValueError("the reviewed plan, position and pack do not match")
+        report_plan_hashes = {sha256_bytes(reviewed_bytes): evidence_sha}
+        if promoted_sha is not None:
+            report_plan_hashes[promoted_sha] = pack_sha
+        sections = plan_context.project(root, level, slug, plan)
+        outcome = _report_outcome(root, level, slug, plan_path, plan, report_plan_hashes, pack_sha)
+        return lock.yaml_bytes({**sections, "validate_outcome": json_bytes(outcome).decode("utf-8")})
+    except PlanReviewError:
+        raise
+    except plan_context.ContextError as error:
+        raise PlanReviewError(error.code, error.message) from error
+    except (OSError, PlanError, ValueError, yaml.YAMLError, KeyError, TypeError, AttributeError) as error:
+        raise PlanReviewError("shared_context_unavailable", str(error)) from error
+
+
+def shared_context_problems(
+    root: Path, manifest: dict, *, reviewed_bytes: bytes | None = None, promoted_sha: str | None = None
+) -> dict[str, str]:
+    """Independently compare one manifest's snapshot with the current tree."""
+    level, slug = manifest["level"], manifest["slug"]
+    inputs = manifest["inputs"]
+    entry = inputs["shared_context"]
+    try:
+        path = plan_context.snapshot_path(state_dir(root, level, slug), entry["sha256"])
+        if root / entry["path"] != path:
+            raise ValueError("the snapshot path does not match the module and pinned digest")
+        snapshot = plan_context.read_snapshot(root, path, entry["sha256"])
+        plan = inputs["plan"]
+        expected_plan = f"{TREE}/lesson-plans/{level}/{slug}.yaml"
+        expected_pack = f"{TREE}/evidence/{level}/{slug}.yaml"
+        if plan["path"] != expected_plan or inputs["pack"]["path"] != expected_pack:
+            raise ValueError("the plan or pack pin is not at its module path")
+        if reviewed_bytes is None:
+            reviewed_bytes = plan_context.read_tree_file(root, root / plan["path"])
+        if sha256_bytes(reviewed_bytes) != plan["sha256"]:
+            raise ValueError("the plan bytes do not hash to its pin")
+        live = _project_shared_context(
+            root, level, slug, manifest["position"], reviewed_bytes, inputs["pack"]["sha256"], promoted_sha=promoted_sha
+        )
+        if snapshot != live:
+            changes = plan_context.differences(snapshot, live)
+            return {f"shared_context.{section}": reason for section, reason in changes.items()} or {
+                entry["path"]: "shared_context_changed: snapshot bytes differ from the canonical projection"
+            }
+        return {}
+    except PlanReviewError as error:
+        return {path: str(error) for path in error.paths or [entry["path"]]}
+    except (OSError, ValueError, yaml.YAMLError, KeyError, TypeError, AttributeError) as error:
+        return {entry["path"]: f"shared_context_unavailable: {error}"}
+
+
 _PLAN_PATH = re.compile(rf"{re.escape(TREE)}/lesson-plans/([^/]+)/([^/_][^/]*)\.yaml")
 
 
@@ -377,12 +550,17 @@ def _other_plan(path: str, own_plan_rel: str) -> tuple[str, str] | None:
 # --- manifest ----------------------------------------------------------------------------
 
 
-def _manifest_schema_validator() -> Draft202012Validator:
-    return Draft202012Validator(json.loads(SCHEMA.read_text(encoding="utf-8")))
+@functools.cache
+def _manifest_schema_validator(version: int) -> Draft202012Validator:
+    schema = SCHEMA_V2 if version == 2 else SCHEMA
+    return Draft202012Validator(json.loads(schema.read_text(encoding="utf-8")))
 
 
 def validate_manifest_document(manifest: Any) -> None:
-    errors = sorted(_manifest_schema_validator().iter_errors(manifest), key=lambda error: error.json_path)
+    version = manifest.get("manifest_schema") if isinstance(manifest, dict) else None
+    if type(version) is not int or version not in {1, 2}:
+        raise PlanReviewError(MANIFEST_INVALID, "unsupported plan-review manifest_schema")
+    errors = sorted(_manifest_schema_validator(version).iter_errors(manifest), key=lambda error: error.json_path)
     if errors:
         raise PlanReviewError(MANIFEST_INVALID, "; ".join(f"{e.json_path}: {e.message}" for e in errors))
     try:
@@ -607,20 +785,26 @@ def _write_plan_manifest(level: str, slug: str, root: Path, sources_instance: An
             + "; ".join(f"{path} ({why})" for path, why in sorted(problems.items())),
             list(problems),
         )
-    problems = validate_report_problems(root, level, slug, files["validate_report"])
-    if problems:
-        raise PlanReviewError(
-            VALIDATE_REPORT_REFUSED,
-            "the plan-validate report is not a current provisional pass: "
-            + "; ".join(f"{path} ({why})" for path, why in sorted(problems.items())),
-            list(problems),
-        )
-
     for name in ("pack", "words"):
         if not lock.check(files[name]):
             raise PlanReviewError(
                 LOCK_MISMATCH, f"{_relative(root, files[name])} disagrees with its lock", [_relative(root, files[name])]
             )
+    plan_bytes = plan_context.read_tree_file(root, plan_path)
+    content = _project_shared_context(root, level, slug, position, plan_bytes, pack_before[0])
+    context_sha = sha256_bytes(content)
+    context_path = plan_context.snapshot_path(directory, context_sha)
+    try:
+        if _guarded(root, context_path) != context_path:
+            raise ValueError("the snapshot path is not a literal checkout file")
+        if context_path.exists() and context_path.read_bytes() != content:
+            raise ValueError("content-addressed snapshot collision")
+        if not context_path.exists() or not lock.check(context_path):
+            lock.write(context_path, content)
+        plan_context.read_snapshot(root, context_path, context_sha)
+    except (OSError, ValueError) as error:
+        raise PlanReviewError("shared_context_unavailable", str(error)) from error
+    files["shared_context"] = context_path
     state = prior_planned_state(root, level, position)
     state_path = _guarded(root, directory / LEARNER_STATE_NAME)
     try:
@@ -640,17 +824,22 @@ def _write_plan_manifest(level: str, slug: str, root: Path, sources_instance: An
         files["v1_totals"] = totals_path
 
     manifest = {
-        "manifest_schema": 1,
+        "manifest_schema": 2,
         "kind": "plan",
         "level": level,
         "slug": slug,
         "position": position,
         "inputs": {
-            name: _entry(root, files[name]) for name in INPUT_NAMES
+            name: _entry(root, files[name]) for name in SCOPED_INPUT_NAMES
             if name in files or name not in OPTIONAL_INPUT_NAMES
         },
         "learner_state": {"sha256": learner_state_sha256(state), "source": "planned_state"},
     }
+    if (
+        manifest["inputs"]["plan"]["sha256"] != sha256_bytes(plan_bytes)
+        or tuple(manifest["inputs"][key]["sha256"] for key in ("pack", "pack_lock")) != pack_before
+    ):
+        raise PlanReviewError(INPUTS_CHANGED_SINCE_REVIEW, "the plan or pack changed while writing the manifest")
     validate_manifest_document(manifest)
     content = lock.yaml_bytes(manifest)
     digest = sha256_bytes(content)
@@ -841,8 +1030,9 @@ def plan_review_freshness(root: Path, manifest: dict, manifest_sha: str) -> Fres
     stale: dict[str, str] = {}
     inputs = manifest["inputs"]
 
-    for name in INPUT_NAMES:
-        if name == "plan" or (name in OPTIONAL_INPUT_NAMES and name not in inputs):
+    scoped = manifest["manifest_schema"] == 2
+    for name in SCOPED_INPUT_NAMES if scoped else INPUT_NAMES:
+        if name in {"plan", "shared_context"} or (name in OPTIONAL_INPUT_NAMES and name not in inputs):
             continue
         entry = inputs[name]
         actual = current_sha(root, entry["path"])
@@ -853,8 +1043,17 @@ def plan_review_freshness(root: Path, manifest: dict, manifest_sha: str) -> Fres
 
     plan_entry = inputs["plan"]
     plan_file = root / plan_entry["path"]
-    live_plan = plan_file.read_bytes() if plan_file.is_file() else None
+    if scoped:
+        try:
+            live_plan = plan_context.read_tree_file(root, plan_file)
+        except (OSError, ValueError) as error:
+            live_plan = None
+            stale[plan_entry["path"]] = f"shared_context_unavailable: {error}"
+    else:
+        live_plan = plan_file.read_bytes() if plan_file.is_file() else None
     proved, why = _receipt_proof(root, level, slug, plan_entry["sha256"], live_plan, manifest_sha)
+    if scoped and proved:
+        proved, why = _earlier_plan_proof(root, level, slug, plan_entry["sha256"], live_plan)
     promoted = proved
     if live_plan is None:
         stale.setdefault(plan_entry["path"], "missing")
@@ -870,11 +1069,25 @@ def plan_review_freshness(root: Path, manifest: dict, manifest_sha: str) -> Fres
             stale.setdefault(rel, "its bytes disagree with its lock")
 
     directory = state_dir(root, level, slug)
-    transition = (plan_entry["path"], plan_entry["sha256"]) if promoted else None
-    for path, reason in validate_report_problems(
-        root, level, slug, directory / VALIDATE_REPORT_NAME, plan_transition=transition
-    ).items():
-        stale.setdefault(path, reason)
+    if scoped:
+        if live_plan is not None and plan_entry["path"] not in stale:
+            try:
+                reviewed = (
+                    plan_context.read_tree_file(root, directory / f"plan-reviewed.{plan_entry['sha256']}.yaml")
+                    if promoted else live_plan
+                )
+                stale.update(shared_context_problems(
+                    root, manifest, reviewed_bytes=reviewed,
+                    promoted_sha=sha256_bytes(live_plan) if promoted else None,
+                ))
+            except (OSError, ValueError) as error:
+                stale["shared_context"] = f"shared_context_unavailable: {error}"
+    else:
+        transition = (plan_entry["path"], plan_entry["sha256"]) if promoted else None
+        for path, reason in validate_report_problems(
+            root, level, slug, directory / VALIDATE_REPORT_NAME, plan_transition=transition
+        ).items():
+            stale.setdefault(path, reason)
     for path, reason in pack_verify_problems(root, level, slug, directory / PACK_VERIFY_REPORT_NAME).items():
         stale.setdefault(path, reason)
 
