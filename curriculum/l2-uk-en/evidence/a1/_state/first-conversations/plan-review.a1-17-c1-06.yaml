@@ -1,0 +1,150 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-17-c1-06"
+  attempt_id: "a1-17-c1-06"
+  manifest_sha256: "14963dfa505fe7060ffc9fb51d76ccd1821a226f215122e732b4bcd5c30cae6c"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "650f5a882dd43460419c90a7f380294a768825ec73a9354cbc651f2be64f5527"
+checks:
+  # Arc §9 supports the standalone practical close. Learners choose a recipient
+  # and purpose, then adapt the exchange. Avramenko models situation-specific
+  # dialogue with “Складіть і розіграйте діалог” (search_text,
+  # 6-klas-ukrmova-avramenko-2023_s0007, rr-3f2e82d2ad6a0b94855c).
+  closing_shape: clean
+  # The title and subtitle describe the work. F-02 concerns the module focus.
+  title_describes_job: [F-02]
+  # Neither title field makes an inventory quantity claim.
+  title_quantities: clean
+  # verify_words found 36/36 forms (rr-40d47f03ee720ea08a7c). Marker-aware
+  # inspection includes VESUM 98270, добраніч (inspect_words, rr-a31399f68f7dd17008a9).
+  # check_russian_shadow found no match for that form (rr-83c2dcb6b324d7323920).
+  # T-502 supplies greeting and farewell contexts (search_text,
+  # 6-klas-ukrmova-avramenko-2023_s0007, rr-3f2e82d2ad6a0b94855c).
+  quoted_forms: clean
+  # Position 3 supplies the complete name and origin chunks. ULP S1 L3 and L4
+  # corroborate them (search_text, ulp-1-00-lesson-notes_l0003_w002 and
+  # ulp-1-00-lesson-notes_l0004_w003, rr-ac6f5f23d6d07508f459 and rr-62299040331e9ef55c1f).
+  # Possessives stay in supported phrases. T-504 attests their forms (search_text,
+  # 6-klas-ukrmova-litvinova-2023_s0264, rr-cc38f67f1cfe690393fb).
+  sequencing: clean
+  # L1 reuses familiar utterances and works with short audio cues. L2 changes
+  # the interlocutor and purpose. L3 applies the closing distinction to written
+  # messages. L4 recombines those decisions. T-505 supports situation-based
+  # rehearsal (search_text, 6-klas-ukrmova-avramenko-2023_s0007, rr-3f2e82d2ad6a0b94855c).
+  sizing: clean
+  # PULS attests чудово and ви at A1 (query_cefr_level, PULS 170 and 5488,
+  # rr-2b7cd0891e9778c9e385 and rr-c965fabe259e65352335). PULS coverage misses
+  # leave the formulas unclassified. S-501 assigns the night wish, and VTS
+  # attests its use (search_slovnyk_me, vts:добраніч, rr-26982338f61dfac7bf46).
+  # Cache-only frequency evidence for як and чудово was unavailable
+  # (query_grac, rr-94eb8d4f015541513c0c and rr-ccef49f6859ffd5c8ec4).
+  inventory: [F-03]
+  # The workbook rotates from ordering turns to choosing a reply to completing a
+  # message. Inline quizzes require different decisions about heard pitch and
+  # contextual formula choice. VTS supports the bedtime-wish and single-recipient
+  # farewell distinctions (search_slovnyk_me, vts:добраніч and vts:бувати,
+  # rr-26982338f61dfac7bf46 and rr-9d47e652f26a53c688b7).
+  activities: [F-01]
+  evidence_fit: [F-04, F-05, F-06]
+  # S-501–S-505 assign short spoken exchanges, farewells and the vowel contrast.
+  # Each has a learner task. ULP early-course precedents include the formal check-in
+  # and name exchange (search_text, ulp-1-00-lesson-notes_l0003_w006,
+  # rr-ac6f5f23d6d07508f459), peer check-in (ulp-1-00-lesson-notes_l0001_w002,
+  # rr-d30f3f9b6c4858ac86bf) and daytime wish (ulp-1-00-lesson-notes_l0002_w006,
+  # rr-c521c34e0901d33b4089). The plan works with whole expressions.
+  standard_and_ulp: clean
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - { lesson: 4, step: s1, field: task.response_mode, quote: "spoken_or_written" }
+      - { lesson: 4, step: s1, field: task.success_criteria_en.5, quote: "The two vowel families and familiar stress remain intelligible." }
+    dimension: recap
+    severity: MAJOR
+    claim: >-
+      The vowel and stress criterion is unobservable on the written route. Apply it
+      to the spoken route or add a short read-aloud self-check to the written route.
+      T-501 models an audible check through an explicit read-aloud instruction
+      (search_text, 5-klas-ukrmova-zabolotnyi-2023_s0076).
+    evidence: { receipt: "rr-6a8ec3cdac31d35f4ff2" }
+    expected: "Вимовте вголос слова, звертаючи увагу на місце наголосу."
+  - id: F-02
+    status: active
+    locations:
+      - { field: focus, quote: "greetings, Добраніч, personal data" }
+    dimension: english
+    severity: MAJOR
+    claim: >-
+      The English focus sentence uses the Ukrainian farewell as a list item in
+      place of an English description. The VTS entry defines the expression as
+      a wish for pleasant sleep or good rest (search_slovnyk_me, vts:добраніч).
+      Use “a good-night wish” in the list or identify the expression explicitly
+      as the Ukrainian formula being taught.
+    evidence: { receipt: "rr-26982338f61dfac7bf46" }
+    expected: "Уживається як побажання приємного сну, доброго відпочинку."
+  - id: F-03
+    status: active
+    locations:
+      - { lesson: 1, step: s1, field: teach, quote: "Model the formal check-in «Як ви?» with W-279 and W-007." }
+    dimension: evidence_use
+    severity: MINOR
+    claim: >-
+      W-279 binds the interrogative adverb used in the check-in to PULS row 25,
+      which classifies the particle. Row 26 classifies the adverb at A1
+      (query_cefr_level, PULS 25–26). Correct the word-store binding to reflect
+      the sense taught and keep the sourced fixed check-in.
+    evidence: { receipt: "rr-a38729a27ab958534cc2" }
+    expected: "як (A1, прислівник)"
+  - id: F-04
+    status: active
+    locations:
+      - { lesson: 3, step: s1, field: teach, quote: "Use the familiar courtesy sequence in T-502" }
+    dimension: evidence_use
+    severity: MINOR
+    claim: >-
+      T-502 lists greeting and farewell expressions in a reference table
+      (search_text, 6-klas-ukrmova-avramenko-2023_s0007). The plan attributes
+      a sequence that also includes W-292 thanks and W-293 apology to that table.
+      Cite the acquired word records for those two expressions and present the
+      message as a worked adaptation.
+    evidence: { receipt: "rr-3f2e82d2ad6a0b94855c" }
+  - id: F-05
+    status: active
+    locations:
+      - { lesson: 1, field: rationale, quote: "the bound segment has an early peak around 327 Hz" }
+      - { lesson: 1, activity: a3, field: focus, quote: "Score the location of the highest point." }
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      V-506 identifies the recording and segment. The plan supplies numerical
+      estimates, and independent confirmation of the scored contour remains open
+      after catalogue and corpus searches (search_resources, 13_yak_vas_zvaty.mp3,
+      and search_text, the same filename with 327). The pack builder should
+      attach the time-aligned pitch evidence for the keyed diagram.
+    unsupported_by_source:
+      searches:
+        - { receipt: "rr-7b1956b3ab03a50a5e7e", outcome: "no_hits" }
+        - { receipt: "rr-0276a79755c3d5297196", outcome: "hits_but_no_support" }
+  - id: F-06
+    status: active
+    locations:
+      - { lesson: 2, field: videos.1.use, quote: "choose who to introduce from the picture." }
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      The V-502 use asks the learner to choose a person from a picture. The pinned
+      record and catalogue entry 796 identify the family-vocabulary video, while
+      the picture used for the choice remains unspecified (search_resources,
+      LARvKb7D38M and family photo caption). Specify a learner-selected familiar
+      photo or have the pack builder bind the lesson-supplied image with a source
+      and credit under R-36.
+    unsupported_by_source:
+      searches:
+        - { receipt: "rr-ebe10a47a9b52559b7e9", outcome: "hits_but_no_support" }
+        - { receipt: "rr-f709c6d274b05e29274f", outcome: "no_hits" }
