@@ -43,7 +43,7 @@ You evaluate whether the module plan serves the learning goals before any lesson
 
 ---
 
-## 2. The Ten Plan Checks to Judge
+## 2. The Fifteen Plan Checks to Judge
 
 Every check must be evaluated and recorded in the checks object as clean or as a list of finding IDs:
 
@@ -64,6 +64,11 @@ Every check must be evaluated and recorded in the checks object as clean or as a
 {% endif %}
 9. `evidence_fit`: Each cited quote really supports the point it is cited for.
 10. `standard_and_ulp`: What this position owes to the Standard is served by some lesson; anything taught early has its ULP evidence id (R-32) — the id's presence is the script's, its adequacy the reviewer's.
+11. `about_lesson_no_activities`: Rule 1 — a lesson ABOUT the language (`kind: about` or pure orientation about Ukrainian) has no activities. Flag any activity attached to a lesson whose job is explaining about the language rather than teaching sounds, letters, forms, grammar, or words.
+12. `activities_taught_only`: Rule 2 — never an activity on anything the lesson, or an earlier lesson (or prerequisite plan), did not teach. Beyond the deterministic target check, confirm that every focus, model, stem, and implied item draws only on taught material.
+13. `activities_practise_language`: Rule 3 — activities practise the language itself (sounds, letters, forms, grammar, words), never recall of the English or explanatory text just read. Comprehension is admitted only on a Ukrainian-language dialogue or quote host.
+14. `ulp_style_benchmark`: Rule 4 — benchmark against Anna Ohoiko's Ukrainian Lessons Podcast presentation pattern (`docs/best-practices/ulp-presentation-pattern.md`): warm, rich, grounded in the language itself rather than foreigner-textbook abstraction.
+15. `no_filler_prose`: Rule 6 — no filler prose in any plan, module overview, lesson job/teach, or activity focus text. Ban sentences about the course, the learner's journey, or what lessons will do; motivational or reassuring filler; and generic abstractions ("grounding yourself", "everyday tasks", "explore", "dive into", "journey", "you will learn"). Every sentence must either teach something concrete about Ukrainian (a fact, a form, a sound, a word, a cited piece of history) or give a concrete exercise instruction; module overviews state concretely what is taught (the actual sounds, words, forms), not promises. Negative sample (banned): "You can begin this course right away in English without reading Cyrillic yet. Start by grounding yourself in what Ukrainian is, where it is used, and which everyday tasks your early lessons prepare you for."
 
 ---
 
@@ -170,12 +175,12 @@ A return that breaks these rules is refused before recording or recorded as REJE
 - A return that is not a bare mapping must contain a fenced YAML block whose info string is exactly `yaml` or `yml`; no such block is refused.
 - More than one fenced YAML block is refused, including another block in the prose after the first.
 - The fenced YAML block must be closed and parse as one mapping; empty, scalar, sequence, malformed or multiple-document content is refused.
-- The return conforms to `schemas/review-v1.schema.json`: every required field is present, no field the schema does not define is added, and each finding `id` has the form `F-<number>`. Each finding has `id`, `status` (`active`, `resolved` or `persisting`), `locations`, `dimension` (`job`, `language`, `learner_fit`, `activity`, `evidence_use`, `english`, `fact`, `recap`, `evidence_gap`, `plan_defect` or `engine_or_gate`), `severity` (`BLOCKER`, `MAJOR` or `MINOR`) and `claim`. The one field you do not fill is `reviewer.prompt_sha256`: keep the return template's line `prompt_sha256: "<prompt_sha256>"` exactly as printed (the placeholder, in quotes); the recorder replaces it with the attested prompt hash before validation.
+- The return conforms to `schemas/review-v1.schema.json`: every required field is present, no field the schema does not define is added, and each finding `id` has the form `F-<number>`. Each finding has `id`, `status` (`active`, `resolved` or `persisting`), `locations`, `dimension` (`job`, `language`, `learner_fit`, `activity`, `evidence_use`, `english`, `fact`, `recap`, `evidence_gap`, `plan_defect`, `engine_or_gate`, `about_lesson_no_activities`, `activities_taught_only`, `activities_practise_language`, `ulp_style_benchmark`, `no_filler_prose`, `teacher_review_vs_ulp` or `fresh_learner_test`), `severity` (`BLOCKER`, `MAJOR` or `MINOR`) and `claim`. The one field you do not fill is `reviewer.prompt_sha256`: keep the return template's line `prompt_sha256: "<prompt_sha256>"` exactly as printed (the placeholder, in quotes); the recorder replaces it with the attested prompt hash before validation.
 - `kind` is `plan`, the kind of the manifest this prompt was rendered from.
 - `attempt.manifest_sha256` is exactly the Manifest SHA256 printed at the top of this prompt.
 - Each finding `id` is used once.
-- Every one of the ten checks in the template is present, and each is `clean` or a non-empty list of finding ids; an empty list is not `clean`.
-- No check is added beyond the ten in the template.
+- Every one of the fifteen checks in the template is present, and each is `clean` or a non-empty list of finding ids; an empty list is not `clean`.
+- No check is added beyond the fifteen in the template.
 - Every finding id is listed under exactly one check; an id listed under two checks, or under none, is rejected. When a finding touches two checks, list it under the one it belongs to and name the other in its `claim`.
 - A check lists only ids of findings that exist in `findings`.
 - A finding with `dimension: language` carries a `sub_dimension`, and no other finding does.
@@ -218,6 +223,11 @@ checks:
   activities: clean
   evidence_fit: clean
   standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
 findings: []
 # Example module-level finding showing the field-only location form:
 # - id: F-01

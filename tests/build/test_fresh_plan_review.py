@@ -189,7 +189,7 @@ def test_manifest_is_schema_valid_and_rerun_is_byte_identical(env: Env, capsys) 
     context = yaml.safe_load((env.root / manifest["inputs"]["shared_context"]["path"]).read_bytes())
     notes = json.loads(context["validate_outcome"])["notes"]
     assert any(
-        note["code"] == "a1_choice_checked" and "teach-content/teach-options" in note["message"]
+        note["code"] == "a1_choice_checked" and "feature/syllable-counts" in note["message"]
         for note in notes
     )
     assert lock.check(env.pack_path) and lock.check(env.words_path)

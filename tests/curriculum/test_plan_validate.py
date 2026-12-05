@@ -383,22 +383,15 @@ def build_legacy_base() -> tuple[dict, dict, dict]:
     return base_plan(), base_pack(), base_words()
 
 
-def _declare_teach_choices(step: dict, activities: list[dict]) -> None:
-    step["content_checks"] = [
-        {
-            "id": "c1",
-            "fact": "The marker belongs on the first card.",
-            "options": ["First card", "Second card"],
-            "correct": 0,
-        }
-    ]
+def _declare_language_choice(words: dict, activities: list[dict]) -> None:
+    words["words"][2]["forms"] = [{"tags": "tag-a", "form": LETTER_A.lower(), "learner": True}]
     for activity in activities:
         activity["item_kinds"] = [
             {
-                "kind": "teach-content",
-                "options_from": "teach-options",
-                "host": {"kind": "teach", "ref": step["id"]},
-                "target_record": "c1",
+                "kind": "feature",
+                "options_from": "syllable-counts",
+                "target_record": "W-003",
+                "form_tags": "tag-a",
             }
         ]
 
@@ -410,7 +403,7 @@ def build_base() -> tuple[dict, dict, dict]:
         return plan, pack, words
     first, recap = plan["lessons"]
     first_quiz, error_correction, dialogue_quiz = first["activities"]
-    _declare_teach_choices(first["steps"][0], [first_quiz])
+    _declare_language_choice(words, [first_quiz])
     error_correction["item_kinds"] = []
     for activity in [dialogue_quiz, *recap["activities"]]:
         activity["item_kinds"] = [
@@ -504,7 +497,10 @@ def _plain_teach_lesson(n: int, slug: str, *, legacy: bool = False) -> dict:
     if not legacy:
         step = lesson["steps"][0]
         step["kind"] = "teach"
-        _declare_teach_choices(step, lesson["activities"])
+        for activity in lesson["activities"]:
+            activity["item_kinds"] = [
+                {"kind": "feature", "options_from": "syllable-counts", "target_record": "W-003", "form_tags": "tag-a"}
+            ]
     return lesson
 
 

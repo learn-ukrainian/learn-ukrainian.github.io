@@ -91,17 +91,18 @@ unchanged.
 **Timing (r4).** r3 said "before the evidence pack is locked", which contradicted rule 3 (a locked pack) and the returned `pack_lock`. Fixed: the pack builder produces a **provisional** pack (built, `pack-verify` green, lock written), the plan review binds to that lock, and on APPROVE the plan's `evidence_ref.sha256` is **promoted** to it. A pack change after the review is a new manifest and a re-review, as §3 already says.
 **Receives** the manifest inputs. These include the module plan, the accepted decisions for the level (the arc's decisions and §8), the generated scope sidecar, and the `plan-validate` report with zero failures and any `not_checked` items or notes. The manifest also pins the arc position and neighbours, the full planned learner state before this position, the grammar registry, the provisional evidence pack and cited word records, the requirements, and the arc's system-or-chunk table.
 
-The owner approved A1 activity contract revision 2 for #8397 on 2026-12-05 at 15:01 UTC.
+The owner approved A1 activity contract revision 2 for #8397 on 2026-12-05 at 15:01 UTC,
+and revision 3 on 2026-12-05 at 22:03 UTC (withdrawing `teach-content`/`teach-options`,
+enforcing R2 untaught-target rejection, restricting A1 `comprehension` to Ukrainian-language
+dialogue or quote hosts, and adding explicit review rows for R1–R4, R6, and Contract 2 checks 7–8).
 Contract 1 receives the provisional plan validator's record checks for each
-`item_kinds` declaration. It judges whether the admitted items serve the teaching
-purpose. Historical `a1_choice_undeclared` results mean the old review did not
-establish representability. A receipt-proven promotion can retain the exact
-pre-revision schema, placement table and A1 decisions pins across this revision.
+`item_kinds` declaration and R2/R3 checks for A1 activities. It judges whether the admitted
+items serve the teaching purpose. Historical `a1_choice_undeclared` results mean the old
+review did not establish representability. A receipt-proven promotion can retain the exact
+pre-revision schema, placement table, constraints and A1 decisions pins across these revisions.
 New reviews bind to the current inputs. In Contract 2, review the rendered question
 and feedback against the plan's bindings and the provenance of each `record_derived`
 option. Beat and syllable-position questions display the target without a stress mark.
-For a teach-hosted English item, confirm that the named step teaches the recorded fact
-before the learner reaches the choice.
 
 Outside A1, the manifest also pins `inputs.v1_totals` (#9166). This records activities and response opportunities by placement and type for the v1 module of the same slug, or records that no module maps to this position. The reviewer may consult that material as full-access context. For A1, the manifest omits this pin and the reviewer limits curriculum context to the fresh edition under DEC-397F-A1CLEAN. The published A1-v1 edition is reserved for the blind benchmark.
 **Judges** (each is a named check in the return file, `clean` or findings):
@@ -111,7 +112,12 @@ Outside A1, the manifest also pins `inputs.v1_totals` (#9166). This records acti
 - `inventory`: core words are worth teaching at this point (CEFR level and frequency from the word records), incidental words are truly incidental, recycling brings back what the learner is about to forget;
 - `activities` checks whether each `focus` tests its step, whether the types follow R-19, and whether the `model` exercise is fair. The script checks the type allowlist and practice linkage. At A1, the reviewer uses the plan-stage activity report to judge variation in workbook types and task operations across lessons, whether repeated types serve the learning progression, and whether an engaging R-19 model fits the level and material. Outside A1, the reviewer uses the mapped v1 totals and asks for a pedagogical reason for any reduction in workbook activities or response opportunities (#8889 §A3, §B1). A reduction alone does not fail the review.
 - `evidence_fit`: each cited quote really supports the point it is cited for;
-- `standard_and_ulp`: what this position owes to the Standard is served by some lesson; anything taught early has its ULP evidence id (R-32) — the id's presence is the script's, its adequacy the reviewer's.
+- `standard_and_ulp`: what this position owes to the Standard is served by some lesson; anything taught early has its ULP evidence id (R-32) — the id's presence is the script's, its adequacy the reviewer's;
+- `about_lesson_no_activities` (R1): a lesson ABOUT the language (`kind: about` or pure orientation about Ukrainian) has no activities;
+- `activities_taught_only` (R2): never an activity on anything the lesson, or an earlier lesson (or prerequisite plan), did not teach — beyond the deterministic target gate, confirm every focus, model, stem, and implied item uses only taught material;
+- `activities_practise_language` (R3): activities practise the language itself (sounds, letters, forms, grammar, words), never recall of the English or explanatory text just read; A1 comprehension is admitted only on a Ukrainian-language dialogue or quote host;
+- `ulp_style_benchmark` (R4): benchmark against Anna Ohoiko's Ukrainian Lessons Podcast presentation pattern (`docs/best-practices/ulp-presentation-pattern.md`): warm, rich, about the language itself rather than foreigner-textbook abstraction;
+- `no_filler_prose` (R6): no filler prose in any plan, module overview, lesson job/teach, or activity focus text — ban sentences about the course, the learner's journey, or what lessons will do, motivational or reassuring filler, and generic abstractions ("grounding yourself", "everyday tasks", "explore", "dive into", "journey", "you will learn"); every sentence either teaches something concrete about Ukrainian (a fact, form, sound, word, or cited history) or gives a concrete exercise instruction, and module overviews state concretely what is taught (sounds, words, forms), not promises. Negative sample (banned): *"You can begin this course right away in English without reading Cyrillic yet. Start by grounding yourself in what Ukrainian is, where it is used, and which everyday tasks your early lessons prepare you for."*
 **May not:** reorder the arc, change a decision the operator accepted, or demand content the pack has no source for — it reports `evidence_gap` instead, which is a pack-builder task.
 
 ## Contract 2 — lesson review (after the lesson is built and every deterministic gate is green)
@@ -126,6 +132,13 @@ Outside A1, the manifest also pins `inputs.v1_totals` (#9166). This records acti
 6. **English support.** Glosses and translations are accurate; English appears only where the immersion rule allows. Every sentence is in one language, Ukrainian or English, never a mix (operator direction 2026-09-27; writer contract §6): an English sentence may quote a Ukrainian item in a `{{uk:…}}` span only when the sentence is about that item (the form, word or construction taught, or a term introduced with its gloss); a span standing where the sentence needs the English word for the thing named is a mixed sentence even though it is marked, and a finding. Nothing is explained through Russian or "Slavic" comparison — Ukrainian on its own terms.
 7. **Culture and fact.** Any statement about Ukraine, its history or customs is true and sourced — under principle 2, exactly as for language.
 8. **The recap lesson** reflects what lessons 1…N−1 actually taught, introduces nothing, and has the practical A1 task shape (#10105), or the unchanged ULP shape at A2+.
+9. **`about_lesson_no_activities` (R1):** a lesson ABOUT the language (`kind: about` or pure orientation about Ukrainian) has no activities.
+10. **`activities_taught_only` (R2):** never an activity on anything this lesson, or an earlier lesson, did not teach; every prompt, option, distractor, and answer uses only taught material.
+11. **`activities_practise_language` (R3):** activities practise the language itself (sounds, letters, forms, grammar, words), never recall of the English or explanatory text just read; comprehension is admitted only on a Ukrainian-language dialogue or quote host.
+12. **`ulp_style_benchmark` (R4):** benchmark against Anna Ohoiko's Ukrainian Lessons Podcast style (`docs/best-practices/ulp-presentation-pattern.md`): warm, rich, about the language itself, with Ukrainian-first bilingual presentation rather than foreigner-textbook abstraction.
+13. **`no_filler_prose` (R6):** no filler prose in any lesson, module-page, or course text — ban sentences about the course, the learner's journey, or what lessons will do, motivational or reassuring filler, and generic abstractions ("grounding yourself", "everyday tasks", "explore", "dive into", "journey", "you will learn"); every sentence either teaches something concrete about Ukrainian (a fact, form, sound, word, or cited history) or gives a concrete exercise instruction. Negative sample (banned): *"You can begin this course right away in English without reading Cyrillic yet. Start by grounding yourself in what Ukrainian is, where it is used, and which everyday tasks your early lessons prepare you for."*
+14. **`teacher_review_vs_ulp` (Check 7 — Teacher review vs ULP):** a cross-family reviewer (family different from the writer's) reads the built lesson side by side with the closest-in-topic Anna Ohoiko / Ukrainian Lessons Podcast lesson in our corpus (citing its corpus id) and judges as a teacher: warmth, richness of real Ukrainian, concrete take-away, and clarity of each task; returns PASS (`clean`) or REVISE (blocking finding with concrete line-level fixes); REVISE blocks the lesson.
+15. **`fresh_learner_test` (Check 8 — Fresh-learner test):** a separate read-only model (for example `claude-haiku-5-5` or `gpt-6-luna`) receives only the rendered lesson text, plays an English-speaking absolute beginner, attempts every activity using only what the lesson taught, and reports each item it could not do from lesson content, each confusing instruction, and each item answerable by scrolling up instead of using the language; any such item fails the lesson (rules 2–3).
 **May not:** re-run a deterministic gate's check (it may question the gate's logic — principle 5); rewrite content; rule on Ukrainian from its own authority; ask for less Ukrainian (R-15); demand a different step order or inventory **of the lesson** — but it **must** report a plan defect that only shows once the lesson is built (a dialogue that needs a construction the plan teaches later), as a finding with `dimension: plan_defect`; object that a summary previews later material where the plan says it does (a recorded scar of the A1 work).
 
 ## What a review returns — machine-readable, validated by an **active** validator
@@ -135,7 +148,7 @@ taxonomy: 1                                          # versioned list of dimensi
 kind: lesson                                         # lesson | plan
 attempt: { review_id, attempt_id, manifest_sha256, previous_attempt_id }   # from the engine; echoed
 reviewer: { resolved_model, harness, family, prompt_sha256 }   # attested by the harness, never self-declared prose
-checks:                                              # plan review: every named check of Contract 1; lesson review: the eight dimensions
+checks:                                              # plan review: all 15 named checks of Contract 1; lesson review: all Contract 2 dimensions (plus recap when recap: true)
   sequencing: clean                                  # `clean` or the list of finding ids
   sizing: [F-01]
 findings:                                            # always present; [] with every check `clean` means "checked, clean"
@@ -144,7 +157,7 @@ findings:                                            # always present; [] with e
     locations:                                       # one or more; a lesson locator names tab and, inside Вправи, the activity id and item index;
       - { tab: Вправи, activity: a5, item: 2, quote: "…" }   # `quote` must occur inside THAT unit, not anywhere in the lesson;
                                                      # an absence finding has locations: [] and a `scope` (tab or activity) instead
-    dimension: job | language | learner_fit | activity | evidence_use | english | fact | recap | evidence_gap | plan_defect | engine_or_gate
+    dimension: job | language | learner_fit | activity | evidence_use | english | fact | recap | evidence_gap | plan_defect | engine_or_gate | about_lesson_no_activities | activities_taught_only | activities_practise_language | ulp_style_benchmark | no_filler_prose | teacher_review_vs_ulp | fresh_learner_test
     sub_dimension: russianism | surzhyk | calque | paronym | government | agreement | orthography | register | euphony | stress   # required for language
     severity: BLOCKER | MAJOR | MINOR                # rubric below
     claim: "One sentence."

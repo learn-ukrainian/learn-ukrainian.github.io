@@ -53,8 +53,28 @@ PLAN_CHECKS = (
     "activities",
     "evidence_fit",
     "standard_and_ulp",
+    "about_lesson_no_activities",
+    "activities_taught_only",
+    "activities_practise_language",
+    "ulp_style_benchmark",
+    "no_filler_prose",
 )
-LESSON_CHECKS = ("job", "language", "learner_fit", "activity", "evidence_use", "english", "fact")
+LESSON_CHECKS = (
+    "job",
+    "language",
+    "learner_fit",
+    "activity",
+    "evidence_use",
+    "english",
+    "fact",
+    "about_lesson_no_activities",
+    "activities_taught_only",
+    "activities_practise_language",
+    "ulp_style_benchmark",
+    "no_filler_prose",
+    "teacher_review_vs_ulp",
+    "fresh_learner_test",
+)
 SNAPSHOTS = {
     "sources_db": {
         "digest": "11" * 32,

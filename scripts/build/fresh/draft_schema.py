@@ -104,7 +104,7 @@ FRESH_CONSTRAINTS_META: dict = {
         "plan_option_sources",
     ],
     "properties": {
-        "version": {"const": 2},
+        "version": {"const": 3},
         "blank_marker": {"type": "string", "minLength": 1},
         "record_pattern": {"const": "^W-[0-9]*[1-9][0-9]*$"},
         "answer_tags_min_length": {"const": 1},

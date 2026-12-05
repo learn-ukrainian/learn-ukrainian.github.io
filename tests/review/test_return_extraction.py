@@ -20,6 +20,7 @@ from scripts.review.validate.validate import ReviewReturnError, _peek_kind, extr
 from tests.build.test_fresh_plan_review import fake_verify, make_manifest
 from tests.helpers.plan_review_world import build_env
 from tests.review.test_plan_review_validator import Case
+from tests.review.test_r1_schema_ledger import PLAN_CHECKS
 from tests.review.test_record import World, _attestable_placeholder_return, required_receipts
 
 FIXTURES = Path(__file__).parent / "fixtures" / "fenced_returns"
@@ -186,6 +187,8 @@ def test_real_plan_shapes_record_from_bound_saved_result(plan_case, name, wrappe
     review = yaml.safe_load((FIXTURES / f"{name}.yaml").read_bytes())
     review["attempt"]["manifest_sha256"] = case.digest
     review["reviewer"]["prompt_sha256"] = "a" * 64
+    for check_name in PLAN_CHECKS:
+        review["checks"].setdefault(check_name, "clean")
     bare = yaml.safe_dump(review, sort_keys=False).encode()
     case.review.write_bytes(bare)
     bare_code, bare_payload = case.validate()

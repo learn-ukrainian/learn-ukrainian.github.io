@@ -14,12 +14,15 @@ from scripts.build.fresh.gen_draft_schemas import SCHEMAS_DIR
 from scripts.build.fresh.listening import LETTER_SOUNDS, matching_model, model_target
 from scripts.build.fresh.path_guard import checked_path
 from scripts.curriculum.resolver.tokenize import lookup_form
+from scripts.curriculum.validate.scope import CYRILLIC_LETTER_CLASS
 
 CONSTRAINTS_PATH = SCHEMAS_DIR / FRESH_CONSTRAINTS_NAME
 # Use the same alphabet and vowel inventory as the fresh syllable rules.
 VOWELS = frozenset(
     load_fresh_constraints(str(SCHEMAS_DIR))["by_type"]["count-syllables-a1"]["correct_equals_vowel_count"]
 )
+_UKRAINIAN_LETTER = re.compile(f"[{CYRILLIC_LETTER_CLASS}]")
+_LATIN_LETTER = re.compile(r"[A-Za-z]")
 # Same-origin whole-clip and image paths, as in the pack media contract (#13687).
 _AUDIO_PATH = re.compile(r"/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.(?:mp3|ogg|oga|opus|wav|m4a)", re.IGNORECASE)
 _IMAGE_FILE = re.compile(r"site/public/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*[A-Za-z0-9_.-]+\.(?:png|jpe?g|webp|svg)")
@@ -44,6 +47,14 @@ def citations(lesson: dict[str, Any]) -> set[str]:
     from scripts.curriculum.validate.validate import lesson_citations
 
     return {ref for _, ref in lesson_citations(lesson)}
+
+
+def is_ukrainian_text(value: object) -> bool:
+    """Whether a comprehension host carries Ukrainian text rather than English prose (R3)."""
+    if not isinstance(value, str):
+        return False
+    cyrillic = len(_UKRAINIAN_LETTER.findall(value))
+    return cyrillic > 0 and cyrillic > len(_LATIN_LETTER.findall(value))
 
 
 def _english(value: object) -> TypeGuard[str]:
@@ -130,7 +141,6 @@ class ResolvedChoice:
     host: dict | None = None
     image: dict | None = None
     prompt_form: str | None = None
-    fact: str | None = None
 
 
 class ChoiceRecords:
@@ -199,6 +209,8 @@ class ChoiceRecords:
 
     def resolve(self, activity_type: str, item: dict) -> ResolvedChoice:
         source = item["options_from"]
+        if item.get("kind") == "teach-content" or source == "teach-options":
+            raise ChoiceError("teach_content_withdrawn")
         if source_kind(activity_type, source) != item["kind"]:
             raise ChoiceError("choice_source_not_admitted")
         refs = item.get("option_records") or []
@@ -206,7 +218,7 @@ class ChoiceRecords:
         host = item.get("host") or {}
         cue = item.get("cue_record")
         tags = item.get("form_tags")
-        image = prompt_form = fact = None
+        image = prompt_form = None
         if cue and source != "diagrams" and (source, activity_type) != ("letters", "image-to-letter"):
             raise ChoiceError("choice_cue_not_admitted")
         if tags and source not in {"letters", "beats", "syllable-numbers", "syllable-counts"}:
@@ -319,22 +331,6 @@ class ChoiceRecords:
                 )
                 for i in range(size)
             ]
-        elif source == "teach-options":
-            if refs:
-                raise ChoiceError("teach_content_options_supplied")
-            step = self.steps.get(host.get("ref"), {})
-            if host.get("kind") != "teach" or step.get("kind") != "teach":
-                raise ChoiceError("teach_content_host_ineligible")
-            records = [row for row in step.get("content_checks") or [] if row["id"] == target]
-            if len(records) != 1:
-                raise ChoiceError("teach_content_record_not_unique")
-            record = records[0]
-            fact = record["fact"]
-            if not _english(fact) or not all(_english(option) for option in record["options"]):
-                raise ChoiceError("teach_content_requires_english")
-            key = record["correct"]
-            option_ref = f"{host['ref']}/{record['id']}"
-            options = [ChoiceOption(option, option_ref, "teach_content") for option in record["options"]]
         else:
             raise ChoiceError("choice_source_not_admitted")
         if (
@@ -343,7 +339,7 @@ class ChoiceRecords:
             or not 0 <= key < len(options)
         ):
             raise ChoiceError("choice_key_or_options_invalid")
-        return ResolvedChoice(tuple(options), key, host or None, image, prompt_form, fact)
+        return ResolvedChoice(tuple(options), key, host or None, image, prompt_form)
 
 
 def _unique_index(values: list, target: Any) -> int:

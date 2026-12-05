@@ -251,9 +251,6 @@ def _record_choice_world(tmp_path: Path) -> tuple[dict, dict, dict]:
         "videos": [{"evidence": row["id"]} for row in pack["videos"]],
         "steps": [{
             "id": "s1", "kind": "teach", "evidence": ["I-1", "I-2", "T-201"], "practice": ["a1"],
-            "content_checks": [{
-                "id": "c1", "fact": "The line marks the exit.", "options": ["The entrance", "The exit"], "correct": 1,
-            }],
         }],
     }
     return lesson, pack, words
@@ -411,11 +408,29 @@ def test_feature_choices_refuse_missing_stress_and_unbound_diagram_options(tmp_p
     )
 
 
-def test_teach_content_choices_refuse_a_fact_after_the_activity(tmp_path):
-    _exercise_record_choice(
-        tmp_path, "quiz", {
-            "kind": "teach-content", "options_from": "teach-options", "target_record": "c1",
-            "host": {"kind": "teach", "ref": "s1"},
-        }, ["The entrance", "The exit"], 1,
-        lambda draft, lesson, pack, words: draft["steps"][0]["blocks"].reverse(), "teach_content_not_visible",
+def test_teach_content_choices_are_withdrawn(tmp_path):
+    from scripts.build.fresh.record_choices import ChoiceError, ChoiceRecords
+
+    lesson, pack, words = _record_choice_world(tmp_path)
+    declaration = {"kind": "teach-content", "options_from": "teach-options", "target_record": "c1"}
+    lesson["activities"] = [{"id": "a1", "type": "quiz", "item_kinds": [declaration]}]
+    with pytest.raises(ChoiceError, match=r"^teach_content_withdrawn$"):
+        ChoiceRecords(lesson, pack, words, repo_root=tmp_path).resolve("quiz", declaration)
+    draft = {
+        "activities": [{
+            "id": "a1",
+            "instruction": "Choose.",
+            "items": [{
+                "kind": "teach-content",
+                "options_from": "teach-options",
+                "question": "What does the note say?",
+                "explanation": "Withdrawn.",
+                "option_why": ["One.", "Two."],
+            }],
+        }],
+        "steps": [{"id": "s1", "blocks": [{"kind": "activity", "ref": "a1"}]}],
+    }
+    row = runner.check_7_a1_choices(
+        draft, lesson, words, SimpleNamespace(tokens=[]), state_dir=tmp_path, lesson_n=1, sources=object(), pack=pack,
     )
+    assert (row["check"], row["status"], row["code"]) == (7, "failed", "teach_content_withdrawn")

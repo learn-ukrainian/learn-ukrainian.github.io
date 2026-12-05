@@ -70,7 +70,10 @@ The plan requires `incidental` words to be glossed inline (§2). The writer may 
 
 ### 1e. A1 choice items and scored feedback (#8889, A1 phase)
 
-The owner approved activity contract revision 2 for #8397 on 2026-12-05 at 15:01 UTC.
+The owner approved activity contract revision 2 for #8397 on 2026-12-05 at 15:01 UTC,
+and revision 3 on 2026-12-05 at 22:03 UTC (withdrawing `teach-content`/`teach-options`
+under R3, enforcing R2 untaught-target rejection, and restricting A1 `comprehension` to
+Ukrainian-language dialogue or quote hosts).
 For each record-derived item, write `kind`, `options_from`, `question`, `explanation`
 and `option_why` in the same item order as the plan's `item_kinds`. The plan selects
 the evidence and the engine derives options, media and the key. Match each feedback
@@ -84,13 +87,14 @@ sentence to the option at that index. Computed choices use ascending numerical o
 | `letter/letters` | Quiz, image-to-letter, odd-one-out | The modeled letter or first letter of the selected learner form |
 | `feature/diagrams` | Quiz | The image record depicting the target in the cited textbook contrast |
 | `feature/beats`, `feature/syllable-numbers`, `feature/syllable-counts` | Quiz | The verified stress position or the syllable count of the selected store form |
-| `teach-content/teach-options` | Quiz | The answer recorded in the lesson's own English teach-step check |
 
-Place a hosted recording before the activity. For an English content check, print its
-recorded fact in a prose or tip block of the named teach step before the item. The draft schema
-forbids option texts, keys and URLs in these record-derived items. Check 7 verifies bindings,
-unique keys, host placement and feedback alignment. The renderer emits record-sourced options
-and their provenance. The soft sign remains ineligible as a sound target.
+`teach-content/teach-options` is withdrawn at A1 (R3): activities practise the language
+(sounds, letters, forms, grammar, words), never recall of English teach text. Every A1
+activity target must have been taught by that step (R2). Place a hosted recording before
+the activity. The draft schema forbids option texts, keys and URLs in these record-derived
+items. Check 7 verifies bindings, unique keys, host placement, Ukrainian-only comprehension
+hosts, and feedback alignment. The renderer emits record-sourced options and their
+provenance. The soft sign remains ineligible as a sound target.
 
 Other choice items use the following payloads.
 
@@ -134,8 +138,7 @@ option string.
 `kind: orthography` is a sourced closed-list spelling fill-in: it names `target_record`,
 the key completes to its learner form and each wrong completion is no VESUM word form.
 `kind: vocabulary` binds each different-lemma option to `option_records` and names
-`target_record`; only the key names the target. `kind: comprehension` binds an eligible
-dialogue or quote `host`; semantic uniqueness stays with the reviewer. A1 translate rejects
+`target_record`; only the key names the target. `kind: comprehension` binds an eligible Ukrainian-language dialogue or quote `host` (never English teach text); semantic uniqueness stays with the reviewer. A1 translate rejects
 `alternatives` and a second `correct: true`. Group-sort has one A1 `grouping_feature`, group
 `value`s, bound `{text, record, why}` entries, and abstains on an entry that can fit two
 values until it has a resolution receipt from a language-lane seat of another family than
@@ -178,7 +181,7 @@ One versioned, hashed document per band (A1, A2, B1+ — operator decision 3); i
 | In the card | In the plan |
 | --- | --- |
 | The presentation practices of `docs/best-practices/ulp-presentation-pattern.md`, stated as rules for our own voice: Ukrainian first with the gloss after; side-by-side support for A1 passages of three or more sentences; dialogue in Ukrainian only with the translation after it; comprehension questions in Ukrainian; translation tasks only in the workbook | which steps, which evidence, which activities, which words |
-| **Voice:** Use a warm, direct teaching voice without a named persona, self-introduction or process commentary. Use grammatical terms only where the plan and card permit them. A1 and A2 activity explanations use scaffolded patterns without grammatical terminology. No imitation of another author's persona; named people only inside dialogues; a quotation is marked, attributed and listed in Ресурси | the dialogue's situation, setting, speakers, register |
+| **Voice:** Use a warm, rich, direct teaching voice grounded in Anna Ohoiko's Ukrainian Lessons Podcast benchmark (`docs/best-practices/ulp-presentation-pattern.md`, R4), without a named persona, self-introduction or process commentary. **No filler prose (R6):** ban sentences about the course, the learner's journey, or what lessons will do; motivational or reassuring filler; and generic abstractions ("grounding yourself", "everyday tasks", "explore", "dive into", "journey", "you will learn"). Every sentence must either teach something concrete about Ukrainian (a fact, a form, a sound, a word, or a cited piece of history) or give a concrete exercise instruction; module overviews state concretely what is taught (sounds, words, forms), not promises. Negative sample (banned): *"You can begin this course right away in English without reading Cyrillic yet. Start by grounding yourself in what Ukrainian is, where it is used, and which everyday tasks your early lessons prepare you for."* Use grammatical terms only where the plan and card permit them. A1 and A2 activity explanations use scaffolded patterns without grammatical terminology. No imitation of another author's persona; named people only inside dialogues; a quotation is marked, attributed and listed in Ресурси | the dialogue's situation, setting, speakers, register |
 | **Conversational rules (r3):** what a natural exchange does at this level — question and answer adjacent, elliptical answers where Ukrainian allows them, reciprocal questions, confirmation turns, memorised phrases used as they stand, `ти`/`ви` consistent with the speakers' relationship, agreement with the speaker's gender — stated as rules, with the reviewer's dimension named for each | the exchange's purpose and participants |
 | The textbook lesson shape (R-27): a small theory step, then its practice, then the larger block. Explain the planned teaching point in short, plain sentences grounded in its cited records. State the rule's conditions and limits, then use the plan's referenced example. Explain why only when the evidence supports the reason. Do not analyse memorised chunks or grammar scheduled for later. | the `job`, the `rationale`, content adequacy |
 | Activity writing rules (R-19): one defensible answer for single-answer types; plausible distractors; an instruction in the language the immersion rule gives; no answer leaking from a neighbouring item; an `explanation` for every item | each activity's `type`, `focus`, `model` |
