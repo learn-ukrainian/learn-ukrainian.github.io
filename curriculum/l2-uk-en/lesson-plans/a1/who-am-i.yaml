@@ -3,7 +3,7 @@ module: who-am-i
 level: a1
 sequence: 3
 slug: who-am-i
-version: '18.0'
+version: '19.0'
 title: Мене звати...
 subtitle: Names, occupations, origin, syllables and consonant contrasts
 focus: Introduce yourself and ask about identity in an adult or teen first meeting. Use English support
@@ -170,8 +170,7 @@ lessons:
   - id: a1
     type: image-to-letter
     placement: inline
-    focus: Connect Д, К, Л, С and their small forms to the printed sound cues and identify them in a
-      name-badge layout. Then say the worked name and one occupation label.
+    focus: Connect Д, К, Л, С and their small forms to the worked glyphs and printed sound cues, then find К and Л in the badge's occupation labels. Then say the worked name and one occupation label.
     targets:
     - W-245
     - W-246
