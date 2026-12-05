@@ -20,7 +20,9 @@ the schema requires is pinned. Then each pin is judged: the writer-material and 
 refusals apply to every pin of every kind, before anything else can accept it. The one pin kind that
 is a *set* rather than a path, ``inputs.activity_data[]``, is refused outright (the engine emits no data
 imports), and the pinned lesson's imports (derived with the engine's own ``_activity_imports``, after the
-lesson's bytes are checked against its pin) must be empty too: that is the only place this module reads a file.
+lesson's bytes are checked against its pin) must be empty too. The other reads are a re-review's: the
+pinned previous review (after its bytes are checked against its pin) and, in the receipt store, the
+ledger it attests (``previous_ledger_refusals``).
 
 Refusal codes, one per rule (each pin gets the first that applies):
 
@@ -40,6 +42,10 @@ Refusal codes, one per rule (each pin gets the first that applies):
 - ``pin_outside_module_paths``   anything else that is not this module's path for that location
 - ``pin_activity_data_unsupported`` any ``inputs.activity_data[]`` pin: the engine emits no data imports
 - ``pin_activity_data_mismatch`` the pinned lesson imports activity data (which no pin can then cover)
+- ``pin_receipt_store_mismatch`` the re-review's previous ledger (``previous_attempt.ledger``, a pin of the
+                                 receipt store, never of the checkout) is not the ledger of the pinned
+                                 previous review, or is missing from the store, altered or fails its own
+                                 verification
 """
 
 from __future__ import annotations
@@ -54,11 +60,12 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+import yaml
 from jsonschema import Draft202012Validator
 
 from scripts.build.fresh import manifest as lesson_manifest
 from scripts.build.fresh import plan_manifest
-from scripts.build.fresh.manifest import _activity_imports, pinned_entries
+from scripts.build.fresh.manifest import _activity_imports, pinned_entries, receipt_store_pins
 from scripts.build.fresh.path_guard import SLUG_RE
 from scripts.build.fresh.prompt import BAND_CARD_MAP
 
@@ -75,6 +82,7 @@ PIN_FOREIGN_MODULE = "pin_foreign_module"
 PIN_OUTSIDE_MODULE_PATHS = "pin_outside_module_paths"
 PIN_ACTIVITY_DATA_MISMATCH = "pin_activity_data_mismatch"
 PIN_ACTIVITY_DATA_UNSUPPORTED = "pin_activity_data_unsupported"
+PIN_RECEIPT_STORE_MISMATCH = "pin_receipt_store_mismatch"
 
 
 @dataclass(frozen=True)
@@ -458,6 +466,32 @@ def activity_data_refusals(manifest: dict[str, Any], repo_root: Path) -> list[Re
     return refusals
 
 
+def previous_ledger_refusals(manifest: dict[str, Any], repo_root: Path) -> list[Refusal]:
+    """A re-review's ``previous_attempt.ledger`` must be the receipt ledger of the pinned previous review.
+
+    The ledger is a receipt-store pin, never a checkout file. It is bound to the identity the pinned
+    review file attests (``manifest.previous_ledger_problem``), read only when the review's bytes hash to
+    their pin; a review that does not is left to the hash verification, which refuses it.
+    """
+    location = "previous_attempt.ledger"
+    ledger = dict(receipt_store_pins(manifest)).get(location)
+    if ledger is None:
+        return []
+    review = dict(pinned_entries(manifest)).get("previous_attempt.review")
+    if review is None:
+        return [Refusal(PIN_RECEIPT_STORE_MISMATCH, location, ledger["path"], "no previous review is pinned beside it")]
+    try:
+        data = (repo_root.resolve() / review["path"]).read_bytes()
+        if hashlib.sha256(data).hexdigest() != review["sha256"]:
+            return []
+        problem = lesson_manifest.previous_ledger_problem(ledger, yaml.safe_load(data))
+    except (OSError, yaml.YAMLError) as err:
+        problem = f"unverifiable: the previous review is unreadable ({err})"
+    if problem is None:
+        return []
+    return [Refusal(PIN_RECEIPT_STORE_MISMATCH, location, ledger["path"], f"the previous ledger {problem}")]
+
+
 def pin_refusals(manifest: dict[str, Any], repo_root: Path) -> list[Refusal]:
     """Every pin that may not reach the reviewer, each with its rule's code; empty when all are eligible.
 
@@ -498,7 +532,7 @@ def pin_refusals(manifest: dict[str, Any], repo_root: Path) -> list[Refusal]:
         level, slug, lesson if isinstance(lesson, int) else None, attempt if isinstance(attempt, str) else None, canary
     )
     refusals: list[Refusal] = []
-    for location, entry in pinned_entries(manifest):
+    for location, entry in [*pinned_entries(manifest), *receipt_store_pins(manifest)]:
         path = entry["path"]
         if table is None:
             refusals.append(
@@ -528,6 +562,7 @@ def pin_refusals(manifest: dict[str, Any], repo_root: Path) -> list[Refusal]:
             refusals.append(refusal)
     if not refusals and kind == "lesson":
         refusals.extend(activity_data_refusals(manifest, repo_root))
+        refusals.extend(previous_ledger_refusals(manifest, repo_root))
     if not refusals and kind == "plan" and manifest["manifest_schema"] == 2:
         refusals.extend(
             Refusal("pin_shared_context_mismatch", "inputs.shared_context", path, reason)

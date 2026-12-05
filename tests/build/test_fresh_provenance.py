@@ -1715,6 +1715,24 @@ def _check_9_row(report: dict) -> dict:
     return next(c for c in report["checks"] if c["check"] == 9)
 
 
+def test_live_runner_rejects_raw_record_id_in_learner_visible_lesson_text(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    for mode, publish_manifest in (("build", True), ("canary", False)):
+        draft, plan, pack, words = _fixture()
+        draft["steps"][0]["lead_in"] = "Use the question from X-001."
+        root = tmp_path / mode
+        report, _state, _ = _run_contract(
+            root, monkeypatch, draft, plan, pack, words, publish_manifest=publish_manifest
+        )
+        check = _check_9_row(report)
+        assert check["status"] == "failed"
+        assert check["code"] == "raw_record_id_in_learner_text"
+        assert check["token"] == "X-001"
+        assert check["layer"] == "writer"
+        assert not (root / "site" / "1.mdx").exists()
+
+
 def test_live_runner_prose_heading_removed_by_generate_mdx_fails_closed(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

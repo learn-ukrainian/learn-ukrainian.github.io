@@ -560,6 +560,51 @@ def _run_contract(
     return report, state, questions_seen
 
 
+def test_a_lesson_rebuilt_after_revise_gets_a_first_review_manifest(tmp_path, monkeypatch):
+    """Defect class: a lesson rebuilt after REVISE gets a first-review manifest (#13465).
+
+    The verdict of record is REVISE, so the rebuild must write its manifest with ``previous_attempt``
+    naming that attempt: its review file and its ledger in the receipt store. Without it the renderer
+    picks the first-review template and the reviewer never sees the earlier findings or the diff.
+    """
+    import hashlib
+
+    from scripts.review.receipts import ledger as receipts_ledger
+    from tests.build.test_fresh_e3b2 import _valid_review
+
+    monkeypatch.setenv("LU_STATE_ROOT", str(tmp_path))  # the receipt store is <state root>/batch_state/...
+    state = tmp_path / "state"
+    state.mkdir()
+    reviewed = "b" * 64
+    verdict = {"verdict": "REVISE", "attempt_id": "attempt-1", "manifest_sha256": reviewed}
+    (state / "lesson-1.verdict.yaml").write_bytes(lock.yaml_bytes(verdict))
+    review = state / "lesson-1.review.attempt-1.yaml"
+    review.write_bytes(lock.yaml_bytes(_valid_review("rev-1", "attempt-1", reviewed)))
+    ledger = tmp_path / "batch_state" / "review-receipts" / "rev-1" / "attempt-1.jsonl"
+    receipts_ledger.create_empty_ledger(ledger)
+    written = []
+
+    def capture(*args, **kwargs):
+        written.append(kwargs)
+        return {"recap": False}, "a" * 64
+
+    draft, plan, pack, words = _fixture(two_senses=True)
+    report, _state, _ = _run_contract(tmp_path, monkeypatch, draft, plan, pack, words, manifest_writer=capture)
+    assert report["passed"] is True, report
+    (kwargs,) = written
+    assert kwargs.get("previous_attempt") == {
+        "attempt_id": "attempt-1",
+        "review": {
+            "path": review.relative_to(tmp_path).as_posix(),
+            "sha256": hashlib.sha256(review.read_bytes()).hexdigest(),
+        },
+        "ledger": {
+            "path": "batch_state/review-receipts/rev-1/attempt-1.jsonl",
+            "sha256": hashlib.sha256(ledger.read_bytes()).hexdigest(),
+        },
+    }
+
+
 def test_contract_fixture_same_stress_sense_through_checks_1_to_9(tmp_path, monkeypatch):
     draft, plan, pack, words = _fixture(two_senses=True)
     report, state, seen = _run_contract(tmp_path, monkeypatch, draft, plan, pack, words)

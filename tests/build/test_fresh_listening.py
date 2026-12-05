@@ -306,7 +306,9 @@ def test_listening_renderer_keeps_host_beside_options_and_is_shippable(tmp_path:
         assert "[https://www.youtube.com/watch?v=g4Bh-lqzd48](https://www.youtube.com/watch?v=g4Bh-lqzd48)" in mdx
         assert "[Unknown]" not in mdx
         assert "[V-1]" not in mdx
-    assert '"host": {"kind": "video", "ref": "V-1", "url": "https://www.youtube.com/watch?v=g4Bh-lqzd48"' in mdx
+    quiz = next(line for line in mdx.splitlines() if line.startswith("<Quiz "))
+    host = {"kind": "video", "ref": "V-1", "url": "https://www.youtube.com/watch?v=g4Bh-lqzd48"}
+    if channel:
+        host["label"] = "Ukrainian Lessons Podcast"
+    assert assemble.component_props_from_jsx(quiz)["questions"][0]["host"] == host
     assert '"target_record": "W-1"' in mdx
-
-    assert f'"label": "{pack["videos"][0].get("channel", "V-1")}"' in mdx
