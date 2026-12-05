@@ -3,7 +3,7 @@ module: sounds-letters-and-hello
 level: a1
 sequence: 2
 slug: sounds-letters-and-hello
-version: '39.0'
+version: '40.0'
 title: Ukrainian sounds and first greetings
 subtitle: Useful spoken greetings, staged sound-letter links, stress and speech melody
 focus: Adult first encounters with English support, an alphabet overview, twelve acquired letters, greetings
@@ -109,6 +109,13 @@ changelog:
   study-card instruction to apply to both audio and no-audio routes, and removing English cue-card turn selection
   from the no-audio fallback so only Ukrainian print portions run without playback while spoken turns wait for
   recordings.'
+- '40.0 (2026-12-05): Apply Contract 1 pass 3 F-01 BLOCKER (a1-19-p2-c1-03) and companion R3 class-wide text-route
+  alignment (a1-19-p2-c1-r1r6-03) under turn-a1-19 GO (2026-12-05T23:14Z): (1) F-01 re-word class on touched
+  L3 a5 item 3 (target W-096 seat acceptance): option_records before [V-105, V-134, V-110] -> after [V-105,
+  V-110, V-135] with focus aligned so V-134 is not offered as a distractor where it validly accepts a seat
+  offer; (2) R3 class alignment across L3 s2, L4 s2, L5 s1 teach and L4 rationale so no-playback text fallback
+  is explicitly unscored review while spoken practice uses the recordings. Left L2 s1 untouched (F-02 carried
+  as MINOR residual).'
 arc_ref:
   level: a1
   position: 2
@@ -788,8 +795,8 @@ lessons:
       for whole-word recognition. Then use it in a worked decline. Play V-110 as the worked acceptance reply
       in the same scene. Introduce W-236 as “well” or “fine” in reply to an English check-in. Pause after the
       prompt and play the isolated word in V-134 before the learner echoes it. Keep its spelling out of the
-      visible model, options and feedback. In the text route, practise recognising the meaning and when to
-      use it from English situation cues.'
+      visible model, options and feedback. Without playback, review the worked English situation and meaning
+      without scoring, and return to V-134 to practise by ear.'
     introduces:
       letters: []
       grammar: []
@@ -951,10 +958,11 @@ lessons:
     type: quiz
     placement: workbook
     focus: Give three English scenes in which a peer arrives, asks how you are or offers a seat that you want
-      to take. For each scene, choose among the worked clips V-105, V-134 and V-110 without English labels
-      on the options. Explain the choice in English feedback and rehearse the response. Keep the separate decline
-      choice in print, using the taught negative reply. Without playback, show the English meanings of the
-      three worked responses without scoring.
+      to take. For the arrival and check-in scenes, choose among the worked clips V-105, V-134 and V-110; for
+      the seat-acceptance scene, choose among V-105, V-110 and V-135, without English labels on the options.
+      Explain the choice in English feedback and rehearse the response. Keep the separate decline choice in
+      print, using the taught negative reply. Without playback, show the English meanings of the three worked
+      responses without scoring.
     targets:
     - W-062
     - W-074
@@ -985,8 +993,8 @@ lessons:
       target_record: W-096
       option_records:
       - V-105
-      - V-134
       - V-110
+      - V-135
     - kind: vocabulary
       options_from: words
       target_record: W-062
@@ -1037,7 +1045,8 @@ lessons:
   kind: teach
   job: Identify contrasting stress positions in recordings and use the three courtesy formulas in context.
   rationale: Compare stress examples from the recordings and preview the textbook's descriptions of three speech
-    contours. Use English situations to practise thanking, requesting, responding to thanks and apologising.
+    contours. Use English situations with the recorded phrases to practise thanking, requesting, responding to
+    thanks and apologising.
     Write concrete Ukrainian teaching and task instructions only; omit course-overview, journey, or motivational
     filler.
   inventory:
@@ -1121,8 +1130,9 @@ lessons:
     teach: Show when to use thanks, please and excuse-me with English situations and the intact recordings
       V-114 through V-116. Show V-114 as “please” in a request (W-291). Mention its reply to thanks (“you're
       welcome”, СУМ-20, бути, expression 37) as recognition only, outside scoring. Play the matching phrase
-      before the learner echoes it. Keep words with untaught letters out of print. Use contextual choices and
-      English feedback in the text route.
+      before the learner echoes it. Keep words with untaught letters out of print. Without playback, review
+      the worked English situations and meanings without scoring, and return to V-114 through V-116 to practise
+      by ear.
     introduces:
       letters: []
       grammar: []
@@ -1326,8 +1336,9 @@ lessons:
       through V-120. Replay V-109 with its night-time meaning as a worked schedule cue from lesson 2. Play
       V-115 after the receptionist gives directions in a worked exchange. Give its meaning in English and let
       the learner echo the thanks before the ordering task. Select the suitable sound model and repeat it.
-      Keep spellings with later letters out of the visible model. Use English situation cues when playback
-      is unavailable and reuse earlier decodable Ukrainian for reading or copying.
+      Keep spellings with later letters out of the visible model. Without playback, review the worked English
+      situations and meanings without scoring while reusing earlier decodable Ukrainian for reading or copying,
+      and return to V-117 through V-120 to practise by ear.
     introduces:
       letters: []
       grammar: []
