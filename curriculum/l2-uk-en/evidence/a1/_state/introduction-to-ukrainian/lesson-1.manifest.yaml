@@ -1,5 +1,7 @@
 blocked_by: []
-diff: null
+diff:
+  path: curriculum/l2-uk-en/evidence/a1/_state/introduction-to-ukrainian/lesson-1.diff.a1-18-c2-m1-l1-r2.b5fdd6d1c5ff7f17.patch
+  sha256: b5fdd6d1c5ff7f17e27df7c4cd254bbb54066e7d6f6382e3354276d57f272db9
 digest_generator_version: '3'
 inputs:
   activity_data: []
@@ -8,13 +10,13 @@ inputs:
     sha256: 1e30c42f0f81b0118731a88cdf3b24d6356a5bdb9085f927322b5d3b481c0b18
   gate_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/introduction-to-ukrainian/lesson-1.gates.yaml
-    sha256: e86968514d7f586e03827bd3237326ceb25521933979b9faea2c04fd0f4d2168
+    sha256: 8da6d09272d041d9099511b7abce81cdc43cda7254f403357caca0ae4e6e589a
   learner_state:
     path: curriculum/l2-uk-en/evidence/a1/_state/introduction-to-ukrainian/lesson-1.learner-state.yaml
     sha256: 5b5b9d8d2e822c1cfdf0d2b7e1842cc85fbd14d48bcb7b5cef40fedc842df9b2
   lesson:
     path: site/src/content/docs/a1/introduction-to-ukrainian/1.mdx
-    sha256: 5a21c82724c19d011b8528bb8372b1f27f7359a53f30028b5605656ac7e77b43
+    sha256: 15e9985e3d201f27181aa2118d2d3b23a1db0e889bc411ff76b82058839b1568
   lessons_lock:
     path: curriculum/l2-uk-en/evidence/a1/_state/introduction-to-ukrainian/lessons.lock.yaml
     sha256: 06da8c6122b174f484d593ccefb02bf8772cd9362f273ecb999c5c2ba788c9a5
@@ -26,10 +28,10 @@ inputs:
     sha256: d5017bed5eceb49cca05283f64b07fd59182a23e0e456d56cc683537cd70e5fd
   plan:
     path: curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml
-    sha256: 6316f6471a554f4f5889d420b2f24db4152b0ab898a36eec2b9a3e62f5a575ac
+    sha256: d669b32a3939fc5c8c0c982e7362995bff74475206825da52ce07feccabe8e36
   provenance:
     path: curriculum/l2-uk-en/evidence/a1/_state/introduction-to-ukrainian/lesson-1.provenance.yaml
-    sha256: b3acbe443168ca00a25b8a86ae7d3d4089b40120eee3bfe9b5788d341e073bd2
+    sha256: b81344590bc46d2e970a3f2dc223717008be4adc0e095c9b201ba6c9848e93a4
   style_card:
     path: docs/style-cards/a1.md
     sha256: ab80a17062fdd798da5ae913610458fba4c422cbd77602796516a11d22bbe25a
@@ -53,8 +55,15 @@ level: a1
 manifest_schema: 1
 module_digest:
   path: curriculum/l2-uk-en/evidence/a1/_state/introduction-to-ukrainian/digest-upto-1.yaml
-  sha256: f959eaab13cb81ac25695d518b91f80fd34b2d7cc48c7fb1f5cd4c1fc7225446
-previous_attempt: null
+  sha256: 88d743eec277593e79ebf8f25fc391e78910258624381d0e6262294a6083559e
+previous_attempt:
+  attempt_id: a1-18-c2-m1-l1-r2
+  ledger:
+    path: batch_state/review-receipts/a1-18-c2-m1-l1/a1-18-c2-m1-l1-r2.jsonl
+    sha256: 2b8b4de492393a4370815bd7c9a71307e05959fb795f47b880264f507d8ea019
+  review:
+    path: curriculum/l2-uk-en/evidence/a1/_state/introduction-to-ukrainian/lesson-1.review.a1-18-c2-m1-l1-r2.yaml
+    sha256: c791cd6c77fe1293d49e93c8de0e5b99ccd4e99dac60df7716e70a4524d0c2cb
 recap: false
 review_eligible: true
 slug: introduction-to-ukrainian

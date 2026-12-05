@@ -5758,27 +5758,27 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/checkpoint-first-contact.yaml",
-      "sha256": "20eae6e2ece721ce9de36d567a089bab911c5bfdd2d84654a213894710dadaaf"
+      "sha256": "f93f82d15e1e5e80b5b1fe42001eec9446b6d0216709c23030a91f83bea262c2"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/first-conversations.yaml",
-      "sha256": "c1cdd7c323907e070d677311482e134a80e5a120fb804d3d700c970822a7ba0f"
+      "sha256": "3fb4306f87143abbb73e9d2690f7e00f0134f9e475647730cf51e756e7cabdf7"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml",
-      "sha256": "5bc4cc36b705e7cc64e9b75ec7a7a03bfe8439f1feb235a59cc5533466a9c732"
+      "sha256": "d669b32a3939fc5c8c0c982e7362995bff74475206825da52ce07feccabe8e36"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml",
-      "sha256": "b009b72f7a7ccd1a26efa2daee7f8b2dfab941254ab3e52f08cb7f05cad14335"
+      "sha256": "bf716703905ee7a9a679e72b0991fd0cd4769dba9262a62e25c3570a225fcc65"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml",
-      "sha256": "d2a83f421c29257d3ff93d3985f14714b28b6a59e776c81bef028ce929e44642"
+      "sha256": "c1db899112ef0deeebaf83a3d28b249362c9b4e144f9cf5f1db9e78130ca06a0"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml",
-      "sha256": "f290cd80d3e2f273840db2fcc50cc468c093c66cc95d1462111cec4a0bc63655"
+      "sha256": "000c672e32b0d794adacfbcdb5e46efae4db44496e6f7e6f75e7a8e6d337c6de"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml",
@@ -5790,7 +5790,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml",
-      "sha256": "fd752e73a30cd964d17050a9f1e4efeeb3214dfa4b049ba76a41a20a976bfc4f"
+      "sha256": "767dd07b43365913538e8126a53b397c599c291bf716d5fe506a4dfb476cf2e2"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a2/_arc.yaml",
@@ -14051,6 +14051,14 @@
     {
       "path": "site/src/content/docs/a1/index.mdx",
       "sha256": "298c7703e8a3c3f5b9d823ba7e2dde7aaf98a00f6c14cf1a15967f8f066eb7ca"
+    },
+    {
+      "path": "site/src/content/docs/a1/introduction-to-ukrainian/1.mdx",
+      "sha256": "15e9985e3d201f27181aa2118d2d3b23a1db0e889bc411ff76b82058839b1568"
+    },
+    {
+      "path": "site/src/content/docs/a1/introduction-to-ukrainian/2.mdx",
+      "sha256": "80c7cb1353bd65da6dd3ad551c9eccd379606a28eeace79911c230b5ca12f574"
     },
     {
       "path": "site/src/content/docs/a1/introduction-to-ukrainian/index.mdx",

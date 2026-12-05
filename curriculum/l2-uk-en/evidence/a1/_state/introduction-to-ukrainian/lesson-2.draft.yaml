@@ -1,61 +1,60 @@
 activities:
 - id: a1
-  instruction: Match each study situation to the practice action that fits its goal and available time.
+  instruction: Match each short situation to the practice action that serves its goal and fits its available time.
   left_role: question
   pairs:
-  - left: You want to recognise a familiar greeting by ear when a co-worker says hello at the door.
-    right: Replay a short audio greeting model and practise spotting the spoken phrase without looking at text.
-    why: The goal cue is recognising a spoken greeting by ear, which is a single listening task with no timed multi-step requirement.
-      Replaying an audio model directly trains sound recognition, whereas copying a name field or splitting a timed session
-      serves different needs.
-  - left: You need to fill in your name field accurately on a clinic check-in slip.
-    right: Practise writing the name field on a blank slip while checking each letter against a filled-out model.
-    why: The goal cue is completing a printed name field, which is a single written-language task with no multi-goal time
-      split. Copying against a filled-out model directly trains the visible letters needed for that form.
-  - left: You have 10 minutes before a neighbourhood book swap and want both to greet the host aloud and to recognise the
-      printed drop-off table label.
-    right: Spend 6 minutes listening to a greeting model and rehearsing a spoken reply, then 4 minutes matching the printed
-      table label to its meaning with a reference.
-    why: The cues are two goals—an oral greeting and a printed label—plus a 10-minute study period. Only this pair of actions
-      covers both sounds and visible letters while fitting inside the 10-minute window (6 + 4 minutes).
+  - left: You have five minutes before a community meet-up and want to recognise a familiar greeting when someone says it
+      aloud.
+    right: Play a short audio greeting model a few times and listen closely for the spoken phrase.
+    why: The goal cue is recognising a familiar greeting by ear, which uses sounds rather than visible letters, and replaying
+      a short audio model fits the five-minute study period.
+  - left: You have ten minutes at your desk to prepare for filling in a name field on a sign-in sheet using a model.
+    right: Copy the name-field entry carefully beside a filled-out sample form.
+    why: The goal cue is a single written-language task—filling in a name field with a model—which works with visible letters
+      and uses the ten-minute slot on that writing action.
+  - left: You have twelve minutes after work to practise a spoken welcome for a neighbour and check a printed event timetable.
+    right: Spend seven minutes listening to a short welcome model and saying it aloud, then five minutes matching the printed
+      timetable headings to a reference.
+    why: The situation gives two goals—a spoken welcome (oral) and a printed event timetable (written)—plus a twelve-minute
+      study period, so only this two-action routine serves both channels and fits inside twelve minutes.
   right_role: answer
 - id: a2
-  instruction: A learner wants to greet a volunteer and complete a name field at a community event, with a short 10-minute
+  instruction: A learner wants to greet a volunteer and complete a name field at a community event, with a short fifteen-minute
     study period and a filled-out sample form. Match each flawed routine card to the one requirement it misses.
   left_role: question
   pairs:
-  - left: 'Routine card A (10 minutes total): Spend 5 minutes checking how the name field is laid out on the filled-out sample
-      form, then 5 minutes copying your own name into a blank name field.'
+  - left: Spend eight minutes copying the name field beside the filled-out sample form, then four minutes checking your written
+      entry on a blank slip.
     right: The oral goal
-    why: 'The clue is that both steps focus only on the printed form inside the 10-minute limit, leaving no listening or speaking
-      practice for greeting the volunteer. Small repair: keep 5 minutes for copying the name field with the filled-out sample
-      form, and use the other 5 minutes to listen to a greeting model and rehearse greeting the volunteer aloud.'
-  - left: 'Routine card B (10 minutes total): Spend 5 minutes listening to a spoken greeting model for meeting a volunteer,
-      then 5 minutes rehearsing your spoken greeting aloud without looking at any printed form.'
+    why: 'Clue: this twelve-minute routine fits the short study period and practises the name field with the sample form,
+      but it leaves out any listening or speaking practice for greeting the volunteer. Small repair: spend six minutes copying
+      the name field beside the sample form and six minutes listening to a greeting model and rehearsing your spoken greeting
+      aloud.'
+  - left: Spend seven minutes listening to a short greeting recording and five minutes rehearsing your spoken greeting for
+      the volunteer aloud at home.
     right: The writing goal
-    why: 'The clue is that both steps stay inside the 10-minute window and train the spoken greeting, while explicitly skipping
-      the printed form and name field. Small repair: keep 5 minutes for listening and rehearsing the greeting aloud, and spend
-      the other 5 minutes copying your name into a practice field beside the filled-out sample form.'
-  - left: 'Routine card C (45 minutes total): Spend 25 minutes listening to volunteer-greeting recordings and rehearsing spoken
-      replies aloud, then 20 minutes copying the name field and every other line of the filled-out sample form twice.'
+    why: 'Clue: this twelve-minute routine fits the short study period and prepares the spoken greeting, but it skips the
+      filled-out sample form and any practice completing the name field. Small repair: shorten the greeting listening and
+      rehearsal to seven minutes total and spend five minutes copying a name-field entry beside the filled-out sample form.'
+  - left: Spend forty-five minutes listening to long greeting recordings and rehearsing spoken greetings for the volunteer,
+      then forty minutes copying the name field and full pages from several registration forms beside the filled-out sample.
     right: The available time
-    why: 'The clue is the 45-minute total (25 + 20 minutes): the routine includes both greeting practice and name-field writing
-      from the sample form, but it ignores the short 10-minute study period. Small repair: trim the routine to 5 minutes of
-      listening and rehearsing one greeting aloud plus 5 minutes of copying only the name field using the filled-out sample
-      form.'
+    why: 'Clue: this routine covers both greeting the volunteer aloud and practising the name field with the filled-out sample
+      form, but eighty-five minutes of study ignores the short fifteen-minute study period. Small repair: cut the plan down
+      to seven minutes with one short greeting model and five minutes practising the single name field beside the filled-out
+      sample form.'
   right_role: answer
 consolidation:
   activities:
   - a2
-  lead_in: In the workbook activity below, spot what is missing from three flawed study routines before you rely on your own
-    plan.
+  lead_in: Test your planning eye by spotting what is missing from three sample routines for a community event.
 draft_schema: 1
 gaps: []
 inputs:
   learner_state_sha256: f6d8721607a642175b6f3bcc97c0e4dcb1dc786c3c32090edff091d1195b8a0a
   lesson_lock_entry_sha256: 133dc16743f6cabf97e6e477ad2e814a42a6efa9be82831067377fa1db3417dc
   pack_lock: e647a7732ddd77c8145b6e3c6ad643a5845a7bb1250261e327253414f10dbe63
-  plan_sha256: 6316f6471a554f4f5889d420b2f24db4152b0ab898a36eec2b9a3e62f5a575ac
+  plan_sha256: d669b32a3939fc5c8c0c982e7362995bff74475206825da52ce07feccabe8e36
   style_card_sha256: ab80a17062fdd798da5ae913610458fba4c422cbd77602796516a11d22bbe25a
   words_lock: 2cd918ed54d879cfeaeded39f3cb367e827ce159393a182c4266eb30685d2bcb
 lesson:
@@ -67,19 +66,20 @@ steps:
   - explains:
     - T-005
     kind: prose
-    text: 'Listening and speaking work with sounds, whereas reading and writing work with visible letters. Because those two
-      channels build different skills, a balanced study plan gives attention to both instead of relying on only one. There
-      is no single required daily order: you choose actions that serve your real goals and arrange them to fit your schedule.'
+    text: 'Listening and speaking operate on sounds, while reading and writing operate on visible letters. Because those two
+      channels train different skills, a balanced study plan gives each goal a practice action that fits its channel, without
+      forcing one fixed daily order. Imagine joining a local community course with fifteen minutes to study at home before
+      your first week. You have two practical goals: greeting a classmate when you arrive and recognising a familiar room
+      label on a door or noticeboard.'
   - explains:
     - T-005
     kind: prose
-    text: 'Consider a learner joining a community course who has a 15-minute study period at home before class. This learner
-      has two practical goals: to greet a classmate in person and to recognise a familiar room label on a door. To prepare
-      for the spoken greeting, the learner spends 10 minutes listening to a greeting model and rehearsing a spoken reply aloud
-      at home, training the ear and voice on sounds. To prepare for the room label, the learner spends 5 minutes matching
-      the printed label to its meaning using a reference, training visual recognition of letters. Each action directly serves
-      its goal, both fit inside the 15-minute window, and the learner could just as easily swap the order and check the printed
-      label first.'
+    text: 'Each goal calls for a different kind of action. To greet a classmate, you need sound-based practice: spend ten
+      minutes listening to a short greeting model and rehearsing a spoken reply aloud at home. Listening helps you recognise
+      the spoken greeting, and saying the reply prepares you to answer naturally. To recognise a familiar room label, you
+      need letter-based practice: spend the remaining five minutes matching the printed label to its meaning using a simple
+      reference sheet. Both actions fit together inside your fifteen-minute study period, and you can do them in whichever
+      order suits your day.'
   - explains:
     - T-005
     kind: table
@@ -88,46 +88,36 @@ steps:
       - Channel
       - Practice action
       - Time fit
-    - - Greet a classmate at a community course
-      - Listening and speaking (sounds)
-      - Listen to a greeting model and rehearse a spoken reply at home
+    - - Greet a classmate
+      - 'Oral (sounds: listening and speaking)'
+      - Listen to a short greeting model and rehearse a spoken reply aloud at home
       - 10 minutes
     - - Recognise a familiar room label
-      - Reading and writing (visible letters)
-      - Match the printed label to its meaning using a reference
+      - 'Written (visible letters: reading)'
+      - Match the printed room label to its meaning using a reference
       - 5 minutes
   - kind: tip
-    text: Before building your own routine, compare how different situations match specific practice actions and time windows
-      in the exercise below.
+    text: Before building your own personal routine, compare how different situations pair with practice actions in the matching
+      exercise below.
   - kind: activity
     ref: a1
   id: s1
-  lead_in: In this step, you will turn everyday needs into a short study routine that fits the time you actually have.
+  lead_in: You can turn a real-life situation into a workable study routine by choosing one concrete action for each goal
+    and sizing it to the time you actually have.
 - blocks:
   - explains:
     - X-001
     kind: prose
-    text: 'Knowing the alphabet serves a clear practical purpose for an adult learner: it lets you recognise printed signs,
-      labels, and form fields and write down needed information yourself instead of relying only on memory by ear. Thinking
-      about where printed Ukrainian matters in your own week helps you choose a concrete written-language goal.'
+    text: 'For an adult deciding how to study, knowing an alphabet serves a clear practical purpose: it lets you read printed
+      signs, labels, and forms, look up words in ordered reference lists and dictionaries, and write essential details yourself
+      when no one is speaking beside you. Even when conversation is your main aim, learning to work with visible letters opens
+      up everyday written cues and practical study tools that spoken practice alone cannot replace.'
   - explains:
     - T-005
     kind: prose
-    text: Pair that written-language goal with an oral goal built around listening and speaking, since sounds and visible
-      letters require different kinds of practice. Fit both actions into a study period you genuinely have, in whichever order
-      suits your day.
-  - explains:
-    - T-005
-    - X-001
-    kind: table
-    rows:
-    - - Routine check
-      - Question to ask yourself
-    - - Oral goal (sounds)
-      - Does this action practise listening to a model or speaking aloud?
-    - - Written-language goal (visible letters)
-      - Does this action use the alphabet to read or write something practical, such as a label or a form field?
-    - - Available study period
-      - Do both actions fit realistically inside the time you actually have, in whichever order works best?
+    text: Because listening and speaking work through sounds while reading and writing work through visible letters, a balanced
+      study plan includes both an oral goal and a written-language goal for a situation you expect to meet. Match each goal
+      to an action in the right channel and keep the total routine within the study period you genuinely have, in whatever
+      daily order works best for you.
   id: s2
-  lead_in: Now apply the same planning method to your own everyday situation.
+  lead_in: Now connect both sides of study planning to your own real-life setting.

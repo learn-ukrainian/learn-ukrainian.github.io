@@ -1,0 +1,87 @@
+--- a/site/src/content/docs/a1/introduction-to-ukrainian/1.mdx@d06d653ce555
++++ b/site/src/content/docs/a1/introduction-to-ukrainian/1.mdx
+@@ -67,55 +67,51 @@
+ <Tabs syncKey="module-tab">
+ <TabItem label="Урок — Lesson">
+ 
+-Welcome to your first Ukrainian lesson. You do not need to read the Ukrainian alphabet yet to begin — this orientation lesson gives you your bearings in English before letter-by-letter work starts in the next lesson.
++You can begin this course right away in English without reading Cyrillic yet. Start by grounding yourself in what Ukrainian is, where it is used, and which everyday tasks your early lessons prepare you for.
+ 
+-Ukrainian belongs to the Slavic group of the Indo-European language family. Within Ukraine, Article 10 of Ukraine&#x27;s Constitution establishes Ukrainian as the state language of Ukraine.
++Ukrainian belongs to the Slavic group of the Indo-European language family. Article 10 of Ukraine&#x27;s Constitution establishes Ukrainian as the state language of Ukraine. Ukrainian also has documented diaspora use: a study published in 1964 documented Ukrainian in the United States and Canada.
+ 
+ :::note[📝 Note]
+-Ukrainian also has a documented history in communities outside Ukraine. A 1964 study by Yurii Zhluktenko documented Ukrainian in the United States and Canada, examining bilingualism among Ukrainian speakers in the English-speaking world and contact between English and Ukrainian.
+-:::
+-
+-:::note[📝 Note]
+-Course preview and study goals: early first-contact lessons focus on practical everyday tasks. You will learn to greet someone to open a friendly conversation, introduce yourself to share your name with someone new, take part in a short everyday exchange to handle brief back-and-forth talk, recognise a familiar printed label to read common everyday signs or notices, and write your name on a supported form such as a sign-in sheet. Later in the course map, you will build toward telling the time, shopping, making a short personal profile, and explaining what hurts at a health appointment.
++Your first lessons focus on practical first-contact goals you can use right away. You will learn to greet someone when you arrive at a class or meet a neighbour, introduce yourself by sharing your name, and take part in a short everyday exchange such as asking how someone is and answering back. On the written side, you will practise recognising a familiar printed label such as a room sign or table notice, and writing your name on a supported form. Later in the course map, those foundations grow into wider everyday tasks, including telling the time, shopping, making a short personal profile, and explaining what hurts at a health appointment.
+ :::
+ 
+ :::tip[💡 Tip]
+-Choose one or two of these early tasks that matter most to your daily life right now. Connecting your practice to a concrete goal helps keep your study routine steady.
++As you work through this lesson, notice which of these everyday goals matter most to your own life right now. Keeping one or two personal priorities in mind will help you stay focused as you start learning.
+ :::
+ 
+ ### Match Up
+ 
+-<MatchUp client:only='react' pairs={JSON.parse(`[{"left": "Which language family does Ukrainian belong to?", "right": "the Slavic group of the Indo-European family", "why": "This describes Ukrainian's language identity: it belongs to the Slavic group within the wider Indo-European language family."}, {"left": "What status does Article 10 of Ukraine's Constitution give Ukrainian?", "right": "the state language of Ukraine", "why": "Article 10 of Ukraine's Constitution legally defines Ukrainian as the state language of Ukraine."}, {"left": "What did the 1964 study by Yurii Zhluktenko document?", "right": "Ukrainian in the United States and Canada", "why": "Yurii Zhluktenko's 1964 study documented Ukrainian in the United States and Canada, examining bilingualism and Ukrainian-English language contact."}, {"left": "At the start of a community class, you want to say hello to a new classmate and share your name. Which immediate goal does this serve?", "right": "greeting someone and introducing yourself", "why": "In the course preview, greeting someone and introducing yourself are immediate first-contact oral goals for opening a conversation and sharing your name."}, {"left": "During a community event, a volunteer offers you tea and you reply briefly to accept or decline. Which immediate goal does this serve?", "right": "taking part in a short everyday exchange", "why": "In the course preview, taking part in a short everyday exchange is an immediate oral goal for handling brief back-and-forth talk."}, {"left": "In a community centre hallway, you look for the right room sign or shelf notice. Which immediate goal does this serve?", "right": "recognising a familiar printed label", "why": "In the course preview, recognising a familiar printed label is an immediate goal for reading common everyday signs and notices."}]`)} left_role={"question"} right_role={"answer"} instruction={"Match each question or community-course situation on the left with its best answer on the right."} isUkrainian={true} />
++<MatchUp client:only='react' pairs={JSON.parse(`[{"left": "Which language family does Ukrainian belong to?", "right": "The Slavic group of the Indo-European family", "why": "Ukrainian belongs to the Slavic group of the Indo-European family, which identifies its language family."}, {"left": "What status does Article 10 of Ukraine's Constitution give Ukrainian?", "right": "The state language of Ukraine", "why": "Article 10 of Ukraine's Constitution establishes Ukrainian as the state language of Ukraine."}, {"left": "What did the 1964 study document?", "right": "Ukrainian in the United States and Canada", "why": "The study published in 1964 documented Ukrainian in the United States and Canada."}, {"left": "You walk into a community class and offer a quick opening hello to a classmate. Which immediate goal does this serve?", "right": "Greet someone", "why": "Offering an opening hello when you arrive at a class matches the course preview's early goal of greeting someone."}, {"left": "At the start of a community group, a new neighbour asks who you are and you share your name. Which immediate goal does this serve?", "right": "Introduce yourself", "why": "Sharing your name with someone new matches the course preview's early goal of introducing yourself."}, {"left": "At the break table, a classmate asks how you are and you answer and ask them back. Which immediate goal does this serve?", "right": "Take part in a short everyday exchange", "why": "Handling a brief back-and-forth check-in at the break table matches the course preview's early goal of taking part in a short everyday exchange."}, {"left": "You check the printed sign on a community-centre door to make sure you have the right room. Which immediate goal does this serve?", "right": "Recognise a familiar printed label", "why": "Spotting a familiar door sign matches the course preview's early printed-label goal."}]`)} left_role={"question"} right_role={"answer"} instruction={"Match each question about Ukrainian and early community-course situations to the single best answer."} isUkrainian={true} />
+ 
+-Next, look at one important date in Ukrainian literary history so you know clearly what it marks and what it does not.
++Next, look closely at one historical year that often comes up when people talk about Ukrainian, so you know exactly what it marks and what it does not.
+ 
+-:::note[📝 Note]
+-The year 1798 marks the beginning of the new Ukrainian literary language. In 1798, Ivan Kotliarevskyi published the first three parts of Eneida, bringing rich, colourful spoken folk language into literature and opening a new literary tradition.
+-:::
+-
+-Keep the scope of that 1798 milestone clear. It marks a change in the literary tradition — the start of the new Ukrainian literary language. It gives no date for the first Ukrainian writing and no date for the beginning of spoken Ukrainian, since people were already speaking the living folk language that Kotliarevskyi brought into literature.
++The year 1798 marks the beginning of the new Ukrainian literary language, when the first three parts of Kotliarevskyi&#x27;s Eneida appeared in print. By bringing rich, colourful, melodious popular language into published literature, Kotliarevskyi opened a new chapter in the literary tradition. That 1798 date marks a change in the literary tradition only: it gives no date for the first Ukrainian writing and no date for the beginning of spoken Ukrainian, which people were already speaking before those pages were printed.
+ 
+ ### Match Up
+ 
+-<MatchUp client:only='react' pairs={JSON.parse(`[{"left": "What began with Kotliarevskyi's 1798 publication?", "right": "the new Ukrainian literary language", "why": "Kotliarevskyi's 1798 publication of the first three parts of Eneida brought living folk speech into literature and marked the beginning of the new Ukrainian literary language, not the start of spoken Ukrainian."}, {"left": "What does the 1798 date not tell you?", "right": "when Ukrainian was first written or first spoken", "why": "The 1798 milestone dates a shift in the literary tradition with Kotliarevskyi's Eneida; it gives no date for the first Ukrainian writing and is not the start of spoken Ukrainian."}]`)} left_role={"question"} right_role={"answer"} instruction={"Match each question about the 1798 literary milestone with the accurate answer."} isUkrainian={true} />
++<MatchUp client:only='react' pairs={JSON.parse(`[{"left": "What began when the first three parts of Kotliarevskyi's Eneida appeared in print in 1798?", "right": "The new Ukrainian literary language", "why": "The 1798 publication of the first three parts of Kotliarevskyi's Eneida marks the beginning of the new Ukrainian literary language in print, not the start of spoken Ukrainian."}, {"left": "What does the 1798 date not tell you?", "right": "When Ukrainian was first written or first spoken", "why": "The 1798 printing of the first three parts of Kotliarevskyi's Eneida marks a change in the literary tradition; it does not tell you when Ukrainian was first written, and 1798 is not the start of spoken Ukrainian."}]`)} left_role={"question"} right_role={"answer"} instruction={"Match each question about the 1798 milestone to the accurate answer."} isUkrainian={true} />
+ 
+-Before you start learning individual letters in the next lesson, take a brief overview of the alphabet and the four language skills.
++Before you begin learning individual sounds and letters in the next lesson, take a brief look at the alphabet as a whole and at how sounds and letters connect to your four language skills.
+ 
+-In writing, letters represent sounds. An alphabet is a set of letters arranged in the established order for a language, and the Ukrainian alphabet has 33 letters. Treat this lesson strictly as an overview — you do not need to memorise any letters yet, because step-by-step sound-and-letter work begins in the next lesson.
++In writing, sounds are represented by letters. An alphabet is the set of letters arranged in a fixed order for a language, and the Ukrainian alphabet has 33 letters. This lesson gives you only an overview of that system; you do not need to memorise or read any letters yet, because guided sound-letter work begins in the next lesson.
+ 
+-One simple distinction helps you plan balanced study: we hear and say sounds, while we see and write letters. Listening and speaking work with heard and spoken sounds, whereas reading and writing work with visible written letters. Keeping both sides in view helps you build a balanced personal study plan across all four skills without requiring a single fixed daily order.
++Distinguishing sounds from letters helps you plan your study clearly. We hear and pronounce sounds, whereas we see and write letters. Listening and speaking therefore operate on spoken sounds, while reading and writing operate on visible letters. Keeping that distinction in mind helps you build a balanced personal study plan in whatever order fits your life, without needing one fixed daily sequence.
+ 
+-Play this optional preview video with both sound and picture on to hear Ukrainian letter sounds alongside their visible shapes. There is no recognition or repetition test here — simply watch and listen.
++If you would like an optional preview of Ukrainian letter sounds alongside their printed shapes, play this video with both sound and picture on. Treat it purely as a relaxed look and listen, with no memorisation, decoding, or pronunciation test.
+ 
+ >
+ 
+ <YouTubeVideo client:only="react" url="https://www.youtube.com/watch?v=Gt7O4FLGxjI" label="Speak Ukrainian" />
+ 
+-<Observe client:only='react' examples={JSON.parse(`["Hearing sounds (audio): as the speaker moves through the preview, you hear spoken letter sounds with your ears.", "Seeing letters (picture): at the same time, you see printed letter shapes on screen with your eyes.", "Overview only: the video previews heard sounds and visible letter shapes together across the alphabet without testing recognition or repetition."]`)} prompt={"As you watch and listen to the preview video, what do you notice about the difference between the sounds you hear and the visible letter shapes you see on screen?"} isUkrainian={true} instruction={"Play the optional alphabet preview video above with sound and picture on, then reflect on the observation points below."} />
++<Observe client:only='react' examples={JSON.parse(`["Heard sounds: listen to the voice pronouncing Ukrainian letter sounds during the preview video.", "Visible letters: look at the printed letter shapes appearing on screen beside those spoken sounds."]`)} prompt={"While watching and listening, what stands out to you about the difference between hearing a spoken sound and seeing a printed letter shape?"} isUkrainian={true} instruction={"Optional preview: play the alphabet video above with sound and picture on, and simply notice the difference between the sounds you hear and the letter shapes you see, without testing recognition or repeating aloud."} />
++
++:::note[📋 Summary]
++Now connect those four skills to everyday adult situations in the workbook matching activity, and carry your study goals forward into your first sound-letter lesson next.
++:::
+ 
+ ### Match Up
+ 
+-<MatchUp client:only='react' pairs={JSON.parse(`[{"left": "Finding the time in a colleague's voice message", "right": "listening", "why": "The person hears spoken sounds in the voice message rather than looking at written letters, so this uses listening."}, {"left": "Starting a conversation with a few words of greeting to a neighbour", "right": "speaking", "why": "The person says spoken sounds aloud to greet the neighbour, so this uses speaking."}, {"left": "Finding your stop on a station sign", "right": "reading", "why": "The person sees printed letters on the station sign to find the stop, so this uses reading."}, {"left": "Adding a name by hand to a photo card", "right": "writing", "why": "The person writes letters by hand onto the card, so this uses writing."}]`)} left_role={"question"} right_role={"answer"} instruction={"Match each everyday adult situation on the left with the language skill it uses on the right."} isUkrainian={true} />
++<MatchUp client:only='react' pairs={JSON.parse(`[{"left": "Finding the time in a colleague's voice message", "right": "Listening", "why": "This is listening because the person hears spoken sounds in the voice message rather than seeing or writing letters."}, {"left": "Starting a conversation with a few words of greeting to a neighbour", "right": "Speaking", "why": "This is speaking because the person says spoken sounds aloud rather than seeing or writing letters."}, {"left": "Finding your stop on a station sign", "right": "Reading", "why": "This is reading because the person sees visible letters on the sign rather than hearing or saying sounds."}, {"left": "Adding a name by hand to a photo card", "right": "Writing", "why": "This is writing because the person writes letters by hand rather than hearing or saying sounds."}]`)} left_role={"question"} right_role={"answer"} instruction={"Match each everyday adult situation to the skill it mainly uses: listening, speaking, reading, or writing."} isUkrainian={true} />
+ 
+ </TabItem>
+ <TabItem label="Словник — Vocabulary">
+@@ -134,8 +130,8 @@
+ 
+ **📚 Books:**
+ - 📚 **Авраменко, «Українська мова», 5 клас, 2022, с. 7**
+-- 📚 **Заболотний, «Українська мова», 5 клас, 2022, с. 86**
+-- 📚 **Заболотний, «Українська мова», 5 клас, 2022, с. 86**
++- 📚 **Заболотний, «Українська мова», 5 клас, 2022, с. 83**
++- 📚 **Заболотний, «Українська мова», 5 клас, 2022, с. 83**
+ 
+ **📺 Videos:**
+ - 📺 [Speak Ukrainian](https://www.youtube.com/watch?v=Gt7O4FLGxjI) — Speak Ukrainian

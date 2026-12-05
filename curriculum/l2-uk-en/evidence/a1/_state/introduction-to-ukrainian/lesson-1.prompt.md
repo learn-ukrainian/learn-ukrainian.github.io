@@ -658,7 +658,7 @@ lesson:
   module: "a1/introduction-to-ukrainian"
   n: 1
 inputs:
-  plan_sha256: "6316f6471a554f4f5889d420b2f24db4152b0ab898a36eec2b9a3e62f5a575ac"
+  plan_sha256: "d669b32a3939fc5c8c0c982e7362995bff74475206825da52ce07feccabe8e36"
   pack_lock: "e647a7732ddd77c8145b6e3c6ad643a5845a7bb1250261e327253414f10dbe63"
   words_lock: "2cd918ed54d879cfeaeded39f3cb367e827ce159393a182c4266eb30685d2bcb"
   lesson_lock_entry_sha256: "43ed4024c9ee5053aeae1f45cf0e82b766584bb478385c5103b46461c808bd8b"

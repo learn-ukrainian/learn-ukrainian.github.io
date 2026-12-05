@@ -6,7 +6,7 @@ provenance_schema: 1
 spans:
 - activity: null
   block: lead_in
-  end: 107
+  end: 155
   is_key: null
   item: null
   option_origin: null
@@ -19,10 +19,11 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: In this step, you will turn everyday needs into a short study routine that fits the time you actually have.
+  text: You can turn a real-life situation into a workable study routine by choosing one concrete action for each goal and
+    sizing it to the time you actually have.
 - activity: null
   block: 0
-  end: 350
+  end: 498
   is_key: null
   item: null
   option_origin: null
@@ -35,12 +36,14 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: 'Listening and speaking work with sounds, whereas reading and writing work with visible letters. Because those two
-    channels build different skills, a balanced study plan gives attention to both instead of relying on only one. There is
-    no single required daily order: you choose actions that serve your real goals and arrange them to fit your schedule.'
+  text: 'Listening and speaking operate on sounds, while reading and writing operate on visible letters. Because those two
+    channels train different skills, a balanced study plan gives each goal a practice action that fits its channel, without
+    forcing one fixed daily order. Imagine joining a local community course with fifteen minutes to study at home before your
+    first week. You have two practical goals: greeting a classmate when you arrive and recognising a familiar room label on
+    a door or noticeboard.'
 - activity: null
   block: 1
-  end: 722
+  end: 602
   is_key: null
   item: null
   option_origin: null
@@ -53,13 +56,11 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: 'Consider a learner joining a community course who has a 15-minute study period at home before class. This learner
-    has two practical goals: to greet a classmate in person and to recognise a familiar room label on a door. To prepare for
-    the spoken greeting, the learner spends 10 minutes listening to a greeting model and rehearsing a spoken reply aloud at
-    home, training the ear and voice on sounds. To prepare for the room label, the learner spends 5 minutes matching the printed
-    label to its meaning using a reference, training visual recognition of letters. Each action directly serves its goal,
-    both fit inside the 15-minute window, and the learner could just as easily swap the order and check the printed label
-    first.'
+  text: 'Each goal calls for a different kind of action. To greet a classmate, you need sound-based practice: spend ten minutes
+    listening to a short greeting model and rehearsing a spoken reply aloud at home. Listening helps you recognise the spoken
+    greeting, and saying the reply prepares you to answer naturally. To recognise a familiar room label, you need letter-based
+    practice: spend the remaining five minutes matching the printed label to its meaning using a simple reference sheet. Both
+    actions fit together inside your fifteen-minute study period, and you can do them in whichever order suits your day.'
 - activity: null
   block: table_2_0_0
   end: 4
@@ -126,7 +127,7 @@ spans:
   text: Time fit
 - activity: null
   block: table_2_1_0
-  end: 39
+  end: 17
   is_key: null
   item: null
   option_origin: null
@@ -139,10 +140,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Greet a classmate at a community course
+  text: Greet a classmate
 - activity: null
   block: table_2_1_1
-  end: 31
+  end: 37
   is_key: null
   item: null
   option_origin: null
@@ -155,10 +156,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Listening and speaking (sounds)
+  text: 'Oral (sounds: listening and speaking)'
 - activity: null
   block: table_2_1_2
-  end: 62
+  end: 74
   is_key: null
   item: null
   option_origin: null
@@ -171,7 +172,7 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Listen to a greeting model and rehearse a spoken reply at home
+  text: Listen to a short greeting model and rehearse a spoken reply aloud at home
 - activity: null
   block: table_2_1_3
   end: 10
@@ -206,7 +207,7 @@ spans:
   text: Recognise a familiar room label
 - activity: null
   block: table_2_2_1
-  end: 37
+  end: 34
   is_key: null
   item: null
   option_origin: null
@@ -219,10 +220,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Reading and writing (visible letters)
+  text: 'Written (visible letters: reading)'
 - activity: null
   block: table_2_2_2
-  end: 56
+  end: 61
   is_key: null
   item: null
   option_origin: null
@@ -235,7 +236,7 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Match the printed label to its meaning using a reference
+  text: Match the printed room label to its meaning using a reference
 - activity: null
   block: table_2_2_3
   end: 9
@@ -254,7 +255,7 @@ spans:
   text: 5 minutes
 - activity: null
   block: 3
-  end: 138
+  end: 134
   is_key: null
   item: null
   option_origin: null
@@ -267,11 +268,11 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Before building your own routine, compare how different situations match specific practice actions and time windows
-    in the exercise below.
+  text: Before building your own personal routine, compare how different situations pair with practice actions in the matching
+    exercise below.
 - activity: null
   block: lead_in
-  end: 66
+  end: 71
   is_key: null
   item: null
   option_origin: null
@@ -284,10 +285,10 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Now apply the same planning method to your own everyday situation.
+  text: Now connect both sides of study planning to your own real-life setting.
 - activity: null
   block: 0
-  end: 336
+  end: 451
   is_key: null
   item: null
   option_origin: null
@@ -300,12 +301,13 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: 'Knowing the alphabet serves a clear practical purpose for an adult learner: it lets you recognise printed signs,
-    labels, and form fields and write down needed information yourself instead of relying only on memory by ear. Thinking
-    about where printed Ukrainian matters in your own week helps you choose a concrete written-language goal.'
+  text: 'For an adult deciding how to study, knowing an alphabet serves a clear practical purpose: it lets you read printed
+    signs, labels, and forms, look up words in ordered reference lists and dictionaries, and write essential details yourself
+    when no one is speaking beside you. Even when conversation is your main aim, learning to work with visible letters opens
+    up everyday written cues and practical study tools that spoken practice alone cannot replace.'
 - activity: null
   block: 1
-  end: 248
+  end: 384
   is_key: null
   item: null
   option_origin: null
@@ -318,137 +320,10 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Pair that written-language goal with an oral goal built around listening and speaking, since sounds and visible letters
-    require different kinds of practice. Fit both actions into a study period you genuinely have, in whichever order suits
-    your day.
-- activity: null
-  block: table_2_0_0
-  end: 13
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: Routine check
-- activity: null
-  block: table_2_0_1
-  end: 24
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: Question to ask yourself
-- activity: null
-  block: table_2_1_0
-  end: 18
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: Oral goal (sounds)
-- activity: null
-  block: table_2_1_1
-  end: 65
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: Does this action practise listening to a model or speaking aloud?
-- activity: null
-  block: table_2_2_0
-  end: 39
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: Written-language goal (visible letters)
-- activity: null
-  block: table_2_2_1
-  end: 104
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: Does this action use the alphabet to read or write something practical, such as a label or a form field?
-- activity: null
-  block: table_2_3_0
-  end: 22
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: Available study period
-- activity: null
-  block: table_2_3_1
-  end: 99
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: Do both actions fit realistically inside the time you actually have, in whichever order works best?
+  text: Because listening and speaking work through sounds while reading and writing work through visible letters, a balanced
+    study plan includes both an oral goal and a written-language goal for a situation you expect to meet. Match each goal
+    to an action in the right channel and keep the total routine within the study period you genuinely have, in whatever daily
+    order works best for you.
 - activity: null
   block: recap_context_en
   end: 191
@@ -468,7 +343,7 @@ spans:
     to choose an oral goal and a written-language goal for that situation.
 - activity: null
   block: recap_instruction_en
-  end: 355
+  end: 430
   is_key: null
   item: null
   option_origin: null
@@ -483,7 +358,8 @@ spans:
   tab: urok
   text: Write or say your plan in English. For each goal, choose one practice action and explain how it helps. Set a study
     time that fits both actions. Compare your choices with the worked routine. Use the three success criteria below to check
-    and improve your plan. Use the question from X-001 to consider where knowing the alphabet would help in your situation.
+    and improve your plan. Then answer the textbook's reflection question in English, "What do you need to know the alphabet
+    for?", by naming where knowing the alphabet would help in your situation.
 - activity: null
   block: recap_response_mode
   end: 27
@@ -551,7 +427,7 @@ spans:
     required.
 - activity: null
   block: consolidation_lead_in
-  end: 119
+  end: 100
   is_key: null
   item: null
   option_origin: null
@@ -564,11 +440,10 @@ spans:
   start: 0
   step: null
   tab: urok
-  text: In the workbook activity below, spot what is missing from three flawed study routines before you rely on your own
-    plan.
+  text: Test your planning eye by spotting what is missing from three sample routines for a community event.
 - activity: a1
   block: instruction
-  end: 88
+  end: 99
   is_key: null
   item: null
   option_origin: null
@@ -581,10 +456,10 @@ spans:
   start: 0
   step: s1
   tab: vpravy
-  text: Match each study situation to the practice action that fits its goal and available time.
+  text: Match each short situation to the practice action that serves its goal and fits its available time.
 - activity: a1
   block: pair_why_0
-  end: 266
+  end: 171
   is_key: null
   item: null
   option_origin: null
@@ -597,12 +472,11 @@ spans:
   start: 0
   step: s1
   tab: vpravy
-  text: The goal cue is recognising a spoken greeting by ear, which is a single listening task with no timed multi-step requirement.
-    Replaying an audio model directly trains sound recognition, whereas copying a name field or splitting a timed session
-    serves different needs.
+  text: The goal cue is recognising a familiar greeting by ear, which uses sounds rather than visible letters, and replaying
+    a short audio model fits the five-minute study period.
 - activity: a1
   block: pair_why_1
-  end: 212
+  end: 169
   is_key: null
   item: null
   option_origin: null
@@ -615,11 +489,11 @@ spans:
   start: 0
   step: s1
   tab: vpravy
-  text: The goal cue is completing a printed name field, which is a single written-language task with no multi-goal time split.
-    Copying against a filled-out model directly trains the visible letters needed for that form.
+  text: The goal cue is a single written-language task—filling in a name field with a model—which works with visible letters
+    and uses the ten-minute slot on that writing action.
 - activity: a1
   block: pair_why_2
-  end: 214
+  end: 213
   is_key: null
   item: null
   option_origin: null
@@ -632,11 +506,11 @@ spans:
   start: 0
   step: s1
   tab: vpravy
-  text: The cues are two goals—an oral greeting and a printed label—plus a 10-minute study period. Only this pair of actions
-    covers both sounds and visible letters while fitting inside the 10-minute window (6 + 4 minutes).
+  text: The situation gives two goals—a spoken welcome (oral) and a printed event timetable (written)—plus a twelve-minute
+    study period, so only this two-action routine serves both channels and fits inside twelve minutes.
 - activity: a2
   block: instruction
-  end: 215
+  end: 220
   is_key: null
   item: null
   option_origin: null
@@ -649,46 +523,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: A learner wants to greet a volunteer and complete a name field at a community event, with a short 10-minute study
+  text: A learner wants to greet a volunteer and complete a name field at a community event, with a short fifteen-minute study
     period and a filled-out sample form. Match each flawed routine card to the one requirement it misses.
 - activity: a2
   block: pair_why_0
-  end: 346
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: 'The clue is that both steps focus only on the printed form inside the 10-minute limit, leaving no listening or speaking
-    practice for greeting the volunteer. Small repair: keep 5 minutes for copying the name field with the filled-out sample
-    form, and use the other 5 minutes to listen to a greeting model and rehearse greeting the volunteer aloud.'
-- activity: a2
-  block: pair_why_1
-  end: 333
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: 'The clue is that both steps stay inside the 10-minute window and train the spoken greeting, while explicitly skipping
-    the printed form and name field. Small repair: keep 5 minutes for listening and rehearsing the greeting aloud, and spend
-    the other 5 minutes copying your name into a practice field beside the filled-out sample form.'
-- activity: a2
-  block: pair_why_2
   end: 359
   is_key: null
   item: null
@@ -702,10 +540,46 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: 'The clue is the 45-minute total (25 + 20 minutes): the routine includes both greeting practice and name-field writing
-    from the sample form, but it ignores the short 10-minute study period. Small repair: trim the routine to 5 minutes of
-    listening and rehearsing one greeting aloud plus 5 minutes of copying only the name field using the filled-out sample
-    form.'
+  text: 'Clue: this twelve-minute routine fits the short study period and practises the name field with the sample form, but
+    it leaves out any listening or speaking practice for greeting the volunteer. Small repair: spend six minutes copying the
+    name field beside the sample form and six minutes listening to a greeting model and rehearsing your spoken greeting aloud.'
+- activity: a2
+  block: pair_why_1
+  end: 345
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: 'Clue: this twelve-minute routine fits the short study period and prepares the spoken greeting, but it skips the filled-out
+    sample form and any practice completing the name field. Small repair: shorten the greeting listening and rehearsal to
+    seven minutes total and spend five minutes copying a name-field entry beside the filled-out sample form.'
+- activity: a2
+  block: pair_why_2
+  end: 366
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: 'Clue: this routine covers both greeting the volunteer aloud and practising the name field with the filled-out sample
+    form, but eighty-five minutes of study ignores the short fifteen-minute study period. Small repair: cut the plan down
+    to seven minutes with one short greeting model and five minutes practising the single name field beside the filled-out
+    sample form.'
 - activity: null
   block: res_T-005
   end: 50
@@ -721,4 +595,4 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Заболотний, «Українська мова», 5 клас, 2022, с. 86
+  text: Заболотний, «Українська мова», 5 клас, 2022, с. 83
