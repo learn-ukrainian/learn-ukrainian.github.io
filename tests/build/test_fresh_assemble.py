@@ -636,7 +636,7 @@ def test_step_ids_on_units_in_expanded_document():
         assert u.get("step") is None
 
     text_resources = [u for u in units if u.get("tab") == "resursy" and u.get("block") == "res_T-1"]
-    assert [u["text"] for u in text_resources] == ["Захарійчук, «Українська мова. Буквар», 1 клас, ч. 1, 2025, с. 10"]
+    assert [u["text"] for u in text_resources] == ["Захарійчук, «Українська мова. Буквар», 1 клас, ч. 1, 2025, с. 8"]
 
     # Activity unit associated with step s1
     act_units = [u for u in units if u.get("activity") == "a1"]
@@ -720,7 +720,7 @@ def test_build_slovnyk_and_resursy_tabs(monkeypatch):
     assert "books" in resursy
     assert len(resursy["books"]) == 1
     assert "source" not in resursy["books"][0]
-    assert resursy["books"][0]["title"] == "Захарійчук, «Українська мова. Буквар», 1 клас, ч. 1, 2025, с. 10"
+    assert resursy["books"][0]["title"] == "Захарійчук, «Українська мова. Буквар», 1 клас, ч. 1, 2025, с. 8"
 
     assert "youtube" in resursy
     assert len(resursy["youtube"]) == 1
@@ -2213,7 +2213,7 @@ def test_true_false_boolean_answer_and_correct_produce_no_answer_units_and_rende
 @pytest.mark.parametrize(
     "file,expected",
     [
-        ("1-klas-bukvar-zaharijchuk-2025-1", "Захарійчук, «Українська мова. Буквар», 1 клас, ч. 1, 2025, с. 12"),
+        ("1-klas-bukvar-zaharijchuk-2025-1", "Захарійчук, «Українська мова. Буквар», 1 клас, ч. 1, 2025, с. 10"),
         ("ulp-1-00-lesson-notes", "Anna Ohoiko, «Ukrainian Lessons Podcast, Season 1 lesson notes»"),
         ("anna-ohoiko-500-verbs", "Anna Ohoiko — 500+ Ukrainian Verbs: Conjugation and Examples of Use"),
         ("9-klas-tekhnolohiyi-bilenko-2026", None),

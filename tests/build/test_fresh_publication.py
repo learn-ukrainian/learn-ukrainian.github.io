@@ -28,7 +28,7 @@ def render_quote(file=BOOK, quote="Synthetic exact excerpt", page=39):
 def test_rendered_quote_is_verbatim_and_attributed():
     quote = "Synthetic exact excerpt —  preserve  spacing!"
     markdown, units = render_quote(quote=quote)
-    assert f"> {quote}\n>\n> — *Захарійчук, «Українська мова. Буквар», 1 клас, ч. 1, 2025, с. 39*" in markdown
+    assert f"> {quote}\n>\n> — *Захарійчук, «Українська мова. Буквар», 1 клас, ч. 1, 2025, с. 37*" in markdown
     assert units.texts()[0] == quote
 
 
@@ -52,14 +52,14 @@ def test_renderer_cannot_bypass_quote_admission(file, quote, page, code):
 @pytest.mark.parametrize(
     "file,citation",
     [
-        (BOOK, "Захарійчук, «Українська мова. Буквар», 1 клас, ч. 1, 2025, с. 12"),
-        ("1-klas-bukvar-zaharijchuk-2025-2", "Захарійчук, «Українська мова. Буквар», 1 клас, ч. 2, 2025, с. 12"),
-        ("10-11-klas-mystectvo-nazarenko-2018", "Назаренко, «Мистецтво», 10–11 клас, 2018, с. 12"),
-        ("5-klas-ukrmova-zabolotnyi-2023", "Заболотний, «Українська мова», 5 клас, 2022, с. 12"),
-        ("7-klas-tekhnolohiyi-bilenko-2024", "Біленко, «Технології», 7 клас, 2023, с. 12"),
+        (BOOK, "Захарійчук, «Українська мова. Буквар», 1 клас, ч. 1, 2025, с. 10"),
+        ("1-klas-bukvar-zaharijchuk-2025-2", "Захарійчук, «Українська мова. Буквар», 1 клас, ч. 2, 2025, с. 10"),
+        ("10-11-klas-mystectvo-nazarenko-2018", "Назаренко, «Мистецтво», 10–11 клас, 2018, с. 11"),
+        ("5-klas-ukrmova-zabolotnyi-2023", "Заболотний, «Українська мова», 5 клас, 2022, с. 9"),
+        ("7-klas-tekhnolohiyi-bilenko-2024", "Біленко, «Технології», 7 клас, 2023, с. 11"),
         (
             "9-klas-zarubizhna-literatura-kovbasenko-2026",
-            "Ковбасенко, «Зарубіжна література», 9 клас, 2025, с. 12",
+            "Ковбасенко, «Зарубіжна література», 9 клас, 2025, с. 11",
         ),
     ],
 )
@@ -109,7 +109,7 @@ def test_bibliography_is_metadata_while_quote_prose_stays_checked():
     document = ExpandedDocument.from_data(expanded)
     allowlist = Allowlist.from_records([])
     citation = next(unit for unit in document.units if unit.tab == "resursy")
-    assert citation.text == "Захарійчук, «Українська мова. Буквар», 1 клас, ч. 1, 2025, с. 12"
+    assert citation.text == "Захарійчук, «Українська мова. Буквар», 1 клас, ч. 1, 2025, с. 10"
     assert all(token.final == "skipped:vesum_exempt" for token in classify_unit(citation, allowlist))
     quote = next(unit for unit in document.units if unit.tab == "urok")
     assert all(token.needs_lookup for token in classify_unit(quote, allowlist))

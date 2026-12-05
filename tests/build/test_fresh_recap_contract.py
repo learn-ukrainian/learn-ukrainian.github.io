@@ -258,7 +258,7 @@ def test_assembler_permitted_source_print():
     expanded, _ = assemble_expanded_document(draft, plan, pack, words, "a1", "unit", 1)
     rendered, _ = _render_urok_markdown(draft, expanded, pack, words)
     assert "model" in rendered
-    assert "> — *Захарійчук, «Українська мова. Буквар», 1 клас, ч. 1, 2025, с. 39*" in rendered
+    assert "> — *Захарійчук, «Українська мова. Буквар», 1 клас, ч. 1, 2025, с. 37*" in rendered
     pack["texts"] = []
     with pytest.raises(AssemblerError, match="recap_task_print"):
         assemble_expanded_document(draft, plan, pack, words, "a1", "unit", 1)
