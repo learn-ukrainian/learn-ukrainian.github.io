@@ -149,7 +149,17 @@ def test_distinct_unresolved_store_states_keep_distinct_reason_codes():
     assert {c["form_state"] for c in without["sections"]["impr_synthetic"]} == {"unresolved:vesum_impr_absent"}
     assert all(paradigm.blockers(c) == ["impr_absence_unreviewed"] for c in with_ulif["sections"]["impr_synthetic"])
     readers = _Ulif(
-        {"покупати": [{"id": 174520, "headword": "покупа́ти", "label": "дієслово недоконаного виду", "sha256": "x"}]}
+        {
+            "покупати": [
+                {
+                    "id": 174520,
+                    "headword": "покупа́ти",
+                    "label": "дієслово недоконаного виду",
+                    "status": "ok",
+                    "sha256": "x",
+                }
+            ]
+        }
     )
     assert compiler.ulif_binding(readers, "покупати", "verb", "perf")["state"] == "unresolved:aspect_label_conflict"
     assert compiler.ulif_binding(readers, "поремонтувати", "verb", "perf")["state"] == "unresolved:ulif_entry_missing"

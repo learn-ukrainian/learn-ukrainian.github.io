@@ -77,7 +77,7 @@ PRON_TYPES = {
     "def": "означальний",
     "ind": "неозначений",
 }
-EXAMPLE_MAX = 200
+EXAMPLE_MAX = 140
 
 
 # ---------------------------------------------------------------------- identity
@@ -119,9 +119,13 @@ def _aspect_label(label: str) -> set[str]:
 
 def ulif_binding(readers: SourceReaders, lemma: str, teaching: str, aspect: str | None) -> dict[str, Any]:
     """Bind the lexeme to one ULIF entry by POS (and, for verbs, by aspect label)."""
-    entries = readers.ulif_entries(lemma)
-    if not entries:
+    fetched = readers.ulif_entries(lemma)
+    entries = [e for e in fetched if e["status"] == "ok"]
+    if not fetched:
         return {"state": "unresolved:ulif_entry_missing", "candidates": []}
+    if not entries:
+        # ULIF has the headword but its entry did not parse (він): no paradigm table to read.
+        return {"state": "unresolved:ulif_entry_unparsed", "candidates": [[e["id"], e["status"]] for e in fetched]}
     by_pos = [e for e in entries if e["label"].startswith(ULIF_POS[teaching])]
     if not by_pos:
         return {
@@ -375,16 +379,46 @@ def noun_number(
 # ---------------------------------------------------------------------- examples and reviews
 
 
-def choose_example(block: dict[str, Any], forms: set[str]) -> dict[str, Any] | None:
-    """The shortest attributed illustration of the first sense that has one using a form of this lexeme."""
-    for sense in block.get("senses") or []:
+EXAMPLE_REJECT = re.compile(
+    r"[A-Za-z]"  # mixed script, e.g. a Latin «i» inside a Cyrillic word
+    r"|\.\.|…|\[|\]"  # elisions and editorial insertions
+    r"|У порівн\.|Образно\."  # dictionary annotations, never part of a quotation
+    r"|[,;:]\s+[А-ЯІЇЄҐ][а-яіїєґ'’]"  # verse lines: a capital right after a comma or semicolon
+)
+FUNCTION_POS = frozenset({"prep", "conj", "part", "intj"})
+
+
+def a1_vocabulary(readers: SourceReaders, token: str) -> bool:
+    """A token an A1 learner can read: some clean VESUM reading is a PULS A1/A2 lemma or a function word."""
+    for row in readers.analyses(token.lower().replace("’", "'")):
+        parts = tag_parts(row["tags"])
+        if not is_clean(row["tags"]):
+            continue
+        if parts[0] in FUNCTION_POS or "pron" in parts:
+            return True
+        if readers.puls_level(row["lemma"]) in ("A1", "A2"):
+            return True
+    return False
+
+
+def choose_example(readers: SourceReaders, block: dict[str, Any], forms: set[str]) -> dict[str, Any] | None:
+    """The shortest A1-readable attributed illustration of the first sense, if it has one.
+
+    The quotation is never edited. It must use a form of this lexeme, every other word must be
+    a VESUM form of a PULS A1/A2 lemma or a function word, and it may not carry verse breaks,
+    editorial marks, dictionary annotations or mixed script. No such quotation means no example.
+    """
+    # Only the first (basic) sense: an A1 example never illustrates a secondary meaning.
+    for sense in (block.get("senses") or [])[:1]:
         fitting = []
         for quote in sense["illustrations"]:
             text = quote["text"]
-            if len(text) > EXAMPLE_MAX or ".." in text or "[" in text or "…" in text:
+            if len(text) > EXAMPLE_MAX or EXAMPLE_REJECT.search(text) or not text[0].isupper():
                 continue
-            words = {w.lower().replace("’", "'") for w in dic.WORD.findall(text)}
-            if words & forms:
+            words = [w.lower().replace("’", "'") for w in dic.WORD.findall(text)]
+            if not set(words) & forms:
+                continue
+            if all(word in forms or a1_vocabulary(readers, word) for word in words):
                 fitting.append(quote)
         if fitting:
             quote = min(fitting, key=lambda q: (len(q["text"]), q["offsets"][0]))
@@ -564,7 +598,9 @@ def compile_card(
         paradigm = {"profile": "nominal", "table": table, "number": number}
     if teaching in ("noun",):
         gender = next((GENDERS[g] for g in ("m", "f", "n") if g in parts), None)
-        grammar["gender"] = "множинний іменник" if "ns" in parts else gender
+        # A plural-only noun has no grammatical gender: it is stated under number instead.
+        grammar["gender"] = None if "ns" in parts else gender
+        grammar["number"] = "тільки множина (множинний іменник)" if "ns" in parts else None
         grammar["animacy"] = "істота" if "anim" in parts else "неістота" if "inanim" in parts else None
     if teaching == "pron":
         grammar["pron_type"] = [PRON_TYPES[t] for t in PRON_TYPES if t in parts]
@@ -573,7 +609,7 @@ def compile_card(
     blocked_cells = [cell["slot"] for cell in cells if blockers(cell)]
     notes = sorted({code for cell in cells for code in notices(cell)})
     own_forms = {f["form"].lower() for f in forms if is_clean(f["tags"])}
-    example = choose_example(block, own_forms) if block["state"] == "bound" else None
+    example = choose_example(readers, block, own_forms) if block["state"] == "bound" else None
     examples = []
     if example:
         examples.append({**example, "review": review_state(selection["card_id"], "example", example, reviews)})
@@ -582,10 +618,14 @@ def compile_card(
     for sense in block.get("senses") or []:
         # Records keep the source span of every quotation, never the copied quotation text.
         sense["illustrations"] = [q["locator"] for q in sense["illustrations"]]
-    pending = [e for e in examples if e["review"]["state"] != "approved"]
+    # An example is an editorial choice (design §6.3): until an independent APPROVE binds its
+    # digest it is a candidate, kept off the learner card, and it never gates the forms.
+    for example in examples:
+        if example["review"]["state"] != "approved":
+            notes.append("example_candidate_" + example["review"]["state"])
     if blocking:
         status = "blocked"
-    elif holds or pending:
+    elif holds:
         status = "held"
     else:
         status = "ready"
@@ -616,7 +656,7 @@ def compile_card(
             "status": status,
             "blockers": blocking,
             "blocked_cells": blocked_cells,
-            "holds": holds + [f"held:example_{e['review']['state']}" for e in pending],
+            "holds": holds,
             "notices": sorted(set(notes)),
         },
     }

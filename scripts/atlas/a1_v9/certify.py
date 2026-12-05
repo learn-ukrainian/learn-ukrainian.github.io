@@ -74,6 +74,12 @@ def check_record(record: dict[str, Any], selection: dict[str, str], readers: Any
                     r["sense_id"] for r in record["restrictions"] if r["kind"] == "singularia_tantum" and r["evidence"]
                 }
                 require(senses and senses <= covered, f"card_wide_plural_dash_without_every_sense:{card}")
+    for example in record["examples"]:
+        if example["review"]["state"] != "approved":
+            require(
+                f"example_candidate_{example['review']['state']}" in record["publication"]["notices"],
+                f"unreviewed_example_not_flagged:{card}",
+            )
     own_blockers = sorted({code for cell in cells(record) for code in blockers(cell)})
     publication = record["publication"]
     require(publication["blockers"] == own_blockers, f"blockers_not_rederived:{card}")
@@ -85,8 +91,6 @@ def check_record(record: dict[str, Any], selection: dict[str, str], readers: Any
                     not (cell["stress_state"] or "").startswith("unresolved:"),
                     f"required_cell_published_with_unresolved_stress:{card}",
                 )
-        for example in record["examples"]:
-            require(example["review"]["state"] == "approved", f"ready_with_unreviewed_example:{card}")
         require(record["senses"] and all(s["definition"] for s in record["senses"]), f"ready_with_empty_sense:{card}")
     dictionary = record["identity"]["dictionary"]
     if dictionary.get("source") == "slovnyk_me_entries":

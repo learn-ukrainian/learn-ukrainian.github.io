@@ -257,7 +257,9 @@ class AuxForms:
         entries = readers.lemma_entries("бути", "verb")
         require(entries, "aux_buty_vesum_missing")
         self.vesum, _ = _index_verb([f for e in entries for f in readers.entry_forms(e)])
-        binding = next((e for e in readers.ulif_entries("бути") if "дієслово" in e["label"]), None)
+        binding = next(
+            (e for e in readers.ulif_entries("бути") if e["status"] == "ok" and "дієслово" in e["label"]), None
+        )
         if binding is None:
             raise Refusal("aux_buty_ulif_missing")
         self.ulif = [f for f in readers.ulif_forms(binding["id"]) if (f["variant"] or 1) == 1]
@@ -521,6 +523,9 @@ def nominal_table(forms: list[dict[str, Any]], stored: str, teaching: str, stres
         bucket = cells.setdefault(key, [])
         if all(item["form"] != form["form"] or item["tags"] != form["tags"] for item in bucket):
             bucket.append(form)
+    if stored == "numr" and not any(column in ("m", "f", "n") for _, column in cells):
+        # A cardinal such as п'ять has no gender or number columns: one column of forms.
+        cells = {(case, "x"): forms_ for (case, _), forms_ in cells.items()}
     columns = [key for key in ("s", "m", "f", "n", "p", "x") if any(column == key for _, column in cells)]
     table: dict[str, list[dict[str, Any]]] = {}
     for column in columns:

@@ -147,15 +147,27 @@ class SourceReaders:
         )
         return [self._form(row) for row in rows]
 
+    def analyses(self, form: str) -> list[dict[str, Any]]:
+        rows = self.vesum.execute(
+            "SELECT id, entry_id, word_form, lemma, pos, tags FROM forms_all WHERE word_form=? ORDER BY id", (form,)
+        )
+        return [self._form(row) for row in rows]
+
+    def puls_level(self, lemma: str) -> str | None:
+        """Lowest PULS CEFR level listed for a lemma (A1 < A2 < B1 < B2 < C1), or None."""
+        rows = self.sources.execute("SELECT DISTINCT level FROM puls_cefr WHERE word=?", (lemma,)).fetchall()
+        levels = sorted(row[0] for row in rows if row[0])
+        return levels[0] if levels else None
+
     # ------------------------------------------------------------------ ULIF
 
     def ulif_entries(self, lemma: str) -> list[dict[str, Any]]:
         rows = self.sources.execute(
-            "SELECT id, canonical_headword, grammatical_label, content_sha256 FROM ulif_dictua_entries "
-            "WHERE normalized_query=? AND status='ok' ORDER BY id",
+            "SELECT id, canonical_headword, grammatical_label, content_sha256, status FROM ulif_dictua_entries "
+            "WHERE normalized_query=? ORDER BY id",
             (lemma,),
         )
-        return [{"id": r[0], "headword": r[1], "label": r[2], "sha256": r[3]} for r in rows]
+        return [{"id": r[0], "headword": r[1], "label": r[2], "sha256": r[3], "status": r[4]} for r in rows]
 
     def ulif_forms(self, entry_id: int) -> list[dict[str, Any]]:
         rows = self.sources.execute(

@@ -29,7 +29,10 @@ REASONS = {
     "held:dictionary_entry_missing": "немає статті в дозволених словниках",
     "held:dictionary_pos_mismatch": "частина мови у словнику не збігається",
     "optional_stress_unresolved": "наголос необов'язкової форми не підтверджено",
-    "example_unavailable": "у словниковій статті немає придатного прикладу",
+    "example_unavailable": "у першому значенні статті немає прикладу, доступного на рівні A1",
+    "example_candidate_pending_independent": "кандидат прикладу чекає незалежної перевірки",
+    "example_candidate_rejected": "кандидата прикладу відхилено",
+    "example_candidate_reopened": "кандидата прикладу змінено після перевірки",
 }
 CELL_REASONS = {
     "ulif_slot_omitted": "у ULIF немає цієї форми",
@@ -38,7 +41,10 @@ CELL_REASONS = {
     "ambiguous_homograph": "омографи з різним наголосом",
     "component_stress_unresolved": "наголос складника не підтверджено",
     "required_form_missing": "форму не засвідчено",
-    "plural_unattested_unverified": "множину не засвідчено",
+    "plural_unattested_unverified": "множину цієї лексеми не підтверджено",
+    "ulif_entry_unparsed": "стаття ULIF без таблиці форм",
+    "aspect_label_conflict": "вид у ULIF не збігається з ВЕСУМ",
+    "pos_label_conflict": "частина мови в ULIF не збігається",
     "vesum_impr_absent": "немає у ВЕСУМ і ULIF",
     "impr_ulif_only": "є лише в ULIF, немає у ВЕСУМ",
     "pluralia_tantum_unconfirmed": "не підтверджено як множинний іменник",
@@ -196,6 +202,8 @@ def render_card(card: dict[str, Any]) -> str:
         facts.append(("Дієвідміна", ", ".join(grammar["conjugation"])))
     if grammar.get("gender"):
         facts.append(("Рід", grammar["gender"]))
+    if grammar.get("number"):
+        facts.append(("Число", grammar["number"]))
     if grammar.get("animacy"):
         facts.append(("Істота / неістота", grammar["animacy"]))
     if grammar.get("pron_type"):
@@ -208,9 +216,7 @@ def render_card(card: dict[str, Any]) -> str:
     bound_partners = [p for p in card["aspect_partners"] if p["state"] == "bound"]
     if bound_partners:
         facts.append(("Видова пара", ", ".join(p["lemma"] for p in bound_partners)))
-    held_partners = [p for p in card["aspect_partners"] if p["state"] != "bound"]
-    if held_partners:
-        facts.append(("Можлива видова пара (не перевірено)", ", ".join(p["lemma"] for p in held_partners)))
+    # An unproven partner candidate (Anna-500 cross-check only) stays in the audit details.
     if grammar.get("reflexive"):
         facts.append(("Зворотна форма", grammar["reflexive"]["lemma"]))
     stress = " / ".join(r["reading"] for r in card["stress"]["readings"]) or card["headword"]
@@ -237,23 +243,18 @@ def render_card(card: dict[str, Any]) -> str:
     if senses:
         items = []
         for sense in senses:
-            gov = ", ".join(g["frame"] for g in sense["government"])
-            label = f"<em>{escape(' '.join(f'{lab}.' for lab in sense['labels']))}</em> " if sense["labels"] else ""
-            gov_text = f"<span class='wc-gov'>{escape(gov)}.</span> " if gov else ""
-            items.append(f"<li>{label}{gov_text}{escape(sense['definition'])}</li>")
+            # The qualifier is the dictionary's own text before the definition, printed verbatim.
+            qualifier = f"<em class='wc-gov'>{escape(sense['qualifier'])}</em> " if sense["qualifier"] else ""
+            items.append(f"<li>{qualifier}{escape(sense['definition'])}</li>")
         src = SOURCE_NAMES.get(card["identity"]["dictionary"]["source"], "")
         sense_html = f"<h3>Значення</h3><ol class='wc-senses'>{''.join(items)}</ol><p class='wc-credits'>Джерело: {escape(src)}</p>"
     else:
         sense_html = "<h3>Значення</h3><p class='wc-unresolved'>Значення не прив'язано до словникової статті.</p>"
     gov_html = ""
-    gov_items = [g for g in gov_all] + [g for s in senses for g in s["government"]]
-    if gov_items:
-        seen = []
-        for g in gov_items:
-            text = g["reading"] or g["frame"]
-            if text not in seen:
-                seen.append(text)
-        gov_html = f"<h3>Керування</h3><p>{escape('; '.join(seen))}</p>"
+    gov_rows = [escape(g["reading"] or g["frame"]) for g in gov_all]
+    gov_rows += [f"{sense['number']}: {escape(g['frame'])}" for sense in senses for g in sense["government"]]
+    if gov_rows:
+        gov_html = "<h3>Керування</h3><ul>" + "".join(f"<li>{row}</li>" for row in gov_rows) + "</ul>"
     if profile == "verb_paired":
         forms_html = render_verb(card["paradigm"])
     elif profile == "nominal":
@@ -264,15 +265,17 @@ def render_card(card: dict[str, Any]) -> str:
         cell = card["paradigm"]["cells"][0]
         forms_html = f"<p>{escape(card['paradigm']['label'])}: {render_cell(cell)[4:-5]}</p>"
     examples = ""
+    candidates = []
     for example in card["examples"]:
-        review = example["review"]["state"]
-        chip = "перевірено" if review == "approved" else "чекає незалежної перевірки"
-        examples += (
-            f"<h3>Приклад</h3><blockquote lang='uk'>{escape(example['text'])} "
-            f"<cite>({escape(example['attribution'])})</cite></blockquote>"
-            f"<p class='wc-credits'>{escape(SOURCE_NAMES.get(example['source'], ''))} · "
-            f"<span class='wc-status'>{chip}</span></p>"
-        )
+        quote = f"{escape(example['text'])} <cite>({escape(example['attribution'])})</cite>"
+        if example["review"]["state"] == "approved":
+            # Only an independently approved example reaches the learner card.
+            examples += (
+                f"<h3>Приклад</h3><blockquote lang='uk'>{quote}</blockquote>"
+                f"<p class='wc-credits'>{escape(SOURCE_NAMES.get(example['source'], ''))}</p>"
+            )
+        else:
+            candidates.append(f"<li>Кандидат прикладу, чекає незалежної перевірки: {quote}</li>")
     withheld = card.get("withheld") or []
     restrictions = card.get("restrictions") or []
     audit_rows = [
@@ -298,6 +301,7 @@ def render_card(card: dict[str, Any]) -> str:
         )
     for note in publication["notices"]:
         audit_rows.append(f"<li>{escape(REASONS.get(note, note))} <code>{escape(note)}</code></li>")
+    audit_rows += candidates
     audit = f"<details class='wc-audit'><summary>Джерела і перевірка</summary><ul>{''.join(audit_rows)}</ul></details>"
     return (
         f"<article class='wc-entry' id='{escape(card['word_id'])}' lang='uk'>"

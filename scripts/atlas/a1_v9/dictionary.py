@@ -56,12 +56,6 @@ GOV_TOKENS = CASE_WORDS | frozenset(
         "небудь",
     }
 )
-# Register and domain marks only; grammar abbreviations are not usage labels.
-LABEL = re.compile(
-    r"(?<![\w-])(розм|перен|заст|діал|книжн|спец|уроч|зневажл|жарт|ірон|фам|рідко|рідше|поет|"
-    r"вульг|лайл|пестл|зменш|збільш|анат|мед|бот|зоол|грам|муз|спорт|техн|театр|церк|юр|"
-    r"військ|іст|мист|фізіол|хім|фіз|мат|лінгв|фольк|образно)\."
-)
 FRAME_PREPS = (
     "на",
     "в",
@@ -171,7 +165,8 @@ def _definition_start(text: str, start: int, end: int) -> int:
 
 
 def _end_of_definition(text: str, start: int, end: int) -> int:
-    for match in re.finditer(r"[.;]?\s*(?://|\|\|)|\.(?=\s+[«–—*А-ЯІЇЄҐ(])|\.$", text[:end]):
+    # «і т. ін. (про рослини, тварин).» continues the definition: a parenthesis does not end it.
+    for match in re.finditer(r"[.;]?\s*(?://|\|\|)|\.(?=\s+[«–—*А-ЯІЇЄҐ])|\.$", text[:end]):
         if match.start() > start:
             return match.start() + (1 if text[match.start()] == "." else 0)
     return end
@@ -195,7 +190,7 @@ def government(text: str, start: int, end: int, locator_of) -> list[dict[str, An
             break
     if first is None:
         return out
-    stops = [m.start() for m in re.finditer(r"[.;](?=\s|$)", segment) if m.start() > first.start()]
+    stops = [m.start() for m in re.finditer(r"[.;,](?=\s|$)", segment) if m.start() > first.start()]
     for stop in sorted([*stops, len(segment)], reverse=True):
         frame = segment[first.start() : stop].rstrip(" ,.;")
         words = [w.lower() for w in WORD.findall(frame)]
@@ -258,13 +253,18 @@ def senses(source: dict[str, Any], part: dict[str, Any]) -> dict[str, Any]:
         definition_at = _definition_start(text, b_start, main_end)
         definition_end = _end_of_definition(text, definition_at, main_end)
         prefix = text[b_start:definition_at]
+        qualifier_start = b_start + len(prefix) - len(prefix.lstrip())
+        qualifier_end = b_start + len(prefix.rstrip())
         out.append(
             {
                 "sense_id": f"s{sense['number']}",
                 "number": sense["number"],
                 "definition": text[definition_at:definition_end].strip(),
                 "definition_locator": locator_of(definition_at, definition_end),
-                "labels": sorted({m.group(1).lower() for m in LABEL.finditer(prefix)} - CASE_WORDS),
+                # The exact source text between the sense number and the definition: usage
+                # labels, government and restrictions («ба́чиш (ба́чите, ба́чте), у знач. вставн. сл.»).
+                "qualifier": text[qualifier_start:qualifier_end],
+                "qualifier_locator": locator_of(qualifier_start, qualifier_end),
                 "government": government(text, b_start, definition_at, locator_of),
                 "singular_only": [locator_of(b_start + m.start(), b_start + m.end()) for m in SG_ONLY.finditer(prefix)],
                 "plural_only": [locator_of(b_start + m.start(), b_start + m.end()) for m in PL_ONLY.finditer(prefix)],

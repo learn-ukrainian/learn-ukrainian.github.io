@@ -30,8 +30,9 @@ digests).
 | §3.B/§3.C number | A plural column without VESUM plural forms prints `—` card-wide only when every included sense carries a `тільки/лише одн.` locator. Otherwise it is `unresolved:plural_unattested_unverified` and blocks with `noun_number_restriction_unreviewed`. `:ns` with ULIF `множинний іменник` gives `pluralia_tantum`. |
 | §4 identity | The card ID comes from the frozen selection. More than one clean VESUM entry for the lemma and POS is `held:meaning_form_link_unreviewed`. Two entries with opposite aspects form one biaspectual card. |
 | aspect partners | A partner is rendered only with a dictionary co-mention: a paired header (`… недок., … док.`) or a «Док. до X» reference. The partner must have one clean VESUM entry. A pair attested only by Anna-500 is `held:aspect_pair_unreviewed`. Anna-500 (frozen parse, §5.B) is a cross-check, never a source. |
-| §6 example | One attributed illustration from the bound dictionary sense, with its exact span. It stays `pending_independent` until `reviews.json` holds an APPROVE from outside the author family, bound to its value digest. Records keep the locators of the other illustrations, never their text. |
-| §7.8 certifier | Two cold compiles must be byte-identical and match the committed bytes. The certifier also checks: the toggle is off; there are no translations; synthesized cells have no VESUM id; every card ID is in the selection; no `—` without a proven reason; no card-wide plural `—` unless every sense is covered; blockers are re-derived from cells; no `ready` card has a blocker, a hold, an unreviewed example or a required unresolved stress; any ВТС row is reference with zero risk. |
+| senses | Each sense shows the dictionary's own text before the definition, verbatim (usage labels, government and restrictions such as «тільки одн.», «у знач. присудк. сл.» or «ба́чиш (ба́чите, ба́чте), у знач. вставн. сл.»), then the definition. Nothing is paraphrased. A sense that does not parse holds the card. |
+| §6 example | At most one candidate: the shortest unedited attributed illustration in the first sense. It must use a form of the lexeme, and every other word must be a VESUM form of a PULS A1/A2 lemma or a function word. Quotations with mixed script, editorial marks, dictionary annotations or verse breaks are rejected. A candidate reaches the learner card only after `reviews.json` holds an APPROVE from outside the author family, bound to its value digest. Until then it appears only in the audit details and never gates the forms. Records keep the locators of the other illustrations, never their text. |
+| §7.8 certifier | Two cold compiles must be byte-identical and match the committed bytes. The certifier also checks: the toggle is off; there are no translations; synthesized cells have no VESUM id; every card ID is in the selection; no `—` without a proven reason; no card-wide plural `—` unless every sense is covered; blockers are re-derived from cells; no `ready` card has a blocker, a hold, an empty sense or a required unresolved stress; every unreviewed example candidate is flagged; any ВТС row is reference with zero risk. |
 
 ## The two approval defects
 
@@ -50,3 +51,6 @@ digests).
 - Comparison strips are omitted (`comparison_forms_not_linked`). VESUM and ULIF do not link `:compb`
   lemmas to their comparative entries, and the design treats suppletive degrees as reviewed.
 - `views.a1.sense_id` stays `null` until a reviewed sense choice exists.
+- Learner-ready examples need the full-chunk example admission of design §6.A and an independent
+  review. Dictionary illustrations rarely pass the A1 vocabulary filter: one of the 29 pilot cards
+  has a candidate.
