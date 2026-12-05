@@ -174,7 +174,6 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlsplit
 
 import yaml
 from jsonschema import Draft202012Validator
@@ -183,6 +182,7 @@ from scripts.audit.check_no_internal_ids import DOCS_DIR, scan_text
 from scripts.build.fresh.path_guard import checked_existing_path
 from scripts.curriculum import pedagogy_config as config
 from scripts.curriculum.evidence import lesson_lock, lock, publication
+from scripts.curriculum.evidence import pack as pack_module
 from scripts.curriculum.evidence.sources import Sources
 from scripts.curriculum.evidence.word_records import printed
 from scripts.curriculum.learner_state.immersion import compute_lesson_immersion_band
@@ -309,25 +309,17 @@ def derive_record_kind(ref: str | None, tab: str | None = None) -> str:
     raise AssemblerError("unknown_record_prefix", f"unknown record prefix in identifier {ref!r}", layer="engine")
 
 
-# A recorded word model committed to the site as a whole audio clip plays inline; any other V- record,
-# including every external URL and every segment, stays a link (#13687). The lesson layout's CSP
-# allows media only from the site's own origin (media-src 'self').
-_AUDIO_PATH_RE = re.compile(r"\.(?:mp3|ogg|oga|opus|wav|m4a)\Z", re.IGNORECASE)
 _IMAGE_PUBLIC_PREFIX = "site/public/"
 
 
 def is_audio_url(url: str) -> bool:
-    """True when a V- record's URL is a same-origin site path to a whole audio clip the page can play."""
-    parts = urlsplit(url)
-    return (
-        not parts.scheme
-        and not parts.netloc
-        and parts.path.startswith("/")
-        and not parts.path.startswith("//")
-        and not parts.query
-        and not parts.fragment
-        and bool(_AUDIO_PATH_RE.search(parts.path))
-    )
+    """True when a V- record's URL is a same-origin whole audio clip the page plays inline (#13687).
+
+    Every other V- record, including every external URL and every segment, stays a link; the
+    lesson layout's CSP allows media only from the site's own origin (media-src 'self'). The rule
+    is the pack builder's, so build, verification and rendering agree.
+    """
+    return pack_module.site_audio_file(url) is not None
 
 
 def _jsx_text(value: str) -> str:

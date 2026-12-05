@@ -9,12 +9,14 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import subprocess
 import sys
 from collections.abc import Callable, Iterable
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import yaml
 from jsonschema import Draft202012Validator
@@ -445,7 +447,10 @@ def build_pack(
         raw_videos = request_raw.get("videos", [])
         for idx, v in enumerate(raw_videos, 1):
             checked = None
-            if not offline:
+            # A same-origin audio clip is a committed file, not a web link: check the file (#13687).
+            if (site_file := site_audio_file(v["url"])) is not None:
+                check_site_audio_file(site_file, v["id"], repo_root=repo_root)
+            elif not offline:
                 checked = sources_instance.check_url(v["url"], timeout=10.0)
             videos_out.append(
                 {
@@ -635,6 +640,39 @@ PACK_RECORD_LISTS = (
     "standard",
     "unsupported",
 )
+
+
+_SITE_AUDIO_RE = re.compile(r"\.(?:mp3|ogg|oga|opus|wav|m4a)\Z", re.IGNORECASE)
+
+
+def site_audio_file(url: str) -> str | None:
+    """The committed ``site/public/`` file a same-origin whole-clip audio URL serves, or None (#13687).
+
+    Only such a ``V-`` record plays inline: the lesson page's CSP allows media from its own origin
+    alone. The URL is a ``/``-rooted path to an audio file with no scheme, host, query, fragment
+    (segment), backslash, percent-escape or empty/dot path segment; any other URL is an external link.
+    """
+    parts = urlsplit(url)
+    path = parts.path
+    if parts.scheme or parts.netloc or parts.query or parts.fragment or "\\" in url or "%" in url:
+        return None
+    if not path.startswith("/") or not _SITE_AUDIO_RE.search(path):
+        return None
+    if any(segment in ("", ".", "..") for segment in path.split("/")[1:]):
+        return None
+    return "site/public" + path
+
+
+def check_site_audio_file(site_file: str, rid: str, *, repo_root: Path | None = None) -> None:
+    """Raise ValueError ``source_unavailable`` unless the committed audio file exists in the repository."""
+    try:
+        root = (repo_root or REPO_ROOT).resolve()
+        path = (root / site_file).resolve()
+        present = path.is_relative_to(root / "site" / "public") and path.is_file()
+    except OSError as exc:
+        raise ValueError(f"{codes.SOURCE_UNAVAILABLE}: video {rid} audio file {site_file!r} unreadable: {exc}") from exc
+    if not present:
+        raise ValueError(f"{codes.SOURCE_UNAVAILABLE}: video {rid} audio file {site_file!r} not found")
 
 
 def image_file_digest(image: dict[str, Any], *, repo_root: Path | None = None) -> str:
