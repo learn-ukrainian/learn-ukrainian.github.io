@@ -1,0 +1,110 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-17-c1-04b"
+  attempt_id: "a1-17-c1-04b"
+  manifest_sha256: "6211857368216d81444a56f03f8d05ba99f43aa16376dedc5cc0830e15ddb3c5"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "722ca95b1cd71330c37b9bf512b09f61f2a0623ccea24f374c67cf6ea46d61dd"
+checks:
+  closing_shape: clean
+  # The separate recap combines a choice of two roles in a photo, written captions and an oral exchange.
+  # search_text T-303, 1-klas-bukvar-zaharijchuk-2025-2_s0099 rr-41bb9af71b40b43a0cd2 and
+  # T-312, 2-klas-ukrmova-bolshakova-2019-1_s0092 rr-e6fcecc37e083147e05d ground the parent models.
+  title_describes_job: clean
+  # The title names the family theme, and the subtitle describes the caption and literacy work.
+  # verify_words W-205 rr-99da6346eb2b02153c0c; query_sum20 W-205 mirror headword rr-7aecc16474f1dadd6c35.
+  title_quantities: clean
+  # The subtitle's five letters agree with the scope sidecar and the staged acquisitions in lessons 1 and 3.
+  quoted_forms: clean
+  # verify_words rr-99da6346eb2b02153c0c found all 42 queried forms; inspect_words rr-d6bd1bc061cdfd733c60 checked markers.
+  # For the planned stress rehearsal, verify_stress W-206 rr-77cc5f736ca45138d11e and W-234 rr-2cc43dcae78608c15375.
+  # check_russian_shadow W-205 rr-e491d98574632618233e; check_text batch shadow scan rr-a567af889f120284d5d7.
+  sequencing: clean
+  # The teach steps precede the relevant practice, and the plan keeps possessives and possession as whole chunks.
+  # search_text T-302 5-klas-ukrmova-zabolotnyi-2023_s0063 rr-403e919289668f130aed and
+  # T-305 5-klas-ukrmova-avramenko-2022_s0078 rr-689281dd58c65acef255 ground the literacy progression.
+  sizing: clean
+  # Lesson 3 combines contrast, stress and profile work around the same labels. Lesson 4 gives possession
+  # its own supported sentence practice and a separate listening task. Each has a distinct learner job.
+  inventory: [F-03]
+  # query_cefr_level PULS W-205 rr-0101be8cab94d71ee427, W-234 rr-b32ec01a9c12f263e989,
+  # W-235 rr-ea1c5bef3d46e942ce76 and W-247 rr-f5b6683644b49f045f91 returned A2. Arc r6 assigns them here,
+  # and the plan uses them as supported family labels. The GRAC frequency cache had no result for W-247 (rr-87ceb30c798df170b7a8).
+  activities: [F-01]
+  # The activity report shows match-up, quiz and group-sort across the workbooks. Quizzes progress
+  # from counting sounds to choosing labels, repairing apostrophe placement and interpreting whole captions.
+  # T-307 5-klas-ukrmova-avramenko-2022_s0133 rr-441062d088416dfa2315 grounds the repair model.
+  # The recap requires contextual selection and recombination of the taught whole captions and possession opening.
+  evidence_fit: [F-02, F-04]
+  standard_and_ulp: clean
+  # Lessons 1–3 cover the position's alphabet, apostrophe, voicing and prosody duties.
+  # query_pravopys §7 rr-054945c3202e68225225 and search_text T-305 rr-689281dd58c65acef255 support the phonetics.
+  # search_text T-306 ulp-1-00-lesson-notes_l0007_w008 rr-090d4b17102471ad831e supports early whole family chunks.
+  # search_resources ULP 1-06 record 375 rr-481cdd25c03411e1aeb3 and search_text ulp-1-00-lesson-notes_l0006_w002
+  # rr-c1d0135a6aeb7ebad083 confirm the early first-person possession precedent.
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - {lesson: 2, activity: a1, quote: "Match the English spouse cues to their two adult photos and rehearse the oral models."}
+    dimension: activity
+    severity: MAJOR
+    claim: >-
+      The only spouse-label exercise asks the learner to match English to pictures. Rehearsal gives
+      pronunciation practice, while the match can be solved without understanding either Ukrainian
+      recording. Make V-307 or V-310 the cue for choosing a spouse profile, following the audio-to-meaning
+      operation in lesson 4. For W-240, search_slovnyk_me (ВТС, дружина, sense 1) returns
+      «Одружена жінка стосовно до свого чоловіка.»
+    evidence: {receipt: "rr-c1a247ef5759660ad9fc"}
+  - id: F-02
+    status: active
+    locations:
+      - {lesson: 1, activity: a1, quote: "Follow a worked photo card with two speakers."}
+      - {lesson: 2, activity: a2, quote: "Select a label matching a person or group on a fictional family card."}
+      - {lesson: 3, activity: a2, quote: "contrast the dog and cat in the same picture."}
+      - {lesson: 4, activity: a1, quote: "Say and copy a version for the pictured cat or dog"}
+      - {lesson: 5, step: s1, quote: "Use the supplied cards if you prefer to keep your circle private."}
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      The photo and picture cues carry the meaning in the exercises and provide the recap's privacy-preserving
+      route. The pinned pack supplies no credited I-records for these cues as required by R-36.
+      The scoped search_resources query for fictional family photo cards returned «No catalogue resources found.»
+      The pack builder owns sourcing and binding the picture set.
+    unsupported_by_source:
+      searches:
+        - {receipt: "rr-a765f61e9ae53736aa6d", outcome: no_hits}
+        - {receipt: "rr-96c809beb45aa9daaed4", outcome: hits_but_no_support}
+  - id: F-03
+    status: active
+    locations: []
+    scope: {lesson: 2, step: s1}
+    dimension: evidence_gap
+    severity: MAJOR
+    claim: >-
+      Arc r6(a) assigns W-313 and W-314 to position 4. The plan leaves both out and records the
+      unresolved stress in its changelog. query_sum20 (newsum mirror, коханий, sense 2) gives both
+      nominal readings. The exact nominative noun queries through verify_stress still returned
+      pending (rr-1def3a872640221a739b and rr-9db762cfe5e8b659ede2). The pack builder owns resolving
+      the nominal stress bindings before the two assigned labels enter the plan.
+    expected: "у знач. ім. коха́ний, ного, ч.; коха́на, ної, ж. Той (та), кого кохають."
+    evidence: {receipt: "rr-84763040b3158da634de"}
+  - id: F-04
+    status: active
+    locations:
+      - {lesson: 2, step: s1, quote: "Draw the joined diagram as partly softened, not fully soft."}
+    dimension: evidence_gap
+    severity: MAJOR
+    claim: >-
+      T-301 and T-307 furnish the joined and split examples. The joined diagram also needs a source
+      for the degree of softening of the labial in this exact word. The pack builder can bind
+      search_text 5-klas-ukrmova-zabolotnyi-2023_s0057, which models the partially softened sound
+      explicitly as «пюре [п’уре].»
+    expected: "пюре [п’уре]."
+    evidence: {receipt: "rr-403e919289668f130aed"}
