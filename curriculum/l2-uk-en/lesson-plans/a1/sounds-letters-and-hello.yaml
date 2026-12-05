@@ -3,7 +3,7 @@ module: sounds-letters-and-hello
 level: a1
 sequence: 2
 slug: sounds-letters-and-hello
-version: '38.0'
+version: '39.0'
 title: Ukrainian sounds and first greetings
 subtitle: Useful spoken greetings, staged sound-letter links, stress and speech melody
 focus: Adult first encounters with English support, an alphabet overview, twelve acquired letters, greetings
@@ -104,6 +104,11 @@ changelog:
   ''short text role scenes''; (4) F-03 (clarity): L2 a3 focus replaced ''by who is talking'' with ''by who
   is speaking and who is addressed''; (5) Rule 6 audit: audited all learner-facing plan prose (0 filler sentences
   found) and added explicit no-filler concrete-teaching directive to L1-L6 rationale for the writer.'
+- '39.0 (2026-12-05): Apply Contract 1 pass 2 F-01 MAJOR (a1-19-p2-c1-02) and companion R3 FAIL (a1-19-p2-c1-r1r6)
+  under turn-a1-19 GO (2026-12-05T22:59Z): single-field edit to L6 s1.task.instruction_en moving the reading-and-copying
+  study-card instruction to apply to both audio and no-audio routes, and removing English cue-card turn selection
+  from the no-audio fallback so only Ukrainian print portions run without playback while spoken turns wait for
+  recordings.'
 arc_ref:
   level: a1
   position: 2
@@ -1598,15 +1603,16 @@ lessons:
       context_en: Choose a familiar peer or an unfamiliar receptionist. Pick morning, daytime or evening. They
         ask how you are, then offer you a seat. You feel fine. Decide whether to accept the seat.
       instruction_en: 'Greet the person, say you are fine, accept or decline the seat, give thanks and say
-        goodbye. The full spoken exchange requires audio playback: replay each dedicated phrase recording—including
-        the whole-word recording for «ні» when declining—before speaking and checking your turns. Without playback,
-        treat the encounter as an unscored text-only rehearsal: choose the fitting turns using the English
-        cue cards, use the printed whole-word «ні» model from lesson 3 for a decline, and complete the Ukrainian
-        print task by reading and copying the familiar peer greeting onto a study card while its model is visible;
-        return to the recordings to complete and check the spoken turns. The status reply stays by ear. Use
-        the stress-marked familiar greeting if you choose it for your peer. With a receptionist, use the time-appropriate
-        greeting and formal farewell from lesson 5. Check the worked exchange for your situation. Compare every
-        copied letter of the peer greeting with the visible model.'
+        goodbye. Complete the Ukrainian print task by reading and copying the familiar peer greeting onto a
+        study card while its model is visible, then compare every copied letter with the visible model. The
+        full spoken exchange requires audio playback: replay each dedicated phrase recording—including the
+        whole-word recording for «ні» when declining—before speaking and checking your Ukrainian turns. If
+        playback is temporarily unavailable, complete the Ukrainian print portions—read the printed whole-word
+        «ні» model from lesson 3 for a decline and complete the copied greeting study card—and return to the
+        recordings to complete and check the spoken Ukrainian turns. The status reply stays by ear. Use the
+        stress-marked familiar greeting if you choose it for your peer. With a receptionist, use the
+        time-appropriate greeting and formal farewell from lesson 5. Check the worked exchange for your
+        situation.'
       response_mode: spoken
       success_criteria_en:
       - The opening and farewell fit the relationship and the chosen time.
