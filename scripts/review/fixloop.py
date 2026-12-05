@@ -108,6 +108,9 @@ RECORD_LAYER = {
     "note": PACK,
     "video": PACK,
     "resource": PACK,
+    "image": PACK,
+    "inventory_letter": PLAN,
+    "teach_content": PLAN,
 }
 
 # Terminal transitions: every path ends at the operator.
