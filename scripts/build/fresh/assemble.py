@@ -2703,9 +2703,13 @@ def apply_stress_to_activities(
         for item_idx, item in enumerate(act.get("items", [])):
             if not isinstance(item, dict):
                 continue
+            # The stress on the target would reveal the key in these questions.
+            stress_question = item.get("kind") == "feature" and item.get("options_from") in ("beats", "syllable-numbers")
             for prompt_key in ("prompt", "sentence", "question", "cue", "statement"):
                 if prompt_key in item and isinstance(item[prompt_key], str):
-                    item[prompt_key] = format_act_text(act_id, item_idx, "prompt", item[prompt_key])
+                    item[prompt_key] = format_act_text(
+                        act_id, item_idx, "prompt", item[prompt_key], record_print=stress_question
+                    )
             draft_item = draft_items[item_idx] if item_idx < len(draft_items) else {}
             key_answer = string_key_answer(act_type, draft_item) if isinstance(draft_item, dict) else None
             for ans_key in ("answer", "correction", "correct", "target", "is_true", "isTrue"):

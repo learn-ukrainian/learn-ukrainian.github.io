@@ -1,7 +1,7 @@
 placement_table_schema: 1
 source_doc:
   path: docs/best-practices/activity-pedagogy.md
-  sha256: 8cb7d1413aae998c9250bd7dc93fe2519db929328f48032616f4490175627c21
+  sha256: fe92f5423e5c474b5c7b5c53729f7bceafa3fd3ee5b18301a2ea416cdd9bc189
 schema_paths:
   a1: schemas/activities-a1.schema.json
   a2: schemas/activities-a2.schema.json

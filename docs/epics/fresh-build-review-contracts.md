@@ -95,8 +95,11 @@ The owner approved A1 activity contract revision 2 for #8397 on 2026-12-05 at 15
 Contract 1 receives the provisional plan validator's record checks for each
 `item_kinds` declaration. It judges whether the admitted items serve the teaching
 purpose. Historical `a1_choice_undeclared` results mean the old review did not
-establish representability. In Contract 2, review the rendered question and feedback
-against the plan's bindings and the provenance of each `record_derived` option.
+establish representability. A receipt-proven promotion can retain the exact
+pre-revision schema, placement table and A1 decisions pins across this revision.
+New reviews bind to the current inputs. In Contract 2, review the rendered question
+and feedback against the plan's bindings and the provenance of each `record_derived`
+option. Beat and syllable-position questions display the target without a stress mark.
 For a teach-hosted English item, confirm that the named step teaches the recorded fact
 before the learner reaches the choice.
 

@@ -260,7 +260,12 @@ def _record_choice_world(tmp_path: Path) -> tuple[dict, dict, dict]:
 
 
 def _exercise_record_choice(tmp_path, typ, declaration, expected, key, mutate, reason):
-    from scripts.build.fresh.assemble import check_5_assembly, component_props_from_jsx
+    from scripts.build.fresh.assemble import (
+        apply_stress,
+        apply_stress_to_activities,
+        check_5_assembly,
+        component_props_from_jsx,
+    )
     from scripts.build.fresh.draft_schema import validate_draft
     from scripts.build.fresh.record_choices import materialize_activities
     from scripts.yaml_activities import ActivityParser
@@ -306,12 +311,29 @@ def _exercise_record_choice(tmp_path, typ, declaration, expected, key, mutate, r
     rows, resolved = materialize_activities(draft, lesson, pack, words, repo_root=tmp_path)
     choice = resolved["a1", 0]
     assert ([option.text for option in choice.options], choice.key) == (expected, key)
+    if declaration["options_from"] in ("beats", "syllable-numbers"):
+        expanded = assembled.artifacts["expanded_doc"]
+        form = words["words"][0]["forms"][0]
+        index, cue = next(
+            (i, unit) for i, unit in enumerate(expanded["units"])
+            if unit["role"] == "item_prompt" and unit["text"].endswith(form["form"])
+        )
+        selected = {"stressed": form["stressed"]}
+        stressed = apply_stress(expanded, {"tokens": [{
+            "unit_index": index, "offset": cue["text"].rindex(form["form"]),
+            "token": form["form"], "selected": selected,
+        }]})
+        assert stressed["units"][index]["text"].endswith(form["stressed"])
+        rows, pieces = apply_stress_to_activities(rows, stressed, str, activity_types={"a1": typ})
+        assert pieces[index] == f"Choose the match. {form['form']}"
     parser = ActivityParser()
     props = component_props_from_jsx(parser.to_mdx([parser._parse_activity({**rows[0], "type": typ})]))
     if typ == "quiz":
         assert props["questions"][0]["options"] == [{"text": text, "correct": i == key} for i, text in enumerate(expected)]
         if any(option.media for option in choice.options):
             assert props["questions"][0]["option_media"] == [option.media for option in choice.options]
+        if declaration["options_from"] in ("beats", "syllable-numbers"):
+            assert props["questions"][0]["question"] == f"Choose the match. {form['form']}"
     elif typ == "image-to-letter":
         assert props["items"][0]["answer"] == expected[key]
         assert props["items"][0]["cue_image"]["src"] == "/choice-1.svg"
