@@ -127,6 +127,7 @@ def source_attribution(record: dict, registry: dict | None = None, *, repo_root:
 
     Metadata is registry-owned. This formats a citation, never grants quote rights.
     Grade ranges keep two positive integer endpoints rather than a string grade.
+    The pack's page is a PDF page index. A two-page spread cites both printed pages.
     """
     _owned_entry(record, repo_root=repo_root)
     entries = load_registry(repo_root=repo_root) if registry is None else registry
@@ -153,8 +154,18 @@ def source_attribution(record: dict, registry: dict | None = None, *, repo_root:
         ):
             raise ValueError("unconfirmed bibliography")
         grade, year, page = entry.get("grade"), entry.get("year"), source.get("page")
-        if any(type(value) is not int or value < 1 for value in (grade, year, page)):
+        if type(page) is not int or page < 1 or any(type(value) is not int or value < 1 for value in (grade, year)):
             raise ValueError("invalid grade, year or page")
+        offset = entry.get("printed_page_offset", 0)
+        pages_per_pdf_page = entry.get("printed_pages_per_pdf_page", 1)
+        if type(offset) is not int or type(pages_per_pdf_page) is not int or pages_per_pdf_page not in (1, 2):
+            raise ValueError("invalid printed page mapping")
+        printed_page = pages_per_pdf_page * page - offset
+        if printed_page < 1:
+            raise ValueError("no positive printed page for this PDF page")
+        page_label = str(printed_page)
+        if pages_per_pdf_page == 2:
+            page_label = f"{printed_page}–{printed_page + 1}"
         grade_end, part = entry.get("grade_end"), entry.get("part")
         if grade_end is not None and (type(grade_end) is not int or grade_end < grade):
             raise ValueError("invalid grade range")
@@ -162,7 +173,7 @@ def source_attribution(record: dict, registry: dict | None = None, *, repo_root:
             raise ValueError("invalid part")
         grades = f"{grade}–{grade_end}" if grade_end is not None else str(grade)
         part_label = f", ч. {part}" if part is not None else ""
-        return f"{author}, «{title}», {grades} клас{part_label}, {year}, с. {page}"
+        return f"{author}, «{title}», {grades} клас{part_label}, {year}, с. {page_label}"
     except (TypeError, ValueError, AttributeError) as exc:
         raise ValueError(f"{codes.PUBLICATION_ATTRIBUTION}: {record.get('id')} incomplete source attribution") from exc
 

@@ -52,13 +52,22 @@ def test_policy_denominator_and_private_denials():
 
 def test_attribution_and_exact_character_boundary():
     attribution = publication.quote_attribution(record(quote="x" * 800))
-    assert attribution == "Захарійчук, «Українська мова. Буквар», 1 клас, ч. 1, 2025, с. 39"
+    assert attribution == "Захарійчук, «Українська мова. Буквар», 1 клас, ч. 1, 2025, с. 37"
     with pytest.raises(ValueError, match=r"^publication_limit:"):
         publication.quote_attribution(record(quote="x" * 801))
     # Unicode characters, not UTF-8 bytes; whitespace is counted, never stripped.
     assert publication.quote_attribution(record(quote="é" * 800)) == attribution
     with pytest.raises(ValueError, match=r"^publication_limit:"):
         publication.quote_attribution(record(quote="é" * 800 + " "))
+
+
+def test_pdf_page_index_is_not_printed_as_the_book_page():
+    rec = record(file="5-klas-ukrmova-zabolotnyi-2023", page=86)
+
+    assert publication.quote_attribution(rec) == "Заболотний, «Українська мова», 5 клас, 2022, с. 83"
+    assert rec["source"]["page"] == 86
+    spread = record(file="3-klas-informatyka-morze-2025", page=30)
+    assert publication.quote_attribution(spread).endswith(", с. 50–51")
 
 
 @pytest.mark.parametrize(
@@ -68,19 +77,19 @@ def test_attribution_and_exact_character_boundary():
             "5-klas-ukrmova-zabolotnyi-2023",
             2022,
             "s0003",
-            "Заболотний, «Українська мова», 5 клас, 2022, с. 12",
+            "Заболотний, «Українська мова», 5 клас, 2022, с. 9",
         ),
         (
             "7-klas-tekhnolohiyi-bilenko-2024",
             2023,
             "s0001",
-            "Біленко, «Технології», 7 клас, 2023, с. 12",
+            "Біленко, «Технології», 7 клас, 2023, с. 11",
         ),
         (
             "9-klas-zarubizhna-literatura-kovbasenko-2026",
             2025,
             "s0000",
-            "Ковбасенко, «Зарубіжна література», 9 клас, 2025, с. 12",
+            "Ковбасенко, «Зарубіжна література», 9 клас, 2025, с. 11",
         ),
     ],
 )
@@ -213,11 +222,15 @@ def test_every_allowed_source_has_confirmed_human_bibliography():
     for key, entry in publication.load_registry().items():
         if not entry["publish"]["allowed"] or key in EXCERPT:
             continue
-        citation = publication.quote_attribution(record(file=key))
+        pdf_page = 39
+        width = entry.get("printed_pages_per_pdf_page", 1)
+        first_page = pdf_page * width - entry.get("printed_page_offset", 0)
+        page_label = str(first_page) if width == 1 else f"{first_page}–{first_page + 1}"
+        citation = publication.quote_attribution(record(file=key, page=pdf_page))
         assert key not in citation
         assert not re.search(r"[A-Za-z]", citation)
         assert f"«{entry['title']}»" in citation
-        assert ", с. 39" in citation
+        assert citation.endswith(f", с. {page_label}")
         assert entry["title_provenance"].get("heading") or entry["title_provenance"].get("title_text")
         if re.search(r"-20\d\d-[12]$", key):
             assert entry["part"] in (1, 2)
@@ -240,7 +253,7 @@ def test_grade_ranges_and_parts_are_recorded_data():
     key = "10-11-klas-mystectvo-nazarenko-2018"
     assert entries[key]["grade"] == 10
     assert entries[key]["grade_end"] == 11
-    assert publication.quote_attribution(record(file=key, page=12)) == "Назаренко, «Мистецтво», 10–11 клас, 2018, с. 12"
+    assert publication.quote_attribution(record(file=key, page=12)) == "Назаренко, «Мистецтво», 10–11 клас, 2018, с. 11"
     entries[BOOK]["part"] = 7
     assert "ч. 7" in publication.quote_attribution(record(), entries)
 
