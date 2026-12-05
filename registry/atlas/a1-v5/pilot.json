@@ -1,0 +1,37 @@
+{
+ "schema": "a1-v5-pilot.v1",
+ "design_sha256": "9a610f38da2800d62a36bfdeacdd0fedca4d56d153f5c39907216cff72220041",
+ "demo_sha256": "ee26d096e36450deac9622b2b066c0da0f3927fa950e8b17a2ff8a70ad478ee2",
+ "selection": {
+  "path": "registry/atlas/a1/selection.json",
+  "sha256": "36792abc3396ffd02ef484a898b293454f52c9fcb74f3c376815da7a77c4ceac"
+ },
+ "inventory": {
+  "path": "registry/atlas/a1-v1-inventory.json",
+  "sha256": "4cbcb769f0e8379d43a2cd86e48ef353e2328e0b5a895b410f540547cc409a59"
+ },
+ "sources_generation": "sources.20261202T222103Z-f08e0c616bf2",
+ "vesum_build_sha256": "4bf9f54fa803c64313c9bfadfe37e71585a6548d380b674614d9a396d65b7632",
+ "items": [
+  "W-002",
+  "W-003",
+  "W-009",
+  "W-010",
+  "W-018",
+  "W-021",
+  "W-050",
+  "W-055",
+  "W-075",
+  "W-081",
+  "W-085",
+  "W-099",
+  "W-113",
+  "W-161",
+  "W-164",
+  "W-167",
+  "W-203",
+  "W-279",
+  "W-286",
+  "W-287"
+ ]
+}
