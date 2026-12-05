@@ -64,6 +64,10 @@ def check_record(record: dict[str, Any], selection: dict[str, str], readers: Any
             reason = state.split(":", 1)[1]
             require(reason in PROVEN_ABSENCES, f"unproven_absence:{card}:{cell['slot']}:{reason}")
             require(not cell["forms"], f"absent_cell_with_forms:{card}")
+            if reason == "pronoun_no_nominative":
+                column = cell["slot"].split(":")[0]
+                nominative = next((c for c in all_cells if c["slot"] == f"{column}:v_naz"), None)
+                require(nominative is not None and not nominative["forms"], f"pronoun_dash_beside_nominative:{card}")
             if reason == "singularia_tantum":
                 senses = {s["sense_id"] for s in record["senses"]}
                 covered = {
@@ -83,6 +87,7 @@ def check_record(record: dict[str, Any], selection: dict[str, str], readers: Any
                 )
         for example in record["examples"]:
             require(example["review"]["state"] == "approved", f"ready_with_unreviewed_example:{card}")
+        require(record["senses"] and all(s["definition"] for s in record["senses"]), f"ready_with_empty_sense:{card}")
     dictionary = record["identity"]["dictionary"]
     if dictionary.get("source") == "slovnyk_me_entries":
         row = readers.sources.execute(

@@ -102,7 +102,8 @@ class StressContext:
             }
         reason = result["reason"]
         if reason == "no_dictionary_reading":
-            reason = "ulif_slot_omitted" if self.binding.get("state") == "bound" else "ulif_entry_missing"
+            state = self.binding.get("state") or "unresolved:ulif_entry_missing"
+            reason = "ulif_slot_omitted" if state == "bound" else state.removeprefix("unresolved:")
         return {"state": "unresolved:" + reason, "readings": []}
 
 
@@ -534,10 +535,13 @@ def nominal_table(forms: list[dict[str, Any]], stored: str, teaching: str, stres
             obligation = "optional" if case == "v_kly" else "required"
             absent = (
                 "pronoun_no_nominative"
+                # Only a pronoun with no nominative at all (себе) lacks both v_naz and
+                # v_kly by proof; a missing vocative beside a nominative is an omission.
                 if (
                     teaching == "pron"
                     and case in ("v_naz", "v_kly")
                     and not raw
+                    and not cells.get(("v_naz", column))
                     and any(cells.get((c, column)) for c, _ in CASES[1:6])
                 )
                 else None

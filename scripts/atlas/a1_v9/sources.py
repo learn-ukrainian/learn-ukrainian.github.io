@@ -182,8 +182,15 @@ class SourceReaders:
         result = verify_stress(form, tags=tags, lemma=lemma)
         matches = result.get("matches") or []
         if result["status"] == "ambiguous":
-            entries = {tuple(sorted({e["entry_id"] for e in m.get("evidence") or []})) for m in matches}
-            if len(entries) != 1:
+            # Ambiguous stays unresolved unless every reading comes from one ULIF entry and no
+            # compatible VESUM analysis is left uncovered.
+            entries = {tuple(sorted({e.get("entry_id") for e in m.get("evidence") or []})) for m in matches}
+            if (
+                result.get("uncovered_vesum_analyses")
+                or any(m["source"] != "ulif" for m in matches)
+                or len(entries) != 1
+                or not all(next(iter(entries)))
+            ):
                 return {"state": "unresolved", "reason": "ambiguous_homograph", "readings": []}
         elif result["status"] != "ok" or not matches:
             return {"state": "unresolved", "reason": "no_dictionary_reading", "readings": []}
@@ -191,9 +198,10 @@ class SourceReaders:
             return {"state": "unresolved", "reason": "trie_only", "readings": []}
         readings: list[dict[str, Any]] = []
         for match in matches:
-            evidence = [f"ulif_forms:{e['id']}" for e in match.get("evidence") or []]
             if match["source"] == "override":
                 evidence = ["stress_overrides"]
+            else:
+                evidence = [f"ulif_forms:{e['id']}" for e in match.get("evidence") or []]
             for reading in single_mark_readings(match["stressed_form"]):
                 if reading not in [r["reading"] for r in readings]:
                     readings.append({"reading": reading, "evidence": evidence})

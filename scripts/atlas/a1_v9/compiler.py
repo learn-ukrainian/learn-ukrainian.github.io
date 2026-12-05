@@ -29,7 +29,7 @@ from .paradigm import (
     verb_column,
     verb_derivatives,
 )
-from .sources import Refusal, SourceReaders, digest, require
+from .sources import ACUTE, Refusal, SourceReaders, digest, require
 
 ROOT = Path(__file__).resolve().parents[3]
 REGISTRY = "registry/atlas/a1-v9"
@@ -123,6 +123,11 @@ def ulif_binding(readers: SourceReaders, lemma: str, teaching: str, aspect: str 
     if not entries:
         return {"state": "unresolved:ulif_entry_missing", "candidates": []}
     by_pos = [e for e in entries if e["label"].startswith(ULIF_POS[teaching])]
+    if not by_pos:
+        return {
+            "state": "unresolved:pos_label_conflict",
+            "candidates": [[e["id"], e["headword"], e["label"]] for e in entries],
+        }
     if teaching == "verb":
         matching = [e for e in by_pos if aspect in _aspect_label(e["label"])]
         if not matching:
@@ -157,6 +162,12 @@ def ulif_binding(readers: SourceReaders, lemma: str, teaching: str, aspect: str 
 # ---------------------------------------------------------------------- dictionary
 
 
+def _pos_fits(teaching: str, printed: set[str | None]) -> bool:
+    """A partition fits when it prints no grammar label, or one label is this lexeme's POS."""
+    labels = printed - {None}
+    return not labels or teaching in labels or (teaching == "pron" and "adj" in labels)
+
+
 def choose_partition(
     readers: SourceReaders, lemma: str, teaching: str, head_readings: list[str]
 ) -> tuple[dict[str, Any] | None, dict[str, Any] | None, str | None]:
@@ -170,16 +181,13 @@ def choose_partition(
             if not parts:
                 reason = "dictionary_partition_unresolved"
                 continue
-            fitting = [
-                p for p in parts if p.get("pos") in (teaching, None) or (teaching == "pron" and p.get("pos") == "adj")
-            ]
-            if len(fitting) > 1:
-                stressed = [p for p in fitting if p.get("head") in head_readings]
-                fitting = stressed if len(stressed) == 1 else fitting
+            fitting = [p for p in parts if _pos_fits(teaching, dic.partition_pos(source, p))]
+            if head_readings:
+                # A partition printing a stressed head must print this lexeme's stress: a
+                # stress-distinct homonym (за́мок / замо́к) is never bound by spelling alone.
+                fitting = [p for p in fitting if ACUTE not in (p.get("head") or "") or p["head"] in head_readings]
             if len(fitting) == 1:
                 return source, fitting[0], None
-            if not fitting and len(parts) == 1:
-                return source, parts[0], None
             reason = "dictionary_homonym_unbound" if fitting else "dictionary_pos_mismatch"
         if reason:
             return None, None, reason
@@ -450,7 +458,14 @@ def compile_card(
     aspect = verb_aspect(cite["tags"]) if teaching == "verb" else None
     if teaching == "verb":
         aspects = {verb_aspect(citation(readers.entry_forms(e), lemma)["tags"]): e for e in entries}
-        if len(entries) == 2 and set(aspects) == {"imperf", "perf"}:
+        biaspectual_ulif = [
+            e
+            for e in readers.ulif_entries(lemma)
+            if e["label"].startswith("дієслово") and _aspect_label(e["label"]) == {"imperf", "perf"}
+        ]
+        # One card only for a true biaspectual verb: ULIF prints one «недок. і док.» entry.
+        # Same-spelling stress-distinct pairs (виклика́ти | ви́кликати) stay two lexemes.
+        if len(entries) == 2 and set(aspects) == {"imperf", "perf"} and len(biaspectual_ulif) == 1:
             grammar["aspect"] = "biaspectual"
             grammar["aspect_label"] = "двовидове дієслово"
             own_entries = sorted(entries)
@@ -469,6 +484,9 @@ def compile_card(
     block = dictionary_block(readers, lemma, teaching, head_readings)
     if block["state"] != "bound":
         holds.append("held:" + block["state"].removeprefix("unresolved:"))
+    elif any(not sense["definition"] for sense in block["senses"]):
+        # A sense whose definition did not parse is never shown blank: the card is held.
+        holds.append("held:dictionary_sense_unparsed")
     paradigm: dict[str, Any]
     restrictions: list[dict[str, Any]] = []
     partners: list[dict[str, Any]] = []

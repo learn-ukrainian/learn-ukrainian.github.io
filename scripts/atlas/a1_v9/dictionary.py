@@ -12,7 +12,7 @@ import itertools
 import re
 from typing import Any
 
-from scripts.atlas.word_card_meanings import mirror_partitions, vts_partitions
+from scripts.atlas.word_card_meanings import grammar_pos, mirror_partitions, vts_partitions
 
 from .sources import ACUTE, plain
 
@@ -62,6 +62,29 @@ LABEL = re.compile(
     r"вульг|лайл|пестл|зменш|збільш|анат|мед|бот|зоол|грам|муз|спорт|техн|театр|церк|юр|"
     r"військ|іст|мист|фізіол|хім|фіз|мат|лінгв|фольк|образно)\."
 )
+FRAME_PREPS = (
+    "на",
+    "в",
+    "у",
+    "до",
+    "з",
+    "із",
+    "за",
+    "від",
+    "про",
+    "по",
+    "при",
+    "над",
+    "під",
+    "перед",
+    "між",
+    "через",
+    "без",
+    "для",
+)
+GOV_START = re.compile(
+    r"(?<![\w-])(?:(?:" + "|".join(FRAME_PREPS) + r")\s+)?(?:" + "|".join(sorted(CASE_WORDS)) + r")(?![\w])"
+)
 PREP_CASES = {"род": "родовим", "дав": "давальним", "знах": "знахідним", "оруд": "орудним", "місц": "місцевим"}
 PREP_GOV = re.compile(r"з (род|дав|знах|оруд|місц)\. в\.")
 SG_ONLY = re.compile(r"(?:тільки|лише) одн\.")
@@ -91,6 +114,17 @@ def partitions(source: dict[str, Any], spelling: str) -> list[dict[str, Any]]:
     if source["table"] == "sum20_mirror_articles":
         return mirror_partitions({"headword": source["headword"], "article_text": text}, spelling, a1_rules=True)
     return vts_partitions(text, spelling, a1_rules=True)
+
+
+def partition_pos(source: dict[str, Any], part: dict[str, Any]) -> set[str | None]:
+    """Explicit grammar of a partition: its parsed label and the label of its whole header.
+
+    The shared partition parser reads only up to the first full stop, so «ЛЮБИ́ТИ, люблю́,
+    лю́биш; мн. лю́блять; недок.» parses as a noun; the whole header before sense 1 also
+    carries «недок.». `None` means the dictionary printed no grammar label.
+    """
+    (h_start, h_end), _ = split_senses(source, part["span"])
+    return {part.get("pos"), grammar_pos(source["article_text"][h_start:h_end])}
 
 
 def sense_markers(source: dict[str, Any]) -> re.Pattern[str]:
@@ -125,7 +159,8 @@ def split_senses(source: dict[str, Any], span: list[int]) -> tuple[tuple[int, in
 
 def _definition_start(text: str, start: int, end: int) -> int:
     """First capitalised word after a lower-case header of labels and frames."""
-    for match in re.finditer(r"(?<![\w'’-])([А-ЯІЇЄҐ]['’]?[а-яіїєґ`́])", text[:end]):
+    # A capital followed by a lower-case letter, or a one-letter word («У сполуч. …»).
+    for match in re.finditer(r"(?<![\w'’-])([А-ЯІЇЄҐ](?:['’]?[а-яіїєґ`́]|(?=\s)))", text[:end]):
         if match.start() < start:
             continue
         # A capitalised headword inside the header (e.g. «ПРИЛЕТІ́ТИ») is not a definition.
@@ -151,7 +186,13 @@ def government(text: str, start: int, end: int, locator_of) -> list[dict[str, An
         out.append(
             {"frame": text[a:b], "reading": f"з {PREP_CASES[match.group(1)]} відмінком", "locator": locator_of(a, b)}
         )
-    first = re.search(r"(?<![\w-])(?:" + "|".join(sorted(CASE_WORDS)) + r")(?![\w])", segment)
+    # A frame may open with its preposition («на кого, що»); «що» closing «те саме, що» is a
+    # cross-reference, not a frame.
+    first = None
+    for candidate in GOV_START.finditer(segment):
+        if not re.search(r"(?:те саме|те ж),\s*$", segment[: candidate.start()]):
+            first = candidate
+            break
     if first is None:
         return out
     stops = [m.start() for m in re.finditer(r"[.;](?=\s|$)", segment) if m.start() > first.start()]
