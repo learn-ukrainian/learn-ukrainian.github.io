@@ -3,7 +3,7 @@ module: who-am-i
 level: a1
 sequence: 3
 slug: who-am-i
-version: '20.0'
+version: '21.0'
 title: Мене звати...
 subtitle: Names, occupations, origin, syllables and consonant contrasts
 focus: Introduce yourself and ask about identity in an adult or teen first meeting. Use English support
@@ -54,6 +54,7 @@ changelog:
   for all scored profiles, and recycle the yes and no replies in the badge check.'
 - '17.0 (2026-12-04): Model both consonant cues by ear, give an unscored playback fallback, and score country stress from marked print.'
 - '20.0 (2026-12-05): Apply approved fixes for Contract 1 F-01 (ground L1 s1/a3 and L2 s1/a3 in T-217 palatalization raising of the middle of the tongue body toward the hard palate alongside T-201, with I-201/I-202 diagrams), F-02 (bind attributed I-205..I-209 role cards and same-origin audio for L3 a3), L2 a3 item 2 (owner Option A: replace soft-sign sound target with hard initial N in V-217), L5 s1 raw-ID wording fix (claude-cto 21:46Z: replace V-218, V-214, W-074, V-215, V-216 with plain English descriptions), #13715 revision-2 item_kinds declarations (L1 a1 letter/letters W-245/W-246 with I-203/I-204; L1 a3 and L2 a3 item 1 feature/diagrams; L2 a3 item 2 listening/letters; L3 a2 feature/syllable-numbers + vocabulary/words; L3 a3 listening/images), and claude-cto 22:10Z Options 1A/2A/3A + Owner R1-R3 audit (L1 a1/a2/a3 keep; L2 a1 keep, a2 split W-296/W-298 into workbook match-up a4 per Option 1A, a3 item 2 replaced; L3 a1/a3 keep, a2 item 1 uses W-195/W-312 genitive forms and item 2 recalls taught stress per Option 2A; L4 a1/a3 keep, a2 re-typed from odd-one-out to workbook match-up per Option 3A; L5 s1 task keep).'
+- '21.0 (2026-12-05): Repair Contract 1 pass-1 (a1-19-p3-c1-01) REVISE findings per turn-a1-19 22:45Z approval: F-01 Option (b) removes unsourced/inaccurate tongue diagrams I-201/I-202 from pack and L1/L2 s1 and re-types L1 a3 and L2 a3 item 1 from feature/diagrams to listening/clips (L1 a3 contrasts word-only V-205 hard initial D before e vs V-207 soft initial L before i; L2 a3 item 1 contrasts word-only V-217 hard initial N vs V-213 soft final N of W-076) while keeping the T-217/T-201 palatalization gesture in teach prose and feedback; F-02 trims letter-name lead-ins losslessly from V-217 (and V-205/V-207 as same-class fix) so clips contain only the spoken target word; F-03 MINOR (L1 a1 both doctor cards map to initial L) carried as approved residual.'
 arc_ref:
   level: a1
   position: 3
@@ -121,8 +122,10 @@ lessons:
       notice that tongue-body gesture. Then show the same contrast on Н with the highlighted syllables
       не in «мене» and Ні in «Ніна». Use T-210 and T-214 to model Л and С hard before е. Match Д, К,
       Л and С to their small forms and printed sound cues. Show the doctor picture cues (I-203, I-204)
-      and tongue-position diagrams (I-201, I-202) before practice. Offer the same-origin recordings for
-      optional replay. Keep their example words as listening exposure.
+      before practice, and play the word-only recordings V-205 (hard initial Д before е) and V-207
+      (soft initial Л before і) so the learner hears the hard vs soft consonant contrast alongside
+      the T-217 tongue-body explanation. Offer the remaining same-origin recordings for optional
+      replay, keeping their example words as listening exposure.
     introduces:
       letters: *id001
       grammar: &id002
@@ -145,8 +148,6 @@ lessons:
     - T-214
     - T-205
     - T-209
-    - I-201
-    - I-202
     - I-203
     - I-204
     - V-201
@@ -220,26 +221,24 @@ lessons:
   - id: a3
     type: quiz
     placement: inline
-    focus: Compare the highlighted Н syllables не in мене and Ні in Ніна, worked in s1, against two mouth-position diagrams
-      grounded in T-217 and T-201. Choose which tongue-body diagram goes with each syllable and say both. Explain in the
-      answer feedback how raising the middle of the tongue body toward the hard palate distinguishes the soft consonant
-      from the hard consonant.
-    targets:
-    - W-001
-    - W-091
+    focus: Listen to the two worked word-only recordings V-205 (hard initial Д before е) and V-207 (soft
+      initial Л before і), worked in s1. First, choose which clip begins with the soft consonant Л before і.
+      Second, choose which clip begins with the hard consonant Д before е. Explain in the answer feedback
+      using T-217 and T-201 how raising the middle of the tongue body toward the hard palate distinguishes
+      the soft consonant from the hard consonant, and without playback show the printed contrast cues
+      without scoring.
+    targets: []
     learner_reads: []
     options: []
     item_kinds:
-    - kind: feature
-      options_from: diagrams
-      cue_record: T-201
-      target_record: W-001
-      option_records: [I-201, I-202]
-    - kind: feature
-      options_from: diagrams
-      cue_record: T-201
-      target_record: W-091
-      option_records: [I-202, I-201]
+    - kind: listening
+      options_from: clips
+      target_record: Л
+      option_records: [V-205, V-207]
+    - kind: listening
+      options_from: clips
+      target_record: Д
+      option_records: [V-207, V-205]
   videos:
   - evidence: V-201
     use: 'Lesson 1 s1: optional whole-video exposure to the first-meeting situation. Rehearse the taught turns
@@ -247,11 +246,11 @@ lessons:
   - evidence: V-203
     use: Optional alphabet overview.
   - evidence: V-205
-    use: Optional pronunciation replay for Д.
+    use: Word-only recording of hard initial Д before е for the hard-versus-soft consonant contrast.
   - evidence: V-206
     use: Optional pronunciation replay for К.
   - evidence: V-207
-    use: Optional pronunciation replay for Л before і.
+    use: Word-only recording of soft initial Л before і for the hard-versus-soft consonant contrast.
   - evidence: V-208
     use: Optional pronunciation replay for С.
   practice:
@@ -322,9 +321,9 @@ lessons:
       fixed opening. Pair it with the modelled surname from T-213. Let the learner say the whole
       reply. Keep the opening by ear and out of the vocabulary tab and deck until Щ is acquired.
       Use T-217 with T-201 to show how raising the middle of the tongue body toward the hard palate produces
-      a soft consonant while keeping the middle of the tongue body neutral produces a hard consonant. Show
-      the two worked tongue-position diagrams (I-201, I-202). Compare the hard initial Н modelled in V-217
-      with the final soft Н in день, using V-213. Replay both clips with the matching diagrams. Use
+      a soft consonant while keeping the middle of the tongue body neutral produces a hard consonant.
+      Compare the word-only hard initial Н modelled in V-217 with the final soft Н in день, using V-213,
+      and replay both clips so the learner hears the contrast directly. Use
       T-207 to show that ь marks the preceding consonant's softness and has no separate sound. Match З, У, Х, ь and Г to
       their printed cues. Offer the same-origin recordings as optional pronunciation help.
     introduces:
@@ -357,8 +356,6 @@ lessons:
     - T-209
     - T-213
     - S-202
-    - I-201
-    - I-202
     - V-201
     - V-203
     - V-209
@@ -371,8 +368,7 @@ lessons:
     practice:
     - a1
     - a3
-    needs:
-    - image
+    needs: []
   - id: s2
     kind: practice
     uses:
@@ -465,12 +461,13 @@ lessons:
   - id: a3
     type: quiz
     placement: inline
-    focus: Replay the worked hard opening Н in V-217 and soft final Н of день in V-213. First, choose the
-      tongue-position diagram grounded in T-217 and T-201 that matches the soft final consonant of день.
-      Second, listen to the hard opening consonant in V-217 and choose the letter for that heard sound from
-      the printed choices. In feedback, explain that raising the middle of the tongue body toward the hard
-      palate makes the final Н of день soft—marked in print by ь, which adds no sound of its own—while V-217
-      starts with hard Н. Without playback, show the two worked diagrams and the printed cue without scoring.
+    focus: Replay the worked word-only hard opening Н clip (V-217) and the soft final Н of день (V-213).
+      First, listen to both clips and choose which clip contains the soft final Н of день.
+      Second, listen to the word-only hard opening consonant in V-217 and choose the letter for that heard
+      sound from the printed choices. In feedback, explain using T-217 and T-201 that raising the middle of
+      the tongue body toward the hard palate makes the final Н of день soft—marked in print by ь, which adds
+      no sound of its own—while V-217 starts with hard Н. Without playback, show the printed contrast cues
+      without scoring.
     targets:
     - W-076
     learner_reads: []
@@ -480,14 +477,10 @@ lessons:
     - У
     - Г
     item_kinds:
-    - kind: feature
-      options_from: diagrams
-      cue_record: T-201
-      host:
-        kind: video
-        ref: V-213
+    - kind: listening
+      options_from: clips
       target_record: W-076
-      option_records: [I-201, I-202]
+      option_records: [V-217, V-213]
     - kind: listening
       options_from: letters
       host:
@@ -521,9 +514,9 @@ lessons:
   - evidence: V-212
     use: Optional pronunciation replay for Г.
   - evidence: V-213
-    use: Optional replay of the final soft consonant in день.
+    use: Spoken recording of the soft final Н in день for the hard-versus-soft consonant contrast.
   - evidence: V-217
-    use: Optional replay of the hard initial Н to compare with the soft final consonant.
+    use: Word-only recording of hard initial Н for the hard-versus-soft consonant contrast.
   - evidence: V-218
     use: Model the surname opening by ear before the reception-card reply.
   practice:

@@ -1,0 +1,121 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-19-p3-c1-01"
+  attempt_id: "a1-19-p3-c1-01"
+  manifest_sha256: "9d3220b958221b67d37892fdc3487eef636e9127184cf80cf639a7126d0309e7"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "cf12f0ad0b99e702651af8fda91092cd6ef7ecefdc5729e5ea37caa4cbc4901d"
+checks:
+  closing_shape: clean
+  # Lesson 5 s1 uses the completed course card and varies the listener, profile and farewell
+  # in a spoken exchange. T-205, search_text receipt rr-4063140de8031a2bd630,
+  # 6-klas-ukrmova-avramenko-2023_s0007, models situational role-play.
+  title_describes_job: clean
+  # The title names the introduction formula. The subtitle names the communication and
+  # pronunciation work. English prose uses Ukrainian quotes to refer to the material taught.
+  title_quantities: clean
+  # The title and subtitle state no inventory quantity.
+  quoted_forms: clean
+  # verify_words rr-443541e80827fa7f9377 found all 41 checked lexical forms after folding
+  # sentence-initial case as appropriate. inspect_words rr-0de2544b025b02ce6415 found
+  # marker-free analyses, including W-001, W-195 and W-312.
+  # verify_stress rr-7e2c84d055002e8736ba and rr-42e1e0fb51d03456a855 confirm Кана́ди
+  # and Аргенти́ни. W-298 is attested in search_text rr-ee7130ca6d17054b3f39,
+  # ulp-1-00-lesson-notes_l0003_w002. The syllable cues function as sound examples.
+  sequencing: clean
+  # The prior state supplies the greeting and farewell inventory, vowels and stress preview.
+  # Lesson 3 teaches complete origin replies as chunks before the recap.
+  # search_text rr-1a56b1897c3cc1d78b81, ulp-1-00-lesson-notes_l0004_w010 (T-208),
+  # supplies the early origin model and the Argentina example.
+  sizing: clean
+  # The lessons build from badge reading to name exchange, origin and course-card writing.
+  # The additional occupations are modelled by ear and practised with picture recognition.
+  # The final exchange combines the strands after Lesson 4's voicing and writing work.
+  inventory: clean
+  # query_cefr_level rr-bca2f8ff862f55df9599, rr-b74c3fd9b3e28c58731d,
+  # rr-028f633230d572639ec9, rr-99986e1d43bb462cd77a and rr-0427734f2bbddcea4d82
+  # attest the five common noun entries at A1 (PULS 3445, 3443, 865, 863, 3181).
+  # PULS coverage gaps for the names and formulas are recorded in rr-7bedf7ff2f1dc00b13b6,
+  # rr-8b862edc91adac48b3fe, rr-5ec772639d7068ddfcf7, rr-9631e5292c24cb4d7973,
+  # rr-72187ae6354e31ffb187 and rr-8ee0d444f692c384355b.
+  # The given names have a decodable primer model in search_text rr-463dcda6dd2c645fdca9,
+  # 1-klas-bukvar-zaharijchuk-2025-1_s0058. Cached GRAC frequency was unavailable,
+  # including for лікар (rr-6d1a5ff475a71fc06580).
+  # The doctor and student labels and first-meeting formulas recur in new tasks.
+  # check_russian_shadow rr-080b9392e84a731dfc58 returned false for лікарка.
+  # The Канада shadow hit rr-92eaa2e4d2936779ea3d concerns an attested proper noun
+  # (VESUM 159689). Heritage rr-b4f3af53bf7f0ba4d5c8 and the two Антоненко-Давидович
+  # searches rr-62fa5612e6c746543dc2 and rr-e95e17ee3a53d944a8df give no warning for it.
+  activities: [F-02, F-03]
+  # The activity report shows workbook match-up and quiz used for different operations.
+  # Learners match labels to people and formulas to speaker roles, retrieve country stress,
+  # and classify marked consonants. Lesson 3 a2 is a fair retrieval quiz because both
+  # complete replies and their stress are worked first. Lesson 5 asks learners to combine
+  # prior turns in a new spoken exchange.
+  evidence_fit: [F-01]
+  standard_and_ulp: clean
+  # The pinned arc assigns S-201 and S-202 to syllables and common occupations here.
+  # search_text rr-06981160f1099b2fa83f, 5-klas-ukrmova-avramenko-2022_s0085 (T-203),
+  # supports the syllable work. T-209 supplies the early occupation frame
+  # (search_text rr-a42f52108a4f34d2e8f8, ulp-1-00-lesson-notes_l0008_w003).
+  # T-208 supplies the fixed origin frame (rr-1a56b1897c3cc1d78b81). ULP 1-03
+  # independently attests the name exchange (rr-ee7130ca6d17054b3f39).
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - { lesson: 1, step: "s1", quote: "tongue-position diagrams (I-201, I-202) before practice" }
+      - { lesson: 1, activity: "a3", quote: "Choose which tongue-body diagram goes with each syllable" }
+      - { lesson: 2, step: "s1", quote: "the two worked tongue-position diagrams (I-201, I-202)" }
+      - { lesson: 2, activity: "a3", quote: "tongue-position diagram grounded in T-217 and T-201" }
+    dimension: evidence_use
+    severity: BLOCKER
+    claim: >-
+      The worked diagram and keyed option I-202 depict the palatal nasal [ɲ].
+      T-217, retrieved with search_text at uni-ukrmova-sulm-attestation-vspu-2021_p0013,
+      classifies Ukrainian soft [nʲ] with the front-tongue consonants and describes
+      tongue-body raising as an additional gesture. Keying I-202 for the onset
+      in Ніна and for the final consonant in день teaches a different primary
+      closure as the Ukrainian target. The diagram needs to show the articulation
+      supported by the phonetics source before it is used for teaching or scoring.
+    evidence: { receipt: "rr-7d70a3f7d48f2d569a68" }
+    expected: "2. Пом’якшені (палаталізовані): д', т', з', с', ц', дз', л', н', р';"
+    # [I-202 original asset description](https://commons.wikimedia.org/wiki/File:Voiced_palatal_nasal.svg)
+  - id: F-02
+    status: active
+    locations:
+      - { lesson: 2, activity: "a3", quote: "listen to the hard opening consonant in V-217 and choose the letter for that heard sound" }
+    dimension: activity
+    severity: MAJOR
+    claim: >-
+      The second quiz item scores identification of the example word's opening
+      consonant from the complete V-217 alphabet clip. The V-217 record says
+      “The recording gives the letter and an example word.” The publisher's
+      alphabet entry (search_resources catalogue 517, row Н н) gives the letter name
+      as [en]. A learner can use that lead-in to pick the answer without identifying
+      the onset of the example word. The scored cue needs to isolate the example
+      word while retaining the approved hard consonant target.
+    evidence: { receipt: "rr-76962697ed198568558e" }
+    expected: "Alphabet — Ukrainian Phrasebook for Helping Refugees"
+    # [Publisher alphabet table and recording](https://www.ukrainianlessons.com/ph-alphabet/)
+  - id: F-03
+    status: active
+    locations:
+      - { lesson: 1, activity: "a1", quote: "Connect Д, К, Л, С and their small forms to the worked glyphs and printed sound cues" }
+    dimension: activity
+    severity: MINOR
+    claim: >-
+      The glyph practice names four letter-to-sound connections. Both
+      doctor-picture items key the same initial Л. VESUM verify_words attests
+      both cue words in W-245 and W-246. The learner can complete both picture
+      items by recognising one initial, with the other three letters appearing
+      only as distractors there. The items rehearse the badge onset and provide
+      limited evidence of the broader glyph skill named in the focus.
+    evidence: { receipt: "rr-443541e80827fa7f9377" }
+    expected: "- **лікар** — FOUND (1 analysis (1 distinct lemma)): лікар(noun)"

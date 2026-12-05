@@ -1,5 +1,5 @@
 built_with:
-  mcp_commit: 1cb96756c8c51414b235201e181a0b16b7f6f6f6
+  mcp_commit: 9a9a1cd222e1f0391c9cd7f388f479dddbebc412
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
   sources_db: 142477a66d302b8b819cbf9cfeb84a03083d6f3b653838bf4cb88605d3372ea4
@@ -10,33 +10,6 @@ built_with:
   vesum: 53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680
 evidence_schema: 1
 images:
-- adaptation: Added trailing newline for repository formatting
-  adapted: true
-  alt_en: Tongue tip at the upper teeth, middle of the tongue body low and neutral
-  author: Tavin and Nardog (derived from VocalTract.svg)
-  depicts:
-  - W-001
-  file: site/public/media/a1/who-am-i/hard-n-tongue.svg
-  id: I-201
-  license: CC-BY-SA-4.0
-  license_url: https://creativecommons.org/licenses/by-sa/4.0/
-  owner: Wikimedia Commons contributors
-  sha256: ec971797806c254c4b248040ae0b59f41e63c860caa5cb10c89419cc5eadbc12
-  source_url: https://commons.wikimedia.org/wiki/File:Voiced_denti-alveolar_nasal.svg
-- adaptation: Added trailing newline for repository formatting
-  adapted: true
-  alt_en: Middle of the tongue body raised toward the hard palate
-  author: Tavin and Nardog (derived from VocalTract.svg)
-  depicts:
-  - W-091
-  - W-076
-  file: site/public/media/a1/who-am-i/soft-n-tongue.svg
-  id: I-202
-  license: CC-BY-SA-4.0
-  license_url: https://creativecommons.org/licenses/by-sa/4.0/
-  owner: Wikimedia Commons contributors
-  sha256: 9da2e820bee9c0f0edab625d48f271c55ce6980c7d071dd1d57c9bc9a04cdeea
-  source_url: https://commons.wikimedia.org/wiki/File:Voiced_palatal_nasal.svg
 - adapted: false
   alt_en: Doctor (male physician with stethoscope)
   author: Twitter, Inc. and contributors (Twemoji)
@@ -700,10 +673,11 @@ videos:
     segment: null
     words: []
   url: /audio/a1/who-am-i/v205-d.mp3
-  use: Optional alphabet cue. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row Д д, Play button. Publisher-page
-    SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256 323dd68ba5cd1a02c578307f2974560e016a73a4205842dee9f39f9f4e035ee9.
-    Focus on the opening consonant of the example word. The example word is optional listening exposure. Same-origin copy
-    of https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/6_d_derevo.mp3 (source and local SHA-256 323dd68ba5cd1a02c578307f2974560e016a73a4205842dee9f39f9f4e035ee9).
+  use: Hard initial Д before е in the example word «дерево» (word-only excerpt; letter-name lead-in excluded). Publisher https://www.ukrainianlessons.com/ph-alphabet/,
+    table row Д д, Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. Focus
+    on the hard opening consonant before е; the example word stays listening exposure. Same-origin lossless excerpt of https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/6_d_derevo.mp3
+    (source SHA-256 323dd68ba5cd1a02c578307f2974560e016a73a4205842dee9f39f9f4e035ee9; cut 1.05s to 1.92s via ffmpeg -i <source>
+    -ss 1.05 -to 1.92 -c:a copy v205-d.mp3; excerpt SHA-256 bd3a21fedf173703870895c0920b4d26c85d7594e6730e67ba9dbe86a152bd99).
 - channel: Ukrainian Lessons
   checked: null
   id: V-206
@@ -726,10 +700,11 @@ videos:
     segment: null
     words: []
   url: /audio/a1/who-am-i/v207-l.mp3
-  use: Optional alphabet cue. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row Л л, Play button. Publisher-page
-    SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256 1acd53759c6ee66d5f1be1870a7d580e8239824a9fd5ef879ec218de37c381d2.
-    Focus on the opening soft consonant before і in the example word. The example word is optional listening exposure. Same-origin
-    copy of https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/16_l_litak.mp3 (source and local SHA-256 1acd53759c6ee66d5f1be1870a7d580e8239824a9fd5ef879ec218de37c381d2).
+  use: Soft initial Л before і in the example word «літак» (word-only excerpt; letter-name lead-in excluded). Publisher https://www.ukrainianlessons.com/ph-alphabet/,
+    table row Л л, Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. Focus
+    on the opening soft consonant before і; the example word stays listening exposure. Same-origin lossless excerpt of https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/16_l_litak.mp3
+    (source SHA-256 1acd53759c6ee66d5f1be1870a7d580e8239824a9fd5ef879ec218de37c381d2; cut 0.95s to 1.88s via ffmpeg -i <source>
+    -ss 0.95 -to 1.88 -c:a copy v207-l.mp3; excerpt SHA-256 a559b29592ebb7df77fad2e42ec931207f46f511cd7f80478bd6e135b57e0d5b).
 - channel: Ukrainian Lessons
   checked: null
   id: V-208
@@ -853,12 +828,11 @@ videos:
     segment: null
     words: []
   url: /audio/a1/who-am-i/v217-n.mp3
-  use: Ukrainian Lessons public alphabet audio for Н. Publisher https://www.ukrainianlessons.com/ph-alphabet/, table row Н
-    н -> Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. MP3 SHA-256
-    6a7696925445eade19f709f90bb150b132bd2479726c5926fc1b28835f86730c. The recording gives the letter and an example word.
-    Listen to the example's initial sound. Other words in the clip are listening exposure only. Optional comparison cue. Focus
-    on the hard initial consonant of the example word. Same-origin copy of https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/18_n_nozhytsi.mp3
-    (source and local SHA-256 6a7696925445eade19f709f90bb150b132bd2479726c5926fc1b28835f86730c).
+  use: Hard initial Н in the example word «ножиці» (word-only excerpt; letter-name lead-in excluded). Publisher https://www.ukrainianlessons.com/ph-alphabet/,
+    table row Н н, Play button. Publisher-page SHA-256 c399946c6408284d7b63a327019e8d608f265a69b34d60df218ca58001c234ea. Focus
+    on the hard initial consonant; the example word stays listening exposure. Same-origin lossless excerpt of https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/18_n_nozhytsi.mp3
+    (source SHA-256 6a7696925445eade19f709f90bb150b132bd2479726c5926fc1b28835f86730c; cut 1.10s to 2.15s via ffmpeg -i <source>
+    -ss 1.10 -to 2.15 -c:a copy v217-n.mp3; excerpt SHA-256 8f1729f6c874f2ee46908abf4c825acdf261a9f9a6a586ccc903117c90bf8959).
 - channel: Speak Ukrainian
   checked: null
   id: V-218
