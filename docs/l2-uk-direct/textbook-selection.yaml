@@ -1412,10 +1412,13 @@ blocked_candidates:
 # Confirmed citation years use each book's imprint, never its file id or approval date.
 # year_provenance records both confirmed years and unresolved corpus gaps.
 # Private references remain available for grounding only.
+# Printed page = PDF page index × printed_pages_per_pdf_page − printed_page_offset.
+# The defaults are 1 page per PDF page and 0 offset. A spread cites both printed pages.
 sources:
   1-klas-angliiska-mova-pukhta-2024:
     kind: textbook
     file: 1-klas-angliiska-mova-pukhta-2024
+    printed_page_offset: 1
     author: Пухта
     title: Англійська мова
     grade: 1
@@ -1440,6 +1443,7 @@ sources:
   1-klas-bukvar-zaharijchuk-2025-1:
     kind: textbook
     file: 1-klas-bukvar-zaharijchuk-2025-1
+    printed_page_offset: 2
     author: Захарійчук
     title: Українська мова. Буквар
     grade: 1
@@ -1467,6 +1471,7 @@ sources:
   1-klas-bukvar-zaharijchuk-2025-2:
     kind: textbook
     file: 1-klas-bukvar-zaharijchuk-2025-2
+    printed_page_offset: 2
     author: Захарійчук
     title: Українська мова. Буквар
     grade: 1
@@ -1494,6 +1499,7 @@ sources:
   1-klas-matematyka-lystopad-2025:
     kind: textbook
     file: 1-klas-matematyka-lystopad-2025
+    printed_page_offset: 2
     author: Листопад
     title: Математика
     grade: 1
@@ -1518,6 +1524,7 @@ sources:
   1-klas-mystetstvo-rublia-2024:
     kind: textbook
     file: 1-klas-mystetstvo-rublia-2024
+    printed_page_offset: 1
     author: Рубля
     title: Мистецтво
     grade: 1
@@ -1540,6 +1547,7 @@ sources:
   1-klas-ya-doslidzhuiu-svit-zharkova-2024-1:
     kind: textbook
     file: 1-klas-ya-doslidzhuiu-svit-zharkova-2024-1
+    printed_page_offset: 3
     author: Жаркова
     title: Я досліджую світ
     grade: 1
@@ -1565,6 +1573,7 @@ sources:
   1-klas-ya-doslidzhuiu-svit-zharkova-2024-2:
     kind: textbook
     file: 1-klas-ya-doslidzhuiu-svit-zharkova-2024-2
+    printed_page_offset: 3
     author: Жаркова
     title: Я досліджую світ
     grade: 1
@@ -1590,6 +1599,7 @@ sources:
   10-11-klas-mystectvo-nazarenko-2018:
     kind: textbook
     file: 10-11-klas-mystectvo-nazarenko-2018
+    printed_page_offset: 1
     author: Назаренко
     title: Мистецтво
     grade: 10
@@ -1619,6 +1629,7 @@ sources:
   10-11-klas-tekhnolohiyi-khodzycka-2019:
     kind: textbook
     file: 10-11-klas-tekhnolohiyi-khodzycka-2019
+    printed_page_offset: 0
     author: Ходзицька
     title: Технології
     grade: 10
@@ -1642,6 +1653,7 @@ sources:
   10-klas-algebra-ister-2018:
     kind: textbook
     file: 10-klas-algebra-ister-2018
+    printed_page_offset: 0
     author: Істер
     title: Алгебра
     grade: 10
@@ -1664,6 +1676,7 @@ sources:
   10-klas-angliiska-mova-burenko-2018:
     kind: textbook
     file: 10-klas-angliiska-mova-burenko-2018
+    printed_page_offset: 0
     author: Буренко
     title: Англійська мова
     grade: 10
@@ -1688,6 +1701,7 @@ sources:
   10-klas-biologija-i-ekologija-zadorozhnij-2018-stand:
     kind: textbook
     file: 10-klas-biologija-i-ekologija-zadorozhnij-2018-stand
+    printed_page_offset: 0
     author: Задорожний
     title: Біологія і екологія
     grade: 10
@@ -1710,6 +1724,7 @@ sources:
   10-klas-ekonomika-krupska-2018:
     kind: textbook
     file: 10-klas-ekonomika-krupska-2018
+    printed_page_offset: 0
     author: Крупська
     title: Економіка (профільний рівень)
     grade: 10
@@ -1739,6 +1754,7 @@ sources:
   10-klas-fizyka-barjakhtar-2018:
     kind: textbook
     file: 10-klas-fizyka-barjakhtar-2018
+    printed_page_offset: 0
     author: Бар'яхтар
     title: Фізика
     grade: 10
@@ -1761,6 +1777,7 @@ sources:
   10-klas-geografija-bojko-2018:
     kind: textbook
     file: 10-klas-geografija-bojko-2018
+    printed_page_offset: 0
     author: Бойко
     title: Географія
     grade: 10
@@ -1783,6 +1800,7 @@ sources:
   10-klas-geometrija-ister-2018:
     kind: textbook
     file: 10-klas-geometrija-ister-2018
+    printed_page_offset: 0
     author: Істер
     title: Геометрія
     grade: 10
@@ -1805,6 +1823,7 @@ sources:
   10-klas-himija-grygorovych-2018:
     kind: textbook
     file: 10-klas-himija-grygorovych-2018
+    printed_page_offset: 0
     author: Григорович
     title: Хімія
     grade: 10
@@ -1827,6 +1846,7 @@ sources:
   10-klas-hromadianska-gisem-2018:
     kind: textbook
     file: 10-klas-hromadianska-gisem-2018
+    printed_page_offset: 0
     author: Гісем
     title: Громадянська освіта
     grade: 10
@@ -1851,6 +1871,7 @@ sources:
   10-klas-informatika-rudenko-2018-stand:
     kind: textbook
     file: 10-klas-informatika-rudenko-2018-stand
+    printed_page_offset: 0
     author: Руденко
     title: Інформатика
     grade: 10
@@ -1874,6 +1895,7 @@ sources:
   10-klas-istorija-ukrajiny-gisem-2018:
     kind: textbook
     file: 10-klas-istorija-ukrajiny-gisem-2018
+    printed_page_offset: 0
     author: Гісем
     title: Історія України
     grade: 10
@@ -1898,6 +1920,7 @@ sources:
   10-klas-matematika-merzljak-2018:
     kind: textbook
     file: 10-klas-matematika-merzljak-2018
+    printed_page_offset: 0
     author: Мерзляк
     title: Математика
     grade: 10
@@ -1920,6 +1943,7 @@ sources:
   10-klas-ukrajinska-literatura-avramenko-2018:
     kind: textbook
     file: 10-klas-ukrajinska-literatura-avramenko-2018
+    printed_page_offset: 0
     author: Авраменко
     title: Українська література
     grade: 10
@@ -1942,6 +1966,7 @@ sources:
   10-klas-ukrajinska-mova-avramenko-2018:
     kind: textbook
     file: 10-klas-ukrajinska-mova-avramenko-2018
+    printed_page_offset: 0
     author: Авраменко
     title: Українська мова
     grade: 10
@@ -1966,6 +1991,7 @@ sources:
   10-klas-ukrmova-glazova-2018:
     kind: textbook
     file: 10-klas-ukrmova-glazova-2018
+    printed_page_offset: 0
     author: Глазова
     title: Українська мова
     grade: 10
@@ -1988,6 +2014,7 @@ sources:
   10-klas-ukrmova-karaman-2018:
     kind: textbook
     file: 10-klas-ukrmova-karaman-2018
+    printed_page_offset: 0
     author: Караман
     title: Українська мова
     grade: 10
@@ -2010,6 +2037,7 @@ sources:
   10-klas-vsesvitnia-istoriia-gisem-2018-stand:
     kind: textbook
     file: 10-klas-vsesvitnia-istoriia-gisem-2018-stand
+    printed_page_offset: 0
     author: Гісем
     title: Всесвітня історія
     grade: 10
@@ -2032,6 +2060,7 @@ sources:
   10-klas-zakhyst-fuka-2023:
     kind: textbook
     file: 10-klas-zakhyst-fuka-2023
+    printed_page_offset: 1
     author: Фука
     title: Захист України
     grade: 10
@@ -2056,6 +2085,7 @@ sources:
   10-klas-zarubizhna-literatura-voloshhuk-2018:
     kind: textbook
     file: 10-klas-zarubizhna-literatura-voloshhuk-2018
+    printed_page_offset: 0
     author: Волощук
     title: Зарубіжна література
     grade: 10
@@ -2078,6 +2108,7 @@ sources:
   11-klas-algebra-ister-2019-prof:
     kind: textbook
     file: 11-klas-algebra-ister-2019-prof
+    printed_page_offset: 0
     author: Істер
     title: Алгебра
     grade: 11
@@ -2100,6 +2131,7 @@ sources:
   11-klas-angliiska-mova-kuchma-2019:
     kind: textbook
     file: 11-klas-angliiska-mova-kuchma-2019
+    printed_page_offset: 0
     author: Кучма
     title: Англійська мова. 7-й рік навчання
     grade: 11
@@ -2124,6 +2156,7 @@ sources:
   11-klas-astronomiya-pryshliak-2019:
     kind: textbook
     file: 11-klas-astronomiya-pryshliak-2019
+    printed_page_offset: 0
     author: Пришляк
     title: Астрономія
     grade: 11
@@ -2148,6 +2181,7 @@ sources:
   11-klas-biologiia-i-ekologia-shalamov-2019:
     kind: textbook
     file: 11-klas-biologiia-i-ekologia-shalamov-2019
+    printed_page_offset: 0
     author: Шаламов
     title: Біологія і екологія
     grade: 11
@@ -2170,6 +2204,7 @@ sources:
   11-klas-ekonomika-homiak-2019:
     kind: textbook
     file: 11-klas-ekonomika-homiak-2019
+    printed_page_offset: 0
     author: Криховець-Хом'як
     title: Економіка
     grade: 11
@@ -2194,6 +2229,7 @@ sources:
   11-klas-fizika-astronomiia-zasekina-2019-standart:
     kind: textbook
     file: 11-klas-fizika-astronomiia-zasekina-2019-standart
+    printed_page_offset: 0
     author: Засєкіна
     title: Фізика і астрономія
     grade: 11
@@ -2216,6 +2252,7 @@ sources:
   11-klas-himia-grygorovych-2019:
     kind: textbook
     file: 11-klas-himia-grygorovych-2019
+    printed_page_offset: 2
     author: Григорович
     title: Хімія
     grade: 11
@@ -2238,6 +2275,7 @@ sources:
   11-klas-informatyka-rudenko-2019:
     kind: textbook
     file: 11-klas-informatyka-rudenko-2019
+    printed_page_offset: 1
     author: Руденко
     title: Інформатика
     grade: 11
@@ -2260,6 +2298,7 @@ sources:
   11-klas-istoriya-ukr-gisem-2024:
     kind: textbook
     file: 11-klas-istoriya-ukr-gisem-2024
+    printed_page_offset: 2
     author: Гісем
     title: Історія України
     grade: 11
@@ -2282,6 +2321,7 @@ sources:
   11-klas-istoriya-ukr-hlibovska-2024:
     kind: textbook
     file: 11-klas-istoriya-ukr-hlibovska-2024
+    printed_page_offset: 1
     author: Хлібовська
     title: Історія України
     grade: 11
@@ -2304,6 +2344,7 @@ sources:
   11-klas-istoriya-vsesvit-schupak-2024:
     kind: textbook
     file: 11-klas-istoriya-vsesvit-schupak-2024
+    printed_page_offset: 2
     author: Щупак
     title: Всесвітня історія
     grade: 11
@@ -2326,6 +2367,7 @@ sources:
   11-klas-matematyka-nelin-2019:
     kind: textbook
     file: 11-klas-matematyka-nelin-2019
+    printed_page_offset: 0
     author: Нелін
     title: Математика
     grade: 11
@@ -2348,6 +2390,7 @@ sources:
   11-klas-pravoznavstvo-narovlianskyi-2019:
     kind: textbook
     file: 11-klas-pravoznavstvo-narovlianskyi-2019
+    printed_page_offset: 0
     author: Наровлянський
     title: Правознавство
     grade: 11
@@ -2372,6 +2415,7 @@ sources:
   11-klas-ukrajinska-literatura-avramenko-2019:
     kind: textbook
     file: 11-klas-ukrajinska-literatura-avramenko-2019
+    printed_page_offset: 0
     author: Авраменко
     title: Українська література
     grade: 11
@@ -2394,6 +2438,7 @@ sources:
   11-klas-ukrajinska-mova-avramenko-2019:
     kind: textbook
     file: 11-klas-ukrajinska-mova-avramenko-2019
+    printed_page_offset: 0
     author: Авраменко
     title: Українська мова
     grade: 11
@@ -2416,6 +2461,7 @@ sources:
   11-klas-ukrajinska-mova-glazova-2019:
     kind: textbook
     file: 11-klas-ukrajinska-mova-glazova-2019
+    printed_page_offset: 0
     author: Глазова
     title: Українська мова
     grade: 11
@@ -2438,6 +2484,7 @@ sources:
   11-klas-zakhist-vitchizni-gudima-2019-med:
     kind: textbook
     file: 11-klas-zakhist-vitchizni-gudima-2019-med
+    printed_page_offset: 0
     author: Гудима
     title: Захист Вітчизни - Основи медичних знань
     grade: 11
@@ -2460,6 +2507,7 @@ sources:
   11-klas-zarubizhna-literatura-voloshhuk-2019:
     kind: textbook
     file: 11-klas-zarubizhna-literatura-voloshhuk-2019
+    printed_page_offset: 0
     author: Волощук
     title: Зарубіжна література
     grade: 11
@@ -2489,6 +2537,7 @@ sources:
   2-klas-angliiska-mova-hubarieva-2024:
     kind: textbook
     file: 2-klas-angliiska-mova-hubarieva-2024
+    printed_page_offset: 2
     author: Губарєва
     title: Англійська мова
     grade: 2
@@ -2518,6 +2567,7 @@ sources:
   2-klas-matematyka-ister-2025:
     kind: textbook
     file: 2-klas-matematyka-ister-2025
+    printed_page_offset: 0
     author: Істер
     title: Математика
     grade: 2
@@ -2540,6 +2590,7 @@ sources:
   2-klas-mystetstvo-rublia-2024:
     kind: textbook
     file: 2-klas-mystetstvo-rublia-2024
+    printed_page_offset: 1
     author: Рубля
     title: Мистецтво
     grade: 2
@@ -2562,6 +2613,7 @@ sources:
   2-klas-ukrmova-bolshakova-2019-1:
     kind: textbook
     file: 2-klas-ukrmova-bolshakova-2019-1
+    printed_page_offset: 0
     author: Большакова
     title: Українська мова та читання
     grade: 2
@@ -2586,6 +2638,7 @@ sources:
   2-klas-ukrmova-bolshakova-2019-2:
     kind: textbook
     file: 2-klas-ukrmova-bolshakova-2019-2
+    printed_page_offset: 0
     author: Большакова
     title: Українська мова та читання
     grade: 2
@@ -2610,6 +2663,7 @@ sources:
   2-klas-ukrmova-vashulenko-2019-1:
     kind: textbook
     file: 2-klas-ukrmova-vashulenko-2019-1
+    printed_page_offset: 0
     author: Вашуленко
     title: Українська мова
     grade: 2
@@ -2634,6 +2688,7 @@ sources:
   2-klas-ukrmova-vashulenko-2019-2:
     kind: textbook
     file: 2-klas-ukrmova-vashulenko-2019-2
+    printed_page_offset: 0
     author: Вашуленко
     title: Українська мова
     grade: 2
@@ -2658,6 +2713,7 @@ sources:
   2-klas-ya-doslidzhuiu-svit-hrushchynska-2019:
     kind: textbook
     file: 2-klas-ya-doslidzhuiu-svit-hrushchynska-2019
+    printed_page_offset: 0
     author: Грущинська
     title: Я досліджую світ
     grade: 2
@@ -2684,6 +2740,7 @@ sources:
   2-klas-ya-doslidzhuiu-svit-morze-2019:
     kind: textbook
     file: 2-klas-ya-doslidzhuiu-svit-morze-2019
+    printed_page_offset: 0
     author: Морзе
     title: Я досліджую світ
     grade: 2
@@ -2710,6 +2767,7 @@ sources:
   3-klas-angliiska-mova-karpiuk-2020:
     kind: textbook
     file: 3-klas-angliiska-mova-karpiuk-2020
+    printed_page_offset: 0
     author: Карпюк
     title: Англійська мова
     grade: 3
@@ -2734,6 +2792,8 @@ sources:
   3-klas-informatyka-morze-2025:
     kind: textbook
     file: 3-klas-informatyka-morze-2025
+    printed_page_offset: 10
+    printed_pages_per_pdf_page: 2
     author: Морзе
     title: Я досліджую світ
     grade: 3
@@ -2760,6 +2820,7 @@ sources:
   3-klas-matematyka-lystopad-2020-1:
     kind: textbook
     file: 3-klas-matematyka-lystopad-2020-1
+    printed_page_offset: 0
     author: Листопад
     title: Математика
     grade: 3
@@ -2784,6 +2845,7 @@ sources:
   3-klas-matematyka-lystopad-2020-2:
     kind: textbook
     file: 3-klas-matematyka-lystopad-2020-2
+    printed_page_offset: 0
     author: Листопад
     title: Математика
     grade: 3
@@ -2808,6 +2870,8 @@ sources:
   3-klas-mystetstvo-arystova-2025:
     kind: textbook
     file: 3-klas-mystetstvo-arystova-2025
+    printed_page_offset: 10
+    printed_pages_per_pdf_page: 2
     author: Аристова
     title: Мистецтво
     grade: 3
@@ -2830,6 +2894,7 @@ sources:
   3-klas-ukrainska-mova-savchenko-2020-2:
     kind: textbook
     file: 3-klas-ukrainska-mova-savchenko-2020-2
+    printed_page_offset: 0
     author: Савченко
     title: Українська мова та читання
     grade: 3
@@ -2854,6 +2919,7 @@ sources:
   3-klas-ya-doslidzhuiu-svit-zharkova-2020-1:
     kind: textbook
     file: 3-klas-ya-doslidzhuiu-svit-zharkova-2020-1
+    printed_page_offset: 0
     author: Жаркова
     title: Я досліджую світ
     grade: 3
@@ -2878,6 +2944,7 @@ sources:
   3-klas-ya-doslidzhuiu-svit-zharkova-2020-2:
     kind: textbook
     file: 3-klas-ya-doslidzhuiu-svit-zharkova-2020-2
+    printed_page_offset: 0
     author: Жаркова
     title: Я досліджую світ
     grade: 3
@@ -2902,6 +2969,7 @@ sources:
   4-klas-angliiska-mova-hubarieva-2021:
     kind: textbook
     file: 4-klas-angliiska-mova-hubarieva-2021
+    printed_page_offset: 0
     author: Губарєва
     title: Англійська мова
     grade: 4
@@ -2926,6 +2994,7 @@ sources:
   4-klas-informatyka-vorontsova-2021:
     kind: textbook
     file: 4-klas-informatyka-vorontsova-2021
+    printed_page_offset: 0
     author: Воронцова
     title: Інформатика
     grade: 4
@@ -2948,6 +3017,7 @@ sources:
   4-klas-matematyka-ister-2021-1:
     kind: textbook
     file: 4-klas-matematyka-ister-2021-1
+    printed_page_offset: 0
     author: Істер
     title: Математика
     grade: 4
@@ -2972,6 +3042,7 @@ sources:
   4-klas-matematyka-ister-2021-2:
     kind: textbook
     file: 4-klas-matematyka-ister-2021-2
+    printed_page_offset: 1
     author: Істер
     title: Математика
     grade: 4
@@ -2996,6 +3067,7 @@ sources:
   4-klas-mystetstvo-rublia-2021:
     kind: textbook
     file: 4-klas-mystetstvo-rublia-2021
+    printed_page_offset: 0
     author: Рубля
     title: Мистецтво
     grade: 4
@@ -3044,6 +3116,7 @@ sources:
   4-klas-ukrayinska-mova-ponomarova-2021-1:
     kind: textbook
     file: 4-klas-ukrayinska-mova-ponomarova-2021-1
+    printed_page_offset: 0
     author: Пономарова
     title: Українська мова та читання
     grade: 4
@@ -3070,6 +3143,7 @@ sources:
   4-klas-ukrayinska-mova-savchenko-2021-2:
     kind: textbook
     file: 4-klas-ukrayinska-mova-savchenko-2021-2
+    printed_page_offset: 0
     author: Савченко
     title: Українська мова та читання
     grade: 4
@@ -3096,6 +3170,7 @@ sources:
   4-klas-ukrayinska-mova-zaharijchuk-2021-1:
     kind: textbook
     file: 4-klas-ukrayinska-mova-zaharijchuk-2021-1
+    printed_page_offset: 0
     author: Захарійчук
     title: Українська мова та читання
     grade: 4
@@ -3122,6 +3197,7 @@ sources:
   4-klas-ya-doslidzhuiu-svit-zharkova-2021-1:
     kind: textbook
     file: 4-klas-ya-doslidzhuiu-svit-zharkova-2021-1
+    printed_page_offset: 0
     author: Жаркова
     title: Я досліджую світ
     grade: 4
@@ -3146,6 +3222,7 @@ sources:
   4-klas-ya-doslidzhuiu-svit-zharkova-2021-2:
     kind: textbook
     file: 4-klas-ya-doslidzhuiu-svit-zharkova-2021-2
+    printed_page_offset: 0
     author: Жаркова
     title: Я досліджую світ
     grade: 4
@@ -3170,6 +3247,7 @@ sources:
   5-klas-angliiska-mova-pakhomova-2022:
     kind: textbook
     file: 5-klas-angliiska-mova-pakhomova-2022
+    printed_page_offset: 0
     author: Пахомова
     title: Англійська мова
     grade: 5
@@ -3194,6 +3272,7 @@ sources:
   5-klas-etyka-meleshchenko-2022:
     kind: textbook
     file: 5-klas-etyka-meleshchenko-2022
+    printed_page_offset: 0
     author: Мелещенко
     title: Етика
     grade: 5
@@ -3216,6 +3295,7 @@ sources:
   5-klas-informatyka-morze-2022:
     kind: textbook
     file: 5-klas-informatyka-morze-2022
+    printed_page_offset: 1
     author: Морзе
     title: Інформатика
     grade: 5
@@ -3240,6 +3320,7 @@ sources:
   5-klas-istoriya-schupak-2022:
     kind: textbook
     file: 5-klas-istoriya-schupak-2022
+    printed_page_offset: 0
     author: Щупак
     title: Вступ до історії України та громадянської освіти
     grade: 5
@@ -3262,6 +3343,7 @@ sources:
   5-klas-matematyka-ister-2022:
     kind: textbook
     file: 5-klas-matematyka-ister-2022
+    printed_page_offset: 0
     author: Істер
     title: Математика
     grade: 5
@@ -3284,6 +3366,7 @@ sources:
   5-klas-mystetstvo-rublia-2022:
     kind: textbook
     file: 5-klas-mystetstvo-rublia-2022
+    printed_page_offset: 0
     author: Рубля
     title: Мистецтво
     grade: 5
@@ -3312,6 +3395,7 @@ sources:
   5-klas-piznaiemo-pryrodu-korshevniuk-2022:
     kind: textbook
     file: 5-klas-piznaiemo-pryrodu-korshevniuk-2022
+    printed_page_offset: 0
     author: Коршевнюк
     title: Пізнаємо природу
     grade: 5
@@ -3340,6 +3424,7 @@ sources:
   5-klas-tekhnolohiyi-bilenko-2023:
     kind: textbook
     file: 5-klas-tekhnolohiyi-bilenko-2023
+    printed_page_offset: 0
     author: Біленко
     title: Технології
     grade: 5
@@ -3369,6 +3454,7 @@ sources:
   5-klas-ukrlit-avramenko-2022:
     kind: textbook
     file: 5-klas-ukrlit-avramenko-2022
+    printed_page_offset: 0
     author: Авраменко
     title: Українська література
     grade: 5
@@ -3391,6 +3477,7 @@ sources:
   5-klas-ukrmova-avramenko-2022:
     kind: textbook
     file: 5-klas-ukrmova-avramenko-2022
+    printed_page_offset: 0
     author: Авраменко
     title: Українська мова
     grade: 5
@@ -3413,6 +3500,7 @@ sources:
   5-klas-ukrmova-golub-2022:
     kind: textbook
     file: 5-klas-ukrmova-golub-2022
+    printed_page_offset: 0
     author: Голуб
     title: Українська мова
     grade: 5
@@ -3435,6 +3523,7 @@ sources:
   5-klas-ukrmova-zabolotnyi-2023:
     kind: textbook
     file: 5-klas-ukrmova-zabolotnyi-2023
+    printed_page_offset: 3
     author: Заболотний
     title: Українська мова
     grade: 5
@@ -3466,6 +3555,7 @@ sources:
   5-klas-zarubizhna-literatura-voloshchuk-2022:
     kind: textbook
     file: 5-klas-zarubizhna-literatura-voloshchuk-2022
+    printed_page_offset: 2
     author: Волощук
     title: Зарубіжна література
     grade: 5
@@ -3488,6 +3578,7 @@ sources:
   5-klas-zdorovia-vorontsova-2022:
     kind: textbook
     file: 5-klas-zdorovia-vorontsova-2022
+    printed_page_offset: 0
     author: Воронцова
     title: Здоров’я, безпека та добробут
     grade: 5
@@ -3510,6 +3601,7 @@ sources:
   6-klas-angliiska-mova-pakhomova-2023:
     kind: textbook
     file: 6-klas-angliiska-mova-pakhomova-2023
+    printed_page_offset: 0
     author: Пахомова
     title: Англійська мова
     grade: 6
@@ -3534,6 +3626,7 @@ sources:
   6-klas-etyka-martyniuk-2023:
     kind: textbook
     file: 6-klas-etyka-martyniuk-2023
+    printed_page_offset: 2
     author: Мартинюк
     title: Етика
     grade: 6
@@ -3556,6 +3649,7 @@ sources:
   6-klas-heohrafiya-zapotockyi-2023:
     kind: textbook
     file: 6-klas-heohrafiya-zapotockyi-2023
+    printed_page_offset: 2
     author: Запотоцький
     title: Географія
     grade: 6
@@ -3589,6 +3683,7 @@ sources:
   6-klas-informatyka-bondarenko-2023:
     kind: textbook
     file: 6-klas-informatyka-bondarenko-2023
+    printed_page_offset: 3
     author: Бондаренко
     title: Інформатика
     grade: 6
@@ -3621,6 +3716,7 @@ sources:
   6-klas-istoriia-shchupak-2023:
     kind: textbook
     file: 6-klas-istoriia-shchupak-2023
+    printed_page_offset: 2
     author: Щупак
     title: Історія
     grade: 6
@@ -3643,6 +3739,7 @@ sources:
   6-klas-istoriya-gisem-2023:
     kind: textbook
     file: 6-klas-istoriya-gisem-2023
+    printed_page_offset: 1
     author: Гісем
     title: Історія України. Всесвітня історія
     grade: 6
@@ -3665,6 +3762,7 @@ sources:
   6-klas-matematyka-tarasenkova-2023-1:
     kind: textbook
     file: 6-klas-matematyka-tarasenkova-2023-1
+    printed_page_offset: 2
     author: Тарасенкова
     title: Математика
     grade: 6
@@ -3699,6 +3797,7 @@ sources:
   6-klas-matematyka-tarasenkova-2023-2:
     kind: textbook
     file: 6-klas-matematyka-tarasenkova-2023-2
+    printed_page_offset: 2
     author: Тарасенкова
     title: Математика
     grade: 6
@@ -3733,6 +3832,7 @@ sources:
   6-klas-mystetstvo-rublia-2023:
     kind: textbook
     file: 6-klas-mystetstvo-rublia-2023
+    printed_page_offset: 2
     author: Рубля
     title: Мистецтво
     grade: 6
@@ -3761,6 +3861,7 @@ sources:
   6-klas-piznaemo-pryrodu-korshevniuk-2023:
     kind: textbook
     file: 6-klas-piznaemo-pryrodu-korshevniuk-2023
+    printed_page_offset: 0
     author: Коршевнюк
     title: Пізнаємо природу
     grade: 6
@@ -3783,6 +3884,7 @@ sources:
   6-klas-tekhnolohiyi-bilenko-2023:
     kind: textbook
     file: 6-klas-tekhnolohiyi-bilenko-2023
+    printed_page_offset: 2
     author: Біленко
     title: Технології
     grade: 6
@@ -3805,6 +3907,7 @@ sources:
   6-klas-ukrlit-avramenko-2023:
     kind: textbook
     file: 6-klas-ukrlit-avramenko-2023
+    printed_page_offset: 0
     author: Авраменко
     title: Українська література
     grade: 6
@@ -3827,6 +3930,7 @@ sources:
   6-klas-ukrmova-avramenko-2023:
     kind: textbook
     file: 6-klas-ukrmova-avramenko-2023
+    printed_page_offset: 0
     author: Авраменко
     title: Українська мова
     grade: 6
@@ -3849,6 +3953,7 @@ sources:
   6-klas-ukrmova-golub-2023:
     kind: textbook
     file: 6-klas-ukrmova-golub-2023
+    printed_page_offset: 0
     author: Голуб
     title: Українська мова
     grade: 6
@@ -3871,6 +3976,7 @@ sources:
   6-klas-ukrmova-litvinova-2023:
     kind: textbook
     file: 6-klas-ukrmova-litvinova-2023
+    printed_page_offset: 0
     author: Літвінова
     title: Українська мова
     grade: 6
@@ -3895,6 +4001,7 @@ sources:
   6-klas-zdorovia-vorontsova-2023:
     kind: textbook
     file: 6-klas-zdorovia-vorontsova-2023
+    printed_page_offset: 0
     author: Воронцова
     title: Здоров'я, безпека та добробут
     grade: 6
@@ -3917,6 +4024,7 @@ sources:
   7-klas-algebra-merzliak-2024:
     kind: textbook
     file: 7-klas-algebra-merzliak-2024
+    printed_page_offset: 2
     author: Мерзляк
     title: Алгебра
     grade: 7
@@ -3939,6 +4047,7 @@ sources:
   7-klas-angliiska-mova-kosta-2024:
     kind: textbook
     file: 7-klas-angliiska-mova-kosta-2024
+    printed_page_offset: 1
     author: Коста
     title: Англійська мова
     grade: 7
@@ -3963,6 +4072,7 @@ sources:
   7-klas-biolohiya-sobol-2024:
     kind: textbook
     file: 7-klas-biolohiya-sobol-2024
+    printed_page_offset: 2
     author: Соболь
     title: Біологія
     grade: 7
@@ -3990,6 +4100,7 @@ sources:
   7-klas-fizyka-bariakhtar-2024:
     kind: textbook
     file: 7-klas-fizyka-bariakhtar-2024
+    printed_page_offset: 3
     author: Бар'яхтар
     title: Фізика
     grade: 7
@@ -4012,6 +4123,7 @@ sources:
   7-klas-heometriya-merzliak-2024:
     kind: textbook
     file: 7-klas-heometriya-merzliak-2024
+    printed_page_offset: 2
     author: Мерзляк
     title: Геометрія
     grade: 7
@@ -4034,6 +4146,7 @@ sources:
   7-klas-informatyka-bondarenko-2024:
     kind: textbook
     file: 7-klas-informatyka-bondarenko-2024
+    printed_page_offset: 3
     author: Бондаренко
     title: Інформатика
     grade: 7
@@ -4065,6 +4178,8 @@ sources:
   7-klas-istoria-ukr-hlibovska-2024:
     kind: textbook
     file: 7-klas-istoria-ukr-hlibovska-2024
+    printed_page_offset: 2
+    printed_pages_per_pdf_page: 2
     author: Хлібовська
     title: Історія України
     grade: 7
@@ -4089,6 +4204,7 @@ sources:
   7-klas-istoriya-shchupak-2024-full:
     kind: textbook
     file: 7-klas-istoriya-shchupak-2024-full
+    printed_page_offset: 2
     author: Щупак
     title: 'Історія: Україна і світ'
     grade: 7
@@ -4120,6 +4236,7 @@ sources:
   7-klas-khimiya-hryhorovych-2024:
     kind: textbook
     file: 7-klas-khimiya-hryhorovych-2024
+    printed_page_offset: 1
     author: Григорович
     title: Хімія
     grade: 7
@@ -4142,6 +4259,7 @@ sources:
   7-klas-mystetstvo-masol-2024:
     kind: textbook
     file: 7-klas-mystetstvo-masol-2024
+    printed_page_offset: 2
     author: Масол
     title: Мистецтво
     grade: 7
@@ -4164,6 +4282,7 @@ sources:
   7-klas-tekhnolohiyi-bilenko-2024:
     kind: textbook
     file: 7-klas-tekhnolohiyi-bilenko-2024
+    printed_page_offset: 1
     author: Біленко
     title: Технології
     grade: 7
@@ -4191,6 +4310,7 @@ sources:
   7-klas-ukrlit-avramenko-2024:
     kind: textbook
     file: 7-klas-ukrlit-avramenko-2024
+    printed_page_offset: 3
     author: Авраменко
     title: Українська література
     grade: 7
@@ -4213,6 +4333,7 @@ sources:
   7-klas-ukrlit-zabolotnyi-2024:
     kind: textbook
     file: 7-klas-ukrlit-zabolotnyi-2024
+    printed_page_offset: 2
     author: Заболотний
     title: Українська література
     grade: 7
@@ -4243,6 +4364,7 @@ sources:
   7-klas-ukrmova-avramenko-2024:
     kind: textbook
     file: 7-klas-ukrmova-avramenko-2024
+    printed_page_offset: 3
     author: Авраменко
     title: Українська мова
     grade: 7
@@ -4265,6 +4387,7 @@ sources:
   7-klas-zdorovia-guschyna-2024:
     kind: textbook
     file: 7-klas-zdorovia-guschyna-2024
+    printed_page_offset: 2
     author: Гущина
     title: Здоров'я, безпека та добробут
     grade: 7
@@ -4287,6 +4410,7 @@ sources:
   8-klas-algebra-tarasenkova-2025:
     kind: textbook
     file: 8-klas-algebra-tarasenkova-2025
+    printed_page_offset: 2
     author: Тарасенкова
     title: Алгебра
     grade: 8
@@ -4309,6 +4433,7 @@ sources:
   8-klas-biolohiya-anderson-2025:
     kind: textbook
     file: 8-klas-biolohiya-anderson-2025
+    printed_page_offset: 0
     author: Андерсон
     title: Біологія
     grade: 8
@@ -4331,6 +4456,7 @@ sources:
   8-klas-finans-plastun-2025:
     kind: textbook
     file: 8-klas-finans-plastun-2025
+    printed_page_offset: 3
     author: Пластун
     title: Підприємництво і фінансова грамотність
     grade: 8
@@ -4353,6 +4479,7 @@ sources:
   8-klas-fizyka-bariakhtar-2025:
     kind: textbook
     file: 8-klas-fizyka-bariakhtar-2025
+    printed_page_offset: 3
     author: Бар'яхтар
     title: Фізика
     grade: 8
@@ -4375,6 +4502,7 @@ sources:
   8-klas-heohrafiya-hilberh-2025:
     kind: textbook
     file: 8-klas-heohrafiya-hilberh-2025
+    printed_page_offset: 4
     author: Гільберг
     title: Географія
     grade: 8
@@ -4405,6 +4533,8 @@ sources:
   8-klas-hromadianska-osvita-vasylkiv-2025:
     kind: textbook
     file: 8-klas-hromadianska-osvita-vasylkiv-2025
+    printed_page_offset: 6
+    printed_pages_per_pdf_page: 2
     author: Васильків
     title: Громадянська освіта
     grade: 8
@@ -4427,6 +4557,7 @@ sources:
   8-klas-informatyka-ryvkind-2025:
     kind: textbook
     file: 8-klas-informatyka-ryvkind-2025
+    printed_page_offset: 3
     author: Ривкінд
     title: Інформатика
     grade: 8
@@ -4449,6 +4580,8 @@ sources:
   8-klas-istoria-ukr-hlibovska-2025:
     kind: textbook
     file: 8-klas-istoria-ukr-hlibovska-2025
+    printed_page_offset: 2
+    printed_pages_per_pdf_page: 2
     author: Хлібовська
     title: Історія України
     grade: 8
@@ -4473,6 +4606,7 @@ sources:
   8-klas-istoria-ukr-schupak-2025:
     kind: textbook
     file: 8-klas-istoria-ukr-schupak-2025
+    printed_page_offset: 0
     author: Щупак
     title: Історія України
     grade: 8
@@ -4502,6 +4636,7 @@ sources:
   8-klas-istoria-vsesvitnia-ladychenko-2025:
     kind: textbook
     file: 8-klas-istoria-vsesvitnia-ladychenko-2025
+    printed_page_offset: 2
     author: Ладиченко
     title: Всесвітня історія
     grade: 8
@@ -4524,6 +4659,7 @@ sources:
   8-klas-khimiya-hryhorovych-2025:
     kind: textbook
     file: 8-klas-khimiya-hryhorovych-2025
+    printed_page_offset: 3
     author: Григорович
     title: Хімія
     grade: 8
@@ -4546,6 +4682,7 @@ sources:
   8-klas-mystetstvo-komarovska-2025:
     kind: textbook
     file: 8-klas-mystetstvo-komarovska-2025
+    printed_page_offset: 0
     author: Комаровська
     title: Мистецтво
     grade: 8
@@ -4570,6 +4707,7 @@ sources:
   8-klas-pryrodnychi-nauky-mandrenko-2025:
     kind: textbook
     file: 8-klas-pryrodnychi-nauky-mandrenko-2025
+    printed_page_offset: 3
     author: Мандренко
     title: Природничі науки
     grade: 8
@@ -4592,6 +4730,7 @@ sources:
   8-klas-tekhnolohiyi-bilenko-2025:
     kind: textbook
     file: 8-klas-tekhnolohiyi-bilenko-2025
+    printed_page_offset: 2
     author: Біленко
     title: Технології
     grade: 8
@@ -4614,6 +4753,7 @@ sources:
   8-klas-ukrlit-avramenko-2025:
     kind: textbook
     file: 8-klas-ukrlit-avramenko-2025
+    printed_page_offset: 0
     author: Авраменко
     title: Українська література
     grade: 8
@@ -4636,6 +4776,7 @@ sources:
   8-klas-ukrlit-zabolotnyi-2025:
     kind: textbook
     file: 8-klas-ukrlit-zabolotnyi-2025
+    printed_page_offset: 2
     author: Заболотний
     title: Українська література
     grade: 8
@@ -4658,6 +4799,7 @@ sources:
   8-klas-ukrmova-avramenko-2025:
     kind: textbook
     file: 8-klas-ukrmova-avramenko-2025
+    printed_page_offset: 1
     author: Авраменко
     title: Українська мова
     grade: 8
@@ -4680,6 +4822,7 @@ sources:
   8-klas-ukrmova-zabolotnyi-2025:
     kind: textbook
     file: 8-klas-ukrmova-zabolotnyi-2025
+    printed_page_offset: 4
     author: Заболотний
     title: Українська мова
     grade: 8
@@ -4710,6 +4853,7 @@ sources:
   8-klas-zarlit-voloschuk-2025:
     kind: textbook
     file: 8-klas-zarlit-voloschuk-2025
+    printed_page_offset: 2
     author: Волощук
     title: Зарубіжна література
     grade: 8
@@ -4735,6 +4879,7 @@ sources:
   8-klas-zdorovia-vasylenko-2025:
     kind: textbook
     file: 8-klas-zdorovia-vasylenko-2025
+    printed_page_offset: 0
     author: Василенко
     title: Здоров’я, безпека та добробут
     grade: 8
@@ -4757,6 +4902,7 @@ sources:
   9-klas-algebra-merzliak-2017:
     kind: textbook
     file: 9-klas-algebra-merzliak-2017
+    printed_page_offset: 0
     author: Мерзляк
     title: Алгебра
     grade: 9
@@ -4779,6 +4925,7 @@ sources:
   9-klas-algebra-tarasenkova-2026:
     kind: textbook
     file: 9-klas-algebra-tarasenkova-2026
+    printed_page_offset: 1
     author: Тарасенкова
     title: Алгебра
     grade: 9
@@ -4812,6 +4959,7 @@ sources:
   9-klas-biolohiya-zadorozhnyi-2026:
     kind: textbook
     file: 9-klas-biolohiya-zadorozhnyi-2026
+    printed_page_offset: 2
     author: Задорожний
     title: Біологія
     grade: 9
@@ -4834,6 +4982,7 @@ sources:
   9-klas-finansova-rolik-2026:
     kind: textbook
     file: 9-klas-finansova-rolik-2026
+    printed_page_offset: 2
     author: Ролік
     title: Підприємництво і фінансова грамотність
     grade: 9
@@ -4856,6 +5005,7 @@ sources:
   9-klas-fizyka-bariakhtar-2022:
     kind: textbook
     file: 9-klas-fizyka-bariakhtar-2022
+    printed_page_offset: 1
     author: Бар'яхтар
     title: Фізика
     grade: 9
@@ -4886,6 +5036,7 @@ sources:
   9-klas-fizyka-zasiekina-2026:
     kind: textbook
     file: 9-klas-fizyka-zasiekina-2026
+    printed_page_offset: 3
     author: Засєкіна
     title: Фізика
     grade: 9
@@ -4908,6 +5059,7 @@ sources:
   9-klas-geografiia-boiko-2026:
     kind: textbook
     file: 9-klas-geografiia-boiko-2026
+    printed_page_offset: 2
     author: Бойко
     title: Географія
     grade: 9
@@ -4930,6 +5082,7 @@ sources:
   9-klas-heometriya-bevz-2026:
     kind: textbook
     file: 9-klas-heometriya-bevz-2026
+    printed_page_offset: 2
     author: Бевз
     title: Геометрія
     grade: 9
@@ -4952,6 +5105,7 @@ sources:
   9-klas-heometriya-merzliak-2017:
     kind: textbook
     file: 9-klas-heometriya-merzliak-2017
+    printed_page_offset: 0
     author: Мерзляк
     title: Геометрія
     grade: 9
@@ -4974,6 +5128,7 @@ sources:
   9-klas-hromadianska-osvita-pometun-2026:
     kind: textbook
     file: 9-klas-hromadianska-osvita-pometun-2026
+    printed_page_offset: 2
     author: Пометун
     title: Громадянська освіта
     grade: 9
@@ -4996,6 +5151,7 @@ sources:
   9-klas-informatyka-morze-2026:
     kind: textbook
     file: 9-klas-informatyka-morze-2026
+    printed_page_offset: 1
     author: Морзе
     title: Інформатика
     grade: 9
@@ -5020,6 +5176,7 @@ sources:
   9-klas-istorija-ukrajini-gisem-2017:
     kind: textbook
     file: 9-klas-istorija-ukrajini-gisem-2017
+    printed_page_offset: 0
     author: Гісем
     title: Історія України
     grade: 9
@@ -5042,6 +5199,7 @@ sources:
   9-klas-khimiya-popel-2017:
     kind: textbook
     file: 9-klas-khimiya-popel-2017
+    printed_page_offset: 0
     author: Попель
     title: Хімія
     grade: 9
@@ -5064,6 +5222,7 @@ sources:
   9-klas-khimiya-yaroshenko-2026:
     kind: textbook
     file: 9-klas-khimiya-yaroshenko-2026
+    printed_page_offset: 1
     author: Ярошенко
     title: Хімія
     grade: 9
@@ -5093,6 +5252,7 @@ sources:
   9-klas-mystetstvo-kondratova-2025:
     kind: textbook
     file: 9-klas-mystetstvo-kondratova-2025
+    printed_page_offset: 0
     author: Кондратова
     title: Мистецтво
     grade: 9
@@ -5117,6 +5277,7 @@ sources:
   9-klas-mystetstvo-masol-2017:
     kind: textbook
     file: 9-klas-mystetstvo-masol-2017
+    printed_page_offset: 0
     author: Масол
     title: Мистецтво
     grade: 9
@@ -5141,6 +5302,7 @@ sources:
   9-klas-pravoznavstvo-berendieiev-2026:
     kind: textbook
     file: 9-klas-pravoznavstvo-berendieiev-2026
+    printed_page_offset: 2
     author: Берендєєв
     title: Правознавство
     grade: 9
@@ -5163,6 +5325,7 @@ sources:
   9-klas-tekhnolohiyi-bilenko-2026:
     kind: textbook
     file: 9-klas-tekhnolohiyi-bilenko-2026
+    printed_page_offset: 1
     author: Біленко
     title: null
     grade: 9
@@ -5217,6 +5380,7 @@ sources:
   9-klas-ukrajinska-literatura-avramenko-2017:
     kind: textbook
     file: 9-klas-ukrajinska-literatura-avramenko-2017
+    printed_page_offset: 0
     author: Авраменко
     title: Українська література
     grade: 9
@@ -5239,6 +5403,7 @@ sources:
   9-klas-ukrajinska-mova-avramenko-2017:
     kind: textbook
     file: 9-klas-ukrajinska-mova-avramenko-2017
+    printed_page_offset: 0
     author: Авраменко
     title: Українська мова
     grade: 9
@@ -5261,6 +5426,7 @@ sources:
   9-klas-ukrlit-zabolotnyi-2026:
     kind: textbook
     file: 9-klas-ukrlit-zabolotnyi-2026
+    printed_page_offset: 2
     author: Заболотний
     title: Українська література
     grade: 9
@@ -5283,6 +5449,7 @@ sources:
   9-klas-vsesvitnia-istoriia-pometun-2026:
     kind: textbook
     file: 9-klas-vsesvitnia-istoriia-pometun-2026
+    printed_page_offset: 3
     author: Пометун
     title: Всесвітня історія
     grade: 9
@@ -5305,6 +5472,7 @@ sources:
   9-klas-zarubizhna-literatura-kovbasenko-2026:
     kind: textbook
     file: 9-klas-zarubizhna-literatura-kovbasenko-2026
+    printed_page_offset: 1
     author: Ковбасенко
     title: Зарубіжна література
     grade: 9
@@ -5330,6 +5498,7 @@ sources:
   9-klas-zdorovia-gushchyna-2026:
     kind: textbook
     file: 9-klas-zdorovia-gushchyna-2026
+    printed_page_offset: 2
     author: Гущина
     title: Здоров’я, безпека та добробут
     grade: 9
