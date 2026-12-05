@@ -1,0 +1,135 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-17-c1-08"
+  attempt_id: "a1-17-c1-08"
+  manifest_sha256: "594ec2f353dcbcbbabf0d9a2c0036b3c802320724f2855547dab64bb0999132b"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "e4f3f3382584ad06235882f23dc2bccb568f5d605525d27ac5f040ed913ef6ac"
+checks:
+  # Lesson 5 s1 uses the T-702 ownership model (search_text, Litvinova p. 259,
+  # rr-0851fbb1a4748012cedf, "належність когось або чогось певній особі").
+  # The keyed placement leads to a separate choice of objects and new labels.
+  closing_shape: clean
+  title_describes_job: [F-01]
+  # Neither module title field states an inventory quantity.
+  title_quantities: clean
+  # verify_words rr-80d5f72bb6ca050abf47, "Found: 49/49". inspect_words
+  # rr-6639fd9eb7961b2f8672 gives clean analyses in the cited W-record senses.
+  # T-701, search_text rr-f3dff0f8f2a3926bb300, attests "Рід іменників".
+  # verify_stress rr-969efbcb717012792133 gives "її — ok: її́".
+  # check_russian_shadow rr-534218d49a7fff9ffe64 returns "matches_russian": false
+  # for W-278. Batch check_text rr-2830fe9d6fc6be721f91 has zero shadow suspicions.
+  quoted_forms: clean
+  sequencing: [F-02]
+  # The stages isolate noun classification, two-owner agreement, shared-space
+  # agreement and recognition of rehearsed labels for her. The final task applies
+  # these across owners. Litvinova T-701/T-702 (search_text rr-f3dff0f8f2a3926bb300,
+  # rr-0851fbb1a4748012cedf) grounds classification and ownership. Each job has
+  # enough modelled work and practice to stand on its own within the pacing guide.
+  sizing: clean
+  # The fresh arc assigns these objects to position 8. PULS query_cefr_level records
+  # 3764/3767 distinguish "книжка (A1, іменник)" from "книга (A2, іменник)"
+  # (rr-9d05e5ce29ce8a740187, rr-def42014842fec7c219e). GRAC finds 13.24 and
+  # 16.28 per million respectively (rr-83163c1511e124802455, rr-e683071bb85aeb7ae9cb).
+  # The supported book comparison lets the A2-listed term reinforce the same gender.
+  # PULS rows 1333/2749/5041 place the pictured backpack, laptop and wallet at A2
+  # (rr-ac0f7816e02c3362b3bb, rr-279c0e58347afcb04f68, rr-6653287ad5e4c4eb200d).
+  # The shared-space tasks give them a purpose. W-209 has a PULS coverage miss
+  # (rr-29b461d6785749ac9dec). Live GRAC gives "relative = 6.36 per million"
+  # (rr-3f78791c1d8d579f7e26), a frequency observation only.
+  # Reusing family nouns in the first agreement lesson connects them to a new job.
+  inventory: clean
+  # The activity report shows workbook sorting, quiz and matching, form selection,
+  # then a return to quiz and matching. The repeat advances from two owners to mixed
+  # owner contrasts with rehearsed labels for her. Lesson 3's closed choices include
+  # a repair and vary owner and noun independently. Lesson 5 s1 adds open production
+  # by adapting a label after keyed reading. T-701 models "Вправа 261" (search_text,
+  # Litvinova p. 129, rr-f3dff0f8f2a3926bb300). T-704 models the plural-only exception
+  # (search_text, Litvinova p. 134, rr-5327a216fadbc0d48da3, "окуляри, двері, терези").
+  activities: clean
+  # T-703 supports the worked possessive example (search_text, Avramenko p. 178,
+  # rr-5e410c48c9e5bacb55a1, "її пенал"). The two video subjects match their listening
+  # uses at the topic level (search_resources catalogue IDs 860 and 796,
+  # rr-263d061a94ec35bf0e30 and rr-11e9655189ce8253b3e7).
+  evidence_fit: [F-03]
+  # S-701 (State Standard 2024, lines 661–662) is served by lessons 2 and 3.
+  # T-702 confirms the families (search_text rr-0851fbb1a4748012cedf).
+  # Early sequencing has a ULP S1 L7 precedent (search_text,
+  # ulp-1-00-lesson-notes_l0007_w004, rr-4a8b193ac419a2bd2b7e, and catalogue
+  # rr-ee3571a290f07da2f9e8, "ULP 1-07 More about your family in Ukrainian + Possessive Pronouns").
+  standard_and_ulp: [F-04]
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - { lesson: 3, field: title, quote: "Say which things belong to a group" }
+      - { lesson: 3, field: rationale, quote: "the three owner groups" }
+    dimension: job
+    severity: MINOR
+    claim: >-
+      The lesson title and rationale frame all the owners as groups, while s1 and a1
+      also teach ownership by one person addressed politely. Правопис 2019 § 60.2
+      (query_pravopys) explicitly attests «ввічливості у звертанні до однієї конкретної особи».
+      Name both kinds of owner in the framing so the polite singular route is visible.
+    evidence: { receipt: "rr-7c706109164b5881a65c" }
+  - id: F-02
+    status: active
+    locations:
+      - { lesson: 2, step: s1, quote: "Bridge from the position-4 family and pet chunks" }
+    dimension: learner_fit
+    severity: MINOR
+    claim: >-
+      The fresh position-4 plan models the father, mother and sister combinations explicitly.
+      It introduces the child and cat nouns in lessons 2 and 3, with other worked possessive
+      captions. Position 8 presents «мій кіт» and «твоя дитина» as recalled chunks even
+      though those exact combinations are unspecified in that earlier plan. The words are
+      available. VESUM inspect_words finds clean analyses for W-203 and W-202, including
+      "**кіт** — CLEAN (clean=1, marked=0)" and "**дитина** — CLEAN (clean=1, marked=0)".
+      Model the two combinations once before asking learners to use them as evidence for agreement.
+    evidence: { receipt: "rr-6639fd9eb7961b2f8672" }
+  - id: F-03
+    status: active
+    locations:
+      - { lesson: 1, step: s1, quote: "the door in the study-room picture" }
+      - { lesson: 2, step: s1, quote: "give the textbook a recognisable course cover and the book a different cover" }
+      - { lesson: 4, activity: a3, quote: "Match pictured belongings to complete labels." }
+      - { lesson: 5, step: s1, quote: "place each pictured item with its shown owner" }
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      The locked manifest supplies no I-records for these required visual cues.
+      R-36 requires a sourced picture and credit. The search_resources query for
+      classroom objects returned "No catalogue resources found." The study-room
+      picture query returned ULP catalogue record 356, a podcast about plural nouns.
+      The pack builder needs to source and lock the pictures that carry the object
+      and owner cues before these tasks can be built as specified.
+    unsupported_by_source:
+      searches:
+        - { receipt: "rr-f6342634186372df0960", outcome: "no_hits" }
+        - { receipt: "rr-801ced850481936edbda", outcome: "hits_but_no_support" }
+  - id: F-04
+    status: active
+    locations: []
+    scope: { lesson: 4 }
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      The five agreeing families fulfil S-701. The position-8 registry entry G-a1-030
+      also names the fixed forms for his and her. Lesson 4 rehearses labels for her,
+      and the paired grammar point remains deferred. T-703 attests the possessive sense
+      for his (search_text, 6-klas-ukrmova-avramenko-2023_s0181,
+      rr-5e410c48c9e5bacb55a1, "його відповідь"). The exact possessive stress query
+      still returns "його — pending" and СУМ-20 has no ingested entry.
+      The evidence-pack and word-store owners should resolve that exact-form gap
+      before the registry point can be completed.
+    expected: "його — pending"
+    unsupported_by_source:
+      searches:
+        - { receipt: "rr-596852fdec5ec436aa10", outcome: "no_hits" }
+        - { receipt: "rr-e36dcf074f4b45aac8bc", outcome: "no_hits" }
