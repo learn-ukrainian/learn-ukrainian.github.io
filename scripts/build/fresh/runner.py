@@ -1589,7 +1589,9 @@ def run_lesson(
     gate_path = state_dir / f"lesson-{n}.gates.yaml"
     ledger_path = state_dir / f"lesson-{n}.regeneration.yaml"
 
-    def finish(row: dict[str, Any] | None = None, *, awaiting_requires: bool = False) -> dict[str, Any]:
+    def finish(
+        row: dict[str, Any] | None = None, *, awaiting_requires: bool = False, record_attempt: bool = True
+    ) -> dict[str, Any]:
         if row is not None:
             row = {**row, "reason": public_diagnostic(row["reason"], repo_root)}
             rows[:] = [prior for prior in rows if prior["check"] != row["check"]]
@@ -1615,7 +1617,7 @@ def run_lesson(
         ).validate(doc)
         lock.write(gate_path, lock.yaml_bytes(doc))
         bad = next((r for r in rows if r["status"] == "failed"), None)
-        if bad is not None and not awaiting_requires:
+        if bad is not None and not awaiting_requires and record_attempt:
             record_failure(ledger_path, slug, n, bad, ledger_inputs)
         result = {**doc, "passed_through": bad["check"] if bad else 11, "manifest_sha256": None}
         if awaiting_requires:
@@ -1664,7 +1666,10 @@ def run_lesson(
     if row["status"] == "failed":
         return finish(row)
     if (image_failure := check_image_files(lesson, pack, repo_root)) is not None:
-        return finish(image_failure)
+        # A picture whose committed bytes do not match its lock is a checkout precondition, not a
+        # content attempt: restoring the file changes no hashed input, so recording it would leave
+        # the lesson terminal after the fix. A missing record is the pack's and stays recorded.
+        return finish(image_failure, record_attempt=image_failure["code"] != "image_file_unverified")
     if level == "a1":
         row["details"] = {"draft_report": draft_report(plan, [draft])}
     rows.append(row)

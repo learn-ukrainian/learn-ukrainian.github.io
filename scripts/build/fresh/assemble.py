@@ -576,6 +576,16 @@ def gloss_replacer(words_store: dict[str, Any], *, include_english: bool = True)
     return replace_gloss
 
 
+def writer_markdown_text(text: str) -> str:
+    """Encode writer text for MDX Markdown context with no Markdown link or image syntax (#13687).
+
+    ``mdx_safe_text`` neutralises HTML, JSX and ESM; it leaves ``[`` active, so ``![alt](url)`` (also
+    formed only after ``{{uk:...}}`` unwrapping joins fragments) would render a picture with no locked
+    record or credit. The entity displays the same character. Engine-built links do not use this.
+    """
+    return mdx_safe_text(text, preserve_heading_markup=True).replace("[", "&#91;")
+
+
 def render_unit_piece(text: str, replace_gloss: Any) -> str:
     """The renderer's output for one expanded unit's (stressed) text.
 
@@ -2407,7 +2417,7 @@ class _UrokWriter:
                 encoded = (
                     encode_js_json_string(fragment.piece)
                     if fragment.codec == CODEC_JS_JSON_STRING
-                    else mdx_safe_text(fragment.piece, preserve_heading_markup=True)
+                    else writer_markdown_text(fragment.piece)
                 )
                 # Plain units track their source entities; check 9 decodes them
                 # only after verifying their exact location in the final page.
@@ -2488,7 +2498,7 @@ def _render_urok_markdown(
         return [
             encode_js_json_string(piece)
             if codec == CODEC_JS_JSON_STRING
-            else mdx_safe_text(piece, preserve_heading_markup=True)
+            else writer_markdown_text(piece)
         ]
 
     def joined(cells: list[list[str | _UnitFragment]], separator: str) -> list[str | _UnitFragment]:
@@ -3148,7 +3158,7 @@ def check_9_stress_and_render(
             act_payload["title"] = ""
         if act_payload.get("type") in _PAGE_INSTRUCTION_FIELD and act_payload.get("instruction"):
             act_payload["title"] = act_payload["instruction"]
-        act_payload["title"] = mdx_safe_text(act_payload["title"])
+        act_payload["title"] = mdx_safe_text(act_payload["title"]).replace("[", "&#91;")
         # The parser already preserves host metadata in each quiz question. Resolve
         # media here from the locked pack rather than accepting a writer-supplied URL.
         for item in act_payload.get("items") or []:

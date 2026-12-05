@@ -1200,7 +1200,8 @@ def test_run_lesson_refuses_changed_image_file(tmp_path, monkeypatch):
     """Defect class: a saved-draft build renders a picture whose committed bytes no longer match its locked record (#13687).
 
     A build of a saved draft skips writer preflight, and replacing a committed picture changes no
-    hashed build input, so the runner itself must re-verify the file before assembly.
+    hashed build input, so the runner itself must re-verify the file before assembly. Restoring the
+    file changes no hashed input either, so the refusal must not leave the lesson terminal.
     """
     draft, plan, pack, words = _image_fixture(["I-1"], planned=["I-1"], target="W-1")
     picture = tmp_path / pack["images"][0]["file"]
@@ -1216,6 +1217,10 @@ def test_run_lesson_refuses_changed_image_file(tmp_path, monkeypatch):
     assert (failed["check"], failed["code"], failed["layer"], failed["token"]) == (4, "image_file_unverified", "pack", "I-1")
     assert "lock_mismatch" in failed["reason"]
     assert not (tmp_path / "site" / "1.mdx").exists()
+
+    picture.write_bytes(b"locked picture bytes")
+    report, _state, _seen = _run_contract(tmp_path, monkeypatch, draft, plan, pack, words)
+    assert [row["status"] for row in report["checks"][:4]] == ["passed"] * 4, report
 
 
 @pytest.mark.parametrize("target", [None, "W-1"], ids=["no_target", "with_target"])
