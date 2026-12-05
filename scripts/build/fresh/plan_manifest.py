@@ -174,6 +174,10 @@ def sha256_bytes(data: bytes) -> str:
 #: root — e.g. schemas/module-plan-v2.schema.json, or
 #: scripts/curriculum/validate/placement_table.yaml (issue #8889 r5 §B2).
 _CODE_ROOTS = ("schemas", "scripts")
+# A1 reviews promoted before the choice contract revision pin the former
+# plan-schema bytes. New manifests still require a current provisional report.
+_PRE_CHOICE_PLAN_SCHEMA = "112982f5ff3a7477596a52dce0003e3c7cf9579c98a41eca068a31f6087776e2"
+_PLAN_SCHEMA_REL = "schemas/module-plan-v2.schema.json"
 #: C29 reads this data from the installed repository, like code inputs, even
 #: when validating a separate curriculum tree. Other registry data stays local
 #: to that tree; do not broaden this exception to the registry directory.
@@ -350,6 +354,8 @@ def validate_report_problems(
             continue
         if current_sha(root, path) == recorded:
             continue
+        if level == "a1" and plan_transition and path == _PLAN_SCHEMA_REL and recorded == _PRE_CHOICE_PLAN_SCHEMA:
+            continue
         other = _other_plan(path, plan_rel)
         if other is None:
             problems[path] = "changed since the plan-validate report read it"
@@ -369,6 +375,8 @@ def _report_outcome(
     plan: dict,
     report_plan_hashes: dict[str, str],
     pack_sha: str,
+    *,
+    promoted: bool = False,
 ) -> dict:
     """Validate a live provisional report before taking its reviewer-visible outcomes."""
     report_path = state_dir(root, level, slug) / VALIDATE_REPORT_NAME
@@ -385,6 +393,9 @@ def _report_outcome(
         plan_rel = plan_path.relative_to(root).as_posix()
         position = plan["arc_ref"]["position"]
         recorded_inputs = report["inputs"]
+        legacy_choices = (
+            level == "a1" and promoted and recorded_inputs.get(_PLAN_SCHEMA_REL) == _PRE_CHOICE_PLAN_SCHEMA
+        )
         if not isinstance(recorded_inputs, dict):
             raise ValueError("malformed inputs map")
         for path, digest in sorted(recorded_inputs.items()):
@@ -405,6 +416,8 @@ def _report_outcome(
                 raise PlanReviewError(VALIDATE_REPORT_REFUSED, f"{path}: missing validator input", [path]) from None
             if sha256_bytes(data) == digest:
                 continue
+            if legacy_choices and path == _PLAN_SCHEMA_REL:
+                continue
             prior = _other_plan(path, plan_rel)
             why = ""
             if prior is not None:
@@ -415,7 +428,9 @@ def _report_outcome(
             raise PlanReviewError(
                 VALIDATE_REPORT_REFUSED, f"{path}: changed since the plan-validate report read it{detail}", [path]
             )
-        missing = provisional_input_paths(plan_path, level, position) - recorded_inputs.keys()
+        missing = provisional_input_paths(
+            plan_path, level, position, legacy_a1_choices=legacy_choices,
+        ) - recorded_inputs.keys()
         if missing:
             raise PlanReviewError(
                 VALIDATE_REPORT_REFUSED, "validate_report_dependency_missing: " + ", ".join(sorted(missing)),
@@ -479,7 +494,9 @@ def _project_shared_context(
         if promoted_sha is not None:
             report_plan_hashes[promoted_sha] = pack_sha
         sections = plan_context.project(root, level, slug, plan)
-        outcome = _report_outcome(root, level, slug, plan_path, plan, report_plan_hashes, pack_sha)
+        outcome = _report_outcome(
+            root, level, slug, plan_path, plan, report_plan_hashes, pack_sha, promoted=promoted_sha is not None,
+        )
         return lock.yaml_bytes({**sections, "validate_outcome": json_bytes(outcome).decode("utf-8")})
     except PlanReviewError:
         raise

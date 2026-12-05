@@ -5325,22 +5325,12 @@
     {
       "path": "scripts/build/fresh/runner.py",
       "code": "arg-type",
-      "message": "Argument 1 to \"get\" of \"dict\" has incompatible type \"Any | None\"; expected \"str\""
-    },
-    {
-      "path": "scripts/build/fresh/runner.py",
-      "code": "arg-type",
       "message": "Argument 1 to \"lookup_form\" has incompatible type \"None | str\"; expected \"str\""
     },
     {
       "path": "scripts/build/fresh/runner.py",
       "code": "arg-type",
       "message": "Argument 2 to \"_analyses\" has incompatible type \"None | str\"; expected \"str\""
-    },
-    {
-      "path": "scripts/build/fresh/runner.py",
-      "code": "arg-type",
-      "message": "Argument 2 to \"_choice_key\" has incompatible type \"Any | None\"; expected \"str\""
     },
     {
       "path": "scripts/build/fresh/runner.py",

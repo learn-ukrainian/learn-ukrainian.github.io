@@ -91,6 +91,15 @@ unchanged.
 **Timing (r4).** r3 said "before the evidence pack is locked", which contradicted rule 3 (a locked pack) and the returned `pack_lock`. Fixed: the pack builder produces a **provisional** pack (built, `pack-verify` green, lock written), the plan review binds to that lock, and on APPROVE the plan's `evidence_ref.sha256` is **promoted** to it. A pack change after the review is a new manifest and a re-review, as §3 already says.
 **Receives** the manifest inputs. These include the module plan, the accepted decisions for the level (the arc's decisions and §8), the generated scope sidecar, and the `plan-validate` report with zero failures and any `not_checked` items or notes. The manifest also pins the arc position and neighbours, the full planned learner state before this position, the grammar registry, the provisional evidence pack and cited word records, the requirements, and the arc's system-or-chunk table.
 
+The owner approved A1 activity contract revision 2 for #8397 on 2026-12-05 at 15:01 UTC.
+Contract 1 receives the provisional plan validator's record checks for each
+`item_kinds` declaration. It judges whether the admitted items serve the teaching
+purpose. Historical `a1_choice_undeclared` results mean the old review did not
+establish representability. In Contract 2, review the rendered question and feedback
+against the plan's bindings and the provenance of each `record_derived` option.
+For a teach-hosted English item, confirm that the named step teaches the recorded fact
+before the learner reaches the choice.
+
 Outside A1, the manifest also pins `inputs.v1_totals` (#9166). This records activities and response opportunities by placement and type for the v1 module of the same slug, or records that no module maps to this position. The reviewer may consult that material as full-access context. For A1, the manifest omits this pin and the reviewer limits curriculum context to the fresh edition under DEC-397F-A1CLEAN. The published A1-v1 edition is reserved for the blind benchmark.
 **Judges** (each is a named check in the return file, `clean` or findings):
 - `closing_shape`, `title_describes_job`, `title_quantities`, `quoted_forms` — the four delegated checks: closing shape (b) is justified for this module; module title and subtitle describe what the lessons do (R-07); **a quantity stated in a title that names an inventory noun** (letters, words, cases, tenses — not "seven days", per §2a) equals the scope sidecar; every Ukrainian word form quoted in a prose field is attested in the cited sources with a marker-free analysis in that sense (principle 2);

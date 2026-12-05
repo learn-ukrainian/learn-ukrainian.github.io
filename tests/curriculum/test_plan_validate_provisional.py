@@ -14,6 +14,7 @@ from pathlib import Path
 import pytest
 import yaml
 
+from scripts.curriculum.evidence import lock
 from scripts.curriculum.validate import codes
 from scripts.curriculum.validate.validate import main as validate_main
 from scripts.curriculum.validate.validate import validate_plan
@@ -162,4 +163,45 @@ def test_plan_bytes_override_replaces_the_file_bytes(env: Env) -> None:
 def produced_provisional_codes(root: Path) -> set[str]:
     """The codes the provisional mode produces, for the every-code-is-produced registry test."""
     env = build_env(root)
-    return validate_plan(LEVEL, SLUG, plan_path=env.plan_path, provisional_pack=True).codes()
+    green = validate_plan(LEVEL, SLUG, plan_path=env.plan_path, provisional_pack=True).codes()
+    _unrepresentable_a1_choices(env)
+    return green | validate_plan(LEVEL, SLUG, plan_path=env.plan_path, provisional_pack=True).codes()
+
+
+def _unrepresentable_a1_choices(env: Env) -> None:
+    plan = yaml.safe_load(env.plan_path.read_bytes())
+    activities = plan["lessons"][0]["activities"]
+    activities[0]["item_kinds"] = [{
+        "kind": "listening", "options_from": "clips", "target_record": "W-001", "option_records": ["V-001", "V-002"],
+    }]
+    del activities[2]["item_kinds"]
+    env.plan_path.write_bytes(yaml.safe_dump(plan, allow_unicode=True, sort_keys=False).encode("utf-8"))
+
+
+def test_provisional_choice_gate_refuses_undeclared_items_and_uncited_clips(env: Env) -> None:
+    assert validate_provisional(env) == 0
+    valid = _report(env)
+    assert any(row["code"] == codes.A1_CHOICE_CHECKED and "a1 (quiz) item 1" in row["message"] for row in valid["notes"])
+    _unrepresentable_a1_choices(env)
+    assert validate_provisional(env) == 1
+    assert {(row["code"], row["message"]) for row in _report(env)["failures"]} == {
+        (codes.A1_CHOICE_UNREPRESENTABLE, "a1 (quiz) item 1: choice_video_not_cited"),
+        (codes.A1_CHOICE_UNDECLARED, "a3 (quiz): item count and representability are unknown"),
+    }
+
+    plan = yaml.safe_load(env.plan_path.read_bytes())
+    pack = yaml.safe_load(env.pack_path.read_bytes())
+    lesson = plan["lessons"][0]
+    letters = lesson["inventory"]["phonetics"]["letters"]
+    lesson["activities"][0]["item_kinds"] = [{
+        "kind": "letter", "options_from": "letters", "target_record": "V-009", "option_records": letters,
+    }]
+    lesson["activities"][2]["item_kinds"] = [
+        {"kind": "comprehension", "options_from": "text", "host": {"kind": "dialogue"}},
+    ]
+    lesson["videos"].append({"evidence": "V-009", "use": "Before the first choice."})
+    pack["videos"].append({"id": "V-009", "url": "https://example.org/cue", "models": {"letters": letters[:1]}})
+    lock.write(env.pack_path, lock.yaml_bytes(pack))
+    env.plan_path.write_bytes(lock.yaml_bytes(plan))
+    assert validate_provisional(env) == 1
+    assert {row["code"] for row in _report(env)["failures"]} == {codes.CHOICE_OPTION_NOT_DECODABLE}

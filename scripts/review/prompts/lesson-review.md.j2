@@ -290,6 +290,9 @@ The planned learner state, immersion rule, gate report, style card and any built
 {{ lesson_content | fence("mdx") }}
 
 ### Lesson Provenance
+{% if manifest.level == "a1" %}
+For an A1 choice span with `option_origin: record_derived`, check the cited option and key against the planned records and the rendered item. For a teach-hosted English check, verify the learner sees the stated fact in the named teach step before answering. Judge whether the question and feedback test that fact.
+{% endif %}
 {{ provenance_text | fence("yaml") }}
 
 {% for act in activity_data_files %}

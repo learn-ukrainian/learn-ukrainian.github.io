@@ -102,7 +102,8 @@ Every span in the final lesson-<n>.provenance.yaml carries:
 3. `option_origin` and `is_key` — for every learner choice span:
    - option_origin: "store" when choices come from engine store-generated form options
      (form-choice; ref carries word record id W-...).
-   - option_origin: "writer_typed" otherwise.
+   - option_origin: "record_derived" for options resolved from A1 plan records.
+   - option_origin: "writer_typed" for other draft options.
    - is_key: true for correct choice(s), false for distractors.
    - null / None for non-choice spans.
    Blame rule: R2b blames nothing with option_origin: writer_typed and is_key: false.
@@ -180,6 +181,7 @@ from jsonschema import Draft202012Validator
 from scripts.audit.check_no_internal_ids import DOCS_DIR, INTERNAL_ID_PATTERNS, scan_text
 from scripts.build.fresh.learner_record_ids import RAW_RECORD_ID, component_props_from_jsx, find_raw_record_id
 from scripts.build.fresh.path_guard import checked_existing_path
+from scripts.build.fresh.record_choices import ChoiceError, materialize_activities
 from scripts.curriculum import pedagogy_config as config
 from scripts.curriculum.evidence import lesson_lock, lock, publication
 from scripts.curriculum.evidence.sources import Sources
@@ -547,7 +549,7 @@ _PAGE_ITEM_FIELDS: dict[str, dict[str, Any]] = {
         "explanation": "explanation",
         "opt": ("options", None),
     },
-    "image-to-letter": {"explanation": "explanation", "opt": ("options", None)},
+    "image-to-letter": {"prompt": "question", "explanation": "explanation", "opt": ("options", None)},
     "odd-one-out": {"prompt": "prompt", "explanation": "explanation", "opt": ("words", None)},
     "unjumble": {"prompt": "jumbled", "answer": "answer", "explanation": "explanation"},
     "anagram": {"answer": "answer", "explanation": "explanation"},
@@ -1073,7 +1075,7 @@ def assemble_expanded_document(
                 "text": clean,
             }
         )
-        record_kind = derive_record_kind(ref, tab) if source == "record" else None
+        record_kind = (record_kind or derive_record_kind(ref, tab)) if source == "record" else None
         spans.append(
             {
                 "tab": tab,
@@ -1312,7 +1314,11 @@ def assemble_expanded_document(
         act["id"]: act for act in lesson_entry.get("activities", []) if isinstance(act, dict) and "id" in act
     }
 
-    for act in draft.get("activities", []):
+    try:
+        activities, resolved_choices = materialize_activities(draft, lesson_entry, pack, words_store, repo_root=repo_root)
+    except ChoiceError as error:
+        raise AssemblerError(str(error), "could not bind a planned choice") from error
+    for act in activities:
         if not isinstance(act, dict):
             continue
         act_id = act.get("id")
@@ -1501,7 +1507,15 @@ def assemble_expanded_document(
                     else:
                         add_unit("vpravy", act_step, act_id, item_idx, "answer", role, span_text, source="writer_prose")
 
-            if act_type == "odd-one-out" and "words" in item:
+            resolved_choice = resolved_choices.get((act_id, item_idx))
+            if resolved_choice is not None:
+                for opt_idx, option in enumerate(resolved_choice.options):
+                    add_unit(
+                        "vpravy", act_step, act_id, item_idx, f"opt_{opt_idx}", "item_option", option.text,
+                        source="record", ref=option.ref, record_kind=option.record_kind,
+                        option_origin="record_derived", is_key=opt_idx == resolved_choice.key,
+                    )
+            elif act_type == "odd-one-out" and "words" in item:
                 words_list = item.get("words") or []
                 corr_idx = item.get("correct") if isinstance(item.get("correct"), int) else None
                 ans_str = str(item.get("answer")) if item.get("answer") is not None else None
@@ -2972,8 +2986,12 @@ def check_9_stress_and_render(
                     layer="plan",
                 )
 
+    try:
+        choices, _ = materialize_activities(draft, lesson_entry, pack, words_store, repo_root=repo_root)
+    except ChoiceError as error:
+        return CheckResult(check=9, passed=False, reason=str(error), layer="writer")
     stressed_activities, activity_pieces = apply_stress_to_activities(
-        draft.get("activities", []),
+        choices,
         stressed_doc,
         replace_gloss,
         activity_types={aid: str(act.get("type") or "") for aid, act in plan_acts_by_id.items()},
@@ -3009,7 +3027,10 @@ def check_9_stress_and_render(
         # The parser already preserves host metadata in each quiz question. Resolve
         # media here from the locked pack rather than accepting a writer-supplied URL.
         for item in act_payload.get("items") or []:
-            if isinstance(item, dict) and item.get("kind") == "listening":
+            if isinstance(item, dict) and (
+                (item.get("host") or {}).get("kind") == "video"
+                or (item.get("kind") == "listening" and "options_from" not in item)
+            ):
                 host = item.get("host") or {}
                 video = next((v for v in pack.get("videos", []) if v.get("id") == host.get("ref")), None)
                 if host.get("kind") != "video" or video is None:

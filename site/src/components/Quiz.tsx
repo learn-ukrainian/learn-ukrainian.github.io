@@ -9,6 +9,20 @@ import {
   useChromeLocale,
 } from '../lib/i18n/useChromeLocale';
 
+export interface ChoiceImage {
+  kind: 'image';
+  src: string;
+  alt: string;
+  credit: string;
+  credit_url: string;
+}
+
+type ChoiceMedia = ChoiceImage
+  | { kind: 'audio'; src: string }
+  | { kind: 'beat'; count: number; position: number };
+
+const LOCAL_AUDIO = /^\/(?:[A-Za-z0-9_.-]+\/)*[A-Za-z0-9_.-]+\.(?:mp3|ogg|oga|opus|wav|m4a)$/i;
+
 interface QuizQuestionProps {
   /**
    * @schemaDescription Question value consumed by this component.
@@ -44,9 +58,12 @@ interface QuizQuestionProps {
    */
   isUkrainian?: boolean;
   host?: { kind: string; url?: string; label?: string };
+  optionMedia?: (ChoiceMedia | null)[];
 }
 
-export function QuizQuestion({ question, options, correctIndex, explanation, optionWhy, isUkrainian, host }: QuizQuestionProps) {
+export function QuizQuestion({
+  question, options, correctIndex, explanation, optionWhy, isUkrainian, host, optionMedia,
+}: QuizQuestionProps) {
   // Fresh random order after hydration, tracking original indices
   const indexedOptions = useMemo(
     () => options.map((opt, i) => ({ opt, originalIndex: i })),
@@ -78,27 +95,58 @@ export function QuizQuestion({ question, options, correctIndex, explanation, opt
       <p className={styles.questionText}>{parseMarkdown(question)}</p>
       {host?.kind === 'video' && host.url && (
         <div data-activity="listening-host">
-          <YouTubeVideo url={host.url} label={host.label} />
+          {LOCAL_AUDIO.test(host.url)
+            ? <audio controls preload="none" src={host.url} aria-label={host.label} />
+            : <YouTubeVideo url={host.url} label={host.label} />}
         </div>
       )}
       <div className={styles.options} data-activity="quiz-options">
-        {shuffledOptions.map((item, index) => (
-          <button
-            key={index}
-            className={`${styles.option} ${showResult
-              ? index === correctShuffledIndex
-                ? styles.correct
-                : index === selected
-                  ? styles.incorrect
-                  : ''
-              : ''
-              } ${selected === index ? styles.selected : ''}`}
-            onClick={() => handleSelect(index)}
-            disabled={showResult}
-          >
-            {parseMarkdown(item.opt)}
-          </button>
-        ))}
+        {shuffledOptions.map((item, index) => {
+          const media = optionMedia?.[item.originalIndex];
+          const choice = (
+            <button
+              key={index}
+              className={`${styles.option} ${showResult
+                ? index === correctShuffledIndex
+                  ? styles.correct
+                  : index === selected
+                    ? styles.incorrect
+                    : ''
+                : ''
+                } ${selected === index ? styles.selected : ''}`}
+              onClick={() => handleSelect(index)}
+              disabled={showResult}
+            >
+              {media?.kind === 'image' && (
+                <img src={media.src} alt={media.alt === item.opt ? '' : media.alt} loading="lazy" className={styles.choiceImage} />
+              )}
+              {media?.kind === 'beat' && (
+                <span aria-hidden="true">
+                  {Array.from({ length: media.count }, (_, beat) => beat + 1 === media.position ? '●' : '○').join(' ')}
+                  {' '}
+                </span>
+              )}
+              {parseMarkdown(item.opt)}
+            </button>
+          );
+          if (media?.kind === 'audio') {
+            return (
+              <div key={index} className={styles.mediaChoice}>
+                <audio controls preload="none" src={media.src} aria-label={item.opt} />
+                {choice}
+              </div>
+            );
+          }
+          if (media?.kind === 'image') {
+            return (
+              <div key={index} className={styles.mediaChoice}>
+                {choice}
+                <small><a href={media.credit_url}>{media.credit}</a></small>
+              </div>
+            );
+          }
+          return choice;
+        })}
       </div>
       {showResult && (
         <div
@@ -128,6 +176,8 @@ export function QuizQuestion({ question, options, correctIndex, explanation, opt
 
 interface QuizQuestionItem {
   host?: { kind: string; url?: string; label?: string };
+  /** @schemaDescription Record-derived media aligned to the options in their original order. */
+  option_media?: (ChoiceMedia | null)[];
   /**
    * @schemaDescription Question value consumed by this component.
    * @ukrainianText true
@@ -216,6 +266,7 @@ export default function Quiz({ questions, instruction, children, isUkrainian: ba
               explanation={item.explanation}
               optionWhy={item.optionWhy}
               host={item.host}
+              optionMedia={item.option_media}
               isUkrainian={isUkrainian}
             />
           );

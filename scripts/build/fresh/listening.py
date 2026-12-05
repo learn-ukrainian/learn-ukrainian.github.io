@@ -18,6 +18,18 @@ _MODEL_LETTERS = load_schema("evidence-pack-v1.schema.json")["$defs"]["video_rec
 LETTER_SOUNDS = {letter: tuple(sounds) for letter, sounds in _MODEL_LETTERS["x-sound-sequences"].items()}
 
 
+def matching_model(target_ref: str | None, video: dict, words: dict) -> bool:
+    """Whether a clip explicitly models a store form, formula or sound target."""
+    record: dict[str, Any] = next((w for w in words.get("words", []) if w.get("id") == target_ref), {})
+    if record.get("kind") == "formula":
+        return (
+            bool(video.get("url") and record.get("text") and record.get("parts"))
+            and target_ref in (video.get("models") or {}).get("words", [])
+        )
+    _, error = model_target(target_ref, video["id"], {"videos": [video]}, words)
+    return error is None
+
+
 def model_target(
     target_ref: str | None, video_ref: str, pack: dict[str, Any], words: dict[str, Any]
 ) -> tuple[str | None, str | None]:

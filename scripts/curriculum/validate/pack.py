@@ -26,7 +26,7 @@ import yaml
 from . import codes
 from .loader import PlanError
 
-PACK_LISTS = ("texts", "exercises", "examples", "errors", "videos", "standard")
+PACK_LISTS = ("texts", "exercises", "examples", "errors", "videos", "images", "standard")
 
 _LOCK_TOKEN = re.compile(r"^([0-9a-f]{64})\b")
 
@@ -83,6 +83,8 @@ class Pack:
     examples: dict[str, tuple[str, tuple[str, ...]]] = field(default_factory=dict)
     #: Recap refs retain their section and raw fields for field admission and source attribution.
     recap_records: dict[str, tuple[str, dict]] = field(default_factory=dict)
+    #: Locked source fields needed to resolve record-derived choices exactly as the writer does.
+    choice_media: dict[str, list[dict]] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -104,6 +106,7 @@ class WordRecord:
 class WordStore:
     path: Path
     records: dict[str, WordRecord] = field(default_factory=dict)
+    choice_records: list[dict] = field(default_factory=list)
 
 
 def load_pack(pack_path: Path) -> Pack:
@@ -126,6 +129,7 @@ def load_pack(pack_path: Path) -> Pack:
     record_texts: dict[str, str] = {}
     examples: dict[str, tuple[str, tuple[str, ...]]] = {}
     recap_records: dict[str, tuple[str, dict]] = {}
+    choice_media: dict[str, list[dict]] = {"videos": [], "images": []}
     for list_name in PACK_LISTS:
         records = data.get(list_name, [])
         if records is None:
@@ -140,6 +144,8 @@ def load_pack(pack_path: Path) -> Pack:
             if record["id"] in ids:
                 raise PlanError(codes.DUPLICATE_PACK_ID, f"{pack_path}: id {record['id']} appears twice")
             ids.add(record["id"])
+            if list_name in choice_media:
+                choice_media[list_name].append(record)
             if list_name == "errors":
                 error_ids.add(record["id"])
             if list_name == "texts" and isinstance(record.get("quote"), str):
@@ -179,6 +185,7 @@ def load_pack(pack_path: Path) -> Pack:
         record_texts=record_texts,
         examples=examples,
         recap_records=recap_records,
+        choice_media=choice_media,
     )
 
 
@@ -259,4 +266,4 @@ def load_words(words_path: Path) -> WordStore:
             tagged_forms=tuple(tagged_forms),
             gloss_en=entry["gloss_en"] if isinstance(entry.get("gloss_en"), str) else None,
         )
-    return WordStore(path=words_path, records=records)
+    return WordStore(path=words_path, records=records, choice_records=data["words"])

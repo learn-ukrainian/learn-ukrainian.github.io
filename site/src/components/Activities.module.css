@@ -163,6 +163,24 @@
   cursor: default;
 }
 
+.mediaChoice {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.mediaChoice audio {
+  max-width: 100%;
+}
+
+.choiceImage {
+  display: block;
+  max-width: 100%;
+  max-height: 12rem;
+  margin: 0 auto 0.4rem;
+}
+
 /* ============= FEEDBACK ============= */
 .feedback {
   margin-top: 10px;

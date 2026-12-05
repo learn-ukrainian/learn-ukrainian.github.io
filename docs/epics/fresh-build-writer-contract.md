@@ -70,6 +70,30 @@ The plan requires `incidental` words to be glossed inline (§2). The writer may 
 
 ### 1e. A1 choice items and scored feedback (#8889, A1 phase)
 
+The owner approved activity contract revision 2 for #8397 on 2026-12-05 at 15:01 UTC.
+For each record-derived item, write `kind`, `options_from`, `question`, `explanation`
+and `option_why` in the same item order as the plan's `item_kinds`. The plan selects
+the evidence and the engine derives options, media and the key. Match each feedback
+sentence to the option at that index. Computed choices use ascending numerical order.
+
+| Kind and option source | Activity | How the engine derives the key |
+| --- | --- | --- |
+| `listening/clips` | Quiz | The only cited, same-origin clip whose models include the target |
+| `listening/glosses` | Quiz | The store gloss of the word the hosted clip models |
+| `listening/images` | Quiz | The cited picture whose record depicts the word the hosted clip models |
+| `letter/letters` | Quiz, image-to-letter, odd-one-out | The modeled letter or first letter of the selected learner form |
+| `feature/diagrams` | Quiz | The image record depicting the target in the cited textbook contrast |
+| `feature/beats`, `feature/syllable-numbers`, `feature/syllable-counts` | Quiz | The verified stress position or the syllable count of the selected store form |
+| `teach-content/teach-options` | Quiz | The answer recorded in the lesson's own English teach-step check |
+
+Place a hosted recording before the activity. For an English content check, print its
+recorded fact in a prose or tip block of the named teach step before the item. The draft schema
+forbids option texts, keys and URLs in these record-derived items. Check 7 verifies bindings,
+unique keys, host placement and feedback alignment. The renderer emits record-sourced options
+and their provenance. The soft sign remains ineligible as a sound target.
+
+Other choice items use the following payloads.
+
 For each A1 choice item (quiz, fill-in in `form-choice` or `orthography` mode, odd-one-out,
 error-correction with options, translate in options mode, image-to-letter, true-false), the
 writer declares `kind` and a sibling `option_why` array aligned with its options (`words` for

@@ -186,6 +186,12 @@ def test_manifest_is_schema_valid_and_rerun_is_byte_identical(env: Env, capsys) 
     }
     for entry in manifest["inputs"].values():
         assert entry["sha256"] == sha(env.root / entry["path"])
+    context = yaml.safe_load((env.root / manifest["inputs"]["shared_context"]["path"]).read_bytes())
+    notes = json.loads(context["validate_outcome"])["notes"]
+    assert any(
+        note["code"] == "a1_choice_checked" and "teach-content/teach-options" in note["message"]
+        for note in notes
+    )
     assert lock.check(env.pack_path) and lock.check(env.words_path)
     assert (env.state_dir / "plan-review.manifest.sha256").read_text(encoding="ascii") == f"{digest}\n"
     assert lock.yaml_bytes(manifest) == current.read_bytes()
