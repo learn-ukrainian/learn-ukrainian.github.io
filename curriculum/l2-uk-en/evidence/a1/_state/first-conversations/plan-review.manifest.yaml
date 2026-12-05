@@ -13,7 +13,7 @@ inputs:
     sha256: 2a5cfcf212de6c494bd5312574b8d9f2a989c36577b0d848296f4130a17029fc
   plan:
     path: curriculum/l2-uk-en/lesson-plans/a1/first-conversations.yaml
-    sha256: c1cdd7c323907e070d677311482e134a80e5a120fb804d3d700c970822a7ba0f
+    sha256: 3fb4306f87143abbb73e9d2690f7e00f0134f9e475647730cf51e756e7cabdf7
   requirements:
     path: docs/epics/fresh-build-requirements.md
     sha256: 3d4957ce93d022065d0cdf3aa814a9ebbd07060ed0197acfb04cbbe74d12bd3e
