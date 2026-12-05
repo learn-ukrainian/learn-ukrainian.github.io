@@ -3,7 +3,7 @@ module: introduction-to-ukrainian
 level: a1
 sequence: 1
 slug: introduction-to-ukrainian
-version: '14.0'
+version: '15.0'
 title: Українська мова
 subtitle: An English orientation to the language and your own study routine
 focus: Language identity, a brief literary milestone, use in Ukraine and historical diaspora examples, the alphabet as an overview,
@@ -42,6 +42,7 @@ changelog:
 - '12.0 (2026-12-05): Re-type the A1 activities that no admitted item kind can represent (kind/host class census, a1-18-build) to English match-up items with question and answer roles and a why per pair, as approved by claude-cto under order C-9677 of the owner.'
 - '13.0 (2026-12-05): Make the L1 a2 match-up pairs independently answerable (Contract 1 a1-18-c1-01 F-01), as approved by turn-a1-18.'
 - '14.0 (2026-12-05): Re-type L2 a2 from a group-sort of English routine cards to an English match-up (full class census, a1-18-build), and date the 1798 milestone by the printing of the Eneida parts as T-002 words it (Contract 2 a1-18-c2-m1-l1 F-1), as approved by turn-a1-18.'
+- '15.0 (2026-12-05): State the X-001 textbook reflection question in English in the L2 closing task, as the record''s pattern prescribes, instead of naming the record id on the page (Contract 2 a1-18-c2-m1-l2 F-1), as ordered by turn-a1-18.'
 arc_ref:
   level: a1
   position: 1
@@ -216,8 +217,9 @@ lessons:
         Use the course preview to choose an oral goal and a written-language goal for that situation.
       instruction_en: Write or say your plan in English. For each goal, choose one practice action and explain how
         it helps. Set a study time that fits both actions. Compare your choices with the worked routine. Use the three
-        success criteria below to check and improve your plan. Use the question from X-001 to consider where knowing
-        the alphabet would help in your situation.
+        success criteria below to check and improve your plan. Then answer the textbook's reflection question in
+        English, "What do you need to know the alphabet for?", by naming where knowing the alphabet would help in
+        your situation.
       response_mode: spoken_or_written
       success_criteria_en:
       - Both goals refer to the real situation chosen by the learner.
