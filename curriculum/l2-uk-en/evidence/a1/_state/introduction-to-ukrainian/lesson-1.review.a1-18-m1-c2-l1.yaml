@@ -1,0 +1,92 @@
+review_schema: 1
+taxonomy: 1
+kind: lesson
+attempt:
+  review_id: "a1-18-c2-m1-l1"
+  attempt_id: "a1-18-m1-c2-l1"
+  manifest_sha256: "762f253b756d68eb401d50bca9a69958507df3adc4074e71286992f03c3b3c86"
+  previous_attempt_id: "a1-18-c2-m1-l1-r2"
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "573cac1c430180320e9dad4c70aaf40ab41898c64f883639399740f25e11944b"
+checks:
+  job: clean
+  # The lesson teaches the planned facts and gives learners a practical choice of study priorities.
+  # search_text T-004/T-005, 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-b4cbd9c7a23fe803f87b confirms “В українському алфавіті 33 букви.”
+  language: clean
+  # Russianism pass used inspect_words, VESUM вкладку, rr-766a69c2545984265d31 (“CLEAN”); check_russian_shadow, rr-bb53c94853c0c8042082 (“matches_russian”: false); search_heritage, Голоскевич 1929, rr-e513ff3fe2ad6ddbb521; and both Антоненко-Давидович searches, rr-32ab0f2232c6117507a3 and rr-67d3f0a9990e907c8184.
+  # Surzhyk pass used verify_words, VESUM labels and navigation forms, rr-c8f5647d5b52561fbfd7 (“Found: 11/11”), and search_ua_gec_errors, rr-b2bedf65105c4f75b334, which found no matching errors.
+  # Calque pass used search_style_guide and search_text on Антоненко-Давидович, rr-32ab0f2232c6117507a3 and rr-67d3f0a9990e907c8184. The interface sense of вкладка is attested by search_text, 4-klas-informatyka-vorontsova-2021_s0094, rr-c9e04983415c1af035b5.
+  # Paronym pass used inspect_words, VESUM словник and вправи, rr-766a69c2545984265d31 (“CLEAN”), and query_cefr_level, PULS словник and вправа, rr-11f48aaebeb73c789b49 and rr-face0f97551fcdb48041. Both entries are nouns in their intended senses.
+  # query_pravopys §62, rr-6057229f7e0506120165, attests “див. — дивись” as a graphic abbreviation.
+  learner_fit: clean
+  # The lesson requires no Cyrillic decoding or Ukrainian production to complete the taught tasks. query_cefr_level, PULS урок, rr-b2e4d5af6ccb022cb626 returns “урок (A1, іменник)” for the navigation label.
+  activity: clean
+  # The closing four-skills match-up applies the sound–letter distinction to a voice message, a greeting, a sign and a handwritten card. Each action indicates one primary skill. search_text T-005, 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-b4cbd9c7a23fe803f87b supports the distinction used in the feedback.
+  evidence_use: clean
+  # search_text T-002, uni-ukrmova-prof-haluzynska-2006_s0009, rr-44e5c40c4c9abb424f8d supports the literary milestone and the scope of the explanation. search_resources V-001, catalogue 762, rr-b2caeb7ffebe8b5cc933 identifies the optional alphabet preview as “How to read the Ukrainian Alphabet. Cyrillic Letters. Part I”.
+  english: clean
+  # Authored narration, prompts and feedback are in English as the orientation plan specifies. search_text T-005, 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-b4cbd9c7a23fe803f87b confirms the rendering of hearing and pronouncing sounds and seeing and writing letters. F-3 records the component-generated heading.
+  fact:
+    - F-1
+  # search_text confirms family classification (T-001, uni-ukrmova-prof-haluzynska-2006_s0007, rr-0a95f3dbd358196552cc), state-language status (T-006, 5-klas-ukrmova-avramenko-2022_s0005, rr-c129dcdf49ae560bafac), and diaspora scope and date (T-003, uni-ukrmova-sociolinguistics-masenko-2010_s0030, rr-ee526526e4a4cc837ece).
+  engine_or_gate:
+    - F-2
+    - F-3
+    - F-4
+findings:
+  - id: F-1
+    status: resolved
+    locations:
+      - tab: urok
+        quote: "Eneida appeared in print."
+    dimension: fact
+    severity: BLOCKER
+    claim: >-
+      The rebuilt sentence identifies Kotliarevskyi as the author and says the first three parts appeared in print in 1798. It removes the previous attribution of publication to him. Avramenko’s literature textbook, search_text chunk 9-klas-ukrajinska-literatura-avramenko-2017_s0107, credits Maksym Parpura.
+    evidence:
+      receipt: "rr-8336e2b58e2780c48240"
+    expected: "«Енеїду» видав Максим Парпура"
+    could_be_a_gate: "no"
+  - id: F-2
+    status: persisting
+    locations: []
+    scope:
+      tab: vpravy
+      activity: a4
+    dimension: engine_or_gate
+    severity: MINOR
+    claim: >-
+      The plan places a4 in the workbook. The new summary sends learners to the workbook matching activity, but the playable four-skills match-up still sits in the Lesson tab. The Activities tab contains only a pointer back to Lesson. The pinned plan and rebuilt MDX show the mismatch. The previous search_resources query returned no catalogue record for placement.
+    unsupported_by_source:
+      searches:
+        - receipt: "rr-456001c537b3f7375e88"
+          outcome: "no_hits"
+    could_be_a_gate: "yes — verify that each planned workbook activity has a playable component in the rendered Activities tab"
+  - id: F-3
+    status: active
+    locations:
+      - tab: urok
+        quote: "If you would like an optional preview of Ukrainian letter sounds alongside their printed shapes"
+    dimension: engine_or_gate
+    severity: MINOR
+    claim: >-
+      The optional a3 preview supplies English instructions, but the assembled Observe component sets isUkrainian to true. Observe.tsx therefore renders the untranslated heading “Спостережіть” above them in this English orientation. inspect_word, VESUM entry 370438, identifies the heading as a second-person plural imperative.
+    evidence:
+      receipt: "rr-6d1000ca8aab1ac44aa7"
+    expected: "verb:perf:impr:p:2"
+    could_be_a_gate: "yes — verify that generated activity headings use the configured orientation language"
+  - id: F-4
+    status: active
+    locations:
+      - tab: resursy
+        quote: "Заболотний, «Українська мова», 5 клас, 2022, с. 83"
+    dimension: engine_or_gate
+    severity: MINOR
+    claim: >-
+      Resources lists the same textbook page twice. T-004 and T-005 support different teaching points on that one page, as search_text chunk 5-klas-ukrmova-zabolotnyi-2023_s0062 shows. Both provenance links are useful, but the duplicate bibliography entries give learners the same reference.
+    evidence:
+      receipt: "rr-b4cbd9c7a23fe803f87b"
+    could_be_a_gate: "yes — check for duplicate learner-facing bibliography entries with the same source and printed page"
