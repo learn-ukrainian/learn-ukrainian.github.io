@@ -93,9 +93,14 @@ skill: inside a bound attempt it receives only the rendered prompt's exact bytes
    The previous ledger is the one pin that is not in the checkout. The manifest names it by its
    receipt-store path `batch_state/review-receipts/<previous R>/<previous A>.jsonl`, under the
    configured state root, and the reviewed commit never contains it. `render`, `check` and
-   dispatch admission verify it against the receipt store (`pin_receipt_store_mismatch`); every
-   other pin must equal the reviewed commit's bytes. The review file and diff are committed
-   state files like the rest of `<state>`.
+   dispatch admission verify it against the receipt store and against the identity the pinned
+   review attests (`pin_receipt_store_mismatch`); every other pin must equal the reviewed
+   commit's bytes. The review file and diff are committed state files like the rest of `<state>`.
+
+   A re-review keeps the previous attempt's review id and takes a new attempt id. `R` in steps 2
+   to 5 is therefore `<previous R>`, the `review_id` in the attempt block of the pinned
+   `previous_attempt.review`. The validator accepts an inherited receipt only under the current
+   review id, so `render` and `check` refuse any other review id before dispatch.
 
 2. **Render the prompt from that manifest**, in a detached checkout of `<commit>` inside your
    dispatch worktree area. Keep that checkout until step 5 has recorded the attempt, because the

@@ -567,9 +567,12 @@ def test_check_and_render_fail_on_unauthorized_file_read(tmp_path: Path, monkeyp
 
 
 def _write_rereview(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
-    """A real re-review manifest: lesson 2 reviewed once, rebuilt with different text, the diff and previous review pinned."""
+    """A real re-review manifest: lesson 2 reviewed once, rebuilt with different text, the diff and previous review pinned.
+
+    The previous attempt ran under the review id these tests render with: a re-review reuses it.
+    """
     (level, slug, plan_dir, evidence_dir, state_dir, page_dir), _first, previous, _review = _rereview_setup(
-        tmp_path, monkeypatch
+        tmp_path, monkeypatch, review_id=TEST_REVIEW_ID
     )
     doc, _digest = manifest.write_manifest(
         level,

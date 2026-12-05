@@ -129,6 +129,12 @@ class MissingAttemptIdsError(RenderError):
     """``review_id``/``attempt_id`` are required to render a dispatchable prompt's attempt block (#8996)."""
 
 
+class ReReviewIdError(RenderError):
+    """A lesson re-review must reuse the previous attempt's review id: the validator accepts an inherited
+    receipt only under the current review id (``validate._check_receipt``), so a new id would spend the
+    attempt and then reject every valid receipt a ``persisting`` or ``resolved`` finding cites."""
+
+
 class PinIneligibleError(RenderError):
     """A pinned input is not one the contract lets this reviewer receive (see ``eligibility``)."""
 
@@ -331,7 +337,7 @@ def _cited_records_context(reader: ManifestReader, plan_entries: list[dict[str, 
     }
 
 
-def _lesson_context(reader: ManifestReader, manifest: dict[str, Any]) -> dict[str, Any]:
+def _lesson_context(reader: ManifestReader, manifest: dict[str, Any], review_id: str | None = None) -> dict[str, Any]:
     context: dict[str, Any] = {}
     plan = reader.pin_yaml("inputs.plan")
     entry = next((row for row in plan.get("lessons", []) if row.get("n") == int(manifest["lesson"])), None)
@@ -367,6 +373,13 @@ def _lesson_context(reader: ManifestReader, manifest: dict[str, Any]) -> dict[st
         context["previous_attempt_id"] = manifest["previous_attempt"]["attempt_id"]
         context["diff_content"] = reader.pin_text("diff")
         previous = reader.pin_yaml("previous_attempt.review")
+        attempt = previous.get("attempt") if isinstance(previous, dict) else None
+        prior_review_id = attempt.get("review_id") if isinstance(attempt, dict) else None
+        if review_id is not None and review_id != prior_review_id:
+            raise ReReviewIdError(
+                f"a lesson re-review reuses the previous attempt's review id {prior_review_id!r} with a new "
+                f"attempt id; got review id {review_id!r}"
+            )
         context["previous_findings_yaml"] = dump_yaml(
             {"checks": previous.get("checks", {}), "findings": previous.get("findings", [])}
         )
@@ -452,7 +465,7 @@ def _build_context(
         "attempt_id": attempt_id,
     }
     if kind == "lesson":
-        context.update(_lesson_context(reader, manifest))
+        context.update(_lesson_context(reader, manifest, review_id))
     elif kind == "plan":
         context.update(_plan_context(reader, manifest))
     elif kind == "lexical":

@@ -51,7 +51,7 @@ from scripts.curriculum.evidence import lock
 from scripts.curriculum.learner_state.planned import PlannedStateError, planned_state
 from scripts.curriculum.validate.loader import PlanError, load_plan
 from scripts.review.digest.generator import GENERATOR_VERSION, build_digest, write_digest
-from scripts.review.receipts.ledger import LedgerError
+from scripts.review.receipts.ledger import LedgerError, records
 from scripts.review.validate.validate import index_ledger, review_schema_errors
 
 ATTEMPT_TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}\Z")
@@ -186,6 +186,42 @@ def receipt_store_file(path: str) -> Path:
     if match is None:
         raise ValueError(f"not a receipt-store path: {path!r}")
     return state_paths.review_receipts_dir() / match.group(1) / f"{match.group(2)}.jsonl"
+
+
+def previous_ledger_problem(ledger: Any, review: Any) -> str | None:
+    """Why a ``previous_attempt.ledger`` pin is not the receipt ledger of the pinned previous review.
+
+    ``review`` is the parsed previous review file. Its attested attempt block names the review id,
+    attempt id and manifest hash the ledger must belong to: the pin sits at that attempt's store path,
+    holds its pinned bytes and sidecar, and every receipt in it carries that same identity.
+    """
+    keys = ("review_id", "attempt_id", "manifest_sha256")
+    attempt = review.get("attempt") if isinstance(review, dict) else None
+    identity = tuple(attempt.get(key) for key in keys) if isinstance(attempt, dict) else (None, None, None)
+    review_id, attempt_id, manifest_sha = identity
+    if not (
+        isinstance(review_id, str)
+        and ATTEMPT_TOKEN.fullmatch(review_id)
+        and isinstance(attempt_id, str)
+        and ATTEMPT_TOKEN.fullmatch(attempt_id)
+        and isinstance(manifest_sha, str)
+        and SHA_RE.fullmatch(manifest_sha)
+    ):
+        return "has no attested previous review attempt to belong to"
+    expected = f"batch_state/review-receipts/{review_id}/{attempt_id}.jsonl"
+    if not isinstance(ledger, dict) or ledger.get("path") != expected:
+        return f"is not at its expected path ({expected})"
+    problem = receipt_store_problem(ledger)
+    if problem is not None:
+        return problem
+    try:
+        rows = records(receipt_store_file(expected))
+    except (LedgerError, ValueError, OSError) as err:  # JSONDecodeError is a ValueError
+        return f"not verified ({err})"
+    foreign = [row for row in rows if tuple(row.get(key) for key in keys) != identity]
+    if foreign:
+        return f"holds {len(foreign)} receipt(s) of another review attempt"
+    return None
 
 
 def receipt_store_problem(entry: dict[str, Any]) -> str | None:
@@ -372,9 +408,7 @@ def _previous_attempt_inputs(
     # Named by its store-relative path: the bytes are in the receipt store, never in this checkout.
     if not isinstance(ledger, dict) or set(ledger) != {"path", "sha256"}:
         raise ManifestInputError(root / ledger_rel, "previous ledger must be {path, sha256}", root)
-    if ledger["path"] != ledger_rel:
-        raise ManifestInputError(root / ledger_rel, "previous ledger is not at its expected path", root)
-    problem = receipt_store_problem(ledger)
+    problem = previous_ledger_problem(ledger, review)
     if problem is not None:
         raise ManifestInputError(root / ledger_rel, f"previous ledger {problem}", root)
     history = checked_existing_path(
