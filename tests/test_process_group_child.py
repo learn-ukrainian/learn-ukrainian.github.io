@@ -50,10 +50,12 @@ _CHILD = textwrap.dedent(
 def _alive(pid: int) -> bool:
     try:
         stat = Path(f"/proc/{pid}/stat").read_text()
-    except (FileNotFoundError, ProcessLookupError):
+    except FileNotFoundError, ProcessLookupError:
         return False
-    # A killed process waits as a zombie (state Z) until its new parent reaps it.
-    return stat.rpartition(")")[2].split()[0] != "Z"
+    # An exited process shows Z (zombie) until its new parent reaps it, then X
+    # (dead) while the reap runs, then no /proc entry (proc(5)). None of these can
+    # run again; counting X as alive failed a passing case mid-reap (#13697).
+    return stat.rpartition(")")[2].split()[0] not in {"Z", "X"}
 
 
 def _wait_for_pids(pid_file: Path, timeout: float = 60) -> list[int]:
@@ -67,9 +69,9 @@ def _wait_for_pids(pid_file: Path, timeout: float = 60) -> list[int]:
 def _assert_all_gone(pids: list[int], timeout: float = 20) -> None:
     assert os.getpid() not in pids, "the command ran as a child of the test process, not of a supervisor"
     deadline = time.monotonic() + timeout
-    while any(_alive(pid) for pid in pids) and time.monotonic() < deadline:
+    # The verdict is the snapshot that ended the wait, never a second read of /proc.
+    while (survivors := [pid for pid in pids if _alive(pid)]) and time.monotonic() < deadline:
         time.sleep(0.05)
-    survivors = [pid for pid in pids if _alive(pid)]
     assert not survivors, f"processes outlived the call: {survivors}"
 
 
