@@ -1,0 +1,23 @@
+attempts:
+- at: '2026-12-05T12:52:08.058117Z'
+  attempt: 1
+  code: '2'
+  failed_check: 2
+  inputs:
+    card_sha256: ab80a17062fdd798da5ae913610458fba4c422cbd77602796516a11d22bbe25a
+    pack_lock: e647a7732ddd77c8145b6e3c6ad643a5845a7bb1250261e327253414f10dbe63
+    plan_sha256: 5bc4cc36b705e7cc64e9b75ec7a7a03bfe8439f1feb235a59cc5533466a9c732
+    prompt_sha256: 89833d62c09ea862a3d892baa923debc0e2fd973c647c3da37e56d0a75023f81
+    words_lock: 2cd918ed54d879cfeaeded39f3cb367e827ce159393a182c4266eb30685d2bcb
+  reason: 'evidence_gap: [{"detail": "Records T-001 (uni-ukrmova-prof-haluzynska-2006) and T-003 (uni-ukrmova-sociolinguistics-masenko-2010)
+    lack publication permission in the publication registry and cannot be printed as quote blocks to host the language-family
+    and 1964-study comprehension items required for quiz a1.", "need": "publication_right", "step": "s1"}, {"detail": "Activity
+    a1 requires comprehension quiz items matching community-course situations to immediate oral and printed-label learning
+    goals, but no dialogue or source quote covering those study-goal situations is cited in step s1 to serve as an eligible
+    comprehension host.", "need": "quote", "step": "s1"}, {"detail": "Record T-002 (uni-ukrmova-prof-haluzynska-2006) lacks
+    publication permission in the publication registry and cannot be printed as a quote block to host the comprehension quiz
+    item required for a2 on Kotliarevskyi''s 1798 publication.", "need": "publication_right", "step": "s2"}]'
+n: 1
+regenerations: 0
+slug: introduction-to-ukrainian
+terminal_layer: pack

@@ -1,0 +1,47 @@
+checks:
+- check: 1
+  status: passed
+- check: 2
+  code: '2'
+  layer: pack
+  reason: 'evidence_gap: [{"detail": "Records T-001 (uni-ukrmova-prof-haluzynska-2006) and T-003 (uni-ukrmova-sociolinguistics-masenko-2010)
+    lack publication permission in the publication registry and cannot be printed as quote blocks to host the language-family
+    and 1964-study comprehension items required for quiz a1.", "need": "publication_right", "step": "s1"}, {"detail": "Activity
+    a1 requires comprehension quiz items matching community-course situations to immediate oral and printed-label learning
+    goals, but no dialogue or source quote covering those study-goal situations is cited in step s1 to serve as an eligible
+    comprehension host.", "need": "quote", "step": "s1"}, {"detail": "Record T-002 (uni-ukrmova-prof-haluzynska-2006) lacks
+    publication permission in the publication registry and cannot be printed as a quote block to host the comprehension quiz
+    item required for a2 on Kotliarevskyi''s 1798 publication.", "need": "publication_right", "step": "s2"}]'
+  status: failed
+  step: s1
+- check: 3
+  reason: prior_check_failed
+  status: not_checked
+- check: 4
+  reason: prior_check_failed
+  status: not_checked
+- check: 5
+  reason: prior_check_failed
+  status: not_checked
+- check: 6
+  reason: prior_check_failed
+  status: not_checked
+- check: 7
+  reason: prior_check_failed
+  status: not_checked
+- check: 8
+  reason: prior_check_failed
+  status: not_checked
+- check: 9
+  reason: prior_check_failed
+  status: not_checked
+- check: 10
+  reason: prior_check_failed
+  status: not_checked
+- check: 11
+  reason: prior_check_failed
+  status: not_checked
+level: a1
+n: 1
+passed: false
+slug: introduction-to-ukrainian

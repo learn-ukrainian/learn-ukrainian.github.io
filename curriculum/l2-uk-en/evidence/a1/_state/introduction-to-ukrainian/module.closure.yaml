@@ -1,0 +1,13 @@
+closure_schema: 1
+lessons:
+- current_manifest_sha256: null
+  kind: lesson
+  lesson_sha256: null
+  n: 1
+- current_manifest_sha256: null
+  kind: lesson
+  lesson_sha256: null
+  n: 2
+level: a1
+slug: introduction-to-ukrainian
+stale: []
