@@ -3018,8 +3018,9 @@ def check_9_stress_and_render(
                     "kind": "video",
                     "ref": video["id"],
                     "url": video["url"],
-                    "label": video.get("channel") or video["id"],
                 }
+                if channel := video.get("channel"):
+                    item["host"]["label"] = channel
 
         try:
             act_obj = activity_parser._parse_activity(act_payload)
