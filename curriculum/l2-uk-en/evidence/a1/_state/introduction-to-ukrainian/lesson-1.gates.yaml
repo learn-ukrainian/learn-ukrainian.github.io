@@ -2,46 +2,111 @@ checks:
 - check: 1
   status: passed
 - check: 2
-  code: '2'
-  layer: pack
-  reason: 'evidence_gap: [{"detail": "Records T-001 (uni-ukrmova-prof-haluzynska-2006) and T-003 (uni-ukrmova-sociolinguistics-masenko-2010)
-    lack publication permission in the publication registry and cannot be printed as quote blocks to host the language-family
-    and 1964-study comprehension items required for quiz a1.", "need": "publication_right", "step": "s1"}, {"detail": "Activity
-    a1 requires comprehension quiz items matching community-course situations to immediate oral and printed-label learning
-    goals, but no dialogue or source quote covering those study-goal situations is cited in step s1 to serve as an eligible
-    comprehension host.", "need": "quote", "step": "s1"}, {"detail": "Record T-002 (uni-ukrmova-prof-haluzynska-2006) lacks
-    publication permission in the publication registry and cannot be printed as a quote block to host the comprehension quiz
-    item required for a2 on Kotliarevskyi''s 1798 publication.", "need": "publication_right", "step": "s2"}]'
-  status: failed
-  step: s1
+  status: passed
 - check: 3
-  reason: prior_check_failed
-  status: not_checked
+  status: passed
 - check: 4
-  reason: prior_check_failed
-  status: not_checked
+  details:
+    draft_report:
+      lessons:
+      - explanation_coverage:
+          explained: 12
+          total: 12
+        n: 1
+        planned_workbook: 1
+        rendered_and_playable: not_available_at_this_stage
+        response_opportunities:
+          by_type:
+            match-up: 12
+            observe: 0
+          total: 12
+      - explanation_coverage: not_available_at_this_stage
+        n: 2
+        planned_workbook: 1
+        rendered_and_playable: not_available_at_this_stage
+        response_opportunities: not_available_at_this_stage
+      module:
+        explanation_coverage: not_available_at_this_stage
+        inline_activities: 4
+        inline_response_opportunities_total: not_available_at_this_stage
+        planned_workbook_total: 2
+        rendered_and_playable_total: not_available_at_this_stage
+        response_opportunities_by_type: not_available_at_this_stage
+        response_opportunities_total: not_available_at_this_stage
+        workbook_activities: 2
+        workbook_response_opportunities_total: not_available_at_this_stage
+      module_slug: introduction-to-ukrainian
+      rendered: not_available_at_this_stage
+      stage: draft
+  status: passed
 - check: 5
-  reason: prior_check_failed
-  status: not_checked
+  status: passed
 - check: 6
-  reason: prior_check_failed
-  status: not_checked
+  details:
+    not_checked:
+    - lesson_structural_minimums_not_calibrated
+    ukrainian_share: 0.0
+    ukrainian_tokens: 0
+    urok_tokens: 508
+  status: passed
 - check: 7
-  reason: prior_check_failed
-  status: not_checked
+  details:
+    open_questions: 0
+    requirement_receipts: []
+    tokens: 835
+  status: passed
 - check: 8
-  reason: prior_check_failed
-  status: not_checked
+  details:
+    answered: 0
+    questions: 0
+  status: passed
 - check: 9
-  reason: prior_check_failed
-  status: not_checked
+  status: passed
 - check: 10
-  reason: prior_check_failed
+  reason: grammar_checker_undecided
   status: not_checked
 - check: 11
-  reason: prior_check_failed
-  status: not_checked
+  details:
+    verify_shippable:
+      corpus_hammer_required: true
+      level: a1
+      render_fully_validated: true
+      shippable: true
+      slug: introduction-to-ukrainian
+      steps:
+      - detail: all 1 planned lesson files present
+        missing_count: 0
+        missing_lesson_ids: []
+        passed: true
+        planned_count: 2
+        reason: planned_lessons_present
+        required_count: 1
+        required_lesson_ids:
+        - 1
+        step: fresh_lessons
+      - detail: 'lesson 1: all four tabs present'
+        lesson_id: 1
+        missing_tabs: []
+        passed: true
+        reason: lesson_tabs_present
+        step: fresh_tabs.1
+      - detail: page compiled with Astro MDX; all 4 JSON.parse(`…`) island prop(s) evaluate
+        layer: null
+        passed: true
+        step: mdx_compile.1
+      - detail: page compiled with Astro MDX; all 0 JSON.parse(`…`) island prop(s) evaluate
+        layer: null
+        passed: true
+        step: mdx_compile.index
+      - detail: compiled and evaluated 2/2 fresh MDX pages
+        passed: true
+        step: mdx_render
+      - detail: astro build green
+        layer: null
+        passed: true
+        step: astro_build
+  status: passed
 level: a1
 n: 1
-passed: false
+passed: true
 slug: introduction-to-ukrainian

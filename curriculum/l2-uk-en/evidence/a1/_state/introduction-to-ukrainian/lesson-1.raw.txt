@@ -4,29 +4,59 @@ lesson:
   module: "a1/introduction-to-ukrainian"
   n: 1
 inputs:
-  plan_sha256: "5bc4cc36b705e7cc64e9b75ec7a7a03bfe8439f1feb235a59cc5533466a9c732"
+  plan_sha256: "48f0e55008ec4cc06712ebe3d72d7fb2d890686dda8d9bcd48f0c7356e165fcf"
   pack_lock: "e647a7732ddd77c8145b6e3c6ad643a5845a7bb1250261e327253414f10dbe63"
   words_lock: "2cd918ed54d879cfeaeded39f3cb367e827ce159393a182c4266eb30685d2bcb"
   lesson_lock_entry_sha256: "43ed4024c9ee5053aeae1f45cf0e82b766584bb478385c5103b46461c808bd8b"
   learner_state_sha256: "d26c8a7312023c6c1b4d85712b88bc067d182597ee5610907d658b88393599b3"
   style_card_sha256: "ab80a17062fdd798da5ae913610458fba4c422cbd77602796516a11d22bbe25a"
-status: evidence_gap
+status: ok
 steps:
   - id: s1
-    blocks: []
-  - id: s2
-    blocks: []
-  - id: s3
+    lead_in: "Welcome to your first Ukrainian lesson. You do not need to read the Ukrainian alphabet yet to begin — this orientation lesson gives you your bearings in English before letter-by-letter work starts in the next lesson."
     blocks:
       - kind: prose
-        explains: [T-004]
-        text: "An alphabet is an ordered set of letters used to represent speech sounds in writing. The Ukrainian alphabet has 33 letters. In this lesson you only get an overview of the alphabet; you do not need to memorise any letters yet."
+        text: "Ukrainian belongs to the Slavic group of the Indo-European language family. Within Ukraine, Article 10 of Ukraine's Constitution establishes Ukrainian as the state language of Ukraine."
+        explains:
+          - T-001
+          - T-006
+      - kind: culture
+        text: "Ukrainian also has a documented history in communities outside Ukraine. A 1964 study by Yurii Zhluktenko documented Ukrainian in the United States and Canada, examining bilingualism among Ukrainian speakers in the English-speaking world and contact between English and Ukrainian."
+        explains:
+          - T-003
+      - kind: callout
+        text: "Course preview and study goals: early first-contact lessons focus on practical everyday tasks. You will learn to greet someone to open a friendly conversation, introduce yourself to share your name with someone new, take part in a short everyday exchange to handle brief back-and-forth talk, recognise a familiar printed label to read common everyday signs or notices, and write your name on a supported form such as a sign-in sheet. Later in the course map, you will build toward telling the time, shopping, making a short personal profile, and explaining what hurts at a health appointment."
+      - kind: tip
+        text: "Choose one or two of these early tasks that matter most to your daily life right now. Connecting your practice to a concrete goal helps keep your study routine steady."
+      - kind: activity
+        ref: a1
+  - id: s2
+    lead_in: "Next, look at one important date in Ukrainian literary history so you know clearly what it marks and what it does not."
+    blocks:
+      - kind: culture
+        text: "The year 1798 marks the beginning of the new Ukrainian literary language. In 1798, Ivan Kotliarevskyi published the first three parts of Eneida, bringing rich, colourful spoken folk language into literature and opening a new literary tradition."
+        explains:
+          - T-002
       - kind: prose
-        explains: [T-005]
-        text: "Sounds and letters are two different channels of language. We hear and say sounds when we listen and speak, and we see and write letters when we read and write. Keeping this distinction in mind helps you balance listening, speaking, reading, and writing as you build your own study plan."
+        text: "Keep the scope of that 1798 milestone clear. It marks a change in the literary tradition — the start of the new Ukrainian literary language. It gives no date for the first Ukrainian writing and no date for the beginning of spoken Ukrainian, since people were already speaking the living folk language that Kotliarevskyi brought into literature."
+        explains:
+          - T-002
+      - kind: activity
+        ref: a2
+  - id: s3
+    lead_in: "Before you start learning individual letters in the next lesson, take a brief overview of the alphabet and the four language skills."
+    blocks:
+      - kind: prose
+        text: "In writing, letters represent sounds. An alphabet is a set of letters arranged in the established order for a language, and the Ukrainian alphabet has 33 letters. Treat this lesson strictly as an overview — you do not need to memorise any letters yet, because step-by-step sound-and-letter work begins in the next lesson."
+        explains:
+          - T-004
+      - kind: prose
+        text: "One simple distinction helps you plan balanced study: we hear and say sounds, while we see and write letters. Listening and speaking work with heard and spoken sounds, whereas reading and writing work with visible written letters. Keeping both sides in view helps you build a balanced personal study plan across all four skills without requiring a single fixed daily order."
+        explains:
+          - T-005
       - kind: video
         ref: V-001
-        lead_in: "Play this optional preview with both sound and picture to hear Ukrainian letter sounds alongside their visible shapes."
+        lead_in: "Play this optional preview video with both sound and picture on to hear Ukrainian letter sounds alongside their visible shapes. There is no recognition or repetition test here — simply watch and listen."
       - kind: activity
         ref: a3
       - kind: activity
@@ -34,37 +64,63 @@ steps:
 consolidation:
   activities: []
 activities:
+  - id: a1
+    instruction: "Match each question or community-course situation on the left with its best answer on the right."
+    left_role: question
+    right_role: answer
+    pairs:
+      - left: "Which language family does Ukrainian belong to?"
+        right: "the Slavic group of the Indo-European family"
+        why: "This describes Ukrainian's language identity: it belongs to the Slavic group within the wider Indo-European language family."
+      - left: "What status does Article 10 of Ukraine's Constitution give Ukrainian?"
+        right: "the state language of Ukraine"
+        why: "Article 10 of Ukraine's Constitution legally defines Ukrainian as the state language of Ukraine."
+      - left: "What did the 1964 study by Yurii Zhluktenko document?"
+        right: "Ukrainian in the United States and Canada"
+        why: "Yurii Zhluktenko's 1964 study documented Ukrainian in the United States and Canada, examining bilingualism and Ukrainian-English language contact."
+      - left: "At the start of a community class, you want to say hello to a new classmate and share your name. Which immediate goal does this serve?"
+        right: "greeting someone and introducing yourself"
+        why: "In the course preview, greeting someone and introducing yourself are immediate first-contact oral goals for opening a conversation and sharing your name."
+      - left: "During a community event, a volunteer offers you tea and you reply briefly to accept or decline. Which immediate goal does this serve?"
+        right: "taking part in a short everyday exchange"
+        why: "In the course preview, taking part in a short everyday exchange is an immediate oral goal for handling brief back-and-forth talk."
+      - left: "In a community centre hallway, you look for the right room sign or shelf notice. Which immediate goal does this serve?"
+        right: "recognising a familiar printed label"
+        why: "In the course preview, recognising a familiar printed label is an immediate goal for reading common everyday signs and notices."
+  - id: a2
+    instruction: "Match each question about the 1798 literary milestone with the accurate answer."
+    left_role: question
+    right_role: answer
+    pairs:
+      - left: "What began with Kotliarevskyi's 1798 publication?"
+        right: "the new Ukrainian literary language"
+        why: "Kotliarevskyi's 1798 publication of the first three parts of Eneida brought living folk speech into literature and marked the beginning of the new Ukrainian literary language, not the start of spoken Ukrainian."
+      - left: "What does the 1798 date not tell you?"
+        right: "when Ukrainian was first written or first spoken"
+        why: "The 1798 milestone dates a shift in the literary tradition with Kotliarevskyi's Eneida; it gives no date for the first Ukrainian writing and is not the start of spoken Ukrainian."
   - id: a3
-    instruction: "Watch the optional preview video above with both sound and picture turned on, and notice how spoken sounds differ from printed letter shapes. You do not need to repeat or memorise any letters."
+    instruction: "Play the optional alphabet preview video above with sound and picture on, then reflect on the observation points below."
     examples:
-      - "Hearing a letter sound from the speaker while watching the shape that stands for it on screen."
-      - "Noticing that listening draws on heard sounds, whereas looking at the screen draws on visible written letters."
-    prompt: "As you watch, what is the difference between what you hear from the speaker and what you see on the screen?"
+      - "Hearing sounds (audio): as the speaker moves through the preview, you hear spoken letter sounds with your ears."
+      - "Seeing letters (picture): at the same time, you see printed letter shapes on screen with your eyes."
+      - "Overview only: the video previews heard sounds and visible letter shapes together across the alphabet without testing recognition or repetition."
+    prompt: "As you watch and listen to the preview video, what do you notice about the difference between the sounds you hear and the visible letter shapes you see on screen?"
   - id: a4
-    instruction: "Match each everyday adult situation with the skill it mainly uses: listening, speaking, reading, or writing."
+    instruction: "Match each everyday adult situation on the left with the language skill it uses on the right."
     left_role: question
     right_role: answer
     pairs:
       - left: "Finding the time in a colleague's voice message"
-        right: "Listening"
-        why: "Understanding a voice message relies on hearing spoken sounds, which belongs to listening."
+        right: "listening"
+        why: "The person hears spoken sounds in the voice message rather than looking at written letters, so this uses listening."
       - left: "Starting a conversation with a few words of greeting to a neighbour"
-        right: "Speaking"
-        why: "Saying a greeting aloud relies on saying sounds, which belongs to speaking."
+        right: "speaking"
+        why: "The person says spoken sounds aloud to greet the neighbour, so this uses speaking."
       - left: "Finding your stop on a station sign"
-        right: "Reading"
-        why: "Recognising a stop name on a sign relies on seeing written letters, which belongs to reading."
+        right: "reading"
+        why: "The person sees printed letters on the station sign to find the stop, so this uses reading."
       - left: "Adding a name by hand to a photo card"
-        right: "Writing"
-        why: "Putting a name on a card by hand relies on writing letters, which belongs to writing."
-gaps:
-  - step: s1
-    need: publication_right
-    detail: "Records T-001 (uni-ukrmova-prof-haluzynska-2006) and T-003 (uni-ukrmova-sociolinguistics-masenko-2010) lack publication permission in the publication registry and cannot be printed as quote blocks to host the language-family and 1964-study comprehension items required for quiz a1."
-  - step: s1
-    need: quote
-    detail: "Activity a1 requires comprehension quiz items matching community-course situations to immediate oral and printed-label learning goals, but no dialogue or source quote covering those study-goal situations is cited in step s1 to serve as an eligible comprehension host."
-  - step: s2
-    need: publication_right
-    detail: "Record T-002 (uni-ukrmova-prof-haluzynska-2006) lacks publication permission in the publication registry and cannot be printed as a quote block to host the comprehension quiz item required for a2 on Kotliarevskyi's 1798 publication."
+        right: "writing"
+        why: "The person writes letters by hand onto the card, so this uses writing."
+gaps: []
 ```

@@ -73,14 +73,12 @@ Size the lesson to its job and content. About 45 minutes of total learner work, 
 
 ### Activities
 
-- `a1`: type: `quiz`, placement: `inline`, focus: In English, check which description identifies Ukrainian's language family and its state-language status, and what the 1964 study documents. Explain each answer using T-001, T-006 or T-003. Then give short situations at a community course. Ask which outcome fits each immediate goal and give the reason in feedback. Use oral and printed label goals from the preview.
+- `a1`: type: `match-up`, placement: `inline`, focus: In English, match questions to answers. Ask which language family Ukrainian belongs to, what status Article 10 of Ukraine's Constitution gives it, and what the 1964 study documented; the answers are the Slavic group of the Indo-European family (T-001), the state language of Ukraine (T-006) and Ukrainian in the United States and Canada (T-003). Then pair short community-course situations with the immediate goal each serves, using the oral and printed-label goals from the preview. Use left_role question and right_role answer with one key per pair. Each pair's why cites T-001, T-006 or T-003 for a fact and the course preview for a goal.
   - Binding targets: []. Scored keys and word target_record values come from these records; unscored presentations use these words. Distractors and excluded words are not targets. An empty list has no word targets; focus cannot override this declaration.
-  - Binding options: []. Use only this closed pool for Cyrillic printed choices, preserving NFC and exact case; item subsets and permutations are allowed. Focus and recordings cannot expand the pool.
   - Binding learner_reads: []. The learner reads only this declared pack print (the complete record for an id, or its selected words); teacher framing and focus cannot expand it.
 
-- `a2`: type: `quiz`, placement: `inline`, focus: English-only choice: decide what T-002 dates to 1798. Contrast the start of the new literary language with the incorrect claims that Ukrainian was first written then or that spoken Ukrainian began then. Explain the distinction in feedback. Keep the answer out of the stem.
+- `a2`: type: `match-up`, placement: `inline`, focus: English-only match-up on T-002's 1798 date with two pairs. Pair “What began with Kotliarevskyi's 1798 publication?” with “the new Ukrainian literary language”, and “What does the 1798 date not tell you?” with “when Ukrainian was first written or first spoken”. Use left_role question and right_role answer; each answer fits only its own question. In each why, ground the distinction in T-002 and add that 1798 is not the start of spoken Ukrainian.
   - Binding targets: []. Scored keys and word target_record values come from these records; unscored presentations use these words. Distractors and excluded words are not targets. An empty list has no word targets; focus cannot override this declaration.
-  - Binding options: []. Use only this closed pool for Cyrillic printed choices, preserving NFC and exact case; item subsets and permutations are allowed. Focus and recordings cannot expand the pool.
   - Binding learner_reads: []. The learner reads only this declared pack print (the complete record for an id, or its selected words); teacher framing and focus cannot expand it.
 
 - `a3`: type: `observe`, placement: `inline`, focus: Play V-001 with sound and picture as an optional preview of some letter sounds. Notice the difference between heard sounds and visible letter shapes. Keep this as observation without testing recognition or repetition.
@@ -660,7 +658,7 @@ lesson:
   module: "a1/introduction-to-ukrainian"
   n: 1
 inputs:
-  plan_sha256: "5bc4cc36b705e7cc64e9b75ec7a7a03bfe8439f1feb235a59cc5533466a9c732"
+  plan_sha256: "48f0e55008ec4cc06712ebe3d72d7fb2d890686dda8d9bcd48f0c7356e165fcf"
   pack_lock: "e647a7732ddd77c8145b6e3c6ad643a5845a7bb1250261e327253414f10dbe63"
   words_lock: "2cd918ed54d879cfeaeded39f3cb367e827ce159393a182c4266eb30685d2bcb"
   lesson_lock_entry_sha256: "43ed4024c9ee5053aeae1f45cf0e82b766584bb478385c5103b46461c808bd8b"

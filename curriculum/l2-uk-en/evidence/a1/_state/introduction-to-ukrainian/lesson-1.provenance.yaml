@@ -1,0 +1,546 @@
+lesson:
+  level: a1
+  n: 1
+  slug: introduction-to-ukrainian
+provenance_schema: 1
+spans:
+- activity: null
+  block: lead_in
+  end: 216
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Welcome to your first Ukrainian lesson. You do not need to read the Ukrainian alphabet yet to begin — this orientation
+    lesson gives you your bearings in English before letter-by-letter work starts in the next lesson.
+- activity: null
+  block: 0
+  end: 184
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Ukrainian belongs to the Slavic group of the Indo-European language family. Within Ukraine, Article 10 of Ukraine's
+    Constitution establishes Ukrainian as the state language of Ukraine.
+- activity: null
+  block: 1
+  end: 279
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Ukrainian also has a documented history in communities outside Ukraine. A 1964 study by Yurii Zhluktenko documented
+    Ukrainian in the United States and Canada, examining bilingualism among Ukrainian speakers in the English-speaking world
+    and contact between English and Ukrainian.
+- activity: null
+  block: 2
+  end: 592
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: 'Course preview and study goals: early first-contact lessons focus on practical everyday tasks. You will learn to
+    greet someone to open a friendly conversation, introduce yourself to share your name with someone new, take part in a
+    short everyday exchange to handle brief back-and-forth talk, recognise a familiar printed label to read common everyday
+    signs or notices, and write your name on a supported form such as a sign-in sheet. Later in the course map, you will build
+    toward telling the time, shopping, making a short personal profile, and explaining what hurts at a health appointment.'
+- activity: null
+  block: 3
+  end: 167
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Choose one or two of these early tasks that matter most to your daily life right now. Connecting your practice to
+    a concrete goal helps keep your study routine steady.
+- activity: null
+  block: lead_in
+  end: 118
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Next, look at one important date in Ukrainian literary history so you know clearly what it marks and what it does
+    not.
+- activity: null
+  block: 0
+  end: 244
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: The year 1798 marks the beginning of the new Ukrainian literary language. In 1798, Ivan Kotliarevskyi published the
+    first three parts of Eneida, bringing rich, colourful spoken folk language into literature and opening a new literary
+    tradition.
+- activity: null
+  block: 1
+  end: 344
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Keep the scope of that 1798 milestone clear. It marks a change in the literary tradition — the start of the new Ukrainian
+    literary language. It gives no date for the first Ukrainian writing and no date for the beginning of spoken Ukrainian,
+    since people were already speaking the living folk language that Kotliarevskyi brought into literature.
+- activity: null
+  block: lead_in
+  end: 132
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s3
+  tab: urok
+  text: Before you start learning individual letters in the next lesson, take a brief overview of the alphabet and the four
+    language skills.
+- activity: null
+  block: 0
+  end: 321
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s3
+  tab: urok
+  text: In writing, letters represent sounds. An alphabet is a set of letters arranged in the established order for a language,
+    and the Ukrainian alphabet has 33 letters. Treat this lesson strictly as an overview — you do not need to memorise any
+    letters yet, because step-by-step sound-and-letter work begins in the next lesson.
+- activity: null
+  block: 1
+  end: 373
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s3
+  tab: urok
+  text: 'One simple distinction helps you plan balanced study: we hear and say sounds, while we see and write letters. Listening
+    and speaking work with heard and spoken sounds, whereas reading and writing work with visible written letters. Keeping
+    both sides in view helps you build a balanced personal study plan across all four skills without requiring a single fixed
+    daily order.'
+- activity: null
+  block: video_lead_2
+  end: 202
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s3
+  tab: urok
+  text: Play this optional preview video with both sound and picture on to hear Ukrainian letter sounds alongside their visible
+    shapes. There is no recognition or repetition test here — simply watch and listen.
+- activity: a1
+  block: instruction
+  end: 96
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: vpravy
+  text: Match each question or community-course situation on the left with its best answer on the right.
+- activity: a1
+  block: pair_why_0
+  end: 124
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: vpravy
+  text: 'This describes Ukrainian''s language identity: it belongs to the Slavic group within the wider Indo-European language
+    family.'
+- activity: a1
+  block: pair_why_1
+  end: 96
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: vpravy
+  text: Article 10 of Ukraine's Constitution legally defines Ukrainian as the state language of Ukraine.
+- activity: a1
+  block: pair_why_2
+  end: 146
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: vpravy
+  text: Yurii Zhluktenko's 1964 study documented Ukrainian in the United States and Canada, examining bilingualism and Ukrainian-English
+    language contact.
+- activity: a1
+  block: pair_why_3
+  end: 153
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: vpravy
+  text: In the course preview, greeting someone and introducing yourself are immediate first-contact oral goals for opening
+    a conversation and sharing your name.
+- activity: a1
+  block: pair_why_4
+  end: 129
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: vpravy
+  text: In the course preview, taking part in a short everyday exchange is an immediate oral goal for handling brief back-and-forth
+    talk.
+- activity: a1
+  block: pair_why_5
+  end: 127
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: vpravy
+  text: In the course preview, recognising a familiar printed label is an immediate goal for reading common everyday signs
+    and notices.
+- activity: a2
+  block: instruction
+  end: 79
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: Match each question about the 1798 literary milestone with the accurate answer.
+- activity: a2
+  block: pair_why_0
+  end: 210
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: Kotliarevskyi's 1798 publication of the first three parts of Eneida brought living folk speech into literature and
+    marked the beginning of the new Ukrainian literary language, not the start of spoken Ukrainian.
+- activity: a2
+  block: pair_why_1
+  end: 178
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: The 1798 milestone dates a shift in the literary tradition with Kotliarevskyi's Eneida; it gives no date for the first
+    Ukrainian writing and is not the start of spoken Ukrainian.
+- activity: a3
+  block: instruction
+  end: 119
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s3
+  tab: vpravy
+  text: Play the optional alphabet preview video above with sound and picture on, then reflect on the observation points below.
+- activity: a4
+  block: instruction
+  end: 93
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s3
+  tab: vpravy
+  text: Match each everyday adult situation on the left with the language skill it uses on the right.
+- activity: a4
+  block: pair_why_0
+  end: 115
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s3
+  tab: vpravy
+  text: The person hears spoken sounds in the voice message rather than looking at written letters, so this uses listening.
+- activity: a4
+  block: pair_why_1
+  end: 82
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s3
+  tab: vpravy
+  text: The person says spoken sounds aloud to greet the neighbour, so this uses speaking.
+- activity: a4
+  block: pair_why_2
+  end: 91
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s3
+  tab: vpravy
+  text: The person sees printed letters on the station sign to find the stop, so this uses reading.
+- activity: a4
+  block: pair_why_3
+  end: 70
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s3
+  tab: vpravy
+  text: The person writes letters by hand onto the card, so this uses writing.
+- activity: null
+  block: res_T-006
+  end: 48
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: resource
+  record_side: null
+  ref: T-006
+  role: vesum_exempt
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: Авраменко, «Українська мова», 5 клас, 2022, с. 7
+- activity: null
+  block: res_T-004
+  end: 50
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: resource
+  record_side: null
+  ref: T-004
+  role: vesum_exempt
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: Заболотний, «Українська мова», 5 клас, 2022, с. 86
+- activity: null
+  block: res_T-005
+  end: 50
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: resource
+  record_side: null
+  ref: T-005
+  role: vesum_exempt
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: Заболотний, «Українська мова», 5 клас, 2022, с. 86
+- activity: null
+  block: res_V-001
+  end: 15
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-001
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: Speak Ukrainian
