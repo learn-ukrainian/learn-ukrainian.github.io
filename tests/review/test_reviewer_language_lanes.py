@@ -22,15 +22,12 @@ from lu_machinery.review.reviewer_resolver import (
 # The host's built-in default account, as ``tests.claude_route_accounts.HOST_ACCOUNT`` names it,
 # built from the release's own account type: the release resolver refuses another type.
 HOST_ACCOUNT = ClaudeAccount("a", "builtin")
-GROK_CANDIDATE = ReviewerCandidate(
-    name="grok-4.7-cursor-fallback",
-    family="xai",
-    concrete_model="grok-4.7",
-    route="cursor",
-    transport="cursor",
-    invocation="",
-    quality_tier="frontier_practical",
-)
+
+
+@pytest.fixture(scope="module")
+def grok_candidate() -> ReviewerCandidate:
+    (candidate,) = (candidate for candidate in REVIEW_CANDIDATES.values() if candidate.family == "xai")
+    return candidate
 
 
 @pytest.mark.parametrize(
@@ -65,15 +62,15 @@ def test_unrelated_paths_do_not_match_content_patterns():
     )
 
 
-def test_owned_path_classifies_ukrainian_content_without_changed_paths(tmp_path, capsys):
+def test_owned_path_classifies_ukrainian_content_without_changed_paths(tmp_path, capsys, grok_candidate):
     inputs = ResolverInputs(author_model="codex", owned_paths=("curriculum/a.mdx",), claude_account=HOST_ACCOUNT)
     assert is_ukrainian_content_change(inputs)
     assert "muse" not in REVIEW_CANDIDATES  # Machinery #384 retired Muse.
-    result = evaluate_candidate(GROK_CANDIDATE, inputs)
+    result = evaluate_candidate(grok_candidate, inputs)
     assert result.status == "excluded"
     assert "Ukrainian-content language-lanes exclusion" in result.reason
     retired = evaluate_candidate(
-        replace(GROK_CANDIDATE, name="glm-5.3", concrete_model="glm-5.3", family="zhipu"), inputs
+        replace(grok_candidate, name="glm-5.3", concrete_model="glm-5.3", family="zhipu"), inputs
     )
     assert retired.status == "excluded"
     assert "retired" in retired.reason
@@ -97,14 +94,11 @@ def test_owned_path_classifies_ukrainian_content_without_changed_paths(tmp_path,
     assert all(
         item["family"] in {"openai", "anthropic", "google"} or item["status"] == "excluded" for item in payload["trace"]
     )
-    # lu-machinery 0.1.84 (REVIEW-ROTATION-GROK-1127) puts pinned Cursor Grok back on the medium
-    # ladder, so it is in the trace, excluded by the language lanes.
     xai = [item for item in payload["trace"] if item["family"] == "xai"]
-    assert [item["name"] for item in xai] == ["grok-4.7-cursor-fallback"]
+    assert [item["name"] for item in xai] == [grok_candidate.name]
     assert all(
         item["status"] == "excluded" and "Ukrainian-content language-lanes exclusion" in item["reason"] for item in xai
     )
-    assert "grok-4.7-cursor-fallback" in REVIEW_CANDIDATES
     assert "composer-2.5" not in {item["name"] for item in payload["trace"]}
 
 
@@ -132,7 +126,7 @@ def test_content_code_review_uses_only_cross_family_claude_or_gpt(author, expect
             assert "Ukrainian-content language-lanes exclusion" in item.reason
 
 
-def test_non_language_candidates_and_explicit_pin_are_excluded():
+def test_non_language_candidates_and_explicit_pin_are_excluded(grok_candidate):
     inputs = ResolverInputs(
         author_model="codex", changed_paths=("curriculum/A1/lesson.mdx",), claude_account=HOST_ACCOUNT
     )
@@ -141,25 +135,21 @@ def test_non_language_candidates_and_explicit_pin_are_excluded():
     # DeepSeek is excluded from every review, not just language review.
     assert "deepseek-v4.1-flash" not in REVIEW_CANDIDATES
     for candidate in (
-        GROK_CANDIDATE,
-        replace(GROK_CANDIDATE, name="glm-5.3", concrete_model="glm-5.3", family="zhipu"),
-        replace(GROK_CANDIDATE, name="composer-2.5", concrete_model="composer-2.5", family="moonshot"),
+        grok_candidate,
+        replace(grok_candidate, name="glm-5.3", concrete_model="glm-5.3", family="zhipu"),
+        replace(grok_candidate, name="composer-2.5", concrete_model="composer-2.5", family="moonshot"),
     ):
         result = evaluate_candidate(candidate, inputs)
         assert result.status == "excluded", candidate.name
-        if candidate is GROK_CANDIDATE:
+        if candidate is grok_candidate:
             assert "Ukrainian-content language-lanes exclusion" in result.reason
         else:
             assert "retired" in result.reason
-    candidate = GROK_CANDIDATE
-    result = evaluate_candidate(candidate, inputs)
-    assert result.status == "excluded"
-    assert "Ukrainian-content language-lanes exclusion" in result.reason
     pinned = resolve_reviewer(
         ResolverInputs(
             author_model="codex",
             changed_paths=("curriculum/A1/lesson.mdx",),
-            pinned_candidate="grok-4.7-cursor-fallback",
+            pinned_candidate=grok_candidate.name,
             pressure_override_reason="test pin",
             claude_account=HOST_ACCOUNT,
         )
@@ -167,7 +157,7 @@ def test_non_language_candidates_and_explicit_pin_are_excluded():
     assert pinned.selected is None
     assert "failed a hard eligibility gate" in pinned.fail_closed_reason
     assert any(
-        row.name == "grok-4.7-cursor-fallback" and "Ukrainian-content language-lanes exclusion" in row.reason
+        row.name == grok_candidate.name and "Ukrainian-content language-lanes exclusion" in row.reason
         for row in pinned.trace
     )
     deepseek_pin = resolve_reviewer(
