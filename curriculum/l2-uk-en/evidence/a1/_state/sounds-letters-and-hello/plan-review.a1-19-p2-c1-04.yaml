@@ -1,0 +1,86 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-19-p2-c1"
+  attempt_id: "a1-19-p2-c1-04"
+  manifest_sha256: "ab0b24911359dc68b5cff53e2d36c3e592c9d0f417ec87b5b33bec4a41770a6a"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "6ae02c6a3165aaff21eb5042d1b1cde5e93adb79ba81bb2b990c034d827d3dbe"
+checks:
+  # Lesson 6 combines a choice of recipient, time and seat response with supported copying.
+  # search_text, T-106 and T-109, 8-klas-ukrmova-avramenko-2025_s0104, rr-bcde0c17565d55726d5e.
+  closing_shape: clean
+  # The headings match the oral exchange, staged print work and preview of sentence contours.
+  title_describes_job: clean
+  # The titles and subtitle contain no inventory quantity claim.
+  title_quantities: clean
+  # verify_words found 32/32 forms, rr-7e38d98ffc14f8044355.
+  # inspect_words found marker-free analyses for бувати, бути and ні, rr-4011051efdf3cb1eda33.
+  # check_russian_shadow, привіт, rr-8377c2a3687cdaaca1c4. Apparent matches for formulas were
+  # checked against heritage and both style-guide searches.
+  quoted_forms: clean
+  sequencing: [F-01]
+  # The early letter and oral tasks are bounded. The final encounter has a distinct job that
+  # combines skills practised across the earlier lessons.
+  sizing: clean
+  # query_cefr_level, PULS так and ні, rr-fb741e6c1242c251f537 and rr-6f28bc918723de189099.
+  # query_grac, привіт and добре, rr-5be2ac3c18eb619b6d10 and rr-eedebc34ad8895b4bf6b.
+  # search_resources, ULP catalogue 206 and 317, rr-b2d75d57780654f297ea, provides early-course
+  # precedent where PULS lacks formula coverage.
+  inventory: clean
+  # The plan-stage workbook report shows a progression from matching and sound discrimination
+  # through role sorting, letter reassembly and copying, stress transfer, and ordering exchanges.
+  # Repeated quizzes shift from sound-letter recognition to selecting a reply and repairing an exchange.
+  # The recap asks learners to choose and say turns with recordings and copy the greeting in either route.
+  # search_text, X-101, 8-klas-ukrmova-avramenko-2025_s0104, rr-bcde0c17565d55726d5e.
+  # verify_stress, ULIF добре#2, rr-c47c06edc670eae97726.
+  # query_sum20, так and ні, rr-1872c3ced7d45599d49e and rr-44cde97ed02a261fc4b2.
+  activities: clean
+  # Audio judgments used the pinned clip bindings and lexical receipts. Direct playback was
+  # unavailable in this harness.
+  evidence_fit: [F-02]
+  # Lesson 4 serves S-101 and S-102 through recorded word-stress work and a descriptive contour preview.
+  # search_text, T-103 and T-111, 5-klas-ukrmova-zabolotnyi-2023_s0069, rr-104b2756a804642d5f97,
+  # and 8-klas-ukrmova-zabolotnyi-2025_s0047, rr-dc375fa6e433cdf57ae2.
+  # search_text, ULP S1L1 and S1L2, ulp-1-00-lesson-notes_l0001_w001, rr-7c02469974cb87e40189,
+  # and ulp-1-00-lesson-notes_l0002_w002, rr-75d08a0e4244ee30866b, supports the early oral greeting sequence.
+  standard_and_ulp: clean
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - { lesson: 2, step: "s1", quote: "In V-126, listen for the stressed И in the second syllable of the example." }
+      - { lesson: 2, activity: "a4", quote: "ask which acquired sign matches." }
+    dimension: learner_fit
+    severity: MINOR
+    claim: >-
+      Lesson 2 asks beginners to locate the stressed vowel inside V-126 before they have a worked cue for
+      hearing stress. The same sound is then keyed from the whole-word excerpt V-138. Use the existing
+      recording to demonstrate the stronger second beat before the quiz and direct learners to that beat
+      in the item stem. The source for the cue is search_text, T-103,
+      5-klas-ukrmova-zabolotnyi-2023_s0069. verify_stress confirms the target in ULIF дитина#1
+      (rr-e189d7f6709c2d89feef, “дитина — ok: дити́на”).
+    evidence: { receipt: "rr-104b2756a804642d5f97" }
+    expected: |-
+      Вимову одного зі складів з більшою силою голосу нази-
+      вають наголосом.
+    could_be_a_gate: "no"
+  - id: F-02
+    status: active
+    locations:
+      - { lesson: 3, step: "s2", quote: "Introduce W-236 as “well” or “fine” in reply to an English check-in." }
+    dimension: evidence_use
+    severity: MINOR
+    claim: >-
+      W-236 records the predicative adverb and binds its CEFR evidence to PULS row 4688.
+      query_cefr_level identifies row 4688 as the particle and row 4689 as the adverb.
+      Both rows report A1. The pack builder should check the adverb row against the intended sense
+      and correct the locator.
+    evidence: { receipt: "rr-b79634fd1ac6a5303aaf" }
+    expected: "добре (A1, прислівник)"
+    could_be_a_gate: "no"
