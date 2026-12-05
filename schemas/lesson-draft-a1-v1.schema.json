@@ -740,6 +740,60 @@
             },
             {
               "$ref": "activities-a1.schema.json#/definitions/watch-and-repeat-a1/properties/items"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "kind",
+                      "options_from",
+                      "question",
+                      "explanation",
+                      "option_why"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "options_from": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "question": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "explanation": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "option_why": {
+                        "type": "array",
+                        "minItems": 2,
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "$ref": "activities-a1.schema.json#/definitions/image-to-letter-a1/properties/items/items"
+                  },
+                  {
+                    "$ref": "activities-a1.schema.json#/definitions/odd-one-out-a1/properties/items/items"
+                  },
+                  {
+                    "$ref": "activities-a1.schema.json#/definitions/quiz-a1/properties/items/items"
+                  }
+                ]
+              }
             }
           ]
         },

@@ -1413,7 +1413,11 @@ blocked_candidates:
 # year_provenance records both confirmed years and unresolved corpus gaps.
 # Private references remain available for grounding only.
 # Printed page = PDF page index × printed_pages_per_pdf_page − printed_page_offset.
-# The defaults are 1 page per PDF page and 0 offset. A spread cites both printed pages.
+# Every citable textbook declares its mapping: printed_page_offset (verified zero included),
+# printed_pages_per_pdf_page, or printed_folio: absent for a book with no verifiable folio,
+# which is cited at its PDF page index. A file with title_provenance but no mapping makes this
+# registry unreadable, so no page is ever guessed.
+# Unset fields default to 1 page per PDF page and 0 offset. A spread cites both printed pages.
 sources:
   1-klas-angliiska-mova-pukhta-2024:
     kind: textbook
@@ -3090,6 +3094,7 @@ sources:
   4-klas-ukrayinska-mova-kravtsova-2021-1:
     kind: textbook
     file: 4-klas-ukrayinska-mova-kravtsova-2021-1
+    printed_folio: absent
     author: Кравцова
     title: Українська мова та читання
     grade: 4

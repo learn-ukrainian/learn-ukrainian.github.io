@@ -48,6 +48,20 @@ META_KEYS: frozenset[str] = frozenset(
 _ACTIVITY_MARK = "__GENERATED_ACTIVITY__"
 _ACTIVITY_TYPES_MARK = "__GENERATED_ACTIVITY_TYPES__"
 
+A1_RECORD_CHOICE_TYPES = frozenset({"quiz", "image-to-letter", "odd-one-out"})
+A1_RECORD_CHOICE_ITEM = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["kind", "options_from", "question", "explanation", "option_why"],
+    "properties": {
+        "kind": {"type": "string", "minLength": 1},
+        "options_from": {"type": "string", "minLength": 1},
+        "question": {"type": "string", "minLength": 1},
+        "explanation": {"type": "string", "minLength": 1},
+        "option_why": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 1}},
+    },
+}
+
 
 class DraftSchemaGenerationError(ValueError):
     """The template or a level schema is not what the generator needs."""
@@ -121,6 +135,19 @@ def build_activity_defs(level: str, level_schema: dict) -> tuple[dict, dict]:
     }
     for key in sorted(payload_keys):
         properties[key] = {"anyOf": [_level_ref(level, type_name, "properties", key) for type_name in payload_keys[key]]}
+    if level == "a1":
+        # A fresh quiz may mix legacy text items and record-derived items. Only
+        # the per-type code check knows which activity owns this items array.
+        properties["items"]["anyOf"].append({
+            "type": "array",
+            "minItems": 1,
+            "items": {
+                "anyOf": [
+                    A1_RECORD_CHOICE_ITEM,
+                    *[_level_ref(level, kind, "properties", "items", "items") for kind in sorted(A1_RECORD_CHOICE_TYPES)],
+                ],
+            },
+        })
     activity = {
         "type": "object",
         "description": (

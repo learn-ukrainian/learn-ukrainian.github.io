@@ -228,6 +228,9 @@ OPTIONS_NOT_NFC = "options_not_nfc"
 LEARNER_READ_WORD_NOT_NFC = "learner_read_word_not_nfc"
 OPTIONS_MISSING = "options_missing"
 OPTIONS_FORBIDDEN = "options_forbidden"
+A1_CHOICE_UNREPRESENTABLE = "a1_choice_unrepresentable"
+A1_CHOICE_UNDECLARED = "a1_choice_undeclared"
+A1_CHOICE_CHECKED = "a1_choice_checked"
 LEARNER_READ_REF_NOT_PRINTABLE = "learner_read_ref_not_printable"
 LEARNER_READ_WORD_NOT_IN_PRINT = "learner_read_word_not_in_print"
 
@@ -415,6 +418,9 @@ DESCRIPTIONS = {
     LEARNER_READ_WORD_NOT_NFC: "failure: learner_reads selector words must already be NFC, with exact case preserved",
     OPTIONS_MISSING: "note (PR1): quiz and fill-in require an options declaration",
     OPTIONS_FORBIDDEN: "note (PR1): unscored types forbid an options declaration, including an empty one",
+    A1_CHOICE_UNREPRESENTABLE: "failure: an A1 choice declaration does not admit a playable item from its records",
+    A1_CHOICE_UNDECLARED: "failure on new provisional plans, not_checked on older promoted plans: choice item declarations are missing",
+    A1_CHOICE_CHECKED: "note: a declared A1 choice item has an admitted kind and the required sources",
     LEARNER_READ_REF_NOT_PRINTABLE: "failure (C21): learner_reads references a record without printable pack text",
     LEARNER_READ_WORD_NOT_IN_PRINT: "failure (C21): a learner_reads selection does not occur in the record's exact print",
 }
@@ -424,6 +430,7 @@ NOTE_CODES = frozenset(
         A1_REFERENCE_CLOSED_CLASS_A1,
         OPTIONS_MISSING,
         OPTIONS_FORBIDDEN,
+        A1_CHOICE_CHECKED,
         CLOSING_SHAPE_B_NEEDS_PLAN_REVIEW,
         STEP_LETTER_NOT_PRACTISED,
         TOKEN_NOT_ALLOWED,

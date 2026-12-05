@@ -174,6 +174,24 @@ def sha256_bytes(data: bytes) -> str:
 #: root — e.g. schemas/module-plan-v2.schema.json, or
 #: scripts/curriculum/validate/placement_table.yaml (issue #8889 r5 §B2).
 _CODE_ROOTS = ("schemas", "scripts")
+_PLAN_SCHEMA_REL = "schemas/module-plan-v2.schema.json"
+# Receipt-proven A1 promotions from before revision 2 can retain these pins.
+# The generated records changed only documentation digests. Both ends are
+# pinned so a later input change still makes a review stale.
+_A1_CHOICE_REVISION_PINS = {
+    _PLAN_SCHEMA_REL: (
+        "112982f5ff3a7477596a52dce0003e3c7cf9579c98a41eca068a31f6087776e2",
+        "c6fe7a400a722b8e0d2b2377bf6c7d230ed9605b78088bcc9e472dc0f014cfca",
+    ),
+    "scripts/curriculum/validate/placement_table.yaml": (
+        "b3268a3feae54e4a91f28d5a0858989f291ed3280412345ef07f031075543234",
+        "3185bb890d208738677271dbaf3e09e48748329e73d66fbf74995407d50d9c1f",
+    ),
+    f"{TREE}/lesson-plans/a1/_decisions.yaml": (
+        "618cd9691f054944a128b21a18cdd259f718439366eb6372a67821bed3a111fc",
+        "fc9fe088811ce431e27244876f20ec3dfd8d61e9affa18c6d0544b5911147456",
+    ),
+}
 #: C29 reads this data from the installed repository, like code inputs, even
 #: when validating a separate curriculum tree. Other registry data stays local
 #: to that tree; do not broaden this exception to the registry directory.
@@ -348,7 +366,10 @@ def validate_report_problems(
             if recorded != plan_transition[1]:
                 problems[path] = "the plan-validate report recorded a plan other than the reviewed one"
             continue
-        if current_sha(root, path) == recorded:
+        actual = current_sha(root, path)
+        if actual == recorded:
+            continue
+        if level == "a1" and plan_transition and _A1_CHOICE_REVISION_PINS.get(path) == (recorded, actual):
             continue
         other = _other_plan(path, plan_rel)
         if other is None:
@@ -369,6 +390,8 @@ def _report_outcome(
     plan: dict,
     report_plan_hashes: dict[str, str],
     pack_sha: str,
+    *,
+    promoted: bool = False,
 ) -> dict:
     """Validate a live provisional report before taking its reviewer-visible outcomes."""
     report_path = state_dir(root, level, slug) / VALIDATE_REPORT_NAME
@@ -387,6 +410,11 @@ def _report_outcome(
         recorded_inputs = report["inputs"]
         if not isinstance(recorded_inputs, dict):
             raise ValueError("malformed inputs map")
+        legacy_choices = (
+            level == "a1"
+            and promoted
+            and recorded_inputs.get(_PLAN_SCHEMA_REL) == _A1_CHOICE_REVISION_PINS[_PLAN_SCHEMA_REL][0]
+        )
         for path, digest in sorted(recorded_inputs.items()):
             relative = Path(path)
             if (
@@ -403,7 +431,10 @@ def _report_outcome(
                 data = plan_context.read_tree_file(base, base / relative)
             except FileNotFoundError:
                 raise PlanReviewError(VALIDATE_REPORT_REFUSED, f"{path}: missing validator input", [path]) from None
-            if sha256_bytes(data) == digest:
+            actual = sha256_bytes(data)
+            if actual == digest:
+                continue
+            if legacy_choices and _A1_CHOICE_REVISION_PINS.get(path) == (digest, actual):
                 continue
             prior = _other_plan(path, plan_rel)
             why = ""
@@ -415,7 +446,9 @@ def _report_outcome(
             raise PlanReviewError(
                 VALIDATE_REPORT_REFUSED, f"{path}: changed since the plan-validate report read it{detail}", [path]
             )
-        missing = provisional_input_paths(plan_path, level, position) - recorded_inputs.keys()
+        missing = provisional_input_paths(
+            plan_path, level, position, legacy_a1_choices=legacy_choices,
+        ) - recorded_inputs.keys()
         if missing:
             raise PlanReviewError(
                 VALIDATE_REPORT_REFUSED, "validate_report_dependency_missing: " + ", ".join(sorted(missing)),
@@ -479,7 +512,9 @@ def _project_shared_context(
         if promoted_sha is not None:
             report_plan_hashes[promoted_sha] = pack_sha
         sections = plan_context.project(root, level, slug, plan)
-        outcome = _report_outcome(root, level, slug, plan_path, plan, report_plan_hashes, pack_sha)
+        outcome = _report_outcome(
+            root, level, slug, plan_path, plan, report_plan_hashes, pack_sha, promoted=promoted_sha is not None,
+        )
         return lock.yaml_bytes({**sections, "validate_outcome": json_bytes(outcome).decode("utf-8")})
     except PlanReviewError:
         raise
@@ -1020,10 +1055,10 @@ def plan_review_freshness(root: Path, manifest: dict, manifest_sha: str) -> Fres
     against their locks, the planned learner-state hash, and the v1 source the v1
     totals document records.
 
-    The one allowed difference from the manifest is the plan hash, and only when
-    the promotion receipt proves the transition (see ``_receipt_proof``). An
-    optional input the manifest does not pin (a manifest written before it
-    existed) is not checked: the review of record never saw it.
+    A plan hash change requires a proven promotion receipt (see
+    ``_receipt_proof``). Such an A1 promotion can also retain pins across the
+    exact choice contract revision. An optional input a manifest omits is not
+    checked: the review of record never saw it.
     """
     root = root.resolve()
     level, slug = manifest["level"], manifest["slug"]
@@ -1031,16 +1066,6 @@ def plan_review_freshness(root: Path, manifest: dict, manifest_sha: str) -> Fres
     inputs = manifest["inputs"]
 
     scoped = manifest["manifest_schema"] == 2
-    for name in SCOPED_INPUT_NAMES if scoped else INPUT_NAMES:
-        if name in {"plan", "shared_context"} or (name in OPTIONAL_INPUT_NAMES and name not in inputs):
-            continue
-        entry = inputs[name]
-        actual = current_sha(root, entry["path"])
-        if actual is None:
-            stale.setdefault(entry["path"], "missing")
-        elif actual != entry["sha256"]:
-            stale.setdefault(entry["path"], "changed since the manifest")
-
     plan_entry = inputs["plan"]
     plan_file = root / plan_entry["path"]
     if scoped:
@@ -1059,6 +1084,18 @@ def plan_review_freshness(root: Path, manifest: dict, manifest_sha: str) -> Fres
         stale.setdefault(plan_entry["path"], "missing")
     elif not proved and sha256_bytes(live_plan) != plan_entry["sha256"]:
         stale.setdefault(plan_entry["path"], f"changed since the manifest ({why})")
+
+    for name in SCOPED_INPUT_NAMES if scoped else INPUT_NAMES:
+        if name in {"plan", "shared_context"} or (name in OPTIONAL_INPUT_NAMES and name not in inputs):
+            continue
+        entry = inputs[name]
+        actual = current_sha(root, entry["path"])
+        if actual is None:
+            stale.setdefault(entry["path"], "missing")
+        elif actual != entry["sha256"] and not (
+            level == "a1" and promoted and _A1_CHOICE_REVISION_PINS.get(entry["path"]) == (entry["sha256"], actual)
+        ):
+            stale.setdefault(entry["path"], "changed since the manifest")
 
     pack_rel = f"{TREE}/evidence/{level}/{slug}.yaml"
     words_rel = f"{TREE}/evidence/{level}/_words.yaml"

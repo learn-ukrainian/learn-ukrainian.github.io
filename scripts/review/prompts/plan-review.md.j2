@@ -260,6 +260,9 @@ The requirements, the arc source table, the reports and the full prior planned l
 
 ### Plan Validate Report
 {{ validate_report_text | fence("json") }}
+{% if manifest.level == "a1" %}
+Read each `a1_choice_checked` row as proof that the declared item has a kind and record sources the engine can represent. Judge whether those records and the declared order meet the teaching purpose. An `a1_choice_undeclared` row in historical evidence means representability was untested.
+{% endif %}
 
 {% if manifest.level != "a1" %}
 ### Mapped v1 Module Activity Totals

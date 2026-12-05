@@ -148,7 +148,10 @@
                 "error",
                 "note",
                 "video",
-                "resource"
+                "resource",
+                "image",
+                "inventory_letter",
+                "teach_content"
               ]
             },
             {
@@ -174,7 +177,8 @@
             {
               "enum": [
                 "store",
-                "writer_typed"
+                "writer_typed",
+                "record_derived"
               ]
             },
             {
@@ -230,7 +234,10 @@
                   "error",
                   "note",
                   "video",
-                  "resource"
+                  "resource",
+                  "image",
+                  "inventory_letter",
+                  "teach_content"
                 ]
               }
             }

@@ -55,12 +55,16 @@ _CHOICE_PAYLOAD_FIELDS = (
     "record",
     "target_record",
     "host",
+    "options_from",
 )
 
 
 def _choice_payload(item: Any) -> dict[str, Any]:
     """Retain authored choice metadata in the component's original option order."""
-    return {name: value for name in _CHOICE_PAYLOAD_FIELDS if (value := getattr(item, name, None)) is not None}
+    payload = {name: value for name in _CHOICE_PAYLOAD_FIELDS if (value := getattr(item, name, None)) is not None}
+    if "options_from" in payload:
+        payload["optionWhy"] = item.option_why
+    return payload
 
 
 def _indexed_fields(data: dict, prefix: str) -> tuple[list[Any] | None, dict[str, Any]]:
@@ -108,6 +112,8 @@ class QuizItem:
     option_records: list[str] | None = None
     target_record: str | None = None
     host: dict[str, Any] | None = None
+    options_from: str | None = None
+    option_media: list[dict[str, Any] | None] | None = None
     extra_fields: dict[str, Any] = field(default_factory=dict)
 
 
@@ -639,6 +645,9 @@ class ImageToLetterItem:
     option_records: list[str] | None = None
     target_record: str | None = None
     host: dict[str, Any] | None = None
+    options_from: str | None = None
+    cue_image: dict[str, Any] | None = None
+    question: str | None = None
     extra_fields: dict[str, Any] = field(default_factory=dict)
 
 
@@ -779,6 +788,7 @@ class OddOneOutItem:
     option_records: list[str] | None = None
     target_record: str | None = None
     host: dict[str, Any] | None = None
+    options_from: str | None = None
     extra_fields: dict[str, Any] = field(default_factory=dict)
 
 
@@ -1004,6 +1014,8 @@ class ActivityParser:
                         "option_records",
                         "target_record",
                         "host",
+                        "options_from",
+                        "option_media",
                     ),
                     **_feedback_fields(item_data),
                 )
@@ -1716,7 +1728,10 @@ class ActivityParser:
         for index, raw in enumerate(data.get("items", [])):
             values = image_to_letter_render_values(raw, index)
             choice_fields = {
-                **_present_fields(raw, "kind", "tests_feature", "requires", "option_records", "target_record", "host"),
+                **_present_fields(
+                    raw, "kind", "tests_feature", "requires", "option_records", "target_record", "host",
+                    "options_from", "cue_image", "question",
+                ),
                 **_feedback_fields(raw),
             }
             # The page offers [answer, *distractors], while schema items author
@@ -1993,6 +2008,7 @@ class ActivityParser:
                         "option_records",
                         "target_record",
                         "host",
+                        "options_from",
                     ),
                     **_feedback_fields(item),
                 )
@@ -2250,6 +2266,7 @@ class ActivityParser:
                 "options": [{"text": str(o.text), "correct": o.correct} for o in i.options],
                 "explanation": str(i.explanation) if i.explanation else "",
                 **_choice_payload(i),
+                **({"option_media": i.option_media} if i.option_media else {}),
             }
             for i in activity.items
         ]
@@ -2732,6 +2749,10 @@ class ActivityParser:
                 entry["note"] = i.note
             if i.explanation:
                 entry["explanation"] = i.explanation
+            if i.cue_image:
+                entry["cue_image"] = i.cue_image
+            if i.question:
+                entry["question"] = i.question
             entry.update(_choice_payload(i))
             items.append(entry)
         props = f"items={{JSON.parse(`{self._dump_safe_json(items)}`)}}"

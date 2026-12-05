@@ -186,6 +186,12 @@ def test_manifest_is_schema_valid_and_rerun_is_byte_identical(env: Env, capsys) 
     }
     for entry in manifest["inputs"].values():
         assert entry["sha256"] == sha(env.root / entry["path"])
+    context = yaml.safe_load((env.root / manifest["inputs"]["shared_context"]["path"]).read_bytes())
+    notes = json.loads(context["validate_outcome"])["notes"]
+    assert any(
+        note["code"] == "a1_choice_checked" and "teach-content/teach-options" in note["message"]
+        for note in notes
+    )
     assert lock.check(env.pack_path) and lock.check(env.words_path)
     assert (env.state_dir / "plan-review.manifest.sha256").read_text(encoding="ascii") == f"{digest}\n"
     assert lock.yaml_bytes(manifest) == current.read_bytes()
@@ -750,13 +756,29 @@ def test_status_of_a_promoted_plan_is_stale_after_any_further_change(approved_in
     assert expected in document["stale"], document
 
 
-def test_a_promotion_does_not_excuse_a_words_lock_or_arc_change_alone(env: Env, capsys) -> None:
+def test_a_promotion_does_not_excuse_words_arc_or_other_revision_drift(env: Env, capsys, monkeypatch) -> None:
+    decisions = env.plans_dir / "_decisions.yaml"
+    decisions_rel = decisions.relative_to(env.root).as_posix()
+    old = decisions.read_bytes()
+    revised = old + b"\n# exact revision fixture\n"
+    monkeypatch.setitem(
+        plan_manifest._A1_CHOICE_REVISION_PINS, decisions_rel,
+        (plan_manifest.sha256_bytes(old), plan_manifest.sha256_bytes(revised)),
+    )
     approve_historical(env, capsys)
+    decisions.write_bytes(revised)
+    unpromoted = status(env, capsys)[1]
+    assert unpromoted["state"] == "stale" and decisions_rel in unpromoted["stale"]
+    decisions.write_bytes(old)
     assert run(env, capsys, "plan-promote", LEVEL, SLUG)[0] == 0
+    decisions.write_bytes(revised)
+    assert status(env, capsys, "--require-promoted")[1]["state"] == "reviewed_promoted"
+    append_comment(decisions)
     edit_words(env)
     append_comment(env.plans_dir / "_arc.yaml")
     stale = status(env, capsys)[1]["stale"]
     assert f"{EVIDENCE}/_words.yaml.lock" in stale and f"{PLANS}/_arc.yaml" in stale
+    assert decisions_rel in stale
     assert f"{PLANS}/{SLUG}.yaml" not in stale  # the plan transition itself is still proven
 
 
