@@ -19,6 +19,7 @@ from .paradigm import (
     AuxForms,
     StressContext,
     blockers,
+    cell_stress,
     conjugation_class,
     is_clean,
     make_cell,
@@ -115,15 +116,42 @@ def _aspect_label(label: str) -> set[str]:
     return found
 
 
+def sum20_homonym(
+    readers: SourceReaders, lemma: str, candidates: list[dict[str, Any]]
+) -> tuple[dict[str, Any] | None, str | None]:
+    """Pick one of several ULIF homonyms only when СУМ-20 prints exactly one of them as a head.
+
+    ULIF homonyms with different stress (дя́кувати / дякува́ти) are separated by СУМ-20 alone:
+    the homonym whose stressed headword is an article head binds, with that head's locator as
+    evidence. No СУМ-20 article, or heads for several candidates, leaves the card blocked.
+    """
+    heads: dict[str, str] = {}
+    for source in readers.sum20_official(lemma) + readers.sum20_mirror(lemma):
+        if dic.redirect_target(source):
+            continue
+        for part in dic.partitions(source, lemma):
+            head = (part.get("head") or "").lower()
+            if ACUTE in head:
+                heads.setdefault(head, dic._locator(source, *part["span"]))
+    matched = [e for e in candidates if e["headword"].lower() in heads]
+    if len(matched) != 1:
+        return None, None
+    return matched[0], heads[matched[0]["headword"].lower()]
+
+
 def ulif_binding(readers: SourceReaders, lemma: str, teaching: str, aspect: str | None) -> dict[str, Any]:
     """Bind the lexeme to one ULIF entry by POS (and, for verbs, by aspect label)."""
     fetched = readers.ulif_entries(lemma)
-    entries = [e for e in fetched if e["status"] == "ok"]
     if all(e["status"] == "not_found" for e in fetched):
         return {"state": "unresolved:ulif_entry_missing", "candidates": []}
-    if not entries:
+    parsed = [e for e in fetched if e["status"] == "ok"]
+    if not parsed:
         # ULIF lists the headword but its entry did not parse (він): no paradigm table to read.
         return {"state": "unresolved:ulif_entry_unparsed", "candidates": [[e["id"], e["status"]] for e in fetched]}
+    # A capitalised ULIF headword is a proper name (Зима́, Вікно́): design §4.B excludes it.
+    entries = [e for e in parsed if not e["headword"][:1].isupper()]
+    if not entries:
+        return {"state": "unresolved:ulif_entry_missing", "candidates": [[e["id"], e["headword"]] for e in parsed]}
     by_pos = [e for e in entries if e["label"].startswith(ULIF_POS[teaching])]
     if not by_pos:
         return {
@@ -146,13 +174,18 @@ def ulif_binding(readers: SourceReaders, lemma: str, teaching: str, aspect: str 
                 "state": "unresolved:pos_label_conflict",
                 "candidates": [[e["id"], e["headword"], e["label"]] for e in entries],
             }
+    decided_by = None
     if len(matching) > 1:
-        return {
-            "state": "unresolved:same_label_homonyms",
-            "candidates": [[e["id"], e["headword"], e["label"]] for e in matching],
-        }
-    entry = matching[0]
+        entry, decided_by = sum20_homonym(readers, lemma, matching)
+        if entry is None:
+            return {
+                "state": "unresolved:same_label_homonyms",
+                "candidates": [[e["id"], e["headword"], e["label"]] for e in matching],
+            }
+    else:
+        entry = matching[0]
     return {
+        "decided_by": decided_by,
         "state": "bound",
         "ulif_entry_id": entry["id"],
         "headword": entry["headword"],
@@ -445,6 +478,47 @@ def _all_cells(paradigm: dict[str, Any]) -> list[dict[str, Any]]:
     return cells
 
 
+def _ulif_confirmed(form: dict[str, Any]) -> bool:
+    return form["stress"]["state"] == "marked" and any(
+        ev.startswith("ulif_forms:") for reading in form["stress"]["readings"] for ev in reading["evidence"]
+    )
+
+
+def omit_unverified_variants(paradigm: dict[str, Any]) -> list[dict[str, Any]]:
+    """Leave off an extra VESUM variant that ULIF does not confirm, when the slot has a ULIF form.
+
+    A card shows the forms of the bound ULIF paradigm. A further VESUM variant in the same slot
+    whose stress no authority confirms (дитини beside ді́ти) is recorded as
+    `omitted_unverified_variant`, never shown and never a reason to block. A slot whose
+    ULIF form has no confirmed stress still blocks.
+    """
+    omitted = []
+    cells = _all_cells(paradigm)
+    for column in paradigm.get("partner_columns", []):
+        for rows in column["sections"].values():
+            cells += rows
+    for cell in cells:
+        if cell["form_state"] != "attested" or not any(_ulif_confirmed(f) for f in cell["forms"]):
+            continue
+        # Only a variant ULIF does not list: a homograph ULIF lists with competing stresses blocks.
+        unlisted = {"unresolved:trie_only", "unresolved:ulif_slot_omitted"}
+        keep = [f for f in cell["forms"] if f["stress"]["state"] not in unlisted]
+        for form in cell["forms"]:
+            if form["stress"]["state"] in unlisted:
+                omitted.append(
+                    {
+                        "slot": cell["slot"],
+                        "plain": form["plain"],
+                        "vesum_form_id": form["vesum_form_id"],
+                        "stress": form["stress"]["state"],
+                        "reason": "omitted_unverified_variant",
+                    }
+                )
+        cell["forms"] = keep
+        cell["stress_state"] = cell_stress(keep)
+    return omitted
+
+
 def compile_card(
     selection: dict[str, Any],
     readers: SourceReaders,
@@ -580,6 +654,12 @@ def compile_card(
         grammar["animacy"] = "істота" if "anim" in parts else "неістота" if "inanim" in parts else None
     if teaching == "pron":
         grammar["pron_type"] = [PRON_TYPES[t] for t in PRON_TYPES if t in parts]
+    for bound in binding.get("by_aspect", [binding]):
+        stresses = {c[1].lower() for c in bound.get("candidates", [])}
+        if bound["state"] == "unresolved:same_label_homonyms" and len(stresses) > 1:
+            # Homonyms with different stress (дя́кувати / дякува́ти) that СУМ-20 does not separate.
+            holds.append("held:ulif_homonyms_unseparated")
+    omitted_variants = omit_unverified_variants(paradigm)
     cells = _all_cells(paradigm)
     blocking = sorted({code for cell in cells for code in blockers(cell)})
     blocked_cells = [cell["slot"] for cell in cells if blockers(cell)]
@@ -629,6 +709,7 @@ def compile_card(
         "paradigm": paradigm,
         "restrictions": restrictions,
         "withheld": withheld,
+        "omitted_variants": omitted_variants,
         "examples": examples,
         "views": {"a1": {"sense_id": None}},
         "translations": {},

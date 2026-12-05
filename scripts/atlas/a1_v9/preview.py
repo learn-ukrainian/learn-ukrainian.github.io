@@ -27,7 +27,10 @@ REASONS = {
     "held:example_rejected": "приклад відхилено рецензентом",
     "held:example_reopened": "приклад змінено після перевірки",
     "held:meaning_form_link_unreviewed": "зв'язок значення і форм не перевірено",
-    "held:dictionary_homonym_unbound": "омонім у словнику не прив'язано до лексеми",
+    "held:dictionary_homonym_unbound": "у словнику кілька омонімів, і значення картки не прив'язано до жодного",
+    "held:ulif_homonyms_unseparated": (
+        "у словнику УМІФ два омоніми з різним наголосом, а СУМ-20 не показує, котрий із них на картці"
+    ),
     "held:dictionary_partition_unresolved": "словникову статтю не поділено на омоніми",
     "held:dictionary_entry_missing": "немає статті в дозволених словниках",
     "held:dictionary_pos_mismatch": "частина мови у словнику не збігається",

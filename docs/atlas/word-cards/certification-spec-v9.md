@@ -33,6 +33,21 @@ digests).
 | §6 example | At most one candidate: the shortest unedited attributed illustration in the first sense. It must use a form of the lexeme, and every other word must be a VESUM form of a PULS A1/A2 lemma or a function word. Quotations with mixed script, editorial marks, dictionary annotations or verse breaks are rejected. A candidate is never shown on the learner card. Design §6.A admits an example only through a full-passage admission with an independent review bound to the example, its sense and its meaning-to-forms link, and no such admission exists for dictionary illustrations. Every candidate is `pending_admission`, appears only in the audit details, and never gates the forms. Records keep the locators of the other illustrations, never their text. |
 | §7.8 certifier | Two cold compiles must be byte-identical and match the committed bytes. The certifier also checks: the toggle is off; there are no translations; synthesized cells have no VESUM id; every card ID is in the selection; no `—` without a proven reason; no card-wide plural `—` unless every sense is covered; blockers are re-derived from cells; no `ready` card has a blocker, a hold, an empty sense or a required unresolved stress; no example is admitted without passage admission and every candidate is flagged; any ВТС row is reference with zero risk. |
 
+## Rules added on the owner's request (2026-12-05)
+
+- **Unconfirmed extra variants.** A card shows the forms of the bound ULIF paradigm. A further
+  VESUM variant in a slot that already has a ULIF-confirmed form is left off the card when ULIF
+  does not list it and no authority confirms its stress (trie-only or ULIF-omitted reading). It is
+  recorded in `omitted_variants` as `omitted_unverified_variant` and never blocks: дити́ни beside
+  ді́ти, одно beside одне́. A slot whose ULIF form has no confirmed stress still blocks, and a
+  homograph that ULIF lists with competing stresses still blocks.
+- **ULIF homonyms with different stress.** СУМ-20 alone separates them. The homonym whose stressed
+  headword is the only one printed as a СУМ-20 article head binds (`decided_by` holds that
+  locator), and every slot then takes its stress from that ULIF entry's own rows. Otherwise the
+  card is held with `held:ulif_homonyms_unseparated`: дякувати (дя́кувати / дякува́ти) has no
+  СУМ-20 article. Capitalised ULIF headwords are proper names and are not homonym candidates.
+  Homonyms with the same stress need no separation.
+
 ## The two approval defects
 
 1. **`aspect_label_conflict`.** When the VESUM aspect has no matching ULIF entry, the compiler now

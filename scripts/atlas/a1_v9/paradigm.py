@@ -29,6 +29,31 @@ CASES = (
     ("v_mis", "місцевий"),
     ("v_kly", "кличний"),
 )
+SLOT_TAGS = frozenset(
+    {
+        "inf",
+        "pres",
+        "futr",
+        "past",
+        "impr",
+        "impers",
+        "s",
+        "p",
+        "1",
+        "2",
+        "3",
+        "m",
+        "f",
+        "n",
+        "v_naz",
+        "v_rod",
+        "v_dav",
+        "v_zna",
+        "v_oru",
+        "v_mis",
+        "v_kly",
+    }
+)
 NOMINAL_COLUMNS = {
     "s": "однина",
     "p": "множина",
@@ -87,6 +112,33 @@ class StressContext:
         self.readers = readers
         self.lemma = lemma
         self.binding = ulif_binding
+        self._entry_rows: list[dict[str, Any]] | None = None
+
+    def _from_bound_entry(self, form: str, tags: str | None) -> dict[str, Any]:
+        if self._entry_rows is None:
+            self._entry_rows = self.readers.ulif_forms(self.binding["ulif_entry_id"])
+        parts = set(tag_parts(tags or ""))
+        # A ULIF row fits when every slot tag it prints is in the VESUM analysis.
+        rows = [
+            row
+            for row in self._entry_rows
+            if row["form"] == form.lower()
+            and ACUTE in (row["stressed"] or "")
+            and all(tag in parts for tag in row["tags"] if tag in SLOT_TAGS)
+        ]
+        stressed = sorted({row["stressed"] for row in rows})
+        if not rows:
+            return {"state": "unresolved:ulif_slot_omitted", "readings": []}
+        if len(stressed) > 1:
+            return {"state": "unresolved:ambiguous_homograph", "readings": []}
+        evidence = [f"ulif_forms:{row['id']}" for row in rows]
+        return {
+            "state": "marked",
+            "readings": [
+                {"reading": transfer_marks(reading, form), "evidence": evidence}
+                for reading in single_mark_readings(stressed[0])
+            ],
+        }
 
     def helper(self, form: str, tags: str | None, lemma: str | None = None) -> dict[str, Any]:
         if syllables(form) <= 1:
@@ -96,6 +148,9 @@ class StressContext:
             # ULIF prints this spelling under another aspect or POS: no reading of it is evidence
             # for this lexeme, and a fallback reading must not hide the conflict.
             return {"state": binding_state, "readings": []}
+        if self.binding.get("decided_by"):
+            # A homonym chosen through СУМ-20: every slot takes its stress from that ULIF entry.
+            return self._from_bound_entry(form, tags)
         result = self.readers.stress(form.lower(), tags, lemma or self.lemma)
         if result["state"] == "marked":
             return {
