@@ -230,9 +230,10 @@ def test_a_changed_manifest_input_makes_the_review_stale(case: Case) -> None:
 
 @pytest.mark.parametrize("name", ["pack", "words", "learner_state"])
 def test_a_changed_pack_word_store_or_state_file_makes_the_review_stale(case: Case, name: str) -> None:
-    """A rewritten lock does not excuse a changed pack or word store: the manifest names the file itself."""
+    """A rewritten lock still requires a current plan-validate report."""
     case.write_review([case.finding()])
-    path = case.env.root / yaml.safe_load(case.manifest.read_bytes())["inputs"][name]["path"]
+    inputs = yaml.safe_load(case.manifest.read_bytes())["inputs"]
+    path = case.env.words_path if name == "words" else case.env.root / inputs[name]["path"]
     append_comment(path)
     if name != "learner_state":
         lock.write(path)
@@ -261,7 +262,7 @@ def test_a_kind_mismatch_is_rejected_both_ways(case: Case, tmp_path: Path) -> No
 
 def test_a_malformed_plan_manifest_is_rejected(case: Case, tmp_path: Path) -> None:
     manifest = yaml.safe_load(case.manifest.read_bytes())
-    del manifest["inputs"]["arc"]
+    del manifest["inputs"]["shared_context"]
     broken = tmp_path / "broken.yaml"
     broken.write_bytes(yaml.safe_dump(manifest).encode("utf-8"))
     import hashlib

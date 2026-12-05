@@ -10,7 +10,8 @@ to list the activity files that lesson imports.
 
 Each manifest kind has one table below (kind -> pin location -> the one path that location may
 have). The locations come from the manifest schemas (``schemas/lesson-review-manifest-v1.schema.json``,
-``schemas/plan-review-manifest-v1.schema.json``) and the contract sections cited on each table.
+``schemas/plan-review-manifest-v1.schema.json``, ``schemas/plan-review-manifest-v2.schema.json``) and the contract sections
+cited on each table.
 The settle task has one pinned disputed document and inline finding/search data in its own
 manifest. A kind without a table is refused.
 
@@ -93,6 +94,7 @@ class _Module:
     slug: str
     lesson: int | None
     attempt: str | None
+    canary: str | None = None
 
     @property
     def state(self) -> str:
@@ -110,6 +112,14 @@ class _Module:
     def pages(self) -> str:
         return f"site/src/content/docs/{re.escape(self.level)}/{re.escape(self.slug)}"
 
+    @property
+    def attempt_state(self) -> str:
+        return re.escape(self.canary) if self.canary else self.state
+
+    @property
+    def attempt_pages(self) -> str:
+        return f"{self.attempt_state}/site" if self.canary else self.pages
+
 
 # Each location maps to a function giving the full-match regex of the one path it may have.
 _Table = dict[str, Callable[[_Module, dict[str, Any]], str]]
@@ -123,20 +133,20 @@ LESSON_LOCATIONS: _Table = {
     "inputs.pack_lock": lambda m, e: f"{m.evidence}/{re.escape(m.slug)}\\.yaml\\.lock",
     "inputs.words": lambda m, e: f"{m.evidence}/_words\\.yaml",
     "inputs.words_lock": lambda m, e: f"{m.evidence}/_words\\.yaml\\.lock",
-    "inputs.learner_state": lambda m, e: f"{m.state}/lesson-{m.lesson}\\.learner-state\\.yaml",
+    "inputs.learner_state": lambda m, e: f"{m.attempt_state}/lesson-{m.lesson}\\.learner-state\\.yaml",
     "inputs.lessons_lock": lambda m, e: f"{m.state}/lessons\\.lock\\.yaml",
-    "inputs.lesson": lambda m, e: f"{m.pages}/{m.lesson}\\.mdx",
-    "inputs.provenance": lambda m, e: f"{m.state}/lesson-{m.lesson}\\.provenance\\.yaml",
+    "inputs.lesson": lambda m, e: f"{m.attempt_pages}/{m.lesson}\\.mdx",
+    "inputs.provenance": lambda m, e: f"{m.attempt_state}/lesson-{m.lesson}\\.provenance\\.yaml",
     # No ``inputs.activity_data[]`` entry on purpose: the engine emits no data imports today (activity data
     # is inline component props), so any such pin is refused (``pin_activity_data_unsupported``). When the
     # engine does emit them, add a positive per-module location rule here (see
     # ``scripts/generate_mdx/core.py:781-822`` and ``_activity_imports`` in ``scripts/build/fresh/manifest.py``).
-    "inputs.gate_report": lambda m, e: f"{m.state}/lesson-{m.lesson}\\.gates\\.yaml",
+    "inputs.gate_report": lambda m, e: f"{m.attempt_state}/lesson-{m.lesson}\\.gates\\.yaml",
     "inputs.style_card": lambda m, e: (
         f"docs/style-cards/{BAND_CARD_MAP.get(m.level.lower().split('-')[0], 'b1plus')}\\.md"
     ),
     "inputs.decisions": lambda m, e: f"{m.plans}/_decisions\\.yaml",
-    "module_digest": lambda m, e: f"{m.state}/digest-upto-{m.lesson}\\.yaml",
+    "module_digest": lambda m, e: f"{m.attempt_state}/digest-upto-{m.lesson}\\.yaml",
     "upstream_lessons[]": lambda m, e: f"{m.pages}/{re.escape(str(e.get('n')))}\\.mdx",
     "diff": lambda m, e: f"{m.state}/lesson-{m.lesson}\\.diff\\.{re.escape(str(m.attempt))}\\.[0-9a-f]{{16}}\\.patch",
     "previous_attempt.review": lambda m, e: (
@@ -163,6 +173,9 @@ PLAN_LOCATIONS: _Table = {
     "inputs.scope": lambda m, e: f"{m.plans}/_scope/{re.escape(m.slug)}\\.yaml",
     "inputs.grammar": lambda m, e: f"{m.plans}/_grammar\\.yaml",
     "inputs.validate_report": lambda m, e: f"{m.state}/plan-validate\\.report\\.json",
+    "inputs.shared_context": lambda m, e: (
+        rf"{m.state}/plan-review\.shared-context\.{re.escape(e['sha256'])}\.yaml"
+    ),
     "inputs.pack_verify_report": lambda m, e: f"{m.state}/pack-verify\\.report\\.json",
     # Counts of the mapped v1 module's activities (#9166), written by the engine into this module's state
     # directory; the v1 file itself is never a pin (``pin_v1_or_archive_tree``).
@@ -278,7 +291,9 @@ def _classify(
 
 
 #: The engine's review schemas. The settle task's small task manifest is checked inline below.
-SCHEMAS: dict[str, Path] = {"lesson": lesson_manifest.SCHEMA, "plan": plan_manifest.SCHEMA}
+SCHEMAS: dict[str, Path] = {
+    "lesson": lesson_manifest.SCHEMA, "plan": plan_manifest.SCHEMA, "plan-v2": plan_manifest.SCHEMA_V2
+}
 
 
 @functools.cache
@@ -379,6 +394,12 @@ def schema_refusals(manifest: dict[str, Any]) -> list[Refusal]:
                 )
             ]
         )
+    if kind == "plan":
+        version = manifest.get("manifest_schema")
+        if type(version) is not int or version not in {1, 2}:
+            return [Refusal(MANIFEST_SCHEMA_INVALID, "manifest_schema", "plan", "unsupported plan manifest version")]
+        if version == 2:
+            kind = "plan-v2"
     if kind not in SCHEMAS:
         return []
     return [
@@ -443,6 +464,7 @@ def pin_refusals(manifest: dict[str, Any], repo_root: Path) -> list[Refusal]:
     The manifest must match its schema first. The per-pin rules judge the recorded paths against the
     module the manifest names and read nothing; a path whose symlinks lead somewhere else than the path
     says is refused. Only when every pin passed is the activity-data set compared with the lesson's imports.
+    A canary also refuses writer records in any draft under the module's canary directory.
     """
     invalid = schema_refusals(manifest)
     if invalid:
@@ -455,8 +477,25 @@ def pin_refusals(manifest: dict[str, Any], repo_root: Path) -> list[Refusal]:
     previous = manifest.get("previous_attempt")
     attempt = previous.get("attempt_id") if isinstance(previous, dict) else None
     lesson = manifest.get("lesson")
+    root = repo_root.resolve()
+    canary_dir = lesson_manifest.canary_manifest_directory(manifest, root)
+    canary = None
+    if canary_dir is not None:
+        canary = canary_dir.relative_to(root).as_posix()
+        if previous is not None:
+            return [Refusal(PIN_OUTSIDE_MODULE_PATHS, "manifest", canary, "canary reviews require a first attempt")]
+        # Match directory entries so even a dangling writer-record symlink is refused.
+        for writer_record in canary_dir.parent.parent.glob("*/*/lesson-*.writer.yaml"):
+            return [
+                Refusal(
+                    PIN_WRITER_MATERIAL,
+                    "manifest",
+                    writer_record.relative_to(root).as_posix(),
+                    "the canary writer record must stay outside the review checkout",
+                )
+            ]
     module = _Module(
-        level, slug, lesson if isinstance(lesson, int) else None, attempt if isinstance(attempt, str) else None
+        level, slug, lesson if isinstance(lesson, int) else None, attempt if isinstance(attempt, str) else None, canary
     )
     refusals: list[Refusal] = []
     for location, entry in pinned_entries(manifest):
@@ -489,4 +528,9 @@ def pin_refusals(manifest: dict[str, Any], repo_root: Path) -> list[Refusal]:
             refusals.append(refusal)
     if not refusals and kind == "lesson":
         refusals.extend(activity_data_refusals(manifest, repo_root))
+    if not refusals and kind == "plan" and manifest["manifest_schema"] == 2:
+        refusals.extend(
+            Refusal("pin_shared_context_mismatch", "inputs.shared_context", path, reason)
+            for path, reason in plan_manifest.shared_context_problems(root, manifest).items()
+        )
     return refusals

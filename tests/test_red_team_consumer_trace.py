@@ -99,6 +99,37 @@ def _keeper_recovery_comment(head: str = _keeper_HEAD_A) -> dict[str, Any]:
     }
 
 
+@pytest.fixture
+def _unit_public_registered(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Register the fakes' ``unit/public`` repository as a Ukrainian product repository.
+
+    lu-machinery 0.1.97 (machinery #2104) reads the PR repository's fleet row before it decides
+    whether a change needs the Ukrainian seats, and an unregistered repository needs them (fail
+    closed). The row's admission policy keeps the classification on product paths, as before.
+    """
+    from lu_machinery.orchestration import fleet_repos
+
+    real_load = fleet_repos.load_fleet_repos
+
+    def load(path: Path | None = None) -> dict[str, fleet_repos.FleetRepo]:
+        catalog = real_load(path)
+        if path is not None or "unit-public" in catalog:
+            return catalog
+        return {
+            **catalog,
+            "unit-public": fleet_repos.FleetRepo(
+                key="unit-public",
+                github="unit/public",
+                local_name="unit-public",
+                role="public-labs",
+                default=False,
+                admission_policy=fleet_repos.POLICY_REL,
+            ),
+        }
+
+    monkeypatch.setattr(fleet_repos, "load_fleet_repos", load)
+
+
 class _keeper_FakeGitHub:
     root = Path.cwd()
     repository = "github.com/unit/public"
@@ -535,6 +566,7 @@ def _comment(mode="red_team", *, login="fleet"):
     return comment(review_mode=mode, login=login)
 
 
+@pytest.mark.usefixtures("_unit_public_registered")
 def test_keeper_and_sweep_accept_red_team_approval(tmp_path):
     from tests.orchestration.test_integration_sweep import SHA, pr
 
@@ -599,6 +631,7 @@ def test_lexicon_dispositions_refuse_red_team(tmp_path):
     assert HANDLING["scripts/lexicon/published_record_dispositions.py"] == "refuse"
 
 
+@pytest.mark.usefixtures("_unit_public_registered")
 def test_recovery_accepts_red_team_approval(tmp_path, monkeypatch):
     from lu_machinery.publish import github
 

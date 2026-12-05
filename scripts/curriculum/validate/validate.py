@@ -47,7 +47,7 @@ if __package__ in (None, ""):  # run as a file: put the repository root on sys.p
 
 from ..arc.loader import SCHEMA_PATH as ARC_SCHEMA_PATH
 from ..evidence import lock as evidence_lock
-from . import codes
+from . import a1_reference, codes, config
 from .activity_report import UNSCORED_ACTIVITY_TYPES
 from .activity_report import plan_report as build_plan_report
 from .cross import check_arc, check_rule4, load_level_plans
@@ -811,31 +811,72 @@ def _check_word_facts(report: Report, plan: dict, store) -> None:
                     )
 
 
-def _word_ids_in_plan(plan: dict) -> list[tuple[int, str | None, str]]:
-    """Every W-… id the plan cites, with its lesson number and step id (rule 3)."""
-    found: list[tuple[int, str | None, str]] = []
-    for lesson in plan["lessons"]:
-        n = lesson["n"]
-        vocabulary = lesson["inventory"]["vocabulary"]
-        found += [(n, None, entry["evidence"]) for entry in vocabulary["core"]]
-        found += [(n, None, entry["evidence"]) for entry in vocabulary["incidental"]]
-        found += [(n, None, item) for item in vocabulary["recycled"]]
-        for step in lesson["steps"]:
-            introduces = step.get("introduces") or {}
-            uses = step.get("uses") or {}
-            found += [(n, step["id"], item) for item in introduces.get("vocabulary") or []]
-            found += [(n, step["id"], item) for item in uses.get("vocabulary") or []]
-            if step.get("paradigm"):
-                found.append((n, step["id"], step["paradigm"]["word"]))
-        practice = lesson.get("practice") or {}
-        found += [(n, None, item) for item in practice.get("stress") or []]
-        dialogue = lesson.get("dialogue")
-        if dialogue is not None:
+def lesson_citations(lesson: dict, *, writer: bool = False) -> list[tuple[str | None, str]]:
+    """Citation locations for plan review, or the historical lesson prompt's subset."""
+    found: list[tuple[str | None, str]] = []
+    inventory = lesson.get("inventory") or {}
+    vocabulary = inventory.get("vocabulary") or {}
+    for tier in ("core", "incidental"):
+        found += [
+            (None, str(entry["evidence"])) for entry in vocabulary.get(tier, [])
+            if isinstance(entry, dict) and "evidence" in entry
+        ]
+    found += [(None, str(item)) for item in vocabulary.get("recycled") or []]
+    for step in lesson.get("steps", []):
+        step_id = step.get("id")
+        if not writer:
+            for field in ("introduces", "uses"):
+                found += [(step_id, item) for item in (step.get(field) or {}).get("vocabulary") or []]
+        paradigm = step.get("paradigm")
+        if isinstance(paradigm, dict):
+            for field in ("word", "id"):
+                if field in paradigm:
+                    found.append((step_id, str(paradigm[field])))
+    if not writer:
+        found += [(None, item) for item in (lesson.get("practice") or {}).get("stress") or []]
+    dialogue = lesson.get("dialogue")
+    if isinstance(dialogue, dict):
+        for field in ("speakers", "places"):
             found += [
-                (n, None, speaker["evidence"]) for speaker in dialogue.get("speakers") or [] if "evidence" in speaker
+                (None, str(entry["evidence"])) for entry in dialogue.get(field) or []
+                if isinstance(entry, dict) and "evidence" in entry
             ]
-            found += [(n, None, place["evidence"]) for place in dialogue.get("places") or []]
+        found += [(None, str(item)) for item in dialogue.get("evidence") or []]
+
+    for step in lesson.get("steps", []):
+        step_id = step.get("id")
+        for field in ("explains", "evidence"):
+            found += [(step_id, str(item)) for item in step.get(field) or []]
+        if step.get("ref"):
+            found.append((step_id, str(step["ref"])))
+    for activity in lesson.get("activities", []):
+        found += [(None, str(item)) for item in activity.get("error_refs") or []]
+        found += [(None, item) for item in activity.get("targets") or []]
+        found += [
+            (None, item if isinstance(item, str) else item["ref"])
+            for item in activity.get("learner_reads") or []
+        ]
+        if activity.get("model"):
+            found.append((None, str(activity["model"])))
+    found += [
+        (None, str(entry["id"])) for entry in inventory.get("grammar", [])
+        if isinstance(entry, dict) and "id" in entry
+    ]
+    found += [
+        (None, str(entry["evidence"])) for entry in lesson.get("videos", [])
+        if isinstance(entry, dict) and "evidence" in entry
+    ]
     return found
+
+
+def _word_ids_in_plan(plan: dict) -> list[tuple[int, str | None, str]]:
+    """Word citations with their lesson and step locations (rule 3)."""
+    return [
+        (lesson["n"], step, identifier)
+        for lesson in plan["lessons"]
+        for step, identifier in lesson_citations(lesson)
+        if identifier.startswith("W-")
+    ]
 
 
 def _pack_ids_in_plan(plan: dict) -> list[tuple[int, str | None, str]]:
@@ -1051,48 +1092,82 @@ def _relative_input(path: Path, tree_root: Path) -> str:
     return resolved.as_posix()
 
 
-def _collect_inputs(context: dict) -> dict[str, str]:
-    """{path: sha256} of every file the run read: plan, arc (+ its source document
-    and schema), grammar registry, scope sidecar, pack + lock, words + lock, the
-    plan and activity schemas, and every plan at an earlier arc position (rule 4)."""
-    plan_path: Path | None = context.get("plan_path")
-    if plan_path is None:
-        return {}
+def _input_files(context: dict) -> set[Path]:
+    """Inventory of files read by the plan validator, before filtering missing files."""
+    plan_path = context["plan_path"]
     tree_root = evidence_root(plan_path).parent.parent
-    files: dict[Path, str | None] = {}
-
-    def add(path: Path | None, digest: str | None = None) -> None:
-        if path is not None and path.is_file():
-            files[path] = digest
-
-    if "plan_raw" in context:
-        files[plan_path] = hashlib.sha256(context["plan_raw"]).hexdigest()
-    else:
-        add(plan_path)
-    add(context.get("pack_path"))
-    if context.get("pack_path") is not None:
-        add(Path(f"{context['pack_path']}.lock"))
-    add(context.get("words_path"))
-    if context.get("words_path") is not None:
-        add(Path(f"{context['words_path']}.lock"))
-    add(REPO_ROOT / PLAN_SCHEMA_PATH)
-    add(context.get("activity_schema_path"))
-    add(context.get("placement_table_path") or REPO_ROOT / PLACEMENT_TABLE_REL)
-    add(REPO_ROOT / ARC_SCHEMA_PATH)
+    pack_path, words_path = context.get("pack_path"), context.get("words_path")
     arc_path = plan_path.parent / "_arc.yaml"
-    add(arc_path)
+    files = {
+        plan_path,
+        REPO_ROOT / PLAN_SCHEMA_PATH,
+        REPO_ROOT / ARC_SCHEMA_PATH,
+        context.get("activity_schema_path"),
+        context.get("placement_table_path") or REPO_ROOT / PLACEMENT_TABLE_REL,
+        arc_path,
+        registry_path_for(plan_path),
+        scope_sidecar_path(plan_path, plan_path.stem),
+        *context.get("prior_plan_paths", []),
+    }
+    for path in (pack_path, words_path):
+        if path is not None:
+            files.update((path, Path(f"{path}.lock")))
     if arc_path.is_file():
         try:
             source_rel = (yaml.safe_load(arc_path.read_text(encoding="utf-8")) or {}).get("source", {}).get("path")
         except (OSError, yaml.YAMLError, AttributeError):
             source_rel = None
         if isinstance(source_rel, str):
-            add(tree_root / source_rel)
-    add(registry_path_for(plan_path))
-    add(scope_sidecar_path(plan_path, plan_path.stem))
-    for path in context.get("prior_plan_paths", []):
-        add(path)
-    return {_relative_input(path, tree_root): digest or sha256_of(path) for path, digest in sorted(files.items())}
+            files.add(tree_root / source_rel)
+    return files - {None}
+
+
+def _collect_inputs(context: dict) -> dict[str, str]:
+    """Record the plan bytes read in memory and every other input available on disk."""
+    plan_path = context.get("plan_path")
+    if plan_path is None:
+        return {}
+    tree_root = evidence_root(plan_path).parent.parent
+    inputs = {
+        _relative_input(path, tree_root): sha256_of(path)
+        for path in sorted(_input_files(context) - {plan_path})
+        if path.is_file()
+    }
+    if "plan_raw" in context:
+        inputs[_relative_input(plan_path, tree_root)] = hashlib.sha256(context["plan_raw"]).hexdigest()
+    elif plan_path.is_file():
+        inputs[_relative_input(plan_path, tree_root)] = sha256_of(plan_path)
+    return inputs
+
+
+def provisional_input_paths(plan_path: Path, level: str, position: int) -> set[str]:
+    """Required inputs of a clean provisional report using the normal level files."""
+    curriculum = evidence_root(plan_path)
+    level_plans = load_level_plans(plan_path.parent)
+    if level_plans.failures:
+        raise ValueError(level_plans.failures[0].render())
+    missing = set(range(1, position)) - level_plans.by_position.keys()
+    if missing:
+        raise ValueError(f"prior plans missing at positions {', '.join(map(str, sorted(missing)))}")
+    files = _input_files({
+        "plan_path": plan_path,
+        "pack_path": curriculum / "evidence" / level / plan_path.name,
+        "words_path": curriculum / "evidence" / level / "_words.yaml",
+        "activity_schema_path": REPO_ROOT / f"schemas/activities-{level}.schema.json",
+        "prior_plan_paths": [level_plans.by_position[i][2] for i in range(1, position)],
+    })
+    if level == "a1":
+        # C29 records these in addition to the general validator inventory.
+        files.update((a1_reference.INVENTORY_PATH, a1_reference.CLOSED_CLASS_PATH, Path(config.__file__)))
+    return {_relative_input(path, curriculum.parent.parent) for path in files}
+
+
+def pending_promotion(plan_sha: str, pack_sha: str) -> Outcome:
+    return Outcome(
+        codes.PENDING_PROMOTION,
+        f"evidence_ref.sha256 is {plan_sha} and the provisional pack's "
+        f"sha256 is {pack_sha}; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
+    )
 
 
 def _validate_plan_run(
@@ -1184,14 +1259,7 @@ def _validate_plan_run(
         except PlanError as error:
             _fail(report, error.code, error.message)
         if pack_digest != plan["evidence_ref"]["sha256"] and provisional_pack:
-            report.not_checked.append(
-                Outcome(
-                    codes.PENDING_PROMOTION,
-                    f"evidence_ref.sha256 is {plan['evidence_ref']['sha256']} and the provisional pack's "
-                    f"sha256 is {pack_digest}; plan-promote sets evidence_ref.sha256 to the pack's after "
-                    "the plan review approves",
-                )
-            )
+            report.not_checked.append(pending_promotion(plan["evidence_ref"]["sha256"], pack_digest))
         elif pack_digest != plan["evidence_ref"]["sha256"]:
             _fail(
                 report,
@@ -1326,6 +1394,45 @@ def validate_level(
     return reports
 
 
+def refresh_reviewed_reports(level: str, level_dir: Path) -> list[Report]:
+    """Refresh provisional reports for approved schema-2 plans with receipt-verified live bytes."""
+    from scripts.build.fresh import plan_context, plan_manifest
+
+    reports = []
+    level_plans = load_level_plans(level_dir)
+    if level_plans.failures:
+        report = Report(level=level, slug="<level>", failures=level_plans.failures)
+        return [report]
+    for _position, (slug, _plan, path) in sorted(level_plans.by_position.items()):
+        root = evidence_root(path).parent.parent
+        review_path = plan_manifest.state_dir(root, level, slug) / plan_manifest.REVIEW_NAME
+        if not review_path.exists():
+            continue
+        try:
+            review = plan_manifest.read_review(root, level, slug)
+            manifest = plan_manifest.load_manifest_of_record(root, level, slug, review["manifest_sha256"])
+            if manifest["manifest_schema"] == 1:
+                continue
+            if (manifest["level"], manifest["slug"]) != (level, slug):
+                raise ValueError("the review manifest belongs to another module")
+            live = plan_context.read_tree_file(root, path)
+            reviewed_sha = manifest["inputs"]["plan"]["sha256"]
+            if hashlib.sha256(live).hexdigest() != reviewed_sha:
+                proved, why = plan_manifest._earlier_plan_proof(root, level, slug, reviewed_sha, live)
+                if not proved:
+                    raise ValueError(f"the live plan is not the reviewed plan or its proven promotion ({why})")
+            report = validate_plan(level, slug, plan_path=path, plan_bytes=live, provisional_pack=True)
+            write_report(report, path)
+        except plan_manifest.PlanReviewError as error:
+            if error.code == plan_manifest.REVIEW_NOT_APPROVED:
+                continue
+            report = Report(level=level, slug=slug, failures=[Outcome(codes.REVIEW_UNBOUND, str(error))])
+        except (OSError, ValueError, PlanError) as error:
+            report = Report(level=level, slug=slug, failures=[Outcome(codes.REVIEW_UNBOUND, str(error))])
+        reports.append(report)
+    return reports
+
+
 def report_bytes(report: Report) -> bytes:
     """The deterministic report file: sorted keys, UTF-8, a trailing newline."""
     return (json.dumps(report.to_json(), ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
@@ -1407,7 +1514,9 @@ def main(argv: list[str] | None = None) -> int:
             "(exit 2) together with --strict, --allow-missing-prior and --all: a provisional\n"
             "pass is never a final one, and a waiver is never a pass. --write-report stores\n"
             "the run (mode: provisional|final and an inputs map of every file it read) as the\n"
-            "plan-review manifest's plan-validate input.\n"
+            "plan-review manifest's plan-validate input. A schema-2 review keeps the exact outcomes\n"
+            "it was shown. After updating shared inputs, --refresh-reviewed --write-report runs\n"
+            "provisional validation again for the level's approved schema-2 plans.\n"
             "\n"
             "The title check: a run of two or more enumerated single letters in the module's\n"
             "title or subtitle must equal the scope letter list. 'A run of enumerated single\n"
@@ -1445,12 +1554,18 @@ def main(argv: list[str] | None = None) -> int:
             "  .venv/bin/python -m scripts.curriculum.validate a1 mod-two --allow-missing-prior\n"
             "  .venv/bin/python -m scripts.curriculum.validate a1 mod-two --write-scope\n"
             "  .venv/bin/python -m scripts.curriculum.validate a1 mod-two --provisional-pack --write-report\n"
+            "  .venv/bin/python -m scripts.curriculum.validate a1 --refresh-reviewed --write-report\n"
             "Related: docs/epics/fresh-build-plan-schema.md §2/§2a/§6; issues #8412, #8397.\n"
             "Outcome codes:\n" + codes.help_text()
         ),
     )
     parser.add_argument("level", help="level directory under lesson-plans/, e.g. a1")
     parser.add_argument("slug", nargs="?", default=None, help="module slug; the plan file is <slug>.yaml")
+    parser.add_argument(
+        "--refresh-reviewed",
+        action="store_true",
+        help="with --write-report, rerun provisional validation for approved schema-2 plans in level order",
+    )
     parser.add_argument("--all", action="store_true", help="validate every plan of the level in position order")
     parser.add_argument(
         "--strict",
@@ -1515,7 +1630,7 @@ def main(argv: list[str] | None = None) -> int:
         "--level-dir",
         type=Path,
         default=None,
-        help="level directory override for --all (tests); default curriculum/l2-uk-en/lesson-plans/<level>/",
+        help="level directory for --all or --refresh-reviewed (tests); default curriculum/l2-uk-en/lesson-plans/<level>/",
     )
     parser.add_argument("--json", action="store_true", help="print the machine-readable report instead of text")
     args = parser.parse_args(argv)
@@ -1536,27 +1651,37 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--provisional-pack and --write-report apply to one module; name a slug, not --all")
     if args.all and args.slug:
         parser.error("--all validates every plan of the level; do not name a slug")
-    if not args.all and not args.slug:
-        parser.error("a slug is required unless --all is given")
+    if args.refresh_reviewed and (
+        not args.write_report or any((
+            args.slug, args.all, args.strict, args.allow_missing_prior, args.provisional_pack,
+            args.write_scope, args.plan, args.pack, args.words, args.placement_table, args.not_checked_when_unavailable,
+        ))
+    ):
+        parser.error("--refresh-reviewed requires --write-report and accepts only a level, --level-dir and --json")
+    if not (args.all or args.refresh_reviewed or args.slug):
+        parser.error("a slug is required unless --all or --refresh-reviewed is given")
 
     vesum_declared_unavailable = "vesum" in args.not_checked_when_unavailable
     review_state_declared_unavailable = "dispatch_records" in args.not_checked_when_unavailable
-    if args.all:
+    if args.all or args.refresh_reviewed:
         level_dir = args.level_dir or REPO_ROOT / f"curriculum/l2-uk-en/lesson-plans/{args.level}"
         try:
             exclusions = [path.stem for path in retired_plan_paths(level_dir)]
         except PlanError as error:
             print(str(error), file=sys.stderr)
             return 1
-        reports = validate_level(
-            args.level,
-            level_dir=args.level_dir,
-            allow_missing_prior=args.allow_missing_prior,
-            strict=args.strict,
-            write_scope=args.write_scope,
-            vesum_declared_unavailable=vesum_declared_unavailable,
-            review_state_declared_unavailable=review_state_declared_unavailable,
-        )
+        if args.refresh_reviewed:
+            reports = refresh_reviewed_reports(args.level, level_dir)
+        else:
+            reports = validate_level(
+                args.level,
+                level_dir=args.level_dir,
+                allow_missing_prior=args.allow_missing_prior,
+                strict=args.strict,
+                write_scope=args.write_scope,
+                vesum_declared_unavailable=vesum_declared_unavailable,
+                review_state_declared_unavailable=review_state_declared_unavailable,
+            )
         if args.json:
             payload = {
                 "level": args.level,
@@ -1572,7 +1697,9 @@ def main(argv: list[str] | None = None) -> int:
         else:
             if exclusions:
                 print(f"level {args.level}: retired exclusions: {', '.join(exclusions)}")
-            if not reports:
+            if not reports and args.refresh_reviewed:
+                print(f"level {args.level}: zero approved schema-2 plans to refresh")
+            elif not reports:
                 print(f"level {args.level}: zero active plans under lesson-plans/{args.level}/; no plan-state proof")
             for report in reports:
                 summary = report.status

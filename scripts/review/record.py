@@ -99,8 +99,8 @@ from lu_machinery.orchestration.task_record_store import locate_task_record, rel
 from lu_machinery.review import findings_db, second_seat
 from lu_machinery.review.seeds import manifest as seed_manifest
 
-from scripts.build.fresh.manifest import changed_inputs
-from scripts.build.fresh.path_guard import checked_existing_path
+from scripts.build.fresh.manifest import canary_manifest_directory, changed_inputs
+from scripts.build.fresh.path_guard import canary_state_dir, checked_existing_path
 from scripts.review import fixloop
 from scripts.review.receipts import ledger as receipt_ledger
 from scripts.review.validate.validate import ReviewReturnError, extract_review_yaml, validate_review
@@ -513,11 +513,9 @@ def _load_yaml_bytes(data: bytes) -> Any:
         return None
 
 
-def _guarded(root: Path, path: Path) -> Path:
-    return checked_existing_path(root, path, f"{TREE}/evidence")
-
-
-def _reserve_return(root: Path, directory: Path, name: str, data: bytes) -> tuple[Path, str]:
+def _reserve_return(
+    root: Path, directory: Path, name: str, data: bytes, *, canary_dir: Path | None = None
+) -> tuple[Path, str]:
     """Reserve ``name`` for this return's bytes; the sha256 of ``data`` is what every later step is held to.
 
     The bytes are written and fsynced to an exclusively created temporary file (mkstemp: ``O_CREAT|O_EXCL``)
@@ -526,7 +524,8 @@ def _reserve_return(root: Path, directory: Path, name: str, data: bytes) -> tupl
     the name taken reads it back; a different return under this attempt id is refused
     (``attempt_return_conflict``), an identical one is the same attempt again.
     """
-    target = _guarded(root, directory / name)
+    boundary = canary_dir.relative_to(root) if canary_dir else f"{TREE}/evidence"
+    target = checked_existing_path(root, directory / name, boundary)
     digest = hashlib.sha256(data).hexdigest()
     target.parent.mkdir(parents=True, exist_ok=True)
     fd, temporary = tempfile.mkstemp(prefix=f".{name}.", dir=target.parent)
@@ -560,14 +559,15 @@ def _require_saved(target: Path, digest: str, name: str) -> None:
 
 
 def _publish(
-    outcome: Outcome, conn: SQLiteConnection, root: Path, level: str, slug: str, kind: str, lesson_n: int | None
+    outcome: Outcome, conn: SQLiteConnection, root: Path, level: str, slug: str, kind: str, lesson_n: int | None,
+    *, canary_dir: Path | None = None,
 ) -> None:
     """Project the database's latest accepted attempt of the target into its verdict file (after the commit)."""
     try:
-        path = fixloop.publish_projection(conn, root, level, slug, kind, lesson_n)
+        path = fixloop.publish_projection(conn, root, level, slug, kind, lesson_n, canary_dir=canary_dir)
     except (OSError, ValueError) as error:
         outcome.projection_error = f"{fixloop.projection_name(kind, lesson_n)} could not be written: {error}"
-        outcome.next = (
+        outcome.next = "record the same attempt again to repair the canary verdict" if canary_dir else (
             f"the attempt is recorded but its verdict file is stale (the module holds): "
             f"python -m scripts.review.fixloop verdict {level} {slug} --repair-projections"
         )
@@ -591,6 +591,16 @@ def _load_manifest(manifest_path: Path) -> tuple[dict[str, Any], str]:
     if manifest["kind"] == "lesson" and not isinstance(manifest.get("lesson"), int):
         raise RecordError(f"{manifest_path} names no lesson number")
     return manifest, hashlib.sha256(data).hexdigest()
+
+
+def _canary_directory(root: Path, manifest_path: Path, manifest: dict[str, Any]) -> Path | None:
+    directory = canary_manifest_directory(manifest, root)
+    path = Path(os.path.abspath(manifest_path))
+    if directory is None and not canary_state_dir(root, manifest["level"], manifest["slug"], path.parent):
+        return None
+    if directory is None or path != directory / f"lesson-{manifest.get('lesson')}.manifest.yaml" or path.resolve() != path:
+        raise RecordError("use the current manifest in its pinned canary directory", "canary_review_layout_invalid")
+    return directory
 
 
 def _stale_message(root: Path, manifest: dict[str, Any]) -> str | None:
@@ -618,6 +628,7 @@ def record_return(
     repo_root: Path | None = None,
     db_path: Path | None = None,
     tasks_dir: Path | None = None,
+    writer_record_dir: Path | None = None,
     review_id: str | None = None,
     attempt_id: str | None = None,
     seed_id: str | None = None,
@@ -630,7 +641,13 @@ def record_return(
     manifest, manifest_sha = _load_manifest(manifest_path)
     kind, level, slug = manifest["kind"], manifest["level"], manifest["slug"]
     lesson_n = manifest["lesson"] if kind == "lesson" else None
-    directory = fixloop.state_dir(root, level, slug)
+    canary = _canary_directory(root, manifest_path, manifest)
+    directory = canary or fixloop.state_dir(root, level, slug)
+    writer_directory = directory
+    if writer_record_dir is not None:
+        writer_directory = writer_record_dir.resolve()
+        if canary is None or writer_directory.is_relative_to(root):
+            raise RecordError("a canary writer record must stay outside the review checkout", "canary_writer_path_invalid")
     moment = now or findings_db.now_iso()
 
     data = b""
@@ -655,6 +672,24 @@ def record_return(
     task_record, task_record_file = _read_dispatch_record(task_id, tasks_root)
     identity = identity_from_record(task_record, task_id, record_path=task_record_file)
     identity["access"] = task_record.get("review_access", "isolated")
+    if canary:
+        from scripts.review.prompts.eligibility import pin_refusals
+
+        refusals = pin_refusals(manifest, root)
+        if refusals:
+            raise RecordError(str(refusals[0]), refusals[0].code)
+        if seed_id is not None or second:
+            raise RecordError("canary recording supports first-seat attempts only", "canary_review_role_invalid")
+        if identity["access"] == "full" and writer_record_dir is None:
+            raise RecordError("full canary recording requires --writer-record-dir", "canary_writer_path_invalid")
+        local_db = canary / "review-findings.sqlite"
+        if db_path is not None and Path(os.path.abspath(db_path)) != local_db:
+            raise RecordError("canary recording requires its local findings database", "canary_db_path_invalid")
+        db_files = (Path(f"{local_db}{suffix}") for suffix in ("", "-journal", "-wal", "-shm"))
+        for path in (*db_files, writer_directory / f"lesson-{lesson_n}.writer.yaml"):
+            if path.resolve() != path:
+                raise RecordError(f"canary recording requires a local {path.name}", "canary_review_layout_invalid")
+        db_path = local_db
     if failure is None:
         data = attested_return(
             data,
@@ -689,7 +724,7 @@ def record_return(
                     root,
                     seed_id,
                     (level, slug, lesson_n),
-                    _writer_family(directory, lesson_n),
+                    _writer_family(writer_directory, lesson_n),
                     identity["family"],
                 )
             return _record_failure(
@@ -711,14 +746,14 @@ def record_return(
             )
         writer = None
         if existing is None and kind == "lesson":
-            writer = _writer_family(directory, lesson_n)
+            writer = _writer_family(writer_directory, lesson_n)
         if existing is None and seed_id is not None:
             _check_seed_identity(conn, root, seed_id, (level, slug, lesson_n), writer, identity["family"])
         name = f"lesson-{lesson_n}.review.{attempt_id}.yaml" if kind == "lesson" else f"plan-review.{attempt_id}.yaml"
-        saved, return_sha = _reserve_return(root, directory, name, data)
+        saved, return_sha = _reserve_return(root, directory, name, data, canary_dir=canary)
         verify_saved = functools.partial(_require_saved, saved, return_sha, name)
         if existing is not None:
-            return _replay(conn, root, directory, existing, return_sha, saved, kind, lesson_n, moment)
+            return _replay(conn, root, directory, existing, return_sha, saved, kind, lesson_n, moment, canary_dir=canary)
         first = None
         preset: list[str] = []
         same_family = writer is not None and identity["family"] == writer
@@ -846,10 +881,10 @@ def record_return(
             existing = findings_db.get_attempt(conn, review_id, attempt_id)
             if existing is None:
                 raise
-            return _replay(conn, root, directory, existing, return_sha, saved, kind, lesson_n, moment)
+            return _replay(conn, root, directory, existing, return_sha, saved, kind, lesson_n, moment, canary_dir=canary)
         outcome.saved_return = _rel(root, saved)
         if seed_id is None and not second:
-            _publish(outcome, conn, root, level, slug, kind, lesson_n)
+            _publish(outcome, conn, root, level, slug, kind, lesson_n, canary_dir=canary)
             outcome.terminal = _terminal_now(conn, level, slug, lesson_n, params)
         return outcome
     finally:
@@ -1098,6 +1133,8 @@ def _replay(
     kind: str,
     lesson_n: int | None,
     moment: str,
+    *,
+    canary_dir: Path | None = None,
 ) -> Outcome:
     """The same return recorded again: change no attempt or finding, close what is moot, re-project the latest attempt.
 
@@ -1125,7 +1162,7 @@ def _replay(
             outcome.moot_items, outcome.moot_note = _close_moot(
                 conn, root, directory, existing["level"], existing["slug"], kind, lesson_n, moment
             )
-        _publish(outcome, conn, root, existing["level"], existing["slug"], kind, lesson_n)
+        _publish(outcome, conn, root, existing["level"], existing["slug"], kind, lesson_n, canary_dir=canary_dir)
     return outcome
 
 
@@ -1284,9 +1321,14 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--repo-root", type=Path, default=None, help="repository root (default: this repository)")
     parser.add_argument(
-        "--db", type=Path, default=None, help="findings database (default: batch_state/review-findings/<level>.sqlite)"
+        "--db", type=Path, default=None,
+        help="findings database (default: batch_state/review-findings/<level>.sqlite, or review-findings.sqlite beside a canary manifest)",
     )
     parser.add_argument("--tasks-dir", type=Path, default=None, help="dispatch records (default: batch_state/tasks)")
+    parser.add_argument(
+        "--writer-record-dir", type=Path, default=None,
+        help="canary-only directory with lesson-<n>.writer.yaml, outside the review checkout; required for full access",
+    )
     return parser
 
 
@@ -1308,6 +1350,7 @@ def main(argv: list[str] | None = None) -> int:
             repo_root=args.repo_root,
             db_path=args.db,
             tasks_dir=args.tasks_dir,
+            writer_record_dir=args.writer_record_dir,
             review_id=args.review_id,
             attempt_id=args.attempt_id,
             seed_id=args.seed_id,

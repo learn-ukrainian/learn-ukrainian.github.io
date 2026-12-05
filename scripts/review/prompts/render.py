@@ -40,6 +40,8 @@ from lu_machinery.review.render_contract import (
 
 from scripts.build.fresh.cli import _load_cited_records
 from scripts.build.fresh.manifest import ATTEMPT_TOKEN, learner_state_sha256, pinned_entries
+from scripts.build.fresh.plan_context import arc_table, neighbour_positions, snapshot_sections
+from scripts.build.fresh.plan_manifest import SCOPED_INPUT_NAMES
 from scripts.review.prompts.eligibility import Refusal, pin_refusals
 from scripts.review.receipts.ledger import review_tools
 
@@ -79,6 +81,7 @@ REQUIRED_PINS: dict[str, tuple[str, ...]] = {
         "inputs.validate_report",
         "inputs.pack_verify_report",
     ),
+    "plan-v2": tuple(f"inputs.{name}" for name in SCOPED_INPUT_NAMES if name != "v1_totals"),
 }
 
 #: Shipped templates whose return schema prints an ``attempt`` block naming this attempt's
@@ -279,53 +282,8 @@ def resolve_template_name(manifest: dict[str, Any], template_name: str | None = 
     raise RenderError(f"unable to infer template for manifest kind: {kind!r}")
 
 
-ARC_SECTION = re.compile(r"(?ms)^## 3\..*?(?=^## |\Z)")
-TABLE_SEPARATOR = re.compile(r"\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)*\|?")
-
-
 class ArcTableMissingError(RenderError):
     """The pinned arc source has no system-or-chunk table (its section 3)."""
-
-
-def _arc_table(arc_source: str, path: str) -> str:
-    """The system-or-chunk table of the arc source (the tables in its section 3), nothing else.
-
-    Each arc document keeps that table under its ``## 3.`` heading. A source without the
-    section, or a section without a table, is refused by name: the reviewer never receives
-    another part of the document, so another module's content cannot arrive with it.
-    """
-    section = ARC_SECTION.search(arc_source)
-    if section is None:
-        raise ArcTableMissingError(f"the arc source {path} has no section 3 (system or chunk table)")
-    tables: list[list[str]] = []
-    current: list[str] = []
-    for line in [*section.group(0).splitlines(), ""]:
-        if line.lstrip().startswith("|"):
-            current.append(line.strip())
-        elif current:
-            tables.append(current)
-            current = []
-    rendered = [
-        "\n".join(rows)
-        for rows in tables
-        if len(rows) >= 3 and TABLE_SEPARATOR.fullmatch(rows[1].strip().replace(" ", ""))
-    ]
-    if not rendered:
-        raise ArcTableMissingError(f"section 3 of the arc source {path} holds no table")
-    return "\n\n".join(rendered)
-
-
-def _neighbour_positions(arc: Any, position: Any) -> list[Any]:
-    positions = arc.get("positions", []) if isinstance(arc, dict) else []
-    if position is None:
-        return positions
-    return [
-        item
-        for item in positions
-        if isinstance(item, dict)
-        and isinstance(item.get("position"), int)
-        and abs(item["position"] - int(position)) <= 1
-    ]
 
 
 def _learner_state_context(reader: ManifestReader, manifest: dict[str, Any]) -> dict[str, Any]:
@@ -414,12 +372,21 @@ def _lesson_context(reader: ManifestReader, manifest: dict[str, Any]) -> dict[st
     return context
 
 
+def _legacy_arc_table(text: str, path: str) -> str:
+    try:
+        return arc_table(text, path)
+    except ValueError as error:
+        raise ArcTableMissingError(str(error)) from error
+
+
 def _plan_context(reader: ManifestReader, manifest: dict[str, Any]) -> dict[str, Any]:
+    if manifest["manifest_schema"] == 2:
+        return _scoped_plan_context(reader, manifest)
     plan = reader.pin_yaml("inputs.plan")
     context: dict[str, Any] = {
         "plan_text": reader.pin_text("inputs.plan"),
         "requirements_text": reader.pin_text("inputs.requirements"),
-        "arc_system_or_chunk_text": _arc_table(
+        "arc_system_or_chunk_text": _legacy_arc_table(
             reader.pin_text("inputs.arc_source"), reader.pin("inputs.arc_source")["path"]
         ),
         "decisions_text": reader.pin_text("inputs.decisions"),
@@ -433,8 +400,32 @@ def _plan_context(reader: ManifestReader, manifest: dict[str, Any]) -> dict[str,
     context.update(_cited_records_context(reader, [row for row in plan.get("lessons") or [] if isinstance(row, dict)]))
     context.update(_learner_state_context(reader, manifest))
     arc = reader.pin_yaml("inputs.arc")
-    context["arc_positions_yaml"] = dump_yaml(_neighbour_positions(arc, manifest.get("position")))
+    context["arc_positions_yaml"] = dump_yaml(neighbour_positions(arc, manifest.get("position")))
     return context
+
+def _scoped_plan_context(reader: ManifestReader, manifest: dict[str, Any]) -> dict[str, Any]:
+    plan_text = reader.pin_text("inputs.plan")
+    plan = yaml.safe_load(plan_text)
+    sections = snapshot_sections(reader.read_bytes(reader.pin("inputs.shared_context")["path"]))
+    pack = yaml.safe_load(reader.locked_text("inputs.pack", "inputs.pack_lock", PackLockMismatchError))
+    cited: dict[str, Any] = {}
+    for lesson in plan["lessons"]:
+        cited.update(_load_cited_records(lesson, pack, {}))
+    return {
+        "plan_text": plan_text,
+        "requirements_text": reader.pin_text("inputs.requirements"),
+        "scope_text": reader.pin_text("inputs.scope"),
+        "pack_verify_report_text": reader.pin_text("inputs.pack_verify_report"),
+        "v1_totals_text": reader.pin_text("inputs.v1_totals") if reader.has("inputs.v1_totals") else None,
+        "pack_text": dump_yaml(dict(sorted(cited.items()))),
+        "words_text": sections["words"],
+        "grammar_text": sections["grammar"],
+        "decisions_text": sections["decisions"],
+        "arc_positions_yaml": sections["arc_neighbours"],
+        "arc_system_or_chunk_text": sections["arc_table"],
+        "validate_report_text": sections["validate_outcome"],
+        **_learner_state_context(reader, manifest),
+    }
 
 
 def _build_context(
@@ -447,7 +438,8 @@ def _build_context(
     review_access: str,
 ) -> dict[str, Any]:
     kind = manifest.get("kind")
-    missing = [location for location in REQUIRED_PINS.get(str(kind), ()) if not reader.has(location)]
+    pin_group = "plan-v2" if kind == "plan" and manifest.get("manifest_schema") == 2 else str(kind)
+    missing = [location for location in REQUIRED_PINS.get(pin_group, ()) if not reader.has(location)]
     if missing:
         raise RenderError(f"manifest names no {', '.join(missing)} input")
     context: dict[str, Any] = {

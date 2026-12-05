@@ -84,6 +84,12 @@ def promote_plan(level: str, slug: str, *, repo_root: Path, now: datetime | None
     pack_path = root / pm.TREE / "evidence" / level / f"{slug}.yaml"
     reviewed_bytes = plan_path.read_bytes()
     pack_sha = pm.file_sha256(pack_path)
+    if manifest["manifest_schema"] == 2:
+        pinned = manifest["inputs"]
+        if pm.sha256_bytes(reviewed_bytes) != pinned["plan"]["sha256"] or pack_sha != pinned["pack"]["sha256"]:
+            raise pm.PlanReviewError(
+                pm.INPUTS_CHANGED_SINCE_REVIEW, "the plan or pack changed after checking review freshness"
+            )
     promoted_bytes = pm.promoted_plan_bytes(reviewed_bytes, pack_sha)
 
     report = validate_plan(level, slug, plan_path=plan_path, strict=True, plan_bytes=promoted_bytes)
