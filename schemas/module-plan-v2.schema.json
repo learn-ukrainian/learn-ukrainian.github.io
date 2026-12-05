@@ -163,7 +163,7 @@
     "packId": {
       "type": "string",
       "pattern": "^[A-Z][A-Z0-9]*-[0-9]+$",
-      "description": "Evidence-pack record id (T-…, X-…, EX-…, E-…, V-…, S-…)"
+      "description": "Evidence-pack record id (T-…, X-…, EX-…, E-…, V-…, I-…, S-…)"
     },
     "errorId": {
       "type": "string",
@@ -484,7 +484,7 @@
                 "type": "array",
                 "items": {
                   "type": "string",
-                  "enum": ["example", "quote", "error", "video", "culture", "paradigm"]
+                  "enum": ["example", "quote", "error", "video", "image", "culture", "paradigm"]
                 },
                 "description": "r9: record kinds this step's blocks need; the step's evidence must contain a record of each kind"
               },

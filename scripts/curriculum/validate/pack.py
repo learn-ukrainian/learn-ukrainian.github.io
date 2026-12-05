@@ -26,7 +26,7 @@ import yaml
 from . import codes
 from .loader import PlanError
 
-PACK_LISTS = ("texts", "exercises", "examples", "errors", "videos", "standard")
+PACK_LISTS = ("texts", "exercises", "examples", "errors", "videos", "images", "standard")
 
 _LOCK_TOKEN = re.compile(r"^([0-9a-f]{64})\b")
 

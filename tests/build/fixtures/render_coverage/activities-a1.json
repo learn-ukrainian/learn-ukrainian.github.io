@@ -155,7 +155,7 @@
     "instruction": "Instruction for image-to-letter.",
     "items": [
       {
-        "image": "letters/a.svg",
+        "image": "/letters/a.svg",
         "letter": "image to letter items 0 options 0",
         "options": [
           "image to letter items 0 options 0",
