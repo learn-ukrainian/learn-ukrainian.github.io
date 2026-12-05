@@ -1,10 +1,10 @@
-attempt_id: a1-18-c1-01c
+attempt_id: a1-18-m1-c1-01
 harness: codex
-manifest_sha256: 061638c8ca05981305e559913a7cb96b8466352414bab65fce7a09df9c46561a
+manifest_sha256: e26483316d53d27b877e57d9d9652c972e8c03d527211c44842b4529ce148a43
 pack_sha256: e647a7732ddd77c8145b6e3c6ad643a5845a7bb1250261e327253414f10dbe63
-promoted_at: '2026-12-05T14:28:37+00:00'
-promoted_plan_sha256: 6316f6471a554f4f5889d420b2f24db4152b0ab898a36eec2b9a3e62f5a575ac
+promoted_at: '2026-12-05T19:33:11+00:00'
+promoted_plan_sha256: d669b32a3939fc5c8c0c982e7362995bff74475206825da52ce07feccabe8e36
 review_access: full
-reviewed_plan_sha256: 6316f6471a554f4f5889d420b2f24db4152b0ab898a36eec2b9a3e62f5a575ac
+reviewed_plan_sha256: d669b32a3939fc5c8c0c982e7362995bff74475206825da52ce07feccabe8e36
 reviewer_family: openai
 reviewer_model: gpt-6.2-sol

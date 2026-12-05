@@ -1,0 +1,87 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-18-m1-c1-01"
+  attempt_id: "a1-18-m1-c1-01"
+  manifest_sha256: "e26483316d53d27b877e57d9d9652c972e8c03d527211c44842b4529ce148a43"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "7b5e2f648ed863969735126f49f84d4aa643976f34f890a790f6a63a1135a493"
+checks:
+  closing_shape: clean
+  # L2 s2 embeds a practical recap in the study-planning lesson. The learner applies the
+  # worked routine to a personal situation and adapts the X-001 reflection, “для чого
+  # потрібно знати алфавіт” (search_text 5-klas-ukrmova-zabolotnyi-2023_s0062,
+  # rr-acb5bde45589d411072a).
+  title_describes_job: clean
+  # The Ukrainian heading names the subject. The English subtitle describes the orientation
+  # and study-planning jobs. Each prose sentence stays in one language.
+  title_quantities: clean
+  # The titles and subtitle contain no inventory quantity claim.
+  quoted_forms: clean
+  # T-001 attests “Українська мова” in context (search_text
+  # uni-ukrmova-prof-haluzynska-2006_s0007, rr-3e3f2f5e013debdb9cb4).
+  # verify_words rr-0bbb42573bced51e81d9 finds both forms. inspect_words
+  # rr-281744074dbbc2a603ad gives marker-free VESUM entries 397346 “adj:f:v_naz:compb”
+  # and 205716 “noun:inanim:f:v_naz”. verify_stress returns “украї́нська”
+  # (rr-e04dcec14930840243ef) and “мо́ва” (rr-91fdc2c7e759b1d77391).
+  # check_russian_shadow returns “matches_russian”: false for both title words
+  # (rr-3360339faa290691464c and rr-35e47c8ee2d12ea2f98b).
+  sequencing: clean
+  # L1 teaches each orientation point before its check. L2 models a routine before guided
+  # practice and independent application. T-005 grounds the sound-letter distinction
+  # (search_text 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-acb5bde45589d411072a,
+  # “Звуки ми чуємо й вимовляємо”).
+  sizing: clean
+  # The orientation and the study-planning lesson each have a distinct job and a manageable
+  # workload. The video is optional.
+  inventory: clean
+  # The heading is an overview exemplar and the plan leaves acquired inventory empty.
+  # query_cefr_level (PULS) returns “мова (A1, іменник)” at rr-d20740c6a275e998318d.
+  # The adjective lookup returned no level (rr-03b51894cdb01c18cf2a).
+  activities: [F-01]
+  # The report shows match-up in both workbooks. L1 a4 classifies skill use. L2 a2
+  # diagnoses a missing requirement and shows the repair in feedback, adapting the R-19
+  # find-and-fix model. L2 s2 asks learners to choose their own goals, link actions to
+  # them, and set a feasible time. English responses fit the orientation band.
+  evidence_fit: clean
+  # T-001 search_text uni-ukrmova-prof-haluzynska-2006_s0007, rr-3e3f2f5e013debdb9cb4,
+  # “слов'янської групи індоєвропейської родини мов”.
+  # T-002 search_text uni-ukrmova-prof-haluzynska-2006_s0009, rr-f0f340043d426756c0f0,
+  # “Виходять друком перші 3 частини “Енеїди””. The same page describes earlier writing.
+  # T-003 search_text uni-ukrmova-sociolinguistics-masenko-2010_s0030,
+  # rr-67b32c1402831019cde0, “і Канаді» (1964)”. The title and discussion support a dated diaspora example.
+  # T-004, T-005 and X-001 search_text 5-klas-ukrmova-zabolotnyi-2023_s0062,
+  # rr-acb5bde45589d411072a, “В українському алфавіті 33 букви.”,
+  # “Звуки ми чуємо й вимовляємо”, and “для чого потрібно знати алфавіт”.
+  # T-006 search_text 5-klas-ukrmova-avramenko-2022_s0005, rr-64906460ad3b654497de,
+  # “Стаття 10. Державною мовою в Україні є українська мова.”
+  # V-001 search_resources catalogue 762, rr-02a698144f531ebdb454,
+  # “How to read the Ukrainian Alphabet. Cyrillic Letters. Part I”.
+  # The catalogue confirms the resource identity and partial scope. Playback remains unverified.
+  standard_and_ulp: clean
+  # The pinned position assigns orientation and no Standard lines. L1 previews later course
+  # outcomes in English and leaves assessed sound-letter work to the following position.
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - lesson: 2
+        activity: "a1"
+        field: "focus"
+        quote: "its answer is a pair of actions that fits that time."
+    dimension: activity
+    severity: MINOR
+    claim: >-
+      The third inline match can be solved by finding the only two-action answer.
+      Learners can get the match without judging whether the actions fit the study period,
+      even though the timing decision is part of the worked routine. As a model for a
+      substantive time-planning choice, search_text chunk 5-klas-zdorovia-vorontsova-2022_s0053
+      asks “оберіть поради для ефективного планування часу.” and gives options with different
+      time commitments. The workbook and personal recap still exercise the timing decision.
+    evidence: { receipt: "rr-db23c343f890153655a8" }
+    could_be_a_gate: "no"
