@@ -45,11 +45,21 @@ digests).
   recorded decision in `pilot.json` (`homonym_decisions`) names the entry of the card sense and
   quotes its `sense_gloss`. The compiler refuses a decision whose entry or gloss does not match
   the store. дякувати binds ULIF 66678 «(складати подяку)», not 66679 «(бути за дяка)». When no
-  decision exists, СУМ-20 alone separates them. The homonym whose stressed
+  decision exists, ULIF's grammar label separates them if exactly one entry matches the card's
+  VESUM animacy, gender and plural-only status (рись: «іменник жіночого роду, істота»). After
+  that, СУМ-20 separates them. Every automatic binding records its evidence in `decided_by`, and
+  stress for every slot then comes from that entry. The homonym whose stressed
   headword is the only one printed as a СУМ-20 article head binds (`decided_by` holds that
   locator), and every slot then takes its stress from that ULIF entry's own rows. When neither
   separates them, the card is held with `held:ulif_homonyms_unseparated`. Capitalised ULIF headwords are proper names and are not homonym candidates.
   Homonyms with the same stress need no separation.
+
+A1 census at this head: 263 common A1 words; 77 have 2+ parsed ULIF entries. 58 of those
+separate by proper-name or POS exclusion, 11 are same-stress homonyms needing no separation,
+5 bind by grammar label (сім'я, кава, рись, дружина, ласка), 1 by recorded decision (дякувати),
+and 2 are left for a recorded decision (коса, зв'язок). One card per homonym sense (коса́
+«волосся» and коса́ «знаряддя» as two cards) needs new card IDs from the identity registry
+(design §4.A.2) and is not part of this compiler change.
 
 ## The two approval defects
 

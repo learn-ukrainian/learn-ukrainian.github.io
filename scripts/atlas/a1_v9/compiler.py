@@ -158,8 +158,41 @@ def gloss_homonym(
     return entry, f"ulif_dictua_entries:{entry['id']} sense_gloss {entry['gloss']} ({decision['decided_by']})"
 
 
+def label_facts(label: str) -> dict[str, Any]:
+    """Animacy, gender and plural-only status a ULIF grammatical label prints."""
+    return {
+        "anim": "істота" in label,
+        "gender": next(
+            (g for g, word in (("m", "чоловічого"), ("f", "жіночого"), ("n", "середнього")) if word in label), None
+        ),
+        "ns": label.startswith("множинний іменник"),
+    }
+
+
+def label_homonym(candidates: list[dict[str, Any]], tags: str) -> tuple[dict[str, Any] | None, str | None]:
+    """The one ULIF homonym whose grammar label agrees with the card's VESUM entry (рись: істота)."""
+    parts = tag_parts(tags)
+    if parts[0] != "noun":
+        return None, None
+    vesum = {
+        "anim": "anim" in parts,
+        "gender": next((g for g in ("m", "f", "n") if g in parts), None),
+        "ns": "ns" in parts,
+    }
+    fitting = [e for e in candidates if label_facts(e["label"]) == vesum]
+    if len(fitting) != 1:
+        return None, None
+    entry = fitting[0]
+    return entry, f"ulif_dictua_entries:{entry['id']} label {entry['label']} = VESUM {tags}"
+
+
 def ulif_binding(
-    readers: SourceReaders, lemma: str, teaching: str, aspect: str | None, decision: dict[str, Any] | None = None
+    readers: SourceReaders,
+    lemma: str,
+    teaching: str,
+    aspect: str | None,
+    decision: dict[str, Any] | None = None,
+    citation_tags: str | None = None,
 ) -> dict[str, Any]:
     """Bind the lexeme to one ULIF entry by POS (and, for verbs, by aspect label)."""
     fetched = readers.ulif_entries(lemma)
@@ -197,8 +230,11 @@ def ulif_binding(
             }
     decided_by = None
     if len(matching) > 1:
-        # ULIF's own sense gloss decides when a recorded decision names it; СУМ-20 decides otherwise.
+        # (1) a recorded decision checked against ULIF's own gloss, (2) ULIF's grammar label
+        # against the card's VESUM entry, (3) СУМ-20; otherwise the homonyms stay unseparated.
         entry, decided_by = gloss_homonym(matching, decision)
+        if entry is None and citation_tags:
+            entry, decided_by = label_homonym(matching, citation_tags)
         if entry is None:
             entry, decided_by = sum20_homonym(readers, lemma, matching)
         if entry is None:
@@ -584,7 +620,7 @@ def compile_card(
     elif len(entries) > 1:
         holds.append("held:meaning_form_link_unreviewed")
     decision = (homonym_decisions or {}).get(selection["word_id"])
-    binding = ulif_binding(readers, lemma, teaching, aspect, decision)
+    binding = ulif_binding(readers, lemma, teaching, aspect, decision, cite["tags"])
     stress = StressContext(readers, lemma, binding)
     headword_stress = stress.helper(lemma, cite["tags"])
     head_readings = [r["reading"].lower() for r in headword_stress["readings"]]
