@@ -14,6 +14,8 @@ Before any paid writer call, verifies availability of evidence records:
   * video: V- record exists with right kind ('video') and locked bytes
   * culture: T- record exists with right kind ('culture') and locked bytes
   * paradigm: word record and forms exist with non-pending stress
+  * image: the step cites an I- record; every I- record a step cites exists in the pack's images
+    list and its committed file matches the pinned sha256 (#13687)
 - cited forms have non-pending stress (R-23)
 - homograph list (candidates for the resolver) is computed over the lesson's allowed words
 - failed preflight writes the gap report atomically (mode 0o644) and makes NO call.
@@ -347,6 +349,10 @@ def preflight_lesson(
                             )
                         )
 
+            elif need == "image":
+                if not any(rid.startswith("I-") for rid in all_step_citations):
+                    gaps.append(Gap(step=step_id, need="image", detail=f"step {step_id} needs image but cites no I- record"))
+
             elif need == "paradigm":
                 paradigm = step.get("paradigm")
                 if not paradigm:
@@ -385,6 +391,18 @@ def preflight_lesson(
                                         detail=f"word_store: cited paradigm form {pending_form.get('form')!r} ({p_tag}) in {wid} has pending stress",
                                     )
                                 )
+
+        # Every cited picture, needed or not, must be a locked record whose file still matches (#13687).
+        for rid in dict.fromkeys(all_step_citations):
+            if not rid.startswith("I-"):
+                continue
+            if record_list_map.get(rid) != "images":
+                gaps.append(Gap(step=step_id, need="image", detail=f"image record {rid} missing from pack images"))
+                continue
+            try:
+                pack_module.image_file_digest(pack_records[rid], repo_root=repo_root)
+            except ValueError as exc:
+                gaps.append(Gap(step=step_id, need="image", detail=str(exc)))
 
     # 4a. Owned attributed excerpts (#10106): the lesson's prints against its registry budget and the
     # combined-tree course caps (this lesson replaces its own on-disk counterpart; nothing counts twice).

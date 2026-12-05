@@ -51,6 +51,8 @@ BINDING_ALLOWLIST = {
     "pack.texts.*.source.kind",
     "pack.examples.*.id",
     "pack.videos.*.id",
+    "pack.images.*.id",
+    "pack.images.*.depicts.*",
     "pack.errors.*.id",
     "pack.standard.*.id",
 }
@@ -265,6 +267,11 @@ def test_assembler_added_english_obeys_the_page_immersion_band(level, module_num
     classification = assemble.ENGLISH_CHANNELS[channel]
     if classification == "writer_bilingual":
         assert counts["urok"] > 0
+        assert not any(counts[tab] for tab in ("slovnyk", "vpravy", "resursy"))
+    elif classification == "media_alt_text":
+        # Alt text is an attribute of the engine-printed picture, never visible body prose.
+        assert counts["urok"] > 0
+        assert tabs[0].count(f'alt={{"{probe}"}}') == counts["urok"]
         assert not any(counts[tab] for tab in ("slovnyk", "vpravy", "resursy"))
     elif classification in {"body_support", "plan_task_scaffolding"}:
         assert (counts["urok"] > 0) == (level == "a1"), counts

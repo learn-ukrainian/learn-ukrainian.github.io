@@ -173,8 +173,12 @@ def build_pack(
     dry_run: bool = False,
     stamp: bool = False,
     report: Callable[[str], None] | None = None,
+    repo_root: Path | None = None,
 ) -> dict[str, Any]:
-    """Build a module evidence pack from a request YAML."""
+    """Build a module evidence pack from a request YAML.
+
+    ``repo_root`` resolves image files (default: this repository).
+    """
     plans_base = (
         Path(plans_dir) if plans_dir is not None else REPO_ROOT / "curriculum/l2-uk-en/lesson-plans" / level
     )
@@ -457,6 +461,24 @@ def build_pack(
             if report:
                 report(f"videos: {idx}/{len(raw_videos)}")
 
+        # 5b. Images: the request pins the committed file's digest; the build re-reads the bytes (#13687).
+        images_out: list[dict[str, Any]] = []
+        raw_images = request_raw.get("images", [])
+        depicted = {wid for image in raw_images for wid in image["depicts"]}
+        if depicted:
+            words_store_path = evidence_base / "_words.yaml"
+            if not words_store_path.is_file():
+                raise ValueError(f"{codes.SOURCE_UNAVAILABLE}: level word store missing at {words_store_path} for images")
+            store = yaml.safe_load(words_store_path.read_text(encoding="utf-8")) or {}
+            unknown = depicted - {w["id"] for w in store.get("words", []) if isinstance(w, dict) and "id" in w}
+            if unknown:
+                raise ValueError(f"{codes.UNRESOLVED_CITED}: image depicts word ids not in word store: {sorted(unknown)}")
+        for idx, image in enumerate(raw_images, 1):
+            image_file_digest(image, repo_root=repo_root)
+            images_out.append(dict(image))
+            if report:
+                report(f"images: {idx}/{len(raw_images)}")
+
         # 6. Standard
         standard_out: list[dict[str, Any]] = []
         raw_standard = request_raw.get("standard", [])
@@ -549,6 +571,8 @@ def build_pack(
             pack_doc["notes"] = notes_out
         if videos_out:
             pack_doc["videos"] = videos_out
+        if images_out:
+            pack_doc["images"] = images_out
         if standard_out:
             pack_doc["standard"] = standard_out
         if unsupported_out:
@@ -587,6 +611,7 @@ def build_pack(
             "errors_count": len(errors_out),
             "notes_count": len(notes_out),
             "videos_count": len(videos_out),
+            "images_count": len(images_out),
             "standard_count": len(standard_out),
             "unsupported_open_count": open_unsupported_count,
             "unsupported_resolved_count": len(unsupported_out) - open_unsupported_count,
@@ -606,9 +631,32 @@ PACK_RECORD_LISTS = (
     "errors",
     "notes",
     "videos",
+    "images",
     "standard",
     "unsupported",
 )
+
+
+def image_file_digest(image: dict[str, Any], *, repo_root: Path | None = None) -> str:
+    """Check an image record's committed file against its pinned digest and return the digest.
+
+    Raises ValueError with ``source_unavailable`` when the file is absent or escapes the repository,
+    and ``lock_mismatch`` when its bytes differ from ``sha256`` (#13687). The schemas own the
+    license, attribution and path-shape rules.
+    """
+    rid = image.get("id")
+    try:
+        root = (repo_root or REPO_ROOT).resolve()
+        path = (root / str(image.get("file") or "")).resolve()
+        if not path.is_relative_to(root) or not path.is_file():
+            raise ValueError(f"{codes.SOURCE_UNAVAILABLE}: image {rid} file {image.get('file')!r} not found")
+        data = path.read_bytes()
+    except OSError as exc:  # symlink loop (OSError on 3.13+), permission or read failure
+        raise ValueError(f"{codes.SOURCE_UNAVAILABLE}: image {rid} file {image.get('file')!r} unreadable: {exc}") from exc
+    digest = hashlib.sha256(data).hexdigest()
+    if digest != image.get("sha256"):
+        raise ValueError(f"{codes.LOCK_MISMATCH}: image {rid} file {image.get('file')!r} sha256 {digest} != pinned {image.get('sha256')}")
+    return digest
 
 
 def record_bytes(record: dict[str, Any]) -> bytes:
@@ -752,7 +800,7 @@ def main(argv: list[str] | None = None) -> int:
         print(
             f"Counts: texts={result['texts_count']}, exercises={result['exercises_count']}, "
             f"examples={result['examples_count']}, errors={result['errors_count']}, "
-            f"notes={result['notes_count']}, videos={result['videos_count']}, "
+            f"notes={result['notes_count']}, videos={result['videos_count']}, images={result['images_count']}, "
             f"standard={result['standard_count']}"
         )
         print(f"Unsupported: {result['unsupported_open_count']} open, {result['unsupported_resolved_count']} resolved")

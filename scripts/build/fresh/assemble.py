@@ -87,6 +87,7 @@ Every span in the final lesson-<n>.provenance.yaml carries:
    - "error"         -> "pack"       (E- prefix: pack error records in vpravy)
    - "note"          -> "pack"       (N- prefix: style-guide note records)
    - "video"         -> "pack"       (V- prefix: video records in urok or resursy)
+   - "image"         -> "pack"       (I- prefix: image credits in resursy)
    - "resource"      -> "pack"       (cited text / resource records in resursy)
    - null / None     -> "regenerate_lesson" (writer prose)
    Derivation is strictly from the engine record id prefix / pack section, never from text.
@@ -173,6 +174,7 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import yaml
 from jsonschema import Draft202012Validator
@@ -227,6 +229,8 @@ PARADIGM_NOT_FOUND = "paradigm_not_found"
 WORD_NOT_FOUND = "word_not_found"
 FORM_NOT_FOUND = "form_not_found"
 VIDEO_NOT_FOUND = "video_not_found"
+IMAGE_NOT_FOUND = "image_not_found"
+IMAGE_FILE_INVALID = "image_file_invalid"
 ACTIVITY_NOT_FOUND = "activity_not_found"
 DRAFT_STATUS_NOT_OK = "draft_status_not_ok"
 PLAN_ARC_REF_INVALID = "plan_arc_ref_invalid"
@@ -278,6 +282,7 @@ def derive_record_kind(ref: str | None, tab: str | None = None) -> str:
       E-  -> error
       N-  -> note
       V-  -> video
+      I-  -> image
       T-  -> resource (resursy tab) or quote (urok tab)
     Any unknown prefix fails with unknown_record_prefix (layer engine).
     """
@@ -295,11 +300,74 @@ def derive_record_kind(ref: str | None, tab: str | None = None) -> str:
         return "note"
     if ref.startswith("V-"):
         return "video"
+    if ref.startswith("I-"):
+        return "image"
     if ref.startswith("T-"):
         if tab == "resursy":
             return "resource"
         return "quote"
     raise AssemblerError("unknown_record_prefix", f"unknown record prefix in identifier {ref!r}", layer="engine")
+
+
+# Recorded word models hosted as plain audio files play inline; any other V- record stays a link (#13687).
+_AUDIO_PATH_RE = re.compile(r"\.(?:mp3|ogg|oga|opus|wav|m4a)\Z", re.IGNORECASE)
+_IMAGE_PUBLIC_PREFIX = "site/public/"
+
+
+def is_audio_url(url: str) -> bool:
+    """True when a V- record's URL names an audio file the page can play with <audio>."""
+    return bool(_AUDIO_PATH_RE.search(urlsplit(url).path))
+
+
+def _jsx_text(value: str) -> str:
+    """A JSX expression holding ``value`` as a JavaScript string literal (no MDX/HTML interpretation)."""
+    return "{" + json.dumps(value, ensure_ascii=False) + "}"
+
+
+def image_public_src(record: dict[str, Any]) -> str:
+    """The page path of an image record's committed file (site/public/... is served from /...)."""
+    file = str(record.get("file") or "")
+    if not file.startswith(_IMAGE_PUBLIC_PREFIX) or ".." in file.split("/"):
+        raise AssemblerError(
+            IMAGE_FILE_INVALID, f"image {record.get('id')} file {file!r} is not under {_IMAGE_PUBLIC_PREFIX}", layer="pack"
+        )
+    return "/" + file.removeprefix(_IMAGE_PUBLIC_PREFIX)
+
+
+def image_credit(record: dict[str, Any]) -> str:
+    """Caption credit printed from the record: author, owner, license and any adaptation notice."""
+    credit = f"{record.get('author')}, {record.get('owner')} ({record.get('license')})"
+    if record.get("adapted"):
+        credit += f"; adapted: {record.get('adaptation')}"
+    return credit
+
+
+def image_row_lines(records: list[dict[str, Any]]) -> list[str]:
+    """One figure per picture, each with its alt text and a linked credit; never tokenised."""
+    lines: list[str] = []
+    for record in records:
+        src = _jsx_text(image_public_src(record))
+        alt = _jsx_text(str(record.get("alt_en") or ""))
+        source = _jsx_text(str(record.get("source_url") or ""))
+        license_url = _jsx_text(str(record.get("license_url") or ""))
+        lines += [
+            "<figure>",
+            f'  <img src={src} alt={alt} loading="lazy" />',
+            f"  <figcaption>{_jsx_text(image_credit(record))} <a href={source}>source</a> · <a href={license_url}>license</a></figcaption>",
+            "</figure>",
+        ]
+    return lines
+
+
+def audio_lines(record: dict[str, Any]) -> list[str]:
+    """An inline player for an audio V- record with its credit and a link to the file; never tokenised."""
+    url = _jsx_text(str(record.get("url") or ""))
+    return [
+        "<figure>",
+        f'  <audio controls preload="none" src={url}></audio>',
+        f"  <figcaption>{_jsx_text(str(record.get('channel') or ''))} <a href={url}>file</a></figcaption>",
+        "</figure>",
+    ]
 
 
 def _resolve_single_quiz_key(item: dict[str, Any], opts: list[Any]) -> int | None:
@@ -369,6 +437,14 @@ LEARNER_TEXT_ALLOWLIST = {
     "pack.videos.*.title": "Public video title.",
     "pack.videos.*.channel": "Public media attribution.",
     "pack.videos.*.url": "Public media link.",
+    "pack.images.*.file": "Public image path under site/public, printed as the image source.",
+    "pack.images.*.alt_en": "Image alt text.",
+    "pack.images.*.author": "Image credit.",
+    "pack.images.*.owner": "Image credit.",
+    "pack.images.*.license": "Image license credit.",
+    "pack.images.*.license_url": "Image license link.",
+    "pack.images.*.source_url": "Image source link.",
+    "pack.images.*.adaptation": "Image adaptation notice.",
     "pack.texts.*.episode_url": "Registry-permitted public episode link.",
     "pack.texts.*.url": "Registry-permitted public episode link.",
     "pack.texts.*.quote": "Only selected quotes with publication-registry permission.",
@@ -386,6 +462,7 @@ ENGLISH_CHANNELS = {
     "draft.dialogue.translation_en.*": "body_support",
     "draft.steps.*.blocks.*.en.*": "writer_bilingual",
     "words.words.*.gloss_en": "vocabulary_and_inline_support",
+    "pack.images.*.alt_en": "media_alt_text",
 }
 
 
@@ -497,6 +574,16 @@ def gloss_replacer(words_store: dict[str, Any], *, include_english: bool = True)
         return wid
 
     return replace_gloss
+
+
+def writer_markdown_text(text: str) -> str:
+    """Encode writer text for MDX Markdown context with no Markdown link or image syntax (#13687).
+
+    ``mdx_safe_text`` neutralises HTML, JSX and ESM; it leaves ``[`` active, so ``![alt](url)`` (also
+    formed only after ``{{uk:...}}`` unwrapping joins fragments) would render a picture with no locked
+    record or credit. The entity displays the same character. Engine-built links do not use this.
+    """
+    return mdx_safe_text(text, preserve_heading_markup=True).replace("[", "&#91;")
 
 
 def render_unit_piece(text: str, replace_gloss: Any) -> str:
@@ -1269,6 +1356,12 @@ def assemble_expanded_document(
                             source="writer_prose",
                         )
 
+            elif kind == "image":
+                images = {i["id"] for i in pack.get("images", []) if isinstance(i, dict) and "id" in i}
+                for ref_id in block.get("refs") or []:
+                    if ref_id not in images:
+                        raise AssemblerError(IMAGE_NOT_FOUND, f"image record {ref_id} not found in pack")
+
             elif kind == "dialogue":
                 dial = draft.get("dialogue") or {}
                 for line_idx, line in enumerate(dial.get("lines", [])):
@@ -1767,7 +1860,8 @@ def assemble_expanded_document(
     # 4. Tab: resursy (Resources) - CITED ids only
     for cid, section, resource in build_resursy_entries(lesson_entry, pack, repo_root=repo_root):
         # Resource metadata is exempt from vocabulary checks; quote prose is not.
-        role = "vesum_exempt" if section == "books" else "record_print"
+        # Media credits (names, licenses) are metadata, never vocabulary units (#13687).
+        role = "vesum_exempt" if section in {"books", "audio", "images"} else "record_print"
         add_unit("resursy", None, None, None, f"res_{cid}", role, resource["title"], source="record", ref=cid)
 
     expanded_doc = {
@@ -2199,6 +2293,7 @@ def build_resursy_entries(
 
     cited_text_ids: list[str] = []
     cited_video_ids: list[str] = []
+    cited_image_ids: list[str] = []
     cited_standard_ids: list[str] = []
     for st in lesson_plan.get("steps", []):
         if isinstance(st, dict):
@@ -2208,6 +2303,8 @@ def build_resursy_entries(
                         cited_text_ids.append(ev)
                     elif ev.startswith("V-") and ev not in cited_video_ids:
                         cited_video_ids.append(ev)
+                    elif ev.startswith("I-") and ev not in cited_image_ids:
+                        cited_image_ids.append(ev)
                     elif ev.startswith("S-") and ev not in cited_standard_ids:
                         cited_standard_ids.append(ev)
     # Standard records carry line locators and a file digest, but no citable
@@ -2244,18 +2341,35 @@ def build_resursy_entries(
             raise AssemblerError(VIDEO_NOT_FOUND, f"cited video record {vid_id} not found in pack")
         if vid:
             chan = str(vid.get("channel") or "")
-            entries.append(
-                (
-                    vid_id,
-                    "youtube",
-                    {
-                        "title": str(vid.get("title") or chan),
-                        "url": str(vid.get("url") or ""),
-                        "channel": chan,
-                        "description": chan if vid.get("title") else "",
-                    },
-                )
+            url = str(vid.get("url") or "")
+            entry = {
+                "title": str(vid.get("title") or chan),
+                "url": url,
+                "channel": chan,
+                "description": chan if vid.get("title") else "",
+            }
+            if is_audio_url(url):
+                entries.append((vid_id, "audio", {"title": entry["title"], "url": url, "role": "audio", "description": ""}))
+            else:
+                entries.append((vid_id, "youtube", entry))
+
+    images_by_id = {i["id"]: i for i in pack.get("images", []) if isinstance(i, dict) and "id" in i}
+    for image_id in cited_image_ids:
+        image = images_by_id.get(image_id)
+        if image is None:
+            raise AssemblerError(IMAGE_NOT_FOUND, f"cited image record {image_id} not found in pack")
+        entries.append(
+            (
+                image_id,
+                "images",
+                {
+                    "title": image_credit(image),
+                    "url": str(image.get("source_url") or ""),
+                    "role": "image",
+                    "description": "",
+                },
             )
+        )
 
     return entries
 
@@ -2303,7 +2417,7 @@ class _UrokWriter:
                 encoded = (
                     encode_js_json_string(fragment.piece)
                     if fragment.codec == CODEC_JS_JSON_STRING
-                    else mdx_safe_text(fragment.piece, preserve_heading_markup=True)
+                    else writer_markdown_text(fragment.piece)
                 )
                 # Plain units track their source entities; check 9 decodes them
                 # only after verifying their exact location in the final page.
@@ -2384,7 +2498,7 @@ def _render_urok_markdown(
         return [
             encode_js_json_string(piece)
             if codec == CODEC_JS_JSON_STRING
-            else mdx_safe_text(piece, preserve_heading_markup=True)
+            else writer_markdown_text(piece)
         ]
 
     def joined(cells: list[list[str | _UnitFragment]], separator: str) -> list[str | _UnitFragment]:
@@ -2513,8 +2627,21 @@ def _render_urok_markdown(
                 if vid_rec:
                     chan = str(vid_rec.get("channel") or "")
                     url = str(vid_rec.get("url") or "")
-                    w.line("> [", mdx_safe_text(chan), "](", mdx_safe_text(url), ")")
+                    if is_audio_url(url):
+                        for audio_line in audio_lines(vid_rec):
+                            w.line(audio_line)
+                    else:
+                        w.line("> [", mdx_safe_text(chan), "](", mdx_safe_text(url), ")")
                     w.blank()
+
+            elif kind == "image":
+                images_by_id = {i["id"]: i for i in pack.get("images", []) if isinstance(i, dict) and "id" in i}
+                missing = [ref for ref in block.get("refs") or [] if ref not in images_by_id]
+                if missing:
+                    raise AssemblerError(IMAGE_NOT_FOUND, f"image records {missing} not found in pack")
+                for image_line in image_row_lines([images_by_id[ref] for ref in block["refs"]]):
+                    w.line(image_line)
+                w.blank()
 
             elif kind == "dialogue":
                 # The page's DialogueBox component, with each line's units inside its
@@ -3031,7 +3158,7 @@ def check_9_stress_and_render(
             act_payload["title"] = ""
         if act_payload.get("type") in _PAGE_INSTRUCTION_FIELD and act_payload.get("instruction"):
             act_payload["title"] = act_payload["instruction"]
-        act_payload["title"] = mdx_safe_text(act_payload["title"])
+        act_payload["title"] = mdx_safe_text(act_payload["title"]).replace("[", "&#91;")
         # The parser already preserves host metadata in each quiz question. Resolve
         # media here from the locked pack rather than accepting a writer-supplied URL.
         for item in act_payload.get("items") or []:
