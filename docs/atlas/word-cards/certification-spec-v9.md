@@ -38,8 +38,8 @@ digests).
 - **Unconfirmed extra variants.** A card shows the forms of the bound ULIF paradigm. A further
   VESUM variant in a slot that already has a ULIF-confirmed form is left off the card when ULIF
   does not list it and no authority confirms its stress (trie-only or ULIF-omitted reading). It is
-  recorded in `omitted_variants` as `omitted_unverified_variant` and never blocks: дити́ни beside
-  ді́ти, одно beside одне́. A slot whose ULIF form has no confirmed stress still blocks, and a
+  recorded in `omitted_variants` as `omitted_unverified_variant` and never blocks: the plural
+  variant дитини beside діти, and одно beside одне. A slot whose ULIF form has no confirmed stress still blocks, and a
   homograph that ULIF lists with competing stresses still blocks.
 - **ULIF homonyms with different stress.** СУМ-20 alone separates them. The homonym whose stressed
   headword is the only one printed as a СУМ-20 article head binds (`decided_by` holds that
