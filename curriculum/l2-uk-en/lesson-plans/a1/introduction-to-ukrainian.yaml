@@ -3,7 +3,7 @@ module: introduction-to-ukrainian
 level: a1
 sequence: 1
 slug: introduction-to-ukrainian
-version: '12.0'
+version: '13.0'
 title: Українська мова
 subtitle: An English orientation to the language and your own study routine
 focus: Language identity, a brief literary milestone, use in Ukraine and historical diaspora examples, the alphabet as an overview,
@@ -40,6 +40,7 @@ changelog:
 - '10.0 (2026-12-02): Isolate the speaking action in the workbook skills match.'
 - '11.0 (2026-12-02): Name the first-contact goals as early examples and preview later course tasks.'
 - '12.0 (2026-12-05): Re-type the A1 activities that no admitted item kind can represent (kind/host class census, a1-18-build) to English match-up items with question and answer roles and a why per pair, as approved by claude-cto under order C-9677 of the owner.'
+- '13.0 (2026-12-05): Make the L1 a2 match-up pairs independently answerable (Contract 1 a1-18-c1-01 F-01), as approved by turn-a1-18.'
 arc_ref:
   level: a1
   position: 1
@@ -138,11 +139,10 @@ lessons:
   - id: a2
     type: match-up
     placement: inline
-    focus: 'English-only match-up on what T-002 dates to 1798. Pair three questions with their answers: what the date
-      marks (the beginning of the new Ukrainian literary language, with Kotliarevskyi''s publication), whether Ukrainian
-      was first written then (no: the date marks a change in the literary tradition) and whether spoken Ukrainian
-      began then (no: the date says nothing about the start of spoken Ukrainian). Use left_role question and right_role
-      answer, and keep each answer out of its question. Explain the distinction in each pair''s why, grounded in T-002.'
+    focus: English-only match-up on T-002's 1798 date with two pairs. Pair “What began with Kotliarevskyi's 1798 publication?”
+      with “the new Ukrainian literary language”, and “What does the 1798 date not tell you?” with “when Ukrainian was
+      first written or first spoken”. Use left_role question and right_role answer; each answer fits only its own question.
+      In each why, ground the distinction in T-002 and add that 1798 is not the start of spoken Ukrainian.
     targets: []
     learner_reads: []
   - id: a3
