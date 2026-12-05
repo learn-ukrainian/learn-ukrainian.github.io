@@ -1,0 +1,114 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-19-p2-c1"
+  attempt_id: "a1-19-p2-c1-01"
+  manifest_sha256: "60d69de261bcd06af12ae0f799c5a3add53d6c482c37e1cb7acdac0209b86584"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "72cb419fae36262276b61eb4f74301aa6a85e305d1e15db780761037b927cea0"
+checks:
+  closing_shape: clean
+  # The standalone recap combines the learner's choice of recipient, time and seat response with supported copying.
+  # search_text 8-klas-ukrmova-avramenko-2025_s0104 (rr-16819715b7f634a60fb3) models a greeting, main exchange and farewell.
+  title_describes_job: clean
+  # The headings match the oral exchange and staged literacy work. Ukrainian quotations in English prose name the items being taught.
+  title_quantities: clean
+  # The title and subtitle state no inventory quantity. The twelve acquired letters are identified in the objectives and scope sidecar.
+  quoted_forms: clean
+  # verify_words rr-d78644e6d23e3fa6cccc found 31/31. inspect_words VESUM entries 239112, 32902, 31043 and 310865
+  # (rr-b9f98d4e0466bf624ed9, rr-72ac1e64923570ebca3e) confirms unmarked readings for the checked forms.
+  # query_pravopys §45 (rr-fad5a6dec2688a1f0d5d) and search_text T-109 (rr-16819715b7f634a60fb3) support the capitalized greeting.
+  # check_russian_shadow rr-07caf47e5eb94329b22a found no match for ні.
+  sequencing: clean
+  # Orientation leaves no acquired letters. Lesson 1 teaches the greeting orally. Lesson 3 introduces its print form and
+  # models both seat replies before the recap. search_text T-101 and T-110 (rr-92757eaf76723a07fbe4,
+  # rr-4e6f3cd02212a6bd3d6a) supports sound-to-print and word-initial Я. Systematic softness stays at position 3.
+  sizing: clean
+  # Lesson 3 has the widest range of tasks, with worked audio supporting the first reading and copying.
+  # Lessons 4 and 5 give stress and exchange sequencing their own practice. The recap combines those earlier skills in one encounter.
+  inventory: clean
+  # query_cefr_level PULS 4688/4689, 2791, 5647 and 2504 (rr-720577298c15febf41c0, rr-c590b31fec65ac9b41e3,
+  # rr-f6522e1c7ac7018ddde7, rr-5163e76de88232704cbd) supports the replies and familiar farewells.
+  # PULS coverage for the peer greeting and the morning/evening formulas remains missing (rr-d99de3e6112f63648f34,
+  # rr-5a8354e096b38bae160e, rr-8f60cb6bf424b774447f). Early ULP use supports their placement (rr-509bdd0664fc20c3e0c6,
+  # rr-0fd22e8e43e263be0f56). The GRAC frequency cache was unavailable for W-074 and W-287 (rr-dd037577d0593ce2dd5f,
+  # rr-359508b3583e42d2262d). Later greeting, stress and recap tasks retrieve the earlier vocabulary.
+  activities: [F-01, F-02, F-03]
+  # The activity report shows six workbook types across five teaching lessons. Learners match sounds, sort by role, assemble
+  # a printed greeting, locate stress and order turns. Repeated quizzes progress from auditory letter recognition to contextual
+  # choices and stress transfer. Ordering grows from courtesy turns to a reception exchange.
+  # Lesson 6 s1 asks learners to choose a recipient, time and seat response, then recombine taught oral turns. English cue
+  # cards support unscored rehearsal, and the copy task uses the visible greeting. search_text T-106 and T-109
+  # (rr-16819715b7f634a60fb3), query_sum20 ні (rr-8ec16264f4c95aed811d), and search_text ulp-1-00-lesson-notes_l0002_w005
+  # (rr-70735ad645746f1aef33) support the exchange and replies.
+  evidence_fit: [F-04]
+  # search_text T-107 and T-112 (rr-70015331961e4f3be0bc, rr-644e17c4eaaaad6afc34) supports the six-vowel explanation
+  # and the unstressed contrast. verify_stress on W-074, W-237, W-200 and W-236 (rr-e00d3518b6871a164c00,
+  # rr-ac49de79effdac107fb1, rr-cf9bba279eab3a85d322, rr-89c639fa5ec29cd6729f) confirms the beats in the model and transfer examples.
+  standard_and_ulp: clean
+  # Lesson 4 serves S-101 and S-102 with recorded word stress and an unscored preview of sentence contours.
+  # search_text T-103 and T-111 (rr-7cf31d15b0a7410fb644, rr-dbb17aeb754493171eb8) supports those uses.
+  # search_resources ULP 1-01/1-02 (catalogue 206/317, rr-a00039a52bb00dd93964) and search_text
+  # ulp-1-00-lesson-notes_l0001_w001 / l0002_w002 (rr-509bdd0664fc20c3e0c6, rr-0fd22e8e43e263be0f56)
+  # support early fixed greetings and farewells.
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - {lesson: 3, activity: a2, quote: "Decide which clip opens a meeting and which clips close it."}
+    dimension: activity
+    severity: MAJOR
+    claim: >-
+      The single-key farewell item accepts V-112. V-113 also closes a meeting with a familiar person,
+      as the heritage dictionary entry confirms (search_slovnyk_me, slang_lviv entry па-па).
+      Give the scored item a cue with one valid clip. The other farewell can remain a listening
+      recognition example.
+    expected: "па-па́ форма прощання; до побачення, прощавай"
+    evidence: {receipt: "rr-515db133c2355a65ebe1"}
+  - id: F-02
+    status: active
+    locations:
+      - {lesson: 5, activity: a3, quote: "such as a morning greeting in an evening arrival scene"}
+    dimension: activity
+    severity: MAJOR
+    claim: >-
+      The evening-arrival repair keys V-119 and also offers the general greeting V-117.
+      ULP 1-02 presents W-287 as usable across times of day
+      (search_text, ulp-1-00-lesson-notes_l0002_w002). A learner who selects the general
+      greeting can satisfy the scene and still be marked wrong. Ask for the greeting specific
+      to the evening, or revise the clip choices to leave one contextually valid repair.
+    expected: "The most typical greeting that you can use at any"
+    evidence: {receipt: "rr-0fd22e8e43e263be0f56"}
+  - id: F-03
+    status: active
+    locations:
+      - {lesson: 2, activity: a3, quote: "Sort only the decodable speaker and peer labels by who is talking"}
+    dimension: activity
+    severity: MINOR
+    claim: >-
+      The sorting instruction names only the speaker's role. T-108 distinguishes the speaker
+      from the person addressed (search_text, 6-klas-ukrmova-litvinova-2023_s0261).
+      Name both roles in the sorting instruction so learners can assign both labels
+      when the speaking turn changes.
+    expected: "2 особа (співрозмовник) ти ви"
+    evidence: {receipt: "rr-157feb7c5b18ec626390"}
+  - id: F-04
+    status: active
+    locations:
+      - {lesson: 2, step: s2, quote: "short illustrated examples"}
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      The illustrated speaker/addressee examples lack an attributed image record in the supplied pack.
+      The module-scoped search_resources queries returned general pronoun material and no usable
+      illustration source. Bind an attributed image record under R-36 if pictures are intended.
+      Specify text scenes if those are the intended examples.
+    unsupported_by_source:
+      searches:
+        - {receipt: "rr-7d805b16e98941400419", outcome: "no_hits"}
+        - {receipt: "rr-5eea1770e9c657863eca", outcome: "hits_but_no_support"}
