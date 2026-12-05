@@ -1,0 +1,68 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-18-c1-01c"
+  attempt_id: "a1-18-c1-01c"
+  manifest_sha256: "061638c8ca05981305e559913a7cb96b8466352414bab65fce7a09df9c46561a"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6" # Session model family label. The recorder attests the exact model from the dispatch record.
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "f2fe585c48818487160b756b2c05d8d568a6f81775205ceb45dd7ea9661bbd0e"
+checks:
+  closing_shape: clean
+  # The worked routine and the learner's own routine form one lesson. The learner chooses goals,
+  # actions and a feasible study time, then checks the result against observable criteria.
+  # X-001 supports the alphabet reflection with “для чого потрібно знати алфавіт”
+  # (search_text, 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-a5f481721aad215abe7d).
+  title_describes_job: clean
+  # The Ukrainian heading names the subject and the English subtitle identifies the orientation
+  # and study routine. The prose keeps to one language per sentence. The Latin-script names
+  # in the history step identify the author and work.
+  title_quantities: clean
+  # Neither title nor subtitle promises an inventory quantity. The number in lesson 1 describes the alphabet.
+  quoted_forms: clean
+  # T-001 attests “Українська мова” in context (search_text,
+  # uni-ukrmova-prof-haluzynska-2006_s0007, rr-ec77d743660341b393ac).
+  # verify_words returns the feminine nominative adjective and noun (rr-fb4e2fd3ba050c07707b).
+  # inspect_words marks VESUM entries 397346 and 205716 CLEAN (rr-3f6bade6fb9cc9ceb19c).
+  # query_cefr_level returns “мова (A1, іменник)” at PULS 3181 (rr-438484dd181fba4b22e1).
+  # check_russian_shadow returns matches_russian false for both title words
+  # (rr-deea80f23b800fa657a8 and rr-30d034a5d6adf9698a82).
+  sequencing: clean
+  # Lesson 1 establishes goals and distinguishes hearing and saying sounds from seeing and
+  # writing letters. Lesson 2 uses that distinction to choose practice. Both are reachable
+  # with the incoming learner state. T-005 gives the distinction (search_text,
+  # 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-d9b20faab1bca1abfddd).
+  sizing: clean
+  # Lesson 1 has a bounded orientation job. Lesson 2 earns its own space through worked
+  # planning, diagnosis of a new routine and application to the learner's situation.
+  inventory: clean
+  # The title and optional alphabet preview are contextual exposure. The learner acquires
+  # no vocabulary and revisits the oral and written goals in the worked routine and recap.
+  activities: clean
+  # The plan-stage report shows match-up in both workbooks. Lesson 1 a4 asks the learner
+  # to classify everyday actions by skill. Lesson 2 a2 asks them to diagnose a missing
+  # requirement from a new routine, then shows a repair in feedback. The repeated interface
+  # supports a progression from recognition to diagnosis and then personal production in English.
+  # Lesson 1 a2 has independently answerable prompts about the milestone and the limits
+  # of the date. T-002 supports the distinction (search_text,
+  # uni-ukrmova-prof-haluzynska-2006_s0009, rr-92bef96f5aa02bc76074).
+  evidence_fit: clean
+  # search_text confirms T-001's language-family claim (uni-ukrmova-prof-haluzynska-2006_s0007,
+  # rr-b332d0f240b5d5c40e10), T-002's printing milestone (uni-ukrmova-prof-haluzynska-2006_s0009,
+  # rr-92bef96f5aa02bc76074), T-003's 1964 study (uni-ukrmova-sociolinguistics-masenko-2010_s0030,
+  # rr-e0d8f0e66d03b263bf7f), and T-006's Article 10 wording (5-klas-ukrmova-avramenko-2022_s0005,
+  # rr-689636ce84c8a06ef3c9).
+  # T-004 and T-005 support the alphabet count and the sound–letter distinction
+  # (5-klas-ukrmova-zabolotnyi-2023_s0062, rr-d9b20faab1bca1abfddd).
+  # The routine applies T-005 to a learner's goals. X-001 supplies the practical reflection.
+  # V-001's partial alphabet scope is supported by search_resources, catalogue entry 762
+  # (rr-4c0e9a03f7d32f757a7f). Verification of the optional clip was at catalogue level.
+  standard_and_ulp: clean
+  # The pinned position-1 arc assigns an English orientation with no Standard line duty.
+  # The plan previews later performances in English and leaves sound–letter acquisition
+  # and Ukrainian performance to later positions. No early-teaching ULP exception is used.
+findings: []
