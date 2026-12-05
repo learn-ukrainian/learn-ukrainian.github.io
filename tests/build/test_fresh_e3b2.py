@@ -248,6 +248,8 @@ def _rereview_setup(tmp_path, monkeypatch, *, review_id="rev-1", attempt_id="att
     first, digest = _write(level, slug, 2, state_dir, plan_dir, evidence_dir, page_dir, tmp_path)
     review = state_dir / f"lesson-2.review.{attempt_id}.yaml"
     review.write_bytes(lock.yaml_bytes(_valid_review(review_id, attempt_id, digest)))
+    # The previous ledger lives in the receipt store under the state root, never in the checkout.
+    monkeypatch.setenv("LU_STATE_ROOT", str(tmp_path))
     ledger = tmp_path / "batch_state" / "review-receipts" / review_id / f"{attempt_id}.jsonl"
     receipts_ledger.create_empty_ledger(ledger)
 

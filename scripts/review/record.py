@@ -99,7 +99,12 @@ from lu_machinery.orchestration.task_record_store import locate_task_record, rel
 from lu_machinery.review import findings_db, second_seat
 from lu_machinery.review.seeds import manifest as seed_manifest
 
-from scripts.build.fresh.manifest import canary_manifest_directory, changed_inputs
+from scripts.build.fresh.manifest import (
+    canary_manifest_directory,
+    changed_inputs,
+    receipt_store_file,
+    receipt_store_pins,
+)
 from scripts.build.fresh.path_guard import canary_state_dir, checked_existing_path
 from scripts.review import fixloop
 from scripts.review.receipts import ledger as receipt_ledger
@@ -120,6 +125,7 @@ SEED_UNSUPPORTED = "seed_unsupported"
 BUDGET_TERMINAL = "budget_terminal"
 PROMPT_SHA256_UNATTESTABLE = "prompt_sha256_unattestable"
 REVIEW_RETURN_TASK_MISMATCH = "review_return_task_mismatch"
+PREVIOUS_LEDGER_MISMATCH = "previous_ledger_mismatch"
 # Rules core P2: a Ukrainian review runs these Sources operations. An APPROVE whose ledger has no successful
 # receipt of one is rejected with ``required_source_missing_<tool>``, one code per missing operation.
 REQUIRED_APPROVAL_SOURCES = ("verify_words", "query_cefr_level", "check_russian_shadow")
@@ -614,6 +620,30 @@ def _stale_message(root: Path, manifest: dict[str, Any]) -> str | None:
     )
 
 
+def _previous_ledger(manifest: dict[str, Any], given: Path | None) -> Path | None:
+    """A re-review's previous ledger: ``given``, else the manifest's receipt-store pin, holding the pinned bytes.
+
+    The validator resolves a ``resolved`` or ``persisting`` finding's receipts in this ledger, so it must be
+    the ledger the manifest pinned; anything else is a driver error (``previous_ledger_mismatch``).
+    """
+    pins = receipt_store_pins(manifest)
+    if not pins:
+        return given
+    entry = pins[0][1]
+    try:
+        path = given if given is not None else receipt_store_file(entry["path"])
+        actual = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    except (OSError, ValueError) as err:
+        raise RecordError(
+            f"the previous ledger {entry['path']} is unreadable ({err})", PREVIOUS_LEDGER_MISMATCH
+        ) from err
+    if actual != entry["sha256"]:
+        raise RecordError(
+            f"{path} is not the previous ledger the manifest pins ({entry['path']})", PREVIOUS_LEDGER_MISMATCH
+        )
+    return Path(path)
+
+
 # --- recording --------------------------------------------------------------------------
 
 
@@ -662,6 +692,7 @@ def record_return(
             raise RecordError(str(exc), exc.code) from exc
         attempt_block = loaded.get("attempt") if isinstance(loaded, dict) else None
         echoed = attempt_block if isinstance(attempt_block, dict) else {}
+        previous_ledger_path = _previous_ledger(manifest, previous_ledger_path)
     ids = {"review_id": review_id or echoed.get("review_id"), "attempt_id": attempt_id or echoed.get("attempt_id")}
     for name, value in ids.items():
         if not isinstance(value, str) or not TOKEN_RE.fullmatch(value):
@@ -1288,7 +1319,13 @@ def build_parser() -> argparse.ArgumentParser:
         help="the expanded lesson the quotes are checked in (lesson reviews); for a plan review the plan (default: the manifest's)",
     )
     parser.add_argument("--ledger", type=Path, default=None, help="this attempt's receipt ledger")
-    parser.add_argument("--previous-ledger", type=Path, default=None, help="the previous attempt's ledger (re-reviews)")
+    parser.add_argument(
+        "--previous-ledger",
+        type=Path,
+        default=None,
+        help="the previous attempt's ledger (re-reviews); default: the manifest's previous_attempt.ledger in the "
+        "receipt store, whose pinned bytes it must hold",
+    )
     parser.add_argument(
         "--task-id",
         required=True,

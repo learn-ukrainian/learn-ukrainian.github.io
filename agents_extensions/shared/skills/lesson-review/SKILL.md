@@ -20,9 +20,8 @@ reviewer judges; this skill decides only the order of the commands and when a re
 
 | Target | Use |
 | --- | --- |
-| A built fresh-build lesson (`curriculum/l2-uk-en/evidence/<level>/_state/<slug>/lesson-<n>.*`), first review, recap included | this skill |
+| A built fresh-build lesson (`curriculum/l2-uk-en/evidence/<level>/_state/<slug>/lesson-<n>.*`), first review or re-review, recap included | this skill |
 | A fresh-build writer canary before review | Freeze the prompt and score each saved draft with `scripts.build.fresh.cli build --lesson <n> --output-dir <state>/canary/<campaign>/<opaque-id>` within `LU_TASK_SCRATCH`. Commit the generated manifest and sidecar, its pins and the anonymized draft evidence. Keep the writer record in private task artifacts outside the review checkout. Render and check with `--review-access full`. Dispatch the bound native Claude attempt with `--review-access full --full-checkout --pinned-head <commit>`. Give the recorder the private directory through `--writer-record-dir`. It writes the return, verdict and findings database beside the canary manifest. |
-| A re-review of a lesson after REVISE | not yet supported (#13465); see step 1 |
 | A v1 CORE module (`curriculum/l2-uk-en/<track>/…`, `plans/<track>/<slug>.yaml`) | `content-review` |
 | A seminar module (FOLK, HIST, BIO, ISTORIO, LIT, OES, RUTH) | `seminar-content-review` |
 | A fresh-build module plan (Contract 1) | not this skill: `scripts.build.fresh.cli plan-manifest`, then the bound-attempt recipe, then `plan-promote` (build program §5, step 2c) |
@@ -82,11 +81,21 @@ skill: inside a bound attempt it receives only the rendered prompt's exact bytes
    `lesson-<n>.manifest-error.yaml`. The reviewed commit must contain those state files. A changed
    input means a new manifest and a new attempt.
 
-   **A re-review is not supported yet (#13465). Stop and escalate it to claude-cto.** `build` writes the
-   manifest without `previous_attempt`, so the renderer would choose the first-review template
-   and leave out the earlier findings and the diff. A bound attempt also admits only pins that
-   match the reviewed commit's bytes, while the previous receipt ledger lives under the state
-   root. Never review a rebuilt lesson as a first review.
+   **A lesson rebuilt after REVISE gets a re-review (#13465).** When the lesson's verdict of record
+   (`<state>/lesson-<n>.verdict.yaml`) is REVISE, `build` writes a re-review manifest: its
+   `previous_attempt` pins that attempt's review file and its receipt ledger, and `diff` pins
+   the change from the lesson that attempt saw. The renderer then uses the re-review template,
+   which carries the earlier findings and the diff. Before step 2, require a non-null
+   `previous_attempt` whose `attempt_id` is the REVISE attempt of record. If it is null after a
+   REVISE, or `build` wrote `lesson-<n>.manifest-error.yaml`, stop and report the reason to
+   claude-cto. Never review a rebuilt lesson as a first review.
+
+   The previous ledger is the one pin that is not in the checkout. The manifest names it by its
+   receipt-store path `batch_state/review-receipts/<previous R>/<previous A>.jsonl`, under the
+   configured state root, and the reviewed commit never contains it. `render`, `check` and
+   dispatch admission verify it against the receipt store (`pin_receipt_store_mismatch`); every
+   other pin must equal the reviewed commit's bytes. The review file and diff are committed
+   state files like the rest of `<state>`.
 
 2. **Render the prompt from that manifest**, in a detached checkout of `<commit>` inside your
    dispatch worktree area. Keep that checkout until step 5 has recorded the attempt, because the
@@ -158,6 +167,10 @@ skill: inside a bound attempt it receives only the rendered prompt's exact bytes
      --manifest <state>/lesson-<n>.manifest.yaml --lesson <state>/lesson-<n>.expanded.yaml \
      --ledger <receipts>/R/A.jsonl --task-id T
    ```
+
+   For a re-review, `record` reads the previous ledger from the manifest's receipt-store pin and
+   refuses a ledger with other bytes (`previous_ledger_mismatch`, exit 2). Do not pass
+   `--previous-ledger`.
 
    `record` binds the return to the done task's saved result bytes and replaces the return's
    `<prompt_sha256>` placeholder with the attested prompt hash. It then runs the active validator

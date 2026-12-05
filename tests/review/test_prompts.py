@@ -1214,9 +1214,9 @@ def test_every_legitimate_manifest_kind_from_the_real_engine_fixtures_is_eligibl
         assert doc["recap"] == (n == 3) and bool(doc["upstream_lessons"])
         assert pin_refusals(doc, tmp_path / f"lesson-{n}") == []
     _, rereview = _write_rereview(tmp_path / "rereview", monkeypatch)
-    assert {"diff", "previous_attempt.review", "previous_attempt.ledger"} <= {
-        loc for loc, _ in manifest.pinned_entries(rereview)
-    }
+    assert {"diff", "previous_attempt.review"} <= {loc for loc, _ in manifest.pinned_entries(rereview)}
+    # The previous ledger is a receipt-store pin, never a checkout pin a bound attempt compares with the commit.
+    assert [loc for loc, _ in manifest.receipt_store_pins(rereview)] == ["previous_attempt.ledger"]
     assert pin_refusals(rereview, tmp_path / "rereview") == []
     _, plan, _ = _setup_plan_fixture(tmp_path / "plan", monkeypatch)
     assert len(list(manifest.pinned_entries(plan))) == 14  # A1 omits the optional totals.

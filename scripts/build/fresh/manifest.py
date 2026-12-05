@@ -20,7 +20,15 @@ diff between the lesson that attempt was shown and the current one. The previous
 lesson's bytes come from the content-addressed snapshot every manifest write keeps
 next to its history (``manifests/lesson-<n>/lesson.<sha256>.mdx``), so a rebuild
 in place never loses them. ``previous_attempt`` and ``diff`` are both ``null`` on a
-first review.
+first review. The engine writes a re-review manifest whenever the lesson's verdict of
+record (``lesson-<n>.verdict.yaml``) is REVISE (``previous_attempt_after_revise``).
+
+The previous receipt ledger is the one pin whose bytes are not in the reviewed checkout:
+it stays in the receipt store under the configured state root, and the manifest names it
+by its store-relative path ``batch_state/review-receipts/<review_id>/<attempt_id>.jsonl``.
+``pinned_entries`` therefore returns only the checkout pins (what a bound attempt verifies
+against the reviewed commit), and ``receipt_store_pins`` returns the store pins, which
+``receipt_store_problem`` verifies against the store instead.
 """
 
 from __future__ import annotations
@@ -49,6 +57,11 @@ from scripts.review.validate.validate import index_ledger, review_schema_errors
 ATTEMPT_TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}\Z")
 SHA_RE = re.compile(r"[0-9a-f]{64}\Z")
 EVIDENCE_ROOT = "curriculum/l2-uk-en/evidence"
+#: Pins whose bytes live in the receipt store, never in the checkout (see the module docstring).
+RECEIPT_STORE_LOCATIONS = frozenset({"previous_attempt.ledger"})
+RECEIPT_STORE_PATH = re.compile(
+    r"batch_state/review-receipts/([A-Za-z0-9][A-Za-z0-9._-]{0,127})/([A-Za-z0-9][A-Za-z0-9._-]{0,127})\.jsonl\Z"
+)
 SCHEMA = Path(__file__).resolve().parents[3] / "schemas" / "lesson-review-manifest-v1.schema.json"
 
 
@@ -130,12 +143,10 @@ def _is_pin(value: Any) -> bool:
     )
 
 
-def pinned_entries(doc: Any, location: str = "") -> list[tuple[str, dict[str, Any]]]:
-    """Every pinned file anywhere in the manifest, with its location (``inputs.pack``, ``module_digest``, ``diff``,
-    ``previous_attempt.review``, ``upstream_lessons[0]``).
+def _all_pins(doc: Any, location: str = "") -> list[tuple[str, dict[str, Any]]]:
+    """Every object anywhere in the manifest that carries a ``path`` and a ``sha256``, with its location.
 
-    The walk is structural: any object carrying a ``path`` and a ``sha256`` is a pin,
-    so a field the writer adds later is covered without a change here.
+    The walk is structural, so a field the writer adds later is covered without a change here.
     """
     if _is_pin(doc):
         return [(location, doc)]
@@ -145,7 +156,50 @@ def pinned_entries(doc: Any, location: str = "") -> list[tuple[str, dict[str, An
         children = ((f"{location}[{index}]", value) for index, value in enumerate(doc))
     else:
         return []
-    return [pin for name, value in children for pin in pinned_entries(value, name)]
+    return [pin for name, value in children for pin in _all_pins(value, name)]
+
+
+def pinned_entries(doc: Any) -> list[tuple[str, dict[str, Any]]]:
+    """Every pinned file of the reviewed checkout, with its location (``inputs.pack``, ``module_digest``,
+    ``diff``, ``previous_attempt.review``, ``upstream_lessons[0]``).
+
+    A bound review attempt admits only a checkout whose bytes equal each of these pins. The
+    receipt-store pins (``receipt_store_pins``) are left out: their bytes are never in a checkout.
+    """
+    return [pin for pin in _all_pins(doc) if pin[0] not in RECEIPT_STORE_LOCATIONS]
+
+
+def receipt_store_pins(doc: Any) -> list[tuple[str, dict[str, Any]]]:
+    """The pins whose bytes live in the receipt store (``previous_attempt.ledger``), with their location."""
+    return [pin for pin in _all_pins(doc) if pin[0] in RECEIPT_STORE_LOCATIONS]
+
+
+def receipt_store_file(path: str) -> Path:
+    """The receipt-store file a store-relative ``batch_state/review-receipts/<review_id>/<attempt_id>.jsonl`` names.
+
+    The store is ``lu_machinery.state_paths.review_receipts_dir()`` under the configured state root;
+    a path of any other shape raises ``ValueError``.
+    """
+    from lu_machinery import state_paths
+
+    match = RECEIPT_STORE_PATH.fullmatch(path) if isinstance(path, str) else None
+    if match is None:
+        raise ValueError(f"not a receipt-store path: {path!r}")
+    return state_paths.review_receipts_dir() / match.group(1) / f"{match.group(2)}.jsonl"
+
+
+def receipt_store_problem(entry: dict[str, Any]) -> str | None:
+    """Why a receipt-store pin does not hold: the ledger is missing, altered, or fails its own verification."""
+    try:
+        path = receipt_store_file(entry["path"])
+        if path.is_symlink() or not path.is_file():
+            return "missing from the receipt store"
+        if sha256(path) != entry["sha256"]:
+            return "changed in the receipt store since it was pinned"
+        index_ledger(path)
+    except (LedgerError, ValueError, OSError, KeyError, TypeError) as err:  # JSONDecodeError is a ValueError
+        return f"not verified ({err})"
+    return None
 
 
 def changed_inputs(doc: dict[str, Any], repo_root: Path) -> list[dict[str, Any]]:
@@ -154,10 +208,11 @@ def changed_inputs(doc: dict[str, Any], repo_root: Path) -> list[dict[str, Any]]
 
     One record per changed pin: ``input`` (its location in the manifest), ``entry``
     (the recorded pin) and ``current_sha256`` (``None`` when the file is gone or no
-    longer resolves to the recorded path). Every pin in the manifest is recorded
-    through ``_input``, so it is read back through ``_input`` too and recording and
-    freshness cannot disagree about what a path holds. The learner-state record is
-    described in ``_learner_state_change``.
+    longer resolves to the recorded path). Every checkout pin is recorded through
+    ``_input``, so it is read back through ``_input`` too and recording and freshness
+    cannot disagree about what a path holds. The previous ledger (a receipt-store pin)
+    is read back from the receipt store; where none is configured it counts as changed.
+    The learner-state record is described in ``_learner_state_change``.
     """
     root = repo_root.resolve()
     changed = []
@@ -167,6 +222,13 @@ def changed_inputs(doc: dict[str, Any], repo_root: Path) -> list[dict[str, Any]]
         except (FileNotFoundError, ValueError):
             now = None
         current = now["sha256"] if now and now["path"] == entry["path"] else None
+        if current != entry["sha256"]:
+            changed.append({"input": name, "entry": entry, "current_sha256": current})
+    for name, entry in receipt_store_pins(doc):
+        try:
+            current = sha256(receipt_store_file(entry["path"]))
+        except (OSError, ValueError):  # gone, or no receipt store configured here: not proven unchanged
+            current = None
         if current != entry["sha256"]:
             changed.append({"input": name, "entry": entry, "current_sha256": current})
     state_change = _learner_state_change(doc, root)
@@ -254,7 +316,7 @@ def _pinned_file(root: Path, recorded: Any, expected: Path, what: str) -> tuple[
     """A previous-attempt file: at the path the layout dictates, bytes equal to the recorded sha256."""
     if not isinstance(recorded, dict) or set(recorded) != {"path", "sha256"}:
         raise ManifestInputError(expected, f"previous {what} must be {{path, sha256}}", root)
-    path = checked_existing_path(root, expected, _allowed(root, expected))
+    path = checked_existing_path(root, expected, EVIDENCE_ROOT)
     if recorded["path"] != path.relative_to(root).as_posix():
         raise ManifestInputError(path, f"previous {what} is not at its expected path", root)
     if not path.is_file():
@@ -263,11 +325,6 @@ def _pinned_file(root: Path, recorded: Any, expected: Path, what: str) -> tuple[
     if not isinstance(recorded["sha256"], str) or hashlib.sha256(data).hexdigest() != recorded["sha256"]:
         raise ManifestInputError(path, f"previous {what} changed since it was recorded", root)
     return path, data
-
-
-def _allowed(root: Path, path: Path) -> str:
-    parts = path.relative_to(root).parts
-    return EVIDENCE_ROOT if parts[:2] == ("curriculum", "l2-uk-en") else parts[0] + "/review-receipts"
 
 
 def _previous_attempt_inputs(
@@ -310,13 +367,16 @@ def _previous_attempt_inputs(
         or not SHA_RE.fullmatch(manifest_sha)
     ):
         raise ManifestInputError(review_path, "previous review is not a lesson review of that attempt", root)
-    ledger_path, _ = _pinned_file(
-        root, previous["ledger"], root / "batch_state" / "review-receipts" / review_id / f"{attempt_id}.jsonl", "ledger"
-    )
-    try:
-        index_ledger(ledger_path)
-    except (LedgerError, ValueError, OSError) as err:  # JSONDecodeError is a ValueError
-        raise ManifestInputError(ledger_path, f"previous ledger not verified ({err})", root) from err
+    ledger = previous["ledger"]
+    ledger_rel = f"batch_state/review-receipts/{review_id}/{attempt_id}.jsonl"
+    # Named by its store-relative path: the bytes are in the receipt store, never in this checkout.
+    if not isinstance(ledger, dict) or set(ledger) != {"path", "sha256"}:
+        raise ManifestInputError(root / ledger_rel, "previous ledger must be {path, sha256}", root)
+    if ledger["path"] != ledger_rel:
+        raise ManifestInputError(root / ledger_rel, "previous ledger is not at its expected path", root)
+    problem = receipt_store_problem(ledger)
+    if problem is not None:
+        raise ManifestInputError(root / ledger_rel, f"previous ledger {problem}", root)
     history = checked_existing_path(
         root, state_dir / "manifests" / f"lesson-{n}" / f"{manifest_sha}.yaml", EVIDENCE_ROOT
     )
@@ -338,9 +398,57 @@ def _previous_attempt_inputs(
     entry = {
         "attempt_id": attempt_id,
         "review": {"path": review_path.relative_to(root).as_posix(), "sha256": previous["review"]["sha256"]},
-        "ledger": {"path": ledger_path.relative_to(root).as_posix(), "sha256": previous["ledger"]["sha256"]},
+        "ledger": {"path": ledger_rel, "sha256": ledger["sha256"]},
     }
     return entry, "".join(lines).encode("utf-8")
+
+
+def previous_attempt_after_revise(state_dir: Path, n: int, repo_root: Path) -> dict[str, Any] | None:
+    """The ``previous_attempt`` input for a lesson whose verdict of record is REVISE, else ``None``.
+
+    Reads ``lesson-<n>.verdict.yaml`` (the projection of the latest accepted attempt). On REVISE it
+    pins that attempt's review file in the state directory and its receipt ledger in the receipt
+    store, both at their current bytes; ``write_manifest`` then verifies them and the earlier
+    manifest and lesson snapshot. A REVISE whose review file is missing or names another manifest
+    raises, so a rebuilt lesson is never given a first-review manifest by mistake.
+    """
+    root = repo_root.resolve()
+    boundary = state_dir.resolve().relative_to(root)
+    verdict_path = checked_existing_path(root, state_dir / f"lesson-{n}.verdict.yaml", boundary)
+    if not verdict_path.is_file():
+        return None
+    record = yaml.safe_load(verdict_path.read_bytes())
+    if not isinstance(record, dict) or record.get("verdict") not in ("APPROVE", "REVISE"):
+        raise ManifestInputError(verdict_path, "verdict of record is not a lesson verdict", root)
+    if record["verdict"] != "REVISE":
+        return None
+    attempt_id = record.get("attempt_id")
+    if not isinstance(attempt_id, str) or not ATTEMPT_TOKEN.fullmatch(attempt_id):
+        raise ManifestInputError(verdict_path, "verdict of record names no valid attempt id", root)
+    review_path = checked_existing_path(root, state_dir / f"lesson-{n}.review.{attempt_id}.yaml", boundary)
+    if not review_path.is_file():
+        raise ManifestInputError(review_path, "the REVISE review of record is missing", root)
+    review = yaml.safe_load(review_path.read_bytes())
+    attempt = review.get("attempt") if isinstance(review, dict) else None
+    if not isinstance(attempt, dict):
+        attempt = {}
+    review_id = attempt.get("review_id")
+    if not isinstance(review_id, str) or not ATTEMPT_TOKEN.fullmatch(review_id):
+        raise ManifestInputError(review_path, "the REVISE review of record names no valid review id", root)
+    if attempt.get("manifest_sha256") != record.get("manifest_sha256"):
+        raise ManifestInputError(
+            review_path, "the REVISE review and the verdict of record name different manifests", root
+        )
+    ledger_rel = f"batch_state/review-receipts/{review_id}/{attempt_id}.jsonl"
+    try:
+        ledger_sha = sha256(receipt_store_file(ledger_rel))
+    except OSError as err:
+        raise ManifestInputError(root / ledger_rel, "previous ledger missing from the receipt store", root) from err
+    return {
+        "attempt_id": attempt_id,
+        "review": _input(review_path, root),
+        "ledger": {"path": ledger_rel, "sha256": ledger_sha},
+    }
 
 
 def _write_diff(root: Path, state_dir: Path, n: int, attempt_id: str, data: bytes) -> Path:

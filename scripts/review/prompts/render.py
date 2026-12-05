@@ -5,7 +5,8 @@ and hashes (plan review, lesson review, lesson re-review, lexical review, or set
 files are found the way the engine records them: any object carrying a ``path`` and
 a ``sha256`` anywhere in the manifest is a pin (``scripts.build.fresh.manifest
 .pinned_entries``), so ``inputs.*``, ``module_digest``, ``diff``,
-``previous_attempt.*`` and ``upstream_lessons[*]`` are read alike. A file is read
+``previous_attempt.review`` and ``upstream_lessons[*]`` are read alike (the previous
+ledger is a receipt-store pin, never read here). A file is read
 only through a pin, only after its bytes match the pin's sha256, and no path is
 derived from another path. A pin that the contract does not let this reviewer receive
 (``eligibility``) is refused before anything is read.
