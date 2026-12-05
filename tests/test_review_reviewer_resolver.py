@@ -341,28 +341,26 @@ def test_auto_author_excludes_cursor_transport_candidates():
             assert entry.status == "excluded", (entry.name, entry.family, entry.status)
 
 
-# Every Cursor-transport reviewer; no Claude model reviews through Cursor (D-129, #10464).
-# C-5307 restores Grok 4.7's exact Cursor review pin.
-CURSOR_TRANSPORT_REVIEWERS = ("grok-4.7-cursor-fallback",)
+NATIVE_GROK = "grok-4.7-native" in REVIEW_CANDIDATES
+GROK_REVIEWER = "grok-4.7-native" if NATIVE_GROK else "grok-4.7-cursor-fallback"
+CURSOR_TRANSPORT_REVIEWERS = () if NATIVE_GROK else (GROK_REVIEWER,)
 
 
 def test_cursor_as_reviewer_excluded_against_xai_and_moonshot_authors():
-    assert {name for name, cand in REVIEW_CANDIDATES.items() if cand.transport == "cursor"} == set(
+    assert {name for name, cand in REVIEW_CANDIDATES.items() if "cursor" in {cand.transport, cand.route}} == set(
         CURSOR_TRANSPORT_REVIEWERS
     )
-    # Moonshot-family author: Cursor-transport candidates must be excluded
-    kimi_inputs = ResolverInputs(author_model="kimi-code/k3", claude_account=HOST_ACCOUNT)
-    for cand_name in CURSOR_TRANSPORT_REVIEWERS:
-        cand = REVIEW_CANDIDATES[cand_name]
-        res = evaluate_candidate(cand, kimi_inputs)
-        assert res.status == "excluded", (cand_name, res.status)
-
-    # xAI-family author: Cursor-transport candidates must be excluded
-    grok_inputs = ResolverInputs(author_model="grok-4.6", claude_account=HOST_ACCOUNT)
-    for cand_name in CURSOR_TRANSPORT_REVIEWERS:
-        cand = REVIEW_CANDIDATES[cand_name]
-        res = evaluate_candidate(cand, grok_inputs)
-        assert res.status == "excluded", (cand_name, res.status)
+    grok = REVIEW_CANDIDATES[GROK_REVIEWER]
+    if NATIVE_GROK:
+        # Exercise author eligibility with the native seat's catalog switch on.
+        grok = replace(grok, formal_review_eligible=True, formal_review_exclusion_reason="")
+    for author in ("grok-4.6", "grok-4.7", "cursor:grok-4.7-high"):
+        result = evaluate_candidate(grok, ResolverInputs(author_model=author, claude_account=HOST_ACCOUNT))
+        assert result.status == "excluded", (author, result.reason)
+        if NATIVE_GROK:
+            assert "same family as author (xai)" in result.reason
+    kimi = evaluate_candidate(grok, ResolverInputs(author_model="kimi-code/k3", claude_account=HOST_ACCOUNT))
+    assert kimi.status == ("eligible" if NATIVE_GROK else "excluded")
 
 
 def test_attested_cursor_author_resolves_to_model_family():
@@ -1081,9 +1079,7 @@ def test_every_risk_ladder_has_unique_candidates_and_a_cross_family_outcome():
 @pytest.mark.parametrize("risk", ["medium", "low"])
 def test_ladders_put_the_rotation_group_before_the_sonnet_fallback(risk):
     ladder = REVIEW_LADDERS[risk]
-    # lu-machinery 0.1.84 (REVIEW-ROTATION-GROK-1127): Sol, Opus, Neon and pinned Cursor Grok are
-    # one rung, and Sonnet is the fallback rung after it. No Claude model reviews through Cursor
-    # (D-129, #10464): the only Cursor candidate is xAI Grok.
+    # Sol, Opus, Neon and Grok share the first rung. Sonnet is the fallback.
     assert [[c.name for c in rung] for rung in ladder] == [
         [
             "openai_frontier_b",
@@ -1091,11 +1087,11 @@ def test_ladders_put_the_rotation_group_before_the_sonnet_fallback(risk):
             "claude-opus-5-5",
             "claude-opus-5-5-agy",
             "gemini-4-neon-high",
-            "grok-4.7-cursor-fallback",
+            GROK_REVIEWER,
         ],
         ["claude-sonnet-5-5", "claude-sonnet-5-5-agy"],
     ]
-    assert [c.family for rung in ladder for c in rung if c.transport == "cursor"] == ["xai"]
+    assert tuple(c.name for rung in ladder for c in rung if c.transport == "cursor") == CURSOR_TRANSPORT_REVIEWERS
     assert "muse" not in {c.name for rung in ladder for c in rung}
     assert "glm-5.3" not in {c.name for rung in ladder for c in rung}
 
@@ -1321,13 +1317,12 @@ def test_resolve_reviewer_subject_seat_cursor_excludes_cursor_transport_only():
             claude_account=HOST_ACCOUNT,
         )
     )
-    # The Cursor subject seat excludes the Cursor transport (pinned Grok, back on the ladder in
-    # lu-machinery 0.1.84) and nothing else; native seats are not subject-excluded.
+    # The Cursor subject governs the Grok reviewer on either transport.
     native = next(entry for entry in resolution.trace if entry.name == "claude-opus-5-5")
     assert "subject exclusion" not in (native.reason or "")
-    cursor = [entry for entry in resolution.trace if entry.transport == "cursor"]
-    assert [entry.name for entry in cursor] == ["grok-4.7-cursor-fallback"]
-    assert all(entry.status == "excluded" and "subject exclusion" in (entry.reason or "") for entry in cursor)
+    assert tuple(entry.name for entry in resolution.trace if entry.transport == "cursor") == CURSOR_TRANSPORT_REVIEWERS
+    grok = next(entry for entry in resolution.trace if entry.name == GROK_REVIEWER)
+    assert grok.status == "excluded" and "subject exclusion" in (grok.reason or "")
     assert "composer-2.5" not in {entry.name for entry in resolution.trace}
 
 
@@ -1652,14 +1647,13 @@ _SOL_OPUS = {"gpt-6.2-sol", "claude-opus-5-5"}
 # Neon follows Sol and Opus in the HIGH rotation group's catalog order: with no recent reviews it
 # reviews only when Sol and Opus cannot.
 _HIGH_REVIEWERS = _SOL_OPUS | {"gemini-4-neon"}
-# lu-machinery 0.1.84 (REVIEW-ROTATION-GROK-1127) adds pinned Cursor Grok to the HIGH group.
 _HIGH_SEATS = {
     "openai_frontier_b",
     "openai_frontier",
     "claude-opus-5-5",
     "claude-opus-5-5-agy",
     "gemini-4-neon-high",
-    "grok-4.7-cursor-fallback",
+    GROK_REVIEWER,
 }
 _SOL_UNAVAILABLE = {"codex": "unhealthy"}
 # (author, Sol state, profile) -> expected concrete reviewer (excluding the two
@@ -1679,7 +1673,7 @@ _HIGH_DENOMINATOR = {
 
 @pytest.mark.parametrize("key", sorted(_HIGH_DENOMINATOR))
 def test_high_risk_resolves_to_sol_or_opus(key):
-    """The denominator selects Sol and Opus, then Neon; pinned Cursor Grok is in the HIGH group (lu-machinery 0.1.84)."""
+    """Sol and Opus precede Neon, and the high-risk trace includes the catalog's Grok route."""
     author, sol, profile = key
     snapshot = _SOL_UNAVAILABLE if sol == "unavailable" else None
     resolution = resolve_reviewer(
@@ -2052,10 +2046,9 @@ def test_complete_set_with_an_unresolved_member_fails_closed(families, author_mo
 
 def test_cursor_auto_member_keeps_cursor_transport_restrictions():
     resolution = _complete({"openai", "cursor"})
-    # The Cursor transport (pinned Grok, back on the ladder in lu-machinery 0.1.84) never reviews
-    # Cursor-authored work.
+    # Cursor-transport reviewers cannot review Cursor-authored work.
     cursor = [entry for entry in resolution.trace if entry.transport == "cursor"]
-    assert [entry.name for entry in cursor] == ["grok-4.7-cursor-fallback"]
+    assert tuple(entry.name for entry in cursor) == CURSOR_TRANSPORT_REVIEWERS
     assert all(entry.status == "excluded" for entry in cursor)
     assert resolution.selected.family == "anthropic"
 
@@ -2086,7 +2079,11 @@ def test_unknown_committed_author_does_not_hide_known_author_exclusions():
 
 def test_unknown_committed_author_does_not_hide_incoming_cursor_family():
     inputs = ResolverInputs(author_model="cursor:auto", author_families=frozenset({"unknown", "cursor"}), claude_account=HOST_ACCOUNT)
-    assert evaluate_candidate(REVIEW_CANDIDATES["grok-4.7-cursor-fallback"], inputs).status == "excluded"
+    alone = ResolverInputs(author_model="cursor:auto", claude_account=HOST_ACCOUNT)
+    for candidate in REVIEW_CANDIDATES.values():
+        assert evaluate_candidate(candidate, inputs).status == evaluate_candidate(candidate, alone).status
+    if not NATIVE_GROK:
+        assert evaluate_candidate(REVIEW_CANDIDATES[GROK_REVIEWER], inputs).status == "excluded"
     selected = resolve_reviewer(inputs).selected
     assert selected is not None and selected.family in {"anthropic", "openai"}
 
