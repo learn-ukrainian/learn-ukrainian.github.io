@@ -1,5 +1,5 @@
 built_with:
-  mcp_commit: 786dd5e9889620fd99ae739148cdcbd7a5a88a02
+  mcp_commit: 6a462cc46696ead1106e8aa13973c23240aef469
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
   sources_db: a440711d901abae074dd21acbbfb44936a721c263b5125a2789470d3e04cae08
@@ -319,8 +319,8 @@ texts:
     page: 51
     row_sha256: bfb641c2c416fc52aee37885580413b82f68755a03c9f35e6969b0c1bd489a94
     section_id: 51411
-  supports: Grounds the falling statement, rising question and rise-fall negative exclamation in the three newly drawn pitch
-    diagrams for the familiar one-word reply.
+  supports: Use the descriptions of whole-sentence intonation in statements, questions and exclamations for the unscored English-language
+    preview in lesson 4, step s1.
 - id: T-112
   quote: 'звуки [е], [и] у ненаголошеній пози-
 
@@ -381,7 +381,7 @@ videos:
 - channel: Speak Ukrainian
   checked:
     content_type: text/html
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://www.youtube.com/watch?v=Gt7O4FLGxjI
     http_status: 200
   id: V-101
@@ -391,7 +391,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: text/html
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://www.youtube.com/watch?v=GMcB5rsb3HM
     http_status: 200
   id: V-102
@@ -405,7 +405,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: text/html
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://www.youtube.com/watch?v=dtufctJhBrY
     http_status: 200
   id: V-103
@@ -419,7 +419,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: text/html
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://www.youtube.com/watch?v=_w8gRvkBFB4
     http_status: 200
   id: V-104
@@ -433,7 +433,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_pryvit.mp3
     http_status: 200
   id: V-105
@@ -448,7 +448,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/88_den.mp3
     http_status: 200
   id: V-106
@@ -463,7 +463,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/90_ranok.mp3
     http_status: 200
   id: V-107
@@ -478,7 +478,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/91_vechir.mp3
     http_status: 200
   id: V-108
@@ -493,7 +493,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/89_nich.mp3
     http_status: 200
   id: V-109
@@ -508,7 +508,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/5_tak.mp3
     http_status: 200
   id: V-110
@@ -523,7 +523,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2019/09/7.-vitaju.mp3
     http_status: 200
   id: V-111
@@ -538,7 +538,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2019/09/2.-buvaj.mp3
     http_status: 200
   id: V-112
@@ -553,7 +553,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2019/09/8.-pa-pa.mp3
     http_status: 200
   id: V-113
@@ -568,7 +568,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/8_bud_laska.mp3
     http_status: 200
   id: V-114
@@ -583,7 +583,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/9_diakuiu.mp3
     http_status: 200
   id: V-115
@@ -598,7 +598,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/7_vybachte.mp3
     http_status: 200
   id: V-116
@@ -613,7 +613,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_dobryi_den.mp3
     http_status: 200
   id: V-117
@@ -628,7 +628,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_dobroho_ranku.mp3
     http_status: 200
   id: V-118
@@ -643,7 +643,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/4_dobryi_vechir.mp3
     http_status: 200
   id: V-119
@@ -658,7 +658,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_do_pobachennia.mp3
     http_status: 200
   id: V-120
@@ -673,7 +673,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_a_ananas.mp3
     http_status: 200
   id: V-121
@@ -690,7 +690,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/12_i_ihrashka.mp3
     http_status: 200
   id: V-122
@@ -707,7 +707,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/32_ya_yabluko.mp3
     http_status: 200
   id: V-123
@@ -725,7 +725,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/17_m_morkva.mp3
     http_status: 200
   id: V-124
@@ -742,7 +742,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/7_e_enerhi%D1%96a.mp3
     http_status: 200
   id: V-125
@@ -759,7 +759,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/11_y_dytyna.mp3
     http_status: 200
   id: V-126
@@ -776,7 +776,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/19_o_ohirok.mp3
     http_status: 200
   id: V-127
@@ -793,7 +793,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_t_telefon.mp3
     http_status: 200
   id: V-128
@@ -810,7 +810,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/18_n_nozhytsi.mp3
     http_status: 200
   id: V-129
@@ -827,7 +827,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_v_valiza.mp3
     http_status: 200
   id: V-130
@@ -844,7 +844,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/20_p_prapor.mp3
     http_status: 200
   id: V-131
@@ -861,7 +861,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/21_r_ryba.mp3
     http_status: 200
   id: V-132
@@ -878,7 +878,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/24_u_ukraina.mp3
     http_status: 200
   id: V-133
@@ -895,7 +895,7 @@ videos:
 - channel: Shtooka Project, via Wikimedia Commons
   checked:
     content_type: application/ogg
-    date: '2026-12-01'
+    date: '2026-12-04'
     final_url: https://upload.wikimedia.org/wikipedia/commons/2/26/Uk-%D0%B4%D0%BE%D0%B1%D1%80%D0%B5.ogg
     http_status: 200
   id: V-134

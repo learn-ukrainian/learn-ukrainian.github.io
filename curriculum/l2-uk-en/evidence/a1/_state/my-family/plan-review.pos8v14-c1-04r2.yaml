@@ -1,0 +1,90 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-pos8v14-c1-04
+  attempt_id: pos8v14-c1-04r2
+  manifest_sha256: 070f7f7c43498e8da0a0efd4a1b81fbd759921cb623265c07af6ebf90f8acbdb
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "2625240d0c26460575bdb72ca13b82e925d39be1a2a72e7cb3e5cafd51f14031"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing:
+  - F-2
+  inventory:
+  - F-3
+  activities:
+  - F-1
+  evidence_fit: clean
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 5
+    step: s1
+    quote: compare the two captions with the speaker-arrow
+  dimension: activity
+  severity: MINOR
+  claim: 'The recap now lets learners caption any two of mother, father, son, daughter,
+    brother or sister. Its solo self-check only points back to the lesson 1 speaker-arrow
+    examples, and its permitted learner print contains only the mother and father
+    captions (твоя мама, моя мама, Мій тато) plus a bare твій. A learner working alone
+    who picks the son, daughter, brother or sister has no printed model to check against.
+    The choice between мій and моя depends on the noun''s gender: VESUM tags моя adj:f:v_naz
+    and мій adj:m:v_naz. Agreement is deferred to position 8, so the learner cannot
+    work the form out and can only recall the chunk. This leaves the success criterion
+    "follow the worked models" unverifiable for four of the six choices. Fix: either
+    point the solo check to the lesson 2 and lesson 3 caption cards, or limit the
+    self-check claim to the printed pairs. The success criteria are counted under
+    this check (activities), not sequencing.'
+  evidence:
+    receipt: rr-a475f5fd853c35de8ac3
+- id: F-2
+  status: active
+  locations:
+  - lesson: 3
+    step: s1
+    quote: Label the pictured dog and cat
+  dimension: learner_fit
+  severity: MINOR
+  claim: 'Lesson 3 carries the heaviest load in the module: a new letter (Б), the
+    б–п voice contrast, stress marking, nine new core items, two possessives learned
+    by ear, and three items PULS rates A2 (пес is A2 in PULS). Lesson 4 adds only
+    one fixed opening and two pet labels learned by ear, and its teaching already
+    happens over "the same dog or cat photo". Moving кіт and пес, and the lesson 3
+    a2 dog/cat contrast, into lesson 4 would put all the pet material in one lesson.
+    It would also lighten lesson 3 without changing the arc or the inventory. This
+    is guidance only; neither lesson fails its job as planned.'
+  evidence:
+    receipt: rr-db9cc0d12ed7f06f2abb
+- id: F-3
+  status: active
+  locations: []
+  scope:
+    lesson: 2
+  dimension: evidence_gap
+  severity: MINOR
+  claim: 'Arc r6(a) assigns коханий and кохана to position 4 as kinship labels, and
+    the (g) framing asks for partner labels. Changelog 12.0 removed both while waiting
+    for exact-form stress verification, and the plan names no owner or later position
+    for them. verify_stress still finds no source reading for the noun sense: the
+    result is ambiguous between ко́ханий and коха́ний, and between ко́хана and коха́на,
+    with the noun analyses listed as uncovered. Both were checked without tags. This
+    is a pack and word-store task (a noun-sense stress record). The gap should be
+    recorded with an owner so the two arc entries do not end up with no position;
+    dropping them silently is not acceptable.'
+  unsupported_by_source:
+    searches:
+    - receipt: rr-29cd58a58ba0592a135b
+      outcome: hits_but_no_support
+    - receipt: rr-7f3b61209a82a94934fc
+      outcome: hits_but_no_support

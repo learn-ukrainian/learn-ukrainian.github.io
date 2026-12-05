@@ -2334,3 +2334,10 @@
   id: W-320
   lemma: журналіст
   pos: noun
+- allocated_at_build: 3bc16556aa744f1cf75240150d9aab8b8c47f63788946c2d578c9e1bf61f5837
+  entry:
+    entry_id: 88280
+    source: vesum
+  id: W-321
+  lemma: двері
+  pos: noun

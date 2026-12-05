@@ -1,8 +1,8 @@
-attempt_id: claude-1
+attempt_id: pos8v14-c1-05
 harness: claude
-manifest_sha256: 7693ba0a8170b8b239724c73c2c2d36e5bfc89c57af36a2909c28c03060d9689
+manifest_sha256: 195071b6234815a36a88ee54212d7ab7774e83d6af697c7ad70664cfa289c007
 pack_sha256: 9eb86eccc55f5e035d6ab7cb3faeda31ec9acb9086dc0b12b9ae643f6619bf41
-promoted_at: '2026-12-04T09:31:12+00:00'
+promoted_at: '2026-12-04T22:29:31+00:00'
 promoted_plan_sha256: d2a83f421c29257d3ff93d3985f14714b28b6a59e776c81bef028ce929e44642
 review_access: full
 reviewed_plan_sha256: d2a83f421c29257d3ff93d3985f14714b28b6a59e776c81bef028ce929e44642

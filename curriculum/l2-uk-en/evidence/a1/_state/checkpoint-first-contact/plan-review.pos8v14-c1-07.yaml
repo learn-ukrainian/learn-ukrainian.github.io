@@ -1,0 +1,51 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-pos8v14-c1-07
+  attempt_id: pos8v14-c1-07
+  manifest_sha256: 279c014567a2b4a5552eeb4d3971f3546b80bba7798e82c27921a345ebf57b61
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "14f2d21879652e49e01e10d8e1683bf63f0e3be94decd082a4213d5a018c1475"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory: clean
+  activities: clean
+  evidence_fit:
+  - F-1
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 1
+    step: s2
+    quote: Check the worked surname badge
+  dimension: evidence_use
+  severity: MINOR
+  claim: 'T-604 is a grade-2 exercise. It names portraits of famous Ukrainians from
+    a reference list (search_text, chunk 2-klas-ukrmova-vashulenko-2019-1_s0052):
+    Тарас Шевченко, Богдан Хмельницький and others. The s2 task reuses it as a ''worked
+    surname badge'' at a community-course registration desk. Its criterion is ''The
+    read badge or caption identifies the intended person'', but the plan never says
+    who that person is. The lesson rationale also says ''supply the printed surname
+    example from T-604''. The cited quote does support capital-letter and surname
+    reading. It does not support a course badge, so a writer may make the national
+    poet look like a fellow course member, and the criterion has no defined key. Fix:
+    in s2 and a2, label the name as a portrait caption of the poet, as the source
+    does, or state who wears the badge, so the reading check has an unambiguous answer.
+    This also touches the activities check, because the a2 key for the capital and
+    small letter rests on the same quote.'
+  evidence:
+    receipt: rr-46b5217846cda29ee703
+  expected: Перегляньте портрети видатних українців.
+  could_be_a_gate: 'no'

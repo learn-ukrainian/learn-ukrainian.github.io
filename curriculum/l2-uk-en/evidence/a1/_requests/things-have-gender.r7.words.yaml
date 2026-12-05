@@ -1,0 +1,11 @@
+request_schema: 1
+level: a1
+words:
+- lemma: двері
+  pos: noun
+  entry:
+    source: vesum
+    entry_id: 88280
+  want: new
+  meaning: door
+  note: 'Position 8 lesson 1 incidental recognition. PULS row 4831 and DictUA двері#1 nominative form row 910772.'

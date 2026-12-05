@@ -1,0 +1,68 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: a1-pos8v14-c1-03
+  attempt_id: pos8v14-c1-03
+  manifest_sha256: 99452191da934fd6e905ca993cc38ec200e47fc87f3e22e177ca4e2358a093b3
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "2148b27b71c96b1ba1e83f312438fe984ad698e861019ae68cd4df7f719b4a8d"
+checks:
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  sequencing: clean
+  sizing: clean
+  inventory:
+  - F-2
+  activities:
+  - F-1
+  evidence_fit: clean
+  standard_and_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - lesson: 3
+    activity: a1
+    quote: Read the two country forms from the worked origin replies.
+  dimension: activity
+  severity: MINOR
+  claim: 'Syllable segmentation (G-a1-017) serves Standard line 588 at this position,
+    but the plan limits its practice to two words. L3 a1 counts syllables only in
+    Канади and Аргентини, and L3 a2 marks stress on the same two forms. Nothing else
+    in the module practises syllable beats. The learner has already acquired other
+    multi-syllable printed words with verified stress, for example студе́нтка (verify_stress
+    rr-749e9e3fa44734479b6a), лі́карка (rr-2bd7c3e0e9c5fdfc4050), мова, Ніна and Іван.
+    With two items the step is practised too lightly to be learned (R-27 says theory
+    is followed by practice). Fix: widen the count-syllables focus to include acquired
+    identity words alongside the two country forms. The syllable/stress teaching is
+    also missing from L3''s title and job (title_describes_job is noted here, not
+    listed separately).'
+  evidence:
+    receipt: rr-749e9e3fa44734479b6a
+- id: F-2
+  status: active
+  locations:
+  - lesson: 5
+    field: rationale
+    quote: Defer the additional courtesy formulas here.
+  dimension: evidence_gap
+  severity: MINOR
+  claim: 'The plan validator reports that 10 of the 16 position-2 core items are not
+    recycled anywhere in this module, including Дякую!, Будь ласка! and Вибачте!.
+    дякувати is PULS A1 (query_cefr_level rr-fdd6d4f9b8a942cfbb05), and a reception
+    exchange is a natural place to say thanks. The rationale says these formulas are
+    deferred because their spellings contain letters not yet acquired. That reason
+    does not hold here: the recap already recycles Добрий день!, До побачення! and
+    Бувай! orally, and those also contain letters not yet acquired (б, ч). The real
+    obstacle is that this pack has no recordings for these formulas. That is a pack-builder
+    task: bind the position-2 recordings for at least Дякую! into this pack so the
+    recap can recycle it by ear before it fades over positions 3–5.'
+  evidence:
+    receipt: rr-fdd6d4f9b8a942cfbb05

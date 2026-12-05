@@ -94,8 +94,8 @@ texts:
   span:
     first_words: В усному мовленні в кінці розповідного речення тон понижуємо.
     last_words: висхідно-низхідною інтонацією.
-  supports: Grounds the falling statement, rising question and rise-fall negative exclamation in the three
-    newly drawn pitch diagrams for the familiar one-word reply.
+  supports: Use the descriptions of whole-sentence intonation in statements, questions and exclamations
+    for the unscored English-language preview in lesson 4, step s1.
 - id: T-112
   source:
     table: textbooks
