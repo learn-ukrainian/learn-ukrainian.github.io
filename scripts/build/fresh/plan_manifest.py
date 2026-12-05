@@ -198,11 +198,11 @@ _A1_CHOICE_REVISION_PINS: dict[str, tuple[str, str] | tuple[tuple[str, str], ...
     f"{TREE}/lesson-plans/a1/_decisions.yaml": (
         (
             "618cd9691f054944a128b21a18cdd259f718439366eb6372a67821bed3a111fc",
-            "75696f8c8726045b88f208edcc414497d98601255b1fb65a31039b0c385d4998",
+            "bebc5ae44098822bb2599c0750353e039b35e4f19d6c1072e7abba6786c122d4",
         ),
         (
             "fc9fe088811ce431e27244876f20ec3dfd8d61e9affa18c6d0544b5911147456",
-            "75696f8c8726045b88f208edcc414497d98601255b1fb65a31039b0c385d4998",
+            "bebc5ae44098822bb2599c0750353e039b35e4f19d6c1072e7abba6786c122d4",
         ),
     ),
 }

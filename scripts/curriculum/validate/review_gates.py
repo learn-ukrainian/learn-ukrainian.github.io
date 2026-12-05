@@ -931,8 +931,14 @@ class ReviewGates(Gates):
             return
         orientation = any(p.position == self.plan["arc_ref"]["position"] and p.band_key == "a1-orientation"
                           for p in self.arc or [])
-        if orientation and any(lesson["inventory"]["vocabulary"]["core"] for lesson in self.plan["lessons"]):
-            self.fail(codes.ORIENTATION_CORE_WORDS, "English orientation adds zero core words", None)
+        if orientation:
+            for lesson in self.plan["lessons"]:
+                if lesson.get("kind") == "about" and lesson["inventory"]["vocabulary"]["core"]:
+                    self.fail(
+                        codes.ORIENTATION_CORE_WORDS,
+                        "English orientation about lesson adds zero core words",
+                        lesson.get("n"),
+                    )
         base, _base_reason = self._base_layer
         earlier, _earlier_reason = self._earlier_introduced
         available = set(base or ()) | set(earlier or ())

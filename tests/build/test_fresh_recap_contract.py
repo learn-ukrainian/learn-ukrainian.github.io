@@ -219,7 +219,11 @@ def test_early_definition_and_later_scoping():
 def test_orientation_introductions_rejected():
     gates, _ = gate_world(embedded=True, orientation=True)
     gates.check_practical_recaps()
-    assert codes.ORIENTATION_CORE_WORDS in gates.report.codes()
+    assert codes.ORIENTATION_CORE_WORDS not in gates.report.codes()
+    gates_about, _ = gate_world(embedded=True, orientation=True)
+    gates_about.plan["lessons"][0]["kind"] = "about"
+    gates_about.check_practical_recaps()
+    assert codes.ORIENTATION_CORE_WORDS in gates_about.report.codes()
 
 
 def assembly_world():
@@ -363,6 +367,7 @@ def produced_recap_codes() -> set[str]:
         g.check_practical_recaps()
         produced |= g.report.codes()
     g, _ = gate_world(embedded=True, orientation=True)
+    g.plan["lessons"][0]["kind"] = "about"
     g.check_practical_recaps()
     return produced | g.report.codes()
 
