@@ -89,19 +89,6 @@ def build_env(root: Path, *, git_repo: bool = True) -> Env:
     words["words"][7]["pos"] = "noun"  # W-008 is the base layer of the planned learner state
     world = write_world(root, plan, pack, words)
     plan_doc = yaml.safe_load(world.plan_path.read_bytes())
-    if plan_doc["level"] == "a1":
-        first = plan_doc["lessons"][0]
-        first["steps"][0]["content_checks"] = [
-            {"id": "c1", "fact": "The marker belongs on the first card.", "options": ["First card", "Second card"], "correct": 0}
-        ]
-        first["activities"][0]["item_kinds"] = [
-            {"kind": "teach-content", "options_from": "teach-options", "host": {"kind": "teach", "ref": "s1"}, "target_record": "c1"}
-        ]
-        first["activities"][1]["item_kinds"] = []
-        for activity in (first["activities"][2], *plan_doc["lessons"][1]["activities"]):
-            activity["item_kinds"] = [
-                {"kind": "comprehension", "options_from": "text", "host": {"kind": "dialogue"}}
-            ]
     plan_doc["evidence_ref"]["sha256"] = STALE_SHA  # the provisional pack is not promoted yet
     world.plan_path.write_bytes(yaml.safe_dump(plan_doc, allow_unicode=True, sort_keys=False).encode("utf-8"))
     plans_dir, evidence_dir = world.plan_path.parent, world.pack_path.parent

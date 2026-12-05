@@ -48,8 +48,6 @@ if __package__ in (None, ""):  # run as a file: put the repository root on sys.p
 from ..arc.loader import SCHEMA_PATH as ARC_SCHEMA_PATH
 from ..evidence import lock as evidence_lock
 from . import a1_reference, codes, config
-from .a1_choices import CONSTRAINTS_PATH as CHOICE_CONSTRAINTS_PATH
-from .a1_choices import check_choice_plans
 from .activity_report import UNSCORED_ACTIVITY_TYPES
 from .activity_report import plan_report as build_plan_report
 from .cross import check_arc, check_rule4, load_level_plans
@@ -1171,7 +1169,9 @@ def provisional_input_paths(
         # C29 records these in addition to the general validator inventory.
         files.update((a1_reference.INVENTORY_PATH, a1_reference.CLOSED_CLASS_PATH, Path(config.__file__)))
         if not legacy_a1_choices:
-            files.add(CHOICE_CONSTRAINTS_PATH)
+            from .a1_choices import CONSTRAINTS_PATH
+
+            files.add(CONSTRAINTS_PATH)
     return {_relative_input(path, curriculum.parent.parent) for path in files}
 
 
@@ -1303,7 +1303,9 @@ def _validate_plan_run(
     _check_true_false_placement(report, plan)
     report.activity_report = build_plan_report(plan)
     if level == "a1":
-        context["choice_constraints_path"] = CHOICE_CONSTRAINTS_PATH
+        from .a1_choices import CONSTRAINTS_PATH, check_choice_plans
+
+        context["choice_constraints_path"] = CONSTRAINTS_PATH
         check_choice_plans(
             report, plan, pack, store, provisional=provisional_pack, strict=strict,
             repo_root=root.parents[1],
