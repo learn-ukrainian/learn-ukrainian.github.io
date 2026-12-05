@@ -70,6 +70,28 @@ def test_pdf_page_index_is_not_printed_as_the_book_page():
     assert publication.quote_attribution(spread).endswith(", с. 50–51")
 
 
+def test_registry_file_without_page_mapping_prints_a_guessed_page(tmp_path):
+    """Defect class: a registry file added without a page mapping is cited at its PDF index."""
+    entries = publication.load_registry()
+    path = tmp_path / "registry.yaml"
+    del entries[BOOK]["printed_page_offset"]
+    for folio, readable in ((None, False), ("present", False), ("absent", True)):
+        if folio is not None:
+            entries[BOOK]["printed_folio"] = folio
+        path.write_text(yaml.safe_dump({"sources": entries}, allow_unicode=True))
+        if readable:
+            assert publication.quote_attribution(record(), publication.load_registry(path)).endswith(", с. 39")
+        else:
+            with pytest.raises(ValueError, match=rf"^publication_registry_unreadable: {BOOK} lacks"):
+                publication.load_registry(path)
+    entries[BOOK]["printed_page_offset"] = 2
+    path.write_text(yaml.safe_dump({"sources": entries}, allow_unicode=True))
+    with pytest.raises(ValueError, match=r"^publication_registry_unreadable:"):
+        publication.load_registry(path)
+    no_folio = record(file="4-klas-ukrayinska-mova-kravtsova-2021-1", page=39)
+    assert publication.quote_attribution(no_folio).endswith(", с. 39")
+
+
 @pytest.mark.parametrize(
     "file,year,chunk,citation",
     [

@@ -85,6 +85,14 @@ from scripts.build.fresh.manifest import (
     write_manifest_error,
 )
 from scripts.build.fresh.path_guard import canary_state_dir, checked_existing_path, public_diagnostic
+from scripts.build.fresh.record_choices import (
+    CHOICE_ACTIVITIES,
+    OPTIONAL_CHOICE_ACTIVITIES,
+    ChoiceError,
+    ChoiceRecords,
+    resolve_draft_choice,
+    source_kind,
+)
 from scripts.build.fresh.regeneration import (
     invalidate_lesson_resolution,
     load_ledger,
@@ -210,7 +218,7 @@ def check_3_structure(draft: dict[str, Any], lesson: dict[str, Any]) -> dict[str
         if plan_acts[activity["id"]]["type"] != "quiz":
             continue
         for index, item in enumerate(activity.get("items") or []):
-            if item.get("kind") == "listening" and (
+            if item.get("kind") == "listening" and "options_from" not in item and (
                 (item.get("host") or {}).get("kind") != "video"
                 or not _host_eligible(item.get("host"), draft, lesson, activity["id"])
             ):
@@ -685,6 +693,19 @@ def _host_eligible(host: Any, draft: dict[str, Any], lesson: dict[str, Any], act
     return False
 
 
+def _teach_content_visible(draft: dict, activity_id: str, host: str, fact: str) -> bool:
+    for step in draft.get("steps") or []:
+        for block in step.get("blocks") or []:
+            if block.get("kind") == "activity" and block.get("ref") == activity_id:
+                return False
+            if (
+                step["id"] == host and block.get("kind") in {"prose", "tip"}
+                and fact in (block.get("text") or "")
+            ):
+                return True
+    return False
+
+
 def check_7_a1_choices(
     draft: dict[str, Any],
     lesson: dict[str, Any],
@@ -718,6 +739,8 @@ def check_7_a1_choices(
                 allowlist=allowlist,
             )
     by_id = {record["id"]: record for record in words.get("words") or []}
+    plans = {act["id"]: act for act in lesson.get("activities") or []}
+    choice_records = None
     receipt_doc = receipts.read_requirement_receipts(
         receipts.requirement_receipt_path(state_dir, lesson_n), sources=sources
     )
@@ -737,8 +760,7 @@ def check_7_a1_choices(
         typ = activity.get("type") or next(
             (act["type"] for act in lesson.get("activities") or [] if act["id"] == aid), None
         )
-        rule = _A1_CHECK_7_RULES.get(typ)
-        if rule is None:
+        if not isinstance(typ, str) or (rule := _A1_CHECK_7_RULES.get(typ)) is None:
             return failure(
                 7, "choice_activity_type_invalid", "writer", code="choice_activity_type_invalid", activity=aid
             )
@@ -769,8 +791,48 @@ def check_7_a1_choices(
                             return bad("group_entry_ambiguous_without_receipt", aid, index)
         if rule == "groups":
             continue
-        for index, item in enumerate(activity.get("items") or []):
+        declarations = plans.get(aid, {}).get("item_kinds")
+        items = activity.get("items") or []
+        if typ in OPTIONAL_CHOICE_ACTIVITIES:
+            choice_items = [item for item in items if "options" in item or "options_from" in item]
+        else:
+            choice_items = items
+        if typ in CHOICE_ACTIVITIES and declarations is not None and len(declarations) != len(choice_items):
+            return bad("choice_declaration_count_mismatch", aid, 0)
+        for index, item in enumerate(choice_items):
             kind = item.get("kind")
+            declaration = declarations[index] if declarations is not None else {}
+            source = item.get("options_from")
+            planned_source = declaration.get("options_from")
+            if source is not None or (
+                planned_source is not None and source_kind(typ, planned_source) == declaration["kind"]
+            ):
+                if not declaration:
+                    return bad("choice_declaration_missing", aid, index)
+                if choice_records is None:
+                    choice_records = ChoiceRecords(lesson, pack or {}, words)
+                try:
+                    choice = resolve_draft_choice(typ, item, declaration, choice_records)
+                except ChoiceError as binding_error:
+                    return bad(str(binding_error), aid, index)
+                if choice.host and choice.host["kind"] == "video" and not _host_eligible(choice.host, draft, lesson, aid):
+                    return bad("listening_host_ineligible", aid, index)
+                if choice.fact and choice.host and not _teach_content_visible(draft, aid, choice.host["ref"], choice.fact):
+                    return bad("teach_content_not_visible", aid, index)
+                continue
+            if declaration and (
+                kind != declaration["kind"]
+                or any(item.get(field) != declaration[field] for field in ("host", "mode") if field in declaration)
+                or (
+                    "target_record" in declaration and kind != "form"
+                    and item.get("target_record") != declaration["target_record"]
+                )
+            ):
+                return bad("choice_declaration_mismatch", aid, index)
+            if declaration and kind == "form" and any(
+                record != declaration["target_record"] for record in option_record_bindings(item, typ)
+            ):
+                return bad("choice_declaration_mismatch", aid, index)
             if kind is None:
                 continue
             options = [True, False] if rule == "boolean" else item.get(rule)
@@ -1099,6 +1161,8 @@ def check_4_activities(
         # than by the per-object answer-key and choice rules.
         items = [] if typ == "order" else activity.get("items") or []
         for idx, item in enumerate(items):
+            if mod_level == "a1" and "options_from" in item:
+                continue  # Assembly and check 7 derive the key from the plan.
             if typ == "fill-in" and item.get("mode") == "form-choice":
                 record = records.get(item.get("record"))
                 forms = _forms(record) if record else {}

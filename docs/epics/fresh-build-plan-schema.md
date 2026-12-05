@@ -409,6 +409,31 @@ the analysis that matches the key. Match-up names `left_role` and
 record, and each pair has a `why`. These are draft item fields, while the plan states the
 activity type, focus, placement, model, and evidence it will need.
 
+The owner approved activity contract revision 2 for #8397 on 2026-12-05 at 15:01 UTC.
+Each scored A1 choice in a new Contract 1 submission has an entry in the activity's
+`item_kinds`, in the intended draft order. Each entry names `kind` and `options_from`.
+Quiz, fill-in, true-false, image-to-letter and odd-one-out require a nonempty list.
+Error-correction and translate declare their choice items or use an empty list for production-only practice.
+
+| Source | Plan bindings |
+| --- | --- |
+| `clips` | `target_record` and ordered `option_records` from the lesson's modeled `V-` records. The engine plays whole same-origin clips. |
+| `glosses` | Video `host`, target `W-` record and ordered `W-` option records with English glosses |
+| `images` | Video `host`, target `W-` record and ordered `I-` option records with `depicts` bindings |
+| `letters` | A word or single-letter video model as the target and letters from the lesson inventory as option records. Image-to-letter also names an image `cue_record` depicting the target word. |
+| `diagrams` | A cited `T-` source as `cue_record`, a target word and ordered diagram image records with `depicts` bindings. Optional video host. |
+| `beats`, `syllable-numbers`, `syllable-counts` | A target `W-` record and optional `form_tags` and video host. The engine computes the choices from the store form. |
+| `teach-options` | A `{kind: teach, ref: sN}` host and the id of its `content_checks` entry. Each entry carries `id`, English `fact`, English `options` and zero-based `correct`. |
+| `forms`, `words`, `letters` for printed listening | The cited target and required word-option records. Printed choices stay within the activity's Cyrillic option pool. |
+| `orthography_lists` | `mode: orthography`, a word target and the sourced closed option list |
+| `text`, `boolean` | An eligible dialogue or publishable quote host. True-false uses `boolean`. |
+
+Provisional `plan-validate` rejects missing or unrepresentable declarations before
+Contract 1, with the lesson, activity, item and reason. The pinned report includes
+one `a1_choice_checked` row per admitted declaration. Strict validation of a plan
+already promoted under the previous revision reports its undeclared activities
+as `a1_choice_undeclared` in `not_checked`.
+
 ### 2c. A1 practical recap contract (#10105)
 
 A recap/checkpoint lesson, or an embedded closing recap, has a `task` on its last

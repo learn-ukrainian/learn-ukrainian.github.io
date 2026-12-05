@@ -29,6 +29,8 @@ from jsonschema.exceptions import best_match
 from referencing import Registry, Resource
 
 from scripts.build.fresh.gen_draft_schemas import (
+    A1_RECORD_CHOICE_ITEM,
+    A1_RECORD_CHOICE_TYPES,
     LEVELS,
     META_KEYS,
     SCHEMAS_DIR,
@@ -103,9 +105,10 @@ FRESH_CONSTRAINTS_META: dict = {
         "orthography_lists",
         "b2_true_false_cap",
         "by_type",
+        "plan_option_sources",
     ],
     "properties": {
-        "version": {"const": 1},
+        "version": {"const": 2},
         "blank_marker": {"type": "string", "minLength": 1},
         "record_pattern": {"const": "^W-[0-9]*[1-9][0-9]*$"},
         "answer_tags_min_length": {"const": 1},
@@ -136,6 +139,10 @@ FRESH_CONSTRAINTS_META: dict = {
             },
         },
         "by_type": {"type": "object", "minProperties": 1},
+        "plan_option_sources": {
+            "type": "object",
+            "additionalProperties": {"type": "array", "items": {"type": "string"}},
+        },
     },
 }
 
@@ -413,6 +420,15 @@ def _activity_fresh_constraint_errors(
                 # Item shape belongs to the level activity schema. Some families
                 # (order, for example) admit strings; these rules constrain objects.
                 # Malformed strings/objects still fail activity_items_per_type.
+                continue
+            if level == "a1" and "options_from" in item:
+                declared_kind = rule.get("record_option_sources", {}).get(item["options_from"])
+                if declared_kind is None or item["kind"] != declared_kind:
+                    errors.append(DraftError(
+                        "activity_fresh_constraints",
+                        item_path + "/options_from",
+                        f"{key}: choice_source_not_admitted ({item['kind']}/{item['options_from']})",
+                    ))
                 continue
             _required_item_fields(errors, key, item, item_path, rule)
             _alias_conflicts(errors, key, item, item_path)
@@ -843,7 +859,14 @@ def _activity_type_errors(
             )
             continue
         payload = {k: v for k, v in activity.items() if k not in ("id", "instruction")}
-        checker = Draft7Validator(activity_payload_schema(definitions[type_name]), registry=registry)
+        schema = activity_payload_schema(definitions[type_name])
+        if level == "a1" and type_name in A1_RECORD_CHOICE_TYPES:
+            items = schema["properties"]["items"]
+            schema["properties"]["items"] = {
+                **items,
+                "items": {"anyOf": [items["items"], A1_RECORD_CHOICE_ITEM]},
+            }
+        checker = Draft7Validator(schema, registry=registry)
         for error in sorted(checker.iter_errors(payload), key=lambda e: [str(p) for p in e.absolute_path]):
             chosen = best_match([error]) or error
             errors.append(

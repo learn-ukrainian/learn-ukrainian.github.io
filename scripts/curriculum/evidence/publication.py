@@ -35,6 +35,9 @@ EXCERPT_FIELD = "excerpts"
 EXCERPT_ADMISSION = "registry_admitted"
 EXCERPT_KINDS = frozenset({"example_sentence", "gloss"})
 EXCERPT_ATTRIBUTION = "resource-credit"
+# A textbook's explicit printed-page mapping: an offset, a spread width, or the no-folio marker.
+NO_FOLIO = "printed_folio"
+PAGE_MAPPING_FIELDS = ("printed_page_offset", "printed_pages_per_pdf_page", NO_FOLIO)
 # Tracked Atlas site data that already prints source sentences: (path, row list key, text key, provenance key).
 SITE_DATA = (
     ("site/src/data/lexicon-sentence-inventory.json", "rows", "sentence", "provenance"),
@@ -109,6 +112,13 @@ def _parse_registry(path: Path, fingerprint: tuple[int, int, int]) -> dict[str, 
     entries = document.get("sources") if isinstance(document, dict) else None
     if not isinstance(entries, dict) or any(not isinstance(entry, dict) for entry in entries.values()):
         raise ValueError(f"{codes.PUBLICATION_REGISTRY_UNREADABLE}: invalid sources mapping")
+    for key, entry in entries.items():
+        # A citable book without its own mapping would print the PDF index as a guessed page.
+        mapping = {field for field in PAGE_MAPPING_FIELDS if field in entry}
+        if "title_provenance" in entry and (
+            not mapping or (NO_FOLIO in mapping and (mapping != {NO_FOLIO} or entry[NO_FOLIO] != "absent"))
+        ):
+            raise ValueError(f"{codes.PUBLICATION_REGISTRY_UNREADABLE}: {key} lacks one printed page mapping")
     return entries
 
 
@@ -128,6 +138,8 @@ def source_attribution(record: dict, registry: dict | None = None, *, repo_root:
     Metadata is registry-owned. This formats a citation, never grants quote rights.
     Grade ranges keep two positive integer endpoints rather than a string grade.
     The pack's page is a PDF page index. A two-page spread cites both printed pages.
+    The registry file is refused when a cited book lacks an explicit page mapping;
+    ``printed_folio: absent`` declares a book with no verifiable folio, cited at its PDF index.
     """
     _owned_entry(record, repo_root=repo_root)
     entries = load_registry(repo_root=repo_root) if registry is None else registry

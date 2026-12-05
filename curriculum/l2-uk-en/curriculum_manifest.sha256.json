@@ -5706,7 +5706,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_decisions.yaml",
-      "sha256": "1e30c42f0f81b0118731a88cdf3b24d6356a5bdb9085f927322b5d3b481c0b18"
+      "sha256": "fdfd9189c0f564fe14cbb4bb9cb36224378d8df03e33f2ec12a04bfbf3fa496b"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml",
@@ -5798,7 +5798,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a2/_decisions.yaml",
-      "sha256": "ec9bdfb34c3483f29121fad161c1e4b7b46393331c4f70b5e3a7888f31e24abf"
+      "sha256": "30b4e3c6c432bda96f06646c032f1e627f47de4fb005b543d34a33122c0d8524"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/b1/_arc.yaml",
@@ -5806,7 +5806,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/b1/_decisions.yaml",
-      "sha256": "92a5b4f3e31e1a80e298359b71f31292823b3c7d1411778050faf716aa53800f"
+      "sha256": "d10b25b213f92f24d896d6eb520cd862ec11cf39bf0629fa3c61c59242e7fd44"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/b2/_arc.yaml",
@@ -5814,7 +5814,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/b2/_decisions.yaml",
-      "sha256": "40654d7052b69417b92785a33ee6d3b17a98d44506d13ef8412879b445c36177"
+      "sha256": "b5eb25b277232a32e6dc4cb790154fff6ea5f385314e1144ea49a0c36dbc04e0"
     },
     {
       "path": "curriculum/l2-uk-en/module-mapping.json",
