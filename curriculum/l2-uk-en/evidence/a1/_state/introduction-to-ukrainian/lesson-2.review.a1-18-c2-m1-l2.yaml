@@ -1,0 +1,67 @@
+review_schema: 1
+taxonomy: 1
+kind: lesson
+attempt:
+  review_id: "a1-18-c2-m1-l2"
+  attempt_id: "a1-18-c2-m1-l2"
+  manifest_sha256: "ffc2b38e26514594e68d31c04c84d863003521f38792c0c04eea868603344307"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "1667fe2f22b3e6411b18fb46273f45e7ba3528a9d0b9334629f86b20c8de3bf9"
+checks:
+  job: clean
+  # The worked 10 + 5 minute routine models how to pair actions with goals and fit them into a study period.
+  # T-005 grounds the sound and letter distinction (search_text, 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-9fc37b83e0239629cc37).
+  language: clean
+  # Russianism pass used check_russian_shadow for вкладку (rr-2c2d12e9796905e01b4d), search_heritage for вкладка (Голоскевич, rr-28a28f93910aacd7f9af), and both Антоненко-Давидович searches (search_style_guide rr-789538f2e7fd85182c11, search_text rr-330544d6fcf42fbc876c).
+  # Surzhyk pass used inspect_words, VESUM entries 400774, 363533, 67221, 334270 and 61900 (rr-113dc7409b8d877ec85c), and search_ua_gec_errors for вкладка (rr-195ce28ecfe0abe08bfa).
+  # Calque pass used search_text for digital вкладка (7-klas-informatyka-bondarenko-2024_s0031, rr-37e00037a290f65541a7) and search_ua_gec_errors for вкладку (rr-fe2b089bb2521daecfed).
+  # Paronym pass used inspect_words for the context-matching урок and вкладку analyses (entries 400774 and 61900, rr-113dc7409b8d877ec85c) and query_sum20 for вкладка, sense 5 (mirror, rr-de2763f2c15071d8f718).
+  # verify_words attests the label forms (rr-66308d6650c15349d407). query_pravopys §62 lists див. for дивись (rr-37836dc19a6f8906d997).
+  learner_fit: clean
+  # Lesson 1's course preview supplies goal choices. The learner writes or says the plan in English.
+  # query_cefr_level for урок returns "урок (A1, іменник)" (PULS entry 507, rr-d9fcc61491f2ece90a1c). The PULS miss for вкладка (rr-18e13d13234d6a5d6ebb) leaves its level unassigned.
+  activity: clean
+  # All six pairs have a unique match within their set. The closing task requires two observable actions, reasons and a feasible study time.
+  evidence_use: [F-2]
+  english: clean
+  # The narration and matching instructions are in English. Ukrainian navigation and bibliographic labels stand on their own.
+  fact: clean
+  # The source imprint confirms the 2022 publication year (search_text, 5-klas-ukrmova-zabolotnyi-2023_s0003, rr-eb538b5fa61834ee7f51).
+  plan_defect: [F-1]
+findings:
+  - id: F-1
+    status: active
+    locations:
+      - tab: urok
+        quote: "Use the question from X-001 to consider where knowing the alphabet would help in your situation."
+    dimension: plan_defect
+    severity: MAJOR
+    claim: >-
+      The approved s2 instruction directs learners to a question through the internal
+      record ID X-001. The page gives general guidance about the alphabet and leaves
+      learners without the question or a usable link for this required part of the closing
+      task. search_text locates the question in exercise 196 of
+      5-klas-ukrmova-zabolotnyi-2023_s0062.
+    evidence:
+      receipt: "rr-9fc37b83e0239629cc37"
+    expected: "для чого потрібно знати алфавіт"
+    could_be_a_gate: "yes — detect unresolved record identifiers in learner-facing recap instructions"
+  - id: F-2
+    status: active
+    locations:
+      - tab: resursy
+        quote: "Заболотний, «Українська мова», 5 клас, 2022, с. 86"
+    dimension: evidence_use
+    severity: MINOR
+    claim: >-
+      The T-005 resource line directs print readers to the wrong page for the sounds and
+      letters passage. search_text labels the corpus section Сторінка 86 for
+      5-klas-ukrmova-zabolotnyi-2023_s0062. The textbook transcription ends with
+      the printed page number 83.
+    evidence:
+      receipt: "rr-9fc37b83e0239629cc37"
+    expected: "Назвіть ці букви.\n83"

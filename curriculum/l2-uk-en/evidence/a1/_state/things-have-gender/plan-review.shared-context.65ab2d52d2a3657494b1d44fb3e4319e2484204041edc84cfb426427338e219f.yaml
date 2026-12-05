@@ -1,0 +1,1552 @@
+arc_neighbours: "- est_lessons: 2\n  inventory_text: null\n  job: Complete an integrated first-contact task with previously\
+  \ introduced language\n  phase: A1.1\n  position: 7\n  skills:\n  - Li\n  - S\n  - R\n  - W\n  skills_text: Li, S, R, W\n\
+  \  slug: checkpoint-first-contact\n  standard_line_refs: []\n- est_lessons: 3\n  inventory_text: null\n  job: Identify familiar\
+  \ belongings using noun gender and the complete singular possessive set, including наш, ваш, їхній\n  phase: A1.2\n  position:\
+  \ 8\n  skills:\n  - Li\n  - S\n  - R\n  skills_text: Li, S, R (`:661-662`)\n  slug: things-have-gender\n  standard_line_refs:\n\
+  \  - - 661\n    - 662\n- est_lessons: 3\n  inventory_text: null\n  job: Describe and identify familiar objects using nominative\
+  \ adjective agreement\n  phase: A1.2\n  position: 9\n  skills:\n  - Li\n  - S\n  - R\n  - W\n  skills_text: Li, S, R, W\
+  \ (describe a familiar object with 1-2 features; `:358-360`)\n  slug: what-is-it-like\n  standard_line_refs:\n  - - 358\n\
+  \    - 360\n"
+arc_table: '| Item | Status at A1 | Where (position) | Standard |
+
+  | --- | --- | --- | --- |
+
+  | Gender of nouns; adjective agreement (hard and soft group), nominative | system | 8–10 | §4.2.1 `:603-650` |
+
+  | Adjective agreement in the **accusative** and **locative** (hard and soft group) | system | early direct object 15–16;
+  accusative 29–31, 37, 40; locative 38–40 | `:633-650`, examples `:680`, `:691` |
+
+  | Personal pronouns 1st / 2nd person, accusative forms (мене, тебе, нас, вас) | system | 40 (first met in the chunk `мене
+  звати` at 3) | `:656-657` |
+
+  | Personal pronouns 1st / 2nd person, dative forms (мені, тобі, нам, вам) | **forms taught as pronoun forms inside their
+  constructions** (`мені подобається`, `мені … років`, and the "I need" chunk); no noun dative | 11, 15, 43, 54 | `:656-657`;
+  noun dative stays A2 (mapping `:97-102`) |
+
+  | Possessive gender forms мій, моя, моє; твій, твоя, твоє; наш, наша, наше; ваш, ваша, ваше; їхній, їхня, їхнє; demonstratives
+  | system | possessives 8 (chunks at 4); demonstratives 12; plurals 13 | `:659-667` |
+
+  | Nominative plural: nouns with vowel alternation рік – роки, ніж – ножі, палець – пальці, будинок – будинки, річ – речі;
+  agreeing adjectives; мої, твої, наші, ваші, їхні, ті, ці | system | 13 | `:606-609`, `:636-638`, `:666-667` |
+
+  | Present tense: читати, працювати, іти, їхати at 16; сидіти, дивитися at 17; могти at 18; modal + infinitive and reflexive
+  routines | system | 15–20; named paradigms 16–18 | `:704-709` |
+
+  | Questions (question words, чи, intonation), negation | system | 19 | `:729-739` |
+
+  | Ordinal gender forms перший, перша, перше; другий, друга, друге; третій, третя, третє (time, dates) | system; oblique
+  date forms remain chunks | 22; dates recycled 23 | `:652-654`, `:664-665` |
+
+  | Cardinal numerals | systematic cardinals at 22 (0–1000); earlier modules keep fixed chunks only (prices, age, phone numbers);
+  no numeral + noun agreement system | 22 (chunks at 11, 39) | cardinals with nouns are A2 `:1271-1272` |
+
+  | Locative: place | system | 38–40 | `:690-695` |
+
+  | Accusative: direction, destination, inanimate and animate objects | system | 15–16 (early direct object), 29–31 (direction,
+  destination), 37 (inanimate food/drink direct object), 40 (animate object) | `:678-688` |
+
+  | `про` + accusative with думати, мріяти | system (small) | 40, recycled 51 | `:687-688` |
+
+  | Locative with months; accusative with days of the week | chunk at 23, recognised as system after 29–31 (accusative) and
+  38–40 (locative) | 23 | `:678-695` |
+
+  | Clock time `о / об` + locative ordinal | chunk at 22, recognised as system after 38–40 | 22 | inside the Standard''s A1
+  (time with у / в `:693`, ordinals `:652-654`); ULP systematises it at S2 L67 |
+
+  | `грати у` + sport, `грати на` + instrument | chunk (vocabulary-level, no case taught) | 26 | ULP lesson to be cited by
+  the module''s evidence pack; if none is found the chunk stays lexical only |
+
+  | Date formulas (ordinal + month, both in the genitive) | **chunk only** | 23, 46 | genitive is A2; ULP meets "of"-genitive
+  in dates at S1 L15 and teaches dates at S2 L68 |
+
+  | Vocative | system | 42 | `:697-699` |
+
+  | Imperative, 2nd person singular and plural | system | 43 (first met as chunks at 33) | `:721-725` |
+
+  | Coordination і (й) / а / але; cause бо / тому що | system | 44 | `:741-747` |
+
+  | Clauses with що, де / куди / звідки, коли | met unexplained in texts from early on (ULP S1 L5 / L17 / L20); **system at
+  45** | 45 | beyond the Standard''s A1 minimum (A2 `:1408-1411`, коли B1 `:2406`); taught here on ULP evidence (D0, D6) |
+
+  | Past tense, including reflexive сміявся, сміялася, сміялося, сміялися and був, була, було, були | system | 48; recycle
+  49 | `:713-714` |
+
+  | Future forms of бути; compound future (буду + infinitive) | system | 50–51 | `:710-711`, `:715-717` — the Standard''s
+  A1 names only the compound imperfective form; the synthetic future is B1 (`:2287-2289`) and ULP S3 L98 |
+
+  | A few perfective futures: зможу, скажете, прочитають | chunk; no full aspect system | 51; recycle 52 | `:718-719` |
+
+  | Genitive (`у мене є`, `з України`, `без …`, quantities) | **chunk only** | 4, 34, 36, 39 | first systematic at A2; ULP
+  uses it as a chunk from S1 L6 (`у мене є`) and L15, system at S2 L46–49 |
+
+  | Dative (`мені подобається`, `мені … років`, the "I need" chunk) | **chunk only** | 11, 15, 54 | noun dative is A2 (mapping
+  `:97-102`); ULP S1 L14 (`подобається` + dative pronouns), system at S2 L51–53 |
+
+  | Instrumental (`автобусом`, `з молоком`, `вітаю з …`) | **chunk only** | 32, 36, 46 | noun instrumental is A2; ULP S1 L21
+  (`українською`), system at S2 L61–62 |
+
+  | Verb aspect | **first awareness only**, tied to the perfective futures and past narration — ULP introduces the imperfective
+  / perfective idea at S1 L34 | 49–52 | system is A2 |
+
+  | Comparison of adjectives; 3rd-person imperative; oblique forms of він / вона / воно / вони; genitive, dative, instrumental
+  of nouns as systems | **not in A1** — ULP itself systematises these in Season 2 lessons 46–62, which map to our A2 | — |
+  A2 |
+
+  '
+decisions: "level: a1\nschema: 1\nsources:\n- accepted: '2026-09-21'\n  accepted_evidence:\n    doc: docs/epics/fresh-build-build-program.md\n\
+  \    line: '| Arcs A1, A2, B1, B2 | `docs/epics/fresh-build-{a1,a2,b1,b2}-arc.md` | all four accepted by the operator 2026-09-21;\n\
+  \      only A1 has its generated `_arc.yaml` |'\n  doc: docs/epics/fresh-build-a1-arc.md\n  heading: '## 2. Decisions'\n\
+  \  section_sha256: 00fed5fff3c40c72a392710fe16d7641be380cbfb8c8179ffede60d07d12fd5d\n  text: \"## 2. Decisions\\n\\n**D1\
+  \ — Keep the 55 positions and slugs; rebuild what is inside them.** The v1 sequence was built\\n\\\n    from the Standard\
+  \ and, read module by module, stays inside its A1 ceiling: genitive, dative and\\ninstrumental appear only\\\n    \\ as\
+  \ marked chunks (`у мене є`, `мені подобається`, `з/без + noun`,\\n`автобусом`, `вітаю з …`). Keeping positions means:\\\
+  \n    \\ `/a1/<slug>/` parallels `/a1-v1/<slug>/`; the\\nimmersion bands, which are keyed by module number (R-30), keep\
+  \ working\\\n    \\ unchanged; and review\\neffort goes into lessons, not into re-arguing order. Position 45 keeps its v1\
+  \ job and gains the\\n\\\n    home theme (D6).\\n\\n**D2 — What was actually broken, and is fixed by this arc:**\\n1. *Literacy\
+  \ scope.* Module 1's subtitle\\\n    \\ promised seven letters while its body listed all 33\\n   (`plans/a1/sounds-letters-and-hello.yaml:17`\
+  \ vs `:141-205`).\\\n    \\ With lessons there is no reason to\\n   cram: §4 gives an honest inventory per module and lesson.\\\
+  n2. *The historical\\\n    \\ level plan contradicted the Standard.* `curriculum/l2-uk-en/plans/a1.yaml:34-40`\\n   claimed\
+  \ genitive \\\"basic\\\" and\\\n    \\ cardinals 1–1000 as grammar scope;\\n   `STATE-STANDARD-COMPLIANCE-ANALYSIS.md:23`\
+  \ claimed five cases. The level plan\\\n    \\ was retired on\\n   2026-09-30 in #9252 item 2; its last commit is `fc241af5ff`\
+  \ in Git history. Both claims are\\n   replaced\\\n    \\ by §3 of this arc.\\n3. *No lesson grain.* Every module was one\
+  \ 1,200-word block. §5 estimates lessons per module.\\n\\\n    4. *Skills the Standard requires were thin:* writing (forms,\
+  \ postcard, SMS), listening, real-world\\n   reading. §5 assigns\\\n    \\ them as lesson duties, not as extra modules.\\\
+  n5. *Unsourced teaching points.* \\\"Open / closed syllable\\\" is taught in\\\n    \\ v1 Module 1 but has no hit in\\n\
+  \   the grade 1–5 textbooks in the corpus. It is dropped unless the evidence pack finds\\\n    \\ a source.\\n\\n**D3 —\
+  \ Chunk first, system later (ULP), bounded by the Standard.** A construction may be used as a\\nmemorised\\\n    \\ chunk\
+  \ before its grammar is taught, if and only if the plan marks it `chunk` and the\\nlesson does not analyse it. §3\\\n  \
+  \  \\ is the single table of what is a system and what is a chunk at A1.\\n\\n**D4 — Every module ends with a recap lesson\
+  \ in\\\n    \\ the ULP review shape** (R-03): a short\\nfirst-person story side by side in Ukrainian and English, Ukrainian-only\
+  \ questions\\\n    \\ about it, one\\nproduction task. Checkpoint modules are made of such lessons plus a self-check and\
+  \ introduce\\nnothing\\\n    \\ new.\\n\\n**D0 — The Standard is the minimum; ULP is the schedule (operator, 2026-09-21).**\
+  \ Everything the\\nStandard lists\\\n    \\ for A1 must be owned by a position. Teaching something *earlier* than the Standard\\\
+  nplaces it is allowed when Anna Ohoiko's\\\n    \\ ULP does so at the matching point of its course, and the\\narc records\
+  \ the ULP evidence next to it. The level→season\\\n    \\ map is\\n`docs/best-practices/ulp-presentation-pattern.md:256-268`:\
+  \ positions 1–40 ≈ ULP Season 1,\\npositions 41–55 ≈\\\n    \\ the Season 2 transition. \\\"Earlier than the Standard\\\"\
+  \ without ULP evidence is\\nstill not done.\\n\\n**D6 — Position 45\\\n    \\ keeps its v1 job and gains the home theme.**\
+  \ r2 of this arc removed the\\n`що / де / коли` clauses from A1 because the\\\n    \\ Standard first lists them at A2 (`:1408-1411`)\
+  \ and B1\\n(`:2406`). Under D0 that was the wrong test. Measured in the\\\n    \\ ULP lesson notes (`data/sources.db`,\\\
+  n`ulp-1-00…`, `ulp-2-00…`): Season 1 already uses these clauses in running text,\\\n    \\ unexplained —\\n`, що` from lesson\
+  \ 5, `, де` from lesson 17, `, коли` from lesson 20 — and Season 2 uses `, що` 82\\n\\\n    times from lesson 41 on. Position\
+  \ 45 sits in the Season 2 band, so first complex sentences belong\\nthere. ULP's lesson\\\n    \\ 45 is the review story\
+  \ «Мій дім»; position 45 therefore carries the Standard\\ntheme **Дім, помешкання** (`:489-493`),\\\n    \\ which had no\
+  \ owner, as the content its clauses talk about.\\nThe slug `when-and-where` and the position number stay.\\n\\\n    \\n**D5\
+  \ — A pronunciation strand runs through the whole level**, not only the first four modules:\\na short trainer inside\\\n\
+  \    \\ a lesson roughly every sixth module (и; soft consonants; р; intonation;\\n`-шся` / `-ться`; unstressed е / и), using\\\
+  \n    \\ the ULP trainer videos that are in the corpus.\\n\\n\"\n- accepted: '2026-09-21'\n  accepted_evidence:\n    doc:\
+  \ docs/epics/fresh-build-a1-arc.md\n    line: '## 6. Decisions on the six open questions (operator accepted the driver''s\
+  \ proposals, 2026-09-21; the reviewer\n      independently recommended the same on 2–6)'\n  doc: docs/epics/fresh-build-a1-arc.md\n\
+  \  heading: '## 6. Decisions on the six open questions (operator accepted the driver''s proposals, 2026-09-21; the reviewer\n\
+  \    independently recommended the same on 2–6)'\n  section_sha256: dcb7c50f6fce61ff44312d31a5c8c38484c9618dc0bda1eaada15a23bd3c7d67\n\
+  \  text: \"## 6. Decisions on the six open questions (operator accepted the driver's proposals, 2026-09-21; the reviewer\
+  \ independently\\\n    \\ recommended the same on 2–6)\\n\\n1. **Size:** flexible — see Sizing above. No target total.\\\
+  n2. **Past and future stay\\\n    \\ at positions 48–51** for A1; the order is reconsidered when A2 is planned.\\n3. **Locative\
+  \ before accusative:** place\\\n    \\ (29–30) → direction (31) → object (37, 40).\\n4. **Cardinal numerals are vocabulary\
+  \ only;** no numeral + noun agreement\\\n    \\ system at A1.\\n5. **Дім / помешкання** is owned by position 45 as the theme\
+  \ of its complex sentences (D6);\\n   household\\\n    \\ objects are already met at 9 and 12.\\n6. **Letter order authority\
+  \ is Захарійчук,** the primer ingested page by page.\\\n    \\ It is not reopened for\\n   A1 if another primer is ingested\
+  \ later.\\n\\n\"\n- accepted: '2026-10-08'\n  accepted_evidence:\n    doc: docs/epics/fresh-build-a1-arc.md\n    line: 'Accepted:\
+  \ 2026-10-08 (designated approval: Sol 6.1 and Opus 5.5; #10108)'\n  doc: docs/epics/fresh-build-a1-arc.md\n  heading: '##\
+  \ 8. Revision r4 (#10108)'\n  section_sha256: 68be6519acea2552fb29ffea396de48249dcd5ba59271189a5f018ce1d087976\n  text:\
+  \ '## 8. Revision r4 (#10108)\n\n\n    Accepted: 2026-10-08 (designated approval: Sol 6.1 and Opus 5.5; #10108)\n\n\n  \
+  \  Sol 6.1, the implementation author in Codex at high reasoning, confirms agreement with\n\n    Opus 5.5''s round-two design\
+  \ and the revised ten positions before implementation. Opus''s\n\n    design approval binds prompt SHA-256\n\n    `bf161c91e6a484c363b25ed7b4f44757ec34364e8fbe4e1d4e47fad2b53073a6`;\n\
+  \n    the round-two result has SHA-256\n\n    `4fd205f682149cbd3fbee4081537082f8966f777f9c76fe6aa69688e8ff1b507`.\n\n  \
+  \  This records current designated revision approval under the standing execution order,\n\n    not a direct operator review\
+  \ of this revision and not formal implementation review.\n\n    The original acceptance criteria remain unchanged.\n\n\n\
+  \    This revision supersedes D1''s slug clause, D5''s first-four-modules wording, §4,\n\n    the first ten position rows\
+  \ of §5, and §6 item 6. Historical accepted §2 and §6\n\n    remain verbatim, with their original acceptance dates; those\
+  \ dates do not accept\n\n    this revision. The 55-position arc and 162 estimated lessons remain. Positions\n\n    11–55\
+  \ retain their semantic identities; position 55''s `all` now includes speaking.\n\n\n    Three promoted plans are explicitly\
+  \ retired by their exact bytes in `_retired.yaml`:\n\n    `sounds-letters-and-hello` (old position 1), `reading-ukrainian`\
+  \ (2), and\n\n    `special-signs` (3). Their scopes, state folders, receipts and evidence packs remain\n\n    unchanged.\
+  \ Only matching bytes are retired; a replacement is an ordinary plan\n\n    requiring all normal gates and fresh review.\
+  \ The old `special-signs` (3) and\n\n    `stress-and-melody` (4) routes become generated retired notices, outside arc order.\n\
+  \n    No lesson prose or replacement plan is authorized by this revision.\n\n\n    Listening and speaking begin at position\
+  \ 2, with stress and intonation. Hard/soft\n\n    contrast belongs to 3; the apostrophe to 4; дж and дз, alphabet order,\
+  \ letter names,\n\n    capital/small letters and recognising handwritten letters to 5. Line breaking\n\n    (`:588`) remains\
+  \ owned by the writing strand at position 20, outside the tables.\n\n    Prosody and useful exchanges recycle through 6–10.\
+  \ Printed words follow the\n\n    introduction of their constituent letters; supported oral chunks may precede decoding.\n\
+  \n\n    Sources verification for this revision: VESUM `verify_words` attested 28/28 forms\n\n    from the preparation inventory\
+  \ plus дзвоник and дзеркало. This verifies morphology,\n\n    not unrestricted A1 vocabulary admission. Правопис 2019 §7\
+  \ grounds the apostrophe.\n\n    Stress is left to the source-backed deterministic annotator. Private pedagogy remains\n\
+  \n    grounding-only. State Standard 2024 evaluation is independent driver evidence.\n\n\n    Position 1 declares the `a1-orientation`\
+  \ band through the existing `band_key`\n\n    mechanism supplied by #10105. Ordinary positions carry no declared band key\
+  \ and\n\n    retain vocabulary-count selection. Final integration follows #10105 and #10103;\n\n    this revision changes\
+  \ no band configuration or core-word store. Grammar locators\n\n    G-a1-001 to G-a1-011 receive append-only supersession\
+  \ at the first replacement plan,\n\n    owned by curriculum-upgrade; no blind refresh is authorized here.\n\n\n    '\n-\
+  \ accepted: '2026-10-08'\n  accepted_evidence:\n    doc: docs/epics/fresh-build-a1-arc.md\n    line: 'Accepted: 2026-10-08\
+  \ (designated approval: Sol 6.1 and Opus 5.5; #10105)'\n  doc: docs/epics/fresh-build-a1-arc.md\n  heading: '## 9. Revision\
+  \ r3.1: A1 practical recap (#10105)'\n  section_sha256: aff360b85ef72a42ab69d7f71f6491b7cb47935d4d25c15d9d8b657117ce0d86\n\
+  \  text: '## 9. Revision r3.1: A1 practical recap (#10105)\n\n\n    Accepted: 2026-10-08 (designated approval: Sol 6.1 and\
+  \ Opus 5.5; #10105)\n\n\n    Historical section 2 remains verbatim; its acceptance date does not accept this revision.\n\
+  \n    The following replaces D4 for current A1 builds.\n\n\n    **D4 — A1 closes with a practical recap using taught inventory**\
+  \ (R-03, #10105).\n\n    Every recap/checkpoint lesson and embedded closing recap declares an approved plan-step\n\n   \
+  \ `task`: action, English context/instruction, response mode, observable English criteria,\n\n    permitted learner print,\
+  \ and the step''s existing uses/evidence. A story is optional support,\n\n    not a required first-person story → Ukrainian-only\
+  \ questions → production sequence.\n\n    Early A1 is data-defined by `activity_instruction: [en]` in `immersion_table.yaml`;\n\
+  \n    its closure is practical application rather than comprehension questions or copying alone.\n\n    Inventory is available\
+  \ before the recap step; earlier teaching in that lesson counts.\n\n    Recaps introduce nothing. Explicit `a1-orientation`\
+  \ has an English practical orientation\n\n    recap, no Ukrainian production requirement and no new core words. Scripts\
+  \ check structure;\n\n    qualified independent review judges usefulness, Ukrainian processing and decisions.\n\n    Old\
+  \ A1 plans fail `a1_recap_migration_required`; #10108 owns disposition, without rewriting here.\n\n\n    The tracked position-1\
+  \ declaration of `a1-orientation` is supplied by the #10108 revision in §8.\n\n    '\n- accepted: '2026-10-09'\n  accepted_evidence:\n\
+  \    doc: docs/epics/fresh-build-a1-arc.md\n    line: 'Accepted: 2026-10-09 (designated approval: Sol 6.1 and Opus 5.5;\
+  \ #10108)'\n  doc: docs/epics/fresh-build-a1-arc.md\n  heading: '## 10. Revision r4.1: Staged phonetic facets (#10108)'\n\
+  \  section_sha256: 5e3e01c2a07a36eaf3e9d187522e236ba94706a2dbe2a2310e774fd358f634eb\n  text: '## 10. Revision r4.1: Staged\
+  \ phonetic facets (#10108)\n\n\n    Accepted: 2026-10-09 (designated approval: Sol 6.1 and Opus 5.5; #10108)\n\n\n    Opus\
+  \ 5.5 in native Claude Code authored the staged phonetic-facet adjustment in report\n\n    `adjudge10108-two-facets-r7.result`\
+  \ (SHA-256\n\n    `a37b5cebc6641d0b4651639bd4470e07d60066ce434a1a4c3a2be4aff210f014`).\n\n    Sol 6.1 in native Codex designated-approved\
+  \ it 2/2 in report\n\n    `adjudge10108-staged-facets-r8.result` (SHA-256\n\n    `741f8082470f872592d63a57cf620b2815c0fad5cda8125740c1bc546a02acaa`)\n\
+  \n    on 2026-10-09, bound to commit `4bb985d44c685d207dd05b94b074732d803e4051`.\n\n    This records current designated\
+  \ revision approval under the standing execution order,\n\n    not a direct operator review of this revision and not formal\
+  \ implementation review.\n\n    The original acceptance criteria remain unchanged.\n\n\n    This revision explicitly assigns\
+  \ the two approved phonetic facets across positions 3–5:\n\n    position 3 explicitly owns hardness before [е] and introduces\
+  \ voiced/voiceless\n\n    base-pair families д–т, з–с, г–х; position 4 continues with б–п; position 5 completes\n\n    ґ–к,\
+  \ ж–ш, дж–ч, дз–ц alongside its existing дж/дз duty. These are base-pair families,\n\n    not an exhaustive inventory of\
+  \ individual sounds. Printed examples follow introduced letters\n\n    and within-module ordering (неділя, тема, колега\
+  \ and діло–тіло printable at 3;\n\n    голодний–холодний contains й available at 4 so never printed at 3). These are\n\n\
+  \    source-check candidates, not newly admitted learner vocabulary.\n\n\n    Official Standard printed p. 16/§4.1.4 supplies\
+  \ coverage; approved arc supplies\n\n    sequence; Sources textbook chunks support phonetics/pedagogy; VESUM morphology\
+  \ only;\n\n    PULS vocabulary classification only. Approval cites Большакова\n\n    (`2-klas-ukrmova-bolshakova-2019-1_s0062`)\
+  \ and Авраменко\n\n    (`5-klas-ukrmova-avramenko-2022_s0078`) for pairs and soft counterparts; Захарійчук\n\n    (`1-klas-bukvar-zaharijchuk-2025-1_s0014`,\
+  \ `1-klas-bukvar-zaharijchuk-2025-2_s0075`)\n\n    for early hard/soft and contextual voicing rehearsal; Голуб\n\n    (`5-klas-ukrmova-golub-2022_s0253`)\
+  \ is a contents witness, not adult-A1 sizing proof.\n\n    Historical accepted sections 2, 6, 8 and 9 remain verbatim; the\
+  \ ten jobs, 33 letters,\n\n    55 positions, 162 estimated lessons, retirement, recap, and vocabulary-selected\n\n    immersion\
+  \ remain intact.\n\n\n\n    '\n- accepted: '2026-10-30'\n  accepted_evidence:\n    doc: docs/epics/fresh-build-a1-arc.md\n\
+  \    line: Operator decision 2026-10-30\n  doc: docs/epics/fresh-build-a1-arc.md\n  heading: '## 12. Revision r6 (OHO)'\n\
+  \  section_sha256: 97a84735ec056cfeec3f1097cdf9127b8506c83834a0e260fe5565195d0e8b8a\n  text: \"## 12. Revision r6 (OHO)\\\
+  n\\nOperator decision 2026-10-30\\n\\nRevision r6 grounds the A1 arc in Anna Ohoiko's *Oho!\\\n    \\ Ukrainian Grammar\
+  \ & Workbook A1* (`owned-oho-a1-workbook`), the primary adult/teen pedagogical grammar baseline for\\\n    \\ Ukrainian\
+  \ L2. It addresses issue #10108 AC-03 by reconciling the arc with OHO's authentic vocabulary, case sequence,\\\n    \\ first-ten\
+  \ conversational prerequisites, alphabet presentation, pacing rules, and grammar scope.\\n\\n### Precedence and\\\n    \\\
+  \ Superseded Provisions\\n\\nThis revision supersedes §6 item 3 (case ordering: accusative before locative per (b) below),\\\
+  \n    \\ §11's early-letter introduction pacing cap (2–3 letters at most) per (d) and (e), §11's case-ownership rows (reassigning\\\
+  \n    \\ locative of place from 29–30 to 38–40, and accusative destination from 31 to 29–31, with animate accusative objects\\\
+  \n    \\ at 40), and any conflicting provisions in §8 and §10. Historical accepted §2 and §6 remain verbatim with their\
+  \ original\\\n    \\ acceptance dates in their respective sections; this revision explicitly overrides §6 item 3 in binding\
+  \ arc law.\\n\\n\\\n    ### Core Invariants Preserved\\n1. Arc remains 55 positions (1 orientation + 46 instructional +\
+  \ 7 checkpoints + 1 finale).\\n\\\n    2. Orientation (position 1), checkpoints (positions 7, 14, 21, 27, 35, 41, 47), and\
+  \ finale (position 55) introduce 0 new\\\n    \\ Ukrainian vocabulary items (preserving invariant D4).\\n3. The State Standard\
+  \ 2024 remains the binding floor; ULP provides\\\n    \\ schedule precedents.\\n4. Content is strictly A1; beyond-minimum\
+  \ items are acknowledged as A1+ departures or deferred\\\n    \\ to A2 / B1.\\n\\nEach of the seven subsections (a)–(g)\
+  \ below reflects the OHO baseline and incorporates the adopted decision.\\n\\\n    \\n### (a) Vocabulary ledger\\n\\n- **OHO\
+  \ evidence:** `owned-oho-a1-workbook` chunks `p0200`–`p0216` (printed pages 200–216,\\\n    \\ *«Словничок / Vocabulary»*);\
+  \ companion audio transcripts `owned-oho-a1-transcripts` (chunks `p0001`–`p0011`).\\n- **Machine-readable\\\n    \\ ledger:**\
+  \ [`docs/epics/a1-oho-vocabulary-ledger.yaml`](a1-oho-vocabulary-ledger.yaml).\\n- **Exact glossary counts (replacing\\\n\
+  \    \\ unverified counts in prior checks):**\\n  - **1,664** dictionary lines printed across the 17 glossary pages.\\n\
+  \  - **1,755**\\\n    \\ total entries in the machine-readable ledger (`docs/epics/a1-oho-vocabulary-ledger.yaml`), consisting\
+  \ of **1,663** single\\\n    \\ words and **92** multiword expressions/phrases, expanding gender pairs and incorporating\
+  \ foundational conversational\\\n    \\ prerequisites (1,663 + 92 = 1,755).\\n  - **1,670** base single-word dictionary\
+  \ units if the 6 orthographic/spelling\\\n    \\ variant pairs printed on the same line (`сільниця, сільничка`, `вчора,\
+  \ учора`, `вночі, уночі`, `ввечері, увечері`, `вранці,\\\n    \\ уранці`, `удень, вдень`) are expanded as distinct rows\
+  \ (1,664 + 6 = 1,670).\\n  - **1,738** unique base lemmas in OHO's\\\n    \\ glossary.\\n  - **299** verb pair members across\
+  \ **147** pair groups in OHO's verb appendix (pp. 217–223), which are\\\n    \\ excluded from A1 and assigned to A2+ per\
+  \ the operator's rule.\\n  - *Correction of prior reports:* Sol's check left full\\\n    \\ coverage unverified (`NOT CHECKED`).\
+  \ Gemini's check cited the 1,744 figure without line verification and hallucinated\\\n    \\ «ринва» as a phonetic drill\
+  \ word (neither «ринва» nor any derivative appears in the glossary or workbook text).\\n- **Unplaceable\\\n    \\ entries:\
+  \ 0.** Every one of the 1,755 ledger entries is assigned to a specific owning position (2–54) with a verified\\\n    \\\
+  \ Ukrainian contextual sense and downstream reuse schedule:\\n  - Cultural realia and state symbols (`герб`, `тризуб` [stressed\\\
+  \n    \\ *тризу́б*], `прапор`, `писанка`, `вишиванка`, `калина`, `лелека`, `булава`, `Тарас Шевченко`) are owned by position\\\
+  \n    \\ 5 (`reading-ukrainian`) as reading demonstration words and cultural models, with downstream reuse in 46 (`holidays`)\\\
+  \n    \\ and 55 (`a1-finale`). Orientation position 1 introduces cultural concepts with English scaffolding and introduces\
+  \ 0\\\n    \\ new Ukrainian vocabulary entries.\\n  - Greetings and core politeness (`Добрий день!`, `До побачення!`, `бувай`,\
+  \ `Вітаю!`,\\\n    \\ `Па-па!`, `дякую`, `будь ласка`, `вибачте`, `добре`, `так`, `ні`, `день`, `ранок`, `вечір`, `ніч`)\
+  \ are owned by position\\\n    \\ 2 (`sounds-letters-and-hello`).\\n  - Personal identity and self-introduction (`Мене звати...`,\
+  \ `Моє прізвище...`, `Як\\\n    \\ вас звати?`, `студент`, `студентка`, `викладач`, `викладачка`, `лікар`, `лікарка`, `юрист`,\
+  \ `юристка`, `айтівець`, `інженер`,\\\n    \\ `дизайнер`, `українець`, `українка`, `австралієць`, `австралійка`, `іспанець`,\
+  \ `іспанка`, `канадець`, `канадка`, `американець`,\\\n    \\ `американка`, `Україна`, `Аргентина`, `Канада`, `Польща`, `Іспанія`,\
+  \ `Франція`, `мова`, `національність`, `рідна мова`,\\\n    \\ `місце народження`) are owned by position 3 (`who-am-i`).\\\
+  n  - Kinship and possession (`сім’я`, `родина`, `мама`, `тато`,\\\n    \\ `батько`, `мати`, `брат`, `сестра`, `син`, `донька`,\
+  \ `дитина`, `діти`, `бабуся`, `дідусь`, `чоловік`, `дружина`, `коханий`,\\\n    \\ `кохана`, `домашня тварина`, `домашній\
+  \ улюбленець`, `пес`, `кіт`, `мій`, `твій`, `наш`, `ваш`) are owned by position\\\n    \\ 4 (`my-family`).\\n  - Phonetic\
+  \ demonstration words from Unit 1 (`ґудзик` [stressed *ґу́дзик*], `дзеркало`, `дзвінок`\\\n    \\ [stressed *дзвіно́к*],\
+  \ `юшка`, `їжа`, `бук`, `дуб`, `сон`, `дим`, `жук`, `рись`, `тин`, `булька`) are owned by position\\\n    \\ 5 (`reading-ukrainian`),\
+  \ exercising taught Cyrillic letters and sounds. (Earlier phantom words `ґанок`, `ґедзь`, `ґрунт`,\\\n    \\ `джміль`, `дзвін`,\
+  \ `дзвоник`, `хрущ`, `джем` are absent from OHO's glossary and workbook; while `ґава` appears in workbook\\\n    \\ exercises\
+  \ [chunk `p0023`], it is not included in the back-of-book glossary [pp. 200–216]).\\n  - Conversational turn-taking\\\n\
+  \    \\ formulas (`Що нового?`, `чудово` [stressed *чудо́во*], `так собі`, `на жаль`, `Дуже приємно!`, `дати п’ять`, `передати\\\
+  \n    \\ привіт`, `Гарного дня!`, `Солодких снів!`) are owned by position 6 (`first-conversations`).\\n  - Classroom, desk,\
+  \ and\\\n    \\ household objects with grammatical gender (`стіл`, `стілець`, `шафа`, `вікно`, `двері`, `зошит`, `підручник`,\
+  \ `ручка`,\\\n    \\ `олівець`, `книга`, `книжка`, `словник`, `дошка`, `папір`, `комп’ютер`, `ноутбук`, `телефон`, `лампа`,\
+  \ `диван`, `ліжко`,\\\n    \\ `рюкзак`, `гаманець`) are owned by position 8 (`things-have-gender`).\\n  - Present tense\
+  \ verbs and possession (`мати`,\\\n    \\ `читати`, `знати`, `розуміти`, `жити`, `працювати`) are owned by positions 15–16\
+  \ (`what-i-like`, `verbs-group-one`).\\n\\\n    \\  - Systematic cardinal numerals (0–1000) and ordinals (`один`, `два`,\
+  \ `чотири`, `п’ять`, `вісім`, `дев’ять`, `десять`,\\\n    \\ `одинадцять`, `дванадцять`, `чотирнадцять`, `п’ятнадцять`,\
+  \ `дев’ятнадцять`, `двадцять`, `тридцять`, `тридцять чотири`,\\\n    \\ `п’ятдесят`, `сімдесят`, `вісімдесят`, `дев’яносто`,\
+  \ `двісті`, `п’ятсот`, `дев’ятсот`, `дві тисячі перший` [ordinal\\\n    \\ 2001st], `дев’ятиповерховий` [compound adjective:\
+  \ nine-storey], `скільки`, `перший`, `другий`, `третій`, `п’ятий`, `сьомий`,\\\n    \\ `дев’ятий`, `десятий`) are owned\
+  \ by position 22 (`what-time`), with downstream reuse in 23 and 55.\\n  - Food, drink,\\\n    \\ and café ordering (`кава`,\
+  \ `чай`, `вода`, `сік`, `борщ`, `суп`, `салат`, `хліб`, `сир`, `масло`, `м’ясо`, `риба`, `меню`,\\\n    \\ `офіціант`, `офіціантка`,\
+  \ `замовити`, `рахунок`, `рецепт`) are owned by positions 36–37 (`food-and-drink`, `i-eat-i-drink`).\\n\\\n    \\  - Clothing\
+  \ and commercial transactions (`одяг`, `блузка`, `сорочка`, `сукня`, `штани`, `взуття`, `кофта`, `куртка`,\\\n    \\ `спідниця`,\
+  \ `шарф`, `шкарпетка`, `шорти`, `кросівка`, `купити`, `продавати`, `продавець`, `продавчиня`, `коштувати`,\\\n    \\ `платити`,\
+  \ `заплатити`, `гроші`, `гривня`, `долар`, `євро`) are owned by position 39 (`shopping`), with downstream reuse\\\n    \\\
+  \ in 41 and 55.\\n  - Holidays and celebrations (`День святого Валентина`, `свято`, `день народження`, `вітати`, `подарунок`)\\\
+  \n    \\ are owned by position 46 (`holidays`), with downstream reuse in 55.\\n  - Digital, civic, and professional identity\
+  \ terms\\\n    \\ (`інтернет`, `пароль`, `пін-код`, `вайфай`, `сайт`, `онлайн`, `канал`, `натиснути`, `пошта`, `електронна\
+  \ пошта`, `імейл`\\\n    \\ [informal loanword; formal: `електронна пошта`], `номер телефону`, `відеозвернення`, `знімати\
+  \ відео`, `бюджет`, `резюме`,\\\n    \\ `кар’єра`, `зарплата`, `декрет`, `зателефонувати`, `телефонувати`) are owned by\
+  \ position 52 (`my-story`), with downstream\\\n    \\ reuse in 55.\\n  - Health, medical care, and bodily well-being (`здоров’я`,\
+  \ `голова`, `горло`, `живіт`, `рука`, `нога`,\\\n    \\ `спина`, `око`, `вухо`, `зуб`, `ніс`, `рот`, `лікарня`, `аптека`,\
+  \ `карантин`, `захворіти`, `боляче`, `нудити` [ну́дити:\\\n    \\ feel nauseous, W0088]) are owned by position 53 (`health`),\
+  \ with downstream reuse in 54 and 55.\\n  - Crisis, civil defense,\\\n    \\ emergency, and contemporary defense terms (`військо`,\
+  \ `укриття`, `каска`, `захисник`, `захисниця`, `ворог`, `міна`,\\\n    \\ `бій`, `пожежна машина`, `швидка допомога`, `поліція`,\
+  \ `поліціянт`, `поліціянтка`, `повномасштабна війна`, `атомна війна`,\\\n    \\ `донатити` [colloquial]) are owned by position\
+  \ 54 (`emergencies`), with downstream reuse in 55.\\n  - Checkpoint modules\\\n    \\ (7, 14, 21, 27, 35, 41, 47) and finale\
+  \ (55) introduce 0 new entries, strictly preserving invariant D4.\\n\\n### (b) Case\\\n    \\ order\\n\\n- **OHO evidence:**\
+  \ OHO Unit 5 Lesson 33 (chunk W0087: SVO sentence frame with direct object, *Я люблю борщ*,\\\n    \\ *Я люблю Україну*);\
+  \ Unit 6 Lessons 45–48 (chunks W0113–W0122: Accusative case for inanimate objects, direction with\\\n    \\ в/на, days of\
+  \ the week, animate objects, agreeing adjectives, personal pronouns); Unit 7 Lessons 49–55 (chunks W0123–W0138:\\\n    \\\
+  \ Locative case with у/в/на, months, masculine -у/-ю, consonant alternations г->з, к->ц, х->с, vowel alternations о/е->і,\\\
+  \n    \\ locative adjectives).\\n- **Adopted sequence (following OHO, per the adopted decision):**\\n  - An early inanimate\
+  \ direct-object\\\n    \\ model at positions 15 and 16 alongside present-tense verbs (*Я люблю Україну*, *Я читаю книжку*).\\\
+  n  - The accusative\\\n    \\ system at positions 29 to 31 (directional motion with *в/на* and destinations), 37 (inanimate\
+  \ food/drink direct objects),\\\n    \\ and 40 (animate objects and personal pronouns *мене, тебе, нас, вас*).\\n  - The\
+  \ locative system at positions 38 to 40\\\n    \\ (locative of place with *в/на* in dining, shopping, and personal settings).\\\
+  n  - The ULP alternative (retaining locative-first\\\n    \\ before accusative) is removed; §6 item 3 is explicitly superseded\
+  \ in binding arc law.\\n\\n### (c) First-ten conversational\\\n    \\ prerequisites\\n\\n- **OHO evidence:** OHO Unit 2\
+  \ Lessons 11–17 (chunks W0037–W0050): personal pronouns and formal/informal\\\n    \\ address (*Як справи?*, *Як ти?*, *Як\
+  \ ви?*, Lesson 11); accusative personal pronouns (*Мене звати...*, *Як вас звати?*,\\\n    \\ Lesson 12); prepositional\
+  \ genitive pronouns of possession (*У мене є...*, Lesson 13); animate/inanimate questions (*Хто\\\n    \\ це?*, *Що це?*,\
+  \ Lesson 14); negation and polar yes/no questions (*Це ти? Ні, це не я.*, Lesson 15); conjunctions *і*,\\\n    \\ *й*, *та*,\
+  \ *а*, *або*, *чи* and alternative questions (*Це кава чи чай?*, Lessons 16–17).\\n- **Arc adjustment:**\\n \\\n    \\ -\
+  \ Shift conversational prerequisites into positions 2–6 before the first-contact checkpoint at position 7:\\n    - **Position\\\
+  \n    \\ 2 (`sounds-letters-and-hello`):** Greeting formulas (*Добрий день!*, *До побачення!*, *бувай*, *Вітаю!*, *Па-па!*),\\\
+  \n    \\ core gratitude and politeness (*дякую*, *будь ласка*, *вибачте*), polar tokens (*так*, *ні*). Early greetings are\
+  \ taught\\\n    \\ as fixed oral formulaic chunks before all constituent letters are decoded.\\n    - **Position 3 (`who-am-i`):**\
+  \ Identity\\\n    \\ questions and self-introduction (*Як вас звати?*, *Мене звати...*, *Моє прізвище...*), national origin\
+  \ and professions,\\\n    \\ learned as formulaic self-introduction patterns prior to case analysis.\\n    - **Position\
+  \ 4 (`my-family`):** Family\\\n    \\ relations and possession (*сім’я*, *мати*, *батько*, *мій*, *твій*, *наш*, *ваш*).\\\
+  n    - **Position 6 (`first-conversations`):**\\\n    \\ Sustained 4–6 turn exchanges combining formal and informal registers,\
+  \ status inquiries (*Що нового?*, *чудово*, *так\\\n    \\ собі*, *на жаль*), courtesy expressions (*Дуже приємно!*, *Солодких\
+  \ снів!*, *Гарного дня!*, *дати п’ять*, *передати\\\n    \\ привіт*), completing the communicative prerequisite inventory\
+  \ prior to position 7 (`checkpoint-first-contact`).\\n\\n\\\n    ### (d) Alphabet\\n\\n- **OHO evidence:** OHO Unit 1 Lesson\
+  \ 01 (chunk W0015): Presents the full 33-letter Ukrainian alphabet\\\n    \\ at once, showing both printed and handwritten/cursive\
+  \ forms with audio accompaniment. Lessons 02–10 then systematically\\\n    \\ treat phonetic topics (vowels, jotation, voicing,\
+  \ hard/soft, soft sign, apostrophe, syllables, stress).\\n- **Adopted\\\n    \\ approach (following OHO adult L2, per the\
+  \ adopted decision):**\\n  - Position 2 presents the full 33-letter alphabet\\\n    \\ overview (printed and cursive letter\
+  \ models, letter names, audio-grounded).\\n  - Phonetic topics and the acquired letter\\\n    \\ inventory are staged across\
+  \ positions 2–5 (12 letters at pos 2, 9 at pos 3, 5 at pos 4, 7 at pos 5: 12 + 9 + 5 + 7 =\\\n    \\ 33), while high-frequency\
+  \ oral survival cognates (*кафе*, *бар*, *таксі*, *метро*, *банк*, *офіс*, *парк*, *готель*)\\\n    \\ are acquired with\
+  \ audio scaffolding before full letter mastery.\\n  - The pilot rule capping new letters at 3 per lesson\\\n    \\ is dropped\
+  \ for positions 2–5 per the adopted decision.\\n  - Positions 2–5 stage the phonetic topics:\\n    - Position\\\n    \\\
+  \ 2: Full alphabet overview + 6 vowel sounds, stressed vs unstressed vowels, statement/question intonation.\\n    - Position\\\
+  \n    \\ 3: Hard vs soft consonants, hardness before [е], syllable division and stress rules, voiced/voiceless pairs д–т,\
+  \ з–с,\\\n    \\ г–х.\\n    - Position 4: Remaining iotated vowels (ї, ю, є; with я acquired at 2), apostrophe, pair б–п.\\\
+  n    - Position\\\n    \\ 5: Affricates (дж, дз), consonants ґ, ж, ч, ш, щ, ц, ф, letter names, cursive recognition and\
+  \ handwriting practice.\\n\\\n    \\n### (e) Pacing rules made explicit\\n\\n- Positions 2–5 follow the alphabet pacing\
+  \ in subsection (d).\\n- Each lesson introduces\\\n    \\ at most one new grammar slice.\\n- **Positions 2–3 allocation:**\\\
+  n  - Communicative phrases in positions 2–3 (greetings,\\\n    \\ *Мене звати...*) are handled as fixed lexical chunks.\\\
+  n  - *Recap lesson integration:* Embedding recap and communicative\\\n    \\ integration within instructional lessons frees\
+  \ full instructional capacity for conversational practice, avoiding standalone\\\n    \\ dead-end recaps.\\n\\n### (f) OHO's\
+  \ A1+ items and numerals placement\\n\\n- **OHO evidence:** OHO chunk W0010 (author notes\\\n    \\ grammar scope is \\\"\
+  A1+\\\" with items exceeding the minimum standard); Unit 8 Lessons 56–60 (numerals); Unit 9 Lessons\\\n    \\ 63–65 (aspect\
+  \ pairs) and Lesson 67 (synthetic future); Unit 10 Lesson 72 (first-person plural imperative).\\n- **Analysis\\\n    \\\
+  \ against State Standard 2024:**\\n  1. **Verb Aspect Pairs** (OHO Lessons 63–65):\\n     - *Standard reference:* Systematic\\\
+  \n    \\ aspect pair formation (*робити – зробити*) belongs to **A2** (`lines 1380–1381`). Lines 1367–1375 treat degrees\
+  \ of comparison\\\n    \\ of adjectives. Standard A1 includes only \\\"first awareness\\\" and \\\"a few perfective futures\\\
+  \" (`lines 718–719`).\\n \\\n    \\    - *Status:* **A1 retains first awareness only (selected perfectives at Pos 51); systematic\
+  \ aspect pairs begin at\\\n    \\ A2.**\\n  2. **Synthetic Future** (*питиму*, *робитиму*; OHO Lesson 67):\\n     - *Standard\
+  \ reference:* Standard A1 specifies\\\n    \\ only compound imperfective future with *бути* (`lines 715–717`). The synthetic\
+  \ future is classified at **B1** (`lines\\\n    \\ 2287–2289`), treated in ULP at Season 3 Lesson 98.\\n     - *Status:*\
+  \ **A1 includes compound future only (Pos 50); synthetic\\\n    \\ future is excluded from A1 and deferred to B1.**\\n \
+  \ 3. **First-Person Plural Imperative** (*ходімо!*, *перевірмо!*,\\\n    \\ *зробімо!*; OHO Lesson 72):\\n     - *Standard\
+  \ reference:* Standard A1 imperative mood is restricted to **second person\\\n    \\ singular and plural only** (`lines\
+  \ 721–725`). First-person plural imperatives belong to **B1** (`lines 2293–2295`),\\\n    \\ inside the B1 section that\
+  \ begins at line 1434. Standard A2 (`lines 1361–1365`) covers second person (*роби/робіть*)\\\n    \\ and third person (*хай/нехай*)\
+  \ only.\\n     - *Status:* **A1 includes second person singular and plural only (Pos 43);\\\n    \\ first-person plural\
+  \ imperative belongs to B1.**\\n  4. **Numerals Placement** (OHO Unit 8 vs Arc Pos 11):\\n     - *Standard\\\n    \\ reference:*\
+  \ In the formal A1 grammar specification (`lines 652–654`), the State Standard lists only **ordinal numerals**\\\n    \\\
+  \ (*перший, перша, перше; другий, друга, друге*). Cardinal numerals (*один, два...*) are not treated as a systematic grammatical\\\
+  \n    \\ topic at A1 in the Standard (declension of cardinal numerals with nouns belongs to A2 `lines 1271–1272`). However,\
+  \ cardinal\\\n    \\ numbers are practically required at A1 by the Standard's communicative speech intentions: stating age\
+  \ (`lines 347, 371,\\\n    \\ 482`), telephone numbers (`line 484`), and telling time (`line 508`).\\n     - *Status:* **Option\
+  \ 2 (OHO placement) adopted\\\n    \\ per the decision:** systematic cardinal numerals (0–1000) are introduced at Position\
+  \ 22 (`what-time`, before clock time);\\\n    \\ earlier modules keep only fixed chunks for age and prices. Numerals 15\
+  \ (`п’ятнадцять`) and 19 (`дев’ятнадцять`) are\\\n    \\ owned by Position 22.\\n\\n### (g) Adult/teen framing for positions\
+  \ 1–10 tasks\\n\\n- **OHO evidence:** OHO chunks W0012,\\\n    \\ W0015–W0016, W0031–W0032, W0042, W0053–W0056 (adult/teen\
+  \ contexts including personal-data forms, city inquiries, technology,\\\n    \\ devices, belongings, and practical occupations).\\\
+  n- **Framing requirements:**\\n  - Tasks in positions 1–10 must reflect\\\n    \\ adult and teenage real-world language\
+  \ needs:\\n    - Replace primary-school animal identification and syllable grids\\\n    \\ with adult survival vocabulary\
+  \ and cognates (*кафе, бар, таксі, метро, банк, офіс, парк, готель, вайфай, пароль, сайт*).\\n\\\n    \\    - Position 3\
+  \ (identity): Adult professions (*айтівець, інженер, викладач, дизайнер, лікар, студент, журналіст*),\\\n    \\ origin,\
+  \ and language abilities.\\n    - Position 4 (family): Adult personal circles (partner, spouse, children, friends,\\\n \
+  \   \\ house, car), allowing personal variation beyond nuclear family drawings.\\n    - Positions 8–10 (belongings, descriptions,\\\
+  \n    \\ colors): Everyday adult items (*телефон, ноутбук, рюкзак, паспорт, ключ, гаманець, лампа*), practical descriptions\
+  \ of\\\n    \\ belongings and personal appearance.\\n    - Syllables and phonetics: Explicitly framed as pronunciation and\
+  \ rhythm aids\\\n    \\ (as in OHO Lesson 09), eliminating primary-school hyphenation/line-breaking drills in early literacy\
+  \ positions 1–10\\\n    \\ (while position 20 systematically covers line-breaking divisions per State Standard A1 `:588`).\\\
+  n\\n\"\n- accepted: '2026-09-21'\n  accepted_evidence:\n    doc: docs/epics/fresh-build-plan-schema.md\n    line: '## 7.\
+  \ Design decisions (operator accepted the driver''s recommendations, 2026-09-21)'\n  doc: docs/epics/fresh-build-plan-schema.md\n\
+  \  heading: '## 7. Design decisions (operator accepted the driver''s recommendations, 2026-09-21)'\n  section_sha256: 5b306454965ee1efc321d932bbd8b009eb7ada6582a7a09bb2afd20c652a6646\n\
+  \  text: \"## 7. Design decisions (operator accepted the driver's recommendations, 2026-09-21)\\n\\n1. **Steps are fixed\
+  \ structure.**\\\n    \\ Which steps exist, their order, their evidence and their practice\\n   activities are binding and\
+  \ machine-checked; the\\\n    \\ wording inside a step is the writer's. An awkward\\n   step order is fixed in the plan,\
+  \ not improvised around.\\n2. **Shared\\\n    \\ word store per level.** `curriculum/l2-uk-en/evidence/<level>/_words.yaml`\
+  \ (+ `.lock`)\\n   holds one record per lemma\\\n    \\ sense for the whole level, with where it is first introduced. Module\\\
+  n   packs keep texts, exercises, examples, errors,\\\n    \\ videos and standard lines, and reference words by\\n   id.\
+  \ A correction (for example a ULIF stress fix) is made once.\\\n    \\ The store is versioned; a change\\n   lists the modules\
+  \ whose plans cite the changed records so they can be re-verified.\\n\\\n    3. **`minutes` is kept and computed**, not\
+  \ typed: reading time from the word target, a per-type time\\n   per activity,\\\n    \\ and the video durations from the\
+  \ pack. The arc review uses it to spot overloaded\\n   lessons; no gate fails on it.\\n\\\n    4. **Start clean.** No v1\
+  \ plan is converted. v1 plans stay on disk as the record of `/a1-v1/` and\\n   are never read by\\\n    \\ the new engine.\
+  \ The arc author may look up which textbook pages they cited and\\n   re-verifies each citation through\\\n    \\ the MCP\
+  \ before using it (R-11).\\n\\nResolved earlier in r2: form-grain vocabulary (kept for stress and for what a lesson\\\n\
+  \    \\ teaches; as a limit on what a writer may use it was lifted in revision 8, §4), core vs incidental, planned vs observed\\\
+  \n    \\ learner\\nstate, lesson-grain immersion, quantity-only deterministic title check, dialogue fields,\\n`examples`/`errors`\\\
+  \n    \\ shapes, optional `phonetics` and `reading_passages`.\\n\\nAdded after #8403: a text quote is anchored by **verbatim\
+  \ text\\\n    \\ + content hash + (source file,\\npage)**. `chunk_id` is a convenience locator only — textbook chunk ids\
+  \ shifted on a\\\n    \\ re-chunk and\\nleft 93 wiki registries dangling, so an id alone is not a stable reference.\\n\"\
+  \n- accepted: '2026-09-21'\n  accepted_evidence:\n    doc: docs/epics/fresh-build-writer-contract.md\n    line: '## Decisions\
+  \ of the operator, 2026-09-21 (unchanged in r3)'\n  doc: docs/epics/fresh-build-writer-contract.md\n  heading: '## Decisions\
+  \ of the operator, 2026-09-21 (unchanged in r3)'\n  section_sha256: 285057bde594a5026ec9901179aa5df53c902268668b80e5945489336187a2b4\n\
+  \  text: '## Decisions of the operator, 2026-09-21 (unchanged in r3)\n\n    Question 1 he answered himself; on the others\
+  \ he said **\"i accept the defaults\"**, so each proposal is a decision.\n\n    1. **Any form of an allowed lemma may be\
+  \ used; an untaught form is memorised, not explained** (§3; plan schema revision\n    8).\n\n    2. **The writer types no\
+  \ stress marks; the engine applies them and never guesses.** An ambiguous token gets one constrained\n    question, answered\
+  \ by a language-lane seat and checked in review. The pilot measures how many tokens need it.\n\n    2a. **Словник and Ресурси\
+  \ are generated, not written** — with the sense the lesson uses, the government of a verb or preposition\n    where the\
+  \ word record carries it, grouping by the plan''s steps, and the plan''s `use:` line in Ресурси. All from sourced\n    fields.\n\
+  \n    3. **One style card per band — A1, A2, B1+.** Exemplars only under the three conditions of §5.\n\n    4. **Two regenerations\
+  \ of a lesson, then the driver;** the same check failing twice is not retried but goes to the plan\n    or the pack.\n\n\
+  \n    **What is still missing before this design is final:** the operator''s acceptance of r3 (two independent seats have\
+  \ read\n    it).\n\n\n    '\n- accepted: '2026-09-22'\n  accepted_evidence:\n    doc: docs/epics/fresh-build-build-program.md\n\
+  \    line: '## 6. The operator''s decisions (2026-09-22, his words)'\n  doc: docs/epics/fresh-build-build-program.md\n \
+  \ heading: '## 6. The operator''s decisions (2026-09-22, his words)'\n  section_sha256: 39008f5f0ec488a77da91d6b5eb5dfcaac2444564632dba42c761b9f49aa68fa\n\
+  \  text: '## 6. The operator''s decisions (2026-09-22, his words)\n\n    1. **R-19 — \"i did not want to retire fill-in\
+  \ and true-false but improve them\"** → the in-place redesign is decided; it\n    is WP 23. Background: the decision card\
+  \ is #8397 comment 5773129143 (r2, sha256 `39e3f785ebab4b8c`), written after the\n    cross-family discussion (design seat''s\
+  \ r1 proposal; AGY''s tooled critique, comment 5773123014). **Recommended: constrain\n    and specialise `fill-in` and `true-false`\
+  \ in place** (`fill-in` with required 2–4 store-generated form options and an\n    A1 orthography mode, no free typing inline\
+  \ at A1–A2; `true-false` only as a post-text check with a required, text-citing\n    explanation; explanation register by\
+  \ level). Rejected: retire-and-replace with a new `choose-the-form` type. The pilot\n    can run under the current allowlist;\
+  \ A1 plans at volume should not be written before this is decided.\n\n    2. **Replacing the `content-review` skill** for\
+  \ fresh-build lessons (#8430 deliverable (h)) — **\"go\"**; it is WP 24 (an\n    agent-system change, done with his go on\
+  \ record).\n\n    3. **The two contracts** (#8430 r4, #8431 r3) — **\"i accept and we will improve it if needed\"**; their\
+  \ status lines record\n    it. A later improvement is a design revision with two independent seats, as before.\n\n\n   \
+  \ '\n"
+grammar: "- id: G-a1-001\n  introduced_at:\n    lesson: sounds-and-letters\n    position: 1\n  point: An audible sound and\
+  \ a visible letter are different units, even when a letter represents that sound.\n  superseded_by: G-a1-012\n- id: G-a1-002\n\
+  \  introduced_at:\n    lesson: vowels-and-first-syllables\n    position: 1\n  point: Vowels and consonants are different\
+  \ sound classes identified by hearing before sorting their letters.\n  superseded_by: G-a1-013\n- id: G-a1-003\n  introduced_at:\n\
+  \    lesson: vowels-and-first-syllables\n    position: 1\n  point: The two Ukrainian vowel letters introduced here represent\
+  \ different sounds and are not interchangeable.\n  superseded_by: G-a1-013\n- id: G-a1-004\n  introduced_at:\n    lesson:\
+  \ two-g-sounds\n    position: 2\n  point: The two new consonant letters represent different sounds and must be distinguished\
+  \ when reading.\n  superseded_by: G-a1-022\n- id: G-a1-005\n  introduced_at:\n    lesson: soft-sign-and-sound-pairs\n  \
+  \  position: 3\n  point: The soft sign has no sound of its own and marks the preceding consonant as soft; hard and soft\
+  \ consonant sounds are\n    distinguished by ear.\n  superseded_by: G-a1-016\n- id: G-a1-006\n  introduced_at:\n    lesson:\
+  \ yi-and-ya\n    position: 3\n  point: The letter with the two dots always represents two sounds and never softens a preceding\
+  \ consonant.\n  superseded_by: G-a1-019\n- id: G-a1-007\n  introduced_at:\n    lesson: yi-and-ya\n    position: 3\n  point:\
+  \ Three vowel letters represent a vowel with preceding consonant softness after a consonant, or two sounds at word\n   \
+  \ start and after a vowel, apostrophe or soft sign where applicable.\n  superseded_by: G-a1-019\n- id: G-a1-008\n  introduced_at:\n\
+  \    lesson: ts-shch-f\n    position: 3\n  point: The last hushing letter introduced here always represents two consonant\
+  \ sounds.\n  superseded_by: G-a1-023\n- id: G-a1-009\n  introduced_at:\n    lesson: joined-digraphs\n    position: 3\n \
+  \ point: The two new digraphs each represent a joined consonant sound in these source words; the second has a paired soft\n\
+  \    sound and the first has no paired soft consonant.\n  superseded_by: G-a1-024\n- id: G-a1-010\n  introduced_at:\n  \
+  \  lesson: apostrophe-and-whole-sentence\n    position: 3\n  point: 'The apostrophe marks separate pronunciation: the consonant\
+  \ remains hard and the following vowel letter represents\n    two sounds.'\n  superseded_by: G-a1-020\n- id: G-a1-011\n\
+  \  introduced_at:\n    lesson: alphabet-order-and-names\n    position: 3\n  point: The alphabet has a fixed dictionary order\
+  \ and letter names that are distinct from sound models.\n  superseded_by: G-a1-025\n- id: G-a1-012\n  introduced_at:\n \
+  \   lesson: hello-and-alphabet\n    position: 2\n  point: An audible sound and a visible letter are different units; an\
+  \ alphabet overview does not make every displayed letter\n    acquired.\n- id: G-a1-013\n  introduced_at:\n    lesson: vowels-and-first-words\n\
+  \    position: 2\n  point: Six Ukrainian vowel sounds are distinguished by hearing; the staged vowel letters connect heard\
+  \ sounds to print.\n- id: G-a1-014\n  introduced_at:\n    lesson: stress-and-speech-melody\n    position: 2\n  point: A\
+  \ word has an audible stressed syllable; statements, questions and exclamations have source-modelled speech contours.\n\
+  - id: G-a1-015\n  introduced_at:\n    lesson: names-and-professions\n    position: 3\n  point: Consonants before the vowel\
+  \ represented by the letter acquired in position 2 stay hard in the source models.\n  superseded_by: G-a1-031\n- id: G-a1-016\n\
+  \  introduced_at:\n    lesson: origin-and-softness\n    position: 3\n  point: Hard and soft consonants are contrasted by\
+  \ hearing; the soft sign marks softness and has no sound of its own.\n- id: G-a1-017\n  introduced_at:\n    lesson: syllables-for-speaking\n\
+  \    position: 3\n  point: A spoken syllable contains a vowel sound; segmenting a familiar word supports pronunciation and\
+  \ stress without teaching\n    line breaking.\n- id: G-a1-018\n  introduced_at:\n    lesson: voiced-and-voiceless-pairs\n\
+  \    position: 3\n  point: The source-paired consonant families for the three newly acquired voiced letters contrast voice\
+  \ and noise with noise\n    alone.\n- id: G-a1-019\n  introduced_at:\n    lesson: people-in-my-circle\n    position: 4\n\
+  \  point: The newly acquired iotated vowel letters are interpreted from source sound models; the letter with two dots always\n\
+  \    represents two sounds.\n- id: G-a1-020\n  introduced_at:\n    lesson: family-and-apostrophe\n    position: 4\n  point:\
+  \ 'An apostrophe marks separate pronunciation: the preceding consonant remains hard and the following iotated vowel\n  \
+  \  letter represents two sounds.'\n- id: G-a1-021\n  introduced_at:\n    lesson: family-voice-pair\n    position: 4\n  point:\
+  \ The newly acquired voiced consonant and its previously acquired voiceless partner are contrasted by voice in source-modelled\n\
+  \    family words.\n- id: G-a1-022\n  introduced_at:\n    lesson: last-consonants\n    position: 5\n  point: The two g-type\
+  \ consonants and the newly completed hushing voice pairs have distinct source-modelled pronunciations.\n- id: G-a1-023\n\
+  \  introduced_at:\n    lesson: hushing-letters\n    position: 5\n  point: The last hushing letter represents two consonant\
+  \ sounds; it is distinguished from the other hushing letters in acquired\n    print.\n- id: G-a1-024\n  introduced_at:\n\
+  \    lesson: joined-sounds\n    position: 5\n  point: The two digraphs each represent a joined consonant sound in the cited\
+  \ source words; their voiced and voiceless families\n    are rehearsed.\n- id: G-a1-025\n  introduced_at:\n    lesson: names-labels-and-alphabet\n\
+  \    position: 5\n  point: The alphabet has a fixed order and letter names; printed and handwritten capitals and small letters\
+  \ are recognised,\n    with source-grounded capitalisation of names.\n- id: G-a1-026\n  introduced_at:\n    lesson: a-formal-first-conversation\n\
+  \    position: 6\n  point: Stressed and unstressed vowel pronunciations are contrasted in the two specified vowel families\
+  \ while familiar conversation\n    chunks are recycled.\n- id: G-a1-027\n  introduced_at:\n    lesson: familiar-things-and-gender\n\
+  \    position: 8\n  point: Familiar singular nouns have masculine, feminine or neuter grammatical gender; source paradigms\
+  \ settle the gender\n    rather than the physical object.\n- id: G-a1-028\n  introduced_at:\n    lesson: mine-and-yours\n\
+  \    position: 8\n  point: The first- and second-person singular possessive forms agree with the gender of the possessed\
+  \ singular noun.\n- id: G-a1-029\n  introduced_at:\n    lesson: ours-yours-and-theirs\n    position: 8\n  point: The possessives\
+  \ for our, polite or plural your, and their agree with the gender of the possessed singular noun.\n- id: G-a1-030\n  introduced_at:\n\
+  \    lesson: his-hers-and-my-desk\n    position: 8\n  point: The possessives for his and her keep their form across singular\
+  \ noun genders; they are distinguished from the agreeing\n    possessive set.\n- id: G-a1-031\n  introduced_at:\n    lesson:\
+  \ names-and-professions\n    position: 3\n  point: Consonants stay hard before the vowel written with Cyrillic e (U+0435)\
+  \ in the source models.\n"
+validate_outcome: "{\n  \"activity_report\": {\n    \"explanation_coverage\": \"not_available_at_this_stage\",\n    \"lessons\"\
+  : [\n      {\n        \"activities\": {\n          \"inline\": {\n            \"by_type\": {\n              \"match-up\"\
+  : 1,\n              \"quiz\": 1\n            },\n            \"total\": 2\n          },\n          \"workbook\": {\n   \
+  \         \"by_type\": {\n              \"group-sort\": 1\n            },\n            \"total\": 1\n          }\n     \
+  \   },\n        \"distinct_types\": [\n          \"group-sort\",\n          \"match-up\",\n          \"quiz\"\n        ],\n\
+  \        \"has_workbook\": true,\n        \"is_recap\": false,\n        \"kind\": \"teach\",\n        \"n\": 1\n      },\n\
+  \      {\n        \"activities\": {\n          \"inline\": {\n            \"by_type\": {\n              \"phrase-table\"\
+  : 1\n            },\n            \"total\": 1\n          },\n          \"workbook\": {\n            \"by_type\": {\n   \
+  \           \"match-up\": 1,\n              \"quiz\": 1\n            },\n            \"total\": 2\n          }\n       \
+  \ },\n        \"distinct_types\": [\n          \"match-up\",\n          \"phrase-table\",\n          \"quiz\"\n        ],\n\
+  \        \"has_workbook\": true,\n        \"is_recap\": false,\n        \"kind\": \"teach\",\n        \"n\": 2\n      },\n\
+  \      {\n        \"activities\": {\n          \"inline\": {\n            \"by_type\": {\n              \"phrase-table\"\
+  : 1\n            },\n            \"total\": 1\n          },\n          \"workbook\": {\n            \"by_type\": {\n   \
+  \           \"fill-in\": 1\n            },\n            \"total\": 1\n          }\n        },\n        \"distinct_types\"\
+  : [\n          \"fill-in\",\n          \"phrase-table\"\n        ],\n        \"has_workbook\": true,\n        \"is_recap\"\
+  : false,\n        \"kind\": \"teach\",\n        \"n\": 3\n      },\n      {\n        \"activities\": {\n          \"inline\"\
+  : {\n            \"by_type\": {\n              \"observe\": 1\n            },\n            \"total\": 1\n          },\n\
+  \          \"workbook\": {\n            \"by_type\": {\n              \"match-up\": 1,\n              \"quiz\": 1\n    \
+  \        },\n            \"total\": 2\n          }\n        },\n        \"distinct_types\": [\n          \"match-up\",\n\
+  \          \"observe\",\n          \"quiz\"\n        ],\n        \"has_workbook\": true,\n        \"is_recap\": false,\n\
+  \        \"kind\": \"teach\",\n        \"n\": 4\n      },\n      {\n        \"activities\": {\n          \"inline\": {\n\
+  \            \"by_type\": {},\n            \"total\": 0\n          },\n          \"workbook\": {\n            \"by_type\"\
+  : {},\n            \"total\": 0\n          }\n        },\n        \"distinct_types\": [],\n        \"has_workbook\": false,\n\
+  \        \"is_recap\": true,\n        \"kind\": \"recap\",\n        \"n\": 5\n      }\n    ],\n    \"module\": {\n     \
+  \ \"all_distinct_types\": [\n        \"fill-in\",\n        \"group-sort\",\n        \"match-up\",\n        \"observe\",\n\
+  \        \"phrase-table\",\n        \"quiz\"\n      ],\n      \"inline_activities\": 5,\n      \"largest_workbook_type\"\
+  : \"quiz\",\n      \"largest_workbook_type_share\": 0.3333333333333333,\n      \"longest_same_type_workbook_run\": 1,\n\
+  \      \"longest_same_type_workbook_run_type\": \"group-sort\",\n      \"non_recap_lessons\": 4,\n      \"non_recap_lessons_with_workbook\"\
+  : 4,\n      \"workbook_activities\": 6,\n      \"workbook_distinct_types\": [\n        \"fill-in\",\n        \"group-sort\"\
+  ,\n        \"match-up\",\n        \"quiz\"\n      ],\n      \"workbook_presence_complete\": true\n    },\n    \"module_slug\"\
+  : \"things-have-gender\",\n    \"rendered\": \"not_available_at_this_stage\",\n    \"response_opportunities\": \"not_available_at_this_stage\"\
+  ,\n    \"stage\": \"plan\"\n  },\n  \"failures\": [],\n  \"level\": \"a1\",\n  \"mode\": \"provisional\",\n  \"not_checked\"\
+  : [\n    {\n      \"code\": \"minutes_constants_undefined\",\n      \"lesson\": null,\n      \"message\": \"not_checked:\
+  \ minutes is computed, and the constants it needs do not exist yet (§2a)\",\n      \"step\": null\n    },\n    {\n     \
+  \ \"code\": \"arc_has_no_structured_grammar_or_vocabulary\",\n      \"lesson\": null,\n      \"message\": \"not_checked:\
+  \ the arc carries letters only; it has no structured grammar or vocabulary to compare against (§2a)\",\n      \"step\":\
+  \ null\n    },\n    {\n      \"code\": \"title_quantities_not_parsed\",\n      \"lesson\": null,\n      \"message\": \"\
+  no ASCII digits in the title or subtitle; digit quantities are not parsed — the plan review checks stated quantities against\
+  \ the scope sidecar (§2a)\",\n      \"step\": null\n    },\n    {\n      \"code\": \"mechanical_rule_not_checked\",\n  \
+  \    \"lesson\": null,\n      \"message\": \"gate M5 was not checked: core word records carry no CEFR level: W-209\",\n\
+  \      \"step\": null\n    }\n  ],\n  \"notes\": [\n    {\n      \"code\": \"options_missing\",\n      \"lesson\": 1,\n\
+  \      \"message\": \"activity a3 requires options (PR1 advisory)\",\n      \"step\": null\n    },\n    {\n      \"code\"\
+  : \"core_cefr_above_module\",\n      \"lesson\": 2,\n      \"message\": \"core lemma 'книга' (W-241) is A2 in the word store,\
+  \ 1 band above the module's level A1 (gate M5)\",\n      \"step\": null\n    },\n    {\n      \"code\": \"core_cefr_above_module\"\
+  ,\n      \"lesson\": 3,\n      \"message\": \"core lemma 'рюкзак' (W-211) is A2 in the word store, 1 band above the module's\
+  \ level A1 (gate M5)\",\n      \"step\": null\n    },\n    {\n      \"code\": \"core_cefr_above_module\",\n      \"lesson\"\
+  : 3,\n      \"message\": \"core lemma 'ноутбук' (W-262) is A2 in the word store, 1 band above the module's level A1 (gate\
+  \ M5)\",\n      \"step\": null\n    },\n    {\n      \"code\": \"core_cefr_above_module\",\n      \"lesson\": 4,\n     \
+  \ \"message\": \"core lemma 'гаманець' (W-228) is A2 in the word store, 1 band above the module's level A1 (gate M5)\",\n\
+  \      \"step\": null\n    },\n    {\n      \"code\": \"earlier_core_not_recycled\",\n      \"lesson\": null,\n      \"\
+  message\": \"73 of 82 core records of earlier positions appear in no recycled list of this module: W-001 'я' (position 2),\
+  \ W-002 'ти' (position 2), W-007 'ви' (position 6), W-062 'ні' (position 2), W-074 'привіт' (position 2), W-076 'день' (position\
+  \ 2), W-091 'Ніна' (position 3), W-093 'Іван' (position 3), W-096 'так' (position 2), W-121 'їжа' (position 5), W-138 \\\
+  \"сім'я\\\" (position 4), W-158 'син' (position 4), W-183 'Україна' (position 5), W-184 'Київ' (position 5), W-189 'герб'\
+  \ (position 5), W-191 'калина' (position 5), W-192 'лелека' (position 5), W-193 'писанка' (position 5), W-194 'прапор' (position\
+  \ 5), W-195 'Канада' (position 3), W-196 'мова' (position 3), W-198 'українець' (position 5), W-199 'українка' (position\
+  \ 5), W-200 'вечір' (position 2), W-205 'родина' (position 4), W-210 'мати' (position 4), W-215 'юшка' (position 5), W-216\
+  \ 'ґудзик' (position 5), W-217 'дзвінок' (position 5), W-218 'дзеркало' (position 5), W-219 'жук' (position 5), W-220 'ніч'\
+  \ (position 2), W-222 'батько' (position 4), W-226 'студент' (position 3), W-227 'студентка' (position 3), W-229 'донька'\
+  \ (position 4), W-233 'чоловік' (position 4), W-234 'бабуся' (position 4), W-235 'дідусь' (position 4), W-236 'добре' (position\
+  \ 2), W-237 'ранок' (position 2), W-238 'чудово' (position 6), W-239 'брат' (position 4), W-240 'дружина' (position 4),\
+  \ W-242 'булава' (position 5), W-245 'лікар' (position 3), W-246 'лікарка' (position 3), W-247 'пес' (position 4), W-273\
+  \ 'добраніч' (position 6), W-279 'як' (position 6), W-287 'Добрий день!' (position 2), W-288 'Доброго ранку!' (position\
+  \ 2), W-289 'Добрий вечір!' (position 2), W-290 'До побачення!' (position 2), W-291 'Будь ласка!' (position 2), W-292 'Дякую!'\
+  \ (position 2), W-293 'Вибачте!' (position 2), W-294 'Бувай!' (position 2), W-295 'Вітаю!' (position 2), W-296 'Мене звати...'\
+  \ (position 3), W-297 'Моє прізвище...' (position 5), W-298 'Як вас звати?' (position 3), W-301 'У мене є...' (position\
+  \ 4), W-303 'Так собі.' (position 6), W-304 'На жаль.' (position 6), W-305 'Дуже приємно!' (position 6), W-306 'Гарного\
+  \ дня!' (position 6), W-310 'київський' (position 5), W-311 'український' (position 5), W-312 'Аргентина' (position 3),\
+  \ W-318 'домашня тварина' (position 4), W-319 'домашній улюбленець' (position 4), W-320 'журналіст' (position 5) (#9487\
+  \ C6)\",\n      \"step\": null\n    },\n    {\n      \"code\": \"closed_class_a1\",\n      \"lesson\": 1,\n      \"message\"\
+  : \"C29: W-003 він: closed_class_a1 source attestation\",\n      \"step\": \"s1\"\n    },\n    {\n      \"code\": \"closed_class_a1\"\
+  ,\n      \"lesson\": 1,\n      \"message\": \"C29: W-004 вона: closed_class_a1 source attestation\",\n      \"step\": \"\
+  s1\"\n    },\n    {\n      \"code\": \"closed_class_a1\",\n      \"lesson\": 1,\n      \"message\": \"C29: W-005 воно: closed_class_a1\
+  \ source attestation\",\n      \"step\": \"s1\"\n    },\n    {\n      \"code\": \"closed_class_a1\",\n      \"lesson\":\
+  \ 3,\n      \"message\": \"C29: W-015 їхній: closed_class_a1 source attestation\",\n      \"step\": \"s1\"\n    },\n   \
+  \ {\n      \"code\": \"a1_reference_word_missing\",\n      \"lesson\": 3,\n      \"message\": \"C29: W-262 ноутбук: absent\
+  \ from the A1 reference inventory; teaching replacements unavailable: introducing-step letter state is unavailable (#9582;\
+  \ enforcement=advisory)\",\n      \"step\": \"s1\"\n    }\n  ],\n  \"slug\": \"things-have-gender\",\n  \"status\": \"pass\"\
+  ,\n  \"waivers\": []\n}\n"
+words: "W-003:\n  cefr:\n    level: A1\n    row_id: 5223\n    row_sha256: 3f2f8f707d9189b467ca840aa7a31d03440f393a8f30bec406242fded1d19d8d\n\
+  \    source: puls\n  entry:\n    entry_id: 60367\n    source: vesum\n  forms:\n  - form: йому\n    learner: true\n    markers:\
+  \ []\n    stress_source: pending\n    tags: noun:unanim:m:v_dav:pron:pers:3\n  - form: єму\n    learner: false\n    markers:\n\
+  \    - marker: arch\n      marker_class: archaic\n      origin: tag\n    stress_source: pending\n    tags: noun:unanim:m:v_dav:pron:pers:3:arch\n\
+  \  - form: ньому\n    learner: true\n    markers: []\n    stress_source: pending\n    tags: noun:unanim:m:v_mis:pron:pers:3\n\
+  \  - form: нім\n    learner: true\n    markers: []\n    stress_source: none\n    stressed: нім\n    tags: noun:unanim:m:v_mis:pron:pers:3\n\
+  \  - form: він\n    learner: true\n    markers: []\n    stress_source: none\n    stressed: він\n    tags: noun:unanim:m:v_naz:pron:pers:3\n\
+  \  - form: ним\n    learner: true\n    markers: []\n    stress_source: none\n    stressed: ним\n    tags: noun:unanim:m:v_oru:pron:pers:3\n\
+  \  - form: його\n    learner: true\n    markers: []\n    stress_source: pending\n    tags: noun:unanim:m:v_rod:pron:pers:3\n\
+  \  - form: нього\n    learner: true\n    markers: []\n    stress_source: pending\n    tags: noun:unanim:m:v_rod:pron:pers:3\n\
+  \  - form: него\n    learner: false\n    markers:\n    - marker: arch\n      marker_class: archaic\n      origin: tag\n\
+  \    stress_source: pending\n    tags: noun:unanim:m:v_rod:pron:pers:3:arch\n  - form: єго\n    learner: false\n    markers:\n\
+  \    - marker: arch\n      marker_class: archaic\n      origin: tag\n    stress_source: pending\n    tags: noun:unanim:m:v_rod:pron:pers:3:arch\n\
+  \  - form: його\n    learner: true\n    markers: []\n    stress_source: pending\n    tags: noun:unanim:m:v_zna:pron:pers:3\n\
+  \  - form: нього\n    learner: true\n    markers: []\n    stress_source: pending\n    tags: noun:unanim:m:v_zna:pron:pers:3\n\
+  \  - form: него\n    learner: false\n    markers:\n    - marker: arch\n      marker_class: archaic\n      origin: tag\n\
+  \    stress_source: pending\n    tags: noun:unanim:m:v_zna:pron:pers:3:arch\n  - form: єго\n    learner: false\n    markers:\n\
+  \    - marker: arch\n      marker_class: archaic\n      origin: tag\n    stress_source: pending\n    tags: noun:unanim:m:v_zna:pron:pers:3:arch\n\
+  \  gloss_en: he\n  gloss_source: kaikki_wiktionary\n  id: W-003\n  lemma: він\n  meaning: he\n  note: 'closed class: personal\
+  \ pronoun (3rd pers masc sing); taught at position 8 (things-have-gender)'\n  pos: noun\n  shadow:\n    russian_shadow:\
+  \ false\n    score: 0.0\n  ulif: pending\nW-004:\n  cefr:\n    level: A1\n    row_id: 5139\n    row_sha256: 33f491c8cd539a5a87328ba409d668fbf5341d55387e18088fad4c681a211387\n\
+  \    source: puls\n  entry:\n    entry_id: 65760\n    source: vesum\n  forms:\n  - form: їй\n    learner: true\n    markers:\
+  \ []\n    stress_source: none\n    stressed: їй\n    tags: noun:unanim:f:v_dav:pron:pers:3\n  - form: ній\n    learner:\
+  \ true\n    markers: []\n    stress_source: none\n    stressed: ній\n    tags: noun:unanim:f:v_mis:pron:pers:3\n  - form:\
+  \ вона\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: вона́\n    tags: noun:unanim:f:v_naz:pron:pers:3\n\
+  \  - form: нею\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: не́ю\n    tags: noun:unanim:f:v_oru:pron:pers:3\n\
+  \  - form: неї\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: не́ї\n    tags: noun:unanim:f:v_rod:pron:pers:3\n\
+  \  - form: її\n    learner: true\n    markers: []\n    override: true\n    stress_source: trie\n    stressed: її́\n    tags:\
+  \ noun:unanim:f:v_rod:pron:pers:3\n  - form: єї\n    learner: false\n    markers:\n    - marker: arch\n      marker_class:\
+  \ archaic\n      origin: tag\n    stress_source: trie\n    stressed: є́ї\n    tags: noun:unanim:f:v_rod:pron:pers:3:arch\n\
+  \  - form: неї\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: не́ї\n    tags: noun:unanim:f:v_zna:pron:pers:3\n\
+  \  - form: її\n    learner: true\n    markers: []\n    override: true\n    stress_source: trie\n    stressed: її́\n    tags:\
+  \ noun:unanim:f:v_zna:pron:pers:3\n  - form: єї\n    learner: false\n    markers:\n    - marker: arch\n      marker_class:\
+  \ archaic\n      origin: tag\n    stress_source: trie\n    stressed: є́ї\n    tags: noun:unanim:f:v_zna:pron:pers:3:arch\n\
+  \  gloss_en: she\n  gloss_ref:\n    id: 4065\n    row_sha256: aade1db1265e61447c08af1d69fb739c773ac71eb571dffc312f5a4432890644\n\
+  \    table: dmklinger_uk_en\n  gloss_source: dmklinger_uk_en\n  id: W-004\n  lemma: вона\n  meaning: she\n  note: 'closed\
+  \ class: personal pronoun (3rd pers fem sing); taught at position 8 (things-have-gender)'\n  pos: noun\n  shadow:\n    russian_shadow:\
+  \ false\n    score: 0.0\n  ulif: pending\nW-005:\n  cefr:\n    level: A1\n    row_id: 5137\n    row_sha256: 43911c46bbdb0842d4f0d9be01577dadee371a99bffdeeeb587343f5d64d6b21\n\
+  \    source: puls\n  entry:\n    entry_id: 65771\n    source: vesum\n  forms:\n  - form: йому\n    learner: true\n    markers:\
+  \ []\n    stress_source: pending\n    tags: noun:unanim:n:v_dav:pron:pers:3\n  - form: ньому\n    learner: true\n    markers:\
+  \ []\n    stress_source: pending\n    tags: noun:unanim:n:v_mis:pron:pers:3\n  - form: воно\n    learner: true\n    markers:\
+  \ []\n    stress_source: trie\n    stressed: воно́\n    tags: noun:unanim:n:v_naz:pron:pers:3\n  - form: ним\n    learner:\
+  \ true\n    markers: []\n    stress_source: none\n    stressed: ним\n    tags: noun:unanim:n:v_oru:pron:pers:3\n  - form:\
+  \ його\n    learner: true\n    markers: []\n    stress_source: pending\n    tags: noun:unanim:n:v_rod:pron:pers:3\n  - form:\
+  \ нього\n    learner: true\n    markers: []\n    stress_source: pending\n    tags: noun:unanim:n:v_rod:pron:pers:3\n  -\
+  \ form: його\n    learner: true\n    markers: []\n    stress_source: pending\n    tags: noun:unanim:n:v_zna:pron:pers:3\n\
+  \  - form: нього\n    learner: true\n    markers: []\n    stress_source: pending\n    tags: noun:unanim:n:v_zna:pron:pers:3\n\
+  \  gloss_en: it\n  gloss_ref:\n    id: 548\n    row_sha256: f5b0d8a7086c98fa39b3bc0eca3e06cc3db358bfd1b656594561e2088d2a884d\n\
+  \    table: dmklinger_uk_en\n  gloss_source: dmklinger_uk_en\n  id: W-005\n  lemma: воно\n  meaning: it\n  note: 'closed\
+  \ class: personal pronoun (3rd pers neut sing); taught at position 8 (things-have-gender)'\n  pos: noun\n  shadow:\n   \
+  \ russian_shadow: false\n    score: 0.0\n  ulif: pending\nW-010:\n  cefr:\n    level: A1\n    row_id: 3226\n    row_sha256:\
+  \ dce35e68ec4a224da372f8f1060e9b6b45a2dbe8506a53f3ca09bdc75cfb916a\n    source: puls\n  entry:\n    entry_id: 202885\n \
+  \   source: vesum\n  forms:\n  - form: моїй\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed:\
+  \ мої́й\n    tags: adj:f:v_dav:pron:pos\n  - form: моя\n    learner: true\n    markers: []\n    stress_source: trie\n  \
+  \  stressed: моя́\n    tags: adj:f:v_kly:pron:pos\n  - form: моїй\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: мої́й\n    tags: adj:f:v_mis:pron:pos\n  - form: моя\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: моя́\n    tags: adj:f:v_naz:pron:pos\n  - form: моєю\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: моє́ю\n    tags: adj:f:v_oru:pron:pos\n  - form: моєї\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: моє́ї\n    tags: adj:f:v_rod:pron:pos\n  - form: мою\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: мою́\n    tags: adj:f:v_zna:pron:pos\n  - form: моєму\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: моє́му\n    tags: adj:m:v_dav:pron:pos\n  - form: мойму\n    learner: false\n    markers:\n    - marker:\
+  \ subst\n      marker_class: nonstandard\n      origin: tag\n    stress_source: pending\n    tags: adj:m:v_dav:pron:pos:subst\n\
+  \  - form: мойому\n    learner: false\n    markers:\n    - marker: subst\n      marker_class: nonstandard\n      origin:\
+  \ tag\n    stress_source: pending\n    tags: adj:m:v_dav:pron:pos:subst\n  - form: мому\n    learner: false\n    markers:\n\
+  \    - marker: subst\n      marker_class: nonstandard\n      origin: tag\n    stress_source: trie\n    stressed: мо́му\n\
+  \    tags: adj:m:v_dav:pron:pos:subst\n  - form: мій\n    learner: true\n    markers: []\n    stress_source: none\n    stressed:\
+  \ мій\n    tags: adj:m:v_kly:pron:pos\n  - form: моєму\n    learner: true\n    markers: []\n    stress_source: ulif\n  \
+  \  stressed: моє́му\n    tags: adj:m:v_mis:pron:pos\n  - form: моїм\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: мої́м\n    tags: adj:m:v_mis:pron:pos\n  - form: мойму\n    learner: false\n    markers:\n    - marker:\
+  \ subst\n      marker_class: nonstandard\n      origin: tag\n    stress_source: pending\n    tags: adj:m:v_mis:pron:pos:subst\n\
+  \  - form: мойому\n    learner: false\n    markers:\n    - marker: subst\n      marker_class: nonstandard\n      origin:\
+  \ tag\n    stress_source: pending\n    tags: adj:m:v_mis:pron:pos:subst\n  - form: мому\n    learner: false\n    markers:\n\
+  \    - marker: subst\n      marker_class: nonstandard\n      origin: tag\n    stress_source: trie\n    stressed: мо́му\n\
+  \    tags: adj:m:v_mis:pron:pos:subst\n  - form: мій\n    learner: true\n    markers: []\n    stress_source: none\n    stressed:\
+  \ мій\n    tags: adj:m:v_naz:pron:pos\n  - form: моїм\n    learner: true\n    markers: []\n    stress_source: ulif\n   \
+  \ stressed: мої́м\n    tags: adj:m:v_oru:pron:pos\n  - form: мого\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: мого́\n    tags: adj:m:v_rod:pron:pos\n  - form: мойого\n    learner: false\n    markers:\n    - marker:\
+  \ arch\n      marker_class: archaic\n      origin: tag\n    stress_source: pending\n    tags: adj:m:v_rod:pron:pos:arch\n\
+  \  - form: мого\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: мого́\n    tags: adj:m:v_zna:ranim:pron:pos\n\
+  \  - form: мойого\n    learner: false\n    markers:\n    - marker: arch\n      marker_class: archaic\n      origin: tag\n\
+  \    stress_source: pending\n    tags: adj:m:v_zna:ranim:pron:pos:arch\n  - form: мій\n    learner: true\n    markers: []\n\
+  \    stress_source: none\n    stressed: мій\n    tags: adj:m:v_zna:rinanim:pron:pos\n  - form: моєму\n    learner: true\n\
+  \    markers: []\n    stress_source: ulif\n    stressed: моє́му\n    tags: adj:n:v_dav:pron:pos\n  - form: мойму\n    learner:\
+  \ false\n    markers:\n    - marker: subst\n      marker_class: nonstandard\n      origin: tag\n    stress_source: pending\n\
+  \    tags: adj:n:v_dav:pron:pos:subst\n  - form: мойому\n    learner: false\n    markers:\n    - marker: subst\n      marker_class:\
+  \ nonstandard\n      origin: tag\n    stress_source: pending\n    tags: adj:n:v_dav:pron:pos:subst\n  - form: мому\n   \
+  \ learner: false\n    markers:\n    - marker: subst\n      marker_class: nonstandard\n      origin: tag\n    stress_source:\
+  \ trie\n    stressed: мо́му\n    tags: adj:n:v_dav:pron:pos:subst\n  - form: моє\n    learner: true\n    markers: []\n \
+  \   stress_source: trie\n    stressed: моє́\n    tags: adj:n:v_kly:pron:pos\n  - form: моєму\n    learner: true\n    markers:\
+  \ []\n    stress_source: ulif\n    stressed: моє́му\n    tags: adj:n:v_mis:pron:pos\n  - form: моїм\n    learner: true\n\
+  \    markers: []\n    stress_source: ulif\n    stressed: мої́м\n    tags: adj:n:v_mis:pron:pos\n  - form: мойму\n    learner:\
+  \ false\n    markers:\n    - marker: subst\n      marker_class: nonstandard\n      origin: tag\n    stress_source: pending\n\
+  \    tags: adj:n:v_mis:pron:pos:subst\n  - form: мойому\n    learner: false\n    markers:\n    - marker: subst\n      marker_class:\
+  \ nonstandard\n      origin: tag\n    stress_source: pending\n    tags: adj:n:v_mis:pron:pos:subst\n  - form: мому\n   \
+  \ learner: false\n    markers:\n    - marker: subst\n      marker_class: nonstandard\n      origin: tag\n    stress_source:\
+  \ trie\n    stressed: мо́му\n    tags: adj:n:v_mis:pron:pos:subst\n  - form: моє\n    learner: true\n    markers: []\n \
+  \   stress_source: ulif\n    stressed: моє́\n    tags: adj:n:v_naz:pron:pos\n  - form: моїм\n    learner: true\n    markers:\
+  \ []\n    stress_source: ulif\n    stressed: мої́м\n    tags: adj:n:v_oru:pron:pos\n  - form: мого\n    learner: true\n\
+  \    markers: []\n    stress_source: ulif\n    stressed: мого́\n    tags: adj:n:v_rod:pron:pos\n  - form: мойого\n    learner:\
+  \ false\n    markers:\n    - marker: arch\n      marker_class: archaic\n      origin: tag\n    stress_source: pending\n\
+  \    tags: adj:n:v_rod:pron:pos:arch\n  - form: моє\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed:\
+  \ моє́\n    tags: adj:n:v_zna:pron:pos\n  - form: моїм\n    learner: true\n    markers: []\n    stress_source: ulif\n  \
+  \  stressed: мої́м\n    tags: adj:p:v_dav:pron:pos\n  - form: мої\n    learner: true\n    markers: []\n    stress_source:\
+  \ trie\n    stressed: мої́\n    tags: adj:p:v_kly:pron:pos\n  - form: моїх\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: мої́х\n    tags: adj:p:v_mis:pron:pos\n  - form: мої\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: мої́\n    tags: adj:p:v_naz:pron:pos\n  - form: моїми\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: мої́ми\n    tags: adj:p:v_oru:pron:pos\n  - form: моїх\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: мої́х\n    tags: adj:p:v_rod:pron:pos\n  - form: моїх\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: мої́х\n    tags: adj:p:v_zna:ranim:pron:pos\n  - form: мої\n    learner: true\n    markers: []\n \
+  \   stress_source: ulif\n    stressed: мої́\n    tags: adj:p:v_zna:rinanim:pron:pos\n  gloss_en: my\n  gloss_ref:\n    id:\
+  \ 19272\n    row_sha256: 0b6e85ed789d82cea873973cef161677375f79103fd9b1157ad410eb4fec91ab\n    table: dmklinger_uk_en\n\
+  \  gloss_source: dmklinger_uk_en\n  id: W-010\n  lemma: мій\n  note: 'closed class: possessive pronoun (1st pers sing);\
+  \ taught at position 8 (things-have-gender)'\n  pos: adj\n  shadow:\n    russian_shadow: false\n    score: 0.0\n  ulif:\n\
+  \    key:\n    - мій\n    - 1\n    row_sha256: da644dffcd40135216eb968efbb1cff9cf825d9f2957a6a4ee1ad4dcfa6dbbd8\n    source:\
+  \ ulif\nW-011:\n  cefr:\n    level: A1\n    row_id: 738\n    row_sha256: 969818f960b6a89a1e1482ff0a4265446b28d7018784b55287f66176275c6252\n\
+  \    source: puls\n  entry:\n    entry_id: 382533\n    source: vesum\n  forms:\n  - form: твоїй\n    learner: true\n   \
+  \ markers: []\n    stress_source: ulif\n    stressed: твої́й\n    tags: adj:f:v_dav:pron:pos\n  - form: твоя\n    learner:\
+  \ true\n    markers: []\n    stress_source: trie\n    stressed: твоя́\n    tags: adj:f:v_kly:pron:pos\n  - form: твоїй\n\
+  \    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: твої́й\n    tags: adj:f:v_mis:pron:pos\n  -\
+  \ form: твоя\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: твоя́\n    tags: adj:f:v_naz:pron:pos\n\
+  \  - form: твоєю\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: твоє́ю\n    tags: adj:f:v_oru:pron:pos\n\
+  \  - form: твоєї\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: твоє́ї\n    tags: adj:f:v_rod:pron:pos\n\
+  \  - form: твою\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: твою́\n    tags: adj:f:v_zna:pron:pos\n\
+  \  - form: твоєму\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: твоє́му\n    tags: adj:m:v_dav:pron:pos\n\
+  \  - form: твойму\n    learner: false\n    markers:\n    - marker: subst\n      marker_class: nonstandard\n      origin:\
+  \ tag\n    stress_source: pending\n    tags: adj:m:v_dav:pron:pos:subst\n  - form: твойому\n    learner: false\n    markers:\n\
+  \    - marker: subst\n      marker_class: nonstandard\n      origin: tag\n    stress_source: pending\n    tags: adj:m:v_dav:pron:pos:subst\n\
+  \  - form: твому\n    learner: false\n    markers:\n    - marker: subst\n      marker_class: nonstandard\n      origin:\
+  \ tag\n    stress_source: pending\n    tags: adj:m:v_dav:pron:pos:subst\n  - form: твій\n    learner: true\n    markers:\
+  \ []\n    stress_source: none\n    stressed: твій\n    tags: adj:m:v_kly:pron:pos\n  - form: твоєму\n    learner: true\n\
+  \    markers: []\n    stress_source: ulif\n    stressed: твоє́му\n    tags: adj:m:v_mis:pron:pos\n  - form: твоїм\n    learner:\
+  \ true\n    markers: []\n    stress_source: ulif\n    stressed: твої́м\n    tags: adj:m:v_mis:pron:pos\n  - form: твойму\n\
+  \    learner: false\n    markers:\n    - marker: subst\n      marker_class: nonstandard\n      origin: tag\n    stress_source:\
+  \ pending\n    tags: adj:m:v_mis:pron:pos:subst\n  - form: твойому\n    learner: false\n    markers:\n    - marker: subst\n\
+  \      marker_class: nonstandard\n      origin: tag\n    stress_source: pending\n    tags: adj:m:v_mis:pron:pos:subst\n\
+  \  - form: твому\n    learner: false\n    markers:\n    - marker: subst\n      marker_class: nonstandard\n      origin:\
+  \ tag\n    stress_source: pending\n    tags: adj:m:v_mis:pron:pos:subst\n  - form: твій\n    learner: true\n    markers:\
+  \ []\n    stress_source: none\n    stressed: твій\n    tags: adj:m:v_naz:pron:pos\n  - form: твоїм\n    learner: true\n\
+  \    markers: []\n    stress_source: ulif\n    stressed: твої́м\n    tags: adj:m:v_oru:pron:pos\n  - form: твого\n    learner:\
+  \ true\n    markers: []\n    stress_source: ulif\n    stressed: твого́\n    tags: adj:m:v_rod:pron:pos\n  - form: твойого\n\
+  \    learner: false\n    markers:\n    - marker: arch\n      marker_class: archaic\n      origin: tag\n    stress_source:\
+  \ pending\n    tags: adj:m:v_rod:pron:pos:arch\n  - form: твого\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: твого́\n    tags: adj:m:v_zna:ranim:pron:pos\n  - form: твойого\n    learner: false\n    markers:\n\
+  \    - marker: arch\n      marker_class: archaic\n      origin: tag\n    stress_source: pending\n    tags: adj:m:v_zna:ranim:pron:pos:arch\n\
+  \  - form: твій\n    learner: true\n    markers: []\n    stress_source: none\n    stressed: твій\n    tags: adj:m:v_zna:rinanim:pron:pos\n\
+  \  - form: твоєму\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: твоє́му\n    tags: adj:n:v_dav:pron:pos\n\
+  \  - form: твойму\n    learner: false\n    markers:\n    - marker: subst\n      marker_class: nonstandard\n      origin:\
+  \ tag\n    stress_source: pending\n    tags: adj:n:v_dav:pron:pos:subst\n  - form: твойому\n    learner: false\n    markers:\n\
+  \    - marker: subst\n      marker_class: nonstandard\n      origin: tag\n    stress_source: pending\n    tags: adj:n:v_dav:pron:pos:subst\n\
+  \  - form: твому\n    learner: false\n    markers:\n    - marker: subst\n      marker_class: nonstandard\n      origin:\
+  \ tag\n    stress_source: pending\n    tags: adj:n:v_dav:pron:pos:subst\n  - form: твоє\n    learner: true\n    markers:\
+  \ []\n    stress_source: trie\n    stressed: твоє́\n    tags: adj:n:v_kly:pron:pos\n  - form: твоєму\n    learner: true\n\
+  \    markers: []\n    stress_source: ulif\n    stressed: твоє́му\n    tags: adj:n:v_mis:pron:pos\n  - form: твоїм\n    learner:\
+  \ true\n    markers: []\n    stress_source: ulif\n    stressed: твої́м\n    tags: adj:n:v_mis:pron:pos\n  - form: твойму\n\
+  \    learner: false\n    markers:\n    - marker: subst\n      marker_class: nonstandard\n      origin: tag\n    stress_source:\
+  \ pending\n    tags: adj:n:v_mis:pron:pos:subst\n  - form: твойому\n    learner: false\n    markers:\n    - marker: subst\n\
+  \      marker_class: nonstandard\n      origin: tag\n    stress_source: pending\n    tags: adj:n:v_mis:pron:pos:subst\n\
+  \  - form: твому\n    learner: false\n    markers:\n    - marker: subst\n      marker_class: nonstandard\n      origin:\
+  \ tag\n    stress_source: pending\n    tags: adj:n:v_mis:pron:pos:subst\n  - form: твоє\n    learner: true\n    markers:\
+  \ []\n    stress_source: ulif\n    stressed: твоє́\n    tags: adj:n:v_naz:pron:pos\n  - form: твоїм\n    learner: true\n\
+  \    markers: []\n    stress_source: ulif\n    stressed: твої́м\n    tags: adj:n:v_oru:pron:pos\n  - form: твого\n    learner:\
+  \ true\n    markers: []\n    stress_source: ulif\n    stressed: твого́\n    tags: adj:n:v_rod:pron:pos\n  - form: твойого\n\
+  \    learner: false\n    markers:\n    - marker: arch\n      marker_class: archaic\n      origin: tag\n    stress_source:\
+  \ pending\n    tags: adj:n:v_rod:pron:pos:arch\n  - form: твоє\n    learner: true\n    markers: []\n    stress_source: ulif\n\
+  \    stressed: твоє́\n    tags: adj:n:v_zna:pron:pos\n  - form: твоїм\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: твої́м\n    tags: adj:p:v_dav:pron:pos\n  - form: твої\n    learner: true\n    markers: []\n    stress_source:\
+  \ trie\n    stressed: твої́\n    tags: adj:p:v_kly:pron:pos\n  - form: твоїх\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: твої́х\n    tags: adj:p:v_mis:pron:pos\n  - form: твої\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: твої́\n    tags: adj:p:v_naz:pron:pos\n  - form: твоїми\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: твої́ми\n    tags: adj:p:v_oru:pron:pos\n  - form: твоїх\n    learner: true\n    markers: []\n   \
+  \ stress_source: ulif\n    stressed: твої́х\n    tags: adj:p:v_rod:pron:pos\n  - form: твоїх\n    learner: true\n    markers:\
+  \ []\n    stress_source: ulif\n    stressed: твої́х\n    tags: adj:p:v_zna:ranim:pron:pos\n  - form: твої\n    learner:\
+  \ true\n    markers: []\n    stress_source: ulif\n    stressed: твої́\n    tags: adj:p:v_zna:rinanim:pron:pos\n  gloss_en:\
+  \ your\n  gloss_ref:\n    id: 19467\n    row_sha256: 8a2a11cf35600852d5d738b8f8f04e6e97f9d417d8d06a554bab08f516d753cb\n\
+  \    table: dmklinger_uk_en\n  gloss_source: dmklinger_uk_en\n  id: W-011\n  lemma: твій\n  note: 'closed class: possessive\
+  \ pronoun (2nd pers sing); taught at position 8 (things-have-gender)'\n  pos: adj\n  shadow:\n    russian_shadow: false\n\
+  \    score: 0.0\n  ulif:\n    key:\n    - твій\n    - 1\n    row_sha256: a80bc2ac0da9a93b58e265be9a1ae3cb434d2a7f6a46430b84ee495611903e33\n\
+  \    source: ulif\nW-013:\n  cefr:\n    level: A1\n    row_id: 2916\n    row_sha256: 0df13477d1b385b08c5201c542513d7f23ee034f311579e48058a0f960e94764\n\
+  \    source: puls\n  entry:\n    entry_id: 226424\n    source: vesum\n  forms:\n  - form: нашій\n    learner: true\n   \
+  \ markers: []\n    stress_source: ulif\n    stressed: на́шій\n    tags: adj:f:v_dav:pron:pos\n  - form: наша\n    learner:\
+  \ true\n    markers: []\n    stress_source: trie\n    stressed: на́ша\n    tags: adj:f:v_kly:pron:pos\n  - form: нашій\n\
+  \    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: на́шій\n    tags: adj:f:v_mis:pron:pos\n  -\
+  \ form: наша\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: на́ша\n    tags: adj:f:v_naz:pron:pos\n\
+  \  - form: нашою\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: на́шою\n    tags: adj:f:v_oru:pron:pos\n\
+  \  - form: нашої\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: на́шої\n    tags: adj:f:v_rod:pron:pos\n\
+  \  - form: нашу\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: на́шу\n    tags: adj:f:v_zna:pron:pos\n\
+  \  - form: нашому\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: на́шому\n    tags: adj:m:v_dav:pron:pos\n\
+  \  - form: наш\n    learner: true\n    markers: []\n    stress_source: none\n    stressed: наш\n    tags: adj:m:v_kly:pron:pos\n\
+  \  - form: нашому\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: на́шому\n    tags: adj:m:v_mis:pron:pos\n\
+  \  - form: нашім\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: на́шім\n    tags: adj:m:v_mis:pron:pos\n\
+  \  - form: наш\n    learner: true\n    markers: []\n    stress_source: none\n    stressed: наш\n    tags: adj:m:v_naz:pron:pos\n\
+  \  - form: нашим\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: на́шим\n    tags: adj:m:v_oru:pron:pos\n\
+  \  - form: нашого\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: на́шого\n    tags: adj:m:v_rod:pron:pos\n\
+  \  - form: нашого\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: на́шого\n    tags: adj:m:v_zna:ranim:pron:pos\n\
+  \  - form: наш\n    learner: true\n    markers: []\n    stress_source: none\n    stressed: наш\n    tags: adj:m:v_zna:rinanim:pron:pos\n\
+  \  - form: нашому\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: на́шому\n    tags: adj:n:v_dav:pron:pos\n\
+  \  - form: наше\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: на́ше\n    tags: adj:n:v_kly:pron:pos\n\
+  \  - form: нашому\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: на́шому\n    tags: adj:n:v_mis:pron:pos\n\
+  \  - form: нашім\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: на́шім\n    tags: adj:n:v_mis:pron:pos\n\
+  \  - form: наше\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: на́ше\n    tags: adj:n:v_naz:pron:pos\n\
+  \  - form: нашим\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: на́шим\n    tags: adj:n:v_oru:pron:pos\n\
+  \  - form: нашого\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: на́шого\n    tags: adj:n:v_rod:pron:pos\n\
+  \  - form: наше\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: на́ше\n    tags: adj:n:v_zna:pron:pos\n\
+  \  - form: нашим\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: на́шим\n    tags: adj:p:v_dav:pron:pos\n\
+  \  - form: наші\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: на́ші\n    tags: adj:p:v_kly:pron:pos\n\
+  \  - form: наших\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: на́ших\n    tags: adj:p:v_mis:pron:pos\n\
+  \  - form: наші\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: на́ші\n    tags: adj:p:v_naz:pron:pos\n\
+  \  - form: нашими\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: на́шими\n    tags: adj:p:v_oru:pron:pos\n\
+  \  - form: наших\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: на́ших\n    tags: adj:p:v_rod:pron:pos\n\
+  \  - form: наших\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: на́ших\n    tags: adj:p:v_zna:ranim:pron:pos\n\
+  \  - form: наші\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: на́ші\n    tags: adj:p:v_zna:rinanim:pron:pos\n\
+  \  gloss_en: our\n  gloss_ref:\n    id: 19278\n    row_sha256: d0bea47dc84d9f8dac29e08d1d23581265659c2dfac9dd130b1fd21bfd15db1e\n\
+  \    table: dmklinger_uk_en\n  gloss_source: dmklinger_uk_en\n  id: W-013\n  lemma: наш\n  note: 'closed class: possessive\
+  \ pronoun (1st pers plur); basic possessive reference'\n  pos: adj\n  shadow:\n    russian_shadow: false\n    score: 0.0\n\
+  \  ulif:\n    key:\n    - наш\n    - 1\n    row_sha256: 571a5c7eeeeedee41d7b40373377592c12b757f5ab90c887a3744614686473f5\n\
+  \    source: ulif\nW-014:\n  cefr:\n    level: A1\n    row_id: 5583\n    row_sha256: ff773a8ac48d9a01b7ec16060196e4ea28e40f84956bae35135e002d45588996\n\
+  \    source: puls\n  entry:\n    entry_id: 35684\n    source: vesum\n  forms:\n  - form: вашій\n    learner: true\n    markers:\
+  \ []\n    stress_source: ulif\n    stressed: ва́шій\n    tags: adj:f:v_dav:pron:pos\n  - form: ваша\n    learner: true\n\
+  \    markers: []\n    stress_source: trie\n    stressed: ва́ша\n    tags: adj:f:v_kly:pron:pos\n  - form: вашій\n    learner:\
+  \ true\n    markers: []\n    stress_source: ulif\n    stressed: ва́шій\n    tags: adj:f:v_mis:pron:pos\n  - form: ваша\n\
+  \    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ва́ша\n    tags: adj:f:v_naz:pron:pos\n  - form:\
+  \ вашою\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ва́шою\n    tags: adj:f:v_oru:pron:pos\n\
+  \  - form: вашої\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ва́шої\n    tags: adj:f:v_rod:pron:pos\n\
+  \  - form: вашу\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ва́шу\n    tags: adj:f:v_zna:pron:pos\n\
+  \  - form: вашому\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ва́шому\n    tags: adj:m:v_dav:pron:pos\n\
+  \  - form: ваш\n    learner: true\n    markers: []\n    stress_source: none\n    stressed: ваш\n    tags: adj:m:v_kly:pron:pos\n\
+  \  - form: вашому\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ва́шому\n    tags: adj:m:v_mis:pron:pos\n\
+  \  - form: вашім\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ва́шім\n    tags: adj:m:v_mis:pron:pos\n\
+  \  - form: ваш\n    learner: true\n    markers: []\n    stress_source: none\n    stressed: ваш\n    tags: adj:m:v_naz:pron:pos\n\
+  \  - form: вашим\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ва́шим\n    tags: adj:m:v_oru:pron:pos\n\
+  \  - form: вашого\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ва́шого\n    tags: adj:m:v_rod:pron:pos\n\
+  \  - form: вашого\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ва́шого\n    tags: adj:m:v_zna:ranim:pron:pos\n\
+  \  - form: ваш\n    learner: true\n    markers: []\n    stress_source: none\n    stressed: ваш\n    tags: adj:m:v_zna:rinanim:pron:pos\n\
+  \  - form: вашому\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ва́шому\n    tags: adj:n:v_dav:pron:pos\n\
+  \  - form: ваше\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: ва́ше\n    tags: adj:n:v_kly:pron:pos\n\
+  \  - form: вашому\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ва́шому\n    tags: adj:n:v_mis:pron:pos\n\
+  \  - form: вашім\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ва́шім\n    tags: adj:n:v_mis:pron:pos\n\
+  \  - form: ваше\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ва́ше\n    tags: adj:n:v_naz:pron:pos\n\
+  \  - form: вашим\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ва́шим\n    tags: adj:n:v_oru:pron:pos\n\
+  \  - form: вашого\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ва́шого\n    tags: adj:n:v_rod:pron:pos\n\
+  \  - form: ваше\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ва́ше\n    tags: adj:n:v_zna:pron:pos\n\
+  \  - form: вашим\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ва́шим\n    tags: adj:p:v_dav:pron:pos\n\
+  \  - form: ваші\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: ва́ші\n    tags: adj:p:v_kly:pron:pos\n\
+  \  - form: ваших\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ва́ших\n    tags: adj:p:v_mis:pron:pos\n\
+  \  - form: ваші\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ва́ші\n    tags: adj:p:v_naz:pron:pos\n\
+  \  - form: вашими\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ва́шими\n    tags: adj:p:v_oru:pron:pos\n\
+  \  - form: ваших\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ва́ших\n    tags: adj:p:v_rod:pron:pos\n\
+  \  - form: ваших\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ва́ших\n    tags: adj:p:v_zna:ranim:pron:pos\n\
+  \  - form: ваші\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ва́ші\n    tags: adj:p:v_zna:rinanim:pron:pos\n\
+  \  gloss_en: your\n  gloss_ref:\n    id: 19235\n    row_sha256: a8a7eee6d5b15a088e0aaf4b7510525ea0d929b04dfd4460a746386dbf479db0\n\
+  \    table: dmklinger_uk_en\n  gloss_source: dmklinger_uk_en\n  id: W-014\n  lemma: ваш\n  note: 'closed class: possessive\
+  \ pronoun (2nd pers plur); basic possessive reference'\n  pos: adj\n  shadow:\n    russian_shadow: false\n    score: 0.0\n\
+  \  ulif:\n    key:\n    - ваш\n    - 2\n    row_sha256: f2ef9ec1633df2eb6b76c55414e4def171cab9a3681a9c5ed3d756cce048894c\n\
+  \    source: ulif\nW-015:\n  cefr:\n    level: A1\n    row_id: 3941\n    row_sha256: f8e6e61c495d129ef2982010eae1451b13c57684823b497c53494683623b3bad\n\
+  \    source: puls\n  entry:\n    entry_id: 157361\n    source: vesum\n  forms:\n  - form: їхній\n    learner: true\n   \
+  \ markers: []\n    stress_source: ulif\n    stressed: ї́хній\n    tags: adj:f:v_dav:pron:pos\n  - form: їхній\n    learner:\
+  \ true\n    markers: []\n    stress_source: ulif\n    stressed: ї́хній\n    tags: adj:f:v_mis:pron:pos\n  - form: їхня\n\
+  \    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ї́хня\n    tags: adj:f:v_naz:pron:pos\n  - form:\
+  \ їхняя\n    learner: false\n    markers: []\n    stress_source: pending\n    tags: adj:f:v_naz:pron:pos:long\n  - form:\
+  \ їхньою\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ї́хньою\n    tags: adj:f:v_oru:pron:pos\n\
+  \  - form: їхньої\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ї́хньої\n    tags: adj:f:v_rod:pron:pos\n\
+  \  - form: їхню\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ї́хню\n    tags: adj:f:v_zna:pron:pos\n\
+  \  - form: їхнюю\n    learner: false\n    markers: []\n    stress_source: pending\n    tags: adj:f:v_zna:pron:pos:long\n\
+  \  - form: їхньому\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ї́хньому\n    tags: adj:m:v_dav:pron:pos\n\
+  \  - form: їхньому\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ї́хньому\n    tags: adj:m:v_mis:pron:pos\n\
+  \  - form: їхнім\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ї́хнім\n    tags: adj:m:v_mis:pron:pos\n\
+  \  - form: їхній\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ї́хній\n    tags: adj:m:v_naz:pron:pos\n\
+  \  - form: їхнім\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ї́хнім\n    tags: adj:m:v_oru:pron:pos\n\
+  \  - form: їхнього\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ї́хнього\n    tags: adj:m:v_rod:pron:pos\n\
+  \  - form: їхнього\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ї́хнього\n    tags: adj:m:v_zna:ranim:pron:pos\n\
+  \  - form: їхній\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ї́хній\n    tags: adj:m:v_zna:rinanim:pron:pos\n\
+  \  - form: їхньому\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ї́хньому\n    tags: adj:n:v_dav:pron:pos\n\
+  \  - form: їхньому\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ї́хньому\n    tags: adj:n:v_mis:pron:pos\n\
+  \  - form: їхнім\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ї́хнім\n    tags: adj:n:v_mis:pron:pos\n\
+  \  - form: їхнє\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ї́хнє\n    tags: adj:n:v_naz:pron:pos\n\
+  \  - form: їхнєє\n    learner: false\n    markers: []\n    stress_source: pending\n    tags: adj:n:v_naz:pron:pos:long\n\
+  \  - form: їхнім\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ї́хнім\n    tags: adj:n:v_oru:pron:pos\n\
+  \  - form: їхнього\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ї́хнього\n    tags: adj:n:v_rod:pron:pos\n\
+  \  - form: їхнє\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ї́хнє\n    tags: adj:n:v_zna:pron:pos\n\
+  \  - form: їхнєє\n    learner: false\n    markers: []\n    stress_source: pending\n    tags: adj:n:v_zna:pron:pos:long\n\
+  \  - form: їхнім\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ї́хнім\n    tags: adj:p:v_dav:pron:pos\n\
+  \  - form: їхніх\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ї́хніх\n    tags: adj:p:v_mis:pron:pos\n\
+  \  - form: їхні\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ї́хні\n    tags: adj:p:v_naz:pron:pos\n\
+  \  - form: їхнії\n    learner: false\n    markers: []\n    stress_source: pending\n    tags: adj:p:v_naz:pron:pos:long\n\
+  \  - form: їхніми\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ї́хніми\n    tags: adj:p:v_oru:pron:pos\n\
+  \  - form: їхніх\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ї́хніх\n    tags: adj:p:v_rod:pron:pos\n\
+  \  - form: їхніх\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ї́хніх\n    tags: adj:p:v_zna:ranim:pron:pos\n\
+  \  - form: їхні\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ї́хні\n    tags: adj:p:v_zna:rinanim:pron:pos\n\
+  \  - form: їхнії\n    learner: false\n    markers: []\n    stress_source: pending\n    tags: adj:p:v_zna:rinanim:pron:pos:long\n\
+  \  gloss_en: their\n  gloss_ref:\n    id: 20670\n    row_sha256: 9dbf2c785da8bf9835d64c4c74d3340c17b4980b0f32d160213194f185d0f747\n\
+  \    table: dmklinger_uk_en\n  gloss_source: dmklinger_uk_en\n  id: W-015\n  lemma: їхній\n  note: 'closed class: possessive\
+  \ pronoun (3rd pers plur); basic possessive reference'\n  pos: adj\n  shadow:\n    russian_shadow: false\n    score: 0.0\n\
+  \  ulif:\n    key:\n    - ї́хній\n    - 1\n    row_sha256: 2854e4ef3674de7aa53e2571578488a31071e5f24fd9ab12311b79cf5c7d3fa3\n\
+  \    source: ulif\nW-081:\n  cefr:\n    level: A1\n    row_id: 3332\n    row_sha256: 30594e98128f860eb1fa035b042452b9fbd1510a707104d2a1e569daec8b4bfa\n\
+  \    source: puls\n  entry:\n    entry_id: 195009\n    source: vesum\n  forms:\n  - form: мамі\n    learner: true\n    markers:\
+  \ []\n    stress_source: ulif\n    stressed: ма́мі\n    tags: noun:anim:f:v_dav\n  - form: мамо\n    learner: true\n   \
+  \ markers: []\n    stress_source: ulif\n    stressed: ма́мо\n    tags: noun:anim:f:v_kly\n  - form: ма\n    learner: true\n\
+  \    markers: []\n    stress_source: none\n    stressed: ма\n    tags: noun:anim:f:v_kly:short\n  - form: мам\n    learner:\
+  \ true\n    markers: []\n    stress_source: none\n    stressed: мам\n    tags: noun:anim:f:v_kly:short\n  - form: мамі\n\
+  \    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ма́мі\n    tags: noun:anim:f:v_mis\n  - form:\
+  \ мама\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ма́ма\n    tags: noun:anim:f:v_naz\n\
+  \  - form: мамою\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ма́мою\n    tags: noun:anim:f:v_oru\n\
+  \  - form: мами\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ма́ми\n    tags: noun:anim:f:v_rod\n\
+  \  - form: маму\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ма́му\n    tags: noun:anim:f:v_zna\n\
+  \  - form: мамам\n    learner: true\n    markers: []\n    stress_candidates:\n    - override_applied: false\n      required_tags:\n\
+  \      - Animacy=Anim\n      - Case=Dat\n      - Gender=Fem\n      - Number=Plur\n      - upos=NOUN\n      stressed_form:\
+  \ ма́ма́м\n      unstressed_form: мамам\n      vesum:\n        lemma: мама\n        pos: noun\n        tags: noun:anim:p:v_dav\n\
+  \      vowel_index: 1\n      vowel_indices:\n      - 1\n      - 3\n    stress_source: pending\n    tags: noun:anim:p:v_dav\n\
+  \  - form: мами\n    learner: true\n    markers: []\n    stress_candidates:\n    - override_applied: false\n      required_tags:\n\
+  \      - Animacy=Anim\n      - Case=Voc\n      - Gender=Fem\n      - Number=Plur\n      - upos=NOUN\n      stressed_form:\
+  \ ма́ми́\n      unstressed_form: мами\n      vesum:\n        lemma: мама\n        pos: noun\n        tags: noun:anim:p:v_kly\n\
+  \      vowel_index: 1\n      vowel_indices:\n      - 1\n      - 3\n    stress_source: pending\n    tags: noun:anim:p:v_kly\n\
+  \  - form: мамах\n    learner: true\n    markers: []\n    stress_candidates:\n    - override_applied: false\n      required_tags:\n\
+  \      - Animacy=Anim\n      - Case=Loc\n      - Gender=Fem\n      - Number=Plur\n      - upos=NOUN\n      stressed_form:\
+  \ ма́ма́х\n      unstressed_form: мамах\n      vesum:\n        lemma: мама\n        pos: noun\n        tags: noun:anim:p:v_mis\n\
+  \      vowel_index: 1\n      vowel_indices:\n      - 1\n      - 3\n    stress_source: pending\n    tags: noun:anim:p:v_mis\n\
+  \  - form: мами\n    learner: true\n    markers: []\n    stress_candidates:\n    - override_applied: false\n      required_tags:\n\
+  \      - Animacy=Anim\n      - Case=Nom\n      - Gender=Fem\n      - Number=Plur\n      - upos=NOUN\n      stressed_form:\
+  \ ма́ми́\n      unstressed_form: мами\n      vesum:\n        lemma: мама\n        pos: noun\n        tags: noun:anim:p:v_naz\n\
+  \      vowel_index: 1\n      vowel_indices:\n      - 1\n      - 3\n    stress_source: pending\n    tags: noun:anim:p:v_naz\n\
+  \  - form: мамами\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ма́мами\n    tags: noun:anim:p:v_oru\n\
+  \  - form: мам\n    learner: true\n    markers: []\n    stress_source: none\n    stressed: мам\n    tags: noun:anim:p:v_rod\n\
+  \  - form: мамів\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: мамі́в\n    tags: noun:anim:p:v_rod\n\
+  \  - form: мам\n    learner: true\n    markers: []\n    stress_source: none\n    stressed: мам\n    tags: noun:anim:p:v_zna\n\
+  \  - form: мамів\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: мамі́в\n    tags: noun:anim:p:v_zna\n\
+  \  - form: мами\n    learner: true\n    markers: []\n    stress_source: pending\n    tags: noun:anim:p:v_zna:rare\n  gloss_basis:\n\
+  \    binding: _sense_bindings.yaml#W-081\n    locator: p200 Словничок#47\n    method: ohoiko_reference\n  gloss_en: mom\n\
+  \  gloss_ref:\n    id: 1466\n    row_sha256: d5f9de7f1117c7fc09e215226baa3687441d7908fce2cb941885b973e0523fb0\n    table:\
+  \ dmklinger_uk_en\n  gloss_source: dmklinger_uk_en\n  id: W-081\n  lemma: мама\n  note: First decodable CVCV word on primer\
+  \ letter pages.\n  pos: noun\n  shadow:\n    russian_shadow: false\n    score: 0.0\n  ulif:\n    key:\n    - ма́ма\n   \
+  \ - 2\n    row_sha256: 0f1a4994c2ac233c90a4d7631ef85cbe9a4e24741a9e5bdab02a9914313a051a\n    source: ulif\nW-101:\n  cefr:\n\
+  \    level: A1\n    row_id: 747\n    row_sha256: 4d9f954eeec63d669bd463f10df98cf0b27b43b60690f172e03f70fd43f38370\n    source:\
+  \ puls\n  entry:\n    entry_id: 382151\n    source: vesum\n  forms:\n  - form: татові\n    learner: true\n    markers: []\n\
+  \    stress_source: ulif\n    stressed: та́тові\n    tags: noun:anim:m:v_dav\n  - form: тату\n    learner: true\n    markers:\
+  \ []\n    stress_source: ulif\n    stressed: та́ту\n    tags: noun:anim:m:v_dav\n  - form: тату\n    learner: true\n   \
+  \ markers: []\n    stress_source: ulif\n    stressed: та́ту\n    tags: noun:anim:m:v_kly\n  - form: тат\n    learner: true\n\
+  \    markers: []\n    stress_source: none\n    stressed: тат\n    tags: noun:anim:m:v_kly:short\n  - form: татові\n    learner:\
+  \ true\n    markers: []\n    stress_source: ulif\n    stressed: та́тові\n    tags: noun:anim:m:v_mis\n  - form: тату\n \
+  \   learner: true\n    markers: []\n    stress_source: pending\n    tags: noun:anim:m:v_mis\n  - form: таті\n    learner:\
+  \ true\n    markers: []\n    stress_source: ulif\n    stressed: та́ті\n    tags: noun:anim:m:v_mis\n  - form: тато\n   \
+  \ learner: true\n    markers: []\n    stress_source: ulif\n    stressed: та́то\n    tags: noun:anim:m:v_naz\n  - form: татом\n\
+  \    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: та́том\n    tags: noun:anim:m:v_oru\n  - form:\
+  \ тата\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: та́та\n    tags: noun:anim:m:v_rod\n\
+  \  - form: тата\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: та́та\n    tags: noun:anim:m:v_zna\n\
+  \  - form: татам\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: та́там\n    tags: noun:anim:p:v_dav\n\
+  \  - form: тати\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: та́ти\n    tags: noun:anim:p:v_kly\n\
+  \  - form: татах\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: та́тах\n    tags: noun:anim:p:v_mis\n\
+  \  - form: тати\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: та́ти\n    tags: noun:anim:p:v_naz\n\
+  \  - form: татами\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: та́тами\n    tags: noun:anim:p:v_oru\n\
+  \  - form: татів\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: та́тів\n    tags: noun:anim:p:v_rod\n\
+  \  - form: тат\n    learner: true\n    markers: []\n    stress_source: none\n    stressed: тат\n    tags: noun:anim:p:v_rod:up92\n\
+  \  - form: татів\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: та́тів\n    tags: noun:anim:p:v_zna\n\
+  \  - form: тати\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: та́ти\n    tags: noun:anim:p:v_zna:rare\n\
+  \  gloss_basis:\n    binding: _sense_bindings.yaml#W-101\n    locator: p205 Словничок#644\n    method: ohoiko_reference\n\
+  \  gloss_en: dad\n  gloss_ref:\n    id: 4949\n    row_sha256: b3c5466c0880b4c6a64de2ca7092bcf16797ba50e0dfda128992fdff90e80544\n\
+  \    table: dmklinger_uk_en\n  gloss_source: dmklinger_uk_en\n  id: W-101\n  lemma: тато\n  note: 'Primer part 1 printed\
+  \ page 86: first Т word, printed by syllables.'\n  pos: noun\n  shadow:\n    russian_shadow: false\n    score: 0.0\n  ulif:\n\
+  \    key:\n    - та́то\n    - 1\n    row_sha256: b4a842fe28505096959d5627d7c2f1739c184413a43eac925e67194633287772\n    source:\
+  \ ulif\nW-202:\n  cefr:\n    level: A1\n    row_id: 4732\n    row_sha256: 7848a8a34e7aeb8e262aa2b4dc2edc5a6316f64ee0429f3cc3c1b7564e9d7dfe\n\
+  \    source: puls\n  entry:\n    entry_id: 96584\n    source: vesum\n  forms:\n  - form: дитині\n    learner: true\n   \
+  \ markers: []\n    stress_source: ulif\n    stressed: дити́ні\n    tags: noun:anim:f:v_dav\n  - form: дитино\n    learner:\
+  \ true\n    markers: []\n    stress_source: ulif\n    stressed: дити́но\n    tags: noun:anim:f:v_kly\n  - form: дитині\n\
+  \    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: дити́ні\n    tags: noun:anim:f:v_mis\n  - form:\
+  \ дитина\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: дити́на\n    tags: noun:anim:f:v_naz\n\
+  \  - form: дитиною\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: дити́ною\n    tags: noun:anim:f:v_oru\n\
+  \  - form: дитини\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: дити́ни\n    tags: noun:anim:f:v_rod\n\
+  \  - form: дитину\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: дити́ну\n    tags: noun:anim:f:v_zna\n\
+  \  - form: дітям\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ді́тям\n    tags: noun:anim:p:v_dav\n\
+  \  - form: діти\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ді́ти\n    tags: noun:anim:p:v_kly\n\
+  \  - form: дітях\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ді́тях\n    tags: noun:anim:p:v_mis\n\
+  \  - form: дитини\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: дити́ни\n    tags: noun:anim:p:v_naz\n\
+  \  - form: діти\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ді́ти\n    tags: noun:anim:p:v_naz\n\
+  \  - form: дітьми\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ді́тьми\n    tags: noun:anim:p:v_oru\n\
+  \  - form: дітей\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: діте́й\n    tags: noun:anim:p:v_rod\n\
+  \  - form: дитини\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: дити́ни\n    tags: noun:anim:p:v_zna\n\
+  \  - form: дітей\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: діте́й\n    tags: noun:anim:p:v_zna\n\
+  \  - form: діти\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: ді́ти\n    tags: noun:anim:p:v_zna:rare\n\
+  \  gloss_en: child\n  gloss_ref:\n    id: 613\n    row_sha256: c79766915aa58742e455d7733a44e80b9b3aacbfcda65520f1ae4bb7ff33ae8b\n\
+  \    table: dmklinger_uk_en\n  gloss_source: dmklinger_uk_en\n  id: W-202\n  lemma: дитина\n  meaning: child\n  note: 'Pilot\
+  \ #8425 arc r6 position 4; VESUM analysis and ULIF local-copy evidence checked through Sources.'\n  pos: noun\n  shadow:\n\
+  \    russian_shadow: false\n    score: 0.0\n  ulif:\n    key:\n    - дити́на\n    - 1\n    row_sha256: 3fbf9d445869e38bd0ace198bdddae71fc70a450a6c6e5988bddcc180a973cdb\n\
+  \    source: ulif\nW-203:\n  cefr:\n    level: A1\n    row_id: 3788\n    row_sha256: 130eca6a58a3d27c17eabde2cb003ffb60d09482038491238e4b70e27895b3e4\n\
+  \    source: puls\n  entry:\n    entry_id: 167171\n    source: vesum\n  forms:\n  - form: котові\n    learner: true\n  \
+  \  markers: []\n    stress_source: ulif\n    stressed: кото́ві\n    tags: noun:anim:m:v_dav\n  - form: коту\n    learner:\
+  \ true\n    markers: []\n    stress_source: ulif\n    stressed: коту́\n    tags: noun:anim:m:v_dav\n  - form: коте\n   \
+  \ learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ко́те\n    tags: noun:anim:m:v_kly\n  - form: коть\n\
+  \    learner: true\n    markers: []\n    stress_source: none\n    stressed: коть\n    tags: noun:anim:m:v_kly:short\n  -\
+  \ form: котові\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: кото́ві\n    tags: noun:anim:m:v_mis\n\
+  \  - form: коту\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: коту́\n    tags: noun:anim:m:v_mis\n\
+  \  - form: коті\n    learner: true\n    markers: []\n    stress_source: pending\n    tags: noun:anim:m:v_mis\n  - form:\
+  \ кіт\n    learner: true\n    markers: []\n    stress_source: none\n    stressed: кіт\n    tags: noun:anim:m:v_naz\n  -\
+  \ form: котом\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: кото́м\n    tags: noun:anim:m:v_oru\n\
+  \  - form: кота\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: кота́\n    tags: noun:anim:m:v_rod\n\
+  \  - form: кота\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: кота́\n    tags: noun:anim:m:v_zna\n\
+  \  - form: котам\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: кота́м\n    tags: noun:anim:p:v_dav\n\
+  \  - form: коти\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: коти́\n    tags: noun:anim:p:v_kly\n\
+  \  - form: котах\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: кота́х\n    tags: noun:anim:p:v_mis\n\
+  \  - form: коти\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: коти́\n    tags: noun:anim:p:v_naz\n\
+  \  - form: котами\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: кота́ми\n    tags: noun:anim:p:v_oru\n\
+  \  - form: котів\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: коті́в\n    tags: noun:anim:p:v_rod\n\
+  \  - form: коти\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: коти́\n    tags: noun:anim:p:v_zna\n\
+  \  - form: котів\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: коті́в\n    tags: noun:anim:p:v_zna\n\
+  \  gloss_en: cat\n  gloss_ref:\n    id: 5719\n    row_sha256: 4e3db43e1ac5d8da3ab6067f9dd4c1eb3dedd65f8467fdde8dcbae20c6ffd3a7\n\
+  \    table: dmklinger_uk_en\n  gloss_source: dmklinger_uk_en\n  id: W-203\n  lemma: кіт\n  meaning: cat\n  note: 'Pilot\
+  \ #8425 arc r6 position 4; VESUM analysis and ULIF local-copy evidence checked through Sources.'\n  pos: noun\n  shadow:\n\
+  \    russian_shadow: false\n    score: 0.0\n  ulif:\n    key:\n    - кіт\n    - 2\n    row_sha256: 65129d275aa95af7914272438e012c0ee86210ce893bbb1aaccb7ad35b1d27d0\n\
+  \    source: ulif\nW-204:\n  cefr:\n    level: A1\n    row_id: 3764\n    row_sha256: f90ffb8616df8c0479156c56b9253e96e02319f6fa7df08b87ec1c2c4990689d\n\
+  \    source: puls\n  entry:\n    entry_id: 168709\n    source: vesum\n  forms:\n  - form: книжці\n    learner: true\n  \
+  \  markers: []\n    stress_source: ulif\n    stressed: кни́жці\n    tags: noun:inanim:f:v_dav\n  - form: книжко\n    learner:\
+  \ true\n    markers: []\n    stress_source: ulif\n    stressed: кни́жко\n    tags: noun:inanim:f:v_kly\n  - form: книжці\n\
+  \    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: кни́жці\n    tags: noun:inanim:f:v_mis\n  -\
+  \ form: книжка\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: кни́жка\n    tags: noun:inanim:f:v_naz\n\
+  \  - form: книжкою\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: кни́жкою\n    tags: noun:inanim:f:v_oru\n\
+  \  - form: книжки\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: кни́жки\n    tags: noun:inanim:f:v_rod\n\
+  \  - form: книжку\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: кни́жку\n    tags: noun:inanim:f:v_zna\n\
+  \  - form: книжкам\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: книжка́м\n    tags: noun:inanim:p:v_dav\n\
+  \  - form: книжки\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: книжки́\n    tags: noun:inanim:p:v_kly\n\
+  \  - form: книжках\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: книжка́х\n    tags: noun:inanim:p:v_mis\n\
+  \  - form: книжки\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: книжки́\n    tags: noun:inanim:p:v_naz\n\
+  \  - form: книжками\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: книжка́ми\n    tags: noun:inanim:p:v_oru\n\
+  \  - form: книжок\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: книжо́к\n    tags: noun:inanim:p:v_rod\n\
+  \  - form: книжки\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: книжки́\n    tags: noun:inanim:p:v_zna\n\
+  \  gloss_en: book\n  gloss_ref:\n    id: 622\n    row_sha256: 21362b116f32ca0dc144a9a8c7e6b5e71572edf98929f47b546e5736809b7a76\n\
+  \    table: dmklinger_uk_en\n  gloss_source: dmklinger_uk_en\n  id: W-204\n  lemma: книжка\n  meaning: book\n  note: 'Pilot\
+  \ #8425 arc r6 position 8; VESUM analysis and ULIF local-copy evidence checked through Sources.'\n  pos: noun\n  shadow:\n\
+  \    russian_shadow: false\n    score: 0.0\n  ulif:\n    key:\n    - кни́жка\n    - 1\n    row_sha256: f3746cc1135ff0903378f24b0869d9746d77bd2237ab50d11868d34b83905db7\n\
+  \    source: ulif\nW-206:\n  cefr:\n    level: A1\n    row_id: 1226\n    row_sha256: a3e167a0a9af3a50dbd6e4ca8d4b68d08e11b7c85b3259587ecd1bcabe05ecf7\n\
+  \    source: puls\n  entry:\n    entry_id: 356837\n    source: vesum\n  forms:\n  - form: сестрі\n    learner: true\n  \
+  \  markers: []\n    stress_source: ulif\n    stressed: сестрі́\n    tags: noun:anim:f:v_dav\n  - form: сестро\n    learner:\
+  \ true\n    markers: []\n    stress_source: ulif\n    stressed: се́стро\n    tags: noun:anim:f:v_kly\n  - form: сестрі\n\
+  \    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: сестрі́\n    tags: noun:anim:f:v_mis\n  - form:\
+  \ сестра\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: сестра́\n    tags: noun:anim:f:v_naz\n\
+  \  - form: сестрою\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: сестро́ю\n    tags: noun:anim:f:v_oru\n\
+  \  - form: сестри\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: сестри́\n    tags: noun:anim:f:v_rod\n\
+  \  - form: сестру\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: сестру́\n    tags: noun:anim:f:v_zna\n\
+  \  - form: сестрам\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: се́страм\n    tags: noun:anim:p:v_dav\n\
+  \  - form: сестри\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: се́стри\n    tags: noun:anim:p:v_kly\n\
+  \  - form: сестрах\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: се́страх\n    tags: noun:anim:p:v_mis\n\
+  \  - form: сестри\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: се́стри\n    tags: noun:anim:p:v_naz\n\
+  \  - form: сестрами\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: се́страми\n    tags: noun:anim:p:v_oru\n\
+  \  - form: сестер\n    learner: true\n    markers: []\n    stress_candidates:\n    - override_applied: false\n      required_tags:\n\
+  \      - Animacy=Anim\n      - Case=Gen\n      - Gender=Fem\n      - Number=Plur\n      - upos=NOUN\n      stressed_form:\
+  \ се́сте́р\n      unstressed_form: сестер\n      vesum:\n        lemma: сестра\n        pos: noun\n        tags: noun:anim:p:v_rod\n\
+  \      vowel_index: 1\n      vowel_indices:\n      - 1\n      - 4\n    stress_source: pending\n    tags: noun:anim:p:v_rod\n\
+  \  - form: сестер\n    learner: true\n    markers: []\n    stress_candidates:\n    - override_applied: false\n      required_tags:\n\
+  \      - Animacy=Anim\n      - Case=Acc\n      - Gender=Fem\n      - Number=Plur\n      - upos=NOUN\n      stressed_form:\
+  \ се́сте́р\n      unstressed_form: сестер\n      vesum:\n        lemma: сестра\n        pos: noun\n        tags: noun:anim:p:v_zna\n\
+  \      vowel_index: 1\n      vowel_indices:\n      - 1\n      - 4\n    stress_source: pending\n    tags: noun:anim:p:v_zna\n\
+  \  - form: сестри\n    learner: true\n    markers: []\n    stress_source: pending\n    tags: noun:anim:p:v_zna:rare\n  gloss_en:\
+  \ sister\n  gloss_ref:\n    id: 2248\n    row_sha256: 1b3bf58a44517010d74a0c46ff8483ae041b007a1acefb6fcd255f781c1a5046\n\
+  \    table: dmklinger_uk_en\n  gloss_source: dmklinger_uk_en\n  id: W-206\n  lemma: сестра\n  meaning: sister\n  note: 'Pilot\
+  \ #8425 arc r6 position 4; VESUM analysis and ULIF local-copy evidence checked through Sources.'\n  pos: noun\n  shadow:\n\
+  \    russian_shadow: false\n    score: 0.0\n  ulif:\n    key:\n    - сестра́\n    - 2\n    row_sha256: c977f5cb6a0eaafc6ae220c4620a1b653858db7f1ee496dec8567dacdf5abe87\n\
+  \    source: ulif\nW-207:\n  cefr:\n    level: A1\n    row_id: 717\n    row_sha256: 1172eeba24fea51c0b879d337ba6a4a7c550d39f4d0f21f067ca26f582753193\n\
+  \    source: puls\n  entry:\n    entry_id: 383748\n    source: vesum\n  forms:\n  - form: телефонові\n    learner: true\n\
+  \    markers: []\n    stress_source: ulif\n    stressed: телефо́нові\n    tags: noun:inanim:m:v_dav\n  - form: телефону\n\
+  \    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: телефо́ну\n    tags: noun:inanim:m:v_dav\n \
+  \ - form: телефоне\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: телефо́не\n    tags: noun:inanim:m:v_kly\n\
+  \  - form: телефонові\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: телефо́нові\n    tags:\
+  \ noun:inanim:m:v_mis\n  - form: телефону\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: телефо́ну\n\
+  \    tags: noun:inanim:m:v_mis\n  - form: телефоні\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed:\
+  \ телефо́ні\n    tags: noun:inanim:m:v_mis\n  - form: телефон\n    learner: true\n    markers: []\n    stress_source: ulif\n\
+  \    stressed: телефо́н\n    tags: noun:inanim:m:v_naz\n  - form: телефоном\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: телефо́ном\n    tags: noun:inanim:m:v_oru\n  - form: телефона\n    learner: true\n    markers: []\n\
+  \    stress_source: pending\n    tags: noun:inanim:m:v_rod\n  - form: телефону\n    learner: true\n    markers: []\n   \
+  \ stress_source: ulif\n    stressed: телефо́ну\n    tags: noun:inanim:m:v_rod\n  - form: телефон\n    learner: true\n  \
+  \  markers: []\n    stress_source: ulif\n    stressed: телефо́н\n    tags: noun:inanim:m:v_zna\n  - form: телефона\n   \
+  \ learner: true\n    markers: []\n    stress_source: pending\n    tags: noun:inanim:m:v_zna:var\n  - form: телефонам\n \
+  \   learner: true\n    markers: []\n    stress_source: ulif\n    stressed: телефо́нам\n    tags: noun:inanim:p:v_dav\n \
+  \ - form: телефони\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: телефо́ни\n    tags: noun:inanim:p:v_kly\n\
+  \  - form: телефонах\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: телефо́нах\n    tags: noun:inanim:p:v_mis\n\
+  \  - form: телефони\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: телефо́ни\n    tags: noun:inanim:p:v_naz\n\
+  \  - form: телефонами\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: телефо́нами\n    tags:\
+  \ noun:inanim:p:v_oru\n  - form: телефонів\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: телефо́нів\n\
+  \    tags: noun:inanim:p:v_rod\n  - form: телефони\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed:\
+  \ телефо́ни\n    tags: noun:inanim:p:v_zna\n  gloss_en: telephone\n  gloss_ref:\n    id: 2099\n    row_sha256: 329c6be9a5ada083bfd63a92a1672e6798d1062c4f997868e3dc83357ff8ab0a\n\
+  \    table: dmklinger_uk_en\n  gloss_source: dmklinger_uk_en\n  id: W-207\n  lemma: телефон\n  meaning: telephone\n  note:\
+  \ Public gloss re-derived from Sources dmklinger_uk_en row 2099; see pilot-r6-public-provenance.yaml.\n  pos: noun\n  shadow:\n\
+  \    russian_shadow: false\n    score: 0.0\n  ulif:\n    key:\n    - телефо́н\n    - 1\n    row_sha256: daf887179a1f17caf7d1251e96903243b88c42fc59b9e9282cce64b493142a21\n\
+  \    source: ulif\nW-208:\n  cefr:\n    level: A1\n    row_id: 162\n    row_sha256: 0efdb85276a8613a1a33a527378f4f4a37a49473624d8f39de4a7ae3a8d0cd65\n\
+  \    source: puls\n  entry:\n    entry_id: 423467\n    source: vesum\n  forms:\n  - form: шафі\n    learner: true\n    markers:\
+  \ []\n    stress_source: ulif\n    stressed: ша́фі\n    tags: noun:inanim:f:v_dav\n  - form: шафо\n    learner: true\n \
+  \   markers: []\n    stress_source: ulif\n    stressed: ша́фо\n    tags: noun:inanim:f:v_kly\n  - form: шафі\n    learner:\
+  \ true\n    markers: []\n    stress_source: ulif\n    stressed: ша́фі\n    tags: noun:inanim:f:v_mis\n  - form: шафа\n \
+  \   learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ша́фа\n    tags: noun:inanim:f:v_naz\n  - form:\
+  \ шафою\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ша́фою\n    tags: noun:inanim:f:v_oru\n\
+  \  - form: шафи\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ша́фи\n    tags: noun:inanim:f:v_rod\n\
+  \  - form: шафу\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ша́фу\n    tags: noun:inanim:f:v_zna\n\
+  \  - form: шафам\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ша́фам\n    tags: noun:inanim:p:v_dav\n\
+  \  - form: шафи\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ша́фи\n    tags: noun:inanim:p:v_kly\n\
+  \  - form: шафах\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ша́фах\n    tags: noun:inanim:p:v_mis\n\
+  \  - form: шафи\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ша́фи\n    tags: noun:inanim:p:v_naz\n\
+  \  - form: шафами\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ша́фами\n    tags: noun:inanim:p:v_oru\n\
+  \  - form: шаф\n    learner: true\n    markers: []\n    stress_source: none\n    stressed: шаф\n    tags: noun:inanim:p:v_rod\n\
+  \  - form: шафи\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ша́фи\n    tags: noun:inanim:p:v_zna\n\
+  \  gloss_en: closet\n  gloss_ref:\n    id: 7057\n    row_sha256: 8bcaf12db3106ec4c7ae648968c0e821144ea964f51608e24223c258dfe90831\n\
+  \    table: dmklinger_uk_en\n  gloss_source: dmklinger_uk_en\n  id: W-208\n  lemma: шафа\n  meaning: closet\n  note: 'Pilot\
+  \ #8425 arc r6 position 8; VESUM analysis and ULIF local-copy evidence checked through Sources.'\n  pos: noun\n  shadow:\n\
+  \    russian_shadow: false\n    score: 0.0\n  ulif:\n    key:\n    - ша́фа\n    - 1\n    row_sha256: 9735f641f41263dda31137d229353a603a4665d216c549567818410b6cdd8a17\n\
+  \    source: ulif\nW-209:\n  entry:\n    entry_id: 172123\n    source: vesum\n  forms:\n  - form: комп'ютерові\n    learner:\
+  \ true\n    markers: []\n    stress_source: ulif\n    stressed: комп'ю́терові\n    tags: noun:inanim:m:v_dav\n  - form:\
+  \ комп'ютеру\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: комп'ю́теру\n    tags: noun:inanim:m:v_dav\n\
+  \  - form: комп'ютере\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: комп'ю́тере\n    tags:\
+  \ noun:inanim:m:v_kly\n  - form: комп'ютерові\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed:\
+  \ комп'ю́терові\n    tags: noun:inanim:m:v_mis\n  - form: комп'ютеру\n    learner: true\n    markers: []\n    stress_source:\
+  \ trie\n    stressed: комп'ю́теру\n    tags: noun:inanim:m:v_mis\n  - form: комп'ютері\n    learner: true\n    markers:\
+  \ []\n    stress_source: ulif\n    stressed: комп'ю́тері\n    tags: noun:inanim:m:v_mis\n  - form: комп'ютер\n    learner:\
+  \ true\n    markers: []\n    stress_source: ulif\n    stressed: комп'ю́тер\n    tags: noun:inanim:m:v_naz\n  - form: комп'ютером\n\
+  \    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: комп'ю́тером\n    tags: noun:inanim:m:v_oru\n\
+  \  - form: комп'ютера\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: комп'ю́тера\n    tags:\
+  \ noun:inanim:m:v_rod\n  - form: комп'ютер\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: комп'ю́тер\n\
+  \    tags: noun:inanim:m:v_zna\n  - form: комп'ютера\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed:\
+  \ комп'ю́тера\n    tags: noun:inanim:m:v_zna:var\n  - form: комп'ютерам\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: комп'ю́терам\n    tags: noun:inanim:p:v_dav\n  - form: комп'ютери\n    learner: true\n    markers:\
+  \ []\n    stress_source: ulif\n    stressed: комп'ю́тери\n    tags: noun:inanim:p:v_kly\n  - form: комп'ютерах\n    learner:\
+  \ true\n    markers: []\n    stress_source: ulif\n    stressed: комп'ю́терах\n    tags: noun:inanim:p:v_mis\n  - form: комп'ютери\n\
+  \    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: комп'ю́тери\n    tags: noun:inanim:p:v_naz\n\
+  \  - form: комп'ютерами\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: комп'ю́терами\n    tags:\
+  \ noun:inanim:p:v_oru\n  - form: комп'ютерів\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed:\
+  \ комп'ю́терів\n    tags: noun:inanim:p:v_rod\n  - form: комп'ютери\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: комп'ю́тери\n    tags: noun:inanim:p:v_zna\n  gloss_en: computer\n  gloss_ref:\n    id: 2491\n   \
+  \ row_sha256: a58f3a8060c6ff22b68bfa3e93bbf0025bf3d3a505f3ea96b2126a3a366761c8\n    table: dmklinger_uk_en\n  gloss_source:\
+  \ dmklinger_uk_en\n  id: W-209\n  lemma: комп'ютер\n  meaning: computer\n  note: 'Pilot #8425 arc r6 position 8; VESUM analysis\
+  \ and ULIF local-copy evidence checked through Sources.'\n  pos: noun\n  shadow:\n    russian_shadow: false\n    score:\
+  \ 0.0\n  ulif:\n    key:\n    - комп'ю́тер\n    - 1\n    row_sha256: fbc073d9c40a03a37f6800ca4fbfa876dbd16e988bc05e7c6ba5a41842207f41\n\
+  \    source: ulif\nW-211:\n  cefr:\n    level: A2\n    row_id: 1333\n    row_sha256: 7da862ab7f29d3f84a6856ed33bfb0d98630145192bb5e56193c2d84cdb6c561\n\
+  \    source: puls\n  entry:\n    entry_id: 348457\n    source: vesum\n  forms:\n  - form: рюкзакові\n    learner: true\n\
+  \    markers: []\n    stress_source: ulif\n    stressed: рюкзако́ві\n    tags: noun:inanim:m:v_dav\n  - form: рюкзаку\n\
+  \    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: рюкзаку́\n    tags: noun:inanim:m:v_dav\n  -\
+  \ form: рюкзаку\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: рюкзаку́\n    tags: noun:inanim:m:v_kly\n\
+  \  - form: рюкзакові\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: рюкзако́ві\n    tags: noun:inanim:m:v_mis\n\
+  \  - form: рюкзаку\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: рюкзаку́\n    tags: noun:inanim:m:v_mis\n\
+  \  - form: рюкзак\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: рюкза́к\n    tags: noun:inanim:m:v_naz\n\
+  \  - form: рюкзаком\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: рюкзако́м\n    tags: noun:inanim:m:v_oru\n\
+  \  - form: рюкзака\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: рюкзака́\n    tags: noun:inanim:m:v_rod\n\
+  \  - form: рюкзак\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: рюкза́к\n    tags: noun:inanim:m:v_zna\n\
+  \  - form: рюкзака\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: рюкзака́\n    tags: noun:inanim:m:v_zna:var\n\
+  \  - form: рюкзакам\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: рюкзака́м\n    tags: noun:inanim:p:v_dav\n\
+  \  - form: рюкзаки\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: рюкзаки́\n    tags: noun:inanim:p:v_kly\n\
+  \  - form: рюкзаках\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: рюкзака́х\n    tags: noun:inanim:p:v_mis\n\
+  \  - form: рюкзаки\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: рюкзаки́\n    tags: noun:inanim:p:v_naz\n\
+  \  - form: рюкзаками\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: рюкзака́ми\n    tags: noun:inanim:p:v_oru\n\
+  \  - form: рюкзаків\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: рюкзакі́в\n    tags: noun:inanim:p:v_rod\n\
+  \  - form: рюкзаки\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: рюкзаки́\n    tags: noun:inanim:p:v_zna\n\
+  \  gloss_en: backpack\n  gloss_ref:\n    id: 10435\n    row_sha256: d40884b00ea3119d42d818e4e57a4d31bfcbd2f8d8f52ea1775bebbfb8a80eea\n\
+  \    table: dmklinger_uk_en\n  gloss_source: dmklinger_uk_en\n  id: W-211\n  lemma: рюкзак\n  meaning: backpack\n  note:\
+  \ 'Pilot #8425 arc r6 position 8; VESUM analysis and ULIF local-copy evidence checked through Sources.'\n  pos: noun\n \
+  \ shadow:\n    russian_shadow: false\n    score: 0.0\n  ulif:\n    key:\n    - рюкза́к\n    - 1\n    row_sha256: 4a7c59585cb4d5c73f7a0684a848bab15a0db5f02d98bcf849b3e373a8690458\n\
+  \    source: ulif\nW-221:\n  cefr:\n    level: A1\n    row_id: 1336\n    row_sha256: f0ebd1950dbd42238dd416d3516c4171822471409fa880b8fb5eafb41096566c\n\
+  \    source: puls\n  entry:\n    entry_id: 348397\n    source: vesum\n  forms:\n  - form: ручці\n    learner: true\n   \
+  \ markers: []\n    stress_source: ulif\n    stressed: ру́чці\n    tags: noun:inanim:f:v_dav\n  - form: ручко\n    learner:\
+  \ true\n    markers: []\n    stress_source: ulif\n    stressed: ру́чко\n    tags: noun:inanim:f:v_kly\n  - form: ручці\n\
+  \    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ру́чці\n    tags: noun:inanim:f:v_mis\n  - form:\
+  \ ручка\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ру́чка\n    tags: noun:inanim:f:v_naz\n\
+  \  - form: ручкою\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ру́чкою\n    tags: noun:inanim:f:v_oru\n\
+  \  - form: ручки\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ру́чки\n    tags: noun:inanim:f:v_rod\n\
+  \  - form: ручку\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ру́чку\n    tags: noun:inanim:f:v_zna\n\
+  \  - form: ручкам\n    learner: true\n    markers: []\n    stress_candidates:\n    - override_applied: false\n      required_tags:\n\
+  \      - Case=Dat\n      - Gender=Fem\n      - Number=Plur\n      - upos=NOUN\n      stressed_form: ру́чкам\n      unstressed_form:\
+  \ ручкам\n      vesum: &id001\n        lemma: ручка\n        pos: noun\n        tags: noun:inanim:p:v_dav\n      vowel_index:\
+  \ 1\n      vowel_indices:\n      - 1\n    - override_applied: false\n      required_tags:\n      - Case=Dat\n      - Gender=Fem\n\
+  \      - Number=Plur\n      - upos=NOUN\n      stressed_form: ру́чка́м\n      unstressed_form: ручкам\n      vesum: *id001\n\
+  \      vowel_index: 1\n      vowel_indices:\n      - 1\n      - 4\n    stress_source: pending\n    tags: noun:inanim:p:v_dav\n\
+  \    unresolvable_by_tags: true\n  - form: ручки\n    learner: true\n    markers: []\n    stress_candidates:\n    - override_applied:\
+  \ false\n      required_tags:\n      - Case=Voc\n      - Gender=Fem\n      - Number=Plur\n      - upos=NOUN\n      stressed_form:\
+  \ ру́чки\n      unstressed_form: ручки\n      vesum: &id002\n        lemma: ручка\n        pos: noun\n        tags: noun:inanim:p:v_kly\n\
+  \      vowel_index: 1\n      vowel_indices:\n      - 1\n    - override_applied: false\n      required_tags:\n      - Case=Voc\n\
+  \      - Gender=Fem\n      - Number=Plur\n      - upos=NOUN\n      stressed_form: ру́чки́\n      unstressed_form: ручки\n\
+  \      vesum: *id002\n      vowel_index: 1\n      vowel_indices:\n      - 1\n      - 4\n    stress_source: pending\n   \
+  \ tags: noun:inanim:p:v_kly\n    unresolvable_by_tags: true\n  - form: ручках\n    learner: true\n    markers: []\n    stress_candidates:\n\
+  \    - override_applied: false\n      required_tags:\n      - Case=Loc\n      - Gender=Fem\n      - Number=Plur\n      -\
+  \ upos=NOUN\n      stressed_form: ру́чках\n      unstressed_form: ручках\n      vesum: &id003\n        lemma: ручка\n  \
+  \      pos: noun\n        tags: noun:inanim:p:v_mis\n      vowel_index: 1\n      vowel_indices:\n      - 1\n    - override_applied:\
+  \ false\n      required_tags:\n      - Case=Loc\n      - Gender=Fem\n      - Number=Plur\n      - upos=NOUN\n      stressed_form:\
+  \ ру́чка́х\n      unstressed_form: ручках\n      vesum: *id003\n      vowel_index: 1\n      vowel_indices:\n      - 1\n\
+  \      - 4\n    stress_source: pending\n    tags: noun:inanim:p:v_mis\n    unresolvable_by_tags: true\n  - form: ручки\n\
+  \    learner: true\n    markers: []\n    stress_candidates:\n    - override_applied: false\n      required_tags:\n     \
+  \ - Case=Nom\n      - Gender=Fem\n      - Number=Plur\n      - upos=NOUN\n      stressed_form: ру́чки\n      unstressed_form:\
+  \ ручки\n      vesum: &id004\n        lemma: ручка\n        pos: noun\n        tags: noun:inanim:p:v_naz\n      vowel_index:\
+  \ 1\n      vowel_indices:\n      - 1\n    - override_applied: false\n      required_tags:\n      - Case=Nom\n      - Gender=Fem\n\
+  \      - Number=Plur\n      - upos=NOUN\n      stressed_form: ру́чки́\n      unstressed_form: ручки\n      vesum: *id004\n\
+  \      vowel_index: 1\n      vowel_indices:\n      - 1\n      - 4\n    stress_source: pending\n    tags: noun:inanim:p:v_naz\n\
+  \    unresolvable_by_tags: true\n  - form: ручками\n    learner: true\n    markers: []\n    stress_candidates:\n    - override_applied:\
+  \ false\n      required_tags:\n      - Case=Ins\n      - Gender=Fem\n      - Number=Plur\n      - upos=NOUN\n      stressed_form:\
+  \ ру́чками\n      unstressed_form: ручками\n      vesum: &id005\n        lemma: ручка\n        pos: noun\n        tags:\
+  \ noun:inanim:p:v_oru\n      vowel_index: 1\n      vowel_indices:\n      - 1\n    - override_applied: false\n      required_tags:\n\
+  \      - Case=Ins\n      - Gender=Fem\n      - Number=Plur\n      - upos=NOUN\n      stressed_form: ру́чка́ми\n      unstressed_form:\
+  \ ручками\n      vesum: *id005\n      vowel_index: 1\n      vowel_indices:\n      - 1\n      - 4\n    stress_source: pending\n\
+  \    tags: noun:inanim:p:v_oru\n    unresolvable_by_tags: true\n  - form: ручок\n    learner: true\n    markers: []\n  \
+  \  stress_candidates:\n    - override_applied: false\n      required_tags:\n      - Case=Gen\n      - Gender=Fem\n     \
+  \ - Number=Plur\n      - upos=NOUN\n      stressed_form: ру́чок\n      unstressed_form: ручок\n      vesum: &id006\n   \
+  \     lemma: ручка\n        pos: noun\n        tags: noun:inanim:p:v_rod\n      vowel_index: 1\n      vowel_indices:\n \
+  \     - 1\n    - override_applied: false\n      required_tags:\n      - Case=Gen\n      - Gender=Fem\n      - Number=Plur\n\
+  \      - upos=NOUN\n      stressed_form: ру́чо́к\n      unstressed_form: ручок\n      vesum: *id006\n      vowel_index:\
+  \ 1\n      vowel_indices:\n      - 1\n      - 3\n    stress_source: pending\n    tags: noun:inanim:p:v_rod\n    unresolvable_by_tags:\
+  \ true\n  - form: ручки\n    learner: true\n    markers: []\n    stress_candidates:\n    - override_applied: false\n   \
+  \   required_tags:\n      - Case=Acc\n      - Gender=Fem\n      - Number=Plur\n      - upos=NOUN\n      stressed_form: ру́чки\n\
+  \      unstressed_form: ручки\n      vesum: &id007\n        lemma: ручка\n        pos: noun\n        tags: noun:inanim:p:v_zna\n\
+  \      vowel_index: 1\n      vowel_indices:\n      - 1\n    - override_applied: false\n      required_tags:\n      - Case=Acc\n\
+  \      - Gender=Fem\n      - Number=Plur\n      - upos=NOUN\n      stressed_form: ру́чки́\n      unstressed_form: ручки\n\
+  \      vesum: *id007\n      vowel_index: 1\n      vowel_indices:\n      - 1\n      - 4\n    stress_source: pending\n   \
+  \ tags: noun:inanim:p:v_zna\n    unresolvable_by_tags: true\n  gloss_en: pen\n  gloss_ref:\n    id: 6366\n    row_sha256:\
+  \ 45cd04fe76f49fc1b4e48ed1e2a92b15d43f0d71caf862db1f9de6b696dd0b2e\n    table: dmklinger_uk_en\n  gloss_source: dmklinger_uk_en\n\
+  \  id: W-221\n  lemma: ручка\n  meaning: pen\n  note: 'Pilot #8425 arc r6 position 8; VESUM analysis and ULIF local-copy\
+  \ evidence checked through Sources.'\n  pos: noun\n  shadow:\n    russian_shadow: false\n    score: 0.0\n  ulif: pending\n\
+  W-224:\n  cefr:\n    level: A1\n    row_id: 3501\n    row_sha256: 009f780d09d4d9a41366056cfaa70ecdbee1efc6ea7faef81f2c48afe1c2c08f\n\
+  \    source: puls\n  entry:\n    entry_id: 184106\n    source: vesum\n  forms:\n  - form: лампі\n    learner: true\n   \
+  \ markers: []\n    stress_source: ulif\n    stressed: ла́мпі\n    tags: noun:inanim:f:v_dav\n  - form: лампо\n    learner:\
+  \ true\n    markers: []\n    stress_source: ulif\n    stressed: ла́мпо\n    tags: noun:inanim:f:v_kly\n  - form: лампі\n\
+  \    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ла́мпі\n    tags: noun:inanim:f:v_mis\n  - form:\
+  \ лампа\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ла́мпа\n    tags: noun:inanim:f:v_naz\n\
+  \  - form: лампою\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ла́мпою\n    tags: noun:inanim:f:v_oru\n\
+  \  - form: лампи\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ла́мпи\n    tags: noun:inanim:f:v_rod\n\
+  \  - form: лампу\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ла́мпу\n    tags: noun:inanim:f:v_zna\n\
+  \  - form: лампам\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ла́мпам\n    tags: noun:inanim:p:v_dav\n\
+  \  - form: лампи\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ла́мпи\n    tags: noun:inanim:p:v_kly\n\
+  \  - form: лампах\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ла́мпах\n    tags: noun:inanim:p:v_mis\n\
+  \  - form: лампи\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ла́мпи\n    tags: noun:inanim:p:v_naz\n\
+  \  - form: лампами\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ла́мпами\n    tags: noun:inanim:p:v_oru\n\
+  \  - form: ламп\n    learner: true\n    markers: []\n    stress_source: none\n    stressed: ламп\n    tags: noun:inanim:p:v_rod\n\
+  \  - form: лампи\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ла́мпи\n    tags: noun:inanim:p:v_zna\n\
+  \  gloss_en: lamp\n  gloss_ref:\n    id: 8184\n    row_sha256: b7896bf546bba72e52d9a437697046b7da6bcccf6ab8c8aed124c3e773a5001e\n\
+  \    table: dmklinger_uk_en\n  gloss_source: dmklinger_uk_en\n  id: W-224\n  lemma: лампа\n  meaning: lamp\n  note: 'Pilot\
+  \ #8425 arc r6 position 8; VESUM analysis and ULIF local-copy evidence checked through Sources.'\n  pos: noun\n  shadow:\n\
+  \    russian_shadow: false\n    score: 0.0\n  ulif:\n    key:\n    - ла́мпа\n    - 1\n    row_sha256: 01b90d4f1526ae98b19b3e3f1b33f71f6425b99ac9e4d44faf40ed13603a48ff\n\
+  \    source: ulif\nW-225:\n  cefr:\n    level: A1\n    row_id: 906\n    row_sha256: 7d8192d900af605a98a897b0ae89ec74d9d54994db6a9a77c6b74a5cea02c057\n\
+  \    source: puls\n  entry:\n    entry_id: 373931\n    source: vesum\n  forms:\n  - form: столові\n    learner: true\n \
+  \   markers: []\n    stress_source: ulif\n    stressed: столо́ві\n    tags: noun:inanim:m:v_dav\n  - form: столу\n    learner:\
+  \ true\n    markers: []\n    stress_source: ulif\n    stressed: столу́\n    tags: noun:inanim:m:v_dav\n  - form: столе\n\
+  \    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: сто́ле\n    tags: noun:inanim:m:v_kly\n  - form:\
+  \ столові\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: столо́ві\n    tags: noun:inanim:m:v_mis\n\
+  \  - form: столу\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: столу́\n    tags: noun:inanim:m:v_mis\n\
+  \  - form: столі\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: столі́\n    tags: noun:inanim:m:v_mis\n\
+  \  - form: стіл\n    learner: true\n    markers: []\n    stress_source: none\n    stressed: стіл\n    tags: noun:inanim:m:v_naz\n\
+  \  - form: столом\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: столо́м\n    tags: noun:inanim:m:v_oru\n\
+  \  - form: стола\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: стола́\n    tags: noun:inanim:m:v_rod\n\
+  \  - form: столу\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: сто́лу\n    tags: noun:inanim:m:v_rod\n\
+  \  - form: стіл\n    learner: true\n    markers: []\n    stress_source: none\n    stressed: стіл\n    tags: noun:inanim:m:v_zna\n\
+  \  - form: стола\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: стола́\n    tags: noun:inanim:m:v_zna:var\n\
+  \  - form: столам\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: стола́м\n    tags: noun:inanim:p:v_dav\n\
+  \  - form: столи\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: столи́\n    tags: noun:inanim:p:v_kly\n\
+  \  - form: столах\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: стола́х\n    tags: noun:inanim:p:v_mis\n\
+  \  - form: столи\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: столи́\n    tags: noun:inanim:p:v_naz\n\
+  \  - form: столами\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: стола́ми\n    tags: noun:inanim:p:v_oru\n\
+  \  - form: столів\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: столі́в\n    tags: noun:inanim:p:v_rod\n\
+  \  - form: столи\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: столи́\n    tags: noun:inanim:p:v_zna\n\
+  \  gloss_en: table\n  gloss_ref:\n    id: 1204\n    row_sha256: 716a906e426c147b67d47f9411dd24be9630a22b39aadd4c224e03380f57f087\n\
+  \    table: dmklinger_uk_en\n  gloss_source: dmklinger_uk_en\n  id: W-225\n  lemma: стіл\n  meaning: table\n  note: 'Pilot\
+  \ #8425 arc r6 position 8; VESUM analysis and ULIF local-copy evidence checked through Sources.'\n  pos: noun\n  shadow:\n\
+  \    russian_shadow: false\n    score: 0.0\n  ulif: pending\nW-228:\n  cefr:\n    level: A2\n    row_id: 5041\n    row_sha256:\
+  \ 96c4b894e22e1c51c8ee168feb4a20caca182771b302f923c18de9fe81a7295c\n    source: puls\n  entry:\n    entry_id: 72658\n  \
+  \  source: vesum\n  forms:\n  - form: гаманцеві\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed:\
+  \ гаманце́ві\n    tags: noun:inanim:m:v_dav\n  - form: гаманцю\n    learner: true\n    markers: []\n    stress_source: ulif\n\
+  \    stressed: гаманцю́\n    tags: noun:inanim:m:v_dav\n  - form: гаманцю\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: гаманцю́\n    tags: noun:inanim:m:v_kly\n  - form: гаманцеві\n    learner: true\n    markers: []\n\
+  \    stress_source: trie\n    stressed: гаманце́ві\n    tags: noun:inanim:m:v_mis\n  - form: гаманцю\n    learner: true\n\
+  \    markers: []\n    stress_source: ulif\n    stressed: гаманцю́\n    tags: noun:inanim:m:v_mis\n  - form: гаманці\n  \
+  \  learner: true\n    markers: []\n    stress_source: ulif\n    stressed: гаманці́\n    tags: noun:inanim:m:v_mis\n  - form:\
+  \ гаманець\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: гамане́ць\n    tags: noun:inanim:m:v_naz\n\
+  \  - form: гаманцем\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: гаманце́м\n    tags: noun:inanim:m:v_oru\n\
+  \  - form: гаманця\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: гаманця́\n    tags: noun:inanim:m:v_rod\n\
+  \  - form: гаманець\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: гамане́ць\n    tags: noun:inanim:m:v_zna\n\
+  \  - form: гаманця\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: гаманця́\n    tags: noun:inanim:m:v_zna:var\n\
+  \  - form: гаманцям\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: гаманця́м\n    tags: noun:inanim:p:v_dav\n\
+  \  - form: гаманці\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: гаманці́\n    tags: noun:inanim:p:v_kly\n\
+  \  - form: гаманцях\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: гаманця́х\n    tags: noun:inanim:p:v_mis\n\
+  \  - form: гаманці\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: гаманці́\n    tags: noun:inanim:p:v_naz\n\
+  \  - form: гаманцями\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: гаманця́ми\n    tags: noun:inanim:p:v_oru\n\
+  \  - form: гаманців\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: гаманці́в\n    tags: noun:inanim:p:v_rod\n\
+  \  - form: гаманці\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: гаманці́\n    tags: noun:inanim:p:v_zna\n\
+  \  gloss_en: wallet\n  gloss_ref:\n    id: 5887\n    row_sha256: efe24e7cd3c121c575d4c1c8e5471dd991a28bd3fd93dba017282caffde280b4\n\
+  \    table: dmklinger_uk_en\n  gloss_source: dmklinger_uk_en\n  id: W-228\n  lemma: гаманець\n  meaning: wallet\n  note:\
+  \ 'Pilot #8425 arc r6 position 8; VESUM analysis and ULIF local-copy evidence checked through Sources.'\n  pos: noun\n \
+  \ shadow:\n    russian_shadow: false\n    score: 0.0\n  ulif:\n    key:\n    - гамане́ць\n    - 1\n    row_sha256: 7e0222be6f1f0899cdbeed96c9a1ca651a81bff63c355bc98058f616261a6171\n\
+  \    source: ulif\nW-230:\n  cefr:\n    level: A1\n    row_id: 2628\n    row_sha256: 3abdfe98aeb8669aeb595a457b0b2978def36f7c853c2ad37ccbff44fca6c34d\n\
+  \    source: puls\n  entry:\n    entry_id: 252996\n    source: vesum\n  forms:\n  - form: олівцеві\n    learner: true\n\
+  \    markers: []\n    stress_source: ulif\n    stressed: олівце́ві\n    tags: noun:inanim:m:v_dav\n  - form: олівцю\n  \
+  \  learner: true\n    markers: []\n    stress_source: ulif\n    stressed: олівцю́\n    tags: noun:inanim:m:v_dav\n  - form:\
+  \ олівцю\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: олівцю́\n    tags: noun:inanim:m:v_kly\n\
+  \  - form: олівцеві\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: олівце́ві\n    tags: noun:inanim:m:v_mis\n\
+  \  - form: олівцю\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: олівцю́\n    tags: noun:inanim:m:v_mis\n\
+  \  - form: олівці\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: олівці́\n    tags: noun:inanim:m:v_mis\n\
+  \  - form: олівець\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: оліве́ць\n    tags: noun:inanim:m:v_naz\n\
+  \  - form: олівцем\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: олівце́м\n    tags: noun:inanim:m:v_oru\n\
+  \  - form: олівця\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: олівця́\n    tags: noun:inanim:m:v_rod\n\
+  \  - form: олівець\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: оліве́ць\n    tags: noun:inanim:m:v_zna\n\
+  \  - form: олівця\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: олівця́\n    tags: noun:inanim:m:v_zna:var\n\
+  \  - form: олівцям\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: олівця́м\n    tags: noun:inanim:p:v_dav\n\
+  \  - form: олівці\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: олівці́\n    tags: noun:inanim:p:v_kly\n\
+  \  - form: олівцях\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: олівця́х\n    tags: noun:inanim:p:v_mis\n\
+  \  - form: олівці\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: олівці́\n    tags: noun:inanim:p:v_naz\n\
+  \  - form: олівцями\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: олівця́ми\n    tags: noun:inanim:p:v_oru\n\
+  \  - form: олівців\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: олівці́в\n    tags: noun:inanim:p:v_rod\n\
+  \  - form: олівці\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: олівці́\n    tags: noun:inanim:p:v_zna\n\
+  \  gloss_en: pencil\n  gloss_ref:\n    id: 7658\n    row_sha256: 64a8ed4ea74cce70cbbc6afe0a11809af8a70a57eb76bd76c248024994f92a73\n\
+  \    table: dmklinger_uk_en\n  gloss_source: dmklinger_uk_en\n  id: W-230\n  lemma: олівець\n  meaning: pencil\n  note:\
+  \ 'Pilot #8425 arc r6 position 8; VESUM analysis and ULIF local-copy evidence checked through Sources.'\n  pos: noun\n \
+  \ shadow:\n    russian_shadow: false\n    score: 0.0\n  ulif:\n    key:\n    - оліве́ць\n    - 1\n    row_sha256: 43bda4f9e000972ae3520b65769578eb20e8ef554caffbf8ea73b644687d308c\n\
+  \    source: ulif\nW-231:\n  cefr:\n    level: A1\n    row_id: 905\n    row_sha256: 8140118bb9f6a53a07579389a41e09f211007f0de190af4f917238cca0ab80a5\n\
+  \    source: puls\n  entry:\n    entry_id: 373932\n    source: vesum\n  forms:\n  - form: стільцеві\n    learner: true\n\
+  \    markers: []\n    stress_source: ulif\n    stressed: стільце́ві\n    tags: noun:inanim:m:v_dav\n  - form: стільцю\n\
+  \    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: стільцю́\n    tags: noun:inanim:m:v_dav\n  -\
+  \ form: стільцю\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: стільцю́\n    tags: noun:inanim:m:v_kly\n\
+  \  - form: стільцеві\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: стільце́ві\n    tags: noun:inanim:m:v_mis\n\
+  \  - form: стільцю\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: стільцю́\n    tags: noun:inanim:m:v_mis\n\
+  \  - form: стільці\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: стільці́\n    tags: noun:inanim:m:v_mis\n\
+  \  - form: стілець\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: стіле́ць\n    tags: noun:inanim:m:v_naz\n\
+  \  - form: стільцем\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: стільце́м\n    tags: noun:inanim:m:v_oru\n\
+  \  - form: стільця\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: стільця́\n    tags: noun:inanim:m:v_rod\n\
+  \  - form: стілець\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: стіле́ць\n    tags: noun:inanim:m:v_zna\n\
+  \  - form: стільця\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: стільця́\n    tags: noun:inanim:m:v_zna:var\n\
+  \  - form: стільцям\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: стільця́м\n    tags: noun:inanim:p:v_dav\n\
+  \  - form: стільці\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: стільці́\n    tags: noun:inanim:p:v_kly\n\
+  \  - form: стільцях\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: стільця́х\n    tags: noun:inanim:p:v_mis\n\
+  \  - form: стільці\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: стільці́\n    tags: noun:inanim:p:v_naz\n\
+  \  - form: стільцями\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: стільця́ми\n    tags: noun:inanim:p:v_oru\n\
+  \  - form: стільців\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: стільці́в\n    tags: noun:inanim:p:v_rod\n\
+  \  - form: стільці\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: стільці́\n    tags: noun:inanim:p:v_zna\n\
+  \  gloss_en: chair\n  gloss_ref:\n    id: 5444\n    row_sha256: f3438a7a30acc76a2c6a48bdf112e20f3d0bfc0e224ace5c2987a42d2cb78b38\n\
+  \    table: dmklinger_uk_en\n  gloss_source: dmklinger_uk_en\n  id: W-231\n  lemma: стілець\n  meaning: chair\n  note: 'Pilot\
+  \ #8425 arc r6 position 8; VESUM analysis and ULIF local-copy evidence checked through Sources.'\n  pos: noun\n  shadow:\n\
+  \    russian_shadow: false\n    score: 0.0\n  ulif:\n    key:\n    - стіле́ць\n    - 1\n    row_sha256: f94621b0fd735657a4ed44f9621cf0010e9629817b361dabfb8813b8a7dd6cd7\n\
+  \    source: ulif\nW-241:\n  cefr:\n    level: A2\n    row_id: 3767\n    row_sha256: fb678aacdcfd74dd89bd902c491e054cdab880bea9e1d20dc999a05551d969d5\n\
+  \    source: puls\n  entry:\n    entry_id: 168631\n    source: vesum\n  forms:\n  - form: книзі\n    learner: true\n   \
+  \ markers: []\n    stress_source: ulif\n    stressed: кни́зі\n    tags: noun:inanim:f:v_dav\n  - form: книго\n    learner:\
+  \ true\n    markers: []\n    stress_source: ulif\n    stressed: кни́го\n    tags: noun:inanim:f:v_kly\n  - form: книзі\n\
+  \    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: кни́зі\n    tags: noun:inanim:f:v_mis\n  - form:\
+  \ книга\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: кни́га\n    tags: noun:inanim:f:v_naz\n\
+  \  - form: книгою\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: кни́гою\n    tags: noun:inanim:f:v_oru\n\
+  \  - form: книги\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: кни́ги\n    tags: noun:inanim:f:v_rod\n\
+  \  - form: книгу\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: кни́гу\n    tags: noun:inanim:f:v_zna\n\
+  \  - form: книгам\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: кни́гам\n    tags: noun:inanim:p:v_dav\n\
+  \  - form: книги\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: кни́ги\n    tags: noun:inanim:p:v_kly\n\
+  \  - form: книгах\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: кни́гах\n    tags: noun:inanim:p:v_mis\n\
+  \  - form: книги\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: кни́ги\n    tags: noun:inanim:p:v_naz\n\
+  \  - form: книгами\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: кни́гами\n    tags: noun:inanim:p:v_oru\n\
+  \  - form: книг\n    learner: true\n    markers: []\n    stress_source: none\n    stressed: книг\n    tags: noun:inanim:p:v_rod\n\
+  \  - form: книги\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: кни́ги\n    tags: noun:inanim:p:v_zna\n\
+  \  gloss_en: book\n  gloss_ref:\n    id: 599\n    row_sha256: 8d4aadb6d11d337ba1dacda9ad35f558d6e2f150a22852f6f3b798f2897323ea\n\
+  \    table: dmklinger_uk_en\n  gloss_source: dmklinger_uk_en\n  id: W-241\n  lemma: книга\n  meaning: book\n  note: 'Pilot\
+  \ #8425 arc r6 position 8; VESUM analysis and ULIF local-copy evidence checked through Sources.'\n  pos: noun\n  shadow:\n\
+  \    russian_shadow: false\n    score: 0.0\n  ulif:\n    key:\n    - кни́га\n    - 1\n    row_sha256: 84cc54b85bcd572473ff8694852b3d08c7f57e5e52ac0d1a49a35b44c0b9c783\n\
+  \    source: ulif\nW-248:\n  cefr:\n    level: A1\n    row_id: 3447\n    row_sha256: e10e03912b66f1b59942d90215886fcb0ea39bc9f80f825ca2f2cac2b799723a\n\
+  \    source: puls\n  entry:\n    entry_id: 187738\n    source: vesum\n  forms:\n  - form: ліжку\n    learner: true\n   \
+  \ markers: []\n    stress_source: ulif\n    stressed: лі́жку\n    tags: noun:inanim:n:v_dav\n  - form: ліжко\n    learner:\
+  \ true\n    markers: []\n    stress_source: ulif\n    stressed: лі́жко\n    tags: noun:inanim:n:v_kly\n  - form: ліжку\n\
+  \    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: лі́жку\n    tags: noun:inanim:n:v_mis\n  - form:\
+  \ ліжко\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: лі́жко\n    tags: noun:inanim:n:v_naz\n\
+  \  - form: ліжком\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: лі́жком\n    tags: noun:inanim:n:v_oru\n\
+  \  - form: ліжка\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: лі́жка\n    tags: noun:inanim:n:v_rod\n\
+  \  - form: ліжко\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: лі́жко\n    tags: noun:inanim:n:v_zna\n\
+  \  - form: ліжкам\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: лі́жкам\n    tags: noun:inanim:p:v_dav\n\
+  \  - form: ліжка\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: лі́жка\n    tags: noun:inanim:p:v_kly\n\
+  \  - form: ліжках\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: лі́жках\n    tags: noun:inanim:p:v_mis\n\
+  \  - form: ліжка\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: лі́жка\n    tags: noun:inanim:p:v_naz\n\
+  \  - form: ліжками\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: лі́жками\n    tags: noun:inanim:p:v_oru\n\
+  \  - form: ліжок\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: лі́жок\n    tags: noun:inanim:p:v_rod\n\
+  \  - form: ліжка\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: лі́жка\n    tags: noun:inanim:p:v_zna\n\
+  \  gloss_en: bed\n  gloss_ref:\n    id: 4838\n    row_sha256: 2facf5a946c9a4be6235fb0f0f15988b094608282158af9f9e8d2a98fff32a61\n\
+  \    table: dmklinger_uk_en\n  gloss_source: dmklinger_uk_en\n  id: W-248\n  lemma: ліжко\n  meaning: bed\n  note: 'Pilot\
+  \ #8425 arc r6 position 8; VESUM analysis and ULIF local-copy evidence checked through Sources.'\n  pos: noun\n  shadow:\n\
+  \    russian_shadow: false\n    score: 0.0\n  ulif:\n    key:\n    - лі́жко\n    - 1\n    row_sha256: 28408384299613e8967ca960077b8d630b5bf24d94181cd21827dafb35c98eba\n\
+  \    source: ulif\nW-249:\n  cefr:\n    level: A1\n    row_id: 2502\n    row_sha256: e585ad46a1d3b6faa476c8eec724bfbf59ed65f3f7c43f199bb7432be93f7ce8\n\
+  \    source: puls\n  entry:\n    entry_id: 261345\n    source: vesum\n  forms:\n  - form: паперові\n    learner: true\n\
+  \    markers: []\n    stress_source: ulif\n    stressed: папе́рові\n    tags: noun:inanim:m:v_dav:xp1\n  - form: паперу\n\
+  \    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: папе́ру\n    tags: noun:inanim:m:v_dav:xp1\n\
+  \  - form: папере\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: папе́ре\n    tags: noun:inanim:m:v_kly:xp1\n\
+  \  - form: паперові\n    learner: true\n    markers: []\n    stress_source: pending\n    tags: noun:inanim:m:v_mis:xp1\n\
+  \  - form: паперу\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: папе́ру\n    tags: noun:inanim:m:v_mis:xp1\n\
+  \  - form: папері\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: папе́рі\n    tags: noun:inanim:m:v_mis:xp1\n\
+  \  - form: папір\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: папі́р\n    tags: noun:inanim:m:v_naz:xp1\n\
+  \  - form: папером\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: папе́ром\n    tags: noun:inanim:m:v_oru:xp1\n\
+  \  - form: папера\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: папе́ра\n    tags: noun:inanim:m:v_rod:xp1\n\
+  \  - form: папера\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: папе́ра\n    tags: noun:inanim:m:v_zna:var:xp1\n\
+  \  - form: папір\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: папі́р\n    tags: noun:inanim:m:v_zna:xp1\n\
+  \  - form: паперам\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: папе́рам\n    tags: noun:inanim:p:v_dav:xp1\n\
+  \  - form: папери\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: папе́ри\n    tags: noun:inanim:p:v_kly:xp1\n\
+  \  - form: паперах\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: папе́рах\n    tags: noun:inanim:p:v_mis:xp1\n\
+  \  - form: папери\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: папе́ри\n    tags: noun:inanim:p:v_naz:xp1\n\
+  \  - form: паперами\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: папе́рами\n    tags: noun:inanim:p:v_oru:xp1\n\
+  \  - form: паперів\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: папе́рів\n    tags: noun:inanim:p:v_rod:xp1\n\
+  \  - form: папери\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: папе́ри\n    tags: noun:inanim:p:v_zna:xp1\n\
+  \  gloss_en: paper\n  gloss_ref:\n    id: 1124\n    row_sha256: 060e0777e3876a6d65b941f819331c70d5ac60d62d43a386c5d3ea7a8771ec07\n\
+  \    table: dmklinger_uk_en\n  gloss_source: dmklinger_uk_en\n  id: W-249\n  lemma: папір\n  meaning: paper\n  note: 'Pilot\
+  \ #8425 arc r6 position 8; VESUM analysis and ULIF local-copy evidence checked through Sources.'\n  pos: noun\n  shadow:\n\
+  \    russian_shadow: false\n    score: 0.0\n  ulif: pending\nW-251:\n  cefr:\n    level: A1\n    row_id: 5226\n    row_sha256:\
+  \ 2e6ae41e9eccfc7b05b5b5581833b16a647418883dec97451a3bdbba96bc59de\n    source: puls\n  entry:\n    entry_id: 59992\n  \
+  \  source: vesum\n  forms:\n  - form: вікну\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed:\
+  \ вікну́\n    tags: noun:inanim:n:v_dav\n  - form: вікно\n    learner: true\n    markers: []\n    stress_source: ulif\n\
+  \    stressed: вікно́\n    tags: noun:inanim:n:v_kly\n  - form: вікну\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: вікну́\n    tags: noun:inanim:n:v_mis\n  - form: вікні\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: вікні́\n    tags: noun:inanim:n:v_mis\n  - form: вікно\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: вікно́\n    tags: noun:inanim:n:v_naz\n  - form: вікном\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: вікно́м\n    tags: noun:inanim:n:v_oru\n  - form: вікна\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: вікна́\n    tags: noun:inanim:n:v_rod\n  - form: вікно\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: вікно́\n    tags: noun:inanim:n:v_zna\n  - form: вікнам\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: ві́кнам\n    tags: noun:inanim:p:v_dav\n  - form: вікна\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: ві́кна\n    tags: noun:inanim:p:v_kly\n  - form: вікнах\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: ві́кнах\n    tags: noun:inanim:p:v_mis\n  - form: вікна\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: ві́кна\n    tags: noun:inanim:p:v_naz\n  - form: вікнами\n    learner: true\n    markers: []\n   \
+  \ stress_source: ulif\n    stressed: ві́кнами\n    tags: noun:inanim:p:v_oru\n  - form: вікон\n    learner: true\n    markers:\
+  \ []\n    stress_source: ulif\n    stressed: ві́кон\n    tags: noun:inanim:p:v_rod\n  - form: вікна\n    learner: true\n\
+  \    markers: []\n    stress_source: ulif\n    stressed: ві́кна\n    tags: noun:inanim:p:v_zna\n  gloss_en: window\n  gloss_ref:\n\
+  \    id: 2043\n    row_sha256: 2bb5416bab45fc1e7991e8aa9dbc9ff0ac78d6ddf98f854ab6017d0a72d79c3f\n    table: dmklinger_uk_en\n\
+  \  gloss_source: dmklinger_uk_en\n  id: W-251\n  lemma: вікно\n  meaning: window\n  note: 'Pilot #8425 arc r6 position 8;\
+  \ VESUM analysis and ULIF local-copy evidence checked through Sources.'\n  pos: noun\n  shadow:\n    russian_shadow: false\n\
+  \    score: 0.0\n  ulif:\n    key:\n    - вікно́\n    - 2\n    row_sha256: d76860aa14c13ecda007d901e99aeae3d85d0281bfe16d6e885223f82f941438\n\
+  \    source: ulif\nW-252:\n  cefr:\n    level: A1\n    row_id: 2277\n    row_sha256: dd40365a50d6b3ddd49fa97b13d26560eb7066c8418d25c926372586f38f0fa7\n\
+  \    source: puls\n  entry:\n    entry_id: 280719\n    source: vesum\n  forms:\n  - form: підручникові\n    learner: true\n\
+  \    markers: []\n    stress_source: ulif\n    stressed: підру́чникові\n    tags: noun:inanim:m:v_dav\n  - form: підручнику\n\
+  \    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: підру́чнику\n    tags: noun:inanim:m:v_dav\n\
+  \  - form: підручнику\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: підру́чнику\n    tags:\
+  \ noun:inanim:m:v_kly\n  - form: підручникові\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed:\
+  \ підру́чникові\n    tags: noun:inanim:m:v_mis\n  - form: підручнику\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: підру́чнику\n    tags: noun:inanim:m:v_mis\n  - form: підручник\n    learner: true\n    markers: []\n\
+  \    stress_source: ulif\n    stressed: підру́чник\n    tags: noun:inanim:m:v_naz\n  - form: підручником\n    learner: true\n\
+  \    markers: []\n    stress_source: ulif\n    stressed: підру́чником\n    tags: noun:inanim:m:v_oru\n  - form: підручника\n\
+  \    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: підру́чника\n    tags: noun:inanim:m:v_rod\n\
+  \  - form: підручник\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: підру́чник\n    tags: noun:inanim:m:v_zna\n\
+  \  - form: підручника\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: підру́чника\n    tags:\
+  \ noun:inanim:m:v_zna:var\n  - form: підручникам\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed:\
+  \ підру́чникам\n    tags: noun:inanim:p:v_dav\n  - form: підручники\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: підру́чники\n    tags: noun:inanim:p:v_kly\n  - form: підручниках\n    learner: true\n    markers:\
+  \ []\n    stress_source: ulif\n    stressed: підру́чниках\n    tags: noun:inanim:p:v_mis\n  - form: підручники\n    learner:\
+  \ true\n    markers: []\n    stress_source: ulif\n    stressed: підру́чники\n    tags: noun:inanim:p:v_naz\n  - form: підручниками\n\
+  \    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: підру́чниками\n    tags: noun:inanim:p:v_oru\n\
+  \  - form: підручників\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: підру́чників\n    tags:\
+  \ noun:inanim:p:v_rod\n  - form: підручники\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed:\
+  \ підру́чники\n    tags: noun:inanim:p:v_zna\n  gloss_en: textbook\n  gloss_ref:\n    id: 1788\n    row_sha256: af60e45332a6f7b76dd9c2593090cd3840ed36d818cfde2b84357e28d6918414\n\
+  \    table: dmklinger_uk_en\n  gloss_source: dmklinger_uk_en\n  id: W-252\n  lemma: підручник\n  meaning: textbook\n  note:\
+  \ 'Pilot #8425 arc r6 position 8; VESUM analysis and ULIF local-copy evidence checked through Sources.'\n  pos: noun\n \
+  \ shadow:\n    russian_shadow: false\n    score: 0.0\n  ulif:\n    key:\n    - підру́чник\n    - 1\n    row_sha256: 80f55fb802707653754f0fa24c10df4c6e7026272d6f30310d01b0e8f78d06d9\n\
+  \    source: ulif\nW-254:\n  cefr:\n    level: A1\n    row_id: 4758\n    row_sha256: 07cd3460d423970358ff174054486513681504ca5612c6566f21a8cf66d44773\n\
+  \    source: puls\n  entry:\n    entry_id: 95277\n    source: vesum\n  forms:\n  - form: диванові\n    learner: true\n \
+  \   markers: []\n    stress_source: ulif\n    stressed: дива́нові\n    tags: noun:inanim:m:v_dav:xp1\n  - form: дивану\n\
+  \    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: дива́ну\n    tags: noun:inanim:m:v_dav:xp1\n\
+  \  - form: диване\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: дива́не\n    tags: noun:inanim:m:v_kly:xp1\n\
+  \  - form: диванові\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: дива́нові\n    tags: noun:inanim:m:v_mis:xp1\n\
+  \  - form: дивану\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: дива́ну\n    tags: noun:inanim:m:v_mis:xp1\n\
+  \  - form: дивані\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: дива́ні\n    tags: noun:inanim:m:v_mis:xp1\n\
+  \  - form: диван\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: дива́н\n    tags: noun:inanim:m:v_naz:xp1\n\
+  \  - form: диваном\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: дива́ном\n    tags: noun:inanim:m:v_oru:xp1\n\
+  \  - form: дивана\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: дива́на\n    tags: noun:inanim:m:v_rod:xp1\n\
+  \  - form: диван\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: дива́н\n    tags: noun:inanim:m:v_zna:xp1\n\
+  \  - form: диванам\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: дива́нам\n    tags: noun:inanim:p:v_dav:xp1\n\
+  \  - form: дивани\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: дива́ни\n    tags: noun:inanim:p:v_kly:xp1\n\
+  \  - form: диванах\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: дива́нах\n    tags: noun:inanim:p:v_mis:xp1\n\
+  \  - form: дивани\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: дива́ни\n    tags: noun:inanim:p:v_naz:xp1\n\
+  \  - form: диванами\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: дива́нами\n    tags: noun:inanim:p:v_oru:xp1\n\
+  \  - form: диванів\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: дива́нів\n    tags: noun:inanim:p:v_rod:xp1\n\
+  \  - form: дивани\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: дива́ни\n    tags: noun:inanim:p:v_zna:xp1\n\
+  \  gloss_en: sofa\n  gloss_ref:\n    id: 6817\n    row_sha256: 5cd93da50969ee548a61cbca00907d818c34bc4ad5288d261f8f8c9ec250daea\n\
+  \    table: dmklinger_uk_en\n  gloss_source: dmklinger_uk_en\n  id: W-254\n  lemma: диван\n  meaning: sofa\n  note: 'Pilot\
+  \ #8425 arc r6 position 8; VESUM analysis and ULIF local-copy evidence checked through Sources.'\n  pos: noun\n  shadow:\n\
+  \    russian_shadow: false\n    score: 0.0\n  ulif:\n    key:\n    - дива́н\n    - 1\n    row_sha256: 56902c8bc608a6228f326f941eeb6199313350758c6419bd7fc3496a91ed5e65\n\
+  \    source: ulif\nW-255:\n  cefr:\n    level: A1\n    row_id: 4059\n    row_sha256: 921f4ca0ef3562bbc9e15f9965534a23ededfdd68d7c0362df64361ffa9cf922\n\
+  \    source: puls\n  entry:\n    entry_id: 149755\n    source: vesum\n  forms:\n  - form: зошитові\n    learner: true\n\
+  \    markers: []\n    stress_source: ulif\n    stressed: зо́шитові\n    tags: noun:inanim:m:v_dav\n  - form: зошиту\n  \
+  \  learner: true\n    markers: []\n    stress_source: ulif\n    stressed: зо́шиту\n    tags: noun:inanim:m:v_dav\n  - form:\
+  \ зошите\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: зо́шите\n    tags: noun:inanim:m:v_kly\n\
+  \  - form: зошитові\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: зо́шитові\n    tags: noun:inanim:m:v_mis\n\
+  \  - form: зошиту\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: зо́шиту\n    tags: noun:inanim:m:v_mis\n\
+  \  - form: зошиті\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: зо́шиті\n    tags: noun:inanim:m:v_mis\n\
+  \  - form: зошит\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: зо́шит\n    tags: noun:inanim:m:v_naz\n\
+  \  - form: зошитом\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: зо́шитом\n    tags: noun:inanim:m:v_oru\n\
+  \  - form: зошита\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: зо́шита\n    tags: noun:inanim:m:v_rod\n\
+  \  - form: зошит\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: зо́шит\n    tags: noun:inanim:m:v_zna\n\
+  \  - form: зошита\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: зо́шита\n    tags: noun:inanim:m:v_zna:var\n\
+  \  - form: зошитам\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: зо́шитам\n    tags: noun:inanim:p:v_dav\n\
+  \  - form: зошити\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: зо́шити\n    tags: noun:inanim:p:v_kly\n\
+  \  - form: зошитах\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: зо́шитах\n    tags: noun:inanim:p:v_mis\n\
+  \  - form: зошити\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: зо́шити\n    tags: noun:inanim:p:v_naz\n\
+  \  - form: зошитами\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: зо́шитами\n    tags: noun:inanim:p:v_oru\n\
+  \  - form: зошитів\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: зо́шитів\n    tags: noun:inanim:p:v_rod\n\
+  \  - form: зошити\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: зо́шити\n    tags: noun:inanim:p:v_zna\n\
+  \  gloss_en: notebook\n  gloss_ref:\n    id: 7195\n    row_sha256: 91ca80de0c35979f32ffb23a9db5d3395ad74f6b759aa15741d53b3ad6486d5f\n\
+  \    table: dmklinger_uk_en\n  gloss_source: dmklinger_uk_en\n  id: W-255\n  lemma: зошит\n  meaning: notebook\n  note:\
+  \ 'Pilot #8425 arc r6 position 8; VESUM analysis and ULIF local-copy evidence checked through Sources.'\n  pos: noun\n \
+  \ shadow:\n    russian_shadow: false\n    score: 0.0\n  ulif:\n    key:\n    - зо́шит\n    - 1\n    row_sha256: e8aeb5d9be483df5fd385099635770824dfedd84280da0246e0ea9bca138813c\n\
+  \    source: ulif\nW-256:\n  cefr:\n    level: A1\n    row_id: 1119\n    row_sha256: 3be2cad85665218ba9d7c00989a60161b744f6fd9b55e308c7c39c79820fb88f\n\
+  \    source: puls\n  entry:\n    entry_id: 363533\n    source: vesum\n  forms:\n  - form: словникові\n    learner: true\n\
+  \    markers: []\n    stress_source: ulif\n    stressed: словнико́ві\n    tags: noun:inanim:m:v_dav\n  - form: словнику\n\
+  \    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: словнику́\n    tags: noun:inanim:m:v_dav\n \
+  \ - form: словнику\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: словнику́\n    tags: noun:inanim:m:v_kly\n\
+  \  - form: словникові\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: словнико́ві\n    tags:\
+  \ noun:inanim:m:v_mis\n  - form: словнику\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: словнику́\n\
+  \    tags: noun:inanim:m:v_mis\n  - form: словник\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed:\
+  \ словни́к\n    tags: noun:inanim:m:v_naz\n  - form: словником\n    learner: true\n    markers: []\n    stress_source: ulif\n\
+  \    stressed: словнико́м\n    tags: noun:inanim:m:v_oru\n  - form: словника\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: словника́\n    tags: noun:inanim:m:v_rod\n  - form: словник\n    learner: true\n    markers: []\n\
+  \    stress_source: ulif\n    stressed: словни́к\n    tags: noun:inanim:m:v_zna\n  - form: словника\n    learner: true\n\
+  \    markers: []\n    stress_source: trie\n    stressed: словника́\n    tags: noun:inanim:m:v_zna:var\n  - form: словникам\n\
+  \    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: словника́м\n    tags: noun:inanim:p:v_dav\n\
+  \  - form: словники\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: словники́\n    tags: noun:inanim:p:v_kly\n\
+  \  - form: словниках\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: словника́х\n    tags: noun:inanim:p:v_mis\n\
+  \  - form: словники\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: словники́\n    tags: noun:inanim:p:v_naz\n\
+  \  - form: словниками\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: словника́ми\n    tags:\
+  \ noun:inanim:p:v_oru\n  - form: словників\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: словникі́в\n\
+  \    tags: noun:inanim:p:v_rod\n  - form: словники\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed:\
+  \ словники́\n    tags: noun:inanim:p:v_zna\n  gloss_en: dictionary\n  gloss_ref:\n    id: 3617\n    row_sha256: 9ccc4235030d04b23d44103061d5f7ed41afb9fea130e0926947fad32a502a7d\n\
+  \    table: dmklinger_uk_en\n  gloss_source: dmklinger_uk_en\n  id: W-256\n  lemma: словник\n  meaning: dictionary\n  note:\
+  \ 'Pilot #8425 arc r6 position 8; VESUM analysis and ULIF local-copy evidence checked through Sources.'\n  pos: noun\n \
+  \ shadow:\n    russian_shadow: false\n    score: 0.0\n  ulif:\n    key:\n    - словни́к\n    - 1\n    row_sha256: b153ee0438e57833d91feaf57504e7aa01135a2f4b29b45f295f7ca07eb757b3\n\
+  \    source: ulif\nW-257:\n  cefr:\n    level: A1\n    row_id: 4596\n    row_sha256: ee85ce9cbbd9fce088d9956a2b98702bb56611b6af3f2072cf2b6c97ea45bbe4\n\
+  \    source: puls\n  entry:\n    entry_id: 104629\n    source: vesum\n  forms:\n  - form: дошці\n    learner: true\n   \
+  \ markers: []\n    stress_source: ulif\n    stressed: до́шці\n    tags: noun:inanim:f:v_dav\n  - form: дошко\n    learner:\
+  \ true\n    markers: []\n    stress_source: ulif\n    stressed: до́шко\n    tags: noun:inanim:f:v_kly\n  - form: дошці\n\
+  \    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: до́шці\n    tags: noun:inanim:f:v_mis\n  - form:\
+  \ дошка\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: до́шка\n    tags: noun:inanim:f:v_naz\n\
+  \  - form: дошкою\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: до́шкою\n    tags: noun:inanim:f:v_oru\n\
+  \  - form: дошки\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: до́шки\n    tags: noun:inanim:f:v_rod\n\
+  \  - form: дошку\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: до́шку\n    tags: noun:inanim:f:v_zna\n\
+  \  - form: дошкам\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: до́шкам\n    tags: noun:inanim:p:v_dav\n\
+  \  - form: дошки\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: до́шки\n    tags: noun:inanim:p:v_kly\n\
+  \  - form: дошках\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: до́шках\n    tags: noun:inanim:p:v_mis\n\
+  \  - form: дошки\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: до́шки\n    tags: noun:inanim:p:v_naz\n\
+  \  - form: дошками\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: до́шками\n    tags: noun:inanim:p:v_oru\n\
+  \  - form: дощок\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: до́щок\n    tags: noun:inanim:p:v_rod\n\
+  \  - form: дошок\n    learner: false\n    markers:\n    - marker: subst\n      marker_class: nonstandard\n      origin:\
+  \ tag\n    stress_source: pending\n    tags: noun:inanim:p:v_rod:subst\n  - form: дошки\n    learner: true\n    markers:\
+  \ []\n    stress_source: ulif\n    stressed: до́шки\n    tags: noun:inanim:p:v_zna\n  gloss_en: board\n  gloss_ref:\n  \
+  \  id: 3901\n    row_sha256: cf47bb6b68c437318312af0c160a3a651e9ca39870edcfe69540ecc1784c5dae\n    table: dmklinger_uk_en\n\
+  \  gloss_source: dmklinger_uk_en\n  id: W-257\n  lemma: дошка\n  meaning: board\n  note: 'Pilot #8425 arc r6 position 8;\
+  \ VESUM analysis and ULIF local-copy evidence checked through Sources.'\n  pos: noun\n  shadow:\n    russian_shadow: false\n\
+  \    score: 0.0\n  ulif:\n    key:\n    - до́шка\n    - 2\n    row_sha256: 4bf417eca814a9761eb1705d2011911553970dd817daf73478774c8a2018da72\n\
+  \    source: ulif\nW-262:\n  cefr:\n    level: A2\n    row_id: 2749\n    row_sha256: f7eaa751512ebcbe32ea788d78e27d44b68670078b4042ac2222e2de07f77363\n\
+  \    source: puls\n  entry:\n    entry_id: 241414\n    source: vesum\n  forms:\n  - form: ноутбукові\n    learner: true\n\
+  \    markers: []\n    stress_source: ulif\n    stressed: ноутбу́кові\n    tags: noun:inanim:m:v_dav\n  - form: ноутбуку\n\
+  \    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ноутбу́ку\n    tags: noun:inanim:m:v_dav\n \
+  \ - form: ноутбуку\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ноутбу́ку\n    tags: noun:inanim:m:v_kly\n\
+  \  - form: ноутбукові\n    learner: true\n    markers: []\n    stress_source: trie\n    stressed: ноутбу́кові\n    tags:\
+  \ noun:inanim:m:v_mis\n  - form: ноутбуку\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ноутбу́ку\n\
+  \    tags: noun:inanim:m:v_mis\n  - form: ноутбуці\n    learner: true\n    markers: []\n    stress_source: pending\n   \
+  \ tags: noun:inanim:m:v_mis\n  - form: ноутбук\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed:\
+  \ ноутбу́к\n    tags: noun:inanim:m:v_naz\n  - form: ноутбуком\n    learner: true\n    markers: []\n    stress_source: ulif\n\
+  \    stressed: ноутбу́ком\n    tags: noun:inanim:m:v_oru\n  - form: ноутбука\n    learner: true\n    markers: []\n    stress_source:\
+  \ ulif\n    stressed: ноутбу́ка\n    tags: noun:inanim:m:v_rod\n  - form: ноутбук\n    learner: true\n    markers: []\n\
+  \    stress_source: ulif\n    stressed: ноутбу́к\n    tags: noun:inanim:m:v_zna\n  - form: ноутбукам\n    learner: true\n\
+  \    markers: []\n    stress_source: ulif\n    stressed: ноутбу́кам\n    tags: noun:inanim:p:v_dav\n  - form: ноутбуки\n\
+  \    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ноутбу́ки\n    tags: noun:inanim:p:v_kly\n \
+  \ - form: ноутбуках\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ноутбу́ках\n    tags: noun:inanim:p:v_mis\n\
+  \  - form: ноутбуки\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ноутбу́ки\n    tags: noun:inanim:p:v_naz\n\
+  \  - form: ноутбуками\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ноутбу́ками\n    tags:\
+  \ noun:inanim:p:v_oru\n  - form: ноутбуків\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed: ноутбу́ків\n\
+  \    tags: noun:inanim:p:v_rod\n  - form: ноутбуки\n    learner: true\n    markers: []\n    stress_source: ulif\n    stressed:\
+  \ ноутбу́ки\n    tags: noun:inanim:p:v_zna\n  gloss_en: laptop\n  gloss_ref:\n    id: 9366\n    row_sha256: d08b3baedde4925b83719f2bb183feeae965f0f9c9638b5539db558a300d3df2\n\
+  \    table: dmklinger_uk_en\n  gloss_source: dmklinger_uk_en\n  id: W-262\n  lemma: ноутбук\n  meaning: laptop\n  note:\
+  \ 'Pilot #8425 arc r6 position 8; VESUM analysis and ULIF local-copy evidence checked through Sources.'\n  pos: noun\n \
+  \ shadow:\n    russian_shadow: false\n    score: 0.0\n  ulif:\n    key:\n    - ноутбу́к\n    - 1\n    row_sha256: 168e9ed9a1c13e565b650392020d60e6aca0c4ef90a9ca935a49f130003a3f25\n\
+  \    source: ulif\nW-278:\n  cefr:\n    level: A1\n    row_id: 4008\n    row_sha256: f40310a94ff672fc12c1e981c7e704187a3ccd16b19550e2da8fca2bd3aa9d87\n\
+  \    source: puls\n  entry:\n    entry_id: 157322\n    source: vesum\n  forms:\n  - form: її\n    learner: true\n    markers:\
+  \ []\n    override: true\n    stress_source: trie\n    stressed: її́\n    tags: adj:f:v_dav:nv:pron:pos\n  - form: її\n\
+  \    learner: true\n    markers: []\n    override: true\n    stress_source: trie\n    stressed: її́\n    tags: adj:f:v_mis:nv:pron:pos\n\
+  \  - form: її\n    learner: true\n    markers: []\n    override: true\n    stress_source: trie\n    stressed: її́\n    tags:\
+  \ adj:f:v_naz:nv:pron:pos\n  - form: її\n    learner: true\n    markers: []\n    override: true\n    stress_source: trie\n\
+  \    stressed: її́\n    tags: adj:f:v_oru:nv:pron:pos\n  - form: її\n    learner: true\n    markers: []\n    override: true\n\
+  \    stress_source: trie\n    stressed: її́\n    tags: adj:f:v_rod:nv:pron:pos\n  - form: її\n    learner: true\n    markers:\
+  \ []\n    override: true\n    stress_source: trie\n    stressed: її́\n    tags: adj:f:v_zna:nv:pron:pos\n  - form: її\n\
+  \    learner: true\n    markers: []\n    override: true\n    stress_source: trie\n    stressed: її́\n    tags: adj:m:v_dav:nv:pron:pos\n\
+  \  - form: її\n    learner: true\n    markers: []\n    override: true\n    stress_source: trie\n    stressed: її́\n    tags:\
+  \ adj:m:v_mis:nv:pron:pos\n  - form: її\n    learner: true\n    markers: []\n    override: true\n    stress_source: trie\n\
+  \    stressed: її́\n    tags: adj:m:v_naz:nv:pron:pos\n  - form: її\n    learner: true\n    markers: []\n    override: true\n\
+  \    stress_source: trie\n    stressed: її́\n    tags: adj:m:v_oru:nv:pron:pos\n  - form: її\n    learner: true\n    markers:\
+  \ []\n    override: true\n    stress_source: trie\n    stressed: її́\n    tags: adj:m:v_rod:nv:pron:pos\n  - form: її\n\
+  \    learner: true\n    markers: []\n    override: true\n    stress_source: trie\n    stressed: її́\n    tags: adj:m:v_zna:ranim:nv:pron:pos\n\
+  \  - form: її\n    learner: true\n    markers: []\n    override: true\n    stress_source: trie\n    stressed: її́\n    tags:\
+  \ adj:m:v_zna:rinanim:nv:pron:pos\n  - form: її\n    learner: true\n    markers: []\n    override: true\n    stress_source:\
+  \ trie\n    stressed: її́\n    tags: adj:n:v_dav:nv:pron:pos\n  - form: її\n    learner: true\n    markers: []\n    override:\
+  \ true\n    stress_source: trie\n    stressed: її́\n    tags: adj:n:v_mis:nv:pron:pos\n  - form: її\n    learner: true\n\
+  \    markers: []\n    override: true\n    stress_source: trie\n    stressed: її́\n    tags: adj:n:v_naz:nv:pron:pos\n  -\
+  \ form: її\n    learner: true\n    markers: []\n    override: true\n    stress_source: trie\n    stressed: її́\n    tags:\
+  \ adj:n:v_oru:nv:pron:pos\n  - form: її\n    learner: true\n    markers: []\n    override: true\n    stress_source: trie\n\
+  \    stressed: її́\n    tags: adj:n:v_rod:nv:pron:pos\n  - form: її\n    learner: true\n    markers: []\n    override: true\n\
+  \    stress_source: trie\n    stressed: її́\n    tags: adj:n:v_zna:nv:pron:pos\n  - form: її\n    learner: true\n    markers:\
+  \ []\n    override: true\n    stress_source: trie\n    stressed: її́\n    tags: adj:p:v_dav:nv:pron:pos\n  - form: її\n\
+  \    learner: true\n    markers: []\n    override: true\n    stress_source: trie\n    stressed: її́\n    tags: adj:p:v_mis:nv:pron:pos\n\
+  \  - form: її\n    learner: true\n    markers: []\n    override: true\n    stress_source: trie\n    stressed: її́\n    tags:\
+  \ adj:p:v_naz:nv:pron:pos\n  - form: її\n    learner: true\n    markers: []\n    override: true\n    stress_source: trie\n\
+  \    stressed: її́\n    tags: adj:p:v_oru:nv:pron:pos\n  - form: її\n    learner: true\n    markers: []\n    override: true\n\
+  \    stress_source: trie\n    stressed: її́\n    tags: adj:p:v_rod:nv:pron:pos\n  - form: її\n    learner: true\n    markers:\
+  \ []\n    override: true\n    stress_source: trie\n    stressed: її́\n    tags: adj:p:v_zna:ranim:nv:pron:pos\n  - form:\
+  \ її\n    learner: true\n    markers: []\n    override: true\n    stress_source: trie\n    stressed: її́\n    tags: adj:p:v_zna:rinanim:nv:pron:pos\n\
+  \  gloss_en: her\n  gloss_ref:\n    id: 19319\n    row_sha256: 704a64baedcfb943e17e67d396ff585ddbcfb2999bc8cc8f4cd7b4ac31ca4651\n\
+  \    table: dmklinger_uk_en\n  gloss_source: dmklinger_uk_en\n  id: W-278\n  lemma: її\n  meaning: her\n  note: 'Fixed formula\
+  \ constituent for pilot #8425; not introduced independently into learner state.'\n  pos: adj\n  shadow:\n    russian_shadow:\
+  \ false\n    score: 0.0\n  ulif: pending\n"

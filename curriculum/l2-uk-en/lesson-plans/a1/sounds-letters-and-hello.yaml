@@ -3,7 +3,7 @@ module: sounds-letters-and-hello
 level: a1
 sequence: 2
 slug: sounds-letters-and-hello
-version: '34.0'
+version: '36.0'
 title: Ukrainian sounds and first greetings
 subtitle: Useful spoken greetings, staged sound-letter links, stress and speech melody
 focus: Adult first encounters with English support, an alphabet overview, twelve acquired letters, greetings
@@ -580,8 +580,7 @@ lessons:
       The text route uses English situation cues and the decodable greeting. Teach the formula in
       V-112 (W-294) as an informal farewell to one person, “bye”,
       following the ВТС entry for бувати and Balla’s informal farewell sense at “so long”. Use that meaning
-      in the model and feedback. Before the seat-offer practice, show «ні» (W-062) with the English
-      meaning “no”. Blend the acquired Н and І cues to read it, then use it in a worked decline.
+      in the model and feedback. Before the seat-offer practice, show «ні» (W-062) with the English meaning “no” as a whole-word model. Read it as one word, not blended from the letter cues. Then use the whole word in a worked decline.
       Play V-110 as the worked acceptance reply in the same scene.
       Introduce W-236 as “well” or “fine” in reply to an English check-in.
       Pause after the prompt and play the isolated word in V-134 before the learner echoes it. Keep
@@ -802,8 +801,7 @@ lessons:
     - a2
     needs: []
     teach: Show when to use thanks, please and excuse-me with English situations and the intact recordings
-      V-114 through V-116. Show two uses of V-114, as “please” in a request and as “you're welcome” after
-      thanks, as in СУМ-20, бути, expression 37. Play the matching phrase before the learner echoes it.
+      V-114 through V-116. Show V-114 as “please” in a request (W-291). Mention its reply to thanks (“you're welcome”, СУМ-20, бути, expression 37) as recognition only, outside scoring. Play the matching phrase before the learner echoes it.
       Keep words with untaught letters out of print. Use contextual choices and English feedback in the text route.
     introduces:
       letters: []
@@ -856,9 +854,8 @@ lessons:
   - id: a2
     type: quiz
     placement: inline
-    focus: Give short English scenes for requesting a turn, thanking someone, responding to thanks and
-      apologising for bumping into someone. Choose among the three worked clips V-114 through V-116.
-      Use the same V-114 recording in both of its scenes, with one key per scene. Replay the keyed clip
+    focus: Give short English scenes for requesting a turn, thanking someone and apologising for bumping into someone. Choose among the three worked clips V-114 through V-116.
+      Use one key per scene. Replay the keyed clip
       and explain what it means in that situation. Without playback, give the English scenes and their
       worked meanings without scoring.
     targets:
@@ -1068,8 +1065,7 @@ lessons:
     type: quiz
     placement: workbook
     focus: Play one mismatched greeting or farewell from V-117 through V-120, such as a morning
-      greeting in an evening arrival scene. Choose its repair from English meaning options for the
-      taught greetings and farewell. Explain what went wrong and why the replacement fits. Use evening,
+      greeting in an evening arrival scene. First choose what the clip says (English meaning options for the taught greetings and farewell), then choose its repair from the same options. Explain what went wrong and why the replacement fits. Use evening,
       daytime, morning and leaving contexts. Without playback, show the mismatch and its replacement in
       English as an unscored worked example.
     targets:
@@ -1189,8 +1185,7 @@ lessons:
       context_en: Choose a familiar peer or an unfamiliar receptionist. Pick morning, daytime or evening.
         They ask how you are, then offer you a seat. You feel fine. Decide whether to accept the seat.
       instruction_en: Greet the person, say you are fine, accept or decline the seat, give thanks and say
-        goodbye. Replay the dedicated phrase recordings when available. Choose the turns with the English
-        cue cards and recall their spoken models in the text route. The status reply stays by ear. Use
+        goodbye. Replay the dedicated phrase recordings when available. Without playback, choose the turns with the English cue cards as an unscored rehearsal; complete and check the spoken exchange with the Ukrainian recordings of those turns; for a decline, use the printed whole-word «ні» model from lesson 3. The status reply stays by ear. Use
         the stress-marked familiar greeting if you choose it for your peer. With a receptionist, use the
         time-appropriate greeting and formal farewell from lesson 5. Check the worked exchange for your
         situation. Then read and copy the familiar peer greeting onto a study card while its model is
@@ -1200,8 +1195,7 @@ lessons:
       - The opening and farewell fit the relationship and the chosen time.
       - The short status reply answers the check-in and means “fine”.
       - The answer matches the learner's decision about the seat and the exchange includes thanks.
-      - The spoken rehearsal uses the taught models. Use the stress cue when the opening is the familiar
-        peer greeting.
+      - Where the recordings are available, the spoken rehearsal uses the taught models. Use the stress cue when the opening is the familiar peer greeting.
       - The copied study card matches the visible greeting letter for letter.
       learner_reads:
       - ref: T-109

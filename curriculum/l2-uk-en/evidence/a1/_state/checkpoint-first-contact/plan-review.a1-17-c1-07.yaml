@@ -1,0 +1,70 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-17-c1-07"
+  attempt_id: "a1-17-c1-07"
+  manifest_sha256: "de4e201dccd0034764140052aef958602724ad34e7635a7612276561c19f500e"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "56855ca9220b2c6600f9d32642a678f187ff205970868ba4d20e6311ac9c6887"
+checks:
+  # The adult role-play and linked follow-up give the recap a practical purpose.
+  # search_text T-601, 6-klas-ukrmova-avramenko-2023_s0007, rr-7d1b8b36133a64afa0d0, "Складіть і розіграйте діалог".
+  closing_shape: clean
+  # The titles describe a checkpoint using acquired language. The English prose cites Ukrainian letters as objects of study.
+  title_describes_job: clean
+  # Neither title makes an inventory quantity claim.
+  title_quantities: clean
+  # verify_words rr-49c1c3759910995ee7cc found both names and the forms мій and тато. inspect_words rr-8e66fb700a46b721246d confirms clean readings.
+  # search_text T-604 rr-eb3162400b05414677ad, "Тарас Шевченко"; T-605 rr-95b371c8760abf7fde89, "Мій тато"; T-603 rr-1acb85b13533dc042ad7, "Чч Шш".
+  quoted_forms: clean
+  # Prior lessons establish the print cues and spoken frames. The origin and occupation frames stay whole.
+  # search_text T-606 rr-c307acef51f63b466fb6, "Я з…"; T-607 rr-f170bda8089cb5ae193b, "Subject — profession"; verify_stress W-200, ULIF вечір#1, rr-0f415fd2a8d74afb620f, "ве́чір — ok: ве́чір".
+  sequencing: clean
+  # Cue matching, print recognition, role adaptation and a written follow-up fit one checkpoint with no new teaching.
+  sizing: clean
+  # The recycled greetings, identity and family words serve the task. The daytime wish gives position 6 material another use.
+  # query_cefr_level PULS 3445 rr-ffbae6a08479bc507bd2, "лікар (A1, іменник)"; PULS 747 rr-1b38ad8b712d00528e51, "тато (A1, іменник)".
+  # check_russian_shadow W-200 rr-9b0efe070173fac5fcbb, '"matches_russian": false'.
+  inventory: clean
+  # The activity report lists one match-up and one quiz. Learners match social cues, select answers from print, then produce and adapt an exchange with written follow-up.
+  # The keyed quiz with explanations is a fair R-19 model for print recognition. F-1 concerns the separate integrated task.
+  activities: [F-1]
+  evidence_fit: [F-2]
+  # The arc assigns no separate Standard lines or early teaching to position 7. The ULP origin and profession evidence supports reuse.
+  # search_text ULP S1 L4 T-606 rr-c307acef51f63b466fb6, "Я з…"; ULP S1 L8 T-607 rr-f170bda8089cb5ae193b, "Subject — profession".
+  standard_and_ulp: clean
+findings:
+  - id: F-1
+    status: active
+    locations:
+      - {lesson: 1, step: s2, field: task.instruction_en, quote: "Hear the recorded name question, then compare your spoken reply with the recorded opening."}
+      - {lesson: 1, step: s2, field: task.instruction_en, quote: "Change the listener and adapt the exchange."}
+    dimension: activity
+    severity: MAJOR
+    claim: >-
+      The instruction identifies the one recorded question in advance and uses the same formal recording for both listener choices.
+      A learner can prepare the name reply from the profile and satisfy the criteria without understanding an audio turn.
+      T-601 (search_text, 6-klas-ukrmova-avramenko-2023_s0007) models distinct role cues and distinguishes the two forms of address.
+      Give the registration branch familiar recorded cues that elicit different next turns, with equivalent print choices when audio is unavailable.
+      Keep the familiar peer's name exchange within the practised peer route.
+    evidence: {receipt: "rr-963a7ba3a48d8fe28ae3"}
+    expected: "Як тебе (вас) звати?"
+  - id: F-2
+    status: active
+    locations:
+      - {lesson: 1, step: s2, field: task.context_en, quote: "A supplied photo lets you share a family detail without using your own photo."}
+      - {lesson: 1, activity: a2, field: focus, quote: "Choose the caption for the supplied family photo."}
+    dimension: evidence_gap
+    severity: MAJOR
+    claim: >-
+      The peer route and the keyed caption item both depend on a supplied photo.
+      T-605 (search_text, 2-klas-ukrmova-bolshakova-2019-1_s0092) supplies the caption words in a story.
+      The pinned pack lacks the attributed I-record required by R-36.
+      The pack builder needs to source and lock the image so learners can complete both tasks without supplying a personal photo.
+    evidence: {receipt: "rr-95b371c8760abf7fde89"}
+    expected: "Мій тато завжди"

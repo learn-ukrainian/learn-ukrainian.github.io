@@ -1,0 +1,12 @@
+inputs:
+  allowlist_sha256: 5cca2460d5ae12bcc4be72aea3a854f24c08c8d2a34896a97a06bfb8661ec776
+  expanded_sha256: bd0d04a714bb950e565f3c575017279a43873fb869609f41d7162e85ec4bfebe
+  trie_digest: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
+  vesum: 53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680
+  words_lock: 2cd918ed54d879cfeaeded39f3cb367e827ce159393a182c4266eb30685d2bcb
+lesson:
+  level: a1
+  n: 2
+  slug: introduction-to-ukrainian
+questions: []
+questions_schema: 1

@@ -1,0 +1,104 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-18-c1-03c"
+  attempt_id: "a1-18-c1-03c"
+  manifest_sha256: "489a8f1aca260ecee655663e6236aea4a264306f6c7ba480f5b7858c46fd8e54"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "a8333beae2a4be3a942b0ab5226ad070983762a3a60434cba8f22df87273a86e"
+checks:
+  # The recap combines the profile, occupation, origin and register choices in English-scaffolded spoken work.
+  # T-205, search_text 6-klas-ukrmova-avramenko-2023_s0007, rr-990b106accb0b6f9aa8d.
+  closing_shape: clean
+  # The title and subtitle cover the exchange and phonetics. English prose uses Ukrainian examples or labels as the objects of instruction.
+  # T-204, search_text 1-klas-bukvar-zaharijchuk-2025-2_s0061, rr-bbb39365a7f195210192.
+  title_describes_job: clean
+  # The titles and subtitle make no inventory quantity claim.
+  title_quantities: clean
+  # verify_words rr-1ef0383e2e7b1255ff2b and inspect_words rr-0d6918d14dfbd69c74f2 cover the lexical forms, including W-001, W-296/W-298 and the lesson 4 pairs.
+  # The isolated pronunciation cues function as syllables. T-203, search_text 5-klas-ukrmova-avramenko-2022_s0085, rr-6d007be39841965f64ce.
+  # For Канада, check_russian_shadow rr-169ba2fde47b2d63fb47 was followed by search_heritage rr-79e1dd6aa05130cf23ef, search_style_guide rr-ebeb09ff2517c1b5de2e and search_text rr-9844f91bab851abc2173. VESUM entry 159689 attests the toponym.
+  quoted_forms: clean
+  # Position 2 supplies the opening and closing turns. Worked replies precede practice, and the name and origin constructions stay whole.
+  # T-205, search_text rr-990b106accb0b6f9aa8d. T-208, search_text ulp-1-00-lesson-notes_l0004_w010, rr-7b9bcd9c33395bae61e1.
+  sequencing: clean
+  # Lesson 2 has the most simultaneous new material. Short worked exchanges and optional replays keep its job manageable.
+  # Lesson 5 brings the distinct rehearsals together in one short exchange for a chosen listener.
+  sizing: clean
+  # query_cefr_level confirms PULS 3445/3443/865/863/3181 for the doctor/student labels and language field.
+  # Receipts rr-934d816119fe5f03196b, rr-860531cc8a76f81a73f5, rr-7ec600cf073536a6aeed, rr-733c6b87205caca023e5, rr-8982fd9c893cf6cb7bc6.
+  # The queried names and formulas had no PULS entries. T-204/T-205/T-208 and the primer name list, search_text rr-d29d1d63232cda626956, support their immediate use.
+  # The audio-only roles receive bounded recognition practice. Recycled greetings and occupations do work again in the recap. GRAC cache lookups supplied no frequency estimates.
+  inventory: clean
+  # The workbook moves from matching profiles to contextual reply choice, then marked stress identification and voicing discrimination.
+  # The adjacent quizzes serve different jobs. The recap requires a spoken recombination of taught turns, with register and origin decisions and an optional English note.
+  # verify_stress W-195/W-312 rr-94f1701156913d42322d and rr-32e5c08923481f4a21c4 support the stress checks.
+  activities: [F-03, F-04]
+  evidence_fit: [F-01, F-02]
+  # S-201/S-202 are served by syllable work and occupation exchanges. Arc section 13 supports the two fixed origin replies and leaves scored intonation for position 6.
+  # T-203 search_text rr-6d007be39841965f64ce. ULP 1-04/1-08 precedents via search_text rr-caec69366de01218dae6, rr-7b9bcd9c33395bae61e1 and rr-323843b96d412671dc04.
+  standard_and_ulp: clean
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - { lesson: 1, step: s1, quote: "Use T-201's mouth-position comparison." }
+      - { lesson: 2, step: s1, quote: "Use T-201 to show the two tongue positions." }
+    dimension: evidence_use
+    severity: MAJOR
+    claim: >-
+      The plan makes T-201's tongue-tip cue the basis for the worked contrast and diagram answers in both lessons.
+      The search_text result for textbook chunk 5-klas-ukrmova-avramenko-2022_s0076 describes the tip switching
+      between the teeth and palate. The university phonetics source uni-ukrmova-sulm-attestation-vspu-2021_p0013
+      identifies the additional raising of the middle of the tongue body toward the hard palate as the gesture of
+      palatalization and lists both consonant pairs. Ground the diagrams and feedback in that gesture.
+    source_conflict:
+      a: { receipt: "rr-9ead2727d5d28130763b" }
+      b: { receipt: "rr-bdb33971ef123c583ec9" }
+    expected: "додаткового підняття середньої спинки язика в напрямі до твердого"
+  - id: F-02
+    status: active
+    locations:
+      - { lesson: 3, activity: a3, quote: "Select its picture from at least two worked role cards" }
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      The occupation listening check depends on pictures that distinguish the worked roles. V-219 through V-223
+      supply the recordings. The provisional pack supplies no attributed I- records for the response pictures
+      required by R-36, and the search_resources queries for occupation pictures and professional role cards
+      yielded no matches. The pack builder owns this gap.
+    unsupported_by_source:
+      searches:
+        - { receipt: "rr-5cd1c1bbcde14bb25fa1", outcome: "no_hits" }
+        - { receipt: "rr-d5b8d720efa6e2d83510", outcome: "no_hits" }
+  - id: F-03
+    status: active
+    locations:
+      - { lesson: 5, step: s1, quote: "You answer the receptionist's question or give your name after your peer." }
+    dimension: recap
+    severity: MINOR
+    claim: >-
+      At reception the instructions assign both turns, but the name criterion checks only the learner's reply.
+      T-205, search_text chunk 6-klas-ukrmova-avramenko-2023_s0007, supplies the name question as a turn
+      in the role-play. Include saying the practised question in the reception self-check so the learner
+      can verify the module's ask-a-name objective. Keep the question supported by print.
+    evidence: { receipt: "rr-990b106accb0b6f9aa8d" }
+    expected: "Як тебе (вас) звати?"
+  - id: F-04
+    status: active
+    locations:
+      - { lesson: 4, activity: a2, quote: "In feedback, say the three sounds and name their shared feature." }
+    dimension: activity
+    severity: MINOR
+    claim: >-
+      The instruction can be read as asking for a voicing feature all three marked sounds share, although the
+      question relies on one sound differing from the other two. T-202, search_text chunk
+      5-klas-ukrmova-avramenko-2022_s0078, makes vocal-fold vibration the distinction. Have feedback
+      identify the voicing category shared by the two matching sounds and explain how the chosen sound differs.
+    evidence: { receipt: "rr-00fb7e5864d7b77114d6" }
+    expected: "голосові зв’язки вібрують"

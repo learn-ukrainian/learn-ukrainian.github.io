@@ -1,0 +1,94 @@
+review_schema: 1
+taxonomy: 1
+kind: lesson
+attempt:
+  review_id: "a1-18-c2-m1-l1"
+  attempt_id: "a1-18-c2-m1-l1"
+  manifest_sha256: "802a7fce109e23c25ad89ceb7b2ff7ae3403f040d4a62f9ba0ee5cee4ccc00c9"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "8ed6a3040e0053d59a79cc14420efa2fe0309a267ccaf41a6232c40315698c69"
+checks:
+  # The course preview and a1 connect first-contact tasks to practical goals.
+  # The closing four-skills match-up applies T-005, search_text
+  # 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-981758094dd5b4583598.
+  job: clean
+  # Russianism pass — check_russian_shadow, «вкладку», rr-ca19c9eff6bbf5a53630.
+  # search_heritage, Голоскевич «Вкла́дка», rr-7fc267f6bb8ebd813c0e.
+  # search_style_guide and search_text in «Як ми говоримо», «вкладка»,
+  # rr-51f84a98826e356d97aa and rr-b454af696e688ff31d18.
+  # Surzhyk pass — inspect_words, VESUM entry 61900 «вкладку»,
+  # rr-6c08a324848804c0eb22, and search_ua_gec_errors, rr-027796ce15dcf171182a.
+  # Calque pass — query_sum20, «ВКЛА́ДКА¹», sense 5 in the marked mirror,
+  # rr-fe6e8ff24c1bbd4e2bdf, with textbook UI usage in search_text,
+  # 11-klas-informatyka-rudenko-2019_s0021, rr-6f904bb2bc365d0f6892.
+  # Paronym pass — inspect_words distinguishes the unmarked lesson sense of
+  # «урок», VESUM entry 400774, rr-6c08a324848804c0eb22.
+  # verify_words attests the interface forms, rr-c836d3527bde18aaecfa.
+  # query_pravopys §62 attests «див.» as a graphic abbreviation,
+  # rr-780957d2a53253ebc519.
+  language: clean
+  # query_cefr_level, PULS «урок (A1, іменник)», rr-b2a26db98b9da0de96ff.
+  # The plan requires no Cyrillic decoding or Ukrainian production.
+  learner_fit: clean
+  # a4 has distinct actions for each skill. Its feedback applies the
+  # sound-letter distinction in T-005, rr-981758094dd5b4583598.
+  activity: [F-3]
+  # The English narration and activity instructions fit a1-orientation.
+  # The state-language and diaspora glosses follow search_text,
+  # 5-klas-ukrmova-avramenko-2022_s0005, rr-bdb905e80814960b3ec0,
+  # and uni-ukrmova-sociolinguistics-masenko-2010_s0030, rr-0f9f625fc4f4af0328c3.
+  english: clean
+  fact: [F-1]
+  engine_or_gate: [F-2]
+findings:
+  - id: F-1
+    status: active
+    locations:
+      - tab: urok
+        quote: "In 1798, Ivan Kotliarevskyi published the first three parts of Eneida"
+    dimension: fact
+    severity: BLOCKER
+    claim: >-
+      The lesson attributes the act of publishing the 1798 edition to its author,
+      Ivan Kotliarevskyi. Avramenko's literature textbook identifies Maksym Parpura
+      as the publisher and says the first three parts appeared without the author's
+      consent (search_text, chunks 9-klas-ukrajinska-literatura-avramenko-2017_s0107
+      and 9-klas-ukrajinska-literatura-avramenko-2017_s0096). T-002 dates the
+      publication and names the author of the work.
+    expected: "«Енеїду» видав Максим Парпура"
+    evidence: {receipt: "rr-e06d5d53acac7cfc2398"}
+    could_be_a_gate: "no"
+  - id: F-2
+    status: active
+    locations: []
+    scope: {tab: vpravy, activity: a4}
+    dimension: engine_or_gate
+    severity: MAJOR
+    claim: >-
+      The plan assigns a4, the four-skills match-up applying T-005
+      (search_text, chunk 5-klas-ukrmova-zabolotnyi-2023_s0062),
+      to the workbook. The pinned page renders it in the Lesson tab.
+      The Activities tab contains only a redirect. Check 4 counts the
+      planned workbook activity, and check 11 confirms the tabs and
+      components compile. Those checks leave the rendered tab assignment unverified.
+    evidence: {receipt: "rr-981758094dd5b4583598"}
+    could_be_a_gate: "yes — compare each rendered activity's tab with its planned placement"
+  - id: F-3
+    status: active
+    locations:
+      - tab: resursy
+        quote: "Speak Ukrainian"
+    dimension: activity
+    severity: MINOR
+    claim: >-
+      The observation describes the linked video as a preview "across the alphabet".
+      The plan scopes V-001 to some letter sounds, and the resource catalogue identifies
+      the clip as Part I (search_resources, record 762). The broader wording can lead
+      beginners to expect coverage beyond this clip.
+    expected: "How to read the Ukrainian Alphabet. Cyrillic Letters. Part I"
+    evidence: {receipt: "rr-e40d94b296f6d121cf95"}
+    could_be_a_gate: "no"

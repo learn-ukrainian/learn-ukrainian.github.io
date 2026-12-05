@@ -1,0 +1,88 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-18-c1-01"
+  attempt_id: "a1-18-c1-01"
+  manifest_sha256: "ec210a522b55fe30d0938509df80f0ea9c0ba2d6a6e28399bde0a9968e3d2072"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "1cf47eb37e7b3d63f305da9329ab5e75f27995c93d126424aaf8b0eac6f4272c"
+checks:
+  closing_shape: clean
+  # The worked routine prepares the learner to choose two goals, link them to actions,
+  # and schedule both for a situation of their own. The English response fits the
+  # orientation band. X-001 grounds the alphabet reflection in that situation.
+  # search_text, 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-94d215b249d339dd9ab4.
+  title_describes_job: clean
+  # The title and subtitle together name the language and the study-planning job.
+  # Each prose field keeps its sentences in one language.
+  title_quantities: clean
+  # The title and subtitle make no inventory claim. The 33-letter fact belongs to
+  # the overview. search_text, 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-76c0cf09594368121938.
+  quoted_forms: clean
+  # The title uses a marker-free feminine nominative adjective and noun.
+  # verify_words rr-2522af4d79b9de8fe80d and inspect_words rr-d32a8b4eec85a66d0ba4,
+  # VESUM entries 397346 and 205716. The title-initial phrase is attested by
+  # search_text, uni-ukrmova-prof-haluzynska-2006_s0007, rr-1a9720700a5d605bdde7.
+  # query_sum20 entry 51912, rr-5d9e12ce0cd85e12f49c, supports the language sense.
+  # check_russian_shadow returned false for both forms, rr-aa2abadaf58f6a907c7e
+  # and rr-7611782a39bac531ce10.
+  sequencing: clean
+  # The sound-letter distinction and course preview give learners enough to choose
+  # study actions in lesson 2. All responses are reachable in English.
+  # search_text, 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-76c0cf09594368121938.
+  sizing: clean
+  # Lesson 1 establishes the orientation concepts. Lesson 2 has a separate job
+  # with a worked example, diagnosis practice and a personal routine to produce.
+  inventory: clean
+  # The preview supplies contexts for goal choices, with zero acquired inventory.
+  # query_cefr_level, PULS 3181, rr-c1de1399dc2fa3f7d296, attests the title noun.
+  # PULS returned no result for the adjective lemma, rr-aa5f0835569f24ed4a20.
+  activities: [F-01]
+  # The workbook rotates from matching situations to skills to diagnosing flawed
+  # routines by sorting them. Feedback models a small repair. Inline matching
+  # progresses from fact recognition to choosing actions under a time constraint.
+  # Lesson 2 s2 then asks for the learner's own plan. F-01 concerns lesson 1 a2.
+  evidence_fit: clean
+  # T-001 family, search_text uni-ukrmova-prof-haluzynska-2006_s0007, rr-1a9720700a5d605bdde7.
+  # T-002 milestone, search_text uni-ukrmova-prof-haluzynska-2006_s0009, rr-0c6a44617d238775f8b5.
+  # T-003 dated diaspora study, search_text uni-ukrmova-sociolinguistics-masenko-2010_s0030, rr-78fa5cd2f09357b5d728.
+  # T-006 state-language status, search_text 5-klas-ukrmova-avramenko-2022_s0005, rr-44061aa471829254d424.
+  # T-004, T-005 and X-001, search_text 5-klas-ukrmova-zabolotnyi-2023_s0062,
+  # rr-76c0cf09594368121938 and rr-94d215b249d339dd9ab4, support the count,
+  # the sound-letter distinction and the purpose question.
+  # V-001, search_resources record 762, rr-f81dd4a36484b7eb31c1, verifies catalogue
+  # identity and partial-alphabet scope. Playback remains unverified.
+  standard_and_ulp: clean
+  # The pinned position has no assigned Standard lines. The alphabet and later
+  # course tasks are previews, so they create no early teaching claim under R-32.
+  # search_text, owned-oho-a1-workbook_f1_p0015_c0001, rr-384b201a3fafd3760d77,
+  # supplies pedagogical context for the alphabet overview.
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - lesson: 1
+        activity: a2
+        quote: "whether Ukrainian was first written then (no: the date marks a change in the literary tradition)"
+      - lesson: 1
+        activity: a2
+        quote: "whether spoken Ukrainian began then (no: the date says nothing about the start of spoken Ukrainian)"
+    dimension: activity
+    severity: MAJOR
+    claim: >-
+      The planned reply “no: the date marks a change in the literary tradition” fits both origin
+      questions. Learners can match the option that repeats “spoken Ukrainian” and assign the
+      other by elimination, without showing that they understand what 1798 dates. Sources
+      search_text for T-002 (uni-ukrmova-prof-haluzynska-2006_s0009) supplies separate evidence
+      for earlier written use and the publication milestone. Teach that distinction in s2,
+      then give a2 independently answerable pairs. Put the caution about the origin of
+      spoken Ukrainian in the feedback.
+    evidence:
+      receipt: "rr-c532b5ed6aa42e71e6d4"
+    expected: "нормуванню та уніфікації писемної мови"
+    could_be_a_gate: "no"

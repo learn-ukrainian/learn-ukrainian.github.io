@@ -1338,3 +1338,66 @@ def test_pack_verify_owned_excerpt_budget_and_private_refusal(
     else:
         assert result["status"] == "failed"
         assert any(error.startswith(code + ":") for error in result["errors"]), result["errors"]
+
+
+@pytest.mark.parametrize(
+    ("defect", "code"),
+    [
+        (None, None),
+        ("missing_file", codes.SOURCE_UNAVAILABLE),
+        ("digest_mismatch", codes.LOCK_MISMATCH),
+        ("unknown_license", codes.INVALID_REQUEST),
+        ("empty_attribution", codes.INVALID_REQUEST),
+    ],
+)
+def test_pack_image_record_fails_closed_on_unlocked_or_unattributed_picture(
+    synthetic_sources, synthetic_standard, synthetic_word_store, tmp_path, defect, code
+):
+    """Defect class: a picture without a locked, attributed record reaches the pack (#13687 AC-01).
+
+    A valid request builds a locked I- record; a missing file, changed bytes, a license outside
+    the closed list or a blank author each refuse the build with a typed code and write nothing.
+    """
+    picture = tmp_path / "site/public/media/test/chair.png"
+    picture.parent.mkdir(parents=True)
+    picture.write_bytes(b"\x89PNG synthetic chair")
+    image = {
+        "id": "I-001",
+        "file": "site/public/media/test/chair.png",
+        "sha256": hashlib.sha256(picture.read_bytes()).hexdigest(),
+        "source_url": "https://example.org/chair",
+        "author": "Synthetic Author",
+        "owner": "Synthetic Owner",
+        "license": "CC-BY-NC-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "alt_en": "A wooden chair.",
+        "depicts": ["W-001"],
+        "adapted": False,
+    }
+    if defect == "missing_file":
+        picture.unlink()
+    elif defect == "digest_mismatch":
+        picture.write_bytes(b"\x89PNG replaced bytes")
+    elif defect == "unknown_license":
+        image["license"] = "all-rights-reserved"
+    elif defect == "empty_attribution":
+        image["author"] = "  "
+    request = yaml.safe_load(_texts_only_request(tmp_path).read_text(encoding="utf-8"))
+    request["images"] = [image]
+    req_file = tmp_path / "req.yaml"
+    req_file.write_text(yaml.safe_dump(request), encoding="utf-8")
+    pack_path = synthetic_word_store / "test-mod.yaml"
+    with sources.Sources(sources_db=synthetic_sources, standard_path=synthetic_standard) as api:
+        build = lambda: pack.build_pack(  # noqa: E731
+            "a1", "test-mod", req_file, evidence_dir=synthetic_word_store, sources_instance=api, offline=True,
+            repo_root=tmp_path,
+        )
+        if defect is None:
+            result = build()
+            assert result["images_count"] == 1
+            assert lock.check(pack_path)
+            assert yaml.safe_load(pack_path.read_text(encoding="utf-8"))["images"] == [image]
+            return
+        with pytest.raises(ValueError, match=f"^{code}:"):
+            build()
+    assert not pack_path.exists()

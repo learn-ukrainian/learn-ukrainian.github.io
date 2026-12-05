@@ -1,0 +1,155 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-17-c1-05"
+  attempt_id: "a1-17-c1-05"
+  manifest_sha256: "098835d451421810d39eaf757d9588f5779fc4e5d473eae53a24b7ebc4fef668"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "657c14c6f33f0d5b909653a90cb4129d47aca10438ba1e52192a9d3bb9555a71"
+checks:
+  # Directory lookup and display preparation give the standalone practical recap a distinct job.
+  # search_text T-401, 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-074fe355cf596fe2de6e, "списки, каталоги, довідники тощо."
+  closing_shape: clean
+  # The title and subtitle describe the alphabet work and its use in labels and handwriting.
+  # Ukrainian examples in English prose are objects of instruction.
+  # search_text T-401, 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-074fe355cf596fe2de6e, "Алфавіт".
+  title_describes_job: clean
+  # The pinned scope lists seven new letters. The title and subtitle state no quantity.
+  title_quantities: clean
+  # verify_words rr-ae47f28d818ded2d4634 and inspect_words rr-190f4f5b305c363b63e3 cover the quoted forms.
+  # The case-sensitive lookups for the heading and formula openings resolve through lowercase VESUM forms and attested print.
+  # inspect_words VESUM 6202 and 202885, rr-d30d5ed56828db9fd478, "алфавіт" and "моє".
+  # search_text T-401 rr-074fe355cf596fe2de6e, "Алфавіт", and T-406 rr-38212e47e6c4041d18d7, "Моє прізвище — Ковтун."
+  # check_russian_shadow for ґудзик rr-b26c5357477fc5035a6b returned "matches_russian": false.
+  # The batch check_text screen rr-7956ce378583ebf521e2 returned "suspicions_count": 0.
+  quoted_forms: clean
+  # L2 introduces the printed surname reply after teaching Щ and before L4 and L5 recycle it. The prior state lacks W-297.
+  # The identity replies stay fixed. search_text T-406, 5-klas-ukrmova-avramenko-2022_s0081, rr-38212e47e6c4041d18d7, "Моє прізвище — Ковтун."
+  sequencing: clean
+  # Each decoding lesson has a distinct sound comparison. Lookup and badge writing have enough distinct work to stand alone.
+  # search_text T-401 rr-074fe355cf596fe2de6e, "Скористайтеся алфавітом", and T-406 rr-38212e47e6c4041d18d7, "пошук потрібного слова чи прізвища."
+  sizing: clean
+  # The higher-level cultural and phonetic words serve supported reading under the accepted arc.
+  # query_cefr_level W-219 rr-beba0f596417c8b0b959, "жук (B1, іменник)", and W-320 rr-820e65af93a11884dce4, "журналіст (A1, іменник)".
+  # PULS returned no level for W-242, rr-7cd770a9871f625e049b. OHO p0043 attests its cultural use, search_text rr-288e5b46fcc6ca3515bb.
+  # Local GRAC frequency for W-242 was unavailable, rr-91b1833b73c1dcd3abf0.
+  inventory: [F-06]
+  # Workbook sorting recurs in L1 and L3 to transfer the same voicing operation from single letters to digraphs.
+  # Matching, ordering and the applied badge quiz vary the operation. Name production takes place in the supported inline task and recap.
+  # search_text T-403, 5-klas-ukrmova-avramenko-2022_s0078, rr-786f72c4b1a5b7a1e46a, "З’ясуйте, яким приголосним".
+  activities: [F-02, F-03]
+  evidence_fit: [F-04, F-05]
+  # L4–L6 address the pinned Standard duties. The early alphabet and sound work follows the accepted arc.
+  # search_text OHO unit 1 p0015 rr-6ee83d114f4ae8d8a5e0 and unit 5 p0023 rr-596c3de498048f4004d4 provide the adult A1 instructional precedents.
+  # query_pravopys §49 rr-82642a801faa79ad3466 confirms the literary pseudonym and bounds the name-writing rule.
+  standard_and_ulp: [F-01]
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - {lesson: 5, step: s3, quote: "copy it clearly with initial capitals on both words per T-407"}
+      - {lesson: 5, activity: a3, quote: "and verify initial capitals (T-407), letter names (T-406) and letter shapes (V-410)."}
+      - {lesson: 6, step: s1, quote: "check initial capitals against T-407"}
+    dimension: language
+    sub_dimension: orthography
+    severity: BLOCKER
+    claim: >-
+      The own-name criterion applies the supplied two-word badge models to every learner's
+      reference spelling. Pravopys §49.2, query_pravopys rr-82642a801faa79ad3466,
+      requires lowercase for service words in some names of foreign origin. A learner with
+      such a name can copy the verified spelling correctly and still fail the stated check.
+      Retain explicit capitals for the supplied models and check the learner's own badge
+      against the complete spelling and capitalisation in the verified reference.
+    evidence: {receipt: "rr-82642a801faa79ad3466"}
+    expected: "Службові слова (артиклі, прийменники та ін.) у складі"
+  - id: F-02
+    status: active
+    locations:
+      - {lesson: 3, step: s1, quote: "Ц in the fixed country label from T-409."}
+      - {lesson: 3, activity: a2, quote: "Use T-403's voice-pair model to compare ДЖ with Ч and ДЗ with Ц."}
+    dimension: activity
+    severity: MAJOR
+    claim: >-
+      The workbook uses the Ц in the country label as the voice counterpart of the hard ДЗ
+      model. T-409 prints Франція with ці (search_text rr-4bdbebdda0da4c3f9a9a).
+      Zabolotnyi s0057–s0056 (search_text rr-cbfc5741f1d2e86c0531) identifies
+      softness before і and treats hard and soft Ц as distinct sounds. T-403's table
+      (search_text rr-786f72c4b1a5b7a1e46a) pairs hard with hard and soft with soft.
+      Keep the visual letter task in the country label and use a source-modelled hard Ц
+      for the workbook's hard ДЗ–Ц voice contrast.
+    evidence: {receipt: "rr-cbfc5741f1d2e86c0531"}
+    expected: "Перед [і] приголосні м’які або напівпом’якшені."
+  - id: F-03
+    status: active
+    locations:
+      - {lesson: 6, step: s1, quote: "The chosen display labels (such as ґудзик, жук, дзвінок, and a Щ word such as щука or"}
+      - {lesson: 6, step: s1, quote: "distinguishing Ґ from Г, voiced/voiceless pairs without devoicing, and joined ДЖ/ДЗ"}
+    dimension: recap
+    severity: MAJOR
+    claim: >-
+      The display and badge scenario gives the learner a practical choice. The example
+      label bank lets the learner finish that choice without producing joined ДЖ or
+      contrasting Ґ with Г, although the success criterion asks for both. Lesson 3 already
+      teaches a joined ДЖ example in T-402 (search_text, Zabolotnyi s0063,
+      rr-e4d447f06b51eea98a8c). Keep the display choice and explicitly elicit any
+      required sounds that the chosen labels leave out using the taught comparisons.
+    evidence: {receipt: "rr-e4d447f06b51eea98a8c"}
+    expected: "Злиті звуки [дж], [дз]: ходжу [ходжу],"
+  - id: F-04
+    status: active
+    locations:
+      - {lesson: 6, step: s1, quote: "checked against the publisher audio models."}
+    dimension: evidence_use
+    severity: MAJOR
+    claim: >-
+      The solo pronunciation key directs the learner to compare whole-label pronunciation
+      and joined ДЖ/ДЗ with V-402 through V-409. Those pinned records bind single letters
+      and carry empty word lists. For example, search_resources rr-e8f3da026e1baa330dbe
+      locates V-402 as catalogue entry 954 for Ґ. T-402 and T-403 support the printed
+      sound and voicing cues. Assign each cue its supported role in the self-check and
+      identify any whole-word or joined-sound recordings still needed as a pack gap.
+    evidence: {receipt: "rr-e8f3da026e1baa330dbe"}
+    expected: "954 — ULP alphabet — Ґ ґ (access: free)"
+  - id: F-05
+    status: active
+    locations:
+      - {lesson: 1, activity: a1, quote: "match the coat-of-arms, beetle and soup pictures"}
+      - {lesson: 2, activity: a2, quote: "to pictures."}
+      - {lesson: 3, activity: a2, quote: "Match one object label to its picture"}
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      The plan depends on pictures to run these tasks. The pinned pack supplies the
+      trident spelling in T-408 (search_text, Holub s0086, rr-70e08eedad5a19ad20f9)
+      and carries no credited I-records for the pictured prompts under R-36. The
+      Sources catalogue searches returned topical material or no hits. The pack
+      builder owns binding the picture sources and credits.
+    unsupported_by_source:
+      searches:
+        - {receipt: "rr-70e08eedad5a19ad20f9", outcome: "hits_but_no_support"}
+        - {receipt: "rr-51ef51e3018ce4cd2d52", outcome: "hits_but_no_support"}
+        - {receipt: "rr-a56617843fb0284ff8fe", outcome: "no_hits"}
+  - id: F-06
+    status: active
+    locations:
+      - {lesson: 3, activity: a1, quote: "locate Ф in the printed incidental alphabet word."}
+      - {lesson: 4, activity: a2, quote: "the incidental alphabet word in alphabet order"}
+      - {lesson: 5, activity: a2, quote: "the incidental word «алфавіт»"}
+    dimension: plan_defect
+    severity: MAJOR
+    claim: >-
+      W-173 is listed as incidental while the plan repeatedly requires learners to
+      process its spelling in scored letter recognition, workbook ordering and closed
+      letter-name matching. The plan schema's rule 7 reserves incidental items for
+      exposure outside teaching and drilling. PULS confirms the noun is A1
+      (query_cefr_level rr-1649a0fcaf8f42c8da51), and T-401 already supplies it as a
+      heading (search_text rr-074fe355cf596fe2de6e). Keep it as occasional supported
+      print and use the acquired labels for the required drills, or explicitly teach
+      and recycle it as core if the word itself is a lesson objective.
+    evidence: {receipt: "rr-1649a0fcaf8f42c8da51"}
+    expected: "алфавіт (A1, іменник)"

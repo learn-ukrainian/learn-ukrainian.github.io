@@ -3,7 +3,7 @@ module: my-family
 level: a1
 sequence: 4
 slug: my-family
-version: '15.0'
+version: '16.0'
 title: родина
 subtitle: Family photo captions, five new letters, the apostrophe and the b/p sound pair
 focus: Introduce people in a chosen family photo or equivalent using supported possessive phrases.
@@ -120,7 +120,7 @@ lessons:
   - id: s1
     kind: teach
     teach: Connect the letters with their sound cues in T-302. Read «мій» for one sound at Й.
-      Read «мої» for two sounds at Ї, and «мою» and «моє» for the two sounds of Ю and Є after a vowel.
+      Read «мої» for two sounds at Ї, and «мою» and «моє» for the two sounds of Ю and Є after a vowel. Then use T-302's rule and its example «маля» to show that after a consonant letter Я, Ю and Є stand for one vowel sound and soften the consonant; apply this cue when Є follows a consonant in later reading.
       Present the last three as fixed sound examples. Offer V-302 through V-305 for optional replay.
       Teach mother and father captions as whole speaker pairs from T-303 and T-304.
       Place «мати» and «мама» under the same mother card so the learner recognises both labels.
@@ -229,8 +229,7 @@ lessons:
     placement: workbook
     focus: Highlight the last letter in each of «мій», «мої», «мою» and «моє» in shuffled order.
       Choose how many sounds that letter represents in the word. Use the T-302 diagram for feedback
-      and show the one sound or two sounds of that specific example. Compare with the worked graphic
-      before saying each cue. Optional recordings illustrate the letters.
+      and show the one sound or two sounds of that specific example. Compare with the worked graphic before saying each cue. Optional recordings illustrate the letters. Add one item on T-302's «маля» asking for one sound after a consonant.
     targets:
     - W-010
     learner_reads: []
@@ -307,9 +306,7 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Use «пюре» and «п’ю» from T-307 as fixed sound examples. In «пюре» the soft consonant
-      joins to the vowel. In «п’ю» the hard consonant stays separate and the vowel letter represents
-      two sounds. Show the joined and split diagrams, then apply the split cue to «сім’я».
+    teach: Before the quiz, show «родина» (W-205) as the heading over the whole family card, and «сім’я» as a second label for the same whole family. Use «пюре» and «п’ю» from T-307 as fixed sound examples. In «пюре» the consonant is only partly softened and joins to the vowel, so Ю stands for one sound. In «п’ю» the consonant stays hard and separate, and the vowel letter represents two sounds. Draw the joined diagram as partly softened, not fully soft. Show the joined and split diagrams, then apply the split cue to «сім’я».
       Keep the typographic apostrophe in learner print. Introduce the child, son and daughter labels in
       a chosen profile. Contrast a one-child picture labelled «дитина» with a group labelled «діти».
       Present these as whole labels. Show two caption choices for the same speaker, such as «мій син» and
@@ -879,17 +876,16 @@ lessons:
         or your own photo. Pick which speaker to play. Use the supplied cards if you prefer to keep
         your circle private.
       instruction_en: Greet your peer. Choose any two people from the practised photos of a mother,
-        father, son, daughter, brother or sister. Say and write a whole "my" caption for each,
-        using the worked models and pointing to the person it identifies. Ask about one person with the practised
+        father, son, daughter, brother or sister. Write a whole "my" caption for each, using the worked models. Then say each caption aloud, pointing to the person it identifies. Ask about one person with the practised
         question contour, then give the matching whole caption with the statement contour. Keep the
         strongest beat in one practised family word. Add one possession sentence about a sibling or
         pet. If working alone, play both roles and compare the two captions with the speaker-arrow
         examples from lesson 1.
-      response_mode: spoken_or_written
+      response_mode: spoken
       success_criteria_en:
       - Both selected captions identify the intended people.
       - Both captions use whole practised "my" phrases for the speaker.
-      - The chosen family word uses its practised strong beat and the question and reply use their modelled contours.
+      - In the spoken exchange, the chosen family word uses its practised strong beat and the question and reply use their modelled contours.
       - The written captions follow the worked models, including the apostrophe if you use the family heading.
       - The possession sentence follows the model and matches the speaker and picture.
       learner_reads:

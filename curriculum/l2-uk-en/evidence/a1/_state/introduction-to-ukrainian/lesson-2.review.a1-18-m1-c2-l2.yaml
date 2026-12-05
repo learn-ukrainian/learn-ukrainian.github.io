@@ -1,0 +1,86 @@
+review_schema: 1
+taxonomy: 1
+kind: lesson
+attempt:
+  review_id: "a1-18-c2-m1-l2"
+  attempt_id: "a1-18-m1-c2-l2"
+  manifest_sha256: "2eb5c8dbb56cf363d9785cdb1d597c5eb259f5b043f2ac31ccdbd0677427d01a"
+  previous_attempt_id: "a1-18-c2-m1-l2"
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "dd53f8cadabd68b2333528966bcb174fdc328dde7cbc5aa24848f8a52c52437f"
+checks:
+  job: clean
+  # The worked routine models two goals, their practice actions and a shared time limit. The closing task asks learners to apply the method to their own situation.
+  # search_text, 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-f4f09b9e9bcb53794064: "Звуки ми чуємо й вимовляємо" supports the distinction used in the model.
+  language: clean
+  # Russianism: check_russian_shadow, вкладку, rr-d3eefb9826d55e154845: "matches_russian": false. search_heritage, вкладка, rr-0dc83d140f5b28a8df32, attests the word. Both Антоненко-Давидович searches found no entry for it (search_style_guide rr-77d7d2adbac7fed75b93, search_text rr-b33c0d56e0e0b60b5058).
+  # Surzhyk: verify_words, rr-a459d3e37a4a922e5a8e: "вкладку" and "вправи" are found. inspect_words, rr-74acd1c5d552340880ee, gives clean contextual analyses at VESUM entries 61900 and 67221.
+  # Calque: search_text, 9-klas-informatyka-morze-2026_s0042, rr-3bc2e8707ca9f520f69a: "Відкрийте вкладку Підстановка" attests the interface sense. search_ua_gec_errors, вкладка, rr-3a4e23e12052d54e7fff, gave no relevant error.
+  # Paronym: inspect_words, VESUM 400774, rr-74acd1c5d552340880ee, identifies the unmarked lesson-sense analysis of "урок". query_sum20, урок, rr-1af467f49305ef5b29e1, gives "Навчальне заняття" in sense 2 of the mirror entry.
+  # Orthography: query_pravopys, § 62, rr-c13fc6e640047b9e334b, records "див." as the abbreviation for "дивись".
+  learner_fit: clean
+  # The learner chooses and explains a personal routine in English. query_cefr_level, PULS алфавіт, rr-4bdc8b2a830c9144a193: "алфавіт (A1, іменник)". PULS had no result for the interface word вкладка (rr-8c243887ce40608abd9b).
+  activity: [F-3]
+  # Each match has a distinct key. The 12-minute workbook routines fit within the 15-minute window. The 85-minute routine is the only one that exceeds it.
+  evidence_use: [F-2]
+  # search_text, 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-f4f09b9e9bcb53794064: "За алфавітом розміщують слова у словниках" supports the practical example about looking up words.
+  english: clean
+  # The narration, activity instructions and closing task use English under a1-orientation. search_text, exercise 196.1 in 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-f4f09b9e9bcb53794064: "для чого потрібно знати алфавіт" matches the English reflection question.
+  fact: clean
+  # search_text, 5-klas-ukrmova-zabolotnyi-2023_s0003, rr-13848e5d3613c826d085, confirms the imprint "Київ : Генеза, 2022." The scenarios make no claims about Ukrainian customs.
+  plan_defect: [F-1]
+findings:
+  - id: F-1
+    status: resolved
+    locations:
+      - tab: urok
+        quote: "What do you need to know the alphabet for?"
+    dimension: plan_defect
+    severity: MAJOR
+    claim: >-
+      The closing task now gives learners the English reflection question and asks
+      them to apply it to their own situation. search_text confirms the question in
+      exercise 196.1 of 5-klas-ukrmova-zabolotnyi-2023_s0062.
+    evidence:
+      receipt: "rr-f4f09b9e9bcb53794064"
+    expected: "для чого потрібно знати алфавіт"
+    could_be_a_gate: "yes — detect unresolved record identifiers in learner-facing closing instructions"
+  - id: F-2
+    status: resolved
+    locations:
+      - tab: resursy
+        quote: "Заболотний, «Українська мова», 5 клас, 2022, с. 83"
+    dimension: evidence_use
+    severity: MINOR
+    claim: >-
+      The resource now points to printed page 83. search_text returns the printed
+      footer in 5-klas-ukrmova-zabolotnyi-2023_s0062, whose corpus section is labelled
+      Сторінка 86.
+    evidence:
+      receipt: "rr-f4f09b9e9bcb53794064"
+    expected: |-
+      Назвіть ці букви.
+      83
+  - id: F-3
+    status: active
+    locations:
+      - tab: vpravy
+        activity: a2
+        item: 2
+        quote: "Spend forty-five minutes listening to long greeting recordings and rehearsing spoken greetings for the volunteer"
+    dimension: activity
+    severity: MINOR
+    claim: >-
+      The third workbook card correctly keys the available time. Its repair assigns
+      “seven minutes with one short greeting model” and leaves the learner to infer
+      whether to rehearse the greeting aloud. Listening alone fits that wording.
+      The plan asks for a concrete repair that preserves the spoken goal, and
+      search_text in T-005 (5-klas-ukrmova-zabolotnyi-2023_s0062) supports the
+      distinction between hearing and saying sounds that the lesson uses.
+    evidence:
+      receipt: "rr-f4f09b9e9bcb53794064"
+    expected: "Звуки ми чуємо й вимовляємо"
+    could_be_a_gate: "no"

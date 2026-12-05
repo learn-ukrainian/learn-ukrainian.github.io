@@ -1646,7 +1646,7 @@ def _image_to_letter_fixture() -> tuple[dict, dict, dict, dict]:
         {
             "id": "a4",
             "instruction": "Img",
-            "items": [{"image": "image.png", "letter": "слово", "options": ["слово", "слова"], "explanation": "E"}],
+            "items": [{"image": "📕", "letter": "слово", "options": ["слово", "слова"], "explanation": "E"}],
         }
     ]
     validate_fixture_plan(plan)

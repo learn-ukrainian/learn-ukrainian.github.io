@@ -1,0 +1,75 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-18-c1-01b"
+  attempt_id: "a1-18-c1-01b"
+  manifest_sha256: "3eb9530be313241022168e1108e525c0c1211bfbb50d4c248db4b22323b54ef8"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "8e2a39549530020037f97a3af1d1d897e20234e399010a776d240094d80ce334"
+checks:
+  # Lesson 2 s2 closes the module by applying the worked routine to the learner's
+  # own situation, practice actions and study time. The English self-check supports
+  # that choice. X-001 search_text, 5-klas-ukrmova-zabolotnyi-2023_s0062,
+  # rr-5ec4b441c5da4cf1909f, grounds the final reflection in “для чого потрібно знати алфавіт”.
+  closing_shape: clean
+  # The title and subtitle together describe the language orientation and study plan.
+  # Each prose sentence stays in one language. T-001 search_text,
+  # uni-ukrmova-prof-haluzynska-2006_s0007, rr-8f15a0878f116fa791e1, attests “Українська мова”.
+  title_describes_job: clean
+  # The titles and subtitle promise no inventory quantity. The number in L1 s3
+  # describes the alphabet. T-004 search_text, 5-klas-ukrmova-zabolotnyi-2023_s0062,
+  # rr-4d6d13b544f5ddc9d1c8, confirms “В українському алфавіті 33 букви.”
+  title_quantities: clean
+  # verify_words rr-1cb1db2819ee5f33ab81 and inspect_words rr-97d81c444527f61c0525
+  # attest the title's feminine nominatives. VESUM entries 397346 and 205716 give
+  # “adj:f:v_naz:compb” and “noun:inanim:f:v_naz” with no markers.
+  # T-001 attests the capitalized phrase in context. verify_stress rr-f62deedf890ecb941dba
+  # and rr-e4b9de8284a13d93dee1 support the forms through ULIF український#2 and мова#1.
+  # check_russian_shadow returns “matches_russian”: false for both title items
+  # in rr-2297132b140c87c07a50 and rr-3e2c777be0b93fa3bb5d.
+  quoted_forms: clean
+  # L1 teaches each distinction before checking it. L2 applies the sound and letter
+  # distinction in a worked routine before asking for a personal application.
+  # T-005 search_text, 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-3e515df49347ebe852d4,
+  # grounds the oral side of the distinction in “Звуки ми чуємо й вимовляємо”.
+  sequencing: clean
+  # L1 covers a bounded orientation job. L2 has a distinct job with a worked
+  # example, diagnosis in a fresh scenario and a personal routine. The learner
+  # can complete both lessons with English descriptions and responses.
+  sizing: clean
+  # The Ukrainian title serves as an overview label. No Ukrainian item is assigned
+  # for acquisition or recycling. query_cefr_level rr-c73a8fcac5a56ac61141,
+  # PULS 3181, returns “мова (A1, іменник)”. The adjective lookup
+  # rr-0bba632cc37b5d403083 is a coverage miss, so it supplies no level.
+  inventory: clean
+  # The plan-stage report shows workbook rotation from match-up to group-sort.
+  # Inline matching progresses from factual recall and course goals to choosing
+  # practice actions from goal and time cues. L1 a2's two questions each have a
+  # distinct answer. T-002 search_text rr-b12a2c38470a0629d228,
+  # uni-ukrmova-prof-haluzynska-2006_s0009, supports the literary milestone with
+  # “1798 рік – початок нової української літературної”.
+  # L2 a2 follows the R-19 repair model by asking learners to diagnose one missed
+  # requirement per routine and showing a repair in feedback. L2 s2 asks learners
+  # to choose a real use for Ukrainian and explain a feasible routine in English.
+  activities: clean
+  # T-001 search_text rr-8f15a0878f116fa791e1, uni-ukrmova-prof-haluzynska-2006_s0007,
+  # supports language classification with “слов'янської групи індоєвропейської родини мов”.
+  # T-002 supports the literary milestone in L1 s2.
+  # T-003 search_text rr-a46977ef3f346afd4e2e, uni-ukrmova-sociolinguistics-masenko-2010_s0030,
+  # supports the dated diaspora example with “і Канаді» (1964)”.
+  # T-004 and T-005 support the alphabet count and the sound and letter distinction.
+  # T-006 search_text rr-bf16b2c0f7f5e0ef1a6f, 5-klas-ukrmova-avramenko-2022_s0005,
+  # supports state-language status with “Стаття 10. Державною мовою в Україні є українська мова.”
+  # X-001 supports the alphabet reflection. V-001 search_resources rr-7777f9b046a60714a581,
+  # catalogue 762, identifies “How to read the Ukrainian Alphabet. Cyrillic Letters. Part I”.
+  evidence_fit: clean
+  # The pinned position 1 arc assigns an English orientation and no Standard line
+  # duties. The course map previews future goals. Acquired sound-letter work starts
+  # at position 2, so the orientation introduces no item that needs a ULP precedent.
+  standard_and_ulp: clean
+findings: []

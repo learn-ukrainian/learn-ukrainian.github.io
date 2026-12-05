@@ -1,0 +1,33 @@
+inputs:
+  learner_state:
+    path: curriculum/l2-uk-en/evidence/a1/_state/introduction-to-ukrainian/plan-review.learner-state.yaml
+    sha256: c847c10c256cae8596ea3e8dbee0f1deb4c05ec68e21f6658b15e8455baa6474
+  pack:
+    path: curriculum/l2-uk-en/evidence/a1/introduction-to-ukrainian.yaml
+    sha256: e647a7732ddd77c8145b6e3c6ad643a5845a7bb1250261e327253414f10dbe63
+  pack_lock:
+    path: curriculum/l2-uk-en/evidence/a1/introduction-to-ukrainian.yaml.lock
+    sha256: d5017bed5eceb49cca05283f64b07fd59182a23e0e456d56cc683537cd70e5fd
+  pack_verify_report:
+    path: curriculum/l2-uk-en/evidence/a1/_state/introduction-to-ukrainian/pack-verify.report.json
+    sha256: de75ca10b897919b477e919c3bc33b31d42808764c4d5000988df1db11d0d19c
+  plan:
+    path: curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml
+    sha256: d669b32a3939fc5c8c0c982e7362995bff74475206825da52ce07feccabe8e36
+  requirements:
+    path: docs/epics/fresh-build-requirements.md
+    sha256: 3d4957ce93d022065d0cdf3aa814a9ebbd07060ed0197acfb04cbbe74d12bd3e
+  scope:
+    path: curriculum/l2-uk-en/lesson-plans/a1/_scope/introduction-to-ukrainian.yaml
+    sha256: a191226dd4df0b4b43834f3c196c8ab9803b382d70c2112e2e3837ed5c0504f2
+  shared_context:
+    path: curriculum/l2-uk-en/evidence/a1/_state/introduction-to-ukrainian/plan-review.shared-context.8f08c8bd76bb77980b988eaffa54b8b60be78281badaab5527e8597b81a3994c.yaml
+    sha256: 8f08c8bd76bb77980b988eaffa54b8b60be78281badaab5527e8597b81a3994c
+kind: plan
+learner_state:
+  sha256: d26c8a7312023c6c1b4d85712b88bc067d182597ee5610907d658b88393599b3
+  source: planned_state
+level: a1
+manifest_schema: 2
+position: 1
+slug: introduction-to-ukrainian

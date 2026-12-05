@@ -1,8 +1,8 @@
 access: full
-attempt_id: pos8v14-c1-01
-harness: claude
-manifest_sha256: 57931b530b061bcf30b51d6c92ec9474f506fec4ecaf0b904c078f5e37984e65
-reviewer_family: anthropic
-reviewer_model: claude-opus-5-5
-validated_at: '2026-12-04T20:25:51+00:00'
+attempt_id: a1-18-m1-c1-01
+harness: codex
+manifest_sha256: e26483316d53d27b877e57d9d9652c972e8c03d527211c44842b4529ce148a43
+reviewer_family: openai
+reviewer_model: gpt-6.2-sol
+validated_at: '2026-12-05T19:32:34+00:00'
 verdict: APPROVE

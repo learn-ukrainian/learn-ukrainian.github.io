@@ -1,0 +1,22 @@
+complete: true
+lessons:
+- layer: null
+  manifest_sha256: 762f253b756d68eb401d50bca9a69958507df3adc4074e71286992f03c3b3c86
+  n: 1
+  passed: true
+  passed_through: 12
+  reason: null
+  regenerations: 0
+  stopping_check: null
+  terminal_layer: null
+- layer: null
+  manifest_sha256: 2eb5c8dbb56cf363d9785cdb1d597c5eb259f5b043f2ac31ccdbd0677427d01a
+  n: 2
+  passed: true
+  passed_through: 12
+  reason: null
+  regenerations: 0
+  stopping_check: null
+  terminal_layer: null
+level: a1
+slug: introduction-to-ukrainian

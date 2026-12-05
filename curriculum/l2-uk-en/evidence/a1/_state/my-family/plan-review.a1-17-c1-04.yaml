@@ -1,0 +1,169 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-17-c1-04"
+  attempt_id: "a1-17-c1-04"
+  manifest_sha256: "3cf3429fed8f7bbb090146c88324b297fcc82be4b7e550e33501aed4fc9b178a"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "8ed255a77c96e3aeed72bd9bd042dbb2d5bad821f380df2900584cb18bdb7ccc"
+checks:
+  # A separate recap integrates teaching from across the module through a photo exchange.
+  # T-303 and T-312 ground the reusable parent captions, search_text
+  # rr-a1547b33b2b5b47c4ffd and rr-313822517d07bb974707.
+  closing_shape: clean
+  # query_sum20 РОДИ́НА, sense 1, mirror only, rr-b9cbf5abb899c2fbe7f0.
+  # The title and subtitle match the family-photo and literacy work. The Ukrainian quotations
+  # in English directions designate the words, captions or letters the learner works with.
+  title_describes_job: clean
+  # “Five new letters” matches the pinned scope sidecar.
+  title_quantities: clean
+  # verify_words VESUM rr-4707de826afa4ed2d71e and inspect_words rr-534c09cc8b6febeab37a.
+  # The singular nominative analysis of чоловік, W-233, is clean. The marked analyses are plural.
+  # check_russian_shadow for родина rr-8d6e8368b705a6d950ff and check_text rr-e379d690e13a9b642abd.
+  quoted_forms: clean
+  sequencing: [F-03]
+  # Lesson 4 moves from identifying labels to making a possession statement, with a worked
+  # example, guided copying and independent recognition. search_text T-309 rr-fb4b0e3df8acc3ddbe4a
+  # and ULP S1 L6 l0006_w002 rr-80551747f765ca1220cc. The preceding lessons each have a
+  # distinct literacy application.
+  sizing: clean
+  # PULS entries 1444, 5807, 4716 and 2363 are A2 signals, with adult-A1 grounding
+  # in the pinned r6 position-4 ledger. query_cefr_level rr-d54c91b462c4c61714c6,
+  # rr-780e20e9e5e906026f0a, rr-5c3ba1c343b42c45fa26, rr-d66840fc15d29a8fb4dc.
+  # The r6 romantic noun precedent is OHO p216, search_text rr-91d5691429f5d822bf7c.
+  # Captions, sound practice and possession give the family and pet labels a use and a reason
+  # to recur. Formula levels and GRAC frequencies are unresolved where the sources missed.
+  inventory: [F-06]
+  # The plan report shows three workbook types. The quiz run moves from sound counts to
+  # choosing a family label and repairing apostrophe placement. Later lessons sort
+  # openings by voicing and choose a whole possession sentence. T-307 search_text
+  # rr-b7612bd42822e082ef45 supports the joined/split repair model.
+  # The recap gives learners genuine choices of person and perspective. The solo route
+  # still requires Ukrainian captions and a question–reply exchange.
+  activities: [F-04]
+  # V-301 is catalogue entry 796, search_resources rr-22e53c41e4a3aa00de5c.
+  # V-311 and V-312 are bounded records in the pinned pack. Their audio remains
+  # independently unverified by the catalogue, search_resources rr-374effc3182d3daf249b
+  # and rr-60bfd9dad509776234fe.
+  evidence_fit: [F-01, F-05, F-07]
+  # ULP S1 L6 l0006_w002 and L7 l0007_w008 support the early fixed possession and family
+  # chunks, search_text rr-80551747f765ca1220cc and rr-8cb81b803f2e20e2cbde.
+  # T-301 and T-305 support the apostrophe and b/p duties, search_text
+  # rr-b7612bd42822e082ef45 and rr-50f7edb1ed350fe2ea87. verify_stress supports the
+  # two explicit beat models, W-206 and W-234, rr-7070ba0b78b0079c04ea and rr-4abf52a8f46de4843d42.
+  standard_and_ulp: [F-02]
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - {lesson: 2, step: s1, field: teach, quote: "In «пюре» the soft consonant joins to the vowel."}
+    dimension: fact
+    severity: BLOCKER
+    claim: >-
+      The joined example teaches the first consonant in «пюре» as soft. Zabolotnyi
+      (search_text, 5-klas-ukrmova-zabolotnyi-2023_s0057) explicitly classifies this
+      labial as partially softened. Keep the joined versus separate contrast and correct
+      the worked pronunciation and its diagram.
+    expected: "пюре [п’уре]"
+    evidence: {receipt: "rr-f521c72175d30e35ccbf"}
+  - id: F-02
+    status: active
+    locations:
+      - {lesson: 1, step: s1, field: teach, quote: "«мою» and «моє» for the two sounds of Ю and Є after a vowel."}
+      - {lesson: 1, activity: a3, field: focus, quote: "Choose how many sounds that letter represents in the word."}
+    dimension: learner_fit
+    severity: MAJOR
+    claim: >-
+      The position owns acquiring Є. The only worked and assessed value is the two-sound
+      value after a vowel, and the later apostrophe lesson adds the joined contrast for Ю
+      alone. A learner leaves without a cue for the one-sound value of Є when decoding after
+      a consonant. T-302 (search_text, 5-klas-ukrmova-zabolotnyi-2023_s0063) gives both
+      values. Teach and rehearse that contrast before the next position relies on acquired letters.
+    expected: "Букви я, ю, є можуть позначати два звуки або один:"
+    evidence: {receipt: "rr-3ee730a34816ca976caa"}
+  - id: F-03
+    status: active
+    locations:
+      - {lesson: 2, activity: a2, field: focus, quote: "Put the two words for a family in separate items."}
+    dimension: plan_defect
+    severity: MAJOR
+    claim: >-
+      Lesson 2 scores both family labels. Lesson 1 lists родина as W-205 and uses it as
+      the module title. Its worked model introduces labels for individual people. The
+      relationship between the two family labels first appears as quiz feedback.
+      Model родина as a heading for the whole family before it is assessed. The family
+      sense and synonym are attested in query_sum20, РОДИ́НА sense 1, the СУМ-20 mirror.
+    expected: "які живуть разом; сім'я."
+    evidence: {receipt: "rr-b9cbf5abb899c2fbe7f0"}
+  - id: F-04
+    status: active
+    locations:
+      - {lesson: 5, step: s1, field: task.response_mode, quote: "spoken_or_written"}
+      - {lesson: 5, step: s1, field: task.instruction_en, quote: "Say and write a whole"}
+      - {lesson: 5, step: s1, field: task.instruction_en, quote: "Ask about one person with the practised question contour"}
+    dimension: recap
+    severity: MAJOR
+    claim: >-
+      The declared response mode offers either channel. The task requires written
+      captions and an audible question–reply exchange. Demonstrating intonation takes
+      an audible response, and demonstrating spelling takes a written one. The phonetic
+      distinction is grounded in search_text, uni-ukrmova-sulm-attestation-vspu-2021_p0049.
+      Specify the spoken exchange and written captions as separate outputs with a criterion for each.
+    expected: "питальні й окличні речення."
+    evidence: {receipt: "rr-47b620ba6ed8fe2b5be3"}
+  - id: F-05
+    status: active
+    locations:
+      - {lesson: 1, activity: a1, field: focus, quote: "Follow a worked photo card with two speakers."}
+      - {lesson: 2, step: s1, field: teach, quote: "Offer the wife and husband labels in two worked adult spouse profiles."}
+      - {lesson: 4, step: s1, field: teach, quote: "Play the short original V-311 and V-312 excerpts over the same dog or cat photo."}
+      - {lesson: 5, step: s1, field: task.instruction_en, quote: "Choose any two people from the practised photos"}
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      The worked models and the private solo route rely on supplied pictures. The pinned
+      pack at cc348cf8497d6028b97d143aaf7c909301daf84c68524a2af682473cf6f94515
+      carries no I-records for those cues under R-36. The search_resources hits for family
+      photo (entries 88 and 359) supply no attributable card assets, and the pet-photo
+      search returned no hits. The pack builder owns the missing image evidence.
+    unsupported_by_source:
+      searches:
+        - {receipt: "rr-b7cdd4941a5dd14b37e7", outcome: "hits_but_no_support"}
+        - {receipt: "rr-04592d6471434330d12f", outcome: "no_hits"}
+  - id: F-06
+    status: active
+    locations: []
+    scope: {lesson: 2, step: s1}
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      The accepted r6 position-4 inventory also assigns the two romantic nouns коханий
+      and кохана. The plan teaches the spouse labels. The bindings for those two noun
+      senses are missing. OHO glossary p216, owned-oho-a1-workbook_f1_p0216_c0001
+      (search_text), supplies pedagogical grounding. The noun-specific verify_stress
+      calls returned pending. The pack builder owns resolution of the exact noun-form bindings.
+    unsupported_by_source:
+      searches:
+        - {receipt: "rr-7dfa8b44c825a256189d", outcome: "no_hits"}
+        - {receipt: "rr-d8be287f33ab9a57a1e6", outcome: "no_hits"}
+  - id: F-07
+    status: active
+    locations:
+      - {lesson: 3, activity: a1, field: focus, quote: "Hear each whole grandfather caption and point to its English cue"}
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      Lesson 3 asks an independent learner to hear both complete grandfather captions.
+      V-308 and V-309 attest single possessives, and T-306 attests an exercise in print.
+      The search_resources results identify ULP 1-07, catalogue entry 386, and provide
+      no bounded model of either full caption. The pack builder owns the audio gap for
+      this listening operation.
+    unsupported_by_source:
+      searches:
+        - {receipt: "rr-7305e511031cc4b8916b", outcome: "hits_but_no_support"}
+        - {receipt: "rr-e44b4afcbe79ab8aafd5", outcome: "hits_but_no_support"}

@@ -65,10 +65,13 @@ import yaml
 from jsonschema import Draft202012Validator
 from lu_machinery.common.jsonl import jsonl_lines
 
+from scripts.build.activity_renderer import image_to_letter_image_kind
 from scripts.build.fresh.assemble import (
+    AssemblerError,
     check_5_assembly,
     check_9_stress_and_render,
     check_11_render,
+    image_public_src,
     plan_quote_units,
 )
 from scripts.build.fresh.candidates import classify_form_analyses, item_candidates, option_record_bindings
@@ -99,6 +102,7 @@ from scripts.build.fresh.regeneration import (
 )
 from scripts.build.fresh.writer import strip_markdown_fence
 from scripts.curriculum.evidence import lock
+from scripts.curriculum.evidence import pack as pack_module
 from scripts.curriculum.evidence.tags import to_oracle
 from scripts.curriculum.evidence.word_records import printed
 from scripts.curriculum.learner_state import codes as learner_codes
@@ -251,6 +255,12 @@ def check_3_structure(draft: dict[str, Any], lesson: dict[str, Any]) -> dict[str
             cited.update(block.get("explains") or [])
             if block.get("ref"):
                 cited.add(block["ref"])
+            if kind == "image":
+                # A picture is placed where the plan puts it: every ref is this step's evidence (#13687).
+                refs = block.get("refs") or []
+                if unplanned := sorted(set(refs) - expected):
+                    return failure(3, f"image_not_in_step: {unplanned}", "writer", step=sid)
+                cited.update(refs)
         if not expected <= cited:
             return failure(3, f"evidence_missing: {sorted(expected - cited)}", "writer", step=sid)
         used |= cited
@@ -1062,6 +1072,30 @@ def _structural_activity_error(activity: dict[str, Any], typ: str, records: dict
     return None
 
 
+def check_image_files(lesson: dict[str, Any], pack: dict[str, Any], repo_root: Path) -> dict[str, Any] | None:
+    """Re-verify every picture the lesson cites against its locked digest; return a failure row or None.
+
+    Preflight runs this check before a writer call, but a build of a saved draft skips preflight, and
+    a committed picture can change without changing any hashed build input (#13687). The cited set is
+    preflight's: each step's evidence, explains and ref.
+    """
+    images = {i["id"]: i for i in pack.get("images") or [] if isinstance(i, dict) and "id" in i}
+    for step in lesson.get("steps") or []:
+        cited = [*(step.get("evidence") or []), *(step.get("explains") or [])]
+        if step.get("ref"):
+            cited.append(step["ref"])
+        for rid in dict.fromkeys(cited):
+            if not str(rid).startswith("I-"):
+                continue
+            if rid not in images:
+                return failure(4, f"image record {rid} missing from pack images", "pack", code="image_not_found", step=step.get("id"), token=rid)
+            try:
+                pack_module.image_file_digest(images[rid], repo_root=repo_root)
+            except ValueError as exc:
+                return failure(4, str(exc), "pack", code="image_file_unverified", step=step.get("id"), token=rid)
+    return None
+
+
 def check_4_activities(
     draft: dict[str, Any],
     lesson: dict[str, Any],
@@ -1079,8 +1113,19 @@ def check_4_activities(
     records = {w["id"]: w for w in words.get("words") or []}
     errors = {e["id"]: e for e in pack.get("errors") or []}
     planned = {a["id"]: a for a in lesson.get("activities") or []}
+    images = {i["id"]: i for i in pack.get("images") or [] if isinstance(i, dict) and "id" in i}
     for step in draft.get("steps") or []:
         for block in step.get("blocks") or []:
+            if block.get("kind") == "image" and block.get("target_record"):
+                # The row claims to show one word, so every picture in it must depict that word (#13687).
+                target = block["target_record"]
+                # A missing record is the pack's; a present record that does not depict the
+                # writer's chosen target is the writer's, so the draft can be regenerated.
+                for ref in block.get("refs") or []:
+                    if ref not in images:
+                        return failure(4, "image_not_found", "pack", code="image_not_found", step=step.get("id"), token=ref), {}
+                    if target not in images[ref].get("depicts", []):
+                        return failure(4, "image_target_not_depicted", "writer", code="image_target_not_depicted", step=step.get("id"), token=ref), {}
             if block.get("kind") == "video" and block.get("target_record"):
                 ref = block.get("ref")
                 if ref not in {v.get("evidence") for v in lesson.get("videos") or []}:
@@ -1088,6 +1133,12 @@ def check_4_activities(
                 _, error = listening_model_target(block["target_record"], ref, pack, words)
                 if error:
                     return failure(4, error, "pack", code=error, step=step.get("id")), {}
+    cited_image_srcs: set[str] = set()
+    for rid in {e for s in lesson.get("steps") or [] for e in s.get("evidence") or [] if e in images}:
+        try:
+            cited_image_srcs.add(image_public_src(images[rid]))
+        except AssemblerError:
+            continue
     form_options: dict[tuple[str, int], list[dict[str, Any]]] = {}
     for activity in draft.get("activities") or []:
         aid = activity["id"]
@@ -1282,6 +1333,14 @@ def check_4_activities(
                     str_idx = matched[0]
                 if has_int and has_str and item["correct"] != str_idx:
                     return failure(4, "answer_key_conflict", "writer", activity=aid, token=str(idx)), {}
+
+            if (
+                typ == "image-to-letter"
+                and image_to_letter_image_kind(item.get("image")) == "asset"
+                and item["image"] not in cited_image_srcs
+            ):
+                # A fresh picture is a cited I- record's file, never a writer-typed path (#13687).
+                return failure(4, "image_not_cited_record", "writer", code="image_not_cited_record", activity=aid, token=str(idx)), {}
 
             if typ == "image-to-letter" and item.get("options"):
                 letter = item.get("letter")
@@ -1599,7 +1658,9 @@ def run_lesson(
     gate_path = state_dir / f"lesson-{n}.gates.yaml"
     ledger_path = state_dir / f"lesson-{n}.regeneration.yaml"
 
-    def finish(row: dict[str, Any] | None = None, *, awaiting_requires: bool = False) -> dict[str, Any]:
+    def finish(
+        row: dict[str, Any] | None = None, *, awaiting_requires: bool = False, record_attempt: bool = True
+    ) -> dict[str, Any]:
         if row is not None:
             row = {**row, "reason": public_diagnostic(row["reason"], repo_root)}
             rows[:] = [prior for prior in rows if prior["check"] != row["check"]]
@@ -1625,7 +1686,7 @@ def run_lesson(
         ).validate(doc)
         lock.write(gate_path, lock.yaml_bytes(doc))
         bad = next((r for r in rows if r["status"] == "failed"), None)
-        if bad is not None and not awaiting_requires:
+        if bad is not None and not awaiting_requires and record_attempt:
             record_failure(ledger_path, slug, n, bad, ledger_inputs)
         result = {**doc, "passed_through": bad["check"] if bad else 11, "manifest_sha256": None}
         if awaiting_requires:
@@ -1673,6 +1734,11 @@ def run_lesson(
     row, form_options = check_4_activities(draft, lesson, words, pack, level=level)
     if row["status"] == "failed":
         return finish(row)
+    if (image_failure := check_image_files(lesson, pack, repo_root)) is not None:
+        # A picture whose committed bytes do not match its lock is a checkout precondition, not a
+        # content attempt: restoring the file changes no hashed input, so recording it would leave
+        # the lesson terminal after the fix. A missing record is the pack's and stays recorded.
+        return finish(image_failure, record_attempt=image_failure["code"] != "image_file_unverified")
     if level == "a1":
         row["details"] = {"draft_report": draft_report(plan, [draft])}
     rows.append(row)

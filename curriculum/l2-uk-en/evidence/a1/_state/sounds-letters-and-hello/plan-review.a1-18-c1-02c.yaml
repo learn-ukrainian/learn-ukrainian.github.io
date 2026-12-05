@@ -1,0 +1,162 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-18-c1-02c"
+  attempt_id: "a1-18-c1-02c"
+  manifest_sha256: "f6d374beffbb38377b9a6ecf232d0f1cebca1858eec0ebd275939b986ae60628"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "1c8c4cf89535dd26fd82316a7e2c8153a989a1794b256cfadc141c6c3544f87b"
+checks:
+  # A separate recap gives the learner room to choose a recipient, time and reply
+  # and combine earlier turns in one encounter. T-106 and X-101 support the oral
+  # exchange through search_text, 8-klas-ukrmova-avramenko-2025_s0104,
+  # rr-37f9bc99ac3d6c24c1c0. F-01 concerns execution of the recap.
+  closing_shape: clean
+  # The headings describe the spoken, literacy and prosody jobs. Ukrainian
+  # quotations in English prose identify the forms or source entries under discussion.
+  title_describes_job: clean
+  # The title and subtitle state no inventory quantity.
+  title_quantities: clean
+  # verify_words found 26/26 case-normalized forms in VESUM,
+  # rr-91b38687b679384ead49. inspect_words returned CLEAN for those forms,
+  # rr-e67bfd2c13f900ba4ddf, and verify_words confirmed the prepositional analysis
+  # of до, rr-b8bfb795f26f9517deda. For the recap's negative reply, query_sum20
+  # returned the НІ¹ mirror entry, rr-59b3995b578b10c3538e, and
+  # check_russian_shadow returned matches_russian false, rr-3863c8a784ff5c91ec30.
+  quoted_forms: clean
+  sequencing: [F-02]
+  # The first lesson has a distinct sound-to-print job. Lessons 2 and 3 carry
+  # the heaviest load, with separate oral and print tasks and immediate worked
+  # practice. The recap recombines those jobs and introduces no inventory.
+  sizing: clean
+  # PULS confirms the basic pronouns and time nouns, for example я, row 37,
+  # rr-f842553a347aef1df638, and ранок, row 1541, rr-d05668e156a4c909c26f.
+  # The PULS miss for привіт is a coverage gap, rr-91d7e6c6eb507dc91dd3.
+  # ULP catalogue record 206 supports its early communicative use,
+  # rr-1b7e8639aec53082f271. Time words return in the stress and greeting work.
+  inventory: [F-04]
+  # The activity report lists six workbook types. The operations progress from
+  # matching and distinguishing sound cues to sorting speaker roles, reconstructing
+  # print, repairing a contextual mismatch and ordering exchanges. The repeated
+  # quizzes move between different decisions. The two ordering tasks progress from
+  # courtesy cues to a longer reception exchange. Lesson 5 a3 is an engaging R-19
+  # model because the learner identifies the heard mismatch and chooses its repair.
+  activities: [F-01, F-03]
+  evidence_fit: [F-05, F-06]
+  # S-101 is served by Lesson 4's recorded contrast. search_text confirms T-103,
+  # 5-klas-ukrmova-zabolotnyi-2023_s0069, rr-147218be7ff69def0018, and
+  # verify_stress confirms W-074, rr-d91736d04d9a8bb280bf. S-102 is served by an
+  # unscored preview using T-111, 8-klas-ukrmova-zabolotnyi-2025_s0047,
+  # rr-71c7c240392df58abac0. T-101 grounds the alphabet reference,
+  # 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-dd53afdabb42eeb6b3fa.
+  # search_resources returned ULP Season 1 catalogue records 206 and 317 for
+  # informal and formal greetings, rr-1b7e8639aec53082f271 and rr-ecdbb03062660a2d9a55.
+  standard_and_ulp: clean
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - { lesson: 6, step: s1, field: task.instruction_en, quote: "Without playback, choose the turns with the English cue cards as an unscored rehearsal" }
+      - { lesson: 6, step: s1, field: task.instruction_en, quote: "complete and check the spoken exchange with the Ukrainian recordings of those turns" }
+    dimension: recap
+    severity: MAJOR
+    claim: >-
+      The no-playback instruction starts with English choices and then requires
+      recordings to complete and check the exchange. A learner can rehearse the
+      choices in English, but the stated spoken task has no usable self-check in
+      that route. Make the audio dependency explicit for the full spoken task
+      and specify the Ukrainian work the text rehearsal can complete, including
+      reading and copying the familiar greeting. Sources search_text confirms
+      that the X-101 model in 8-klas-ukrmova-avramenko-2025_s0104 calls for oral
+      work with etiquette formulas.
+    evidence: { receipt: "rr-37f9bc99ac3d6c24c1c0" }
+    expected: "Визначте етикетні формули ділового спілкування (усно)."
+  - id: F-02
+    status: active
+    locations:
+      - { lesson: 3, step: s2, field: teach, quote: "Read it as one word, not blended from the letter cues." }
+      - { lesson: 6, step: s1, field: task.instruction_en, quote: "use the printed whole-word «ні» model from lesson 3." }
+    dimension: plan_defect
+    severity: MAJOR
+    claim: >-
+      The first model for the negative reply supplies its spelling and meaning,
+      then asks the learner to read it aloud. The preceding V-129 model teaches
+      the initial sound from a different context. Sources search_text,
+      1-klas-bukvar-zaharijchuk-2025-1_s0055, explicitly uses this negative reply
+      to exemplify the soft consonant. Learners can recognise the printed
+      response, but the plan has yet to establish its pronunciation for the
+      spoken decline in the recap. Tie spoken production to a verified
+      whole-word model if the pack builder can bind one. Keep the existing
+      print recognition task and leave systematic softness instruction at
+      position 3.
+    evidence: { receipt: "rr-6eb7b1a7d4b4fe0f1264" }
+    expected: "У якому зі слів — на чи ні — є звук [н']?"
+  - id: F-03
+    status: active
+    locations:
+      - { lesson: 4, activity: a1, field: focus, quote: "Follow the worked beat diagrams while listening to V-105, V-107 and V-108." }
+      - { lesson: 4, activity: a3, field: focus, quote: "Play V-105, V-107 and V-108 in a new order and ask which beat is strongest before showing the beat diagram." }
+    dimension: activity
+    severity: MAJOR
+    claim: >-
+      The sole scored stress task replays exactly the words whose stress
+      positions the worked diagrams already gave. Shuffling changes their order,
+      so a learner can pass by recognising each word and recalling its marked
+      beat. Give the learner a transfer decision on V-134, already familiar by
+      ear from Lesson 3, and reveal the beat only in feedback. Sources
+      verify_stress confirms the first-syllable stress for the W-236 form in
+      that recording. The item can stay entirely by ear.
+    evidence: { receipt: "rr-40db9e59b0945e09e9c3" }
+    expected: "добре — ok: до́бре"
+  - id: F-04
+    status: active
+    locations:
+      - { lesson: 3, step: s2, field: teach, quote: "Introduce W-236 as “well” or “fine” in reply to an English check-in." }
+    dimension: evidence_use
+    severity: MINOR
+    claim: >-
+      The reply fits the lesson. Its provisional W-236 CEFR binding points to
+      PULS row 4688, which query_cefr_level labels as a particle. Row 4689
+      attests the A1 adverb used here. Correct the word-record binding while
+      retaining the taught reply.
+    evidence: { receipt: "rr-0d1030cba1e3be812676" }
+    expected: "добре (A1, прислівник)"
+  - id: F-05
+    status: active
+    locations:
+      - { lesson: 3, activity: a4, field: focus, quote: "Play the opening sound from one of the worked V-129 through V-132 examples." }
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      The scored instruction asks for an isolated opening sound. The pinned
+      V-129 through V-132 records describe full clips containing a letter cue
+      and an example word, with no bound excerpt. The catalogue search for
+      Н returned letter resource 1051 and supplied no timing for the plan's
+      MP3. The pack builder should settle whether the scoreable prompt uses a
+      verified excerpt or a full clip with an explicit instruction to attend
+      to the example word.
+    unsupported_by_source:
+      searches:
+        - { receipt: "rr-c030d972bb4526db6d8f", outcome: "hits_but_no_support" }
+  - id: F-06
+    status: active
+    locations:
+      - { lesson: 2, step: s2, field: teach, quote: "Introduce the decodable speaker and peer labels in short illustrated examples." }
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      The plan calls for illustrated examples, and the pinned pack supplies no
+      attributed I-record for the scenes. Sources search_resources found no
+      speaker–addressee illustration, and search_text returned the pronoun
+      table in 6-klas-ukrmova-litvinova-2023_s0261 without an illustration
+      binding. Specify text-only role examples if text is sufficient, or have
+      the pack builder bind the intended pictures under R-36.
+    unsupported_by_source:
+      searches:
+        - { receipt: "rr-cce66c23c06a09802bef", outcome: "no_hits" }
+        - { receipt: "rr-c2edf3701d361c4198bf", outcome: "hits_but_no_support" }

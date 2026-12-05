@@ -1,0 +1,7 @@
+writer: agy
+model: gemini-4-neon-high
+effort: unknown
+prompt_sha256: ff7fdfd7860a067b37ee383ed34027d0207c0c8145757f1c191db14f4481c8b6
+task_id: write-a1-introduction-to-ukrainian-1-1-2acae46e19
+attempt: 1
+created_at: '2026-12-05T19:41:42.189853+00:00'

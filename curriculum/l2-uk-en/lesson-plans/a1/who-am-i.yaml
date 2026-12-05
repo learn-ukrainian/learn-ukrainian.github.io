@@ -3,7 +3,7 @@ module: who-am-i
 level: a1
 sequence: 3
 slug: who-am-i
-version: '17.0'
+version: '19.0'
 title: Мене звати...
 subtitle: Names, occupations, origin, syllables and consonant contrasts
 focus: Introduce yourself and ask about identity in an adult or teen first meeting. Use English support
@@ -114,7 +114,7 @@ lessons:
     teach: Use a chosen name badge and the doctor labels as identification models. Use T-209 to
       model the occupation replies «Я лікар» and «Я лікарка» as whole statements. Say one reply
       for each worked profile. Use T-201's mouth-position comparison. Say the short cues ле and лі
-      and ask the learner to notice the tongue position. Use T-210 and T-214 to model Л and С hard
+      and ask the learner to notice the tongue position. Then show the same contrast on Н with the highlighted syllables не in «мене» and Ні in «Ніна». Use T-210 and T-214 to model Л and С hard
       before е. Match Д, К, Л and С to their small forms and printed sound cues.
       Offer the publisher clips for optional replay. Keep their example words as listening exposure.
     introduces:
@@ -170,8 +170,7 @@ lessons:
   - id: a1
     type: image-to-letter
     placement: inline
-    focus: Connect Д, К, Л, С and their small forms to the printed sound cues and identify them in a
-      name-badge layout. Then say the worked name and one occupation label.
+    focus: Connect Д, К, Л, С and their small forms to the worked glyphs and printed sound cues, then find К and Л in the badge's occupation labels. Then say the worked name and one occupation label.
     targets:
     - W-245
     - W-246
@@ -196,7 +195,7 @@ lessons:
   - id: a3
     type: quiz
     placement: inline
-    focus: Compare the printed Н syllables in мене and Ніна against two mouth-position diagrams
+    focus: Compare the highlighted Н syllables не in мене and Ні in Ніна, worked in s1, against two mouth-position diagrams
       based on T-201. Choose which cue goes with each syllable and say both. Explain the
       difference in the answer feedback.
     targets:

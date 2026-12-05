@@ -230,6 +230,9 @@ steps:
       - kind: video
         ref: V-001
         lead_in: "Watch video"
+      - kind: image
+        refs: [I-001]
+        target_record: W-001
       - kind: dialogue
       - kind: activity
         ref: a1
@@ -253,6 +256,7 @@ gaps: []
 ### Strict Rules:
 - If evidence is missing, set `status: evidence_gap`, declare `gaps: [{ step: "s1", need: "example", detail: "..." }]`, and leave the blocks of exactly those gap steps empty.
 - When `status: ok`, `gaps: []` and no step has empty blocks.
+- Pictures (#13687): show a picture only with an `image` block whose `refs` (1–6, one row) are `I-` records the step cites. Add `target_record: W-…` only when every picture in the row depicts that word. The engine prints each picture's alt text and credit; never type a picture path, URL, alt text or credit. When a step needs a picture and cites no `I-` record, declare a gap with `need: image` instead. An image-to-letter `image` is one emoji or the page path of a cited `I-` record, copied exactly.
 - Inline markup: only `{% raw %}{{gloss:W-...}}{% endraw %}` (for incidental words) and `{% raw %}{{uk:...}}{% endraw %}` (for quoted terms in English).
 - No combining accents (U+0300, U+0301).
 {%- if level == "a1" %}

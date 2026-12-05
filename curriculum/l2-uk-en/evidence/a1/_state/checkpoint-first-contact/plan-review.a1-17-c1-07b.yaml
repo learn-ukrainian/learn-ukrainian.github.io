@@ -1,0 +1,93 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-17-c1-07b"
+  attempt_id: "a1-17-c1-07b"
+  manifest_sha256: "8bc7fad2de42b99c06115c968694042171cdc514aed4bc4f36e3ea8897063cba"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "8dbc87f1cb6f6cb15f3c9cc25a3726b2480ba51f32e36c71b4dc6c21f25ca333"
+checks:
+  # One practical closing task fits the checkpoint. search_text T-601,
+  # 6-klas-ukrmova-avramenko-2023_s0007, rr-37efc602abfa20ac0839, "Складіть і розіграйте діалог".
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  # verify_words rr-10799dfab15580cf081c returned "Found: 35/35". inspect_words
+  # rr-90c0166c2ff97f44e52b confirms clean VESUM entries 381796, 424044, 202885 and 382151.
+  # search_text T-603, 5-klas-ukrmova-avramenko-2022_s0081, rr-a57fbc9608b1ce02ec74, "Чч Шш".
+  # check_russian_shadow W-200, rr-662f475001c32802124d, "matches_russian": false.
+  quoted_forms: clean
+  sequencing: [F-01]
+  # One lesson accommodates brief recognition, a meeting, a short message and a listener switch.
+  sizing: clean
+  # query_cefr_level PULS W-200, W-245 and W-101 returned "(A1, іменник)"
+  # in rr-f1e7f1e04ea543107f63, rr-b999d3c0ea139831d058 and rr-a2e1c1b362701d25c9e1.
+  # The meeting and message bring back familiar identity details and courtesies.
+  inventory: clean
+  # The single lesson progresses from contextual matching to keyed print recognition to production.
+  # Both workbook types serve distinct operations. verify_stress W-200,
+  # rr-dc6b0ff5606e5241b6f3, "вечір — ok: ве́чір".
+  activities: [F-02]
+  # search_text T-604, 2-klas-ukrmova-vashulenko-2019-1_s0052,
+  # rr-5be77cffa6d0b4f8c0a6 returns "Тарас Шевченко" in the name list.
+  evidence_fit: [F-03]
+  # Position 7 rehearses prior language and has no separate Standard line assignments.
+  # search_text T-606, ulp-1-00-lesson-notes_l0004_w010, rr-dc83ab5151573a0e4ce5, "Я з…".
+  # search_text T-607, ulp-1-00-lesson-notes_l0008_w003, rr-d530f5953fc4e8fc8559,
+  # "structure — “Subject — profession”:".
+  standard_and_ulp: clean
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - { lesson: 1, step: s2, field: task.instruction_en, quote: "use the practised peer name exchange" }
+      - { lesson: 1, step: s2, field: task.instruction_en, quote: "choosing the matching name question for the new listener." }
+    dimension: learner_fit
+    severity: MAJOR
+    claim: >-
+      The listener switch requires a name question for the familiar peer. Position 3 lesson 2 models
+      W-298 for reception and two W-296 self-introductions for peers. Position 6 lesson 2 rehearses
+      an informal check-in about how someone is. Search_text attests the peer name question in
+      T-601 (6-klas-ukrmova-avramenko-2023_s0007), but the prior plans leave it untaught.
+      Ask the learner to switch between the rehearsed reception question-and-answer and the peer
+      exchange of names.
+    expected: "Як тебе (вас) звати?"
+    evidence: { receipt: "rr-37efc602abfa20ac0839" }
+  - id: F-02
+    status: active
+    locations:
+      - { lesson: 1, step: s2, field: task.instruction_en, quote: "opens with either the recorded name question (V-602) or the printed greeting" }
+      - { lesson: 1, step: s2, field: task.instruction_en, quote: "then compare your reply with the recorded opening." }
+      - { lesson: 1, step: s2, field: task.response_mode, quote: "spoken_or_written" }
+    dimension: activity
+    severity: MAJOR
+    claim: >-
+      The printed greeting and peer routes can both skip listening even with playback available,
+      and the response mode allows the meeting to be written. The task can therefore pass without
+      demonstrating the listening and speaking named in the objective. V-602 models a question
+      and V-603 models a reply opening, the distinct turns shown by search_text in
+      ulp-1-00-lesson-notes_l0003_w007. Have the learner hear and answer one recorded cue aloud
+      when playback is available, then check the turn against the matching worked reply. The
+      printed alternative can support completion when audio is unavailable.
+    expected: "What is your name? (formal or plural)"
+    evidence: { receipt: "rr-533be714f312643c7b8a" }
+  - id: F-03
+    status: active
+    locations:
+      - { lesson: 1, field: rationale, quote: "the family photo with the father caption from T-605." }
+      - { lesson: 1, step: s2, field: task.context_en, quote: "a short English scene description with printed captions" }
+    dimension: evidence_gap
+    severity: MAJOR
+    claim: >-
+      The writer rationale requires a supplied photo, while the task specifies a text-only card.
+      Search_text confirms that T-605 (2-klas-ukrmova-bolshakova-2019-1_s0092) supplies the wording
+      of the father caption in running text. The locked pack supplies no attributable image record
+      for the photo required by the rationale under R-36. Align the rationale with the text-only
+      card so the writer can build the task from the supplied evidence.
+    expected: "Мій тато завжди"
+    evidence: { receipt: "rr-5b23a3b3c440ed200dcb" }

@@ -1,0 +1,257 @@
+expanded_schema: 1
+lesson:
+  level: a1
+  n: 1
+  slug: introduction-to-ukrainian
+units:
+- activity: null
+  block: lead_in
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: You can begin this course right away in English without reading Cyrillic yet. Start by grounding yourself in what
+    Ukrainian is, where it is used, and which everyday tasks your early lessons prepare you for.
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Ukrainian belongs to the Slavic group of the Indo-European language family. Article 10 of Ukraine''s Constitution
+    establishes Ukrainian as the state language of Ukraine. Ukrainian also has documented diaspora use: a study published
+    in 1964 documented Ukrainian in the United States and Canada.'
+- activity: null
+  block: 1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Your first lessons focus on practical first-contact goals you can use right away. You will learn to greet someone
+    when you arrive at a class or meet a neighbour, introduce yourself by sharing your name, and take part in a short everyday
+    exchange such as asking how someone is and answering back. On the written side, you will practise recognising a familiar
+    printed label such as a room sign or table notice, and writing your name on a supported form. Later in the course map,
+    those foundations grow into wider everyday tasks, including telling the time, shopping, making a short personal profile,
+    and explaining what hurts at a health appointment.
+- activity: null
+  block: 2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: As you work through this lesson, notice which of these everyday goals matter most to your own life right now. Keeping
+    one or two personal priorities in mind will help you stay focused as you start learning.
+- activity: null
+  block: lead_in
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Next, look closely at one historical year that often comes up when people talk about Ukrainian, so you know exactly
+    what it marks and what it does not.
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: 'The year 1798 marks the beginning of the new Ukrainian literary language, when the first three parts of Kotliarevskyi''s
+    Eneida appeared in print. By bringing rich, colourful, melodious popular language into published literature, Kotliarevskyi
+    opened a new chapter in the literary tradition. That 1798 date marks a change in the literary tradition only: it gives
+    no date for the first Ukrainian writing and no date for the beginning of spoken Ukrainian, which people were already speaking
+    before those pages were printed.'
+- activity: null
+  block: lead_in
+  item: null
+  role: narration
+  step: s3
+  tab: urok
+  text: Before you begin learning individual sounds and letters in the next lesson, take a brief look at the alphabet as a
+    whole and at how sounds and letters connect to your four language skills.
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s3
+  tab: urok
+  text: In writing, sounds are represented by letters. An alphabet is the set of letters arranged in a fixed order for a language,
+    and the Ukrainian alphabet has 33 letters. This lesson gives you only an overview of that system; you do not need to memorise
+    or read any letters yet, because guided sound-letter work begins in the next lesson.
+- activity: null
+  block: 1
+  item: null
+  role: narration
+  step: s3
+  tab: urok
+  text: Distinguishing sounds from letters helps you plan your study clearly. We hear and pronounce sounds, whereas we see
+    and write letters. Listening and speaking therefore operate on spoken sounds, while reading and writing operate on visible
+    letters. Keeping that distinction in mind helps you build a balanced personal study plan in whatever order fits your life,
+    without needing one fixed daily sequence.
+- activity: null
+  block: video_lead_2
+  item: null
+  role: narration
+  step: s3
+  tab: urok
+  text: If you would like an optional preview of Ukrainian letter sounds alongside their printed shapes, play this video with
+    both sound and picture on. Treat it purely as a relaxed look and listen, with no memorisation, decoding, or pronunciation
+    test.
+- activity: null
+  block: 4
+  item: null
+  role: narration
+  step: s3
+  tab: urok
+  text: Now connect those four skills to everyday adult situations in the workbook matching activity, and carry your study
+    goals forward into your first sound-letter lesson next.
+- activity: a1
+  block: instruction
+  item: null
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: Match each question about Ukrainian and early community-course situations to the single best answer.
+- activity: a1
+  block: pair_why_0
+  item: null
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: Ukrainian belongs to the Slavic group of the Indo-European family, which identifies its language family.
+- activity: a1
+  block: pair_why_1
+  item: null
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: Article 10 of Ukraine's Constitution establishes Ukrainian as the state language of Ukraine.
+- activity: a1
+  block: pair_why_2
+  item: null
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: The study published in 1964 documented Ukrainian in the United States and Canada.
+- activity: a1
+  block: pair_why_3
+  item: null
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: Offering an opening hello when you arrive at a class matches the course preview's early goal of greeting someone.
+- activity: a1
+  block: pair_why_4
+  item: null
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: Sharing your name with someone new matches the course preview's early goal of introducing yourself.
+- activity: a1
+  block: pair_why_5
+  item: null
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: Handling a brief back-and-forth check-in at the break table matches the course preview's early goal of taking part
+    in a short everyday exchange.
+- activity: a1
+  block: pair_why_6
+  item: null
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: Spotting a familiar door sign matches the course preview's early printed-label goal.
+- activity: a2
+  block: instruction
+  item: null
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: Match each question about the 1798 milestone to the accurate answer.
+- activity: a2
+  block: pair_why_0
+  item: null
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: The 1798 publication of the first three parts of Kotliarevskyi's Eneida marks the beginning of the new Ukrainian literary
+    language in print, not the start of spoken Ukrainian.
+- activity: a2
+  block: pair_why_1
+  item: null
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: The 1798 printing of the first three parts of Kotliarevskyi's Eneida marks a change in the literary tradition; it
+    does not tell you when Ukrainian was first written, and 1798 is not the start of spoken Ukrainian.
+- activity: a3
+  block: instruction
+  item: null
+  role: instruction
+  step: s3
+  tab: vpravy
+  text: 'Optional preview: play the alphabet video above with sound and picture on, and simply notice the difference between
+    the sounds you hear and the letter shapes you see, without testing recognition or repeating aloud.'
+- activity: a4
+  block: instruction
+  item: null
+  role: instruction
+  step: s3
+  tab: vpravy
+  text: 'Match each everyday adult situation to the skill it mainly uses: listening, speaking, reading, or writing.'
+- activity: a4
+  block: pair_why_0
+  item: null
+  role: instruction
+  step: s3
+  tab: vpravy
+  text: This is listening because the person hears spoken sounds in the voice message rather than seeing or writing letters.
+- activity: a4
+  block: pair_why_1
+  item: null
+  role: instruction
+  step: s3
+  tab: vpravy
+  text: This is speaking because the person says spoken sounds aloud rather than seeing or writing letters.
+- activity: a4
+  block: pair_why_2
+  item: null
+  role: instruction
+  step: s3
+  tab: vpravy
+  text: This is reading because the person sees visible letters on the sign rather than hearing or saying sounds.
+- activity: a4
+  block: pair_why_3
+  item: null
+  role: instruction
+  step: s3
+  tab: vpravy
+  text: This is writing because the person writes letters by hand rather than hearing or saying sounds.
+- activity: null
+  block: res_T-006
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Авраменко, «Українська мова», 5 клас, 2022, с. 7
+- activity: null
+  block: res_T-004
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Заболотний, «Українська мова», 5 клас, 2022, с. 83
+- activity: null
+  block: res_T-005
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Заболотний, «Українська мова», 5 клас, 2022, с. 83
+- activity: null
+  block: res_V-001
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Speak Ukrainian

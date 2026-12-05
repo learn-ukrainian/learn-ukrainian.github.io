@@ -118,7 +118,7 @@ lessons:
         uses: { grammar: [], vocabulary: [] }                                     # §2a
         evidence: [T-003, T-007]            # pack ids; every id must be used and cited (R-28)
         practice: [a1, a2]                  # activity ids below
-        needs: [example, paradigm]          # r9: the record kinds this step's blocks need (example | quote | error | video | culture | paradigm);
+        needs: [example, paradigm]          # r9: the record kinds this step's blocks need (example | quote | error | video | image | culture | paradigm);
                                             # the engine's preflight checks each exists before the writer is called (writer contract §4)
         paradigm: { id: P-01, word: W-012, forms: ["noun:anim:f:v_naz", "noun:anim:f:v_rod"] }   # r9, optional: a table of forms the
                                             # engine generates from the word record in this order; the writer places it (writer contract §1)
@@ -491,6 +491,18 @@ videos:       # V-…
     channel: …                              # corpus channels first (R-18 / Q6)
     checked: { http_status: 200, date: 2026-… }
     transcript_ref: …                       # corpus subtitle record when we have it
+images:       # I-…  sourced pictures (#13687); the request pins sha256, the build re-reads the file
+  - id: I-003
+    file: site/public/media/…/chair.png     # committed asset, served from /media/…
+    sha256: …
+    source_url: https://…
+    author: …
+    owner: …
+    license: CC-BY-NC-SA-4.0                # closed list: CC0-1.0, CC-BY-3.0-US, CC-BY-4.0, CC-BY-SA-3.0, CC-BY-SA-4.0, CC-BY-NC-SA-4.0
+    license_url: https://…
+    alt_en: "…"
+    depicts: [W-012]                         # level-store word ids the picture shows
+    adapted: false                           # true requires `adaptation`, the change notice
 standard:     # S-…  State Standard 2024 lines this module serves
 ```
 
