@@ -1,0 +1,97 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-19-p2-c1"
+  attempt_id: "a1-19-p2-c1-03"
+  manifest_sha256: "f70ff8cd091eaea8c48c98439fff50dcfc31a4097eabe2f0c2e8588604ae4543"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "9c206ea5e0947b4f50a3a93b20d5609e3eda93f66351eb17d57b38aa9d73fc91"
+checks:
+  # Lesson 6 earns a standalone recap by recombining familiar turns for a chosen person, time and seat decision.
+  # search_text, X-101 / 8-klas-ukrmova-avramenko-2025_s0104, rr-8992c2d79915594fcbad returns “Визначте етикетні формули ділового спілкування (усно).”
+  closing_shape: clean
+  # The headings match the oral and print jobs. Ukrainian examples in English prose appear as cited forms or sound cues.
+  title_describes_job: clean
+  # The title and subtitle state no inventory quantity. The pinned sidecar lists 12 acquired letters.
+  title_quantities: clean
+  # verify_words rr-4dd088367e44b0bb999d returns “Found: 31/31” for the lowercased forms.
+  # inspect_words rr-a54a8def36af4a17fbb3 covers W-062, W-074 and the speaker labels. rr-005a8928faf14b0309be covers the capitalized formulas' constituent forms after case normalization.
+  # W-062 has the marker-free particle analysis. T-109 / search_text rr-a21209bac1effaa36ae1 attests “Привіт!” in greeting use.
+  # check_russian_shadow, W-062, rr-ae6e69f01906dc07b0af returns “matches_russian”: false.
+  quoted_forms: clean
+  sequencing: [F-02]
+  # The literacy lessons each reach a distinct milestone. The stress and register lessons serve separate jobs before the recap.
+  sizing: clean
+  # query_cefr_level, PULS 4689, rr-515a8e1d5a49c1ff4e65 returns “добре (A1, прислівник)”.
+  # query_grac, W-074, rr-93d5cd394febd15b9b1b returns “5.96 per million”. PULS misses leave the full phrases without a PULS level.
+  # search_resources, catalogue IDs 206 and 317, rr-50f4f3117ad9a800de98 supports early use of greeting and farewell chunks.
+  # The time words recur in the stress and reception lessons. V-113 stays in oral recognition.
+  inventory: clean
+  # The plan report shows 6 workbook types. Matching and sound counting lead into role sorting, rebuilding a greeting, hearing stress, and repairing or ordering exchanges.
+  # The repeated quizzes move from sound recognition to contextual choice and repair. The two ordering tasks progress from three courtesy functions to filling positions in an exchange.
+  # Lesson 6 s1.task requires Ukrainian turns with playback using the selected situation. Its temporary text route retains reading and model-supported copying and defers the oral exchange.
+  # verify_words, W-062, rr-4dd088367e44b0bb999d returns “ні(part)”. Lesson 3 s2 teaches that whole-word reply with V-135.
+  activities: [F-01]
+  # T-110 and T-112 support the initial two-sound cue and the approach to unstressed vowels.
+  # search_text, 5-klas-ukrmova-avramenko-2022_s0083, rr-48ef9ab76fbfe6c5ee48 returns “[йа], [йу], [йе] — два звуки”.
+  evidence_fit: [F-03]
+  # The pinned position assigns S-101 to lesson 4's recorded stress contrast and S-102 to its unscored contour preview.
+  # search_text, T-103 / 5-klas-ukrmova-zabolotnyi-2023_s0069, rr-816b58ec23e1dcf292eb returns “Вимову одного зі складів з більшою силою голосу”.
+  # search_text, T-111 / 8-klas-ukrmova-zabolotnyi-2025_s0047, rr-a1248406fa3c5c7afeef returns “В усному мовленні в кінці розповідного речення тон понижуємо.”
+  # search_resources, IDs 206 and 317, rr-50f4f3117ad9a800de98, and search_text, ULP S1 L1 chunk ulp-1-00-lesson-notes_l0001_w002, rr-690bfc72a96ea4100469 ground the early exchange and check-in reply.
+  standard_and_ulp: clean
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - { lesson: 3, activity: a5, field: focus, quote: "offers a seat that you want to take." }
+    dimension: activity
+    severity: BLOCKER
+    claim: >-
+      The seat-acceptance item keys V-110 (W-096, “yes”) and offers V-134
+      (W-236, “fine”) as a distractor. V-134 can also signal acceptance of
+      an invitation to sit, as shown by “— Сідайте з нами! — Добре.” in
+      search_text, 5-klas-ukrlit-avramenko-2022_s0069, p. 66. A learner
+      can respond appropriately and be marked wrong. Keep V-134 in the
+      check-in item and use a contrasting taught reply such as V-135 in
+      the seat item.
+    evidence: { receipt: "rr-2bb36ae4289efafd7ea9" }
+    expected: |-
+      — Сідайте з нами!
+      — Добре.
+  - id: F-02
+    status: active
+    locations:
+      - { lesson: 2, step: s1, field: teach, quote: "listen for the stressed И in the second syllable of the example." }
+      - { lesson: 2, activity: a4, field: focus, quote: "stressed second-syllable И" }
+    dimension: learner_fit
+    severity: MINOR
+    claim: >-
+      Lesson 2 points to the stressed syllable of V-126 and then uses that
+      cue on the V-138 excerpt. The first explicit demonstration of a
+      stronger beat is in lesson 4. The search_text result for T-103,
+      5-klas-ukrmova-zabolotnyi-2023_s0069, grounds the cue in audible
+      prominence, “Вимову одного зі складів з більшою силою голосу”.
+      Tap the stronger middle beat during the existing lesson 2 worked
+      example so the learner knows where to listen.
+    evidence: { receipt: "rr-816b58ec23e1dcf292eb" }
+  - id: F-03
+    status: active
+    locations:
+      - { lesson: 4, activity: a3, field: model, quote: "X-102" }
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      The exact X-102 model quote at 1-klas-bukvar-zaharijchuk-2025-1_s0008,
+      p. 11, did not surface through search_text. Chunk s0009 attests the
+      related stressed-syllable prompt “Вимов наголошений склад.” The
+      exact exercise still needs a source receipt from the pack builder.
+    unsupported_by_source:
+      searches:
+        - { receipt: "rr-5a1e36ca8e5d0050cdee", outcome: "hits_but_no_support" }
+        - { receipt: "rr-4a052ee757e08add8526", outcome: "no_hits" }
