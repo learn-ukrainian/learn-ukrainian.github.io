@@ -451,7 +451,7 @@ class ModuleWorld(World):
         promoted = yaml.safe_load(world.plan_path.read_bytes())
         promoted["evidence_ref"]["sha256"] = plan_review_world.STALE_SHA  # the provisional pack is not promoted yet
         world.plan_path.write_bytes(yaml.safe_dump(promoted, allow_unicode=True, sort_keys=False).encode("utf-8"))
-        (world.plan_path.parent / "_decisions.yaml").write_text("decisions: []\n", encoding="utf-8")
+        plan_review_world.write_fixture_decisions(world.plan_path.parent)
         (scratch / "docs/epics").mkdir(parents=True, exist_ok=True)
         (scratch / "docs/epics/fresh-build-requirements.md").write_text("# fixture requirements\n", encoding="utf-8")
         (world.pack_path.parent / "_base.request.yaml").write_text(

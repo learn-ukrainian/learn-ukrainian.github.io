@@ -44,6 +44,7 @@ from scripts.build.fresh.immersion import ImmersionPayload, compute_immersion_pa
 from scripts.curriculum.evidence.word_records import is_formula, printed
 from scripts.curriculum.learner_state.planned import PlannedState
 from scripts.curriculum.validate.registry import load_registry
+from scripts.curriculum.validate.validate import lesson_citations
 
 __all__ = [
     "RenderedPromptCheckResult",
@@ -205,63 +206,8 @@ def get_activity_item_shapes(level: str, schemas_dir: Path | None = None) -> dic
 
 
 def extract_plan_citations(plan_entry: dict[str, Any]) -> set[str]:
-    """Collect all record IDs cited directly in the plan entry."""
-    cited: set[str] = set()
-
-    for step in plan_entry.get("steps", []):
-        for field in ("explains", "evidence"):
-            for item in step.get(field) or []:
-                cited.add(str(item))
-        ref = step.get("ref")
-        if ref:
-            cited.add(str(ref))
-        paradigm = step.get("paradigm")
-        if isinstance(paradigm, dict):
-            if "id" in paradigm:
-                cited.add(str(paradigm["id"]))
-            if "word" in paradigm:
-                cited.add(str(paradigm["word"]))
-
-    for act in plan_entry.get("activities", []):
-        for eref in act.get("error_refs") or []:
-            cited.add(str(eref))
-        cited.update(act.get("targets") or [])
-        for selection in act.get("learner_reads") or []:
-            cited.add(selection if isinstance(selection, str) else selection["ref"])
-        if act.get("model"):
-            cited.add(str(act["model"]))
-
-    dialogue = plan_entry.get("dialogue")
-    if isinstance(dialogue, dict):
-        for ev in dialogue.get("evidence") or []:
-            cited.add(str(ev))
-        for spk in dialogue.get("speakers") or []:
-            if isinstance(spk, dict) and "evidence" in spk:
-                cited.add(str(spk["evidence"]))
-        for plc in dialogue.get("places") or []:
-            if isinstance(plc, dict) and "evidence" in plc:
-                cited.add(str(plc["evidence"]))
-
-    inv = plan_entry.get("inventory") or {}
-    vocab = inv.get("vocabulary") or {}
-    for item in vocab.get("core", []):
-        if isinstance(item, dict) and "evidence" in item:
-            cited.add(str(item["evidence"]))
-    for item in vocab.get("incidental", []):
-        if isinstance(item, dict) and "evidence" in item:
-            cited.add(str(item["evidence"]))
-    for r in vocab.get("recycled") or []:
-        cited.add(str(r))
-
-    for g in inv.get("grammar", []):
-        if isinstance(g, dict) and "id" in g:
-            cited.add(str(g["id"]))
-
-    for vid in plan_entry.get("videos", []):
-        if isinstance(vid, dict) and "evidence" in vid:
-            cited.add(str(vid["evidence"]))
-
-    return cited
+    """Collect the historical lesson prompt's record citations."""
+    return {identifier for _, identifier in lesson_citations(plan_entry, writer=True)}
 
 
 def _plan_lesson_numbers(value: Any) -> set[int]:

@@ -57,7 +57,14 @@ from scripts.review.validate.validate import validate_review
 from tests.build import test_fresh_runner as fresh_runner_tests
 from tests.build.test_fresh_e3b2 import _fake_state, _rereview_setup, _write
 from tests.build.test_fresh_e3b2 import _fixture as lesson_fixture
-from tests.build.test_fresh_plan_review import V1_FIXTURE, V1_LEVEL, build_v1_review_env, fake_verify, write_v1_module
+from tests.build.test_fresh_plan_review import (
+    V1_FIXTURE,
+    V1_LEVEL,
+    build_v1_review_env,
+    fake_verify,
+    historical_manifest,
+    write_v1_module,
+)
 from tests.helpers.plan_review_world import LEVEL, SLUG, build_env, validate_provisional
 from tests.review.test_record import World
 from tests.review.test_record import finding as record_finding
@@ -373,6 +380,7 @@ def _build_plan_fixture(root: Path, *, level: str = LEVEL, v1_module: bool = Fal
         if v1_module:
             write_v1_module(env)
         doc, digest = plan_manifest.write_plan_manifest(level, SLUG, repo_root=env.root)
+        doc, digest = historical_manifest(env, doc)
     manifest_path = env.state_dir / "plan-review.manifest.yaml"
     _write_module_manifest(root, SLUG, level=level)
     return manifest_path, doc, digest
@@ -1840,3 +1848,50 @@ def test_agy_prompt_uses_native_readers_without_command_requests(tmp_path, monke
         review_access=access,
     )
     assert checked.passed, checked.errors
+
+
+def test_pin_view_divergence_schema_two_sections_render_byte_exactly(tmp_path, monkeypatch):
+    from scripts.build.fresh.plan_context import snapshot_sections
+
+    monkeypatch.setattr(plan_manifest, "verify_pack_strict", fake_verify())
+    env = build_env(tmp_path)
+    assert validate_provisional(env) == 0
+    manifest, _ = plan_manifest.write_plan_manifest(LEVEL, SLUG, repo_root=tmp_path)
+    manifest_path = env.state_dir / "plan-review.manifest.yaml"
+    _write_module_manifest(tmp_path, SLUG)
+    rendered, _, files_read = render_prompt(manifest_path, repo_root=tmp_path)
+    relative = manifest["inputs"]["shared_context"]["path"]
+    sections = snapshot_sections((tmp_path / relative).read_bytes())
+    for section, heading, language in (
+        ("words", "Provisional Word Records The Plan Cites", "yaml"),
+        ("grammar", "Grammar Registry", "yaml"),
+        ("arc_neighbours", "Arc Specification (Position and Neighbours)", "yaml"),
+        ("arc_table", "Arc System or Chunk Table", "markdown"),
+        ("decisions", "Operator Accepted Decisions", "yaml"),
+        ("validate_outcome", "Plan Validate Report", "json"),
+    ):
+        assert f"### {heading}\n{data_fence(sections[section], language)}" in rendered
+    assert relative in _pin_reads(files_read, tmp_path)
+    assert check_prompt(rendered, manifest_path, repo_root=tmp_path, files_read=files_read).passed
+
+
+def test_snapshot_vs_live_recompute_mismatch_refuses_self_consistent_pin(tmp_path, monkeypatch):
+    from scripts.build.fresh.plan_context import snapshot_path, snapshot_sections
+
+    monkeypatch.setattr(plan_manifest, "verify_pack_strict", fake_verify())
+    env = build_env(tmp_path)
+    assert validate_provisional(env) == 0
+    manifest, _ = plan_manifest.write_plan_manifest(LEVEL, SLUG, repo_root=tmp_path)
+    relative = manifest["inputs"]["shared_context"]["path"]
+    original = (tmp_path / relative).read_bytes()
+    sections = snapshot_sections(original)
+    sections["words"] = "{}\n"
+    forged = lock.yaml_bytes(sections)
+    digest = hashlib.sha256(forged).hexdigest()
+    new_path = snapshot_path(env.state_dir, digest)
+    lock.write(new_path, forged)
+    manifest["inputs"]["shared_context"] = {"path": env.rel(new_path), "sha256": digest}
+    refusals = pin_refusals(manifest, tmp_path)
+    assert [(row.code, row.path) for row in refusals] == [("pin_shared_context_mismatch", "shared_context.words")]
+    assert "W-001" in refusals[0].reason
+    assert (tmp_path / relative).read_bytes() == original
