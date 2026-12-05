@@ -3,7 +3,7 @@ module: sounds-letters-and-hello
 level: a1
 sequence: 2
 slug: sounds-letters-and-hello
-version: '37.0'
+version: '38.0'
 title: Ukrainian sounds and first greetings
 subtitle: Useful spoken greetings, staged sound-letter links, stress and speech melody
 focus: Adult first encounters with English support, an alphabet overview, twelve acquired letters, greetings
@@ -94,6 +94,16 @@ changelog:
   keep, pragmatic ordering of morning reception clips V-118/V-115/V-120), L6 s1.task (R1-R3+F-01+F-02, keep,
   explicit audio dependency for spoken turns, text-only print scope, and V-135 whole-word model for spoken
   W-062).'
+- '38.0 (2026-12-05): Apply Contract 1 REVISE findings (a1-19-p2-c1-01) and owner rule 6 (turn-a1-19 approvals
+  2026-12-05T22:11Z, 22:25Z, 22:41Z): (1) F-01 re-word class: L3 a2 item 2 before option_records [V-111, V-112,
+  V-113] -> after [V-105, V-111, V-112] (objective kept: single-key farewell identification with V-113 retained
+  as distractor on opening items 1 and 3 and recognition example in feedback); (2) F-02 re-word class: L5 a3
+  item 2 before option_records [V-117, V-118, V-119, V-120] -> after [V-118, V-119, V-120] with focus aligned
+  to time-specific evening repair (objective kept: mismatched greeting repair; V-117..V-120 retained for leaving
+  repair item 4); (3) F-04 (settle 100 / rule 6): L2 s2 teach replaced ''short illustrated examples'' with
+  ''short text role scenes''; (4) F-03 (clarity): L2 a3 focus replaced ''by who is talking'' with ''by who
+  is speaking and who is addressed''; (5) Rule 6 audit: audited all learner-facing plan prose (0 filler sentences
+  found) and added explicit no-filler concrete-teaching directive to L1-L6 rationale for the writer.'
 arc_ref:
   level: a1
   position: 2
@@ -107,7 +117,8 @@ lessons:
   kind: teach
   job: Hear and practise a peer greeting, then connect the first four written letters to their spoken models.
   rationale: Begin with a useful spoken turn. Use English for the situation, meaning and feedback. Show the
-    alphabet as a reference and use only the four acquired letters in the letter tasks.
+    alphabet as a reference and use only the four acquired letters in the letter tasks. Write concrete Ukrainian
+    teaching and task instructions only; omit course-overview, journey, or motivational filler.
   inventory:
     phonetics:
       letters:
@@ -322,7 +333,8 @@ lessons:
   job: Connect the heard vowel sounds to their letters and recognise Т, place heard time words in a schedule,
     identify the speaker and peer labels, and hear a model of the affirmative reply for lesson 3.
   rationale: Explain the six vowel sounds with the textbook reference. The listening repeats the acquired letters'
-    models. Use English schedule cues alongside the time-word recordings.
+    models. Use English schedule cues alongside the time-word recordings. Write concrete Ukrainian teaching
+    and task instructions only; omit course-overview, journey, or motivational filler.
   inventory:
     phonetics:
       letters:
@@ -428,8 +440,8 @@ lessons:
     - a2
     needs: []
     teach: Use the English daily schedule to establish the four meanings, and V-106 to V-109 for the Ukrainian
-      time words. Keep them by ear here. Introduce the decodable speaker and peer labels in short illustrated
-      examples. Play the positive response V-110 as an intact spoken model and keep its spelling outside the
+      time words. Keep them by ear here. Introduce the decodable speaker and peer labels in short text role
+      scenes. Play the positive response V-110 as an intact spoken model and keep its spelling outside the
       print task.
     introduces:
       letters: []
@@ -538,9 +550,9 @@ lessons:
   - id: a3
     type: group-sort
     placement: workbook
-    focus: Sort only the decodable speaker and peer labels by who is talking in an English check-in scene.
-      Change who speaks between scenes. Play V-110 as the oral response in the separate worked example, then
-      begin the sort with the two labels.
+    focus: Sort only the decodable speaker and peer labels by who is speaking and who is addressed in an English
+      check-in scene. Change who speaks between scenes. Play V-110 as the oral response in the separate worked
+      example, then begin the sort with the two labels.
     targets:
     - W-001
     - W-002
@@ -671,6 +683,8 @@ lessons:
     for the listener, answer a check-in and accept or decline a seat.
   rationale: The familiar greeting is now decodable. Give the remaining greetings and farewells by ear with
     English meanings. Print practice uses the familiar greeting and the newly decodable negative response.
+    Write concrete Ukrainian teaching and task instructions only; omit course-overview, journey, or motivational
+    filler.
   inventory:
     phonetics:
       letters:
@@ -823,10 +837,12 @@ lessons:
     type: quiz
     placement: inline
     focus: Replay V-111 through V-113 from the worked meetings. Decide which clip opens a meeting and which
-      clips close it. Use V-111 as a general greeting with a new acquaintance or a familiar peer. In English
-      feedback, give “bye”, said to one familiar person, for V-112 and explain the purpose of the V-113 farewell.
-      Keep words with later letters out of visible choices and feedback. Without playback, show the English
-      scenes and the worked greeting or farewell choices without scoring.
+      clips close it. Use V-111 as a general greeting with a new acquaintance or a familiar peer. For the farewell
+      item, offer V-105, V-111 and V-112 so V-112 is the sole closing clip; keep V-113 as a farewell distractor
+      on the opening items and as a listening recognition example in feedback. In English feedback, give “bye”,
+      said to one familiar person, for V-112 and explain the purpose of the V-113 farewell. Keep words with
+      later letters out of visible choices and feedback. Without playback, show the English scenes and the
+      worked greeting or farewell choices without scoring.
     targets:
     - W-074
     - W-295
@@ -845,9 +861,9 @@ lessons:
       options_from: clips
       target_record: W-294
       option_records:
+      - V-105
       - V-111
       - V-112
-      - V-113
     - kind: listening
       options_from: clips
       target_record: W-074
@@ -1017,6 +1033,8 @@ lessons:
   job: Identify contrasting stress positions in recordings and use the three courtesy formulas in context.
   rationale: Compare stress examples from the recordings and preview the textbook's descriptions of three speech
     contours. Use English situations to practise thanking, requesting, responding to thanks and apologising.
+    Write concrete Ukrainian teaching and task instructions only; omit course-overview, journey, or motivational
+    filler.
   inventory:
     phonetics:
       letters: []
@@ -1240,7 +1258,8 @@ lessons:
     spoken turn.
   rationale: The time words already have meanings; this lesson combines them as unanalysed formulas. Greetings
     containing later letters remain by ear. The workbook uses English situation cues and recorded models to
-    repair a greeting or farewell and order a short reception exchange.
+    repair a greeting or farewell and order a short reception exchange. Write concrete Ukrainian teaching and
+    task instructions only; omit course-overview, journey, or motivational filler.
   inventory:
     phonetics:
       letters: []
@@ -1419,9 +1438,10 @@ lessons:
     placement: workbook
     focus: Play one mismatched greeting or farewell from V-117 through V-120, such as a morning greeting in
       an evening arrival scene or a daytime greeting when leaving. First choose what the clip says (English
-      meaning options for the taught greetings and farewell), then choose its repair clip among V-117 through
-      V-120. Explain what went wrong and why the replacement fits. Use evening, daytime, morning and leaving
-      contexts. Without playback, show the mismatch and its replacement in English as an unscored worked example.
+      meaning options for the taught greetings and farewell), then choose the time-specific repair clip among
+      V-118, V-119 and V-120 for an evening arrival, or among V-117 through V-120 when leaving. Explain what
+      went wrong and why the replacement fits. Use evening, daytime, morning and leaving contexts. Without
+      playback, show the mismatch and its replacement in English as an unscored worked example.
     targets:
     - W-287
     - W-288
@@ -1446,7 +1466,6 @@ lessons:
       options_from: clips
       target_record: W-289
       option_records:
-      - V-117
       - V-118
       - V-119
       - V-120
@@ -1521,7 +1540,8 @@ lessons:
   job: Carry out a first encounter with a peer or receptionist. Greet them, answer a check-in and a seat offer,
     give thanks and take leave. Read and copy the familiar peer greeting from its model.
   rationale: Use a small choice of familiar people, times and utterances so the learner can carry out a whole
-    exchange. The same task reuses the print models and the bound audio.
+    exchange. The same task reuses the print models and the bound audio. Write concrete Ukrainian teaching
+    and task instructions only; omit course-overview, journey, or motivational filler.
   inventory:
     grammar: []
     vocabulary:
