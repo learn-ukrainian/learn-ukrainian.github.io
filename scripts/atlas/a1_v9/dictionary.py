@@ -1,0 +1,302 @@
+"""v9 §2.B dictionary allowlist: partitions, senses, government, illustrations, restrictions.
+
+Precedence: official СУМ-20 (unquarantined) → СУМ-20 mirror (served rows, labelled
+mirror) → ВТС (`use_role='reference' AND sovietization_risk=0`). Every extracted value
+keeps its `table:id [start:end]` locator and the article SHA-256. Nothing is paraphrased:
+a definition, frame or illustration is the exact source substring.
+"""
+
+from __future__ import annotations
+
+import itertools
+import re
+from typing import Any
+
+from scripts.atlas.word_card_meanings import mirror_partitions, vts_partitions
+
+from .sources import ACUTE, plain
+
+SOURCE_LABELS = {
+    "sum20_articles": "СУМ-20",
+    "sum20_mirror_articles": "СУМ-20 (дзеркало slovnyk.me)",
+    "slovnyk_me_entries": "ВТС (slovnyk.me)",
+}
+FOOTER = re.compile(r"\s+Джерело:.*$", re.DOTALL)
+CASE_WORDS = frozenset({"кого", "чого", "кому", "чому", "що", "чим", "ким", "кім", "чім"})
+GOV_TOKENS = CASE_WORDS | frozenset(
+    {
+        "на",
+        "в",
+        "у",
+        "до",
+        "з",
+        "із",
+        "за",
+        "від",
+        "про",
+        "по",
+        "при",
+        "над",
+        "під",
+        "перед",
+        "між",
+        "через",
+        "без",
+        "для",
+        "і",
+        "й",
+        "або",
+        "та",
+        "прям",
+        "дод",
+        "додатка",
+        "спол",
+        "інфін",
+        "чого-небудь",
+        "небудь",
+    }
+)
+# Register and domain marks only; grammar abbreviations are not usage labels.
+LABEL = re.compile(
+    r"(?<![\w-])(розм|перен|заст|діал|книжн|спец|уроч|зневажл|жарт|ірон|фам|рідко|рідше|поет|"
+    r"вульг|лайл|пестл|зменш|збільш|анат|мед|бот|зоол|грам|муз|спорт|техн|театр|церк|юр|"
+    r"військ|іст|мист|фізіол|хім|фіз|мат|лінгв|фольк|образно)\."
+)
+PREP_CASES = {"род": "родовим", "дав": "давальним", "знах": "знахідним", "оруд": "орудним", "місц": "місцевим"}
+PREP_GOV = re.compile(r"з (род|дав|знах|оруд|місц)\. в\.")
+SG_ONLY = re.compile(r"(?:тільки|лише) одн\.")
+PL_ONLY = re.compile(r"(?:тільки|лише) мн\.")
+ATTRIBUTION = re.compile(r"\(([А-ЯІЇЄҐ][^()]{0,70})\)(?=\s*(?:;|\.|//|$))")
+WORD = re.compile(r"[А-Яа-яЄєІіЇїҐґ'ʼ’]+")
+
+
+def _locator(source: dict[str, Any], start: int, end: int) -> str:
+    return f"{source['table']}:{source['id']} [{start}:{end}]"
+
+
+def partitions(source: dict[str, Any], spelling: str) -> list[dict[str, Any]]:
+    """Source-local homonym partitions; [] means the article stays unresolved."""
+    text = source["article_text"]
+    if source["table"] == "sum20_articles":
+        footer = FOOTER.search(text)
+        return [
+            {
+                "partition": "article",
+                "pos": None,
+                "aspect": None,
+                "head": "",
+                "span": [0, footer.start() if footer else len(text)],
+            }
+        ]
+    if source["table"] == "sum20_mirror_articles":
+        return mirror_partitions({"headword": source["headword"], "article_text": text}, spelling, a1_rules=True)
+    return vts_partitions(text, spelling, a1_rules=True)
+
+
+def sense_markers(source: dict[str, Any]) -> re.Pattern[str]:
+    return (
+        re.compile(r"(?<!\S)(\d{1,2})》\s*")
+        if source["table"] == "slovnyk_me_entries"
+        else re.compile(r"(?<![\w.])(\d{1,2})\.\s+")
+    )
+
+
+def split_senses(source: dict[str, Any], span: list[int]) -> tuple[tuple[int, int], list[dict[str, Any]]]:
+    """Header span and numbered top-level senses (numbers must run 1, 2, 3 … in order)."""
+    text = source["article_text"]
+    start, end = span
+    footer = FOOTER.search(text, start)
+    if footer and footer.start() < end:
+        end = footer.start()
+    markers, expected = [], 1
+    for match in sense_markers(source).finditer(text, start, end):
+        if int(match.group(1)) == expected:
+            markers.append(match)
+            expected += 1
+    if not markers:
+        header_end = _definition_start(text, start, end)
+        return (start, header_end), [{"number": 1, "span": [header_end, end], "body": [header_end, end]}]
+    senses = []
+    for index, match in enumerate(markers):
+        stop = markers[index + 1].start() if index + 1 < len(markers) else end
+        senses.append({"number": int(match.group(1)), "span": [match.start(), stop], "body": [match.end(), stop]})
+    return (start, markers[0].start()), senses
+
+
+def _definition_start(text: str, start: int, end: int) -> int:
+    """First capitalised word after a lower-case header of labels and frames."""
+    for match in re.finditer(r"(?<![\w'’-])([А-ЯІЇЄҐ]['’]?[а-яіїєґ`́])", text[:end]):
+        if match.start() < start:
+            continue
+        # A capitalised headword inside the header (e.g. «ПРИЛЕТІ́ТИ») is not a definition.
+        if re.search(r"[А-ЯІЇЄҐ]{2,}", text[match.start() : match.start() + 4].replace(ACUTE, "")):
+            continue
+        return match.start()
+    return end
+
+
+def _end_of_definition(text: str, start: int, end: int) -> int:
+    for match in re.finditer(r"[.;]?\s*(?://|\|\|)|\.(?=\s+[«–—*А-ЯІЇЄҐ(])|\.$", text[:end]):
+        if match.start() > start:
+            return match.start() + (1 if text[match.start()] == "." else 0)
+    return end
+
+
+def government(text: str, start: int, end: int, locator_of) -> list[dict[str, Any]]:
+    """Frames printed before a definition (`кого, що`; `з род. в.`), quoted exactly."""
+    out = []
+    segment = text[start:end]
+    for match in PREP_GOV.finditer(segment):
+        a, b = start + match.start(), start + match.end()
+        out.append(
+            {"frame": text[a:b], "reading": f"з {PREP_CASES[match.group(1)]} відмінком", "locator": locator_of(a, b)}
+        )
+    first = re.search(r"(?<![\w-])(?:" + "|".join(sorted(CASE_WORDS)) + r")(?![\w])", segment)
+    if first is None:
+        return out
+    stops = [m.start() for m in re.finditer(r"[.;](?=\s|$)", segment) if m.start() > first.start()]
+    for stop in sorted([*stops, len(segment)], reverse=True):
+        frame = segment[first.start() : stop].rstrip(" ,.;")
+        words = [w.lower() for w in WORD.findall(frame)]
+        if words and all(word in GOV_TOKENS for word in words):
+            a = start + first.start()
+            frame_end = a + len(frame)
+            # Close a trailing abbreviation such as «дод.» that the frame ends with.
+            if text[frame_end : frame_end + 1] == "." and re.search(r"(?:прям|дод|спол|інфін)$", frame):
+                frame_end += 1
+            out.append({"frame": text[a:frame_end], "reading": None, "locator": locator_of(a, frame_end)})
+            break
+    return out
+
+
+def illustrations(text: str, start: int, end: int, locator_of) -> list[dict[str, Any]]:
+    """Attributed quotations inside one sense, each with exact offsets."""
+    out = []
+    cursor = start
+    for match in ATTRIBUTION.finditer(text, start, end):
+        quote_start = cursor
+        while quote_start < match.start() and text[quote_start] in " ;.–—*":
+            quote_start += 1
+        quote = text[quote_start : match.start()].rstrip()
+        cursor = match.end()
+        if quote.startswith("Образно."):
+            continue
+        if not quote:
+            continue
+        out.append(
+            {
+                "text": quote,
+                "attribution": match.group(1),
+                "locator": locator_of(quote_start, quote_start + len(quote)),
+                "offsets": [quote_start, quote_start + len(quote)],
+            }
+        )
+    return out
+
+
+def senses(source: dict[str, Any], part: dict[str, Any]) -> dict[str, Any]:
+    text = source["article_text"]
+
+    def locator_of(a: int, b: int) -> str:
+        return _locator(source, a, b)
+
+    (h_start, h_end), raw = split_senses(source, part["span"])
+    header = {
+        "text": text[h_start:h_end].strip(),
+        "locator": locator_of(h_start, h_end),
+        "government": government(text, h_start, h_end, locator_of),
+        "singular_only": [
+            locator_of(h_start + m.start(), h_start + m.end()) for m in SG_ONLY.finditer(text[h_start:h_end])
+        ],
+    }
+    out = []
+    for sense in raw:
+        b_start, b_end = sense["body"]
+        sub = re.search(r"\s(?://|\|\|)\s", text[b_start:b_end])
+        main_end = b_start + sub.start() if sub else b_end
+        definition_at = _definition_start(text, b_start, main_end)
+        definition_end = _end_of_definition(text, definition_at, main_end)
+        prefix = text[b_start:definition_at]
+        out.append(
+            {
+                "sense_id": f"s{sense['number']}",
+                "number": sense["number"],
+                "definition": text[definition_at:definition_end].strip(),
+                "definition_locator": locator_of(definition_at, definition_end),
+                "labels": sorted({m.group(1).lower() for m in LABEL.finditer(prefix)} - CASE_WORDS),
+                "government": government(text, b_start, definition_at, locator_of),
+                "singular_only": [locator_of(b_start + m.start(), b_start + m.end()) for m in SG_ONLY.finditer(prefix)],
+                "plural_only": [locator_of(b_start + m.start(), b_start + m.end()) for m in PL_ONLY.finditer(prefix)],
+                "illustrations": illustrations(text, definition_end, main_end, locator_of),
+            }
+        )
+    return {
+        "source": source["table"],
+        "source_label": SOURCE_LABELS[source["table"]],
+        "id": source["id"],
+        "sha256": source["sha256"],
+        "partition": part["partition"],
+        "header": header,
+        "senses": out,
+    }
+
+
+HEAD_WORD = r"[А-ЯІЇЄҐа-яіїєґ'’`\u0301-]+"
+ASPECT_LABEL = re.compile(r"(?<![\w-])(недок|док)\.")
+ASPECT_REFERENCE = re.compile(r"(?<![\w-])(?:[Дд]ок|[Нн]едок)\.\s+до\s+(" + HEAD_WORD + r")")
+REDIRECT_RAW = re.compile(
+    r"^\s*\S+\s+[^\s,]+\s+(?:див\.|те саме, що)\s+(" + HEAD_WORD + r")\.?\s+Джерело:", re.IGNORECASE
+)
+
+
+def _head_key(word: str) -> str:
+    return plain(word.replace("`", "").replace("’", "'").lower())
+
+
+def aspect_heads(source: dict[str, Any], header_span: tuple[int, int]) -> list[dict[str, Any]]:
+    """Headwords printed with an aspect label in one article header.
+
+    СУМ-20 prints an aspect pair as «ПРИЛІТА́ТИ, а́ю, а́єш, недок., ПРИЛЕТІ́ТИ, ечу́, ети́ш, док.» and
+    ВТС as «дава́ти даю, …; недок., дати, дам, …; док.». The first head is the article head;
+    each later head is the word printed right after the previous aspect label.
+    """
+    text = source["article_text"]
+    start, end = header_span
+    first = re.match(r"\s*(" + HEAD_WORD + r")", text[start:end])
+    labels = list(ASPECT_LABEL.finditer(text, start, end))
+    if not first or not labels:
+        return []
+    out = [
+        {
+            "head": _head_key(first.group(1)),
+            "aspect": "imperf" if labels[0].group(1) == "недок" else "perf",
+            "locator": _locator(source, start + first.start(1), labels[0].end()),
+        }
+    ]
+    for previous, label in itertools.pairwise(labels):
+        nxt = re.match(r",\s*(" + HEAD_WORD + r")\s*,", text[previous.end() : label.start()])
+        if nxt:
+            head_start = previous.end() + nxt.start(1)
+            out.append(
+                {
+                    "head": _head_key(nxt.group(1)),
+                    "aspect": "imperf" if label.group(1) == "недок" else "perf",
+                    "locator": _locator(source, head_start, label.end()),
+                }
+            )
+    return out
+
+
+def aspect_references(source: dict[str, Any], span: list[int]) -> list[dict[str, Any]]:
+    """«Док. до писа́ти» style references inside the selected partition."""
+    text = source["article_text"]
+    return [
+        {"target": _head_key(m.group(1)), "locator": _locator(source, m.start(), m.end())}
+        for m in ASPECT_REFERENCE.finditer(text, span[0], span[1])
+    ]
+
+
+def redirect_target(source: dict[str, Any]) -> str | None:
+    """A whole article that only says «X див. Y.» names its target Y."""
+    match = REDIRECT_RAW.match(source["article_text"])
+    return _head_key(match.group(1)) if match else None

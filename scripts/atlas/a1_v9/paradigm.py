@@ -1,0 +1,560 @@
+"""v9 §3: per-slot obligation, form and stress states for verbs and nominals.
+
+Every cell carries an `obligation` (`required`, `conditional_required`, `optional`), a
+`form_state` and a `stress_state`. A store omission never becomes `—`; only a proven
+structural absence (`structurally_absent:<reason>`) prints `—`. Synthesized cells carry
+`origin: synthesized`, a Правопис rule id and no VESUM form id; their stress is `marked`
+only when every polysyllabic component is marked.
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+from .sources import ACUTE, Refusal, require, single_mark_readings
+
+VOWELS = frozenset("аеєиіїоуюяАЕЄИІЇОУЮЯ")
+NONSTD = frozenset({"arch", "subst", "short", "long", "alt", "rare", "bad", "slang", "vulg", "coll", "obsc"})
+PROP = frozenset({"prop", "fname", "lname", "patr", "abbr"})
+PERSONS = (("s:1", "я"), ("s:2", "ти"), ("s:3", "він, вона, воно"), ("p:1", "ми"), ("p:2", "ви"), ("p:3", "вони"))
+PAST = (("m", "він"), ("f", "вона"), ("n", "воно"), ("p", "вони"))
+IMPR = (("s:2", "ти"), ("p:1", "ми"), ("p:2", "ви"))
+IMPR_3P = (("s:3", "він, вона, воно"), ("p:3", "вони"))
+CASES = (
+    ("v_naz", "називний"),
+    ("v_rod", "родовий"),
+    ("v_dav", "давальний"),
+    ("v_zna", "знахідний"),
+    ("v_oru", "орудний"),
+    ("v_mis", "місцевий"),
+    ("v_kly", "кличний"),
+)
+NOMINAL_COLUMNS = {
+    "s": "однина",
+    "p": "множина",
+    "m": "чоловічий рід",
+    "f": "жіночий рід",
+    "n": "середній рід",
+    "x": "форма",
+}
+# Rule ids for synthesized cells (Правопис 2019).
+RULE_FUTR_ANALYTIC = "pravopys_2019_115_8_1a"
+RULE_PLUPERFECT = "pravopys_2019_115_9"
+RULE_CONDITIONAL = "pravopys_2019_117"
+RULE_IMPR_ANALYTICAL = "analytical_3p_nekhai"
+BLOCKING = {
+    # (obligation, failure) -> blocker code; v9 §3.B matrix.
+    ("required", "form"): "required_form_unresolved",
+    ("required", "stress"): "required_stress_unresolved",
+    ("conditional_required", "stress"): "attested_slot_stress_unresolved",
+}
+
+
+def tag_parts(tags: str) -> list[str]:
+    return tags.split(":")
+
+
+def is_clean(tags: str) -> bool:
+    return not (set(tag_parts(tags)) & (NONSTD | PROP))
+
+
+def nonstandard(tags: str) -> str | None:
+    found = sorted(set(tag_parts(tags)) & NONSTD)
+    return found[0] if found else None
+
+
+def syllables(word: str) -> int:
+    return sum(1 for char in word if char in VOWELS)
+
+
+def transfer_marks(marked: str, written: str) -> str:
+    bare = marked.replace(ACUTE, "")
+    require(bare == written.lower(), "stress_reading_base_mismatch")
+    out, index = [], 0
+    for char in marked:
+        if char == ACUTE:
+            out.append(ACUTE)
+            continue
+        out.append(written[index])
+        index += 1
+    return "".join(out)
+
+
+class StressContext:
+    """Stress lookups for one lexeme, with v9 reason codes for unresolved readings."""
+
+    def __init__(self, readers: Any, lemma: str, ulif_binding: dict[str, Any]) -> None:
+        self.readers = readers
+        self.lemma = lemma
+        self.binding = ulif_binding
+
+    def helper(self, form: str, tags: str | None, lemma: str | None = None) -> dict[str, Any]:
+        if syllables(form) <= 1:
+            return {"state": "none", "readings": []}
+        result = self.readers.stress(form.lower(), tags, lemma or self.lemma)
+        if result["state"] == "marked":
+            return {
+                "state": "marked",
+                "readings": [
+                    {"reading": transfer_marks(item["reading"], form), "evidence": item["evidence"]}
+                    for item in result["readings"]
+                ],
+            }
+        reason = result["reason"]
+        if reason == "no_dictionary_reading":
+            reason = "ulif_slot_omitted" if self.binding.get("state") == "bound" else "ulif_entry_missing"
+        return {"state": "unresolved:" + reason, "readings": []}
+
+
+def ulif_row_stress(form: str, ulif: dict[str, Any]) -> dict[str, Any]:
+    """Stress printed on the joined ULIF row itself (verb derivatives, v9 §3.A items 7-8)."""
+    if syllables(form) <= 1:
+        return {"state": "none", "readings": []}
+    if ACUTE not in (ulif.get("stressed") or ""):
+        return {"state": "unresolved:ulif_slot_omitted", "readings": []}
+    return {
+        "state": "marked",
+        "readings": [
+            {"reading": transfer_marks(reading, form), "evidence": [f"ulif_forms:{ulif['id']}"]}
+            for reading in single_mark_readings(ulif["stressed"])
+        ],
+    }
+
+
+def form_item(form: dict[str, Any], stress: StressContext, *, condition: str | None = None) -> dict[str, Any]:
+    helper = (
+        ulif_row_stress(form["form"], form["ulif"])
+        if form.get("ulif")
+        else stress.helper(form["form"], form["tags"], form["lemma"])
+    )
+    return {
+        "plain": form["form"],
+        "origin": "vesum",
+        "vesum_form_id": form["id"],
+        "tags": form["tags"],
+        "condition": condition,
+        "stress": helper,
+    }
+
+
+def cell_stress(items: list[dict[str, Any]]) -> str | None:
+    if not items:
+        return None
+    states: list[str] = [item["stress"]["state"] for item in items]
+    unresolved = [state for state in states if state.startswith("unresolved:")]
+    if unresolved:
+        return unresolved[0]
+    return "marked" if "marked" in states else "none"
+
+
+def make_cell(
+    slot: str,
+    label: str,
+    obligation: str,
+    items: list[dict[str, Any]],
+    absent: str | None = None,
+    unresolved: str | None = None,
+    *,
+    origin: str = "attested",
+) -> dict[str, Any]:
+    if obligation == "optional" and not unresolved:
+        unresolved = "omitted"
+    if items:
+        form_state = origin
+    elif absent:
+        form_state = "structurally_absent:" + absent
+    else:
+        form_state = "unresolved:" + (unresolved or "form_missing")
+    return {
+        "slot": slot,
+        "label": label,
+        "obligation": obligation,
+        "form_state": form_state,
+        "stress_state": cell_stress(items),
+        "forms": items,
+    }
+
+
+def blockers(cell: dict[str, Any]) -> list[str]:
+    """v9 §3.B publication effect of one cell."""
+    obligation, form_state, stress_state = cell["obligation"], cell["form_state"], cell["stress_state"]
+    out = []
+    if form_state.startswith("unresolved:"):
+        if obligation == "required":
+            out.append("required_form_unresolved")
+        elif obligation == "conditional_required" and cell["slot"].startswith("impr_synthetic"):
+            out.append("impr_absence_unreviewed")
+        elif obligation == "conditional_required" and cell["slot"].startswith("noun_plural"):
+            out.append("noun_number_restriction_unreviewed")
+    elif stress_state and stress_state.startswith("unresolved:"):
+        if obligation == "required":
+            out.append("required_stress_unresolved")
+        elif obligation == "conditional_required":
+            out.append("attested_slot_stress_unresolved")
+    return out
+
+
+def notices(cell: dict[str, Any]) -> list[str]:
+    if cell["obligation"] == "optional" and (cell["stress_state"] or "").startswith("unresolved:"):
+        return ["optional_stress_unresolved"]
+    return []
+
+
+def order_by_ulif(items: list[dict[str, Any]], ulif_forms: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    rank: dict[str, int] = {}
+    for form in ulif_forms:
+        rank.setdefault(form["form"], form["variant"] or 1)
+    return sorted(items, key=lambda item: (rank.get(item["plain"], 9), item["vesum_form_id"] or 0))
+
+
+# ====================================================================== verbs
+
+
+def verb_aspect(tags: str) -> str:
+    parts = tag_parts(tags)
+    return "perf" if "perf" in parts else "imperf"
+
+
+def _index_verb(
+    forms: list[dict[str, Any]],
+) -> tuple[dict[tuple[str, ...], list[dict[str, Any]]], list[dict[str, Any]]]:
+    clean: dict[tuple[str, ...], list[dict[str, Any]]] = {}
+    withheld = []
+    for form in forms:
+        parts = tag_parts(form["tags"])
+        if parts[0] != "verb":
+            continue
+        reason = nonstandard(form["tags"])
+        if reason:
+            withheld.append(
+                {"plain": form["form"], "tags": form["tags"], "vesum_form_id": form["id"], "reason": "vesum_" + reason}
+            )
+            continue
+        if "inf" in parts:
+            key: tuple[str, ...] = ("inf",)
+        elif "impers" in parts:
+            key = ("impers",)
+        elif "past" in parts:
+            key = ("past", next(tag for tag in ("m", "f", "n", "p") if tag in parts))
+        else:
+            tense = next((tag for tag in ("pres", "futr", "impr") if tag in parts), None)
+            if tense is None:
+                continue
+            number = "s" if "s" in parts else "p"
+            person = next(tag for tag in ("1", "2", "3") if tag in parts)
+            key = (tense, f"{number}:{person}")
+        bucket = clean.setdefault(key, [])
+        if all(item["form"] != form["form"] for item in bucket):
+            bucket.append(form)
+    return clean, withheld
+
+
+class AuxForms:
+    """бути (ULIF 30318, VESUM) for the analytic future and the pluperfect."""
+
+    def __init__(self, readers: Any) -> None:
+        entries = readers.lemma_entries("бути", "verb")
+        require(entries, "aux_buty_vesum_missing")
+        self.vesum, _ = _index_verb([f for e in entries for f in readers.entry_forms(e)])
+        binding = next((e for e in readers.ulif_entries("бути") if "дієслово" in e["label"]), None)
+        if binding is None:
+            raise Refusal("aux_buty_ulif_missing")
+        self.ulif = [f for f in readers.ulif_forms(binding["id"]) if (f["variant"] or 1) == 1]
+        self.stress = StressContext(readers, "бути", {"state": "bound", "ulif_entry_id": binding["id"]})
+
+    def form(self, key: tuple[str, ...]) -> dict[str, Any] | None:
+        candidates = self.vesum.get(key) or []
+        primary = {f["form"] for f in self.ulif}
+        chosen = [form for form in candidates if form["form"] in primary]
+        return chosen[0] if chosen else None
+
+
+def _compose(parts: list[tuple[str, dict[str, Any]]], rule: str) -> dict[str, Any]:
+    """One synthesized form from (written, stress-helper) components."""
+    written = " ".join(text for text, _ in parts)
+    stressed = []
+    unresolved = None
+    for text, helper in parts:
+        if helper["state"] == "marked":
+            stressed.append(helper["readings"][0]["reading"])
+        else:
+            stressed.append(text)
+            if helper["state"].startswith("unresolved:"):
+                unresolved = unresolved or "component_stress_unresolved"
+    # A component carries a mark only when its own helper is marked; «(не)хай», «б», «би»
+    # and one-syllable forms are `none` and add no mark.
+    polysyllabic = [helper for _, helper in parts if helper["state"] == "marked"]
+    if unresolved:
+        state = "unresolved:" + unresolved
+        readings: list[dict[str, Any]] = []
+    elif polysyllabic:
+        state = "marked"
+        readings = [
+            {
+                "reading": " ".join(stressed),
+                "evidence": [
+                    ev for _, helper in parts if helper["state"] == "marked" for ev in helper["readings"][0]["evidence"]
+                ],
+            }
+        ]
+    else:
+        state, readings = "none", []
+    return {
+        "plain": written,
+        "origin": "synthesized",
+        "vesum_form_id": None,
+        "rule": rule,
+        "condition": None,
+        "components": [text for text, _ in parts],
+        "stress": {"state": state, "readings": readings},
+    }
+
+
+def _synth_cell(
+    slot: str, label: str, obligation: str, parts: list[tuple[str, dict[str, Any]] | None], rule: str
+) -> dict[str, Any]:
+    if any(part is None for part in parts):
+        return make_cell(slot, label, obligation, [], unresolved="constituent_form_unresolved")
+    return make_cell(slot, label, obligation, [_compose([p for p in parts if p], rule)], origin="synthesized")
+
+
+def conditional_particle(form: str) -> str:
+    """Правопис § 117: «б» after a final vowel, «би» after a final consonant."""
+    return "б" if form[-1].lower() in "аеєиіїоуюя" else "би"
+
+
+def verb_column(
+    forms: list[dict[str, Any]],
+    aspect: str,
+    stress: StressContext,
+    aux: AuxForms,
+    ulif_forms: list[dict[str, Any]],
+    derivatives: dict[str, list[dict[str, Any]]],
+) -> dict[str, Any]:
+    """All v9 verb sections for one aspect of one lexeme."""
+    clean, withheld = _index_verb(forms)
+
+    def items(key: tuple[str, ...]) -> list[dict[str, Any]]:
+        return order_by_ulif([form_item(form, stress) for form in clean.get(key) or []], ulif_forms)
+
+    def primary(key: tuple[str, ...]) -> tuple[str, dict[str, Any]] | None:
+        found = items(key)
+        return (found[0]["plain"], found[0]["stress"]) if found else None
+
+    sections: dict[str, list[dict[str, Any]]] = {}
+    sections["inf"] = [make_cell("inf", "інфінітив", "required", items(("inf",)))]
+    if aspect == "imperf":
+        sections["pres"] = [make_cell(f"pres:{key}", label, "required", items(("pres", key))) for key, label in PERSONS]
+    else:
+        sections["pres"] = [
+            make_cell(f"pres:{key}", label, "required", [], absent="aspect_ineligible") for key, label in PERSONS
+        ]
+    sections["past"] = [make_cell(f"past:{key}", label, "required", items(("past", key))) for key, label in PAST]
+    pluperfect = []
+    for key, label in PAST:
+        main = primary(("past", key))
+        aux_form = aux.form(("past", key))
+        aux_part = (aux_form["form"], aux.stress.helper(aux_form["form"], aux_form["tags"])) if aux_form else None
+        pluperfect.append(_synth_cell(f"pluperfect:{key}", label, "optional", [main, aux_part], RULE_PLUPERFECT))
+    sections["pluperfect"] = pluperfect
+    if aspect == "imperf":
+        inf = primary(("inf",))
+        analytic = []
+        for key, label in PERSONS:
+            aux_form = aux.form(("futr", key))
+            aux_part = (aux_form["form"], aux.stress.helper(aux_form["form"], aux_form["tags"])) if aux_form else None
+            analytic.append(_synth_cell(f"futr_analytic:{key}", label, "required", [aux_part, inf], RULE_FUTR_ANALYTIC))
+        sections["futr_analytic"] = analytic
+        sections["futr_synthetic"] = [
+            make_cell(
+                f"futr_synthetic:{key}",
+                label,
+                "conditional_required",
+                items(("futr", key)),
+                unresolved="vesum_futr_synthetic_absent",
+            )
+            for key, label in PERSONS
+        ]
+    else:
+        sections["futr_simple"] = [
+            make_cell(f"futr_simple:{key}", label, "required", items(("futr", key))) for key, label in PERSONS
+        ]
+    conditional = []
+    for key, label in PAST:
+        main = primary(("past", key))
+        part = (conditional_particle(main[0]), {"state": "none", "readings": []}) if main else None
+        conditional.append(_synth_cell(f"conditional:{key}", label, "required", [main, part], RULE_CONDITIONAL))
+    sections["conditional"] = conditional
+    ulif_impr = [form for form in ulif_forms if "impr" in form["tags"]]
+    impr_reason = "impr_ulif_only" if ulif_impr else "vesum_impr_absent"
+    sections["impr_synthetic"] = [
+        make_cell(f"impr_synthetic:{key}", label, "conditional_required", items(("impr", key)), unresolved=impr_reason)
+        for key, label in IMPR
+    ]
+    analytical = []
+    third = "pres" if aspect == "imperf" else "futr"
+    for key, label in IMPR_3P:
+        main = primary((third, key))
+        analytical.append(
+            _synth_cell(
+                f"impr_analytical:{key}",
+                label,
+                "optional",
+                [("(не)хай", {"state": "none", "readings": []}), main],
+                RULE_IMPR_ANALYTICAL,
+            )
+        )
+    sections["impr_analytical"] = analytical
+    sections["adjp"] = [
+        make_cell("adjp", "дієприкметник", "optional", [form_item(f, stress) for f in derivatives.get("adjp", [])])
+    ]
+    sections["advp"] = [
+        make_cell("advp", "дієприслівник", "optional", [form_item(f, stress) for f in derivatives.get("advp", [])])
+    ]
+    sections["impers"] = [make_cell("impers", "безособова форма", "optional", items(("impers",)))]
+    # A synthetic imperfective future is hidden, never `—`, when the analytic one is complete.
+    if aspect == "imperf":
+        analytic_ok = all(
+            c["form_state"] == "synthesized" and c["stress_state"] == "marked" for c in sections["futr_analytic"]
+        )
+        for cell in sections["futr_synthetic"]:
+            if cell["form_state"].startswith("unresolved:") and analytic_ok:
+                cell["obligation"] = "optional"
+    return {"aspect": aspect, "sections": sections, "withheld": withheld}
+
+
+def verb_derivatives(readers: Any, ulif_forms: list[dict[str, Any]]) -> tuple[dict[str, list], list[dict]]:
+    """v9 §3.A items 7-8: ULIF adjp/advp joined to clean VESUM rows; `:bad` stays provenance-only."""
+    out: dict[str, list[dict[str, Any]]] = {"adjp": [], "advp": []}
+    withheld = []
+    for ulif in ulif_forms:
+        kind = "adjp" if "adjp" in ulif["tags"] else "advp" if "advp" in ulif["tags"] else None
+        if kind is None:
+            continue
+        pos = "adj" if kind == "adjp" else "advp"
+        rows = [
+            row
+            for row in readers.forms_by_spelling(ulif["form"], pos)
+            if row["form"] == row["lemma"] and (kind == "advp" or ":adjp:" in row["tags"])
+        ]
+        for row in rows:
+            if not is_clean(row["tags"]):
+                withheld.append(
+                    {
+                        "plain": row["form"],
+                        "tags": row["tags"],
+                        "vesum_form_id": row["id"],
+                        "reason": "vesum_" + (nonstandard(row["tags"]) or "prop"),
+                    }
+                )
+            elif all(item["form"] != row["form"] for item in out[kind]):
+                out[kind].append({**row, "ulif": ulif})
+                break
+    return out, withheld
+
+
+def conjugation_class(column: dict[str, Any], lemma: str) -> str | None:
+    """Правопис § 115 п. 2 and п. 7 from the attested 1sg and 3pl personal endings."""
+    key = "pres" if column["aspect"] == "imperf" else "futr_simple"
+    cells = {cell["slot"]: cell for cell in column["sections"].get(key, [])}
+    first = cells.get(f"{key}:s:1")
+    third = cells.get(f"{key}:p:3")
+    if lemma == "бути" or (first and first["forms"] and first["forms"][0]["plain"].removesuffix("ся").endswith("м")):
+        return "окрема група"
+    if not third or not third["forms"]:
+        return None
+    form = third["forms"][0]["plain"].removesuffix("ся")
+    if form.endswith(("уть", "ють")):
+        return "I дієвідміна"
+    if form.endswith(("ать", "ять")):
+        return "II дієвідміна"
+    return None
+
+
+# ====================================================================== nominals
+
+
+def nominal_layout(tags: str, stored: str) -> tuple[str, str] | None:
+    parts = tag_parts(tags)
+    case = next((tag for tag in parts if tag.startswith("v_")), None)
+    if case is None:
+        return None
+    if stored == "noun" and "pron" in parts:
+        if "p" in parts and not any(g in parts for g in ("m", "f", "n")):
+            return case, "x"
+        return case, "x"
+    if stored in ("adj", "numr") and any(tag in parts for tag in ("m", "f", "n", "p")):
+        return case, next(tag for tag in ("m", "f", "n", "p") if tag in parts)
+    if "p" in parts:
+        return case, "p"
+    if stored == "numr":
+        return case, "x"
+    return case, "s"
+
+
+def condition(form: dict[str, Any], siblings: list[dict[str, Any]]) -> str | None:
+    parts = tag_parts(form["tags"])
+    if "ranim" in parts:
+        return "з назвами істот"
+    if "rinanim" in parts:
+        return "з назвами неістот"
+    bare = [s for s in siblings if not s["form"].startswith("н")]
+    if form["form"].startswith("н") and bare and "pers" in parts and "3" in parts:
+        return "після прийменника"
+    return None
+
+
+def nominal_table(forms: list[dict[str, Any]], stored: str, teaching: str, stress: StressContext) -> dict[str, Any]:
+    cells: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    withheld = []
+    for form in forms:
+        key = nominal_layout(form["tags"], stored)
+        if key is None:
+            continue
+        reason = nonstandard(form["tags"])
+        if reason:
+            withheld.append(
+                {"plain": form["form"], "tags": form["tags"], "vesum_form_id": form["id"], "reason": "vesum_" + reason}
+            )
+            continue
+        bucket = cells.setdefault(key, [])
+        if all(item["form"] != form["form"] or item["tags"] != form["tags"] for item in bucket):
+            bucket.append(form)
+    columns = [key for key in ("s", "m", "f", "n", "p", "x") if any(column == key for _, column in cells)]
+    table: dict[str, list[dict[str, Any]]] = {}
+    for column in columns:
+        rows = []
+        for case, label in CASES:
+            raw = cells.get((case, column)) or []
+            items: list[dict[str, Any]] = []
+            for form in raw:
+                if any(item["plain"] == form["form"] and item["condition"] == condition(form, raw) for item in items):
+                    continue
+                items.append(form_item(form, stress, condition=condition(form, raw)))
+            obligation = "optional" if case == "v_kly" else "required"
+            absent = (
+                "pronoun_no_nominative"
+                if (
+                    teaching == "pron"
+                    and case in ("v_naz", "v_kly")
+                    and not raw
+                    and any(cells.get((c, column)) for c, _ in CASES[1:6])
+                )
+                else None
+            )
+            rows.append(
+                make_cell(
+                    f"{column}:{case}",
+                    label,
+                    obligation,
+                    items,
+                    absent=absent,
+                    unresolved="required_form_missing" if obligation == "required" else "omitted",
+                )
+            )
+        table[column] = rows
+    return {
+        "columns": [{"key": key, "label": NOMINAL_COLUMNS[key]} for key in columns],
+        "cells": table,
+        "withheld": withheld,
+    }

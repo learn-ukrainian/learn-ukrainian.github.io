@@ -1,0 +1,345 @@
+"""Render the owner preview of v9 cards from canonical records only (no store reads).
+
+Every learner-facing label is Ukrainian; there is no English content and the translation
+toggle is off. Stress is a helper line, never inside the plain headword. A `—` appears
+only for a proven structural absence; an unresolved cell says so and blocks publication.
+"""
+
+from __future__ import annotations
+
+from html import escape
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[3]
+SITE_CSS = "site/src/styles/word-card-preview.css"
+STATUS = {"ready": "Готова до публікації", "held": "Утримана до перевірки", "blocked": "Заблокована"}
+REASONS = {
+    "required_form_unresolved": "обов'язкову форму не підтверджено джерелами",
+    "required_stress_unresolved": "наголос обов'язкової форми не підтверджено (не вгадуємо)",
+    "attested_slot_stress_unresolved": "наголос засвідченої форми не підтверджено (не вгадуємо)",
+    "impr_absence_unreviewed": "наказовий спосіб не засвідчено у ВЕСУМ, обмеження не перевірено",
+    "noun_number_restriction_unreviewed": "множину не засвідчено, а позначки «тільки одн.» немає для кожного значення",
+    "held:example_pending_independent": "приклад чекає незалежної перевірки",
+    "held:example_rejected": "приклад відхилено рецензентом",
+    "held:example_reopened": "приклад змінено після перевірки",
+    "held:meaning_form_link_unreviewed": "зв'язок значення і форм не перевірено",
+    "held:dictionary_homonym_unbound": "омонім у словнику не прив'язано до лексеми",
+    "held:dictionary_partition_unresolved": "словникову статтю не поділено на омоніми",
+    "held:dictionary_entry_missing": "немає статті в дозволених словниках",
+    "held:dictionary_pos_mismatch": "частина мови у словнику не збігається",
+    "optional_stress_unresolved": "наголос необов'язкової форми не підтверджено",
+    "example_unavailable": "у словниковій статті немає придатного прикладу",
+}
+CELL_REASONS = {
+    "ulif_slot_omitted": "у ULIF немає цієї форми",
+    "ulif_entry_missing": "немає статті ULIF",
+    "trie_only": "лише резервний словник наголосів",
+    "ambiguous_homograph": "омографи з різним наголосом",
+    "component_stress_unresolved": "наголос складника не підтверджено",
+    "required_form_missing": "форму не засвідчено",
+    "plural_unattested_unverified": "множину не засвідчено",
+    "vesum_impr_absent": "немає у ВЕСУМ і ULIF",
+    "impr_ulif_only": "є лише в ULIF, немає у ВЕСУМ",
+    "pluralia_tantum_unconfirmed": "не підтверджено як множинний іменник",
+    "constituent_form_unresolved": "складник не засвідчено",
+    "vesum_futr_synthetic_absent": "немає у ВЕСУМ",
+}
+SOURCE_NAMES = {
+    "sum20_articles": "СУМ-20",
+    "sum20_mirror_articles": "СУМ-20 (дзеркало slovnyk.me)",
+    "slovnyk_me_entries": "ВТС (slovnyk.me)",
+}
+VERB_SECTIONS = (
+    ("inf", "Інфінітив"),
+    ("pres", "Теперішній час"),
+    ("past", "Минулий час"),
+    ("future", "Майбутній час"),
+    ("pluperfect", "Давноминулий час"),
+    ("conditional", "Умовний спосіб"),
+    ("impr", "Наказовий спосіб"),
+    ("adjp", "Дієприкметник"),
+    ("advp", "Дієприслівник"),
+    ("impers", "Безособова форма"),
+)
+PERSON_ROWS = ("я", "ти", "він, вона, воно", "ми", "ви", "вони")
+
+
+def stress_text(form: dict[str, Any]) -> str:
+    helper = form["stress"]
+    if helper["state"] == "marked":
+        return " / ".join(escape(r["reading"]) for r in helper["readings"])
+    return escape(str(form["plain"]))
+
+
+def render_cell(cell: dict[str, Any] | None) -> str:
+    if cell is None:
+        return "<td></td>"
+    state = cell["form_state"]
+    if state.startswith("structurally_absent:"):
+        return f'<td class="wc-absent" title="{escape(state)}">—</td>'
+    if state.startswith("unresolved:"):
+        if cell["obligation"] == "optional":
+            return "<td></td>"
+        reason = state.split(":", 1)[1]
+        return (
+            f'<td class="wc-unresolved"><span class="wc-flag">не підтверджено</span>'
+            f"<small> {escape(CELL_REASONS.get(reason, reason))}</small></td>"
+        )
+    parts = []
+    for index, form in enumerate(cell["forms"]):
+        text = stress_text(form)
+        if form["stress"]["state"].startswith("unresolved:"):
+            reason = form["stress"]["state"].split(":", 1)[1]
+            text += (
+                f' <small class="wc-flag" title="{escape(form["stress"]["state"])}">'
+                f"наголос не підтверджено: {escape(CELL_REASONS.get(reason, reason))}</small>"
+            )
+        if form.get("condition"):
+            text += f" <small>({escape(form['condition'])})</small>"
+        if index:
+            text = "<small>або</small> " + text
+        parts.append(text)
+    return "<td>" + "<br>".join(parts) + "</td>"
+
+
+def _table(caption: str, head: list[str], rows: list[tuple[str, list[dict[str, Any] | None]]]) -> str:
+    if not any(
+        any(
+            c is not None and not (c["obligation"] == "optional" and c["form_state"].startswith("unresolved:"))
+            for c in cells
+        )
+        for _, cells in rows
+    ):
+        return ""
+    th = "".join(f"<th scope='col'>{escape(h)}</th>" for h in head)
+    body = "".join(
+        f"<tr><th scope='row'>{escape(label)}</th>{''.join(render_cell(c) for c in cells)}</tr>"
+        for label, cells in rows
+    )
+    return (
+        f"<h4>{escape(caption)}</h4><div class='wc-table' tabindex='0'><table>"
+        f"<thead><tr><th></th>{th}</tr></thead><tbody>{body}</tbody></table></div>"
+    )
+
+
+def render_verb(paradigm: dict[str, Any]) -> str:
+    columns = sorted(
+        paradigm["own_columns"] + paradigm.get("partner_columns", []), key=lambda c: c["aspect"] != "imperf"
+    )
+    imperf = next((c for c in columns if c["aspect"] == "imperf"), None)
+    perf = next((c for c in columns if c["aspect"] == "perf"), None)
+    pair = [c for c in (imperf, perf) if c]
+    heads = [("Недоконаний вид" if c["aspect"] == "imperf" else "Доконаний вид") + f": {c['lemma']}" for c in pair]
+
+    def section(column: dict[str, Any] | None, key: str) -> list[dict[str, Any]]:
+        return column["sections"].get(key, []) if column else []
+
+    def by_label(cells: list[dict[str, Any]], label: str) -> dict[str, Any] | None:
+        return next((c for c in cells if c["label"] == label), None)
+
+    html = []
+    for key, title in VERB_SECTIONS:
+        if key == "future":
+            head, rows = [], []
+            sources = []
+            if imperf:
+                sources += [
+                    ("Недоконаний вид, складена форма", section(imperf, "futr_analytic")),
+                    ("Недоконаний вид, складна форма", section(imperf, "futr_synthetic")),
+                ]
+            if perf:
+                sources.append(("Доконаний вид, проста форма", section(perf, "futr_simple")))
+            head = [name for name, _ in sources]
+            rows = [(label, [by_label(cells, label) for _, cells in sources]) for label in PERSON_ROWS]
+            html.append(_table(title, head, rows))
+            continue
+        if key == "impr":
+            rows = [
+                (label, [by_label(section(c, "impr_synthetic"), label) for c in pair]) for label in ("ти", "ми", "ви")
+            ]
+            rows += [
+                (label, [by_label(section(c, "impr_analytical"), label) for c in pair])
+                for label in ("він, вона, воно", "вони")
+            ]
+            html.append(_table(title, heads, rows))
+            continue
+        labels: list[str] = []
+        for column in pair:
+            for cell in section(column, key):
+                if cell["label"] not in labels:
+                    labels.append(cell["label"])
+        rows = [(label, [by_label(section(c, key), label) for c in pair]) for label in labels]
+        html.append(_table(title, heads, rows))
+    return "".join(html)
+
+
+def render_nominal(paradigm: dict[str, Any]) -> str:
+    table = paradigm["table"]
+    keys = [c["key"] for c in table["columns"]]
+    head = [c["label"] for c in table["columns"]]
+    labels = [cell["label"] for cell in table["cells"][keys[0]]]
+    rows = [
+        (label, [next((c for c in table["cells"][k] if c["label"] == label), None) for k in keys]) for label in labels
+    ]
+    return _table("Відмінювання", head, rows)
+
+
+def render_card(card: dict[str, Any]) -> str:
+    grammar = card["grammar"]
+    publication = card["publication"]
+    status = publication["status"]
+    facts = [("Частина мови", grammar["pos_label"])]
+    if grammar.get("aspect_label"):
+        facts.append(("Вид", grammar["aspect_label"]))
+    if grammar.get("conjugation"):
+        facts.append(("Дієвідміна", ", ".join(grammar["conjugation"])))
+    if grammar.get("gender"):
+        facts.append(("Рід", grammar["gender"]))
+    if grammar.get("animacy"):
+        facts.append(("Істота / неістота", grammar["animacy"]))
+    if grammar.get("pron_type"):
+        facts.append(("Розряд", ", ".join(grammar["pron_type"])))
+    if grammar.get("conj_type"):
+        facts.append(("Тип", f"{grammar['conj_type']} сполучник"))
+    profile = card["paradigm"]["profile"]
+    if profile in ("invariable", "indeclinable"):
+        facts.append(("Словозміна", card["paradigm"]["label"]))
+    bound_partners = [p for p in card["aspect_partners"] if p["state"] == "bound"]
+    if bound_partners:
+        facts.append(("Видова пара", ", ".join(p["lemma"] for p in bound_partners)))
+    held_partners = [p for p in card["aspect_partners"] if p["state"] != "bound"]
+    if held_partners:
+        facts.append(("Можлива видова пара (не перевірено)", ", ".join(p["lemma"] for p in held_partners)))
+    if grammar.get("reflexive"):
+        facts.append(("Зворотна форма", grammar["reflexive"]["lemma"]))
+    stress = " / ".join(r["reading"] for r in card["stress"]["readings"]) or card["headword"]
+    if bound_partners and profile == "verb_paired":
+        columns = sorted(
+            card["paradigm"]["own_columns"] + card["paradigm"]["partner_columns"], key=lambda c: c["aspect"] != "imperf"
+        )
+        heads = []
+        for column in columns:
+            cell = column["sections"]["inf"][0]
+            heads.append(stress_text(cell["forms"][0]) if cell["forms"] else escape(column["lemma"]))
+        stress_line = " | ".join(heads)
+    else:
+        stress_line = escape(stress) if card["stress"]["state"] != "none" else escape(card["headword"])
+    reasons = publication["blockers"] + publication["holds"]
+    banner = f"<p class='wc-banner wc-{status}'><strong>{STATUS[status]}</strong>"
+    if reasons:
+        banner += "<br>" + "; ".join(f"{escape(REASONS.get(r, r))} <code>{escape(r)}</code>" for r in reasons)
+    banner += "</p>"
+    fact_html = "".join(f"<div><dt>{escape(k)}</dt><dd>{escape(v)}</dd></div>" for k, v in facts)
+    senses = card["senses"]
+    gov_all = (card.get("dictionary_header") or {}).get("government", [])
+    sense_html = ""
+    if senses:
+        items = []
+        for sense in senses:
+            gov = ", ".join(g["frame"] for g in sense["government"])
+            label = f"<em>{escape(' '.join(f'{lab}.' for lab in sense['labels']))}</em> " if sense["labels"] else ""
+            gov_text = f"<span class='wc-gov'>{escape(gov)}.</span> " if gov else ""
+            items.append(f"<li>{label}{gov_text}{escape(sense['definition'])}</li>")
+        src = SOURCE_NAMES.get(card["identity"]["dictionary"]["source"], "")
+        sense_html = f"<h3>Значення</h3><ol class='wc-senses'>{''.join(items)}</ol><p class='wc-credits'>Джерело: {escape(src)}</p>"
+    else:
+        sense_html = "<h3>Значення</h3><p class='wc-unresolved'>Значення не прив'язано до словникової статті.</p>"
+    gov_html = ""
+    gov_items = [g for g in gov_all] + [g for s in senses for g in s["government"]]
+    if gov_items:
+        seen = []
+        for g in gov_items:
+            text = g["reading"] or g["frame"]
+            if text not in seen:
+                seen.append(text)
+        gov_html = f"<h3>Керування</h3><p>{escape('; '.join(seen))}</p>"
+    if profile == "verb_paired":
+        forms_html = render_verb(card["paradigm"])
+    elif profile == "nominal":
+        forms_html = render_nominal(card["paradigm"])
+        if card["paradigm"].get("number") == "pluralia_tantum":
+            forms_html += "<p>Множинний іменник: форм однини немає.</p>"
+    else:
+        cell = card["paradigm"]["cells"][0]
+        forms_html = f"<p>{escape(card['paradigm']['label'])}: {render_cell(cell)[4:-5]}</p>"
+    examples = ""
+    for example in card["examples"]:
+        review = example["review"]["state"]
+        chip = "перевірено" if review == "approved" else "чекає незалежної перевірки"
+        examples += (
+            f"<h3>Приклад</h3><blockquote lang='uk'>{escape(example['text'])} "
+            f"<cite>({escape(example['attribution'])})</cite></blockquote>"
+            f"<p class='wc-credits'>{escape(SOURCE_NAMES.get(example['source'], ''))} · "
+            f"<span class='wc-status'>{chip}</span></p>"
+        )
+    withheld = card.get("withheld") or []
+    restrictions = card.get("restrictions") or []
+    audit_rows = [
+        f"<li>Наголос: {escape(card['stress']['state'])}</li>",
+        f"<li>Словник: <code>{escape(str(card['identity']['dictionary']))}</code></li>",
+    ]
+    for partner in card["aspect_partners"]:
+        audit_rows.append(
+            f"<li>Видова пара {escape(partner['lemma'])}: {escape(partner['state'])}, "
+            f"<code>{escape(str(partner['evidence']))}</code>, Anna-500: "
+            f"{escape(str(partner['anna_500_cross_check']))}</li>"
+        )
+    for restriction in restrictions:
+        audit_rows.append(
+            f"<li>Обмеження {escape(restriction['kind'])} для {escape(restriction['sense_id'])}: "
+            f"<code>{escape(', '.join(restriction['evidence']))}</code></li>"
+        )
+    if withheld:
+        audit_rows.append(
+            "<li>Ненормативні варіанти ВЕСУМ (не показано): "
+            + escape(", ".join(f"{w['plain']} ({w['reason']})" for w in withheld))
+            + "</li>"
+        )
+    for note in publication["notices"]:
+        audit_rows.append(f"<li>{escape(REASONS.get(note, note))} <code>{escape(note)}</code></li>")
+    audit = f"<details class='wc-audit'><summary>Джерела і перевірка</summary><ul>{''.join(audit_rows)}</ul></details>"
+    return (
+        f"<article class='wc-entry' id='{escape(card['word_id'])}' lang='uk'>"
+        f"<h2>{escape(card['headword'])}</h2><p class='wc-kind'>Наголос: {stress_line}</p>{banner}"
+        f"<dl class='wc-facts'>{fact_html}</dl>{sense_html}{gov_html}"
+        f"<h3>Форми</h3><section class='wc-paradigm'>{forms_html}</section>{examples}{audit}"
+        f"<p class='wc-note'>Переклад англійською: вимкнено.</p></article>"
+    )
+
+
+EXTRA_CSS = """
+body { font-family: system-ui, sans-serif; max-width: 62rem; margin: 0 auto; padding: 1rem; line-height: 1.45; }
+table { border-collapse: collapse; } th, td { border: 1px solid #bbb; vertical-align: top; }
+thead th { background: #f2f2f2; } .wc-absent { text-align: center; }
+.wc-unresolved, .wc-flag { color: #8a1f11; } .wc-banner { padding: .5rem .75rem; border-radius: .25rem; }
+.wc-ready { background: #e6f4ea; } .wc-held { background: #fff4e0; } .wc-blocked { background: #fde8e6; }
+.wc-gov { font-style: italic; } blockquote { margin: .5rem 0; padding-left: .75rem; border-left: 3px solid #999; }
+nav li { margin: .15rem 0; }
+"""
+
+
+def render_page(cards: list[dict[str, Any]], receipt: dict[str, Any]) -> str:
+    css = (ROOT / SITE_CSS).read_text() if (ROOT / SITE_CSS).exists() else ""
+    order = ("verb", "noun", "adj", "pron", "numr", "adv", "prep", "conj", "part", "intj")
+    # Stable: the pilot order within each part of speech (прилетіти first).
+    cards = sorted(cards, key=lambda c: order.index(c["grammar"]["pos"]))
+    toc = "".join(
+        f"<li><a href='#{escape(c['word_id'])}'>{escape(c['headword'])}</a> · "
+        f"{escape(c['grammar']['pos_label'])} · {STATUS[c['publication']['status']]}</li>"
+        for c in cards
+    )
+    counts = receipt["status"]
+    summary = (
+        f"Карток: {receipt['count']} · готових: {counts['ready']} · утриманих до перевірки: {counts['held']}"
+        f" · заблокованих: {counts['blocked']}"
+    )
+    return (
+        "<!doctype html><html lang='uk'><head><meta charset='utf-8'>"
+        "<meta name='viewport' content='width=device-width, initial-scale=1'>"
+        f"<title>Картки слів A1 (дизайн v9)</title><style>{css}{EXTRA_CSS}</style></head>"
+        "<body class='word-card-preview'><h1 lang='uk'>Картки слів A1: дизайн v9</h1>"
+        f"<p class='wc-page-meta'>{escape(summary)}. Джерела: ВЕСУМ, ULIF, СУМ-20, ВТС; "
+        f"генерація джерел {escape(receipt['pins']['sources_generation'])}.</p>"
+        f"<nav><ol class='wc-page-list'>{toc}</ol></nav>" + "".join(render_card(c) for c in cards) + "</body></html>"
+    )

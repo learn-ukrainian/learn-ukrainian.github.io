@@ -1,0 +1,52 @@
+# A1 word cards, design v9: compiler and certification
+
+The approved design is [`design-v9.md`](design-v9.md). It is committed byte for byte with SHA-256
+`caa6662b662492211839d772196a1c71e8fe82c2d060d4f00348beaed792353f`. Designated approval came on
+2026-12-04 from `gpt-6.2-sol` and `claude-opus-5-5`, with two non-blocking defects. This page
+records how `scripts/atlas/a1_v9/` implements the design, and how it fixes those two defects.
+
+## Commands
+
+```bash
+.venv/bin/python -m scripts.atlas.a1_v9 certify            # replay twice and compare with the committed records
+.venv/bin/python -m scripts.atlas.a1_v9 certify --write    # rewrite records.jsonl and receipt.json
+.venv/bin/python -m scripts.atlas.a1_v9 preview --out PATH  # owner preview, rendered from the committed records only
+```
+
+Inputs are `registry/atlas/a1-v9/pilot.json` (the frozen word IDs from
+`registry/atlas/a1/selection.json`) and `registry/atlas/a1-v9/reviews.json` (independent example
+verdicts). The outputs are `records.jsonl` (`word-card.v3`) and `receipt.json` (store pins and
+digests).
+
+## What the compiler does
+
+| Design section | Implementation |
+| --- | --- |
+| §1 profiles | `verb_paired` (own column plus a proven partner column), `nominal` (cases by number or gender), `indeclinable` (VESUM `:nv`), `invariable` (adverb, preposition, conjunction, particle, interjection) |
+| §2.A Ukrainian by default | `translations: {}` and `default_toggle_state: "off"` on every record. The preview has no English content. |
+| §2.B allowlist | Precedence is official СУМ-20 (`COALESCE(quarantine_reason,'')=''`), then the СУМ-20 mirror (served rows), then ВТС (`dictionary_slug='vts' AND use_role='reference' AND sovietization_risk=0`). A «X див. Y.» article is followed once. |
+| §3.A verb layout | The school person order is fixed. The present tense of a perfective verb is `structurally_absent:aspect_ineligible`. Synthesized cells (`futr_analytic` § 115 п. 8.1а, `pluperfect` § 115 п. 9, `conditional` § 117 with б after a vowel and би after a consonant, and `(не)хай` + 3rd person) carry a rule id and no VESUM form id. The auxiliary is ULIF 30318 `бу́ти`, first variant only. |
+| §3.B slot states | Every cell has an `obligation`, a `form_state` and a `stress_state`. A synthesized cell is `marked` only when every polysyllabic component is marked. Otherwise it is `unresolved:component_stress_unresolved`. The publication effect follows the matrix: required cells block; the synthetic imperative is `conditional_required`; optional cells only log `optional_stress_unresolved`. |
+| §3.B/§3.C number | A plural column without VESUM plural forms prints `—` card-wide only when every included sense carries a `тільки/лише одн.` locator. Otherwise it is `unresolved:plural_unattested_unverified` and blocks with `noun_number_restriction_unreviewed`. `:ns` with ULIF `множинний іменник` gives `pluralia_tantum`. |
+| §4 identity | The card ID comes from the frozen selection. More than one clean VESUM entry for the lemma and POS is `held:meaning_form_link_unreviewed`. Two entries with opposite aspects form one biaspectual card. |
+| aspect partners | A partner is rendered only with a dictionary co-mention: a paired header (`… недок., … док.`) or a «Док. до X» reference. The partner must have one clean VESUM entry. A pair attested only by Anna-500 is `held:aspect_pair_unreviewed`. Anna-500 (frozen parse, §5.B) is a cross-check, never a source. |
+| §6 example | One attributed illustration from the bound dictionary sense, with its exact span. It stays `pending_independent` until `reviews.json` holds an APPROVE from outside the author family, bound to its value digest. Records keep the locators of the other illustrations, never their text. |
+| §7.8 certifier | Two cold compiles must be byte-identical and match the committed bytes. The certifier also checks: the toggle is off; there are no translations; synthesized cells have no VESUM id; every card ID is in the selection; no `—` without a proven reason; no card-wide plural `—` unless every sense is covered; blockers are re-derived from cells; no `ready` card has a blocker, a hold, an unreviewed example or a required unresolved stress; any ВТС row is reference with zero risk. |
+
+## The two approval defects
+
+1. **`aspect_label_conflict`.** When the VESUM aspect has no matching ULIF entry, the compiler now
+   separates two cases. A ULIF entry whose label states the other aspect is
+   `unresolved:aspect_label_conflict` (покупати and поспілкуватися: VESUM `perf`, ULIF
+   `дієслово недоконаного виду`). No ULIF entry at all is `unresolved:ulif_entry_missing`
+   (поподорожувати, поремонтувати).
+2. **One reason code for ULIF-only imperatives.** A synthetic imperative slot with no clean VESUM
+   row is `unresolved:impr_ulif_only` when the bound ULIF entry prints imperative forms (the 10 of
+   13 Anna-500 verbs in §5.B). It is `unresolved:vesum_impr_absent` only when neither store has
+   one. Both block with `impr_absence_unreviewed`, and neither prints `—`.
+
+## Limits
+
+- Comparison strips are omitted (`comparison_forms_not_linked`). VESUM and ULIF do not link `:compb`
+  lemmas to their comparative entries, and the design treats suppletive degrees as reviewed.
+- `views.a1.sense_id` stays `null` until a reviewed sense choice exists.
