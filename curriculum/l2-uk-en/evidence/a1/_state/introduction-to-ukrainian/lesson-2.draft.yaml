@@ -1,0 +1,80 @@
+activities:
+- id: a1
+  instruction: Match each study situation on the left with the practice action on the right that fits its goal and available
+    time.
+  left_role: question
+  pairs:
+  - left: You want to recognise a familiar greeting by ear when a classmate says hello.
+    right: Listen to a short spoken greeting model and focus on hearing the phrase clearly.
+    why: The cue is recognising a greeting by ear with no written task or split time window named, so listening to a spoken
+      model serves that single oral goal directly.
+  - left: You want to fill in a name field on a registration sheet with the help of a sample form.
+    right: Study the filled-out sample form and practise writing your entry in the name field using that model.
+    why: The cue is a single written-language goal using a model, so working with the visible sample form targets printed
+      and written letters directly.
+  - left: You have fifteen minutes at home and want to greet a classmate and recognise one familiar room label.
+    right: Spend ten minutes listening to and rehearsing a greeting reply, then five minutes matching the printed room label
+      to its meaning with a reference.
+    why: The situation names both an oral goal and a reading goal inside a fifteen-minute study period, so pairing a short
+      sound rehearsal with a brief printed-label check covers both goals within the available time.
+  right_role: answer
+consolidation:
+  activities:
+  - a2
+draft_schema: 1
+gaps:
+- detail: Consolidation activity a2 is planned as group-sort for English routine cards with empty targets in an a1-orientation
+    lesson, which conflicts with the A1 fresh-activity constraints and check 7 requiring a morphological grouping_feature
+    (Gender, Number, Case, Person, or VerbForm), group value, and W- word record with matching learner word forms for every
+    entry.
+  need: word_form
+  step: s2
+inputs:
+  learner_state_sha256: f6d8721607a642175b6f3bcc97c0e4dcb1dc786c3c32090edff091d1195b8a0a
+  lesson_lock_entry_sha256: 133dc16743f6cabf97e6e477ad2e814a42a6efa9be82831067377fa1db3417dc
+  pack_lock: e647a7732ddd77c8145b6e3c6ad643a5845a7bb1250261e327253414f10dbe63
+  plan_sha256: 48f0e55008ec4cc06712ebe3d72d7fb2d890686dda8d9bcd48f0c7356e165fcf
+  style_card_sha256: ab80a17062fdd798da5ae913610458fba4c422cbd77602796516a11d22bbe25a
+  words_lock: 2cd918ed54d879cfeaeded39f3cb367e827ce159393a182c4266eb30685d2bcb
+lesson:
+  module: a1/introduction-to-ukrainian
+  n: 2
+status: evidence_gap
+steps:
+- blocks:
+  - explains:
+    - T-005
+    kind: prose
+    text: A practical study plan begins with a real situation and separates what you need to hear and say from what you need
+      to read and write. Listening and speaking work with sounds, while reading and writing work with visible letters. Because
+      those two skills use different channels, a balanced routine pairs each goal with a matching action rather than forcing
+      one fixed daily order.
+  - explains:
+    - T-005
+    kind: prose
+    text: Consider a learner joining a community course who wants to greet a classmate and recognise a familiar room label.
+      At home, the learner listens to a greeting model and rehearses a spoken reply aloud to serve the oral goal, then matches
+      the printed room label to its meaning using a reference to serve the reading goal. Each step stays focused and fits
+      comfortably within one available study period. Before building your own routine, compare how different goals and time
+      limits shape practice choices below.
+  - explains:
+    - T-005
+    kind: table
+    rows:
+    - - Goal
+      - Channel
+      - Practice action
+      - Fit in study period
+    - - Greet a classmate
+      - Sounds (listening and speaking)
+      - Listen to a greeting model and rehearse a spoken reply at home
+      - Short spoken rehearsal block
+    - - Recognise a familiar room label
+      - Visible letters (reading)
+      - Match the printed label to its meaning using a reference
+      - Short visual check block
+  - kind: activity
+    ref: a1
+  id: s1
+- blocks: []
+  id: s2
