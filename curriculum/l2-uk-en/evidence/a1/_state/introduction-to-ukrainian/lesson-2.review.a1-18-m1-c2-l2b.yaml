@@ -1,0 +1,91 @@
+review_schema: 1
+taxonomy: 1
+kind: lesson
+attempt:
+  review_id: "a1-18-c2-m1-l2"
+  attempt_id: "a1-18-m1-c2-l2b"
+  manifest_sha256: "2eb5c8dbb56cf363d9785c5b043f2ac31ccdbd0677427d01a"
+  previous_attempt_id: "a1-18-c2-m1-l2"
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "199c49d9db1750f4e84eeddcafed91c9570fd138be22af35543668f73fb951c6"
+checks:
+  job: clean
+  # The 10 + 5 minute worked routine models the closing task. Learners choose an oral
+  # and a written goal for their own situation, explain how each action serves its
+  # goal and fit both actions into a study period they actually have.
+  language: clean
+  # Russianism pass. inspect_words rr-4e3613225bf19f455c97 maps вкладку to unmarked
+  # VESUM entry 61900. check_russian_shadow rr-ca5d36772a4e64fe4781 reports
+  # "matches_russian": false. search_style_guide rr-8c895f8d515eca704134 and
+  # search_text rr-b699328736b187b0acf1 found no вкладка entry in
+  # antonenko-davydovych-yak-my-hovorymo. search_heritage rr-79730aee23f4bc29871b
+  # supplies the Holoskevych headword вкладка as historical attestation.
+  # Surzhyk pass. verify_words rr-ef702d29e728ac6a627c found 13/13 queried forms.
+  # verify_word rr-2eaa9a3bca88262f5059 identifies дивись as an imperative of
+  # дивитися. query_pravopys rr-2d03036a16917156c8df lists див. for дивись
+  # and с. for сторінка in § 62.
+  # Calque pass. search_ua_gec_errors rr-37386331743c90535aba returned no examples
+  # for дивись вкладку. search_text rr-f103755ed91df7bb63e2 attests
+  # "активуємо вкладку Створити" in 11-klas-informatyka-rudenko-2019_s0066.
+  # Paronym pass. query_sum20 rr-26a8810ff9f2b17c5904 identifies the interface
+  # sense under ВКЛА́ДКА¹, sense 5, in a mirror entry. The informatics textbook
+  # independently attests that sense. search_style_guide rr-a972ec324a03a9386aca
+  # returned no entry for вкладка накладка.
+  learner_fit: clean
+  # The worked routine and Lesson 1 course preview supply practical choices
+  # beginners can use in English. query_cefr_level rr-44a321d88139fc718441 and
+  # rr-c43068830bb484eb32cc report the PULS entries "урок (A1, іменник)" and
+  # "вправа (A1, іменник)" for the corresponding interface labels.
+  activity: clean
+  # All six pairs have a unique match. In a2, the first two 12-minute routines
+  # fit the 15-minute window and each omits one channel. The 85-minute routine
+  # covers both channels and exceeds the window. Each repair meets all three
+  # requirements. The closing task requires the learner to make a personal choice.
+  evidence_use: [F-2]
+  # search_text rr-cdfa9b0aead38c0624fd, 5-klas-ukrmova-zabolotnyi-2023_s0062.
+  # "Звуки ми чуємо й вимовляємо, а букви бачимо й пишемо" grounds the two
+  # practice channels. "За алфавітом розміщують слова у словниках" supports
+  # the reference-list example.
+  english: clean
+  # search_text rr-cdfa9b0aead38c0624fd, exercise 196 in
+  # 5-klas-ukrmova-zabolotnyi-2023_s0062. "для чого потрібно знати алфавіт"
+  # matches the English reflection question. The narration, activity instructions
+  # and items, and closing task use English as specified for this orientation lesson.
+  fact: clean
+  # The lesson uses hypothetical scenarios. search_text rr-5cafab1142315730be8c,
+  # 5-klas-ukrmova-zabolotnyi-2023_s0003, gives the imprint "Київ : Генеза, 2022."
+  plan_defect: [F-1]
+findings:
+  - id: F-1
+    status: resolved
+    locations:
+      - tab: urok
+        quote: "What do you need to know the alphabet for?"
+    dimension: plan_defect
+    severity: MAJOR
+    claim: >-
+      The approved s2 recap now gives the reflection question in English and asks learners
+      to answer it for their own situation. search_text locates the question in exercise 196
+      of 5-klas-ukrmova-zabolotnyi-2023_s0062.
+    evidence:
+      receipt: "rr-cdfa9b0aead38c0624fd"
+    expected: "для чого потрібно знати алфавіт"
+  - id: F-2
+    status: resolved
+    locations:
+      - tab: resursy
+        quote: "Заболотний, «Українська мова», 5 клас, 2022, с. 83"
+    dimension: evidence_use
+    severity: MINOR
+    claim: >-
+      The T-005 resource now gives printed page 83. search_text returns the printed
+      page number at the end of 5-klas-ukrmova-zabolotnyi-2023_s0062, which the
+      corpus indexes as Сторінка 86.
+    evidence:
+      receipt: "rr-cdfa9b0aead38c0624fd"
+    expected: |-
+      Назвіть ці букви.
+      83

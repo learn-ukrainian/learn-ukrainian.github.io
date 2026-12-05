@@ -1,0 +1,71 @@
+review_schema: 1
+taxonomy: 1
+kind: lesson
+attempt:
+  review_id: "a1-18-c2-m1-l2"
+  attempt_id: "a1-18-m1-c2-l2c"
+  manifest_sha256: "2eb5c8dbb56cf363d9785cdb1d597c5eb259f5b043f2ac31ccdbd0677427d01a"
+  previous_attempt_id: "a1-18-c2-m1-l2"
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "2e9ef171c75731a4df9219e1ce4f1aea442e69c2a26992669b463f2f6e510042"
+checks:
+  # The worked 10 + 5 minute routine makes the goal, action and time relationship explicit.
+  # The closing task asks learners to apply that method to their own situation and check their choices.
+  # search_text, T-005, 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-f7594af1e353477c2885: “Звуки ми чуємо й вимовляємо, а букви бачимо й пишемо”.
+  job: clean
+  # Forms: verify_words, VESUM, rr-7fdc9144c5e7701b621d: “Found: 24/24”.
+  # inspect_words, VESUM entries 400774 and 61900, rr-28b54f706b98ae53f109: the lesson sense of “урок” is unmarked and “вкладку” is “CLEAN”.
+  # Russianism: check_russian_shadow, “вкладку”, rr-8501b06707b2e49ff116: “matches_russian”: false.
+  # search_style_guide and search_text, antonenko-davydovych-yak-my-hovorymo, “вкладка”, rr-f1c3eca04fb023a53fba and rr-6b5d089dd3fcd2f6b84f returned no hits.
+  # Surzhyk: check_text, tab and resource labels, rr-15f23af51877a94af99b: “problems”: []. search_ua_gec_errors, “вкладка OR вкладку”, rr-36f750bb9c34c8a0c582 returned no hits.
+  # Calque: search_text, 4-klas-informatyka-vorontsova-2021_s0100, rr-b4895a30b72ea71e3128 attests the interface sense in “вкладку «Файл»”.
+  # Paronym: query_sum20, official entry 51912, rr-99db8619c7d876b20e7f supports the language sense of “мова” in the textbook title.
+  # Orthography: query_pravopys, § 62, rr-41e40517ff49762664de gives “див. — дивись” and “с. — село; сторінка”.
+  language: clean
+  # The prior lesson's preview supplies oral and written goal choices. The English closing task asks the learner to adapt them to a real situation.
+  # query_cefr_level, PULS entry 507, rr-c7bb95dbdd8a19424c08: “урок (A1, іменник)”. The label carries no production demand.
+  learner_fit: clean
+  # All six pairs have a single defensible key. In a1, the actions distinguish listening, writing and a combined routine.
+  # In a2, the first two cards each fit within 15 minutes and omit one goal. The third addresses both goals and exceeds the time.
+  # The channel distinction follows search_text, T-005, 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-f7594af1e353477c2885.
+  activity: clean
+  evidence_use: [F-2]
+  # The teaching and task instructions use the English permitted by a1-orientation.
+  # search_text, X-001, exercise 196 in 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-bd9b985454aee1fd06c0 supports the translation of “для чого потрібно знати алфавіт”.
+  english: clean
+  # search_text, 5-klas-ukrmova-zabolotnyi-2023_s0003, rr-a5350466ff81f7af6e97 confirms the edition with “Київ : Генеза, 2022.”
+  fact: clean
+  plan_defect: [F-1]
+findings:
+  - id: F-1
+    status: resolved
+    locations:
+      - tab: urok
+        quote: "by naming where knowing the alphabet would help in your situation."
+    dimension: plan_defect
+    severity: MAJOR
+    claim: >-
+      The closing task now gives the textbook question in English and asks learners to
+      answer it for their own situation. search_text confirms the question in X-001,
+      exercise 196 of 5-klas-ukrmova-zabolotnyi-2023_s0062.
+    evidence:
+      receipt: "rr-bd9b985454aee1fd06c0"
+    expected: "для чого потрібно знати алфавіт"
+  - id: F-2
+    status: resolved
+    locations:
+      - tab: resursy
+        quote: "Заболотний, «Українська мова», 5 клас, 2022, с. 83"
+    dimension: evidence_use
+    severity: MINOR
+    claim: >-
+      The T-005 resource citation now gives printed page 83, confirmed by the footer
+      in the search_text transcription for 5-klas-ukrmova-zabolotnyi-2023_s0062.
+    evidence:
+      receipt: "rr-bd9b985454aee1fd06c0"
+    expected: |-
+      Назвіть ці букви.
+      83
