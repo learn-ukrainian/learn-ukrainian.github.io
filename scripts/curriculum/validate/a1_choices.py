@@ -14,9 +14,10 @@ from scripts.build.fresh.record_choices import (
     ChoiceError,
     ChoiceRecords,
     is_ukrainian_text,
-    source_kind,
+    source_kinds,
 )
 from scripts.curriculum.evidence.publication import quote_attribution
+from scripts.curriculum.evidence.word_records import is_formula
 from scripts.curriculum.resolver.tokenize import lookup_form
 
 from . import codes
@@ -97,11 +98,14 @@ def _check_legacy_choice(records: ChoiceRecords, activity: dict, item: dict, rul
             choices = []
             for ref in refs:
                 word = records.word(ref)
-                printed = [
-                    form["form"]
-                    for form in word.get("forms") or []
-                    if form.get("learner") is True and isinstance(form.get("form"), str)
-                ]
+                if is_formula(word) and isinstance(word.get("text"), str) and word["text"] and word.get("parts"):
+                    printed = [word["text"]]
+                else:
+                    printed = [
+                        form["form"]
+                        for form in word.get("forms") or []
+                        if form.get("learner") is True and isinstance(form.get("form"), str)
+                    ]
                 matches = [form for form in printed if form in options]
                 if ref == target and value in matches:
                     choices.append(value)
@@ -322,7 +326,13 @@ def check_choice_plans(
             step_grammar.append(set(running_grammar))
 
         records = (
-            ChoiceRecords(lesson, evidence, {"words": store.choice_records}, repo_root=repo_root)
+            ChoiceRecords(
+                lesson,
+                evidence,
+                {"words": store.choice_records},
+                repo_root=repo_root,
+                known_letters=cum_letters | running_letters,
+            )
             if check_choices and store and pack
             else None
         )
@@ -420,7 +430,7 @@ def check_choice_plans(
                 if records is None:
                     continue  # The failed evidence load is already in the report.
                 try:
-                    if source_kind(activity_type, source) == item["kind"]:
+                    if item["kind"] in source_kinds(activity_type, source):
                         records.resolve(activity_type, item)
                     else:
                         _check_legacy_choice(records, activity, item, rules)
