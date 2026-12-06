@@ -3,7 +3,7 @@ module: sounds-letters-and-hello
 level: a1
 sequence: 2
 slug: sounds-letters-and-hello
-version: '51.0'
+version: '50.0'
 title: Ukrainian sounds and first greetings
 subtitle: Useful spoken greetings, staged sound-letter links, stress and speech melody
 focus: Adult first encounters with English support, an alphabet overview, twelve acquired letters, greetings
@@ -186,9 +186,6 @@ changelog:
   F-01 (MAJOR): L3 a1 cues the initial sound of the V-129 example word, as L3 s1 teaches it. F-02 (MINOR): L2 s1
   taps the beats of the V-126 example word. F-05 (MINOR): L4 s1 drops its revision-note sentence. F-03 (W-236
   CEFR row) and F-04 (L6 general greeting framing) stay as residuals.'
-- '51.0 (2026-12-06): Under turn-a1-21 GO (2026-12-06T13:58Z, decision e follow-up), L1 s2.teach names the publisher
-  alphabet table in words without a web address or link. The v50.0 L1 build copied the URL from the cited V-121 text
-  into link markup, which the page shows as broken text.'
 arc_ref:
   level: a1
   position: 2
@@ -277,8 +274,8 @@ lessons:
     - a2
     needs: []
     teach: Explain from T-101 that the Ukrainian alphabet has 33 printed letters. Point learners to the
-      publisher's full 33-letter printed alphabet table, named in words without a web address or link (it is
-      credited in the V-121 record), and to optional video V-101 as unscored references, and keep the letter tasks inside the four acquired letters А, І, Я, М. Keep practice
+      publisher's full 33-letter printed alphabet table credited in the V-121 record and to optional video V-101
+      as unscored references, and keep the letter tasks inside the four acquired letters А, І, Я, М. Keep practice
       within the staged letters. Play V-121 to V-124 and point to each capital and small shape. Echo the isolated
       vowel cues for А and І and the example's first sound for М. For Я, echo the complete two-sound cue at the
       start of the V-123 example, a short y sound followed by the vowel а, as in T-110. Give the same letter forms
