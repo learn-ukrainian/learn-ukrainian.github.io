@@ -2054,6 +2054,20 @@ def write_stressed_document(stressed_doc: dict[str, Any], output_dir: Path, less
     return stressed_path
 
 
+def vocabulary_pos(w_rec: dict[str, Any]) -> str:
+    """The Slovnyk part-of-speech label for one word record.
+
+    VESUM files pronouns under a noun or adjective head with a ``pron`` tag
+    (``noun:anim:s:v_naz:pron:pers:1``), and the word store keeps that head as
+    ``pos``. Ukrainian grammar counts займенник as its own part of speech, so a
+    record whose every form carries ``pron`` is labelled a pronoun.
+    """
+    tags = [str(f.get("tags") or "") for f in w_rec.get("forms") or [] if isinstance(f, dict)]
+    if tags and all("pron" in tag.split(":") for tag in tags):
+        return "pronoun"
+    return str(w_rec.get("pos", ""))
+
+
 def build_slovnyk_entries(
     lesson_plan: dict[str, Any],
     words_store: dict[str, Any],
@@ -2133,7 +2147,7 @@ def build_slovnyk_entries(
         item_entry: dict[str, Any] = {
             "lemma": stressed_lemma,
             "translation": gloss,
-            "pos": str(w_rec.get("pos", "")),
+            "pos": vocabulary_pos(w_rec),
             "atlas_href": atlas_href,
         }
         if taught_forms:
@@ -2501,7 +2515,9 @@ def _render_urok_markdown(
                 if vid_rec:
                     chan = str(vid_rec.get("channel") or "")
                     url = str(vid_rec.get("url") or "")
-                    w.line("> [", mdx_safe_text(chan), "](", mdx_safe_text(url), ")")
+                    # A paragraph of its own: generate_mdx replaces a YouTube link with the
+                    # player, and a blockquote marker here would be left behind as an empty quote.
+                    w.line("[", mdx_safe_text(chan), "](", mdx_safe_text(url), ")")
                     w.blank()
 
             elif kind == "dialogue":

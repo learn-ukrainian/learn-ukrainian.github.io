@@ -674,6 +674,8 @@ sidebar:
             inline_cross_ref_section_titles=_injected_activity_section_titles,
             fresh=fresh,
             level=level,
+            # A1 pages keep English chrome around Ukrainian activity chrome (A1 scaffolding).
+            bilingual_pointers=activity_chrome_ukrainian and not is_ukrainian_forced,
         )
         activities_content = '\n\n'.join(mdx for _activity_id_or_none, mdx in activity_parts)
         if not activities_content.strip() and injected_activity_ids:
