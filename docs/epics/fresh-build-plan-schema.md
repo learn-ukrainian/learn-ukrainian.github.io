@@ -117,14 +117,14 @@ lessons:
         introduces: { letters: [А], grammar: [G-a1-001], vocabulary: [W-012] }   # §2a
         uses: { grammar: [], vocabulary: [] }                                     # §2a
         evidence: [T-003, T-007]            # pack ids; every id must be used and cited (R-28)
-        practice: [a1, a2]                  # activity ids below
+        practice: [a1, a2]                  # activity ids below; disjoint from consolidation (one placement per activity)
         needs: [example, paradigm]          # r9: the record kinds this step's blocks need (example | quote | error | video | culture | paradigm);
                                             # the engine's preflight checks each exists before the writer is called (writer contract §4)
         paradigm: { id: P-01, word: W-012, forms: ["noun:anim:f:v_naz", "noun:anim:f:v_rod"] }   # r9, optional: a table of forms the
                                             # engine generates from the word record in this order; the writer places it (writer contract §1)
       - id: s2
         …
-    consolidation: [a5, a6, a7]             # the larger practice block closing the lesson
+    consolidation: [a5, a6, a7]             # the larger practice block closing the lesson; disjoint from step practice (one placement per activity)
     activities:
       - id: a1
         type: quiz
@@ -183,6 +183,8 @@ Rules the validator enforces (all deterministic):
    Broader "does the title describe the job" is judged in the cross-family plan review.
 6. Every `teach` step has at least one practice activity; activity types are in the level's
    allowlist; planned practice linkage and workbook presence are checked without count quotas.
+   Each activity has one placement — either in a step's `practice` list or in `consolidation`,
+   never both (`activity_in_step_and_consolidation`).
 7. No Ukrainian word form, stress or morphology appears in a plan except as a reference to a pack
    word record; every `forms` tag cited in a lesson must exist in that word record.
 
