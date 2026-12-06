@@ -3,7 +3,7 @@ module: introduction-to-ukrainian
 level: a1
 sequence: 1
 slug: introduction-to-ukrainian
-version: '22.0'
+version: '23.0'
 title: Українська мова
 subtitle: History, resilience, melody, and first spoken greetings
 focus: Corpus-grounded history and beauty of Ukrainian from Kyivan Rus' through three centuries of suppression and
@@ -68,6 +68,7 @@ changelog:
 - '20.0 (2026-12-06): Resolve Contract 1 Pass 4 (a1-20-m1-c1-04 F-01 MAJOR, F-03 MINOR, F-05 MINOR; Lesson 1, overview_en, and pack unchanged after fact-check PASS a1-20-m1-fc-p3): include V-002 explicitly in L2 s2 repeat-aloud playback list alongside V-011..V-016 (F-01); align stress description verbatim with T-025 (stronger voice; F-03); align L2 s4 Turn 3 gesture and question referent (checking the bus route sign; F-05).'
 - '21.0 (2026-12-06): Resolve all Contract 1 Pass 5 findings (a1-20-m1-c1-05 F-01..F-04) with driver GO: remove inline Ukrainian answers from L2 s4 task.instruction_en and task.success_criteria_en so learners speak from the English cues and verify via self-check recordings (F-01); teach Dobryi den! in L2 s1, a1, and s4 as the general polite greeting usable any time of day with morning and evening alternatives (F-02); remove explicit syllable-rule and word-stress teaching and scoring from L2 (keeping stress hearing at position 2 and syllables at position 3 per the pinned arc), replace a3 items 4-5 with listening/glosses items for V-011 and V-016, and delete a6 because no other admitted A1 activity component carries a recording host without requiring Cyrillic decoding (F-03); drop the unsourced church-reprint parenthetical from L1 s3 without adding any new claim (F-04).'
 - '22.0 (2026-12-06): Resolve Contract 1 Pass 6 findings (a1-20-m1-c1-06 F-01, F-02, F-03, F-05, F-06; F-04 MINOR pack description left unchanged as residual) with driver GO: name the English-labelled s1/s2 recording players as the self-check route in L2 s4 (F-01); specify explicit playback routes for inline a1/a2 and workbook a5 via English-labelled s1/s2 recording players/links (F-02); reword Peter I 1720 decree in L1 s3 to restricting Ukrainian book printing (F-03); add English direct-address gloss for vocative Oleh in L1 s4 (F-05); turn L2 a5 nich clause into a listening identification prompt (F-06).'
+- '23.0 (2026-12-06): Resolve Contract 1 Pass 7 findings (a1-20-m1-c1-07 F-01 MAJOR, F-02 MINOR, F-03 MINOR) with driver GO; a1-20-m1-c1-06 F-04 MINOR pack description stays a residual: give the L2 a5 listening identification step neutral clip labels (Greeting Clips A-C, standalone Clips 1-4 in an order that does not mirror the greetings) and reveal the paired forms and glosses only after listening (F-01); state in L2 s4 Turn 3 that the learner has read their own route number before the question (F-02); name Povist mynulykh lit as compiled by Nestor the Chronicler in L1 s2 (F-03).'
 arc_ref:
   level: a1
   position: 1
@@ -131,8 +132,8 @@ lessons:
       Ivan Kotliarevskyi did not invent or start the Ukrainian language—he wrote inside a centuries-old written
       tradition (T-011, T-012, T-013, T-002). In Kyivan Rus', Old East Slavic («давньоруська писемна мова») served law,
       administration, official and private letters, and literature; landmark writings of the Kyivan Rus' era include
-      Nestor the Chronicler's Povist mynulykh lit, Metropolitan Ilarion's Slovo pro zakon i blahodat, and Slovo o polku
-      Ihorevim (T-011). In the
+      Povist mynulykh lit, compiled by Nestor the Chronicler; Metropolitan Ilarion's Slovo pro zakon i blahodat; and
+      Slovo o polku Ihorevim (T-011). In the
       14th-17th centuries, Old Ukrainian («староукраїнська мова») functioned in documents, chronicles, secular writing,
       and administration of the Grand Duchy of Lithuania; landmark works of the 16th-17th centuries include the
       polemical writings of Herasym and Meletii Smotrytskyi and Ivan Vyshenskyi (T-011). Highlight the Peresopnytsia
@@ -471,7 +472,8 @@ lessons:
         any time of day, or the time-specific morning or evening alternative); (2) Courtesy — respond to a
         register-matched cue: in either branch, they hand back your dropped bag OR thank you for holding the door; in
         the polite neighbour branch only, you bump past them in the doorway; (3) Short reply — respond to one concrete
-        question: they glance at the bus route sign and ask "Is this your bus?" OR they ask "How are things?"; (4)
+        question: you have just read your own route number on the bus route sign, and they glance at the sign and ask
+        "Is this your bus?" OR they ask "How are things?"; (4)
         Farewell — part ways matching your Turn 1 register (informal farewell for the friend branch, or polite farewell
         for the neighbour branch). After speaking all four turns from memory, scroll up to the s1 and s2 recording
         players—each labelled by its English situation cue (informal friend greeting, general polite / morning / evening
@@ -668,12 +670,14 @@ lessons:
     type: observe
     placement: workbook
     focus: >
-      Provide explicit English-labelled recording links inside this workbook Observe prompt to replay the s1 and s2
-      clips in pairs—morning «ранок» (V-011) with Good morning «Доброго ранку!» (V-003), day «день» (V-012) with
-      Hello / Good day «Добрий день!» (V-004), and evening «вечір» (V-013) with Good evening «Добрий вечір!» (V-005)—
-      alongside night «ніч» (V-014). Prompt learners to hear the shared sound roots in the three paired clips and
-      identify which standalone time-of-day word has no partner among these three greetings. Unscored observation with
-      zero Cyrillic decoding required.
+      Provide explicit recording links inside this workbook Observe prompt under neutral clip labels only, with no
+      Ukrainian form or English gloss beside any clip while the learner listens: Greeting Clips A, B and C play V-003,
+      V-004 and V-005, and standalone Clips 1, 2, 3 and 4 play V-012, V-014, V-011 and V-013. Prompt learners to replay
+      each greeting clip, find the numbered clip whose sound root it shares, and identify which numbered clip has no
+      partner among the three greetings. Only after listening, reveal the pairs with their Ukrainian forms and English
+      glosses—Clip A Good morning «Доброго ранку!» with Clip 3 morning «ранок», Clip B Hello / Good day «Добрий
+      день!» with Clip 1 day «день», Clip C Good evening «Добрий вечір!» with Clip 4 evening «вечір»—and Clip 2 night
+      «ніч» as the clip with no partner. Unscored observation with zero Cyrillic decoding required.
     targets:
     - W-237
     - W-076
