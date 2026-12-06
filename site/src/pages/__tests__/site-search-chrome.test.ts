@@ -6,66 +6,23 @@
  * the site chrome has no route to /search/, and the search empty state points
  * at the retired /etymology/ page.
  */
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { afterAll, describe, expect, test } from "vitest";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { Window } from "happy-dom";
 import CourseLayout from "../../layouts/CourseLayout.astro";
 import { CHROME_STRINGS } from "../../lib/i18n/chrome";
-import {
-  buildSearchRowsByShard,
-  searchShardForQuery,
-  type SearchRow,
-  type SearchShardManifest,
-} from "../../lib/lexicon/search";
-import { atlasItems, createAtlasRowLoader } from "../../lib/site-search";
+import { matchPages, type SiteSearchItem } from "../../lib/site-search";
 
-const root = process.cwd();
-const readJson = <T>(path: string): T => JSON.parse(readFileSync(resolve(root, path), "utf8")) as T;
+describe("site search filters inline course, lesson, and reading items without network fetches", () => {
+  const items: SiteSearchItem[] = [
+    { title: "A1 · Beginner Ukrainian", href: "/a1/", type: "Core track", track: "A1", text: "alphabet greetings gender" },
+    { title: "Колядки та щедрівки", href: "/folk/koliadky-shchedrivky/", type: "Seminar lesson", track: "FOLK", text: "winter songs" },
+  ];
 
-describe("site search finds Word Atlas entries beyond any truncated slice", () => {
-  const manifest = readJson<SearchShardManifest>("src/data/lexicon-search-shards.json");
-  const rows = readJson<SearchRow[]>("src/data/lexicon-search-index.json");
-  const shardRows = buildSearchRowsByShard(manifest, rows);
-  const shardByPath = new Map(
-    Object.entries(manifest.shards).map(([key, meta]) => [meta.path, shardRows.get(key) ?? []]),
-  );
-  shardByPath.set(manifest.fullIndex.path, rows);
-  const recordingLoader = () => {
-    const requested: string[] = [];
-    const load = createAtlasRowLoader(async (path: string) => {
-      requested.push(path);
-      const body = path === "/lexicon/search-shards.json" ? manifest : shardByPath.get(path);
-      return { ok: body !== undefined, status: body === undefined ? 404 : 200, json: async () => body };
-    });
-    return { load, requested };
-  };
-
-  const hrefs = async (load: (query: string) => Promise<SearchRow[]>, query: string) =>
-    atlasItems(await load(query), query).map((item) => item.href);
-  const articleHref = (row: SearchRow) => `/lexicon/${encodeURIComponent(row.s)}/`;
-
-  test("lemmas anywhere in the index and their romanization resolve from one prefix shard", async () => {
-    const { load, requested } = recordingLoader();
-    const lastSharded = rows.filter((row) => searchShardForQuery(manifest, row.l)).at(-1)!;
-    expect(await hrefs(load, lastSharded.l)).toContain(articleHref(lastSharded));
-
-    const ofis = rows.find((row) => row.l === "офіс");
-    expect(ofis, "the issue's reproduction lemma is an approved Atlas article").toBeDefined();
-    expect((await hrefs(load, "офіс"))[0]).toBe(articleHref(ofis!));
-    expect((await hrefs(load, "ofis"))[0]).toBe(articleHref(ofis!));
-
-    expect(requested).not.toContain(manifest.fullIndex.path);
-    expect(requested.filter((path) => path === "/lexicon/search-shards.json")).toHaveLength(1);
-  });
-
-  test("a query with no prefix shard falls back to the full index, like the Atlas typeahead", async () => {
-    const { load, requested } = recordingLoader();
-    const unsharded = rows.find((row) => !searchShardForQuery(manifest, row.l));
-    expect(unsharded, "the index has a head whose first character has no shard").toBeDefined();
-    expect(await hrefs(load, unsharded!.l)).toContain(articleHref(unsharded!));
-    expect(requested).toContain(manifest.fullIndex.path);
+  test("matches Ukrainian and English queries case-insensitively without fetching search data", () => {
+    expect(matchPages(items, "gender").map((item) => item.href)).toEqual(["/a1/"]);
+    expect(matchPages(items, "КОЛЯДКИ").map((item) => item.href)).toEqual(["/folk/koliadky-shchedrivky/"]);
+    expect(matchPages(items, "   ")).toEqual([]);
   });
 });
 

@@ -174,7 +174,6 @@ function prepareSiteCopy({ label, sourceSite, lemmaFilesFrom, outDir, nodeModule
     "src/lexicon/WordAtlasArticle.tsx",
     "src/lexicon/WordAtlasArticle.module.css",
     "src/lexicon/WordAtlasPageShell.astro",
-    "src/lexicon/AtlasTypeahead.astro",
     "src/lib/lexicon/sqlite-atlas-data-source.ts",
     "src/lib/lexicon/atlas-data-source.ts",
     "src/lib/lexicon/word-atlas-page-state.ts",

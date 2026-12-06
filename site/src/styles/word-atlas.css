@@ -125,25 +125,8 @@
   letter-spacing: 0.5px;
 }
 
-.atlas-typeahead {
-  position: relative;
-  flex: 1 1 320px;
-  min-width: 220px;
-  max-width: 520px;
-}
-
-.atlas-typeahead-label {
-  display: block;
-  margin-bottom: 0.55rem;
-  color: var(--lu-text);
-  font-size: 0.95rem;
-  font-weight: 900;
-  text-align: left;
-}
-
-/* Visually hidden but available to assistive tech (typeahead label + overview state). */
-.sr-only,
-.atlas-typeahead-label.sr-only {
+/* Visually hidden but available to assistive tech (overview state). */
+.sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -153,138 +136,6 @@
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
-
-.atlas-typeahead-landing {
-  width: 100%;
-  max-width: 620px;
-  margin: 2rem auto 0;
-  padding: 0 1rem;
-}
-
-.atlas-typeahead-input {
-  width: 100%;
-  padding: 7px 12px;
-  border: 1px solid var(--lu-border);
-  border-radius: 8px;
-  background: var(--lu-surface-muted);
-  color: var(--lu-text);
-  font-size: 14px;
-}
-
-.atlas-typeahead-landing .atlas-typeahead-input {
-  min-height: 3.25rem;
-  padding: 0.85rem 1rem;
-  border-width: 2px;
-  background: var(--lu-surface);
-  font-size: 1rem;
-}
-
-.atlas-typeahead-input::placeholder {
-  color: var(--lu-text-muted);
-  opacity: 1;
-}
-
-.atlas-typeahead-input:focus {
-  outline: none;
-  border-color: var(--lu-primary);
-  box-shadow: 0 0 0 2px var(--lu-state-active);
-}
-
-.atlas-typeahead-list {
-  position: absolute;
-  top: calc(100% + 4px);
-  left: 0;
-  right: 0;
-  z-index: 200;
-  margin: 0;
-  padding: 4px;
-  list-style: none;
-  max-height: 340px;
-  overflow-y: auto;
-  background: var(--lu-surface);
-  border: 1px solid var(--lu-border);
-  border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
-}
-
-.atlas-typeahead-opt {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 10px;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.atlas-typeahead-opt.active,
-.atlas-typeahead-opt:hover {
-  background: var(--lu-state-active);
-}
-
-.atlas-typeahead-state {
-  padding: 8px 10px;
-  color: var(--lu-text-muted);
-  font-size: 13px;
-  line-height: 1.4;
-}
-
-.ata-main {
-  display: flex;
-  min-width: 0;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.ata-lemma {
-  min-width: 0;
-  font-weight: 700;
-  color: var(--lu-text);
-}
-
-.ata-gloss {
-  min-width: 0;
-  color: var(--lu-text-muted);
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
-
-.ata-lemma mark,
-.ata-gloss mark {
-  border-radius: 3px;
-  background: var(--yellow-light);
-  color: inherit;
-  padding: 0 1px;
-}
-
-.ata-kinds {
-  display: inline-flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 4px;
-}
-
-.ata-kind {
-  display: inline-flex;
-  align-items: center;
-  min-height: 1.25rem;
-  padding: 0 0.4rem;
-  border-radius: 4px;
-  background: var(--lu-state-active);
-  color: var(--lu-primary);
-  font-size: 0.68rem;
-  font-weight: 800;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.ata-kind-danger {
-  border: 1px solid var(--lu-state-wrong-fg);
-  background: var(--lu-state-wrong-bg);
-  color: var(--lu-state-wrong-fg);
-  text-transform: none;
 }
 
 .atlas-button {
@@ -1437,11 +1288,6 @@ html[data-theme='dark'] .lu-content .word-atlas .word-hero .practice-cta-hero {
   .word-switch {
     padding-left: 14px;
     padding-right: 14px;
-  }
-
-  .atlas-typeahead {
-    flex-basis: 100%;
-    max-width: none;
   }
 
   .used-in-card {

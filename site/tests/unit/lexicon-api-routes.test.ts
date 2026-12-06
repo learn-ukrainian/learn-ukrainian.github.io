@@ -9,12 +9,6 @@ import {
   practiceApiStaticPaths,
   practiceShardResponse,
 } from "@site/src/lib/lexicon/practice-api-shard";
-import {
-  searchApiStaticPaths,
-  searchShardResponse,
-} from "@site/src/lib/lexicon/search-api-shard";
-import { GET as getSearchIndex } from "@site/src/pages/api/lexicon/search-index.json";
-import { GET as getSearchAliases } from "@site/src/pages/lexicon/search-aliases.json";
 import { GET as getStatus } from "@site/src/pages/api/lexicon/status.json";
 import { PRACTICE_LEVELS } from "@site/src/lib/lexicon/runtime-contract";
 import type { LexiconApiContract, LexiconRuntimeStatus } from "@site/src/lib/lexicon/runtime-contract";
@@ -92,7 +86,6 @@ async function routeJson<T>(
 // its own budget so it never lands inside a 5 s per-test budget.
 const FIXTURE_BUILD_TIMEOUT_MS = 60_000;
 
-let sharedSearch: unknown[];
 let sharedDaily: unknown[];
 
 async function routePaths(getStaticPaths: () => ReturnType<typeof practiceApiStaticPaths>): Promise<string[]> {
@@ -113,13 +106,6 @@ describe("lexicon static API routes", () => {
       await routeJson(getStatus);
     } finally {
       console.log(`[10183-phase] path=status phase=status state=settled ms=${(performance.now() - statusStarted).toFixed(3)}`);
-    }
-    const searchStarted = performance.now();
-    console.log('[10183-phase] path=status phase=search state=started');
-    try {
-      sharedSearch = await routeJson<unknown[]>(getSearchIndex);
-    } finally {
-      console.log(`[10183-phase] path=status phase=search state=settled ms=${(performance.now() - searchStarted).toFixed(3)}`);
     }
     const dailyStarted = performance.now();
     console.log('[10183-phase] path=status phase=daily state=started');
@@ -228,7 +214,6 @@ describe("lexicon static API routes", () => {
     const started = performance.now();
     console.log('[10183-phase] path=status phase=assert state=started');
     try {
-      const search = sharedSearch;
       const daily = sharedDaily;
       const status = await routeJson<{
         schema: string;
@@ -246,11 +231,9 @@ describe("lexicon static API routes", () => {
         checks: { searchMatchesReviewedEntries: boolean; singlePracticeDeckVersion: boolean };
         endpoints: {
           contract: string;
-          searchIndex: string;
-          searchAliases: string;
-          searchShards: string;
-        dailyPool: string;
-        practiceIndexTemplate: string;
+          browseShardTemplate: string;
+          dailyPool: string;
+          practiceIndexTemplate: string;
           practiceLexemesTemplate: string;
           practiceClozeTemplate: string;
         };
@@ -258,7 +241,7 @@ describe("lexicon static API routes", () => {
 
       expect(status.schema).toBe("atlas-runtime-status");
       expect(status.status).toBe("ok");
-      expect(status.publicAtlas.searchArticleEntries).toBe(search.length);
+      expect(status.publicAtlas.searchArticleEntries).toBeGreaterThan(5000);
       expect(status.publicAtlas.searchArticleEntries).toBe(status.entryModel.total_reviewed_entries);
       expect(Object.values(status.entryModel.reviewed_entries_by_type).reduce((sum, count) => sum + count, 0)).toBe(
         status.entryModel.total_reviewed_entries,
@@ -272,9 +255,10 @@ describe("lexicon static API routes", () => {
       expect(status.checks.searchMatchesReviewedEntries).toBe(true);
       expect(status.checks.singlePracticeDeckVersion).toBe(true);
       expect(status.endpoints.contract).toBe("/api/lexicon/contract.json");
-      expect(status.endpoints.searchIndex).toBe("/lexicon/search-index.json");
-      expect(status.endpoints.searchAliases).toBe("/lexicon/search-aliases.json");
-      expect(status.endpoints.searchShards).toBe("/lexicon/search-shards.json");
+      expect(status.endpoints.browseShardTemplate).toBe("/lexicon/browse/{letter}.json");
+      expect("searchIndex" in status.endpoints).toBe(false);
+      expect("searchAliases" in status.endpoints).toBe(false);
+      expect("searchShards" in status.endpoints).toBe(false);
       expect(status.endpoints.dailyPool).toBe("/lexicon/daily-pool.json");
       expect(status.endpoints.practiceIndexTemplate).toBe(
         "/lexicon/practice-index.{level}.json",
@@ -334,14 +318,8 @@ describe("lexicon static API routes", () => {
     );
   });
 
-  test("publishes separate article and alias search artifacts under /lexicon (with /api aliases)", async () => {
-    const search = sharedSearch;
-    const aliases = await routeJson<Array<{ a: string; s: string; h: string }>>(getSearchAliases);
+  test("publishes daily pool under /lexicon (with /api alias)", async () => {
     const daily = sharedDaily;
-
-    expect(search.length).toBeGreaterThan(5000);
-    expect(aliases.length).toBeGreaterThan(5000);
-    expect(aliases).toContainEqual(expect.objectContaining({ a: "Іване", s: "іван", h: "Іван" }));
     expect(daily.length).toBeGreaterThanOrEqual(250);
   });
 
@@ -377,17 +355,5 @@ describe("lexicon static API routes", () => {
     // A1 cloze is inventory+curriculum sourced; exact count floats with deck
     // publish. Require index/cloze shard agreement (above) and a post-#6179 floor.
     expect(index.counts.cloze).toBeGreaterThanOrEqual(100);
-  });
-
-  test("materializes search shards for static /lexicon/search/{shard}.json URLs", async () => {
-    const paths = searchApiStaticPaths();
-    expect(paths.length).toBeGreaterThan(1);
-
-    const response = searchShardResponse("u043e");
-    expect(response.status).toBe(200);
-    expect(response.headers.get("Content-Type")).toContain("application/json");
-    expect(response.headers.get("Cache-Control")).toBe("public, max-age=3600");
-    const rows = (await response.json()) as unknown[];
-    expect(rows.length).toBeGreaterThan(0);
   });
 });
