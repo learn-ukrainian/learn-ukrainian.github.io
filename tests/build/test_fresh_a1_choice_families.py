@@ -435,3 +435,124 @@ def test_teach_content_choices_are_withdrawn(tmp_path):
         draft, lesson, words, SimpleNamespace(tokens=[]), state_dir=tmp_path, lesson_n=1, sources=object(), pack=pack,
     )
     assert (row["check"], row["status"], row["code"]) == (7, "failed", "teach_content_withdrawn")
+
+
+def test_listening_letters_with_video_host_admitted_across_plan_schema_and_resolver(tmp_path):
+    """Defect class (3): listening items with options_from letters admitted by plan-validate but refused by the draft schema or resolver."""
+    from scripts.build.fresh.assemble import check_5_assembly, component_props_from_jsx
+    from scripts.build.fresh.draft_schema import validate_draft
+    from scripts.build.fresh.record_choices import ChoiceError, ChoiceRecords, materialize_activities
+    from scripts.curriculum.resolver.inputs import Allowlist
+    from scripts.curriculum.validate.a1_choices import check_choice_plans
+    from scripts.curriculum.validate.pack import Pack, WordStore
+    from scripts.curriculum.validate.report import Report
+    from scripts.yaml_activities import ActivityParser
+    from tests.build.test_fresh_draft_schema import load_fixture
+
+    # Mirrors P2 L2 a4 / P3 L2 a3: video-hosted listening/letters with a prior-lesson letter (І)
+    # alongside current-lesson letters (Е, И, О, Т).
+    lesson, pack, words = _record_choice_world(tmp_path)
+    lesson["inventory"]["phonetics"]["letters"] = ["Е", "И", "О", "Т"]
+    lesson["steps"][0]["introduces"] = {"letters": ["Е", "И", "О", "Т"], "vocabulary": [], "grammar": []}
+    pack["videos"][0]["models"] = {"letters": ["Е"], "words": []}
+    declaration = {
+        "kind": "listening",
+        "options_from": "letters",
+        "host": {"kind": "video", "ref": "V-1"},
+        "target_record": "Е",
+        "option_records": ["Е", "И", "О", "Т", "І"],
+    }
+    lesson["activities"] = [
+        {"id": "a1", "type": "quiz", "options": ["Е", "И", "О", "Т", "І"], "item_kinds": [declaration]}
+    ]
+    item = {
+        "kind": "listening",
+        "options_from": "letters",
+        "question": "Listen to the vowel sound and choose its letter.",
+        "explanation": "Match the heard sound to its letter.",
+        "option_why": ["Matches the recording.", *["Different vowel or consonant."] * 4],
+    }
+    draft, _ = load_fixture("a1")
+    draft.pop("dialogue", None)
+    draft["activities"] = [{"id": "a1", "instruction": "Listen and choose.", "items": [item]}]
+    draft["consolidation"]["activities"] = []
+    draft["steps"] = [
+        {
+            "id": "s1",
+            "blocks": [
+                {"kind": "tip", "text": "Listen before choosing."},
+                {"kind": "video", "ref": "V-1"},
+                {"kind": "activity", "ref": "a1"},
+            ],
+        }
+    ]
+
+    # 1. Draft schema + fresh constraints admit quiz listening/letters, while rejecting odd-one-out listening/letters.
+    assert validate_draft(draft, "a1", activity_types={"a1": "quiz"}) == []
+    assert any(
+        e.check == "activity_fresh_constraints" and "choice_source_not_admitted" in e.reason
+        for e in validate_draft(draft, "a1", activity_types={"a1": "odd-one-out"})
+    )
+
+    # 2. Plan-validate admits the exact same declaration (with prior letter І taught in lesson 1).
+    prior_lesson = {
+        "n": 1,
+        "inventory": {"phonetics": {"letters": ["І"], "sounds": []}, "vocabulary": {"core": []}, "grammar": []},
+        "steps": [{"id": "p1", "kind": "teach", "introduces": {"letters": ["І"], "vocabulary": [], "grammar": []}}],
+        "activities": [],
+        "videos": [],
+    }
+    plan = {"level": "a1", "arc_ref": {"position": 1}, "lessons": [prior_lesson, {**lesson, "n": 2}]}
+    report = Report(level="a1", slug="fixture-module")
+    pack_obj = Pack(
+        path=tmp_path / "pack.yaml",
+        ids=frozenset({"V-1", "V-2", "I-1", "I-2", "T-201"}),
+        choice_media={"videos": pack["videos"], "images": pack["images"]},
+    )
+    store_obj = WordStore(path=tmp_path / "words.yaml", choice_records=words["words"])
+    check_choice_plans(report, plan, pack_obj, store_obj, provisional=True, strict=False, repo_root=tmp_path)
+    assert report.failures == [], [f"{o.code}: {o.message}" for o in report.failures]
+
+    # 3. Resolver + check 7 + assembly + MDX render all admit it consistently.
+    allowlist = Allowlist.from_records(words["words"], letters={"І", "Е", "И", "О", "Т"})
+    resolved_choice = ChoiceRecords(
+        lesson, pack, words, repo_root=tmp_path, known_letters=allowlist.letters
+    ).resolve("quiz", declaration)
+    assert [opt.text for opt in resolved_choice.options] == ["Е", "И", "О", "Т", "І"]
+    assert resolved_choice.key == 0
+    assert resolved_choice.host == {"kind": "video", "ref": "V-1"}
+
+    row = runner.check_7_a1_choices(
+        draft,
+        lesson,
+        words,
+        SimpleNamespace(tokens=[]),
+        state_dir=tmp_path,
+        lesson_n=2,
+        sources=object(),
+        pack=pack,
+        allowlist=allowlist,
+    )
+    assert row["status"] == "passed", row
+
+    assembled = check_5_assembly(draft, plan, pack, words, "a1", "fixture-module", 2, repo_root=tmp_path)
+    assert assembled.passed, assembled.reason
+    rows, _ = materialize_activities(draft, lesson, pack, words, repo_root=tmp_path)
+    parser = ActivityParser()
+    props = component_props_from_jsx(parser.to_mdx([parser._parse_activity({**rows[0], "type": "quiz"})]))
+    assert props["questions"][0]["options"] == [
+        {"text": letter, "correct": i == 0} for i, letter in enumerate(["Е", "И", "О", "Т", "І"])
+    ]
+
+    # 4. Negative boundaries: missing host on listening/letters, host on letter/letters, contained sound distractor.
+    no_host = {k: v for k, v in declaration.items() if k != "host"}
+    with pytest.raises(ChoiceError, match=r"^listening_host_ineligible$"):
+        ChoiceRecords(lesson, pack, words, known_letters=allowlist.letters).resolve("quiz", no_host)
+    letter_with_host = {**declaration, "kind": "letter", "target_record": "V-1"}
+    with pytest.raises(ChoiceError, match=r"^choice_host_not_admitted$"):
+        ChoiceRecords(lesson, pack, words, known_letters=allowlist.letters).resolve("quiz", letter_with_host)
+    pack_ya = copy.deepcopy(pack)
+    pack_ya["videos"][0]["models"] = {"letters": ["Я"], "words": []}
+    contained_decl = {**declaration, "target_record": "Я", "option_records": ["Я", "А", "Е"]}
+    with pytest.raises(ChoiceError, match=r"^listening_key_not_unique$"):
+        ChoiceRecords(lesson, pack_ya, words, known_letters={"я", "а", "е"}).resolve("quiz", contained_decl)
