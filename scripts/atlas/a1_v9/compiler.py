@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from . import dictionary as dic
-from .examples import ADMISSIONS, admit
+from .examples import ADMISSIONS, admit, meaning_form_link
 from .paradigm import (
     AuxForms,
     StressContext,
@@ -66,6 +66,7 @@ ULIF_POS = {
     "intj": ("вигук",),
 }
 INVARIABLE = ("adv", "prep", "conj", "part", "intj")
+HOMONYM_FORM_HOLDS = ("held:meaning_form_link_unresolved", "held:homonym_ulif_entry_missing")
 GENDERS = {"m": "чоловічий рід", "f": "жіночий рід", "n": "середній рід"}
 PRON_TYPES = {
     "pers": "особовий",
@@ -271,6 +272,9 @@ def decided_ulif_binding(
     спілкування …» and «відносини, стосунки …»). A card may bind several only when they print
     the same stressed headword; every slot then needs one agreeing reading across them.
     """
+    if not picks:
+        # A numbered dictionary homonym that no ULIF entry carries (кава III): no stress source.
+        return {"state": "unresolved:homonym_ulif_entry_missing", "decided_by": None, "candidates": []}
     fetched = {e["id"]: e for e in readers.ulif_entries(lemma) if e["status"] == "ok"}
     chosen = []
     for pick in picks:
@@ -348,7 +352,7 @@ def decided_dictionary_block(
     require(part is not None, f"homonym_decision_partition_missing:{table}:{source_id}:{decision['partition']}")
     assert part is not None
     head = part["head"]
-    if ACUTE in head:
+    if ACUTE in head and binding["state"] == "bound":
         # A printed stressed head must be the bound ULIF headword: за́мок is never замо́к.
         require(head == binding["headword"].lower(), f"homonym_decision_head_stress_mismatch:{decision['partition']}")
     block = dic.senses(source, part)
@@ -750,7 +754,9 @@ def compile_card(
         block, conflict = decided_dictionary_block(
             readers, lemma, {**homonym["dictionary"], "vesum_entry_id": entry_id}, binding
         )
-        if conflict is None and label_facts(binding["label"])["anim"] != ("anim" in tag_parts(cite["tags"])):
+        if binding["state"] != "bound":
+            holds.append("held:homonym_ulif_entry_missing")
+        elif conflict is None and label_facts(binding["label"])["anim"] != ("anim" in tag_parts(cite["tags"])):
             conflict = {
                 "kind": "ulif_animacy_differs_from_vesum_entry",
                 "ulif": f"ulif_dictua_entries:{binding['ulif_entry_id']} {binding['label']}",
@@ -842,6 +848,12 @@ def compile_card(
         if teaching == "noun":
             number, restrictions = noun_number(table, forms, binding, block)
         paradigm = {"profile": "nominal", "table": table, "number": number}
+    withheld_reason = next((h for h in holds if h in HOMONYM_FORM_HOLDS), None) if homonym else None
+    if withheld_reason:
+        # The dictionary homonym and the shared VESUM entry disagree, or ULIF has no entry for this
+        # homonym: no table of another reading's forms is shown (design §4.A.3).
+        paradigm = {"profile": "withheld", "reason": withheld_reason.removeprefix("held:"), "cells": []}
+        restrictions, withheld = [], []
     if teaching in ("noun",):
         gender = next((GENDERS[g] for g in ("m", "f", "n") if g in parts), None)
         # A plural-only noun has no grammatical gender: it is stated under number instead.
@@ -865,14 +877,21 @@ def compile_card(
     notes = sorted({code for cell in cells for code in notices(cell)})
     own_forms = {f["form"].lower() for f in forms if is_clean(f["tags"])}
     card_id = homonym["card_id"] if homonym else selection["card_id"]
+    identity = {
+        "vesum_entry_ids": own_entries if teaching == "verb" else ([] if withheld_reason else [entry_id]),
+        "vesum_citation": [cite["id"], cite["tags"]],
+        "ulif": binding,
+        "dictionary": {k: block.get(k) for k in ("source", "id", "sha256", "partition", "redirect")},
+    }
     examples = []
     admitted = None
     if admission is not None and block["state"] == "bound" and not holds and not blocking:
-        admitted = admit(readers, admission, card_id, block["senses"], own_forms)
+        admitted = admit(readers, admission, card_id, block["senses"], own_forms, meaning_form_link(identity))
         if admitted["state"] == "admitted":
             examples.append(admitted)
         else:
-            notes.append("example_" + admitted["reason"].split(":")[0])
+            reason = admitted["reason"].split(":")[0]
+            notes.append(reason if reason.startswith("example_") else "example_" + reason)
     elif admission is not None:
         # A recorded pick is never admitted on a held or blocked card; the audit says so.
         notes.append("example_card_not_ready")
@@ -887,7 +906,7 @@ def compile_card(
         examples.append(
             {**example, "review": {"state": "pending_admission", "reason": "design_6a_passage_admission_required"}}
         )
-    else:
+    elif not examples:
         notes.append("example_unavailable")
     for sense in block.get("senses") or []:
         # Records keep the source span of every quotation, never the copied quotation text.
@@ -920,12 +939,7 @@ def compile_card(
         ),
         "stress": headword_stress,
         "grammar": grammar,
-        "identity": {
-            "vesum_entry_ids": own_entries if teaching == "verb" else [entry_id],
-            "vesum_citation": [cite["id"], cite["tags"]],
-            "ulif": binding,
-            "dictionary": {k: block.get(k) for k in ("source", "id", "sha256", "partition", "redirect")},
-        },
+        "identity": identity,
         "senses": block.get("senses") or [],
         "dictionary_header": block.get("header"),
         "aspect_partners": partners,

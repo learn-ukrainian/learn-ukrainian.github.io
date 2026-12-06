@@ -15,21 +15,14 @@
           367
         ]
       },
-      "sense_id": "s1",
+      "sense_id": "s2",
       "contributor": {
         "model": "claude-opus-5-5",
         "family": "anthropic",
         "task": "wc-v9-next"
       },
-      "review": {
-        "id": "wc-v9-next-adm-sol2",
-        "reviewer_model": "gpt-6.2-sol",
-        "verdict": "APPROVE",
-        "finding": "none",
-        "value_sha256": "39097ff8e6d8f58505400508b6d9bacbf785a768b3b1bbe513d27279ec6fa69e",
-        "pinned_head": "9fb57b2cba1e72a251d23181587403e881a713da",
-        "recorded_at": "2026-12-06T11:03:44Z"
-      }
+      "review": null,
+      "note": "Sense rebound from s1 to s2 (кого, що. Сприймати очима, спостерігати.) after review of record wc-v9-next-uk-neon at aaad77c1."
     },
     "wc_mksarbeeytde": {
       "text": "Її пишуть з великої літери.",
@@ -80,13 +73,13 @@
         "task": "wc-v9-next"
       },
       "review": {
-        "id": "wc-v9-next-adm-sol2",
+        "id": "wc-v9-next-uk-sol",
         "reviewer_model": "gpt-6.2-sol",
-        "verdict": "APPROVE",
-        "finding": "none",
+        "verdict": "REQUEST_CHANGES",
+        "finding": "In the passage, Їх refers to казки. In isolation it can refer to people, so the sentence does not establish sense 3.",
         "value_sha256": "f4f883660ddf3d1104cef789fd323c2ca4e4e82c8a5e08b1062efde540768d19",
-        "pinned_head": "9fb57b2cba1e72a251d23181587403e881a713da",
-        "recorded_at": "2026-12-06T11:03:44Z"
+        "pinned_head": "aaad77c118a7b6a35203200f7bf08cf8ac393ac8",
+        "recorded_at": "2026-12-06T11:43:04Z"
       }
     },
     "wc_zgm0fzmxh12w": {

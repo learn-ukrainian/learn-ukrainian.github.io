@@ -35,18 +35,21 @@ REASONS = {
     "held:dictionary_entry_missing": "немає статті в дозволених словниках",
     "held:dictionary_pos_mismatch": "частина мови у словнику не збігається",
     "optional_stress_unresolved": "наголос необов'язкової форми не підтверджено",
-    "example_unavailable": (
-        "немає допущеного прикладу: у підручниках поза вправами не знайдено речення рівня A1 з цим словом"
-    ),
+    "example_unavailable": "на картці немає схваленого прикладу",
     "example_candidate_pending_admission": "кандидат прикладу чекає допуску уривка і незалежної перевірки",
-    "example_admission_review_missing": "вибраний приклад ще не схвалив незалежний рецензент",
+    "example_admission_review_missing": "незалежний рецензент ще не схвалив вибраного прикладу",
     "example_admission_review_rejected": "незалежний рецензент відхилив вибраний приклад",
-    "example_card_not_ready": "приклад не допускаємо, доки картка не готова до публікації",
+    "example_card_not_ready": "прикладу не допускаємо, доки картка не готова до публікації",
     "example_admission_review_reopened": "приклад змінено після перевірки, потрібна нова перевірка",
-    "example_admission_review_not_independent": "рецензент прикладу не незалежний",
-    "example_in_excluded_scope": "уривок належить до вправи або завдання, тому прикладом бути не може",
+    "example_admission_review_not_independent": "рецензент прикладу не є незалежним",
+    "example_in_excluded_scope": (
+        "уривок не може бути джерелом прикладу: у ньому є вправа, завдання, правило або виправлення помилок"
+    ),
     "held:meaning_form_link_unresolved": (
-        "словник подає для цього омоніма форми, яких немає в спільній статті ВЕСУМ, тож форми не позичаємо"
+        "словник і ВЕСУМ подають для цього омоніма різні форми, тому таблицю форм не показуємо"
+    ),
+    "held:homonym_ulif_entry_missing": (
+        "у словнику УМІФ немає статті для цього омоніма, тому наголосу й форм не показуємо"
     ),
 }
 CELL_REASONS = {
@@ -275,7 +278,15 @@ def render_card(card: dict[str, Any]) -> str:
             qualifier = f"<em class='wc-gov'>{escape(sense['qualifier'])}</em> " if sense["qualifier"] else ""
             items.append(f"<li>{qualifier}{escape(sense['definition'])}</li>")
         src = SOURCE_NAMES.get(card["identity"]["dictionary"]["source"], "")
-        sense_html = f"<h3>Значення</h3><ol class='wc-senses'>{''.join(items)}</ol><p class='wc-credits'>Джерело: {escape(src)}</p>"
+        # Usage labels the article header prints for the whole homonym («діал.») apply to every sense.
+        labels = [item["label"] for item in (card.get("dictionary_header") or {}).get("labels") or []]
+        label_html = (
+            f"<p class='wc-labels'>Позначка словника: <em>{escape(' '.join(labels))}</em></p>" if labels else ""
+        )
+        sense_html = (
+            f"<h3>Значення</h3>{label_html}<ol class='wc-senses'>{''.join(items)}</ol>"
+            f"<p class='wc-credits'>Джерело: {escape(src)}</p>"
+        )
     else:
         sense_html = "<h3>Значення</h3><p class='wc-unresolved'>Значення не прив'язано до словникової статті.</p>"
     gov_html = ""
@@ -290,6 +301,9 @@ def render_card(card: dict[str, Any]) -> str:
         forms_html = render_nominal(card["paradigm"])
         if card["paradigm"].get("number") == "pluralia_tantum":
             forms_html += "<p>Множинний іменник: форм однини немає.</p>"
+    elif profile == "withheld":
+        reason = "held:" + card["paradigm"]["reason"]
+        forms_html = f"<p class='wc-unresolved'>Таблиці форм немає: {escape(REASONS.get(reason, reason))}.</p>"
     else:
         cell = card["paradigm"]["cells"][0]
         forms_html = f"<p>{escape(card['paradigm']['label'])}: {render_cell(cell)[4:-5]}</p>"

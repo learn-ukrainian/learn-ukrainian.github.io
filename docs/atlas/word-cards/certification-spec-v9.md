@@ -76,14 +76,19 @@ reading across them. The selection's card ID stays with the A1 sense; the other 
 `wc_` IDs, minted once and recorded there (claude-cto, 2026-12-06), so `registry/atlas/identity` is
 unchanged. Homonyms share their VESUM entry only when every genitive the header prints is the ending of a
 genitive singular form of that entry, and the ULIF animacy agrees with it. Otherwise the card is
-`held:meaning_form_link_unresolved` with the conflict recorded, and no forms are borrowed.
+`held:meaning_form_link_unresolved` with the conflict recorded, and its paradigm is `withheld`: no table
+is shown and the card binds no VESUM entry. A numbered homonym that no ULIF entry carries is
+`held:homonym_ulif_entry_missing`, with no stress and no table. Usage labels that the article header
+prints for the whole homonym (for example «діал.») are copied verbatim into `dictionary_header.labels`
+and shown above the senses. The A1 homonym is an editorial choice, not a frequency claim. The mirror's
+numbering is the mirror's, and it makes no claim of official headword completeness.
 
 | Word | Cards | Result |
 | --- | --- | --- |
-| коса (W-097) | КОСА́¹ «волосся» (A1, ULIF 102615), КОСА́² (102616), КОСА́³ (102617), КОСА́⁴ (102618); mirror 44988 | 4 ready. КО́СА (unnumbered, невідм.) is `held:unnumbered_dict_entry`, ULIF 102614 (no gloss) is `held:unanchored_ulif_entry`, and 102612–13 are `excluded_prop` |
-| зв'язок (W-182) | ВТС 190156 II зв'язо́к (A1, ULIF 83553 + 83554), I зв'я́зок «діал.» (ULIF 83552) | II ready. I is held: ВТС prints «-зка», but VESUM 142397 has only зв'язку |
+| коса (W-097) | КОСА́¹ «волосся» (A1, ULIF 102615), КОСА́² (102616), КОСА́³ (102617), КОСА́⁴ «діал.» (102618); mirror 44988 | 4 ready. КО́СА (unnumbered, невідм.) is `held:unnumbered_dict_entry`, ULIF 102614 (no gloss) is `held:unanchored_ulif_entry`, and 102612–13 are `excluded_prop` |
+| зв'язок (W-182) | ВТС 190156 II зв'язо́к (A1, ULIF 83553 + 83554), I зв'я́зок «діал.» (ULIF 83552) | II ready. I is held, with no table: ВТС prints «-зка», but VESUM 142397 has only зв'язку. ВТС prints both heads with stress and labels: «I зв'`язок-зка, ч., діал. В'язка (у 1 знач.). II зв'яз`ок-зку, ч. 1》 Спілкування, можливість спілкування з ким-, чим-небудь.» |
 | стіл (W-225) | СТІЛ¹ «меблі» (A1, ULIF 179748), СТІЛ² «престол» (226339); mirror 134865 | both ready. The variants стола (accusative) and столові (locative) are unconfirmed by ULIF and left off |
-| кава (W-151) | ВТС 4779 I (A1, ULIF 91699 «напій») | blocked: ULIF prints no plural. II «діал. Галка» is animate (ULIF 91700) with no animate VESUM entry, and III has no ULIF entry; neither is compiled |
+| кава (W-151) | ВТС 4779 I (A1, ULIF 91699 «напій»), II «діал. Галка» (ULIF 91700), III (no ULIF entry) | I blocked: ULIF prints no plural. II is held: ULIF 91700 is «істота», but the only clean VESUM entry 157965 is inanimate. III is held: `held:homonym_ulif_entry_missing` |
 
 ## Example admission (design §6.A)
 
@@ -103,11 +108,15 @@ editorial. A recorded pick in `example-admissions.json` is admitted when all of 
    verb outside a dialogue line is a `pupil_prompt`.
 4. The card is ready with no hold, and the pick names one of its senses.
 5. An `APPROVE` from a Ukrainian review seat of another family (`gpt-6.2-sol`, `gemini-4-neon-high`,
-   `claude-opus-5-5`) binds `value_sha256`, the digest of card, text, passage, sense ID and definition. Any
-   change reopens it (`admission_review_reopened`).
+   `claude-opus-5-5`) binds `value_sha256`. That is the digest of the card, the text, the passage, the sense
+   ID and definition, and the meaning-to-forms link: the card's VESUM entries, ULIF binding and dictionary
+   partition (design §6.A.3). The approval also records the reviewer's task ID and the exact head they read.
+   Any change reopens it (`admission_review_reopened`). A recorded rejection keeps the pick in the audit
+   as `admission_review_rejected`, with the reviewer's finding.
 
-The certifier re-checks every admitted example against the store. It refuses any example whose chunk
-matches the error-correction marks, and it requires `textbooks:54195` (ULP lesson 184, «Виправте помилки в
+The certifier re-checks every admitted example against the store and recomputes its approval digest. The
+exclusion marks are case-insensitive, because textbooks also print them in capitals («НЕПРАВИЛЬНИМ є
+твердження»). It refuses any example whose chunk matches the error-correction marks, and it requires `textbooks:54195` (ULP lesson 184, «Виправте помилки в
 реченнях») and `textbooks:72422` to stay excluded.
 
 ## The blocked cards of #13721
@@ -117,8 +126,8 @@ matches the error-correction marks, and it requires `textbooks:54195` (ULP lesso
 | стіл | unblocked | recorded decision СТІЛ¹ ↔ ULIF 179748 «(меблі)»; the stress of every shown form comes from that entry |
 | дзюрчати | blocked `required_stress_unresolved`, `attested_slot_stress_unresolved` | ULIF 60499 prints 12 forms (3rd person, past, verbal adverb); ВТС 45145 header «дзюрча́ти -чить, недок.» prints no person restriction, so 1st/2nd person and imperative stress have no source |
 | кава | blocked `required_stress_unresolved` | ULIF 91699 «ка́ва (напій)» prints singular rows only; VESUM 157965 has plural rows; ВТС 4779 I prints no number label |
-| жито | blocked `noun_number_restriction_unreviewed` | ВТС 3159 sense 3 «тільки мн. жита, -ів»: the plural exists, so no `—`; VESUM 116453 and ULIF 70921 have no plural rows to print |
-| він | blocked `required_stress_unresolved` | ULIF 43617 `parse_error`; the СУМ-20 mirror 26323 head prints only «його́ (з прийм. від ньо́го, у ньо́го …)», leaving йому, ньому without a stress source |
+| жито | blocked `noun_number_restriction_unreviewed` | ВТС 3159 sense 3 «тільки мн. жита, -ів»: the plural exists, so no `—`. VESUM 116453 and ULIF 70921 have no plural rows to print. ULIF prints the plural as a separate entry, 70859 жита́ «множинний іменник» «(поля з рослинами жита на них; самі рослини цих полів)». It fits sense 3 but needs a reviewed link to this card |
+| він | blocked `required_stress_unresolved` | ULIF 43617 `parse_error`. The СУМ-20 mirror 26323 header prints only «його́ (з прийм. від ньо́го, у ньо́го і т. ін.)». The article body stresses йому́ only inside the idiom «хай (неха́й) йому́ біс», which is not a form binding, so йому and ньому have no accepted stress source in this build |
 
 ## The two approval defects
 

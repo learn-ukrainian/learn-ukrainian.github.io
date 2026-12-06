@@ -158,7 +158,11 @@ class StressContext:
         if syllables(form) <= 1:
             return {"state": "none", "readings": []}
         binding_state = self.binding.get("state") or ""
-        if binding_state in ("unresolved:aspect_label_conflict", "unresolved:pos_label_conflict"):
+        if binding_state in (
+            "unresolved:aspect_label_conflict",
+            "unresolved:pos_label_conflict",
+            "unresolved:homonym_ulif_entry_missing",
+        ):
             # ULIF prints this spelling under another aspect or POS: no reading of it is evidence
             # for this lexeme, and a fallback reading must not hide the conflict.
             return {"state": binding_state, "readings": []}

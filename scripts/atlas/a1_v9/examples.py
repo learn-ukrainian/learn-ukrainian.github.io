@@ -39,9 +39,10 @@ MAX_WORDS = 10
 UKRAINIAN_REVIEWERS = {"gpt-6.2-sol": "openai", "gemini-4-neon-high": "google", "claude-opus-5-5": "anthropic"}
 # The owner's standing order: never take an example from an activity where the learner fixes
 # errors. Instructions appear in Ukrainian (school textbooks) and in English (ULP notes).
+# Case-insensitive: textbooks also print these marks in capitals («НЕПРАВИЛЬНИМ є твердження»).
 ERROR_CORRECTION = re.compile(
-    r"[Вв]иправ|[Пп]омилк|[Вв]ідредаг|[Рр]едагу|[Нн]еправильн|[Пп]еревір(?:те|)\s+(?:чи|себе)"
-    r"|\b(?:[Cc]orrect|[Mm]istake|[Ee]rror|[Ww]rong|[Ff]ix)",
+    r"виправ|помилк|відредаг|редагу|неправильн|перевір(?:те|)\s+(?:чи|себе)|\b(?:correct|mistake|error|wrong|fix)",
+    re.IGNORECASE,
 )
 ENGLISH_TASK = re.compile(
     r"(?im)^\s*(?:\d+[.)]\s*)?(?:translate|fill|choose|complete|answer|listen|repeat|read|write|match|put|make"
@@ -49,7 +50,7 @@ ENGLISH_TASK = re.compile(
 )
 GAP = re.compile(r"_{2,}|\.{3}|…|\(\s*\)|\[\s*\]|→|ЗРАЗОК|[Зз]разок|\b[Ee]xample\b|\S {5,}\S")
 NUMBERED = re.compile(r"(?m)^\s*\d+\s*[.)]\s")
-RULE = re.compile(r"§|[Пп]равило|[Зз]апам'ятай|[Зз]апам’ятай")
+RULE = re.compile(r"§|правило|запам['’]ятай", re.IGNORECASE)
 # The first word of a line or sentence, after any dash, quote, bullet or textbook icon.
 LINE_START = re.compile(r"(?:^|(?<=[.!?:])|\n)[^\w\n]*([А-ЯІЇЄҐа-яіїєґ'’]+)")
 DIALOGUE_LINE = re.compile(r"[ \t]*[—–-]")
@@ -219,11 +220,25 @@ def passage_ref(row: dict[str, Any], span: list[int]) -> dict[str, Any]:
     }
 
 
-def review_value(card_id: str, text: str, passage: dict[str, Any], sense: dict[str, Any]) -> str:
-    """The digest an independent review approves: example, passage, card and sense together."""
+def meaning_form_link(identity: dict[str, Any]) -> str:
+    """Digest of the card's meaning-to-forms decision: VESUM entries, ULIF binding, dictionary partition."""
+    dictionary = identity["dictionary"]
+    return digest(
+        {
+            "vesum_entry_ids": identity["vesum_entry_ids"],
+            "ulif": identity["ulif"],
+            "dictionary": {k: dictionary.get(k) for k in ("source", "id", "sha256", "partition")},
+        }
+    )
+
+
+def review_value(card_id: str, text: str, passage: dict[str, Any], sense: dict[str, Any], link: str) -> str:
+    """The digest an independent review approves: example, passage, card, sense and the meaning-to-forms
+    link together (design §6.A.3: an example depends on its sense and on the meaning-to-forms link)."""
     return digest(
         {
             "card_id": card_id,
+            "meaning_form_link_sha256": link,
             "text": text,
             "passage": passage,
             "sense_id": sense["sense_id"],
@@ -233,7 +248,12 @@ def review_value(card_id: str, text: str, passage: dict[str, Any], sense: dict[s
 
 
 def admit(
-    readers: Any, admission: dict[str, Any], card_id: str, senses: list[dict[str, Any]], forms: set[str]
+    readers: Any,
+    admission: dict[str, Any],
+    card_id: str,
+    senses: list[dict[str, Any]],
+    forms: set[str],
+    link: str,
 ) -> dict[str, Any]:
     """Check one recorded pick against the stores; `admitted` only when every gate holds."""
     text, passage = admission["text"], admission["passage"]
@@ -268,7 +288,7 @@ def admit(
         return pending(problem)
     if sense is None or not sense["definition"]:
         return pending("admission_sense_missing")
-    value = review_value(card_id, text, passage, sense)
+    value = review_value(card_id, text, passage, sense, link)
     review = admission.get("review") or {}
     contributor_family = UKRAINIAN_REVIEWERS.get(admission["contributor"]["model"], admission["contributor"]["family"])
     if review.get("id") and review.get("verdict") in ("REQUEST_CHANGES", "BLOCKED"):
@@ -288,6 +308,7 @@ def admit(
         "reason": None,
         "excluded_scope": [],
         "attribution": attribution(row),
+        "meaning_form_link_sha256": link,
         "value_sha256": value,
         "review": {
             k: review[k] for k in ("id", "reviewer_model", "verdict", "value_sha256", "pinned_head", "recorded_at")

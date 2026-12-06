@@ -11,7 +11,15 @@ from pathlib import Path
 from typing import Any
 
 from .compiler import PILOT, RECEIPT, RECORDS, SELECTION, load_json
-from .examples import ERROR_CORRECTION, UKRAINIAN_REVIEWERS, classify_passage, in_example_corpus, passage_row
+from .examples import (
+    ERROR_CORRECTION,
+    UKRAINIAN_REVIEWERS,
+    classify_passage,
+    in_example_corpus,
+    meaning_form_link,
+    passage_row,
+    review_value,
+)
 from .paradigm import blockers
 from .sources import Refusal, canonical, require, text_sha256
 
@@ -131,10 +139,23 @@ def check_admitted(record: dict[str, Any], example: dict[str, Any], readers: Any
     reviewer = UKRAINIAN_REVIEWERS.get(review["reviewer_model"])
     require(review["verdict"] == "APPROVE" and review["id"], f"example_without_review:{card}")
     require(reviewer is not None and reviewer != contributor, f"example_review_not_independent:{card}")
-    require(review["value_sha256"] == example["value_sha256"], f"example_review_value_mismatch:{card}")
+    require(review.get("pinned_head"), f"example_review_without_head:{card}")
     passage = example["passage"]
+    sense = next((s for s in record["senses"] if s["sense_id"] == example["sense_id"]), None)
+    require(sense is not None and sense["definition"], f"example_sense_missing:{card}")
+    assert sense is not None
+    # Recomputed here, never copied: the approval must bind this card's example, passage, sense and
+    # meaning-to-forms link as the record now states them.
+    value = review_value(card, example["text"], passage, sense, meaning_form_link(record["identity"]))
+    require(review["value_sha256"] == value == example["value_sha256"], f"example_review_value_mismatch:{card}")
+    require(passage["table"] == "textbooks", f"example_passage_table:{card}")
     row = passage_row(readers, passage["id"])
-    require(row is not None and text_sha256(row["text"]) == passage["chunk_sha256"], f"example_passage_changed:{card}")
+    require(
+        row is not None
+        and text_sha256(row["text"]) == passage["chunk_sha256"]
+        and row["chunk_id"] == passage["chunk_id"],
+        f"example_passage_changed:{card}",
+    )
     assert row is not None
     start, end = passage["span"]
     require(row["text"][start:end] == example["text"], f"example_not_verbatim:{card}")
@@ -142,7 +163,6 @@ def check_admitted(record: dict[str, Any], example: dict[str, Any], readers: Any
     # The owner's order: never an example from an activity where the learner fixes errors.
     require(not ERROR_CORRECTION.search(row["text"]), f"example_from_error_correction:{card}")
     require(not classify_passage(readers, row["text"]), f"example_in_excluded_scope:{card}")
-    require(example["sense_id"] in {s["sense_id"] for s in record["senses"]}, f"example_sense_missing:{card}")
 
 
 def example_audit(records: list[dict[str, Any]], readers: Any) -> dict[str, Any]:

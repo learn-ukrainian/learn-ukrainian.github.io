@@ -195,6 +195,7 @@ def test_example_from_error_correction_chunk_is_never_admitted():
     """
     sentence = "Я мелю каву."
     sense = {"sense_id": "s3", "definition": "Тонізуючий напій, який отримують із зерен кави."}
+    link = "1" * 64
 
     def pick(chunk: str) -> dict:
         start = chunk.index(sentence)
@@ -206,7 +207,7 @@ def test_example_from_error_correction_chunk_is_never_admitted():
             "chunk_sha256": examples.text_sha256(chunk),
             "span": [start, start + len(sentence)],
         }
-        value = examples.review_value("wc_py0epqn7swtw", sentence, passage, sense)
+        value = examples.review_value("wc_py0epqn7swtw", sentence, passage, sense, link)
         return {
             "text": sentence,
             "passage": passage,
@@ -223,9 +224,9 @@ def test_example_from_error_correction_chunk_is_never_admitted():
         }
 
     clean = "Ранок.\n\nЯ мелю каву.\n"
-    admitted = examples.admit(_Chunks(clean), pick(clean), "wc_py0epqn7swtw", [sense], {"каву"})
+    admitted = examples.admit(_Chunks(clean), pick(clean), "wc_py0epqn7swtw", [sense], {"каву"}, link)
     assert admitted["state"] == "admitted"
     exercise = "Виправте помилки в реченнях:\n\nЯ мелю каву.\n"
-    refused = examples.admit(_Chunks(exercise), pick(exercise), "wc_py0epqn7swtw", [sense], {"каву"})
+    refused = examples.admit(_Chunks(exercise), pick(exercise), "wc_py0epqn7swtw", [sense], {"каву"}, link)
     assert refused["state"] == "pending_admission"
     assert "error_correction" in refused["excluded_scope"]

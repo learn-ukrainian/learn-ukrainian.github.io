@@ -243,22 +243,38 @@
               "sense_gloss": "(напій)"
             }
           ]
-        }
-      ],
-      "dispositions": [
-        {
-          "source": "slovnyk_me_entries:4779 II",
-          "printed": "II -и, ж., діал. Галка.",
-          "disposition": "not_compiled:animate_homonym_without_vesum_entry",
-          "reason": "ULIF 91700 «(галка)» is істота; the only clean VESUM entry 157965 is inanimate"
         },
         {
-          "source": "slovnyk_me_entries:4779 III",
-          "printed": "III -и, ж. Полінезійський п'янкий напій",
-          "disposition": "not_compiled:no_ulif_entry",
-          "reason": "no ULIF entry carries this sense (91701 is «(вовк)»)"
+          "card_id": "wc_cryrgwfaa7ba",
+          "homonym_key": "2",
+          "a1_view": false,
+          "dictionary": {
+            "table": "slovnyk_me_entries",
+            "id": 4779,
+            "sha256": "0081685b129cd3b4a112c764eb74f0f6bdb32edff082b73eee41677b3e78a092",
+            "partition": "II"
+          },
+          "ulif": [
+            {
+              "ulif_entry_id": 91700,
+              "sense_gloss": "(галка)"
+            }
+          ]
+        },
+        {
+          "card_id": "wc_xw6fmh87chcc",
+          "homonym_key": "3",
+          "a1_view": false,
+          "dictionary": {
+            "table": "slovnyk_me_entries",
+            "id": 4779,
+            "sha256": "0081685b129cd3b4a112c764eb74f0f6bdb32edff082b73eee41677b3e78a092",
+            "partition": "III"
+          },
+          "ulif": []
         }
-      ]
+      ],
+      "dispositions": []
     }
   }
 }

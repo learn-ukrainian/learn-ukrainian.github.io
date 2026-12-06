@@ -90,6 +90,12 @@ PREP_CASES = {"род": "родовим", "дав": "давальним", "зн�
 PREP_GOV = re.compile(r"з (род|дав|знах|оруд|місц)\. в\.")
 SG_ONLY = re.compile(r"(?:тільки|лише) одн\.")
 PL_ONLY = re.compile(r"(?:тільки|лише) мн\.")
+# Usage labels of the СУМ-20 and ВТС abbreviation lists that a header may print for the whole homonym
+# («КОСА́⁴, и́, ж., діал.»); each is copied verbatim with its locator and shown with the senses.
+HEADER_LABEL = re.compile(
+    r"(?<![\w-])(?:діал|заст|розм|рідко|книжн|спец|ірон|зневажл|жарт|поет|фольк|уроч|вульг|лайл|арх|іст|офіц"
+    r"|канц|фам|пестл|згруб|евф|церк|жарг|прост|бот|зоол|анат|мед|хім|фіз|грам|муз|військ|юр|техн|мор|спорт)\."
+)
 ATTRIBUTION = re.compile(r"\(([А-ЯІЇЄҐ][^()]{0,70})\)(?=\s*(?:;|\.|//|$))")
 WORD = re.compile(r"[А-Яа-яЄєІіЇїҐґ'ʼ’]+")
 
@@ -310,6 +316,10 @@ def senses(source: dict[str, Any], part: dict[str, Any]) -> dict[str, Any]:
         "government": government(text, h_start, h_end, locator_of),
         "singular_only": [
             locator_of(h_start + m.start(), h_start + m.end()) for m in SG_ONLY.finditer(text[h_start:h_end])
+        ],
+        "labels": [
+            {"label": m.group(0), "locator": locator_of(h_start + m.start(), h_start + m.end())}
+            for m in HEADER_LABEL.finditer(text[h_start:h_end])
         ],
     }
     out = []
