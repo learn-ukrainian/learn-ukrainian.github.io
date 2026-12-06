@@ -1,0 +1,43 @@
+{
+  "schema": "a1-v9-pilot.v1",
+  "selection": "registry/atlas/a1/selection.json",
+  "word_ids": [
+    "W-113",
+    "W-087",
+    "W-089",
+    "W-137",
+    "W-165",
+    "W-149",
+    "W-282",
+    "W-264",
+    "W-135",
+    "W-263",
+    "W-204",
+    "W-084",
+    "W-225",
+    "W-151",
+    "W-116",
+    "W-111",
+    "W-143",
+    "W-202",
+    "W-075",
+    "W-126",
+    "W-010",
+    "W-003",
+    "W-167",
+    "W-283",
+    "W-236",
+    "W-044",
+    "W-055",
+    "W-061",
+    "W-273"
+  ],
+  "note": "Design v9 owner preview: 29 frozen A1 selections across all ten parts of speech, 10 verbs including прилетіти.",
+  "homonym_decisions": {
+    "W-264": {
+      "ulif_entry_id": 66678,
+      "sense_gloss": "(складати подяку)",
+      "decided_by": "claude-cto order 2026-12-05T22:46Z: the A1 card sense is ULIF homonym 1"
+    }
+  }
+}

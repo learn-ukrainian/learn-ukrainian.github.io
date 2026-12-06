@@ -108,7 +108,7 @@ FRESH_CONSTRAINTS_META: dict = {
         "plan_option_sources",
     ],
     "properties": {
-        "version": {"const": 2},
+        "version": {"const": 3},
         "blank_marker": {"type": "string", "minLength": 1},
         "record_pattern": {"const": "^W-[0-9]*[1-9][0-9]*$"},
         "answer_tags_min_length": {"const": 1},
@@ -422,8 +422,15 @@ def _activity_fresh_constraint_errors(
                 # Malformed strings/objects still fail activity_items_per_type.
                 continue
             if level == "a1" and "options_from" in item:
-                declared_kind = rule.get("record_option_sources", {}).get(item["options_from"])
-                if declared_kind is None or item["kind"] != declared_kind:
+                declared_kinds = rule.get("record_option_sources", {}).get(item["options_from"])
+                admitted_kinds = (
+                    {declared_kinds}
+                    if isinstance(declared_kinds, str)
+                    else set(declared_kinds)
+                    if isinstance(declared_kinds, list)
+                    else set()
+                )
+                if item["kind"] not in admitted_kinds:
                     errors.append(DraftError(
                         "activity_fresh_constraints",
                         item_path + "/options_from",

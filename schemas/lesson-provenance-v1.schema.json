@@ -150,8 +150,7 @@
                 "video",
                 "resource",
                 "image",
-                "inventory_letter",
-                "teach_content"
+                "inventory_letter"
               ]
             },
             {
@@ -236,8 +235,7 @@
                   "video",
                   "resource",
                   "image",
-                  "inventory_letter",
-                  "teach_content"
+                  "inventory_letter"
                 ]
               }
             }

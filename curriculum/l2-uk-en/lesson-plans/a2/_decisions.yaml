@@ -128,7 +128,7 @@ sources:
   accepted_evidence:
     doc: docs/epics/fresh-build-plan-schema.md
     line: '## 7. Design decisions (operator accepted the driver''s recommendations, 2026-09-21)'
-  doc_sha256: fa536017e4830fecef5cfb3b5fb5db445ea6f266557e0d262732df1e8056e800
+  doc_sha256: 4aafdfeac37ed512cb47968bfa29cc7792520829d5b8ed78bd9372316d6b018b
   section_sha256: 5b306454965ee1efc321d932bbd8b009eb7ada6582a7a09bb2afd20c652a6646
   text: |
     ## 7. Design decisions (operator accepted the driver's recommendations, 2026-09-21)
@@ -161,7 +161,7 @@ sources:
   accepted_evidence:
     doc: docs/epics/fresh-build-writer-contract.md
     line: '## Decisions of the operator, 2026-09-21 (unchanged in r3)'
-  doc_sha256: fac9189cf21dc43d716950fd7f6caddf34ff159c748c93de95c2dcd1cf1321d5
+  doc_sha256: 57f049a203fdea9e89a67fb6843fa2eeeee9f1db6cff4a33a3ff8e9b21decc04
   section_sha256: 285057bde594a5026ec9901179aa5df53c902268668b80e5945489336187a2b4
   text: |+
     ## Decisions of the operator, 2026-09-21 (unchanged in r3)

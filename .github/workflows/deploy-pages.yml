@@ -361,12 +361,24 @@ jobs:
 
       # #5274: fail-closed size gate (replaces advisory 70% warn-only). Runs after
       # build (+ optional atlas vendoring), before upload-pages-artifact — unknown
-      # profile or ≥80% of 1 GiB fails.
+      # profile or ≥90% of 1 GB (900,000,000 bytes) fails.
       - name: Check published-site size (fail-closed)
+        id: site-size
         working-directory: .
         env:
           DEPLOY_PROFILE: github-pages
-        run: .venv/bin/python scripts/deploy/check_site_size.py site/dist
+          SITE_SIZE_SUMMARY_PATH: ${{ runner.temp }}/site-size-summary.json
+        run: .venv/bin/python scripts/deploy/check_site_size.py site/dist --summary-json "$SITE_SIZE_SUMMARY_PATH"
+
+      - name: Upload site size summary
+        if: ${{ !cancelled() && (steps.site-size.outcome == 'success' || steps.site-size.outcome == 'failure') }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site-size-summary
+          path: ${{ runner.temp }}/site-size-summary.json
+          overwrite: true
+          if-no-files-found: error
+          retention-days: 30
 
       # #11194: the pinned upload action drops every dot-named path unless
       # include-hidden-files is true, which silently removed the .well-known
