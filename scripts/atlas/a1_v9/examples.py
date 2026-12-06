@@ -274,7 +274,8 @@ def admit(
     if review.get("id") and review.get("verdict") in ("REQUEST_CHANGES", "BLOCKED"):
         # A recorded rejection keeps the pick in the audit with the reviewer's finding.
         return {**pending("admission_review_rejected"), "finding": review.get("finding")}
-    if not review.get("id") or review.get("verdict") != "APPROVE":
+    if not review.get("id") or review.get("verdict") != "APPROVE" or not review.get("pinned_head"):
+        # An approval counts only with its task id and the exact head the reviewer saw.
         return pending("admission_review_missing")
     if UKRAINIAN_REVIEWERS.get(review.get("reviewer_model", "")) in (None, contributor_family):
         return pending("admission_review_not_independent")

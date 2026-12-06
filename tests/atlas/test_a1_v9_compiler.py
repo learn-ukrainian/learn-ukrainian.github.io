@@ -217,6 +217,7 @@ def test_example_from_error_correction_chunk_is_never_admitted():
                 "reviewer_model": "gpt-6.2-sol",
                 "verdict": "APPROVE",
                 "value_sha256": value,
+                "pinned_head": "0" * 40,
                 "recorded_at": "2026-12-06T00:00:00Z",
             },
         }
