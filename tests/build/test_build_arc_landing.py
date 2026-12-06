@@ -42,16 +42,18 @@ def _write_yaml(path: Path, data: dict) -> None:
     path.write_text(yaml.safe_dump(data, allow_unicode=True), encoding="utf-8")
 
 
-def _plan(root: gen.Roots, slug: str, lessons: int, title: str = "Назва модуля") -> None:
-    _write_yaml(
-        root.plans / f"{slug}.yaml",
-        {
-            "plan_schema": 2,
-            "slug": slug,
-            "title": title,
-            "lessons": [{"n": n, "title": f"Урок {n}"} for n in range(1, lessons + 1)],
-        },
-    )
+def _plan(
+    root: gen.Roots, slug: str, lessons: int, title: str = "Назва модуля", *, overview_en: str | None = None
+) -> None:
+    payload: dict = {
+        "plan_schema": 2,
+        "slug": slug,
+        "title": title,
+        "lessons": [{"n": n, "title": f"Урок {n}"} for n in range(1, lessons + 1)],
+    }
+    if overview_en is not None:
+        payload["overview_en"] = overview_en
+    _write_yaml(root.plans / f"{slug}.yaml", payload)
 
 
 def _scope(root: gen.Roots, slug: str) -> None:
@@ -241,18 +243,22 @@ def test_malformed_state_file_fails_loudly(root: gen.Roots) -> None:
 
 
 def test_plan_supplies_title_lessons_and_scope(root: gen.Roots) -> None:
-    _plan(root, "alpha", 3, title="Звуки і привіт")
+    overview = "This module teaches the first letters and sounds so learners can read simple Ukrainian words."
+    _plan(root, "alpha", 3, title="Звуки і привіт", overview_en=overview)
     _scope(root, "alpha")
     files = _generated(root, _arc("alpha", "beta"))
     alpha, beta = json.loads(files[root.data_json])["positions"]
 
     assert alpha["title_uk"] == "Звуки і привіт"
+    assert alpha["overview_en"] == overview
     assert alpha["lessons"] == 3
     assert alpha["lesson_numbers"] == [1, 2, 3]
     assert alpha["lesson_titles"] == ["Урок 1", "Урок 2", "Урок 3"]
     assert alpha["scope"] == {"letters": 13, "grammar_points": 2, "core_lemmas": 30}
     assert 'title: "Звуки і привіт · Title of alpha"' in files[root.docs / "alpha" / "index.mdx"]
-    assert (beta["title_uk"], beta["lessons"], beta["scope"], beta["lesson_titles"]) == (None, None, None, [])
+    assert (beta["title_uk"], beta["overview_en"], beta["lessons"], beta["scope"], beta["lesson_titles"]) == (
+        None, None, None, None, []
+    )
     assert beta["lesson_numbers"] == []
     assert 'title: "Title of beta"' in files[root.docs / "beta" / "index.mdx"]
 

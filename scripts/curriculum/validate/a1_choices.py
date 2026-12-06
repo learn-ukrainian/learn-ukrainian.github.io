@@ -304,6 +304,8 @@ def check_choice_plans(
     plan_words, plan_letters, plan_grammar = _plan_inventory_taught(plan)
 
     for lesson in plan["lessons"]:
+        if lesson["kind"] == "about":
+            continue
         n = lesson["n"]
         steps = lesson.get("steps") or []
         step_words: list[set[str]] = []

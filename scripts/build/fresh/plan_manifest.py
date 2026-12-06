@@ -176,16 +176,17 @@ def sha256_bytes(data: bytes) -> str:
 _CODE_ROOTS = ("schemas", "scripts")
 _PLAN_SCHEMA_REL = "schemas/module-plan-v2.schema.json"
 _PRE_REV2_PLAN_SCHEMA_SHA = "112982f5ff3a7477596a52dce0003e3c7cf9579c98a41eca068a31f6087776e2"
-# Receipt-proven A1 promotions from before revision 3 can retain these exact
-# pre-revision pins. Both ends are pinned so a later input change still makes a
-# review stale.
+# Receipt-proven A1 promotions from before revision 3 (#13718) or before the
+# about-lesson / overview_en plan revision can retain these exact pre-revision
+# pins. Both ends are pinned so a later input change still makes a review stale.
 _A1_CHOICE_REVISION_PINS: dict[str, tuple[frozenset[str], str]] = {
     _PLAN_SCHEMA_REL: (
         frozenset({
             _PRE_REV2_PLAN_SCHEMA_SHA,
             "c6fe7a400a722b8e0d2b2377bf6c7d230ed9605b78088bcc9e472dc0f014cfca",
+            "a4cbe798ab4cf56ae56edd4530cf2c369c69ded77fe62687062629c6b5f8d8ad",
         }),
-        "a4cbe798ab4cf56ae56edd4530cf2c369c69ded77fe62687062629c6b5f8d8ad",
+        "d7da5509299b2985477a7443ffa801888e2b06010369651b25e724d0ec94e2c5",
     ),
     "scripts/curriculum/validate/placement_table.yaml": (
         frozenset({
@@ -198,8 +199,9 @@ _A1_CHOICE_REVISION_PINS: dict[str, tuple[frozenset[str], str]] = {
         frozenset({
             "618cd9691f054944a128b21a18cdd259f718439366eb6372a67821bed3a111fc",
             "fc9fe088811ce431e27244876f20ec3dfd8d61e9affa18c6d0544b5911147456",
+            "95fdd334462beb9e647322327db9cc94f0c13b5a567ddbc6575cf8c2155b6820",
         }),
-        "95fdd334462beb9e647322327db9cc94f0c13b5a567ddbc6575cf8c2155b6820",
+        "f16ae049e3ad914b817c3713cbc87b05d43b38486762b90359cf6dfc96d762db",
     ),
     "schemas/fresh-activity-constraints-v1.json": (
         frozenset({

@@ -469,7 +469,12 @@ def render_lesson_prompt(
         card_path, card_content, card_sha256 = style_card_info(level)
         card_name = card_path.name
 
-    shapes = get_activity_item_shapes(level, schemas_dir)
+    pe = dict(plan_entry)
+    if "lesson" not in pe:
+        pe["lesson"] = {"module": f"{level}/{slug}", "n": lesson_n}
+    is_about = pe.get("kind") == "about"
+
+    shapes = {} if is_about else get_activity_item_shapes(level, schemas_dir)
 
     l_state = _state_dict(learner_state)
     l_state["allowed_ids_count"] = (
@@ -481,13 +486,16 @@ def render_lesson_prompt(
     imm_dict = immersion.to_dict() if isinstance(immersion, ImmersionPayload) else dict(immersion)
     imm_dict.pop("module_structural", None)
     imm_dict["structural_targets"] = {}
-
-    pe = dict(plan_entry)
-    if "lesson" not in pe:
-        pe["lesson"] = {"module": f"{level}/{slug}", "n": lesson_n}
+    if is_about and isinstance(imm_dict.get("permitted_languages"), dict):
+        imm_dict["permitted_languages"] = {
+            role: langs
+            for role, langs in imm_dict["permitted_languages"].items()
+            if role not in {"activity_instruction", "activity_item"}
+        }
 
     rendered = template.render(
         plan_entry=pe,
+        is_about=is_about,
         level=level,
         slug=slug,
         cited_records=cited_record_views(cited_records),
@@ -544,7 +552,12 @@ def render_recap_prompt(
         card_path, card_content, card_sha256 = style_card_info(level)
         card_name = card_path.name
 
-    shapes = get_activity_item_shapes(level, schemas_dir)
+    pe = dict(plan_entry)
+    if "lesson" not in pe:
+        pe["lesson"] = {"module": f"{level}/{slug}", "n": lesson_n}
+    is_about = pe.get("kind") == "about"
+
+    shapes = {} if is_about else get_activity_item_shapes(level, schemas_dir)
 
     l_state = _state_dict(learner_state)
     l_state["allowed_ids_count"] = (
@@ -556,13 +569,16 @@ def render_recap_prompt(
     imm_dict = immersion.to_dict() if isinstance(immersion, ImmersionPayload) else dict(immersion)
     imm_dict.pop("module_structural", None)
     imm_dict["structural_targets"] = {}
-
-    pe = dict(plan_entry)
-    if "lesson" not in pe:
-        pe["lesson"] = {"module": f"{level}/{slug}", "n": lesson_n}
+    if is_about and isinstance(imm_dict.get("permitted_languages"), dict):
+        imm_dict["permitted_languages"] = {
+            role: langs
+            for role, langs in imm_dict["permitted_languages"].items()
+            if role not in {"activity_instruction", "activity_item"}
+        }
 
     rendered = template.render(
         plan_entry=pe,
+        is_about=is_about,
         level=level,
         slug=slug,
         built_lessons=built_lessons,
@@ -699,6 +715,14 @@ def check_rendered_prompt(
                 errors.append(
                     f"unauthorized_lesson_number: lesson number {lnum} appears in prompt but does not belong to this lesson or allowed recap lessons"
                 )
+
+    # 4b. An `about` lesson prompt must not carry an activity section or ask for activities.
+    if plan_entry.get("kind") == "about" and (
+        "### Activities" in rendered_prompt or "Activity Item Shapes" in rendered_prompt
+    ):
+        errors.append(
+            "about_lesson_prompt_has_activities: about lesson prompt must not contain an activity section or item shapes"
+        )
 
     # 5. The style card hash exists and matches
     if not style_card_path.is_file():

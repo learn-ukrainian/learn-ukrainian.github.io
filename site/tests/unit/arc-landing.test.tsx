@@ -193,6 +193,26 @@ describe('ArcModule', () => {
     expect(screen.getByText('30 core words')).toBeTruthy();
     expect(screen.getByText('30 базових слів')).toBeTruthy();
   });
+
+  it('renders overview_en as module introduction with lang="uk" Cyrillic spans when present and omits it when absent (defect class: arc_module_overview_en_omitted)', () => {
+    const overview =
+      "Learn the letters А, О, М and the greeting Добрий день.\n\nRead stress in рука\u0301 and apostrophe words like сім'я.";
+    const { container, rerender } = render(
+      <ArcModule level="a1" position={position({ overview_en: overview })} />,
+    );
+    const section = container.querySelector('[data-arc-overview]');
+    expect(section).toBeTruthy();
+    expect(section?.getAttribute('lang')).toBe('en');
+    const paragraphs = section?.querySelectorAll('p') ?? [];
+    expect(paragraphs).toHaveLength(2);
+    expect(paragraphs[0]?.textContent).toBe('Learn the letters А, О, М and the greeting Добрий день.');
+    expect(paragraphs[1]?.textContent).toBe("Read stress in рука\u0301 and apostrophe words like сім'я.");
+    const ukSpans = Array.from(section?.querySelectorAll('span[lang="uk"]') ?? []).map((el) => el.textContent);
+    expect(ukSpans).toEqual(['А', 'О', 'М', 'Добрий день', 'рука\u0301', "сім'я"]);
+
+    rerender(<ArcModule level="a1" position={position({ overview_en: null })} />);
+    expect(container.querySelector('[data-arc-overview]')).toBeNull();
+  });
 });
 
 describe('lesson links', () => {
