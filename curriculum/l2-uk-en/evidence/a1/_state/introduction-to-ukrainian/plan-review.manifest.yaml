@@ -13,7 +13,7 @@ inputs:
     sha256: 3ccd6ec975c67d0d44f2d0cc7900177567c27df0e3f4a9648fa6164a53471974
   plan:
     path: curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml
-    sha256: cc4805e626c013aebc48cccecdbd1fbe1cb6e59ecc5d71008050c08c0bde7a3c
+    sha256: f3102a64923896a0cfadddbe4e09ba66ac0845b2a6703332392e1f8bf870df72
   requirements:
     path: docs/epics/fresh-build-requirements.md
     sha256: 60370d0868c801d75352a1575eaa1e0f6270f93f59f2003cf3d3865833583b7e
