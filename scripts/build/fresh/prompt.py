@@ -89,6 +89,8 @@ LEARNER_STATE_TEMPLATE = "_learner-state.md.j2"
 
 CITED_RECORDS_BEGIN = "<!-- BEGIN CITED_RECORDS -->"
 CITED_RECORDS_END = "<!-- END CITED_RECORDS -->"
+_CITED_RECORD_HEADING_RE = re.compile(r"^#{1,6}\s+Record\b")
+_FENCE_OPEN_RE = re.compile(r"^(`{3,})[^`]*$")
 
 EVIDENCE_PACK_SCHEMA = REPO_ROOT / "schemas" / "evidence-pack-v1.schema.json"
 
@@ -584,6 +586,48 @@ def render_recap_prompt(
     return rendered + ("\n" + candidates if candidates else "")
 
 
+def _expected_item_kinds_lines(plan_entry: dict[str, Any]) -> set[str]:
+    """Exact binding item_kinds lines rendered by the lesson prompt template."""
+    return {
+        f"  - Binding item order and records: {_literal_json(act['item_kinds'])}."
+        for act in plan_entry.get("activities") or []
+        if isinstance(act, dict) and "item_kinds" in act
+    }
+
+
+def _scan_cited_block_headings(cited_block: str, plan_citations: set[str]) -> set[str]:
+    """Collect record ids from cited-block headings and lines outside a cited record's body.
+
+    Ids inside a cited record's own fields (such as a video's models.words, an image's depicts,
+    or a text record's supports cross-reference) are admitted; every rendered record heading must
+    still be cited in the plan entry.
+    """
+    found: set[str] = set()
+    fence_len = 0
+    in_cited_record = False
+    for line in cited_block.splitlines():
+        stripped = line.strip()
+        if fence_len:
+            if re.fullmatch(r"`{" + str(fence_len) + r",}", stripped):
+                fence_len = 0
+            elif not in_cited_record:
+                found.update(RECORD_ID_RE.findall(line))
+            continue
+        fence_match = _FENCE_OPEN_RE.match(stripped)
+        if fence_match:
+            fence_len = len(fence_match.group(1))
+            if not in_cited_record:
+                found.update(RECORD_ID_RE.findall(line))
+            continue
+        if _CITED_RECORD_HEADING_RE.match(line):
+            heading_ids = RECORD_ID_RE.findall(line)
+            found.update(heading_ids)
+            in_cited_record = bool(heading_ids) and all(hid in plan_citations for hid in heading_ids)
+        elif not in_cited_record:
+            found.update(RECORD_ID_RE.findall(line))
+    return found
+
+
 def check_rendered_prompt(
     rendered_prompt: str,
     plan_entry: dict[str, Any],
@@ -658,7 +702,24 @@ def check_rendered_prompt(
                     errors.append(_block_difference(expected, block))
 
     plan_citations = extract_plan_citations(plan_entry)
-    found_ids = set(RECORD_ID_RE.findall(prompt_for_id_scan))
+    prompt_outside_cited = prompt_for_id_scan
+    cited_block: str | None = None
+    if (
+        prompt_for_id_scan.count(CITED_RECORDS_BEGIN) != 1
+        or prompt_for_id_scan.count(CITED_RECORDS_END) != 1
+        or prompt_for_id_scan.index(CITED_RECORDS_BEGIN) > prompt_for_id_scan.index(CITED_RECORDS_END)
+    ):
+        errors.append("missing_cited_records_marker: cited-records block delimiters missing from prompt")
+    else:
+        before, rest = prompt_for_id_scan.split(CITED_RECORDS_BEGIN, 1)
+        cited_block, after = rest.split(CITED_RECORDS_END, 1)
+        prompt_outside_cited = before + "\n" + after
+
+    expected_item_kinds = _expected_item_kinds_lines(plan_entry)
+    outside_lines = [line for line in prompt_outside_cited.splitlines() if line not in expected_item_kinds]
+    found_ids = set(RECORD_ID_RE.findall("\n".join(outside_lines)))
+    if cited_block is not None:
+        found_ids.update(_scan_cited_block_headings(cited_block, plan_citations))
     for fid in sorted(found_ids):
         if fid not in plan_citations:
             errors.append(f"uncited_record_id: record {fid!r} appears in prompt but is not cited in the plan entry")
@@ -686,12 +747,7 @@ def check_rendered_prompt(
     # Check for unauthorized lesson numbers across the prompt, except the ones the plan entry states, and excluding
     # the schema exemplar and the cited records, whose source prose - a `supports` line, a video's `use`, quoted
     # lesson notes - names lessons of the source, not of this curriculum (#9185)
-    prompt_for_lesson_scan = prompt_for_id_scan
-    if CITED_RECORDS_BEGIN not in prompt_for_id_scan or CITED_RECORDS_END not in prompt_for_id_scan:
-        errors.append("missing_cited_records_marker: cited-records block delimiters missing from prompt")
-    else:
-        before, rest = prompt_for_id_scan.split(CITED_RECORDS_BEGIN, 1)
-        prompt_for_lesson_scan = before + "\n" + rest.split(CITED_RECORDS_END, 1)[1]
+    prompt_for_lesson_scan = prompt_outside_cited
     for lpat in LESSON_NUMBER_RES:
         for m in lpat.finditer(prompt_for_lesson_scan):
             lnum = int(m.group(1))
