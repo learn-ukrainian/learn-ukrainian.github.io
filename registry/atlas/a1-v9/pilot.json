@@ -30,7 +30,9 @@
     "W-044",
     "W-055",
     "W-061",
-    "W-273"
+    "W-273",
+    "W-097",
+    "W-182"
   ],
   "note": "Design v9 owner preview: 29 frozen A1 selections across all ten parts of speech, 10 verbs including прилетіти.",
   "homonym_decisions": {
@@ -38,6 +40,241 @@
       "ulif_entry_id": 66678,
       "sense_gloss": "(складати подяку)",
       "decided_by": "claude-cto order 2026-12-05T22:46Z: the A1 card sense is ULIF homonym 1"
+    }
+  },
+  "homonym_cards": {
+    "W-097": {
+      "decided_by": "claude-opus-5-5 (wc-v9-next), 2026-12-06: one card per dictionary homonym; each card binds its printed homonym label and the ULIF entries whose sense gloss it covers",
+      "cards": [
+        {
+          "card_id": "wc_43c2p3mmv5jh",
+          "homonym_key": "1",
+          "a1_view": true,
+          "dictionary": {
+            "table": "sum20_mirror_articles",
+            "id": 44988,
+            "sha256": "77f29882bf7a295065132df70146d4732df1be45d3b6c88e10841cd14b8235d8",
+            "partition": "КОСА́¹"
+          },
+          "ulif": [
+            {
+              "ulif_entry_id": 102615,
+              "sense_gloss": "(волосся)"
+            }
+          ]
+        },
+        {
+          "card_id": "wc_3mzbk45116kv",
+          "homonym_key": "2",
+          "a1_view": false,
+          "dictionary": {
+            "table": "sum20_mirror_articles",
+            "id": 44988,
+            "sha256": "77f29882bf7a295065132df70146d4732df1be45d3b6c88e10841cd14b8235d8",
+            "partition": "КОСА́²"
+          },
+          "ulif": [
+            {
+              "ulif_entry_id": 102616,
+              "sense_gloss": "(про знаряддя)"
+            }
+          ]
+        },
+        {
+          "card_id": "wc_nspr9nyvexwy",
+          "homonym_key": "3",
+          "a1_view": false,
+          "dictionary": {
+            "table": "sum20_mirror_articles",
+            "id": 44988,
+            "sha256": "77f29882bf7a295065132df70146d4732df1be45d3b6c88e10841cd14b8235d8",
+            "partition": "КОСА́³"
+          },
+          "ulif": [
+            {
+              "ulif_entry_id": 102617,
+              "sense_gloss": "(вузька смуга суходолу)"
+            }
+          ]
+        },
+        {
+          "card_id": "wc_yww9ppr7a3sz",
+          "homonym_key": "4",
+          "a1_view": false,
+          "dictionary": {
+            "table": "sum20_mirror_articles",
+            "id": 44988,
+            "sha256": "77f29882bf7a295065132df70146d4732df1be45d3b6c88e10841cd14b8235d8",
+            "partition": "КОСА́⁴"
+          },
+          "ulif": [
+            {
+              "ulif_entry_id": 102618,
+              "sense_gloss": "(селезінка)"
+            }
+          ]
+        }
+      ],
+      "dispositions": [
+        {
+          "source": "sum20_mirror_articles:44988 @3139",
+          "printed": "КО́СА, невідм., ч.",
+          "disposition": "held:unnumbered_dict_entry",
+          "reason": "unnumbered indeclinable head (ethnonym) after КОСА́⁴; VESUM 176043 is declinable"
+        },
+        {
+          "source": "ulif_dictua_entries:102614",
+          "printed": "ко́са, іменник чоловічого або жіночого роду, істота",
+          "disposition": "held:unanchored_ulif_entry",
+          "reason": "no sense gloss; no numbered dictionary homonym prints ко́са"
+        },
+        {
+          "source": "ulif_dictua_entries:102612",
+          "printed": "Коса́ (населений пункт в Україні)",
+          "disposition": "excluded_prop"
+        },
+        {
+          "source": "ulif_dictua_entries:102613",
+          "printed": "Коса́ (річка в Росії)",
+          "disposition": "excluded_prop"
+        }
+      ]
+    },
+    "W-182": {
+      "decided_by": "claude-opus-5-5 (wc-v9-next), 2026-12-06: one card per dictionary homonym; each card binds its printed homonym label and the ULIF entries whose sense gloss it covers",
+      "cards": [
+        {
+          "card_id": "wc_3m6s84r53cvh",
+          "homonym_key": "2",
+          "a1_view": true,
+          "dictionary": {
+            "table": "slovnyk_me_entries",
+            "id": 190156,
+            "sha256": "c552fd265d39e51d90049cf3304d69ea50aa759bd9b0d843f615cdf7c9fbe174",
+            "partition": "II"
+          },
+          "ulif": [
+            {
+              "ulif_entry_id": 83553,
+              "sense_gloss": "(засіб спілкування; галузь; співвідношення; скріплення)"
+            },
+            {
+              "ulif_entry_id": 83554,
+              "sense_gloss": "(відносини, стосунки; звязаний стан - у хімії)"
+            }
+          ]
+        },
+        {
+          "card_id": "wc_2f501a7evdjk",
+          "homonym_key": "1",
+          "a1_view": false,
+          "dictionary": {
+            "table": "slovnyk_me_entries",
+            "id": 190156,
+            "sha256": "c552fd265d39e51d90049cf3304d69ea50aa759bd9b0d843f615cdf7c9fbe174",
+            "partition": "I"
+          },
+          "ulif": [
+            {
+              "ulif_entry_id": 83552,
+              "sense_gloss": "(в'язок)"
+            }
+          ]
+        }
+      ],
+      "dispositions": []
+    },
+    "W-225": {
+      "decided_by": "claude-opus-5-5 (wc-v9-next), 2026-12-06: one card per dictionary homonym; each card binds its printed homonym label and the ULIF entries whose sense gloss it covers",
+      "cards": [
+        {
+          "card_id": "wc_veegp1dr41hd",
+          "homonym_key": "1",
+          "a1_view": true,
+          "dictionary": {
+            "table": "sum20_mirror_articles",
+            "id": 134865,
+            "sha256": "015807f15bc16fe632d88943d21e16e2bb1c8fbf27954656ce4bc50bd276c2fe",
+            "partition": "СТІЛ¹"
+          },
+          "ulif": [
+            {
+              "ulif_entry_id": 179748,
+              "sense_gloss": "(меблі)"
+            }
+          ]
+        },
+        {
+          "card_id": "wc_3vj8bx80cb2m",
+          "homonym_key": "2",
+          "a1_view": false,
+          "dictionary": {
+            "table": "sum20_mirror_articles",
+            "id": 134865,
+            "sha256": "015807f15bc16fe632d88943d21e16e2bb1c8fbf27954656ce4bc50bd276c2fe",
+            "partition": "СТІЛ²"
+          },
+          "ulif": [
+            {
+              "ulif_entry_id": 226339,
+              "sense_gloss": "(престол)"
+            }
+          ]
+        }
+      ],
+      "dispositions": []
+    },
+    "W-151": {
+      "decided_by": "claude-opus-5-5 (wc-v9-next), 2026-12-06: one card per dictionary homonym; each card binds its printed homonym label and the ULIF entries whose sense gloss it covers",
+      "cards": [
+        {
+          "card_id": "wc_py0epqn7swtw",
+          "homonym_key": "1",
+          "a1_view": true,
+          "dictionary": {
+            "table": "slovnyk_me_entries",
+            "id": 4779,
+            "sha256": "0081685b129cd3b4a112c764eb74f0f6bdb32edff082b73eee41677b3e78a092",
+            "partition": "I"
+          },
+          "ulif": [
+            {
+              "ulif_entry_id": 91699,
+              "sense_gloss": "(напій)"
+            }
+          ]
+        },
+        {
+          "card_id": "wc_cryrgwfaa7ba",
+          "homonym_key": "2",
+          "a1_view": false,
+          "dictionary": {
+            "table": "slovnyk_me_entries",
+            "id": 4779,
+            "sha256": "0081685b129cd3b4a112c764eb74f0f6bdb32edff082b73eee41677b3e78a092",
+            "partition": "II"
+          },
+          "ulif": [
+            {
+              "ulif_entry_id": 91700,
+              "sense_gloss": "(галка)"
+            }
+          ]
+        },
+        {
+          "card_id": "wc_xw6fmh87chcc",
+          "homonym_key": "3",
+          "a1_view": false,
+          "dictionary": {
+            "table": "slovnyk_me_entries",
+            "id": 4779,
+            "sha256": "0081685b129cd3b4a112c764eb74f0f6bdb32edff082b73eee41677b3e78a092",
+            "partition": "III"
+          },
+          "ulif": []
+        }
+      ],
+      "dispositions": []
     }
   }
 }
