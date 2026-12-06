@@ -316,13 +316,13 @@
         "task": "wc-v9-next"
       },
       "review": {
-        "id": "wc-v9-next-readm-sol",
+        "id": "wc-v9-next-r2-uk-sol",
         "reviewer_model": "gpt-6.2-sol",
-        "verdict": "APPROVE",
-        "finding": "none",
+        "verdict": "REQUEST_CHANGES",
+        "finding": "Мультфільми цікаві, добрі, смішні. can describe either films that bring joy (sense 3) or good-quality films (sense 5). The passage does not resolve that ambiguity.",
         "value_sha256": "0af2ee16e1a747ce3c18641be315d32350581b08130f37718aa5cc5d647cbe3a",
-        "pinned_head": "061e0c285c3cc245dbdafff8a9b508d67b7f6184",
-        "recorded_at": "2026-12-06T12:04:43Z"
+        "pinned_head": "587f4da37dbd1677e1c5d2eeecc70d7cc58d8ef6",
+        "recorded_at": "2026-12-06T12:20:55Z"
       },
       "history": [
         {
@@ -330,6 +330,12 @@
           "verdict": "APPROVE",
           "pinned_head": "9fb57b2cba1e72a251d23181587403e881a713da",
           "state": "reopened_by_meaning_form_link"
+        },
+        {
+          "id": "wc-v9-next-readm-sol",
+          "verdict": "APPROVE",
+          "pinned_head": "061e0c285c3cc245dbdafff8a9b508d67b7f6184",
+          "state": "superseded_by_review_of_record"
         }
       ]
     },
@@ -390,13 +396,13 @@
         "task": "wc-v9-next"
       },
       "review": {
-        "id": "wc-v9-next-readm-sol",
+        "id": "wc-v9-next-r2-uk-sol",
         "reviewer_model": "gpt-6.2-sol",
-        "verdict": "APPROVE",
-        "finding": "none",
+        "verdict": "REQUEST_CHANGES",
+        "finding": "Це один із видів руху рослин. depends on the preceding sentence to identify the movement.",
         "value_sha256": "f6e18582bdb26f8941a771fefd1a13f7c1b4a5b92c3a228443ce7994b5f53dd9",
-        "pinned_head": "061e0c285c3cc245dbdafff8a9b508d67b7f6184",
-        "recorded_at": "2026-12-06T12:04:43Z"
+        "pinned_head": "587f4da37dbd1677e1c5d2eeecc70d7cc58d8ef6",
+        "recorded_at": "2026-12-06T12:20:55Z"
       },
       "history": [
         {
@@ -404,6 +410,12 @@
           "verdict": "APPROVE",
           "pinned_head": "9fb57b2cba1e72a251d23181587403e881a713da",
           "state": "reopened_by_meaning_form_link"
+        },
+        {
+          "id": "wc-v9-next-readm-sol",
+          "verdict": "APPROVE",
+          "pinned_head": "061e0c285c3cc245dbdafff8a9b508d67b7f6184",
+          "state": "superseded_by_review_of_record"
         }
       ]
     },

@@ -66,6 +66,7 @@ ULIF_POS = {
     "intj": ("вигук",),
 }
 INVARIABLE = ("adv", "prep", "conj", "part", "intj")
+PRINTED_GENDER = re.compile(r"(?<![\w-])(ч|ж|с)\.(?=[,\s]|$)")
 HOMONYM_FORM_HOLDS = ("held:meaning_form_link_unresolved", "held:homonym_ulif_entry_missing")
 GENDERS = {"m": "чоловічий рід", "f": "жіночий рід", "n": "середній рід"}
 PRON_TYPES = {
@@ -860,6 +861,21 @@ def compile_card(
         grammar["gender"] = None if "ns" in parts else gender
         grammar["number"] = "тільки множина (множинний іменник)" if "ns" in parts else None
         grammar["animacy"] = "істота" if "anim" in parts else "неістота" if "inanim" in parts else None
+        if withheld_reason:
+            # The shared VESUM entry is not this homonym's: its gender and animacy are not either. Only
+            # what this homonym's own ULIF label prints is shown; nothing is inferred from an absence.
+            if binding["state"] == "bound":
+                facts = label_facts(binding["label"])
+            else:
+                # No ULIF entry: the gender the dictionary header prints for this homonym («III -и, ж.»).
+                printed = set(PRINTED_GENDER.findall((block.get("header") or {}).get("text") or ""))
+                facts = {
+                    "gender": {"ч": "m", "ж": "f", "с": "n"}[printed.pop()] if len(printed) == 1 else None,
+                    "anim": False,
+                }
+            grammar["gender"] = GENDERS.get(facts["gender"] or "")
+            grammar["number"] = None
+            grammar["animacy"] = "істота" if facts["anim"] else None
     if teaching == "pron":
         grammar["pron_type"] = [PRON_TYPES[t] for t in PRON_TYPES if t in parts]
     for bound in binding.get("by_aspect", [binding]):
@@ -879,7 +895,7 @@ def compile_card(
     card_id = homonym["card_id"] if homonym else selection["card_id"]
     identity = {
         "vesum_entry_ids": own_entries if teaching == "verb" else ([] if withheld_reason else [entry_id]),
-        "vesum_citation": [cite["id"], cite["tags"]],
+        "vesum_citation": None if withheld_reason else [cite["id"], cite["tags"]],
         "ulif": binding,
         "dictionary": {k: block.get(k) for k in ("source", "id", "sha256", "partition", "redirect")},
     }

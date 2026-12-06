@@ -77,7 +77,7 @@ reading across them. The selection's card ID stays with the A1 sense; the other 
 unchanged. Homonyms share their VESUM entry only when every genitive the header prints is the ending of a
 genitive singular form of that entry, and the ULIF animacy agrees with it. Otherwise the card is
 `held:meaning_form_link_unresolved` with the conflict recorded, and its paradigm is `withheld`: no table
-is shown and the card binds no VESUM entry. A numbered homonym that no ULIF entry carries is
+is shown and the card binds no VESUM entry. Its gender and animacy come only from its own ULIF label (without a ULIF entry, the gender its dictionary header prints), never from the shared VESUM entry; an animacy the label does not print is left blank. A numbered homonym that no ULIF entry carries is
 `held:homonym_ulif_entry_missing`, with no stress and no table. Usage labels that the article header
 prints for the whole homonym (for example «діал.») are copied verbatim into `dictionary_header.labels`
 and shown above the senses. The A1 homonym is an editorial choice, not a frequency claim. The mirror's
@@ -124,10 +124,10 @@ exclusion marks are case-insensitive, because textbooks also print them in capit
 | Card | Outcome | Sources evidence |
 | --- | --- | --- |
 | стіл | unblocked | recorded decision СТІЛ¹ ↔ ULIF 179748 «(меблі)»; the stress of every shown form comes from that entry |
-| дзюрчати | blocked `required_stress_unresolved`, `attested_slot_stress_unresolved` | ULIF 60499 prints 12 forms (3rd person, past, verbal adverb); ВТС 45145 header «дзюрча́ти -чить, недок.» prints no person restriction, so 1st/2nd person and imperative stress have no source |
+| дзюрчати | blocked `required_stress_unresolved`, `attested_slot_stress_unresolved` | ULIF 60499 prints the headword row and 11 forms (infinitive, 3rd person present and future, past, verbal adverbs); ВТС 45145 header «дзюрча́ти -чить, недок.» prints no person restriction, so 1st/2nd person and imperative stress have no source |
 | кава | blocked `required_stress_unresolved` | ULIF 91699 «ка́ва (напій)» prints singular rows only; VESUM 157965 has plural rows; ВТС 4779 I prints no number label |
 | жито | blocked `noun_number_restriction_unreviewed` | ВТС 3159 sense 3 «тільки мн. жита, -ів»: the plural exists, so no `—`. VESUM 116453 and ULIF 70921 have no plural rows to print. ULIF prints the plural as a separate entry, 70859 жита́ «множинний іменник» «(поля з рослинами жита на них; самі рослини цих полів)». It fits sense 3 but needs a reviewed link to this card |
-| він | blocked `required_stress_unresolved` | ULIF 43617 `parse_error`. The СУМ-20 mirror 26323 header prints only «його́ (з прийм. від ньо́го, у ньо́го і т. ін.)». The article body stresses йому́ only inside the idiom «хай (неха́й) йому́ біс», which is not a form binding, so йому and ньому have no accepted stress source in this build |
+| він | blocked `required_stress_unresolved` | ULIF 43617 `parse_error`. The СУМ-20 mirror 26323 header prints only «його́ (з прийм. від ньо́го, у ньо́го і т. ін.)». The article body stresses йому́ only inside phraseological units and their cross-references (for example «хай (неха́й) йому́ біс», «Нічо́го йому́ не вді́єш»), not as a form of the paradigm, so йому and ньому have no accepted stress source in this build |
 
 ## The two approval defects
 

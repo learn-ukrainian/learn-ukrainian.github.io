@@ -61,6 +61,8 @@ FUNCTION_POS = frozenset({"prep", "conj", "part", "intj"})
 
 def classify_passage(readers: Any, text: str) -> list[str]:
     """Excluded-scope kinds of one whole chunk; [] means the chunk is admissible prose."""
+    # Stress marks never hide a mark: «Ви́правте» is still «Виправте».
+    text = text.replace("\u0301", "")
     kinds = set()
     if ERROR_CORRECTION.search(text):
         kinds.add("error_correction")

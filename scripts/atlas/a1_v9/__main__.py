@@ -83,9 +83,10 @@ def main(argv: list[str] | None = None) -> int:
                 for record in records:
                     if wanted and record["card_id"] not in wanted:
                         continue
-                    entry = record["identity"]["vesum_entry_ids"][0]
-                    forms = {f["form"].lower() for f in readers.entry_forms(entry) if is_clean(f["tags"])}
-                    found = candidates(readers, forms, limit=args.limit)
+                    entries = record["identity"]["vesum_entry_ids"]
+                    # A withheld homonym card binds no VESUM entry: it has no forms to search for.
+                    forms = {f["form"].lower() for e in entries for f in readers.entry_forms(e) if is_clean(f["tags"])}
+                    found = candidates(readers, forms, limit=args.limit) if forms else []
                     print(
                         json.dumps(
                             {"card_id": record["card_id"], "headword": record["headword"], "candidates": found},

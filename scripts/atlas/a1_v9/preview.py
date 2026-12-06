@@ -45,12 +45,8 @@ REASONS = {
     "example_in_excluded_scope": (
         "уривок не може бути джерелом прикладу: у ньому є вправа, завдання, правило або виправлення помилок"
     ),
-    "held:meaning_form_link_unresolved": (
-        "словник і ВЕСУМ подають для цього омоніма різні форми, тому таблицю форм не показуємо"
-    ),
-    "held:homonym_ulif_entry_missing": (
-        "у словнику УМІФ немає статті для цього омоніма, тому наголосу й форм не показуємо"
-    ),
+    "held:meaning_form_link_unresolved": "форми спільної статті ВЕСУМ не належать цьому омонімові",
+    "held:homonym_ulif_entry_missing": "у словнику УМІФ немає статті для цього омоніма",
 }
 CELL_REASONS = {
     "ulif_slot_omitted": "у словнику УМІФ немає цієї форми",
@@ -214,6 +210,19 @@ def governs(sense: dict[str, Any]) -> bool:
     return bool(sense["government"]) or bool(GOVERNMENT_MARK.search(sense["qualifier"]))
 
 
+def withheld_reason(card: dict[str, Any]) -> str:
+    """The recorded conflict of a withheld homonym card, stated once in Ukrainian."""
+    conflict = (card.get("homonym") or {}).get("meaning_form_conflict") or {}
+    if conflict.get("kind") == "printed_genitive_not_in_vesum_entry":
+        found = ", ".join(conflict["vesum_genitive_singular"]) or "жодної форми"
+        return f"словник подає родовий відмінок «{conflict['printed']}», а спільна стаття ВЕСУМ має лише «{found}»"
+    if conflict.get("kind") == "ulif_animacy_differs_from_vesum_entry":
+        ulif, vesum = ("істоту", "неістоту") if "істота" in conflict["ulif"] else ("неістоту", "істоту")
+        return f"УМІФ подає цей омонім як {ulif}, а спільна стаття ВЕСУМ — як {vesum}"
+    reason = "held:" + str(card["paradigm"]["reason"])
+    return REASONS.get(reason, reason)
+
+
 def homonym_mark(card: dict[str, Any]) -> str:
     """The dictionary homonym number as a superscript (коса¹), never part of the plain headword."""
     homonym = card.get("homonym")
@@ -302,8 +311,7 @@ def render_card(card: dict[str, Any]) -> str:
         if card["paradigm"].get("number") == "pluralia_tantum":
             forms_html += "<p>Множинний іменник: форм однини немає.</p>"
     elif profile == "withheld":
-        reason = "held:" + card["paradigm"]["reason"]
-        forms_html = f"<p class='wc-unresolved'>Таблиці форм немає: {escape(REASONS.get(reason, reason))}.</p>"
+        forms_html = f"<p class='wc-unresolved'>Таблиці форм немає: {escape(withheld_reason(card))}.</p>"
     else:
         cell = card["paradigm"]["cells"][0]
         forms_html = f"<p>{escape(card['paradigm']['label'])}: {render_cell(cell)[4:-5]}</p>"
