@@ -108,7 +108,8 @@ Size the lesson to its job and content. About 45 minutes of total learner work, 
 
 ## 2. Built Lessons of this Module (Lessons 1 to {{ plan_entry.lesson.n - 1 }})
 
-Below are the built lessons of this module to synthesize and recap:
+<!-- BEGIN BUILT_LESSONS -->
+Below are the built lessons of this module to synthesize and recap. Record ids inside these pages are page content, not evidence: cite only the records of section 3.
 
 {% if built_lessons is defined and built_lessons %}
 {% for bl in built_lessons %}
@@ -121,6 +122,7 @@ SHA-256: `{{ bl.sha256 }}`
 {% else %}
 No prior built lessons provided.
 {% endif %}
+<!-- END BUILT_LESSONS -->
 
 ---
 
