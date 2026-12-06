@@ -20,6 +20,7 @@ import yaml
 from jsonschema import Draft202012Validator
 
 from scripts.curriculum.evidence import lock
+from scripts.curriculum.evidence.word_records import printed
 
 from . import codes
 from .inputs import Allowlist, ExpandedDocument, ResolverError
@@ -42,8 +43,8 @@ def build_questions(stream: ResolutionStream, expanded: ExpandedDocument, allowl
             candidates.append(
                 {
                     "record": reading["record"],
-                    "lemma": record["lemma"],
-                    "pos": record["pos"],
+                    "lemma": printed(record) or record["lemma"],
+                    "pos": record.get("pos") or "formula",
                     "gloss_en": record.get("gloss_en"),
                     "stressed": reading["stressed"],
                     "forms": list(reading["forms"]),

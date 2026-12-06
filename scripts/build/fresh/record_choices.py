@@ -14,6 +14,7 @@ from scripts.build.fresh.draft_schema import FRESH_CONSTRAINTS_NAME, load_fresh_
 from scripts.build.fresh.gen_draft_schemas import SCHEMAS_DIR
 from scripts.build.fresh.listening import LETTER_SOUNDS, choice_error, matching_model, model_target
 from scripts.build.fresh.path_guard import checked_path
+from scripts.curriculum.evidence.word_records import is_formula
 from scripts.curriculum.resolver.tokenize import lookup_form
 from scripts.curriculum.validate.scope import CYRILLIC_LETTER_CLASS
 
@@ -246,7 +247,7 @@ class ChoiceRecords:
             raise ChoiceError("choice_cue_not_admitted")
         if tags and (kind == "listening" or source not in {"letters", "beats", "syllable-numbers", "syllable-counts"}):
             raise ChoiceError("choice_form_selector_not_admitted")
-        if host and source == "letters" and kind != "listening":
+        if host and (source == "words" or (source == "letters" and kind != "listening")):
             raise ChoiceError("choice_host_not_admitted")
         if item.get("mode"):
             raise ChoiceError("choice_mode_not_admitted")
@@ -276,6 +277,20 @@ class ChoiceRecords:
                 for index, record in enumerate(clips)
             ]
             key = matches[0]
+        elif source == "words":
+            self.word(target)
+            options = []
+            for ref in refs:
+                word = self.word(ref)
+                if is_formula(word):
+                    text = word.get("text")
+                    parts = word.get("parts")
+                    if not isinstance(text, str) or not text or not isinstance(parts, list) or not parts:
+                        raise ChoiceError("choice_word_form_unavailable")
+                else:
+                    text, _ = _word_form(word, tags)
+                options.append(ChoiceOption(text, ref, "word"))
+            key = _unique_index(refs, target)
         elif source == "glosses":
             self.word(target)
             self.video_host(host, target)

@@ -178,6 +178,7 @@
           "letter",
           "listening"
         ],
+        "words": "vocabulary",
         "diagrams": "feature",
         "beats": "feature",
         "syllable-numbers": "feature",
@@ -209,7 +210,8 @@
         ]
       },
       "record_option_sources": {
-        "letters": "letter"
+        "letters": "letter",
+        "words": "vocabulary"
       }
     },
     "error-correction-a1": {
