@@ -22,6 +22,7 @@ VOWELS = frozenset(
     load_fresh_constraints(str(SCHEMAS_DIR))["by_type"]["count-syllables-a1"]["correct_equals_vowel_count"]
 )
 _UKRAINIAN_LETTER = re.compile(f"[{CYRILLIC_LETTER_CLASS}]")
+_RUSSIAN_ONLY_LETTER = re.compile(r"[ЫыЭэЪъЁё]")
 _LATIN_LETTER = re.compile(r"[A-Za-z]")
 # Same-origin whole-clip and image paths, as in the pack media contract (#13687).
 _AUDIO_PATH = re.compile(r"/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.(?:mp3|ogg|oga|opus|wav|m4a)", re.IGNORECASE)
@@ -50,8 +51,8 @@ def citations(lesson: dict[str, Any]) -> set[str]:
 
 
 def is_ukrainian_text(value: object) -> bool:
-    """Whether a comprehension host carries Ukrainian text rather than English prose (R3)."""
-    if not isinstance(value, str):
+    """Whether a comprehension host carries Ukrainian text rather than English prose or Russian script (R3)."""
+    if not isinstance(value, str) or _RUSSIAN_ONLY_LETTER.search(value):
         return False
     cyrillic = len(_UKRAINIAN_LETTER.findall(value))
     return cyrillic > 0 and cyrillic > len(_LATIN_LETTER.findall(value))

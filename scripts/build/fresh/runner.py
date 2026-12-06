@@ -833,12 +833,13 @@ def check_7_a1_choices(
                         return bad("comprehension_host_not_ukrainian", aid, index)
                 elif host.get("kind") == "dialogue":
                     dialogue_block = draft.get("dialogue")
-                    if isinstance(dialogue_block, dict) and isinstance(dialogue_block.get("lines"), list):
-                        dialogue_text = " ".join(
-                            line.get("text", "") for line in dialogue_block["lines"] if isinstance(line, dict)
-                        )
-                        if not is_ukrainian_text(dialogue_text):
-                            return bad("comprehension_host_not_ukrainian", aid, index)
+                    if not isinstance(dialogue_block, dict) or not isinstance(dialogue_block.get("lines"), list):
+                        return bad("comprehension_host_not_ukrainian", aid, index)
+                    dialogue_text = " ".join(
+                        line.get("text", "") for line in dialogue_block["lines"] if isinstance(line, dict)
+                    )
+                    if not is_ukrainian_text(dialogue_text):
+                        return bad("comprehension_host_not_ukrainian", aid, index)
             if kind == "listening":
                 if typ != "quiz":
                     return bad("listening_type_invalid", aid, index)

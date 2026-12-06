@@ -100,6 +100,7 @@ def _check(tmp_path: Path, activity: dict, *, planned: bool = False, host: bool 
     return runner.check_7_a1_choices(
         {
             "activities": [draft_activity],
+            **({"dialogue": {"lines": [{"speaker": "Олена", "text": "Привіт!"}]}} if host else {}),
             "steps": [
                 {
                     "blocks": [

@@ -104,9 +104,8 @@ The core lesson checks are evaluated and recorded in the checks object as clean 
 
 14. `teacher_review_vs_ulp`: Check 7 (Contract 2 teacher review vs ULP) — read this lesson side by side with the closest-in-topic Anna Ohoiko / Ukrainian Lessons Podcast lesson in the corpus (citing its corpus id) and judge as a teacher: warmth, richness of real Ukrainian, concrete take-away, and clarity of each task. Report concrete line-level fixes for any defect (MAJOR or BLOCKER blocks the lesson).
 
-15. `fresh_learner_test`: Check 8 (Contract 2 fresh-learner test) — judge or verify against a separate read-only fresh-learner pass (for example `claude-haiku-5-5` or `gpt-6-luna` reading only the rendered lesson text as an English-speaking absolute beginner attempting every activity using only what the lesson taught): flag any item that cannot be done from lesson content alone, any confusing instruction, and any item answerable by scrolling up instead of using the language (rules 2–3; any such item fails the lesson).
-
 Optional checks:
+- `fresh_learner_test`: Check 8 (Contract 2 fresh-learner test, `optional: true`) — run only by a separate read-only fresh-learner pass (for example `claude-haiku-5-5` or `gpt-6-luna` reading only the rendered lesson text as an English-speaking absolute beginner attempting every activity using only what the lesson taught). Omit this row when no separate blind fresh-learner pass receipt is supplied; never self-attest `fresh_learner_test: clean` from this full-context review. When a separate blind pass flags an item that cannot be done from lesson content alone, a confusing instruction, or an item answerable by scrolling up instead of using the language (rules 2–3), record a blocking finding under `fresh_learner_test`.
 - `evidence_gap`: Missing source evidence for needed material.
 - `plan_defect`: Structural issue arising from the plan that only shows when the lesson is built.
 - `engine_or_gate`: Defect in engine assembly or gate logic.
@@ -278,7 +277,6 @@ checks:
   ulp_style_benchmark: clean
   no_filler_prose: clean
   teacher_review_vs_ulp: clean
-  fresh_learner_test: clean
 findings: []
 ```
 

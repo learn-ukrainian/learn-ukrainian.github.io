@@ -73,7 +73,6 @@ LESSON_CHECKS = (
     "ulp_style_benchmark",
     "no_filler_prose",
     "teacher_review_vs_ulp",
-    "fresh_learner_test",
 )
 SNAPSHOTS = {
     "sources_db": {
