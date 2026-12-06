@@ -7,6 +7,7 @@ import {
   useChromeLocale,
 } from '../lib/i18n/useChromeLocale';
 import { useShuffledChoices } from './utils';
+import { stripStress } from './graphemes';
 import { optionIndicesWithoutSpottedError } from '../../../packages/activity-kit/src/components/utils';
 
 export interface ErrorCorrectionItemProps {
@@ -96,10 +97,7 @@ export function cleanErrorToken(word: string): string {
  * `, ; :`) do not make an answer wrong.
  */
 export function normalizeTypedCorrection(value: string): string {
-  return value
-    .normalize('NFD')
-    .replace(/\u0301/g, '')
-    .normalize('NFC')
+  return stripStress(value)
     .replace(/['ʼʹ`‘]/g, '’')
     .toLocaleLowerCase('uk')
     .replace(/\s*([,;:])\s*/g, '$1 ')

@@ -3,6 +3,7 @@ import styles from './Activities.module.css';
 import { parseMarkdown, useShuffledChoices, useShuffledLists } from './utils';
 import ActivityHelp from './ActivityHelp';
 import { pickChipColor } from './chipColors';
+import { stripStress } from './graphemes';
 import {
   chromeFacingBilingual,
   useActivityIsUkrainian,
@@ -93,9 +94,14 @@ export function FillInQuestion({
     }));
   }, [shuffledChoices]);
 
+  // A typed answer cannot carry stress marks, so it matches a stressed key without them.
+  // Choice modes compare option text exactly: stress may be what tells two options apart.
+  const matchesAnswer = (value: string) =>
+    options.length === 0 ? stripStress(value) === stripStress(answer) : value === answer;
+
   const complete = (value: string) => {
     if (disabled || showResult) return;
-    const correct = value === answer;
+    const correct = matchesAnswer(value);
     setSelected(value);
     setShowResult(true);
     if (!completionReportedRef.current) {
@@ -136,7 +142,7 @@ export function FillInQuestion({
     completionReportedRef.current = false;
   };
 
-  const isCorrect = selected === answer;
+  const isCorrect = selected !== null && matchesAnswer(selected);
   const selectedOrigIndex = selected !== null ? coloredOptions.find((o) => o.text === selected)?.origIndex : undefined;
   const correctOrigIndex = options.indexOf(answer);
   const chosenWhy = selectedOrigIndex !== undefined ? optionWhy?.[selectedOrigIndex] : undefined;

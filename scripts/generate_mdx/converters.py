@@ -135,7 +135,7 @@ _FRESH_COMPONENT_LABEL_FIELDS = {
 }
 
 
-def fresh_activity_mdx(activity: Activity, mdx: str, *, level: str = "a1") -> str:
+def fresh_activity_mdx(activity: Activity, mdx: str) -> str:
     """Keep each component-owned label out of the surrounding MDX heading.
 
     All fresh components receiving an instruction print it; title-only legacy
@@ -150,11 +150,9 @@ def fresh_activity_mdx(activity: Activity, mdx: str, *, level: str = "a1") -> st
     if name is None or name.group(1) not in _FRESH_COMPONENT_LABEL_FIELDS:
         raise ValueError("Fresh activity has no component display contract")
     fields = _FRESH_COMPONENT_LABEL_FIELDS[name.group(1)]
-    # A1 retains its established English scaffold. Above A1, with no learner
-    # title, use the component's localized header instead of an English fallback.
-    if not heading.group(1).strip() or (
-        level.lower() != "a1" and not getattr(activity, "title", "") and "instruction" in fields
-    ):
+    # With no learner title the heading is an English type name ("Quiz") that repeats the
+    # component's own header, which follows the site chrome locale on every level.
+    if not heading.group(1).strip() or (not getattr(activity, "title", "") and "instruction" in fields):
         return mdx[:heading.start()] + component
     parser = ActivityParser()
     for field in fields:
@@ -172,7 +170,6 @@ def yaml_activity_mdx_parts(
     inline_cross_ref_fingerprints: set[str] | None = None,
     inline_cross_ref_section_titles: dict[str, str] | None = None,
     fresh: bool = False,
-    level: str = "a1",
     bilingual_pointers: bool = False,
 ) -> list[tuple[str | None, str]]:
     """The workbook tab's parts in order: `(activity id, component JSX)` for a full activity,
@@ -211,7 +208,7 @@ def yaml_activity_mdx_parts(
             continue
         mdx = parser._activity_to_mdx(activity, is_ukrainian_forced)
         if fresh:
-            mdx = fresh_activity_mdx(activity, mdx, level=level)
+            mdx = fresh_activity_mdx(activity, mdx)
         if not mdx:
             continue
         parts.append((activity_id or None, mdx))
