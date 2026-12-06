@@ -246,8 +246,10 @@ guidance. No word, activity, item or time quota applies; legacy `word_target` is
 | 12 | review — the LLM gate of #8430 — **a model's judgement with receipts** | judgement | assigned by the driver |
 
 **The immersion payload and counting contract (#10105).** Fresh A1 selects the approved
-R-30 editorial bands from cumulative core vocabulary, or explicit `a1-orientation`.
-Every fresh lesson payload has permitted field languages and an advisory share (none for orientation),
+R-30 editorial bands from cumulative core vocabulary, or explicit `a1-orientation` for
+`kind: about` lessons at an `a1-orientation` position (non-`about` lessons there take the
+normal cumulative-core band; missing or invalid lesson kind fails closed — C-9741, `claude-cto` D3).
+Every fresh lesson payload has permitted field languages and an advisory share (none for `a1-orientation` `about` lessons),
 no `min_uk_dialogue_lines`, `min_uk_example_sentences` or `min_vocab_entries`;
 `lesson_structural_minimums_not_calibrated` remains. No replacement content quota or
 promise to calibrate A1 per-lesson floors is made. Legacy module overrides remain untouched.
@@ -259,7 +261,8 @@ as Ukrainian and gloss/translation support as English, excluding Словник/
 The assembler prints the approved plan-step practical task directly after its supporting
 blocks, as instruction and record-print units with existing provenance and page mapping.
 The draft supplies support, not an English echo, decision field or new task schema.
-Independent review judges doability, Ukrainian processing and meaningful decisions;
+Independent review judges doability, meaningful decisions, and (for non-orientation recaps
+outside the R-30 `a1-orientation` `kind: about` exception) Ukrainian processing;
 a structural pass alone cannot certify them.
 
 **Regeneration.** The writer gets back a machine-readable failure — check, step or activity id, the token or item, the reason — never a log. **The same check failing twice on the same lesson is not retried**: the second failure goes to the plan or the pack. At most two regenerations of one lesson in all (operator decision 4), counted against the stable lesson identity (module slug, `n`) across every change of plan, pack, card or prompt — an upstream fix does not reset the count; then the driver. A regeneration invalidates that lesson's resolution receipts; the receipts of other lessons stand.

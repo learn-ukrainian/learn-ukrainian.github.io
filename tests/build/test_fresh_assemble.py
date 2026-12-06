@@ -920,7 +920,7 @@ def test_immersion_band_key_matches_function(monkeypatch):
         lambda *args, **kwargs: {"lessons": [{"n": 1, "entry_sha256": "abc" * 21 + "a"}]},
     )
 
-    expected_band = compute_lesson_immersion_band("a1", 3, 1, 25)
+    expected_band = compute_lesson_immersion_band("a1", 3, 1, 25, lesson_kind="teach")
 
     res = check_9_stress_and_render(
         exp_doc,

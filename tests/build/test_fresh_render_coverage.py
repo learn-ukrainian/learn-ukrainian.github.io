@@ -150,6 +150,7 @@ def maximal_draft(level):
     }
     lesson = {
         "n": 1,
+        "kind": "teach",
         "title": "Render coverage",
         "job": "Coverage",
         "steps": [

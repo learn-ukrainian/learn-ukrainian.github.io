@@ -1019,7 +1019,9 @@ def main(argv: list[str] | None = None) -> int:
             plans_dir=paths["plan"].parent,
             evidence_dir=paths["words"].parent,
         )
-        imm_payload = lesson_immersion_payload(args.level, pos, args.lesson, p_state)
+        imm_payload = lesson_immersion_payload(
+            args.level, pos, args.lesson, p_state, lesson_kind=lesson_entry.get("kind")
+        )
 
         # Load real cited records from pack and word store (Finding 1)
         cited_records = _load_cited_records(lesson_entry, pack_dict, words_dict)
@@ -1229,7 +1231,9 @@ def main(argv: list[str] | None = None) -> int:
                 lesson_entry,
                 cited_records=_load_cited_records(lesson_entry, pack_dict, words_dict),
                 learner_state=p_state,
-                immersion=lesson_immersion_payload(args.level, pos, args.lesson, p_state),
+                immersion=lesson_immersion_payload(
+                    args.level, pos, args.lesson, p_state, lesson_kind=lesson_entry.get("kind")
+                ),
                 level=args.level,
                 slug=args.slug,
                 lesson_n=args.lesson,
