@@ -8,8 +8,7 @@ texts:
   span:
     first_words: Українська мова належить
     last_words: (східнослов'янська підгрупа).
-  supports: Ukrainian is a Slavic language in the Indo-European family; this is language identity, not
-    a comparison with Russian.
+  supports: Ukrainian is a Slavic language in the Indo-European family (East Slavic subgroup); this is language identity, not a comparison with Russian.
 - id: T-002
   source:
     table: textbooks
@@ -17,8 +16,7 @@ texts:
   span:
     first_words: 1798 рік
     last_words: народну мову
-  supports: The 1798 publication of the first three parts of Kotliarevskyi's Eneida is a milestone of
-    the new literary language, not the birth of spoken Ukrainian.
+  supports: The 1798 publication of the first three parts of Kotliarevskyi's Eneida marks the beginning of the new Ukrainian literary language by bringing rich, colourful, melodious vernacular speech into published literature; it is not the birth of spoken Ukrainian or the first Ukrainian writing.
 - id: T-003
   source:
     table: textbooks
@@ -26,7 +24,7 @@ texts:
   span:
     first_words: Це передусім праці Юрія
     last_words: українську на різних структурних рівнях мови.
-  supports: «Українсько-англійські міжмовні відносини. Українська мова у США і Канаді» (1964)
+  supports: Documented Ukrainian diaspora use in the United States and Canada (Yurii Zhluktenko, 1964).
 - id: T-004
   source:
     table: textbooks
@@ -34,8 +32,7 @@ texts:
   span:
     first_words: На письмі звуки
     last_words: В українському алфавіті 33 букви.
-  supports: An alphabet is an ordered set of letters; Ukrainian has 33. The overview creates no acquired
-    letter inventory.
+  supports: In writing, sounds are represented by letters; the Ukrainian alphabet (алфавіт, абетка) has 33 letters. Overview only; no acquired letter inventory at position 1.
 - id: T-005
   source:
     table: textbooks
@@ -43,8 +40,7 @@ texts:
   span:
     first_words: Звуки ми чуємо
     last_words: пишемо­ .
-  supports: Listening and speaking operate on sounds; reading and writing operate on visible letters.
-    This distinction guides a balanced personal study plan, without prescribing one mandatory daily order.
+  supports: We hear and pronounce sounds (звуки) and see and write letters (букви).
 - id: T-006
   source:
     table: textbooks
@@ -53,21 +49,297 @@ texts:
     first_words: Стаття 10. Державною мовою
     last_words: є українська мова.
   supports: Article 10 of Ukraine's Constitution establishes Ukrainian as the state language of Ukraine.
-exercises:
-- id: X-001
+- id: T-007
   source:
     table: textbooks
-    chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0062
+    chunk_id: 7-klas-istoriya-shchupak-2024-full_s0251
   span:
-    first_words: '196. І. Поміркуйте:'
-    last_words: можна обійтися?
-  pattern: Explain the practical purpose of an alphabet; adapt the reflection to an adult choosing how
-    to study, with all instructions and responses in English.
+    first_words: Назва Русь, чи
+    last_words: назву Русь-Україна.
+  supports: Until the 13th century, Rus' (Русь / Руська земля) denoted the Middle Dnipro lands centered on Kyiv (Kyivshchyna, Chernihivshchyna, Pereiaslavshchyna); historians also use Rus'-Ukraine (Русь-Україна). Thus руська in давньоруська мова (Old East Slavic) refers to Kyivan Rus', never modern Russia.
+- id: T-008
+  source:
+    table: textbooks
+    chunk_id: 10-klas-ukrmova-karaman-2018_s0028
+  span:
+    first_words: Унаслідок міграційної взаємодії
+    last_words: риси української мови.
+  supports: The ethnos that created Rus'-Ukraine at the start of the 9th century used Old East Slavic (давньоруська мова) and Church Slavonic; linguist Ahatanhel Krymskyi traced distinct Ukrainian phonetic, grammatical and lexical traits back to the 11th century in the Izbornyk Sviatoslava (1073).
+- id: T-009
+  source:
+    table: textbooks
+    chunk_id: 10-klas-ukrmova-karaman-2018_s0029
+  span:
+    first_words: Це насамперед
+    last_words: в давальному відмінку
+  supports: Concrete 11th-century Ukrainian words and sound/grammar features attested in the Izbornyk Sviatoslava (1073), including vocabulary still living today (гребля, стріха, лагодити, лінощі, ліпший, туга, повінь), past-tense -в (брав, косив, ходив), and dative alternations.
+- id: T-010
+  source:
+    table: textbooks
+    chunk_id: 5-klas-istoriya-schupak-2022_s0190
+  span:
+    first_words: На стінах Софійського собору
+    last_words: в Русі-Україні.
+  supports: Over 7,000 graffiti inscriptions (графіті) from the 11th to early 18th centuries on the walls of St. Sophia Cathedral in Kyiv, left by clergy and visitors, testify to high literacy in Rus'-Ukraine nearly a millennium ago.
+- id: T-011
+  source:
+    table: textbooks
+    chunk_id: uni-ukrmova-prof-haluzynska-2006_s0008
+  span:
+    first_words: Проте вона не витіснила
+    last_words: Смотрицький, Іван Вишенський
+  supports: Written tradition before Kotliarevskyi spanned centuries—Old East Slavic (давньоруська писемна мова) in Kyivan Rus' law, administration, letters and literature (Nestor's Povist mynulykh lit, Metropolitan Ilarion, Slovo o polku Ihorevim), 14th-15th c. Old Ukrainian (староукраїнська мова) in chronicles and administration of the Grand Duchy of Lithuania, and 16th-17th c. polemical writing (Herasym and Meletii Smotrytskyi, Ivan Vyshenskyi).
+- id: T-012
+  source:
+    table: textbooks
+    chunk_id: 10-klas-ukrmova-karaman-2018_s0048
+  span:
+    first_words: Пересопницьке Євангеліє — визначна
+    last_words: 29 серпня 1561 р.
+  supports: The Peresopnytsia Gospel (1556-1561) is a landmark manuscript of the Old Ukrainian literary language translating the Gospels into prosta mova (plain language close to living popular speech), over two centuries before Kotliarevskyi.
+- id: T-013
+  source:
+    table: textbooks
+    chunk_id: uni-ukrmova-prof-haluzynska-2006_s0009
+  span:
+    first_words: XVII-XVIII ст.
+    last_words: філософська творчість)
+  supports: In the 17th-18th centuries, book printing, grammars, dictionaries (Smotrytskyi, Berynda), Cossack chronicles (Velychko, Hrabianka), and Hryhorii Skovoroda's poetry and philosophy sustained a living Ukrainian written tradition before 1798.
+- id: T-014
+  source:
+    table: textbooks
+    chunk_id: uni-ukrmova-prof-haluzynska-2006_s0009
+  span:
+    first_words: Основоположником сучасної української
+    last_words: дальшого розвитку.
+  supports: Taras Shevchenko is regarded as the founder of the modern Ukrainian literary language, uniting folk speech, literary strata, and clear grammatical norms into a full European literary standard.
+- id: T-015
+  source:
+    table: textbooks
+    chunk_id: 11-klas-ukrajinska-mova-avramenko-2019_s0002
+  span:
+    first_words: Українська мова протягом останніх
+    last_words: мову навчання та ін.
+  supports: Three centuries of suppression and restrictions against Ukrainian—Peter I's 1720 decree banning Ukrainian book printing, Catherine II's 1763 ban on Ukrainian instruction at the Kyiv-Mohyla Academy, the Valuev Circular (1863), the Ems Decree (1876), and Soviet decrees converting Ukrainian schools to Russian.
+- id: T-016
+  source:
+    table: textbooks
+    chunk_id: 9-klas-istorija-ukrajini-gisem-2017_s0187
+  span:
+    first_words: Петро Валуєв 20 липня
+    last_words: просте наріччя.
+  supports: The Valuev Circular (July 20, 1863) banned public use of Ukrainian in state institutions, schools and churches, and banned printing scholarly, popular and religious books in Ukrainian.
+- id: T-017
+  source:
+    table: textbooks
+    chunk_id: 9-klas-istorija-ukrajini-gisem-2017_s0193
+  span:
+    first_words: 18 (30) травня
+    last_words: правопису оригіналу.
+  supports: The Ems Decree (May 18/30, 1876) banned importing Ukrainian books, printing original Ukrainian works and translations in the Russian Empire, theatre plays, and lyrics for sheet music.
+- id: T-018
+  source:
+    table: textbooks
+    chunk_id: 9-klas-istorija-ukrajini-gisem-2017_s0237
+  span:
+    first_words: 2 вересня 1868 р.
+    last_words: мала чітку структуру.
+  supports: Survival and civic resilience—in Western Ukraine (Lviv, 1868), the Prosvita society operated legally to advance Ukrainian education and culture while Ukrainian publishing faced imperial bans in the East.
+- id: T-019
+  source:
+    table: textbooks
+    chunk_id: 7-klas-ukrmova-avramenko-2024_s0009
+  span:
+    first_words: Державною мовою в Україні
+    last_words: Конституція України).
+  supports: Article 10 of Ukraine's Constitution guarantees the comprehensive development and functioning of Ukrainian across all spheres of public life throughout Ukraine.
+- id: T-020
+  source:
+    table: textbooks
+    chunk_id: 6-klas-ukrmova-avramenko-2023_s0003
+  span:
+    first_words: Українська мова милозвучна,
+    last_words: досягаємо милозвучності.
+  supports: "Euphony (милозвучність) — Ukrainian sounds melodious and flowing because vowels and consonants alternate (соловей, тато, небо), heavy consonant clusters simplify (честь — чесний, тиждень — тижневий), and alternating prepositions/conjunctions (у–в, і–й, з–зі, під–піді; брат у Львові, соловей і синиця) avoid harsh clashes."
+- id: T-021
+  source:
+    table: textbooks
+    chunk_id: 11-klas-ukrajinska-mova-avramenko-2019_s0248
+  span:
+    first_words: Особливу виразність мають
+    last_words: ріжечок, теличка)
+  supports: "Expressive diminutive and affectionate suffixes (зменшено-пестливі суфікси: -еньк-, -есеньк-, -ісіньк-, -ик, -чк-, as in тоненький, дрібнесенький, ріжечок) give Ukrainian emotional warmth and fine shades of meaning."
+- id: T-022
+  source:
+    table: textbooks
+    chunk_id: 6-klas-ukrmova-litvinova-2023_s0024
+  span:
+    first_words: Лексичний склад української мови
+    last_words: багатство української мови.
+  supports: Lexical richness (лексичне багатство)—Ukrainian's rich vocabulary of synonyms, historical, regional and poetic words allows clear, nuanced expression.
+- id: T-023
+  source:
+    table: textbooks
+    chunk_id: 7-klas-ukrmova-avramenko-2024_s0009
+  span:
+    first_words: Критерій краси й багатства
+    last_words: море сміху
+  supports: Concrete examples of Ukrainian's richness and beauty—synonyms for horizon (небокрай, обрій, виднокруг, горизонт), euphony pairs (риба в акваріумі, брат у Феодосії), grammatical options including vocative and parallel dative (батьку / батькові, Олегу / Олеже!), idioms and polysemy.
+- id: T-024
+  source:
+    table: textbooks
+    chunk_id: 8-klas-ukrmova-avramenko-2025_s0104
+  span:
+    first_words: Успішному діалогові сприяє
+    last_words: Щиро дякую! До побачення!
+  supports: Ukrainian etiquette formulas—greetings, thanks, and farewells (Добрий день!, Щиро дякую!, До побачення!) anchor everyday spoken exchanges.
+- id: T-025
+  source:
+    table: textbooks
+    chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0069
+  span:
+    first_words: Вимову одного зі складів
+    last_words: називають наголошеним,
+  supports: Word stress (наголос) is pronouncing one syllable of a word with stronger voice; learners hear it directly in recordings before reading Cyrillic.
 videos:
 - id: V-001
   url: https://www.youtube.com/watch?v=Gt7O4FLGxjI
   channel: Speak Ukrainian
-  use: Optional whole-video listening preview of Ukrainian letter sounds with the picture visible; no
-    acquired letters, word learning, decoding or pronunciation test.
+  use: Optional whole-video listening preview of Ukrainian letter sounds with the picture visible; no acquired letters, word learning, decoding or pronunciation test.
+- id: V-002
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_pryvit.mp3
+  channel: Ukrainian Lessons
+  use: Dedicated public word recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for the informal greeting.
+  models:
+    letters: []
+    words:
+    - W-074
+    segment: 0–0.711678
+- id: V-003
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_dobroho_ranku.mp3
+  channel: Ukrainian Lessons
+  use: Dedicated public phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for the morning greeting.
+  models:
+    letters: []
+    words:
+    - W-288
+    segment: 0–1.249070
+- id: V-004
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_dobryi_den.mp3
+  channel: Ukrainian Lessons
+  use: Dedicated public phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for the daytime greeting.
+  models:
+    letters: []
+    words:
+    - W-287
+    segment: 0–1.278118
+- id: V-005
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/4_dobryi_vechir.mp3
+  channel: Ukrainian Lessons
+  use: Dedicated public phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for the evening greeting.
+  models:
+    letters: []
+    words:
+    - W-289
+    segment: 0–1.016689
+- id: V-006
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_do_pobachennia.mp3
+  channel: Ukrainian Lessons
+  use: Dedicated public phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for the polite farewell.
+  models:
+    letters: []
+    words:
+    - W-290
+    segment: 0–1.190975
+- id: V-007
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/9_diakuiu.mp3
+  channel: Ukrainian Lessons
+  use: Dedicated public phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for thanking someone.
+  models:
+    letters: []
+    words:
+    - W-292
+    segment: 0–0.813333
+- id: V-008
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/8_bud_laska.mp3
+  channel: Ukrainian Lessons
+  use: Dedicated public phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for please and you're welcome.
+  models:
+    letters: []
+    words:
+    - W-291
+    segment: 0–1.016667
+- id: V-009
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/7_vybachte.mp3
+  channel: Ukrainian Lessons
+  use: Dedicated public phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for excuse me.
+  models:
+    letters: []
+    words:
+    - W-293
+    segment: 0–0.973107
+- id: V-010
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2019/09/2.-buvaj.mp3
+  channel: Ukrainian Lessons
+  use: Dedicated public phrase recording linked by the publisher at https://www.ukrainianlessons.com/goodbye-in-ukrainian/ for the informal farewell.
+  models:
+    letters: []
+    words:
+    - W-294
+    segment: 0–0.987710
+- id: V-011
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/90_ranok.mp3
+  channel: Ukrainian Lessons
+  use: Dedicated public word recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for morning.
+  models:
+    letters: []
+    words:
+    - W-237
+    segment: 0–1.016689
+- id: V-012
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/88_den.mp3
+  channel: Ukrainian Lessons
+  use: Dedicated public word recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for day.
+  models:
+    letters: []
+    words:
+    - W-076
+    segment: 0–0.900476
+- id: V-013
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/91_vechir.mp3
+  channel: Ukrainian Lessons
+  use: Dedicated public word recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for evening.
+  models:
+    letters: []
+    words:
+    - W-200
+    segment: 0–0.987642
+- id: V-014
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/89_nich.mp3
+  channel: Ukrainian Lessons
+  use: Dedicated public word recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for night.
+  models:
+    letters: []
+    words:
+    - W-220
+    segment: 0–1.016667
+- id: V-015
+  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/5_tak.mp3
+  channel: Ukrainian Lessons
+  use: Dedicated public word recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for yes.
+  models:
+    letters: []
+    words:
+    - W-096
+    segment: 0–0.595488
+- id: V-016
+  url: https://upload.wikimedia.org/wikipedia/commons/2/26/Uk-%D0%B4%D0%BE%D0%B1%D1%80%D0%B5.ogg
+  channel: Shtooka Project, via Wikimedia Commons
+  use: Native pronunciation by Галя Раптова, credited with Nicolas Vion, licensed under CC BY 3.0 US (https://creativecommons.org/licenses/by/3.0/us/), Commons file https://commons.wikimedia.org/w/index.php?oldid=1118859417&title=File%3AUk-%D0%B4%D0%BE%D0%B1%D1%80%D0%B5.ogg.
+  models:
+    letters: []
+    words:
+    - W-236
+    segment: 0–1.350000
 standard: []
 unsupported: []
