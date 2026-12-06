@@ -26,7 +26,7 @@ interface VocabEntry {
    * @schemaDescription Examples value consumed by this component.
    * @ukrainianText true
    */
-  examples: string[];
+  examples?: string[];
   /**
    * @schemaDescription Category label used by the activity.
    * @ukrainianText true
@@ -139,7 +139,7 @@ function SingleVocabCard({
           </div>
         )}
 
-        {entry.examples.length > 0 && (
+        {entry.examples && entry.examples.length > 0 && (
           <ul className={directStyles.vocabCardExamples}>
             {entry.examples.map((ex, i) => (
               <li key={i}>{ex}</li>

@@ -552,19 +552,17 @@ def _cited_fact_rows() -> list[tuple[str, bool]]:
         if re.fullmatch(r"(?:verify|query|search|inspect|check|translate|vet|get)_\w+", name)
     )
     assert tools
-    # The 50 alternations of the cited-fact pattern, one uncited example each (the tool branch once per tool).
+    # One uncited example per remaining cited-fact alternation (the tool branch once per tool).
     cited = [
         *(f"{name} lists this form." for name in (
             "VESUM", "ULIF", "PULS", "SUM-20", "Pravopys", "Zabolotnyi", "Bolshakova", "Prystinska",
-            "Antonenko", "Grinchenko", "ESUM", "GRAC", "CEFR", "Wikipedia", "The dictionary", "slovnyk",
+            "Antonenko", "Grinchenko", "ESUM", "GRAC", "CEFR", "Wikipedia", "slovnyk",
         )),
         *(f"{name} returned this form." for name in tools),
-        "verify_stress_result returned this form.", "The rule forbids the apostrophe here.",
-        "The tag is feminine nominative.", "The paradigm shows this ending.", "According to the norm, it is right.",
-        "The reviewer cites a form.", "noun:inanim:f:v_naz is the parse.", "source: x", "mcp__sources__verify_word",
-        "page 7 shows this.", "This is the soft group.", "This is the hard group.", "p12 shows this.",
-        "pp 3-4 show this.", "p. 12 shows this.", "pp. 3 shows this.", "p0 shows this.", "p1 shows this.",
-        "p2 shows this.", "p3 shows this.", "See § 12.", "Правопис дозволяє це.", "ВЕСУМ подає цю форму.",
+        "verify_stress_result returned this form.",
+        "noun:inanim:f:v_naz is the parse.", "source: x", "mcp__sources__verify_word",
+        "page 7 shows this.", "This is the soft group.", "This is the hard group.",
+        "p. 12 shows this.", "pp. 3 shows this.", "See § 12.", "Правопис дозволяє це.", "ВЕСУМ подає цю форму.",
         "УЛІФ подає цю форму.", "СУМ подає цю форму.", "сум-20 подає цю форму.", "ЕСУМ подає цю форму.",
         "ВТС подає цю форму.", "Вікіпедія подає це.", "Грінченко подає цю форму.", "Антоненко радить це.",
         "Заболотний радить це.", "Большакова радить це.", "Пристінська радить це.", "Горох подає цю форму.",

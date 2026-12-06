@@ -364,7 +364,7 @@ def test_no_activity_type_id_is_visible_on_any_page(level, placement, render_env
 
 def test_attempt5_has_no_activity_type_heading(render_environment):
     page, _ = reassemble_attempt5()
-    assert assert_unique_workbook_pointers(page) == ["*(див. вкладку «Урок»)*"]
+    assert assert_unique_workbook_pointers(page) == ["*(див. вкладку «Урок» — see the Lesson tab)*"]
     types = set().union(
         *(
             {

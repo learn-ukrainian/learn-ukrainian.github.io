@@ -173,9 +173,13 @@ def yaml_activity_mdx_parts(
     inline_cross_ref_section_titles: dict[str, str] | None = None,
     fresh: bool = False,
     level: str = "a1",
+    bilingual_pointers: bool = False,
 ) -> list[tuple[str | None, str]]:
     """The workbook tab's parts in order: `(activity id, component JSX)` for a full activity,
-    `(None, mdx)` for an inline cross-reference. `yaml_activities_to_jsx` joins them."""
+    `(None, mdx)` for an inline cross-reference. `yaml_activities_to_jsx` joins them.
+
+    ``bilingual_pointers`` adds an English gloss to Ukrainian cross-references; only a page
+    with English chrome and Ukrainian activity chrome (A1) sets it."""
     parser = ActivityParser()
     inline_ids = {
         str(activity_id).strip() for activity_id in (inline_cross_ref_ids or set()) if str(activity_id).strip()
@@ -194,6 +198,7 @@ def yaml_activity_mdx_parts(
                 activity,
                 section_titles.get(activity_id, ""),
                 is_ukrainian_forced,
+                english_gloss=bilingual_pointers,
             )
             # Repeated references add no learner context. Distinct sections
             # and explicit activity titles remain distinct pointers, in order.
@@ -217,19 +222,26 @@ def _inline_activity_cross_ref_to_mdx(
     activity: Activity,
     section_title: str,
     is_ukrainian_forced: bool,
+    *,
+    english_gloss: bool = False,
 ) -> str:
     # An engine type is a binding, never a learner label. With no explicit
-    # title, omit the pointer heading at every level. A1's English scaffold
-    # stays on the Lesson-tab activity; A2+ gains no English fallback here.
+    # title, omit the pointer heading at every level. A1 keeps its English
+    # scaffold, so a Ukrainian pointer there carries an English gloss, as the
+    # bilingual tab labels do; A2+ gains no English here.
     title = escape_jsx(_activity_title(activity))
     section_title = section_title.strip()
     if section_title:
         if is_ukrainian_forced:
             reference = f"див. розділ, §{escape_jsx(section_title)}"
+            if english_gloss:
+                reference += " — see this section in the lesson"
         else:
             reference = f"see lesson, §{escape_jsx(section_title)}"
     elif is_ukrainian_forced:
         reference = "див. вкладку «Урок»"
+        if english_gloss:
+            reference += " — see the Lesson tab"
     else:
         reference = "see lesson tab"
     heading = f"### {title}\n\n" if title else ""
