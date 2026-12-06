@@ -1351,7 +1351,7 @@ test.describe('C37 candidate Atlas navigation', () => {
         await expect(letterLink).toBeVisible();
         await letterLink.click();
         await page.waitForURL(url => url.pathname === '/lexicon/browse/');
-        const articleLink = page.locator('[data-index-grid] a[href^="/lexicon/"]').first();
+        const articleLink = page.locator('[data-index-list] a[href^="/lexicon/"]').first();
         await expect(articleLink).toBeVisible({ timeout: 15_000 });
         const href = await articleLink.getAttribute('href');
         const slug = href ? decodeURIComponent(href.replace(/^\/lexicon\/|\/$/g, '')) : null;

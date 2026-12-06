@@ -46,7 +46,7 @@ export interface WordAtlasArticleProps {
   /** Optional partner entry record or paradigm for aspect pair display. */
   partnerRecord?: EntryRecord | null;
   partnerParadigm?: VerbParadigm | null;
-  /** Optional typeahead slot (Astro AtlasTypeahead on prerendered pages). */
+  /** Optional header slot inside .word-switch. */
   children?: ReactNode;
 }
 
