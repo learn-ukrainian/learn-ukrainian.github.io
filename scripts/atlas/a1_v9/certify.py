@@ -19,6 +19,7 @@ from .examples import (
     meaning_form_link,
     passage_row,
     review_value,
+    scope_hits,
 )
 from .paradigm import blockers
 from .sources import Refusal, canonical, require, text_sha256
@@ -163,6 +164,7 @@ def check_admitted(record: dict[str, Any], example: dict[str, Any], readers: Any
     # The owner's order: never an example from an activity where the learner fixes errors.
     require(not ERROR_CORRECTION.search(row["text"]), f"example_from_error_correction:{card}")
     require(not classify_passage(readers, row["text"]), f"example_in_excluded_scope:{card}")
+    require(not scope_hits(readers, row["text"], start, end), f"example_in_excluded_scope:{card}")
 
 
 def example_audit(records: list[dict[str, Any]], readers: Any) -> dict[str, Any]:

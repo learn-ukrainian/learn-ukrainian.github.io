@@ -213,13 +213,13 @@
         "task": "wc-v9-next"
       },
       "review": {
-        "id": "wc-v9-next-readm-sol",
+        "id": "wc-v9-next-r3-uk-sol",
         "reviewer_model": "gpt-6.2-sol",
-        "verdict": "APPROVE",
-        "finding": "none",
+        "verdict": "REQUEST_CHANGES",
+        "finding": "The рука example can describe holding the book with the hands alone. The displayed definition names the entire upper limb.",
         "value_sha256": "27b84d06adac623ca7237146698dcacbb2e18af2eb28765a2969d362ea3d64d4",
-        "pinned_head": "061e0c285c3cc245dbdafff8a9b508d67b7f6184",
-        "recorded_at": "2026-12-06T12:04:43Z"
+        "pinned_head": "d6d4d34ea69a4f177e329d3d956c9eac9a3ab885",
+        "recorded_at": "2026-12-06T12:54:34Z"
       },
       "history": [
         {
@@ -227,6 +227,12 @@
           "verdict": "APPROVE",
           "pinned_head": "9fb57b2cba1e72a251d23181587403e881a713da",
           "state": "reopened_by_meaning_form_link"
+        },
+        {
+          "id": "wc-v9-next-readm-sol",
+          "verdict": "APPROVE",
+          "pinned_head": "061e0c285c3cc245dbdafff8a9b508d67b7f6184",
+          "state": "superseded_by_review_of_record"
         }
       ]
     },

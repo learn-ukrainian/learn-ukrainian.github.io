@@ -82,6 +82,75 @@ def classify_passage(readers: Any, text: str) -> list[str]:
     return sorted(kinds)
 
 
+# v5 §Passage admission scopes, read over the whole chunk before any span is judged.
+SPEECH_OPEN = re.compile(r"(?:^|(?<=[.!?…]))[ \t]*[—–-][ \t]+(?=[А-ЯІЇЄҐ])", re.MULTILINE)
+SPEECH_CLOSE = re.compile(r"[,.!?…][ \t]+[—–-][ \t]|\n[ \t]*\n|[.!?…»][ \t]*(?=\n)")
+BLOCK_BREAK = re.compile(r"\n[ \t]*\n")
+SENTENCE_SPAN = re.compile(r"[^.!?…]+[.!?…]+[»\"”)]*", re.DOTALL)
+TOKEN = re.compile(r"[А-ЯІЇЄҐа-яіїєґ'’́]+")
+TASK_LINE = re.compile(r"(?m)^[ \t]*(?:\d+[.)]|Завдання\b|Вправа\b|[•▪●◦►*·])")
+PUPIL_LEMMAS = frozenset({"ти", "ви", "твій", "ваш"})
+
+
+def _speech_spans(text: str) -> list[tuple[int, int]]:
+    """Character speech: from a dialogue dash at a line start or sentence end, followed by a capital,
+    to a narrator dash after punctuation, a paragraph break or a sentence-final line break."""
+    spans = []
+    for opening in SPEECH_OPEN.finditer(text):
+        close = SPEECH_CLOSE.search(text, opening.end())
+        spans.append((opening.end(), close.start() + 1 if close else len(text)))
+    return spans
+
+
+def _addresses_pupil(readers: Any, sentence: str) -> bool:
+    """Ти, ви, твій, ваш or a second-person or imperative verb (v5 `pupil_prompt`)."""
+    for token in TOKEN.findall(sentence):
+        word = token.replace("́", "").lower().replace("’", "'")
+        for row in readers.analyses(word):
+            if not is_clean(row["tags"]):
+                continue
+            parts = tag_parts(row["tags"])
+            if row["lemma"] in PUPIL_LEMMAS or (parts[0] == "verb" and ("2" in parts or "impr" in parts)):
+                return True
+    return False
+
+
+def excluded_scopes(readers: Any, text: str) -> list[dict[str, Any]]:
+    """Every excluded scope of one chunk, with offsets into the unmodified text (v5 §Passage admission).
+
+    `heading`: a line whose letters are all capitals. `rule_table`: a line with a table separator.
+    `task`: from a line opening with an exercise number, «Завдання», «Вправа» or a bullet to the chunk
+    end. `pupil_prompt`: a sentence outside character speech that addresses the pupil, with what follows
+    it up to the next paragraph break; with no proven break the scope runs to the chunk end.
+    """
+    scopes: list[dict[str, Any]] = []
+    offset = 0
+    for line in text.split("\n"):
+        letters = [c for c in line.replace("́", "") if c.isalpha()]
+        if len(letters) >= 2 and all(c.isupper() for c in letters):
+            scopes.append({"kind": "heading", "start": offset, "end": offset + len(line)})
+        if "|" in line or "\t" in line.strip():
+            scopes.append({"kind": "rule_table", "start": offset, "end": offset + len(line)})
+        offset += len(line) + 1
+    task = TASK_LINE.search(text)
+    if task:
+        scopes.append({"kind": "task", "start": task.start(), "end": len(text)})
+    speech = _speech_spans(text)
+    for match in SENTENCE_SPAN.finditer(text):
+        start = match.start() + len(match.group(0)) - len(match.group(0).lstrip())
+        if any(a <= start < b for a, b in speech):
+            continue
+        if _addresses_pupil(readers, match.group(0)):
+            block = BLOCK_BREAK.search(text, match.end())
+            scopes.append({"kind": "pupil_prompt", "start": start, "end": block.start() if block else len(text)})
+    return scopes
+
+
+def scope_hits(readers: Any, text: str, start: int, end: int) -> list[str]:
+    """Kinds of the excluded scopes a span intersects."""
+    return sorted({s["kind"] for s in excluded_scopes(readers, text) if s["start"] < end and start < s["end"]})
+
+
 def in_example_corpus(row: dict[str, Any]) -> bool:
     return row["grade"] in SCHOOL_GRADES or row["source_file"] in A1_LESSON_NOTES
 
@@ -198,7 +267,10 @@ def candidates(readers: Any, forms: set[str], limit: int = 40) -> list[dict[str,
             continue
         if classify_passage(readers, row["text"]):
             continue
+        scopes = excluded_scopes(readers, row["text"])
         for match in SENTENCE.finditer(row["text"]):
+            if any(sc["start"] < match.end() and match.start() < sc["end"] for sc in scopes):
+                continue
             if sentence_problem(readers, match.group(0), forms, chunk=row["text"], start=match.start()) is None:
                 out.append(
                     {
@@ -285,6 +357,9 @@ def admit(
     kinds = classify_passage(readers, row["text"])
     if kinds:
         return pending("example_in_excluded_scope:" + ",".join(kinds), kinds)
+    hits = scope_hits(readers, row["text"], start, end)
+    if hits:
+        return pending("example_in_excluded_scope:" + ",".join(hits), hits)
     problem = sentence_problem(readers, text, forms, chunk=row["text"], start=start)
     if problem:
         return pending(problem)

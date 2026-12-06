@@ -102,6 +102,17 @@ editorial. A recorded pick in `example-admissions.json` is admitted when all of 
    `error_correction` (Ukrainian or English instructions to fix mistakes, an owner order), `task` (a line
    or sentence opening with an imperative, also after a dash, quote or icon; English task verbs),
    `exercise_gap`, `numbered_item` and `rule_or_heading`. Exercise boundaries are never guessed.
+   The span scopes of the v5 passage-admission rules (carried forward by design §6.A.1) also apply. A
+   sentence that intersects any of them is refused:
+   - `heading`: a line whose letters are all capitals.
+   - `rule_table`: a line with a table separator.
+   - `task`: from a line opening with an exercise number, «Завдання», «Вправа» or a bullet to the chunk end.
+   - `pupil_prompt`: a sentence outside character speech that addresses the pupil (ти, ви, твій, ваш, or a
+     second-person or imperative verb), with everything after it up to the next paragraph break, or to the
+     chunk end when no break is proven.
+
+   Character speech opens at a dialogue dash after a line start or sentence end, before a capital. It closes
+   at a narrator dash after punctuation, a paragraph break or a sentence-final line break.
 3. The sentence has sentence boundaries on both sides (no wrapped fragment and no mention inside a
    sentence). It is at most 10 words, has no Latin script or gaps, and uses a form of the lexeme. Every
    other word is a VESUM form of a PULS A1/A2 lemma or a function word. A question with a second-person
@@ -124,7 +135,7 @@ exclusion marks are case-insensitive, because textbooks also print them in capit
 | Card | Outcome | Sources evidence |
 | --- | --- | --- |
 | стіл | unblocked | recorded decision СТІЛ¹ ↔ ULIF 179748 «(меблі)»; the stress of every shown form comes from that entry |
-| дзюрчати | blocked `required_stress_unresolved`, `attested_slot_stress_unresolved` | ULIF 60499 prints the headword row and 11 forms (infinitive, 3rd person present and future, past, verbal adverbs); ВТС 45145 header «дзюрча́ти -чить, недок.» prints no person restriction, so 1st/2nd person and imperative stress have no source |
+| дзюрчати | blocked `required_stress_unresolved`, `attested_slot_stress_unresolved` | ULIF 60499 prints the headword row and 11 forms (infinitive, 3rd person present and future, past, verbal adverbs); ВТС 45145 header «дзюрча́ти -чить, недок.» prints no person restriction, so 1st/2nd person and imperative stress have no source this build accepts (historical first- and second-person attestations exist, but none is a stress authority here) |
 | кава | blocked `required_stress_unresolved` | ULIF 91699 «ка́ва (напій)» prints singular rows only; VESUM 157965 has plural rows; ВТС 4779 I prints no number label |
 | жито | blocked `noun_number_restriction_unreviewed` | ВТС 3159 sense 3 «тільки мн. жита, -ів»: the plural exists, so no `—`. VESUM 116453 and ULIF 70921 have no plural rows to print. ULIF prints the plural as a separate entry, 70859 жита́ «множинний іменник» «(поля з рослинами жита на них; самі рослини цих полів)». It fits sense 3 but needs a reviewed link to this card |
 | він | blocked `required_stress_unresolved` | ULIF 43617 `parse_error`. The СУМ-20 mirror 26323 header prints only «його́ (з прийм. від ньо́го, у ньо́го і т. ін.)». The article body stresses йому́ only inside phraseological units and their cross-references (for example «хай (неха́й) йому́ біс», «Нічо́го йому́ не вді́єш»), not as a form of the paradigm, so йому and ньому have no accepted stress source in this build |

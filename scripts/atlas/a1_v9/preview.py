@@ -40,12 +40,14 @@ REASONS = {
     "example_admission_review_missing": "незалежний рецензент ще не схвалив вибраного прикладу",
     "example_admission_review_rejected": "незалежний рецензент відхилив вибраний приклад",
     "example_card_not_ready": "прикладу не допускаємо, доки картка не готова до публікації",
-    "example_admission_review_reopened": "приклад змінено після перевірки, потрібна нова перевірка",
+    "example_admission_review_reopened": (
+        "приклад, його значення або зв'язок значення з формами змінено після перевірки, потрібна нова перевірка"
+    ),
     "example_admission_review_not_independent": "рецензент прикладу не є незалежним",
     "example_in_excluded_scope": (
         "уривок не може бути джерелом прикладу: у ньому є вправа, завдання, правило або виправлення помилок"
     ),
-    "held:meaning_form_link_unresolved": "форми спільної статті ВЕСУМ не належать цьому омонімові",
+    "held:meaning_form_link_unresolved": "повний набір форм цього омоніма не підтверджено",
     "held:homonym_ulif_entry_missing": "у словнику УМІФ немає статті для цього омоніма",
 }
 CELL_REASONS = {
