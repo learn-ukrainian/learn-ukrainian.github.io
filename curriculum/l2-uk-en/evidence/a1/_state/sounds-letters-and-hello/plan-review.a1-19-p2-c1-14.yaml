@@ -1,0 +1,131 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-19-p2-c1"
+  attempt_id: "a1-19-p2-c1-14"
+  manifest_sha256: "0368812ad55368251a1551829404edb3cf64563481a6c2f583b56ea7211e5166"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "f3ba5bc86df8c430f56f7ab535fec8d4d8ba6c6edc9e5e88ced17b96acffa926"
+checks:
+  # Lesson 6 s1 asks the learner to choose a person, a time and whether to accept a seat.
+  # The learner says the Ukrainian turns and compares the copied greeting with its model.
+  # search_text, T-109 / 8-klas-ukrmova-avramenko-2025_s0104, rr-f58483a2da6db4e63394: "Вітання: Привіт!"
+  closing_shape: clean
+  title_describes_job: [F-04]
+  # Neither title field makes an inventory count claim. The overview's twelve letters match the sidecar.
+  title_quantities: clean
+  # verify_words, VESUM, rr-443d2e9a0df7e09a6ae6: "Found: 37/37".
+  # inspect_words, VESUM, rr-2f2c125400b8207d62ae: the sense-matched analyses are clean, including W-062 (239112).
+  # check_russian_shadow for W-074, rr-4aa541158110faef9186: "matches_russian": false.
+  # check_text on the checked forms, rr-d712e23fa5eb886c849d: zero Russian-shadow suspicions.
+  quoted_forms: clean
+  # search_text, T-102 / 1-klas-bukvar-zaharijchuk-2025-1_s0012, rr-758658646a7fcb815858:
+  # "Вимов перший звук у словах — назвах предметів." The plan builds from sound to glyph,
+  # then from whole-word recognition to reading and model-supported copying.
+  sequencing: clean
+  # The sound work and the greetings advance to new operations. The combined encounter
+  # has its own job in the closing lesson. No count is used as a quota.
+  sizing: clean
+  # query_grac, W-074, rr-108d7ec7b92acfb21d89: "relative = 5.96 per million" (lemma-level).
+  # Exact PULS miss for W-074 (rr-89cdcec0eab33047157e). Its early use is grounded by
+  # search_resources, catalogue 206, rr-779ac9ae28bd820415d4: "ULP 1-01 Informal Greetings in Ukrainian".
+  inventory: [F-02]
+  # The plan report shows matching and sound-count comparison, role sorting, letter
+  # reassembly, and turn ordering. Repeated quizzes progress from recognizing sounds
+  # and choosing peer replies to stress transfer and greeting repair. The two order
+  # tasks move from choosing courtesy turns to placing them in a reception exchange.
+  # search_text, 1-klas-bukvar-zaharijchuk-2025-1_s0009, rr-befc93c6069b6241943e:
+  # "Вимов наголошений склад." Lesson 4 adapts this operation for listening.
+  activities: [F-01]
+  # search_text, T-107 / 2-klas-ukrmova-vashulenko-2019-1_s0002, rr-c573260c090430bac362:
+  # "[а], [о], [у], [е], [и], [і]." T-110 / 5-klas-ukrmova-avramenko-2022_s0083,
+  # rr-75cbad5c785ad5da62ae: "[йа], [йу], [йе] — два звуки:".
+  # verify_stress, W-074/W-237/W-200/W-236, rr-585263af6a94688ccaad,
+  # rr-8b587d0f85757873143c, rr-21f965e36310fa3107b2, rr-842d170ef6891e4fb59b:
+  # "приві́т", "ра́нок", "ве́чір", "до́бре". The examples for V-125 and V-138 have
+  # "ене́ргія" and "дити́на", rr-4be8dacd5e5b00b2d352 and rr-66d0e6ffd799359d7f72.
+  evidence_fit: clean
+  # Lesson 4 serves S-101 and S-102. search_text, T-103 / 5-klas-ukrmova-zabolotnyi-2023_s0069,
+  # rr-65c3a85150ef9ee5fd6a, supports hearing stress. T-111 / 8-klas-ukrmova-zabolotnyi-2025_s0047,
+  # rr-5ff29408bbcea7540cec, supports the unscored contour descriptions under arc §13.
+  # search_resources, catalogue 206 and 317, rr-779ac9ae28bd820415d4, grounds early greetings.
+  standard_and_ulp: clean
+  # Lesson 1 uses the alphabet overview to support sound and letter practice within a teaching lesson.
+  about_lesson_no_activities: clean
+  # Lesson 2 s1 points to the second beat of V-126's example word before V-138 is tested.
+  # Lesson 3 s1 models the V-129 opener before a1 and V-141 in a4. V-113 stays in exposure.
+  # search_text, T-102 / 1-klas-bukvar-zaharijchuk-2025-1_s0012, rr-758658646a7fcb815858.
+  activities_taught_only: clean
+  # English sets the situations. Answering the scored context items requires hearing
+  # the Ukrainian clip or recognizing taught Ukrainian print. The recap's no-playback work is print only.
+  # search_text, X-101 / 8-klas-ukrmova-avramenko-2025_s0104, rr-f58483a2da6db4e63394.
+  activities_practise_language: clean
+  # search_resources, catalogue 206 and 317, rr-779ac9ae28bd820415d4, and search_text,
+  # ULP S1L1 ulp-1-00-lesson-notes_l0001_w002, rr-2ba417335078f42717bc.
+  # Recorded exchanges start from a familiar person or a reception desk, and English explains their purpose.
+  ulp_style_benchmark: clean
+  # verify_stress, V-113 / W-274, rr-4ffaa2ea6d5dcc2c8bbc: "па-па — pending".
+  no_filler_prose: [F-03]
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - { lesson: 5, activity: a2, quote: "Replay V-111 with its English cue, then try it when meeting either person." }
+      - { lesson: 6, step: s1, field: task.instruction_en, quote: "With a receptionist, use the time-appropriate greeting and formal farewell from lesson 5." }
+    dimension: activity
+    severity: MINOR
+    claim: >-
+      Lesson 5 rehearses the general greeting V-111 with either person, including a receptionist.
+      The recap lists only the openings it associates with times of day for that role, while
+      its success criterion asks whether the opening fits the situation. Name the time-specific greeting
+      as this rehearsal's target so a learner can distinguish the task constraint from the greeting's use.
+      search_text, 10-klas-ukrajinska-mova-avramenko-2018_s0107, models the general greeting in a first meeting.
+    expected: "Вітаю! Я — Олег."
+    evidence: { receipt: "rr-05d3107fb1eefd64af51" }
+  - id: F-02
+    status: active
+    locations:
+      - { lesson: 3, step: s2, quote: "Introduce W-236 as “well” or “fine” in reply to an English check-in." }
+    dimension: evidence_use
+    severity: MINOR
+    claim: >-
+      W-236 teaches the adverbial status reply and carries the tag adv:compb:predic.
+      Its pinned PULS locator 4688 points to the particle. query_cefr_level returns
+      the A1 adverb at row 4689. The word-store owner can correct the locator and
+      hash while retaining the taught reply.
+    expected: "добре (A1, прислівник)"
+    evidence: { receipt: "rr-c87862db62c1586f4e10" }
+  - id: F-03
+    status: active
+    locations:
+      - { lesson: 3, step: s2, field: teach, quote: "Position 2 owns the V-113 farewell as a recognition item pending exact-form stress verification." }
+    dimension: no_filler_prose
+    severity: MINOR
+    claim: >-
+      The sentence records arc ownership and a verification status inside the teaching prose.
+      Keep that note with the evidence metadata and retain the concrete instruction to play V-113
+      with its meaning. query_cefr_level, PULS entry for па-па, records the item as an A1 interjection.
+      The plan can keep it as listening exposure while its exact-form stress remains pending.
+    expected: "па-па (A1, вигук)"
+    evidence: { receipt: "rr-6f134fbe3a3cbc1b7069" }
+  - id: F-04
+    status: active
+    locations:
+      - { field: focus, quote: "The letter, context and copying activities can also be done in text." }
+      - { lesson: 5, activity: a3, quote: "Without playback, show the mismatch and its replacement in English as an unscored worked example." }
+    dimension: job
+    severity: MINOR
+    claim: >-
+      The focus promises text completion of the context activities. Lesson 5's repair task
+      requires the learner to identify and replace a Ukrainian clip, while its text route shows
+      a worked English example. State that text supports letter work, copying and worked review,
+      and that choosing and rehearsing the spoken turns requires playback. search_text, X-101 /
+      8-klas-ukrmova-avramenko-2025_s0104, supplies the exercise model of identifying Ukrainian
+      etiquette formulas orally.
+    expected: "Визначте етикетні формули ділового спілкування (усно)."
+    evidence: { receipt: "rr-f58483a2da6db4e63394" }
