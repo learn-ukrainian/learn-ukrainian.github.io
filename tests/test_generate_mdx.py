@@ -162,8 +162,8 @@ Practice there.
     assert "act-1 inline greeting" in lesson_tab
     assert "act-2 inline thanks" in lesson_tab
 
-    assert "### act-1 inline greeting\n\n*(див. розділ, §Section One)*" in tab3
-    assert "### act-2 inline thanks\n\n*(див. розділ, §Section Two)*" in tab3
+    assert "### act-1 inline greeting\n\n*(див. розділ, §Section One — see this section in the lesson)*" in tab3
+    assert "### act-2 inline thanks\n\n*(див. розділ, §Section Two — see this section in the lesson)*" in tab3
     assert "### act-3 workbook yes\n\n<Quiz" in tab3
     assert "### act-4 workbook no\n\n<Quiz" in tab3
     assert "*(see lesson)*" not in tab3
@@ -222,7 +222,7 @@ Practice here.
 
     assert "Inline fill duplicate" in lesson_tab
     assert "<FillIn" in lesson_tab
-    assert "### Inline fill duplicate\n\n*(див. вкладку «Урок»)*" in tab3
+    assert "### Inline fill duplicate\n\n*(див. вкладку «Урок» — see the Lesson tab)*" in tab3
     assert tab3.count("Inline fill duplicate") == 1
     assert "<FillIn" not in tab3
     assert "Workbook-only quiz" in tab3
@@ -266,8 +266,8 @@ subtitle: Test
     tab3 = mdx.split('<TabItem label="Вправи — Activities">', 1)[1].split("</TabItem>", 1)[0]
 
     assert "No workbook activities for this module; see the Lesson tab." not in tab3
-    assert "### Inline one\n\n*(див. вкладку «Урок»)*" in tab3
-    assert "### Inline two\n\n*(див. вкладку «Урок»)*" in tab3
+    assert "### Inline one\n\n*(див. вкладку «Урок» — see the Lesson tab)*" in tab3
+    assert "### Inline two\n\n*(див. вкладку «Урок» — see the Lesson tab)*" in tab3
     assert "<Quiz" not in tab3
     assert "*(see lesson)*" not in tab3
 
