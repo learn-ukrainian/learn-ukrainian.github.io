@@ -1,0 +1,136 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-19-p2-c1"
+  attempt_id: "a1-19-p2-c1-15"
+  manifest_sha256: "4d173884af61dac8ad4d7271b98de3ea0ce6ef16cc49fe4d567013e65067484d"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "32d3c1bb903420c0d9021945cbd1bbc5a6ef0efacee6da6dfc30576f803415cc"
+checks:
+  # Lesson 6 is a practical recap. The learner chooses a recipient and time, makes
+  # a seat decision, and rehearses the Ukrainian turns. Copying is a separate task.
+  closing_shape: clean
+  # The title and subtitle match the lesson jobs. The overview names the letters
+  # and utterances and distinguishes whole-word recognition from decoding.
+  title_describes_job: clean
+  # The title and subtitle make no inventory count claim. The overview's twelve
+  # letters match the generated scope sidecar.
+  title_quantities: clean
+  # verify_words rr-9106b2f33909b7991c84 returned "Found: 35/35".
+  # inspect_words rr-0808a1980b3a1ed4f22f confirms marker-free analyses in context,
+  # including привіт, VESUM entry 310865, and ні, VESUM entry 239112.
+  # check_russian_shadow for привіт rr-a94bcb72f6a0a61b3188 returned
+  # "matches_russian": false. Batch check_text rr-05abf07fdaaac464cd61 agreed.
+  quoted_forms: clean
+  # The prior state has no acquired letters. Lesson 1 starts by ear, and lesson 3
+  # supplies the remaining letters for supported reading and copying. search_text
+  # T-110, 5-klas-ukrmova-avramenko-2022_s0083, rr-878e302360bd73bc51f2
+  # confirms the word-initial two-sound model for Я.
+  sequencing: clean
+  # Each lesson has a distinct job. The three letter groups have separate
+  # practice, and the recap combines the encounter turns in one rehearsal.
+  sizing: clean
+  # The PULS miss for W-074 is a coverage gap. Public ULP S1 L1, catalogue 206,
+  # search_resources rr-1c646a0d9b8faa8930aa, supplies a beginner-use precedent.
+  # T-108, 6-klas-ukrmova-litvinova-2023_s0261, rr-d2324ae870a1cce451e1,
+  # supports the speaker and addressee contrast. The plan recycles the time
+  # words into the stress and greeting work.
+  inventory: [F-02]
+  # The plan report shows six workbook types across eleven activities. The quizzes
+  # move from sound recognition to situational choices, stress transfer and
+  # greeting repair. Matching, sorting, rebuilding and ordering vary the
+  # operations. The two ordering tasks move from courtesy turns to a reception
+  # exchange. In lesson 6, "Decide whether to accept the seat." changes the
+  # spoken answer. T-106 and X-101, search_text
+  # 8-klas-ukrmova-avramenko-2025_s0104, rr-c22d3c87d314520f1705,
+  # support the greeting, thanks and farewell sequence.
+  activities: clean
+  # T-107, search_text 2-klas-ukrmova-vashulenko-2019-1_s0002,
+  # rr-2719db47254c53af7b3e, lists the six vowels. T-103,
+  # 5-klas-ukrmova-zabolotnyi-2023_s0069, rr-7bb362a86323854b9eef,
+  # supports the stress task. V-112's one-person farewell is backed by the ВТС
+  # entry бувати, search_slovnyk_me rr-80bbad92f64298ef1f34.
+  evidence_fit: clean
+  # Lesson 4 serves S-101 and S-102. T-111,
+  # 8-klas-ukrmova-zabolotnyi-2025_s0047, rr-0d9dfe835bf33cb02f17,
+  # supports the unscored contour preview. Public ULP S1 L1 and L2,
+  # catalogue 206 and 317, rr-1c646a0d9b8faa8930aa, support early greetings.
+  standard_and_ulp: [F-01]
+  # The five teaching lessons each practise language, including the first
+  # lesson's oral greeting and letter work. There is no about lesson.
+  about_lesson_no_activities: clean
+  # Lesson 2 models the second beat before the excerpt quiz. Lesson 3 models
+  # both seat replies before scoring them. Lesson 4 applies the taught stress
+  # operation to W-236, which verify_stress rr-349704956f5a65e58c44
+  # confirms as "добре — ok: до́бре".
+  activities_taught_only: clean
+  # Scored listening requires processing a Ukrainian recording. Print tasks
+  # require Ukrainian glyph or word recognition. The text-only worked routes
+  # leave the listening items unscored.
+  activities_practise_language: clean
+  # The peer greeting exchange and recorded reception turns give the English
+  # scaffolding an immediate purpose. Public ULP S1 L1 and L2, search_resources
+  # catalogue 206 and 317, rr-1c646a0d9b8faa8930aa, support that progression.
+  ulp_style_benchmark: clean
+  no_filler_prose: [F-03]
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - lesson: 1
+        step: s2
+        field: teach
+        quote: "publisher's full 33-letter printed alphabet table, named in words without a web address or link"
+    dimension: evidence_gap
+    severity: MAJOR
+    claim: >-
+      Arc §13 Decision B requires learners to see the full printed alphabet as an unscored reference.
+      Lesson 1 names the table, but V-121 supplies an audio file and credits the table only in pack
+      metadata. V-101 is optional video exposure. The pack builder should give learners access to the
+      printed reference through a bound resource while keeping the lesson prose free of a URL and
+      preserving the four-letter practice scope. search_resources catalogue record 517 identifies
+      the publisher's reference.
+    evidence:
+      receipt: "rr-ab00ce06fff767adfde9"
+    expected: "Alphabet — Ukrainian Phrasebook for Helping Refugees"
+
+  - id: F-02
+    status: active
+    locations:
+      - lesson: 3
+        step: s2
+        field: teach
+        quote: "Introduce W-236 as “well” or “fine” in reply to an English check-in."
+    dimension: evidence_use
+    severity: MINOR
+    claim: >-
+      W-236 teaches the adverbial status reply, but its CEFR metadata points to the particle row.
+      query_cefr_level identifies PULS row 4688 as the particle and row 4689 as the adverb.
+      Correct the word-store binding. The level is A1 in both rows and the planned use is supported.
+    evidence:
+      receipt: "rr-c2138d638dac0227797b"
+    expected: "добре (A1, прислівник)"
+
+  - id: F-03
+    status: active
+    locations:
+      - lesson: 3
+        step: s2
+        field: teach
+        quote: "Position 2 owns the V-113 farewell as a recognition item pending exact-form stress verification."
+    dimension: no_filler_prose
+    severity: MINOR
+    claim: >-
+      This sentence records curriculum ownership and verification status. The adjacent instructions
+      already tell the writer to play V-113 as a recognition-only farewell and give its English
+      meaning. Keep the pending stress lookup for W-274 in the evidence metadata.
+    unsupported_by_source:
+      searches:
+        - receipt: "rr-75e4000259400f9999e0"
+          outcome: "no_hits"
+    expected: "па-па — pending"
