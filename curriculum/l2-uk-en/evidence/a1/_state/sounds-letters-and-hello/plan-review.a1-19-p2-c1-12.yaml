@@ -1,0 +1,119 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-19-p2-c1"
+  attempt_id: "a1-19-p2-c1-12"
+  manifest_sha256: "57fee40d00d31edcacc7aa6f691509c7b8fe68aed5ec2a9c1a0b4f47472d3f41"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "c45ae26f08e0ad33d9153dcbf8225a678c0ee60f0966c8d4b6305362a102730e"
+checks:
+  closing_shape: clean
+  # L6 s1 varies the recipient, time and seat decision. The learner selects and says Ukrainian turns, then reads and copies the greeting.
+  # search_text, 8-klas-ukrmova-avramenko-2025_s0104, rr-ea4375c5e747a6e3ebae, supports the exchange and greeting model.
+  # inspect_words, VESUM 239112, rr-7bf0543d12a05af952e7, attests the negative reply taught in L3 s2 and reused in the recap.
+  title_describes_job: clean
+  title_quantities: clean
+  quoted_forms: clean
+  # verify_words, VESUM batch 09e3faded07fcf72db9e2e78be2d8b83c45d168d8cdc3af021f089937f20f3be, rr-55870f15802ca4c8c679, returned "Found: 36/36".
+  # inspect_words, rr-7bf0543d12a05af952e7, confirms the relevant marker-free analyses. query_pravopys §45, rr-663c5c4d2ea29e88ed4b, supports initial capitals for standalone utterances.
+  # check_russian_shadow, rr-466e9056b2c67af0c5cd, returned "matches_russian": false for W-074. The phrase uses are separately attested.
+  sequencing: [F-03]
+  sizing: clean
+  # The staged sound and print lessons, stress and courtesy work, time-of-day exchanges and practical recap each have a distinct job.
+  inventory: clean
+  # query_cefr_level, PULS 37 and 671, rr-b55a07ea8c729eaba952 and rr-1eebbb017714f8f28e60, attests the two A1 pronouns.
+  # PULS has no result for W-074 (rr-98822cfa32119c84bd79). Its early teaching precedent is search_text, ulp-1-00-lesson-notes_l0001_w002, rr-73715fb03493c2ac0961.
+  # search_slovnyk_me, ВТС бувати, rr-84c56ecb19ff574c8371, supports the one-person farewell. W-274 remains listening exposure while verify_stress is pending (rr-294edd20aefaaf8fcaf4).
+  # query_grac returned no cached frequency for W-074 (rr-4a4821748aea97c22535). The inventory judgement rests on attested use and planned reuse.
+  activities: clean
+  # The workbook moves from matching and sound-count comparison to role sorting, letter assembly, contextual repair and exchange ordering.
+  # Repeated quizzes serve different operations, including sound-to-letter recognition, choosing a spoken response and locating stress in a familiar recording.
+  # L5 a3 gives a repair task with Ukrainian clips. L6 s1 requires contextual choices in a spoken exchange, with copying as an additional print task.
+  evidence_fit: [F-04]
+  standard_and_ulp: clean
+  # S-101 and S-102 are served by L4 stress listening and the unscored contour preview. search_text confirms T-103 and T-111 at rr-82edc1c637fa089a6cae and rr-8e93115b22f3e1e3118e.
+  # search_resources, catalogue 517, rr-088e41989609a9666297, identifies the publisher alphabet reference credited in V-121.
+  # search_resources, catalogue 206 and 317, rr-7c167d7bd305d296f360, confirms the early ULP sequence for informal greetings, formal greetings and leave-taking.
+  about_lesson_no_activities: clean
+  activities_taught_only: [F-02]
+  activities_practise_language: [F-01]
+  ulp_style_benchmark: clean
+  # search_text, ulp-1-00-lesson-notes_l0001_w002 and ulp-1-00-lesson-notes_l0002_w002, rr-73715fb03493c2ac0961 and rr-3f4b8457e927368d36bd, supports the greeting-response and register progression.
+  # The peer call and response, courtesy turns and reception exchange adapt that presentation to the early-A1 English support and the staged print inventory.
+  no_filler_prose: [F-05]
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - {lesson: 1, activity: a3, field: focus, quote: "match the same four cues to the four worked English sound cards"}
+    dimension: activities_practise_language
+    severity: MAJOR
+    claim: >-
+      The no-playback route asks the learner to match English cues to English cards.
+      The learner can complete the match without attending to a Ukrainian letter or sound.
+      The source operation in search_text, 1-klas-bukvar-zaharijchuk-2025-1_s0063, asks which
+      letter represents the sound. Make the four acquired Ukrainian letters the matching
+      targets for the unscored print route.
+    evidence: {receipt: "rr-a9a91f0478ebcab3b6e8"}
+    expected: "Яка буква його позначає?"
+  - id: F-02
+    status: active
+    locations:
+      - {lesson: 1, activity: a3, field: focus, quote: "the y sound and the open vowel together before the word for apple"}
+      - {lesson: 1, activity: a3, field: focus, quote: "the closed-lips hum before the word for carrot"}
+      - {lesson: 1, step: s2, field: teach, quote: "the complete two-sound cue at the start of the V-123 example"}
+    dimension: activities_taught_only
+    severity: MAJOR
+    claim: >-
+      The workbook directs the learner to the portion before each example word for V-123
+      and V-124. The teaching step models the opening of each example word. For V-123,
+      search_text on T-110, 5-klas-ukrmova-avramenko-2022_s0083, places the two-sound
+      example at the beginning of the word. V-124 likewise specifies the example's initial
+      sound. Put both workbook cues at the start of their example words so learners can
+      use the listening operation they rehearsed.
+    evidence: {receipt: "rr-e1a4e18cdcbe72efb784"}
+    expected: "на початку слова: Ялта [йалта], юшка [йушка];"
+  - id: F-03
+    status: active
+    locations:
+      - {lesson: 2, step: s1, field: teach, quote: "five vowel letters are shown in this lesson"}
+    dimension: plan_defect
+    severity: MINOR
+    claim: >-
+      The lesson-wide count is misleading because Lesson 2 also reuses written я in the
+      speaker-label sort. search_text, 2-klas-ukrmova-bolshakova-2019-1_s0034, includes я
+      among the letters that represent vowel sounds. Say that the sound demonstration pairs
+      five of the six vowel sounds with their letters and presents the sixth by ear. This
+      keeps the scheduled letter introduction in position 3.
+    evidence: {receipt: "rr-daa9a662fa8d95c1b9df"}
+    expected: "а, о, у, е, и, і, я, ю, є, ї"
+  - id: F-04
+    status: active
+    locations:
+      - {lesson: 3, step: s2, field: teach, quote: "Introduce W-236 as “well” or “fine” in reply to an English check-in."}
+    dimension: evidence_use
+    severity: MINOR
+    claim: >-
+      W-236 binds its predicative adverb to PULS row 4688. query_cefr_level identifies
+      4688 as the particle and 4689 as the A1 adverb. The pack owner should bind the
+      adverb row for the existing status reply.
+    evidence: {receipt: "rr-35671d644677937526ea"}
+    expected: "добре (A1, прислівник)"
+  - id: F-05
+    status: active
+    locations:
+      - {lesson: 4, step: s1, field: teach, quote: "This instruction supersedes the older three-diagram note in the evidence record."}
+    dimension: no_filler_prose
+    severity: MINOR
+    claim: >-
+      The supersession sentence refers to a note absent from the pinned T-111 record.
+      The preceding sentence already assigns the unscored contour preview, and
+      search_text, 8-klas-ukrmova-zabolotnyi-2025_s0047, supplies the descriptions.
+      Remove the stale editorial sentence from the teaching field.
+    evidence: {receipt: "rr-8e93115b22f3e1e3118e"}
+    expected: "В усному мовленні в кінці розповідного речення тон понижуємо."
