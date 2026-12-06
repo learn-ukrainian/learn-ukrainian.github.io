@@ -610,6 +610,14 @@ def _check_workbook_presence(report: Report, plan: dict) -> None:
 def _check_overview_en(report: Report, plan: dict, *, provisional: bool, strict: bool) -> None:
     """Require learner-facing English overview_en on new A1 Contract 1 submissions."""
     overview = plan.get("overview_en")
+    if overview is not None and plan["level"] != "a1":
+        _fail(
+            report,
+            codes.OVERVIEW_EN_LEVEL,
+            f"overview_en is A1-only: a {plan['level']} module adds no English overview "
+            "(A2 is Ukrainian and the English share is never raised, requirement R-15)",
+        )
+        return
     if overview is not None:
         stripped = overview.strip() if isinstance(overview, str) else ""
         if len(stripped) < 40 or not re.search(r"[A-Za-z]", stripped):

@@ -84,6 +84,9 @@ concretely what is taught — the actual sounds, words, forms, or cited facts �
 journey, or motivational filler talk; optional in schema so already-promoted plans stay valid,
 required on every new A1 Contract 1 `--provisional-pack` submission as `overview_en_missing`,
 copied into arc data by `build_arc_landing.py`, and rendered on the module page introduction).
+`overview_en` is A1-only: the validator refuses it on any plan above A1 as `overview_en_level`,
+because from A2 the English share is never raised (R-15). A Ukrainian-language module overview
+for A2 and above is future work.
 
 Removed from the plan (they move): `minutes` (computed, §2a); `content_outline` and the module-level `word_target`
 (→ per lesson); `references` and `vocabulary_hints` (→ evidence pack); `pedagogy: PPP` as a

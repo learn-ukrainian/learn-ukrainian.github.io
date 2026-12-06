@@ -233,6 +233,7 @@ A1_CHOICE_UNREPRESENTABLE = "a1_choice_unrepresentable"
 A1_CHOICE_UNDECLARED = "a1_choice_undeclared"
 A1_CHOICE_CHECKED = "a1_choice_checked"
 OVERVIEW_EN_MISSING = "overview_en_missing"
+OVERVIEW_EN_LEVEL = "overview_en_level"
 LEARNER_READ_REF_NOT_PRINTABLE = "learner_read_ref_not_printable"
 LEARNER_READ_WORD_NOT_IN_PRINT = "learner_read_word_not_in_print"
 
@@ -425,6 +426,7 @@ DESCRIPTIONS = {
     A1_CHOICE_UNDECLARED: "failure on new provisional plans, not_checked on older promoted plans: choice item declarations are missing",
     A1_CHOICE_CHECKED: "note: a declared A1 choice item has an admitted kind and the required sources",
     OVERVIEW_EN_MISSING: "failure on new A1 provisional plans, not_checked on older promoted plans: learner-facing overview_en is missing or blank",
+    OVERVIEW_EN_LEVEL: "failure (R-15): overview_en is A1-only; a plan above A1 carries no English overview",
     LEARNER_READ_REF_NOT_PRINTABLE: "failure (C21): learner_reads references a record without printable pack text",
     LEARNER_READ_WORD_NOT_IN_PRINT: "failure (C21): a learner_reads selection does not occur in the record's exact print",
 }
