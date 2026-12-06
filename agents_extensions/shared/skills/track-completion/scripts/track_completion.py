@@ -2693,8 +2693,18 @@ def verify_deployment_receipt(
             deployment_marker_body = response.read()
     except OSError as exc:
         raise CompletionError(f"Cannot fetch the immutable deployment marker: {exc}") from exc
-    expected_marker_body = f"{workflow['head_sha']}\n".encode()
-    if marker_status != 200 or deployment_marker_body != expected_marker_body:
+    # Pre-split deployments serve "<head>\n"; atlas site split v10 §4.1 deployments
+    # serve the canonical JSON marker whose sha is the head.
+    marker_is_json = deployment_marker_body != f"{workflow['head_sha']}\n".encode()
+    marker_ok = marker_status == 200
+    if marker_ok and marker_is_json:
+        from scripts.deploy.main_atlas_serving import parse_marker
+
+        try:
+            parse_marker(deployment_marker_body, sha=workflow["head_sha"])
+        except ValueError:
+            marker_ok = False
+    if not marker_ok:
         raise CompletionError("Production does not expose the immutable marker for the exact workflow head")
     request = urllib.request.Request(
         url,
@@ -2747,6 +2757,11 @@ def verify_deployment_receipt(
                 "deployment_marker_url": deployment_marker_url,
                 "deployed_head_sha": workflow["head_sha"],
                 "deployment_marker_body_sha256": sha256_bytes(deployment_marker_body),
+                **(
+                    {"deployment_marker_body": deployment_marker_body.decode("ascii")}
+                    if marker_is_json
+                    else {}
+                ),
                 "verified_at": _iso(_now()),
             },
         },

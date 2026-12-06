@@ -86,7 +86,13 @@ With `ATLAS_WORD_CARD_PREVIEW` unset, no preview routes are generated.
 ### Deployment marker
 
 Each run also writes `.well-known/learn-ukrainian-deployment-<sha>.txt`, where
-`<sha>` is the full deployed commit SHA. Its body is exactly that SHA plus one
+`<sha>` is the full deployed commit SHA. Its body is the canonical JSON marker
+of atlas site split v10 §4.1 (sorted keys, compact separators, ASCII, one
+trailing newline) whose `sha` is that commit. It also names the run attempt,
+the Atlas serving `mode`, the served pin and the served tree's digest and route
+set. `scripts/deploy/main_atlas_serving.py` writes it, together with
+`/atlas-base.json` (`{base, sha, served_pin_sha256}`, the Atlas base the mode
+serves). Deployments made before the split served exactly the SHA plus one
 newline. The pinned `upload-pages-artifact` action drops dot-named paths
 unless `include-hidden-files` is `true`, and with it set would publish every
 hidden path. `scripts/deploy/verify_pages_deployment_marker.py` therefore runs
@@ -105,11 +111,13 @@ check the live marker read-only:
 sha='<full deployed commit SHA>'  # replace with the 40-hex SHA
 curl --fail --silent --show-error \
   "https://learn-ukrainian.github.io/.well-known/learn-ukrainian-deployment-${sha}.txt" \
-  | cmp - <(printf '%s\n' "$sha") && echo "marker OK: $sha"
+  | .venv/bin/python -c 'import sys; from scripts.deploy.main_atlas_serving import parse_marker; print(parse_marker(sys.stdin.buffer.read(), sha=sys.argv[1])["mode"])' "$sha" \
+  && echo "marker OK: $sha"
 ```
 
-`--fail` turns the Pages 404 page into an error, and `cmp` refuses any other
-body.
+Run it from the repository root. `--fail` turns the Pages 404 page into an
+error, and `parse_marker` refuses any body that is not the canonical marker of
+that commit. The `settle` job runs the full live check for each deploy attempt.
 
 ## Values, coverage and unresolved dependencies
 

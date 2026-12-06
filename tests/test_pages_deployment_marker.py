@@ -7,15 +7,16 @@ closed on every other hidden path or malformed marker.
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import shutil
-import subprocess
 from pathlib import Path
 
 import pytest
 import yaml
 
+from scripts.deploy import main_atlas_serving as serving
 from scripts.deploy.verify_pages_deployment_marker import (
     MarkerAuditError,
     audit,
@@ -28,6 +29,35 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = REPO_ROOT / ".github" / "workflows" / "deploy-pages.yml"
 SHA = "8fec22bb97493523f45d2349957d7da47053487b"
 OTHER_SHA = "df201f34537acecf20921c3cc5c383cdd2790b4d"
+PIN = {
+    "source_repo": "learn-ukrainian/learn-ukrainian.github.io",
+    "source_sha": "1" * 40,
+    "asset_id": 4242,
+    "asset_sha256": "a" * 64,
+    "data_version": "atlas-v1-0123456789abcdef",
+    "manifest_sha256": "b" * 64,
+}
+
+
+def _marker_doc(sha: str = SHA, **overrides: object) -> dict[str, object]:
+    doc: dict[str, object] = {
+        "sha": sha,
+        "run_id": 101,
+        "run_attempt": 1,
+        "served_pin_sha256": None,
+        "mode": "bootstrap",
+        "tree_digest": "c" * 64,
+        "route_set_sha256": "d" * 64,
+        "l2_fallback_sha": None,
+        "pin": PIN,
+    }
+    doc.update(overrides)
+    return doc
+
+
+def _marker_body(sha: str = SHA, **overrides: object) -> bytes:
+    """Atlas site split v10 §4.1: the canonical JSON marker for ``sha``."""
+    return serving.canonical_json(_marker_doc(sha, **overrides))
 
 
 def _site(tmp_path: Path, *, marker: bool = True) -> Path:
@@ -39,7 +69,7 @@ def _site(tmp_path: Path, *, marker: bool = True) -> Path:
     (dist / "lexicon-v2" / "a" / "index.html").write_text("<p>a</p>", encoding="utf-8")
     if marker:
         (dist / ".well-known").mkdir()
-        (dist / ".well-known" / marker_name(SHA)).write_bytes(f"{SHA}\n".encode("ascii"))
+        (dist / ".well-known" / marker_name(SHA)).write_bytes(_marker_body())
     return dist
 
 
@@ -58,19 +88,40 @@ def test_valid_marker_with_visible_assets_is_the_only_hidden_output(tmp_path: Pa
 def test_workflow_emit_step_output_passes_the_audit(tmp_path: Path) -> None:
     """Contract drift: the verifier must accept exactly what the workflow's emit step writes."""
     workflow = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
-    emit = next(s for s in workflow["jobs"]["build"]["steps"] if s.get("name") == "Emit immutable deployment marker")
-    site = tmp_path / "site"
-    (site / "dist").mkdir(parents=True)
-    bash = shutil.which("bash")
-    assert bash is not None
-    subprocess.run(
-        [bash, "-euo", "pipefail", "-c", emit["run"]],
-        cwd=site,
-        env={"PATH": os.environ.get("PATH", ""), "GITHUB_SHA": SHA},
-        check=True,
-        timeout=30,
+    emit = next(
+        s
+        for s in workflow["jobs"]["build"]["steps"]
+        if s.get("name") == "Check Atlas serving rules and emit the deployment identity"
     )
-    assert audit(site / "dist", SHA).read_bytes() == f"{SHA}\n".encode("ascii")
+    assert "scripts/deploy/main_atlas_serving.py emit site/dist" in emit["run"]
+    dist = tmp_path / "dist"
+    (dist / "atlas-main").mkdir(parents=True)
+    served_raw = serving.canonical_json({**PIN, "mode": "local", "tree_digest": "c" * 64, "atlas": None})
+    plan = serving.Plan(
+        mode="local",
+        pin=PIN,
+        served_pin_sha256=serving.sha256_hex(served_raw),
+        l2_fallback_sha=None,
+        expected_tree_digest="c" * 64,
+        served_raw=served_raw,
+    )
+    plan_path = tmp_path / "plan.json"
+    plan_path.write_text(json.dumps(plan.to_json()), encoding="utf-8")
+    metrics_path = tmp_path / "metrics.json"
+    metrics_path.write_text(
+        json.dumps({"tree_digest": "c" * 64, "route_set_sha256": "d" * 64, "install_dir": "atlas-main"}),
+        encoding="utf-8",
+    )
+    argv = ["emit", str(dist), "--plan", str(plan_path), "--metrics", str(metrics_path)]
+    argv += ["--sha", SHA, "--run-id", "101", "--run-attempt", "2"]
+    assert serving.main(argv) == 0
+    body = audit(dist, SHA).read_bytes()
+    assert serving.parse_marker(body, sha=SHA)["run_attempt"] == 2
+    assert json.loads((dist / "atlas-base.json").read_bytes()) == {
+        "base": "/atlas-main",
+        "sha": SHA,
+        "served_pin_sha256": plan.served_pin_sha256,
+    }
 
 
 def test_absent_marker_is_refused(tmp_path: Path) -> None:
@@ -112,19 +163,35 @@ def test_marker_for_a_different_sha_is_refused(tmp_path: Path) -> None:
 @pytest.mark.parametrize(
     "body",
     [
-        SHA.encode("ascii"),
-        f"{SHA}\n\n".encode("ascii"),
-        f"{SHA}\r\n".encode("ascii"),
-        f"{OTHER_SHA}\n".encode("ascii"),
+        _marker_body().rstrip(b"\n"),
+        _marker_body() + b"\n",
+        _marker_body().replace(b"\n", b"\r\n"),
+        _marker_body(OTHER_SHA),
+        json.dumps(_marker_doc(), indent=2).encode("ascii") + b"\n",
+        f"{SHA}\n".encode("ascii"),
+        serving.canonical_json({k: v for k, v in _marker_doc().items() if k != "tree_digest"}),
+        _marker_body(served_pin_sha256="e" * 64),
+        _marker_body(run_attempt=0),
         b"",
     ],
-    ids=["missing-newline", "extra-newline", "crlf", "wrong-sha", "empty"],
+    ids=[
+        "missing-newline",
+        "extra-newline",
+        "crlf",
+        "wrong-sha",
+        "not-canonical",
+        "pre-split-plain-sha",
+        "missing-field",
+        "bootstrap-with-served-pin",
+        "bad-attempt",
+        "empty",
+    ],
 )
 def test_wrong_marker_bytes_are_refused(tmp_path: Path, body: bytes) -> None:
-    """Body-contract defect: the body is exactly the SHA plus one LF."""
+    """Body-contract defect: the body is the canonical v10 JSON marker for this SHA plus one LF."""
     dist = _site(tmp_path)
     (dist / ".well-known" / marker_name(SHA)).write_bytes(body)
-    _refused(dist, r"body is not exactly")
+    _refused(dist, r"is not the canonical marker")
 
 
 @pytest.mark.parametrize("hidden", [".env", ".DS_Store", ".git/config", ".github/workflows/x.yml", ".nojekyll"])
@@ -188,7 +255,7 @@ def test_symlinked_well_known_is_refused(tmp_path: Path) -> None:
     dist = _site(tmp_path, marker=False)
     real = tmp_path / "elsewhere"
     real.mkdir()
-    (real / marker_name(SHA)).write_bytes(f"{SHA}\n".encode("ascii"))
+    (real / marker_name(SHA)).write_bytes(_marker_body())
     (dist / ".well-known").symlink_to(real, target_is_directory=True)
     _refused(dist, r"\.well-known is a symlink")
 
@@ -198,7 +265,7 @@ def test_symlinked_marker_is_refused(tmp_path: Path) -> None:
     dist = _site(tmp_path)
     marker = dist / ".well-known" / marker_name(SHA)
     target = tmp_path / "target.txt"
-    target.write_bytes(f"{SHA}\n".encode("ascii"))
+    target.write_bytes(_marker_body())
     marker.unlink()
     marker.symlink_to(target)
     _refused(dist, r"is a symlink")
@@ -239,7 +306,7 @@ def _change_well_known(dist: Path, scratch: Path, change: str) -> None:
         (scratch / "moved" / ".private").write_text("x", encoding="utf-8")
         well_known.symlink_to(scratch / "moved", target_is_directory=True)
     elif change == "marker-replaced-same-bytes":
-        (scratch / "copy.txt").write_bytes(f"{SHA}\n".encode("ascii"))
+        (scratch / "copy.txt").write_bytes(_marker_body())
         os.replace(scratch / "copy.txt", marker)
     else:  # well-known-replaced-same-content
         shutil.copytree(well_known, scratch / "copy")
@@ -251,7 +318,7 @@ def _change_well_known(dist: Path, scratch: Path, change: str) -> None:
     ("change", "match"),
     [
         ("extra-child", r"unexpected entries: \.well-known/\.private"),
-        ("marker-body", r"body is not exactly"),
+        ("marker-body", r"is not the canonical marker"),
         ("marker-symlink", r"is a symlink"),
         ("well-known-symlink", r"\.well-known is a symlink"),
         ("marker-replaced-same-bytes", r"replaced during the audit"),

@@ -497,6 +497,7 @@
                     },
                     "deployed_head_sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
                     "deployment_marker_body_sha256": {"$ref": "#/$defs/sha"},
+                    "deployment_marker_body": {"type": "string", "maxLength": 4096},
                     "verified_at": {"type": "string", "format": "date-time"}
                   }
                 }
