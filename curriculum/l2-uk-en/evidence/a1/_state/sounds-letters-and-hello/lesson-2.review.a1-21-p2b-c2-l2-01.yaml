@@ -1,0 +1,78 @@
+review_schema: 1
+taxonomy: 1
+kind: lesson
+attempt:
+  review_id: "a1-21-p2b-c2-l2"
+  attempt_id: "a1-21-p2b-c2-l2-01"
+  manifest_sha256: "1e1cccf32936767030459c61018ed78ebca263251c3ff53b546bef427722d47b"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "claude-opus-5-5"
+  harness: "claude-code"
+  family: "anthropic"
+  prompt_sha256: "536a7fd737a1a92e6f1f55eb571bb6db0592f1bd39faeab56de1ed5fd5ca3680"
+checks:
+  # job: six vowel sounds (T-107), unstressed е/и closeness (T-112), stressed И on beat two of дити́на
+  # verify_stress дитина -> "дити́на" receipt rr-85816f1ea1cc8cf2a411
+  job: clean
+  # verify_words ти, я, день, ранок, вечір, ніч, так: found 7/7, unmarked analyses — receipt rr-436200bc4d9b01c024b3
+  # check_russian_shadow ранок -> matches_russian false — receipt rr-26f67df7eae30456661c
+  # check_russian_shadow вечір -> matches_russian false — receipt rr-5d0910b3fead718c7860
+  language: clean
+  # query_cefr_level ранок A1 — rr-8e9dc6e8a2b5359cd837; вечір A1 — rr-fd67fdd1dafcecb490ee
+  learner_fit: clean
+  activity:
+    - F-1
+  evidence_use: clean
+  # Т cue "tongue at upper teeth" agrees with "Передньоязикові зубні приголосні [д], [т]" — search_text rr-49aae93cdc56959496c3
+  english: clean
+  fact: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+  # ULP comparator: ulp-1-00-lesson-notes_l0002_w002 (Lesson 2: Formal Greetings) — search_text rr-e1743dae1f3de0157499;
+  # ULP brings ранок/день/вечір/ніч in through greetings; this plan stages the greeting chunks later, so whole-word
+  # recognition with audio here is plan-bounded and acceptable
+  teacher_review_vs_ulp: clean
+  engine_or_gate:
+    - F-2
+findings:
+  - id: F-1
+    status: active
+    locations:
+      - tab: urok
+        quote: "Now take the next turn. Ask the peer to go first and sort the cards from the point of view of the person speaking."
+    dimension: activity
+    severity: MINOR
+    claim: >-
+      The a3 group-sort bins are the roles "The person speaking" and "The person being addressed", with one card
+      each (я, ти). Per the cited source, я always marks the speaker (мовець) and ти always marks the addressee
+      (співрозмовник). Switching who speaks ("Then let your peer ask you to go first and sort from their point of
+      view") therefore gives an identical sort. The plan's "Change who speaks between scenes" is never actually
+      checked, and the task reduces to one two-card decision. Fix: bin by person in the scene (you / your peer)
+      across the two scenes, so that the right answer changes when the speaker changes.
+    evidence:
+      receipt: rr-73b4f2118278e0e6c8bc
+    expected: "1 особа (мовець) я ми\n2 особа (співрозмовник) ти ви"
+    could_be_a_gate: "no"
+  - id: F-2
+    status: active
+    locations:
+      - tab: urok
+        quote: "Use these five short clips with the workbook questions."
+    dimension: engine_or_gate
+    severity: MINOR
+    claim: >-
+      The engine prints five unlabeled audio figures before the a4 quiz, but the Quiz component already plays each
+      item's host audio (site/src/components/Quiz.tsx lines 96-100). The players are duplicates with no item mapping.
+      Their visible "file" links expose answer-bearing filenames (7_e_isolated, 11_y_dytyna_word, 19_o_isolated,
+      23_t_telefon_word, 12_i_isolated). The narration also sends the learner to "workbook questions", while the
+      workbook-placed a3/a4 render inline in Урок and the Вправи tab holds only a pointer back to Урок. No
+      Sources tool covers page assembly, so this finding is recorded without source support.
+    unsupported_by_source:
+      searches:
+        - receipt: rr-7f20e949999c19754100
+          outcome: hits_but_no_support
+    could_be_a_gate: "yes — check that no rendered link or label for a scored listening host exposes the key in its filename, and that host audio is not also printed outside the quiz"

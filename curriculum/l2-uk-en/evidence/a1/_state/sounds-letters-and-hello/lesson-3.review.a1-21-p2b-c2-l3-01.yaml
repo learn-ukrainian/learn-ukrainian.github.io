@@ -1,0 +1,121 @@
+review_schema: 1
+taxonomy: 1
+kind: lesson
+attempt:
+  review_id: "a1-21-p2b-c2-l3"
+  attempt_id: "a1-21-p2b-c2-l3-01"
+  manifest_sha256: "8c13a798c8493d3f31a001c2a4b9206dc7f43440974c69c4d19192ad73c254e9"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "claude-opus-5-5"
+  harness: "claude-code"
+  family: "anthropic"
+  prompt_sha256: "cc416be0dcaf81f96dda348d6db5aaec3e85723dd4e34de2224ac83da064b9b4"
+checks:
+  job: clean
+  # verify_words rr-a77a84b8c1b6f1212498: привіт, вітаю, бувай, ні, добре, так, ти, я all found in VESUM with no markers
+  # query_cefr_level rr-8a0b57418dde090c5ff0: добре A1 (PULS)
+  # check_russian_shadow rr-1b6ff65ea252fd581573 (бувай) and rr-9d19aefe66084e74d716 (вітаю): matches_russian false
+  # verify_stress rr-43078b76f7cce186e5c4: привіт -> приві́т (ULIF)
+  # query_sum20 rr-8ba54da907e4528256e5: бувати, Бува́й ... усталена формула прощання; ти-form supports "bye to one familiar person"
+  language: clean
+  learner_fit:
+    - F-3
+  activity:
+    - F-2
+  evidence_use: clean
+  english: clean
+  fact: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+  # Comparator: search_resources rr-d55ec634669a62cda3ce, id 206 "ULP 1-01 Informal Greetings in Ukrainian" (a1-sounds-letters-and-hello); also id 468 FMU 1-50
+  teacher_review_vs_ulp: clean
+  engine_or_gate:
+    - F-1
+    - F-4
+findings:
+  - id: F-1
+    status: active
+    locations:
+      - tab: vpravy
+        activity: a3
+        item: 0
+        quote: "Приві́т"
+    dimension: engine_or_gate
+    severity: BLOCKER
+    claim: >-
+      The engine wrote the anagram key with a stress mark: the stored answer is
+      "Приві́т", with U+0301 after і (verify_stress rr-43078b76f7cce186e5c4 gives
+      the stressed form приві́т). The tiles "в т р П і и" have no combining accent.
+      site/src/components/Anagram.tsx:116 compares the joined tiles with the answer
+      by exact string equality (toLowerCase only, no stress stripping), so a learner
+      who builds Привіт correctly is marked incorrect and shown "incorrect Приві́т".
+      This is the only copy-the-greeting task the plan's job asks for, so the
+      learner is told their correct copy is wrong.
+    evidence:
+      receipt: "rr-43078b76f7cce186e5c4"
+    expected: "приві́т"
+    could_be_a_gate: "yes — check that the anagram answer, with stress marks removed, equals the multiset of its scrambled tiles, or that the component strips U+0301 before comparing"
+  - id: F-2
+    status: active
+    locations:
+      - tab: vpravy
+        activity: a4
+        item: 0
+        quote: "This heading goes with the second model in the letter grid."
+    dimension: activity
+    severity: MINOR
+    claim: >-
+      In all four a4 items, the feedback for wrong letters gives only the letter's
+      position in the grid ("goes with the second/third/fourth model"). It never says
+      that the excerpt's opening sound is not that letter's sound, so the feedback
+      does not explain why the choice fails for this clip, as the style card's
+      per-option rule requires. It points back to grid position instead of the
+      sound-to-letter link the item is practising.
+    unsupported_by_source:
+      searches:
+        - receipt: "rr-d55ec634669a62cda3ce"
+          outcome: hits_but_no_support
+    could_be_a_gate: "no"
+  - id: F-3
+    status: active
+    locations:
+      - tab: urok
+        quote: "Use the two words in"
+    dimension: learner_fit
+    severity: MINOR
+    claim: >-
+      The step 3 pair-practice line "Use the two words in я, ти to label your part
+      and your partner's part" is unclear English. The role play also needs the
+      partner to ask a check-in and offer a seat, but the lesson teaches no Ukrainian
+      for either turn. Only the replies (добре, так, ні) and the greetings and
+      farewells are taught, so the partner has no taught Ukrainian to say. Each
+      partner turn needs a stated English cue, or the role play should be limited to
+      the taught replies.
+    unsupported_by_source:
+      searches:
+        - receipt: "rr-a77a84b8c1b6f1212498"
+          outcome: hits_but_no_support
+    could_be_a_gate: "no"
+  - id: F-4
+    status: active
+    locations:
+      - tab: slovnyk
+        quote: "добре"
+    dimension: engine_or_gate
+    severity: MINOR
+    claim: >-
+      Step s2 of the plan says to teach W-236 by ear and to "Keep its spelling out
+      of the visible model, options and feedback". The engine's Словник VocabCard
+      and FlashcardDeck still print "до́бре" in Cyrillic. They also print "Вітаю!"
+      and "Бувай!", which use letters (д, б, Б, у, й, ю) outside the learner's
+      decodable set (А І Я М Е И О Т plus Н В П Р). The engine's slovnyk output
+      ignores the plan's by-ear-only constraint.
+    unsupported_by_source:
+      searches:
+        - receipt: "rr-a77a84b8c1b6f1212498"
+          outcome: hits_but_no_support
+    could_be_a_gate: "yes — compare letters of slovnyk-printed core words against the cumulative taught-letter set and the plan's by-ear-only words"

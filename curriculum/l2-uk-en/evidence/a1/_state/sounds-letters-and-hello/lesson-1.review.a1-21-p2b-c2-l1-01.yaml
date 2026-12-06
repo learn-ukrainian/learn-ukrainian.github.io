@@ -1,0 +1,119 @@
+review_schema: 1
+taxonomy: 1
+kind: lesson
+attempt:
+  review_id: "a1-21-p2b-c2-l1"
+  attempt_id: "a1-21-p2b-c2-l1-01"
+  manifest_sha256: "902ced906781805fc9b5ad6de6caf2676e40c7d02c454065fe6ac44ff6e25d48"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "claude-opus-5-5"
+  harness: "claude-code"
+  family: "anthropic"
+  prompt_sha256: "19504b353510ad2fe778b2969df9a70aace1d850c4fca1bb359938fb5f0b84a1"
+checks:
+  job:
+    - F-2
+  # language clean: verify_words rr-3d9e3e5a6c7be3b42688 (привіт, я, див, вкладку, урок all found, no markers on the lesson senses);
+  # check_russian_shadow rr-35e78755ac01db6d909f (привіт) and rr-a293cfba316b5050accf (я): matches_russian false;
+  # verify_stress rr-65c40c9bfd20e7ed6e00: приві́т matches the rendered stress; query_sum20 rr-9a668666ca41ed22c700 confirms the greeting sense.
+  language: clean
+  learner_fit: clean
+  # activity clean: a2 items 0-3 and a4 item 0 each have one defensible key; a4's key matches the two-sound rule for word-initial я (search_text rr-984d7fd2f508c4e318b4, Avramenko 5 kl. p. 82).
+  activity: clean
+  evidence_use: clean
+  english: clean
+  # fact clean: 33 letters — search_text rr-58bda55c7227688c3de9 (Zabolotnyi chunk s0062: "В українському алфавіті 33 букви").
+  fact: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language:
+    - F-3
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+  # teacher_review_vs_ulp: compared with ULP 1-01 "Informal Greetings in Ukrainian" (catalogue id 206, search_resources rr-d2eb07ca874d2a16f461).
+  # The greeting call-and-response matches ULP's hear-then-echo approach. The line-level fixes are recorded under F-1 to F-4.
+  teacher_review_vs_ulp: clean
+  engine_or_gate:
+    - F-1
+    - F-4
+findings:
+  - id: F-1
+    status: active
+    locations:
+      - tab: urok
+        quote: "full alphabet table"
+    dimension: engine_or_gate
+    severity: MAJOR
+    claim: >-
+      The plan-required pointer to the publisher's full 33-letter alphabet table shows up on the page as raw
+      Markdown, not a link. The writer typed link syntax. writer_markdown_text() (scripts/build/fresh/assemble.py:593,
+      #13687) turns every writer "[" into "&#91;", so the learner reads the literal text
+      "[full alphabet table](https://www.ukrainianlessons.com/ph-alphabet/)" in the Урок tab. All gates passed
+      (mdx_compile, astro_build, shippable: true) even though the rendered narration contains Markdown link syntax.
+      The catalogue confirms that the target page is the live, free publisher alphabet resource (search_resources id 517).
+      Fix: the writer names the table without link syntax, or the engine renders a credited, record-bound link from
+      the V-121 publisher URL.
+    expected: "https://www.ukrainianlessons.com/ph-alphabet/"
+    evidence:
+      receipt: "rr-8cb41bce5949b87121de"
+    could_be_a_gate: "yes — scan rendered learner narration for a literal '](' or '&#91;' sequence and fail the render"
+  - id: F-2
+    status: active
+    locations:
+      - tab: urok
+        quote: "Point to yourself as you say this word."
+    dimension: job
+    severity: MAJOR
+    claim: >-
+      Core word я (W-001, gloss "I") is introduced in the Урок tab without its meaning. The bilingual block pairs я
+      with an English instruction ("Point to yourself as you say this word.") where the translation should be.
+      Pointing at oneself could mean "me", "myself" or "I", so the lesson body never says that я means "I". The meaning
+      appears only in the Словник tab. This breaks the style card's rule that Ukrainian comes first with its gloss
+      after it, including the {{gloss:W-…}} span on a core word's first occurrence. It also breaks the bilingual block,
+      whose English side should translate the Ukrainian side. PULS confirms я as an A1 pronoun.
+      Fix: gloss я on first occurrence (I) and keep the gesture as a separate instruction.
+    expected: "я (A1, займенник)"
+    evidence:
+      receipt: "rr-82d86ba5a54e29e7ca91"
+    could_be_a_gate: "yes — check that every core word's first Урок occurrence carries a gloss span or an English translation line"
+  - id: F-3
+    status: active
+    locations: []
+    scope:
+      tab: vpravy
+      activity: a3
+    dimension: activities_practise_language
+    severity: MAJOR
+    claim: >-
+      The scored a3 match-up has no audio. Its left side is English text that names each example word's English
+      meaning ("...at the start of the carrot example", "...before the pineapple example"). The learner can match every
+      pair by finding Carrot, Apple, Pineapple or Toy in the table's "Example heard in the clip" column and reading off
+      the letter in that row. No hearing or recognition of a Ukrainian sound is needed, so the task becomes recall of
+      the English table just read. The plan wants clips matched to glyphs (sound first, as in the cited bukvar
+      operation) with the written-cue route kept unscored. The rendered item scores the print route and has no audio
+      route.
+      Fix: make each clip the left element, or give the written cues without the example-word labels and leave them
+      unscored.
+    expected: "Вимов перший звук у словах — назвах предметів."
+    evidence:
+      receipt: "rr-352c5e368cfd48b01b51"
+    could_be_a_gate: "no"
+  - id: F-4
+    status: active
+    locations:
+      - tab: urok
+        quote: "Then use the alphabet clips to match each sound cue to its letter"
+    dimension: engine_or_gate
+    severity: MINOR
+    claim: >-
+      The plan places a3 (match-up) and a4 (odd-one-out) as workbook activities. The rendered page puts both inside
+      the Урок tab after the s3 prose, and the Вправи tab holds only the pointer "(див. вкладку «Урок» — see the Lesson
+      tab)". The gate report still counts planned_workbook: 2. The render drops the plan's placement and the
+      lesson/workbook split, and no gate catches the mismatch. No sources tool covers render placement, so this is
+      logged as unsupported.
+    unsupported_by_source:
+      searches:
+        - receipt: "rr-8cb41bce5949b87121de"
+          outcome: hits_but_no_support
+    could_be_a_gate: "yes — compare each activity's plan placement with the tab it is rendered in"

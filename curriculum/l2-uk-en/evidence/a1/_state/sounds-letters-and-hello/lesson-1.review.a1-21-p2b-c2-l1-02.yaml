@@ -1,0 +1,142 @@
+review_schema: 1
+taxonomy: 1
+kind: lesson
+attempt:
+  review_id: "a1-21-p2b-c2-l1"
+  attempt_id: "a1-21-p2b-c2-l1-02"
+  manifest_sha256: "902ced906781805fc9b5ad6de6caf2676e40c7d02c454065fe6ac44ff6e25d48"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "claude-opus-5-5"
+  harness: "claude-code"
+  family: "anthropic"
+  prompt_sha256: "dca9813ce0ee1d50ebc7dd6a3f1ab5e5234c4d119d8dae3ec2230ba02b4295ed"
+checks:
+  job:
+    - F-1
+  # language: verify_words rr-356c37e5ef7d785813cc (привіт noun:inanim:m:v_naz; я noun:anim:s:v_naz:pron:pers:1, no markers);
+  # check_russian_shadow rr-d97d25a53134af11ea35 (привіт, no_hits), rr-ac691046c1136046427c (я, no_hits);
+  # verify_stress rr-39ae3072e85dd8a40ec7 (приві́т, ULIF, matches rendered stress); query_sum20 rr-ee956e8c9931a1d6f428 (mirror: greeting use "Привіт тобі…");
+  # query_cefr_level rr-7f75d7fba90f3ff73153 (я A1); rr-a1e77d1aa7092615249a (привіт: PULS miss = coverage gap, no level assigned)
+  language: clean
+  learner_fit: clean
+  activity:
+    - F-5
+  evidence_use: clean
+  english: clean
+  # fact: 33 letters — search_text rr-9a46d7eeb9a71b18cbf3 (5-klas-ukrmova-zabolotnyi-2023_s0062 "В українському алфавіті 33 букви");
+  # word-initial Я = two sounds [йа] — search_text rr-7d6579935059b27828c8 (5-klas-ukrmova-golub-2022_s0077; 2-klas-ukrmova-bolshakova-2019-1_s0035)
+  fact: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+  # teacher_review_vs_ulp: comparator ULP 1-01 "Informal Greetings in Ukrainian", catalogue id 206 (search_resources rr-aaae74fe7e9e58a3ce3c);
+  # greeting scene is plan-bounded and warm enough for a first lesson; no line-level defect beyond F-1..F-5
+  teacher_review_vs_ulp: clean
+  plan_defect:
+    - F-2
+  engine_or_gate:
+    - F-3
+    - F-4
+findings:
+  - id: F-1
+    status: active
+    locations:
+      - tab: urok
+        quote: "Point to yourself as you say this word."
+    dimension: job
+    severity: MAJOR
+    claim: >-
+      Step s2 introduces the core word я, but the Урок tab never gives its meaning. The only English
+      beside it is the gesture "Point to yourself as you say this word.", which could mean "I", "me"
+      or "myself". The style card says a core word is glossed on its first occurrence ({{gloss:W-…}}),
+      and none was applied here, so the gloss "I" appears only on the Словник tab. VESUM
+      (verify_words rr-356c37e5ef7d785813cc) analyses я as a first-person personal pronoun in the
+      nominative, matching W-001's gloss "I". Fix: regenerate s2 so я carries its gloss on first
+      occurrence in the lesson text.
+    evidence:
+      receipt: "rr-356c37e5ef7d785813cc"
+    could_be_a_gate: "yes — check that every core word id introduced in a step has a gloss span or an English gloss in the same step's rendered Урок text"
+  - id: F-2
+    status: active
+    locations:
+      - tab: urok
+        quote: "Example heard in the clip"
+    dimension: plan_defect
+    severity: MINOR
+    claim: >-
+      The plan requires each a3 match-up cue to be named by the English meaning of its example word
+      (pineapple, toy, apple, carrot). The Урок table already pairs each English example word
+      (Pineapple, Toy, Apple, Carrot) with its letter. As a result, the scored match-up can be solved
+      by finding the English word in the table above, without hearing or telling apart any Ukrainian
+      sound. This works against rule 3, which says activities practise the language, not recall of the
+      English text just read. The defect only shows once the lesson is built and cannot be fixed by
+      regenerating against the same plan. The plan's a3 cue wording should name the sound (or play the
+      clip inside the item) and not the example's English meaning. No Sources tool covers activity
+      design, so this finding is capped at MINOR. In practice its impact is closer to MAJOR.
+    unsupported_by_source:
+      searches:
+        - receipt: "rr-aaae74fe7e9e58a3ce3c"
+          outcome: "hits_but_no_support"
+    could_be_a_gate: "no"
+  - id: F-3
+    status: active
+    locations: []
+    scope:
+      tab: vpravy
+    dimension: engine_or_gate
+    severity: MINOR
+    claim: >-
+      The plan places a3 (match-up) and a4 (odd-one-out) as `placement: workbook`, and the gate
+      report counts planned_workbook: 2. In the rendered MDX, however, both activities sit inside the
+      Урок TabItem after step s3. The Вправи tab holds only the placeholder
+      "*(див. вкладку «Урок» — see the Lesson tab)*". This placeholder is also a Ukrainian–English mixed
+      line that a lesson-1 learner cannot read. The assembler ignores workbook placement, and gate
+      check 11 (verify_shippable "all four tabs present") passes a Вправи tab that holds no activity.
+      No Sources tool covers rendering, so this is capped at MINOR.
+    unsupported_by_source:
+      searches:
+        - receipt: "rr-aaae74fe7e9e58a3ce3c"
+          outcome: "hits_but_no_support"
+    could_be_a_gate: "yes — compare each plan activity's placement with the TabItem it renders in, and fail a Вправи tab that has no workbook activity when planned_workbook > 0"
+  - id: F-4
+    status: active
+    locations:
+      - tab: urok
+        quote: "as an unscored reference"
+    dimension: engine_or_gate
+    severity: MINOR
+    claim: >-
+      The renderer escapes the opening bracket of the alphabet-table link as `&#91;full alphabet table](https://www.ukrainianlessons.com/ph-alphabet/)`.
+      MDX decodes that character reference after it parses links, so the learner sees the raw text
+      "[full alphabet table](https://…)" and gets no working link. The Ресурси tab does not list the
+      table either. As a result, the publisher's full 33-letter table that s2 points learners to cannot
+      be reached from the page. No Sources tool covers rendering, so this is capped at MINOR.
+    unsupported_by_source:
+      searches:
+        - receipt: "rr-aaae74fe7e9e58a3ce3c"
+          outcome: "hits_but_no_support"
+    could_be_a_gate: "yes — fail rendered prose that still contains a literal markdown-link pattern `[...](http...)` or an escaped `&#91;` before `](`"
+  - id: F-5
+    status: active
+    locations:
+      - tab: vpravy
+        activity: a2
+        item: 0
+        quote: "Which capital goes on the badge"
+    dimension: activity
+    severity: MINOR
+    claim: >-
+      The a2 instruction says "Repeat each sound cue". The items ask which capital "goes on the badge"
+      and refer to "the card". The quiz renders no badge layout, no audio cue and no element labelled
+      as a card. The table in the Урок tab has no "card" label either, although the a2 instruction and
+      the s2 narration ("Point to А а on the card") call it one. A first-day learner has to guess what
+      the badge and the card are. Fix: label the letter table as the reference card and either render
+      the badge frame or drop the badge wording from the items.
+    unsupported_by_source:
+      searches:
+        - receipt: "rr-aaae74fe7e9e58a3ce3c"
+          outcome: "hits_but_no_support"
+    could_be_a_gate: "no"

@@ -1,0 +1,96 @@
+review_schema: 1
+taxonomy: 1
+kind: lesson
+attempt:
+  review_id: "a1-21-p2b-c2-l4"
+  attempt_id: "a1-21-p2b-c2-l4-01"
+  manifest_sha256: "eee7d84466ce295c8a590895bc8a0513953879d488da363c9731241f0ded0494"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "claude-opus-5-5"
+  harness: "claude-code"
+  family: "anthropic"
+  prompt_sha256: "8ad366ecda28362d7029863449a69ba82cf733c39071000182fab59ab95a0f0e"
+checks:
+  job: [F-1]
+  # Stress diagrams: привіт ○ ● (verify_stress rr-f77dcb188865dfc26cb1 "приві́т"), ранок ● ○ (rr-5990bb46180d02dcb95c "ра́нок"),
+  # вечір ● ○ (rr-6ff47aa93bbdc327d1b3 "ве́чір"), a3 key добре ● ○ (rr-086b9f12190298a07286 "до́бре"); all keys correct.
+  language: clean
+  # verify_words rr-25dee625ad5ad615a356: будь/ласка/дякую/вибачте/привіт/ранок/вечір/добре all FOUND, no markers;
+  # check_russian_shadow rr-19762058c8826fd8a349 (вибачте): matches_russian false; query_cefr_level rr-a4af2670211b6003ced5: дякувати A1.
+  # Only printed Ukrainian in the Урок is приві́т (letters all taught by lesson 3).
+  learner_fit: clean
+  activity: clean
+  # a2 keys V-114/V-115/V-116 match W-291/W-292/W-293 scenes; a4 correct_order [1,2,0] = B (Вибачте), C (Будь ласка), A (Дякую)
+  # matches interruption → request → thanks; a3 key "1" matches до́бре (rr-086b9f12190298a07286).
+  evidence_use: clean
+  # T-111 paraphrase (fall in statements; rise + highlighted key word in questions; even rise / rise-fall in exclamations)
+  # matches search_text rr-b24eab8f78164f02fe2e chunk 8-klas-ukrmova-zabolotnyi-2025_s0047.
+  english: clean
+  fact: clean
+  # "you may hear this same phrase as a reply" to thanks: query_sum20 бути rr-604805cc1485c5887d4b
+  # "…чемної відповіді на чиї-небудь слова вдячності…".
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+  teacher_review_vs_ulp: clean
+  # Comparator: ULP FMU 1-40 "8 most useful etiquette phrases in Ukrainian" (search_resources rr-7fafa7e9d617af915c33, resource 457,
+  # corpus chunk ext-ulp_youtube-79). The lesson uses concrete situational scenes and has the learner listen, echo, choose and order clips.
+  # Its Ukrainian is thin on the page because the plan bars untaught letters from print. Within that constraint, it has no MAJOR or BLOCKER defect.
+  engine_or_gate: [F-2, F-3]
+findings:
+  - id: F-1
+    status: active
+    locations:
+      - tab: urok
+        quote: "Trace the pitch of each whole sentence with your finger."
+    dimension: job
+    severity: MINOR
+    claim: >-
+      The intonation preview tells the learner to trace the pitch of "each whole sentence," but the lesson provides no
+      sentence or recording to trace. The step therefore gives an instruction the learner cannot carry out. The cited
+      source (Заболотний, grade 8, p. 51, chunk 8-klas-ukrmova-zabolotnyi-2025_s0047) pairs its contour description with
+      example sentences that are read aloud. Fix: drop the tracing instruction from the unscored preview, or
+      state it as a description only.
+    evidence: { receipt: "rr-b24eab8f78164f02fe2e" }
+    expected: "Прочитайте речення вголос із відповідною інтонацією"
+    could_be_a_gate: "no"
+  - id: F-2
+    status: active
+    locations:
+      - tab: urok
+        quote: "In the first workbook question, listen to the short reply and tap where the voice gives a beat more force."
+    dimension: engine_or_gate
+    severity: MINOR
+    claim: >-
+      The plan places a3 and a4 in the workbook. The engine renders both inside the Урок tab, and the Вправи tab
+      contains only a pointer back to the Урок tab. The writer's prose still says "the first workbook question" and "the
+      pen-borrowing exercise in the workbook". As a result, the learner is sent to a workbook that the page does not
+      show, and the a3 stress transfer item sits immediately below the worked diagrams instead of as separate later
+      practice. The same pointer appears on lessons 1–5 of this module, so the cause is in the assembler, not this
+      draft. No Sources tool covers page assembly; this is a structural observation from the built lesson.
+    unsupported_by_source:
+      searches:
+        - receipt: "rr-25dee625ad5ad615a356"
+          outcome: hits_but_no_support
+    could_be_a_gate: "yes — check that every plan activity with placement: workbook renders in the Вправи tab and that Урок prose referring to the workbook resolves to it"
+  - id: F-3
+    status: active
+    locations:
+      - tab: slovnyk
+        quote: "Будь ласка!"
+    dimension: engine_or_gate
+    severity: MINOR
+    claim: >-
+      Plan step s2 says to "Keep words with untaught letters out of print", and the Урок tab follows that rule. The
+      engine-generated Словник VocabCard and FlashcardDeck still print «Будь ласка!», «Дякую!» and «Вибачте!» in Cyrillic.
+      Those phrases contain Б, У, Д, Ь, Л, С, К, Я, Ю and Ч, none of which is in the learner state for letters before
+      lesson 4 (А І Я М Е И О Т Н В П Р; Я is taught, the rest are not). VESUM confirms the forms themselves are correct
+      (verify_words). The defect is that the pages print forms the learner cannot yet decode, contrary to the plan.
+    unsupported_by_source:
+      searches:
+        - receipt: "rr-25dee625ad5ad615a356"
+          outcome: hits_but_no_support
+    could_be_a_gate: "yes — compare letters in every Словник print against the learner-state letter set when the plan bars untaught letters from print"

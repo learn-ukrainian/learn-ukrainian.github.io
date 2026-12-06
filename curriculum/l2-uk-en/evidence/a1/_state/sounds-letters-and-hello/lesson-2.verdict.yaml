@@ -1,0 +1,8 @@
+access: full
+attempt_id: a1-21-p2b-c2-l2-01
+harness: claude
+manifest_sha256: 1e1cccf32936767030459c61018ed78ebca263251c3ff53b546bef427722d47b
+reviewer_family: anthropic
+reviewer_model: claude-opus-5-5
+validated_at: '2026-12-06T15:24:30+00:00'
+verdict: APPROVE
