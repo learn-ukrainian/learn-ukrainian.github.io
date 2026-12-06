@@ -1,13 +1,24 @@
-complete: true
+complete: false
 lessons:
-- layer: null
-  manifest_sha256: eee7d84466ce295c8a590895bc8a0513953879d488da363c9731241f0ded0494
-  n: 4
-  passed: true
-  passed_through: 12
-  reason: null
+- layer: driver
+  manifest_sha256: null
+  n: 6
+  passed: false
+  passed_through: 0
+  reason: 'rendered_prompt_invalid: ["uncited_record_id: record ''V-106'' appears in prompt but is not cited in the plan entry",
+    "uncited_record_id: record ''V-107'' appears in prompt but is not cited in the plan entry", "uncited_record_id: record
+    ''V-108'' appears in prompt but is not cited in the plan entry", "uncited_record_id: record ''V-109'' appears in prompt
+    but is not cited in the plan entry", "uncited_record_id: record ''V-136'' appears in prompt but is not cited in the plan
+    entry", "uncited_record_id: record ''V-137'' appears in prompt but is not cited in the plan entry", "uncited_record_id:
+    record ''V-138'' appears in prompt but is not cited in the plan entry", "uncited_record_id: record ''V-139'' appears in
+    prompt but is not cited in the plan entry", "uncited_record_id: record ''V-140'' appears in prompt but is not cited in
+    the plan entry", "uncited_record_id: record ''V-141'' appears in prompt but is not cited in the plan entry", "uncited_record_id:
+    record ''V-142'' appears in prompt but is not cited in the plan entry", "uncited_record_id: record ''V-143'' appears in
+    prompt but is not cited in the plan entry", "uncited_record_id: record ''V-144'' appears in prompt but is not cited in
+    the plan entry", "uncited_record_id: record ''W-001'' appears in prompt but is not cited in the plan entry", "uncited_record_id:
+    record ''W-002'' appears in prompt but is not cited in the plan entry"]'
   regenerations: 0
-  stopping_check: null
+  stopping_check: 0
   terminal_layer: null
 level: a1
 slug: sounds-letters-and-hello

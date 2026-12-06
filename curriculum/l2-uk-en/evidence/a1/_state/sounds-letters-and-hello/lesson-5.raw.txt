@@ -1,0 +1,250 @@
+```yaml
+draft_schema: 1
+lesson:
+  module: a1/sounds-letters-and-hello
+  n: 5
+inputs:
+  plan_sha256: 052f7cc2978538ec08d63f16ab22051c70566b5d9e8ce8b97e6eb2754ee1312d
+  pack_lock: 4b6e9d1a90ca5f0801c4c3626f828cc060a9da5ac9f89239a0265ccc41c11439
+  words_lock: d2da12f72cdf3dc1136c497789cd4ee7034cb968415dbaa25a0a710323a21e7a
+  lesson_lock_entry_sha256: b1592a547914980bb908d2aa273039aff230bf080c902d5737ef66da7bc1f91c
+  learner_state_sha256: 7887ac1bcbec384b17dce866708cbfb06dd482fb9fb2381a464f7010ef785dbc
+  style_card_sha256: 56da4994f20dc797528031513047b8fa4f71b84021f98e7d74ae0ceabd62f93a
+status: ok
+steps:
+  - id: s1
+    blocks:
+      - kind: prose
+        explains: [T-106, X-101, V-117, V-118, V-119, V-120]
+        text: >-
+          When you walk up to reception, open with a greeting that fits the time
+          of day. When you leave, use the farewell even if the time of day has
+          changed. Listen to each phrase and echo it as a whole.
+      - kind: video
+        ref: V-107
+        target_record: W-237
+        lead_in: "Listen to the time word again. Your first appointment is at 8 a.m."
+      - kind: video
+        ref: V-118
+        target_record: W-288
+        lead_in: "It's 8 a.m. and you're at the reception desk. Echo the morning greeting."
+      - kind: video
+        ref: V-106
+        target_record: W-076
+        lead_in: "Listen to the time word again. Your next appointment is after lunch."
+      - kind: video
+        ref: V-117
+        target_record: W-287
+        lead_in: "It's 1 p.m. and you're meeting an adult peer for the first time. Echo the daytime greeting."
+      - kind: video
+        ref: V-108
+        target_record: W-200
+        lead_in: "Listen to the time word again. Your last appointment is at 7 p.m."
+      - kind: video
+        ref: V-119
+        target_record: W-289
+        lead_in: "It's 7 p.m. and you've just come up to the reception desk. Echo the evening greeting."
+      - kind: video
+        ref: V-109
+        target_record: W-220
+        lead_in: "Your train gets in at 11:45 p.m., late at night. Replay the word that names this part of the schedule."
+      - kind: video
+        ref: V-115
+        target_record: W-292
+        lead_in: "The receptionist tells you where the meeting room is. Listen to the visitor thank them, then echo the reply."
+      - kind: video
+        ref: V-120
+        target_record: W-290
+        lead_in: "Your visit is over and you're heading out the door. Echo the farewell."
+      - kind: prose
+        explains: [X-101, V-118, V-117, V-119, V-120]
+        text: >-
+          If the clips won't play, review the four choices in English without scoring.
+          Greet the receptionist in the morning or evening according to when you arrive,
+          greet the new peer with the daytime greeting, and use the farewell as you go.
+          Read {{uk:привіт}} aloud and copy it once. Return to the recorded phrases
+          when you have sound.
+      - kind: activity
+        ref: a1
+      - kind: video
+        ref: V-102
+        lead_in: "For extra listening, watch the whole video and echo a greeting or farewell you recognize."
+  - id: s2
+    blocks:
+      - kind: prose
+        explains: [X-101, V-102, V-105, V-112, V-119, V-120]
+        text: >-
+          Compare how you open and close a quick chat with a familiar peer and
+          a visit to a reception desk. Say the opening and closing turns in each scene.
+      - kind: video
+        ref: V-105
+        target_record: W-074
+        lead_in: "At lunchtime you see a friend outside the library. Echo the casual greeting."
+      - kind: video
+        ref: V-112
+        target_record: W-294
+        lead_in: "Your friend heads back inside. Echo the casual farewell."
+      - kind: video
+        ref: V-119
+        target_record: W-289
+        lead_in: "You've come to reception after dinner. Echo the greeting you use as you approach the desk."
+      - kind: video
+        ref: V-116
+        target_record: W-293
+        lead_in: "The receptionist is looking down. Listen to how the visitor gets their attention politely."
+      - kind: video
+        ref: V-114
+        target_record: W-291
+        lead_in: "You're asking where the lift is. Listen to the courtesy phrase that can go with the request."
+      - kind: video
+        ref: V-115
+        target_record: W-292
+        lead_in: "The receptionist points you down the hall. Echo the visitor's thanks."
+      - kind: video
+        ref: V-120
+        target_record: W-290
+        lead_in: "You're ready to leave. Echo the visitor's farewell."
+      - kind: video
+        ref: V-111
+        target_record: W-295
+        lead_in: "Recall the general greeting from lesson 3. Replay it, then use it to greet the familiar peer and the receptionist."
+      - kind: activity
+        ref: a2
+      - kind: video
+        ref: V-117
+        target_record: W-287
+        lead_in: "Replay this recording when checking the repair exercise."
+      - kind: video
+        ref: V-120
+        target_record: W-290
+        lead_in: "Reception clip A."
+      - kind: video
+        ref: V-118
+        target_record: W-288
+        lead_in: "Reception clip B."
+      - kind: video
+        ref: V-115
+        target_record: W-292
+        lead_in: "Reception clip C."
+      - kind: activity
+        ref: a3
+      - kind: activity
+        ref: a4
+consolidation:
+  activities: []
+activities:
+  - id: a1
+    instruction: >-
+      For each scene, listen to the choices and select the clip that fits. For
+      the last question, listen and select the time of day. After checking each
+      answer, replay the recording with its English cue. If sound is unavailable,
+      review the worked scenes above without scoring and rehearse the greeting
+      you read and copied.
+    items:
+      - kind: listening
+        options_from: clips
+        question: "It's 9 a.m. and you have just stepped up to reception. Which clip fits?"
+        explanation: "Use the morning greeting as you approach the desk at the start of your visit."
+        option_why:
+          - "This greeting fits an arrival at 9 a.m."
+          - "This greeting fits an evening arrival."
+          - "This farewell fits the end of the visit."
+      - kind: listening
+        options_from: clips
+        question: "It's 8 p.m. and you're meeting an adult peer for the first time. Which clip fits?"
+        explanation: "Use the evening greeting to open the conversation at 8 p.m."
+        option_why:
+          - "This greeting fits a morning arrival."
+          - "This greeting fits a first meeting at 8 p.m."
+          - "This farewell fits the moment you part."
+      - kind: listening
+        options_from: clips
+        question: "It's 4 p.m. and the receptionist has finished helping you. You're walking out. Which clip fits?"
+        explanation: "The farewell closes the exchange as you leave the desk."
+        option_why:
+          - "This morning greeting opens an exchange."
+          - "This evening greeting opens an exchange."
+          - "This farewell fits the moment you leave."
+      - kind: listening
+        options_from: glosses
+        question: "Which part of the day does the recording name?"
+        explanation: "Replay the recording and picture a train arriving close to midnight."
+        option_why:
+          - "Morning fits the early appointment from the worked examples."
+          - "Evening fits the after-dinner visit, hours before the train arrives."
+          - "The recording names the part of the day that includes midnight."
+  - id: a2
+    instruction: >-
+      Read the English captions. Replay and echo the opening and closing turns
+      in both scenes. Now imagine the receptionist visit is in the morning.
+      Say the greeting that fits the new time, then end the visit aloud.
+    examples:
+      - "Familiar peer at lunchtime. Greet your friend as you meet, then use the casual farewell as you part."
+      - "Receptionist after dinner. Open with the evening greeting, ask for directions, thank the receptionist, then use the polite farewell."
+    prompt: "What changes in the opening and farewell when you go from the familiar peer to the reception desk after dinner?"
+  - id: a3
+    instruction: >-
+      In each pair, first listen and choose what the recording says. Then
+      listen to the choices and select a repair. Say in English what went wrong
+      and why your repair fits. If sound is unavailable, use this worked review
+      without scoring. An early-day greeting at an evening check-in needs an
+      evening greeting. A greeting at the door on your way out needs a farewell.
+    items:
+      - kind: listening
+        options_from: glosses
+        question: "You arrive at a guesthouse in the evening and hear this opening. What does the clip say?"
+        explanation: "The speaker uses a morning greeting even though the guests are arriving in the evening."
+        option_why:
+          - "The general greeting leaves out the time of day you hear in the clip."
+          - "The speaker uses the morning greeting."
+          - "The evening greeting would suit the scene, but the speaker uses the phrase for earlier in the day."
+          - "A farewell would close the exchange, and the clip is a greeting."
+      - kind: listening
+        options_from: clips
+        question: "You're checking in at 8 p.m. Which clip repairs the opening?"
+        explanation: "The evening greeting matches the time and opens the exchange."
+        option_why:
+          - "This morning greeting puts the arrival at the wrong time of day."
+          - "This evening greeting fits an arrival at 8 p.m."
+          - "This farewell would close the exchange as you arrive."
+      - kind: listening
+        options_from: glosses
+        question: "It's just after lunch, and a visitor says this on the way out. What does the clip say?"
+        explanation: "The clip opens a daytime exchange even though the visit has ended."
+        option_why:
+          - "The clip uses the greeting heard in the daytime example."
+          - "The morning greeting is the one you heard in the early appointment scene."
+          - "The evening greeting is the one you heard in the after-dinner scene."
+          - "A farewell would fit the departure, but the clip opens an exchange."
+      - kind: listening
+        options_from: clips
+        question: "You're finished at the desk and about to leave. Which clip repairs the last turn?"
+        explanation: "A farewell fits the end of the visit at any of the times practised here."
+        option_why:
+          - "This daytime greeting opens the visit."
+          - "This morning greeting fits an arrival."
+          - "This evening greeting fits an arrival."
+          - "This farewell closes the visit as you leave."
+  - id: a4
+    instruction: >-
+      It's 9 a.m. at reception. Play reception clips A, B and C in the lesson.
+      Put the three clips and the two English cards in speaking order. After
+      checking, replay the clips and read the English cards in the correct
+      order. If sound is unavailable, rehearse this worked sequence in English
+      without scoring. The visitor opens with a morning greeting and asks
+      for the lift. The receptionist gives directions. The visitor thanks
+      the receptionist and takes leave.
+    is_ukrainian: false
+    items:
+      - "Reception clip A"
+      - "Receptionist directs the visitor to the lift at the end of the hall."
+      - "Reception clip B"
+      - "Reception clip C"
+      - "Visitor asks where the lift is."
+    correct_order: [2, 4, 1, 3, 0]
+    explanation: >-
+      Play B to open the morning visit. Read the visitor's request and the
+      receptionist's directions together. Play C to thank the receptionist after
+      the directions, then play A as the visitor leaves.
+gaps: []
+```

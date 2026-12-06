@@ -1,0 +1,874 @@
+expanded_schema: 1
+lesson:
+  level: a1
+  n: 5
+  slug: sounds-letters-and-hello
+units:
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: When you walk up to reception, open with a greeting that fits the time of day. When you leave, use the farewell even
+    if the time of day has changed. Listen to each phrase and echo it as a whole.
+- activity: null
+  block: video_lead_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Listen to the time word again. Your first appointment is at 8 a.m.
+- activity: null
+  block: video_lead_2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: It's 8 a.m. and you're at the reception desk. Echo the morning greeting.
+- activity: null
+  block: video_lead_3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Listen to the time word again. Your next appointment is after lunch.
+- activity: null
+  block: video_lead_4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: It's 1 p.m. and you're meeting an adult peer for the first time. Echo the daytime greeting.
+- activity: null
+  block: video_lead_5
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Listen to the time word again. Your last appointment is at 7 p.m.
+- activity: null
+  block: video_lead_6
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: It's 7 p.m. and you've just come up to the reception desk. Echo the evening greeting.
+- activity: null
+  block: video_lead_7
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Your train gets in at 11:45 p.m., late at night. Replay the word that names this part of the schedule.
+- activity: null
+  block: video_lead_8
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: The receptionist tells you where the meeting room is. Listen to the visitor thank them, then echo the reply.
+- activity: null
+  block: video_lead_9
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Your visit is over and you're heading out the door. Echo the farewell.
+- activity: null
+  block: 10
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'If the clips won''t play, review the four choices in English without scoring. Greet the receptionist in the morning
+    or evening according to when you arrive, greet the new peer with the daytime greeting, and use the farewell as you go.
+    Read '
+- activity: null
+  block: 10
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: привіт
+- activity: null
+  block: 10
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' aloud and copy it once. Return to the recorded phrases when you have sound.'
+- activity: null
+  block: video_lead_12
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: For extra listening, watch the whole video and echo a greeting or farewell you recognize.
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Compare how you open and close a quick chat with a familiar peer and a visit to a reception desk. Say the opening
+    and closing turns in each scene.
+- activity: null
+  block: video_lead_1
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: At lunchtime you see a friend outside the library. Echo the casual greeting.
+- activity: null
+  block: video_lead_2
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Your friend heads back inside. Echo the casual farewell.
+- activity: null
+  block: video_lead_3
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: You've come to reception after dinner. Echo the greeting you use as you approach the desk.
+- activity: null
+  block: video_lead_4
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: The receptionist is looking down. Listen to how the visitor gets their attention politely.
+- activity: null
+  block: video_lead_5
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: You're asking where the lift is. Listen to the courtesy phrase that can go with the request.
+- activity: null
+  block: video_lead_6
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: The receptionist points you down the hall. Echo the visitor's thanks.
+- activity: null
+  block: video_lead_7
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: You're ready to leave. Echo the visitor's farewell.
+- activity: null
+  block: video_lead_8
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Recall the general greeting from lesson 3. Replay it, then use it to greet the familiar peer and the receptionist.
+- activity: null
+  block: video_lead_10
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Replay this recording when checking the repair exercise.
+- activity: null
+  block: video_lead_11
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Reception clip A.
+- activity: null
+  block: video_lead_12
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Reception clip B.
+- activity: null
+  block: video_lead_13
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Reception clip C.
+- activity: a1
+  block: instruction
+  item: null
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: For each scene, listen to the choices and select the clip that fits. For the last question, listen and select the
+    time of day. After checking each answer, replay the recording with its English cue. If sound is unavailable, review the
+    worked scenes above without scoring and rehearse the greeting you read and copied.
+- activity: a1
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: s1
+  tab: vpravy
+  text: It's 9 a.m. and you have just stepped up to reception. Which clip fits?
+- activity: a1
+  block: opt_0
+  item: 0
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: Clip 1
+- activity: a1
+  block: opt_1
+  item: 0
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: Clip 2
+- activity: a1
+  block: opt_2
+  item: 0
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: Clip 3
+- activity: a1
+  block: explanation
+  item: 0
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: Use the morning greeting as you approach the desk at the start of your visit.
+- activity: a1
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: This greeting fits an arrival at 9 a.m.
+- activity: a1
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: This greeting fits an evening arrival.
+- activity: a1
+  block: option_why_2
+  item: 0
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: This farewell fits the end of the visit.
+- activity: a1
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: s1
+  tab: vpravy
+  text: It's 8 p.m. and you're meeting an adult peer for the first time. Which clip fits?
+- activity: a1
+  block: opt_0
+  item: 1
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: Clip 1
+- activity: a1
+  block: opt_1
+  item: 1
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: Clip 2
+- activity: a1
+  block: opt_2
+  item: 1
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: Clip 3
+- activity: a1
+  block: explanation
+  item: 1
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: Use the evening greeting to open the conversation at 8 p.m.
+- activity: a1
+  block: option_why_0
+  item: 1
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: This greeting fits a morning arrival.
+- activity: a1
+  block: option_why_1
+  item: 1
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: This greeting fits a first meeting at 8 p.m.
+- activity: a1
+  block: option_why_2
+  item: 1
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: This farewell fits the moment you part.
+- activity: a1
+  block: prompt
+  item: 2
+  role: item_prompt
+  step: s1
+  tab: vpravy
+  text: It's 4 p.m. and the receptionist has finished helping you. You're walking out. Which clip fits?
+- activity: a1
+  block: opt_0
+  item: 2
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: Clip 1
+- activity: a1
+  block: opt_1
+  item: 2
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: Clip 2
+- activity: a1
+  block: opt_2
+  item: 2
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: Clip 3
+- activity: a1
+  block: explanation
+  item: 2
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: The farewell closes the exchange as you leave the desk.
+- activity: a1
+  block: option_why_0
+  item: 2
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: This morning greeting opens an exchange.
+- activity: a1
+  block: option_why_1
+  item: 2
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: This evening greeting opens an exchange.
+- activity: a1
+  block: option_why_2
+  item: 2
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: This farewell fits the moment you leave.
+- activity: a1
+  block: prompt
+  item: 3
+  role: item_prompt
+  step: s1
+  tab: vpravy
+  text: Which part of the day does the recording name?
+- activity: a1
+  block: opt_0
+  item: 3
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: morning
+- activity: a1
+  block: opt_1
+  item: 3
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: evening
+- activity: a1
+  block: opt_2
+  item: 3
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: night
+- activity: a1
+  block: explanation
+  item: 3
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: Replay the recording and picture a train arriving close to midnight.
+- activity: a1
+  block: option_why_0
+  item: 3
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: Morning fits the early appointment from the worked examples.
+- activity: a1
+  block: option_why_1
+  item: 3
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: Evening fits the after-dinner visit, hours before the train arrives.
+- activity: a1
+  block: option_why_2
+  item: 3
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: The recording names the part of the day that includes midnight.
+- activity: a2
+  block: instruction
+  item: null
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: Read the English captions. Replay and echo the opening and closing turns in both scenes. Now imagine the receptionist
+    visit is in the morning. Say the greeting that fits the new time, then end the visit aloud.
+- activity: a3
+  block: instruction
+  item: null
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: In each pair, first listen and choose what the recording says. Then listen to the choices and select a repair. Say
+    in English what went wrong and why your repair fits. If sound is unavailable, use this worked review without scoring.
+    An early-day greeting at an evening check-in needs an evening greeting. A greeting at the door on your way out needs a
+    farewell.
+- activity: a3
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: s2
+  tab: vpravy
+  text: You arrive at a guesthouse in the evening and hear this opening. What does the clip say?
+- activity: a3
+  block: opt_0
+  item: 0
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: hello
+- activity: a3
+  block: opt_1
+  item: 0
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: good morning
+- activity: a3
+  block: opt_2
+  item: 0
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: good evening
+- activity: a3
+  block: opt_3
+  item: 0
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: goodbye
+- activity: a3
+  block: explanation
+  item: 0
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: The speaker uses a morning greeting even though the guests are arriving in the evening.
+- activity: a3
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: The general greeting leaves out the time of day you hear in the clip.
+- activity: a3
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: The speaker uses the morning greeting.
+- activity: a3
+  block: option_why_2
+  item: 0
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: The evening greeting would suit the scene, but the speaker uses the phrase for earlier in the day.
+- activity: a3
+  block: option_why_3
+  item: 0
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: A farewell would close the exchange, and the clip is a greeting.
+- activity: a3
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: s2
+  tab: vpravy
+  text: You're checking in at 8 p.m. Which clip repairs the opening?
+- activity: a3
+  block: opt_0
+  item: 1
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: Clip 1
+- activity: a3
+  block: opt_1
+  item: 1
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: Clip 2
+- activity: a3
+  block: opt_2
+  item: 1
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: Clip 3
+- activity: a3
+  block: explanation
+  item: 1
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: The evening greeting matches the time and opens the exchange.
+- activity: a3
+  block: option_why_0
+  item: 1
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: This morning greeting puts the arrival at the wrong time of day.
+- activity: a3
+  block: option_why_1
+  item: 1
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: This evening greeting fits an arrival at 8 p.m.
+- activity: a3
+  block: option_why_2
+  item: 1
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: This farewell would close the exchange as you arrive.
+- activity: a3
+  block: prompt
+  item: 2
+  role: item_prompt
+  step: s2
+  tab: vpravy
+  text: It's just after lunch, and a visitor says this on the way out. What does the clip say?
+- activity: a3
+  block: opt_0
+  item: 2
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: hello
+- activity: a3
+  block: opt_1
+  item: 2
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: good morning
+- activity: a3
+  block: opt_2
+  item: 2
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: good evening
+- activity: a3
+  block: opt_3
+  item: 2
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: goodbye
+- activity: a3
+  block: explanation
+  item: 2
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: The clip opens a daytime exchange even though the visit has ended.
+- activity: a3
+  block: option_why_0
+  item: 2
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: The clip uses the greeting heard in the daytime example.
+- activity: a3
+  block: option_why_1
+  item: 2
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: The morning greeting is the one you heard in the early appointment scene.
+- activity: a3
+  block: option_why_2
+  item: 2
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: The evening greeting is the one you heard in the after-dinner scene.
+- activity: a3
+  block: option_why_3
+  item: 2
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: A farewell would fit the departure, but the clip opens an exchange.
+- activity: a3
+  block: prompt
+  item: 3
+  role: item_prompt
+  step: s2
+  tab: vpravy
+  text: You're finished at the desk and about to leave. Which clip repairs the last turn?
+- activity: a3
+  block: opt_0
+  item: 3
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: Clip 1
+- activity: a3
+  block: opt_1
+  item: 3
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: Clip 2
+- activity: a3
+  block: opt_2
+  item: 3
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: Clip 3
+- activity: a3
+  block: opt_3
+  item: 3
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: Clip 4
+- activity: a3
+  block: explanation
+  item: 3
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: A farewell fits the end of the visit at any of the times practised here.
+- activity: a3
+  block: option_why_0
+  item: 3
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: This daytime greeting opens the visit.
+- activity: a3
+  block: option_why_1
+  item: 3
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: This morning greeting fits an arrival.
+- activity: a3
+  block: option_why_2
+  item: 3
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: This evening greeting fits an arrival.
+- activity: a3
+  block: option_why_3
+  item: 3
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: This farewell closes the visit as you leave.
+- activity: a4
+  block: instruction
+  item: null
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: It's 9 a.m. at reception. Play reception clips A, B and C in the lesson. Put the three clips and the two English cards
+    in speaking order. After checking, replay the clips and read the English cards in the correct order. If sound is unavailable,
+    rehearse this worked sequence in English without scoring. The visitor opens with a morning greeting and asks for the lift.
+    The receptionist gives directions. The visitor thanks the receptionist and takes leave.
+- activity: a4
+  block: explanation
+  item: null
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: Play B to open the morning visit. Read the visitor's request and the receptionist's directions together. Play C to
+    thank the receptionist after the directions, then play A as the visitor leaves.
+- activity: null
+  block: core_W-287
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: Добрий день!
+- activity: null
+  block: core_W-288
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: Доброго ранку!
+- activity: null
+  block: core_W-289
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: Добрий вечір!
+- activity: null
+  block: core_W-290
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: До побачення!
+- activity: null
+  block: res_T-106
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Авраменко, «Українська мова», 8 клас, 2025, с. 80
+- activity: null
+  block: res_V-115
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Ukrainian Lessons
+- activity: null
+  block: res_V-102
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Ukrainian Lessons
+- activity: null
+  block: res_V-106
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Ukrainian Lessons
+- activity: null
+  block: res_V-108
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Ukrainian Lessons
+- activity: null
+  block: res_V-109
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Ukrainian Lessons
+- activity: null
+  block: res_V-107
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Ukrainian Lessons
+- activity: null
+  block: res_V-117
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Ukrainian Lessons
+- activity: null
+  block: res_V-118
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Ukrainian Lessons
+- activity: null
+  block: res_V-119
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Ukrainian Lessons
+- activity: null
+  block: res_V-120
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Ukrainian Lessons
+- activity: null
+  block: res_V-105
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Ukrainian Lessons
+- activity: null
+  block: res_V-111
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Ukrainian Lessons
+- activity: null
+  block: res_V-112
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Ukrainian Lessons
+- activity: null
+  block: res_V-114
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Ukrainian Lessons
+- activity: null
+  block: res_V-116
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Ukrainian Lessons

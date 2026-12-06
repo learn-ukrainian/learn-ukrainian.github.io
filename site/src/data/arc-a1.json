@@ -53,7 +53,8 @@
         1,
         2,
         3,
-        4
+        4,
+        5
       ],
       "lesson_numbers": [
         1,
@@ -76,7 +77,7 @@
         "grammar_points": 3,
         "core_lemmas": 19
       },
-      "state": "plan_reviewed",
+      "state": "planned",
       "previous_edition_href": "/a1-v1/sounds-letters-and-hello/"
     },
     {
