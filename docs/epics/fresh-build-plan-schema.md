@@ -213,9 +213,7 @@ passes silently and never invents a value.
 - **Lesson kinds and step kinds.** Step kinds are `teach | practice | recap`. `teach` steps exist
   only in `teach` or `about` lessons. A `practice`, `recap`, `checkpoint` or `about` lesson
   introduces nothing: its `inventory` has empty `phonetics`, `grammar` and `vocabulary.core`, and
-  none of its steps carries `introduces`. In an `a1-orientation` module, `orientation_core_words`
-  applies only to `kind: about` lessons (which keep the zero-core-words guarantee); other lessons
-  in an orientation module may introduce recorded core words. An `about` lesson also forbids `activities`,
+  none of its steps carries `introduces`. An `about` lesson also forbids `activities`,
   `consolidation`, `practice.patterns`, `steps[].practice` (`about_lesson_has_activities`) and
   `closes_with_recap`, and is exempt from workbook presence. A `recap` step is the closing step of
   rule 1(b) or a step of a `recap` lesson; a `practice` step rehearses what is already introduced.

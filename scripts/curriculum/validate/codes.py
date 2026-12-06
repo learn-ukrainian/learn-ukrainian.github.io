@@ -252,7 +252,7 @@ DESCRIPTIONS = {
     RECAP_TASK_INVENTORY: "recap uses unknown or unavailable inventory",
     RECAP_TASK_ORDER: "recap task is duplicated or placed outside its closing step",
     RECAP_TASK_PRINT: "recap print is undeclared, unprintable or undecodable",
-    ORIENTATION_CORE_WORDS: "orientation about lesson introduces core vocabulary",
+    ORIENTATION_CORE_WORDS: "orientation introduces core vocabulary",
     A1_REFERENCE_WORD_MISSING: "C29 (#9582): A1 introduced vocabulary missing from the reference; advisory until #9541 PR2",
     A1_REFERENCE_EXCEPTION_INVALID: "C29 (#9582): invalid typed reference exception; never exempts other gates",
     A1_REFERENCE_INVALID: "C29 (#9582): invalid reference input or enforcement configuration (failure)",
