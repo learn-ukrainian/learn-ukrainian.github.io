@@ -278,6 +278,19 @@ def test_l2_exit_to_the_unchanged_remote_file_keeps_the_base_comparison(
     assert "rule remote-build: admitted" in plan.log
 
 
+def test_build_refuses_a_second_change_while_the_first_is_undeployed(tmp_path: Path) -> None:
+    """Defect class: main's build admits a second served-pin change while the first is merged but
+    undeployed (§6.3: changes are deployed one at a time)."""
+    repo = Repo(tmp_path)
+    c1 = repo.commit(LOCAL, "C1 local, settled")
+    first = repo.commit(LOCAL_OTHER, "first change, merged, never deployed")
+    second = repo.commit(_served("local", {**PIN, "asset_id": 4444}), "second change")
+    newest = _record(c1, "local", LOCAL)
+    assert "rule base-comparison: admitted" in _plan(repo, first, [newest]).log
+    with pytest.raises(serving.ServingRefused, match="base comparison"):
+        _plan(repo, second, [newest])
+
+
 # ---------------------------------------------------------------------------
 # The C1 revert
 # ---------------------------------------------------------------------------
