@@ -80,6 +80,19 @@ REPORT_NAME = "plan-validate.report.json"
 #: step's own paradigm block.
 _NEED_ID_PREFIX = {"example": "EX-", "quote": "T-", "culture": "T-", "error": "E-", "video": "V-"}
 
+#: Exact-digest legacy hold list for the 6 promoted A1 plans predating the
+#: activity-in-step-and-consolidation rule (AC-3 decision, 2026-12-06).
+#: Any byte edit, any new or re-planned plan, and any --provisional-pack /
+#: Contract 1 run fails closed with ACTIVITY_IN_STEP_AND_CONSOLIDATION.
+_LEGACY_OVERLAP_PROMOTED_PINS: dict[tuple[str, str], str] = {
+    ("a1", "sounds-letters-and-hello"): "f290cd80d3e2f273840db2fcc50cc468c093c66cc95d1462111cec4a0bc63655",
+    ("a1", "who-am-i"): "fd752e73a30cd964d17050a9f1e4efeeb3214dfa4b049ba76a41a20a976bfc4f",
+    ("a1", "my-family"): "b009b72f7a7ccd1a26efa2daee7f8b2dfab941254ab3e52f08cb7f05cad14335",
+    ("a1", "reading-ukrainian"): "d2a83f421c29257d3ff93d3985f14714b28b6a59e776c81bef028ce929e44642",
+    ("a1", "first-conversations"): "c1cdd7c323907e070d677311482e134a80e5a120fb804d3d700c970822a7ba0f",
+    ("a1", "things-have-gender"): "c0b9d8b4b1b21bb71a13f75dffb80c244b36b5baabd02b8a9adb988ca490aa92",
+}
+
 
 #: Cyrillic is allowed only in these prose fields (rule 7, §2a "Rule 7,
 #: precisely"), plus single letters in phonetics.letters / introduces.letters
@@ -443,7 +456,13 @@ def _check_inventory_and_order(report: Report, plan: dict) -> None:
                 )
 
 
-def _check_activities(report: Report, plan: dict, allowlist: set[str] | None) -> None:
+def _check_activities(
+    report: Report,
+    plan: dict,
+    allowlist: set[str] | None,
+    *,
+    legacy_overlap_digest: str | None = None,
+) -> None:
     """Rule 6 and the r9 error_refs/paradigm checks."""
     for lesson in plan["lessons"]:
         n = lesson["n"]
@@ -509,8 +528,11 @@ def _check_activities(report: Report, plan: dict, allowlist: set[str] | None) ->
                     lesson=n,
                 )
         referenced: list[tuple[str, str | None]] = []
+        consolidation = list(lesson.get("consolidation") or [])
+        consolidation_ids = set(consolidation)
         for step in lesson["steps"]:
-            if step["kind"] == "teach" and not (step.get("practice") or []):
+            step_practice = list(step.get("practice") or [])
+            if step["kind"] == "teach" and not step_practice:
                 _fail(
                     report,
                     codes.TEACH_STEP_WITHOUT_PRACTICE,
@@ -518,8 +540,32 @@ def _check_activities(report: Report, plan: dict, allowlist: set[str] | None) ->
                     lesson=n,
                     step=step["id"],
                 )
-            referenced += [(activity_id, step["id"]) for activity_id in step.get("practice") or []]
-        referenced += [(activity_id, None) for activity_id in lesson.get("consolidation") or []]
+            referenced += [(activity_id, step["id"]) for activity_id in step_practice]
+            seen_overlap: set[str] = set()
+            for activity_id in step_practice:
+                if activity_id in consolidation_ids and activity_id not in seen_overlap:
+                    seen_overlap.add(activity_id)
+                    if legacy_overlap_digest is not None:
+                        report.not_checked.append(
+                            Outcome(
+                                codes.ACTIVITY_IN_STEP_AND_CONSOLIDATION,
+                                f"activity {activity_id!r} appears in both step {step['id']!r} practice and consolidation "
+                                f"of lesson {n} (legacy promoted plan digest {legacy_overlap_digest[:12]}…; "
+                                "fails on any edit or --provisional-pack)",
+                                lesson=n,
+                                step=step["id"],
+                            )
+                        )
+                    else:
+                        _fail(
+                            report,
+                            codes.ACTIVITY_IN_STEP_AND_CONSOLIDATION,
+                            f"activity {activity_id!r} appears in both step {step['id']!r} practice and consolidation "
+                            f"of lesson {n}; each activity has one placement (rule 6)",
+                            lesson=n,
+                            step=step["id"],
+                        )
+        referenced += [(activity_id, None) for activity_id in consolidation]
         referenced += [(activity_id, None) for activity_id in (lesson.get("practice") or {}).get("patterns") or []]
         for activity_id, step_id in referenced:
             if activity_id not in defined:
@@ -1295,7 +1341,13 @@ def _validate_plan_run(
     _check_cyrillic(report, plan)
     context["activity_schema_path"] = activity_schema_path or REPO_ROOT / f"schemas/activities-{level}.schema.json"
     allowlist = _activity_allowlist(report, level, activity_schema_path)
-    _check_activities(report, plan, allowlist)
+    plan_digest = hashlib.sha256(plan_raw).hexdigest()
+    legacy_overlap_digest = (
+        plan_digest
+        if not provisional_pack and plan_digest == _LEGACY_OVERLAP_PROMOTED_PINS.get((level, slug))
+        else None
+    )
+    _check_activities(report, plan, allowlist, legacy_overlap_digest=legacy_overlap_digest)
     context["placement_table_path"] = placement_table_path
     _check_workbook_presence(report, plan)
     _check_activity_placement(report, plan, level, allowlist, placement_table_path)
@@ -1730,7 +1782,11 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"{report.level}/{report.slug}: {summary}")
                 if report.status == "pass":  # a passing plan's report is not printed; its undecided checks are
                     for outcome in report.not_checked:
-                        if outcome.code in (codes.VESUM_UNAVAILABLE, codes.REVIEW_STATE_UNAVAILABLE):
+                        if outcome.code in (
+                            codes.VESUM_UNAVAILABLE,
+                            codes.REVIEW_STATE_UNAVAILABLE,
+                            codes.ACTIVITY_IN_STEP_AND_CONSOLIDATION,
+                        ):
                             print(f"{report.level}/{report.slug}: NOT_CHECKED {outcome.render()}")
             for report in reports:
                 if report.status != "pass":

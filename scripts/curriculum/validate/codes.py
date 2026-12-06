@@ -70,6 +70,7 @@ UNKNOWN_WORD_ID = "unknown_word_id"
 TEACH_STEP_WITHOUT_PRACTICE = "teach_step_without_practice"
 UNKNOWN_ACTIVITY_ID = "unknown_activity_id"
 DUPLICATE_ACTIVITY_ID = "duplicate_activity_id"
+ACTIVITY_IN_STEP_AND_CONSOLIDATION = "activity_in_step_and_consolidation"
 DUPLICATE_STEP_ID = "duplicate_step_id"
 UNKNOWN_ACTIVITY_TYPE = "unknown_activity_type"
 ACTIVITY_SCHEMA_UNAVAILABLE = "activity_schema_unavailable"
@@ -302,6 +303,10 @@ DESCRIPTIONS = {
     TEACH_STEP_WITHOUT_PRACTICE: "failure (rule 6): a teach step lists no practice activity",
     UNKNOWN_ACTIVITY_ID: "failure (rule 6): a referenced activity id is not defined in the lesson",
     DUPLICATE_ACTIVITY_ID: "failure (rule 6): an activity id appears twice in the same lesson",
+    ACTIVITY_IN_STEP_AND_CONSOLIDATION: (
+        "failure (rule 6; not_checked only on exact-digest legacy promoted A1 plans outside --provisional-pack): "
+        "an activity id appears in both a step's practice list and consolidation of the same lesson"
+    ),
     DUPLICATE_STEP_ID: "failure (rule 6): a step id appears twice in the same lesson",
     UNKNOWN_ACTIVITY_TYPE: "failure (rule 6): an activity type is not in the level allowlist",
     ACTIVITY_SCHEMA_UNAVAILABLE: "failure (rule 6): schemas/activities-<level>.schema.json is missing; no fallback to another level",
