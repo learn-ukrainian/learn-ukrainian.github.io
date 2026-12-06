@@ -35,11 +35,14 @@ import hashlib
 import json
 import os
 import re
+import secrets
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -800,6 +803,24 @@ def read_site_state(api: GitHubApi, site: str, repo: str | None = None) -> SiteS
     return SiteState(site, repo, newest, None, None, since, index.rejected)
 
 
+def valid_records_at_sha(api: GitHubApi, site: str, sha: str, repo: str | None = None) -> list[Record]:
+    """Valid records of ``site`` whose ref is commit ``sha``, newest first.
+
+    L2 planning (§6.4 step 1) uses it to find main's newest valid record at
+    ``ATLAS_FALLBACK_PIN_SHA``.
+    """
+    if not _SHA_RE.fullmatch(sha):
+        raise SettlementError(f"records are looked up by a 40-hex commit SHA, got {sha!r}")
+    repo = repo or SITE_REPOS[site]
+    jobs = JobIndex(api, repo)
+    found = []
+    for item in api.get_pages(f"repos/{repo}/deployments", params={"environment": ENV_SETTLED, "sha": sha}):
+        candidate = Deployment.from_api(item)
+        if candidate.environment == ENV_SETTLED and not record_problems(api, repo, site, candidate, jobs):
+            found.append(Record(candidate, candidate.payload))
+    return sorted(found, key=lambda r: (r.deployment.created_at, r.deployment.id), reverse=True)
+
+
 def main_local_hold_start(
     api: GitHubApi,
     pin: Mapping[str, Any],
@@ -935,18 +956,41 @@ def atlas_publish_decision(
     if pin_routes >= s_pin_routes:
         return Decision(True, "a-additive")
     missing = len(s_pin_routes - pin_routes)
-    reasons = [f"not additive: {missing} routes of S's pin are absent"]
-    if main_newest is None or not main_settled or main_record is None:
-        reasons.append("main's newest github-pages deployment is not settled")
-    elif main_record.mode != "local":
-        reasons.append(f"main is settled in {main_record.mode!r}, not local")
-    elif main_record.pin_id != pin_id(pin):
-        reasons.append("main's settled local pin differs from this pin")
-    elif main_local_since is None or now - main_local_since < NARROWING_HOLD:
-        reasons.append("main has not been settled local at this pin for 15 minutes")
-    else:
+    reasons = narrowing_reasons(
+        pin=pin,
+        main_newest=main_newest,
+        main_record=main_record,
+        main_settled=main_settled,
+        main_local_since=main_local_since,
+        now=now,
+    )
+    if not reasons:
         return Decision(True, "b-authorized-narrowing")
-    return Decision(False, "refused", tuple(reasons))
+    return Decision(False, "refused", (f"not additive: {missing} routes of S's pin are absent", *reasons))
+
+
+def narrowing_reasons(
+    *,
+    pin: Mapping[str, Any],
+    main_newest: Deployment | None,
+    main_record: Record | None,
+    main_settled: bool,
+    main_local_since: dt.datetime | None,
+    now: dt.datetime,
+) -> list[str]:
+    """Why §6.3 (b) does not authorize ``pin`` now (empty when it does).
+
+    ``deploy`` re-evaluates exactly this predicate just before ``deploy-pages``.
+    """
+    if main_newest is None or not main_settled or main_record is None:
+        return ["main's newest github-pages deployment is not settled"]
+    if main_record.mode != "local":
+        return [f"main is settled in {main_record.mode!r}, not local"]
+    if main_record.pin_id != pin_id(pin):
+        return ["main's settled local pin differs from this pin"]
+    if main_local_since is None or now - main_local_since < NARROWING_HOLD:
+        return ["main has not been settled local at this pin for 15 minutes"]
+    return []
 
 
 @dataclasses.dataclass(frozen=True)
@@ -1085,10 +1129,11 @@ def main_served_pin_change_decision(
 
     ``context`` is ``pr``, ``merge_group`` or ``build``. ``newest_record`` is
     main's newest valid settlement record (the deployed state). ``base`` is
-    the PR or merge-group base's file; in ``build`` it is the file at the ref
-    of ``newest_record`` (None when absent there). An L2 build ignores the
-    checkout, so after L2 that file can differ from the record's served pin,
-    which is exactly when the L2 exit waiver applies. A PR or merge group
+    the PR or merge-group base's file; in ``build`` it is the file as it was
+    before the newest commit that touched the path (None when absent then).
+    Two undeployed changes in a row therefore fail the base comparison. After
+    an L2 period whose exit file C differs from F, that base differs from the
+    L2 record's served pin, which is exactly when the L2 exit waiver applies. A PR or merge group
     that leaves the file unchanged is not a served-pin change (``no-change``).
     ``base_unchanged_since_creation`` is true when the newest commit touching
     the path on the base added it to an absent state. ``atlas`` is required
@@ -1310,6 +1355,135 @@ def drift_report(
     }
 
 
+def source_reachable(api: GitHubApi, repo: str, sha: str, ref: str = "main") -> bool:
+    """Verify step 1: ``sha`` is reachable from ``ref`` of the source repository (compare API)."""
+    if not _SHA_RE.fullmatch(sha):
+        raise SettlementError(f"source_sha must be a 40-hex commit SHA, got {sha!r}")
+    body = api.get(f"repos/{repo}/compare/{sha}...{urllib.parse.quote(ref, safe='')}")
+    return isinstance(body, dict) and body.get("status") in ("ahead", "identical")
+
+
+Fetch = Callable[[str], tuple[int, bytes]]
+
+
+def _https_fetch(url: str) -> tuple[int, bytes]:
+    if not url.startswith("https://"):
+        raise SettlementError(f"live checks fetch https only: {url}")
+    request = urllib.request.Request(
+        url, headers={"Cache-Control": "no-cache", "Pragma": "no-cache", "User-Agent": USER_AGENT}
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return response.status, response.read()
+    except urllib.error.HTTPError as exc:
+        return exc.code, b""
+    except (OSError, urllib.error.URLError) as exc:
+        raise SettlementError(f"GET {url} failed: {exc}") from exc
+
+
+def manifest_descriptors(manifest: Mapping[str, Any]) -> list[Mapping[str, Any]]:
+    """Every file the manifest names in its ``entries`` and ``decks`` families (``url`` + ``sha256``)."""
+    found: list[Mapping[str, Any]] = []
+
+    def walk(node: Any) -> None:
+        if isinstance(node, Mapping):
+            if isinstance(node.get("url"), str) and isinstance(node.get("sha256"), str):
+                found.append(node)
+                return
+            for value in node.values():
+                walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value)
+
+    for family in ("entries", "decks"):
+        walk(manifest.get(family))
+    return found
+
+
+def live_check(
+    *,
+    base_url: str,
+    pin: Mapping[str, Any],
+    pin_commit: str,
+    run_id: int,
+    run_attempt: int,
+    timeout: dt.timedelta = dt.timedelta(minutes=20),
+    poll_seconds: float = 20.0,
+    fetch: Fetch = _https_fetch,
+    sleep: Callable[[float], None] = time.sleep,
+    monotonic: Callable[[], float] = time.monotonic,
+    workers: int = 16,
+) -> dict[str, Any]:
+    """§4.1 live check for atlas run attempt R.
+
+    Every fetch carries ``?r=<run_id>.<run_attempt>.<nonce>`` and
+    ``Cache-Control: no-cache``. Polls ``deploy.json`` until it equals R's pin,
+    commit, run id and attempt (up to ``timeout``), then checks the sha256 of
+    ``current.json``'s manifest against the pin and of every file the manifest
+    names. Anything else fails.
+    """
+    base = base_url.rstrip("/")
+    expected = {**dict(pin), "pin_commit": pin_commit, "run_id": run_id, "run_attempt": run_attempt}
+
+    def url(path: str) -> str:
+        return f"{base}/{path}?r={run_id}.{run_attempt}.{secrets.token_hex(8)}"
+
+    def get(path: str) -> tuple[int, bytes]:
+        return fetch(url(path))
+
+    deadline = monotonic() + timeout.total_seconds()
+    polls = 0
+    last: Any = None
+    while True:
+        polls += 1
+        status, body = get("deploy.json")
+        try:
+            last = json.loads(body) if status == 200 else status
+        except json.JSONDecodeError:
+            last = "unparseable"
+        if last == expected:
+            break
+        if monotonic() >= deadline:
+            return {
+                "ok": False,
+                "deploy_json_polls": polls,
+                "checked_paths": 0,
+                "failures": [f"deploy.json is {last!r}"],
+            }
+        sleep(poll_seconds)
+
+    failures: list[str] = []
+    status, raw = get("current.json")
+    current = json.loads(raw) if status == 200 else None
+    if not isinstance(current, dict) or current.get("dataVersion") != pin["data_version"]:
+        return {"ok": False, "deploy_json_polls": polls, "checked_paths": 0, "failures": ["current.json mismatch"]}
+    manifest_url = str(current.get("manifestUrl", ""))
+    status, raw = get(manifest_url)
+    if status != 200 or sha256_hex(raw) != pin["manifest_sha256"]:
+        return {"ok": False, "deploy_json_polls": polls, "checked_paths": 1, "failures": ["manifest sha256 mismatch"]}
+    version_dir = manifest_url.rsplit("/", 1)[0]
+    descriptors = manifest_descriptors(json.loads(raw))
+
+    def check(descriptor: Mapping[str, Any]) -> str | None:
+        path = f"{version_dir}/{descriptor['url']}"
+        got_status, got = get(path)
+        if got_status != 200:
+            return f"{path}: HTTP {got_status}"
+        if sha256_hex(got) != descriptor["sha256"]:
+            return f"{path}: sha256 mismatch"
+        return None
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        failures.extend(f for f in pool.map(check, descriptors) if f)
+    return {
+        "ok": not failures and bool(descriptors),
+        "deploy_json_polls": polls,
+        "checked_paths": len(descriptors) + 2,
+        "failures": failures[:50] or ([] if descriptors else ["the manifest names no files"]),
+    }
+
+
 def runs_in_flight(api: GitHubApi, repo: str, workflow_file: str = "deploy.yml") -> list[int]:
     """Ids of ``workflow_file`` runs that are queued, waiting or in progress (t3)."""
     ids: list[int] = []
@@ -1391,6 +1565,26 @@ def _read_routes(path: Path) -> frozenset[str]:
 def _cmd_authorize(args: argparse.Namespace) -> int:
     api = GitHubApi()
     pin = parse_pin(args.pin.read_bytes(), str(args.pin))
+    if args.narrowing_only:
+        # deploy step 2: re-evaluate (b) against main's records just before deploy-pages.
+        now = utc_now()
+        main_only = read_site_state(api, "main", args.main_repo)
+        held = None
+        if main_only.settled and main_only.record is not None and main_only.record.mode == "local":
+            held = main_local_hold_start(api, pin, args.main_repo, now=now)
+        reasons = narrowing_reasons(
+            pin=pin,
+            main_newest=main_only.newest_pages,
+            main_record=main_only.record,
+            main_settled=main_only.settled,
+            main_local_since=held,
+            now=now,
+        )
+        decision = Decision(not reasons, "b-authorized-narrowing" if not reasons else "refused", tuple(reasons))
+        _emit({**decision.to_json(), "pin_id": pin_id(pin), "evidence": _evidence(api)}, args.out)
+        return 0 if decision.allowed else 1
+    if args.pin_routes is None:
+        raise SettlementError("--pin-routes is required unless --narrowing-only")
     atlas = read_site_state(api, "atlas", args.atlas_repo)
     s_pin = atlas.record.pin if atlas.record else None
     if s_pin is not None and args.s_pin_routes is None:
@@ -1433,6 +1627,58 @@ def _cmd_authorize(args: argparse.Namespace) -> int:
         args.out,
     )
     return 0 if decision.allowed else 1
+
+
+def _cmd_pin(args: argparse.Namespace) -> int:
+    pin = parse_pin(args.file.read_bytes(), str(args.file))
+    problems = []
+    if args.source_repo and pin["source_repo"] != args.source_repo:
+        problems.append(f"source_repo is {pin['source_repo']!r}, not {args.source_repo!r}")
+    reachable = None
+    if args.reachable_from and not problems:
+        reachable = source_reachable(GitHubApi(), pin["source_repo"], pin["source_sha"], args.reachable_from)
+        if not reachable:
+            problems.append(f"source_sha {pin['source_sha']} is not reachable from {args.reachable_from}")
+    _emit({"ok": not problems, "pin_id": pin_id(pin), "reachable": reachable, "problems": problems}, args.out)
+    return 0 if not problems else 1
+
+
+def _cmd_pin_id(args: argparse.Namespace) -> int:
+    print(pin_id(parse_pin(args.file.read_bytes(), str(args.file))))
+    return 0
+
+
+def _cmd_payload(args: argparse.Namespace) -> int:
+    pin = parse_pin(args.pin.read_bytes(), str(args.pin))
+    report = json.loads(args.tree_report.read_text(encoding="utf-8"))
+    fields: dict[str, Any] = {
+        "run_id": args.run_id,
+        "run_attempt": args.run_attempt,
+        "settle_run_id": args.settle_run_id,
+        "settle_run_attempt": args.settle_run_attempt,
+        "pages_deployment_id": args.pages_deployment_id,
+        **pin,
+        "tree_digest": report.get("tree_digest"),
+        "route_set_sha256": report.get("route_set_sha256"),
+        "proven_at": format_time(utc_now()),
+    }
+    if args.site == "main":
+        fields.update(mode=args.mode, served_pin_sha256=args.served_pin_sha256, l2_fallback_sha=args.l2_fallback_sha)
+    _emit(build_payload(args.site, **fields), args.out)
+    return 0
+
+
+def _cmd_live_check(args: argparse.Namespace) -> int:
+    result = live_check(
+        base_url=args.base_url,
+        pin=parse_pin(args.pin.read_bytes(), str(args.pin)),
+        pin_commit=args.pin_commit,
+        run_id=args.run_id,
+        run_attempt=args.run_attempt,
+        timeout=dt.timedelta(minutes=args.timeout_minutes),
+    )
+    _emit(result, args.out)
+    return 0 if result["ok"] else 1
 
 
 def _cmd_probe(args: argparse.Namespace) -> int:
@@ -1507,13 +1753,58 @@ def build_parser() -> argparse.ArgumentParser:
 
     authorize = sub.add_parser("authorize", help="Evaluate the atlas publish rule for a pin.")
     authorize.add_argument("--pin", type=Path, required=True, help="The candidate pin (JSON object).")
-    authorize.add_argument("--pin-routes", type=Path, required=True, help="route_set of the candidate tree.")
+    authorize.add_argument(
+        "--pin-routes", type=Path, help="route_set of the candidate tree (required unless --narrowing-only)."
+    )
+    authorize.add_argument(
+        "--narrowing-only",
+        action="store_true",
+        help="Re-evaluate only rule (b) against main's records (deploy step 2).",
+    )
     authorize.add_argument("--s-pin-routes", type=Path, help="route_set of the tree of atlas's S pin.")
     authorize.add_argument("--s-pin-id", help="pin_id the S routes were computed for (checked).")
     authorize.add_argument("--atlas-repo", default=ATLAS_REPO)
     authorize.add_argument("--main-repo", default=MAIN_REPO)
     authorize.add_argument("--out", type=Path)
     authorize.set_defaults(func=_cmd_authorize)
+
+    pin_cmd = sub.add_parser("pin", help="Validate an atlas-pin.json and check its source commit.")
+    pin_cmd.add_argument("--file", type=Path, required=True)
+    pin_cmd.add_argument("--source-repo", help="Require this source_repo.")
+    pin_cmd.add_argument("--reachable-from", metavar="REF", help="Require source_sha reachable from REF.")
+    pin_cmd.add_argument("--out", type=Path)
+    pin_cmd.set_defaults(func=_cmd_pin)
+
+    pin_id_cmd = sub.add_parser("pin-id", help="Print the pin identity (sha256 of the canonical pin).")
+    pin_id_cmd.add_argument("--file", type=Path, required=True)
+    pin_id_cmd.set_defaults(func=_cmd_pin_id)
+
+    payload = sub.add_parser("payload", help="Build and validate a settlement record payload.")
+    payload.add_argument("--site", choices=SITES, required=True)
+    payload.add_argument("--pin", type=Path, required=True)
+    payload.add_argument("--run-id", type=int, required=True)
+    payload.add_argument("--run-attempt", type=int, required=True)
+    payload.add_argument("--settle-run-id", type=int, required=True)
+    payload.add_argument("--settle-run-attempt", type=int, required=True)
+    payload.add_argument("--pages-deployment-id", type=int, required=True)
+    payload.add_argument(
+        "--tree-report", type=Path, required=True, help="U1c report with tree_digest, route_set_sha256."
+    )
+    payload.add_argument("--mode", choices=MAIN_MODES, help="main only.")
+    payload.add_argument("--served-pin-sha256", help="main only; omit in bootstrap.")
+    payload.add_argument("--l2-fallback-sha", help="main only; the ATLAS_FALLBACK_PIN_SHA an L2 build read.")
+    payload.add_argument("--out", type=Path)
+    payload.set_defaults(func=_cmd_payload)
+
+    live = sub.add_parser("live-check", help="§4.1 live check of atlas run attempt R.")
+    live.add_argument("--base-url", required=True, help="https base of the atlas project site.")
+    live.add_argument("--pin", type=Path, required=True, help="R's atlas-pin.json.")
+    live.add_argument("--pin-commit", required=True, help="R's commit SHA.")
+    live.add_argument("--run-id", type=int, required=True)
+    live.add_argument("--run-attempt", type=int, required=True)
+    live.add_argument("--timeout-minutes", type=float, default=20.0)
+    live.add_argument("--out", type=Path)
+    live.set_defaults(func=_cmd_live_check)
 
     pr = sub.add_parser("probe", help="Cross-repo dry-run reads (DR1, DR2) with per-read evidence.")
     pr.add_argument("--repo", required=True)

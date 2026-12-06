@@ -1,0 +1,581 @@
+---
+# Canonical copy of learn-ukrainian/atlas .github/workflows/deploy.yml (site split
+# design v10 §4). The atlas repository vendors this file and
+# scripts/atlas_settlement.py; `verify` proves both unchanged (drift check).
+name: Atlas deploy
+run-name: >-
+  Atlas ${{ github.event_name == 'workflow_dispatch' && inputs.mode || github.event_name }}
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: deploy, settle (needs run_id and run_attempt of R), drill-warn or drill-fail
+        type: choice
+        options: [deploy, settle, drill-warn, drill-fail]
+        default: deploy
+      run_id:
+        description: settle only, the run id of R
+        type: string
+        default: ''
+      run_attempt:
+        description: settle only, the run attempt of R
+        type: string
+        default: ''
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.ref == 'refs/heads/main' && 'pages' || format('pages-proof-{0}', github.ref) }}
+  cancel-in-progress: false
+
+env:
+  SOURCE_REPO: learn-ukrainian/learn-ukrainian.github.io
+  ATLAS_BASE_URL: https://learn-ukrainian.github.io/atlas
+  ARTIFACT_NAME: pages-${{ github.run_id }}-${{ github.run_attempt }}
+
+jobs:
+  verify:
+    name: verify
+    if: github.event_name != 'workflow_dispatch' || inputs.mode == 'deploy'
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      publish: ${{ steps.publish.outputs.publish }}
+      tree_digest: ${{ steps.tree.outputs.tree_digest }}
+      rule: ${{ steps.authorize.outputs.rule }}
+    steps:
+      - name: Checkout atlas
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: atlas
+          persist-credentials: false
+
+      - name: Read the pin and the vendoring stamp
+        id: pin
+        run: |
+          set -euo pipefail
+          jq -e 'type == "object"' atlas/atlas-pin.json > /dev/null
+          for key in source_repo source_sha asset_id asset_sha256 data_version manifest_sha256; do
+            value="$(jq -r --arg k "$key" '.[$k]' atlas/atlas-pin.json)"
+            printf '%s=%s\n' "$key" "$value" >> "$GITHUB_OUTPUT"
+          done
+          printf 'vendor_sha=%s\n' "$(jq -r '.source_sha' atlas/atlas-vendor.json)" >> "$GITHUB_OUTPUT"
+
+      # Tools (U1c, the size gate) come from the source commit named by the
+      # vendoring stamp, the commit the drift check proves; the pin names data.
+      - name: Checkout the source repository's tools at the vendoring stamp
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ env.SOURCE_REPO }}
+          ref: ${{ steps.pin.outputs.vendor_sha }}
+          path: source
+          persist-credentials: false
+          sparse-checkout: |
+            .python-version
+            scripts/deploy
+
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: source/.python-version
+
+      # §6.5 DR2 and DR3 (kept as standing evidence): this job's token reads the
+      # source repository's deployments, statuses, contents at a SHA and attempt
+      # jobs, and the reader derives both sites' state. Runs before the tree steps.
+      - name: Cross-repository read probe
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VENDOR_SHA: ${{ steps.pin.outputs.vendor_sha }}
+        run: |
+          set -euo pipefail
+          python -I atlas/scripts/atlas_settlement.py probe --repo "$SOURCE_REPO" --environment github-pages \
+            --contents-path .python-version --contents-sha "$VENDOR_SHA" --out "$RUNNER_TEMP/probe-main.json"
+          python -I atlas/scripts/atlas_settlement.py state --site atlas --with-dry-run \
+            --out "$RUNNER_TEMP/state-atlas.json" > /dev/null
+          python -I atlas/scripts/atlas_settlement.py state --site main --out "$RUNNER_TEMP/state-main.json" > /dev/null
+          jq -c '.state | {settled, s, empty_route_set}' "$RUNNER_TEMP/state-atlas.json"
+          jq -c '.dry_run_deployment_ids' "$RUNNER_TEMP/state-atlas.json"
+          jq -c '.state | {settled, s}' "$RUNNER_TEMP/state-main.json"
+
+      # Step 1: the pin is schema-valid, names this source repository, and its
+      # source_sha is reachable from the source repository's main.
+      - name: Check the pin and its source commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python -I atlas/scripts/atlas_settlement.py pin
+          --file atlas/atlas-pin.json --source-repo "$SOURCE_REPO" --reachable-from main
+
+      - name: Check the vendored files against the source repository (drift)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VENDOR_SHA: ${{ steps.pin.outputs.vendor_sha }}
+          REQUIRE_CURRENT: ${{ github.event_name != 'pull_request' && 'true' || 'false' }}
+        run: |
+          set -euo pipefail
+          args=(--source-repo "$SOURCE_REPO" --source-sha "$VENDOR_SHA" --current-ref heads/main
+                --pair atlas/scripts/atlas_settlement.py=scripts/deploy/atlas_settlement.py
+                --pair atlas/.github/workflows/deploy.yml=deploy/atlas-site/deploy.yml
+                --out "$RUNNER_TEMP/drift.json")
+          if [[ "$REQUIRE_CURRENT" == "true" ]]; then args+=(--require-current); fi
+          python -I atlas/scripts/atlas_settlement.py drift "${args[@]}"
+
+      # Steps 2 to 5: asset sha256, safe extraction, U1c closed-world check,
+      # data version and manifest. U1c installs only the published set.
+      - name: Download, extract and verify the pinned tree
+        id: tree
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASSET_ID: ${{ steps.pin.outputs.asset_id }}
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 3 --connect-timeout 10 --max-time 600 \
+            --header "Authorization: Bearer ${GH_TOKEN}" \
+            --header 'Accept: application/octet-stream' \
+            --output "$RUNNER_TEMP/atlas-tree.zip" \
+            "https://api.github.com/repos/${SOURCE_REPO}/releases/assets/${ASSET_ID}"
+          python -I source/scripts/deploy/verify_atlas_tree.py archive "$RUNNER_TEMP/atlas-tree.zip" \
+            --pin atlas/atlas-pin.json --out "$RUNNER_TEMP/site" \
+            --routes-out "$RUNNER_TEMP/routes.json" --report-out "$RUNNER_TEMP/tree-report.json"
+          printf 'tree_digest=%s\n' "$(jq -r '.tree_digest' "$RUNNER_TEMP/tree-report.json")" >> "$GITHUB_OUTPUT"
+
+      # Step 6: the unchanged github-pages size profile.
+      - name: Check the site size (fail-closed)
+        id: site-size
+        env:
+          DEPLOY_PROFILE: github-pages
+        run: >-
+          python -I source/scripts/deploy/check_site_size.py "$RUNNER_TEMP/site"
+          --summary-json "$RUNNER_TEMP/site-size-summary.json"
+
+      # Step 7: §6.3 atlas publish rule against both sites' settlement records.
+      - name: Authorize the pin
+        id: authorize
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python -I atlas/scripts/atlas_settlement.py state --site atlas --out "$RUNNER_TEMP/atlas-state.json" > /dev/null
+          s_args=()
+          if [[ "$(jq -r '.state.record != null' "$RUNNER_TEMP/atlas-state.json")" == "true" ]]; then
+            jq '.state.record.payload | {source_repo, source_sha, asset_id, asset_sha256, data_version, manifest_sha256}' \
+              "$RUNNER_TEMP/atlas-state.json" > "$RUNNER_TEMP/s-pin.json"
+            s_asset="$(jq -r '.asset_id' "$RUNNER_TEMP/s-pin.json")"
+            curl --fail --silent --show-error --location --retry 3 --connect-timeout 10 --max-time 600 \
+              --header "Authorization: Bearer ${GH_TOKEN}" --header 'Accept: application/octet-stream' \
+              --output "$RUNNER_TEMP/s-tree.zip" "https://api.github.com/repos/${SOURCE_REPO}/releases/assets/${s_asset}"
+            python -I source/scripts/deploy/verify_atlas_tree.py archive "$RUNNER_TEMP/s-tree.zip" \
+              --pin "$RUNNER_TEMP/s-pin.json" --out "$RUNNER_TEMP/s-site" \
+              --routes-out "$RUNNER_TEMP/s-routes.json" --report-out "$RUNNER_TEMP/s-report.json"
+            s_args=(--s-pin-routes "$RUNNER_TEMP/s-routes.json" --s-pin-id "$(python -I atlas/scripts/atlas_settlement.py pin-id --file "$RUNNER_TEMP/s-pin.json")")
+          fi
+          python -I atlas/scripts/atlas_settlement.py authorize --pin atlas/atlas-pin.json \
+            --pin-routes "$RUNNER_TEMP/routes.json" "${s_args[@]}" --out "$RUNNER_TEMP/authorize.json" > /dev/null
+          printf 'rule=%s\n' "$(jq -r '.rule' "$RUNNER_TEMP/authorize.json")" >> "$GITHUB_OUTPUT"
+
+      # Step 8: deploy.json = pin + pin commit + run id + attempt.
+      - name: Write deploy.json
+        env:
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          PIN_COMMIT: ${{ github.sha }}
+        run: >-
+          jq -S --arg c "$PIN_COMMIT" --argjson r "$RUN_ID" --argjson a "$RUN_ATTEMPT"
+          '. + {pin_commit: $c, run_id: $r, run_attempt: $a}' atlas/atlas-pin.json
+          > "$RUNNER_TEMP/site/deploy.json"
+
+      # Step 9: the size receipt on every run.
+      - name: Upload the size receipt
+        if: ${{ !cancelled() && (steps.site-size.outcome == 'success' || steps.site-size.outcome == 'failure') }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site-size-summary
+          path: ${{ runner.temp }}/site-size-summary.json
+          overwrite: true
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Decide whether this run publishes
+        id: publish
+        env:
+          EVENT: ${{ github.event_name }}
+          MODE: ${{ inputs.mode }}
+          REF: ${{ github.ref }}
+          ATLAS_PUBLISH: ${{ vars.ATLAS_PUBLISH }}
+        run: |
+          publish=false
+          if [[ "$ATLAS_PUBLISH" == "true" && "$REF" == "refs/heads/main" ]] && \
+             [[ "$EVENT" == "push" || ( "$EVENT" == "workflow_dispatch" && "$MODE" == "deploy" ) ]]; then
+            publish=true
+          fi
+          printf 'publish=%s\n' "$publish" >> "$GITHUB_OUTPUT"
+          echo "publish=$publish (ATLAS_PUBLISH=${ATLAS_PUBLISH:-unset}, event=$EVENT, ref=$REF)"
+
+      # Step 10: upload only when publishing.
+      - name: Upload the Pages artifact
+        if: steps.publish.outputs.publish == 'true'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          name: ${{ env.ARTIFACT_NAME }}
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    name: deploy
+    needs: verify
+    if: ${{ !cancelled() && needs.verify.result == 'success' && needs.verify.outputs.publish == 'true' }}
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Replay guard (refs/heads/main must still be this commit)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          head="$(curl --fail --silent --show-error --retry 3 --header "Authorization: Bearer ${GH_TOKEN}" \
+            --header 'X-GitHub-Api-Version: 2022-11-28' \
+            "https://api.github.com/repos/${REPOSITORY}/git/ref/heads/main" | jq -r '.object.sha')"
+          if [[ "$head" != "$GITHUB_SHA" ]]; then
+            echo "::error title=Replay guard::refs/heads/main is ${head}, not ${GITHUB_SHA}"
+            exit 1
+          fi
+
+      - name: Checkout atlas
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: atlas
+          persist-credentials: false
+
+      - name: Read the vendoring stamp
+        id: pin
+        run: printf 'vendor_sha=%s\n' "$(jq -r '.source_sha' atlas/atlas-vendor.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout the source repository's tools at the vendoring stamp
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ env.SOURCE_REPO }}
+          ref: ${{ steps.pin.outputs.vendor_sha }}
+          path: source
+          persist-credentials: false
+          sparse-checkout: |
+            .python-version
+            scripts/deploy
+
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: source/.python-version
+
+      # Narrowing only: re-evaluate §6.3 (b) against main's records now.
+      - name: Re-check the authorized narrowing
+        if: needs.verify.outputs.rule == 'b-authorized-narrowing'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -I atlas/scripts/atlas_settlement.py authorize --narrowing-only --pin atlas/atlas-pin.json
+
+      - name: Download the staged Pages artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ env.ARTIFACT_NAME }}
+          path: ${{ runner.temp }}/staged
+
+      - name: Re-verify the staged tree (U1c, digest equals verify's)
+        env:
+          EXPECTED_DIGEST: ${{ needs.verify.outputs.tree_digest }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/staged-site"
+          tar -xf "$RUNNER_TEMP/staged/artifact.tar" -C "$RUNNER_TEMP/staged-site"
+          python -I source/scripts/deploy/verify_atlas_tree.py tree "$RUNNER_TEMP/staged-site" \
+            --pin atlas/atlas-pin.json --report-out "$RUNNER_TEMP/staged-report.json"
+          digest="$(jq -r '.tree_digest' "$RUNNER_TEMP/staged-report.json")"
+          if [[ "$digest" != "$EXPECTED_DIGEST" ]]; then
+            echo "::error title=Staged tree::digest ${digest} differs from verify's ${EXPECTED_DIGEST}"
+            exit 1
+          fi
+
+      - name: Setup Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          artifact_name: ${{ env.ARTIFACT_NAME }}
+
+  settle:
+    name: settle
+    needs: deploy
+    if: >-
+      ${{ !cancelled() && (needs.deploy.result == 'success' ||
+      (github.event_name == 'workflow_dispatch' && inputs.mode == 'settle')) }}
+    permissions:
+      contents: read
+      actions: read
+      deployments: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    outputs:
+      run_id: ${{ steps.r.outputs.run_id }}
+      run_attempt: ${{ steps.r.outputs.run_attempt }}
+      binding: ${{ steps.bind.outputs.binding }}
+      live: ${{ steps.live.outputs.live }}
+      record: ${{ steps.record.outputs.record }}
+    steps:
+      - name: Name the attempt R to settle
+        id: r
+        env:
+          EVENT: ${{ github.event_name }}
+          MODE: ${{ inputs.mode }}
+          INPUT_RUN_ID: ${{ inputs.run_id }}
+          INPUT_RUN_ATTEMPT: ${{ inputs.run_attempt }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT" == "workflow_dispatch" && "$MODE" == "settle" ]]; then
+            [[ "$INPUT_RUN_ID" =~ ^[0-9]+$ && "$INPUT_RUN_ATTEMPT" =~ ^[0-9]+$ ]] || {
+              echo "::error title=settle::run_id and run_attempt must be positive integers"; exit 1; }
+            printf 'run_id=%s\nrun_attempt=%s\ndispatch=true\n' "$INPUT_RUN_ID" "$INPUT_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+          else
+            printf 'run_id=%s\nrun_attempt=%s\ndispatch=false\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout atlas (library only)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: atlas
+          persist-credentials: false
+          sparse-checkout: scripts
+
+      # Steps 1 and 2: R's deploy job succeeded; bind exactly one github-pages
+      # deployment to it (for a dispatch: it must still be the newest).
+      - name: Bind R's Pages deployment
+        id: bind
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R_ID: ${{ steps.r.outputs.run_id }}
+          R_ATTEMPT: ${{ steps.r.outputs.run_attempt }}
+          DISPATCH: ${{ steps.r.outputs.dispatch }}
+        run: |
+          set -euo pipefail
+          args=(bind --site atlas --run-id "$R_ID" --run-attempt "$R_ATTEMPT" --out "$RUNNER_TEMP/bind.json")
+          if [[ "$DISPATCH" == "true" ]]; then args+=(--require-newest); fi
+          python3 -I atlas/scripts/atlas_settlement.py "${args[@]}" > /dev/null
+          {
+            printf 'binding=%s\n' "$(jq -c '.binding' "$RUNNER_TEMP/bind.json")"
+            printf 'sha=%s\n' "$(jq -r '.binding.sha' "$RUNNER_TEMP/bind.json")"
+            printf 'pages_deployment_id=%s\n' "$(jq -r '.binding.pages_deployment_id' "$RUNNER_TEMP/bind.json")"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Checkout R's commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.bind.outputs.sha }}
+          path: r
+          persist-credentials: false
+          sparse-checkout: |
+            atlas-pin.json
+            atlas-vendor.json
+          sparse-checkout-cone-mode: false
+
+      - name: Read R's vendoring stamp
+        id: pin
+        run: printf 'vendor_sha=%s\n' "$(jq -r '.source_sha' r/atlas-vendor.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout the source repository's tools at R's vendoring stamp
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ env.SOURCE_REPO }}
+          ref: ${{ steps.pin.outputs.vendor_sha }}
+          path: source
+          persist-credentials: false
+          sparse-checkout: |
+            .python-version
+            scripts/deploy
+
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: source/.python-version
+
+      - name: Recompute R's tree digest and route set
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          asset="$(jq -r '.asset_id' r/atlas-pin.json)"
+          curl --fail --silent --show-error --location --retry 3 --connect-timeout 10 --max-time 600 \
+            --header "Authorization: Bearer ${GH_TOKEN}" --header 'Accept: application/octet-stream' \
+            --output "$RUNNER_TEMP/atlas-tree.zip" "https://api.github.com/repos/${SOURCE_REPO}/releases/assets/${asset}"
+          python -I source/scripts/deploy/verify_atlas_tree.py archive "$RUNNER_TEMP/atlas-tree.zip" \
+            --pin r/atlas-pin.json --out "$RUNNER_TEMP/site" \
+            --routes-out "$RUNNER_TEMP/routes.json" --report-out "$RUNNER_TEMP/tree-report.json"
+
+      # Step 3: §4.1 live check (cache-busted deploy.json for R, then every manifest path).
+      - name: Live check
+        id: live
+        env:
+          R_ID: ${{ steps.r.outputs.run_id }}
+          R_ATTEMPT: ${{ steps.r.outputs.run_attempt }}
+          R_SHA: ${{ steps.bind.outputs.sha }}
+        run: |
+          set -euo pipefail
+          python -I atlas/scripts/atlas_settlement.py live-check --base-url "$ATLAS_BASE_URL" \
+            --pin r/atlas-pin.json --pin-commit "$R_SHA" --run-id "$R_ID" --run-attempt "$R_ATTEMPT" \
+            --timeout-minutes 20 --out "$RUNNER_TEMP/live.json" > /dev/null
+          printf 'live=%s\n' "$(jq -c '{ok, checked_paths, deploy_json_polls}' "$RUNNER_TEMP/live.json")" >> "$GITHUB_OUTPUT"
+
+      # Step 4, the last step: write the settlement record. Nothing may follow it.
+      - name: Write the settlement record
+        id: record
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R_ID: ${{ steps.r.outputs.run_id }}
+          R_ATTEMPT: ${{ steps.r.outputs.run_attempt }}
+          R_SHA: ${{ steps.bind.outputs.sha }}
+          PAGES_ID: ${{ steps.bind.outputs.pages_deployment_id }}
+          SETTLE_RUN_ID: ${{ github.run_id }}
+          SETTLE_RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          python -I atlas/scripts/atlas_settlement.py payload --site atlas --pin r/atlas-pin.json \
+            --run-id "$R_ID" --run-attempt "$R_ATTEMPT" --settle-run-id "$SETTLE_RUN_ID" \
+            --settle-run-attempt "$SETTLE_RUN_ATTEMPT" --pages-deployment-id "$PAGES_ID" \
+            --tree-report "$RUNNER_TEMP/tree-report.json" --out "$RUNNER_TEMP/payload.json" > /dev/null
+          python -I atlas/scripts/atlas_settlement.py write --payload "$RUNNER_TEMP/payload.json" \
+            --sha "$R_SHA" --out "$RUNNER_TEMP/record.json" > /dev/null
+          printf 'record=%s\n' "$(jq -c '.record | {deployment_id, status_id, payload_equal}' "$RUNNER_TEMP/record.json")" >> "$GITHUB_OUTPUT"
+
+  evidence:
+    name: evidence
+    needs: settle
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout atlas (library only)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: atlas
+          persist-credentials: false
+          sparse-checkout: scripts
+
+      - name: Collect settle's outputs and read the record back
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SETTLE_RESULT: ${{ needs.settle.result }}
+          R_ID: ${{ needs.settle.outputs.run_id }}
+          R_ATTEMPT: ${{ needs.settle.outputs.run_attempt }}
+          BINDING: ${{ needs.settle.outputs.binding }}
+          LIVE: ${{ needs.settle.outputs.live }}
+          RECORD: ${{ needs.settle.outputs.record }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/evidence"
+          jq -n --arg result "$SETTLE_RESULT" --arg run "$R_ID" --arg attempt "$R_ATTEMPT" \
+            --arg binding "$BINDING" --arg live "$LIVE" --arg record "$RECORD" \
+            '{settle_result: $result, run_id: $run, run_attempt: $attempt, binding: $binding, live: $live, record: $record}' \
+            > "$RUNNER_TEMP/evidence/settle.json"
+          python3 -I atlas/scripts/atlas_settlement.py state --site atlas \
+            --out "$RUNNER_TEMP/evidence/state.json" > /dev/null || echo "state read failed" > "$RUNNER_TEMP/evidence/state-error.txt"
+          printf 'name=settle-%s-%s\n' "${R_ID:-unknown}" "${R_ATTEMPT:-unknown}" >> "$GITHUB_ENV"
+
+      - name: Upload settle evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ env.name }}
+          path: ${{ runner.temp }}/evidence
+          if-no-files-found: error
+          retention-days: 90
+
+  drill:
+    name: drill
+    if: github.event_name == 'workflow_dispatch' && startsWith(inputs.mode, 'drill-')
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout atlas (vendoring stamp)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: atlas
+          persist-credentials: false
+          sparse-checkout: atlas-vendor.json
+          sparse-checkout-cone-mode: false
+
+      - name: Read the vendoring stamp
+        id: pin
+        run: printf 'vendor_sha=%s\n' "$(jq -r '.source_sha' atlas/atlas-vendor.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout the source repository's size checker at the vendoring stamp
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ env.SOURCE_REPO }}
+          ref: ${{ steps.pin.outputs.vendor_sha }}
+          path: source
+          persist-credentials: false
+          sparse-checkout: |
+            .python-version
+            scripts/deploy
+
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: source/.python-version
+
+      # §5: one sparse file; warn crosses only warn (exit 0), fail exits 1.
+      - name: Run the size drill
+        env:
+          MODE: ${{ inputs.mode }}
+          DEPLOY_PROFILE: github-pages
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/drill"
+          if [[ "$MODE" == "drill-warn" ]]; then size=750000000; want_state=warn; want_exit=0
+          else size=950000000; want_state=fail; want_exit=1; fi
+          truncate -s "$size" "$RUNNER_TEMP/drill/blob.bin"
+          set +e
+          python -I source/scripts/deploy/check_site_size.py "$RUNNER_TEMP/drill" \
+            --summary-json "$RUNNER_TEMP/site-size-summary.json"
+          code=$?
+          set -e
+          state="$(jq -r '.state' "$RUNNER_TEMP/site-size-summary.json")"
+          jq --arg mode "$MODE" --arg run "$GITHUB_RUN_ID" --arg attempt "$GITHUB_RUN_ATTEMPT" \
+            '. + {drill: $mode, site: "atlas", run_id: $run, run_attempt: $attempt}' \
+            "$RUNNER_TEMP/site-size-summary.json" > "$RUNNER_TEMP/drill-receipt.json"
+          if [[ "$state" != "$want_state" || "$code" != "$want_exit" ]]; then
+            echo "::error title=Drill::expected ${want_state}/exit ${want_exit}, got ${state}/exit ${code}"
+            exit 1
+          fi
+          echo "drill ${MODE}: state=${state} exit=${code} as expected"
+
+      - name: Upload the drill receipt
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site-size-summary
+          path: ${{ runner.temp }}/drill-receipt.json
+          overwrite: true
+          if-no-files-found: error
+          retention-days: 30
