@@ -91,7 +91,11 @@ sentence to the option at that index. Computed choices use ascending numerical o
 
 `teach-content/teach-options` is withdrawn at A1 (R3): activities practise the language
 (sounds, letters, forms, grammar, words), never recall of English teach text. Every A1
-activity target must have been taught by that step (R2). Place a hosted recording before
+activity target must have been taught by that step (R2), either through cumulative
+`introduces`/inventory or — for `W-` words — by ear through a cited `V-` clip in that
+`teach` step's or an earlier `teach` step's `evidence` whose `models.words` names it
+(an activity item's own host or option clips never count as teaching its target or
+options). Place a hosted recording before
 the activity. The draft schema forbids option texts, keys and URLs in these record-derived
 items. Check 7 verifies bindings, unique keys, host placement, Ukrainian-only comprehension
 hosts, and feedback alignment. The renderer emits record-sourced options and their

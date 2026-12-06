@@ -436,9 +436,12 @@ Error-correction and translate declare their choice items or use an empty list f
 (R3, `a1_teach_content_withdrawn`): activities practise the language itself, never recall
 of English teach text. Every A1 activity target (`targets`, choice `target_record` and
 `option_records` — `W-` words, letters, `V-` clip model words/letters, and `G-` grammar
-ids) must already be in the cumulative `introduces`/inventory of this lesson up to its
-step, an earlier lesson of the plan, or an earlier/prerequisite plan (R2,
-`a1_activity_target_untaught`). Provisional `plan-validate` rejects missing, untaught,
+ids) must already be taught by that step: in the cumulative `introduces`/inventory of
+this lesson up to its step, an earlier lesson of the plan, or an earlier/prerequisite
+plan, or — for `W-` words — taught by ear through a cited `V-` clip in that `teach`
+step's or an earlier `teach` step's `evidence` whose `models.words` names it (R2,
+`a1_activity_target_untaught`; an activity item's own host or option clips never count
+as teaching its target or options). Provisional `plan-validate` rejects missing, untaught,
 withdrawn, non-Ukrainian-hosted or unrepresentable declarations before Contract 1, naming
 the lesson, activity, item and reason. The pinned report includes one `a1_choice_checked`
 row per admitted declaration. Strict validation of a plan already promoted under an
