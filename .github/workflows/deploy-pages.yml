@@ -170,7 +170,8 @@ jobs:
       !cancelled() && ((github.event_name == 'workflow_dispatch' && inputs.mode == 'deploy') ||
       (needs.auto-deploy-eligibility.result == 'success' && needs.auto-deploy-eligibility.outputs.deploy == 'true'))
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    # The site build plus a remote transition's t3 wait (up to 30 minutes for atlas runs, §6.3).
+    timeout-minutes: 50
     defaults:
       run:
         working-directory: ./site
@@ -551,13 +552,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           EVENT_NAME: ${{ github.event_name }}
+          INPUT_MODE: ${{ inputs.mode }}
           INPUT_RUN_ID: ${{ inputs.run_id }}
           INPUT_RUN_ATTEMPT: ${{ inputs.run_attempt }}
         run: |
           set -euo pipefail
+          # A deploy dispatch settles its own attempt; only a settle dispatch names another one.
           run_id="$GITHUB_RUN_ID"
           run_attempt="$GITHUB_RUN_ATTEMPT"
-          if [[ "$EVENT_NAME" == workflow_dispatch ]]; then
+          if [[ "$EVENT_NAME" == workflow_dispatch && "$INPUT_MODE" == settle ]]; then
             run_id="$INPUT_RUN_ID"
             run_attempt="$INPUT_RUN_ATTEMPT"
           fi

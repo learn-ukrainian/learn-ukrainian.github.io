@@ -116,7 +116,7 @@ def test_workflow_emit_step_output_passes_the_audit(tmp_path: Path) -> None:
     argv += ["--sha", SHA, "--run-id", "101", "--run-attempt", "2"]
     assert serving.main(argv) == 0
     body = audit(dist, SHA).read_bytes()
-    assert serving.parse_marker(body, sha=SHA)["run_attempt"] == 2
+    assert serving.parse_deployment_marker(body, sha=SHA)["run_attempt"] == 2
     assert json.loads((dist / "atlas-base.json").read_bytes()) == {
         "base": "/atlas-main",
         "sha": SHA,

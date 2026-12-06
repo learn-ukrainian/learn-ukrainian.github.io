@@ -2698,10 +2698,10 @@ def verify_deployment_receipt(
     marker_is_json = deployment_marker_body != f"{workflow['head_sha']}\n".encode()
     marker_ok = marker_status == 200
     if marker_ok and marker_is_json:
-        from scripts.deploy.main_atlas_serving import parse_marker
+        from scripts.deploy.main_atlas_serving import parse_deployment_marker
 
         try:
-            parse_marker(deployment_marker_body, sha=workflow["head_sha"])
+            parse_deployment_marker(deployment_marker_body, sha=workflow["head_sha"])
         except ValueError:
             marker_ok = False
     if not marker_ok:

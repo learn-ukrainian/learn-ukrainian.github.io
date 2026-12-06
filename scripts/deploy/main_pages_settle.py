@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import itertools
 import json
 import secrets
 import sys
@@ -79,18 +80,23 @@ def http_fetch(url: str) -> tuple[int, bytes]:
 
 
 class Live:
-    """Cache-busted reads of main's live site for one attempt (``?r=<run>.<attempt>.<nonce>``)."""
+    """Cache-busted reads of main's live site for one attempt (``?r=<run>.<attempt>.<nonce>.<n>``).
+
+    ``n`` counts requests, so a poll never reuses a URL a CDN may have cached on an earlier poll.
+    """
 
     def __init__(self, origin: str, run_id: int, run_attempt: int, *, fetch: Fetch = http_fetch) -> None:
         self.origin = origin.rstrip("/")
         self.tag = f"{run_id}.{run_attempt}.{secrets.token_hex(8)}"
+        self._seq = itertools.count(1)
         self._fetch = fetch
         self.requests: list[dict[str, Any]] = []
 
     def get(self, path: str) -> tuple[int, bytes]:
         if not path.startswith("/"):
             raise ValueError(f"site path must be absolute: {path!r}")
-        url = f"{self.origin}{urllib.parse.quote(path)}?{urllib.parse.urlencode({'r': self.tag})}"
+        query = urllib.parse.urlencode({"r": f"{self.tag}.{next(self._seq)}"})
+        url = f"{self.origin}{urllib.parse.quote(path)}?{query}"
         last: OSError | None = None
         for attempt in range(FETCH_RETRIES):
             try:
@@ -120,7 +126,7 @@ def wait_for_marker(
         status, body = live.get(path)
         if status == 200:
             try:
-                doc = serving.parse_marker(body, sha=sha)
+                doc = serving.parse_deployment_marker(body, sha=sha)
             except ValueError as exc:
                 last = f"marker invalid: {exc}"
             else:
@@ -230,6 +236,9 @@ def check_served_pin(repo: Path, sha: str, marker: Mapping[str, Any]) -> None:
     assert served is not None
     if dict(served.pin) != marker["pin"]:
         raise SettleError("served_pin", "the marker's pin differs from the served-pin file")
+    # The marker arrives over the live transport; its tree digest must be the one Git pins.
+    if served.tree_digest != marker["tree_digest"]:
+        raise SettleError("served_pin", "the marker's tree_digest differs from the served-pin file")
     if marker["l2_fallback_sha"] is None and served.mode != mode:
         raise SettleError("served_pin", f"marker mode {mode} differs from the served-pin file's {served.mode}")
 

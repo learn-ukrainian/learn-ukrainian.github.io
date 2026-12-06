@@ -111,12 +111,12 @@ check the live marker read-only:
 sha='<full deployed commit SHA>'  # replace with the 40-hex SHA
 curl --fail --silent --show-error \
   "https://learn-ukrainian.github.io/.well-known/learn-ukrainian-deployment-${sha}.txt" \
-  | .venv/bin/python -c 'import sys; from scripts.deploy.main_atlas_serving import parse_marker; print(parse_marker(sys.stdin.buffer.read(), sha=sys.argv[1])["mode"])' "$sha" \
+  | .venv/bin/python -c 'import sys; from scripts.deploy.main_atlas_serving import parse_deployment_marker; print(parse_deployment_marker(sys.stdin.buffer.read(), sha=sys.argv[1])["mode"])' "$sha" \
   && echo "marker OK: $sha"
 ```
 
 Run it from the repository root. `--fail` turns the Pages 404 page into an
-error, and `parse_marker` refuses any body that is not the canonical marker of
+error, and `parse_deployment_marker` refuses any body that is not the canonical marker of
 that commit. The `settle` job runs the full live check for each deploy attempt.
 
 ## Values, coverage and unresolved dependencies

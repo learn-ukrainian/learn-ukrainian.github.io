@@ -1250,15 +1250,24 @@ jobs:
         id: scope
         env:
           EVENT_NAME: ${{ github.event_name }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha }}
+          MERGE_GROUP_BASE_SHA: ${{ github.event.merge_group.base_sha }}
+          MERGE_GROUP_HEAD_SHA: ${{ github.event.merge_group.head_sha }}
         run: |
           set -euo pipefail
-          if [[ "$EVENT_NAME" != pull_request && "$EVENT_NAME" != merge_group ]]; then
+          if [[ "$EVENT_NAME" == pull_request ]]; then
+            # The checkout is the PR's merge commit: its first parent is the base it lands on,
+            # which the event's base SHA may predate.
+            BASE_SHA="$(git rev-parse HEAD^1)"
+            HEAD_SHA="$(git rev-parse HEAD)"
+          elif [[ "$EVENT_NAME" == merge_group ]]; then
+            BASE_SHA="$MERGE_GROUP_BASE_SHA"
+            HEAD_SHA="$MERGE_GROUP_HEAD_SHA"
+          else
             echo "No PR or merge-group change to evaluate on $EVENT_NAME."
             printf 'changed=false\n' >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          printf 'base=%s\nhead=%s\n' "$BASE_SHA" "$HEAD_SHA" >> "$GITHUB_OUTPUT"
           if git diff --quiet "$BASE_SHA" "$HEAD_SHA" -- deploy/atlas-site/served-pin.json; then
             echo "deploy/atlas-site/served-pin.json is unchanged."
             printf 'changed=false\n' >> "$GITHUB_OUTPUT"
@@ -1294,8 +1303,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           EVENT_NAME: ${{ github.event_name }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha }}
+          BASE_SHA: ${{ steps.scope.outputs.base }}
+          HEAD_SHA: ${{ steps.scope.outputs.head }}
           ATLAS_FALLBACK_PIN_SHA: ${{ vars.ATLAS_FALLBACK_PIN_SHA }}
         run: >-
           .venv/bin/python scripts/deploy/main_atlas_serving.py check-change

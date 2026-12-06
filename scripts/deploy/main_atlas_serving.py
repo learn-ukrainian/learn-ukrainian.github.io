@@ -325,8 +325,17 @@ def _plan_from_served(served: settlement.ServedPin, raw: bytes, *, l2_fallback_s
     )
 
 
+def main_newest_record(api: settlement.GitHubApi) -> settlement.Record | None:
+    """S for main: the newest valid record, read by U3's bounded walk (§6.3)."""
+    return settlement.read_site_state(api, "main").record
+
+
 def valid_main_records(api: settlement.GitHubApi) -> list[settlement.Record]:
-    """Every valid main settlement record, newest first."""
+    """Every valid main settlement record, newest first.
+
+    Only L2 needs this full walk (the fallback SHA's record may be any of them);
+    every other caller reads S through ``main_newest_record``.
+    """
     index = settlement.RecordIndex(api, settlement.MAIN_REPO, "main")
     records: list[settlement.Record] = []
     for pages in settlement.pages_deployments(api, settlement.MAIN_REPO):
@@ -500,7 +509,11 @@ def atlas_view(
     routes_for: Callable[[Mapping[str, Any]], frozenset[str]],
     check_in_flight: bool,
 ) -> settlement.AtlasView:
-    """Read what main's remote rules need from atlas (§6.3)."""
+    """Read what main's remote rules need from atlas (§6.3).
+
+    t3's wait runs first, so the records read below include any atlas run that settled while waiting.
+    """
+    run_in_flight = wait_for_atlas_idle(api) if check_in_flight else False
     state = settlement.read_site_state(api, "atlas")
     served_id = settlement.pin_id(served.pin)
 
@@ -516,7 +529,7 @@ def atlas_view(
         binding_record=binding,
         s_pin_routes=s_routes,
         pins_since_s_routes=tuple(routes(item["pin"]) for item in since),
-        run_in_flight=wait_for_atlas_idle(api) if check_in_flight else False,
+        run_in_flight=run_in_flight,
     )
 
 
@@ -593,7 +606,7 @@ def marker_document(
     }
 
 
-def parse_marker(body: bytes, *, sha: str) -> dict[str, Any]:
+def parse_deployment_marker(body: bytes, *, sha: str) -> dict[str, Any]:
     """Return the marker document if ``body`` is its exact canonical encoding for ``sha``."""
     try:
         doc = json.loads(body.decode("ascii"))
@@ -655,7 +668,7 @@ def write_site_identity(
             route_set_sha256=route_set_sha256,
         )
     )
-    parse_marker(body, sha=sha)
+    parse_deployment_marker(body, sha=sha)
     marker = dist / ".well-known" / marker_name(sha)
     marker.parent.mkdir(parents=True, exist_ok=True)
     marker.write_bytes(body)
@@ -719,14 +732,21 @@ def _print_log(lines: Sequence[str]) -> None:
 
 def _cmd_plan(args: argparse.Namespace) -> int:
     repo = Path(args.repo).resolve()
+    api = settlement.GitHubApi()
+    l2_fallback_sha = os.environ.get("ATLAS_FALLBACK_PIN_SHA", "").strip()
+    if l2_fallback_sha:
+        records = valid_main_records(api)
+    else:
+        newest = main_newest_record(api)
+        records = [newest] if newest is not None else []
     plan = plan_build(
         repo,
         head=args.head,
         main_rev=args.main_rev if args.deployable else None,
-        l2_fallback_sha=os.environ.get("ATLAS_FALLBACK_PIN_SHA", "").strip(),
+        l2_fallback_sha=l2_fallback_sha,
         bootstrap_asset_id=os.environ.get("ATLAS_TREE_ASSET_ID", "").strip(),
         bootstrap_asset_sha256=os.environ.get("ATLAS_TREE_SHA256", "").strip(),
-        records=valid_main_records(settlement.GitHubApi()),
+        records=records,
     )
     if args.deployable:
         plan.log.insert(0, "deployable build: replay guard passed against refs/heads/main")
@@ -771,14 +791,7 @@ def _cmd_emit(args: argparse.Namespace) -> int:
         advertised = routes_of_pin(plan.pin, archive=archive)
         if settlement.route_set_sha256(advertised) != routes_sha:
             raise ServingRefused("route_set_mismatch", "A differs between the vendoring and the remote checks")
-        records = valid_main_records(api)
-        check_remote(
-            plan,
-            advertised,
-            api,
-            newest=records[0] if records else None,
-            routes_for=routes_of_pin,
-        )
+        check_remote(plan, advertised, api, newest=main_newest_record(api), routes_for=routes_of_pin)
     if plan.mode == "bootstrap":
         assert plan.pin is not None
         plan.pin = complete_bootstrap_pin(
@@ -810,8 +823,7 @@ def _cmd_check_change(args: argparse.Namespace) -> int:
         print(f"atlas-serving: {SERVED_PIN_PATH} unchanged between base and head; no served-pin rule applies")
         return 0
     api = settlement.GitHubApi()
-    records = valid_main_records(api)
-    newest = records[0] if records else None
+    newest = main_newest_record(api)
     new = parse_served(change.new, SERVED_PIN_PATH)
     plan = (
         Plan("bootstrap", None, None, None, None, None)

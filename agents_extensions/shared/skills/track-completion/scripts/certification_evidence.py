@@ -379,11 +379,11 @@ def _deployment_marker_passes(verification: Mapping[str, Any], *, head: str) -> 
     body = verification.get("deployment_marker_body")
     if body is None:
         return recorded == _sha256(f"{head}\n".encode())
-    from scripts.deploy.main_atlas_serving import parse_marker
+    from scripts.deploy.main_atlas_serving import parse_deployment_marker
 
     try:
         encoded = body.encode("ascii")
-        parse_marker(encoded, sha=head)
+        parse_deployment_marker(encoded, sha=head)
     except (UnicodeEncodeError, ValueError):
         return False
     return recorded == _sha256(encoded)

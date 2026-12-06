@@ -254,7 +254,7 @@ def test_l2_exit_waiver_never_applies_in_pr_or_queue_ci(
     base = repo._git("rev-parse", "HEAD~1")
     monkeypatch.delenv("ATLAS_FALLBACK_PIN_SHA", raising=False)
     monkeypatch.setattr(settlement, "GitHubApi", Forbidden)
-    monkeypatch.setattr(serving, "valid_main_records", lambda api: [l2_record])
+    monkeypatch.setattr(serving, "main_newest_record", lambda api: l2_record)
     argv = ["check-change", "--repo", str(repo.root), "--context", event, "--base", base, "--head", head]
     assert serving.main(argv) == 1
     assert "base comparison" in capsys.readouterr().out
