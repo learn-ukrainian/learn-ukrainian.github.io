@@ -1,0 +1,106 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-20-c1-m1"
+  attempt_id: "a1-20-m1-c1-07"
+  manifest_sha256: "d893108c17e11c27af40987bc49632f3996f5fdf8fcebfc2bafb44c17292a037"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "68da3630671b49ce02a397e29caed5789cfd5938eddd8c6db608de9a2782cd12"
+checks:
+  # Lesson 2 s4 fits an embedded spoken recap under R-03/R-30. Its greeting,
+  # courtesy and farewell choices use taught cues. Turn 3 needs the premise in F-02.
+  closing_shape: [F-02]
+  # search_text, T-001, uni-ukrmova-prof-haluzynska-2006_s0007, rr-6e757f7235b064b7ee60.
+  # "Українська мова належить" anchors the title. The subtitle and overview name the two lesson jobs.
+  title_describes_job: clean
+  # The title and subtitle name no inventory quantity. The overview's alphabet
+  # count describes the reference (T-004), with zero letters assigned for acquisition.
+  title_quantities: clean
+  # verify_words and inspect_words, VESUM, rr-414b23ab5d69243a1422,
+  # rr-124bdddf3a5547e7eea1, rr-6a8850077fe7583fe9a8, rr-b00debba07e07af417fd.
+  # The lowercase pass resolves sentence-initial tokens. T-012, search_text,
+  # 10-klas-ukrmova-karaman-2018_s0048, rr-4b65db59f22b1d0801b7, attests the title.
+  # query_pravopys § 87, rr-587401c3737b3052b154, gives "Оле́же (й Оле́гу)".
+  # check_russian_shadow, rr-fdbeef7bfd7a888d82b0, and check_text, rr-b074b425b0f3ac32130d.
+  # The proper-name signals are covered by T-007, T-020 and Pravopys § 87.
+  quoted_forms: clean
+  # search_text, T-004/T-005, 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-7cdd7095003b733ec1ce.
+  # "На письмі звуки позначаємо буквами." L1 illustrates that distinction. L2 starts with
+  # audio and fixed expressions before asking for recognition and then spoken recall.
+  sequencing: clean
+  # L1's narrative and optional preview stand on their own. L2 groups oral items
+  # by use, moves through replay and recognition, and closes with four short turns.
+  sizing: clean
+  # query_cefr_level, PULS rows 4799, 1541, 5508, 2773, 771 and 4688;
+  # rr-9c7e338f4f7a2f592aff, rr-042d551111054a53bf07, rr-876f06c421387b59bc9b,
+  # rr-db180c9a314e6fc98b36, rr-c12a094629a86354ad13, rr-f89f0debed72446dff36.
+  # "день (A1, іменник)" is representative. Formula misses leave PULS coverage
+  # open. Early greeting use is supported by catalogue IDs 206 and 317
+  # (search_resources, rr-fef7c2ca8d85d16c953c). L2 reuses its spoken models before recall.
+  inventory: clean
+  # The activity report shows that L2 is the only workbook lesson. Its quiz
+  # extends recording-to-meaning recognition to different taught items. Observe
+  # changes the operation to comparing sound across clips. F-01 concerns the answer cue.
+  activities: clean
+  evidence_fit: [F-03]
+  # Position 1 has no assigned Standard lines. search_resources, catalogue IDs
+  # 206 and 317, rr-fef7c2ca8d85d16c953c, places informal and formal greetings
+  # and farewells in the opening ULP lessons. L1's alphabet scope is an overview.
+  standard_and_ulp: clean
+  # L1 is historical and descriptive orientation with zero acquisition and no exercises.
+  about_lesson_no_activities: clean
+  # search_text, T-024, 8-klas-ukrmova-avramenko-2025_s0104, rr-98839b4abd501c0900a9.
+  # "Добрий день! Щиро дякую! До побачення!" provides usage context. The quizzes,
+  # workbook comparison and recap use the recorded material from L2 s1 and s2.
+  activities_taught_only: clean
+  activities_practise_language: [F-01]
+  # search_resources, catalogue IDs 206, 317 and 522,
+  # rr-fef7c2ca8d85d16c953c and rr-94fdd2874a5011bf0b64. L2 pairs Ukrainian
+  # recordings with English glosses and situations for a friend or neighbour,
+  # in line with ULP's opening presentation and the early A1 adaptation.
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - {lesson: 2, activity: a5, field: focus, quote: "alongside night «ніч» (V-014)."}
+      - {lesson: 2, activity: a5, field: focus, quote: "identify which standalone time-of-day word has no partner among these three greetings."}
+    dimension: activities_practise_language
+    severity: MAJOR
+    claim: >-
+      The odd-one-out prompt supplies the three labelled pairs and the one labelled standalone word.
+      A learner can name the unpaired word from the layout with every recording muted. The comparison
+      step still has a listening purpose. Keep the existing recordings and give the identification step
+      neutral clip labels, with the pairs and meanings revealed after the learner listens.
+      The textbook example in search_text, 3-klas-matematyka-lystopad-2020-2_s0107,
+      asks "Яка це частина доби?" and makes the learner work it out from a separate cue.
+    evidence: {receipt: "rr-81bb4a85d7607c7190c4"}
+  - id: F-02
+    status: active
+    locations:
+      - {lesson: 2, step: s4, field: task.instruction_en, quote: 'they glance at the bus route sign and ask "Is this your bus?"'}
+    dimension: recap
+    severity: MINOR
+    claim: >-
+      The route question can be answered either way, and the task leaves the actual route unspecified.
+      W-096 is the taught confirmation. search_text, uni-ukrmova-sulm-attestation-vspu-2021_p0072,
+      lists "Стверджувальні частки так". State that the learner recognizes their route number before
+      the question so the English situation supports the intended Ukrainian reply.
+    evidence: {receipt: "rr-2f95dd1d3a5e25a88846"}
+  - id: F-03
+    status: active
+    locations:
+      - {lesson: 1, step: s2, field: teach, quote: "Nestor the Chronicler's Povist mynulykh lit"}
+    dimension: evidence_use
+    severity: MINOR
+    claim: >-
+      T-011 associates Nestor with the chronicle. The English possessive can read as sole authorship.
+      search_text, 8-klas-ukrlit-avramenko-2025_s0037, specifies "Його упорядник Нестор Літописець".
+      Identify Nestor's role as compiler when naming the work.
+    evidence: {receipt: "rr-fed4ebbd6eea9f93ca09"}
