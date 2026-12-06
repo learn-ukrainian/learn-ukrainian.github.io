@@ -28,6 +28,11 @@ import {
   loadAtlasClientShellEntry,
   type AtlasClientShellState,
 } from "../lib/lexicon/word-atlas-client-shell";
+import {
+  buildAtlasLinkCatalogFromSearchRows,
+  buildAtlasLinkResolver,
+  type AtlasLinkCatalog,
+} from "../lib/lexicon/word-atlas-article-model";
 
 export interface WordAtlasClientShellProps {
   /** Same-origin atlas root; default `/atlas` (base-aware absolute). */
@@ -240,6 +245,7 @@ export default function WordAtlasClientShell({
   const [state, setState] = useState<AtlasClientShellState | null>(() =>
     slug ? { status: "loading", slug } : null,
   );
+  const [atlasLinkCatalog, setAtlasLinkCatalog] = useState<AtlasLinkCatalog | null>(null);
   const [retryToken, setRetryToken] = useState(0);
   const articleHostRef = useRef<HTMLDivElement | null>(null);
   const reportedRef = useRef<string | null>(null);
@@ -260,6 +266,7 @@ export default function WordAtlasClientShell({
     if (!slug) return;
     let cancelled = false;
     setState({ status: "loading", slug });
+    setAtlasLinkCatalog(null);
 
     const run = async () => {
       const source = new HttpAtlasDataSource(createBrowserAtlasFetch(fetchImpl), {
@@ -268,24 +275,41 @@ export default function WordAtlasClientShell({
       });
       const next = await loadAtlasClientShellEntry(slug, source);
       if (cancelled) return;
+      let linkCatalog: AtlasLinkCatalog | null = null;
       if (next.status === "ready") {
+        linkCatalog = await source
+          .getLinkCatalogRows({ expectedVersion: next.manifestVersion })
+          .then(({ articles, aliases }) => buildAtlasLinkCatalogFromSearchRows(articles, aliases))
+          .catch(() => null);
+        if (cancelled) return;
         const enrichment = next.record.entry.enrichment as
           | { verb_pedagogy?: { aspect_partner?: { url_slug?: string } } }
           | null
           | undefined;
         const rawPartnerSlug = enrichment?.verb_pedagogy?.aspect_partner?.url_slug?.trim();
-        if (rawPartnerSlug && rawPartnerSlug !== next.record.entry.url_slug) {
-          try {
-            const partnerResult = await source.getEntry(rawPartnerSlug);
-            if (partnerResult.kind === "entry") {
-              next.record.partnerRecord = partnerResult.record;
+        if (rawPartnerSlug && linkCatalog) {
+          const resolver = buildAtlasLinkResolver(
+            linkCatalog,
+            next.record.relations.map((r) => r.related_slug),
+          );
+          const resolvedPartnerSlug = resolver.resolveSlug(
+            rawPartnerSlug,
+            next.record.entry.url_slug,
+          );
+          if (resolvedPartnerSlug) {
+            try {
+              const partnerResult = await source.getEntry(resolvedPartnerSlug);
+              if (partnerResult.kind === "entry") {
+                next.record.partnerRecord = partnerResult.record;
+              }
+            } catch {
+              // Fail closed: partner lookup failure leaves partnerRecord null/undefined
             }
-          } catch {
-            // Fail closed: partner lookup failure leaves partnerRecord null/undefined
           }
         }
       }
       if (!cancelled) {
+        setAtlasLinkCatalog(linkCatalog);
         setState(next);
       }
     };
@@ -414,6 +438,7 @@ export default function WordAtlasClientShell({
         record={state.record}
         generatedAt={state.generatedAt}
         manifestVersion={state.manifestVersion}
+        atlasLinkCatalog={atlasLinkCatalog ?? undefined}
         partnerRecord={state.record.partnerRecord}
       />
     </div>

@@ -22,7 +22,7 @@
  * directory, as the other runtime readers already assume).
  */
 import { createHash } from 'node:crypto';
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 
 export const PINNED_SELECTION_ENV = 'ATLAS_SEARCH_RUNTIME_TREE';
@@ -36,13 +36,6 @@ export const PINNED_ARTIFACT_DIRNAME = '.atlas-pinned';
  * wrote it.
  */
 export const PINNED_SOURCE_MARKER = 'pinned-source.json';
-/**
- * Written into `.atlas-pinned/` by the Node hydrate step that derives `public/lexicon/search/*.json`
- * from the selected set: the SHA-256 of the marker those shards came from and of each shard.
- */
-export const PINNED_SHARDS_SIDECAR = 'search-shards-source.json';
-/** The certified artifacts the search shards are derived from. */
-export const SHARD_INPUT_NAMES = Object.freeze(['lexicon-search-index.json', 'lexicon-search-shards.json']);
 /** The generated JSON files whose location depends on the selection. */
 export const SELECTED_ARTIFACT_NAMES = Object.freeze([
   'lexicon-search-index.json',
@@ -125,51 +118,6 @@ export function readSelectedArtifactJson(name, siteRoot, env = process.env) {
 }
 
 /**
- * Read selected artifacts together with the SHA-256 of the exact bytes read. Under the pinned
- * selection the bytes must be the ones `pinned-source.json` certified, so output derived from
- * them (the search shards) is never certified from a foreign or half-written file.
- * @param {readonly string[]} names
- * @param {string} siteRoot
- * @param {NodeJS.ProcessEnv} [env]
- * @returns {{ texts: Record<string, string>, digests: Record<string, string> }}
- */
-export function readCertifiedArtifacts(names, siteRoot, env = process.env) {
-  const { dataDir } = resolveSelectedArtifactLocations(siteRoot, env);
-  /** @type {Record<string, string>} */
-  const texts = {};
-  /** @type {Record<string, string>} */
-  const digests = {};
-  for (const name of names) {
-    const path = selectedArtifactPath(name, siteRoot, env);
-    if (isPinnedSelection(env) && !existsSync(path)) {
-      throw new AtlasArtifactSelectionError(
-        `${PINNED_SELECTION_ENV} is set but ${path} is missing; run the pinned hydrate (atlas:build-search) first`,
-      );
-    }
-    const bytes = readFileSync(path);
-    texts[name] = bytes.toString('utf8');
-    digests[name] = createHash('sha256').update(bytes).digest('hex');
-  }
-  if (isPinnedSelection(env)) {
-    const markerPath = join(dataDir, PINNED_SOURCE_MARKER);
-    if (!existsSync(markerPath)) {
-      throw new AtlasArtifactSelectionError(
-        `${PINNED_SELECTION_ENV} is set but ${markerPath} is missing; regenerate the pinned set first`,
-      );
-    }
-    const certified = JSON.parse(readFileSync(markerPath, 'utf8')).files ?? {};
-    const uncertified = names.filter((name) => certified[name] !== digests[name]);
-    if (uncertified.length > 0) {
-      throw new AtlasArtifactSelectionError(
-        `${uncertified.join(', ')} in ${dataDir} is not what ${PINNED_SOURCE_MARKER} certified;` +
-          ' regenerate the pinned set before deriving from it',
-      );
-    }
-  }
-  return { texts, digests };
-}
-
-/**
  * Letters the browse metadata advertises, mapped to their shard file names.
  * @param {unknown} meta
  * @param {string} metaPath
@@ -235,11 +183,6 @@ export function digestPinnedSet(siteRoot, env = process.env) {
     files: Object.fromEntries(SELECTED_ARTIFACT_NAMES.map((name) => [name, sha256File(join(dataDir, name))]).sort()),
     browse: digestJsonFiles(browseDir),
   };
-}
-
-/** The digests the shards sidecar records: every derived `public/lexicon/search/*.json`. */
-export function digestDerivedSearchShards(siteRoot) {
-  return digestJsonFiles(join(resolve(siteRoot), 'public', 'lexicon', 'search'));
 }
 
 /**
@@ -322,44 +265,6 @@ export function assertSelectedArtifactsComplete(siteRoot, env = process.env) {
         `${changed.length > 5 ? `, ${changed.length - 5} more` : ''}); regenerate it with the pinned hydrate`,
     );
   }
-}
-
-/**
- * Record, after the search shards under `public/lexicon/search` were derived, the marker they came
- * from, the digests of the certified inputs they were derived from and of the shard bytes the caller
- * wrote. Refuses to record when the directory no longer holds exactly those bytes. A no-op for the
- * committed selection: shards derived from the committed copy fail the pinned gate's comparison.
- * @param {string} siteRoot
- * @param {NodeJS.ProcessEnv} env
- * @param {{ inputs: Record<string, string>, searchShards: Record<string, string> }} written
- */
-export function recordDerivedSearchShards(siteRoot, env, written) {
-  if (!isPinnedSelection(env)) return;
-  const markerPath = join(resolveSelectedArtifactLocations(siteRoot, env).dataDir, PINNED_SOURCE_MARKER);
-  if (!existsSync(markerPath)) {
-    throw new AtlasArtifactSelectionError(
-      `${PINNED_SELECTION_ENV} is set but ${markerPath} is missing; regenerate the pinned set before deriving search shards`,
-    );
-  }
-  const onDisk = digestDerivedSearchShards(siteRoot);
-  const changed = digestDifferences('search shard', written.searchShards, onDisk);
-  if (changed.length > 0) {
-    throw new AtlasArtifactSelectionError(
-      `public/lexicon/search changed while it was being written (${changed.slice(0, 5).join(', ')}); not recording it`,
-    );
-  }
-  const sidecar = join(resolve(siteRoot), PINNED_ARTIFACT_DIRNAME, PINNED_SHARDS_SIDECAR);
-  mkdirSync(dirname(sidecar), { recursive: true });
-  writeFileSync(
-    sidecar,
-    `${JSON.stringify({
-      schema: 'atlas-pinned-search-shards',
-      schemaVersion: 2,
-      markerSha256: sha256File(markerPath),
-      inputs: written.inputs,
-      searchShards: written.searchShards,
-    })}\n`,
-  );
 }
 
 /**

@@ -15,22 +15,16 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
   AtlasArtifactSelectionError,
   PINNED_SELECTION_ENV,
-  PINNED_ARTIFACT_DIRNAME,
-  PINNED_SHARDS_SIDECAR,
   PINNED_SOURCE_MARKER,
   SELECTED_ARTIFACT_NAMES,
   assertSelectedArtifactsComplete,
   atlasArtifactSelectionPlugin,
-  SHARD_INPUT_NAMES,
-  digestDerivedSearchShards,
   digestPinnedSet,
   installSelectedBrowseShards,
   readRuntimeTreeIdentity,
-  recordDerivedSearchShards,
   readSelectedArtifactText,
   resolveSelectedArtifactLocations,
 } from '../../src/lib/lexicon/atlas-artifact-selection.mjs';
-import { writeSearchShardFiles } from '../../src/lib/lexicon/search-api-shard';
 
 const COMMITTED_ENV = {} as NodeJS.ProcessEnv;
 const fixtures: string[] = [];
@@ -53,8 +47,8 @@ function makeRuntimeTree(root: string, tag: string): string {
 }
 
 /**
- * What a completed pinned generation and hydrate leave behind for `tree`: the marker (runtime
- * identity plus the digests of the files now on disk) and the derived-shards sidecar.
+ * What a completed pinned generation leaves behind for `tree`: the marker (runtime
+ * identity plus the digests of the canonical files and browse shards now on disk).
  */
 function writeProvenance(root: string, tree: string): void {
   const env = { [PINNED_SELECTION_ENV]: tree } as NodeJS.ProcessEnv;
@@ -68,10 +62,6 @@ function writeProvenance(root: string, tree: string): void {
       ...digests,
     }),
   );
-  recordDerivedSearchShards(root, env, {
-    inputs: Object.fromEntries(SHARD_INPUT_NAMES.map((name) => [name, digests.files[name]])),
-    searchShards: digestDerivedSearchShards(root),
-  });
 }
 
 /**
@@ -98,8 +88,6 @@ function makeSite(options: { pinned: boolean }): { root: string; env: NodeJS.Pro
       write(join(root, '.atlas-pinned/data', name), name === 'lexicon-browse-meta.json' ? meta('PINNED', ['А']) : `"PINNED ${name}"`);
     }
     write(join(root, '.atlas-pinned/public/lexicon/browse/А.json'), '"PINNED А"');
-    // public/lexicon/search holds the shards the Node hydrate step derived from this set.
-    write(join(root, 'public/lexicon/search/p.json'), '["pinned-derived"]');
     writeProvenance(root, treeA);
   }
   return { root, env: { [PINNED_SELECTION_ENV]: treeA } as NodeJS.ProcessEnv };
@@ -185,18 +173,6 @@ describe('shared Atlas artifact selection (#12527)', () => {
     expect(() => assertSelectedArtifactsComplete(root, env)).not.toThrow();
   });
 
-  it('refuses to record derived shards that changed while they were being written', () => {
-    const { root, env } = makeSite({ pinned: true });
-    const digests = digestPinnedSet(root, env);
-    const inputs = Object.fromEntries(SHARD_INPUT_NAMES.map((name) => [name, digests.files[name]])) as Record<string, string>;
-    const written = digestDerivedSearchShards(root);
-    expect(() => recordDerivedSearchShards(root, env, { inputs, searchShards: written })).not.toThrow();
-    write(join(root, 'public/lexicon/search/p.json'), '["another writer"]');
-    expect(() => recordDerivedSearchShards(root, env, { inputs, searchShards: written })).toThrow(
-      /changed while it was being written \(search shard p\.json\)/,
-    );
-  });
-
   it('installs only the pinned browse shards into dist and leaves committed files untouched', () => {
     const { root: site, env: PINNED_ENV } = makeSite({ pinned: true });
     const dist = join(site, 'dist');
@@ -253,48 +229,5 @@ describe('shared Atlas artifact selection (#12527)', () => {
     // Pinned and incomplete: the build fails instead of bundling the committed file.
     rmSync(join(site, '.atlas-pinned/data/lexicon-browse-meta.json'));
     await expect(bundle(site, PINNED_ENV)).rejects.toThrow(/lacks: lexicon-browse-meta\.json/);
-  });
-
-  it('hydrates search shards from the selected set (plain Node import) and drops stale shards', () => {
-    const { root: site, env: PINNED_ENV } = makeSite({ pinned: true });
-    const row = (slug: string) => ({ l: slug, s: slug, g: '', r: slug, t: 'lemma' });
-    const shards = (tag: string) =>
-      JSON.stringify({ prefixMap: { [tag.slice(0, 1)]: tag }, shards: { [tag]: { count: 1 } } });
-    write(join(site, 'src/data/lexicon-search-index.json'), JSON.stringify([row('committed')]));
-    write(join(site, 'src/data/lexicon-search-shards.json'), shards('committed'));
-    write(join(site, '.atlas-pinned/data/lexicon-search-index.json'), JSON.stringify([row('pinned')]));
-    write(join(site, '.atlas-pinned/data/lexicon-search-shards.json'), shards('pinned'));
-    write(join(site, 'public/lexicon/search/earlier-run.json'), '[]');
-    // The pinned inputs above replaced the fixture's; a pinned generation leaves a fresh marker.
-    writeProvenance(site, PINNED_ENV[PINNED_SELECTION_ENV] as string);
-
-    const previous = process.env[PINNED_SELECTION_ENV];
-    process.env[PINNED_SELECTION_ENV] = PINNED_ENV[PINNED_SELECTION_ENV];
-    try {
-      expect(() => writeSearchShardFiles(site)).not.toThrow();
-    } finally {
-      if (previous === undefined) delete process.env[PINNED_SELECTION_ENV];
-      else process.env[PINNED_SELECTION_ENV] = previous;
-    }
-    expect(readdirSync(join(site, 'public/lexicon/search'))).toEqual(['pinned.json']);
-    expect(readFileSync(join(site, 'public/lexicon/search/pinned.json'), 'utf8')).toContain('"pinned"');
-
-    // The pinned hydrate recorded the shards it derived; the gate accepts that state.
-    expect(() => assertSelectedArtifactsComplete(site, PINNED_ENV)).not.toThrow();
-
-    // A foreign writer replaced the canonical index (say, a legacy run aimed at the pinned path):
-    // hydrating must refuse to derive and certify shards from bytes the marker never certified,
-    // so regenerating the set later cannot restore a marker that vouches for foreign shards.
-    process.env[PINNED_SELECTION_ENV] = PINNED_ENV[PINNED_SELECTION_ENV];
-    try {
-      writeSearchShardFiles(site);
-      const sidecarBefore = readFileSync(join(site, PINNED_ARTIFACT_DIRNAME, PINNED_SHARDS_SIDECAR), 'utf8');
-      write(join(site, '.atlas-pinned/data/lexicon-search-index.json'), '[]');
-      expect(() => writeSearchShardFiles(site)).toThrow(/is not what pinned-source\.json certified/);
-      expect(readFileSync(join(site, PINNED_ARTIFACT_DIRNAME, PINNED_SHARDS_SIDECAR), 'utf8')).toBe(sidecarBefore);
-    } finally {
-      if (previous === undefined) delete process.env[PINNED_SELECTION_ENV];
-      else process.env[PINNED_SELECTION_ENV] = previous;
-    }
   });
 });

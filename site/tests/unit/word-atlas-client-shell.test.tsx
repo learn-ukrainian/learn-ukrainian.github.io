@@ -17,8 +17,12 @@ import {
 } from "@site/src/lib/lexicon/word-atlas-client-shell";
 import { reportAtlasShellAnalytics } from "@site/src/lib/lexicon/atlas-shell-analytics";
 import { AtlasDataSourceError } from "@site/src/lib/lexicon/atlas-data-source";
+import {
+  buildAtlasLinkCatalogFromSearchRows,
+  buildAtlasLinkResolver,
+  buildWordAtlasArticleView,
+} from "@site/src/lib/lexicon/word-atlas-article-model";
 import WordAtlasClientShell from "@site/src/lexicon/WordAtlasClientShell";
-import type { SearchRow } from "@site/src/lib/lexicon/search";
 
 const fixtureRuntimeTree = resolve(
   process.cwd(),
@@ -357,7 +361,7 @@ describe("WordAtlasClientShell React mount", () => {
     expect(screen.getByRole("link", { name: /Browse A–Z|Перегляд А–Я/ })).toHaveAttribute("href", "/lexicon/browse/");
   });
 
-  test("mounted word article renders cleanly without dictionary search controls or search fetches", async () => {
+  test("mounted word article loads link catalog from pinned runtime without search controls or /lexicon/search fetches", async () => {
     const requested: string[] = [];
     const baseFetch = fixtureFetchImpl();
     const fetchImpl = (async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -375,6 +379,57 @@ describe("WordAtlasClientShell React mount", () => {
       expect(view.container.querySelector("[data-word-atlas]")).not.toBeNull();
     });
     expect(view.container.querySelector("[data-atlas-typeahead]")).toBeNull();
+    expect(requested.some((url) => url.includes("/atlas/versions/") && url.includes("/search/"))).toBe(true);
     expect(requested.some((url) => url.includes("search-index.json") || url.includes("search-aliases.json"))).toBe(false);
+
+    // Verify the runtime-derived link catalog resolves cross-word links and aspect partners.
+    const source = fixtureHttpSource();
+    const { articles, aliases } = await source.getLinkCatalogRows();
+    const catalog = buildAtlasLinkCatalogFromSearchRows(articles, aliases);
+    const resolver = buildAtlasLinkResolver(catalog);
+    expect(resolver.resolve("прапор")).toBe("прапор");
+    expect(resolver.resolveSlug("вид", "прапор")).toBe("вид");
+    const entryRes = await source.getEntry("прапор");
+    const partnerRes = await source.getEntry("вид");
+    expect(entryRes.kind).toBe("entry");
+    expect(partnerRes.kind).toBe("entry");
+    if (entryRes.kind === "entry" && partnerRes.kind === "entry") {
+      const verbRecord = {
+        ...entryRes.record,
+        entry: {
+          ...entryRes.record.entry,
+          enrichment: {
+            ...(entryRes.record.entry.enrichment ?? {}),
+            verb_pedagogy: { aspect_partner: { lemma: "вид", url_slug: "вид" } },
+          },
+        },
+        partnerRecord: {
+          ...partnerRes.record,
+          entry: {
+            ...partnerRes.record.entry,
+            enrichment: {
+              ...(partnerRes.record.entry.enrichment ?? {}),
+              morphology: {
+                paradigm: {
+                  kind: "verb" as const,
+                  infinitive: "вид",
+                  present: { "1sg": "вижу" },
+                },
+              },
+            },
+          },
+        },
+      };
+      const articleView = buildWordAtlasArticleView(
+        verbRecord,
+        "2026-01-01",
+        "v1",
+        catalog,
+        verbRecord.partnerRecord,
+      );
+      expect(articleView.hasAspectPartner).toBe(true);
+      expect(articleView.resolvedAspectPartnerSlug).toBe("вид");
+      expect(articleView.atlasLinkTargetForText("файний")).toBe("файний");
+    }
   });
 });
