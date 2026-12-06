@@ -46,6 +46,7 @@ from typing import Any
 SCHEMA = 1
 API_ROOT = "https://api.github.com"
 API_VERSION = "2022-11-28"
+PAGE_SIZE = 100
 USER_AGENT = "learn-ukrainian-atlas-settlement/1"
 
 MAIN_REPO = "learn-ukrainian/learn-ukrainian.github.io"
@@ -284,7 +285,7 @@ class GitHubApi:
 
     def first_page(self, path: str, *, params: Mapping[str, Any] | None = None) -> list[Any]:
         """The newest page only (probes that need one example, never a gate's full read)."""
-        items = self.get(path, params={**(params or {}), "per_page": 100})
+        items = self.get(path, params={**(params or {}), "per_page": PAGE_SIZE})
         if not isinstance(items, list):
             raise SettlementError(f"{path}: expected a JSON list")
         return items
@@ -292,7 +293,7 @@ class GitHubApi:
     def get_pages(self, path: str, *, params: Mapping[str, Any] | None = None, max_pages: int = 20) -> Iterator[Any]:
         """Yield list items across ``Link: rel="next"`` pages; more than ``max_pages`` fails closed."""
         url: str | None = path
-        query: Mapping[str, Any] | None = {**(params or {}), "per_page": 100}
+        query: Mapping[str, Any] | None = {**(params or {}), "per_page": PAGE_SIZE}
         for _ in range(max_pages):
             assert url is not None
             items, headers = self.request("GET", url, params=query)
@@ -551,12 +552,13 @@ class JobIndex:
         if key not in self._cache:
             jobs: list[Mapping[str, Any]] = []
             url: str | None = f"repos/{self._repo}/actions/runs/{run_id}/attempts/{run_attempt}/jobs"
-            params: Mapping[str, Any] | None = {"per_page": 100}
+            params: Mapping[str, Any] | None = {"per_page": PAGE_SIZE}
             for _ in range(10):
                 assert url is not None
-                body, headers = self._api.request("GET", url, params=params, allow_404=True)
+                first_page = params is not None
+                body, headers = self._api.request("GET", url, params=params, allow_404=first_page)
                 if body is None:
-                    # No such run attempt: it has no jobs, so no record can name it validly.
+                    # No such run attempt (first page only): no record can name it validly.
                     break
                 if not isinstance(body, dict) or not isinstance(body.get("jobs"), list):
                     raise SettlementError(f"{url}: no jobs list")
@@ -628,11 +630,13 @@ def record_problems(api: GitHubApi, repo: str, site: str, deployment: Deployment
 
 
 class RecordIndex:
-    """A site's ``settled`` deployments, listed once and validated on demand.
+    """A site's ``settled`` deployments, read lazily and validated on demand.
 
-    Records are few (one per settlement), so one paginated list replaces a
-    per-deployment lookup; validation costs one deployment read plus two cached
-    attempt-jobs reads per candidate.
+    The first page (the newest 100 records) is read once. A record is created
+    after the ``github-pages`` deployment it settles, so every record of a
+    deployment created after the oldest record on that page is on that page.
+    Older deployments are looked up by SHA (``environment=settled&sha=``), so a
+    long history never forces a full read and a gate reads only what it needs.
     """
 
     def __init__(self, api: GitHubApi, repo: str, site: str) -> None:
@@ -642,29 +646,55 @@ class RecordIndex:
         self.jobs = JobIndex(api, repo)
         self.rejected: list[dict[str, Any]] = []
         self._by_pages: dict[int, list[Deployment]] = {}
+        self._seen: set[int] = set()
         self._valid: dict[int, list[Record]] = {}
-        for item in api.get_pages(f"repos/{repo}/deployments", params={"environment": ENV_SETTLED}):
+        self._fetched_shas: set[str] = set()
+        first = api.first_page(f"repos/{repo}/deployments", params={"environment": ENV_SETTLED})
+        records = self._add(first)
+        self.complete = len(first) < PAGE_SIZE
+        self._floor = min((r.created_at for r in records), default=None)
+
+    def _add(self, items: Iterable[Mapping[str, Any]]) -> list[Deployment]:
+        added = []
+        for item in items:
             record = Deployment.from_api(item)
             if record.environment != ENV_SETTLED:
                 raise SettlementError(f"environment filter returned {record.environment!r}")
+            if record.id in self._seen:
+                continue
+            self._seen.add(record.id)
+            added.append(record)
             pages_id = record.payload.get("pages_deployment_id") if isinstance(record.payload, dict) else None
             if isinstance(pages_id, int) and not isinstance(pages_id, bool):
-                self._by_pages.setdefault(pages_id, []).append(record)
+                bucket = self._by_pages.setdefault(pages_id, [])
+                bucket.append(record)
+                bucket.sort(key=lambda r: (r.created_at, r.id), reverse=True)
             else:
                 self.rejected.append({"deployment_id": record.id, "problems": ["payload names no pages deployment"]})
-        for records in self._by_pages.values():
-            records.sort(key=lambda r: (r.created_at, r.id), reverse=True)
+        return added
 
     @property
     def pages_ids(self) -> frozenset[int]:
-        """Ids of the ``github-pages`` deployments some record names."""
+        """Ids of the ``github-pages`` deployments that the records read so far name."""
         return frozenset(self._by_pages)
+
+    def candidates(self, pages: Deployment) -> list[Deployment]:
+        """Every record that names ``pages``, newest first."""
+        covered = self.complete or (self._floor is not None and pages.created_at > self._floor)
+        if not covered and pages.sha not in self._fetched_shas:
+            self._fetched_shas.add(pages.sha)
+            self._add(
+                self.api.get_pages(
+                    f"repos/{self.repo}/deployments", params={"environment": ENV_SETTLED, "sha": pages.sha}
+                )
+            )
+        return self._by_pages.get(pages.id, [])
 
     def valid_records(self, pages: Deployment) -> list[Record]:
         """Valid records bound to ``pages``, newest first."""
         if pages.id not in self._valid:
             valid: list[Record] = []
-            for candidate in self._by_pages.get(pages.id, []):
+            for candidate in self.candidates(pages):
                 problems = record_problems(self.api, self.repo, self.site, candidate, self.jobs)
                 if problems:
                     self.rejected.append({"deployment_id": candidate.id, "problems": problems})
@@ -687,8 +717,7 @@ class SiteState:
     ``record`` the newest valid record bound to it, which is also the site's
     newest valid settlement record. ``since_s`` lists the ``github-pages``
     deployments from S onward, newest first. Without S it lists only the
-    deployments read before the walk ended, so r2 must not be evaluated
-    without S (r1 already requires one).
+    deployments read before the walk ended; r2 refuses without S.
     """
 
     site: str
@@ -749,7 +778,10 @@ def read_site_state(api: GitHubApi, site: str, repo: str | None = None) -> SiteS
     """Derive S, the newest valid record and settled/uncertain for ``site``.
 
     Walks ``github-pages`` deployments newest first until one has a valid
-    record, or until no older deployment is named by any record.
+    record. When every record fits on the first page, the walk also ends once
+    no older deployment is named by any record. Otherwise it continues (each
+    older deployment costs one lookup by SHA) and a history longer than the
+    pagination cap fails closed.
     """
     repo = repo or SITE_REPOS[site]
     index = RecordIndex(api, repo, site)
@@ -759,35 +791,43 @@ def read_site_state(api: GitHubApi, site: str, repo: str | None = None) -> SiteS
     for pages in pages_deployments(api, repo):
         newest = newest or pages
         since.append(pages)
-        if pages.id in remaining:
-            remaining.discard(pages.id)
-            record = index.valid_for(pages)
-            if record is not None:
-                return SiteState(site, repo, newest, pages, record, since, index.rejected)
-        if not remaining:
+        remaining.discard(pages.id)
+        record = index.valid_for(pages)
+        if record is not None:
+            return SiteState(site, repo, newest, pages, record, since, index.rejected)
+        if index.complete and not remaining:
             break
     return SiteState(site, repo, newest, None, None, since, index.rejected)
 
 
-def main_local_hold_start(api: GitHubApi, pin: Mapping[str, Any], repo: str = MAIN_REPO) -> dt.datetime | None:
+def main_local_hold_start(
+    api: GitHubApi,
+    pin: Mapping[str, Any],
+    repo: str = MAIN_REPO,
+    *,
+    now: dt.datetime | None = None,
+    hold: dt.timedelta = NARROWING_HOLD,
+) -> dt.datetime | None:
     """When main's settled records began naming ``local`` with ``pin`` without a break.
 
-    Walks main's ``github-pages`` deployments newest first. Each must carry a
-    valid record with mode ``local`` and that pin; the walk stops at the first
-    that does not, including a deployment with no valid record. Returns the
-    creation time of the oldest record in the unbroken run, or None when main's
-    newest ``github-pages`` deployment is not settled local at the pin.
+    Walks main's ``github-pages`` deployments newest first. The newest valid
+    record of each must be mode ``local`` with that pin; the walk stops at the
+    first that is not, including a deployment with no valid record. Returns the
+    creation time of the oldest matching record in the unbroken run, or None
+    when main's newest ``github-pages`` deployment is not settled local at the
+    pin. With ``now``, the walk ends as soon as the run already spans ``hold``.
     """
     index = RecordIndex(api, repo, "main")
     wanted = pin_id(pin)
     start: dt.datetime | None = None
     for pages in pages_deployments(api, repo):
-        if pages.id not in index.pages_ids:
-            break
         records = index.valid_records(pages)
         if not records or records[0].mode != "local" or records[0].pin_id != wanted:
             break
-        start = min(record.deployment.created_at for record in records)
+        matching = [r for r in records if r.mode == "local" and r.pin_id == wanted]
+        start = min(r.deployment.created_at for r in matching)
+        if now is not None and now - start >= hold:
+            break
     return start
 
 
@@ -974,10 +1014,19 @@ def record_for_binding(api: GitHubApi, binding: Mapping[str, Any], repo: str = A
     pages = api.get(f"repos/{repo}/deployments/{int(binding['pages_deployment_id'])}", allow_404=True)
     if not isinstance(pages, dict) or pages.get("environment") != ENV_PAGES or pages.get("sha") != binding["commit"]:
         return None
-    index = RecordIndex(api, repo, "atlas")
-    for record in index.valid_records(Deployment.from_api(pages)):
-        if (record.payload["run_id"], record.payload["run_attempt"]) == (binding["run_id"], binding["run_attempt"]):
-            return record
+    jobs = JobIndex(api, repo)
+    items = api.get_pages(f"repos/{repo}/deployments", params={"environment": ENV_SETTLED, "sha": binding["commit"]})
+    for item in items:
+        candidate = Deployment.from_api(item)
+        payload = candidate.payload if isinstance(candidate.payload, dict) else {}
+        if (payload.get("pages_deployment_id"), payload.get("run_id"), payload.get("run_attempt")) != (
+            binding["pages_deployment_id"],
+            binding["run_id"],
+            binding["run_attempt"],
+        ):
+            continue
+        if not record_problems(api, repo, "atlas", candidate, jobs):
+            return Record(candidate, payload)
     return None
 
 
@@ -985,6 +1034,8 @@ def atlas_pins_since_s(api: GitHubApi, state: SiteState) -> list[dict[str, Any]]
     """r2: the pin of every atlas ``github-pages`` deployment from S onward, from ``atlas-pin.json`` at its SHA."""
     if state.site != "atlas":
         raise SettlementError("atlas_pins_since_s needs the atlas state")
+    if state.s is None:
+        raise SettlementError("r2 needs atlas's S; atlas has no valid settlement record")
     pins = []
     for deployment in state.since_s:
         raw = contents_at(api, state.repo, ATLAS_PIN_PATH, deployment.sha)
@@ -1010,6 +1061,8 @@ def main_remote_build_decision(served: ServedPin, advertised: frozenset[str], at
         or record.deployment.sha != served.atlas["commit"]
     ):
         reasons.append("r1: the bound atlas record is not the run the binding names")
+    if atlas.s_record is None or not atlas.pins_since_s_routes:
+        reasons.append("r2: atlas has no S, so no deployment from S onward was checked")
     short = [i for i, routes in enumerate(atlas.pins_since_s_routes) if not routes >= advertised]
     if short:
         reasons.append(f"r2: {len(short)} atlas github-pages deployments from S onward do not cover A")
@@ -1031,7 +1084,12 @@ def main_served_pin_change_decision(
     """The main rule for a served-pin change (§6.3): PR CI, merge-group CI and main's build.
 
     ``context`` is ``pr``, ``merge_group`` or ``build``. ``newest_record`` is
-    main's newest valid settlement record (the deployed state).
+    main's newest valid settlement record (the deployed state). ``base`` is
+    the PR or merge-group base's file; in ``build`` it is the file at the ref
+    of ``newest_record`` (None when absent there). An L2 build ignores the
+    checkout, so after L2 that file can differ from the record's served pin,
+    which is exactly when the L2 exit waiver applies. A PR or merge group
+    that leaves the file unchanged is not a served-pin change (``no-change``).
     ``base_unchanged_since_creation`` is true when the newest commit touching
     the path on the base added it to an absent state. ``atlas`` is required
     only when the new state is remote.
@@ -1046,18 +1104,28 @@ def main_served_pin_change_decision(
 
     if new is None and not bootstrap_path_present:
         return Decision(False, "refused", (RETIRED_BOOTSTRAP_MESSAGE,))
+    same_bytes = (base is None and new is None) or (base is not None and new is not None and base.sha256 == new.sha256)
+    if context != "build" and same_bytes:
+        return Decision(True, "no-change")
+
+    # While L2 is set: comparison waived, only a change to local passes (never a deletion).
+    if l2_set:
+        if new is None or new.mode != "local":
+            return Decision(False, "refused", ("while ATLAS_FALLBACK_PIN_SHA is set only mode local passes",))
+        return Decision(True, "l2-period-local")
+
     if new is None and base is None:
         return Decision(True, "unchanged-bootstrap")
     if (
         new is not None
-        and newest_record is not None
-        and new.sha256 == deployed_sha
+        and base is not None
+        and base_matches
+        and base.sha256 == new.sha256
         and new.mode == deployed_mode
-        and not l2_set
     ):
-        # No transition: the file and mode are the deployed ones (an L2 record is
-        # local, so a remote file equal to F is still local -> remote, t1 to t4).
-        # Remote builds still run r1 and r2.
+        # No change and no transition: base, file and mode are the deployed ones.
+        # An L2 record is local, so a remote file equal to F is still local ->
+        # remote (t1 to t4). Remote builds still run r1 and r2.
         return Decision(True, "unchanged")
 
     # Entering bootstrap: only the exact C1 revert.
@@ -1068,17 +1136,11 @@ def main_served_pin_change_decision(
             reasons.append("C1 revert: main has no valid settlement record")
         elif deployed_mode == "bootstrap":
             pass  # C1 never settled: the base comparison is waived for this case only.
-        elif deployed_mode == "local" and base_matches:
+        elif deployed_mode == "local" and not newest_record.is_l2 and base_matches:
             pass  # C1 settled on this same file: the base comparison holds.
         else:
             reasons.append("C1 revert: main's newest valid record is neither C0 bootstrap nor C1 of this file")
         return Decision(not reasons, "c1-revert" if not reasons else "refused", tuple(reasons))
-
-    # While L2 is set: comparison waived, only a change to local passes.
-    if l2_set:
-        if new.mode != "local":
-            return Decision(False, "refused", ("while ATLAS_FALLBACK_PIN_SHA is set only mode local passes",))
-        return Decision(True, "l2-period-local")
 
     rule = "base-comparison"
     if not base_matches:
@@ -1253,7 +1315,7 @@ def runs_in_flight(api: GitHubApi, repo: str, workflow_file: str = "deploy.yml")
     ids: list[int] = []
     for status in ("queued", "waiting", "pending", "requested", "in_progress"):
         body = api.get(
-            f"repos/{repo}/actions/workflows/{workflow_file}/runs", params={"status": status, "per_page": 100}
+            f"repos/{repo}/actions/workflows/{workflow_file}/runs", params={"status": status, "per_page": PAGE_SIZE}
         )
         ids.extend(int(run["id"]) for run in (body or {}).get("workflow_runs", []))
     return sorted(set(ids))
@@ -1328,7 +1390,7 @@ def _read_routes(path: Path) -> frozenset[str]:
 
 def _cmd_authorize(args: argparse.Namespace) -> int:
     api = GitHubApi()
-    pin = json.loads(args.pin.read_text(encoding="utf-8"))
+    pin = parse_pin(args.pin.read_bytes(), str(args.pin))
     atlas = read_site_state(api, "atlas", args.atlas_repo)
     s_pin = atlas.record.pin if atlas.record else None
     if s_pin is not None and args.s_pin_routes is None:
@@ -1340,24 +1402,31 @@ def _cmd_authorize(args: argparse.Namespace) -> int:
     s_routes = _read_routes(args.s_pin_routes) if s_pin is not None else frozenset()
     if s_pin is not None and args.s_pin_id and args.s_pin_id != pin_id(s_pin):
         raise SettlementError("--s-pin-routes was computed for a different pin than atlas's S")
-    main = read_site_state(api, "main", args.main_repo)
-    since = main_local_hold_start(api, pin, args.main_repo) if main.record and main.record.mode == "local" else None
+    pin_routes = _read_routes(args.pin_routes)
+    now = utc_now()
+    main: SiteState | None = None
+    since = None
+    if not pin_routes >= s_routes:
+        # Only a narrowing reads main (rule (b)).
+        main = read_site_state(api, "main", args.main_repo)
+        if main.settled and main.record is not None and main.record.mode == "local":
+            since = main_local_hold_start(api, pin, args.main_repo, now=now)
     decision = atlas_publish_decision(
         pin=pin,
-        pin_routes=_read_routes(args.pin_routes),
+        pin_routes=pin_routes,
         s_pin_routes=s_routes,
-        main_newest=main.newest_pages,
-        main_record=main.record,
-        main_settled=main.settled,
+        main_newest=main.newest_pages if main else None,
+        main_record=main.record if main else None,
+        main_settled=main.settled if main else False,
         main_local_since=since,
-        now=utc_now(),
+        now=now,
     )
     _emit(
         {
             **decision.to_json(),
             "pin_id": pin_id(pin),
             "atlas_state": atlas.to_json(),
-            "main_state": main.to_json(),
+            "main_state": main.to_json() if main else None,
             "main_local_since": format_time(since) if since else None,
             "evidence": _evidence(api),
         },

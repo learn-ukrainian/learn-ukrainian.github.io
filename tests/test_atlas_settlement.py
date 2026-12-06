@@ -618,3 +618,70 @@ def test_remote_build_requires_bound_settled_record_and_routes_since_s() -> None
     assert not st.main_remote_build_decision(served, frozenset({"a"}), shrunk).allowed
     unbound = st.AtlasView(True, record, None, frozenset({"a"}), (frozenset({"a"}),), False)
     assert not st.main_remote_build_decision(served, frozenset({"a"}), unbound).allowed
+
+
+def test_reverting_to_the_deployed_file_still_needs_base_comparison_and_t2_to_t4() -> None:
+    """Defect class: a change back to the deployed file skips the base comparison and t2 to t4 (round-1 F1)."""
+    binding = {"commit": SHA_B, "run_id": 3, "run_attempt": 1, "pages_deployment_id": 30}
+    deployed_file = _served("remote", atlas=binding)
+    deployed = _record("main", mode="remote", served=deployed_file)
+    undeployed_base = _served("local", pin=_pin("p1"))
+    view = _atlas_view(settled=False, in_flight=True)
+    revert = _change(base=undeployed_base, new=deployed_file, newest_record=deployed, atlas=view)
+    assert not revert.allowed and revert.reasons[0].startswith("base comparison")
+
+    fallback = _served("local", pin=_pin("p0"))
+    l2_record = _record("main", mode="local", pin=_pin("p0"), served=fallback, l2=SHA_C)
+    for context in ("pr", "merge_group"):
+        back = _change(context=context, base=_served("local", pin=_pin("p1")), new=fallback, newest_record=l2_record)
+        assert not back.allowed
+
+
+def test_unchanged_file_is_no_change_in_pr_and_unchanged_in_build() -> None:
+    """Defect class: a PR that does not touch served-pin.json is refused, or an unchanged deployed file is."""
+    deployed_file = _served("local")
+    deployed = _record("main", mode="local", served=deployed_file)
+    stale = _record("main", mode="local", served=_served("local", pin=_pin("other")))
+    assert _change(base=deployed_file, new=deployed_file, newest_record=stale).rule == "no-change"
+    built = _change(context="build", base=deployed_file, new=deployed_file, newest_record=deployed)
+    assert built.allowed and built.rule == "unchanged"
+
+
+def test_r2_refuses_without_s() -> None:
+    """Defect class: r2 passes vacuously when atlas has no S or no deployment was checked (round-1 F2)."""
+    binding = {"commit": SHA_B, "run_id": 3, "run_attempt": 1, "pages_deployment_id": 30}
+    served = _served("remote", atlas=binding)
+    record = _record("atlas", mode=None, run_id=3, pages_id=30, sha=SHA_B)
+    no_s = st.AtlasView(True, None, record, frozenset(), (), False)
+    decision = st.main_remote_build_decision(served, frozenset({"a"}), no_s)
+    assert not decision.allowed and any(r.startswith("r2") for r in decision.reasons)
+    gh = FakeGitHub()
+    with pytest.raises(st.SettlementError):
+        st.atlas_pins_since_s(gh.api(), st.read_site_state(gh.api(), "atlas"))
+
+
+def test_no_deletion_while_l2_is_set_and_l2_record_is_not_c1() -> None:
+    """Defect class: served-pin.json deleted while ATLAS_FALLBACK_PIN_SHA is set, or an L2 record taken as C1 (round-1 F3)."""
+    c1_file = _served("local")
+    c1 = _record("main", mode="local", served=c1_file)
+    assert not _change(base=c1_file, new=None, newest_record=c1, l2_set=True).allowed
+    l2_record = _record("main", mode="local", served=c1_file, l2=SHA_C)
+    assert not _change(base=c1_file, new=None, newest_record=l2_record).allowed
+
+
+def test_hold_start_uses_only_matching_records_and_stops_once_held() -> None:
+    """Defect class: the 15-minute hold counted from a record of another mode or pin, or an unbounded walk (round-1 F4)."""
+    gh = FakeGitHub()
+    narrow = _pin("v0")
+    _settle(gh, "main", sha=SHA_A, run_id=40, minutes=0, pin=narrow, mode="local")
+    pages, _ = _settle(gh, "main", sha=SHA_C, run_id=41, minutes=30, pin=narrow, mode="local")
+    names = st.SITE_JOBS["main"]
+    gh.job(MAIN, 42, 1, names["settle"], names["workflow"], SHA_C, minutes=10)
+    older = {**_pin("other"), "schema": 1, "site": "main", "mode": "remote", "run_id": 41, "run_attempt": 1}
+    older.update(settle_run_id=42, settle_run_attempt=1, pages_deployment_id=pages, tree_digest="3" * 64)
+    older.update(route_set_sha256="4" * 64, proven_at=_ts(10), served_pin_sha256="5" * 64, l2_fallback_sha=None)
+    gh.deployment(MAIN, st.ENV_SETTLED, SHA_C, minutes=31, payload=older)
+    api = gh.api()
+    assert st.main_local_hold_start(api, narrow) == T0 + dt.timedelta(minutes=1.5)
+    # Held since 31.5 at 2 h: the walk stops at the newest deployment.
+    assert st.main_local_hold_start(api, narrow, now=T0 + dt.timedelta(hours=2)) == T0 + dt.timedelta(minutes=31.5)
