@@ -1,0 +1,830 @@
+"""Compile frozen A1 selections into canonical `word-card.v3` records (design v9).
+
+Mechanical facts (identity, POS, forms, stress, synthesized cells, dictionary partition,
+senses, government, aspect partners) come from read-only store readers. The one editorial
+choice on a card, its example, stays a candidate off the learner card until the full-passage
+admission and independent review of design §6.A exist. Ukrainian is the only card language: there are
+no translations and the English toggle defaults to off everywhere.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+from . import dictionary as dic
+from .paradigm import (
+    AuxForms,
+    StressContext,
+    blockers,
+    cell_stress,
+    conjugation_class,
+    is_clean,
+    make_cell,
+    nominal_table,
+    notices,
+    tag_parts,
+    verb_aspect,
+    verb_column,
+    verb_derivatives,
+)
+from .sources import ACUTE, Refusal, SourceReaders, digest, require
+
+ROOT = Path(__file__).resolve().parents[3]
+REGISTRY = "registry/atlas/a1-v9"
+PILOT = f"{REGISTRY}/pilot.json"
+RECORDS = f"{REGISTRY}/records.jsonl"
+RECEIPT = f"{REGISTRY}/receipt.json"
+SELECTION = "registry/atlas/a1/selection.json"
+SCHEMA = "word-card.v3"
+POS_LABELS = {
+    "noun": "іменник",
+    "adj": "прикметник",
+    "pron": "займенник",
+    "numr": "числівник",
+    "verb": "дієслово",
+    "adv": "прислівник",
+    "prep": "прийменник",
+    "conj": "сполучник",
+    "part": "частка",
+    "intj": "вигук",
+}
+ULIF_POS = {
+    "noun": ("іменник", "множинний іменник"),
+    "adj": ("прикметник",),
+    "pron": ("займенник", "прикметник", "іменник"),
+    "numr": ("числівник",),
+    "verb": ("дієслово",),
+    "adv": ("прислівник",),
+    "prep": ("прийменник",),
+    "conj": ("сполучник",),
+    "part": ("частка",),
+    "intj": ("вигук",),
+}
+INVARIABLE = ("adv", "prep", "conj", "part", "intj")
+GENDERS = {"m": "чоловічий рід", "f": "жіночий рід", "n": "середній рід"}
+PRON_TYPES = {
+    "pers": "особовий",
+    "refl": "зворотний",
+    "pos": "присвійний",
+    "dem": "вказівний",
+    "int": "питальний",
+    "rel": "відносний",
+    "neg": "заперечний",
+    "def": "означальний",
+    "ind": "неозначений",
+}
+EXAMPLE_MAX = 140
+
+
+# ---------------------------------------------------------------------- identity
+
+
+def teaching_pos(tags: str) -> str:
+    """v9 §1: `adj:pron`/`noun:pron` teach as pronouns, `adj:numr` as numerals."""
+    parts = tag_parts(tags)
+    if parts[0] in ("noun", "adj") and "pron" in parts:
+        return "pron"
+    if parts[0] == "adj" and "numr" in parts:
+        return "numr"
+    return parts[0]
+
+
+def citation(forms: list[dict[str, Any]], lemma: str) -> dict[str, Any]:
+    usable = [form for form in forms if form["form"] == lemma and is_clean(form["tags"])]
+    require(usable, "vesum_citation_form_missing")
+    return usable[0]
+
+
+def clean_entries(readers: SourceReaders, lemma: str, stored: str) -> list[int]:
+    out = []
+    for entry in readers.lemma_entries(lemma, stored):
+        forms = readers.entry_forms(entry)
+        if any(f["form"] == lemma and is_clean(f["tags"]) for f in forms):
+            out.append(entry)
+    return out
+
+
+def _aspect_label(label: str) -> set[str]:
+    found = set()
+    if re.search(r"(?<![\w])недоконаного", label):
+        found.add("imperf")
+    if re.search(r"(?<![\wе])доконаного", label) or "і доконаного" in label:
+        found.add("perf")
+    return found
+
+
+def sum20_homonym(
+    readers: SourceReaders, lemma: str, candidates: list[dict[str, Any]]
+) -> tuple[dict[str, Any] | None, str | None]:
+    """Pick one of several ULIF homonyms only when СУМ-20 prints exactly one of them as a head.
+
+    ULIF homonyms with different stress (дя́кувати / дякува́ти) are separated by СУМ-20 alone:
+    the homonym whose stressed headword is an article head binds, with that head's locator as
+    evidence. No СУМ-20 article, or heads for several candidates, leaves the card blocked.
+    """
+    heads: dict[str, str] = {}
+    for source in readers.sum20_official(lemma) + readers.sum20_mirror(lemma):
+        if dic.redirect_target(source):
+            continue
+        for part in dic.partitions(source, lemma):
+            head = (part.get("head") or "").lower()
+            if ACUTE in head:
+                heads.setdefault(head, dic._locator(source, *part["span"]))
+    matched = [e for e in candidates if e["headword"].lower() in heads]
+    if len(matched) != 1:
+        return None, None
+    return matched[0], heads[matched[0]["headword"].lower()]
+
+
+def gloss_homonym(
+    candidates: list[dict[str, Any]], decision: dict[str, Any] | None
+) -> tuple[dict[str, Any] | None, str | None]:
+    """The ULIF homonym named by a recorded sense decision, checked against ULIF's own gloss.
+
+    The decision names the entry and quotes its `sense_gloss`; a decision whose entry is not a
+    candidate or whose gloss does not match the store exactly is refused, never trusted.
+    """
+    if decision is None:
+        return None, None
+    entry = next((e for e in candidates if e["id"] == decision["ulif_entry_id"]), None)
+    require(entry is not None, f"homonym_decision_entry_not_candidate:{decision['ulif_entry_id']}")
+    assert entry is not None
+    require(
+        entry["gloss"] and entry["gloss"] == decision["sense_gloss"], f"homonym_decision_gloss_mismatch:{entry['id']}"
+    )
+    return entry, f"ulif_dictua_entries:{entry['id']} sense_gloss {entry['gloss']} ({decision['decided_by']})"
+
+
+def label_facts(label: str) -> dict[str, Any]:
+    """Animacy, gender and plural-only status a ULIF grammatical label prints."""
+    return {
+        "anim": "істота" in label,
+        "gender": next(
+            (g for g, word in (("m", "чоловічого"), ("f", "жіночого"), ("n", "середнього")) if word in label), None
+        ),
+        "ns": label.startswith("множинний іменник"),
+    }
+
+
+def label_homonym(candidates: list[dict[str, Any]], tags: str) -> tuple[dict[str, Any] | None, str | None]:
+    """The one ULIF homonym whose grammar label agrees with the card's VESUM entry (рись: істота)."""
+    parts = tag_parts(tags)
+    if parts[0] != "noun":
+        return None, None
+    vesum = {
+        "anim": "anim" in parts,
+        "gender": next((g for g in ("m", "f", "n") if g in parts), None),
+        "ns": "ns" in parts,
+    }
+    fitting = [e for e in candidates if label_facts(e["label"]) == vesum]
+    if len(fitting) != 1:
+        return None, None
+    entry = fitting[0]
+    return entry, f"ulif_dictua_entries:{entry['id']} label {entry['label']} = VESUM {tags}"
+
+
+def ulif_binding(
+    readers: SourceReaders,
+    lemma: str,
+    teaching: str,
+    aspect: str | None,
+    decision: dict[str, Any] | None = None,
+    citation_tags: str | None = None,
+) -> dict[str, Any]:
+    """Bind the lexeme to one ULIF entry by POS (and, for verbs, by aspect label)."""
+    fetched = readers.ulif_entries(lemma)
+    if all(e["status"] == "not_found" for e in fetched):
+        return {"state": "unresolved:ulif_entry_missing", "candidates": []}
+    parsed = [e for e in fetched if e["status"] == "ok"]
+    if not parsed:
+        # ULIF lists the headword but its entry did not parse (він): no paradigm table to read.
+        return {"state": "unresolved:ulif_entry_unparsed", "candidates": [[e["id"], e["status"]] for e in fetched]}
+    # A capitalised ULIF headword is a proper name (Зима́, Вікно́): design §4.B excludes it.
+    entries = [e for e in parsed if not e["headword"][:1].isupper()]
+    if not entries:
+        return {"state": "unresolved:ulif_entry_missing", "candidates": [[e["id"], e["headword"]] for e in parsed]}
+    by_pos = [e for e in entries if e["label"].startswith(ULIF_POS[teaching])]
+    if not by_pos:
+        return {
+            "state": "unresolved:pos_label_conflict",
+            "candidates": [[e["id"], e["headword"], e["label"]] for e in entries],
+        }
+    if teaching == "verb":
+        matching = [e for e in by_pos if aspect in _aspect_label(e["label"])]
+        if not matching:
+            # Design-approval defect 1: a ULIF entry exists but its aspect label disagrees with
+            # VESUM (покупати, поспілкуватися). Kept apart from a missing entry.
+            return {
+                "state": "unresolved:aspect_label_conflict",
+                "candidates": [[e["id"], e["headword"], e["label"]] for e in by_pos],
+            }
+    else:
+        matching = by_pos
+        if not matching:
+            return {
+                "state": "unresolved:pos_label_conflict",
+                "candidates": [[e["id"], e["headword"], e["label"]] for e in entries],
+            }
+    decided_by = None
+    if decision is not None:
+        # (1) A recorded decision is always checked against ULIF's own gloss, even when only one
+        # candidate is left: a missing or replaced entry is refused, never silently swapped.
+        entry, decided_by = gloss_homonym(matching, decision)
+    elif len(matching) > 1:
+        # (2) ULIF's grammar label against the card's VESUM entry, (3) СУМ-20; otherwise the
+        # homonyms stay unseparated.
+        entry, decided_by = None, None
+        if citation_tags:
+            entry, decided_by = label_homonym(matching, citation_tags)
+        if entry is None:
+            entry, decided_by = sum20_homonym(readers, lemma, matching)
+        if entry is None:
+            return {
+                "state": "unresolved:same_label_homonyms",
+                "candidates": [[e["id"], e["headword"], e["label"]] for e in matching],
+            }
+    else:
+        entry = matching[0]
+    if entry is None:
+        raise Refusal(f"homonym_decision_unresolved:{lemma}")
+    return {
+        "decided_by": decided_by,
+        "state": "bound",
+        "ulif_entry_id": entry["id"],
+        "headword": entry["headword"],
+        "label": entry["label"],
+        "sha256": entry["sha256"],
+    }
+
+
+# ---------------------------------------------------------------------- dictionary
+
+
+def _pos_fits(teaching: str, printed: set[str | None]) -> bool:
+    """A partition fits when it prints no grammar label, or one label is this lexeme's POS."""
+    labels = printed - {None}
+    return not labels or teaching in labels or (teaching == "pron" and "adj" in labels)
+
+
+def choose_partition(
+    readers: SourceReaders, lemma: str, teaching: str, head_readings: list[str]
+) -> tuple[dict[str, Any] | None, dict[str, Any] | None, str | None]:
+    """Allowlist precedence; one partition per lexeme or a typed hold."""
+    for group in (readers.sum20_official(lemma), readers.sum20_mirror(lemma), readers.vts(lemma)):
+        reason = None
+        for source in group:
+            if dic.redirect_target(source):
+                return source, {"partition": "redirect", "span": [0, len(source["article_text"])]}, None
+            parts = dic.partitions(source, lemma)
+            if not parts:
+                reason = "dictionary_partition_unresolved"
+                continue
+            fitting = [p for p in parts if _pos_fits(teaching, dic.partition_pos(source, p))]
+            if head_readings:
+                # A partition printing a stressed head must print this lexeme's stress: a
+                # stress-distinct homonym (за́мок / замо́к) is never bound by spelling alone.
+                fitting = [p for p in fitting if ACUTE not in (p.get("head") or "") or p["head"] in head_readings]
+            if len(fitting) == 1:
+                return source, fitting[0], None
+            reason = "dictionary_homonym_unbound" if fitting else "dictionary_pos_mismatch"
+        if reason:
+            return None, None, reason
+    return None, None, "dictionary_entry_missing"
+
+
+def dictionary_block(readers: SourceReaders, lemma: str, teaching: str, head_readings: list[str]) -> dict[str, Any]:
+    source, part, reason = choose_partition(readers, lemma, teaching, head_readings)
+    if source is None or part is None:
+        return {"state": "unresolved:" + (reason or "dictionary_entry_missing"), "senses": []}
+    redirect = None
+    target = dic.redirect_target(source)
+    if target:
+        redirect = {"from": dic._locator(source, 0, len(source["article_text"])), "to": target}
+        source, part, t_reason = choose_partition(readers, target, teaching, [])
+        if source is None or part is None or dic.redirect_target(source):
+            return {"state": "unresolved:redirect_" + (t_reason or "chain"), "senses": [], "redirect": redirect}
+    block = dic.senses(source, part)
+    (h_start, h_end), _ = dic.split_senses(source, part["span"])
+    block["aspect_heads"] = dic.aspect_heads(source, (h_start, h_end))
+    block["aspect_references"] = dic.aspect_references(source, part["span"])
+    block["state"] = "bound"
+    block["redirect"] = redirect
+    return block
+
+
+# ---------------------------------------------------------------------- verbs
+
+
+def verb_lexeme(
+    readers: SourceReaders, aux: AuxForms, lemma: str, entries: list[int], decision: dict[str, Any] | None = None
+) -> dict[str, Any]:
+    """One verb lexeme: its own aspect column(s) and ULIF binding(s)."""
+    columns, bindings, withheld = [], [], []
+    for entry in entries:
+        forms = readers.entry_forms(entry)
+        aspect = verb_aspect(citation(forms, lemma)["tags"])
+        binding = ulif_binding(readers, lemma, "verb", aspect, decision)
+        ulif = readers.ulif_forms(binding["ulif_entry_id"]) if binding["state"] == "bound" else []
+        derivatives, d_withheld = verb_derivatives(readers, ulif)
+        stress = StressContext(readers, lemma, binding)
+        column = verb_column(forms, aspect, stress, aux, ulif, derivatives)
+        column["vesum_entry_id"] = entry
+        column["lemma"] = lemma
+        column["conjugation"] = conjugation_class(column, lemma)
+        columns.append(column)
+        bindings.append({"aspect": aspect, **binding})
+        withheld += column.pop("withheld") + d_withheld
+    columns.sort(key=lambda c: c["aspect"] != "imperf")
+    return {"columns": columns, "ulif": bindings, "withheld": withheld}
+
+
+def _partner_entries(readers: SourceReaders, partner: str, aspect: str) -> list[int]:
+    return [
+        e
+        for e in clean_entries(readers, partner, "verb")
+        if verb_aspect(citation(readers.entry_forms(e), partner)["tags"]) == aspect
+    ]
+
+
+def aspect_partners(
+    readers: SourceReaders, lemma: str, aspect: str, block: dict[str, Any], selection_ids: dict[str, str]
+) -> list[dict[str, Any]]:
+    """Aspect partners proven by a dictionary co-mention; Anna-500 is a cross-check only.
+
+    Evidence is either a paired article header (`… недок., … док.`) or a «Док. до X»
+    reference in either partner's article. A pair only Anna-500 lists stays
+    `held:aspect_pair_unreviewed` and is not rendered side by side.
+    """
+    other = "perf" if aspect == "imperf" else "imperf"
+    anna = readers.anna_pairs().get(lemma, [])
+    found: dict[str, str] = {}
+    for head in block.get("aspect_heads") or []:
+        if head["head"] != lemma and head["aspect"] == other:
+            found.setdefault(head["head"], head["locator"])
+    for ref in block.get("aspect_references") or []:
+        if ref["target"] != lemma:
+            found.setdefault(ref["target"], ref["locator"])
+    candidates = [p for item in anna for p in item["partners"] if p not in found]
+    for candidate in dict.fromkeys(candidates):
+        other_block = dictionary_block(readers, candidate, "verb", [])
+        for ref in other_block.get("aspect_references") or []:
+            if ref["target"] == lemma:
+                found.setdefault(candidate, ref["locator"])
+        for head in other_block.get("aspect_heads") or []:
+            if head["head"] == lemma and head["aspect"] == aspect:
+                found.setdefault(candidate, head["locator"])
+    partners = []
+    for partner, locator in found.items():
+        entries = _partner_entries(readers, partner, other)
+        partners.append(
+            {
+                "lemma": partner,
+                "aspect": other,
+                "evidence": locator,
+                "vesum_entry_ids": entries,
+                "state": "bound" if len(entries) == 1 else "unresolved:partner_vesum_entry",
+                "card_id": selection_ids.get(partner),
+                "anna_500_cross_check": [i["section"] for i in anna if partner in i["partners"]],
+            }
+        )
+    for partner in dict.fromkeys(candidates):
+        if partner in found:
+            continue
+        partners.append(
+            {
+                "lemma": partner,
+                "aspect": other,
+                "evidence": None,
+                "vesum_entry_ids": [],
+                "state": "held:aspect_pair_unreviewed",
+                "card_id": selection_ids.get(partner),
+                "anna_500_cross_check": [i["section"] for i in anna if partner in i["partners"]],
+            }
+        )
+    return partners
+
+
+# ---------------------------------------------------------------------- nouns: number restriction
+
+
+def number_restriction(block: dict[str, Any]) -> dict[str, Any]:
+    """v9 §3.B/§3.C: singular-only evidence is sense-scoped; card-wide `—` needs every included sense."""
+    header = block.get("header") or {}
+    senses = block.get("senses") or []
+    covered = {}
+    for sense in senses:
+        evidence = header.get("singular_only", []) + sense["singular_only"]
+        if evidence:
+            covered[sense["sense_id"]] = evidence
+    restrictions = [{"kind": "singularia_tantum", "sense_id": sid, "evidence": ev} for sid, ev in covered.items()]
+    card_wide = bool(senses) and len(covered) == len(senses)
+    return {
+        "restrictions": restrictions,
+        "card_wide": card_wide,
+        "uncovered": [s["sense_id"] for s in senses if s["sense_id"] not in covered],
+    }
+
+
+def noun_number(
+    table: dict[str, Any], forms: list[dict[str, Any]], binding: dict[str, Any], block: dict[str, Any]
+) -> tuple[str, list[dict[str, Any]]]:
+    keys = [c["key"] for c in table["columns"]]
+    clean = [f for f in forms if is_clean(f["tags"])]
+    restrictions: list[dict[str, Any]] = []
+    if clean and all("ns" in tag_parts(f["tags"]) for f in clean):
+        confirmed = binding.get("label", "").startswith("множинний іменник")
+        table["columns"].insert(0, {"key": "s", "label": "однина"})
+        table["cells"]["s"] = [
+            make_cell(
+                f"s:{row['slot'].split(':')[1]}",
+                row["label"],
+                "required",
+                [],
+                absent="pluralia_tantum" if confirmed else None,
+                unresolved="pluralia_tantum_unconfirmed",
+            )
+            for row in table["cells"]["p"]
+        ]
+        return "pluralia_tantum", restrictions
+    if "p" in keys:
+        return "both", restrictions
+    rule = number_restriction(block)
+    restrictions = rule["restrictions"]
+    table["columns"].append({"key": "p", "label": "множина"})
+    rows = []
+    for row in table["cells"]["s"]:
+        case = row["slot"].split(":")[1]
+        if rule["card_wide"]:
+            rows.append(
+                make_cell(f"noun_plural:{case}", row["label"], "conditional_required", [], absent="singularia_tantum")
+            )
+        else:
+            rows.append(
+                make_cell(
+                    f"noun_plural:{case}",
+                    row["label"],
+                    "conditional_required",
+                    [],
+                    unresolved="plural_unattested_unverified",
+                )
+            )
+    table["cells"]["p"] = rows
+    return ("singularia_tantum" if rule["card_wide"] else "plural_unverified"), restrictions
+
+
+# ---------------------------------------------------------------------- examples and reviews
+
+
+EXAMPLE_REJECT = re.compile(
+    r"[A-Za-z]"  # mixed script, e.g. a Latin «i» inside a Cyrillic word
+    r"|\.\.|…|\[|\]"  # elisions and editorial insertions
+    r"|У порівн\.|Образно\."  # dictionary annotations, never part of a quotation
+    r"|[,;:]\s+[А-ЯІЇЄҐ][а-яіїєґ'’]"  # verse lines: a capital right after a comma or semicolon
+)
+FUNCTION_POS = frozenset({"prep", "conj", "part", "intj"})
+
+
+def a1_vocabulary(readers: SourceReaders, token: str) -> bool:
+    """A token an A1 learner can read: some clean VESUM reading is a PULS A1/A2 lemma or a function word."""
+    for row in readers.analyses(token.lower().replace("’", "'")):
+        parts = tag_parts(row["tags"])
+        if not is_clean(row["tags"]):
+            continue
+        if parts[0] in FUNCTION_POS or "pron" in parts:
+            return True
+        if readers.puls_level(row["lemma"]) in ("A1", "A2"):
+            return True
+    return False
+
+
+def choose_example(readers: SourceReaders, block: dict[str, Any], forms: set[str]) -> dict[str, Any] | None:
+    """The shortest A1-readable attributed illustration of the first sense, if it has one.
+
+    The quotation is never edited. It must use a form of this lexeme, every other word must be
+    a VESUM form of a PULS A1/A2 lemma or a function word, and it may not carry verse breaks,
+    editorial marks, dictionary annotations or mixed script. No such quotation means no example.
+    """
+    # Only the first (basic) sense: an A1 example never illustrates a secondary meaning.
+    for sense in (block.get("senses") or [])[:1]:
+        fitting = []
+        for quote in sense["illustrations"]:
+            text = quote["text"]
+            if len(text) > EXAMPLE_MAX or EXAMPLE_REJECT.search(text) or not text[0].isupper():
+                continue
+            words = [w.lower().replace("’", "'") for w in dic.WORD.findall(text)]
+            if not set(words) & forms:
+                continue
+            if all(word in forms or a1_vocabulary(readers, word) for word in words):
+                fitting.append(quote)
+        if fitting:
+            quote = min(fitting, key=lambda q: (len(q["text"]), q["offsets"][0]))
+            return {
+                "text": quote["text"],
+                "attribution": quote["attribution"],
+                "locator": quote["locator"],
+                "sense_id": sense["sense_id"],
+                "source": block["source"],
+                "source_sha256": block["sha256"],
+            }
+    return None
+
+
+# ---------------------------------------------------------------------- card
+
+
+def _all_cells(paradigm: dict[str, Any]) -> list[dict[str, Any]]:
+    cells = []
+    for column in paradigm.get("own_columns", []):
+        for rows in column["sections"].values():
+            cells += rows
+    for rows in (paradigm.get("table") or {}).get("cells", {}).values():
+        cells += rows
+    cells += paradigm.get("cells", [])
+    return cells
+
+
+def _ulif_confirmed(form: dict[str, Any]) -> bool:
+    return form["stress"]["state"] == "marked" and any(
+        ev.startswith("ulif_forms:") for reading in form["stress"]["readings"] for ev in reading["evidence"]
+    )
+
+
+def omit_unverified_variants(paradigm: dict[str, Any], bound: bool) -> list[dict[str, Any]]:
+    """Leave off an extra VESUM variant that ULIF does not confirm, when the slot has a ULIF form.
+
+    A card shows the forms of the bound ULIF paradigm. A further VESUM variant in the same slot
+    whose stress no authority confirms (the plural variant дитини beside діти) is recorded as
+    `omitted_unverified_variant`, never shown and never a reason to block. A slot whose
+    ULIF form has no confirmed stress still blocks. Only a lexeme bound to one ULIF entry has a
+    paradigm to compare with; the partner's own card decides its columns.
+    """
+    omitted: list[dict[str, Any]] = []
+    if not bound:
+        return omitted
+    for cell in _all_cells(paradigm):
+        if cell["form_state"] != "attested" or not any(_ulif_confirmed(f) for f in cell["forms"]):
+            continue
+        # Only a variant ULIF does not list: a homograph ULIF lists with competing stresses blocks.
+        unlisted = {"unresolved:trie_only", "unresolved:ulif_slot_omitted"}
+        keep = [f for f in cell["forms"] if f["stress"]["state"] not in unlisted]
+        for form in cell["forms"]:
+            if form["stress"]["state"] in unlisted:
+                omitted.append(
+                    {
+                        "slot": cell["slot"],
+                        "plain": form["plain"],
+                        "vesum_form_id": form["vesum_form_id"],
+                        "stress": form["stress"]["state"],
+                        "reason": "omitted_unverified_variant",
+                    }
+                )
+        cell["forms"] = keep
+        cell["stress_state"] = cell_stress(keep)
+    return omitted
+
+
+def compile_card(
+    selection: dict[str, Any],
+    readers: SourceReaders,
+    aux: AuxForms,
+    selection_ids: dict[str, str],
+    homonym_decisions: dict[str, dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    lemma = selection["text"]
+    entry_id = selection["entry"]["entry_id"]
+    forms = readers.entry_forms(entry_id)
+    cite = citation(forms, lemma)
+    stored = tag_parts(cite["tags"])[0]
+    teaching = teaching_pos(cite["tags"])
+    holds: list[str] = []
+    grammar: dict[str, Any] = {"pos": teaching, "pos_label": POS_LABELS[teaching], "stored_pos": stored}
+    entries = clean_entries(readers, lemma, stored)
+    aspect = verb_aspect(cite["tags"]) if teaching == "verb" else None
+    if teaching == "verb":
+        aspects = {verb_aspect(citation(readers.entry_forms(e), lemma)["tags"]): e for e in entries}
+        biaspectual_ulif = [
+            e
+            for e in readers.ulif_entries(lemma)
+            if e["label"].startswith("дієслово") and _aspect_label(e["label"]) == {"imperf", "perf"}
+        ]
+        # One card only for a true biaspectual verb: ULIF prints one «недок. і док.» entry.
+        # Same-spelling stress-distinct pairs (виклика́ти | ви́кликати) stay two lexemes.
+        if len(entries) == 2 and set(aspects) == {"imperf", "perf"} and len(biaspectual_ulif) == 1:
+            grammar["aspect"] = "biaspectual"
+            grammar["aspect_label"] = "двовидове дієслово"
+            own_entries = sorted(entries)
+        else:
+            if len(entries) > 1:
+                holds.append("held:meaning_form_link_unreviewed")
+            grammar["aspect"] = aspect
+            grammar["aspect_label"] = "недоконаний вид" if aspect == "imperf" else "доконаний вид"
+            own_entries = [entry_id]
+    elif len(entries) > 1:
+        holds.append("held:meaning_form_link_unreviewed")
+    decision = (homonym_decisions or {}).get(selection["word_id"])
+    binding = ulif_binding(readers, lemma, teaching, aspect, decision, cite["tags"])
+    stress = StressContext(readers, lemma, binding)
+    headword_stress = stress.helper(lemma, cite["tags"])
+    head_readings = [r["reading"].lower() for r in headword_stress["readings"]]
+    if "held:meaning_form_link_unreviewed" in holds:
+        # Several clean VESUM entries split this spelling (дива́н -а / -у): until a review links a
+        # meaning to these forms, no dictionary homonym is bound to the card (design §4.A.3).
+        block: dict[str, Any] = {"state": "held_identity", "senses": []}
+    else:
+        block = dictionary_block(readers, lemma, teaching, head_readings)
+    if block["state"] not in ("bound", "held_identity"):
+        holds.append("held:" + block["state"].removeprefix("unresolved:"))
+    elif any(not sense["definition"] for sense in block["senses"]):
+        # A sense whose definition did not parse is never shown blank: the card is held.
+        holds.append("held:dictionary_sense_unparsed")
+    paradigm: dict[str, Any]
+    restrictions: list[dict[str, Any]] = []
+    partners: list[dict[str, Any]] = []
+    withheld: list[dict[str, Any]] = []
+    parts = tag_parts(cite["tags"])
+    if teaching == "verb":
+        lexeme = verb_lexeme(readers, aux, lemma, own_entries, decision)
+        paradigm = {"profile": "verb_paired", "own_columns": lexeme["columns"], "partner_columns": []}
+        withheld = lexeme["withheld"]
+        binding = {"by_aspect": lexeme["ulif"]}
+        grammar["conjugation"] = sorted({c["conjugation"] for c in lexeme["columns"] if c["conjugation"]})
+        if aspect is not None and grammar["aspect"] != "biaspectual":
+            partners = aspect_partners(readers, lemma, aspect, block, selection_ids)
+            for partner in partners:
+                if partner["state"] == "bound":
+                    p_lexeme = verb_lexeme(readers, aux, partner["lemma"], partner["vesum_entry_ids"])
+                    paradigm["partner_columns"] += p_lexeme["columns"]
+                    break
+        reflexive = clean_entries(readers, lemma + "ся", "verb")
+        grammar["reflexive"] = {"lemma": lemma + "ся", "vesum_entry_ids": reflexive} if reflexive else None
+    elif teaching in INVARIABLE:
+        paradigm = {
+            "profile": "invariable",
+            "label": "незмінюване слово",
+            "cells": [
+                make_cell(
+                    "inv",
+                    "форма",
+                    "required",
+                    [
+                        {
+                            "plain": lemma,
+                            "origin": "vesum",
+                            "vesum_form_id": cite["id"],
+                            "tags": cite["tags"],
+                            "condition": None,
+                            "stress": headword_stress,
+                        }
+                    ],
+                )
+            ],
+        }
+        if teaching == "conj":
+            grammar["conj_type"] = "підрядний" if "subord" in parts else "сурядний" if "coord" in parts else None
+        if "compb" in parts:
+            grammar["comparison"] = {"state": "omitted", "reason": "comparison_forms_not_linked"}
+    elif "nv" in parts:
+        paradigm = {
+            "profile": "indeclinable",
+            "label": "невідмінюваний",
+            "cells": [
+                make_cell(
+                    "nv",
+                    "усі відмінки",
+                    "required",
+                    [
+                        {
+                            "plain": lemma,
+                            "origin": "vesum",
+                            "vesum_form_id": cite["id"],
+                            "tags": cite["tags"],
+                            "condition": None,
+                            "stress": headword_stress,
+                        }
+                    ],
+                )
+            ],
+        }
+    else:
+        table = nominal_table(forms, stored, teaching, stress)
+        withheld = table.pop("withheld")
+        number = None
+        if teaching == "noun":
+            number, restrictions = noun_number(table, forms, binding, block)
+        paradigm = {"profile": "nominal", "table": table, "number": number}
+    if teaching in ("noun",):
+        gender = next((GENDERS[g] for g in ("m", "f", "n") if g in parts), None)
+        # A plural-only noun has no grammatical gender: it is stated under number instead.
+        grammar["gender"] = None if "ns" in parts else gender
+        grammar["number"] = "тільки множина (множинний іменник)" if "ns" in parts else None
+        grammar["animacy"] = "істота" if "anim" in parts else "неістота" if "inanim" in parts else None
+    if teaching == "pron":
+        grammar["pron_type"] = [PRON_TYPES[t] for t in PRON_TYPES if t in parts]
+    for bound in binding.get("by_aspect", [binding]):
+        stresses = {c[1].lower() for c in bound.get("candidates", [])}
+        if bound["state"] == "unresolved:same_label_homonyms" and len(stresses) > 1:
+            # Homonyms with different stress (дя́кувати / дякува́ти) that СУМ-20 does not separate.
+            holds.append("held:ulif_homonyms_unseparated")
+    bound = all(b["state"] == "bound" for b in binding.get("by_aspect", [binding]))
+    omitted_variants = omit_unverified_variants(paradigm, bound)
+    cells = _all_cells(paradigm)
+    blocking = sorted({code for cell in cells for code in blockers(cell)})
+    blocked_cells = [cell["slot"] for cell in cells if blockers(cell)]
+    notes = sorted({code for cell in cells for code in notices(cell)})
+    own_forms = {f["form"].lower() for f in forms if is_clean(f["tags"])}
+    example = choose_example(readers, block, own_forms) if block["state"] == "bound" else None
+    examples = []
+    if example:
+        # Design §6.A admits an example only from a full-passage admission with an independent
+        # review bound to the example, its sense and its meaning-to-forms link. No such admission
+        # exists for dictionary illustrations here, so every example stays a candidate.
+        examples.append(
+            {**example, "review": {"state": "pending_admission", "reason": "design_6a_passage_admission_required"}}
+        )
+    else:
+        notes.append("example_unavailable")
+    for sense in block.get("senses") or []:
+        # Records keep the source span of every quotation, never the copied quotation text.
+        sense["illustrations"] = [q["locator"] for q in sense["illustrations"]]
+    # An example is an editorial choice (design §6.3): until an independent APPROVE binds its
+    # digest it is a candidate, kept off the learner card, and it never gates the forms.
+    for example in examples:
+        if example["review"]["state"] != "approved":
+            notes.append("example_candidate_" + example["review"]["state"])
+    if blocking:
+        status = "blocked"
+    elif holds:
+        status = "held"
+    else:
+        status = "ready"
+    return {
+        "schema": SCHEMA,
+        "card_id": selection["card_id"],
+        "word_id": selection["word_id"],
+        "headword": lemma,
+        "stress": headword_stress,
+        "grammar": grammar,
+        "identity": {
+            "vesum_entry_ids": own_entries if teaching == "verb" else [entry_id],
+            "vesum_citation": [cite["id"], cite["tags"]],
+            "ulif": binding,
+            "dictionary": {k: block.get(k) for k in ("source", "id", "sha256", "partition", "redirect")},
+        },
+        "senses": block.get("senses") or [],
+        "dictionary_header": block.get("header"),
+        "aspect_partners": partners,
+        "paradigm": paradigm,
+        "restrictions": restrictions,
+        "withheld": withheld,
+        "omitted_variants": omitted_variants,
+        "examples": examples,
+        "views": {"a1": {"sense_id": None}},
+        "translations": {},
+        "default_toggle_state": "off",
+        "publication": {
+            "status": status,
+            "blockers": blocking,
+            "blocked_cells": blocked_cells,
+            "holds": holds,
+            "notices": sorted(set(notes)),
+        },
+    }
+
+
+# ---------------------------------------------------------------------- batch
+
+
+def load_json(root: Path, rel: str) -> Any:
+    return json.loads((root / rel).read_text())
+
+
+def compile_pilot(root: Path, readers: SourceReaders) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    pilot = load_json(root, PILOT)
+    selection_doc = load_json(root, SELECTION)
+    records = {r["word_id"]: r for r in selection_doc["records"]}
+    selection_ids = {
+        r["text"]: r["card_id"] for r in selection_doc["records"] if r["status"] == "selected" and r.get("card_id")
+    }
+    aux = AuxForms(readers)
+    out = []
+    for word_id in pilot["word_ids"]:
+        selection = records.get(word_id)
+        if selection is None or selection["status"] != "selected" or not selection.get("card_id"):
+            raise Refusal(f"selection_not_allocated:{word_id}")
+        try:
+            out.append(compile_card(selection, readers, aux, selection_ids, pilot.get("homonym_decisions")))
+        except Refusal as refusal:
+            raise Refusal(f"{word_id}:{refusal}") from refusal
+    receipt = {
+        "schema": "a1-v9-receipt.v1",
+        "pins": readers.pins(),
+        "pilot_sha256": digest(pilot),
+        "selection_sha256": digest(selection_doc),
+        "records_sha256": digest(out),
+        "count": len(out),
+        "status": {s: sum(1 for r in out if r["publication"]["status"] == s) for s in ("ready", "held", "blocked")},
+    }
+    return out, receipt

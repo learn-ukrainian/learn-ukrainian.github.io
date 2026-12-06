@@ -3,8 +3,9 @@
 
 Profiles (set via ``DEPLOY_PROFILE`` or ``--profile``):
 
-- ``github-pages`` — hard byte cap 900_000_000; warn at 70% of 1 GiB;
-  FAIL at ≥80% of 1 GiB (or the hard cap).
+- ``github-pages`` — budget denominator 1 GB (1_000_000_000 bytes decimal,
+  matching GitHub Pages' documented 1 GB limit); warn at 70% (700_000_000 bytes);
+  FAIL at ≥90% (900_000_000 bytes) and hard cap 900_000_000 bytes.
 - ``cloudflare-free`` — file-count cap < 20_000 (Wrangler major ≥3).
 - ``cloudflare-paid`` — file-count cap < 100_000 (Wrangler major ≥3).
 
@@ -18,15 +19,20 @@ Usage::
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
 GIB = 1024**3
-GITHUB_PAGES_HARD_CAP_BYTES = 900_000_000
-GITHUB_PAGES_WARN_BYTES = int(GIB * 0.70)
-GITHUB_PAGES_FAIL_BYTES = int(GIB * 0.80)
+# GitHub Pages documents its published-site limit as "1 GB" (decimal 1,000,000,000 bytes,
+# conservative vs 1 GiB = 1,073,741,824 bytes). Use 1 GB as the Pages budget denominator.
+GITHUB_PAGES_BUDGET_BYTES = 1_000_000_000
+GITHUB_PAGES_BUDGET_DENOMINATOR = "1 GB (1,000,000,000 bytes decimal; GitHub Pages stated limit)"
+GITHUB_PAGES_WARN_BYTES = int(GITHUB_PAGES_BUDGET_BYTES * 0.70)
+GITHUB_PAGES_FAIL_BYTES = int(GITHUB_PAGES_BUDGET_BYTES * 0.90)
+GITHUB_PAGES_HARD_CAP_BYTES = GITHUB_PAGES_FAIL_BYTES
 LEXICON_TARGET_ENTRIES = 20_000
 
 
@@ -171,18 +177,18 @@ def scan_dist(dist: Path, *, largest_n: int = 15) -> SiteSizeReport:
 def apply_profile(report: SiteSizeReport, profile: DeployProfile) -> SiteSizeReport:
     """Mutate ``report`` with warn/fail reasons for ``profile``."""
     if profile.warn_bytes is not None and report.total_bytes >= profile.warn_bytes:
-        pct = 100.0 * report.total_bytes / GIB
+        pct = 100.0 * report.total_bytes / GITHUB_PAGES_BUDGET_BYTES
         report.warnings.append(
-            f"{profile.name}: site is {pct:.1f}% of 1 GiB "
+            f"{profile.name}: site is {pct:.1f}% of 1 GB (1,000,000,000 bytes) "
             f"({report.total_bytes:,} bytes ≥ warn {profile.warn_bytes:,})"
         )
 
     fail_threshold = profile.fail_bytes
     if fail_threshold is not None and report.total_bytes >= fail_threshold:
-        pct = 100.0 * report.total_bytes / GIB
+        pct = 100.0 * report.total_bytes / GITHUB_PAGES_BUDGET_BYTES
         report.failures.append(
             f"{profile.name}: size {report.total_bytes:,} bytes is "
-            f"{pct:.1f}% of 1 GiB (≥ fail {fail_threshold:,})"
+            f"{pct:.1f}% of 1 GB (1,000,000,000 bytes) (≥ fail {fail_threshold:,})"
         )
 
     if profile.max_bytes is not None and report.total_bytes >= profile.max_bytes:
@@ -233,7 +239,7 @@ def format_report(report: SiteSizeReport, profile: DeployProfile) -> str:
         "| --- | --- |",
         f"| total bytes | **{report.total_bytes:,}** ({format_bytes(report.total_bytes)}) |",
         f"| file count | **{report.file_count:,}** |",
-        f"| budget used | **{100.0 * report.total_bytes / GIB:.1f}%** of 1 GiB |",
+        f"| budget used | **{100.0 * report.total_bytes / GITHUB_PAGES_BUDGET_BYTES:.1f}%** of 1 GB (1,000,000,000 bytes) |",
         f"| lexicon word pages | {report.lexicon_page_count:,} "
         f"({format_bytes(report.lexicon_page_bytes)}) |",
     ]
@@ -242,14 +248,16 @@ def format_report(report: SiteSizeReport, profile: DeployProfile) -> str:
         lines.append(
             f"| projected @ {LEXICON_TARGET_ENTRIES:,} lexicon pages "
             f"(fixed-base + slope) | ~{format_bytes(proj)} "
-            f"({100.0 * proj / GIB:.1f}% of 1 GiB) |"
+            f"({100.0 * proj / GITHUB_PAGES_BUDGET_BYTES:.1f}% of 1 GB) |"
         )
     if profile.max_bytes is not None:
         lines.append(f"| hard cap | {profile.max_bytes:,} bytes |")
     if profile.fail_bytes is not None:
-        lines.append(f"| fail ≥ | {profile.fail_bytes:,} bytes (80% of 1 GiB) |")
+        fail_pct = round(100.0 * profile.fail_bytes / GITHUB_PAGES_BUDGET_BYTES)
+        lines.append(f"| fail ≥ | {profile.fail_bytes:,} bytes ({fail_pct}% of 1 GB) |")
     if profile.warn_bytes is not None:
-        lines.append(f"| warn ≥ | {profile.warn_bytes:,} bytes (70% of 1 GiB) |")
+        warn_pct = round(100.0 * profile.warn_bytes / GITHUB_PAGES_BUDGET_BYTES)
+        lines.append(f"| warn ≥ | {profile.warn_bytes:,} bytes ({warn_pct}% of 1 GB) |")
     if profile.max_files is not None:
         lines.append(f"| file-count cap | {profile.max_files:,} |")
     if profile.wrangler_major_note:
@@ -279,6 +287,51 @@ def format_report(report: SiteSizeReport, profile: DeployProfile) -> str:
         lines.extend(["", "**Result:** PASS"])
 
     return "\n".join(lines) + "\n"
+
+
+def build_summary_payload(report: SiteSizeReport, profile: DeployProfile) -> dict[str, object]:
+    """Build a small machine-readable size summary for deploy monitoring."""
+    if report.failures:
+        state = "fail"
+    elif report.warnings:
+        state = "warn"
+    else:
+        state = "ok"
+
+    budget = GITHUB_PAGES_BUDGET_BYTES
+    largest_route_families = [
+        {
+            "name": fam.name,
+            "bytes": fam.bytes,
+            "files": fam.files,
+            "percent_of_budget": round(100.0 * fam.bytes / budget, 2),
+        }
+        for fam in sorted(
+            report.families.values(),
+            key=lambda item: (-item.bytes, item.name),
+        )
+    ]
+
+    return {
+        "schema_version": 1,
+        "profile": profile.name,
+        "state": state,
+        "total_bytes": report.total_bytes,
+        "file_count": report.file_count,
+        "budget_bytes": budget,
+        "budget_denominator": GITHUB_PAGES_BUDGET_DENOMINATOR,
+        "percent_of_budget": round(100.0 * report.total_bytes / budget, 2),
+        "thresholds": {
+            "warn_bytes": profile.warn_bytes,
+            "fail_bytes": profile.fail_bytes,
+            "hard_cap_bytes": profile.max_bytes,
+            "max_files": profile.max_files,
+        },
+        "warnings": list(report.warnings),
+        "failures": list(report.failures),
+        "largest_route_families": largest_route_families,
+        "projected_bytes_at_target": report.projected_bytes_at_target,
+    }
 
 
 def check_site_size(
@@ -314,7 +367,20 @@ def main(argv: list[str] | None = None) -> int:
         default=15,
         help="How many largest files to list (default: 15)",
     )
+    parser.add_argument(
+        "--summary-json",
+        type=str,
+        default=None,
+        help="Optional path to write a machine-readable JSON size summary",
+    )
     args = parser.parse_args(argv)
+
+    summary_json_path: Path | None = None
+    if args.summary_json is not None:
+        if not args.summary_json.strip():
+            print("ERROR: --summary-json path must not be empty", file=sys.stderr)
+            return 1
+        summary_json_path = Path(args.summary_json)
 
     try:
         report, profile = check_site_size(args.dist, args.profile, largest_n=args.largest)
@@ -327,6 +393,15 @@ def main(argv: list[str] | None = None) -> int:
 
     text = format_report(report, profile)
     sys.stdout.write(text)
+
+    if summary_json_path is not None:
+        try:
+            summary_json_path.parent.mkdir(parents=True, exist_ok=True)
+            payload = build_summary_payload(report, profile)
+            summary_json_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        except OSError as exc:
+            print(f"ERROR: failed to write summary JSON {summary_json_path}: {exc}", file=sys.stderr)
+            return 1
 
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary_path:

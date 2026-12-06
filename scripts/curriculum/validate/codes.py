@@ -231,6 +231,9 @@ OPTIONS_FORBIDDEN = "options_forbidden"
 A1_CHOICE_UNREPRESENTABLE = "a1_choice_unrepresentable"
 A1_CHOICE_UNDECLARED = "a1_choice_undeclared"
 A1_CHOICE_CHECKED = "a1_choice_checked"
+A1_ACTIVITY_TARGET_UNTAUGHT = "a1_activity_target_untaught"
+A1_TEACH_CONTENT_WITHDRAWN = "a1_teach_content_withdrawn"
+A1_COMPREHENSION_HOST_NOT_UKRAINIAN = "a1_comprehension_host_not_ukrainian"
 LEARNER_READ_REF_NOT_PRINTABLE = "learner_read_ref_not_printable"
 LEARNER_READ_WORD_NOT_IN_PRINT = "learner_read_word_not_in_print"
 
@@ -421,6 +424,9 @@ DESCRIPTIONS = {
     A1_CHOICE_UNREPRESENTABLE: "failure: an A1 choice declaration does not admit a playable item from its records",
     A1_CHOICE_UNDECLARED: "failure on new provisional plans, not_checked on older promoted plans: choice item declarations are missing",
     A1_CHOICE_CHECKED: "note: a declared A1 choice item has an admitted kind and the required sources",
+    A1_ACTIVITY_TARGET_UNTAUGHT: "failure (R2): an A1 activity targets a word, letter, video-modeled record or grammar id not introduced by this lesson up to its step, an earlier lesson of the plan, or an earlier/prerequisite plan",
+    A1_TEACH_CONTENT_WITHDRAWN: "failure (R3): A1 teach-content / teach-options choices are withdrawn; activities practise the language, never recall of English teach text",
+    A1_COMPREHENSION_HOST_NOT_UKRAINIAN: "failure (R3): A1 comprehension requires a Ukrainian-language dialogue or quote host, never English teach text or a non-Ukrainian quote",
     LEARNER_READ_REF_NOT_PRINTABLE: "failure (C21): learner_reads references a record without printable pack text",
     LEARNER_READ_WORD_NOT_IN_PRINT: "failure (C21): a learner_reads selection does not occur in the record's exact print",
 }

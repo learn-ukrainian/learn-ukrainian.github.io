@@ -409,7 +409,10 @@ the analysis that matches the key. Match-up names `left_role` and
 record, and each pair has a `why`. These are draft item fields, while the plan states the
 activity type, focus, placement, model, and evidence it will need.
 
-The owner approved activity contract revision 2 for #8397 on 2026-12-05 at 15:01 UTC.
+The owner approved activity contract revision 2 for #8397 on 2026-12-05 at 15:01 UTC,
+and revision 3 on 2026-12-05 at 22:03 UTC (withdrawing `teach-content`/`teach-options`
+and `content_checks`, enforcing R2 untaught-target rejection, and restricting A1
+`comprehension` to Ukrainian-language hosts).
 Each scored A1 choice in a new Contract 1 submission has an entry in the activity's
 `item_kinds`, in the intended draft order. Each entry names `kind` and `options_from`.
 Quiz, fill-in, true-false, image-to-letter and odd-one-out require a nonempty list.
@@ -423,16 +426,21 @@ Error-correction and translate declare their choice items or use an empty list f
 | `letters` | A word or single-letter video model as the target and letters from the lesson inventory as option records. Image-to-letter also names an image `cue_record` depicting the target word. |
 | `diagrams` | A cited `T-` source as `cue_record`, a target word and ordered diagram image records with `depicts` bindings. Optional video host. |
 | `beats`, `syllable-numbers`, `syllable-counts` | A target `W-` record and optional `form_tags` and video host. The engine computes the choices from the store form. |
-| `teach-options` | A `{kind: teach, ref: sN}` host and the id of its `content_checks` entry. Each entry carries `id`, English `fact`, English `options` and zero-based `correct`. |
 | `forms`, `words`, `letters` for printed listening | The cited target and required word-option records. Printed choices stay within the activity's Cyrillic option pool. |
 | `orthography_lists` | `mode: orthography`, a word target and the sourced closed option list |
-| `text`, `boolean` | An eligible dialogue or publishable quote host. True-false uses `boolean`. |
+| `text`, `boolean` | An eligible Ukrainian-language dialogue or publishable Ukrainian quote host (never English teach text or a non-Ukrainian quote; `a1_comprehension_host_not_ukrainian`). True-false uses `boolean`. |
 
-Provisional `plan-validate` rejects missing or unrepresentable declarations before
-Contract 1, with the lesson, activity, item and reason. The pinned report includes
-one `a1_choice_checked` row per admitted declaration. Strict validation of a plan
-already promoted under the previous revision reports its undeclared activities
-as `a1_choice_undeclared` in `not_checked`.
+`teach-content`/`teach-options` (and step-level `content_checks`) are withdrawn at A1
+(R3, `a1_teach_content_withdrawn`): activities practise the language itself, never recall
+of English teach text. Every A1 activity target (`targets`, choice `target_record` and
+`option_records` — `W-` words, letters, `V-` clip model words/letters, and `G-` grammar
+ids) must already be in the cumulative `introduces`/inventory of this lesson up to its
+step, an earlier lesson of the plan, or an earlier/prerequisite plan (R2,
+`a1_activity_target_untaught`). Provisional `plan-validate` rejects missing, untaught,
+withdrawn, non-Ukrainian-hosted or unrepresentable declarations before Contract 1, naming
+the lesson, activity, item and reason. The pinned report includes one `a1_choice_checked`
+row per admitted declaration. Strict validation of a plan already promoted under an
+earlier revision reports its undeclared activities as `a1_choice_undeclared` in `not_checked`.
 
 ### 2c. A1 practical recap contract (#10105)
 

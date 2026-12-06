@@ -109,7 +109,14 @@
         "recap": {"$ref": "#/$defs/check_value"},
         "evidence_gap": {"$ref": "#/$defs/check_value"},
         "plan_defect": {"$ref": "#/$defs/check_value"},
-        "engine_or_gate": {"$ref": "#/$defs/check_value"}
+        "engine_or_gate": {"$ref": "#/$defs/check_value"},
+        "about_lesson_no_activities": {"$ref": "#/$defs/check_value"},
+        "activities_taught_only": {"$ref": "#/$defs/check_value"},
+        "activities_practise_language": {"$ref": "#/$defs/check_value"},
+        "ulp_style_benchmark": {"$ref": "#/$defs/check_value"},
+        "no_filler_prose": {"$ref": "#/$defs/check_value"},
+        "teacher_review_vs_ulp": {"$ref": "#/$defs/check_value"},
+        "fresh_learner_test": {"$ref": "#/$defs/check_value"}
       }
     },
     "receipt_ref": {
@@ -196,7 +203,14 @@
             "recap",
             "evidence_gap",
             "plan_defect",
-            "engine_or_gate"
+            "engine_or_gate",
+            "about_lesson_no_activities",
+            "activities_taught_only",
+            "activities_practise_language",
+            "ulp_style_benchmark",
+            "no_filler_prose",
+            "teacher_review_vs_ulp",
+            "fresh_learner_test"
           ]
         },
         "sub_dimension": {

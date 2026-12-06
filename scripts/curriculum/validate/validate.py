@@ -1302,13 +1302,14 @@ def _validate_plan_run(
     _check_dialogue_and_needs(report, plan)
     _check_true_false_placement(report, plan)
     report.activity_report = build_plan_report(plan)
+    level_plans = load_level_plans(plan_path.parent)
     if level == "a1":
         from .a1_choices import CONSTRAINTS_PATH, check_choice_plans
 
         context["choice_constraints_path"] = CONSTRAINTS_PATH
         check_choice_plans(
             report, plan, pack, store, provisional=provisional_pack, strict=strict,
-            repo_root=root.parents[1],
+            repo_root=root.parents[1], level_plans=level_plans, allow_missing_prior=allow_missing_prior,
         )
 
     if pack is not None and store is not None:
@@ -1337,7 +1338,6 @@ def _validate_plan_run(
 
     # Cross-plan rules (Brief B): earlier plans and the arc (rules 4 and 5),
     # the grammar registry, the scope sidecar and the module title.
-    level_plans = load_level_plans(plan_path.parent)
     context["prior_plan_paths"] = [
         path
         for position, (_slug, _plan, path) in level_plans.by_position.items()

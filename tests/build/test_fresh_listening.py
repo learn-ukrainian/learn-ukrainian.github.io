@@ -312,3 +312,39 @@ def test_listening_renderer_keeps_host_beside_options_and_is_shippable(tmp_path:
         host["label"] = "Ukrainian Lessons Podcast"
     assert assemble.component_props_from_jsx(quiz)["questions"][0]["host"] == host
     assert '"target_record": "W-1"' in mdx
+
+
+def test_formula_record_as_listening_video_target_admitted_by_model_target_and_check_4():
+    """Defect class (4): a formula record as a listening target refused."""
+    from scripts.build.fresh.listening import matching_model
+
+    draft, plan, pack, words = _listening_fixture()
+    formula = {
+        "id": "W-294",
+        "kind": "formula",
+        "text": "Бувай!",
+        "gloss_en": "bye",
+        "parts": [{"form": "Бувай", "word": "W-265"}],
+    }
+    words["words"].append(formula)
+    pack["videos"][0]["models"] = {"letters": [], "words": ["W-1", "W-294"], "segment": "0–0.98"}
+    draft["steps"][0]["blocks"][1]["target_record"] = "W-294"
+
+    assert model_target("W-294", "V-1", pack, words) == ("Бувай!", None)
+    assert matching_model("W-294", pack["videos"][0], words) is True
+    row, _ = runner.check_4_activities(draft, plan["lessons"][0], words, pack, level="a1")
+    assert row["status"] == "passed", row
+
+    # Formula absent from video models.words must fail with listening_model_unverified.
+    pack["videos"][0]["models"]["words"] = ["W-1"]
+    assert model_target("W-294", "V-1", pack, words) == (None, "listening_model_unverified")
+    assert matching_model("W-294", pack["videos"][0], words) is False
+    row, _ = runner.check_4_activities(draft, plan["lessons"][0], words, pack, level="a1")
+    assert (row["code"], row["layer"]) == ("listening_model_unverified", "pack")
+
+    # Malformed formula (missing parts or empty text) must fail with listening_target_invalid.
+    pack["videos"][0]["models"]["words"] = ["W-1", "W-294"]
+    formula["parts"] = []
+    assert model_target("W-294", "V-1", pack, words) == (None, "listening_target_invalid")
+    row, _ = runner.check_4_activities(draft, plan["lessons"][0], words, pack, level="a1")
+    assert (row["code"], row["layer"]) == ("listening_target_invalid", "pack")
