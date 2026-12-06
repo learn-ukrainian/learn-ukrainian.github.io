@@ -212,11 +212,14 @@ Question 3 he answered himself; on the others he said **"i accept the defaults"*
 
 Review every practical plan task, including embedded closing steps under existing job/activity
 checks. Check actual taught context (earlier built lessons/digest and earlier same-lesson steps);
-missing context is an evidence gap. Reject disguised copying, Ukrainian bypass, untaught
-constructions and wholesale model copying despite valid structural inventory. Judge useful
-contextual choice, personalization or recombination, with receipts. Early means the table's
-activity_instruction role is [en]; instructions/context/criteria are English, and its closure
-is not a story-question task. Explicit orientation uses English practical orientation instead.
+missing context is an evidence gap. For recaps outside the R-30 `a1-orientation` `kind: about`
+exception, reject disguised copying, Ukrainian bypass, untaught constructions and wholesale
+model copying despite valid structural inventory. Judge useful contextual choice,
+personalization or recombination, with receipts. Early means the table's activity_instruction
+role is [en]; instructions/context/criteria are English, and its closure is not a
+story-question task. A closing `kind: about` lesson at an explicit `a1-orientation` position
+uses English practical orientation instead (non-`about` closing lessons there follow the normal
+cumulative-core band and non-orientation recap criteria).
 Scripts do not certify semantic usefulness. The frozen held-out protocol is independent:
 25 cases (6 valid, 9 structural, 4 semantic, 6 selector); qualified Sources-backed review
 judges shuffled valid controls and semantic failures. Any false accept/reject stops landing.

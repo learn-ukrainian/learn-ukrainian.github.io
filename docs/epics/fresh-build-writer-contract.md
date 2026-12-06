@@ -258,7 +258,8 @@ as Ukrainian and gloss/translation support as English, excluding Словник/
 The assembler prints the approved plan-step practical task directly after its supporting
 blocks, as instruction and record-print units with existing provenance and page mapping.
 The draft supplies support, not an English echo, decision field or new task schema.
-Independent review judges doability, Ukrainian processing and meaningful decisions;
+Independent review judges doability, meaningful decisions, and (for non-orientation recaps
+outside the R-30 `a1-orientation` `kind: about` exception) Ukrainian processing;
 a structural pass alone cannot certify them.
 
 **Regeneration.** The writer gets back a machine-readable failure — check, step or activity id, the token or item, the reason — never a log. **The same check failing twice on the same lesson is not retried**: the second failure goes to the plan or the pack. At most two regenerations of one lesson in all (operator decision 4), counted against the stable lesson identity (module slug, `n`) across every change of plan, pack, card or prompt — an upstream fix does not reset the count; then the driver. A regeneration invalidates that lesson's resolution receipts; the receipts of other lessons stand.

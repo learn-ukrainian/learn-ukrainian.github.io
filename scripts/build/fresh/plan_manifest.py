@@ -205,7 +205,7 @@ _A1_CHOICE_REVISION_PINS: dict[str, tuple[frozenset[str], str]] = {
             "6d358674cd0fc49023d3d74a8db65c1b8308cc322532e9695348fbea2c48df1c",
             "aeccbbd4dc6b7cbde95d474ec4343f341fc673f879f8734bef62a358588de13c",
         }),
-        "32f19211a0b8901ee2c9fdd32de635c22611546da960b5e21cd63d759bc27b67",
+        "78aa6b9aa0ddd9aed579028bed0c04413660d9dbf9a33eb64485d9dc6d6744d6",
     ),
     REQUIREMENTS_REL: (
         frozenset({
