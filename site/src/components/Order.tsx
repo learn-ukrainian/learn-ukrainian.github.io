@@ -77,6 +77,9 @@ export default function Order({ items, correct_order, explanation, instruction, 
   const retryLabel = isUkrainian ? 'Спробувати знову' : 'Try Again';
   const correctMsg = isUkrainian ? '✓ Правильно!' : '✓ Correct!';
   const incorrectMsg = isUkrainian ? '✗ Правильний порядок:' : '✗ Correct order:';
+  const englishPlaceholder = bakedIsUkrainian === undefined
+    ? 'Click the lines in sequence.'
+    : 'Click lines to arrange them in order...';
 
   const hasExplanation = Boolean(explanation);
 
@@ -111,7 +114,7 @@ export default function Order({ items, correct_order, explanation, instruction, 
             ))
           ) : (
             <span className={styles.placeholder}>
-              {isUkrainian ? 'Натисніть на рядки, щоб розставити їх у порядку...' : 'Click lines to arrange them in order...'}
+              {isUkrainian ? 'Натисніть на рядки, щоб розставити їх у порядку...' : englishPlaceholder}
             </span>
           )}
         </div>
