@@ -1,0 +1,85 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-19-p2-c1"
+  attempt_id: "a1-19-p2-c1-05"
+  manifest_sha256: "e759becb2e32d63f47ac024dcd883f92aecc13846d40098cf9395953da299c40"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "2ac52696bb7a9f9bba1c4e094313397d9ff0ce81dc22eb9b842b9efc5dee75f8"
+checks:
+  # Lesson 6 earns a standalone close by combining choices about the recipient, time and seat with supported copying.
+  # X-101/T-109, search_text, 8-klas-ukrmova-avramenko-2025_s0104, rr-7317468ca55df524e778: "Вітання: Привіт! Доброго ранку!"
+  closing_shape: clean
+  # The headings match the taught jobs. English prose quotes Ukrainian as the object of teaching or as a source locator.
+  title_describes_job: clean
+  # The scope prose and sidecar agree on twelve acquired letters.
+  title_quantities: clean
+  # verify_words rr-09b760be5a0950af2685: "Found: 32/32".
+  # inspect_words rr-6ae9c6d62b89313cfbad: "**ні** — CLEAN (clean=1, marked=0)".
+  # check_russian_shadow, W-074 привіт, rr-5273b11b542db814bb3f: '"matches_russian": false'.
+  quoted_forms: clean
+  sequencing: [F-02]
+  # Lesson 2 has the heaviest load and groups it into sound contrasts, a schedule and short role scenes.
+  # Lesson 6 earns its own space by recombining prior material in a full encounter.
+  sizing: clean
+  # query_cefr_level, W-074/Привіт!, rr-2e2246956dee1053c9bb: "Привіт! (A1, вигук)".
+  # query_cefr_level, W-236/добре, rr-bce959cb2cfa0935b8ad: "добре (A1, прислівник)".
+  # query_grac, W-074/привіт, rr-0f93a4b4ab14a06d7bbf: "relative = 5.96 per million".
+  # Multiword frequency remained unavailable. The fixed formulas have immediate uses in the modelled encounters.
+  # W-274 stays recognition-only (search_heritage, Лексикон львівський, rr-bcd2e06229e5174595d7: "форма прощання").
+  # Time words return in stress and greeting work. Short replies return in the recap.
+  inventory: clean
+  # The workbook rotates through matching, sound comparison, role sorting, letter assembly and exchange ordering.
+  # Repeated quizzes progress from sound-letter matches to choices about social turns and stress.
+  # L5 a3 is the R-19 repair model. The recap uses contextual choices, spoken rehearsal and supported copying.
+  activities: [F-01]
+  # T-101, search_text, 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-f9404bc33b00bbdeb7bd: "В українському алфавіті 33 букви."
+  # W-294, search_slovnyk_me, ВТС бувати, rr-5216da7bae534cedce29: "усталена формула прощання з однією особою".
+  # X-102 supports identifying a beat. V-134 supplies a familiar word whose stress learners identify in the transfer item.
+  # verify_stress, W-236/добре, rr-ac0e97feec3e7cc5916e: "добре — ok: до́бре".
+  # Clip-content judgments use the locked model descriptions. The harness supplied no audio input for independent audition.
+  evidence_fit: clean
+  # L4 serves S-101 and S-102 through recorded word-stress practice and an unscored contour preview.
+  # T-111, search_text, 8-klas-ukrmova-zabolotnyi-2025_s0047, rr-19271dd25dd9964c6279: "В усному мовленні в кінці розповідного речення тон понижуємо."
+  # search_resources, catalogue IDs 206 and 317, rr-bd2828595da82e0fe291: "ULP 1-01 Informal Greetings in Ukrainian"
+  # and "ULP 1-02 Formal Greetings and Saying Goodbye in Ukrainian + Pronouns" establish the early conversational precedent.
+  standard_and_ulp: clean
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - { lesson: 1, activity: a4, field: focus, quote: "Choose the cue that has a different number of sounds." }
+    dimension: activity
+    severity: MAJOR
+    claim: >-
+      The workbook uses printed letters as the choices for a scored comparison of recorded cues.
+      Lesson 1 already teaches the one-sound associations for А and І and the two-sound initial
+      association for Я. A learner can therefore choose the key with playback muted.
+      T-110, search_text chunk 5-klas-ukrmova-avramenko-2022_s0083, confirms the two-sound initial
+      cue that makes the printed answer recoverable. Give the shuffled clips neutral labels and
+      reveal their letters in feedback. The existing recordings can also support an unscored
+      worked comparison.
+    expected: "[йа], [йу], [йе] — два звуки:"
+    evidence: { receipt: "rr-6c3dc7a179c279dbcd9f" }
+    could_be_a_gate: "no"
+  - id: F-02
+    status: active
+    locations:
+      - { lesson: 2, step: s1, field: teach, quote: "the stressed И in the second syllable of the example" }
+      - { lesson: 2, activity: a4, field: focus, quote: "the stressed second-syllable И" }
+    dimension: learner_fit
+    severity: MINOR
+    claim: >-
+      The vowel task asks a first-time learner to locate a stressed syllable before lesson 4
+      teaches how to hear word stress. T-103, search_text chunk 5-klas-ukrmova-zabolotnyi-2023_s0069,
+      grounds that distinction in audible prominence. Count the beats in the existing V-126
+      worked model and cue the middle vowel in plain English before the learner meets V-138.
+      The task can then test the sound-letter match while the formal stress lesson stays in lesson 4.
+    expected: "Склад, на який падає наголос, називають наголошеним,"
+    evidence: { receipt: "rr-c09fe46b56c0c2a62d6c" }
+    could_be_a_gate: "no"
