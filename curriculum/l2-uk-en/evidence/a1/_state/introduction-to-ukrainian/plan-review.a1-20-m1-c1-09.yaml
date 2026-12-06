@@ -1,0 +1,131 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-20-c1-m1"
+  attempt_id: "a1-20-m1-c1-09"
+  manifest_sha256: "c20afdd3a4c9c25ed9d7dd8098f8da1601cd500c791079daf00d2102668cba87"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "64b2ce0d46b2f9a46d343b8d763c048e1d1ebe2b92b3c3f2c66ec63e5105f581"
+checks:
+  # L2 s4 "Say four taught Ukrainian turns aloud from memory" asks for a real choice
+  # of relationship, situation and register, followed by a recording self-check.
+  # The embedded recap fits R-03 and R-30. Its greeting, courtesy and farewell
+  # functions are attested by search_text, T-024, 8-klas-ukrmova-avramenko-2025_s0104,
+  # rr-52f01a974c4581ca0e49.
+  closing_shape: clean
+  # The subtitle and overview name the historical, sound and oral-practice jobs.
+  # search_text, T-001, uni-ukrmova-prof-haluzynska-2006_s0007, rr-17e85bc999848311c40a.
+  title_describes_job: clean
+  title_quantities: clean
+  # verify_words rr-c187351b442adc4fcd7c and inspect_words rr-fd09c800042033921472
+  # cover the oral inventory. check_russian_shadow for W-074 returned false in
+  # rr-9bafa87d59f1d0bd4589. The orientation forms are covered by verify_words
+  # rr-4df2ae9019f3b52cb965 and rr-26fad210fa3f18ef0d01, with the full manuscript
+  # title attested by search_text, T-012, 10-klas-ukrmova-karaman-2018_s0048,
+  # rr-467e0585c21e2619f0e7. Pravopys § 32.8 supports the noun suffix
+  # (query_pravopys rr-402c1a12c26bb1d994b9). T-021 supplies the adjective examples
+  # (search_text, 11-klas-ukrajinska-mova-avramenko-2019_s0248, rr-43895083e7091198b1e1).
+  quoted_forms: clean
+  # L1 distinguishes sounds from letters as an overview (search_text, T-004 and
+  # T-005, 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-668d9d6ed6523d278e37).
+  # L2 progresses from recorded formulas to recognition and spoken use. The
+  # morning comparison stays at the sound level (verify_words, W-237 and W-288,
+  # rr-1fefda11f544ffd47602).
+  sequencing: clean
+  # The historical orientation and oral rehearsal have distinct jobs. The oral
+  # lesson uses short recordings and tracks the same inventory through practice,
+  # so neither a split nor a separate recap lesson is warranted by the workload.
+  sizing: clean
+  # PULS directly classifies several items at A1, including W-237
+  # (query_cefr_level rr-24d546fbad0658aa0801), W-074 in its greeting sense
+  # (rr-9e1b03594c5cc33b4349), W-292 (rr-51b6d1d37b39c3161347) and W-293
+  # (rr-0d3f09764f8f50eb82f1). Exact PULS misses for the other formulas are
+  # coverage gaps. ULP S1 episodes 1 and 2 give a teaching precedent for
+  # informal and formal greetings and farewells (search_resources, catalogue
+  # 206 and 317, rr-d95bf967075908f4ffc2).
+  inventory: [F-01]
+  # The plan-stage workbook has one Quiz and one Observe in the instructional
+  # lesson. The repeat Quiz transfers audio-to-meaning recognition to different
+  # taught phrases. Observe changes the operation to matching sounds across
+  # clips, with a neutral order and a post-listening answer reveal. The difference
+  # between the morning forms is attested by verify_words, W-237 and W-288,
+  # rr-1fefda11f544ffd47602. Playback and reveal behaviour need the built preview.
+  activities: clean
+  # T-018 supports the comparison with the hromady of Dnipro Ukraine
+  # (search_text, 9-klas-istorija-ukrajini-gisem-2017_s0237, rr-32d9295a6240b4a578ab).
+  # The alphabet, 1798 printing milestone and the 1073 examples also match
+  # their cited chunks (search_text rr-668d9d6ed6523d278e37, rr-5b1cc075e633a943e6a8
+  # and rr-afb5f7e2a1b738e95696).
+  evidence_fit: [F-02]
+  # The pinned position has no assigned Standard lines. Its oral greeting and
+  # farewell work has an opening-season precedent (search_resources, ULP S1
+  # episodes 1 and 2, catalogue 206 and 317, rr-d95bf967075908f4ffc2).
+  standard_and_ulp: clean
+  # L1 is historical and structural orientation. The alphabet source supports
+  # the sound/letter overview (search_text, T-004 and T-005,
+  # 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-668d9d6ed6523d278e37).
+  about_lesson_no_activities: clean
+  # Every response in the recap is demonstrated in s1 or s2. The workbook
+  # comparison reuses the already modelled forms (verify_words, W-237 and
+  # W-288, rr-1fefda11f544ffd47602).
+  activities_taught_only: clean
+  # The quizzes require listening to Ukrainian recordings, Observe requires
+  # comparing Ukrainian sounds, and the recap requires spoken Ukrainian.
+  # search_text, T-024, 8-klas-ukrmova-avramenko-2025_s0104,
+  # rr-52f01a974c4581ca0e49 supports the social functions of the formulas.
+  activities_practise_language: clean
+  # The plan uses Ukrainian models with English glosses and ties register to
+  # concrete interactions. This follows the opening ULP progression
+  # (search_resources, catalogue 206 and 317, rr-d95bf967075908f4ffc2).
+  ulp_style_benchmark: clean
+  no_filler_prose: [F-03]
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - {lesson: 2, quote: "W-236"}
+      - {lesson: 2, step: "s2", quote: "«добре» — well / fine"}
+    dimension: evidence_use
+    severity: MINOR
+    claim: >-
+      The plan uses W-236 for the predicative adverb. The provisional record
+      binds its CEFR evidence to PULS row 4688, which query_cefr_level identifies
+      as the particle. Row 4689 supports the adverb at A1. The word-store
+      binding needs correction. The planned reply and its level are supported.
+    expected: "добре (A1, прислівник)"
+    evidence: {receipt: "rr-ca8a6f0bd4864e5b3c21"}
+  - id: F-02
+    status: active
+    locations:
+      - {lesson: 2, step: "s1", quote: "general polite greeting usable any time of day"}
+    dimension: evidence_use
+    severity: MINOR
+    claim: >-
+      Provisional record V-004 describes the clip as a daytime greeting,
+      while s1 uses it as the general polite model. The general polite use
+      fits the formal dialogue in search_text, T-024,
+      8-klas-ukrmova-avramenko-2025_s0104, and the early ULP sequence
+      (search_resources, catalogue record 317, rr-d95bf967075908f4ffc2).
+      The pack's description should match its use in the plan so a learner-facing
+      caption does not imply a daytime restriction.
+    expected: "Добрий день, Мирославо Михайлівно!"
+    evidence: {receipt: "rr-52f01a974c4581ca0e49"}
+  - id: F-03
+    status: active
+    locations:
+      - {lesson: 2, step: "s4", field: "task.context_en", quote: "Four clear English cues prompt your four spoken Ukrainian turns."}
+      - {lesson: 2, step: "s4", field: "task.instruction_en", quote: "Say four taught Ukrainian turns aloud from memory"}
+    dimension: no_filler_prose
+    severity: MINOR
+    claim: >-
+      The context sentence repeats the turn count and describes the exercise
+      format. It adds no detail to the bus encounter or the action already
+      specified in the next field. The plan can omit this sentence. The
+      direct situation-to-action pattern has a public comparator in
+      search_text, 8-klas-ukrmova-avramenko-2025_s0104.
+    evidence: {receipt: "rr-52f01a974c4581ca0e49"}
