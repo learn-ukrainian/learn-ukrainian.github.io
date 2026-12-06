@@ -105,6 +105,22 @@ jobs:
           jq -c '.dry_run_deployment_ids' "$RUNNER_TEMP/state-atlas.json"
           jq -c '.state | {settled, s}' "$RUNNER_TEMP/state-main.json"
 
+      - name: Decide whether this run publishes
+        id: publish
+        env:
+          EVENT: ${{ github.event_name }}
+          MODE: ${{ inputs.mode }}
+          REF: ${{ github.ref }}
+          ATLAS_PUBLISH: ${{ vars.ATLAS_PUBLISH }}
+        run: |
+          publish=false
+          if [[ "$ATLAS_PUBLISH" == "true" && "$REF" == "refs/heads/main" ]] && \
+             [[ "$EVENT" == "push" || ( "$EVENT" == "workflow_dispatch" && "$MODE" == "deploy" ) ]]; then
+            publish=true
+          fi
+          printf 'publish=%s\n' "$publish" >> "$GITHUB_OUTPUT"
+          echo "publish=$publish (ATLAS_PUBLISH=${ATLAS_PUBLISH:-unset}, event=$EVENT, ref=$REF)"
+
       # Step 1: the pin is schema-valid, names this source repository, and its
       # source_sha is reachable from the source repository's main.
       - name: Check the pin and its source commit
@@ -202,22 +218,6 @@ jobs:
           overwrite: true
           if-no-files-found: error
           retention-days: 30
-
-      - name: Decide whether this run publishes
-        id: publish
-        env:
-          EVENT: ${{ github.event_name }}
-          MODE: ${{ inputs.mode }}
-          REF: ${{ github.ref }}
-          ATLAS_PUBLISH: ${{ vars.ATLAS_PUBLISH }}
-        run: |
-          publish=false
-          if [[ "$ATLAS_PUBLISH" == "true" && "$REF" == "refs/heads/main" ]] && \
-             [[ "$EVENT" == "push" || ( "$EVENT" == "workflow_dispatch" && "$MODE" == "deploy" ) ]]; then
-            publish=true
-          fi
-          printf 'publish=%s\n' "$publish" >> "$GITHUB_OUTPUT"
-          echo "publish=$publish (ATLAS_PUBLISH=${ATLAS_PUBLISH:-unset}, event=$EVENT, ref=$REF)"
 
       # Step 10: upload only when publishing.
       - name: Upload the Pages artifact
