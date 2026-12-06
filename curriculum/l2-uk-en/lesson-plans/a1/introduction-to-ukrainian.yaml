@@ -3,7 +3,7 @@ module: introduction-to-ukrainian
 level: a1
 sequence: 1
 slug: introduction-to-ukrainian
-version: '18.0'
+version: '19.0'
 title: Українська мова
 subtitle: History, resilience, melody, and first spoken greetings
 focus: Corpus-grounded history and beauty of Ukrainian from Kyivan Rus' through three centuries of suppression and
@@ -64,6 +64,7 @@ changelog:
 - '16.0 (2026-12-05): Rework module 1 per owner orders (rules 1-6, relayed by claude-cto 2026-12-05T22:03Z and 22:25Z): add concrete overview_en; make lesson 1 kind about with zero activities and four corpus-grounded teach steps (T-001..T-023) covering Kyivan Rus'' and Old East Slavic continuity, pre-Kotliarevskyi written tradition, three centuries of bans and survival, and euphony/richness/alphabet overview; replace lesson 2 study-plan content with a six-format A1 activity tour (Observe, Phrase Table, Quiz with item_kinds, Match Up, Order, Count Syllables) on 15 recorded Ukrainian greetings, courtesy formulas, time-of-day words, and audible stress (V-002..V-016, T-024..T-025); audit all plan text against rule 6 (no filler prose).'
 - '17.0 (2026-12-06): Resolve all Contract 1 (a1-20-m1-c1-01 F-01..F-08) and Lesson 1 fact-check (a1-20-m1-fc-p1 F-1..F-7) findings: align Valuev Circular (T-016 narrowed to undisputed printing ban on popular-science/religious books excluding belles-lettres, dropping disputed day and public-use claim), St. Sophia graffiti (inscriptions and drawings across 11th-early 18th c.), Kyivan Rus'' language debate vs Krymskyi''s 1073 Izbornyk findings (T-008), 16th-17th c. polemics attribution (T-011), Ems Decree historical-works exception (T-017), three-century phrasing (T-015) and non-causal Article 10 wording; remove plan meta-framing/revision history from L1 s1 and L2 rationale; replace print-dependent L2 a4-a6 with ear-first recording-hosted workbook quizzes (listening/glosses, feature/syllable-counts, feature/beats) and a workbook Observe comparison so zero Cyrillic decoding is assumed; add explicit English situation cues for all four L2 s4 recap turns.'
 - '18.0 (2026-12-06): Resolve all Contract 1 Pass 2 (a1-20-m1-c1-02 F-01..F-09) and Lesson 1 fact-check Pass 2 (a1-20-m1-fc-p2 MAJOR-1, MINOR-1..3) findings, with driver GO for the four untouched-text precision fixes: specify Ukrainian-language scope of Peter I''s 1720 decree (F-01); state narrow censored exceptions under the Ems Decree without claiming historical documents were the sole exception (F-02); restore T-018''s exact Prosvita-vs-hromady contrast (work resembled hromady, legal status and clear structure differed; F-03); distinguish narrower geographic vs wider political senses of Rus'' (F-04); drop disputed early-9th-century Rus'' founding date (FC MAJOR-1); present Kyivan Rus'' landmark works by period without assigning a single language (F-09); gloss prosta mova in overview_en (F-05); cue recording playback in L2 a5 and keep the nich note within taught items (F-06); remove metadata and activity-type preambles from L1 rationale and L2 a1-a6 focus (F-08).'
+- '19.0 (2026-12-06): Resolve all three Lesson 2 MAJOR findings from Contract 1 Pass 3 (a1-20-m1-c1-03 F-01..F-03; Lesson 1, overview_en, and pack unchanged after fact-check PASS a1-20-m1-fc-p3): replace near-synonym distractor W-294 with W-288 in L2 a4 item 3 (F-01); restrict polite apology Vybachte! to the polite neighbour branch of L2 s4 recap and align Turn 2 criteria (F-02); add listen-and-repeat aloud cues for all six standalone s2 words using V-011..V-016 for stress self-check (F-03).'
 arc_ref:
   level: a1
   position: 1
@@ -363,9 +364,10 @@ lessons:
       Explain syllable beats and word stress («наголос», T-025): each syllable carries one vowel sound, and in every
       multi-syllable Ukrainian word one syllable is pronounced stronger and longer. Demonstrate on two worked models
       from the recordings—«так» (1 beat) and «вечір» (2 beats, main stress on beat 1)—and prompt the learner to play
-      «день», «ніч», «ранок», «привіт», and «добре» to hear their beats and stressed syllable directly rather than
-      printing an answer table. Introduce Quiz (a3) as record-hosted multiple-choice checks where each item plays a
-      verified recording and gives per-option feedback with zero Cyrillic decoding required.
+      and repeat aloud each standalone word («день», «ніч», «ранок», «вечір», «так», «добре», plus «привіт»),
+      listening for the stressed syllable and checking their pronunciation against recordings V-011 through V-016
+      rather than printing an answer table. Introduce Quiz (a3) as record-hosted multiple-choice checks where each
+      item plays a verified recording and gives per-option feedback with zero Cyrillic decoding required.
     introduces:
       letters: []
       grammar: []
@@ -470,17 +472,18 @@ lessons:
         You step onto a bus in Ukraine and run into either a close friend or a neighbour at a chosen time of day
         (morning, afternoon, or evening). Four clear English cues prompt your four spoken Ukrainian turns.
       instruction_en: >
-        Say four taught Ukrainian turns aloud, checking each against its recording: (1) Greeting — greet a close friend
-        informally (Привіт!) OR greet a neighbour politely for your chosen time of day (Доброго ранку! in the morning,
-        Добрий день! in the afternoon, or Добрий вечір! in the evening); (2) Courtesy — respond to one concrete cue:
-        they hand back your dropped bag (Дякую!), you bump past them in the doorway (Вибачте!), or they thank you for
-        holding the door (Будь ласка!); (3) Short reply — respond to one concrete question: they point at a seat and
-        ask "Is this your bus?" (так) OR they ask "How are things?" (добре); (4) Farewell — part ways matching your
-        greeting's register (Бувай! to your friend, or До побачення! politely).
+        Say four taught Ukrainian turns aloud, checking each against its recording: (1) Greeting — choose either the
+        informal friend branch (Привіт!) or the polite neighbour branch for your chosen time of day (Доброго ранку! in
+        the morning, Добрий день! in the afternoon, or Добрий вечір! in the evening); (2) Courtesy — respond to a
+        register-matched cue: for either branch, they hand back your dropped bag (Дякую!) or thank you for holding the
+        door (Будь ласка!); for the polite neighbour branch only, you bump past them in the doorway (Вибачте!); (3)
+        Short reply — respond to one concrete question: they point at a seat and ask "Is this your bus?" (так) OR they
+        ask "How are things?" (добре); (4) Farewell — part ways matching your greeting's register (Бувай! to your
+        friend, or До побачення! to the neighbour).
       response_mode: spoken
       success_criteria_en:
       - Turn 1 matches the chosen relationship or time-of-day cue from s1 (informal peer vs morning, afternoon, or evening polite greeting).
-      - Turn 2 matches the chosen courtesy cue from s1 (receiving help -> Дякую!, doorway apology -> Вибачте!, answering thanks -> Будь ласка!).
+      - Turn 2 matches both the chosen courtesy cue and the branch register from s1 (receiving help -> Дякую! or answering thanks -> Будь ласка! in either branch; doorway apology -> Вибачте! in the polite neighbour branch only).
       - Turn 3 matches the chosen question cue from s2 (yes/no confirmation -> так, or "How are things?" -> добре) with the modelled stress.
       - Turn 4 matches the register of Turn 1 (Бувай! after Привіт!, or До побачення! after a polite greeting).
       learner_reads: []
@@ -635,7 +638,7 @@ lessons:
       target_record: W-290
       option_records:
       - W-290
-      - W-294
+      - W-288
       - W-292
       - W-291
     - kind: listening

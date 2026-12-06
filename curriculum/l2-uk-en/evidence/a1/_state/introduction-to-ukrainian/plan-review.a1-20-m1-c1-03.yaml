@@ -1,0 +1,133 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-20-c1-m1"
+  attempt_id: "a1-20-m1-c1-03"
+  manifest_sha256: "2721f48c2434c772bd6641a2c53fccc18fece4f3c287331e239d4b791c027361"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "21494e5a1bec5cf5f200e61fba54597cbf469613cf6181e5e41db09bce8f1037"
+checks:
+  # L2 s4 embeds a spoken exchange with English cues and observable criteria. The response depends on who the learner meets and what happens. F-02 covers one defective cue combination.
+  # search_text, 8-klas-ukrmova-avramenko-2025_s0104, rr-e5274b0dff446b323429: "Прокоментуйте ситуацію спілкування (учасники, мета, форма)."
+  closing_shape: clean
+  # The subtitle and overview name the history, the language features, and the spoken inventory. Ukrainian in the English overview identifies the forms and terms under discussion.
+  title_describes_job: clean
+  # The title and subtitle state no inventory quantity. The overview's alphabet size is a reference fact. search_text, 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-f55032f8ea31b6b7e002: "В українському алфавіті 33 букви."
+  title_quantities: clean
+  # verify_words rr-8740222d7bd62f276a46 and rr-dba3ec3c163d5aeabff1, inspect_words rr-e264ba2ae0099b623b6a and rr-4cfc59d57467512eea70. The latter confirms the historical name Русь is CLEAN. search_text rr-bc1b46ac5fafe377213b, 10-klas-ukrmova-karaman-2018_s0048, attests "Пересопницьке Євангеліє".
+  # Heritage and both style searches were checked for the shadow hits on Русь, Львові and Олегу. The matching forms have clean VESUM analyses. search_text, 7-klas-ukrmova-avramenko-2024_s0009, rr-76673c6a6125a6b8ecaf, attests both vocatives.
+  quoted_forms: clean
+  sequencing: [F-03]
+  # The orientation groups its historical and linguistic examples into distinct steps without a memorization burden. The spoken lesson uses short recorded sets, replay, and a brief exchange. The workload is proportionate to those jobs.
+  sizing: clean
+  # query_cefr_level confirms the six standalone L2 s2 items at A1, including ранок "A1, іменник" (rr-9dbfa344833f7b329218) and так "A1, частка" (rr-31bf21405d020de1a681). PULS misses on привіт (rr-f8db8a01c452b2c4c3a7) and whole formulas (for example rr-ec210c4362106eac9c0a) leave their CEFR labels unassigned.
+  # search_resources IDs 206 and 317, rr-2d48f974e225cf8ac52c, establish beginner use of greetings and farewells. check_russian_shadow, привіт, rr-66b5a7d27d9ae0931a29: "matches_russian": false. Same-lesson recycling revisits greetings and their time words. GRAC cache misses leave quantitative frequency unverified.
+  inventory: clean
+  # Only L2 carries workbook work. Its quiz, observe, quiz rotation goes from recognizing meanings to comparing sounds across recordings and then counting syllables and locating stress. The repeated quiz type serves distinct operations. verify_stress confirms приві́т (rr-a7e01e7d37b07b813d2d), ра́нок (rr-6693ddf37b4a8f6d22f3) and до́бре (rr-046892c992dcbeeecc95) for the relevant beat items.
+  activities: [F-01, F-02]
+  evidence_fit: [F-04, F-05]
+  standard_and_ulp: [F-06]
+  # L1 covers history, language status, and illustrative features, with optional listening and no exercises. search_text, 7-klas-ukrmova-avramenko-2024_s0009, rr-3ffe619ec93f76746637: "Державною мовою в Україні є українська".
+  about_lesson_no_activities: clean
+  # Each quiz target and distractor is available before its practice. a5 compares taught clips. The recap quotes forms already modeled in s1–s2. F-02 concerns when a taught form is appropriate.
+  activities_taught_only: clean
+  # All scored quiz items start from Ukrainian audio. Observe and Phrase Table direct attention to the sound, meaning or use of the target forms. The recap elicits speech.
+  activities_practise_language: clean
+  # search_resources, ID 522, rr-a9753024953607d36843: "Phrasebook: Essential Phrases". The plan uses human recordings, Ukrainian examples followed by English glosses, and concrete situations for use. F-06 concerns sequence evidence.
+  ulp_style_benchmark: clean
+  # The overview gives specific content. The teaching and activity prose gives historical facts, concrete examples, and instructions for working with them.
+  no_filler_prose: clean
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - { lesson: 2, activity: a4, field: focus, quote: "select the matching English meaning" }
+      - { lesson: 2, activity: a4, field: item_kinds.2.option_records, quote: "W-294" }
+    dimension: activity
+    severity: MAJOR
+    claim: >-
+      Item 3 plays V-006 and presents W-290 “goodbye” and W-294 “bye” as competing answers to a meaning question.
+      search_text, 7-klas-ukrmova-avramenko-2024_s0010, puts both “До побачення!” and “Бувай!” under “прощання”.
+      The lesson distinguishes their register. The question omits that distinction and the feedback reveals it after
+      the choice. Ask the learner to distinguish polite from informal leave-taking, or use a distractor with a
+      different meaning.
+    evidence: { receipt: "rr-39448f36e7ba38aeb0b1" }
+    expected: "вітання прощання вибачення"
+  - id: F-02
+    status: active
+    locations:
+      - { lesson: 2, step: s4, field: task.instruction_en, quote: "greet a close friend informally" }
+      - { lesson: 2, step: s4, field: task.instruction_en, quote: "you bump past them in the doorway (Вибачте!)" }
+    dimension: recap
+    severity: MAJOR
+    claim: >-
+      The open choice of courtesy cues can pair the informal greeting and farewell with a formal apology to the same
+      close friend. inspect_word, VESUM entry 40876, tags “вибачте” as “verb:perf:impr:p:2”, the plural or polite
+      address form. Reserve the apology cue for the polite branch and offer the close friend a taught thanks or
+      response-to-thanks cue. Update the courtesy criterion to reflect the context.
+    evidence: { receipt: "rr-5d4a259b77537c6d7e91" }
+    expected: "verb:perf:impr:p:2"
+  - id: F-03
+    status: active
+    locations:
+      - { lesson: 2, field: job, quote: "Understand and say 15 recorded Ukrainian greetings" }
+      - { lesson: 2, step: s2, field: teach, quote: "to hear their beats and stressed syllable directly" }
+    dimension: learner_fit
+    severity: MAJOR
+    claim: >-
+      The job includes saying the standalone time words. The plan practises those words through playback, recognition
+      and counting, and the spoken recap uses greeting chunks and replies. The learner needs a chance to say the
+      standalone words aloud. search_text, 5-klas-ukrmova-zabolotnyi-2023_s0071, pairs saying words aloud with
+      attention to stress. Add a short listen-and-repeat cue to the existing s2 models and replay, using the recordings
+      for self-check.
+    evidence: { receipt: "rr-90483ca38dd1e492b26d" }
+    expected: "Зверніть увагу на місце наголосу."
+  - id: F-04
+    status: active
+    locations:
+      - { lesson: 1, step: s2, field: teach, quote: "Nestor the Chronicler's Povist mynulykh lit" }
+    dimension: fact
+    severity: MINOR
+    claim: >-
+      T-011 associates Nestor with the chronicle. search_text, 9-klas-ukrajinska-literatura-avramenko-2017_s0042,
+      specifies his role as compiler and describes the chronicle as the work of several authors. Name Nestor as the
+      compiler so the reference carries that distinction.
+    evidence: { receipt: "rr-7d65103703e8186205a4" }
+    expected: "Нестора Літописця — упорядника цього твору."
+  - id: F-05
+    status: active
+    locations:
+      - { lesson: 1, step: s3, field: teach, quote: "permitting only reprints of older church editions" }
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      T-015, confirmed by search_text at 11-klas-ukrajinska-mova-avramenko-2019_s0002, supports the 1720 ban in
+      broad terms. The church-edition exception and the conformity condition go beyond that quote. The cached
+      Хронологія утисків української мови provides secondary corroboration (query_wikipedia_cached,
+      rr-0d79c117d647b5969f1e, “Дозволявся лише передрук давніх видань”). Give the writer a pack citation that
+      covers those details.
+    evidence: { receipt: "rr-d2917dbc03fe6b854aed" }
+    expected: "указ Петра І про заборону книгодрукування українською мовою (1720)"
+  - id: F-06
+    status: active
+    locations:
+      - { lesson: 2, step: s2, field: teach, quote: "Explain syllable beats and word stress" }
+      - { lesson: 2, activity: a6, field: focus, quote: "count syllables and locate stress by ear" }
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      Position 1 adds explicit syllable and stress work before the next arc position's recorded-stress exposure.
+      T-025 defines the phonetic feature and the recordings model the words. search_resources locates beginner
+      ULP greetings (IDs 206 and 317). A matching early ULP precedent for teaching and scoring syllable counts
+      and stressed-beat location by ear remains unverified. The pack needs evidence for that R-32 sequencing
+      judgment.
+    unsupported_by_source:
+      searches:
+        - { receipt: "rr-2d48f974e225cf8ac52c", outcome: "hits_but_no_support" }
+        - { receipt: "rr-718d4d97bd99ee21b878", outcome: "hits_but_no_support" }
+        - { receipt: "rr-5392643cb8f51c48ca6e", outcome: "no_hits" }
