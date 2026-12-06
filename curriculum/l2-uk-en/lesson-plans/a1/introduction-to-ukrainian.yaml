@@ -3,18 +3,34 @@ module: introduction-to-ukrainian
 level: a1
 sequence: 1
 slug: introduction-to-ukrainian
-version: '15.0'
+version: '16.0'
 title: Українська мова
-subtitle: An English orientation to the language and your own study routine
-focus: Language identity, a brief literary milestone, use in Ukraine and historical diaspora examples, the alphabet as an overview,
-  and practical study choices. All explanation and responses are in English; no Ukrainian production or decoding
-  is required.
+subtitle: History, resilience, melody, and first spoken greetings
+focus: Corpus-grounded history and beauty of Ukrainian from Kyivan Rus' through centuries of suppression and survival,
+  followed by a hands-on tour of A1 interactive activities on 15 recorded Ukrainian greetings, courtesy phrases,
+  time-of-day words, and audible word stress.
+overview_en: >
+  Ukrainian belongs to the East Slavic branch of the Slavic language family and carries a thousand-year continuity from
+  Kyivan Rus' and Old East Slavic (давньоруська мова, where руська refers to Kyivan Rus', not modern Russia): the 1073
+  Izbornyk Sviatoslava, over 7,000 St. Sophia Cathedral graffiti inscriptions, the 1556-1561 Peresopnytsia Gospel,
+  Kotliarevskyi's 1798 Eneida, and Taras Shevchenko. Across more than three centuries of imperial and Soviet bans
+  (1720, 1763, the 1863 Valuev Circular, the 1876 Ems Decree, and school conversions), living speech, literature, and
+  the 1868 Prosvita society preserved Ukrainian to its constitutional status under Article 10. Real examples show
+  Ukrainian euphony (милозвучність), affectionate suffixes, synonym richness, and the 33-letter alphabet alongside 15
+  recorded greetings, courtesy formulas, time-of-day words, and replies—Привіт!, Доброго ранку!, Добрий день!, Добрий
+  вечір!, До побачення!, Бувай!, Дякую!, Будь ласка!, Вибачте!, ранок, день, вечір, ніч, так, and добре—practised with
+  audible word stress (наголос), syllable beats, and six interactive activity formats (Observe, Phrase Table, Quiz,
+  Match Up, Order, Count Syllables).
 objectives:
-- Recognise Ukrainian as a language in its own right, in the Slavic group of the Indo-European family.
-- Explain what the 1798 publication dates in the account of the new Ukrainian literary language.
-- Identify Ukrainian as the state language of Ukraine and recognise historical documentation of its use in the diaspora.
-- Choose early oral and written course goals for a real situation.
-- Distinguish listening and speaking from reading and writing, and choose a balanced personal learning routine.
+- Trace Ukrainian's continuity from Kyivan Rus' and Old East Slavic (давньоруська мова) through Old Ukrainian manuscripts
+  (the 1556-1561 Peresopnytsia Gospel), the 1798 Eneida milestone, and Taras Shevchenko.
+- Identify key imperial and Soviet bans against Ukrainian (1720, 1763, 1863 Valuev Circular, 1876 Ems Decree, Soviet
+  school conversions) and how the language survived to become Ukraine's constitutional state language.
+- Recognise features of Ukrainian's melody and richness—euphony (милозвучність), affectionate suffixes, layered
+  synonyms—and distinguish spoken sounds from the 33 written letters.
+- Understand and say 15 recorded Ukrainian greetings, courtesy formulas, time-of-day words, and replies, hear stressed
+  beats and syllable counts, and complete six A1 activity formats (Observe, Phrase Table, Quiz, Match Up, Order, Count
+  Syllables).
 connects_to:
 - sounds-letters-and-hello
 prerequisites: []
@@ -43,23 +59,25 @@ changelog:
 - '13.0 (2026-12-05): Make the L1 a2 match-up pairs independently answerable (Contract 1 a1-18-c1-01 F-01), as approved by turn-a1-18.'
 - '14.0 (2026-12-05): Re-type L2 a2 from a group-sort of English routine cards to an English match-up (full class census, a1-18-build), and date the 1798 milestone by the printing of the Eneida parts as T-002 words it (Contract 2 a1-18-c2-m1-l1 F-1), as approved by turn-a1-18.'
 - '15.0 (2026-12-05): State the X-001 textbook reflection question in English in the L2 closing task, as the record''s pattern prescribes, instead of naming the record id on the page (Contract 2 a1-18-c2-m1-l2 F-1), as ordered by turn-a1-18.'
+- '16.0 (2026-12-05): Rework module 1 per owner orders (rules 1-6, relayed by claude-cto 2026-12-05T22:03Z and 22:25Z): add concrete overview_en; make lesson 1 kind about with zero activities and four corpus-grounded teach steps (T-001..T-023) covering Kyivan Rus'' and Old East Slavic continuity, pre-Kotliarevskyi written tradition, three centuries of bans and survival, and euphony/richness/alphabet overview; replace lesson 2 study-plan content with a six-format A1 activity tour (Observe, Phrase Table, Quiz with item_kinds, Match Up, Order, Count Syllables) on 15 recorded Ukrainian greetings, courtesy formulas, time-of-day words, and audible stress (V-002..V-016, T-024..T-025); audit all plan text against rule 6 (no filler prose).'
 arc_ref:
   level: a1
   position: 1
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/introduction-to-ukrainian.yaml
-  sha256: 'e647a7732ddd77c8145b6e3c6ad643a5845a7bb1250261e327253414f10dbe63'
+  sha256: '305c5b9b4b123868860335af52183840b696a0e9358aa6775f2edba89546dd14'
 lessons:
 - n: 1
-  slug: language-and-learning
-  title: Ukrainian language, alphabet and study goals
-  kind: teach
-  job: Identify Ukrainian's language family, state-language status, documented diaspora use and 1798 literary milestone,
-    distinguish sounds from letters in an alphabet overview, and match early course tasks to learning goals.
-  rationale: An adult can begin without decoding Cyrillic. Brief English checks ground the language identity, history
-    and uses before the learner chooses study goals. The alphabet is an overview, with acquired sound-letter work
-    beginning at position 2.
-  inventory: &id006
+  slug: about-ukrainian
+  title: The Ukrainian language — roots, survival, and melody
+  kind: about
+  job: Explain Ukrainian's thousand-year continuity from Kyivan Rus' and Old East Slavic, its pre-1798 written
+    tradition, its survival through centuries of suppression, and concrete features of its euphony, expressive
+    vocabulary, and 33-letter alphabet.
+  rationale: A lesson about the language itself carries zero activities (owner rules 1 and 4). Every historical and
+    linguistic claim comes from the locked Ukrainian corpus pack (T-001 through T-023), written in warm, concrete
+    English with real Ukrainian examples and zero filler prose (owner rules 5 and 6).
+  inventory:
     grammar: []
     vocabulary:
       core: []
@@ -68,191 +86,627 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Ukrainian is a Slavic language in the Indo-European family (T-001). Article 10 of Ukraine's Constitution
-      identifies Ukrainian as the state language of Ukraine (T-006). A study published in 1964 documented Ukrainian
-      in the United States and Canada (T-003). Preview the early first-contact goals from the course arc in English.
-      Learners will greet someone, introduce themselves, take part in a short everyday exchange, recognise a familiar
-      printed label and write their name on a supported form. Show how each example fits a practical goal. Use the
-      course map to preview later tasks such as telling the time, shopping, making a short personal profile and
-      explaining what hurts at a health appointment.
+    teach: >
+      Open directly with concrete language facts in warm ULP-style prose—no course announcements, no journey
+      metaphors, no filler (owner rule 6). State that Ukrainian belongs to the Slavic group of the Indo-European
+      family, East Slavic subgroup (T-001). Trace its roughly thousand-year continuity from Kyivan Rus' (Русь-Україна),
+      formed in the 9th century (T-008). Clarify explicitly from T-007 that up to the 13th century, «Русь» and
+      «Руська земля» denoted the Middle Dnipro lands centered on Kyiv (Kyivshchyna, Chernihivshchyna,
+      Pereiaslavshchyna)—travellers from Novgorod or Polotsk said they were travelling "to Rus'" when heading to
+      Kyiv—so in English we say "Old East Slavic" and in Ukrainian «давньоруська мова», where «руська» refers to
+      Kyivan Rus', never modern Russia (never write "Old Russian"). Cite linguist Ahatanhel Krymskyi's study of the
+      1073 Izbornyk Sviatoslava (T-008, T-009), showing 11th-century Ukrainian vocabulary still living today
+      («гребля» — dam, «стріха» — thatched roof, «лагодити» — to mend, «ліпший» — better, «туга» — longing,
+      «повінь» — flood) alongside distinctive sound and grammar traits (past-tense -в in «брав», «ходив»). Cite the
+      over 7,000 graffiti inscriptions («графіті», 11th to early 18th centuries) carved by clergy and visitors on the
+      walls of St. Sophia Cathedral in Kyiv as physical proof of widespread literacy nearly a millennium ago (T-010).
     introduces:
-      letters: &id001 []
-      grammar: &id002 []
-      vocabulary: &id003 []
+      letters: []
+      grammar: []
+      vocabulary: []
     uses:
-      grammar: &id004 []
-      vocabulary: &id005 []
+      grammar: []
+      vocabulary: []
     evidence:
     - T-001
-    - T-003
-    - T-006
-    practice:
-    - a1
+    - T-007
+    - T-008
+    - T-009
+    - T-010
+    practice: []
     needs: []
   - id: s2
     kind: teach
-    teach: T-002 dates the beginning of the new Ukrainian literary language to 1798, when the first three parts of Kotliarevskyi's Eneida appeared in print.
-      Explain that the date marks a change in the literary tradition. It gives no date for the first Ukrainian writing
-      or the beginning of spoken Ukrainian.
+    teach: >
+      Show that Ivan Kotliarevskyi did not invent or start the Ukrainian language—he wrote inside a centuries-old
+      living tradition (T-011, T-012, T-013, T-002). In Kyivan Rus', Old East Slavic («давньоруська писемна мова»)
+      served law, administration, official and private letters, and major literature including Nestor the Chronicler's
+      Povist mynulykh lit, Metropolitan Ilarion's Slovo pro zakon i blahodat, and Slovo o polku Ihorevim (T-011). In
+      the 14th-17th centuries, Old Ukrainian («староукраїнська мова») functioned in chronicles, secular writing,
+      polemical works (Herasym and Meletii Smotrytskyi, Ivan Vyshenskyi), and administration of the Grand Duchy of
+      Lithuania (T-011). Highlight the Peresopnytsia Gospel («Пересопницьке Євангеліє», 1556-1561), a landmark
+      manuscript translating the Gospels into «проста мова»—written language close to living popular speech—more than
+      two centuries before Kotliarevskyi (T-012). Note 17th-18th century book printing, grammars and dictionaries
+      (Meletii Smotrytskyi, Pamvo Berynda), Cossack chronicles (Samiilo Velychko, Hryhorii Hrabianka), and Hryhorii
+      Skovoroda's poetry and philosophy (T-013). Date 1798 accurately from T-002: the year the first three parts of
+      Kotliarevskyi's Eneida appeared in print (do not name a publisher), marking the beginning of the new Ukrainian
+      literary language by bringing rich, colourful, melodious popular speech into published literature—not the start
+      of spoken Ukrainian or the first Ukrainian writing. Follow with Taras Shevchenko (T-014), founder of the modern
+      Ukrainian literary language, who united folk speech and literary strata into a full European standard.
     introduces:
-      letters: *id001
-      grammar: *id002
-      vocabulary: *id003
+      letters: []
+      grammar: []
+      vocabulary: []
     uses:
-      grammar: *id004
-      vocabulary: *id005
+      grammar: []
+      vocabulary: []
     evidence:
+    - T-011
+    - T-012
+    - T-013
     - T-002
-    practice:
-    - a2
+    - T-014
+    practice: []
     needs: []
   - id: s3
     kind: teach
-    teach: Use T-004 to explain that the alphabet has 33 letters. Use T-005 to distinguish hearing and saying sounds
-      from seeing and writing letters.
+    teach: >
+      Document how Ukrainian endured more than three centuries of official suppression and restrictions (T-015):
+      Peter I's 1720 decree banning Ukrainian book printing, Catherine II's 1763 ban on teaching in Ukrainian at the
+      Kyiv-Mohyla Academy, the Valuev Circular of July 20, 1863, the Ems Decree of May 18 (30), 1876, and Soviet
+      decrees converting Ukrainian schools to Russian (T-015). Give concrete corpus details: Petro Valuev's secret
+      1863 circular banned public use of Ukrainian in state institutions, schools, and churches, and banned printing
+      popular-science and religious books in Ukrainian (T-016); the 1876 Ems Decree went further, banning imports
+      of Ukrainian books, printing original works and translations in the Russian Empire, theatre plays, and lyrics
+      for sheet music (T-017). Explain how the language survived: alongside everyday speech and literature, civic
+      institutions sustained Ukrainian life—in Lviv in December 1868, the Prosvita («Просвіта») society opened with
+      Austrian government permission as a legal scholarly and educational organisation with a clear structure,
+      parallel to the hromady of Dnipro Ukraine while bans restricted the east (T-018). Today, Article 10 of
+      Ukraine's Constitution establishes Ukrainian as the state language and guarantees its comprehensive development
+      and functioning across all spheres of public life (T-006, T-019), and Ukrainian has documented diaspora use in
+      the United States and Canada (Zhluktenko, 1964; T-003).
     introduces:
-      letters: *id001
-      grammar: *id002
-      vocabulary: *id003
+      letters: []
+      grammar: []
+      vocabulary: []
     uses:
-      grammar: *id004
-      vocabulary: *id005
+      grammar: []
+      vocabulary: []
     evidence:
+    - T-015
+    - T-016
+    - T-017
+    - T-018
+    - T-006
+    - T-019
+    - T-003
+    practice: []
+    needs: []
+  - id: s4
+    kind: teach
+    teach: >
+      Show what makes Ukrainian sound melodious and feel emotionally rich, with concrete Ukrainian examples followed
+      immediately by em-dash English glosses (ULP pattern). Explain euphony («милозвучність», T-020): Ukrainian
+      alternates vowels and consonants smoothly («соловей» — nightingale, «тато» — dad, «небо» — sky), simplifies
+      heavy consonant clusters («честь» — honour -> «чесний» — honest; «тиждень» — week -> «тижневий» — weekly), and
+      switches short words like «у / в» (in) and «і / й» (and) depending on neighbouring sounds («брат у Львові» —
+      brother in Lviv, «риба в акваріумі» — fish in an aquarium, «соловей і синиця» — nightingale and titmouse;
+      T-020, T-023). Illustrate expressive warmth through diminutive/affectionate suffixes («зменшено-пестливі
+      суфікси» like -еньк-, -есеньк-, -ик, -чк-: «тоненький» — slender/delicate, «дрібнесенький» — tiny, «ріжечок» —
+      little horn/corner; T-021). Illustrate lexical and grammatical richness (T-022, T-023): four synonyms for
+      horizon («небокрай», «обрій», «виднокруг», «горизонт») and live grammatical forms such as the vocative case
+      («Олегу / Олеже!»). Close with a concise alphabet overview serving the story: in writing, Ukrainian maps heard
+      and spoken sounds («звуки») onto an ordered alphabet («алфавіт» / «абетка») of 33 written letters («букви»,
+      T-004, T-005). Include V-001 as an optional whole-video listening preview so learners can hear the melody of
+      those sounds alongside their letter shapes, with no quiz or decoding task.
+    introduces:
+      letters: []
+      grammar: []
+      vocabulary: []
+    uses:
+      grammar: []
+      vocabulary: []
+    evidence:
+    - T-020
+    - T-021
+    - T-022
+    - T-023
     - T-004
     - T-005
     - V-001
-    practice:
-    - a3
-    - a4
-    needs: []
+    practice: []
+    needs:
+    - video
   consolidation: []
-  activities:
-  - id: a1
-    type: match-up
-    placement: inline
-    focus: In English, match questions to answers. Ask which language family Ukrainian belongs to, what status Article
-      10 of Ukraine's Constitution gives it, and what the 1964 study documented; the answers are the Slavic group
-      of the Indo-European family (T-001), the state language of Ukraine (T-006) and Ukrainian in the United States
-      and Canada (T-003). Then pair short community-course situations with the immediate goal each serves, using the
-      oral and printed-label goals from the preview. Use left_role question and right_role answer with one key per
-      pair. Each pair's why cites T-001, T-006 or T-003 for a fact and the course preview for a goal.
-    targets: []
-    learner_reads: []
-  - id: a2
-    type: match-up
-    placement: inline
-    focus: English-only match-up on T-002's 1798 date with two pairs. Pair “What began when the first three parts of Kotliarevskyi's Eneida appeared in print in 1798?”
-      with “the new Ukrainian literary language”, and “What does the 1798 date not tell you?” with “when Ukrainian was
-      first written or first spoken”. Use left_role question and right_role answer; each answer fits only its own question.
-      In each why, ground the distinction in T-002 and add that 1798 is not the start of spoken Ukrainian.
-    targets: []
-    learner_reads: []
-  - id: a3
-    type: observe
-    placement: inline
-    focus: Play V-001 with sound and picture as an optional preview of some letter sounds. Notice the difference
-      between heard sounds and visible letter shapes. Keep this as observation without testing recognition or repetition.
-    targets: []
-    learner_reads: []
-  - id: a4
-    type: match-up
-    placement: workbook
-    focus: Pair English descriptions of adult situations with listening, speaking, reading or writing. Include finding
-      the time in a colleague's voice message, starting a conversation with a few words of greeting to a neighbour,
-      finding your stop on a station sign, and adding a name by hand to a photo card. In feedback, identify whether
-      the person hears or says sounds, or sees or writes letters, as in T-005. Use the English situations as written prompts.
-    targets: []
-    learner_reads: []
+  activities: []
   videos:
   - evidence: V-001
-    use: Optional listening preview of some letter sounds in lesson 1 a3. Keep sound and picture together so the
-      learner can notice sounds and letter shapes without having to read the letters.
+    use: Optional listening preview of Ukrainian letter sounds alongside their printed shapes.
   practice:
     vocabulary: core
     stress: []
     patterns: []
 - n: 2
-  slug: my-study-plan
-  title: My study plan
+  slug: first-words-and-activities
+  title: First Ukrainian greetings, stress, and how activities work
   kind: teach
   closes_with_recap: true
-  job: Make an English study plan with an oral goal and a written-language goal for a real situation.
-  rationale: Lesson 1 establishes the difference between oral and written practice. A worked routine here shows how
-    to choose a practice action for a real goal and fit it into an available study period. The recap applies that
-    method to the learner's own situation in English.
-  inventory: *id006
+  job: Understand and say 15 recorded Ukrainian greetings, courtesy formulas, time-of-day words, and replies, hear
+    stressed beats and syllable counts, and practise them across six A1 activity formats (Observe, Phrase Table, Quiz,
+    Match Up, Order, and Count Syllables).
+  rationale: Replaces study-plan content with direct practice of real Ukrainian (owner rule 3). Every target word or
+    formula is taught with its verified publisher recording before any activity scores it (owner rule 4). Six core A1
+    activity formats are demonstrated on the taught Ukrainian so learners see how interactive feedback works without
+    filler prose (owner rule 6).
+  inventory:
+    grammar: []
+    vocabulary:
+      core:
+      - lemma: привіт
+        evidence: W-074
+        forms:
+        - noun:inanim:m:v_naz
+      - lemma: Доброго ранку!
+        evidence: W-288
+        forms: []
+      - lemma: Добрий день!
+        evidence: W-287
+        forms: []
+      - lemma: Добрий вечір!
+        evidence: W-289
+        forms: []
+      - lemma: До побачення!
+        evidence: W-290
+        forms: []
+      - lemma: Дякую!
+        evidence: W-292
+        forms: []
+      - lemma: Будь ласка!
+        evidence: W-291
+        forms: []
+      - lemma: Вибачте!
+        evidence: W-293
+        forms: []
+      - lemma: Бувай!
+        evidence: W-294
+        forms: []
+      - lemma: ранок
+        evidence: W-237
+        forms:
+        - noun:inanim:m:v_naz
+      - lemma: день
+        evidence: W-076
+        forms:
+        - noun:inanim:m:v_naz
+      - lemma: вечір
+        evidence: W-200
+        forms:
+        - noun:inanim:m:v_naz
+      - lemma: ніч
+        evidence: W-220
+        forms:
+        - noun:inanim:f:v_naz
+      - lemma: так
+        evidence: W-096
+        forms:
+        - part
+      - lemma: добре
+        evidence: W-236
+        forms:
+        - adv:compb:predic
+      incidental: []
+      recycled: []
   steps:
   - id: s1
     kind: teach
-    teach: Work through a routine for a learner joining a community course who wants to greet a classmate and recognise
-      a familiar room label. The learner can listen to a greeting model and rehearse a reply at home, then match the
-      printed label to its meaning using a reference. Show how each action serves its goal and fits an available study
-      period. Compare the choices in a1 before making a personal routine. Use English descriptions throughout.
+    teach: >
+      Start directly with nine recorded Ukrainian greetings, courtesy phrases, and farewells in ULP style—Ukrainian
+      first, em-dash English gloss after, no filler prose (owner rules 5 and 6). Ground etiquette formulas in T-024
+      and embed recordings V-002 through V-010 before activities: «Привіт!» — Hi! (informal, to a friend or peer;
+      V-002), «Доброго ранку!» — Good morning! (V-003), «Добрий день!» — Good afternoon / Hello! (V-004),
+      «Добрий вечір!» — Good evening! (V-005), «Дякую!» — Thank you! (V-007), «Будь ласка!» — Please / You're welcome!
+      (V-008), «Вибачте!» — Excuse me! (V-009), «Бувай!» — Bye! (informal, to one friend; V-010), and
+      «До побачення!» — Goodbye! (polite; V-006). Then introduce the first two A1 activity formats with one concrete
+      sentence each: Observe (a1) invites noticing patterns in real examples without scoring, and Phrase Table (a2)
+      organises taught expressions into functional columns for quick reference and spoken rehearsal.
     introduces:
-      letters: *id001
-      grammar: *id002
-      vocabulary: *id003
+      letters: []
+      grammar: []
+      vocabulary:
+      - W-074
+      - W-288
+      - W-287
+      - W-289
+      - W-290
+      - W-292
+      - W-291
+      - W-293
+      - W-294
     uses:
-      grammar: *id004
-      vocabulary: *id005
+      grammar: []
+      vocabulary: []
     evidence:
-    - T-005
+    - T-024
+    - V-002
+    - V-003
+    - V-004
+    - V-005
+    - V-006
+    - V-007
+    - V-008
+    - V-009
+    - V-010
     practice:
     - a1
-    needs: []
+    - a2
+    needs:
+    - video
   - id: s2
+    kind: teach
+    teach: >
+      Teach six short core words with recordings V-011 through V-016 before scoring them, plus audible word stress and
+      syllable beats (T-025). Pair the four parts of the day by contrast (do NOT print them in sunrise-to-bedtime
+      chronological order, so the workbook Order task genuinely requires knowing their meanings): contrast daylight
+      «день» — day (V-012) with darkness «ніч» — night (V-014), and contrast «вечір» — evening (V-013, heard inside
+      «Добрий вечір!») with «ранок» — morning (V-011, related to «Доброго ранку!»). Add two essential replies:
+      «так» — yes (V-015) and «добре» — well / fine (V-016). Explain syllable beats and word stress («наголос», T-025):
+      each syllable carries one vowel sound, and in every multi-syllable Ukrainian word one vowel is pronounced louder
+      and longer. Demonstrate on two worked models from the recordings—«так» (1 beat) and «вечір» (2 beats, main stress
+      on beat 1)—and invite the learner to play the remaining recordings («день», «ніч», «ранок», «привіт», «добре»)
+      to hear their beats and stressed syllable rather than printing a lookup table of answers. Introduce Quiz (a3) as
+      multiple-choice listening and beat-selection checks with per-option feedback, and Match Up (a4) as pairing taught
+      Ukrainian words directly with their English meanings.
+    introduces:
+      letters: []
+      grammar: []
+      vocabulary:
+      - W-237
+      - W-076
+      - W-200
+      - W-220
+      - W-096
+      - W-236
+    uses:
+      grammar: []
+      vocabulary:
+      - W-074
+    evidence:
+    - T-025
+    - V-002
+    - V-011
+    - V-012
+    - V-013
+    - V-014
+    - V-015
+    - V-016
+    practice:
+    - a3
+    - a4
+    needs:
+    - video
+  - id: s3
+    kind: practice
+    uses:
+      grammar: []
+      vocabulary:
+      - W-074
+      - W-288
+      - W-289
+      - W-290
+      - W-291
+      - W-292
+      - W-293
+      - W-294
+      - W-237
+      - W-076
+      - W-200
+      - W-220
+      - W-096
+      - W-236
+    evidence:
+    - T-025
+    - V-002
+    - V-008
+    - V-009
+    - V-011
+    - V-012
+    - V-014
+    - V-015
+    - V-016
+    practice:
+    - a5
+    - a6
+    - a7
+    needs: []
+  - id: s4
     kind: recap
     uses:
-      grammar: *id004
-      vocabulary: *id005
+      grammar: []
+      vocabulary:
+      - W-074
+      - W-288
+      - W-287
+      - W-289
+      - W-290
+      - W-292
+      - W-291
+      - W-293
+      - W-294
+      - W-096
+      - W-236
     evidence:
-    - T-005
-    - X-001
+    - T-024
+    - V-002
+    - V-003
+    - V-004
+    - V-005
+    - V-006
+    - V-007
+    - V-008
+    - V-009
+    - V-010
+    - V-015
+    - V-016
     practice: []
     needs: []
     task:
-      id: personal-study-routine
-      action: personalize
-      context_en: You have one regular study opportunity and a real situation where it would help to use Ukrainian.
-        Use the course preview to choose an oral goal and a written-language goal for that situation.
-      instruction_en: Write or say your plan in English. For each goal, choose one practice action and explain how
-        it helps. Set a study time that fits both actions. Compare your choices with the worked routine. Use the three
-        success criteria below to check and improve your plan. Then answer the textbook's reflection question in
-        English, "What do you need to know the alphabet for?", by naming where knowing the alphabet would help in
-        your situation.
-      response_mode: spoken_or_written
+      id: first-spoken-exchange
+      action: respond
+      context_en: >
+        You meet a colleague or neighbour in Ukraine at a chosen time of day (morning, afternoon, or evening), receive
+        help or pass someone in a doorway, answer a quick check-in, and part ways.
+      instruction_en: >
+        Say four taught Ukrainian turns aloud, checking each against its recording: (1) a greeting that fits the time
+        of day or relationship (Доброго ранку!, Добрий день!, Добрий вечір!, or Привіт!); (2) a courtesy phrase
+        (Дякую!, Будь ласка!, or Вибачте!); (3) a short reply (так or добре); and (4) a matching farewell
+        (До побачення! or Бувай!).
+      response_mode: spoken
       success_criteria_en:
-      - Both goals refer to the real situation chosen by the learner.
-      - The plan links an observable oral action and an observable written-language action to their respective goals.
-      - The learner selects a feasible study opportunity and explains their choices in English; no Ukrainian production
-        is required.
+      - The spoken greeting matches the chosen time of day or informal peer situation from s1.
+      - The courtesy phrase and short reply match the chosen situation and stress pattern modelled in the recordings.
+      - The spoken farewell matches the register of the greeting (polite or informal).
       learner_reads: []
-  consolidation:
-  - a2
+  consolidation: []
   activities:
   - id: a1
-    type: match-up
+    type: observe
     placement: inline
-    focus: Match three short English situations to the action that serves each one. The first is recognising a familiar
-      greeting by ear. The second states one written-language goal, such as filling a name field with a model. The
-      third states two goals and the available study period; its answer is a pair of actions that fits that time.
-      Use left_role question and right_role answer with one defensible answer per situation. Explain the goal and
-      time cues in each pair's why.
-    targets: []
+    focus: >
+      Observe activity format demonstration: present the four taught greetings from s1 (Привіт!, Доброго ранку!,
+      Добрий день!, Добрий вечір!) with their English meanings and prompt learners to play V-002 through V-005 and
+      notice which greeting is informal for a friend and which three track the time of day. Unscored observation.
+    targets:
+    - W-074
+    - W-288
+    - W-287
+    - W-289
     learner_reads: []
   - id: a2
-    type: match-up
-    placement: workbook
-    focus: 'A learner wants to greet a volunteer and complete a name field at a community event, with a short study
-      period and a filled-out sample form. Give three flawed English routine cards, each missing exactly one requirement,
-      and match each card to what it misses: the oral goal, the writing goal or the available time. Use left_role
-      question for the routine card and right_role answer for the missing requirement, with one key per pair. In each
-      pair''s why, identify the clue and show a small repair for that routine. Keep the form and greetings as English-described
-      resources.'
-    targets: []
+    type: phrase-table
+    placement: inline
+    focus: >
+      Phrase Table activity format demonstration: group all nine taught expressions from s1 into three functional
+      columns—Greetings (Привіт!, Доброго ранку!, Добрий день!, Добрий вечір!), Courtesy (Дякую!, Будь ласка!,
+      Вибачте!), and Farewells (Бувай!, До побачення!)—with concise English glosses and usage notes for spoken
+      rehearsal.
+    targets:
+    - W-074
+    - W-288
+    - W-287
+    - W-289
+    - W-292
+    - W-291
+    - W-293
+    - W-294
+    - W-290
     learner_reads: []
-  videos: []
+  - id: a3
+    type: quiz
+    placement: inline
+    focus: >
+      Quiz activity format demonstration: five record-backed items with English instructions and per-option feedback.
+      Items 1-3 play a taught recording (V-002 for привіт, V-007 for Дякую!, V-013 for вечір) and ask which English
+      meaning matches. Items 4-5 play a two-syllable word (V-002 for привіт, V-011 for ранок) and ask which beat
+      carries the main stress. Do not reveal the Ukrainian word in the listening question stems.
+    targets:
+    - W-074
+    - W-288
+    - W-292
+    - W-290
+    - W-291
+    - W-293
+    - W-294
+    - W-237
+    - W-076
+    - W-200
+    - W-220
+    options: []
+    item_kinds:
+    - kind: listening
+      options_from: glosses
+      host:
+        kind: video
+        ref: V-002
+      target_record: W-074
+      option_records:
+      - W-074
+      - W-288
+      - W-292
+      - W-290
+    - kind: listening
+      options_from: glosses
+      host:
+        kind: video
+        ref: V-007
+      target_record: W-292
+      option_records:
+      - W-292
+      - W-291
+      - W-293
+      - W-294
+    - kind: listening
+      options_from: glosses
+      host:
+        kind: video
+        ref: V-013
+      target_record: W-200
+      option_records:
+      - W-237
+      - W-076
+      - W-200
+      - W-220
+    - kind: feature
+      options_from: beats
+      host:
+        kind: video
+        ref: V-002
+      target_record: W-074
+    - kind: feature
+      options_from: beats
+      host:
+        kind: video
+        ref: V-011
+      target_record: W-237
+    learner_reads: []
+  - id: a4
+    type: match-up
+    placement: inline
+    focus: >
+      Match Up activity format demonstration: pair the seven single-word Ukrainian forms taught in s1-s2 (привіт,
+      ранок, день, вечір, ніч, так, добре) on the left (left_role form, binding each left_record to its W- record)
+      with their English meanings (hi, morning, day, evening, night, yes, well) on the right (right_role gloss).
+      Give a concrete Ukrainian usage or stress note in each pair's why.
+    targets:
+    - W-074
+    - W-237
+    - W-076
+    - W-200
+    - W-220
+    - W-096
+    - W-236
+    learner_reads: []
+  - id: a5
+    type: order
+    placement: workbook
+    focus: >
+      Order activity format demonstration in the Workbook tab: present the four taught Ukrainian parts of the day
+      (ранок, день, вечір, ніч) in scrambled order and have the learner arrange them chronologically from sunrise to
+      bedtime. In the explanation, give each word's meaning and connect morning, day, and evening to their greetings
+      from s1.
+    targets:
+    - W-237
+    - W-076
+    - W-200
+    - W-220
+    learner_reads: []
+  - id: a6
+    type: count-syllables
+    placement: workbook
+    focus: >
+      Count Syllables activity format demonstration in the Workbook tab: count the syllables (vowel beats) in six
+      taught words from s1-s2 with contrasting one-beat and two-beat counts—день (1), ранок (2), ніч (1), привіт (2),
+      так (1), and добре (2)—with English translations and explanations naming the heard beats and stressed syllable.
+    targets:
+    - W-076
+    - W-237
+    - W-220
+    - W-074
+    - W-096
+    - W-236
+    learner_reads: []
+  - id: a7
+    type: quiz
+    placement: workbook
+    focus: >
+      Workbook Quiz combining courtesy listening and audible syllable counts: items 1-2 play V-008 (Будь ласка!) and
+      V-009 (Вибачте!) and ask for the matching English meaning; items 3-4 play V-012 (день, 1 syllable) and V-016
+      (добре, 2 syllables) and ask how many syllables are heard. Give concrete per-option feedback explaining the
+      phrase meaning or heard beats.
+    targets:
+    - W-291
+    - W-292
+    - W-293
+    - W-290
+    - W-294
+    - W-288
+    - W-289
+    - W-076
+    - W-236
+    options: []
+    item_kinds:
+    - kind: listening
+      options_from: glosses
+      host:
+        kind: video
+        ref: V-008
+      target_record: W-291
+      option_records:
+      - W-291
+      - W-292
+      - W-293
+      - W-290
+    - kind: listening
+      options_from: glosses
+      host:
+        kind: video
+        ref: V-009
+      target_record: W-293
+      option_records:
+      - W-293
+      - W-294
+      - W-288
+      - W-289
+    - kind: feature
+      options_from: syllable-counts
+      host:
+        kind: video
+        ref: V-012
+      target_record: W-076
+    - kind: feature
+      options_from: syllable-counts
+      host:
+        kind: video
+        ref: V-016
+      target_record: W-236
+    learner_reads: []
+  videos:
+  - evidence: V-002
+    use: Spoken model for the informal greeting.
+  - evidence: V-003
+    use: Spoken model for the morning greeting.
+  - evidence: V-004
+    use: Spoken model for the daytime greeting.
+  - evidence: V-005
+    use: Spoken model for the evening greeting.
+  - evidence: V-006
+    use: Spoken model for the polite farewell.
+  - evidence: V-007
+    use: Spoken model for thanking someone.
+  - evidence: V-008
+    use: Spoken model for please and you're welcome.
+  - evidence: V-009
+    use: Spoken model for excuse me.
+  - evidence: V-010
+    use: Spoken model for the informal farewell.
+  - evidence: V-011
+    use: Spoken model for morning and first-syllable stress.
+  - evidence: V-012
+    use: Spoken model for day as a one-syllable word.
+  - evidence: V-013
+    use: Spoken model for evening and first-syllable stress.
+  - evidence: V-014
+    use: Spoken model for night as a one-syllable word.
+  - evidence: V-015
+    use: Spoken model for yes as a one-syllable word.
+  - evidence: V-016
+    use: Spoken model for well as a two-syllable word with first-syllable stress.
   practice:
     vocabulary: core
-    stress: []
-    patterns: []
+    stress:
+    - W-074
+    - W-237
+    - W-200
+    - W-236
+    patterns:
+    - a5
+    - a6

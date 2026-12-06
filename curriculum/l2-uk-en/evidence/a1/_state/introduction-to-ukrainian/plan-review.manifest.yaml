@@ -4,25 +4,25 @@ inputs:
     sha256: c847c10c256cae8596ea3e8dbee0f1deb4c05ec68e21f6658b15e8455baa6474
   pack:
     path: curriculum/l2-uk-en/evidence/a1/introduction-to-ukrainian.yaml
-    sha256: e647a7732ddd77c8145b6e3c6ad643a5845a7bb1250261e327253414f10dbe63
+    sha256: 305c5b9b4b123868860335af52183840b696a0e9358aa6775f2edba89546dd14
   pack_lock:
     path: curriculum/l2-uk-en/evidence/a1/introduction-to-ukrainian.yaml.lock
-    sha256: d5017bed5eceb49cca05283f64b07fd59182a23e0e456d56cc683537cd70e5fd
+    sha256: 839227c65b76a2805606fc120957b6a70d633d1bacb03737fd6d6c8a13b02a5a
   pack_verify_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/introduction-to-ukrainian/pack-verify.report.json
-    sha256: de75ca10b897919b477e919c3bc33b31d42808764c4d5000988df1db11d0d19c
+    sha256: 083677dce883aa7810f13ac8009e49889df639d65db2ba6ac36b406dd24ea431
   plan:
     path: curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml
-    sha256: d669b32a3939fc5c8c0c982e7362995bff74475206825da52ce07feccabe8e36
+    sha256: a49f3a579355f390324ad3f3d1ff78178295c10459c0d531c00122d48a2ae897
   requirements:
     path: docs/epics/fresh-build-requirements.md
-    sha256: 3d4957ce93d022065d0cdf3aa814a9ebbd07060ed0197acfb04cbbe74d12bd3e
+    sha256: 60370d0868c801d75352a1575eaa1e0f6270f93f59f2003cf3d3865833583b7e
   scope:
     path: curriculum/l2-uk-en/lesson-plans/a1/_scope/introduction-to-ukrainian.yaml
-    sha256: a191226dd4df0b4b43834f3c196c8ab9803b382d70c2112e2e3837ed5c0504f2
+    sha256: e8a5290afa5b8562837b318aef9bf855e9935ac5bed21787ed2e4a3c70fbe06b
   shared_context:
-    path: curriculum/l2-uk-en/evidence/a1/_state/introduction-to-ukrainian/plan-review.shared-context.8f08c8bd76bb77980b988eaffa54b8b60be78281badaab5527e8597b81a3994c.yaml
-    sha256: 8f08c8bd76bb77980b988eaffa54b8b60be78281badaab5527e8597b81a3994c
+    path: curriculum/l2-uk-en/evidence/a1/_state/introduction-to-ukrainian/plan-review.shared-context.b7833d574235b80fda76f70e34e8a7f4d254e7df437ccc887eef29d5eda396c4.yaml
+    sha256: b7833d574235b80fda76f70e34e8a7f4d254e7df437ccc887eef29d5eda396c4
 kind: plan
 learner_state:
   sha256: d26c8a7312023c6c1b4d85712b88bc067d182597ee5610907d658b88393599b3

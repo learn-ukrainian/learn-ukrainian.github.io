@@ -3,13 +3,13 @@
   "counts": {
     "errors_count": 0,
     "examples_count": 0,
-    "exercises_count": 1,
+    "exercises_count": 0,
     "notes_count": 0,
     "standard_count": 0,
-    "texts_count": 6,
+    "texts_count": 25,
     "unsupported_open_count": 0,
     "unsupported_resolved_count": 0,
-    "videos_count": 1
+    "videos_count": 16
   },
   "errors": [],
   "kind": "pack-verify",
@@ -17,11 +17,11 @@
   "not_checked": [],
   "pack": {
     "path": "curriculum/l2-uk-en/evidence/a1/introduction-to-ukrainian.yaml",
-    "sha256": "e647a7732ddd77c8145b6e3c6ad643a5845a7bb1250261e327253414f10dbe63"
+    "sha256": "305c5b9b4b123868860335af52183840b696a0e9358aa6775f2edba89546dd14"
   },
   "pack_lock": {
     "path": "curriculum/l2-uk-en/evidence/a1/introduction-to-ukrainian.yaml.lock",
-    "sha256": "d5017bed5eceb49cca05283f64b07fd59182a23e0e456d56cc683537cd70e5fd"
+    "sha256": "839227c65b76a2805606fc120957b6a70d633d1bacb03737fd6d6c8a13b02a5a"
   },
   "report_schema": 1,
   "reports": [],

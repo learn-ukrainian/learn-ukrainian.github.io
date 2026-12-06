@@ -5,45 +5,47 @@
       {
         "activities": {
           "inline": {
-            "by_type": {
-              "match-up": 2,
-              "observe": 1
-            },
-            "total": 3
+            "by_type": {},
+            "total": 0
           },
           "workbook": {
-            "by_type": {
-              "match-up": 1
-            },
-            "total": 1
+            "by_type": {},
+            "total": 0
           }
         },
-        "distinct_types": [
-          "match-up",
-          "observe"
-        ],
-        "has_workbook": true,
+        "distinct_types": [],
+        "has_workbook": false,
         "is_recap": false,
-        "kind": "teach",
+        "kind": "about",
         "n": 1
       },
       {
         "activities": {
           "inline": {
             "by_type": {
-              "match-up": 1
+              "match-up": 1,
+              "observe": 1,
+              "phrase-table": 1,
+              "quiz": 1
             },
-            "total": 1
+            "total": 4
           },
           "workbook": {
             "by_type": {
-              "match-up": 1
+              "count-syllables": 1,
+              "order": 1,
+              "quiz": 1
             },
-            "total": 1
+            "total": 3
           }
         },
         "distinct_types": [
-          "match-up"
+          "count-syllables",
+          "match-up",
+          "observe",
+          "order",
+          "phrase-table",
+          "quiz"
         ],
         "has_workbook": true,
         "is_recap": false,
@@ -53,19 +55,25 @@
     ],
     "module": {
       "all_distinct_types": [
+        "count-syllables",
         "match-up",
-        "observe"
+        "observe",
+        "order",
+        "phrase-table",
+        "quiz"
       ],
       "inline_activities": 4,
-      "largest_workbook_type": "match-up",
-      "largest_workbook_type_share": 1.0,
-      "longest_same_type_workbook_run": 2,
-      "longest_same_type_workbook_run_type": "match-up",
-      "non_recap_lessons": 2,
-      "non_recap_lessons_with_workbook": 2,
-      "workbook_activities": 2,
+      "largest_workbook_type": "order",
+      "largest_workbook_type_share": 0.3333333333333333,
+      "longest_same_type_workbook_run": 1,
+      "longest_same_type_workbook_run_type": "order",
+      "non_recap_lessons": 1,
+      "non_recap_lessons_with_workbook": 1,
+      "workbook_activities": 3,
       "workbook_distinct_types": [
-        "match-up"
+        "count-syllables",
+        "order",
+        "quiz"
       ],
       "workbook_presence_complete": true
     },
@@ -78,20 +86,21 @@
   "inputs": {
     "curriculum/l2-uk-en/evidence/a1/_words.yaml": "2cd918ed54d879cfeaeded39f3cb367e827ce159393a182c4266eb30685d2bcb",
     "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "dcf134752cd941df791559fc640021a10fa44fa64b0adcfe2e695be0d161c0cf",
-    "curriculum/l2-uk-en/evidence/a1/introduction-to-ukrainian.yaml": "e647a7732ddd77c8145b6e3c6ad643a5845a7bb1250261e327253414f10dbe63",
-    "curriculum/l2-uk-en/evidence/a1/introduction-to-ukrainian.yaml.lock": "d5017bed5eceb49cca05283f64b07fd59182a23e0e456d56cc683537cd70e5fd",
+    "curriculum/l2-uk-en/evidence/a1/introduction-to-ukrainian.yaml": "305c5b9b4b123868860335af52183840b696a0e9358aa6775f2edba89546dd14",
+    "curriculum/l2-uk-en/evidence/a1/introduction-to-ukrainian.yaml.lock": "839227c65b76a2805606fc120957b6a70d633d1bacb03737fd6d6c8a13b02a5a",
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "8d90727122e2446379c9287907078e02a8281a4751e85a746da69d35aebfade1",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
-    "curriculum/l2-uk-en/lesson-plans/a1/_scope/introduction-to-ukrainian.yaml": "a191226dd4df0b4b43834f3c196c8ab9803b382d70c2112e2e3837ed5c0504f2",
-    "curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml": "d669b32a3939fc5c8c0c982e7362995bff74475206825da52ce07feccabe8e36",
+    "curriculum/l2-uk-en/lesson-plans/a1/_scope/introduction-to-ukrainian.yaml": "e8a5290afa5b8562837b318aef9bf855e9935ac5bed21787ed2e4a3c70fbe06b",
+    "curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml": "a49f3a579355f390324ad3f3d1ff78178295c10459c0d531c00122d48a2ae897",
     "docs/epics/fresh-build-a1-arc.md": "6a228971fde445f8844d8121f57f287d41abcc8ae4094e7e3e22cf62c7e30335",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "76b37333253ba1519ff19a6384b1ae4c065292bf64066b463cbe0ace45d06222",
     "schemas/arc.schema.json": "af1c1ee66c1e58fda00c975663fe409ad1e2b6033b699c916f36b23fdd5d75b2",
-    "schemas/module-plan-v2.schema.json": "74ad3816317c615a94e8721c4402d06750c50e9d52befb3765c8ba236dbc0090",
+    "schemas/fresh-activity-constraints-v1.json": "a637df051ed4026610d598125256a9215e53f0c5c94f29052e0e8f0fd4c6c674",
+    "schemas/module-plan-v2.schema.json": "b6e27a236d3760022799c705cf6e98857a75e721f7e5ed57427d63c6b4302ef5",
     "scripts/curriculum/validate/config.py": "18fb421107953159b11c01ebb4620ed3213e0a37491f85f1dce38b207cebd6b0",
     "scripts/curriculum/validate/data/a1-closed-class.yaml": "c64d951304b79000dda4222a9db9b5f358c748c4fe9ef82378a541e85c599582",
-    "scripts/curriculum/validate/placement_table.yaml": "b3268a3feae54e4a91f28d5a0858989f291ed3280412345ef07f031075543234"
+    "scripts/curriculum/validate/placement_table.yaml": "4dfd90f1b97ebe8bd08940c1402a2ddea1695cf99bc74218596ceb9f21672908"
   },
   "level": "a1",
   "mode": "provisional",
@@ -113,6 +122,42 @@
       "lesson": null,
       "message": "no ASCII digits in the title or subtitle; digit quantities are not parsed — the plan review checks stated quantities against the scope sidecar (§2a)",
       "step": null
+    },
+    {
+      "code": "token_unresolved",
+      "lesson": 1,
+      "message": "step s1 teach text quotes 'русь-україна', 'русь', 'руська', 'земля', 'давньоруська', 'гребля', 'стріха', 'лагодити', 'ліпший', 'туга', 'повінь', 'брав', 'ходив', 'графіті', which resolve to no record of the level word store; a syllable or a sound is not a word, so a person confirms these (gate M3)",
+      "step": "s1"
+    },
+    {
+      "code": "token_unresolved",
+      "lesson": 1,
+      "message": "step s2 teach text quotes 'давньоруська', 'писемна', 'староукраїнська', 'пересопницьке', 'євангеліє', 'проста', which resolve to no record of the level word store; a syllable or a sound is not a word, so a person confirms these (gate M3)",
+      "step": "s2"
+    },
+    {
+      "code": "token_unresolved",
+      "lesson": 1,
+      "message": "step s3 teach text quotes 'просвіта', which resolve to no record of the level word store; a syllable or a sound is not a word, so a person confirms these (gate M3)",
+      "step": "s3"
+    },
+    {
+      "code": "token_unresolved",
+      "lesson": 1,
+      "message": "step s4 teach text quotes 'милозвучність', 'соловей', 'небо', 'честь', 'чесний', 'тиждень', 'тижневий', 'львові', 'риба', 'акваріумі', 'синиця', 'зменшено-пестливі', 'суфікси', 'тоненький', 'дрібнесенький', 'ріжечок', 'небокрай', 'обрій', 'виднокруг', 'горизонт', 'олегу', 'олеже', 'абетка', which resolve to no record of the level word store; a syllable or a sound is not a word, so a person confirms these (gate M3)",
+      "step": "s4"
+    },
+    {
+      "code": "token_unresolved",
+      "lesson": 2,
+      "message": "step s2 teach text quotes 'наголос', which resolve to no record of the level word store; a syllable or a sound is not a word, so a person confirms these (gate M3)",
+      "step": "s2"
+    },
+    {
+      "code": "mechanical_rule_not_checked",
+      "lesson": null,
+      "message": "gate M5 was not checked: core word records carry no CEFR level: W-074, W-287, W-288, W-289, W-290, W-291, W-292, W-293, W-294",
+      "step": null
     }
   ],
   "notes": [
@@ -121,6 +166,186 @@
       "lesson": 2,
       "message": "the module closes with a teach lesson carrying closes_with_recap; the plan review must confirm this closing shape (rule 1b)",
       "step": null
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 2,
+      "message": "a3 (quiz) item 1: listening/glosses can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 2,
+      "message": "a3 (quiz) item 2: listening/glosses can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 2,
+      "message": "a3 (quiz) item 3: listening/glosses can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 2,
+      "message": "a3 (quiz) item 4: feature/beats can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 2,
+      "message": "a3 (quiz) item 5: feature/beats can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 2,
+      "message": "a7 (quiz) item 1: listening/glosses can be built from the planned records",
+      "step": "s3"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 2,
+      "message": "a7 (quiz) item 2: listening/glosses can be built from the planned records",
+      "step": "s3"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 2,
+      "message": "a7 (quiz) item 3: feature/syllable-counts can be built from the planned records",
+      "step": "s3"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 2,
+      "message": "a7 (quiz) item 4: feature/syllable-counts can be built from the planned records",
+      "step": "s3"
+    },
+    {
+      "code": "token_not_allowed",
+      "lesson": 1,
+      "message": "step s1 teach text quotes 'мова', which resolves to W-196 — no record of lesson 1's allowed set (gate M3)",
+      "step": "s1"
+    },
+    {
+      "code": "token_not_allowed",
+      "lesson": 1,
+      "message": "step s2 teach text quotes 'мова', which resolves to W-196 — no record of lesson 1's allowed set (gate M3)",
+      "step": "s2"
+    },
+    {
+      "code": "token_not_allowed",
+      "lesson": 1,
+      "message": "step s4 teach text quotes 'тато', which resolves to W-101 — no record of lesson 1's allowed set (gate M3)",
+      "step": "s4"
+    },
+    {
+      "code": "token_not_allowed",
+      "lesson": 1,
+      "message": "step s4 teach text quotes 'брат', which resolves to W-239 — no record of lesson 1's allowed set (gate M3)",
+      "step": "s4"
+    },
+    {
+      "code": "token_not_allowed",
+      "lesson": 1,
+      "message": "step s4 teach text quotes 'звуки', which resolves to W-077 — no record of lesson 1's allowed set (gate M3)",
+      "step": "s4"
+    },
+    {
+      "code": "token_not_allowed",
+      "lesson": 1,
+      "message": "step s4 teach text quotes 'алфавіт', which resolves to W-173 — no record of lesson 1's allowed set (gate M3)",
+      "step": "s4"
+    },
+    {
+      "code": "token_not_allowed",
+      "lesson": 1,
+      "message": "step s4 teach text quotes 'букви', which resolves to W-171 — no record of lesson 1's allowed set (gate M3)",
+      "step": "s4"
+    },
+    {
+      "code": "token_not_allowed",
+      "lesson": 2,
+      "message": "step s1 teach text quotes 'доброго', which resolves to W-075 — no record of lesson 2's allowed set (gate M3)",
+      "step": "s1"
+    },
+    {
+      "code": "token_not_allowed",
+      "lesson": 2,
+      "message": "step s1 teach text quotes 'добрий', which resolves to W-075 — no record of lesson 2's allowed set (gate M3)",
+      "step": "s1"
+    },
+    {
+      "code": "token_not_allowed",
+      "lesson": 2,
+      "message": "step s1 teach text quotes 'дякую', which resolves to W-264 — no record of lesson 2's allowed set (gate M3)",
+      "step": "s1"
+    },
+    {
+      "code": "token_not_allowed",
+      "lesson": 2,
+      "message": "step s1 teach text quotes 'будь', which resolves to W-267 — no record of lesson 2's allowed set (gate M3)",
+      "step": "s1"
+    },
+    {
+      "code": "token_not_allowed",
+      "lesson": 2,
+      "message": "step s1 teach text quotes 'ласка', which resolves to W-268 — no record of lesson 2's allowed set (gate M3)",
+      "step": "s1"
+    },
+    {
+      "code": "token_not_allowed",
+      "lesson": 2,
+      "message": "step s1 teach text quotes 'вибачте', which resolves to W-263 — no record of lesson 2's allowed set (gate M3)",
+      "step": "s1"
+    },
+    {
+      "code": "token_not_allowed",
+      "lesson": 2,
+      "message": "step s1 teach text quotes 'бувай', which resolves to W-265 — no record of lesson 2's allowed set (gate M3)",
+      "step": "s1"
+    },
+    {
+      "code": "token_not_allowed",
+      "lesson": 2,
+      "message": "step s1 teach text quotes 'побачення', which resolves to W-269 — no record of lesson 2's allowed set (gate M3)",
+      "step": "s1"
+    },
+    {
+      "code": "token_not_allowed",
+      "lesson": 2,
+      "message": "step s2 teach text quotes 'добрий', which resolves to W-075 — no record of lesson 2's allowed set (gate M3)",
+      "step": "s2"
+    },
+    {
+      "code": "token_not_allowed",
+      "lesson": 2,
+      "message": "step s2 teach text quotes 'доброго', which resolves to W-075 — no record of lesson 2's allowed set (gate M3)",
+      "step": "s2"
+    },
+    {
+      "code": "recap_task_quoted_ukrainian",
+      "lesson": 2,
+      "message": "Quoted Ukrainian ['Бувай', 'Будь', 'Вибачте', 'До', 'Добрий', 'Доброго', 'Дякую', 'Привіт', 'вечір', 'день', 'добре', 'ласка', 'побачення', 'ранку', 'так']: teacher metalanguage, not learner print or inventory evidence; review must confirm each form and construction is taught before this step",
+      "step": "s4"
+    },
+    {
+      "code": "a1_reference_word_missing",
+      "lesson": 2,
+      "message": "C29: W-074 привіт: absent from the A1 reference inventory; teaching replacements: no replacement found (#9582; enforcement=advisory)",
+      "step": "s1"
+    },
+    {
+      "code": "a1_reference_word_missing",
+      "lesson": 2,
+      "message": "C29: W-288 Доброго ранку!: absent from the A1 reference inventory; teaching replacements: no replacement found (#9582; enforcement=advisory)",
+      "step": "s1"
+    },
+    {
+      "code": "a1_reference_word_missing",
+      "lesson": 2,
+      "message": "C29: W-289 Добрий вечір!: absent from the A1 reference inventory; teaching replacements: no replacement found (#9582; enforcement=advisory)",
+      "step": "s1"
     }
   ],
   "slug": "introduction-to-ukrainian",
