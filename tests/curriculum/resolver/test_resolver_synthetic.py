@@ -507,3 +507,5 @@ def test_about_display_term_unattested_or_unglossed_fails_closed(sources):
         ("глорт", codes.DISPLAY_UNGLOSSED),
     ]
     assert "бзяклик: none" in stream.failures[0]["message"]
+    # A failing term never wears the skipped surface that the inventory gate and observed index skip unread.
+    assert all(token["surface"] != codes.SKIPPED for token in stream.tokens if token["class"] in codes.FAILURE_CLASSES)

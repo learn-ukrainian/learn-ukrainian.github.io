@@ -216,14 +216,17 @@ def _decide_display(
             "at the position its hyphens mark"
         )
     for entry, item in display:
-        if entry["class"] == DISPLAY:
+        if entry["class"] != DISPLAY:
+            continue
+        if sentence(item.unit.index)[1]:
+            # Only an admitted term is a skipped surface: consumers skip that surface before reading the class.
             entry["surface"] = codes.SKIPPED
-            if not sentence(item.unit.index)[1]:
-                entry["class"] = codes.DISPLAY_UNGLOSSED
-                entry["message"] = (
-                    f"about lesson display term {item.token.text!r} has no allowlist record and its sentence carries "
-                    "no English to gloss it"
-                )
+        else:
+            entry["class"] = codes.DISPLAY_UNGLOSSED
+            entry["message"] = (
+                f"about lesson display term {item.token.text!r} has no allowlist record and its sentence carries "
+                "no English to gloss it"
+            )
 
 
 def resolve(
