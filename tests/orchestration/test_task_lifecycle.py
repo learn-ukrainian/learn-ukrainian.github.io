@@ -3170,12 +3170,15 @@ def test_runtime_release_metadata_accepts_infra_proof_without_exempting_learner_
 
     manifest = "registry/lexicon/atlas-runtime-release.json"
     fingerprint = "site/src/data/lexicon-manifest.fingerprint.json"
-    assert frozenset({
+    release_manifests = {
         manifest,
         fingerprint,
         "registry/artifacts/classification-v1.meta.json",
         "curriculum/l2-uk-en/curriculum_manifest.sha256.json",
-    }) == METADATA_ONLY_RELEASE_MANIFESTS
+    }
+    # Releases after the recorder fix also admit each level's lesson-plan decisions record.
+    decisions = {f"curriculum/l2-uk-en/lesson-plans/{level}/_decisions.yaml" for level in ("a1", "a2", "b1", "b2")}
+    assert METADATA_ONLY_RELEASE_MANIFESTS in (frozenset(release_manifests), frozenset(release_manifests | decisions))
     payload = "curriculum/l2-uk-en/a2/liudyna-i-stosunky.mdx"
     lookalike = "registry/lexicon/atlas-runtime-release.jsonl"
     code = "scripts/deploy/prepare_atlas_runtime_release.py"

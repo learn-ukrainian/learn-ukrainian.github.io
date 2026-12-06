@@ -359,3 +359,105 @@ def test_receipts_carry_unit_step(sources):
     receipts = build_receipts(stream, questions, {}, "test-seat")
     by_token = {t["token"]: t for t in receipts["tokens"]}
     assert by_token["бзюк"]["unit"]["step"] == "step-intro"
+
+
+def test_formula_records_resolve_through_parts_without_leaking_part_words(sources):
+    """Defect class (2): formula records printed in a lesson not indexed by narrow.py (lemma_outside_state)."""
+    from scripts.curriculum.resolver.inputs import Allowlist
+    from scripts.curriculum.resolver.narrow import FormIndex
+
+    part_a = record(
+        101,
+        "плути",
+        "verb",
+        [
+            form("плудь", "verb:imperf:impr:s:2", "плудь", source="none"),
+            form("плув", "verb:imperf:past:m", "плув", source="none"),
+        ],
+    )
+    part_b = record(
+        102,
+        "мряска",
+        "noun",
+        [
+            form("мряска", "noun:inanim:f:v_naz", stressed("мряска", 2)),
+            form("мряски", "noun:inanim:f:v_rod", stressed("мряски", 2)),
+        ],
+    )
+    part_c = record(103, "шморг", "noun", [form("шморг", "noun:inanim:m:v_naz", "шморг", source="none")])
+    part_d = record(104, "вибріч", "verb", [form("вибріч", "verb:perf:impr:p:2", stressed("вибріч", 1))])
+    formula_ab = {
+        "id": "W-201",
+        "kind": "formula",
+        "text": "Плудь мряска!",
+        "parts": [{"form": "Плудь", "word": "W-101"}, {"form": "мряска", "word": "W-102"}],
+        "gloss_en": "synthetic-please",
+    }
+    formula_ac = {
+        "id": "W-202",
+        "kind": "formula",
+        "text": "Плудь шморг!",
+        "parts": [{"form": "Плудь", "word": "W-101"}, {"form": "шморг", "word": "W-103"}],
+        "gloss_en": "synthetic-greeting",
+    }
+    formula_d = {
+        "id": "W-203",
+        "kind": "formula",
+        "text": "Вибріч!",
+        "parts": [{"form": "Вибріч", "word": "W-104"}],
+        "gloss_en": "synthetic-excuse-me",
+    }
+    store = {"words": [part_a, part_b, part_c, part_d, formula_ab, formula_ac, formula_d]}
+
+    # Allow only the three formulas + lexical part_c (not part_a, part_b, part_d).
+    allowed = Allowlist.from_store(store, {"W-201", "W-202", "W-203", "W-103"}, words_lock="a" * 64)
+    assert set(allowed.records) == {"W-103", "W-201", "W-202", "W-203"}
+    assert set(allowed.formula_parts) == {"W-101", "W-102", "W-103", "W-104"}
+    assert "плудь" not in FormIndex(allowed).usable and "мряска" not in FormIndex(allowed).usable
+
+    # 1. Glossary record_print units and intact prose formulas resolve deterministically with part stress/tags.
+    doc = document(
+        unit("Плудь мряска!", "record_print", tab="slovnyk", block="core_W-201"),
+        unit("Плудь шморг!", "record_print", tab="slovnyk", block="core_W-202"),
+        unit("Вибріч!", "record_print", tab="slovnyk", block="core_W-203"),
+        unit("шморг", "quoted_term", tab="urok", block=0),
+        unit("Плудь мряска!", "quoted_term", tab="urok", block=1),
+    )
+    stream = resolve(doc, allowed, sources)
+    assert stream.failures == []
+    assert stream.open_tokens() == []
+    assert [(t["token"], t["class"], t["selected"]) for t in stream.tokens] == [
+        ("Плудь", codes.RESOLVED, {"record": "W-201", "forms": ["verb:imperf:impr:s:2"], "stressed": "плудь"}),
+        ("мряска", codes.RESOLVED, {"record": "W-201", "forms": ["noun:inanim:f:v_naz"], "stressed": stressed("мряска", 2)}),
+        ("Плудь", codes.RESOLVED, {"record": "W-202", "forms": ["verb:imperf:impr:s:2"], "stressed": "плудь"}),
+        ("шморг", codes.RESOLVED, {"record": "W-202", "forms": ["noun:inanim:m:v_naz"], "stressed": "шморг"}),
+        ("Вибріч", codes.RESOLVED, {"record": "W-203", "forms": ["verb:perf:impr:p:2"], "stressed": stressed("вибріч", 1)}),
+        ("шморг", codes.RESOLVED, {"record": "W-103", "forms": ["noun:inanim:m:v_naz"], "stressed": "шморг"}),
+        ("Плудь", codes.RESOLVED, {"record": "W-201", "forms": ["verb:imperf:impr:s:2"], "stressed": "плудь"}),
+        ("мряска", codes.RESOLVED, {"record": "W-201", "forms": ["noun:inanim:f:v_naz"], "stressed": stressed("мряска", 2)}),
+    ]
+    receipts = build_receipts(stream, build_questions(stream, doc, allowed), {}, None)
+    assert len(receipts["tokens"]) == 8
+
+    # 2. Bare parts, other paradigm forms, and punctuation-broken pairs stay outside learner state.
+    leaked = resolve(document(unit("плудь, мряска. плув мряски")), allowed, sources)
+    assert [f["token"] for f in leaked.failures] == ["плудь", "мряска", "плув", "мряски"]
+    assert {f["code"] for f in leaked.failures} == {codes.LEMMA_OUTSIDE_STATE}
+
+    # 3. Single-word formula competing with its lexical record in prose builds a schema-valid question.
+    both_allowed = Allowlist.from_store(store, {"W-203", "W-104"}, words_lock="a" * 64)
+    prose_doc = document(unit("Вибріч!"))
+    open_stream = resolve(prose_doc, both_allowed, sources)
+    assert open_stream.tokens[0]["class"] == codes.STRESS_CERTAIN_IDENTITY_OPEN
+    batch = build_questions(open_stream, prose_doc, both_allowed)
+    validate_questions(batch)
+    assert {c["record"]: (c["lemma"], c["pos"]) for c in batch["questions"][0]["candidates"]} == {
+        "W-104": ("вибріч", "verb"),
+        "W-203": ("Вибріч!", "formula"),
+    }
+
+    # 4. Missing formula part word in store fails closed with UNKNOWN_WORD_ID.
+    broken_store = {"words": [formula_ab]}
+    with pytest.raises(ResolverError) as err:
+        Allowlist.from_store(broken_store, {"W-201"}, words_lock="a" * 64)
+    assert err.value.code == codes.UNKNOWN_WORD_ID
