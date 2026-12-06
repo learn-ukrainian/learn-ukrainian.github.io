@@ -1,0 +1,193 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-20-c1-m1"
+  attempt_id: "a1-20-m1-c1-01"
+  manifest_sha256: "98cb7367193f489062cf892e3aaaa876ac6e62ec73b6da37741e36070af87544"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "4114263d2af26cbfb2afc62644f536edaf5bb97d3bde5ff21ad7a88ac45ac679"
+checks:
+  # An embedded spoken recap suits the short closing teach lesson under R-03
+  # and R-30. F-03 addresses the cues within that task.
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  # VESUM verify_words rr-c01436bda3a40fd6e787 and inspect_words rr-0aab967263645c9b49eb
+  # verify ordinary forms. Karaman s0048, search_text rr-20e880f751248f62cbe6,
+  # attests "Пересопницьке Євангеліє". Pravopys § 87, query_pravopys
+  # rr-3a0c6451a5402917de62, lists "Оле́же (й Оле́гу)".
+  quoted_forms: [F-08]
+  # Lesson 2 introduces the recorded formulas as chunks under R-30.
+  # F-04 addresses the exercise dependency on print.
+  sequencing: clean
+  # The historical orientation and spoken practice warrant separate lessons.
+  # Lesson 2 moves from short recordings and worked examples to practice and speech.
+  sizing: clean
+  # W-237: query_cefr_level rr-c4fd37e9fd7bc8f276d3, PULS 1541 "ранок (A1, іменник)".
+  # W-074: check_russian_shadow rr-f41e446e51bc5bc3458f, "matches_russian": false.
+  # Its PULS miss (rr-f41d8dfb9fb41aa6c6ca) leaves the level unclassified there.
+  # ULP catalogue 206, search_resources rr-6924964370141f3f7ad9, supports the greeting.
+  # GRAC cache misses for W-074 and W-237 (rr-5607eb3d16ec2d1cd863 and
+  # rr-94d4212a0be822ba2c77) leave frequency unverified.
+  inventory: clean
+  # Only L2 carries workbook work. Order sequences time-of-day words, Count Syllables
+  # counts beats, and the workbook quiz extends listening to new courtesy items
+  # and shifts from locating stress to counting beats.
+  activities: [F-03]
+  evidence_fit: [F-01, F-02, F-05, F-06]
+  # Position 1 has no assigned Standard lines. ULP catalogue 206/317,
+  # search_resources rr-6924964370141f3f7ad9, supports oral formulas at the start of A1.
+  # T-025, search_text rr-0b59269ae1f7ae5c8f50, and Заболотний s0066,
+  # search_text rr-adb02f37f23b72a87cb7, support listening for stress and counting
+  # vowel beats. Formal syllable division stays at its later arc position.
+  standard_and_ulp: clean
+  # L1 uses historical and language examples for English orientation. Its
+  # alphabet recording is optional and its inventory has zero core words.
+  about_lesson_no_activities: clean
+  activities_taught_only: [F-04]
+  # The exercises ask learners to process Ukrainian recordings, forms or sounds.
+  activities_practise_language: clean
+  # Oho! p. 12, search_text rr-db5e07d71df553436a9e, models recognition
+  # by ear before production. L2's recordings and English glosses fit
+  # the opening ULP pattern. F-03 and F-04 address gaps in application.
+  ulp_style_benchmark: clean
+  no_filler_prose: [F-07]
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - {lesson: 1, step: s3, quote: "the Valuev Circular of July 20, 1863"}
+      - {lesson: 1, step: s3, quote: "banned public use of Ukrainian in state institutions, schools, and churches"}
+    dimension: fact
+    severity: BLOCKER
+    claim: >-
+      The plan fixes a disputed day and scope for the Valuev Circular. T-016
+      (search_text, Гісем s0187) says "20 липня 1863 р." and describes restrictions
+      on public use. The cached account "Валуєвський циркуляр" (query_wikipedia_cached)
+      says "30 липня (18 липня за старим стилем) 1863 року" and describes an order
+      to censorship committees restricting publication. Resolve the date and
+      legal scope against the circular before teaching those details.
+    source_conflict:
+      a: {receipt: "rr-441bf0ae7882b22ee040"}
+      b: {receipt: "rr-41555db55ccb25631206"}
+  - id: F-02
+    status: active
+    locations:
+      - {field: overview_en, quote: "over 7,000 St. Sophia Cathedral graffiti inscriptions"}
+      - {lesson: 1, step: s1, quote: "over 7,000 graffiti inscriptions"}
+      - {lesson: 1, step: s1, quote: "physical proof of widespread literacy nearly a millennium ago"}
+    dimension: fact
+    severity: BLOCKER
+    claim: >-
+      T-010 (search_text, 5-klas-istoriya-schupak-2022_s0190) counts graffiti across
+      the 11th to early 18th centuries and explicitly includes drawings in that
+      category ("є написи й малюнки"). The plan labels the whole count inscriptions
+      and treats it as proof of widespread literacy at the beginning of that range.
+      Give the combined count and date range and describe the writings as evidence
+      of literacy among people who used the cathedral.
+    evidence: {receipt: "rr-e521fe19c4ddbaaed8b0"}
+  - id: F-03
+    status: active
+    locations:
+      - {lesson: 2, step: s4, quote: "answer a quick check-in"}
+      - {lesson: 2, step: s4, quote: "a short reply (так or добре)"}
+      - {lesson: 2, step: s4, quote: "receive help or pass someone in a doorway"}
+    dimension: recap
+    severity: MAJOR
+    claim: >-
+      Two turns in the four-turn spoken recap lack the cues needed to judge
+      the learner's choices. The generic check-in leaves the learner guessing
+      whether to affirm something or say how they are. The courtesy scenarios
+      also omit a clear cue for a request or a response to thanks. Avramenko's
+      dialogue (search_text, 7-klas-ukrmova-avramenko-2024_s0010) places
+      "проходьте, будь ласка" in a specific exchange. Give short English cues for
+      what the other person says or does, show which taught response each cue
+      supports before the recap, and keep the learner's turns in Ukrainian.
+    evidence: {receipt: "rr-66ddf5124c860042f00b"}
+  - id: F-04
+    status: active
+    locations:
+      - {lesson: 2, activity: a4, quote: "on the left (left_role form, binding each left_record to its W- record)"}
+      - {lesson: 2, activity: a5, quote: "present the four taught Ukrainian parts of the day"}
+      - {lesson: 2, activity: a6, quote: "count the syllables (vowel beats) in six taught words"}
+    dimension: activities_taught_only
+    severity: MAJOR
+    claim: >-
+      The learner starts with no acquired letters. Lesson 1 supplies an optional
+      alphabet preview, and lesson 2 teaches the target words by ear. A4 and a5
+      specify printed Ukrainian choices without a playable model on each
+      choice. A6 calls for heard beats in the feedback without specifying
+      how the learner hears each prompt. Oho! p. 12 (search_text,
+      owned-oho-a1-workbook_f1_p0012_c0001) describes exercises that "help you
+      first recognize the form by ear". Plan a way to replay the existing
+      recordings at the point of response, as a3 and a7 already do, so these
+      tasks test the intended language skill with zero assumed decoding.
+    evidence: {receipt: "rr-db5e07d71df553436a9e"}
+  - id: F-05
+    status: active
+    locations:
+      - {field: overview_en, quote: "carries a thousand-year continuity from Kyivan Rus' and Old East Slavic"}
+      - {lesson: 1, step: s1, quote: "Trace its roughly thousand-year continuity from Kyivan Rus'"}
+    dimension: evidence_use
+    severity: MAJOR
+    claim: >-
+      The overview and s1 turn the evidence for linguistic continuity into an
+      unqualified line of descent from Old East Slavic. T-008 (search_text,
+      10-klas-ukrmova-karaman-2018_s0028) presents the possibility of a single
+      spoken language, regional dialects and a Church Slavonic written layer
+      as open questions ("На ці питання немає єдиної відповіді."). Ground the
+      continuity in the Ukrainian features Krymskyi identified in the Izbornyk
+      and distinguish those findings from the unresolved language situation.
+    evidence: {receipt: "rr-daa46abf7f27bfb29e2d"}
+  - id: F-06
+    status: active
+    locations:
+      - {lesson: 1, step: s3, quote: "printing original works and translations in the Russian Empire"}
+    dimension: evidence_use
+    severity: MAJOR
+    claim: >-
+      The plan presents the Ems Decree's publishing restriction as categorical.
+      T-017 (search_text, 9-klas-istorija-ukrajini-gisem-2017_s0193) explicitly
+      qualifies the list with "крім історичних" and specifies preserving the
+      original spelling for those historical works. Include that exception when
+      describing the publishing restriction.
+    evidence: {receipt: "rr-a9c60a6e067e7a5cefac"}
+  - id: F-07
+    status: active
+    locations:
+      - {lesson: 1, step: s1, quote: "Open directly with concrete language facts in warm ULP-style prose"}
+      - {lesson: 2, field: rationale, quote: "Replaces study-plan content with direct practice of real Ukrainian"}
+    dimension: no_filler_prose
+    severity: MAJOR
+    claim: >-
+      The first teaching step opens with generic narration directions and the
+      second lesson's rationale opens with revision history. The teaching point
+      and the reason for the present sequence belong in those openings. Rule 6
+      applies to plan prose. Oho! p. 11 (search_text,
+      owned-oho-a1-workbook_f1_p0011_c0001) describes "short and clear
+      explanations in English" tied to the language point. Start s1 with the
+      actual classification and use the rationale to explain why hearing the
+      recorded models comes before choosing or saying a form.
+    evidence: {receipt: "rr-db5e07d71df553436a9e"}
+  - id: F-08
+    status: active
+    locations:
+      - {lesson: 1, step: s4, quote: "зменшено-пестливі суфікси"}
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      T-021 (search_text, 11-klas-ukrajinska-mova-avramenko-2019_s0248) attests
+      "зменшено-пестливі суфікси". VESUM verify_words returns NOT FOUND for the
+      compound, and search_heritage returns no hits. The textbook attestation
+      stands. The marker-free analysis requested for this quoted term remains
+      unverified.
+    unsupported_by_source:
+      searches:
+        - {receipt: "rr-950a46b1e08035b0d71f", outcome: hits_but_no_support}
+        - {receipt: "rr-9ccedb2629de4d82e486", outcome: no_hits}
+        - {receipt: "rr-2f2d6e109b530f3216a1", outcome: hits_but_no_support}

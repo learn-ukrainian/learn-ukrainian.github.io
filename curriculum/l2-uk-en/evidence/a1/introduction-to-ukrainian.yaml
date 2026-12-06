@@ -1,5 +1,5 @@
 built_with:
-  mcp_commit: 1cb96756c8c51414b235201e181a0b16b7f6f6f6
+  mcp_commit: b62a53cab37b76b03699aa78783116ac96ce0f8b
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
   sources_db: f19b35c0d68f7aaf0a1cafdcc3a3b11bc6ff3bb18e10e35720a04dee9feecd13
@@ -177,9 +177,10 @@ texts:
     page: 17
     row_sha256: 6e5490f76368abcdf0e30f08c4165a5285512a568efa2fa1301ddbd8bc48fb38
     section_id: 50049
-  supports: The ethnos that created Rus'-Ukraine at the start of the 9th century used Old East Slavic (давньоруська мова)
-    and Church Slavonic; linguist Ahatanhel Krymskyi traced distinct Ukrainian phonetic, grammatical and lexical traits back
-    to the 11th century in the Izbornyk Sviatoslava (1073).
+  supports: The ethnos that created Rus'-Ukraine at the start of the 9th century used a language whose exact spoken structure
+    remains debated by scholars (single spoken language, regional dialects, and Church Slavonic written layer); according
+    to linguist Ahatanhel Krymskyi, the 1073 Izbornyk Sviatoslava already shows distinct Ukrainian phonetic, grammatical,
+    and lexical traits.
 - id: T-009
   quote: 'Це насамперед
 
@@ -233,8 +234,9 @@ texts:
     page: 190
     row_sha256: e841e714d77785ae8e1a047f9917d4f11c9cfdf73f11dd5a920b2e86ed8ec536
     section_id: 25011
-  supports: Over 7,000 graffiti inscriptions (графіті) from the 11th to early 18th centuries on the walls of St. Sophia Cathedral
-    in Kyiv, left by clergy and visitors, testify to high literacy in Rus'-Ukraine nearly a millennium ago.
+  supports: Over 7,000 graffiti (inscriptions and drawings, написи й малюнки) from the 11th to early 18th centuries on the
+    walls of St. Sophia Cathedral in Kyiv, left by clergy and visitors, provide written evidence of literacy among people
+    who used the cathedral.
 - id: T-011
   quote: 'Проте вона не витіснила давньоруську писемну мову з
 
@@ -294,9 +296,10 @@ texts:
     row_sha256: f4818660089bead2454f9f287a08edb29f4d2ce9c50025d5e90e305a5b9d05b8
     section_id: 52532
   supports: Written tradition before Kotliarevskyi spanned centuries—Old East Slavic (давньоруська писемна мова) in Kyivan
-    Rus' law, administration, letters and literature (Nestor's Povist mynulykh lit, Metropolitan Ilarion, Slovo o polku Ihorevim),
-    14th-15th c. Old Ukrainian (староукраїнська мова) in chronicles and administration of the Grand Duchy of Lithuania, and
-    16th-17th c. polemical writing (Herasym and Meletii Smotrytskyi, Ivan Vyshenskyi).
+    Rus' law, administration, official and private letters, and literature (Nestor's Povist mynulykh lit, Metropolitan Ilarion,
+    Slovo o polku Ihorevim); 14th–17th c. Old Ukrainian (староукраїнська мова) in documents, chronicles, secular writing,
+    and Grand Duchy of Lithuania administration; landmark 16th–17th c. works include the polemical writings of Herasym and
+    Meletii Smotrytskyi and Ivan Vyshenskyi.
 - id: T-012
   quote: 'Пересопницьке Євангеліє — визначна рукописна пам’ятка
 
@@ -421,16 +424,10 @@ texts:
     printing, Catherine II's 1763 ban on Ukrainian instruction at the Kyiv-Mohyla Academy, the Valuev Circular (1863), the
     Ems Decree (1876), and Soviet decrees converting Ukrainian schools to Russian.
 - id: T-016
-  quote: 'Петро Валуєв 20 липня 1863 р. видав таємний
+  quote: 'друкувати українською мовою
 
-    циркуляр, який забороняв пуб­ лічне вживання української мови в дер-
-
-    жавних установах, школах, церквах, друкувати українською мовою
-
-    ­ науково-популярну й релігійну ­ літературу, крім художніх творів, де
-
-    вона розглядалася як просте наріччя.'
-  sha256: b95971768ccfef70a02e25d65d62ea9c769389cde300a82b1da9a0a3381ffcf8
+    ­ науково-популярну й релігійну ­ літературу, крім художніх творів,'
+  sha256: 5626ef8f64d42964beaf8cd95c4798ea5dffcad4a4e4ccf82f4eb0044f9c3500
   source:
     author: gisem
     chunk_id: 9-klas-istorija-ukrajini-gisem-2017_s0187
@@ -440,8 +437,7 @@ texts:
     page: 146
     row_sha256: a8b80d72daf4773bf07c2072775cfb4a8a9cb1c84770fa3639da37b937f034d3
     section_id: 49282
-  supports: The Valuev Circular (July 20, 1863) banned public use of Ukrainian in state institutions, schools and churches,
-    and banned printing scholarly, popular and religious books in Ukrainian.
+  supports: The 1863 Valuev Circular banned printing popular-science and religious literature in Ukrainian, excluding belles-lettres.
 - id: T-017
   quote: '18 (30) травня
 
@@ -467,7 +463,8 @@ texts:
     row_sha256: f25c276100196e06a07de00fde47014fd9c977e7afa730c0c46598ee03e48566
     section_id: 49285
   supports: The Ems Decree (May 18/30, 1876) banned importing Ukrainian books, printing original Ukrainian works and translations
-    in the Russian Empire, theatre plays, and lyrics for sheet music.
+    in the Russian Empire (except historical monuments preserving their original spelling), theatre plays, and lyrics for
+    sheet music.
 - id: T-018
   quote: '2 вересня 1868 р. австрійський уряд дозволив відкрити товариство
 
@@ -492,8 +489,8 @@ texts:
     page: 184
     row_sha256: 97a1f63acc6e3fa66994c6e91633178810eed679d89a86d9d98ca8645d6e7eec
     section_id: 49304
-  supports: Survival and civic resilience—in Western Ukraine (Lviv, 1868), the Prosvita society operated legally to advance
-    Ukrainian education and culture while Ukrainian publishing faced imperial bans in the East.
+  supports: In Lviv (December 1868), the Prosvita society opened with Austrian government permission as a legal scholarly
+    and educational organisation with a clear structure, resembling the hromady.
 - id: T-019
   quote: 'Державною мовою в Україні є українська
 
@@ -589,8 +586,8 @@ texts:
     page: 18
     row_sha256: 66db952e8f83211a6b779a97ab9232827261bf79129930df776789b9544bb67e
     section_id: 47221
-  supports: Lexical richness (лексичне багатство)—Ukrainian's rich vocabulary of synonyms, historical, regional and poetic
-    words allows clear, nuanced expression.
+  supports: Lexical richness (лексичне багатство)—Ukrainian's large vocabulary of synonyms, archaisms, historicisms, neologisms,
+    and dialectisms allows clear, nuanced expression.
 - id: T-023
   quote: 'Критерій краси й багатства мови 1 милозвучність
 
@@ -667,7 +664,7 @@ videos:
 - channel: Speak Ukrainian
   checked:
     content_type: text/html
-    date: '2026-12-05'
+    date: '2026-12-06'
     final_url: https://www.youtube.com/watch?v=Gt7O4FLGxjI
     http_status: 200
   id: V-001
@@ -677,7 +674,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-05'
+    date: '2026-12-06'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_pryvit.mp3
     http_status: 200
   id: V-002
@@ -692,7 +689,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-05'
+    date: '2026-12-06'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_dobroho_ranku.mp3
     http_status: 200
   id: V-003
@@ -707,7 +704,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-05'
+    date: '2026-12-06'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_dobryi_den.mp3
     http_status: 200
   id: V-004
@@ -722,7 +719,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-05'
+    date: '2026-12-06'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/4_dobryi_vechir.mp3
     http_status: 200
   id: V-005
@@ -737,7 +734,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-05'
+    date: '2026-12-06'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_do_pobachennia.mp3
     http_status: 200
   id: V-006
@@ -752,7 +749,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-05'
+    date: '2026-12-06'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/9_diakuiu.mp3
     http_status: 200
   id: V-007
@@ -767,7 +764,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-05'
+    date: '2026-12-06'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/8_bud_laska.mp3
     http_status: 200
   id: V-008
@@ -782,7 +779,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-05'
+    date: '2026-12-06'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/7_vybachte.mp3
     http_status: 200
   id: V-009
@@ -797,7 +794,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-05'
+    date: '2026-12-06'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2019/09/2.-buvaj.mp3
     http_status: 200
   id: V-010
@@ -812,7 +809,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-05'
+    date: '2026-12-06'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/90_ranok.mp3
     http_status: 200
   id: V-011
@@ -826,7 +823,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-05'
+    date: '2026-12-06'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/88_den.mp3
     http_status: 200
   id: V-012
@@ -840,7 +837,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-05'
+    date: '2026-12-06'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/91_vechir.mp3
     http_status: 200
   id: V-013
@@ -854,7 +851,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-05'
+    date: '2026-12-06'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/89_nich.mp3
     http_status: 200
   id: V-014
@@ -868,7 +865,7 @@ videos:
 - channel: Ukrainian Lessons
   checked:
     content_type: audio/mpeg
-    date: '2026-12-05'
+    date: '2026-12-06'
     final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/5_tak.mp3
     http_status: 200
   id: V-015
@@ -882,7 +879,7 @@ videos:
 - channel: Shtooka Project, via Wikimedia Commons
   checked:
     content_type: application/ogg
-    date: '2026-12-05'
+    date: '2026-12-06'
     final_url: https://upload.wikimedia.org/wikipedia/commons/2/26/Uk-%D0%B4%D0%BE%D0%B1%D1%80%D0%B5.ogg
     http_status: 200
   id: V-016

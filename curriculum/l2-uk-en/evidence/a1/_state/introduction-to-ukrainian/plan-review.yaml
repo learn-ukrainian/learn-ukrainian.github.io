@@ -1,8 +1,8 @@
 access: full
-attempt_id: a1-18-m1-c1-01
+attempt_id: a1-20-m1-c1-01
 harness: codex
-manifest_sha256: e26483316d53d27b877e57d9d9652c972e8c03d527211c44842b4529ce148a43
+manifest_sha256: 98cb7367193f489062cf892e3aaaa876ac6e62ec73b6da37741e36070af87544
 reviewer_family: openai
 reviewer_model: gpt-6.2-sol
-validated_at: '2026-12-05T19:32:34+00:00'
-verdict: APPROVE
+validated_at: '2026-12-06T08:08:07+00:00'
+verdict: REVISE

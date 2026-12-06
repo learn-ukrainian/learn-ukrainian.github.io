@@ -64,7 +64,7 @@ texts:
   span:
     first_words: Унаслідок міграційної взаємодії
     last_words: риси української мови.
-  supports: The ethnos that created Rus'-Ukraine at the start of the 9th century used Old East Slavic (давньоруська мова) and Church Slavonic; linguist Ahatanhel Krymskyi traced distinct Ukrainian phonetic, grammatical and lexical traits back to the 11th century in the Izbornyk Sviatoslava (1073).
+  supports: The ethnos that created Rus'-Ukraine at the start of the 9th century used a language whose exact spoken structure remains debated by scholars (single spoken language, regional dialects, and Church Slavonic written layer); according to linguist Ahatanhel Krymskyi, the 1073 Izbornyk Sviatoslava already shows distinct Ukrainian phonetic, grammatical, and lexical traits.
 - id: T-009
   source:
     table: textbooks
@@ -80,7 +80,7 @@ texts:
   span:
     first_words: На стінах Софійського собору
     last_words: в Русі-Україні.
-  supports: Over 7,000 graffiti inscriptions (графіті) from the 11th to early 18th centuries on the walls of St. Sophia Cathedral in Kyiv, left by clergy and visitors, testify to high literacy in Rus'-Ukraine nearly a millennium ago.
+  supports: Over 7,000 graffiti (inscriptions and drawings, написи й малюнки) from the 11th to early 18th centuries on the walls of St. Sophia Cathedral in Kyiv, left by clergy and visitors, provide written evidence of literacy among people who used the cathedral.
 - id: T-011
   source:
     table: textbooks
@@ -88,7 +88,7 @@ texts:
   span:
     first_words: Проте вона не витіснила
     last_words: Смотрицький, Іван Вишенський
-  supports: Written tradition before Kotliarevskyi spanned centuries—Old East Slavic (давньоруська писемна мова) in Kyivan Rus' law, administration, letters and literature (Nestor's Povist mynulykh lit, Metropolitan Ilarion, Slovo o polku Ihorevim), 14th-15th c. Old Ukrainian (староукраїнська мова) in chronicles and administration of the Grand Duchy of Lithuania, and 16th-17th c. polemical writing (Herasym and Meletii Smotrytskyi, Ivan Vyshenskyi).
+  supports: Written tradition before Kotliarevskyi spanned centuries—Old East Slavic (давньоруська писемна мова) in Kyivan Rus' law, administration, official and private letters, and literature (Nestor's Povist mynulykh lit, Metropolitan Ilarion, Slovo o polku Ihorevim); 14th–17th c. Old Ukrainian (староукраїнська мова) in documents, chronicles, secular writing, and Grand Duchy of Lithuania administration; landmark 16th–17th c. works include the polemical writings of Herasym and Meletii Smotrytskyi and Ivan Vyshenskyi.
 - id: T-012
   source:
     table: textbooks
@@ -126,9 +126,9 @@ texts:
     table: textbooks
     chunk_id: 9-klas-istorija-ukrajini-gisem-2017_s0187
   span:
-    first_words: Петро Валуєв 20 липня
-    last_words: просте наріччя.
-  supports: The Valuev Circular (July 20, 1863) banned public use of Ukrainian in state institutions, schools and churches, and banned printing scholarly, popular and religious books in Ukrainian.
+    first_words: друкувати українською мовою
+    last_words: крім художніх творів,
+  supports: The 1863 Valuev Circular banned printing popular-science and religious literature in Ukrainian, excluding belles-lettres.
 - id: T-017
   source:
     table: textbooks
@@ -136,7 +136,7 @@ texts:
   span:
     first_words: 18 (30) травня
     last_words: правопису оригіналу.
-  supports: The Ems Decree (May 18/30, 1876) banned importing Ukrainian books, printing original Ukrainian works and translations in the Russian Empire, theatre plays, and lyrics for sheet music.
+  supports: The Ems Decree (May 18/30, 1876) banned importing Ukrainian books, printing original Ukrainian works and translations in the Russian Empire (except historical monuments preserving their original spelling), theatre plays, and lyrics for sheet music.
 - id: T-018
   source:
     table: textbooks
@@ -144,7 +144,7 @@ texts:
   span:
     first_words: 2 вересня 1868 р.
     last_words: мала чітку структуру.
-  supports: Survival and civic resilience—in Western Ukraine (Lviv, 1868), the Prosvita society operated legally to advance Ukrainian education and culture while Ukrainian publishing faced imperial bans in the East.
+  supports: In Lviv (December 1868), the Prosvita society opened with Austrian government permission as a legal scholarly and educational organisation with a clear structure, resembling the hromady.
 - id: T-019
   source:
     table: textbooks
@@ -176,7 +176,7 @@ texts:
   span:
     first_words: Лексичний склад української мови
     last_words: багатство української мови.
-  supports: Lexical richness (лексичне багатство)—Ukrainian's rich vocabulary of synonyms, historical, regional and poetic words allows clear, nuanced expression.
+  supports: Lexical richness (лексичне багатство)—Ukrainian's large vocabulary of synonyms, archaisms, historicisms, neologisms, and dialectisms allows clear, nuanced expression.
 - id: T-023
   source:
     table: textbooks
