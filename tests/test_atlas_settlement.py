@@ -55,6 +55,7 @@ class FakeGitHub:
         self.statuses: dict[int, list[dict[str, Any]]] = {}
         self.jobs: dict[tuple[str, int, int], list[dict[str, Any]]] = {}
         self.contents: dict[tuple[str, str, str], bytes] = {}
+        self.compare_status: dict[tuple[str, str, str], str] = {}
         self.calls: list[tuple[str, str]] = []
         self._next_id = 1000
         self.clock = 0.0
@@ -151,6 +152,9 @@ class FakeGitHub:
             if jobs is None:
                 return 404, {}, b"{}"
             return 200, {}, json.dumps({"total_count": len(jobs), "jobs": jobs}).encode()
+        if m := re.fullmatch(r"compare/([0-9a-f]{40})\.\.\.(.+)", rest):
+            found = self.compare_status.get((repo, m.group(1), urllib.parse.unquote(m.group(2))))
+            return (200, {}, json.dumps({"status": found}).encode()) if found else (404, {}, b"{}")
         if m := re.fullmatch(r"contents/(.+)", rest):
             raw = self.contents.get((repo, urllib.parse.unquote(m.group(1)), query.get("ref", "")))
             if raw is None:
@@ -718,3 +722,79 @@ def test_long_settlement_history_neither_fails_nor_hides_s() -> None:
     assert state.s is not None and state.s.id == s_pages and not state.settled
     settled_reads = [path for method, path in gh.calls if method == "GET" and path.endswith("/deployments")]
     assert len(settled_reads) <= 4, settled_reads
+
+
+def _site(pin: dict[str, Any], *, deploy: dict[str, Any]) -> tuple[dict[str, Any], dict[str, bytes]]:
+    shard, deck = b"\x1f\x8bshard", b"\x1f\x8bdeck"
+    manifest = {
+        "entries": {"shards": {"00": {"url": "entries/00.json.gz", "sha256": st.sha256_hex(shard)}}},
+        "decks": {"levels": {"a1": {"parts": {"p1": {"url": "decks/a1.json.gz", "sha256": st.sha256_hex(deck)}}}}},
+    }
+    raw = json.dumps(manifest).encode()
+    pin = {**pin, "manifest_sha256": st.sha256_hex(raw)}
+    files = {
+        "deploy.json": json.dumps({**pin, **deploy}).encode(),
+        "current.json": json.dumps(
+            {"dataVersion": pin["data_version"], "manifestUrl": "versions/v1/manifest.json"}
+        ).encode(),
+        "versions/v1/manifest.json": raw,
+        "versions/v1/entries/00.json.gz": shard,
+        "versions/v1/decks/a1.json.gz": deck,
+    }
+    return pin, files
+
+
+def _fetcher(files: dict[str, bytes]) -> Any:
+    def fetch(url: str) -> tuple[int, bytes]:
+        path = urllib.parse.urlsplit(url).path.removeprefix("/atlas/")
+        return (200, files[path]) if path in files else (404, b"")
+
+    return fetch
+
+
+def test_live_check_refuses_stale_deploy_json_and_changed_files() -> None:
+    """Defect class (a): a live check that accepts a stale deploy.json or a served file whose sha256 differs."""
+    r = {"pin_commit": SHA_A, "run_id": 5, "run_attempt": 2}
+    pin, files = _site(_pin("v1"), deploy=r)
+    kwargs = {"base_url": "https://x/atlas", "pin": pin, "pin_commit": SHA_A, "run_id": 5, "fetch": _fetcher(files)}
+    assert st.live_check(run_attempt=2, **kwargs)["ok"]
+
+    ticks = iter(range(0, 100_000, 300))
+    stale = st.live_check(run_attempt=3, sleep=lambda _s: None, monotonic=lambda: next(ticks), **kwargs)
+    assert not stale["ok"] and stale["failures"][0].startswith("deploy.json")
+
+    files["versions/v1/decks/a1.json.gz"] = b"changed"
+    changed = st.live_check(run_attempt=2, **kwargs)
+    assert not changed["ok"] and changed["failures"] == ["versions/v1/decks/a1.json.gz: sha256 mismatch"]
+
+
+def test_pin_with_unreachable_or_foreign_source_is_refused(tmp_path: Any) -> None:
+    """Defect class (b): a pin whose source_sha is unreachable from the source main, or names another repo, is accepted."""
+    gh = FakeGitHub()
+    pin = _pin("v1")
+    gh.compare_status[(MAIN, pin["source_sha"], "main")] = "diverged"
+    assert not st.source_reachable(gh.api(), MAIN, pin["source_sha"], "main")
+    gh.compare_status[(MAIN, pin["source_sha"], "main")] = "ahead"
+    assert st.source_reachable(gh.api(), MAIN, pin["source_sha"], "main")
+
+    foreign = tmp_path / "pin.json"
+    foreign.write_text(json.dumps({**pin, "source_repo": "someone/else"}), encoding="utf-8")
+    assert st.main(["pin", "--file", str(foreign), "--source-repo", MAIN]) == 1
+
+
+@pytest.mark.parametrize(
+    ("mode", "held_minutes", "allowed"), [("local", 20, True), ("local", 5, False), ("remote", 60, False)]
+)
+def test_deploy_narrowing_recheck(mode: str, held_minutes: float, allowed: bool) -> None:
+    """Defect class (c): deploy's narrowing re-check passes after main left local or before the 15-minute hold."""
+    narrow = _pin("v0")
+    record = _record("main", mode=mode, pin=narrow, served=_served(mode if mode == "local" else "local", pin=narrow))
+    reasons = st.narrowing_reasons(
+        pin=narrow,
+        main_newest=record.deployment,
+        main_record=record,
+        main_settled=True,
+        main_local_since=T0,
+        now=T0 + dt.timedelta(minutes=held_minutes),
+    )
+    assert (not reasons) is allowed
