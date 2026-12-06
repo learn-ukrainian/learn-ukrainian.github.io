@@ -164,7 +164,7 @@ def fresh_activity_mdx(activity: Activity, mdx: str) -> str:
 
 def yaml_activity_mdx_parts(
     activities: list[Activity],
-    is_ukrainian_forced: bool = False,
+    is_ukrainian_forced: bool | None = False,
     inline_cross_ref_ids: set[str] | None = None,
     inline_cross_ref_positions: set[int] | None = None,
     inline_cross_ref_fingerprints: set[str] | None = None,
@@ -175,8 +175,7 @@ def yaml_activity_mdx_parts(
     """The workbook tab's parts in order: `(activity id, component JSX)` for a full activity,
     `(None, mdx)` for an inline cross-reference. `yaml_activities_to_jsx` joins them.
 
-    ``bilingual_pointers`` adds an English gloss to Ukrainian cross-references; only a page
-    with English chrome and Ukrainian activity chrome (A1) sets it."""
+    A1 uses bilingual cross-references and leaves the activity locale unset."""
     parser = ActivityParser()
     inline_ids = {
         str(activity_id).strip() for activity_id in (inline_cross_ref_ids or set()) if str(activity_id).strip()
@@ -194,7 +193,7 @@ def yaml_activity_mdx_parts(
             pointer = _inline_activity_cross_ref_to_mdx(
                 activity,
                 section_titles.get(activity_id, ""),
-                is_ukrainian_forced,
+                is_ukrainian_forced or bilingual_pointers,
                 english_gloss=bilingual_pointers,
             )
             # Repeated references add no learner context. Distinct sections

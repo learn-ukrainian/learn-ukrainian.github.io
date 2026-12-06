@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { isA1ActivityPage } from '../lib/i18n/useChromeLocale';
 import styles from './Activities.module.css';
 
 interface ActivityHelpProps {
@@ -169,7 +170,7 @@ export default function ActivityHelp({ activityType, isUkrainian }: ActivityHelp
       <button
         className={styles.helpButton}
         onClick={() => setIsOpen(!isOpen)}
-        aria-label="Activity help"
+        aria-label={isA1ActivityPage() ? btnTitle : 'Activity help'}
         title={btnTitle}
       >
         ?

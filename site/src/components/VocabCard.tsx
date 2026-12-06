@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useBakedActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
 import directStyles from './Direct.module.css';
 
 interface VocabEntry {
@@ -165,8 +166,9 @@ function SingleVocabCard({
 export default function VocabCard({
   words,
   title,
-  isUkrainian = true,
+  isUkrainian: bakedIsUkrainian,
 }: VocabCardProps) {
+  const isUkrainian = useBakedActivityIsUkrainian(bakedIsUkrainian, true);
   if (!words || words.length === 0) return null;
 
   const headerLabel =

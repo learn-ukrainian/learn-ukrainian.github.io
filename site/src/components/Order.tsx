@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { useBakedActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
 import styles from './Activities.module.css';
 import ActivityHelp from './ActivityHelp';
 import { shuffleNotCorrect } from './utils';
@@ -33,7 +34,8 @@ interface OrderProps {
   isUkrainian?: boolean;
 }
 
-export default function Order({ items, correct_order, explanation, instruction, isUkrainian }: OrderProps) {
+export default function Order({ items, correct_order, explanation, instruction, isUkrainian: bakedIsUkrainian }: OrderProps) {
+  const isUkrainian = useBakedActivityIsUkrainian(bakedIsUkrainian);
   const correctSequence = useMemo(() => correct_order.map(i => items[i]), [items, correct_order]);
 
   const shuffled = useMemo(() => {

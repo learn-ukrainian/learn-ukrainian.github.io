@@ -2090,7 +2090,13 @@ class ActivityParser:
                 mdx_parts.append(mdx)
         return "\n\n".join(mdx_parts)
 
-    def _activity_to_mdx(self, activity: Activity, is_ukrainian_forced: bool = False) -> str:
+    def _activity_locale_prop(self, is_ukrainian_forced: bool | None) -> str:
+        """Emit an explicit bake, or let the A1 page use the interface locale."""
+        if is_ukrainian_forced is None:
+            return ""
+        return " isUkrainian={true}" if is_ukrainian_forced else " isUkrainian={false}"
+
+    def _activity_to_mdx(self, activity: Activity, is_ukrainian_forced: bool | None = False) -> str:
         if isinstance(activity, QuizActivity):
             return self._quiz_to_mdx(activity, is_ukrainian_forced)
         if isinstance(activity, SelectActivity):
@@ -2258,7 +2264,7 @@ class ActivityParser:
             return self._pick_syllables_to_mdx(activity)
         return ""
 
-    def _quiz_to_mdx(self, activity: QuizActivity, is_ukrainian_forced: bool = False) -> str:
+    def _quiz_to_mdx(self, activity: QuizActivity, is_ukrainian_forced: bool | None = False) -> str:
         heading = activity.title or "Quiz"
         items = [
             {
@@ -2270,9 +2276,9 @@ class ActivityParser:
             }
             for i in activity.items
         ]
-        return f"{self._anchor_prefix(activity.anchor_id)}### {self._escape_jsx(heading)}\n\n<Quiz client:only='react' questions={{JSON.parse(`{self._dump_safe_json(items)}`)}}{self._instruction_prop(activity.instruction)} isUkrainian={{{'true' if is_ukrainian_forced else 'false'}}} />"
+        return f"{self._anchor_prefix(activity.anchor_id)}### {self._escape_jsx(heading)}\n\n<Quiz client:only='react' questions={{JSON.parse(`{self._dump_safe_json(items)}`)}}{self._instruction_prop(activity.instruction)}{self._activity_locale_prop(is_ukrainian_forced)} />"
 
-    def _select_to_mdx(self, activity: SelectActivity, is_ukrainian_forced: bool = False) -> str:
+    def _select_to_mdx(self, activity: SelectActivity, is_ukrainian_forced: bool | None = False) -> str:
         heading = activity.title or "Select"
         items = [
             {
@@ -2282,9 +2288,9 @@ class ActivityParser:
             }
             for i in activity.items
         ]
-        return f"### {self._escape_jsx(heading)}\n\n<Select client:only='react' questions={{JSON.parse(`{self._dump_safe_json(items)}`)}}{self._instruction_prop(activity.instruction)} isUkrainian={{{'true' if is_ukrainian_forced else 'false'}}} />"
+        return f"### {self._escape_jsx(heading)}\n\n<Select client:only='react' questions={{JSON.parse(`{self._dump_safe_json(items)}`)}}{self._instruction_prop(activity.instruction)}{self._activity_locale_prop(is_ukrainian_forced)} />"
 
-    def _true_false_to_mdx(self, activity: TrueFalseActivity, is_ukrainian_forced: bool = False) -> str:
+    def _true_false_to_mdx(self, activity: TrueFalseActivity, is_ukrainian_forced: bool | None = False) -> str:
         heading = activity.title or "True or False"
         items = [
             {
@@ -2295,9 +2301,9 @@ class ActivityParser:
             }
             for i in activity.items
         ]
-        return f"### {self._escape_jsx(heading)}\n\n<TrueFalse client:only='react' items={{JSON.parse(`{self._dump_safe_json(items)}`)}}{self._instruction_prop(activity.instruction)} isUkrainian={{{'true' if is_ukrainian_forced else 'false'}}} />"
+        return f"### {self._escape_jsx(heading)}\n\n<TrueFalse client:only='react' items={{JSON.parse(`{self._dump_safe_json(items)}`)}}{self._instruction_prop(activity.instruction)}{self._activity_locale_prop(is_ukrainian_forced)} />"
 
-    def _fill_in_to_mdx(self, activity: FillInActivity, is_ukrainian_forced: bool = False) -> str:
+    def _fill_in_to_mdx(self, activity: FillInActivity, is_ukrainian_forced: bool | None = False) -> str:
         heading = activity.title or "Fill In"
         items = [
             {
@@ -2310,9 +2316,9 @@ class ActivityParser:
             }
             for i in activity.items
         ]
-        return f"### {self._escape_jsx(heading)}\n\n<FillIn client:only='react' items={{JSON.parse(`{self._dump_safe_json(items)}`)}}{self._instruction_prop(activity.instruction)} isUkrainian={{{'true' if is_ukrainian_forced else 'false'}}} />"
+        return f"### {self._escape_jsx(heading)}\n\n<FillIn client:only='react' items={{JSON.parse(`{self._dump_safe_json(items)}`)}}{self._instruction_prop(activity.instruction)}{self._activity_locale_prop(is_ukrainian_forced)} />"
 
-    def _cloze_to_mdx(self, activity: ClozeActivity, is_ukrainian_forced: bool = False) -> str:
+    def _cloze_to_mdx(self, activity: ClozeActivity, is_ukrainian_forced: bool | None = False) -> str:
         passage = activity.passage
         # Transform {content} placeholders to [___:N] markers if blanks are provided
         if activity.blanks:
@@ -2335,9 +2341,9 @@ class ActivityParser:
             {"index": i, "answer": str(b.answer), "options": [str(opt) for opt in b.options]}
             for i, b in enumerate(activity.blanks)
         ]
-        return f"### {self._escape_jsx(activity.title)}\n\n<Cloze client:only='react' passage={{{json.dumps(str(passage), ensure_ascii=False)}}} blanks={{JSON.parse(`{self._dump_safe_json(blanks)}`)}} isUkrainian={{{'true' if is_ukrainian_forced else 'false'}}} />"
+        return f"### {self._escape_jsx(activity.title)}\n\n<Cloze client:only='react' passage={{{json.dumps(str(passage), ensure_ascii=False)}}} blanks={{JSON.parse(`{self._dump_safe_json(blanks)}`)}}{self._activity_locale_prop(is_ukrainian_forced)} />"
 
-    def _match_up_to_mdx(self, activity: MatchUpActivity, is_ukrainian_forced: bool = False) -> str:
+    def _match_up_to_mdx(self, activity: MatchUpActivity, is_ukrainian_forced: bool | None = False) -> str:
         heading = activity.title or "Match Up"
         pairs = [
             {
@@ -2356,15 +2362,15 @@ class ActivityParser:
             for name in ("left_role", "right_role")
             if (value := getattr(activity, name)) is not None
         )
-        return f"### {self._escape_jsx(heading)}\n\n<MatchUp client:only='react' pairs={{JSON.parse(`{self._dump_safe_json(pairs)}`)}}{roles}{self._instruction_prop(activity.instruction)} isUkrainian={{{'true' if is_ukrainian_forced else 'false'}}} />"
+        return f"### {self._escape_jsx(heading)}\n\n<MatchUp client:only='react' pairs={{JSON.parse(`{self._dump_safe_json(pairs)}`)}}{roles}{self._instruction_prop(activity.instruction)}{self._activity_locale_prop(is_ukrainian_forced)} />"
 
-    def _group_sort_to_mdx(self, activity: GroupSortActivity, is_ukrainian_forced: bool = False) -> str:
+    def _group_sort_to_mdx(self, activity: GroupSortActivity, is_ukrainian_forced: bool | None = False) -> str:
         heading = activity.title or "Group Sort"
         groups = {g.name: g.items for g in activity.groups}
         values = {g.name: g.value for g in activity.groups if g.value is not None}
         grouping = f" grouping_feature={{{json.dumps(activity.grouping_feature)}}}" if activity.grouping_feature else ""
         value_prop = f" group_values={{JSON.parse(`{self._dump_safe_json(values)}`)}}" if values else ""
-        return f"### {self._escape_jsx(heading)}\n\n<GroupSort client:only='react' groups={{JSON.parse(`{self._dump_safe_json(groups)}`)}}{grouping}{value_prop}{self._instruction_prop(activity.instruction)} isUkrainian={{{'true' if is_ukrainian_forced else 'false'}}} />"
+        return f"### {self._escape_jsx(heading)}\n\n<GroupSort client:only='react' groups={{JSON.parse(`{self._dump_safe_json(groups)}`)}}{grouping}{value_prop}{self._instruction_prop(activity.instruction)}{self._activity_locale_prop(is_ukrainian_forced)} />"
 
     def _unjumble_to_mdx(self, activity: UnjumbleActivity) -> str:
         heading = activity.title or "Unjumble"
@@ -2378,7 +2384,7 @@ class ActivityParser:
             items.append(item)
         return f"### {self._escape_jsx(heading)}\n\n<Unjumble client:only='react' items={{JSON.parse(`{self._dump_safe_json(items)}`)}}{self._instruction_prop(activity.instruction)} />"
 
-    def _error_correction_to_mdx(self, activity: ErrorCorrectionActivity, is_ukrainian_forced: bool = False) -> str:
+    def _error_correction_to_mdx(self, activity: ErrorCorrectionActivity, is_ukrainian_forced: bool | None = False) -> str:
         items = []
         for i in activity.items:
             correct_form, options = error_correction_render_values(
@@ -2411,15 +2417,15 @@ class ActivityParser:
             if safe_anchor:
                 anchor = f'<span id="{safe_anchor}"></span>\n\n'
         items_json = self._dump_safe_json(items)
-        return f"{anchor}### {self._escape_jsx(activity.title)}\n\n<ErrorCorrection client:only='react'{instruction_prop} items={{JSON.parse(`{items_json}`)}} isUkrainian={{{'true' if is_ukrainian_forced else 'false'}}} />"
+        return f"{anchor}### {self._escape_jsx(activity.title)}\n\n<ErrorCorrection client:only='react'{instruction_prop} items={{JSON.parse(`{items_json}`)}}{self._activity_locale_prop(is_ukrainian_forced)} />"
 
-    def _mark_the_words_to_mdx(self, activity: MarkTheWordsActivity, is_ukrainian_forced: bool = False) -> str:
+    def _mark_the_words_to_mdx(self, activity: MarkTheWordsActivity, is_ukrainian_forced: bool | None = False) -> str:
         ans = self._dump_safe_json(
             [w for word in activity.answers for w in (str(word).split() if " " in str(word) else [str(word)])]
         )
-        return f'### {self._escape_jsx(activity.title)}\n\n<MarkTheWords client:only=\'react\' isUkrainian={{{"true" if is_ukrainian_forced else "false"}}}>\n  <MarkTheWordsActivity instruction="{self._escape_jsx(str(activity.instruction))}" text="{self._escape_jsx(str(activity.text))}" correctWords={{JSON.parse(`{ans}`)}} />\n</MarkTheWords>'
+        return f'### {self._escape_jsx(activity.title)}\n\n<MarkTheWords client:only=\'react\'{self._activity_locale_prop(is_ukrainian_forced)}>\n  <MarkTheWordsActivity instruction="{self._escape_jsx(str(activity.instruction))}" text="{self._escape_jsx(str(activity.text))}" correctWords={{JSON.parse(`{ans}`)}} />\n</MarkTheWords>'
 
-    def _translate_to_mdx(self, activity: TranslateActivity, is_ukrainian_forced: bool = False) -> str:
+    def _translate_to_mdx(self, activity: TranslateActivity, is_ukrainian_forced: bool | None = False) -> str:
         heading = activity.title or "Translate"
         items = []
         for item in activity.items:
@@ -2431,7 +2437,7 @@ class ActivityParser:
                 rendered_item["explanation"] = str(item.explanation)
             rendered_item.update(_choice_payload(item))
             items.append(rendered_item)
-        return f"### {self._escape_jsx(heading)}\n\n<Translate client:only='react' questions={{JSON.parse(`{self._dump_safe_json(items)}`)}}{self._instruction_prop(activity.instruction)} isUkrainian={{{'true' if is_ukrainian_forced else 'false'}}} />"
+        return f"### {self._escape_jsx(heading)}\n\n<Translate client:only='react' questions={{JSON.parse(`{self._dump_safe_json(items)}`)}}{self._instruction_prop(activity.instruction)}{self._activity_locale_prop(is_ukrainian_forced)} />"
 
     def _anagram_to_mdx(self, activity: AnagramActivity) -> str:
         heading = activity.title or "Anagram"
@@ -2446,7 +2452,7 @@ class ActivityParser:
         ]
         return f"### {self._escape_jsx(heading)}\n\n<Anagram client:only='react' items={{JSON.parse(`{self._dump_safe_json(items)}`)}}{self._instruction_prop(activity.instruction)} />"
 
-    def _essay_response_to_mdx(self, activity: EssayResponseActivity, is_ukrainian_forced: bool = False) -> str:
+    def _essay_response_to_mdx(self, activity: EssayResponseActivity, is_ukrainian_forced: bool | None = False) -> str:
         rubric_md = ""
         rows = []
         if activity.rubric:
@@ -2495,17 +2501,17 @@ class ActivityParser:
         # This puts "string" inside {}, resulting in prompt={"string"} which is valid JSX
         # So we don't need _dump_safe_json here, but we DO need to NOT escape quotes inside content
         # json.dumps does escaping correctly for a JS string literal.
-        return f"### {self._escape_jsx(activity.title)}\n\n<EssayResponse client:only='react' title=\"{self._escape_jsx(activity.title)}\" prompt={{{json.dumps(prompt, ensure_ascii=False)}}} modelAnswer={{{json.dumps(activity.model_answer, ensure_ascii=False)}}} rubric={{{json.dumps(rubric_md, ensure_ascii=False)}}} isUkrainian={{{'true' if is_ukrainian_forced else 'false'}}} />"
+        return f"### {self._escape_jsx(activity.title)}\n\n<EssayResponse client:only='react' title=\"{self._escape_jsx(activity.title)}\" prompt={{{json.dumps(prompt, ensure_ascii=False)}}} modelAnswer={{{json.dumps(activity.model_answer, ensure_ascii=False)}}} rubric={{{json.dumps(rubric_md, ensure_ascii=False)}}}{self._activity_locale_prop(is_ukrainian_forced)} />"
 
-    def _reading_to_mdx(self, activity: ReadingActivity, is_ukrainian_forced: bool = False) -> str:
+    def _reading_to_mdx(self, activity: ReadingActivity, is_ukrainian_forced: bool | None = False) -> str:
         tasks = self._dump_safe_json(activity.tasks)
         resource = self._dump_safe_json(activity.resource) if activity.resource else "{}"
         # Seminar mode uses text/source; legacy uses context/resource
         text_prop = f" text={{{json.dumps(activity.text, ensure_ascii=False)}}}" if activity.text else ""
         source_prop = f" source={{{json.dumps(activity.source, ensure_ascii=False)}}}" if activity.source else ""
-        return f'### {self._escape_jsx(activity.title)}\n\n<ReadingActivity client:only=\'react\' title="{self._escape_jsx(activity.title)}" context="{self._escape_jsx(activity.context)}"{text_prop}{source_prop} resource={{JSON.parse(`{resource}`)}} tasks={{JSON.parse(`{tasks}`)}} isUkrainian={{{"true" if is_ukrainian_forced else "false"}}} />'
+        return f'### {self._escape_jsx(activity.title)}\n\n<ReadingActivity client:only=\'react\' title="{self._escape_jsx(activity.title)}" context="{self._escape_jsx(activity.context)}"{text_prop}{source_prop} resource={{JSON.parse(`{resource}`)}} tasks={{JSON.parse(`{tasks}`)}}{self._activity_locale_prop(is_ukrainian_forced)} />'
 
-    def _critical_analysis_to_mdx(self, activity: CriticalAnalysisActivity, is_ukrainian_forced: bool = False) -> str:
+    def _critical_analysis_to_mdx(self, activity: CriticalAnalysisActivity, is_ukrainian_forced: bool | None = False) -> str:
         # Seminar mode uses targetText/questions/modelAnswers; legacy uses context/question/modelAnswer
         target_text_prop = (
             f" targetText={{{json.dumps(activity.target_text, ensure_ascii=False)}}}" if activity.target_text else ""
@@ -2518,9 +2524,9 @@ class ActivityParser:
             if activity.model_answers
             else ""
         )
-        return f"### {self._escape_jsx(activity.title)}\n\n<CriticalAnalysis client:only='react' title=\"{self._escape_jsx(activity.title)}\" context={{{json.dumps(activity.context, ensure_ascii=False)}}} question={{{json.dumps(activity.question, ensure_ascii=False)}}} modelAnswer={{{json.dumps(activity.model_answer, ensure_ascii=False)}}}{target_text_prop}{questions_prop}{model_answers_prop} isUkrainian={{{'true' if is_ukrainian_forced else 'false'}}} />"
+        return f"### {self._escape_jsx(activity.title)}\n\n<CriticalAnalysis client:only='react' title=\"{self._escape_jsx(activity.title)}\" context={{{json.dumps(activity.context, ensure_ascii=False)}}} question={{{json.dumps(activity.question, ensure_ascii=False)}}} modelAnswer={{{json.dumps(activity.model_answer, ensure_ascii=False)}}}{target_text_prop}{questions_prop}{model_answers_prop}{self._activity_locale_prop(is_ukrainian_forced)} />"
 
-    def _comparative_study_to_mdx(self, activity: ComparativeStudyActivity, is_ukrainian_forced: bool = False) -> str:
+    def _comparative_study_to_mdx(self, activity: ComparativeStudyActivity, is_ukrainian_forced: bool | None = False) -> str:
         # Seminar mode uses itemsToCompare/criteria/prompt; legacy uses sourceA/sourceB/task
         items_prop = (
             f" itemsToCompare={{JSON.parse(`{self._dump_safe_json(activity.items_to_compare)}`)}}"
@@ -2531,9 +2537,9 @@ class ActivityParser:
             f" criteria={{JSON.parse(`{self._dump_safe_json(activity.criteria)}`)}}" if activity.criteria else ""
         )
         prompt_prop = f" prompt={{{json.dumps(activity.prompt, ensure_ascii=False)}}}" if activity.prompt else ""
-        return f"### {self._escape_jsx(activity.title)}\n\n<ComparativeStudy client:only='react' title=\"{self._escape_jsx(activity.title)}\" content={{{json.dumps(activity.source_a, ensure_ascii=False)}}} task={{{json.dumps(activity.task, ensure_ascii=False)}}} modelAnswer={{{json.dumps(activity.model_answer, ensure_ascii=False)}}}{items_prop}{criteria_prop}{prompt_prop} isUkrainian={{{'true' if is_ukrainian_forced else 'false'}}} />"
+        return f"### {self._escape_jsx(activity.title)}\n\n<ComparativeStudy client:only='react' title=\"{self._escape_jsx(activity.title)}\" content={{{json.dumps(activity.source_a, ensure_ascii=False)}}} task={{{json.dumps(activity.task, ensure_ascii=False)}}} modelAnswer={{{json.dumps(activity.model_answer, ensure_ascii=False)}}}{items_prop}{criteria_prop}{prompt_prop}{self._activity_locale_prop(is_ukrainian_forced)} />"
 
-    def _ritual_sequencing_to_mdx(self, activity: RitualSequencingActivity, is_ukrainian_forced: bool = False) -> str:
+    def _ritual_sequencing_to_mdx(self, activity: RitualSequencingActivity, is_ukrainian_forced: bool | None = False) -> str:
         heading = activity.title or "Ritual Sequencing"
         instruction_prop = (
             f" instruction={{{json.dumps(activity.instruction, ensure_ascii=False)}}}" if activity.instruction else ""
@@ -2545,11 +2551,11 @@ class ActivityParser:
             f"### {self._escape_jsx(heading)}\n\n"
             f"<RitualSequencing client:only='react' title=\"{self._escape_jsx(heading)}\"{instruction_prop} "
             f"steps={{JSON.parse(`{self._dump_safe_json(activity.steps)}`)}} "
-            f"correctOrder={{JSON.parse(`{self._dump_safe_json(activity.correct_order)}`)}}{model_prop} "
-            f"isUkrainian={{{'true' if is_ukrainian_forced else 'false'}}} />"
+            f"correctOrder={{JSON.parse(`{self._dump_safe_json(activity.correct_order)}`)}}{model_prop}"
+            f"{self._activity_locale_prop(is_ukrainian_forced)} />"
         )
 
-    def _variant_comparison_to_mdx(self, activity: VariantComparisonActivity, is_ukrainian_forced: bool = False) -> str:
+    def _variant_comparison_to_mdx(self, activity: VariantComparisonActivity, is_ukrainian_forced: bool | None = False) -> str:
         heading = activity.title or "Variant Comparison"
         variants = [
             {"label": item.label, "text": item.text, "region": item.region, "source": item.source}
@@ -2566,11 +2572,11 @@ class ActivityParser:
             f"### {self._escape_jsx(heading)}\n\n"
             f"<VariantComparison client:only='react' title=\"{self._escape_jsx(heading)}\"{instruction_prop} "
             f"variants={{JSON.parse(`{self._dump_safe_json(variants)}`)}} "
-            f"features={{JSON.parse(`{self._dump_safe_json(activity.features)}`)}}{prompt_prop}{model_prop} "
-            f"isUkrainian={{{'true' if is_ukrainian_forced else 'false'}}} />"
+            f"features={{JSON.parse(`{self._dump_safe_json(activity.features)}`)}}{prompt_prop}{model_prop}"
+            f"{self._activity_locale_prop(is_ukrainian_forced)} />"
         )
 
-    def _motif_formula_to_mdx(self, activity: MotifFormulaActivity, is_ukrainian_forced: bool = False) -> str:
+    def _motif_formula_to_mdx(self, activity: MotifFormulaActivity, is_ukrainian_forced: bool | None = False) -> str:
         heading = activity.title or "Motif / Formula"
         formulas = [
             {"text": item.text, "label": item.label, "explanation": item.explanation} for item in activity.formulas
@@ -2586,11 +2592,11 @@ class ActivityParser:
             f"### {self._escape_jsx(heading)}\n\n"
             f"<MotifFormula client:only='react' title=\"{self._escape_jsx(heading)}\"{instruction_prop} "
             f"passage={{{json.dumps(activity.passage, ensure_ascii=False)}}} "
-            f"formulas={{JSON.parse(`{self._dump_safe_json(formulas)}`)}}{prompt_prop}{model_prop} "
-            f"isUkrainian={{{'true' if is_ukrainian_forced else 'false'}}} />"
+            f"formulas={{JSON.parse(`{self._dump_safe_json(formulas)}`)}}{prompt_prop}{model_prop}"
+            f"{self._activity_locale_prop(is_ukrainian_forced)} />"
         )
 
-    def _performance_to_mdx(self, activity: PerformanceActivity, is_ukrainian_forced: bool = False) -> str:
+    def _performance_to_mdx(self, activity: PerformanceActivity, is_ukrainian_forced: bool | None = False) -> str:
         heading = activity.title or "Performance"
         instruction_prop = (
             f" instruction={{{json.dumps(activity.instruction, ensure_ascii=False)}}}" if activity.instruction else ""
@@ -2609,14 +2615,14 @@ class ActivityParser:
             f"### {self._escape_jsx(heading)}\n\n"
             f"<PerformanceActivity client:only='react' title=\"{self._escape_jsx(heading)}\"{instruction_prop} "
             f"prompt={{{json.dumps(activity.prompt, ensure_ascii=False)}}}{fragment_prop}{self_check_prop}{record_prop}{model_prop} "
-            f"isUkrainian={{{'true' if is_ukrainian_forced else 'false'}}} />"
+            f"{self._activity_locale_prop(is_ukrainian_forced)} />"
         )
 
-    def _authorial_intent_to_mdx(self, activity: AuthorialIntentActivity, is_ukrainian_forced: bool = False) -> str:
+    def _authorial_intent_to_mdx(self, activity: AuthorialIntentActivity, is_ukrainian_forced: bool | None = False) -> str:
         questions = self._dump_safe_json(activity.questions)
-        return f"### {self._escape_jsx(activity.title)}\n\n<AuthorialIntent client:only='react' title=\"{self._escape_jsx(activity.title)}\" excerpt={{{json.dumps(activity.excerpt, ensure_ascii=False)}}} questions={{JSON.parse(`{questions}`)}} modelAnswer={{{json.dumps(activity.model_answer, ensure_ascii=False)}}} isUkrainian={{{'true' if is_ukrainian_forced else 'false'}}} />"
+        return f"### {self._escape_jsx(activity.title)}\n\n<AuthorialIntent client:only='react' title=\"{self._escape_jsx(activity.title)}\" excerpt={{{json.dumps(activity.excerpt, ensure_ascii=False)}}} questions={{JSON.parse(`{questions}`)}} modelAnswer={{{json.dumps(activity.model_answer, ensure_ascii=False)}}}{self._activity_locale_prop(is_ukrainian_forced)} />"
 
-    def _source_evaluation_to_mdx(self, activity: SourceEvaluationActivity, is_ukrainian_forced: bool = False) -> str:
+    def _source_evaluation_to_mdx(self, activity: SourceEvaluationActivity, is_ukrainian_forced: bool | None = False) -> str:
         """Convert source-evaluation activity to SourceEvaluation component (ISTORIO)."""
         # Build sourceMetadata object
         metadata_dict = {}
@@ -2647,9 +2653,9 @@ class ActivityParser:
             else ""
         )
 
-        return f"### {self._escape_jsx(activity.title)}\n\n<SourceEvaluation client:only='react' title=\"{self._escape_jsx(activity.title)}\"{instruction_prop} sourceText={{{json.dumps(activity.source_text, ensure_ascii=False)}}}{metadata_prop}{criteria_prop}{questions_prop} modelEvaluation={{{json.dumps(activity.model_evaluation, ensure_ascii=False)}}} isUkrainian={{{'true' if is_ukrainian_forced else 'false'}}} />"
+        return f"### {self._escape_jsx(activity.title)}\n\n<SourceEvaluation client:only='react' title=\"{self._escape_jsx(activity.title)}\"{instruction_prop} sourceText={{{json.dumps(activity.source_text, ensure_ascii=False)}}}{metadata_prop}{criteria_prop}{questions_prop} modelEvaluation={{{json.dumps(activity.model_evaluation, ensure_ascii=False)}}}{self._activity_locale_prop(is_ukrainian_forced)} />"
 
-    def _debate_to_mdx(self, activity: DebateActivity, is_ukrainian_forced: bool = False) -> str:
+    def _debate_to_mdx(self, activity: DebateActivity, is_ukrainian_forced: bool | None = False) -> str:
         """Convert debate activity to Debate component (ISTORIO)."""
         # Build positions array
         positions_data = []
@@ -2675,34 +2681,34 @@ class ActivityParser:
             else ""
         )
 
-        return f"### {self._escape_jsx(activity.title)}\n\n<Debate client:only='react' title=\"{self._escape_jsx(activity.title)}\"{instruction_prop} debateQuestion={{{json.dumps(activity.debate_question, ensure_ascii=False)}}}{context_prop} positions={{JSON.parse(`{self._dump_safe_json(positions_data)}`)}}{tasks_prop} modelAnalysis={{{json.dumps(activity.model_analysis, ensure_ascii=False)}}} isUkrainian={{{'true' if is_ukrainian_forced else 'false'}}} />"
+        return f"### {self._escape_jsx(activity.title)}\n\n<Debate client:only='react' title=\"{self._escape_jsx(activity.title)}\"{instruction_prop} debateQuestion={{{json.dumps(activity.debate_question, ensure_ascii=False)}}}{context_prop} positions={{JSON.parse(`{self._dump_safe_json(positions_data)}`)}}{tasks_prop} modelAnalysis={{{json.dumps(activity.model_analysis, ensure_ascii=False)}}}{self._activity_locale_prop(is_ukrainian_forced)} />"
 
-    def _etymology_trace_to_mdx(self, activity: EtymologyTraceActivity, is_ukrainian_forced: bool = False) -> str:
+    def _etymology_trace_to_mdx(self, activity: EtymologyTraceActivity, is_ukrainian_forced: bool | None = False) -> str:
         items = [{"word": str(i.word), "modern": str(i.modern), "evolution": str(i.evolution)} for i in activity.items]
-        return f"### {self._escape_jsx(activity.title)}\n\n<EtymologyTrace client:only='react' title=\"{self._escape_jsx(activity.title)}\" items={{JSON.parse(`{self._dump_safe_json(items)}`)}} isUkrainian={{{'true' if is_ukrainian_forced else 'false'}}} />"
+        return f"### {self._escape_jsx(activity.title)}\n\n<EtymologyTrace client:only='react' title=\"{self._escape_jsx(activity.title)}\" items={{JSON.parse(`{self._dump_safe_json(items)}`)}}{self._activity_locale_prop(is_ukrainian_forced)} />"
 
-    def _grammar_identify_to_mdx(self, activity: GrammarIdentifyActivity, is_ukrainian_forced: bool = False) -> str:
+    def _grammar_identify_to_mdx(self, activity: GrammarIdentifyActivity, is_ukrainian_forced: bool | None = False) -> str:
         items = [{"text": str(i.text), "form": str(i.form), "answer": str(i.answer)} for i in activity.items]
-        return f"### {self._escape_jsx(activity.title)}\n\n<GrammarIdentify client:only='react' title=\"{self._escape_jsx(activity.title)}\" items={{JSON.parse(`{self._dump_safe_json(items)}`)}} isUkrainian={{{'true' if is_ukrainian_forced else 'false'}}} />"
+        return f"### {self._escape_jsx(activity.title)}\n\n<GrammarIdentify client:only='react' title=\"{self._escape_jsx(activity.title)}\" items={{JSON.parse(`{self._dump_safe_json(items)}`)}}{self._activity_locale_prop(is_ukrainian_forced)} />"
 
-    def _transcription_to_mdx(self, activity: TranscriptionActivity, is_ukrainian_forced: bool = False) -> str:
+    def _transcription_to_mdx(self, activity: TranscriptionActivity, is_ukrainian_forced: bool | None = False) -> str:
         hints = self._dump_safe_json(activity.hints) if activity.hints else "[]"
         instruction_prop = (
             f" instruction={{{json.dumps(activity.instruction, ensure_ascii=False)}}}" if activity.instruction else ""
         )
-        return f"### {self._escape_jsx(activity.title)}\n\n<Transcription client:only='react' title=\"{self._escape_jsx(activity.title)}\"{instruction_prop} original={{{json.dumps(activity.original, ensure_ascii=False)}}} answer={{{json.dumps(activity.answer, ensure_ascii=False)}}} hints={{JSON.parse(`{hints}`)}} isUkrainian={{{'true' if is_ukrainian_forced else 'false'}}} />"
+        return f"### {self._escape_jsx(activity.title)}\n\n<Transcription client:only='react' title=\"{self._escape_jsx(activity.title)}\"{instruction_prop} original={{{json.dumps(activity.original, ensure_ascii=False)}}} answer={{{json.dumps(activity.answer, ensure_ascii=False)}}} hints={{JSON.parse(`{hints}`)}}{self._activity_locale_prop(is_ukrainian_forced)} />"
 
     def _paleography_analysis_to_mdx(
-        self, activity: PaleographyAnalysisActivity, is_ukrainian_forced: bool = False
+        self, activity: PaleographyAnalysisActivity, is_ukrainian_forced: bool | None = False
     ) -> str:
         hotspots = [{"x": h.x, "y": h.y, "label": h.label, "explanation": h.explanation} for h in activity.hotspots]
         options = self._dump_safe_json(activity.options) if activity.options else "[]"
         instruction_prop = (
             f" instruction={{{json.dumps(activity.instruction, ensure_ascii=False)}}}" if activity.instruction else ""
         )
-        return f"### {self._escape_jsx(activity.title)}\n\n<PaleographyAnalysis client:only='react' title=\"{self._escape_jsx(activity.title)}\"{instruction_prop} imageUrl={{{json.dumps(activity.image_url, ensure_ascii=False)}}} hotspots={{JSON.parse(`{self._dump_safe_json(hotspots)}`)}} options={{JSON.parse(`{options}`)}} isUkrainian={{{'true' if is_ukrainian_forced else 'false'}}} />"
+        return f"### {self._escape_jsx(activity.title)}\n\n<PaleographyAnalysis client:only='react' title=\"{self._escape_jsx(activity.title)}\"{instruction_prop} imageUrl={{{json.dumps(activity.image_url, ensure_ascii=False)}}} hotspots={{JSON.parse(`{self._dump_safe_json(hotspots)}`)}} options={{JSON.parse(`{options}`)}}{self._activity_locale_prop(is_ukrainian_forced)} />"
 
-    def _dialect_comparison_to_mdx(self, activity: DialectComparisonActivity, is_ukrainian_forced: bool = False) -> str:
+    def _dialect_comparison_to_mdx(self, activity: DialectComparisonActivity, is_ukrainian_forced: bool | None = False) -> str:
         features = [
             {"featureName": f.feature_name, "valueA": f.value_a, "valueB": f.value_b, "explanation": f.explanation}
             for f in activity.features
@@ -2712,10 +2718,10 @@ class ActivityParser:
         )
         label_a_prop = f" labelA={{{json.dumps(activity.label_a, ensure_ascii=False)}}}" if activity.label_a else ""
         label_b_prop = f" labelB={{{json.dumps(activity.label_b, ensure_ascii=False)}}}" if activity.label_b else ""
-        return f"### {self._escape_jsx(activity.title)}\n\n<DialectComparison client:only='react' title=\"{self._escape_jsx(activity.title)}\"{instruction_prop} textA={{{json.dumps(activity.text_a, ensure_ascii=False)}}} textB={{{json.dumps(activity.text_b, ensure_ascii=False)}}}{label_a_prop}{label_b_prop} features={{JSON.parse(`{self._dump_safe_json(features)}`)}} isUkrainian={{{'true' if is_ukrainian_forced else 'false'}}} />"
+        return f"### {self._escape_jsx(activity.title)}\n\n<DialectComparison client:only='react' title=\"{self._escape_jsx(activity.title)}\"{instruction_prop} textA={{{json.dumps(activity.text_a, ensure_ascii=False)}}} textB={{{json.dumps(activity.text_b, ensure_ascii=False)}}}{label_a_prop}{label_b_prop} features={{JSON.parse(`{self._dump_safe_json(features)}`)}}{self._activity_locale_prop(is_ukrainian_forced)} />"
 
     def _translation_critique_to_mdx(
-        self, activity: TranslationCritiqueActivity, is_ukrainian_forced: bool = False
+        self, activity: TranslationCritiqueActivity, is_ukrainian_forced: bool | None = False
     ) -> str:
         translations = [
             {"translator": t.translator, "text": t.text, "accuracyScore": t.accuracy_score, "notes": t.notes}
@@ -2725,7 +2731,7 @@ class ActivityParser:
         instruction_prop = (
             f" instruction={{{json.dumps(activity.instruction, ensure_ascii=False)}}}" if activity.instruction else ""
         )
-        return f"### {self._escape_jsx(activity.title)}\n\n<TranslationCritique client:only='react' title=\"{self._escape_jsx(activity.title)}\"{instruction_prop} original={{{json.dumps(activity.original, ensure_ascii=False)}}} translations={{JSON.parse(`{self._dump_safe_json(translations)}`)}} focusPoints={{JSON.parse(`{focus_points}`)}} isUkrainian={{{'true' if is_ukrainian_forced else 'false'}}} />"
+        return f"### {self._escape_jsx(activity.title)}\n\n<TranslationCritique client:only='react' title=\"{self._escape_jsx(activity.title)}\"{instruction_prop} original={{{json.dumps(activity.original, ensure_ascii=False)}}} translations={{JSON.parse(`{self._dump_safe_json(translations)}`)}} focusPoints={{JSON.parse(`{focus_points}`)}}{self._activity_locale_prop(is_ukrainian_forced)} />"
 
     # ------------------------------------------------------------------
     # Pre-literacy activity renderers
@@ -2785,22 +2791,22 @@ class ActivityParser:
         heading = activity.title or "Watch and Repeat"
         return f"### {self._escape_jsx(heading)}\n\n<WatchAndRepeat client:only='react' {props} />"
 
-    def _observe_to_mdx(self, activity: ObserveActivity, is_ukrainian_forced: bool = False) -> str:
+    def _observe_to_mdx(self, activity: ObserveActivity, is_ukrainian_forced: bool | None = False) -> str:
         heading = activity.title or activity.instruction or "Observe"
         props = (
             f"examples={{JSON.parse(`{self._dump_safe_json(activity.examples)}`)}} "
-            f"prompt={{{json.dumps(activity.prompt, ensure_ascii=False)}}} "
-            f"isUkrainian={{{'true' if is_ukrainian_forced else 'false'}}}"
+            f"prompt={{{json.dumps(activity.prompt, ensure_ascii=False)}}}"
+            f"{self._activity_locale_prop(is_ukrainian_forced)}"
         )
         props += self._instruction_prop(activity.instruction)
         return f"### {self._escape_jsx(heading)}\n\n<Observe client:only='react' {props} />"
 
-    def _order_to_mdx(self, activity: OrderActivity, is_ukrainian_forced: bool = False) -> str:
+    def _order_to_mdx(self, activity: OrderActivity, is_ukrainian_forced: bool | None = False) -> str:
         heading = activity.title or activity.instruction or "Order"
         instruction_prop = (
             f" instruction={{{json.dumps(activity.instruction, ensure_ascii=False)}}}" if activity.instruction else ""
         )
-        is_ukrainian = is_ukrainian_forced or activity.is_ukrainian
+        is_ukrainian = None if is_ukrainian_forced is None else is_ukrainian_forced or activity.is_ukrainian
         explanation_prop = (
             f" explanation={{{json.dumps(activity.explanation, ensure_ascii=False)}}}" if activity.explanation else ""
         )
@@ -2808,7 +2814,7 @@ class ActivityParser:
             f"### {self._escape_jsx(heading)}\n\n"
             f"<Order client:only='react' items={{JSON.parse(`{self._dump_safe_json(activity.items)}`)}} "
             f"correct_order={{JSON.parse(`{self._dump_safe_json(activity.correct_order)}`)}}"
-            f"{instruction_prop}{explanation_prop} isUkrainian={{{'true' if is_ukrainian else 'false'}}} />"
+            f"{instruction_prop}{explanation_prop}{self._activity_locale_prop(is_ukrainian)} />"
         )
 
     def _count_syllables_to_mdx(self, activity: CountSyllablesActivity) -> str:
@@ -2843,7 +2849,7 @@ class ActivityParser:
         return f"### {self._escape_jsx(heading)}\n\n<DivideWords client:only='react'{instruction_prop} items={{JSON.parse(`{self._dump_safe_json(items)}`)}} />"
 
     def _highlight_morphemes_to_mdx(
-        self, activity: HighlightMorphemesActivity, is_ukrainian_forced: bool = False
+        self, activity: HighlightMorphemesActivity, is_ukrainian_forced: bool | None = False
     ) -> str:
         heading = activity.title or activity.instruction or "Highlight Morphemes"
         morphemes = [{"word": item.word, "morpheme": item.morpheme, "type": item.type} for item in activity.morphemes]
@@ -2852,10 +2858,10 @@ class ActivityParser:
         )
         return (
             f"### {self._escape_jsx(heading)}\n\n"
-            f"<HighlightMorphemes client:only='react' isUkrainian={{{'true' if is_ukrainian_forced else 'false'}}}>\n"
+            f"<HighlightMorphemes client:only='react'{self._activity_locale_prop(is_ukrainian_forced)}>\n"
             f"  <HighlightMorphemesActivity{instruction_prop} text={{{json.dumps(activity.text, ensure_ascii=False)}}} "
-            f"morphemes={{JSON.parse(`{self._dump_safe_json(morphemes)}`)}} "
-            f"isUkrainian={{{'true' if is_ukrainian_forced else 'false'}}} />\n"
+            f"morphemes={{JSON.parse(`{self._dump_safe_json(morphemes)}`)}}"
+            f"{self._activity_locale_prop(is_ukrainian_forced)} />\n"
             f"</HighlightMorphemes>"
         )
 

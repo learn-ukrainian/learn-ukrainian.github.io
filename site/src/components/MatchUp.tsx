@@ -4,7 +4,8 @@
  */
 import type { ReactNode } from 'react';
 import KitMatchUp from '../../../packages/activity-kit/src/components/MatchUp';
-import { useActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
+import { isA1ActivityPage, useActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
+import ActivityHelp from './ActivityHelp';
 
 export interface MatchPair {
   /**
@@ -58,5 +59,8 @@ export interface MatchUpProps {
 /** Follow site chrome locale toggle; ignore bake-time isUkrainian={false}. */
 export default function MatchUp(props: MatchUpProps) {
   const isUkrainian = useActivityIsUkrainian(props.isUkrainian);
-  return <KitMatchUp {...props} isUkrainian={isUkrainian} />;
+  const localizedChrome = isA1ActivityPage()
+    ? { help: <ActivityHelp activityType="match-up" isUkrainian={isUkrainian} /> }
+    : undefined;
+  return <KitMatchUp {...props} isUkrainian={isUkrainian} localizedChrome={localizedChrome} />;
 }

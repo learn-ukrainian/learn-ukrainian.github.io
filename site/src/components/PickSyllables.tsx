@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useBakedActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
 import styles from './Activities.module.css';
 
 interface PickSyllablesProps {
@@ -42,6 +43,7 @@ export default function PickSyllables({
   category,
   explanation,
 }: PickSyllablesProps) {
+  const isUkrainian = useBakedActivityIsUkrainian(undefined, true);
   const [selected, setSelected] = useState<Set<number>>(new Set());
   const [showResult, setShowResult] = useState(false);
 
@@ -51,6 +53,8 @@ export default function PickSyllables({
   const isFullyCorrect =
     selected.size === correctSet.size &&
     [...selected].every(s => correctSet.has(s));
+  const correctLabel = isUkrainian ? '✅ Правильно!' : '✅ Correct!';
+  const answerLabel = isUkrainian ? `❌ Правильні ${category} склади:` : '❌ Correct syllables:';
 
   const toggleSelect = (idx: number) => {
     if (showResult) return;
@@ -72,7 +76,9 @@ export default function PickSyllables({
     <div className={styles.activityContainer} data-activity="pick-syllables">
       <div className={styles.activityHeader}>
         <span className={styles.activityIcon}>🔍</span>
-        <span className={styles.activityTitle}>Вибери {category} склади</span>
+        <span className={styles.activityTitle}>
+          {isUkrainian ? `Вибери ${category} склади` : `Pick Syllables (${category})`}
+        </span>
       </div>
 
       {instruction && (
@@ -147,8 +153,8 @@ export default function PickSyllables({
         >
           <p style={{ margin: 0, fontWeight: 600 }}>
             {isFullyCorrect
-              ? '✅ Правильно!'
-              : `❌ Правильні ${category} склади: ${correctIndices.map(i => syllables[i]).join(', ')}`}
+              ? correctLabel
+              : `${answerLabel} ${correctIndices.map(i => syllables[i]).join(', ')}`}
           </p>
           {explanation && (
             <p style={{ margin: '0.25rem 0 0', fontSize: '0.9rem' }} data-activity="pick-syllables-explanation">{explanation}</p>
@@ -162,11 +168,11 @@ export default function PickSyllables({
           onClick={() => setShowResult(true)}
           disabled={selected.size === 0}
         >
-          Перевірити
+          {isUkrainian ? 'Перевірити' : 'Check'}
         </button>
       ) : (
         <button className={styles.submitButton} onClick={reset}>
-          Ще раз
+          {isUkrainian ? 'Ще раз' : 'Try Again'}
         </button>
       )}
     </div>

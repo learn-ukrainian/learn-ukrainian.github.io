@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { useBakedActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
 import styles from './Activities.module.css';
 import ActivityHelp from './ActivityHelp';
 import { pickChipColor } from './chipColors';
@@ -258,7 +259,8 @@ interface AnagramProps {
   isUkrainian?: boolean;
 }
 
-export default function Anagram({ items, instruction, children, isUkrainian }: AnagramProps) {
+export default function Anagram({ items, instruction, children, isUkrainian: bakedIsUkrainian }: AnagramProps) {
+  const isUkrainian = useBakedActivityIsUkrainian(bakedIsUkrainian);
   const headerLabel = isUkrainian ? 'Переставте літери' : 'Unscramble the Letters';
 
   return (

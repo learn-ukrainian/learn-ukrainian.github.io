@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { isA1ActivityPage, useBakedActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
 import styles from './Activities.module.css';
 import ActivityHelp from './ActivityHelp';
 import { parseMarkdown } from './utils';
@@ -24,9 +25,15 @@ interface ObserveProps {
    * @ukrainianText false
    */
   children?: React.ReactNode;
+  revealLabel?: string;
 }
 
-export function ObserveActivity({ examples, prompt = "What pattern do you notice?", instruction }: ObserveProps) {
+export function ObserveActivity({
+  examples,
+  prompt = 'What pattern do you notice?',
+  instruction,
+  revealLabel = 'Show Pattern',
+}: ObserveProps) {
   const [revealed, setRevealed] = useState(false);
 
   return (
@@ -55,7 +62,7 @@ export function ObserveActivity({ examples, prompt = "What pattern do you notice
           className={styles.revealButton}
           onClick={() => setRevealed(true)}
         >
-          Show Pattern
+          {revealLabel}
         </button>
       )}
     </div>
@@ -90,7 +97,8 @@ interface ObserveBlockProps {
   isUkrainian?: boolean;
 }
 
-export default function Observe({ examples, prompt, instruction, children, isUkrainian }: ObserveBlockProps) {
+export default function Observe({ examples, prompt, instruction, children, isUkrainian: bakedIsUkrainian }: ObserveBlockProps) {
+  const isUkrainian = useBakedActivityIsUkrainian(bakedIsUkrainian);
   const headerLabel = isUkrainian ? 'Спостережіть' : 'Observe First';
 
   return (
@@ -102,7 +110,12 @@ export default function Observe({ examples, prompt, instruction, children, isUkr
       </div>
       <div className={styles.activityContent}>
         {examples ? (
-          <ObserveActivity examples={examples} instruction={instruction} prompt={prompt || (isUkrainian ? 'Який шаблон ви помітили?' : 'What pattern do you notice?')} />
+          <ObserveActivity
+            examples={examples}
+            instruction={instruction}
+            prompt={prompt || (isUkrainian ? 'Який шаблон ви помітили?' : 'What pattern do you notice?')}
+            revealLabel={isUkrainian && isA1ActivityPage() ? 'Показати закономірність' : undefined}
+          />
         ) : (
           <>
             {instruction && (

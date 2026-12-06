@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { isA1ActivityPage, useBakedActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
 import styles from './Activities.module.css';
 import { toGraphemes } from './graphemes';
 
@@ -47,6 +48,8 @@ interface DivideWordsProps {
  * Ukrainian textbook exercise pattern (МійКлас Grade 5).
  */
 export default function DivideWords({ instruction, items }: DivideWordsProps) {
+  const isUkrainian = useBakedActivityIsUkrainian(undefined, true);
+  const headerLabel = isUkrainian ? 'Поділи на склади' : 'Divide into Syllables';
   const [currentIndex, setCurrentIndex] = useState(0);
   const [splits, setSplits] = useState<Set<number>>(new Set());
   const [showResult, setShowResult] = useState(false);
@@ -114,13 +117,15 @@ export default function DivideWords({ instruction, items }: DivideWordsProps) {
       <div className={styles.activityContainer}>
         <div className={styles.activityHeader}>
           <span className={styles.activityIcon}>✂️</span>
-          <span className={styles.activityTitle}>Поділи на склади</span>
+          <span className={styles.activityTitle}>{headerLabel}</span>
         </div>
         <div style={{ textAlign: 'center', padding: '2rem' }}>
           <p style={{ fontSize: '1.5rem', fontWeight: 700 }}>
             {score}/{items.length}
           </p>
-          <p>{score === items.length ? 'Чудово! 🎉' : 'Спробуй ще раз!'}</p>
+          <p>{score === items.length
+            ? (isUkrainian ? 'Чудово! 🎉' : 'Great job! 🎉')
+            : (isUkrainian ? 'Спробуй ще раз!' : 'Try again!')}</p>
           <button
             className={styles.submitButton}
             onClick={() => {
@@ -131,7 +136,7 @@ export default function DivideWords({ instruction, items }: DivideWordsProps) {
               setCompleted(false);
             }}
           >
-            Ще раз
+            {isUkrainian ? 'Ще раз' : 'Try Again'}
           </button>
         </div>
       </div>
@@ -142,7 +147,7 @@ export default function DivideWords({ instruction, items }: DivideWordsProps) {
     <div className={styles.activityContainer} data-activity="divide-words">
       <div className={styles.activityHeader}>
         <span className={styles.activityIcon}>✂️</span>
-        <span className={styles.activityTitle}>Поділи на склади</span>
+        <span className={styles.activityTitle}>{headerLabel}</span>
       </div>
 
       {instruction && (
@@ -152,7 +157,9 @@ export default function DivideWords({ instruction, items }: DivideWordsProps) {
       )}
 
       <p style={{ margin: '0.5rem 0 1rem', fontSize: '0.875rem', color: 'var(--co-gray-600, #5F6368)' }}>
-        {currentIndex + 1} / {items.length} — Натисни між літерами, щоб розділити на склади
+        {currentIndex + 1} / {items.length} — {isUkrainian
+          ? 'Натисни між літерами, щоб розділити на склади'
+          : 'Click between letters to divide the word into syllables'}
       </p>
 
       <div
@@ -205,7 +212,7 @@ export default function DivideWords({ instruction, items }: DivideWordsProps) {
                   fontWeight: 700,
                   transition: 'all 0.15s',
                 }}
-                aria-label={`Split after ${letter}`}
+                aria-label={isUkrainian && isA1ActivityPage() ? `Поділити після «${letter}»` : `Split after ${letter}`}
               >
                 {splits.has(idx + 1) ? '-' : '·'}
               </button>
@@ -223,7 +230,9 @@ export default function DivideWords({ instruction, items }: DivideWordsProps) {
           textAlign: 'center',
         }}>
           <p style={{ margin: 0, fontWeight: 600 }}>
-            {isCorrect ? '✅ Правильно!' : `❌ Правильно: ${current.answer}`}
+            {isCorrect
+              ? (isUkrainian ? '✅ Правильно!' : '✅ Correct!')
+              : `❌ ${isUkrainian ? 'Правильно:' : 'Correct answer:'} ${current.answer}`}
           </p>
           {current.hint && (
             <p style={{ margin: '0.25rem 0 0', fontSize: '0.9rem' }}>{current.hint}</p>
@@ -239,11 +248,13 @@ export default function DivideWords({ instruction, items }: DivideWordsProps) {
           className={styles.submitButton}
           onClick={checkAnswer}
         >
-          Перевірити
+          {isUkrainian ? 'Перевірити' : 'Check'}
         </button>
       ) : (
         <button className={styles.submitButton} onClick={handleNext}>
-          {currentIndex + 1 < items.length ? 'Далі →' : 'Результат'}
+          {currentIndex + 1 < items.length
+            ? (isUkrainian ? 'Далі →' : 'Next →')
+            : (isUkrainian ? 'Результат' : 'Result')}
         </button>
       )}
     </div>

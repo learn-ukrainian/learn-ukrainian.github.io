@@ -6,6 +6,7 @@ import { pickChipColor } from './chipColors';
 import { stripStress } from './graphemes';
 import {
   chromeFacingBilingual,
+  isA1ActivityPage,
   useActivityIsUkrainian,
   useChromeLocale,
 } from '../lib/i18n/useChromeLocale';
@@ -157,6 +158,7 @@ export function FillInQuestion({
   const answerLabel = isUkrainian ? '✗ Правильна відповідь:' : '✗ The answer is:';
   const checkLabel = isUkrainian ? 'Перевірити' : 'Check Answer';
   const emptyAnswerLabel = isUkrainian ? '(нічого не вставляємо)' : '(nothing goes here)';
+  const emptyChoiceLabel = isUkrainian && isA1ActivityPage() ? 'Порожньо' : 'empty';
 
   if (mode === 'form-choice' || mode === 'orthography') {
     const modeParts = sentence.split(/_{3,}|\[blank\]/);
@@ -186,7 +188,7 @@ export function FillInQuestion({
                 className={styles.chip}
                 aria-pressed={selected === option.text}
                 onClick={() => handleSelect(option.text)}
-                aria-label={option.text === '' ? 'empty' : undefined}
+                aria-label={option.text === '' ? emptyChoiceLabel : undefined}
                 disabled={disabled || showResult}
               >
                 {option.text || BLANK_SLOT}
@@ -281,7 +283,7 @@ export function FillInQuestion({
               draggable
               onDragStart={(e) => handleDragStart(e, option.text)}
               onClick={() => handleSelect(option.text)}
-              aria-label={option.text === '' ? 'empty' : undefined}
+              aria-label={option.text === '' ? emptyChoiceLabel : undefined}
               disabled={disabled}
             >
               {option.text || BLANK_SLOT}

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { isA1ActivityPage, useBakedActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
 import styles from './Activities.module.css';
 import directStyles from './Direct.module.css';
 
@@ -67,8 +68,9 @@ export default function WatchAndRepeat({
   items,
   title,
   instruction,
-  isUkrainian = true,
+  isUkrainian: bakedIsUkrainian,
 }: WatchAndRepeatProps) {
+  const isUkrainian = useBakedActivityIsUkrainian(bakedIsUkrainian, true);
   const [currentIndex, setCurrentIndex] = useState(0);
   // Only load iframe after user clicks play — avoids YouTube bot detection
   const [playing, setPlaying] = useState(false);
@@ -84,6 +86,7 @@ export default function WatchAndRepeat({
   const repeatLabel = isUkrainian ? 'Повтори!' : 'Repeat!';
   const playLabel = isUkrainian ? '▶ Дивитись відео' : '▶ Play video';
   const headerLabel = title || (isUkrainian ? 'Дивись і повторюй' : 'Watch and Repeat');
+  const useUkrainianVideoLabels = isUkrainian && isA1ActivityPage();
 
   const goTo = (idx: number) => {
     setCurrentIndex(idx);
@@ -134,7 +137,7 @@ export default function WatchAndRepeat({
               <iframe
                 key={videoId}
                 src={`https://www.youtube.com/embed/${videoId}?rel=0&autoplay=1`}
-                title={item.letter || item.word || 'Video'}
+                title={item.letter || item.word || (useUkrainianVideoLabels ? 'Відео' : 'Video')}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
                 className={directStyles.warVideo}
@@ -149,7 +152,7 @@ export default function WatchAndRepeat({
             >
               <img
                 src={`https://img.youtube.com/vi/${videoId}/hqdefault.jpg`}
-                alt={item.letter || item.word || 'Video thumbnail'}
+                alt={item.letter || item.word || (useUkrainianVideoLabels ? 'Мініатюра відео' : 'Video thumbnail')}
                 className={directStyles.warThumbnail}
                 loading="lazy"
               />
@@ -158,7 +161,7 @@ export default function WatchAndRepeat({
           )
         ) : (
           <p style={{ color: 'var(--ifm-color-emphasis-500)' }}>
-            Video unavailable
+            {useUkrainianVideoLabels ? 'Відео недоступне' : 'Video unavailable'}
           </p>
         )}
 

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useBakedActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
 import styles from './Activities.module.css';
 
 interface CountSyllablesItem {
@@ -48,6 +49,8 @@ interface CountSyllablesProps {
  * Ukrainian textbook exercise pattern (МійКлас Grade 5).
  */
 export default function CountSyllables({ instruction, items, maxCount = 6 }: CountSyllablesProps) {
+  const isUkrainian = useBakedActivityIsUkrainian(undefined, true);
+  const headerLabel = isUkrainian ? 'Порахуй склади' : 'Count the Syllables';
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [showResult, setShowResult] = useState(false);
@@ -58,6 +61,9 @@ export default function CountSyllables({ instruction, items, maxCount = 6 }: Cou
 
   const current = items[currentIndex];
   const isCorrect = selected === current.correct;
+  const syllableLabel = isUkrainian
+    ? (current.correct === 1 ? 'склад' : current.correct < 5 ? 'склади' : 'складів')
+    : (current.correct === 1 ? 'syllable' : 'syllables');
 
   const handleSelect = (n: number) => {
     if (showResult) return;
@@ -81,13 +87,15 @@ export default function CountSyllables({ instruction, items, maxCount = 6 }: Cou
       <div className={styles.activityContainer}>
         <div className={styles.activityHeader}>
           <span className={styles.activityIcon}>🔢</span>
-          <span className={styles.activityTitle}>Порахуй склади</span>
+          <span className={styles.activityTitle}>{headerLabel}</span>
         </div>
         <div style={{ textAlign: 'center', padding: '2rem' }}>
           <p style={{ fontSize: '1.5rem', fontWeight: 700 }}>
             {score}/{items.length}
           </p>
-          <p>{score === items.length ? 'Чудово! 🎉' : 'Спробуй ще раз!'}</p>
+          <p>{score === items.length
+            ? (isUkrainian ? 'Чудово! 🎉' : 'Great job! 🎉')
+            : (isUkrainian ? 'Спробуй ще раз!' : 'Try again!')}</p>
           <button
             className={styles.submitButton}
             onClick={() => {
@@ -98,7 +106,7 @@ export default function CountSyllables({ instruction, items, maxCount = 6 }: Cou
               setCompleted(false);
             }}
           >
-            Ще раз
+            {isUkrainian ? 'Ще раз' : 'Try Again'}
           </button>
         </div>
       </div>
@@ -109,7 +117,7 @@ export default function CountSyllables({ instruction, items, maxCount = 6 }: Cou
     <div className={styles.activityContainer}>
       <div className={styles.activityHeader}>
         <span className={styles.activityIcon}>🔢</span>
-        <span className={styles.activityTitle}>Порахуй склади</span>
+        <span className={styles.activityTitle}>{headerLabel}</span>
       </div>
 
       {instruction && (
@@ -189,7 +197,7 @@ export default function CountSyllables({ instruction, items, maxCount = 6 }: Cou
           marginBottom: '0.5rem',
         }}>
           <p style={{ margin: 0, fontWeight: 600 }}>
-            {isCorrect ? '✅' : '❌'} {current.correct} {current.correct === 1 ? 'склад' : current.correct < 5 ? 'склади' : 'складів'}
+            {isCorrect ? '✅' : '❌'} {current.correct} {syllableLabel}
           </p>
           {current.explanation && (
             <p style={{ margin: '0.25rem 0 0', fontSize: '0.9rem' }}>
@@ -201,7 +209,9 @@ export default function CountSyllables({ instruction, items, maxCount = 6 }: Cou
 
       {showResult && (
         <button className={styles.submitButton} onClick={handleNext}>
-          {currentIndex + 1 < items.length ? 'Далі →' : 'Результат'}
+          {currentIndex + 1 < items.length
+            ? (isUkrainian ? 'Далі →' : 'Next →')
+            : (isUkrainian ? 'Результат' : 'Result')}
         </button>
       )}
     </div>
