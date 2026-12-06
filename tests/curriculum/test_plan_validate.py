@@ -384,6 +384,7 @@ def build_legacy_base() -> tuple[dict, dict, dict]:
 
 
 def _declare_language_choice(words: dict, activities: list[dict]) -> None:
+    words["words"][0]["forms"][0] = {"tags": "tag-a", "form": LETTER_A.lower(), "learner": True}
     words["words"][2]["forms"] = [{"tags": "tag-a", "form": LETTER_A.lower(), "learner": True}]
     for activity in activities:
         activity["item_kinds"] = [
@@ -499,7 +500,7 @@ def _plain_teach_lesson(n: int, slug: str, *, legacy: bool = False) -> dict:
         step["kind"] = "teach"
         for activity in lesson["activities"]:
             activity["item_kinds"] = [
-                {"kind": "feature", "options_from": "syllable-counts", "target_record": "W-003", "form_tags": "tag-a"}
+                {"kind": "feature", "options_from": "syllable-counts", "target_record": "W-001", "form_tags": "tag-a"}
             ]
     return lesson
 
