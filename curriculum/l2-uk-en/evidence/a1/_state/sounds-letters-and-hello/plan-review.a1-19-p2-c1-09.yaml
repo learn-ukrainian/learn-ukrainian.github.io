@@ -1,0 +1,126 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-19-p2-c1"
+  attempt_id: "a1-19-p2-c1-09"
+  manifest_sha256: "50d9f6825ac7a5f1d14667ac4e1ec4d3a4b02b45aa6557d407e9bd8b0354f977"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "cccff605149a8e04ab761ab8a98c88b36c381c8d9c24239ccea41f0492bdf195"
+# The checkout copy reported version 1.6.3. All plan locations and judgments below use
+# the manifest-supplied version 45.0. Sources receipts supply independent evidence.
+checks:
+  # L6 s1 gives the learner a recipient, time and seat decision. The resulting spoken
+  # turns and supported copying apply taught Ukrainian. The no-playback route defers
+  # spoken work. search_text T-109/X-101 (8-klas-ukrmova-avramenko-2025_s0104),
+  # rr-2bd451b1d8f63d87ba74, returns “Вітання: Привіт!” and models exchange openings and closings.
+  closing_shape: clean
+  # The title and subtitle describe the spoken and literacy work. The overview names
+  # the inventory and the oral/print progression. search_text T-107
+  # (2-klas-ukrmova-vashulenko-2019-1_s0002), rr-6e472ce1de75ff5af6e9,
+  # returns “[а], [о], [у], [е], [и], [і].”
+  title_describes_job: clean
+  # The title and subtitle state no inventory quantity. The overview's twelve letters
+  # match the pinned scope sidecar.
+  title_quantities: clean
+  # verify_words rr-2c95618693e3461a1244 reports “Found: 32/32.”
+  # inspect_words rr-de6ffaea299aec886c33 confirms the quoted lexical forms have clean
+  # analyses. query_sum20 rr-8569cef5edfe8e2caf14, ні sense 2, attests the negative
+  # reply quoted in L3 and L6. check_russian_shadow rr-56e3d98dc5e3c70d67bc returns
+  # “false” for that form. The batch check_text screen yielded no suspicions.
+  quoted_forms: clean
+  # Position 1 supplies orientation. L1 models the greeting by ear, L3 supplies
+  # its remaining print forms, and L6 reuses the L3 reading and copying task.
+  # search_text T-101 (5-klas-ukrmova-zabolotnyi-2023_s0062),
+  # rr-739eb6f6f2ee984c28df, returns “На письмі звуки позначаємо буквами.”
+  sequencing: clean
+  # The sound, print, courtesy and time-of-day lessons each have a distinct practical
+  # job. L6 combines these jobs in a single exchange. Sizing was judged by that work.
+  sizing: clean
+  # query_cefr_level rr-186ea0117aa59ff4379f gives “ти (A1, займенник)” at PULS 671.
+  # rr-21d22427c97d53306ff6 distinguishes the A1 affirmative particle from the B1
+  # conjunction. The PULS miss for W-074 (rr-231004188d864f2f1cf4) leaves level
+  # coverage missing. search_resources ULP 1-01, catalogue 206, in
+  # rr-5da50005fc3c348e2bcd supports the early informal-greeting placement.
+  inventory: clean
+  # The plan-stage workbook report shows a progression from matching and comparing,
+  # through sorting and reassembling, to choosing, repairing and ordering turns.
+  # Repeated quizzes change the listening operation. L4 a3 transfers the worked
+  # stress task to a familiar recording with no displayed answer. verify_stress
+  # rr-8b2fbbacee3fded15c8e returns “добре — ok: до́бре” (ULIF добре#2).
+  activities: [F-02]
+  # search_slovnyk_me rr-99596af7e4dc69dd71ce, ВТС бувати, attests the farewell
+  # to one person. verify_stress rr-3ca738acc0557fafe6c9, rr-a7f7fb2a892527455a47
+  # and rr-e296cd0bd8161c02b3ca confirm the modeled stress contrast.
+  # The V-113 exact-form stress lookup remains pending (verify_stress
+  # rr-9919c0116940609058a0). The plan uses the clip for recognition by ear.
+  evidence_fit: clean
+  # The pinned arc assigns S-101 to stress practice and S-102 to a contour preview.
+  # search_text T-103 and T-111, rr-212f72cc12708ff48195 and rr-6563841eda20ed35faf4,
+  # attest syllable prominence and whole-sentence contours. search_resources catalogue
+  # 206 and 317, rr-5da50005fc3c348e2bcd, places informal and formal greetings in
+  # the opening ULP lessons.
+  standard_and_ulp: clean
+  # The lessons with activities teach forms, sounds or usage. The alphabet and
+  # contour previews are supporting steps within those lessons.
+  about_lesson_no_activities: clean
+  activities_taught_only: [F-01]
+  # Scored listening requires Ukrainian playback. The print tasks use Ukrainian
+  # glyphs or taught words. English situation cues supply context. search_text
+  # T-108 (6-klas-ukrmova-litvinova-2023_s0261), rr-41ad503678b99c7fa65d,
+  # grounds the speaker/addressee distinction in L2 a3.
+  activities_practise_language: clean
+  # The review used the ULP presentation pattern and search_resources catalogue
+  # entries 206 and 317 (rr-5da50005fc3c348e2bcd). Familiar arrivals, a seat offer
+  # and a reception exchange give the recorded Ukrainian turns a concrete purpose.
+  ulp_style_benchmark: clean
+  no_filler_prose: [F-03]
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - { lesson: 2, step: s1, field: teach, quote: "point to the vowel on beat two for И." }
+      - { lesson: 2, activity: a4, field: focus, quote: "cue the vowel on beat two of V-138 for И" }
+    dimension: activities_taught_only
+    severity: MINOR
+    claim: >-
+      The worked cue counts beats in V-126, which the pack describes as a letter model
+      followed by an example word. The quiz uses V-138, which starts with the example
+      word. Say explicitly to start counting when the example word begins in both
+      routes. verify_stress for ULIF дитина#1 returns “дитина — ok: дити́на,” placing
+      the target vowel in the second syllable of the word.
+    evidence: { receipt: "rr-03dc185f286372fb085a" }
+    could_be_a_gate: "no"
+  - id: F-02
+    status: active
+    locations:
+      - { lesson: 4, field: rationale, quote: "responding to thanks and apologising." }
+      - { lesson: 4, step: s2, field: teach, quote: "as recognition only, outside scoring." }
+    dimension: activity
+    severity: MINOR
+    claim: >-
+      The rationale promises practice in responding to thanks, while s2 introduces
+      that sense for recognition and the activities use the phrase in a request.
+      Describe the reply to thanks as a recognition example in the rationale.
+      query_sum20, бути, expression 37 separates the request use in (a) from the
+      “чемної відповіді на чиї-небудь слова вдячності” use in (b).
+    evidence: { receipt: "rr-1fa7c594d91e8a25bcce" }
+    could_be_a_gate: "no"
+  - id: F-03
+    status: active
+    locations:
+      - { lesson: 4, step: s1, field: teach, quote: "This instruction supersedes the older three-diagram note in the evidence record." }
+    dimension: no_filler_prose
+    severity: MINOR
+    claim: >-
+      The supersession sentence records editorial history inside the teaching prose.
+      Move that history to the changelog if it still needs to be recorded. The
+      preceding sentence already states the classroom action and matches T-111.
+      search_text, 8-klas-ukrmova-zabolotnyi-2025_s0047, returns “В усному мовленні
+      в кінці розповідного речення тон понижуємо.”
+    evidence: { receipt: "rr-6563841eda20ed35faf4" }
+    could_be_a_gate: "no"
