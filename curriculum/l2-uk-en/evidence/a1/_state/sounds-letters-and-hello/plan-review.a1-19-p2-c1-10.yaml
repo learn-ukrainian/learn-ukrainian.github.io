@@ -1,0 +1,171 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-19-p2-c1"
+  attempt_id: "a1-19-p2-c1-10"
+  manifest_sha256: "bdf31f7a95123bfcfa340e2e87976898cc8ecbbe327fb98de404d7b0724d5edd"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "37cec9e1a676a871bee6e81a7bf11761ed5adc74d869c61b545192ae26b87bed"
+checks:
+  # Lesson 6 combines a real choice of interlocutor, time and reply with spoken Ukrainian
+  # and supported copying. Its English cues fit the early A1 band. The text route preserves
+  # the print work and defers the spoken exchange. search_text T-106, rr-6b562d181d95db044821.
+  closing_shape: clean
+  title_describes_job: [F-06]
+  # Neither title field makes an inventory quantity claim. The overview's twelve letters
+  # match the sidecar, and search_text T-107 attests the six vowel sounds, rr-c50f252151d716d4c9a1.
+  title_quantities: clean
+  # verify_words attests all 25 checked forms, rr-18dc1c5ed9240fbdbe7e.
+  # inspect_words gives marker-free analyses, rr-7d82241e7e49db56d474.
+  # check_russian_shadow for W-074 gives no match, rr-36a53ced281cf24ed0c9.
+  # The formula senses are supported in context by search_text 7-klas-ukrmova-avramenko-2024_s0010,
+  # rr-7e7a439deebcdad1421f, and search_slovnyk_me ВТС бувати, rr-5850193bebd0b6816385.
+  quoted_forms: clean
+  # The prior state has no acquired letters. Lesson 1 starts by ear, and lesson 3 models
+  # the new letters before reading the greeting. The negative reply is taught before the
+  # seat task. verify_words W-062, rr-18dc1c5ed9240fbdbe7e. The formulas stay intact.
+  sequencing: clean
+  # Lesson 2 carries the heaviest first exposure, with separate sound, schedule and role
+  # tasks. Lesson 6 recombines earlier work into one exchange. Neither needs a change in size.
+  sizing: clean
+  inventory: [F-04]
+  # The activity report shows six workbook types across the five teaching lessons.
+  # Repeated quizzes move from sound-to-letter recognition to situational reply, stress
+  # transfer and repair. Matching, sorting, reassembling and ordering require different
+  # operations. Lesson 5's mismatch-and-repair task is the strongest R-19 model.
+  activities: [F-02, F-03]
+  # search_text T-110 supports word-initial Я, rr-fe78585d633f41426b30.
+  # T-112 supports the unstressed vowel contrast, rr-eaa1619e6871c3ed0658.
+  # T-111 supports the descriptive contour preview, rr-19c52abd5f5f23ea2816.
+  # verify_stress supports the beat diagrams for W-074, W-237 and W-200,
+  # rr-a8b839842d9f1fa1a698, rr-c141381180cfb5658464 and rr-be0635e03e0d1b469e11.
+  evidence_fit: clean
+  standard_and_ulp: [F-01]
+  # Every instructional lesson teaches or practises Ukrainian. The separate closing lesson
+  # applies taught material in an exchange. There is no about lesson.
+  about_lesson_no_activities: clean
+  # Lesson 3 models both seat replies before a5. Lesson 4 a3 transfers a taught listening
+  # operation to an already familiar word. verify_stress W-236, rr-1be74d6c0a9db01332dd.
+  # The recognition-only farewell V-113 stays outside scored choices and the recap.
+  activities_taught_only: clean
+  # Scored routes require Ukrainian audio or print. English-only worked listening examples
+  # remain unscored. search_text T-102 and T-106, rr-44dfc98d9b474e710041 and rr-6b562d181d95db044821.
+  activities_practise_language: clean
+  # Adult peer and reception scenes give the recorded turns a purpose. English supports
+  # the meaning, and the engine marks the decodable greeting for the stress work.
+  # search_resources ULP 1-01 and 1-02, records 206 and 317, rr-c50b7a435a85fe561ee0.
+  # search_text confirms the early ULP check-in and reception models in
+  # ulp-1-00-lesson-notes_l0001_w002 and l0002_w002, rr-d2aefb9b9be6c1568fee and rr-e7e5702f32ae864ff3c9.
+  ulp_style_benchmark: clean
+  no_filler_prose: [F-05]
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - { field: objectives, quote: "using the full printed alphabet as a reference" }
+      - { lesson: 1, step: "s2", quote: "keep all printed Cyrillic in this lesson to the four acquired letters" }
+    dimension: evidence_gap
+    severity: MAJOR
+    claim: >-
+      The arc's §13 Decision B assigns position 2 a full, unscored printed alphabet
+      reference. Lesson 1 now provides a count, four printed letters and optional V-101
+      exposure. V-101 has no verified full-alphabet coverage. T-101's textbook passage
+      explicitly directs learners to a separate alphabet reference, but the pinned excerpt
+      supplies only the count and explanation. The pack builder needs to bind a complete
+      printed reference. The plan can then distinguish that reference from the four letters
+      used in lesson 1 practice. This also resolves the contradiction in the module objective.
+      Source: search_text, T-101, 5-klas-ukrmova-zabolotnyi-2023_s0062.
+    evidence: { receipt: "rr-8f8d4a2c5a0f615ea596" }
+    expected: "Скористайтеся алфавітом, уміщеним на форзаці."
+  - id: F-02
+    status: active
+    locations:
+      - { lesson: 3, step: "s1", quote: "use the initial sound of the V-129 example for Н" }
+      - { lesson: 3, activity: "a1", quote: "Use the start of V-129 for Н/н." }
+    dimension: activity
+    severity: MAJOR
+    claim: >-
+      The worked step teaches the opening sound of the example word. The activity points
+      the beginner to the start of the full recording, which contains a separate letter cue
+      before the example. V-141 is already bound as the word excerpt from V-129. Cue the
+      start of the example explicitly or use V-141 so practice tests the operation modelled
+      in the step. Source: search_text, T-102, 1-klas-bukvar-zaharijchuk-2025-1_s0012.
+    evidence: { receipt: "rr-44dfc98d9b474e710041" }
+    expected: "Вимов перший звук у словах — назвах предметів."
+  - id: F-03
+    status: active
+    locations:
+      - { lesson: 5, activity: "a2", quote: "then try it when meeting either person." }
+      - { lesson: 6, step: "s1", quote: "With a receptionist, use the time-appropriate greeting and formal farewell from lesson 5." }
+    dimension: activity
+    severity: MINOR
+    claim: >-
+      The final rehearsal in the peer-versus-receptionist contrast sends the same opening,
+      W-295 via V-111, into both scenes. That blurs the choice the activity is meant to
+      prepare for the recap. Glazova includes the form among examples of private
+      conversation. Keep the forms intact and use the already-taught reception opening
+      in the receptionist rehearsal, with the V-111 retrieval in the peer scene.
+      Source: search_text, 11-klas-ukrajinska-mova-glazova-2019_s0280.
+    evidence: { receipt: "rr-4a3c1b4eaf96349d1619" }
+    expected: "Привіт! Салют! Вітаю!"
+  - id: F-04
+    status: active
+    locations:
+      - { field: overview_en, quote: "Привіт (hi)" }
+      - { field: overview_en, quote: "Будь ласка! (please)" }
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      The exact taught units W-074 and W-287 through W-295 have no matches in the
+      PULS lookups. The GRAC cache is also unavailable for W-074. The misses leave
+      CEFR and frequency coverage incomplete. They provide no basis for excluding
+      these useful first-contact expressions. The plan places them as fixed turns
+      in concrete scenes, consistent with the early ULP greeting precedent
+      (search_resources, catalogue records 206 and 317, rr-c50b7a435a85fe561ee0).
+    unsupported_by_source:
+      searches:
+        - { receipt: "rr-0f78f218094aec446a31", outcome: "no_hits" }
+        - { receipt: "rr-be81542f8739f97f3ac2", outcome: "no_hits" }
+        - { receipt: "rr-ea10404c54199b79759f", outcome: "no_hits" }
+        - { receipt: "rr-bf2e84010aaf7c02d94f", outcome: "no_hits" }
+        - { receipt: "rr-612b28606f78545b082b", outcome: "no_hits" }
+        - { receipt: "rr-fe8d049c0468091c45b8", outcome: "no_hits" }
+        - { receipt: "rr-2af42db6c758eace5132", outcome: "no_hits" }
+        - { receipt: "rr-38c0560d86d14956b9a1", outcome: "no_hits" }
+        - { receipt: "rr-53ce534bf4cd9f6ae2e1", outcome: "no_hits" }
+        - { receipt: "rr-3f3c36b672167676ac21", outcome: "no_hits" }
+        - { receipt: "rr-f9f2f2ca354b950d248e", outcome: "unavailable" }
+  - id: F-05
+    status: active
+    locations:
+      - { lesson: 4, step: "s1", quote: "This instruction supersedes the older three-diagram note in the evidence record." }
+    dimension: no_filler_prose
+    severity: MINOR
+    claim: >-
+      The final sentence in the teach field is an editorial note about a previous
+      version. The preceding sentence and the current T-111 record already specify
+      the unscored description task. Omit the revision note from the teach field
+      under Rule 6. Source: search_text, T-111, 8-klas-ukrmova-zabolotnyi-2025_s0047.
+    evidence: { receipt: "rr-19c52abd5f5f23ea2816" }
+    expected: "В усному мовленні в кінці розповідного речення тон понижуємо."
+  - id: F-06
+    status: active
+    locations:
+      - { field: focus, quote: "The letter, context and copying activities can also be done in text." }
+      - { lesson: 5, activity: "a3", quote: "Without playback, show the mismatch and its replacement in English as an unscored worked example." }
+    dimension: job
+    severity: MINOR
+    claim: >-
+      The module focus promises a text route for the context activities as a whole.
+      The detailed plan instead requires Ukrainian audio for choosing and repairing
+      a greeting, with English worked examples available during a playback outage.
+      Describe which practice stays available in print and which contextual choices
+      require recordings. This preserves the oral selection operation modelled by
+      X-101. Source: search_text, X-101, 8-klas-ukrmova-avramenko-2025_s0104.
+    evidence: { receipt: "rr-7d4afbd74f4ee0a6cc25" }
+    expected: "Визначте етикетні формули ділового спілкування (усно)."

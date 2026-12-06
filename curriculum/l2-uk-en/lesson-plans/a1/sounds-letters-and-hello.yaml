@@ -3,7 +3,7 @@ module: sounds-letters-and-hello
 level: a1
 sequence: 2
 slug: sounds-letters-and-hello
-version: '46.0'
+version: '47.0'
 title: Ukrainian sounds and first greetings
 subtitle: Useful spoken greetings, staged sound-letter links, stress and speech melody
 focus: Adult first encounters with English support, an alphabet overview, twelve acquired letters, greetings
@@ -160,6 +160,10 @@ changelog:
   instruction conflicted with 4-letter allowlist and same-origin audio V-121) by updating L1 s2.teach to explain
   the 33-letter alphabet size from T-101, offer V-101 as optional whole-alphabet video exposure, and keep
   printed Cyrillic to the four acquired letters.'
+- '47.0 (2026-12-06): Restore the explicit publisher 33-letter printed alphabet reference URL in L1 s2.teach
+  (https://www.ukrainianlessons.com/ph-alphabet/, cited in V-121) alongside optional V-101 while keeping printed
+  Cyrillic inside L1 to the four acquired letters, resolving c1-10 F-01 (module objective and Arc section 13
+  Decision B alignment) under turn-a1-20 GO (message_2a61c3410f384de1be3ac6bf07696402).'
 arc_ref:
   level: a1
   position: 2
@@ -245,9 +249,10 @@ lessons:
     practice:
     - a2
     needs: []
-    teach: Explain from T-101 that the Ukrainian alphabet has 33 printed letters, offer V-101 as optional
-      whole-alphabet video exposure, and keep all printed Cyrillic in this lesson to the four acquired letters
-      А, І, Я, М. Keep practice within the staged letters. Play V-121 to V-124 and point to each capital and
+    teach: Explain from T-101 that the Ukrainian alphabet has 33 printed letters, direct learners to the full
+      33-letter printed alphabet reference at https://www.ukrainianlessons.com/ph-alphabet/ (the publisher table
+      cited in V-121) alongside optional video V-101 as an unscored reference, and keep all printed Cyrillic
+      inside this lesson to the four acquired letters А, І, Я, М. Keep practice within the staged letters. Play V-121 to V-124 and point to each capital and
       small shape. Echo the isolated vowel cues for А and І and the example's first sound for М. For Я, echo
       the complete two-sound cue at the start of the V-123 example, a short y sound followed by the vowel а,
       as in T-110. Give the same letter forms and English sound cues for self-study without playback. Use the
