@@ -1,0 +1,149 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-20-c1-m1"
+  attempt_id: "a1-20-m1-c1-04"
+  manifest_sha256: "a9cd92b79b55da1213c3ba5aee3a0c29bffbf5a8c0294aab2516cf36f92ca6ed"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "a917fd723f024d0a859f06fc43a65b73f869bfaf11c3d619bd757cb5d4a6ffbe"
+checks:
+  # The embedded spoken recap fits a short teach lesson under R-03 and R-30.
+  # Lesson 2 s4 uses the taught formulas for choices about relationship, time of day,
+  # courtesy, and farewell. The register distinction has a beginner precedent in
+  # search_resources, catalogue IDs 206 and 317, rr-99cb3cd87c71513141eb.
+  closing_shape: clean
+  # The title and subtitle cover the historical and spoken jobs. The overview names
+  # dates, texts, and the spoken inventory. Ukrainian in the English prose names
+  # forms or terms under discussion. For the manuscript name see search_text,
+  # 10-klas-ukrmova-karaman-2018_s0048, rr-f45b84244373a184578e.
+  title_describes_job: clean
+  # The titles state no inventory quantity. The overview's alphabet total describes
+  # the language. See search_text, 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-533a99249d5cc042738a.
+  title_quantities: clean
+  # verify_words and inspect_words, VESUM, rr-3aa815cd8d0227e2fe8e,
+  # rr-92cbdb5767700fc221c5, and rr-25ccb346044405c7fa69. The manuscript title
+  # has direct textual attestation and lowercase VESUM analyses, rr-f45b84244373a184578e
+  # and rr-78621415b01f4ea3147b. check_russian_shadow for привіт, rr-bd907f60aa6c774d40c9.
+  quoted_forms: clean
+  # Learners start with audio and English cues, rehearse whole formulas, then
+  # recognise and produce them. The Observe comparison attends to shared sounds.
+  # search_text, etiquette formulas as fixed expressions, 7-klas-ukrmova-avramenko-2024_s0010,
+  # rr-878c10fa6ccd2698e0e2. Evidence for the early phonetics placement is tracked under R-32.
+  sequencing: clean
+  # The orientation uses historical anchors and optional listening. The teach lesson
+  # uses short clips and reuses the same inventory through recognition and production.
+  # The jobs justify their own lessons against the total-work guide.
+  sizing: clean
+  # query_cefr_level, PULS headword rows for день, вечір, ранок, ніч, так, добре,
+  # rr-a6cf32f24495889999de, rr-ecc4c3f52ce0b356c134, rr-4faf1018f802b757ea8a,
+  # rr-e5f1520c3738ce2d386a, rr-c4658d782bfc4a51c6e1, rr-54f67f2992b38dcc0a8a.
+  # The fixed expressions have beginner usage support in search_resources, catalogue
+  # IDs 206, 317 and 522, rr-99cb3cd87c71513141eb and rr-f2448bca8a011ee5ae92.
+  # PULS misses and unavailable cached frequency data remain coverage gaps.
+  inventory: clean
+  # The plan-stage workbook report gives Quiz, Observe, Quiz. The two quizzes
+  # practise different operations, identifying meaning and locating syllables or
+  # stress. The intervening Observe compares recordings. Lesson 1 is exercise-free.
+  # The recap asks the learner to recombine taught spoken turns using English cues.
+  activities: [F-05]
+  evidence_fit: [F-01, F-02, F-03]
+  standard_and_ulp: [F-04]
+  # Lesson 1 provides historical and linguistic context through overview exemplars.
+  # Its optional preview has no exercise or acquired-letter task. search_resources,
+  # catalogue ID 762, rr-db1ba7d55b747d03475c.
+  about_lesson_no_activities: clean
+  # The activity and recap targets come from s1 and s2. The audio-model pointer
+  # problem is recorded under evidence_fit. verify_stress, ULIF entries привіт#1,
+  # ранок#1, вечір#1, and добре#2, rr-fcd332d8ff4f6e66007a, rr-da1245ad052c4f76e2d6,
+  # rr-74aa17dd5ba725c5a346, and rr-eb004ce5a2945d5ba27c.
+  activities_taught_only: clean
+  # The quizzes require listening to Ukrainian for meaning or sound structure.
+  # The orientation history is never tested. search_text, syllable model,
+  # 5-klas-ukrmova-zabolotnyi-2023_s0066, rr-efb462f82db97a208dda.
+  activities_practise_language: clean
+  # Ukrainian examples precede English glosses in the teaching sequence. The
+  # recorded formulas and social cues fit the early Ohoiko presentation pattern.
+  # search_resources, catalogue IDs 206, 317 and 522, rr-99cb3cd87c71513141eb
+  # and rr-f2448bca8a011ee5ae92.
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - { lesson: 2, step: "s2", quote: "checking their pronunciation against recordings V-011 through V-016" }
+    dimension: evidence_use
+    severity: MAJOR
+    claim: >-
+      The repeat-aloud instruction includes the informal greeting W-074, but its
+      playback range contains only the six other words. The pinned pack assigns
+      W-074 to V-002, from the publisher's “Phrasebook: Essential Phrases”
+      (search_resources, catalogue ID 522). Name V-002 explicitly for the replay
+      so the learner can check the second-syllable stress before a3 tests it.
+    evidence: { receipt: "rr-f2448bca8a011ee5ae92" }
+  - id: F-02
+    status: active
+    locations:
+      - { lesson: 1, step: "s4", quote: "«ріжечок» — little horn/corner" }
+    dimension: evidence_use
+    severity: MINOR
+    claim: >-
+      The suffix list before this example omits the pattern the example illustrates.
+      Правопис 2019 §32.8 identifies the diminutive noun suffix as “-ечок (-єчок)”
+      (query_pravopys). Align the list with the examples so each example illustrates
+      a named suffix.
+    expected: "-ечок (-єчок)"
+    evidence: { receipt: "rr-b9793b4338ef3c0d0d16" }
+  - id: F-03
+    status: active
+    locations:
+      - { lesson: 2, step: "s2", quote: "one syllable is pronounced stronger and longer" }
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      T-025 defines the cue using “з більшою силою голосу” (search_text,
+      5-klas-ukrmova-zabolotnyi-2023_s0069). It does not establish that increased
+      force and duration always occur together. The searches did not establish
+      that universal wording. The pack builder should document the acoustic cue
+      the learner is meant to hear in the models.
+    unsupported_by_source:
+      searches:
+        - { receipt: "rr-4f19b11df1bd387f4363", outcome: "hits_but_no_support" }
+        - { receipt: "rr-8cf3183dd3a05fc25fb8", outcome: "hits_but_no_support" }
+  - id: F-04
+    status: active
+    locations:
+      - { lesson: 2, activity: "a6", quote: "count syllables and locate stress by ear" }
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      R-30 permits the recorded vocabulary in this teach lesson. The pack still
+      needs an R-32 precedent for explicitly teaching and scoring oral syllable
+      counts here. T-025 explains stress, and the recordings supply examples.
+      The ULP searches found early attention to stress
+      (search_text, ulp-1-00-lesson-notes_l0001_w004), but no matching
+      first-contact syllable-count task. Record the scheduling evidence in the
+      pack if found.
+    unsupported_by_source:
+      searches:
+        - { receipt: "rr-39cdf8b6497d521487c1", outcome: "hits_but_no_support" }
+        - { receipt: "rr-eab662b5962a0da7d562", outcome: "hits_but_no_support" }
+  - id: F-05
+    status: active
+    locations:
+      - { lesson: 2, step: "s4", quote: 'they point at a seat and ask "Is this your bus?"' }
+    dimension: recap
+    severity: MINOR
+    claim: >-
+      The gesture singles out a seat while the question asks about the bus.
+      The learner must infer what to confirm before choosing the taught affirmative.
+      Give the gesture and question the same referent and make the fact to confirm
+      clear in the English cue. The public-transport example in search_text,
+      7-klas-ukrmova-avramenko-2024_s0010, ties its passenger question to a specific
+      event, “ви виходите на наступній зупинці?”
+    evidence: { receipt: "rr-878c10fa6ccd2698e0e2" }
