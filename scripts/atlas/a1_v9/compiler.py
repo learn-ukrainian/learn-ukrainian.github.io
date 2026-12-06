@@ -1,9 +1,10 @@
 """Compile frozen A1 selections into canonical `word-card.v3` records (design v9).
 
 Mechanical facts (identity, POS, forms, stress, synthesized cells, dictionary partition,
-senses, government, aspect partners) come from read-only store readers. The one editorial
-choice on a card, its example, stays a candidate off the learner card until the full-passage
-admission and independent review of design §6.A exist. Ukrainian is the only card language: there are
+senses, government, aspect partners) come from read-only store readers. The editorial choices,
+a homonym card's dictionary partition and a card's example, are recorded decisions checked against
+the stores; an example reaches the learner card only through the full-passage admission and
+independent review of design §6.A (`examples.admit`). Ukrainian is the only card language: there are
 no translations and the English toggle defaults to off everywhere.
 """
 
@@ -872,6 +873,9 @@ def compile_card(
             examples.append(admitted)
         else:
             notes.append("example_" + admitted["reason"].split(":")[0])
+    elif admission is not None:
+        # A recorded pick is never admitted on a held or blocked card; the audit says so.
+        notes.append("example_card_not_ready")
     example = choose_example(readers, block, own_forms) if block["state"] == "bound" and not examples else None
     if admitted is not None and admitted["state"] != "admitted":
         # The recorded pick did not pass admission: it stays in the audit, never on the card.

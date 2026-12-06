@@ -40,6 +40,8 @@ REASONS = {
     ),
     "example_candidate_pending_admission": "кандидат прикладу чекає допуску уривка і незалежної перевірки",
     "example_admission_review_missing": "вибраний приклад ще не схвалив незалежний рецензент",
+    "example_admission_review_rejected": "незалежний рецензент відхилив вибраний приклад",
+    "example_card_not_ready": "приклад не допускаємо, доки картка не готова до публікації",
     "example_admission_review_reopened": "приклад змінено після перевірки, потрібна нова перевірка",
     "example_admission_review_not_independent": "рецензент прикладу не незалежний",
     "example_in_excluded_scope": "уривок належить до вправи або завдання, тому прикладом бути не може",
