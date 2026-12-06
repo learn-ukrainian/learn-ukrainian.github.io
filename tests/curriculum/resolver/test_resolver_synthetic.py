@@ -461,3 +461,51 @@ def test_formula_records_resolve_through_parts_without_leaking_part_words(source
     with pytest.raises(ResolverError) as err:
         Allowlist.from_store(broken_store, {"W-201"}, words_lock="a" * 64)
     assert err.value.code == codes.UNKNOWN_WORD_ID
+
+
+def test_about_display_term_attested_and_glossed_prints_without_record(sources):
+    """Defect class: an about lesson's VESUM-attested, English-glossed Ukrainian example fails
+    lemma_outside_state for want of a word-store record (writer contract §2a)."""
+    doc = document(
+        unit("The word "),
+        unit("Глорт", "quoted_term"),
+        unit(" — a thing, and "),
+        unit("глорт-трямс", "quoted_term"),
+        unit(" — a compound; the ending "),
+        unit("-орт", "quoted_term"),
+        unit(" closes "),
+        unit("глорт", "quoted_term"),
+        unit("."),
+    )
+    stream = resolve(doc, allowlist([BZYUK], display_terms=True), sources)
+    shown = [token for token in stream.tokens if token["role"] == "quoted_term"]
+    assert [token["class"] for token in shown] == [codes.skipped(codes.ABOUT_DISPLAY)] * 4
+    assert stream.failures == []
+    assert all(token["selected"] is None and token["candidates"] == [] for token in shown)
+    # Lessons of every other kind keep the allowlist rule, digest included.
+    plain = resolve(doc, allowlist([BZYUK]), sources)
+    assert {failure["code"] for failure in plain.failures} == {codes.LEMMA_OUTSIDE_STATE}
+    assert allowlist([BZYUK], display_terms=True).sha256 != allowlist([BZYUK]).sha256
+
+
+def test_about_display_term_unattested_or_unglossed_fails_closed(sources):
+    """Defect class: an about lesson prints Ukrainian that VESUM does not attest (a word, or an affix no
+    attested quoted word contains) or that no English in its sentence glosses."""
+    doc = document(
+        unit("The word "),
+        unit("бзяклик", "quoted_term"),
+        unit(" — invented; its part "),
+        unit("-зяк", "quoted_term"),
+        unit(" — invented too."),
+        unit("глорт", "quoted_term", block=1),
+        unit("!", block=1),
+    )
+    stream = resolve(doc, allowlist([BZYUK], display_terms=True), sources)
+    assert [(failure["token"], failure["code"]) for failure in stream.failures] == [
+        ("бзяклик", codes.DISPLAY_UNATTESTED),
+        ("зяк", codes.DISPLAY_UNATTESTED),
+        ("глорт", codes.DISPLAY_UNGLOSSED),
+    ]
+    assert "бзяклик: none" in stream.failures[0]["message"]
+    # A failing term never wears the skipped surface that the inventory gate and observed index skip unread.
+    assert all(token["surface"] != codes.SKIPPED for token in stream.tokens if token["class"] in codes.FAILURE_CLASSES)

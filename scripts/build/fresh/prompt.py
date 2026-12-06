@@ -89,6 +89,9 @@ LEARNER_STATE_TEMPLATE = "_learner-state.md.j2"
 
 CITED_RECORDS_BEGIN = "<!-- BEGIN CITED_RECORDS -->"
 CITED_RECORDS_END = "<!-- END CITED_RECORDS -->"
+
+BUILT_LESSONS_BEGIN = "<!-- BEGIN BUILT_LESSONS -->"
+BUILT_LESSONS_END = "<!-- END BUILT_LESSONS -->"
 _CITED_RECORD_HEADING_RE = re.compile(r"^#{1,6}\s+Record\b")
 _FENCE_OPEN_RE = re.compile(r"^(`{3,})[^`]*$")
 
@@ -644,6 +647,30 @@ def _scan_cited_block_headings(cited_block: str, plan_citations: set[str]) -> se
     return found
 
 
+def _without_built_pages(prompt: str, built_lessons: list[dict[str, Any]]) -> tuple[str, list[str]]:
+    """Remove from a recap prompt's built-lessons block the exact bytes of each built page it was rendered from.
+
+    A built page carries record ids in its component props (a Quiz host ref, a GroupSort record); those are page
+    content the recap writer receives to recap, not records it may cite. Only the verbatim fenced page of a built
+    lesson passed to the check is removed; the rest of the block and the prompt are still scanned for record ids.
+    """
+    if (
+        prompt.count(BUILT_LESSONS_BEGIN) != 1
+        or prompt.count(BUILT_LESSONS_END) != 1
+        or prompt.index(BUILT_LESSONS_BEGIN) > prompt.index(BUILT_LESSONS_END)
+    ):
+        return prompt, ["missing_built_lessons_marker: built-lessons block delimiters missing from recap prompt"]
+    before, rest = prompt.split(BUILT_LESSONS_BEGIN, 1)
+    block, after = rest.split(BUILT_LESSONS_END, 1)
+    errors: list[str] = []
+    for bl in built_lessons:
+        page = f"```mdx\n{bl.get('content', '')}\n```"
+        if page not in block:
+            errors.append(f"built_lesson_mismatch: built lesson {bl.get('n')!r} is not embedded verbatim in the block")
+        block = block.replace(page, "", 1)
+    return before + "\n" + block + "\n" + after, errors
+
+
 def check_rendered_prompt(
     rendered_prompt: str,
     plan_entry: dict[str, Any],
@@ -731,8 +758,13 @@ def check_rendered_prompt(
         cited_block, after = rest.split(CITED_RECORDS_END, 1)
         prompt_outside_cited = before + "\n" + after
 
+    prompt_for_record_scan = prompt_outside_cited
+    if is_recap:
+        prompt_for_record_scan, built_errors = _without_built_pages(prompt_outside_cited, built_lessons or [])
+        errors.extend(built_errors)
+
     expected_item_kinds = _expected_item_kinds_lines(plan_entry)
-    outside_lines = [line for line in prompt_outside_cited.splitlines() if line not in expected_item_kinds]
+    outside_lines = [line for line in prompt_for_record_scan.splitlines() if line not in expected_item_kinds]
     found_ids = set(RECORD_ID_RE.findall("\n".join(outside_lines)))
     if cited_block is not None:
         found_ids.update(_scan_cited_block_headings(cited_block, plan_citations))

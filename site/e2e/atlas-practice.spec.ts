@@ -1283,6 +1283,7 @@ async function openAtlasAudio(page: Page, path = '/lexicon/або/'): Promise<vo
   const manifest = page.waitForResponse((response) => response.url().endsWith('/audio/pronunciation/manifest.json'));
   await page.goto(path);
   await expect(page.locator('[data-pronunciation-lemma]')).toBeVisible();
+  await expect(page.locator('[data-atlas-client-article][data-atlas-link-catalog="loading"]')).toHaveCount(0);
   await manifest;
   await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
 }

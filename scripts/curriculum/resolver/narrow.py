@@ -18,7 +18,7 @@ capitalised-lemma records only.
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Collection, Sequence
 from dataclasses import dataclass
 from typing import Any
 
@@ -63,6 +63,34 @@ def capitalised_lemma(record: dict[str, Any]) -> bool:
 
 def lower_first(text: str) -> str:
     return text[:1].lower() + text[1:]
+
+
+def display_spellings(spelling: str) -> list[str]:
+    """The spellings VESUM is asked for an about lesson's display term (writer contract §2a).
+
+    The word, and each part of a hyphenated compound, as spelled and, when capitalised (a sentence start, a title
+    such as «Пересопницьке Євангеліє», a name), with its first letter lowered."""
+    keys: list[str] = []
+    parts = spelling.split("-")
+    for part in (spelling, *(parts if len(parts) > 1 else ())):
+        if part:
+            keys.append(part)
+            if part[:1].isupper():
+                keys.append(lower_first(part))
+    return list(dict.fromkeys(keys))
+
+
+def display_attested(spelling: str, listed: Collection[str]) -> bool:
+    """Whether VESUM attests a display term, given the spellings VESUM lists (`listed`).
+
+    A spelling is attested as written or, when capitalised, with its first letter lowered; a lower-case spelling
+    never borrows a capitalised entry (русь is not Русь). A hyphenated compound is attested whole or by every part."""
+
+    def hit(part: str) -> bool:
+        return bool(part) and (part in listed or (part[:1].isupper() and lower_first(part) in listed))
+
+    parts = spelling.split("-")
+    return hit(spelling) or (len(parts) > 1 and all(hit(part) for part in parts))
 
 
 class FormIndex:

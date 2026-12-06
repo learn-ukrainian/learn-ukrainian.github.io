@@ -178,7 +178,9 @@ _PLAN_SCHEMA_REL = "schemas/module-plan-v2.schema.json"
 _PRE_REV2_PLAN_SCHEMA_SHA = "112982f5ff3a7477596a52dce0003e3c7cf9579c98a41eca068a31f6087776e2"
 # Receipt-proven A1 promotions from before revision 3 (#13718), before the
 # about-lesson / overview_en plan revision (#13730), or before the per-lesson
-# R-30 orientation revision (C-9741 / D3) can retain these exact pre-revision
+# R-30 orientation revision (C-9741 / D3), or before the writer-contract
+# about-lesson display Ukrainian rule (#13751, which changes only the contract's
+# doc_sha256 in the decisions record) can retain these exact pre-revision
 # pins. Both ends are pinned so a later input change still makes a review stale.
 _A1_CHOICE_REVISION_PINS: dict[str, tuple[frozenset[str], str]] = {
     _PLAN_SCHEMA_REL: (
@@ -204,8 +206,9 @@ _A1_CHOICE_REVISION_PINS: dict[str, tuple[frozenset[str], str]] = {
             "e18e6bbcabc4f11c14f3f134f2e2302a9e6773efe45126d9a28c6c0ca588cd09",
             "6d358674cd0fc49023d3d74a8db65c1b8308cc322532e9695348fbea2c48df1c",
             "aeccbbd4dc6b7cbde95d474ec4343f341fc673f879f8734bef62a358588de13c",
+            "78aa6b9aa0ddd9aed579028bed0c04413660d9dbf9a33eb64485d9dc6d6744d6",
         }),
-        "78aa6b9aa0ddd9aed579028bed0c04413660d9dbf9a33eb64485d9dc6d6744d6",
+        "57440d14cca2a19c7becd1a644ac5d1a49b25e6866c0ee8c1470035dc34e8b46",
     ),
     REQUIREMENTS_REL: (
         frozenset({

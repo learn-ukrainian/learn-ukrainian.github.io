@@ -31,7 +31,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from scripts.curriculum.validate import codes
+from scripts.curriculum.validate import codes, quote_bytes
 from scripts.curriculum.validate.scope import compute_scope, write_scope_sidecar
 from scripts.curriculum.validate.validate import Report, validate_plan
 from scripts.curriculum.validate.validate import main as validate_main
@@ -1259,7 +1259,19 @@ def _about_plan(*, with_activity: bool = False, with_closing_recap: bool = True)
 
 def _produced_about_codes(root: Path) -> set[str]:
     world = write_world(root, *_about_plan(with_activity=True))
-    return validate_plan(LEVEL, SLUG, plan_path=world.plan_path).codes()
+    produced = validate_plan(LEVEL, SLUG, plan_path=world.plan_path).codes()
+    # display_unattested (gate M3) needs a known allowed set, which the mechanical world's base layer gives: an about
+    # lesson quotes an invented form, and the stub stands for a VESUM without it.
+    from tests.curriculum.test_plan_validate_mechanical import run as run_mechanical
+
+    def quote_invented_form(plan: dict, pack: dict, words: dict) -> None:
+        plan["lessons"][0]["kind"] = "about"
+        plan["lessons"][0]["steps"][0]["teach"] += " Quote «бзюкло»."
+
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(quote_bytes, "vesum_lookup", lambda spellings: set())
+        report, _world = run_mechanical(root / "display", quote_invented_form)
+    return produced | report.codes()
 
 
 def test_about_lesson_rejects_activities_defect_class(tmp_path: Path) -> None:

@@ -616,29 +616,11 @@ def _spelling(text: str) -> str:
 @dataclass
 class ReviewGates(Gates):
     pack: Pack = field(kw_only=True)
-    #: --strict: a lookup the run could not make fails the run instead of being reported as not_checked.
-    strict: bool = field(default=False, kw_only=True)
-    #: --not-checked-when-unavailable vesum: the run declares an environment without VESUM (the CI runner), so an
-    #: undecided lookup stays a not_checked line under --strict too, and says why.
-    vesum_declared_unavailable: bool = field(default=False, kw_only=True)
     #: The plan's tree; C7 checks recap quote rights against its source registry and owned-rights overlay (#13494).
     repo_root: Path | None = field(default=None, kw_only=True)
 
     def fail(self, code: str, message: str, lesson: int | None, step: str | None = None) -> None:
         self.report.failures.append(Outcome(code, message, lesson, step))
-
-    def lookup_unavailable(self, rule: str, detail: str) -> None:
-        """VESUM could not be read: the gate's lookup outcome is unknown, never a pass.
-
-        Outside --strict it is a not_checked line; --strict (plan-promote) needs every gate decided, so
-        there it fails the run, unless the run declared an environment without VESUM. Findings the gate decided from
-        local evidence are reported before this."""
-        message = f"gate {rule} is undecided because VESUM is unavailable: {detail}"
-        if self.vesum_declared_unavailable:
-            message += " (declared by --not-checked-when-unavailable vesum)"
-        outcome = Outcome(codes.VESUM_UNAVAILABLE, message)
-        failing = self.strict and not self.vesum_declared_unavailable
-        (self.report.failures if failing else self.report.not_checked).append(outcome)
 
     @staticmethod
     def _activity_step(lesson: dict, activity_id: str) -> str | None:

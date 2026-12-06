@@ -239,6 +239,14 @@ describe("reportAtlasShellAnalytics", () => {
   });
 });
 
+const linkCatalogSettled = () =>
+  waitFor(() =>
+    expect(document.querySelector("[data-atlas-client-article]")).toHaveAttribute(
+      "data-atlas-link-catalog",
+      "ready",
+    ),
+  );
+
 function render404BootDocument() {
   const source = readFileSync(resolve(process.cwd(), "src/pages/404.astro"), "utf8");
   const boot = source.slice(
@@ -272,6 +280,7 @@ describe("404 boot handover", () => {
     expect(screen.getByRole("status")).toHaveAttribute("aria-busy", "true");
     await waitFor(() => expect(document.querySelector("[data-word-atlas]")).toBeTruthy());
     expect(document.querySelectorAll("[data-word-atlas-state]")).toHaveLength(0);
+    await linkCatalogSettled();
   });
 
   test.each([
@@ -317,6 +326,7 @@ describe("WordAtlasClientShell React mount", () => {
       expect(document.querySelector("[data-word-atlas]")).toBeTruthy();
     });
     expect(document.body.textContent).toContain("прапор");
+    await linkCatalogSettled();
   });
 
   test("shows слово не знайдено for missing slug", async () => {
@@ -387,6 +397,7 @@ describe("WordAtlasClientShell React mount", () => {
       expect(document.querySelector("[data-word-atlas]")).toBeTruthy();
     });
     expect(document.querySelectorAll("[data-word-atlas-state]")).toHaveLength(0);
+    await linkCatalogSettled();
   });
 
   test("not_found resolves from HttpAtlasDataSource without requesting removed search endpoints", async () => {
@@ -412,8 +423,15 @@ describe("WordAtlasClientShell React mount", () => {
     expect(screen.getByRole("link", { name: /Browse A–Z|Перегляд А–Я/ })).toHaveAttribute("href", "/lexicon/browse/");
   });
 
-  test("mounted word article loads link catalog from pinned runtime without search controls or /lexicon/search fetches", async () => {
+  test("mounted word article renders before its link catalog, then loads it from pinned runtime without search controls or /lexicon/search fetches", async () => {
+    // Defect class: the article's first paint waits on the whole-runtime link
+    // catalog (every search shard), so a slow catalog hides a readable article.
+    // Search shards are held until the article has rendered without them.
     const requested: string[] = [];
+    let releaseSearch!: () => void;
+    const searchHeld = new Promise<void>((resolveHeld) => {
+      releaseSearch = resolveHeld;
+    });
     const baseFetch = fixtureFetchImpl({
       searchArticleGlossOverrides: {
         "доконаний": "1. Дієпр. пас. мин. ч. до прапор.",
@@ -421,6 +439,7 @@ describe("WordAtlasClientShell React mount", () => {
     });
     const fetchImpl = (async (input: RequestInfo | URL, init?: RequestInit) => {
       requested.push(String(input));
+      if (String(input).includes("/search/")) await searchHeld;
       return baseFetch(input, init);
     }) as typeof fetch;
     const view = render(
@@ -437,8 +456,18 @@ describe("WordAtlasClientShell React mount", () => {
     await waitFor(() => {
       expect(view.container.querySelector("[data-word-atlas]")).not.toBeNull();
     });
+    expect(view.container.querySelector("[data-word-atlas-state]")).toBeNull();
+    expect(view.container.querySelector("[data-atlas-client-article]")).toHaveAttribute(
+      "data-atlas-link-catalog",
+      "loading",
+    );
+    expect(view.container.querySelector('a[href="/lexicon/файний"]')).toBeNull();
+    await waitFor(() => {
+      expect(requested.some((url) => url.includes("/atlas/versions/") && url.includes("/search/"))).toBe(true);
+    });
+    releaseSearch();
+    await linkCatalogSettled();
     expect(view.container.querySelector("[data-atlas-typeahead]")).toBeNull();
-    expect(requested.some((url) => url.includes("/atlas/versions/") && url.includes("/search/"))).toBe(true);
     expect(requested.some((url) => url.includes("search-index.json") || url.includes("search-aliases.json"))).toBe(false);
     // Gerund overlay applied inside mounted WordAtlasClientShell renders backlink to файний,
     // while discovery-excluded іване is withheld even though it also names прапор as parent.

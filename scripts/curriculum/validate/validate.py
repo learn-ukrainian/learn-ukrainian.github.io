@@ -1472,7 +1472,15 @@ def _validate_plan_run(
     arc = check_arc(report, level, plan, plan_path)
     if store is not None:
         check_mechanical(
-            report, plan, level=level, store=store, arc=arc, level_plans=level_plans, words_path=words_path
+            report,
+            plan,
+            level=level,
+            store=store,
+            arc=arc,
+            level_plans=level_plans,
+            words_path=words_path,
+            strict=strict,
+            vesum_declared_unavailable=vesum_declared_unavailable,
         )
     if store is not None and pack is not None:
         check_review_gates(
