@@ -140,6 +140,9 @@ class Allowlist:
     words_lock: str
     label: str
     formula_parts: dict[str, dict[str, Any]] = field(default_factory=dict)
+    #: A `kind: about` lesson teaches no vocabulary: its quoted-term spans may print VESUM-attested,
+    #: English-glossed display Ukrainian that no record holds (stream.py, `about_display`).
+    display_terms: bool = False
 
     @classmethod
     def from_records(
@@ -152,6 +155,7 @@ class Allowlist:
         words_lock: str | None = None,
         label: str = "allowlist",
         formula_parts: dict[str, dict[str, Any]] | None = None,
+        display_terms: bool = False,
     ) -> Allowlist:
         by_id: dict[str, dict[str, Any]] = {}
         for record in records:
@@ -182,6 +186,7 @@ class Allowlist:
             digest,
             label,
             ordered_parts,
+            display_terms,
         )
 
     @classmethod
@@ -212,11 +217,13 @@ class Allowlist:
 
     @property
     def sha256(self) -> str:
-        return canonical_sha256(
-            {
-                "records": list(self.records),
-                "gloss_ids": sorted(self.gloss_ids, key=registry.number),
-                "name_ids": sorted(self.name_ids, key=registry.number),
-                "letters": sorted(self.letters),
-            }
-        )
+        body: dict[str, Any] = {
+            "records": list(self.records),
+            "gloss_ids": sorted(self.gloss_ids, key=registry.number),
+            "name_ids": sorted(self.name_ids, key=registry.number),
+            "letters": sorted(self.letters),
+        }
+        if self.display_terms:
+            # Only about lessons carry the key, so every other lesson's digest is unchanged.
+            body["display_terms"] = True
+        return canonical_sha256(body)

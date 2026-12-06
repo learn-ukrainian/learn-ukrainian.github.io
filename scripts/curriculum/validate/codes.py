@@ -185,6 +185,7 @@ TEACH_WORD_NOT_IN_INVENTORY = "teach_word_not_in_inventory"
 # mechanical plan gates M1, M3, M5 (issue #9138) report here or as not_checked, never as failures
 STEP_LETTER_NOT_PRACTISED = "step_letter_not_practised"
 TOKEN_NOT_ALLOWED = "token_not_allowed"
+DISPLAY_UNATTESTED = "display_unattested"
 CORE_CEFR_ABOVE_MODULE = "core_cefr_above_module"
 CLOSING_SHAPE_B_NEEDS_PLAN_REVIEW = "closing_shape_b_needs_plan_review"
 # review-checkable gates C4–C6 (issue #9487) that read a proxy or a pedagogical choice
@@ -382,6 +383,7 @@ DESCRIPTIONS = {
     LETTER_TEACHER_MODELED_ONLY: "note (gate C27, #9487): a step introduces a letter that no cited recording models, and its teach text records the teacher modelling that letter instead; the plan review confirms no recording is available",
     STEP_LETTER_NOT_PRACTISED: "note (gate M1, #9138): a step introduces a letter that no activity in its practice names in its focus; a focus can describe the practice without the glyph, so the plan review confirms it",
     TOKEN_NOT_ALLOWED: "note (gate M3, #9138): a quoted Ukrainian token in a step's teach text or an activity's focus resolves only to word records outside the lesson's allowed set; the plan review confirms it is intended",
+    DISPLAY_UNATTESTED: "note (gate M3, #8397): an about lesson's teach text quotes a Ukrainian word that no allowed word record spells and VESUM does not attest (as spelled, or lower-cased when capitalised; a hyphenated compound whole or by every part); the build prints such a form only when VESUM attests it (writer contract §2a), so the plan review replaces it",
     CORE_CEFR_ABOVE_MODULE: "note (gate M5, #9138): a core lemma's word-store CEFR level is above the module's level; the plan sets no CEFR ceiling, so the plan review confirms it is intended (for example the module's own metalanguage)",
     CLOSING_SHAPE_B_NEEDS_PLAN_REVIEW: "note (rule 1b): the teach/about + closes_with_recap closing shape is used; the plan review must confirm it",
     POSITION_CLAIMED_TWICE: "failure (rule 4): two plan files claim the same arc position",
@@ -451,6 +453,7 @@ NOTE_CODES = frozenset(
         CLOSING_SHAPE_B_NEEDS_PLAN_REVIEW,
         STEP_LETTER_NOT_PRACTISED,
         TOKEN_NOT_ALLOWED,
+        DISPLAY_UNATTESTED,
         CORE_CEFR_ABOVE_MODULE,
         INCIDENTAL_LEMMA_NOT_DECODABLE,
         HEARD_WORD_WITHOUT_VIDEO,

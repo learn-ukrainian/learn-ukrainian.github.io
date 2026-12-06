@@ -8,7 +8,8 @@ Fails when:
 - a form listed in the plan's forms for a core lemma does not appear in a teaching position
   (taught_form_absent: paradigm table, activity item, or the step introducing the word)
 - a token has an unresolved failure class in the stream (token_unresolved)
-- tokens marked skipped:<field> are ignored by every check here
+- tokens marked skipped:<field> are ignored by every check here (an about lesson's display terms,
+  skipped:about_display, have no record, so they never enter the learner inventory)
 - a resolved form's stress is pending (pending_stress).
 
 Any learner: true form of an allowed record passes (revision 8); the resolver has already
