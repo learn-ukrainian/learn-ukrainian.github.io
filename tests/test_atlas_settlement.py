@@ -685,3 +685,36 @@ def test_hold_start_uses_only_matching_records_and_stops_once_held() -> None:
     assert st.main_local_hold_start(api, narrow) == T0 + dt.timedelta(minutes=1.5)
     # Held since 31.5 at 2 h: the walk stops at the newest deployment.
     assert st.main_local_hold_start(api, narrow, now=T0 + dt.timedelta(hours=2)) == T0 + dt.timedelta(minutes=31.5)
+
+
+class PagedFakeGitHub(FakeGitHub):
+    """FakeGitHub whose list endpoints honour ``per_page``/``page`` and send ``Link: rel="next"``."""
+
+    def transport(
+        self, method: str, url: str, headers: Mapping[str, str], body: bytes | None
+    ) -> tuple[int, Mapping[str, str], bytes]:
+        status, out_headers, raw = super().transport(method, url, headers, body)
+        parts = urllib.parse.urlsplit(url)
+        query = dict(urllib.parse.parse_qsl(parts.query))
+        doc = json.loads(raw) if raw else None
+        if method != "GET" or not isinstance(doc, list) or "per_page" not in query:
+            return status, out_headers, raw
+        per_page, page = int(query["per_page"]), int(query.get("page", "1"))
+        link: dict[str, str] = {}
+        if page * per_page < len(doc):
+            next_query = urllib.parse.urlencode({**query, "page": str(page + 1)})
+            link["Link"] = f'<{urllib.parse.urlunsplit(parts._replace(query=next_query))}>; rel="next"'
+        return status, link, json.dumps(doc[(page - 1) * per_page : page * per_page]).encode()
+
+
+def test_long_settlement_history_neither_fails_nor_hides_s() -> None:
+    """Defect class: more records than the pagination cap make the reader fail or miss S, or read every record (round-1 F5)."""
+    gh = PagedFakeGitHub()
+    s_pages, _ = _settle(gh, "atlas", sha=SHA_A, run_id=7, minutes=0)
+    for i in range(2500):
+        gh.deployment(ATLAS, st.ENV_SETTLED, SHA_B, minutes=5 + i / 1000, payload={"pages_deployment_id": 999})
+    gh.deployment(ATLAS, st.ENV_PAGES, SHA_B, minutes=10, creator="operator")
+    state = st.read_site_state(gh.api(), "atlas")
+    assert state.s is not None and state.s.id == s_pages and not state.settled
+    settled_reads = [path for method, path in gh.calls if method == "GET" and path.endswith("/deployments")]
+    assert len(settled_reads) <= 4, settled_reads
