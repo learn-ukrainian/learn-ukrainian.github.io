@@ -8,7 +8,7 @@
       "title_uk": "Українська мова",
       "title_en": "Introduction to Ukrainian",
       "job": "Orient yourself in English: language identity, brief history, where spoken, alphabet overview, study method and outcomes",
-      "overview_en": null,
+      "overview_en": "Ukrainian belongs to the East Slavic subgroup of the Slavic language family. Its documented record spans a millennium from Kyivan Rus' and Old East Slavic (давньоруська мова, where руська refers to Kyivan Rus', not modern Russia): 11th-century Ukrainian traits identified by linguist Ahatanhel Krymskyi in the 1073 Izbornyk Sviatoslava, over 7,000 graffiti (inscriptions and drawings) from the 11th to early 18th centuries on the walls of St. Sophia Cathedral in Kyiv, the 1556-1561 Peresopnytsia Gospel in plain vernacular-close written language («проста мова»), the 1798 printing of the first three parts of Kotliarevskyi's Eneida, and Taras Shevchenko. Across three centuries of imperial and Soviet bans (1720, 1763, the 1863 Valuev Circular, the 1876 Ems Decree, and Soviet school conversions), living speech, literature, and the 1868 Lviv Prosvita society sustained Ukrainian; today Article 10 of Ukraine's Constitution establishes Ukrainian as the state language. Concrete examples show Ukrainian euphony (милозвучність), diminutive suffixes, synonym richness, and the 33-letter alphabet alongside 15 recorded greetings, courtesy formulas, time-of-day words, and replies—Привіт!, Доброго ранку!, Добрий день!, Добрий вечір!, До побачення!, Бувай!, Дякую!, Будь ласка!, Вибачте!, ранок, день, вечір, ніч, так, and добре—practised by ear across three interactive activity formats (Observe, Phrase Table, and record-hosted Quiz).",
       "skills": [],
       "is_checkpoint": false,
       "est_lessons": 2,
@@ -22,15 +22,15 @@
         2
       ],
       "lesson_titles": [
-        "Ukrainian language, alphabet and study goals",
-        "My study plan"
+        "The Ukrainian language — roots, survival, and melody",
+        "First Ukrainian greetings, words, and how activities work"
       ],
       "scope": {
         "letters": 0,
         "grammar_points": 0,
-        "core_lemmas": 0
+        "core_lemmas": 15
       },
-      "state": "planned",
+      "state": "built",
       "previous_edition_href": null
     },
     {
