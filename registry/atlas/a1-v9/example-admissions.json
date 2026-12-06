@@ -1,0 +1,321 @@
+{
+  "schema": "a1-v9-example-admissions.v1",
+  "note": "Recorded example picks (design v9 §6.A). The pick is editorial; admission is checked by code in scripts/atlas/a1_v9/examples.py::admit on every compile. A review binds value_sha256 (card, text, passage, sense id and definition digest).",
+  "admissions": {
+    "wc_ypzn1h33by3s": {
+      "text": "Я його у вікно бачила.",
+      "passage": {
+        "table": "textbooks",
+        "id": 98692,
+        "chunk_id": "9-klas-ukrlit-zabolotnyi-2026_s0268",
+        "source_file": "9-klas-ukrlit-zabolotnyi-2026",
+        "chunk_sha256": "eddd5869184c92ee4f9bfb49151b9ad4cedeaca6bb414776676ba60d7254e48f",
+        "span": [
+          345,
+          367
+        ]
+      },
+      "sense_id": "s1",
+      "contributor": {
+        "model": "claude-opus-5-5",
+        "family": "anthropic",
+        "task": "wc-v9-next"
+      },
+      "review": null
+    },
+    "wc_mksarbeeytde": {
+      "text": "Її пишуть з великої літери.",
+      "passage": {
+        "table": "textbooks",
+        "id": 86678,
+        "chunk_id": "6-klas-piznaemo-pryrodu-korshevniuk-2023_s0028",
+        "source_file": "6-klas-piznaemo-pryrodu-korshevniuk-2023",
+        "chunk_sha256": "d0759db1bbad05266896789b6d2229046bb33ce4e1cdfc8da3a04dd9ab039855",
+        "span": [
+          589,
+          616
+        ]
+      },
+      "sense_id": "s1",
+      "contributor": {
+        "model": "claude-opus-5-5",
+        "family": "anthropic",
+        "task": "wc-v9-next"
+      },
+      "review": null
+    },
+    "wc_4q9w3j4e77gt": {
+      "text": "Їх люблять також і дорослі.",
+      "passage": {
+        "table": "textbooks",
+        "id": 84435,
+        "chunk_id": "5-klas-ukrlit-avramenko-2022_s0035",
+        "source_file": "5-klas-ukrlit-avramenko-2022",
+        "chunk_sha256": "2d225381c179b8800870c6c7dbe6a6711d216df4784b95490adf32e7023394e5",
+        "span": [
+          188,
+          215
+        ]
+      },
+      "sense_id": "s3",
+      "contributor": {
+        "model": "claude-opus-5-5",
+        "family": "anthropic",
+        "task": "wc-v9-next"
+      },
+      "review": null
+    },
+    "wc_zgm0fzmxh12w": {
+      "text": "Ніколи раніше для неї не грали.",
+      "passage": {
+        "table": "textbooks",
+        "id": 99382,
+        "chunk_id": "9-klas-zarubizhna-literatura-kovbasenko-2026_s0493",
+        "source_file": "9-klas-zarubizhna-literatura-kovbasenko-2026",
+        "chunk_sha256": "0d4f81e20cd454c17c53a1bef643f841e2d64be82d1105597f99f653d3635126",
+        "span": [
+          0,
+          31
+        ]
+      },
+      "sense_id": "s1",
+      "contributor": {
+        "model": "claude-opus-5-5",
+        "family": "anthropic",
+        "task": "wc-v9-next"
+      },
+      "review": null
+    },
+    "wc_51cntm76qtsc": {
+      "text": "Дякую, друже!",
+      "passage": {
+        "table": "textbooks",
+        "id": 81626,
+        "chunk_id": "3-klas-ukrainska-mova-savchenko-2020-2_s0112",
+        "source_file": "3-klas-ukrainska-mova-savchenko-2020-2",
+        "chunk_sha256": "7874da2c7763c7fc0465cf2ed5eef97b47820304e32fbfa1846d8e04d471a2b5",
+        "span": [
+          544,
+          557
+        ]
+      },
+      "sense_id": "s1",
+      "contributor": {
+        "model": "claude-opus-5-5",
+        "family": "anthropic",
+        "task": "wc-v9-next"
+      },
+      "review": null
+    },
+    "wc_7je4p6gv77tg": {
+      "text": "Ви тримаєте в руках незвичайну книжку.",
+      "passage": {
+        "table": "textbooks",
+        "id": 107303,
+        "chunk_id": "7-klas-istoriya-shchupak-2024-full_s0002",
+        "source_file": "7-klas-istoriya-shchupak-2024-full",
+        "chunk_sha256": "6b1ff360a86cab7b5145b8e58212ca5a218ae366789a4dd66700234d4f49ab25",
+        "span": [
+          54,
+          92
+        ]
+      },
+      "sense_id": "s1",
+      "contributor": {
+        "model": "claude-opus-5-5",
+        "family": "anthropic",
+        "task": "wc-v9-next"
+      },
+      "review": null
+    },
+    "wc_pzy0qpr66qg7": {
+      "text": "Ви тримаєте в руках незвичайну книжку.",
+      "passage": {
+        "table": "textbooks",
+        "id": 107303,
+        "chunk_id": "7-klas-istoriya-shchupak-2024-full_s0002",
+        "source_file": "7-klas-istoriya-shchupak-2024-full",
+        "chunk_sha256": "6b1ff360a86cab7b5145b8e58212ca5a218ae366789a4dd66700234d4f49ab25",
+        "span": [
+          54,
+          92
+        ]
+      },
+      "sense_id": "s1",
+      "contributor": {
+        "model": "claude-opus-5-5",
+        "family": "anthropic",
+        "task": "wc-v9-next"
+      },
+      "review": null
+    },
+    "wc_veegp1dr41hd": {
+      "text": "Мої товариші сидять за широким столом, що з чорного дерева.",
+      "passage": {
+        "table": "textbooks",
+        "id": 78170,
+        "chunk_id": "11-klas-ukrajinska-literatura-avramenko-2019_s0076",
+        "source_file": "11-klas-ukrajinska-literatura-avramenko-2019",
+        "chunk_sha256": "86bf800197806003d3e16fe2289828259682f87409926e35c58afc57e76a4aa9",
+        "span": [
+          1854,
+          1913
+        ]
+      },
+      "sense_id": "s1",
+      "contributor": {
+        "model": "claude-opus-5-5",
+        "family": "anthropic",
+        "task": "wc-v9-next"
+      },
+      "review": null
+    },
+    "wc_76vs7kdw5jmm": {
+      "text": "Казки — улюблена тема для дітей.",
+      "passage": {
+        "table": "textbooks",
+        "id": 84435,
+        "chunk_id": "5-klas-ukrlit-avramenko-2022_s0035",
+        "source_file": "5-klas-ukrlit-avramenko-2022",
+        "chunk_sha256": "2d225381c179b8800870c6c7dbe6a6711d216df4784b95490adf32e7023394e5",
+        "span": [
+          155,
+          187
+        ]
+      },
+      "sense_id": "s1",
+      "contributor": {
+        "model": "claude-opus-5-5",
+        "family": "anthropic",
+        "task": "wc-v9-next"
+      },
+      "review": null
+    },
+    "wc_nayfbx3pz84b": {
+      "text": "Мультфільми цікаві, добрі, смішні.",
+      "passage": {
+        "table": "textbooks",
+        "id": 86633,
+        "chunk_id": "6-klas-mystetstvo-rublia-2023_s0192",
+        "source_file": "6-klas-mystetstvo-rublia-2023",
+        "chunk_sha256": "5a3615c6aeaca89a58e3a09924d492ad73fede130e84cc56ccbc3336732c23da",
+        "span": [
+          382,
+          416
+        ]
+      },
+      "sense_id": "s3",
+      "contributor": {
+        "model": "claude-opus-5-5",
+        "family": "anthropic",
+        "task": "wc-v9-next"
+      },
+      "review": null
+    },
+    "wc_c2wqq0y4tdf3": {
+      "text": "Це моя школа.",
+      "passage": {
+        "table": "textbooks",
+        "id": 92967,
+        "chunk_id": "8-klas-tekhnolohiyi-bilenko-2025_s0183",
+        "source_file": "8-klas-tekhnolohiyi-bilenko-2025",
+        "chunk_sha256": "6543abfbac39d0e276b694295731a2a32e1b819be397dfecc92b60a78bdc4aba",
+        "span": [
+          365,
+          378
+        ]
+      },
+      "sense_id": "s1",
+      "contributor": {
+        "model": "claude-opus-5-5",
+        "family": "anthropic",
+        "task": "wc-v9-next"
+      },
+      "review": null
+    },
+    "wc_ns710bkz7bcn": {
+      "text": "Це один із видів руху рослин.",
+      "passage": {
+        "table": "textbooks",
+        "id": 84096,
+        "chunk_id": "5-klas-piznaiemo-pryrodu-korshevniuk-2022_s0162",
+        "source_file": "5-klas-piznaiemo-pryrodu-korshevniuk-2022",
+        "chunk_sha256": "3fb7fe16ddfe21f7e9cedba2bc1c7eebaa8549dd601254339d242f80c5b17069",
+        "span": [
+          239,
+          268
+        ]
+      },
+      "sense_id": "s6",
+      "contributor": {
+        "model": "claude-opus-5-5",
+        "family": "anthropic",
+        "task": "wc-v9-next"
+      },
+      "review": null
+    },
+    "wc_ej8v791n10g9": {
+      "text": "Це слово всім добре знайоме.",
+      "passage": {
+        "table": "textbooks",
+        "id": 94744,
+        "chunk_id": "9-klas-algebra-merzliak-2017_s0237",
+        "source_file": "9-klas-algebra-merzliak-2017",
+        "chunk_sha256": "24d24bf40f279d7221f5bca4b964baaf44b09c140fa27a5f685040017fee9995",
+        "span": [
+          1710,
+          1738
+        ]
+      },
+      "sense_id": "s1",
+      "contributor": {
+        "model": "claude-opus-5-5",
+        "family": "anthropic",
+        "task": "wc-v9-next"
+      },
+      "review": null
+    },
+    "wc_z1h9xpm1dx62": {
+      "text": "Бо під каменем нічого не було.",
+      "passage": {
+        "table": "textbooks",
+        "id": 102474,
+        "chunk_id": "8-klas-ukrlit-zabolotnyi-2025_s0252",
+        "source_file": "8-klas-ukrlit-zabolotnyi-2025",
+        "chunk_sha256": "b13c82e4217ad9064ace5e17a31d6875cb16b7f9061bc0ba7a0814df5b68275a",
+        "span": [
+          170,
+          200
+        ]
+      },
+      "sense_id": "s1",
+      "contributor": {
+        "model": "claude-opus-5-5",
+        "family": "anthropic",
+        "task": "wc-v9-next"
+      },
+      "review": null
+    },
+    "wc_qz16batq2e3r": {
+      "text": "Але це не так.",
+      "passage": {
+        "table": "textbooks",
+        "id": 69884,
+        "chunk_id": "10-klas-fizyka-barjakhtar-2018_s0109",
+        "source_file": "10-klas-fizyka-barjakhtar-2018",
+        "chunk_sha256": "f1f69f616ca83b598558cd48fc09be2100591f48f486191af7f8aa296dc693ff",
+        "span": [
+          394,
+          408
+        ]
+      },
+      "sense_id": "s1",
+      "contributor": {
+        "model": "claude-opus-5-5",
+        "family": "anthropic",
+        "task": "wc-v9-next"
+      },
+      "review": null
+    }
+  }
+}

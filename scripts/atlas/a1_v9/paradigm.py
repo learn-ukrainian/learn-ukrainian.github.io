@@ -114,20 +114,32 @@ class StressContext:
         self.binding = ulif_binding
         self._entry_rows: list[dict[str, Any]] | None = None
 
-    def _from_bound_entry(self, form: str, tags: str | None) -> dict[str, Any]:
+    def lists(self, form: str, tags: str | None) -> bool:
+        """The bound ULIF entry prints this form in this slot (stress marked or not)."""
+        if self.binding.get("state") != "bound":
+            return False
+        return bool(self._slot_rows(form, tags, stressed_only=False))
+
+    def _slot_rows(self, form: str, tags: str | None, *, stressed_only: bool = True) -> list[dict[str, Any]]:
         if self._entry_rows is None:
-            self._entry_rows = self.readers.ulif_forms(self.binding["ulif_entry_id"])
+            # A homonym card may bind several same-stress ULIF entries (one per ULIF sense
+            # group); a slot's readings must then agree across all of them.
+            entry_ids = self.binding.get("ulif_entry_ids") or [self.binding["ulif_entry_id"]]
+            self._entry_rows = [row for entry in entry_ids for row in self.readers.ulif_forms(entry)]
         parts = set(tag_parts(tags or ""))
         if parts & {"m", "f", "n"}:
             parts.add("s")  # VESUM past and adjective genders imply the singular ULIF prints
         # A ULIF row fits when every slot tag it prints is in the VESUM analysis.
-        rows = [
+        return [
             row
             for row in self._entry_rows
             if row["form"] == form.lower()
-            and ACUTE in (row["stressed"] or "")
+            and (ACUTE in (row["stressed"] or "") or not stressed_only)
             and all(tag in parts for tag in row["tags"] if tag in SLOT_TAGS)
         ]
+
+    def _from_bound_entry(self, form: str, tags: str | None) -> dict[str, Any]:
+        rows = self._slot_rows(form, tags)
         stressed = sorted({row["stressed"] for row in rows})
         if not rows:
             return {"state": "unresolved:ulif_slot_omitted", "readings": []}
