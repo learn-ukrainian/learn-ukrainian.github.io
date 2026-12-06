@@ -553,7 +553,7 @@
       "properties": {
         "audio_source": {
           "type": "object",
-          "description": "Attribution for a playable audio clip. The existing channel names the publisher.",
+          "description": "Author and HTTPS publisher page for the playable recording. The existing channel names the publisher. Assembly shows a linked credit beside the player and reports missing attribution in older packs.",
           "properties": {
             "author": {
               "type": "string",
@@ -564,7 +564,16 @@
               "pattern": "^https://[^\\s]+$"
             }
           },
-          "required": ["author", "url"],
+          "required": [
+            "author",
+            "url"
+          ],
+          "examples": [
+            {
+              "author": "Anna Ohoiko",
+              "url": "https://www.ukrainianlessons.com/ph-essential/"
+            }
+          ],
           "additionalProperties": false
         },
         "id": {

@@ -308,7 +308,7 @@
       "properties": {
         "audio_source": {
           "type": "object",
-          "description": "Attribution for a playable audio clip. The existing channel names the publisher.",
+          "description": "Required when building a new pack with a local audio recording. Give the author and the HTTPS publisher page for this clip. The existing channel names the publisher and the top-level url is the playable file.",
           "properties": {
             "author": {
               "type": "string",
@@ -319,7 +319,16 @@
               "pattern": "^https://[^\\s]+$"
             }
           },
-          "required": ["author", "url"],
+          "required": [
+            "author",
+            "url"
+          ],
+          "examples": [
+            {
+              "author": "Anna Ohoiko",
+              "url": "https://www.ukrainianlessons.com/ph-essential/"
+            }
+          ],
           "additionalProperties": false
         },
         "id": {
