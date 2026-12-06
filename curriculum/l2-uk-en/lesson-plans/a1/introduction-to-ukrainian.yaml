@@ -3,7 +3,7 @@ module: introduction-to-ukrainian
 level: a1
 sequence: 1
 slug: introduction-to-ukrainian
-version: '24.0'
+version: '25.0'
 title: Українська мова
 subtitle: History, resilience, melody, and first spoken greetings
 focus: Corpus-grounded history and beauty of Ukrainian from Kyivan Rus' through three centuries of suppression and
@@ -70,6 +70,7 @@ changelog:
 - '22.0 (2026-12-06): Resolve Contract 1 Pass 6 findings (a1-20-m1-c1-06 F-01, F-02, F-03, F-05, F-06; F-04 MINOR pack description left unchanged as residual) with driver GO: name the English-labelled s1/s2 recording players as the self-check route in L2 s4 (F-01); specify explicit playback routes for inline a1/a2 and workbook a5 via English-labelled s1/s2 recording players/links (F-02); reword Peter I 1720 decree in L1 s3 to restricting Ukrainian book printing (F-03); add English direct-address gloss for vocative Oleh in L1 s4 (F-05); turn L2 a5 nich clause into a listening identification prompt (F-06).'
 - '23.0 (2026-12-06): Resolve Contract 1 Pass 7 findings (a1-20-m1-c1-07 F-01 MAJOR, F-02 MINOR, F-03 MINOR) with driver GO; a1-20-m1-c1-06 F-04 MINOR pack description stays a residual: give the L2 a5 listening identification step neutral clip labels (Greeting Clips A-C, standalone Clips 1-4 in an order that does not mirror the greetings) and reveal the paired forms and glosses only after listening (F-01); state in L2 s4 Turn 3 that the learner has read their own route number before the question (F-02); name Povist mynulykh lit as compiled by Nestor the Chronicler in L1 s2 (F-03).'
 - '24.0 (2026-12-06): Resolve Contract 1 Pass 8 findings (a1-20-m1-c1-08) with driver GO from turn-a1-21: pair each L1 s4 diminutive suffix with its own example and name -echok for rizhechok (F-01; T-021 for the adjective suffixes and all three words, Pravopys 2019 section 32 item 8 for the noun suffix -echok only); place the hromady in Dnipro Ukraine in L1 s3 (F-04, T-018); cue L2 a5 learners to match the last word of each greeting to the numbered clip that sounds most like it (F-03). F-02 (rendered clip links and after-listening reveal) is checked on the built lesson and preview; F-05 (pack V-004 description, same as a1-20-m1-c1-06 F-04) stays a residual.'
+- '25.0 (2026-12-06): Make lesson 2 buildable after the a1-21-m1b writer evidence gaps, with driver GO from turn-a1-21 (14:45Z): teach Dobryi den! as the polite greeting used during the day, as T-024 and V-004 support, and drop the any-time-of-day claim from L2 s1, a1, s4 and the V-004 use (closes a1-20-m1-c1-08 F-05 and a1-20-m1-c1-09 F-02); replace the workbook Observe a5, whose recording links and after-listening reveal the activity renderer cannot show, with a recording-hosted listening quiz on V-011..V-014 that keeps its time-of-day listening objective, and drop V-003..V-005 from s3 evidence because no s3 activity plays them any longer; drop the s4 context sentence that only restated the turn count (a1-20-m1-c1-09 F-03).'
 arc_ref:
   level: a1
   position: 1
@@ -316,14 +317,14 @@ lessons:
       Present nine recorded Ukrainian greetings, courtesy formulas, and farewells grounded in T-024 with recordings
       V-002 through V-010, placing each Ukrainian expression first followed by an em-dash English gloss and the exact
       social situation where it is used: «Привіт!» — Hi! (informal, greeting a friend or peer; V-002), «Добрий день!»
-      — Hello / Good day! (general polite greeting usable any time of day; V-004), «Доброго ранку!» — Good morning!
-      (polite morning alternative; V-003), «Добрий вечір!» — Good evening! (polite evening alternative; V-005),
+      — Hello / Good day! (polite greeting used during the day; V-004), «Доброго ранку!» — Good morning! (polite
+      morning greeting; V-003), «Добрий вечір!» — Good evening! (polite evening greeting; V-005),
       «Дякую!» — Thank you! (when someone hands you something or helps you; V-007), «Будь ласка!» — Please / You're
       welcome! (making a polite request or replying after someone says Дякую!; V-008), «Вибачте!» — Excuse me!
       (apologising when bumping past someone in a doorway or getting attention politely; V-009), «Бувай!» — Bye!
       (informal farewell to one friend; V-010), and «До побачення!» — Goodbye! (polite farewell; V-006). Then introduce
-      the first two interactive formats in one concrete sentence each: Observe (a1) invites noticing informal vs
-      general polite greetings and time-of-day alternatives across the recordings without scoring, and Phrase Table
+      the first two interactive formats in one concrete sentence each: Observe (a1) invites noticing the informal
+      greeting against the polite greetings and the time of day each polite greeting fits, without scoring, and Phrase Table
       (a2) organises all nine taught expressions into functional columns with social cues for spoken rehearsal.
     introduces:
       letters: []
@@ -415,9 +416,6 @@ lessons:
       - W-096
       - W-236
     evidence:
-    - V-003
-    - V-004
-    - V-005
     - V-006
     - V-008
     - V-009
@@ -466,23 +464,23 @@ lessons:
       action: respond
       context_en: >
         You step onto a bus in Ukraine and run into either a close friend or a neighbour at a chosen time of day
-        (morning, midday, or evening). Four clear English cues prompt your four spoken Ukrainian turns.
+        (morning, midday, or evening).
       instruction_en: >
         Say four taught Ukrainian turns aloud from memory before opening the self-check recordings: (1) Greeting —
-        choose either the informal friend branch or the polite neighbour branch (use the general polite greeting usable
-        any time of day, or the time-specific morning or evening alternative); (2) Courtesy — respond to a
+        choose either the informal friend branch or the polite neighbour branch (in the neighbour branch, use the polite
+        greeting that fits your chosen time of day: morning, midday, or evening); (2) Courtesy — respond to a
         register-matched cue: in either branch, they hand back your dropped bag OR thank you for holding the door; in
         the polite neighbour branch only, you bump past them in the doorway; (3) Short reply — respond to one concrete
         question: you have just read your own route number on the bus route sign, and they glance at the sign and ask
         "Is this your bus?" OR they ask "How are things?"; (4)
         Farewell — part ways matching your Turn 1 register (informal farewell for the friend branch, or polite farewell
         for the neighbour branch). After speaking all four turns from memory, scroll up to the s1 and s2 recording
-        players—each labelled by its English situation cue (informal friend greeting, general polite / morning / evening
+        players—each labelled by its English situation cue (informal friend greeting, polite morning / daytime / evening
         greeting, receiving help, answering thanks, polite doorway apology, yes/no confirmation, "How are things?"
         reply, and informal / polite farewell)—and replay the matching recording to check each turn.
       response_mode: spoken
       success_criteria_en:
-      - Turn 1 matches your chosen relationship and register from s1 (informal greeting for the friend branch; general polite greeting or time-specific morning/evening polite greeting for the neighbour branch).
+      - Turn 1 matches your chosen relationship and register from s1 (informal greeting for the friend branch; for the neighbour branch, the polite greeting that fits the chosen time of day).
       - Turn 2 matches both the chosen courtesy cue and the branch register from s1 (expressing thanks or answering thanks in either branch; polite doorway apology in the neighbour branch only).
       - Turn 3 matches the chosen question cue from s2 (yes/no confirmation or "How are things?" reply) and aligns with the self-check recording.
       - Turn 4 matches the register of Turn 1 (informal farewell after the informal greeting, or polite farewell after a polite greeting).
@@ -495,8 +493,8 @@ lessons:
     focus: >
       Present the four taught greetings from s1 (Привіт!, Доброго ранку!, Добрий день!, Добрий вечір!) with their
       English meanings and explicit cues to replay the four labelled s1 recording players immediately above (V-002
-      through V-005), prompting learners to listen to each clip and notice which greeting is informal for a friend, which
-      polite greeting works at any time of day, and which two serve as morning and evening alternatives. Unscored
+      through V-005), prompting learners to listen to each clip and notice which greeting is informal for a friend and which
+      polite greeting fits the morning, the day, and the evening. Unscored
       observation.
     targets:
     - W-074
@@ -668,25 +666,64 @@ lessons:
       - W-294
     learner_reads: []
   - id: a5
-    type: observe
+    type: quiz
     placement: workbook
     focus: >
-      Provide explicit recording links inside this workbook Observe prompt under neutral clip labels only, with no
-      Ukrainian form or English gloss beside any clip while the learner listens: Greeting Clips A, B and C play V-003,
-      V-004 and V-005, and standalone Clips 1, 2, 3 and 4 play V-012, V-014, V-011 and V-013. Prompt learners to replay
-      each greeting clip, listen to its last word, find the numbered clip that sounds most like that last word, and
-      identify which numbered clip has no partner among the three greetings. Only after listening, reveal the pairs with their Ukrainian forms and English
-      glosses—Clip A Good morning «Доброго ранку!» with Clip 3 morning «ранок», Clip B Hello / Good day «Добрий
-      день!» with Clip 1 day «день», Clip C Good evening «Добрий вечір!» with Clip 4 evening «вечір»—and Clip 2 night
-      «ніч» as the clip with no partner. Unscored observation with zero Cyrillic decoding required.
+      Play each of the four taught time-of-day recordings—V-012 (день), V-014 (ніч), V-011 (ранок), and V-013 (вечір),
+      in that order—and choose which part of the day the learner hears: morning, day, evening, or night. Give concrete
+      per-option feedback naming the part of the day each word means. Do not reveal the Ukrainian word in the question
+      stems.
     targets:
     - W-237
     - W-076
     - W-200
     - W-220
-    - W-288
-    - W-287
-    - W-289
+    options: []
+    item_kinds:
+    - kind: listening
+      options_from: glosses
+      host:
+        kind: video
+        ref: V-012
+      target_record: W-076
+      option_records:
+      - W-076
+      - W-237
+      - W-200
+      - W-220
+    - kind: listening
+      options_from: glosses
+      host:
+        kind: video
+        ref: V-014
+      target_record: W-220
+      option_records:
+      - W-220
+      - W-237
+      - W-076
+      - W-200
+    - kind: listening
+      options_from: glosses
+      host:
+        kind: video
+        ref: V-011
+      target_record: W-237
+      option_records:
+      - W-237
+      - W-076
+      - W-200
+      - W-220
+    - kind: listening
+      options_from: glosses
+      host:
+        kind: video
+        ref: V-013
+      target_record: W-200
+      option_records:
+      - W-200
+      - W-237
+      - W-076
+      - W-220
     learner_reads: []
   videos:
   - evidence: V-002
@@ -694,7 +731,7 @@ lessons:
   - evidence: V-003
     use: Spoken model for the morning greeting.
   - evidence: V-004
-    use: Spoken model for the general polite greeting.
+    use: Spoken model for the polite daytime greeting.
   - evidence: V-005
     use: Spoken model for the evening greeting.
   - evidence: V-006
