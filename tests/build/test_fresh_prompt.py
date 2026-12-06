@@ -839,7 +839,7 @@ def _citing(plan_entry, ids, **changes):
     return {**plan_entry, "steps": steps, **changes}
 
 
-def _render(plan_entry, learner_state, cited, *, recap=False):
+def _render(plan_entry, learner_state, cited, *, recap=False, built=()):
     common = dict(
         cited_records=cited,
         learner_state=learner_state,
@@ -853,17 +853,17 @@ def _render(plan_entry, learner_state, cited, *, recap=False):
         style_card_path=CARDS_DIR / "a1.md",
     )
     if recap:
-        return render_recap_prompt(plan_entry, built_lessons=[], **common)
+        return render_recap_prompt(plan_entry, built_lessons=list(built), **common)
     return render_lesson_prompt(plan_entry, **common)
 
 
-def _check(prompt, plan_entry, learner_state, *, recap=False):
+def _check(prompt, plan_entry, learner_state, *, recap=False, built=()):
     return check_rendered_prompt(
         prompt,
         plan_entry,
         CARDS_DIR / "a1.md",
         is_recap=recap,
-        built_lessons=[],
+        built_lessons=list(built),
         learner_state=learner_state,
         word_store=SAMPLE_WORD_STORE,
     )
@@ -917,6 +917,35 @@ def test_every_pack_record_kind_renders_from_its_schema_fields(sample_plan_entry
     assert "W-555" not in prompt  # an example's sentence_ref is engine data, not writer input
     assert "None" not in block and "Raw:" not in prompt and "{'" not in block
     assert _check(prompt, plan, sample_learner_state, recap=recap).errors == []
+
+
+def test_recap_admits_record_ids_only_inside_the_verbatim_built_pages(sample_plan_entry, sample_learner_state):
+    """Defect class: record ids in a built page's component props failed the recap check as uncited, while an
+    uncited id anywhere else in a recap prompt, or a page that is not the built lesson passed in, must still fail."""
+    plan = {**_citing(sample_plan_entry, ALL_KINDS), "kind": "recap", "lesson": {"module": "a1/sounds-intro", "n": 2}}
+    page = (
+        '<Quiz items={[{"host": {"kind": "video", "ref": "V-906"}}]} />\n<GroupSort groups={[{"record": "W-907"}]} />\n'
+    )
+    built = [{"n": 1, "title": "Lesson 1", "content": page, "sha256": hashlib.sha256(page.encode()).hexdigest()}]
+    prompt = _render(plan, sample_learner_state, ALL_KINDS, recap=True, built=built)
+    assert "V-906" in prompt and "W-907" in prompt
+    assert _check(prompt, plan, sample_learner_state, recap=True, built=built).errors == []
+
+    outside = prompt.replace("<!-- END BUILT_LESSONS -->", "<!-- END BUILT_LESSONS -->\nUse W-907 here.", 1)
+    in_block = prompt.replace("SHA-256: `", "See V-906. SHA-256: `", 1)
+    for leaked in (outside, in_block):
+        errors = _check(leaked, plan, sample_learner_state, recap=True, built=built).errors
+        assert any("uncited_record_id" in e for e in errors)
+    other_page = [{**built[0], "content": page.replace("V-906", "V-908")}]
+    assert any(
+        e.startswith("built_lesson_mismatch")
+        for e in _check(prompt, plan, sample_learner_state, recap=True, built=other_page).errors
+    )
+    unmarked = prompt.replace("<!-- BEGIN BUILT_LESSONS -->", "", 1)
+    assert any(
+        e.startswith("missing_built_lessons_marker")
+        for e in _check(unmarked, plan, sample_learner_state, recap=True, built=built).errors
+    )
 
 
 @pytest.mark.parametrize(
