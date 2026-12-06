@@ -77,7 +77,7 @@ arc_ref:
   position: 1
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/introduction-to-ukrainian.yaml
-  sha256: '1a38fb444053e9a2b66df6768e65352d4d8e89d57ee57aa37d8d560226bd4b7b'
+  sha256: '36061c9a1cabdf47abfc374a65cb0edab8e9b5de280a8cffaa1fb3e55be82e71'
 lessons:
 - n: 1
   slug: about-ukrainian
