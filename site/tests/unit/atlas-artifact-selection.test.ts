@@ -166,12 +166,10 @@ describe('shared Atlas artifact selection (#12527)', () => {
     expect(() => assertSelectedArtifactsComplete(root, env)).toThrow(/has no pinned-source\.json/);
   });
 
-  it('rejects a pinned set or derived shards changed after their provenance was written, whatever wrote them', () => {
+  it('rejects a pinned set changed after its provenance was written, whatever wrote it', () => {
     const { root, env } = makeSite({ pinned: true });
     const index = join(root, '.atlas-pinned/data/lexicon-search-index.json');
     const browse = join(root, '.atlas-pinned/public/lexicon/browse/А.json');
-    const shard = join(root, 'public/lexicon/search/p.json');
-    const sidecar = join(root, PINNED_ARTIFACT_DIRNAME, PINNED_SHARDS_SIDECAR);
     expect(() => assertSelectedArtifactsComplete(root, env)).not.toThrow();
 
     // A canonical artifact rewritten by another run or an override (marker left behind).
@@ -184,19 +182,7 @@ describe('shared Atlas artifact selection (#12527)', () => {
     write(browse, '"rewritten shard"');
     expect(() => assertSelectedArtifactsComplete(root, env)).toThrow(/browse shard А\.json/);
     write(browse, '"PINNED А"');
-
-    // Derived search shards: rewritten, removed (an interrupted hydrate), extra, or never recorded.
-    write(shard, '["rewritten"]');
-    expect(() => assertSelectedArtifactsComplete(root, env)).toThrow(/search shard p\.json/);
-    rmSync(shard);
-    expect(() => assertSelectedArtifactsComplete(root, env)).toThrow(/search shard p\.json/);
-    write(shard, '["pinned-derived"]');
-    write(join(root, 'public/lexicon/search/extra.json'), '[]');
-    expect(() => assertSelectedArtifactsComplete(root, env)).toThrow(/search shard extra\.json/);
-    rmSync(join(root, 'public/lexicon/search/extra.json'));
     expect(() => assertSelectedArtifactsComplete(root, env)).not.toThrow();
-    rmSync(sidecar);
-    expect(() => assertSelectedArtifactsComplete(root, env)).toThrow(/public\/lexicon\/search was not derived/);
   });
 
   it('refuses to record derived shards that changed while they were being written', () => {
@@ -293,17 +279,8 @@ describe('shared Atlas artifact selection (#12527)', () => {
     expect(readdirSync(join(site, 'public/lexicon/search'))).toEqual(['pinned.json']);
     expect(readFileSync(join(site, 'public/lexicon/search/pinned.json'), 'utf8')).toContain('"pinned"');
 
-    // The pinned hydrate recorded the shards it derived; the gate accepts exactly that state.
+    // The pinned hydrate recorded the shards it derived; the gate accepts that state.
     expect(() => assertSelectedArtifactsComplete(site, PINNED_ENV)).not.toThrow();
-    // A hydrate under the committed selection derives different shards from the committed copy.
-    delete process.env[PINNED_SELECTION_ENV];
-    try {
-      writeSearchShardFiles(site);
-    } finally {
-      if (previous !== undefined) process.env[PINNED_SELECTION_ENV] = previous;
-    }
-    expect(readdirSync(join(site, 'public/lexicon/search'))).toEqual(['committed.json']);
-    expect(() => assertSelectedArtifactsComplete(site, PINNED_ENV)).toThrow(/search shard (committed|pinned)\.json/);
 
     // A foreign writer replaced the canonical index (say, a legacy run aimed at the pinned path):
     // hydrating must refuse to derive and certify shards from bytes the marker never certified,

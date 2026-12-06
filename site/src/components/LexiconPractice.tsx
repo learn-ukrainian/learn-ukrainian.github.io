@@ -98,11 +98,13 @@ import {
   CEFR_LEVELS,
   LEARNER_LEVEL_STORAGE_KEY,
   calculateModeLevelRequirement,
+  firstUkrainianLetter,
   isCefrAtLeast,
   normalizeCefrLevel,
   parseCefrLevel,
   type CefrLevel,
   type ModeLevelRequirement,
+  type UkrainianLetter,
 } from '../lib/lexicon/levels';
 import { dateSeed, deckSeed, pickDaily, reRollSeed, type DailyWord } from '../lib/lexicon/daily';
 import { pickDailyForLevel } from '../lib/lexicon/daily-card';
@@ -123,7 +125,7 @@ import { selectionReport } from '../lib/lexicon/practice-report-selection';
 import { bindDailyReport } from '../lib/lexicon/practice-report-daily';
 import { usablePracticeSentenceEnglish } from '../lib/lexicon/practice-sentence-en';
 import { heritageMatchPairSource, selectHeritagePracticePresentation, type HeritagePracticeContext } from '../lib/lexicon/practice-activity-adapters';
-import { searchShardForQuery, type SearchRow, type SearchShardManifest } from '../lib/lexicon/search';
+import { type SearchRow } from '../lib/lexicon/search';
 import {
   appendDrillFields,
   concatDrillFields,
@@ -247,45 +249,24 @@ async function resolveDeckKeyMetadata(
   // download any Atlas index artifact in that case.
   if (unresolved.length === 0) return resolutions;
 
-  let rows: SearchRow[] = [];
-  let needsFullIndexFallback: boolean;
-  try {
-    const manifest = await getShardJson<SearchShardManifest>('/lexicon/search-shards.json', cache);
-    const shardPaths = Array.from(
-      new Set(
-        unresolved.flatMap((key) =>
-          keyLookupVariants(key)
-            .map((variant) => searchShardForQuery(manifest, variant)?.path)
-            .filter((path): path is string => Boolean(path)),
-        ),
+  // Resolve unresolved custom-deck keys from the per-letter Atlas browse shards
+  // (`/lexicon/browse/{letter}.json`). Soft-empty on any fault: this path only
+  // resolves optional glosses for custom-deck keys and never fails a session.
+  const browsePaths = Array.from(
+    new Set(
+      unresolved.flatMap((key) =>
+        keyLookupVariants(key)
+          .map((variant) => firstUkrainianLetter(variant))
+          .filter((letter): letter is UkrainianLetter => letter !== null)
+          .map((letter) => `/lexicon/browse/${encodeURIComponent(letter)}.json`),
       ),
-    );
-    if (shardPaths.length === 0) {
-      needsFullIndexFallback = true;
-    } else {
-      rows = (await Promise.all(
-        shardPaths.map((path) => getShardJson<SearchRow[]>(path, cache)),
-      )).flat();
-      const shardRowsByKey = searchRowsByKey(rows);
-      needsFullIndexFallback = unresolved.some(
-        (key) => !keyLookupVariants(key).some((variant) => shardRowsByKey.has(variant)),
-      );
-    }
-  } catch {
-    needsFullIndexFallback = true;
-  }
-
-  if (needsFullIndexFallback) {
-    // Last resort only: older/static deployments can lack a manifest or a
-    // relevant shard even though their legacy complete index still has the row.
-    // Last resort only: older/static deployments can lack a manifest or a
-    // relevant shard even though their legacy complete index still has the row.
-    // Soft-empty on *any* fault here: this path only resolves optional glosses
-    // for custom-deck keys. Drill shards use softSkipUnpublishedDrillShard so a
-    // 5xx cannot look like an empty deck (#6768); do not elevate this fallback
-    // into a session-killing error.
-    rows = await getShardJson<SearchRow[]>('/lexicon/search-index.json', cache).catch(() => []);
-  }
+    ),
+  );
+  const rows = (
+    await Promise.all(
+      browsePaths.map((path) => getShardJson<SearchRow[]>(path, cache).catch(() => [])),
+    )
+  ).flat();
 
   const atlasByKey = searchRowsByKey(rows);
   for (const key of unresolved) {

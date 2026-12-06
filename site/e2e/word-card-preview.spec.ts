@@ -842,7 +842,7 @@ async function readability(page: import('@playwright/test').Page, origin: string
   expect(results).toHaveLength(20); expect(captures).toHaveLength(10);
   expect(errors).toEqual([]); expect(failedRequests).toEqual([]); expect(consoleErrors).toEqual([]);
   expect(http.filter(response => response.status >= 400)).toEqual([]);
-  expect(http.some(response => response.url.endsWith('/lexicon/search-shards.json') && response.status === 200)).toBe(true);
+  expect(http.some(response => /\/lexicon\/search(-index|-aliases|-shards)?(\/|\.json)/.test(response.url))).toBe(false);
   writeFileSync(join(screens, 'operator-captures.json'), JSON.stringify({ captures, screenshotCount: captures.length * 2,
     unequalPairs: captures.filter(c => c.initial.sha256 !== c.creditsOpened.sha256).length, errors, failedRequests, consoleErrors, http, navigation }, null, 2));
   await info.attach('operator-captures', { path: join(screens, 'operator-captures.json'), contentType: 'application/json' });
@@ -1433,7 +1433,7 @@ test.describe('C37 candidate in-page search', () => {
     await page.waitForURL(url => url.pathname === '/lexicon/');
     const landing = page.locator('[data-word-atlas]');
     await expect(landing).toBeVisible();
-    await expect(landing.locator('#lexicon-landing-search-input')).toBeVisible();
+    await expect(landing.locator('.lexicon-letter-grid a').first()).toBeVisible();
   });
 
   test('C37 current and candidate controls stay unique and independent', async ({ page }) => {

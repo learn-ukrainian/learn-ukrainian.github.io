@@ -334,18 +334,12 @@ describe("WordAtlasClientShell React mount", () => {
     expect(document.querySelectorAll("[data-word-atlas-state]")).toHaveLength(0);
   });
 
-  test("not_found via search-index preflight never requests current.json", async () => {
+  test("not_found resolves from HttpAtlasDataSource without requesting removed search endpoints", async () => {
     const requested: string[] = [];
-    const fetchImpl = (async (input: RequestInfo | URL) => {
-      const url = String(input);
-      requested.push(url);
-      if (url.includes("search-index.json")) {
-        return new Response(JSON.stringify([{ l: "прапор", s: "прапор", g: "flag" }]), {
-          status: 200,
-          headers: { "content-type": "application/json" },
-        });
-      }
-      return new Response("should-not-fetch", { status: 500 });
+    const baseFetch = fixtureFetchImpl();
+    const fetchImpl = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      requested.push(String(input));
+      return baseFetch(input, init);
     }) as typeof fetch;
 
     render(
@@ -359,105 +353,28 @@ describe("WordAtlasClientShell React mount", () => {
       expect(screen.getByRole("alert")).toHaveAttribute("data-word-atlas-state", "not_found");
     });
     expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(/Word not found|Слово не знайдено/);
-    expect(requested.some((url) => url.includes("current.json"))).toBe(false);
-    expect(requested.some((url) => url.includes("search-index.json"))).toBe(true);
+    expect(requested.some((url) => url.includes("search-index.json") || url.includes("search-aliases.json"))).toBe(false);
+    expect(screen.getByRole("link", { name: /Browse A–Z|Перегляд А–Я/ })).toHaveAttribute("href", "/lexicon/browse/");
   });
-});
 
-// Real React mount and shared search, without an Astro child.
-test("article insertion cannot lose search input before passive effects bind the widget", async () => {
-  const rows: SearchRow[] = [{ l: "прапор", s: "прапор", g: "flag" }];
-  vi.stubGlobal("fetch", async (input: RequestInfo | URL) =>
-    String(input).endsWith("search-index.json")
-      ? Response.json(rows)
-      : new Response("missing", { status: 404 }),
-  );
-  for (let mount = 0; mount < 2; mount++) {
-    const container = document.createElement("div");
-    document.body.append(container);
-    let boundAtInsertion = false;
-    const observer = new MutationObserver(() => {
-      const input = container.querySelector<HTMLInputElement>("[data-atlas-typeahead-input]");
-      if (!input) return;
-      observer.disconnect();
-      boundAtInsertion = input.closest("[data-atlas-typeahead]")?.getAttribute("data-atlas-typeahead-ready") === "true";
-      fireEvent.input(input, { target: { value: "прапор" } });
+  test("mounted word article renders cleanly without dictionary search controls or search fetches", async () => {
+    const requested: string[] = [];
+    const baseFetch = fixtureFetchImpl();
+    const fetchImpl = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      requested.push(String(input));
+      return baseFetch(input, init);
+    }) as typeof fetch;
+    const view = render(
+      createElement(WordAtlasClientShell, {
+        pathname: "/lexicon/прапор/",
+        assetBaseUrl: "/atlas",
+        fetchImpl,
+      }),
+    );
+    await waitFor(() => {
+      expect(view.container.querySelector("[data-word-atlas]")).not.toBeNull();
     });
-    observer.observe(container, { childList: true, subtree: true });
-    try {
-      const view = render(createElement(WordAtlasClientShell, {
-        pathname: "/lexicon/прапор/", assetBaseUrl: "/atlas", fetchImpl: fixtureFetchImpl(),
-      }), { container });
-      await waitFor(() => expect(container.querySelector(
-        '[data-atlas-typeahead-list] a[href="/lexicon/%D0%BF%D1%80%D0%B0%D0%BF%D0%BE%D1%80/"]',
-      )).not.toBeNull());
-      expect(boundAtInsertion).toBe(true);
-      const input = screen.getByRole("combobox");
-      fireEvent.keyDown(input, { key: "Escape" });
-      expect(input).toHaveAttribute("aria-expanded", "false");
-      expect(input).toHaveValue("прапор");
-      fireEvent.keyDown(input, { key: "Escape" });
-      expect(input).toHaveValue("");
-      view.unmount();
-      fireEvent.input(input, { target: { value: "прапор" } });
-      expect(input).toHaveAttribute("aria-expanded", "false");
-      expect(input.closest("[data-atlas-typeahead]")).not.toHaveAttribute("data-atlas-typeahead-ready");
-    } finally {
-      observer.disconnect();
-    }
-  }
-});
-
-test.each([
-  { name: "missing result", rows: [] },
-  { name: "row without required gloss", rows: [{ l: "прапор", s: "прапор" }] },
-  { name: "valid null gloss", rows: [{ l: "прапор", s: "прапор", g: null }] },
-])("mounted search distinguishes $name from binding failure across mounts", async ({ name, rows }) => {
-  vi.stubGlobal("fetch", async (input: RequestInfo | URL) =>
-    String(input).endsWith("search-index.json")
-      ? Response.json(rows)
-      : new Response("missing", { status: 404 }),
-  );
-  for (let mount = 0; mount < 2; mount++) {
-    const view = render(createElement(WordAtlasClientShell, {
-      pathname: "/lexicon/прапор/", assetBaseUrl: "/atlas", fetchImpl: fixtureFetchImpl(),
-    }));
-    const input = await screen.findByRole("combobox");
-    expect(input.closest("[data-atlas-typeahead]")).toHaveAttribute("data-atlas-typeahead-ready", "true");
-    fireEvent.input(input, { target: { value: "прапор" } });
-    const list = view.container.querySelector("[data-atlas-typeahead-list]");
-    if (name === "valid null gloss") {
-      await waitFor(() => expect(list?.querySelector("a")).toHaveAttribute(
-        "href", "/lexicon/%D0%BF%D1%80%D0%B0%D0%BF%D0%BE%D1%80/",
-      ));
-    } else {
-      await waitFor(() => expect(list?.textContent).toContain("Нічого не знайдено"));
-      expect(list?.querySelector("a")).toBeNull();
-    }
-    fireEvent.keyDown(input, { key: "Escape" });
-    expect(input).toHaveAttribute("aria-expanded", "false");
-    view.unmount();
-  }
-});
-
-test("mounted word article searches actual results after mount and remount", async () => {
-  const searchRows = JSON.parse(readFileSync(resolve(process.cwd(), "src/data/lexicon-search-index.json"), "utf8"));
-  vi.stubGlobal("fetch", async (input: RequestInfo | URL) => {
-    const path = String(input);
-    return path.endsWith("search-index.json")
-      ? new Response(JSON.stringify(searchRows))
-      : new Response("missing", { status: 404 });
+    expect(view.container.querySelector("[data-atlas-typeahead]")).toBeNull();
+    expect(requested.some((url) => url.includes("search-index.json") || url.includes("search-aliases.json"))).toBe(false);
   });
-  const props = { pathname: "/lexicon/прапор/", assetBaseUrl: "/atlas", fetchImpl: fixtureFetchImpl() };
-  for (let mount = 0; mount < 2; mount++) {
-    const view = render(createElement(WordAtlasClientShell, props));
-    const input = await screen.findByRole("combobox");
-    fireEvent.input(input, { target: { value: "прапор" } });
-    await waitFor(() => expect(view.container.querySelector('[data-atlas-typeahead-list] a[href="/lexicon/%D0%BF%D1%80%D0%B0%D0%BF%D0%BE%D1%80/"]')).not.toBeNull());
-    fireEvent.keyDown(input, { key: "Escape" });
-    expect(input).toHaveAttribute("aria-expanded", "false");
-    view.unmount();
-    fireEvent.input(input, { target: { value: "прапор" } });
-    expect(input).toHaveAttribute("aria-expanded", "false");
-  }
 });

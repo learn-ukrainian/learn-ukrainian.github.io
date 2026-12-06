@@ -322,27 +322,6 @@ export function assertSelectedArtifactsComplete(siteRoot, env = process.env) {
         `${changed.length > 5 ? `, ${changed.length - 5} more` : ''}); regenerate it with the pinned hydrate`,
     );
   }
-  // public/lexicon/search/*.json is derived from the set by a separate step; it must still be
-  // exactly what that step wrote for this marker.
-  const sidecarPath = join(resolve(siteRoot), PINNED_ARTIFACT_DIRNAME, PINNED_SHARDS_SIDECAR);
-  const sidecar = existsSync(sidecarPath) ? JSON.parse(readFileSync(sidecarPath, 'utf8')) : null;
-  const markerSha256 = createHash('sha256').update(markerBytes).digest('hex');
-  const shardChanges = sidecar ? digestDifferences('search shard', sidecar.searchShards, digestDerivedSearchShards(siteRoot)) : [];
-  // The sidecar must also record that the shards were derived from the bytes the marker certifies.
-  const inputChanges = sidecar
-    ? digestDifferences(
-        'derivation input',
-        sidecar.inputs,
-        Object.fromEntries(SHARD_INPUT_NAMES.map((name) => [name, marker.files?.[name] ?? ''])),
-      )
-    : [];
-  if (!sidecar || sidecar.markerSha256 !== markerSha256 || shardChanges.length > 0 || inputChanges.length > 0) {
-    throw new AtlasArtifactSelectionError(
-      `public/lexicon/search was not derived from the pinned set in ${dataDir}` +
-        `${shardChanges.length + inputChanges.length > 0 ? ` (${[...inputChanges, ...shardChanges].slice(0, 5).join(', ')})` : ''};` +
-        ' run hydrate-lexicon-api-shards.ts with the pinned selection',
-    );
-  }
 }
 
 /**

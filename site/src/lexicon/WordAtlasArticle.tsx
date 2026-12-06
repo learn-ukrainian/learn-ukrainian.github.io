@@ -100,42 +100,6 @@ function ExtLink({
   );
 }
 
-function DefaultAtlasTypeahead() {
-  const id = "atlas-article-search";
-  const inputId = `${id}-input`;
-  const listId = `${id}-list`;
-  return (
-    <div className="atlas-typeahead" data-atlas-typeahead="">
-      <label htmlFor={inputId} className="atlas-typeahead-label sr-only">
-        Шукати слово в Лексиконі
-      </label>
-      <input
-        id={inputId}
-        type="search"
-        className="atlas-typeahead-input"
-        placeholder="офіс / ofis / office"
-        role="combobox"
-        aria-expanded="false"
-        aria-autocomplete="list"
-        aria-haspopup="listbox"
-        aria-controls={listId}
-        // React 19 SSR emits camelCase for autoComplete/spellCheck; use HTML names
-        // so prerendered markup matches Astro's autocomplete/spellcheck attributes.
-        {...({ autocomplete: "off", spellcheck: "false" } as Record<string, string>)}
-        data-atlas-typeahead-input=""
-      />
-      <ul
-        id={listId}
-        className="atlas-typeahead-list"
-        role="listbox"
-        aria-label="Результати пошуку"
-        hidden
-        data-atlas-typeahead-list=""
-      />
-    </div>
-  );
-}
-
 function hasForm(form: string | undefined) {
   return Boolean(form?.trim());
 }
@@ -1534,12 +1498,11 @@ export default function WordAtlasArticle({
 }: WordAtlasArticleProps) {
   const heteronyms = getEffectiveHeteronyms(record);
   const hasHeteronyms = Boolean(heteronyms && heteronyms.length > 1);
-  const typeahead = children ?? <DefaultAtlasTypeahead />;
 
   return (
     <div className={`${styles.root} word-atlas`} data-word-atlas="">
       <div className="word-switch">
-        {typeahead}
+        {children}
         <a className="atlas-button filter" href={safeHref("/lexicon/") ?? undefined}>До Атласу</a>
         <span className="poc-label">Атлас слів (Лексикон)</span>
       </div>
