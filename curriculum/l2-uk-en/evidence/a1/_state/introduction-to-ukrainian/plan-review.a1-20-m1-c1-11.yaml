@@ -1,0 +1,98 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-20-c1-m1"
+  attempt_id: "a1-20-m1-c1-11"
+  manifest_sha256: "b04a1a6286f044909c011d0925f21648841fdf100dd7d4795a2e8cd6c4eb95d8"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "66aee392df86ae16419734f5e77b962e56bcb78c63a066a2d3a735c7856a5f02"
+checks:
+  # L2 s4 fits an embedded recap. The learner chooses a relationship and situation,
+  # speaks from memory, then replays the matching recordings. The bus and register
+  # cues have a textbook precedent in search_text, 5-klas-etyka-meleshchenko-2022_s0132,
+  # rr-f85bd3e883f652bd1015, “Привітатися жестом.”
+  closing_shape: clean
+  title_describes_job: clean
+  title_quantities: clean
+  # verify_words rr-b93bbfd95b5ace120a4a; inspect_words rr-7e8da5274e89ce1d5102
+  # includes the clean sense-specific VESUM analyses. query_pravopys § 87,
+  # rr-05c95ef59cced94c0ec6, “Оле́же (й Оле́гу)”.
+  # check_russian_shadow for привіт, rr-793ddec222721f429b9d, “matches_russian”: false.
+  quoted_forms: [F-02]
+  # L1 distinguishes sound and print at overview level. L2 models fixed
+  # expressions by ear before recognition and spoken recall. search_text T-005,
+  # 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-8b64fe19f179a2b0b9e0,
+  # “В українському алфавіті 33 букви.”
+  sequencing: clean
+  # The historical orientation and oral practice have distinct jobs. The
+  # orientation examples carry no recall burden, and L2 stages audio rehearsal
+  # before the workbook and recap.
+  sizing: clean
+  # query_cefr_level, PULS 1541, rr-6faa2bf3720bfc591132, “ранок (A1, іменник)”.
+  # The привіт lookup missed (rr-76a3ec2359a69904f254). Early use is supported
+  # by search_resources, record 206, rr-5b3df20b20029222d8f2,
+  # “ULP 1-01 Informal Greetings in Ukrainian”. GRAC frequency remains unverified
+  # for привіт (rr-a1c440072b9470ad36bd).
+  inventory: clean
+  # The three inline formats move from noticing to spoken rehearsal to listening
+  # recognition. Both workbook activities use the same operation. The second
+  # concentrates on distinguishing all four day-part clips, including two the
+  # inline quiz omitted. No workbook rotation applies across the two lessons
+  # because L1 is about.
+  activities: [F-01]
+  # search_text T-024, 8-klas-ukrmova-avramenko-2025_s0104,
+  # rr-b424fc5e912941f11b18, “Добрий день! Щиро дякую! До побачення!”
+  # supports the etiquette functions. search_resources record 522,
+  # rr-c06affab0639c350a6b3, “Phrasebook: Essential Phrases”, identifies the
+  # publisher source. The 15 local clip hashes match the manifest records.
+  # Learner-facing playback remains a check for the rendered lesson.
+  evidence_fit: clean
+  # The position has no assigned Standard lines. search_resources records
+  # 206 and 317, rr-5b3df20b20029222d8f2, “ULP 1-02 Formal Greetings and
+  # Saying Goodbye in Ukrainian + Pronouns”, support the early oral precedent.
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  # L2 uses Ukrainian audio followed by an English gloss and a concrete
+  # social cue. The recap transfers those cues into a spoken bus encounter.
+  # search_text, 5-klas-etyka-meleshchenko-2022_s0132, rr-f85bd3e883f652bd1015,
+  # supplies a real-life bus greeting scenario for comparison.
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - { lesson: 2, activity: a4, field: focus, quote: "naming each phrase's meaning and social cue" }
+      - { lesson: 2, step: s1, field: teach, quote: "making a polite request or replying after someone says Дякую!" }
+    dimension: activity
+    severity: MINOR
+    claim: >-
+      The first workbook item pairs the isolated V-008 clip with the single W-291 gloss “please.”
+      That choice works as recognition among the offered answers. The feedback brief leaves
+      the response-to-thanks sense implicit, although s4 asks the learner to use it.
+      Sources search_text, 4-klas-ukrayinska-mova-zaharijchuk-2021-1_s0007, attests the reply.
+      Ask the feedback to mention both taught uses and the cue for each.
+    evidence: { receipt: "rr-90511bd85a2e7fa97ca5" }
+    expected: |-
+      поширені відповіді на подяку — прошу й будь
+      ласка.
+  - id: F-02
+    status: active
+    locations:
+      - { lesson: 1, step: s4, field: teach, quote: "four synonyms for horizon («небокрай», «обрій», «виднокруг», «горизонт»)" }
+    dimension: language
+    sub_dimension: register
+    severity: MINOR
+    claim: >-
+      The horizon example illustrates synonym richness. Sources search_slovnyk_me, ВТС
+      entry виднокруг, marks this sense as poetic. Label the word as poetic in the English
+      gloss so the example also shows how the synonyms differ in use.
+    evidence: { receipt: "rr-a9abd42abddbd477553a" }
+    expected: "виднокруг виднокру́г -у, ч., поет."
