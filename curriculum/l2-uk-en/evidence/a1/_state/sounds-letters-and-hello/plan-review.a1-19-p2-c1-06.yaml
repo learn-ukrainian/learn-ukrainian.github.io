@@ -1,0 +1,112 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-19-p2-c1"
+  attempt_id: "a1-19-p2-c1-06"
+  manifest_sha256: "6225231901785b6ab226bebe8b8a3e962ee46a0d8a5dafdf0ac7832e8c8f7acc"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "59edeae7234b699d840b592f06ed5ceccc4f5606ac714c39e34b95071fb70737"
+checks:
+  # Lesson 6 earns a standalone recap by asking the learner to choose a recipient,
+  # time and seat response, assemble a spoken exchange, and check a copied card.
+  # search_text, X-101/T-109, 8-klas-ukrmova-avramenko-2025_s0104,
+  # rr-f5ca3355eae3190f611e: “Вітання: Привіт!”
+  closing_shape: clean
+  # The headings describe the spoken and literacy work. The Ukrainian forms in
+  # English prose are objects of instruction or dictionary citations.
+  title_describes_job: clean
+  # The title and subtitle state no inventory quantity. The focus distinguishes
+  # the twelve acquired letters in the pinned sidecar from the alphabet reference.
+  title_quantities: clean
+  # verify_words rr-10cf7da67c2ee773d367 found the lowercase lexical form;
+  # inspect_words rr-4740dbfc0672f7849921: “**ні** — CLEAN (clean=1, marked=0)”.
+  # search_text rr-f5ca3355eae3190f611e attests sentence-initial “Привіт!”
+  # in 8-klas-ukrmova-avramenko-2025_s0104. Lesson 3 teaches «ні» before the recap.
+  # check_russian_shadow for «ні», rr-6e332e39027221953fa4: “"matches_russian": false”.
+  quoted_forms: clean
+  sequencing: [F-01]
+  # The first three lessons integrate manageable letter sets with usable phrases.
+  # The following lessons give stress, courtesy and time-of-day choices their own
+  # practice before the learner combines the material in the encounter.
+  sizing: clean
+  # PULS row 1541, query_cefr_level rr-d783b5dd8cf54900255b: “ранок (A1, іменник)”.
+  # Lesson 4 retrieves the earlier time words for stress and lesson 5 retrieves
+  # them for greetings. Formula suitability rests on their conversational role
+  # and source models. A CEFR level for a verb lemma does not classify its formula.
+  inventory: [F-03]
+  # The plan-stage workbook report shows a progression from matching and
+  # comparison to sorting, reconstructing print, hearing stress, repairing a
+  # greeting and ordering turns. Repeated quizzes change the learner operation.
+  # L1 a4 now fairly compares visible letters with replay support. search_text,
+  # T-110, 5-klas-ukrmova-avramenko-2022_s0083, rr-f2ad227b33a27c258bbc:
+  # “[йа], [йу], [йе] — два звуки:”.
+  # In the recap, the recording-supported route requires Ukrainian choices and
+  # spoken turns. The text route preserves supported reading and copying.
+  activities: clean
+  # search_slovnyk_me, ВТС “бувати”, rr-b2f0dd27134a503643bf:
+  # “усталена формула прощання з однією особою”.
+  # verify_stress rr-a2a34258ef87c276b91c, rr-bd9de016e2521e07c3f4,
+  # rr-60aef90e870bbfd7de37 and rr-46200c03211ad3d44a54 returns
+  # “приві́т”, “ра́нок”, “ве́чір” and “до́бре” for the stress work.
+  evidence_fit: [F-02]
+  # Lesson 4 serves pinned Standard lines 586 and 596 through recorded word
+  # stress and the approved unscored contour preview. search_text, T-111,
+  # 8-klas-ukrmova-zabolotnyi-2025_s0047, rr-3e4f23769d5716ed7c5e:
+  # “В усному мовленні в кінці розповідного речення тон понижуємо.”
+  # search_resources rr-5a6554a017e9a04dd8a1 identifies ULP records 206 and
+  # 317 for the early informal and formal exchanges. The plan keeps formulas intact.
+  standard_and_ulp: clean
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - { lesson: 2, step: "s1", quote: "for the stressed И in the second syllable of the example." }
+      - { lesson: 2, activity: "a4", quote: "ask which acquired sign matches." }
+    dimension: learner_fit
+    severity: MINOR
+    claim: >-
+      Lesson 2 directs the writer to the stressed vowel in a whole-word excerpt before lesson 4
+      teaches how to hear a stronger beat. The workbook focus identifies the intended sound for
+      the writer, but its question leaves the learner to infer which part of the recording to
+      match. In the worked replay, point out the second beat in plain English, then give that
+      cue before the learner answers. Use an explicit opening-sound cue for the other whole-word
+      excerpt. T-103, search_text, 5-klas-ukrmova-zabolotnyi-2023_s0069, grounds the cue in
+      “Вимову одного зі складів з більшою силою голосу”.
+    evidence: { receipt: "rr-c252619e089c83ee59db" }
+    could_be_a_gate: "no"
+  - id: F-02
+    status: active
+    locations:
+      - { lesson: 3, field: "inventory.vocabulary.core", quote: "adv:compb:predic" }
+    dimension: evidence_use
+    severity: MINOR
+    claim: >-
+      W-236 teaches the status reply with the predicative adverb analysis. Its provisional CEFR
+      binding points to PULS row 4688, which query_cefr_level returns as “добре (A1, частка)”.
+      The same lookup returns row 4689 as “добре (A1, прислівник)”. Bind the adverb row in the
+      word store. The correction concerns the source for the taught sense.
+    evidence: { receipt: "rr-788d94db1f99dde79577" }
+    could_be_a_gate: "no"
+  - id: F-03
+    status: active
+    locations:
+      - { lesson: 1, field: "inventory.vocabulary.core", quote: "привіт" }
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      W-074 has a clear job as the first peer greeting and the later reading and copying model.
+      Its external level and frequency remain unverified. The PULS query_cefr_level lookup for
+      «привіт» returned “No results in PULS CEFR for: "привіт"”. The GRAC query_grac frequency
+      lookup returned “No local snapshot entry for this mode/query; frequency absence is not zero.”
+      Record the coverage gap for the word-store owner. The searches provide no basis for changing
+      the greeting.
+    unsupported_by_source:
+      searches:
+        - { receipt: "rr-9b257f4a0e54dd8f60d5", outcome: "no_hits" }
+        - { receipt: "rr-0e9d8fc7823208c19790", outcome: "unavailable" }
+    could_be_a_gate: "no"
