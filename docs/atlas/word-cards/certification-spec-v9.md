@@ -11,11 +11,14 @@ records how `scripts/atlas/a1_v9/` implements the design, and how it fixes those
 .venv/bin/python -m scripts.atlas.a1_v9 certify            # replay twice and compare with the committed records
 .venv/bin/python -m scripts.atlas.a1_v9 certify --write    # rewrite records.jsonl and receipt.json
 .venv/bin/python -m scripts.atlas.a1_v9 preview --out PATH  # owner preview, rendered from the committed records only
+.venv/bin/python -m scripts.atlas.a1_v9 examples --card ID  # admissible textbook sentences, input to the example pick
 ```
 
-The input is `registry/atlas/a1-v9/pilot.json` (the frozen word IDs from
-`registry/atlas/a1/selection.json`). The outputs are `records.jsonl` (`word-card.v3`) and `receipt.json` (store pins and
-digests).
+The inputs are `registry/atlas/a1-v9/pilot.json` (the frozen word IDs from
+`registry/atlas/a1/selection.json`, plus the recorded homonym decisions) and
+`registry/atlas/a1-v9/example-admissions.json` (the recorded example picks and their reviews). The outputs are
+`records.jsonl` (`word-card.v3`) and `receipt.json` (store pins and digests). `certify` also prints the example
+audit: admitted examples, examples from error-correction passages (must be 0) and the §6.A.2 exclusion fixtures.
 
 ## What the compiler does
 
@@ -30,7 +33,7 @@ digests).
 | §4 identity | The card ID comes from the frozen selection. More than one clean VESUM entry for the lemma and POS is `held:meaning_form_link_unreviewed`, and such a card binds no dictionary senses until a review links a meaning to its forms. Two entries with opposite aspects form one biaspectual card. |
 | aspect partners | A partner is rendered only with a dictionary co-mention: a paired header (`… недок., … док.`) or a «Док. до X» reference. The partner must have one clean VESUM entry. A pair attested only by Anna-500 is `held:aspect_pair_unreviewed`. Anna-500 (frozen parse, §5.B) is a cross-check, never a source. |
 | senses | Each sense shows the dictionary's own text before the definition, verbatim (usage labels, government and restrictions such as «тільки одн.», «у знач. присудк. сл.» or «ба́чиш (ба́чите, ба́чте), у знач. вставн. сл.»), then the definition. Nothing is paraphrased. A sense that does not parse holds the card. |
-| §6 example | At most one candidate: the shortest unedited attributed illustration in the first sense. It must use a form of the lexeme, and every other word must be a VESUM form of a PULS A1/A2 lemma or a function word. Quotations with mixed script, editorial marks, dictionary annotations or verse breaks are rejected. A candidate is never shown on the learner card. Design §6.A admits an example only through a full-passage admission with an independent review bound to the example, its sense and its meaning-to-forms link, and no such admission exists for dictionary illustrations. Every candidate is `pending_admission`, appears only in the audit details, and never gates the forms. Records keep the locators of the other illustrations, never their text. |
+| §6 example | Only an admitted example is shown on the learner card (see Example admission below). A card without one keeps at most one dictionary illustration as a `pending_admission` candidate in the audit details. The candidate is the shortest unedited A1-readable attributed illustration of the first sense. Examples never gate the forms, and records keep the locators of the other illustrations, never their text. |
 | §7.8 certifier | Two cold compiles must be byte-identical and match the committed bytes. The certifier also checks: the toggle is off; there are no translations; synthesized cells have no VESUM id; every card ID is in the selection; no `—` without a proven reason; no card-wide plural `—` unless every sense is covered; blockers are re-derived from cells; no `ready` card has a blocker, a hold, an empty sense or a required unresolved stress; no example is admitted without passage admission and every candidate is flagged; any ВТС row is reference with zero risk. |
 
 ## Rules added on the owner's request (2026-12-05)
@@ -56,12 +59,66 @@ digests).
   separates them, the card is held with `held:ulif_homonyms_unseparated`. Capitalised ULIF headwords are proper names and are not homonym candidates.
   Homonyms with the same stress need no separation.
 
-A1 census at this head: 263 common A1 words; 77 have 2+ parsed ULIF entries. 58 of those
+A1 census at the #13721 head: 263 common A1 words; 77 have 2+ parsed ULIF entries. 58 of those
 separate by proper-name or POS exclusion, 11 are same-stress homonyms needing no separation,
 5 bind by grammar label (сім'я, кава, рись, дружина, ласка), 1 by recorded decision (дякувати),
-and 2 are left for a recorded decision (коса, зв'язок). One card per homonym sense (коса́
-«волосся» and коса́ «знаряддя» as two cards) needs new card IDs from the identity registry
-(design §4.A.2) and is not part of this compiler change.
+and 2 were left for a recorded decision (коса, зв'язок). Those two now have homonym cards (below).
+
+## Homonym cards (one card per dictionary homonym)
+
+`pilot.json` `homonym_cards` records, per selected spelling, one card per numbered dictionary homonym
+(design §4.A.4, §4.B). Each card names the printed homonym label (`КОСА́¹` in a СУМ-20 mirror page, `I`
+in a ВТС entry) with the article's SHA-256, and the ULIF entries whose `sense_gloss` it covers. The
+compiler refuses a decision whose article changed, whose label is not printed exactly once in order,
+whose gloss differs from the store, or whose stressed head is not the ULIF headword. Several ULIF
+entries may be bound only when they print the same stressed headword; a slot then needs one agreeing
+reading across them. The selection's card ID stays with the A1 sense; the other homonyms got new opaque
+`wc_` IDs, minted once and recorded there (claude-cto, 2026-12-06), so `registry/atlas/identity` is
+unchanged. Homonyms share their VESUM entry only when every genitive the header prints is the ending of a
+genitive singular form of that entry, and the ULIF animacy agrees with it. Otherwise the card is
+`held:meaning_form_link_unresolved` with the conflict recorded, and no forms are borrowed.
+
+| Word | Cards | Result |
+| --- | --- | --- |
+| коса (W-097) | КОСА́¹ «волосся» (A1, ULIF 102615), КОСА́² (102616), КОСА́³ (102617), КОСА́⁴ (102618); mirror 44988 | 4 ready. КО́СА (unnumbered, невідм.) is `held:unnumbered_dict_entry`, ULIF 102614 (no gloss) is `held:unanchored_ulif_entry`, and 102612–13 are `excluded_prop` |
+| зв'язок (W-182) | ВТС 190156 II зв'язо́к (A1, ULIF 83553 + 83554), I зв'я́зок «діал.» (ULIF 83552) | II ready. I is held: ВТС prints «-зка», but VESUM 142397 has only зв'язку |
+| стіл (W-225) | СТІЛ¹ «меблі» (A1, ULIF 179748), СТІЛ² «престол» (226339); mirror 134865 | both ready. The variants стола (accusative) and столові (locative) are unconfirmed by ULIF and left off |
+| кава (W-151) | ВТС 4779 I (A1, ULIF 91699 «напій») | blocked: ULIF prints no plural. II «діал. Галка» is animate (ULIF 91700) with no animate VESUM entry, and III has no ULIF entry; neither is compiled |
+
+## Example admission (design §6.A)
+
+`scripts/atlas/a1_v9/examples.py` decides admission in code; only the choice of sentence and sense is
+editorial. A recorded pick in `example-admissions.json` is admitted when all of these hold on every compile:
+
+1. The passage is a whole chunk of a school textbook (grades 1–11) or of the ULP lesson notes, seasons 1–3.
+   The chunk digest and chunk ID still match the store, and the sentence is the exact substring at the
+   recorded offsets.
+2. The whole chunk is classified, and any exercise mark excludes it (`example_in_excluded_scope:<kinds>`):
+   `error_correction` (Ukrainian or English instructions to fix mistakes, an owner order), `task` (a line
+   or sentence opening with an imperative, also after a dash, quote or icon; English task verbs),
+   `exercise_gap`, `numbered_item` and `rule_or_heading`. Exercise boundaries are never guessed.
+3. The sentence has sentence boundaries on both sides (no wrapped fragment and no mention inside a
+   sentence). It is at most 10 words, has no Latin script or gaps, and uses a form of the lexeme. Every
+   other word is a VESUM form of a PULS A1/A2 lemma or a function word. A question with a second-person
+   verb outside a dialogue line is a `pupil_prompt`.
+4. The card is ready with no hold, and the pick names one of its senses.
+5. An `APPROVE` from a Ukrainian review seat of another family (`gpt-6.2-sol`, `gemini-4-neon-high`,
+   `claude-opus-5-5`) binds `value_sha256`, the digest of card, text, passage, sense ID and definition. Any
+   change reopens it (`admission_review_reopened`).
+
+The certifier re-checks every admitted example against the store. It refuses any example whose chunk
+matches the error-correction marks, and it requires `textbooks:54195` (ULP lesson 184, «Виправте помилки в
+реченнях») and `textbooks:72422` to stay excluded.
+
+## The blocked cards of #13721
+
+| Card | Outcome | Sources evidence |
+| --- | --- | --- |
+| стіл | unblocked | recorded decision СТІЛ¹ ↔ ULIF 179748 «(меблі)»; the stress of every shown form comes from that entry |
+| дзюрчати | blocked `required_stress_unresolved`, `attested_slot_stress_unresolved` | ULIF 60499 prints 12 forms (3rd person, past, verbal adverb); ВТС 45145 header «дзюрча́ти -чить, недок.» prints no person restriction, so 1st/2nd person and imperative stress have no source |
+| кава | blocked `required_stress_unresolved` | ULIF 91699 «ка́ва (напій)» prints singular rows only; VESUM 157965 has plural rows; ВТС 4779 I prints no number label |
+| жито | blocked `noun_number_restriction_unreviewed` | ВТС 3159 sense 3 «тільки мн. жита, -ів»: the plural exists, so no `—`; VESUM 116453 and ULIF 70921 have no plural rows to print |
+| він | blocked `required_stress_unresolved` | ULIF 43617 `parse_error`; the СУМ-20 mirror 26323 head prints only «його́ (з прийм. від ньо́го, у ньо́го …)», leaving йому, ньому without a stress source |
 
 ## The two approval defects
 
@@ -80,6 +137,6 @@ and 2 are left for a recorded decision (коса, зв'язок). One card per h
 - Comparison strips are omitted (`comparison_forms_not_linked`). VESUM and ULIF do not link `:compb`
   lemmas to their comparative entries, and the design treats suppletive degrees as reviewed.
 - `views.a1.sense_id` stays `null` until a reviewed sense choice exists.
-- Learner-ready examples need the full-chunk example admission of design §6.A and an independent
-  review. Dictionary illustrations rarely pass the A1 vocabulary filter: one of the 29 pilot cards
-  has a candidate.
+- Dictionary illustrations are not admitted as passages; they stay candidates in the audit details.
+- Strict whole-chunk exclusion leaves many words without an admissible sentence in the textbook corpus;
+  those cards show no example (`example_unavailable`).

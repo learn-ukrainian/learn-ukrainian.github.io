@@ -35,8 +35,19 @@ REASONS = {
     "held:dictionary_entry_missing": "немає статті в дозволених словниках",
     "held:dictionary_pos_mismatch": "частина мови у словнику не збігається",
     "optional_stress_unresolved": "наголос необов'язкової форми не підтверджено",
-    "example_unavailable": "у першому значенні статті немає прикладу, доступного на рівні A1",
+    "example_unavailable": (
+        "немає допущеного прикладу: у підручниках поза вправами не знайдено речення рівня A1 з цим словом"
+    ),
     "example_candidate_pending_admission": "кандидат прикладу чекає допуску уривка і незалежної перевірки",
+    "example_admission_review_missing": "вибраний приклад ще не схвалив незалежний рецензент",
+    "example_admission_review_rejected": "незалежний рецензент відхилив вибраний приклад",
+    "example_card_not_ready": "приклад не допускаємо, доки картка не готова до публікації",
+    "example_admission_review_reopened": "приклад змінено після перевірки, потрібна нова перевірка",
+    "example_admission_review_not_independent": "рецензент прикладу не незалежний",
+    "example_in_excluded_scope": "уривок належить до вправи або завдання, тому прикладом бути не може",
+    "held:meaning_form_link_unresolved": (
+        "словник подає для цього омоніма форми, яких немає в спільній статті ВЕСУМ, тож форми не позичаємо"
+    ),
 }
 CELL_REASONS = {
     "ulif_slot_omitted": "у словнику УМІФ немає цієї форми",
@@ -200,6 +211,12 @@ def governs(sense: dict[str, Any]) -> bool:
     return bool(sense["government"]) or bool(GOVERNMENT_MARK.search(sense["qualifier"]))
 
 
+def homonym_mark(card: dict[str, Any]) -> str:
+    """The dictionary homonym number as a superscript (коса¹), never part of the plain headword."""
+    homonym = card.get("homonym")
+    return f"<sup>{escape(homonym['key'])}</sup>" if homonym else ""
+
+
 def render_card(card: dict[str, Any]) -> str:
     grammar = card["grammar"]
     publication = card["publication"]
@@ -279,15 +296,28 @@ def render_card(card: dict[str, Any]) -> str:
     examples = ""
     candidates = []
     for example in card["examples"]:
-        quote = f"{escape(example['text'])} <cite>({escape(example['attribution'])})</cite>"
-        if example["review"]["state"] == "approved":
-            # Only an independently approved example reaches the learner card.
+        if example.get("state") == "admitted":
+            # Only an example admitted from its whole passage with an independent review reaches the card.
+            sense = next((x for x in senses if x["sense_id"] == example["sense_id"]), None)
+            number = f"Значення {sense['number']}. " if sense else ""
             examples += (
-                f"<h3>Приклад</h3><blockquote lang='uk'>{quote}</blockquote>"
-                f"<p class='wc-credits'>{escape(SOURCE_NAMES.get(example['source'], ''))}</p>"
+                f"<h3>Приклад</h3><blockquote lang='uk'>{escape(example['text'])}</blockquote>"
+                f"<p class='wc-credits'>{number}Джерело: {escape(example['attribution'])}</p>"
             )
-        else:
-            candidates.append(f"<li>Кандидат прикладу, чекає допуску уривка і незалежної перевірки: {quote}</li>")
+            passage = example["passage"]
+            audit_example = (
+                f"<li>Приклад допущено: уривок <code>{escape(passage['table'])}:{passage['id']} "
+                f"[{passage['span'][0]}:{passage['span'][1]}]</code>, перевірка "
+                f"<code>{escape(example['review']['id'])}</code> ({escape(example['review']['reviewer_model'])})</li>"
+            )
+            candidates.append(audit_example)
+            continue
+        cite = f" <cite>({escape(example['attribution'])})</cite>" if example.get("attribution") else ""
+        reason = example["review"].get("reason", "")
+        candidates.append(
+            f"<li>Кандидат прикладу, на картці не показано: {escape(example['text'])}{cite} "
+            f"<code>{escape(reason)}</code></li>"
+        )
     withheld = card.get("withheld") or []
     restrictions = card.get("restrictions") or []
     audit_rows = [
@@ -317,8 +347,8 @@ def render_card(card: dict[str, Any]) -> str:
     audit_rows += candidates
     audit = f"<details class='wc-audit'><summary>Джерела і перевірка</summary><ul>{''.join(audit_rows)}</ul></details>"
     return (
-        f"<article class='wc-entry' id='{escape(card['word_id'])}' lang='uk'>"
-        f"<h2>{escape(card['headword'])}</h2><p class='wc-kind'>Наголос: {stress_line}</p>{banner}"
+        f"<article class='wc-entry' id='{escape(card['card_id'])}' lang='uk'>"
+        f"<h2>{escape(card['headword'])}{homonym_mark(card)}</h2><p class='wc-kind'>Наголос: {stress_line}</p>{banner}"
         f"<dl class='wc-facts'>{fact_html}</dl>{sense_html}{gov_html}"
         f"<h3>Форми</h3><section class='wc-paradigm'>{forms_html}</section>{examples}{audit}"
         f"<p class='wc-note'>Переклад англійською: вимкнено.</p></article>"
@@ -342,7 +372,7 @@ def render_page(cards: list[dict[str, Any]], receipt: dict[str, Any]) -> str:
     # Stable: the pilot order within each part of speech (прилетіти first).
     cards = sorted(cards, key=lambda c: order.index(c["grammar"]["pos"]))
     toc = "".join(
-        f"<li><a href='#{escape(c['word_id'])}'>{escape(c['headword'])}</a> · "
+        f"<li><a href='#{escape(c['card_id'])}'>{escape(c['headword'])}{homonym_mark(c)}</a> · "
         f"{escape(c['grammar']['pos_label'])} · {STATUS[c['publication']['status']]}</li>"
         for c in cards
     )
