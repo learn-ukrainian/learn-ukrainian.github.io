@@ -33,7 +33,9 @@ REASONS = {
     "held:dictionary_pos_mismatch": "частина мови у словнику не збігається",
     "optional_stress_unresolved": "наголос необов'язкової форми не підтверджено",
     "example_unavailable": "на картці немає схваленого прикладу",
-    "example_candidate_pending_admission": "кандидат прикладу чекає допуску уривка і незалежної перевірки",
+    "example_candidate_pending_admission": (
+        "кандидата прикладу не допущено: приклад на картці можливий лише з уривка підручника після незалежної перевірки"
+    ),
     "example_admission_review_missing": "незалежний рецензент ще не схвалив вибраного прикладу",
     "example_admission_review_rejected": "незалежний рецензент відхилив вибраний приклад",
     "example_card_not_ready": "прикладу не допускаємо, доки картка не готова до публікації",
@@ -45,16 +47,16 @@ REASONS = {
         "уривок не може бути джерелом прикладу: у ньому є вправа, завдання, правило або виправлення помилок"
     ),
     "held:meaning_form_link_unresolved": "повний набір форм цього омоніма не підтверджено",
-    "held:homonym_ulif_entry_missing": "у словнику УМІФ немає статті для цього омоніма",
+    "held:homonym_ulif_entry_missing": "повний набір форм цього омоніма не підтверджено",
 }
 CELL_REASONS = {
-    "ulif_slot_omitted": "у словнику УМІФ немає цієї форми",
+    "ulif_slot_omitted": "у прив'язаній статті УМІФ немає цієї форми",
     "ulif_entry_missing": "немає статті УМІФ",
     "trie_only": "лише резервний словник наголосів",
     "ambiguous_homograph": "омографи з різним наголосом",
     "component_stress_unresolved": "наголос складника не підтверджено",
     "required_form_missing": "форму не засвідчено",
-    "plural_unattested_unverified": "множину цієї лексеми не підтверджено",
+    "plural_unattested_unverified": "у ВЕСУМ і прив'язаній статті УМІФ немає форм множини",
     "ulif_entry_unparsed": "стаття УМІФ без таблиці форм",
     "aspect_label_conflict": "вид у словнику УМІФ не збігається з ВЕСУМ",
     "pos_label_conflict": "частина мови у словнику УМІФ не збігається",
@@ -214,10 +216,16 @@ def withheld_reason(card: dict[str, Any]) -> str:
     conflict = (card.get("homonym") or {}).get("meaning_form_conflict") or {}
     if conflict.get("kind") == "printed_genitive_not_in_vesum_entry":
         found = ", ".join(conflict["vesum_genitive_singular"]) or "жодної форми"
-        return f"словник подає родовий відмінок «{conflict['printed']}», а спільна стаття ВЕСУМ має лише «{found}»"
+        return (
+            f"словник подає скорочений запис родового відмінка «{conflict['printed']}», "
+            f"а спільна стаття ВЕСУМ має лише форму «{found}»"
+        )
     if conflict.get("kind") == "ulif_animacy_differs_from_vesum_entry":
         ulif, vesum = ("істоту", "неістоту") if "істота" in conflict["ulif"] else ("неістоту", "істоту")
         return f"УМІФ подає цей омонім як {ulif}, а спільна стаття ВЕСУМ — як {vesum}"
+    if card["paradigm"]["reason"] == "homonym_ulif_entry_missing":
+        # The banner states the general hold; the placeholder states why.
+        return "у словнику УМІФ немає статті для цього омоніма"
     reason = "held:" + str(card["paradigm"]["reason"])
     return REASONS.get(reason, reason)
 
@@ -335,10 +343,17 @@ def render_card(card: dict[str, Any]) -> str:
             continue
         cite = f" <cite>({escape(example['attribution'])})</cite>" if example.get("attribution") else ""
         reason = example["review"].get("reason", "")
+        # A dictionary illustration is never a textbook passage, so it is never admitted (design §6.A).
+        kind = "Словникова ілюстрація" if reason == "design_6a_passage_admission_required" else "Кандидат прикладу"
         candidates.append(
-            f"<li>Кандидат прикладу, на картці не показано: {escape(example['text'])}{cite} "
-            f"<code>{escape(reason)}</code></li>"
+            f"<li>{kind}, на картці не показано: {escape(example['text'])}{cite} <code>{escape(reason)}</code></li>"
         )
+    if not examples:
+        # The card body says why it has no example; the codes stay in the audit details.
+        pending = [REASONS.get(n, n) for n in publication["notices"] if n.startswith("example_")]
+        if pending:
+            text = "; ".join(pending)
+            examples = f"<h3>Приклад</h3><p class='wc-unresolved'>{escape(text[0].upper() + text[1:])}.</p>"
     withheld = card.get("withheld") or []
     restrictions = card.get("restrictions") or []
     audit_rows = [

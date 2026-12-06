@@ -32,7 +32,7 @@ from .paradigm import (
     verb_column,
     verb_derivatives,
 )
-from .sources import ACUTE, Refusal, SourceReaders, digest, plain, require
+from .sources import ACUTE, Refusal, SourceReaders, digest, plain, require, single_mark_readings
 
 ROOT = Path(__file__).resolve().parents[3]
 REGISTRY = "registry/atlas/a1-v9"
@@ -659,25 +659,61 @@ def _ulif_confirmed(form: dict[str, Any], stress: StressContext | None = None) -
     )
 
 
+HEAD_WORD = re.compile(r"[А-Яа-яЄєІіЇїҐґ'ʼ’\u0301]+")
+
+
+def header_genitives(header: dict[str, Any] | None) -> dict[str, dict[str, Any]]:
+    """Genitive singular forms a bound СУМ-20 mirror head prints in full with one stress mark.
+
+    Design v9 §B (line 84) accepts the `sum20_mirror_head` genitive as a stress source. Only the
+    segment after the headword counts («СТІЛ², стола́ і сто́лу, ч.»), and only whole words: a printed
+    ending («КОСА́¹, и́, ж.») matches no VESUM form.
+    """
+    if not header or not str(header.get("locator") or "").startswith("sum20_mirror_articles:"):
+        return {}
+    segments = (header.get("text") or "").split(",")
+    if len(segments) < 2:
+        return {}
+    found = {}
+    for word in HEAD_WORD.findall(segments[1]):
+        readings = single_mark_readings(word.lower())
+        if len(readings) == 1:
+            found[word.replace(ACUTE, "").lower()] = {
+                "state": "marked",
+                "readings": [{"reading": readings[0], "evidence": ["sum20_mirror_head:" + header["locator"]]}],
+            }
+    return found
+
+
 def omit_unverified_variants(
-    paradigm: dict[str, Any], bound: bool, stress: StressContext | None = None
+    paradigm: dict[str, Any],
+    bound: bool,
+    stress: StressContext | None = None,
+    header: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     """Leave off an extra VESUM variant that ULIF does not confirm, when the slot has a ULIF form.
 
     A card shows the forms of the bound ULIF paradigm. A further VESUM variant in the same slot
     whose stress no authority confirms (the plural variant дитини beside діти) is recorded as
-    `omitted_unverified_variant`, never shown and never a reason to block. A slot whose
-    ULIF form has no confirmed stress still blocks. Only a lexeme bound to one ULIF entry has a
-    paradigm to compare with; the partner's own card decides its columns.
+    `omitted_unverified_variant`, never shown and never a reason to block. A genitive singular
+    variant that the bound СУМ-20 mirror head prints in full with its stress is confirmed by that
+    head and shown (стіл²: «стола́ і сто́лу»). A slot whose ULIF form has no confirmed stress still
+    blocks. Only a lexeme bound to one ULIF entry has a paradigm to compare with; the partner's own
+    card decides its columns.
     """
     omitted: list[dict[str, Any]] = []
     if not bound:
         return omitted
+    printed = header_genitives(header)
     for cell in _all_cells(paradigm):
         if cell["form_state"] != "attested" or not any(_ulif_confirmed(f, stress) for f in cell["forms"]):
             continue
         # Only a variant ULIF does not list: a homograph ULIF lists with competing stresses blocks.
         unlisted = {"unresolved:trie_only", "unresolved:ulif_slot_omitted"}
+        if cell["slot"] == "s:v_rod":
+            for form in cell["forms"]:
+                if form["stress"]["state"] in unlisted and form["plain"].lower() in printed:
+                    form["stress"] = printed[form["plain"].lower()]
         keep = [f for f in cell["forms"] if f["stress"]["state"] not in unlisted]
         for form in cell["forms"]:
             if form["stress"]["state"] in unlisted:
@@ -886,7 +922,7 @@ def compile_card(
     bound = all(b["state"] == "bound" for b in binding.get("by_aspect", [binding]))
     # Only a decided single-lexeme binding lists forms to compare with (стіл: ULIF 179748).
     listing = stress if teaching != "verb" and binding.get("decided_by") else None
-    omitted_variants = omit_unverified_variants(paradigm, bound, listing)
+    omitted_variants = omit_unverified_variants(paradigm, bound, listing, block.get("header"))
     cells = _all_cells(paradigm)
     blocking = sorted({code for cell in cells for code in blockers(cell)})
     blocked_cells = [cell["slot"] for cell in cells if blockers(cell)]

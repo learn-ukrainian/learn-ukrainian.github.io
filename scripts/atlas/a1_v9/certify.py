@@ -12,9 +12,9 @@ from typing import Any
 
 from .compiler import PILOT, RECEIPT, RECORDS, SELECTION, load_json
 from .examples import (
-    ERROR_CORRECTION,
     UKRAINIAN_REVIEWERS,
     classify_passage,
+    has_error_correction,
     in_example_corpus,
     meaning_form_link,
     passage_row,
@@ -162,7 +162,7 @@ def check_admitted(record: dict[str, Any], example: dict[str, Any], readers: Any
     require(row["text"][start:end] == example["text"], f"example_not_verbatim:{card}")
     require(in_example_corpus(row), f"example_outside_corpus:{card}")
     # The owner's order: never an example from an activity where the learner fixes errors.
-    require(not ERROR_CORRECTION.search(row["text"]), f"example_from_error_correction:{card}")
+    require(not has_error_correction(row["text"]), f"example_from_error_correction:{card}")
     require(not classify_passage(readers, row["text"]), f"example_in_excluded_scope:{card}")
     require(not scope_hits(readers, row["text"], start, end), f"example_in_excluded_scope:{card}")
 
@@ -173,7 +173,7 @@ def example_audit(records: list[dict[str, Any]], readers: Any) -> dict[str, Any]
     from_error_correction = 0
     for example in admitted:
         row = passage_row(readers, example["passage"]["id"])
-        if row is None or ERROR_CORRECTION.search(row["text"]):
+        if row is None or has_error_correction(row["text"]):
             from_error_correction += 1
     require(from_error_correction == 0, "example_from_error_correction")
     fixtures = {}

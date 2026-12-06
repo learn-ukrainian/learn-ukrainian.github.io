@@ -42,10 +42,12 @@ audit: admitted examples, examples from error-correction passages (must be 0) an
   VESUM variant in a slot that already has a ULIF-confirmed form is left off the card when ULIF
   does not list it and no authority confirms its stress (trie-only or ULIF-omitted reading). It is
   recorded in `omitted_variants` as `omitted_unverified_variant` and never blocks: the plural
-  variant дитини beside діти, and одно beside одне. Only a lexeme bound to one ULIF entry is pruned (стіл, with two
-  unseparated ULIF entries, keeps its variants and blocks). A slot whose ULIF form has no confirmed
-  stress still blocks, and a
-  homograph that ULIF lists with competing stresses still blocks.
+  variant дитини beside діти, and одно beside одне. Only a card bound to one ULIF entry is pruned (each
+  стіл homonym card is bound to its own entry). A genitive singular variant that the bound СУМ-20 mirror
+  head prints in full with its stress is confirmed by that head (design v9 §B, `sum20_mirror_head`) and
+  shown with evidence `sum20_mirror_head:<locator>`: стіл² shows «стола́, сто́лу» from «СТІЛ², стола́ і
+  сто́лу, ч.», though ULIF 226339 lists only стола́. A slot whose ULIF form has no confirmed stress still
+  blocks, and a homograph that ULIF lists with competing stresses still blocks.
 - **ULIF homonyms with different stress.** First, ULIF's own sense gloss separates them when a
   recorded decision in `pilot.json` (`homonym_decisions`) names the entry of the card sense and
   quotes its `sense_gloss`. The compiler refuses a decision whose entry or gloss does not match
@@ -87,7 +89,7 @@ numbering is the mirror's, and it makes no claim of official headword completene
 | --- | --- | --- |
 | коса (W-097) | КОСА́¹ «волосся» (A1, ULIF 102615), КОСА́² (102616), КОСА́³ (102617), КОСА́⁴ «діал.» (102618); mirror 44988 | 4 ready. КО́СА (unnumbered, невідм.) is `held:unnumbered_dict_entry`, ULIF 102614 (no gloss) is `held:unanchored_ulif_entry`, and 102612–13 are `excluded_prop` |
 | зв'язок (W-182) | ВТС 190156 II зв'язо́к (A1, ULIF 83553 + 83554), I зв'я́зок «діал.» (ULIF 83552) | II ready. I is held, with no table: ВТС prints «-зка», but VESUM 142397 has only зв'язку. ВТС prints both heads with stress and labels: «I зв'`язок-зка, ч., діал. В'язка (у 1 знач.). II зв'яз`ок-зку, ч. 1》 Спілкування, можливість спілкування з ким-, чим-небудь.» |
-| стіл (W-225) | СТІЛ¹ «меблі» (A1, ULIF 179748), СТІЛ² «престол» (226339); mirror 134865 | both ready. The variants стола (accusative) and столові (locative) are unconfirmed by ULIF and left off |
+| стіл (W-225) | СТІЛ¹ «меблі» (A1, ULIF 179748), СТІЛ² «престол» (226339); mirror 134865 | both ready. On both cards the variants стола (accusative) and столові (locative) are unconfirmed by ULIF and left off; on стіл² so is the locative столу. The genitive сто́лу on стіл² comes from the mirror head (ULIF 226339 omits it) |
 | кава (W-151) | ВТС 4779 I (A1, ULIF 91699 «напій»), II «діал. Галка» (ULIF 91700), III (no ULIF entry) | I blocked: ULIF prints no plural. II is held: ULIF 91700 is «істота», but the only clean VESUM entry 157965 is inanimate. III is held: `held:homonym_ulif_entry_missing` |
 
 ## Example admission (design §6.A)
@@ -110,6 +112,7 @@ editorial. A recorded pick in `example-admissions.json` is admitted when all of 
    - `heading`: a line whose letters are all capitals.
    - `rule_table`: a line with a table separator.
    - `task`: from a line opening with an exercise number, «Завдання», «Вправа» or a bullet to the chunk end.
+     The two words match in any case and with a stress mark («ЗАВДАННЯ», «Впра́ва»).
    - `pupil_prompt`: a sentence outside character speech that addresses the pupil (ти, ви, твій, ваш, or a
      second-person or imperative verb), with everything after it up to the next paragraph break, or to the
      chunk end when no break is proven.

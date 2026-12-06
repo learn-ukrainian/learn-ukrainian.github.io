@@ -48,7 +48,7 @@ ENGLISH_TASK = re.compile(
     r"(?im)^\s*(?:\d+[.)]\s*)?(?:translate|fill|choose|complete|answer|listen|repeat|read|write|match|put|make"
     r"|use|find|insert|open|look|say|practi[cs]e|try|conjugate|decline|form|change|replace|underline|circle)\b"
 )
-GAP = re.compile(r"_{2,}|\.{3}|…|\(\s*\)|\[\s*\]|→|ЗРАЗОК|[Зз]разок|\b[Ee]xample\b|\S {5,}\S")
+GAP = re.compile(r"_{2,}|\.{3}|…|\(\s*\)|\[\s*\]|→|зразок|\bexample\b|\S {5,}\S", re.IGNORECASE)
 NUMBERED = re.compile(r"(?m)^\s*\d+\s*[.)]\s")
 RULE = re.compile(r"§|правило|запам['’]ятай", re.IGNORECASE)
 # The first word of a line or sentence, after any dash, quote, bullet or textbook icon.
@@ -59,12 +59,17 @@ LATIN = re.compile(r"[A-Za-z]")
 FUNCTION_POS = frozenset({"prep", "conj", "part", "intj"})
 
 
+def has_error_correction(text: str) -> bool:
+    """The owner's error-correction marks, also under a stress mark (U+0301)."""
+    return bool(ERROR_CORRECTION.search(text.replace("\u0301", "")))
+
+
 def classify_passage(readers: Any, text: str) -> list[str]:
     """Excluded-scope kinds of one whole chunk; [] means the chunk is admissible prose."""
     # Stress marks never hide a mark: «Ви́правте» is still «Виправте».
     text = text.replace("\u0301", "")
     kinds = set()
-    if ERROR_CORRECTION.search(text):
+    if has_error_correction(text):
         kinds.add("error_correction")
     if ENGLISH_TASK.search(text):
         kinds.add("task")
@@ -88,7 +93,19 @@ SPEECH_CLOSE = re.compile(r"[,.!?…][ \t]+[—–-][ \t]|\n[ \t]*\n|[.!?…»][
 BLOCK_BREAK = re.compile(r"\n[ \t]*\n")
 SENTENCE_SPAN = re.compile(r"[^.!?…]+[.!?…]+[»\"”)]*", re.DOTALL)
 TOKEN = re.compile(r"[А-ЯІЇЄҐа-яіїєґ'’́]+")
-TASK_LINE = re.compile(r"(?m)^[ \t]*(?:\d+[.)]|Завдання\b|Вправа\b|[•▪●◦►*·])")
+
+
+def _marked_word(word: str) -> str:
+    """A literal that also matches with a stress mark (U+0301) after any letter, so offsets stay those
+    of the unmodified chunk."""
+    return "".join(re.escape(letter) + "\u0301?" for letter in word) + r"(?!\w)"
+
+
+# Case-insensitive: textbooks print «ЗАВДАННЯ» and «ВПРАВА» in capitals too.
+TASK_LINE = re.compile(
+    r"^[ \t]*(?:\d+[.)]|" + _marked_word("завдання") + "|" + _marked_word("вправа") + r"|[•▪●◦►*·])",
+    re.MULTILINE | re.IGNORECASE,
+)
 PUPIL_LEMMAS = frozenset({"ти", "ви", "твій", "ваш"})
 
 
