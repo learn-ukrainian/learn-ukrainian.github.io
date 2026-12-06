@@ -1,0 +1,58 @@
+lesson:
+  level: a1
+  n: 4
+  slug: sounds-letters-and-hello
+observed_schema: 1
+records:
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: noun:inanim:m:v_naz
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: noun:inanim:m:v_zna
+  id: W-074
+  role: recycled
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 1
+      urok: 0
+      vpravy: 0
+    tags: noun:inanim:f:v_naz
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 1
+      urok: 0
+      vpravy: 0
+    tags: verb:imperf:impr:s:2
+  id: W-291
+  role: taught
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 1
+      urok: 0
+      vpravy: 0
+    tags: verb:imperf:pres:s:1
+  id: W-292
+  role: taught
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 1
+      urok: 0
+      vpravy: 0
+    tags: verb:perf:impr:p:2
+  id: W-293
+  role: taught
+untaught_forms:
+  count: 0
+  forms: []
+  share: 0.0

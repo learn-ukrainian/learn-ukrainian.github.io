@@ -1,0 +1,286 @@
+---
+title: "Vowels, time words and first replies"
+description: ""
+sidebar:
+  order: 2
+  label: "02. Vowels, time words and first replies"
+pipeline: v7
+build_status: draft
+evidence:
+  lessons_lock_sha256: "7bef9f0d838eed211f7d14200c7a50b2d71b821b46ae249c7641af0388abea57"
+  lesson_entry_sha256: "2f1acb2a542e3be04ab972b4bf59d449905e52481e322337d9eaa8cd5c108da7"
+immersion: "a1-m01-03"
+job: "Connect the heard vowel sounds to their letters and recognise Т, place heard time words in a schedule, identify the speaker and peer labels, and hear a model of the affirmative reply for lesson 3."
+prev: "/a1/sounds-letters-and-hello/1/"
+next: "/a1/sounds-letters-and-hello/3/"
+draft: true
+---
+
+import Quiz from '@site/src/components/Quiz';
+import MatchUp from '@site/src/components/MatchUp';
+import FillIn from '@site/src/components/FillIn';
+import TrueFalse from '@site/src/components/TrueFalse';
+import Unjumble from '@site/src/components/Unjumble';
+import GroupSort from '@site/src/components/GroupSort';
+import Anagram from '@site/src/components/Anagram';
+import ErrorCorrection from '@site/src/components/ErrorCorrection';
+import { ErrorCorrectionItem } from '@site/src/components/ErrorCorrection';
+import Cloze from '@site/src/components/Cloze';
+import Select from '@site/src/components/Select';
+import Translate from '@site/src/components/Translate';
+import MarkTheWords from '@site/src/components/MarkTheWords';
+import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
+import HighlightMorphemes from '@site/src/components/HighlightMorphemes';
+import { HighlightMorphemesActivity } from '@site/src/components/HighlightMorphemes';
+import EssayResponse from '@site/src/components/EssayResponse';
+import ComparativeStudy from '@site/src/components/ComparativeStudy';
+import ReadingActivity from '@site/src/components/ReadingActivity';
+import CriticalAnalysis from '@site/src/components/CriticalAnalysis';
+import AuthorialIntent from '@site/src/components/AuthorialIntent';
+import SourceEvaluation from '@site/src/components/SourceEvaluation';
+import Debate from '@site/src/components/Debate';
+import EtymologyTrace from '@site/src/components/EtymologyTrace';
+import GrammarIdentify from '@site/src/components/GrammarIdentify';
+import PaleographyAnalysis from '@site/src/components/PaleographyAnalysis';
+import DialectComparison from '@site/src/components/DialectComparison';
+import TranslationCritique from '@site/src/components/TranslationCritique';
+import Transcription from '@site/src/components/Transcription';
+import Observe from '@site/src/components/Observe';
+import Order from '@site/src/components/Order';
+import CountSyllables from '@site/src/components/CountSyllables';
+import DivideWords from '@site/src/components/DivideWords';
+import OddOneOut from '@site/src/components/OddOneOut';
+import PickSyllables from '@site/src/components/PickSyllables';
+import LetterGrid from '@site/src/components/LetterGrid';
+import FlashcardDeck from '@site/src/components/FlashcardDeck';
+import VocabCard from '@site/src/components/VocabCard';
+import DialogueBox from '@site/src/components/DialogueBox';
+import HashTabSync from '@site/src/components/HashTabSync';
+import ActivityHelp from '@site/src/components/ActivityHelp';
+import YouTubeVideo from '@site/src/components/YouTubeVideo';
+import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
+import Classify from '@site/src/components/Classify';
+import ImageToLetter from '@site/src/components/ImageToLetter';
+import ActivityPlaceholder from '@site/src/components/ActivityPlaceholder';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<Tabs syncKey="module-tab">
+<TabItem label="Урок — Lesson">
+
+Ukrainian has six vowel sounds. A sound is what you hear and say. A letter is what you see and write. Match five of the vowel sounds to their letters and listen for the sixth by ear.
+
+Replay the opening vowel and point to А а.
+
+<figure>
+  <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/1_a_ananas.mp3"}></audio>
+  <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/1_a_ananas.mp3"}>file</a></figcaption>
+</figure>
+
+Replay the opening vowel and point to І і.
+
+<figure>
+  <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/12_i_ihrashka.mp3"}></audio>
+  <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/12_i_ihrashka.mp3"}>file</a></figcaption>
+</figure>
+
+Listen to the isolated sound for Е е at the start of the clip.
+
+<figure>
+  <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/7_e_enerhiia.mp3"}></audio>
+  <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/7_e_enerhiia.mp3"}>file</a></figcaption>
+</figure>
+
+The example word in that clip begins with an unstressed vowel. The sounds for Е and И can sound closer together on a beat you say less strongly. Go back to the isolated sound for a clear model of Е.
+
+Replay the example word and tap once for each beat. Point to И и as you hear the vowel on the second, stronger beat.
+
+<figure>
+  <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/11_y_dytyna.mp3"}></audio>
+  <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/11_y_dytyna.mp3"}>file</a></figcaption>
+</figure>
+
+Listen to the isolated sound for О о at the start of the clip.
+
+<figure>
+  <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/19_o_ohirok.mp3"}></audio>
+  <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/19_o_ohirok.mp3"}>file</a></figcaption>
+</figure>
+
+Listen to the isolated vowel at the start. This is the sixth vowel sound, the one that opens the country name Ukraine in Ukrainian. Hear it here. Its letter comes in module 3.
+
+<figure>
+  <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/24_u_ukraina.mp3"}></audio>
+  <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/24_u_ukraina.mp3"}>file</a></figcaption>
+</figure>
+
+Look at the top bar and upright stroke of Т т. Listen for the short sound that opens the example word.
+
+<figure>
+  <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/23_t_telefon.mp3"}></audio>
+  <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/23_t_telefon.mp3"}>file</a></figcaption>
+</figure>
+
+Hold the sound for О and feel the air keep moving. For Т, touch the tip of your tongue to the back of your upper teeth, stop the air briefly, then release it.
+
+| Letter | Sound cue to try without playback |
+| --- | --- |
+| А а | Open your jaw wide and let the sound flow. |
+| І і | Raise the front of your tongue high and keep your lips unrounded. |
+| Е е | Keep your lips unrounded and lower the front of your tongue from the position for І. |
+| И и | Start from the position for І and move your tongue slightly down and back. |
+| О о | Round your lips and hold the vowel. |
+| Т т | Block the air with your tongue at your upper teeth, then release it without adding a vowel. |
+
+### Letter Grid
+
+<LetterGrid client:only='react' letters={JSON.parse(`[{"lower": "е", "upper": "Е"}, {"lower": "и", "upper": "И"}, {"lower": "о", "upper": "О"}, {"lower": "т", "upper": "Т"}]`)} instruction={"Find each capital and its small form on the grid. Try the mouth movements from the worked cues. Which sound makes the air stop briefly? Say all four sounds, then use the recordings to check your pronunciation if available."} />
+
+Use these five short clips with the workbook questions.
+
+<figure>
+  <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/7_e_isolated.mp3"}></audio>
+  <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/7_e_isolated.mp3"}>file</a></figcaption>
+</figure>
+
+<figure>
+  <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/11_y_dytyna_word.mp3"}></audio>
+  <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/11_y_dytyna_word.mp3"}>file</a></figcaption>
+</figure>
+
+<figure>
+  <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/19_o_isolated.mp3"}></audio>
+  <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/19_o_isolated.mp3"}>file</a></figcaption>
+</figure>
+
+<figure>
+  <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/23_t_telefon_word.mp3"}></audio>
+  <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/23_t_telefon_word.mp3"}>file</a></figcaption>
+</figure>
+
+<figure>
+  <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/12_i_isolated.mp3"}></audio>
+  <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/12_i_isolated.mp3"}>file</a></figcaption>
+</figure>
+
+### Quiz
+
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "Which letter goes with the vowel you hear on its own?", "options": [{"text": "Е", "correct": true}, {"text": "И", "correct": false}, {"text": "О", "correct": false}, {"text": "Т", "correct": false}, {"text": "І", "correct": false}], "explanation": "Replay the isolated vowel and point to Е е.", "kind": "listening", "option_why": ["The clip models the vowel you make with unrounded lips and the front of the tongue lowered from its high position.", "This choice calls for a higher tongue position than the isolated vowel you hear.", "This choice calls for rounded lips, while the vowel in the clip uses unrounded lips.", "This choice calls for a brief stop of the air, while the clip gives a vowel.", "This choice calls for raising the front of the tongue higher than it is for the vowel in the clip."], "host": {"kind": "video", "ref": "V-137", "url": "/audio/a1/sounds-letters-and-hello/7_e_isolated.mp3", "label": "Ukrainian Lessons"}, "options_from": "letters", "optionWhy": ["The clip models the vowel you make with unrounded lips and the front of the tongue lowered from its high position.", "This choice calls for a higher tongue position than the isolated vowel you hear.", "This choice calls for rounded lips, while the vowel in the clip uses unrounded lips.", "This choice calls for a brief stop of the air, while the clip gives a vowel.", "This choice calls for raising the front of the tongue higher than it is for the vowel in the clip."]}, {"question": "Tap the beats of the word. Which letter matches the vowel on beat two?", "options": [{"text": "Е", "correct": false}, {"text": "И", "correct": true}, {"text": "О", "correct": false}, {"text": "Т", "correct": false}, {"text": "І", "correct": false}], "explanation": "Replay the word, tap its beats and point to И и on the second beat.", "kind": "listening", "option_why": ["This choice would put the front of the tongue lower than it is for the strong vowel on beat two.", "The second beat carries the vowel you make with the tongue slightly lower and farther back than for the high front vowel.", "This choice calls for rounded lips, while the vowel on beat two uses unrounded lips.", "The sound to match is the vowel on beat two, which you can hold without stopping the air.", "This choice would place the tongue higher and farther forward than it is for the vowel on beat two."], "host": {"kind": "video", "ref": "V-138", "url": "/audio/a1/sounds-letters-and-hello/11_y_dytyna_word.mp3", "label": "Ukrainian Lessons"}, "options_from": "letters", "optionWhy": ["This choice would put the front of the tongue lower than it is for the strong vowel on beat two.", "The second beat carries the vowel you make with the tongue slightly lower and farther back than for the high front vowel.", "This choice calls for rounded lips, while the vowel on beat two uses unrounded lips.", "The sound to match is the vowel on beat two, which you can hold without stopping the air.", "This choice would place the tongue higher and farther forward than it is for the vowel on beat two."]}, {"question": "Which letter goes with the isolated vowel in this clip?", "options": [{"text": "Е", "correct": false}, {"text": "И", "correct": false}, {"text": "О", "correct": true}, {"text": "Т", "correct": false}, {"text": "І", "correct": false}], "explanation": "Replay the isolated vowel and point to О о.", "kind": "listening", "option_why": ["This choice calls for unrounded lips, while the vowel in the clip is rounded.", "This choice calls for a higher tongue position and unrounded lips.", "The isolated vowel in the clip matches the cue with rounded lips.", "The clip holds a vowel, while this choice calls for a brief blockage of air.", "This choice calls for a high tongue position at the front of the mouth and unrounded lips."], "host": {"kind": "video", "ref": "V-139", "url": "/audio/a1/sounds-letters-and-hello/19_o_isolated.mp3", "label": "Ukrainian Lessons"}, "options_from": "letters", "optionWhy": ["This choice calls for unrounded lips, while the vowel in the clip is rounded.", "This choice calls for a higher tongue position and unrounded lips.", "The isolated vowel in the clip matches the cue with rounded lips.", "The clip holds a vowel, while this choice calls for a brief blockage of air.", "This choice calls for a high tongue position at the front of the mouth and unrounded lips."]}, {"question": "Which letter matches the very first sound of the word?", "options": [{"text": "Е", "correct": false}, {"text": "И", "correct": false}, {"text": "О", "correct": false}, {"text": "Т", "correct": true}, {"text": "І", "correct": false}], "explanation": "Replay the start of the word and point to Т т.", "kind": "listening", "option_why": ["This choice would give a vowel with unrounded lips, while the word begins with a brief stop of the air.", "This choice would give a vowel you could hold, while the first sound is a short release.", "Rounding your lips would give a vowel, while the word starts with the tongue blocking the air.", "The opening sound comes from a brief blockage at the upper teeth followed by a release.", "This choice would give a high vowel, while the opening sound begins with a closure."], "host": {"kind": "video", "ref": "V-140", "url": "/audio/a1/sounds-letters-and-hello/23_t_telefon_word.mp3", "label": "Ukrainian Lessons"}, "options_from": "letters", "optionWhy": ["This choice would give a vowel with unrounded lips, while the word begins with a brief stop of the air.", "This choice would give a vowel you could hold, while the first sound is a short release.", "Rounding your lips would give a vowel, while the word starts with the tongue blocking the air.", "The opening sound comes from a brief blockage at the upper teeth followed by a release.", "This choice would give a high vowel, while the opening sound begins with a closure."]}, {"question": "Which letter goes with the vowel you hear on its own?", "options": [{"text": "Е", "correct": false}, {"text": "И", "correct": false}, {"text": "О", "correct": false}, {"text": "Т", "correct": false}, {"text": "І", "correct": true}], "explanation": "Replay the isolated vowel and point to І і.", "kind": "listening", "option_why": ["This choice would lower the front of the tongue more than you need for this vowel.", "This choice would take the tongue slightly down and back from the vowel in the clip.", "This choice calls for rounded lips, while the vowel in the clip uses unrounded lips.", "This choice calls for a brief stop of the air, while the clip gives a steady vowel.", "The clip gives the vowel you make with the front of the tongue held high and the lips unrounded."], "host": {"kind": "video", "ref": "V-136", "url": "/audio/a1/sounds-letters-and-hello/12_i_isolated.mp3", "label": "Ukrainian Lessons"}, "options_from": "letters", "optionWhy": ["This choice would lower the front of the tongue more than you need for this vowel.", "This choice would take the tongue slightly down and back from the vowel in the clip.", "This choice calls for rounded lips, while the vowel in the clip uses unrounded lips.", "This choice calls for a brief stop of the air, while the clip gives a steady vowel.", "The clip gives the vowel you make with the front of the tongue held high and the lips unrounded."]}]`)} instruction={"Play each clip and choose the letter for the part of the clip described in the question. After checking, replay the clip and point to both shapes of the matching letter. If playback is unavailable, make each sound using the worked print cues and match it to both shapes without scoring."} isUkrainian={true} />
+
+Follow a daily schedule from getting up to sleeping. Play each recording and look at the whole word under it. Recognize each label as a whole by matching it to its place in the schedule. Save sounding out its letters for later.
+
+Get up and have breakfast.
+
+<figure>
+  <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/90_ranok.mp3"}></audio>
+  <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/90_ranok.mp3"}>file</a></figcaption>
+</figure>
+
+ранок (morning)
+
+Take a break in the middle of the workday.
+
+<figure>
+  <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/88_den.mp3"}></audio>
+  <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/88_den.mp3"}>file</a></figcaption>
+</figure>
+
+день (day)
+
+Have dinner after work.
+
+<figure>
+  <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/91_vechir.mp3"}></audio>
+  <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/91_vechir.mp3"}>file</a></figcaption>
+</figure>
+
+вечір (evening)
+
+Sleep while it is dark outside.
+
+<figure>
+  <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/89_nich.mp3"}></audio>
+  <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/89_nich.mp3"}>file</a></figcaption>
+</figure>
+
+ніч (night)
+
+You ask a peer who will go first. я points to you, the person speaking. Put т and и together to read ти, the label for the peer you are speaking to. Now your peer asks you. From your peer&#x27;s point of view, я points to them and ти points to you.
+
+A peer asks if you are ready. Play the whole recording as your reply.
+
+<figure>
+  <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/5_tak.mp3"}></audio>
+  <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/5_tak.mp3"}>file</a></figcaption>
+</figure>
+
+так (yes). Recognize the reply as a whole word.
+
+### Quiz
+
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "Where does the word you hear fit in the schedule?", "options": [{"text": "morning", "correct": false}, {"text": "day", "correct": true}, {"text": "evening", "correct": false}, {"text": "night", "correct": false}], "explanation": "Place this word at the work break between breakfast and dinner.", "kind": "listening", "option_why": ["Getting up and having breakfast belong before this point in the schedule.", "The clip names the part of the schedule with the midday work break.", "Dinner after work comes later in the schedule.", "The sleeping slot comes after the daytime activities."], "host": {"kind": "video", "ref": "V-106", "url": "/audio/a1/sounds-letters-and-hello/88_den.mp3", "label": "Ukrainian Lessons"}, "options_from": "glosses", "optionWhy": ["Getting up and having breakfast belong before this point in the schedule.", "The clip names the part of the schedule with the midday work break.", "Dinner after work comes later in the schedule.", "The sleeping slot comes after the daytime activities."]}, {"question": "Where does the word you hear fit in the schedule?", "options": [{"text": "morning", "correct": true}, {"text": "day", "correct": false}, {"text": "evening", "correct": false}, {"text": "night", "correct": false}], "explanation": "Place this word at the start of the schedule, when you get up.", "kind": "listening", "option_why": ["The clip names the part of the schedule when you get up and have breakfast.", "The midday break comes after the part named in the clip.", "Dinner comes at the other end of the workday.", "Sleep comes before you get up for breakfast."], "host": {"kind": "video", "ref": "V-107", "url": "/audio/a1/sounds-letters-and-hello/90_ranok.mp3", "label": "Ukrainian Lessons"}, "options_from": "glosses", "optionWhy": ["The clip names the part of the schedule when you get up and have breakfast.", "The midday break comes after the part named in the clip.", "Dinner comes at the other end of the workday.", "Sleep comes before you get up for breakfast."]}, {"question": "Where does the word you hear fit in the schedule?", "options": [{"text": "morning", "correct": false}, {"text": "day", "correct": false}, {"text": "evening", "correct": true}, {"text": "night", "correct": false}], "explanation": "Place this word at dinner after work.", "kind": "listening", "option_why": ["Breakfast belongs at the start of the schedule.", "The work break comes before the part named in the clip.", "The clip names the part of the schedule with dinner after work.", "The sleeping slot comes after dinner in this schedule."], "host": {"kind": "video", "ref": "V-108", "url": "/audio/a1/sounds-letters-and-hello/91_vechir.mp3", "label": "Ukrainian Lessons"}, "options_from": "glosses", "optionWhy": ["Breakfast belongs at the start of the schedule.", "The work break comes before the part named in the clip.", "The clip names the part of the schedule with dinner after work.", "The sleeping slot comes after dinner in this schedule."]}, {"question": "Where does the word you hear fit in the schedule?", "options": [{"text": "morning", "correct": false}, {"text": "day", "correct": false}, {"text": "evening", "correct": false}, {"text": "night", "correct": true}], "explanation": "Place this word at the end of the schedule, when you are asleep.", "kind": "listening", "option_why": ["Getting up marks the start of the next day's schedule.", "The midday break comes well before the part named in the clip.", "Dinner after work is the slot before sleep in this schedule.", "The clip names the part of the schedule when you are asleep."], "host": {"kind": "video", "ref": "V-109", "url": "/audio/a1/sounds-letters-and-hello/89_nich.mp3", "label": "Ukrainian Lessons"}, "options_from": "glosses", "optionWhy": ["Getting up marks the start of the next day's schedule.", "The midday break comes well before the part named in the clip.", "Dinner after work is the slot before sleep in this schedule.", "The clip names the part of the schedule when you are asleep."]}]`)} instruction={"Play each clip and choose where its word belongs in the schedule. Check your choice, then replay the word. If playback is unavailable, follow the English cues and meanings in the worked schedule and skip scoring."} isUkrainian={true} />
+
+Choose a time for a check-in. Replay the word at that point in the schedule and say it once after the recording.
+
+Your peer asks if you are ready to start. Listen to the reply you could give.
+
+<figure>
+  <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/5_tak.mp3"}></audio>
+  <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/5_tak.mp3"}>file</a></figcaption>
+</figure>
+
+Now take the next turn. Ask the peer to go first and sort the cards from the point of view of the person speaking.
+
+### Group Sort
+
+<GroupSort client:only='react' groups={JSON.parse(`{"The person speaking": [{"record": "W-001", "text": "я", "why": "The person who has the turn uses this label for themself."}], "The person being addressed": [{"record": "W-002", "text": "ти", "why": "The speaker uses this label for the peer they are talking to."}]}`)} grouping_feature={"Person"} group_values={JSON.parse(`{"The person speaking": "1", "The person being addressed": "2"}`)} instruction={"At the check-in, you ask a peer to go first. Put each label under the person it points to while you speak. Then let your peer ask you to go first and sort from their point of view."} isUkrainian={true} />
+
+</TabItem>
+<TabItem label="Словник — Vocabulary">
+
+<VocabCard client:only="react" words={JSON.parse(`[{"word":"ти","translation":"you","pos":"pronoun","forms":["ти"],"atlas_href":"/lexicon/ти/"},{"word":"день","translation":"day","pos":"noun","forms":["день"],"atlas_href":"/lexicon/день/"},{"word":"ра́нок","translation":"morning","pos":"noun","forms":["ра́нок"],"atlas_href":"/lexicon/ранок/"},{"word":"ве́чір","translation":"evening","pos":"noun","forms":["ве́чір"],"atlas_href":"/lexicon/вечір/"},{"word":"ніч","translation":"night","pos":"noun","forms":["ніч"],"atlas_href":"/lexicon/ніч/"},{"word":"так","translation":"yes","pos":"part","forms":["так"],"atlas_href":"/lexicon/так/"}]`)} title="Vocabulary" />
+
+<FlashcardDeck client:only="react" cards={JSON.parse(`[{"front":"ти","back":"you"},{"front":"день","back":"day"},{"front":"ра́нок","back":"morning"},{"front":"ве́чір","back":"evening"},{"front":"ніч","back":"night"},{"front":"так","back":"yes"}]`)} />
+
+</TabItem>
+<TabItem label="Вправи — Activities">
+
+*(див. вкладку «Урок» — see the Lesson tab)*
+
+</TabItem>
+<TabItem label="Ресурси — Resources">
+
+:::info[🎧 🔗 External Resources]
+
+**📚 Books:**
+- 📚 **Вашуленко, «Українська мова», 2 клас, ч. 1, 2019, с. 4**
+- 📚 **Захарійчук, «Українська мова. Буквар», 1 клас, ч. 1, 2025, с. 13**
+- 📚 **Караман, «Українська мова», 10 клас, 2018, с. 61**
+- 📚 **Літвінова, «Українська мова», 6 клас, 2023, с. 256**
+
+**📺 Videos:**
+- 📺 [Speak Ukrainian](https://www.youtube.com/watch?v=Gt7O4FLGxjI) — Speak Ukrainian
+
+**🎧 Audio:**
+- 🎧 [Ukrainian Lessons](/audio/a1/sounds-letters-and-hello/1_a_ananas.mp3)
+- 🎧 [Ukrainian Lessons](/audio/a1/sounds-letters-and-hello/12_i_ihrashka.mp3)
+- 🎧 [Ukrainian Lessons](/audio/a1/sounds-letters-and-hello/24_u_ukraina.mp3)
+- 🎧 [Ukrainian Lessons](/audio/a1/sounds-letters-and-hello/7_e_enerhiia.mp3)
+- 🎧 [Ukrainian Lessons](/audio/a1/sounds-letters-and-hello/11_y_dytyna.mp3)
+- 🎧 [Ukrainian Lessons](/audio/a1/sounds-letters-and-hello/19_o_ohirok.mp3)
+- 🎧 [Ukrainian Lessons](/audio/a1/sounds-letters-and-hello/23_t_telefon.mp3)
+- 🎧 [Ukrainian Lessons](/audio/a1/sounds-letters-and-hello/12_i_isolated.mp3)
+- 🎧 [Ukrainian Lessons](/audio/a1/sounds-letters-and-hello/7_e_isolated.mp3)
+- 🎧 [Ukrainian Lessons](/audio/a1/sounds-letters-and-hello/11_y_dytyna_word.mp3)
+- 🎧 [Ukrainian Lessons](/audio/a1/sounds-letters-and-hello/19_o_isolated.mp3)
+- 🎧 [Ukrainian Lessons](/audio/a1/sounds-letters-and-hello/23_t_telefon_word.mp3)
+- 🎧 [Ukrainian Lessons](/audio/a1/sounds-letters-and-hello/88_den.mp3)
+- 🎧 [Ukrainian Lessons](/audio/a1/sounds-letters-and-hello/5_tak.mp3)
+- 🎧 [Ukrainian Lessons](/audio/a1/sounds-letters-and-hello/91_vechir.mp3)
+- 🎧 [Ukrainian Lessons](/audio/a1/sounds-letters-and-hello/89_nich.mp3)
+- 🎧 [Ukrainian Lessons](/audio/a1/sounds-letters-and-hello/90_ranok.mp3)
+:::
+
+</TabItem>
+</Tabs>
+
+<HashTabSync />

@@ -41,7 +41,7 @@ Size the lesson to its job and content. About 45 minutes of total learner work, 
 
 #### Step `s1`
 - kind: teach
-- teach: Use T-107 to explain that there are six vowel sounds. Replay the isolated А and І cues and play the isolated Е and О cues. In V-125 the example starts with an unstressed vowel. Use the isolated Е cue for a clear model and explain that unstressed Е and И can sound closer, as in T-112. Replay V-126 while tapping the beats and point to the vowel on beat two for И. Hear the isolated vowel cue in V-133 as a preview. Leave its letter out of identification, reading and copying tasks until position 3. Introduce the form and heard initial sound of Т and contrast its brief closure with a held vowel. Use the same capital and small samples with English sound-production cues when playback is unavailable.
+- teach: Use T-107 to explain that there are six vowel sounds. Replay the isolated А and І cues and play the isolated Е and О cues. In V-125 the example starts with an unstressed vowel. Use the isolated Е cue for a clear model and explain that unstressed Е and И can sound closer, as in T-112. Replay V-126 while tapping the beats of its example word and point to the vowel on beat two for И. Play the isolated vowel cue in V-133 by ear and name it in English as the sixth vowel sound, the sound that opens the country name Ukraine in Ukrainian, whose letter comes in module 3. Say that this sound demonstration pairs five of the six vowel sounds with their letters and presents the sixth by ear, and leave its letter out of print, identification, reading and copying tasks. Introduce the form and heard initial sound of Т and contrast its brief closure with a held vowel. Use the same capital and small samples with English sound-production cues when playback is unavailable.
 
 
 
@@ -51,7 +51,7 @@ Size the lesson to its job and content. About 45 minutes of total learner work, 
 
 #### Step `s2`
 - kind: teach
-- teach: Use the English daily schedule to establish the four meanings, and V-106 to V-109 for the Ukrainian time words. Keep them by ear here. Introduce the decodable speaker and peer labels in short text role scenes. Play the positive response V-110 as an intact spoken model and keep its spelling outside the print task.
+- teach: Use the English daily schedule to establish the four meanings, and V-106 to V-109 for the Ukrainian time words. Show each time word under its recording as a whole word to recognise (ранок, день, вечір, ніч), and say on the page that this is whole-word recognition, not letter reading. Introduce the decodable speaker and peer labels in short text role scenes, and show that the taught letters Т and И make ти. Play the positive response V-110 as an intact spoken model, show так under it as a whole word to recognise with its meaning yes, and keep так out of the print task.
 
 
 
@@ -516,7 +516,7 @@ Use this state as you write:
 ---
 
 ## 4. Style Card (`a1.md`)
-**Sidecar SHA-256**: `ab80a17062fdd798da5ae913610458fba4c422cbd77602796516a11d22bbe25a`
+**Sidecar SHA-256**: `56da4994f20dc797528031513047b8fa4f71b84021f98e7d74ae0ceabd62f93a`
 
 ### Voice Benchmark and No Filler Prose
 - **ULP voice benchmark (Rule 4):** Follow the warm, rich, Ukrainian-first presentation pattern documented in `docs/best-practices/ulp-presentation-pattern.md` (Anna Ohoiko's Ukrainian Lessons Podcast style): write concretely about the Ukrainian language itself rather than generic foreigner-textbook abstraction.
@@ -738,10 +738,12 @@ Use the approved plan-step task, rendered directly by the assembler. Optional st
 support serves a real context, personalization or recombination; copying alone does not.
 Reuse inventory available before the closing step, including earlier same-lesson teaching.
 No new recap inventory or invented quotas. Early A1 is defined only by activity_instruction:
-[en] in the language-role table. Explicit a1-orientation uses English narration and an
-English practical orientation recap; Ukrainian is overview exemplars only, with no
-production requirement, advisory-share target or new core words. Normal zero-core lessons
-use the first editorial band. Pilot proof and calibration remain #10110.
+[en] in the language-role table. Explicit `a1-orientation` applies per lesson to
+`kind: about` lessons only (C-9741): English narration, Ukrainian overview exemplars only,
+no advisory-share target or new core words, and (when an `about` lesson closes the module)
+an English practical orientation recap with no production requirement. Non-`about` lessons at
+an `a1-orientation` position and normal zero-core lessons use the cumulative-core editorial
+band (starting at `a1-m01-03`) and may introduce core words. Pilot proof and calibration remain #10110.
 
 
 ---
@@ -949,12 +951,12 @@ lesson:
   module: "a1/sounds-letters-and-hello"
   n: 2
 inputs:
-  plan_sha256: "94d4127f5675a1699b706c482bbeab3a2232cb65f42cb6dde0ec09dd7eedf881"
+  plan_sha256: "052f7cc2978538ec08d63f16ab22051c70566b5d9e8ce8b97e6eb2754ee1312d"
   pack_lock: "4b6e9d1a90ca5f0801c4c3626f828cc060a9da5ac9f89239a0265ccc41c11439"
   words_lock: "d2da12f72cdf3dc1136c497789cd4ee7034cb968415dbaa25a0a710323a21e7a"
   lesson_lock_entry_sha256: "2f1acb2a542e3be04ab972b4bf59d449905e52481e322337d9eaa8cd5c108da7"
   learner_state_sha256: "12db381c27c82299058abde639c8d9168792b864a2bf39e2905ea83165523644"
-  style_card_sha256: "ab80a17062fdd798da5ae913610458fba4c422cbd77602796516a11d22bbe25a"
+  style_card_sha256: "56da4994f20dc797528031513047b8fa4f71b84021f98e7d74ae0ceabd62f93a"
 status: ok | evidence_gap
 steps:
   - id: s1
@@ -1030,12 +1032,14 @@ Do not echo or rewrite those fields, add a task block, or invent a decision fiel
 Supply only the declared support blocks and activities, preserving step order.
 Early A1 means activity_instruction allows only [en] in the immersion payload/table.
 Early closing recaps use practical application, not story comprehension questions.
-A story is optional support; copying alone cannot accomplish the task. The learner must
-process taught Ukrainian and make a contextual choice, personalize or recombine it.
+A story is optional support; copying alone cannot accomplish the task. For non-orientation
+recaps (`band_key != a1-orientation`), the learner must process taught Ukrainian and make
+a contextual choice, personalize or recombine it.
 For an embedded recap, earlier teaching steps in this same lesson count as taught;
 nothing introduced at or after the closing step is available to it.
-English orientation is an explicit exception: English practical orientation recap,
-no Ukrainian production requirement, no new core words, Ukrainian overview exemplars only.
+English orientation applies per lesson to `about` lessons at an explicit `a1-orientation`
+position only (R-30, C-9741); non-`about` lessons at an `a1-orientation` position follow
+their normal cumulative-core A1 band and practical recap rules.
 
 ## Form-choice candidate bank
 

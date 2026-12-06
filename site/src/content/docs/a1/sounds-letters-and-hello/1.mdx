@@ -67,117 +67,89 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 <Tabs syncKey="module-tab">
 <TabItem label="Урок — Lesson">
 
-A classmate you know walks in and catches your eye. Play the greeting, then echo it as if you were speaking to that classmate.
+A friend arrives at your table before class. Play their greeting and echo it aloud.
 
 <figure>
   <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/2_pryvit.mp3"}></audio>
   <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/2_pryvit.mp3"}>file</a></figcaption>
 </figure>
 
-Use this greeting as a friendly hi when you meet. You can hear and repeat the sounds in the recording. A letter is a mark you see on a page. Letters represent sounds in writing.
+Приві́т is an informal greeting for friends, classmates and family. In this exchange your friend says hi, and you say hi back.
 
-<Observe client:only='react' examples={JSON.parse(`["Arrival. A classmate you know walks up to your table. A friendly “Hi!” opens the exchange.", "Departure. The same classmate picks up their bag and heads out. A friendly “See you!” closes the exchange."]`)} prompt={"Which scene is the greeting for? Picture the moment your classmate arrives and take your turn."} isUkrainian={true} instruction={"Compare the two scenes. Use the English captions if you cannot play the greeting. With playback, echo the recording in the arrival scene."} />
+You hear sounds in the recording and see letters on the page. Recognise the greeting as one whole word by its shape. Most of its letters come later.
 
-The Ukrainian alphabet has 33 letters. Open the &#91;full printed alphabet chart](https://www.ukrainianlessons.com/ph-alphabet/) for reference. Use the four cards below for practice. Each card shows the capital and the small shape of one letter.
+<Observe client:only='react' examples={JSON.parse(`["Friend — Привіт!", "You — Привіт!"]`)} prompt={"What do you say back? Say your answer aloud."} isUkrainian={true} instruction={"Play the greeting again as if your friend has just arrived. Recognise each turn as one whole word."} />
 
-For an optional preview, watch the alphabet video alongside the chart.
+The Ukrainian alphabet has 33 printed letters. Use the publisher’s &#91;full alphabet table](https://www.ukrainianlessons.com/ph-alphabet/) as an unscored reference. For the letter tasks, use the four letters on the card below in both capital and small forms.
 
->
+Watch this optional alphabet preview alongside the full table.
 
 <YouTubeVideo client:only="react" url="https://www.youtube.com/watch?v=Gt7O4FLGxjI" label="Speak Ukrainian" />
 
-| Capital | Small | Sound cue |
-| --- | --- | --- |
-| А | а | Open your mouth and say one steady vowel with your tongue low. |
-| І | і | Raise the front of your tongue and say one steady vowel. |
-| Я | я | At the start of a word, make a brief y sound and glide straight into the open vowel on the first card. |
-| М | м | Close your lips and hum. |
-
-Point to the capital and small shapes on the first card. Echo the isolated vowel before the example word.
+Point to А а on the card. Echo the open vowel before the word for pineapple.
 
 <figure>
   <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/1_a_ananas.mp3"}></audio>
   <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/1_a_ananas.mp3"}>file</a></figcaption>
 </figure>
 
-Point to both shapes on the second card. Echo the isolated vowel before the example word.
+Point to І і on the card. Echo the vowel before the word for toy with your tongue high and forward.
 
 <figure>
   <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/12_i_ihrashka.mp3"}></audio>
   <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/12_i_ihrashka.mp3"}>file</a></figcaption>
 </figure>
 
-Point to both shapes on the third card. Echo both sounds at the start of the example word in one smooth movement.
+Point to Я я on the card. Echo both sounds at the start of the word for apple in one smooth movement.
 
 <figure>
   <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/32_ya_yabluko.mp3"}></audio>
   <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/32_ya_yabluko.mp3"}>file</a></figcaption>
 </figure>
 
-я (I) uses that same two-sound cue as a whole word.
+Point to М м on the card. Echo the closed-lips hum at the start of the word for carrot.
+
+<figure>
+  <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/17_m_morkva.mp3"}></audio>
+  <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/17_m_morkva.mp3"}>file</a></figcaption>
+</figure>
+
+| Capital | Small | Sound cue | Example heard in the clip |
+| --- | --- | --- | --- |
+| А | а | An open vowel with your jaw lowered | Pineapple |
+| І | і | A vowel with your tongue high and forward | Toy |
+| Я | я | A short y sound followed by the open vowel | Apple |
+| М | м | A hum with your lips closed | Carrot |
+
+Say the short y sound and the open vowel together, as at the start of the apple example. Use that same cue for the one-letter word below.
 
 | | |
 | --- | --- |
-| я | Point to yourself and say the whole word in one smooth movement. |
-
-Point to both shapes on the fourth card. Echo the first sound of the example word and stop before the vowel.
-
-<figure>
-  <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/17_m_morkva.mp3"}></audio>
-  <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/17_m_morkva.mp3"}>file</a></figcaption>
-</figure>
+| я | Point to yourself as you say this word. |
 
 ### Quiz
 
-<Quiz client:only='react' questions={JSON.parse(`[{"question": "Badge initial а. Which capital belongs on this badge?", "options": [{"text": "А", "correct": true}, {"text": "І", "correct": false}, {"text": "Я", "correct": false}, {"text": "М", "correct": false}], "explanation": "Find the small shape on the card and follow its row to the capital.", "kind": "letter", "option_why": ["А is the pointed capital on the same card as а.", "І belongs with the small letter that has a dot.", "Я belongs with the small letter whose leg extends down to the left.", "М belongs with the small letter that dips in the middle."], "options_from": "letters", "optionWhy": ["А is the pointed capital on the same card as а.", "І belongs with the small letter that has a dot.", "Я belongs with the small letter whose leg extends down to the left.", "М belongs with the small letter that dips in the middle."]}, {"question": "Badge initial і. Which capital belongs on this badge?", "options": [{"text": "А", "correct": false}, {"text": "І", "correct": true}, {"text": "Я", "correct": false}, {"text": "М", "correct": false}], "explanation": "Use the dot to find the small shape on the card, then look across to its capital.", "kind": "letter", "option_why": ["А belongs with the small letter with the round bowl.", "І is the upright capital paired with the dotted small letter.", "Я belongs with the small letter with a loop and a leg to the left.", "М belongs with the small letter that dips in the middle."], "options_from": "letters", "optionWhy": ["А belongs with the small letter with the round bowl.", "І is the upright capital paired with the dotted small letter.", "Я belongs with the small letter with a loop and a leg to the left.", "М belongs with the small letter that dips in the middle."]}, {"question": "Badge initial я. Which capital belongs on this badge?", "options": [{"text": "А", "correct": false}, {"text": "І", "correct": false}, {"text": "Я", "correct": true}, {"text": "М", "correct": false}], "explanation": "Look for the stem on the right and the leg extending down to the left in both shapes.", "kind": "letter", "option_why": ["А belongs with the small letter on the first card.", "І belongs with the small letter that has a dot.", "Я keeps the right stem and the leftward leg of я.", "М has a dip between its two outer strokes and belongs with м."], "options_from": "letters", "optionWhy": ["А belongs with the small letter on the first card.", "І belongs with the small letter that has a dot.", "Я keeps the right stem and the leftward leg of я.", "М has a dip between its two outer strokes and belongs with м."]}, {"question": "Badge initial м. Which capital belongs on this badge?", "options": [{"text": "А", "correct": false}, {"text": "І", "correct": false}, {"text": "Я", "correct": false}, {"text": "М", "correct": true}], "explanation": "Use the dip in the middle to find the two shapes on the same card.", "kind": "letter", "option_why": ["А belongs with the small letter with the round bowl.", "І belongs with the dotted small letter.", "Я belongs with the small letter with a leg extending down to the left.", "М has the same middle dip as м."], "options_from": "letters", "optionWhy": ["А belongs with the small letter with the round bowl.", "І belongs with the dotted small letter.", "Я belongs with the small letter with a leg extending down to the left.", "М has the same middle dip as м."]}]`)} instruction={"Each draft name badge shows a small initial. Use the letter cards to choose the capital initial for the finished badge. The cards work without playback."} isUkrainian={true} />
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "Which capital goes on the badge for the small initial а?", "options": [{"text": "А", "correct": true}, {"text": "І", "correct": false}, {"text": "Я", "correct": false}, {"text": "М", "correct": false}], "explanation": "Find the row with the small initial and take the capital from that row.", "kind": "letter", "option_why": ["А is the capital paired with а on the card.", "І is paired with the small shape that has a dot.", "Я is paired with the small shape in the apple row.", "М is paired with the small shape in the carrot row."], "options_from": "letters", "optionWhy": ["А is the capital paired with а on the card.", "І is paired with the small shape that has a dot.", "Я is paired with the small shape in the apple row.", "М is paired with the small shape in the carrot row."]}, {"question": "Which capital goes on the badge for the small initial і?", "options": [{"text": "А", "correct": false}, {"text": "І", "correct": true}, {"text": "Я", "correct": false}, {"text": "М", "correct": false}], "explanation": "Find the small dotted shape on the card and use its capital.", "kind": "letter", "option_why": ["А is the capital in the pineapple row.", "І is the capital paired with і on the card.", "Я is paired with the small shape in the apple row.", "М is paired with the small shape in the carrot row."], "options_from": "letters", "optionWhy": ["А is the capital in the pineapple row.", "І is the capital paired with і on the card.", "Я is paired with the small shape in the apple row.", "М is paired with the small shape in the carrot row."]}, {"question": "Which capital goes on the badge for the small initial я?", "options": [{"text": "А", "correct": false}, {"text": "І", "correct": false}, {"text": "Я", "correct": true}, {"text": "М", "correct": false}], "explanation": "Use the capital from the row that contains the small initial on this badge.", "kind": "letter", "option_why": ["А is paired with the small shape in the pineapple row.", "І is paired with the small shape that has a dot.", "Я is the capital paired with я on the card.", "М is paired with the small shape in the carrot row."], "options_from": "letters", "optionWhy": ["А is paired with the small shape in the pineapple row.", "І is paired with the small shape that has a dot.", "Я is the capital paired with я on the card.", "М is paired with the small shape in the carrot row."]}, {"question": "Which capital goes on the badge for the small initial м?", "options": [{"text": "А", "correct": false}, {"text": "І", "correct": false}, {"text": "Я", "correct": false}, {"text": "М", "correct": true}], "explanation": "Find the small initial in the carrot row and take its capital.", "kind": "letter", "option_why": ["А is paired with the small shape in the pineapple row.", "І is paired with the small shape that has a dot.", "Я is paired with the small shape in the apple row.", "М is the capital paired with м on the card."], "options_from": "letters", "optionWhy": ["А is paired with the small shape in the pineapple row.", "І is paired with the small shape that has a dot.", "Я is paired with the small shape in the apple row.", "М is the capital paired with м on the card."]}]`)} instruction={"Repeat each sound cue, then use the reference card to turn the small initial into a capital for a name badge. You can do the same task using the card alone."} isUkrainian={true} />
 
-Echo the greeting once more. Then switch from repeating a whole greeting to matching short sound cues with printed letters. In the last task, count the sounds each letter stands for at the beginning of a word.
-
-Workbook clip 1. Listen to the first sound in the example word.
-
-<figure>
-  <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/17_m_morkva.mp3"}></audio>
-  <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/17_m_morkva.mp3"}>file</a></figcaption>
-</figure>
-
-Workbook clip 2. Listen to the whole opening cue in the example word.
-
-<figure>
-  <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/32_ya_yabluko.mp3"}></audio>
-  <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/32_ya_yabluko.mp3"}>file</a></figcaption>
-</figure>
-
-Workbook clip 3. Listen to the isolated vowel.
-
-<figure>
-  <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/1_a_ananas.mp3"}></audio>
-  <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/1_a_ananas.mp3"}>file</a></figcaption>
-</figure>
-
-Workbook clip 4. Listen to the isolated vowel.
-
-<figure>
-  <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/12_i_ihrashka.mp3"}></audio>
-  <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/12_i_ihrashka.mp3"}>file</a></figcaption>
-</figure>
+Say the greeting back once more. Then use the alphabet clips to match each sound cue to its letter and count the sounds in the cues from the pineapple, toy and apple clips. Use the reference card for the same comparisons on the page.
 
 ### Match Up
 
-<MatchUp client:only='react' pairs={JSON.parse(`[{"left": "Clip 1", "right": "М", "why": "М and м go with the opening hum made with closed lips."}, {"left": "Clip 2", "right": "Я", "why": "Я and я go with the brief y sound and the open vowel heard together at the start of the word."}, {"left": "Clip 3", "right": "А", "why": "А and а go with the single open vowel."}, {"left": "Clip 4", "right": "І", "why": "І and і go with the single vowel made with the front of your tongue high."}]`)} left_role={"question"} right_role={"answer"} instruction={"Play the four workbook clips on the lesson page in numbered order. Match each numbered cue to its capital. If you have no playback, use the four sound cards on the lesson page as a worked preview. Read each cue and point to both shapes on its card."} isUkrainian={true} />
+<MatchUp client:only='react' pairs={JSON.parse(`[{"left": "The closed-lips hum at the start of the carrot example", "right": "М", "why": "М м represents the hum you hear as the carrot example begins."}, {"left": "The short y sound and open vowel together at the start of the apple example", "right": "Я", "why": "Я я represents both sounds at the start of the apple example."}, {"left": "The open vowel before the pineapple example", "right": "А", "why": "А а represents the open vowel you hear on its own before the pineapple example."}, {"left": "The vowel with your tongue high and forward before the toy example", "right": "І", "why": "І і represents the vowel you hear on its own before the toy example."}]`)} left_role={"question"} right_role={"answer"} instruction={"Replay the alphabet clips in this order, starting with carrot, then apple, pineapple and toy. Match each cue to a letter. For unscored practice without playback, use the written cues alone."} isUkrainian={true} />
 
-<OddOneOut client:only='react' instruction={"Replay workbook clips 3, 4 and 2. If you have no playback, compare the sound descriptions on the first three letter cards."} items={JSON.parse(`[{"words": ["А", "І", "Я"], "correct": 2, "explanation": "Two of the letters stand for one vowel sound each. The other stands for a brief y sound followed by the open vowel at the start of a word.", "prompt": "At the start of a word, which of these letters stands for a different number of sounds from the other two?", "kind": "letter", "option_why": ["А stands for one open vowel sound, so it has the same sound count as І.", "І stands for one vowel sound, so it has the same sound count as А.", "Я stands for two sounds together here, a brief y sound followed by the open vowel."], "options_from": "letters", "optionWhy": ["А stands for one open vowel sound, so it has the same sound count as І.", "І stands for one vowel sound, so it has the same sound count as А.", "Я stands for two sounds together here, a brief y sound followed by the open vowel."]}]`)} />
+<OddOneOut client:only='react' instruction={"Replay the pineapple, toy and apple clips. Compare the sound cue for each letter. Without playback, use the English sound cues on the card."} items={JSON.parse(`[{"words": ["А", "І", "Я"], "correct": 2, "explanation": "А and І each stand for one sound here. At the start of the apple example, Я stands for a short y sound followed by the open vowel.", "prompt": "Which letter stands for a different number of sounds at the beginning of its example word?", "kind": "letter", "option_why": ["А stands for one open vowel, so it has the same sound count as the toy initial.", "І stands for one vowel, so it has the same sound count as the pineapple initial.", "Я stands for two sounds together at the start of the apple example."], "options_from": "letters", "optionWhy": ["А stands for one open vowel, so it has the same sound count as the toy initial.", "І stands for one vowel, so it has the same sound count as the pineapple initial.", "Я stands for two sounds together at the start of the apple example."]}]`)} />
 
 </TabItem>
 <TabItem label="Словник — Vocabulary">
 
-<VocabCard client:only="react" words={JSON.parse(`[{"word":"приві́т","translation":"hi","pos":"noun","forms":["приві́т"],"atlas_href":"/lexicon/привіт/"},{"word":"я","translation":"I","pos":"noun","forms":["я"],"atlas_href":"/lexicon/я/"}]`)} title="Vocabulary" />
+<VocabCard client:only="react" words={JSON.parse(`[{"word":"приві́т","translation":"hi","pos":"noun","forms":["приві́т"],"atlas_href":"/lexicon/привіт/"},{"word":"я","translation":"I","pos":"pronoun","forms":["я"],"atlas_href":"/lexicon/я/"}]`)} title="Vocabulary" />
 
 <FlashcardDeck client:only="react" cards={JSON.parse(`[{"front":"приві́т","back":"hi"},{"front":"я","back":"I"}]`)} />
 
 </TabItem>
 <TabItem label="Вправи — Activities">
 
-*(див. вкладку «Урок»)*
+*(див. вкладку «Урок» — see the Lesson tab)*
 
 </TabItem>
 <TabItem label="Ресурси — Resources">

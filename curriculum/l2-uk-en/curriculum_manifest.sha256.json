@@ -14118,11 +14118,19 @@
     },
     {
       "path": "site/src/content/docs/a1/sounds-letters-and-hello/1.mdx",
-      "sha256": "2e8c3f9f32cb3b7cb96a86747e8c8537624040f5a13e1331af4cff9254fb66be"
+      "sha256": "9d6ed63f91018e2ef6a082dffd4f73e2d24d1bbc3b36ebf7d4fc037d96c76199"
     },
     {
       "path": "site/src/content/docs/a1/sounds-letters-and-hello/2.mdx",
-      "sha256": "c800701ab945a723f0c41905084f530714ee4014f65e8c80599e497ba20ea013"
+      "sha256": "b1eeeec8b0a5a6cd17aa8e989706ab9e556136195d70b1d371c3f736049949b8"
+    },
+    {
+      "path": "site/src/content/docs/a1/sounds-letters-and-hello/3.mdx",
+      "sha256": "58373eb4af565de970a9189f787e6a07ba9090e20163c51c2e71b565cc29a3aa"
+    },
+    {
+      "path": "site/src/content/docs/a1/sounds-letters-and-hello/4.mdx",
+      "sha256": "9d47ca117bbef70237f22087162f2c06923f689bb1eaa9ec061d9f706bac5a74"
     },
     {
       "path": "site/src/content/docs/a1/sounds-letters-and-hello/index.mdx",

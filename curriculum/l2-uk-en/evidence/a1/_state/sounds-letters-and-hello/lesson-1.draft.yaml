@@ -1,83 +1,81 @@
 activities:
 - examples:
-  - Arrival. A classmate you know walks up to your table. A friendly “Hi!” opens the exchange.
-  - Departure. The same classmate picks up their bag and heads out. A friendly “See you!” closes the exchange.
+  - Friend — Привіт!
+  - You — Привіт!
   id: a1
-  instruction: Compare the two scenes. Use the English captions if you cannot play the greeting. With playback, echo the recording
-    in the arrival scene.
-  prompt: Which scene is the greeting for? Picture the moment your classmate arrives and take your turn.
+  instruction: Play the greeting again as if your friend has just arrived. Recognise each turn as one whole word.
+  prompt: What do you say back? Say your answer aloud.
 - id: a2
-  instruction: Each draft name badge shows a small initial. Use the letter cards to choose the capital initial for the finished
-    badge. The cards work without playback.
+  instruction: Repeat each sound cue, then use the reference card to turn the small initial into a capital for a name badge.
+    You can do the same task using the card alone.
   items:
-  - explanation: Find the small shape on the card and follow its row to the capital.
+  - explanation: Find the row with the small initial and take the capital from that row.
     kind: letter
     option_why:
-    - '{{uk:А}} is the pointed capital on the same card as {{uk:а}}.'
-    - '{{uk:І}} belongs with the small letter that has a dot.'
-    - '{{uk:Я}} belongs with the small letter whose leg extends down to the left.'
-    - '{{uk:М}} belongs with the small letter that dips in the middle.'
+    - '{{uk:А}} is the capital paired with {{uk:а}} on the card.'
+    - '{{uk:І}} is paired with the small shape that has a dot.'
+    - '{{uk:Я}} is paired with the small shape in the apple row.'
+    - '{{uk:М}} is paired with the small shape in the carrot row.'
     options_from: letters
-    question: Badge initial {{uk:а}}. Which capital belongs on this badge?
-  - explanation: Use the dot to find the small shape on the card, then look across to its capital.
+    question: Which capital goes on the badge for the small initial {{uk:а}}?
+  - explanation: Find the small dotted shape on the card and use its capital.
     kind: letter
     option_why:
-    - '{{uk:А}} belongs with the small letter with the round bowl.'
-    - '{{uk:І}} is the upright capital paired with the dotted small letter.'
-    - '{{uk:Я}} belongs with the small letter with a loop and a leg to the left.'
-    - '{{uk:М}} belongs with the small letter that dips in the middle.'
+    - '{{uk:А}} is the capital in the pineapple row.'
+    - '{{uk:І}} is the capital paired with {{uk:і}} on the card.'
+    - '{{uk:Я}} is paired with the small shape in the apple row.'
+    - '{{uk:М}} is paired with the small shape in the carrot row.'
     options_from: letters
-    question: Badge initial {{uk:і}}. Which capital belongs on this badge?
-  - explanation: Look for the stem on the right and the leg extending down to the left in both shapes.
+    question: Which capital goes on the badge for the small initial {{uk:і}}?
+  - explanation: Use the capital from the row that contains the small initial on this badge.
     kind: letter
     option_why:
-    - '{{uk:А}} belongs with the small letter on the first card.'
-    - '{{uk:І}} belongs with the small letter that has a dot.'
-    - '{{uk:Я}} keeps the right stem and the leftward leg of {{uk:я}}.'
-    - '{{uk:М}} has a dip between its two outer strokes and belongs with {{uk:м}}.'
+    - '{{uk:А}} is paired with the small shape in the pineapple row.'
+    - '{{uk:І}} is paired with the small shape that has a dot.'
+    - '{{uk:Я}} is the capital paired with {{uk:я}} on the card.'
+    - '{{uk:М}} is paired with the small shape in the carrot row.'
     options_from: letters
-    question: Badge initial {{uk:я}}. Which capital belongs on this badge?
-  - explanation: Use the dip in the middle to find the two shapes on the same card.
+    question: Which capital goes on the badge for the small initial {{uk:я}}?
+  - explanation: Find the small initial in the carrot row and take its capital.
     kind: letter
     option_why:
-    - '{{uk:А}} belongs with the small letter with the round bowl.'
-    - '{{uk:І}} belongs with the dotted small letter.'
-    - '{{uk:Я}} belongs with the small letter with a leg extending down to the left.'
-    - '{{uk:М}} has the same middle dip as {{uk:м}}.'
+    - '{{uk:А}} is paired with the small shape in the pineapple row.'
+    - '{{uk:І}} is paired with the small shape that has a dot.'
+    - '{{uk:Я}} is paired with the small shape in the apple row.'
+    - '{{uk:М}} is the capital paired with {{uk:м}} on the card.'
     options_from: letters
-    question: Badge initial {{uk:м}}. Which capital belongs on this badge?
+    question: Which capital goes on the badge for the small initial {{uk:м}}?
 - id: a3
-  instruction: Play the four workbook clips on the lesson page in numbered order. Match each numbered cue to its capital.
-    If you have no playback, use the four sound cards on the lesson page as a worked preview. Read each cue and point to both
-    shapes on its card.
+  instruction: Replay the alphabet clips in this order, starting with carrot, then apple, pineapple and toy. Match each cue
+    to a letter. For unscored practice without playback, use the written cues alone.
   left_role: question
   pairs:
-  - left: Clip 1
+  - left: The closed-lips hum at the start of the carrot example
     right: М
-    why: '{{uk:М}} and {{uk:м}} go with the opening hum made with closed lips.'
-  - left: Clip 2
+    why: '{{uk:М м}} represents the hum you hear as the carrot example begins.'
+  - left: The short y sound and open vowel together at the start of the apple example
     right: Я
-    why: '{{uk:Я}} and {{uk:я}} go with the brief y sound and the open vowel heard together at the start of the word.'
-  - left: Clip 3
+    why: '{{uk:Я я}} represents both sounds at the start of the apple example.'
+  - left: The open vowel before the pineapple example
     right: А
-    why: '{{uk:А}} and {{uk:а}} go with the single open vowel.'
-  - left: Clip 4
+    why: '{{uk:А а}} represents the open vowel you hear on its own before the pineapple example.'
+  - left: The vowel with your tongue high and forward before the toy example
     right: І
-    why: '{{uk:І}} and {{uk:і}} go with the single vowel made with the front of your tongue high.'
+    why: '{{uk:І і}} represents the vowel you hear on its own before the toy example.'
   right_role: answer
 - id: a4
-  instruction: Replay workbook clips 3, 4 and 2. If you have no playback, compare the sound descriptions on the first three
-    letter cards.
+  instruction: Replay the pineapple, toy and apple clips. Compare the sound cue for each letter. Without playback, use the
+    English sound cues on the card.
   items:
-  - explanation: Two of the letters stand for one vowel sound each. The other stands for a brief y sound followed by the open
-      vowel at the start of a word.
+  - explanation: '{{uk:А}} and {{uk:І}} each stand for one sound here. At the start of the apple example, {{uk:Я}} stands
+      for a short y sound followed by the open vowel.'
     kind: letter
     option_why:
-    - '{{uk:А}} stands for one open vowel sound, so it has the same sound count as {{uk:І}}.'
-    - '{{uk:І}} stands for one vowel sound, so it has the same sound count as {{uk:А}}.'
-    - '{{uk:Я}} stands for two sounds together here, a brief y sound followed by the open vowel.'
+    - '{{uk:А}} stands for one open vowel, so it has the same sound count as the toy initial.'
+    - '{{uk:І}} stands for one vowel, so it has the same sound count as the pineapple initial.'
+    - '{{uk:Я}} stands for two sounds together at the start of the apple example.'
     options_from: letters
-    question: At the start of a word, which of these letters stands for a different number of sounds from the other two?
+    question: Which letter stands for a different number of sounds at the beginning of its example word?
 consolidation:
   activities: []
 draft_schema: 1
@@ -86,8 +84,8 @@ inputs:
   learner_state_sha256: af5c80310ed80f0b905f78c47e1d8b03918a5d34264a129839f45f613eeba273
   lesson_lock_entry_sha256: 1e4c0de9d933b2595164192e6660dd9973110b1b295952d166958c0e44e0c65a
   pack_lock: 4b6e9d1a90ca5f0801c4c3626f828cc060a9da5ac9f89239a0265ccc41c11439
-  plan_sha256: 94d4127f5675a1699b706c482bbeab3a2232cb65f42cb6dde0ec09dd7eedf881
-  style_card_sha256: ab80a17062fdd798da5ae913610458fba4c422cbd77602796516a11d22bbe25a
+  plan_sha256: 052f7cc2978538ec08d63f16ab22051c70566b5d9e8ce8b97e6eb2754ee1312d
+  style_card_sha256: 56da4994f20dc797528031513047b8fa4f71b84021f98e7d74ae0ceabd62f93a
   words_lock: d2da12f72cdf3dc1136c497789cd4ee7034cb968415dbaa25a0a710323a21e7a
 lesson:
   module: a1/sounds-letters-and-hello
@@ -96,18 +94,21 @@ status: ok
 steps:
 - blocks:
   - kind: video
-    lead_in: A classmate you know walks in and catches your eye. Play the greeting, then echo it as if you were speaking to
-      that classmate.
+    lead_in: A friend arrives at your table before class. Play their greeting and echo it aloud.
     ref: V-105
     target_record: W-074
   - explains:
     - V-105
     - T-106
+    kind: prose
+    text: '{{uk:Привіт}} is an informal greeting for friends, classmates and family. In this exchange your friend says hi,
+      and you say hi back.'
+  - explains:
     - T-101
     - T-102
     kind: prose
-    text: Use this greeting as a friendly hi when you meet. You can hear and repeat the sounds in the recording. A letter
-      is a mark you see on a page. Letters represent sounds in writing.
+    text: You hear sounds in the recording and see letters on the page. Recognise the greeting as one whole word by its shape.
+      Most of its letters come later.
   - kind: activity
     ref: a1
   id: s1
@@ -117,84 +118,79 @@ steps:
     - S-103
     - V-121
     kind: prose
-    text: The Ukrainian alphabet has 33 letters. Open the [full printed alphabet chart](https://www.ukrainianlessons.com/ph-alphabet/)
-      for reference. Use the four cards below for practice. Each card shows the capital and the small shape of one letter.
+    text: The Ukrainian alphabet has 33 printed letters. Use the publisher’s [full alphabet table](https://www.ukrainianlessons.com/ph-alphabet/)
+      as an unscored reference. For the letter tasks, use the four letters on the card below in both capital and small forms.
   - kind: video
-    lead_in: For an optional preview, watch the alphabet video alongside the chart.
+    lead_in: Watch this optional alphabet preview alongside the full table.
     ref: V-101
+  - kind: video
+    lead_in: Point to {{uk:А а}} on the card. Echo the open vowel before the word for pineapple.
+    ref: V-121
+  - kind: video
+    lead_in: Point to {{uk:І і}} on the card. Echo the vowel before the word for toy with your tongue high and forward.
+    ref: V-122
+  - kind: video
+    lead_in: Point to {{uk:Я я}} on the card. Echo both sounds at the start of the word for apple in one smooth movement.
+    ref: V-123
+  - kind: video
+    lead_in: Point to {{uk:М м}} on the card. Echo the closed-lips hum at the start of the word for carrot.
+    ref: V-124
   - explains:
+    - S-103
     - T-102
+    - T-110
     - V-121
     - V-122
     - V-123
     - V-124
-    - T-110
     kind: table
     rows:
     - - Capital
       - Small
       - Sound cue
+      - Example heard in the clip
     - - '{{uk:А}}'
       - '{{uk:а}}'
-      - Open your mouth and say one steady vowel with your tongue low.
+      - An open vowel with your jaw lowered
+      - Pineapple
     - - '{{uk:І}}'
       - '{{uk:і}}'
-      - Raise the front of your tongue and say one steady vowel.
+      - A vowel with your tongue high and forward
+      - Toy
     - - '{{uk:Я}}'
       - '{{uk:я}}'
-      - At the start of a word, make a brief y sound and glide straight into the open vowel on the first card.
+      - A short y sound followed by the open vowel
+      - Apple
     - - '{{uk:М}}'
       - '{{uk:м}}'
-      - Close your lips and hum.
-  - kind: video
-    lead_in: Point to the capital and small shapes on the first card. Echo the isolated vowel before the example word.
-    ref: V-121
-    target_record: А
-  - kind: video
-    lead_in: Point to both shapes on the second card. Echo the isolated vowel before the example word.
-    ref: V-122
-    target_record: І
-  - kind: video
-    lead_in: Point to both shapes on the third card. Echo both sounds at the start of the example word in one smooth movement.
-    ref: V-123
-    target_record: Я
+      - A hum with your lips closed
+      - Carrot
   - explains:
     - T-110
     - V-123
-    kind: prose
-    text: '{{gloss:W-001}} uses that same two-sound cue as a whole word.'
+    kind: pronunciation
+    text: Say the short y sound and the open vowel together, as at the start of the apple example. Use that same cue for the
+      one-letter word below.
   - en:
-    - Point to yourself and say the whole word in one smooth movement.
+    - Point to yourself as you say this word.
     kind: bilingual
     uk:
     - я
-  - kind: video
-    lead_in: Point to both shapes on the fourth card. Echo the first sound of the example word and stop before the vowel.
-    ref: V-124
-    target_record: М
   - kind: activity
     ref: a2
   id: s2
 - blocks:
   - explains:
-    - V-105
     - T-101
+    - V-105
+    - V-121
+    - V-122
+    - V-123
+    - V-124
     - T-110
     kind: prose
-    text: Echo the greeting once more. Then switch from repeating a whole greeting to matching short sound cues with printed
-      letters. In the last task, count the sounds each letter stands for at the beginning of a word.
-  - kind: video
-    lead_in: Workbook clip 1. Listen to the first sound in the example word.
-    ref: V-124
-  - kind: video
-    lead_in: Workbook clip 2. Listen to the whole opening cue in the example word.
-    ref: V-123
-  - kind: video
-    lead_in: Workbook clip 3. Listen to the isolated vowel.
-    ref: V-121
-  - kind: video
-    lead_in: Workbook clip 4. Listen to the isolated vowel.
-    ref: V-122
+    text: Say the greeting back once more. Then use the alphabet clips to match each sound cue to its letter and count the
+      sounds in the cues from the pineapple, toy and apple clips. Use the reference card for the same comparisons on the page.
   - kind: activity
     ref: a3
   - kind: activity

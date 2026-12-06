@@ -6,7 +6,7 @@ provenance_schema: 1
 spans:
 - activity: null
   block: 0
-  end: 147
+  end: 182
   is_key: null
   item: null
   option_origin: null
@@ -19,11 +19,11 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Ukrainian has six vowel sounds. You hear and say a sound, and you see a letter on the page. Listen for one vowel at
-    a time in the six models below.
+  text: Ukrainian has six vowel sounds. A sound is what you hear and say. A letter is what you see and write. Match five of
+    the vowel sounds to their letters and listen for the sixth by ear.
 - activity: null
   block: video_lead_1
-  end: 67
+  end: 38
   is_key: null
   item: null
   option_origin: null
@@ -36,10 +36,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: 'Replay the vowel on its own at the start. Say it once and point to '
+  text: 'Replay the opening vowel and point to '
 - activity: null
   block: video_lead_1
-  end: 70
+  end: 41
   is_key: null
   item: null
   option_origin: null
@@ -49,13 +49,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 67
+  start: 38
   step: s1
   tab: urok
   text: А а
 - activity: null
   block: video_lead_1
-  end: 71
+  end: 42
   is_key: null
   item: null
   option_origin: null
@@ -65,13 +65,13 @@ spans:
   role: narration
   source: writer_prose
   span: 2
-  start: 70
+  start: 41
   step: s1
   tab: urok
   text: .
 - activity: null
   block: video_lead_2
-  end: 67
+  end: 38
   is_key: null
   item: null
   option_origin: null
@@ -84,10 +84,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: 'Replay the vowel on its own at the start. Say it once and point to '
+  text: 'Replay the opening vowel and point to '
 - activity: null
   block: video_lead_2
-  end: 70
+  end: 41
   is_key: null
   item: null
   option_origin: null
@@ -97,13 +97,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 67
+  start: 38
   step: s1
   tab: urok
   text: І і
 - activity: null
   block: video_lead_2
-  end: 71
+  end: 42
   is_key: null
   item: null
   option_origin: null
@@ -113,13 +113,13 @@ spans:
   role: narration
   source: writer_prose
   span: 2
-  start: 70
+  start: 41
   step: s1
   tab: urok
   text: .
 - activity: null
   block: video_lead_3
-  end: 53
+  end: 33
   is_key: null
   item: null
   option_origin: null
@@ -132,10 +132,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: 'Listen to the sound on its own at the start and find '
+  text: 'Listen to the isolated sound for '
 - activity: null
   block: video_lead_3
-  end: 56
+  end: 36
   is_key: null
   item: null
   option_origin: null
@@ -145,13 +145,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 53
+  start: 33
   step: s1
   tab: urok
   text: Е е
 - activity: null
   block: video_lead_3
-  end: 124
+  end: 62
   is_key: null
   item: null
   option_origin: null
@@ -161,269 +161,12 @@ spans:
   role: narration
   source: writer_prose
   span: 2
-  start: 56
+  start: 36
   step: s1
   tab: urok
-  text: ' in the table. Then listen to the opening vowel of the example word.'
+  text: ' at the start of the clip.'
 - activity: null
   block: 4
-  end: 86
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: 'The example begins with a vowel on a weaker beat. On weaker beats, the vowels written '
-- activity: null
-  block: 4
-  end: 87
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 86
-  step: s1
-  tab: urok
-  text: Е
-- activity: null
-  block: 4
-  end: 92
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 2
-  start: 87
-  step: s1
-  tab: urok
-  text: ' and '
-- activity: null
-  block: 4
-  end: 93
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 3
-  start: 92
-  step: s1
-  tab: urok
-  text: И
-- activity: null
-  block: 4
-  end: 175
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 4
-  start: 93
-  step: s1
-  tab: urok
-  text: ' can sound closer to each other. Use the vowel on its own as your clear model for '
-- activity: null
-  block: 4
-  end: 176
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 5
-  start: 175
-  step: s1
-  tab: urok
-  text: Е
-- activity: null
-  block: 4
-  end: 177
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 6
-  start: 176
-  step: s1
-  tab: urok
-  text: .
-- activity: null
-  block: video_lead_5
-  end: 117
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: 'Replay the example word and tap once for each beat. Say the vowel you hear on the second, stronger beat and point
-    to '
-- activity: null
-  block: video_lead_5
-  end: 120
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 117
-  step: s1
-  tab: urok
-  text: И и
-- activity: null
-  block: video_lead_5
-  end: 121
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 2
-  start: 120
-  step: s1
-  tab: urok
-  text: .
-- activity: null
-  block: video_lead_6
-  end: 88
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: 'Listen to the vowel on its own at the start. Round your lips as you say it and point to '
-- activity: null
-  block: video_lead_6
-  end: 91
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 88
-  step: s1
-  tab: urok
-  text: О о
-- activity: null
-  block: video_lead_6
-  end: 92
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 2
-  start: 91
-  step: s1
-  tab: urok
-  text: .
-- activity: null
-  block: video_lead_7
-  end: 71
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: Listen to the sixth vowel on its own at the start. Try echoing it once.
-- activity: null
-  block: video_lead_8
-  end: 74
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: urok
-  text: 'Listen to the very start of the example word. Match that opening sound to '
-- activity: null
-  block: video_lead_8
-  end: 77
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 74
-  step: s1
-  tab: urok
-  text: Т т
-- activity: null
-  block: video_lead_8
   end: 78
   is_key: null
   item: null
@@ -433,11 +176,268 @@ spans:
   ref: null
   role: narration
   source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: 'The example word in that clip begins with an unstressed vowel. The sounds for '
+- activity: null
+  block: 4
+  end: 79
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 78
+  step: s1
+  tab: urok
+  text: Е
+- activity: null
+  block: 4
+  end: 84
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
   span: 2
-  start: 77
+  start: 79
+  step: s1
+  tab: urok
+  text: ' and '
+- activity: null
+  block: 4
+  end: 85
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 3
+  start: 84
+  step: s1
+  tab: urok
+  text: И
+- activity: null
+  block: 4
+  end: 196
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 4
+  start: 85
+  step: s1
+  tab: urok
+  text: ' can sound closer together on a beat you say less strongly. Go back to the isolated sound for a clear model of '
+- activity: null
+  block: 4
+  end: 197
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 5
+  start: 196
+  step: s1
+  tab: urok
+  text: Е
+- activity: null
+  block: 4
+  end: 198
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 6
+  start: 197
   step: s1
   tab: urok
   text: .
+- activity: null
+  block: video_lead_5
+  end: 61
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: 'Replay the example word and tap once for each beat. Point to '
+- activity: null
+  block: video_lead_5
+  end: 64
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 61
+  step: s1
+  tab: urok
+  text: И и
+- activity: null
+  block: video_lead_5
+  end: 116
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 2
+  start: 64
+  step: s1
+  tab: urok
+  text: ' as you hear the vowel on the second, stronger beat.'
+- activity: null
+  block: video_lead_6
+  end: 33
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: 'Listen to the isolated sound for '
+- activity: null
+  block: video_lead_6
+  end: 36
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 33
+  step: s1
+  tab: urok
+  text: О о
+- activity: null
+  block: video_lead_6
+  end: 62
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 2
+  start: 36
+  step: s1
+  tab: urok
+  text: ' at the start of the clip.'
+- activity: null
+  block: video_lead_7
+  end: 175
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Listen to the isolated vowel at the start. This is the sixth vowel sound, the one that opens the country name Ukraine
+    in Ukrainian. Hear it here. Its letter comes in module 3.
+- activity: null
+  block: video_lead_8
+  end: 42
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: 'Look at the top bar and upright stroke of '
+- activity: null
+  block: video_lead_8
+  end: 45
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 42
+  step: s1
+  tab: urok
+  text: Т т
+- activity: null
+  block: video_lead_8
+  end: 102
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 2
+  start: 45
+  step: s1
+  tab: urok
+  text: . Listen for the short sound that opens the example word.
 - activity: null
   block: 9
   end: 19
@@ -453,7 +453,7 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: 'Hold the vowel for '
+  text: 'Hold the sound for '
 - activity: null
   block: 9
   end: 20
@@ -472,7 +472,7 @@ spans:
   text: О
 - activity: null
   block: 9
-  end: 94
+  end: 55
   is_key: null
   item: null
   option_origin: null
@@ -485,10 +485,10 @@ spans:
   start: 20
   step: s1
   tab: urok
-  text: ' for a moment and feel the air keep moving. For the opening sound written '
+  text: ' and feel the air keep moving. For '
 - activity: null
   block: 9
-  end: 95
+  end: 56
   is_key: null
   item: null
   option_origin: null
@@ -498,13 +498,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 3
-  start: 94
+  start: 55
   step: s1
   tab: urok
   text: Т
 - activity: null
   block: 9
-  end: 152
+  end: 158
   is_key: null
   item: null
   option_origin: null
@@ -514,13 +514,13 @@ spans:
   role: narration
   source: writer_prose
   span: 4
-  start: 95
+  start: 56
   step: s1
   tab: urok
-  text: ', your tongue briefly stops the air and then releases it.'
+  text: ', touch the tip of your tongue to the back of your upper teeth, stop the air briefly, then release it.'
 - activity: null
   block: table_10_0_0
-  end: 12
+  end: 6
   is_key: null
   item: null
   option_origin: null
@@ -533,10 +533,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Letter forms
+  text: Letter
 - activity: null
   block: table_10_0_1
-  end: 21
+  end: 33
   is_key: null
   item: null
   option_origin: null
@@ -549,7 +549,7 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: How to make the sound
+  text: Sound cue to try without playback
 - activity: null
   block: table_10_1_0
   end: 3
@@ -568,7 +568,7 @@ spans:
   text: А а
 - activity: null
   block: table_10_1_1
-  end: 43
+  end: 42
   is_key: null
   item: null
   option_origin: null
@@ -581,7 +581,7 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Open your mouth and keep your lips relaxed.
+  text: Open your jaw wide and let the sound flow.
 - activity: null
   block: table_10_2_0
   end: 3
@@ -632,7 +632,7 @@ spans:
   text: Е е
 - activity: null
   block: table_10_3_1
-  end: 53
+  end: 82
   is_key: null
   item: null
   option_origin: null
@@ -645,10 +645,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: 'Lower the front of your tongue from its position for '
+  text: 'Keep your lips unrounded and lower the front of your tongue from the position for '
 - activity: null
   block: table_10_3_1
-  end: 54
+  end: 83
   is_key: null
   item: null
   option_origin: null
@@ -658,7 +658,7 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 53
+  start: 82
   step: s1
   tab: urok
   text: І
@@ -674,10 +674,10 @@ spans:
   role: narration
   source: writer_prose
   span: 2
-  start: 54
+  start: 83
   step: s1
   tab: urok
-  text: ' and keep your lips unrounded.'
+  text: .
 - activity: null
   block: table_10_4_0
   end: 3
@@ -696,7 +696,7 @@ spans:
   text: И и
 - activity: null
   block: table_10_4_1
-  end: 56
+  end: 28
   is_key: null
   item: null
   option_origin: null
@@ -709,10 +709,10 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: 'Raise the front of your tongue a little higher than for '
+  text: 'Start from the position for '
 - activity: null
   block: table_10_4_1
-  end: 57
+  end: 29
   is_key: null
   item: null
   option_origin: null
@@ -722,13 +722,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 56
+  start: 28
   step: s1
   tab: urok
-  text: Е
+  text: І
 - activity: null
   block: table_10_4_1
-  end: 87
+  end: 74
   is_key: null
   item: null
   option_origin: null
@@ -738,10 +738,10 @@ spans:
   role: narration
   source: writer_prose
   span: 2
-  start: 57
+  start: 29
   step: s1
   tab: urok
-  text: ' and keep your lips unrounded.'
+  text: ' and move your tongue slightly down and back.'
 - activity: null
   block: table_10_5_0
   end: 3
@@ -760,7 +760,7 @@ spans:
   text: О о
 - activity: null
   block: table_10_5_1
-  end: 42
+  end: 35
   is_key: null
   item: null
   option_origin: null
@@ -773,7 +773,7 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Round your lips and hold the vowel steady.
+  text: Round your lips and hold the vowel.
 - activity: null
   block: table_10_6_0
   end: 3
@@ -792,7 +792,7 @@ spans:
   text: Т т
 - activity: null
   block: table_10_6_1
-  end: 73
+  end: 91
   is_key: null
   item: null
   option_origin: null
@@ -805,10 +805,26 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Touch your tongue to the back of your upper teeth and release it quickly.
+  text: Block the air with your tongue at your upper teeth, then release it without adding a vowel.
 - activity: null
-  block: table_0_0_0
-  end: 4
+  block: video_lead_12
+  end: 55
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Use these five short clips with the workbook questions.
+- activity: null
+  block: 0
+  end: 227
   is_key: null
   item: null
   option_origin: null
@@ -821,10 +837,11 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Time
+  text: Follow a daily schedule from getting up to sleeping. Play each recording and look at the whole word under it. Recognize
+    each label as a whole by matching it to its place in the schedule. Save sounding out its letters for later.
 - activity: null
-  block: table_0_0_1
-  end: 18
+  block: video_lead_1
+  end: 26
   is_key: null
   item: null
   option_origin: null
@@ -837,10 +854,26 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: What you are doing
+  text: Get up and have breakfast.
 - activity: null
-  block: table_0_1_0
-  end: 6
+  block: 2
+  end: 15
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-237
+  role: gloss_ref
+  source: record
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: ранок (morning)
+- activity: null
+  block: video_lead_3
+  end: 42
   is_key: null
   item: null
   option_origin: null
@@ -853,73 +886,25 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: 8 a.m.
+  text: Take a break in the middle of the workday.
 - activity: null
-  block: table_0_1_1
-  end: 17
+  block: 4
+  end: 10
   is_key: null
   item: null
   option_origin: null
-  record_kind: null
+  record_kind: word
   record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
+  ref: W-076
+  role: gloss_ref
+  source: record
   span: 0
   start: 0
   step: s2
   tab: urok
-  text: Eating breakfast.
+  text: день (day)
 - activity: null
-  block: table_0_2_0
-  end: 6
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: 1 p.m.
-- activity: null
-  block: table_0_2_1
-  end: 21
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: Taking a lunch break.
-- activity: null
-  block: table_0_3_0
-  end: 6
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: 7 p.m.
-- activity: null
-  block: table_0_3_1
+  block: video_lead_5
   end: 23
   is_key: null
   item: null
@@ -933,10 +918,26 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Sitting down to dinner.
+  text: Have dinner after work.
 - activity: null
-  block: table_0_4_0
-  end: 21
+  block: 6
+  end: 15
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-200
+  role: gloss_ref
+  source: record
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: вечір (evening)
+- activity: null
+  block: video_lead_7
+  end: 31
   is_key: null
   item: null
   option_origin: null
@@ -949,10 +950,26 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: 2 a.m. after midnight
+  text: Sleep while it is dark outside.
 - activity: null
-  block: table_0_4_1
-  end: 7
+  block: 8
+  end: 11
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-220
+  role: gloss_ref
+  source: record
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: ніч (night)
+- activity: null
+  block: 9
+  end: 34
   is_key: null
   item: null
   option_origin: null
@@ -965,90 +982,10 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Asleep.
+  text: 'You ask a peer who will go first. '
 - activity: null
-  block: video_lead_1
-  end: 50
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: Point to the breakfast slot as you hear this word.
-- activity: null
-  block: video_lead_2
-  end: 47
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: Point to the lunch break as you hear this word.
-- activity: null
-  block: video_lead_3
-  end: 47
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: Point to the dinner slot as you hear this word.
-- activity: null
-  block: video_lead_4
-  end: 55
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: Point to the slot after midnight as you hear this word.
-- activity: null
-  block: 5
-  end: 80
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: 'Imagine two classmates checking in before class. As the first classmate speaks, '
-- activity: null
-  block: 5
-  end: 81
+  block: 9
+  end: 35
   is_key: null
   item: null
   option_origin: null
@@ -1058,13 +995,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 80
+  start: 34
   step: s2
   tab: urok
   text: я
 - activity: null
-  block: 5
-  end: 120
+  block: 9
+  end: 76
   is_key: null
   item: null
   option_origin: null
@@ -1074,29 +1011,29 @@ spans:
   role: narration
   source: writer_prose
   span: 2
-  start: 81
+  start: 35
   step: s2
   tab: urok
-  text: ' points back to the person talking and '
+  text: ' points to you, the person speaking. Put '
 - activity: null
-  block: 5
-  end: 122
+  block: 9
+  end: 77
   is_key: null
   item: null
   option_origin: null
   record_kind: null
   record_side: null
   ref: null
-  role: quoted_term
+  role: phonetics
   source: writer_prose
   span: 3
-  start: 120
+  start: 76
   step: s2
   tab: urok
-  text: ти
+  text: т
 - activity: null
-  block: 5
-  end: 212
+  block: 9
+  end: 82
   is_key: null
   item: null
   option_origin: null
@@ -1106,13 +1043,141 @@ spans:
   role: narration
   source: writer_prose
   span: 4
-  start: 122
+  start: 77
   step: s2
   tab: urok
-  text: ' points across to their partner. When the partner takes a turn, both labels switch people.'
+  text: ' and '
 - activity: null
-  block: video_lead_6
-  end: 115
+  block: 9
+  end: 83
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 5
+  start: 82
+  step: s2
+  tab: urok
+  text: и
+- activity: null
+  block: 9
+  end: 101
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 6
+  start: 83
+  step: s2
+  tab: urok
+  text: ' together to read '
+- activity: null
+  block: 9
+  end: 103
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 7
+  start: 101
+  step: s2
+  tab: urok
+  text: ти
+- activity: null
+  block: 9
+  end: 205
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 8
+  start: 103
+  step: s2
+  tab: urok
+  text: ', the label for the peer you are speaking to. Now your peer asks you. From your peer''s point of view, '
+- activity: null
+  block: 9
+  end: 206
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 9
+  start: 205
+  step: s2
+  tab: urok
+  text: я
+- activity: null
+  block: 9
+  end: 226
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 10
+  start: 206
+  step: s2
+  tab: urok
+  text: ' points to them and '
+- activity: null
+  block: 9
+  end: 228
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 11
+  start: 226
+  step: s2
+  tab: urok
+  text: ти
+- activity: null
+  block: 9
+  end: 243
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 12
+  start: 228
+  step: s2
+  tab: urok
+  text: ' points to you.'
+- activity: null
+  block: video_lead_10
+  end: 69
   is_key: null
   item: null
   option_origin: null
@@ -1125,10 +1190,42 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Imagine one classmate asking, “Are you ready?” Play the whole clip as the partner's reply to confirm that they are.
+  text: A peer asks if you are ready. Play the whole recording as your reply.
+- activity: null
+  block: 11
+  end: 9
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-096
+  role: gloss_ref
+  source: record
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: так (yes)
+- activity: null
+  block: 11
+  end: 47
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 1
+  start: 9
+  step: s2
+  tab: urok
+  text: . Recognize the reply as a whole word.
 - activity: null
   block: 0
-  end: 155
+  end: 112
   is_key: null
   item: null
   option_origin: null
@@ -1141,11 +1238,10 @@ spans:
   start: 0
   step: s3
   tab: urok
-  text: Replay the four schedule recordings and point to the matching rows. For the check-in, say each of the two printed
-    labels aloud before sorting them by role.
+  text: Choose a time for a check-in. Replay the word at that point in the schedule and say it once after the recording.
 - activity: null
   block: video_lead_1
-  end: 143
+  end: 77
   is_key: null
   item: null
   option_origin: null
@@ -1158,11 +1254,26 @@ spans:
   start: 0
   step: s3
   tab: urok
-  text: Imagine your partner asking, “Is this your seat?” Play this reply as your own answer. Then put the reply aside and
-    sort the two printed labels.
+  text: Your peer asks if you are ready to start. Listen to the reply you could give.
+- activity: null
+  block: 2
+  end: 114
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s3
+  tab: urok
+  text: Now take the next turn. Ask the peer to go first and sort the cards from the point of view of the person speaking.
 - activity: a1
   block: instruction
-  end: 258
+  end: 222
   is_key: null
   item: null
   option_origin: null
@@ -1175,12 +1286,11 @@ spans:
   start: 0
   step: s1
   tab: vpravy
-  text: Find the four capitals and their small forms on the grid. Use the sound cues in the table to find the letter whose
-    sound briefly stops the air. Point to both forms and say the four sounds. If audio is available, replay the models to
-    check your pronunciation.
+  text: Find each capital and its small form on the grid. Try the mouth movements from the worked cues. Which sound makes
+    the air stop briefly? Say all four sounds, then use the recordings to check your pronunciation if available.
 - activity: a2
   block: instruction
-  end: 248
+  end: 212
   is_key: null
   item: null
   option_origin: null
@@ -1193,12 +1303,11 @@ spans:
   start: 0
   step: s2
   tab: vpravy
-  text: Replay each recording and choose the matching point in the schedule. Check your choice, then replay the model as you
-    point to its row. If audio is unavailable, trace the four events in the worked schedule and leave the listening questions
-    unscored.
+  text: Play each clip and choose where its word belongs in the schedule. Check your choice, then replay the word. If playback
+    is unavailable, follow the English cues and meanings in the worked schedule and skip scoring.
 - activity: a2
   block: prompt
-  end: 54
+  end: 49
   is_key: null
   item: 0
   option_origin: null
@@ -1211,7 +1320,7 @@ spans:
   start: 0
   step: s2
   tab: vpravy
-  text: Which point in the schedule matches the word you hear?
+  text: Where does the word you hear fit in the schedule?
 - activity: a2
   block: opt_0
   end: 7
@@ -1278,7 +1387,7 @@ spans:
   text: night
 - activity: a2
   block: explanation
-  end: 59
+  end: 63
   is_key: null
   item: 0
   option_origin: null
@@ -1291,10 +1400,10 @@ spans:
   start: 0
   step: s2
   tab: vpravy
-  text: Replay the word with your finger on the 1 p.m. lunch break.
+  text: Place this word at the work break between breakfast and dinner.
 - activity: a2
   block: option_why_0
-  end: 82
+  end: 73
   is_key: null
   item: 0
   option_origin: null
@@ -1307,460 +1416,12 @@ spans:
   start: 0
   step: s2
   tab: vpravy
-  text: The breakfast slot comes earlier than the part of the schedule named in this clip.
+  text: Getting up and having breakfast belong before this point in the schedule.
 - activity: a2
   block: option_why_1
-  end: 69
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: The lunch break falls in the part of the schedule named in this clip.
-- activity: a2
-  block: option_why_2
-  end: 77
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: The dinner slot comes later than the part of the schedule named in this clip.
-- activity: a2
-  block: option_why_3
-  end: 69
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: The slot after midnight belongs to the sleeping part of the schedule.
-- activity: a2
-  block: prompt
-  end: 54
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: Which point in the schedule matches the word you hear?
-- activity: a2
-  block: opt_0
-  end: 7
-  is_key: true
-  item: 1
-  option_origin: record_derived
-  record_kind: word
-  record_side: null
-  ref: W-237
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: morning
-- activity: a2
-  block: opt_1
-  end: 3
-  is_key: false
-  item: 1
-  option_origin: record_derived
-  record_kind: word
-  record_side: null
-  ref: W-076
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: day
-- activity: a2
-  block: opt_2
-  end: 7
-  is_key: false
-  item: 1
-  option_origin: record_derived
-  record_kind: word
-  record_side: null
-  ref: W-200
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: evening
-- activity: a2
-  block: opt_3
-  end: 5
-  is_key: false
-  item: 1
-  option_origin: record_derived
-  record_kind: word
-  record_side: null
-  ref: W-220
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: night
-- activity: a2
-  block: explanation
-  end: 62
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: Replay the word with your finger on the 8 a.m. breakfast slot.
-- activity: a2
-  block: option_why_0
-  end: 74
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: The breakfast slot matches this word for the first part of the waking day.
-- activity: a2
-  block: option_why_1
-  end: 64
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: The lunch break comes after the early part of the day you heard.
-- activity: a2
-  block: option_why_2
-  end: 80
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: The dinner slot is late in the schedule, well after the part named in this clip.
-- activity: a2
-  block: option_why_3
-  end: 74
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: The slot after midnight comes before the breakfast part named in the clip.
-- activity: a2
-  block: prompt
-  end: 54
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: Which point in the schedule matches the word you hear?
-- activity: a2
-  block: opt_0
-  end: 7
-  is_key: false
-  item: 2
-  option_origin: record_derived
-  record_kind: word
-  record_side: null
-  ref: W-237
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: morning
-- activity: a2
-  block: opt_1
-  end: 3
-  is_key: false
-  item: 2
-  option_origin: record_derived
-  record_kind: word
-  record_side: null
-  ref: W-076
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: day
-- activity: a2
-  block: opt_2
-  end: 7
-  is_key: true
-  item: 2
-  option_origin: record_derived
-  record_kind: word
-  record_side: null
-  ref: W-200
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: evening
-- activity: a2
-  block: opt_3
-  end: 5
-  is_key: false
-  item: 2
-  option_origin: record_derived
-  record_kind: word
-  record_side: null
-  ref: W-220
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: night
-- activity: a2
-  block: explanation
-  end: 59
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: Replay the word with your finger on the 7 p.m. dinner slot.
-- activity: a2
-  block: option_why_0
-  end: 92
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: The breakfast slot belongs near the start of the waking day, several hours before this part.
-- activity: a2
-  block: option_why_1
-  end: 62
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: The lunch break is the midday slot, before the part you heard.
-- activity: a2
-  block: option_why_2
-  end: 76
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: The dinner slot falls in the late part of the waking day named in this clip.
-- activity: a2
-  block: option_why_3
-  end: 78
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: The slot after midnight is for sleep, after the dinner part named in the clip.
-- activity: a2
-  block: prompt
-  end: 54
-  is_key: null
-  item: 3
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: Which point in the schedule matches the word you hear?
-- activity: a2
-  block: opt_0
-  end: 7
-  is_key: false
-  item: 3
-  option_origin: record_derived
-  record_kind: word
-  record_side: null
-  ref: W-237
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: morning
-- activity: a2
-  block: opt_1
-  end: 3
-  is_key: false
-  item: 3
-  option_origin: record_derived
-  record_kind: word
-  record_side: null
-  ref: W-076
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: day
-- activity: a2
-  block: opt_2
-  end: 7
-  is_key: false
-  item: 3
-  option_origin: record_derived
-  record_kind: word
-  record_side: null
-  ref: W-200
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: evening
-- activity: a2
-  block: opt_3
-  end: 5
-  is_key: true
-  item: 3
-  option_origin: record_derived
-  record_kind: word
-  record_side: null
-  ref: W-220
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: night
-- activity: a2
-  block: explanation
   end: 67
   is_key: null
-  item: 3
+  item: 0
   option_origin: null
   record_kind: null
   record_side: null
@@ -1771,12 +1432,140 @@ spans:
   start: 0
   step: s2
   tab: vpravy
-  text: Replay the word with your finger on the 2 a.m. slot after midnight.
+  text: The clip names the part of the schedule with the midday work break.
+- activity: a2
+  block: option_why_2
+  end: 46
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: Dinner after work comes later in the schedule.
+- activity: a2
+  block: option_why_3
+  end: 53
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: The sleeping slot comes after the daytime activities.
+- activity: a2
+  block: prompt
+  end: 49
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: Where does the word you hear fit in the schedule?
+- activity: a2
+  block: opt_0
+  end: 7
+  is_key: true
+  item: 1
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-237
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: morning
+- activity: a2
+  block: opt_1
+  end: 3
+  is_key: false
+  item: 1
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-076
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: day
+- activity: a2
+  block: opt_2
+  end: 7
+  is_key: false
+  item: 1
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-200
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: evening
+- activity: a2
+  block: opt_3
+  end: 5
+  is_key: false
+  item: 1
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-220
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: night
+- activity: a2
+  block: explanation
+  end: 62
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: Place this word at the start of the schedule, when you get up.
 - activity: a2
   block: option_why_0
-  end: 94
+  end: 75
   is_key: null
-  item: 3
+  item: 1
   option_origin: null
   record_kind: null
   record_side: null
@@ -1787,12 +1576,12 @@ spans:
   start: 0
   step: s2
   tab: vpravy
-  text: The breakfast slot starts the waking part of this schedule, after the hours named in the clip.
+  text: The clip names the part of the schedule when you get up and have breakfast.
 - activity: a2
   block: option_why_1
   end: 56
   is_key: null
-  item: 3
+  item: 1
   option_origin: null
   record_kind: null
   record_side: null
@@ -1803,12 +1592,12 @@ spans:
   start: 0
   step: s2
   tab: vpravy
-  text: The lunch break belongs to the middle of the waking day.
+  text: The midday break comes after the part named in the clip.
 - activity: a2
   block: option_why_2
-  end: 59
+  end: 45
   is_key: null
-  item: 3
+  item: 1
   option_origin: null
   record_kind: null
   record_side: null
@@ -1819,10 +1608,266 @@ spans:
   start: 0
   step: s2
   tab: vpravy
-  text: The dinner slot comes before the overnight hours you heard.
+  text: Dinner comes at the other end of the workday.
 - activity: a2
   block: option_why_3
-  end: 67
+  end: 44
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: Sleep comes before you get up for breakfast.
+- activity: a2
+  block: prompt
+  end: 49
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: Where does the word you hear fit in the schedule?
+- activity: a2
+  block: opt_0
+  end: 7
+  is_key: false
+  item: 2
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-237
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: morning
+- activity: a2
+  block: opt_1
+  end: 3
+  is_key: false
+  item: 2
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-076
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: day
+- activity: a2
+  block: opt_2
+  end: 7
+  is_key: true
+  item: 2
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-200
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: evening
+- activity: a2
+  block: opt_3
+  end: 5
+  is_key: false
+  item: 2
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-220
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: night
+- activity: a2
+  block: explanation
+  end: 37
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: Place this word at dinner after work.
+- activity: a2
+  block: option_why_0
+  end: 47
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: Breakfast belongs at the start of the schedule.
+- activity: a2
+  block: option_why_1
+  end: 55
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: The work break comes before the part named in the clip.
+- activity: a2
+  block: option_why_2
+  end: 63
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: The clip names the part of the schedule with dinner after work.
+- activity: a2
+  block: option_why_3
+  end: 54
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: The sleeping slot comes after dinner in this schedule.
+- activity: a2
+  block: prompt
+  end: 49
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: Where does the word you hear fit in the schedule?
+- activity: a2
+  block: opt_0
+  end: 7
+  is_key: false
+  item: 3
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-237
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: morning
+- activity: a2
+  block: opt_1
+  end: 3
+  is_key: false
+  item: 3
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-076
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: day
+- activity: a2
+  block: opt_2
+  end: 7
+  is_key: false
+  item: 3
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-200
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: evening
+- activity: a2
+  block: opt_3
+  end: 5
+  is_key: true
+  item: 3
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-220
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: night
+- activity: a2
+  block: explanation
+  end: 64
   is_key: null
   item: 3
   option_origin: null
@@ -1835,10 +1880,74 @@ spans:
   start: 0
   step: s2
   tab: vpravy
-  text: The slot after midnight fits the sleeping hours named in this clip.
+  text: Place this word at the end of the schedule, when you are asleep.
+- activity: a2
+  block: option_why_0
+  end: 54
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: Getting up marks the start of the next day's schedule.
+- activity: a2
+  block: option_why_1
+  end: 62
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: The midday break comes well before the part named in the clip.
+- activity: a2
+  block: option_why_2
+  end: 60
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: Dinner after work is the slot before sleep in this schedule.
+- activity: a2
+  block: option_why_3
+  end: 60
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: The clip names the part of the schedule when you are asleep.
 - activity: a3
   block: instruction
-  end: 213
+  end: 180
   is_key: null
   item: null
   option_origin: null
@@ -1851,8 +1960,8 @@ spans:
   start: 0
   step: s3
   tab: vpravy
-  text: Imagine you ask your classmate if they are ready to start. Sort the two labels from your point of view. Now imagine
-    your classmate asks you the same question. Point to the person each label picks out on this turn.
+  text: At the check-in, you ask a peer to go first. Put each label under the person it points to while you speak. Then let
+    your peer ask you to go first and sort from their point of view.
 - activity: a3
   block: group_0_0
   end: 1
@@ -1871,7 +1980,7 @@ spans:
   text: я
 - activity: a3
   block: entry_why_0_0
-  end: 77
+  end: 57
   is_key: null
   item: null
   option_origin: null
@@ -1884,7 +1993,7 @@ spans:
   start: 0
   step: s3
   tab: vpravy
-  text: Each time the speaker changes, this label follows the person taking the turn.
+  text: The person who has the turn uses this label for themself.
 - activity: a3
   block: group_1_0
   end: 2
@@ -1903,7 +2012,7 @@ spans:
   text: ти
 - activity: a3
   block: entry_why_1_0
-  end: 74
+  end: 61
   is_key: null
   item: null
   option_origin: null
@@ -1916,10 +2025,10 @@ spans:
   start: 0
   step: s3
   tab: vpravy
-  text: This label points to the classmate the speaker is talking to on that turn.
+  text: The speaker uses this label for the peer they are talking to.
 - activity: a4
   block: instruction
-  end: 275
+  end: 286
   is_key: null
   item: null
   option_origin: null
@@ -1932,12 +2041,12 @@ spans:
   start: 0
   step: s1
   tab: vpravy
-  text: Play the clip and choose the letter for the sound named in the prompt. After you check, replay the same part and point
-    to both letter forms in the feedback. If audio is unavailable, use the matching letter forms and sound cues in the worked
-    table and leave the quiz unscored.
+  text: Play each clip and choose the letter for the part of the clip described in the question. After checking, replay the
+    clip and point to both shapes of the matching letter. If playback is unavailable, make each sound using the worked print
+    cues and match it to both shapes without scoring.
 - activity: a4
   block: prompt
-  end: 51
+  end: 53
   is_key: null
   item: 0
   option_origin: null
@@ -1950,7 +2059,7 @@ spans:
   start: 0
   step: s1
   tab: vpravy
-  text: Which letter matches the vowel you hear on its own?
+  text: Which letter goes with the vowel you hear on its own?
 - activity: a4
   block: opt_0
   end: 1
@@ -2033,7 +2142,23 @@ spans:
   text: І
 - activity: a4
   block: explanation
-  end: 3
+  end: 39
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: vpravy
+  text: 'Replay the isolated vowel and point to '
+- activity: a4
+  block: explanation
+  end: 42
   is_key: null
   item: 0
   option_origin: null
@@ -2042,14 +2167,14 @@ spans:
   ref: null
   role: phonetics
   source: writer_prose
-  span: 0
-  start: 0
+  span: 1
+  start: 39
   step: s1
   tab: vpravy
   text: Е е
 - activity: a4
   block: explanation
-  end: 105
+  end: 43
   is_key: null
   item: 0
   option_origin: null
@@ -2057,47 +2182,15 @@ spans:
   record_side: null
   ref: null
   role: instruction
-  source: writer_prose
-  span: 1
-  start: 3
-  step: s1
-  tab: vpravy
-  text: ' match the steady vowel in this clip. Replay it and notice the more open mouth position compared with '
-- activity: a4
-  block: explanation
-  end: 106
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
   source: writer_prose
   span: 2
-  start: 105
-  step: s1
-  tab: vpravy
-  text: І
-- activity: a4
-  block: explanation
-  end: 107
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 3
-  start: 106
+  start: 42
   step: s1
   tab: vpravy
   text: .
 - activity: a4
   block: option_why_0
-  end: 65
+  end: 114
   is_key: null
   item: 0
   option_origin: null
@@ -2110,42 +2203,10 @@ spans:
   start: 0
   step: s1
   tab: vpravy
-  text: 'This is the clear vowel you make with your tongue lower than for '
-- activity: a4
-  block: option_why_0
-  end: 66
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 65
-  step: s1
-  tab: vpravy
-  text: І
-- activity: a4
-  block: option_why_0
-  end: 67
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 66
-  step: s1
-  tab: vpravy
-  text: .
+  text: The clip models the vowel you make with unrounded lips and the front of the tongue lowered from its high position.
 - activity: a4
   block: option_why_1
-  end: 4
+  end: 80
   is_key: null
   item: 0
   option_origin: null
@@ -2158,58 +2219,10 @@ spans:
   start: 0
   step: s1
   tab: vpravy
-  text: 'For '
-- activity: a4
-  block: option_why_1
-  end: 5
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 4
-  step: s1
-  tab: vpravy
-  text: И
-- activity: a4
-  block: option_why_1
-  end: 79
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 2
-  start: 5
-  step: s1
-  tab: vpravy
-  text: ', the tongue sits a little higher than it does for the vowel in this clip.'
+  text: This choice calls for a higher tongue position than the isolated vowel you hear.
 - activity: a4
   block: option_why_2
-  end: 1
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: vpravy
-  text: О
-- activity: a4
-  block: option_why_2
-  end: 64
+  end: 84
   is_key: null
   item: 0
   option_origin: null
@@ -2218,30 +2231,14 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 1
-  start: 1
+  span: 0
+  start: 0
   step: s1
   tab: vpravy
-  text: ' goes with a rounded vowel, and this vowel uses unrounded lips.'
+  text: This choice calls for rounded lips, while the vowel in the clip uses unrounded lips.
 - activity: a4
   block: option_why_3
-  end: 1
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: vpravy
-  text: Т
-- activity: a4
-  block: option_why_3
-  end: 74
+  end: 76
   is_key: null
   item: 0
   option_origin: null
@@ -2250,30 +2247,14 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 1
-  start: 1
-  step: s1
-  tab: vpravy
-  text: ' goes with a brief stop of the air, while this clip gives a steady vowel.'
-- activity: a4
-  block: option_why_4
-  end: 1
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
   span: 0
   start: 0
   step: s1
   tab: vpravy
-  text: І
+  text: This choice calls for a brief stop of the air, while the clip gives a vowel.
 - activity: a4
   block: option_why_4
-  end: 74
+  end: 98
   is_key: null
   item: 0
   option_origin: null
@@ -2282,11 +2263,11 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 1
-  start: 1
+  span: 0
+  start: 0
   step: s1
   tab: vpravy
-  text: ' goes with a higher tongue position than the one for the vowel you heard.'
+  text: This choice calls for raising the front of the tongue higher than it is for the vowel in the clip.
 - activity: a4
   block: prompt
   end: 70
@@ -2302,7 +2283,7 @@ spans:
   start: 0
   step: s1
   tab: vpravy
-  text: Tap the beats in the word. Which letter matches the vowel on beat two?
+  text: Tap the beats of the word. Which letter matches the vowel on beat two?
 - activity: a4
   block: opt_0
   end: 1
@@ -2385,7 +2366,23 @@ spans:
   text: І
 - activity: a4
   block: explanation
-  end: 3
+  end: 44
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: vpravy
+  text: 'Replay the word, tap its beats and point to '
+- activity: a4
+  block: explanation
+  end: 47
   is_key: null
   item: 1
   option_origin: null
@@ -2394,94 +2391,14 @@ spans:
   ref: null
   role: phonetics
   source: writer_prose
-  span: 0
-  start: 0
+  span: 1
+  start: 44
   step: s1
   tab: vpravy
   text: И и
 - activity: a4
   block: explanation
-  end: 89
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 1
-  start: 3
-  step: s1
-  tab: vpravy
-  text: ' match the vowel on the stronger second beat. Replay the word and tap that beat again.'
-- activity: a4
-  block: option_why_0
-  end: 1
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: vpravy
-  text: Е
-- activity: a4
-  block: option_why_0
-  end: 64
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 1
-  start: 1
-  step: s1
-  tab: vpravy
-  text: ' goes with a more open vowel than the one you hear on beat two.'
-- activity: a4
-  block: option_why_1
-  end: 75
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: vpravy
-  text: 'The vowel on the stronger second beat sits between the more open sound for '
-- activity: a4
-  block: option_why_1
-  end: 76
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 1
-  start: 75
-  step: s1
-  tab: vpravy
-  text: Е
-- activity: a4
-  block: option_why_1
-  end: 102
+  end: 67
   is_key: null
   item: 1
   option_origin: null
@@ -2491,29 +2408,29 @@ spans:
   role: instruction
   source: writer_prose
   span: 2
-  start: 76
+  start: 47
   step: s1
   tab: vpravy
-  text: ' and the higher sound for '
+  text: ' on the second beat.'
+- activity: a4
+  block: option_why_0
+  end: 96
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: vpravy
+  text: This choice would put the front of the tongue lower than it is for the strong vowel on beat two.
 - activity: a4
   block: option_why_1
-  end: 103
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 3
-  start: 102
-  step: s1
-  tab: vpravy
-  text: І
-- activity: a4
-  block: option_why_1
-  end: 104
+  end: 121
   is_key: null
   item: 1
   option_origin: null
@@ -2522,30 +2439,15 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 4
-  start: 103
+  span: 0
+  start: 0
   step: s1
   tab: vpravy
-  text: .
+  text: The second beat carries the vowel you make with the tongue slightly lower and farther back than for the high front
+    vowel.
 - activity: a4
   block: option_why_2
-  end: 1
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: vpravy
-  text: О
-- activity: a4
-  block: option_why_2
-  end: 77
+  end: 84
   is_key: null
   item: 1
   option_origin: null
@@ -2554,30 +2456,14 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 1
-  start: 1
+  span: 0
+  start: 0
   step: s1
   tab: vpravy
-  text: ' goes with a rounded vowel, while the vowel on beat two uses unrounded lips.'
+  text: This choice calls for rounded lips, while the vowel on beat two uses unrounded lips.
 - activity: a4
   block: option_why_3
-  end: 1
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: vpravy
-  text: Т
-- activity: a4
-  block: option_why_3
-  end: 61
+  end: 89
   is_key: null
   item: 1
   option_origin: null
@@ -2586,30 +2472,14 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 1
-  start: 1
-  step: s1
-  tab: vpravy
-  text: ' matches a brief closure, while beat two asks for the vowel.'
-- activity: a4
-  block: option_why_4
-  end: 1
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
   span: 0
   start: 0
   step: s1
   tab: vpravy
-  text: І
+  text: The sound to match is the vowel on beat two, which you can hold without stopping the air.
 - activity: a4
   block: option_why_4
-  end: 64
+  end: 99
   is_key: null
   item: 1
   option_origin: null
@@ -2618,14 +2488,14 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 1
-  start: 1
+  span: 0
+  start: 0
   step: s1
   tab: vpravy
-  text: ' goes with a higher tongue position than the vowel on beat two.'
+  text: This choice would place the tongue higher and farther forward than it is for the vowel on beat two.
 - activity: a4
   block: prompt
-  end: 51
+  end: 55
   is_key: null
   item: 2
   option_origin: null
@@ -2638,7 +2508,7 @@ spans:
   start: 0
   step: s1
   tab: vpravy
-  text: Which letter matches the vowel you hear on its own?
+  text: Which letter goes with the isolated vowel in this clip?
 - activity: a4
   block: opt_0
   end: 1
@@ -2721,7 +2591,23 @@ spans:
   text: І
 - activity: a4
   block: explanation
-  end: 3
+  end: 39
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: vpravy
+  text: 'Replay the isolated vowel and point to '
+- activity: a4
+  block: explanation
+  end: 42
   is_key: null
   item: 2
   option_origin: null
@@ -2730,14 +2616,14 @@ spans:
   ref: null
   role: phonetics
   source: writer_prose
-  span: 0
-  start: 0
+  span: 1
+  start: 39
   step: s1
   tab: vpravy
   text: О о
 - activity: a4
   block: explanation
-  end: 86
+  end: 43
   is_key: null
   item: 2
   option_origin: null
@@ -2746,30 +2632,30 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 1
-  start: 3
+  span: 2
+  start: 42
   step: s1
   tab: vpravy
-  text: ' match the vowel in this clip. Replay it and round your lips as you echo the sound.'
+  text: .
 - activity: a4
   block: option_why_0
-  end: 1
+  end: 77
   is_key: null
   item: 2
   option_origin: null
   record_kind: null
   record_side: null
   ref: null
-  role: phonetics
+  role: instruction
   source: writer_prose
   span: 0
   start: 0
   step: s1
   tab: vpravy
-  text: Е
+  text: This choice calls for unrounded lips, while the vowel in the clip is rounded.
 - activity: a4
-  block: option_why_0
-  end: 72
+  block: option_why_1
+  end: 66
   is_key: null
   item: 2
   option_origin: null
@@ -2777,47 +2663,15 @@ spans:
   record_side: null
   ref: null
   role: instruction
-  source: writer_prose
-  span: 1
-  start: 1
-  step: s1
-  tab: vpravy
-  text: ' goes with an unrounded vowel, while the vowel in this clip is rounded.'
-- activity: a4
-  block: option_why_1
-  end: 1
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
   source: writer_prose
   span: 0
   start: 0
   step: s1
   tab: vpravy
-  text: И
-- activity: a4
-  block: option_why_1
-  end: 67
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 1
-  start: 1
-  step: s1
-  tab: vpravy
-  text: ' goes with unrounded lips, while the vowel here uses rounded lips.'
+  text: This choice calls for a higher tongue position and unrounded lips.
 - activity: a4
   block: option_why_2
-  end: 73
+  end: 65
   is_key: null
   item: 2
   option_origin: null
@@ -2830,26 +2684,10 @@ spans:
   start: 0
   step: s1
   tab: vpravy
-  text: The vowel in this clip matches the sound you practised with rounded lips.
+  text: The isolated vowel in the clip matches the cue with rounded lips.
 - activity: a4
   block: option_why_3
-  end: 1
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: vpravy
-  text: Т
-- activity: a4
-  block: option_why_3
-  end: 79
+  end: 76
   is_key: null
   item: 2
   option_origin: null
@@ -2858,30 +2696,14 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 1
-  start: 1
-  step: s1
-  tab: vpravy
-  text: ' goes with a brief stop of the air, while the air keeps moving for this vowel.'
-- activity: a4
-  block: option_why_4
-  end: 1
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
   span: 0
   start: 0
   step: s1
   tab: vpravy
-  text: І
+  text: The clip holds a vowel, while this choice calls for a brief blockage of air.
 - activity: a4
   block: option_why_4
-  end: 93
+  end: 90
   is_key: null
   item: 2
   option_origin: null
@@ -2890,11 +2712,11 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 1
-  start: 1
+  span: 0
+  start: 0
   step: s1
   tab: vpravy
-  text: ' goes with high tongue placement and unrounded lips, while the vowel here uses rounded lips.'
+  text: This choice calls for a high tongue position at the front of the mouth and unrounded lips.
 - activity: a4
   block: prompt
   end: 54
@@ -2993,7 +2815,23 @@ spans:
   text: І
 - activity: a4
   block: explanation
-  end: 3
+  end: 42
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: vpravy
+  text: 'Replay the start of the word and point to '
+- activity: a4
+  block: explanation
+  end: 45
   is_key: null
   item: 3
   option_origin: null
@@ -3002,14 +2840,14 @@ spans:
   ref: null
   role: phonetics
   source: writer_prose
-  span: 0
-  start: 0
+  span: 1
+  start: 42
   step: s1
   tab: vpravy
   text: Т т
 - activity: a4
   block: explanation
-  end: 105
+  end: 46
   is_key: null
   item: 3
   option_origin: null
@@ -3018,30 +2856,14 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 1
-  start: 3
+  span: 2
+  start: 45
   step: s1
   tab: vpravy
-  text: ' match the brief stop and release at the start of the word. Replay the opening before the first vowel.'
+  text: .
 - activity: a4
   block: option_why_0
-  end: 1
-  is_key: null
-  item: 3
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: vpravy
-  text: Е
-- activity: a4
-  block: option_why_0
-  end: 82
+  end: 103
   is_key: null
   item: 3
   option_origin: null
@@ -3050,30 +2872,14 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 1
-  start: 1
+  span: 0
+  start: 0
   step: s1
   tab: vpravy
-  text: ' goes with a vowel, while the first sound in the word stops and releases the air.'
+  text: This choice would give a vowel with unrounded lips, while the word begins with a brief stop of the air.
 - activity: a4
   block: option_why_1
-  end: 1
-  is_key: null
-  item: 3
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: vpravy
-  text: И
-- activity: a4
-  block: option_why_1
-  end: 77
+  end: 88
   is_key: null
   item: 3
   option_origin: null
@@ -3082,30 +2888,14 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 1
-  start: 1
-  step: s1
-  tab: vpravy
-  text: ' goes with a vowel you can hold, while the opening sound is a brief release.'
-- activity: a4
-  block: option_why_2
-  end: 1
-  is_key: null
-  item: 3
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
   span: 0
   start: 0
   step: s1
   tab: vpravy
-  text: О
+  text: This choice would give a vowel you could hold, while the first sound is a short release.
 - activity: a4
   block: option_why_2
-  end: 82
+  end: 94
   is_key: null
   item: 3
   option_origin: null
@@ -3114,14 +2904,14 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 1
-  start: 1
+  span: 0
+  start: 0
   step: s1
   tab: vpravy
-  text: ' goes with a rounded vowel, while the opening sound begins with a tongue closure.'
+  text: Rounding your lips would give a vowel, while the word starts with the tongue blocking the air.
 - activity: a4
   block: option_why_3
-  end: 102
+  end: 87
   is_key: null
   item: 3
   option_origin: null
@@ -3134,26 +2924,10 @@ spans:
   start: 0
   step: s1
   tab: vpravy
-  text: The brief release at the start matches the sound you make by touching your tongue to your upper teeth.
+  text: The opening sound comes from a brief blockage at the upper teeth followed by a release.
 - activity: a4
   block: option_why_4
-  end: 1
-  is_key: null
-  item: 3
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: vpravy
-  text: І
-- activity: a4
-  block: option_why_4
-  end: 84
+  end: 83
   is_key: null
   item: 3
   option_origin: null
@@ -3162,14 +2936,14 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 1
-  start: 1
+  span: 0
+  start: 0
   step: s1
   tab: vpravy
-  text: ' goes with a steady vowel, while the word begins with a short break in the airflow.'
+  text: This choice would give a high vowel, while the opening sound begins with a closure.
 - activity: a4
   block: prompt
-  end: 51
+  end: 53
   is_key: null
   item: 4
   option_origin: null
@@ -3182,7 +2956,7 @@ spans:
   start: 0
   step: s1
   tab: vpravy
-  text: Which letter matches the vowel you hear on its own?
+  text: Which letter goes with the vowel you hear on its own?
 - activity: a4
   block: opt_0
   end: 1
@@ -3265,7 +3039,23 @@ spans:
   text: І
 - activity: a4
   block: explanation
-  end: 3
+  end: 39
+  is_key: null
+  item: 4
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: vpravy
+  text: 'Replay the isolated vowel and point to '
+- activity: a4
+  block: explanation
+  end: 42
   is_key: null
   item: 4
   option_origin: null
@@ -3274,14 +3064,14 @@ spans:
   ref: null
   role: phonetics
   source: writer_prose
-  span: 0
-  start: 0
+  span: 1
+  start: 39
   step: s1
   tab: vpravy
   text: І і
 - activity: a4
   block: explanation
-  end: 101
+  end: 43
   is_key: null
   item: 4
   option_origin: null
@@ -3290,30 +3080,14 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 1
-  start: 3
+  span: 2
+  start: 42
   step: s1
   tab: vpravy
-  text: ' match the vowel in this clip. Replay it and raise the front of your tongue as you echo the sound.'
+  text: .
 - activity: a4
   block: option_why_0
-  end: 1
-  is_key: null
-  item: 4
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: vpravy
-  text: Е
-- activity: a4
-  block: option_why_0
-  end: 56
+  end: 82
   is_key: null
   item: 4
   option_origin: null
@@ -3322,30 +3096,14 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 1
-  start: 1
+  span: 0
+  start: 0
   step: s1
   tab: vpravy
-  text: ' goes with a more open vowel than the one in this clip.'
+  text: This choice would lower the front of the tongue more than you need for this vowel.
 - activity: a4
   block: option_why_1
-  end: 1
-  is_key: null
-  item: 4
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: vpravy
-  text: И
-- activity: a4
-  block: option_why_1
-  end: 77
+  end: 84
   is_key: null
   item: 4
   option_origin: null
@@ -3354,30 +3112,14 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 1
-  start: 1
+  span: 0
+  start: 0
   step: s1
   tab: vpravy
-  text: ' goes with a slightly lower tongue position than the one for the vowel here.'
+  text: This choice would take the tongue slightly down and back from the vowel in the clip.
 - activity: a4
   block: option_why_2
-  end: 1
-  is_key: null
-  item: 4
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s1
-  tab: vpravy
-  text: О
-- activity: a4
-  block: option_why_2
-  end: 66
+  end: 84
   is_key: null
   item: 4
   option_origin: null
@@ -3386,30 +3128,14 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 1
-  start: 1
-  step: s1
-  tab: vpravy
-  text: ' goes with a rounded vowel, while this vowel uses unrounded lips.'
-- activity: a4
-  block: option_why_3
-  end: 1
-  is_key: null
-  item: 4
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
   span: 0
   start: 0
   step: s1
   tab: vpravy
-  text: Т
+  text: This choice calls for rounded lips, while the vowel in the clip uses unrounded lips.
 - activity: a4
   block: option_why_3
-  end: 71
+  end: 83
   is_key: null
   item: 4
   option_origin: null
@@ -3418,14 +3144,14 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 1
-  start: 1
+  span: 0
+  start: 0
   step: s1
   tab: vpravy
-  text: ' goes with a brief closure, while the clip gives a vowel you can hold.'
+  text: This choice calls for a brief stop of the air, while the clip gives a steady vowel.
 - activity: a4
   block: option_why_4
-  end: 95
+  end: 96
   is_key: null
   item: 4
   option_origin: null
@@ -3438,7 +3164,7 @@ spans:
   start: 0
   step: s1
   tab: vpravy
-  text: The vowel in this clip matches the sound you practised with the front of your tongue held high.
+  text: The clip gives the vowel you make with the front of the tongue held high and the lips unrounded.
 - activity: null
   block: core_W-002
   end: 2

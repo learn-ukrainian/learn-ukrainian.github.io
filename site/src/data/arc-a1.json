@@ -40,7 +40,7 @@
       "title_uk": "Ukrainian sounds and first greetings",
       "title_en": "Sounds, letters and hello",
       "job": "Greet and take a first spoken turn; connect useful words with letters and supported writing",
-      "overview_en": "Five lessons and a spoken-and-written encounter recap teach twelve Ukrainian letters in three groups of four (А, І, Я, М; Е, И, О, Т; Н, В, П, Р), the six Ukrainian vowel sounds, and the first spoken greetings, replies, and courtesy expressions: Привіт (hi), Вітаю! (hello), Бувай! (bye), Доброго ранку! (good morning), Добрий день! (hello), Добрий вечір! (good evening), До побачення! (goodbye), Будь ласка! (please), Дякую! (thank you), Вибачте! (excuse me), я (I), ти (you, singular informal), так (yes), ні (no), добре (well), and the time words ранок (morning), день (day), вечір (evening), and ніч (night). Words containing later letters stay by ear through publisher recordings, while я, ти, ні, and Привіт are read in print once their letters are taught (with Привіт also copied from a visible model). The module also teaches how to hear the stressed beat in recorded words and previews textbook descriptions of statement, question, and exclamation speech contours.",
+      "overview_en": "Five lessons and a spoken-and-written encounter recap teach twelve Ukrainian letters in three groups of four (А, І, Я, М; Е, И, О, Т; Н, В, П, Р), the six Ukrainian vowel sounds, and the first spoken greetings, replies, and courtesy expressions: Привіт (hi), Вітаю! (hello), Бувай! (bye), Доброго ранку! (good morning), Добрий день! (hello), Добрий вечір! (good evening), До побачення! (goodbye), Будь ласка! (please), Дякую! (thank you), Вибачте! (excuse me), я (I), ти (you, singular informal), так (yes), ні (no), добре (well), and the time words ранок (morning), день (day), вечір (evening), and ніч (night). Lessons 1 and 2 show Привіт, the time words and так as whole words to recognise, not yet to read letter by letter; words containing later letters are practised by ear through publisher recordings, while я, ти, ні, and Привіт are read in print once their letters are taught (with Привіт also copied from a visible model). The module also teaches how to hear the stressed beat in recorded words and previews textbook descriptions of statement, question, and exclamation speech contours.",
       "skills": [
         "Li",
         "S",
@@ -51,7 +51,9 @@
       "lessons": 6,
       "built_lessons": [
         1,
-        2
+        2,
+        3,
+        4
       ],
       "lesson_numbers": [
         1,

@@ -41,7 +41,7 @@ Size the lesson to its job and content. About 45 minutes of total learner work, 
 
 #### Step `s1`
 - kind: teach
-- teach: Give a familiar-peer arrival situation and its meaning in English. Play the dedicated V-105 greeting, let the learner echo it, and compare the sound they heard with the idea of a written letter. Keep the written Ukrainian greeting out of the worked models, answer options and feedback until lesson 3. Pair each worked scene with its English meaning so it can also be studied without playback.
+- teach: Give a familiar-peer arrival situation and its meaning in English. Привіт is the informal hi for friends, classmates and family, and the friend answers with the same word. Play the dedicated V-105 greeting and let the learner echo it. Show Привіт under the recording as a whole word to recognise, and say on the page that it is whole-word recognition, not letter reading, because most of its letters come later. Compare the sound they heard with the idea of a written letter. Pair each worked scene with its English meaning so it can also be studied without playback.
 
 
 
@@ -51,7 +51,7 @@ Size the lesson to its job and content. About 45 minutes of total learner work, 
 
 #### Step `s2`
 - kind: teach
-- teach: Explain from T-101 that the Ukrainian alphabet has 33 printed letters, direct learners to the full 33-letter printed alphabet reference at https://www.ukrainianlessons.com/ph-alphabet/ (the publisher table cited in V-121) alongside optional video V-101 as an unscored reference, and keep all printed Cyrillic inside this lesson to the four acquired letters А, І, Я, М. Keep practice within the staged letters. Play V-121 to V-124 and point to each capital and small shape. Echo the isolated vowel cues for А and І and the example's first sound for М. For Я, echo the complete two-sound cue at the start of the V-123 example, a short y sound followed by the vowel а, as in T-110. Give the same letter forms and English sound cues for self-study without playback. Use the complete Я cue to introduce the isolated first-person word. Keep the example words by ear.
+- teach: Explain from T-101 that the Ukrainian alphabet has 33 printed letters. Point learners to the publisher's full 33-letter printed alphabet table credited in the V-121 record and to optional video V-101 as unscored references, and keep the letter tasks inside the four acquired letters А, І, Я, М. Keep practice within the staged letters. Play V-121 to V-124 and point to each capital and small shape. Echo the isolated vowel cues for А and І and the example's first sound for М. For Я, echo the complete two-sound cue at the start of the V-123 example, a short y sound followed by the vowel а, as in T-110. Give the same letter forms and English sound cues for self-study without playback. Give each example word's English meaning (pineapple for А, toy for І, apple for Я, carrot for М) and keep the example words themselves by ear. Use the complete Я cue to introduce the isolated first-person word.
 
 
 
@@ -77,7 +77,7 @@ Size the lesson to its job and content. About 45 minutes of total learner work, 
 
 ### Activities
 
-- `a1`: type: `observe`, placement: `inline`, focus: Play V-105, then echo it as a greeting when a familiar peer arrives. Compare worked arrival and departure scenes and notice the purpose of the greeting. Use English captions in the text route.
+- `a1`: type: `observe`, placement: `inline`, focus: Play V-105 as a friend's greeting and answer it aloud with the same greeting, Привіт, as a call and response. The worked examples show the two Ukrainian turns, the friend's Привіт and the learner's Привіт, with Привіт marked as a whole word to recognise. The prompt asks the learner to say the answer; no English caption gives the answer away.
   - Binding targets: ["W-074"]. Scored keys and word target_record values come from these records; unscored presentations use these words. Distractors and excluded words are not targets. An empty list has no word targets; focus cannot override this declaration.
   - Binding learner_reads: []. The learner reads only this declared pack print (the complete record for an id, or its selected words); teacher framing and focus cannot expand it.
 
@@ -87,7 +87,7 @@ Size the lesson to its job and content. About 45 minutes of total learner work, 
   - Binding learner_reads: []. The learner reads only this declared pack print (the complete record for an id, or its selected words); teacher framing and focus cannot expand it.
   - Binding item order and records: [{"kind": "letter", "options_from": "letters", "target_record": "V-121", "option_records": ["А", "І", "Я", "М"]}, {"kind": "letter", "options_from": "letters", "target_record": "V-122", "option_records": ["А", "І", "Я", "М"]}, {"kind": "letter", "options_from": "letters", "target_record": "V-123", "option_records": ["А", "І", "Я", "М"]}, {"kind": "letter", "options_from": "letters", "target_record": "V-124", "option_records": ["А", "І", "Я", "М"]}].
 
-- `a3`: type: `match-up`, placement: `workbook`, focus: Play V-121 through V-124 in a new order. Match the isolated cues for А and І, both opening sounds together for Я, and the example's first sound for М to the four acquired glyphs. Give the matched capital and small forms in feedback. Without playback, use the four worked English sound cards from s2 as an unscored preview.
+- `a3`: type: `match-up`, placement: `workbook`, focus: Play V-121 through V-124 in a new order. Match the isolated cues for А and І, both opening sounds together for Я, and the example's first sound for М to the four acquired glyphs. Give each clip its own cue so no two clips are described with the same words (the open vowel before the word for pineapple, the vowel with the tongue high before the word for toy, the y sound and the open vowel together at the start of the word for apple, and the closed-lips hum at the start of the word for carrot). Give the matched capital and small forms in feedback. Without playback, match each of the four written cues to its letter, А, І, Я or М, as an unscored print route.
   - Binding targets: []. Scored keys and word target_record values come from these records; unscored presentations use these words. Distractors and excluded words are not targets. An empty list has no word targets; focus cannot override this declaration.
   - Binding learner_reads: []. The learner reads only this declared pack print (the complete record for an id, or its selected words); teacher framing and focus cannot expand it.
 
@@ -334,7 +334,7 @@ Use this state as you write:
 ---
 
 ## 4. Style Card (`a1.md`)
-**Sidecar SHA-256**: `ab80a17062fdd798da5ae913610458fba4c422cbd77602796516a11d22bbe25a`
+**Sidecar SHA-256**: `56da4994f20dc797528031513047b8fa4f71b84021f98e7d74ae0ceabd62f93a`
 
 ### Voice Benchmark and No Filler Prose
 - **ULP voice benchmark (Rule 4):** Follow the warm, rich, Ukrainian-first presentation pattern documented in `docs/best-practices/ulp-presentation-pattern.md` (Anna Ohoiko's Ukrainian Lessons Podcast style): write concretely about the Ukrainian language itself rather than generic foreigner-textbook abstraction.
@@ -556,10 +556,12 @@ Use the approved plan-step task, rendered directly by the assembler. Optional st
 support serves a real context, personalization or recombination; copying alone does not.
 Reuse inventory available before the closing step, including earlier same-lesson teaching.
 No new recap inventory or invented quotas. Early A1 is defined only by activity_instruction:
-[en] in the language-role table. Explicit a1-orientation uses English narration and an
-English practical orientation recap; Ukrainian is overview exemplars only, with no
-production requirement, advisory-share target or new core words. Normal zero-core lessons
-use the first editorial band. Pilot proof and calibration remain #10110.
+[en] in the language-role table. Explicit `a1-orientation` applies per lesson to
+`kind: about` lessons only (C-9741): English narration, Ukrainian overview exemplars only,
+no advisory-share target or new core words, and (when an `about` lesson closes the module)
+an English practical orientation recap with no production requirement. Non-`about` lessons at
+an `a1-orientation` position and normal zero-core lessons use the cumulative-core editorial
+band (starting at `a1-m01-03`) and may introduce core words. Pilot proof and calibration remain #10110.
 
 
 ---
@@ -767,12 +769,12 @@ lesson:
   module: "a1/sounds-letters-and-hello"
   n: 1
 inputs:
-  plan_sha256: "94d4127f5675a1699b706c482bbeab3a2232cb65f42cb6dde0ec09dd7eedf881"
+  plan_sha256: "052f7cc2978538ec08d63f16ab22051c70566b5d9e8ce8b97e6eb2754ee1312d"
   pack_lock: "4b6e9d1a90ca5f0801c4c3626f828cc060a9da5ac9f89239a0265ccc41c11439"
   words_lock: "d2da12f72cdf3dc1136c497789cd4ee7034cb968415dbaa25a0a710323a21e7a"
   lesson_lock_entry_sha256: "1e4c0de9d933b2595164192e6660dd9973110b1b295952d166958c0e44e0c65a"
   learner_state_sha256: "af5c80310ed80f0b905f78c47e1d8b03918a5d34264a129839f45f613eeba273"
-  style_card_sha256: "ab80a17062fdd798da5ae913610458fba4c422cbd77602796516a11d22bbe25a"
+  style_card_sha256: "56da4994f20dc797528031513047b8fa4f71b84021f98e7d74ae0ceabd62f93a"
 status: ok | evidence_gap
 steps:
   - id: s1
@@ -848,12 +850,14 @@ Do not echo or rewrite those fields, add a task block, or invent a decision fiel
 Supply only the declared support blocks and activities, preserving step order.
 Early A1 means activity_instruction allows only [en] in the immersion payload/table.
 Early closing recaps use practical application, not story comprehension questions.
-A story is optional support; copying alone cannot accomplish the task. The learner must
-process taught Ukrainian and make a contextual choice, personalize or recombine it.
+A story is optional support; copying alone cannot accomplish the task. For non-orientation
+recaps (`band_key != a1-orientation`), the learner must process taught Ukrainian and make
+a contextual choice, personalize or recombine it.
 For an embedded recap, earlier teaching steps in this same lesson count as taught;
 nothing introduced at or after the closing step is available to it.
-English orientation is an explicit exception: English practical orientation recap,
-no Ukrainian production requirement, no new core words, Ukrainian overview exemplars only.
+English orientation applies per lesson to `about` lessons at an explicit `a1-orientation`
+position only (R-30, C-9741); non-`about` lessons at an `a1-orientation` position follow
+their normal cumulative-core A1 band and practical recap rules.
 
 ## Form-choice candidate bank
 

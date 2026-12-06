@@ -10,251 +10,321 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: A classmate you know walks in and catches your eye. Play the greeting, then echo it as if you were speaking to that
-    classmate.
+  text: A friend arrives at your table before class. Play their greeting and echo it aloud.
+- activity: null
+  block: 1
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Привіт
 - activity: null
   block: 1
   item: null
   role: narration
   step: s1
   tab: urok
-  text: Use this greeting as a friendly hi when you meet. You can hear and repeat the sounds in the recording. A letter is
-    a mark you see on a page. Letters represent sounds in writing.
+  text: ' is an informal greeting for friends, classmates and family. In this exchange your friend says hi, and you say hi
+    back.'
+- activity: null
+  block: 2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: You hear sounds in the recording and see letters on the page. Recognise the greeting as one whole word by its shape.
+    Most of its letters come later.
 - activity: null
   block: 0
   item: null
   role: narration
   step: s2
   tab: urok
-  text: The Ukrainian alphabet has 33 letters. Open the [full printed alphabet chart](https://www.ukrainianlessons.com/ph-alphabet/)
-    for reference. Use the four cards below for practice. Each card shows the capital and the small shape of one letter.
+  text: The Ukrainian alphabet has 33 printed letters. Use the publisher’s [full alphabet table](https://www.ukrainianlessons.com/ph-alphabet/)
+    as an unscored reference. For the letter tasks, use the four letters on the card below in both capital and small forms.
 - activity: null
   block: video_lead_1
   item: null
   role: narration
   step: s2
   tab: urok
-  text: For an optional preview, watch the alphabet video alongside the chart.
+  text: Watch this optional alphabet preview alongside the full table.
 - activity: null
-  block: table_2_0_0
+  block: video_lead_2
   item: null
   role: narration
   step: s2
   tab: urok
-  text: Capital
+  text: 'Point to '
 - activity: null
-  block: table_2_0_1
+  block: video_lead_2
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: А а
+- activity: null
+  block: video_lead_2
   item: null
   role: narration
   step: s2
   tab: urok
-  text: Small
-- activity: null
-  block: table_2_0_2
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: Sound cue
-- activity: null
-  block: table_2_1_0
-  item: null
-  role: phonetics
-  step: s2
-  tab: urok
-  text: А
-- activity: null
-  block: table_2_1_1
-  item: null
-  role: phonetics
-  step: s2
-  tab: urok
-  text: а
-- activity: null
-  block: table_2_1_2
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: Open your mouth and say one steady vowel with your tongue low.
-- activity: null
-  block: table_2_2_0
-  item: null
-  role: phonetics
-  step: s2
-  tab: urok
-  text: І
-- activity: null
-  block: table_2_2_1
-  item: null
-  role: phonetics
-  step: s2
-  tab: urok
-  text: і
-- activity: null
-  block: table_2_2_2
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: Raise the front of your tongue and say one steady vowel.
-- activity: null
-  block: table_2_3_0
-  item: null
-  role: phonetics
-  step: s2
-  tab: urok
-  text: Я
-- activity: null
-  block: table_2_3_1
-  item: null
-  role: phonetics
-  step: s2
-  tab: urok
-  text: я
-- activity: null
-  block: table_2_3_2
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: At the start of a word, make a brief y sound and glide straight into the open vowel on the first card.
-- activity: null
-  block: table_2_4_0
-  item: null
-  role: phonetics
-  step: s2
-  tab: urok
-  text: М
-- activity: null
-  block: table_2_4_1
-  item: null
-  role: phonetics
-  step: s2
-  tab: urok
-  text: м
-- activity: null
-  block: table_2_4_2
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: Close your lips and hum.
+  text: ' on the card. Echo the open vowel before the word for pineapple.'
 - activity: null
   block: video_lead_3
   item: null
   role: narration
   step: s2
   tab: urok
-  text: Point to the capital and small shapes on the first card. Echo the isolated vowel before the example word.
+  text: 'Point to '
+- activity: null
+  block: video_lead_3
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: І і
+- activity: null
+  block: video_lead_3
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' on the card. Echo the vowel before the word for toy with your tongue high and forward.'
 - activity: null
   block: video_lead_4
   item: null
   role: narration
   step: s2
   tab: urok
-  text: Point to both shapes on the second card. Echo the isolated vowel before the example word.
+  text: 'Point to '
+- activity: null
+  block: video_lead_4
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: Я я
+- activity: null
+  block: video_lead_4
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' on the card. Echo both sounds at the start of the word for apple in one smooth movement.'
 - activity: null
   block: video_lead_5
   item: null
   role: narration
   step: s2
   tab: urok
-  text: Point to both shapes on the third card. Echo both sounds at the start of the example word in one smooth movement.
+  text: 'Point to '
 - activity: null
-  block: 6
+  block: video_lead_5
   item: null
-  role: gloss_ref
+  role: phonetics
   step: s2
   tab: urok
-  text: '{{gloss:W-001}}'
+  text: М м
 - activity: null
-  block: 6
+  block: video_lead_5
   item: null
   role: narration
   step: s2
   tab: urok
-  text: ' uses that same two-sound cue as a whole word.'
+  text: ' on the card. Echo the closed-lips hum at the start of the word for carrot.'
 - activity: null
-  block: bilingual_7_0
+  block: table_6_0_0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Capital
+- activity: null
+  block: table_6_0_1
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Small
+- activity: null
+  block: table_6_0_2
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Sound cue
+- activity: null
+  block: table_6_0_3
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Example heard in the clip
+- activity: null
+  block: table_6_1_0
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: А
+- activity: null
+  block: table_6_1_1
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: а
+- activity: null
+  block: table_6_1_2
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: An open vowel with your jaw lowered
+- activity: null
+  block: table_6_1_3
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Pineapple
+- activity: null
+  block: table_6_2_0
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: І
+- activity: null
+  block: table_6_2_1
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: і
+- activity: null
+  block: table_6_2_2
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: A vowel with your tongue high and forward
+- activity: null
+  block: table_6_2_3
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Toy
+- activity: null
+  block: table_6_3_0
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: Я
+- activity: null
+  block: table_6_3_1
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: я
+- activity: null
+  block: table_6_3_2
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: A short y sound followed by the open vowel
+- activity: null
+  block: table_6_3_3
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Apple
+- activity: null
+  block: table_6_4_0
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: М
+- activity: null
+  block: table_6_4_1
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: м
+- activity: null
+  block: table_6_4_2
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: A hum with your lips closed
+- activity: null
+  block: table_6_4_3
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Carrot
+- activity: null
+  block: 7
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Say the short y sound and the open vowel together, as at the start of the apple example. Use that same cue for the
+    one-letter word below.
+- activity: null
+  block: bilingual_8_0
   item: null
   role: narration
   step: s2
   tab: urok
   text: я
 - activity: null
-  block: bilingual_en_7_0
+  block: bilingual_en_8_0
   item: null
   role: vesum_exempt
   step: s2
   tab: urok
-  text: Point to yourself and say the whole word in one smooth movement.
-- activity: null
-  block: video_lead_8
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: Point to both shapes on the fourth card. Echo the first sound of the example word and stop before the vowel.
+  text: Point to yourself as you say this word.
 - activity: null
   block: 0
   item: null
   role: narration
   step: s3
   tab: urok
-  text: Echo the greeting once more. Then switch from repeating a whole greeting to matching short sound cues with printed
-    letters. In the last task, count the sounds each letter stands for at the beginning of a word.
-- activity: null
-  block: video_lead_1
-  item: null
-  role: narration
-  step: s3
-  tab: urok
-  text: Workbook clip 1. Listen to the first sound in the example word.
-- activity: null
-  block: video_lead_2
-  item: null
-  role: narration
-  step: s3
-  tab: urok
-  text: Workbook clip 2. Listen to the whole opening cue in the example word.
-- activity: null
-  block: video_lead_3
-  item: null
-  role: narration
-  step: s3
-  tab: urok
-  text: Workbook clip 3. Listen to the isolated vowel.
-- activity: null
-  block: video_lead_4
-  item: null
-  role: narration
-  step: s3
-  tab: urok
-  text: Workbook clip 4. Listen to the isolated vowel.
+  text: Say the greeting back once more. Then use the alphabet clips to match each sound cue to its letter and count the sounds
+    in the cues from the pineapple, toy and apple clips. Use the reference card for the same comparisons on the page.
 - activity: a1
   block: instruction
   item: null
   role: instruction
   step: s1
   tab: vpravy
-  text: Compare the two scenes. Use the English captions if you cannot play the greeting. With playback, echo the recording
-    in the arrival scene.
+  text: Play the greeting again as if your friend has just arrived. Recognise each turn as one whole word.
 - activity: a2
   block: instruction
   item: null
   role: instruction
   step: s2
   tab: vpravy
-  text: Each draft name badge shows a small initial. Use the letter cards to choose the capital initial for the finished badge.
-    The cards work without playback.
+  text: Repeat each sound cue, then use the reference card to turn the small initial into a capital for a name badge. You
+    can do the same task using the card alone.
 - activity: a2
   block: prompt
   item: 0
   role: item_prompt
   step: s2
   tab: vpravy
-  text: 'Badge initial '
+  text: 'Which capital goes on the badge for the small initial '
 - activity: a2
   block: prompt
   item: 0
@@ -268,7 +338,7 @@ units:
   role: item_prompt
   step: s2
   tab: vpravy
-  text: . Which capital belongs on this badge?
+  text: '?'
 - activity: a2
   block: opt_0
   item: 0
@@ -303,7 +373,7 @@ units:
   role: instruction
   step: s2
   tab: vpravy
-  text: Find the small shape on the card and follow its row to the capital.
+  text: Find the row with the small initial and take the capital from that row.
 - activity: a2
   block: option_why_0
   item: 0
@@ -317,7 +387,7 @@ units:
   role: instruction
   step: s2
   tab: vpravy
-  text: ' is the pointed capital on the same card as '
+  text: ' is the capital paired with '
 - activity: a2
   block: option_why_0
   item: 0
@@ -331,7 +401,7 @@ units:
   role: instruction
   step: s2
   tab: vpravy
-  text: .
+  text: ' on the card.'
 - activity: a2
   block: option_why_1
   item: 0
@@ -345,7 +415,7 @@ units:
   role: instruction
   step: s2
   tab: vpravy
-  text: ' belongs with the small letter that has a dot.'
+  text: ' is paired with the small shape that has a dot.'
 - activity: a2
   block: option_why_2
   item: 0
@@ -359,7 +429,7 @@ units:
   role: instruction
   step: s2
   tab: vpravy
-  text: ' belongs with the small letter whose leg extends down to the left.'
+  text: ' is paired with the small shape in the apple row.'
 - activity: a2
   block: option_why_3
   item: 0
@@ -373,14 +443,14 @@ units:
   role: instruction
   step: s2
   tab: vpravy
-  text: ' belongs with the small letter that dips in the middle.'
+  text: ' is paired with the small shape in the carrot row.'
 - activity: a2
   block: prompt
   item: 1
   role: item_prompt
   step: s2
   tab: vpravy
-  text: 'Badge initial '
+  text: 'Which capital goes on the badge for the small initial '
 - activity: a2
   block: prompt
   item: 1
@@ -394,7 +464,7 @@ units:
   role: item_prompt
   step: s2
   tab: vpravy
-  text: . Which capital belongs on this badge?
+  text: '?'
 - activity: a2
   block: opt_0
   item: 1
@@ -429,7 +499,7 @@ units:
   role: instruction
   step: s2
   tab: vpravy
-  text: Use the dot to find the small shape on the card, then look across to its capital.
+  text: Find the small dotted shape on the card and use its capital.
 - activity: a2
   block: option_why_0
   item: 1
@@ -443,7 +513,7 @@ units:
   role: instruction
   step: s2
   tab: vpravy
-  text: ' belongs with the small letter with the round bowl.'
+  text: ' is the capital in the pineapple row.'
 - activity: a2
   block: option_why_1
   item: 1
@@ -457,437 +527,380 @@ units:
   role: instruction
   step: s2
   tab: vpravy
-  text: ' is the upright capital paired with the dotted small letter.'
+  text: ' is the capital paired with '
 - activity: a2
-  block: option_why_2
+  block: option_why_1
   item: 1
   role: phonetics
   step: s2
-  tab: vpravy
-  text: Я
-- activity: a2
-  block: option_why_2
-  item: 1
-  role: instruction
-  step: s2
-  tab: vpravy
-  text: ' belongs with the small letter with a loop and a leg to the left.'
-- activity: a2
-  block: option_why_3
-  item: 1
-  role: phonetics
-  step: s2
-  tab: vpravy
-  text: М
-- activity: a2
-  block: option_why_3
-  item: 1
-  role: instruction
-  step: s2
-  tab: vpravy
-  text: ' belongs with the small letter that dips in the middle.'
-- activity: a2
-  block: prompt
-  item: 2
-  role: item_prompt
-  step: s2
-  tab: vpravy
-  text: 'Badge initial '
-- activity: a2
-  block: prompt
-  item: 2
-  role: phonetics
-  step: s2
-  tab: vpravy
-  text: я
-- activity: a2
-  block: prompt
-  item: 2
-  role: item_prompt
-  step: s2
-  tab: vpravy
-  text: . Which capital belongs on this badge?
-- activity: a2
-  block: opt_0
-  item: 2
-  role: item_option
-  step: s2
-  tab: vpravy
-  text: А
-- activity: a2
-  block: opt_1
-  item: 2
-  role: item_option
-  step: s2
-  tab: vpravy
-  text: І
-- activity: a2
-  block: opt_2
-  item: 2
-  role: item_option
-  step: s2
-  tab: vpravy
-  text: Я
-- activity: a2
-  block: opt_3
-  item: 2
-  role: item_option
-  step: s2
-  tab: vpravy
-  text: М
-- activity: a2
-  block: explanation
-  item: 2
-  role: instruction
-  step: s2
-  tab: vpravy
-  text: Look for the stem on the right and the leg extending down to the left in both shapes.
-- activity: a2
-  block: option_why_0
-  item: 2
-  role: phonetics
-  step: s2
-  tab: vpravy
-  text: А
-- activity: a2
-  block: option_why_0
-  item: 2
-  role: instruction
-  step: s2
-  tab: vpravy
-  text: ' belongs with the small letter on the first card.'
-- activity: a2
-  block: option_why_1
-  item: 2
-  role: phonetics
-  step: s2
-  tab: vpravy
-  text: І
-- activity: a2
-  block: option_why_1
-  item: 2
-  role: instruction
-  step: s2
-  tab: vpravy
-  text: ' belongs with the small letter that has a dot.'
-- activity: a2
-  block: option_why_2
-  item: 2
-  role: phonetics
-  step: s2
-  tab: vpravy
-  text: Я
-- activity: a2
-  block: option_why_2
-  item: 2
-  role: instruction
-  step: s2
-  tab: vpravy
-  text: ' keeps the right stem and the leftward leg of '
-- activity: a2
-  block: option_why_2
-  item: 2
-  role: phonetics
-  step: s2
-  tab: vpravy
-  text: я
-- activity: a2
-  block: option_why_2
-  item: 2
-  role: instruction
-  step: s2
-  tab: vpravy
-  text: .
-- activity: a2
-  block: option_why_3
-  item: 2
-  role: phonetics
-  step: s2
-  tab: vpravy
-  text: М
-- activity: a2
-  block: option_why_3
-  item: 2
-  role: instruction
-  step: s2
-  tab: vpravy
-  text: ' has a dip between its two outer strokes and belongs with '
-- activity: a2
-  block: option_why_3
-  item: 2
-  role: phonetics
-  step: s2
-  tab: vpravy
-  text: м
-- activity: a2
-  block: option_why_3
-  item: 2
-  role: instruction
-  step: s2
-  tab: vpravy
-  text: .
-- activity: a2
-  block: prompt
-  item: 3
-  role: item_prompt
-  step: s2
-  tab: vpravy
-  text: 'Badge initial '
-- activity: a2
-  block: prompt
-  item: 3
-  role: phonetics
-  step: s2
-  tab: vpravy
-  text: м
-- activity: a2
-  block: prompt
-  item: 3
-  role: item_prompt
-  step: s2
-  tab: vpravy
-  text: . Which capital belongs on this badge?
-- activity: a2
-  block: opt_0
-  item: 3
-  role: item_option
-  step: s2
-  tab: vpravy
-  text: А
-- activity: a2
-  block: opt_1
-  item: 3
-  role: item_option
-  step: s2
-  tab: vpravy
-  text: І
-- activity: a2
-  block: opt_2
-  item: 3
-  role: item_option
-  step: s2
-  tab: vpravy
-  text: Я
-- activity: a2
-  block: opt_3
-  item: 3
-  role: item_option
-  step: s2
-  tab: vpravy
-  text: М
-- activity: a2
-  block: explanation
-  item: 3
-  role: instruction
-  step: s2
-  tab: vpravy
-  text: Use the dip in the middle to find the two shapes on the same card.
-- activity: a2
-  block: option_why_0
-  item: 3
-  role: phonetics
-  step: s2
-  tab: vpravy
-  text: А
-- activity: a2
-  block: option_why_0
-  item: 3
-  role: instruction
-  step: s2
-  tab: vpravy
-  text: ' belongs with the small letter with the round bowl.'
-- activity: a2
-  block: option_why_1
-  item: 3
-  role: phonetics
-  step: s2
-  tab: vpravy
-  text: І
-- activity: a2
-  block: option_why_1
-  item: 3
-  role: instruction
-  step: s2
-  tab: vpravy
-  text: ' belongs with the dotted small letter.'
-- activity: a2
-  block: option_why_2
-  item: 3
-  role: phonetics
-  step: s2
-  tab: vpravy
-  text: Я
-- activity: a2
-  block: option_why_2
-  item: 3
-  role: instruction
-  step: s2
-  tab: vpravy
-  text: ' belongs with the small letter with a leg extending down to the left.'
-- activity: a2
-  block: option_why_3
-  item: 3
-  role: phonetics
-  step: s2
-  tab: vpravy
-  text: М
-- activity: a2
-  block: option_why_3
-  item: 3
-  role: instruction
-  step: s2
-  tab: vpravy
-  text: ' has the same middle dip as '
-- activity: a2
-  block: option_why_3
-  item: 3
-  role: phonetics
-  step: s2
-  tab: vpravy
-  text: м
-- activity: a2
-  block: option_why_3
-  item: 3
-  role: instruction
-  step: s2
-  tab: vpravy
-  text: .
-- activity: a3
-  block: instruction
-  item: null
-  role: instruction
-  step: s3
-  tab: vpravy
-  text: Play the four workbook clips on the lesson page in numbered order. Match each numbered cue to its capital. If you
-    have no playback, use the four sound cards on the lesson page as a worked preview. Read each cue and point to both shapes
-    on its card.
-- activity: a3
-  block: pair_why_0
-  item: null
-  role: phonetics
-  step: s3
-  tab: vpravy
-  text: М
-- activity: a3
-  block: pair_why_0
-  item: null
-  role: instruction
-  step: s3
-  tab: vpravy
-  text: ' and '
-- activity: a3
-  block: pair_why_0
-  item: null
-  role: phonetics
-  step: s3
-  tab: vpravy
-  text: м
-- activity: a3
-  block: pair_why_0
-  item: null
-  role: instruction
-  step: s3
-  tab: vpravy
-  text: ' go with the opening hum made with closed lips.'
-- activity: a3
-  block: pair_why_1
-  item: null
-  role: phonetics
-  step: s3
-  tab: vpravy
-  text: Я
-- activity: a3
-  block: pair_why_1
-  item: null
-  role: instruction
-  step: s3
-  tab: vpravy
-  text: ' and '
-- activity: a3
-  block: pair_why_1
-  item: null
-  role: phonetics
-  step: s3
-  tab: vpravy
-  text: я
-- activity: a3
-  block: pair_why_1
-  item: null
-  role: instruction
-  step: s3
-  tab: vpravy
-  text: ' go with the brief y sound and the open vowel heard together at the start of the word.'
-- activity: a3
-  block: pair_why_2
-  item: null
-  role: phonetics
-  step: s3
-  tab: vpravy
-  text: А
-- activity: a3
-  block: pair_why_2
-  item: null
-  role: instruction
-  step: s3
-  tab: vpravy
-  text: ' and '
-- activity: a3
-  block: pair_why_2
-  item: null
-  role: phonetics
-  step: s3
-  tab: vpravy
-  text: а
-- activity: a3
-  block: pair_why_2
-  item: null
-  role: instruction
-  step: s3
-  tab: vpravy
-  text: ' go with the single open vowel.'
-- activity: a3
-  block: pair_why_3
-  item: null
-  role: phonetics
-  step: s3
-  tab: vpravy
-  text: І
-- activity: a3
-  block: pair_why_3
-  item: null
-  role: instruction
-  step: s3
-  tab: vpravy
-  text: ' and '
-- activity: a3
-  block: pair_why_3
-  item: null
-  role: phonetics
-  step: s3
   tab: vpravy
   text: і
+- activity: a2
+  block: option_why_1
+  item: 1
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: ' on the card.'
+- activity: a2
+  block: option_why_2
+  item: 1
+  role: phonetics
+  step: s2
+  tab: vpravy
+  text: Я
+- activity: a2
+  block: option_why_2
+  item: 1
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: ' is paired with the small shape in the apple row.'
+- activity: a2
+  block: option_why_3
+  item: 1
+  role: phonetics
+  step: s2
+  tab: vpravy
+  text: М
+- activity: a2
+  block: option_why_3
+  item: 1
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: ' is paired with the small shape in the carrot row.'
+- activity: a2
+  block: prompt
+  item: 2
+  role: item_prompt
+  step: s2
+  tab: vpravy
+  text: 'Which capital goes on the badge for the small initial '
+- activity: a2
+  block: prompt
+  item: 2
+  role: phonetics
+  step: s2
+  tab: vpravy
+  text: я
+- activity: a2
+  block: prompt
+  item: 2
+  role: item_prompt
+  step: s2
+  tab: vpravy
+  text: '?'
+- activity: a2
+  block: opt_0
+  item: 2
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: А
+- activity: a2
+  block: opt_1
+  item: 2
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: І
+- activity: a2
+  block: opt_2
+  item: 2
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: Я
+- activity: a2
+  block: opt_3
+  item: 2
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: М
+- activity: a2
+  block: explanation
+  item: 2
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: Use the capital from the row that contains the small initial on this badge.
+- activity: a2
+  block: option_why_0
+  item: 2
+  role: phonetics
+  step: s2
+  tab: vpravy
+  text: А
+- activity: a2
+  block: option_why_0
+  item: 2
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: ' is paired with the small shape in the pineapple row.'
+- activity: a2
+  block: option_why_1
+  item: 2
+  role: phonetics
+  step: s2
+  tab: vpravy
+  text: І
+- activity: a2
+  block: option_why_1
+  item: 2
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: ' is paired with the small shape that has a dot.'
+- activity: a2
+  block: option_why_2
+  item: 2
+  role: phonetics
+  step: s2
+  tab: vpravy
+  text: Я
+- activity: a2
+  block: option_why_2
+  item: 2
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: ' is the capital paired with '
+- activity: a2
+  block: option_why_2
+  item: 2
+  role: phonetics
+  step: s2
+  tab: vpravy
+  text: я
+- activity: a2
+  block: option_why_2
+  item: 2
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: ' on the card.'
+- activity: a2
+  block: option_why_3
+  item: 2
+  role: phonetics
+  step: s2
+  tab: vpravy
+  text: М
+- activity: a2
+  block: option_why_3
+  item: 2
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: ' is paired with the small shape in the carrot row.'
+- activity: a2
+  block: prompt
+  item: 3
+  role: item_prompt
+  step: s2
+  tab: vpravy
+  text: 'Which capital goes on the badge for the small initial '
+- activity: a2
+  block: prompt
+  item: 3
+  role: phonetics
+  step: s2
+  tab: vpravy
+  text: м
+- activity: a2
+  block: prompt
+  item: 3
+  role: item_prompt
+  step: s2
+  tab: vpravy
+  text: '?'
+- activity: a2
+  block: opt_0
+  item: 3
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: А
+- activity: a2
+  block: opt_1
+  item: 3
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: І
+- activity: a2
+  block: opt_2
+  item: 3
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: Я
+- activity: a2
+  block: opt_3
+  item: 3
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: М
+- activity: a2
+  block: explanation
+  item: 3
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: Find the small initial in the carrot row and take its capital.
+- activity: a2
+  block: option_why_0
+  item: 3
+  role: phonetics
+  step: s2
+  tab: vpravy
+  text: А
+- activity: a2
+  block: option_why_0
+  item: 3
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: ' is paired with the small shape in the pineapple row.'
+- activity: a2
+  block: option_why_1
+  item: 3
+  role: phonetics
+  step: s2
+  tab: vpravy
+  text: І
+- activity: a2
+  block: option_why_1
+  item: 3
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: ' is paired with the small shape that has a dot.'
+- activity: a2
+  block: option_why_2
+  item: 3
+  role: phonetics
+  step: s2
+  tab: vpravy
+  text: Я
+- activity: a2
+  block: option_why_2
+  item: 3
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: ' is paired with the small shape in the apple row.'
+- activity: a2
+  block: option_why_3
+  item: 3
+  role: phonetics
+  step: s2
+  tab: vpravy
+  text: М
+- activity: a2
+  block: option_why_3
+  item: 3
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: ' is the capital paired with '
+- activity: a2
+  block: option_why_3
+  item: 3
+  role: phonetics
+  step: s2
+  tab: vpravy
+  text: м
+- activity: a2
+  block: option_why_3
+  item: 3
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: ' on the card.'
+- activity: a3
+  block: instruction
+  item: null
+  role: instruction
+  step: s3
+  tab: vpravy
+  text: Replay the alphabet clips in this order, starting with carrot, then apple, pineapple and toy. Match each cue to a
+    letter. For unscored practice without playback, use the written cues alone.
+- activity: a3
+  block: pair_why_0
+  item: null
+  role: phonetics
+  step: s3
+  tab: vpravy
+  text: М м
+- activity: a3
+  block: pair_why_0
+  item: null
+  role: instruction
+  step: s3
+  tab: vpravy
+  text: ' represents the hum you hear as the carrot example begins.'
+- activity: a3
+  block: pair_why_1
+  item: null
+  role: phonetics
+  step: s3
+  tab: vpravy
+  text: Я я
+- activity: a3
+  block: pair_why_1
+  item: null
+  role: instruction
+  step: s3
+  tab: vpravy
+  text: ' represents both sounds at the start of the apple example.'
+- activity: a3
+  block: pair_why_2
+  item: null
+  role: phonetics
+  step: s3
+  tab: vpravy
+  text: А а
+- activity: a3
+  block: pair_why_2
+  item: null
+  role: instruction
+  step: s3
+  tab: vpravy
+  text: ' represents the open vowel you hear on its own before the pineapple example.'
+- activity: a3
+  block: pair_why_3
+  item: null
+  role: phonetics
+  step: s3
+  tab: vpravy
+  text: І і
 - activity: a3
   block: pair_why_3
   item: null
   role: instruction
   step: s3
   tab: vpravy
-  text: ' go with the single vowel made with the front of your tongue high.'
+  text: ' represents the vowel you hear on its own before the toy example.'
 - activity: a4
   block: instruction
   item: null
   role: instruction
   step: s3
   tab: vpravy
-  text: Replay workbook clips 3, 4 and 2. If you have no playback, compare the sound descriptions on the first three letter
-    cards.
+  text: Replay the pineapple, toy and apple clips. Compare the sound cue for each letter. Without playback, use the English
+    sound cues on the card.
 - activity: a4
   block: prompt
   item: 0
   role: item_prompt
   step: s3
   tab: vpravy
-  text: At the start of a word, which of these letters stands for a different number of sounds from the other two?
+  text: Which letter stands for a different number of sounds at the beginning of its example word?
 - activity: a4
   block: opt_0
   item: 0
@@ -912,11 +925,45 @@ units:
 - activity: a4
   block: explanation
   item: 0
+  role: phonetics
+  step: s3
+  tab: vpravy
+  text: А
+- activity: a4
+  block: explanation
+  item: 0
   role: instruction
   step: s3
   tab: vpravy
-  text: Two of the letters stand for one vowel sound each. The other stands for a brief y sound followed by the open vowel
-    at the start of a word.
+  text: ' and '
+- activity: a4
+  block: explanation
+  item: 0
+  role: phonetics
+  step: s3
+  tab: vpravy
+  text: І
+- activity: a4
+  block: explanation
+  item: 0
+  role: instruction
+  step: s3
+  tab: vpravy
+  text: ' each stand for one sound here. At the start of the apple example, '
+- activity: a4
+  block: explanation
+  item: 0
+  role: phonetics
+  step: s3
+  tab: vpravy
+  text: Я
+- activity: a4
+  block: explanation
+  item: 0
+  role: instruction
+  step: s3
+  tab: vpravy
+  text: ' stands for a short y sound followed by the open vowel.'
 - activity: a4
   block: option_why_0
   item: 0
@@ -930,21 +977,7 @@ units:
   role: instruction
   step: s3
   tab: vpravy
-  text: ' stands for one open vowel sound, so it has the same sound count as '
-- activity: a4
-  block: option_why_0
-  item: 0
-  role: phonetics
-  step: s3
-  tab: vpravy
-  text: І
-- activity: a4
-  block: option_why_0
-  item: 0
-  role: instruction
-  step: s3
-  tab: vpravy
-  text: .
+  text: ' stands for one open vowel, so it has the same sound count as the toy initial.'
 - activity: a4
   block: option_why_1
   item: 0
@@ -958,21 +991,7 @@ units:
   role: instruction
   step: s3
   tab: vpravy
-  text: ' stands for one vowel sound, so it has the same sound count as '
-- activity: a4
-  block: option_why_1
-  item: 0
-  role: phonetics
-  step: s3
-  tab: vpravy
-  text: А
-- activity: a4
-  block: option_why_1
-  item: 0
-  role: instruction
-  step: s3
-  tab: vpravy
-  text: .
+  text: ' stands for one vowel, so it has the same sound count as the pineapple initial.'
 - activity: a4
   block: option_why_2
   item: 0
@@ -986,7 +1005,7 @@ units:
   role: instruction
   step: s3
   tab: vpravy
-  text: ' stands for two sounds together here, a brief y sound followed by the open vowel.'
+  text: ' stands for two sounds together at the start of the apple example.'
 - activity: null
   block: core_W-074
   item: null

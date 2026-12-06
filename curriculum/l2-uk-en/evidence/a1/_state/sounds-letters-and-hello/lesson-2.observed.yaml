@@ -17,18 +17,24 @@ records:
   - count_by_tab:
       resursy: 0
       slovnyk: 1
-      urok: 1
+      urok: 2
       vpravy: 1
     tags: noun:anim:s:v_kly:pron:pers:2
   - count_by_tab:
       resursy: 0
       slovnyk: 1
-      urok: 1
+      urok: 2
       vpravy: 1
     tags: noun:anim:s:v_naz:pron:pers:2
   id: W-002
   role: drilled
 - forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: base
   - count_by_tab:
       resursy: 0
       slovnyk: 1
@@ -46,6 +52,12 @@ records:
 - forms:
   - count_by_tab:
       resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: base
+  - count_by_tab:
+      resursy: 0
       slovnyk: 1
       urok: 0
       vpravy: 0
@@ -53,6 +65,12 @@ records:
   id: W-096
   role: taught
 - forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: base
   - count_by_tab:
       resursy: 0
       slovnyk: 1
@@ -70,6 +88,12 @@ records:
 - forms:
   - count_by_tab:
       resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: base
+  - count_by_tab:
+      resursy: 0
       slovnyk: 1
       urok: 0
       vpravy: 0
@@ -83,6 +107,12 @@ records:
   id: W-220
   role: taught
 - forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: base
   - count_by_tab:
       resursy: 0
       slovnyk: 1

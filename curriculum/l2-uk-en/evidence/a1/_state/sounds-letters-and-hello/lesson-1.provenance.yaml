@@ -6,6 +6,38 @@ provenance_schema: 1
 spans:
 - activity: null
   block: video_lead_0
+  end: 83
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: A friend arrives at your table before class. Play their greeting and echo it aloud.
+- activity: null
+  block: 1
+  end: 7
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: quoted_term
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Приві́т
+- activity: null
+  block: 1
   end: 126
   is_key: null
   item: null
@@ -15,15 +47,15 @@ spans:
   ref: null
   role: narration
   source: writer_prose
-  span: 0
-  start: 0
+  span: 1
+  start: 7
   step: s1
   tab: urok
-  text: A classmate you know walks in and catches your eye. Play the greeting, then echo it as if you were speaking to that
-    classmate.
+  text: ' is an informal greeting for friends, classmates and family. In this exchange your friend says hi, and you say hi
+    back.'
 - activity: null
-  block: 1
-  end: 177
+  block: 2
+  end: 148
   is_key: null
   item: null
   option_origin: null
@@ -36,11 +68,11 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Use this greeting as a friendly hi when you meet. You can hear and repeat the sounds in the recording. A letter is
-    a mark you see on a page. Letters represent sounds in writing.
+  text: You hear sounds in the recording and see letters on the page. Recognise the greeting as one whole word by its shape.
+    Most of its letters come later.
 - activity: null
   block: 0
-  end: 241
+  end: 255
   is_key: null
   item: null
   option_origin: null
@@ -53,11 +85,11 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: The Ukrainian alphabet has 33 letters. Open the [full printed alphabet chart](https://www.ukrainianlessons.com/ph-alphabet/)
-    for reference. Use the four cards below for practice. Each card shows the capital and the small shape of one letter.
+  text: The Ukrainian alphabet has 33 printed letters. Use the publisher’s [full alphabet table](https://www.ukrainianlessons.com/ph-alphabet/)
+    as an unscored reference. For the letter tasks, use the four letters on the card below in both capital and small forms.
 - activity: null
   block: video_lead_1
-  end: 70
+  end: 62
   is_key: null
   item: null
   option_origin: null
@@ -70,9 +102,201 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: For an optional preview, watch the alphabet video alongside the chart.
+  text: Watch this optional alphabet preview alongside the full table.
 - activity: null
-  block: table_2_0_0
+  block: video_lead_2
+  end: 9
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: 'Point to '
+- activity: null
+  block: video_lead_2
+  end: 12
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 9
+  step: s2
+  tab: urok
+  text: А а
+- activity: null
+  block: video_lead_2
+  end: 76
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 2
+  start: 12
+  step: s2
+  tab: urok
+  text: ' on the card. Echo the open vowel before the word for pineapple.'
+- activity: null
+  block: video_lead_3
+  end: 9
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: 'Point to '
+- activity: null
+  block: video_lead_3
+  end: 12
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 9
+  step: s2
+  tab: urok
+  text: І і
+- activity: null
+  block: video_lead_3
+  end: 99
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 2
+  start: 12
+  step: s2
+  tab: urok
+  text: ' on the card. Echo the vowel before the word for toy with your tongue high and forward.'
+- activity: null
+  block: video_lead_4
+  end: 9
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: 'Point to '
+- activity: null
+  block: video_lead_4
+  end: 12
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 9
+  step: s2
+  tab: urok
+  text: Я я
+- activity: null
+  block: video_lead_4
+  end: 101
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 2
+  start: 12
+  step: s2
+  tab: urok
+  text: ' on the card. Echo both sounds at the start of the word for apple in one smooth movement.'
+- activity: null
+  block: video_lead_5
+  end: 9
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: 'Point to '
+- activity: null
+  block: video_lead_5
+  end: 12
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 1
+  start: 9
+  step: s2
+  tab: urok
+  text: М м
+- activity: null
+  block: video_lead_5
+  end: 87
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 2
+  start: 12
+  step: s2
+  tab: urok
+  text: ' on the card. Echo the closed-lips hum at the start of the word for carrot.'
+- activity: null
+  block: table_6_0_0
   end: 7
   is_key: null
   item: null
@@ -88,7 +312,7 @@ spans:
   tab: urok
   text: Capital
 - activity: null
-  block: table_2_0_1
+  block: table_6_0_1
   end: 5
   is_key: null
   item: null
@@ -104,7 +328,7 @@ spans:
   tab: urok
   text: Small
 - activity: null
-  block: table_2_0_2
+  block: table_6_0_2
   end: 9
   is_key: null
   item: null
@@ -120,7 +344,23 @@ spans:
   tab: urok
   text: Sound cue
 - activity: null
-  block: table_2_1_0
+  block: table_6_0_3
+  end: 25
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Example heard in the clip
+- activity: null
+  block: table_6_1_0
   end: 1
   is_key: null
   item: null
@@ -136,7 +376,7 @@ spans:
   tab: urok
   text: А
 - activity: null
-  block: table_2_1_1
+  block: table_6_1_1
   end: 1
   is_key: null
   item: null
@@ -152,8 +392,8 @@ spans:
   tab: urok
   text: а
 - activity: null
-  block: table_2_1_2
-  end: 62
+  block: table_6_1_2
+  end: 35
   is_key: null
   item: null
   option_origin: null
@@ -166,9 +406,25 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Open your mouth and say one steady vowel with your tongue low.
+  text: An open vowel with your jaw lowered
 - activity: null
-  block: table_2_2_0
+  block: table_6_1_3
+  end: 9
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Pineapple
+- activity: null
+  block: table_6_2_0
   end: 1
   is_key: null
   item: null
@@ -184,7 +440,7 @@ spans:
   tab: urok
   text: І
 - activity: null
-  block: table_2_2_1
+  block: table_6_2_1
   end: 1
   is_key: null
   item: null
@@ -200,8 +456,8 @@ spans:
   tab: urok
   text: і
 - activity: null
-  block: table_2_2_2
-  end: 56
+  block: table_6_2_2
+  end: 41
   is_key: null
   item: null
   option_origin: null
@@ -214,9 +470,25 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Raise the front of your tongue and say one steady vowel.
+  text: A vowel with your tongue high and forward
 - activity: null
-  block: table_2_3_0
+  block: table_6_2_3
+  end: 3
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Toy
+- activity: null
+  block: table_6_3_0
   end: 1
   is_key: null
   item: null
@@ -232,7 +504,7 @@ spans:
   tab: urok
   text: Я
 - activity: null
-  block: table_2_3_1
+  block: table_6_3_1
   end: 1
   is_key: null
   item: null
@@ -248,8 +520,8 @@ spans:
   tab: urok
   text: я
 - activity: null
-  block: table_2_3_2
-  end: 102
+  block: table_6_3_2
+  end: 42
   is_key: null
   item: null
   option_origin: null
@@ -262,9 +534,25 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: At the start of a word, make a brief y sound and glide straight into the open vowel on the first card.
+  text: A short y sound followed by the open vowel
 - activity: null
-  block: table_2_4_0
+  block: table_6_3_3
+  end: 5
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Apple
+- activity: null
+  block: table_6_4_0
   end: 1
   is_key: null
   item: null
@@ -280,7 +568,7 @@ spans:
   tab: urok
   text: М
 - activity: null
-  block: table_2_4_1
+  block: table_6_4_1
   end: 1
   is_key: null
   item: null
@@ -296,8 +584,8 @@ spans:
   tab: urok
   text: м
 - activity: null
-  block: table_2_4_2
-  end: 24
+  block: table_6_4_2
+  end: 27
   is_key: null
   item: null
   option_origin: null
@@ -310,10 +598,10 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Close your lips and hum.
+  text: A hum with your lips closed
 - activity: null
-  block: video_lead_3
-  end: 105
+  block: table_6_4_3
+  end: 6
   is_key: null
   item: null
   option_origin: null
@@ -326,10 +614,10 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Point to the capital and small shapes on the first card. Echo the isolated vowel before the example word.
+  text: Carrot
 - activity: null
-  block: video_lead_4
-  end: 89
+  block: 7
+  end: 137
   is_key: null
   item: null
   option_origin: null
@@ -342,57 +630,10 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Point to both shapes on the second card. Echo the isolated vowel before the example word.
+  text: Say the short y sound and the open vowel together, as at the start of the apple example. Use that same cue for the
+    one-letter word below.
 - activity: null
-  block: video_lead_5
-  end: 113
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: Point to both shapes on the third card. Echo both sounds at the start of the example word in one smooth movement.
-- activity: null
-  block: 6
-  end: 5
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: word
-  record_side: null
-  ref: W-001
-  role: gloss_ref
-  source: record
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: я (I)
-- activity: null
-  block: 6
-  end: 51
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 1
-  start: 5
-  step: s2
-  tab: urok
-  text: ' uses that same two-sound cue as a whole word.'
-- activity: null
-  block: bilingual_7_0
+  block: bilingual_8_0
   end: 1
   is_key: null
   item: null
@@ -408,8 +649,8 @@ spans:
   tab: urok
   text: я
 - activity: null
-  block: bilingual_en_7_0
-  end: 64
+  block: bilingual_en_8_0
+  end: 39
   is_key: null
   item: null
   option_origin: null
@@ -422,26 +663,10 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Point to yourself and say the whole word in one smooth movement.
-- activity: null
-  block: video_lead_8
-  end: 108
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: Point to both shapes on the fourth card. Echo the first sound of the example word and stop before the vowel.
+  text: Point to yourself as you say this word.
 - activity: null
   block: 0
-  end: 209
+  end: 233
   is_key: null
   item: null
   option_origin: null
@@ -454,75 +679,11 @@ spans:
   start: 0
   step: s3
   tab: urok
-  text: Echo the greeting once more. Then switch from repeating a whole greeting to matching short sound cues with printed
-    letters. In the last task, count the sounds each letter stands for at the beginning of a word.
-- activity: null
-  block: video_lead_1
-  end: 63
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s3
-  tab: urok
-  text: Workbook clip 1. Listen to the first sound in the example word.
-- activity: null
-  block: video_lead_2
-  end: 69
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s3
-  tab: urok
-  text: Workbook clip 2. Listen to the whole opening cue in the example word.
-- activity: null
-  block: video_lead_3
-  end: 46
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s3
-  tab: urok
-  text: Workbook clip 3. Listen to the isolated vowel.
-- activity: null
-  block: video_lead_4
-  end: 46
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s3
-  tab: urok
-  text: Workbook clip 4. Listen to the isolated vowel.
+  text: Say the greeting back once more. Then use the alphabet clips to match each sound cue to its letter and count the sounds
+    in the cues from the pineapple, toy and apple clips. Use the reference card for the same comparisons on the page.
 - activity: a1
   block: instruction
-  end: 137
+  end: 98
   is_key: null
   item: null
   option_origin: null
@@ -535,11 +696,10 @@ spans:
   start: 0
   step: s1
   tab: vpravy
-  text: Compare the two scenes. Use the English captions if you cannot play the greeting. With playback, echo the recording
-    in the arrival scene.
+  text: Play the greeting again as if your friend has just arrived. Recognise each turn as one whole word.
 - activity: a2
   block: instruction
-  end: 152
+  end: 156
   is_key: null
   item: null
   option_origin: null
@@ -552,11 +712,11 @@ spans:
   start: 0
   step: s2
   tab: vpravy
-  text: Each draft name badge shows a small initial. Use the letter cards to choose the capital initial for the finished badge.
-    The cards work without playback.
+  text: Repeat each sound cue, then use the reference card to turn the small initial into a capital for a name badge. You
+    can do the same task using the card alone.
 - activity: a2
   block: prompt
-  end: 14
+  end: 54
   is_key: null
   item: 0
   option_origin: null
@@ -569,10 +729,10 @@ spans:
   start: 0
   step: s2
   tab: vpravy
-  text: 'Badge initial '
+  text: 'Which capital goes on the badge for the small initial '
 - activity: a2
   block: prompt
-  end: 15
+  end: 55
   is_key: null
   item: 0
   option_origin: null
@@ -582,13 +742,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 14
+  start: 54
   step: s2
   tab: vpravy
   text: а
 - activity: a2
   block: prompt
-  end: 53
+  end: 56
   is_key: null
   item: 0
   option_origin: null
@@ -598,10 +758,10 @@ spans:
   role: item_prompt
   source: writer_prose
   span: 2
-  start: 15
+  start: 55
   step: s2
   tab: vpravy
-  text: . Which capital belongs on this badge?
+  text: '?'
 - activity: a2
   block: opt_0
   end: 1
@@ -668,7 +828,7 @@ spans:
   text: М
 - activity: a2
   block: explanation
-  end: 67
+  end: 71
   is_key: null
   item: 0
   option_origin: null
@@ -681,7 +841,7 @@ spans:
   start: 0
   step: s2
   tab: vpravy
-  text: Find the small shape on the card and follow its row to the capital.
+  text: Find the row with the small initial and take the capital from that row.
 - activity: a2
   block: option_why_0
   end: 1
@@ -700,7 +860,7 @@ spans:
   text: А
 - activity: a2
   block: option_why_0
-  end: 45
+  end: 29
   is_key: null
   item: 0
   option_origin: null
@@ -713,10 +873,10 @@ spans:
   start: 1
   step: s2
   tab: vpravy
-  text: ' is the pointed capital on the same card as '
+  text: ' is the capital paired with '
 - activity: a2
   block: option_why_0
-  end: 46
+  end: 30
   is_key: null
   item: 0
   option_origin: null
@@ -726,13 +886,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 2
-  start: 45
+  start: 29
   step: s2
   tab: vpravy
   text: а
 - activity: a2
   block: option_why_0
-  end: 47
+  end: 43
   is_key: null
   item: 0
   option_origin: null
@@ -742,10 +902,10 @@ spans:
   role: instruction
   source: writer_prose
   span: 3
-  start: 46
+  start: 30
   step: s2
   tab: vpravy
-  text: .
+  text: ' on the card.'
 - activity: a2
   block: option_why_1
   end: 1
@@ -764,7 +924,7 @@ spans:
   text: І
 - activity: a2
   block: option_why_1
-  end: 47
+  end: 48
   is_key: null
   item: 0
   option_origin: null
@@ -777,7 +937,7 @@ spans:
   start: 1
   step: s2
   tab: vpravy
-  text: ' belongs with the small letter that has a dot.'
+  text: ' is paired with the small shape that has a dot.'
 - activity: a2
   block: option_why_2
   end: 1
@@ -796,7 +956,7 @@ spans:
   text: Я
 - activity: a2
   block: option_why_2
-  end: 67
+  end: 50
   is_key: null
   item: 0
   option_origin: null
@@ -809,7 +969,7 @@ spans:
   start: 1
   step: s2
   tab: vpravy
-  text: ' belongs with the small letter whose leg extends down to the left.'
+  text: ' is paired with the small shape in the apple row.'
 - activity: a2
   block: option_why_3
   end: 1
@@ -828,7 +988,7 @@ spans:
   text: М
 - activity: a2
   block: option_why_3
-  end: 56
+  end: 51
   is_key: null
   item: 0
   option_origin: null
@@ -841,10 +1001,10 @@ spans:
   start: 1
   step: s2
   tab: vpravy
-  text: ' belongs with the small letter that dips in the middle.'
+  text: ' is paired with the small shape in the carrot row.'
 - activity: a2
   block: prompt
-  end: 14
+  end: 54
   is_key: null
   item: 1
   option_origin: null
@@ -857,10 +1017,10 @@ spans:
   start: 0
   step: s2
   tab: vpravy
-  text: 'Badge initial '
+  text: 'Which capital goes on the badge for the small initial '
 - activity: a2
   block: prompt
-  end: 15
+  end: 55
   is_key: null
   item: 1
   option_origin: null
@@ -870,220 +1030,12 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 14
+  start: 54
   step: s2
   tab: vpravy
   text: і
 - activity: a2
   block: prompt
-  end: 53
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 2
-  start: 15
-  step: s2
-  tab: vpravy
-  text: . Which capital belongs on this badge?
-- activity: a2
-  block: opt_0
-  end: 1
-  is_key: false
-  item: 1
-  option_origin: record_derived
-  record_kind: inventory_letter
-  record_side: null
-  ref: а
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: А
-- activity: a2
-  block: opt_1
-  end: 1
-  is_key: true
-  item: 1
-  option_origin: record_derived
-  record_kind: inventory_letter
-  record_side: null
-  ref: і
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: І
-- activity: a2
-  block: opt_2
-  end: 1
-  is_key: false
-  item: 1
-  option_origin: record_derived
-  record_kind: inventory_letter
-  record_side: null
-  ref: я
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: Я
-- activity: a2
-  block: opt_3
-  end: 1
-  is_key: false
-  item: 1
-  option_origin: record_derived
-  record_kind: inventory_letter
-  record_side: null
-  ref: м
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: М
-- activity: a2
-  block: explanation
-  end: 81
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: Use the dot to find the small shape on the card, then look across to its capital.
-- activity: a2
-  block: option_why_0
-  end: 1
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: А
-- activity: a2
-  block: option_why_0
-  end: 52
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 1
-  start: 1
-  step: s2
-  tab: vpravy
-  text: ' belongs with the small letter with the round bowl.'
-- activity: a2
-  block: option_why_1
-  end: 1
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: І
-- activity: a2
-  block: option_why_1
-  end: 61
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 1
-  start: 1
-  step: s2
-  tab: vpravy
-  text: ' is the upright capital paired with the dotted small letter.'
-- activity: a2
-  block: option_why_2
-  end: 1
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: Я
-- activity: a2
-  block: option_why_2
-  end: 66
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 1
-  start: 1
-  step: s2
-  tab: vpravy
-  text: ' belongs with the small letter with a loop and a leg to the left.'
-- activity: a2
-  block: option_why_3
-  end: 1
-  is_key: null
-  item: 1
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: М
-- activity: a2
-  block: option_why_3
   end: 56
   is_key: null
   item: 1
@@ -1091,16 +1043,256 @@ spans:
   record_kind: null
   record_side: null
   ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 2
+  start: 55
+  step: s2
+  tab: vpravy
+  text: '?'
+- activity: a2
+  block: opt_0
+  end: 1
+  is_key: false
+  item: 1
+  option_origin: record_derived
+  record_kind: inventory_letter
+  record_side: null
+  ref: а
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: А
+- activity: a2
+  block: opt_1
+  end: 1
+  is_key: true
+  item: 1
+  option_origin: record_derived
+  record_kind: inventory_letter
+  record_side: null
+  ref: і
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: І
+- activity: a2
+  block: opt_2
+  end: 1
+  is_key: false
+  item: 1
+  option_origin: record_derived
+  record_kind: inventory_letter
+  record_side: null
+  ref: я
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: Я
+- activity: a2
+  block: opt_3
+  end: 1
+  is_key: false
+  item: 1
+  option_origin: record_derived
+  record_kind: inventory_letter
+  record_side: null
+  ref: м
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: М
+- activity: a2
+  block: explanation
+  end: 60
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: Find the small dotted shape on the card and use its capital.
+- activity: a2
+  block: option_why_0
+  end: 1
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: А
+- activity: a2
+  block: option_why_0
+  end: 38
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
   role: instruction
   source: writer_prose
   span: 1
   start: 1
   step: s2
   tab: vpravy
-  text: ' belongs with the small letter that dips in the middle.'
+  text: ' is the capital in the pineapple row.'
+- activity: a2
+  block: option_why_1
+  end: 1
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: І
+- activity: a2
+  block: option_why_1
+  end: 29
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 1
+  start: 1
+  step: s2
+  tab: vpravy
+  text: ' is the capital paired with '
+- activity: a2
+  block: option_why_1
+  end: 30
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 2
+  start: 29
+  step: s2
+  tab: vpravy
+  text: і
+- activity: a2
+  block: option_why_1
+  end: 43
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 3
+  start: 30
+  step: s2
+  tab: vpravy
+  text: ' on the card.'
+- activity: a2
+  block: option_why_2
+  end: 1
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: Я
+- activity: a2
+  block: option_why_2
+  end: 50
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 1
+  start: 1
+  step: s2
+  tab: vpravy
+  text: ' is paired with the small shape in the apple row.'
+- activity: a2
+  block: option_why_3
+  end: 1
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: М
+- activity: a2
+  block: option_why_3
+  end: 51
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 1
+  start: 1
+  step: s2
+  tab: vpravy
+  text: ' is paired with the small shape in the carrot row.'
 - activity: a2
   block: prompt
-  end: 14
+  end: 54
   is_key: null
   item: 2
   option_origin: null
@@ -1113,10 +1305,10 @@ spans:
   start: 0
   step: s2
   tab: vpravy
-  text: 'Badge initial '
+  text: 'Which capital goes on the badge for the small initial '
 - activity: a2
   block: prompt
-  end: 15
+  end: 55
   is_key: null
   item: 2
   option_origin: null
@@ -1126,13 +1318,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 14
+  start: 54
   step: s2
   tab: vpravy
   text: я
 - activity: a2
   block: prompt
-  end: 53
+  end: 56
   is_key: null
   item: 2
   option_origin: null
@@ -1142,10 +1334,10 @@ spans:
   role: item_prompt
   source: writer_prose
   span: 2
-  start: 15
+  start: 55
   step: s2
   tab: vpravy
-  text: . Which capital belongs on this badge?
+  text: '?'
 - activity: a2
   block: opt_0
   end: 1
@@ -1212,7 +1404,7 @@ spans:
   text: М
 - activity: a2
   block: explanation
-  end: 85
+  end: 75
   is_key: null
   item: 2
   option_origin: null
@@ -1225,7 +1417,7 @@ spans:
   start: 0
   step: s2
   tab: vpravy
-  text: Look for the stem on the right and the leg extending down to the left in both shapes.
+  text: Use the capital from the row that contains the small initial on this badge.
 - activity: a2
   block: option_why_0
   end: 1
@@ -1244,7 +1436,7 @@ spans:
   text: А
 - activity: a2
   block: option_why_0
-  end: 50
+  end: 54
   is_key: null
   item: 2
   option_origin: null
@@ -1257,7 +1449,7 @@ spans:
   start: 1
   step: s2
   tab: vpravy
-  text: ' belongs with the small letter on the first card.'
+  text: ' is paired with the small shape in the pineapple row.'
 - activity: a2
   block: option_why_1
   end: 1
@@ -1276,54 +1468,6 @@ spans:
   text: І
 - activity: a2
   block: option_why_1
-  end: 47
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 1
-  start: 1
-  step: s2
-  tab: vpravy
-  text: ' belongs with the small letter that has a dot.'
-- activity: a2
-  block: option_why_2
-  end: 1
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: vpravy
-  text: Я
-- activity: a2
-  block: option_why_2
-  end: 47
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 1
-  start: 1
-  step: s2
-  tab: vpravy
-  text: ' keeps the right stem and the leftward leg of '
-- activity: a2
-  block: option_why_2
   end: 48
   is_key: null
   item: 2
@@ -1331,16 +1475,64 @@ spans:
   record_kind: null
   record_side: null
   ref: null
+  role: instruction
+  source: writer_prose
+  span: 1
+  start: 1
+  step: s2
+  tab: vpravy
+  text: ' is paired with the small shape that has a dot.'
+- activity: a2
+  block: option_why_2
+  end: 1
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: Я
+- activity: a2
+  block: option_why_2
+  end: 29
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 1
+  start: 1
+  step: s2
+  tab: vpravy
+  text: ' is the capital paired with '
+- activity: a2
+  block: option_why_2
+  end: 30
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
   role: phonetics
   source: writer_prose
   span: 2
-  start: 47
+  start: 29
   step: s2
   tab: vpravy
   text: я
 - activity: a2
   block: option_why_2
-  end: 49
+  end: 43
   is_key: null
   item: 2
   option_origin: null
@@ -1350,10 +1542,10 @@ spans:
   role: instruction
   source: writer_prose
   span: 3
-  start: 48
+  start: 30
   step: s2
   tab: vpravy
-  text: .
+  text: ' on the card.'
 - activity: a2
   block: option_why_3
   end: 1
@@ -1372,7 +1564,7 @@ spans:
   text: М
 - activity: a2
   block: option_why_3
-  end: 59
+  end: 51
   is_key: null
   item: 2
   option_origin: null
@@ -1385,42 +1577,10 @@ spans:
   start: 1
   step: s2
   tab: vpravy
-  text: ' has a dip between its two outer strokes and belongs with '
-- activity: a2
-  block: option_why_3
-  end: 60
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 2
-  start: 59
-  step: s2
-  tab: vpravy
-  text: м
-- activity: a2
-  block: option_why_3
-  end: 61
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 3
-  start: 60
-  step: s2
-  tab: vpravy
-  text: .
+  text: ' is paired with the small shape in the carrot row.'
 - activity: a2
   block: prompt
-  end: 14
+  end: 54
   is_key: null
   item: 3
   option_origin: null
@@ -1433,10 +1593,10 @@ spans:
   start: 0
   step: s2
   tab: vpravy
-  text: 'Badge initial '
+  text: 'Which capital goes on the badge for the small initial '
 - activity: a2
   block: prompt
-  end: 15
+  end: 55
   is_key: null
   item: 3
   option_origin: null
@@ -1446,13 +1606,13 @@ spans:
   role: phonetics
   source: writer_prose
   span: 1
-  start: 14
+  start: 54
   step: s2
   tab: vpravy
   text: м
 - activity: a2
   block: prompt
-  end: 53
+  end: 56
   is_key: null
   item: 3
   option_origin: null
@@ -1462,10 +1622,10 @@ spans:
   role: item_prompt
   source: writer_prose
   span: 2
-  start: 15
+  start: 55
   step: s2
   tab: vpravy
-  text: . Which capital belongs on this badge?
+  text: '?'
 - activity: a2
   block: opt_0
   end: 1
@@ -1532,7 +1692,7 @@ spans:
   text: М
 - activity: a2
   block: explanation
-  end: 66
+  end: 62
   is_key: null
   item: 3
   option_origin: null
@@ -1545,7 +1705,7 @@ spans:
   start: 0
   step: s2
   tab: vpravy
-  text: Use the dip in the middle to find the two shapes on the same card.
+  text: Find the small initial in the carrot row and take its capital.
 - activity: a2
   block: option_why_0
   end: 1
@@ -1564,7 +1724,7 @@ spans:
   text: А
 - activity: a2
   block: option_why_0
-  end: 52
+  end: 54
   is_key: null
   item: 3
   option_origin: null
@@ -1577,7 +1737,7 @@ spans:
   start: 1
   step: s2
   tab: vpravy
-  text: ' belongs with the small letter with the round bowl.'
+  text: ' is paired with the small shape in the pineapple row.'
 - activity: a2
   block: option_why_1
   end: 1
@@ -1596,7 +1756,7 @@ spans:
   text: І
 - activity: a2
   block: option_why_1
-  end: 39
+  end: 48
   is_key: null
   item: 3
   option_origin: null
@@ -1609,7 +1769,7 @@ spans:
   start: 1
   step: s2
   tab: vpravy
-  text: ' belongs with the dotted small letter.'
+  text: ' is paired with the small shape that has a dot.'
 - activity: a2
   block: option_why_2
   end: 1
@@ -1628,7 +1788,7 @@ spans:
   text: Я
 - activity: a2
   block: option_why_2
-  end: 70
+  end: 50
   is_key: null
   item: 3
   option_origin: null
@@ -1641,7 +1801,7 @@ spans:
   start: 1
   step: s2
   tab: vpravy
-  text: ' belongs with the small letter with a leg extending down to the left.'
+  text: ' is paired with the small shape in the apple row.'
 - activity: a2
   block: option_why_3
   end: 1
@@ -1673,7 +1833,7 @@ spans:
   start: 1
   step: s2
   tab: vpravy
-  text: ' has the same middle dip as '
+  text: ' is the capital paired with '
 - activity: a2
   block: option_why_3
   end: 30
@@ -1692,7 +1852,7 @@ spans:
   text: м
 - activity: a2
   block: option_why_3
-  end: 31
+  end: 43
   is_key: null
   item: 3
   option_origin: null
@@ -1705,10 +1865,10 @@ spans:
   start: 30
   step: s2
   tab: vpravy
-  text: .
+  text: ' on the card.'
 - activity: a3
   block: instruction
-  end: 248
+  end: 189
   is_key: null
   item: null
   option_origin: null
@@ -1721,12 +1881,11 @@ spans:
   start: 0
   step: s3
   tab: vpravy
-  text: Play the four workbook clips on the lesson page in numbered order. Match each numbered cue to its capital. If you
-    have no playback, use the four sound cards on the lesson page as a worked preview. Read each cue and point to both shapes
-    on its card.
+  text: Replay the alphabet clips in this order, starting with carrot, then apple, pineapple and toy. Match each cue to a
+    letter. For unscored practice without playback, use the written cues alone.
 - activity: a3
   block: pair_why_0
-  end: 1
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -1739,10 +1898,10 @@ spans:
   start: 0
   step: s3
   tab: vpravy
-  text: М
+  text: М м
 - activity: a3
   block: pair_why_0
-  end: 6
+  end: 61
   is_key: null
   item: null
   option_origin: null
@@ -1752,45 +1911,13 @@ spans:
   role: instruction
   source: writer_prose
   span: 1
-  start: 1
+  start: 3
   step: s3
   tab: vpravy
-  text: ' and '
-- activity: a3
-  block: pair_why_0
-  end: 7
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 2
-  start: 6
-  step: s3
-  tab: vpravy
-  text: м
-- activity: a3
-  block: pair_why_0
-  end: 54
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 3
-  start: 7
-  step: s3
-  tab: vpravy
-  text: ' go with the opening hum made with closed lips.'
+  text: ' represents the hum you hear as the carrot example begins.'
 - activity: a3
   block: pair_why_1
-  end: 1
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -1803,10 +1930,10 @@ spans:
   start: 0
   step: s3
   tab: vpravy
-  text: Я
+  text: Я я
 - activity: a3
   block: pair_why_1
-  end: 6
+  end: 61
   is_key: null
   item: null
   option_origin: null
@@ -1816,45 +1943,13 @@ spans:
   role: instruction
   source: writer_prose
   span: 1
-  start: 1
+  start: 3
   step: s3
   tab: vpravy
-  text: ' and '
-- activity: a3
-  block: pair_why_1
-  end: 7
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 2
-  start: 6
-  step: s3
-  tab: vpravy
-  text: я
-- activity: a3
-  block: pair_why_1
-  end: 93
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 3
-  start: 7
-  step: s3
-  tab: vpravy
-  text: ' go with the brief y sound and the open vowel heard together at the start of the word.'
+  text: ' represents both sounds at the start of the apple example.'
 - activity: a3
   block: pair_why_2
-  end: 1
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -1867,10 +1962,10 @@ spans:
   start: 0
   step: s3
   tab: vpravy
-  text: А
+  text: А а
 - activity: a3
   block: pair_why_2
-  end: 6
+  end: 79
   is_key: null
   item: null
   option_origin: null
@@ -1880,45 +1975,13 @@ spans:
   role: instruction
   source: writer_prose
   span: 1
-  start: 1
+  start: 3
   step: s3
   tab: vpravy
-  text: ' and '
-- activity: a3
-  block: pair_why_2
-  end: 7
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 2
-  start: 6
-  step: s3
-  tab: vpravy
-  text: а
-- activity: a3
-  block: pair_why_2
-  end: 38
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 3
-  start: 7
-  step: s3
-  tab: vpravy
-  text: ' go with the single open vowel.'
+  text: ' represents the open vowel you hear on its own before the pineapple example.'
 - activity: a3
   block: pair_why_3
-  end: 1
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -1931,10 +1994,10 @@ spans:
   start: 0
   step: s3
   tab: vpravy
-  text: І
+  text: І і
 - activity: a3
   block: pair_why_3
-  end: 6
+  end: 68
   is_key: null
   item: null
   option_origin: null
@@ -1944,45 +2007,13 @@ spans:
   role: instruction
   source: writer_prose
   span: 1
-  start: 1
+  start: 3
   step: s3
   tab: vpravy
-  text: ' and '
-- activity: a3
-  block: pair_why_3
-  end: 7
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 2
-  start: 6
-  step: s3
-  tab: vpravy
-  text: і
-- activity: a3
-  block: pair_why_3
-  end: 73
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 3
-  start: 7
-  step: s3
-  tab: vpravy
-  text: ' go with the single vowel made with the front of your tongue high.'
+  text: ' represents the vowel you hear on its own before the toy example.'
 - activity: a4
   block: instruction
-  end: 122
+  end: 139
   is_key: null
   item: null
   option_origin: null
@@ -1995,11 +2026,11 @@ spans:
   start: 0
   step: s3
   tab: vpravy
-  text: Replay workbook clips 3, 4 and 2. If you have no playback, compare the sound descriptions on the first three letter
-    cards.
+  text: Replay the pineapple, toy and apple clips. Compare the sound cue for each letter. Without playback, use the English
+    sound cues on the card.
 - activity: a4
   block: prompt
-  end: 106
+  end: 90
   is_key: null
   item: 0
   option_origin: null
@@ -2012,7 +2043,7 @@ spans:
   start: 0
   step: s3
   tab: vpravy
-  text: At the start of a word, which of these letters stands for a different number of sounds from the other two?
+  text: Which letter stands for a different number of sounds at the beginning of its example word?
 - activity: a4
   block: opt_0
   end: 1
@@ -2063,7 +2094,23 @@ spans:
   text: Я
 - activity: a4
   block: explanation
-  end: 138
+  end: 1
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s3
+  tab: vpravy
+  text: А
+- activity: a4
+  block: explanation
+  end: 6
   is_key: null
   item: 0
   option_origin: null
@@ -2072,12 +2119,75 @@ spans:
   ref: null
   role: instruction
   source: writer_prose
-  span: 0
-  start: 0
+  span: 1
+  start: 1
   step: s3
   tab: vpravy
-  text: Two of the letters stand for one vowel sound each. The other stands for a brief y sound followed by the open vowel
-    at the start of a word.
+  text: ' and '
+- activity: a4
+  block: explanation
+  end: 7
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 2
+  start: 6
+  step: s3
+  tab: vpravy
+  text: І
+- activity: a4
+  block: explanation
+  end: 74
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 3
+  start: 7
+  step: s3
+  tab: vpravy
+  text: ' each stand for one sound here. At the start of the apple example, '
+- activity: a4
+  block: explanation
+  end: 75
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 4
+  start: 74
+  step: s3
+  tab: vpravy
+  text: Я
+- activity: a4
+  block: explanation
+  end: 130
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 5
+  start: 75
+  step: s3
+  tab: vpravy
+  text: ' stands for a short y sound followed by the open vowel.'
 - activity: a4
   block: option_why_0
   end: 1
@@ -2096,7 +2206,7 @@ spans:
   text: А
 - activity: a4
   block: option_why_0
-  end: 69
+  end: 79
   is_key: null
   item: 0
   option_origin: null
@@ -2109,39 +2219,7 @@ spans:
   start: 1
   step: s3
   tab: vpravy
-  text: ' stands for one open vowel sound, so it has the same sound count as '
-- activity: a4
-  block: option_why_0
-  end: 70
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 2
-  start: 69
-  step: s3
-  tab: vpravy
-  text: І
-- activity: a4
-  block: option_why_0
-  end: 71
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 3
-  start: 70
-  step: s3
-  tab: vpravy
-  text: .
+  text: ' stands for one open vowel, so it has the same sound count as the toy initial.'
 - activity: a4
   block: option_why_1
   end: 1
@@ -2160,7 +2238,7 @@ spans:
   text: І
 - activity: a4
   block: option_why_1
-  end: 64
+  end: 80
   is_key: null
   item: 0
   option_origin: null
@@ -2173,39 +2251,7 @@ spans:
   start: 1
   step: s3
   tab: vpravy
-  text: ' stands for one vowel sound, so it has the same sound count as '
-- activity: a4
-  block: option_why_1
-  end: 65
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: phonetics
-  source: writer_prose
-  span: 2
-  start: 64
-  step: s3
-  tab: vpravy
-  text: А
-- activity: a4
-  block: option_why_1
-  end: 66
-  is_key: null
-  item: 0
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 3
-  start: 65
-  step: s3
-  tab: vpravy
-  text: .
+  text: ' stands for one vowel, so it has the same sound count as the pineapple initial.'
 - activity: a4
   block: option_why_2
   end: 1
@@ -2224,7 +2270,7 @@ spans:
   text: Я
 - activity: a4
   block: option_why_2
-  end: 82
+  end: 67
   is_key: null
   item: 0
   option_origin: null
@@ -2237,7 +2283,7 @@ spans:
   start: 1
   step: s3
   tab: vpravy
-  text: ' stands for two sounds together here, a brief y sound followed by the open vowel.'
+  text: ' stands for two sounds together at the start of the apple example.'
 - activity: null
   block: core_W-074
   end: 7

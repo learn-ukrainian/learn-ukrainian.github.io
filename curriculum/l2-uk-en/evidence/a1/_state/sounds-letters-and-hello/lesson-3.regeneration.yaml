@@ -1,0 +1,15 @@
+attempts: []
+last_success:
+  at: '2026-12-06T13:57:09.845032Z'
+  inputs:
+    card_sha256: 56da4994f20dc797528031513047b8fa4f71b84021f98e7d74ae0ceabd62f93a
+    draft_sha256: 63668e8e1b5858d353b90f124340f23950fd032abe08e517c427bce65008656c
+    pack_lock: 4b6e9d1a90ca5f0801c4c3626f828cc060a9da5ac9f89239a0265ccc41c11439
+    plan_sha256: 052f7cc2978538ec08d63f16ab22051c70566b5d9e8ce8b97e6eb2754ee1312d
+    prompt_sha256: 8c0cbb707b7f687d96d21df95b1b2a96b05b42945670c1a6036ece8509504492
+    words_lock: d2da12f72cdf3dc1136c497789cd4ee7034cb968415dbaa25a0a710323a21e7a
+  through_check: 12
+n: 3
+regenerations: 0
+slug: sounds-letters-and-hello
+terminal_layer: null

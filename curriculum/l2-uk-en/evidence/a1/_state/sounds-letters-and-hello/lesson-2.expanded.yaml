@@ -10,15 +10,15 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: Ukrainian has six vowel sounds. You hear and say a sound, and you see a letter on the page. Listen for one vowel at
-    a time in the six models below.
+  text: Ukrainian has six vowel sounds. A sound is what you hear and say. A letter is what you see and write. Match five of
+    the vowel sounds to their letters and listen for the sixth by ear.
 - activity: null
   block: video_lead_1
   item: null
   role: narration
   step: s1
   tab: urok
-  text: 'Replay the vowel on its own at the start. Say it once and point to '
+  text: 'Replay the opening vowel and point to '
 - activity: null
   block: video_lead_1
   item: null
@@ -39,7 +39,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: 'Replay the vowel on its own at the start. Say it once and point to '
+  text: 'Replay the opening vowel and point to '
 - activity: null
   block: video_lead_2
   item: null
@@ -60,7 +60,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: 'Listen to the sound on its own at the start and find '
+  text: 'Listen to the isolated sound for '
 - activity: null
   block: video_lead_3
   item: null
@@ -74,14 +74,14 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' in the table. Then listen to the opening vowel of the example word.'
+  text: ' at the start of the clip.'
 - activity: null
   block: 4
   item: null
   role: narration
   step: s1
   tab: urok
-  text: 'The example begins with a vowel on a weaker beat. On weaker beats, the vowels written '
+  text: 'The example word in that clip begins with an unstressed vowel. The sounds for '
 - activity: null
   block: 4
   item: null
@@ -109,7 +109,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' can sound closer to each other. Use the vowel on its own as your clear model for '
+  text: ' can sound closer together on a beat you say less strongly. Go back to the isolated sound for a clear model of '
 - activity: null
   block: 4
   item: null
@@ -130,8 +130,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: 'Replay the example word and tap once for each beat. Say the vowel you hear on the second, stronger beat and point
-    to '
+  text: 'Replay the example word and tap once for each beat. Point to '
 - activity: null
   block: video_lead_5
   item: null
@@ -145,14 +144,14 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: .
+  text: ' as you hear the vowel on the second, stronger beat.'
 - activity: null
   block: video_lead_6
   item: null
   role: narration
   step: s1
   tab: urok
-  text: 'Listen to the vowel on its own at the start. Round your lips as you say it and point to '
+  text: 'Listen to the isolated sound for '
 - activity: null
   block: video_lead_6
   item: null
@@ -166,21 +165,22 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: .
+  text: ' at the start of the clip.'
 - activity: null
   block: video_lead_7
   item: null
   role: narration
   step: s1
   tab: urok
-  text: Listen to the sixth vowel on its own at the start. Try echoing it once.
+  text: Listen to the isolated vowel at the start. This is the sixth vowel sound, the one that opens the country name Ukraine
+    in Ukrainian. Hear it here. Its letter comes in module 3.
 - activity: null
   block: video_lead_8
   item: null
   role: narration
   step: s1
   tab: urok
-  text: 'Listen to the very start of the example word. Match that opening sound to '
+  text: 'Look at the top bar and upright stroke of '
 - activity: null
   block: video_lead_8
   item: null
@@ -194,14 +194,14 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: .
+  text: . Listen for the short sound that opens the example word.
 - activity: null
   block: 9
   item: null
   role: narration
   step: s1
   tab: urok
-  text: 'Hold the vowel for '
+  text: 'Hold the sound for '
 - activity: null
   block: 9
   item: null
@@ -215,7 +215,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' for a moment and feel the air keep moving. For the opening sound written '
+  text: ' and feel the air keep moving. For '
 - activity: null
   block: 9
   item: null
@@ -229,21 +229,21 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ', your tongue briefly stops the air and then releases it.'
+  text: ', touch the tip of your tongue to the back of your upper teeth, stop the air briefly, then release it.'
 - activity: null
   block: table_10_0_0
   item: null
   role: narration
   step: s1
   tab: urok
-  text: Letter forms
+  text: Letter
 - activity: null
   block: table_10_0_1
   item: null
   role: narration
   step: s1
   tab: urok
-  text: How to make the sound
+  text: Sound cue to try without playback
 - activity: null
   block: table_10_1_0
   item: null
@@ -257,7 +257,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: Open your mouth and keep your lips relaxed.
+  text: Open your jaw wide and let the sound flow.
 - activity: null
   block: table_10_2_0
   item: null
@@ -285,7 +285,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: 'Lower the front of your tongue from its position for '
+  text: 'Keep your lips unrounded and lower the front of your tongue from the position for '
 - activity: null
   block: table_10_3_1
   item: null
@@ -299,7 +299,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' and keep your lips unrounded.'
+  text: .
 - activity: null
   block: table_10_4_0
   item: null
@@ -313,21 +313,21 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: 'Raise the front of your tongue a little higher than for '
+  text: 'Start from the position for '
 - activity: null
   block: table_10_4_1
   item: null
   role: phonetics
   step: s1
   tab: urok
-  text: Е
+  text: І
 - activity: null
   block: table_10_4_1
   item: null
   role: narration
   step: s1
   tab: urok
-  text: ' and keep your lips unrounded.'
+  text: ' and move your tongue slightly down and back.'
 - activity: null
   block: table_10_5_0
   item: null
@@ -341,7 +341,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: Round your lips and hold the vowel steady.
+  text: Round your lips and hold the vowel.
 - activity: null
   block: table_10_6_0
   item: null
@@ -355,188 +355,234 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: Touch your tongue to the back of your upper teeth and release it quickly.
+  text: Block the air with your tongue at your upper teeth, then release it without adding a vowel.
 - activity: null
-  block: table_0_0_0
+  block: video_lead_12
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Use these five short clips with the workbook questions.
+- activity: null
+  block: 0
   item: null
   role: narration
   step: s2
   tab: urok
-  text: Time
-- activity: null
-  block: table_0_0_1
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: What you are doing
-- activity: null
-  block: table_0_1_0
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: 8 a.m.
-- activity: null
-  block: table_0_1_1
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: Eating breakfast.
-- activity: null
-  block: table_0_2_0
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: 1 p.m.
-- activity: null
-  block: table_0_2_1
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: Taking a lunch break.
-- activity: null
-  block: table_0_3_0
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: 7 p.m.
-- activity: null
-  block: table_0_3_1
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: Sitting down to dinner.
-- activity: null
-  block: table_0_4_0
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: 2 a.m. after midnight
-- activity: null
-  block: table_0_4_1
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: Asleep.
+  text: Follow a daily schedule from getting up to sleeping. Play each recording and look at the whole word under it. Recognize
+    each label as a whole by matching it to its place in the schedule. Save sounding out its letters for later.
 - activity: null
   block: video_lead_1
   item: null
   role: narration
   step: s2
   tab: urok
-  text: Point to the breakfast slot as you hear this word.
+  text: Get up and have breakfast.
 - activity: null
-  block: video_lead_2
+  block: 2
   item: null
-  role: narration
+  role: gloss_ref
   step: s2
   tab: urok
-  text: Point to the lunch break as you hear this word.
+  text: '{{gloss:W-237}}'
 - activity: null
   block: video_lead_3
   item: null
   role: narration
   step: s2
   tab: urok
-  text: Point to the dinner slot as you hear this word.
+  text: Take a break in the middle of the workday.
 - activity: null
-  block: video_lead_4
+  block: 4
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-076}}'
+- activity: null
+  block: video_lead_5
   item: null
   role: narration
   step: s2
   tab: urok
-  text: Point to the slot after midnight as you hear this word.
+  text: Have dinner after work.
 - activity: null
-  block: 5
+  block: 6
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-200}}'
+- activity: null
+  block: video_lead_7
   item: null
   role: narration
   step: s2
   tab: urok
-  text: 'Imagine two classmates checking in before class. As the first classmate speaks, '
+  text: Sleep while it is dark outside.
 - activity: null
-  block: 5
+  block: 8
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-220}}'
+- activity: null
+  block: 9
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: 'You ask a peer who will go first. '
+- activity: null
+  block: 9
   item: null
   role: phonetics
   step: s2
   tab: urok
   text: я
 - activity: null
-  block: 5
+  block: 9
   item: null
   role: narration
   step: s2
   tab: urok
-  text: ' points back to the person talking and '
+  text: ' points to you, the person speaking. Put '
 - activity: null
-  block: 5
+  block: 9
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: т
+- activity: null
+  block: 9
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' and '
+- activity: null
+  block: 9
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: и
+- activity: null
+  block: 9
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' together to read '
+- activity: null
+  block: 9
   item: null
   role: quoted_term
   step: s2
   tab: urok
   text: ти
 - activity: null
-  block: 5
+  block: 9
   item: null
   role: narration
   step: s2
   tab: urok
-  text: ' points across to their partner. When the partner takes a turn, both labels switch people.'
+  text: ', the label for the peer you are speaking to. Now your peer asks you. From your peer''s point of view, '
 - activity: null
-  block: video_lead_6
+  block: 9
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: я
+- activity: null
+  block: 9
   item: null
   role: narration
   step: s2
   tab: urok
-  text: Imagine one classmate asking, “Are you ready?” Play the whole clip as the partner's reply to confirm that they are.
+  text: ' points to them and '
+- activity: null
+  block: 9
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: ти
+- activity: null
+  block: 9
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' points to you.'
+- activity: null
+  block: video_lead_10
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: A peer asks if you are ready. Play the whole recording as your reply.
+- activity: null
+  block: 11
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-096}}'
+- activity: null
+  block: 11
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: . Recognize the reply as a whole word.
 - activity: null
   block: 0
   item: null
   role: narration
   step: s3
   tab: urok
-  text: Replay the four schedule recordings and point to the matching rows. For the check-in, say each of the two printed
-    labels aloud before sorting them by role.
+  text: Choose a time for a check-in. Replay the word at that point in the schedule and say it once after the recording.
 - activity: null
   block: video_lead_1
   item: null
   role: narration
   step: s3
   tab: urok
-  text: Imagine your partner asking, “Is this your seat?” Play this reply as your own answer. Then put the reply aside and
-    sort the two printed labels.
+  text: Your peer asks if you are ready to start. Listen to the reply you could give.
+- activity: null
+  block: 2
+  item: null
+  role: narration
+  step: s3
+  tab: urok
+  text: Now take the next turn. Ask the peer to go first and sort the cards from the point of view of the person speaking.
 - activity: a1
   block: instruction
   item: null
   role: instruction
   step: s1
   tab: vpravy
-  text: Find the four capitals and their small forms on the grid. Use the sound cues in the table to find the letter whose
-    sound briefly stops the air. Point to both forms and say the four sounds. If audio is available, replay the models to
-    check your pronunciation.
+  text: Find each capital and its small form on the grid. Try the mouth movements from the worked cues. Which sound makes
+    the air stop briefly? Say all four sounds, then use the recordings to check your pronunciation if available.
 - activity: a2
   block: instruction
   item: null
   role: instruction
   step: s2
   tab: vpravy
-  text: Replay each recording and choose the matching point in the schedule. Check your choice, then replay the model as you
-    point to its row. If audio is unavailable, trace the four events in the worked schedule and leave the listening questions
-    unscored.
+  text: Play each clip and choose where its word belongs in the schedule. Check your choice, then replay the word. If playback
+    is unavailable, follow the English cues and meanings in the worked schedule and skip scoring.
 - activity: a2
   block: prompt
   item: 0
   role: item_prompt
   step: s2
   tab: vpravy
-  text: Which point in the schedule matches the word you hear?
+  text: Where does the word you hear fit in the schedule?
 - activity: a2
   block: opt_0
   item: 0
@@ -571,42 +617,42 @@ units:
   role: instruction
   step: s2
   tab: vpravy
-  text: Replay the word with your finger on the 1 p.m. lunch break.
+  text: Place this word at the work break between breakfast and dinner.
 - activity: a2
   block: option_why_0
   item: 0
   role: instruction
   step: s2
   tab: vpravy
-  text: The breakfast slot comes earlier than the part of the schedule named in this clip.
+  text: Getting up and having breakfast belong before this point in the schedule.
 - activity: a2
   block: option_why_1
   item: 0
   role: instruction
   step: s2
   tab: vpravy
-  text: The lunch break falls in the part of the schedule named in this clip.
+  text: The clip names the part of the schedule with the midday work break.
 - activity: a2
   block: option_why_2
   item: 0
   role: instruction
   step: s2
   tab: vpravy
-  text: The dinner slot comes later than the part of the schedule named in this clip.
+  text: Dinner after work comes later in the schedule.
 - activity: a2
   block: option_why_3
   item: 0
   role: instruction
   step: s2
   tab: vpravy
-  text: The slot after midnight belongs to the sleeping part of the schedule.
+  text: The sleeping slot comes after the daytime activities.
 - activity: a2
   block: prompt
   item: 1
   role: item_prompt
   step: s2
   tab: vpravy
-  text: Which point in the schedule matches the word you hear?
+  text: Where does the word you hear fit in the schedule?
 - activity: a2
   block: opt_0
   item: 1
@@ -641,42 +687,42 @@ units:
   role: instruction
   step: s2
   tab: vpravy
-  text: Replay the word with your finger on the 8 a.m. breakfast slot.
+  text: Place this word at the start of the schedule, when you get up.
 - activity: a2
   block: option_why_0
   item: 1
   role: instruction
   step: s2
   tab: vpravy
-  text: The breakfast slot matches this word for the first part of the waking day.
+  text: The clip names the part of the schedule when you get up and have breakfast.
 - activity: a2
   block: option_why_1
   item: 1
   role: instruction
   step: s2
   tab: vpravy
-  text: The lunch break comes after the early part of the day you heard.
+  text: The midday break comes after the part named in the clip.
 - activity: a2
   block: option_why_2
   item: 1
   role: instruction
   step: s2
   tab: vpravy
-  text: The dinner slot is late in the schedule, well after the part named in this clip.
+  text: Dinner comes at the other end of the workday.
 - activity: a2
   block: option_why_3
   item: 1
   role: instruction
   step: s2
   tab: vpravy
-  text: The slot after midnight comes before the breakfast part named in the clip.
+  text: Sleep comes before you get up for breakfast.
 - activity: a2
   block: prompt
   item: 2
   role: item_prompt
   step: s2
   tab: vpravy
-  text: Which point in the schedule matches the word you hear?
+  text: Where does the word you hear fit in the schedule?
 - activity: a2
   block: opt_0
   item: 2
@@ -711,42 +757,42 @@ units:
   role: instruction
   step: s2
   tab: vpravy
-  text: Replay the word with your finger on the 7 p.m. dinner slot.
+  text: Place this word at dinner after work.
 - activity: a2
   block: option_why_0
   item: 2
   role: instruction
   step: s2
   tab: vpravy
-  text: The breakfast slot belongs near the start of the waking day, several hours before this part.
+  text: Breakfast belongs at the start of the schedule.
 - activity: a2
   block: option_why_1
   item: 2
   role: instruction
   step: s2
   tab: vpravy
-  text: The lunch break is the midday slot, before the part you heard.
+  text: The work break comes before the part named in the clip.
 - activity: a2
   block: option_why_2
   item: 2
   role: instruction
   step: s2
   tab: vpravy
-  text: The dinner slot falls in the late part of the waking day named in this clip.
+  text: The clip names the part of the schedule with dinner after work.
 - activity: a2
   block: option_why_3
   item: 2
   role: instruction
   step: s2
   tab: vpravy
-  text: The slot after midnight is for sleep, after the dinner part named in the clip.
+  text: The sleeping slot comes after dinner in this schedule.
 - activity: a2
   block: prompt
   item: 3
   role: item_prompt
   step: s2
   tab: vpravy
-  text: Which point in the schedule matches the word you hear?
+  text: Where does the word you hear fit in the schedule?
 - activity: a2
   block: opt_0
   item: 3
@@ -781,43 +827,43 @@ units:
   role: instruction
   step: s2
   tab: vpravy
-  text: Replay the word with your finger on the 2 a.m. slot after midnight.
+  text: Place this word at the end of the schedule, when you are asleep.
 - activity: a2
   block: option_why_0
   item: 3
   role: instruction
   step: s2
   tab: vpravy
-  text: The breakfast slot starts the waking part of this schedule, after the hours named in the clip.
+  text: Getting up marks the start of the next day's schedule.
 - activity: a2
   block: option_why_1
   item: 3
   role: instruction
   step: s2
   tab: vpravy
-  text: The lunch break belongs to the middle of the waking day.
+  text: The midday break comes well before the part named in the clip.
 - activity: a2
   block: option_why_2
   item: 3
   role: instruction
   step: s2
   tab: vpravy
-  text: The dinner slot comes before the overnight hours you heard.
+  text: Dinner after work is the slot before sleep in this schedule.
 - activity: a2
   block: option_why_3
   item: 3
   role: instruction
   step: s2
   tab: vpravy
-  text: The slot after midnight fits the sleeping hours named in this clip.
+  text: The clip names the part of the schedule when you are asleep.
 - activity: a3
   block: instruction
   item: null
   role: instruction
   step: s3
   tab: vpravy
-  text: Imagine you ask your classmate if they are ready to start. Sort the two labels from your point of view. Now imagine
-    your classmate asks you the same question. Point to the person each label picks out on this turn.
+  text: At the check-in, you ask a peer to go first. Put each label under the person it points to while you speak. Then let
+    your peer ask you to go first and sort from their point of view.
 - activity: a3
   block: group_0_0
   item: null
@@ -831,7 +877,7 @@ units:
   role: instruction
   step: s3
   tab: vpravy
-  text: Each time the speaker changes, this label follows the person taking the turn.
+  text: The person who has the turn uses this label for themself.
 - activity: a3
   block: group_1_0
   item: null
@@ -845,23 +891,23 @@ units:
   role: instruction
   step: s3
   tab: vpravy
-  text: This label points to the classmate the speaker is talking to on that turn.
+  text: The speaker uses this label for the peer they are talking to.
 - activity: a4
   block: instruction
   item: null
   role: instruction
   step: s1
   tab: vpravy
-  text: Play the clip and choose the letter for the sound named in the prompt. After you check, replay the same part and point
-    to both letter forms in the feedback. If audio is unavailable, use the matching letter forms and sound cues in the worked
-    table and leave the quiz unscored.
+  text: Play each clip and choose the letter for the part of the clip described in the question. After checking, replay the
+    clip and point to both shapes of the matching letter. If playback is unavailable, make each sound using the worked print
+    cues and match it to both shapes without scoring.
 - activity: a4
   block: prompt
   item: 0
   role: item_prompt
   step: s1
   tab: vpravy
-  text: Which letter matches the vowel you hear on its own?
+  text: Which letter goes with the vowel you hear on its own?
 - activity: a4
   block: opt_0
   item: 0
@@ -897,6 +943,13 @@ units:
   step: s1
   tab: vpravy
   text: І
+- activity: a4
+  block: explanation
+  item: 0
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: 'Replay the isolated vowel and point to '
 - activity: a4
   block: explanation
   item: 0
@@ -910,20 +963,6 @@ units:
   role: instruction
   step: s1
   tab: vpravy
-  text: ' match the steady vowel in this clip. Replay it and notice the more open mouth position compared with '
-- activity: a4
-  block: explanation
-  item: 0
-  role: phonetics
-  step: s1
-  tab: vpravy
-  text: І
-- activity: a4
-  block: explanation
-  item: 0
-  role: instruction
-  step: s1
-  tab: vpravy
   text: .
 - activity: a4
   block: option_why_0
@@ -931,91 +970,42 @@ units:
   role: instruction
   step: s1
   tab: vpravy
-  text: 'This is the clear vowel you make with your tongue lower than for '
-- activity: a4
-  block: option_why_0
-  item: 0
-  role: phonetics
-  step: s1
-  tab: vpravy
-  text: І
-- activity: a4
-  block: option_why_0
-  item: 0
-  role: instruction
-  step: s1
-  tab: vpravy
-  text: .
+  text: The clip models the vowel you make with unrounded lips and the front of the tongue lowered from its high position.
 - activity: a4
   block: option_why_1
   item: 0
   role: instruction
   step: s1
   tab: vpravy
-  text: 'For '
-- activity: a4
-  block: option_why_1
-  item: 0
-  role: phonetics
-  step: s1
-  tab: vpravy
-  text: И
-- activity: a4
-  block: option_why_1
-  item: 0
-  role: instruction
-  step: s1
-  tab: vpravy
-  text: ', the tongue sits a little higher than it does for the vowel in this clip.'
-- activity: a4
-  block: option_why_2
-  item: 0
-  role: phonetics
-  step: s1
-  tab: vpravy
-  text: О
+  text: This choice calls for a higher tongue position than the isolated vowel you hear.
 - activity: a4
   block: option_why_2
   item: 0
   role: instruction
   step: s1
   tab: vpravy
-  text: ' goes with a rounded vowel, and this vowel uses unrounded lips.'
-- activity: a4
-  block: option_why_3
-  item: 0
-  role: phonetics
-  step: s1
-  tab: vpravy
-  text: Т
+  text: This choice calls for rounded lips, while the vowel in the clip uses unrounded lips.
 - activity: a4
   block: option_why_3
   item: 0
   role: instruction
   step: s1
   tab: vpravy
-  text: ' goes with a brief stop of the air, while this clip gives a steady vowel.'
-- activity: a4
-  block: option_why_4
-  item: 0
-  role: phonetics
-  step: s1
-  tab: vpravy
-  text: І
+  text: This choice calls for a brief stop of the air, while the clip gives a vowel.
 - activity: a4
   block: option_why_4
   item: 0
   role: instruction
   step: s1
   tab: vpravy
-  text: ' goes with a higher tongue position than the one for the vowel you heard.'
+  text: This choice calls for raising the front of the tongue higher than it is for the vowel in the clip.
 - activity: a4
   block: prompt
   item: 1
   role: item_prompt
   step: s1
   tab: vpravy
-  text: Tap the beats in the word. Which letter matches the vowel on beat two?
+  text: Tap the beats of the word. Which letter matches the vowel on beat two?
 - activity: a4
   block: opt_0
   item: 1
@@ -1051,6 +1041,13 @@ units:
   step: s1
   tab: vpravy
   text: І
+- activity: a4
+  block: explanation
+  item: 1
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: 'Replay the word, tap its beats and point to '
 - activity: a4
   block: explanation
   item: 1
@@ -1064,105 +1061,50 @@ units:
   role: instruction
   step: s1
   tab: vpravy
-  text: ' match the vowel on the stronger second beat. Replay the word and tap that beat again.'
-- activity: a4
-  block: option_why_0
-  item: 1
-  role: phonetics
-  step: s1
-  tab: vpravy
-  text: Е
+  text: ' on the second beat.'
 - activity: a4
   block: option_why_0
   item: 1
   role: instruction
   step: s1
   tab: vpravy
-  text: ' goes with a more open vowel than the one you hear on beat two.'
+  text: This choice would put the front of the tongue lower than it is for the strong vowel on beat two.
 - activity: a4
   block: option_why_1
   item: 1
   role: instruction
   step: s1
   tab: vpravy
-  text: 'The vowel on the stronger second beat sits between the more open sound for '
-- activity: a4
-  block: option_why_1
-  item: 1
-  role: phonetics
-  step: s1
-  tab: vpravy
-  text: Е
-- activity: a4
-  block: option_why_1
-  item: 1
-  role: instruction
-  step: s1
-  tab: vpravy
-  text: ' and the higher sound for '
-- activity: a4
-  block: option_why_1
-  item: 1
-  role: phonetics
-  step: s1
-  tab: vpravy
-  text: І
-- activity: a4
-  block: option_why_1
-  item: 1
-  role: instruction
-  step: s1
-  tab: vpravy
-  text: .
-- activity: a4
-  block: option_why_2
-  item: 1
-  role: phonetics
-  step: s1
-  tab: vpravy
-  text: О
+  text: The second beat carries the vowel you make with the tongue slightly lower and farther back than for the high front
+    vowel.
 - activity: a4
   block: option_why_2
   item: 1
   role: instruction
   step: s1
   tab: vpravy
-  text: ' goes with a rounded vowel, while the vowel on beat two uses unrounded lips.'
-- activity: a4
-  block: option_why_3
-  item: 1
-  role: phonetics
-  step: s1
-  tab: vpravy
-  text: Т
+  text: This choice calls for rounded lips, while the vowel on beat two uses unrounded lips.
 - activity: a4
   block: option_why_3
   item: 1
   role: instruction
   step: s1
   tab: vpravy
-  text: ' matches a brief closure, while beat two asks for the vowel.'
-- activity: a4
-  block: option_why_4
-  item: 1
-  role: phonetics
-  step: s1
-  tab: vpravy
-  text: І
+  text: The sound to match is the vowel on beat two, which you can hold without stopping the air.
 - activity: a4
   block: option_why_4
   item: 1
   role: instruction
   step: s1
   tab: vpravy
-  text: ' goes with a higher tongue position than the vowel on beat two.'
+  text: This choice would place the tongue higher and farther forward than it is for the vowel on beat two.
 - activity: a4
   block: prompt
   item: 2
   role: item_prompt
   step: s1
   tab: vpravy
-  text: Which letter matches the vowel you hear on its own?
+  text: Which letter goes with the isolated vowel in this clip?
 - activity: a4
   block: opt_0
   item: 2
@@ -1201,6 +1143,13 @@ units:
 - activity: a4
   block: explanation
   item: 2
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: 'Replay the isolated vowel and point to '
+- activity: a4
+  block: explanation
+  item: 2
   role: phonetics
   step: s1
   tab: vpravy
@@ -1211,70 +1160,42 @@ units:
   role: instruction
   step: s1
   tab: vpravy
-  text: ' match the vowel in this clip. Replay it and round your lips as you echo the sound.'
-- activity: a4
-  block: option_why_0
-  item: 2
-  role: phonetics
-  step: s1
-  tab: vpravy
-  text: Е
+  text: .
 - activity: a4
   block: option_why_0
   item: 2
   role: instruction
   step: s1
   tab: vpravy
-  text: ' goes with an unrounded vowel, while the vowel in this clip is rounded.'
-- activity: a4
-  block: option_why_1
-  item: 2
-  role: phonetics
-  step: s1
-  tab: vpravy
-  text: И
+  text: This choice calls for unrounded lips, while the vowel in the clip is rounded.
 - activity: a4
   block: option_why_1
   item: 2
   role: instruction
   step: s1
   tab: vpravy
-  text: ' goes with unrounded lips, while the vowel here uses rounded lips.'
+  text: This choice calls for a higher tongue position and unrounded lips.
 - activity: a4
   block: option_why_2
   item: 2
   role: instruction
   step: s1
   tab: vpravy
-  text: The vowel in this clip matches the sound you practised with rounded lips.
-- activity: a4
-  block: option_why_3
-  item: 2
-  role: phonetics
-  step: s1
-  tab: vpravy
-  text: Т
+  text: The isolated vowel in the clip matches the cue with rounded lips.
 - activity: a4
   block: option_why_3
   item: 2
   role: instruction
   step: s1
   tab: vpravy
-  text: ' goes with a brief stop of the air, while the air keeps moving for this vowel.'
-- activity: a4
-  block: option_why_4
-  item: 2
-  role: phonetics
-  step: s1
-  tab: vpravy
-  text: І
+  text: The clip holds a vowel, while this choice calls for a brief blockage of air.
 - activity: a4
   block: option_why_4
   item: 2
   role: instruction
   step: s1
   tab: vpravy
-  text: ' goes with high tongue placement and unrounded lips, while the vowel here uses rounded lips.'
+  text: This choice calls for a high tongue position at the front of the mouth and unrounded lips.
 - activity: a4
   block: prompt
   item: 3
@@ -1320,6 +1241,13 @@ units:
 - activity: a4
   block: explanation
   item: 3
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: 'Replay the start of the word and point to '
+- activity: a4
+  block: explanation
+  item: 3
   role: phonetics
   step: s1
   tab: vpravy
@@ -1330,77 +1258,49 @@ units:
   role: instruction
   step: s1
   tab: vpravy
-  text: ' match the brief stop and release at the start of the word. Replay the opening before the first vowel.'
-- activity: a4
-  block: option_why_0
-  item: 3
-  role: phonetics
-  step: s1
-  tab: vpravy
-  text: Е
+  text: .
 - activity: a4
   block: option_why_0
   item: 3
   role: instruction
   step: s1
   tab: vpravy
-  text: ' goes with a vowel, while the first sound in the word stops and releases the air.'
-- activity: a4
-  block: option_why_1
-  item: 3
-  role: phonetics
-  step: s1
-  tab: vpravy
-  text: И
+  text: This choice would give a vowel with unrounded lips, while the word begins with a brief stop of the air.
 - activity: a4
   block: option_why_1
   item: 3
   role: instruction
   step: s1
   tab: vpravy
-  text: ' goes with a vowel you can hold, while the opening sound is a brief release.'
-- activity: a4
-  block: option_why_2
-  item: 3
-  role: phonetics
-  step: s1
-  tab: vpravy
-  text: О
+  text: This choice would give a vowel you could hold, while the first sound is a short release.
 - activity: a4
   block: option_why_2
   item: 3
   role: instruction
   step: s1
   tab: vpravy
-  text: ' goes with a rounded vowel, while the opening sound begins with a tongue closure.'
+  text: Rounding your lips would give a vowel, while the word starts with the tongue blocking the air.
 - activity: a4
   block: option_why_3
   item: 3
   role: instruction
   step: s1
   tab: vpravy
-  text: The brief release at the start matches the sound you make by touching your tongue to your upper teeth.
-- activity: a4
-  block: option_why_4
-  item: 3
-  role: phonetics
-  step: s1
-  tab: vpravy
-  text: І
+  text: The opening sound comes from a brief blockage at the upper teeth followed by a release.
 - activity: a4
   block: option_why_4
   item: 3
   role: instruction
   step: s1
   tab: vpravy
-  text: ' goes with a steady vowel, while the word begins with a short break in the airflow.'
+  text: This choice would give a high vowel, while the opening sound begins with a closure.
 - activity: a4
   block: prompt
   item: 4
   role: item_prompt
   step: s1
   tab: vpravy
-  text: Which letter matches the vowel you hear on its own?
+  text: Which letter goes with the vowel you hear on its own?
 - activity: a4
   block: opt_0
   item: 4
@@ -1439,6 +1339,13 @@ units:
 - activity: a4
   block: explanation
   item: 4
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: 'Replay the isolated vowel and point to '
+- activity: a4
+  block: explanation
+  item: 4
   role: phonetics
   step: s1
   tab: vpravy
@@ -1449,70 +1356,42 @@ units:
   role: instruction
   step: s1
   tab: vpravy
-  text: ' match the vowel in this clip. Replay it and raise the front of your tongue as you echo the sound.'
-- activity: a4
-  block: option_why_0
-  item: 4
-  role: phonetics
-  step: s1
-  tab: vpravy
-  text: Е
+  text: .
 - activity: a4
   block: option_why_0
   item: 4
   role: instruction
   step: s1
   tab: vpravy
-  text: ' goes with a more open vowel than the one in this clip.'
-- activity: a4
-  block: option_why_1
-  item: 4
-  role: phonetics
-  step: s1
-  tab: vpravy
-  text: И
+  text: This choice would lower the front of the tongue more than you need for this vowel.
 - activity: a4
   block: option_why_1
   item: 4
   role: instruction
   step: s1
   tab: vpravy
-  text: ' goes with a slightly lower tongue position than the one for the vowel here.'
-- activity: a4
-  block: option_why_2
-  item: 4
-  role: phonetics
-  step: s1
-  tab: vpravy
-  text: О
+  text: This choice would take the tongue slightly down and back from the vowel in the clip.
 - activity: a4
   block: option_why_2
   item: 4
   role: instruction
   step: s1
   tab: vpravy
-  text: ' goes with a rounded vowel, while this vowel uses unrounded lips.'
-- activity: a4
-  block: option_why_3
-  item: 4
-  role: phonetics
-  step: s1
-  tab: vpravy
-  text: Т
+  text: This choice calls for rounded lips, while the vowel in the clip uses unrounded lips.
 - activity: a4
   block: option_why_3
   item: 4
   role: instruction
   step: s1
   tab: vpravy
-  text: ' goes with a brief closure, while the clip gives a vowel you can hold.'
+  text: This choice calls for a brief stop of the air, while the clip gives a steady vowel.
 - activity: a4
   block: option_why_4
   item: 4
   role: instruction
   step: s1
   tab: vpravy
-  text: The vowel in this clip matches the sound you practised with the front of your tongue held high.
+  text: The clip gives the vowel you make with the front of the tongue held high and the lips unrounded.
 - activity: null
   block: core_W-002
   item: null

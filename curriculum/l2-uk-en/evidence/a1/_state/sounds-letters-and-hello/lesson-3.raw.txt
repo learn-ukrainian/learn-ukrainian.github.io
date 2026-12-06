@@ -1,0 +1,221 @@
+```yaml
+draft_schema: 1
+lesson:
+  module: a1/sounds-letters-and-hello
+  n: 3
+inputs:
+  plan_sha256: "052f7cc2978538ec08d63f16ab22051c70566b5d9e8ce8b97e6eb2754ee1312d"
+  pack_lock: "4b6e9d1a90ca5f0801c4c3626f828cc060a9da5ac9f89239a0265ccc41c11439"
+  words_lock: "d2da12f72cdf3dc1136c497789cd4ee7034cb968415dbaa25a0a710323a21e7a"
+  lesson_lock_entry_sha256: "d51515669ce42d9d5b4c0ece54a0acccf99c3affab4ae7b58dd841b6720588c6"
+  learner_state_sha256: "d8e0eb259aef5e7d602c77d43538535628d3d57355085d2717f0df6f73f37c08"
+  style_card_sha256: "56da4994f20dc797528031513047b8fa4f71b84021f98e7d74ae0ceabd62f93a"
+status: ok
+steps:
+  - id: s1
+    blocks:
+      - kind: prose
+        explains: [T-101, T-102, V-129, V-130, V-131, V-132]
+        text: A sound is what you hear. A letter represents a sound in writing. Each clip gives a letter name, then an example word. Listen for the first sound of that word and look at the capital and small forms in the grid.
+      - kind: video
+        ref: V-129
+        lead_in: "Look at the pair {{uk:Н н}}. Play the clip and repeat the example word’s first sound."
+      - kind: video
+        ref: V-130
+        lead_in: "Listen for the start of the example word and point to the pair {{uk:В в}}."
+      - kind: video
+        ref: V-131
+        lead_in: "Listen for the start of the example word and point to the pair {{uk:П п}}."
+      - kind: video
+        ref: V-132
+        lead_in: "Listen for the start of the example word and point to the pair {{uk:Р р}}."
+      - kind: prose
+        explains: [V-105, V-129, V-130, V-131, V-132]
+        text: "{{uk:Привіт}} starts with the capital form in the third pair. Find the small forms from the second and fourth pairs in the word. Return to the first example for the opening sound that goes with {{uk:Н н}}."
+      - kind: video
+        ref: V-105
+        lead_in: Play the greeting and follow the letters with your finger. Read the whole greeting aloud.
+      - kind: activity
+        ref: a1
+      - kind: video
+        ref: V-141
+        lead_in: Play each short clip to hear the example word on its own.
+      - kind: video
+        ref: V-142
+      - kind: video
+        ref: V-143
+      - kind: video
+        ref: V-144
+      - kind: activity
+        ref: a4
+      - kind: video
+        ref: V-103
+        lead_in: Watch the whole greeting video for extra listening. Repeat the greeting when you recognise it.
+  - id: s2
+    blocks:
+      - kind: prose
+        explains: [T-106, X-101, V-105]
+        text: "{{uk:Привіт}} is a greeting you can use when a familiar peer arrives. Listen for a polite opening for a new acquaintance and a farewell for a peer who is leaving."
+      - kind: video
+        ref: V-111
+        lead_in: A new acquaintance walks up to you. Listen to the greeting and echo it as a whole.
+      - kind: prose
+        explains: [V-111]
+        text: This is a polite way to say hello. You can also use it with a peer you already know.
+      - kind: video
+        ref: V-112
+        lead_in: One familiar peer is heading home. Listen and echo the whole farewell.
+      - kind: prose
+        explains: [V-112]
+        text: That farewell is “bye” to one familiar person.
+      - kind: video
+        ref: V-113
+        lead_in: Listen to another way to end the same exchange.
+      - kind: prose
+        explains: [V-113]
+        text: This is a friendly “bye-bye.” Listen for it when people part.
+      - kind: video
+        ref: V-135
+        lead_in: Play the whole reply once, then echo it as one word.
+      - kind: prose
+        explains: [V-135, V-110]
+        text: "{{gloss:W-062}} is the reply you just heard. A peer offers you a seat, but you want to stay standing. Say {{uk:ні}}. Now picture wanting that same seat."
+      - kind: video
+        ref: V-110
+        lead_in: Listen to the reply that accepts the seat and echo it.
+      - kind: video
+        ref: V-134
+        lead_in: A peer asks, “How are you?” Pause, play the reply, then echo it.
+      - kind: prose
+        explains: [V-134]
+        text: In this exchange, the reply means “fine.” If you are working without audio, review the meaning in that scene and come back to the clip to practise saying the reply.
+      - kind: activity
+        ref: a2
+  - id: s3
+    blocks:
+      - kind: prose
+        explains: [X-101, V-105, V-111, V-112, V-113, V-134, V-110, V-135]
+        text: Use the two words in {{uk:я, ти}} to label your part and your partner’s part, in that order. Take turns starting the meeting, replying to a check-in or a seat offer, and saying goodbye. Switch parts and change whether you take the seat.
+      - kind: activity
+        ref: a3
+      - kind: activity
+        ref: a5
+consolidation:
+  activities: []
+activities:
+  - id: a1
+    instruction: Play the four alphabet examples above. Match the first sound of each example word to its pair in the grid. If you have no audio, review each worked match by looking at the pair beside its clip and then in the grid. Then point to the three new letters in the printed greeting above and read the whole word.
+    letters:
+      - {upper: Н, lower: н}
+      - {upper: В, lower: в}
+      - {upper: П, lower: п}
+      - {upper: Р, lower: р}
+  - id: a2
+    instruction: Play the choices and pick the clip for each meeting. If you have no audio, use the worked scenes above as an unscored preview. Review the polite opening, the opening for a familiar peer and “bye” to one familiar person.
+    items:
+      - kind: listening
+        options_from: clips
+        question: You are meeting a new acquaintance. Which clip gives a polite opening?
+        explanation: The opening greets the person as you meet.
+        option_why:
+          - This greeting works when you meet a new acquaintance.
+          - This is “bye” to one familiar person as you part.
+          - This reply accepts something the other person has offered.
+      - kind: listening
+        options_from: clips
+        question: You are leaving after talking with one familiar peer. Which clip closes the meeting?
+        explanation: Use the informal “bye” when you part from one familiar person.
+        option_why:
+          - This greeting opens a meeting with a familiar peer.
+          - This polite greeting opens a meeting.
+          - This is “bye” to one familiar person as you part.
+      - kind: listening
+        options_from: clips
+        question: A familiar peer arrives at your table. Which clip greets them?
+        explanation: A familiar greeting fits when your peer arrives.
+        option_why:
+          - This is the greeting you can use as your peer arrives.
+          - This is “bye” to one familiar person as you part.
+          - This reply accepts an offer, such as a seat at the table.
+  - id: a3
+    instruction: Arrange the tiles to make the greeting you use with a familiar peer. Check your answer to see the model for copying.
+    items:
+      - letters: [в, т, р, П, і, и]
+        answer: Привіт
+        explanation: "The model is {{uk:Привіт}}. Keep it in view as you copy it onto a study card. Check the capital and compare the small letters one by one. Then say the greeting to a peer of your choice."
+  - id: a4
+    instruction: Play the short example in each question and choose the capital that matches its first sound. If you have no audio, review the four worked matches from the lesson. For each clip in order, use its capital as the heading and find the small form below it in the letter grid.
+    items:
+      - kind: listening
+        options_from: letters
+        question: Which heading matches the first sound of the example word?
+        explanation: "{{uk:Н н}} are the two forms for the opening sound you heard. Replay the excerpt and listen for the start."
+        option_why:
+          - This capital matches the first sound in the clip.
+          - This heading goes with the second model in the letter grid.
+          - This heading goes with the third model in the letter grid.
+          - This heading goes with the fourth model in the letter grid.
+      - kind: listening
+        options_from: letters
+        question: Which heading matches the first sound of the example word?
+        explanation: "{{uk:В в}} are the two forms for the opening sound you heard. Replay the excerpt and listen for the start."
+        option_why:
+          - This heading goes with the first model in the letter grid.
+          - This capital matches the first sound in the clip.
+          - This heading goes with the third model in the letter grid.
+          - This heading goes with the fourth model in the letter grid.
+      - kind: listening
+        options_from: letters
+        question: Which heading matches the first sound of the example word?
+        explanation: "{{uk:П п}} are the two forms for the opening sound you heard. Replay the excerpt and listen for the start."
+        option_why:
+          - This heading goes with the first model in the letter grid.
+          - This heading goes with the second model in the letter grid.
+          - This capital matches the first sound in the clip.
+          - This heading goes with the fourth model in the letter grid.
+      - kind: listening
+        options_from: letters
+        question: Which heading matches the first sound of the example word?
+        explanation: "{{uk:Р р}} are the two forms for the opening sound you heard. Replay the excerpt and listen for the start."
+        option_why:
+          - This heading goes with the first model in the letter grid.
+          - This heading goes with the second model in the letter grid.
+          - This heading goes with the third model in the letter grid.
+          - This capital matches the first sound in the clip.
+  - id: a5
+    instruction: Play the clips and choose what you would say in each scene. After you check a choice, replay the reply and say it aloud. If you have no audio, review the three worked responses in English without scoring. For an arrival, the response is a greeting. For a check-in, it means “fine.” For a seat you want, it means “yes.” Then do the printed choice.
+    items:
+      - kind: listening
+        options_from: clips
+        question: Your peer has just arrived. Which clip starts the conversation?
+        explanation: Use the familiar greeting as your first turn.
+        option_why:
+          - This greeting fits the moment when your peer arrives.
+          - This reply tells your peer how you are after they ask.
+          - This reply accepts the seat after your peer offers it.
+      - kind: listening
+        options_from: clips
+        question: Your peer asks how you are, and you are fine. Which clip answers the question?
+        explanation: The short reply tells your peer you are doing fine.
+        option_why:
+          - This greeting fits when your peer first arrives.
+          - This reply says you are doing fine.
+          - This reply fits a seat offer you want to accept.
+      - kind: listening
+        options_from: clips
+        question: Your peer offers you a seat and you want to sit down. Which clip accepts?
+        explanation: Use the yes reply on its own to accept the seat.
+        option_why:
+          - This greeting fits at the start of the meeting.
+          - This reply accepts the seat on offer.
+          - This reply turns the seat down.
+      - kind: vocabulary
+        options_from: words
+        question: Your peer offers you a seat and you want to stay standing. Which printed reply turns it down?
+        explanation: Use the negative reply on its own to decline the seat.
+        option_why:
+          - This is the reply you use to decline.
+          - This greeting fits when your peer first arrives.
+          - This word refers to the person you are speaking to, leaving the offer unanswered.
+gaps: []
+```

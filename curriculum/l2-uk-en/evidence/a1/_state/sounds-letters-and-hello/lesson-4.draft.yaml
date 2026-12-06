@@ -1,0 +1,170 @@
+activities:
+- examples:
+  - Greeting a friend   ○ ●
+  - Early in the day   ● ○
+  - Late in the day   ● ○
+  id: a1
+  instruction: Play the greeting and the two time clips in order. Follow each row from left to right and tap more firmly on
+    the filled circle. If audio is unavailable, trace the circles and find the stress mark above the vowel in the greeting.
+  prompt: Which two clips have the stronger beat in the same place?
+- id: a2
+  instruction: Play the three clips for each scene and choose the one you would use. After checking, play the correct clip
+    again and echo it. If audio is unavailable, leave the choices unanswered. Read the scenes as examples of making a request
+    politely, thanking someone, and apologising after a bump. When audio is available again, replay and echo the three worked
+    clips.
+  items:
+  - explanation: Replay the phrase you can add when asking for a turn.
+    kind: listening
+    option_why:
+    - This phrase makes your request for a turn polite.
+    - This phrase thanks someone after they give you a turn.
+    - This phrase would fit if you had just interrupted another player.
+    options_from: clips
+    question: People are taking turns at a game. You want to ask politely to go next. Which clip fits your request?
+  - explanation: Replay the phrase you can say as you take back the key.
+    kind: listening
+    option_why:
+    - This phrase would fit a request to help you look for the key.
+    - This phrase thanks the person for giving back your key.
+    - This phrase would fit if you disturbed someone while looking for the key.
+    options_from: clips
+    question: Someone picks up the key you dropped and gives it back. Which clip would you use to thank them?
+  - explanation: Replay the phrase you can say as you step back after the bump.
+    kind: listening
+    option_why:
+    - This phrase would fit a polite request for room to pass.
+    - This phrase would fit if the person had done you a favour.
+    - This phrase acknowledges the bump and apologises for it.
+    options_from: clips
+    question: You turn a corner and bump into someone. Which clip would you use to apologise?
+- id: a3
+  instruction: Play the reply before looking at the choices. Pick the beat that stands out, then replay the clip with the
+    feedback. If audio is unavailable, leave the question unanswered and revisit the three worked diagrams in the Lesson tab.
+  items:
+  - explanation: Replay the reply and tap more firmly on the filled circle in ● ○.
+    kind: feature
+    option_why:
+    - Replay the reply and match it to ● ○. The stronger beat comes first.
+    - The second beat is softer. Replay the reply and match the stronger beat to the filled circle in ● ○.
+    options_from: beats
+    question: Someone asks how you are doing. Listen to the one-word reply. Which beat is strongest?
+- correct_order:
+  - 1
+  - 2
+  - 0
+  explanation: Replay B, C and A in that order. B excuses the interruption. C makes the request polite. A thanks the person
+    for lending you the pen.
+  id: a4
+  instruction: You need to borrow a pen from someone who is writing. Imagine interrupting them, asking for the pen and thanking
+    them when they hand it over. Play clips A, B and C listed for the pen exercise, then put their labels in the order you
+    would use them. If audio is unavailable, leave the labels unanswered. Read through the exchange as a worked example. Excuse
+    the interruption, make the request politely, then thank the person for lending you the pen.
+  items:
+  - Clip A
+  - Clip B
+  - Clip C
+consolidation:
+  activities: []
+draft_schema: 1
+gaps: []
+inputs:
+  learner_state_sha256: e74dce6a910515f851260566a93328d2abbae876634377f4dfc6989cf87d7c39
+  lesson_lock_entry_sha256: 3bef2d95a4350d4ee75ce22be0847d1f4fbc797d57349dfa7426782ddd35e02e
+  pack_lock: 4b6e9d1a90ca5f0801c4c3626f828cc060a9da5ac9f89239a0265ccc41c11439
+  plan_sha256: 052f7cc2978538ec08d63f16ab22051c70566b5d9e8ce8b97e6eb2754ee1312d
+  style_card_sha256: 56da4994f20dc797528031513047b8fa4f71b84021f98e7d74ae0ceabd62f93a
+  words_lock: d2da12f72cdf3dc1136c497789cd4ee7034cb968415dbaa25a0a710323a21e7a
+lesson:
+  module: a1/sounds-letters-and-hello
+  n: 4
+status: ok
+steps:
+- blocks:
+  - explains:
+    - T-103
+    - S-101
+    kind: pronunciation
+    text: A syllable that you say with more force stands out from the others. That stronger beat is the stress. Tap once for
+      each beat and tap more firmly where you hear the stress.
+  - kind: video
+    lead_in: You spot a friend and greet them. Play the greeting and give the second beat the firmer tap.
+    ref: V-105
+    target_record: W-074
+  - kind: video
+    lead_in: Think of the start of the day. Play the clip and give the first beat the firmer tap.
+    ref: V-107
+    target_record: W-237
+  - kind: video
+    lead_in: Think of the part of the day before night. Play the clip and give the first beat the firmer tap again.
+    ref: V-108
+    target_record: W-200
+  - explains:
+    - T-103
+    - V-105
+    kind: prose
+    text: In {{uk:привіт}}, the mark above the vowel shows where you heard the stronger beat.
+  - kind: activity
+    ref: a1
+  - explains:
+    - T-111
+    - S-102
+    kind: pronunciation
+    text: Trace the pitch of each whole sentence with your finger. In the textbook patterns, the voice falls at the end of
+      a statement. In a question, the voice rises at the end and brings out the word that carries the question. In an exclamation,
+      the voice rises steadily for a positive reaction, or rises and then falls for a negative one.
+  id: s1
+- blocks:
+  - explains:
+    - T-106
+    - X-101
+    kind: prose
+    text: Pick the phrase that fits what you need to do. In each scene, play the whole clip first, then echo it once.
+  - kind: video
+    lead_in: A receptionist hands you your ticket. Use this clip to thank them.
+    ref: V-115
+    target_record: W-292
+  - kind: video
+    lead_in: You ask someone to pass you a form. Use this clip to make the request polite.
+    ref: V-114
+    target_record: W-291
+  - explains:
+    - V-114
+    kind: prose
+    text: When someone thanks you for holding the door, you may hear this same phrase as a reply.
+  - kind: video
+    lead_in: You interrupt someone who is reading. Use this clip to excuse the interruption.
+    ref: V-116
+    target_record: W-293
+  - kind: video
+    lead_in: For more listening and repetition, play the whole video with picture and sound together.
+    ref: V-104
+  - kind: activity
+    ref: a2
+  id: s2
+- blocks:
+  - explains:
+    - T-103
+    - X-102
+    kind: prose
+    text: In the first workbook question, listen to the short reply and tap where the voice gives a beat more force.
+  - kind: video
+    lead_in: Listen to the reply in the question before choosing a beat.
+    ref: V-134
+  - kind: activity
+    ref: a3
+  - explains:
+    - X-101
+    kind: prose
+    text: Use the three lettered recordings for the pen-borrowing exercise in the workbook.
+  - kind: video
+    lead_in: Clip A
+    ref: V-115
+  - kind: video
+    lead_in: Clip B
+    ref: V-116
+  - kind: video
+    lead_in: Clip C
+    ref: V-114
+  - kind: activity
+    ref: a4
+  id: s3

@@ -1,0 +1,1216 @@
+expanded_schema: 1
+lesson:
+  level: a1
+  n: 3
+  slug: sounds-letters-and-hello
+units:
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: A sound is what you hear. A letter represents a sound in writing. Each clip gives a letter name, then an example word.
+    Listen for the first sound of that word and look at the capital and small forms in the grid.
+- activity: null
+  block: video_lead_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Look at the pair '
+- activity: null
+  block: video_lead_1
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Н н
+- activity: null
+  block: video_lead_1
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: . Play the clip and repeat the example word’s first sound.
+- activity: null
+  block: video_lead_2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Listen for the start of the example word and point to the pair '
+- activity: null
+  block: video_lead_2
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: В в
+- activity: null
+  block: video_lead_2
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: .
+- activity: null
+  block: video_lead_3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Listen for the start of the example word and point to the pair '
+- activity: null
+  block: video_lead_3
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: П п
+- activity: null
+  block: video_lead_3
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: .
+- activity: null
+  block: video_lead_4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: 'Listen for the start of the example word and point to the pair '
+- activity: null
+  block: video_lead_4
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Р р
+- activity: null
+  block: video_lead_4
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: .
+- activity: null
+  block: 5
+  item: null
+  role: quoted_term
+  step: s1
+  tab: urok
+  text: Привіт
+- activity: null
+  block: 5
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: ' starts with the capital form in the third pair. Find the small forms from the second and fourth pairs in the word.
+    Return to the first example for the opening sound that goes with '
+- activity: null
+  block: 5
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Н н
+- activity: null
+  block: 5
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: .
+- activity: null
+  block: video_lead_6
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Play the greeting and follow the letters with your finger. Read the whole greeting aloud.
+- activity: null
+  block: video_lead_8
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Play each short clip to hear the example word on its own.
+- activity: null
+  block: video_lead_13
+  item: null
+  role: narration
+  step: s1
+  tab: urok
+  text: Watch the whole greeting video for extra listening. Repeat the greeting when you recognise it.
+- activity: null
+  block: 0
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: Привіт
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' is a greeting you can use when a familiar peer arrives. Listen for a polite opening for a new acquaintance and a
+    farewell for a peer who is leaving.'
+- activity: null
+  block: video_lead_1
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: A new acquaintance walks up to you. Listen to the greeting and echo it as a whole.
+- activity: null
+  block: 2
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: This is a polite way to say hello. You can also use it with a peer you already know.
+- activity: null
+  block: video_lead_3
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: One familiar peer is heading home. Listen and echo the whole farewell.
+- activity: null
+  block: 4
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: That farewell is “bye” to one familiar person.
+- activity: null
+  block: video_lead_5
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Listen to another way to end the same exchange.
+- activity: null
+  block: 6
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: This is a friendly “bye-bye.” Listen for it when people part.
+- activity: null
+  block: video_lead_7
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Play the whole reply once, then echo it as one word.
+- activity: null
+  block: 8
+  item: null
+  role: gloss_ref
+  step: s2
+  tab: urok
+  text: '{{gloss:W-062}}'
+- activity: null
+  block: 8
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' is the reply you just heard. A peer offers you a seat, but you want to stay standing. Say '
+- activity: null
+  block: 8
+  item: null
+  role: quoted_term
+  step: s2
+  tab: urok
+  text: ні
+- activity: null
+  block: 8
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: . Now picture wanting that same seat.
+- activity: null
+  block: video_lead_9
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: Listen to the reply that accepts the seat and echo it.
+- activity: null
+  block: video_lead_10
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: A peer asks, “How are you?” Pause, play the reply, then echo it.
+- activity: null
+  block: 11
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: In this exchange, the reply means “fine.” If you are working without audio, review the meaning in that scene and come
+    back to the clip to practise saying the reply.
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s3
+  tab: urok
+  text: 'Use the two words in '
+- activity: null
+  block: 0
+  item: null
+  role: quoted_term
+  step: s3
+  tab: urok
+  text: я, ти
+- activity: null
+  block: 0
+  item: null
+  role: narration
+  step: s3
+  tab: urok
+  text: ' to label your part and your partner’s part, in that order. Take turns starting the meeting, replying to a check-in
+    or a seat offer, and saying goodbye. Switch parts and change whether you take the seat.'
+- activity: a1
+  block: instruction
+  item: null
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: Play the four alphabet examples above. Match the first sound of each example word to its pair in the grid. If you
+    have no audio, review each worked match by looking at the pair beside its clip and then in the grid. Then point to the
+    three new letters in the printed greeting above and read the whole word.
+- activity: a2
+  block: instruction
+  item: null
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: Play the choices and pick the clip for each meeting. If you have no audio, use the worked scenes above as an unscored
+    preview. Review the polite opening, the opening for a familiar peer and “bye” to one familiar person.
+- activity: a2
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: s2
+  tab: vpravy
+  text: You are meeting a new acquaintance. Which clip gives a polite opening?
+- activity: a2
+  block: opt_0
+  item: 0
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: Clip 1
+- activity: a2
+  block: opt_1
+  item: 0
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: Clip 2
+- activity: a2
+  block: opt_2
+  item: 0
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: Clip 3
+- activity: a2
+  block: explanation
+  item: 0
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: The opening greets the person as you meet.
+- activity: a2
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: This greeting works when you meet a new acquaintance.
+- activity: a2
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: This is “bye” to one familiar person as you part.
+- activity: a2
+  block: option_why_2
+  item: 0
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: This reply accepts something the other person has offered.
+- activity: a2
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: s2
+  tab: vpravy
+  text: You are leaving after talking with one familiar peer. Which clip closes the meeting?
+- activity: a2
+  block: opt_0
+  item: 1
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: Clip 1
+- activity: a2
+  block: opt_1
+  item: 1
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: Clip 2
+- activity: a2
+  block: opt_2
+  item: 1
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: Clip 3
+- activity: a2
+  block: explanation
+  item: 1
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: Use the informal “bye” when you part from one familiar person.
+- activity: a2
+  block: option_why_0
+  item: 1
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: This greeting opens a meeting with a familiar peer.
+- activity: a2
+  block: option_why_1
+  item: 1
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: This polite greeting opens a meeting.
+- activity: a2
+  block: option_why_2
+  item: 1
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: This is “bye” to one familiar person as you part.
+- activity: a2
+  block: prompt
+  item: 2
+  role: item_prompt
+  step: s2
+  tab: vpravy
+  text: A familiar peer arrives at your table. Which clip greets them?
+- activity: a2
+  block: opt_0
+  item: 2
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: Clip 1
+- activity: a2
+  block: opt_1
+  item: 2
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: Clip 2
+- activity: a2
+  block: opt_2
+  item: 2
+  role: item_option
+  step: s2
+  tab: vpravy
+  text: Clip 3
+- activity: a2
+  block: explanation
+  item: 2
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: A familiar greeting fits when your peer arrives.
+- activity: a2
+  block: option_why_0
+  item: 2
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: This is the greeting you can use as your peer arrives.
+- activity: a2
+  block: option_why_1
+  item: 2
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: This is “bye” to one familiar person as you part.
+- activity: a2
+  block: option_why_2
+  item: 2
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: This reply accepts an offer, such as a seat at the table.
+- activity: a3
+  block: instruction
+  item: null
+  role: instruction
+  step: s3
+  tab: vpravy
+  text: Arrange the tiles to make the greeting you use with a familiar peer. Check your answer to see the model for copying.
+- activity: a3
+  block: answer
+  item: 0
+  role: item_answer
+  step: s3
+  tab: vpravy
+  text: Привіт
+- activity: a3
+  block: explanation
+  item: 0
+  role: instruction
+  step: s3
+  tab: vpravy
+  text: 'The model is '
+- activity: a3
+  block: explanation
+  item: 0
+  role: quoted_term
+  step: s3
+  tab: vpravy
+  text: Привіт
+- activity: a3
+  block: explanation
+  item: 0
+  role: instruction
+  step: s3
+  tab: vpravy
+  text: . Keep it in view as you copy it onto a study card. Check the capital and compare the small letters one by one. Then
+    say the greeting to a peer of your choice.
+- activity: a4
+  block: instruction
+  item: null
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: Play the short example in each question and choose the capital that matches its first sound. If you have no audio,
+    review the four worked matches from the lesson. For each clip in order, use its capital as the heading and find the small
+    form below it in the letter grid.
+- activity: a4
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: s1
+  tab: vpravy
+  text: Which heading matches the first sound of the example word?
+- activity: a4
+  block: opt_0
+  item: 0
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: Н
+- activity: a4
+  block: opt_1
+  item: 0
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: В
+- activity: a4
+  block: opt_2
+  item: 0
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: П
+- activity: a4
+  block: opt_3
+  item: 0
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: Р
+- activity: a4
+  block: explanation
+  item: 0
+  role: phonetics
+  step: s1
+  tab: vpravy
+  text: Н н
+- activity: a4
+  block: explanation
+  item: 0
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: ' are the two forms for the opening sound you heard. Replay the excerpt and listen for the start.'
+- activity: a4
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: This capital matches the first sound in the clip.
+- activity: a4
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: This heading goes with the second model in the letter grid.
+- activity: a4
+  block: option_why_2
+  item: 0
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: This heading goes with the third model in the letter grid.
+- activity: a4
+  block: option_why_3
+  item: 0
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: This heading goes with the fourth model in the letter grid.
+- activity: a4
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: s1
+  tab: vpravy
+  text: Which heading matches the first sound of the example word?
+- activity: a4
+  block: opt_0
+  item: 1
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: Н
+- activity: a4
+  block: opt_1
+  item: 1
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: В
+- activity: a4
+  block: opt_2
+  item: 1
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: П
+- activity: a4
+  block: opt_3
+  item: 1
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: Р
+- activity: a4
+  block: explanation
+  item: 1
+  role: phonetics
+  step: s1
+  tab: vpravy
+  text: В в
+- activity: a4
+  block: explanation
+  item: 1
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: ' are the two forms for the opening sound you heard. Replay the excerpt and listen for the start.'
+- activity: a4
+  block: option_why_0
+  item: 1
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: This heading goes with the first model in the letter grid.
+- activity: a4
+  block: option_why_1
+  item: 1
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: This capital matches the first sound in the clip.
+- activity: a4
+  block: option_why_2
+  item: 1
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: This heading goes with the third model in the letter grid.
+- activity: a4
+  block: option_why_3
+  item: 1
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: This heading goes with the fourth model in the letter grid.
+- activity: a4
+  block: prompt
+  item: 2
+  role: item_prompt
+  step: s1
+  tab: vpravy
+  text: Which heading matches the first sound of the example word?
+- activity: a4
+  block: opt_0
+  item: 2
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: Н
+- activity: a4
+  block: opt_1
+  item: 2
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: В
+- activity: a4
+  block: opt_2
+  item: 2
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: П
+- activity: a4
+  block: opt_3
+  item: 2
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: Р
+- activity: a4
+  block: explanation
+  item: 2
+  role: phonetics
+  step: s1
+  tab: vpravy
+  text: П п
+- activity: a4
+  block: explanation
+  item: 2
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: ' are the two forms for the opening sound you heard. Replay the excerpt and listen for the start.'
+- activity: a4
+  block: option_why_0
+  item: 2
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: This heading goes with the first model in the letter grid.
+- activity: a4
+  block: option_why_1
+  item: 2
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: This heading goes with the second model in the letter grid.
+- activity: a4
+  block: option_why_2
+  item: 2
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: This capital matches the first sound in the clip.
+- activity: a4
+  block: option_why_3
+  item: 2
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: This heading goes with the fourth model in the letter grid.
+- activity: a4
+  block: prompt
+  item: 3
+  role: item_prompt
+  step: s1
+  tab: vpravy
+  text: Which heading matches the first sound of the example word?
+- activity: a4
+  block: opt_0
+  item: 3
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: Н
+- activity: a4
+  block: opt_1
+  item: 3
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: В
+- activity: a4
+  block: opt_2
+  item: 3
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: П
+- activity: a4
+  block: opt_3
+  item: 3
+  role: item_option
+  step: s1
+  tab: vpravy
+  text: Р
+- activity: a4
+  block: explanation
+  item: 3
+  role: phonetics
+  step: s1
+  tab: vpravy
+  text: Р р
+- activity: a4
+  block: explanation
+  item: 3
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: ' are the two forms for the opening sound you heard. Replay the excerpt and listen for the start.'
+- activity: a4
+  block: option_why_0
+  item: 3
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: This heading goes with the first model in the letter grid.
+- activity: a4
+  block: option_why_1
+  item: 3
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: This heading goes with the second model in the letter grid.
+- activity: a4
+  block: option_why_2
+  item: 3
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: This heading goes with the third model in the letter grid.
+- activity: a4
+  block: option_why_3
+  item: 3
+  role: instruction
+  step: s1
+  tab: vpravy
+  text: This capital matches the first sound in the clip.
+- activity: a5
+  block: instruction
+  item: null
+  role: instruction
+  step: s3
+  tab: vpravy
+  text: Play the clips and choose what you would say in each scene. After you check a choice, replay the reply and say it
+    aloud. If you have no audio, review the three worked responses in English without scoring. For an arrival, the response
+    is a greeting. For a check-in, it means “fine.” For a seat you want, it means “yes.” Then do the printed choice.
+- activity: a5
+  block: prompt
+  item: 0
+  role: item_prompt
+  step: s3
+  tab: vpravy
+  text: Your peer has just arrived. Which clip starts the conversation?
+- activity: a5
+  block: opt_0
+  item: 0
+  role: item_option
+  step: s3
+  tab: vpravy
+  text: Clip 1
+- activity: a5
+  block: opt_1
+  item: 0
+  role: item_option
+  step: s3
+  tab: vpravy
+  text: Clip 2
+- activity: a5
+  block: opt_2
+  item: 0
+  role: item_option
+  step: s3
+  tab: vpravy
+  text: Clip 3
+- activity: a5
+  block: explanation
+  item: 0
+  role: instruction
+  step: s3
+  tab: vpravy
+  text: Use the familiar greeting as your first turn.
+- activity: a5
+  block: option_why_0
+  item: 0
+  role: instruction
+  step: s3
+  tab: vpravy
+  text: This greeting fits the moment when your peer arrives.
+- activity: a5
+  block: option_why_1
+  item: 0
+  role: instruction
+  step: s3
+  tab: vpravy
+  text: This reply tells your peer how you are after they ask.
+- activity: a5
+  block: option_why_2
+  item: 0
+  role: instruction
+  step: s3
+  tab: vpravy
+  text: This reply accepts the seat after your peer offers it.
+- activity: a5
+  block: prompt
+  item: 1
+  role: item_prompt
+  step: s3
+  tab: vpravy
+  text: Your peer asks how you are, and you are fine. Which clip answers the question?
+- activity: a5
+  block: opt_0
+  item: 1
+  role: item_option
+  step: s3
+  tab: vpravy
+  text: Clip 1
+- activity: a5
+  block: opt_1
+  item: 1
+  role: item_option
+  step: s3
+  tab: vpravy
+  text: Clip 2
+- activity: a5
+  block: opt_2
+  item: 1
+  role: item_option
+  step: s3
+  tab: vpravy
+  text: Clip 3
+- activity: a5
+  block: explanation
+  item: 1
+  role: instruction
+  step: s3
+  tab: vpravy
+  text: The short reply tells your peer you are doing fine.
+- activity: a5
+  block: option_why_0
+  item: 1
+  role: instruction
+  step: s3
+  tab: vpravy
+  text: This greeting fits when your peer first arrives.
+- activity: a5
+  block: option_why_1
+  item: 1
+  role: instruction
+  step: s3
+  tab: vpravy
+  text: This reply says you are doing fine.
+- activity: a5
+  block: option_why_2
+  item: 1
+  role: instruction
+  step: s3
+  tab: vpravy
+  text: This reply fits a seat offer you want to accept.
+- activity: a5
+  block: prompt
+  item: 2
+  role: item_prompt
+  step: s3
+  tab: vpravy
+  text: Your peer offers you a seat and you want to sit down. Which clip accepts?
+- activity: a5
+  block: opt_0
+  item: 2
+  role: item_option
+  step: s3
+  tab: vpravy
+  text: Clip 1
+- activity: a5
+  block: opt_1
+  item: 2
+  role: item_option
+  step: s3
+  tab: vpravy
+  text: Clip 2
+- activity: a5
+  block: opt_2
+  item: 2
+  role: item_option
+  step: s3
+  tab: vpravy
+  text: Clip 3
+- activity: a5
+  block: explanation
+  item: 2
+  role: instruction
+  step: s3
+  tab: vpravy
+  text: Use the yes reply on its own to accept the seat.
+- activity: a5
+  block: option_why_0
+  item: 2
+  role: instruction
+  step: s3
+  tab: vpravy
+  text: This greeting fits at the start of the meeting.
+- activity: a5
+  block: option_why_1
+  item: 2
+  role: instruction
+  step: s3
+  tab: vpravy
+  text: This reply accepts the seat on offer.
+- activity: a5
+  block: option_why_2
+  item: 2
+  role: instruction
+  step: s3
+  tab: vpravy
+  text: This reply turns the seat down.
+- activity: a5
+  block: prompt
+  item: 3
+  role: item_prompt
+  step: s3
+  tab: vpravy
+  text: Your peer offers you a seat and you want to stay standing. Which printed reply turns it down?
+- activity: a5
+  block: opt_0
+  item: 3
+  role: item_option
+  step: s3
+  tab: vpravy
+  text: ні
+- activity: a5
+  block: opt_1
+  item: 3
+  role: item_option
+  step: s3
+  tab: vpravy
+  text: привіт
+- activity: a5
+  block: opt_2
+  item: 3
+  role: item_option
+  step: s3
+  tab: vpravy
+  text: ти
+- activity: a5
+  block: explanation
+  item: 3
+  role: instruction
+  step: s3
+  tab: vpravy
+  text: Use the negative reply on its own to decline the seat.
+- activity: a5
+  block: option_why_0
+  item: 3
+  role: instruction
+  step: s3
+  tab: vpravy
+  text: This is the reply you use to decline.
+- activity: a5
+  block: option_why_1
+  item: 3
+  role: instruction
+  step: s3
+  tab: vpravy
+  text: This greeting fits when your peer first arrives.
+- activity: a5
+  block: option_why_2
+  item: 3
+  role: instruction
+  step: s3
+  tab: vpravy
+  text: This word refers to the person you are speaking to, leaving the offer unanswered.
+- activity: null
+  block: core_W-295
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: Вітаю!
+- activity: null
+  block: core_W-294
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: Бувай!
+- activity: null
+  block: core_W-062
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: ні
+- activity: null
+  block: core_W-236
+  item: null
+  role: record_print
+  step: null
+  tab: slovnyk
+  text: добре
+- activity: null
+  block: res_T-101
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Заболотний, «Українська мова», 5 клас, 2022, с. 83
+- activity: null
+  block: res_T-102
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Захарійчук, «Українська мова. Буквар», 1 клас, ч. 1, 2025, с. 13
+- activity: null
+  block: res_T-106
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Авраменко, «Українська мова», 8 клас, 2025, с. 80
+- activity: null
+  block: res_V-103
+  item: null
+  role: record_print
+  step: null
+  tab: resursy
+  text: Ukrainian Lessons
+- activity: null
+  block: res_V-105
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Ukrainian Lessons
+- activity: null
+  block: res_V-129
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Ukrainian Lessons
+- activity: null
+  block: res_V-130
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Ukrainian Lessons
+- activity: null
+  block: res_V-131
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Ukrainian Lessons
+- activity: null
+  block: res_V-132
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Ukrainian Lessons
+- activity: null
+  block: res_V-141
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Ukrainian Lessons
+- activity: null
+  block: res_V-142
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Ukrainian Lessons
+- activity: null
+  block: res_V-143
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Ukrainian Lessons
+- activity: null
+  block: res_V-144
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Ukrainian Lessons
+- activity: null
+  block: res_V-110
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Ukrainian Lessons
+- activity: null
+  block: res_V-111
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Ukrainian Lessons
+- activity: null
+  block: res_V-112
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Ukrainian Lessons
+- activity: null
+  block: res_V-113
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Ukrainian Lessons
+- activity: null
+  block: res_V-134
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Shtooka Project, via Wikimedia Commons
+- activity: null
+  block: res_V-135
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Ukrainian Lessons

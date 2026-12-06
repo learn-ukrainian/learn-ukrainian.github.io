@@ -1,236 +1,247 @@
-```yaml
 draft_schema: 1
 lesson:
   module: a1/sounds-letters-and-hello
   n: 2
 inputs:
-  plan_sha256: "94d4127f5675a1699b706c482bbeab3a2232cb65f42cb6dde0ec09dd7eedf881"
+  plan_sha256: "052f7cc2978538ec08d63f16ab22051c70566b5d9e8ce8b97e6eb2754ee1312d"
   pack_lock: "4b6e9d1a90ca5f0801c4c3626f828cc060a9da5ac9f89239a0265ccc41c11439"
   words_lock: "d2da12f72cdf3dc1136c497789cd4ee7034cb968415dbaa25a0a710323a21e7a"
   lesson_lock_entry_sha256: "2f1acb2a542e3be04ab972b4bf59d449905e52481e322337d9eaa8cd5c108da7"
   learner_state_sha256: "12db381c27c82299058abde639c8d9168792b864a2bf39e2905ea83165523644"
-  style_card_sha256: "ab80a17062fdd798da5ae913610458fba4c422cbd77602796516a11d22bbe25a"
+  style_card_sha256: "56da4994f20dc797528031513047b8fa4f71b84021f98e7d74ae0ceabd62f93a"
 status: ok
 steps:
   - id: s1
     blocks:
       - kind: prose
-        text: "Ukrainian has six vowel sounds. You hear and say a sound, and you see a letter on the page. Listen for one vowel at a time in the six models below."
-        explains: [T-107, T-102]
+        text: Ukrainian has six vowel sounds. A sound is what you hear and say. A letter is what you see and write. Match five of the vowel sounds to their letters and listen for the sixth by ear.
+        explains: [T-102, T-107]
       - kind: video
         ref: V-121
-        lead_in: "Replay the vowel on its own at the start. Say it once and point to {{uk:А а}}."
+        lead_in: "Replay the opening vowel and point to {{uk:А а}}."
       - kind: video
         ref: V-122
-        lead_in: "Replay the vowel on its own at the start. Say it once and point to {{uk:І і}}."
+        lead_in: "Replay the opening vowel and point to {{uk:І і}}."
       - kind: video
         ref: V-125
-        lead_in: "Listen to the sound on its own at the start and find {{uk:Е е}} in the table. Then listen to the opening vowel of the example word."
+        lead_in: "Listen to the isolated sound for {{uk:Е е}} at the start of the clip."
       - kind: pronunciation
-        text: "The example begins with a vowel on a weaker beat. On weaker beats, the vowels written {{uk:Е}} and {{uk:И}} can sound closer to each other. Use the vowel on its own as your clear model for {{uk:Е}}."
+        text: "The example word in that clip begins with an unstressed vowel. The sounds for {{uk:Е}} and {{uk:И}} can sound closer together on a beat you say less strongly. Go back to the isolated sound for a clear model of {{uk:Е}}."
         explains: [V-125, T-112]
       - kind: video
         ref: V-126
-        lead_in: "Replay the example word and tap once for each beat. Say the vowel you hear on the second, stronger beat and point to {{uk:И и}}."
+        lead_in: "Replay the example word and tap once for each beat. Point to {{uk:И и}} as you hear the vowel on the second, stronger beat."
       - kind: video
         ref: V-127
-        lead_in: "Listen to the vowel on its own at the start. Round your lips as you say it and point to {{uk:О о}}."
+        lead_in: "Listen to the isolated sound for {{uk:О о}} at the start of the clip."
       - kind: video
         ref: V-133
-        lead_in: "Listen to the sixth vowel on its own at the start. Try echoing it once."
+        lead_in: Listen to the isolated vowel at the start. This is the sixth vowel sound, the one that opens the country name Ukraine in Ukrainian. Hear it here. Its letter comes in module 3.
       - kind: video
         ref: V-128
-        lead_in: "Listen to the very start of the example word. Match that opening sound to {{uk:Т т}}."
+        lead_in: "Look at the top bar and upright stroke of {{uk:Т т}}. Listen for the short sound that opens the example word."
       - kind: pronunciation
-        text: "Hold the vowel for {{uk:О}} for a moment and feel the air keep moving. For the opening sound written {{uk:Т}}, your tongue briefly stops the air and then releases it."
+        text: "Hold the sound for {{uk:О}} and feel the air keep moving. For {{uk:Т}}, touch the tip of your tongue to the back of your upper teeth, stop the air briefly, then release it."
         explains: [T-102, V-127, V-128]
       - kind: table
-        explains: [T-102, V-121, V-122, V-125, V-126, V-127, V-128]
+        explains: [V-121, V-122, V-125, V-126, V-127, V-128]
         rows:
-          - ["Letter forms", "How to make the sound"]
-          - ["{{uk:А а}}", "Open your mouth and keep your lips relaxed."]
+          - ["Letter", "Sound cue to try without playback"]
+          - ["{{uk:А а}}", "Open your jaw wide and let the sound flow."]
           - ["{{uk:І і}}", "Raise the front of your tongue high and keep your lips unrounded."]
-          - ["{{uk:Е е}}", "Lower the front of your tongue from its position for {{uk:І}} and keep your lips unrounded."]
-          - ["{{uk:И и}}", "Raise the front of your tongue a little higher than for {{uk:Е}} and keep your lips unrounded."]
-          - ["{{uk:О о}}", "Round your lips and hold the vowel steady."]
-          - ["{{uk:Т т}}", "Touch your tongue to the back of your upper teeth and release it quickly."]
+          - ["{{uk:Е е}}", "Keep your lips unrounded and lower the front of your tongue from the position for {{uk:І}}."]
+          - ["{{uk:И и}}", "Start from the position for {{uk:І}} and move your tongue slightly down and back."]
+          - ["{{uk:О о}}", "Round your lips and hold the vowel."]
+          - ["{{uk:Т т}}", "Block the air with your tongue at your upper teeth, then release it without adding a vowel."]
       - kind: activity
         ref: a1
       - kind: video
-        ref: V-136
-      - kind: video
         ref: V-137
+        lead_in: Use these five short clips with the workbook questions.
       - kind: video
         ref: V-138
       - kind: video
         ref: V-139
       - kind: video
         ref: V-140
+      - kind: video
+        ref: V-136
       - kind: activity
         ref: a4
   - id: s2
     blocks:
-      - kind: table
+      - kind: prose
+        text: Follow a daily schedule from getting up to sleeping. Play each recording and look at the whole word under it. Recognize each label as a whole by matching it to its place in the schedule. Save sounding out its letters for later.
         explains: [V-107, V-106, V-108, V-109]
-        rows:
-          - ["Time", "What you are doing"]
-          - ["8 a.m.", "Eating breakfast."]
-          - ["1 p.m.", "Taking a lunch break."]
-          - ["7 p.m.", "Sitting down to dinner."]
-          - ["2 a.m. after midnight", "Asleep."]
       - kind: video
         ref: V-107
         target_record: W-237
-        lead_in: "Point to the breakfast slot as you hear this word."
+        lead_in: Get up and have breakfast.
+      - kind: prose
+        text: "{{gloss:W-237}}"
+        explains: [V-107]
       - kind: video
         ref: V-106
         target_record: W-076
-        lead_in: "Point to the lunch break as you hear this word."
+        lead_in: Take a break in the middle of the workday.
+      - kind: prose
+        text: "{{gloss:W-076}}"
+        explains: [V-106]
       - kind: video
         ref: V-108
         target_record: W-200
-        lead_in: "Point to the dinner slot as you hear this word."
+        lead_in: Have dinner after work.
+      - kind: prose
+        text: "{{gloss:W-200}}"
+        explains: [V-108]
       - kind: video
         ref: V-109
         target_record: W-220
-        lead_in: "Point to the slot after midnight as you hear this word."
+        lead_in: Sleep while it is dark outside.
       - kind: prose
-        text: "Imagine two classmates checking in before class. As the first classmate speaks, {{uk:я}} points back to the person talking and {{uk:ти}} points across to their partner. When the partner takes a turn, both labels switch people."
+        text: "{{gloss:W-220}}"
+        explains: [V-109]
+      - kind: prose
+        text: "You ask a peer who will go first. {{uk:я}} points to you, the person speaking. Put {{uk:т}} and {{uk:и}} together to read {{uk:ти}}, the label for the peer you are speaking to. Now your peer asks you. From your peer's point of view, {{uk:я}} points to them and {{uk:ти}} points to you."
         explains: [T-108]
       - kind: video
         ref: V-110
         target_record: W-096
-        lead_in: "Imagine one classmate asking, “Are you ready?” Play the whole clip as the partner's reply to confirm that they are."
+        lead_in: A peer asks if you are ready. Play the whole recording as your reply.
+      - kind: prose
+        text: "{{gloss:W-096}}. Recognize the reply as a whole word."
+        explains: [V-110]
       - kind: activity
         ref: a2
   - id: s3
     blocks:
       - kind: prose
-        text: "Replay the four schedule recordings and point to the matching rows. For the check-in, say each of the two printed labels aloud before sorting them by role."
-        explains: [T-102, V-106, V-107, V-108, V-109, T-108]
+        text: Choose a time for a check-in. Replay the word at that point in the schedule and say it once after the recording.
+        explains: [T-102, V-107, V-106, V-108, V-109]
       - kind: video
         ref: V-110
-        target_record: W-096
-        lead_in: "Imagine your partner asking, “Is this your seat?” Play this reply as your own answer. Then put the reply aside and sort the two printed labels."
+        lead_in: Your peer asks if you are ready to start. Listen to the reply you could give.
+      - kind: prose
+        text: Now take the next turn. Ask the peer to go first and sort the cards from the point of view of the person speaking.
+        explains: [T-108]
       - kind: activity
         ref: a3
 consolidation:
   activities: []
 activities:
   - id: a1
-    instruction: "Find the four capitals and their small forms on the grid. Use the sound cues in the table to find the letter whose sound briefly stops the air. Point to both forms and say the four sounds. If audio is available, replay the models to check your pronunciation."
+    instruction: Find each capital and its small form on the grid. Try the mouth movements from the worked cues. Which sound makes the air stop briefly? Say all four sounds, then use the recordings to check your pronunciation if available.
     letters:
       - {upper: Е, lower: е}
       - {upper: И, lower: и}
       - {upper: О, lower: о}
       - {upper: Т, lower: т}
   - id: a2
-    instruction: "Replay each recording and choose the matching point in the schedule. Check your choice, then replay the model as you point to its row. If audio is unavailable, trace the four events in the worked schedule and leave the listening questions unscored."
+    instruction: Play each clip and choose where its word belongs in the schedule. Check your choice, then replay the word. If playback is unavailable, follow the English cues and meanings in the worked schedule and skip scoring.
     items:
       - kind: listening
         options_from: glosses
-        question: "Which point in the schedule matches the word you hear?"
-        explanation: "Replay the word with your finger on the 1 p.m. lunch break."
+        question: Where does the word you hear fit in the schedule?
+        explanation: Place this word at the work break between breakfast and dinner.
         option_why:
-          - "The breakfast slot comes earlier than the part of the schedule named in this clip."
-          - "The lunch break falls in the part of the schedule named in this clip."
-          - "The dinner slot comes later than the part of the schedule named in this clip."
-          - "The slot after midnight belongs to the sleeping part of the schedule."
+          - Getting up and having breakfast belong before this point in the schedule.
+          - The clip names the part of the schedule with the midday work break.
+          - Dinner after work comes later in the schedule.
+          - The sleeping slot comes after the daytime activities.
       - kind: listening
         options_from: glosses
-        question: "Which point in the schedule matches the word you hear?"
-        explanation: "Replay the word with your finger on the 8 a.m. breakfast slot."
+        question: Where does the word you hear fit in the schedule?
+        explanation: Place this word at the start of the schedule, when you get up.
         option_why:
-          - "The breakfast slot matches this word for the first part of the waking day."
-          - "The lunch break comes after the early part of the day you heard."
-          - "The dinner slot is late in the schedule, well after the part named in this clip."
-          - "The slot after midnight comes before the breakfast part named in the clip."
+          - The clip names the part of the schedule when you get up and have breakfast.
+          - The midday break comes after the part named in the clip.
+          - Dinner comes at the other end of the workday.
+          - Sleep comes before you get up for breakfast.
       - kind: listening
         options_from: glosses
-        question: "Which point in the schedule matches the word you hear?"
-        explanation: "Replay the word with your finger on the 7 p.m. dinner slot."
+        question: Where does the word you hear fit in the schedule?
+        explanation: Place this word at dinner after work.
         option_why:
-          - "The breakfast slot belongs near the start of the waking day, several hours before this part."
-          - "The lunch break is the midday slot, before the part you heard."
-          - "The dinner slot falls in the late part of the waking day named in this clip."
-          - "The slot after midnight is for sleep, after the dinner part named in the clip."
+          - Breakfast belongs at the start of the schedule.
+          - The work break comes before the part named in the clip.
+          - The clip names the part of the schedule with dinner after work.
+          - The sleeping slot comes after dinner in this schedule.
       - kind: listening
         options_from: glosses
-        question: "Which point in the schedule matches the word you hear?"
-        explanation: "Replay the word with your finger on the 2 a.m. slot after midnight."
+        question: Where does the word you hear fit in the schedule?
+        explanation: Place this word at the end of the schedule, when you are asleep.
         option_why:
-          - "The breakfast slot starts the waking part of this schedule, after the hours named in the clip."
-          - "The lunch break belongs to the middle of the waking day."
-          - "The dinner slot comes before the overnight hours you heard."
-          - "The slot after midnight fits the sleeping hours named in this clip."
+          - Getting up marks the start of the next day's schedule.
+          - The midday break comes well before the part named in the clip.
+          - Dinner after work is the slot before sleep in this schedule.
+          - The clip names the part of the schedule when you are asleep.
   - id: a3
-    instruction: "Imagine you ask your classmate if they are ready to start. Sort the two labels from your point of view. Now imagine your classmate asks you the same question. Point to the person each label picks out on this turn."
+    instruction: At the check-in, you ask a peer to go first. Put each label under the person it points to while you speak. Then let your peer ask you to go first and sort from their point of view.
     grouping_feature: Person
     groups:
-      - label: "Person speaking"
+      - label: The person speaking
         value: "1"
         items:
-          - text: "я"
+          - text: я
             record: W-001
-            why: "Each time the speaker changes, this label follows the person taking the turn."
-      - label: "Person being spoken to"
+            why: The person who has the turn uses this label for themself.
+      - label: The person being addressed
         value: "2"
         items:
-          - text: "ти"
+          - text: ти
             record: W-002
-            why: "This label points to the classmate the speaker is talking to on that turn."
+            why: The speaker uses this label for the peer they are talking to.
   - id: a4
-    instruction: "Play the clip and choose the letter for the sound named in the prompt. After you check, replay the same part and point to both letter forms in the feedback. If audio is unavailable, use the matching letter forms and sound cues in the worked table and leave the quiz unscored."
+    instruction: Play each clip and choose the letter for the part of the clip described in the question. After checking, replay the clip and point to both shapes of the matching letter. If playback is unavailable, make each sound using the worked print cues and match it to both shapes without scoring.
     items:
       - kind: listening
         options_from: letters
-        question: "Which letter matches the vowel you hear on its own?"
-        explanation: "{{uk:Е е}} match the steady vowel in this clip. Replay it and notice the more open mouth position compared with {{uk:І}}."
+        question: Which letter goes with the vowel you hear on its own?
+        explanation: "Replay the isolated vowel and point to {{uk:Е е}}."
         option_why:
-          - "This is the clear vowel you make with your tongue lower than for {{uk:І}}."
-          - "For {{uk:И}}, the tongue sits a little higher than it does for the vowel in this clip."
-          - "{{uk:О}} goes with a rounded vowel, and this vowel uses unrounded lips."
-          - "{{uk:Т}} goes with a brief stop of the air, while this clip gives a steady vowel."
-          - "{{uk:І}} goes with a higher tongue position than the one for the vowel you heard."
+          - The clip models the vowel you make with unrounded lips and the front of the tongue lowered from its high position.
+          - This choice calls for a higher tongue position than the isolated vowel you hear.
+          - This choice calls for rounded lips, while the vowel in the clip uses unrounded lips.
+          - This choice calls for a brief stop of the air, while the clip gives a vowel.
+          - This choice calls for raising the front of the tongue higher than it is for the vowel in the clip.
       - kind: listening
         options_from: letters
-        question: "Tap the beats in the word. Which letter matches the vowel on beat two?"
-        explanation: "{{uk:И и}} match the vowel on the stronger second beat. Replay the word and tap that beat again."
+        question: Tap the beats of the word. Which letter matches the vowel on beat two?
+        explanation: "Replay the word, tap its beats and point to {{uk:И и}} on the second beat."
         option_why:
-          - "{{uk:Е}} goes with a more open vowel than the one you hear on beat two."
-          - "The vowel on the stronger second beat sits between the more open sound for {{uk:Е}} and the higher sound for {{uk:І}}."
-          - "{{uk:О}} goes with a rounded vowel, while the vowel on beat two uses unrounded lips."
-          - "{{uk:Т}} matches a brief closure, while beat two asks for the vowel."
-          - "{{uk:І}} goes with a higher tongue position than the vowel on beat two."
+          - This choice would put the front of the tongue lower than it is for the strong vowel on beat two.
+          - The second beat carries the vowel you make with the tongue slightly lower and farther back than for the high front vowel.
+          - This choice calls for rounded lips, while the vowel on beat two uses unrounded lips.
+          - The sound to match is the vowel on beat two, which you can hold without stopping the air.
+          - This choice would place the tongue higher and farther forward than it is for the vowel on beat two.
       - kind: listening
         options_from: letters
-        question: "Which letter matches the vowel you hear on its own?"
-        explanation: "{{uk:О о}} match the vowel in this clip. Replay it and round your lips as you echo the sound."
+        question: Which letter goes with the isolated vowel in this clip?
+        explanation: "Replay the isolated vowel and point to {{uk:О о}}."
         option_why:
-          - "{{uk:Е}} goes with an unrounded vowel, while the vowel in this clip is rounded."
-          - "{{uk:И}} goes with unrounded lips, while the vowel here uses rounded lips."
-          - "The vowel in this clip matches the sound you practised with rounded lips."
-          - "{{uk:Т}} goes with a brief stop of the air, while the air keeps moving for this vowel."
-          - "{{uk:І}} goes with high tongue placement and unrounded lips, while the vowel here uses rounded lips."
+          - This choice calls for unrounded lips, while the vowel in the clip is rounded.
+          - This choice calls for a higher tongue position and unrounded lips.
+          - The isolated vowel in the clip matches the cue with rounded lips.
+          - The clip holds a vowel, while this choice calls for a brief blockage of air.
+          - This choice calls for a high tongue position at the front of the mouth and unrounded lips.
       - kind: listening
         options_from: letters
-        question: "Which letter matches the very first sound of the word?"
-        explanation: "{{uk:Т т}} match the brief stop and release at the start of the word. Replay the opening before the first vowel."
+        question: Which letter matches the very first sound of the word?
+        explanation: "Replay the start of the word and point to {{uk:Т т}}."
         option_why:
-          - "{{uk:Е}} goes with a vowel, while the first sound in the word stops and releases the air."
-          - "{{uk:И}} goes with a vowel you can hold, while the opening sound is a brief release."
-          - "{{uk:О}} goes with a rounded vowel, while the opening sound begins with a tongue closure."
-          - "The brief release at the start matches the sound you make by touching your tongue to your upper teeth."
-          - "{{uk:І}} goes with a steady vowel, while the word begins with a short break in the airflow."
+          - This choice would give a vowel with unrounded lips, while the word begins with a brief stop of the air.
+          - This choice would give a vowel you could hold, while the first sound is a short release.
+          - Rounding your lips would give a vowel, while the word starts with the tongue blocking the air.
+          - The opening sound comes from a brief blockage at the upper teeth followed by a release.
+          - This choice would give a high vowel, while the opening sound begins with a closure.
       - kind: listening
         options_from: letters
-        question: "Which letter matches the vowel you hear on its own?"
-        explanation: "{{uk:І і}} match the vowel in this clip. Replay it and raise the front of your tongue as you echo the sound."
+        question: Which letter goes with the vowel you hear on its own?
+        explanation: "Replay the isolated vowel and point to {{uk:І і}}."
         option_why:
-          - "{{uk:Е}} goes with a more open vowel than the one in this clip."
-          - "{{uk:И}} goes with a slightly lower tongue position than the one for the vowel here."
-          - "{{uk:О}} goes with a rounded vowel, while this vowel uses unrounded lips."
-          - "{{uk:Т}} goes with a brief closure, while the clip gives a vowel you can hold."
-          - "The vowel in this clip matches the sound you practised with the front of your tongue held high."
+          - This choice would lower the front of the tongue more than you need for this vowel.
+          - This choice would take the tongue slightly down and back from the vowel in the clip.
+          - This choice calls for rounded lips, while the vowel in the clip uses unrounded lips.
+          - This choice calls for a brief stop of the air, while the clip gives a steady vowel.
+          - The clip gives the vowel you make with the front of the tongue held high and the lips unrounded.
 gaps: []
-```

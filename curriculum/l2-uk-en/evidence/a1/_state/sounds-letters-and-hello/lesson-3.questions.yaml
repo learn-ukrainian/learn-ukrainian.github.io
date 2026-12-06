@@ -1,0 +1,12 @@
+inputs:
+  allowlist_sha256: 3ee76f04d7e059275e48e23503f3a46c6c1422d649baf321ff460a88fde0bae5
+  expanded_sha256: 1d73404673011a66f1da107a4629f1b78313fe1273b3f58e949205d26658924d
+  trie_digest: 22a532cd046bd36a2cf78b64f2fda17dc57f4247e52156b36febdcaf15fbb5af
+  vesum: 53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680
+  words_lock: d2da12f72cdf3dc1136c497789cd4ee7034cb968415dbaa25a0a710323a21e7a
+lesson:
+  level: a1
+  n: 3
+  slug: sounds-letters-and-hello
+questions: []
+questions_schema: 1

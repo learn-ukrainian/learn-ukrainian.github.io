@@ -48,11 +48,30 @@ lessons:
     span_source: record
   - chosen_by: resolver
     forms:
+    - noun:inanim:m:v_naz
+    - noun:inanim:m:v_zna
+    length: 6
+    locator:
+      activity: null
+      block: 1
+      item: null
+      span: 0
+      step: s1
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-074
+    role: taught
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
     - noun:anim:s:v_naz:pron:pers:1
     length: 1
     locator:
       activity: null
-      block: bilingual_7_0
+      block: bilingual_8_0
       item: null
       span: 0
       step: s2
@@ -65,12 +84,12 @@ lessons:
     span_ref: null
     span_source: writer_prose
 level: a1
-plan_sha256: 94d4127f5675a1699b706c482bbeab3a2232cb65f42cb6dde0ec09dd7eedf881
+plan_sha256: 052f7cc2978538ec08d63f16ab22051c70566b5d9e8ce8b97e6eb2754ee1312d
 slug: sounds-letters-and-hello
 sources:
 - lesson: 1
-  mdx_sha256: 2e8c3f9f32cb3b7cb96a86747e8c8537624040f5a13e1331af4cff9254fb66be
-  observed_sha256: 76be17af2dd00004158eddcaaf00e485ac30c47981755870ba739cae6dcfdf0f
-  provenance_sha256: 2d0962845e64cf051383ed452fa7e7e35b4e10c7b91e2f38f63e345fe28e0310
-  resolutions_sha256: fa9e813b961fa1f8a3cb86a55884596c9a0df28417cafe7955388d79d3dbfb34
+  mdx_sha256: 9d6ed63f91018e2ef6a082dffd4f73e2d24d1bbc3b36ebf7d4fc037d96c76199
+  observed_sha256: 32d14d94e623ef8a74b2b1522ce81c81634e9bde67a437ec72db3b1b289e1979
+  provenance_sha256: ccbee1efe8f2bbc9bf0ecda7b8e78d4b66582ed1b6dfd3c59abf115ef04dcbcf
+  resolutions_sha256: 8e1c19aace6cbe36e2d8937af79d74548a5c7c44a0f0c7fae7aae80dbbb21fb1
 up_to: 2
