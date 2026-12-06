@@ -1225,3 +1225,50 @@ def test_structured_citation_discovery_preserves_existing_sources_and_ignores_pr
         "G-a1-001",
         "V-1",
     }
+
+
+def test_cited_record_body_ids_admitted_while_headings_and_prose_stay_gated(sample_plan_entry, sample_learner_state):
+    """Defect class (1): ids inside a cited record's own fields reported as uncited."""
+    v113 = {**VIDEO_RECORD, "id": "V-113", "models": {"words": ["W-274"], "letters": [], "segment": "0–0.96"}}
+    t206 = {**TEXT_RECORD, "id": "T-206", "supports": "Voicing contrast; pairs with T-210."}
+    v219 = {**VIDEO_RECORD, "id": "V-219", "models": {"words": ["W-243"], "letters": [], "segment": "0–0.94"}}
+    cited = {"V-113": v113, "T-206": t206, "V-219": v219}
+    act = {
+        **sample_plan_entry["activities"][0],
+        "item_kinds": [
+            {
+                "kind": "listening",
+                "options_from": "images",
+                "host": {"kind": "video", "ref": "V-219"},
+                "target_record": "W-243",
+                "option_records": ["I-205", "I-206"],
+            }
+        ],
+    }
+    plan = _citing(sample_plan_entry, ["V-113", "T-206", "V-219"], activities=[act])
+    prompt = _render(plan, sample_learner_state, cited)
+    assert "W-274" in _cited_block(prompt)
+    assert "T-210" in _cited_block(prompt)
+    assert _check(prompt, plan, sample_learner_state).errors == []
+
+    # Uncited record heading inside CITED_RECORDS must still fail.
+    bad_heading = prompt.replace(CITED_RECORDS_END, "\n### Record `V-999`\n- Kind: video\n" + CITED_RECORDS_END)
+    assert any("uncited_record_id" in e and "V-999" in e for e in _check(bad_heading, plan, sample_learner_state).errors)
+
+    # Uncited id in step or activity prose must still fail even when present in a cited record's body.
+    bad_step_prose = prompt.replace("First phonetics step.", "First phonetics step referencing T-210.")
+    assert any(
+        "uncited_record_id" in e and "T-210" in e for e in _check(bad_step_prose, plan, sample_learner_state).errors
+    )
+    bad_activity_prose = prompt.replace(
+        "Identify letter", "Identify letter with W-274"
+    )
+    assert any(
+        "uncited_record_id" in e and "W-274" in e for e in _check(bad_activity_prose, plan, sample_learner_state).errors
+    )
+
+    # Missing CITED_RECORDS markers must fail closed.
+    no_markers = prompt.replace(CITED_RECORDS_BEGIN, "")
+    errors = _check(no_markers, plan, sample_learner_state).errors
+    assert any(e.startswith("missing_cited_records_marker") for e in errors)
+    assert any("uncited_record_id" in e and "W-274" in e for e in errors)

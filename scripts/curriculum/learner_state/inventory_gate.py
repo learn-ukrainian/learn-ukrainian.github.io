@@ -238,6 +238,8 @@ def check_lesson(
     expanded: Any = None,
     expanded_path: Path | None = None,
     resolutions_path: Path | None = None,
+    draft: dict[str, Any] | None = None,
+    pack: dict[str, Any] | None = None,
     allow_missing_prior: bool = False,
     strict: bool = False,
 ) -> GateReport:
@@ -857,6 +859,41 @@ def check_lesson(
                         seen_teaching_forms.add((rec, ftag))
 
     # 6. Check lesson-level requirements
+    # Credit A1 ear-taught words whose letters are not yet taught (same rule as check_7_deterministic).
+    if level.lower() == "a1":
+        draft_doc = draft
+        if draft_doc is None:
+            draft_file = evidence_root / "_state" / slug / f"lesson-{lesson_n}.draft.yaml"
+            if draft_file.is_file() and (not Path(f"{draft_file}.lock").exists() or lock.check(draft_file)):
+                loaded_draft = yaml.safe_load(draft_file.read_text(encoding="utf-8"))
+                if isinstance(loaded_draft, dict):
+                    draft_doc = loaded_draft
+        pack_doc = pack
+        if pack_doc is None:
+            pack_file = evidence_root / f"{slug}.yaml"
+            if pack_file.is_file() and (not Path(f"{pack_file}.lock").exists() or lock.check(pack_file)):
+                loaded_pack = yaml.safe_load(pack_file.read_text(encoding="utf-8"))
+                if isinstance(loaded_pack, dict):
+                    pack_doc = loaded_pack
+        if draft_doc is not None and pack_doc is not None:
+            from scripts.build.fresh.listening import ear_taught_coverage
+
+            taught_letters = {letter.casefold() for letter in planned.letters if isinstance(letter, str)} | {
+                letter.casefold()
+                for letter in ((inv.get("phonetics") or {}).get("letters") or [])
+                if isinstance(letter, str)
+            }
+            ear_words, ear_forms = ear_taught_coverage(
+                draft_doc,
+                lesson,
+                pack_doc,
+                {"words": list(store_words.values())},
+                level=level,
+                taught_letters=taught_letters,
+            )
+            seen_records |= ear_words
+            seen_teaching_forms |= ear_forms
+
     # Core vocabulary of this lesson must appear
     for core_id in sorted(this_lesson_core_ids):
         if core_id not in seen_records:

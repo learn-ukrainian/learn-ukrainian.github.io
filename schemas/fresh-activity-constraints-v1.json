@@ -174,7 +174,10 @@
         "clips": "listening",
         "glosses": "listening",
         "images": "listening",
-        "letters": "letter",
+        "letters": [
+          "letter",
+          "listening"
+        ],
         "diagrams": "feature",
         "beats": "feature",
         "syllable-numbers": "feature",

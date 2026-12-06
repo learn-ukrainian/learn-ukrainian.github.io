@@ -1,0 +1,286 @@
+"""Read-only VESUM and Sources readers for the v9 compiler.
+
+Every reader returns plain data with a locator. Stores resolve through the storage
+topology and open read-only. Stress comes from the existing ULIF-first oracle
+(`scripts.verification.stress`): only ULIF and reviewed-override readings count as
+display evidence, so a trie-only reading stays unresolved.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import unicodedata
+from contextlib import ExitStack
+from pathlib import Path
+from typing import Any
+
+from lu_machinery.lib.readonly_sqlite import open_readonly
+from lu_machinery.storage.topology import StoreRefusal, resolve_store
+
+ACUTE = "́"
+DISPLAY_SOURCES = ("ulif", "override")
+ANNA_SOURCE = "anna-ohoiko-500-verbs"
+# v9 §5.B: the frozen corrected Anna-500 header parse.
+ANNA_PLACEHOLDERS = frozenset({"", "―", "—", "-"})
+ANNA_TOKEN = re.compile(r"^[а-яіїєґ']+$")
+
+
+class Refusal(ValueError):
+    """A fail-closed refusal with a typed reason."""
+
+
+def require(condition: object, reason: str) -> None:
+    if not condition:
+        raise Refusal(reason)
+
+
+def canonical(value: Any) -> bytes:
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+
+
+def digest(value: Any) -> str:
+    return hashlib.sha256(canonical(value)).hexdigest()
+
+
+def text_sha256(text: str) -> str:
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def plain(text: str) -> str:
+    return unicodedata.normalize("NFC", text.replace(ACUTE, ""))
+
+
+def single_mark_readings(stressed: str) -> list[str]:
+    """Split a dual-stress source spelling (ULIF «ма́ми́») into single-mark alternatives."""
+    bare = stressed.replace(ACUTE, "")
+    positions, index = [], 0
+    for char in stressed:
+        if char == ACUTE:
+            positions.append(index)
+        else:
+            index += 1
+    return [bare[:position] + ACUTE + bare[position:] for position in positions]
+
+
+def parse_anna_header(section_number: int, full_text: str) -> dict[str, list[str]]:
+    """Return {"imperf": [...], "perf": [...]} for one Anna-500 section (v9 §5.B steps 1-5)."""
+    lines = [line.strip() for line in full_text.splitlines() if line.strip()]
+    header = lines[0]
+    if section_number == 157:
+        header = re.sub(r"\s+I\s+", " | ", header, count=1)
+    elif section_number in (277, 341, 365):
+        header = lines[0] + re.sub(r"^[\ś]+", "", lines[1])
+    elif section_number == 383:
+        header = re.split(r"\s{3,}", lines[0])[-1]
+    header = re.split(r"\s+Present\s*/\s*Future", header, maxsplit=1)[0]
+    sides = header.split("|")
+    out: dict[str, list[str]] = {"imperf": [], "perf": []}
+    for aspect, side in zip(("imperf", "perf"), sides, strict=False):
+        for token in side.split(","):
+            token = re.sub(r"\[с[яь]\]", "", token).replace(ACUTE, "")
+            token = token.replace("’", "'").replace("`", "'").strip().lower()
+            if token in ANNA_PLACEHOLDERS:
+                continue
+            require(ANNA_TOKEN.match(token), f"anna_token_invalid:{section_number}:{token}")
+            out[aspect].append(token)
+    return out
+
+
+class SourceReaders:
+    """Bind one pinned Sources generation and the VESUM store for one compile."""
+
+    def __init__(self, root: Path, stack: ExitStack) -> None:
+        bindings = {}
+        for name in ("sources", "vesum"):
+            binding = resolve_store(name, root)
+            if isinstance(binding, StoreRefusal):
+                raise Refusal(f"{name}_store_unavailable:{binding.reason}")
+            bindings[name] = binding
+        self.generation = bindings["sources"].path.name.removesuffix(".db")
+        self.sources: Any = stack.enter_context(open_readonly(bindings["sources"].path))
+        self.vesum: Any = stack.enter_context(open_readonly(bindings["vesum"].path))
+        self._stress_cache: dict[tuple[str, str | None, str | None], dict[str, Any]] = {}
+        self._anna: dict[str, list[dict[str, Any]]] | None = None
+
+    def reset_caches(self) -> None:
+        self._stress_cache.clear()
+        self._anna = None
+
+    # ------------------------------------------------------------------ pins
+
+    def pins(self) -> dict[str, Any]:
+        from scripts.verification.stress import source_info
+
+        meta = sorted(map(list, self.vesum.execute("SELECT key, value FROM vesum_build_metadata")))
+        return {
+            "sources_generation": self.generation,
+            "vesum_build_sha256": digest(meta),
+            "stress_oracle_sha256": digest(source_info()),
+        }
+
+    # ------------------------------------------------------------------ VESUM
+
+    @staticmethod
+    def _form(row: Any) -> dict[str, Any]:
+        return {"id": row[0], "entry_id": row[1], "form": row[2], "lemma": row[3], "pos": row[4], "tags": row[5]}
+
+    def entry_forms(self, entry_id: int) -> list[dict[str, Any]]:
+        rows = self.vesum.execute(
+            "SELECT id, entry_id, word_form, lemma, pos, tags FROM forms_all WHERE entry_id=? ORDER BY id", (entry_id,)
+        )
+        return [self._form(row) for row in rows]
+
+    def lemma_entries(self, lemma: str, pos: str) -> list[int]:
+        """Entries whose citation row is the lemma itself (word_form == lemma) for one stored POS."""
+        rows = self.vesum.execute(
+            "SELECT DISTINCT entry_id FROM forms_all WHERE lemma=? AND word_form=? AND pos=? ORDER BY entry_id",
+            (lemma, lemma, pos),
+        )
+        return [row[0] for row in rows]
+
+    def forms_by_spelling(self, form: str, pos: str) -> list[dict[str, Any]]:
+        rows = self.vesum.execute(
+            "SELECT id, entry_id, word_form, lemma, pos, tags FROM forms_all WHERE word_form=? AND pos=? ORDER BY id",
+            (form, pos),
+        )
+        return [self._form(row) for row in rows]
+
+    def analyses(self, form: str) -> list[dict[str, Any]]:
+        rows = self.vesum.execute(
+            "SELECT id, entry_id, word_form, lemma, pos, tags FROM forms_all WHERE word_form=? ORDER BY id", (form,)
+        )
+        return [self._form(row) for row in rows]
+
+    def puls_level(self, lemma: str) -> str | None:
+        """Lowest PULS CEFR level listed for a lemma (A1 < A2 < B1 < B2 < C1), or None."""
+        rows = self.sources.execute("SELECT DISTINCT level FROM puls_cefr WHERE word=?", (lemma,)).fetchall()
+        levels = sorted(row[0] for row in rows if row[0])
+        return levels[0] if levels else None
+
+    # ------------------------------------------------------------------ ULIF
+
+    def ulif_entries(self, lemma: str) -> list[dict[str, Any]]:
+        rows = self.sources.execute(
+            "SELECT id, canonical_headword, grammatical_label, content_sha256, status, sense_gloss FROM ulif_dictua_entries "
+            "WHERE normalized_query=? ORDER BY id",
+            (lemma,),
+        )
+        return [
+            {"id": r[0], "headword": r[1], "label": r[2], "sha256": r[3], "status": r[4], "gloss": r[5] or ""}
+            for r in rows
+        ]
+
+    def ulif_forms(self, entry_id: int) -> list[dict[str, Any]]:
+        rows = self.sources.execute(
+            "SELECT id, form_unstressed, form_stressed, grammatical_tags, variant_order FROM ulif_forms "
+            "WHERE entry_id=? ORDER BY id",
+            (entry_id,),
+        )
+        return [
+            {"id": r[0], "form": r[1], "stressed": r[2], "tags": json.loads(r[3] or "[]"), "variant": r[4]}
+            for r in rows
+        ]
+
+    # ------------------------------------------------------------------ stress
+
+    def stress(self, form: str, tags: str | None, lemma: str | None) -> dict[str, Any]:
+        key = (form, tags, lemma)
+        if key not in self._stress_cache:
+            self._stress_cache[key] = self._stress(form, tags, lemma)
+        return self._stress_cache[key]
+
+    def _stress(self, form: str, tags: str | None, lemma: str | None) -> dict[str, Any]:
+        from scripts.verification.stress import verify_stress
+
+        result = verify_stress(form, tags=tags, lemma=lemma)
+        matches = result.get("matches") or []
+        if result["status"] == "ambiguous":
+            # Ambiguous stays unresolved unless every reading comes from one ULIF entry and no
+            # compatible VESUM analysis is left uncovered.
+            entries = {tuple(sorted({e.get("entry_id") for e in m.get("evidence") or []})) for m in matches}
+            if (
+                result.get("uncovered_vesum_analyses")
+                or any(m["source"] != "ulif" for m in matches)
+                or len(entries) != 1
+                or not all(next(iter(entries)))
+            ):
+                return {"state": "unresolved", "reason": "ambiguous_homograph", "readings": []}
+        elif result["status"] != "ok" or not matches:
+            return {"state": "unresolved", "reason": "no_dictionary_reading", "readings": []}
+        if any(match["source"] not in DISPLAY_SOURCES for match in matches):
+            return {"state": "unresolved", "reason": "trie_only", "readings": []}
+        readings: list[dict[str, Any]] = []
+        for match in matches:
+            if match["source"] == "override":
+                evidence = ["stress_overrides"]
+            else:
+                evidence = [f"ulif_forms:{e['id']}" for e in match.get("evidence") or []]
+            for reading in single_mark_readings(match["stressed_form"]):
+                if reading not in [r["reading"] for r in readings]:
+                    readings.append({"reading": reading, "evidence": evidence})
+        return {"state": "marked", "reason": None, "readings": readings}
+
+    # ------------------------------------------------------------------ dictionaries
+
+    def sum20_official(self, key: str) -> list[dict[str, Any]]:
+        """Official СУМ-20 rows, unquarantined only (v9 §2.B: COALESCE(quarantine_reason,'') = '')."""
+        rows = self.sources.execute(
+            "SELECT id, headword, article_text FROM sum20_articles WHERE normalized_lookup_key=? "
+            "AND COALESCE(quarantine_reason, '') = '' ORDER BY id",
+            (key,),
+        )
+        return [
+            {"table": "sum20_articles", "id": r[0], "headword": r[1], "article_text": r[2], "sha256": text_sha256(r[2])}
+            for r in rows
+        ]
+
+    def sum20_mirror(self, key: str) -> list[dict[str, Any]]:
+        from scripts.wiki import sum20_mirror
+
+        served = sum20_mirror.served_rows(self.sources, sum20_mirror.mirror_key(key))
+        return [
+            {
+                "table": "sum20_mirror_articles",
+                "id": row["id"],
+                "headword": row["headword"],
+                "article_text": row["article_text"],
+                "sha256": text_sha256(row["article_text"]),
+                "relation": relation,
+            }
+            for row, relation in served
+        ]
+
+    def vts(self, key: str) -> list[dict[str, Any]]:
+        """ВТС rows admitted by v9 §2.B: reference role, zero sovietization risk."""
+        rows = self.sources.execute(
+            "SELECT id, text FROM slovnyk_me_entries WHERE dictionary_slug='vts' AND use_role='reference' "
+            "AND sovietization_risk=0 AND normalized_word=? ORDER BY id",
+            (key,),
+        )
+        return [
+            {"table": "slovnyk_me_entries", "id": r[0], "article_text": r[1], "sha256": text_sha256(r[1])} for r in rows
+        ]
+
+    # ------------------------------------------------------------------ Anna-500 (cross-check only)
+
+    def anna_pairs(self) -> dict[str, list[dict[str, Any]]]:
+        """Lemma → Anna-500 sections that list it, with the partner side. Regression witness only."""
+        if self._anna is None:
+            index: dict[str, list[dict[str, Any]]] = {}
+            rows = self.sources.execute(
+                "SELECT section_number, full_text FROM textbook_sections WHERE source_file=? "
+                "ORDER BY CAST(section_number AS INTEGER)",
+                (ANNA_SOURCE,),
+            ).fetchall()
+            require(len(rows) == 500, "anna_500_section_count")
+            for number, text in rows:
+                parsed = parse_anna_header(int(number), text)
+                for aspect, other in (("imperf", "perf"), ("perf", "imperf")):
+                    for lemma in parsed[aspect]:
+                        index.setdefault(lemma, []).append(
+                            {"section": int(number), "aspect": aspect, "partners": parsed[other]}
+                        )
+            self._anna = index
+        return self._anna
