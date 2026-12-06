@@ -19,7 +19,7 @@ REASONS = {
     "required_form_unresolved": "обов'язкову форму не підтверджено джерелами",
     "required_stress_unresolved": "наголос обов'язкової форми не підтверджено (не вгадуємо)",
     "attested_slot_stress_unresolved": "наголос засвідченої форми не підтверджено (не вгадуємо)",
-    "impr_absence_unreviewed": "наказовий спосіб не засвідчено у ВЕСУМ, обмеження не перевірено",
+    "impr_absence_unreviewed": "наказового способу немає в прив'язаній статті ВЕСУМ, обмеження не перевірено",
     "noun_number_restriction_unreviewed": (
         "форми множини ще не прив'язано до значень картки, а позначки «тільки одн.» немає для кожного значення"
     ),
@@ -56,15 +56,15 @@ CELL_REASONS = {
     "ambiguous_homograph": "омографи з різним наголосом",
     "component_stress_unresolved": "наголос складника не підтверджено",
     "required_form_missing": "форму не засвідчено",
-    "plural_unattested_unverified": "у ВЕСУМ і прив'язаній статті УМІФ немає форм множини",
+    "plural_unattested_unverified": "у прив'язаних статтях ВЕСУМ і УМІФ немає форм множини",
     "ulif_entry_unparsed": "стаття УМІФ без таблиці форм",
     "aspect_label_conflict": "вид у словнику УМІФ не збігається з ВЕСУМ",
     "pos_label_conflict": "частина мови у словнику УМІФ не збігається",
-    "vesum_impr_absent": "немає у ВЕСУМ і УМІФ",
-    "impr_ulif_only": "є лише у словнику УМІФ, немає у ВЕСУМ",
+    "vesum_impr_absent": "немає в прив'язаних статтях ВЕСУМ і УМІФ",
+    "impr_ulif_only": "є лише в прив'язаній статті УМІФ, немає в статті ВЕСУМ",
     "pluralia_tantum_unconfirmed": "не підтверджено як множинний іменник",
     "constituent_form_unresolved": "складник не засвідчено",
-    "vesum_futr_synthetic_absent": "немає у ВЕСУМ",
+    "vesum_futr_synthetic_absent": "немає в прив'язаній статті ВЕСУМ",
 }
 SOURCE_NAMES = {
     "sum20_articles": "СУМ-20",
@@ -346,7 +346,7 @@ def render_card(card: dict[str, Any]) -> str:
         # A dictionary illustration is never a textbook passage, so it is never admitted (design §6.A).
         kind = "Словникова ілюстрація" if reason == "design_6a_passage_admission_required" else "Кандидат прикладу"
         candidates.append(
-            f"<li>{kind}, на картці не показано: {escape(example['text'])}{cite} <code>{escape(reason)}</code></li>"
+            f"<li>{kind} (на картці не показано): {escape(example['text'])}{cite} <code>{escape(reason)}</code></li>"
         )
     if not examples:
         # The card body says why it has no example; the codes stay in the audit details.
