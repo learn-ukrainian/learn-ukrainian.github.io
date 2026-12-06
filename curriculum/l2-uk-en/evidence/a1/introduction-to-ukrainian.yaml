@@ -1,5 +1,5 @@
 built_with:
-  mcp_commit: c8fb22a9553e623ca8da975fb001bd8cbb257ad7
+  mcp_commit: c8bcbbafab07b9903e9ec7666aa47c18e07dca21
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
   sources_db: f19b35c0d68f7aaf0a1cafdcc3a3b11bc6ff3bb18e10e35720a04dee9feecd13
@@ -672,222 +672,183 @@ videos:
   use: Optional whole-video listening preview of Ukrainian letter sounds with the picture visible; no acquired letters, word
     learning, decoding or pronunciation test.
 - channel: Ukrainian Lessons
-  checked:
-    content_type: audio/mpeg
-    date: '2026-12-06'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_pryvit.mp3
-    http_status: 200
+  checked: null
   id: V-002
   models:
     letters: []
     segment: 0–0.711678
     words:
     - W-074
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_pryvit.mp3
-  use: Dedicated public word recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for the informal
-    greeting.
+  url: /audio/a1/introduction-to-ukrainian/2_pryvit.mp3
+  use: 'Dedicated public word recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for the
+    informal greeting. Source file URL: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_pryvit.mp3. Same-origin
+    copy SHA-256: 9ad59ddaab7ee8360310eee4d8f9d3784ed71c54e6233be26550ce1943528a0b.'
 - channel: Ukrainian Lessons
-  checked:
-    content_type: audio/mpeg
-    date: '2026-12-06'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_dobroho_ranku.mp3
-    http_status: 200
+  checked: null
   id: V-003
   models:
     letters: []
     segment: 0–1.249070
     words:
     - W-288
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_dobroho_ranku.mp3
-  use: Dedicated public phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for the
-    morning greeting.
+  url: /audio/a1/introduction-to-ukrainian/3_dobroho_ranku.mp3
+  use: 'Dedicated public phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for the
+    morning greeting. Source file URL: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_dobroho_ranku.mp3.
+    Same-origin copy SHA-256: 25f1ab0dfd05c600c2774642a023954c4284ca6f3d5ab0425ec30bdf485cd705.'
 - channel: Ukrainian Lessons
-  checked:
-    content_type: audio/mpeg
-    date: '2026-12-06'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_dobryi_den.mp3
-    http_status: 200
+  checked: null
   id: V-004
   models:
     letters: []
     segment: 0–1.278118
     words:
     - W-287
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_dobryi_den.mp3
-  use: Dedicated public phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for the
-    daytime greeting.
+  url: /audio/a1/introduction-to-ukrainian/1_dobryi_den.mp3
+  use: 'Dedicated public phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for the
+    daytime greeting. Source file URL: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_dobryi_den.mp3.
+    Same-origin copy SHA-256: 7648d1def9d8e000922a493b83055bef5adf84f018f05299e6320e9d6d8f8e4b.'
 - channel: Ukrainian Lessons
-  checked:
-    content_type: audio/mpeg
-    date: '2026-12-06'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/4_dobryi_vechir.mp3
-    http_status: 200
+  checked: null
   id: V-005
   models:
     letters: []
     segment: 0–1.016689
     words:
     - W-289
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/4_dobryi_vechir.mp3
-  use: Dedicated public phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for the
-    evening greeting.
+  url: /audio/a1/introduction-to-ukrainian/4_dobryi_vechir.mp3
+  use: 'Dedicated public phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for the
+    evening greeting. Source file URL: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/4_dobryi_vechir.mp3.
+    Same-origin copy SHA-256: 75d84c9c4c5b23181b8037d3500290fb10714e4921ebc0b55659b5e39777aed3.'
 - channel: Ukrainian Lessons
-  checked:
-    content_type: audio/mpeg
-    date: '2026-12-06'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_do_pobachennia.mp3
-    http_status: 200
+  checked: null
   id: V-006
   models:
     letters: []
     segment: 0–1.190975
     words:
     - W-290
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_do_pobachennia.mp3
-  use: Dedicated public phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for the
-    polite farewell.
+  url: /audio/a1/introduction-to-ukrainian/23_do_pobachennia.mp3
+  use: 'Dedicated public phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for the
+    polite farewell. Source file URL: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_do_pobachennia.mp3.
+    Same-origin copy SHA-256: 6b27008a94b035fa25d83060d316c81c53d9c03fa7a0b0c09979ece0c144c859.'
 - channel: Ukrainian Lessons
-  checked:
-    content_type: audio/mpeg
-    date: '2026-12-06'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/9_diakuiu.mp3
-    http_status: 200
+  checked: null
   id: V-007
   models:
     letters: []
     segment: 0–0.813333
     words:
     - W-292
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/9_diakuiu.mp3
-  use: Dedicated public phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for thanking
-    someone.
+  url: /audio/a1/introduction-to-ukrainian/9_diakuiu.mp3
+  use: 'Dedicated public phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for thanking
+    someone. Source file URL: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/9_diakuiu.mp3. Same-origin
+    copy SHA-256: dea92971a89be420a9c59d87a81287409bfe24ae15ff356a9c1d34e5b8000ca0.'
 - channel: Ukrainian Lessons
-  checked:
-    content_type: audio/mpeg
-    date: '2026-12-06'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/8_bud_laska.mp3
-    http_status: 200
+  checked: null
   id: V-008
   models:
     letters: []
     segment: 0–1.016667
     words:
     - W-291
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/8_bud_laska.mp3
-  use: Dedicated public phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for please
-    and you're welcome.
+  url: /audio/a1/introduction-to-ukrainian/8_bud_laska.mp3
+  use: 'Dedicated public phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for please
+    and you''re welcome. Source file URL: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/8_bud_laska.mp3.
+    Same-origin copy SHA-256: b297c7173262803ad0965d6fe1ae107fc6f9908f3617c94471c986f183839f77.'
 - channel: Ukrainian Lessons
-  checked:
-    content_type: audio/mpeg
-    date: '2026-12-06'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/7_vybachte.mp3
-    http_status: 200
+  checked: null
   id: V-009
   models:
     letters: []
     segment: 0–0.973107
     words:
     - W-293
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/7_vybachte.mp3
-  use: Dedicated public phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for excuse
-    me.
+  url: /audio/a1/introduction-to-ukrainian/7_vybachte.mp3
+  use: 'Dedicated public phrase recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for excuse
+    me. Source file URL: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/7_vybachte.mp3. Same-origin copy
+    SHA-256: 44283822461a7de468e593589ecd9982005a0f43eb4453f74efcc5d4f7974eff.'
 - channel: Ukrainian Lessons
-  checked:
-    content_type: audio/mpeg
-    date: '2026-12-06'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2019/09/2.-buvaj.mp3
-    http_status: 200
+  checked: null
   id: V-010
   models:
     letters: []
     segment: 0–0.987710
     words:
     - W-294
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2019/09/2.-buvaj.mp3
-  use: Dedicated public phrase recording linked by the publisher at https://www.ukrainianlessons.com/goodbye-in-ukrainian/
-    for the informal farewell.
+  url: /audio/a1/introduction-to-ukrainian/2_buvaj.mp3
+  use: 'Dedicated public phrase recording linked by the publisher at https://www.ukrainianlessons.com/goodbye-in-ukrainian/
+    for the informal farewell. Source file URL: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2019/09/2.-buvaj.mp3.
+    Same-origin copy SHA-256: 2eefd1b2bd56e961917e2daa355c98974c7f05d463a8e13810c8af244166bf90.'
 - channel: Ukrainian Lessons
-  checked:
-    content_type: audio/mpeg
-    date: '2026-12-06'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/90_ranok.mp3
-    http_status: 200
+  checked: null
   id: V-011
   models:
     letters: []
     segment: 0–1.016689
     words:
     - W-237
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/90_ranok.mp3
-  use: Dedicated public word recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for morning.
+  url: /audio/a1/introduction-to-ukrainian/90_ranok.mp3
+  use: 'Dedicated public word recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for morning.
+    Source file URL: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/90_ranok.mp3. Same-origin copy SHA-256:
+    68e87c992df24f974f187d9f48a7ad4422d97db0cdd88c550227ddbb8f39fe5e.'
 - channel: Ukrainian Lessons
-  checked:
-    content_type: audio/mpeg
-    date: '2026-12-06'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/88_den.mp3
-    http_status: 200
+  checked: null
   id: V-012
   models:
     letters: []
     segment: 0–0.900476
     words:
     - W-076
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/88_den.mp3
-  use: Dedicated public word recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for day.
+  url: /audio/a1/introduction-to-ukrainian/88_den.mp3
+  use: 'Dedicated public word recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for day.
+    Source file URL: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/88_den.mp3. Same-origin copy SHA-256:
+    4405d24d183f90dd0be027a1674e0d4c5404f0c34d6b6ebeff4fc3cbefe6ec1e.'
 - channel: Ukrainian Lessons
-  checked:
-    content_type: audio/mpeg
-    date: '2026-12-06'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/91_vechir.mp3
-    http_status: 200
+  checked: null
   id: V-013
   models:
     letters: []
     segment: 0–0.987642
     words:
     - W-200
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/91_vechir.mp3
-  use: Dedicated public word recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for evening.
+  url: /audio/a1/introduction-to-ukrainian/91_vechir.mp3
+  use: 'Dedicated public word recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for evening.
+    Source file URL: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/91_vechir.mp3. Same-origin copy SHA-256:
+    ca817047a11d8ce2f96f6589bc5b6128d499f33cb6597f7e84aeaa7ecfb2fbfb.'
 - channel: Ukrainian Lessons
-  checked:
-    content_type: audio/mpeg
-    date: '2026-12-06'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/89_nich.mp3
-    http_status: 200
+  checked: null
   id: V-014
   models:
     letters: []
     segment: 0–1.016667
     words:
     - W-220
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/89_nich.mp3
-  use: Dedicated public word recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for night.
+  url: /audio/a1/introduction-to-ukrainian/89_nich.mp3
+  use: 'Dedicated public word recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for night.
+    Source file URL: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/89_nich.mp3. Same-origin copy SHA-256:
+    bf4991434850169a3cd8ce2ac7db75d91605665d6a136d7ecbc2ba66ed627ea6.'
 - channel: Ukrainian Lessons
-  checked:
-    content_type: audio/mpeg
-    date: '2026-12-06'
-    final_url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/5_tak.mp3
-    http_status: 200
+  checked: null
   id: V-015
   models:
     letters: []
     segment: 0–0.595488
     words:
     - W-096
-  url: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/5_tak.mp3
-  use: Dedicated public word recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for yes.
+  url: /audio/a1/introduction-to-ukrainian/5_tak.mp3
+  use: 'Dedicated public word recording linked by the publisher at https://www.ukrainianlessons.com/ph-essential/ for yes.
+    Source file URL: https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/5_tak.mp3. Same-origin copy SHA-256:
+    678184dce1140fd50d0d7c9c65bb1cf565c6bb3cb84cba6edac12591a6b5d992.'
 - channel: Shtooka Project, via Wikimedia Commons
-  checked:
-    content_type: application/ogg
-    date: '2026-12-06'
-    final_url: https://upload.wikimedia.org/wikipedia/commons/2/26/Uk-%D0%B4%D0%BE%D0%B1%D1%80%D0%B5.ogg
-    http_status: 200
+  checked: null
   id: V-016
   models:
     letters: []
     segment: 0–1.350000
     words:
     - W-236
-  url: https://upload.wikimedia.org/wikipedia/commons/2/26/Uk-%D0%B4%D0%BE%D0%B1%D1%80%D0%B5.ogg
-  use: Native pronunciation by Галя Раптова, credited with Nicolas Vion, licensed under CC BY 3.0 US (https://creativecommons.org/licenses/by/3.0/us/),
+  url: /audio/a1/introduction-to-ukrainian/uk_dobre.ogg
+  use: 'Native pronunciation by Галя Раптова, credited with Nicolas Vion, licensed under CC BY 3.0 US (https://creativecommons.org/licenses/by/3.0/us/),
     Commons file https://commons.wikimedia.org/w/index.php?oldid=1118859417&title=File%3AUk-%D0%B4%D0%BE%D0%B1%D1%80%D0%B5.ogg.
+    Source file URL: https://upload.wikimedia.org/wikipedia/commons/2/26/Uk-%D0%B4%D0%BE%D0%B1%D1%80%D0%B5.ogg. Same-origin
+    copy SHA-256: 252a700aa08d855accf35ab1cd31a0b900bbaaaf59d214c90319c369c6b64e03.'
