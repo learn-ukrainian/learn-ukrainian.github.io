@@ -38,7 +38,7 @@ async function selectDeckInSettings(page: Page, name: RegExp): Promise<void> {
   await expect(page.getByTestId('practice-settings-drawer')).toBeHidden();
 }
 
-test('browse supports search, category, and letter entry points without dumping all cards', async ({ page }) => {
+test('browse supports category, letter, and in-letter filter entry points without dumping all cards', async ({ page }) => {
   await page.goto('/lexicon/browse/');
 
   const cards = page.locator('.atlas-index-item');
@@ -46,22 +46,27 @@ test('browse supports search, category, and letter entry points without dumping 
   await expect(page.getByText(/Оберіть літеру алфавіту/)).toBeVisible();
 
   const search = page.locator('[data-index-search]');
+  await expect(search).toBeDisabled();
+
+  await page.locator('[data-chip="avoid"]').click();
+  await expect.poll(() => cards.count()).toBeGreaterThanOrEqual(1);
+  expect(new URL(page.url()).searchParams.get('cls')).toBe('avoid');
+  await expect(page.getByRole('heading', { name: 'уникати' })).toBeVisible();
+  await expect(search).toBeEnabled();
+
+  await page.locator('[data-chip="avoid"]').click();
+  await expect.poll(() => new URL(page.url()).searchParams.has('cls')).toBe(false);
+  await page.locator('[data-letter="О"]').click();
+  await expect.poll(() => cards.count()).toBeGreaterThanOrEqual(1);
+  await expect(page.getByRole('heading', { name: 'О', exact: true })).toBeVisible();
+  expect(new URL(page.url()).searchParams.get('letter')).toBe('О');
   await expect(search).toBeEnabled();
   await search.fill('офіс');
   await expect(page.locator('.atlas-index-link', { hasText: 'офіс' })).toBeVisible();
   expect(new URL(page.url()).searchParams.get('q')).toBe('офіс');
 
   await search.fill('');
-  await expect(cards).toHaveCount(0);
   await expect.poll(() => new URL(page.url()).searchParams.has('q')).toBe(false);
-
-  await page.locator('[data-chip="avoid"]').click();
-  await expect.poll(() => cards.count()).toBeGreaterThanOrEqual(1);
-  expect(new URL(page.url()).searchParams.get('cls')).toBe('avoid');
-  await expect(page.getByRole('heading', { name: 'уникати' })).toBeVisible();
-
-  await page.locator('[data-chip="avoid"]').click();
-  await expect.poll(() => new URL(page.url()).searchParams.has('cls')).toBe(false);
   await page.locator('[data-letter="Д"]').click();
   await expect.poll(() => cards.count()).toBeGreaterThanOrEqual(1);
   await expect(page.getByRole('heading', { name: 'Д', exact: true })).toBeVisible();
@@ -858,21 +863,7 @@ test('A8a: an Atlas-only custom-deck key gets its route while a true orphan stay
     }
     await route.fulfill({ status: 404, contentType: 'application/json', body: '{}' });
   });
-  await page.route('**/lexicon/search-shards.json', (route) =>
-    route.fulfill({
-      contentType: 'application/json',
-      body: JSON.stringify({
-        schema: 'atlas-search-shards',
-        schemaVersion: 1,
-        total: 1,
-        shardCount: 1,
-        fullIndex: { path: '/lexicon/search-index.json', count: 1, bytes: 1, sha256: 'full' },
-        prefixMap: { к: 'u043a' },
-        shards: { u043a: { path: '/lexicon/search/u043a.json', count: 1, bytes: 1, sha256: 'cat' } },
-      }),
-    }),
-  );
-  await page.route('**/lexicon/search/u043a.json', (route) =>
+  await page.route('**/lexicon/browse/%D0%9A.json', (route) =>
     route.fulfill({
       contentType: 'application/json',
       body: JSON.stringify([{ l: 'кіт', s: 'кіт', g: 'cat', t: 'lemma', c: 'A1' }]),

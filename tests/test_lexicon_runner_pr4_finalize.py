@@ -342,7 +342,12 @@ def test_sealed_search_preserves_articles_aliases_and_form_routes(
     assert {row["slug"] for row in records if row["kind"] == "article"} == {"alpha", "gamma"}
     assert {row["slug"] for row in records if row["kind"] == "form_route"} == {"beta"}
     assert next(row["entry"] for row in records if row["slug"] == "alpha") == alpha
-    rows = json.loads((out / "vendor-dist/lexicon/search-index.json").read_bytes())
+    from scripts.deploy.vendor_atlas_tree import build_pinned_search
+
+    rows, aliases, _ = build_pinned_search(out / "vendor-dist")
+    assert not (out / "vendor-dist/lexicon/search-index.json").exists()
+    assert not (out / "vendor-dist/lexicon/search-aliases.json").exists()
+    assert not (out / "vendor-dist/lexicon/search").exists()
     assert rows == [
         {
             "s": "alpha",
@@ -359,7 +364,6 @@ def test_sealed_search_preserves_articles_aliases_and_form_routes(
 
     established, = build_index([alpha])
     assert (rows[0]["g"], rows[0]["p"]) == (established["g"], established["p"])
-    aliases = json.loads((out / "vendor-dist/lexicon/search-aliases.json").read_bytes())
     assert aliases == [
         {"a": "beta", "s": "alpha", "h": "Alpha head", "k": "inflected_form"},
         {"a": "Explicit alias", "s": "alpha", "h": "Alpha head", "k": "spelling_variant"},

@@ -269,7 +269,7 @@ jobs:
           Path(os.environ['ARCHIVE_PATH']).write_bytes(archive)
           PY
 
-      - name: Prepare pinned Atlas search runtime
+      - name: Prepare pinned Atlas runtime for browse and A1 pages
         working-directory: .
         env:
           ATLAS_TREE_ASSET_ID: ${{ vars.ATLAS_TREE_ASSET_ID }}
@@ -278,7 +278,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: >-
           .venv/bin/python site/scripts/prepare-atlas-search.py
-          --dest "$RUNNER_TEMP/atlas-search-runtime"
+          --dest "$RUNNER_TEMP/atlas-runtime"
 
       - name: Save pinned Atlas runtime archive
         if: github.ref == 'refs/heads/main' && steps.atlas-runtime-cache.outputs.cache-hit != 'true'
@@ -301,7 +301,7 @@ jobs:
       # absent here (Vite inlines it); the build refuses to start if it is set.
       - name: Build Site
         env:
-          ATLAS_SEARCH_RUNTIME_TREE: ${{ runner.temp }}/atlas-search-runtime
+          ATLAS_SEARCH_RUNTIME_TREE: ${{ runner.temp }}/atlas-runtime
           ATLAS_STATIC_ROUTES: 'a1'
           ATLAS_WORD_CARD_PREVIEW: '1'
           ATLAS_WORD_CARD_RELEASE_PATH: ${{ steps.word-card-preview.outputs.release-path }}

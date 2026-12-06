@@ -17,6 +17,7 @@ from scripts.deploy.vendor_atlas_tree import (
     AdvertisementParityError,
     VendorError,
     build_archive_from_tree,
+    build_pinned_search,
     sha256_hex,
     vendor_atlas_tree,
 )
@@ -194,15 +195,23 @@ def test_vendor_preserves_producer_order_instead_of_unicode_order(tmp_path: Path
     metrics = vendor_atlas_tree(dist, sha256=digest, archive_path=archive)
 
     # Literal order from the established producer contract, never its sort helper.
+    projected_articles, projected_aliases, _ = build_pinned_search(dist)
     if endpoint == "articles":
         # generate_search_index.build_article_indexes queries display_head, slug,
         # then stably applies _uk_sort_key; equal heads therefore use slug order.
         expected = [articles[3], articles[2], articles[5], articles[0], articles[1], articles[4]]
-        for path in ("lexicon/search-index.json", "api/lexicon/search-index.json"):
-            assert json.loads((dist / path).read_bytes()) == expected
+        assert projected_articles == expected
     else:
         expected = [aliases[3], aliases[2], aliases[5], aliases[0], aliases[1], aliases[4], aliases[7], aliases[6]]
-        assert json.loads((dist / "lexicon/search-aliases.json").read_bytes()) == expected
+        assert projected_aliases == expected
+    for path in (
+        "lexicon/search-index.json",
+        "api/lexicon/search-index.json",
+        "lexicon/search-aliases.json",
+        "lexicon/search-shards.json",
+        "lexicon/search",
+    ):
+        assert not (dist / path).exists()
     assert metrics.search_parity["articles"] == 6
     assert metrics.search_parity["aliases"] == 8
     for field in ("advertisedOnly", "runtimeOnly"):
@@ -254,16 +263,14 @@ def test_vendor_preserves_public_gloss_and_sourced_gerund_backlink(
     archive, digest = _archive_for(tree, tmp_path)
     dist = tmp_path / "dist"
     vendor_atlas_tree(dist, sha256=digest, archive_path=archive)
-    for endpoint in ("lexicon/search-index.json", "api/lexicon/search-index.json"):
-        row, = json.loads((dist / endpoint).read_bytes())
-        assert row["g"] == established["g"] == expected
-        assert row.get("p") == established.get("p") == parent
-        assert row.get("cls") == established.get("cls") is None
-        assert row["s"] == "unit-article"
-    manifest = json.loads((dist / "lexicon/search-shards.json").read_bytes())
-    for desc in manifest["shards"].values():
-        row, = json.loads((dist / desc["path"].lstrip("/")).read_bytes())
-        assert (row["g"], row.get("p")) == (expected, parent)
+    projected_articles, _, _ = build_pinned_search(dist)
+    row, = projected_articles
+    assert row["g"] == established["g"] == expected
+    assert row.get("p") == established.get("p") == parent
+    assert row.get("cls") == established.get("cls") is None
+    assert row["s"] == "unit-article"
+    for endpoint in ("lexicon/search-index.json", "api/lexicon/search-index.json", "lexicon/search-shards.json", "lexicon/search"):
+        assert not (dist / endpoint).exists()
     for path, blob in frozen.items():
         assert (dist / path).read_bytes() == blob
 
@@ -802,18 +809,18 @@ def test_vendoring_replaces_equal_count_different_search_set_from_exact_pin(tmp_
                                 advertised_links_dir=dist / "lexicon")
 
     assert all(path.read_bytes() == blob for path, blob in daily_bytes.items())
-    assert not (dist / "lexicon/search/obsolete.json").exists()
-    rows = json.loads((dist / "lexicon/search-index.json").read_bytes())
-    assert rows == [article]
-    assert (dist / "api/lexicon/search-index.json").read_bytes() == (dist / "lexicon/search-index.json").read_bytes()
-    assert json.loads((dist / "lexicon/search-aliases.json").read_bytes()) == [alias]
-    shard_manifest = json.loads((dist / "lexicon/search-shards.json").read_bytes())
-    assert shard_manifest["total"] == 1
-    assert shard_manifest["fullIndex"]["sha256"] == sha256_hex((dist / "lexicon/search-index.json").read_bytes())
-    for desc in shard_manifest["shards"].values():
-        blob = (dist / desc["path"].lstrip("/")).read_bytes()
-        assert sha256_hex(blob) == desc["sha256"]
-        assert json.loads(blob) == [article]
+    for stale in (
+        "lexicon/search",
+        "lexicon/search/obsolete.json",
+        "lexicon/search-index.json",
+        "api/lexicon/search-index.json",
+        "lexicon/search-aliases.json",
+        "lexicon/search-shards.json",
+    ):
+        assert not (dist / stale).exists()
+    projected_articles, projected_aliases, _ = build_pinned_search(dist)
+    assert projected_articles == [article]
+    assert projected_aliases == [alias]
     assert metrics.search_parity["advertisedOnly"] == []
     assert metrics.search_parity["runtimeOnly"] == []
     assert metrics.search_parity["articleDuplicates"] == 0
@@ -847,8 +854,10 @@ def test_release_asset_entrypoint_projects_search_and_emits_pin_receipt(
     assert vendor.main([str(dist), "--sha256", digest, "--asset-id", "42",
                         "--repo", "fixture/runtime", "--metrics-out", str(metrics_path)]) == 0
     metrics = vendor.VendorMetrics(**json.loads(metrics_path.read_bytes()))
-    rows = json.loads((dist / "lexicon/search-index.json").read_bytes())
+    rows, _, _ = build_pinned_search(dist)
     assert [row["s"] for row in rows] == ["unit-article"]
+    assert not (dist / "lexicon/search-index.json").exists()
+    assert not (dist / "lexicon/search").exists()
     assert metrics.archive_sha256 == digest
     assert metrics.search_parity["articles"] == 1
     receipt = capsys.readouterr().out
@@ -1021,10 +1030,14 @@ def test_vendor_environment_pin_paths_preserve_dist_contract(
             assert not (dist / "atlas/sentinel").exists()
             for rel, blob in pinned.items():
                 assert (dist / rel).read_bytes() == blob
-            for endpoint in ("lexicon/search-index.json", "api/lexicon/search-index.json"):
-                assert json.loads((dist / endpoint).read_bytes()) == [
-                    {"s": "unit-article", "l": "Unit article", "g": "Unmodified gloss", "r": "Unit", "t": "lemma"},
-                ]
+            for endpoint in (
+                "lexicon/search-index.json",
+                "api/lexicon/search-index.json",
+                "lexicon/search-aliases.json",
+                "lexicon/search-shards.json",
+                "lexicon/search",
+            ):
+                assert not (dist / endpoint).exists()
 
 
 @pytest.mark.parametrize(

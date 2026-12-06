@@ -90,13 +90,15 @@ describe("WordAtlasArticle normalized DOM parity (PR3)", () => {
       });
       const referenceHtml = readFileSync(resolve(REF_DIR, meta.file), "utf8");
 
-      let left = normalizeArticleDom(referenceHtml);
-      let right = normalizeArticleDom(reactHtml);
+      const reference = new DOMParser().parseFromString(referenceHtml, "text/html");
+      // Dictionary search typeahead was removed from word pages (2026-12-05).
+      for (const node of reference.querySelectorAll(".atlas-typeahead")) node.remove();
+      const rendered = new DOMParser().parseFromString(reactHtml, "text/html");
+      expect(rendered.querySelectorAll(".atlas-typeahead")).toHaveLength(0);
+
       if (meta.slug in THIN_FIXTURES) {
         const model = buildWordAtlasArticleView(result.record, catalog.generatedAt, catalog.manifestVersion);
         expect(model.renderedTier).toEqual({ tier: "thin", richBuckets: THIN_FIXTURES[meta.slug] });
-        const reference = new DOMParser().parseFromString(referenceHtml, "text/html");
-        const rendered = new DOMParser().parseFromString(reactHtml, "text/html");
         const note = rendered.querySelector(".atlas-enrichment-note");
         expect(note?.getAttribute("data-atlas-tier")).toBe("thin");
         expect(note?.querySelector("p [data-loc=en]")?.textContent).toBe("This entry is being enriched.");
@@ -114,9 +116,9 @@ describe("WordAtlasArticle normalized DOM parity (PR3)", () => {
         // content, component links, Practice CTA and unavailable hint stay exact.
         for (const card of reference.querySelectorAll(".atlas-overview-card.pending")) card.remove();
         note?.remove();
-        left = normalizeArticleDom(reference.body.innerHTML);
-        right = normalizeArticleDom(rendered.body.innerHTML);
       }
+      const left = normalizeArticleDom(reference.body.innerHTML);
+      const right = normalizeArticleDom(rendered.body.innerHTML);
       if (left !== right) {
         const leftLines = left.split("\n");
         const rightLines = right.split("\n");
