@@ -1,19 +1,9 @@
-import {
-  isSearchRow,
-  isShardManifest,
-  rankMatches,
-  searchShardForQuery,
-  type SearchRow,
-  type SearchShardManifest,
-} from "./lexicon/search";
-
 /**
  * Site-wide `/search/` page (#12984).
  *
- * Page items (tracks, lessons, readings) are built into the page. Word Atlas
- * entries come from the same static prefix shards the Atlas typeahead reads
- * (`/lexicon/search-shards.json` + `/lexicon/search/<shard>.json`), so every
- * approved article is searchable without shipping the whole index.
+ * Page items (tracks, lessons, readings) are built into the page and filtered
+ * synchronously on the client with no network requests. Word Atlas navigation
+ * is provided via A–Я browse letter links (/lexicon/browse/?letter=…).
  */
 export interface SiteSearchItem {
   title: string;
@@ -24,10 +14,7 @@ export interface SiteSearchItem {
 }
 
 export const PAGE_RESULT_LIMIT = 24;
-export const ATLAS_RESULT_LIMIT = 12;
 export const SUGGESTED_LIMIT = 9;
-
-type Fetch = (input: string) => Promise<Pick<Response, "ok" | "status" | "json">>;
 
 const SEARCH_I18N = {
   en: {
@@ -61,64 +48,6 @@ export function matchPages(items: SiteSearchItem[], query: string, limit = PAGE_
     .slice(0, limit);
 }
 
-/** Rank Atlas rows with the Atlas typeahead's own matcher and map them to result links. */
-export function atlasItems(rows: SearchRow[], query: string, limit = ATLAS_RESULT_LIMIT): SiteSearchItem[] {
-  return rankMatches(rows, query.trim(), limit).map((row) => ({
-    title: row.l,
-    href: `/lexicon/${encodeURIComponent(row.s)}/`,
-    type: "Word Atlas",
-    track: row.c ?? "Atlas",
-    text: row.g ?? "",
-  }));
-}
-
-/**
- * Load the Atlas rows that can match `query`: the manifest once, then the one
- * shard for the query's first normalized character. A query whose first
- * character has no shard (for example "(чайний) сервіз") reads the full index,
- * as the Atlas typeahead does. Failed fetches reject and are not cached, so the
- * next query retries.
- */
-export function createAtlasRowLoader(fetchImpl: Fetch): (query: string) => Promise<SearchRow[]> {
-  let manifest: Promise<SearchShardManifest> | null = null;
-  const shards = new Map<string, Promise<SearchRow[]>>();
-
-  const loadManifest = () => {
-    manifest ??= fetchImpl("/lexicon/search-shards.json")
-      .then(async (response) => {
-        if (!response.ok) throw new Error(`search shard manifest fetch failed: ${response.status}`);
-        const data: unknown = await response.json();
-        if (!isShardManifest(data)) throw new Error("invalid search shard manifest");
-        return data;
-      })
-      .catch((error: unknown) => {
-        manifest = null;
-        throw error;
-      });
-    return manifest;
-  };
-
-  return async (query: string) => {
-    const loaded = await loadManifest();
-    const shard = searchShardForQuery(loaded, query) ?? loaded.fullIndex;
-    let rows = shards.get(shard.path);
-    if (!rows) {
-      rows = fetchImpl(shard.path)
-        .then(async (response) => {
-          if (!response.ok) throw new Error(`search shard fetch failed: ${response.status}`);
-          const data: unknown = await response.json();
-          return Array.isArray(data) ? data.filter(isSearchRow) : [];
-        })
-        .catch((error: unknown) => {
-          shards.delete(shard.path);
-          throw error;
-        });
-      shards.set(shard.path, rows);
-    }
-    return rows;
-  };
-}
-
 const escapeHtml = (value: unknown) =>
   String(value ?? "")
     .replace(/&/g, "&amp;")
@@ -126,8 +55,8 @@ const escapeHtml = (value: unknown) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
-/** Bind the `/search/` page: page matches render at once, Atlas matches when their shard arrives. */
-export function initSiteSearch(root: HTMLElement | null, fetchImpl: Fetch = (input) => fetch(input)): void {
+/** Bind the `/search/` page to filter inline course, lesson, and reading items without network fetches. */
+export function initSiteSearch(root: HTMLElement | null): void {
   if (!root) return;
   const input = root.querySelector<HTMLInputElement>("#course-search");
   const form = root.querySelector("form");
@@ -142,23 +71,19 @@ export function initSiteSearch(root: HTMLElement | null, fetchImpl: Fetch = (inp
 
   const items = JSON.parse(itemsJson) as SiteSearchItem[];
   const params = new URLSearchParams(window.location.search);
-  const loadAtlasRows = createAtlasRowLoader(fetchImpl);
   const strings = () => SEARCH_I18N[document.documentElement.dataset.chromeLocale === "uk" ? "uk" : "en"];
-  let request = 0;
 
-  const paint = (query: string, matches: SiteSearchItem[], pending: boolean) => {
+  const paint = (query: string, matches: SiteSearchItem[]) => {
     const s = strings();
     const q = query.trim();
-    loading.hidden = !pending || matches.length > 0;
-    empty.hidden = pending || matches.length !== 0 || !q;
+    loading.hidden = true;
+    empty.hidden = matches.length !== 0 || !q;
     heading.textContent = q ? `${s.resultsFor} "${query}"` : s.suggested;
     count.textContent = matches.length
       ? `${matches.length} ${matches.length === 1 ? s.match : s.matches} ${s.matchesInIndex}`
-      : q && !pending
+      : q
         ? s.noPagesMatched
-        : q
-          ? ""
-          : s.hint;
+        : s.hint;
     results.innerHTML = matches
       .map(
         (item) =>
@@ -167,37 +92,28 @@ export function initSiteSearch(root: HTMLElement | null, fetchImpl: Fetch = (inp
       .join("");
   };
 
-  const render = async (query: string) => {
-    const current = ++request;
+  const render = (query: string) => {
     error.hidden = params.get("state") !== "error";
     if (!error.hidden) {
       loading.hidden = true;
       return;
     }
     if (!query.trim()) {
-      paint(query, items.slice(0, SUGGESTED_LIMIT), false);
+      paint(query, items.slice(0, SUGGESTED_LIMIT));
       return;
     }
-    const pages = matchPages(items, query);
-    paint(query, pages, true);
-    let atlas: SiteSearchItem[] = [];
-    try {
-      atlas = atlasItems(await loadAtlasRows(query), query);
-    } catch {
-      // Atlas shards unavailable: page results still stand on their own.
-    }
-    if (current === request) paint(query, [...pages, ...atlas], false);
+    paint(query, matchPages(items, query));
   };
 
   if (input) {
     input.value = params.get("q") || "";
-    input.addEventListener("input", () => void render(input.value));
+    input.addEventListener("input", () => render(input.value));
   }
   form?.addEventListener("submit", (event) => {
     event.preventDefault();
     const query = input?.value || "";
     window.history.replaceState(null, "", query ? `/search/?q=${encodeURIComponent(query)}` : "/search/");
-    void render(query);
+    render(query);
   });
-  void render(input?.value || "");
+  render(input?.value || "");
 }

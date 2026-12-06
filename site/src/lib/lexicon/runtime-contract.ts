@@ -16,9 +16,6 @@ export interface LexiconRuntimeStatus {
   endpoints: {
     contract: string;
     status: string;
-    searchIndex: string;
-    searchAliases: string;
-    searchShards: string;
     dailyPool: string;
     browseShardTemplate: string;
     practiceIndexTemplate: string;
@@ -88,9 +85,6 @@ export interface LexiconApiContract {
       browseRecords: number;
       browseShards: number;
       endpoints: {
-        searchIndex: string;
-        searchAliases: string;
-        searchShards: string;
         browseShardTemplate: string;
       };
     };
@@ -276,14 +270,12 @@ export function buildLexiconRuntimeStatus(input: BuildRuntimeStatusInput): Lexic
     status,
     endpoints: {
       // Meta/status stay under /api/lexicon. Learner artifacts match the URLs
-      // LexiconPractice / Atlas typeahead / Daily Words actually fetch (/lexicon/…).
+      // Atlas browse / LexiconPractice / Daily Words actually fetch (/lexicon/…).
+      // Dictionary search JSON endpoints were removed (2026-12-05).
       // Hydrate still copies practice (and keeps twin routes) under /api/lexicon/
       // as a compatibility alias — see docs/runbooks/word-atlas-static-api.md.
       contract: "/api/lexicon/contract.json",
       status: "/api/lexicon/status.json",
-      searchIndex: "/lexicon/search-index.json",
-      searchAliases: "/lexicon/search-aliases.json",
-      searchShards: "/lexicon/search-shards.json",
       dailyPool: "/lexicon/daily-pool.json",
       browseShardTemplate: "/lexicon/browse/{letter}.json",
       practiceIndexTemplate: "/lexicon/practice-index.{level}.json",
@@ -357,9 +349,6 @@ export function buildLexiconApiContract(status: LexiconRuntimeStatus): LexiconAp
         browseRecords: status.publicAtlas.browseRecords,
         browseShards: status.publicAtlas.browseShards,
         endpoints: {
-          searchIndex: status.endpoints.searchIndex,
-          searchAliases: status.endpoints.searchAliases,
-          searchShards: status.endpoints.searchShards,
           browseShardTemplate: status.endpoints.browseShardTemplate,
         },
       },

@@ -25,6 +25,7 @@ import {
   type AtlasAttestationRow,
   type PasteCandidate,
 } from '../lib/lexicon/paste-text-vocab';
+import { firstUkrainianLetter, type UkrainianLetter } from '../lib/lexicon/levels';
 import { VesumFormShardClient } from '../lib/lexicon/vesum-form-shard';
 import type { PracticeClozeItem } from '../lib/lexicon/srs';
 import { syncCustomSetsToDrive, requestGoogleAccessToken, setInMemoryAccessToken, getInMemoryAccessToken, isGoogleSyncConfigured } from '../lib/lexicon/google-drive-sync';
@@ -39,27 +40,48 @@ interface LexiconCustomDeckManagerProps {
 
 type CandidateWord = PasteCandidate;
 
-// Module-level cache: the Atlas attestation index is ~4MB and shared by every
-// wizard open in this tab session, so fetch it once per shard base URL.
-const attestationIndexPromises = new Map<string, Promise<Map<string, AtlasAttestationRow>>>();
+// Module-level cache: per-letter Atlas browse shards shared across wizard opens
+// in this tab session, keyed by normalized shard base URL and Ukrainian letter.
+const attestationShardPromises = new Map<string, Promise<AtlasAttestationRow[]>>();
 
-export function loadAttestationIndex(shardBaseUrl: string): Promise<Map<string, AtlasAttestationRow>> {
-  const key = shardBaseUrl.trim().replace(/\/+$/, '');
-  let promise = attestationIndexPromises.get(key);
+function loadBrowseLetterShard(
+  base: string,
+  letter: UkrainianLetter,
+): Promise<AtlasAttestationRow[]> {
+  const cacheKey = `${base}::${letter}`;
+  let promise = attestationShardPromises.get(cacheKey);
   if (!promise) {
-    promise = fetch(`${key}/search-index.json`)
+    promise = fetch(`${base}/browse/${encodeURIComponent(letter)}.json`)
       .then((res) => {
-        if (!res.ok) throw new Error(`Attestation index fetch failed: ${res.status}`);
+        if (!res.ok) throw new Error(`Attestation shard fetch failed: ${res.status}`);
         return res.json() as Promise<AtlasAttestationRow[]>;
       })
-      .then((rows) => buildAtlasAttestationIndex(rows))
       .catch((err) => {
-        attestationIndexPromises.delete(key); // allow retry on next open
+        attestationShardPromises.delete(cacheKey); // allow retry on next open
         throw err;
       });
-    attestationIndexPromises.set(key, promise);
+    attestationShardPromises.set(cacheKey, promise);
   }
   return promise;
+}
+
+export async function loadAttestationIndex(
+  shardBaseUrl: string,
+  words: readonly string[],
+): Promise<Map<string, AtlasAttestationRow>> {
+  const base = shardBaseUrl.trim().replace(/\/+$/, '');
+  const letters = Array.from(
+    new Set(
+      words
+        .map((word) => firstUkrainianLetter(word))
+        .filter((letter): letter is UkrainianLetter => letter !== null),
+    ),
+  );
+  if (letters.length === 0) return new Map();
+  const shardRows = await Promise.all(
+    letters.map((letter) => loadBrowseLetterShard(base, letter)),
+  );
+  return buildAtlasAttestationIndex(shardRows.flat());
 }
 
 // Module-level cache: one VESUM form-shard client per shard base URL, reused
@@ -254,9 +276,16 @@ export function LexiconCustomDeckManager({
 
     setIsClassifying(true);
     setAttestationError(null);
+    // VesumFormShardClient.resolve() never throws — a shard fetch failure
+    // degrades the affected forms instead, surfaced via cefrCounts.degraded.
+    const vesumResults = await loadVesumShardClient(shardBaseUrl).resolve(uniqueWords);
+    const lookupWords = [
+      ...uniqueWords,
+      ...Array.from(vesumResults.values()).flatMap((result) => result.lemmas),
+    ];
     let index: Map<string, AtlasAttestationRow>;
     try {
-      index = await loadAttestationIndex(shardBaseUrl);
+      index = await loadAttestationIndex(shardBaseUrl, lookupWords);
     } catch {
       index = new Map();
       setAttestationError(
@@ -265,9 +294,6 @@ export function LexiconCustomDeckManager({
           : 'Could not verify words against the Atlas dictionary. All words are flagged unverified.',
       );
     }
-    // VesumFormShardClient.resolve() never throws — a shard fetch failure
-    // degrades the affected forms instead, surfaced via cefrCounts.degraded.
-    const vesumResults = await loadVesumShardClient(shardBaseUrl).resolve(uniqueWords);
     setIsClassifying(false);
 
     setCandidates(classifyPasteCandidates(uniqueWords, index, vesumResults));

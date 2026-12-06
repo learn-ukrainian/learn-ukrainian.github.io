@@ -842,7 +842,7 @@ async function readability(page: import('@playwright/test').Page, origin: string
   expect(results).toHaveLength(20); expect(captures).toHaveLength(10);
   expect(errors).toEqual([]); expect(failedRequests).toEqual([]); expect(consoleErrors).toEqual([]);
   expect(http.filter(response => response.status >= 400)).toEqual([]);
-  expect(http.some(response => response.url.endsWith('/lexicon/search-shards.json') && response.status === 200)).toBe(true);
+  expect(http.some(response => /\/lexicon\/search(-index|-aliases|-shards)?(\/|\.json)/.test(response.url))).toBe(false);
   writeFileSync(join(screens, 'operator-captures.json'), JSON.stringify({ captures, screenshotCount: captures.length * 2,
     unequalPairs: captures.filter(c => c.initial.sha256 !== c.creditsOpened.sha256).length, errors, failedRequests, consoleErrors, http, navigation }, null, 2));
   await info.attach('operator-captures', { path: join(screens, 'operator-captures.json'), contentType: 'application/json' });
@@ -1273,7 +1273,7 @@ test.describe('release controls R01-R16 and R10b', () => {
   });
 });
 
-// C37 candidate search on an actual Pages-style build. Configure
+// C37 candidate navigation on an actual Pages-style build. Configure
 // ATLAS_WORD_CARD_C37_ROOT with the public release dist and, for the both-pane
 // control, ATLAS_WORD_CARD_C37_CONTROLS_ROOT with the flag-enabled fixture dist.
 // Run through playwright.word-card-search.config.ts; every other run skips this group.
@@ -1301,7 +1301,7 @@ async function c37Server(root: string): Promise<C37Server> {
   return { origin: `http://127.0.0.1:${address.port}`, close: () => app.close() };
 }
 
-test.describe('C37 candidate in-page search', () => {
+test.describe('C37 candidate Atlas navigation', () => {
   test.skip(!c37Root, 'ATLAS_WORD_CARD_C37_ROOT is not set');
   let publicServer: C37Server;
   let controlsServer: C37Server | undefined;
@@ -1311,7 +1311,7 @@ test.describe('C37 candidate in-page search', () => {
   });
   test.afterAll(async () => { await publicServer?.close(); await controlsServer?.close(); });
 
-  test('C37 exposes bound search, Atlas return link and page label on every word and card route', async ({ page }, info) => {
+  test('C37 exposes Atlas return link, page label, and zero typeahead on every word and card route', async ({ page }, info) => {
     test.setTimeout(1_800_000);
     const tally = Object.fromEntries(C37_WORD_CLASSES.map(name => [name, { discovered: c37Inventory.routes.filter(r => r.class === name).length,
       run: 0, pass: 0, fail: [] as string[] }]));
@@ -1321,15 +1321,7 @@ test.describe('C37 candidate in-page search', () => {
       try {
         await page.goto(publicServer.origin + route.path, { waitUntil: 'domcontentloaded' });
         const candidate = page.getByRole('region', { name: 'Candidate presentation', exact: true });
-        const widget = candidate.locator('[data-atlas-typeahead]');
-        await expect(widget).toHaveCount(1);
-        await expect(widget).toHaveAttribute('data-atlas-typeahead-ready', 'true', { timeout: 5000 });
-        const input = page.locator('#atlas-candidate-search-input');
-        await expect(input).toHaveCount(1);
-        await expect(input).toHaveAttribute('role', 'combobox');
-        await expect(input).toHaveAttribute('aria-controls', 'atlas-candidate-search-list');
-        await expect(page.locator('#atlas-candidate-search-list')).toHaveCount(1);
-        await expect(page.locator('#atlas-candidate-search-list')).toHaveAttribute('role', 'listbox');
+        await expect(candidate.locator('[data-atlas-typeahead], #atlas-candidate-search-input')).toHaveCount(0);
         await expect(candidate.getByRole('link', { name: 'До Атласу', exact: true })).toHaveAttribute('href', '/lexicon/');
         await expect(candidate.getByText('Атлас слів (Лексикон)', { exact: true })).toBeVisible();
         bucket.pass += 1;
@@ -1344,46 +1336,43 @@ test.describe('C37 candidate in-page search', () => {
   });
 
   for (const [viewport, size] of [['desktop', { width: 1440, height: 1000 }], ['phone', { width: 390, height: 844 }]] as const) {
-    test(`C37 real index results, arrow selection and Enter navigate on ${viewport}`, async ({ page }, info) => {
+    test(`C37 Atlas browse navigation reaches real articles on ${viewport}`, async ({ page }, info) => {
       test.setTimeout(180_000);
       await page.setViewportSize(size);
       const seen: string[] = [];
       for (const name of C37_WORD_CLASSES) {
         const route = c37Inventory.routes.find(item => item.class === name)!;
         await page.goto(publicServer.origin + route.path);
-        await expect(page.locator('[data-atlas-typeahead]')).toHaveAttribute('data-atlas-typeahead-ready', 'true', { timeout: 5000 });
-        const input = page.locator('#atlas-candidate-search-input');
-        await input.fill('чит');
-        const options = page.locator('#atlas-candidate-search-list [role="option"][data-slug]');
-        await expect(options.first()).toBeVisible();
-        const slug = await options.first().getAttribute('data-slug');
-        expect(slug && c37SearchSlugs.has(slug), `${route.class}: first result comes from the committed search index`).toBe(true);
-        await input.press('ArrowDown');
-        await expect(options.first()).toHaveAttribute('aria-selected', 'true');
-        await input.press('Enter');
+        await expect(page.locator('[data-atlas-typeahead]')).toHaveCount(0);
+        await page.getByRole('region', { name: 'Candidate presentation', exact: true })
+          .getByRole('link', { name: 'До Атласу', exact: true }).click();
+        await page.waitForURL(url => url.pathname === '/lexicon/');
+        const letterLink = page.locator('.lexicon-letter-grid a').first();
+        await expect(letterLink).toBeVisible();
+        await letterLink.click();
+        await page.waitForURL(url => url.pathname === '/lexicon/browse/');
+        const articleLink = page.locator('[data-index-list] a[href^="/lexicon/"]').first();
+        await expect(articleLink).toBeVisible({ timeout: 15_000 });
+        const href = await articleLink.getAttribute('href');
+        const slug = href ? decodeURIComponent(href.replace(/^\/lexicon\/|\/$/g, '')) : null;
+        expect(slug && c37SearchSlugs.has(slug), `${route.class}: browse link resolves to a known Atlas slug`).toBe(true);
+        await articleLink.click();
         await page.waitForURL(url => url.pathname === `/lexicon/${encodeURIComponent(slug!)}/`);
         const heading = await expectCurrentAtlasArticle(page, slug!, `${viewport} ${route.class} ${route.path}`);
         seen.push(`${viewport} ${route.class} ${route.path} -> ${slug} -> ${heading}`);
       }
-      await info.attach(`c37-keyboard-${viewport}`, { body: seen.join('\n'), contentType: 'text/plain' });
+      await info.attach(`c37-browse-${viewport}`, { body: seen.join('\n'), contentType: 'text/plain' });
     });
   }
 
   test('C37 URL-only navigation fails the article-arrival assertion (genuine negative control)', async ({ page }, info) => {
     test.setTimeout(120_000);
     if (!publicServer) throw Error('C37 public root is not configured');
-    const route = c37Inventory.routes.find(item => item.class === 'word-page')!;
-    await page.goto(publicServer.origin + route.path);
-    await expect(page.locator('[data-atlas-typeahead]')).toHaveAttribute('data-atlas-typeahead-ready', 'true', { timeout: 5000 });
-    const input = page.locator('#atlas-candidate-search-input');
-    await input.fill('чит');
-    const options = page.locator('#atlas-candidate-search-list [role="option"][data-slug]');
-    await expect(options.first()).toBeVisible();
-    const slug = await options.first().getAttribute('data-slug');
-    if (!slug) throw Error('No search result slug');
-    await input.press('ArrowDown');
-    await input.press('Enter');
-    await page.waitForURL(url => url.pathname === `/lexicon/${encodeURIComponent(slug)}/`);
+    const slug = c37SearchSlugs.has('читати')
+      ? 'читати'
+      : [...c37SearchSlugs].find(item => item.length >= 4 && /^[а-яіїєґ]+$/u.test(item));
+    if (!slug) throw Error('No suitable Atlas slug for negative control');
+    await page.goto(publicServer.origin + `/lexicon/${encodeURIComponent(slug)}/`);
     const heading = await expectCurrentAtlasArticle(page, slug, 'negative-control baseline');
     // A prefix-only URL spoof leaves the real article in place.
     const other = slug.slice(0, -1);
@@ -1433,32 +1422,17 @@ test.describe('C37 candidate in-page search', () => {
     await page.waitForURL(url => url.pathname === '/lexicon/');
     const landing = page.locator('[data-word-atlas]');
     await expect(landing).toBeVisible();
-    await expect(landing.locator('#lexicon-landing-search-input')).toBeVisible();
+    await expect(landing.locator('.lexicon-letter-grid a').first()).toBeVisible();
   });
 
-  test('C37 current and candidate controls stay unique and independent', async ({ page }) => {
+  test('C37 current and candidate panes stay free of removed search widgets', async ({ page }) => {
     test.skip(!c37ControlsRoot, 'ATLAS_WORD_CARD_C37_CONTROLS_ROOT is not set');
     await page.goto(controlsServer!.origin + '/lexicon-v2/compare/kliuch-1/');
-    const currentInput = page.locator('#atlas-article-search-input');
-    const candidateInput = page.locator('#atlas-candidate-search-input');
-    await expect(page.locator('[data-atlas-typeahead]')).toHaveCount(2);
-    await expect(currentInput).toHaveAttribute('aria-controls', 'atlas-article-search-list');
-    await expect(candidateInput).toHaveAttribute('aria-controls', 'atlas-candidate-search-list');
-    for (const widget of await page.locator('[data-atlas-typeahead]').all())
-      await expect(widget).toHaveAttribute('data-atlas-typeahead-ready', 'true', { timeout: 5000 });
-    await candidateInput.fill('чит');
-    const candidateOptions = page.locator('#atlas-candidate-search-list [role="option"][data-slug]');
-    await expect(candidateOptions.first()).toBeVisible();
-    const candidateCount = await candidateOptions.count();
-    await currentInput.fill('чит');
-    await expect(page.locator('#atlas-article-search-list [role="option"][data-slug]').first()).toBeVisible();
-    await expect(candidateOptions).toHaveCount(candidateCount);
-    await expect(candidateInput).toHaveValue('чит');
-    await expect(currentInput).toHaveValue('чит');
-    const slug = await candidateOptions.first().getAttribute('data-slug');
-    await candidateInput.press('ArrowDown');
-    await candidateInput.press('Enter');
-    await page.waitForURL(url => url.pathname === `/lexicon/${encodeURIComponent(slug!)}/`);
+    await expect(page.locator('[data-atlas-typeahead], #atlas-article-search-input, #atlas-candidate-search-input')).toHaveCount(0);
+    await expect(
+      page.getByRole('region', { name: 'Candidate presentation', exact: true })
+        .getByRole('link', { name: 'До Атласу', exact: true }),
+    ).toHaveAttribute('href', '/lexicon/');
   });
 
   test('C37 keeps the two release summaries free of candidate search', async ({ page }) => {

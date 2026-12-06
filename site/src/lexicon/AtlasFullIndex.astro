@@ -96,12 +96,13 @@ const totalLabelEn = `${totalCount.toLocaleString("en-US")} atlas entries · ${U
   }
 
   <label class="atlas-index-filter">
-  <span>Пошук в Атласі</span>
+  <span>Фільтр у вибраній літері</span>
   <input
     type="search"
     data-index-search
-    placeholder="Шукати слово, переклад або латинку"
+    placeholder="Оберіть літеру, щоб фільтрувати слова"
     autocomplete="off"
+    disabled
   />
 </label>
 
@@ -159,7 +160,6 @@ type BrowseRow = {
   };
 
   const CHUNK_SIZE = 150;
-  const GLOBAL_SEARCH_LIMIT = 200;
   const alphabet = new Set<string>(UKRAINIAN_ALPHABET);
   const atlasEntryNoun = (count: number): string => {
     const mod100 = Math.abs(count) % 100;
@@ -216,8 +216,6 @@ type BrowseRow = {
   const letterButtons = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-letter]"));
   const chipButtons = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-chip]"));
   const cache = new Map<string, BrowseRow[]>();
-  let globalSearchRows: BrowseRow[] | null = null;
-  let globalSearchRequest: Promise<BrowseRow[]> | null = null;
   const state: {
     letter: string | null;
     cls: string | null;
@@ -259,54 +257,11 @@ type BrowseRow = {
     return flaggedRows.filter((row) => row.cls === state.cls);
   };
 
-  const loadGlobalSearchRows = async (): Promise<BrowseRow[]> => {
-    if (globalSearchRows) return globalSearchRows;
-    if (!globalSearchRequest) {
-      globalSearchRequest = fetch("/lexicon/search-index.json")
-        .then((response) => {
-          if (!response.ok) throw new Error(`HTTP ${response.status}`);
-          return response.json() as Promise<BrowseRow[]>;
-        })
-        .then((rows) => {
-          globalSearchRows = rows;
-          return rows;
-        })
-        .catch((error) => {
-          globalSearchRequest = null;
-          throw error;
-        });
-    }
-    return globalSearchRequest;
-  };
-
-  const refreshNoLetterRows = async (): Promise<void> => {
+  const refreshNoLetterRows = (): void => {
     if (state.letter) return;
-    const query = normalize(state.q).trim();
     state.visibleLimit = CHUNK_SIZE;
     state.overflow = 0;
-    if (!query) {
-      setNoLetterRows(categoryRows());
-      render();
-      return;
-    }
-    state.loading = true;
-    state.error = null;
-    render();
-    try {
-      const rows = await loadGlobalSearchRows();
-      if (state.letter || normalize(state.q).trim() !== query) return;
-      const matches = rows.filter((row) => {
-        if (state.cls && row.cls !== state.cls) return false;
-        return normalize(row.hay ?? [row.l, row.g ?? "", row.r ?? ""].join(" ")).includes(query);
-      });
-      setNoLetterRows(matches.slice(0, GLOBAL_SEARCH_LIMIT), Math.max(0, matches.length - GLOBAL_SEARCH_LIMIT));
-    } catch {
-      if (state.letter || normalize(state.q).trim() !== query) return;
-      state.rows = [];
-      state.overflow = 0;
-      state.loading = false;
-      state.error = "Не вдалося завантажити пошук";
-    }
+    setNoLetterRows(categoryRows());
     render();
   };
 
@@ -319,10 +274,6 @@ type BrowseRow = {
       }
       if (state.error) {
         setStatusText(state.error);
-        return;
-      }
-      if (state.q.trim()) {
-        setStatusText(`${state.cls ? `${CLS_LABELS[state.cls] ?? state.cls}: ` : ""}${filteredCount} збігів`);
         return;
       }
       if (state.cls) {
@@ -358,8 +309,13 @@ type BrowseRow = {
         button.setAttribute("aria-pressed", String(button.dataset.chip === state.cls));
     }
     if (searchInput) {
-      searchInput.disabled = false;
-      searchInput.placeholder = state.letter ? "Фільтрувати слова цієї літери" : "Шукати слово, переклад або латинку";
+      const canFilter = Boolean(state.letter || state.cls);
+      searchInput.disabled = !canFilter;
+      searchInput.placeholder = state.letter
+        ? "Фільтрувати слова цієї літери"
+        : state.cls
+          ? "Фільтрувати позначені слова"
+          : "Оберіть літеру, щоб фільтрувати слова";
     }
   };
 
@@ -405,7 +361,7 @@ type BrowseRow = {
   function render(): void {
     updateControls();
     if (!section || !heading || !list || !empty || !moreButton || !overflow || !sentinel) return;
-    const hasEntryPoint = Boolean(state.letter || state.cls || state.q.trim());
+    const hasEntryPoint = Boolean(state.letter || state.cls);
     if (!hasEntryPoint) {
       section.hidden = true;
       list.innerHTML = "";
@@ -417,8 +373,7 @@ type BrowseRow = {
     }
 
     section.hidden = false;
-    heading.textContent = state.letter
-      ?? (state.cls ? CLS_LABELS[state.cls] ?? state.cls : `Пошук: ${state.q.trim()}`);
+    heading.textContent = state.letter ?? (state.cls ? CLS_LABELS[state.cls] ?? state.cls : "");
     if (state.loading) {
       list.innerHTML = "";
       empty.hidden = true;
@@ -524,7 +479,7 @@ type BrowseRow = {
     } else {
       state.letter = null;
       state.visibleLimit = CHUNK_SIZE;
-      await refreshNoLetterRows();
+      refreshNoLetterRows();
     }
     updateUrl(replace);
   };
@@ -545,7 +500,7 @@ type BrowseRow = {
       if (state.letter) {
         render();
       } else {
-        void refreshNoLetterRows();
+        refreshNoLetterRows();
       }
       updateUrl();
     });
@@ -561,7 +516,7 @@ type BrowseRow = {
       if (state.letter) {
         render();
       } else {
-        void refreshNoLetterRows();
+        refreshNoLetterRows();
       }
       updateUrl();
     }, 150);

@@ -1050,11 +1050,41 @@ def test_record_id_scan_matches_only_schema_id_shapes(sample_plan_entry, sample_
 
 
 def test_lesson_without_consolidation_renders(sample_plan_entry, sample_learner_state):
-    """A lesson plan entry may omit `consolidation` (module-plan-v2 does not require it for any lesson kind)."""
+    """A lesson plan entry may omit optional fields (`consolidation`, `activities`, `closes_with_recap`)."""
     plan = {k: v for k, v in _citing(sample_plan_entry, ALL_KINDS).items() if k != "consolidation"}
     prompt = _render(plan, sample_learner_state, ALL_KINDS)
     assert "### Consolidation" not in prompt
     assert _check(prompt, plan, sample_learner_state).errors == []
+
+    about_steps = [{k: v for k, v in s.items() if k != "practice"} for s in plan["steps"]]
+    about_l1 = {k: v for k, v in plan.items() if k not in {"activities", "closes_with_recap"}}
+    about_l1.update(kind="about", steps=about_steps)
+    prompt_l1 = _render(about_l1, sample_learner_state, ALL_KINDS)
+    assert "### Activities" not in prompt_l1
+    assert "### Approved practical recap task" not in prompt_l1
+    assert _check(prompt_l1, about_l1, sample_learner_state).errors == []
+
+    about_l2 = {**about_l1, "lesson": {**about_l1["lesson"], "n": 2}, "closes_with_recap": True}
+    state_l2 = dataclasses.replace(sample_learner_state, lesson_n=2)
+    prompt_l2 = render_lesson_prompt(
+        about_l2,
+        cited_records=ALL_KINDS,
+        learner_state=state_l2,
+        word_store=SAMPLE_WORD_STORE,
+        immersion=compute_immersion_payload("a1", arc_position=1, lesson_n=2, cumulative_core_count=0),
+        level="a1",
+        slug="sounds-intro",
+        lesson_n=2,
+        style_card_path=CARDS_DIR / "a1.md",
+    )
+    assert "### Activities" not in prompt_l2
+    assert "### Approved practical recap task" in prompt_l2
+    assert _check(prompt_l2, about_l2, state_l2).errors == []
+
+    recap_no_acts = {k: v for k, v in plan.items() if k != "activities"}
+    recap_no_acts.update(kind="recap", steps=about_steps)
+    prompt_recap = _render(recap_no_acts, sample_learner_state, ALL_KINDS, recap=True)
+    assert _check(prompt_recap, recap_no_acts, sample_learner_state, recap=True).errors == []
 
 
 @pytest.mark.parametrize("recap", [False, True])

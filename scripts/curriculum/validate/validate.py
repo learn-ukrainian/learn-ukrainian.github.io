@@ -80,6 +80,19 @@ REPORT_NAME = "plan-validate.report.json"
 #: step's own paradigm block.
 _NEED_ID_PREFIX = {"example": "EX-", "quote": "T-", "culture": "T-", "error": "E-", "video": "V-", "image": "I-"}
 
+#: Exact-digest legacy hold list for the 6 promoted A1 plans predating the
+#: activity-in-step-and-consolidation rule (AC-3 decision, 2026-12-06).
+#: Any byte edit, any new or re-planned plan, and any --provisional-pack /
+#: Contract 1 run fails closed with ACTIVITY_IN_STEP_AND_CONSOLIDATION.
+_LEGACY_OVERLAP_PROMOTED_PINS: dict[tuple[str, str], str] = {
+    ("a1", "sounds-letters-and-hello"): "f290cd80d3e2f273840db2fcc50cc468c093c66cc95d1462111cec4a0bc63655",
+    ("a1", "who-am-i"): "fd752e73a30cd964d17050a9f1e4efeeb3214dfa4b049ba76a41a20a976bfc4f",
+    ("a1", "my-family"): "b009b72f7a7ccd1a26efa2daee7f8b2dfab941254ab3e52f08cb7f05cad14335",
+    ("a1", "reading-ukrainian"): "d2a83f421c29257d3ff93d3985f14714b28b6a59e776c81bef028ce929e44642",
+    ("a1", "first-conversations"): "c1cdd7c323907e070d677311482e134a80e5a120fb804d3d700c970822a7ba0f",
+    ("a1", "things-have-gender"): "c0b9d8b4b1b21bb71a13f75dffb80c244b36b5baabd02b8a9adb988ca490aa92",
+}
+
 
 #: Cyrillic is allowed only in these prose fields (rule 7, §2a "Rule 7,
 #: precisely"), plus single letters in phonetics.letters / introduces.letters
@@ -88,7 +101,7 @@ _NEED_ID_PREFIX = {"example": "EX-", "quote": "T-", "culture": "T-", "error": "E
 #: record's lemma, which is Ukrainian).
 def _cyrillic_allowed(path: tuple) -> bool:
     """path is the JSON path of a string value inside the plan."""
-    if path in (("title",), ("subtitle",), ("focus",)):
+    if path in (("title",), ("subtitle",), ("focus",), ("overview_en",)):
         return True
     if path[0] == "objectives":
         return True
@@ -227,7 +240,7 @@ def _check_lesson_shape(report: Report, plan: dict) -> None:
         )
 
     checkpoint_module = all(lesson["kind"] == "checkpoint" for lesson in lessons)
-    teach_lessons = sum(1 for lesson in lessons if lesson["kind"] == "teach")
+    teach_or_about_lessons = sum(1 for lesson in lessons if lesson["kind"] in {"teach", "about"})
 
     for index, lesson in enumerate(lessons):
         n = lesson["n"]
@@ -254,11 +267,16 @@ def _check_lesson_shape(report: Report, plan: dict) -> None:
         if lesson["kind"] != "teach":
             inventory = lesson["inventory"]
             phonetics = inventory.get("phonetics") or {}
+            step_introduced = any(
+                any((step.get("introduces") or {}).get(key) for key in ("letters", "grammar", "vocabulary"))
+                for step in lesson["steps"]
+            )
             non_empty = (
                 bool(phonetics.get("letters"))
                 or bool(phonetics.get("sounds"))
                 or bool(inventory.get("grammar"))
                 or bool(inventory["vocabulary"]["core"])
+                or (lesson["kind"] == "about" and step_introduced)
             )
             if non_empty:
                 _fail(
@@ -268,15 +286,16 @@ def _check_lesson_shape(report: Report, plan: dict) -> None:
                     "vocabulary.core must be empty (§2a)",
                     lesson=n,
                 )
-            for step in lesson["steps"]:
-                if step["kind"] == "teach":
-                    _fail(
-                        report,
-                        codes.TEACH_STEP_OUTSIDE_TEACH_LESSON,
-                        f"a teach step exists only in a teach lesson, not in a {lesson['kind']} lesson (§2a)",
-                        lesson=n,
-                        step=step["id"],
-                    )
+            if lesson["kind"] != "about":
+                for step in lesson["steps"]:
+                    if step["kind"] == "teach":
+                        _fail(
+                            report,
+                            codes.TEACH_STEP_OUTSIDE_TEACH_LESSON,
+                            f"a teach step exists only in a teach or about lesson, not in a {lesson['kind']} lesson (§2a)",
+                            lesson=n,
+                            step=step["id"],
+                        )
         if lesson["kind"] == "checkpoint":
             for step in lesson["steps"]:
                 if step["kind"] != "practice":
@@ -293,7 +312,7 @@ def _check_lesson_shape(report: Report, plan: dict) -> None:
     last_lesson = lessons[-1]
     if last_lesson["kind"] == "recap":
         return  # closing shape (a)
-    if last_lesson["kind"] == "teach" and last_lesson.get("closes_with_recap"):
+    if last_lesson["kind"] in {"teach", "about"} and last_lesson.get("closes_with_recap"):
         final = last_lesson["steps"][-1] if last_lesson["steps"] else None
         introduces = (final or {}).get("introduces") or {}
         clean_recap = (
@@ -301,19 +320,19 @@ def _check_lesson_shape(report: Report, plan: dict) -> None:
             and final["kind"] == "recap"
             and not any(introduces.get(key) for key in ("letters", "grammar", "vocabulary"))
         )
-        if clean_recap and teach_lessons <= 2:
+        if clean_recap and teach_or_about_lessons <= 2:
             report.notes.append(
                 Outcome(
                     codes.CLOSING_SHAPE_B_NEEDS_PLAN_REVIEW,
-                    "the module closes with a teach lesson carrying closes_with_recap; "
+                    f"the module closes with a {last_lesson['kind']} lesson carrying closes_with_recap; "
                     "the plan review must confirm this closing shape (rule 1b)",
                     lesson=last_lesson["n"],
                 )
             )
             return
         why = []
-        if teach_lessons > 2:
-            why.append(f"the module has {teach_lessons} teach lessons, more than two")
+        if teach_or_about_lessons > 2:
+            why.append(f"the module has {teach_or_about_lessons} teach/about lessons, more than two")
         if not clean_recap:
             why.append("its last step is not a recap step that introduces nothing")
         _fail(
@@ -327,7 +346,7 @@ def _check_lesson_shape(report: Report, plan: dict) -> None:
         report,
         codes.CLOSING_SHAPE_INVALID,
         f"the last lesson is kind {last_lesson['kind']!r}; the module must close with a recap lesson "
-        "or with a teach lesson carrying closes_with_recap (rule 1)",
+        "or with a teach or about lesson carrying closes_with_recap (rule 1)",
         lesson=last_lesson["n"],
     )
 
@@ -443,11 +462,53 @@ def _check_inventory_and_order(report: Report, plan: dict) -> None:
                 )
 
 
-def _check_activities(report: Report, plan: dict, allowlist: set[str] | None) -> None:
+def _check_activities(
+    report: Report,
+    plan: dict,
+    allowlist: set[str] | None,
+    *,
+    legacy_overlap_digest: str | None = None,
+) -> None:
     """Rule 6 and the r9 error_refs/paradigm checks."""
     for lesson in plan["lessons"]:
         n = lesson["n"]
         activities = lesson.get("activities") or []
+        if lesson["kind"] == "about":
+            if activities:
+                ids = ", ".join(activity["id"] for activity in activities)
+                _fail(
+                    report,
+                    codes.ABOUT_LESSON_HAS_ACTIVITIES,
+                    f"an about lesson carries no activities; found {ids} (rule 6)",
+                    lesson=n,
+                )
+            consolidation = lesson.get("consolidation") or []
+            if consolidation:
+                _fail(
+                    report,
+                    codes.ABOUT_LESSON_HAS_ACTIVITIES,
+                    f"an about lesson carries no consolidation activities; found {', '.join(consolidation)} (rule 6)",
+                    lesson=n,
+                )
+            patterns = (lesson.get("practice") or {}).get("patterns") or []
+            if patterns:
+                _fail(
+                    report,
+                    codes.ABOUT_LESSON_HAS_ACTIVITIES,
+                    f"an about lesson carries no practice.patterns; found {', '.join(patterns)} (rule 6)",
+                    lesson=n,
+                )
+            for step in lesson["steps"]:
+                step_practice = step.get("practice") or []
+                if step_practice:
+                    _fail(
+                        report,
+                        codes.ABOUT_LESSON_HAS_ACTIVITIES,
+                        f"an about lesson step carries no practice activities; found {', '.join(step_practice)} (rule 6)",
+                        lesson=n,
+                        step=step["id"],
+                    )
+            continue
         seen: set[str] = set()
         defined: set[str] = set()
         for activity in activities:
@@ -509,8 +570,11 @@ def _check_activities(report: Report, plan: dict, allowlist: set[str] | None) ->
                     lesson=n,
                 )
         referenced: list[tuple[str, str | None]] = []
+        consolidation = list(lesson.get("consolidation") or [])
+        consolidation_ids = set(consolidation)
         for step in lesson["steps"]:
-            if step["kind"] == "teach" and not (step.get("practice") or []):
+            step_practice = list(step.get("practice") or [])
+            if step["kind"] == "teach" and not step_practice:
                 _fail(
                     report,
                     codes.TEACH_STEP_WITHOUT_PRACTICE,
@@ -518,8 +582,32 @@ def _check_activities(report: Report, plan: dict, allowlist: set[str] | None) ->
                     lesson=n,
                     step=step["id"],
                 )
-            referenced += [(activity_id, step["id"]) for activity_id in step.get("practice") or []]
-        referenced += [(activity_id, None) for activity_id in lesson.get("consolidation") or []]
+            referenced += [(activity_id, step["id"]) for activity_id in step_practice]
+            seen_overlap: set[str] = set()
+            for activity_id in step_practice:
+                if activity_id in consolidation_ids and activity_id not in seen_overlap:
+                    seen_overlap.add(activity_id)
+                    if legacy_overlap_digest is not None:
+                        report.not_checked.append(
+                            Outcome(
+                                codes.ACTIVITY_IN_STEP_AND_CONSOLIDATION,
+                                f"activity {activity_id!r} appears in both step {step['id']!r} practice and consolidation "
+                                f"of lesson {n} (legacy promoted plan digest {legacy_overlap_digest[:12]}…; "
+                                "fails on any edit or --provisional-pack)",
+                                lesson=n,
+                                step=step["id"],
+                            )
+                        )
+                    else:
+                        _fail(
+                            report,
+                            codes.ACTIVITY_IN_STEP_AND_CONSOLIDATION,
+                            f"activity {activity_id!r} appears in both step {step['id']!r} practice and consolidation "
+                            f"of lesson {n}; each activity has one placement (rule 6)",
+                            lesson=n,
+                            step=step["id"],
+                        )
+        referenced += [(activity_id, None) for activity_id in consolidation]
         referenced += [(activity_id, None) for activity_id in (lesson.get("practice") or {}).get("patterns") or []]
         for activity_id, step_id in referenced:
             if activity_id not in defined:
@@ -533,17 +621,18 @@ def _check_activities(report: Report, plan: dict, allowlist: set[str] | None) ->
 
 
 def _check_workbook_presence(report: Report, plan: dict) -> None:
-    """Every lesson that is not the recap has a workbook activity (issue #8889 r5 §A1).
+    """Every lesson that is neither recap nor about has a workbook activity (issue #8889 r5 §A1).
 
     The recap lesson (``kind: recap``) is identified structurally, not by
     position: it keeps its accepted shape (R-03, arc D4) and is not given a
-    second exercise set. A "closing shape (b)" teach lesson that ends with a
-    recap *step* (``closes_with_recap``) is not itself a recap lesson — its
-    ``kind`` stays ``teach`` — so it still needs a workbook activity like any
-    other teach lesson.
+    second exercise set. An ``about`` lesson (``kind: about``) is about the
+    language and carries no activities at all. A "closing shape (b)" teach
+    lesson that ends with a recap *step* (``closes_with_recap``) is not itself
+    a recap lesson — its ``kind`` stays ``teach`` — so it still needs a
+    workbook activity like any other teach lesson.
     """
     for lesson in plan["lessons"]:
-        if lesson["kind"] == "recap":
+        if lesson["kind"] in {"recap", "about"}:
             continue
         activities = lesson.get("activities") or []
         if not any(activity["placement"] == "workbook" for activity in activities):
@@ -551,9 +640,38 @@ def _check_workbook_presence(report: Report, plan: dict) -> None:
                 report,
                 codes.WORKBOOK_ACTIVITY_MISSING,
                 f"lesson {lesson['n']} (kind {lesson['kind']!r}) has no placement: workbook activity; "
-                "every lesson that is not the recap has one (issue #8889 r5 §A1)",
+                "every lesson that is neither recap nor about has one (issue #8889 r5 §A1)",
                 lesson=lesson["n"],
             )
+
+
+def _check_overview_en(report: Report, plan: dict, *, provisional: bool, strict: bool) -> None:
+    """Require learner-facing English overview_en on new A1 Contract 1 submissions."""
+    overview = plan.get("overview_en")
+    if overview is not None and plan["level"] != "a1":
+        _fail(
+            report,
+            codes.OVERVIEW_EN_LEVEL,
+            f"overview_en is A1-only: a {plan['level']} module adds no English overview "
+            "(A2 is Ukrainian and the English share is never raised, requirement R-15)",
+        )
+        return
+    if overview is not None:
+        stripped = overview.strip() if isinstance(overview, str) else ""
+        if len(stripped) < 40 or not re.search(r"[A-Za-z]", stripped):
+            _fail(
+                report,
+                codes.OVERVIEW_EN_MISSING,
+                "overview_en must be at least 40 characters of learner-facing English prose",
+            )
+        return
+    if plan["level"] != "a1" or not (provisional or strict):
+        return
+    outcome = Outcome(
+        codes.OVERVIEW_EN_MISSING,
+        "module plan lacks learner-facing overview_en (required on new A1 Contract 1 submissions)",
+    )
+    (report.failures if provisional else report.not_checked).append(outcome)
 
 
 def _check_activity_placement(
@@ -1291,11 +1409,18 @@ def _validate_plan_run(
             )
 
     _check_lesson_shape(report, plan)
+    _check_overview_en(report, plan, provisional=provisional_pack, strict=strict)
     _check_inventory_and_order(report, plan)
     _check_cyrillic(report, plan)
     context["activity_schema_path"] = activity_schema_path or REPO_ROOT / f"schemas/activities-{level}.schema.json"
     allowlist = _activity_allowlist(report, level, activity_schema_path)
-    _check_activities(report, plan, allowlist)
+    plan_digest = hashlib.sha256(plan_raw).hexdigest()
+    legacy_overlap_digest = (
+        plan_digest
+        if not provisional_pack and plan_digest == _LEGACY_OVERLAP_PROMOTED_PINS.get((level, slug))
+        else None
+    )
+    _check_activities(report, plan, allowlist, legacy_overlap_digest=legacy_overlap_digest)
     context["placement_table_path"] = placement_table_path
     _check_workbook_presence(report, plan)
     _check_activity_placement(report, plan, level, allowlist, placement_table_path)
@@ -1619,8 +1744,8 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="plan-review mode: evidence_ref.sha256 not matching the pack becomes not_checked "
         "'pending_promotion' (both hashes recorded) instead of failing pack_hash_mismatch; the "
-        "registry append-only check still runs; A1 choices require item_kinds and representable "
-        "record sources; refused with --strict, --allow-missing-prior and --all",
+        "registry append-only check still runs; A1 submissions require overview_en and item_kinds "
+        "with representable record sources; refused with --strict, --allow-missing-prior and --all",
     )
     parser.add_argument(
         "--write-report",
@@ -1730,7 +1855,11 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"{report.level}/{report.slug}: {summary}")
                 if report.status == "pass":  # a passing plan's report is not printed; its undecided checks are
                     for outcome in report.not_checked:
-                        if outcome.code in (codes.VESUM_UNAVAILABLE, codes.REVIEW_STATE_UNAVAILABLE):
+                        if outcome.code in (
+                            codes.VESUM_UNAVAILABLE,
+                            codes.REVIEW_STATE_UNAVAILABLE,
+                            codes.ACTIVITY_IN_STEP_AND_CONSOLIDATION,
+                        ):
                             print(f"{report.level}/{report.slug}: NOT_CHECKED {outcome.render()}")
             for report in reports:
                 if report.status != "pass":

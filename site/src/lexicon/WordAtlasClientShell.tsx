@@ -10,7 +10,6 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import WordAtlasArticle from "./WordAtlasArticle";
-import { bindAtlasTypeaheads } from "../lib/lexicon/atlas-typeahead";
 import {
   parseLexiconArticleSlug,
 } from "../lib/lexicon/atlas-lexicon-path";
@@ -25,16 +24,16 @@ import {
 import { HttpAtlasDataSource } from "../lib/lexicon/http-atlas-data-source";
 import { absoluteSitePath } from "../lib/lexicon/site-base";
 import {
-  loadAtlasLinkCatalog,
   analyticsClassForState,
   loadAtlasClientShellEntry,
-  preflightAtlasSlugInSearchIndex,
   type AtlasClientShellState,
 } from "../lib/lexicon/word-atlas-client-shell";
 import {
+  applyAtlasLinkCatalogOverlay,
+  buildAtlasLinkCatalogFromSearchRows,
   buildAtlasLinkResolver,
   type AtlasLinkCatalog,
-  type AtlasSearchArticleRow,
+  type AtlasLinkCatalogOverlay,
 } from "../lib/lexicon/word-atlas-article-model";
 
 export interface WordAtlasClientShellProps {
@@ -42,6 +41,8 @@ export interface WordAtlasClientShellProps {
   assetBaseUrl?: string;
   /** Site base URL (`import.meta.env.BASE_URL`). */
   baseUrl?: string;
+  /** Build-time discovery exclusions and gerund-parent map for raw runtime shards. */
+  linkCatalogOverlay?: AtlasLinkCatalogOverlay;
   /** Override pathname (tests). */
   pathname?: string;
   /** Inject fetch for hermetic tests. */
@@ -231,6 +232,7 @@ function ShellSkeleton() {
 export default function WordAtlasClientShell({
   assetBaseUrl,
   baseUrl = "/",
+  linkCatalogOverlay,
   pathname,
   fetchImpl,
 }: WordAtlasClientShellProps) {
@@ -272,31 +274,22 @@ export default function WordAtlasClientShell({
     setAtlasLinkCatalog(null);
 
     const run = async () => {
-      const fetchFn = fetchImpl ?? fetch.bind(globalThis);
-      let articleRows: AtlasSearchArticleRow[] | undefined;
-      const preflight = await preflightAtlasSlugInSearchIndex(
-        slug,
-        fetchFn,
-        resolvedBase,
-        (rows) => {
-          articleRows = rows;
-        },
-      );
-      if (cancelled) return;
-      if (preflight === "missing") {
-        setState({ status: "not_found", slug });
-        return;
-      }
-
       const source = new HttpAtlasDataSource(createBrowserAtlasFetch(fetchImpl), {
         assetBaseUrl: atlasBase,
         pointerTtlMs: 0,
       });
-      const [next, linkCatalog] = await Promise.all([
-        loadAtlasClientShellEntry(slug, source),
-        loadAtlasLinkCatalog(fetchFn, resolvedBase, articleRows),
-      ]);
+      const next = await loadAtlasClientShellEntry(slug, source);
+      if (cancelled) return;
+      let linkCatalog: AtlasLinkCatalog | null = null;
       if (next.status === "ready") {
+        linkCatalog = await source
+          .getLinkCatalogRows({ expectedVersion: next.manifestVersion })
+          .then(({ articles, aliases }) => {
+            const projected = applyAtlasLinkCatalogOverlay(articles, aliases, linkCatalogOverlay);
+            return buildAtlasLinkCatalogFromSearchRows(projected.articles, projected.aliases);
+          })
+          .catch(() => null);
+        if (cancelled) return;
         const enrichment = next.record.entry.enrichment as
           | { verb_pedagogy?: { aspect_partner?: { url_slug?: string } } }
           | null
@@ -334,7 +327,7 @@ export default function WordAtlasClientShell({
     return () => {
       cancelled = true;
     };
-  }, [slug, atlasBase, fetchImpl, retryToken, resolvedBase]);
+  }, [slug, atlasBase, fetchImpl, retryToken, resolvedBase, linkCatalogOverlay]);
 
   useEffect(() => {
     if (!state || state.status === "loading") return;
@@ -353,11 +346,9 @@ export default function WordAtlasClientShell({
 
   useLayoutEffect(() => {
     if (!state || state.status !== "ready") return;
-    const cleanupSearch = bindAtlasTypeaheads(articleHostRef.current);
     const cleanupEty = bindEtymologyHandlers(articleHostRef.current);
     const cleanupHet = bindHeteronymHandlers(articleHostRef.current);
     return () => {
-      cleanupSearch();
       cleanupEty();
       cleanupHet();
     };
@@ -393,10 +384,10 @@ export default function WordAtlasClientShell({
             </span>
           </a>
           {" · "}
-          <a href={absoluteSitePath("/lexicon/", resolvedBase) + "#lexicon-landing-search"}>
+          <a href={absoluteSitePath("/lexicon/browse/", resolvedBase)}>
             <span className="lu-i18n">
-              <span data-loc="en">Search</span>
-              <span data-loc="uk">Пошук</span>
+              <span data-loc="en">Browse A–Z</span>
+              <span data-loc="uk">Перегляд А–Я</span>
             </span>
           </a>
         </p>
