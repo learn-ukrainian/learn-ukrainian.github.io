@@ -92,6 +92,9 @@ numbering is the mirror's, and it makes no claim of official headword completene
 
 ## Example admission (design §6.A)
 
+This build records no example picks: #13746 withdrew every textbook example, so `example-admissions.json`
+is empty and every card shows a pending-example notice. Re-admission under the rules below is #13747.
+
 `scripts/atlas/a1_v9/examples.py` decides admission in code; only the choice of sentence and sense is
 editorial. A recorded pick in `example-admissions.json` is admitted when all of these hold on every compile:
 
