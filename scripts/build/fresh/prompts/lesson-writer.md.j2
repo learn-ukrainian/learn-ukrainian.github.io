@@ -81,7 +81,7 @@ Size the lesson to its job and content. About 45 minutes of total learner work, 
 
 {% if not is_about %}
 ### Activities
-{% for act in plan_entry.activities %}
+{% for act in (plan_entry.activities if plan_entry.activities is defined and plan_entry.activities else []) %}
 - `{{ act.id }}`: type: `{{ act.type }}`, placement: `{{ act.placement }}`, focus: {{ act.focus }}{% if act.error_refs is defined and act.error_refs %}, error_refs: {{ act.error_refs | join(', ') }}{% endif %}{% if act.model is defined and act.model %}, model: {{ act.model }}{% endif %}{% if act.targets is defined %}
   - Binding targets: {{ act.targets | literal_json }}. Scored keys and word target_record values come from these records; unscored presentations use these words. Distractors and excluded words are not targets. An empty list has no word targets; focus cannot override this declaration.{% endif %}{% if act.options is defined %}
   - Binding options: {{ act.options | literal_json }}. Use only this closed pool for Cyrillic printed choices, preserving NFC and exact case; item subsets and permutations are allowed. Focus and recordings cannot expand the pool.{% endif %}{% if act.learner_reads is defined %}
@@ -285,7 +285,7 @@ gaps: []
 {%- if is_about %}
 - This is an `about` lesson: return `activities: []`, `consolidation: { activities: [] }` (with no `lead_in`), and no `activity` blocks.
 {%- endif %}
-{%- if level == "a1" and (not is_about or plan_entry.closes_with_recap) %}
+{%- if level == "a1" and (not is_about or (plan_entry.closes_with_recap is defined and plan_entry.closes_with_recap)) %}
 
 ### Approved practical recap task (#10105)
 For a recap, checkpoint or embedded closing recap, the plan step's `task` is authoritative.
