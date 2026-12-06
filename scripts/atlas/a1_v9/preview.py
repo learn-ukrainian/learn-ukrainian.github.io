@@ -23,9 +23,6 @@ REASONS = {
     "noun_number_restriction_unreviewed": (
         "форми множини ще не прив'язано до значень картки, а позначки «тільки одн.» немає для кожного значення"
     ),
-    "held:example_pending_independent": "приклад чекає незалежної перевірки",
-    "held:example_rejected": "приклад відхилено рецензентом",
-    "held:example_reopened": "приклад змінено після перевірки",
     "held:meaning_form_link_unreviewed": "зв'язок значення і форм не перевірено",
     "held:dictionary_homonym_unbound": "у словнику кілька омонімів, і значення картки не прив'язано до жодного",
     "held:ulif_homonyms_unseparated": (
