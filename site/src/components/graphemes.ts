@@ -21,3 +21,14 @@ export function toGraphemes(text: string): string[] {
   }
   return graphemes;
 }
+
+/**
+ * Remove Ukrainian stress marks for answer comparison. Stress is teaching
+ * notation, not a letter: a learner cannot type it, and tiles or clicked words
+ * may be unstressed while the key is stressed (`привіт` must match `приві́т`).
+ * Covers the combining acute U+0301 and precomposed stressed vowels (á, ó …),
+ * which decompose to base + U+0301. Й and ї keep their own marks.
+ */
+export function stripStress(text: string): string {
+  return text.normalize('NFD').replace(/́/g, '').normalize('NFC');
+}

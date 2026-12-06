@@ -240,7 +240,8 @@ def test_generate_mdx_carries_units_and_tracks_activity_jsx() -> None:
     del m.units["h"]
     found = m.verify(mdx)
     assert found[1] == "слово один" and found[2] == "слово два" and found[3] == "слово три"
-    assert found[("activity", "q1", 0)] == parser._activity_to_mdx(act, True)
+    # A title-less fresh activity carries no heading: its component prints the label.
+    assert found[("activity", "q1", 0)] == converters.fresh_activity_mdx(act, parser._activity_to_mdx(act, True))
     assert ":::tip[" in mdx and "> [!tip]" not in mdx
     # The Lesson-tab block is the one carrying learner text; the workbook tab has a cross-ref.
     assert ("activity", "q1", "vpravy") not in found

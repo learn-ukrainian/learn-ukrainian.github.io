@@ -293,7 +293,7 @@ def _inject_inline_activities(
         injected_fingerprints.add(activity_identity_key(activity))
         jsx = parser._activity_to_mdx(activity, is_ukrainian_forced)
         if fresh:
-            jsx = fresh_activity_mdx(activity, jsx, level=level)
+            jsx = fresh_activity_mdx(activity, jsx)
         edits.append(Edit(match.start(), match.end(), jsx))
         start = match.start() + delta
         injected_blocks.append((activity_id, start, start + len(jsx)))
@@ -673,7 +673,6 @@ sidebar:
             inline_cross_ref_fingerprints=_injected_activity_fingerprints,
             inline_cross_ref_section_titles=_injected_activity_section_titles,
             fresh=fresh,
-            level=level,
             # A1 pages keep English chrome around Ukrainian activity chrome (A1 scaffolding).
             bilingual_pointers=activity_chrome_ukrainian and not is_ukrainian_forced,
         )

@@ -172,6 +172,21 @@ describe('AnagramQuestion', () => {
     expect(feedback?.getAttribute('data-correct')).toBe('true');
   });
 
+  test('defect class stress-key mismatch: a stressed answer accepts its unstressed tiles', async () => {
+    // Lesson keys carry stress marks (Приві́т) that no tile has; a learner who
+    // orders the tiles correctly must be marked correct.
+    const user = userEvent.setup();
+    const { container } = render(<AnagramQuestion scrambled="в т р П і и" answer="Приві́т" />);
+    const bank = container.querySelector('[data-activity="letter-bank"]') as HTMLElement;
+    for (const letter of ['П', 'р', 'и', 'в', 'і', 'т']) {
+      await user.click(within(bank).getByRole('button', { name: letter }));
+    }
+    await user.click(submitBtn(container));
+
+    const feedback = container.querySelector('[data-activity="feedback"]');
+    expect(feedback?.getAttribute('data-correct')).toBe('true');
+  });
+
   test('Reset button restores the initial state', async () => {
     const user = userEvent.setup();
     const { container } = render(<AnagramQuestion {...props} />);

@@ -62,4 +62,16 @@ describe('MarkTheWordsActivity Practice host contract', () => {
 
     expect(onComplete).toHaveBeenCalledWith(true);
   });
+
+  test('defect class stress-key mismatch: a stressed word stays one tappable word and matches its key', async () => {
+    // U+0301 is not a word boundary: «приві́т» must not split into «приві» + «т».
+    const user = userEvent.setup();
+    const onComplete = vi.fn();
+    render(<MarkTheWordsActivity text="Скажи приві́т другові." correctWords={['привіт']} onComplete={onComplete} />);
+
+    await user.click(screen.getByRole('button', { name: 'приві́т' }));
+    await user.click(screen.getByRole('button', { name: 'Check Answer' }));
+
+    expect(onComplete).toHaveBeenCalledWith(true);
+  });
 });

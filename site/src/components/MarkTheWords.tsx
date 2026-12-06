@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import styles from './Activities.module.css';
 import ActivityHelp from './ActivityHelp';
+import { stripStress } from './graphemes';
 
 export interface MarkTheWordsActivityProps {
   /**
@@ -41,17 +42,18 @@ export function MarkTheWordsActivity({
   const [submitted, setSubmitted] = useState(false);
   const completionReportedRef = useRef(false);
 
-  // Split text into words while preserving punctuation and spaces
-  const tokens = text.match(/[\wа-яіїєґА-ЯІЇЄҐ'-]+|[^\s\wа-яіїєґА-ЯІЇЄҐ'-]+|\s+/gi) || [];
+  // Split text into words while preserving punctuation and spaces. Word characters include the
+  // Ukrainian apostrophes and the stress mark, so `приві́т` and `мʼята` stay one word.
+  const tokens = text.match(/[\wа-яіїєґА-ЯІЇЄҐ'’ʼ\u0301-]+|[^\s\wа-яіїєґА-ЯІЇЄҐ'’ʼ\u0301-]+|\s+/gi) || [];
 
   // Normalize for comparison
-  const normalizedCorrect = correctWords.map((w) => w.toLowerCase().trim());
+  const normalizedCorrect = correctWords.map((w) => stripStress(w).toLowerCase().trim());
 
   const handleWordClick = (idx: number) => {
     if (disabled || submitted) return;
 
     const token = tokens[idx];
-    const cleanWord = token.replace(/[^\wа-яіїєґА-ЯІЇЄҐ'-]/gi, '');
+    const cleanWord = token.replace(/[^\wа-яіїєґА-ЯІЇЄҐ'’ʼ\u0301-]/gi, '');
     if (!cleanWord) return;
 
     const newMarked = new Set(markedIndices);
@@ -80,12 +82,12 @@ export function MarkTheWordsActivity({
   };
 
   const isWordCorrect = (word: string) => {
-    const cleanWord = word.replace(/[^\wа-яіїєґА-ЯІЇЄҐ'-]/gi, '').toLowerCase();
-    return normalizedCorrect.includes(cleanWord);
+    const cleanWord = word.replace(/[^\wа-яіїєґА-ЯІЇЄҐ'’ʼ\u0301-]/gi, '').toLowerCase();
+    return normalizedCorrect.includes(stripStress(cleanWord));
   };
 
   const getWordClass = (token: string, idx: number) => {
-    const cleanWord = token.replace(/[^\wа-яіїєґА-ЯІЇЄҐ'-]/gi, '');
+    const cleanWord = token.replace(/[^\wа-яіїєґА-ЯІЇЄҐ'’ʼ\u0301-]/gi, '');
     if (!cleanWord) return '';
 
     const isMarked = markedIndices.has(idx);
@@ -109,7 +111,7 @@ export function MarkTheWordsActivity({
 
   // Total instances of correct words available in the text
   const totalCorrectInstances = tokens.filter((t) => {
-    const clean = t.replace(/[^\wа-яіїєґА-ЯІЇЄҐ'-]/gi, '');
+    const clean = t.replace(/[^\wа-яіїєґА-ЯІЇЄҐ'’ʼ\u0301-]/gi, '');
     return clean && isWordCorrect(t);
   }).length;
 
@@ -136,7 +138,7 @@ export function MarkTheWordsActivity({
       )}
       <p className={styles.markWordsText}>
         {tokens.map((token, idx) => {
-          const cleanWord = token.replace(/[^\wа-яіїєґА-ЯІЇЄҐ'-]/gi, '');
+          const cleanWord = token.replace(/[^\wа-яіїєґА-ЯІЇЄҐ'’ʼ\u0301-]/gi, '');
 
           // Non-word tokens (punctuation, spaces)
           if (!cleanWord) {

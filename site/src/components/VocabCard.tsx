@@ -105,7 +105,8 @@ function SingleVocabCard({
       <div className={directStyles.vocabCardContent}>
         <div className={directStyles.vocabCardWord}>{entry.word}</div>
 
-        {entry.forms && entry.forms.length > 0 && (
+        {/* A forms line that only repeats the headword (ні → ні) adds nothing. */}
+        {entry.forms && entry.forms.some((form) => form !== entry.word) && (
           <div className={directStyles.vocabCardForms}>
             {entry.forms.join(', ')}
           </div>
