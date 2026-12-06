@@ -944,8 +944,11 @@ class ReviewGates(Gates):
                 core |= {entry["evidence"] for lesson in prior["lessons"]
                          for entry in lesson["inventory"]["vocabulary"]["core"]}
         seen: set[str] = set()
+        has_closing = False
         for lesson in self.plan["lessons"]:
             closing = lesson["kind"] in {"recap", "checkpoint"} or lesson.get("closes_with_recap", False)
+            if closing:
+                has_closing = True
             tasks = [step for step in lesson["steps"] if "task" in step]
             if closing and not tasks:
                 self.fail(codes.A1_RECAP_MIGRATION_REQUIRED,
@@ -1007,6 +1010,12 @@ class ReviewGates(Gates):
                 grammar |= set(introductions.get("grammar") or ())
                 taught |= {letter.casefold() for letter in introductions.get("letters") or ()}
             core |= {entry["evidence"] for entry in lesson["inventory"]["vocabulary"]["core"]}
+        if orientation and not has_closing:
+            self.fail(
+                codes.A1_RECAP_MIGRATION_REQUIRED,
+                "A1 orientation module lacks a closing lesson with an approved practical recap task (R-30, R-03)",
+                None,
+            )
 
     # -- C7 -------------------------------------------------------------------
 

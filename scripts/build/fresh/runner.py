@@ -205,9 +205,19 @@ def check_3_structure(draft: dict[str, Any], lesson: dict[str, Any]) -> dict[str
     if [s["id"] for s in dsteps] != [s["id"] for s in steps]:
         return failure(3, "step_ids_or_order", "writer")
     plan_acts = {a["id"]: a for a in lesson.get("activities") or []}
+    expected_consolidation = lesson.get("consolidation") or []
+    if lesson.get("kind") == "about":
+        if (
+            plan_acts
+            or expected_consolidation
+            or (lesson.get("practice") or {}).get("patterns")
+            or any(s.get("practice") for s in steps)
+        ):
+            return failure(3, "about_lesson_has_activities", "plan")
+        if (draft.get("consolidation") or {}).get("lead_in"):
+            return failure(3, "about_lesson_consolidation_lead_in", "writer")
     if [a["id"] for a in draft.get("activities") or []] != list(plan_acts):
         return failure(3, "activity_ids_or_order", "writer")
-    expected_consolidation = lesson.get("consolidation") or []
     if draft["consolidation"]["activities"] != expected_consolidation:
         return failure(3, "consolidation_activities", "writer")
     for activity in draft.get("activities") or []:
@@ -1852,7 +1862,7 @@ def run_lesson(
                     authored = yaml.safe_load(authored_path.read_text(encoding="utf-8"))
                     batch = questions_from_draft(
                         draft,
-                        {"lesson": receipt_doc["lesson"], "activities": lesson["activities"]},
+                        {"lesson": receipt_doc["lesson"], "activities": lesson.get("activities") or []},
                         receipts.requirement_inputs(receipt_doc["inputs"], authored),
                     )
                     write_questions(state_dir, n, batch)

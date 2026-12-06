@@ -16,6 +16,7 @@ export type ArcPosition = {
   phase: string;
   title_uk: string | null;
   title_en: string;
+  overview_en?: string | null;
   job: string;
   skills: string[];
   is_checkpoint: boolean;
