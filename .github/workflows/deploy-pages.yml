@@ -234,7 +234,6 @@ jobs:
         working-directory: .
         env:
           GH_TOKEN: ${{ github.token }}
-          EVENT_NAME: ${{ github.event_name }}
           ATLAS_FALLBACK_PIN_SHA: ${{ vars.ATLAS_FALLBACK_PIN_SHA }}
           ATLAS_TREE_ASSET_ID: ${{ vars.ATLAS_TREE_ASSET_ID }}
           ATLAS_TREE_SHA256: ${{ vars.ATLAS_TREE_SHA256 }}
@@ -247,7 +246,7 @@ jobs:
             deployable=(--deployable --main-rev refs/remotes/origin/main)
           fi
           .venv/bin/python scripts/deploy/main_atlas_serving.py plan \
-            --context build --head "$GITHUB_SHA" "${deployable[@]}" \
+            --head "$GITHUB_SHA" "${deployable[@]}" \
             --plan-out "$PLAN_PATH" --github-output "$GITHUB_OUTPUT"
 
       - name: Restore Atlas lexicon manifest cache
