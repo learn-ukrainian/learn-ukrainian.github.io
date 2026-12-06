@@ -427,7 +427,15 @@
         "family": "anthropic",
         "task": "wc-v9-next"
       },
-      "review": null,
+      "review": {
+        "id": "wc-v9-next-adm-sol3",
+        "reviewer_model": "gpt-6.2-sol",
+        "verdict": "APPROVE",
+        "finding": "none",
+        "value_sha256": "247432b11fec53d67097a236359a8c2807e2f039d2824a6df7529d925ac5c44b",
+        "pinned_head": "55b10f152ba0913d96cf5c0b453f94f783b876f5",
+        "recorded_at": "2026-12-06T11:12:57Z"
+      },
       "replaces": {
         "text": "Але це не так.",
         "review": {
