@@ -21,6 +21,7 @@ import {
   createBrowserAtlasFetch,
   DEFAULT_ATLAS_ASSET_BASE,
 } from "../lib/lexicon/browser-atlas-fetch";
+import type { EntryRecord } from "../lib/lexicon/atlas-data-source";
 import { HttpAtlasDataSource } from "../lib/lexicon/http-atlas-data-source";
 import { absoluteSitePath } from "../lib/lexicon/site-base";
 import {
@@ -210,6 +211,12 @@ export function bindHeteronymHandlers(root: ParentNode | null): () => void {
   };
 }
 
+/** Cross-word links and the aspect partner, which need the whole-runtime link catalog. */
+type ArticleLinkState =
+  | { status: "loading" }
+  | { status: "ready"; catalog: AtlasLinkCatalog; partner?: EntryRecord }
+  | { status: "unavailable" };
+
 function ShellSkeleton() {
   return (
     <div
@@ -250,7 +257,7 @@ export default function WordAtlasClientShell({
   const [state, setState] = useState<AtlasClientShellState | null>(() =>
     slug ? { status: "loading", slug } : null,
   );
-  const [atlasLinkCatalog, setAtlasLinkCatalog] = useState<AtlasLinkCatalog | null>(null);
+  const [links, setLinks] = useState<ArticleLinkState>({ status: "loading" });
   const [retryToken, setRetryToken] = useState(0);
   const articleHostRef = useRef<HTMLDivElement | null>(null);
   const reportedRef = useRef<string | null>(null);
@@ -271,7 +278,7 @@ export default function WordAtlasClientShell({
     if (!slug) return;
     let cancelled = false;
     setState({ status: "loading", slug });
-    setAtlasLinkCatalog(null);
+    setLinks({ status: "loading" });
 
     const run = async () => {
       const source = new HttpAtlasDataSource(createBrowserAtlasFetch(fetchImpl), {
@@ -280,46 +287,49 @@ export default function WordAtlasClientShell({
       });
       const next = await loadAtlasClientShellEntry(slug, source);
       if (cancelled) return;
-      let linkCatalog: AtlasLinkCatalog | null = null;
-      if (next.status === "ready") {
-        linkCatalog = await source
-          .getLinkCatalogRows({ expectedVersion: next.manifestVersion })
-          .then(({ articles, aliases }) => {
-            const projected = applyAtlasLinkCatalogOverlay(articles, aliases, linkCatalogOverlay);
-            return buildAtlasLinkCatalogFromSearchRows(projected.articles, projected.aliases);
-          })
-          .catch(() => null);
-        if (cancelled) return;
-        const enrichment = next.record.entry.enrichment as
-          | { verb_pedagogy?: { aspect_partner?: { url_slug?: string } } }
-          | null
-          | undefined;
-        const rawPartnerSlug = enrichment?.verb_pedagogy?.aspect_partner?.url_slug?.trim();
-        if (rawPartnerSlug && linkCatalog) {
-          const resolver = buildAtlasLinkResolver(
-            linkCatalog,
-            next.record.relations.map((r) => r.related_slug),
-          );
-          const resolvedPartnerSlug = resolver.resolveSlug(
-            rawPartnerSlug,
-            next.record.entry.url_slug,
-          );
-          if (resolvedPartnerSlug) {
-            try {
-              const partnerResult = await source.getEntry(resolvedPartnerSlug);
-              if (partnerResult.kind === "entry") {
-                next.record.partnerRecord = partnerResult.record;
-              }
-            } catch {
-              // Fail closed: partner lookup failure leaves partnerRecord null/undefined
-            }
+      // The article is readable from its entry alone, so it renders now. The
+      // link catalog is every search shard of the pinned runtime (hundreds of
+      // files, tens of MB), so it only adds cross-word links and the aspect
+      // partner once it arrives and never holds the article back.
+      setState(next);
+      if (next.status !== "ready") return;
+      const linkCatalog = await source
+        .getLinkCatalogRows({ expectedVersion: next.manifestVersion })
+        .then(({ articles, aliases }) => {
+          const projected = applyAtlasLinkCatalogOverlay(articles, aliases, linkCatalogOverlay);
+          return buildAtlasLinkCatalogFromSearchRows(projected.articles, projected.aliases);
+        })
+        .catch(() => null);
+      if (cancelled) return;
+      if (!linkCatalog) {
+        setLinks({ status: "unavailable" });
+        return;
+      }
+      let partner: EntryRecord | undefined;
+      const enrichment = next.record.entry.enrichment as
+        | { verb_pedagogy?: { aspect_partner?: { url_slug?: string } } }
+        | null
+        | undefined;
+      const rawPartnerSlug = enrichment?.verb_pedagogy?.aspect_partner?.url_slug?.trim();
+      if (rawPartnerSlug) {
+        const resolver = buildAtlasLinkResolver(
+          linkCatalog,
+          next.record.relations.map((r) => r.related_slug),
+        );
+        const resolvedPartnerSlug = resolver.resolveSlug(
+          rawPartnerSlug,
+          next.record.entry.url_slug,
+        );
+        if (resolvedPartnerSlug) {
+          try {
+            const partnerResult = await source.getEntry(resolvedPartnerSlug);
+            if (partnerResult.kind === "entry") partner = partnerResult.record;
+          } catch {
+            // Fail closed: a failed partner lookup leaves the article without a partner.
           }
         }
       }
-      if (!cancelled) {
-        setAtlasLinkCatalog(linkCatalog);
-        setState(next);
-      }
+      if (!cancelled) setLinks({ status: "ready", catalog: linkCatalog, partner });
     };
 
     void run();
@@ -441,13 +451,13 @@ export default function WordAtlasClientShell({
   }
 
   return (
-    <div ref={articleHostRef} data-atlas-client-article>
+    <div ref={articleHostRef} data-atlas-client-article data-atlas-link-catalog={links.status}>
       <WordAtlasArticle
         record={state.record}
         generatedAt={state.generatedAt}
         manifestVersion={state.manifestVersion}
-        atlasLinkCatalog={atlasLinkCatalog ?? undefined}
-        partnerRecord={state.record.partnerRecord}
+        atlasLinkCatalog={links.status === "ready" ? links.catalog : undefined}
+        partnerRecord={links.status === "ready" ? links.partner : undefined}
       />
     </div>
   );
