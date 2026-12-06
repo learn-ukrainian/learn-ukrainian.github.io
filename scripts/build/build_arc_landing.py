@@ -272,6 +272,8 @@ def build_record(roots: Roots, arc_position: ArcPosition, title_en: str) -> dict
     plan = _load_module_plan(roots, slug)
     built = _built_lessons(roots, slug, plan) if plan is not None else []
     previous_page = roots.previous_docs / f"{slug}.mdx"
+    raw_overview = plan.get("overview_en") if plan is not None else None
+    overview_en = raw_overview.strip() if isinstance(raw_overview, str) and raw_overview.strip() else None
     return {
         "position": arc_position.position,
         "slug": slug,
@@ -279,6 +281,7 @@ def build_record(roots: Roots, arc_position: ArcPosition, title_en: str) -> dict
         "title_uk": str(plan["title"]) if plan is not None else None,
         "title_en": title_en,
         "job": display_job(arc_position.job),
+        "overview_en": overview_en,
         "skills": list(arc_position.skills),
         "is_checkpoint": slug.startswith(CHECKPOINT_SLUG_PREFIX),
         "est_lessons": arc_position.est_lessons,

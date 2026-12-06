@@ -240,7 +240,7 @@ def plan_report(plan: dict) -> dict:
         workbook_count = sum(by_placement["workbook"].values())
         inline_count = sum(by_placement["inline"].values())
         is_recap = lesson["kind"] == "recap"
-        if not is_recap:
+        if not is_recap and lesson["kind"] != "about":
             non_recap_lessons += 1
             if workbook_count:
                 non_recap_with_workbook += 1

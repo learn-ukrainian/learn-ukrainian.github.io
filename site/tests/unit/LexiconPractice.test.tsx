@@ -2007,7 +2007,7 @@ describe('LexiconPractice', () => {
         return okJson({ deckVersion: 'cats', level: 'A1', lexemes: [cat] });
       }
       if (url.includes('practice-cloze.A1.json')) return okJson({ cloze: [] });
-      if (url.includes('search-index.json')) {
+      if (url.includes('/lexicon/browse/%D0%9A.json')) {
         return okJson([{ l: 'кіт', s: 'кіт', g: 'atlas cat', t: 'lemma', c: 'A1' }]);
       }
       return notFoundResponse();
@@ -2061,7 +2061,7 @@ describe('LexiconPractice', () => {
         return okJson({ deckVersion: 'empty', level: 'A1', lexemes: [] });
       }
       if (url.includes('practice-cloze.A1.json')) return okJson({ cloze: [] });
-      if (url.includes('search-index.json')) {
+      if (url.includes('/lexicon/browse/%D0%9A.json')) {
         return okJson([{ l: 'кіт', s: 'кіт', g: 'cat', t: 'lemma', c: 'A1' }]);
       }
       return notFoundResponse();
@@ -2084,7 +2084,8 @@ describe('LexiconPractice', () => {
       '/lexicon/%D0%BA%D1%96%D1%82/',
     );
     expect(screen.queryByText('noun')).not.toBeInTheDocument();
-    expect(requested.filter((url) => url.includes('search-index.json'))).toHaveLength(1);
+    expect(requested.filter((url) => url.includes('/lexicon/browse/%D0%9A.json'))).toHaveLength(1);
+    expect(requested.some((url) => url.includes('search-index.json') || url.includes('search-shards.json'))).toBe(false);
   });
 
   test('starts a custom-deck flashcard session from a practice-core match without fetching Atlas', async () => {
@@ -2158,15 +2159,7 @@ describe('LexiconPractice', () => {
       if (url.includes('practice-index.A1.json')) return okJson({ deckVersion: 'empty', level: 'A1', items: [] });
       if (url.includes('practice-lexemes.A1.json')) return okJson({ deckVersion: 'empty', level: 'A1', lexemes: [] });
       if (url.includes('practice-cloze.A1.json')) return okJson({ cloze: [] });
-      if (url.includes('search-shards.json')) {
-        return okJson({
-          schema: 'atlas-search-shards', schemaVersion: 1, total: 1, shardCount: 1,
-          fullIndex: { path: '/lexicon/search-index.json', count: 1, bytes: 1, sha256: 'full' },
-          prefixMap: { к: 'u043a' },
-          shards: { u043a: { path: '/lexicon/search/u043a.json', count: 1, bytes: 1, sha256: 'cat' } },
-        });
-      }
-      if (url.includes('/lexicon/search/u043a.json')) return okJson([{ l: 'кіт', s: 'кіт', g: 'cat', t: 'lemma', c: 'A1' }]);
+      if (url.includes('/lexicon/browse/%D0%9A.json')) return okJson([{ l: 'кіт', s: 'кіт', g: 'cat', t: 'lemma', c: 'A1' }]);
       return notFoundResponse();
     });
 
@@ -2187,8 +2180,8 @@ describe('LexiconPractice', () => {
     await user.click(flashcard);
     expect(container.querySelector('.flashcard-back .flashcard-word')).toHaveTextContent('cat');
     expect(container.querySelectorAll('.flashcard-subtitle')).toHaveLength(0);
-    expect(requested.filter((url) => url.includes('search-shards.json'))).toHaveLength(1);
-    expect(requested.filter((url) => url.includes('/lexicon/search/u043a.json'))).toHaveLength(1);
+    expect(requested.filter((url) => url.includes('/lexicon/browse/%D0%9A.json'))).toHaveLength(1);
+    expect(requested.some((url) => url.includes('search-shards.json'))).toBe(false);
     expect(requested.some((url) => url.includes('search-index.json'))).toBe(false);
   });
 
@@ -2211,15 +2204,7 @@ describe('LexiconPractice', () => {
       if (url.includes('practice-index.A1.json')) return okJson({ deckVersion: 'empty', level: 'A1', items: [] });
       if (url.includes('practice-lexemes.A1.json')) return okJson({ deckVersion: 'empty', level: 'A1', lexemes: [] });
       if (url.includes('practice-cloze.A1.json')) return okJson({ cloze: [] });
-      if (url.includes('search-shards.json')) {
-        return okJson({
-          schema: 'atlas-search-shards', schemaVersion: 1, total: 1, shardCount: 1,
-          fullIndex: { path: '/lexicon/search-index.json', count: 1, bytes: 1, sha256: 'full' },
-          prefixMap: { к: 'u043a' },
-          shards: { u043a: { path: '/lexicon/search/u043a.json', count: 1, bytes: 1, sha256: 'cat' } },
-        });
-      }
-      if (url.includes('/lexicon/search/u043a.json')) {
+      if (url.includes('/lexicon/browse/%D0%9A.json')) {
         return okJson([{
           l: 'кіт', s: 'кіт',
           g: 'A domestic cat is a small carnivorous mammal commonly kept as a pet.',
@@ -2264,15 +2249,7 @@ describe('LexiconPractice', () => {
       if (url.includes('practice-index.A1.json')) return okJson({ deckVersion: 'empty', level: 'A1', items: [] });
       if (url.includes('practice-lexemes.A1.json')) return okJson({ deckVersion: 'empty', level: 'A1', lexemes: [] });
       if (url.includes('practice-cloze.A1.json')) return okJson({ cloze: [] });
-      if (url.includes('search-shards.json')) {
-        return okJson({
-          schema: 'atlas-search-shards', schemaVersion: 1, total: 0, shardCount: 1,
-          fullIndex: { path: '/lexicon/search-index.json', count: 0, bytes: 1, sha256: 'full' },
-          prefixMap: { в: 'u0432' },
-          shards: { u0432: { path: '/lexicon/search/u0432.json', count: 0, bytes: 1, sha256: 'empty' } },
-        });
-      }
-      if (url.includes('/lexicon/search/u0432.json') || url.includes('search-index.json')) return okJson([]);
+      if (url.includes('/lexicon/browse/%D0%92.json')) return okJson([]);
       return notFoundResponse();
     });
 
@@ -2315,7 +2292,7 @@ describe('LexiconPractice', () => {
         return okJson({ deckVersion: 'empty', level: 'A1', lexemes: [] });
       }
       if (url.includes('practice-cloze.A1.json')) return okJson({ cloze: [] });
-      if (url.includes('search-index.json')) return okJson([]);
+      if (url.includes('/lexicon/browse/%D0%9D.json')) return okJson([]);
       return notFoundResponse();
     });
 

@@ -63,7 +63,7 @@ const SURFACES: Surface[] = [
   {
     path: '/lexicon/',
     contentAllowlist: [
-      '.atlas-typeahead-landing', // Ukrainian-first dictionary search label/placeholder (hardcoded by design)
+      '.lexicon-letter-grid', // Ukrainian alphabet letter links (А–Я) for the Word Atlas
       '.atlas-runtime-grid', // technical build metadata: counts, version hashes, API paths
     ],
   },

@@ -882,7 +882,7 @@ def main(argv: list[str] | None = None) -> int:
                 raise ValueError("resolution receipt belongs to another lesson")
             batch = requires_confirm.questions_from_draft(
                 draft,
-                {"lesson": identity, "activities": lesson_entry["activities"]},
+                {"lesson": identity, "activities": lesson_entry.get("activities") or []},
                 receipts.requirement_inputs(resolution["inputs"], draft),
             )
             questions_path = state_dir / f"lesson-{args.lesson}.requires-questions.yaml"
@@ -1267,7 +1267,7 @@ def main(argv: list[str] | None = None) -> int:
 
         # 4. Dispatch writer with structural preflight gate (#8431 §1, §7 row 0, Finding 4)
         plan_activity_types = {
-            act["id"]: act["type"] for act in lesson_entry.get("activities", []) if "id" in act and "type" in act
+            act["id"]: act["type"] for act in (lesson_entry.get("activities") or []) if "id" in act and "type" in act
         }
         try:
             res = dispatch_writer(

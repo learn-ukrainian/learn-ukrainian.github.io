@@ -1381,7 +1381,7 @@ def assemble_expanded_document(
                              attribution, source="record", ref=ref)
 
     # Consolidation lead-in
-    consol_lead = draft.get("consolidation", {}).get("lead_in")
+    consol_lead = (draft.get("consolidation") or {}).get("lead_in")
     if consol_lead:
         for role, span_text in _split_inline_spans(page_text(consol_lead), "narration"):
             add_unit("urok", None, None, None, "consolidation_lead_in", role, span_text, source="writer_prose")
@@ -1407,7 +1407,7 @@ def assemble_expanded_document(
                             act_to_step[act_ref] = st_id
 
     plan_acts_by_id = {
-        act["id"]: act for act in lesson_entry.get("activities", []) if isinstance(act, dict) and "id" in act
+        act["id"]: act for act in (lesson_entry.get("activities") or []) if isinstance(act, dict) and "id" in act
     }
 
     try:
@@ -2690,7 +2690,7 @@ def _render_urok_markdown(
                     w.line(*unit_fragments(indices))
                 w.blank()
 
-    consol_lead = draft.get("consolidation", {}).get("lead_in")
+    consol_lead = (draft.get("consolidation") or {}).get("lead_in")
     if consol_lead:
         w.line(*block_fragments(None, "consolidation_lead_in", consol_lead))
         w.blank()
@@ -3106,10 +3106,10 @@ def check_9_stress_and_render(
     )
 
     plan_acts_by_id = {
-        act["id"]: act for act in lesson_entry.get("activities", []) if isinstance(act, dict) and "id" in act
+        act["id"]: act for act in (lesson_entry.get("activities") or []) if isinstance(act, dict) and "id" in act
     }
 
-    for draft_act in draft.get("activities", []):
+    for draft_act in (draft.get("activities") or []):
         if isinstance(draft_act, dict):
             act_id = draft_act.get("id")
             if not act_id or act_id not in plan_acts_by_id:
@@ -3213,6 +3213,7 @@ def check_9_stress_and_render(
             build_status="draft",
             fresh=True,
             unit_map=unit_map,
+            include_activities_tab=(lesson_entry.get("kind") != "about"),
         )
     except Exception as exc:
         return CheckResult(check=9, passed=False, reason=f"MDX rendering failed: {exc}", layer="writer")

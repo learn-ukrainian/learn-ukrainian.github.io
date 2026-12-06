@@ -220,6 +220,15 @@ def test_orientation_introductions_rejected():
     gates, _ = gate_world(embedded=True, orientation=True)
     gates.check_practical_recaps()
     assert codes.ORIENTATION_CORE_WORDS in gates.report.codes()
+    # R3-UK-1: an all-about module at a1-orientation without a closing practical recap fails.
+    about_gates, _ = gate_world(embedded=True, orientation=True)
+    lesson = about_gates.plan["lessons"][0]
+    lesson["kind"] = "about"
+    lesson["inventory"]["vocabulary"]["core"] = []
+    lesson.pop("closes_with_recap", None)
+    lesson["steps"] = [{"id": "s1", "kind": "teach", "introduces": {"letters": [], "vocabulary": [], "grammar": []}}]
+    about_gates.check_practical_recaps()
+    assert codes.A1_RECAP_MIGRATION_REQUIRED in about_gates.report.codes()
 
 
 def assembly_world():

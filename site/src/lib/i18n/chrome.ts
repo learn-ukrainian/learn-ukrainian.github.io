@@ -213,9 +213,9 @@ const en = {
 
   // Search page
   'search.eyebrow': 'Find a page',
-  'search.subtitle': 'Static client-side search for lessons, tracks, Word Atlas entries, and references.',
+  'search.subtitle': 'Filter lessons, tracks, and reference pages, or browse the Word Atlas A–Z by letter.',
   'search.label': 'Search lessons, tracks, and reference pages',
-  'search.placeholder': 'Try gender, колядки, вікно, etymology…',
+  'search.placeholder': 'Try gender, колядки, readings, B1…',
   'search.loadingCode': 'Loading',
   'search.loadingBody': 'Preparing the local index.',
   'search.errorCode': 'Error',
@@ -225,7 +225,7 @@ const en = {
   'search.emptyCode': 'No Results',
   'search.emptyTitle': 'No matching pages.',
   'search.emptyBody':
-    'Try a broader term, a Ukrainian lemma, or open A1, B1, B2, or the Word Atlas directly.',
+    'Try a broader term, or browse the Word Atlas A–Z by letter or open A1, B1, or B2 directly.',
   'search.suggested': 'Suggested Pages',
   'search.hint': 'Start with a broad query or use the shortcuts.',
 
@@ -650,9 +650,9 @@ const uk: Record<ChromeKey, string> = {
   'level.ruth.desc': 'Середньоукраїнська мова (XIV–XVIII ст.)',
 
   'search.eyebrow': 'Знайти сторінку',
-  'search.subtitle': 'Статичний пошук на боці клієнта — уроки, напрями, статті Атласу слів і довідники.',
+  'search.subtitle': 'Фільтруйте уроки, напрями й довідники або переглядайте Атлас слів за літерами А–Я.',
   'search.label': 'Шукайте уроки, напрями та довідкові сторінки',
-  'search.placeholder': 'Спробуйте: рід, колядки, вікно, етимологія…',
+  'search.placeholder': 'Спробуйте: рід, колядки, читання, B1…',
   'search.loadingCode': 'Завантаження',
   'search.loadingBody': 'Готуємо локальний покажчик.',
   'search.errorCode': 'Помилка',
@@ -662,7 +662,7 @@ const uk: Record<ChromeKey, string> = {
   'search.emptyCode': 'Немає результатів',
   'search.emptyTitle': 'Немає відповідних сторінок.',
   'search.emptyBody':
-    'Спробуйте загальніший запит, українську лему або відкрийте A1, B1, B2 чи Атлас слів напряму.',
+    'Спробуйте загальніший запит, перегляньте Атлас слів за літерами А–Я або відкрийте A1, B1 чи B2 напряму.',
   'search.suggested': 'Рекомендовані сторінки',
   'search.hint': 'Почніть із загального запиту або скористайтеся посиланнями.',
 

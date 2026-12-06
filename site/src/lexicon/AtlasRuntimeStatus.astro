@@ -33,8 +33,8 @@ const statusUrl = "/api/lexicon/status.json";
       </dt>
       <dd data-runtime-value="publicAtlas">-</dd>
       <dd data-runtime-detail="publicAtlas" class="lu-i18n-block">
-        <span data-loc="en">Search and browse</span>
-        <span data-loc="uk">Пошук і перегляд</span>
+        <span data-loc="en">Alphabetical browse</span>
+        <span data-loc="uk">Алфавітний перегляд</span>
       </dd>
     </div>
     <div class="atlas-runtime-card">
@@ -144,25 +144,22 @@ const statusUrl = "/api/lexicon/status.json";
 
   function renderRuntimeStatus(root, status) {
     setRuntimeText(root, "publicAtlas", formatCount(status.entryModel.total_reviewed_entries));
-    
-    const aliasCount = status.entryModel.alias_records ?? 0;
-    const aliasLabel = pluralizeUk(aliasCount, ["пошукова словоформа", "пошукові словоформи", "пошукових словоформ"]);
-    
-    const shardCount = status.publicAtlas.searchShards ?? 0;
-    const shardLabel = pluralizeUk(shardCount, ["сегмент пошуку", "сегменти пошуку", "сегментів пошуку"]);
+
+    const browseShardCount = status.publicAtlas.browseShards ?? 0;
+    const browseLabel = pluralizeUk(browseShardCount, ["літера перегляду", "літери перегляду", "літер перегляду"]);
 
     setRuntimeDetailHtml(
       root,
       "publicAtlas",
-      `${formatCount(aliasCount)} ${aliasLabel} · ${formatCount(shardCount)} ${shardLabel}`,
-      `${formatCount(aliasCount)} search wordforms · ${formatCount(shardCount)} search shards`,
+      `${formatCount(browseShardCount)} ${browseLabel}`,
+      `${formatCount(browseShardCount)} browse letters`,
     );
 
     setRuntimeText(root, "manifest", formatCount(status.manifest.records));
-    
+
     const publicCount = status.manifest.publicLexemeRecords ?? 0;
     const publicLabel = pluralizeUk(publicCount, ["публічний запис", "публічні записи", "публічних записів"]);
-    
+
     const grammarCount = status.manifest.grammarTermRecords ?? 0;
     const grammarLabel = pluralizeUk(grammarCount, ["внутрішній", "внутрішні", "внутрішніх"]);
 
@@ -222,8 +219,8 @@ const statusUrl = "/api/lexicon/status.json";
     if (status.status === "ok") {
       setRuntimeStatusHtml(
         root,
-        "Дані узгоджені: пошук, перегляд, Слова дня і практика синхронізовані.",
-        "Data aligned: search, browse, Words of the Day, and practice are in sync.",
+        "Дані узгоджені: перегляд Атласу, Слова дня і практика синхронізовані.",
+        "Data aligned: Atlas browse, Words of the Day, and practice are in sync.",
       );
     } else {
       setRuntimeStatusHtml(

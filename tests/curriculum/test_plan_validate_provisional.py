@@ -54,6 +54,18 @@ def test_provisional_pack_still_fails_every_other_rule(env: Env) -> None:
     env.plan_path.write_bytes(yaml.safe_dump(plan, allow_unicode=True, sort_keys=False).encode("utf-8"))
     report = validate_plan(LEVEL, SLUG, plan_path=env.plan_path, provisional_pack=True)
     assert {outcome.code for outcome in report.failures} == {codes.UNKNOWN_PACK_ID}
+    # missing overview_en is required on new A1 Contract 1 provisional submissions
+    no_overview = yaml.safe_load(env.plan_path.read_bytes())
+    no_overview.pop("overview_en", None)
+    no_overview["lessons"][0]["steps"][0]["evidence"].remove("T-404")
+    missing_overview = validate_plan(
+        LEVEL, SLUG, plan_path=env.plan_path,
+        plan_bytes=yaml.safe_dump(no_overview, allow_unicode=True, sort_keys=False).encode("utf-8"),
+        provisional_pack=True,
+    )
+    assert {outcome.code for outcome in missing_overview.failures} == {codes.OVERVIEW_EN_MISSING}
+    # overview_en is A1-only: a plan above A1 that carries one is refused (R-15)
+    assert codes.OVERVIEW_EN_LEVEL in _above_a1_overview_codes(env)
     # a pack whose bytes disagree with its own lock is not excused by the provisional mode
     env.pack_path.write_bytes(env.pack_path.read_bytes() + b"# edited\n")
     stale = validate_plan(LEVEL, SLUG, plan_path=env.plan_path, provisional_pack=True)
@@ -164,11 +176,40 @@ def produced_provisional_codes(root: Path) -> set[str]:
     """The codes the provisional mode produces, for the every-code-is-produced registry test."""
     env = build_env(root)
     green = validate_plan(LEVEL, SLUG, plan_path=env.plan_path, provisional_pack=True).codes()
+    no_overview = yaml.safe_load(env.plan_path.read_bytes())
+    no_overview.pop("overview_en", None)
+    overview_codes = validate_plan(
+        LEVEL, SLUG, plan_path=env.plan_path,
+        plan_bytes=yaml.safe_dump(no_overview, allow_unicode=True, sort_keys=False).encode("utf-8"),
+        provisional_pack=True,
+    ).codes()
+    level_codes = _above_a1_overview_codes(env)
     _unrepresentable_a1_choices(env)
     unrep = validate_plan(LEVEL, SLUG, plan_path=env.plan_path, provisional_pack=True).codes()
     _r2_r3_rule_violations(env)
     r2_r3 = validate_plan(LEVEL, SLUG, plan_path=env.plan_path, provisional_pack=True).codes()
-    return green | unrep | r2_r3
+    return green | overview_codes | level_codes | unrep | r2_r3
+
+
+def _above_a1_overview_codes(env: Env) -> set[str]:
+    """Failure codes for the fixture plan relabelled A2 while it keeps its overview_en."""
+    above_a1 = yaml.safe_load(env.plan_path.read_bytes())
+    assert above_a1.get("overview_en")
+    above_a1["level"] = "a2"
+    for lesson in above_a1["lessons"]:
+        # the schema admits these A1-only fields at no other level
+        for step in lesson["steps"]:
+            step.pop("task", None)
+            if "T-404" in step.get("evidence", []):
+                step["evidence"].remove("T-404")
+        for activity in lesson.get("activities", []):
+            activity.pop("item_kinds", None)
+    report = validate_plan(
+        LEVEL, SLUG, plan_path=env.plan_path,
+        plan_bytes=yaml.safe_dump(above_a1, allow_unicode=True, sort_keys=False).encode("utf-8"),
+        provisional_pack=True,
+    )
+    return {outcome.code for outcome in report.failures}
 
 
 def _r2_r3_rule_violations(env: Env) -> None:
