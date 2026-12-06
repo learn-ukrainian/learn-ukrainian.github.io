@@ -3,7 +3,7 @@ module: sounds-letters-and-hello
 level: a1
 sequence: 2
 slug: sounds-letters-and-hello
-version: '41.0'
+version: '42.0'
 title: Ukrainian sounds and first greetings
 subtitle: Useful spoken greetings, staged sound-letter links, stress and speech melody
 focus: Adult first encounters with English support, an alphabet overview, twelve acquired letters, greetings
@@ -121,6 +121,12 @@ changelog:
   consolidation in L1 (a3, a4), L2 (a3, a4), L3 (a3, a4, a5), L4 (a3, a4), and L5 (a3, a4), keeping every
   activity in its existing step practice list so each activity has one placement per draft_schema activity_declared_used.
   Diff is structural only; no prose, evidence, vocabulary, or activity content changed.'
+- '42.0 (2026-12-06): Apply Contract 1 pass 5 F-01 MAJOR (a1-19-p2-c1-05) under claude-cto re-word class
+  (2026-12-05T22:10:43Z) and turn-a1-19 GO (message_5803f2fc11f64bc3bb4041fbb839e415): single-field focus
+  re-word on L1 a4 (odd-one-out) so the learner explicitly compares the taught letters (replaying V-121
+  through V-123 to hear each sound) and chooses the letter whose word-initial cue stands for a different
+  number of sounds, matching item_kinds (kind: letter, options_from: letters) without pretending to be
+  an audio-only label-free listening check; objective kept and item_kinds unchanged.'
 arc_ref:
   level: a1
   position: 2
@@ -309,9 +315,10 @@ lessons:
   - id: a4
     type: odd-one-out
     placement: workbook
-    focus: Replay the worked cues from V-121, V-122 and V-123. Choose the cue that has a different number of
-      sounds. In feedback, contrast the one-sound cues for А and І with the two sounds held together for Я.
-      Without playback, show the taught English sound descriptions with the answer as an unscored worked example.
+    focus: Compare the three taught letters А, І and Я, replaying V-121, V-122 and V-123 to hear each sound.
+      Choose the letter whose word-initial value represents a different number of sounds. In feedback, contrast
+      the one-sound letters А and І with the two sounds held together for word-initial Я. Without playback,
+      compare the same three letters using their taught English sound descriptions.
     targets: []
     learner_reads: []
     item_kinds:
