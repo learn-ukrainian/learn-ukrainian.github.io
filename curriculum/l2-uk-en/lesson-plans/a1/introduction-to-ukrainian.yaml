@@ -3,7 +3,7 @@ module: introduction-to-ukrainian
 level: a1
 sequence: 1
 slug: introduction-to-ukrainian
-version: '21.0'
+version: '22.0'
 title: Українська мова
 subtitle: History, resilience, melody, and first spoken greetings
 focus: Corpus-grounded history and beauty of Ukrainian from Kyivan Rus' through three centuries of suppression and
@@ -67,6 +67,7 @@ changelog:
 - '19.0 (2026-12-06): Resolve all three Lesson 2 MAJOR findings from Contract 1 Pass 3 (a1-20-m1-c1-03 F-01..F-03; Lesson 1, overview_en, and pack unchanged after fact-check PASS a1-20-m1-fc-p3): replace near-synonym distractor W-294 with W-288 in L2 a4 item 3 (F-01); restrict polite apology Vybachte! to the polite neighbour branch of L2 s4 recap and align Turn 2 criteria (F-02); add listen-and-repeat aloud cues for all six standalone s2 words using V-011..V-016 for stress self-check (F-03).'
 - '20.0 (2026-12-06): Resolve Contract 1 Pass 4 (a1-20-m1-c1-04 F-01 MAJOR, F-03 MINOR, F-05 MINOR; Lesson 1, overview_en, and pack unchanged after fact-check PASS a1-20-m1-fc-p3): include V-002 explicitly in L2 s2 repeat-aloud playback list alongside V-011..V-016 (F-01); align stress description verbatim with T-025 (stronger voice; F-03); align L2 s4 Turn 3 gesture and question referent (checking the bus route sign; F-05).'
 - '21.0 (2026-12-06): Resolve all Contract 1 Pass 5 findings (a1-20-m1-c1-05 F-01..F-04) with driver GO: remove inline Ukrainian answers from L2 s4 task.instruction_en and task.success_criteria_en so learners speak from the English cues and verify via self-check recordings (F-01); teach Dobryi den! in L2 s1, a1, and s4 as the general polite greeting usable any time of day with morning and evening alternatives (F-02); remove explicit syllable-rule and word-stress teaching and scoring from L2 (keeping stress hearing at position 2 and syllables at position 3 per the pinned arc), replace a3 items 4-5 with listening/glosses items for V-011 and V-016, and delete a6 because no other admitted A1 activity component carries a recording host without requiring Cyrillic decoding (F-03); drop the unsourced church-reprint parenthetical from L1 s3 without adding any new claim (F-04).'
+- '22.0 (2026-12-06): Resolve Contract 1 Pass 6 findings (a1-20-m1-c1-06 F-01, F-02, F-03, F-05, F-06; F-04 MINOR pack description left unchanged as residual) with driver GO: name the English-labelled s1/s2 recording players as the self-check route in L2 s4 (F-01); specify explicit playback routes for inline a1/a2 and workbook a5 via English-labelled s1/s2 recording players/links (F-02); reword Peter I 1720 decree in L1 s3 to restricting Ukrainian book printing (F-03); add English direct-address gloss for vocative Oleh in L1 s4 (F-05); turn L2 a5 nich clause into a listening identification prompt (F-06).'
 arc_ref:
   level: a1
   position: 1
@@ -162,8 +163,8 @@ lessons:
   - id: s3
     kind: teach
     teach: >
-      Ukrainian endured three centuries of official suppression and restrictions (T-015): Peter I's 1720 decree banning
-      printing books in Ukrainian, Catherine II's 1763 ban on teaching in Ukrainian at the Kyiv-Mohyla Academy, the 1863 Valuev
+      Ukrainian endured three centuries of official suppression and restrictions (T-015): Peter I's 1720 decree
+      restricting Ukrainian book printing, Catherine II's 1763 ban on teaching in Ukrainian at the Kyiv-Mohyla Academy, the 1863 Valuev
       Circular, the Ems Decree of May 18 (30), 1876, and Soviet decrees converting Ukrainian schools to Russian
       (T-015). Give concrete, source-accurate details: the 1863 Valuev Circular banned printing popular-science and
       religious literature in Ukrainian, allowing only belles-lettres (T-015, T-016); the 1876 Ems Decree went further,
@@ -205,7 +206,8 @@ lessons:
       titmouse; T-020, T-023). Illustrate expressive warmth through diminutive and affectionate suffixes (-еньк-,
       -есеньк-, -ик, -чк-: «тоненький» — slender/delicate, «дрібнесенький» — tiny, «ріжечок» — little horn/corner;
       T-021). Illustrate lexical and grammatical richness (T-022, T-023): four synonyms for horizon («небокрай»,
-      «обрій», «виднокруг», «горизонт») and live grammatical forms such as the vocative case («Олегу / Олеже!»). Close
+      «обрій», «виднокруг», «горизонт») and live grammatical forms such as the vocative case («Олегу / Олеже!» — calling
+      out to Oleh!). Close
       with a concise alphabet overview: in writing, Ukrainian maps heard and spoken sounds («звуки») onto an ordered
       alphabet («алфавіт» / «абетка») of 33 written letters («букви», T-004, T-005). Include V-001 as an optional
       whole-video listening preview so learners can hear the melody of those sounds alongside their letter shapes, with
@@ -471,8 +473,10 @@ lessons:
         the polite neighbour branch only, you bump past them in the doorway; (3) Short reply — respond to one concrete
         question: they glance at the bus route sign and ask "Is this your bus?" OR they ask "How are things?"; (4)
         Farewell — part ways matching your Turn 1 register (informal farewell for the friend branch, or polite farewell
-        for the neighbour branch). After speaking all four turns, open the self-check to compare each turn with its
-        model recording.
+        for the neighbour branch). After speaking all four turns from memory, scroll up to the s1 and s2 recording
+        players—each labelled by its English situation cue (informal friend greeting, general polite / morning / evening
+        greeting, receiving help, answering thanks, polite doorway apology, yes/no confirmation, "How are things?"
+        reply, and informal / polite farewell)—and replay the matching recording to check each turn.
       response_mode: spoken
       success_criteria_en:
       - Turn 1 matches your chosen relationship and register from s1 (informal greeting for the friend branch; general polite greeting or time-specific morning/evening polite greeting for the neighbour branch).
@@ -487,9 +491,10 @@ lessons:
     placement: inline
     focus: >
       Present the four taught greetings from s1 (Привіт!, Доброго ранку!, Добрий день!, Добрий вечір!) with their
-      English meanings alongside recordings V-002 through V-005, prompting learners to play each clip and notice which
-      greeting is informal for a friend, which polite greeting works at any time of day, and which two serve as morning
-      and evening alternatives. Unscored observation.
+      English meanings and explicit cues to replay the four labelled s1 recording players immediately above (V-002
+      through V-005), prompting learners to listen to each clip and notice which greeting is informal for a friend, which
+      polite greeting works at any time of day, and which two serve as morning and evening alternatives. Unscored
+      observation.
     targets:
     - W-074
     - W-288
@@ -502,8 +507,9 @@ lessons:
     focus: >
       Group all nine taught expressions from s1 into three functional columns—Greetings (Привіт!, Доброго ранку!,
       Добрий день!, Добрий вечір!), Courtesy (Дякую!, Будь ласка!, Вибачте!), and Farewells (Бувай!, До побачення!)—
-      with concise English glosses and exact social-situation cues (helping, doorway apology, answering thanks, polite
-      vs informal register) for spoken rehearsal.
+      with concise English glosses, exact social-situation cues (helping, doorway apology, answering thanks, polite vs
+      informal register), and explicit cues to replay the labelled s1 recording players (V-002 through V-010)
+      immediately above for spoken rehearsal.
     targets:
     - W-074
     - W-288
@@ -662,11 +668,12 @@ lessons:
     type: observe
     placement: workbook
     focus: >
-      Replay the taught recordings in pairs—«ранок» (morning, V-011) with «Доброго ранку!» (V-003), «день» (day,
-      V-012) with «Добрий день!» (V-004), and «вечір» (evening, V-013) with «Добрий вечір!» (V-005), alongside the
-      unpaired word «ніч» (night, V-014)—to hear the shared sound roots in each greeting pair and note that no greeting
-      for «ніч» is taught in this lesson. Provide full English glosses and explicit replay cues for every clip;
-      unscored observation with zero Cyrillic decoding required.
+      Provide explicit English-labelled recording links inside this workbook Observe prompt to replay the s1 and s2
+      clips in pairs—morning «ранок» (V-011) with Good morning «Доброго ранку!» (V-003), day «день» (V-012) with
+      Hello / Good day «Добрий день!» (V-004), and evening «вечір» (V-013) with Good evening «Добрий вечір!» (V-005)—
+      alongside night «ніч» (V-014). Prompt learners to hear the shared sound roots in the three paired clips and
+      identify which standalone time-of-day word has no partner among these three greetings. Unscored observation with
+      zero Cyrillic decoding required.
     targets:
     - W-237
     - W-076

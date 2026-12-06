@@ -1,0 +1,118 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-20-c1-m1"
+  attempt_id: "a1-20-m1-c1-06"
+  manifest_sha256: "0d2003de72e69ec2b24f32f1f2348734d2eafc7617c3cd77805d41a8a9e3b2fd"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "4e2f8ed0127e75957a401b0481e21dca5d7d7fa1c9419ee342e4ae070ee9395c"
+checks:
+  closing_shape: [F-01]
+  title_describes_job: clean # The title, subtitle, and English overview describe language identity, history, and first spoken formulas. Sources search_text T-001, haluzynska s0007, rr-cc37fb057aa34817c686 and ULP S1L1–L2, rr-3c7f7802713a412e0c83 and rr-9049786d375d9c2133a0.
+  title_quantities: clean # Neither title field makes an inventory-count promise. Sources search_text T-004, zabolotnyi s0062, rr-343ac9eb29594a1ade5a supports the overview's alphabet count.
+  quoted_forms: clean # Sources verify_words VESUM rr-7b572effb456f952b25e and rr-e93601526d1fc0cba013, inspect_words rr-ee51294da52c24906063. Proper-name and title context from search_text shchupak s0251 rr-659232cd5d197dd8781a and karaman s0048 rr-7bc5db941ea0c274394b. query_pravopys § 87 rr-f34f53a49ad46448022a supports both vocatives.
+  sequencing: clean # Fixed oral formulas precede decoding. The history and alphabet examples carry no acquisition task. Sources search_text ULP S1L1 l0001_w002 rr-3c7f7802713a412e0c83 and S1L2 l0002_w002 rr-9049786d375d9c2133a0.
+  sizing: clean # The historical orientation and oral practice justify separate lessons. Lesson 1 uses the alphabet clip as an optional preview, Sources search_resources catalogue 762 rr-15d5f9a7e4fab439ef3e. Lesson 2 groups the audio by purpose and brings the same inventory back for recognition and production.
+  inventory: clean # Sources query_cefr_level PULS 1541 rr-a877821b2bfa82fa06b6, 4799 rr-9cf0902ae6e8768e4969, 5508 rr-f7da6ec2ffd0c0570263, 2773 rr-799f4348b14ca0aa412f, 771 rr-c1ee7028b6381e4f383a, and 4688 rr-ee11a7e81f0b3d448046. Formula-level PULS misses leave coverage open. Sources search_text ULP S1L1–L2 rr-3c7f7802713a412e0c83 and rr-605686126120d8cceda6 support early use. query_grac привіт rr-b19403e8a1a3aae46969. check_russian_shadow привіт rr-6f4c2c2536fe7f830ae2 and check_text rr-83107aeba19a0fa6444d raised no suspicions.
+  activities: [F-02] # The plan report shows Quiz and Observe in the only teaching workbook. The repeated quiz shifts from initial recognition to retrieval of other taught phrases. Observe compares related recordings.
+  evidence_fit: [F-03, F-04]
+  standard_and_ulp: clean # Position 1 has no assigned Standard lines. Sources search_resources ULP 206 and 317 rr-7525a3b88e7116adca81 and search_text l0001_w002 rr-3c7f7802713a412e0c83 and l0002_w002 rr-9049786d375d9c2133a0 support the beginner oral register contrast.
+  about_lesson_no_activities: clean # Lesson 1 covers history and language overview. Sources search_text T-004/T-005, zabolotnyi s0062, rr-343ac9eb29594a1ade5a supports the sound–letter distinction. The optional preview has no learner response.
+  activities_taught_only: clean # Listening targets, answer options, and spoken responses draw from s1 and s2. Sources search_text ULP l0002_w006 rr-605686126120d8cceda6 and l0001_w002 rr-3c7f7802713a412e0c83 support the response meanings used in the recap.
+  activities_practise_language: clean # The quizzes ask learners to match recorded Ukrainian to meaning. Sources search_resources catalogue 522 rr-b099284ed3818a0b3f6a locates the phrasebook on which most of the recordings draw.
+  ulp_style_benchmark: [F-05] # Ukrainian-first presentation, English glosses, actual greeting contexts, and a spoken choice fit the beginner model. Sources search_text ULP l0001_w002 rr-3c7f7802713a412e0c83 and l0002_w002 rr-9049786d375d9c2133a0.
+  no_filler_prose: [F-06]
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - {lesson: 2, step: s4, field: task.instruction_en, quote: "After speaking all four turns, open the self-check to compare each turn with its model recording."}
+    dimension: recap
+    severity: MAJOR
+    claim: >-
+      The four-turn bus exchange is a suitable embedded recap under R-03 and R-30.
+      Its final instruction tells the learner to open a self-check without identifying
+      what to open or how to find the model for each chosen cue. Specify where to
+      replay the existing recordings and label them by the English situation cues
+      so the learner can compare each turn after speaking from memory. ULP S1L3,
+      Sources search_text chunk ulp-1-00-lesson-notes_l0003_w005, provides a beginner
+      example of a check separated from the attempt.
+    evidence: {receipt: "rr-5a9d7c09dfca32f7094b"}
+  - id: F-02
+    status: active
+    locations:
+      - {lesson: 2, activity: a1, field: focus, quote: "English meanings alongside recordings V-002 through V-005"}
+      - {lesson: 2, activity: a2, field: focus, quote: "vs informal register) for spoken rehearsal."}
+      - {lesson: 2, activity: a5, field: focus, quote: "Provide full English glosses and explicit replay cues for every clip"}
+    dimension: activity
+    severity: MAJOR
+    claim: >-
+      The Observe and Phrase Table tasks depend on hearing the models. The plan
+      describes what to compare and rehearse while leaving the playback route implicit.
+      This matters most in the workbook, where the learner needs to replay both
+      recordings in each pair. Specify where to open the corresponding models from
+      the inline tasks and how to find each pair from the workbook using English
+      labels. Use the existing recordings. Sources search_resources catalogue 522
+      locates the publisher's phrasebook for those clips.
+    evidence: {receipt: "rr-b099284ed3818a0b3f6a"}
+    expected: "522 — Phrasebook: Essential Phrases"
+  - id: F-03
+    status: active
+    locations:
+      - {lesson: 1, step: s3, field: teach, quote: "Peter I's 1720 decree banning printing books in Ukrainian"}
+    dimension: fact
+    severity: MAJOR
+    claim: >-
+      The unqualified wording makes the decree sound like a blanket ban. T-015
+      gives the date and a compressed summary. The history textbook passage retrieved
+      by Sources search_text, 8-klas-istoria-ukr-hlibovska-2025_s0255, gives the
+      relevant qualification and mentions an exception for church books. Describe
+      the decree as restricting Ukrainian book printing. If the pack builder adds
+      the detail about the exception, verify the scope and language of the permitted
+      printing before spelling it out for the learner.
+    evidence: {receipt: "rr-0ef761d06f4255be5848"}
+    expected: "українські книги, окрім церковних."
+  - id: F-04
+    status: active
+    locations:
+      - {lesson: 2, step: s1, field: teach, quote: "general polite greeting usable any time of day; V-004"}
+    dimension: evidence_use
+    severity: MINOR
+    claim: >-
+      Sources search_text, ULP S1L2 chunk ulp-1-00-lesson-notes_l0002_w002, supports
+      the general polite use. T-024 supplies a greeting example and V-004 supplies
+      its sound, with a record description that calls it a daytime greeting. Bind
+      the broader usage to an appropriate evidence record so the writer can carry
+      the same distinction into a1 and the recap.
+    evidence: {receipt: "rr-9049786d375d9c2133a0"}
+  - id: F-05
+    status: active
+    locations:
+      - {lesson: 1, step: s4, field: teach, quote: "live grammatical forms such as the vocative case («Олегу / Олеже!»)"}
+    dimension: ulp_style_benchmark
+    severity: MINOR
+    claim: >-
+      The vocative example gives both valid forms but leaves a beginner to infer
+      whom the forms address and what they do. Add a brief English direct-address
+      cue beside the forms, following s4's Ukrainian-first gloss pattern. Sources
+      query_pravopys § 87, pp. 123–124, attests both variants. An explanation of
+      the endings belongs later in the arc.
+    evidence: {receipt: "rr-f34f53a49ad46448022a"}
+    expected: "Оле́же (й Оле́гу)"
+  - id: F-06
+    status: active
+    locations:
+      - {lesson: 2, activity: a5, field: focus, quote: "note that no greeting for «ніч» is taught in this lesson"}
+    dimension: no_filler_prose
+    severity: MINOR
+    claim: >-
+      This clause asks the learner to notice a lesson omission. Keep the unpaired
+      clip and give a listening instruction to identify which standalone word has
+      no partner among these three greetings. Sources search_text, ULP S1L2 chunk
+      ulp-1-00-lesson-notes_l0002_w002, provides concrete time-of-day contrasts.
+    evidence: {receipt: "rr-9049786d375d9c2133a0"}
