@@ -1,0 +1,138 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-20-c1-m1"
+  attempt_id: "a1-20-m1-c1-05"
+  manifest_sha256: "61b7e196f0eda45d165d93f7167729dfaccf40747c561be5541bf912402ab79d"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "f63a6d26d94d5f885ba209bae2c797ffa8cdaceb6a1cac4fee1cb967a40f94af"
+checks:
+  closing_shape: [F-01]
+  title_describes_job: clean
+  title_quantities: clean
+  # The title and subtitle name no inventory quantity. The overview's 33 letters
+  # describe the alphabet, supported by search_text chunk
+  # 5-klas-ukrmova-zabolotnyi-2023_s0062, receipt rr-5ab3f4ae292a96055fe6.
+  quoted_forms: clean
+  # verify_words rr-308f80544466da5a40bc and rr-cc6a65ccf1c629598f5f.
+  # inspect_words rr-991d642ceb73117d6fe5 and rr-e1301bba0a643d7b044d
+  # distinguish the clean noun readings for євангеліє (113517) and наголос
+  # (211829) from marked homonyms. Олегу and Олеже have clean vocative
+  # analyses under 252727. check_russian_shadow for привіт returned
+  # "matches_russian": false in rr-18ec0b87600ea640fc69.
+  sequencing: [F-03]
+  sizing: clean
+  inventory: clean
+  # query_cefr_level attests the six standalone additions in PULS as A1.
+  # ранок 1541 rr-8a79c0dc83850fd19c15, день 4799 rr-829a9cc3f862934c0d70,
+  # вечір 5508 rr-21cf452ecf3f63e53760, ніч 2773 rr-15c1240706462e5fe948,
+  # так 771 rr-3676f6c86250484e604a, добре 4688 rr-14991c81b21bc4ec3358.
+  # PULS does not classify the nine formulas, including привіт
+  # (rr-b084179c9dc713fab020). The opening ULP lessons support their
+  # communicative role without supplying a PULS level. See search_text
+  # rr-8805765294889ededa0e, rr-454c91cd27de37f10b13, rr-77c42774deb753418413.
+  activities: [F-02]
+  # The activity report has one workbook-bearing lesson. Its quizzes ask for
+  # different operations: a4 identifies meaning from audio, a5 compares sound
+  # across words and phrases, and a6 counts syllables and identifies stress.
+  # Reusing Quiz therefore changes the listening task. The audio and feedback
+  # in a4 serve the R-19 model. F-01 covers the spoken recap.
+  evidence_fit: [F-04]
+  standard_and_ulp: clean
+  # The pinned position gives no position-1 Standard line duty.
+  # search_resources locates opening ULP greeting lessons 206 and 317
+  # (rr-a623463797a5b52a5934). F-03 covers the early phonetics placement.
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  # Lesson 2 presents the spoken forms in s1 and s2 before using them in
+  # s3 and s4. verify_stress confirms приві́т rr-d8e6b64e8d22b50fdfdb,
+  # ра́нок rr-125acc3b42147a2d2977, ве́чір rr-57377c646ac7a4e74ef3,
+  # and до́бре rr-86afb4b6a063dc208cf1.
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  # Ukrainian recordings precede English glosses and the phrases have social
+  # cues, as in search_text chunks ulp-1-00-lesson-notes_l0001_w001
+  # (rr-8805765294889ededa0e) and ulp-1-00-lesson-notes_l0002_w003
+  # (rr-77c42774deb753418413). F-01 covers answer placement.
+  no_filler_prose: clean
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - { lesson: 2, step: s4, field: task.instruction_en, quote: 'they hand back your dropped bag (Дякую!)' }
+      - { lesson: 2, step: s4, field: task.instruction_en, quote: '"Is this your bus?" (так) OR they ask "How are things?" (добре)' }
+      - { lesson: 2, step: s4, field: task.success_criteria_en.3, quote: 'Бувай! after Привіт!, or До побачення! after a polite greeting' }
+    dimension: recap
+    severity: MAJOR
+    claim: >-
+      The bus scenario gives the learner meaningful choices, but the directions
+      and criteria supply the Ukrainian response for every cue. The assembler
+      prints both fields on the lesson page. A learner can choose a branch and
+      echo all four answers without retrieving a phrase. In search_text, ULP
+      1-01 chunk ulp-1-00-lesson-notes_l0001_w005 poses the response prompt first
+      and gives possible answers separately in w006. Keep the four English
+      cues and the branch choices. Put the Ukrainian models and playback in a
+      self-check learners can open after speaking. This also affects activities
+      under R-03.
+    evidence: { receipt: "rr-8805765294889ededa0e" }
+    expected: "What do you say if I say to you:"
+  - id: F-02
+    status: active
+    locations:
+      - { lesson: 2, step: s1, field: teach, quote: 'Good afternoon / Hello! (polite daytime greeting; V-004)' }
+      - { lesson: 2, activity: a1, field: focus, quote: 'which three track the time of day' }
+      - { lesson: 2, step: s4, field: task.instruction_en, quote: 'Добрий день! in the afternoon' }
+    dimension: activity
+    severity: MAJOR
+    claim: >-
+      Observe treats the three polite greetings as parallel time-of-day choices,
+      and the bus task reserves the general greeting for the afternoon.
+      In search_text, ULP 1-02 chunk ulp-1-00-lesson-notes_l0002_w002 models
+      Добрий день! as the general polite greeting, with morning and evening
+      alternatives. Teach that distinction in s1 and a1. In Turn 1, either ask
+      specifically for a time-specific greeting or accept the general greeting
+      in the other time slots. This also affects closing_shape and evidence_fit.
+    evidence: { receipt: "rr-454c91cd27de37f10b13" }
+    expected: "The most typical greeting that you can use at any"
+  - id: F-03
+    status: active
+    locations:
+      - { lesson: 2, step: s2, field: teach, quote: 'Explain syllable beats and word stress' }
+      - { lesson: 2, activity: a6, field: focus, quote: 'Play five taught recordings to count syllables and locate stress by ear' }
+    dimension: plan_defect
+    severity: MAJOR
+    claim: >-
+      The pinned arc assigns hearing word stress in recorded speech to position 2
+      and stages syllable instruction after orientation. R-30 permits Lesson 2
+      to introduce recorded vocabulary. The plan also teaches a general syllable
+      rule and scores syllable counts and stress position, moving an explicit
+      phonetics objective. In search_text, Zabolotnyi chunks
+      5-klas-ukrmova-zabolotnyi-2023_s0066 and
+      5-klas-ukrmova-zabolotnyi-2023_s0069 establish the content of that
+      objective. T-025 supports the stress definition, and the recordings model
+      pronunciation. Neither establishes the earlier placement. Keep hearing and
+      repeating the recordings as phrase and word practice, and route any request
+      to move the explicit objective through arc review. This also affects
+      standard_and_ulp.
+    evidence: { receipt: "rr-2461544be39ea3db91ba" }
+    expected: "Склад утворюємо або тільки з одного голосного звука,"
+  - id: F-04
+    status: active
+    locations:
+      - { lesson: 1, step: s3, field: teach, quote: 'permitting only reprints of older church editions under enforced Russian conformity' }
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      T-015, Avramenko chunk 11-klas-ukrajinska-mova-avramenko-2019_s0002,
+      supports the 1720 ban on printing in Ukrainian. Its quotation ends that
+      item at the date, leaving the exception in s3 without a cited pack record.
+      The query_wikipedia_cached extract Хронологія утисків української мови
+      provides a contextual lead on the reprints. The pack builder should pin
+      the detail to an approved historical source before it goes to the writer.
+    evidence: { receipt: "rr-4304312e3fa20dc38d61" }
+    expected: "Дозволявся лише передрук давніх видань"
