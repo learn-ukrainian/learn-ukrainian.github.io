@@ -1,0 +1,92 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-20-c1-m1"
+  attempt_id: "a1-20-m1-c1-10"
+  manifest_sha256: "9882dfeb1d7cd9a6096f21159f876268734a4e89d041e1025df0fd21caabd73c"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "bf7e12895edfe85481ca0bf44cc167308832ed9fe42d9f217042cdf2b7896f9d"
+checks:
+  # L2 s4 requires four spoken responses from memory. Relationship, time of day,
+  # and courtesy cues drive the choices. Replay follows production. F-01 covers access to replay.
+  closing_shape: clean
+  # search_text T-001, uni-ukrmova-prof-haluzynska-2006_s0007, rr-40117b38e00c568b0ae0,
+  # "Українська мова належить до слов'янської групи індоєвропейської родини мов".
+  title_describes_job: clean
+  # The titles state no inventory quantity. The overview's alphabet fact is supported by
+  # search_text T-004 rr-307226d0df0b057aa762, "В українському алфавіті 33 букви."
+  title_quantities: clean
+  # VESUM verify_words rr-03b76a492766548cac3c attests доброго and ранку.
+  # inspect_words rr-e6090dc2d5e3035f05c2 and Pravopys § 87 rr-4c4a2f91e49ad78302bd
+  # support "Оле́же (й Оле́гу)". The shadow match rr-600e8ed6ce55e9c2387a was followed
+  # by heritage rr-f2ae70309d91b59a2419 and both style searches rr-d3af364bc60d5d176992
+  # and rr-d9d1d381b0803b5f317d. search_text T-012 rr-a569abb1b4165af45c8d attests the manuscript title.
+  quoted_forms: clean
+  # Fixed oral formulas precede decoding and grammar analysis. L2 moves from supported
+  # rehearsal to recognition, then to spoken retrieval from situation cues.
+  sequencing: clean
+  # L1's historical and linguistic examples carry no recall burden. L2 groups the oral work
+  # by situation and purpose. The short recap belongs with the rehearsal.
+  sizing: clean
+  # query_cefr_level for W-076 rr-df2e14fd5c9f471e307d, "день (A1, іменник)", and
+  # W-096 rr-5ffc9f0ee1bd3c2a77a2, "так (A1, частка)". PULS misses leave the formula
+  # levels unassigned. search_resources 206/317 rr-84442eeea14823eb5a97 attests the
+  # opening ULP greeting and farewell topics. check_russian_shadow for W-074 rr-59f5e9a10314c4d95027.
+  inventory: clean
+  # The plan report shows two workbook quizzes and no workbook in L1. L2 varies operations
+  # across the lesson: notice register, rehearse, recognise by ear, and retrieve aloud.
+  # a4 extends mixed courtesy recognition. a5 brings all four parts of the day into one
+  # contrast set after a3 practises two of them. F-01 concerns the playback route.
+  activities: [F-01]
+  # search_text T-009 rr-b980b72c6e5f2fa486d0 supplies "гребля, стріха, лагодити".
+  # T-002 rr-61e8ddf0a199dcafe04c supplies "Виходять друком перші 3 частини “Енеїди”".
+  # T-024 rr-3b8d745b888870c0eff0 supports etiquette formula use. F-01 covers media fit.
+  evidence_fit: clean
+  # The position has no assigned Standard lines. search_resources 206/317 rr-84442eeea14823eb5a97
+  # places greetings and farewells in the opening ULP episodes. search_text
+  # ulp-1-00-lesson-notes_l0002_w002 and l0002_w006 rr-111c58d7ef0290a705e2
+  # grounds time-of-day contrasts as context for greeting choices.
+  standard_and_ulp: clean
+  # L1 gives English language history and overview examples with zero core inventory.
+  # The optional alphabet preview serves that job. search_resources 762 rr-3ecb64bda28582c3a37e.
+  about_lesson_no_activities: clean
+  # L2 s1/s2 teach the clip targets and distractors before practice and recap.
+  activities_taught_only: clean
+  # The quizzes ask for recognition of recorded Ukrainian. The recap asks the learner
+  # to retrieve spoken Ukrainian with English situation cues.
+  activities_practise_language: clean
+  # Ukrainian-first examples, immediate English glosses, and concrete social settings fit
+  # the opening ULP benchmark. search_resources 206/317 rr-84442eeea14823eb5a97.
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - { lesson: 2, activity: a1, quote: "replay the four labelled s1 recording players immediately above" }
+      - { lesson: 2, activity: a2, quote: "replay the labelled s1 recording players" }
+      - { lesson: 2, activity: a5, quote: "Play each of the four taught time-of-day recordings" }
+      - { lesson: 2, step: s4, quote: "scroll up to the s1 and s2 recording players" }
+    dimension: evidence_gap
+    severity: MAJOR
+    claim: >-
+      The plan relies on in-page recording players for rehearsal and the recap self-check.
+      All 15 pinned word and phrase clips (V-002 through V-016) are external media URLs.
+      The teaching-step renderer emits publisher-labelled links for these records, and the
+      quiz renderer opens their URLs in new tabs. The a5 declarations supply the target
+      and glosses, while the learner must leave the workbook tab to hear each clip. The
+      recap also directs the learner to English-labelled players that the pinned records
+      do not supply. This affects evidence fit and the replay part of the closing shape.
+      Sources search_resources record 522, "Phrasebook: Essential Phrases", identifies
+      the publisher source for V-002–V-009 and V-011–V-015. A probe of the renderer's URL
+      predicates classified 15 of 15 pinned URLs as external links. The evidence-pack
+      builder owns the gap in recording records that support the planned controls.
+    evidence: { receipt: "rr-6a884aaf70c9f0ea4ffa" }
+    could_be_a_gate: "yes — verify that promised in-page audio controls resolve to playable same-origin whole clips"
+# Local YAML, schema, manifest echo, and check references passed. Browser playback remains
+# unverified at this plan stage.
