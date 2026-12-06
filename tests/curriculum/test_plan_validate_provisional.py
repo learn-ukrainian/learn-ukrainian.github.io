@@ -252,6 +252,126 @@ def test_r2_untaught_activity_target_fails_plan_validate(env: Env) -> None:
     assert any("lesson 1" in m and "a1 (quiz)" in m and "item 3" in m and "G-a1-001" in m for m in r2_messages)
 
 
+def test_r2_ear_taught_clip_credits_word_and_item_cannot_self_teach(env: Env) -> None:
+    """Defect class (R2 ear-taught): plan-validate refuses an activity on a word taught by ear through a cited clip;
+    and an option clip or item's own practice-step host clip alone never counts as teaching."""
+    import hashlib
+
+    audio_dir = env.root / "site/public/audio/a1/mod-one"
+    media_dir = env.root / "site/public/media/a1/mod-one"
+    audio_dir.mkdir(parents=True, exist_ok=True)
+    media_dir.mkdir(parents=True, exist_ok=True)
+    (audio_dir / "v090.mp3").write_bytes(b"audio-v090")
+    (audio_dir / "v091.mp3").write_bytes(b"audio-v091")
+    (audio_dir / "v092.mp3").write_bytes(b"audio-v092")
+    img90 = media_dir / "i090.png"
+    img91 = media_dir / "i091.png"
+    img90.write_bytes(b"png-i090")
+    img91.write_bytes(b"png-i091")
+
+    words = yaml.safe_load(env.words_path.read_bytes())
+    for wid, lemma, gloss in (("W-090", "ear-taught", "instructor"), ("W-091", "ear-untaught", "engineer")):
+        words["words"].append({
+            "id": wid,
+            "lemma": lemma,
+            "pos": "noun",
+            "gloss_en": gloss,
+            "forms": [{"form": lemma, "tags": "tag-a", "stressed": lemma, "stress_source": "ulif", "learner": True}],
+        })
+    # Ensure W-003 has learner: True on its lemma form so matching_model accepts V-092.
+    for entry in words["words"]:
+        if entry["id"] == "W-003":
+            entry["forms"][0]["learner"] = True
+    lock.write(env.words_path, lock.yaml_bytes(words))
+
+    pack = yaml.safe_load(env.pack_path.read_bytes())
+    pack["videos"].extend([
+        {"id": "V-090", "url": "/audio/a1/mod-one/v090.mp3", "models": {"letters": [], "words": ["W-090"]}},
+        {"id": "V-091", "url": "/audio/a1/mod-one/v091.mp3", "models": {"letters": [], "words": ["W-091"]}},
+        {"id": "V-092", "url": "/audio/a1/mod-one/v092.mp3", "models": {"letters": [], "words": ["W-003"]}},
+    ])
+    pack["images"] = [
+        {
+            "id": "I-090",
+            "file": "site/public/media/a1/mod-one/i090.png",
+            "sha256": hashlib.sha256(img90.read_bytes()).hexdigest(),
+            "depicts": ["W-090"],
+            "alt_en": "Instructor icon",
+            "author": "Fixture",
+            "owner": "Fixture",
+            "license": "CC-BY-4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        },
+        {
+            "id": "I-091",
+            "file": "site/public/media/a1/mod-one/i091.png",
+            "sha256": hashlib.sha256(img91.read_bytes()).hexdigest(),
+            "depicts": ["W-091"],
+            "alt_en": "Engineer icon",
+            "author": "Fixture",
+            "owner": "Fixture",
+            "license": "CC-BY-4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        },
+    ]
+    lock.write(env.pack_path, lock.yaml_bytes(pack))
+
+    plan = yaml.safe_load(env.plan_path.read_bytes())
+    lesson = plan["lessons"][0]
+    lesson["videos"].extend([
+        {"evidence": "V-090", "use": "Teaches W-090 by ear in s1."},
+        {"evidence": "V-091", "use": "Untaught distractor / practice-only clip for W-091."},
+        {"evidence": "V-092", "use": "Models prior-plan word W-003."},
+    ])
+    # s1 (kind: teach) cites V-090 (teaching W-090 by ear) and the picture cues, NOT V-091.
+    lesson["steps"][0]["evidence"].extend(["V-090", "I-090", "I-091"])
+    # s3 (kind: practice) cites V-091 only for a3, never in any teach step.
+    lesson["steps"][2]["evidence"].append("V-091")
+    lesson["activities"][0]["item_kinds"] = [
+        {
+            "kind": "listening",
+            "options_from": "images",
+            "host": {"kind": "video", "ref": "V-090"},
+            "target_record": "W-090",
+            "option_records": ["I-090", "I-091"],
+        },
+        {
+            "kind": "listening",
+            "options_from": "clips",
+            "target_record": "W-003",
+            "option_records": ["V-092", "V-091"],
+        },
+    ]
+    lesson["activities"][2]["item_kinds"] = [
+        {
+            "kind": "listening",
+            "options_from": "images",
+            "host": {"kind": "video", "ref": "V-090"},
+            "target_record": "W-090",
+            "option_records": ["I-090", "I-091"],
+        },
+        {
+            "kind": "listening",
+            "options_from": "images",
+            "host": {"kind": "video", "ref": "V-091"},
+            "target_record": "W-091",
+            "option_records": ["I-090", "I-091"],
+        },
+    ]
+    env.plan_path.write_bytes(lock.yaml_bytes(plan))
+
+    report = validate_plan(LEVEL, SLUG, plan_path=env.plan_path, provisional_pack=True)
+    r2_messages = [o.message for o in report.failures if o.code == codes.A1_ACTIVITY_TARGET_UNTAUGHT]
+    # W-090 taught by ear in s1 passes R2 in both s1 (a1 item 1) and s3 (a3 item 1).
+    assert not any("W-090" in m for m in r2_messages), r2_messages
+    assert any("a1 (quiz) item 1: listening/images" in o.message for o in report.notes if o.code == codes.A1_CHOICE_CHECKED)
+    assert any("a3 (quiz) item 1: listening/images" in o.message for o in report.notes if o.code == codes.A1_CHOICE_CHECKED)
+    # Option clip V-091 alone (a1 item 2) does not count as teaching W-091.
+    assert any("a1 (quiz) item 2" in m and "V-091" in m and "W-091" in m for m in r2_messages), r2_messages
+    # Practice-step / own-host clip V-091 (a3 item 2) does not count as teaching its own target W-091.
+    assert any("a3 (quiz) item 2" in m and "target word W-091" in m for m in r2_messages), r2_messages
+
+
 def test_r3_teach_content_withdrawn_fails_plan_validate(env: Env) -> None:
     """Defect class (R3): withdrawn A1 teach-content/teach-options choice admitted in a plan or resolver."""
     from scripts.build.fresh.record_choices import ChoiceError, ChoiceRecords
