@@ -18,7 +18,9 @@ One shared library for both Pages sites, ``main`` (this repository) and
 
 The module is standard-library only and has no imports from this repository,
 because the atlas repository vendors it byte for byte; ``drift`` proves the
-copy unchanged. Every gate reads only public REST GETs on the two public
+copy unchanged. It must also run on a runner's system Python (3.11 or newer).
+Never write a multi-type ``except``: the repository's Python 3.14 formatter
+removes its parentheses, which older interpreters reject as a SyntaxError. Every gate reads only public REST GETs on the two public
 repositories (deployments and their statuses, contents at a SHA and the
 attempt jobs API) with the job's ``GITHUB_TOKEN``. Route sets are computed by
 the closed-world verifier (U1c ``route_set(tree)``) and passed in; this module
@@ -172,7 +174,13 @@ def parse_time(value: str) -> dt.datetime:
     """Parse a GitHub ISO-8601 timestamp (``Z`` suffix) to an aware datetime."""
     if not isinstance(value, str) or not value:
         raise SettlementError(f"missing timestamp: {value!r}")
-    return dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
+    try:
+        parsed = dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise SettlementError(f"not an ISO-8601 timestamp: {value!r}") from exc
+    if parsed.tzinfo is None:
+        raise SettlementError(f"timestamp has no UTC offset: {value!r}")
+    return parsed
 
 
 def utc_now() -> dt.datetime:
@@ -394,7 +402,7 @@ def payload_problems(payload: Any, site: str) -> list[str]:
             problems.append(f"{key} must be 64 lowercase hex")
     try:
         parse_time(payload.get("proven_at", ""))
-    except SettlementError, ValueError:
+    except SettlementError:
         problems.append("proven_at must be an ISO-8601 UTC timestamp")
     if site == "main":
         mode = payload.get("mode")
