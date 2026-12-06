@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import subprocess
 import sys
 from collections.abc import Callable, Iterable
@@ -26,9 +27,15 @@ if __package__ in (None, ""):  # run as a file: put the repository root on sys.p
 from scripts.curriculum.validate.loader import read_plan_text, retirement_record
 from scripts.verification import stress
 
-from . import catalogue, codes, lock, sources
+from . import catalogue, codes, lock, publication, sources
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
+_LOCAL_AUDIO = re.compile(r"/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.(?:mp3|ogg|oga|opus|wav|m4a)", re.IGNORECASE | re.ASCII)
+
+
+def is_local_audio_url(url: str) -> bool:
+    """Recognize the same-origin recordings played by the quiz component."""
+    return bool(_LOCAL_AUDIO.fullmatch(url)) and not {".", ".."}.intersection(url.split("/"))
 
 
 def get_mcp_commit(repo_root: Path = REPO_ROOT) -> str:
@@ -440,6 +447,8 @@ def build_pack(
         videos_out: list[dict[str, Any]] = []
         raw_videos = request_raw.get("videos", [])
         for idx, v in enumerate(raw_videos, 1):
+            if "audio_source" in v or is_local_audio_url(v["url"]):
+                publication.audio_attribution(v)
             checked = None
             if not offline:
                 checked = sources_instance.check_url(v["url"], timeout=10.0)
@@ -452,8 +461,9 @@ def build_pack(
                     "checked": checked,
                 }
             )
-            if "models" in v:
-                videos_out[-1]["models"] = v["models"]
+            for field in ("models", "audio_source"):
+                if field in v:
+                    videos_out[-1][field] = v[field]
             if report:
                 report(f"videos: {idx}/{len(raw_videos)}")
 

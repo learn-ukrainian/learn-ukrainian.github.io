@@ -20,6 +20,7 @@ from dataclasses import dataclass, replace
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import yaml
 
@@ -271,6 +272,34 @@ def quote_attribution(record: dict, registry: dict | None = None, *, repo_root: 
     if right.get("attribution") != "ukrainian-short":
         raise ValueError(f"{codes.PUBLICATION_ATTRIBUTION}: {record.get('id')} unsupported attribution format")
     return source_attribution(record, entries, repo_root=repo_root)
+
+
+def audio_attribution(record: dict) -> dict[str, str]:
+    """Return the linked credit for a playable audio record."""
+    source = record.get("audio_source")
+    if source is None:
+        raise ValueError(f"audio_attribution_missing: {record.get('id')} needs audio_source")
+
+    author = source.get("author") if isinstance(source, dict) else None
+    url = source.get("url") if isinstance(source, dict) else None
+    publisher = record.get("channel")
+    if (
+        not isinstance(author, str)
+        or not author.strip()
+        or not isinstance(publisher, str)
+        or not publisher.strip()
+        or not isinstance(url, str)
+        or not url.startswith("https://")
+        or re.search(r"[\s\\\x00-\x1f\x7f]", url)
+    ):
+        raise ValueError(f"audio_attribution_invalid: {record.get('id')} needs an author, publisher and HTTPS source page")
+    try:
+        page = urlsplit(url)
+        if not page.hostname or "%" in page.netloc or page.username is not None or page.port == 0:
+            raise ValueError
+    except ValueError:
+        raise ValueError(f"audio_attribution_invalid: {record.get('id')} needs an HTTPS source page") from None
+    return {"text": f"Audio: {author.strip()}, {publisher.strip()}", "url": url}
 
 
 def quoted_records(plan: dict) -> dict[str, str]:

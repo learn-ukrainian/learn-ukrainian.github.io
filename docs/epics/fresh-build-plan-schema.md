@@ -523,10 +523,21 @@ videos:       # V-…
   - id: V-002
     url: …
     channel: …                              # corpus channels first (R-18 / Q6)
+    audio_source:                           # required when the lesson plays this audio record
+      author: Anna Ohoiko
+      url: https://www.ukrainianlessons.com/ph-essential/
     checked: { http_status: 200, date: 2026-… }
     transcript_ref: …                       # corpus subtitle record when we have it
 standard:     # S-…  State Standard 2024 lines this module serves
 ```
+
+For audio that plays on a lesson page, add `audio_source` to the request's
+`videos` entry. Give the author and the publisher's HTTPS page for the specific
+clip, and use `channel` for the publisher. The pack builder requires this
+metadata for new playable recordings and copies it verbatim. Assembly prints
+the credit beside each player and reports missing metadata in older packs as
+`audio_attribution_missing`. Keep the record's top-level `url` as the playable
+file path.
 
 The shared level word store `evidence/<level>/_words.yaml` (decision 7.2) holds the word records;
 a module pack contains **no** `words:` list and refers to words by id only. One record:

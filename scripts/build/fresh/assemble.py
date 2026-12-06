@@ -184,6 +184,7 @@ from scripts.build.fresh.path_guard import checked_existing_path
 from scripts.build.fresh.record_choices import ChoiceError, materialize_activities
 from scripts.curriculum import pedagogy_config as config
 from scripts.curriculum.evidence import lesson_lock, lock, publication
+from scripts.curriculum.evidence.pack import is_local_audio_url
 from scripts.curriculum.evidence.sources import Sources
 from scripts.curriculum.evidence.word_records import printed
 from scripts.curriculum.learner_state.immersion import compute_lesson_immersion_band
@@ -2590,6 +2591,13 @@ def _render_urok_markdown(
     return w.finish()
 
 
+def _audio_credit(record: dict, warnings: list[dict[str, str]]) -> dict[str, str] | None:
+    if "audio_source" not in record:
+        warnings.append({"code": "audio_attribution_missing", "record": record["id"], "reason": "audio_source_missing"})
+        return None
+    return publication.audio_attribution(record)
+
+
 def _render_activity_credits(
     mdx: str, unit_map: LessonUnitMap, plan_acts_by_id: dict[str, dict], pack: dict[str, Any], repo_root: Path
 ) -> str:
@@ -3012,7 +3020,7 @@ def check_9_stress_and_render(
                 )
 
     try:
-        choices, _ = materialize_activities(draft, lesson_entry, pack, words_store, repo_root=repo_root)
+        choices, resolved_choices = materialize_activities(draft, lesson_entry, pack, words_store, repo_root=repo_root)
     except ChoiceError as error:
         return CheckResult(check=9, passed=False, reason=str(error), layer="writer")
     stressed_activities, activity_pieces = apply_stress_to_activities(
@@ -3021,9 +3029,10 @@ def check_9_stress_and_render(
         replace_gloss,
         activity_types={aid: str(act.get("type") or "") for aid, act in plan_acts_by_id.items()},
     )
-    from scripts.yaml_activities import ActivityParser
+    from scripts.yaml_activities import ActivityParser, QuizActivity
 
     activity_parser = ActivityParser()
+    videos_by_id = {video["id"]: video for video in pack.get("videos", [])}
     converted_activities = []
     parsed_by_id: dict[str, Any] = {}
     for act_dict in stressed_activities:
@@ -3057,7 +3066,7 @@ def check_9_stress_and_render(
                 or (item.get("kind") == "listening" and "options_from" not in item)
             ):
                 host = item.get("host") or {}
-                video = next((v for v in pack.get("videos", []) if v.get("id") == host.get("ref")), None)
+                video = videos_by_id.get(host.get("ref"))
                 if host.get("kind") != "video" or video is None:
                     return CheckResult(check=9, passed=False, reason="listening_video_missing", layer="pack")
                 item["host"] = {
@@ -3084,6 +3093,27 @@ def check_9_stress_and_render(
                 reason=f"activity parsing failed for {act_id}: {exc}",
                 layer="writer",
             )
+        if isinstance(act_obj, QuizActivity):
+            try:
+                for item_idx, question in enumerate(act_obj.items):
+                    if (
+                        question.host
+                        and question.host.get("kind") == "video"
+                        and isinstance(url := question.host.get("url"), str)
+                        and is_local_audio_url(url)
+                    ):
+                        record = videos_by_id[question.host["ref"]]
+                        if credit := _audio_credit(record, resource_warnings):
+                            question.host["credit"] = credit
+                    choice = resolved_choices.get((str(act_id), item_idx))
+                    if choice and question.option_media:
+                        for media, option in zip(question.option_media, choice.options, strict=True):
+                            if media and media["kind"] == "audio":
+                                record = videos_by_id[option.ref]
+                                if credit := _audio_credit(record, resource_warnings):
+                                    media["credit"] = credit
+            except ValueError as exc:
+                return CheckResult(check=9, passed=False, reason=str(exc), layer="pack")
 
     source_prov = provenance_doc
     if source_prov is None and output_dir is not None:

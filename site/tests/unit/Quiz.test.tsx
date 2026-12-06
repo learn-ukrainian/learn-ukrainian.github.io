@@ -287,15 +287,37 @@ describe('Quiz wrapper', () => {
     expect(screen.getAllByText('Тест').length).toBeGreaterThan(0);
   });
 
-  test('transforms options array to correctIndex and feeds through to question', async () => {
-    // The wrapper converts [{text, correct}] -> string[] + correctIndex.
-    // Verify end-to-end: clicking the "correct:true" option should give
-    // the correct-feedback path.
+  test('keeps credits with their players and scores the selected option', async () => {
     const user = userEvent.setup();
-    const { container } = render(<Quiz questions={questionsProp} />);
+    const { container } = render(<Quiz questions={[
+      {
+        ...questionsProp[0],
+        host: {
+          kind: 'video',
+          url: '/audio/host.mp3',
+          credit: { text: 'Audio: Host Author, Host Publisher', url: 'https://example.test/host' },
+        },
+        option_media: [
+          null,
+          {
+            kind: 'audio',
+            src: '/audio/option.mp3',
+            credit: { text: 'Audio: Option Author, Option Publisher', url: 'https://example.test/option' },
+          },
+        ],
+      },
+      questionsProp[1],
+    ]} />);
 
     const firstQuestion = container.querySelectorAll<HTMLElement>('[data-activity="quiz-question"]')[0];
     const bBtn = within(firstQuestion).getByRole('button', { name: 'b' });
+    const hostLink = within(firstQuestion).getByRole('link', { name: 'Audio: Host Author, Host Publisher' });
+    expect(hostLink).toHaveAttribute('href', 'https://example.test/host');
+    expect(hostLink.parentElement?.previousElementSibling).toHaveAttribute('src', '/audio/host.mp3');
+    const optionLink = within(firstQuestion).getByRole('link', { name: 'Audio: Option Author, Option Publisher' });
+    expect(optionLink).toHaveAttribute('href', 'https://example.test/option');
+    expect(optionLink.parentElement?.previousElementSibling).toHaveAttribute('src', '/audio/option.mp3');
+    expect(optionLink.parentElement?.parentElement).toBe(bBtn.parentElement);
     await user.click(bBtn);
 
     const fb = firstQuestion.querySelector('[data-activity="quiz-feedback"]');

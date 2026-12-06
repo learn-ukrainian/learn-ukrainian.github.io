@@ -306,6 +306,22 @@
     "video_request": {
       "type": "object",
       "properties": {
+        "audio_source": {
+          "type": "object",
+          "description": "Attribution for a playable audio clip. The existing channel names the publisher.",
+          "properties": {
+            "author": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "url": {
+              "type": "string",
+              "pattern": "^https://[^\\s]+$"
+            }
+          },
+          "required": ["author", "url"],
+          "additionalProperties": false
+        },
         "id": {
           "type": "string",
           "pattern": "^V-[0-9]+$"
