@@ -1,0 +1,106 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-19-p2-c1"
+  attempt_id: "a1-19-p2-c1-08"
+  manifest_sha256: "6a2f11ef940ec85d905d1c5c4f2c2e3f2899b80b39ea8beb65ebe8293de1e729"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "725b710246c751d9c42832e001105cc28290c7b13b9aa35791ec68201d37e842"
+checks:
+  # Lesson 6 asks the learner to choose a recipient, time and reply, and rehearse a complete exchange.
+  # The print task is usable separately. The full spoken task requires the recordings.
+  # search_text, X-101 / 8-klas-ukrmova-avramenko-2025_s0104, rr-776d35b49378482576fb.
+  closing_shape: clean
+  title_describes_job: [F-02]
+  # Neither title names a quantity. The overview's twelve letters match the scope sidecar.
+  title_quantities: clean
+  # verify_words, VESUM, rr-de7aca0ea94a3a8a4d2f, "Found: 26/26".
+  # inspect_words, VESUM, rr-9fdff5cd55676fb70803, confirms clean analyses.
+  # check_russian_shadow, W-074, rr-7af2f6c183e3bf5cebed, returns "matches_russian": false.
+  quoted_forms: clean
+  # Position 1 supplies orientation. Lesson 3 introduces the remaining letters before the first
+  # printed greeting. The farewell and courtesy expressions stay intact.
+  # search_text, T-101 / 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-e302d1d0c509381097eb.
+  sequencing: clean
+  # Each lesson has a distinct job that prepares the next one. The recap combines choices
+  # practised separately in earlier lessons. Size is judged by the work each job requires.
+  sizing: clean
+  # query_cefr_level, PULS W-076 and W-236, rr-6dbb144f67499e7cb83f and rr-bd324f5174cb8c2c86d1.
+  # search_resources, ULP catalogue 206 and 317, rr-64367cb829d989141494, supports early greeting and farewell use.
+  # search_slovnyk_me, ВТС бувати, rr-17c647fc31209d22da78, attests the single-person farewell.
+  # PULS has no result for W-074, rr-a668e6e88d01438c267e. No corpus frequency is inferred from cache misses.
+  inventory: clean
+  # The activity report lists six workbook types. Matching and comparison lead into sorting,
+  # rebuilding a printed word, ordering spoken turns and repairing a greeting. Repeated quizzes
+  # move from sound recognition to contextual choice and stress transfer.
+  # Lesson 6 recombines taught Ukrainian turns around a genuine seat decision. The study card is a separate print task.
+  activities: [F-01]
+  # T-107 names the six vowel sounds, rr-e6d334138544ba97b573. T-110 supports word-initial Я,
+  # rr-04f33b0ce63563dbe9fb. T-112 supports the unstressed vowel contrast, rr-7c07dcc25b8da35d82f1.
+  evidence_fit: clean
+  # Lesson 4 serves S-101 with recorded stress and S-102 with the approved unscored contour preview.
+  # search_text, T-111 / 8-klas-ukrmova-zabolotnyi-2025_s0047, rr-5b49314e0cb2ba6d86ac.
+  # verify_stress, ULIF привіт#1, rr-5d206345d75cc9a707ed. search_resources, ULP 206 and 317, rr-64367cb829d989141494.
+  standard_and_ulp: clean
+  # The chart reference sits inside a lesson that teaches a greeting and sound-letter links.
+  # There is no language-about lesson.
+  about_lesson_no_activities: clean
+  # Lesson 2 models beat two before the matching quiz. verify_stress, ULIF дитина#1,
+  # rr-8d1f60df8eb51a00366d, "дитина — ok: дити́на". F-01 concerns the wording of that cue.
+  # Lesson 3 teaches the negative reply in speech and print before the recap uses it.
+  # query_sum20, НІ¹, rr-a29db2dca0b229222345.
+  activities_taught_only: clean
+  # Scored choices require a Ukrainian sound, recording or printed form. English supplies situations and feedback.
+  # T-102 models initial-sound work, search_text, 1-klas-bukvar-zaharijchuk-2025-1_s0012, rr-f6c37b7cce06c9204e44.
+  activities_practise_language: clean
+  # The peer arrival and receptionist scenes put short Ukrainian turns to immediate use.
+  # The recordings carry the language, and English explains the situation and meaning.
+  # search_resources, ULP 206 and 317, rr-64367cb829d989141494.
+  # search_text, ulp-1-00-lesson-notes_l0001_w006, rr-dea2e9af4b2f207e0883, used as a teaching comparator.
+  ulp_style_benchmark: clean
+  no_filler_prose: [F-03]
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - { lesson: 2, step: s1, field: teach, quote: "point to the louder vowel in the second beat for И" }
+      - { lesson: 2, activity: a4, field: focus, quote: "cue the vowel in the louder second beat of V-138 for И" }
+    dimension: activity
+    severity: MAJOR
+    claim: >-
+      The worked example and scored match give the learner a volume cue for a vowel already identified by its
+      position. The VSPU phonetics source treats duration as one contributor to stress prominence
+      (search_text, uni-ukrmova-sulm-attestation-vspu-2021_p0022–p0023). In the pinned excerpt, the first vowel
+      has a higher signal level than the stressed second vowel. Keep the recording and have the learner tap
+      the beats and match the vowel on beat two in both the worked example and the quiz.
+    expected: "збільшення сили видиху, зростання"
+    evidence: { receipt: "rr-63a388eff2aaab9c1443" }
+    could_be_a_gate: "no"
+  - id: F-02
+    status: active
+    locations:
+      - { field: overview_en, quote: "Добрий день! (daytime hello)" }
+    dimension: job
+    severity: MINOR
+    claim: >-
+      The gloss makes daytime part of the greeting's meaning. Early ULP presents this as a general greeting,
+      with separate morning and evening options (search_text, ulp-1-00-lesson-notes_l0002_w002).
+      Use “hello” as the overview gloss and keep the daytime situation as a worked example in lesson 5.
+    evidence: { receipt: "rr-30c180156bf9410c9906" }
+  - id: F-03
+    status: active
+    locations:
+      - { lesson: 4, step: s1, field: teach, quote: "This instruction supersedes the older three-diagram note" }
+    dimension: no_filler_prose
+    severity: MINOR
+    claim: >-
+      This sentence describes an earlier pack revision. The preceding sentence already tells the writer
+      how to present the unscored contour preview and names the source
+      (search_text, 8-klas-ukrmova-zabolotnyi-2025_s0047, T-111). Remove the revision note from the teaching field.
+    expected: "В усному мовленні в кінці розповідного речення тон понижуємо."
+    evidence: { receipt: "rr-5b49314e0cb2ba6d86ac" }

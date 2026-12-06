@@ -3,7 +3,7 @@ module: sounds-letters-and-hello
 level: a1
 sequence: 2
 slug: sounds-letters-and-hello
-version: '44.0'
+version: '45.0'
 title: Ukrainian sounds and first greetings
 subtitle: Useful spoken greetings, staged sound-letter links, stress and speech melody
 focus: Adult first encounters with English support, an alphabet overview, twelve acquired letters, greetings
@@ -13,7 +13,7 @@ overview_en: >-
   Five lessons and a spoken-and-written encounter recap teach twelve Ukrainian letters in three groups of
   four (А, І, Я, М; Е, И, О, Т; Н, В, П, Р), the six Ukrainian vowel sounds, and the first spoken greetings,
   replies, and courtesy expressions: Привіт (hi), Вітаю! (hello), Бувай! (bye), Доброго ранку! (good morning),
-  Добрий день! (daytime hello), Добрий вечір! (good evening), До побачення! (goodbye), Будь ласка! (please),
+  Добрий день! (hello), Добрий вечір! (good evening), До побачення! (goodbye), Будь ласка! (please),
   Дякую! (thank you), Вибачте! (excuse me), я (I), ти (you, singular informal), так (yes), ні (no), добре (well), and the time
   words ранок (morning), день (day), вечір (evening), and ніч (night). Words containing later letters stay by
   ear through publisher recordings, while я, ти, ні, and Привіт are read in print once their letters are taught
@@ -149,6 +149,10 @@ changelog:
   vowel in the second beat of V-126 without formal stress terminology; (2) L2 a4.focus explicitly cues the
   louder second-beat vowel in V-138 and the opening sound in V-140; (3) overview_en clarifies W-002 as
   "you, singular informal". No records, item_kinds, or objectives changed.'
+- '45.0 (2026-12-06): Apply Contract 1 a1-19-p2-c1-08 F-01 (MAJOR, activity) and F-02 (MINOR, overview_en)
+  under turn-a1-20 GO (message_04298a31fe384a37b72f99a6175e06ae): (1) remove amplitude wording in L2 s1.teach
+  and L2 a4.focus so both cue the vowel on beat two of V-126/V-138; (2) overview_en glosses W-287 as "hello".
+  F-03 left untouched. No records, item_kinds, or objectives changed.'
 arc_ref:
   level: a1
   position: 2
@@ -455,7 +459,7 @@ lessons:
     teach: Use T-107 to explain that there are six vowel sounds. Replay the isolated А and І cues and play
       the isolated Е and О cues. In V-125 the example starts with an unstressed vowel. Use the isolated Е cue
       for a clear model and explain that unstressed Е and И can sound closer, as in T-112. Replay V-126 while
-      tapping the beats and point to the louder vowel in the second beat for И. Hear the isolated vowel cue in V-133 as a preview.
+      tapping the beats and point to the vowel on beat two for И. Hear the isolated vowel cue in V-133 as a preview.
       Leave its letter out of identification, reading and copying tasks until position 3. Introduce the form
       and heard initial sound of Т and contrast its brief closure with a held vowel. Use the same capital and
       small samples with English sound-production cues when playback is unavailable.
@@ -604,7 +608,7 @@ lessons:
     placement: workbook
     focus: Play the bound sound excerpts V-136 through V-140 and ask which acquired letter matches the cued
       sound in each clip. Use the isolated vowel excerpts V-136 for І, V-137 for Е and V-139 for О; explicitly
-      cue the vowel in the louder second beat of V-138 for И and the opening sound of V-140 for Т. Give the matching capital and small form and replay
+      cue the vowel on beat two of V-138 for И and the opening sound of V-140 for Т. Give the matching capital and small form and replay
       the cue in feedback. Without playback, show the worked sound cues from s1 and their matching glyphs without
       scoring.
     targets: []

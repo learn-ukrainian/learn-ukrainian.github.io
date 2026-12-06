@@ -1,0 +1,33 @@
+inputs:
+  learner_state:
+    path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/plan-review.learner-state.yaml
+    sha256: e75f5e34427005985409b7cedb45ffd872cdc1c67769bd59ebfbc3f1528dc70e
+  pack:
+    path: curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml
+    sha256: 4b6e9d1a90ca5f0801c4c3626f828cc060a9da5ac9f89239a0265ccc41c11439
+  pack_lock:
+    path: curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml.lock
+    sha256: b1c8bcfae96c6e3565f2fddcafd8ce8d9ef78adebbee41d897b00880a3ec5dd3
+  pack_verify_report:
+    path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/pack-verify.report.json
+    sha256: 416e4d998a716671c70ec62a33b62002c406dcff0323f16752de9786b7cfc6ab
+  plan:
+    path: curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml
+    sha256: 8568cc9d19e9b0dc58ec74281c893eee3e77306d87ec86a0b35ae04cc20fc588
+  requirements:
+    path: docs/epics/fresh-build-requirements.md
+    sha256: 3d4957ce93d022065d0cdf3aa814a9ebbd07060ed0197acfb04cbbe74d12bd3e
+  scope:
+    path: curriculum/l2-uk-en/lesson-plans/a1/_scope/sounds-letters-and-hello.yaml
+    sha256: f5ca4e8e8fc3e8555a4d7f8f0cc9ecee9b8b555f39ef65269beed5ca9f67b6c4
+  shared_context:
+    path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/plan-review.shared-context.37144b99a212128f50ff8a80671ae2b3bfbd1762fa31d7b63a4c6784d0f4f2b3.yaml
+    sha256: 37144b99a212128f50ff8a80671ae2b3bfbd1762fa31d7b63a4c6784d0f4f2b3
+kind: plan
+learner_state:
+  sha256: af5c80310ed80f0b905f78c47e1d8b03918a5d34264a129839f45f613eeba273
+  source: planned_state
+level: a1
+manifest_schema: 2
+position: 2
+slug: sounds-letters-and-hello
