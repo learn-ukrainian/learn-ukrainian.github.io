@@ -1212,12 +1212,97 @@ jobs:
           LU_MACHINERY_WHEELHOUSE: ${{ steps.machinery-wheel.outputs.machinery-wheelhouse }}
         run: .venv/bin/python -m lu_machinery.ci.audit_dependencies --skip-node
 
+  served-pin-check:
+    name: Atlas served-pin rules
+    # Atlas site split v10 §6.3: a change to main's served Atlas pin is checked in
+    # PR and merge-group CI (base comparison, L2-period clause, C1 revert,
+    # "bootstrap may be left only for local", t1-t4) against main's settlement
+    # records. Without such a change, and on every other event, it ends success.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    # t3 waits up to 30 minutes for an atlas deploy.yml run to finish.
+    timeout-minutes: 45
+    permissions:
+      contents: read  # checkout and the served-pin file at base and head
+      actions: read  # attempt jobs of main's settlement records
+      deployments: read  # main's settled and github-pages deployments
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event_name == 'merge_group' && github.event.merge_group.head_sha || '' }}
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+      - name: Detect a served-pin change
+        id: scope
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          MERGE_GROUP_BASE_SHA: ${{ github.event.merge_group.base_sha }}
+          MERGE_GROUP_HEAD_SHA: ${{ github.event.merge_group.head_sha }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" == pull_request ]]; then
+            # The checkout is the PR's merge commit: its first parent is the base it lands on,
+            # which the event's base SHA may predate.
+            BASE_SHA="$(git rev-parse HEAD^1)"
+            HEAD_SHA="$(git rev-parse HEAD)"
+          elif [[ "$EVENT_NAME" == merge_group ]]; then
+            BASE_SHA="$MERGE_GROUP_BASE_SHA"
+            HEAD_SHA="$MERGE_GROUP_HEAD_SHA"
+          else
+            echo "No PR or merge-group change to evaluate on $EVENT_NAME."
+            printf 'changed=false\n' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          printf 'base=%s\nhead=%s\n' "$BASE_SHA" "$HEAD_SHA" >> "$GITHUB_OUTPUT"
+          if git diff --quiet "$BASE_SHA" "$HEAD_SHA" -- deploy/atlas-site/served-pin.json; then
+            echo "deploy/atlas-site/served-pin.json is unchanged."
+            printf 'changed=false\n' >> "$GITHUB_OUTPUT"
+          else
+            printf 'changed=true\n' >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.scope.outputs.changed == 'true'
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: '.python-version'
+      - if: steps.scope.outputs.changed == 'true'
+        name: Fetch the locked lu-machinery wheel
+        id: machinery-wheel
+        uses: ./.github/actions/python-ci-env
+        with:
+          machinery-wheel-only: 'true'
+          with-uv: 'true'
+      - if: steps.scope.outputs.changed == 'true'
+        name: Create Python venv
+        env:
+          MACHINERY_WHEELHOUSE: ${{ steps.machinery-wheel.outputs.machinery-wheelhouse }}
+          MACHINERY_REQUIREMENT: ${{ steps.machinery-wheel.outputs.machinery-requirement }}
+          UV_PROJECT_ENVIRONMENT: .venv
+          UV_PYTHON_DOWNLOADS: never
+        run: |
+          set -euo pipefail
+          # The Pages build closure (group pages): a remote change reads pinned trees.
+          uv sync --locked --python "$(cat .python-version)" --only-group pages --no-install-package lu-machinery
+          uv pip install --python .venv/bin/python --no-index --no-deps --require-hashes \
+            --find-links "${MACHINERY_WHEELHOUSE}" -r "${MACHINERY_REQUIREMENT}"
+      - if: steps.scope.outputs.changed == 'true'
+        name: Evaluate the served-pin change
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ steps.scope.outputs.base }}
+          HEAD_SHA: ${{ steps.scope.outputs.head }}
+          ATLAS_FALLBACK_PIN_SHA: ${{ vars.ATLAS_FALLBACK_PIN_SHA }}
+        run: >-
+          .venv/bin/python scripts/deploy/main_atlas_serving.py check-change
+          --context "$EVENT_NAME" --base "$BASE_SHA" --head "$HEAD_SHA"
+
   ci-gate:
     name: CI Gate
     # always(): a skipped required check would count as passing on GitHub.
     if: always()
     # Every dependency must finish with the result required by its event tier.
-    needs: [queue-metadata-scan, secret-scan, hydrate-release-assets, checks, frontend, fleet-security, dependency-audit, pr-affected, pr-invariants, pr-scope, refresh-pytest-durations, pytest, pytest-report]
+    needs: [queue-metadata-scan, secret-scan, hydrate-release-assets, checks, frontend, fleet-security, dependency-audit, pr-affected, pr-invariants, pr-scope, refresh-pytest-durations, pytest, pytest-report, served-pin-check]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -1313,6 +1398,11 @@ jobs:
           fleet_result = needs.pop("fleet-security", {}).get("result")
           print(f"fleet-security: {fleet_result}, expected success", file=sys.stderr)
           if fleet_result != "success":
+              sys.exit(1)
+
+          served_pin = needs.pop("served-pin-check", {}).get("result")
+          print(f"served-pin-check: {served_pin}, expected success", file=sys.stderr)
+          if served_pin != "success":
               sys.exit(1)
 
           result = needs.pop("pr-invariants")["result"]

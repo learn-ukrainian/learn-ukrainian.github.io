@@ -27,7 +27,6 @@ Usage::
 from __future__ import annotations
 
 import argparse
-import gzip
 import hashlib
 import json
 import os
@@ -61,6 +60,13 @@ from scripts.audit.generate_search_index import (
     classification_code,
     display_gloss,
 )
+from scripts.deploy.atlas_settlement import route_set_sha256
+from scripts.deploy.verify_atlas_tree import (
+    TreeIdentityError,
+    route_set,
+    runtime_shard_records,
+    tree_digest,
+)
 
 # ---------------------------------------------------------------------------
 # Scale gates (R7) — fail before the 1 GiB GitHub Pages hard cap is at risk.
@@ -84,6 +90,11 @@ TRANSPORT_SUFFIX_RE = re.compile(r"-transport-[0-9a-f]{64}")
 TRANSPORT_DIR_RE = re.compile(r"(?P<data_version>.+)-transport-[0-9a-f]{64}")
 
 SKIP_MESSAGE = "atlas vendoring: no pin configured, skipping"
+# The site directory the tree installs under. Main's workflow passes the
+# mode's base (atlas site split v10 §2: ``/atlas`` in bootstrap, ``/atlas-main``
+# in local, none in remote); this default keeps library callers unchanged.
+DEFAULT_INSTALL_DIR = "atlas"
+INSTALL_DIR_RE = re.compile(r"[a-z0-9][a-z0-9-]*")
 
 DEFAULT_REPO = "learn-ukrainian/learn-ukrainian.github.io"
 DISCOVERY_EXCLUSIONS = Path(__file__).resolve().parents[2] / "registry/lexicon/atlas-discovery-exclusions.json"
@@ -108,6 +119,12 @@ class VendorMetrics:
     warnings: list[str] = field(default_factory=list)
     skipped: bool = False
     search_parity: dict[str, Any] = field(default_factory=dict)
+    # Atlas site split v10: the digest of the verified tree (installed or not),
+    # its advertised route set A, and where it was installed ("" = not installed).
+    tree_digest: str = ""
+    route_set_sha256: str = ""
+    route_count: int = 0
+    install_dir: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -533,17 +550,24 @@ def apply_scale_gates(
     return warnings
 
 
-def install_atlas_tree(extract_root: Path, dist: Path) -> Path:
-    """Byte-preserve ``extract_root/atlas`` into ``dist/atlas`` (R10).
+def validate_install_dir(install_dir: str) -> str:
+    """Return ``install_dir`` if it is one plain lowercase path segment, else raise."""
+    if not INSTALL_DIR_RE.fullmatch(install_dir or ""):
+        raise VendorError(f"install directory must be one lowercase path segment, got {install_dir!r}")
+    return install_dir
 
-    Replaces any previous ``dist/atlas`` entirely so a pin flip is atomic from
-    the deploy job's perspective (failure before this leaves the old artifact
-    unuploaded).
+
+def install_atlas_tree(extract_root: Path, dist: Path, install_dir: str = DEFAULT_INSTALL_DIR) -> Path:
+    """Byte-preserve ``extract_root/atlas`` into ``dist/<install_dir>`` (R10).
+
+    Replaces any previous ``dist/<install_dir>`` entirely so a pin flip is atomic
+    from the deploy job's perspective (failure before this leaves the old
+    artifact unuploaded).
     """
     src = extract_root / "atlas"
     if not src.is_dir():
         raise VendorError("nothing to install: extracted atlas/ missing")
-    dest = dist / "atlas"
+    dest = dist / validate_install_dir(install_dir)
     if dest.exists():
         shutil.rmtree(dest)
     # copytree preserves file bytes; no rewrite/rename inside versions/.
@@ -558,46 +582,11 @@ def _runtime_shard_records(
     schema: str,
     data_version: str,
 ) -> Iterator[list[dict[str, Any]]]:
-    """Read each pinned shard after checking its path, hashes and envelope.
-
-    Search prefix shards replicate rows, so retain shard boundaries for duplicate
-    detection. Entry shards partition routes and never replicate them.
-    """
-    for descriptor in index["shards"].values():
-        rel = descriptor["url"]
-        if (
-            not isinstance(rel, str)
-            or not rel
-            or "\\" in rel
-            or any(part in {"", ".", ".."} for part in rel.split("/"))
-        ):
-            raise VendorError("unsafe runtime shard path")
-        path = version_root / rel
-        blob = path.read_bytes()
-        if (
-            descriptor["encoding"] != "gzip"
-            or len(blob) != descriptor["bytes"]
-            or sha256_hex(blob) != descriptor["sha256"]
-        ):
-            raise VendorError(f"runtime shard compressed integrity mismatch: {rel}")
-        size = descriptor["uncompressedBytes"]
-        if not isinstance(size, int) or size < 0:
-            raise VendorError(f"invalid runtime shard uncompressedBytes: {rel}")
-        with gzip.GzipFile(fileobj=io_bytes_zip(blob)) as stream:
-            raw = stream.read(size + 1)
-        if len(raw) != size or sha256_hex(raw) != descriptor["jsonSha256"]:
-            raise VendorError(f"runtime shard JSON integrity mismatch: {rel}")
-        payload = json.loads(raw)
-        if payload["schema"] != schema or payload["schemaVersion"] != 1 or payload["dataVersion"] != data_version:
-            raise VendorError(f"runtime shard identity mismatch: {rel}")
-        rows = payload["records"]
-        if (
-            not isinstance(rows, list)
-            or len(rows) != descriptor["count"]
-            or any(not isinstance(row, dict) for row in rows)
-        ):
-            raise VendorError(f"runtime shard records/count mismatch: {rel}")
-        yield rows
+    """Read each pinned shard after checking its path, hashes and envelope (see verify_atlas_tree)."""
+    try:
+        yield from runtime_shard_records(version_root, index, schema=schema, data_version=data_version)
+    except TreeIdentityError as exc:
+        raise VendorError(str(exc)) from exc
 
 
 def _discovery_exclusions(article_rows: list[dict[str, Any]]) -> tuple[set[str], list[str]]:
@@ -992,6 +981,7 @@ def vendor_atlas_tree(
     metrics_path: Path | None = None,
     thresholds: Mapping[str, int] | None = None,
     advertised_links_dir: Path | None = None,
+    install_dir: str | None = DEFAULT_INSTALL_DIR,
 ) -> VendorMetrics:
     """Download (or load), verify, and install the atlas tree into ``dist``.
 
@@ -999,8 +989,12 @@ def vendor_atlas_tree(
     When no pin is configured, returns a skipped metrics object (exit 0 path).
     The Pages entrypoint supplies advertised_links_dir; library callers without
     a built site retain their runtime-only verification round-trip.
+    ``install_dir`` names the directory under ``dist``; ``None`` verifies and
+    measures the pinned tree without installing it (main's remote mode).
     """
     started = time.perf_counter()
+    if install_dir is not None:
+        validate_install_dir(install_dir)
     asset_id = (asset_id if asset_id is not None else os.environ.get("ATLAS_TREE_ASSET_ID") or "").strip() or None
     sha256 = (sha256 if sha256 is not None else os.environ.get("ATLAS_TREE_SHA256") or "").strip() or None
     if archive_path is None:
@@ -1062,8 +1056,16 @@ def vendor_atlas_tree(
         articles, aliases, search_parity = build_pinned_search(extract_root)
         if advertised_links_dir is not None:
             verify_advertised_links_resolve(extract_root, advertised_links_dir, articles, aliases)
+        digest_of_tree = tree_digest(extract_root / "atlas")
+        try:
+            routes = route_set(extract_root / "atlas")
+        except TreeIdentityError as exc:
+            raise VendorError(str(exc)) from exc
         dist.mkdir(parents=True, exist_ok=True)
-        install_atlas_tree(extract_root, dist)
+        if install_dir is not None:
+            installed = install_atlas_tree(extract_root, dist, install_dir)
+            if tree_digest(installed) != digest_of_tree:
+                raise VendorError(f"installed tree digest differs from the verified tree: {install_dir}")
         remove_stale_search_outputs(dist)
 
     duration_ms = int((time.perf_counter() - started) * 1000)
@@ -1079,6 +1081,10 @@ def vendor_atlas_tree(
         warnings=warnings,
         skipped=False,
         search_parity=search_parity,
+        tree_digest=digest_of_tree,
+        route_set_sha256=route_set_sha256(routes),
+        route_count=len(routes),
+        install_dir=install_dir or "",
     )
     _emit_metrics(metrics)
     _write_metrics(metrics, metrics_path)
@@ -1095,6 +1101,10 @@ def _emit_metrics(metrics: VendorMetrics) -> None:
     print(f"prior_versions={','.join(metrics.prior_versions)}")
     print(f"archive_sha256={metrics.archive_sha256}")
     print(f"search_parity={json.dumps(metrics.search_parity, sort_keys=True)}")
+    print(f"tree_digest={metrics.tree_digest}")
+    print(f"route_set_sha256={metrics.route_set_sha256}")
+    print(f"route_count={metrics.route_count}")
+    print(f"install_dir={metrics.install_dir or '(not installed)'}")
     if metrics.asset_id:
         print(f"asset_id={metrics.asset_id}")
     for warning in metrics.warnings:
@@ -1112,6 +1122,9 @@ def _emit_metrics(metrics: VendorMetrics) -> None:
             f"- data_version: `{metrics.data_version}`",
             f"- prior_versions: `{', '.join(metrics.prior_versions)}`",
             f"- archive_sha256: `{metrics.archive_sha256}`",
+            f"- tree_digest: `{metrics.tree_digest}`",
+            f"- routes: **{metrics.route_count:,}** (`{metrics.route_set_sha256}`)",
+            f"- installed at: `{('/' + metrics.install_dir + '/') if metrics.install_dir else 'not installed'}`",
             "",
         ]
         with open(summary_path, "a", encoding="utf-8") as handle:
@@ -1135,7 +1148,18 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         nargs="?",
         default=Path("site/dist"),
-        help="Site dist directory (default: site/dist); installs into <dist>/atlas/",
+        help="Site dist directory (default: site/dist); installs into <dist>/<install dir>/",
+    )
+    install = parser.add_mutually_exclusive_group()
+    install.add_argument(
+        "--install-dir",
+        default=DEFAULT_INSTALL_DIR,
+        help=f"Directory under dist to install the tree into (default: {DEFAULT_INSTALL_DIR})",
+    )
+    install.add_argument(
+        "--verify-only",
+        action="store_true",
+        help="Verify and measure the pinned tree without installing it (main's remote mode)",
     )
     parser.add_argument(
         "--archive",
@@ -1183,6 +1207,7 @@ def main(argv: list[str] | None = None) -> int:
             repo=args.repo,
             metrics_path=metrics_path,
             advertised_links_dir=args.dist / "lexicon",
+            install_dir=None if args.verify_only else args.install_dir,
         )
     except VendorError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
