@@ -1,0 +1,95 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-19-p2-c1"
+  attempt_id: "a1-19-p2-c1-11"
+  manifest_sha256: "242039b2a214299ecec8cd662ce608efa581d1c3b4d2f476a48bd51d4a2baa14"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "2f108ef1811877a2a60cb3fbd3a62d012ee7e5ea8ad307c824dd6512599d1bc4"
+checks:
+  # L6 s1 gives the learner a choice of recipient, time and seat response across a spoken encounter.
+  # The study card adds Ukrainian print practice. The print-only route leaves the spoken task pending.
+  # search_text, X-101/T-109, 8-klas-ukrmova-avramenko-2025_s0104, rr-8cba97208c40fdb8c7ed, “Вітання: Привіт!”
+  closing_shape: clean
+  # The overview specifies the letters and expressions, identifies what stays by ear, and describes contours as a preview.
+  # search_text, T-107, 2-klas-ukrmova-vashulenko-2019-1_s0002, rr-a5e0b1209607c79ac868, “[а], [о], [у], [е], [и], [і].”
+  title_describes_job: clean
+  title_quantities: clean
+  # verify_words, W-001/W-002/W-062/W-074 and the formula constituents, rr-eef37afc8dcdbb10447a, “Found: 25/25”.
+  # inspect_words rr-10facf757992cd3fa7e3, “**ні** — CLEAN (clean=1, marked=0)”.
+  # check_russian_shadow, W-074, rr-94f9c47e08df28fc71e3, '"matches_russian": false'.
+  quoted_forms: clean
+  # The plan assumes zero acquired letters. Learners hear the first greeting before reading it and copy it after its letters are taught.
+  # search_text, T-101, 5-klas-ukrmova-zabolotnyi-2023_s0062, rr-625b09c34453c94ec832, “Звуки ми чуємо й вимовляємо, а букви бачимо й пишемо”.
+  # search_resources, V-121, catalogue 517, rr-4207b20e36e403cf6673, “Alphabet — Ukrainian Phrasebook for Helping Refugees”.
+  # The publisher's printed chart serves as an unscored reference. The letter tasks stay within the staged inventory.
+  sequencing: clean
+  # Staged print, intact oral phrases and worked examples keep the combined phonetics and vocabulary work manageable.
+  # The closing encounter brings together greeting, status, acceptance or refusal, thanks, farewell and copying.
+  sizing: clean
+  # query_cefr_level, PULS 1778 and 37, rr-8d25812ed63d6bc968a0 and rr-1afee007dc1445747549, “Привіт! (A1, вигук)” and “я (A1, займенник)”.
+  # The early ULP sequence supports the greeting formulas where PULS has gaps. Frequency remains unverified.
+  # query_grac, W-074, rr-042b4a1633c5d4c483a1, “frequency absence is not zero”.
+  inventory: clean
+  # The activity report shows workbook rotation from matching and sound-count comparison to sorting, reassembly and ordering.
+  # Quizzes progress from sound-to-letter recognition to situational choices, stress transfer and greeting repair.
+  # L4 orders courtesy functions. L5 uses ordering to place Ukrainian turns in a reception exchange.
+  activities: [F-01]
+  # query_pravopys § 1, rr-2f16a472967424884091, “Ненаголошені е та и, невиразні у вимові”.
+  # verify_stress, W-074/W-237/W-200/W-236, rr-a5cdd8e49c113628aa65, rr-c2f1baeac2ec1cd4b21b, rr-6663d855678a93e6f44c, rr-c2b68bd01055103984f0.
+  # Returned readings include “привіт — ok: приві́т” and “добре — ok: до́бре”.
+  evidence_fit: clean
+  # L4 serves S-101 through recorded word-stress work and S-102 through the unscored contour preview assigned in arc §13.
+  # search_text, T-111, 8-klas-ukrmova-zabolotnyi-2025_s0047, rr-8ee22a6c0289f609dd16, “В усному мовленні в кінці розповідного речення тон понижуємо.”
+  # search_resources, catalogue 206 and 317, rr-9508055fdbf4db006aed, “ULP 1-01 Informal Greetings in Ukrainian” and “ULP 1-02 Formal Greetings and Saying Goodbye in Ukrainian + Pronouns”.
+  standard_and_ulp: clean
+  about_lesson_no_activities: clean
+  # L3 s2 teaches the seat responses before a5 tests them. V-113 remains outside the scored choices.
+  # query_cefr_level, W-062/PULS 2791, rr-a2d735d545c5f6fde6d2, “ні (A1, частка)”.
+  activities_taught_only: clean
+  # The scored tasks require processing Ukrainian clips or print. English scenes supply the situations.
+  # search_text, X-101, 8-klas-ukrmova-avramenko-2025_s0104, rr-8cba97208c40fdb8c7ed, “Визначте етикетні формули ділового спілкування (усно).”
+  activities_practise_language: clean
+  # Recorded whole phrases, echoing, situational contrasts and later context choice fit the early ULP presentation pattern.
+  # search_resources, catalogue 206 and 317, rr-9508055fdbf4db006aed, “ULP 1-01 Informal Greetings in Ukrainian”.
+  ulp_style_benchmark: clean
+  no_filler_prose: [F-02]
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - lesson: 3
+        activity: a1
+        field: focus
+        quote: "Use the start of V-129 for Н/н."
+    dimension: activity
+    severity: MINOR
+    claim: >-
+      The focus points to the start of the full recording, which contains both
+      a letter name and an example word. Sources search_text at
+      5-klas-ukrmova-zabolotnyi-2023_s0001 identifies “Н н ен” in the
+      letter-name table. Specify the example word's opening consonant, as s1
+      does. V-141 already supplies the excerpt.
+    expected: "Н н ен"
+    evidence: {receipt: "rr-22e29f8226ad6f83ce41"}
+  - id: F-02
+    status: active
+    locations:
+      - lesson: 4
+        step: s1
+        field: teach
+        quote: "This instruction supersedes the older three-diagram note in the evidence record."
+    dimension: no_filler_prose
+    severity: MINOR
+    claim: >-
+      The sentence describes revision history inside the teaching instruction.
+      The preceding sentence already directs the writer to preview whole-sentence
+      contours in English. Sources search_text at
+      8-klas-ukrmova-zabolotnyi-2025_s0047 supplies the description used by T-111.
+    expected: "В усному мовленні в кінці розповідного речення тон понижуємо."
+    evidence: {receipt: "rr-8ee22a6c0289f609dd16"}
