@@ -1,0 +1,146 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-20-c1-m1"
+  attempt_id: "a1-20-m1-c1-08"
+  manifest_sha256: "5c102a877fe34799d9c30241ba1c3782a70a856cf5a94ee3ca81ae836484ee09"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "aca110badc7b7b4d9a157af6d136de038d9ff1d1c60d3973268b9c41a671503b"
+checks:
+  # Lesson 2 s4 asks for four spoken turns from situational cues before playback.
+  # ULP's register and exchange model is supported by search_text,
+  # 8-klas-ukrmova-avramenko-2025_s0104, rr-685850de581858fcb751.
+  closing_shape: clean
+  title_describes_job: [F-04]
+  # Neither the title nor the subtitle promises an inventory quantity.
+  title_quantities: clean
+  # VESUM verify_words rr-d6bc88f149f99fd186c0 and inspect_words rr-4c623aaf4545728b4758.
+  # The capitalized manuscript title is attested in search_text,
+  # 10-klas-ukrmova-karaman-2018_s0048, rr-c55bec779c3dd4e6800e.
+  # Pravopys § 87 records both vocatives, query_pravopys rr-b33c08b762290653598d.
+  quoted_forms: clean
+  # The alphabet is an overview. Lesson 2 moves from recorded models to oral use
+  # without requiring letter decoding. See search_text, 5-klas-ukrmova-zabolotnyi-2023_s0062,
+  # rr-b6b392bb62dcf8fde5bf, and ULP S1 L1, rr-831cea9050beb44952d4.
+  sequencing: clean
+  # The English overview and the first spoken exchange are distinct teaching jobs.
+  # The activity report supports the workload assessment without imposing a quota.
+  sizing: clean
+  # PULS query_cefr_level confirms the six standalone words at A1.
+  # Receipts rr-db2c5784360feeaf913d, rr-23309d4a11acc1a15292, rr-ac0f7ada5eb688864d64,
+  # rr-e30d0f2b405f4c62087a, rr-0cec237ba421b9371678 and rr-7a22c766c46d269c15ec.
+  # Formula coverage is uneven. ULP S1 L1–L2 supplies beginner usage evidence
+  # through search_text rr-831cea9050beb44952d4 and rr-cb71c3075b42bf053605.
+  # check_russian_shadow for ранок and привіт returned no match,
+  # rr-8a159665cdca7b075bd8 and rr-41fa05f65d202b910944.
+  inventory: clean
+  # Lesson 2 is the sole workbook-bearing lesson. The quiz maps speech to meaning,
+  # while Observe compares recordings. The inline and workbook quizzes reinforce
+  # the operation across different taught exchanges.
+  activities: [F-02]
+  evidence_fit: [F-01, F-05]
+  # Position 1 has no assigned Standard line in the pinned arc. ULP S1 lessons 1
+  # and 2 provide early oral precedents. See search_resources catalogue 206 and 317,
+  # rr-2c2acbf27cee5d383a61, and search_text rr-ae927e927b6f43214d45.
+  standard_and_ulp: clean
+  # Lesson 1 explains history, usage and the alphabet in English. Its optional
+  # letter-sound video carries no task, and the planned core inventory is empty.
+  about_lesson_no_activities: clean
+  activities_taught_only: [F-03]
+  # The quizzes ask for meanings of spoken Ukrainian, the Observe task compares speech,
+  # and the recap asks for spoken responses. T-024's exchange model was confirmed
+  # by search_text, 8-klas-ukrmova-avramenko-2025_s0104, rr-685850de581858fcb751.
+  activities_practise_language: clean
+  # The recorded models precede English glosses and are tied to social situations.
+  # ULP examples are in search_text, ulp-1-00-lesson-notes_l0001_w001 and
+  # ulp-1-00-lesson-notes_l0002_w006, rr-831cea9050beb44952d4 and rr-cb71c3075b42bf053605.
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - { lesson: 1, step: s4, field: teach, quote: "-есеньк-, -ик, -чк-:" }
+      - { lesson: 1, step: s4, field: teach, quote: "«ріжечок» — little horn/corner" }
+    dimension: evidence_use
+    severity: MAJOR
+    claim: >
+      The shortened suffix list drops the suffix illustrated by ріжечок while
+      retaining the word as an example of that list. T-021
+      (search_text, 11-klas-ukrajinska-mova-avramenko-2019_s0248,
+      rr-c2c097a984a9643cf5c1) gives a fuller series. The authorized Pravopys
+      distinguishes the diminutive -ечок from -ечк- in § 32(8), query_pravopys.
+      Include the illustrated suffix or pair each retained suffix with a
+      matching example so the writer can give a correct explanation.
+    expected: "-ечок (-єчок), -ечк-(-а)"
+    evidence: { receipt: "rr-5e591b0703c8e749f2af" }
+  - id: F-02
+    status: active
+    locations:
+      - { lesson: 2, activity: a5, field: focus, quote: "Provide explicit recording links inside this workbook Observe prompt under neutral clip labels only" }
+      - { lesson: 2, activity: a5, field: focus, quote: "Only after listening, reveal the pairs" }
+    dimension: engine_or_gate
+    severity: MINOR
+    claim: >
+      The learner needs usable clip links and a way to open the answer key
+      after trying the match. The plan-stage report establishes neither for a5.
+      In repository context, the Observe serializer sends strings to the
+      component, whose example renderer formats bold text and whose Show Pattern
+      handler hides the button. The available Sources searches establish no
+      rendering guarantee. The activity owner should verify the two learner
+      actions on a rendered fixture at settlement.
+    unsupported_by_source:
+      searches:
+        - { receipt: "rr-36475d1d03ba92f201b4", outcome: "no_hits" }
+        - { receipt: "rr-64b1af45890865644444", outcome: "hits_but_no_support" }
+    could_be_a_gate: "yes — exercise rendered clip playback and confirm that the key appears only after the learner requests it"
+  - id: F-03
+    status: active
+    locations:
+      - { lesson: 2, activity: a5, field: focus, quote: "whose sound root it shares" }
+    dimension: activities_taught_only
+    severity: MINOR
+    claim: >
+      “Sound root” leaves a first-time listener to infer both the meaning of
+      root and where in the greeting to listen. The wording matters for the
+      morning pair, where the complete words sound different. VESUM
+      verify_words rr-d6bc88f149f99fd186c0 attests ранок and ранку under the
+      same lemma. The Oho! A1 listening model in search_text,
+      owned-oho-a1-workbook_f1_p0020_c0001, points listeners to a specific
+      part of the word. Cue learners to listen to the last word of each
+      greeting and find the standalone clip that sounds most like it.
+    expected: "choose the sound that the noun begins with"
+    evidence: { receipt: "rr-f48d5303fe418ec5b974" }
+  - id: F-04
+    status: active
+    locations:
+      - { lesson: 1, step: s3, field: teach, quote: "resembled the hromady in its work" }
+    dimension: english
+    severity: MINOR
+    claim: >
+      The English explanation uses the untranslated term “hromady” as the
+      point of comparison and gives the first-time reader no gloss. T-018,
+      retrieved by search_text as 9-klas-istorija-ukrajini-gisem-2017_s0237,
+      supplies the region and the contrast in legal status and structure.
+      Identify the groups briefly in English while preserving that contrast.
+    expected: "Наддніпрянській Україні"
+    evidence: { receipt: "rr-371bcdec6bdf662d40bf" }
+  - id: F-05
+    status: active
+    locations:
+      - { lesson: 2, step: s1, field: teach, quote: "general polite greeting usable any time of day; V-004" }
+    dimension: evidence_use
+    severity: MINOR
+    claim: >
+      The V-004 pack description calls this the daytime greeting, which narrows
+      the usage taught in s1 and tested in a1 and s4. Keep the teaching and
+      align the pack label with ULP S1 L2, search_text
+      ulp-1-00-lesson-notes_l0002_w002, which explicitly describes the general
+      greeting as usable at any time of day.
+    expected: "time of the day is:"
+    evidence: { receipt: "rr-ae927e927b6f43214d45" }
