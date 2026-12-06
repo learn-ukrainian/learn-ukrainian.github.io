@@ -39,12 +39,14 @@ digests).
   VESUM variant in a slot that already has a ULIF-confirmed form is left off the card when ULIF
   does not list it and no authority confirms its stress (trie-only or ULIF-omitted reading). It is
   recorded in `omitted_variants` as `omitted_unverified_variant` and never blocks: the plural
-  variant дитини beside діти, and одно beside одне. A slot whose ULIF form has no confirmed stress still blocks, and a
+  variant дитини beside діти, and одно beside одне. Only a lexeme bound to one ULIF entry is pruned (стіл, with two
+  unseparated ULIF entries, keeps its variants and blocks). A slot whose ULIF form has no confirmed
+  stress still blocks, and a
   homograph that ULIF lists with competing stresses still blocks.
 - **ULIF homonyms with different stress.** First, ULIF's own sense gloss separates them when a
   recorded decision in `pilot.json` (`homonym_decisions`) names the entry of the card sense and
   quotes its `sense_gloss`. The compiler refuses a decision whose entry or gloss does not match
-  the store. дякувати binds ULIF 66678 «(складати подяку)», not 66679 «(бути за дяка)». When no
+  the store, even when only one candidate is left. дякувати binds ULIF 66678 «(складати подяку)», not 66679 «(бути за дяка)». When no
   decision exists, ULIF's grammar label separates them if exactly one entry matches the card's
   VESUM animacy, gender and plural-only status (рись: «іменник жіночого роду, істота»). After
   that, СУМ-20 separates them. Every automatic binding records its evidence in `decided_by`, and

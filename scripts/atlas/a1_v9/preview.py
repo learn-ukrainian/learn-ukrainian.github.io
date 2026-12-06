@@ -31,7 +31,7 @@ REASONS = {
     "held:ulif_homonyms_unseparated": (
         "у словнику УМІФ два омоніми з різним наголосом, а СУМ-20 не показує, котрий із них на картці"
     ),
-    "held:dictionary_partition_unresolved": "словникову статтю не поділено на омоніми",
+    "held:dictionary_partition_unresolved": "картку ще не прив'язано до відповідного омоніма словникової статті",
     "held:dictionary_entry_missing": "немає статті в дозволених словниках",
     "held:dictionary_pos_mismatch": "частина мови у словнику не збігається",
     "optional_stress_unresolved": "наголос необов'язкової форми не підтверджено",

@@ -229,11 +229,15 @@ def ulif_binding(
                 "candidates": [[e["id"], e["headword"], e["label"]] for e in entries],
             }
     decided_by = None
-    if len(matching) > 1:
-        # (1) a recorded decision checked against ULIF's own gloss, (2) ULIF's grammar label
-        # against the card's VESUM entry, (3) СУМ-20; otherwise the homonyms stay unseparated.
+    if decision is not None:
+        # (1) A recorded decision is always checked against ULIF's own gloss, even when only one
+        # candidate is left: a missing or replaced entry is refused, never silently swapped.
         entry, decided_by = gloss_homonym(matching, decision)
-        if entry is None and citation_tags:
+    elif len(matching) > 1:
+        # (2) ULIF's grammar label against the card's VESUM entry, (3) СУМ-20; otherwise the
+        # homonyms stay unseparated.
+        entry, decided_by = None, None
+        if citation_tags:
             entry, decided_by = label_homonym(matching, citation_tags)
         if entry is None:
             entry, decided_by = sum20_homonym(readers, lemma, matching)
@@ -244,6 +248,8 @@ def ulif_binding(
             }
     else:
         entry = matching[0]
+    if entry is None:
+        raise Refusal(f"homonym_decision_unresolved:{lemma}")
     return {
         "decided_by": decided_by,
         "state": "bound",
@@ -546,20 +552,19 @@ def _ulif_confirmed(form: dict[str, Any]) -> bool:
     )
 
 
-def omit_unverified_variants(paradigm: dict[str, Any]) -> list[dict[str, Any]]:
+def omit_unverified_variants(paradigm: dict[str, Any], bound: bool) -> list[dict[str, Any]]:
     """Leave off an extra VESUM variant that ULIF does not confirm, when the slot has a ULIF form.
 
     A card shows the forms of the bound ULIF paradigm. A further VESUM variant in the same slot
-    whose stress no authority confirms (дитини beside ді́ти) is recorded as
+    whose stress no authority confirms (the plural variant дитини beside діти) is recorded as
     `omitted_unverified_variant`, never shown and never a reason to block. A slot whose
-    ULIF form has no confirmed stress still blocks.
+    ULIF form has no confirmed stress still blocks. Only a lexeme bound to one ULIF entry has a
+    paradigm to compare with; the partner's own card decides its columns.
     """
-    omitted = []
-    cells = _all_cells(paradigm)
-    for column in paradigm.get("partner_columns", []):
-        for rows in column["sections"].values():
-            cells += rows
-    for cell in cells:
+    omitted: list[dict[str, Any]] = []
+    if not bound:
+        return omitted
+    for cell in _all_cells(paradigm):
         if cell["form_state"] != "attested" or not any(_ulif_confirmed(f) for f in cell["forms"]):
             continue
         # Only a variant ULIF does not list: a homograph ULIF lists with competing stresses blocks.
@@ -723,7 +728,8 @@ def compile_card(
         if bound["state"] == "unresolved:same_label_homonyms" and len(stresses) > 1:
             # Homonyms with different stress (дя́кувати / дякува́ти) that СУМ-20 does not separate.
             holds.append("held:ulif_homonyms_unseparated")
-    omitted_variants = omit_unverified_variants(paradigm)
+    bound = all(b["state"] == "bound" for b in binding.get("by_aspect", [binding]))
+    omitted_variants = omit_unverified_variants(paradigm, bound)
     cells = _all_cells(paradigm)
     blocking = sorted({code for cell in cells for code in blockers(cell)})
     blocked_cells = [cell["slot"] for cell in cells if blockers(cell)]
