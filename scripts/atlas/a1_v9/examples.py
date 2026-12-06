@@ -271,6 +271,9 @@ def admit(
     value = review_value(card_id, text, passage, sense)
     review = admission.get("review") or {}
     contributor_family = UKRAINIAN_REVIEWERS.get(admission["contributor"]["model"], admission["contributor"]["family"])
+    if review.get("id") and review.get("verdict") in ("REQUEST_CHANGES", "BLOCKED"):
+        # A recorded rejection keeps the pick in the audit with the reviewer's finding.
+        return {**pending("admission_review_rejected"), "finding": review.get("finding")}
     if not review.get("id") or review.get("verdict") != "APPROVE":
         return pending("admission_review_missing")
     if UKRAINIAN_REVIEWERS.get(review.get("reviewer_model", "")) in (None, contributor_family):
@@ -285,5 +288,7 @@ def admit(
         "excluded_scope": [],
         "attribution": attribution(row),
         "value_sha256": value,
-        "review": {k: review[k] for k in ("id", "reviewer_model", "verdict", "value_sha256", "recorded_at")},
+        "review": {
+            k: review[k] for k in ("id", "reviewer_model", "verdict", "value_sha256", "pinned_head", "recorded_at")
+        },
     }
