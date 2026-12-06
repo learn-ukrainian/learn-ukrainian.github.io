@@ -73,6 +73,7 @@ class Repo:
             check=True,
             capture_output=True,
             text=True,
+            timeout=60,
         )
         return result.stdout.strip()
 
@@ -292,9 +293,7 @@ def test_c1_revert_is_admitted_before_retirement(tmp_path: Path, settled_c1: boo
     newest = _record(c1, "local", LOCAL) if settled_c1 else _record(c0, "bootstrap", None)
     plan = _plan(repo, head, [newest], bootstrap_asset_id="77", bootstrap_asset_sha256="f" * 64)
     assert plan.mode == "bootstrap"
-    # C1 unsettled: the deployed state is C0's absent file, so nothing changes.
-    rule = "c1-revert" if settled_c1 else "unchanged-bootstrap"
-    assert f"rule {rule}: admitted" in plan.log
+    assert "rule c1-revert: admitted" in plan.log
 
 
 def test_c1_revert_is_refused_after_the_file_changed(tmp_path: Path) -> None:

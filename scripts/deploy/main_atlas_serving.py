@@ -124,8 +124,16 @@ def canonical_json(doc: Mapping[str, Any]) -> bytes:
 # ---------------------------------------------------------------------------
 
 
+GIT_TIMEOUT_SECONDS = 120
+
+
 def _git(repo: Path, *args: str) -> subprocess.CompletedProcess[bytes]:
-    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, check=False)
+    try:
+        return subprocess.run(
+            ["git", "-C", str(repo), *args], capture_output=True, check=False, timeout=GIT_TIMEOUT_SECONDS
+        )
+    except subprocess.TimeoutExpired as exc:
+        raise ServingRefused("git_timeout", f"git {' '.join(args)} did not finish in {GIT_TIMEOUT_SECONDS} s") from exc
 
 
 def file_at(repo: Path, rev: str, path: str = SERVED_PIN_PATH) -> bytes | None:
@@ -170,10 +178,9 @@ class ChangeFacts:
     """The served-pin change under evaluation and its history.
 
     ``base`` is the file the change starts from: the PR or merge-group base, or,
-    in main's build, the file at the ref of main's newest valid settlement record
-    (the deployed state). ``base_unchanged_since_creation``: the newest commit
-    that touched the path on the base added it to an absent state (C1-revert
-    clause).
+    in main's build, see :func:`build_change`. ``base_unchanged_since_creation``:
+    the newest commit that touched the path on the base added it to an absent
+    state (C1-revert clause).
     """
 
     new: bytes | None
@@ -181,18 +188,35 @@ class ChangeFacts:
     base_unchanged_since_creation: bool
 
 
-def build_change(repo: Path, new: bytes | None, newest: settlement.Record | None) -> ChangeFacts:
-    """Main's build: the change runs from the deployed state, the file at the newest record's ref.
+def is_ancestor(repo: Path, older: str, newer: str) -> bool:
+    result = _git(repo, "merge-base", "--is-ancestor", older, newer)
+    if result.returncode not in (0, 1):
+        raise ServingRefused(
+            "git_ancestry_failed", f"cannot order {older} and {newer}: {result.stderr.decode(errors='replace').strip()}"
+        )
+    return result.returncode == 0
 
-    The record's served pin is what main serves, but its ref is what the base
-    comparison reads: after an L2 record they differ, which is when the L2 exit
-    waiver applies (§6.3), and an unchanged file there keeps the base comparison
-    (§6.5 L2-4). A ref missing from the checkout fails closed in ``file_at``.
+
+def build_change(repo: Path, head: str, new: bytes | None, newest: settlement.Record | None) -> ChangeFacts:
+    """Main's build: the base of the served-pin change ``head`` deploys (§6.3).
+
+    When the file has not changed since the ref of main's newest valid record,
+    the base is the file at that ref: the deployed state's own file. After an L2
+    record it differs from the record's served pin, which is when the L2 exit
+    waiver applies, and an unchanged file keeps the base comparison (§6.5 L2-4).
+    When the file changed after that ref, the base is the file before the newest
+    change, so two undeployed changes in a row fail the base comparison
+    ("changes are deployed one at a time"). A ref missing from the checkout fails
+    closed in ``file_at``.
     """
-    if newest is None:
+    touch = newest_touch(repo, head)
+    if newest is not None and (touch is None or is_ancestor(repo, touch, newest.deployment.sha)):
+        ref = newest.deployment.sha
+        return ChangeFacts(new, file_at(repo, ref), added_from_absent(repo, ref))
+    parent = first_parent(repo, touch) if touch is not None else None
+    if parent is None:
         return ChangeFacts(new, None, False)
-    ref = newest.deployment.sha
-    return ChangeFacts(new, file_at(repo, ref), added_from_absent(repo, ref))
+    return ChangeFacts(new, file_at(repo, parent), added_from_absent(repo, parent))
 
 
 def ci_change(repo: Path, base_rev: str, head: str) -> ChangeFacts:
@@ -369,7 +393,7 @@ def plan_build(
         replay_guard(checkout, file_at(repo, main_rev))
     new = parse_served(checkout, SERVED_PIN_PATH)
     newest = records[0] if records else None
-    change = build_change(repo, checkout, newest)
+    change = build_change(repo, head, checkout, newest)
     plan = (
         Plan("bootstrap", _bootstrap_pin(bootstrap_asset_id, bootstrap_asset_sha256), None, None, None, None)
         if new is None or checkout is None
