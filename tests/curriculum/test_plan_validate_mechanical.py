@@ -120,7 +120,7 @@ def mechanical_plan() -> dict:
             f"The letter О; the incidental {MONA} comes up in passing (#9487 C16).",
             {"letters": ["О"], "vocabulary": [NONA]},
             {"vocabulary": [MAMA, MANA, MAN]},
-            ["b2", "b3"],
+            ["b2"],
         ),
     ]
     two["consolidation"] = ["b3"]

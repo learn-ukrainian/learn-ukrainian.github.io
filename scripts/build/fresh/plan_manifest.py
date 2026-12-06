@@ -198,8 +198,9 @@ _A1_CHOICE_REVISION_PINS: dict[str, tuple[frozenset[str], str]] = {
         frozenset({
             "618cd9691f054944a128b21a18cdd259f718439366eb6372a67821bed3a111fc",
             "fc9fe088811ce431e27244876f20ec3dfd8d61e9affa18c6d0544b5911147456",
+            "95fdd334462beb9e647322327db9cc94f0c13b5a567ddbc6575cf8c2155b6820",
         }),
-        "95fdd334462beb9e647322327db9cc94f0c13b5a567ddbc6575cf8c2155b6820",
+        "bce291e29c6a9f698a19b74b284d1a297f6ca49e86ba07c80ec08668b93cb53e",
     ),
     "schemas/fresh-activity-constraints-v1.json": (
         frozenset({

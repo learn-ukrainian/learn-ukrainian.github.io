@@ -117,7 +117,7 @@ def base_plan() -> dict:
                         "practice": ["a3"],
                     },
                 ],
-                "consolidation": ["a3"],
+                "consolidation": [],
                 "activities": [
                     {
                         "id": "a1",
@@ -820,7 +820,7 @@ FAILING_CASES = [
     ),
     Case(
         "activity_id_not_defined",
-        mutate=_mutate(lambda p, pk, w: p["lessons"][0].__setitem__("consolidation", ["a3", "a9"])),
+        mutate=_mutate(lambda p, pk, w: p["lessons"][0].__setitem__("consolidation", ["a9"])),
         expected=frozenset({codes.UNKNOWN_ACTIVITY_ID}),
     ),
     Case(
@@ -1195,6 +1195,7 @@ def test_code_registry_matches_produced_codes(tmp_path: Path) -> None:
     from tests.curriculum.test_plan_validate_review_of_record import produced_review_of_record_codes
 
     produced |= produced_review_of_record_codes(tmp_path / "review-of-record")
+    produced |= run_case(tmp_path / "overlap", _activity_overlap_case()).codes()
     assert produced == set(codes.DESCRIPTIONS)
 
 
@@ -1362,3 +1363,52 @@ def test_dual_extractor_agreement_on_all_nine_a1_plans():
             expected.update(identity for identity in extract_plan_citations(lesson) if identity.startswith("W-"))
             assert legacy_validator <= set(_word_ids_in_plan(plan))
         assert {identity for _, _, identity in _word_ids_in_plan(plan)} == expected
+
+
+def _activity_overlap_case() -> Case:
+    return Case(
+        "activity_in_step_and_consolidation",
+        mutate=_mutate(lambda p, pk, w: _consolidation_add(p, "a1")),
+        expected=frozenset({codes.ACTIVITY_IN_STEP_AND_CONSOLIDATION}),
+    )
+
+
+def test_activity_in_step_and_consolidation_fails_validation(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: an activity placed in both a step's practice and consolidation passes plan validation."""
+    from scripts.curriculum.validate import validate as validate_mod
+
+    plan, pack, words = build_base()
+    _consolidation_add(plan, "a1")
+    world = write_world(tmp_path / "unpinned", plan, pack, words)
+
+    report = validate_plan(LEVEL, SLUG, plan_path=world.plan_path)
+    assert not report.ok, report.render_text()
+    assert {o.code for o in report.failures} == {codes.ACTIVITY_IN_STEP_AND_CONSOLIDATION}, report.render_text()
+    assert len(report.failures) == 1
+    failure = report.failures[0]
+    assert failure.lesson == 1
+    assert failure.step == "s1"
+    assert "lesson 1" in failure.message
+    assert "s1" in failure.message
+    assert "a1" in failure.message
+
+    # Exact-digest legacy pin: non-provisional reports not_checked, while --provisional-pack and any byte edit fail closed.
+    exact_digest = hashlib.sha256(world.plan_path.read_bytes()).hexdigest()
+    monkeypatch.setitem(validate_mod._LEGACY_OVERLAP_PROMOTED_PINS, (LEVEL, SLUG), exact_digest)
+
+    pinned_report = validate_plan(LEVEL, SLUG, plan_path=world.plan_path)
+    assert pinned_report.ok, pinned_report.render_text()
+    pinned_nc = [o for o in pinned_report.not_checked if o.code == codes.ACTIVITY_IN_STEP_AND_CONSOLIDATION]
+    assert len(pinned_nc) == 1
+    assert pinned_nc[0].lesson == 1 and pinned_nc[0].step == "s1" and "a1" in pinned_nc[0].message
+
+    provisional_report = validate_plan(LEVEL, SLUG, plan_path=world.plan_path, provisional_pack=True)
+    assert not provisional_report.ok, provisional_report.render_text()
+    assert codes.ACTIVITY_IN_STEP_AND_CONSOLIDATION in {o.code for o in provisional_report.failures}
+
+    edited_bytes = world.plan_path.read_bytes() + b"\n"
+    edited_report = validate_plan(LEVEL, SLUG, plan_path=world.plan_path, plan_bytes=edited_bytes)
+    assert not edited_report.ok, edited_report.render_text()
+    assert codes.ACTIVITY_IN_STEP_AND_CONSOLIDATION in {o.code for o in edited_report.failures}
