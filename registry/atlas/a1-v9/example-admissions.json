@@ -1,0 +1,5 @@
+{
+  "schema": "a1-v9-example-admissions.v1",
+  "note": "Recorded example picks (design v9 §6.A). The pick is editorial; admission is checked by code in scripts/atlas/a1_v9/examples.py::admit on every compile. A review binds value_sha256 (card, text, passage, sense id and definition digest). No picks are recorded: #13746 withdrew every textbook example, and re-admission under the v5 passage scopes is #13747 (the prior picks and their reviews are at commit 1a8fda3a).",
+  "admissions": {}
+}
