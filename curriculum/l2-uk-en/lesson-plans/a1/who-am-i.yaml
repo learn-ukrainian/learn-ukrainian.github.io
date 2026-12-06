@@ -3,7 +3,7 @@ module: who-am-i
 level: a1
 sequence: 3
 slug: who-am-i
-version: '22.0'
+version: '23.0'
 title: Мене звати...
 subtitle: Names, occupations, origin, syllables and consonant contrasts
 focus: Introduce yourself and ask about identity in an adult or teen first meeting. Use English support
@@ -56,6 +56,7 @@ changelog:
 - '20.0 (2026-12-05): Apply approved fixes for Contract 1 F-01 (ground L1 s1/a3 and L2 s1/a3 in T-217 palatalization raising of the middle of the tongue body toward the hard palate alongside T-201, with I-201/I-202 diagrams), F-02 (bind attributed I-205..I-209 role cards and same-origin audio for L3 a3), L2 a3 item 2 (owner Option A: replace soft-sign sound target with hard initial N in V-217), L5 s1 raw-ID wording fix (claude-cto 21:46Z: replace V-218, V-214, W-074, V-215, V-216 with plain English descriptions), #13715 revision-2 item_kinds declarations (L1 a1 letter/letters W-245/W-246 with I-203/I-204; L1 a3 and L2 a3 item 1 feature/diagrams; L2 a3 item 2 listening/letters; L3 a2 feature/syllable-numbers + vocabulary/words; L3 a3 listening/images), and claude-cto 22:10Z Options 1A/2A/3A + Owner R1-R3 audit (L1 a1/a2/a3 keep; L2 a1 keep, a2 split W-296/W-298 into workbook match-up a4 per Option 1A, a3 item 2 replaced; L3 a1/a3 keep, a2 item 1 uses W-195/W-312 genitive forms and item 2 recalls taught stress per Option 2A; L4 a1/a3 keep, a2 re-typed from odd-one-out to workbook match-up per Option 3A; L5 s1 task keep).'
 - '21.0 (2026-12-05): Repair Contract 1 pass-1 (a1-19-p3-c1-01) REVISE findings per turn-a1-19 22:45Z approval: F-01 Option (b) removes unsourced/inaccurate tongue diagrams I-201/I-202 from pack and L1/L2 s1 and re-types L1 a3 and L2 a3 item 1 from feature/diagrams to listening/clips (L1 a3 contrasts word-only V-205 hard initial D before e vs V-207 soft initial L before i; L2 a3 item 1 contrasts word-only V-217 hard initial N vs V-213 soft final N of W-076) while keeping the T-217/T-201 palatalization gesture in teach prose and feedback; F-02 trims letter-name lead-ins losslessly from V-217 (and V-205/V-207 as same-class fix) so clips contain only the spoken target word; F-03 MINOR (L1 a1 both doctor cards map to initial L) carried as approved residual.'
 - '22.0 (2026-12-05): Repair Contract 1 pass-2 (a1-19-p3-c1-02 F-01 MAJOR) and companion R6 audit (a1-19-p3-c1-02-r1r6) per turn-a1-19 23:12Z Option A approval: re-type L1 a3 from quiz to unscored observe (guided hard-vs-soft listening and T-217/T-201 tongue-body gesture on V-205 and V-207); convert L2 a3 to a 2-item listening/letters quiz (V-217 -> N from [N, Z, U, H] and word-only V-209 -> Z from [Z, U, Kh, H]) while keeping the V-217 vs V-213 hard/soft comparison as guided observation in L2 s1/a1 (hard/soft contrast is taught and observed, not scored, in L1-L2; carried as residual); re-trim V-205, V-207, V-209, V-217 cleanly inside raw silence gaps; fix R6 wording in L1/L2 V-203 use, L5 V-201 use, and L5 s1.task.instruction_en.'
+- '23.0 (2026-12-06): Structural-only placement-overlap fix approved by claude-cto (2026-12-06T00:17:10Z, relayed by turn-a1-19): remove overlapping activity ids from consolidation in L1 (a2), L2 (a2, a4), L3 (a2), and L4 (a2), keeping each in its step.practice so every activity is placed exactly once (draft_schema activity_declared_used and runner check_3_structure).'
 arc_ref:
   level: a1
   position: 3
@@ -180,8 +181,7 @@ lessons:
     practice:
     - a2
     needs: []
-  consolidation:
-  - a2
+  consolidation: []
   activities:
   - id: a1
     type: image-to-letter
@@ -386,9 +386,7 @@ lessons:
     - a2
     - a4
     needs: []
-  consolidation:
-  - a2
-  - a4
+  consolidation: []
   activities:
   - id: a1
     type: observe
@@ -640,8 +638,7 @@ lessons:
     - a2
     - a3
     needs: []
-  consolidation:
-  - a2
+  consolidation: []
   activities:
   - id: a1
     type: count-syllables
@@ -850,8 +847,7 @@ lessons:
     - a2
     - a3
     needs: []
-  consolidation:
-  - a2
+  consolidation: []
   activities:
   - id: a1
     type: observe
