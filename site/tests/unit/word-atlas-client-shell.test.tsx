@@ -18,10 +18,13 @@ import {
 import { reportAtlasShellAnalytics } from "@site/src/lib/lexicon/atlas-shell-analytics";
 import { AtlasDataSourceError } from "@site/src/lib/lexicon/atlas-data-source";
 import {
+  applyAtlasLinkCatalogOverlay,
   buildAtlasLinkCatalogFromSearchRows,
   buildAtlasLinkResolver,
+  buildGerundLinks,
   buildWordAtlasArticleView,
 } from "@site/src/lib/lexicon/word-atlas-article-model";
+import { loadAtlasClientLinkCatalogOverlay } from "@site/src/lib/lexicon/atlas-link-catalog";
 import WordAtlasClientShell from "@site/src/lexicon/WordAtlasClientShell";
 
 const fixtureRuntimeTree = resolve(
@@ -372,6 +375,10 @@ describe("WordAtlasClientShell React mount", () => {
       createElement(WordAtlasClientShell, {
         pathname: "/lexicon/прапор/",
         assetBaseUrl: "/atlas",
+        linkCatalogOverlay: {
+          excludedSlugs: ["іване"],
+          gerundParents: { "файний": "прапор", "іване": "прапор" },
+        },
         fetchImpl,
       }),
     );
@@ -381,10 +388,40 @@ describe("WordAtlasClientShell React mount", () => {
     expect(view.container.querySelector("[data-atlas-typeahead]")).toBeNull();
     expect(requested.some((url) => url.includes("/atlas/versions/") && url.includes("/search/"))).toBe(true);
     expect(requested.some((url) => url.includes("search-index.json") || url.includes("search-aliases.json"))).toBe(false);
+    // Gerund overlay applied inside mounted WordAtlasClientShell renders backlink to файний,
+    // while discovery-excluded іване is withheld even though it also names прапор as parent.
+    expect(view.container.querySelector('a[href="/lexicon/файний"]')).not.toBeNull();
+    expect(view.container.querySelector('a[href="/lexicon/іване"]')).toBeNull();
 
-    // Verify the runtime-derived link catalog resolves cross-word links and aspect partners.
+    // Verify the runtime-derived link catalog resolves cross-word links, aspect partners,
+    // discovery exclusions, and gerund-parent backlinks via applyAtlasLinkCatalogOverlay.
     const source = fixtureHttpSource();
     const { articles, aliases } = await source.getLinkCatalogRows();
+    const projected = applyAtlasLinkCatalogOverlay(
+      articles,
+      [...aliases, { a: "файний-аліас", s: "файний", h: "файний", k: "form" }],
+      {
+        excludedSlugs: ["файний"],
+        gerundParents: { "вид": "прапор" },
+      },
+    );
+    expect(projected.articles.some((row) => row.s === "файний")).toBe(false);
+    expect(projected.aliases.some((row) => row.s === "файний")).toBe(false);
+    const projectedCatalog = buildAtlasLinkCatalogFromSearchRows(projected.articles, projected.aliases);
+    const projectedResolver = buildAtlasLinkResolver(projectedCatalog);
+    expect(projectedResolver.resolve("файний")).toBeNull();
+    expect(projectedResolver.resolve("файний-аліас")).toBeNull();
+    expect(projectedResolver.resolveSlug("файний", "прапор")).toBeNull();
+    expect(buildGerundLinks(projectedCatalog, projectedResolver, "прапор")).toEqual([
+      { lemma: "вид", slug: "вид" },
+    ]);
+
+    // Verify build-time overlay loader reads real discovery exclusions and gerund parents.
+    const buildOverlay = loadAtlasClientLinkCatalogOverlay();
+    expect(buildOverlay.excludedSlugs).toContain("жорский-диск");
+    expect(buildOverlay.excludedSlugs).toContain("дієслово-зв-язка");
+    expect(buildOverlay.gerundParents["кажучи"]).toBe("казати");
+
     const catalog = buildAtlasLinkCatalogFromSearchRows(articles, aliases);
     const resolver = buildAtlasLinkResolver(catalog);
     expect(resolver.resolve("прапор")).toBe("прапор");

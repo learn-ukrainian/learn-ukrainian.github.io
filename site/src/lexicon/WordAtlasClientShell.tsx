@@ -29,9 +29,11 @@ import {
   type AtlasClientShellState,
 } from "../lib/lexicon/word-atlas-client-shell";
 import {
+  applyAtlasLinkCatalogOverlay,
   buildAtlasLinkCatalogFromSearchRows,
   buildAtlasLinkResolver,
   type AtlasLinkCatalog,
+  type AtlasLinkCatalogOverlay,
 } from "../lib/lexicon/word-atlas-article-model";
 
 export interface WordAtlasClientShellProps {
@@ -39,6 +41,8 @@ export interface WordAtlasClientShellProps {
   assetBaseUrl?: string;
   /** Site base URL (`import.meta.env.BASE_URL`). */
   baseUrl?: string;
+  /** Build-time discovery exclusions and gerund-parent map for raw runtime shards. */
+  linkCatalogOverlay?: AtlasLinkCatalogOverlay;
   /** Override pathname (tests). */
   pathname?: string;
   /** Inject fetch for hermetic tests. */
@@ -228,6 +232,7 @@ function ShellSkeleton() {
 export default function WordAtlasClientShell({
   assetBaseUrl,
   baseUrl = "/",
+  linkCatalogOverlay,
   pathname,
   fetchImpl,
 }: WordAtlasClientShellProps) {
@@ -279,7 +284,10 @@ export default function WordAtlasClientShell({
       if (next.status === "ready") {
         linkCatalog = await source
           .getLinkCatalogRows({ expectedVersion: next.manifestVersion })
-          .then(({ articles, aliases }) => buildAtlasLinkCatalogFromSearchRows(articles, aliases))
+          .then(({ articles, aliases }) => {
+            const projected = applyAtlasLinkCatalogOverlay(articles, aliases, linkCatalogOverlay);
+            return buildAtlasLinkCatalogFromSearchRows(projected.articles, projected.aliases);
+          })
           .catch(() => null);
         if (cancelled) return;
         const enrichment = next.record.entry.enrichment as
@@ -319,7 +327,7 @@ export default function WordAtlasClientShell({
     return () => {
       cancelled = true;
     };
-  }, [slug, atlasBase, fetchImpl, retryToken, resolvedBase]);
+  }, [slug, atlasBase, fetchImpl, retryToken, resolvedBase, linkCatalogOverlay]);
 
   useEffect(() => {
     if (!state || state.status === "loading") return;
