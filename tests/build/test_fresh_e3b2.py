@@ -201,7 +201,9 @@ def test_manifest_names_every_file_a_reviewer_receives(tmp_path, monkeypatch):
         assert lock.check(state_path)  # the sidecar
         document = yaml.safe_load(state_path.read_bytes())
         assert document["learner_state"] == state.to_dict()
-        assert document["immersion"] == compute_immersion_payload("a1", 1, n, cumulative_core_count=12).to_dict()
+        assert document["immersion"] == compute_immersion_payload(
+            "a1", 1, n, cumulative_core_count=12, lesson_kind="recap" if n == 3 else "teach"
+        ).to_dict()
         assert set(document["immersion"]["permitted_languages"]) >= {"narration", "activity_instruction", "gloss"}
         assert state_path.read_bytes() == lock.yaml_bytes(document)
         assert doc["learner_state"] == {"sha256": manifest.learner_state_sha256(state), "source": "planned_state"}

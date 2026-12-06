@@ -66,7 +66,9 @@ def test_boundaries_renumber_and_split_invariance(count, key, share):
     original = load_arc("a1")[0]
     positions = [replace(original, position=n, band_key=None) for n in (1, 40, 2)]
     for position, lesson in [(1, 1), (40, 1), (2, 8)]:
-        payload = compute_immersion_payload("a1", position, lesson, count, arc_loader=lambda _: positions)
+        payload = compute_immersion_payload(
+            "a1", position, lesson, count, lesson_kind="teach", arc_loader=lambda _: positions
+        )
         assert payload.band_key == key and payload.advisory_uk_share == share
         assert payload.structural_targets == {}
         assert payload.not_checked == ["lesson_structural_minimums_not_calibrated"]
@@ -84,16 +86,24 @@ def test_explicit_orientation_vs_normal_zero():
     original = positions[0]
 
     declared = replace(original, position=17, band_key="a1-orientation")
-    payload = compute_immersion_payload("a1", 17, 1, 0, arc_loader=lambda _: [declared])
+    payload = compute_immersion_payload("a1", 17, 1, 0, lesson_kind="about", arc_loader=lambda _: [declared])
     assert payload.band_key == "a1-orientation" and payload.to_dict()["advisory_uk_share"] is None
     assert payload.permitted_languages["narration"] == ("en",)
     assert payload.structural_targets == {}
-    band = compute_lesson_immersion_band("a1", 17, 1, 0, arc_loader=lambda _: [declared])
+    band = compute_lesson_immersion_band("a1", 17, 1, 0, lesson_kind="about", arc_loader=lambda _: [declared])
     assert band.to_dict()["advisory_uk_share"] is None and "No advisory share" in band.render_text()
     ordinary = replace(original, position=1, band_key=None)
-    assert compute_immersion_payload("a1", 1, 1, 0, arc_loader=lambda _: [declared, ordinary]).band_key == "a1-m01-03"
+    assert (
+        compute_immersion_payload(
+            "a1", 1, 1, 0, lesson_kind="about", arc_loader=lambda _: [declared, ordinary]
+        ).band_key
+        == "a1-m01-03"
+    )
     # Cumulative prior vocabulary is not a declaration of new words; the plan gate checks additions.
-    assert compute_immersion_payload("a1", 17, 1, 1, arc_loader=lambda _: [declared]).advisory_uk_share is None
+    assert (
+        compute_immersion_payload("a1", 17, 1, 1, lesson_kind="about", arc_loader=lambda _: [declared]).advisory_uk_share
+        is None
+    )
     for pos in [-5, 0, 1, 17, 10001]:
         assert config.compute_immersion_band("a1", pos)["key"] != "a1-orientation"
 
@@ -218,6 +228,7 @@ def test_early_definition_and_later_scoping():
 
 def test_orientation_introductions_rejected():
     gates, _ = gate_world(embedded=True, orientation=True)
+    gates.plan["lessons"][0]["kind"] = "about"
     gates.check_practical_recaps()
     assert codes.ORIENTATION_CORE_WORDS in gates.report.codes()
     # R3-UK-1: an all-about module at a1-orientation without a closing practical recap fails.
@@ -229,6 +240,51 @@ def test_orientation_introductions_rejected():
     lesson["steps"] = [{"id": "s1", "kind": "teach", "introduces": {"letters": [], "vocabulary": [], "grammar": []}}]
     about_gates.check_practical_recaps()
     assert codes.A1_RECAP_MIGRATION_REQUIRED in about_gates.report.codes()
+
+
+def test_orientation_per_lesson_band_and_core_words_defect_class():
+    """Defect class: whole-position orientation gating blocking non-about A1 lessons from normal band selection and core words (C-9741, D3)."""
+    orientation_pos = load_arc("a1")[0]
+    assert orientation_pos.band_key == "a1-orientation"
+
+    # Non-about lesson at the orientation position gets the normal cumulative-core band and may introduce core words.
+    teach_payload = compute_immersion_payload(
+        "a1", orientation_pos.position, 2, 0, lesson_kind="teach", arc_loader=lambda _: [orientation_pos]
+    )
+    assert teach_payload.band_key == "a1-m01-03"
+    assert teach_payload.advisory_uk_share == (0, 15)
+    assert teach_payload.source == "ulp_vocab"
+
+    teach_gates, _ = gate_world(embedded=True, orientation=True)
+    assert teach_gates.plan["lessons"][0]["kind"] == "teach"
+    assert teach_gates.plan["lessons"][0]["inventory"]["vocabulary"]["core"]
+    teach_gates.check_practical_recaps()
+    assert codes.ORIENTATION_CORE_WORDS not in teach_gates.report.codes()
+    assert teach_gates.report.failures == []
+
+    # An about lesson at the orientation position keeps a1-orientation and still cannot introduce core words.
+    about_payload = compute_immersion_payload(
+        "a1", orientation_pos.position, 1, 0, lesson_kind="about", arc_loader=lambda _: [orientation_pos]
+    )
+    assert about_payload.band_key == "a1-orientation"
+    assert about_payload.advisory_uk_share is None
+    assert about_payload.source == "arc_table"
+
+    about_gates, _ = gate_world(embedded=True, orientation=True)
+    about_gates.plan["lessons"][0]["kind"] = "about"
+    about_gates.check_practical_recaps()
+    assert codes.ORIENTATION_CORE_WORDS in about_gates.report.codes()
+
+    # Missing or invalid lesson_kind (including non-string values) fails closed with a named error.
+    with pytest.raises(ImmersionError) as missing_exc:
+        compute_lesson_immersion_band("a1", orientation_pos.position, 1, 0, arc_loader=lambda _: [orientation_pos])
+    assert missing_exc.value.code == "lesson_kind_missing"
+    for bad_kind in ("unknown", 123):
+        with pytest.raises(ImmersionError) as invalid_exc:
+            compute_lesson_immersion_band(
+                "a1", orientation_pos.position, 1, 0, lesson_kind=bad_kind, arc_loader=lambda _: [orientation_pos]
+            )
+        assert invalid_exc.value.code == "lesson_kind_invalid"
 
 
 def assembly_world():
@@ -372,6 +428,7 @@ def produced_recap_codes() -> set[str]:
         g.check_practical_recaps()
         produced |= g.report.codes()
     g, _ = gate_world(embedded=True, orientation=True)
+    g.plan["lessons"][0]["kind"] = "about"
     g.check_practical_recaps()
     return produced | g.report.codes()
 

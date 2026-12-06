@@ -30,6 +30,8 @@ ULP_IMMERSION_DERIVATION_DISABLED = ULP_DERIVATION_DISABLED
 CUMULATIVE_CORE_COUNT_MISSING = "cumulative_core_count_missing"
 CUMULATIVE_CORE_COUNT_INVALID = "cumulative_core_count_invalid"
 CUMULATIVE_COUNT_MISSING = CUMULATIVE_CORE_COUNT_MISSING
+LESSON_KIND_MISSING = "lesson_kind_missing"
+LESSON_KIND_INVALID = "lesson_kind_invalid"
 
 # --- Failures: Part 2 inventory gate (registered for Part 2 SSOT) ------------
 LEMMA_OUTSIDE_STATE = "lemma_outside_state"
@@ -76,6 +78,8 @@ DESCRIPTIONS: dict[str, str] = {
     ULP_DERIVATION_DISABLED: "failure: USE_ULP_IMMERSION_DERIVATION is disabled for A1 immersion calculation",
     CUMULATIVE_CORE_COUNT_MISSING: "failure: cumulative_core_count is required for A1 immersion band computation",
     CUMULATIVE_CORE_COUNT_INVALID: "failure: A1 core count must be a nonnegative integer",
+    LESSON_KIND_MISSING: "failure: lesson_kind is required for A1 immersion band computation",
+    LESSON_KIND_INVALID: "failure: lesson_kind must be one of about, checkpoint, practice, recap, teach",
     LEMMA_OUTSIDE_STATE: "failure: token resolves to a lemma outside allowed learner state",
     CORE_NOT_INTRODUCED: "failure: core vocabulary item declared in plan is not introduced in lesson",
     RECYCLED_NOT_USED: "failure: recycled vocabulary item declared in plan is not used in lesson",
@@ -119,6 +123,8 @@ FAILURE_CODES = frozenset(
         ULP_DERIVATION_DISABLED,
         CUMULATIVE_CORE_COUNT_MISSING,
         CUMULATIVE_CORE_COUNT_INVALID,
+        LESSON_KIND_MISSING,
+        LESSON_KIND_INVALID,
         LEMMA_OUTSIDE_STATE,
         CORE_NOT_INTRODUCED,
         RECYCLED_NOT_USED,

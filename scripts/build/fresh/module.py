@@ -207,7 +207,7 @@ def build_module(
                 cited_records=_load_cited_records(entry, pack, words),
                 learner_state=learner,
                 **state_sources,
-                immersion=lesson_immersion_payload(level, position, n, learner),
+                immersion=lesson_immersion_payload(level, position, n, learner, lesson_kind=entry.get("kind")),
                 level=level,
                 slug=slug,
                 lesson_n=n,
