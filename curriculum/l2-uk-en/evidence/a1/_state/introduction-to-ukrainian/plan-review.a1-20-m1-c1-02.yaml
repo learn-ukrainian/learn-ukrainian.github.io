@@ -1,0 +1,230 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-20-c1-m1"
+  attempt_id: "a1-20-m1-c1-02"
+  manifest_sha256: "e93a0254216b6cc1b88b02b845c12cc272127b0270ecd92f1d8b935a1c59a6f1"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "cf72b1766123b8e5edfc0860ac8813d1cdb29c249e1dc466dfd5376cf975305b"
+checks:
+  # L2 s4 asks learners to say four Ukrainian turns and check each against
+  # its recording. The relationship, time of day and courtesy cues drive real
+  # choices. R-30 selects the normal A1 recap for this teach lesson.
+  # Register and courtesy anchors: search_text, 11-klas-ukrajinska-mova-avramenko-2019_s0285
+  # rr-5cdec58cfc258a9b4873 and 4-klas-ukrayinska-mova-zaharijchuk-2021-1_s0007 rr-3fff0b2f7cdfc318831b.
+  closing_shape: clean
+  title_describes_job: [F-05]
+  # Neither title nor subtitle states an inventory quantity.
+  title_quantities: clean
+  # VESUM forms: verify_words rr-f8d168e902db3e7ddbfa and rr-63c9350c129f72ccb233.
+  # Sense and markers: inspect_words rr-ed209ce37868431517d9 and rr-6b93180185b22a34ceff.
+  # The full manuscript title is attested in search_text, Karaman s0048 rr-990122d45c9feab0971b.
+  # Both vocatives have Pravopys §143 support via query_pravopys rr-6eb70693c3cd3c7d5d25.
+  # check_russian_shadow flagged the three multiword formulas in rr-27ab7748028668d5b43a,
+  # rr-3c7010e89af645ca46cc and rr-a11a2fa980bb5f935c91. The corresponding search_heritage
+  # receipts are rr-4756c0eec59e3ed385ef, rr-f6c5931d62ff92395228 and rr-c78f87e9af27e1355575.
+  # The corresponding search_style_guide receipts are rr-01ab5c48f3be0cbf1999,
+  # rr-3dd9b0591e33e10f400f and rr-c221f87ca2c8cf292b24. The full-text checks are
+  # rr-80295420c49499cb7063, rr-5cc6163048dd99e83bc1 and rr-fbaeb03f5e4766bc2662.
+  # Modern textbook usage is attested in Avramenko s0104 rr-70dc1fed9ec73aa29930
+  # and Zakhariichuk s0007 rr-3fff0b2f7cdfc318831b.
+  quoted_forms: clean
+  # L1 uses overview exemplars. L2 models whole oral formulas before recognition
+  # and spoken use. The scheduling evidence gap is F-07.
+  # search_text, 7-klas-ukrmova-avramenko-2024_s0010 rr-7de69ecfd8577a091a51.
+  sequencing: clean
+  # The written witnesses, restrictions and sound examples serve L1's orientation
+  # job. L2 groups the recorded forms by use before recognition and spoken
+  # application. Neither job needs another lesson or more items.
+  sizing: clean
+  # query_cefr_level, PULS A1 rows 1541, 4799, 5508, 2773, 771 and 4688.
+  # rr-39000ac0097aa7d02c3e, rr-5861daf311c9e3cf7666, rr-d635e1171e0bd689fa67,
+  # rr-cf149361b1ed98cbbf64, rr-94d5ca4e74d8abbfe84c and rr-b72ffda5cd1459a5c40a.
+  # Formula misses such as rr-36eeed278f45c554ab71 leave PULS coverage open.
+  # GRAC cache misses such as rr-a077a0b2334f00b0e61f leave frequency unverified.
+  # Early use has a pedagogical witness in catalogue IDs 206 and 317,
+  # search_resources rr-7609b8915fa96396f8df. L2 reuses its initial formulas in spoken choices.
+  inventory: clean
+  # The workbook rotates Quiz, Observe, Quiz in its only instructional lesson.
+  # The quizzes progress from recognizing meaning to identifying syllable count
+  # and stress, with an unscored comparison between them. The playback gap is F-06.
+  activities: [F-06]
+  evidence_fit: [F-01, F-02, F-03, F-04, F-09]
+  # The pinned position has no assigned Standard lines. F-07 concerns the
+  # ULP precedent for the early syllable instruction and scored practice.
+  standard_and_ulp: [F-07]
+  # L1 is historical and descriptive. The optional sound preview is unscored.
+  # The alphabet distinction is supported by T-005, search_text,
+  # 5-klas-ukrmova-zabolotnyi-2023_s0062 rr-90f506df537d6dcdf53d.
+  about_lesson_no_activities: clean
+  # The scored stems, distractor records and recap responses draw from L2 s1 and s2.
+  # F-06 covers the scope of the unscored comparison.
+  # verify_stress, ULIF for привіт, ранок, вечір and добре, rr-3284cea5b18770f9c638,
+  # rr-5db3e580b15668642d74, rr-7d181b04b9fb30ec061e and rr-7525c04cb15cd77c6794.
+  activities_taught_only: clean
+  # Quizzes ask learners to interpret or analyse Ukrainian audio. The recap
+  # asks for Ukrainian speech. The observation support issue is F-06.
+  # search_text, 5-klas-ukrmova-zabolotnyi-2023_s0069 rr-5c49dff098ac9341df92.
+  activities_practise_language: clean
+  # The Ukrainian forms lead and English glosses and social cues support them.
+  # ULP catalogue IDs 206 and 317 model the early register contrast.
+  # search_resources rr-7609b8915fa96396f8df.
+  ulp_style_benchmark: clean
+  no_filler_prose: [F-08]
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - { lesson: 1, step: s3, field: teach, quote: "Peter I's 1720 decree banning Ukrainian book printing" }
+    dimension: fact
+    severity: MAJOR
+    claim: >-
+      The phrase "Ukrainian book printing" leaves unclear what the decree
+      forbade and what remained printable. The cached Ukrainian chronology
+      (query_wikipedia_cached, Хронологія_утисків_української_мови,
+      1720 entry) distinguishes a ban on Ukrainian-language printing from
+      permitted reprints of older editions under enforced conformity.
+      Specify the language scope so learners can see what the restriction
+      applied to.
+    expected: "Дозволявся лише передрук давніх видань"
+    evidence: { receipt: "rr-b1d0420d17e2244cbef3" }
+  - id: F-02
+    status: active
+    locations:
+      - { lesson: 1, step: s3, field: teach, quote: "except historical works, which had to preserve their original spelling" }
+    dimension: evidence_use
+    severity: MAJOR
+    claim: >-
+      The parenthetical presents historical works as the sole exception to
+      the Ems printing restrictions. T-017 (search_text,
+      9-klas-istorija-ukrajini-gisem-2017_s0193) mentions historical monuments.
+      The cached Ukrainian Wikipedia summary (query_wikipedia_cached,
+      Емський_указ, opening extract) also reports a conditional exception for
+      fiction. The latter is a secondary witness. Settle the exception against
+      an authoritative text or teach the restrictions without an exhaustive
+      list of exceptions.
+    expected: "історичні літературні пам'ятки та художні твори"
+    source_conflict:
+      a: { receipt: "rr-278849db035e2cbb0079" }
+      b: { receipt: "rr-bde228266fcdb16bccbe" }
+  - id: F-03
+    status: active
+    locations:
+      - { lesson: 1, step: s3, field: teach, quote: "with a clear structure resembling the hromady" }
+    dimension: fact
+    severity: BLOCKER
+    claim: >-
+      T-018 (search_text, 9-klas-istorija-ukrajini-gisem-2017_s0237) compares
+      Prosvita's activities to those of the hromady and gives its legal status
+      and formal structure as differences. The plan attaches the resemblance
+      to the structure, reversing the comparison. Attach it to the work the
+      groups did.
+    expected: "характером своєї діяльності нагадувала"
+    evidence: { receipt: "rr-2a0785e11f12a0f3fe5c" }
+  - id: F-04
+    status: active
+    locations:
+      - { lesson: 1, step: s1, field: teach, quote: "up to the 13th century, «Русь» and «Руська земля» denoted the Middle Dnipro lands centered on Kyiv" }
+    dimension: evidence_use
+    severity: MAJOR
+    claim: >-
+      The sentence introduces the Kyiv-centred geographic sense as the
+      definition. T-007 (search_text, 7-klas-istoriya-shchupak-2024-full_s0251)
+      immediately distinguishes a wider political usage for the
+      Riurykovych-controlled lands. Specify that the travel example
+      illustrates the narrower sense so the geographic example and the
+      state name fit together.
+    expected: "В іншому сенсі під «Руссю» розуміли всі"
+    evidence: { receipt: "rr-6dbe752bd9e871364c0e" }
+  - id: F-05
+    status: active
+    locations:
+      - { field: overview_en, quote: "the 1556-1561 Peresopnytsia Gospel in проста мова" }
+    dimension: english
+    severity: MAJOR
+    claim: >-
+      The overview puts an unexplained Ukrainian term in the English
+      modifier, leaving an orientation reader without its meaning.
+      T-012 (search_text, 10-klas-ukrmova-karaman-2018_s0048) describes this
+      written language as close to vernacular speech. Give that English
+      description and retain the Ukrainian as a quoted historical term.
+    expected: "Євангелія так званою простою мовою, досить близькою"
+    evidence: { receipt: "rr-990122d45c9feab0971b" }
+  - id: F-06
+    status: active
+    locations:
+      - { lesson: 2, activity: a5, field: focus, quote: "so learners notice the shared sound roots across heard greetings" }
+    dimension: activity
+    severity: MAJOR
+    claim: >-
+      The workbook comparison specifies a display of words, glosses and
+      greetings, with no playback or replay instruction for either half of
+      the pair. A beginner can match the English labels without hearing
+      the relationship. Cue playback of the already taught recordings for
+      the three pairs (V-011 to V-013 with V-003 to V-005) and the unpaired
+      word (V-014). Keep the night observation within the taught set.
+      No prior step covers a general rule about nighttime arrivals (Rule 2).
+      The sound-versus-print distinction is explicit in T-005 (search_text,
+      5-klas-ukrmova-zabolotnyi-2023_s0062).
+    expected: "Звуки ми чуємо й вимовляємо, а букви бачимо й пишемо"
+    evidence: { receipt: "rr-90f506df537d6dcdf53d" }
+  - id: F-07
+    status: active
+    locations:
+      - { lesson: 2, step: s2, field: teach, quote: "each syllable carries one vowel sound" }
+      - { lesson: 2, activity: a6, field: focus, quote: "ask how many syllables are heard" }
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      The recordings model individual words and T-025 explains stress.
+      The pack leaves the early placement of explicit vowel-to-syllable
+      instruction and scored syllable counting unsupported. The early ULP
+      search hits (search_text, ulp-1-00-lesson-notes_l0001_w004 and
+      ulp-1-00-lesson-notes_l0005_w001) support attention to stress.
+      Zabolotnyi supports the syllable rule (search_text,
+      5-klas-ukrmova-zabolotnyi-2023_s0066), while the catalogue search
+      (search_resources, syllable, entry 561) surfaces a later dedicated
+      treatment. The pack owner should verify the R-32 scheduling
+      precedent for the explicit rule and scored count.
+    unsupported_by_source:
+      searches:
+        - { receipt: "rr-9d181cca50ec978fd034", outcome: "hits_but_no_support" }
+        - { receipt: "rr-2c31f1eb2f3ed0511552", outcome: "hits_but_no_support" }
+        - { receipt: "rr-6541fc4d5ac474630a6f", outcome: "hits_but_no_support" }
+        - { receipt: "rr-b9254d1fcb25fb705e0b", outcome: "hits_but_no_support" }
+  - id: F-08
+    status: active
+    locations:
+      - { lesson: 1, field: rationale, quote: "Lesson 1 presents historical, cultural, and structural facts about Ukrainian from the locked corpus pack" }
+      - { lesson: 2, activity: a3, field: focus, quote: "Inline Quiz format demonstration" }
+    dimension: no_filler_prose
+    severity: MAJOR
+    claim: >-
+      The rationale repeats the lesson's source metadata and the activity
+      label repeats its type and placement before the actionable text.
+      Rule 6 calls for concrete content or instructions. Keep the
+      pedagogical reason for the English scaffolding, and lead the
+      activity focus with the listening action. T-024 (search_text,
+      8-klas-ukrmova-avramenko-2025_s0104) offers a concrete model by
+      tying the formulas directly to dialogue functions.
+    evidence: { receipt: "rr-70dc1fed9ec73aa29930" }
+  - id: F-09
+    status: active
+    locations:
+      - { lesson: 1, step: s2, field: teach, quote: "and major literature including Nestor the Chronicler's Povist mynulykh lit, Metropolitan Ilarion's Slovo pro zakon i blahodat" }
+    dimension: evidence_use
+    severity: MAJOR
+    claim: >-
+      The plan assigns the named literary works to Old East Slavic.
+      T-011 (search_text, uni-ukrmova-prof-haluzynska-2006_s0008) groups
+      them by period, and its period row explicitly names two languages.
+      Present the titles as examples of writing from Kyivan Rus'.
+      A claim about the language of an individual work needs a source
+      that identifies it.
+    expected: "старослов'янська (церковнослов'янська) мови"
+    evidence: { receipt: "rr-a38eced8fae4c273f563" }

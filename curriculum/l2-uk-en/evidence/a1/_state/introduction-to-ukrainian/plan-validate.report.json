@@ -77,12 +77,12 @@
   "inputs": {
     "curriculum/l2-uk-en/evidence/a1/_words.yaml": "2cd918ed54d879cfeaeded39f3cb367e827ce159393a182c4266eb30685d2bcb",
     "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "dcf134752cd941df791559fc640021a10fa44fa64b0adcfe2e695be0d161c0cf",
-    "curriculum/l2-uk-en/evidence/a1/introduction-to-ukrainian.yaml": "aec3d678408bbd21d7254f7c4730b8e56a483df784b4acc6753d5e1d33bb9088",
-    "curriculum/l2-uk-en/evidence/a1/introduction-to-ukrainian.yaml.lock": "9f7ecb9e80a3130d8df98a273af4a3eb733b0edf7e6a181c5510c41f6cd39e0a",
+    "curriculum/l2-uk-en/evidence/a1/introduction-to-ukrainian.yaml": "1a38fb444053e9a2b66df6768e65352d4d8e89d57ee57aa37d8d560226bd4b7b",
+    "curriculum/l2-uk-en/evidence/a1/introduction-to-ukrainian.yaml.lock": "6a89c9811c2da1a3de8b5855b21ec158c716360b5daace18559ff5d57d93efca",
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "8d90727122e2446379c9287907078e02a8281a4751e85a746da69d35aebfade1",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/introduction-to-ukrainian.yaml": "e8a5290afa5b8562837b318aef9bf855e9935ac5bed21787ed2e4a3c70fbe06b",
-    "curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml": "4fda88125e4a1486579f825d2745a8ef49cef30d22ffa98cd3a44a3cbe13dd74",
+    "curriculum/l2-uk-en/lesson-plans/a1/introduction-to-ukrainian.yaml": "8efb70d8813e825c923e5fcef8d18b577e42f7f37320f4f06a0cfd1b66bf86f0",
     "docs/epics/fresh-build-a1-arc.md": "6a228971fde445f8844d8121f57f287d41abcc8ae4094e7e3e22cf62c7e30335",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "76b37333253ba1519ff19a6384b1ae4c065292bf64066b463cbe0ace45d06222",
@@ -117,13 +117,13 @@
     {
       "code": "pending_promotion",
       "lesson": null,
-      "message": "evidence_ref.sha256 is 305c5b9b4b123868860335af52183840b696a0e9358aa6775f2edba89546dd14 and the provisional pack's sha256 is aec3d678408bbd21d7254f7c4730b8e56a483df784b4acc6753d5e1d33bb9088; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
+      "message": "evidence_ref.sha256 is 305c5b9b4b123868860335af52183840b696a0e9358aa6775f2edba89546dd14 and the provisional pack's sha256 is 1a38fb444053e9a2b66df6768e65352d4d8e89d57ee57aa37d8d560226bd4b7b; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
       "step": null
     },
     {
       "code": "token_unresolved",
       "lesson": 1,
-      "message": "step s1 teach text quotes 'русь-україна', 'русь', 'руська', 'земля', 'давньоруська', 'гребля', 'стріха', 'лагодити', 'ліпший', 'туга', 'повінь', 'брав', 'ходив', 'графіті', 'написи', 'малюнки', which resolve to no record of the level word store; a syllable or a sound is not a word, so a person confirms these (gate M3)",
+      "message": "step s1 teach text quotes 'русь', 'руська', 'земля', 'русь-україна', 'давньоруська', 'гребля', 'стріха', 'лагодити', 'ліпший', 'туга', 'повінь', 'брав', 'ходив', 'графіті', 'написи', 'малюнки', which resolve to no record of the level word store; a syllable or a sound is not a word, so a person confirms these (gate M3)",
       "step": "s1"
     },
     {
@@ -349,6 +349,18 @@
       "lesson": 2,
       "message": "step s2 teach text quotes 'доброго', which resolves to W-075 — no record of lesson 2's allowed set (gate M3)",
       "step": "s2"
+    },
+    {
+      "code": "token_not_allowed",
+      "lesson": 2,
+      "message": "activity a5 focus quotes 'доброго', which resolves to W-075 — no record of lesson 2's allowed set (gate M3)",
+      "step": null
+    },
+    {
+      "code": "token_not_allowed",
+      "lesson": 2,
+      "message": "activity a5 focus quotes 'добрий', which resolves to W-075 — no record of lesson 2's allowed set (gate M3)",
+      "step": null
     },
     {
       "code": "recap_task_quoted_ukrainian",

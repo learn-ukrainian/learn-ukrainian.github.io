@@ -1,5 +1,5 @@
 built_with:
-  mcp_commit: b62a53cab37b76b03699aa78783116ac96ce0f8b
+  mcp_commit: c8fb22a9553e623ca8da975fb001bd8cbb257ad7
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
   sources_db: f19b35c0d68f7aaf0a1cafdcc3a3b11bc6ff3bb18e10e35720a04dee9feecd13
@@ -144,9 +144,10 @@ texts:
     page: 234
     row_sha256: 720342964f4bc00a967c447d0de48258f5f1940b21cd4cd9ecbed0d0e9faea3b
     section_id: 49588
-  supports: Until the 13th century, Rus' (Русь / Руська земля) denoted the Middle Dnipro lands centered on Kyiv (Kyivshchyna,
-    Chernihivshchyna, Pereiaslavshchyna); historians also use Rus'-Ukraine (Русь-Україна). Thus руська in давньоруська мова
-    (Old East Slavic) refers to Kyivan Rus', never modern Russia.
+  supports: While Rus' could denote all Riurykovych-ruled lands in a wider political sense, in its narrower geographic sense
+    up to the 13th century, Rus' (Русь / Руська земля) denoted the Middle Dnipro lands centered on Kyiv (Kyivshchyna, Chernihivshchyna,
+    Pereiaslavshchyna); historians also use Rus'-Ukraine (Русь-Україна). Thus руська in давньоруська мова (Old East Slavic)
+    refers to Kyivan Rus', never modern Russia.
 - id: T-008
   quote: 'Унаслідок міграційної взаємодії людності дулібського та інших
 
@@ -177,10 +178,9 @@ texts:
     page: 17
     row_sha256: 6e5490f76368abcdf0e30f08c4165a5285512a568efa2fa1301ddbd8bc48fb38
     section_id: 50049
-  supports: The ethnos that created Rus'-Ukraine at the start of the 9th century used a language whose exact spoken structure
-    remains debated by scholars (single spoken language, regional dialects, and Church Slavonic written layer); according
-    to linguist Ahatanhel Krymskyi, the 1073 Izbornyk Sviatoslava already shows distinct Ukrainian phonetic, grammatical,
-    and lexical traits.
+  supports: In medieval Rus'-Ukraine, scholars continue to debate whether there was a single spoken language, regional dialects,
+    and a Church Slavonic written layer; according to linguist Ahatanhel Krymskyi, the 1073 Izbornyk Sviatoslava already shows
+    distinct 11th-century Ukrainian phonetic, grammatical, and lexical traits.
 - id: T-009
   quote: 'Це насамперед
 
@@ -489,8 +489,8 @@ texts:
     page: 184
     row_sha256: 97a1f63acc6e3fa66994c6e91633178810eed679d89a86d9d98ca8645d6e7eec
     section_id: 49304
-  supports: In Lviv (December 1868), the Prosvita society opened with Austrian government permission as a legal scholarly
-    and educational organisation with a clear structure, resembling the hromady.
+  supports: In Lviv (December 1868), the Prosvita society opened with Austrian government permission as a scholarly and educational
+    organisation that resembled the hromady in its work while, unlike them, operating legally with a clear structure.
 - id: T-019
   quote: 'Державною мовою в Україні є українська
 

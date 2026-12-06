@@ -56,7 +56,7 @@ texts:
   span:
     first_words: Назва Русь, чи
     last_words: назву Русь-Україна.
-  supports: Until the 13th century, Rus' (Русь / Руська земля) denoted the Middle Dnipro lands centered on Kyiv (Kyivshchyna, Chernihivshchyna, Pereiaslavshchyna); historians also use Rus'-Ukraine (Русь-Україна). Thus руська in давньоруська мова (Old East Slavic) refers to Kyivan Rus', never modern Russia.
+  supports: While Rus' could denote all Riurykovych-ruled lands in a wider political sense, in its narrower geographic sense up to the 13th century, Rus' (Русь / Руська земля) denoted the Middle Dnipro lands centered on Kyiv (Kyivshchyna, Chernihivshchyna, Pereiaslavshchyna); historians also use Rus'-Ukraine (Русь-Україна). Thus руська in давньоруська мова (Old East Slavic) refers to Kyivan Rus', never modern Russia.
 - id: T-008
   source:
     table: textbooks
@@ -64,7 +64,7 @@ texts:
   span:
     first_words: Унаслідок міграційної взаємодії
     last_words: риси української мови.
-  supports: The ethnos that created Rus'-Ukraine at the start of the 9th century used a language whose exact spoken structure remains debated by scholars (single spoken language, regional dialects, and Church Slavonic written layer); according to linguist Ahatanhel Krymskyi, the 1073 Izbornyk Sviatoslava already shows distinct Ukrainian phonetic, grammatical, and lexical traits.
+  supports: In medieval Rus'-Ukraine, scholars continue to debate whether there was a single spoken language, regional dialects, and a Church Slavonic written layer; according to linguist Ahatanhel Krymskyi, the 1073 Izbornyk Sviatoslava already shows distinct 11th-century Ukrainian phonetic, grammatical, and lexical traits.
 - id: T-009
   source:
     table: textbooks
@@ -144,7 +144,7 @@ texts:
   span:
     first_words: 2 вересня 1868 р.
     last_words: мала чітку структуру.
-  supports: In Lviv (December 1868), the Prosvita society opened with Austrian government permission as a legal scholarly and educational organisation with a clear structure, resembling the hromady.
+  supports: In Lviv (December 1868), the Prosvita society opened with Austrian government permission as a scholarly and educational organisation that resembled the hromady in its work while, unlike them, operating legally with a clear structure.
 - id: T-019
   source:
     table: textbooks
