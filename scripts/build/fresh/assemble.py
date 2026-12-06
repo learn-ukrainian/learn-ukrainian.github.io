@@ -2060,12 +2060,16 @@ def vocabulary_pos(w_rec: dict[str, Any]) -> str:
     VESUM files pronouns under a noun or adjective head with a ``pron`` tag
     (``noun:anim:s:v_naz:pron:pers:1``), and the word store keeps that head as
     ``pos``. Ukrainian grammar counts займенник as its own part of speech, so a
-    record whose every form carries ``pron`` is labelled a pronoun.
+    noun- or adjective-headed record whose every form carries ``pron`` is
+    labelled a pronoun (the same rule as ``scripts/curriculum/evidence/tags.py``).
+    ``pron`` on an adverb (``adv:pron:int:rel``, як) or numeral (скільки) marks
+    a pronominal adverb or numeral, which keeps its own part of speech.
     """
+    pos = str(w_rec.get("pos", ""))
     tags = [str(f.get("tags") or "") for f in w_rec.get("forms") or [] if isinstance(f, dict)]
-    if tags and all("pron" in tag.split(":") for tag in tags):
+    if pos in {"noun", "adj"} and tags and all("pron" in tag.split(":") for tag in tags):
         return "pronoun"
-    return str(w_rec.get("pos", ""))
+    return pos
 
 
 def build_slovnyk_entries(
