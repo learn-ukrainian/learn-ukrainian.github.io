@@ -87,6 +87,7 @@ from scripts.build.fresh.record_choices import (
     OPTIONAL_CHOICE_ACTIVITIES,
     ChoiceError,
     ChoiceRecords,
+    is_ukrainian_text,
     resolve_draft_choice,
     source_kind,
 )
@@ -683,19 +684,6 @@ def _host_eligible(host: Any, draft: dict[str, Any], lesson: dict[str, Any], act
     return False
 
 
-def _teach_content_visible(draft: dict, activity_id: str, host: str, fact: str) -> bool:
-    for step in draft.get("steps") or []:
-        for block in step.get("blocks") or []:
-            if block.get("kind") == "activity" and block.get("ref") == activity_id:
-                return False
-            if (
-                step["id"] == host and block.get("kind") in {"prose", "tip"}
-                and fact in (block.get("text") or "")
-            ):
-                return True
-    return False
-
-
 def check_7_a1_choices(
     draft: dict[str, Any],
     lesson: dict[str, Any],
@@ -794,6 +782,13 @@ def check_7_a1_choices(
             declaration = declarations[index] if declarations is not None else {}
             source = item.get("options_from")
             planned_source = declaration.get("options_from")
+            if (
+                kind == "teach-content"
+                or source == "teach-options"
+                or declaration.get("kind") == "teach-content"
+                or planned_source == "teach-options"
+            ):
+                return bad("teach_content_withdrawn", aid, index)
             if source is not None or (
                 planned_source is not None and source_kind(typ, planned_source) == declaration["kind"]
             ):
@@ -807,8 +802,6 @@ def check_7_a1_choices(
                     return bad(str(binding_error), aid, index)
                 if choice.host and choice.host["kind"] == "video" and not _host_eligible(choice.host, draft, lesson, aid):
                     return bad("listening_host_ineligible", aid, index)
-                if choice.fact and choice.host and not _teach_content_visible(draft, aid, choice.host["ref"], choice.fact):
-                    return bad("teach_content_not_visible", aid, index)
                 continue
             if declaration and (
                 kind != declaration["kind"]
@@ -826,11 +819,27 @@ def check_7_a1_choices(
             if kind is None:
                 continue
             options = [True, False] if rule == "boolean" else item.get(rule)
-            if kind == "comprehension" and (
-                (item.get("host") or {}).get("kind") not in {"dialogue", "quote"}
-                or not _host_eligible(item.get("host"), draft, lesson, aid)
-            ):
-                return bad("comprehension_host_ineligible", aid, index)
+            if kind == "comprehension":
+                host = item.get("host") or {}
+                if host.get("kind") == "teach":
+                    return bad("comprehension_host_not_ukrainian", aid, index)
+                if host.get("kind") not in {"dialogue", "quote"} or not _host_eligible(host, draft, lesson, aid):
+                    return bad("comprehension_host_ineligible", aid, index)
+                if host.get("kind") == "quote":
+                    text_rec = next(
+                        (t for t in (pack or {}).get("texts") or [] if t.get("id") == host.get("ref")), None
+                    )
+                    if text_rec is None or not is_ukrainian_text(text_rec.get("quote")):
+                        return bad("comprehension_host_not_ukrainian", aid, index)
+                elif host.get("kind") == "dialogue":
+                    dialogue_block = draft.get("dialogue")
+                    if not isinstance(dialogue_block, dict) or not isinstance(dialogue_block.get("lines"), list):
+                        return bad("comprehension_host_not_ukrainian", aid, index)
+                    dialogue_text = " ".join(
+                        line.get("text", "") for line in dialogue_block["lines"] if isinstance(line, dict)
+                    )
+                    if not is_ukrainian_text(dialogue_text):
+                        return bad("comprehension_host_not_ukrainian", aid, index)
             if kind == "listening":
                 if typ != "quiz":
                     return bad("listening_type_invalid", aid, index)

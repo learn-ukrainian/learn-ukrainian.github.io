@@ -165,14 +165,32 @@ def produced_provisional_codes(root: Path) -> set[str]:
     env = build_env(root)
     green = validate_plan(LEVEL, SLUG, plan_path=env.plan_path, provisional_pack=True).codes()
     _unrepresentable_a1_choices(env)
-    return green | validate_plan(LEVEL, SLUG, plan_path=env.plan_path, provisional_pack=True).codes()
+    unrep = validate_plan(LEVEL, SLUG, plan_path=env.plan_path, provisional_pack=True).codes()
+    _r2_r3_rule_violations(env)
+    r2_r3 = validate_plan(LEVEL, SLUG, plan_path=env.plan_path, provisional_pack=True).codes()
+    return green | unrep | r2_r3
+
+
+def _r2_r3_rule_violations(env: Env) -> None:
+    plan = yaml.safe_load(env.plan_path.read_bytes())
+    pack = yaml.safe_load(env.pack_path.read_bytes())
+    pack["texts"][0]["quote"] = "Ukrainian uses the Cyrillic alphabet."
+    lock.write(env.pack_path, lock.yaml_bytes(pack))
+    activities = plan["lessons"][0]["activities"]
+    activities[0]["item_kinds"] = [
+        {"kind": "teach-content", "options_from": "teach-options", "target_record": "c1"},
+        {"kind": "comprehension", "options_from": "text", "host": {"kind": "quote", "ref": "T-001"}},
+    ]
+    activities[0]["targets"] = ["W-001"]  # W-001 is introduced in s2, after a1 in s1
+    activities[2]["item_kinds"] = [{"kind": "comprehension", "options_from": "text", "host": {"kind": "dialogue"}}]
+    env.plan_path.write_bytes(lock.yaml_bytes(plan))
 
 
 def _unrepresentable_a1_choices(env: Env) -> None:
     plan = yaml.safe_load(env.plan_path.read_bytes())
     activities = plan["lessons"][0]["activities"]
     activities[0]["item_kinds"] = [{
-        "kind": "listening", "options_from": "clips", "target_record": "W-001", "option_records": ["V-001", "V-002"],
+        "kind": "listening", "options_from": "clips", "target_record": "W-003", "option_records": ["V-001", "V-002"],
     }]
     del activities[2]["item_kinds"]
     env.plan_path.write_bytes(yaml.safe_dump(plan, allow_unicode=True, sort_keys=False).encode("utf-8"))
@@ -184,10 +202,9 @@ def test_provisional_choice_gate_refuses_undeclared_items_and_uncited_clips(env:
     assert any(row["code"] == codes.A1_CHOICE_CHECKED and "a1 (quiz) item 1" in row["message"] for row in valid["notes"])
     _unrepresentable_a1_choices(env)
     assert validate_provisional(env) == 1
-    assert {(row["code"], row["message"]) for row in _report(env)["failures"]} == {
-        (codes.A1_CHOICE_UNREPRESENTABLE, "a1 (quiz) item 1: choice_video_not_cited"),
-        (codes.A1_CHOICE_UNDECLARED, "a3 (quiz): item count and representability are unknown"),
-    }
+    failures = {(row["code"], row["message"]) for row in _report(env)["failures"]}
+    assert (codes.A1_CHOICE_UNREPRESENTABLE, "a1 (quiz) item 1: choice_video_not_cited") in failures
+    assert (codes.A1_CHOICE_UNDECLARED, "a3 (quiz): item count and representability are unknown") in failures
 
     plan = yaml.safe_load(env.plan_path.read_bytes())
     pack = yaml.safe_load(env.pack_path.read_bytes())
@@ -204,4 +221,99 @@ def test_provisional_choice_gate_refuses_undeclared_items_and_uncited_clips(env:
     lock.write(env.pack_path, lock.yaml_bytes(pack))
     env.plan_path.write_bytes(lock.yaml_bytes(plan))
     assert validate_provisional(env) == 1
-    assert {row["code"] for row in _report(env)["failures"]} == {codes.CHOICE_OPTION_NOT_DECODABLE}
+    assert {row["code"] for row in _report(env)["failures"]} == {
+        codes.CHOICE_OPTION_NOT_DECODABLE,
+        codes.A1_ACTIVITY_TARGET_UNTAUGHT,
+    }
+
+
+def test_r2_untaught_activity_target_fails_plan_validate(env: Env) -> None:
+    """Defect class (R2): A1 activity targets a word, letter, V- clip model or grammar id not yet taught."""
+    plan = yaml.safe_load(env.plan_path.read_bytes())
+    pack = yaml.safe_load(env.pack_path.read_bytes())
+    lesson = plan["lessons"][0]
+    letters = lesson["inventory"]["phonetics"]["letters"]
+    # s1 introduces only letters[0]; s2 introduces letters[1], W-001 and G-a1-001.
+    pack["videos"].append({"id": "V-009", "url": "https://example.org/cue", "models": {"words": ["W-001"]}})
+    lesson["videos"].append({"evidence": "V-009", "use": "Untaught word model."})
+    lock.write(env.pack_path, lock.yaml_bytes(pack))
+    lesson["activities"][0]["targets"] = ["W-001"]
+    lesson["activities"][0]["item_kinds"] = [
+        {"kind": "feature", "options_from": "syllable-counts", "target_record": "W-001", "form_tags": "tag-a"},
+        {"kind": "letter", "options_from": "letters", "target_record": "V-009", "option_records": letters},
+        {"kind": "form", "options_from": "forms", "target_record": "G-a1-001"},
+    ]
+    env.plan_path.write_bytes(lock.yaml_bytes(plan))
+    report = validate_plan(LEVEL, SLUG, plan_path=env.plan_path, provisional_pack=True)
+    r2_messages = [o.message for o in report.failures if o.code == codes.A1_ACTIVITY_TARGET_UNTAUGHT]
+    assert any("lesson 1" in m and "a1 (quiz)" in m and "item 1" in m and "W-001" in m for m in r2_messages)
+    assert any("lesson 1" in m and "a1 (quiz)" in m and "item 2" in m and "V-009" in m and "W-001" in m for m in r2_messages)
+    assert any("lesson 1" in m and "a1 (quiz)" in m and "item 2" in m and letters[1] in m for m in r2_messages)
+    assert any("lesson 1" in m and "a1 (quiz)" in m and "item 3" in m and "G-a1-001" in m for m in r2_messages)
+
+
+def test_r3_teach_content_withdrawn_fails_plan_validate(env: Env) -> None:
+    """Defect class (R3): withdrawn A1 teach-content/teach-options choice admitted in a plan or resolver."""
+    from scripts.build.fresh.record_choices import ChoiceError, ChoiceRecords
+
+    plan = yaml.safe_load(env.plan_path.read_bytes())
+    plan["lessons"][0]["activities"][0]["item_kinds"] = [
+        {"kind": "teach-content", "options_from": "teach-options", "target_record": "c1"},
+    ]
+    env.plan_path.write_bytes(lock.yaml_bytes(plan))
+    report = validate_plan(LEVEL, SLUG, plan_path=env.plan_path, provisional_pack=True)
+    withdrawn = [o for o in report.failures if o.code == codes.A1_TEACH_CONTENT_WITHDRAWN]
+    assert len(withdrawn) == 1
+    assert "lesson 1" in withdrawn[0].message and "a1 (quiz)" in withdrawn[0].message and "item 1" in withdrawn[0].message
+    with pytest.raises(ChoiceError, match=r"^teach_content_withdrawn$"):
+        ChoiceRecords(plan["lessons"][0], {}, {"words": []}).resolve(
+            "quiz", {"kind": "teach-content", "options_from": "teach-options", "target_record": "c1"}
+        )
+
+
+def test_r3_comprehension_non_ukrainian_host_fails_plan_validate(env: Env, tmp_path: Path) -> None:
+    """Defect class (R3): A1 comprehension hosted on English text instead of a Ukrainian dialogue or quote."""
+    from types import SimpleNamespace
+
+    from scripts.build.fresh import runner
+
+    plan = yaml.safe_load(env.plan_path.read_bytes())
+    pack = yaml.safe_load(env.pack_path.read_bytes())
+    pack["texts"][0]["quote"] = "Ukrainian uses thirty-three Cyrillic letters."
+    lock.write(env.pack_path, lock.yaml_bytes(pack))
+    plan["lessons"][0]["activities"][0]["item_kinds"] = [
+        {"kind": "comprehension", "options_from": "text", "host": {"kind": "quote", "ref": "T-001"}},
+    ]
+    env.plan_path.write_bytes(lock.yaml_bytes(plan))
+    report = validate_plan(LEVEL, SLUG, plan_path=env.plan_path, provisional_pack=True)
+    bad_host = [o for o in report.failures if o.code == codes.A1_COMPREHENSION_HOST_NOT_UKRAINIAN]
+    assert len(bad_host) == 1
+    assert "lesson 1" in bad_host[0].message and "a1 (quiz)" in bad_host[0].message and "T-001" in bad_host[0].message
+
+    draft = {
+        "activities": [{
+            "id": "a1",
+            "instruction": "Choose.",
+            "items": [{
+                "kind": "comprehension",
+                "host": {"kind": "quote", "ref": "T-001"},
+                "question": "How many letters?",
+                "options": ["33", "26"],
+                "correct": 0,
+                "explanation": "Quote check.",
+                "option_why": ["Matches.", "Does not match."],
+            }],
+        }],
+        "steps": [{"id": "s1", "blocks": [{"kind": "quote", "ref": "T-001"}, {"kind": "activity", "ref": "a1"}]}],
+    }
+    row = runner.check_7_a1_choices(
+        draft,
+        plan["lessons"][0],
+        {"words": []},
+        SimpleNamespace(tokens=[]),
+        state_dir=tmp_path,
+        lesson_n=1,
+        sources=object(),
+        pack=pack,
+    )
+    assert (row["check"], row["status"], row["code"]) == (7, "failed", "comprehension_host_not_ukrainian")

@@ -93,7 +93,20 @@ The core lesson checks are evaluated and recorded in the checks object as clean 
 8. `recap`: The recap lesson reflects what lessons 1..N-1 actually taught, introduces nothing new, {% if manifest.level == "a1" %}and performs the approved practical plan task (R-03, #10105).{% else %}and follows ULP review shape (R-03).{% endif %}
 {% endif %}
 
+9. `about_lesson_no_activities`: Rule 1 — a lesson ABOUT the language (`kind: about` or pure orientation about Ukrainian) has no activities.
+
+10. `activities_taught_only`: Rule 2 — never an activity on anything this lesson, or an earlier lesson, did not teach. Verify every prompt, option, distractor, and answer uses only taught material.
+
+11. `activities_practise_language`: Rule 3 — activities practise the language itself (sounds, letters, forms, grammar, words), never recall of the English or explanatory text just read. Comprehension is admitted only on a Ukrainian-language dialogue or quote host.
+
+12. `ulp_style_benchmark`: Rule 4 — benchmark against Anna Ohoiko's Ukrainian Lessons Podcast style (`docs/best-practices/ulp-presentation-pattern.md`): warm, rich, about the language itself, with Ukrainian-first bilingual presentation rather than foreigner-textbook abstraction.
+
+13. `no_filler_prose`: Rule 6 — no filler prose in any lesson, module-page, or course text. Ban sentences about the course, the learner's journey, or what lessons will do; motivational or reassuring filler; and generic abstractions ("grounding yourself", "everyday tasks", "explore", "dive into", "journey", "you will learn"). Every sentence must either teach something concrete about Ukrainian (a fact, a form, a sound, a word, a cited piece of history) or give a concrete exercise instruction. Negative sample (banned): "You can begin this course right away in English without reading Cyrillic yet. Start by grounding yourself in what Ukrainian is, where it is used, and which everyday tasks your early lessons prepare you for."
+
+14. `teacher_review_vs_ulp`: Check 7 (Contract 2 teacher review vs ULP) — read this lesson side by side with the closest-in-topic Anna Ohoiko / Ukrainian Lessons Podcast lesson in the corpus (citing its corpus id) and judge as a teacher: warmth, richness of real Ukrainian, concrete take-away, and clarity of each task. Report concrete line-level fixes for any defect (MAJOR or BLOCKER blocks the lesson).
+
 Optional checks:
+- `fresh_learner_test`: Check 8 (Contract 2 fresh-learner test, `optional: true`) — run only by a separate read-only fresh-learner pass (for example `claude-haiku-5-5` or `gpt-6-luna` reading only the rendered lesson text as an English-speaking absolute beginner attempting every activity using only what the lesson taught). Omit this row when no separate blind fresh-learner pass receipt is supplied; never self-attest `fresh_learner_test: clean` from this full-context review. When a separate blind pass flags an item that cannot be done from lesson content alone, a confusing instruction, or an item answerable by scrolling up instead of using the language (rules 2–3), record a blocking finding under `fresh_learner_test`.
 - `evidence_gap`: Missing source evidence for needed material.
 - `plan_defect`: Structural issue arising from the plan that only shows when the lesson is built.
 - `engine_or_gate`: Defect in engine assembly or gate logic.
@@ -220,7 +233,7 @@ A return that breaks these rules is refused before recording or recorded as REJE
 - A return that is not a bare mapping must contain a fenced YAML block whose info string is exactly `yaml` or `yml`; no such block is refused.
 - More than one fenced YAML block is refused, including another block in the prose after the first.
 - The fenced YAML block must be closed and parse as one mapping; empty, scalar, sequence, malformed or multiple-document content is refused.
-- The return conforms to `schemas/review-v1.schema.json`: every required field is present, no field the schema does not define is added, and each finding `id` has the form `F-<number>`. Each finding has `id`, `status` (`active`, `resolved` or `persisting`), `locations`, `dimension` (`job`, `language`, `learner_fit`, `activity`, `evidence_use`, `english`, `fact`, `recap`, `evidence_gap`, `plan_defect` or `engine_or_gate`), `severity` (`BLOCKER`, `MAJOR` or `MINOR`) and `claim`. The one field you do not fill is `reviewer.prompt_sha256`: keep the return template's line `prompt_sha256: "<prompt_sha256>"` exactly as printed (the placeholder, in quotes); the recorder replaces it with the attested prompt hash before validation.
+- The return conforms to `schemas/review-v1.schema.json`: every required field is present, no field the schema does not define is added, and each finding `id` has the form `F-<number>`. Each finding has `id`, `status` (`active`, `resolved` or `persisting`), `locations`, `dimension` (`job`, `language`, `learner_fit`, `activity`, `evidence_use`, `english`, `fact`, `recap`, `evidence_gap`, `plan_defect`, `engine_or_gate`, `about_lesson_no_activities`, `activities_taught_only`, `activities_practise_language`, `ulp_style_benchmark`, `no_filler_prose`, `teacher_review_vs_ulp` or `fresh_learner_test`), `severity` (`BLOCKER`, `MAJOR` or `MINOR`) and `claim`. The one field you do not fill is `reviewer.prompt_sha256`: keep the return template's line `prompt_sha256: "<prompt_sha256>"` exactly as printed (the placeholder, in quotes); the recorder replaces it with the attested prompt hash before validation.
 - `kind` is `lesson`, the kind of the manifest this prompt was rendered from.
 - `attempt.manifest_sha256` is exactly the Manifest SHA256 printed at the top of this prompt.
 - Each finding `id` is used once.
@@ -269,6 +282,12 @@ checks:
 {% if manifest.recap %}
   recap: clean
 {% endif %}
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+  teacher_review_vs_ulp: clean
 findings: []
 ```
 
