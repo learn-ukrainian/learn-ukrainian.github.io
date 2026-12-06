@@ -159,6 +159,29 @@ jobs:
           # Keep the checkout credential out of the workspace and its artifact.
           persist-credentials: false
 
+      # TEMPORARY (atlas-u3 dry run, site split v10 §6.5 DR1): main -> atlas reads
+      # with this job's token. Proof dispatches only; removed before the U3
+      # workflow PR is reviewed and never merged.
+      - name: Atlas dry-run read probe (DR1)
+        if: github.ref != 'refs/heads/main'
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          runs="$(curl --fail --silent --show-error --retry 3 --header "Authorization: Bearer ${GH_TOKEN}" \
+            --header 'X-GitHub-Api-Version: 2022-11-28' \
+            'https://api.github.com/repos/learn-ukrainian/atlas/actions/runs?event=pull_request&per_page=1')"
+          run_id="$(jq -r '.workflow_runs[0].id // empty' <<< "$runs")"
+          run_attempt="$(jq -r '.workflow_runs[0].run_attempt // 1' <<< "$runs")"
+          echo "atlas PR run: ${run_id:-none} attempt ${run_attempt}"
+          run_args=(--run-attempt "$run_attempt")
+          if [[ -n "$run_id" ]]; then run_args+=(--run-id "$run_id"); fi
+          python3 -I scripts/deploy/atlas_settlement.py probe --repo learn-ukrainian/atlas --environment dry-run \
+            --contents-path README.md --contents-sha 4778bc3ae8d99b95d27af39be00668db0ef79ddb "${run_args[@]}"
+          python3 -I scripts/deploy/atlas_settlement.py state --site atlas --with-dry-run | jq -c '{settled: .state.settled, s: .state.s, empty_route_set: .state.empty_route_set, dry_run: .dry_run_deployment_ids}'
+          python3 -I scripts/deploy/atlas_settlement.py state --site main | jq -c '{settled: .state.settled, s: .state.s}'
+
       - name: Setup Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
