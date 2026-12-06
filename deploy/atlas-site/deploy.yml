@@ -465,7 +465,9 @@ jobs:
   evidence:
     name: evidence
     needs: settle
-    if: ${{ !cancelled() }}
+    # Runs after settle whatever its result (design: !cancelled()); a skipped
+    # settle (pull requests, drills) has nothing to report.
+    if: ${{ !cancelled() && needs.settle.result != 'skipped' }}
     permissions:
       contents: read
       actions: read
