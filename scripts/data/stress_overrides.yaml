@@ -43,6 +43,11 @@ stress_pending:
 # Title-case Київ is correct (Ки́їв); lowercase trie returns киї́в (#7994 scar).
 # Annotator casefolds before lookup, so without this override it rewrites capital Kyiv wrong.
 київ: "ки́їв"
+# ULIF lists two homonyms for дякувати (query_ulif, 2026-12-06): #1 дя́кувати ("складати подяку",
+# "to thank") -> дя́кую, vs #2 дякува́ти ("бути за дяка", rare) -> дяку́ю. Confirmed by
+# Орфографічний словник української мови and Правописний словник Голоскевича (1929) via
+# search_slovnyk_me (2026-12-06); verify_stress returned "дякую — ambiguous: дя́кую, дяку́ю".
+дякую: "дя́кую"
 
 # Source readings for хто, scoped to VESUM identity and case. Bare кому
 # remains ambiguous: dative кому́ versus locative ко́му. Nouns are unaffected.

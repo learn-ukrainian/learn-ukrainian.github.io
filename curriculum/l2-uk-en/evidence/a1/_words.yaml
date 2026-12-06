@@ -1,8 +1,8 @@
 built_with:
   kaikki_attribution: Wiktionary via Kaikki.org, CC BY-SA 3.0
   kaikki_content_sha256: f46d122c51fda2c6972674a544583c9137efb3ace435256dbe37abf6f8a3e5d3
-  mcp_commit: d28e2f7948e67a4a22f5b142ae6997a23b682762
-  overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
+  mcp_commit: f72522baeaf7e7bd2779b93d777ee6dc259d371d
+  overrides_sha256: b2d56ef9889175d1153fb802041e8b07db2872820f15e5ca53a9c1f96be8905c
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
   sources_db: f644e49a105684caa530a51f246d6f0a5432bf201f886eb47d347c15721dd198
   sources_db_scheme: rows-v2
@@ -30656,41 +30656,10 @@ words:
   - form: дякую
     learner: true
     markers: []
-    stress_candidates:
-    - override_applied: false
-      required_tags:
-      - Aspect=Imp
-      - Number=Sing
-      - Person=1
-      - Tense=Pres
-      - VerbForm=Fin
-      - upos=VERB
-      stressed_form: дя́кую
-      unstressed_form: дякую
-      vesum: &id048
-        lemma: дякувати
-        pos: verb
-        tags: verb:imperf:pres:s:1
-      vowel_index: 1
-      vowel_indices:
-      - 1
-    - override_applied: false
-      required_tags:
-      - Aspect=Imp
-      - Number=Sing
-      - Person=1
-      - Tense=Pres
-      - VerbForm=Fin
-      - upos=VERB
-      stressed_form: дяку́ю
-      unstressed_form: дякую
-      vesum: *id048
-      vowel_index: 3
-      vowel_indices:
-      - 3
-    stress_source: pending
+    override: true
+    stress_source: trie
+    stressed: дя́кую
     tags: verb:imperf:pres:s:1
-    unresolvable_by_tags: true
   - form: дякуєш
     learner: true
     markers: []
@@ -30705,7 +30674,7 @@ words:
       - upos=VERB
       stressed_form: дя́куєш
       unstressed_form: дякуєш
-      vesum: &id049
+      vesum: &id048
         lemma: дякувати
         pos: verb
         tags: verb:imperf:pres:s:2
@@ -30722,7 +30691,7 @@ words:
       - upos=VERB
       stressed_form: дяку́єш
       unstressed_form: дякуєш
-      vesum: *id049
+      vesum: *id048
       vowel_index: 3
       vowel_indices:
       - 3
@@ -30743,7 +30712,7 @@ words:
       - upos=VERB
       stressed_form: дя́кує
       unstressed_form: дякує
-      vesum: &id050
+      vesum: &id049
         lemma: дякувати
         pos: verb
         tags: verb:imperf:pres:s:3
@@ -30760,7 +30729,7 @@ words:
       - upos=VERB
       stressed_form: дяку́є
       unstressed_form: дякує
-      vesum: *id050
+      vesum: *id049
       vowel_index: 3
       vowel_indices:
       - 3
@@ -35031,7 +35000,7 @@ words:
       - upos=NOUN
       stressed_form: твари́ні
       unstressed_form: тварині
-      vesum: &id051
+      vesum: &id050
         lemma: тварина
         pos: noun
         tags: noun:anim:f:v_dav
@@ -35046,7 +35015,7 @@ words:
       - upos=NOUN
       stressed_form: тварині́
       unstressed_form: тварині
-      vesum: *id051
+      vesum: *id050
       vowel_index: 6
       vowel_indices:
       - 6
@@ -35065,7 +35034,7 @@ words:
       - upos=NOUN
       stressed_form: твари́но
       unstressed_form: тварино
-      vesum: &id052
+      vesum: &id051
         lemma: тварина
         pos: noun
         tags: noun:anim:f:v_kly
@@ -35080,7 +35049,7 @@ words:
       - upos=NOUN
       stressed_form: тварино́
       unstressed_form: тварино
-      vesum: *id052
+      vesum: *id051
       vowel_index: 6
       vowel_indices:
       - 6
@@ -35099,7 +35068,7 @@ words:
       - upos=NOUN
       stressed_form: твари́ні
       unstressed_form: тварині
-      vesum: &id053
+      vesum: &id052
         lemma: тварина
         pos: noun
         tags: noun:anim:f:v_mis
@@ -35114,7 +35083,7 @@ words:
       - upos=NOUN
       stressed_form: тварині́
       unstressed_form: тварині
-      vesum: *id053
+      vesum: *id052
       vowel_index: 6
       vowel_indices:
       - 6
@@ -35133,7 +35102,7 @@ words:
       - upos=NOUN
       stressed_form: твари́на
       unstressed_form: тварина
-      vesum: &id054
+      vesum: &id053
         lemma: тварина
         pos: noun
         tags: noun:anim:f:v_naz
@@ -35148,7 +35117,7 @@ words:
       - upos=NOUN
       stressed_form: тварина́
       unstressed_form: тварина
-      vesum: *id054
+      vesum: *id053
       vowel_index: 6
       vowel_indices:
       - 6
@@ -35167,7 +35136,7 @@ words:
       - upos=NOUN
       stressed_form: твари́ною
       unstressed_form: твариною
-      vesum: &id055
+      vesum: &id054
         lemma: тварина
         pos: noun
         tags: noun:anim:f:v_oru
@@ -35182,7 +35151,7 @@ words:
       - upos=NOUN
       stressed_form: тварино́ю
       unstressed_form: твариною
-      vesum: *id055
+      vesum: *id054
       vowel_index: 6
       vowel_indices:
       - 6
@@ -35201,7 +35170,7 @@ words:
       - upos=NOUN
       stressed_form: твари́ни
       unstressed_form: тварини
-      vesum: &id056
+      vesum: &id055
         lemma: тварина
         pos: noun
         tags: noun:anim:f:v_rod
@@ -35216,7 +35185,7 @@ words:
       - upos=NOUN
       stressed_form: тварини́
       unstressed_form: тварини
-      vesum: *id056
+      vesum: *id055
       vowel_index: 6
       vowel_indices:
       - 6
@@ -35235,7 +35204,7 @@ words:
       - upos=NOUN
       stressed_form: твари́ну
       unstressed_form: тварину
-      vesum: &id057
+      vesum: &id056
         lemma: тварина
         pos: noun
         tags: noun:anim:f:v_zna
@@ -35250,7 +35219,7 @@ words:
       - upos=NOUN
       stressed_form: тварину́
       unstressed_form: тварину
-      vesum: *id057
+      vesum: *id056
       vowel_index: 6
       vowel_indices:
       - 6
