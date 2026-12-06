@@ -188,10 +188,19 @@ in a blind comparison and pass all existing gates.
   These are uncalibrated editorial parameters. Authentic methodology supports scaffolding,
   not these exact percentages. ULP observations are an attributed comparator, not calibration;
   140/242 are inherited thresholds, while 25/60/400/600 are editorial additions.
-  Explicit `ArcPosition.band_key: a1-orientation` alone selects English orientation:
-  no advisory share, overview exemplars only, zero new core words, English practical recap
-  with no Ukrainian production requirement. Normal zero-core lessons select the first band.
-  Module position never selects orientation. #10108 owns the arc declaration/generation.
+  Explicit `ArcPosition.band_key: a1-orientation` selects English orientation per lesson,
+  for `about` lessons (`kind: about`) only (owner order C-9741, 2026-12-05T22:03Z;
+  approved by `claude-cto` decision D3 in the `turn-a1-20` brief, sha256
+  `4458b66a49a7d9d154260541f1baad1a65bf430bc738b220c2b74f04621d947d`, 2026-12-06T02:55:18Z):
+  no advisory share, overview exemplars only, zero new core words, and (when an `about`
+  lesson closes the module) an English practical orientation recap with no Ukrainian
+  production requirement. Every non-`about` lesson at an `a1-orientation` position (for
+  example, A1 module 1 lesson 2 introducing activity types practising real Ukrainian)
+  takes the normal A1 band computed from cumulative core vocabulary, may introduce
+  recorded core words, and receives the matching writer band and review expectations.
+  Normal zero-core lessons select the first band (`a1-m01-03`). Module position never
+  selects orientation, and a missing or invalid lesson kind fails closed. #10108 owns
+  the arc declaration/generation.
   Fresh lesson payloads at every level carry no dialogue/example/vocabulary minimums or replacement quota;
   the uncalibrated marker remains. Legacy structural overrides are unchanged.
   A2 remains 75–100% bridge, 85–100% ramp/first 20, 90–100% through 50, 95–100% thereafter;

@@ -243,8 +243,10 @@ guidance. No word, activity, item or time quota applies; legacy `word_target` is
 | 12 | review — the LLM gate of #8430 — **a model's judgement with receipts** | judgement | assigned by the driver |
 
 **The immersion payload and counting contract (#10105).** Fresh A1 selects the approved
-R-30 editorial bands from cumulative core vocabulary, or explicit `a1-orientation`.
-Every fresh lesson payload has permitted field languages and an advisory share (none for orientation),
+R-30 editorial bands from cumulative core vocabulary, or explicit `a1-orientation` for
+`kind: about` lessons at an `a1-orientation` position (non-`about` lessons there take the
+normal cumulative-core band; missing or invalid lesson kind fails closed — C-9741, `claude-cto` D3).
+Every fresh lesson payload has permitted field languages and an advisory share (none for `a1-orientation` `about` lessons),
 no `min_uk_dialogue_lines`, `min_uk_example_sentences` or `min_vocab_entries`;
 `lesson_structural_minimums_not_calibrated` remains. No replacement content quota or
 promise to calibrate A1 per-lesson floors is made. Legacy module overrides remain untouched.

@@ -173,8 +173,10 @@ Rules the validator enforces (all deterministic):
    — allowed only when the module has at most two teach/about lessons, and flagged for the plan
    review to confirm. Only checkpoint modules are exempt from the closing-recap shapes: all their
    lessons are `checkpoint`, with no new inventory. At an explicit `a1-orientation` position, the
-   module must close with the English practical orientation recap `task` (R-30, R-03) while any
-   `about` lessons remain completely exercise-free.
+   module must close with an approved practical recap `task` (R-30, R-03) — an English practical
+   orientation recap when the closing lesson is `kind: about`, or a normal A1 practical recap when
+   the closing lesson is non-`about` — while any `about` lessons remain completely exercise-free
+   and add zero core words (`orientation_core_words`).
 2. The recap lesson has empty `inventory.vocabulary.core`, empty `phonetics` and `grammar`, and no `teach` steps (§2a).
 3. Every `evidence` id exists in the locked pack; the pack hash matches `evidence_ref.sha256`.
    Word ids (`W-…`) resolve in the shared level word store `evidence/<level>/_words.yaml`, which
@@ -476,8 +478,12 @@ print and decodability, order/placement, and no recap introductions. Earlier tea
 in the same lesson counts. Early A1 is activity_instruction: [en] in immersion_table.yaml;
 its recap is a practical task, not comprehension questions. Copying-only/question-only
 actions are outside the enum; disguised copying remains a semantic finding.
-Explicit a1-orientation is an English practical orientation recap without Ukrainian
-production, with overview exemplars and zero new core words. Legacy A1 closure lacks
+At an explicit `a1-orientation` position, orientation applies per lesson to `kind: about`
+lessons only (C-9741, `claude-cto` D3): `about` lessons add zero core words
+(`orientation_core_words`), use overview exemplars only, and when an `about` lesson closes
+the module its recap is an English practical orientation recap without Ukrainian production.
+Non-`about` lessons at an `a1-orientation` position take the normal cumulative-core A1 band,
+may introduce recorded core words, and follow normal A1 practical recap rules. Legacy A1 closure lacks
 this contract and fails a1_recap_migration_required; #10108 owns retirement.
 A2+ retains C7/C8 and admits no A1 task field. No draft schema changes are required.
 English context, instructions and observable criteria may quote taught Ukrainian as teacher
@@ -604,8 +610,11 @@ form for that word; a writer held to listed forms cannot write natural Ukrainian
 **Immersion.** Fresh A1 adopts the approved editorial R-30 bands (#10105); A2+ is unchanged:
 
 - A1 uses unique cumulative core vocabulary before the lesson, excluding base/incidental inventory.
-  Existing names retain their counting semantics. Explicit a1-orientation is English orientation
-  without an advisory-share target; there is no position fallback. ULP remains a comparator.
+  Existing names retain their counting semantics. Explicit `a1-orientation` selects English
+  orientation without an advisory-share target for `kind: about` lessons only (C-9741,
+  `claude-cto` D3); non-`about` lessons at an `a1-orientation` position take the normal
+  cumulative-core A1 band, and a missing or invalid lesson kind fails closed. There is no
+  position fallback. ULP remains a comparator.
 - A2 keeps its module-indexed ramp (`compute_immersion_band` returns the module band for A2 today);
   the arc maps each new module to the band of the old module range it replaces, so a split module
   inherits, not shifts, its band. That mapping table is part of the arc deliverable.

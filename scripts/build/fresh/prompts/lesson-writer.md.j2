@@ -135,7 +135,7 @@ Size the lesson to its job and content. About 45 minutes of total learner work, 
 ### Immersion Payload
 - **Band Key**: {{ immersion.band_key }}
 {% if immersion.advisory_uk_share %}- **Advisory Ukrainian Share**: {{ immersion.advisory_uk_share[0] }}-{{ immersion.advisory_uk_share[1] }}%
-{% else %}- **English orientation**: no advisory-share target; overview exemplars only; zero new core words.
+{% else %}- **English orientation (`about` lesson)**: no advisory-share target; overview exemplars only; zero new core words.
 {% endif %}- **Not checked**: lesson_structural_minimums_not_calibrated
 - **Permitted Languages Per Field Role**:
 {% for role, langs in immersion.permitted_languages.items() %}
@@ -299,6 +299,9 @@ A story is optional support; copying alone cannot accomplish the task. The learn
 process taught Ukrainian and make a contextual choice, personalize or recombine it.
 For an embedded recap, earlier teaching steps in this same lesson count as taught;
 nothing introduced at or after the closing step is available to it.
-English orientation is an explicit exception: English practical orientation recap,
-no Ukrainian production requirement, no new core words, Ukrainian overview exemplars only.
+English orientation applies per lesson to `about` lessons at an explicit `a1-orientation`
+position only (R-30, C-9741): English practical orientation recap when an `about` lesson
+closes the module, no Ukrainian production requirement, no new core words, Ukrainian overview
+exemplars only. Non-`about` lessons at an `a1-orientation` position follow their normal
+cumulative-core A1 band and practical recap rules.
 {% endif %}
