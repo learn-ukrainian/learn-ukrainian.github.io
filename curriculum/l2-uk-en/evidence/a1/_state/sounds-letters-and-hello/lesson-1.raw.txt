@@ -1,0 +1,164 @@
+```yaml
+draft_schema: 1
+lesson:
+  module: a1/sounds-letters-and-hello
+  n: 1
+inputs:
+  plan_sha256: "94d4127f5675a1699b706c482bbeab3a2232cb65f42cb6dde0ec09dd7eedf881"
+  pack_lock: "4b6e9d1a90ca5f0801c4c3626f828cc060a9da5ac9f89239a0265ccc41c11439"
+  words_lock: "d2da12f72cdf3dc1136c497789cd4ee7034cb968415dbaa25a0a710323a21e7a"
+  lesson_lock_entry_sha256: "1e4c0de9d933b2595164192e6660dd9973110b1b295952d166958c0e44e0c65a"
+  learner_state_sha256: "af5c80310ed80f0b905f78c47e1d8b03918a5d34264a129839f45f613eeba273"
+  style_card_sha256: "ab80a17062fdd798da5ae913610458fba4c422cbd77602796516a11d22bbe25a"
+status: ok
+steps:
+  - id: s1
+    blocks:
+      - kind: video
+        ref: V-105
+        target_record: W-074
+        lead_in: "A classmate you know walks in and catches your eye. Play the greeting, then echo it as if you were speaking to that classmate."
+      - kind: prose
+        text: "Use this greeting as a friendly hi when you meet. You can hear and repeat the sounds in the recording. A letter is a mark you see on a page. Letters represent sounds in writing."
+        explains: [V-105, T-106, T-101, T-102]
+      - kind: activity
+        ref: a1
+  - id: s2
+    blocks:
+      - kind: prose
+        text: "The Ukrainian alphabet has 33 letters. Open the [full printed alphabet chart](https://www.ukrainianlessons.com/ph-alphabet/) for reference. Use the four cards below for practice. Each card shows the capital and the small shape of one letter."
+        explains: [T-101, S-103, V-121]
+      - kind: video
+        ref: V-101
+        lead_in: "For an optional preview, watch the alphabet video alongside the chart."
+      - kind: table
+        explains: [T-102, V-121, V-122, V-123, V-124, T-110]
+        rows:
+          - ["Capital", "Small", "Sound cue"]
+          - ["{{uk:А}}", "{{uk:а}}", "Open your mouth and say one steady vowel with your tongue low."]
+          - ["{{uk:І}}", "{{uk:і}}", "Raise the front of your tongue and say one steady vowel."]
+          - ["{{uk:Я}}", "{{uk:я}}", "At the start of a word, make a brief y sound and glide straight into the open vowel on the first card."]
+          - ["{{uk:М}}", "{{uk:м}}", "Close your lips and hum."]
+      - kind: video
+        ref: V-121
+        target_record: "А"
+        lead_in: "Point to the capital and small shapes on the first card. Echo the isolated vowel before the example word."
+      - kind: video
+        ref: V-122
+        target_record: "І"
+        lead_in: "Point to both shapes on the second card. Echo the isolated vowel before the example word."
+      - kind: video
+        ref: V-123
+        target_record: "Я"
+        lead_in: "Point to both shapes on the third card. Echo both sounds at the start of the example word in one smooth movement."
+      - kind: prose
+        text: "{{gloss:W-001}} uses that same two-sound cue as a whole word."
+        explains: [T-110, V-123]
+      - kind: bilingual
+        uk: ["я"]
+        en: ["Point to yourself and say the whole word in one smooth movement."]
+      - kind: video
+        ref: V-124
+        target_record: "М"
+        lead_in: "Point to both shapes on the fourth card. Echo the first sound of the example word and stop before the vowel."
+      - kind: activity
+        ref: a2
+  - id: s3
+    blocks:
+      - kind: prose
+        text: "Echo the greeting once more. Then switch from repeating a whole greeting to matching short sound cues with printed letters. In the last task, count the sounds each letter stands for at the beginning of a word."
+        explains: [V-105, T-101, T-110]
+      - kind: video
+        ref: V-124
+        lead_in: "Workbook clip 1. Listen to the first sound in the example word."
+      - kind: video
+        ref: V-123
+        lead_in: "Workbook clip 2. Listen to the whole opening cue in the example word."
+      - kind: video
+        ref: V-121
+        lead_in: "Workbook clip 3. Listen to the isolated vowel."
+      - kind: video
+        ref: V-122
+        lead_in: "Workbook clip 4. Listen to the isolated vowel."
+      - kind: activity
+        ref: a3
+      - kind: activity
+        ref: a4
+consolidation:
+  activities: []
+activities:
+  - id: a1
+    instruction: "Compare the two scenes. Use the English captions if you cannot play the greeting. With playback, echo the recording in the arrival scene."
+    examples:
+      - "Arrival. A classmate you know walks up to your table. A friendly “Hi!” opens the exchange."
+      - "Departure. The same classmate picks up their bag and heads out. A friendly “See you!” closes the exchange."
+    prompt: "Which scene is the greeting for? Picture the moment your classmate arrives and take your turn."
+  - id: a2
+    instruction: "Each draft name badge shows a small initial. Use the letter cards to choose the capital initial for the finished badge. The cards work without playback."
+    items:
+      - kind: letter
+        options_from: letters
+        question: "Badge initial {{uk:а}}. Which capital belongs on this badge?"
+        explanation: "Find the small shape on the card and follow its row to the capital."
+        option_why:
+          - "{{uk:А}} is the pointed capital on the same card as {{uk:а}}."
+          - "{{uk:І}} belongs with the small letter that has a dot."
+          - "{{uk:Я}} belongs with the small letter whose leg extends down to the left."
+          - "{{uk:М}} belongs with the small letter that dips in the middle."
+      - kind: letter
+        options_from: letters
+        question: "Badge initial {{uk:і}}. Which capital belongs on this badge?"
+        explanation: "Use the dot to find the small shape on the card, then look across to its capital."
+        option_why:
+          - "{{uk:А}} belongs with the small letter with the round bowl."
+          - "{{uk:І}} is the upright capital paired with the dotted small letter."
+          - "{{uk:Я}} belongs with the small letter with a loop and a leg to the left."
+          - "{{uk:М}} belongs with the small letter that dips in the middle."
+      - kind: letter
+        options_from: letters
+        question: "Badge initial {{uk:я}}. Which capital belongs on this badge?"
+        explanation: "Look for the stem on the right and the leg extending down to the left in both shapes."
+        option_why:
+          - "{{uk:А}} belongs with the small letter on the first card."
+          - "{{uk:І}} belongs with the small letter that has a dot."
+          - "{{uk:Я}} keeps the right stem and the leftward leg of {{uk:я}}."
+          - "{{uk:М}} has a dip between its two outer strokes and belongs with {{uk:м}}."
+      - kind: letter
+        options_from: letters
+        question: "Badge initial {{uk:м}}. Which capital belongs on this badge?"
+        explanation: "Use the dip in the middle to find the two shapes on the same card."
+        option_why:
+          - "{{uk:А}} belongs with the small letter with the round bowl."
+          - "{{uk:І}} belongs with the dotted small letter."
+          - "{{uk:Я}} belongs with the small letter with a leg extending down to the left."
+          - "{{uk:М}} has the same middle dip as {{uk:м}}."
+  - id: a3
+    instruction: "Play the four workbook clips on the lesson page in numbered order. Match each numbered cue to its capital. If you have no playback, use the four sound cards on the lesson page as a worked preview. Read each cue and point to both shapes on its card."
+    left_role: question
+    right_role: answer
+    pairs:
+      - left: "Clip 1"
+        right: "М"
+        why: "{{uk:М}} and {{uk:м}} go with the opening hum made with closed lips."
+      - left: "Clip 2"
+        right: "Я"
+        why: "{{uk:Я}} and {{uk:я}} go with the brief y sound and the open vowel heard together at the start of the word."
+      - left: "Clip 3"
+        right: "А"
+        why: "{{uk:А}} and {{uk:а}} go with the single open vowel."
+      - left: "Clip 4"
+        right: "І"
+        why: "{{uk:І}} and {{uk:і}} go with the single vowel made with the front of your tongue high."
+  - id: a4
+    instruction: "Replay workbook clips 3, 4 and 2. If you have no playback, compare the sound descriptions on the first three letter cards."
+    items:
+      - kind: letter
+        options_from: letters
+        question: "At the start of a word, which of these letters stands for a different number of sounds from the other two?"
+        explanation: "Two of the letters stand for one vowel sound each. The other stands for a brief y sound followed by the open vowel at the start of a word."
+        option_why:
+          - "{{uk:А}} stands for one open vowel sound, so it has the same sound count as {{uk:І}}."
+          - "{{uk:І}} stands for one vowel sound, so it has the same sound count as {{uk:А}}."
+          - "{{uk:Я}} stands for two sounds together here, a brief y sound followed by the open vowel."
+gaps: []
+```

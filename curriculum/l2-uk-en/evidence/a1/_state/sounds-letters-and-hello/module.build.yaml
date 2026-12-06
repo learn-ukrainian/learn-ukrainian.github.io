@@ -1,0 +1,13 @@
+complete: true
+lessons:
+- layer: null
+  manifest_sha256: e7ff04cd4a7930e61918a23756402c14a93f4862fb21b589ee1555af031f9e74
+  n: 2
+  passed: true
+  passed_through: 12
+  reason: null
+  regenerations: 0
+  stopping_check: null
+  terminal_layer: null
+level: a1
+slug: sounds-letters-and-hello

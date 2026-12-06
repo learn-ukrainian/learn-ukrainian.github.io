@@ -1,0 +1,76 @@
+digest_schema: 1
+generator_version: '3'
+lessons:
+- dialogue: null
+  grammar:
+    encountered_unexplained: []
+    taught:
+    - G-a1-012
+  lesson: 1
+  names: []
+  occurrences:
+  - chosen_by: resolver
+    forms:
+    - noun:anim:s:v_naz:pron:pers:1
+    length: 1
+    locator:
+      activity: null
+      block: core_W-001
+      item: null
+      span: 0
+      step: null
+      tab: slovnyk
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-001
+    role: taught
+    span_ref: W-001
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - noun:inanim:m:v_naz
+    - noun:inanim:m:v_zna
+    length: 6
+    locator:
+      activity: null
+      block: core_W-074
+      item: null
+      span: 0
+      step: null
+      tab: slovnyk
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-074
+    role: taught
+    span_ref: W-074
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - noun:anim:s:v_naz:pron:pers:1
+    length: 1
+    locator:
+      activity: null
+      block: bilingual_7_0
+      item: null
+      span: 0
+      step: s2
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-001
+    role: taught
+    span_ref: null
+    span_source: writer_prose
+level: a1
+plan_sha256: 94d4127f5675a1699b706c482bbeab3a2232cb65f42cb6dde0ec09dd7eedf881
+slug: sounds-letters-and-hello
+sources:
+- lesson: 1
+  mdx_sha256: 2e8c3f9f32cb3b7cb96a86747e8c8537624040f5a13e1331af4cff9254fb66be
+  observed_sha256: 76be17af2dd00004158eddcaaf00e485ac30c47981755870ba739cae6dcfdf0f
+  provenance_sha256: 2d0962845e64cf051383ed452fa7e7e35b4e10c7b91e2f38f63e345fe28e0310
+  resolutions_sha256: fa9e813b961fa1f8a3cb86a55884596c9a0df28417cafe7955388d79d3dbfb34
+up_to: 2

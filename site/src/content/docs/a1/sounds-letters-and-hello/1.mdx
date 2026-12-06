@@ -1,0 +1,208 @@
+---
+title: "First greeting by ear"
+description: ""
+sidebar:
+  order: 1
+  label: "01. First greeting by ear"
+pipeline: v7
+build_status: draft
+evidence:
+  lessons_lock_sha256: "7bef9f0d838eed211f7d14200c7a50b2d71b821b46ae249c7641af0388abea57"
+  lesson_entry_sha256: "1e4c0de9d933b2595164192e6660dd9973110b1b295952d166958c0e44e0c65a"
+immersion: "a1-m01-03"
+job: "Hear and practise a peer greeting, then connect the first four written letters to their spoken models."
+prev: "/a1/sounds-letters-and-hello/"
+next: "/a1/sounds-letters-and-hello/2/"
+draft: true
+---
+
+import Quiz from '@site/src/components/Quiz';
+import MatchUp from '@site/src/components/MatchUp';
+import FillIn from '@site/src/components/FillIn';
+import TrueFalse from '@site/src/components/TrueFalse';
+import Unjumble from '@site/src/components/Unjumble';
+import GroupSort from '@site/src/components/GroupSort';
+import Anagram from '@site/src/components/Anagram';
+import ErrorCorrection from '@site/src/components/ErrorCorrection';
+import { ErrorCorrectionItem } from '@site/src/components/ErrorCorrection';
+import Cloze from '@site/src/components/Cloze';
+import Select from '@site/src/components/Select';
+import Translate from '@site/src/components/Translate';
+import MarkTheWords from '@site/src/components/MarkTheWords';
+import { MarkTheWordsActivity } from '@site/src/components/MarkTheWords';
+import HighlightMorphemes from '@site/src/components/HighlightMorphemes';
+import { HighlightMorphemesActivity } from '@site/src/components/HighlightMorphemes';
+import EssayResponse from '@site/src/components/EssayResponse';
+import ComparativeStudy from '@site/src/components/ComparativeStudy';
+import ReadingActivity from '@site/src/components/ReadingActivity';
+import CriticalAnalysis from '@site/src/components/CriticalAnalysis';
+import AuthorialIntent from '@site/src/components/AuthorialIntent';
+import SourceEvaluation from '@site/src/components/SourceEvaluation';
+import Debate from '@site/src/components/Debate';
+import EtymologyTrace from '@site/src/components/EtymologyTrace';
+import GrammarIdentify from '@site/src/components/GrammarIdentify';
+import PaleographyAnalysis from '@site/src/components/PaleographyAnalysis';
+import DialectComparison from '@site/src/components/DialectComparison';
+import TranslationCritique from '@site/src/components/TranslationCritique';
+import Transcription from '@site/src/components/Transcription';
+import Observe from '@site/src/components/Observe';
+import Order from '@site/src/components/Order';
+import CountSyllables from '@site/src/components/CountSyllables';
+import DivideWords from '@site/src/components/DivideWords';
+import OddOneOut from '@site/src/components/OddOneOut';
+import PickSyllables from '@site/src/components/PickSyllables';
+import LetterGrid from '@site/src/components/LetterGrid';
+import FlashcardDeck from '@site/src/components/FlashcardDeck';
+import VocabCard from '@site/src/components/VocabCard';
+import DialogueBox from '@site/src/components/DialogueBox';
+import HashTabSync from '@site/src/components/HashTabSync';
+import ActivityHelp from '@site/src/components/ActivityHelp';
+import YouTubeVideo from '@site/src/components/YouTubeVideo';
+import WatchAndRepeat from '@site/src/components/WatchAndRepeat';
+import Classify from '@site/src/components/Classify';
+import ImageToLetter from '@site/src/components/ImageToLetter';
+import ActivityPlaceholder from '@site/src/components/ActivityPlaceholder';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+<Tabs syncKey="module-tab">
+<TabItem label="Урок — Lesson">
+
+A classmate you know walks in and catches your eye. Play the greeting, then echo it as if you were speaking to that classmate.
+
+<figure>
+  <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/2_pryvit.mp3"}></audio>
+  <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/2_pryvit.mp3"}>file</a></figcaption>
+</figure>
+
+Use this greeting as a friendly hi when you meet. You can hear and repeat the sounds in the recording. A letter is a mark you see on a page. Letters represent sounds in writing.
+
+<Observe client:only='react' examples={JSON.parse(`["Arrival. A classmate you know walks up to your table. A friendly “Hi!” opens the exchange.", "Departure. The same classmate picks up their bag and heads out. A friendly “See you!” closes the exchange."]`)} prompt={"Which scene is the greeting for? Picture the moment your classmate arrives and take your turn."} isUkrainian={true} instruction={"Compare the two scenes. Use the English captions if you cannot play the greeting. With playback, echo the recording in the arrival scene."} />
+
+The Ukrainian alphabet has 33 letters. Open the &#91;full printed alphabet chart](https://www.ukrainianlessons.com/ph-alphabet/) for reference. Use the four cards below for practice. Each card shows the capital and the small shape of one letter.
+
+For an optional preview, watch the alphabet video alongside the chart.
+
+>
+
+<YouTubeVideo client:only="react" url="https://www.youtube.com/watch?v=Gt7O4FLGxjI" label="Speak Ukrainian" />
+
+| Capital | Small | Sound cue |
+| --- | --- | --- |
+| А | а | Open your mouth and say one steady vowel with your tongue low. |
+| І | і | Raise the front of your tongue and say one steady vowel. |
+| Я | я | At the start of a word, make a brief y sound and glide straight into the open vowel on the first card. |
+| М | м | Close your lips and hum. |
+
+Point to the capital and small shapes on the first card. Echo the isolated vowel before the example word.
+
+<figure>
+  <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/1_a_ananas.mp3"}></audio>
+  <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/1_a_ananas.mp3"}>file</a></figcaption>
+</figure>
+
+Point to both shapes on the second card. Echo the isolated vowel before the example word.
+
+<figure>
+  <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/12_i_ihrashka.mp3"}></audio>
+  <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/12_i_ihrashka.mp3"}>file</a></figcaption>
+</figure>
+
+Point to both shapes on the third card. Echo both sounds at the start of the example word in one smooth movement.
+
+<figure>
+  <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/32_ya_yabluko.mp3"}></audio>
+  <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/32_ya_yabluko.mp3"}>file</a></figcaption>
+</figure>
+
+я (I) uses that same two-sound cue as a whole word.
+
+| | |
+| --- | --- |
+| я | Point to yourself and say the whole word in one smooth movement. |
+
+Point to both shapes on the fourth card. Echo the first sound of the example word and stop before the vowel.
+
+<figure>
+  <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/17_m_morkva.mp3"}></audio>
+  <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/17_m_morkva.mp3"}>file</a></figcaption>
+</figure>
+
+### Quiz
+
+<Quiz client:only='react' questions={JSON.parse(`[{"question": "Badge initial а. Which capital belongs on this badge?", "options": [{"text": "А", "correct": true}, {"text": "І", "correct": false}, {"text": "Я", "correct": false}, {"text": "М", "correct": false}], "explanation": "Find the small shape on the card and follow its row to the capital.", "kind": "letter", "option_why": ["А is the pointed capital on the same card as а.", "І belongs with the small letter that has a dot.", "Я belongs with the small letter whose leg extends down to the left.", "М belongs with the small letter that dips in the middle."], "options_from": "letters", "optionWhy": ["А is the pointed capital on the same card as а.", "І belongs with the small letter that has a dot.", "Я belongs with the small letter whose leg extends down to the left.", "М belongs with the small letter that dips in the middle."]}, {"question": "Badge initial і. Which capital belongs on this badge?", "options": [{"text": "А", "correct": false}, {"text": "І", "correct": true}, {"text": "Я", "correct": false}, {"text": "М", "correct": false}], "explanation": "Use the dot to find the small shape on the card, then look across to its capital.", "kind": "letter", "option_why": ["А belongs with the small letter with the round bowl.", "І is the upright capital paired with the dotted small letter.", "Я belongs with the small letter with a loop and a leg to the left.", "М belongs with the small letter that dips in the middle."], "options_from": "letters", "optionWhy": ["А belongs with the small letter with the round bowl.", "І is the upright capital paired with the dotted small letter.", "Я belongs with the small letter with a loop and a leg to the left.", "М belongs with the small letter that dips in the middle."]}, {"question": "Badge initial я. Which capital belongs on this badge?", "options": [{"text": "А", "correct": false}, {"text": "І", "correct": false}, {"text": "Я", "correct": true}, {"text": "М", "correct": false}], "explanation": "Look for the stem on the right and the leg extending down to the left in both shapes.", "kind": "letter", "option_why": ["А belongs with the small letter on the first card.", "І belongs with the small letter that has a dot.", "Я keeps the right stem and the leftward leg of я.", "М has a dip between its two outer strokes and belongs with м."], "options_from": "letters", "optionWhy": ["А belongs with the small letter on the first card.", "І belongs with the small letter that has a dot.", "Я keeps the right stem and the leftward leg of я.", "М has a dip between its two outer strokes and belongs with м."]}, {"question": "Badge initial м. Which capital belongs on this badge?", "options": [{"text": "А", "correct": false}, {"text": "І", "correct": false}, {"text": "Я", "correct": false}, {"text": "М", "correct": true}], "explanation": "Use the dip in the middle to find the two shapes on the same card.", "kind": "letter", "option_why": ["А belongs with the small letter with the round bowl.", "І belongs with the dotted small letter.", "Я belongs with the small letter with a leg extending down to the left.", "М has the same middle dip as м."], "options_from": "letters", "optionWhy": ["А belongs with the small letter with the round bowl.", "І belongs with the dotted small letter.", "Я belongs with the small letter with a leg extending down to the left.", "М has the same middle dip as м."]}]`)} instruction={"Each draft name badge shows a small initial. Use the letter cards to choose the capital initial for the finished badge. The cards work without playback."} isUkrainian={true} />
+
+Echo the greeting once more. Then switch from repeating a whole greeting to matching short sound cues with printed letters. In the last task, count the sounds each letter stands for at the beginning of a word.
+
+Workbook clip 1. Listen to the first sound in the example word.
+
+<figure>
+  <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/17_m_morkva.mp3"}></audio>
+  <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/17_m_morkva.mp3"}>file</a></figcaption>
+</figure>
+
+Workbook clip 2. Listen to the whole opening cue in the example word.
+
+<figure>
+  <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/32_ya_yabluko.mp3"}></audio>
+  <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/32_ya_yabluko.mp3"}>file</a></figcaption>
+</figure>
+
+Workbook clip 3. Listen to the isolated vowel.
+
+<figure>
+  <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/1_a_ananas.mp3"}></audio>
+  <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/1_a_ananas.mp3"}>file</a></figcaption>
+</figure>
+
+Workbook clip 4. Listen to the isolated vowel.
+
+<figure>
+  <audio controls preload="none" src={"/audio/a1/sounds-letters-and-hello/12_i_ihrashka.mp3"}></audio>
+  <figcaption>{"Ukrainian Lessons"} <a href={"/audio/a1/sounds-letters-and-hello/12_i_ihrashka.mp3"}>file</a></figcaption>
+</figure>
+
+### Match Up
+
+<MatchUp client:only='react' pairs={JSON.parse(`[{"left": "Clip 1", "right": "М", "why": "М and м go with the opening hum made with closed lips."}, {"left": "Clip 2", "right": "Я", "why": "Я and я go with the brief y sound and the open vowel heard together at the start of the word."}, {"left": "Clip 3", "right": "А", "why": "А and а go with the single open vowel."}, {"left": "Clip 4", "right": "І", "why": "І and і go with the single vowel made with the front of your tongue high."}]`)} left_role={"question"} right_role={"answer"} instruction={"Play the four workbook clips on the lesson page in numbered order. Match each numbered cue to its capital. If you have no playback, use the four sound cards on the lesson page as a worked preview. Read each cue and point to both shapes on its card."} isUkrainian={true} />
+
+<OddOneOut client:only='react' instruction={"Replay workbook clips 3, 4 and 2. If you have no playback, compare the sound descriptions on the first three letter cards."} items={JSON.parse(`[{"words": ["А", "І", "Я"], "correct": 2, "explanation": "Two of the letters stand for one vowel sound each. The other stands for a brief y sound followed by the open vowel at the start of a word.", "prompt": "At the start of a word, which of these letters stands for a different number of sounds from the other two?", "kind": "letter", "option_why": ["А stands for one open vowel sound, so it has the same sound count as І.", "І stands for one vowel sound, so it has the same sound count as А.", "Я stands for two sounds together here, a brief y sound followed by the open vowel."], "options_from": "letters", "optionWhy": ["А stands for one open vowel sound, so it has the same sound count as І.", "І stands for one vowel sound, so it has the same sound count as А.", "Я stands for two sounds together here, a brief y sound followed by the open vowel."]}]`)} />
+
+</TabItem>
+<TabItem label="Словник — Vocabulary">
+
+<VocabCard client:only="react" words={JSON.parse(`[{"word":"приві́т","translation":"hi","pos":"noun","forms":["приві́т"],"atlas_href":"/lexicon/привіт/"},{"word":"я","translation":"I","pos":"noun","forms":["я"],"atlas_href":"/lexicon/я/"}]`)} title="Vocabulary" />
+
+<FlashcardDeck client:only="react" cards={JSON.parse(`[{"front":"приві́т","back":"hi"},{"front":"я","back":"I"}]`)} />
+
+</TabItem>
+<TabItem label="Вправи — Activities">
+
+*(див. вкладку «Урок»)*
+
+</TabItem>
+<TabItem label="Ресурси — Resources">
+
+:::info[🎧 🔗 External Resources]
+
+**📚 Books:**
+- 📚 **Авраменко, «Українська мова», 5 клас, 2022, с. 82**
+- 📚 **Авраменко, «Українська мова», 8 клас, 2025, с. 80**
+- 📚 **Заболотний, «Українська мова», 5 клас, 2022, с. 83**
+- 📚 **Захарійчук, «Українська мова. Буквар», 1 клас, ч. 1, 2025, с. 13**
+
+**📺 Videos:**
+- 📺 [Speak Ukrainian](https://www.youtube.com/watch?v=Gt7O4FLGxjI) — Speak Ukrainian
+- 📺 [Ukrainian Lessons](https://www.youtube.com/watch?v=dtufctJhBrY) — Ukrainian Lessons
+
+**🎧 Audio:**
+- 🎧 [Ukrainian Lessons](/audio/a1/sounds-letters-and-hello/2_pryvit.mp3)
+- 🎧 [Ukrainian Lessons](/audio/a1/sounds-letters-and-hello/1_a_ananas.mp3)
+- 🎧 [Ukrainian Lessons](/audio/a1/sounds-letters-and-hello/12_i_ihrashka.mp3)
+- 🎧 [Ukrainian Lessons](/audio/a1/sounds-letters-and-hello/32_ya_yabluko.mp3)
+- 🎧 [Ukrainian Lessons](/audio/a1/sounds-letters-and-hello/17_m_morkva.mp3)
+:::
+
+</TabItem>
+</Tabs>
+
+<HashTabSync />
