@@ -52,7 +52,7 @@ class PlannedState:
     name_ids: dict[str, dict[str, int]]
     cumulative_core_count: int
     waiver: str | None = None
-    lesson_kind: str | None = None
+    lesson_kind: Any = None
 
     @property
     def all_allowed_ids(self) -> frozenset[str]:
@@ -212,8 +212,7 @@ def planned_state(
             codes.LESSON_NOT_FOUND,
             f"lesson {lesson_n} not found in plan at arc position {position}",
         )
-    raw_kind = target_lesson.get("kind")
-    lesson_kind = raw_kind if isinstance(raw_kind, str) else None
+    lesson_kind: Any = target_lesson.get("kind")
 
     # 6. Accumulate state
     core_ids: dict[str, dict[str, int]] = {}

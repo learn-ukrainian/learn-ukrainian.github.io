@@ -1085,6 +1085,7 @@ def test_lesson_without_consolidation_renders(sample_plan_entry, sample_learner_
     )
     assert "### Activities" not in prompt_l2
     assert "### Approved practical recap task" in prompt_l2
+    assert "process taught Ukrainian" not in prompt_l2
     assert _check(prompt_l2, about_l2, state_l2).errors == []
 
     recap_no_acts = {k: v for k, v in plan.items() if k != "activities"}

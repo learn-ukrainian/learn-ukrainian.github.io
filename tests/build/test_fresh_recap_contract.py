@@ -275,15 +275,16 @@ def test_orientation_per_lesson_band_and_core_words_defect_class():
     about_gates.check_practical_recaps()
     assert codes.ORIENTATION_CORE_WORDS in about_gates.report.codes()
 
-    # Missing or invalid lesson_kind fails closed with a named error.
+    # Missing or invalid lesson_kind (including non-string values) fails closed with a named error.
     with pytest.raises(ImmersionError) as missing_exc:
         compute_lesson_immersion_band("a1", orientation_pos.position, 1, 0, arc_loader=lambda _: [orientation_pos])
     assert missing_exc.value.code == "lesson_kind_missing"
-    with pytest.raises(ImmersionError) as invalid_exc:
-        compute_lesson_immersion_band(
-            "a1", orientation_pos.position, 1, 0, lesson_kind="unknown", arc_loader=lambda _: [orientation_pos]
-        )
-    assert invalid_exc.value.code == "lesson_kind_invalid"
+    for bad_kind in ("unknown", 123):
+        with pytest.raises(ImmersionError) as invalid_exc:
+            compute_lesson_immersion_band(
+                "a1", orientation_pos.position, 1, 0, lesson_kind=bad_kind, arc_loader=lambda _: [orientation_pos]
+            )
+        assert invalid_exc.value.code == "lesson_kind_invalid"
 
 
 def assembly_world():
