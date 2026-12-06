@@ -1,0 +1,115 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-19-p2-c1"
+  attempt_id: "a1-19-p2-c1-13"
+  manifest_sha256: "5ab6f8a67fc9d94e8a90b96035319219c5c9bc469a79fc60ad0a710de8c3072f"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "f07b5cab9966058bc5557e69e2a54460ca05f38cca0ea425ec3d4e3b353fd9a4"
+checks:
+  # Lesson 6 closes with a practical exchange and supported copying.
+  # search_text, T-106, 8-klas-ukrmova-avramenko-2025_s0104, rr-023f4330fb2d39ca1608.
+  closing_shape: clean
+  # The headings and overview describe the letter, greeting, courtesy and prosody work.
+  title_describes_job: clean
+  # The title and subtitle state no inventory quantity. The overview lists the 12 sidecar letters.
+  title_quantities: clean
+  # verify_words rr-da3ea88a94a986783601 returned 34/34. inspect_words rr-ccfc633b7f8f93b577ec checked markers.
+  # check_russian_shadow for W-074, rr-8429a1fe3a83c81bf89e, returned matches_russian false.
+  quoted_forms: clean
+  # The prior state has zero acquired letters. Early print recognition precedes decoding.
+  # search_text, T-110 at 5-klas-ukrmova-avramenko-2022_s0083, rr-73bfaad65650e0f54973.
+  sequencing: clean
+  # Staged print and short spoken turns bound each lesson's work. The recap recombines both.
+  sizing: clean
+  # query_cefr_level, PULS row 1541 for ранок, rr-b64e41890f111e532b83.
+  # The PULS miss for привіт, rr-9543a2ac0e9d9d0e0a53, leaves its level uncoded.
+  # search_resources, ULP 1-01 catalogue record 206, rr-d29f2fe0756f53337f12, supplies an early precedent.
+  inventory: clean
+  # The activity report shows six workbook types. Matching and sorting give way to building
+  # a word, locating stress and ordering turns. Repeated quizzes progress from letter choices
+  # to stress transfer and greeting repair. L6 s1 requires contextual Ukrainian speech and print.
+  activities: clean
+  evidence_fit: [F-03]
+  # S-101 and S-102 are served by heard stress and the unscored contour preview.
+  # search_text, T-103 at 5-klas-ukrmova-zabolotnyi-2023_s0069, rr-f68f779834b3b761ee42.
+  # search_text, T-111 at 8-klas-ukrmova-zabolotnyi-2025_s0047, rr-1b6fa74eb02e9bd727b2.
+  standard_and_ulp: clean
+  # Each instructional lesson teaches or practises language. The recap applies that inventory.
+  about_lesson_no_activities: clean
+  activities_taught_only: [F-01, F-02]
+  # search_text, T-102 at 1-klas-bukvar-zaharijchuk-2025-1_s0012, rr-802d28ae65896fddab10.
+  # Letter tasks process Ukrainian sounds or glyphs. Courtesy tasks require recorded Ukrainian
+  # choices. English contexts and unscored worked examples provide early A1 scaffolding.
+  activities_practise_language: clean
+  ulp_style_benchmark: [F-04]
+  no_filler_prose: [F-05]
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - {lesson: 3, activity: a1, field: focus, quote: "Use the start of V-129 for Н/н."}
+    dimension: activities_taught_only
+    severity: MAJOR
+    claim: >-
+      The focus cues the start of the full V-129 recording. That record gives the letter and then
+      an example word, and V-141 binds the example at 1.050–2.000 seconds. Lesson 3 s1 teaches the
+      initial sound of the example word. Point the learner to that word's onset, as in the
+      first-sound model in search_text at T-102, 1-klas-bukvar-zaharijchuk-2025-1_s0012.
+    expected: "Вимов перший звук у словах — назвах предметів."
+    evidence: {receipt: "rr-802d28ae65896fddab10"}
+  - id: F-02
+    status: active
+    locations:
+      - {lesson: 2, step: s1, field: teach, quote: "Replay V-126 while tapping the beats and point to the vowel on beat two for И."}
+    dimension: activities_taught_only
+    severity: MINOR
+    claim: >-
+      The worked cue leaves the starting point for counting beats implicit in V-126, which plays
+      the letter before the example word. Start the count at the example word to align with a4,
+      where V-138 is an excerpt of that word. verify_stress on дити́на identifies the stressed
+      second syllable targeted by both examples.
+    expected: "дити́на — ok: дити́на"
+    evidence: {receipt: "rr-d3b87b0895ab26f3b51d"}
+  - id: F-03
+    status: active
+    locations:
+      - {lesson: 3, step: s2, field: teach, quote: "Introduce W-236 as “well” or “fine” in reply to an English check-in."}
+    dimension: evidence_use
+    severity: MINOR
+    claim: >-
+      W-236 teaches the status adverb and binds its CEFR evidence to PULS row 4688, which
+      query_cefr_level identifies as the particle. Bind the CEFR evidence to the A1 adverb row
+      4689. The lesson's gloss and task already use the intended sense.
+    expected: "добре (A1, прислівник)"
+    evidence: {receipt: "rr-c7b4c1bdd85bd2736ecc"}
+  - id: F-04
+    status: active
+    locations:
+      - {lesson: 6, quote: "Replay the daytime opening."}
+      - {lesson: 6, step: s1, field: task.instruction_en, quote: "With a receptionist, use the time-appropriate greeting and formal farewell from lesson 5."}
+    dimension: ulp_style_benchmark
+    severity: MINOR
+    claim: >-
+      The recap labels W-287 as the daytime opening while asking learners to choose greetings
+      by time. ULP 1-02 models W-287 as a general polite greeting suitable at any time
+      (search_text, ulp-1-00-lesson-notes_l0002_w002). Make the general use explicit in the
+      worked teaching and accept it in the recap. The workbook's time-specific repair can
+      still ask for the greeting that explicitly names the time.
+    evidence: {receipt: "rr-a536811aa88d232ed642"}
+  - id: F-05
+    status: active
+    locations:
+      - {lesson: 4, step: s1, field: teach, quote: "This instruction supersedes the older three-diagram note in the evidence record."}
+    dimension: no_filler_prose
+    severity: MINOR
+    claim: >-
+      The final sentence is a revision note. The preceding sentence already states the
+      complete preview from T-111, corroborated by search_text at
+      8-klas-ukrmova-zabolotnyi-2025_s0047. Keep the revision note in the changelog.
+    evidence: {receipt: "rr-1b6fa74eb02e9bd727b2"}
