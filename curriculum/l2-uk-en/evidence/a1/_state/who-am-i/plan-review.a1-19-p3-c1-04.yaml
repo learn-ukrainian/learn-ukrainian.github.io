@@ -1,0 +1,78 @@
+review_schema: 1
+taxonomy: 1
+kind: plan
+attempt:
+  review_id: "a1-19-p3-c1-04"
+  attempt_id: "a1-19-p3-c1-04"
+  manifest_sha256: "d199c5f03496d0dc5b2c42685c36e2c6474742eab971569a17c2ff503fe33db0"
+  previous_attempt_id: null
+reviewer:
+  resolved_model: "gpt-6.2-sol"
+  harness: "codex"
+  family: "openai"
+  prompt_sha256: "e4378d60dc26b44dc25fe260fb959bdb8c106148bbf8849eada33c7d5d63a0e8"
+checks:
+  # Lesson 5 brings the card, listener choice and spoken turns together in a practical close.
+  # T-205 supplies the role-play model. search_text 6-klas-ukrmova-avramenko-2023_s0007, rr-1d30d2a2f7fb6eec54fc.
+  closing_shape: clean
+  # The title and subtitle describe the introduction and pronunciation work. English prose cites Ukrainian as the material taught.
+  # search_text ulp-1-00-lesson-notes_l0003_w007, rr-82c3dcf521df3f2b8add, attests the name formula in the title.
+  title_describes_job: clean
+  # Neither the title nor the subtitle states an inventory quantity.
+  title_quantities: clean
+  # verify_words rr-961804b33b7efe667e31 and inspect_words rr-4ad8bee1345e9852932e support the lexical forms.
+  # search_text ulp-1-00-lesson-notes_l0003_w007, rr-82c3dcf521df3f2b8add, attests W-296 and W-298 as whole formulas.
+  # The paired pronunciation cues in lesson 1 are syllables.
+  quoted_forms: clean
+  # The prior learner state supplies the greeting and farewell inventory. Lessons 1–4 progress from badges and worked replies to a reusable course card.
+  # T-208 supports the fixed origin frame. search_text ulp-1-00-lesson-notes_l0004_w010, rr-5ad2779c2c52768ca2ee.
+  sequencing: clean
+  # Supported rehearsal makes the letter lessons manageable. Syllables support the origin reply and voicing has its own worked contrasts.
+  # search_text 5-klas-ukrmova-avramenko-2022_s0085 and _s0078, rr-dd12693e79a82b8a122b and rr-44a43ce3418c7174b304.
+  sizing: clean
+  # query_cefr_level confirms the doctor and student pairs and the field label at A1, PULS 3445/3443/865/863/3181.
+  # Receipts rr-839cc64177ffd7e1ff55, rr-875ed5abd28e4e8e19eb, rr-7b34952e00e1bbc01951, rr-0f850ccace59e18ae3d8, rr-f00f8dfdb265a54b1f82.
+  # PULS lacks coverage for the names, countries and formulas. GRAC cache lookups for the five common nouns were unavailable.
+  # search_text 1-klas-bukvar-zaharijchuk-2025-1_s0058, rr-86844e62803dfd43a546, attests the names.
+  # check_russian_shadow, rr-e11c90b8a1201343ac77, raised no match on the combined sample.
+  inventory: clean
+  # The activity report shows workbook matching in lessons 1, 2 and 4 and quizzes in lessons 2 and 3.
+  # Matching moves from badge reading to speaker roles to sound classification. The quizzes move from contextual choices to stress recall.
+  # verify_stress confirms W-195 and W-312 in the forms asked for, rr-0d2c75a6b75027338b4a and rr-c130297bb5767ad83768.
+  # Lesson 5 asks learners to recombine taught turns for their chosen profile and listener, then use the model to self-check.
+  activities: clean
+  # search_resources catalogue record 679 confirms the identity of V-201, rr-ced1ea8af151a5b3422e.
+  # The local audio was assessed from the bound records. Playback was unavailable in this review.
+  evidence_fit: [F-01, F-02]
+  # Lesson 3 serves S-201's syllable duty. Lessons 1–3 and the recap serve S-202's occupation duty.
+  # search_text T-203 at 5-klas-ukrmova-avramenko-2022_s0085, rr-dd12693e79a82b8a122b.
+  # search_text T-208 and T-209 at ulp-1-00-lesson-notes_l0004_w010 and _l0008_w003, rr-5ad2779c2c52768ca2ee and rr-101a67faa4e84c396233, confirms the early origin and occupation models.
+  standard_and_ulp: clean
+findings:
+  - id: F-01
+    status: active
+    locations:
+      - { lesson: 1, field: inventory.grammar.0.point, quote: "Cyrillic e (U+0435)" }
+      - { lesson: 1, field: rationale, quote: "already acquired e vowel" }
+    dimension: evidence_use
+    severity: MINOR
+    claim: >-
+      The plan names the Cyrillic glyph but types Latin e in both places. The code-point label and
+      worked cues identify the intended letter. Use Cyrillic е throughout the literacy guidance.
+      T-210 models that glyph in search_text 5-klas-ukrmova-zabolotnyi-2023_s0108.
+    expected: "Вимовляйте [л] перед [е] твердо"
+    evidence: { receipt: "rr-0347647a581caa54d2dd" }
+  - id: F-02
+    status: active
+    locations:
+      - { lesson: 2, step: s1, field: teach, quote: "Pair it with the modelled surname from T-213." }
+      - { lesson: 5, step: s1, field: task.instruction_en, quote: "echo the opening with the lesson 2 worked surname" }
+    dimension: evidence_gap
+    severity: MINOR
+    claim: >-
+      The optional spoken surname reply needs a pronunciation cue. T-213 gives the surname in
+      unstressed print, and V-218 binds the opening alone. query_ulif_records identifies the
+      surname entry ковтун#1, 98608, and gives a pedagogical stress choice for it. The pack builder
+      can bind that choice for the worked reply.
+    expected: "Ко́вту́н"
+    evidence: { receipt: "rr-025f1d0bfdfbc08d4bfb" }
