@@ -3,7 +3,7 @@ module: sounds-letters-and-hello
 level: a1
 sequence: 2
 slug: sounds-letters-and-hello
-version: '49.0'
+version: '50.0'
 title: Ukrainian sounds and first greetings
 subtitle: Useful spoken greetings, staged sound-letter links, stress and speech melody
 focus: Adult first encounters with English support, an alphabet overview, twelve acquired letters, greetings
@@ -182,6 +182,10 @@ changelog:
   the L1 a3 cues for V-123 and V-124 point to the start of their example words, as the s2 teaching models them.
   F-03 (MINOR): L2 s1 says the sound demonstration pairs five of the six vowel sounds with their letters and
   presents the sixth by ear, since the written first-person word also appears in the lesson.'
+- '50.0 (2026-12-06): Resolve Contract 1 a1-19-p2-c1-13 findings under turn-a1-21 GO (2026-12-06T11:45Z).
+  F-01 (MAJOR): L3 a1 cues the initial sound of the V-129 example word, as L3 s1 teaches it. F-02 (MINOR): L2 s1
+  taps the beats of the V-126 example word. F-05 (MINOR): L4 s1 drops its revision-note sentence. F-03 (W-236
+  CEFR row) and F-04 (L6 general greeting framing) stay as residuals.'
 arc_ref:
   level: a1
   position: 2
@@ -498,7 +502,7 @@ lessons:
     teach: Use T-107 to explain that there are six vowel sounds. Replay the isolated А and І cues and play
       the isolated Е and О cues. In V-125 the example starts with an unstressed vowel. Use the isolated Е cue
       for a clear model and explain that unstressed Е and И can sound closer, as in T-112. Replay V-126 while
-      tapping the beats and point to the vowel on beat two for И. Play the isolated vowel cue in V-133 by ear and
+      tapping the beats of its example word and point to the vowel on beat two for И. Play the isolated vowel cue in V-133 by ear and
       name it in English as the sixth vowel sound, the sound that opens the country name Ukraine in Ukrainian,
       whose letter comes in module 3. Say that this sound demonstration pairs five of the six vowel sounds with
       their letters and presents the sixth by ear, and leave its letter out of print, identification, reading and copying tasks. Introduce the form
@@ -914,7 +918,7 @@ lessons:
     type: letter-grid
     placement: inline
     focus: Play the V-129 through V-132 examples and match their opening sounds to the worked letter forms.
-      Use the start of V-129 for Н/н. Without playback, show the four matches as an unscored worked preview.
+      Use the initial sound of the V-129 example word for Н/н. Without playback, show the four matches as an unscored worked preview.
       In either route, find В, П and Р in the visible familiar greeting and read it.
     targets:
     - W-074
@@ -1179,8 +1183,7 @@ lessons:
     teach: Play V-105, V-107 and V-108 with English meaning cues. Tap the later beat in the greeting and the
       earlier beats in “morning” and “evening,” then show the engine-marked decodable greeting. Use T-103 to
       explain stress prominence. Use T-111 only to describe the contours of whole statements, questions and
-      exclamations in English as an unscored preview. This instruction supersedes the older three-diagram note
-      in the evidence record.
+      exclamations in English as an unscored preview.
     introduces:
       letters: []
       grammar:
