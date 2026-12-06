@@ -615,8 +615,12 @@ def write_manifest(
     upstream = [{"n": k, **_input(upstream_dir / f"{k}.mdx", root)} for k in range(1, n)]
     state = planned_state(level, position, n, allow_missing_prior=True, plans_dir=plans_dir, evidence_dir=evidence_dir)
     state_path = checked_existing_path(root, state_dir / f"lesson-{n}.learner-state.yaml", boundary)
+    plan_doc = yaml.safe_load(plan_path.read_text(encoding="utf-8"))
+    plan_lessons = plan_doc.get("lessons", []) if isinstance(plan_doc, dict) else []
+    plan_lesson = next((item for item in plan_lessons if isinstance(item, dict) and item.get("n") == n), None)
+    plan_lesson_kind = plan_lesson.get("kind") if isinstance(plan_lesson, dict) else None
     try:
-        immersion = lesson_immersion_payload(level, position, n, state)
+        immersion = lesson_immersion_payload(level, position, n, state, lesson_kind=plan_lesson_kind)
     except Exception as err:
         raise ManifestInputError(state_path, f"immersion rule unavailable ({err})", root) from err
     state_input = materialize_learner_state(state_path, learner_state_document(state, immersion), root)

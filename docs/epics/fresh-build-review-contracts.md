@@ -109,7 +109,7 @@ option. Beat and syllable-position questions display the target without a stress
 
 Outside A1, the manifest also pins `inputs.v1_totals` (#9166). This records activities and response opportunities by placement and type for the v1 module of the same slug, or records that no module maps to this position. The reviewer may consult that material as full-access context. For A1, the manifest omits this pin and the reviewer limits curriculum context to the fresh edition under DEC-397F-A1CLEAN. The published A1-v1 edition is reserved for the blind benchmark.
 **Judges** (each is a named check in the return file, `clean` or findings):
-- `closing_shape`, `title_describes_job`, `title_quantities`, `quoted_forms` — the four delegated checks: closing shape (b) is justified for this module (a short `teach` or `about` module carrying `closes_with_recap`; only checkpoint modules are exempt from closing-recap shapes, and an `a1-orientation` position requires the English practical recap per R-30 and R-03 while keeping `about` lessons exercise-free); module `title`, `subtitle`, and `overview_en` (A1-only concrete learner-facing English stating what is taught — actual sounds, words, forms, or cited facts — with no course, journey, or motivational filler talk; required on new A1 submissions) describe what the lessons do (R-07); **a quantity stated in a title that names an inventory noun** (letters, words, cases, tenses — not "seven days", per §2a) equals the scope sidecar; every Ukrainian word form quoted in a prose field is attested in the cited sources with a marker-free analysis in that sense (principle 2);
+- `closing_shape`, `title_describes_job`, `title_quantities`, `quoted_forms` — the four delegated checks: closing shape (b) is justified for this module (a short `teach` or `about` module carrying `closes_with_recap`; only checkpoint modules are exempt from closing-recap shapes, and an `a1-orientation` position requires an approved practical recap per R-30 and R-03 — an English practical orientation recap when closed by an `about` lesson or a normal A1 practical recap when closed by a non-`about` lesson — while `about` lessons remain exercise-free and zero-core and non-`about` lessons take the normal cumulative-core band); module `title`, `subtitle`, and `overview_en` (A1-only concrete learner-facing English stating what is taught — actual sounds, words, forms, or cited facts — with no course, journey, or motivational filler talk; required on new A1 submissions) describe what the lessons do (R-07); **a quantity stated in a title that names an inventory noun** (letters, words, cases, tenses — not "seven days", per §2a) equals the scope sidecar; every Ukrainian word form quoted in a prose field is attested in the cited sources with a marker-free analysis in that sense (principle 2);
 - `sequencing`: each lesson's `job` is reachable from the planned learner state before it — **including material an earlier, non-neighbouring position was supposed to teach and did not** (the reviewer has the full prior state for this); steps go from small theory to practice (R-27); nothing marked `chunk` in the arc is analysed; nothing the arc places later is taught here;
 - `sizing`, both directions: a lesson that crams (too much new inventory for about 45 minutes of total learner work; guidance, not a quota) and a lesson that drags (its job could be a step of its neighbour);
 - `inventory`: core words are worth teaching at this point (CEFR level and frequency from the word records), incidental words are truly incidental, recycling brings back what the learner is about to forget;
@@ -212,11 +212,14 @@ Question 3 he answered himself; on the others he said **"i accept the defaults"*
 
 Review every practical plan task, including embedded closing steps under existing job/activity
 checks. Check actual taught context (earlier built lessons/digest and earlier same-lesson steps);
-missing context is an evidence gap. Reject disguised copying, Ukrainian bypass, untaught
-constructions and wholesale model copying despite valid structural inventory. Judge useful
-contextual choice, personalization or recombination, with receipts. Early means the table's
-activity_instruction role is [en]; instructions/context/criteria are English, and its closure
-is not a story-question task. Explicit orientation uses English practical orientation instead.
+missing context is an evidence gap. For recaps outside the R-30 `a1-orientation` `kind: about`
+exception, reject disguised copying, Ukrainian bypass, untaught constructions and wholesale
+model copying despite valid structural inventory. Judge useful contextual choice,
+personalization or recombination, with receipts. Early means the table's activity_instruction
+role is [en]; instructions/context/criteria are English, and its closure is not a
+story-question task. A closing `kind: about` lesson at an explicit `a1-orientation` position
+uses English practical orientation instead (non-`about` closing lessons there follow the normal
+cumulative-core band and non-orientation recap criteria).
 Scripts do not certify semantic usefulness. The frozen held-out protocol is independent:
 25 cases (6 valid, 9 structural, 4 semantic, 6 selector); qualified Sources-backed review
 judges shuffled valid controls and semantic failures. Any false accept/reject stops landing.

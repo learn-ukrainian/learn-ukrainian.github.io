@@ -135,7 +135,7 @@ Size the lesson to its job and content. About 45 minutes of total learner work, 
 ### Immersion Payload
 - **Band Key**: {{ immersion.band_key }}
 {% if immersion.advisory_uk_share %}- **Advisory Ukrainian Share**: {{ immersion.advisory_uk_share[0] }}-{{ immersion.advisory_uk_share[1] }}%
-{% else %}- **English orientation**: no advisory-share target; overview exemplars only; zero new core words.
+{% else %}- **English orientation (`about` lesson)**: no advisory-share target; overview exemplars only; zero new core words.
 {% endif %}- **Not checked**: lesson_structural_minimums_not_calibrated
 - **Permitted Languages Per Field Role**:
 {% for role, langs in immersion.permitted_languages.items() %}
@@ -293,12 +293,17 @@ The assembler prints its English context, instruction, response mode, observable
 criteria and permitted print directly, after the supporting blocks of the closing step.
 Do not echo or rewrite those fields, add a task block, or invent a decision field in the draft.
 {% if is_about %}Supply only the declared support blocks, preserving step order (no activities).{% else %}Supply only the declared support blocks and activities, preserving step order.{% endif %}
-Early A1 means activity_instruction allows only [en] in the immersion payload/table.
+{% if immersion.band_key == "a1-orientation" %}This closing `about` lesson is in the explicit `a1-orientation` band (R-30, C-9741):
+use an English practical orientation recap with no Ukrainian production requirement, no
+new core words, and Ukrainian overview exemplars only.
+{% else %}Early A1 means activity_instruction allows only [en] in the immersion payload/table.
 Early closing recaps use practical application, not story comprehension questions.
-A story is optional support; copying alone cannot accomplish the task. The learner must
-process taught Ukrainian and make a contextual choice, personalize or recombine it.
+A story is optional support; copying alone cannot accomplish the task. For non-orientation
+recaps (`band_key != a1-orientation`), the learner must process taught Ukrainian and make
+a contextual choice, personalize or recombine it.
 For an embedded recap, earlier teaching steps in this same lesson count as taught;
 nothing introduced at or after the closing step is available to it.
-English orientation is an explicit exception: English practical orientation recap,
-no Ukrainian production requirement, no new core words, Ukrainian overview exemplars only.
-{% endif %}
+English orientation applies per lesson to `about` lessons at an explicit `a1-orientation`
+position only (R-30, C-9741); non-`about` lessons at an `a1-orientation` position follow
+their normal cumulative-core A1 band and practical recap rules.
+{% endif %}{% endif %}

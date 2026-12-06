@@ -176,8 +176,9 @@ def sha256_bytes(data: bytes) -> str:
 _CODE_ROOTS = ("schemas", "scripts")
 _PLAN_SCHEMA_REL = "schemas/module-plan-v2.schema.json"
 _PRE_REV2_PLAN_SCHEMA_SHA = "112982f5ff3a7477596a52dce0003e3c7cf9579c98a41eca068a31f6087776e2"
-# Receipt-proven A1 promotions from before revision 3 (#13718) or before the
-# about-lesson / overview_en plan revision can retain these exact pre-revision
+# Receipt-proven A1 promotions from before revision 3 (#13718), before the
+# about-lesson / overview_en plan revision (#13730), or before the per-lesson
+# R-30 orientation revision (C-9741 / D3) can retain these exact pre-revision
 # pins. Both ends are pinned so a later input change still makes a review stale.
 _A1_CHOICE_REVISION_PINS: dict[str, tuple[frozenset[str], str]] = {
     _PLAN_SCHEMA_REL: (
@@ -202,8 +203,15 @@ _A1_CHOICE_REVISION_PINS: dict[str, tuple[frozenset[str], str]] = {
             "95fdd334462beb9e647322327db9cc94f0c13b5a567ddbc6575cf8c2155b6820",
             "e18e6bbcabc4f11c14f3f134f2e2302a9e6773efe45126d9a28c6c0ca588cd09",
             "6d358674cd0fc49023d3d74a8db65c1b8308cc322532e9695348fbea2c48df1c",
+            "aeccbbd4dc6b7cbde95d474ec4343f341fc673f879f8734bef62a358588de13c",
         }),
-        "aeccbbd4dc6b7cbde95d474ec4343f341fc673f879f8734bef62a358588de13c",
+        "78aa6b9aa0ddd9aed579028bed0c04413660d9dbf9a33eb64485d9dc6d6744d6",
+    ),
+    REQUIREMENTS_REL: (
+        frozenset({
+            "fbbe55990264441591b3158adb928621da26bf726c620729bcddd4f6b17ed67f",
+        }),
+        "331a3e0771cb2094072251898b35e6c2374af8d51938ef2b7f200e357a1559f0",
     ),
     "schemas/fresh-activity-constraints-v1.json": (
         frozenset({

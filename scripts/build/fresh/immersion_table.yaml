@@ -157,7 +157,7 @@ b2+:
     resource_line: [en, uk]
 
 a1-orientation:
-  contract_citation: "scripts/curriculum/pedagogy_config.py IMMERSION_POLICIES (#10105 explicit English orientation; overview exemplars only)"
+  contract_citation: "scripts/curriculum/pedagogy_config.py IMMERSION_POLICIES (#10105, C-9741 explicit English orientation for about lessons at an a1-orientation position; overview exemplars only)"
   roles:
     narration: [en]
     dialogue_line: [uk]

@@ -931,8 +931,14 @@ class ReviewGates(Gates):
             return
         orientation = any(p.position == self.plan["arc_ref"]["position"] and p.band_key == "a1-orientation"
                           for p in self.arc or [])
-        if orientation and any(lesson["inventory"]["vocabulary"]["core"] for lesson in self.plan["lessons"]):
-            self.fail(codes.ORIENTATION_CORE_WORDS, "English orientation adds zero core words", None)
+        if orientation:
+            for lesson in self.plan["lessons"]:
+                if lesson["kind"] == "about" and lesson["inventory"]["vocabulary"]["core"]:
+                    self.fail(
+                        codes.ORIENTATION_CORE_WORDS,
+                        "English orientation (about lessons) adds zero core words",
+                        lesson["n"],
+                    )
         base, _base_reason = self._base_layer
         earlier, _earlier_reason = self._earlier_introduced
         available = set(base or ()) | set(earlier or ())
@@ -982,7 +988,7 @@ class ReviewGates(Gates):
                         self.fail(codes.RECAP_TASK_INVENTORY, "recap grammar unavailable before this step", lesson["n"], step_id)
                     if not step.get("evidence") or not set(step["evidence"]) <= self.pack.ids:
                         self.fail(codes.RECAP_TASK_INVENTORY, "recap requires known evidence", lesson["n"], step_id)
-                    band = "a1-orientation" if orientation else immersion_config.compute_immersion_band(
+                    band = "a1-orientation" if (orientation and lesson["kind"] == "about") else immersion_config.compute_immersion_band(
                         "a1", self.plan["arc_ref"]["position"], {"cumulative_vocabulary": len(core - set(base or ()))})["key"]
                     early = get_immersion_table()[band]["roles"]["activity_instruction"] == ["en"]
                     linked = set(step.get("practice") or [])

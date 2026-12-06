@@ -219,7 +219,7 @@ def test_render_lesson_prompt_uncited_pending_form(sample_plan_entry, sample_lea
         cited_records=sample_cited_records,
         learner_state=sample_learner_state,
         word_store=SAMPLE_WORD_STORE,
-        immersion=compute_immersion_payload("a1", arc_position=1, lesson_n=1, cumulative_core_count=0),
+        immersion=compute_immersion_payload("a1", arc_position=1, lesson_n=1, cumulative_core_count=0, lesson_kind="teach"),
         level="a1",
         slug="sounds-intro",
         lesson_n=1,
@@ -325,7 +325,7 @@ def test_check_fails_uncited_record_id_anywhere_in_prompt(
     sample_plan_entry, sample_learner_state, sample_cited_records
 ):
     """Finding 5: Uncited ID scan covers the WHOLE rendered prompt (outside the delimited schema exemplar)."""
-    imm_payload = compute_immersion_payload("a1", arc_position=1, lesson_n=1, cumulative_core_count=0)
+    imm_payload = compute_immersion_payload("a1", arc_position=1, lesson_n=1, cumulative_core_count=0, lesson_kind="teach")
     card_path = CARDS_DIR / "a1.md"
 
     rendered = render_lesson_prompt(
@@ -355,7 +355,7 @@ def test_check_fails_uncited_record_id_anywhere_in_prompt(
 
 def test_check_fails_unauthorized_lesson_number(sample_plan_entry, sample_learner_state, sample_cited_records):
     """Finding 5: Enforce nothing from another lesson by number."""
-    imm_payload = compute_immersion_payload("a1", arc_position=1, lesson_n=1, cumulative_core_count=0)
+    imm_payload = compute_immersion_payload("a1", arc_position=1, lesson_n=1, cumulative_core_count=0, lesson_kind="teach")
     card_path = CARDS_DIR / "a1.md"
 
     rendered = render_lesson_prompt(
@@ -384,7 +384,7 @@ def test_check_honors_style_card_path(sample_plan_entry, sample_learner_state, s
     custom_card.write_text(card_text, encoding="utf-8")
     expected_sha = hashlib.sha256(card_text.encode("utf-8")).hexdigest()
 
-    imm_payload = compute_immersion_payload("a1", arc_position=1, lesson_n=1, cumulative_core_count=0)
+    imm_payload = compute_immersion_payload("a1", arc_position=1, lesson_n=1, cumulative_core_count=0, lesson_kind="teach")
 
     rendered = render_lesson_prompt(
         plan_entry=sample_plan_entry,
@@ -464,7 +464,7 @@ def _render_state_prompt(plan_entry, state, cited, *, recap: bool = False, **kw)
     common = dict(
         cited_records=cited,
         learner_state=state,
-        immersion=compute_immersion_payload("a1", arc_position=2, lesson_n=3, cumulative_core_count=2),
+        immersion=compute_immersion_payload("a1", arc_position=2, lesson_n=3, cumulative_core_count=2, lesson_kind="teach"),
         level="a1",
         slug="sounds-intro",
         lesson_n=1,
@@ -494,7 +494,11 @@ def test_read_only_writer_prompt_contract(request, sample_plan_entry, sample_cit
         cited_records=sample_cited_records,
         learner_state=state,
         immersion=compute_immersion_payload(
-            "a1", arc_position=state.position, lesson_n=n, cumulative_core_count=state.cumulative_core_count
+            "a1",
+            arc_position=state.position,
+            lesson_n=n,
+            cumulative_core_count=state.cumulative_core_count,
+            lesson_kind="recap" if recap else "teach",
         ),
         level="a1",
         slug=plan["slug"],
@@ -713,7 +717,7 @@ def test_cited_formula_record_renders_in_the_writer_prompt(sample_plan_entry, sa
         cited_records=cited,
         learner_state=sample_learner_state,
         word_store=SAMPLE_WORD_STORE,
-        immersion=compute_immersion_payload("a1", arc_position=1, lesson_n=1, cumulative_core_count=0),
+        immersion=compute_immersion_payload("a1", arc_position=1, lesson_n=1, cumulative_core_count=0, lesson_kind="teach"),
         level="a1",
         slug="sounds-intro",
         lesson_n=1,
@@ -840,7 +844,9 @@ def _render(plan_entry, learner_state, cited, *, recap=False):
         cited_records=cited,
         learner_state=learner_state,
         word_store=SAMPLE_WORD_STORE,
-        immersion=compute_immersion_payload("a1", arc_position=1, lesson_n=1, cumulative_core_count=0),
+        immersion=compute_immersion_payload(
+            "a1", arc_position=1, lesson_n=1, cumulative_core_count=0, lesson_kind=plan_entry.get("kind", "teach")
+        ),
         level="a1",
         slug="sounds-intro",
         lesson_n=1,
@@ -1071,7 +1077,7 @@ def test_lesson_without_consolidation_renders(sample_plan_entry, sample_learner_
         cited_records=ALL_KINDS,
         learner_state=state_l2,
         word_store=SAMPLE_WORD_STORE,
-        immersion=compute_immersion_payload("a1", arc_position=1, lesson_n=2, cumulative_core_count=0),
+        immersion=compute_immersion_payload("a1", arc_position=1, lesson_n=2, cumulative_core_count=0, lesson_kind="about"),
         level="a1",
         slug="sounds-intro",
         lesson_n=2,
@@ -1079,6 +1085,7 @@ def test_lesson_without_consolidation_renders(sample_plan_entry, sample_learner_
     )
     assert "### Activities" not in prompt_l2
     assert "### Approved practical recap task" in prompt_l2
+    assert "process taught Ukrainian" not in prompt_l2
     assert _check(prompt_l2, about_l2, state_l2).errors == []
 
     recap_no_acts = {k: v for k, v in plan.items() if k != "activities"}
@@ -1100,7 +1107,7 @@ def test_structured_activity_constraints_render_even_when_empty(
         cited_records=sample_cited_records,
         learner_state=sample_learner_state,
         word_store=SAMPLE_WORD_STORE,
-        immersion=compute_immersion_payload("a1", arc_position=1, lesson_n=1, cumulative_core_count=0),
+        immersion=compute_immersion_payload("a1", arc_position=1, lesson_n=1, cumulative_core_count=0, lesson_kind="teach"),
         level="a1",
         slug="sounds-intro",
         lesson_n=1,

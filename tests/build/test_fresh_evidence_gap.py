@@ -143,7 +143,7 @@ def module_build(tmp_path, monkeypatch):
     monkeypatch.setattr(cli, "_load_cited_records", lambda *a: {})
     monkeypatch.setattr(module, "planned_state", lambda *a, **kw: object())
     monkeypatch.setattr(module, "grammar_points", lambda *a: [])
-    monkeypatch.setattr(module, "lesson_immersion_payload", lambda *a: {})
+    monkeypatch.setattr(module, "lesson_immersion_payload", lambda *a, **kw: {})
     monkeypatch.setattr(module, "render_lesson_prompt", lambda *a, **kw: "fixture prompt")
     monkeypatch.setattr(module, "check_rendered_prompt", lambda *a, **kw: SimpleNamespace(passed=True, errors=[]))
     monkeypatch.setattr(module, "preflight_lesson", lambda *a, **kw: SimpleNamespace(passed=True))

@@ -2928,6 +2928,7 @@ def check_9_stress_and_render(
             arc_position=arc_position,
             lesson_n=lesson_n,
             cumulative_core_count=cumulative_core_count,
+            lesson_kind=lesson_entry.get("kind"),
         )
         immersion_band_key = band.band_key
     except Exception as exc:
