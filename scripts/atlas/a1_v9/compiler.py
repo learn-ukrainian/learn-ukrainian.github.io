@@ -1,9 +1,10 @@
 """Compile frozen A1 selections into canonical `word-card.v3` records (design v9).
 
 Mechanical facts (identity, POS, forms, stress, synthesized cells, dictionary partition,
-senses, government, aspect partners) come from read-only store readers. The one editorial
-choice on a card, its example, stays a candidate off the learner card until the full-passage
-admission and independent review of design §6.A exist. Ukrainian is the only card language: there are
+senses, government, aspect partners) come from read-only store readers. The editorial choices,
+a homonym card's dictionary partition and a card's example, are recorded decisions checked against
+the stores; an example reaches the learner card only through the full-passage admission and
+independent review of design §6.A (`examples.admit`). Ukrainian is the only card language: there are
 no translations and the English toggle defaults to off everywhere.
 """
 
@@ -15,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from . import dictionary as dic
+from .examples import ADMISSIONS, admit, meaning_form_link
 from .paradigm import (
     AuxForms,
     StressContext,
@@ -30,7 +32,7 @@ from .paradigm import (
     verb_column,
     verb_derivatives,
 )
-from .sources import ACUTE, Refusal, SourceReaders, digest, require
+from .sources import ACUTE, Refusal, SourceReaders, digest, plain, require
 
 ROOT = Path(__file__).resolve().parents[3]
 REGISTRY = "registry/atlas/a1-v9"
@@ -64,6 +66,8 @@ ULIF_POS = {
     "intj": ("вигук",),
 }
 INVARIABLE = ("adv", "prep", "conj", "part", "intj")
+PRINTED_GENDER = re.compile(r"(?<![\w-])(ч|ж|с)\.(?=[,\s]|$)")
+HOMONYM_FORM_HOLDS = ("held:meaning_form_link_unresolved", "held:homonym_ulif_entry_missing")
 GENDERS = {"m": "чоловічий рід", "f": "жіночий рід", "n": "середній рід"}
 PRON_TYPES = {
     "pers": "особовий",
@@ -258,6 +262,106 @@ def ulif_binding(
         "label": entry["label"],
         "sha256": entry["sha256"],
     }
+
+
+def decided_ulif_binding(
+    readers: SourceReaders, lemma: str, teaching: str, picks: list[dict[str, Any]], decided_by: str
+) -> dict[str, Any]:
+    """The ULIF entries a recorded homonym-card decision names, each checked against its own gloss.
+
+    ULIF may split one dictionary homonym into several entries by sense (зв'язо́к: «засіб
+    спілкування …» and «відносини, стосунки …»). A card may bind several only when they print
+    the same stressed headword; every slot then needs one agreeing reading across them.
+    """
+    if not picks:
+        # A numbered dictionary homonym that no ULIF entry carries (кава III): no stress source.
+        return {"state": "unresolved:homonym_ulif_entry_missing", "decided_by": None, "candidates": []}
+    fetched = {e["id"]: e for e in readers.ulif_entries(lemma) if e["status"] == "ok"}
+    chosen = []
+    for pick in picks:
+        entry = fetched.get(pick["ulif_entry_id"])
+        require(entry is not None, f"homonym_decision_entry_not_candidate:{pick['ulif_entry_id']}")
+        assert entry is not None
+        require(entry["label"].startswith(ULIF_POS[teaching]), f"homonym_decision_pos_mismatch:{entry['id']}")
+        require(
+            entry["gloss"] and entry["gloss"] == pick["sense_gloss"], f"homonym_decision_gloss_mismatch:{entry['id']}"
+        )
+        chosen.append(entry)
+    require(chosen and len({e["headword"] for e in chosen}) == 1, f"homonym_decision_stress_differs:{lemma}")
+    return {
+        "decided_by": "; ".join(f"ulif_dictua_entries:{e['id']} sense_gloss {e['gloss']}" for e in chosen)
+        + f" ({decided_by})",
+        "state": "bound",
+        "ulif_entry_id": chosen[0]["id"],
+        "ulif_entry_ids": [e["id"] for e in chosen],
+        "headword": chosen[0]["headword"],
+        "label": chosen[0]["label"],
+        "sha256": chosen[0]["sha256"],
+    }
+
+
+def printed_genitive_conflict(
+    source: dict[str, Any], part: dict[str, Any], forms: list[dict[str, Any]]
+) -> dict[str, Any] | None:
+    """A homonym header's printed genitive that no form of the shared VESUM entry ends with.
+
+    СУМ-20 and ВТС print a noun's genitive singular after the head («КОСА́¹, и́, ж.»; «I
+    зв'`язок-зка, ч.»; «СТІЛ¹, стола́ і сто́лу, ч.»). A homonym card shares its VESUM entry
+    only when every printed alternative is the ending of one of that entry's genitive
+    singular forms; otherwise the meaning-to-forms link is in conflict (design §4.A.3).
+    """
+    text = source["article_text"]
+    start, end = part["span"]
+    segment = text[start:end]
+    if source["table"] == "slovnyk_me_entries":
+        match = re.match(r"[IVX]+\s+([^,]+),", segment)
+    else:
+        match = re.match(r"\S+?,\s*([^,]+),", segment)
+    if not match:
+        return None
+    printed = match.group(1).strip()
+    if "-" in printed and not printed.startswith("-"):
+        printed = "-" + printed.rsplit("-", 1)[1]
+    # VESUM marks a singular noun form by its gender (m, f, n), a plural one by `p`.
+    genitives = {
+        f["form"]
+        for f in forms
+        if is_clean(f["tags"]) and "v_rod" in tag_parts(f["tags"]) and "p" not in tag_parts(f["tags"])
+    }
+    alternatives = [plain(a).replace("`", "").lstrip("-").strip() for a in re.split(r"\s+і\s+", printed)]
+    if all(alt and any(g.endswith(alt) for g in genitives) for alt in alternatives):
+        return None
+    return {
+        "kind": "printed_genitive_not_in_vesum_entry",
+        "printed": printed,
+        "locator": dic._locator(source, start + match.start(1), start + match.end(1)),
+        "vesum_genitive_singular": sorted(genitives),
+    }
+
+
+def decided_dictionary_block(
+    readers: SourceReaders, lemma: str, decision: dict[str, Any], binding: dict[str, Any]
+) -> tuple[dict[str, Any], dict[str, Any] | None]:
+    """The dictionary homonym a recorded decision names, checked against the store."""
+    table, source_id = decision["table"], decision["id"]
+    pool = readers.sum20_official(lemma) + readers.sum20_mirror(lemma) + readers.vts(lemma)
+    source = next((s for s in pool if s["table"] == table and s["id"] == source_id), None)
+    require(source is not None, f"homonym_decision_source_not_served:{table}:{source_id}")
+    assert source is not None
+    require(source["sha256"] == decision["sha256"], f"homonym_decision_source_changed:{table}:{source_id}")
+    part = dic.explicit_partition(source, lemma, decision["partition"])
+    require(part is not None, f"homonym_decision_partition_missing:{table}:{source_id}:{decision['partition']}")
+    assert part is not None
+    head = part["head"]
+    if ACUTE in head and binding["state"] == "bound":
+        # A printed stressed head must be the bound ULIF headword: за́мок is never замо́к.
+        require(head == binding["headword"].lower(), f"homonym_decision_head_stress_mismatch:{decision['partition']}")
+    block = dic.senses(source, part)
+    block["aspect_heads"], block["aspect_references"] = [], []
+    block["state"] = "bound"
+    block["redirect"] = None
+    conflict = printed_genitive_conflict(source, part, readers.entry_forms(decision["vesum_entry_id"]))
+    return block, conflict
 
 
 # ---------------------------------------------------------------------- dictionary
@@ -546,13 +650,18 @@ def _all_cells(paradigm: dict[str, Any]) -> list[dict[str, Any]]:
     return cells
 
 
-def _ulif_confirmed(form: dict[str, Any]) -> bool:
+def _ulif_confirmed(form: dict[str, Any], stress: StressContext | None = None) -> bool:
+    if form["stress"]["state"] == "none":
+        # A one-syllable form carries no stress mark; the bound ULIF entry must list it (стіл).
+        return stress is not None and stress.lists(form["plain"], form["tags"])
     return form["stress"]["state"] == "marked" and any(
         ev.startswith("ulif_forms:") for reading in form["stress"]["readings"] for ev in reading["evidence"]
     )
 
 
-def omit_unverified_variants(paradigm: dict[str, Any], bound: bool) -> list[dict[str, Any]]:
+def omit_unverified_variants(
+    paradigm: dict[str, Any], bound: bool, stress: StressContext | None = None
+) -> list[dict[str, Any]]:
     """Leave off an extra VESUM variant that ULIF does not confirm, when the slot has a ULIF form.
 
     A card shows the forms of the bound ULIF paradigm. A further VESUM variant in the same slot
@@ -565,7 +674,7 @@ def omit_unverified_variants(paradigm: dict[str, Any], bound: bool) -> list[dict
     if not bound:
         return omitted
     for cell in _all_cells(paradigm):
-        if cell["form_state"] != "attested" or not any(_ulif_confirmed(f) for f in cell["forms"]):
+        if cell["form_state"] != "attested" or not any(_ulif_confirmed(f, stress) for f in cell["forms"]):
             continue
         # Only a variant ULIF does not list: a homograph ULIF lists with competing stresses blocks.
         unlisted = {"unresolved:trie_only", "unresolved:ulif_slot_omitted"}
@@ -592,7 +701,11 @@ def compile_card(
     aux: AuxForms,
     selection_ids: dict[str, str],
     homonym_decisions: dict[str, dict[str, Any]] | None = None,
+    homonym: dict[str, Any] | None = None,
+    admission: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
+    """One card. `homonym` is a recorded homonym-card decision (one dictionary homonym of the
+    selected spelling); `admission` is the recorded example pick for this card, if any."""
     lemma = selection["text"]
     entry_id = selection["entry"]["entry_id"]
     forms = readers.entry_forms(entry_id)
@@ -625,7 +738,12 @@ def compile_card(
     elif len(entries) > 1:
         holds.append("held:meaning_form_link_unreviewed")
     decision = (homonym_decisions or {}).get(selection["word_id"])
-    binding = ulif_binding(readers, lemma, teaching, aspect, decision, cite["tags"])
+    conflict = None
+    if homonym is not None:
+        require(teaching != "verb" and decision is None, f"homonym_card_unsupported:{selection['word_id']}")
+        binding = decided_ulif_binding(readers, lemma, teaching, homonym["ulif"], homonym["decided_by"])
+    else:
+        binding = ulif_binding(readers, lemma, teaching, aspect, decision, cite["tags"])
     stress = StressContext(readers, lemma, binding)
     headword_stress = stress.helper(lemma, cite["tags"])
     head_readings = [r["reading"].lower() for r in headword_stress["readings"]]
@@ -633,6 +751,22 @@ def compile_card(
         # Several clean VESUM entries split this spelling (дива́н -а / -у): until a review links a
         # meaning to these forms, no dictionary homonym is bound to the card (design §4.A.3).
         block: dict[str, Any] = {"state": "held_identity", "senses": []}
+    elif homonym is not None:
+        block, conflict = decided_dictionary_block(
+            readers, lemma, {**homonym["dictionary"], "vesum_entry_id": entry_id}, binding
+        )
+        if binding["state"] != "bound":
+            holds.append("held:homonym_ulif_entry_missing")
+        elif conflict is None and label_facts(binding["label"])["anim"] != ("anim" in tag_parts(cite["tags"])):
+            conflict = {
+                "kind": "ulif_animacy_differs_from_vesum_entry",
+                "ulif": f"ulif_dictua_entries:{binding['ulif_entry_id']} {binding['label']}",
+                "vesum": cite["tags"],
+            }
+        if conflict:
+            # The homonym's printed genitive is not a form of the shared VESUM entry (зв'я́зок
+            # «-зка» against зв'язку): forms are never borrowed across the conflict.
+            holds.append("held:meaning_form_link_unresolved")
     else:
         block = dictionary_block(readers, lemma, teaching, head_readings)
     if block["state"] not in ("bound", "held_identity"):
@@ -715,12 +849,33 @@ def compile_card(
         if teaching == "noun":
             number, restrictions = noun_number(table, forms, binding, block)
         paradigm = {"profile": "nominal", "table": table, "number": number}
+    withheld_reason = next((h for h in holds if h in HOMONYM_FORM_HOLDS), None) if homonym else None
+    if withheld_reason:
+        # The dictionary homonym and the shared VESUM entry disagree, or ULIF has no entry for this
+        # homonym: no table of another reading's forms is shown (design §4.A.3).
+        paradigm = {"profile": "withheld", "reason": withheld_reason.removeprefix("held:"), "cells": []}
+        restrictions, withheld = [], []
     if teaching in ("noun",):
         gender = next((GENDERS[g] for g in ("m", "f", "n") if g in parts), None)
         # A plural-only noun has no grammatical gender: it is stated under number instead.
         grammar["gender"] = None if "ns" in parts else gender
         grammar["number"] = "тільки множина (множинний іменник)" if "ns" in parts else None
         grammar["animacy"] = "істота" if "anim" in parts else "неістота" if "inanim" in parts else None
+        if withheld_reason:
+            # The shared VESUM entry is not this homonym's: its gender and animacy are not either. Only
+            # what this homonym's own ULIF label prints is shown; nothing is inferred from an absence.
+            if binding["state"] == "bound":
+                facts = label_facts(binding["label"])
+            else:
+                # No ULIF entry: the gender the dictionary header prints for this homonym («III -и, ж.»).
+                printed = set(PRINTED_GENDER.findall((block.get("header") or {}).get("text") or ""))
+                facts = {
+                    "gender": {"ч": "m", "ж": "f", "с": "n"}[printed.pop()] if len(printed) == 1 else None,
+                    "anim": False,
+                }
+            grammar["gender"] = GENDERS.get(facts["gender"] or "")
+            grammar["number"] = None
+            grammar["animacy"] = "істота" if facts["anim"] else None
     if teaching == "pron":
         grammar["pron_type"] = [PRON_TYPES[t] for t in PRON_TYPES if t in parts]
     for bound in binding.get("by_aspect", [binding]):
@@ -729,22 +884,45 @@ def compile_card(
             # Homonyms with different stress (дя́кувати / дякува́ти) that СУМ-20 does not separate.
             holds.append("held:ulif_homonyms_unseparated")
     bound = all(b["state"] == "bound" for b in binding.get("by_aspect", [binding]))
-    omitted_variants = omit_unverified_variants(paradigm, bound)
+    # Only a decided single-lexeme binding lists forms to compare with (стіл: ULIF 179748).
+    listing = stress if teaching != "verb" and binding.get("decided_by") else None
+    omitted_variants = omit_unverified_variants(paradigm, bound, listing)
     cells = _all_cells(paradigm)
     blocking = sorted({code for cell in cells for code in blockers(cell)})
     blocked_cells = [cell["slot"] for cell in cells if blockers(cell)]
     notes = sorted({code for cell in cells for code in notices(cell)})
     own_forms = {f["form"].lower() for f in forms if is_clean(f["tags"])}
-    example = choose_example(readers, block, own_forms) if block["state"] == "bound" else None
+    card_id = homonym["card_id"] if homonym else selection["card_id"]
+    identity = {
+        "vesum_entry_ids": own_entries if teaching == "verb" else ([] if withheld_reason else [entry_id]),
+        "vesum_citation": None if withheld_reason else [cite["id"], cite["tags"]],
+        "ulif": binding,
+        "dictionary": {k: block.get(k) for k in ("source", "id", "sha256", "partition", "redirect")},
+    }
     examples = []
-    if example:
+    admitted = None
+    if admission is not None and block["state"] == "bound" and not holds and not blocking:
+        admitted = admit(readers, admission, card_id, block["senses"], own_forms, meaning_form_link(identity))
+        if admitted["state"] == "admitted":
+            examples.append(admitted)
+        else:
+            reason = admitted["reason"].split(":")[0]
+            notes.append(reason if reason.startswith("example_") else "example_" + reason)
+    elif admission is not None:
+        # A recorded pick is never admitted on a held or blocked card; the audit says so.
+        notes.append("example_card_not_ready")
+    example = choose_example(readers, block, own_forms) if block["state"] == "bound" and not examples else None
+    if admitted is not None and admitted["state"] != "admitted":
+        # The recorded pick did not pass admission: it stays in the audit, never on the card.
+        examples.append({**admitted, "review": {"state": "pending_admission", "reason": admitted["reason"]}})
+    elif example:
         # Design §6.A admits an example only from a full-passage admission with an independent
         # review bound to the example, its sense and its meaning-to-forms link. No such admission
         # exists for dictionary illustrations here, so every example stays a candidate.
         examples.append(
             {**example, "review": {"state": "pending_admission", "reason": "design_6a_passage_admission_required"}}
         )
-    else:
+    elif not examples:
         notes.append("example_unavailable")
     for sense in block.get("senses") or []:
         # Records keep the source span of every quotation, never the copied quotation text.
@@ -752,7 +930,7 @@ def compile_card(
     # An example is an editorial choice (design §6.3): until an independent APPROVE binds its
     # digest it is a candidate, kept off the learner card, and it never gates the forms.
     for example in examples:
-        if example["review"]["state"] != "approved":
+        if example.get("state") != "admitted":
             notes.append("example_candidate_" + example["review"]["state"])
     if blocking:
         status = "blocked"
@@ -762,17 +940,22 @@ def compile_card(
         status = "ready"
     return {
         "schema": SCHEMA,
-        "card_id": selection["card_id"],
+        "card_id": card_id,
         "word_id": selection["word_id"],
         "headword": lemma,
+        "homonym": (
+            {
+                "key": homonym["homonym_key"],
+                "label": homonym["dictionary"]["partition"],
+                "a1_view": homonym["a1_view"],
+                "meaning_form_conflict": conflict,
+            }
+            if homonym
+            else None
+        ),
         "stress": headword_stress,
         "grammar": grammar,
-        "identity": {
-            "vesum_entry_ids": own_entries if teaching == "verb" else [entry_id],
-            "vesum_citation": [cite["id"], cite["tags"]],
-            "ulif": binding,
-            "dictionary": {k: block.get(k) for k in ("source", "id", "sha256", "partition", "redirect")},
-        },
+        "identity": identity,
         "senses": block.get("senses") or [],
         "dictionary_header": block.get("header"),
         "aspect_partners": partners,
@@ -781,7 +964,7 @@ def compile_card(
         "withheld": withheld,
         "omitted_variants": omitted_variants,
         "examples": examples,
-        "views": {"a1": {"sense_id": None}},
+        "views": {"a1": {"sense_id": None}} if homonym is None or homonym["a1_view"] else {},
         "translations": {},
         "default_toggle_state": "off",
         "publication": {
@@ -801,6 +984,18 @@ def load_json(root: Path, rel: str) -> Any:
     return json.loads((root / rel).read_text())
 
 
+def check_homonym_group(word_id: str, selection: dict[str, Any], group: dict[str, Any]) -> None:
+    """One card per dictionary homonym: the selection's card ID is the A1 card, every ID is unique."""
+    cards = group["cards"]
+    ids = [card["card_id"] for card in cards]
+    require(len(set(ids)) == len(ids), f"homonym_card_id_repeated:{word_id}")
+    require(all(re.fullmatch(r"wc_[0-9a-hjkmnp-tv-z]{12}", i) for i in ids), f"homonym_card_id_malformed:{word_id}")
+    a1 = [card for card in cards if card["a1_view"]]
+    require(len(a1) == 1 and a1[0]["card_id"] == selection["card_id"], f"homonym_a1_card_not_selection_id:{word_id}")
+    keys = [card["homonym_key"] for card in cards]
+    require(len(set(keys)) == len(keys), f"homonym_key_repeated:{word_id}")
+
+
 def compile_pilot(root: Path, readers: SourceReaders) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     pilot = load_json(root, PILOT)
     selection_doc = load_json(root, SELECTION)
@@ -809,19 +1004,44 @@ def compile_pilot(root: Path, readers: SourceReaders) -> tuple[list[dict[str, An
         r["text"]: r["card_id"] for r in selection_doc["records"] if r["status"] == "selected" and r.get("card_id")
     }
     aux = AuxForms(readers)
+    admissions_doc = load_json(root, ADMISSIONS) if (root / ADMISSIONS).exists() else {"admissions": {}}
+    admissions = admissions_doc["admissions"]
+    homonym_cards = pilot.get("homonym_cards") or {}
     out = []
     for word_id in pilot["word_ids"]:
         selection = records.get(word_id)
         if selection is None or selection["status"] != "selected" or not selection.get("card_id"):
             raise Refusal(f"selection_not_allocated:{word_id}")
         try:
-            out.append(compile_card(selection, readers, aux, selection_ids, pilot.get("homonym_decisions")))
+            group = homonym_cards.get(word_id)
+            if group is None:
+                out.append(
+                    compile_card(
+                        selection,
+                        readers,
+                        aux,
+                        selection_ids,
+                        pilot.get("homonym_decisions"),
+                        admission=admissions.get(selection["card_id"]),
+                    )
+                )
+                continue
+            check_homonym_group(word_id, selection, group)
+            for card in group["cards"]:
+                homonym = {**card, "decided_by": group["decided_by"]}
+                out.append(
+                    compile_card(selection, readers, aux, selection_ids, None, homonym, admissions.get(card["card_id"]))
+                )
         except Refusal as refusal:
             raise Refusal(f"{word_id}:{refusal}") from refusal
+    compiled = {record["card_id"] for record in out}
+    stray = sorted(set(admissions) - compiled)
+    require(not stray, "admission_for_unknown_card:" + ",".join(stray))
     receipt = {
         "schema": "a1-v9-receipt.v1",
         "pins": readers.pins(),
         "pilot_sha256": digest(pilot),
+        "admissions_sha256": digest(admissions_doc),
         "selection_sha256": digest(selection_doc),
         "records_sha256": digest(out),
         "count": len(out),

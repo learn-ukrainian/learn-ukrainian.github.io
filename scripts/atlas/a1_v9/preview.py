@@ -35,8 +35,18 @@ REASONS = {
     "held:dictionary_entry_missing": "немає статті в дозволених словниках",
     "held:dictionary_pos_mismatch": "частина мови у словнику не збігається",
     "optional_stress_unresolved": "наголос необов'язкової форми не підтверджено",
-    "example_unavailable": "у першому значенні статті немає прикладу, доступного на рівні A1",
+    "example_unavailable": "на картці немає схваленого прикладу",
     "example_candidate_pending_admission": "кандидат прикладу чекає допуску уривка і незалежної перевірки",
+    "example_admission_review_missing": "незалежний рецензент ще не схвалив вибраного прикладу",
+    "example_admission_review_rejected": "незалежний рецензент відхилив вибраний приклад",
+    "example_card_not_ready": "прикладу не допускаємо, доки картка не готова до публікації",
+    "example_admission_review_reopened": "приклад змінено після перевірки, потрібна нова перевірка",
+    "example_admission_review_not_independent": "рецензент прикладу не є незалежним",
+    "example_in_excluded_scope": (
+        "уривок не може бути джерелом прикладу: у ньому є вправа, завдання, правило або виправлення помилок"
+    ),
+    "held:meaning_form_link_unresolved": "форми спільної статті ВЕСУМ не належать цьому омонімові",
+    "held:homonym_ulif_entry_missing": "у словнику УМІФ немає статті для цього омоніма",
 }
 CELL_REASONS = {
     "ulif_slot_omitted": "у словнику УМІФ немає цієї форми",
@@ -200,6 +210,25 @@ def governs(sense: dict[str, Any]) -> bool:
     return bool(sense["government"]) or bool(GOVERNMENT_MARK.search(sense["qualifier"]))
 
 
+def withheld_reason(card: dict[str, Any]) -> str:
+    """The recorded conflict of a withheld homonym card, stated once in Ukrainian."""
+    conflict = (card.get("homonym") or {}).get("meaning_form_conflict") or {}
+    if conflict.get("kind") == "printed_genitive_not_in_vesum_entry":
+        found = ", ".join(conflict["vesum_genitive_singular"]) or "жодної форми"
+        return f"словник подає родовий відмінок «{conflict['printed']}», а спільна стаття ВЕСУМ має лише «{found}»"
+    if conflict.get("kind") == "ulif_animacy_differs_from_vesum_entry":
+        ulif, vesum = ("істоту", "неістоту") if "істота" in conflict["ulif"] else ("неістоту", "істоту")
+        return f"УМІФ подає цей омонім як {ulif}, а спільна стаття ВЕСУМ — як {vesum}"
+    reason = "held:" + str(card["paradigm"]["reason"])
+    return REASONS.get(reason, reason)
+
+
+def homonym_mark(card: dict[str, Any]) -> str:
+    """The dictionary homonym number as a superscript (коса¹), never part of the plain headword."""
+    homonym = card.get("homonym")
+    return f"<sup>{escape(homonym['key'])}</sup>" if homonym else ""
+
+
 def render_card(card: dict[str, Any]) -> str:
     grammar = card["grammar"]
     publication = card["publication"]
@@ -258,7 +287,15 @@ def render_card(card: dict[str, Any]) -> str:
             qualifier = f"<em class='wc-gov'>{escape(sense['qualifier'])}</em> " if sense["qualifier"] else ""
             items.append(f"<li>{qualifier}{escape(sense['definition'])}</li>")
         src = SOURCE_NAMES.get(card["identity"]["dictionary"]["source"], "")
-        sense_html = f"<h3>Значення</h3><ol class='wc-senses'>{''.join(items)}</ol><p class='wc-credits'>Джерело: {escape(src)}</p>"
+        # Usage labels the article header prints for the whole homonym («діал.») apply to every sense.
+        labels = [item["label"] for item in (card.get("dictionary_header") or {}).get("labels") or []]
+        label_html = (
+            f"<p class='wc-labels'>Позначка словника: <em>{escape(' '.join(labels))}</em></p>" if labels else ""
+        )
+        sense_html = (
+            f"<h3>Значення</h3>{label_html}<ol class='wc-senses'>{''.join(items)}</ol>"
+            f"<p class='wc-credits'>Джерело: {escape(src)}</p>"
+        )
     else:
         sense_html = "<h3>Значення</h3><p class='wc-unresolved'>Значення не прив'язано до словникової статті.</p>"
     gov_html = ""
@@ -273,21 +310,36 @@ def render_card(card: dict[str, Any]) -> str:
         forms_html = render_nominal(card["paradigm"])
         if card["paradigm"].get("number") == "pluralia_tantum":
             forms_html += "<p>Множинний іменник: форм однини немає.</p>"
+    elif profile == "withheld":
+        forms_html = f"<p class='wc-unresolved'>Таблиці форм немає: {escape(withheld_reason(card))}.</p>"
     else:
         cell = card["paradigm"]["cells"][0]
         forms_html = f"<p>{escape(card['paradigm']['label'])}: {render_cell(cell)[4:-5]}</p>"
     examples = ""
     candidates = []
     for example in card["examples"]:
-        quote = f"{escape(example['text'])} <cite>({escape(example['attribution'])})</cite>"
-        if example["review"]["state"] == "approved":
-            # Only an independently approved example reaches the learner card.
+        if example.get("state") == "admitted":
+            # Only an example admitted from its whole passage with an independent review reaches the card.
+            sense = next((x for x in senses if x["sense_id"] == example["sense_id"]), None)
+            number = f"Значення {sense['number']}. " if sense else ""
             examples += (
-                f"<h3>Приклад</h3><blockquote lang='uk'>{quote}</blockquote>"
-                f"<p class='wc-credits'>{escape(SOURCE_NAMES.get(example['source'], ''))}</p>"
+                f"<h3>Приклад</h3><blockquote lang='uk'>{escape(example['text'])}</blockquote>"
+                f"<p class='wc-credits'>{number}Джерело: {escape(example['attribution'])}</p>"
             )
-        else:
-            candidates.append(f"<li>Кандидат прикладу, чекає допуску уривка і незалежної перевірки: {quote}</li>")
+            passage = example["passage"]
+            audit_example = (
+                f"<li>Приклад допущено: уривок <code>{escape(passage['table'])}:{passage['id']} "
+                f"[{passage['span'][0]}:{passage['span'][1]}]</code>, перевірка "
+                f"<code>{escape(example['review']['id'])}</code> ({escape(example['review']['reviewer_model'])})</li>"
+            )
+            candidates.append(audit_example)
+            continue
+        cite = f" <cite>({escape(example['attribution'])})</cite>" if example.get("attribution") else ""
+        reason = example["review"].get("reason", "")
+        candidates.append(
+            f"<li>Кандидат прикладу, на картці не показано: {escape(example['text'])}{cite} "
+            f"<code>{escape(reason)}</code></li>"
+        )
     withheld = card.get("withheld") or []
     restrictions = card.get("restrictions") or []
     audit_rows = [
@@ -317,8 +369,8 @@ def render_card(card: dict[str, Any]) -> str:
     audit_rows += candidates
     audit = f"<details class='wc-audit'><summary>Джерела і перевірка</summary><ul>{''.join(audit_rows)}</ul></details>"
     return (
-        f"<article class='wc-entry' id='{escape(card['word_id'])}' lang='uk'>"
-        f"<h2>{escape(card['headword'])}</h2><p class='wc-kind'>Наголос: {stress_line}</p>{banner}"
+        f"<article class='wc-entry' id='{escape(card['card_id'])}' lang='uk'>"
+        f"<h2>{escape(card['headword'])}{homonym_mark(card)}</h2><p class='wc-kind'>Наголос: {stress_line}</p>{banner}"
         f"<dl class='wc-facts'>{fact_html}</dl>{sense_html}{gov_html}"
         f"<h3>Форми</h3><section class='wc-paradigm'>{forms_html}</section>{examples}{audit}"
         f"<p class='wc-note'>Переклад англійською: вимкнено.</p></article>"
@@ -342,7 +394,7 @@ def render_page(cards: list[dict[str, Any]], receipt: dict[str, Any]) -> str:
     # Stable: the pilot order within each part of speech (прилетіти first).
     cards = sorted(cards, key=lambda c: order.index(c["grammar"]["pos"]))
     toc = "".join(
-        f"<li><a href='#{escape(c['word_id'])}'>{escape(c['headword'])}</a> · "
+        f"<li><a href='#{escape(c['card_id'])}'>{escape(c['headword'])}{homonym_mark(c)}</a> · "
         f"{escape(c['grammar']['pos_label'])} · {STATUS[c['publication']['status']]}</li>"
         for c in cards
     )
