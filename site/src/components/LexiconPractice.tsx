@@ -4980,7 +4980,7 @@ function LexiconPracticeIsland({
                     </div>
                   </div>
                   <div className="practice-report daily-deck-reserve" aria-hidden="true">
-                    <button type="button" className="btn" tabIndex={-1} style={{ minHeight: 44 }}>
+                    <button type="button" className="btn" tabIndex={-1} style={{ minWidth: 44, minHeight: 44 }}>
                       {'\u00a0'}
                     </button>
                   </div>
