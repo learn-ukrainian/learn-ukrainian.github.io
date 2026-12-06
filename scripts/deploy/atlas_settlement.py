@@ -1137,12 +1137,15 @@ def main_served_pin_change_decision(
 
     ``context`` is ``pr``, ``merge_group`` or ``build``. ``newest_record`` is
     main's newest valid settlement record (the deployed state). ``base`` is
-    the PR or merge-group base's file; in ``build`` it is the file as it was
-    before the newest commit that touched the path (None when absent then).
-    Two undeployed changes in a row therefore fail the base comparison. After
-    an L2 period whose exit file C differs from F, that base differs from the
-    L2 record's served pin, which is exactly when the L2 exit waiver applies. A PR or merge group
-    that leaves the file unchanged is not a served-pin change (``no-change``).
+    the PR or merge-group base's file. In ``build``, when the newest commit
+    that touched the path is an ancestor of ``newest_record``'s ref (the file
+    has not changed since that deployment), it is the file at that ref;
+    otherwise it is the file as it was before that newest change (None when
+    absent then). So two undeployed changes in a row fail the base
+    comparison, an L2 exit to an unchanged file C = F keeps it (§6.5 L2-4),
+    and an exit file C that differs from F fails it, which is exactly when
+    the L2 exit waiver applies. A PR or merge group that leaves the file
+    unchanged is not a served-pin change (``no-change``).
     ``base_unchanged_since_creation`` is true when the newest commit touching
     the path on the base added it to an absent state. ``atlas`` is required
     only when the new state is remote.
