@@ -21,7 +21,15 @@
         "family": "anthropic",
         "task": "wc-v9-next"
       },
-      "review": null,
+      "review": {
+        "id": "wc-v9-next-readm-sol",
+        "reviewer_model": "gpt-6.2-sol",
+        "verdict": "APPROVE",
+        "finding": "none",
+        "value_sha256": "99e5007cf3627346af13b4b62149a9de6dd88023fd89b5539be119dc5e0ae50d",
+        "pinned_head": "061e0c285c3cc245dbdafff8a9b508d67b7f6184",
+        "recorded_at": "2026-12-06T12:04:43Z"
+      },
       "note": "Sense rebound from s1 to s2 (кого, що. Сприймати очима, спостерігати.) after review of record wc-v9-next-uk-neon at aaad77c1."
     },
     "wc_mksarbeeytde": {
@@ -131,14 +139,22 @@
         "task": "wc-v9-next"
       },
       "review": {
-        "id": "wc-v9-next-adm-sol2",
+        "id": "wc-v9-next-readm-sol",
         "reviewer_model": "gpt-6.2-sol",
         "verdict": "APPROVE",
         "finding": "none",
-        "value_sha256": "d853cc44932065968ebde482676291ec0be29db06f0b3e773e7374a7c857f38f",
-        "pinned_head": "9fb57b2cba1e72a251d23181587403e881a713da",
-        "recorded_at": "2026-12-06T11:03:44Z"
-      }
+        "value_sha256": "0bab202aacd59f3894475adb47cab0f024b8887dcbd52d834b5cfe43a8671293",
+        "pinned_head": "061e0c285c3cc245dbdafff8a9b508d67b7f6184",
+        "recorded_at": "2026-12-06T12:04:43Z"
+      },
+      "history": [
+        {
+          "id": "wc-v9-next-adm-sol2",
+          "verdict": "APPROVE",
+          "pinned_head": "9fb57b2cba1e72a251d23181587403e881a713da",
+          "state": "reopened_by_meaning_form_link"
+        }
+      ]
     },
     "wc_7je4p6gv77tg": {
       "text": "Ви тримаєте в руках незвичайну книжку.",
@@ -160,14 +176,22 @@
         "task": "wc-v9-next"
       },
       "review": {
-        "id": "wc-v9-next-adm-sol2",
+        "id": "wc-v9-next-readm-sol",
         "reviewer_model": "gpt-6.2-sol",
         "verdict": "APPROVE",
         "finding": "none",
-        "value_sha256": "c289e76534055258b7088a7dc05c98dced606d36540b2a331e355a6164a53239",
-        "pinned_head": "9fb57b2cba1e72a251d23181587403e881a713da",
-        "recorded_at": "2026-12-06T11:03:44Z"
-      }
+        "value_sha256": "cb9cc7ff4cc8a81c61e03d8f82359a0195dd3bd419bbe311a1c53eb981aef21f",
+        "pinned_head": "061e0c285c3cc245dbdafff8a9b508d67b7f6184",
+        "recorded_at": "2026-12-06T12:04:43Z"
+      },
+      "history": [
+        {
+          "id": "wc-v9-next-adm-sol2",
+          "verdict": "APPROVE",
+          "pinned_head": "9fb57b2cba1e72a251d23181587403e881a713da",
+          "state": "reopened_by_meaning_form_link"
+        }
+      ]
     },
     "wc_pzy0qpr66qg7": {
       "text": "Ви тримаєте в руках незвичайну книжку.",
@@ -189,14 +213,22 @@
         "task": "wc-v9-next"
       },
       "review": {
-        "id": "wc-v9-next-adm-sol2",
+        "id": "wc-v9-next-readm-sol",
         "reviewer_model": "gpt-6.2-sol",
         "verdict": "APPROVE",
         "finding": "none",
-        "value_sha256": "ac01b66c5b8cb71bb9fad595dc871326c3ea6e0c5a0ac8cc7f8835b1c351c82a",
-        "pinned_head": "9fb57b2cba1e72a251d23181587403e881a713da",
-        "recorded_at": "2026-12-06T11:03:44Z"
-      }
+        "value_sha256": "27b84d06adac623ca7237146698dcacbb2e18af2eb28765a2969d362ea3d64d4",
+        "pinned_head": "061e0c285c3cc245dbdafff8a9b508d67b7f6184",
+        "recorded_at": "2026-12-06T12:04:43Z"
+      },
+      "history": [
+        {
+          "id": "wc-v9-next-adm-sol2",
+          "verdict": "APPROVE",
+          "pinned_head": "9fb57b2cba1e72a251d23181587403e881a713da",
+          "state": "reopened_by_meaning_form_link"
+        }
+      ]
     },
     "wc_veegp1dr41hd": {
       "text": "Мої товариші сидять за широким столом, що з чорного дерева.",
@@ -247,14 +279,22 @@
         "task": "wc-v9-next"
       },
       "review": {
-        "id": "wc-v9-next-adm-sol2",
+        "id": "wc-v9-next-readm-sol",
         "reviewer_model": "gpt-6.2-sol",
         "verdict": "APPROVE",
         "finding": "none",
-        "value_sha256": "cbce3ccf2c1e0a81f171db2cb4a4afa1ae2ec6da37353f9aea307332cdfa4bce",
-        "pinned_head": "9fb57b2cba1e72a251d23181587403e881a713da",
-        "recorded_at": "2026-12-06T11:03:44Z"
-      }
+        "value_sha256": "1f16df0aea90cd50fb79300d0e4a86685677aab825c9e6907daf70795702b0a2",
+        "pinned_head": "061e0c285c3cc245dbdafff8a9b508d67b7f6184",
+        "recorded_at": "2026-12-06T12:04:43Z"
+      },
+      "history": [
+        {
+          "id": "wc-v9-next-adm-sol2",
+          "verdict": "APPROVE",
+          "pinned_head": "9fb57b2cba1e72a251d23181587403e881a713da",
+          "state": "reopened_by_meaning_form_link"
+        }
+      ]
     },
     "wc_nayfbx3pz84b": {
       "text": "Мультфільми цікаві, добрі, смішні.",
@@ -276,14 +316,22 @@
         "task": "wc-v9-next"
       },
       "review": {
-        "id": "wc-v9-next-adm-sol2",
+        "id": "wc-v9-next-readm-sol",
         "reviewer_model": "gpt-6.2-sol",
         "verdict": "APPROVE",
         "finding": "none",
-        "value_sha256": "5f86c2bca89aab2762258ab8eda17437bded7c2703657bee2e36342dff5c76af",
-        "pinned_head": "9fb57b2cba1e72a251d23181587403e881a713da",
-        "recorded_at": "2026-12-06T11:03:44Z"
-      }
+        "value_sha256": "0af2ee16e1a747ce3c18641be315d32350581b08130f37718aa5cc5d647cbe3a",
+        "pinned_head": "061e0c285c3cc245dbdafff8a9b508d67b7f6184",
+        "recorded_at": "2026-12-06T12:04:43Z"
+      },
+      "history": [
+        {
+          "id": "wc-v9-next-adm-sol2",
+          "verdict": "APPROVE",
+          "pinned_head": "9fb57b2cba1e72a251d23181587403e881a713da",
+          "state": "reopened_by_meaning_form_link"
+        }
+      ]
     },
     "wc_c2wqq0y4tdf3": {
       "text": "Це моя школа.",
@@ -305,14 +353,22 @@
         "task": "wc-v9-next"
       },
       "review": {
-        "id": "wc-v9-next-adm-sol2",
+        "id": "wc-v9-next-readm-sol",
         "reviewer_model": "gpt-6.2-sol",
         "verdict": "APPROVE",
         "finding": "none",
-        "value_sha256": "f0c473492b4b4f0dc1d4a8904bd6beb63a648833712db2d28013804cdeacaf9a",
-        "pinned_head": "9fb57b2cba1e72a251d23181587403e881a713da",
-        "recorded_at": "2026-12-06T11:03:44Z"
-      }
+        "value_sha256": "cc353fd5984124fac8f67fc4aef561fb2d665a4ebe1843237be8f230dc7f4f83",
+        "pinned_head": "061e0c285c3cc245dbdafff8a9b508d67b7f6184",
+        "recorded_at": "2026-12-06T12:04:43Z"
+      },
+      "history": [
+        {
+          "id": "wc-v9-next-adm-sol2",
+          "verdict": "APPROVE",
+          "pinned_head": "9fb57b2cba1e72a251d23181587403e881a713da",
+          "state": "reopened_by_meaning_form_link"
+        }
+      ]
     },
     "wc_ns710bkz7bcn": {
       "text": "Це один із видів руху рослин.",
@@ -334,14 +390,22 @@
         "task": "wc-v9-next"
       },
       "review": {
-        "id": "wc-v9-next-adm-sol2",
+        "id": "wc-v9-next-readm-sol",
         "reviewer_model": "gpt-6.2-sol",
         "verdict": "APPROVE",
         "finding": "none",
-        "value_sha256": "172bc9cb76bcb8e180e3053d73df90fde04ad542be49d5448cba4855bba9a1a8",
-        "pinned_head": "9fb57b2cba1e72a251d23181587403e881a713da",
-        "recorded_at": "2026-12-06T11:03:44Z"
-      }
+        "value_sha256": "f6e18582bdb26f8941a771fefd1a13f7c1b4a5b92c3a228443ce7994b5f53dd9",
+        "pinned_head": "061e0c285c3cc245dbdafff8a9b508d67b7f6184",
+        "recorded_at": "2026-12-06T12:04:43Z"
+      },
+      "history": [
+        {
+          "id": "wc-v9-next-adm-sol2",
+          "verdict": "APPROVE",
+          "pinned_head": "9fb57b2cba1e72a251d23181587403e881a713da",
+          "state": "reopened_by_meaning_form_link"
+        }
+      ]
     },
     "wc_ej8v791n10g9": {
       "text": "Це слово всім добре знайоме.",
@@ -421,13 +485,13 @@
         "task": "wc-v9-next"
       },
       "review": {
-        "id": "wc-v9-next-adm-sol3",
+        "id": "wc-v9-next-readm-sol",
         "reviewer_model": "gpt-6.2-sol",
         "verdict": "APPROVE",
         "finding": "none",
-        "value_sha256": "247432b11fec53d67097a236359a8c2807e2f039d2824a6df7529d925ac5c44b",
-        "pinned_head": "55b10f152ba0913d96cf5c0b453f94f783b876f5",
-        "recorded_at": "2026-12-06T11:12:57Z"
+        "value_sha256": "23be01c8832b62990272093e9090d51a50f8581189546af1afeb2f0cd527afe8",
+        "pinned_head": "061e0c285c3cc245dbdafff8a9b508d67b7f6184",
+        "recorded_at": "2026-12-06T12:04:43Z"
       },
       "replaces": {
         "text": "Але це не так.",
@@ -440,7 +504,15 @@
           "pinned_head": "9fb57b2cba1e72a251d23181587403e881a713da",
           "recorded_at": "2026-12-06T11:03:44Z"
         }
-      }
+      },
+      "history": [
+        {
+          "id": "wc-v9-next-adm-sol3",
+          "verdict": "APPROVE",
+          "pinned_head": "55b10f152ba0913d96cf5c0b453f94f783b876f5",
+          "state": "reopened_by_meaning_form_link"
+        }
+      ]
     }
   }
 }
