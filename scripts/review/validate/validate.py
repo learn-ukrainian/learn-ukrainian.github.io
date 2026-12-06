@@ -234,9 +234,42 @@ def _units(document: Any) -> list[dict[str, Any]]:
                 "activity": raw.get("activity"),
                 "item": raw.get("item"),
                 "text": raw["text"],
+                "block_key": _block_key(raw),
             }
         )
     return units
+
+
+_BLOCK_KEY_FIELDS = ("tab", "step", "activity", "item", "block")
+
+
+def _block_key(raw: dict[str, Any]) -> tuple[Any, ...] | None:
+    """The page block a unit is an inline span of, or None when the document does not say.
+
+    The assembler splits one block's text into spans (a quoted term, then narration, ...) whose
+    texts concatenate to the block as printed; it keys them by these fields, as the fix loop does.
+    """
+    if not all(field in raw for field in _BLOCK_KEY_FIELDS):
+        return None
+    return tuple(raw[field] for field in _BLOCK_KEY_FIELDS)
+
+
+def _page_text(units: list[dict[str, Any]]) -> str:
+    """The units' text as the page prints it: spans of one block run together, other units stay apart.
+
+    Spans join only when they are adjacent and share a known block, so a quote can cross an inline
+    span boundary; every other boundary stays a line break, as before, and a document without block
+    keys keeps every unit apart.
+    """
+    parts: list[str] = []
+    previous: tuple[Any, ...] | None = None
+    for unit in units:
+        key = unit["block_key"]
+        if parts and not (key is not None and key == previous):
+            parts.append("\n")
+        parts.append(unit["text"])
+        previous = key
+    return "".join(parts)
 
 
 def index_ledger(path: Path) -> dict[str, dict[str, Any]]:
@@ -489,9 +522,12 @@ def _check_locations(
         if not matched:
             check.add(codes.LOCATION_NOT_IN_LESSON, f"{finding.get('id')}: location is outside the lesson")
             continue
-        haystack = fold_quote("\n".join(unit["text"] for unit in matched))
-        if folded not in haystack:
-            check.add(codes.QUOTE_NOT_IN_UNIT, f"{finding.get('id')}: quote is not inside the named unit")
+        if folded not in fold_quote(_page_text(matched)):
+            check.add(
+                codes.QUOTE_NOT_IN_UNIT,
+                f"{finding.get('id')}: quote is not inside the named unit's page text "
+                "(inline spans of one block are matched as printed; a line break separates other units)",
+            )
 
 
 def _cited_receipts(finding: dict[str, Any]) -> list[str]:
