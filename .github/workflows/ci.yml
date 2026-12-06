@@ -1098,7 +1098,7 @@ jobs:
 
   fleet-security:
     name: Fleet security
-    uses: agentic-machinery/machinery/.github/workflows/fleet-security.yml@4b459895fdbae175bf46b5fdd571c8927af003b7
+    uses: agentic-machinery/machinery/.github/workflows/fleet-security.yml@16b60914b42fca8e649fe2f35552e5fb00c1c7e2
     permissions:
       contents: read
     with:
@@ -1137,22 +1137,9 @@ jobs:
         site/package-lock.json
         uv.lock
       # Optional sharp platform packages use libvips under LGPL-3.0-or-later.
-      # Match each package and its SPDX expression only in the site lock.
-      trivy-fs-license-dispositions: |
-        site/package-lock.json|@img/sharp-libvips-darwin-arm64|LGPL-3.0-or-later
-        site/package-lock.json|@img/sharp-libvips-darwin-x64|LGPL-3.0-or-later
-        site/package-lock.json|@img/sharp-libvips-linux-arm|LGPL-3.0-or-later
-        site/package-lock.json|@img/sharp-libvips-linux-arm64|LGPL-3.0-or-later
-        site/package-lock.json|@img/sharp-libvips-linux-ppc64|LGPL-3.0-or-later
-        site/package-lock.json|@img/sharp-libvips-linux-riscv64|LGPL-3.0-or-later
-        site/package-lock.json|@img/sharp-libvips-linux-s390x|LGPL-3.0-or-later
-        site/package-lock.json|@img/sharp-libvips-linux-x64|LGPL-3.0-or-later
-        site/package-lock.json|@img/sharp-libvips-linuxmusl-arm64|LGPL-3.0-or-later
-        site/package-lock.json|@img/sharp-libvips-linuxmusl-x64|LGPL-3.0-or-later
-        site/package-lock.json|@img/sharp-wasm32|Apache-2.0 AND LGPL-3.0-or-later AND MIT
-        site/package-lock.json|@img/sharp-win32-arm64|Apache-2.0 AND LGPL-3.0-or-later
-        site/package-lock.json|@img/sharp-win32-ia32|Apache-2.0 AND LGPL-3.0-or-later
-        site/package-lock.json|@img/sharp-win32-x64|Apache-2.0 AND LGPL-3.0-or-later
+      # The policy file matches each package and its SPDX expression only in the site lock;
+      # the redacting workflow refuses inline licence inputs from public callers.
+      trivy-license-policy-file: .github/trivy-license-policy.json
       run-trivy-iac: true
       trivy-iac-scanners: dockerfile
       trivy-iac-targets: pocketbase/Dockerfile
