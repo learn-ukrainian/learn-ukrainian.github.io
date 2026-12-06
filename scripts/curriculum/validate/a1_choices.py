@@ -1,29 +1,45 @@
-"""Plan-stage representability of A1 choices under the fresh activity rules."""
+"""Plan-stage representability and R2/R3 checks for A1 activities under the fresh activity rules."""
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 from scripts.build.fresh.draft_schema import load_fresh_constraints
-from scripts.build.fresh.listening import choice_error, model_target
+from scripts.build.fresh.listening import LETTER_SOUNDS, choice_error, model_target
 from scripts.build.fresh.record_choices import (
     CHOICE_ACTIVITIES,
     CONSTRAINTS_PATH,
     REQUIRED_CHOICE_ACTIVITIES,
     ChoiceError,
     ChoiceRecords,
-    source_kind,
+    is_ukrainian_text,
+    source_kinds,
 )
 from scripts.curriculum.evidence.publication import quote_attribution
+from scripts.curriculum.evidence.word_records import is_formula
 from scripts.curriculum.resolver.tokenize import lookup_form
 
 from . import codes
+from .cross import LevelPlans, collect_introductions
 from .pack import Pack, WordStore
 from .report import Outcome, Report
+from .scope import CYRILLIC_LETTER_CLASS
+
+_WORD_ID = re.compile(r"^W-[0-9]+$")
+_GRAMMAR_ID = re.compile(r"^G-[a-z0-9]+-[0-9]{3}$")
+_VIDEO_ID = re.compile(r"^V-[0-9]+$")
+_SINGLE_UKRAINIAN_LETTER = re.compile(f"^[{CYRILLIC_LETTER_CLASS}]$")
+
+
+class _ComprehensionHostNotUkrainianError(ChoiceError):
+    """Raised when an A1 comprehension host is English teach text or a non-Ukrainian quote (R3)."""
 
 
 def _check_legacy_choice(records: ChoiceRecords, activity: dict, item: dict, rules: dict) -> None:
     typ, kind, source = activity["type"], item["kind"], item["options_from"]
+    if kind == "teach-content" or source == "teach-options":
+        raise ChoiceError("teach_content_withdrawn")
     rule = rules["by_type"][f"{typ}-a1"]
     mode = item.get("mode")
     if typ == "fill-in":
@@ -44,6 +60,10 @@ def _check_legacy_choice(records: ChoiceRecords, activity: dict, item: dict, rul
     host = item.get("host") or {}
     options = activity.get("options") or []
     if kind == "comprehension":
+        if host.get("kind") == "teach":
+            raise _ComprehensionHostNotUkrainianError(
+                f"host teach:{host.get('ref', '?')} is English teach text, not a Ukrainian dialogue or quote"
+            )
         dialogue = records.lesson.get("dialogue") or {}
         if host.get("kind") == "dialogue" and _host_precedes_activity(records.lesson, {dialogue.get("step")}, activity):
             return
@@ -55,6 +75,8 @@ def _check_legacy_choice(records: ChoiceRecords, activity: dict, item: dict, rul
             or not _host_precedes_activity(records.lesson, quote_steps, activity)
         ):
             raise ChoiceError("comprehension_host_ineligible")
+        if not is_ukrainian_text(records.texts[quote].get("quote")):
+            raise _ComprehensionHostNotUkrainianError(f"quote host {quote} is not Ukrainian text")
         try:
             quote_attribution(records.texts[host["ref"]], repo_root=records.repo_root)
         except OSError, ValueError:
@@ -76,11 +98,14 @@ def _check_legacy_choice(records: ChoiceRecords, activity: dict, item: dict, rul
             choices = []
             for ref in refs:
                 word = records.word(ref)
-                printed = [
-                    form["form"]
-                    for form in word.get("forms") or []
-                    if form.get("learner") is True and isinstance(form.get("form"), str)
-                ]
+                if is_formula(word) and isinstance(word.get("text"), str) and word["text"] and word.get("parts"):
+                    printed = [word["text"]]
+                else:
+                    printed = [
+                        form["form"]
+                        for form in word.get("forms") or []
+                        if form.get("learner") is True and isinstance(form.get("form"), str)
+                    ]
                 matches = [form for form in printed if form in options]
                 if ref == target and value in matches:
                     choices.append(value)
@@ -128,6 +153,130 @@ def _check_legacy_choice(records: ChoiceRecords, activity: dict, item: dict, rul
             raise ChoiceError("choice_orthography_options_unavailable")
 
 
+def _plan_inventory_taught(plan_doc: dict) -> tuple[set[str], set[str], set[str]]:
+    """Taught words (core/introduces only, never incidental), letters and grammar of one plan."""
+    intro = collect_introductions(plan_doc)
+    words = set(intro["vocabulary"])
+    letters = {letter.casefold() for letter in intro["letters"]}
+    grammar = set(intro["grammar"])
+    for lesson in plan_doc.get("lessons") or []:
+        if not isinstance(lesson, dict):
+            continue
+        inventory = lesson.get("inventory") or {}
+        vocab = inventory.get("vocabulary") or {}
+        for entry in vocab.get("core") or []:
+            if isinstance(entry, dict) and isinstance(entry.get("evidence"), str):
+                words.add(entry["evidence"])
+        phonetics = inventory.get("phonetics") or {}
+        for letter in phonetics.get("letters") or []:
+            if isinstance(letter, str):
+                letters.add(letter.casefold())
+        for point in inventory.get("grammar") or []:
+            if isinstance(point, dict) and isinstance(point.get("id"), str):
+                grammar.add(point["id"])
+    return words, letters, grammar
+
+
+def _prior_taught(plan: dict, level_plans: LevelPlans | None) -> tuple[set[str], set[str], set[str], bool]:
+    """Cumulative taught records from earlier arc positions and declared prerequisites."""
+    position = plan["arc_ref"]["position"]
+    if level_plans is None:
+        return set(), set(), set(), position > 1
+    prereqs = set(plan.get("prerequisites") or [])
+    missing_prior = any(pos not in level_plans.by_position for pos in range(1, position))
+    words: set[str] = set()
+    letters: set[str] = set()
+    grammar: set[str] = set()
+    for prior_pos, (prior_slug, prior_plan, _path) in level_plans.by_position.items():
+        if prior_pos < position or prior_slug in prereqs:
+            w, l, g = _plan_inventory_taught(prior_plan)
+            words |= w
+            letters |= l
+            grammar |= g
+    return words, letters, grammar, missing_prior
+
+
+def _activity_step(lesson: dict, activity_id: str) -> tuple[int, str | None]:
+    steps = lesson.get("steps") or []
+    for index, step in enumerate(steps):
+        if activity_id in (step.get("practice") or []):
+            return index, step["id"]
+    if steps:
+        return len(steps) - 1, steps[-1]["id"]
+    return -1, None
+
+
+def _letter_taught(value: str, avail_letters: set[str]) -> bool:
+    folded = value.casefold()
+    return folded in avail_letters or (len(folded) > 1 and all(ch in avail_letters for ch in folded))
+
+
+def _check_untaught_record(
+    report: Report,
+    ref: object,
+    *,
+    lesson_n: int,
+    step_id: str | None,
+    label: str,
+    item_index: int,
+    avail_words: set[str],
+    avail_letters: set[str],
+    avail_grammar: set[str],
+    plan_words: set[str],
+    plan_letters: set[str],
+    plan_grammar: set[str],
+    videos_by_id: dict[str, dict],
+    waived_missing_prior: bool,
+) -> bool:
+    """Emit A1_ACTIVITY_TARGET_UNTAUGHT if ref (or a V- clip's modeled records) is untaught (R2).
+
+    Returns True when a failure was emitted.
+    """
+    if not isinstance(ref, str) or not ref:
+        return False
+    emitted = False
+
+    def fail_untaught(what: str) -> None:
+        nonlocal emitted
+        emitted = True
+        report.failures.append(
+            Outcome(
+                codes.A1_ACTIVITY_TARGET_UNTAUGHT,
+                f"lesson {lesson_n} {label} item {item_index}: {what} has not been taught by this step (R2)",
+                lesson_n,
+                step_id,
+            )
+        )
+
+    if _WORD_ID.fullmatch(ref):
+        if ref not in avail_words and not (waived_missing_prior and ref not in plan_words):
+            fail_untaught(f"target word {ref}")
+    elif _GRAMMAR_ID.fullmatch(ref):
+        if ref not in avail_grammar and not (waived_missing_prior and ref not in plan_grammar):
+            fail_untaught(f"target grammar {ref}")
+    elif _VIDEO_ID.fullmatch(ref):
+        video = videos_by_id.get(ref)
+        raw_models = video.get("models") if isinstance(video, dict) else None
+        models: dict = raw_models if isinstance(raw_models, dict) else {}
+        for word_id in models.get("words") or []:
+            if isinstance(word_id, str) and word_id not in avail_words and not (
+                waived_missing_prior and word_id not in plan_words
+            ):
+                fail_untaught(f"video {ref} model word {word_id}")
+        for letter in models.get("letters") or []:
+            if isinstance(letter, str) and not _letter_taught(letter, avail_letters) and not (
+                waived_missing_prior and not _letter_taught(letter, plan_letters)
+            ):
+                fail_untaught(f"video {ref} model letter {letter}")
+    elif (
+        (ref.casefold() in LETTER_SOUNDS or _SINGLE_UKRAINIAN_LETTER.fullmatch(ref))
+        and not _letter_taught(ref, avail_letters)
+        and not (waived_missing_prior and not _letter_taught(ref, plan_letters))
+    ):
+        fail_untaught(f"target letter {ref}")
+    return emitted
+
+
 def check_choice_plans(
     report: Report,
     plan: dict,
@@ -137,67 +286,185 @@ def check_choice_plans(
     provisional: bool,
     strict: bool,
     repo_root: Path,
+    level_plans: LevelPlans | None = None,
+    allow_missing_prior: bool = False,
 ) -> None:
-    """Check declared items. Only the provisional admission path requires declarations on old-format plans."""
+    """Check R2 taught-target compliance on all A1 activities and R3 / representability on A1 choices."""
     if plan["level"] != "a1":
         return
     activities = [act for lesson in plan["lessons"] for act in lesson.get("activities") or []]
     declared = any("item_kinds" in act for act in activities)
-    if not (provisional or strict or declared):
-        return
-    rules = load_fresh_constraints(str(CONSTRAINTS_PATH.parent))
+    check_choices = provisional or strict or declared
+    rules = load_fresh_constraints(str(CONSTRAINTS_PATH.parent)) if check_choices else {}
     required = provisional or declared
     evidence = (
         {**pack.choice_media, "texts": [raw for section, raw in pack.recap_records.values() if section == "texts"]}
         if pack
         else {}
     )
+    videos_by_id = {video["id"]: video for video in evidence.get("videos") or [] if isinstance(video, dict) and video.get("id")}
+    cum_words, cum_letters, cum_grammar, missing_prior = _prior_taught(plan, level_plans)
+    waived_missing_prior = allow_missing_prior and missing_prior
+    plan_words, plan_letters, plan_grammar = _plan_inventory_taught(plan)
+
     for lesson in plan["lessons"]:
+        if lesson.get("kind") == "about":
+            continue
         n = lesson["n"]
+        steps = lesson.get("steps") or []
+        step_words: list[set[str]] = []
+        step_letters: list[set[str]] = []
+        step_grammar: list[set[str]] = []
+        running_words = set(cum_words)
+        running_letters = set(cum_letters)
+        running_grammar = set(cum_grammar)
+        for step in steps:
+            intro = step.get("introduces") or {}
+            running_words |= set(intro.get("vocabulary") or [])
+            running_letters |= {letter.casefold() for letter in intro.get("letters") or []}
+            running_grammar |= set(intro.get("grammar") or [])
+            step_words.append(set(running_words))
+            step_letters.append(set(running_letters))
+            step_grammar.append(set(running_grammar))
+
         records = (
-            ChoiceRecords(lesson, evidence, {"words": store.choice_records}, repo_root=repo_root)
-            if store and pack
+            ChoiceRecords(
+                lesson,
+                evidence,
+                {"words": store.choice_records},
+                repo_root=repo_root,
+                known_letters=cum_letters | running_letters,
+            )
+            if check_choices and store and pack
             else None
         )
+
         for activity in lesson.get("activities") or []:
             activity_type = activity["type"]
-            declarations = activity.get("item_kinds")
             label = f"{activity['id']} ({activity_type})"
+            step_idx, step_id = _activity_step(lesson, activity["id"])
+            avail_words = step_words[step_idx] if step_idx >= 0 else cum_words
+            avail_letters = step_letters[step_idx] if step_idx >= 0 else cum_letters
+            avail_grammar = step_grammar[step_idx] if step_idx >= 0 else cum_grammar
+
+            # R2 on declared activity.targets (every A1 activity type).
+            for target_index, target_id in enumerate(activity.get("targets") or [], 1):
+                _check_untaught_record(
+                    report,
+                    target_id,
+                    lesson_n=n,
+                    step_id=step_id,
+                    label=label,
+                    item_index=target_index,
+                    avail_words=avail_words,
+                    avail_letters=avail_letters,
+                    avail_grammar=avail_grammar,
+                    plan_words=plan_words,
+                    plan_letters=plan_letters,
+                    plan_grammar=plan_grammar,
+                    videos_by_id=videos_by_id,
+                    waived_missing_prior=waived_missing_prior,
+                )
+
+            if not check_choices:
+                continue
+
+            declarations = activity.get("item_kinds")
             if activity_type not in CHOICE_ACTIVITIES:
                 if declarations is not None:
                     report.failures.append(
-                        Outcome(codes.A1_CHOICE_UNREPRESENTABLE, f"{label}: choice_type_not_admitted", n)
+                        Outcome(codes.A1_CHOICE_UNREPRESENTABLE, f"{label}: choice_type_not_admitted", n, step_id)
                     )
                 continue
             if declarations is None or (not declarations and activity_type in REQUIRED_CHOICE_ACTIVITIES):
                 outcomes = report.failures if required else report.not_checked
                 outcomes.append(
-                    Outcome(codes.A1_CHOICE_UNDECLARED, f"{label}: item count and representability are unknown", n)
+                    Outcome(codes.A1_CHOICE_UNDECLARED, f"{label}: item count and representability are unknown", n, step_id)
                 )
                 continue
-            if records is None:
-                continue  # The failed evidence load is already in the report.
             for index, item in enumerate(declarations, 1):
                 source = item["options_from"]
-                try:
-                    if source_kind(activity_type, source) == item["kind"]:
-                        choice = records.resolve(activity_type, item)
-                        if choice.fact and not _host_precedes_activity(lesson, {item["host"]["ref"]}, activity):
-                            raise ChoiceError("teach_content_host_ineligible")
-                    else:
-                        _check_legacy_choice(records, activity, item, rules)
-                except ChoiceError as error:
+                if item["kind"] == "teach-content" or source == "teach-options":
                     report.failures.append(
-                        Outcome(codes.A1_CHOICE_UNREPRESENTABLE, f"{label} item {index}: {error}", n)
-                    )
-                else:
-                    report.notes.append(
                         Outcome(
-                            codes.A1_CHOICE_CHECKED,
-                            f"{label} item {index}: {item['kind']}/{source} can be built from the planned records",
+                            codes.A1_TEACH_CONTENT_WITHDRAWN,
+                            f"lesson {n} {label} item {index}: teach-content/teach-options is withdrawn at A1 (R3)",
                             n,
+                            step_id,
                         )
                     )
+                    continue
+                # R2 on declared choice targets and option records (W-, letter, V- clip models, grammar).
+                r2_failed = _check_untaught_record(
+                    report,
+                    item.get("target_record"),
+                    lesson_n=n,
+                    step_id=step_id,
+                    label=label,
+                    item_index=index,
+                    avail_words=avail_words,
+                    avail_letters=avail_letters,
+                    avail_grammar=avail_grammar,
+                    plan_words=plan_words,
+                    plan_letters=plan_letters,
+                    plan_grammar=plan_grammar,
+                    videos_by_id=videos_by_id,
+                    waived_missing_prior=waived_missing_prior,
+                )
+                for option_ref in item.get("option_records") or []:
+                    if _check_untaught_record(
+                        report,
+                        option_ref,
+                        lesson_n=n,
+                        step_id=step_id,
+                        label=label,
+                        item_index=index,
+                        avail_words=avail_words,
+                        avail_letters=avail_letters,
+                        avail_grammar=avail_grammar,
+                        plan_words=plan_words,
+                        plan_letters=plan_letters,
+                        plan_grammar=plan_grammar,
+                        videos_by_id=videos_by_id,
+                        waived_missing_prior=waived_missing_prior,
+                    ):
+                        r2_failed = True
+                if records is None:
+                    continue  # The failed evidence load is already in the report.
+                try:
+                    if item["kind"] in source_kinds(activity_type, source):
+                        records.resolve(activity_type, item)
+                    else:
+                        _check_legacy_choice(records, activity, item, rules)
+                except _ComprehensionHostNotUkrainianError as error:
+                    report.failures.append(
+                        Outcome(
+                            codes.A1_COMPREHENSION_HOST_NOT_UKRAINIAN,
+                            f"lesson {n} {label} item {index}: {error} (R3)",
+                            n,
+                            step_id,
+                        )
+                    )
+                except ChoiceError as error:
+                    report.failures.append(
+                        Outcome(codes.A1_CHOICE_UNREPRESENTABLE, f"{label} item {index}: {error}", n, step_id)
+                    )
+                else:
+                    if not r2_failed:
+                        report.notes.append(
+                            Outcome(
+                                codes.A1_CHOICE_CHECKED,
+                                f"{label} item {index}: {item['kind']}/{source} can be built from the planned records",
+                                n,
+                                step_id,
+                            )
+                        )
+
+        # Advance cumulative taught sets to include everything taught in this lesson.
+        lesson_w, lesson_l, lesson_g = _plan_inventory_taught({"lessons": [lesson]})
+        cum_words = running_words | lesson_w
+        cum_letters = running_letters | lesson_l
+        cum_grammar = running_grammar | lesson_g
 
 
 def _host_precedes_activity(lesson: dict, hosts: set[str | None], activity: dict) -> bool:

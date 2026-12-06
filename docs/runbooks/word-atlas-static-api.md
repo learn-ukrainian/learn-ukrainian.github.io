@@ -5,22 +5,32 @@ as static JSON, not as a live backend service.
 
 ## Canonical Endpoints
 
-Learner-facing artifacts use the `/lexicon/…` prefix (what Practice, Atlas
-typeahead, and Daily Words actually `fetch`). Meta/status stay under
+Learner-facing artifacts use the `/lexicon/…` prefix (what Atlas browse,
+Practice, and Daily Words actually `fetch`). Meta/status stay under
 `/api/lexicon/…`.
 
-- `/api/lexicon/status.json` — status counts across Atlas search/browse,
+- `/api/lexicon/status.json` — status counts across Atlas browse,
   manifest hydration, Daily Word, Practice, cloze, and source-inventory
   admission.
 - `/api/lexicon/contract.json` — machine-readable surface contract.
-- `/lexicon/search-index.json` — compact approved-article typeahead rows.
-- `/lexicon/search-aliases.json` — public alias resolvers; every row
-  targets an approved article slug and is not an Atlas entry itself.
-- `/lexicon/search-shards.json` — search shard map for typeahead paging.
+- `/lexicon/browse/{letter}.json` — per-letter Atlas browse shards.
 - `/lexicon/daily-pool.json` — Daily Word pool.
 - `/lexicon/practice-index.{level}.json` — per-level Practice index.
 - `/lexicon/practice-lexemes.{level}.json` — per-level Practice lexeme deck.
 - `/lexicon/practice-cloze.{level}.json` — per-level reviewed cloze deck.
+
+### Removed dictionary search endpoints (2026-12-05)
+
+Published dictionary search data was removed from the static site on 2026-12-05
+to reclaim static Pages budget while keeping all Atlas word pages, browse pages
+(`/lexicon/browse/` and `/lexicon/browse/{letter}.json`), Daily Word, Practice
+decks, and other public URLs:
+
+- `/lexicon/search-index.json` (removed)
+- `/api/lexicon/search-index.json` (removed)
+- `/lexicon/search-aliases.json` (removed)
+- `/lexicon/search-shards.json` (removed)
+- `/lexicon/search/{shard}.json` (removed)
 
 ### Compatibility aliases (`/api/lexicon/…`)
 
@@ -28,12 +38,11 @@ These URLs remain published so existing bookmarks and older contract links keep
 working. They are thin twins of the canonical `/lexicon/…` artifacts, not a
 second source of truth:
 
-- `/api/lexicon/search-index.json` — re-exports `/lexicon/search-index.json`
 - `/api/lexicon/daily-pool.json` — re-exports `/lexicon/daily-pool.json`
 - `/api/lexicon/practice-index.{level}.json` (and lexemes/cloze) — hydrate
   copies of `public/lexicon/*.json` into `public/api/lexicon/`
 
-Do not delete a public `/api/lexicon/…` URL without operator authorization.
+Do not delete any remaining public `/api/lexicon/…` URL without operator authorization.
 
 ## Entry-Model Snapshot
 
@@ -87,10 +96,9 @@ and when it does not match the runtime selected now. The generator writes `pinne
 browse shard) only when one run wrote every canonical output, and the shared gate recomputes the
 digests, so any later write to the set (another run, an output override, an interrupted write) is
 refused whatever wrote it. The digests are those of the exact bytes the generator wrote, and it refuses to certify a set
-another writer changed meanwhile. The Node hydrate step derives `public/lexicon/search/` only from
-inputs the marker certifies, then records the inputs and the digests of the shard bytes it wrote in
-`.atlas-pinned/search-shards-source.json`; the gate checks them too. A pinned build never falls back
-to the committed files.
+another writer changed meanwhile. Dictionary search shards under `public/lexicon/search/` and
+the public search JSON endpoints are no longer materialized or published (2026-12-05). A pinned
+build never falls back to the committed files.
 The Frontend CI build record binds `site/.atlas-pinned/` and records the
 selection, so a release build leaves `git status` empty and the worktree can be
 removed with the guarded remover. Do not set `ATLAS_SEARCH_RUNTIME_TREE` for
@@ -223,9 +231,9 @@ target changes away from GitHub Pages or the route is explicitly local/admin
 only. Public learner data must stay available as static JSON.
 
 Practice shards under `public/lexicon/` (canonical) and the hydrate copy under
-`public/api/lexicon/`, plus search shards under `public/lexicon/search/`, are
-materialized by `hydrate-lexicon-api-shards.ts` during `npm run hydrate`.
+`public/api/lexicon/` are materialized by `hydrate-lexicon-api-shards.ts` during
+`npm run hydrate` (which also removes any stale `public/lexicon/search/` directory).
 GitHub Pages serves these as static files (default cache headers); the
-`search-api-shard` / `practice-api-shard` helpers document the intended
+`practice-api-shard` helper documents the intended
 `Cache-Control: public, max-age=3600` contract for tests and any future CDN
 `_headers` wiring.

@@ -77,6 +77,7 @@ from scripts.build.fresh.assemble import (
 from scripts.build.fresh.candidates import classify_form_analyses, item_candidates, option_record_bindings
 from scripts.build.fresh.draft_schema import validate_draft
 from scripts.build.fresh.listening import choice_error as listening_choice_error
+from scripts.build.fresh.listening import ear_taught_coverage
 from scripts.build.fresh.listening import model_target as listening_model_target
 from scripts.build.fresh.manifest import (
     previous_attempt_after_revise,
@@ -90,8 +91,9 @@ from scripts.build.fresh.record_choices import (
     OPTIONAL_CHOICE_ACTIVITIES,
     ChoiceError,
     ChoiceRecords,
+    is_ukrainian_text,
     resolve_draft_choice,
-    source_kind,
+    source_kinds,
 )
 from scripts.build.fresh.regeneration import (
     invalidate_lesson_resolution,
@@ -207,9 +209,19 @@ def check_3_structure(draft: dict[str, Any], lesson: dict[str, Any]) -> dict[str
     if [s["id"] for s in dsteps] != [s["id"] for s in steps]:
         return failure(3, "step_ids_or_order", "writer")
     plan_acts = {a["id"]: a for a in lesson.get("activities") or []}
+    expected_consolidation = lesson.get("consolidation") or []
+    if lesson.get("kind") == "about":
+        if (
+            plan_acts
+            or expected_consolidation
+            or (lesson.get("practice") or {}).get("patterns")
+            or any(s.get("practice") for s in steps)
+        ):
+            return failure(3, "about_lesson_has_activities", "plan")
+        if (draft.get("consolidation") or {}).get("lead_in"):
+            return failure(3, "about_lesson_consolidation_lead_in", "writer")
     if [a["id"] for a in draft.get("activities") or []] != list(plan_acts):
         return failure(3, "activity_ids_or_order", "writer")
-    expected_consolidation = lesson.get("consolidation") or []
     if draft["consolidation"]["activities"] != expected_consolidation:
         return failure(3, "consolidation_activities", "writer")
     for activity in draft.get("activities") or []:
@@ -693,19 +705,6 @@ def _host_eligible(host: Any, draft: dict[str, Any], lesson: dict[str, Any], act
     return False
 
 
-def _teach_content_visible(draft: dict, activity_id: str, host: str, fact: str) -> bool:
-    for step in draft.get("steps") or []:
-        for block in step.get("blocks") or []:
-            if block.get("kind") == "activity" and block.get("ref") == activity_id:
-                return False
-            if (
-                step["id"] == host and block.get("kind") in {"prose", "tip"}
-                and fact in (block.get("text") or "")
-            ):
-                return True
-    return False
-
-
 def check_7_a1_choices(
     draft: dict[str, Any],
     lesson: dict[str, Any],
@@ -804,21 +803,31 @@ def check_7_a1_choices(
             declaration = declarations[index] if declarations is not None else {}
             source = item.get("options_from")
             planned_source = declaration.get("options_from")
+            if (
+                kind == "teach-content"
+                or source == "teach-options"
+                or declaration.get("kind") == "teach-content"
+                or planned_source == "teach-options"
+            ):
+                return bad("teach_content_withdrawn", aid, index)
             if source is not None or (
-                planned_source is not None and source_kind(typ, planned_source) == declaration["kind"]
+                planned_source is not None and declaration["kind"] in source_kinds(typ, planned_source)
             ):
                 if not declaration:
                     return bad("choice_declaration_missing", aid, index)
                 if choice_records is None:
-                    choice_records = ChoiceRecords(lesson, pack or {}, words)
+                    choice_records = ChoiceRecords(
+                        lesson,
+                        pack or {},
+                        words,
+                        known_letters=allowlist.letters if allowlist else None,
+                    )
                 try:
                     choice = resolve_draft_choice(typ, item, declaration, choice_records)
                 except ChoiceError as binding_error:
                     return bad(str(binding_error), aid, index)
                 if choice.host and choice.host["kind"] == "video" and not _host_eligible(choice.host, draft, lesson, aid):
                     return bad("listening_host_ineligible", aid, index)
-                if choice.fact and choice.host and not _teach_content_visible(draft, aid, choice.host["ref"], choice.fact):
-                    return bad("teach_content_not_visible", aid, index)
                 continue
             if declaration and (
                 kind != declaration["kind"]
@@ -836,11 +845,27 @@ def check_7_a1_choices(
             if kind is None:
                 continue
             options = [True, False] if rule == "boolean" else item.get(rule)
-            if kind == "comprehension" and (
-                (item.get("host") or {}).get("kind") not in {"dialogue", "quote"}
-                or not _host_eligible(item.get("host"), draft, lesson, aid)
-            ):
-                return bad("comprehension_host_ineligible", aid, index)
+            if kind == "comprehension":
+                host = item.get("host") or {}
+                if host.get("kind") == "teach":
+                    return bad("comprehension_host_not_ukrainian", aid, index)
+                if host.get("kind") not in {"dialogue", "quote"} or not _host_eligible(host, draft, lesson, aid):
+                    return bad("comprehension_host_ineligible", aid, index)
+                if host.get("kind") == "quote":
+                    text_rec = next(
+                        (t for t in (pack or {}).get("texts") or [] if t.get("id") == host.get("ref")), None
+                    )
+                    if text_rec is None or not is_ukrainian_text(text_rec.get("quote")):
+                        return bad("comprehension_host_not_ukrainian", aid, index)
+                elif host.get("kind") == "dialogue":
+                    dialogue_block = draft.get("dialogue")
+                    if not isinstance(dialogue_block, dict) or not isinstance(dialogue_block.get("lines"), list):
+                        return bad("comprehension_host_not_ukrainian", aid, index)
+                    dialogue_text = " ".join(
+                        line.get("text", "") for line in dialogue_block["lines"] if isinstance(line, dict)
+                    )
+                    if not is_ukrainian_text(dialogue_text):
+                        return bad("comprehension_host_not_ukrainian", aid, index)
             if kind == "listening":
                 if typ != "quiz":
                     return bad("listening_type_invalid", aid, index)
@@ -1437,11 +1462,30 @@ def check_6_count(expanded: dict[str, Any], words: dict[str, Any] | None = None)
     return _pass(6, details)
 
 
+def _lesson_taught_letters(lesson: dict[str, Any], allowlist: Allowlist | None, stream: Any) -> tuple[str | None, set[str] | None]:
+    """Return (level, taught_letters) for A1 literacy acquisition, or (level, None) when all letters are taught."""
+    stream_lesson = getattr(stream, "lesson", None)
+    level = stream_lesson.get("level") if isinstance(stream_lesson, dict) else lesson.get("level")
+    level_str = level if isinstance(level, str) else None
+    if level_str is not None and level_str.lower() != "a1":
+        return level_str, None
+    if allowlist is not None:
+        return level_str, set(allowlist.letters)
+    letters = ((lesson.get("inventory") or {}).get("phonetics") or {}).get("letters") or []
+    if letters:
+        return level_str, {ch.casefold() for ch in letters if isinstance(ch, str) and ch}
+    return level_str, None
+
+
 def check_7_deterministic(
     stream: Any,
     lesson: dict[str, Any],
     draft: dict[str, Any] | None = None,
     form_options: dict[tuple[str, int], list[dict[str, Any]]] | None = None,
+    *,
+    pack: dict[str, Any] | None = None,
+    words: dict[str, Any] | None = None,
+    allowlist: Allowlist | None = None,
 ) -> dict[str, Any]:
     for forms in (form_options or {}).values():
         for form in forms:
@@ -1472,24 +1516,34 @@ def check_7_deterministic(
         for idx, item in enumerate(act.get("items") or [])
         for form in (form_options or {}).get((act["id"], idx), [])
     }
+    words_doc = words if words is not None else ({"words": list(allowlist.records.values())} if allowlist else None)
+    level_str, taught_letters = _lesson_taught_letters(lesson, allowlist, stream)
+    ear_words, ear_forms = ear_taught_coverage(
+        draft, lesson, pack, words_doc, level=level_str, taught_letters=taught_letters
+    )
     for group in ("core", "recycled"):
         for item in vocab.get(group) or []:
             rid = item["evidence"] if isinstance(item, dict) else item
-            if not any(
+            if any(
                 t["unit"].get("tab") in {"urok", "vpravy"} and rid in t.get("candidates", []) for t in stream.tokens
             ):
-                return failure(7, f"{group}_record_absent", "writer", token=rid)
-    for item in vocab.get("core") or []:
-        for tag in item.get("forms") or []:
-            if (item["evidence"], tag) in drilled_forms:
                 continue
-            if not any(
-                item["evidence"] in t.get("candidates", [])
+            if rid in ear_words:
+                continue
+            return failure(7, f"{group}_record_absent", "writer", token=rid)
+    for item in vocab.get("core") or []:
+        rid = item["evidence"]
+        for tag in item.get("forms") or []:
+            if (rid, tag) in drilled_forms or (rid, tag) in ear_forms:
+                continue
+            if any(
+                rid in t.get("candidates", [])
                 and any(tag in r.get("forms", []) for r in t.get("readings", []))
                 and (t["unit"].get("step") is not None or t["unit"].get("activity") is not None)
                 for t in stream.tokens
             ):
-                return failure(7, "taught_form_not_in_teaching_position", "writer", token=f"{item['evidence']}:{tag}")
+                continue
+            return failure(7, "taught_form_not_in_teaching_position", "writer", token=f"{rid}:{tag}")
     return _pass(7, {"tokens": len(stream.tokens), "open_questions": len(stream.open_tokens())})
 
 
@@ -1784,7 +1838,9 @@ def run_lesson(
             return finish(failure(7, f"resolver_input_unavailable: {err}", "pack"))
         except Exception as err:
             return finish(failure(7, f"resolver_error: {err}", "engine"))
-        row = check_7_deterministic(stream, lesson, draft, form_options)
+        row = check_7_deterministic(
+            stream, lesson, draft, form_options, pack=pack, words=words, allowlist=selected_allowlist
+        )
         if row["status"] == "failed":
             return finish(row)
         rows.append(row)
@@ -1872,7 +1928,7 @@ def run_lesson(
                     authored = yaml.safe_load(authored_path.read_text(encoding="utf-8"))
                     batch = questions_from_draft(
                         draft,
-                        {"lesson": receipt_doc["lesson"], "activities": lesson["activities"]},
+                        {"lesson": receipt_doc["lesson"], "activities": lesson.get("activities") or []},
                         receipts.requirement_inputs(receipt_doc["inputs"], authored),
                     )
                     write_questions(state_dir, n, batch)
@@ -1909,6 +1965,8 @@ def run_lesson(
             evidence_dir=evidence_dir,
             expanded=expanded_obj,
             resolutions_path=receipt_path,
+            draft=draft,
+            pack=pack,
         )
     except Exception as err:
         return finish(failure(7, f"inventory_gate_error: {err}", "engine"))

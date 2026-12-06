@@ -79,6 +79,14 @@ and reviewed badges require `plan_review_status` freshness, never a bare verdict
 
 Top-level fields kept from v1: `module`, `level`, `sequence`, `slug`, `version`, `title`,
 `subtitle`, `focus`, `objectives`, `connects_to`, `prerequisites`, `register`, `changelog`.
+Optional v2 top-level field: `overview_en` (learner-facing English prose, `minLength: 40`, stating
+concretely what is taught — the actual sounds, words, forms, or cited facts — with no course,
+journey, or motivational filler talk; optional in schema so already-promoted plans stay valid,
+required on every new A1 Contract 1 `--provisional-pack` submission as `overview_en_missing`,
+copied into arc data by `build_arc_landing.py`, and rendered on the module page introduction).
+`overview_en` is A1-only: the validator refuses it on any plan above A1 as `overview_en_level`,
+because from A2 the English share is never raised (R-15). A Ukrainian-language module overview
+for A2 and above is future work.
 
 Removed from the plan (they move): `minutes` (computed, §2a); `content_outline` and the module-level `word_target`
 (→ per lesson); `references` and `vocabulary_hints` (→ evidence pack); `pedagogy: PPP` as a
@@ -86,6 +94,7 @@ module-wide label (→ lesson `shape`).
 
 ```yaml
 plan_schema: 2
+overview_en: "Concrete English overview of what this module teaches (sounds, words, forms; no course or journey talk)."   # optional in schema; required for new A1 Contract 1 submissions
 arc_ref: { level: a1, position: 1 }        # must match _arc.yaml
 evidence_ref: { path: evidence/a1/<slug>.yaml, sha256: <lock> }
 
@@ -93,8 +102,8 @@ lessons:
   - n: 1
     slug: sounds-and-letters                # stable; becomes /a1/<module>/<n>/
     title: "…"                              # Ukrainian; must describe what the lesson does (R-07)
-    kind: teach                             # teach | practice | recap | checkpoint (§2a)
-    # closes_with_recap: true              # only on a last `teach` lesson that closes the module (rule 1b)
+    kind: teach                             # teach | practice | recap | checkpoint | about (§2a)
+    # closes_with_recap: true              # only on a last `teach` or `about` lesson that closes the module (rule 1b)
     job: "One sentence: what the learner can do after this lesson that they could not before."
     rationale: "Why here, why in this order; what English speakers get wrong."   # replaces wiki prose
     # word_target: <n>                    # optional deprecated legacy metadata; ignored by all gates
@@ -117,14 +126,14 @@ lessons:
         introduces: { letters: [А], grammar: [G-a1-001], vocabulary: [W-012] }   # §2a
         uses: { grammar: [], vocabulary: [] }                                     # §2a
         evidence: [T-003, T-007]            # pack ids; every id must be used and cited (R-28)
-        practice: [a1, a2]                  # activity ids below
+        practice: [a1, a2]                  # activity ids below; disjoint from consolidation (one placement per activity)
         needs: [example, paradigm]          # r9: the record kinds this step's blocks need (example | quote | error | video | image | culture | paradigm);
                                             # the engine's preflight checks each exists before the writer is called (writer contract §4)
         paradigm: { id: P-01, word: W-012, forms: ["noun:anim:f:v_naz", "noun:anim:f:v_rod"] }   # r9, optional: a table of forms the
                                             # engine generates from the word record in this order; the writer places it (writer contract §1)
       - id: s2
         …
-    consolidation: [a5, a6, a7]             # the larger practice block closing the lesson
+    consolidation: [a5, a6, a7]             # the larger practice block closing the lesson; disjoint from step practice (one placement per activity)
     activities:
       - id: a1
         type: quiz
@@ -159,11 +168,13 @@ lessons:
 Rules the validator enforces (all deterministic):
 
 1. `lessons` is non-empty; `n` is 1..N contiguous. The module closes with a recap (R-03) in exactly
-   one of two shapes: (a) the last lesson has `kind: recap`; or (b) the last lesson is `teach` and
-   carries `closes_with_recap: true` with a final `recap` step that introduces nothing — allowed
-   only when the module has at most two teach lessons, and flagged for the plan review to confirm.
-   Checkpoint modules are exempt from the closing-recap shapes: all their lessons are
-   `checkpoint`, with no new inventory.
+   one of two shapes: (a) the last lesson has `kind: recap`; or (b) the last lesson is `teach` or
+   `about` and carries `closes_with_recap: true` with a final `recap` step that introduces nothing
+   — allowed only when the module has at most two teach/about lessons, and flagged for the plan
+   review to confirm. Only checkpoint modules are exempt from the closing-recap shapes: all their
+   lessons are `checkpoint`, with no new inventory. At an explicit `a1-orientation` position, the
+   module must close with the English practical orientation recap `task` (R-30, R-03) while any
+   `about` lessons remain completely exercise-free.
 2. The recap lesson has empty `inventory.vocabulary.core`, empty `phonetics` and `grammar`, and no `teach` steps (§2a).
 3. Every `evidence` id exists in the locked pack; the pack hash matches `evidence_ref.sha256`.
    Word ids (`W-…`) resolve in the shared level word store `evidence/<level>/_words.yaml`, which
@@ -181,8 +192,14 @@ Rules the validator enforces (all deterministic):
    letter list (a subtitle enumerating seven letters over lessons that teach 33 fails here);
    digit quantities are not parsed and are reported as not checked (§2a).
    Broader "does the title describe the job" is judged in the cross-family plan review.
-6. Every `teach` step has at least one practice activity; activity types are in the level's
-   allowlist; planned practice linkage and workbook presence are checked without count quotas.
+6. Every `teach` step in a non-`about` lesson has at least one practice activity; activity types
+   are in the level's allowlist; planned practice linkage and workbook presence are checked without
+   count quotas. Each activity has one placement — either in a step's `practice` list or in
+   `consolidation`, never both (`activity_in_step_and_consolidation`). An `about` lesson
+   (language-about orientation/context, no exercises) carries **no** activities: its `teach` steps
+   need no `practice`, it is exempt from workbook presence, and any non-empty `activities`,
+   `consolidation`, `practice.patterns`, or `steps[].practice` fails `plan-validate` with
+   `about_lesson_has_activities`. Other lesson kinds keep rule 6 unchanged.
 7. No Ukrainian word form, stress or morphology appears in a plan except as a reference to a pack
    word record; every `forms` tag cited in a lesson must exist in that word record.
 
@@ -196,11 +213,14 @@ passes silently and never invents a value.
   there begins with an underscore and is never a plan: `_arc.yaml`, `_grammar.yaml`, and the folder
   `_scope/`. Every reader of plans must skip names that begin with `_`.
 - **Lesson kinds and step kinds.** Step kinds are `teach | practice | recap`. `teach` steps exist
-  only in `teach` lessons. A `practice`, `recap` or `checkpoint` lesson introduces nothing: its
-  `inventory` has empty `phonetics`, `grammar` and `vocabulary.core`, and none of its steps carries
-  `introduces`. A `recap` step is the closing step of rule 1(b) or a step of a `recap` lesson; a
-  `practice` step rehearses what is already introduced. A `checkpoint` lesson has `practice`
-  steps only, or none. Rule 1's closing shapes are unchanged.
+  only in `teach` or `about` lessons. A `practice`, `recap`, `checkpoint` or `about` lesson
+  introduces nothing: its `inventory` has empty `phonetics`, `grammar` and `vocabulary.core`, and
+  none of its steps carries `introduces`. An `about` lesson also forbids `activities`,
+  `consolidation`, `practice.patterns`, and `steps[].practice` (`about_lesson_has_activities`), and
+  is exempt from workbook presence. A `recap` step is the closing step of rule 1(b) (on a final
+  `teach` or `about` lesson carrying `closes_with_recap: true`) or a step of a `recap` lesson; a
+  `practice` step rehearses what is already introduced. A `checkpoint` lesson has `practice` steps
+  only, or none. Only checkpoint modules are exempt from rule 1's closing shapes.
 - **"Introduces" is declared, not inferred.** A `teach` step
   carries `introduces: { letters, grammar, vocabulary }` (ids, any list may be empty) and may carry
   `uses: { grammar, vocabulary }`. A lesson's `inventory` must equal the union of its steps'
@@ -409,7 +429,10 @@ the analysis that matches the key. Match-up names `left_role` and
 record, and each pair has a `why`. These are draft item fields, while the plan states the
 activity type, focus, placement, model, and evidence it will need.
 
-The owner approved activity contract revision 2 for #8397 on 2026-12-05 at 15:01 UTC.
+The owner approved activity contract revision 2 for #8397 on 2026-12-05 at 15:01 UTC,
+and revision 3 on 2026-12-05 at 22:03 UTC (withdrawing `teach-content`/`teach-options`
+and `content_checks`, enforcing R2 untaught-target rejection, and restricting A1
+`comprehension` to Ukrainian-language hosts).
 Each scored A1 choice in a new Contract 1 submission has an entry in the activity's
 `item_kinds`, in the intended draft order. Each entry names `kind` and `options_from`.
 Quiz, fill-in, true-false, image-to-letter and odd-one-out require a nonempty list.
@@ -423,16 +446,21 @@ Error-correction and translate declare their choice items or use an empty list f
 | `letters` | A word or single-letter video model as the target and letters from the lesson inventory as option records. Image-to-letter also names an image `cue_record` depicting the target word. |
 | `diagrams` | A cited `T-` source as `cue_record`, a target word and ordered diagram image records with `depicts` bindings. Optional video host. |
 | `beats`, `syllable-numbers`, `syllable-counts` | A target `W-` record and optional `form_tags` and video host. The engine computes the choices from the store form. |
-| `teach-options` | A `{kind: teach, ref: sN}` host and the id of its `content_checks` entry. Each entry carries `id`, English `fact`, English `options` and zero-based `correct`. |
 | `forms`, `words`, `letters` for printed listening | The cited target and required word-option records. Printed choices stay within the activity's Cyrillic option pool. |
 | `orthography_lists` | `mode: orthography`, a word target and the sourced closed option list |
-| `text`, `boolean` | An eligible dialogue or publishable quote host. True-false uses `boolean`. |
+| `text`, `boolean` | An eligible Ukrainian-language dialogue or publishable Ukrainian quote host (never English teach text or a non-Ukrainian quote; `a1_comprehension_host_not_ukrainian`). True-false uses `boolean`. |
 
-Provisional `plan-validate` rejects missing or unrepresentable declarations before
-Contract 1, with the lesson, activity, item and reason. The pinned report includes
-one `a1_choice_checked` row per admitted declaration. Strict validation of a plan
-already promoted under the previous revision reports its undeclared activities
-as `a1_choice_undeclared` in `not_checked`.
+`teach-content`/`teach-options` (and step-level `content_checks`) are withdrawn at A1
+(R3, `a1_teach_content_withdrawn`): activities practise the language itself, never recall
+of English teach text. Every A1 activity target (`targets`, choice `target_record` and
+`option_records` — `W-` words, letters, `V-` clip model words/letters, and `G-` grammar
+ids) must already be in the cumulative `introduces`/inventory of this lesson up to its
+step, an earlier lesson of the plan, or an earlier/prerequisite plan (R2,
+`a1_activity_target_untaught`). Provisional `plan-validate` rejects missing, untaught,
+withdrawn, non-Ukrainian-hosted or unrepresentable declarations before Contract 1, naming
+the lesson, activity, item and reason. The pinned report includes one `a1_choice_checked`
+row per admitted declaration. Strict validation of a plan already promoted under an
+earlier revision reports its undeclared activities as `a1_choice_undeclared` in `not_checked`.
 
 ### 2c. A1 practical recap contract (#10105)
 

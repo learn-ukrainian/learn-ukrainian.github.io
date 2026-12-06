@@ -58,6 +58,11 @@
       "type": "string",
       "description": "Module focus sentence; Ukrainian allowed (rule 7)"
     },
+    "overview_en": {
+      "type": "string",
+      "minLength": 40,
+      "description": "Learner-facing English module overview rendered as the module page introduction, stating concretely what is taught (actual sounds, words, forms, or cited facts) with no course or journey talk. Optional in the schema so already promoted plans stay valid; required on new A1 Contract 1 submissions and refused above A1 (R-15)."
+    },
     "objectives": {
       "type": "array",
       "items": { "type": "string" },
@@ -128,7 +133,7 @@
           "lessons": {
             "items": {
               "properties": {
-                "steps": { "items": { "not": { "anyOf": [{ "required": ["task"] }, { "required": ["content_checks"] }] } } },
+                "steps": { "items": { "not": { "required": ["task"] } } },
                 "activities": { "items": { "not": { "required": ["item_kinds"] } } }
               }
             }
@@ -196,7 +201,7 @@
       "required": ["kind"],
       "additionalProperties": false,
       "properties": {
-        "kind": { "enum": ["dialogue", "quote", "video", "teach"] },
+        "kind": { "enum": ["dialogue", "quote", "video"] },
         "ref": { "type": "string", "minLength": 1 }
       },
       "if": { "properties": { "kind": { "const": "dialogue" } } },
@@ -221,22 +226,6 @@
         },
         "cue_record": { "$ref": "#/$defs/packId" },
         "form_tags": { "type": "string", "minLength": 1 }
-      }
-    },
-    "teachContentCheck": {
-      "type": "object",
-      "required": ["id", "fact", "options", "correct"],
-      "additionalProperties": false,
-      "properties": {
-        "id": { "type": "string", "pattern": "^c[1-9][0-9]*$" },
-        "fact": { "type": "string", "minLength": 1 },
-        "options": {
-          "type": "array",
-          "minItems": 2,
-          "uniqueItems": true,
-          "items": { "type": "string", "minLength": 1 }
-        },
-        "correct": { "type": "integer", "minimum": 0 }
       }
     },
     "grammarId": {
@@ -362,12 +351,12 @@
         },
         "kind": {
           "type": "string",
-          "enum": ["teach", "practice", "recap", "checkpoint"],
-          "description": "Lesson kind (§2a)"
+          "enum": ["teach", "practice", "recap", "checkpoint", "about"],
+          "description": "Lesson kind (§2a); an about lesson is about the language (history, identity, orientation) and carries no activities"
         },
         "closes_with_recap": {
           "type": "boolean",
-          "description": "Rule 1(b) closing shape; only on a last teach lesson that closes the module"
+          "description": "Rule 1(b) closing shape; only on a last teach or about lesson that closes the module"
         },
         "job": {
           "type": "string",
@@ -491,17 +480,12 @@
               "kind": {
                 "type": "string",
                 "enum": ["teach", "practice", "recap"],
-                "description": "Step kind (§2a); teach steps exist only in teach lessons"
+                "description": "Step kind (§2a); teach steps exist only in teach and about lessons"
               },
               "task": { "$ref": "#/$defs/recapTask" },
               "teach": {
                 "type": "string",
                 "description": "Point taught, in one sentence; Ukrainian allowed (rule 7)"
-              },
-              "content_checks": {
-                "type": "array",
-                "minItems": 1,
-                "items": { "$ref": "#/$defs/teachContentCheck" }
               },
               "introduces": {
                 "type": "object",
@@ -547,7 +531,7 @@
               "practice": {
                 "type": "array",
                 "items": { "$ref": "#/$defs/activityId" },
-                "description": "Practice activity ids defined in this lesson; a teach step lists at least one (rule 6)"
+                "description": "Practice activity ids defined in this lesson; a teach step in a non-about lesson lists at least one (rule 6); forbidden in about lessons"
               },
               "needs": {
                 "type": "array",

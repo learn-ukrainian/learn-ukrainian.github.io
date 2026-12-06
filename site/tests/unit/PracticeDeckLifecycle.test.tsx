@@ -69,8 +69,8 @@ describe('practice deck loading and switching', () => {
     expect(curated.querySelector('[data-loc="en"]')).toHaveTextContent('Words of the day — Curated Deck');
     expect(curated.querySelector('[data-loc="uk"]')).toHaveTextContent('Слова дня — Відібрана добірка');
     expect(screen.queryByTestId('practice-daily-deck-loading')).not.toBeInTheDocument();
-    expect(requested).toContain('/lexicon/search-shards.json');
-    expect(requested).toContain('/lexicon/search-index.json');
+    expect(requested.some((url) => url.includes('/lexicon/browse/'))).toBe(true);
+    expect(requested.some((url) => url.includes('search-shards.json') || url.includes('search-index.json'))).toBe(false);
 
     await user.click(screen.getByTestId('practice-active-deck-chip'));
     await user.click(screen.getByTestId('practice-deck-option-all'));

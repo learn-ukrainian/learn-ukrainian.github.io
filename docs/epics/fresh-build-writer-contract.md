@@ -73,7 +73,10 @@ The plan requires `incidental` words to be glossed inline (§2). The writer may 
 
 ### 1e. A1 choice items and scored feedback (#8889, A1 phase)
 
-The owner approved activity contract revision 2 for #8397 on 2026-12-05 at 15:01 UTC.
+The owner approved activity contract revision 2 for #8397 on 2026-12-05 at 15:01 UTC,
+and revision 3 on 2026-12-05 at 22:03 UTC (withdrawing `teach-content`/`teach-options`
+under R3, enforcing R2 untaught-target rejection, and restricting A1 `comprehension` to
+Ukrainian-language dialogue or quote hosts).
 For each record-derived item, write `kind`, `options_from`, `question`, `explanation`
 and `option_why` in the same item order as the plan's `item_kinds`. The plan selects
 the evidence and the engine derives options, media and the key. Match each feedback
@@ -84,16 +87,18 @@ sentence to the option at that index. Computed choices use ascending numerical o
 | `listening/clips` | Quiz | The only cited, same-origin clip whose models include the target |
 | `listening/glosses` | Quiz | The store gloss of the word the hosted clip models |
 | `listening/images` | Quiz | The cited picture whose record depicts the word the hosted clip models |
+| `listening/letters` | Quiz | The taught letter modeled by the hosted clip (cumulative A1 letter inventory; no contained-sound distractor) |
 | `letter/letters` | Quiz, image-to-letter, odd-one-out | The modeled letter or first letter of the selected learner form |
 | `feature/diagrams` | Quiz | The image record depicting the target in the cited textbook contrast |
 | `feature/beats`, `feature/syllable-numbers`, `feature/syllable-counts` | Quiz | The verified stress position or the syllable count of the selected store form |
-| `teach-content/teach-options` | Quiz | The answer recorded in the lesson's own English teach-step check |
 
-Place a hosted recording before the activity. For an English content check, print its
-recorded fact in a prose or tip block of the named teach step before the item. The draft schema
-forbids option texts, keys and URLs in these record-derived items. Check 7 verifies bindings,
-unique keys, host placement and feedback alignment. The renderer emits record-sourced options
-and their provenance. The soft sign remains ineligible as a sound target.
+`teach-content/teach-options` is withdrawn at A1 (R3): activities practise the language
+(sounds, letters, forms, grammar, words), never recall of English teach text. Every A1
+activity target must have been taught by that step (R2). Place a hosted recording before
+the activity. The draft schema forbids option texts, keys and URLs in these record-derived
+items. Check 7 verifies bindings, unique keys, host placement, Ukrainian-only comprehension
+hosts, and feedback alignment. The renderer emits record-sourced options and their
+provenance. The soft sign remains ineligible as a sound target.
 
 Other choice items use the following payloads.
 
@@ -137,8 +142,7 @@ option string.
 `kind: orthography` is a sourced closed-list spelling fill-in: it names `target_record`,
 the key completes to its learner form and each wrong completion is no VESUM word form.
 `kind: vocabulary` binds each different-lemma option to `option_records` and names
-`target_record`; only the key names the target. `kind: comprehension` binds an eligible
-dialogue or quote `host`; semantic uniqueness stays with the reviewer. A1 translate rejects
+`target_record`; only the key names the target. `kind: comprehension` binds an eligible Ukrainian-language dialogue or quote `host` (never English teach text); semantic uniqueness stays with the reviewer. A1 translate rejects
 `alternatives` and a second `correct: true`. Group-sort has one A1 `grouping_feature`, group
 `value`s, bound `{text, record, why}` entries, and abstains on an entry that can fit two
 values until it has a resolution receipt from a language-lane seat of another family than
@@ -151,7 +155,13 @@ anagram/unjumble rules in #8889 §C1–C8. These fresh-draft requirements leave 
 `a1-v1` activities valid under the level schema.
 
 ## 2. Steps are binding — how a gate checks it
-The draft is keyed by step id, so there are no boundaries to detect. The `structure` gate checks: the step ids and their order equal the plan's; each step's `activity` refs equal the plan's `practice` list in order; `consolidation.activities` equals the plan's; the dialogue block sits in exactly the step `dialogue.step` names; `type` and `placement` are taken from the plan for every activity (the draft does not carry them); no block kind outside the list above; `bilingual.uk` and `.en` equal in length; `dialogue.translation_en` equal in length to `lines` or absent.
+The draft is keyed by step id, so there are no boundaries to detect. The `structure` gate checks: the step ids and their order equal the plan's; each step's `activity` refs equal the plan's `practice` list in order; `consolidation.activities` equals the plan's (each activity has one placement: a step's `practice` or `consolidation`, never both); the dialogue block sits in exactly the step `dialogue.step` names; `type` and `placement` are taken from the plan for every activity (the draft does not carry them); no block kind outside the list above; `bilingual.uk` and `.en` equal in length; `dialogue.translation_en` equal in length to `lines` or absent.
+
+### 2a. `about` lessons (language-about prose, zero activities)
+When a lesson plan entry has `kind: about`, the lesson teaches about Ukrainian without exercises:
+- **Prompt (`prompt.py` / `lesson-writer.md.j2`):** omits `### Activities`, `## 5. Activity Item Shapes`, activity block rules, and `consolidation.lead_in`; omits `activity_instruction` and `activity_item` from the immersion field table; instructs the writer to emit `activities: []`, `consolidation: { activities: [] }` (no `lead_in`), and no `activity` blocks. If an A1 `about` lesson closes the module with `closes_with_recap: true` and a final `recap` step carrying an approved practical recap `task` (R-30, R-03), the practical recap task note stays in the prompt and the assembler prints the task in the `Урок` tab while keeping zero activities. `check_rendered_prompt` rejects any `about` prompt containing an activity section or activity item shapes.
+- **Runner checks (`runner.py`):** every non-activity check runs normally (schema, status, structure/evidence-use, assembly, immersion/counts, words/allowlist, stress/provenance, render). Check 3 fails closed if the plan entry carries any activities/practice/consolidation/patterns (`about_lesson_has_activities`) or the draft carries `consolidation.lead_in` (`about_lesson_consolidation_lead_in`). No check requires an activity.
+- **Assembly and render (`assemble.py`, `generate_mdx/core.py`, `verify_shippable.py`):** `generate_mdx` runs with `include_activities_tab=False` so the page renders three tabs (`Урок`, `Словник`, `Ресурси`) with no empty `Вправи`/Activities tab. Check 11 (`verify_shippable --fresh`) requires those three tabs for `about` lessons and fails closed (`unexpected_activity_tab`) if a `Вправи` tab appears.
 
 ## 3. Words and stress
 - **The writer writes plain Ukrainian text without stress marks.** The engine applies verified, context-appropriate stress from word records. Preserve accepted variants and their usage restrictions in those records; distinguish genuine alternatives from different words or meanings. Unresolved stress follows the existing gap procedure. A combining accent (U+0301, U+0300) anywhere in a draft fails the schema gate. Apostrophes are normalised by the engine to the word store's one convention before anything is matched.
@@ -166,6 +176,7 @@ The draft is keyed by step id, so there are no boundaries to detect. The `struct
 - **Lemmas stay restricted, forms do not.** The allowlist is planned state + this lesson's `core` and `incidental`, by word record; the inventory gate fails an unknown **lemma**, never a learner-usable form of a known one.
 - **An untaught form is used, not explained.** No table, no rule, no terminology for a category the arc places later. The reviewer's learner-fit check (#8430) watches sentence length, clause depth and the share of untaught forms.
 - **The plan's per-word `forms` lists stay**, with a different job: the forms this lesson commits to teach and drill, and the ones the practice deck takes. The gate checks that each listed form **appears in a teaching or drilling position** (a paradigm table, an activity item, or the step that introduces the word) — a mere occurrence anywhere does not count (r3).
+- **By-ear coverage during A1 letter acquisition (approved by `claude-cto`, session `85d168c5`, 2026-12-06T02:48:48Z):** When an A1 lesson teaches a core or recycled word (lexical record or formula) whose letters are not yet all in the lesson's taught letter inventory (`allowlist.letters`, where printing the word is forbidden by the plan contract's C18 decodability gate), the word counts as taught — and its lemma form counts as covered in a teaching position — when the lesson presents it by ear through a cited clip whose structured `models.words` names that record, either in a `video` block or in a `listening` item bound to that clip. Printed-form coverage stays strictly required for every A1 word whose letters are already taught and for all A2+ lessons (preserving R-15 Ukrainian immersion at A2+, R-30 vocabulary-based A1 scaffolding without altering the counting contract, and the plan contract's C18/R-28/R-35 boundaries).
 - **Cost, stated plainly:** the word store holds the **full paradigm** of every allowed lemma, each form with its stress (R-22).
 
 ## 4. When the evidence is not enough
@@ -181,7 +192,7 @@ One versioned, hashed document per band (A1, A2, B1+ — operator decision 3); i
 | In the card | In the plan |
 | --- | --- |
 | The presentation practices of `docs/best-practices/ulp-presentation-pattern.md`, stated as rules for our own voice: Ukrainian first with the gloss after; side-by-side support for A1 passages of three or more sentences; dialogue in Ukrainian only with the translation after it; comprehension questions in Ukrainian; translation tasks only in the workbook | which steps, which evidence, which activities, which words |
-| **Voice:** Use a warm, direct teaching voice without a named persona, self-introduction or process commentary. Use grammatical terms only where the plan and card permit them. A1 and A2 activity explanations use scaffolded patterns without grammatical terminology. No imitation of another author's persona; named people only inside dialogues; a quotation is marked, attributed and listed in Ресурси | the dialogue's situation, setting, speakers, register |
+| **Voice:** Use a warm, rich, direct teaching voice grounded in Anna Ohoiko's Ukrainian Lessons Podcast benchmark (`docs/best-practices/ulp-presentation-pattern.md`, R4), without a named persona, self-introduction or process commentary. **No filler prose (R6):** ban sentences about the course, the learner's journey, or what lessons will do; motivational or reassuring filler; and generic abstractions ("grounding yourself", "everyday tasks", "explore", "dive into", "journey", "you will learn"). Every sentence must either teach something concrete about Ukrainian (a fact, a form, a sound, a word, or a cited piece of history) or give a concrete exercise instruction; module overviews state concretely what is taught (sounds, words, forms), not promises. Negative sample (banned): *"You can begin this course right away in English without reading Cyrillic yet. Start by grounding yourself in what Ukrainian is, where it is used, and which everyday tasks your early lessons prepare you for."* Use grammatical terms only where the plan and card permit them. A1 and A2 activity explanations use scaffolded patterns without grammatical terminology. No imitation of another author's persona; named people only inside dialogues; a quotation is marked, attributed and listed in Ресурси | the dialogue's situation, setting, speakers, register |
 | **Conversational rules (r3):** what a natural exchange does at this level — question and answer adjacent, elliptical answers where Ukrainian allows them, reciprocal questions, confirmation turns, memorised phrases used as they stand, `ти`/`ви` consistent with the speakers' relationship, agreement with the speaker's gender — stated as rules, with the reviewer's dimension named for each | the exchange's purpose and participants |
 | The textbook lesson shape (R-27): a small theory step, then its practice, then the larger block. Explain the planned teaching point in short, plain sentences grounded in its cited records. State the rule's conditions and limits, then use the plan's referenced example. Explain why only when the evidence supports the reason. Do not analyse memorised chunks or grammar scheduled for later. | the `job`, the `rationale`, content adequacy |
 | Activity writing rules (R-19): one defensible answer for single-answer types; plausible distractors; an instruction in the language the immersion rule gives; no answer leaking from a neighbouring item; an `explanation` for every item | each activity's `type`, `focus`, `model` |
@@ -226,12 +237,12 @@ guidance. No word, activity, item or time quota applies; legacy `word_target` is
 | 4 | activities, deterministic part: the key index exists and is in range; multi-select sets are subsets of the options; every error item's `error_ref` resolves and its `incorrect` is in `sentence`, its `correct` is the correction; for fresh A1 apply #8889's pre-resolution alias, key, unit and choice-structure checks (§1e) | shape | writer |
 | 5 | **assembly to the expanded document** (engine prints refs, glosses, paradigms, cards, resources) — from here on every check reads the expanded learner-facing text, not the writer's strings | — | engine |
 | 6 | descriptive token counts and immersion share for the position — **measured on the expanded document by one counting contract** (below) | counts | pack (gloss record) |
-| 7 | **words, deterministic part:** every token classified (§3) and narrowed to allowlist candidates; every `core` item and `recycled` id appears; each taught `forms` entry appears in a teaching position; used forms' stress not `pending`; tokens with no allowlist candidate fail | allowlist | writer; a word or form the lesson needs → **plan**; a form without a record → word store |
+| 7 | **words, deterministic part:** every token classified (§3) and narrowed to allowlist candidates; every `core` item and `recycled` id appears (or, during A1 letter acquisition only, a word containing untaught letters is taught by ear through a cited clip whose `models.words` names it, in a `video` block or a bound `listening` item — approved by `claude-cto`, session `85d168c5`, 2026-12-06T02:48:48Z); each taught `forms` entry appears in a teaching position (with the same A1 by-ear rule for lemma forms whose letters are untaught; printed-form coverage stays required whenever all letters are taught and at A2+); used forms' stress not `pending`; tokens with no allowlist candidate fail | allowlist | writer; a word or form the lesson needs → **plan**; a form without a record → word store |
 | 8 | **constrained questions** for the remaining ambiguities (§3 ii and iii), batched, answered by a language-lane seat, stored as resolution receipts — **a model's judgement, recorded, not a proof** | resolution | writer, if the answers show the text needs a sense outside the allowlist |
 | 8a | **A1 post-resolution choice and group-sort admission** (§1e): use every analysis of each bound form with the recorded complete `requires`; no inference of agreement or government by the resolver; ambiguous sorting entries abstain pending a receipt or replacement | unique form answer / recorded ambiguity | writer or language lane |
 | 9 | stress applied from the records; Словник and Ресурси generated; the lesson locks and frontmatter written (#8413 Brief C) | — | engine |
 | 10 | spelling and agreement by script — **proposed, not existing**: no grammar checker exists in the repository; an implementing brief settles whether to add one (LanguageTool was suggested) and what it may fail on; findings are evidence for a gate, never a verdict on Ukrainian (R-35) | signal | writer, or reported only |
-| 11 | render: the four tabs build (`verify_shippable --astro-build`) | render | engine |
+| 11 | render: the four tabs build (three tabs without Вправи for `about` lessons; `verify_shippable --astro-build`) | render | engine |
 | 12 | review — the LLM gate of #8430 — **a model's judgement with receipts** | judgement | assigned by the driver |
 
 **The immersion payload and counting contract (#10105).** Fresh A1 selects the approved

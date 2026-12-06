@@ -117,7 +117,7 @@ def base_plan() -> dict:
                         "practice": ["a3"],
                     },
                 ],
-                "consolidation": ["a3"],
+                "consolidation": [],
                 "activities": [
                     {
                         "id": "a1",
@@ -383,22 +383,16 @@ def build_legacy_base() -> tuple[dict, dict, dict]:
     return base_plan(), base_pack(), base_words()
 
 
-def _declare_teach_choices(step: dict, activities: list[dict]) -> None:
-    step["content_checks"] = [
-        {
-            "id": "c1",
-            "fact": "The marker belongs on the first card.",
-            "options": ["First card", "Second card"],
-            "correct": 0,
-        }
-    ]
+def _declare_language_choice(words: dict, activities: list[dict]) -> None:
+    words["words"][0]["forms"][0] = {"tags": "tag-a", "form": LETTER_A.lower(), "learner": True}
+    words["words"][2]["forms"] = [{"tags": "tag-a", "form": LETTER_A.lower(), "learner": True}]
     for activity in activities:
         activity["item_kinds"] = [
             {
-                "kind": "teach-content",
-                "options_from": "teach-options",
-                "host": {"kind": "teach", "ref": step["id"]},
-                "target_record": "c1",
+                "kind": "feature",
+                "options_from": "syllable-counts",
+                "target_record": "W-003",
+                "form_tags": "tag-a",
             }
         ]
 
@@ -408,9 +402,13 @@ def build_base() -> tuple[dict, dict, dict]:
     plan, pack, words = build_legacy_base()
     if plan["level"] != "a1":
         return plan, pack, words
+    plan["overview_en"] = (
+        "This module introduces the first fixture letters and core vocabulary "
+        "so learners can read simple words before moving on."
+    )
     first, recap = plan["lessons"]
     first_quiz, error_correction, dialogue_quiz = first["activities"]
-    _declare_teach_choices(first["steps"][0], [first_quiz])
+    _declare_language_choice(words, [first_quiz])
     error_correction["item_kinds"] = []
     for activity in [dialogue_quiz, *recap["activities"]]:
         activity["item_kinds"] = [
@@ -504,7 +502,10 @@ def _plain_teach_lesson(n: int, slug: str, *, legacy: bool = False) -> dict:
     if not legacy:
         step = lesson["steps"][0]
         step["kind"] = "teach"
-        _declare_teach_choices(step, lesson["activities"])
+        for activity in lesson["activities"]:
+            activity["item_kinds"] = [
+                {"kind": "feature", "options_from": "syllable-counts", "target_record": "W-001", "form_tags": "tag-a"}
+            ]
     return lesson
 
 
@@ -823,7 +824,7 @@ FAILING_CASES = [
     ),
     Case(
         "activity_id_not_defined",
-        mutate=_mutate(lambda p, pk, w: p["lessons"][0].__setitem__("consolidation", ["a3", "a9"])),
+        mutate=_mutate(lambda p, pk, w: p["lessons"][0].__setitem__("consolidation", ["a9"])),
         expected=frozenset({codes.UNKNOWN_ACTIVITY_ID}),
     ),
     Case(
@@ -1198,7 +1199,97 @@ def test_code_registry_matches_produced_codes(tmp_path: Path) -> None:
     from tests.curriculum.test_plan_validate_review_of_record import produced_review_of_record_codes
 
     produced |= produced_review_of_record_codes(tmp_path / "review-of-record")
+    produced |= run_case(tmp_path / "overlap", _activity_overlap_case()).codes()
+    produced |= _produced_about_codes(tmp_path / "about")
     assert produced == set(codes.DESCRIPTIONS)
+
+
+def _about_plan(*, with_activity: bool = False, with_closing_recap: bool = True) -> tuple[dict, dict, dict]:
+    """Build an all-about module fixture, optionally violating the zero-activity or closing-recap rules."""
+    plan, pack, words = build_legacy_base()
+    steps: list[dict] = [
+        {
+            "id": "s1",
+            "kind": "teach",
+            "teach": "Explain the Cyrillic alphabet overview.",
+            "introduces": {"letters": [], "grammar": [], "vocabulary": []},
+            "uses": {"grammar": [], "vocabulary": []},
+            "evidence": ["T-001"],
+        }
+    ]
+    lesson: dict = {
+        "n": 1,
+        "slug": "about-ukrainian",
+        "title": "About Ukrainian",
+        "kind": "about",
+        "job": "Understand how the Ukrainian language works before reading.",
+        "rationale": "Orientation prose with no exercises.",
+        "inventory": {"grammar": [], "vocabulary": {"core": [], "incidental": [], "recycled": []}},
+        "steps": steps,
+    }
+    if with_closing_recap:
+        lesson["closes_with_recap"] = True
+        steps.append(
+            {
+                "id": "s2",
+                "kind": "recap",
+                "uses": {"grammar": [], "vocabulary": []},
+                "evidence": ["T-001"],
+                "task": {
+                    "id": "orientation-recap",
+                    "action": "personalize",
+                    "context_en": "Choose an oral and written study goal for Ukrainian.",
+                    "instruction_en": "State one oral goal and one written goal in English.",
+                    "response_mode": "spoken_or_written",
+                    "success_criteria_en": ["Names one oral goal and one written goal in English."],
+                    "learner_reads": [],
+                },
+            }
+        )
+    if with_activity:
+        lesson["steps"][0]["practice"] = ["a1"]
+        lesson["activities"] = [
+            {"id": "a1", "type": "quiz", "placement": "inline", "focus": "Disallowed quiz."}
+        ]
+        lesson["consolidation"] = ["a1"]
+        lesson["practice"] = {"vocabulary": "core", "stress": [], "patterns": ["a1"]}
+    plan["lessons"] = [lesson]
+    return plan, pack, words
+
+
+def _produced_about_codes(root: Path) -> set[str]:
+    world = write_world(root, *_about_plan(with_activity=True))
+    return validate_plan(LEVEL, SLUG, plan_path=world.plan_path).codes()
+
+
+def test_about_lesson_rejects_activities_defect_class(tmp_path: Path) -> None:
+    """Defect class: about_lesson_has_activities — an about lesson accepts exercise-free teach steps with closing recap and rejects any activity declaration or omitted closing recap."""
+    clean_world = write_world(tmp_path / "clean", *_about_plan(with_activity=False, with_closing_recap=True))
+    clean_report = validate_plan(LEVEL, SLUG, plan_path=clean_world.plan_path)
+    assert clean_report.ok, clean_report.render_text()
+
+    dirty_world = write_world(tmp_path / "dirty", *_about_plan(with_activity=True, with_closing_recap=True))
+    dirty_report = validate_plan(LEVEL, SLUG, plan_path=dirty_world.plan_path)
+    assert not dirty_report.ok
+    assert {o.code for o in dirty_report.failures} == {codes.ABOUT_LESSON_HAS_ACTIVITIES}, dirty_report.render_text()
+    assert len(dirty_report.failures) == 4  # activities, consolidation, practice.patterns, step.practice
+
+    # R3-UK-1: an all-about module at an explicit a1-orientation position (position 1) cannot omit the practical recap (R-30, R-03).
+    unclosed_plan, unclosed_pack, unclosed_words = _about_plan(with_activity=False, with_closing_recap=False)
+    unclosed_plan["sequence"] = 1
+    unclosed_plan["arc_ref"]["position"] = 1
+    unclosed_world = write_world(tmp_path / "unclosed", unclosed_plan, unclosed_pack, unclosed_words)
+    (unclosed_world.plan_path.parent / f"{PRIOR_SLUG}.yaml").unlink()
+    arc_path = unclosed_world.plan_path.parent / "_arc.yaml"
+    arc_doc = yaml.safe_load(arc_path.read_bytes())
+    arc_doc["positions"] = [{**arc_doc["positions"][1], "position": 1, "band_key": "a1-orientation"}]
+    arc_path.write_bytes(_dump(arc_doc))
+    unclosed_report = validate_plan(LEVEL, SLUG, plan_path=unclosed_world.plan_path)
+    assert not unclosed_report.ok
+    assert {o.code for o in unclosed_report.failures} == {
+        codes.CLOSING_SHAPE_INVALID,
+        codes.A1_RECAP_MIGRATION_REQUIRED,
+    }, unclosed_report.render_text()
 
 
 def test_cli_json_output(tmp_path: Path, capsys: pytest.CaptureFixture) -> None:
@@ -1365,3 +1456,52 @@ def test_dual_extractor_agreement_on_all_nine_a1_plans():
             expected.update(identity for identity in extract_plan_citations(lesson) if identity.startswith("W-"))
             assert legacy_validator <= set(_word_ids_in_plan(plan))
         assert {identity for _, _, identity in _word_ids_in_plan(plan)} == expected
+
+
+def _activity_overlap_case() -> Case:
+    return Case(
+        "activity_in_step_and_consolidation",
+        mutate=_mutate(lambda p, pk, w: _consolidation_add(p, "a1")),
+        expected=frozenset({codes.ACTIVITY_IN_STEP_AND_CONSOLIDATION}),
+    )
+
+
+def test_activity_in_step_and_consolidation_fails_validation(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defect class: an activity placed in both a step's practice and consolidation passes plan validation."""
+    from scripts.curriculum.validate import validate as validate_mod
+
+    plan, pack, words = build_base()
+    _consolidation_add(plan, "a1")
+    world = write_world(tmp_path / "unpinned", plan, pack, words)
+
+    report = validate_plan(LEVEL, SLUG, plan_path=world.plan_path)
+    assert not report.ok, report.render_text()
+    assert {o.code for o in report.failures} == {codes.ACTIVITY_IN_STEP_AND_CONSOLIDATION}, report.render_text()
+    assert len(report.failures) == 1
+    failure = report.failures[0]
+    assert failure.lesson == 1
+    assert failure.step == "s1"
+    assert "lesson 1" in failure.message
+    assert "s1" in failure.message
+    assert "a1" in failure.message
+
+    # Exact-digest legacy pin: non-provisional reports not_checked, while --provisional-pack and any byte edit fail closed.
+    exact_digest = hashlib.sha256(world.plan_path.read_bytes()).hexdigest()
+    monkeypatch.setitem(validate_mod._LEGACY_OVERLAP_PROMOTED_PINS, (LEVEL, SLUG), exact_digest)
+
+    pinned_report = validate_plan(LEVEL, SLUG, plan_path=world.plan_path)
+    assert pinned_report.ok, pinned_report.render_text()
+    pinned_nc = [o for o in pinned_report.not_checked if o.code == codes.ACTIVITY_IN_STEP_AND_CONSOLIDATION]
+    assert len(pinned_nc) == 1
+    assert pinned_nc[0].lesson == 1 and pinned_nc[0].step == "s1" and "a1" in pinned_nc[0].message
+
+    provisional_report = validate_plan(LEVEL, SLUG, plan_path=world.plan_path, provisional_pack=True)
+    assert not provisional_report.ok, provisional_report.render_text()
+    assert codes.ACTIVITY_IN_STEP_AND_CONSOLIDATION in {o.code for o in provisional_report.failures}
+
+    edited_bytes = world.plan_path.read_bytes() + b"\n"
+    edited_report = validate_plan(LEVEL, SLUG, plan_path=world.plan_path, plan_bytes=edited_bytes)
+    assert not edited_report.ok, edited_report.render_text()
+    assert codes.ACTIVITY_IN_STEP_AND_CONSOLIDATION in {o.code for o in edited_report.failures}

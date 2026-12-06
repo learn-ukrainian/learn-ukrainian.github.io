@@ -4,11 +4,10 @@
 Downloads a GitHub Release asset pinned by **immutable asset id + sha256** (never a
 mutable tag name), verifies archive checksum + internal packaging manifest, enforces
 generation retention (CURRENT + PRIOR version dirs), applies scale gates, then
-byte-preserves the tree into ``<dist>/atlas/``. Public article search, aliases,
-and typeahead shards are then projected from that same verified immutable pin;
-entry/search set drift aborts before installation. The Pages entrypoint also
-checks independent browse, daily and practice advertisements against CURRENT
-before installing either the runtime or its search projection.
+byte-preserves the tree into ``<dist>/atlas/``. Entry/search set parity and
+independent browse, daily, and practice advertisements are still verified
+against CURRENT before installation; dictionary search JSON and shards are no
+longer published into ``<dist>`` (2026-12-05).
 
 Feature flag: when ``ATLAS_TREE_ASSET_ID`` / ``ATLAS_TREE_SHA256`` are unset (and no
 ``--archive`` is supplied), the script logs a skip message and exits 0 so deploys
@@ -59,12 +58,8 @@ from scripts.audit.generate_search_index import (
     _sanitize_typeahead_gloss,
     _search_gloss,
     _uk_sort_key,
-    build_search_shards,
     classification_code,
     display_gloss,
-    write_aliases,
-    write_index,
-    write_search_shards,
 )
 
 # ---------------------------------------------------------------------------
@@ -914,14 +909,20 @@ def verify_advertised_links_resolve(
     print(f"advertisement parity: {len(union)} advertised slugs resolve in {len(routes)} runtime routes")
 
 
-def install_pinned_search(dist: Path, articles: list[dict[str, Any]], aliases: list[dict[str, Any]]) -> None:
-    """Replace built public search endpoints using the existing shard contract."""
-    index = dist / "lexicon/search-index.json"
-    write_index(articles, index)
-    write_index(articles, dist / "api/lexicon/search-index.json")
-    write_aliases(aliases, dist / "lexicon/search-aliases.json")
-    manifest, shards = build_search_shards(articles)
-    write_search_shards(manifest, shards, dist / "lexicon/search-shards.json", dist / "lexicon/search")
+def remove_stale_search_outputs(dist: Path) -> None:
+    """Ensure published dist carries no dictionary search shards or index JSON."""
+    search_dir = dist / "lexicon/search"
+    if search_dir.exists():
+        shutil.rmtree(search_dir)
+    for rel in (
+        "lexicon/search-index.json",
+        "api/lexicon/search-index.json",
+        "lexicon/search-aliases.json",
+        "lexicon/search-shards.json",
+    ):
+        target = dist / rel
+        if target.exists():
+            target.unlink()
 
 
 def _serialize_tree_manifest(files: list[dict[str, Any]]) -> bytes:
@@ -1063,7 +1064,7 @@ def vendor_atlas_tree(
             verify_advertised_links_resolve(extract_root, advertised_links_dir, articles, aliases)
         dist.mkdir(parents=True, exist_ok=True)
         install_atlas_tree(extract_root, dist)
-        install_pinned_search(dist, articles, aliases)
+        remove_stale_search_outputs(dist)
 
     duration_ms = int((time.perf_counter() - started) * 1000)
     metrics = VendorMetrics(

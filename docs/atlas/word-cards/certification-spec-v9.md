@@ -1,0 +1,85 @@
+# A1 word cards, design v9: compiler and certification
+
+The approved design is [`design-v9.md`](design-v9.md). It is committed byte for byte with SHA-256
+`caa6662b662492211839d772196a1c71e8fe82c2d060d4f00348beaed792353f`. Designated approval came on
+2026-12-04 from `gpt-6.2-sol` and `claude-opus-5-5`, with two non-blocking defects. This page
+records how `scripts/atlas/a1_v9/` implements the design, and how it fixes those two defects.
+
+## Commands
+
+```bash
+.venv/bin/python -m scripts.atlas.a1_v9 certify            # replay twice and compare with the committed records
+.venv/bin/python -m scripts.atlas.a1_v9 certify --write    # rewrite records.jsonl and receipt.json
+.venv/bin/python -m scripts.atlas.a1_v9 preview --out PATH  # owner preview, rendered from the committed records only
+```
+
+The input is `registry/atlas/a1-v9/pilot.json` (the frozen word IDs from
+`registry/atlas/a1/selection.json`). The outputs are `records.jsonl` (`word-card.v3`) and `receipt.json` (store pins and
+digests).
+
+## What the compiler does
+
+| Design section | Implementation |
+| --- | --- |
+| §1 profiles | `verb_paired` (own column plus a proven partner column), `nominal` (cases by number or gender), `indeclinable` (VESUM `:nv`), `invariable` (adverb, preposition, conjunction, particle, interjection) |
+| §2.A Ukrainian by default | `translations: {}` and `default_toggle_state: "off"` on every record. The preview has no English content. |
+| §2.B allowlist | Precedence is official СУМ-20 (`COALESCE(quarantine_reason,'')=''`), then the СУМ-20 mirror (served rows), then ВТС (`dictionary_slug='vts' AND use_role='reference' AND sovietization_risk=0`). A «X див. Y.» article is followed once. |
+| §3.A verb layout | The school person order is fixed. The present tense of a perfective verb is `structurally_absent:aspect_ineligible`. Synthesized cells (`futr_analytic` § 115 п. 8.1а, `pluperfect` § 115 п. 9, `conditional` § 117 with б after a vowel and би after a consonant, and `(не)хай` + 3rd person) carry a rule id and no VESUM form id. The auxiliary is ULIF 30318 `бу́ти`, first variant only. |
+| §3.B slot states | Every cell has an `obligation`, a `form_state` and a `stress_state`. A synthesized cell is `marked` only when every polysyllabic component is marked. Otherwise it is `unresolved:component_stress_unresolved`. The publication effect follows the matrix: required cells block; the synthetic imperative is `conditional_required`; optional cells only log `optional_stress_unresolved`. |
+| §3.B/§3.C number | A plural column without VESUM plural forms prints `—` card-wide only when every included sense carries a `тільки/лише одн.` locator. Otherwise it is `unresolved:plural_unattested_unverified` and blocks with `noun_number_restriction_unreviewed`. `:ns` with ULIF `множинний іменник` gives `pluralia_tantum`. |
+| §4 identity | The card ID comes from the frozen selection. More than one clean VESUM entry for the lemma and POS is `held:meaning_form_link_unreviewed`, and such a card binds no dictionary senses until a review links a meaning to its forms. Two entries with opposite aspects form one biaspectual card. |
+| aspect partners | A partner is rendered only with a dictionary co-mention: a paired header (`… недок., … док.`) or a «Док. до X» reference. The partner must have one clean VESUM entry. A pair attested only by Anna-500 is `held:aspect_pair_unreviewed`. Anna-500 (frozen parse, §5.B) is a cross-check, never a source. |
+| senses | Each sense shows the dictionary's own text before the definition, verbatim (usage labels, government and restrictions such as «тільки одн.», «у знач. присудк. сл.» or «ба́чиш (ба́чите, ба́чте), у знач. вставн. сл.»), then the definition. Nothing is paraphrased. A sense that does not parse holds the card. |
+| §6 example | At most one candidate: the shortest unedited attributed illustration in the first sense. It must use a form of the lexeme, and every other word must be a VESUM form of a PULS A1/A2 lemma or a function word. Quotations with mixed script, editorial marks, dictionary annotations or verse breaks are rejected. A candidate is never shown on the learner card. Design §6.A admits an example only through a full-passage admission with an independent review bound to the example, its sense and its meaning-to-forms link, and no such admission exists for dictionary illustrations. Every candidate is `pending_admission`, appears only in the audit details, and never gates the forms. Records keep the locators of the other illustrations, never their text. |
+| §7.8 certifier | Two cold compiles must be byte-identical and match the committed bytes. The certifier also checks: the toggle is off; there are no translations; synthesized cells have no VESUM id; every card ID is in the selection; no `—` without a proven reason; no card-wide plural `—` unless every sense is covered; blockers are re-derived from cells; no `ready` card has a blocker, a hold, an empty sense or a required unresolved stress; no example is admitted without passage admission and every candidate is flagged; any ВТС row is reference with zero risk. |
+
+## Rules added on the owner's request (2026-12-05)
+
+- **Unconfirmed extra variants.** A card shows the forms of the bound ULIF paradigm. A further
+  VESUM variant in a slot that already has a ULIF-confirmed form is left off the card when ULIF
+  does not list it and no authority confirms its stress (trie-only or ULIF-omitted reading). It is
+  recorded in `omitted_variants` as `omitted_unverified_variant` and never blocks: the plural
+  variant дитини beside діти, and одно beside одне. Only a lexeme bound to one ULIF entry is pruned (стіл, with two
+  unseparated ULIF entries, keeps its variants and blocks). A slot whose ULIF form has no confirmed
+  stress still blocks, and a
+  homograph that ULIF lists with competing stresses still blocks.
+- **ULIF homonyms with different stress.** First, ULIF's own sense gloss separates them when a
+  recorded decision in `pilot.json` (`homonym_decisions`) names the entry of the card sense and
+  quotes its `sense_gloss`. The compiler refuses a decision whose entry or gloss does not match
+  the store, even when only one candidate is left. дякувати binds ULIF 66678 «(складати подяку)», not 66679 «(бути за дяка)». When no
+  decision exists, ULIF's grammar label separates them if exactly one entry matches the card's
+  VESUM animacy, gender and plural-only status (рись: «іменник жіночого роду, істота»). After
+  that, СУМ-20 separates them. Every automatic binding records its evidence in `decided_by`, and
+  stress for every slot then comes from that entry. The homonym whose stressed
+  headword is the only one printed as a СУМ-20 article head binds (`decided_by` holds that
+  locator), and every slot then takes its stress from that ULIF entry's own rows. When neither
+  separates them, the card is held with `held:ulif_homonyms_unseparated`. Capitalised ULIF headwords are proper names and are not homonym candidates.
+  Homonyms with the same stress need no separation.
+
+A1 census at this head: 263 common A1 words; 77 have 2+ parsed ULIF entries. 58 of those
+separate by proper-name or POS exclusion, 11 are same-stress homonyms needing no separation,
+5 bind by grammar label (сім'я, кава, рись, дружина, ласка), 1 by recorded decision (дякувати),
+and 2 are left for a recorded decision (коса, зв'язок). One card per homonym sense (коса́
+«волосся» and коса́ «знаряддя» as two cards) needs new card IDs from the identity registry
+(design §4.A.2) and is not part of this compiler change.
+
+## The two approval defects
+
+1. **`aspect_label_conflict`.** When the VESUM aspect has no matching ULIF entry, the compiler now
+   separates two cases. A ULIF entry whose label states the other aspect is
+   `unresolved:aspect_label_conflict` (покупати and поспілкуватися: VESUM `perf`, ULIF
+   `дієслово недоконаного виду`). No ULIF entry at all is `unresolved:ulif_entry_missing`
+   (поподорожувати, поремонтувати).
+2. **One reason code for ULIF-only imperatives.** A synthetic imperative slot with no clean VESUM
+   row is `unresolved:impr_ulif_only` when the bound ULIF entry prints imperative forms (the 10 of
+   13 Anna-500 verbs in §5.B). It is `unresolved:vesum_impr_absent` only when neither store has
+   one. Both block with `impr_absence_unreviewed`, and neither prints `—`.
+
+## Limits
+
+- Comparison strips are omitted (`comparison_forms_not_linked`). VESUM and ULIF do not link `:compb`
+  lemmas to their comparative entries, and the design treats suppletive degrees as reviewed.
+- `views.a1.sense_id` stays `null` until a reviewed sense choice exists.
+- Learner-ready examples need the full-chunk example admission of design §6.A and an independent
+  review. Dictionary illustrations rarely pass the A1 vocabulary filter: one of the 29 pilot cards
+  has a candidate.

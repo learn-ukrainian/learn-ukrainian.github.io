@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "blank_marker": "_{3,}|\\[blank\\]",
   "record_pattern": "^W-[0-9]*[1-9][0-9]*$",
   "answer_tags_min_length": 1,
@@ -174,12 +174,14 @@
         "clips": "listening",
         "glosses": "listening",
         "images": "listening",
-        "letters": "letter",
+        "letters": [
+          "letter",
+          "listening"
+        ],
         "diagrams": "feature",
         "beats": "feature",
         "syllable-numbers": "feature",
-        "syllable-counts": "feature",
-        "teach-options": "teach-content"
+        "syllable-counts": "feature"
       }
     },
     "odd-one-out-a1": {

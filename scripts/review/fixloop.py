@@ -110,7 +110,6 @@ RECORD_LAYER = {
     "resource": PACK,
     "image": PACK,
     "inventory_letter": PLAN,
-    "teach_content": PLAN,
 }
 
 # Terminal transitions: every path ends at the operator.

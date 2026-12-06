@@ -1050,11 +1050,41 @@ def test_record_id_scan_matches_only_schema_id_shapes(sample_plan_entry, sample_
 
 
 def test_lesson_without_consolidation_renders(sample_plan_entry, sample_learner_state):
-    """A lesson plan entry may omit `consolidation` (module-plan-v2 does not require it for any lesson kind)."""
+    """A lesson plan entry may omit optional fields (`consolidation`, `activities`, `closes_with_recap`)."""
     plan = {k: v for k, v in _citing(sample_plan_entry, ALL_KINDS).items() if k != "consolidation"}
     prompt = _render(plan, sample_learner_state, ALL_KINDS)
     assert "### Consolidation" not in prompt
     assert _check(prompt, plan, sample_learner_state).errors == []
+
+    about_steps = [{k: v for k, v in s.items() if k != "practice"} for s in plan["steps"]]
+    about_l1 = {k: v for k, v in plan.items() if k not in {"activities", "closes_with_recap"}}
+    about_l1.update(kind="about", steps=about_steps)
+    prompt_l1 = _render(about_l1, sample_learner_state, ALL_KINDS)
+    assert "### Activities" not in prompt_l1
+    assert "### Approved practical recap task" not in prompt_l1
+    assert _check(prompt_l1, about_l1, sample_learner_state).errors == []
+
+    about_l2 = {**about_l1, "lesson": {**about_l1["lesson"], "n": 2}, "closes_with_recap": True}
+    state_l2 = dataclasses.replace(sample_learner_state, lesson_n=2)
+    prompt_l2 = render_lesson_prompt(
+        about_l2,
+        cited_records=ALL_KINDS,
+        learner_state=state_l2,
+        word_store=SAMPLE_WORD_STORE,
+        immersion=compute_immersion_payload("a1", arc_position=1, lesson_n=2, cumulative_core_count=0),
+        level="a1",
+        slug="sounds-intro",
+        lesson_n=2,
+        style_card_path=CARDS_DIR / "a1.md",
+    )
+    assert "### Activities" not in prompt_l2
+    assert "### Approved practical recap task" in prompt_l2
+    assert _check(prompt_l2, about_l2, state_l2).errors == []
+
+    recap_no_acts = {k: v for k, v in plan.items() if k != "activities"}
+    recap_no_acts.update(kind="recap", steps=about_steps)
+    prompt_recap = _render(recap_no_acts, sample_learner_state, ALL_KINDS, recap=True)
+    assert _check(prompt_recap, recap_no_acts, sample_learner_state, recap=True).errors == []
 
 
 @pytest.mark.parametrize("recap", [False, True])
@@ -1195,3 +1225,50 @@ def test_structured_citation_discovery_preserves_existing_sources_and_ignores_pr
         "G-a1-001",
         "V-1",
     }
+
+
+def test_cited_record_body_ids_admitted_while_headings_and_prose_stay_gated(sample_plan_entry, sample_learner_state):
+    """Defect class (1): ids inside a cited record's own fields reported as uncited."""
+    v113 = {**VIDEO_RECORD, "id": "V-113", "models": {"words": ["W-274"], "letters": [], "segment": "0–0.96"}}
+    t206 = {**TEXT_RECORD, "id": "T-206", "supports": "Voicing contrast; pairs with T-210."}
+    v219 = {**VIDEO_RECORD, "id": "V-219", "models": {"words": ["W-243"], "letters": [], "segment": "0–0.94"}}
+    cited = {"V-113": v113, "T-206": t206, "V-219": v219}
+    act = {
+        **sample_plan_entry["activities"][0],
+        "item_kinds": [
+            {
+                "kind": "listening",
+                "options_from": "images",
+                "host": {"kind": "video", "ref": "V-219"},
+                "target_record": "W-243",
+                "option_records": ["I-205", "I-206"],
+            }
+        ],
+    }
+    plan = _citing(sample_plan_entry, ["V-113", "T-206", "V-219"], activities=[act])
+    prompt = _render(plan, sample_learner_state, cited)
+    assert "W-274" in _cited_block(prompt)
+    assert "T-210" in _cited_block(prompt)
+    assert _check(prompt, plan, sample_learner_state).errors == []
+
+    # Uncited record heading inside CITED_RECORDS must still fail.
+    bad_heading = prompt.replace(CITED_RECORDS_END, "\n### Record `V-999`\n- Kind: video\n" + CITED_RECORDS_END)
+    assert any("uncited_record_id" in e and "V-999" in e for e in _check(bad_heading, plan, sample_learner_state).errors)
+
+    # Uncited id in step or activity prose must still fail even when present in a cited record's body.
+    bad_step_prose = prompt.replace("First phonetics step.", "First phonetics step referencing T-210.")
+    assert any(
+        "uncited_record_id" in e and "T-210" in e for e in _check(bad_step_prose, plan, sample_learner_state).errors
+    )
+    bad_activity_prose = prompt.replace(
+        "Identify letter", "Identify letter with W-274"
+    )
+    assert any(
+        "uncited_record_id" in e and "W-274" in e for e in _check(bad_activity_prose, plan, sample_learner_state).errors
+    )
+
+    # Missing CITED_RECORDS markers must fail closed.
+    no_markers = prompt.replace(CITED_RECORDS_BEGIN, "")
+    errors = _check(no_markers, plan, sample_learner_state).errors
+    assert any(e.startswith("missing_cited_records_marker") for e in errors)
+    assert any("uncited_record_id" in e and "W-274" in e for e in errors)

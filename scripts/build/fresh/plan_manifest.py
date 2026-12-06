@@ -175,23 +175,49 @@ def sha256_bytes(data: bytes) -> str:
 #: scripts/curriculum/validate/placement_table.yaml (issue #8889 r5 §B2).
 _CODE_ROOTS = ("schemas", "scripts")
 _PLAN_SCHEMA_REL = "schemas/module-plan-v2.schema.json"
-# Receipt-proven A1 promotions from before revision 2 can retain these pins.
-# The generated records changed only documentation digests. Both ends are
-# pinned so a later input change still makes a review stale.
-_A1_CHOICE_REVISION_PINS = {
+_PRE_REV2_PLAN_SCHEMA_SHA = "112982f5ff3a7477596a52dce0003e3c7cf9579c98a41eca068a31f6087776e2"
+# Receipt-proven A1 promotions from before revision 3 (#13718) or before the
+# about-lesson / overview_en plan revision can retain these exact pre-revision
+# pins. Both ends are pinned so a later input change still makes a review stale.
+_A1_CHOICE_REVISION_PINS: dict[str, tuple[frozenset[str], str]] = {
     _PLAN_SCHEMA_REL: (
-        "112982f5ff3a7477596a52dce0003e3c7cf9579c98a41eca068a31f6087776e2",
-        "c6fe7a400a722b8e0d2b2377bf6c7d230ed9605b78088bcc9e472dc0f014cfca",
+        frozenset({
+            _PRE_REV2_PLAN_SCHEMA_SHA,
+            "c6fe7a400a722b8e0d2b2377bf6c7d230ed9605b78088bcc9e472dc0f014cfca",
+            "a4cbe798ab4cf56ae56edd4530cf2c369c69ded77fe62687062629c6b5f8d8ad",
+        }),
+        "d7da5509299b2985477a7443ffa801888e2b06010369651b25e724d0ec94e2c5",
     ),
     "scripts/curriculum/validate/placement_table.yaml": (
-        "b3268a3feae54e4a91f28d5a0858989f291ed3280412345ef07f031075543234",
-        "3185bb890d208738677271dbaf3e09e48748329e73d66fbf74995407d50d9c1f",
+        frozenset({
+            "b3268a3feae54e4a91f28d5a0858989f291ed3280412345ef07f031075543234",
+            "3185bb890d208738677271dbaf3e09e48748329e73d66fbf74995407d50d9c1f",
+        }),
+        "4dfd90f1b97ebe8bd08940c1402a2ddea1695cf99bc74218596ceb9f21672908",
     ),
     f"{TREE}/lesson-plans/a1/_decisions.yaml": (
-        "618cd9691f054944a128b21a18cdd259f718439366eb6372a67821bed3a111fc",
-        "fc9fe088811ce431e27244876f20ec3dfd8d61e9affa18c6d0544b5911147456",
+        frozenset({
+            "618cd9691f054944a128b21a18cdd259f718439366eb6372a67821bed3a111fc",
+            "fc9fe088811ce431e27244876f20ec3dfd8d61e9affa18c6d0544b5911147456",
+            "95fdd334462beb9e647322327db9cc94f0c13b5a567ddbc6575cf8c2155b6820",
+            "e18e6bbcabc4f11c14f3f134f2e2302a9e6773efe45126d9a28c6c0ca588cd09",
+            "6d358674cd0fc49023d3d74a8db65c1b8308cc322532e9695348fbea2c48df1c",
+        }),
+        "aeccbbd4dc6b7cbde95d474ec4343f341fc673f879f8734bef62a358588de13c",
+    ),
+    "schemas/fresh-activity-constraints-v1.json": (
+        frozenset({
+            "baa0f94159cec8f95d29875b1246bd9d841d1cf6e7e89593acf5859cb0dce04c",
+            "c64414d052261f33d4b406c141846a297092bef84fc525484061c1893c8bc5b8",
+        }),
+        "a637df051ed4026610d598125256a9215e53f0c5c94f29052e0e8f0fd4c6c674",
     ),
 }
+
+
+def _a1_revision_pin_matches(path: str, recorded: str | None, actual: str | None) -> bool:
+    pin = _A1_CHOICE_REVISION_PINS.get(path)
+    return pin is not None and recorded in pin[0] and actual == pin[1]
 #: C29 reads this data from the installed repository, like code inputs, even
 #: when validating a separate curriculum tree. Other registry data stays local
 #: to that tree; do not broaden this exception to the registry directory.
@@ -369,7 +395,7 @@ def validate_report_problems(
         actual = current_sha(root, path)
         if actual == recorded:
             continue
-        if level == "a1" and plan_transition and _A1_CHOICE_REVISION_PINS.get(path) == (recorded, actual):
+        if level == "a1" and plan_transition and _a1_revision_pin_matches(path, recorded, actual):
             continue
         other = _other_plan(path, plan_rel)
         if other is None:
@@ -413,7 +439,12 @@ def _report_outcome(
         legacy_choices = (
             level == "a1"
             and promoted
-            and recorded_inputs.get(_PLAN_SCHEMA_REL) == _A1_CHOICE_REVISION_PINS[_PLAN_SCHEMA_REL][0]
+            and recorded_inputs.get(_PLAN_SCHEMA_REL) == _PRE_REV2_PLAN_SCHEMA_SHA
+        )
+        prior_revision_choices = (
+            level == "a1"
+            and promoted
+            and recorded_inputs.get(_PLAN_SCHEMA_REL) in _A1_CHOICE_REVISION_PINS[_PLAN_SCHEMA_REL][0]
         )
         for path, digest in sorted(recorded_inputs.items()):
             relative = Path(path)
@@ -434,7 +465,7 @@ def _report_outcome(
             actual = sha256_bytes(data)
             if actual == digest:
                 continue
-            if legacy_choices and _A1_CHOICE_REVISION_PINS.get(path) == (digest, actual):
+            if prior_revision_choices and _a1_revision_pin_matches(path, digest, actual):
                 continue
             prior = _other_plan(path, plan_rel)
             why = ""
@@ -1093,7 +1124,7 @@ def plan_review_freshness(root: Path, manifest: dict, manifest_sha: str) -> Fres
         if actual is None:
             stale.setdefault(entry["path"], "missing")
         elif actual != entry["sha256"] and not (
-            level == "a1" and promoted and _A1_CHOICE_REVISION_PINS.get(entry["path"]) == (entry["sha256"], actual)
+            level == "a1" and promoted and _a1_revision_pin_matches(entry["path"], entry["sha256"], actual)
         ):
             stale.setdefault(entry["path"], "changed since the manifest")
 

@@ -14,6 +14,13 @@ dimensions:
   - evidence_gap
   - plan_defect
   - engine_or_gate
+  - about_lesson_no_activities
+  - activities_taught_only
+  - activities_practise_language
+  - ulp_style_benchmark
+  - no_filler_prose
+  - teacher_review_vs_ulp
+  - fresh_learner_test
 sub_dimensions:
   language:
     - russianism
@@ -28,7 +35,7 @@ sub_dimensions:
     - stress
 kinds:
   plan:
-    # Contract 1, the ten named checks. All required on every plan review.
+    # Contract 1, the fifteen named checks. All required on every plan review.
     checks:
       - name: closing_shape
       - name: title_describes_job
@@ -40,10 +47,16 @@ kinds:
       - name: activities
       - name: evidence_fit
       - name: standard_and_ulp
+      - name: about_lesson_no_activities
+      - name: activities_taught_only
+      - name: activities_practise_language
+      - name: ulp_style_benchmark
+      - name: no_filler_prose
   lesson:
-    # The eight lesson dimensions. recap is required only when the manifest
-    # says recap: true. The three extra dimensions are optional checks: a
-    # finding of that dimension must be listed under the check of the same name.
+    # Required lesson dimensions (recap is required only when the manifest says
+    # recap: true) plus optional checks (fresh_learner_test, evidence_gap,
+    # plan_defect, engine_or_gate): a finding of an optional dimension must be
+    # listed under the check of the same name.
     checks:
       - name: job
       - name: language
@@ -54,6 +67,14 @@ kinds:
       - name: fact
       - name: recap
         recap_only: true
+      - name: about_lesson_no_activities
+      - name: activities_taught_only
+      - name: activities_practise_language
+      - name: ulp_style_benchmark
+      - name: no_filler_prose
+      - name: teacher_review_vs_ulp
+      - name: fresh_learner_test
+        optional: true
       - name: evidence_gap
         optional: true
       - name: plan_defect

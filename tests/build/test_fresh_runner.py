@@ -1305,3 +1305,212 @@ def test_check_4_rejects_image_target_not_depicted(row_refs):
         row_refs[-1],
         "writer",
     )
+
+
+def test_ear_taught_word_credited_via_cited_clip_while_decodable_word_requires_print(tmp_path, monkeypatch):
+    """Defect class (2): a word taught by ear through a cited clip not credited as taught."""
+    from types import SimpleNamespace
+
+    from tests.build.test_fresh_assemble import make_video_record
+
+    # Mirrors P2 L1/L2/L3: only А, І, Я, М are taught; привіт (W-74), день (W-76), Бувай! (W-294)
+    # contain untaught letters and are taught by ear, while мама (W-1) is decodable and requires print.
+    w_mama = make_word_record(1, "мама", pos="noun", gloss_en="mom")
+    w_pryvit = make_word_record(74, "привіт", pos="noun", gloss_en="hello")
+    w_den = make_word_record(76, "день", pos="noun", gloss_en="day")
+    w_buvai = {
+        "id": "W-294",
+        "kind": "formula",
+        "text": "Бувай!",
+        "gloss_en": "bye",
+        "parts": [{"form": "Бувай", "word": "W-265"}],
+    }
+    w_buvai_part = make_word_record(265, "Бувай", pos="verb", gloss_en="be")
+    words = {"words": [w_mama, w_pryvit, w_den, w_buvai, w_buvai_part]}
+    pack = {
+        "texts": [],
+        "examples": [],
+        "errors": [],
+        "videos": [
+            {
+                **make_video_record(105, "/audio/a1/p2/pryvit.mp3", "ULP"),
+                "models": {"letters": [], "words": ["W-74"], "segment": "0–0.7"},
+            },
+            {
+                **make_video_record(106, "/audio/a1/p2/den.mp3", "ULP"),
+                "models": {"letters": [], "words": ["W-76"], "segment": "0–0.9"},
+            },
+            {
+                **make_video_record(112, "/audio/a1/p2/buvai.mp3", "ULP"),
+                "models": {"letters": [], "words": ["W-294"], "segment": "0–0.9"},
+            },
+            {
+                **make_video_record(120, "/audio/a1/p2/mama.mp3", "ULP"),
+                "models": {"letters": [], "words": ["W-1"], "segment": "0–0.5"},
+            },
+        ],
+    }
+    draft, plan, _, _ = _fixture(text="Meet {{uk:мама}}.")
+    draft.pop("dialogue", None)
+    lesson = plan["lessons"][0]
+    lesson.pop("dialogue", None)
+    lesson["inventory"]["phonetics"] = {"letters": ["А", "І", "Я", "М"], "sounds": []}
+    lesson["inventory"]["vocabulary"] = {
+        "core": [
+            {"lemma": "мама", "evidence": "W-1", "forms": ["noun:inanim:m:v_naz"]},
+            {"lemma": "привіт", "evidence": "W-74", "forms": ["noun:inanim:m:v_naz"]},
+            {"lemma": "Бувай!", "evidence": "W-294", "forms": []},
+        ],
+        "incidental": [],
+        "recycled": ["W-76"],
+    }
+    lesson["videos"] = [
+        {"evidence": "V-105", "use": "Greeting clip."},
+        {"evidence": "V-106", "use": "Day clip."},
+        {"evidence": "V-112", "use": "Farewell clip."},
+        {"evidence": "V-120", "use": "Decodable word clip."},
+    ]
+    lesson["steps"][0]["evidence"] = ["V-105", "V-106", "V-112", "V-120"]
+    lesson["steps"][0]["practice"] = ["a1"]
+    lesson["activities"] = [
+        {
+            "id": "a1",
+            "type": "quiz",
+            "placement": "inline",
+            "focus": "Listen and choose.",
+            "item_kinds": [
+                {
+                    "kind": "listening",
+                    "options_from": "glosses",
+                    "host": {"kind": "video", "ref": "V-106"},
+                    "target_record": "W-76",
+                    "option_records": ["W-76", "W-74"],
+                }
+            ],
+        }
+    ]
+    draft["steps"][0]["blocks"] = [
+        {"kind": "tip", "text": "Meet {{uk:мама}}."},
+        {"kind": "video", "ref": "V-105", "target_record": "W-74"},
+        {"kind": "video", "ref": "V-112", "target_record": "W-294"},
+        {"kind": "video", "ref": "V-106"},
+        {"kind": "video", "ref": "V-120", "target_record": "W-1"},
+        {"kind": "activity", "ref": "a1"},
+    ]
+    draft["activities"] = [
+        {
+            "id": "a1",
+            "instruction": "Listen and choose.",
+            "items": [
+                {
+                    "kind": "listening",
+                    "options_from": "glosses",
+                    "question": "What did you hear?",
+                    "explanation": "Match the recording.",
+                    "option_why": ["Matches.", "Does not match."],
+                }
+            ],
+        }
+    ]
+
+    # End-to-end run_lesson reproduces the unfixed check-7 core_record_absent failure on W-74,
+    # and exercises the real inventory_gate.check_lesson on the same ear-taught fixture.
+    from scripts.curriculum.learner_state import inventory_gate as inventory_gate_mod
+    from scripts.curriculum.learner_state.planned import PlannedState
+
+    allowlist = Allowlist.from_records(words["words"], letters={"А", "І", "Я", "М"}, words_lock="f" * 64)
+    (tmp_path / "sample-slug.yaml").write_bytes(lock.yaml_bytes(plan))
+    (tmp_path / "_words.yaml").write_bytes(lock.yaml_bytes(words))
+    empty_state = PlannedState("a1", 1, 1, ("W-265",), {}, {}, {}, {}, 0)
+    monkeypatch.setattr(assemble, "planned_state", lambda *a, **kw: empty_state)
+    monkeypatch.setattr(inventory_gate_mod, "planned_state", lambda *a, **kw: empty_state)
+    monkeypatch.setattr(assemble.lesson_lock, "check_lesson_lock", lambda *a, **kw: (True, ""))
+    monkeypatch.setattr(
+        assemble.lesson_lock,
+        "compute_lesson_lock",
+        lambda *a, **kw: {"lessons": [{"n": 1, "entry_sha256": "0" * 64}]},
+    )
+    monkeypatch.setattr(assemble, "compute_lesson_immersion_band", lambda **kw: type("Band", (), {"band_key": "a1"})())
+    monkeypatch.setattr(runner, "write_manifest", lambda *a, **kw: ({"recap": False}, "a" * 64))
+    seed_publication_registry(tmp_path)
+    state = tmp_path / "state"
+    state.mkdir(exist_ok=True)
+    (state / "lesson-1.writer.yaml").write_text("model: gemini-4-neon-high\n", encoding="utf-8")
+    (state / "lesson-1.draft.yaml").write_bytes(lock.yaml_bytes(draft))
+    report = runner.run_lesson(
+        "a1",
+        "sample-slug",
+        1,
+        draft=draft,
+        plan=plan,
+        pack=pack,
+        words=words,
+        state_dir=state,
+        repo_root=tmp_path,
+        plans_dir=tmp_path,
+        evidence_dir=tmp_path,
+        sources=_FixtureSources(),
+        allowlist=allowlist,
+        site_dir=tmp_path / "site",
+        observed_writer=lambda *a, **kw: None,
+        render_check=lambda *a, **kw: assemble.CheckResult(
+            check=11, passed=True, artifacts={"verify_shippable": {"shippable": True}}
+        ),
+    )
+    assert report["passed"] is True, [c for c in report["checks"] if c["status"] == "failed"]
+
+    # Negative boundaries on check_7_deterministic and inventory_gate.check_lesson:
+    mama_token = {
+        "unit": {"tab": "urok", "step": "s1", "activity": None, "item": None, "block": 0},
+        "candidates": ["W-1"],
+        "readings": [{"forms": ["noun:inanim:m:v_naz"]}],
+        "selected": {"record": "W-1", "forms": ["noun:inanim:m:v_naz"], "stressed": "мама"},
+        "class": "resolved",
+        "surface": "sentence_token",
+    }
+    stream = SimpleNamespace(
+        lesson={"level": "a1", "slug": "sample-slug", "n": 1},
+        inputs={"expanded_sha256": "0" * 64},
+        tokens=[mama_token],
+        failures=[],
+        open_tokens=lambda: [],
+    )
+    expanded_stub = SimpleNamespace(units=(), sha256="0" * 64)
+    # inventory_gate passes with the same ear-taught draft+pack, and fails RECYCLED_NOT_USED without V-106.
+    ig_ok = inventory_gate_mod.check_lesson(
+        "a1", "sample-slug", 1, stream, plans_dir=tmp_path, evidence_dir=tmp_path, expanded=expanded_stub, draft=draft, pack=pack
+    )
+    assert ig_ok.ok, ig_ok.render_text()
+    no_recycled_clip = copy.deepcopy(draft)
+    no_recycled_clip["steps"][0]["blocks"] = [b for b in no_recycled_clip["steps"][0]["blocks"] if b.get("ref") != "V-106"]
+    no_recycled_clip["activities"] = []
+    ig_missing_recycled = inventory_gate_mod.check_lesson(
+        "a1", "sample-slug", 1, stream, plans_dir=tmp_path, evidence_dir=tmp_path, expanded=expanded_stub, draft=no_recycled_clip, pack=pack
+    )
+    assert any(f.code == "recycled_not_used" and f.record == "W-76" for f in ig_missing_recycled.failures)
+    # Removing the video block for W-74 must fail core_record_absent.
+    no_clip = copy.deepcopy(draft)
+    no_clip["steps"][0]["blocks"] = [b for b in no_clip["steps"][0]["blocks"] if b.get("ref") != "V-105"]
+    missing = runner.check_7_deterministic(stream, lesson, no_clip, pack=pack, words=words, allowlist=allowlist)
+    assert (missing["status"], missing["reason"], missing["token"]) == ("failed", "core_record_absent", "W-74")
+
+    # Unciting V-105 from lesson videos must fail core_record_absent.
+    uncited_lesson = copy.deepcopy(lesson)
+    uncited_lesson["videos"] = [v for v in uncited_lesson["videos"] if v["evidence"] != "V-105"]
+    uncited = runner.check_7_deterministic(stream, uncited_lesson, draft, pack=pack, words=words, allowlist=allowlist)
+    assert (uncited["status"], uncited["reason"], uncited["token"]) == ("failed", "core_record_absent", "W-74")
+
+    # Printed-form coverage stays required for W-1 (мама) because its letters are already taught, even with V-120.
+    unprinted_mama = SimpleNamespace(
+        lesson={"level": "a1", "slug": "sample-slug", "n": 1},
+        inputs={"expanded_sha256": "0" * 64},
+        tokens=[],
+        failures=[],
+        open_tokens=lambda: [],
+    )
+    need_print = runner.check_7_deterministic(unprinted_mama, lesson, draft, pack=pack, words=words, allowlist=allowlist)
+    assert (need_print["status"], need_print["reason"], need_print["token"]) == ("failed", "core_record_absent", "W-1")
+    ig_need_print = inventory_gate_mod.check_lesson(
+        "a1", "sample-slug", 1, unprinted_mama, plans_dir=tmp_path, evidence_dir=tmp_path, expanded=expanded_stub, draft=draft, pack=pack
+    )
+    assert any(f.code == "core_not_introduced" and f.record == "W-1" for f in ig_need_print.failures)
