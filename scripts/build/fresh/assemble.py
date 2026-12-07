@@ -2789,7 +2789,9 @@ def apply_stress_to_activities(
 
     Returns the stressed activity payloads (the engine's input to the component renderer)
     and the renderer's unit->output mapping: the rendered piece of every expanded unit it
-    consumed, keyed by unit index. `activity_types` maps activity id to its plan type; on a
+    consumed, keyed by unit index. Intentionally unmarked fields also update their units
+    in the stressed document so provenance can verify the exact learner-facing text.
+    `activity_types` maps activity id to its plan type; on a
     string-key choice type (STRING_KEY_ANSWER_TYPES) the `answer` key is rewritten to the
     rendered text of the option it names instead of being stressed on its own.
     """
@@ -2811,11 +2813,11 @@ def apply_stress_to_activities(
             return strip_accents(piece) if record_print else piece
         pieces = []
         for i in indices:
-            piece = render_unit_piece(stressed_units[i]["text"], replace_gloss_fn)
+            unit = stressed_units[i]
+            piece = render_unit_piece(unit["text"], replace_gloss_fn)
             if record_print:
-                # The page prints the record's own text (the pack carries no stress), like the
-                # Slovnyk lemma and the Resursy title; see the module docstring.
                 piece = strip_accents(piece)
+                unit["text"] = piece
             rendered_by_unit[i] = piece
             pieces.append(piece)
         return "".join(pieces)

@@ -324,6 +324,7 @@ def _exercise_record_choice(tmp_path, typ, declaration, expected, key, mutate, r
         assert stressed["units"][index]["text"].endswith(form["stressed"])
         rows, pieces = apply_stress_to_activities(rows, stressed, str, activity_types={"a1": typ})
         assert pieces[index] == f"Choose the match. {form['form']}"
+        assert stressed["units"][index]["text"] == pieces[index]
     parser = ActivityParser()
     props = component_props_from_jsx(parser.to_mdx([parser._parse_activity({**rows[0], "type": typ})]))
     if typ == "quiz":
