@@ -53,8 +53,8 @@ report for the driver. It performs no repair and takes no automatic branch:
 * **Second seat** — a lesson the sampling rule selects (``second_seat.selected``, ``second_seat_divisor``) needs an
   ``agreement`` row for its **current** manifest before the module can be APPROVE; otherwise it holds with
   ``second_seat_pending``. A recorded disagreement takes the settle-item path.
-* **The findings database** lives in the primary checkout's ``batch_state/review-findings/`` by
-  design (``findings_db.batch_root``), shared by every worktree of the repository, so a budget
+* **The findings database** lives in ``batch_state/review-findings/`` under the configured
+  durable state root (``findings_db.batch_root``), shared by every worktree of the repository, so a budget
   or settle item recorded from one worktree is the same one every other worktree reads.
 """
 
@@ -1351,7 +1351,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--repo-root", type=Path, default=None, help="repository root (default: this repository)")
     parser.add_argument(
-        "--db", type=Path, default=None, help="findings database (default: batch_state/review-findings/<level>.sqlite)"
+        "--db", type=Path, default=None,
+        help="findings database (default: batch_state/review-findings/<level>.sqlite under the configured state root)"
     )
     sub = parser.add_subparsers(dest="command", required=True)
     for name, help_text in (

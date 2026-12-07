@@ -1431,6 +1431,35 @@ def _argv(world: World, made: dict[str, Any], *extra: str) -> list[str]:
     ]
 
 
+def test_dispatched_lesson_record_refuses_task_local_findings_db(
+    world: World, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    scratch = world.root / "worker-scratch"
+    scratch.mkdir()
+    monkeypatch.chdir(scratch)
+    monkeypatch.setenv("LEARN_UKRAINIAN_DISPATCH_TASK_ID", "recording-worker")
+    monkeypatch.setenv("LU_TASK_SCRATCH", str(scratch))
+    monkeypatch.setattr(findings_db, "db_path", lambda *_args: world.db)
+    made = world.make_return(1, [finding("F-01", severity="MAJOR")])
+    argv = _argv(world, made)
+    db_option = argv.index("--db")
+    argv[db_option + 1] = "local.sqlite"
+
+    assert record.main(argv) == 2
+    refused = capsys.readouterr()
+    assert refused.out == ""
+    assert refused.err.startswith("error: findings_db_not_shared:")
+    assert not world.db.exists()
+    assert not (scratch / "local.sqlite").exists()
+    assert not world.verdict_file(1).exists()
+
+    del argv[db_option : db_option + 2]
+    assert record.main(argv) == 0
+    assert json.loads(capsys.readouterr().out)["verdict"] == "REVISE"
+    assert [row["verdict"] for row in world.db_rows("attempts")] == ["REVISE"]
+    assert [row["revise_rounds"] for row in world.db_rows("budgets")] == [1]
+
+
 def test_the_cli_prints_one_json_object_and_exits_by_outcome(world: World, capsys: pytest.CaptureFixture[str]) -> None:
     assert record.main(_argv(world, world.make_return(1))) == 0
     accepted = json.loads(capsys.readouterr().out)

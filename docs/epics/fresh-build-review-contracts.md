@@ -197,13 +197,19 @@ findings:                                            # always present; [] with e
 
 ### Resume a lesson after `review_failure_after_fallback`
 
+Dispatched lesson reviews of record use the level's shared database, `batch_state/review-findings/<level>.sqlite`
+under the configured durable state root. Omit `--db` in the recorder and fix loop to use that store.
+The recorder returns `findings_db_not_shared` before writing if a dispatched lesson review points to a different
+database or if the configured database resolves into task scratch. This applies to returned reviews, second-seat
+reviews, and attempts recorded with `--failure`. Canary manifests and measurement attempts follow their own
+recording rules.
+
 1. Apply the fix to the review checkout. Check its current lesson manifest and dependency closure
    as described above. If the last accepted verdict was REVISE, retain the pinned previous review,
    ledger and diff. Render and check a fresh prompt using that review's ID and a new attempt ID.
-2. After the operator or designated approvers authorize one more attempt, record their decision in
-   the original findings database. For A1 module `sounds-letters-and-hello`, lesson 1, use the
-   following command from the review checkout. If the failed attempts used an explicit `--db`, pass
-   that same option before `budget-decision`.
+2. After the operator or designated approvers authorize one more attempt, verify that the shared
+   findings database holds the failed attempts and record the decision there. For A1 module
+   `sounds-letters-and-hello`, lesson 1, use the following command from the review checkout.
 
    ```bash
    .venv/bin/python -m scripts.review.fixloop budget-decision a1 sounds-letters-and-hello 1 \
