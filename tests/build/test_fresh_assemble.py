@@ -1402,6 +1402,19 @@ def test_adapt_print_gate_checks_final_page_and_allows_audio_only_model(tmp_path
     assert "мама" not in mdx
     assert "Audio: Speaker, Audio publisher" in mdx
 
+    local_pack = deepcopy(pack)
+    local_pack["videos"][0].update(url="/audio/a1/greeting.mp3", checked=None)
+    local_omitted = adapt_ear_only_words(draft, lesson, local_pack, words, frozenset({"а"}))
+    assert local_omitted == frozenset({"W-1"})
+    local_result = render(draft, plan, local_pack, local_omitted)
+    assert local_result.passed, local_result.to_dict()
+    local_mdx = local_result.artifacts["mdx"]
+    assert 'src={"/audio/a1/greeting.mp3"}' in local_mdx
+    assert "мама" not in local_mdx
+    assert "Audio: Speaker, Audio publisher" in local_mdx
+    local_pack["videos"][0]["url"] = "/audio/../greeting.mp3"
+    assert adapt_ear_only_words(draft, lesson, local_pack, words, frozenset({"а"})) == frozenset()
+
     early = deepcopy(draft)
     early["steps"][0]["blocks"].append({"kind": "tip", "text": "Copy А."})
     result = render(early, plan, pack)

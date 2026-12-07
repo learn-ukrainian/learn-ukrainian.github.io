@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from scripts.curriculum.evidence.pack import load_schema
+from scripts.curriculum.evidence.pack import is_local_audio_url, load_schema
 from scripts.curriculum.evidence.word_records import is_formula, printed
 from scripts.curriculum.resolver.tokenize import lookup_form
 from scripts.curriculum.validate.scope import CYRILLIC_LETTER_CLASS
@@ -145,7 +145,8 @@ def _has_untaught_letters(text: str | None, taught_letters: set[str] | None) -> 
 
 def is_adapt_audio(record: dict[str, Any]) -> bool:
     """Whether a pack record names a directly playable audio resource."""
-    return str((record.get("checked") or {}).get("content_type", "")).startswith("audio/")
+    checked = record.get("checked") or {}
+    return is_local_audio_url(str(record.get("url") or "")) or str(checked.get("content_type", "")).startswith("audio/")
 
 
 def adapt_ear_only_words(
