@@ -600,6 +600,10 @@ def test_lesson_rereview_prompt_rendering_and_check(tmp_path: Path, monkeypatch:
     assert "### Diff from Previous Attempt" in rendered
     assert "### Previous Findings" in rendered
     assert "+New sentence." in rendered  # the pinned diff, verbatim
+    assert "Start each carried-forward finding by copying its full YAML mapping" in rendered
+    assert "If the finding was `active`, the pinned previous attempt issued its receipts." in rendered
+    assert "Run the relevant Sources checks again and cite this attempt's receipts." in rendered
+    assert "copy the non-empty `searches` list with its receipt IDs and outcomes" in rendered
     # the previous review and the diff are read through their pins; the ledger is pinned but not needed
     read = _pin_reads(files_read, tmp_path)
     assert {doc["diff"]["path"], doc["previous_attempt"]["review"]["path"]} <= read

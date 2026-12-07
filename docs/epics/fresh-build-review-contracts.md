@@ -50,6 +50,15 @@ Every review — plan or lesson, first or re-review — runs against one **attem
 - **plan review, schema 2.** The manifest pins the module plan, provisional pack and lock, whole requirements document, scope sidecar, pack verification report and full prior planned learner state. It also pins an immutable snapshot of the cited word records, relevant grammar entries, arc position and neighbours, arc table, accepted decisions and provisional validation outcomes shown to the reviewer. Freshness and full-access eligibility recompute that projection from the current tree and a current clean provisional validation report. After changing shared inputs, run `plan-validate <level> --refresh-reviewed --write-report` to refresh reports for approved schema 2 plans. Schema 1 reviews retain their original whole-file pins.
 "Exact-head" for a review means: this manifest hash. A change to any input produces a new manifest and a new attempt.
 
+For a lesson review, render, check and record against a complete checkout of the commit passed to
+`dispatch --pinned-head`. Use that checkout as `--repo-root` for the recorder. It recomputes planned
+learner state from the level's plans, `_base.request.yaml` and `_words.yaml`, and checks the selected
+adaptation inputs on an A1 adapted lesson. An archive of just the manifest's file pins can omit
+these recomputation inputs and cause `manifest_inputs_stale` at recording. Before spending a review
+attempt, run `scripts.build.fresh.cli closure <level> <slug> --repo-root <checkout>` in the review
+worktree. Require the target lesson's `current_manifest_sha256` to match the review manifest and
+check that no `stale` row names that hash. The report can still contain stale rows for older manifests.
+
 ## Access and evidence duty for Contracts 1 and 2
 
 Operator direction adopted on 2026-10-01 (#9464) replaces isolated curriculum
@@ -183,7 +192,30 @@ findings:                                            # always present; [] with e
 ## The fix loop
 **Layer assignment (r4 — provenance, not substrings).** The engine knows the provenance of every span of a built lesson: engine-printed from a record by `ref` (quote, example, paradigm, error item, video, vocabulary card, resource line) or writer prose. The driver assigns the layer deterministically from provenance: a defective span printed from a record → that record's layer (`pack` or `word_store`) — **except** the `incorrect` side of an `E-` record and a typed distractor, which are defective by design and are never blamed; `plan_defect` and `evidence_gap` → `plan` or the pack builder; a defective span in writer prose → `regenerate_lesson`. The r3 rule "the same dimension and sub-dimension in two lessons → style card or prompt" is **not** a deterministic branch (two unrelated orthography findings prove no shared cause); it is a **signal** the driver reads: when the findings database shows the same `dimension`+`sub_dimension` in two or more lessons of a module, the driver decides whether the card or the prompt is the cause and records the reason; that decision is a design change and gets a cross-family look.
 **Budgets and identities (r4).** Limits: at most two REVISE rounds per lesson, and a regeneration budget per module of twice its lesson count (operator decision 4). Both are counted against **stable identities** — module slug and lesson `n` — across every revision of plan, pack, card or prompt: an upstream repair does not reset a lesson's count. Past either limit, or on a verdict the writer's lane disputes, the module goes to the operator and the advisors instead of cycling. Terminal transitions are named for every path: review failure after fallback (principle 8) → operator; settle → operator on `source_conflict` or `unresolved`; budget exhausted → operator. The operator's or a designated decision on a budget stop is recorded with `python -m scripts.review.fixloop budget-decision <level> <slug> <n>` and `--budget revise_rounds` (one more REVISE round), `regenerations` (one more regeneration) or `review_failures` (exactly one more review attempt of lesson `n`, or `0` for the plan, after a review-failure stop); no counter is ever reset. A finding with `could_be_a_gate: yes` is filed as a gate issue. A finding on a **seeded** lesson is intercepted by the harness and never reaches this loop.
+
 **Dependency closure (r4).** A per-lesson evidence lock (#8413 Brief C) limits what a *pack* fix invalidates. It does not limit what a *lesson* fix invalidates: regenerating lesson k changes the digest of every later lesson and the recap's inputs, so the reviews of lessons `k+1…N` are stale (new manifests) even when their cited evidence is unchanged. The engine computes that closure; the driver re-runs those reviews before the module verdict. The budgets above count regenerations, not re-reviews.
+
+### Resume a lesson after `review_failure_after_fallback`
+
+1. Apply the fix to the review checkout. Check its current lesson manifest and dependency closure
+   as described above. If the last accepted verdict was REVISE, retain the pinned previous review,
+   ledger and diff. Render and check a fresh prompt using that review's ID and a new attempt ID.
+2. After the operator or designated approvers authorize one more attempt, record their decision in
+   the original findings database. For A1 module `sounds-letters-and-hello`, lesson 1, use the
+   following command from the review checkout. If the failed attempts used an explicit `--db`, pass
+   that same option before `budget-decision`.
+
+   ```bash
+   .venv/bin/python -m scripts.review.fixloop budget-decision a1 sounds-letters-and-hello 1 \
+     --budget review_failures --decision "$decision" --decided-by "$decided_by"
+   ```
+
+   Set `decision` to the authorization's reference and reason, and `decided_by` to the recorded
+   approver or approvers. The command records one grant and retains the prior failures.
+3. Dispatch the fresh attempt and record its raw result and Sources ledger through the normal
+   [lesson-review procedure](../../agents_extensions/shared/skills/lesson-review/SKILL.md).
+   On re-review, include one evidence branch on each carried-forward finding, even when resolved.
+   A failed granted attempt returns the lesson to the operator.
 
 ## Measuring a reviewer — before trusting it, and while it works
 A **seeded-defect set**: real built lessons with planted defects of each dimension, plus lessons as clean as we can make them. The key is kept out of every prompt.
