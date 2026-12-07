@@ -24,6 +24,7 @@ import re
 import sys
 import unicodedata
 from dataclasses import dataclass, field
+from html import unescape
 from pathlib import Path
 from typing import Any
 
@@ -219,6 +220,95 @@ def _outcome_shown(outcome: str, record: dict[str, Any]) -> bool:
     if outcome == "hits_but_no_support":
         return (facts.get("hits") or 0) > 0
     return False
+
+
+_TAB_ITEM = re.compile(r"<TabItem\b([^>]*)>(.*?)</TabItem>", re.DOTALL)
+_TAB_LABEL = re.compile(r'\blabel="([^"]*)"')
+_DASH = "\u2014"  # the em dash generate_mdx puts between a tab's Ukrainian and English labels
+# The fresh renderer emits literal audio credits after a player or on a Resources list row.
+_LITERAL_LINK = r'<a href=\{"(?:[^"\\\n]|\\.)*"\}>(?P<credit>[^<>\n]+)</a>'
+_PLAYER_CREDIT = re.compile(r'^<audio controls [^\n]+ />\n\n' + _LITERAL_LINK + "$", re.MULTILINE)
+_RESOURCE_CREDIT = re.compile(
+    r"^(?:> )?- 🎧 (?:<a [^\n]+?</a>|\*\*[^\n]+?\*\*) — " + _LITERAL_LINK + "$", re.MULTILINE
+)
+
+
+def _tab_by_label() -> dict[str, str]:
+    """Engine tab labels (``scripts/generate_mdx/core.py``) to the review scope's ASCII key.
+
+    A1 prints the Ukrainian label, an em dash, and the English label. A Ukrainian-only page
+    prints the Ukrainian label, and the a2.2 workbook tab uses its own Ukrainian label.
+    The ASCII key itself is accepted so a fixture can name the tab without a display label.
+    """
+    ukrainian = {
+        "urok": "\u0423\u0440\u043e\u043a",
+        "slovnyk": "\u0421\u043b\u043e\u0432\u043d\u0438\u043a",
+        "vpravy": "\u0412\u043f\u0440\u0430\u0432\u0438",
+        "resursy": "\u0420\u0435\u0441\u0443\u0440\u0441\u0438",
+    }
+    english = {"urok": "Lesson", "slovnyk": "Vocabulary", "vpravy": "Activities", "resursy": "Resources"}
+    labels = {key: key for key in ukrainian}
+    for key, uk in ukrainian.items():
+        labels[english[key]] = key
+        labels[uk] = key
+        labels[f"{uk} {_DASH} {english[key]}"] = key
+    workbook = "\u0417\u043e\u0448\u0438\u0442"
+    labels[workbook] = "vpravy"
+    labels[f"{workbook} {_DASH} Activities"] = "vpravy"
+    return labels
+
+
+_TAB_BY_LABEL = _tab_by_label()
+
+
+def tab_bodies(document: str) -> dict[str, list[str]]:
+    """Each tab key's inner text, in document order, exactly as it stands between the tags."""
+    found: dict[str, list[str]] = {}
+    for attrs, body in _TAB_ITEM.findall(document):
+        label = _TAB_LABEL.search(attrs)
+        if label is None:
+            continue
+        key = _TAB_BY_LABEL.get(label.group(1))
+        if key is not None:
+            found.setdefault(key, []).append(body)
+    return found
+
+
+def read_lesson_pin(root: Path, pin: dict[str, Any]) -> bytes:
+    """Bytes of one manifest pin, refused unless the path stays in the repository and the sha256 matches."""
+    path_text, recorded = pin.get("path"), pin.get("sha256")
+    if not isinstance(path_text, str) or not isinstance(recorded, str):
+        raise ValueError("lesson manifest pin is malformed")
+    relative = Path(path_text)
+    if relative.is_absolute() or ".." in relative.parts:
+        raise ValueError("lesson manifest pin escapes the repository")
+    full = (root / relative).resolve()
+    if not full.is_file() or not full.is_relative_to(root.resolve()):
+        raise ValueError("lesson manifest pin is not a file in the repository")
+    data = full.read_bytes()
+    if hashlib.sha256(data).hexdigest() != recorded:
+        raise ValueError("lesson manifest pin does not match the file")
+    return data
+
+
+def _rendered_audio_credits(root: Path, manifest: dict[str, Any]) -> dict[str, list[str]]:
+    """Return exact, visible credits by tab. A missing or changed page supplies no quote evidence."""
+    inputs = manifest.get("inputs")
+    pin = inputs.get("lesson") if isinstance(inputs, dict) else None
+    if not isinstance(pin, dict) or not str(pin.get("path", "")).endswith(".mdx"):
+        return {}
+    try:
+        tabs = tab_bodies(read_lesson_pin(root, pin).decode("utf-8"))
+    except (OSError, ValueError):
+        return {}
+    credits = {}
+    for tab in ("urok", "slovnyk", "resursy"):
+        bodies = tabs.get(tab, [])
+        if len(bodies) != 1:
+            continue
+        pattern = _RESOURCE_CREDIT if tab == "resursy" else _PLAYER_CREDIT
+        credits[tab] = [fold_quote(unescape(match["credit"])) for match in pattern.finditer(bodies[0])]
+    return credits
 
 
 def _units(document: Any) -> list[dict[str, Any]]:
@@ -474,6 +564,7 @@ def _check_locations(
     units: list[dict[str, Any]],
     *,
     kind: str,
+    credits: dict[str, list[str]],
     plan: dict[str, Any] | None = None,
     plan_mode: bool = False,
 ) -> None:
@@ -517,6 +608,14 @@ def _check_locations(
             continue
         if location.get("tab") == EXERCISE_TAB and ("activity" not in location or "item" not in location):
             check.add(codes.LOCATION_INCOMPLETE, f"{finding.get('id')}: exercise location needs activity and item")
+            continue
+        tab = location.get("tab")
+        if (
+            isinstance(tab, str)
+            and "activity" not in location
+            and "item" not in location
+            and any(folded in credit for credit in credits.get(tab, []))
+        ):
             continue
         matched = _matching_units(units, location)
         if not matched:
@@ -847,6 +946,7 @@ def validate_review(
 
     plan_mode = _peek_kind(review_path) == "plan" and isinstance(manifest, dict) and manifest.get("kind") == "plan"
     units: list[dict[str, Any]] = []
+    credits: dict[str, list[str]] = {}
     plan: dict[str, Any] | None = None
     if plan_mode:
         plan = _load_plan_document(check, manifest, manifest_hash, document, root)
@@ -855,6 +955,8 @@ def validate_review(
             if document is None:
                 raise ValueError("no expanded lesson was given")
             units = _units(_load_yaml(Path(document)))
+            if isinstance(manifest, dict) and manifest.get("kind") == "lesson":
+                credits = _rendered_audio_credits(root, manifest)
         except (OSError, yaml.YAMLError, ValueError) as exc:
             check.add(codes.LESSON_UNREADABLE, f"{document}: {exc}")
 
@@ -922,7 +1024,7 @@ def validate_review(
     for finding in findings:
         if not isinstance(finding, dict):
             continue
-        _check_locations(check, finding, units, kind=kind, plan=plan, plan_mode=plan_mode)
+        _check_locations(check, finding, units, kind=kind, credits=credits, plan=plan, plan_mode=plan_mode)
         _check_finding_evidence(
             check,
             finding,

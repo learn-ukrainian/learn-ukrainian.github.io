@@ -243,6 +243,7 @@ def _validate(paths: dict) -> object:
         manifest_path=paths["manifest"],
         lesson_path=paths["lesson"],
         ledger_path=paths["ledger"],
+        repo_root=paths["manifest"].parent,
     )
 
 
@@ -563,14 +564,25 @@ def test_valid_plan_and_lesson_reviews(tmp_path: Path) -> None:
     lesson_dir = tmp_path / "lesson-case"
     lesson_dir.mkdir()
     paths = _layout(lesson_dir)
+    page = lesson_dir / "1.mdx"
+    page.write_text(
+        '<TabItem label="Resources">\n'
+        '- 🎧 <a href={"/play.mp3"}>Clip</a> — <a href={"https://example.test"}>Credit &amp; source</a>\n'
+        '</TabItem>\n',
+        encoding="utf-8",
+    )
+    _dump(paths["manifest"], {"kind": "lesson", "inputs": {"lesson": {"path": "1.mdx", "sha256": _sha(page)}}})
+    paths["digest"] = _sha(paths["manifest"])
     receipt = _record(paths["ledger"], manifest=paths["digest"], result="alpha-item-text is attested")
+    finding = _finding(evidence={"receipt": receipt})
+    finding["locations"].append({"tab": "resursy", "quote": "Credit & source"})
     _dump(
         paths["review"],
         _review(
             kind="lesson",
             manifest_hash=paths["digest"],
             checks=_lesson_checks(["F-01"]),
-            findings=[_finding(evidence={"receipt": receipt})],
+            findings=[finding],
         ),
     )
     lesson = _validate(paths)

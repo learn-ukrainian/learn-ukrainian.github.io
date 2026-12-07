@@ -66,6 +66,7 @@ from tests.build.test_fresh_plan_review import (
     write_v1_module,
 )
 from tests.helpers.plan_review_world import LEVEL, SLUG, build_env, validate_provisional
+from tests.review.test_r1_schema_ledger import _lesson_checks, _record
 from tests.review.test_record import World
 from tests.review.test_record import finding as record_finding
 
@@ -571,9 +572,29 @@ def _write_rereview(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
 
     The previous attempt ran under the review id these tests render with: a re-review reuses it.
     """
-    (level, slug, plan_dir, evidence_dir, state_dir, page_dir), _first, previous, _review = _rereview_setup(
+    (level, slug, plan_dir, evidence_dir, state_dir, page_dir), _first, previous, prior_path = _rereview_setup(
         tmp_path, monkeypatch, review_id=TEST_REVIEW_ID
     )
+    prior = yaml.safe_load(prior_path.read_bytes())
+    ledger = tmp_path / previous["ledger"]["path"]
+    search = _record(
+        ledger, manifest=prior["attempt"]["manifest_sha256"], review_id=TEST_REVIEW_ID,
+        attempt_id=previous["attempt_id"], tool="search_text", result="No results found.",
+    )
+    prior["checks"] = {**_lesson_checks(), "engine_or_gate": ["F-01"]}
+    prior["findings"] = [{
+        "id": "F-01",
+        "status": "active",
+        "locations": [{"tab": "urok", "quote": "Lesson 2"}],
+        "dimension": "engine_or_gate",
+        "severity": "MINOR",
+        "claim": "Fixture finding.",
+        "unsupported_by_source": {"searches": [{"receipt": search, "outcome": "no_hits"}]},
+    }]
+    prior_path.write_bytes(lock.yaml_bytes(prior))
+    for kind in ("review", "ledger"):
+        pin = previous[kind]
+        pin["sha256"] = hashlib.sha256((tmp_path / pin["path"]).read_bytes()).hexdigest()
     doc, _digest = manifest.write_manifest(
         level,
         slug,
@@ -598,12 +619,14 @@ def test_lesson_rereview_prompt_rendering_and_check(tmp_path: Path, monkeypatch:
 
     assert "Previous Attempt ID: attempt-1" in rendered
     assert "### Diff from Previous Attempt" in rendered
-    assert "### Previous Findings" in rendered
     assert "+New sentence." in rendered  # the pinned diff, verbatim
-    assert "Start each carried-forward finding by copying its full YAML mapping" in rendered
-    assert "If the finding was `active`, the pinned previous attempt issued its receipts." in rendered
-    assert "Run the relevant Sources checks again and cite this attempt's receipts." in rendered
-    assert "copy the non-empty `searches` list with its receipt IDs and outcomes" in rendered
+    heading, _, draft_text = rendered.partition("## 7. Return Draft")
+    assert "### Built Lesson" in heading
+    draft = yaml.safe_load(draft_text.split("```yaml\n", 1)[1].split("\n```", 1)[0])
+    previous = yaml.safe_load((tmp_path / doc["previous_attempt"]["review"]["path"]).read_bytes())
+    assert draft["checks"] == previous["checks"]
+    assert draft["findings"] == previous["findings"]
+    assert draft["attempt"]["previous_attempt_id"] == previous["attempt"]["attempt_id"]
     # the previous review and the diff are read through their pins; the ledger is pinned but not needed
     read = _pin_reads(files_read, tmp_path)
     assert {doc["diff"]["path"], doc["previous_attempt"]["review"]["path"]} <= read

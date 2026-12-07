@@ -37,47 +37,17 @@ from scripts.review.prompts.eligibility import pin_refusals
 from scripts.review.prompts.render import render_prompt
 from scripts.review.receipts import ledger
 from scripts.review.receipts.outcomes import classify_outcome, unattested_filtered_miss
-from scripts.review.validate.validate import _MISSING, _leaf_texts, _plan_unit
+from scripts.review.validate.validate import _MISSING, _leaf_texts, _plan_unit, read_lesson_pin, tab_bodies
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 TREE = "curriculum/l2-uk-en"
 TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}\Z")
-_TAB_ITEM = re.compile(r"<TabItem\b([^>]*)>(.*?)</TabItem>", re.DOTALL)
-_TAB_LABEL = re.compile(r'\blabel="([^"]*)"')
 _ACTIVITY_SPAN = re.compile(r'<span id="([^"]+)"></span>')
 _ACTIVITY_HEADING = re.compile(r"(?m)^###[ \t]+([^\n]+?)\s*$")
-_DASH = "\u2014"  # the em dash generate_mdx puts between a tab's Ukrainian and English labels
 _NO_SCOPE = "finding has no quoted disputed span"
 _ABSENT_UNIT = "scope names a unit absent from the document"
 _AMBIGUOUS_UNIT = "scope names more than one unit in the document"
 
-
-def _tab_by_label() -> dict[str, str]:
-    """Engine tab labels (``scripts/generate_mdx/core.py``) to the review scope's ASCII key.
-
-    A1 prints the Ukrainian label, an em dash, and the English label. A Ukrainian-only page
-    prints the Ukrainian label, and the a2.2 workbook tab uses its own Ukrainian label.
-    The ASCII key itself is accepted so a fixture can name the tab without a display label.
-    """
-    ukrainian = {
-        "urok": "\u0423\u0440\u043e\u043a",
-        "slovnyk": "\u0421\u043b\u043e\u0432\u043d\u0438\u043a",
-        "vpravy": "\u0412\u043f\u0440\u0430\u0432\u0438",
-        "resursy": "\u0420\u0435\u0441\u0443\u0440\u0441\u0438",
-    }
-    english = {"urok": "Lesson", "slovnyk": "Vocabulary", "vpravy": "Activities", "resursy": "Resources"}
-    labels = {key: key for key in ukrainian}
-    for key, uk in ukrainian.items():
-        labels[english[key]] = key
-        labels[uk] = key
-        labels[f"{uk} {_DASH} {english[key]}"] = key
-    workbook = "\u0417\u043e\u0448\u0438\u0442"
-    labels[workbook] = "vpravy"
-    labels[f"{workbook} {_DASH} Activities"] = "vpravy"
-    return labels
-
-
-_TAB_BY_LABEL = _tab_by_label()
 
 # Distinct authorities, rather than distinct calls, are required for a conflict.
 # Ambiguous signal tools have no authority here and cannot establish a conflict.
@@ -247,19 +217,6 @@ def _require_one(texts: list[str]) -> str:
     return texts[0]
 
 
-def _tab_bodies(document: str) -> dict[str, list[str]]:
-    """Each tab key's inner text, in document order, exactly as it stands between the tags."""
-    found: dict[str, list[str]] = {}
-    for attrs, body in _TAB_ITEM.findall(document):
-        label = _TAB_LABEL.search(attrs)
-        if label is None:
-            continue
-        key = _TAB_BY_LABEL.get(label.group(1))
-        if key is not None:
-            found.setdefault(key, []).append(body)
-    return found
-
-
 def _activity_blocks(body: str) -> list[tuple[str | None, str | None, str]]:
     """Activity blocks in one tab: ``(span id, heading, exact slice)``.
 
@@ -361,7 +318,7 @@ def _lesson_unit(document: str, scope: dict[str, Any], provenance: dict[str, Any
     heading whose text happens to equal the id is not an activity. Duplicate span ids,
     duplicate provenance steps, or two blocks that both carry the units are ambiguous.
     """
-    body = _require_one(_tab_bodies(document).get(scope["tab"], []))
+    body = _require_one(tab_bodies(document).get(scope["tab"], []))
     activity = scope.get("activity")
     if not isinstance(activity, str):
         return body
@@ -453,23 +410,6 @@ def _parse_provenance(data: bytes) -> dict[str, Any]:
     return document
 
 
-def _pin_file(root: Path, pin: dict[str, Any]) -> bytes:
-    """Bytes of one manifest pin, refused unless the path stays in the repository and the sha256 matches."""
-    path_text, recorded = pin.get("path"), pin.get("sha256")
-    if not isinstance(path_text, str) or not isinstance(recorded, str):
-        raise SettleError("lesson manifest pin is malformed")
-    relative = Path(path_text)
-    if relative.is_absolute() or ".." in relative.parts:
-        raise SettleError("lesson manifest pin escapes the repository")
-    full = (root / relative).resolve()
-    if not full.is_file() or not full.is_relative_to(root.resolve()):
-        raise SettleError("lesson manifest pin is not a file in the repository")
-    data = full.read_bytes()
-    if _sha(data) != recorded:
-        raise SettleError("lesson manifest pin does not match the file")
-    return data
-
-
 def _lesson_manifest_bytes(root: Path, level: str, slug: str, lesson_n: int, digest: str) -> bytes | None:
     """The original lesson manifest, found by the hash the settle item recorded, or None when it is not on disk."""
     if not isinstance(digest, str) or not SLUG_RE.fullmatch(level) or not SLUG_RE.fullmatch(slug):
@@ -508,8 +448,8 @@ def _provenance_document(root: Path, level: str, slug: str, lesson_n: int, manif
     if pin.get("path") != expected:
         raise SettleError("lesson_manifest_provenance_path_mismatch")
     try:
-        data = _pin_file(root, pin)
-    except SettleError as exc:
+        data = read_lesson_pin(root, pin)
+    except ValueError as exc:
         raise SettleError(f"lesson_manifest_provenance_pin_invalid: {exc}") from exc
     parsed = _parse_provenance(data)
     return _provenance_for_lesson(parsed, level, slug, lesson_n)
