@@ -1,8 +1,15 @@
 # A1-v1 input to the fresh lesson engine
 
-> **Superseded on 2026-11-30 by operator decision DEC-397F-A1CLEAN.** See the
-> [A1 clean-start rule](fresh-build-requirements.md#build-engine). The design
-> below records the former import proposal.
+> **Superseded on 2026-12-07 by owner decision A1-PHASED-1207 (`dec-021`).** A1 is built
+> by adapting the old A1 course in the lesson engine, phase by phase, as
+> [`a1-cut-plan.md`](a1-cut-plan.md) sets out; the rules are the
+> [A1 adapt mode](fresh-build-requirements.md#build-engine). The blind A/B gate below is
+> dropped: the owner has already chosen the old course as the base. The one-lesson
+> pilot scope is replaced by the cut map. The adapt-mode engine design lands with the
+> engine change (`docs/epics/fresh-build-a1-adapt-mode.md`, a separate PR). The
+> 2026-11-30 clean start (DEC-397F-A1CLEAN, `dec-020`) that superseded this design
+> earlier is itself superseded. The design below records the former import proposal;
+> its "Contract revision owed" table was carried out on 2026-12-07 (see the note there).
 
 Design for #10881, recorded at 2026-10-16 22:58:09 UTC (`date -u`).
 Code anchors use base `066525c9ad3282a3ebedd43a38b31c5b4fe05158`.
@@ -205,6 +212,18 @@ affected sentence by its opening words and original lines; it does not edit them
 
 R-10/R-11 stay verbatim under the added exception. The follow-up also reconciles
 the runbook's position-8-first experiment with this one-lesson trial.
+
+**Carried out 2026-12-07 (A1-PHASED-1207, #13778).** Every row above is revised in
+place for A1 adapt mode: the requirements opening paragraph and R-26 in
+[`fresh-build-requirements.md`](fresh-build-requirements.md) (which also revises
+R-10, R-11 and R-12 and replaces the clean-start paragraph, so the line above about
+R-10/R-11 staying verbatim no longer holds); the four plan-schema sentences in §5 of
+[`fresh-build-plan-schema.md`](fresh-build-plan-schema.md), which also qualifies §7
+decision 4 for A1 lesson material (§7 itself is the accepted record and keeps its
+text); the writer contract's "exactly four things" sentence and its rendered-prompt
+check in [`fresh-build-writer-contract.md`](fresh-build-writer-contract.md). Old
+plans stay out of every input; citation re-verification stays required. The
+position-8-first runbook does not apply to A1.
 
 ## Later falsifiers and completion
 
