@@ -561,6 +561,7 @@ def test_listening_letters_with_video_host_admitted_across_plan_schema_and_resol
 def test_vocabulary_words_admitted_across_plan_schema_and_resolver(tmp_path):
     """Defect class (1): vocabulary/words choice items admitted by plan-validate but refused by the draft schema or resolver."""
     from scripts.build.fresh.assemble import (
+        apply_choice_stress,
         apply_stress,
         apply_stress_to_activities,
         check_5_assembly,
@@ -669,7 +670,8 @@ def test_vocabulary_words_admitted_across_plan_schema_and_resolver(tmp_path):
     assembled = check_5_assembly(draft, plan, pack, words, "a1", "fixture-module", 1, repo_root=tmp_path)
     assert assembled.passed, assembled.reason
     rows, choices = materialize_activities(draft, lesson, pack, words, repo_root=tmp_path)
-    stressed = apply_stress(assembled.artifacts["expanded_doc"], {"tokens": []}, record_choices=choices)
+    stressed = apply_stress(assembled.artifacts["expanded_doc"], {"tokens": []})
+    apply_choice_stress(stressed, choices)
     rows, _ = apply_stress_to_activities(rows, stressed, str, activity_types={"a1": "quiz"})
     parser = ActivityParser()
     props = component_props_from_jsx(parser.to_mdx([parser._parse_activity({**rows[0], "type": "quiz"})]))

@@ -2044,13 +2044,8 @@ def check_5_assembly(
     )
 
 
-def apply_stress(
-    expanded_doc: dict[str, Any],
-    stream: Any,
-    *,
-    record_choices: dict[tuple[str, int], ResolvedChoice] | None = None,
-) -> dict[str, Any]:
-    """Apply stress from the resolution stream and from records bound to options."""
+def apply_stress(expanded_doc: dict[str, Any], stream: Any) -> dict[str, Any]:
+    """Apply stress from stream tokens to expanded document units by unit index."""
     tokens = getattr(stream, "tokens", None) or (stream.get("tokens") if isinstance(stream, dict) else [])
 
     replacements_by_unit: dict[int, list[tuple[int, int, str]]] = {}
@@ -2069,21 +2064,8 @@ def apply_stress(
         if isinstance(unit_idx, int) and isinstance(offset, int) and tok_str:
             replacements_by_unit.setdefault(unit_idx, []).append((offset, len(tok_str), str(stressed)))
 
-    option_prints = {
-        (activity, item, f"opt_{index}"): option.stressed_text
-        for (activity, item), choice in (record_choices or {}).items()
-        for index, option in enumerate(choice.options)
-        if option.stressed_text
-    }
     units = copy.deepcopy(expanded_doc.get("units", []))
     for unit_idx, unit in enumerate(units):
-        if unit.get("tab") == "vpravy" and unit.get("role") == "item_option":
-            location = (unit.get("activity"), unit.get("item"), unit.get("block"))
-            if option_text := option_prints.get(location):
-                if strip_accents(option_text) != unit["text"]:
-                    raise AssemblerError("stress_surface_mismatch", "stress must preserve the option's characters", "engine")
-                unit["text"] = option_text
-                continue
         reps = replacements_by_unit.get(unit_idx)
         if not reps:
             continue
@@ -2108,6 +2090,24 @@ def apply_stress(
         "lesson": expanded_doc.get("lesson"),
         "units": units,
     }
+
+
+def apply_choice_stress(stressed_doc: dict[str, Any], choices: dict[tuple[str, int], ResolvedChoice]) -> None:
+    """Mark the option units in place from their bound records before rendering."""
+    option_prints = {
+        (activity, item, f"opt_{index}"): option.stressed_text
+        for (activity, item), choice in choices.items()
+        for index, option in enumerate(choice.options)
+        if option.stressed_text
+    }
+    for unit in stressed_doc["units"]:
+        if unit.get("tab") != "vpravy" or unit.get("role") != "item_option":
+            continue
+        location = (unit.get("activity"), unit.get("item"), unit.get("block"))
+        if option_text := option_prints.get(location):
+            if strip_accents(option_text) != unit["text"]:
+                raise AssemblerError("stress_surface_mismatch", "stress must preserve the option's characters", "engine")
+            unit["text"] = option_text
 
 
 def write_stressed_document(stressed_doc: dict[str, Any], output_dir: Path, lesson_n: int) -> Path:
@@ -2963,6 +2963,13 @@ def check_9_stress_and_render(
         arc_position = plan_arc_position(plan)
     except AssemblerError as exc:
         return CheckResult(check=9, passed=False, reason=str(exc), layer=exc.layer)
+    try:
+        stressed_doc = apply_stress(expanded_doc, stream)
+    except Exception as exc:
+        return CheckResult(
+            check=9, passed=False, reason=f"stress application raised: {exc}", layer=getattr(exc, "layer", "writer")
+        )
+
     tokens = getattr(stream, "tokens", None) or (stream.get("tokens") if isinstance(stream, dict) else [])
     for tok in tokens:
         if isinstance(tok, dict):
@@ -3157,11 +3164,9 @@ def check_9_stress_and_render(
     except ChoiceError as error:
         return CheckResult(check=9, passed=False, reason=str(error), layer="writer")
     try:
-        stressed_doc = apply_stress(expanded_doc, stream, record_choices=resolved_choices)
-    except Exception as exc:
-        return CheckResult(
-            check=9, passed=False, reason=f"stress application raised: {exc}", layer=getattr(exc, "layer", "writer")
-        )
+        apply_choice_stress(stressed_doc, resolved_choices)
+    except AssemblerError as exc:
+        return CheckResult(check=9, passed=False, reason=str(exc), layer=exc.layer, code=exc.code)
     urok_md, unit_map = _render_urok_markdown(
         draft, stressed_doc, pack, words_store, include_english=include_english, repo_root=repo_root, adapt=adapt
     )
