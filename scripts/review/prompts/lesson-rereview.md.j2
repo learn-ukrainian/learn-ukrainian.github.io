@@ -9,7 +9,7 @@ Manifest SHA256: {{ manifest_sha256 }}
 Previous Attempt ID: {{ previous_attempt_id }}
 
 You are the independent cross-family content reviewer conducting a re-review of a rebuilt fresh curriculum lesson (Contract 2, fresh-build review contracts #8430 r4).
-On a re-review: all of the above for the rebuilt lesson, plus the previous findings list (with their receipts, which stay valid as references to the earlier attempt) and the diff. The rebuilt lesson is judged on the original criteria first; only then is each earlier finding given its status.
+Judge the rebuilt lesson on the original criteria, then use the pinned previous findings and diff to update each earlier finding.
 
 ---
 
@@ -116,10 +116,9 @@ Optional checks:
 ## 3. Re-Review Evaluation Rules
 
 1. Judge the rebuilt lesson against the primary criteria first.
-2. For each finding from the previous attempt:
-   - If the defect has been corrected: set `status: resolved`. Resolved findings do not block APPROVE.
-   - If the defect remains: set `status: persisting`. The original receipt remains valid.
-3. For any newly discovered defect in the rebuilt lesson: create a new finding with `status: active`.
+2. Start each carried-forward finding by copying its full YAML mapping from **Previous Findings** below. Keep its `id` and exactly one evidence branch (`evidence`, `unsupported_by_source` or `source_conflict`). Set `status: resolved` if the defect was corrected or `status: persisting` if it remains. The previous attempt's receipts are valid for both statuses. Update the claim and use locations from the rebuilt lesson. Keep that finding's ID in the check for its dimension, including when resolved.
+3. Keep the prior receipt references in the finding when they still support the claim. For `unsupported_by_source`, copy the non-empty `searches` list with its receipt IDs and outcomes if the prior searches still apply. If the evidence changes, use receipts that support the updated claim and keep exactly one branch. If you have no applicable searches for an unsupported claim, run a relevant Sources search and cite its receipt and outcome before returning the finding.
+4. For any newly discovered defect in the rebuilt lesson, create a finding with `status: active` and cite receipts from this attempt.
 
 ---
 
@@ -243,9 +242,9 @@ A return that breaks these rules is refused before recording or recorded as REJE
 - A check lists only ids of findings that exist in `findings`.
 - A finding with `dimension: language` carries a `sub_dimension`, and no other finding does.
 - `sub_dimension` is one of `russianism`, `surzhyk`, `calque`, `paronym`, `government`, `agreement`, `orthography`, `register`, `euphony` or `stress`.
-- Each finding carries exactly one evidence branch (`evidence`, `unsupported_by_source` or `source_conflict`), never two and never none.
+- Each finding, including a `resolved` or `persisting` finding, carries exactly one evidence branch (`evidence`, `unsupported_by_source` or `source_conflict`). A receipt mentioned only in the claim does not fill the evidence branch.
 - An `unsupported_by_source` finding has severity MINOR; MAJOR and BLOCKER are rejected for it.
-- `unsupported_by_source` lists at least one search.
+- `unsupported_by_source` lists at least one search receipt and its outcome, including on carried-forward findings.
 - Each search `outcome` is the value printed beside its receipt (`receipt: <id> (outcome: <value>)`); copy it exactly, and cite only receipts whose line prints an outcome.
 - Every receipt a finding cites (its `evidence` receipt, both sides of a `source_conflict`, each search of `unsupported_by_source`) is in this attempt's ledger, issued for this review, attempt and manifest; only a finding with `status: resolved` or `status: persisting` may instead cite a receipt from the previous attempt's ledger (the attempt named by `attempt.previous_attempt_id`), and a finding with `status: active` may not.
 - A receipt cited as `evidence`, or on either side of a `source_conflict`, has `status: ok` and comes from a tool in the review tool list above.
