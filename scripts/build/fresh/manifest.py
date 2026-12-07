@@ -126,6 +126,51 @@ def _input(path: Path, repo_root: Path) -> dict[str, str]:
     return {"path": relative, "sha256": sha256(path)}
 
 
+def render_lesson_status(page: bytes, *, reviewed: bool) -> bytes | None:
+    """Render the fresh MDX visibility fields while preserving all other bytes.
+
+    The renderer emits a fixed v7 frontmatter layout. Its two status forms
+    are reversible so a published page can still be checked against the
+    review's exact original draft hash.
+    """
+    opening = b"---\n"
+    if not page.startswith(opening):
+        return None
+    header, delimiter, body = page[len(opening):].partition(b"\n---\n")
+    draft_status = b"\npipeline: v7\nbuild_status: draft\n"
+    reviewed_status = b"\npipeline: v7\nbuild_status: reviewed\n"
+    draft_flag = b"draft: true\n"
+    source, target = (draft_status, reviewed_status) if reviewed else (reviewed_status, draft_status)
+    header += b"\n"
+    if not delimiter or header.count(source) != 1:
+        return None
+    header = header.replace(source, target, 1)
+    if reviewed:
+        if not header.endswith(b"\n" + draft_flag):
+            return None
+        header = header[:-len(draft_flag)]
+    else:
+        header += draft_flag
+    return opening + header[:-1] + delimiter + body
+
+
+def _published_lesson_matches(doc: dict[str, Any], location: str, entry: dict[str, Any], root: Path) -> bool:
+    """Only live lesson pages may differ from a review pin by visibility metadata."""
+    if doc.get("kind") != "lesson":
+        return False
+    if location == "inputs.lesson":
+        n = doc.get("lesson")
+    elif location.startswith("upstream_lessons["):
+        n = entry.get("n")
+    else:
+        return False
+    expected = f"site/src/content/docs/{doc.get('level')}/{doc.get('slug')}/{n}.mdx"
+    if type(n) is not int or entry["path"] != expected:
+        return False
+    draft = render_lesson_status((root / expected).read_bytes(), reviewed=False)
+    return draft is not None and hashlib.sha256(draft).hexdigest() == entry["sha256"]
+
+
 def _locked_input(path: Path, repo_root: Path) -> dict[str, str]:
     """A file input whose bytes must agree with its lock sidecar; fails naming the path."""
     entry = _input(path, repo_root)
@@ -259,7 +304,9 @@ def changed_inputs(doc: dict[str, Any], repo_root: Path) -> list[dict[str, Any]]
         except (FileNotFoundError, ValueError):
             now = None
         current = now["sha256"] if now and now["path"] == entry["path"] else None
-        if current != entry["sha256"]:
+        if current != entry["sha256"] and not (
+            current is not None and _published_lesson_matches(doc, name, entry, root)
+        ):
             changed.append({"input": name, "entry": entry, "current_sha256": current})
     for name, entry in receipt_store_pins(doc):
         try:
