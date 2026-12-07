@@ -33,6 +33,8 @@ When a generated Resources bibliography label needs untaught letters, adapt mode
 
 A by-ear greeting uses a cited audio model with a decodable or English playback label and oral practice prompts. The pack may carry the spoken text in its model metadata. The page carries the player and credit with the script omitted from captions, options, and feedback. Standalone audio gets the existing ear-taught credit for its recorded targets. The engine omits an ear-taught vocabulary entry before expanding the vocabulary tab when its spelling needs untaught letters. The inventory and its evidence still reach the existing checks. Missing usable audio stops the activity.
 
+The Vocabulary tab gives each omitted word or expression its standalone recording, using the clip's label and source credit. Resources lists those cited recordings under Audio. The Activities tab shows the planned workbook exercises when present. Step practice stays beside the lesson material it exercises.
+
 A same-origin recording has `checked: null` in the pack. Online pack creation and strict pack verification check its attribution and read the regular file under `site/public`. Local audio verification requires the `file` command for content-based MIME detection. Remote resources keep their HTTP URL check.
 
 The four bilingual tab names and the fixed navigation copy follow the A1 interface language setting (#13764). Decodability applies to lesson content in all four tabs. In a workbook link back to a named section, the section title still counts as lesson content.

@@ -216,6 +216,7 @@ from scripts.generate_mdx.converters import (
     mdx_safe_text,
 )
 from scripts.generate_mdx.core import generate_mdx
+from scripts.generate_mdx.resources import audio_credit_mdx
 from scripts.generate_mdx.unit_map import (
     CODEC_JS_JSON_STRING,
     CODEC_PLAIN,
@@ -570,6 +571,7 @@ _PAGE_ITEM_FIELDS: dict[str, dict[str, Any]] = {
 }
 # Activity-level blocks (item is None): the prop of the same name; pick-syllables choices.
 _PAGE_ACTIVITY_FIELDS: dict[str, dict[str, Any]] = {
+    "observe": {"opt": ("examples", None)},
     "pick-syllables": {"instruction": "instruction", "explanation": "explanation", "opt": ("syllables", None)},
     "order": {"instruction": "instruction", "explanation": "explanation"},
 }
@@ -1344,6 +1346,14 @@ def assemble_expanded_document(
             for role, span_text in _split_inline_spans(str(instr), "instruction"):
                 add_unit("vpravy", act_step, act_id, None, "instruction", role, span_text, source="writer_prose")
 
+        if act_type == "observe" and adapt_letters is not None:
+            for idx, example in enumerate(act.get("examples") or []):
+                tokens = tokenize(example)
+                # Spaced letter drills are phonetics, even when a letter is also a word.
+                letter_drill = tokens and all(token.kind == "cyrillic" and len(token.lookup) == 1 for token in tokens)
+                for role, span_text in _split_inline_spans(example, "phonetics" if letter_drill else "item_prompt"):
+                    add_unit("vpravy", act_step, act_id, None, f"opt_{idx}", role, span_text, source="writer_prose")
+
         if act_type == "pick-syllables" and "syllables" in act:
             syls = act.get("syllables") or []
             corr_indices = set(act.get("correctIndices") or [])
@@ -1762,9 +1772,12 @@ def assemble_expanded_document(
             add_unit("slovnyk", None, None, None, f"inc_{wid}", "record_print", lemma, source="record", ref=wid)
 
     # 4. Tab: resursy (Resources) - CITED ids only
-    for cid, section, resource in build_resursy_entries(
+    resources = build_resursy_entries(
         lesson_entry, pack, repo_root=repo_root, adapt_letters=adapt_letters
-    ):
+    )
+    for cid, resource in ear_vocabulary_entries(draft, pack, resources, ear_only_words):
+        add_unit("slovnyk", None, None, None, f"audio_{cid}", "vesum_exempt", resource["title"], source="record", ref=cid)
+    for cid, section, resource in resources:
         # Resource metadata is exempt from vocabulary checks; quote prose is not.
         role = "vesum_exempt" if section == "books" else "record_print"
         add_unit("resursy", None, None, None, f"res_{cid}", role, resource["title"], source="record", ref=cid)
@@ -1838,6 +1851,8 @@ def rendered_units_for_tabs(
             for prefix in ("core_", "inc_"):
                 if block.startswith(prefix) and block[len(prefix) :] in vocab_by_id:
                     pieces[idx] = str(vocab_by_id[block[len(prefix) :]].get("lemma", ""))
+            if block.startswith("audio_") and block[6:] in resources_by_id:
+                pieces[idx] = str(resources_by_id[block[6:]]["title"])
         elif tab == "resursy" and block.startswith("res_") and block[4:] in resources_by_id:
             pieces[idx] = str(resources_by_id[block[4:]].get("title", ""))
     return pieces
@@ -2217,22 +2232,18 @@ def _latin_resource_label(title: str) -> str:
         details = re.sub(r"^(\d+(?:–\d+)?) клас(?=,)", r"grade \1", details)
         details = details.replace(", ч. ", ", part ").replace(", с. ", ", p. ")
         title = name + separator + details
-    edits = []
-    for token in tokenize(title):
-        word = strip_accents(token.lookup)
-        if token.kind != "cyrillic" or not re.fullmatch(r"[а-щьюяєіїґ'\-]+", word.lower()):
-            continue
-        parts = []
-        for part in word.split("-"):
-            # An apostrophe does not start a new word for transliteration.
-            latin = transliterate_uk_to_en(part.replace("'", ""))
-            if part.isupper():
-                latin = latin.upper()
-            elif part[0].isupper():
-                latin = latin.capitalize()
-            parts.append(latin)
-        edits.append(Edit(token.start, token.end, "-".join(parts)))
-    return apply_edits(title, edits)
+    def latin_word(match: re.Match[str]) -> str:
+        word = strip_accents(match[0])
+        latin = transliterate_uk_to_en(word.replace("'", "").replace("’", "").replace("ʼ", ""))
+        if word.isupper():
+            return latin.upper()
+        if word[0].isupper():
+            return latin.capitalize()
+        return latin
+
+    # Split the Cyrillic run at digits so e.g. a grade suffix keeps its number and
+    # its letters are transliterated instead of leaving a mixed-script label.
+    return re.sub(r"[а-щьюяєіїґ][а-щьюяєіїґ'’ʼ\u0300\u0301]*", latin_word, title, flags=re.IGNORECASE)
 
 
 def build_resursy_entries(
@@ -2304,7 +2315,17 @@ def build_resursy_entries(
         vid = videos_by_id.get(vid_id)
         if vid is None:
             raise AssemblerError(VIDEO_NOT_FOUND, f"cited video record {vid_id} not found in pack")
-        if vid:
+        if adapt_letters is not None and is_adapt_audio(vid):
+            url = _adapt_audio_url(vid)
+            credit = publication.audio_attribution(vid)
+            title = str(vid.get("title") or "").strip()
+            if not title or title == vid.get("channel") or untaught_print(title, adapt_letters):
+                title = re.sub(r"[-_]+", " ", Path(urlsplit(url).path).stem)
+                title = title[:1].upper() + title[1:]
+                if not title or untaught_print(title, adapt_letters):
+                    raise ValueError(f"adapt_audio_label_invalid: {vid_id}")
+            entries.append((vid_id, "audio", {"role": "audio", "title": title, "url": url, "credit": credit}))
+        elif vid:
             chan = str(vid.get("channel") or "")
             entries.append(
                 (
@@ -2333,6 +2354,45 @@ def build_resursy_tab(
     for _rid, section, entry in build_resursy_entries(lesson_plan, pack, repo_root=repo_root):
         result.setdefault(section, []).append(entry)
     return result
+
+
+def _adapt_audio_url(record: dict[str, Any]) -> str:
+    url = str(record.get("url") or "")
+    if not is_local_audio_url(url):
+        parsed = urlsplit(url)
+        if (
+            parsed.scheme != "https"
+            or not parsed.hostname
+            or parsed.username is not None
+            or re.search(r"[\s\\\x00-\x1f\x7f]", url)
+        ):
+            raise ValueError(f"adapt_audio_source_invalid: {record['id']}")
+    return url
+
+
+def ear_vocabulary_entries(
+    draft: dict[str, Any],
+    pack: dict[str, Any],
+    resources: list[tuple[str, str, dict[str, Any]]],
+    ear_only_words: frozenset[str],
+) -> list[tuple[str, dict[str, Any]]]:
+    if not ear_only_words:
+        return []
+    audio = {rid: entry for rid, section, entry in resources if section == "audio"}
+    model_words = {
+        record["id"]: (record.get("models") or {}).get("words") or []
+        for record in pack.get("videos", [])
+        if record["id"] in audio
+    }
+    clips: dict[str, dict[str, Any]] = {}
+    for step in draft["steps"]:
+        for block in step["blocks"]:
+            ref = block.get("ref")
+            if block["kind"] == "video" and ref in audio:
+                target = block.get("target_record")
+                if ear_only_words.intersection([target] if target else model_words[ref]):
+                    clips[ref] = audio[ref]
+    return list(clips.items())
 
 
 @dataclass(frozen=True)
@@ -2578,18 +2638,10 @@ def _render_urok_markdown(
                     url = str(vid_rec.get("url") or "")
                     if adapt and is_adapt_audio(vid_rec):
                         credit = publication.audio_attribution(vid_rec)
-                        if not is_local_audio_url(url):
-                            parsed = urlsplit(url)
-                            if (
-                                parsed.scheme != "https"
-                                or not parsed.hostname
-                                or parsed.username is not None
-                                or re.search(r"[\s\\\x00-\x1f\x7f]", url)
-                            ):
-                                raise ValueError(f"adapt_audio_source_invalid: {ref_id}")
+                        url = _adapt_audio_url(vid_rec)
                         w.line(f'<audio controls preload="none" src={{{json.dumps(url)}}} aria-label="Play audio" />')
                         w.line()
-                        w.line("[", mdx_safe_text(credit["text"]), "](", mdx_safe_text(credit["url"]), ")")
+                        w.line(audio_credit_mdx(credit))
                         w.blank()
                         continue
                     # A paragraph of its own: generate_mdx replaces a YouTube link with the
@@ -2784,6 +2836,8 @@ def apply_stress_to_activities(
             act["instruction"] = format_act_text(act_id, None, "instruction", act["instruction"])
         if isinstance(act.get("syllables"), list):
             act["syllables"] = format_options(act_id, None, act["syllables"])
+        if act_type == "observe" and isinstance(act.get("examples"), list):
+            act["examples"] = format_options(act_id, None, act["examples"])
         if isinstance(act.get("explanation"), str):
             act["explanation"] = format_act_text(act_id, None, "explanation", act["explanation"])
         if isinstance(act.get("pairs"), list):
@@ -3214,6 +3268,8 @@ def check_9_stress_and_render(
             fresh=True,
             unit_map=unit_map,
             include_activities_tab=(lesson_entry.get("kind") != "about"),
+            audio_vocabulary=[entry for _, entry in ear_vocabulary_entries(draft, pack, resursy_entries, ear_only_words)],
+            workbook_only=adapt,
         )
     except Exception as exc:
         return CheckResult(check=9, passed=False, reason=f"MDX rendering failed: {exc}", layer="writer")

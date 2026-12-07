@@ -1257,17 +1257,16 @@
 .revealButton {
   padding: 0.4rem 0.8rem;
   font-size: 0.85rem;
-  background: var(--ifm-color-primary-lightest);
-  color: var(--ifm-color-primary-dark);
-  border: 1px solid var(--ifm-color-primary-light);
+  background: #0057b7;
+  color: #fff;
+  border: 1px solid transparent;
   border-radius: 6px;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .revealButton:hover {
-  background: var(--ifm-color-primary-light);
-  color: white;
+  background: #003b80;
 }
 
 [data-theme='dark'] .observeExamples {
