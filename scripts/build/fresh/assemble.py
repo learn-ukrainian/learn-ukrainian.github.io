@@ -171,15 +171,25 @@ import hashlib
 import html
 import json
 import re
+from collections.abc import Set
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import yaml
 from jsonschema import Draft202012Validator
 
+from scripts.audit.bio_lit_cross_reference import transliterate_uk_to_en
 from scripts.audit.check_no_internal_ids import DOCS_DIR, INTERNAL_ID_PATTERNS, scan_text
-from scripts.build.fresh.learner_record_ids import RAW_RECORD_ID, component_props_from_jsx, find_raw_record_id
+from scripts.build.fresh.adapt import INPUT_HASH, UNTAUGHT_LETTER, taught_letters, untaught_print
+from scripts.build.fresh.learner_record_ids import (
+    RAW_RECORD_ID,
+    component_props_from_jsx,
+    find_raw_record_id,
+    page_fields,
+)
+from scripts.build.fresh.listening import is_adapt_audio
 from scripts.build.fresh.path_guard import checked_existing_path
 from scripts.build.fresh.record_choices import ChoiceError, materialize_activities
 from scripts.curriculum import pedagogy_config as config
@@ -950,6 +960,8 @@ def assemble_expanded_document(
     lesson_n: int,
     *,
     repo_root: Path | None = None,
+    ear_only_words: frozenset[str] = frozenset(),
+    adapt_letters: Set[str] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Assemble lesson draft into expanded document and provenance structures.
 
@@ -1727,7 +1739,7 @@ def assemble_expanded_document(
     core_items = vocab_inv.get("core", [])
     incidental_items = vocab_inv.get("incidental", [])
 
-    seen_vocab: set[str] = set()
+    seen_vocab = set(ear_only_words)
     for c in core_items:
         if isinstance(c, dict):
             wid = c.get("evidence")
@@ -1750,7 +1762,9 @@ def assemble_expanded_document(
             add_unit("slovnyk", None, None, None, f"inc_{wid}", "record_print", lemma, source="record", ref=wid)
 
     # 4. Tab: resursy (Resources) - CITED ids only
-    for cid, section, resource in build_resursy_entries(lesson_entry, pack, repo_root=repo_root):
+    for cid, section, resource in build_resursy_entries(
+        lesson_entry, pack, repo_root=repo_root, adapt_letters=adapt_letters
+    ):
         # Resource metadata is exempt from vocabulary checks; quote prose is not.
         role = "vesum_exempt" if section == "books" else "record_print"
         add_unit("resursy", None, None, None, f"res_{cid}", role, resource["title"], source="record", ref=cid)
@@ -1916,12 +1930,17 @@ def check_5_assembly(
     *,
     output_dir: Path | None = None,
     repo_root: Path | None = None,
+    adapt_provenance: dict[str, Any] | None = None,
+    ear_only_words: frozenset[str] = frozenset(),
+    adapt_letters: Set[str] | None = None,
 ) -> CheckResult:
     """Check 5: Assemble draft to expanded document, validate schema and accent ban.
 
     Every draft, a reused one that skipped preflight included, first rechecks its owned-excerpt
     prints against the lesson budget and the combined-tree course caps (#10106).
     """
+    if INPUT_HASH in draft.get("inputs", {}) and adapt_provenance is None:
+        return CheckResult(check=5, passed=False, reason="adapt_selection_required: use build --adapt", layer="driver")
     excerpt_failure = _excerpt_course_failure(plan, pack, level, slug, lesson_n, repo_root)
     if excerpt_failure is not None:
         return CheckResult(
@@ -1929,12 +1948,16 @@ def check_5_assembly(
         )
     try:
         expanded_doc, provenance_doc = assemble_expanded_document(
-            draft, plan, pack, words_store, level, slug, lesson_n, repo_root=repo_root
+            draft, plan, pack, words_store, level, slug, lesson_n,
+            repo_root=repo_root, ear_only_words=ear_only_words, adapt_letters=adapt_letters,
         )
     except AssemblerError as exc:
         return CheckResult(check=5, passed=False, reason=f"{exc.code}: {exc.message}", layer=exc.layer)
     except Exception as exc:
         return CheckResult(check=5, passed=False, reason=f"assembly raised: {exc}", layer="writer")
+
+    if adapt_provenance is not None:
+        provenance_doc["adapt"] = adapt_provenance
 
     validator = get_expanded_validator()
     errors = sorted(validator.iter_errors(expanded_doc), key=lambda e: e.path)
@@ -2077,6 +2100,8 @@ def build_slovnyk_entries(
     lesson_plan: dict[str, Any],
     words_store: dict[str, Any],
     stream: Any = None,
+    *,
+    ear_only_words: frozenset[str] = frozenset(),
 ) -> list[tuple[str, dict[str, Any]]]:
     """Build Slovnyk vocabulary entries (core then incidental) as (word record id, item)."""
     vocab_inv = lesson_plan.get("inventory", {}).get("vocabulary", {})
@@ -2103,7 +2128,7 @@ def build_slovnyk_entries(
 
     entries: list[tuple[str, dict[str, Any]]] = []
 
-    seen: set[str] = set()
+    seen = set(ear_only_words)
 
     def process_item(wid: str, forms_list: list[str]) -> None:
         if wid in seen:
@@ -2184,12 +2209,39 @@ def build_slovnyk_tab(
     return [item for _wid, item in build_slovnyk_entries(lesson_plan, words_store, stream)]
 
 
+def _latin_resource_label(title: str) -> str:
+    # School textbook citations append grade, part and printed pages after the work title.
+    # Keep that metadata readable in English and leave punctuation and numbers in place.
+    name, separator, details = title.rpartition("», ")
+    if separator:
+        details = re.sub(r"^(\d+(?:–\d+)?) клас(?=,)", r"grade \1", details)
+        details = details.replace(", ч. ", ", part ").replace(", с. ", ", p. ")
+        title = name + separator + details
+    edits = []
+    for token in tokenize(title):
+        word = strip_accents(token.lookup)
+        if token.kind != "cyrillic" or not re.fullmatch(r"[а-щьюяєіїґ'\-]+", word.lower()):
+            continue
+        parts = []
+        for part in word.split("-"):
+            # An apostrophe does not start a new word for transliteration.
+            latin = transliterate_uk_to_en(part.replace("'", ""))
+            if part.isupper():
+                latin = latin.upper()
+            elif part[0].isupper():
+                latin = latin.capitalize()
+            parts.append(latin)
+        edits.append(Edit(token.start, token.end, "-".join(parts)))
+    return apply_edits(title, edits)
+
+
 def build_resursy_entries(
     lesson_plan: dict[str, Any],
     pack: dict[str, Any],
     *,
     warnings: list[dict[str, str]] | None = None,
     repo_root: Path | None = None,
+    adapt_letters: Set[str] | None = None,
 ) -> list[tuple[str, str, dict[str, Any]]]:
     """Build Resursy entries from cited pack records only, as (record id, section, entry)."""
     entries: list[tuple[str, str, dict[str, Any]]] = []
@@ -2243,7 +2295,10 @@ def build_resursy_entries(
                     {"code": "resource_citation_omitted", "record": cid, "reason": "citable_metadata_missing"}
                 )
             continue
-        entries.append((cid, "books", {**citation, "author": "", "pages": ""}))
+        resource: dict[str, Any] = {**citation, "author": "", "pages": ""}
+        if adapt_letters is not None and untaught_print(resource["title"], adapt_letters):
+            resource["title"] = _latin_resource_label(resource["title"])
+        entries.append((cid, "books", resource))
 
     for vid_id in cited_video_ids:
         vid = videos_by_id.get(vid_id)
@@ -2345,6 +2400,7 @@ def _render_urok_markdown(
     *,
     include_english: bool | None = None,
     repo_root: Path | None = None,
+    adapt: bool = False,
 ) -> tuple[str, LessonUnitMap]:
     """Render Tab 1 (Urok) markdown from draft and stressed units.
 
@@ -2520,6 +2576,22 @@ def _render_urok_markdown(
                 if vid_rec:
                     chan = str(vid_rec.get("channel") or "")
                     url = str(vid_rec.get("url") or "")
+                    if adapt and is_adapt_audio(vid_rec):
+                        credit = publication.audio_attribution(vid_rec)
+                        if not is_local_audio_url(url):
+                            parsed = urlsplit(url)
+                            if (
+                                parsed.scheme != "https"
+                                or not parsed.hostname
+                                or parsed.username is not None
+                                or re.search(r"[\s\\\x00-\x1f\x7f]", url)
+                            ):
+                                raise ValueError(f"adapt_audio_source_invalid: {ref_id}")
+                        w.line(f'<audio controls preload="none" src={{{json.dumps(url)}}} aria-label="Play audio" />')
+                        w.line()
+                        w.line("[", mdx_safe_text(credit["text"]), "](", mdx_safe_text(credit["url"]), ")")
+                        w.blank()
+                        continue
                     # A paragraph of its own: generate_mdx replaces a YouTube link with the
                     # player, and a blockquote marker here would be left behind as an empty quote.
                     w.line("[", mdx_safe_text(chan), "](", mdx_safe_text(url), ")")
@@ -2543,7 +2615,7 @@ def _render_urok_markdown(
                     )
                     payload.append('"}')
                 payload.extend(("]", DIALOGUE_BOX_PAYLOAD_SUFFIX))
-                for header_line in dialogue_box_header_lines(DIALOGUE_BOX_DEFAULT_TITLE):
+                for header_line in dialogue_box_header_lines("Dialogue" if adapt else DIALOGUE_BOX_DEFAULT_TITLE):
                     w.line(header_line)
                 w.line(*payload)
                 translations = (dial.get("translation_en") or []) if include_english else []
@@ -2819,6 +2891,7 @@ def check_9_stress_and_render(
     site_dir: Path | None = None,
     plans_dir: Path | None = None,
     evidence_dir: Path | None = None,
+    ear_only_words: frozenset[str] = frozenset(),
 ) -> CheckResult:
     """Check 9: Apply stress, build Slovnyk and Resursy, verify locks, render MDX."""
     try:
@@ -2860,14 +2933,11 @@ def check_9_stress_and_render(
             break
     if not lesson_entry:
         return CheckResult(check=9, passed=False, reason=f"lesson {lesson_n} not found in plan", layer="plan")
+    adapt = INPUT_HASH in draft.get("inputs", {})
 
-    slovnyk_entries = build_slovnyk_entries(lesson_entry, words_store, stream)
+    slovnyk_entries = build_slovnyk_entries(lesson_entry, words_store, stream, ear_only_words=ear_only_words)
     vocab_items = [item for _wid, item in slovnyk_entries]
     resource_warnings: list[dict[str, str]] = []
-    resursy_entries = build_resursy_entries(lesson_entry, pack, warnings=resource_warnings, repo_root=repo_root)
-    external_resources: dict[str, list[dict[str, Any]]] = {}
-    for _rid, section, entry in resursy_entries:
-        external_resources.setdefault(section, []).append(entry)
 
     # Check on-disk lesson lock
     lock_ok, lock_diff = lesson_lock.check_lesson_lock(
@@ -2950,6 +3020,15 @@ def check_9_stress_and_render(
     except Exception as exc:
         return CheckResult(check=9, passed=False, reason=f"planned state computation failed: {exc}", layer="plan")
 
+    prior, cumulative, by_step = taught_letters(p_state, lesson_entry) if adapt else (set(), set(), {})
+    resursy_entries = build_resursy_entries(
+        lesson_entry, pack, warnings=resource_warnings, repo_root=repo_root,
+        adapt_letters=cumulative if adapt else None,
+    )
+    external_resources: dict[str, list[dict[str, Any]]] = {}
+    for _rid, section, entry in resursy_entries:
+        external_resources.setdefault(section, []).append(entry)
+
     try:
         band = compute_lesson_immersion_band(
             track=level,
@@ -3001,7 +3080,7 @@ def check_9_stress_and_render(
                 reading[field_name] = mdx_safe_text(reading[field_name])
 
     urok_md, unit_map = _render_urok_markdown(
-        draft, stressed_doc, pack, words_store, include_english=include_english, repo_root=repo_root
+        draft, stressed_doc, pack, words_store, include_english=include_english, repo_root=repo_root, adapt=adapt
     )
 
     plan_acts_by_id = {
@@ -3198,6 +3277,62 @@ def check_9_stress_and_render(
         )
     except AssemblerError as exc:
         return CheckResult(check=9, passed=False, reason=f"{exc.code}: {exc.message}", layer=exc.layer)
+
+    if adapt:
+        spans = source_prov.get("spans", []) if source_prov is not None else []
+        for idx, piece in rendered_by_unit.items():
+            unit = stressed_doc["units"][idx]
+            if found := untaught_print(piece, by_step.get(unit.get("step"), cumulative)):
+                token, letter = found
+                span = spans[idx] if idx < len(spans) else {}
+                layer = "writer"
+                if span.get("source") == "record":
+                    layer = "word_store" if str(span.get("ref")).startswith("W-") else "pack"
+                return CheckResult(
+                    check=9, passed=False, layer=layer, code=UNTAUGHT_LETTER,
+                    token=token, step=unit.get("step"), activity=unit.get("activity"),
+                    reason=f"{UNTAUGHT_LETTER}: {token!r} uses {letter!r} at {_page_unit_label(idx, stressed_doc)}",
+                )
+        # Inline activity payloads and dialogue speakers can print outside the expanded units.
+        for step in draft["steps"]:
+            step_id = step["id"]
+            for block in step["blocks"]:
+                activity = None
+                if block["kind"] == "activity":
+                    activity = block["ref"]
+                    fields = (
+                        (f"activity {activity} {location}", text)
+                        for jsx in page_jsx.get(activity, [])
+                        for location, text in page_fields(jsx, lesson_content_only=True)
+                    )
+                elif block["kind"] == "dialogue":
+                    fields = (
+                        (f"dialogue speaker {i}", line["speaker"])
+                        for i, line in enumerate((draft.get("dialogue") or {}).get("lines", []), 1)
+                    )
+                else:
+                    continue
+                for location, text in fields:
+                    if found := untaught_print(text, by_step[step_id]):
+                        token, letter = found
+                        return CheckResult(
+                            check=9, passed=False, layer="writer", code=UNTAUGHT_LETTER,
+                            token=token, step=step_id, activity=activity,
+                            reason=f"{UNTAUGHT_LETTER}: {token!r} uses {letter!r} at {location}",
+                        )
+        for location, text in page_fields(mdx_content, lesson_content_only=True):
+            header = location.startswith("page header.")
+            if found := untaught_print(text, prior if header else cumulative):
+                token, letter = found
+                layer = "writer"
+                if header:
+                    layer = "plan"
+                elif location.startswith("Ресурси — Resources,") or text.startswith("Audio: "):
+                    layer = "pack"
+                return CheckResult(
+                    check=9, passed=False, layer=layer, code=UNTAUGHT_LETTER, token=token,
+                    reason=f"{UNTAUGHT_LETTER}: {token!r} uses {letter!r} at {location}",
+                )
 
     if output_dir is not None:
         write_stressed_document(stressed_doc, output_dir, lesson_n)

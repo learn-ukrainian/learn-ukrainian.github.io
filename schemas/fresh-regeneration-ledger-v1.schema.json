@@ -23,6 +23,7 @@
             "words_lock": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
             "card_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
             "prompt_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "adapt_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
             "draft_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
           }
         }
@@ -43,7 +44,8 @@
             "pack_lock": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
             "words_lock": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
             "card_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
-            "prompt_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+            "prompt_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "adapt_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
           }
         }
       }

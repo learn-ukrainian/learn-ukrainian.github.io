@@ -321,6 +321,7 @@ def _build_parser() -> argparse.ArgumentParser:
         epilog=(
             "Examples:\n"
             "  .venv/bin/python -m scripts.build.fresh build a1 sounds-letters-and-hello --lesson 1\n"
+            "  .venv/bin/python -m scripts.build.fresh build a1 sounds-letters-and-hello --lesson 2 --adapt --writer-seat codex:gpt-6.2-sol\n"
             "  .venv/bin/python -m scripts.build.fresh build a1 things-have-gender --lesson 1 --output-dir \"$LU_TASK_SCRATCH/sol-1\"\n\n"
             "Outputs:\n"
             "  Prints a JSON gate report; writes lesson-<n>.gates.yaml and other lesson state files under evidence/<level>/_state/<slug>/.\n"
@@ -343,6 +344,11 @@ def _build_parser() -> argparse.ArgumentParser:
     target = p_build.add_mutually_exclusive_group(required=True)
     target.add_argument("--lesson", "-n", type=int, help="Lesson number (1-indexed), e.g. 1")
     target.add_argument("--module", action="store_true", help="Build every lesson in order, recap last")
+    p_build.add_argument(
+        "--adapt",
+        action="store_true",
+        help="Adapt one A1 lesson with the locked selection under curriculum/l2-uk-en/evidence/a1/_state/<slug>/lesson-<n>.adapt.json",
+    )
     p_build.add_argument(
         "--output-dir", type=Path,
         help=(
@@ -798,6 +804,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.model is not None and not args.model.strip():
             parser.error("--model must name a model")
     elif args.command == "build":
+        if args.adapt and (args.level != "a1" or args.module or args.output_dir is not None):
+            parser.error("--adapt requires a1 --lesson with canonical lesson state")
         if args.site_dir is not None and args.output_dir is None:
             parser.error("--site-dir requires --output-dir")
         if args.output_dir is not None:
@@ -949,7 +957,11 @@ def main(argv: list[str] | None = None) -> int:
                 return 0 if report["passed"] and not report.get("awaiting_requires_confirmation") else 1
 
             writer_options = {}
-            if args.writer_effort is not None:
+            if args.adapt:
+                writer_options["writer_dispatch"] = partial(
+                    dispatch_writer, effort=args.writer_effort, delegate_script=REPO_ROOT / "scripts/dispatch.py"
+                )
+            elif args.writer_effort is not None:
                 writer_options["writer_dispatch"] = partial(dispatch_writer, effort=args.writer_effort)
             report = build_module(
                 args.level,
@@ -959,6 +971,7 @@ def main(argv: list[str] | None = None) -> int:
                 writer_seat=args.writer_seat,
                 question_seat=args.question_seat,
                 **writer_options,
+                adapt=args.adapt,
             )
             stopped = report["lessons"][-1] if report["lessons"] else None
             if args.lesson is not None and stopped and stopped["stopping_check"] == 0:

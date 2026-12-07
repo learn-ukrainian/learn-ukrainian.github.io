@@ -68,6 +68,9 @@
         },
         "style_card_sha256": {
           "$ref": "#/$defs/sha256"
+        },
+        "adapt_sha256": {
+          "$ref": "#/$defs/sha256"
         }
       }
     },
@@ -152,6 +155,68 @@
       "items": {
         "$ref": "#/$defs/gap"
       }
+    },
+    "adapt_lineage": {
+      "description": "A1 adapt mode only. Map each output block's JSON pointer to its disposition and selection IDs.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^/"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "disposition",
+          "sources"
+        ],
+        "properties": {
+          "disposition": {
+            "enum": [
+              "kept",
+              "adapted",
+              "replaced",
+              "new"
+            ]
+          },
+          "fixes": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+            }
+          },
+          "sources": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+            }
+          }
+        },
+        "if": {
+          "properties": {
+            "disposition": {
+              "const": "new"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "sources": {
+              "maxItems": 0
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "sources": {
+              "minItems": 1
+            }
+          }
+        }
+      }
     }
   },
   "allOf": [
@@ -195,6 +260,47 @@
           "gaps": {
             "minItems": 1
           }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "inputs": {
+            "required": [
+              "adapt_sha256"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "lesson": {
+            "properties": {
+              "module": {
+                "pattern": "^a1/"
+              }
+            }
+          }
+        },
+        "if": {
+          "properties": {
+            "status": {
+              "const": "ok"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "adapt_lineage"
+          ]
+        }
+      },
+      "else": {
+        "not": {
+          "required": [
+            "adapt_lineage"
+          ]
         }
       }
     }

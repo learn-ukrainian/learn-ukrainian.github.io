@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A1 cut-map lesson selection",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["selection_schema", "lesson", "prior", "files", "blocks", "fixes"],
+  "properties": {
+    "selection_schema": {"const": 1},
+    "lesson": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["position", "slug", "n"],
+      "properties": {
+        "position": {"type": "integer", "minimum": 1},
+        "slug": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+        "n": {"type": "integer", "minimum": 1}
+      }
+    },
+    "prior": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["letters", "grammar"],
+      "properties": {
+        "letters": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 1}},
+        "grammar": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}}
+      }
+    },
+    "files": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"$ref": "#/$defs/oldPath"},
+      "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+    },
+    "blocks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "path", "target"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "path": {"$ref": "#/$defs/oldPath"},
+          "target": {
+            "type": "object",
+            "additionalProperties": false,
+            "minProperties": 1,
+            "maxProperties": 1,
+            "properties": {
+              "step": {"$ref": "#/$defs/id"},
+              "activity": {"$ref": "#/$defs/id"}
+            }
+          },
+          "lines": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {"type": "integer", "minimum": 1}
+          },
+          "item": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["activity", "n"],
+            "properties": {
+              "activity": {"$ref": "#/$defs/id"},
+              "field": {"enum": ["items", "pairs", "groups", "examples", "letters", "syllables"]},
+              "n": {"type": "integer", "minimum": 1}
+            }
+          }
+        },
+        "oneOf": [
+          {"required": ["lines"], "not": {"required": ["item"]}},
+          {"required": ["item"], "not": {"required": ["lines"]}, "properties": {"path": {"pattern": "/activities\\.yaml$"}}}
+        ]
+      }
+    },
+    "fixes": {
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {"type": "string", "minLength": 1}
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"},
+    "oldPath": {
+      "type": "string",
+      "pattern": "^curriculum/l2-uk-en/a1-v1/[a-z0-9]+(-[a-z0-9]+)*/(module\\.md|activities\\.yaml)$"
+    }
+  }
+}

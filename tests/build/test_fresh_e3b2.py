@@ -169,6 +169,72 @@ def _write(level, slug, n, state_dir, plan_dir, evidence_dir, page_dir, root):
     )
 
 
+def test_adapt_build_writes_pinned_lineage_and_refuses_stale_inputs(tmp_path, monkeypatch):
+    """Defect class: adaptation loses its verified source locators, accepts unbound lineage, or hides source drift."""
+    from scripts.build.fresh.adapt import load_selection, selection_path
+    from scripts.curriculum.learner_state.planned import PlannedState
+    from scripts.review.prompts.eligibility import pin_refusals
+
+    level, slug, plans, evidence, state, pages = _fixture(tmp_path)
+    lesson = yaml.safe_load((plans / f"{slug}.yaml").read_bytes())["lessons"][0]
+    learner = PlannedState(level, 1, 1, (), {}, {}, {}, {}, 0)
+    monkeypatch.setattr(manifest, "planned_state", lambda *a, **kw: learner)
+    old = "curriculum/l2-uk-en/a1-v1/fixture-module/module.md"
+    source = tmp_path / old
+    source.parent.mkdir(parents=True)
+    source.write_bytes(b"Title\nRead the example.\n")
+    selected_file = tmp_path / selection_path(slug, 1)
+    digest = lock.write(selected_file, json.dumps({
+        "selection_schema": 1,
+        "lesson": {"slug": slug, "position": 1, "n": 1},
+        "prior": {"letters": [], "grammar": []},
+        "files": {old: hashlib.sha256(source.read_bytes()).hexdigest()},
+        "blocks": [{"id": "example", "path": old, "target": {"step": "s1"}, "lines": [2, 2]}],
+        "fixes": {"D1": "Begin with a worked example."},
+    }).encode())
+    selection = load_selection(tmp_path, slug, lesson, learner)
+    draft = {
+        "status": "ok",
+        "inputs": {},
+        "steps": [{"id": "s1", "blocks": [{"kind": "tip", "text": "Read the worked example."}]}],
+        "consolidation": {"activities": []}, "activities": [],
+        "adapt_lineage": {"/steps/0/blocks/0": {"disposition": "adapted", "sources": ["example"]}},
+    }
+    with pytest.raises(ValueError, match="adapt_input_hash_mismatch"):
+        selection.provenance(draft)
+    draft["inputs"]["adapt_sha256"] = digest
+    with pytest.raises(ValueError, match="adapt_fix_unclaimed"):
+        selection.provenance(draft)
+    draft["adapt_lineage"]["/steps/0/blocks/0"]["fixes"] = ["D1"]
+    wrong = copy.deepcopy(draft)
+    wrong["adapt_lineage"]["/steps/0/blocks/0"]["sources"] = ["other"]
+    with pytest.raises(ValueError, match="adapt_block_unmapped"):
+        selection.provenance(wrong)
+    path = state / "lesson-1.provenance.yaml"
+    provenance = yaml.safe_load(path.read_bytes())
+    provenance["adapt"] = selection.provenance(draft)
+    lock.write(path, lock.yaml_bytes(provenance))
+    doc, _ = manifest.write_manifest(
+        level, slug, 1, lesson_kind="lesson", state_dir=state, repo_root=tmp_path, plans_dir=plans,
+        evidence_dir=evidence, position=1, site_dir=pages, adapt_sha256=digest,
+    )
+    pin = doc["inputs"]["provenance"]
+    assert pin["sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
+    pinned = yaml.safe_load((tmp_path / pin["path"]).read_bytes())["adapt"]
+    assert pinned["selection"]["sha256"] == digest
+    assert pinned["lineage"] == {
+        "/steps/0/blocks/0": {
+            "disposition": "adapted", "sources": [{"id": "example", "path": old, "lines": [2, 2]}], "fixes": ["D1"],
+        },
+    }
+    assert pin_refusals(doc, tmp_path) == []
+    assert manifest.changed_inputs(doc, tmp_path) == []
+    source.write_bytes(b"Title\nChanged after build.\n")
+    assert manifest.changed_inputs(doc, tmp_path) == [
+        {"input": "adapt.selection", "entry": pinned["selection"], "current_sha256": None},
+    ]
+
+
 def test_manifest_names_every_file_a_reviewer_receives(tmp_path, monkeypatch):
     level, slug, plan_dir, evidence_dir, state_dir, page_dir = _fixture(tmp_path)
     calls = []

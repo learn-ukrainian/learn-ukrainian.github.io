@@ -2,6 +2,7 @@
 
 import hashlib
 import sqlite3
+import wave
 from pathlib import Path
 from unittest.mock import patch
 
@@ -739,9 +740,14 @@ def test_unsupported_id_dropped_from_previous_build(
 
 
 def test_video_with_offline_checked_null_verify_not_checked(
-    synthetic_sources, synthetic_standard, synthetic_word_store, tmp_path
+    synthetic_sources, synthetic_standard, synthetic_word_store, tmp_path, monkeypatch,
 ):
-    """A video with --offline -> checked: null, verify not_checked."""
+    """Offline records retain checked: null, and strict verification checks local audio from bytes."""
+    audio = tmp_path / "site/public/audio/model.wav"
+    audio.parent.mkdir(parents=True)
+    with wave.open(str(audio), "wb") as clip:
+        clip.setparams((1, 2, 8000, 0, "NONE", "not compressed"))
+        clip.writeframes(b"\0\0" * 80)
     req_file = tmp_path / "req.yaml"
     req_file.write_text(
         yaml.safe_dump(
@@ -754,7 +760,14 @@ def test_video_with_offline_checked_null_verify_not_checked(
                         "url": "https://example.com/video",
                         "channel": "corpus-channel",
                         "use": "Video usage description",
-                    }
+                    },
+                    {
+                        "id": "V-002",
+                        "url": "/audio/model.wav",
+                        "channel": "audio-publisher",
+                        "use": "Listen to a model",
+                        "audio_source": {"author": "Speaker", "url": "https://example.com/audio"},
+                    },
                 ],
             }
         ),
@@ -771,8 +784,7 @@ def test_video_with_offline_checked_null_verify_not_checked(
         offline=True,
     )
     assert res["status"] == "ok"
-    vid_rec = res["pack"]["videos"][0]
-    assert vid_rec["checked"] is None
+    assert [record["checked"] for record in res["pack"]["videos"]] == [None, None]
 
     # Verify offline reports not_checked without failing
     v_res = verify.verify_pack(
@@ -784,7 +796,49 @@ def test_video_with_offline_checked_null_verify_not_checked(
         strict=False,
     )
     assert v_res["status"] == "ok"
-    assert "V-001" in v_res["not_checked"]
+    assert set(v_res["not_checked"]) == {"V-001", "V-002"}
+
+    remote = {
+        "http_status": 200, "final_url": "https://example.com/video",
+        "content_type": "text/html", "date": "2026-09-22",
+    }
+    (tmp_path / "schemas").symlink_to(pack.REPO_ROOT / "schemas", target_is_directory=True)
+    monkeypatch.setattr(pack, "REPO_ROOT", tmp_path)
+    with patch.object(src, "check_url", return_value=remote) as check_url:
+        online = pack.build_pack(
+            "a1", "test-mod", req_file, evidence_dir=synthetic_word_store, plans_dir=tmp_path / "plans",
+            sources_instance=src,
+        )
+    check_url.assert_called_once_with("https://example.com/video", timeout=10.0)
+    assert online["status"] == "ok"
+    assert [record["checked"] for record in online["pack"]["videos"]] == [remote, None]
+
+    with patch.object(src, "check_url", return_value=remote) as check_url:
+        checked = verify.verify_pack(
+            "a1", "test-mod", evidence_dir=synthetic_word_store, sources_instance=src, strict=True,
+        )
+    check_url.assert_called_once_with("https://example.com/video", timeout=10.0)
+    assert checked["status"] == "ok", checked["errors"]
+    assert [(row["id"], row["outcome"]) for row in checked["url_checks"]] == [("V-001", "ok"), ("V-002", "ok")]
+    assert checked["url_checks"][1]["content_type"].startswith("audio/")
+
+    audio.write_bytes(b"not an audio file")
+    with patch.object(src, "check_url", return_value=remote):
+        bad = verify.verify_pack(
+            "a1", "test-mod", evidence_dir=synthetic_word_store, sources_instance=src, strict=True,
+        )
+    assert bad["status"] == "failed"
+    assert any("local asset does not have an audio MIME type" in error for error in bad["errors"])
+
+    outside = tmp_path / "outside.wav"
+    audio.rename(outside)
+    audio.symlink_to(outside)
+    with patch.object(src, "check_url", return_value=remote):
+        escaped = verify.verify_pack(
+            "a1", "test-mod", evidence_dir=synthetic_word_store, sources_instance=src, strict=True,
+        )
+    assert escaped["status"] == "failed"
+    assert any("local audio file is outside site/public" in error for error in escaped["errors"])
 
 
 def test_open_unsupported_summary_count_non_zero_under_strict_only(

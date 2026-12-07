@@ -199,6 +199,13 @@ def render_schema(template: dict, level: str | None, level_schemas: dict[str, di
         ]
         activity, activity_types = build_activity_defs(level, level_schemas[level])
     rendered = copy.deepcopy(template)
+    if level not in (None, "a1"):
+        rendered["properties"]["inputs"]["properties"].pop("adapt_sha256")
+        rendered["properties"].pop("adapt_lineage")
+        rendered["allOf"] = [
+            condition for condition in rendered["allOf"]
+            if condition.get("if", {}).get("properties", {}).get("inputs", {}).get("required") != ["adapt_sha256"]
+        ]
     defs = rendered.get("$defs")
     if not isinstance(defs, dict) or defs.get("activity") != _ACTIVITY_MARK or defs.get("activity_types") != _ACTIVITY_TYPES_MARK:
         raise DraftSchemaGenerationError(
