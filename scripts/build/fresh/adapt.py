@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from collections.abc import Set
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -242,7 +243,7 @@ def taught_letters(prior: PlannedState, lesson: dict[str, Any]) -> tuple[set[str
     return initial, known, by_step
 
 
-def untaught_print(text: str, known: set[str]) -> tuple[str, str] | None:
+def untaught_print(text: str, known: Set[str]) -> tuple[str, str] | None:
     for token in tokenize(text):
         for letter in token.lookup.casefold():
             if is_cyrillic(letter) and letter.isalpha() and letter not in known:

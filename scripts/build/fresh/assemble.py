@@ -171,6 +171,7 @@ import hashlib
 import html
 import json
 import re
+from collections.abc import Set
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -179,6 +180,7 @@ from urllib.parse import urlsplit
 import yaml
 from jsonschema import Draft202012Validator
 
+from scripts.audit.bio_lit_cross_reference import transliterate_uk_to_en
 from scripts.audit.check_no_internal_ids import DOCS_DIR, INTERNAL_ID_PATTERNS, scan_text
 from scripts.build.fresh.adapt import INPUT_HASH, UNTAUGHT_LETTER, taught_letters, untaught_print
 from scripts.build.fresh.learner_record_ids import (
@@ -959,6 +961,7 @@ def assemble_expanded_document(
     *,
     repo_root: Path | None = None,
     ear_only_words: frozenset[str] = frozenset(),
+    adapt_letters: Set[str] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Assemble lesson draft into expanded document and provenance structures.
 
@@ -1759,7 +1762,9 @@ def assemble_expanded_document(
             add_unit("slovnyk", None, None, None, f"inc_{wid}", "record_print", lemma, source="record", ref=wid)
 
     # 4. Tab: resursy (Resources) - CITED ids only
-    for cid, section, resource in build_resursy_entries(lesson_entry, pack, repo_root=repo_root):
+    for cid, section, resource in build_resursy_entries(
+        lesson_entry, pack, repo_root=repo_root, adapt_letters=adapt_letters
+    ):
         # Resource metadata is exempt from vocabulary checks; quote prose is not.
         role = "vesum_exempt" if section == "books" else "record_print"
         add_unit("resursy", None, None, None, f"res_{cid}", role, resource["title"], source="record", ref=cid)
@@ -1927,6 +1932,7 @@ def check_5_assembly(
     repo_root: Path | None = None,
     adapt_provenance: dict[str, Any] | None = None,
     ear_only_words: frozenset[str] = frozenset(),
+    adapt_letters: Set[str] | None = None,
 ) -> CheckResult:
     """Check 5: Assemble draft to expanded document, validate schema and accent ban.
 
@@ -1942,7 +1948,8 @@ def check_5_assembly(
         )
     try:
         expanded_doc, provenance_doc = assemble_expanded_document(
-            draft, plan, pack, words_store, level, slug, lesson_n, repo_root=repo_root, ear_only_words=ear_only_words
+            draft, plan, pack, words_store, level, slug, lesson_n,
+            repo_root=repo_root, ear_only_words=ear_only_words, adapt_letters=adapt_letters,
         )
     except AssemblerError as exc:
         return CheckResult(check=5, passed=False, reason=f"{exc.code}: {exc.message}", layer=exc.layer)
@@ -2202,12 +2209,39 @@ def build_slovnyk_tab(
     return [item for _wid, item in build_slovnyk_entries(lesson_plan, words_store, stream)]
 
 
+def _latin_resource_label(title: str) -> str:
+    # School textbook citations append grade, part and printed pages after the work title.
+    # Keep that metadata readable in English and leave punctuation and numbers in place.
+    name, separator, details = title.rpartition("», ")
+    if separator:
+        details = re.sub(r"^(\d+(?:–\d+)?) клас(?=,)", r"grade \1", details)
+        details = details.replace(", ч. ", ", part ").replace(", с. ", ", p. ")
+        title = name + separator + details
+    edits = []
+    for token in tokenize(title):
+        word = strip_accents(token.lookup)
+        if token.kind != "cyrillic" or not re.fullmatch(r"[а-щьюяєіїґ'\-]+", word.lower()):
+            continue
+        parts = []
+        for part in word.split("-"):
+            # An apostrophe does not start a new word for transliteration.
+            latin = transliterate_uk_to_en(part.replace("'", ""))
+            if part.isupper():
+                latin = latin.upper()
+            elif part[0].isupper():
+                latin = latin.capitalize()
+            parts.append(latin)
+        edits.append(Edit(token.start, token.end, "-".join(parts)))
+    return apply_edits(title, edits)
+
+
 def build_resursy_entries(
     lesson_plan: dict[str, Any],
     pack: dict[str, Any],
     *,
     warnings: list[dict[str, str]] | None = None,
     repo_root: Path | None = None,
+    adapt_letters: Set[str] | None = None,
 ) -> list[tuple[str, str, dict[str, Any]]]:
     """Build Resursy entries from cited pack records only, as (record id, section, entry)."""
     entries: list[tuple[str, str, dict[str, Any]]] = []
@@ -2261,7 +2295,10 @@ def build_resursy_entries(
                     {"code": "resource_citation_omitted", "record": cid, "reason": "citable_metadata_missing"}
                 )
             continue
-        entries.append((cid, "books", {**citation, "author": "", "pages": ""}))
+        resource: dict[str, Any] = {**citation, "author": "", "pages": ""}
+        if adapt_letters is not None and untaught_print(resource["title"], adapt_letters):
+            resource["title"] = _latin_resource_label(resource["title"])
+        entries.append((cid, "books", resource))
 
     for vid_id in cited_video_ids:
         vid = videos_by_id.get(vid_id)
@@ -2901,10 +2938,6 @@ def check_9_stress_and_render(
     slovnyk_entries = build_slovnyk_entries(lesson_entry, words_store, stream, ear_only_words=ear_only_words)
     vocab_items = [item for _wid, item in slovnyk_entries]
     resource_warnings: list[dict[str, str]] = []
-    resursy_entries = build_resursy_entries(lesson_entry, pack, warnings=resource_warnings, repo_root=repo_root)
-    external_resources: dict[str, list[dict[str, Any]]] = {}
-    for _rid, section, entry in resursy_entries:
-        external_resources.setdefault(section, []).append(entry)
 
     # Check on-disk lesson lock
     lock_ok, lock_diff = lesson_lock.check_lesson_lock(
@@ -2986,6 +3019,15 @@ def check_9_stress_and_render(
         return CheckResult(check=9, passed=False, reason=f"{code}: {exc}", layer="plan")
     except Exception as exc:
         return CheckResult(check=9, passed=False, reason=f"planned state computation failed: {exc}", layer="plan")
+
+    prior, cumulative, by_step = taught_letters(p_state, lesson_entry) if adapt else (set(), set(), {})
+    resursy_entries = build_resursy_entries(
+        lesson_entry, pack, warnings=resource_warnings, repo_root=repo_root,
+        adapt_letters=cumulative if adapt else None,
+    )
+    external_resources: dict[str, list[dict[str, Any]]] = {}
+    for _rid, section, entry in resursy_entries:
+        external_resources.setdefault(section, []).append(entry)
 
     try:
         band = compute_lesson_immersion_band(
@@ -3237,7 +3279,6 @@ def check_9_stress_and_render(
         return CheckResult(check=9, passed=False, reason=f"{exc.code}: {exc.message}", layer=exc.layer)
 
     if adapt:
-        prior, cumulative, by_step = taught_letters(p_state, lesson_entry)
         spans = source_prov.get("spans", []) if source_prov is not None else []
         for idx, piece in rendered_by_unit.items():
             unit = stressed_doc["units"][idx]

@@ -1754,6 +1754,7 @@ def run_lesson(
     assembled = check_5_assembly(
         draft, plan, pack, words, level, slug, n, output_dir=state_dir, repo_root=repo_root,
         adapt_provenance=adapt_provenance, ear_only_words=ear_only_words,
+        adapt_letters=adapt_selection.letters if adapt_selection is not None else None,
     )
     if not assembled.passed:
         return finish(

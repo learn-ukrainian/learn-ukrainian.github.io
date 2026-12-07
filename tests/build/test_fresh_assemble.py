@@ -1385,9 +1385,10 @@ def test_adapt_print_gate_checks_final_page_and_allows_audio_only_model(tmp_path
     omitted = adapt_ear_only_words(draft, lesson, pack, words, frozenset({"а"}))
     assert omitted == frozenset({"W-1"})
 
-    def render(draft, plan, pack, ear_only_words=omitted):
+    def render(draft, plan, pack, ear_only_words=omitted, *, adapt_letters=None):
         expanded, provenance = assemble_expanded_document(
             draft, plan, pack, words, "a1", "sample-slug", 1, repo_root=tmp_path, ear_only_words=ear_only_words,
+            adapt_letters=adapt_letters,
         )
         return check_9_stress_and_render(
             expanded, draft, plan, pack, words, {"tokens": []}, "a1", "sample-slug", 1,
@@ -1477,6 +1478,40 @@ def test_adapt_print_gate_checks_final_page_and_allows_audio_only_model(tmp_path
         "speaker": (False, "adapt_untaught_print_letter", "s1", "А"),
     }
     assert 'title="Dialogue"' in dialogue_result.artifacts["mdx"]
+
+    book = make_text_record(1, "мама")
+    file = book["source"]["file"]
+    linked_book = make_text_record(2, "мама")
+    linked_book["source"]["file"] = "linked-book"
+    seed_publication_registry(tmp_path, {
+        file: {
+            "file": file, "kind": "textbook", "author": "Згорани-Єнакієве", "title": "Єнакієве",
+            "grade": 1, "part": 2, "year": 2025, "title_provenance": {"chunk_id": 1}, "printed_page_offset": 0,
+        },
+        "linked-book": {
+            "file": "linked-book", "kind": "textbook",
+            "resource_credit": {"author": "А", "title": "Короп’є", "url": "https://example.test/book"},
+        },
+    })
+    citation_pack = make_pack(texts=[book, linked_book], videos=[video])
+    citation_plan = deepcopy(plan)
+    citation_lesson = citation_plan["lessons"][0]
+    citation_lesson["steps"][0]["evidence"] = ["T-1", "T-2"]
+    original = assemble.build_resursy_entries(citation_lesson, citation_pack, repo_root=tmp_path)
+    assert [entry["title"] for _, kind, entry in original if kind == "books"] == [
+        "Згорани-Єнакієве, «Єнакієве», 1 клас, ч. 2, 2025, с. 10", "А, «Короп’є»",
+    ]
+    result = render(draft, citation_plan, citation_pack, adapt_letters=frozenset({"а"}))
+    assert result.passed, result.to_dict()
+    mdx = result.artifacts["mdx"]
+    expected_title = "Zghorany-Yenakiieve, «Yenakiieve», grade 1, part 2, 2025, p. 10"
+    assert f"**{expected_title}**" in mdx
+    assert "[A, «Koropie»](https://example.test/book)" in mdx
+    resource_units = [
+        unit["text"] for unit in result.artifacts["stressed_doc"]["units"] if unit["tab"] == "resursy"
+    ]
+    assert resource_units[:2] == [expected_title, "A, «Koropie»"]
+    assert assemble.build_resursy_entries(citation_lesson, citation_pack, repo_root=tmp_path) == original
 
 
 def test_output_page_path_and_navigation(tmp_path, monkeypatch):
