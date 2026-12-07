@@ -217,9 +217,10 @@ the runbook's position-8-first experiment with this one-lesson trial.
 place for A1 adapt mode: the requirements opening paragraph and R-26 in
 [`fresh-build-requirements.md`](fresh-build-requirements.md) (which also revises
 R-10, R-11 and R-12 and replaces the clean-start paragraph, so the line above about
-R-10/R-11 staying verbatim no longer holds); the four plan-schema sentences in §5 of
-[`fresh-build-plan-schema.md`](fresh-build-plan-schema.md), which also qualifies §7
-decision 4 for A1 lesson material (§7 itself is the accepted record and keeps its
+R-10/R-11 staying verbatim no longer holds); the plan-schema rows in §5 of
+[`fresh-build-plan-schema.md`](fresh-build-plan-schema.md), where the first three are
+revised in place and a new A1 adapt-mode paragraph qualifies §7 decision 4 (the last
+three rows) for A1 lesson material (§7 itself is the accepted record and keeps its
 text); the writer contract's "exactly four things" sentence and its rendered-prompt
 check in [`fresh-build-writer-contract.md`](fresh-build-writer-contract.md). Old
 plans stay out of every input; citation re-verification stays required. The

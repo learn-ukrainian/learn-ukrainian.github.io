@@ -5,28 +5,18 @@
       "position": 1,
       "slug": "introduction-to-ukrainian",
       "phase": "A1.1",
-      "title_uk": "Українська мова",
+      "title_uk": null,
       "title_en": "Introduction to Ukrainian",
       "job": "Orient yourself in English: language identity, brief history, where spoken, alphabet overview, study method and outcomes",
       "overview_en": null,
       "skills": [],
       "is_checkpoint": false,
       "est_lessons": 2,
-      "lessons": 2,
+      "lessons": null,
       "built_lessons": [],
-      "lesson_numbers": [
-        1,
-        2
-      ],
-      "lesson_titles": [
-        "Ukrainian language, alphabet and study goals",
-        "My study plan"
-      ],
-      "scope": {
-        "letters": 0,
-        "grammar_points": 0,
-        "core_lemmas": 0
-      },
+      "lesson_numbers": [],
+      "lesson_titles": [],
+      "scope": null,
       "state": "planned",
       "previous_edition_href": null
     },
@@ -34,7 +24,7 @@
       "position": 2,
       "slug": "sounds-letters-and-hello",
       "phase": "A1.1",
-      "title_uk": "Ukrainian sounds and first greetings",
+      "title_uk": null,
       "title_en": "Sounds, letters and hello",
       "job": "Greet and take a first spoken turn; connect useful words with letters and supported writing",
       "overview_en": null,
@@ -45,29 +35,11 @@
       ],
       "is_checkpoint": false,
       "est_lessons": 5,
-      "lessons": 6,
+      "lessons": null,
       "built_lessons": [],
-      "lesson_numbers": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ],
-      "lesson_titles": [
-        "First greeting by ear",
-        "Vowels, time words and first replies",
-        "Read a greeting and respond to a peer",
-        "Courtesy, stress and speech melody",
-        "Greet and take leave by time of day",
-        "Rehearse a first encounter"
-      ],
-      "scope": {
-        "letters": 12,
-        "grammar_points": 3,
-        "core_lemmas": 19
-      },
+      "lesson_numbers": [],
+      "lesson_titles": [],
+      "scope": null,
       "state": "planned",
       "previous_edition_href": "/a1-v1/sounds-letters-and-hello/"
     },
@@ -75,7 +47,7 @@
       "position": 3,
       "slug": "who-am-i",
       "phase": "A1.1",
-      "title_uk": "Мене звати...",
+      "title_uk": null,
       "title_en": "Who am I?",
       "job": "Introduce yourself and ask identity; common professions and two fixed origin replies (§13)",
       "overview_en": null,
@@ -86,27 +58,11 @@
       ],
       "is_checkpoint": false,
       "est_lessons": 4,
-      "lessons": 5,
+      "lessons": null,
       "built_lessons": [],
-      "lesson_numbers": [
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "lesson_titles": [
-        "Name badges and occupations",
-        "Asking names and hearing soft consonants",
-        "Saying where you are from and what you do",
-        "Voicing contrasts and a course card",
-        "Мене звати..."
-      ],
-      "scope": {
-        "letters": 9,
-        "grammar_points": 4,
-        "core_lemmas": 11
-      },
+      "lesson_numbers": [],
+      "lesson_titles": [],
+      "scope": null,
       "state": "planned",
       "previous_edition_href": "/a1-v1/who-am-i/"
     },
@@ -114,7 +70,7 @@
       "position": 4,
       "slug": "my-family",
       "phase": "A1.1",
-      "title_uk": "родина",
+      "title_uk": null,
       "title_en": "My family",
       "job": "Introduce people in a chosen family photo or equivalent using supported possessive phrases",
       "overview_en": null,
@@ -125,27 +81,11 @@
       ],
       "is_checkpoint": false,
       "est_lessons": 4,
-      "lessons": 5,
+      "lessons": null,
       "built_lessons": [],
-      "lesson_numbers": [
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "lesson_titles": [
-        "Naming people in a photo",
-        "сім’я",
-        "Family and pet labels with the b/p sound pair",
-        "Saying who is in my circle",
-        "Captions for my chosen circle"
-      ],
-      "scope": {
-        "letters": 5,
-        "grammar_points": 3,
-        "core_lemmas": 24
-      },
+      "lesson_numbers": [],
+      "lesson_titles": [],
+      "scope": null,
       "state": "planned",
       "previous_edition_href": "/a1-v1/my-family/"
     },
@@ -153,7 +93,7 @@
       "position": 5,
       "slug": "reading-ukrainian",
       "phase": "A1.1",
-      "title_uk": "Алфавіт",
+      "title_uk": null,
       "title_en": "Reading Ukrainian",
       "job": "Complete the alphabet through useful labels and short exchanges; decode unfamiliar combinations of taught letters",
       "overview_en": null,
@@ -165,29 +105,11 @@
       ],
       "is_checkpoint": false,
       "est_lessons": 5,
-      "lessons": 6,
+      "lessons": null,
       "built_lessons": [],
-      "lesson_numbers": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ],
-      "lesson_titles": [
-        "Voice pairs in display labels",
-        "One or two hushing sounds",
-        "Joined sounds in object labels",
-        "Alphabet order and capital letters",
-        "Handwritten letters and writing names",
-        "Reading and labelling a display"
-      ],
-      "scope": {
-        "letters": 7,
-        "grammar_points": 4,
-        "core_lemmas": 20
-      },
+      "lesson_numbers": [],
+      "lesson_titles": [],
+      "scope": null,
       "state": "planned",
       "previous_edition_href": "/a1-v1/reading-ukrainian/"
     },
@@ -195,7 +117,7 @@
       "position": 6,
       "slug": "first-conversations",
       "phase": "A1.1",
-      "title_uk": "Дуже приємно!",
+      "title_uk": null,
       "title_en": "First conversations",
       "job": "Sustain a scaffolded 4-6-turn conversation with greetings, Добраніч, personal data, family and belongings; practise stressed/unstressed [е], [и] and recognise the pitch movement of a recorded formal question",
       "overview_en": null,
@@ -207,25 +129,11 @@
       ],
       "is_checkpoint": false,
       "est_lessons": 3,
-      "lessons": 4,
+      "lessons": null,
       "built_lessons": [],
-      "lesson_numbers": [
-        1,
-        2,
-        3,
-        4
-      ],
-      "lesson_titles": [
-        "A formal first meeting, vowel stress and question intonation",
-        "Adapting a conversation for a peer",
-        "Choosing a close and writing a short message",
-        "A first meeting and follow-up"
-      ],
-      "scope": {
-        "letters": 0,
-        "grammar_points": 1,
-        "core_lemmas": 8
-      },
+      "lesson_numbers": [],
+      "lesson_titles": [],
+      "scope": null,
       "state": "planned",
       "previous_edition_href": null
     },
@@ -233,7 +141,7 @@
       "position": 7,
       "slug": "checkpoint-first-contact",
       "phase": "A1.1",
-      "title_uk": "First contact checkpoint",
+      "title_uk": null,
       "title_en": "Checkpoint: first contact",
       "job": "Complete an integrated first-contact task with previously introduced language",
       "overview_en": null,
@@ -245,19 +153,11 @@
       ],
       "is_checkpoint": true,
       "est_lessons": 2,
-      "lessons": 1,
+      "lessons": null,
       "built_lessons": [],
-      "lesson_numbers": [
-        1
-      ],
-      "lesson_titles": [
-        "Meet someone and follow up"
-      ],
-      "scope": {
-        "letters": 0,
-        "grammar_points": 0,
-        "core_lemmas": 0
-      },
+      "lesson_numbers": [],
+      "lesson_titles": [],
+      "scope": null,
       "state": "planned",
       "previous_edition_href": "/a1-v1/checkpoint-first-contact/"
     },
@@ -265,7 +165,7 @@
       "position": 8,
       "slug": "things-have-gender",
       "phase": "A1.2",
-      "title_uk": "Рід іменників",
+      "title_uk": null,
       "title_en": "Things have gender",
       "job": "Identify familiar belongings using noun gender and the complete singular possessive set, including наш, ваш, їхній",
       "overview_en": null,
@@ -276,27 +176,11 @@
       ],
       "is_checkpoint": false,
       "est_lessons": 3,
-      "lessons": 5,
+      "lessons": null,
       "built_lessons": [],
-      "lesson_numbers": [
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "lesson_titles": [
-        "Find the gender of familiar nouns",
-        "Say which things are mine or yours",
-        "Say which things belong to a group",
-        "Say which things are hers",
-        "Return things to their owners"
-      ],
-      "scope": {
-        "letters": 0,
-        "grammar_points": 3,
-        "core_lemmas": 26
-      },
+      "lesson_numbers": [],
+      "lesson_titles": [],
+      "scope": null,
       "state": "planned",
       "previous_edition_href": "/a1-v1/things-have-gender/"
     },

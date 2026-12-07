@@ -12,7 +12,7 @@
 it was expensive and it misled — upgraded Module 1 shipped with a plan that said "first 7 letters"
 while the content taught 33. "Curriculum upgrade" now means an **upgraded build engine**. For
 A2–B2 it creates modules fresh from new plans. For A1 it adapts the old A1 course: the old module
-blocks the A1 cut map names for a lesson are labelled writer input, and the engine's checks and
+blocks selected for a lesson by the reviewed A1 cut map are labelled writer input, and the engine's checks and
 reviews run unchanged (owner decision 2026-12-07, A1-PHASED-1207; [A1 adapt mode](#build-engine)).
 The largest visible change is the layout: a module is a sequence of lessons.
 
@@ -70,15 +70,21 @@ Each requirement has an id so plans, prompts, gates and reviews can cite it.
 2026-11-30 clean start (DEC-397F-A1CLEAN, `dec-020`) and drops its blind comparison: the owner
 chose the old course as the base. A1 is the old A1 course (`curriculum/l2-uk-en/a1-v1/`) cut
 into one-job lessons and fixed, as [`a1-cut-plan.md`](a1-cut-plan.md) sets out. Its cut map
-(§5) gives each lesson's job, the old module blocks it takes and the fixes it applies; it stands
-in for the module plan's `lessons[]`. For A1 the per-module Contract 1 plan review and plan
+(§5) gives each lesson's job and stands in for the module plan's `lessons[]`. Before any lesson
+of a phase is drafted, that phase's cut-map review fixes, for each lesson, the **block selection**
+(the old module files, line ranges and activity items it takes) and the **fix list** (that
+lesson's defects and their fixes), recorded in the repository as the authoritative writer input.
+The cut plan's appendices and the module 1 pilot map are its starting evidence; the engine design
+defines the record's format. For A1 the per-module Contract 1 plan review and plan
 promotion cycle is replaced by one review of the cut map per phase (cut plan §3, §4); the lesson
 reviews stay: Contract 2, the teacher review against Ukrainian Lessons (check 7) and the
 fresh-learner test (check 8). Adapted lessons take the canonical `/a1/<old-slug>/<n>/` routes, and
 the cut-phase plan entries replace the fresh A1 plan inputs for those slugs (D4); `/a1-v1/` stays
-published. Publishing a phase still needs the owner's preview review and a current Pages GO.
-For each lesson the writer receives, as labelled input, only the old
-blocks the cut map names, and adapts and fixes them; it may not reach other old text. The engine
+published. Publishing a phase needs, for every lesson in it, a recorded Contract 2 approval and
+separate check 7 and check 8 receipts (the cut plan's review path, §4), then the owner's preview
+review and a current Pages GO.
+For each lesson the writer receives, as labelled input, only its reviewed
+block selection and fix list, and adapts and fixes those blocks; it may not reach other old text. The engine
 records lineage per block (kept, adapted, replaced, new) and the input hash in the lesson
 manifest. Old plans stay out of the inputs. Adapt mode changes inputs, never gates: VESUM and
 Sources verification, per-form stress, Russianism checks, the immersion bands (A1 keeps its
@@ -98,7 +104,7 @@ reference only. The A1-v1 edition stays published under R-05.
 
 - **R-12 No hand edits.** `module.md` and its siblings are produced by the engine. A defect is fixed
   in the plan, prompt, gate or code that caused it. In A1 adapt mode a defect in an old block is
-  fixed in the engine's adapt step, as the cut map names it; never by hand in the output or in
+  fixed in the engine's adapt step, through the lesson's fix list; never by hand in the output or in
   `a1-v1/`.
 - **R-13 Fast tools.** The sources MCP must support heavy batch use: many words per call, compact
   responses, one "word card" call for morphology + stress + level + meaning (#8398). VESUM alone is
@@ -189,7 +195,7 @@ reference only. The A1-v1 edition stays published under R-05.
   plan as a short rationale per lesson.
 - **R-26 The writer does not search.** A lesson writer receives that lesson's plan entry, that
   lesson's evidence, and the learner state "completed lessons 1..n−1"; in A1 adapt mode also the
-  labelled old blocks the cut map names for that lesson, with its fixes. The MCP is used after the
+  lesson's reviewed block selection and fix list. The MCP is used after the
   draft, for verification.
 - **R-27 Lesson shape follows the textbooks.** Theory in small steps, each followed by practice,
   then a larger practice block — the exercise density of the school textbooks in the corpus.

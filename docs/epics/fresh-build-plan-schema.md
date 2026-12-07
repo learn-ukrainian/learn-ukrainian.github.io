@@ -637,8 +637,9 @@ A1, the labelled old blocks below.
 
 **A1 adapt mode (owner decision 2026-12-07, A1-PHASED-1207; requirements "A1 adapt mode").** An A1
 lesson's writer also receives, as one labelled input, the old A1 module blocks
-(`curriculum/l2-uk-en/a1-v1/`) that the cut map in [`a1-cut-plan.md`](a1-cut-plan.md) §5 names for
-that lesson, with that lesson's fixes; the cut-map entry gives the lesson's job and scope. Nothing
+(`curriculum/l2-uk-en/a1-v1/`) of that lesson's block selection, with its fix list, both fixed by
+the phase's review of the cut map in [`a1-cut-plan.md`](a1-cut-plan.md) §5; the cut-map entry
+gives the lesson's job and scope. Nothing
 else from the earlier edition is an input. This qualifies §7 decision 4 ("Start clean") for A1
 lesson material only: no v1 plan is converted, v1 plans stay on disk as the record of `/a1-v1/` and
 the engine never reads them; adapting named lesson blocks is not converting a plan. Citations taken
@@ -647,7 +648,9 @@ the cut map, the lineage per block and the input hash is the adapt-mode design
 (`docs/epics/fresh-build-a1-adapt-mode.md`, landing with the engine change).
 
 The recap writer additionally receives the **built** lessons `1..N−1` of the same module — this is
-the only place built content is an input, and only within the module being built.
+the only place built lessons of this edition are an input, and only within the module being
+built. (The A1 labelled old blocks above are source input from the earlier edition, not built
+lessons.)
 
 ## 6. Gates implied (all deterministic unless stated)
 
