@@ -66,8 +66,8 @@ Units and spans (r3 invariant):
   `span_key_not_on_page`.
 - A string `answer` on quiz / multiple-choice / select / translate / odd-one-out that names
   one of the item's choices (check 4) is a key like the integer `correct`: it is no provenance
-  unit, and the payload key is rewritten to the rendered text of the option it names (options
-  are never stressed — resolver SKIPPED_ROLES — while an answer unit would be). A translate
+  unit, and the payload key is rewritten to the rendered text of the option it names. The
+  resolver skips options. Vocabulary choices carry the stress from their bound word records. A translate
   item without options keeps its answer text as a unit; the page offers it as the single
   correct option, where the unit is located.
 - Slovnyk entries print the record's own lemma stress (never the resolver's selection), and
@@ -191,7 +191,7 @@ from scripts.build.fresh.learner_record_ids import (
 )
 from scripts.build.fresh.listening import is_adapt_audio
 from scripts.build.fresh.path_guard import checked_existing_path
-from scripts.build.fresh.record_choices import ChoiceError, materialize_activities
+from scripts.build.fresh.record_choices import ChoiceError, ResolvedChoice, materialize_activities
 from scripts.curriculum import pedagogy_config as config
 from scripts.curriculum.evidence import lesson_lock, lock, publication
 from scripts.curriculum.evidence.pack import is_local_audio_url
@@ -495,11 +495,19 @@ def body_english_support_allowed(level: str, module_num: int = 1) -> bool:
     return config.compute_immersion_band(level, module_num)["key"].startswith("a1-")
 
 
+def stressed_headword(record: dict[str, Any]) -> str:
+    lemma = str(printed(record) or "")
+    form = next((f for f in record.get("forms", []) if isinstance(f, dict) and f.get("form") == lemma), None)
+    if form is not None and form.get("stress_source") != "pending" and form.get("stressed"):
+        return str(form["stressed"])
+    return lemma
+
+
 def gloss_replacer(words_store: dict[str, Any], *, include_english: bool = True) -> Any:
     """Return the renderer's `{{gloss:W-n}}` -> "lemma (gloss)" substitution for one word store.
 
     The returned callable takes a `_GLOSS_INLINE_RE` match (group 1 is the W- id) and prints the
-    record's lemma with its sense gloss; the whole marker is consumed.
+    record's stressed lemma with its sense gloss.
     """
     words_by_id = {w["id"]: w for w in words_store.get("words", []) if isinstance(w, dict) and "id" in w}
 
@@ -507,7 +515,7 @@ def gloss_replacer(words_store: dict[str, Any], *, include_english: bool = True)
         wid = match.group(1)
         w_rec = words_by_id.get(wid)
         if w_rec:
-            lem = printed(w_rec) or ""
+            lem = stressed_headword(w_rec)
             gl = w_rec.get("gloss_en") or ""
             return f"{lem} ({gl})" if gl and include_english else lem
         return wid
@@ -2084,6 +2092,24 @@ def apply_stress(expanded_doc: dict[str, Any], stream: Any) -> dict[str, Any]:
     }
 
 
+def apply_choice_stress(stressed_doc: dict[str, Any], choices: dict[tuple[str, int], ResolvedChoice]) -> None:
+    """Mark the option units in place from their bound records before rendering."""
+    option_prints = {
+        (activity, item, f"opt_{index}"): option.stressed_text
+        for (activity, item), choice in choices.items()
+        for index, option in enumerate(choice.options)
+        if option.stressed_text
+    }
+    for unit in stressed_doc["units"]:
+        if unit.get("tab") != "vpravy" or unit.get("role") != "item_option":
+            continue
+        location = (unit.get("activity"), unit.get("item"), unit.get("block"))
+        if option_text := option_prints.get(location):
+            if strip_accents(option_text) != unit["text"]:
+                raise AssemblerError("stress_surface_mismatch", "stress must preserve the option's characters", "engine")
+            unit["text"] = option_text
+
+
 def write_stressed_document(stressed_doc: dict[str, Any], output_dir: Path, lesson_n: int) -> Path:
     """Write stressed document with lock sidecar."""
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -2154,20 +2180,6 @@ def build_slovnyk_entries(
         w_rec = words_by_id[wid]
         lemma = str(printed(w_rec) or "")
 
-        # Lemma stress comes from the record's lemma form, never first learner form
-        stressed_lemma = lemma
-        lemma_form = None
-        for f in w_rec.get("forms", []):
-            if isinstance(f, dict) and f.get("form") == lemma:
-                lemma_form = f
-                break
-
-        if lemma_form is not None:
-            if lemma_form.get("stress_source") == "pending":
-                stressed_lemma = lemma
-            elif lemma_form.get("stressed"):
-                stressed_lemma = str(lemma_form["stressed"])
-
         gloss = selected_senses.get(wid) or str(w_rec.get("gloss_en") or "")
         try:
             atlas_href = (
@@ -2190,7 +2202,7 @@ def build_slovnyk_entries(
                     taught_forms.append(str(f_entry["stressed"]))
 
         item_entry: dict[str, Any] = {
-            "lemma": stressed_lemma,
+            "lemma": stressed_headword(w_rec),
             "translation": gloss,
             "pos": vocabulary_pos(w_rec),
             "atlas_href": atlas_href,
@@ -2777,7 +2789,9 @@ def apply_stress_to_activities(
 
     Returns the stressed activity payloads (the engine's input to the component renderer)
     and the renderer's unit->output mapping: the rendered piece of every expanded unit it
-    consumed, keyed by unit index. `activity_types` maps activity id to its plan type; on a
+    consumed, keyed by unit index. Intentionally unmarked fields also update their units
+    in the stressed document so provenance can verify the exact learner-facing text.
+    `activity_types` maps activity id to its plan type; on a
     string-key choice type (STRING_KEY_ANSWER_TYPES) the `answer` key is rewritten to the
     rendered text of the option it names instead of being stressed on its own.
     """
@@ -2799,11 +2813,11 @@ def apply_stress_to_activities(
             return strip_accents(piece) if record_print else piece
         pieces = []
         for i in indices:
-            piece = render_unit_piece(stressed_units[i]["text"], replace_gloss_fn)
+            unit = stressed_units[i]
+            piece = render_unit_piece(unit["text"], replace_gloss_fn)
             if record_print:
-                # The page prints the record's own text (the pack carries no stress), like the
-                # Slovnyk lemma and the Resursy title; see the module docstring.
                 piece = strip_accents(piece)
+                unit["text"] = piece
             rendered_by_unit[i] = piece
             pieces.append(piece)
         return "".join(pieces)
@@ -2891,8 +2905,7 @@ def apply_stress_to_activities(
                     item[opt_key] = format_options(act_id, item_idx, item[opt_key])
             if isinstance(key_answer, str):
                 # The key names a draft option; on the page it must equal that option's rendered
-                # text (options are never stressed, see resolver SKIPPED_ROLES), or the component
-                # flags no option correct.
+                # text, or the component flags no option correct.
                 choices_key = "words" if act_type == "odd-one-out" else "options"
                 draft_choices = draft_item.get(choices_key)
                 rendered_choices = item.get(choices_key)
@@ -3133,10 +3146,6 @@ def check_9_stress_and_render(
             if field_name in reading:
                 reading[field_name] = mdx_safe_text(reading[field_name])
 
-    urok_md, unit_map = _render_urok_markdown(
-        draft, stressed_doc, pack, words_store, include_english=include_english, repo_root=repo_root, adapt=adapt
-    )
-
     plan_acts_by_id = {
         act["id"]: act for act in (lesson_entry.get("activities") or []) if isinstance(act, dict) and "id" in act
     }
@@ -3156,6 +3165,13 @@ def check_9_stress_and_render(
         choices, resolved_choices = materialize_activities(draft, lesson_entry, pack, words_store, repo_root=repo_root)
     except ChoiceError as error:
         return CheckResult(check=9, passed=False, reason=str(error), layer="writer")
+    try:
+        apply_choice_stress(stressed_doc, resolved_choices)
+    except AssemblerError as exc:
+        return CheckResult(check=9, passed=False, reason=str(exc), layer=exc.layer, code=exc.code)
+    urok_md, unit_map = _render_urok_markdown(
+        draft, stressed_doc, pack, words_store, include_english=include_english, repo_root=repo_root, adapt=adapt
+    )
     stressed_activities, activity_pieces = apply_stress_to_activities(
         choices,
         stressed_doc,

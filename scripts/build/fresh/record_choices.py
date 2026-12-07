@@ -144,6 +144,7 @@ class ChoiceOption:
     ref: str
     record_kind: str
     media: dict | None = None
+    stressed_text: str | None = None
 
 
 @dataclass(frozen=True)
@@ -282,14 +283,15 @@ class ChoiceRecords:
             options = []
             for ref in refs:
                 word = self.word(ref)
+                stressed = None
                 if is_formula(word):
                     text = word.get("text")
                     parts = word.get("parts")
                     if not isinstance(text, str) or not text or not isinstance(parts, list) or not parts:
                         raise ChoiceError("choice_word_form_unavailable")
                 else:
-                    text, _ = _word_form(word, tags)
-                options.append(ChoiceOption(text, ref, "word"))
+                    text, stressed = _word_form(word, tags)
+                options.append(ChoiceOption(text, ref, "word", stressed_text=stressed))
             key = _unique_index(refs, target)
         elif source == "glosses":
             self.word(target)
