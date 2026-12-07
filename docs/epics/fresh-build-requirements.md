@@ -8,11 +8,13 @@
 
 ## 1. What changes and what does not
 
-**Changes.** `--upgrade` (preserve and expand an old module) is abandoned for A1–B2: it was
-expensive and it misled — upgraded Module 1 shipped with a plan that said "first 7 letters" while
-the content taught 33. "Curriculum upgrade" now means an **upgraded build engine** that creates
-modules fresh from new plans. The largest visible change is the layout: a module is a sequence of
-lessons.
+**Changes.** The `--upgrade` command (preserve and expand an old module) is abandoned for A1–B2:
+it was expensive and it misled — upgraded Module 1 shipped with a plan that said "first 7 letters"
+while the content taught 33. "Curriculum upgrade" now means an **upgraded build engine**. For
+A2–B2 it creates modules fresh from new plans. For A1 it adapts the old A1 course: the old module
+blocks selected for a lesson by the reviewed A1 cut map are labelled writer input, and the engine's checks and
+reviews run unchanged (owner decision 2026-12-07, A1-PHASED-1207; [A1 adapt mode](#build-engine)).
+The largest visible change is the layout: a module is a sequence of lessons.
 
 **Does not change.** The methodology: decolonized pedagogy, Ukrainian State Standard 2024,
 textbook and corpus grounding, VESUM and stress verification, student-aware immersion derived from
@@ -28,7 +30,8 @@ Each requirement has an id so plans, prompts, gates and reviews can cite it.
 - **R-01 Lessons.** A module is split into lessons sized by their job and content. About 45
   minutes of total learner work, including the workbook, is guidance, not a gate.
 - **R-02 No lesson cap.** A module has as many lessons as its content needs. Nobody pads a module
-  to reach a count or squeezes one to stay under a count.
+  to reach a count or squeezes one to stay under a count. A1's total of 130 lessons is an upper
+  bound from the cut map, not a target ("A1 lesson count" under §2 Build engine).
 - **R-03 Recap close.** A module closes with a learner recap of *that* module: normally its last
   lesson; for a short module, a recap section closing its last lesson, if the plan review agrees
   (so a short module is not dragged out). It is not a
@@ -56,21 +59,53 @@ Each requirement has an id so plans, prompts, gates and reviews can cite it.
 
 ### Build engine
 
-- **R-10 Create, never upgrade.** The engine builds from the plan, the evidence pack and the MCP.
+- **R-10 Build in the engine, never by `--upgrade`.** For A2–B2 the engine builds from the plan,
+  the evidence pack and the MCP. For A1 it adapts the old A1 course in adapt mode (below), with the
+  same evidence pack, word store and MCP.
 - **R-11 No context poisoning.** Old builds and old plans are never given to the writer or to the
-  engine. The arc author may mine old plans for textbook citations only, and re-verifies each one
-  through the MCP before using it.
+  engine, except the A1 adapt-mode input below. The arc author may mine old plans for textbook
+  citations only, and re-verifies each one through the MCP before using it.
 
-**A1 starts clean (2026-11-30, operator decision DEC-397F-A1CLEAN).** The writer
-uses the new plan, the locked evidence pack, the word store, Oho! A1 meanings,
-dictionaries and approved sources. The A1-v1 lesson text and activities are
-reserved for the blind benchmark and stay out of writer and repair inputs.
-The current A1-v1 edition stays published under R-05. Before adopting the fresh
-engine for A1, the single-lesson pilot must outperform the current A1-v1 lesson
-in a blind comparison and pass all existing gates.
+**A1 adapt mode (owner decision 2026-12-07, A1-PHASED-1207; `dec-021`).** This replaces the
+2026-11-30 clean start (DEC-397F-A1CLEAN, `dec-020`) and drops its blind comparison: the owner
+chose the old course as the base. A1 is the old A1 course (`curriculum/l2-uk-en/a1-v1/`) cut
+into one-job lessons and fixed, as [`a1-cut-plan.md`](a1-cut-plan.md) sets out. Its cut map
+(§5) gives each lesson's job and stands in for the module plan's `lessons[]`. Before any lesson
+of a phase is drafted, that phase's cut-map review fixes, for each lesson, the **block selection**
+(the old module files, line ranges and activity items it takes) and the **fix list** (that
+lesson's defects and their fixes), recorded in the repository as the authoritative writer input.
+The cut plan's appendices and the module 1 pilot map are its starting evidence; the engine design
+defines the record's format. For A1 the per-module Contract 1 plan review and plan
+promotion cycle is replaced by one review of the cut map per phase (cut plan §3, §4); the lesson
+reviews stay: Contract 2, the teacher review against Ukrainian Lessons (check 7) and the
+fresh-learner test (check 8). Adapted lessons take the canonical `/a1/<old-slug>/<n>/` routes, and
+the cut-phase plan entries replace the fresh A1 plan inputs for those slugs (D4); `/a1-v1/` stays
+published. Publishing a phase needs, for every lesson in it, a recorded Contract 2 approval and
+separate check 7 and check 8 receipts (the cut plan's review path, §4), then the owner's preview
+review and a current Pages GO.
+For each lesson the writer receives, as labelled input, only its reviewed
+block selection and fix list, and adapts and fixes those blocks; it may not reach other old text. The engine
+records lineage per block (kept, adapted, replaced, new) and the input hash in the lesson
+manifest. Old plans stay out of the inputs. Adapt mode changes inputs, never gates: VESUM and
+Sources verification, per-form stress, Russianism checks, the immersion bands (A1 keeps its
+designed English support), decodable print across the whole page, answer keys, cross-family
+review and R-12 all apply. The adapt-mode engine design lands with the engine change
+(`docs/epics/fresh-build-a1-adapt-mode.md`, a separate PR). The work goes phase by phase,
+starting with A1.1; the owner reviews phase 1 before phase 2. The fresh-build A1 plans
+(`introduction-to-ukrainian` v26/v27, the module 2 wave) are retired for A1 and kept as
+reference only. The A1-v1 edition stays published under R-05.
+
+- **A1 audio (D5).** Every A1 lesson opens on audible Ukrainian. Models use credited Ukrainian
+  Lessons (Anna Ohoiko) clips where one matches. Where none matches, any other audio source
+  (human recordings or TTS) is an owner decision before those lessons build.
+- **A1 lesson count (D6).** The cut map's 130 lessons are an upper bound: two lessons are
+  combined in review where their jobs prove small. New material in a lesson is practice
+  (listening, speaking, writing), never more prose.
 
 - **R-12 No hand edits.** `module.md` and its siblings are produced by the engine. A defect is fixed
-  in the plan, prompt, gate or code that caused it.
+  in the plan, prompt, gate or code that caused it. In A1 adapt mode a defect in an old block is
+  fixed in the engine's adapt step, through the lesson's fix list; never by hand in the output or in
+  `a1-v1/`.
 - **R-13 Fast tools.** The sources MCP must support heavy batch use: many words per call, compact
   responses, one "word card" call for morphology + stress + level + meaning (#8398). VESUM alone is
   not enough; ULIF data and the Atlas dictionary are part of the evidence base.
@@ -159,7 +194,8 @@ in a blind comparison and pass all existing gates.
   reasoning the old wiki carried (why this order, what English speakers get wrong) lives in the
   plan as a short rationale per lesson.
 - **R-26 The writer does not search.** A lesson writer receives that lesson's plan entry, that
-  lesson's evidence, and the learner state "completed lessons 1..n−1". The MCP is used after the
+  lesson's evidence, and the learner state "completed lessons 1..n−1"; in A1 adapt mode also the
+  lesson's reviewed block selection and fix list. The MCP is used after the
   draft, for verification.
 - **R-27 Lesson shape follows the textbooks.** Theory in small steps, each followed by practice,
   then a larger practice block — the exercise density of the school textbooks in the corpus.
@@ -252,7 +288,7 @@ each has a proposed default that applies unless corrected.
 | Q6 | Which video sources are acceptable? | Channels already in the corpus first (ULP and the others in `data/external_articles/`); anything else needs a recorded reason. Link rot is checked by a gate. |
 | Q7 | Should vocabulary cards link to the Atlas dictionary entry for the word? | **Operator:** yes, and a missing entry is generated through the Atlas pipeline — see R-34. |
 | Q8 | Should lessons feed spaced review (practice decks) across lessons and modules? | **Operator:** not later — decks are planned and built with the module — see R-33. |
-| Q9 | Audio: is recorded or synthesized pronunciation in scope for A1? | Out of scope here; videos carry pronunciation. Revisit after A1. |
+| Q9 | Audio: is recorded or synthesized pronunciation in scope for A1? | Out of scope here; videos carry pronunciation. Revisit after A1. **Revised 2026-12-07 for A1 (D5):** see "A1 audio" in §2 Build engine. |
 | Q10 | What does "better wiki" mean concretely? | **Operator:** no — no wiki is generated for core modules; the evidence pack replaces the wiki as the model's research input. |
 | Q11 | When A2 is rebuilt, is the current A2 archived like A1 (`/a2-v1/`)? | Yes, same pattern. |
 

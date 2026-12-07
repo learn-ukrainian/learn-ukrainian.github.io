@@ -627,15 +627,30 @@ form for that word; a writer held to listed forms cannot write natural Ukrainian
 
 ## 5. What the lesson writer receives (R-26)
 
-**r9:** what the writer *returns*, the style card, the resolver, the gap procedure and the verification pass are the writer contract, [`fresh-build-writer-contract.md`](fresh-build-writer-contract.md) (#8431 r3). The four inputs below are unchanged.
+**r9:** what the writer *returns*, the style card, the resolver, the gap procedure and the verification pass are the writer contract, [`fresh-build-writer-contract.md`](fresh-build-writer-contract.md) (#8431 r3). The four inputs below are unchanged for A2–B2; A1 adds one labelled input (below).
 
 Exactly four things: the lesson's plan entry; the evidence records that entry cites; the learner
 state for that position (planned state as §4 defines it, held as word-store ids) with the
 immersion rule for it; the fixed style card (ULP practices, voice,
-four tabs). Not the other lessons' plans, not the whole pack, not any earlier edition.
+four tabs). Not the other lessons' plans, not the whole pack, not any earlier edition — except, at
+A1, the labelled old blocks below.
+
+**A1 adapt mode (owner decision 2026-12-07, A1-PHASED-1207; requirements "A1 adapt mode").** An A1
+lesson's writer also receives, as one labelled input, the old A1 module blocks
+(`curriculum/l2-uk-en/a1-v1/`) of that lesson's block selection, with its fix list, both fixed by
+the phase's review of the cut map in [`a1-cut-plan.md`](a1-cut-plan.md) §5; the cut-map entry
+gives the lesson's job and scope. Nothing
+else from the earlier edition is an input. This qualifies §7 decision 4 ("Start clean") for A1
+lesson material only: no v1 plan is converted, v1 plans stay on disk as the record of `/a1-v1/` and
+the engine never reads them; adapting named lesson blocks is not converting a plan. Citations taken
+from old material are still re-verified through the MCP before use (R-11). How the engine carries
+the cut map, the lineage per block and the input hash is the adapt-mode design
+(`docs/epics/fresh-build-a1-adapt-mode.md`, landing with the engine change).
 
 The recap writer additionally receives the **built** lessons `1..N−1` of the same module — this is
-the only place built content is an input, and only within the module being built.
+the only place built lessons of this edition are an input, and only within the module being
+built. (The A1 labelled old blocks above are source input from the earlier edition, not built
+lessons.)
 
 ## 6. Gates implied (all deterministic unless stated)
 
