@@ -135,15 +135,13 @@ def test_real_exact_plan_hashes_are_retired(tmp_path):
     )
     # Historical bytes stay reproducible in shallow CI checkouts, alongside live replacements:
     # each retired entry reads the fixture whose bytes match its sha256, never a live plan that a
-    # replacement may have rewritten. special-signs keeps its retired bytes on disk.
+    # replacement (for example the A1 cut phases, #13782) may have rewritten.
     shutil.copyfile(directory / "_retired.yaml", tmp_path / "_retired.yaml")
     fixtures = Path(__file__).parent / "fixtures/retired_plans"
     by_digest = {hashlib.sha256(fixture.read_bytes()).hexdigest(): fixture for fixture in fixtures.glob("*.yaml")}
     for entry in record["plans"]:
-        path = directory / f"{entry['slug']}.yaml"
-        if entry["slug"] != "special-signs":
-            path = tmp_path / path.name
-            shutil.copyfile(by_digest[entry["sha256"]], path)
+        path = tmp_path / f"{entry['slug']}.yaml"
+        shutil.copyfile(by_digest[entry["sha256"]], path)
         assert hashlib.sha256(path.read_bytes()).hexdigest() == entry["sha256"]
         with pytest.raises(PlanError, match="plan_retired"):
             load_plan(path)
@@ -280,7 +278,7 @@ PROTECTED_INPUT_SHA256 = {
 def test_preserved_original_blobs():
     root = Path(__file__).resolve().parents[2]
     snapshot = Path(__file__).parent / "fixtures/retired_plans/reused-slug-evidence.zip"
-    reused_slugs = {"reading-ukrainian", "sounds-letters-and-hello"}
+    reused_slugs = {"reading-ukrainian", "sounds-letters-and-hello", "special-signs"}
     snapshot_paths = {
         relative
         for relative in PROTECTED_INPUT_SHA256
