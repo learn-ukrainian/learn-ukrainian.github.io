@@ -28,11 +28,11 @@ mapping.
   a runtime-enforced schema/validator another kept test exercises, or a schema check, linter
   or type checker that CI already runs and that fails on the same defect (imports, types,
   syntax, schema-required fields: `lint-duplicate`), or the behaviour of Python, pytest or a
-  third-party library, whose own suite owns it (`library-behaviour`). Python annotations are not runtime enforcement for untrusted
-  input; schema-rejection tests (e.g. agentic-machinery/machinery `tests/api/test_fleet_board_v1.py:80-110`) stay.
+  third-party library, whose own suite owns it (`library-behaviour`). Python annotations are
+  not runtime enforcement for untrusted input; schema-rejection tests (e.g. agentic-machinery/machinery `tests/api/test_fleet_board_v1.py:80-110`) stay.
 - **D2** asserts only that a mock was called or got the arguments the test passed, or that a
-  fake returned what the test told it to return (`mock-tautology`), where the call is not itself the contract. Interaction
-  contracts stay: dispatch destination, read-only access, no network/process launch,
+  fake returned what the test told it to return (`mock-tautology`), where the call is not
+  itself the contract. Interaction contracts stay: dispatch destination, read-only access, no network/process launch,
   exactly-once cleanup (e.g. `tests/test_mcp_sources_server.py:823-827`).
 - **D3** import/smoke test duplicated by a behaviour test AND not a clean-process
   startup/packaging test (`tests/test_delegate_import_clean.py:11-28` and
@@ -49,10 +49,10 @@ mapping.
   replacement passes (agentic-machinery/machinery `tests/api/test_context_cost.py`,
   agentic-machinery/machinery `tests/api/test_fleet_board_ops.py:92-120`). Deterministic-clock tests are never
   "timer" tests.
-- **D6** change-detector assertions: incidental words, headings or line counts of Markdown, rules, skills, help or messages
-  (`prose-pinning`), or DOM, HTML, JSON key order or snapshot text no consumer reads
-  (`structure-pinning`), or a constant, default or config
-  value equal to its own literal (`config-echo`). Required CLI help sections and exit-code
+- **D6** change-detector assertions: incidental words, headings or line counts of Markdown,
+  rules, skills, help or messages (`prose-pinning`), or DOM, HTML, JSON key order or snapshot
+  text no consumer reads (`structure-pinning`), or a constant, default or config value equal
+  to its own literal (`config-echo`). Required CLI help sections and exit-code
   descriptions (`agents_extensions/shared/rules/cli-help-standard.md:11-26`; e.g.
   `tests/hygiene/test_retention_engine_cli_help.py:19-24`), operational messages that
   are contracts, and output another component reads stay.
