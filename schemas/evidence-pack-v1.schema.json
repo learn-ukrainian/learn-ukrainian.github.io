@@ -551,6 +551,31 @@
     "video_record": {
       "type": "object",
       "properties": {
+        "audio_source": {
+          "type": "object",
+          "description": "Author and HTTPS publisher page for the playable recording. The existing channel names the publisher. Assembly shows a linked credit beside the player and reports missing attribution in older packs.",
+          "properties": {
+            "author": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "url": {
+              "type": "string",
+              "pattern": "^https://[^\\s]+$"
+            }
+          },
+          "required": [
+            "author",
+            "url"
+          ],
+          "examples": [
+            {
+              "author": "Anna Ohoiko",
+              "url": "https://www.ukrainianlessons.com/ph-essential/"
+            }
+          ],
+          "additionalProperties": false
+        },
         "id": {
           "type": "string",
           "pattern": "^V-[0-9]+$"

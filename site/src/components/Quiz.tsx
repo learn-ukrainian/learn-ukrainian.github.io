@@ -17,11 +17,17 @@ export interface ChoiceImage {
   credit_url: string;
 }
 
+type AudioCredit = { text: string; url: string };
+
 type ChoiceMedia = ChoiceImage
-  | { kind: 'audio'; src: string }
+  | { kind: 'audio'; src: string; credit?: AudioCredit }
   | { kind: 'beat'; count: number; position: number };
 
 const LOCAL_AUDIO = /^\/(?:[A-Za-z0-9_.-]+\/)*[A-Za-z0-9_.-]+\.(?:mp3|ogg|oga|opus|wav|m4a)$/i;
+
+function isLocalAudio(url: string): boolean {
+  return LOCAL_AUDIO.test(url) && !url.split('/').some(segment => segment === '.' || segment === '..');
+}
 
 interface QuizQuestionProps {
   /**
@@ -57,7 +63,7 @@ interface QuizQuestionProps {
    * @ukrainianText false
    */
   isUkrainian?: boolean;
-  host?: { kind: string; url?: string; label?: string };
+  host?: QuizQuestionItem['host'];
   optionMedia?: (ChoiceMedia | null)[];
 }
 
@@ -95,8 +101,11 @@ export function QuizQuestion({
       <p className={styles.questionText}>{parseMarkdown(question)}</p>
       {host?.kind === 'video' && host.url && (
         <div data-activity="listening-host">
-          {LOCAL_AUDIO.test(host.url)
-            ? <audio controls preload="none" src={host.url} aria-label={host.label} />
+          {isLocalAudio(host.url)
+            ? <>
+                <audio controls preload="none" src={host.url} aria-label={host.label} />
+                {host.credit && <small><a href={host.credit.url}>{host.credit.text}</a></small>}
+              </>
             : <YouTubeVideo url={host.url} label={host.label} />}
         </div>
       )}
@@ -133,6 +142,7 @@ export function QuizQuestion({
             return (
               <div key={index} className={styles.mediaChoice}>
                 <audio controls preload="none" src={media.src} aria-label={item.opt} />
+                {media.credit && <small><a href={media.credit.url}>{media.credit.text}</a></small>}
                 {choice}
               </div>
             );
@@ -175,7 +185,8 @@ export function QuizQuestion({
 }
 
 interface QuizQuestionItem {
-  host?: { kind: string; url?: string; label?: string };
+  /** @schemaDescription Locked media host with an engine-supplied credit containing text and the source page URL. */
+  host?: { kind: string; url?: string; label?: string; credit?: AudioCredit };
   /** @schemaDescription Record-derived media aligned to the options in their original order. */
   option_media?: (ChoiceMedia | null)[];
   /**
