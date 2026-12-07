@@ -434,6 +434,9 @@ let Content: Awaited<ReturnType<typeof render<'docs'>>>['Content'] | undefined;
 let docRoute = '';
 let docTrack = '';
 let isSeminarLesson = false;
+// Fresh lessons live at `<level>/<module>/<n>`; `n` is the lesson's number
+// within its module (the flat `sidebar.order` is a module number elsewhere).
+let freshLesson: { module: string; n: number } | undefined;
 let previousLink: { href: string; label: string } | undefined;
 let nextLink: { href: string; label: string } | undefined;
 
@@ -443,6 +446,7 @@ if (props.kind === 'doc' || props.kind === 'landingDoc') {
   docRoute = normalizeId(props.entry.id);
   docTrack = docRoute.split('/')[0];
   isSeminarLesson = TRACKS[docTrack]?.family === 'seminar';
+  if (props.kind === 'doc' && TRACKS[docTrack]?.family === 'core') freshLesson = lessonRoute(props.entry.id, docTrack);
   if (props.kind === 'doc' && !HIDDEN_LINK_TRACKS.has(docTrack)) {
     const prev = props.entry.data.prev;
     const next = props.entry.data.next;
@@ -532,10 +536,17 @@ const pageMeta = (() => {
   const route = normalizeId(props.entry.id);
   const track = route.split('/')[0];
   const order = props.entry.data.sidebar?.order;
+  const trackLabel = TRACKS[track]?.label ?? track.toUpperCase();
   return {
     title: props.entry.data.title,
     description: props.entry.data.description ?? TRACKS[track]?.subtitle,
-    eyebrow: `${TRACKS[track]?.label ?? track.toUpperCase()} · ${order ? `Module ${String(order).padStart(2, '0')}` : 'Lesson'}`,
+    eyebrow: `${trackLabel} · ${order ? `Module ${String(order).padStart(2, '0')}` : 'Lesson'}`,
+    eyebrowLocales: freshLesson
+      ? {
+          en: `${trackLabel} · ${CHROME_STRINGS.en['label.lesson']} ${freshLesson.n}`,
+          uk: `${trackLabel} · ${CHROME_STRINGS.uk['label.lesson']} ${freshLesson.n}`,
+        }
+      : undefined,
     subtitle: props.entry.data.description ?? TRACKS[track]?.subtitle,
     currentPath: hrefFromRoute(route),
     heroVariant: TRACKS[track]?.heroVariant ?? 'core',
@@ -654,6 +665,7 @@ const plannedModuleGroups = (track: string, trackOverview: TrackOverview) => {
   title={pageMeta.title}
   description={pageMeta.description}
   eyebrow={pageMeta.eyebrow}
+  eyebrowLocales={pageMeta.eyebrowLocales}
   subtitle={pageMeta.subtitle}
   currentPath={pageMeta.currentPath}
   heroVariant={pageMeta.heroVariant}
@@ -796,12 +808,14 @@ const plannedModuleGroups = (track: string, trackOverview: TrackOverview) => {
       </div>
     </section>
   ) : Content ? (
-    <section class:list={['lesson-shell', isSeminarLesson && 'seminar-lesson']}>
-      <aside class="lesson-companion" aria-label="Lesson context">
-        <p class="state-code">{isSeminarLesson ? <ChromeText k="companion.seminarCode" /> : <ChromeText k="companion.coreCode" />}</p>
-        <h2>{isSeminarLesson ? <ChromeText k="companion.seminarTitle" /> : <ChromeText k="companion.coreTitle" />}</h2>
-        <p>{isSeminarLesson ? <ChromeText k="companion.seminarBody" /> : <ChromeText k="companion.coreBody" />}</p>
-      </aside>
+    <section class:list={['lesson-shell', isSeminarLesson && 'seminar-lesson', freshLesson && 'fresh-lesson']}>
+      {!freshLesson && (
+        <aside class="lesson-companion" aria-label="Lesson context">
+          <p class="state-code">{isSeminarLesson ? <ChromeText k="companion.seminarCode" /> : <ChromeText k="companion.coreCode" />}</p>
+          <h2>{isSeminarLesson ? <ChromeText k="companion.seminarTitle" /> : <ChromeText k="companion.coreTitle" />}</h2>
+          <p>{isSeminarLesson ? <ChromeText k="companion.seminarBody" /> : <ChromeText k="companion.coreBody" />}</p>
+        </aside>
+      )}
       <Content />
       {(previousLink || nextLink) && (
         <nav class="lesson-next-prev" aria-label="Lesson navigation">

@@ -905,6 +905,23 @@ body {
   max-width: 100%;
 }
 
+/* Fresh lessons put audio players inside table cells. A player's 300px
+   intrinsic width plus the 120px cell floor pushed three-column tables far
+   past a phone screen; a percentage width lets the column shrink to fit.
+   The table's own horizontal scroll stays as the fallback. */
+.fresh-lesson td audio {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 480px) {
+  .lu-content .fresh-lesson th,
+  .lu-content .fresh-lesson td {
+    min-width: 0;
+    padding: 10px 12px;
+  }
+}
+
 .track-status-panel {
   display: flex;
   align-items: center;
