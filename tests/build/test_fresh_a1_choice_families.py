@@ -560,7 +560,12 @@ def test_listening_letters_with_video_host_admitted_across_plan_schema_and_resol
 
 def test_vocabulary_words_admitted_across_plan_schema_and_resolver(tmp_path):
     """Defect class (1): vocabulary/words choice items admitted by plan-validate but refused by the draft schema or resolver."""
-    from scripts.build.fresh.assemble import check_5_assembly, component_props_from_jsx
+    from scripts.build.fresh.assemble import (
+        apply_stress,
+        apply_stress_to_activities,
+        check_5_assembly,
+        component_props_from_jsx,
+    )
     from scripts.build.fresh.draft_schema import validate_draft
     from scripts.build.fresh.record_choices import ChoiceError, ChoiceRecords, materialize_activities
     from scripts.curriculum.validate.a1_choices import check_choice_plans
@@ -663,11 +668,15 @@ def test_vocabulary_words_admitted_across_plan_schema_and_resolver(tmp_path):
 
     assembled = check_5_assembly(draft, plan, pack, words, "a1", "fixture-module", 1, repo_root=tmp_path)
     assert assembled.passed, assembled.reason
-    rows, _ = materialize_activities(draft, lesson, pack, words, repo_root=tmp_path)
+    rows, choices = materialize_activities(draft, lesson, pack, words, repo_root=tmp_path)
+    stressed = apply_stress(assembled.artifacts["expanded_doc"], {"tokens": []}, record_choices=choices)
+    rows, _ = apply_stress_to_activities(rows, stressed, str, activity_types={"a1": "quiz"})
     parser = ActivityParser()
     props = component_props_from_jsx(parser.to_mdx([parser._parse_activity({**rows[0], "type": "quiz"})]))
     assert props["questions"][0]["options"] == [
-        {"text": text, "correct": i == 0} for i, text in enumerate(expected_texts)
+        {"text": "ні", "correct": True},
+        {"text": first_form + "\u0301", "correct": False},
+        {"text": second_form, "correct": False},
     ]
 
     # Formula record option resolves to its printed text too.

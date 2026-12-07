@@ -88,6 +88,10 @@ export function QuizQuestion({
 
   // Find the shuffled index of the correct answer
   const correctShuffledIndex = shuffledOptions.findIndex(o => o.originalIndex === correctIndex);
+  const hasNumberedClips = indexedOptions.every(({ opt, originalIndex }) => (
+    optionMedia?.[originalIndex]?.kind === 'audio' && opt === `Clip ${originalIndex + 1}`
+  ));
+  const labels = shuffledOptions.map(({ opt }, index) => hasNumberedClips ? `Clip ${index + 1}` : opt);
   const isCorrect = selected === correctShuffledIndex;
   const selectedOriginalIndex = selected !== null ? shuffledOptions[selected].originalIndex : null;
   const chosenWhy = selectedOriginalIndex !== null ? optionWhy?.[selectedOriginalIndex] : undefined;
@@ -112,6 +116,7 @@ export function QuizQuestion({
       <div className={styles.options} data-activity="quiz-options">
         {shuffledOptions.map((item, index) => {
           const media = optionMedia?.[item.originalIndex];
+          const label = labels[index];
           const choice = (
             <button
               key={index}
@@ -135,13 +140,13 @@ export function QuizQuestion({
                   {' '}
                 </span>
               )}
-              {parseMarkdown(item.opt)}
+              {parseMarkdown(label)}
             </button>
           );
           if (media?.kind === 'audio') {
             return (
               <div key={index} className={styles.mediaChoice}>
-                <audio controls preload="none" src={media.src} aria-label={item.opt} />
+                <audio controls preload="none" src={media.src} aria-label={label} />
                 {media.credit && <small><a href={media.credit.url}>{media.credit.text}</a></small>}
                 {choice}
               </div>
@@ -165,7 +170,7 @@ export function QuizQuestion({
           data-correct={isCorrect ? 'true' : 'false'}
           {...(optionWhy ? { role: 'status' as const, 'aria-live': 'polite' as const } : {})}
         >
-          {isCorrect ? correctLabel : `${incorrectLabel} ${options[correctIndex]}`}
+          {isCorrect ? correctLabel : `${incorrectLabel} ${labels[correctShuffledIndex] ?? options[correctIndex]}`}
           {optionWhy ? (
             <>
               {chosenWhy && (
