@@ -2578,7 +2578,7 @@ def _render_urok_markdown(
                     )
                     payload.append('"}')
                 payload.extend(("]", DIALOGUE_BOX_PAYLOAD_SUFFIX))
-                for header_line in dialogue_box_header_lines(DIALOGUE_BOX_DEFAULT_TITLE):
+                for header_line in dialogue_box_header_lines("Dialogue" if adapt else DIALOGUE_BOX_DEFAULT_TITLE):
                     w.line(header_line)
                 w.line(*payload)
                 translations = (dial.get("translation_en") or []) if include_english else []
@@ -3252,6 +3252,33 @@ def check_9_stress_and_render(
                     token=token, step=unit.get("step"), activity=unit.get("activity"),
                     reason=f"{UNTAUGHT_LETTER}: {token!r} uses {letter!r} at {_page_unit_label(idx, stressed_doc)}",
                 )
+        # Inline activity payloads and dialogue speakers can print outside the expanded units.
+        for step in draft["steps"]:
+            step_id = step["id"]
+            for block in step["blocks"]:
+                activity = None
+                if block["kind"] == "activity":
+                    activity = block["ref"]
+                    fields = (
+                        (f"activity {activity} {location}", text)
+                        for jsx in page_jsx.get(activity, [])
+                        for location, text in page_fields(jsx, lesson_content_only=True)
+                    )
+                elif block["kind"] == "dialogue":
+                    fields = (
+                        (f"dialogue speaker {i}", line["speaker"])
+                        for i, line in enumerate((draft.get("dialogue") or {}).get("lines", []), 1)
+                    )
+                else:
+                    continue
+                for location, text in fields:
+                    if found := untaught_print(text, by_step[step_id]):
+                        token, letter = found
+                        return CheckResult(
+                            check=9, passed=False, layer="writer", code=UNTAUGHT_LETTER,
+                            token=token, step=step_id, activity=activity,
+                            reason=f"{UNTAUGHT_LETTER}: {token!r} uses {letter!r} at {location}",
+                        )
         for location, text in page_fields(mdx_content, lesson_content_only=True):
             header = location.startswith("page header.")
             if found := untaught_print(text, prior if header else cumulative):

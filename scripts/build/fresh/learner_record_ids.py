@@ -167,7 +167,11 @@ def page_fields(mdx: str, *, lesson_content_only: bool = False) -> Iterator[tupl
         if tag and props and not (lesson_content_only and tag == "TabItem"):
             if tag[0].islower():
                 props = {key: props[key] for key in ("alt", "title", "aria-label") if key in props}
-            yield from _text_fields(props, f"{tab}, line {line}, <{tag}>")
+            location = f"{tab}, line {line}, <{tag}>"
+            if lesson_content_only and tag == "GroupSort" and isinstance(groups := props.get("groups"), dict):
+                for label in groups:
+                    yield f"{location}.group label", label
+            yield from _text_fields(props, location)
         # Preserve text adjacency across inline tags and preserve source line numbers.
         newlines = match[0].count("\n")
         pieces.append("\n" * newlines)

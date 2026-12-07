@@ -1421,6 +1421,50 @@ def test_adapt_print_gate_checks_final_page_and_allows_audio_only_model(tmp_path
     result = render(draft, plan, pack, frozenset())
     assert (result.passed, result.code, result.layer) == (False, "adapt_untaught_print_letter", "word_store")
 
+    group_plan = deepcopy(plan)
+    group_plan["lessons"][0]["activities"] = [
+        {"id": "a1", "type": "group-sort", "placement": "workbook", "focus": "Sort examples"},
+    ]
+    grouped = deepcopy(draft)
+    grouped["consolidation"]["activities"] = ["a1"]
+    grouped["activities"] = [{
+        "id": "a1", "instruction": "Sort the cards",
+        "groups": [{"name": "Мама", "items": ["First"]}, {"name": "Other", "items": ["Second"]}],
+    }]
+    group_result = render(grouped, group_plan, pack)
+
+    observe_plan = deepcopy(plan)
+    observe_plan["lessons"][0]["steps"][0]["practice"] = ["a1"]
+    observe_plan["lessons"][0]["activities"] = [
+        {"id": "a1", "type": "observe", "placement": "inline", "focus": "Observe examples"},
+    ]
+    observed = deepcopy(draft)
+    observed["steps"][0]["blocks"].append({"kind": "activity", "ref": "a1"})
+    observed["activities"] = [{
+        "id": "a1", "instruction": "Observe", "examples": ["А", "Second"], "prompt": "What changed?",
+    }]
+    observe_result = render(observed, observe_plan, pack)
+
+    dialogue = deepcopy(draft)
+    dialogue["steps"][0]["blocks"].append({"kind": "dialogue"})
+    dialogue["dialogue"] = {"lines": [{"speaker": "One", "text": "Listen."}]}
+    dialogue_result = render(dialogue, plan, pack)
+    dialogue["dialogue"]["lines"][0]["speaker"] = "А"
+    speaker_result = render(dialogue, plan, pack)
+
+    assert {
+        "group": (group_result.passed, group_result.code, group_result.token),
+        "observe": (observe_result.passed, observe_result.code, observe_result.step, observe_result.activity),
+        "dialogue": (dialogue_result.passed, dialogue_result.code),
+        "speaker": (speaker_result.passed, speaker_result.code, speaker_result.step, speaker_result.token),
+    } == {
+        "group": (False, "adapt_untaught_print_letter", "Мама"),
+        "observe": (False, "adapt_untaught_print_letter", "s1", "a1"),
+        "dialogue": (True, None),
+        "speaker": (False, "adapt_untaught_print_letter", "s1", "А"),
+    }
+    assert 'title="Dialogue"' in dialogue_result.artifacts["mdx"]
+
 
 def test_output_page_path_and_navigation(tmp_path, monkeypatch):
     """Minor 11 & 12: Atomic write used, output page is <n>.mdx, navigation uses lesson order."""
