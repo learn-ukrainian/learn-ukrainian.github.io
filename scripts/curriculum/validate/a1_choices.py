@@ -296,6 +296,8 @@ def check_choice_plans(
     activities = [act for lesson in plan["lessons"] for act in lesson.get("activities") or []]
     declared = any("item_kinds" in act for act in activities)
     check_choices = provisional or strict or declared
+    # Practice clips are checked whenever a plan declares them, even without choice items.
+    has_practice = any("practice" in act for act in activities)
     rules = load_fresh_constraints(str(CONSTRAINTS_PATH.parent)) if check_choices else {}
     required = provisional or declared
     evidence = (
@@ -336,7 +338,7 @@ def check_choice_plans(
                 repo_root=repo_root,
                 known_letters=cum_letters | running_letters,
             )
-            if check_choices and store and pack
+            if (check_choices or has_practice) and store and pack
             else None
         )
 
@@ -367,9 +369,6 @@ def check_choice_plans(
                     waived_missing_prior=waived_missing_prior,
                 )
 
-            if not check_choices:
-                continue
-
             if "practice" in activity:
                 # R2 on the clip models, then the same binding the assembler applies (cited playable audio).
                 for index, entry in enumerate(activity["practice"], 1):
@@ -397,6 +396,9 @@ def check_choice_plans(
                         report.failures.append(
                             Outcome(codes.A1_CHOICE_UNREPRESENTABLE, f"{label} practice: {error}", n, step_id)
                         )
+
+            if not check_choices:
+                continue
 
             declarations = activity.get("item_kinds")
             if activity_type not in CHOICE_ACTIVITIES:
