@@ -47,10 +47,10 @@ class PlanError(Exception):
 
 
 def retirement_record(level_dir: Path) -> dict:
-    """Read the strict append-only retirement inventory, or an empty inventory.
+    """Read the append-only inventory and return active route retirements.
 
-    Retirement is an exact-byte exclusion, never a waiver for an arc mismatch.
-    Replacements with different bytes must pass every ordinary plan gate.
+    Plan retirement is an exact-byte exclusion. A route can reactivate through
+    a later route record without changing the historical plan exclusions.
     """
     path = level_dir / "_retired.yaml"
     if not path.exists():
@@ -75,32 +75,64 @@ def retirement_record(level_dir: Path) -> dict:
             raise ValueError("expected exactly retirement_schema, plans and routes")
         if type(record["retirement_schema"]) is not int or record["retirement_schema"] != 1:
             raise ValueError("retirement_schema must be 1")
+        reactivation_keys = {"slug", "reactivated_by", "cut_map"}
+        reactivations: dict[str, tuple[str, str]] = {}
+        retired_plans: set[tuple[str, str]] = set()
+        retired_routes: dict[str, dict] = {}
         for kind in ("plans", "routes"):
             entries = record[kind]
             if not isinstance(entries, list):
                 raise ValueError(f"{kind} must be a list")
-            seen = set()
             keys = {"slug", "old_position", "sha256"} if kind == "plans" else {"slug", "old_position"}
-            for entry in entries:
-                if not isinstance(entry, dict) or set(entry) != keys:
-                    raise ValueError(f"{kind} entries require exactly {sorted(keys)}")
+            for index, entry in enumerate(entries):
+                location = f"{kind}[{index}]"
+                reactivation = kind == "routes" and isinstance(entry, dict) and set(entry) == reactivation_keys
+                if not reactivation and (not isinstance(entry, dict) or set(entry) != keys):
+                    expected = f"{sorted(keys)} or {sorted(reactivation_keys)}" if kind == "routes" else sorted(keys)
+                    raise ValueError(f"{location} requires exactly {expected}")
                 slug = entry["slug"]
                 if not isinstance(slug, str) or re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) is None:
-                    raise ValueError("slug must be a plain route slug")
+                    raise ValueError(f"{location}: slug must be a plain route slug")
+                location = f"{location} ({slug})"
+                if reactivation:
+                    if slug in reactivations:
+                        raise ValueError(f"{location}: duplicate route reactivation")
+                    if slug not in retired_routes:
+                        raise ValueError(f"{location}: no prior retirement to reactivate")
+                    decision = entry["reactivated_by"]
+                    if not isinstance(decision, str) or re.fullmatch(r"dec-[0-9]+", decision) is None:
+                        raise ValueError(f"{location}: requires a decision journal ID")
+                    if entry["cut_map"] != "D1":
+                        raise ValueError(f"{location}: requires the cut-map D1 reference")
+                    reactivations[slug] = (decision, location)
+                    del retired_routes[slug]
+                    continue
                 position = entry["old_position"]
                 if type(position) is not int or position < 1:
-                    raise ValueError("old_position must be a positive integer")
+                    raise ValueError(f"{location}: old_position must be a positive integer")
                 if kind == "plans":
                     digest = entry["sha256"]
                     if not isinstance(digest, str) or re.fullmatch(r"[0-9a-f]{64}", digest) is None:
-                        raise ValueError("sha256 must be 64 lowercase hexadecimal characters")
+                        raise ValueError(f"{location}: sha256 must be 64 lowercase hexadecimal characters")
                     identity = (slug, digest)
+                    if identity in retired_plans:
+                        raise ValueError(f"{location}: duplicate plan retirement")
+                    retired_plans.add(identity)
                 else:
-                    identity = slug
-                if identity in seen:
-                    raise ValueError(f"duplicate {kind} retirement entry for {slug}")
-                seen.add(identity)
-        return record
+                    if slug in retired_routes or slug in reactivations:
+                        raise ValueError(f"{location}: duplicate route retirement")
+                    retired_routes[slug] = entry
+        if reactivations:
+            journal_path = REPO_ROOT / "docs/decisions/decisions.yaml"
+            journal = yaml.load(journal_path.read_text(encoding="utf-8"), Loader=UniqueLoader)
+            decisions = journal.get("decisions") if isinstance(journal, dict) else None
+            if not isinstance(decisions, list):
+                raise ValueError("decision journal must contain a decisions list")
+            known = {item["id"] for item in decisions if isinstance(item, dict) and isinstance(item.get("id"), str)}
+            for decision, location in reactivations.values():
+                if decision not in known:
+                    raise ValueError(f"{location}: unknown route reactivation decision {decision}")
+        return {**record, "routes": list(retired_routes.values())}
     except (OSError, UnicodeError, yaml.YAMLError, ValueError, TypeError) as error:
         raise PlanError(codes.RETIREMENT_RECORD_INVALID, f"{path}: {error}") from error
 

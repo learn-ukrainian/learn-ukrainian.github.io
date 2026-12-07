@@ -13,6 +13,7 @@ import yaml
 from scripts.build import build_arc_landing as gen
 from scripts.build import build_landing_pages
 from scripts.curriculum.arc.loader import ArcPosition, load_arc
+from scripts.curriculum.validate import loader as plan_loader
 
 pytestmark = pytest.mark.reads_content
 
@@ -440,9 +441,15 @@ def test_replacement_does_not_inherit_a_bare_approve(root):
     assert _states(root, _arc("alpha")) == {"alpha": "planned"}
 
 
-def test_recorded_retired_stubs_and_orphan_exclusions_are_exact(root):
+def test_recorded_retired_stubs_and_orphan_exclusions_are_exact(root, monkeypatch):
     _plan(root, "alpha", 1)
-    _retire(root, "alpha", routes=("old-route",))
+    _retire(root, "alpha", routes=("old-route", "alpha"))
+    monkeypatch.setattr(plan_loader, "REPO_ROOT", root.repo)
+    _write_yaml(root.repo / "docs/decisions/decisions.yaml", {"decisions": [{"id": "dec-021"}]})
+    inventory = root.plans / "_retired.yaml"
+    record = yaml.safe_load(inventory.read_text())
+    record["routes"].append({"slug": "alpha", "reactivated_by": "dec-021", "cut_map": "D1"})
+    _write_yaml(inventory, record)
     arc = _arc("alpha")
     files = _generated(root, arc)
     text = files[root.docs / "old-route/index.mdx"]
@@ -451,6 +458,7 @@ def test_recorded_retired_stubs_and_orphan_exclusions_are_exact(root):
     assert data["arc_kind"] == "retired" and "Retired" in data["title"]
     assert "sidebar" not in data and body == ""
     assert json.loads(files[root.data_json])["retired"] == [{"slug": "old-route", "old_position": 3}]
+    assert "arc_kind: module" in files[root.docs / "alpha/index.mdx"]
     gen.write_files(files)
     assert gen.orphan_pages(root, arc) == []
     orphan = root.docs / "unrecorded/index.mdx"
