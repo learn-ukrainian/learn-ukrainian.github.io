@@ -1,0 +1,250 @@
+plan_schema: 2
+module: checkpoint-first-contact
+level: a1
+sequence: 7
+slug: checkpoint-first-contact
+version: '8.0'
+title: First contact checkpoint
+subtitle: First-contact checkpoint with acquired language
+focus: Complete an integrated first-contact task with previously introduced language. Adult or teen situations
+  retain English support. Private-book wording is not teaching material. Unresolved formula ids remain
+  withheld from teaching and scoring.
+objectives:
+- Integrate listening, speaking, supported reading and writing in a purposeful adult first meeting.
+- Choose register, relevant details and a suitable close without introducing new inventory.
+connects_to:
+- things-have-gender
+prerequisites:
+- first-conversations
+register: neutral
+changelog:
+- '1.0 (2026-10-31): Independently authored for #8425 steps 1-4 under the approved r6 arc. Plans only;
+  no lesson builds.'
+- '2.0 (2026-12-01): Give the first-contact checkpoint a source-backed name turn and a solo
+  feedback route using acquired language.'
+- '3.0 (2026-12-01): Pin the current source pack before independent review.'
+- '4.0 (2026-12-01): Use practised family captions and surname replies in the adult checkpoint.'
+- '5.0 (2026-12-01): Restore adult course identities, separate recognition from the meeting task,
+  and bind the profile models and familiar reading cues to the evidence pack.'
+- '6.0 (2026-12-02): Address Contract 1 MINOR findings F-1 and F-2: move writer-facing evidence
+  notes (T-601, T-603..T-607) out of learner-facing s2 task instruction_en into rationale (F-1),
+  and recycle W-306 in s1/a1 and s2 so position 6 closing wishes stay active in the checkpoint
+  (F-2).'
+- '7.0 (2026-12-02): Use previously introduced vocabulary for the printed occupation cue.'
+- '8.0 (2026-12-04): Score profile and stress review from taught print cues and use recordings for unscored replay.'
+arc_ref:
+  level: a1
+  position: 7
+evidence_ref:
+  path: curriculum/l2-uk-en/evidence/a1/checkpoint-first-contact.yaml
+  sha256: '5c3eb847cd1cf1aabd10753a72cc345d3a5bb66953dffec7ffddd3ab21769b81'
+lessons:
+- n: 1
+  slug: first-contact-integration
+  title: Meet someone and follow up
+  kind: checkpoint
+  job: Complete an integrated first-contact task using acquired language.
+  rationale: Use acquired language to accomplish a chosen adult purpose. The learner makes meaningful
+    choices, then checks the result against the stated criteria. This task replaces a second exercise
+    set; it introduces nothing. For writer grounding in s2, use T-601 to give each dialogue role a clear
+    communicative purpose without leaking untaught textbook formulas, prepare two worked examples for
+    contrasting listeners from the acquired name/occupation records and the origin/occupation frames in
+    T-606 and T-607, supply the printed surname example from T-604 checked against T-603, and supply
+    the family photo with the father caption from T-605.
+  inventory:
+    phonetics:
+      letters: []
+      sounds: []
+    grammar: []
+    vocabulary:
+      core: []
+      incidental: []
+      recycled:
+      - W-001
+      - W-074
+      - W-091
+      - W-093
+      - W-287
+      - W-288
+      - W-289
+      - W-290
+      - W-292
+      - W-294
+      - W-296
+      - W-297
+      - W-298
+      - W-195
+      - W-200
+      - W-245
+      - W-312
+      - W-081
+      - W-101
+      - W-010
+      - W-305
+      - W-306
+  steps:
+  - id: s1
+    kind: practice
+    uses:
+      grammar: []
+      vocabulary:
+      - W-074
+      - W-091
+      - W-093
+      - W-287
+      - W-288
+      - W-289
+      - W-290
+      - W-292
+      - W-294
+      - W-306
+      - W-195
+      - W-200
+      - W-245
+      - W-312
+      - W-081
+      - W-101
+      - W-010
+    evidence:
+    - T-603
+    - T-604
+    - T-605
+    - T-606
+    - T-607
+    - V-602
+    - V-603
+    - V-604
+    practice:
+    - a1
+    - a2
+    needs: []
+  - id: s2
+    kind: practice
+    uses:
+      grammar: []
+      vocabulary:
+      - W-001
+      - W-074
+      - W-091
+      - W-093
+      - W-287
+      - W-288
+      - W-289
+      - W-290
+      - W-292
+      - W-294
+      - W-296
+      - W-297
+      - W-298
+      - W-195
+      - W-245
+      - W-312
+      - W-081
+      - W-101
+      - W-010
+      - W-305
+      - W-306
+    evidence:
+    - T-601
+    - T-603
+    - T-604
+    - T-605
+    - T-606
+    - T-607
+    - V-601
+    - V-602
+    - V-603
+    practice: []
+    needs: []
+    task:
+      id: first-contact-integration-task
+      action: personalize
+      context_en: Arrive at a community course in the morning or evening. Choose an unfamiliar staff member
+        at the registration desk or a familiar peer at the course welcome table. Pick a worked course profile
+        or substitute your own details using the practised language. A supplied photo lets you share a family
+        detail without using your own photo.
+      instruction_en: Hear the recorded name question, then compare your spoken reply with the recorded
+        opening. Use the printed alternatives if playback is unavailable. Check the worked surname badge
+        and the supplied family photo caption against the printed reference. Play both roles in a
+        four-to-six-turn meeting. Use a name and an origin or occupation detail at registration, or use a
+        name and a captioned family detail with a peer. If registration calls for a surname, use the
+        practised reply. Finish with a fitting farewell or daytime good-day wish. Then write a short
+        follow-up with the same detail, thanks and a closing suited to the recipient. Compare your
+        response to the matching worked example, checking each criterion and saying in English why the
+        greeting and farewell fit. Change the listener and adapt the exchange.
+      response_mode: spoken_or_written
+      success_criteria_en:
+      - The name and either the origin, occupation or family detail match the selected profile or photo.
+      - Four to six connected turns answer the question and lead to a suitable closing.
+      - The register and closing fit the chosen relationship and time.
+      - The read badge or caption identifies the intended person.
+      - The written follow-up repeats the chosen detail, thanks the recipient and includes a suitable goodbye.
+      - No new word, grammatical system or letter is required.
+      learner_reads:
+      - ref: T-604
+        words:
+        - Тарас Шевченко
+      - ref: T-605
+        words:
+        - Мій тато
+  consolidation: []
+  activities:
+  - id: a1
+    type: match-up
+    placement: workbook
+    focus: Match worked greeting, thanks, daytime well-wishing (W-306) and goodbye turns to
+      distinct first-contact cues. Give the time, intent or relationship in each cue and make the
+      purpose clear so each pair has one key. Bind each turn to its record and explain the cue that
+      makes it fit.
+    targets:
+    - W-074
+    - W-287
+    - W-288
+    - W-289
+    - W-290
+    - W-292
+    - W-294
+    - W-306
+    learner_reads: []
+  - id: a2
+    type: quiz
+    placement: workbook
+    focus: Use separate keyed questions with two to four options each. Read a printed introduction with
+      a name and occupation and select the corresponding course profile. Choose the caption for the
+      supplied family photo. Use the real example name in T-604 to identify the capital and the
+      corresponding small letter from T-603. Match marked Ш in the example surname and Ч in the evening
+      greeting to the taught print sound cues from position 5. Show the word for evening with its
+      verified W-200 stress mark and match the marked beat to its syllable number. Give a short
+      explanation for each key. If playback is available, replay V-603 and V-604 after the print check
+      as unscored models of the reply opening and evening greeting.
+    targets:
+    - W-091
+    - W-093
+    - W-289
+    - W-195
+    - W-200
+    - W-245
+    - W-312
+    - W-081
+    - W-101
+    - W-010
+    learner_reads:
+    - ref: T-604
+      words:
+      - Тарас Шевченко
+    - ref: T-605
+      words:
+      - Мій тато
+  videos:
+  - evidence: V-601
+    use: Revisit a first meeting as an optional warm-up before the checkpoint.
+  - evidence: V-602
+    use: Optional rehearsal model for the name question in s2.
+  - evidence: V-603
+    use: Optional rehearsal model for the reply opening after the print check.
+  - evidence: V-604
+    use: Optional rehearsal model for the evening greeting after the print check.
+  practice:
+    vocabulary: core
+    stress: []
+    patterns: []

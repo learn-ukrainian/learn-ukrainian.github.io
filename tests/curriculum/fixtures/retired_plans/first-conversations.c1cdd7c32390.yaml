@@ -1,0 +1,767 @@
+plan_schema: 2
+module: first-conversations
+level: a1
+sequence: 6
+slug: first-conversations
+version: '16.0'
+title: Дуже приємно!
+subtitle: Purposeful first conversations and appropriate endings
+focus: Sustain a scaffolded 4-6-turn conversation with greetings, Добраніч, personal data, family and
+  belongings. Practise stressed and unstressed е and и. Adult or teen situations retain English support. Private-book
+  wording is not teaching material. Unresolved formula ids remain withheld from teaching and scoring.
+objectives:
+- Sustain and adapt a scaffolded four-to-six-turn exchange in formal and informal contexts.
+- Combine acquired identity, family and belonging labels with sourced status and courtesy chunks.
+- Recognise the pitch movement in the recorded formal name question.
+- Compare stressed and unstressed е and и, then read and write a supported short message.
+connects_to:
+- checkpoint-first-contact
+prerequisites:
+- reading-ukrainian
+register: neutral
+changelog:
+- '1.0 (2026-10-31): Independently authored for #8425 steps 1-4 under the approved r6 arc. Plans only;
+  no lesson builds.'
+- '2.0 (2026-12-01): Recycle the brief status response first taught in position 2 under the approved A1 arc.'
+- '3.0 (2026-12-01): Use publisher recordings to compare the vowels and rehearse a name
+  exchange. Give each conversation and the closing message a worked solo route.'
+- '4.0 (2026-12-01): Pin the current source pack before independent review.'
+- '5.0 (2026-12-01): Teach the check-in question, use plausible replies in practice, and check
+  daytime and night-time farewells in context.'
+- '6.0 (2026-12-01): Give the exact check-in models and their word records in the plan.'
+- '7.0 (2026-12-01): Repair Contract 1 REVISE findings: redesign L1 a1 as a four-vowel
+  group-sort so syllable length cannot give away the key (F-01), recycle W-062 and normalise
+  L2 a2 option punctuation (F-02), recycle W-292 across L1-L4 (F-03), cite S-501 and recycle
+  W-289 in L3 (F-04), replace L3 binary/duplicate match-ups with a five-option quiz and
+  message-ordering task (F-06), and recycle W-188 instead of phonetic demo nouns in L2/L4 (F-07).'
+- '8.0 (2026-12-01): Repair Contract 1 a2 findings: require explicit recipient register
+  (formal vs informal), time of day, greeting-vs-farewell role and daytime-wish intent in
+  every L3 a1/a2 scene and key so each option is uniquely determined (F-01); align L1-L3
+  titles to describe each lesson job cleanly (F-04); recycle W-288, W-293, W-200, W-220,
+  W-245 and W-259 across L1-L4 (F-05).'
+- '9.0 (2026-12-02): CLASS-FIRST F-3 sibling cleanup: remove the trailing open personal
+  performance prompt from scored L1 a2 order activity so L1 a2 stays a closed turn-ordering
+  check (personal exchange production remains in L2 a1 phrase-table and L4 recap).'
+- '10.0 (2026-12-02): Repair Contract 1 REVISE findings F-1 and F-2: add acquired transfer vowel
+  tokens (W-296 via V-507, W-074 and W-226, avoiding word endings per T-501) to L1 a1 group-sort
+  so it tests discrimination beyond the four taught examples (F-1), and populate L1
+  practice.stress with W-202, W-206, W-074 and W-226 (F-2).'
+- '11.0 (2026-12-02): Remove the final vowel from L1 a1 and retire W-259 from recycled practice.'
+- '12.0 (2026-12-02): Assess question intonation from the recorded formal name question. Use print
+  stress cues for transfer words without a bound recording.'
+- '13.0 (2026-12-02): Use the familiar family-photo route while the word-store stress for W-188 is pending.'
+- '14.0 (2026-12-02): Score the recorded pitch peak, distinguish neutral and casual farewells,
+  and reuse W-193 in the belongings exchange.'
+- '15.0 (2026-12-04): Present a worked unscored route for the vowel listening sort when playback is unavailable.'
+- '16.0 (2026-12-04): Distinguish the night wish from general goodbyes in both scored tasks and
+  remove terminal punctuation cues from the response options.'
+arc_ref:
+  level: a1
+  position: 6
+evidence_ref:
+  path: curriculum/l2-uk-en/evidence/a1/first-conversations.yaml
+  sha256: '09386a627d4d6fc68e4929a023bc7137b2f78d34b6bbabe22e5688f87ec6f811'
+lessons:
+- n: 1
+  slug: a-formal-first-conversation
+  title: A formal first meeting, vowel stress and question intonation
+  kind: teach
+  job: Sustain a supported formal first meeting, distinguish stressed from unstressed е and и, and
+    recognise the pitch movement in the recorded formal name question.
+  rationale: The learner now decodes the full alphabet, so print supports a whole exchange. The two vowel
+    families are heard in familiar words rather than taught as a spelling algorithm. English explains
+    the task and the source-grounded model. Spoken rehearsal precedes supported print. New words are chosen
+    for this adult purpose rather than to fill a vocabulary quota; no activity prompt gives its answer,
+    and choice order is shuffled.
+    For the V-506 diagram, the bound segment has an early peak around 327 Hz at 0.25–0.35 seconds.
+    The last voiced section at 1.10–1.28 seconds is around 160–178 Hz, with a small lift.
+    These are estimates from 40 ms normalised autocorrelation frames of the publisher MP3
+    (SHA-256 430ef142be97b3c4d877dbdc8147ac0657b0a84eb412dadcdcd0453e94097a43).
+  inventory:
+    phonetics:
+      letters: &id001 []
+      sounds: []
+    grammar:
+    - id: G-a1-026
+      point: Stressed and unstressed vowel pronunciations are contrasted in the two specified vowel families
+        while familiar conversation chunks are recycled.
+      evidence:
+      - T-501
+      - T-502
+    vocabulary:
+      core:
+      - lemma: чудово
+        evidence: W-238
+        forms:
+        - adv:compb:predic
+      - lemma: Дуже приємно!
+        evidence: W-305
+        forms: []
+      - lemma: як
+        evidence: W-279
+        forms:
+        - adv:pron:int:rel
+      - lemma: ви
+        evidence: W-007
+        forms:
+        - noun:anim:p:v_naz:pron:pers:2
+      incidental: []
+      recycled:
+      - W-001
+      - W-002
+      - W-074
+      - W-287
+      - W-290
+      - W-296
+      - W-298
+      - W-076
+      - W-202
+      - W-195
+      - W-226
+      - W-227
+      - W-245
+      - W-206
+      - W-236
+      - W-292
+      - W-293
+  steps:
+  - id: s1
+    kind: teach
+    teach: Play V-503 and V-504 to compare the stressed «е» in «день» with the unstressed «е» in
+      «сестра». Play V-505 and point to the second «и» in «дитина» as the stronger beat. Pair the
+      recordings with marked print, then explain the vowel tendencies from T-501 while keeping
+      Ukrainian spelling unchanged.
+      Play the familiar formal name question (V-506). Replay it with a simple line that follows
+      the speaker's high point near the beginning and the lower pitch at the end. Include the small
+      final lift in the worked line. Present the line as a guide to this recording.
+      Play the start of the reply (V-507). Show a worked formal greeting,
+      name, origin and close using the complete name and origin chunks from position 3. Model the
+      formal check-in «Як ви?» with W-279 and W-007.
+      Rehearse the brief responses paired with thanks (W-292) and the pleasant-meeting formula with the appropriate turns.
+    introduces:
+      letters: *id001
+      grammar: &id002
+      - G-a1-026
+      vocabulary:
+      - W-238
+      - W-305
+      - W-279
+      - W-007
+    uses:
+      grammar: []
+      vocabulary:
+      - W-001
+      - W-002
+      - W-074
+      - W-287
+      - W-290
+      - W-292
+      - W-293
+      - W-296
+      - W-298
+      - W-076
+      - W-202
+      - W-195
+      - W-226
+      - W-227
+      - W-245
+      - W-206
+      - W-236
+    evidence: &id003
+    - T-501
+    - T-502
+    - S-501
+    - S-502
+    - S-504
+    - S-505
+    - V-501
+    - V-503
+    - V-504
+    - V-505
+    - V-506
+    - V-507
+    - T-505
+    practice:
+    - a1
+    needs: []
+  - id: s2
+    kind: practice
+    uses:
+      grammar: *id002
+      vocabulary:
+      - W-238
+      - W-236
+      - W-305
+      - W-279
+      - W-001
+      - W-002
+      - W-007
+      - W-074
+      - W-287
+      - W-290
+      - W-292
+      - W-293
+      - W-296
+      - W-298
+      - W-195
+      - W-226
+      - W-227
+      - W-245
+      - W-206
+    evidence: *id003
+    practice:
+    - a2
+    - a3
+    needs: []
+  consolidation:
+  - a2
+  activities:
+  - id: a1
+    type: group-sort
+    placement: inline
+    focus: Play V-503 through V-505 and V-507 with unmarked print and the target vowels highlighted.
+      Sort the highlighted non-final vowels by what the learner hears, clear stressed vowels or
+      approximated unstressed vowels from T-501. Use the worked stressed «е» in «день», unstressed «е»
+      in «сестра», and the first and second «и» in «дитина». Then use the first «е» in «мене» (V-507,
+      W-296) as listening transfer. Avoid word endings. Replay each cue with its stress mark and
+      explain the pronunciation tendency while keeping spelling unchanged. Without playback, show the
+      marked examples as an unscored preview. Keep the separate text application with the verified
+      stress cues for «привіт» (W-074) and «студент» (W-226). Rehearse a reply opening from the model
+      card in either route.
+    targets:
+    - W-076
+    - W-206
+    - W-202
+    - W-296
+    - W-074
+    - W-226
+    learner_reads: []
+  - id: a2
+    type: order
+    placement: workbook
+    focus: Order acquired conversational turns to make a purposeful four-to-six-turn meeting,
+      including a check-in reply with thanks (W-292). Several orders may be natural; bind each
+      scored sequence to a clear context and explain why the key fits.
+    targets:
+    - W-238
+    - W-236
+    - W-305
+    - W-279
+    - W-007
+    - W-001
+    - W-002
+    - W-074
+    - W-292
+    learner_reads: []
+  - id: a3
+    type: quiz
+    placement: inline
+    focus: Play V-506 again without the worked pitch line. Choose between two unlabelled lines for
+      the same recording. One has its highest point near the beginning, followed by a much lower
+      ending with a small lift. The other has its highest point at the end. Score the location of
+      the highest point. Replay the recording with the matching line in feedback. If playback is
+      unavailable, show the worked line as an unscored preview.
+    targets:
+    - W-298
+    learner_reads: []
+    options: []
+  videos:
+  - evidence: V-501
+    use: Listen for familiar greetings, then practise a first meeting with the worked dialogue.
+  - evidence: V-503
+    use: Model the stressed vowel before the listening sort.
+  - evidence: V-504
+    use: Model the unstressed first vowel before the listening sort.
+  - evidence: V-505
+    use: Model the contrast between the two vowels in the child label before the listening sort.
+  - evidence: V-506
+    use: Model the formal name question's pitch movement and replay it for the listening quiz.
+  - evidence: V-507
+    use: Model the reply opening and use its first vowel as the transfer item in the listening sort.
+  practice:
+    vocabulary: core
+    stress:
+    - W-202
+    - W-206
+    - W-074
+    - W-226
+    patterns:
+    - a2
+- n: 2
+  slug: a-friendly-follow-up
+  title: Adapting a conversation for a peer
+  kind: teach
+  job: Adapt a four-to-six-turn exchange to a peer, a family photo or a familiar belonging.
+  rationale: Changing relationship and purpose makes recycling communicative. A polite regret and a neutral
+    status response are acquired chunks, with complex cases left unexplained. Belongings use already acquired
+    labels; new object vocabulary stays at position 8. English explains the task and the source-grounded
+    model. Spoken rehearsal precedes supported print. New words are chosen for this adult purpose rather
+    than to fill a vocabulary quota; no activity prompt gives its answer, and choice order is shuffled.
+  inventory:
+    phonetics:
+      letters: &id004 []
+      sounds: []
+    grammar: []
+    vocabulary:
+      core:
+      - lemma: Так собі.
+        evidence: W-303
+        forms: []
+      - lemma: На жаль.
+        evidence: W-304
+        forms: []
+      - lemma: Гарного дня!
+        evidence: W-306
+        forms: []
+      incidental: []
+      recycled:
+      - W-001
+      - W-002
+      - W-062
+      - W-074
+      - W-292
+      - W-296
+      - W-305
+      - W-238
+      - W-236
+      - W-279
+      - W-205
+      - W-081
+      - W-101
+      - W-010
+      - W-011
+      - W-193
+  steps:
+  - id: s1
+    kind: teach
+    teach: Rehearse a peer greeting, a name or family-label turn, the informal check-in «Як ти?»,
+      a short response paired with thanks (W-292), and a suitable close. Build the check-in with
+      W-279 and W-002. Add the sourced neutral status, polite regret (paired with W-062 «ні» as
+      «Ні, на жаль.» rather than a stand-alone fragment) and good-day formulas as whole chunks.
+      Use a familiar family photo or the decorated egg label from W-193 with a previously practised
+      feminine possessive phrase. Change the owner or interlocutor and adapt the exchange.
+    introduces:
+      letters: *id004
+      grammar: &id005 []
+      vocabulary:
+      - W-303
+      - W-304
+      - W-306
+    uses:
+      grammar: []
+      vocabulary:
+      - W-001
+      - W-002
+      - W-062
+      - W-074
+      - W-292
+      - W-296
+      - W-305
+      - W-238
+      - W-236
+      - W-279
+      - W-205
+      - W-081
+      - W-101
+      - W-010
+      - W-011
+      - W-193
+    evidence: &id006
+    - T-502
+    - T-504
+    - S-503
+    - S-504
+    - V-501
+    - V-502
+    - T-505
+    practice:
+    - a1
+    needs: []
+  - id: s2
+    kind: practice
+    uses:
+      grammar: *id005
+      vocabulary:
+      - W-303
+      - W-304
+      - W-306
+      - W-001
+      - W-002
+      - W-062
+      - W-074
+      - W-292
+      - W-296
+      - W-305
+      - W-238
+      - W-236
+      - W-279
+      - W-205
+      - W-081
+      - W-101
+      - W-010
+      - W-011
+      - W-193
+    evidence: *id006
+    practice:
+    - a2
+    needs: []
+  consolidation:
+  - a2
+  activities:
+  - id: a1
+    type: phrase-table
+    placement: inline
+    focus: Use a small table of acquired greeting, identity, status, thanks and closing alternatives
+      to rehearse purposeful peer exchanges. Offer a photo caption or the W-193 belonging label
+      with a practised possessive phrase for the personal detail. Every printed option uses
+      acquired words. Columns group the phrases by what they do in the exchange.
+    targets:
+    - W-303
+    - W-304
+    - W-306
+    - W-062
+    - W-292
+    - W-193
+    learner_reads: []
+  - id: a2
+    type: quiz
+    placement: workbook
+    focus: Choose a complete response fitting the Ukrainian turn and the adult situation. Start
+      each option with a capital and omit its final punctuation. Pair W-304 with W-062
+      («Ні, на жаль.») rather than offering a stand-alone fragment, and
+      pair positive status replies with W-292. Give the speaker a clear intention or mood so only
+      one reply fits each turn. Explain that cue in English after the choice and shuffle the reply
+      order.
+    targets:
+    - W-303
+    - W-304
+    - W-306
+    - W-062
+    - W-292
+    - W-236
+    - W-238
+    - W-305
+    learner_reads: []
+    options:
+    - Так собі
+    - Ні, на жаль
+    - Гарного дня
+    - Добре, дякую
+    - Чудово, дякую
+    - Дуже приємно
+  videos:
+  - evidence: V-501
+    use: Revisit familiar greetings, then use the phrase table to rehearse greeting a peer.
+  - evidence: V-502
+    use: Listen for familiar family words, then choose who to introduce from the picture.
+  practice:
+    vocabulary: core
+    stress: []
+    patterns:
+    - a2
+- n: 3
+  slug: leaving-for-the-night
+  title: Choosing a close and writing a short message
+  kind: teach
+  job: Choose a suitable night-time or daytime close and complete a short written message.
+  rationale: A farewell depends on the situation rather than on memorising a list. The attested night-time
+    interjection supplies the required distinction while unresolved courtesy expressions remain withheld.
+    English explains the task and the source-grounded model. Spoken rehearsal precedes supported print.
+    New words are chosen for this adult purpose rather than to fill a vocabulary quota; no activity prompt
+    gives its answer, and choice order is shuffled.
+  inventory:
+    phonetics:
+      letters: &id007 []
+      sounds: []
+    grammar: []
+    vocabulary:
+      core:
+      - lemma: добраніч
+        evidence: W-273
+        forms:
+        - intj
+      incidental: []
+      recycled:
+      - W-287
+      - W-288
+      - W-289
+      - W-290
+      - W-292
+      - W-293
+      - W-294
+      - W-200
+      - W-220
+      - W-305
+      - W-306
+      - W-303
+      - W-238
+      - W-236
+      - W-001
+      - W-002
+  steps:
+  - id: s1
+    kind: teach
+    teach: Model W-273 («Добраніч!») from S-501 and its word record as a wish for a good night
+      when saying goodbye at bedtime. Contrast it with the time-of-day greetings
+      (W-288 «Доброго ранку!», W-287, W-289 «Добрий вечір!», T-502; recycling W-200 «вечір» and
+      W-220 «ніч») and with the acquired closings. Model W-290 («До побачення!») as a neutral
+      goodbye for familiar and unfamiliar listeners. Model W-294 («Бувай!») as a short casual
+      goodbye to one familiar person and W-306 («Гарного дня!») as a daytime wish. Use the familiar courtesy sequence
+      in T-502 (including W-292 thanks and W-293 apology where relevant), then write a supported
+      short message with a chosen greeting, a personal detail, thanks (W-292) and an appropriate
+      close. Do not introduce the separate unresolved sweet-dreams expression.
+    introduces:
+      letters: *id007
+      grammar: &id008 []
+      vocabulary:
+      - W-273
+    uses:
+      grammar: []
+      vocabulary:
+      - W-287
+      - W-288
+      - W-289
+      - W-290
+      - W-292
+      - W-293
+      - W-294
+      - W-200
+      - W-220
+      - W-305
+      - W-306
+      - W-303
+      - W-238
+      - W-236
+      - W-001
+      - W-002
+    evidence: &id009
+    - T-502
+    - S-501
+    - S-503
+    - S-504
+    - V-501
+    - T-505
+    practice:
+    - a1
+    needs: []
+  - id: s2
+    kind: practice
+    uses:
+      grammar: *id008
+      vocabulary:
+      - W-273
+      - W-287
+      - W-288
+      - W-289
+      - W-290
+      - W-292
+      - W-293
+      - W-294
+      - W-200
+      - W-220
+      - W-305
+      - W-306
+      - W-303
+      - W-238
+      - W-236
+      - W-001
+      - W-002
+    evidence: *id009
+    practice:
+    - a2
+    needs: []
+  consolidation:
+  - a2
+  activities:
+  - id: a1
+    type: quiz
+    placement: inline
+    focus: Choose a greeting or closing for each adult scene. Ask for the greeting that names the
+      evening, a wish for a good night at bedtime, a wish for a good day, a neutral goodbye suitable
+      for someone just met at any time of day, or a one-word casual goodbye to one familiar person
+      during the day. Give each scene its own shuffled options using acquired distractors. Say each
+      chosen formula aloud and explain the purpose in feedback.
+    targets:
+    - W-273
+    - W-289
+    - W-306
+    - W-290
+    - W-294
+    - W-287
+    learner_reads: []
+    options:
+    - Добрий вечір!
+    - Добраніч!
+    - Гарного дня!
+    - До побачення!
+    - Бувай!
+    - Добрий день!
+  - id: a2
+    type: fill-in
+    placement: workbook
+    focus: Complete short written messages for contrasting adult recipients and times of day. Give
+      each blank two to four independent options. Ask for an evening greeting, thanks, a wish for
+      a good day, or a wish for a good night at bedtime. For the neutral goodbye, ask for wording
+      suitable for someone just met at any time of day. For the casual goodbye, ask for one word
+      to close a daytime message to one familiar person. Explain each cue in the key, then fix a
+      mismatched closing in a worked message.
+    targets:
+    - W-273
+    - W-289
+    - W-306
+    - W-290
+    - W-292
+    - W-294
+    - W-305
+    learner_reads: []
+    options:
+    - Добрий вечір!
+    - Добраніч!
+    - Гарного дня!
+    - До побачення!
+    - Бувай!
+    - Дякую!
+  videos:
+  - evidence: V-501
+    use: Revisit the first meeting, then choose a closing for the two message scenes.
+  practice:
+    vocabulary: core
+    stress: []
+    patterns:
+    - a2
+- n: 4
+  slug: my-purposeful-first-conversation
+  title: A first meeting and follow-up
+  kind: recap
+  job: Sustain and adapt a first-contact exchange, then leave a short written message.
+  rationale: Use acquired language to accomplish a chosen adult purpose. The learner makes meaningful
+    choices, then checks the result against the stated criteria. This task replaces a second exercise
+    set; it introduces nothing.
+  inventory:
+    phonetics:
+      letters: []
+      sounds: []
+    grammar: []
+    vocabulary:
+      core: []
+      incidental: []
+      recycled:
+      - W-001
+      - W-002
+      - W-007
+      - W-062
+      - W-074
+      - W-287
+      - W-288
+      - W-289
+      - W-290
+      - W-292
+      - W-293
+      - W-294
+      - W-296
+      - W-298
+      - W-195
+      - W-200
+      - W-220
+      - W-226
+      - W-227
+      - W-245
+      - W-205
+      - W-081
+      - W-101
+      - W-010
+      - W-011
+      - W-193
+      - W-238
+      - W-236
+      - W-305
+      - W-279
+      - W-303
+      - W-304
+      - W-306
+      - W-273
+  steps:
+  - id: s1
+    kind: recap
+    uses:
+      grammar:
+      - G-a1-026
+      vocabulary:
+      - W-001
+      - W-002
+      - W-007
+      - W-062
+      - W-074
+      - W-287
+      - W-288
+      - W-289
+      - W-290
+      - W-292
+      - W-293
+      - W-294
+      - W-296
+      - W-298
+      - W-195
+      - W-200
+      - W-220
+      - W-226
+      - W-227
+      - W-245
+      - W-205
+      - W-081
+      - W-101
+      - W-010
+      - W-011
+      - W-193
+      - W-238
+      - W-236
+      - W-305
+      - W-279
+      - W-303
+      - W-304
+      - W-306
+      - W-273
+    evidence:
+    - T-501
+    - T-502
+    - T-504
+    - S-501
+    - V-501
+    - V-506
+    - T-505
+    practice: []
+    needs: []
+    task:
+      id: my-purposeful-first-conversation-task
+      action: personalize
+      context_en: You meet an adult course participant or receive a brief message from a peer. Choose
+        the person, purpose and whether it is daytime or night-time.
+      instruction_en: Create a four-to-six-turn exchange using an appropriate greeting, a personal or
+        fictional detail, a response and a purposeful close. Use the practised check-in form for the
+        chosen recipient if the exchange asks how they are. Include a family label or an acquired belonging
+        label where it serves your chosen situation. Answer the recorded name question or read the worked
+        opening card. Play both roles or work with a partner. Then write a short message changing the
+        recipient or time of day. Check the reply and closing against the worked example for your situation.
+      response_mode: spoken_or_written
+      success_criteria_en:
+      - The exchange has four to six connected turns with a clear purpose.
+      - The chosen register fits the recipient.
+      - The reply provides the detail requested by the question or prompt card.
+      - The closing fits the selected time and context.
+      - The supported message communicates a chosen detail without copying a whole model.
+      - The two vowel families and familiar stress remain intelligible.
+      learner_reads:
+      - ref: T-502
+        words:
+        - Привіт!
+        - Добрий день!
+        - До побачення!
+  consolidation: []
+  activities: []
+  videos:
+  - evidence: V-501
+    use: Revisit the first meeting as an optional warm-up before you create your own dialogue.
+  practice:
+    vocabulary: core
+    stress: []
+    patterns: []

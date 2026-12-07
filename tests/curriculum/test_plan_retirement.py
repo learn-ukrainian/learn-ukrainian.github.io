@@ -109,7 +109,8 @@ def test_discovery_without_record_and_cross_checks_remain_strict(tmp_path):
     assert cross.load_level_plans(tmp_path).by_position[1][0] == "ordinary"
 
 
-def test_real_three_exact_plan_hashes_are_retired(tmp_path):
+def test_real_exact_plan_hashes_are_retired(tmp_path):
+    """The #10108 retirements and the D4 retirement of the eight promoted fresh A1 plans (#13778)."""
     root = Path(__file__).resolve().parents[2]
     directory = root / "curriculum/l2-uk-en/lesson-plans/a1"
     record = retirement_record(directory)
@@ -117,6 +118,14 @@ def test_real_three_exact_plan_hashes_are_retired(tmp_path):
         ("sounds-letters-and-hello", 1),
         ("reading-ukrainian", 2),
         ("special-signs", 3),
+        ("introduction-to-ukrainian", 1),
+        ("sounds-letters-and-hello", 2),
+        ("who-am-i", 3),
+        ("my-family", 4),
+        ("reading-ukrainian", 5),
+        ("first-conversations", 6),
+        ("checkpoint-first-contact", 7),
+        ("things-have-gender", 8),
     ]
     arc = json.loads((root / "site/src/data/arc-a1.json").read_text())
     assert active_plan_paths(directory) == sorted(
@@ -124,14 +133,17 @@ def test_real_three_exact_plan_hashes_are_retired(tmp_path):
         for position in arc["positions"]
         if position["lessons"] is not None
     )
-    # Historical bytes stay reproducible in shallow CI checkouts, alongside live replacements.
+    # Historical bytes stay reproducible in shallow CI checkouts, alongside live replacements:
+    # each retired entry reads the fixture whose bytes match its sha256, never a live plan that a
+    # replacement may have rewritten. special-signs keeps its retired bytes on disk.
     shutil.copyfile(directory / "_retired.yaml", tmp_path / "_retired.yaml")
     fixtures = Path(__file__).parent / "fixtures/retired_plans"
+    by_digest = {hashlib.sha256(fixture.read_bytes()).hexdigest(): fixture for fixture in fixtures.glob("*.yaml")}
     for entry in record["plans"]:
         path = directory / f"{entry['slug']}.yaml"
-        if entry["slug"] in {"reading-ukrainian", "sounds-letters-and-hello"}:
+        if entry["slug"] != "special-signs":
             path = tmp_path / path.name
-            shutil.copyfile(fixtures / path.name, path)
+            shutil.copyfile(by_digest[entry["sha256"]], path)
         assert hashlib.sha256(path.read_bytes()).hexdigest() == entry["sha256"]
         with pytest.raises(PlanError, match="plan_retired"):
             load_plan(path)
