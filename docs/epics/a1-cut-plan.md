@@ -1,6 +1,6 @@
 # A1 cut plan: the earlier A1 course, cut into lessons and fixed
 
-> Owner decision record: the owner approved this plan on 2026-12-07 (A1-PHASED-1207), phase by phase with the recommended defaults D1-D6; the owner reviews phase 1 before phase 2. Committed verbatim from the staged plan (sha256 `675fb61aeedc4ba0aabe81be7e74f770bc9b6ea6a824889b71fc7ce5622e1a7d`) except one path in section 6, replaced with plain words. The appendices are frozen audit evidence. Rules: [`fresh-build-requirements.md`](fresh-build-requirements.md) (A1 adapt mode), decision `dec-021` in [`../decisions/decisions.yaml`](../decisions/decisions.yaml).
+> Decision record: A1-PHASED-1207 (2026-12-07) adopts this plan phase by phase with the recommended defaults D1-D6; phase 1 is reviewed before phase 2. Committed verbatim from the staged plan (sha256 `675fb61aeedc4ba0aabe81be7e74f770bc9b6ea6a824889b71fc7ce5622e1a7d`) except one path in section 6, replaced with plain words. The appendices are frozen audit evidence. Rules: [`fresh-build-requirements.md`](fresh-build-requirements.md) (A1 adapt mode), decision `dec-021` in [`../decisions/decisions.yaml`](../decisions/decisions.yaml).
 
 Decision page for the owner. Prepared by turn-a1-23 (2026-12-07) from two independent audits of all 55 old A1 modules (`curriculum/l2-uk-en/a1-v1/`, main 1b67b54ad2), each Ukrainian claim checked with the Sources dictionaries, plus a pilot of module 1 (section 6).
 
