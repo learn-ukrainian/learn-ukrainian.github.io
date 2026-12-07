@@ -180,7 +180,8 @@ _PRE_REV2_PLAN_SCHEMA_SHA = "112982f5ff3a7477596a52dce0003e3c7cf9579c98a41eca068
 # about-lesson / overview_en plan revision (#13730), or before the per-lesson
 # R-30 orientation revision (C-9741 / D3), or before the writer-contract
 # about-lesson display Ukrainian rule (#13751, which changes only the contract's
-# doc_sha256 in the decisions record) can retain these exact pre-revision
+# doc_sha256 in the decisions record), or before the optional observe practice
+# and numeric option_range plan fields (#13782) can retain these exact pre-revision
 # pins. Both ends are pinned so a later input change still makes a review stale.
 _A1_CHOICE_REVISION_PINS: dict[str, tuple[frozenset[str], str]] = {
     _PLAN_SCHEMA_REL: (
@@ -188,8 +189,9 @@ _A1_CHOICE_REVISION_PINS: dict[str, tuple[frozenset[str], str]] = {
             _PRE_REV2_PLAN_SCHEMA_SHA,
             "c6fe7a400a722b8e0d2b2377bf6c7d230ed9605b78088bcc9e472dc0f014cfca",
             "a4cbe798ab4cf56ae56edd4530cf2c369c69ded77fe62687062629c6b5f8d8ad",
+            "d7da5509299b2985477a7443ffa801888e2b06010369651b25e724d0ec94e2c5",
         }),
-        "d7da5509299b2985477a7443ffa801888e2b06010369651b25e724d0ec94e2c5",
+        "f669c531e5be8cd07291cc641bc3d162ece862338bd062c80411bb61834fe2e3",
     ),
     "scripts/curriculum/validate/placement_table.yaml": (
         frozenset({

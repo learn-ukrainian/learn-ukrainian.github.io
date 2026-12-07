@@ -13,6 +13,7 @@ from scripts.build.fresh.record_choices import (
     REQUIRED_CHOICE_ACTIVITIES,
     ChoiceError,
     ChoiceRecords,
+    drill_option_range_error,
     is_ukrainian_text,
     source_kinds,
 )
@@ -369,6 +370,34 @@ def check_choice_plans(
             if not check_choices:
                 continue
 
+            if "practice" in activity:
+                # R2 on the clip models, then the same binding the assembler applies (cited playable audio).
+                for index, entry in enumerate(activity["practice"], 1):
+                    if isinstance(entry, dict) and isinstance(entry.get("host"), dict):
+                        _check_untaught_record(
+                            report,
+                            entry["host"].get("ref"),
+                            lesson_n=n,
+                            step_id=step_id,
+                            label=label,
+                            item_index=index,
+                            avail_words=avail_words,
+                            avail_letters=avail_letters,
+                            avail_grammar=avail_grammar,
+                            plan_words=plan_words,
+                            plan_letters=plan_letters,
+                            plan_grammar=plan_grammar,
+                            videos_by_id=videos_by_id,
+                            waived_missing_prior=waived_missing_prior,
+                        )
+                if records is not None:
+                    try:
+                        records.practice_plan(activity)
+                    except ChoiceError as error:
+                        report.failures.append(
+                            Outcome(codes.A1_CHOICE_UNREPRESENTABLE, f"{label} practice: {error}", n, step_id)
+                        )
+
             declarations = activity.get("item_kinds")
             if activity_type not in CHOICE_ACTIVITIES:
                 if declarations is not None:
@@ -382,6 +411,8 @@ def check_choice_plans(
                     Outcome(codes.A1_CHOICE_UNDECLARED, f"{label}: item count and representability are unknown", n, step_id)
                 )
                 continue
+            if range_error := drill_option_range_error(declarations):
+                report.failures.append(Outcome(codes.A1_CHOICE_UNREPRESENTABLE, f"{label}: {range_error}", n, step_id))
             for index, item in enumerate(declarations, 1):
                 source = item["options_from"]
                 if item["kind"] == "teach-content" or source == "teach-options":

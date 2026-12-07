@@ -3207,6 +3207,20 @@ def check_9_stress_and_render(
         if act_payload.get("type") in _PAGE_INSTRUCTION_FIELD and act_payload.get("instruction"):
             act_payload["title"] = act_payload["instruction"]
         act_payload["title"] = mdx_safe_text(act_payload["title"])
+        if "practice" in act_payload:
+            # Plan-bound practice clips play in place, so each carries its credit at point of use.
+            page_practice: list[dict[str, Any]] = []
+            for entry in act_payload["practice"]:
+                clip = entry.get("clip")
+                if clip is None:
+                    page_practice.append({})
+                    continue
+                try:
+                    clip_credit = publication.audio_attribution(videos_by_id[clip["ref"]])
+                except (KeyError, ValueError) as exc:
+                    return CheckResult(check=9, passed=False, reason=f"practice_clip_credit_missing: {exc}", layer="pack")
+                page_practice.append({"audio": {"src": clip["src"], "credit": clip_credit}})
+            act_payload["practice"] = page_practice
         # The parser already preserves host metadata in each quiz question. Resolve
         # media here from the locked pack rather than accepting a writer-supplied URL.
         for item in act_payload.get("items") or []:

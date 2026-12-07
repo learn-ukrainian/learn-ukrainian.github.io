@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, test, expect } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { evaluate } from '@mdx-js/mdx';
 import * as runtime from 'react/jsx-runtime';
 import { readFileSync } from 'node:fs';
@@ -61,6 +61,33 @@ describe('Observe instructions', () => {
     expect(screen.getByText('Observe instruction fixture')).toBeInTheDocument();
     expect(screen.getByText('first')).toBeInTheDocument();
     expect(screen.getByText('Notice the pattern.')).toBeInTheDocument();
+  });
+});
+
+describe('Observe practice', () => {
+  // Defect class: a practice model (the printed answer) renders before the learner's check action,
+  // or a task loses its in-place credited clip.
+  test('practice items keep each model hidden until checked', () => {
+    const practice = [
+      { audio: { src: '/audio/a1/letter-a.mp3', credit: { text: 'Audio: Speaker, Publisher', url: 'https://example.test/credit' } } },
+      {},
+    ];
+    const { container } = render(
+      <Observe examples={['А а', 'ма']} practice={practice} instruction={instruction} prompt="Compare." isUkrainian={false} />,
+    );
+    expect(screen.getByText('Practice')).toBeInTheDocument();
+    expect(screen.queryByText('А а')).toBeNull();
+    expect(screen.queryByText('ма')).toBeNull();
+    expect(container.querySelectorAll('[data-activity="practice-model"]')).toHaveLength(0);
+    const audio = container.querySelectorAll('[data-activity="practice-clip"] audio');
+    expect(audio).toHaveLength(1);
+    expect(audio[0].getAttribute('src')).toBe('/audio/a1/letter-a.mp3');
+    expect(screen.getByRole('link', { name: 'Audio: Speaker, Publisher' }).getAttribute('href')).toBe('https://example.test/credit');
+
+    fireEvent.click(screen.getAllByRole('button', { name: 'Check' })[0]);
+    expect(screen.getByText('А а')).toBeInTheDocument();
+    expect(screen.queryByText('ма')).toBeNull();
+    expect(screen.getAllByRole('button', { name: 'Check' })).toHaveLength(1);
   });
 });
 

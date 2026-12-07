@@ -1269,7 +1269,36 @@
   background: #003b80;
 }
 
-[data-theme='dark'] .observeExamples {
+.practiceItems {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.practiceItem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--lu-state-active);
+  border-radius: 8px;
+}
+
+.practiceItem audio {
+  max-width: 100%;
+}
+
+.practiceModel {
+  font-size: 15px;
+  line-height: 1.6;
+  font-weight: 600;
+}
+
+[data-theme='dark'] .observeExamples,
+[data-theme='dark'] .practiceItem {
   background: rgba(0, 87, 183, 0.15);
 }
 

@@ -60,6 +60,10 @@ const HELP_TEXT: Record<string, { title: string; description: string }> = {
     title: 'Observe the Pattern',
     description: 'Study the examples carefully and try to discover the grammar pattern before it\'s explained. Look for similarities in word endings, structure, or meaning.',
   },
+  'practice': {
+    title: 'Practice',
+    description: 'Do each task first: play its clip if it has one, then write or say your answer. Press Check to compare your work with the model.',
+  },
   'essay-response': {
     title: 'Essay Response',
     description: 'Write a structured essay in response to the prompt. Use the rubric to guide your writing and compare with the model answer.',
@@ -134,6 +138,10 @@ const HELP_TEXT_UA: Record<string, { title: string; description: string }> = {
   'observe': {
     title: 'Спостереження за мовою',
     description: 'Уважно вивчіть приклади та спробуйте самостійно знайти граматичну закономірність. Звертайте увагу на закінчення слів, структуру або значення.',
+  },
+  'practice': {
+    title: 'Практика',
+    description: 'Спочатку виконайте кожне завдання: увімкніть запис, якщо він є, потім напишіть або скажіть відповідь. Натисніть «Перевірити», щоб порівняти свою роботу зі зразком.',
   },
   'essay-response': {
     title: 'Есе-відповідь',
