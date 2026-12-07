@@ -7,8 +7,8 @@
 
 ## The rule
 
-**A new test is approved only when it names the defect class it can fail for (in the test
-name or docstring) and falls in no D class.**
+**The CTO approves a specific new test only when it names the defect class it can fail for
+(in the test name or docstring) and falls in no D class.**
 
 D1–D7 are "do not write". K1–K13 are "must test". K (protected) is evaluated first and
 overrides every D class. Unresolved protection means keep the test.
@@ -25,13 +25,13 @@ All qualifiers of a class must hold. Each of the eleven
 mapping.
 
 - **D1** asserts only what something else already enforces, and that enforcer is kept:
-  a runtime-enforced schema/validator another kept test exercises (`lint-duplicate`), a
-  linter or type checker CI already runs on the file (`lint-duplicate`), or the
-  behaviour of Python, pytest or a third-party library, whose own suite owns it
-  (`library-behaviour`). Python annotations are not runtime enforcement for untrusted
+  a runtime-enforced schema/validator another kept test exercises, or a schema check, linter
+  or type checker that CI already runs and that fails on the same defect (imports, types,
+  syntax, schema-required fields: `lint-duplicate`), or the behaviour of Python, pytest or a
+  third-party library, whose own suite owns it (`library-behaviour`). Python annotations are not runtime enforcement for untrusted
   input; schema-rejection tests (e.g. agentic-machinery/machinery `tests/api/test_fleet_board_v1.py:80-110`) stay.
-- **D2** asserts only that a mock was called, or that a fake returned what the test told it
-  to return (`mock-tautology`), where the call is not itself the contract. Interaction
+- **D2** asserts only that a mock was called or got the arguments the test passed, or that a
+  fake returned what the test told it to return (`mock-tautology`), where the call is not itself the contract. Interaction
   contracts stay: dispatch destination, read-only access, no network/process launch,
   exactly-once cleanup (e.g. `tests/test_mcp_sources_server.py:823-827`).
 - **D3** import/smoke test duplicated by a behaviour test AND not a clean-process
@@ -49,8 +49,9 @@ mapping.
   replacement passes (agentic-machinery/machinery `tests/api/test_context_cost.py`,
   agentic-machinery/machinery `tests/api/test_fleet_board_ops.py:92-120`). Deterministic-clock tests are never
   "timer" tests.
-- **D6** change-detector assertions: incidental wording (`prose-pinning`), format or
-  structure no consumer reads (`structure-pinning`), or a constant, default or config
+- **D6** change-detector assertions: incidental words, headings or line counts of Markdown, rules, skills, help or messages
+  (`prose-pinning`), or DOM, HTML, JSON key order or snapshot text no consumer reads
+  (`structure-pinning`), or a constant, default or config
   value equal to its own literal (`config-echo`). Required CLI help sections and exit-code
   descriptions (`agents_extensions/shared/rules/cli-help-standard.md:11-26`; e.g.
   `tests/hygiene/test_retention_engine_cli_help.py:19-24`), operational messages that
@@ -74,8 +75,8 @@ mapping.
 | `timing-flaky` | D5 |
 
 K comes first for carve-outs: a clean-process import check is K10, a snapshot or structure
-a consumer reads is K10, and a test tied to a named bug is K7, so none of them is caught by
-a D class above.
+that is itself a public output or contract another component reads is K10, and a test tied
+to a named bug is K7, so none of them is caught by a D class above.
 
 ## Must test (K1–K13, protected)
 
