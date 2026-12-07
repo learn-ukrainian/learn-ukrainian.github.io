@@ -1038,12 +1038,29 @@ Task-record maintenance remains available through
 
 ## Build & Validation Workflow
 
-Use two entry points depending on the job:
+Choose the entry point for the job.
 
 | Need | Entry point |
 | --- | --- |
 | Full module build | `.venv/bin/python scripts/build/v7_build.py {level} {slug} --worktree` |
+| Render reviewed routes for a fresh-build module | `.venv/bin/python -m scripts.build.fresh publish {level} {slug}` |
 | Validate existing content | `npm run audit`, `npm run pipeline`, `npm run generate:json` |
+
+### Publish reviewed fresh-build lessons
+
+After recording the module verdict, run the publication step from the same
+checkout before opening the content PR.
+
+```bash
+.venv/bin/python -m scripts.build.fresh publish a1 sounds-letters-and-hello
+```
+
+The command requires the findings database and a current module verdict of
+`APPROVE`. It sets `build_status: reviewed`, removes the draft flag from
+each generated lesson, and lists the updated pages. A missing, stale, or
+non-approving verdict leaves the lesson files as they were and exits with
+a reason. A1 adapt modules use the verdict from their promoted module plan.
+The A1 phase review and Pages release steps still apply.
 
 ### `scripts/build/v7_build.py`
 
