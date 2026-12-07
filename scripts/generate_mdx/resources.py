@@ -6,6 +6,7 @@ resource merging/deduplication, and vocabulary table formatting.
 
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -478,10 +479,39 @@ def _format_linked_resource(item: dict) -> str:
     url = _public_resource_url(item)
     title = _public_resource_text(item.get('title')) or url or '—'
     desc = _public_resource_description(item)
+    credit = item.get("credit") if role == "audio" else None
+    if credit:
+        label = _audio_link_mdx(url, title) if url else f"**{mdx_safe_text(title)}**"
+        return f"> - {icon} {label} — {audio_credit_mdx(credit)}"
     title = mdx_safe_text(title)
     label = f"[{title}]({mdx_safe_text(url)})" if url else f"**{title}**"
     suffix = f" — {mdx_safe_text(desc)}" if desc else ""
     return f"> - {icon} {label}{suffix}"
+
+
+def audio_credit_mdx(credit: dict[str, str]) -> str:
+    return _audio_link_mdx(credit["url"], credit["text"])
+
+
+def _audio_link_mdx(url: str, text: str) -> str:
+    # Keep credit text visible to the emitted-page reader. Escape Markdown
+    # syntax as well as MDX expressions before placing it in the anchor.
+    label = re.sub(r"[\[\]*_~]", lambda match: f"&#{ord(match[0])};", mdx_safe_text(text))
+    return f'<a href={{{json.dumps(url)}}}>{label}</a>'
+
+
+def audio_vocabulary_mdx(clips: list[dict]) -> str:
+    """Render a listening-only vocabulary entry without printing its Ukrainian script."""
+    entries = []
+    for clip in clips:
+        title = clip["title"]
+        entries.append(
+            f'**{mdx_safe_text(title)}**\n\n'
+            f'<audio controls preload="none" src={{{json.dumps(clip["url"])}}} '
+            f'aria-label={{{json.dumps(title)}}} />\n\n'
+            f'{audio_credit_mdx(clip["credit"])}'
+        )
+    return "\n\n".join(entries)
 
 
 def format_resources_for_mdx(resources: dict | list, is_ukrainian_forced: bool = False) -> str:

@@ -32,6 +32,7 @@ from .converters import (
 )
 from .reading_links import reading_href_for, reading_title_for
 from .resources import (
+    audio_vocabulary_mdx,
     edit_embed_youtube_video_links,
     format_resources_for_mdx,
     vocab_items_to_components,
@@ -441,6 +442,8 @@ def generate_mdx(
     word_card_links: LessonCardLinks | None = None,
     word_card_link_report: list[dict] | None = None,
     include_activities_tab: bool = True,
+    audio_vocabulary: list[dict] | None = None,
+    workbook_only: bool = False,
 ) -> str:
     """Convert markdown content to MDX.
 
@@ -463,6 +466,8 @@ def generate_mdx(
         word_card_link_report: Optional destination for every linked or unresolved row.
         include_activities_tab: When False (e.g. ``about`` lessons with no activities),
             omit the Activities/Вправи tab instead of rendering an empty placeholder.
+        audio_vocabulary: Validated clips for vocabulary taught by ear.
+        workbook_only: Show just the workbook exercises when present.
     """
     def edit(text: str) -> EditLog:
         """A log of one transform's edits; recorded only when a map is carried."""
@@ -637,6 +642,7 @@ sidebar:
             unit_map.track(("activity", activity_id, occurrence), start, end, lesson_content[start:end])
 
     # --- TAB 2: Vocabulary ---
+    vocab_content = ""
     if vocab_items:
         vocab_header = "\u0421\u043b\u043e\u0432\u043d\u0438\u043a" if is_ukrainian_forced else "Vocabulary"
         atlas_hrefs = None
@@ -649,8 +655,13 @@ sidebar:
         )
         # Strip the H2 header - the tab label serves as the header
         vocab_content = re.sub(r'^## [^\n]+\n+', '', vocab_content)
-    else:
-        no_vocab_msg = "\u041d\u0435\u043c\u0430\u0454 \u0441\u043b\u043e\u0432\u043d\u0438\u043a\u0430 \u0434\u043b\u044f \u0446\u044c\u043e\u0433\u043e \u043c\u043e\u0434\u0443\u043b\u044f." if is_ukrainian_forced else "No vocabulary for this module."
+    if audio_vocabulary:
+        vocab_content = "\n\n".join(filter(None, (vocab_content, audio_vocabulary_mdx(audio_vocabulary))))
+    if not vocab_content:
+        if fresh:
+            no_vocab_msg = "Немає словника для цього уроку." if is_ukrainian_forced else "No vocabulary for this lesson."
+        else:
+            no_vocab_msg = "Немає словника для цього модуля." if is_ukrainian_forced else "No vocabulary for this module."
         vocab_content = f"*{no_vocab_msg}*"
 
     # --- TAB 3: Activities ---
@@ -676,6 +687,8 @@ sidebar:
             fresh=fresh,
             bilingual_pointers=is_a1,
         )
+        if workbook_only and any(activity_id is not None for activity_id, _ in activity_parts):
+            activity_parts = [(activity_id, mdx) for activity_id, mdx in activity_parts if activity_id is not None]
         activities_content = '\n\n'.join(mdx for _activity_id_or_none, mdx in activity_parts)
         if not activities_content.strip() and injected_activity_ids:
             activities_content = f"*{no_workbook_msg}*"
