@@ -126,6 +126,7 @@ BUDGET_TERMINAL = "budget_terminal"
 PROMPT_SHA256_UNATTESTABLE = "prompt_sha256_unattestable"
 REVIEW_RETURN_TASK_MISMATCH = "review_return_task_mismatch"
 PREVIOUS_LEDGER_MISMATCH = "previous_ledger_mismatch"
+FINDINGS_DB_NOT_SHARED = "findings_db_not_shared"
 # Rules core P2: a Ukrainian review runs these Sources operations. An APPROVE whose ledger has no successful
 # receipt of one is rejected with ``required_source_missing_<tool>``, one code per missing operation.
 REQUIRED_APPROVAL_SOURCES = ("verify_words", "query_cefr_level", "check_russian_shadow")
@@ -673,6 +674,19 @@ def record_return(
     lesson_n = manifest["lesson"] if kind == "lesson" else None
     canary = _canary_directory(root, manifest_path, manifest)
     directory = canary or fixloop.state_dir(root, level, slug)
+    if kind == "lesson" and canary is None and seed_id is None and os.getenv("LEARN_UKRAINIAN_DISPATCH_TASK_ID"):
+        shared_db = findings_db.db_path(level, root)
+        resolved_shared_db = shared_db.resolve()
+        scratch = os.getenv("LU_TASK_SCRATCH")
+        if (db_path is not None and db_path.resolve() != resolved_shared_db) or (
+            scratch and resolved_shared_db.is_relative_to(Path(scratch).resolve())
+        ):
+            raise RecordError(
+                "dispatched lesson recording requires the configured shared findings database. "
+                "Omit --db and check the durable state binding",
+                FINDINGS_DB_NOT_SHARED,
+            )
+        db_path = shared_db
     writer_directory = directory
     if writer_record_dir is not None:
         writer_directory = writer_record_dir.resolve()
@@ -1282,7 +1296,7 @@ def build_parser() -> argparse.ArgumentParser:
         description=(
             "Record one review attempt of the fresh build: validate the return with the active validator, save it,\n"
             "and on acceptance write the attempts and findings rows, then project the verdict file the landing reads,\n"
-            "settle items and budgets in batch_state/review-findings/<level>.sqlite (#8430).\n"
+            "settle items and budgets in the configured shared batch_state/review-findings/<level>.sqlite (#8430).\n"
             "Use once per attempt, after the review seat returns. With --failure, record a review that returned\n"
             "nothing (timeout, crash, no deliverable) or count a rejected return as a failed review.\n"
             "Do NOT use it to judge a review: it re-implements no rejection of scripts.review.validate."
@@ -1359,7 +1373,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--repo-root", type=Path, default=None, help="repository root (default: this repository)")
     parser.add_argument(
         "--db", type=Path, default=None,
-        help="findings database (default: batch_state/review-findings/<level>.sqlite, or review-findings.sqlite beside a canary manifest)",
+        help=(
+            "findings database (default: batch_state/review-findings/<level>.sqlite under the configured state root, "
+            "or review-findings.sqlite beside a canary manifest). Dispatched lesson reviews of record require the "
+            "shared database (findings_db_not_shared)"
+        ),
     )
     parser.add_argument("--tasks-dir", type=Path, default=None, help="dispatch records (default: batch_state/tasks)")
     parser.add_argument(
