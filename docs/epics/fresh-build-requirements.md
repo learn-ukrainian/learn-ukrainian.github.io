@@ -71,8 +71,13 @@ Each requirement has an id so plans, prompts, gates and reviews can cite it.
 chose the old course as the base. A1 is the old A1 course (`curriculum/l2-uk-en/a1-v1/`) cut
 into one-job lessons and fixed, as [`a1-cut-plan.md`](a1-cut-plan.md) sets out. Its cut map
 (§5) gives each lesson's job, the old module blocks it takes and the fixes it applies; it stands
-in for the module plan's `lessons[]`, and one review of the cut map per phase stands in for the
-Contract 1 plan review. For each lesson the writer receives, as labelled input, only the old
+in for the module plan's `lessons[]`. For A1 the per-module Contract 1 plan review and plan
+promotion cycle is replaced by one review of the cut map per phase (cut plan §3, §4); the lesson
+reviews stay: Contract 2, the teacher review against Ukrainian Lessons (check 7) and the
+fresh-learner test (check 8). Adapted lessons take the canonical `/a1/<old-slug>/<n>/` routes, and
+the cut-phase plan entries replace the fresh A1 plan inputs for those slugs (D4); `/a1-v1/` stays
+published. Publishing a phase still needs the owner's preview review and a current Pages GO.
+For each lesson the writer receives, as labelled input, only the old
 blocks the cut map names, and adapts and fixes them; it may not reach other old text. The engine
 records lineage per block (kept, adapted, replaced, new) and the input hash in the lesson
 manifest. Old plans stay out of the inputs. Adapt mode changes inputs, never gates: VESUM and
