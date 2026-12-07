@@ -1,7 +1,7 @@
 ---
 import '../styles/course.css';
 import ChromeText from '../components/chrome/ChromeText.astro';
-import type { ChromeKey } from '../lib/i18n/chrome';
+import type { ChromeKey, ChromeLocale } from '../lib/i18n/chrome';
 import { a1PrimaryHref, a1SecondaryEdition } from '../lib/a1-entry';
 
 type NavItem = {
@@ -37,6 +37,8 @@ type Props = {
   description?: string;
   eyebrow?: string;
   eyebrowKey?: ChromeKey;
+  /** Per-locale eyebrow for values a fixed chrome key cannot hold (e.g. "Lesson 3"). */
+  eyebrowLocales?: Record<ChromeLocale, string>;
   subtitle?: string;
   subtitleKey?: ChromeKey;
   currentPath?: string;
@@ -53,6 +55,7 @@ const {
   description,
   eyebrow = 'Learn Ukrainian',
   eyebrowKey,
+  eyebrowLocales,
   subtitle = description,
   subtitleKey,
   currentPath = '/',
@@ -385,7 +388,11 @@ const isActive = (href: string) => {
             heroVariant === 'unavailable' && 'unavailable',
           ]}>
             <div class="lu-hero-inner">
-              <span class="lu-badge">{eyebrowKey ? <ChromeText k={eyebrowKey} /> : eyebrow}</span>
+              <span class="lu-badge">{eyebrowKey
+                ? <ChromeText k={eyebrowKey} />
+                : eyebrowLocales
+                  ? <span class="lu-i18n"><span data-loc="en" lang="en">{eyebrowLocales.en}</span><span data-loc="uk" lang="uk">{eyebrowLocales.uk}</span></span>
+                  : eyebrow}</span>
               <h1>{titleKey ? <ChromeText k={titleKey} /> : title}</h1>
               {(subtitleKey || subtitle) && <p>{subtitleKey ? <ChromeText k={subtitleKey} /> : subtitle}</p>}
             </div>
