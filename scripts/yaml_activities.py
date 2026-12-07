@@ -2614,7 +2614,7 @@ class ActivityParser:
         return (
             f"### {self._escape_jsx(heading)}\n\n"
             f"<PerformanceActivity client:only='react' title=\"{self._escape_jsx(heading)}\"{instruction_prop} "
-            f"prompt={{{json.dumps(activity.prompt, ensure_ascii=False)}}}{fragment_prop}{self_check_prop}{record_prop}{model_prop} "
+            f"prompt={{{json.dumps(activity.prompt, ensure_ascii=False)}}}{fragment_prop}{self_check_prop}{record_prop}{model_prop}"
             f"{self._activity_locale_prop(is_ukrainian_forced)} />"
         )
 

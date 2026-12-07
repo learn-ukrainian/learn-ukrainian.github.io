@@ -2,7 +2,7 @@ schema_version: "1.0"
 generator_version: "1.0.0"
 generated_from:
   components_dir: site/src/components/{*.tsx, *.astro}
-  components_sha256: e9c091e711ea1770655e5bf850b399e3f1f8962f834a84ee0b17502603d27017
+  components_sha256: 6def1105d2071de6ea19a486937f4dfa567f2a4e5f3973d0d1cab4fefde9335f
   config_tables_sha256: 630f93d171d2daa5a6b90fc452350fe1915a503db02207c72716ad38e570bad1
   lesson_contract_sha256: aa26f331d9277420224d39028ebaa1ebee39b7590a62d53764366a88afdf067b
 components:
