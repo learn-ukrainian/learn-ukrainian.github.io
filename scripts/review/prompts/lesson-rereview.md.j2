@@ -117,7 +117,10 @@ Optional checks:
 
 1. Judge the rebuilt lesson against the primary criteria first.
 2. Start each carried-forward finding by copying its full YAML mapping from **Previous Findings** below. Keep its `id` and exactly one evidence branch (`evidence`, `unsupported_by_source` or `source_conflict`). Set `status: resolved` if the defect was corrected or `status: persisting` if it remains. The previous attempt's receipts are valid for both statuses. Update the claim and use locations from the rebuilt lesson. Keep that finding's ID in the check for its dimension, including when resolved.
-3. Keep the prior receipt references in the finding when they still support the claim. For `unsupported_by_source`, copy the non-empty `searches` list with its receipt IDs and outcomes if the prior searches still apply. If the evidence changes, use receipts that support the updated claim and keep exactly one branch. If you have no applicable searches for an unsupported claim, run a relevant Sources search and cite its receipt and outcome before returning the finding.
+3. Use the status in **Previous Findings** to decide which receipts to carry forward.
+   - If the finding was `active`, the pinned previous attempt issued its receipts. Copy references that still support the claim. For `unsupported_by_source`, copy the non-empty `searches` list with its receipt IDs and outcomes if the prior searches still apply.
+   - If the finding was already `resolved` or `persisting`, its receipts may come from an attempt older than the one the manifest pins. Run the relevant Sources checks again and cite this attempt's receipts.
+   - If you have no applicable searches for an unsupported claim, run a relevant Sources search and cite its receipt and outcome. Keep exactly one evidence branch for each finding.
 4. For any newly discovered defect in the rebuilt lesson, create a finding with `status: active` and cite receipts from this attempt.
 
 ---
