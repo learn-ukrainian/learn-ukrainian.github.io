@@ -1209,6 +1209,15 @@ def verify_pack(
             if offline:
                 not_checked.append(vid_rec["id"])
                 reports.append(f"{codes.NOT_CHECKED}: video {vid_rec['id']} not checked (offline)")
+            elif pack.is_local_audio_url(vid_rec["url"]):
+                try:
+                    publication.audio_attribution(vid_rec)
+                    mime = pack.local_audio_mime(tree, vid_rec["url"])
+                    url_checks.append({"id": vid_rec["id"], "outcome": "ok", "content_type": mime})
+                except ValueError as exc:
+                    url_checks.append({"id": vid_rec["id"], "outcome": codes.UNVERIFIABLE})
+                    msg = f"{codes.UNVERIFIABLE}: video {vid_rec['id']} local audio check failed: {exc}"
+                    (errors if strict else warnings).append(msg)
             else:
                 try:
                     res = sources_instance.check_url(vid_rec["url"], timeout=10.0)

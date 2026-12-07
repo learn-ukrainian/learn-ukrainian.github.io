@@ -31,6 +31,8 @@ Check 9 checks learner-visible print after stress and gloss expansion. Title, jo
 
 A by-ear greeting uses a cited audio model with a decodable or English playback label and oral practice prompts. The pack may carry the spoken text in its model metadata. The page carries the player and credit with the script omitted from captions, options, and feedback. Standalone audio gets the existing ear-taught credit for its recorded targets. The engine omits an ear-taught vocabulary entry before expanding the vocabulary tab when its spelling needs untaught letters. The inventory and its evidence still reach the existing checks. Missing usable audio stops the activity.
 
+A same-origin recording has `checked: null` in the pack. Online pack creation and strict pack verification check its attribution and read the regular file under `site/public`. Local audio verification requires the `file` command for content-based MIME detection. Remote resources keep their HTTP URL check.
+
 The four bilingual tab names and the fixed navigation copy follow the A1 interface language setting (#13764). Decodability applies to lesson content in all four tabs. In a workbook link back to a named section, the section title still counts as lesson content.
 
 Use the existing generated `/a1/<old-slug>/<n>/` layout and its lesson metadata (`module.py:366–368`, `assemble.py:2965–2986`). The phase replaces the applicable A1 plan inputs before generating those routes. The existing `/a1-v1/` collection keeps its own routes (`site/src/content.config.ts:8`). The existing `sidebar.order` field carries the lesson number on numeric lesson routes (`scripts/generate_mdx/core.py:587–599`). #13780 owns the shell's lesson label. The proof writes into scratch.
