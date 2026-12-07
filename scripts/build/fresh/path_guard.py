@@ -4,9 +4,13 @@ from __future__ import annotations
 
 import os
 import re
+import stat
+from collections.abc import Collection
+from contextlib import ExitStack
 from pathlib import Path
 
 SLUG_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
+_ADAPT_SOURCE = re.compile(r"curriculum/l2-uk-en/a1-v1/[a-z0-9]+(?:-[a-z0-9]+)*/(?:module\.md|activities\.yaml)")
 
 
 def public_diagnostic(message: str, repo_root: Path) -> str:
@@ -61,6 +65,39 @@ def checked_existing_path(repo_root: Path, path: Path, allowed_root: str | Path)
     except ValueError as err:
         raise ValueError(f"path_outside_allowed_root: {path}") from err
     return checked_path(repo_root, relative, allowed_root)
+
+
+def _read_literal_file(repo_root: Path, relative: Path) -> bytes:
+    """Open a prevalidated relative path without following a link in any component."""
+    with ExitStack() as opened:
+        flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+        directory = os.open(repo_root.resolve(), flags)
+        opened.callback(os.close, directory)
+        for component in relative.parts[:-1]:
+            directory = os.open(component, flags, dir_fd=directory)
+            opened.callback(os.close, directory)
+        descriptor = os.open(relative.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory)
+        with os.fdopen(descriptor, "rb") as stream:
+            if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
+                raise ValueError(f"adapt_file_forbidden: {relative}")
+            return stream.read()
+
+
+def read_adapt_selection_file(repo_root: Path, relative: Path, evidence: Path) -> bytes:
+    checked_path(repo_root, relative, evidence)
+    return _read_literal_file(repo_root, relative)
+
+
+def read_adapt_source(repo_root: Path, relative: str, listed: Collection[str]) -> bytes:
+    """Read only a validated selection's earlier-edition lesson or activity file."""
+    if relative not in listed:
+        raise ValueError(f"adapt_source_unlisted: {relative}")
+    if not _ADAPT_SOURCE.fullmatch(relative) or Path(relative).parts[3] in {"audit", "discovery", "plans", "wiki"}:
+        raise ValueError(f"adapt_source_forbidden: {relative}")
+    try:
+        return _read_literal_file(repo_root, Path(relative))
+    except OSError as err:
+        raise ValueError(f"adapt_source_unreadable: {relative}: {err.strerror}") from err
 
 
 def canary_state_dir(repo_root: Path, level: str, slug: str, directory: Path) -> Path | None:

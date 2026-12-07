@@ -133,7 +133,8 @@ def _inline_text(tokens: list[Token]) -> str:
     )
 
 
-def _page_fields(mdx: str) -> Iterator[tuple[str, str]]:
+def page_fields(mdx: str, *, lesson_content_only: bool = False) -> Iterator[tuple[str, str]]:
+    """Read displayed MDX text, including fields passed to the lesson components."""
     frontmatter, body = parse_frontmatter(mdx)
     sidebar = frontmatter.get("sidebar") or {}
     # The route prints these fields in the page header and navigation.
@@ -142,6 +143,7 @@ def _page_fields(mdx: str) -> Iterator[tuple[str, str]]:
             "title": frontmatter.get("title"),
             "description": frontmatter.get("description"),
             "sidebar.label": sidebar.get("label"),
+            **({"job": frontmatter.get("job")} if lesson_content_only else {}),
         },
         "page header",
     )
@@ -162,7 +164,7 @@ def _page_fields(mdx: str) -> Iterator[tuple[str, str]]:
         if tag == "TabItem":
             tab = "page" if match["closing"] else props.get("label", "tab")
             tabs[line - first_line] = tab
-        if tag and props:
+        if tag and props and not (lesson_content_only and tag == "TabItem"):
             if tag[0].islower():
                 props = {key: props[key] for key in ("alt", "title", "aria-label") if key in props}
             yield from _text_fields(props, f"{tab}, line {line}, <{tag}>")
@@ -184,6 +186,15 @@ def _page_fields(mdx: str) -> Iterator[tuple[str, str]]:
             change = next(tab_changes, None)
         if token.type in {"inline", "fence", "code_block"}:
             text = _inline_text(token.children) if token.children else token.content
+            if lesson_content_only and tab == "Вправи — Activities":
+                # The renderer emits two fixed workbook pointers. A section
+                # title interpolated in one of them is still lesson print.
+                opening = "(див. розділ, §"
+                closing = " — see this section in the lesson)"
+                if text == "(див. вкладку «Урок» — see the Lesson tab)":
+                    continue
+                if text.startswith(opening) and text.endswith(closing):
+                    text = text[len(opening):-len(closing)]
             yield f"{tab}, line {first_line + offset}", text
 
 
@@ -233,7 +244,7 @@ class RecordIdLeak:
 
 def find_raw_record_id(mdx: str, *, lesson: dict[str, Any], draft: dict[str, Any]) -> RecordIdLeak | None:
     """Return the first raw record ID in a page's learner-visible text."""
-    for location, text in _page_fields(mdx):
+    for location, text in page_fields(mdx):
         if match := _RECORD_ID.search(text):
             record_id = match[0]
             layer, source = _origin(text, record_id, lesson, draft)

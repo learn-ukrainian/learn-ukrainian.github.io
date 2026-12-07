@@ -887,7 +887,8 @@ def test_stale_module_verdict_problems_is_empty_before_any_review(tmp_path):
     assert _stale_module_verdict_problems("a1", "fixture-module", repo_root=tmp_path) == []
 
 
-def _fake_complete_module_report(level, slug, *, repo_root, lesson_n, writer_seat, question_seat):
+def _fake_complete_module_report(level, slug, *, repo_root, lesson_n, writer_seat, question_seat, adapt=False):
+    assert adapt is False
     return {"level": level, "slug": slug, "complete": True, "lessons": []}
 
 

@@ -143,6 +143,23 @@ def _has_untaught_letters(text: str | None, taught_letters: set[str] | None) -> 
     return bool(chars) and not (chars <= taught_letters)
 
 
+def is_adapt_audio(record: dict[str, Any]) -> bool:
+    """Whether a pack record names a directly playable audio resource."""
+    return str((record.get("checked") or {}).get("content_type", "")).startswith("audio/")
+
+
+def adapt_ear_only_words(
+    draft: dict[str, Any], lesson: dict[str, Any], pack: dict[str, Any], words: dict[str, Any], letters: frozenset[str]
+) -> frozenset[str]:
+    # Standalone audio blocks use the native player and never print the script.
+    # A video or a quiz item does not opt a vocabulary record out of print.
+    audio_pack = {"videos": [record for record in pack.get("videos", []) if is_adapt_audio(record)]}
+    covered, _ = ear_taught_coverage(
+        {"steps": draft["steps"]}, lesson, audio_pack, words, level="a1", taught_letters=set(letters)
+    )
+    return frozenset(covered)
+
+
 def _ear_taught_clip_words(
     draft: dict[str, Any] | None,
     lesson: dict[str, Any],

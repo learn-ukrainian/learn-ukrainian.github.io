@@ -39,8 +39,8 @@ tree: a tracked v1 file that is missing or unreadable on disk (a sparse checkout
 refuses the manifest (``v1_totals_unavailable``) rather than pinning a false baseline.
 The document names the v1 file and its sha256, so the freshness check also sees
 the v1 source change. ``inputs.v1_totals`` is the one input the schema does not
-require. New A1 manifests omit it under DEC-397F-A1CLEAN. The freshness check
-still checks the pins in historical manifests.
+require. Ordinary A1 plan-review manifests omit it. A1 adapt lineage belongs
+to the lesson provenance. The freshness check still checks historical pins.
 """
 
 from __future__ import annotations

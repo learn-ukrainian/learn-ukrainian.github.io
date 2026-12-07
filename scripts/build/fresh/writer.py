@@ -269,6 +269,7 @@ def dispatch_writer(
     effort: str | None = None,
     task_namespace: str | None = None,
     inputs: Mapping[str, str],
+    validate_prompt: Callable[[str], Any] | None = None,
     _on_dispatch: Callable[[], None] | None = None,
 ) -> dict[str, Any]:
     """Execute the writer call, wait for completion, parse and validate the draft.
@@ -329,6 +330,10 @@ def dispatch_writer(
                 + "\n"
             ).encode("utf-8")
             prompt_sha256 = hashlib.sha256(prompt_bytes).hexdigest()
+            if validate_prompt is not None:
+                checked = validate_prompt(prompt_bytes.decode("utf-8"))
+                if not checked.passed:
+                    raise WriterCallError(f"rendered_prompt_invalid: {checked.errors}")
             prompt_file = output_dir / f"lesson-{lesson_n}.attempt-{attempt}.prompt.md"
             lock.atomic_write(prompt_file, prompt_bytes)
             task_id += f"-feedback-{prompt_sha256[:16]}"

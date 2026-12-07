@@ -45,6 +45,7 @@ from typing import Any
 import yaml
 from jsonschema import Draft202012Validator
 
+from scripts.build.fresh.adapt import verify_selection_pin
 from scripts.build.fresh.immersion import lesson_immersion_payload
 from scripts.build.fresh.path_guard import canary_state_dir, checked_existing_path, checked_path, public_diagnostic
 from scripts.curriculum.evidence import lock
@@ -270,7 +271,34 @@ def changed_inputs(doc: dict[str, Any], repo_root: Path) -> list[dict[str, Any]]
     state_change = _learner_state_change(doc, root)
     if state_change is not None:
         changed.append(state_change)
+    if doc.get("kind") == "lesson" and doc.get("level") == "a1":
+        provenance = doc.get("inputs", {}).get("provenance")
+        if _is_pin(provenance) and not any(entry["input"] == "inputs.provenance" for entry in changed):
+            problem = _adapt_selection_change(doc, root, provenance)
+            if problem is not None:
+                changed.append(problem)
     return changed
+
+
+def _adapt_selection_change(doc: dict[str, Any], root: Path, provenance: dict[str, str]) -> dict[str, Any] | None:
+    path = root / provenance["path"]
+    entry = provenance
+    try:
+        content = yaml.safe_load(path.read_bytes())
+        if not isinstance(content, dict):
+            raise ValueError("invalid lesson provenance")
+        if "adapt" not in content:
+            return None
+        pin = content["adapt"]["selection"]
+        if not _is_pin(pin):
+            raise ValueError("invalid adapt selection pin")
+        entry = pin
+        current = verify_selection_pin(root, doc["slug"], doc["lesson"], entry)
+        if current == entry["sha256"]:
+            return None
+    except (OSError, ValueError, KeyError, TypeError, yaml.YAMLError):
+        current = None
+    return {"input": "adapt.selection", "entry": entry, "current_sha256": current}
 
 
 def _learner_state_change(doc: dict[str, Any], root: Path) -> dict[str, Any] | None:
@@ -560,6 +588,7 @@ def write_manifest(
     position: int,
     site_dir: Path | None = None,
     previous_attempt: dict[str, Any] | None = None,
+    adapt_sha256: str | None = None,
 ) -> tuple[dict[str, Any], str]:
     root = repo_root.resolve()
     canonical_state = root / EVIDENCE_ROOT / level / "_state" / slug
@@ -628,6 +657,13 @@ def write_manifest(
         page = checked_existing_path(root, page, boundary)
         gate_path = checked_existing_path(root, gate_path, boundary)
     lesson_input = _input(page, root)
+    provenance_path = checked_existing_path(root, state_dir / f"lesson-{n}.provenance.yaml", boundary)
+    provenance_input = _input(provenance_path, root)
+    if adapt_sha256 is not None:
+        provenance = yaml.safe_load(provenance_path.read_bytes())
+        pin = provenance["adapt"]["selection"]
+        if pin["sha256"] != adapt_sha256 or verify_selection_pin(root, slug, n, pin) != adapt_sha256:
+            raise ManifestInputError(provenance_path, "adapt_input_hash_mismatch", root)
     previous_doc: dict[str, Any] | None = None
     diff_input: dict[str, str] | None = None
     if previous_attempt is not None:
@@ -655,7 +691,7 @@ def write_manifest(
             "learner_state": state_input,
             "lessons_lock": _input(lock_path, root),
             "lesson": lesson_input,
-            "provenance": _input(checked_existing_path(root, state_dir / f"lesson-{n}.provenance.yaml", boundary), root),
+            "provenance": provenance_input,
             "activity_data": [_input(path, root) for path in _activity_imports(page, root)],
             "gate_report": _input(gate_path, root),
             "style_card": _input(card_path, root),

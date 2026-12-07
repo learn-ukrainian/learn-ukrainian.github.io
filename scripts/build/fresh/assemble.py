@@ -174,12 +174,20 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import yaml
 from jsonschema import Draft202012Validator
 
 from scripts.audit.check_no_internal_ids import DOCS_DIR, INTERNAL_ID_PATTERNS, scan_text
-from scripts.build.fresh.learner_record_ids import RAW_RECORD_ID, component_props_from_jsx, find_raw_record_id
+from scripts.build.fresh.adapt import INPUT_HASH, UNTAUGHT_LETTER, taught_letters, untaught_print
+from scripts.build.fresh.learner_record_ids import (
+    RAW_RECORD_ID,
+    component_props_from_jsx,
+    find_raw_record_id,
+    page_fields,
+)
+from scripts.build.fresh.listening import is_adapt_audio
 from scripts.build.fresh.path_guard import checked_existing_path
 from scripts.build.fresh.record_choices import ChoiceError, materialize_activities
 from scripts.curriculum import pedagogy_config as config
@@ -950,6 +958,7 @@ def assemble_expanded_document(
     lesson_n: int,
     *,
     repo_root: Path | None = None,
+    ear_only_words: frozenset[str] = frozenset(),
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Assemble lesson draft into expanded document and provenance structures.
 
@@ -1727,7 +1736,7 @@ def assemble_expanded_document(
     core_items = vocab_inv.get("core", [])
     incidental_items = vocab_inv.get("incidental", [])
 
-    seen_vocab: set[str] = set()
+    seen_vocab = set(ear_only_words)
     for c in core_items:
         if isinstance(c, dict):
             wid = c.get("evidence")
@@ -1916,12 +1925,16 @@ def check_5_assembly(
     *,
     output_dir: Path | None = None,
     repo_root: Path | None = None,
+    adapt_provenance: dict[str, Any] | None = None,
+    ear_only_words: frozenset[str] = frozenset(),
 ) -> CheckResult:
     """Check 5: Assemble draft to expanded document, validate schema and accent ban.
 
     Every draft, a reused one that skipped preflight included, first rechecks its owned-excerpt
     prints against the lesson budget and the combined-tree course caps (#10106).
     """
+    if INPUT_HASH in draft.get("inputs", {}) and adapt_provenance is None:
+        return CheckResult(check=5, passed=False, reason="adapt_selection_required: use build --adapt", layer="driver")
     excerpt_failure = _excerpt_course_failure(plan, pack, level, slug, lesson_n, repo_root)
     if excerpt_failure is not None:
         return CheckResult(
@@ -1929,12 +1942,15 @@ def check_5_assembly(
         )
     try:
         expanded_doc, provenance_doc = assemble_expanded_document(
-            draft, plan, pack, words_store, level, slug, lesson_n, repo_root=repo_root
+            draft, plan, pack, words_store, level, slug, lesson_n, repo_root=repo_root, ear_only_words=ear_only_words
         )
     except AssemblerError as exc:
         return CheckResult(check=5, passed=False, reason=f"{exc.code}: {exc.message}", layer=exc.layer)
     except Exception as exc:
         return CheckResult(check=5, passed=False, reason=f"assembly raised: {exc}", layer="writer")
+
+    if adapt_provenance is not None:
+        provenance_doc["adapt"] = adapt_provenance
 
     validator = get_expanded_validator()
     errors = sorted(validator.iter_errors(expanded_doc), key=lambda e: e.path)
@@ -2077,6 +2093,8 @@ def build_slovnyk_entries(
     lesson_plan: dict[str, Any],
     words_store: dict[str, Any],
     stream: Any = None,
+    *,
+    ear_only_words: frozenset[str] = frozenset(),
 ) -> list[tuple[str, dict[str, Any]]]:
     """Build Slovnyk vocabulary entries (core then incidental) as (word record id, item)."""
     vocab_inv = lesson_plan.get("inventory", {}).get("vocabulary", {})
@@ -2103,7 +2121,7 @@ def build_slovnyk_entries(
 
     entries: list[tuple[str, dict[str, Any]]] = []
 
-    seen: set[str] = set()
+    seen = set(ear_only_words)
 
     def process_item(wid: str, forms_list: list[str]) -> None:
         if wid in seen:
@@ -2345,6 +2363,7 @@ def _render_urok_markdown(
     *,
     include_english: bool | None = None,
     repo_root: Path | None = None,
+    adapt: bool = False,
 ) -> tuple[str, LessonUnitMap]:
     """Render Tab 1 (Urok) markdown from draft and stressed units.
 
@@ -2520,6 +2539,22 @@ def _render_urok_markdown(
                 if vid_rec:
                     chan = str(vid_rec.get("channel") or "")
                     url = str(vid_rec.get("url") or "")
+                    if adapt and is_adapt_audio(vid_rec):
+                        credit = publication.audio_attribution(vid_rec)
+                        if not is_local_audio_url(url):
+                            parsed = urlsplit(url)
+                            if (
+                                parsed.scheme != "https"
+                                or not parsed.hostname
+                                or parsed.username is not None
+                                or re.search(r"[\s\\\x00-\x1f\x7f]", url)
+                            ):
+                                raise ValueError(f"adapt_audio_source_invalid: {ref_id}")
+                        w.line(f'<audio controls preload="none" src={{{json.dumps(url)}}} aria-label="Play audio" />')
+                        w.line()
+                        w.line("[", mdx_safe_text(credit["text"]), "](", mdx_safe_text(credit["url"]), ")")
+                        w.blank()
+                        continue
                     # A paragraph of its own: generate_mdx replaces a YouTube link with the
                     # player, and a blockquote marker here would be left behind as an empty quote.
                     w.line("[", mdx_safe_text(chan), "](", mdx_safe_text(url), ")")
@@ -2819,6 +2854,7 @@ def check_9_stress_and_render(
     site_dir: Path | None = None,
     plans_dir: Path | None = None,
     evidence_dir: Path | None = None,
+    ear_only_words: frozenset[str] = frozenset(),
 ) -> CheckResult:
     """Check 9: Apply stress, build Slovnyk and Resursy, verify locks, render MDX."""
     try:
@@ -2860,8 +2896,9 @@ def check_9_stress_and_render(
             break
     if not lesson_entry:
         return CheckResult(check=9, passed=False, reason=f"lesson {lesson_n} not found in plan", layer="plan")
+    adapt = INPUT_HASH in draft.get("inputs", {})
 
-    slovnyk_entries = build_slovnyk_entries(lesson_entry, words_store, stream)
+    slovnyk_entries = build_slovnyk_entries(lesson_entry, words_store, stream, ear_only_words=ear_only_words)
     vocab_items = [item for _wid, item in slovnyk_entries]
     resource_warnings: list[dict[str, str]] = []
     resursy_entries = build_resursy_entries(lesson_entry, pack, warnings=resource_warnings, repo_root=repo_root)
@@ -3001,7 +3038,7 @@ def check_9_stress_and_render(
                 reading[field_name] = mdx_safe_text(reading[field_name])
 
     urok_md, unit_map = _render_urok_markdown(
-        draft, stressed_doc, pack, words_store, include_english=include_english, repo_root=repo_root
+        draft, stressed_doc, pack, words_store, include_english=include_english, repo_root=repo_root, adapt=adapt
     )
 
     plan_acts_by_id = {
@@ -3198,6 +3235,36 @@ def check_9_stress_and_render(
         )
     except AssemblerError as exc:
         return CheckResult(check=9, passed=False, reason=f"{exc.code}: {exc.message}", layer=exc.layer)
+
+    if adapt:
+        prior, cumulative, by_step = taught_letters(p_state, lesson_entry)
+        spans = source_prov.get("spans", []) if source_prov is not None else []
+        for idx, piece in rendered_by_unit.items():
+            unit = stressed_doc["units"][idx]
+            if found := untaught_print(piece, by_step.get(unit.get("step"), cumulative)):
+                token, letter = found
+                span = spans[idx] if idx < len(spans) else {}
+                layer = "writer"
+                if span.get("source") == "record":
+                    layer = "word_store" if str(span.get("ref")).startswith("W-") else "pack"
+                return CheckResult(
+                    check=9, passed=False, layer=layer, code=UNTAUGHT_LETTER,
+                    token=token, step=unit.get("step"), activity=unit.get("activity"),
+                    reason=f"{UNTAUGHT_LETTER}: {token!r} uses {letter!r} at {_page_unit_label(idx, stressed_doc)}",
+                )
+        for location, text in page_fields(mdx_content, lesson_content_only=True):
+            header = location.startswith("page header.")
+            if found := untaught_print(text, prior if header else cumulative):
+                token, letter = found
+                layer = "writer"
+                if header:
+                    layer = "plan"
+                elif location.startswith("Ресурси — Resources,") or text.startswith("Audio: "):
+                    layer = "pack"
+                return CheckResult(
+                    check=9, passed=False, layer=layer, code=UNTAUGHT_LETTER, token=token,
+                    reason=f"{UNTAUGHT_LETTER}: {token!r} uses {letter!r} at {location}",
+                )
 
     if output_dir is not None:
         write_stressed_document(stressed_doc, output_dir, lesson_n)

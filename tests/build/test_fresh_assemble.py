@@ -1341,6 +1341,87 @@ def test_accented_record_stripped_in_expanded_doc():
     assert slovnyk_unit["text"] == "слово"
 
 
+def test_adapt_print_gate_checks_final_page_and_allows_audio_only_model(tmp_path, monkeypatch):
+    """Defect class: lesson print leaks untaught letters, or a spoken-only audio model triggers the print gate."""
+    from copy import deepcopy
+    from types import SimpleNamespace
+
+    from scripts.build.fresh import assemble
+    from scripts.build.fresh.listening import adapt_ear_only_words
+
+    word = make_word_record(1, "мама")
+    words = make_words_store(words=[word])
+    video = make_video_record(1, "https://example.test/greeting.mp3", "Audio publisher")
+    video.update(
+        checked={
+            "content_type": "audio/mpeg", "date": "2026-01-01",
+            "final_url": video["url"], "http_status": 200,
+        },
+        models={"letters": [], "words": ["W-1"], "segment": None},
+        audio_source={"author": "Speaker", "url": "https://example.test/credits"},
+    )
+    pack = make_pack(videos=[video])
+    lesson = make_plan_lesson(
+        1, [{"id": "s1", "kind": "teach"}, {"id": "s2", "kind": "teach", "introduces": {
+            "letters": ["А"], "grammar": [], "vocabulary": [],
+        }}],
+        core_words=[word], videos=[{"evidence": "V-1", "use": "By ear"}],
+    )
+    lesson["inventory"]["phonetics"] = {"letters": ["А"], "sounds": []}
+    plan = make_plan(lessons=[lesson])
+    draft = make_draft(steps=[
+        {"id": "s1", "blocks": [{"kind": "video", "ref": "V-1", "target_record": "W-1"}]},
+        {"id": "s2", "blocks": [{"kind": "tip", "text": "Copy А."}]},
+    ])
+    draft["inputs"]["adapt_sha256"] = "a" * 64
+    monkeypatch.setattr(
+        assemble, "planned_state", lambda *a, **kw: SimpleNamespace(letters={}, cumulative_core_count=0, waiver=None)
+    )
+    monkeypatch.setattr(lesson_lock, "check_lesson_lock", lambda *a, **kw: (True, ""))
+    monkeypatch.setattr(
+        lesson_lock, "compute_lesson_lock", lambda *a, **kw: {"lessons": [{"n": 1, "entry_sha256": "0" * 64}]}
+    )
+    seed_publication_registry(tmp_path)
+    omitted = adapt_ear_only_words(draft, lesson, pack, words, frozenset({"а"}))
+    assert omitted == frozenset({"W-1"})
+
+    def render(draft, plan, pack, ear_only_words=omitted):
+        expanded, provenance = assemble_expanded_document(
+            draft, plan, pack, words, "a1", "sample-slug", 1, repo_root=tmp_path, ear_only_words=ear_only_words,
+        )
+        return check_9_stress_and_render(
+            expanded, draft, plan, pack, words, {"tokens": []}, "a1", "sample-slug", 1,
+            repo_root=tmp_path, provenance_doc=provenance, ear_only_words=ear_only_words,
+        )
+
+    result = render(draft, plan, pack)
+    assert result.passed, result.to_dict()
+    mdx = result.artifacts["mdx"]
+    assert 'src={"https://example.test/greeting.mp3"}' in mdx
+    assert '<TabItem label="Урок — Lesson">' in mdx
+    assert "мама" not in mdx
+    assert "Audio: Speaker, Audio publisher" in mdx
+
+    early = deepcopy(draft)
+    early["steps"][0]["blocks"].append({"kind": "tip", "text": "Copy А."})
+    result = render(early, plan, pack)
+    assert (result.passed, result.code, result.layer, result.step, result.token) == (
+        False, "adapt_untaught_print_letter", "writer", "s1", "А",
+    )
+    title = deepcopy(plan)
+    title["lessons"][0]["title"] = "Copy А"
+    result = render(draft, title, pack)
+    assert (result.passed, result.code, result.layer, result.token) == (False, "adapt_untaught_print_letter", "plan", "А")
+    credit = deepcopy(pack)
+    credit["videos"][0]["audio_source"]["author"] = "Мама"
+    result = render(draft, plan, credit)
+    assert (result.passed, result.code, result.layer, result.token) == (
+        False, "adapt_untaught_print_letter", "pack", "Мама",
+    )
+    result = render(draft, plan, pack, frozenset())
+    assert (result.passed, result.code, result.layer) == (False, "adapt_untaught_print_letter", "word_store")
+
+
 def test_output_page_path_and_navigation(tmp_path, monkeypatch):
     """Minor 11 & 12: Atomic write used, output page is <n>.mdx, navigation uses lesson order."""
     w1 = make_word_record(1, "слово")
