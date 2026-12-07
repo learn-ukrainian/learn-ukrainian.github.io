@@ -545,7 +545,8 @@ def vocab_items_to_markdown(items: list[dict], header_text: str = "Vocabulary") 
 
 
 def vocab_items_to_components(items: list[dict], header_text: str = "Vocabulary", *,
-                              atlas_hrefs: dict[int, str] | None = None) -> str:
+                              atlas_hrefs: dict[int, str] | None = None,
+                              include_card_title: bool = True) -> str:
     """Tier 1/2 (A1/A2): flashcards plus browsable vocabulary cards."""
     cards = []
     words = []
@@ -600,9 +601,10 @@ def vocab_items_to_components(items: list[dict], header_text: str = "Vocabulary"
     # vocab value containing a literal " at render time (#3137).
     card_json = dump_json_for_jsx(cards, compact=True)
     word_json = dump_json_for_jsx(words, compact=True)
+    title_prop = f' title="{escape_jsx(header_text)}"' if include_card_title else ""
     return (
         f"## {header_text}\n\n"
-        f"<VocabCard client:only=\"react\" words={{JSON.parse(`{word_json}`)}} title=\"{escape_jsx(header_text)}\" />\n\n"
+        f"<VocabCard client:only=\"react\" words={{JSON.parse(`{word_json}`)}}{title_prop} />\n\n"
         f"<FlashcardDeck client:only=\"react\" cards={{JSON.parse(`{card_json}`)}} />"
     )
 

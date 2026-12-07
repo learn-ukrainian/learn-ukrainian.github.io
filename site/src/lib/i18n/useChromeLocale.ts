@@ -14,14 +14,13 @@ export function readChromeLocale(): ChromeLocale {
 }
 
 /**
- * Live site chrome locale. Activity island chrome must follow the header
- * УКР/ENG toggle (`data-chrome-locale`), not the bake-time `isUkrainian={false}`
- * prop stamped into MDX.
+ * Live site chrome locale from the header language toggle.
  */
-export function useChromeLocale(): ChromeLocale {
+export function useChromeLocale(enabled = true): ChromeLocale {
   const [locale, setLocale] = useState<ChromeLocale>(() => readChromeLocale());
 
   useEffect(() => {
+    if (!enabled) return;
     const el = document.documentElement;
     const sync = () => setLocale(readChromeLocale());
     sync();
@@ -34,7 +33,7 @@ export function useChromeLocale(): ChromeLocale {
       el.removeEventListener(CHROME_LOCALE_EVENT, sync);
       window.removeEventListener('storage', sync);
     };
-  }, []);
+  }, [enabled]);
 
   return locale;
 }
@@ -45,6 +44,22 @@ export function useChromeLocale(): ChromeLocale {
  */
 export function useActivityIsUkrainian(_bakedProp?: boolean): boolean {
   return useChromeLocale() === 'uk';
+}
+
+export function isA1ActivityPage(): boolean {
+  if (typeof window === 'undefined') return false;
+  const track = window.location.pathname.split('/')[1];
+  return track === 'a1' || track === 'a1-v1';
+}
+
+/**
+ * An omitted A1 bake opts into live chrome. Other pages can omit the same
+ * prop in existing MDX, so keep each component's historical default there.
+ */
+export function useBakedActivityIsUkrainian(bakedProp?: boolean, defaultIsUkrainian = false): boolean {
+  const followToggle = bakedProp === undefined && isA1ActivityPage();
+  const locale = useChromeLocale(followToggle);
+  return bakedProp ?? (followToggle ? locale === 'uk' : defaultIsUkrainian);
 }
 
 /**

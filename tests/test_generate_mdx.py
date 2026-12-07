@@ -168,10 +168,11 @@ Practice there.
     assert "### act-4 workbook no\n\n<Quiz" in tab3
     assert "*(see lesson)*" not in tab3
     assert tab3.count("<Quiz") == 2
-    assert "isUkrainian={true}" in mdx
+    assert "isUkrainian=" not in mdx
 
     mdx_uk = generate_mdx(md_content, 1, yaml_activities=activities, level="folk")
     tab3_uk = mdx_uk.split('<TabItem label="Вправи">', 1)[1].split("</TabItem>", 1)[0]
+    assert "isUkrainian={true}" in mdx_uk
     assert "### act-1 inline greeting\n\n*(див. розділ, §Section One)*" in tab3_uk
     assert "### act-2 inline thanks\n\n*(див. розділ, §Section Two)*" in tab3_uk
     assert "див. урок" not in tab3_uk

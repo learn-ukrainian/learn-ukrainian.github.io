@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import { isA1ActivityPage, useBakedActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
 import styles from './Activities.module.css';
 import directStyles from './Direct.module.css';
 import { useShuffledChoices } from './utils';
@@ -78,8 +79,9 @@ export default function ImageToLetter({
   items,
   title,
   instruction,
-  isUkrainian = true,
+  isUkrainian: bakedIsUkrainian,
 }: ImageToLetterProps) {
+  const isUkrainian = useBakedActivityIsUkrainian(bakedIsUkrainian, true);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [wrongCount, setWrongCount] = useState(0);
   const [showHint, setShowHint] = useState(false);
@@ -207,7 +209,7 @@ export default function ImageToLetter({
         {IMAGE_ASSET_PATH.test(item.emoji) ? (
           <img
             src={item.emoji}
-            alt={item.cue_image?.alt ?? 'Picture prompt'}
+            alt={item.cue_image?.alt ?? (isUkrainian && isA1ActivityPage() ? 'Зображення' : 'Picture prompt')}
             className={directStyles.itlImage}
             data-activity="itl-image"
           />

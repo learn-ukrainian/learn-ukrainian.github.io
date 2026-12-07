@@ -3,6 +3,7 @@ import styles from './Activities.module.css';
 import ActivityHelp from './ActivityHelp';
 import {
   chromeFacingBilingual,
+  isA1ActivityPage,
   useActivityIsUkrainian,
   useChromeLocale,
 } from '../lib/i18n/useChromeLocale';
@@ -267,6 +268,7 @@ export function ErrorCorrectionItem({
   const checkLabel = isUkrainian ? 'Перевірити' : 'Check';
   const revealCorrectionLabel = isUkrainian ? 'Показати виправлення' : 'Show correction';
   const retryBtnLabel = isUkrainian ? 'Спробувати знову' : 'Try Again';
+  const useUkrainianWordLabel = isUkrainian && isA1ActivityPage();
 
   return (
     <div className={styles.errorCorrectionItem} data-activity="error-correction-item" data-step={step}>
@@ -317,7 +319,11 @@ export function ErrorCorrectionItem({
               onKeyDown={(e) => handleWordKeyDown(e, word)}
               role="button"
               tabIndex={step === 'identify' ? 0 : -1}
-              aria-label={step === 'identify' ? `Click to flag "${cleanWord}" as the error` : undefined}
+              aria-label={step === 'identify'
+                ? (useUkrainianWordLabel
+                    ? `Натисніть, щоб позначити «${cleanWord}» як помилку`
+                    : `Click to flag "${cleanWord}" as the error`)
+                : undefined}
             >
               {step === 'complete' && isError ? (
                 <>

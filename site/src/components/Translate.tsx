@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { useBakedActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
 import styles from './Activities.module.css';
 import ActivityHelp from './ActivityHelp';
 import { useShuffledChoices } from './utils';
@@ -222,7 +223,8 @@ interface TranslateProps {
   isUkrainian?: boolean;
 }
 
-export default function Translate({ questions, direction = 'to-uk', instruction, children, isUkrainian }: TranslateProps) {
+export default function Translate({ questions, direction = 'to-uk', instruction, children, isUkrainian: bakedIsUkrainian }: TranslateProps) {
+  const isUkrainian = useBakedActivityIsUkrainian(bakedIsUkrainian);
   let title = direction === 'to-uk' ? 'Translate to Ukrainian' : 'Translate to English';
   if (isUkrainian) {
     title = direction === 'to-uk' ? 'Перекладіть на українську' : 'Перекладіть на англійську';

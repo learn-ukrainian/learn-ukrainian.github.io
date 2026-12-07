@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useBakedActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
 
 interface FlashcardData {
   /**
@@ -36,7 +37,7 @@ interface FlashcardDeckProps {
   cards: FlashcardData[];
 }
 
-function Flashcard({ card }: { card: FlashcardData }) {
+function Flashcard({ card, flipLabel }: { card: FlashcardData; flipLabel: string }) {
   const [flipped, setFlipped] = useState(false);
 
   return (
@@ -48,7 +49,7 @@ function Flashcard({ card }: { card: FlashcardData }) {
       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setFlipped(!flipped); } }}
       role="button"
       tabIndex={0}
-      aria-label={flipped ? `${card.back} — click to flip` : `${card.front} — click to flip`}
+      aria-label={`${flipped ? card.back : card.front} — ${flipLabel}`}
     >
       <div className="flashcard-inner">
         <div className="flashcard-front">
@@ -83,12 +84,14 @@ function Flashcard({ card }: { card: FlashcardData }) {
  *   ]} />
  */
 export default function FlashcardDeck({ cards }: FlashcardDeckProps) {
+  const isUkrainian = useBakedActivityIsUkrainian();
   if (!cards || cards.length === 0) return null;
+  const flipLabel = isUkrainian ? 'Натисніть, щоб перевернути' : 'click to flip';
 
   return (
     <div className="flashcards" data-activity="flashcard-deck">
       {cards.map((card, i) => (
-        <Flashcard key={`${card.front}-${i}`} card={card} />
+        <Flashcard key={`${card.front}-${i}`} card={card} flipLabel={flipLabel} />
       ))}
     </div>
   );

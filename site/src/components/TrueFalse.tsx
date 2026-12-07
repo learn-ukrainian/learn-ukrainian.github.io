@@ -5,7 +5,8 @@
 import KitTrueFalse, {
   TrueFalseQuestion as KitTrueFalseQuestion,
 } from '../../../packages/activity-kit/src/components/TrueFalse';
-import { useActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
+import { isA1ActivityPage, useActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
+import ActivityHelp from './ActivityHelp';
 
 export interface TrueFalseQuestionProps {
   /**
@@ -89,5 +90,8 @@ export function TrueFalseQuestion(props: TrueFalseQuestionProps) {
 /** Follow site chrome locale toggle; ignore bake-time isUkrainian={false}. */
 export default function TrueFalse(props: TrueFalseProps) {
   const isUkrainian = useActivityIsUkrainian(props.isUkrainian);
-  return <KitTrueFalse {...props} isUkrainian={isUkrainian} />;
+  const help = isA1ActivityPage()
+    ? <ActivityHelp activityType="true-false" isUkrainian={isUkrainian} />
+    : undefined;
+  return <KitTrueFalse {...props} isUkrainian={isUkrainian} help={help} />;
 }

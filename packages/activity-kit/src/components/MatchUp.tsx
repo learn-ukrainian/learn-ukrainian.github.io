@@ -53,6 +53,11 @@ export interface MatchUpProps {
   disabled?: boolean;
 }
 
+interface MatchUpHostProps extends MatchUpProps {
+  /** Use only the selected locale and the host's localized help button. */
+  localizedChrome?: { help: React.ReactNode };
+}
+
 const MATCH_PAIR_HUES = [
   199, 32, 262, 174, 239, 92, 286, 151, 215, 49, 271, 188, 230, 108, 300, 164, 206, 67, 253, 181,
   222, 132, 288, 192, 243, 78, 278, 142, 218, 58,
@@ -99,11 +104,12 @@ export default function MatchUp({
   pairs,
   instruction,
   isUkrainian,
+  localizedChrome,
   matchedPairCoding,
   onComplete,
   onMatch,
   disabled = false,
-}: MatchUpProps) {
+}: MatchUpHostProps) {
   const [selectedLeft, setSelectedLeft] = useState<number | null>(null);
   const [matched, setMatched] = useState<Map<number, number>>(new Map());
   const matchedRef = useRef<Map<number, number>>(new Map());
@@ -232,6 +238,8 @@ export default function MatchUp({
 
   const headerLabel = isUkrainian ? (
     <span lang="uk">Знайдіть пару</span>
+  ) : localizedChrome ? (
+    <span lang="en">Match Up</span>
   ) : (
     <>
       <span lang="uk">Знайдіть пару</span>
@@ -243,6 +251,8 @@ export default function MatchUp({
   );
   const successLabel = isUkrainian ? (
     <span lang="uk">✓ Все з’єднано правильно!</span>
+  ) : localizedChrome ? (
+    <span lang="en">✓ All matched correctly!</span>
   ) : (
     <>
       <span lang="uk">✓ Все з’єднано правильно!</span>
@@ -258,7 +268,7 @@ export default function MatchUp({
       <div className={styles.activityHeader}>
         <span className={styles.activityIcon}>🔗</span>
         <span>{headerLabel}</span>
-        <ActivityHelp activityType="match-up" isUkrainian={isUkrainian} />
+        {localizedChrome ? localizedChrome.help : <ActivityHelp activityType="match-up" isUkrainian={isUkrainian} />}
       </div>
       {instruction && (
         <p

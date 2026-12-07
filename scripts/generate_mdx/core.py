@@ -253,10 +253,9 @@ def _inline_activity_section_titles(body: str) -> dict[str, str]:
 def _inject_inline_activities(
     log: EditLog,
     yaml_activities: list[Activity] | None,
-    is_ukrainian_forced: bool,
+    is_ukrainian_forced: bool | None,
     *,
     fresh: bool = False,
-    level: str = "a1",
 ) -> tuple[set[str], set[int], set[str], dict[str, str], list[tuple[str, int, int]]]:
     """Replace Tab 1 INJECT_ACTIVITY markers in `log` with matching component JSX.
 
@@ -510,10 +509,9 @@ def generate_mdx(
         yaml_activities = backfill_missing_activity_ids(list(yaml_activities))
 
     # Determine if Ukrainian headers are forced (tabs / empty-state chrome).
-    # A1 keeps bilingual tab labels (is_ukrainian_forced=False) but activity
-    # widget chrome must be Ukrainian (Find and Fix → Знайдіть і виправте…).
     is_ukrainian_forced = False
     lvl = level.lower()
+    is_a1 = lvl.startswith('a1')
     is_a2_2_preview = lvl.startswith('a2') and module_num >= 9
     if (
         lvl in SEMINAR_LEVELS
@@ -523,7 +521,8 @@ def generate_mdx(
         or lvl.startswith('b1')
     ):
         is_ukrainian_forced = True
-    activity_chrome_ukrainian = is_ukrainian_forced or lvl == 'a1' or lvl.startswith('a1')
+    # A1 activity islands read the interface locale when no value is baked.
+    activity_chrome_ukrainian = None if is_a1 else is_ukrainian_forced
 
     # Component imports. Keep the legacy broad preamble stable for existing
     # generated MDX, but gate newer rare components so ordinary A1/A2
@@ -631,7 +630,7 @@ sidebar:
         _injected_activity_fingerprints,
         _injected_activity_section_titles,
         injected_activity_blocks,
-    ) = _inject_inline_activities(log, yaml_activities, activity_chrome_ukrainian, fresh=fresh, level=level)
+    ) = _inject_inline_activities(log, yaml_activities, activity_chrome_ukrainian, fresh=fresh)
     lesson_content = carry("inject_inline_activities", log)
     if unit_map is not None:
         for occurrence, (activity_id, start, end) in enumerate(injected_activity_blocks):
@@ -645,7 +644,9 @@ sidebar:
             atlas_hrefs, observations = word_card_links.for_vocabulary(vocabulary_source, vocab_items)
             if word_card_link_report is not None:
                 word_card_link_report.extend(observations)
-        vocab_content = vocab_items_to_components(vocab_items, vocab_header, atlas_hrefs=atlas_hrefs)
+        vocab_content = vocab_items_to_components(
+            vocab_items, vocab_header, atlas_hrefs=atlas_hrefs, include_card_title=not is_a1,
+        )
         # Strip the H2 header - the tab label serves as the header
         vocab_content = re.sub(r'^## [^\n]+\n+', '', vocab_content)
     else:
@@ -673,8 +674,7 @@ sidebar:
             inline_cross_ref_fingerprints=_injected_activity_fingerprints,
             inline_cross_ref_section_titles=_injected_activity_section_titles,
             fresh=fresh,
-            # A1 pages keep English chrome around Ukrainian activity chrome (A1 scaffolding).
-            bilingual_pointers=activity_chrome_ukrainian and not is_ukrainian_forced,
+            bilingual_pointers=is_a1,
         )
         activities_content = '\n\n'.join(mdx for _activity_id_or_none, mdx in activity_parts)
         if not activities_content.strip() and injected_activity_ids:
