@@ -12,7 +12,7 @@ from typing import Any, TypeGuard
 
 from scripts.build.fresh.draft_schema import FRESH_CONSTRAINTS_NAME, load_fresh_constraints
 from scripts.build.fresh.gen_draft_schemas import SCHEMAS_DIR
-from scripts.build.fresh.listening import LETTER_SOUNDS, choice_error, matching_model, model_target
+from scripts.build.fresh.listening import LETTER_SOUNDS, choice_error, is_adapt_audio, matching_model, model_target
 from scripts.build.fresh.path_guard import checked_path
 from scripts.curriculum.evidence.word_records import is_formula
 from scripts.curriculum.resolver.tokenize import lookup_form
@@ -30,6 +30,10 @@ _LATIN_LETTER = re.compile(r"[A-Za-z]")
 _AUDIO_PATH = re.compile(r"/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.(?:mp3|ogg|oga|opus|wav|m4a)", re.IGNORECASE)
 _IMAGE_FILE = re.compile(r"site/public/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*[A-Za-z0-9_.-]+\.(?:png|jpe?g|webp|svg)")
 _RECORD_ITEM_FIELDS = frozenset({"kind", "options_from", "question", "explanation", "option_why"})
+# Computed numeric options. A plan may declare `option_range: N` on each of them
+# so that one drill offers 1..N everywhere instead of a count derived from the key.
+NUMERIC_SOURCES = frozenset({"beats", "syllable-numbers", "syllable-counts"})
+OPTION_RANGE_MAX = 9
 REQUIRED_CHOICE_ACTIVITIES = frozenset({"quiz", "fill-in", "true-false", "image-to-letter", "odd-one-out"})
 OPTIONAL_CHOICE_ACTIVITIES = frozenset({"error-correction", "translate"})
 CHOICE_ACTIVITIES = REQUIRED_CHOICE_ACTIVITIES | OPTIONAL_CHOICE_ACTIVITIES
@@ -214,6 +218,43 @@ class ChoiceRecords:
             raise ChoiceError(error or "listening_model_unverified")
         return host
 
+    def practice_clip(self, host: Any) -> dict:
+        """The in-place clip of one practice item: a cited, playable, locally served pack audio record."""
+        if not isinstance(host, dict) or host.keys() - {"kind", "ref"} or host.get("kind") != "video":
+            raise ChoiceError("practice_host_ineligible")
+        record = self.video(host.get("ref"))
+        if not is_adapt_audio(record):
+            raise ChoiceError("practice_clip_requires_audio")
+        return {**_audio_media(record, self.repo_root), "ref": record["id"]}
+
+    def practice_plan(self, activity: dict) -> list[dict] | None:
+        """Resolve a planned observe activity's optional `practice` list; None when not declared.
+
+        Plan shape: ``practice: [{host?: {kind: video, ref: V-…}}, …]``, one entry per draft
+        example in the same order. Each example becomes a model the learner reveals only after
+        trying; an entry with a host also plays that clip in place.
+        """
+        if "practice" not in activity:
+            return None
+        entries = activity["practice"]
+        if activity.get("type") != "observe":
+            raise ChoiceError("practice_not_admitted")
+        if not isinstance(entries, list) or not entries:
+            raise ChoiceError("practice_entry_invalid")
+        resolved = []
+        for entry in entries:
+            if not isinstance(entry, dict) or entry.keys() - {"host"}:
+                raise ChoiceError("practice_entry_invalid")
+            resolved.append({"clip": self.practice_clip(entry["host"])} if "host" in entry else {})
+        return resolved
+
+    def practice(self, activity: dict, examples: Any) -> list[dict] | None:
+        """The planned practice entries bound to the draft's examples, one to one and in order."""
+        resolved = self.practice_plan(activity)
+        if resolved is not None and (not isinstance(examples, list) or len(examples) != len(resolved)):
+            raise ChoiceError("practice_count_mismatch")
+        return resolved
+
     def image(self, ref: str | None) -> tuple[dict, dict]:
         if ref not in self.cited or ref not in self.images:
             raise ChoiceError("choice_image_not_cited")
@@ -252,6 +293,11 @@ class ChoiceRecords:
             raise ChoiceError("choice_host_not_admitted")
         if item.get("mode"):
             raise ChoiceError("choice_mode_not_admitted")
+        option_range = item.get("option_range")
+        if option_range is not None and (
+            source not in NUMERIC_SOURCES or type(option_range) is not int or not 2 <= option_range <= OPTION_RANGE_MAX
+        ):
+            raise ChoiceError("choice_option_range_invalid")
 
         if source == "clips":
             if target in self.word_records:
@@ -385,6 +431,11 @@ class ChoiceRecords:
                     raise ChoiceError("choice_stress_unavailable")
                 key = sum(letter in VOWELS for letter in before.casefold()) - 1
                 size = count
+            if option_range is not None:
+                # The declared drill range replaces the key-derived count; it must still hold the key.
+                if option_range <= key:
+                    raise ChoiceError("choice_option_range_excludes_key")
+                size = option_range
             options = [
                 ChoiceOption(
                     str(i + 1),
@@ -403,6 +454,18 @@ class ChoiceRecords:
         ):
             raise ChoiceError("choice_key_or_options_invalid")
         return ResolvedChoice(tuple(options), key, host or None, image, prompt_form)
+
+
+def drill_option_range_error(declarations: Any) -> str | None:
+    """One drill shows one numeric range: every computed numeric item declares the same option_range, or none does."""
+    ranges = [
+        declaration.get("option_range")
+        for declaration in (declarations if isinstance(declarations, list) else [])
+        if isinstance(declaration, dict) and declaration.get("options_from") in NUMERIC_SOURCES
+    ]
+    if any(value is not None for value in ranges) and len(set(ranges)) != 1:
+        return "choice_option_range_not_shared"
+    return None
 
 
 def _unique_index(values: list, target: Any) -> int:
@@ -434,9 +497,10 @@ def materialize_activities(
 ) -> tuple[list[dict], dict[tuple[str, int], ResolvedChoice]]:
     """Supply derived fields to the existing resolver, provenance and render paths."""
     activities = draft.get("activities") or []
+    planned = {act["id"]: act for act in lesson.get("activities") or [] if isinstance(act, dict) and "id" in act}
     if not any(
         "options_from" in item for act in activities for item in act.get("items") or [] if isinstance(item, dict)
-    ):
+    ) and not any("practice" in planned.get(act.get("id"), {}) for act in activities if isinstance(act, dict)):
         return activities, {}
     effective_letters: Iterable[str] | None = known_letters
     if effective_letters is None:
@@ -455,12 +519,17 @@ def materialize_activities(
         if listening_pool:
             effective_letters = listening_pool
     records = ChoiceRecords(lesson, pack, words, repo_root=repo_root, known_letters=effective_letters)
-    planned = {act["id"]: act for act in lesson.get("activities") or []}
     materialized = []
     resolved = {}
     for activity in activities:
         aid = activity["id"]
         plan = planned[aid]
+        practice = records.practice(plan, activity.get("examples"))
+        if practice is not None:
+            materialized.append({**activity, "practice": practice})
+            continue
+        if range_error := drill_option_range_error(plan.get("item_kinds")):
+            raise ChoiceError(range_error)
         items = []
         for index, item in enumerate(activity.get("items") or []):
             if not isinstance(item, dict) or "options_from" not in item:

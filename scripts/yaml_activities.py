@@ -684,6 +684,8 @@ class ObserveActivity:
     instruction: str = ""
     examples: list[str] = field(default_factory=list)
     prompt: str = ""
+    # Engine-supplied practice tasks, one per example (fresh A1 plans only).
+    practice: list[dict[str, Any]] | None = None
 
 
 @dataclass
@@ -1788,11 +1790,19 @@ class ActivityParser:
         prompt = data.get("prompt")
         if not isinstance(prompt, str) or not prompt.strip():
             raise ValueError("observe requires non-empty prompt")
+        practice = data.get("practice")
+        if practice is not None and (
+            not isinstance(practice, list)
+            or len(practice) != len(examples)
+            or not all(isinstance(entry, dict) for entry in practice)
+        ):
+            raise ValueError("observe practice needs one task object per example")
         return ObserveActivity(
             title=data.get("title", ""),
             instruction=data.get("instruction", ""),
             examples=examples,
             prompt=prompt,
+            practice=practice,
         )
 
     def _parse_order(self, data: dict) -> OrderActivity:
@@ -2799,6 +2809,8 @@ class ActivityParser:
             f"{self._activity_locale_prop(is_ukrainian_forced)}"
         )
         props += self._instruction_prop(activity.instruction)
+        if activity.practice is not None:
+            props += f" practice={{JSON.parse(`{self._dump_safe_json(activity.practice)}`)}}"
         return f"### {self._escape_jsx(heading)}\n\n<Observe client:only='react' {props} />"
 
     def _order_to_mdx(self, activity: OrderActivity, is_ukrainian_forced: bool | None = False) -> str:

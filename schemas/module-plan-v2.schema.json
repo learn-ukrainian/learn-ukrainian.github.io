@@ -134,7 +134,9 @@
             "items": {
               "properties": {
                 "steps": { "items": { "not": { "required": ["task"] } } },
-                "activities": { "items": { "not": { "required": ["item_kinds"] } } }
+                "activities": {
+                  "items": { "not": { "anyOf": [{ "required": ["item_kinds"] }, { "required": ["practice"] }] } }
+                }
               }
             }
           }
@@ -225,7 +227,13 @@
           "items": { "type": "string", "minLength": 1 }
         },
         "cue_record": { "$ref": "#/$defs/packId" },
-        "form_tags": { "type": "string", "minLength": 1 }
+        "form_tags": { "type": "string", "minLength": 1 },
+        "option_range": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 9,
+          "description": "Computed numeric sources only (beats, syllable-numbers, syllable-counts): offer options 1..N instead of a count derived from the key word. Every numeric item of the activity declares the same N, and N must include the key. Example: option_range: 4."
+        }
       }
     },
     "grammarId": {
@@ -607,6 +615,20 @@
                 "type": "array",
                 "description": "A1 choice items in draft order. Record-derived variants fix their sources before the writer runs.",
                 "items": { "$ref": "#/$defs/choiceItemPlan" }
+              },
+              "practice": {
+                "type": "array",
+                "minItems": 1,
+                "description": "A1 observe only: one entry per draft example, in order. Each example becomes the model answer of a practice task, hidden until the learner checks it. An entry with a host plays that cited pack audio record in place with its credit. Example: practice: [{host: {kind: video, ref: V-121}}, {}].",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "host": {
+                      "allOf": [{ "$ref": "#/$defs/choiceHost" }, { "properties": { "kind": { "const": "video" } } }]
+                    }
+                  }
+                }
               },
               "learner_reads": {
                 "type": "array",

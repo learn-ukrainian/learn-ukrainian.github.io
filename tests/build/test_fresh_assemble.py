@@ -2726,3 +2726,161 @@ def test_assembly_rechecks_owned_excerpt_course_caps_for_reused_drafts(tmp_path,
     draft = {"status": "ok", "steps": []}
     result = check_5_assembly(draft, plan, {"texts": [record]}, {}, "a1", "syn", 1, repo_root=tmp_path)
     assert not result.passed and result.reason.startswith("excerpt_course_budget:") and result.layer == "pack"
+
+
+def test_practice_items_play_bound_clip_and_hide_model(tmp_path, monkeypatch):
+    """Defect class: a practice model printed beside its clip before the learner checks, or a practice clip
+    that is not a cited, credited, locally served pack audio record (synthetic, uncited or unattributed audio).
+    """
+    from copy import deepcopy
+    from types import SimpleNamespace
+
+    from scripts.build.fresh import assemble
+    from scripts.build.fresh.record_choices import ChoiceError, materialize_activities
+
+    word = make_word_record(1, "мама")
+    words = make_words_store(words=[word])
+    clip = make_video_record(1, "/audio/a1/letter-a.mp3", "Audio publisher")
+    clip.update(
+        models={"letters": ["А"], "words": [], "segment": None},
+        audio_source={"author": "Speaker", "url": "https://example.test/credits"},
+    )
+    (tmp_path / "site/public/audio/a1").mkdir(parents=True)
+    (tmp_path / "site/public/audio/a1/letter-a.mp3").write_bytes(b"ID3")
+    pack = make_pack(videos=[clip])
+    lesson = make_plan_lesson(
+        1,
+        [{"id": "s1", "kind": "teach", "introduces": {"letters": ["А"], "grammar": [], "vocabulary": []},
+          "practice": ["a1"]}],
+        core_words=[word], videos=[{"evidence": "V-1", "use": "By ear"}],
+        activities=[{
+            "id": "a1", "type": "observe", "placement": "inline", "focus": "Write each sound",
+            "practice": [{"host": {"kind": "video", "ref": "V-1"}}, {}],
+        }],
+    )
+    lesson["inventory"]["phonetics"] = {"letters": ["А"], "sounds": []}
+    plan = make_plan(lessons=[lesson])
+    draft = make_draft(steps=[{"id": "s1", "blocks": [
+        {"kind": "video", "ref": "V-1", "target_record": "W-1"}, {"kind": "activity", "ref": "a1"},
+    ]}])
+    draft["activities"] = [{"id": "a1", "instruction": "Play the clip, then write.", "examples": ["А а", "А"],
+                            "prompt": "Did your letters match?"}]
+    draft["inputs"]["adapt_sha256"] = "a" * 64
+    monkeypatch.setattr(
+        assemble, "planned_state", lambda *a, **kw: SimpleNamespace(letters={}, cumulative_core_count=0, waiver=None)
+    )
+    monkeypatch.setattr(lesson_lock, "check_lesson_lock", lambda *a, **kw: (True, ""))
+    monkeypatch.setattr(
+        lesson_lock, "compute_lesson_lock", lambda *a, **kw: {"lessons": [{"n": 1, "entry_sha256": "0" * 64}]}
+    )
+    seed_publication_registry(tmp_path)
+
+    def render(draft, plan, pack):
+        expanded, provenance = assemble_expanded_document(
+            draft, plan, pack, words, "a1", "sample-slug", 1, repo_root=tmp_path,
+            ear_only_words=frozenset({"W-1"}), adapt_letters=frozenset({"а"}),
+        )
+        return check_9_stress_and_render(
+            expanded, draft, plan, pack, words, {"tokens": []}, "a1", "sample-slug", 1,
+            repo_root=tmp_path, provenance_doc=provenance, ear_only_words=frozenset({"W-1"}),
+        )
+
+    result = render(draft, plan, pack)
+    assert result.passed, result.to_dict()
+    observe = next(line for line in result.artifacts["mdx"].splitlines() if line.startswith("<Observe "))
+    practice = json.loads(re.search(r"practice=\{JSON\.parse\(`(.*?)`\)\}", observe).group(1))
+    assert practice == [
+        {"audio": {"src": "/audio/a1/letter-a.mp3",
+                   "credit": {"text": "Audio: Speaker, Audio publisher", "url": "https://example.test/credits"}}},
+        {},
+    ]
+
+    plain = deepcopy(plan)
+    del plain["lessons"][0]["activities"][0]["practice"]
+    plain_result = render(draft, plain, pack)
+    assert plain_result.passed, plain_result.to_dict()
+    assert "practice=" not in plain_result.artifacts["mdx"]
+
+    unattributed = deepcopy(pack)
+    del unattributed["videos"][0]["audio_source"]
+    with pytest.raises(ValueError, match="audio_attribution_missing: V-1"):
+        render(draft, plan, unattributed)
+
+    def refusal(mutate) -> str:
+        plan_copy, pack_copy, draft_copy = deepcopy(plan), deepcopy(pack), deepcopy(draft)
+        mutate(plan_copy["lessons"][0], pack_copy, draft_copy)
+        with pytest.raises(ChoiceError) as error:
+            materialize_activities(draft_copy, plan_copy["lessons"][0], pack_copy, words, repo_root=tmp_path)
+        return str(error.value)
+
+    assert refusal(lambda lesson, pack, draft: lesson["videos"].clear()) == "choice_video_not_cited"
+    assert refusal(lambda lesson, pack, draft: pack["videos"][0].update(url="https://example.test/watch")) == (
+        "practice_clip_requires_audio"
+    )
+    assert refusal(lambda lesson, pack, draft: pack["videos"][0].update(url="/audio/a1/missing.mp3")) == (
+        "choice_clip_file_unavailable"
+    )
+    assert refusal(lambda lesson, pack, draft: draft["activities"][0]["examples"].append("а")) == (
+        "practice_count_mismatch"
+    )
+    assert refusal(lambda lesson, pack, draft: lesson["activities"][0].update(type="quiz")) == "practice_not_admitted"
+
+
+def test_numeric_options_share_declared_drill_range():
+    """Defect class: a numeric beat or stress option count derived from the key word's syllable count, which
+    gives the answer away, or one drill offering different numeric ranges.
+    """
+    from copy import deepcopy
+
+    from scripts.build.fresh.record_choices import ChoiceError, materialize_activities
+
+    def word(number: int, lemma: str, stressed: str) -> dict[str, Any]:
+        return make_word_record(number, lemma, forms=[{
+            "form": lemma, "tags": "noun:inanim:f:v_naz", "stress_source": "ulif", "markers": [],
+            "learner": True, "stressed": stressed,
+        }])
+
+    mama, moloko = word(1, "мама", "ма́ма"), word(2, "молоко", "молоко́")
+    words = make_words_store(words=[mama, moloko])
+    declarations = [
+        {"kind": "feature", "options_from": "syllable-numbers", "target_record": "W-1"},
+        {"kind": "feature", "options_from": "syllable-numbers", "target_record": "W-2"},
+        {"kind": "feature", "options_from": "syllable-counts", "target_record": "W-1"},
+    ]
+    lesson = make_plan_lesson(
+        1, [{"id": "s1", "kind": "teach"}], core_words=[mama, moloko],
+        activities=[{"id": "a1", "type": "quiz", "placement": "workbook", "focus": "Beats",
+                     "item_kinds": declarations}],
+    )
+
+    def options(lesson: dict[str, Any], sizes: list[int]) -> list[tuple[list[str], int]]:
+        items = [
+            {"kind": d["kind"], "options_from": d["options_from"], "question": "Which beat?",
+             "explanation": "Listen again.", "option_why": ["Listen again."] * size}
+            for d, size in zip(lesson["activities"][0]["item_kinds"], sizes, strict=True)
+        ]
+        activities, _ = materialize_activities({"activities": [{"id": "a1", "items": items}]}, lesson, make_pack(), words)
+        return [(item["options"], item["correct"]) for item in activities[0]["items"]]
+
+    # Without the plan field the key-derived counts stay byte-compatible: 2, 3 and 2+1 options.
+    assert options(lesson, [2, 3, 3]) == [(["1", "2"], 0), (["1", "2", "3"], 2), (["1", "2", "3"], 1)]
+
+    ranged = deepcopy(lesson)
+    for declaration in ranged["activities"][0]["item_kinds"]:
+        declaration["option_range"] = 4
+    assert options(ranged, [4, 4, 4]) == [(["1", "2", "3", "4"], 0), (["1", "2", "3", "4"], 2),
+                                          (["1", "2", "3", "4"], 1)]
+
+    unequal = deepcopy(ranged)
+    unequal["activities"][0]["item_kinds"][2]["option_range"] = 3
+    with pytest.raises(ChoiceError, match="choice_option_range_not_shared"):
+        options(unequal, [4, 4, 3])
+    partial = deepcopy(ranged)
+    del partial["activities"][0]["item_kinds"][2]["option_range"]
+    with pytest.raises(ChoiceError, match="choice_option_range_not_shared"):
+        options(partial, [4, 4, 3])
+    short = deepcopy(ranged)
+    for declaration in short["activities"][0]["item_kinds"]:
+        declaration["option_range"] = 2
+    with pytest.raises(ChoiceError, match="choice_option_range_excludes_key"):
+        options(short, [2, 2, 2])
