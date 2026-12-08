@@ -1,9 +1,9 @@
 inputs:
   allowlist_sha256: 81f237c9bd4aeec3e530ac64895cbd221ce9b707a354bb7b180729928c758776
-  expanded_sha256: 3b75638f94a5e0fba2901cfa4b561847cce8c4ae817e55c7cfbe9cf24efc3598
+  expanded_sha256: 62d1f12682ca036a264b6ec2b11858ef1442fd94a959cddb95878fabe4171b62
   trie_digest: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
   vesum: 53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680
-  words_lock: f85adf393a23aaae58e4ed9ca9924b127d9ac00ed11e225baf33c1167d8f3b51
+  words_lock: 73d8dc803dbd1ac6d3f29655e8e8e748663cd45208ed543905fdbfc2b11c8aee
 lesson:
   level: a1
   n: 6
@@ -9337,7 +9337,7 @@ tokens:
   provenance: deterministic
   selected: null
   surface: skipped
-  token: In
+  token: Play
   unit:
     activity: a4
     block: instruction
@@ -9346,11 +9346,11 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 3
+  offset: 5
   provenance: deterministic
   selected: null
   surface: skipped
-  token: rows
+  token: the
   unit:
     activity: a4
     block: instruction
@@ -9358,12 +9358,12 @@ tokens:
     step: s1
     tab: urok
 - candidates: []
-  class: skipped:digits
-  offset: 8
+  class: skipped:latin
+  offset: 9
   provenance: deterministic
   selected: null
   surface: skipped
-  token: '1'
+  token: clip
   unit:
     activity: a4
     block: instruction
@@ -9371,25 +9371,12 @@ tokens:
     step: s1
     tab: urok
 - candidates: []
-  class: skipped:digits
-  offset: 11
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: '2'
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:digits
+  class: skipped:latin
   offset: 14
   provenance: deterministic
   selected: null
   surface: skipped
-  token: '4'
+  token: in
   unit:
     activity: a4
     block: instruction
@@ -9398,475 +9385,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 16
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: and
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:digits
-  offset: 20
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: '5'
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 23
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: play
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 28
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: the
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 32
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: clip
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 37
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: and
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 41
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: write
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 47
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: what
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 52
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: you
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 56
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: hear
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 62
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: In
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 65
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: row
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:digits
-  offset: 69
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: '3'
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 72
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: write
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 78
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: the
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 82
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: drink
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 88
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: label
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 94
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: from
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 99
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: Lesson
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:digits
-  offset: 106
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: '1'
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:digits
-  offset: 108
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: '3'
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 110
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: from
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 115
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: memory
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 123
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: then
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 128
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: play
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 133
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: that
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 138
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: row's
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 144
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: clip
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 149
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: and
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 153
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: compare
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 161
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: it
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 164
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: with
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 169
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: what
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 174
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: you
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 178
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: wrote
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 185
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: After
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 191
+  offset: 17
   provenance: deterministic
   selected: null
   surface: skipped
@@ -9879,11 +9398,11 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 196
+  offset: 22
   provenance: deterministic
   selected: null
   surface: skipped
-  token: attempt
+  token: row
   unit:
     activity: a4
     block: instruction
@@ -9892,33 +9411,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 205
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: press
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 211
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: Check
-  unit:
-    activity: a4
-    block: instruction
-    item: null
-    step: s1
-    tab: urok
-- candidates: []
-  class: skipped:latin
-  offset: 217
+  offset: 26
   provenance: deterministic
   selected: null
   surface: skipped
@@ -9931,7 +9424,150 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 221
+  offset: 30
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: write
+  unit:
+    activity: a4
+    block: instruction
+    item: null
+    step: s1
+    tab: urok
+- candidates: []
+  class: skipped:latin
+  offset: 36
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: the
+  unit:
+    activity: a4
+    block: instruction
+    item: null
+    step: s1
+    tab: urok
+- candidates: []
+  class: skipped:latin
+  offset: 40
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: word
+  unit:
+    activity: a4
+    block: instruction
+    item: null
+    step: s1
+    tab: urok
+- candidates: []
+  class: skipped:latin
+  offset: 45
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: you
+  unit:
+    activity: a4
+    block: instruction
+    item: null
+    step: s1
+    tab: urok
+- candidates: []
+  class: skipped:latin
+  offset: 49
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: hear
+  unit:
+    activity: a4
+    block: instruction
+    item: null
+    step: s1
+    tab: urok
+- candidates: []
+  class: skipped:latin
+  offset: 55
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: After
+  unit:
+    activity: a4
+    block: instruction
+    item: null
+    step: s1
+    tab: urok
+- candidates: []
+  class: skipped:latin
+  offset: 61
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: each
+  unit:
+    activity: a4
+    block: instruction
+    item: null
+    step: s1
+    tab: urok
+- candidates: []
+  class: skipped:latin
+  offset: 66
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: attempt
+  unit:
+    activity: a4
+    block: instruction
+    item: null
+    step: s1
+    tab: urok
+- candidates: []
+  class: skipped:latin
+  offset: 75
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: press
+  unit:
+    activity: a4
+    block: instruction
+    item: null
+    step: s1
+    tab: urok
+- candidates: []
+  class: skipped:latin
+  offset: 81
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: Check
+  unit:
+    activity: a4
+    block: instruction
+    item: null
+    step: s1
+    tab: urok
+- candidates: []
+  class: skipped:latin
+  offset: 87
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: and
+  unit:
+    activity: a4
+    block: instruction
+    item: null
+    step: s1
+    tab: urok
+- candidates: []
+  class: skipped:latin
+  offset: 91
   provenance: deterministic
   selected: null
   surface: skipped
@@ -9944,7 +9580,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 229
+  offset: 99
   provenance: deterministic
   selected: null
   surface: skipped
@@ -9957,7 +9593,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 234
+  offset: 104
   provenance: deterministic
   selected: null
   surface: skipped
@@ -9970,7 +9606,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 242
+  offset: 112
   provenance: deterministic
   selected: null
   surface: skipped
@@ -9983,7 +9619,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 247
+  offset: 117
   provenance: deterministic
   selected: null
   surface: skipped
@@ -9996,7 +9632,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 252
+  offset: 122
   provenance: deterministic
   selected: null
   surface: skipped
@@ -10009,7 +9645,7 @@ tokens:
     tab: urok
 - candidates: []
   class: skipped:latin
-  offset: 255
+  offset: 125
   provenance: deterministic
   selected: null
   surface: skipped

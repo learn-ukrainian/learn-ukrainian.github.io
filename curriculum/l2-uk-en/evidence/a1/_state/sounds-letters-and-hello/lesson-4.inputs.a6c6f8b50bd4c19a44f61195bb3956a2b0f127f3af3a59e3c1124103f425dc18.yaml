@@ -1,0 +1,1313 @@
+lesson: 4
+lesson_slice: 1
+lessons_lock:
+  entry:
+    entry_sha256: 2b6ba38bef4573c927b5926bcc9950559a100e31835fa24286c6ee06987e3ecd
+    n: 4
+    records:
+    - id: T-102
+      sha256: fd2bd5cb25a6e6efbaf5d2471ce5c02924d9b3f5d7da1ed3247ff29ff897aa16
+    - id: T-115
+      sha256: e39edecbc14565f79fd384a98456a15c2b02d63161f6515a475802ac4e74af14
+    - id: V-122
+      sha256: 23c58e7035d0a3ee44e1571ecb2590fcf2e1aa3c89c4e165187e295f75e6babd
+    - id: V-126
+      sha256: 45e142eff8c5f746919159933ad798d4111178211d28368bf949e78e114e8acb
+    - id: V-131
+      sha256: ccdf6844889d8d320011330396a2edcbc98a6bbf03732cf18e834246eed937e1
+    - id: V-142
+      sha256: fbbe842b7ec7b7f122b75226db48ef80231e31ec1c5de23e93465eb8c6b0e2c2
+    - id: V-143
+      sha256: 61f55b9029e5933497da4b5080d71337b958c846d6404ee28176379378b59488
+    - id: W-081
+      sha256: 206005ab5ead95903564007a68bac7dc81570be4caa84bd6ee644da95e472a1d
+    - id: W-101
+      sha256: f3fa463d6b99c3fedd0f39ebc5f758308f25fe04acdefb9e6b37d6f49a5a8d29
+    - id: W-203
+      sha256: 754c2fb5f784ff08f12b63e906e70a2537a7f2f61696142ae6d0079c4c615858
+    - id: W-323
+      sha256: a0f8e3986806590b3fdcf0a8d2cc48a7181ffb75d1a4c70dd5517ddb0b5b760b
+    - id: W-324
+      sha256: 1e02c204747014c04009262716a0a06fda6c417b42282e60c6cfe2e8220acf49
+  path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lessons.lock.yaml
+level: a1
+pack:
+  lock: curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml.lock
+  path: curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml
+  records:
+    T-102:
+      id: T-102
+      quote: 'Мовні звуки: голосні та приголосні
+
+        Вимов перший звук у словах — назвах предметів.
+
+        Який це звук? Голосний звук позначаємо так: [•].
+
+        [ • ] [ • ]
+
+        Вимов перший звук у словах — назвах предме-
+
+        тів. Який це звук? Приголосний звук позначає-
+
+        мо так: [–].
+
+        [ – ] [ – ] [ – ]
+
+        [ – ]
+
+        Вимов голосні звуки в словах — назвах предме-
+
+        тів.
+
+        Вимов приголосні звуки в словах — назвах
+
+        предметів.
+
+        Який у тебе сьогодні настрій? Вибери.'
+      sha256: ce6ced60129acbab50e73f9e4852775b8874d16ce765ddd090e547834fbd159a
+      source:
+        author: zaharijchuk
+        chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0012
+        file: 1-klas-bukvar-zaharijchuk-2025-1
+        grade: '1'
+        kind: textbook
+        page: 15
+        row_sha256: 08b94515e5a3c8c8eb7f716c0e4c7002803687a510c51e45e516145108792741
+        section_id: 12963
+      supports: Begin with hearing and saying a sound, then connect it with its visible letter; adapt the operation to adult
+        communication.
+    T-115:
+      id: T-115
+      quote: 'Ступінь підняття
+
+        спинки язика
+
+        високий [і] [<у>]
+
+        високо-середній [и]'
+      sha256: 45a3eefbcbec5dc065ec23a6ba21fcc74867dae4a41739c48e1152a5e286f468
+      source:
+        author: karaman
+        chunk_id: 10-klas-ukrmova-karaman-2018_s0077
+        file: 10-klas-ukrmova-karaman-2018
+        grade: '10'
+        kind: textbook
+        page: 42
+        row_sha256: 2659b46b45be9cbdaeca3b42a130858d5ca3c5ea26a3438b189e75166110a00e
+        section_id: 50074
+      supports: The tongue is higher in the middle vowel of the cat label than in the middle vowel of the whale label, where
+        it stays a little lower.
+    V-122:
+      audio_source:
+        author: Anna Ohoiko
+        url: https://www.ukrainianlessons.com/ph-alphabet/
+      channel: Ukrainian Lessons (padded with silence)
+      checked: null
+      id: V-122
+      models:
+        letters:
+        - І
+        segment: null
+        words: []
+      url: /audio/a1/sounds-letters-and-hello/letter-i.mp3
+      use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/12_i_ihrashka.mp3.
+        Full-file SHA-256 4e12606f909f6d8ae70dc3e6a3dc720bad8ced2439564a36a5798819fc74d728. Publisher page credit: Anna Ohoiko.'
+    V-126:
+      audio_source:
+        author: Anna Ohoiko
+        url: https://www.ukrainianlessons.com/ph-alphabet/
+      channel: Ukrainian Lessons (padded with silence)
+      checked: null
+      id: V-126
+      models:
+        letters:
+        - И
+        segment: null
+        words: []
+      url: /audio/a1/sounds-letters-and-hello/letter-y.mp3
+      use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/11_y_dytyna.mp3.
+        Full-file SHA-256 5d306dee024e77fa2a69a3a2c59a0edd103f353ba0b649ef377d39e3d9cb9d57. Publisher page credit: Anna Ohoiko.'
+    V-131:
+      audio_source:
+        author: Anna Ohoiko
+        url: https://www.ukrainianlessons.com/ph-alphabet/
+      channel: Ukrainian Lessons (padded with silence)
+      checked: null
+      id: V-131
+      models:
+        letters:
+        - П
+        segment: null
+        words: []
+      url: /audio/a1/sounds-letters-and-hello/letter-p.mp3
+      use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/20_p_prapor.mp3.
+        Full-file SHA-256 569e20a780dc50b34c8f17450ea6c10efa0fd6677166a7559c3934b3b0ead4b9. Publisher page credit: Anna Ohoiko.'
+    V-142:
+      audio_source:
+        author: Iryna Podoliak
+        url: https://www.ukrainianlessons.com/animals-in-ukrainian-with-audio/
+      channel: Ukrainian Lessons (padded with silence)
+      checked: null
+      id: V-142
+      models:
+        letters:
+        - І
+        segment: 0–0.677324
+        words:
+        - W-203
+      url: /audio/a1/sounds-letters-and-hello/cat.mp3
+      use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2020/09/1.kit_.mp3. Full-file
+        SHA-256 914ee2ed31278ca0356187da483b1898f5e4a86cb749c15026e88757200d4ca9. Publisher page credit: Iryna Podoliak.'
+    V-143:
+      audio_source:
+        author: Iryna Podoliak
+        url: https://www.ukrainianlessons.com/animals-in-ukrainian-with-audio/
+      channel: Ukrainian Lessons (padded with silence)
+      checked: null
+      id: V-143
+      models:
+        letters:
+        - И
+        segment: 0–0.846667
+        words:
+        - W-324
+      url: /audio/a1/sounds-letters-and-hello/whale.mp3
+      use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2020/09/63.kyt_.mp3. Full-file
+        SHA-256 99cee2641cc63d6367716781bb3b080b966cf1b2166aa47867197a0c5eece173. Publisher page credit: Iryna Podoliak.'
+plan:
+  entry:
+    activities:
+    - focus: Point to each vowel shape as you say its sound. Play the consonant clip, close your lips and release them, then
+        find and copy both cases of that letter.
+      id: a1
+      learner_reads: []
+      placement: inline
+      targets: []
+      type: letter-grid
+    - focus: Give the same neutral consonant frame in both prompts. The answer is the middle letter heard in the clip. Put
+        the complete label only in feedback.
+      id: a2
+      item_kinds:
+      - host:
+          kind: video
+          ref: V-143
+        kind: listening
+        option_records:
+        - И
+        - І
+        options_from: letters
+        target_record: И
+      - host:
+          kind: video
+          ref: V-142
+        kind: listening
+        option_records:
+        - И
+        - І
+        options_from: letters
+        target_record: І
+      learner_reads: []
+      placement: inline
+      targets:
+      - W-203
+      - W-324
+      type: quiz
+    - focus: Five audio questions. Choose the middle vowel from the two whole-word recordings in the same consonant frame
+        and from the same two alternatives. Then choose the small form of the letter each recording models. Use the same stem
+        and all three small forms in that group.
+      id: a3
+      item_kinds:
+      - host:
+          kind: video
+          ref: V-142
+        kind: listening
+        option_records:
+        - И
+        - І
+        options_from: letters
+        target_record: І
+      - host:
+          kind: video
+          ref: V-143
+        kind: listening
+        option_records:
+        - И
+        - І
+        options_from: letters
+        target_record: И
+      - host:
+          kind: video
+          ref: V-131
+        kind: listening
+        option_records:
+        - и
+        - п
+        - і
+        options_from: letters
+        target_record: п
+      - host:
+          kind: video
+          ref: V-122
+        kind: listening
+        option_records:
+        - і
+        - и
+        - п
+        options_from: letters
+        target_record: і
+      - host:
+          kind: video
+          ref: V-126
+        kind: listening
+        option_records:
+        - п
+        - і
+        - и
+        options_from: letters
+        target_record: и
+      learner_reads: []
+      placement: workbook
+      targets: []
+      type: quiz
+    - focus: Use five numbered Practice items. After playing 1 to 3, write the capital and small shapes of each letter. After
+        playing 4 and 5, write each whole word. Keep the letter and animal names out of the directions. Open each Check only
+        after writing and compare the letters from left to right.
+      id: a4
+      learner_reads: []
+      placement: workbook
+      practice:
+      - host:
+          kind: video
+          ref: V-131
+      - host:
+          kind: video
+          ref: V-122
+      - host:
+          kind: video
+          ref: V-126
+      - host:
+          kind: video
+          ref: V-143
+      - host:
+          kind: video
+          ref: V-142
+      targets:
+      - W-203
+      - W-324
+      type: observe
+    - focus: Five printed label choices for short scenes. Name Lesson 1.2 as the source of the mother label and Lesson 1.3
+        as the source of the father and milk labels. Keep the print options and feedback tied to each scene.
+      id: a5
+      item_kinds:
+      - kind: vocabulary
+        option_records:
+        - W-324
+        - W-323
+        - W-203
+        options_from: words
+        target_record: W-203
+      - kind: vocabulary
+        option_records:
+        - W-324
+        - W-203
+        - W-101
+        options_from: words
+        target_record: W-324
+      - kind: vocabulary
+        option_records:
+        - W-203
+        - W-081
+        - W-101
+        options_from: words
+        target_record: W-081
+      - kind: vocabulary
+        option_records:
+        - W-081
+        - W-323
+        - W-101
+        options_from: words
+        target_record: W-101
+      - kind: vocabulary
+        option_records:
+        - W-323
+        - W-101
+        - W-324
+        options_from: words
+        target_record: W-323
+      learner_reads: []
+      placement: workbook
+      targets:
+      - W-203
+      - W-324
+      - W-081
+      - W-101
+      - W-323
+      type: quiz
+    - focus: Give five voice responses with a model inside each numbered Practice item. Echo the letters in 1 to 3. Say each
+        complete word in 4 and 5 and compare its middle vowel with playback. Offer a phone or computer recorder as optional.
+        Keep the targets behind Check until the learner has spoken.
+      id: a6
+      learner_reads: []
+      placement: workbook
+      practice:
+      - host:
+          kind: video
+          ref: V-122
+      - host:
+          kind: video
+          ref: V-126
+      - host:
+          kind: video
+          ref: V-131
+      - host:
+          kind: video
+          ref: V-142
+      - host:
+          kind: video
+          ref: V-143
+      targets:
+      - W-203
+      - W-324
+      type: observe
+    consolidation:
+    - a3
+    - a4
+    - a5
+    - a6
+    inventory:
+      grammar: []
+      phonetics:
+        letters:
+        - И
+        - І
+        - П
+        sounds: []
+      vocabulary:
+        core:
+        - evidence: W-203
+          forms:
+          - noun:anim:m:v_naz
+          lemma: кіт
+        - evidence: W-324
+          forms:
+          - noun:anim:m:v_naz
+          lemma: кит
+        incidental: []
+        recycled:
+        - W-081
+        - W-101
+        - W-323
+    job: Hear the vowel that changes cat to whale, read either label, and copy it.
+    kind: teach
+    n: 4
+    practice:
+      patterns: []
+      stress: []
+      vocabulary: core
+    rationale: The same consonants frame both words so a learner can hear and see what the vowel changes. The learner reads
+      and copies both labels here, then uses the same contrast to identify the recordings and write labels in the recap.
+    slug: read-the-cat-and-the-whale
+    steps:
+    - evidence:
+      - T-102
+      - V-126
+      - V-122
+      - V-131
+      id: s1
+      introduces:
+        grammar: []
+        letters:
+        - И
+        - І
+        - П
+        vocabulary: []
+      kind: teach
+      needs: []
+      practice:
+      - a1
+      teach: Teach the two vowel forms and the consonant form with their recorded models and copying cues. Listen for the
+        stressed second syllable of the alphabet example for the first vowel. Leave the example words off the page.
+      uses:
+        grammar: []
+        vocabulary: []
+    - evidence:
+      - T-115
+      - V-142
+      - V-143
+      id: s2
+      introduces:
+        grammar: []
+        letters: []
+        vocabulary:
+        - W-203
+        - W-324
+      kind: teach
+      needs: []
+      practice:
+      - a2
+      teach: Model cat and whale as complete words after all their letters have been introduced. Hear the vowel between the
+        same two written consonants and connect it to the correct label. In guided practice, move the tongue a little lower
+        for the middle vowel in the whale label than in the cat label. Teach the meaning by the depicted animal or a short
+        English cue.
+      uses:
+        grammar: []
+        vocabulary:
+        - W-081
+        - W-101
+        - W-323
+    title: Read the cat and the whale
+    videos:
+    - evidence: V-126
+      use: Model the stressed vowel in the second syllable of the example.
+    - evidence: V-122
+      use: Model the vowel at the start of its example.
+    - evidence: V-131
+      use: Model the first consonant sound in the example.
+    - evidence: V-142
+      use: Model the word for cat with its middle vowel.
+    - evidence: V-143
+      use: Model the word for whale with its contrasting middle vowel.
+  has_next: true
+  index: 3
+  module:
+    arc_ref:
+      level: a1
+      position: 1
+    level: a1
+    slug: sounds-letters-and-hello
+  path: curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml
+slug: sounds-letters-and-hello
+words:
+  lock: curriculum/l2-uk-en/evidence/a1/_words.yaml.lock
+  path: curriculum/l2-uk-en/evidence/a1/_words.yaml
+  records:
+    W-081:
+      cefr:
+        level: A1
+        row_id: 3332
+        row_sha256: 30594e98128f860eb1fa035b042452b9fbd1510a707104d2a1e569daec8b4bfa
+        source: puls
+      entry:
+        entry_id: 195009
+        source: vesum
+      forms:
+      - form: мамі
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ма́мі
+        tags: noun:anim:f:v_dav
+      - form: мамо
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ма́мо
+        tags: noun:anim:f:v_kly
+      - form: ма
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: ма
+        tags: noun:anim:f:v_kly:short
+      - form: мам
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: мам
+        tags: noun:anim:f:v_kly:short
+      - form: мамі
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ма́мі
+        tags: noun:anim:f:v_mis
+      - form: мама
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ма́ма
+        tags: noun:anim:f:v_naz
+      - form: мамою
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ма́мою
+        tags: noun:anim:f:v_oru
+      - form: мами
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ма́ми
+        tags: noun:anim:f:v_rod
+      - form: маму
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ма́му
+        tags: noun:anim:f:v_zna
+      - form: мамам
+        learner: true
+        markers: []
+        stress_candidates:
+        - override_applied: false
+          required_tags:
+          - Animacy=Anim
+          - Case=Dat
+          - Gender=Fem
+          - Number=Plur
+          - upos=NOUN
+          stressed_form: ма́ма́м
+          unstressed_form: мамам
+          vesum:
+            lemma: мама
+            pos: noun
+            tags: noun:anim:p:v_dav
+          vowel_index: 1
+          vowel_indices:
+          - 1
+          - 3
+        stress_source: pending
+        tags: noun:anim:p:v_dav
+      - form: мами
+        learner: true
+        markers: []
+        stress_candidates:
+        - override_applied: false
+          required_tags:
+          - Animacy=Anim
+          - Case=Voc
+          - Gender=Fem
+          - Number=Plur
+          - upos=NOUN
+          stressed_form: ма́ми́
+          unstressed_form: мами
+          vesum:
+            lemma: мама
+            pos: noun
+            tags: noun:anim:p:v_kly
+          vowel_index: 1
+          vowel_indices:
+          - 1
+          - 3
+        stress_source: pending
+        tags: noun:anim:p:v_kly
+      - form: мамах
+        learner: true
+        markers: []
+        stress_candidates:
+        - override_applied: false
+          required_tags:
+          - Animacy=Anim
+          - Case=Loc
+          - Gender=Fem
+          - Number=Plur
+          - upos=NOUN
+          stressed_form: ма́ма́х
+          unstressed_form: мамах
+          vesum:
+            lemma: мама
+            pos: noun
+            tags: noun:anim:p:v_mis
+          vowel_index: 1
+          vowel_indices:
+          - 1
+          - 3
+        stress_source: pending
+        tags: noun:anim:p:v_mis
+      - form: мами
+        learner: true
+        markers: []
+        stress_candidates:
+        - override_applied: false
+          required_tags:
+          - Animacy=Anim
+          - Case=Nom
+          - Gender=Fem
+          - Number=Plur
+          - upos=NOUN
+          stressed_form: ма́ми́
+          unstressed_form: мами
+          vesum:
+            lemma: мама
+            pos: noun
+            tags: noun:anim:p:v_naz
+          vowel_index: 1
+          vowel_indices:
+          - 1
+          - 3
+        stress_source: pending
+        tags: noun:anim:p:v_naz
+      - form: мамами
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ма́мами
+        tags: noun:anim:p:v_oru
+      - form: мам
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: мам
+        tags: noun:anim:p:v_rod
+      - form: мамів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: мамі́в
+        tags: noun:anim:p:v_rod
+      - form: мам
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: мам
+        tags: noun:anim:p:v_zna
+      - form: мамів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: мамі́в
+        tags: noun:anim:p:v_zna
+      - form: мами
+        learner: true
+        markers: []
+        stress_source: pending
+        tags: noun:anim:p:v_zna:rare
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-081
+        locator: p200 Словничок#47
+        method: ohoiko_reference
+      gloss_en: mom
+      gloss_ref:
+        id: 1466
+        row_sha256: d5f9de7f1117c7fc09e215226baa3687441d7908fce2cb941885b973e0523fb0
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-081
+      lemma: мама
+      note: First decodable CVCV word on primer letter pages.
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - ма́ма
+        - 2
+        row_sha256: 0f1a4994c2ac233c90a4d7631ef85cbe9a4e24741a9e5bdab02a9914313a051a
+        source: ulif
+    W-101:
+      cefr:
+        level: A1
+        row_id: 747
+        row_sha256: 4d9f954eeec63d669bd463f10df98cf0b27b43b60690f172e03f70fd43f38370
+        source: puls
+      entry:
+        entry_id: 382151
+        source: vesum
+      forms:
+      - form: татові
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́тові
+        tags: noun:anim:m:v_dav
+      - form: тату
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́ту
+        tags: noun:anim:m:v_dav
+      - form: тату
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́ту
+        tags: noun:anim:m:v_kly
+      - form: тат
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: тат
+        tags: noun:anim:m:v_kly:short
+      - form: татові
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́тові
+        tags: noun:anim:m:v_mis
+      - form: тату
+        learner: true
+        markers: []
+        stress_source: pending
+        tags: noun:anim:m:v_mis
+      - form: таті
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́ті
+        tags: noun:anim:m:v_mis
+      - form: тато
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́то
+        tags: noun:anim:m:v_naz
+      - form: татом
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́том
+        tags: noun:anim:m:v_oru
+      - form: тата
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́та
+        tags: noun:anim:m:v_rod
+      - form: тата
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́та
+        tags: noun:anim:m:v_zna
+      - form: татам
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́там
+        tags: noun:anim:p:v_dav
+      - form: тати
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́ти
+        tags: noun:anim:p:v_kly
+      - form: татах
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́тах
+        tags: noun:anim:p:v_mis
+      - form: тати
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́ти
+        tags: noun:anim:p:v_naz
+      - form: татами
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: та́тами
+        tags: noun:anim:p:v_oru
+      - form: татів
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: та́тів
+        tags: noun:anim:p:v_rod
+      - form: тат
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: тат
+        tags: noun:anim:p:v_rod:up92
+      - form: татів
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: та́тів
+        tags: noun:anim:p:v_zna
+      - form: тати
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: та́ти
+        tags: noun:anim:p:v_zna:rare
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-101
+        locator: p205 Словничок#644
+        method: ohoiko_reference
+      gloss_en: dad
+      gloss_ref:
+        id: 4949
+        row_sha256: b3c5466c0880b4c6a64de2ca7092bcf16797ba50e0dfda128992fdff90e80544
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-101
+      lemma: тато
+      note: 'Primer part 1 printed page 86: first Т word, printed by syllables.'
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - та́то
+        - 1
+        row_sha256: b4a842fe28505096959d5627d7c2f1739c184413a43eac925e67194633287772
+        source: ulif
+    W-203:
+      cefr:
+        level: A1
+        row_id: 3788
+        row_sha256: 130eca6a58a3d27c17eabde2cb003ffb60d09482038491238e4b70e27895b3e4
+        source: puls
+      entry:
+        entry_id: 167171
+        source: vesum
+      forms:
+      - form: котові
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: кото́ві
+        tags: noun:anim:m:v_dav
+      - form: коту
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: коту́
+        tags: noun:anim:m:v_dav
+      - form: коте
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ко́те
+        tags: noun:anim:m:v_kly
+      - form: коть
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: коть
+        tags: noun:anim:m:v_kly:short
+      - form: котові
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: кото́ві
+        tags: noun:anim:m:v_mis
+      - form: коту
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: коту́
+        tags: noun:anim:m:v_mis
+      - form: коті
+        learner: true
+        markers: []
+        stress_source: pending
+        tags: noun:anim:m:v_mis
+      - form: кіт
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: кіт
+        tags: noun:anim:m:v_naz
+      - form: котом
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: кото́м
+        tags: noun:anim:m:v_oru
+      - form: кота
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: кота́
+        tags: noun:anim:m:v_rod
+      - form: кота
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: кота́
+        tags: noun:anim:m:v_zna
+      - form: котам
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: кота́м
+        tags: noun:anim:p:v_dav
+      - form: коти
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: коти́
+        tags: noun:anim:p:v_kly
+      - form: котах
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: кота́х
+        tags: noun:anim:p:v_mis
+      - form: коти
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: коти́
+        tags: noun:anim:p:v_naz
+      - form: котами
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: кота́ми
+        tags: noun:anim:p:v_oru
+      - form: котів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: коті́в
+        tags: noun:anim:p:v_rod
+      - form: коти
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: коти́
+        tags: noun:anim:p:v_zna
+      - form: котів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: коті́в
+        tags: noun:anim:p:v_zna
+      gloss_en: cat
+      gloss_ref:
+        id: 5719
+        row_sha256: 4e3db43e1ac5d8da3ab6067f9dd4c1eb3dedd65f8467fdde8dcbae20c6ffd3a7
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-203
+      lemma: кіт
+      meaning: cat
+      note: 'Pilot #8425 arc r6 position 4; VESUM analysis and ULIF local-copy evidence checked through Sources.'
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - кіт
+        - 2
+        row_sha256: 65129d275aa95af7914272438e012c0ee86210ce893bbb1aaccb7ad35b1d27d0
+        source: ulif
+    W-323:
+      cefr:
+        level: A1
+        row_id: 3149
+        row_sha256: 5d91fa467c367d5d05f5170d07fa75bda05e3f0291afeb40d67612169da4fdb0
+        source: puls
+      entry:
+        entry_id: 206584
+        source: vesum
+      forms:
+      - form: молоку
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: молоку́
+        tags: noun:inanim:n:v_dav
+      - form: молоко
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: молоко́
+        tags: noun:inanim:n:v_kly
+      - form: молоку
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: молоку́
+        tags: noun:inanim:n:v_mis
+      - form: молоці
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: молоці́
+        tags: noun:inanim:n:v_mis
+      - form: молоко
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: молоко́
+        tags: noun:inanim:n:v_naz
+      - form: молоком
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: молоко́м
+        tags: noun:inanim:n:v_oru
+      - form: молока
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: молока́
+        tags: noun:inanim:n:v_rod
+      - form: молоко
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: молоко́
+        tags: noun:inanim:n:v_zna
+      gloss_en: milk
+      gloss_ref:
+        id: 2384
+        row_sha256: 043f9223d99b8e3636c89a482a8099c9ad18138107de50a1348937b257959f8c
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-323
+      lemma: молоко
+      meaning: milk
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - молоко́
+        - 1
+        row_sha256: 104154466e0115e6087f433e8027c54aedcd1cbd991ed4b5203e89f7112d2739
+        source: ulif
+    W-324:
+      cefr:
+        level: B1
+        row_id: 3811
+        row_sha256: ee34263a62e7d01cd08285f8aa4dbfd5f924e000e99c5d7b284bd8511de4efa4
+        source: puls
+      entry:
+        entry_id: 165070
+        source: vesum
+      forms:
+      - form: китові
+        learner: true
+        markers: []
+        stress_candidates:
+        - override_applied: false
+          required_tags:
+          - Animacy=Anim
+          - Case=Dat
+          - Gender=Masc
+          - Number=Sing
+          - upos=NOUN
+          stressed_form: кито́ві
+          unstressed_form: китові
+          vesum: &id001
+            lemma: кит
+            pos: noun
+            tags: noun:anim:m:v_dav
+          vowel_index: 3
+          vowel_indices:
+          - 3
+        - override_applied: false
+          required_tags:
+          - Case=Dat
+          - Gender=Masc
+          - Number=Sing
+          - upos=NOUN
+          stressed_form: ки́тові
+          unstressed_form: китові
+          vesum: *id001
+          vowel_index: 1
+          vowel_indices:
+          - 1
+        stress_source: pending
+        tags: noun:anim:m:v_dav
+      - form: киту
+        learner: true
+        markers: []
+        stress_candidates:
+        - override_applied: false
+          required_tags:
+          - Animacy=Anim
+          - Case=Dat
+          - Gender=Masc
+          - Number=Sing
+          - upos=NOUN
+          stressed_form: киту́
+          unstressed_form: киту
+          vesum: &id002
+            lemma: кит
+            pos: noun
+            tags: noun:anim:m:v_dav
+          vowel_index: 3
+          vowel_indices:
+          - 3
+        - override_applied: false
+          required_tags:
+          - Case=Dat
+          - Gender=Masc
+          - Number=Sing
+          - upos=NOUN
+          stressed_form: ки́ту
+          unstressed_form: киту
+          vesum: *id002
+          vowel_index: 1
+          vowel_indices:
+          - 1
+        stress_source: pending
+        tags: noun:anim:m:v_dav
+      - form: ките
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ки́те
+        tags: noun:anim:m:v_kly
+      - form: китові
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: кито́ві
+        tags: noun:anim:m:v_mis
+      - form: киту
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: ки́ту
+        tags: noun:anim:m:v_mis
+      - form: киті
+        learner: true
+        markers: []
+        stress_candidates:
+        - override_applied: false
+          required_tags:
+          - Animacy=Anim
+          - Case=Loc
+          - Gender=Masc
+          - Number=Sing
+          - upos=NOUN
+          stressed_form: киті́
+          unstressed_form: киті
+          vesum: &id003
+            lemma: кит
+            pos: noun
+            tags: noun:anim:m:v_mis
+          vowel_index: 3
+          vowel_indices:
+          - 3
+        - override_applied: false
+          required_tags:
+          - Case=Loc
+          - Gender=Masc
+          - Number=Sing
+          - upos=NOUN
+          stressed_form: ки́ті
+          unstressed_form: киті
+          vesum: *id003
+          vowel_index: 1
+          vowel_indices:
+          - 1
+        stress_source: pending
+        tags: noun:anim:m:v_mis
+      - form: кит
+        learner: true
+        markers: []
+        stress_source: none
+        stressed: кит
+        tags: noun:anim:m:v_naz
+      - form: китом
+        learner: true
+        markers: []
+        stress_candidates:
+        - override_applied: false
+          required_tags:
+          - Animacy=Anim
+          - Case=Ins
+          - Gender=Masc
+          - Number=Sing
+          - upos=NOUN
+          stressed_form: кито́м
+          unstressed_form: китом
+          vesum: &id004
+            lemma: кит
+            pos: noun
+            tags: noun:anim:m:v_oru
+          vowel_index: 3
+          vowel_indices:
+          - 3
+        - override_applied: false
+          required_tags:
+          - Case=Ins
+          - Gender=Masc
+          - Number=Sing
+          - upos=NOUN
+          stressed_form: ки́том
+          unstressed_form: китом
+          vesum: *id004
+          vowel_index: 1
+          vowel_indices:
+          - 1
+        stress_source: pending
+        tags: noun:anim:m:v_oru
+      - form: кита
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: кита́
+        tags: noun:anim:m:v_rod
+      - form: кита
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: кита́
+        tags: noun:anim:m:v_zna
+      - form: китам
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: кита́м
+        tags: noun:anim:p:v_dav
+      - form: кити
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: кити́
+        tags: noun:anim:p:v_kly
+      - form: китах
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: кита́х
+        tags: noun:anim:p:v_mis
+      - form: кити
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: кити́
+        tags: noun:anim:p:v_naz
+      - form: китами
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: кита́ми
+        tags: noun:anim:p:v_oru
+      - form: китів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: киті́в
+        tags: noun:anim:p:v_rod
+      - form: кити
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: кити́
+        tags: noun:anim:p:v_zna
+      - form: китів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: киті́в
+        tags: noun:anim:p:v_zna
+      gloss_en: whale
+      gloss_ref:
+        id: 8618
+        row_sha256: db0b6cfeb0cd8893335db682cdaf651749d1a991daaa98355100f8cae3d96b59
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-324
+      lemma: кит
+      meaning: whale
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif: pending

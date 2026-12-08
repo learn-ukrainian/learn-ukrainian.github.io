@@ -418,9 +418,8 @@ units:
   role: instruction
   step: s1
   tab: urok
-  text: In rows 1, 2, 4 and 5, play the clip and write what you hear. In row 3, write the drink label from Lesson 1.3 from
-    memory, then play that row's clip and compare it with what you wrote. After each attempt, press Check and compare your
-    letters from left to right.
+  text: Play the clip in each row and write the word you hear. After each attempt, press Check and compare your letters from
+    left to right.
 - activity: a4
   block: prompt
   item: null

@@ -38,7 +38,7 @@ level: a1
 manifest_schema: 2
 module_digest:
   path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/digest-upto-2.yaml
-  sha256: 15b0bb68536637f6fc93afff9afbd685d6688efe85ab1fba75f4272fb8d34563
+  sha256: ea2587f5ecbffd5116d50086aab7bfdbd09f1c9c6b108987115f15b800e8c82b
 previous_attempt: null
 recap: false
 review_eligible: true

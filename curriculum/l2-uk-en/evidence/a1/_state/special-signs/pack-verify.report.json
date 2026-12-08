@@ -8,8 +8,8 @@
     "standard_count": 1,
     "texts_count": 66,
     "unsupported_open_count": 0,
-    "unsupported_resolved_count": 7,
-    "videos_count": 15
+    "unsupported_resolved_count": 8,
+    "videos_count": 24
   },
   "errors": [],
   "kind": "pack-verify",
@@ -17,11 +17,11 @@
   "not_checked": [],
   "pack": {
     "path": "curriculum/l2-uk-en/evidence/a1/special-signs.yaml",
-    "sha256": "bd896925b2a8f4f09fb0d9f6206be87f2b326ce321dde08bd9638ffea83e7f54"
+    "sha256": "d22456a433f0122a2ef853273ec11671a1c591eacc8fd07b67dd6752e3a74ac0"
   },
   "pack_lock": {
     "path": "curriculum/l2-uk-en/evidence/a1/special-signs.yaml.lock",
-    "sha256": "efdd2306a9322d997927e65c7e1510fabfca0e109c979e4caa63ad6be2ccabfa"
+    "sha256": "85983d9d9f09c73df6b95af50fc6f809303d1aab5ea08dd856e813620c4b18d7"
   },
   "report_schema": 1,
   "reports": [],

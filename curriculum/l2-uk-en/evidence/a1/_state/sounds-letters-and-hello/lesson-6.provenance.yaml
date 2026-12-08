@@ -13,13 +13,13 @@ adapt:
       only; the learner gives their own name aloud after it. Use V-145 for the question.
     D6: Put four inline practice sets before the final meet-and-label task. Give a1 five guided situational prompts with players.
       Give a2 four listening choices with a single neutral stem and the plan's matching option pairs. Give a3 five guided
-      own-voice turns and a4 five notebook rows. The third notebook row is guided recall of the drink label from L1.3 followed
-      by comparison with the clip. The other four prompts contain only the operation and number before listening. For the
-      hidden a4 examples print the ordinary forms of W-081, W-101, W-323, W-203 and W-324 in that order. The two guided speech
-      sets use their assigned models with English role cues. Keep each phrase and personal name in audio or learner speech.
-      Do not invent a recording of a complete name reply. In the s1 practice step put all four planned activity blocks in
-      order. The s2 recap follows them. The engine writes the final plan task, so use s2 only for guidance that prepares the
-      learner for it.
+      own-voice turns and a4 five notebook rows. Give every notebook row one audio control. Play the recording, write the
+      label, and press Check. Each prompt gives the operation and row number without naming the item before playback. For
+      the hidden a4 examples print the ordinary forms of W-081, W-101, W-323, W-203 and W-324 in that order. The two guided
+      speech sets use their assigned models with English role cues. Keep each phrase and personal name in audio or learner
+      speech. Do not invent a recording of a complete name reply. In the s1 practice step put all four planned activity blocks
+      in order. The s2 recap follows them. The engine writes the final plan task, so use s2 only for guidance that prepares
+      the learner for it.
     D8: Use the word-store stress in decodable print. Avoid sample Ukrainian names in print. Keep any name work oral and model-based.
     D9: Use the declared mixed playback order for a2. Give both items in each matched-source pair the same short neutral cue
       and the same two English choices. Never put a quiz key, animal or family hint, or a printed notebook answer in a nearby
@@ -330,7 +330,7 @@ adapt:
         path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
   selection:
     path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lesson-6.adapt.json
-    sha256: b0c0976c909cbfc8ae760d08e22edd71b5131b05d45a0ca2b25a7b0af362c505
+    sha256: 56fdaefda746239f4fa2db164d218e1b2e4f98d17e0d3f04d980ab46d915b3b9
 lesson:
   level: a1
   n: 6
@@ -1260,7 +1260,7 @@ spans:
   text: Personal reply
 - activity: a4
   block: instruction
-  end: 261
+  end: 131
   is_key: null
   item: null
   option_origin: null
@@ -1273,9 +1273,8 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: In rows 1, 2, 4 and 5, play the clip and write what you hear. In row 3, write the drink label from Lesson 1.3 from
-    memory, then play that row's clip and compare it with what you wrote. After each attempt, press Check and compare your
-    letters from left to right.
+  text: Play the clip in each row and write the word you hear. After each attempt, press Check and compare your letters from
+    left to right.
 - activity: a4
   block: prompt
   end: 88

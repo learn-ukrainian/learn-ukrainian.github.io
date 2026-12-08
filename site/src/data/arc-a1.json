@@ -8,7 +8,7 @@
       "title_uk": "Ukrainian sounds and first greetings",
       "title_en": "Sounds, letters and hello",
       "job": "Greet a friend, take both turns of a brief exchange and read the first short words",
-      "overview_en": "Hear how friends greet and answer each other. Match nine letters to their sounds, read short family and animal labels, and practise giving your name.",
+      "overview_en": "Hear greetings for morning, daytime and evening, a friendly check-in and reply, and a polite goodbye. Match А, М, О, Т, К, Л, И, І and П to their sounds. Read the labels for mom, dad, milk, cat and whale. Ask someone their name and give your own.",
       "skills": [
         "Li",
         "S",
@@ -105,10 +105,10 @@
       "position": 3,
       "slug": "special-signs",
       "phase": "A1.1",
-      "title_uk": null,
+      "title_uk": "Read two letters and two signs",
       "title_en": "Special signs",
       "job": "Read two more letter shapes, a softened ending and a word with an apostrophe",
-      "overview_en": null,
+      "overview_en": "Hear two letters in short Ukrainian words. Then read and copy a soft ending and an apostrophe with recorded models.",
       "skills": [
         "Li",
         "S",
@@ -117,11 +117,23 @@
       ],
       "is_checkpoint": false,
       "est_lessons": 3,
-      "lessons": null,
+      "lessons": 3,
       "built_lessons": [],
-      "lesson_numbers": [],
-      "lesson_titles": [],
-      "scope": null,
+      "lesson_numbers": [
+        1,
+        2,
+        3
+      ],
+      "lesson_titles": [
+        "Read Є and Ї",
+        "Read a soft ending with Ь",
+        "Read and write an apostrophe"
+      ],
+      "scope": {
+        "letters": 3,
+        "grammar_points": 0,
+        "core_lemmas": 7
+      },
       "state": "planned",
       "previous_edition_href": "/a1-v1/special-signs/"
     },
@@ -129,21 +141,33 @@
       "position": 4,
       "slug": "stress-and-melody",
       "phase": "A1.1",
-      "title_uk": null,
+      "title_uk": "Stress and melody",
       "title_en": "Stress and melody",
       "job": "Hear a strong syllable and distinguish the sound of a statement and a question",
-      "overview_en": null,
+      "overview_en": "Hear which syllable stands out in familiar words. Read and rehearse a statement, a question and a short exchange.",
       "skills": [
         "Li",
         "S"
       ],
       "is_checkpoint": false,
       "est_lessons": 3,
-      "lessons": null,
+      "lessons": 3,
       "built_lessons": [],
-      "lesson_numbers": [],
-      "lesson_titles": [],
-      "scope": null,
+      "lesson_numbers": [
+        1,
+        2,
+        3
+      ],
+      "lesson_titles": [
+        "Hear the strong syllable",
+        "Say it or ask it",
+        "Hear the shape of an exchange"
+      ],
+      "scope": {
+        "letters": 0,
+        "grammar_points": 0,
+        "core_lemmas": 0
+      },
       "state": "planned",
       "previous_edition_href": "/a1-v1/stress-and-melody/"
     },
@@ -151,10 +175,10 @@
       "position": 5,
       "slug": "who-am-i",
       "phase": "A1.1",
-      "title_uk": null,
+      "title_uk": "Who am I?",
       "title_en": "Who am I?",
       "job": "Exchange names, introduce someone and say what you do and where you are from",
-      "overview_en": null,
+      "overview_en": "Ask for a name, identify a person, give a short role reply and say where you are from. Practise each response in a separate first-meeting situation.",
       "skills": [
         "Li",
         "S",
@@ -163,11 +187,25 @@
       ],
       "is_checkpoint": false,
       "est_lessons": 4,
-      "lessons": null,
+      "lessons": 4,
       "built_lessons": [],
-      "lesson_numbers": [],
-      "lesson_titles": [],
-      "scope": null,
+      "lesson_numbers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lesson_titles": [
+        "Exchange names",
+        "Introduce someone",
+        "Say what you do",
+        "Say where you are from"
+      ],
+      "scope": {
+        "letters": 0,
+        "grammar_points": 0,
+        "core_lemmas": 9
+      },
       "state": "planned",
       "previous_edition_href": "/a1-v1/who-am-i/"
     },
@@ -175,10 +213,10 @@
       "position": 6,
       "slug": "my-family",
       "phase": "A1.1",
-      "title_uk": null,
+      "title_uk": "My family",
       "title_en": "My family",
       "job": "Name people in a family photo, say whose relation someone is and ask who is in the family",
-      "overview_en": null,
+      "overview_en": "Name people in a family photo, say whose family member you mean and ask a short question about a sibling.",
       "skills": [
         "Li",
         "S",
@@ -187,11 +225,23 @@
       ],
       "is_checkpoint": false,
       "est_lessons": 3,
-      "lessons": null,
+      "lessons": 3,
       "built_lessons": [],
-      "lesson_numbers": [],
-      "lesson_titles": [],
-      "scope": null,
+      "lesson_numbers": [
+        1,
+        2,
+        3
+      ],
+      "lesson_titles": [
+        "Name people in a family photo",
+        "Say whose family member it is",
+        "Ask who is in the family"
+      ],
+      "scope": {
+        "letters": 0,
+        "grammar_points": 0,
+        "core_lemmas": 6
+      },
       "state": "planned",
       "previous_edition_href": "/a1-v1/my-family/"
     },
@@ -199,10 +249,10 @@
       "position": 7,
       "slug": "checkpoint-first-contact",
       "phase": "A1.1",
-      "title_uk": null,
+      "title_uk": "First contact checkpoint",
       "title_en": "Checkpoint: first contact",
       "job": "Read a short first-contact card and take both turns of a new introduction",
-      "overview_en": null,
+      "overview_en": "Read and write a first-contact card, then use familiar Ukrainian to exchange names, places and one family detail in a short meeting.",
       "skills": [
         "Li",
         "S",
@@ -211,11 +261,21 @@
       ],
       "is_checkpoint": true,
       "est_lessons": 2,
-      "lessons": null,
+      "lessons": 2,
       "built_lessons": [],
-      "lesson_numbers": [],
-      "lesson_titles": [],
-      "scope": null,
+      "lesson_numbers": [
+        1,
+        2
+      ],
+      "lesson_titles": [
+        "Read a first-contact card",
+        "Meet someone new"
+      ],
+      "scope": {
+        "letters": 0,
+        "grammar_points": 0,
+        "core_lemmas": 0
+      },
       "state": "planned",
       "previous_edition_href": "/a1-v1/checkpoint-first-contact/"
     },

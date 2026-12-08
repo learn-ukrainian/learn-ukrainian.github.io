@@ -1,0 +1,181 @@
+{
+  "activity_report": {
+    "explanation_coverage": "not_available_at_this_stage",
+    "lessons": [
+      {
+        "activities": {
+          "inline": {
+            "by_type": {
+              "observe": 1
+            },
+            "total": 1
+          },
+          "workbook": {
+            "by_type": {
+              "observe": 3
+            },
+            "total": 3
+          }
+        },
+        "distinct_types": [
+          "observe"
+        ],
+        "has_workbook": true,
+        "is_recap": false,
+        "kind": "teach",
+        "n": 1
+      },
+      {
+        "activities": {
+          "inline": {
+            "by_type": {
+              "observe": 1
+            },
+            "total": 1
+          },
+          "workbook": {
+            "by_type": {
+              "match-up": 1,
+              "observe": 2
+            },
+            "total": 3
+          }
+        },
+        "distinct_types": [
+          "match-up",
+          "observe"
+        ],
+        "has_workbook": true,
+        "is_recap": false,
+        "kind": "teach",
+        "n": 2
+      },
+      {
+        "activities": {
+          "inline": {
+            "by_type": {
+              "observe": 1
+            },
+            "total": 1
+          },
+          "workbook": {
+            "by_type": {
+              "observe": 2,
+              "order": 1
+            },
+            "total": 3
+          }
+        },
+        "distinct_types": [
+          "observe",
+          "order"
+        ],
+        "has_workbook": true,
+        "is_recap": false,
+        "kind": "teach",
+        "n": 3
+      }
+    ],
+    "module": {
+      "all_distinct_types": [
+        "match-up",
+        "observe",
+        "order"
+      ],
+      "inline_activities": 3,
+      "largest_workbook_type": "observe",
+      "largest_workbook_type_share": 0.7777777777777778,
+      "longest_same_type_workbook_run": 3,
+      "longest_same_type_workbook_run_type": "observe",
+      "non_recap_lessons": 3,
+      "non_recap_lessons_with_workbook": 3,
+      "workbook_activities": 9,
+      "workbook_distinct_types": [
+        "match-up",
+        "observe",
+        "order"
+      ],
+      "workbook_presence_complete": true
+    },
+    "module_slug": "stress-and-melody",
+    "rendered": "not_available_at_this_stage",
+    "response_opportunities": "not_available_at_this_stage",
+    "stage": "plan"
+  },
+  "failures": [],
+  "inputs": {
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "73d8dc803dbd1ac6d3f29655e8e8e748663cd45208ed543905fdbfc2b11c8aee",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "6d5b9f8f588fa072c0f714497df6c5fbc613a5db59a0fa8a9d71c9061a20a0eb",
+    "curriculum/l2-uk-en/evidence/a1/stress-and-melody.yaml": "4a4d54ac94b32b9c88f648b78e11b972814ba6bc5dc0a4016d69cd56a60f0cf0",
+    "curriculum/l2-uk-en/evidence/a1/stress-and-melody.yaml.lock": "f1c43f69f6bc7a873d870adfbe9a987f6dcdf215d75a82e42a391acd5e960953",
+    "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "fc20798aa63a73b185afdf00e16e53a4b0c48bdb62763cb1ecbb1bd0f835d9f9",
+    "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
+    "curriculum/l2-uk-en/lesson-plans/a1/_scope/stress-and-melody.yaml": "a7122860a37234c51243edfbb1e6eed413e8603d88615add7d91e935f7708263",
+    "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "56b6b9ff099499c8bf639be843dd0d9abdc00ec0ee4e59dabc8d48fe8259c4ff",
+    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "34af782d30c26278653de6166e695daaf17e9459b9587354695f564f874aade1",
+    "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "1b0f44d83c16839090bd48ddb16055d8a5f9d2e7dd2cef122b471ac8a8c60f88",
+    "curriculum/l2-uk-en/lesson-plans/a1/stress-and-melody.yaml": "f1f77857233c2a26f5e62fc661f3082c680f7a8566fa336921234e306143150a",
+    "docs/epics/fresh-build-a1-arc.md": "b274dc0bd791a1053e600381a82e52b4e7bc2d1e5539608531fa73ee80cc3506",
+    "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
+    "schemas/activities-a1.schema.json": "76b37333253ba1519ff19a6384b1ae4c065292bf64066b463cbe0ace45d06222",
+    "schemas/arc.schema.json": "af1c1ee66c1e58fda00c975663fe409ad1e2b6033b699c916f36b23fdd5d75b2",
+    "schemas/fresh-activity-constraints-v1.json": "b2442b572d7c3ab24f674f4eed49675d9c2d7e6bb1fab3959671760c9e1d7572",
+    "schemas/lesson-draft-a1-v1.schema.json": "5d4e49ec8a9dd59350947c762c1d5f7f54e8288eec9581edf391275208684890",
+    "schemas/module-plan-v2.schema.json": "f156d4adf7f6335987147873ffce9bfcd3a3ba63cf2d24e12fa20f1fdb680e4d",
+    "scripts/curriculum/validate/config.py": "18fb421107953159b11c01ebb4620ed3213e0a37491f85f1dce38b207cebd6b0",
+    "scripts/curriculum/validate/data/a1-closed-class.yaml": "c64d951304b79000dda4222a9db9b5f358c748c4fe9ef82378a541e85c599582",
+    "scripts/curriculum/validate/placement_table.yaml": "4dfd90f1b97ebe8bd08940c1402a2ddea1695cf99bc74218596ceb9f21672908"
+  },
+  "level": "a1",
+  "mode": "provisional",
+  "not_checked": [
+    {
+      "code": "minutes_constants_undefined",
+      "lesson": null,
+      "message": "not_checked: minutes is computed, and the constants it needs do not exist yet (§2a)",
+      "step": null
+    },
+    {
+      "code": "arc_has_no_structured_grammar_or_vocabulary",
+      "lesson": null,
+      "message": "not_checked: the arc carries letters only; it has no structured grammar or vocabulary to compare against (§2a)",
+      "step": null
+    },
+    {
+      "code": "title_quantities_not_parsed",
+      "lesson": null,
+      "message": "no ASCII digits in the title or subtitle; digit quantities are not parsed — the plan review checks stated quantities against the scope sidecar (§2a)",
+      "step": null
+    }
+  ],
+  "notes": [
+    {
+      "code": "closing_shape_b_needs_plan_review",
+      "lesson": 3,
+      "message": "the module closes with a teach lesson carrying closes_with_recap; the plan review must confirm this closing shape (rule 1b)",
+      "step": null
+    },
+    {
+      "code": "earlier_core_not_recycled",
+      "lesson": null,
+      "message": "30 of 40 core records of earlier positions appear in no recycled list of this module: W-001 'я' (position 2), W-084 'рука' (position 2), W-104 'зима' (position 2), W-106 'гарбуз' (position 2), W-109 'чай' (position 2), W-110 'хліб' (position 2), W-118 'зуб' (position 2), W-121 'їжа' (position 3), W-126 'синій' (position 3), W-127 'єнот' (position 3), W-130 'дощ' (position 2), W-139 \"м'яч\" (position 3), W-158 'син' (position 2), W-160 'весна' (position 2), W-177 'рис' (position 3), W-178 'рись' (position 3), W-203 'кіт' (position 1), W-211 'рюкзак' (position 2), W-221 'ручка' (position 2), W-239 'брат' (position 2), W-257 'дошка' (position 2), W-283 \"п'ять\" (position 3), W-287 'Добрий день!' (position 1), W-288 'Доброго ранку!' (position 1), W-289 'Добрий вечір!' (position 1), W-290 'До побачення!' (position 1), W-296 'Мене звати...' (position 1), W-298 'Як вас звати?' (position 1), W-323 'молоко' (position 1), W-324 'кит' (position 1) (#9487 C6)",
+      "step": null
+    },
+    {
+      "code": "a1_reference_word_missing",
+      "lesson": 3,
+      "message": "C29: W-322 справа: absent from the A1 reference inventory; teaching replacements unavailable: introducing-step letter state is unavailable (#9582; enforcement=advisory)",
+      "step": null
+    },
+    {
+      "code": "closed_class_a1",
+      "lesson": 3,
+      "message": "C29: W-053 а: closed_class_a1 source attestation",
+      "step": null
+    }
+  ],
+  "slug": "stress-and-melody",
+  "status": "pass",
+  "validator": "plan-validate: the §6 gate of docs/epics/fresh-build-plan-schema.md — §2 rules 1–7 with the semantics of §2a (single-plan and cross-plan). not_checked items are reported, never passed silently.",
+  "waivers": []
+}

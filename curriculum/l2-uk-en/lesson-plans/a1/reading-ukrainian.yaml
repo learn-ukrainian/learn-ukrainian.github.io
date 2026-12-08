@@ -3,7 +3,7 @@ module: reading-ukrainian
 level: a1
 sequence: 2
 slug: reading-ukrainian
-version: '29.0'
+version: '30.0'
 title: Read more Ukrainian letters
 subtitle: Seven sets of letters and a reading recap
 focus: Read and write useful labels after hearing the next groups of letters.
@@ -17,6 +17,8 @@ prerequisites:
 - sounds-letters-and-hello
 register: neutral
 changelog:
+- 30.0 (2026-12-08) pairs the five notebook rows with their credited recordings in lessons 2, 3, 5 and 7.
+  Keeps the phone-label spelling behind Check during the recap dictation.
 - 29.0 (2026-12-08) puts the worked dictation and its check in one row and avoids unsourced articulation instructions.
   Aligns the L2.6 and L2.7 listening options within each letter case.
 - 28.0 (2026-12-07) binds in-place practice models and balances the recap's numeric alternatives.
@@ -572,9 +574,8 @@ lessons:
   - id: a4
     type: observe
     placement: workbook
-    focus: Use five Practice rows. After playing each of the first three clips, write both letter cases.
-      Check each spelling or pair after making the attempt. For the last two, write the two taught labels
-      from memory as guided practice, then check the spellings.
+    focus: Play the on-row recording before writing. In the first three rows, write the capital and small forms.
+      In rows 4 and 5, write the word you heard. Press Check after each attempt and compare letters.
     targets:
     - W-160
     - W-158
@@ -589,8 +590,12 @@ lessons:
     - host:
         kind: video
         ref: V-454
-    - {}
-    - {}
+    - host:
+        kind: video
+        ref: V-474
+    - host:
+        kind: video
+        ref: V-473
   - id: a5
     type: observe
     placement: workbook
@@ -849,9 +854,8 @@ lessons:
   - id: a4
     type: observe
     placement: workbook
-    focus: Use five Practice rows. After playing each of the first three clips, write both letter cases.
-      Check each spelling or pair after making the attempt. For the last two, write the two taught labels
-      from memory as guided practice, then check the spellings.
+    focus: Play the on-row recording before writing. In the first three rows, write the capital and small forms.
+      In rows 4 and 5, write the word you heard. Press Check after each attempt and compare letters.
     targets:
     - W-104
     - W-239
@@ -866,8 +870,12 @@ lessons:
     - host:
         kind: video
         ref: V-456
-    - {}
-    - {}
+    - host:
+        kind: video
+        ref: V-478
+    - host:
+        kind: video
+        ref: V-477
   - id: a5
     type: observe
     placement: workbook
@@ -1399,9 +1407,8 @@ lessons:
   - id: a4
     type: observe
     placement: workbook
-    focus: Use five Practice rows. After playing each of the first three clips, write both letter cases.
-      Check each spelling or pair after making the attempt. For the last two, write the two taught labels
-      from memory as guided practice, then check the spellings.
+    focus: Play the on-row recording before writing. In the first three rows, write the capital and small forms.
+      In rows 4 and 5, write the word you heard. Press Check after each attempt and compare letters.
     targets:
     - W-207
     - W-204
@@ -1416,8 +1423,12 @@ lessons:
     - host:
         kind: video
         ref: V-463
-    - {}
-    - {}
+    - host:
+        kind: video
+        ref: V-482
+    - host:
+        kind: video
+        ref: V-484
   - id: a5
     type: observe
     placement: workbook
@@ -1953,9 +1964,8 @@ lessons:
   - id: a4
     type: observe
     placement: workbook
-    focus: Use five Practice rows. After playing each of the first three clips, write both letter cases.
-      Check each spelling or pair after making the attempt. For the last two, write the two taught labels
-      from memory as guided practice, then check the spellings.
+    focus: Play the on-row recording before writing. In the first three rows, write the capital and small forms.
+      In rows 4 and 5, write the word you heard. Press Check after each attempt and compare letters.
     targets:
     - W-109
     - W-211
@@ -1970,8 +1980,12 @@ lessons:
     - host:
         kind: video
         ref: V-470
-    - {}
-    - {}
+    - host:
+        kind: video
+        ref: V-488
+    - host:
+        kind: video
+        ref: V-490
   - id: a5
     type: observe
     placement: workbook
@@ -2219,9 +2233,8 @@ lessons:
   - id: a4
     type: observe
     placement: inline
-    focus: Use five Practice rows and put all examples behind Check. In rows 1, 2, 3 and 5, listen before
-      writing. Row 4 is guided recall of the label for a phone. Write it before comparing with the on-row
-      recording. Write the ordinary letters and use the Check models to compare spelling.
+    focus: In each of the five rows, play the on-row recording, write the ordinary letters, then press Check
+      to compare the spelling. Keep the written model behind Check.
     targets:
     - W-110
     - W-160

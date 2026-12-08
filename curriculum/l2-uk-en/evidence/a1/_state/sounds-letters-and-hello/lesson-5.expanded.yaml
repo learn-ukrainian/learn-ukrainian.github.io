@@ -529,8 +529,7 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: In rows 1, 2, 4 and 5, play the recording before you write the word. In row 3, recall and write the drink label from
-    Lesson 1.3, then play that row's recording to compare. After each attempt, press Check to see the written model.
+  text: In each row, play the recording and write the word. Then press Check to see the written model and compare the letters.
 - activity: a6
   block: prompt
   item: null
