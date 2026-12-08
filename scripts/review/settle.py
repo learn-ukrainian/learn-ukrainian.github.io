@@ -38,7 +38,15 @@ from scripts.review.prompts.eligibility import pin_refusals
 from scripts.review.prompts.render import render_prompt
 from scripts.review.receipts import ledger
 from scripts.review.receipts.outcomes import classify_outcome, unattested_filtered_miss
-from scripts.review.validate.validate import _MISSING, _leaf_texts, _plan_unit, read_lesson_pin, tab_bodies
+from scripts.review.validate.validate import (
+    _MISSING,
+    ReviewReturnError,
+    _leaf_texts,
+    _plan_unit,
+    extract_review_yaml,
+    read_lesson_pin,
+    tab_bodies,
+)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 TREE = "curriculum/l2-uk-en"
@@ -676,8 +684,8 @@ def validate_reply(reply_bytes: bytes, manifest_bytes: bytes, ledger_path: Path)
     if manifest.get("kind") != "settle" or manifest.get("settle_schema") != 1:
         raise SettleError("not a settle manifest")
     try:
-        reply = yaml.load(reply_bytes, Loader=_UniqueLoader)
-    except yaml.YAMLError as exc:
+        reply = yaml.load(extract_review_yaml(reply_bytes), Loader=_UniqueLoader)
+    except (ReviewReturnError, yaml.YAMLError) as exc:
         raise SettleError(f"invalid reply YAML: {exc}") from exc
     required = {
         "settle_schema",
@@ -866,7 +874,7 @@ def main(argv: list[str] | None = None) -> int:
     prep.add_argument("--manifest", type=Path, required=True, help="Output settle manifest YAML")
     prep.add_argument("--prompt", type=Path, required=True, help="Output rendered settle prompt Markdown")
     rec = sub.add_parser("record", help="Validate and record the sole settle outcome")
-    rec.add_argument("reply", type=Path, help="Seat's YAML reply")
+    rec.add_argument("reply", type=Path, help="Seat's reply as a YAML mapping or a single yaml/yml fenced block")
     rec.add_argument("--db", type=Path, required=True, help="Findings SQLite database for the item's level")
     rec.add_argument("--manifest", type=Path, required=True, help="Exact settle manifest YAML")
     rec.add_argument("--ledger", type=Path, required=True, help="This settle attempt's receipt JSONL")

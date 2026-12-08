@@ -465,6 +465,28 @@ def test_record_closes_item_or_marks_operator_and_refuses_second_attempt(
         )
 
 
+def test_settle_record_accepts_fenced_yaml_reply(world: World) -> None:
+    reply = b"```yaml\n" + world.reply("refuted", _evidence(world)) + b"```\n"
+    reply_path = world.root / "seat-reply.md"
+    reply_path.write_bytes(reply)
+
+    outcome = settle.record(
+        reply_path,
+        manifest_path=world.manifest,
+        ledger_path=world.own_ledger,
+        db_path=world.db_path,
+        decided_by="language-seat",
+        repo_root=world.root,
+    )
+
+    assert outcome == "refuted"
+    with db.connect(world.db_path) as conn:
+        row = conn.execute("SELECT outcome FROM settle_items WHERE item_id = ?", (world.item_id,)).fetchone()
+        assert row["outcome"] == "refuted"
+    saved = world.root / "curriculum/l2-uk-en/evidence/a1/_state/fixture-module" / f"settle-{world.item_id}.reply.yaml"
+    assert saved.read_bytes() == reply
+
+
 def test_a_competing_identical_retry_that_loses_the_database_race_leaves_the_saved_reply_intact(
     world: World, monkeypatch: pytest.MonkeyPatch
 ) -> None:
