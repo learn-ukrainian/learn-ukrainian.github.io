@@ -1,5 +1,5 @@
 built_with:
-  mcp_commit: d9cab9946a2c9c9cf8444178388aca40fd946a0e
+  mcp_commit: ffcf6e91e88269ad9b2c222216311ecb733c104a
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
   sources_db: a440711d901abae074dd21acbbfb44936a721c263b5125a2789470d3e04cae08
@@ -403,6 +403,7 @@ videos:
     segment: 0–1.060000
     words:
     - W-279
+  title: How are you?
   url: /audio/a1/sounds-letters-and-hello/check-in.mp3
   use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/06/5-yak-spravy.mp3, source
     interval 0.62–1.68 s. Source SHA-256 3ad1bb4db079b41d1810452a7709068e94b8376d57498d2d5d1510da7f04c1cb. Excerpt SHA-256
@@ -418,6 +419,7 @@ videos:
     segment: 0–1.310000
     words:
     - W-236
+  title: Very well
   url: /audio/a1/sounds-letters-and-hello/very-good.mp3
   use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/06/6-duzhe-dobre.mp3, source
     interval 0.47–1.78 s. Source SHA-256 4e97f7acd5aa900d0a06c21236798e79eb670fd1882095294e89d857c5a08422. Excerpt SHA-256

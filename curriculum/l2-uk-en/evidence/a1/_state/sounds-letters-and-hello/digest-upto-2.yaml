@@ -1,5 +1,5 @@
 digest_schema: 1
-generator_version: '3'
+generator_version: '4'
 lessons:
 - dialogue: null
   grammar:
@@ -9,12 +9,11 @@ lessons:
   names: []
   occurrences: []
 level: a1
-plan_sha256: bbf3378a6f54ad65970b24392f0dbcedbc46be9128b640d2985c89625fcf8f15
 slug: sounds-letters-and-hello
 sources:
 - lesson: 1
-  mdx_sha256: 479770aeaba2b91b242085d61cd0e7ce01fa3852665ff94117eabd1095058cc1
+  mdx_sha256: e28022101b6e5ed6207153a5b1c135175412bf83aabfcdf508652c456c4e3565
   observed_sha256: d9778246f8822f19702a24e22738cbb69468096d61b4021ed03c2550f7717019
-  provenance_sha256: df896ee66b2fa9e85db08660ce508be9542edc19232271f2501daac0a8d35a37
-  resolutions_sha256: 6298dbb1bc92416e403c90181d26f563b02377c2b5f95f7457df97cb5ea56a7c
+  provenance_sha256: 7beac335e7cbf72772ba8e6817cd1994e9cd6483541c17e61096f6269a1d250a
+  resolutions_sha256: 9033efe7647ab620c41e995c777afc532611d4011dd89090eafd886952c75aa1
 up_to: 2

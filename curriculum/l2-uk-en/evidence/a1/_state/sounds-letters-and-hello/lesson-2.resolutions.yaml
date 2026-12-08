@@ -1,6 +1,6 @@
 inputs:
   allowlist_sha256: f3799d8e40afdabd97d379e1f4899ae140a9c9aebe52e7554caa3ecfa2e6fa6f
-  expanded_sha256: 8af8c1f341a8b40e388639367a057fa705760c09b354873f2392c6d6ea6d8bb5
+  expanded_sha256: 9a3503626afe877cd7efbece2cf44847c7c47c181650c7db2ea0893f4616c113
   trie_digest: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
   vesum: 53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680
   words_lock: f85adf393a23aaae58e4ed9ca9924b127d9ac00ed11e225baf33c1167d8f3b51
@@ -16154,84 +16154,101 @@ tokens:
     item: null
     tab: resursy
 - candidates: []
-  class: skipped:latin
+  class: letter_or_syllable
   offset: 0
   provenance: deterministic
   selected: null
-  surface: skipped
-  token: Letter
+  surface: letter_or_syllable
+  token: А
   unit:
     activity: null
     block: res_V-121
     item: null
     tab: resursy
 - candidates: []
-  class: skipped:latin
-  offset: 7
+  class: letter_or_syllable
+  offset: 2
   provenance: deterministic
   selected: null
-  surface: skipped
-  token: a
+  surface: letter_or_syllable
+  token: а
   unit:
     activity: null
     block: res_V-121
     item: null
     tab: resursy
 - candidates: []
-  class: skipped:latin
+  class: letter_or_syllable
   offset: 0
   provenance: deterministic
   selected: null
-  surface: skipped
-  token: Letter
+  surface: letter_or_syllable
+  token: М
   unit:
     activity: null
     block: res_V-124
     item: null
     tab: resursy
 - candidates: []
-  class: skipped:latin
-  offset: 7
+  class: letter_or_syllable
+  offset: 2
   provenance: deterministic
   selected: null
-  surface: skipped
-  token: m
+  surface: letter_or_syllable
+  token: м
   unit:
     activity: null
     block: res_V-124
     item: null
     tab: resursy
 - candidates: []
-  class: skipped:latin
+  class: letter_or_syllable
   offset: 0
   provenance: deterministic
   selected: null
-  surface: skipped
-  token: Letter
+  surface: letter_or_syllable
+  token: О
   unit:
     activity: null
     block: res_V-127
     item: null
     tab: resursy
 - candidates: []
-  class: skipped:latin
-  offset: 7
+  class: letter_or_syllable
+  offset: 2
   provenance: deterministic
   selected: null
-  surface: skipped
-  token: o
+  surface: letter_or_syllable
+  token: о
   unit:
     activity: null
     block: res_V-127
     item: null
     tab: resursy
+- candidates:
+  - W-081
+  class: resolved
+  offset: 0
+  provenance: deterministic
+  selected:
+    forms:
+    - noun:anim:f:v_naz
+    record: W-081
+    stressed: ма́ма
+  surface: sentence_token
+  token: мама
+  unit:
+    activity: null
+    block: res_V-139
+    item: null
+    tab: resursy
 - candidates: []
   class: skipped:latin
-  offset: 0
+  offset: 6
   provenance: deterministic
   selected: null
   surface: skipped
-  token: Mom
+  token: mom
   unit:
     activity: null
     block: res_V-139

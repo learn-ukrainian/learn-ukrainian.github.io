@@ -1059,21 +1059,21 @@ units:
   role: vesum_exempt
   step: null
   tab: slovnyk
-  text: Hello
+  text: Hi
 - activity: null
   block: audio_V-135
   item: null
   role: vesum_exempt
   step: null
   tab: slovnyk
-  text: Check in
+  text: How are you?
 - activity: null
   block: audio_V-136
   item: null
   role: vesum_exempt
   step: null
   tab: slovnyk
-  text: Very good
+  text: Very well
 - activity: null
   block: audio_V-120
   item: null
@@ -1094,21 +1094,21 @@ units:
   role: record_print
   step: null
   tab: resursy
-  text: Hello
+  text: Hi
 - activity: null
   block: res_V-135
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Check in
+  text: How are you?
 - activity: null
   block: res_V-136
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Very good
+  text: Very well
 - activity: null
   block: res_V-120
   item: null

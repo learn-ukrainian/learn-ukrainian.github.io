@@ -1,6 +1,6 @@
 inputs:
   allowlist_sha256: 46f213874d0edf7fdbf0e0dd5982782412236f6f39af7d1e1b14b662fda81efb
-  expanded_sha256: f389bc74ab6a590d0ac0ceb5878fee8e8a3460c6e812dec7980278c64dc1fb95
+  expanded_sha256: 7b451b9fe941253f0fbcd3ecb6050cad72aabdf503906581cfa4e56f54da1262
   trie_digest: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
   vesum: 53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680
   words_lock: f85adf393a23aaae58e4ed9ca9924b127d9ac00ed11e225baf33c1167d8f3b51
@@ -18352,7 +18352,7 @@ tokens:
   provenance: deterministic
   selected: null
   surface: skipped
-  token: Hello
+  token: Hi
   unit:
     activity: null
     block: audio_V-105
@@ -18364,7 +18364,7 @@ tokens:
   provenance: deterministic
   selected: null
   surface: skipped
-  token: Check
+  token: How
   unit:
     activity: null
     block: audio_V-135
@@ -18372,11 +18372,23 @@ tokens:
     tab: slovnyk
 - candidates: []
   class: skipped:vesum_exempt
-  offset: 6
+  offset: 4
   provenance: deterministic
   selected: null
   surface: skipped
-  token: in
+  token: are
+  unit:
+    activity: null
+    block: audio_V-135
+    item: null
+    tab: slovnyk
+- candidates: []
+  class: skipped:vesum_exempt
+  offset: 8
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: you
   unit:
     activity: null
     block: audio_V-135
@@ -18400,7 +18412,7 @@ tokens:
   provenance: deterministic
   selected: null
   surface: skipped
-  token: good
+  token: well
   unit:
     activity: null
     block: audio_V-136
@@ -18520,7 +18532,7 @@ tokens:
   provenance: deterministic
   selected: null
   surface: skipped
-  token: Hello
+  token: Hi
   unit:
     activity: null
     block: res_V-105
@@ -18532,7 +18544,7 @@ tokens:
   provenance: deterministic
   selected: null
   surface: skipped
-  token: Check
+  token: How
   unit:
     activity: null
     block: res_V-135
@@ -18540,11 +18552,23 @@ tokens:
     tab: resursy
 - candidates: []
   class: skipped:latin
-  offset: 6
+  offset: 4
   provenance: deterministic
   selected: null
   surface: skipped
-  token: in
+  token: are
+  unit:
+    activity: null
+    block: res_V-135
+    item: null
+    tab: resursy
+- candidates: []
+  class: skipped:latin
+  offset: 8
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: you
   unit:
     activity: null
     block: res_V-135
@@ -18568,7 +18592,7 @@ tokens:
   provenance: deterministic
   selected: null
   surface: skipped
-  token: good
+  token: well
   unit:
     activity: null
     block: res_V-136

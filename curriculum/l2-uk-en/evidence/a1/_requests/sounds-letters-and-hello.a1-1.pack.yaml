@@ -1,0 +1,473 @@
+exercises:
+- id: X-101
+  pattern: Choose a greeting, thanks or farewell for a real interlocutor; adapt the school setting to an adult peer or receptionist.
+  source:
+    chunk_id: 8-klas-ukrmova-avramenko-2025_s0104
+    table: textbooks
+  span:
+    first_words: 2. Визначте етикетні
+    last_words: На все добре!
+- id: X-102
+  pattern: Notice the stronger vowel in source-verified familiar spoken words; no written syllable division or line breaking
+    at this position.
+  source:
+    chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0008
+    table: textbooks
+  span:
+    first_words: Що «зайве»?
+    last_words: наголошений склад.
+module: a1/sounds-letters-and-hello
+request_schema: 1
+standard:
+- id: S-101
+  lines: 586-586
+- id: S-102
+  lines: 596-596
+- id: S-103
+  lines: 571-572
+texts:
+- id: T-101
+  source:
+    chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0062
+    table: textbooks
+  span:
+    first_words: На письмі звуки
+    last_words: В українському алфавіті 33 букви.
+  supports: Sound and letter are different units; the alphabet overview shows 33 letters without claiming acquired decoding.
+- id: T-102
+  source:
+    chunk_id: 1-klas-bukvar-zaharijchuk-2025-1_s0012
+    table: textbooks
+  span:
+    first_words: 'Мовні звуки: голосні та приголосні'
+    last_words: Який у тебе сьогодні настрій? Вибери.
+  supports: Begin with hearing and saying a sound, then connect it with its visible letter; adapt the operation to adult communication.
+- id: T-103
+  source:
+    chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0069
+    table: textbooks
+  span:
+    first_words: Вимову одного
+    last_words: називають наголошеним,
+  supports: Stress is audible prominence; first model it by ear, and display stress marking only after the target word is
+    decodable.
+- id: T-104
+  source:
+    chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0134
+    table: textbooks
+  span:
+    first_words: 403. А. Прочитайте
+    last_words: питальних.
+  supports: The same spoken material can convey a statement or question through its contour; no sentence analysis is taught.
+- id: T-105
+  source:
+    chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0136
+    table: textbooks
+  span:
+    first_words: Окличні речення виражають
+    last_words: речення ставимо знак оклику.
+  supports: An exclamation conveys emotion with a distinct speech contour; the plan uses a familiar response rather than the
+    source's literary sentences.
+- id: T-106
+  source:
+    chunk_id: 8-klas-ukrmova-avramenko-2025_s0104
+    table: textbooks
+  span:
+    first_words: Успішному діалогові
+    last_words: 'прощання: Добрий день! Щиро дякую! До побачення!'
+  supports: A useful exchange has a greeting, a purpose and a farewell, with courtesy appropriate to the relationship.
+- id: T-107
+  source:
+    chunk_id: 2-klas-ukrmova-vashulenko-2019-1_s0002
+    table: textbooks
+  span:
+    first_words: В українській мові шість голосних
+    last_words: '[а], [о], [у], [е], [и], [і].'
+  supports: Six Ukrainian vowel sounds, distinguished from the number of written letters.
+- id: T-108
+  source:
+    chunk_id: 6-klas-ukrmova-litvinova-2023_s0261
+    table: textbooks
+  span:
+    first_words: Однина Множина
+    last_words: 2 особа (співрозмовник) ти ви
+  supports: Grounds speaker and addressee reference in the drill. Teach the two fixed words without the pronoun system.
+- id: T-109
+  source:
+    chunk_id: 8-klas-ukrmova-avramenko-2025_s0104
+    table: textbooks
+  span:
+    first_words: 'Вітання: Привіт!'
+    last_words: Привіт!
+  supports: Use the familiar one-word greeting as the visible model for supported recap copying.
+- id: T-110
+  source:
+    chunk_id: 5-klas-ukrmova-avramenko-2022_s0083
+    table: textbooks
+  span:
+    first_words: '[йа], [йу], [йе] — два звуки:'
+    last_words: 'на початку слова:'
+  supports: The two-sound cue [йа] for word-initial Я. Only Я enters the lesson inventory here.
+- id: T-111
+  source:
+    chunk_id: 8-klas-ukrmova-zabolotnyi-2025_s0047
+    table: textbooks
+  span:
+    first_words: В усному мовленні в кінці розповідного речення тон понижуємо.
+    last_words: висхідно-низхідною інтонацією.
+  supports: Use the descriptions of whole-sentence intonation in statements, questions and exclamations for the unscored English-language
+    preview in lesson 4, step s1.
+- id: T-112
+  source:
+    chunk_id: 10-klas-ukrmova-karaman-2018_s0109
+    table: textbooks
+  span:
+    first_words: звуки [е], [и] у ненаголошеній пози-
+    last_words: 'ції уподібнюються один одному:'
+  supports: Unstressed Е and И can sound closer. Use clear isolated or stressed vowel cues for early discrimination.
+unsupported:
+- claim: No confirmed free recording models the exact primer CV/VC/CVC combinations required to be heard in lesson 3 s1 and
+    lesson 5 s1, or the W-084/W-085 and before-І contrasts in lessons 4 s2 and 5 s2. The letter videos establish their named
+    sounds, not those complete primer combinations or word pairs.
+  id: U-001
+  resolved_by: 'authorization: Issue 8425 frozen round-1 revision brief plus round-2 recap-host decision; explicitly permitted
+    print conversion, not evidence that an audio recording exists.
+
+    mode: audio-to-print
+
+    lessons: [3, 4, 5]
+
+    records: [''T-010'', ''T-012'', ''T-014'', ''T-015'', ''T-016'', ''T-017'', ''T-018'', ''T-037'', ''X-003'', ''X-005'']
+
+    words: [''W-081'', ''W-084'', ''W-085'']
+
+    replacement: Exact plan steps and scored activity ids are in the coverage/conversion ledger in _requests/revise-a1-p1-p3.md;
+    print discrimination plus offline read-aloud/copying, retaining the native letter video in the same teaching step.
+
+    teacher_dependency: Teacher models the exact syllable/word/contrast or letter name and listens to learner production offline;
+    no machine speaking or acoustic equivalence claim.
+
+    remaining_audio_evidence: Original missing-recording claim remains historical; no existence or independent playback proof
+    inferred from resolved status.
+
+
+    Current r6 disposition under #8425: retained historical missing-audio obligation. The retired primer CV/VC/CVC and before-I
+    contrast tasks are not carried into the r6 position-2 plan. T-101 grounds sound versus letter, T-103 audible stress, and
+    T-106/X-101 courtesy situations. V-102, V-103 and V-104 bind only the explicitly listed recorded greeting/courtesy chunks;
+    V-101 is an unscored whole-video preview. No current scored activity requires an unattested primer combination or contrast
+    recording. The historical recording search remains negative, not proof of audio availability. Source locators and the
+    earlier resolution above remain preserved for audit.'
+  searches:
+  - query: All podcast JSON/YAML and raw lists, all 672 external resource modules, ulp-resources, ulp-articles-index, ulp-article-mappings
+      and trusted_sources; 480 ULP public corpus rows. See _requests/listening-sources.md for exact requirements and rejected
+      partial matches.
+    tool: Full tracked resource catalogue read and sources.search_external; complete ULP public-transcript corpus scan
+  - query: Exact tin/tin-soft-sign, hand/river, digraph, apostrophe and primer-word targets; see revise-a1-p1-p3.md for queries,
+      returned locators, rejected partial matches and search_resources unavailability.
+    tool: sources.search_external + tracked docs/resources catalogs (round 2)
+videos:
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons
+  id: V-105
+  models:
+    letters: []
+    segment: 0–0.711678
+    words:
+    - W-074
+  url: /audio/a1/sounds-letters-and-hello/hello.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_pryvit.mp3. Full-file
+    SHA-256 9ad59ddaab7ee8360310eee4d8f9d3784ed71c54e6233be26550ce1943528a0b. Publisher page credit: Anna Ohoiko.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/14-basic-ukrainian-phrases/
+  channel: Ukrainian Lessons
+  id: V-135
+  models:
+    letters: []
+    segment: 0–1.060000
+    words:
+    - W-279
+  title: How are you?
+  url: /audio/a1/sounds-letters-and-hello/check-in.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/06/5-yak-spravy.mp3, source
+    interval 0.62–1.68 s. Source SHA-256 3ad1bb4db079b41d1810452a7709068e94b8376d57498d2d5d1510da7f04c1cb. Excerpt SHA-256
+    9c0d9f823fa5f2c7c57828923348b7c7460ec62a863d3c7cb8750b9564a7cb6c. Publisher page credit: Anna Ohoiko.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/14-basic-ukrainian-phrases/
+  channel: Ukrainian Lessons
+  id: V-136
+  models:
+    letters: []
+    segment: 0–1.310000
+    words:
+    - W-236
+  title: Very well
+  url: /audio/a1/sounds-letters-and-hello/very-good.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/06/6-duzhe-dobre.mp3, source
+    interval 0.47–1.78 s. Source SHA-256 4e97f7acd5aa900d0a06c21236798e79eb670fd1882095294e89d857c5a08422. Excerpt SHA-256
+    fe9e0f20d712c6982a61e79ed075808b68a8deef9f043773e7e9910e1b6d8004. Publisher page credit: Anna Ohoiko.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons
+  id: V-120
+  models:
+    letters: []
+    segment: 0–1.190975
+    words:
+    - W-290
+  url: /audio/a1/sounds-letters-and-hello/goodbye.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_do_pobachennia.mp3.
+    Full-file SHA-256 6b27008a94b035fa25d83060d316c81c53d9c03fa7a0b0c09979ece0c144c859. Publisher page credit: Anna Ohoiko.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons (padded with silence)
+  id: V-121
+  models:
+    letters:
+    - А
+    segment: null
+    words: []
+  url: /audio/a1/sounds-letters-and-hello/letter-a.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_a_ananas.mp3. Full-file
+    SHA-256 bb489654a5a2340eaf7ec072c50070619afbde6a77412e4185ca914bf9ca1981. Publisher page credit: Anna Ohoiko.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons (padded with silence)
+  id: V-124
+  models:
+    letters:
+    - М
+    segment: null
+    words: []
+  url: /audio/a1/sounds-letters-and-hello/letter-m.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/17_m_morkva.mp3. Full-file
+    SHA-256 61eafa295166f075a8bf3dd3c03c804e987866f89df37f0d898fd3fbb52eb255. Publisher page credit: Anna Ohoiko.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons (padded with silence)
+  id: V-127
+  models:
+    letters:
+    - О
+    segment: null
+    words: []
+  url: /audio/a1/sounds-letters-and-hello/letter-o.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/19_o_ohirok.mp3. Full-file
+    SHA-256 ec5e421dc305dbc0b4874c388fbfc9e2eaf1315a6fefd82f41152ab64bbefec6. Publisher page credit: Anna Ohoiko.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons (padded with silence)
+  id: V-128
+  models:
+    letters:
+    - Т
+    segment: null
+    words: []
+  url: /audio/a1/sounds-letters-and-hello/letter-t.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_t_telefon.mp3. Full-file
+    SHA-256 ec5cba59ad71e395be458bc96b5445840abe1bc71f1e23c393a8cf92ca63aff6. Publisher page credit: Anna Ohoiko.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons (padded with silence)
+  id: V-137
+  models:
+    letters:
+    - К
+    segment: null
+    words: []
+  url: /audio/a1/sounds-letters-and-hello/letter-k.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/15_k_knyzhka.mp3. Full-file
+    SHA-256 79f3a7c37dfa1bdefe1a203bf2be5704418219048e4604fbfab25b4cf38cc4f8. Publisher page credit: Anna Ohoiko.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons (padded with silence)
+  id: V-138
+  models:
+    letters:
+    - Л
+    segment: null
+    words: []
+  url: /audio/a1/sounds-letters-and-hello/letter-l.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/16_l_litak.mp3. Full-file
+    SHA-256 1acd53759c6ee66d5f1be1870a7d580e8239824a9fd5ef879ec218de37c381d2. Publisher page credit: Anna Ohoiko.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons (padded with silence)
+  id: V-126
+  models:
+    letters:
+    - И
+    segment: null
+    words: []
+  url: /audio/a1/sounds-letters-and-hello/letter-y.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/11_y_dytyna.mp3. Full-file
+    SHA-256 5d306dee024e77fa2a69a3a2c59a0edd103f353ba0b649ef377d39e3d9cb9d57. Publisher page credit: Anna Ohoiko.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons (padded with silence)
+  id: V-122
+  models:
+    letters:
+    - І
+    segment: null
+    words: []
+  url: /audio/a1/sounds-letters-and-hello/letter-i.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/12_i_ihrashka.mp3. Full-file
+    SHA-256 4e12606f909f6d8ae70dc3e6a3dc720bad8ced2439564a36a5798819fc74d728. Publisher page credit: Anna Ohoiko.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-alphabet/
+  channel: Ukrainian Lessons (padded with silence)
+  id: V-131
+  models:
+    letters:
+    - П
+    segment: null
+    words: []
+  url: /audio/a1/sounds-letters-and-hello/letter-p.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/20_p_prapor.mp3. Full-file
+    SHA-256 569e20a780dc50b34c8f17450ea6c10efa0fd6677166a7559c3934b3b0ead4b9. Publisher page credit: Anna Ohoiko.'
+- audio_source:
+    author: Ukrainian Lessons team
+    url: https://www.ukrainianlessons.com/vocabulary-family/
+  channel: Ukrainian Lessons (padded with silence)
+  id: V-139
+  models:
+    letters: []
+    segment: 0–1.497688
+    words:
+    - W-081
+  url: /audio/a1/sounds-letters-and-hello/mom.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/4_mama.mp3. Full-file
+    SHA-256 a2d6e86bd0de7ca39421ddc680d4703705045a0a6f373875335bfbe0b056f22e. Publisher page credit: Ukrainian Lessons team.'
+- audio_source:
+    author: Ukrainian Lessons team
+    url: https://www.ukrainianlessons.com/vocabulary-family/
+  channel: Ukrainian Lessons (padded with silence)
+  id: V-140
+  models:
+    letters: []
+    segment: 0–1.428031
+    words:
+    - W-101
+  url: /audio/a1/sounds-letters-and-hello/dad.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/5_tato.mp3. Full-file
+    SHA-256 178971732ecd6454cfc784e4fa2f82dcaa027bc6245593a0435538f605b0ecec. Publisher page credit: Ukrainian Lessons team.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-food/
+  channel: Ukrainian Lessons (padded with silence)
+  id: V-141
+  models:
+    letters: []
+    segment: 0–0.674580
+    words:
+    - W-323
+  url: /audio/a1/sounds-letters-and-hello/milk.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/05/51_moloko.mp3. Full-file
+    SHA-256 e73115fb196690f0e54fb5052eaa8ed6f491bed918d9b44391141d0a71a0a8b8. Publisher page credit: Anna Ohoiko.'
+- audio_source:
+    author: Iryna Podoliak
+    url: https://www.ukrainianlessons.com/animals-in-ukrainian-with-audio/
+  channel: Ukrainian Lessons (padded with silence)
+  id: V-142
+  models:
+    letters:
+    - І
+    segment: 0–0.677324
+    words:
+    - W-203
+  url: /audio/a1/sounds-letters-and-hello/cat.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2020/09/1.kit_.mp3. Full-file
+    SHA-256 914ee2ed31278ca0356187da483b1898f5e4a86cb749c15026e88757200d4ca9. Publisher page credit: Iryna Podoliak.'
+- audio_source:
+    author: Iryna Podoliak
+    url: https://www.ukrainianlessons.com/animals-in-ukrainian-with-audio/
+  channel: Ukrainian Lessons (padded with silence)
+  id: V-143
+  models:
+    letters:
+    - И
+    segment: 0–0.846667
+    words:
+    - W-324
+  url: /audio/a1/sounds-letters-and-hello/whale.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2020/09/63.kyt_.mp3. Full-file
+    SHA-256 99cee2641cc63d6367716781bb3b080b966cf1b2166aa47867197a0c5eece173. Publisher page credit: Iryna Podoliak.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons (padded with silence)
+  id: V-118
+  models:
+    letters: []
+    segment: 0–1.249070
+    words:
+    - W-288
+  url: /audio/a1/sounds-letters-and-hello/good-morning.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/3_dobroho_ranku.mp3.
+    Full-file SHA-256 25f1ab0dfd05c600c2774642a023954c4284ca6f3d5ab0425ec30bdf485cd705. Publisher page credit: Anna Ohoiko.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons (padded with silence)
+  id: V-117
+  models:
+    letters: []
+    segment: 0–1.278118
+    words:
+    - W-287
+  url: /audio/a1/sounds-letters-and-hello/good-day.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/1_dobryi_den.mp3. Full-file
+    SHA-256 7648d1def9d8e000922a493b83055bef5adf84f018f05299e6320e9d6d8f8e4b. Publisher page credit: Anna Ohoiko.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons (padded with silence)
+  id: V-119
+  models:
+    letters: []
+    segment: 0–1.016689
+    words:
+    - W-289
+  url: /audio/a1/sounds-letters-and-hello/good-evening.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/4_dobryi_vechir.mp3.
+    Full-file SHA-256 75d84c9c4c5b23181b8037d3500290fb10714e4921ebc0b55659b5e39777aed3. Publisher page credit: Anna Ohoiko.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons (padded with silence)
+  id: V-144
+  models:
+    letters: []
+    segment: 0–1.336213
+    words:
+    - W-296
+  url: /audio/a1/sounds-letters-and-hello/my-name.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/12_mene_zvaty.mp3. Full-file
+    SHA-256 9fbb378ddaa3af615374df96a9272bd25a372396e8113513b11576afc08d3d30. Publisher page credit: Anna Ohoiko.'
+- audio_source:
+    author: Anna Ohoiko
+    url: https://www.ukrainianlessons.com/ph-essential/
+  channel: Ukrainian Lessons (padded with silence)
+  id: V-145
+  models:
+    letters: []
+    segment: 0–1.437891
+    words:
+    - W-298
+  url: /audio/a1/sounds-letters-and-hello/ask-name.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/13_yak_vas_zvaty.mp3.
+    Full-file SHA-256 430ef142be97b3c4d877dbdc8147ac0657b0a84eb412dadcdcd0453e94097a43. Publisher page credit: Anna Ohoiko.'

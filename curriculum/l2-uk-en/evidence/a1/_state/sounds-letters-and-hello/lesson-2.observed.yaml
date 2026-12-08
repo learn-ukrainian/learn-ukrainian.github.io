@@ -18,7 +18,7 @@ records:
       vpravy: 2
     tags: noun:anim:f:v_kly:short
   - count_by_tab:
-      resursy: 0
+      resursy: 1
       slovnyk: 1
       urok: 0
       vpravy: 4

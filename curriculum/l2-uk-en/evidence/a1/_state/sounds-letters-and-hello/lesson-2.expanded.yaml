@@ -1057,25 +1057,25 @@ units:
   role: record_print
   step: null
   tab: resursy
-  text: Letter a
+  text: А а
 - activity: null
   block: res_V-124
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter m
+  text: М м
 - activity: null
   block: res_V-127
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter o
+  text: О о
 - activity: null
   block: res_V-139
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Mom
+  text: мама (mom)

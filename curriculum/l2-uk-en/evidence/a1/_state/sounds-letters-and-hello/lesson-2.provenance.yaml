@@ -2758,7 +2758,7 @@ spans:
   text: Zabolotnyi, «Ukrainska mova», grade 5, 2022, p. 90
 - activity: null
   block: res_V-121
-  end: 8
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -2771,10 +2771,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter a
+  text: А а
 - activity: null
   block: res_V-124
-  end: 8
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -2787,10 +2787,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter m
+  text: М м
 - activity: null
   block: res_V-127
-  end: 8
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -2803,10 +2803,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter o
+  text: О о
 - activity: null
   block: res_V-139
-  end: 3
+  end: 11
   is_key: null
   item: null
   option_origin: null
@@ -2819,4 +2819,4 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Mom
+  text: ма́ма (mom)

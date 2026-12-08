@@ -2770,7 +2770,7 @@ spans:
   text: This gives your friend a turn to tell you how they're doing.
 - activity: null
   block: audio_V-105
-  end: 5
+  end: 2
   is_key: null
   item: null
   option_origin: null
@@ -2783,10 +2783,10 @@ spans:
   start: 0
   step: null
   tab: slovnyk
-  text: Hello
+  text: Hi
 - activity: null
   block: audio_V-135
-  end: 8
+  end: 12
   is_key: null
   item: null
   option_origin: null
@@ -2799,7 +2799,7 @@ spans:
   start: 0
   step: null
   tab: slovnyk
-  text: Check in
+  text: How are you?
 - activity: null
   block: audio_V-136
   end: 9
@@ -2815,7 +2815,7 @@ spans:
   start: 0
   step: null
   tab: slovnyk
-  text: Very good
+  text: Very well
 - activity: null
   block: audio_V-120
   end: 7
@@ -2850,7 +2850,7 @@ spans:
   text: Avramenko, «Ukrainska mova», grade 8, 2025, p. 80
 - activity: null
   block: res_V-105
-  end: 5
+  end: 2
   is_key: null
   item: null
   option_origin: null
@@ -2863,10 +2863,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Hello
+  text: Hi
 - activity: null
   block: res_V-135
-  end: 8
+  end: 12
   is_key: null
   item: null
   option_origin: null
@@ -2879,7 +2879,7 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Check in
+  text: How are you?
 - activity: null
   block: res_V-136
   end: 9
@@ -2895,7 +2895,7 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Very good
+  text: Very well
 - activity: null
   block: res_V-120
   end: 7
