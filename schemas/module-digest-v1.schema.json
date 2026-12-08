@@ -9,7 +9,6 @@
     "level",
     "slug",
     "up_to",
-    "plan_sha256",
     "sources",
     "lessons"
   ],
@@ -32,10 +31,6 @@
     "up_to": {
       "type": "integer",
       "minimum": 1
-    },
-    "plan_sha256": {
-      "type": "string",
-      "pattern": "^[0-9a-f]{64}$"
     },
     "sources": {
       "type": "array",

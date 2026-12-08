@@ -16,6 +16,8 @@ from scripts.audit.check_mdx_source_parity import (
     check_parity,
     main,
 )
+from scripts.build.fresh import manifest
+from scripts.curriculum.evidence import lock
 
 pytestmark = pytest.mark.reads_content
 
@@ -36,19 +38,27 @@ def fresh_page(tmp_path, monkeypatch):
     snapshot.parent.mkdir(parents=True)
     snapshot.write_bytes(page.read_bytes())
     inputs = {"lesson": {"path": page.relative_to(tmp_path).as_posix(), "sha256": digest}}
-    for key, relative in {
-        "plan": "lesson-plans/a1/demo.yaml", "pack": "evidence/a1/demo.yaml",
-        "words": "evidence/a1/_words.yaml", "provenance": "evidence/a1/_state/demo/lesson-1.provenance.yaml",
-        "lessons_lock": "evidence/a1/_state/demo/lessons.lock.yaml",
-    }.items():
-        source = sources / relative
-        source.parent.mkdir(parents=True, exist_ok=True)
-        source.write_text(f"{key}: synthetic\n")
+    # A schema-2 manifest pins the lesson's slice of the shared plan, pack, word store and lessons lock (#13803),
+    # which the audit re-projects from these sources.
+    plan = sources / "lesson-plans/a1/demo.yaml"
+    plan.parent.mkdir(parents=True)
+    plan.write_text(yaml.safe_dump({"level": "a1", "slug": "demo", "lessons": [{"n": 1, "title": "Demo"}]}))
+    for name, body in (("demo.yaml", {"vocabulary": []}), ("_words.yaml", {"words": []})):
+        lock.write(sources / "evidence/a1" / name, yaml.safe_dump(body).encode())
+    (state / "lessons.lock.yaml").write_text(yaml.safe_dump({"lessons": [{"n": 1, "entry_sha256": "e" * 64}]}))
+    projected = lock.yaml_bytes(manifest.project_lesson_slice(tmp_path, "a1", "demo", 1, state / "lessons.lock.yaml"))
+    lesson_slice = state / f"lesson-1.inputs.{hashlib.sha256(projected).hexdigest()}.yaml"
+    lesson_slice.write_bytes(projected)
+    provenance = state / "lesson-1.provenance.yaml"
+    provenance.write_text("provenance: synthetic\n")
+    for key, source in (("slice", lesson_slice), ("provenance", provenance)):
         inputs[key] = {"path": source.relative_to(tmp_path).as_posix(),
                        "sha256": hashlib.sha256(source.read_bytes()).hexdigest()}
     # Exercise nested file pins as well as ordinary source records.
-    inputs["activity_data"] = [inputs["pack"]]
-    raw = yaml.safe_dump({"kind": "lesson", "level": "a1", "slug": "demo", "lesson": 1, "inputs": inputs}).encode()
+    inputs["activity_data"] = [inputs["slice"]]
+    raw = yaml.safe_dump(
+        {"manifest_schema": 2, "kind": "lesson", "level": "a1", "slug": "demo", "lesson": 1, "inputs": inputs}
+    ).encode()
     (state / "lesson-1.manifest.yaml").write_bytes(raw)
     (state / "lesson-1.manifest.sha256").write_text(hashlib.sha256(raw).hexdigest() + "\n")
     monkeypatch.setattr(parity, "PROJECT_ROOT", tmp_path)
@@ -69,8 +79,9 @@ def test_fresh_hook_direct_script_invocation(fresh_page):
     root = sources.parents[1]
     repo = Path(__file__).resolve().parents[2]
     shutil.copytree(repo / "scripts" / "audit", root / "scripts" / "audit", ignore=shutil.ignore_patterns("__pycache__"))
-    for package in ("build", "curriculum", "review", "lexicon", "rag", "verification", "wiki"):
-        (root / "scripts" / package).symlink_to(repo / "scripts" / package, target_is_directory=True)
+    # The audit re-projects lesson slices through the engine's loader, so link every other scripts package.
+    for package in (path for path in (repo / "scripts").iterdir() if path.is_dir() and path.name != "audit"):
+        (root / "scripts" / package.name).symlink_to(package, target_is_directory=True)
     for module in ("__init__.py", "level_config.py"):
         (root / "scripts" / module).symlink_to(repo / "scripts" / module)
     for cmd in (["git", "init", "-q"], ["git", "add", "curriculum", "site"]):
@@ -106,7 +117,7 @@ def test_fresh_page_rejects_malformed_required_source_pin(fresh_page):
     page, _, state = fresh_page
     manifest = state / "lesson-1.manifest.yaml"
     doc = yaml.safe_load(manifest.read_bytes())
-    doc["inputs"]["words"] = {}
+    doc["inputs"]["slice"] = {}
     raw = yaml.safe_dump(doc).encode()
     manifest.write_bytes(raw)
     (state / "lesson-1.manifest.sha256").write_text(hashlib.sha256(raw).hexdigest())
@@ -118,7 +129,7 @@ def test_fresh_page_refuses_source_pin_outside_repository(fresh_page, path):
     page, _, state = fresh_page
     manifest = state / "lesson-1.manifest.yaml"
     doc = yaml.safe_load(manifest.read_bytes())
-    doc["inputs"]["words"]["path"] = path
+    doc["inputs"]["slice"]["path"] = path
     raw = yaml.safe_dump(doc).encode()
     manifest.write_bytes(raw)
     (state / "lesson-1.manifest.sha256").write_text(hashlib.sha256(raw).hexdigest())

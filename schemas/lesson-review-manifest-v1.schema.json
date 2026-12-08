@@ -4,14 +4,15 @@
   "type": "object", "additionalProperties": false,
   "required": ["manifest_schema", "kind", "level", "slug", "lesson", "lesson_kind", "recap", "review_eligible", "blocked_by", "inputs", "lesson_lock_entry", "learner_state", "module_digest", "digest_generator_version", "upstream_lessons", "previous_attempt", "diff"],
   "properties": {
-    "manifest_schema": {"const": 1}, "kind": {"const": "lesson"},
+    "manifest_schema": {"enum": [1, 2]}, "kind": {"const": "lesson"},
     "level": {"type": "string", "minLength": 1}, "slug": {"type": "string", "minLength": 1},
     "lesson": {"type": "integer", "minimum": 1}, "lesson_kind": {"enum": ["lesson", "recap"]},
     "recap": {"type": "boolean"}, "review_eligible": {"const": true},
     "blocked_by": {"type": "array", "maxItems": 0},
     "inputs": {"type": "object", "additionalProperties": false,
-      "required": ["plan", "pack", "pack_lock", "words", "words_lock", "learner_state", "lessons_lock", "lesson", "provenance", "activity_data", "gate_report", "style_card", "decisions"],
+      "required": ["learner_state", "lesson", "provenance", "activity_data", "gate_report", "style_card", "decisions"],
       "properties": {
+        "slice": {"$ref": "#/$defs/file"},
         "plan": {"$ref": "#/$defs/file"}, "pack": {"$ref": "#/$defs/file"},
         "pack_lock": {"$ref": "#/$defs/file"}, "words": {"$ref": "#/$defs/file"},
         "words_lock": {"$ref": "#/$defs/file"}, "learner_state": {"$ref": "#/$defs/file"},
@@ -39,9 +40,20 @@
         "review": {"$ref": "#/$defs/file"}, "ledger": {"$ref": "#/$defs/file"}}}]},
     "diff": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/file"}]}
   },
-  "if": {"properties": {"previous_attempt": {"type": "null"}}},
-  "then": {"properties": {"diff": {"type": "null"}}},
-  "else": {"properties": {"diff": {"type": "object"}}},
+  "allOf": [
+    {"if": {"properties": {"previous_attempt": {"type": "null"}}},
+     "then": {"properties": {"diff": {"type": "null"}}},
+     "else": {"properties": {"diff": {"type": "object"}}}},
+    {"$comment": "Version 1 pins the shared module files whole; version 2 pins the lesson's slice of them (#13803).",
+     "if": {"properties": {"manifest_schema": {"const": 1}}},
+     "then": {"properties": {"inputs": {
+       "required": ["plan", "pack", "pack_lock", "words", "words_lock", "lessons_lock"],
+       "not": {"required": ["slice"]}}}},
+     "else": {"properties": {"inputs": {
+       "required": ["slice"],
+       "properties": {"plan": false, "pack": false, "pack_lock": false, "words": false, "words_lock": false,
+         "lessons_lock": false}}}}}
+  ],
   "$defs": {
     "sha": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
     "file": {"type": "object", "additionalProperties": false, "required": ["path", "sha256"],

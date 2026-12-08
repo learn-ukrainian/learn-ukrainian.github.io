@@ -254,14 +254,23 @@ def test_manifest_names_every_file_a_reviewer_receives(tmp_path, monkeypatch):
         assert len(calls) == 1  # one planned_state result feeds the identity hash and the materialized file
         Draft202012Validator(json.loads(manifest.SCHEMA.read_text(encoding="utf-8"))).validate(doc)
         inputs = doc["inputs"]
-        for name in ("plan", "pack", "pack_lock", "words", "words_lock", "learner_state", "lesson", "provenance"):
+        for name in ("slice", "learner_state", "lesson", "provenance"):
             assert inputs[name]["sha256"] == hashlib.sha256((tmp_path / inputs[name]["path"]).read_bytes()).hexdigest()
         assert inputs["provenance"]["path"] == (
             f"curriculum/l2-uk-en/evidence/{level}/_state/{slug}/lesson-{n}.provenance.yaml"
         )
-        assert inputs["pack"]["path"] == f"curriculum/l2-uk-en/evidence/a1/{slug}.yaml"
-        assert inputs["words"]["path"] == "curriculum/l2-uk-en/evidence/a1/_words.yaml"
-        assert lock.check(tmp_path / inputs["pack"]["path"]) and lock.check(tmp_path / inputs["words"]["path"])
+        # The shared plan, pack, word store and lessons lock reach the reviewer as this lesson's slice of them.
+        assert doc["manifest_schema"] == 2 and not {"plan", "pack", "pack_lock", "words", "words_lock", "lessons_lock"} & set(inputs)
+        assert inputs["slice"]["path"] == (
+            f"curriculum/l2-uk-en/evidence/a1/_state/{slug}/lesson-{n}.inputs.{inputs['slice']['sha256']}.yaml"
+        )
+        sliced = yaml.safe_load((tmp_path / inputs["slice"]["path"]).read_bytes())
+        assert sliced["plan"]["path"] == f"curriculum/l2-uk-en/lesson-plans/a1/{slug}.yaml"
+        assert sliced["plan"]["entry"] == yaml.safe_load((plan_dir / f"{slug}.yaml").read_bytes())["lessons"][n - 1]
+        assert sliced["pack"]["path"] == f"curriculum/l2-uk-en/evidence/a1/{slug}.yaml"
+        assert sliced["words"]["path"] == "curriculum/l2-uk-en/evidence/a1/_words.yaml"
+        assert lock.check(tmp_path / sliced["pack"]["path"]) and lock.check(tmp_path / sliced["words"]["path"])
+        assert sliced["lessons_lock"]["entry"]["entry_sha256"] == doc["lesson_lock_entry"]["entry_sha256"]
         state_path = tmp_path / inputs["learner_state"]["path"]
         assert inputs["learner_state"]["path"].endswith(f"/_state/{slug}/lesson-{n}.learner-state.yaml")
         assert lock.check(state_path)  # the sidecar
@@ -565,13 +574,51 @@ def test_a_changed_pack_or_state_gives_a_different_manifest(tmp_path, monkeypatc
     current = {"state": _fake_state({"a": 1})}
     monkeypatch.setattr(manifest, "planned_state", lambda *a, **kw: current["state"])
     _, first = _write(level, slug, 1, state_dir, plan_dir, evidence_dir, page_dir, tmp_path)
-    lock.write(evidence_dir / f"{slug}.yaml", b"records: [changed]\n")  # lock rewritten: still a different pack
+    # lock rewritten: the record lesson 1 cites changed, so its slice of the store did
+    lock.write(evidence_dir / "_words.yaml", lock.yaml_bytes({"words": [{"id": "W-1", "lemma": "changed"}]}))
     _, second = _write(level, slug, 1, state_dir, plan_dir, evidence_dir, page_dir, tmp_path)
     assert second != first
     current["state"] = _fake_state({"a": 2})
     doc, third = _write(level, slug, 1, state_dir, plan_dir, evidence_dir, page_dir, tmp_path)
     assert third not in {first, second}
     assert yaml.safe_load((tmp_path / doc["inputs"]["learner_state"]["path"]).read_bytes())["learner_state"] == {"a": 2}
+
+
+def test_lesson_manifest_ignores_other_lessons_input_edits(tmp_path, monkeypatch):
+    """Defect class: an edit to another lesson's plan, pack or lock entry re-stales an approved lesson's review (#13803).
+
+    A lesson manifest pins only its own slice of the module plan, evidence pack, word store and lessons lock. An edit
+    confined to lesson 3 leaves the lesson 1 and 2 manifests current and byte-identical when rewritten; an edit to
+    lesson 2's own plan entry stales and changes lesson 2's manifest and leaves lesson 1's alone.
+    """
+    level, slug, plan_dir, evidence_dir, state_dir, page_dir = _fixture(tmp_path)
+    monkeypatch.setattr(manifest, "planned_state", lambda *a, **kw: _fake_state())
+
+    def write(n):
+        return _write(level, slug, n, state_dir, plan_dir, evidence_dir, page_dir, tmp_path)
+
+    approved = {n: write(n) for n in (1, 2)}
+    plan_path = plan_dir / f"{slug}.yaml"
+    plan = yaml.safe_load(plan_path.read_bytes())
+    plan["lessons"][2]["title"] = "Lesson 3, revised"
+    plan["lessons"][2]["steps"][0]["evidence"] = ["W-1", "T-3"]
+    plan["version"], plan["changelog"] = "99.0", ["99.0: revise lesson 3"]
+    plan_path.write_bytes(lock.yaml_bytes(plan))
+    lock.write(evidence_dir / f"{slug}.yaml", lock.yaml_bytes({"texts": [{"id": "T-3", "text": "lesson 3 only"}]}))
+    lock.write(evidence_dir / "_words.yaml", lock.yaml_bytes({"words": [{"id": "W-3", "lemma": "lesson 3 only"}]}))
+    lessons_lock = state_dir / "lessons.lock.yaml"
+    entries = yaml.safe_load(lessons_lock.read_bytes())
+    entries["lessons"][2]["entry_sha256"] = "9" * 64
+    lessons_lock.write_bytes(lock.yaml_bytes(entries))
+    for n, (doc, digest) in approved.items():
+        assert manifest.changed_inputs(doc, tmp_path) == []
+        assert write(n)[1] == digest
+
+    plan["lessons"][1]["title"] = "Lesson 2, revised"
+    plan_path.write_bytes(lock.yaml_bytes(plan))
+    assert [change["input"] for change in manifest.changed_inputs(approved[2][0], tmp_path)] == ["slice.plan"]
+    assert write(2)[1] != approved[2][1]
+    assert manifest.changed_inputs(approved[1][0], tmp_path) == [] and write(1)[1] == approved[1][1]
 
 
 def test_changed_lesson_provenance_stales_the_manifest_and_closure(tmp_path, monkeypatch):
@@ -738,16 +785,22 @@ def test_closure_goes_stale_when_a_pinned_input_changes_and_names_it(tmp_path, m
         "learner_state": state_dir / "lesson-2.learner-state.yaml",
     }[which]
     before = hashlib.sha256(target.read_bytes()).hexdigest()
-    lock.write(target, target.read_bytes() + b"# reviewed change, lock rewritten\n")  # the lock agrees: still stale
+    if which == "learner_state":
+        lock.write(target, target.read_bytes() + b"# reviewed change, lock rewritten\n")  # the lock agrees: still stale
+    else:  # every lesson cites W-1; the shared file is pinned by each lesson's slice of it (#13803)
+        lock.write(target, lock.yaml_bytes({"texts" if which == "pack" else "words": [{"id": "W-1", "text": "new"}]}))
     stale = closure()["stale"]
     named = {(row["n"], row["input"]) for row in stale}
     if which == "learner_state":
         assert named == {(2, "inputs.learner_state")}
-    else:  # shared by every lesson; the rewritten lock file is a pinned input too
-        assert named == {(n, f"inputs.{name}") for n in (1, 2, 3) for name in (which, f"{which}_lock")}
-    row = next(row for row in stale if row["input"] == f"inputs.{which}")
+        row = next(row for row in stale if row["input"] == "inputs.learner_state")
+        assert row["recorded_sha256"] == before
+        assert row["current_sha256"] == hashlib.sha256(target.read_bytes()).hexdigest()
+    else:
+        assert named == {(n, f"slice.{which}") for n in (1, 2, 3)}
+        row = next(row for row in stale if row["input"] == f"slice.{which}")
+        assert row["current_sha256"] not in {None, row["recorded_sha256"]}
     assert row["path"] == target.relative_to(tmp_path).as_posix()
-    assert row["recorded_sha256"] == before and row["current_sha256"] == hashlib.sha256(target.read_bytes()).hexdigest()
     assert "upstream" not in row
 
 
@@ -1297,12 +1350,13 @@ def test_module_build_three_lessons_and_rebuild_closure(tmp_path, monkeypatch, c
         assert gates["passed"] is True
     recap = yaml.safe_load((state_dir / "lesson-3.manifest.yaml").read_text(encoding="utf-8"))
     assert recap["recap"] is True and [item["n"] for item in recap["upstream_lessons"]] == [1, 2]
-    # the live runner (check 12) wrote the materialized state and named the pack and word store
+    # the live runner (check 12) wrote the materialized state and a slice naming the pack and word store
     for n in (1, 2, 3):
         inputs = yaml.safe_load((state_dir / f"lesson-{n}.manifest.yaml").read_text(encoding="utf-8"))["inputs"]
         assert (tmp_path / inputs["learner_state"]["path"]).is_file()
         assert lock.check(tmp_path / inputs["learner_state"]["path"])
-        assert inputs["pack"]["path"].endswith(f"/{slug}.yaml") and inputs["words"]["path"].endswith("/_words.yaml")
+        sliced = yaml.safe_load((tmp_path / inputs["slice"]["path"]).read_bytes())
+        assert sliced["pack"]["path"].endswith(f"/{slug}.yaml") and sliced["words"]["path"].endswith("/_words.yaml")
     assert [(item["n"], item["path"].rsplit("/", 1)[-1]) for item in recap["upstream_lessons"]] == [
         (1, "1.mdx"),
         (2, "2.mdx"),
