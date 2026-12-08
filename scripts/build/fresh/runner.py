@@ -1746,6 +1746,18 @@ def run_lesson(
     if level == "a1":
         row["details"] = {"draft_report": draft_report(plan, [draft])}
     rows.append(row)
+    adapt_word_ids: frozenset[str] = frozenset()
+    if adapt_selection is not None:
+        try:
+            allowlist = allowlist or load_allowlist(level, slug, n, plans_dir=plans_dir, evidence_dir=evidence_dir)
+        except ResolverError as err:
+            layer = "pack" if err.code in {codes.UNKNOWN_WORD_ID, codes.LOCK_MISMATCH} else "engine"
+            return finish(failure(7, err.message, layer, code=err.code))
+        except (OSError, ValueError) as err:
+            return finish(failure(7, f"resolver_input_unavailable: {err}", "pack"))
+        except Exception as err:
+            return finish(failure(7, f"resolver_error: {err}", "engine"))
+        adapt_word_ids = frozenset(allowlist.records)
     ear_only_words = (
         adapt_ear_only_words(draft, lesson, pack, words, adapt_selection.letters)
         if adapt_selection is not None
@@ -1755,6 +1767,7 @@ def run_lesson(
         draft, plan, pack, words, level, slug, n, output_dir=state_dir, repo_root=repo_root,
         adapt_provenance=adapt_provenance, ear_only_words=ear_only_words,
         adapt_letters=adapt_selection.letters if adapt_selection is not None else None,
+        adapt_word_ids=adapt_word_ids,
     )
     if not assembled.passed:
         return finish(
@@ -1966,7 +1979,8 @@ def run_lesson(
             site_dir=site_dir,
             plans_dir=plans_dir,
             evidence_dir=evidence_dir,
-            **({"ear_only_words": ear_only_words} if adapt_selection is not None else {}),
+            ear_only_words=ear_only_words,
+            adapt_word_ids=adapt_word_ids,
         )
     except Exception as err:
         return finish(failure(9, f"stress_or_render_error: {err}", "engine"))
