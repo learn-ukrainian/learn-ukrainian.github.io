@@ -21,24 +21,6 @@ lessons:
     length: 4
     locator:
       activity: null
-      block: res_V-139
-      item: null
-      span: 0
-      step: null
-      tab: resursy
-    offset: 0
-    pos: noun
-    question_ref: null
-    record: W-081
-    role: drilled
-    span_ref: V-139
-    span_source: record
-  - chosen_by: resolver
-    forms:
-    - noun:anim:f:v_naz
-    length: 4
-    locator:
-      activity: null
       block: core_W-081
       item: null
       span: 0
@@ -166,62 +148,6 @@ lessons:
   lesson: 3
   names: []
   occurrences:
-  - chosen_by: resolver
-    forms:
-    - noun:anim:f:v_naz
-    length: 4
-    locator:
-      activity: null
-      block: res_V-139
-      item: null
-      span: 0
-      step: null
-      tab: resursy
-    offset: 0
-    pos: noun
-    question_ref: null
-    record: W-081
-    role: recycled
-    span_ref: V-139
-    span_source: record
-  - chosen_by: resolver
-    forms:
-    - noun:anim:m:v_naz
-    length: 4
-    locator:
-      activity: null
-      block: res_V-140
-      item: null
-      span: 0
-      step: null
-      tab: resursy
-    offset: 0
-    pos: noun
-    question_ref: null
-    record: W-101
-    role: drilled
-    span_ref: V-140
-    span_source: record
-  - chosen_by: resolver
-    forms:
-    - noun:inanim:n:v_kly
-    - noun:inanim:n:v_naz
-    - noun:inanim:n:v_zna
-    length: 6
-    locator:
-      activity: null
-      block: res_V-141
-      item: null
-      span: 0
-      step: null
-      tab: resursy
-    offset: 0
-    pos: noun
-    question_ref: null
-    record: W-323
-    role: drilled
-    span_ref: V-141
-    span_source: record
   - chosen_by: resolver
     forms:
     - noun:anim:m:v_naz
@@ -526,18 +452,18 @@ level: a1
 slug: sounds-letters-and-hello
 sources:
 - lesson: 1
-  mdx_sha256: e28022101b6e5ed6207153a5b1c135175412bf83aabfcdf508652c456c4e3565
+  mdx_sha256: 111ec05fc696888f7f9316e817c1f7febd74be261d73a46291673740a276758b
   observed_sha256: d9778246f8822f19702a24e22738cbb69468096d61b4021ed03c2550f7717019
-  provenance_sha256: 6792ac0a3c48fe6e6e3fca1ec98c5d872a9966e03bcedbe603b29c4fc5a6da04
-  resolutions_sha256: e5d86d50ce61b37a607d5044e489775f02c987bb0fe3ab73e1434300d723513c
+  provenance_sha256: 9e387b88671022e0836503a6aaa290d12a3367c3114fd7c6c75c9a3d800d6062
+  resolutions_sha256: 5fc64988a3fc99122c7e60750dcf0f31fdd63ab69d43ac238d3c82313c40ee3c
 - lesson: 2
-  mdx_sha256: 5897459a73abec11e8b3fa1773e8404afa59c0769cf32585bac3220b04ae6935
-  observed_sha256: 45639244d1493cb57207da4ca8849fca0f6994f003d057cc907094b81624aeec
-  provenance_sha256: 6fe508436bf9556fb426945032aeab85e4c6fd58c0fb94ecbacc4c834b641f14
-  resolutions_sha256: bdde715a7004ec66e51fb36fe01ffd40caf42ac116c44ace273963c1b5ca3382
+  mdx_sha256: 52b04c5d7c38d83a8065fb154e41ce4dd5fff40c15a587ce41dd29c68231e58d
+  observed_sha256: be8e6d04245d184555e39d6568fcac7f8d084a836ecaef2ecdc00231ed66c0fc
+  provenance_sha256: 99095ffbafd5b86a1d03e83b883fcc3bd44b4691153f15c59e49c57b075d9fc4
+  resolutions_sha256: e053706785810871b83340a9e286abc901189618964a53f31cc48bde6e8efb6c
 - lesson: 3
-  mdx_sha256: ae86fa3eae78fc4662dd8bd67c1467763f31cfc063836b3305cd8cb1fd359535
-  observed_sha256: 590a17c4bfaac4a7356e8b8edbe2a1fde69da945ecf6987d4636cb67a9ad8373
-  provenance_sha256: 4ad87d9ac94d6fa3daf1012075530fabea9bdfc0997ff5e98c031b4e8f5e827a
-  resolutions_sha256: 92f35f38dead292b924f820a0cd9ad15d74695fb788be8e03ba125ea1a6fd42c
+  mdx_sha256: 9263c6d967aabcd146d8e0817bf4919a3277eeeb4263ff2cf0efa422311f6799
+  observed_sha256: bc47704a7bf44c5acf374590ff55066fae2ad22aef1130c28b08a810adae5e8c
+  provenance_sha256: b2e497fffef709627285ec7ad47027f9b22d710dde86d934455736bd459693ed
+  resolutions_sha256: 59502f957fc1f4dae4a20e4bb93a66554889d00f4e987528c5818e4664587a12
 up_to: 4

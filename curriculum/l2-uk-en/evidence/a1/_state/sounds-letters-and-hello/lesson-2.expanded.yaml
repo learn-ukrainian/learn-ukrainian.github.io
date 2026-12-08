@@ -1120,25 +1120,25 @@ units:
   role: record_print
   step: null
   tab: resursy
-  text: А а
+  text: № 1
 - activity: null
   block: res_V-124
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: М м
+  text: № 2
 - activity: null
   block: res_V-127
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: О о
+  text: № 3
 - activity: null
   block: res_V-139
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: мама (mom)
+  text: № 4

@@ -8,16 +8,16 @@ inputs:
     sha256: c80f21bc78952179fbcdc5dd92d14f06906f18cb0aa41d61782a077e1085aba3
   gate_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lesson-6.gates.yaml
-    sha256: 06393664a33f383a59f9b754527428beb49dce6183142affba1c95aca4091613
+    sha256: 702430c5cd71fddac623fb24685744279417c8bc8bfc5c8ab5efe962137fb68f
   learner_state:
     path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lesson-6.learner-state.yaml
     sha256: 4089b7ae4d3a62ee2b7bc9c24c42fa313cebc2028e791b6780e9a67418680135
   lesson:
     path: site/src/content/docs/a1/sounds-letters-and-hello/6.mdx
-    sha256: 661a0ef393227b84ff5a9f0f390e31f9c8dfe865eb110420e3dcf7a8e9553a29
+    sha256: 0967ff008c3294b9d93aa70281763817c120db5b374500566cdf0e371812b012
   provenance:
     path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lesson-6.provenance.yaml
-    sha256: ee2017b27c785d91cdf4262debbeede702528b415420fdb507ff3bdd6ed03ee5
+    sha256: fa45d5e0fc6c626f4344a555134d8097f74342370a0fc52013abb837e0611753
   slice:
     path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lesson-6.inputs.f8a59919c96071435df839e779a6410cae7b8bfb1defa06c3b60253943bb6503.yaml
     sha256: f8a59919c96071435df839e779a6410cae7b8bfb1defa06c3b60253943bb6503
@@ -38,7 +38,7 @@ level: a1
 manifest_schema: 2
 module_digest:
   path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/digest-upto-6.yaml
-  sha256: 60aed735574899fae48176b87711ebcd778b56e835a4bb642c551c06cab1e358
+  sha256: 163bf796eae5e1a2ac0d4e47ca19fa637e9c02a751837f863e4f4f98ea4a634e
 previous_attempt: null
 recap: true
 review_eligible: true
@@ -46,16 +46,16 @@ slug: sounds-letters-and-hello
 upstream_lessons:
 - n: 1
   path: site/src/content/docs/a1/sounds-letters-and-hello/1.mdx
-  sha256: e28022101b6e5ed6207153a5b1c135175412bf83aabfcdf508652c456c4e3565
+  sha256: 111ec05fc696888f7f9316e817c1f7febd74be261d73a46291673740a276758b
 - n: 2
   path: site/src/content/docs/a1/sounds-letters-and-hello/2.mdx
-  sha256: 5897459a73abec11e8b3fa1773e8404afa59c0769cf32585bac3220b04ae6935
+  sha256: 52b04c5d7c38d83a8065fb154e41ce4dd5fff40c15a587ce41dd29c68231e58d
 - n: 3
   path: site/src/content/docs/a1/sounds-letters-and-hello/3.mdx
-  sha256: ae86fa3eae78fc4662dd8bd67c1467763f31cfc063836b3305cd8cb1fd359535
+  sha256: 9263c6d967aabcd146d8e0817bf4919a3277eeeb4263ff2cf0efa422311f6799
 - n: 4
   path: site/src/content/docs/a1/sounds-letters-and-hello/4.mdx
-  sha256: 0e6c83b1965465fb0ff0b09839305200aea16834770dee7282518edb822882a2
+  sha256: fd32eca5e4bb5a4f52e29671ea7bf32acfd99ecebfcbb8348e2c798a1c70e8dd
 - n: 5
   path: site/src/content/docs/a1/sounds-letters-and-hello/5.mdx
-  sha256: 1d16d5f64c237d0386c07060006f297a208c9e06975373be249e9874a5e30589
+  sha256: e364af65d2f27931f98096c9f90e2b7bbe0622175ce4b308c647e1308db114af

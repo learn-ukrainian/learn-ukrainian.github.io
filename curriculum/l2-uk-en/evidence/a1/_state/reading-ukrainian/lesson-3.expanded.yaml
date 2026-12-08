@@ -1426,35 +1426,35 @@ units:
   role: record_print
   step: null
   tab: resursy
-  text: Д д
+  text: № 1
 - activity: null
   block: res_V-457
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Б б
+  text: № 2
 - activity: null
   block: res_V-458
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: З з
+  text: № 3
 - activity: null
   block: res_V-478
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: зима (winter)
+  text: № 4
 - activity: null
   block: res_V-477
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: брат (brother)
+  text: № 5
 - activity: null
   block: res_V-476
   item: null

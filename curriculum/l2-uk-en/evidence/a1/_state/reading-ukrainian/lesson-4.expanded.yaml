@@ -1361,35 +1361,35 @@ units:
   role: record_print
   step: null
   tab: resursy
-  text: Г г
+  text: № 1
 - activity: null
   block: res_V-460
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Ґ ґ
+  text: № 2
 - activity: null
   block: res_V-461
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Х х
+  text: № 3
 - activity: null
   block: res_V-479
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: гарбуз (pumpkin)
+  text: № 4
 - activity: null
   block: res_V-481
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: хліб (bread)
+  text: № 5
 - activity: null
   block: res_V-478
   item: null

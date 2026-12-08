@@ -24,7 +24,7 @@ records:
   role: recycled
 - forms:
   - count_by_tab:
-      resursy: 1
+      resursy: 0
       slovnyk: 1
       urok: 2
       vpravy: 2
@@ -54,7 +54,7 @@ records:
   role: recycled
 - forms:
   - count_by_tab:
-      resursy: 1
+      resursy: 0
       slovnyk: 1
       urok: 2
       vpravy: 2

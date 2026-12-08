@@ -1,6 +1,6 @@
 inputs:
   allowlist_sha256: b2ae2d8a1ac7e9fca08de49cbf04ff1640f257a1cefbc61262e98dcc04c46a93
-  expanded_sha256: 04b0c22ce625c58ced35027f2026b9af8a5d88fe9abef3d211df53af6e69bc90
+  expanded_sha256: ed4ee4c9f7558a0d50a8c82c9ab7072ba189c90adaedb0a7b1c9870bb73fe47a
   trie_digest: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
   vesum: 53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680
   words_lock: f85adf393a23aaae58e4ed9ca9924b127d9ac00ed11e225baf33c1167d8f3b51
@@ -15198,178 +15198,60 @@ tokens:
     item: null
     tab: resursy
 - candidates: []
-  class: letter_or_syllable
-  offset: 0
+  class: skipped:digits
+  offset: 2
   provenance: deterministic
   selected: null
-  surface: letter_or_syllable
-  token: И
+  surface: skipped
+  token: '1'
   unit:
     activity: null
     block: res_V-126
     item: null
     tab: resursy
 - candidates: []
-  class: letter_or_syllable
+  class: skipped:digits
   offset: 2
   provenance: deterministic
   selected: null
-  surface: letter_or_syllable
-  token: и
-  unit:
-    activity: null
-    block: res_V-126
-    item: null
-    tab: resursy
-- candidates: []
-  class: letter_or_syllable
-  offset: 0
-  provenance: deterministic
-  selected: null
-  surface: letter_or_syllable
-  token: І
+  surface: skipped
+  token: '2'
   unit:
     activity: null
     block: res_V-122
     item: null
     tab: resursy
 - candidates: []
-  class: letter_or_syllable
+  class: skipped:digits
   offset: 2
   provenance: deterministic
   selected: null
-  surface: letter_or_syllable
-  token: і
-  unit:
-    activity: null
-    block: res_V-122
-    item: null
-    tab: resursy
-- candidates: []
-  class: letter_or_syllable
-  offset: 0
-  provenance: deterministic
-  selected: null
-  surface: letter_or_syllable
-  token: П
+  surface: skipped
+  token: '3'
   unit:
     activity: null
     block: res_V-131
     item: null
     tab: resursy
 - candidates: []
-  class: letter_or_syllable
+  class: skipped:digits
   offset: 2
-  provenance: deterministic
-  selected: null
-  surface: letter_or_syllable
-  token: п
-  unit:
-    activity: null
-    block: res_V-131
-    item: null
-    tab: resursy
-- candidates: []
-  class: letter_or_syllable
-  offset: 0
-  provenance: deterministic
-  selected: null
-  surface: letter_or_syllable
-  token: І
-  unit:
-    activity: null
-    block: res_V-142
-    item: null
-    tab: resursy
-- candidates: []
-  class: letter_or_syllable
-  offset: 2
-  provenance: deterministic
-  selected: null
-  surface: letter_or_syllable
-  token: і
-  unit:
-    activity: null
-    block: res_V-142
-    item: null
-    tab: resursy
-- candidates:
-  - W-203
-  class: resolved
-  offset: 5
-  provenance: deterministic
-  selected:
-    forms:
-    - noun:anim:m:v_naz
-    record: W-203
-    stressed: кіт
-  surface: sentence_token
-  token: кіт
-  unit:
-    activity: null
-    block: res_V-142
-    item: null
-    tab: resursy
-- candidates: []
-  class: skipped:latin
-  offset: 10
   provenance: deterministic
   selected: null
   surface: skipped
-  token: cat
+  token: '4'
   unit:
     activity: null
     block: res_V-142
     item: null
     tab: resursy
 - candidates: []
-  class: letter_or_syllable
-  offset: 0
-  provenance: deterministic
-  selected: null
-  surface: letter_or_syllable
-  token: И
-  unit:
-    activity: null
-    block: res_V-143
-    item: null
-    tab: resursy
-- candidates: []
-  class: letter_or_syllable
+  class: skipped:digits
   offset: 2
   provenance: deterministic
   selected: null
-  surface: letter_or_syllable
-  token: и
-  unit:
-    activity: null
-    block: res_V-143
-    item: null
-    tab: resursy
-- candidates:
-  - W-324
-  class: resolved
-  offset: 5
-  provenance: deterministic
-  selected:
-    forms:
-    - noun:anim:m:v_naz
-    record: W-324
-    stressed: кит
-  surface: sentence_token
-  token: кит
-  unit:
-    activity: null
-    block: res_V-143
-    item: null
-    tab: resursy
-- candidates: []
-  class: skipped:latin
-  offset: 10
-  provenance: deterministic
-  selected: null
   surface: skipped
-  token: whale
+  token: '5'
   unit:
     activity: null
     block: res_V-143

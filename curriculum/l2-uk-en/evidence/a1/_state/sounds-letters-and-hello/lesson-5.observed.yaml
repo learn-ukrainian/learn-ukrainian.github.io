@@ -6,7 +6,7 @@ observed_schema: 1
 records:
 - forms:
   - count_by_tab:
-      resursy: 1
+      resursy: 0
       slovnyk: 0
       urok: 0
       vpravy: 1
@@ -15,7 +15,7 @@ records:
   role: recycled
 - forms:
   - count_by_tab:
-      resursy: 1
+      resursy: 0
       slovnyk: 0
       urok: 0
       vpravy: 1
@@ -24,7 +24,7 @@ records:
   role: recycled
 - forms:
   - count_by_tab:
-      resursy: 1
+      resursy: 0
       slovnyk: 0
       urok: 0
       vpravy: 1
@@ -33,19 +33,19 @@ records:
   role: recycled
 - forms:
   - count_by_tab:
-      resursy: 1
+      resursy: 0
       slovnyk: 0
       urok: 0
       vpravy: 1
     tags: noun:inanim:n:v_kly
   - count_by_tab:
-      resursy: 1
+      resursy: 0
       slovnyk: 0
       urok: 0
       vpravy: 1
     tags: noun:inanim:n:v_naz
   - count_by_tab:
-      resursy: 1
+      resursy: 0
       slovnyk: 0
       urok: 0
       vpravy: 1
@@ -54,7 +54,7 @@ records:
   role: recycled
 - forms:
   - count_by_tab:
-      resursy: 1
+      resursy: 0
       slovnyk: 0
       urok: 0
       vpravy: 1

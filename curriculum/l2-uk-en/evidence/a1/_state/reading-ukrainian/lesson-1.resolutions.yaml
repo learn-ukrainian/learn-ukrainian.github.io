@@ -1,6 +1,6 @@
 inputs:
   allowlist_sha256: d8c0829383e028ffe0e449b482da2709921fdaec0cd5695f90ef6118b7781ca8
-  expanded_sha256: 80300ba54daf8fa067080c193c0cc39648a095aa5aa936862404a701fc6d762f
+  expanded_sha256: d1ca4313e7429737d02f71482f9f5bc5aca0d7025f7a26ee2fe23975aad1b976
   trie_digest: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
   vesum: 53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680
   words_lock: f85adf393a23aaae58e4ed9ca9924b127d9ac00ed11e225baf33c1167d8f3b51
@@ -14610,188 +14610,84 @@ tokens:
     item: null
     tab: resursy
 - candidates: []
-  class: letter_or_syllable
-  offset: 0
+  class: skipped:digits
+  offset: 2
   provenance: deterministic
   selected: null
-  surface: letter_or_syllable
-  token: У
+  surface: skipped
+  token: '1'
   unit:
     activity: null
     block: res_V-450
     item: null
     tab: resursy
 - candidates: []
-  class: letter_or_syllable
+  class: skipped:digits
   offset: 2
   provenance: deterministic
   selected: null
-  surface: letter_or_syllable
-  token: у
-  unit:
-    activity: null
-    block: res_V-450
-    item: null
-    tab: resursy
-- candidates: []
-  class: letter_or_syllable
-  offset: 0
-  provenance: deterministic
-  selected: null
-  surface: letter_or_syllable
-  token: Р
+  surface: skipped
+  token: '2'
   unit:
     activity: null
     block: res_V-451
     item: null
     tab: resursy
 - candidates: []
-  class: letter_or_syllable
+  class: skipped:digits
   offset: 2
   provenance: deterministic
   selected: null
-  surface: letter_or_syllable
-  token: р
-  unit:
-    activity: null
-    block: res_V-451
-    item: null
-    tab: resursy
-- candidates: []
-  class: letter_or_syllable
-  offset: 0
-  provenance: deterministic
-  selected: null
-  surface: letter_or_syllable
-  token: В
+  surface: skipped
+  token: '3'
   unit:
     activity: null
     block: res_V-452
     item: null
     tab: resursy
 - candidates: []
-  class: letter_or_syllable
+  class: skipped:digits
   offset: 2
   provenance: deterministic
   selected: null
-  surface: letter_or_syllable
-  token: в
-  unit:
-    activity: null
-    block: res_V-452
-    item: null
-    tab: resursy
-- candidates:
-  - W-084
-  class: resolved
-  offset: 0
-  provenance: deterministic
-  selected:
-    forms:
-    - noun:inanim:f:v_naz
-    record: W-084
-    stressed: рука́
-  surface: sentence_token
-  token: рука
+  surface: skipped
+  token: '4'
   unit:
     activity: null
     block: res_V-471
     item: null
     tab: resursy
 - candidates: []
-  class: skipped:latin
-  offset: 6
+  class: skipped:digits
+  offset: 2
   provenance: deterministic
   selected: null
   surface: skipped
-  token: hand
-  unit:
-    activity: null
-    block: res_V-471
-    item: null
-    tab: resursy
-- candidates:
-  - W-151
-  class: resolved
-  offset: 0
-  provenance: deterministic
-  selected:
-    forms:
-    - noun:inanim:f:v_naz
-    record: W-151
-    stressed: ка́ва
-  surface: sentence_token
-  token: кава
+  token: '5'
   unit:
     activity: null
     block: res_V-472
     item: null
     tab: resursy
 - candidates: []
-  class: skipped:latin
-  offset: 6
+  class: skipped:digits
+  offset: 2
   provenance: deterministic
   selected: null
   surface: skipped
-  token: coffee
-  unit:
-    activity: null
-    block: res_V-472
-    item: null
-    tab: resursy
-- candidates:
-  - W-081
-  class: resolved
-  offset: 0
-  provenance: deterministic
-  selected:
-    forms:
-    - noun:anim:f:v_naz
-    record: W-081
-    stressed: ма́ма
-  surface: sentence_token
-  token: мама
+  token: '6'
   unit:
     activity: null
     block: res_V-491
     item: null
     tab: resursy
 - candidates: []
-  class: skipped:latin
-  offset: 6
+  class: skipped:digits
+  offset: 2
   provenance: deterministic
   selected: null
   surface: skipped
-  token: mom
-  unit:
-    activity: null
-    block: res_V-491
-    item: null
-    tab: resursy
-- candidates:
-  - W-101
-  class: resolved
-  offset: 0
-  provenance: deterministic
-  selected:
-    forms:
-    - noun:anim:m:v_naz
-    record: W-101
-    stressed: та́то
-  surface: sentence_token
-  token: тато
-  unit:
-    activity: null
-    block: res_V-492
-    item: null
-    tab: resursy
-- candidates: []
-  class: skipped:latin
-  offset: 6
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: dad
+  token: '7'
   unit:
     activity: null
     block: res_V-492

@@ -2884,7 +2884,7 @@ spans:
   text: Avramenko, «Ukrainska mova», grade 8, 2025, p. 80
 - activity: null
   block: res_V-105
-  end: 2
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -2897,10 +2897,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Hi
+  text: № 1
 - activity: null
   block: res_V-135
-  end: 12
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -2913,10 +2913,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: How are you?
+  text: № 2
 - activity: null
   block: res_V-136
-  end: 9
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -2929,10 +2929,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Very well
+  text: № 3
 - activity: null
   block: res_V-120
-  end: 7
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -2945,4 +2945,4 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Goodbye
+  text: № 4

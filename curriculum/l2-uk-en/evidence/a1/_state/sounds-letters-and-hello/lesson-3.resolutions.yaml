@@ -1,6 +1,6 @@
 inputs:
   allowlist_sha256: f70928a5401276b7cd7aa0cfb39e9fb659ed15550a87338b023621dd17a767d8
-  expanded_sha256: a5148eac3bdbdd85babee449d5608ca01226c5430bd8e547668232b94d12fd58
+  expanded_sha256: b8234d94f1966d336cc7125db76ff42d2415b6e8d09ea0c9e52c8f6cafc5d4af
   trie_digest: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
   vesum: 53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680
   words_lock: f85adf393a23aaae58e4ed9ca9924b127d9ac00ed11e225baf33c1167d8f3b51
@@ -23641,161 +23641,72 @@ tokens:
     item: null
     tab: resursy
 - candidates: []
-  class: letter_or_syllable
-  offset: 0
+  class: skipped:digits
+  offset: 2
   provenance: deterministic
   selected: null
-  surface: letter_or_syllable
-  token: Т
+  surface: skipped
+  token: '1'
   unit:
     activity: null
     block: res_V-128
     item: null
     tab: resursy
 - candidates: []
-  class: letter_or_syllable
+  class: skipped:digits
   offset: 2
   provenance: deterministic
   selected: null
-  surface: letter_or_syllable
-  token: т
-  unit:
-    activity: null
-    block: res_V-128
-    item: null
-    tab: resursy
-- candidates: []
-  class: letter_or_syllable
-  offset: 0
-  provenance: deterministic
-  selected: null
-  surface: letter_or_syllable
-  token: К
+  surface: skipped
+  token: '2'
   unit:
     activity: null
     block: res_V-137
     item: null
     tab: resursy
 - candidates: []
-  class: letter_or_syllable
+  class: skipped:digits
   offset: 2
   provenance: deterministic
   selected: null
-  surface: letter_or_syllable
-  token: к
-  unit:
-    activity: null
-    block: res_V-137
-    item: null
-    tab: resursy
-- candidates: []
-  class: letter_or_syllable
-  offset: 0
-  provenance: deterministic
-  selected: null
-  surface: letter_or_syllable
-  token: Л
+  surface: skipped
+  token: '3'
   unit:
     activity: null
     block: res_V-138
     item: null
     tab: resursy
 - candidates: []
-  class: letter_or_syllable
+  class: skipped:digits
   offset: 2
   provenance: deterministic
   selected: null
-  surface: letter_or_syllable
-  token: л
-  unit:
-    activity: null
-    block: res_V-138
-    item: null
-    tab: resursy
-- candidates:
-  - W-081
-  class: resolved
-  offset: 0
-  provenance: deterministic
-  selected:
-    forms:
-    - noun:anim:f:v_naz
-    record: W-081
-    stressed: ма́ма
-  surface: sentence_token
-  token: мама
+  surface: skipped
+  token: '4'
   unit:
     activity: null
     block: res_V-139
     item: null
     tab: resursy
 - candidates: []
-  class: skipped:latin
-  offset: 6
+  class: skipped:digits
+  offset: 2
   provenance: deterministic
   selected: null
   surface: skipped
-  token: mom
-  unit:
-    activity: null
-    block: res_V-139
-    item: null
-    tab: resursy
-- candidates:
-  - W-101
-  class: resolved
-  offset: 0
-  provenance: deterministic
-  selected:
-    forms:
-    - noun:anim:m:v_naz
-    record: W-101
-    stressed: та́то
-  surface: sentence_token
-  token: тато
+  token: '5'
   unit:
     activity: null
     block: res_V-140
     item: null
     tab: resursy
 - candidates: []
-  class: skipped:latin
-  offset: 6
+  class: skipped:digits
+  offset: 2
   provenance: deterministic
   selected: null
   surface: skipped
-  token: dad
-  unit:
-    activity: null
-    block: res_V-140
-    item: null
-    tab: resursy
-- candidates:
-  - W-323
-  class: resolved
-  offset: 0
-  provenance: deterministic
-  selected:
-    forms:
-    - noun:inanim:n:v_kly
-    - noun:inanim:n:v_naz
-    - noun:inanim:n:v_zna
-    record: W-323
-    stressed: молоко́
-  surface: sentence_token
-  token: молоко
-  unit:
-    activity: null
-    block: res_V-141
-    item: null
-    tab: resursy
-- candidates: []
-  class: skipped:latin
-  offset: 8
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: milk
+  token: '6'
   unit:
     activity: null
     block: res_V-141

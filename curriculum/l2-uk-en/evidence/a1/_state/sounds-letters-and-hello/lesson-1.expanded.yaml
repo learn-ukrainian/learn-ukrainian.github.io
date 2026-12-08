@@ -1110,25 +1110,25 @@ units:
   role: record_print
   step: null
   tab: resursy
-  text: Hi
+  text: № 1
 - activity: null
   block: res_V-135
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: How are you?
+  text: № 2
 - activity: null
   block: res_V-136
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Very well
+  text: № 3
 - activity: null
   block: res_V-120
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Goodbye
+  text: № 4

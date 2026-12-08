@@ -3497,7 +3497,7 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Д д
+  text: № 1
 - activity: null
   block: res_V-457
   end: 3
@@ -3513,7 +3513,7 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Б б
+  text: № 2
 - activity: null
   block: res_V-458
   end: 3
@@ -3529,10 +3529,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: З з
+  text: № 3
 - activity: null
   block: res_V-478
-  end: 14
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -3545,10 +3545,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: зима́ (winter)
+  text: № 4
 - activity: null
   block: res_V-477
-  end: 14
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -3561,7 +3561,7 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: брат (brother)
+  text: № 5
 - activity: null
   block: res_V-476
   end: 11

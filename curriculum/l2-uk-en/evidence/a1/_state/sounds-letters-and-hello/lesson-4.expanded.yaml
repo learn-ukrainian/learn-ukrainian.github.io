@@ -1217,32 +1217,32 @@ units:
   role: record_print
   step: null
   tab: resursy
-  text: И и
+  text: № 1
 - activity: null
   block: res_V-122
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: І і
+  text: № 2
 - activity: null
   block: res_V-131
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: П п
+  text: № 3
 - activity: null
   block: res_V-142
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: І і, кіт (cat)
+  text: № 4
 - activity: null
   block: res_V-143
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: И и, кит (whale)
+  text: № 5

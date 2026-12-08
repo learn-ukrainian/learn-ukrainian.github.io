@@ -6,7 +6,7 @@ observed_schema: 1
 records:
 - forms:
   - count_by_tab:
-      resursy: 1
+      resursy: 0
       slovnyk: 0
       urok: 1
       vpravy: 0
@@ -21,7 +21,7 @@ records:
       vpravy: 0
     tags: base
   - count_by_tab:
-      resursy: 1
+      resursy: 0
       slovnyk: 1
       urok: 1
       vpravy: 2
@@ -30,7 +30,7 @@ records:
   role: drilled
 - forms:
   - count_by_tab:
-      resursy: 1
+      resursy: 0
       slovnyk: 0
       urok: 1
       vpravy: 0
@@ -45,7 +45,7 @@ records:
       vpravy: 0
     tags: base
   - count_by_tab:
-      resursy: 1
+      resursy: 0
       slovnyk: 1
       urok: 1
       vpravy: 2

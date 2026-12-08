@@ -1,6 +1,6 @@
 inputs:
   allowlist_sha256: 2ed9deb915ebebe776b007a81dd111f40302774d1a4f1b251439682aefdee341
-  expanded_sha256: b2b2f6a65d0e34a5cf2561c08b0821d1f626a37c41356a97d4413f8731aee8f0
+  expanded_sha256: 98288c60edd5b93f2c81a479e829078543763553d37516ea5315a0f7716aa571
   trie_digest: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
   vesum: 53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680
   words_lock: f85adf393a23aaae58e4ed9ca9924b127d9ac00ed11e225baf33c1167d8f3b51
@@ -14626,130 +14626,60 @@ tokens:
     item: null
     tab: resursy
 - candidates: []
-  class: letter_or_syllable
-  offset: 0
+  class: skipped:digits
+  offset: 2
   provenance: deterministic
   selected: null
-  surface: letter_or_syllable
-  token: Е
+  surface: skipped
+  token: '1'
   unit:
     activity: null
     block: res_V-453
     item: null
     tab: resursy
 - candidates: []
-  class: letter_or_syllable
+  class: skipped:digits
   offset: 2
   provenance: deterministic
   selected: null
-  surface: letter_or_syllable
-  token: е
-  unit:
-    activity: null
-    block: res_V-453
-    item: null
-    tab: resursy
-- candidates: []
-  class: letter_or_syllable
-  offset: 0
-  provenance: deterministic
-  selected: null
-  surface: letter_or_syllable
-  token: Н
+  surface: skipped
+  token: '2'
   unit:
     activity: null
     block: res_V-454
     item: null
     tab: resursy
 - candidates: []
-  class: letter_or_syllable
+  class: skipped:digits
   offset: 2
   provenance: deterministic
   selected: null
-  surface: letter_or_syllable
-  token: н
-  unit:
-    activity: null
-    block: res_V-454
-    item: null
-    tab: resursy
-- candidates: []
-  class: letter_or_syllable
-  offset: 0
-  provenance: deterministic
-  selected: null
-  surface: letter_or_syllable
-  token: С
+  surface: skipped
+  token: '3'
   unit:
     activity: null
     block: res_V-455
     item: null
     tab: resursy
 - candidates: []
-  class: letter_or_syllable
+  class: skipped:digits
   offset: 2
   provenance: deterministic
   selected: null
-  surface: letter_or_syllable
-  token: с
-  unit:
-    activity: null
-    block: res_V-455
-    item: null
-    tab: resursy
-- candidates:
-  - W-160
-  class: resolved
-  offset: 0
-  provenance: deterministic
-  selected:
-    forms:
-    - noun:inanim:f:v_naz
-    record: W-160
-    stressed: весна́
-  surface: sentence_token
-  token: весна
+  surface: skipped
+  token: '4'
   unit:
     activity: null
     block: res_V-474
     item: null
     tab: resursy
 - candidates: []
-  class: skipped:latin
-  offset: 7
+  class: skipped:digits
+  offset: 2
   provenance: deterministic
   selected: null
   surface: skipped
-  token: spring
-  unit:
-    activity: null
-    block: res_V-474
-    item: null
-    tab: resursy
-- candidates:
-  - W-158
-  class: resolved
-  offset: 0
-  provenance: deterministic
-  selected:
-    forms:
-    - noun:anim:m:v_naz
-    record: W-158
-    stressed: син
-  surface: sentence_token
-  token: син
-  unit:
-    activity: null
-    block: res_V-473
-    item: null
-    tab: resursy
-- candidates: []
-  class: skipped:latin
-  offset: 5
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: son
+  token: '5'
   unit:
     activity: null
     block: res_V-473

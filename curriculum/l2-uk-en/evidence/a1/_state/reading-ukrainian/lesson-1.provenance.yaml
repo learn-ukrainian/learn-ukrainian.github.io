@@ -2626,7 +2626,7 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: У у
+  text: № 1
 - activity: null
   block: res_V-451
   end: 3
@@ -2642,7 +2642,7 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Р р
+  text: № 2
 - activity: null
   block: res_V-452
   end: 3
@@ -2658,10 +2658,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: В в
+  text: № 3
 - activity: null
   block: res_V-471
-  end: 12
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -2674,10 +2674,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: рука́ (hand)
+  text: № 4
 - activity: null
   block: res_V-472
-  end: 14
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -2690,10 +2690,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: ка́ва (coffee)
+  text: № 5
 - activity: null
   block: res_V-491
-  end: 11
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -2706,10 +2706,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: ма́ма (mom)
+  text: № 6
 - activity: null
   block: res_V-492
-  end: 11
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -2722,7 +2722,7 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: та́то (dad)
+  text: № 7
 - activity: null
   block: res_V-493
   end: 14

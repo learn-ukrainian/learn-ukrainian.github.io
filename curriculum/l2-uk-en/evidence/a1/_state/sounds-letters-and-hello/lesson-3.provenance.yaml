@@ -3621,7 +3621,7 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Т т
+  text: № 1
 - activity: null
   block: res_V-137
   end: 3
@@ -3637,7 +3637,7 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: К к
+  text: № 2
 - activity: null
   block: res_V-138
   end: 3
@@ -3653,10 +3653,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Л л
+  text: № 3
 - activity: null
   block: res_V-139
-  end: 11
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -3669,10 +3669,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: ма́ма (mom)
+  text: № 4
 - activity: null
   block: res_V-140
-  end: 11
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -3685,10 +3685,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: та́то (dad)
+  text: № 5
 - activity: null
   block: res_V-141
-  end: 14
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -3701,4 +3701,4 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: молоко́ (milk)
+  text: № 6

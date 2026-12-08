@@ -3016,7 +3016,7 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Е е
+  text: № 1
 - activity: null
   block: res_V-454
   end: 3
@@ -3032,7 +3032,7 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Н н
+  text: № 2
 - activity: null
   block: res_V-455
   end: 3
@@ -3048,10 +3048,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: С с
+  text: № 3
 - activity: null
   block: res_V-474
-  end: 15
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -3064,10 +3064,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: весна́ (spring)
+  text: № 4
 - activity: null
   block: res_V-473
-  end: 9
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -3080,7 +3080,7 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: син (son)
+  text: № 5
 - activity: null
   block: res_V-475
   end: 16

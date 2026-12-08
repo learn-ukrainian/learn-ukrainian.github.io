@@ -621,21 +621,21 @@ units:
   role: record_print
   step: null
   tab: resursy
-  text: Good morning
+  text: № 1
 - activity: null
   block: res_V-117
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Hello
+  text: № 2
 - activity: null
   block: res_V-119
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Good evening
+  text: № 3
 - activity: null
   block: res_V-144
   item: null
@@ -656,32 +656,32 @@ units:
   role: record_print
   step: null
   tab: resursy
-  text: мама (mom)
+  text: № 6
 - activity: null
   block: res_V-140
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: тато (dad)
+  text: № 7
 - activity: null
   block: res_V-141
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: молоко (milk)
+  text: № 8
 - activity: null
   block: res_V-142
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: І і, кіт (cat)
+  text: № 9
 - activity: null
   block: res_V-143
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: И и, кит (whale)
+  text: № 10

@@ -6,7 +6,7 @@ observed_schema: 1
 records:
 - forms:
   - count_by_tab:
-      resursy: 1
+      resursy: 0
       slovnyk: 0
       urok: 2
       vpravy: 1
@@ -21,7 +21,7 @@ records:
       vpravy: 0
     tags: base
   - count_by_tab:
-      resursy: 1
+      resursy: 0
       slovnyk: 1
       urok: 2
       vpravy: 4
@@ -36,19 +36,19 @@ records:
       vpravy: 0
     tags: base
   - count_by_tab:
-      resursy: 1
+      resursy: 0
       slovnyk: 1
       urok: 2
       vpravy: 3
     tags: noun:inanim:n:v_kly
   - count_by_tab:
-      resursy: 1
+      resursy: 0
       slovnyk: 1
       urok: 2
       vpravy: 3
     tags: noun:inanim:n:v_naz
   - count_by_tab:
-      resursy: 1
+      resursy: 0
       slovnyk: 1
       urok: 2
       vpravy: 3

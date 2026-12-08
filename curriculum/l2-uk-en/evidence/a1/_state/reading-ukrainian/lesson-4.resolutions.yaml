@@ -1,6 +1,6 @@
 inputs:
   allowlist_sha256: 4f391d482a8b6ffcbd05ec37173dba967ea94dc2cefa8e16de32a804b5e5bd8e
-  expanded_sha256: 862465bed7cd99db70b4934c9f86be6eeaa76508dea03cb631f132f2a0adfbf2
+  expanded_sha256: 5d6a456374406e51199c6a7d359e88353100ff90c7236ff35f6fadbe4bc0c7b8
   trie_digest: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
   vesum: 53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680
   words_lock: f85adf393a23aaae58e4ed9ca9924b127d9ac00ed11e225baf33c1167d8f3b51
@@ -14580,132 +14580,60 @@ tokens:
     item: null
     tab: resursy
 - candidates: []
-  class: letter_or_syllable
-  offset: 0
+  class: skipped:digits
+  offset: 2
   provenance: deterministic
   selected: null
-  surface: letter_or_syllable
-  token: Г
+  surface: skipped
+  token: '1'
   unit:
     activity: null
     block: res_V-459
     item: null
     tab: resursy
 - candidates: []
-  class: letter_or_syllable
+  class: skipped:digits
   offset: 2
   provenance: deterministic
   selected: null
-  surface: letter_or_syllable
-  token: г
-  unit:
-    activity: null
-    block: res_V-459
-    item: null
-    tab: resursy
-- candidates: []
-  class: letter_or_syllable
-  offset: 0
-  provenance: deterministic
-  selected: null
-  surface: letter_or_syllable
-  token: Ґ
+  surface: skipped
+  token: '2'
   unit:
     activity: null
     block: res_V-460
     item: null
     tab: resursy
 - candidates: []
-  class: letter_or_syllable
+  class: skipped:digits
   offset: 2
   provenance: deterministic
   selected: null
-  surface: letter_or_syllable
-  token: ґ
-  unit:
-    activity: null
-    block: res_V-460
-    item: null
-    tab: resursy
-- candidates: []
-  class: letter_or_syllable
-  offset: 0
-  provenance: deterministic
-  selected: null
-  surface: letter_or_syllable
-  token: Х
+  surface: skipped
+  token: '3'
   unit:
     activity: null
     block: res_V-461
     item: null
     tab: resursy
 - candidates: []
-  class: letter_or_syllable
+  class: skipped:digits
   offset: 2
   provenance: deterministic
   selected: null
-  surface: letter_or_syllable
-  token: х
-  unit:
-    activity: null
-    block: res_V-461
-    item: null
-    tab: resursy
-- candidates:
-  - W-106
-  class: resolved
-  offset: 0
-  provenance: deterministic
-  selected:
-    forms:
-    - noun:inanim:m:v_naz
-    - noun:inanim:m:v_zna
-    record: W-106
-    stressed: гарбу́з
-  surface: sentence_token
-  token: гарбуз
+  surface: skipped
+  token: '4'
   unit:
     activity: null
     block: res_V-479
     item: null
     tab: resursy
 - candidates: []
-  class: skipped:latin
-  offset: 8
+  class: skipped:digits
+  offset: 2
   provenance: deterministic
   selected: null
   surface: skipped
-  token: pumpkin
-  unit:
-    activity: null
-    block: res_V-479
-    item: null
-    tab: resursy
-- candidates:
-  - W-110
-  class: resolved
-  offset: 0
-  provenance: deterministic
-  selected:
-    forms:
-    - noun:inanim:m:v_naz
-    - noun:inanim:m:v_zna
-    record: W-110
-    stressed: хліб
-  surface: sentence_token
-  token: хліб
-  unit:
-    activity: null
-    block: res_V-481
-    item: null
-    tab: resursy
-- candidates: []
-  class: skipped:latin
-  offset: 6
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: bread
+  token: '5'
   unit:
     activity: null
     block: res_V-481

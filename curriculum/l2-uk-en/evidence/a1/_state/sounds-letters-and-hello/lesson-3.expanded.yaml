@@ -1419,39 +1419,39 @@ units:
   role: record_print
   step: null
   tab: resursy
-  text: Т т
+  text: № 1
 - activity: null
   block: res_V-137
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: К к
+  text: № 2
 - activity: null
   block: res_V-138
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Л л
+  text: № 3
 - activity: null
   block: res_V-139
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: мама (mom)
+  text: № 4
 - activity: null
   block: res_V-140
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: тато (dad)
+  text: № 5
 - activity: null
   block: res_V-141
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: молоко (milk)
+  text: № 6

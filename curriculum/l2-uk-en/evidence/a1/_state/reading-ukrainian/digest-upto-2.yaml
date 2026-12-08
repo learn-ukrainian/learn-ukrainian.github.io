@@ -10,78 +10,6 @@ lessons:
   occurrences:
   - chosen_by: resolver
     forms:
-    - noun:inanim:f:v_naz
-    length: 4
-    locator:
-      activity: null
-      block: res_V-471
-      item: null
-      span: 0
-      step: null
-      tab: resursy
-    offset: 0
-    pos: noun
-    question_ref: null
-    record: W-084
-    role: drilled
-    span_ref: V-471
-    span_source: record
-  - chosen_by: resolver
-    forms:
-    - noun:inanim:f:v_naz
-    length: 4
-    locator:
-      activity: null
-      block: res_V-472
-      item: null
-      span: 0
-      step: null
-      tab: resursy
-    offset: 0
-    pos: noun
-    question_ref: null
-    record: W-151
-    role: drilled
-    span_ref: V-472
-    span_source: record
-  - chosen_by: resolver
-    forms:
-    - noun:anim:f:v_naz
-    length: 4
-    locator:
-      activity: null
-      block: res_V-491
-      item: null
-      span: 0
-      step: null
-      tab: resursy
-    offset: 0
-    pos: noun
-    question_ref: null
-    record: W-081
-    role: recycled
-    span_ref: V-491
-    span_source: record
-  - chosen_by: resolver
-    forms:
-    - noun:anim:m:v_naz
-    length: 4
-    locator:
-      activity: null
-      block: res_V-492
-      item: null
-      span: 0
-      step: null
-      tab: resursy
-    offset: 0
-    pos: noun
-    question_ref: null
-    record: W-101
-    role: recycled
-    span_ref: V-492
-    span_source: record
-  - chosen_by: resolver
-    forms:
     - noun:inanim:n:v_kly
     - noun:inanim:n:v_naz
     - noun:inanim:n:v_zna
@@ -304,8 +232,8 @@ level: a1
 slug: reading-ukrainian
 sources:
 - lesson: 1
-  mdx_sha256: b65a9f396a51835ecf485ca0674159d4e9217db13004d78678980cbb633004d6
-  observed_sha256: 866c86961f7525ce95a315c1b6429d0fb8065529370424b56a68c0b4b24d3434
-  provenance_sha256: 0854444cc04b4832b66063bce7132d79ecf41c54a17cadb8f8b7f7ff85b4e633
-  resolutions_sha256: a876709473b32f8c3c49a1412740e5d1e74e0f511c8aadf7cc232a5a2202acca
+  mdx_sha256: 317b215a32aa55faa0c908d838b5fa020601264f51fb52d3638730f77f45bf38
+  observed_sha256: 342f2cf4ba1ca6cb7cf7a30a6ccbe69c8de3885d961cecf28a1b2cad51df69a8
+  provenance_sha256: a38654126925a7d302a1bda28f6817736d275d87505be532109bcd63359d5199
+  resolutions_sha256: 7c00f8c4ddcb208bf3bc7810284e8cc237a3e9c85d0243ef667f780fd8a8d887
 up_to: 2

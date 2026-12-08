@@ -1,0 +1,109 @@
+review_schema: 1
+taxonomy: 1
+kind: lesson
+attempt:
+  review_id: a1-26-a1-1-p2-l1-contract2
+  attempt_id: a1-26-p2-21a2e0c510-l1
+  manifest_sha256: d7e6fe30daa2b042ae140bee5296905c3b2d016311c2ad1ecbd63a87ee1bc980
+  previous_attempt_id: null
+reviewer:
+  resolved_model: claude-opus-5-5
+  harness: claude-code
+  family: anthropic
+  prompt_sha256: "f0c8c2b91136e3ef6374938eacc824870e9ad933538721c53bfd23679850894e"
+checks:
+  job:
+  - F-1
+  - F-2
+  - F-3
+  language: clean
+  learner_fit: clean
+  activity: clean
+  evidence_use: clean
+  english: clean
+  fact: clean
+  about_lesson_no_activities: clean
+  activities_taught_only: clean
+  activities_practise_language: clean
+  ulp_style_benchmark: clean
+  no_filler_prose: clean
+  teacher_review_vs_ulp: clean
+findings:
+- id: F-1
+  status: active
+  locations:
+  - tab: urok
+    quote: Bring your lower lip close to your upper teeth as you echo it.
+  - tab: vpravy
+    activity: a2
+    item: 1
+    quote: This shape goes with the consonant made near your upper teeth with your
+      lower lip.
+  - tab: vpravy
+    activity: a2
+    item: 2
+    quote: Listen for the sound you make with your lower lip near your upper teeth.
+  - tab: vpravy
+    activity: a2
+    item: 4
+    quote: This small shape goes with the consonant you make with your lower lip near
+      your upper teeth.
+  dimension: job
+  severity: MAJOR
+  claim: 'The lesson teaches В as a lip-to-teeth consonant ("lower lip close to your
+    upper teeth") in the s1 articulation note, and repeats that description in the
+    a2 feedback and explanations. The search_text receipt rr-1331ab28785a0f4e148c
+    (chunk uni-ukrmova-sulm-attestation-vspu-2021_p0012, consonant classification
+    by place) lists в among the two-lip (губно-губні) consonants and only ф as lip-to-teeth
+    (губно-зубні). Learners would therefore rehearse a non-Ukrainian lip-to-teeth
+    [v] as the model. Fix: describe В as made with both lips coming close together
+    (rounded, no teeth contact), in the urok note and all a2 feedback lines.'
+  expected: 'губно-губні: б, п, в, м'
+  evidence:
+    receipt: rr-1331ab28785a0f4e148c
+  could_be_a_gate: 'no'
+- id: F-2
+  status: active
+  locations:
+  - tab: urok
+    quote: Let the tip of your tongue tap near the ridge behind your upper teeth
+  - tab: vpravy
+    activity: a2
+    item: 1
+    quote: This shape goes with the sound you make by tapping your tongue tip.
+  dimension: job
+  severity: MINOR
+  claim: 'Р is taught as a single tongue-tip "tap". The usual description of Ukrainian
+    р is a trilled (дрижачий) sound, and ULP itself presents it as rolled. Calling
+    it a tap may lead learners to settle for a one-flap realisation. Neither corpus
+    search found a passage that states the articulation, so this finding is unsupported
+    and goes to settle. Suggested fix: "let the tongue tip vibrate (roll) against
+    the ridge behind your upper teeth".'
+  unsupported_by_source:
+    searches:
+    - receipt: rr-b67aa11a36f065b53dc4
+      outcome: hits_but_no_support
+    - receipt: rr-af73d3159c47682f0198
+      outcome: hits_but_no_support
+  could_be_a_gate: 'no'
+- id: F-3
+  status: active
+  locations:
+  - tab: urok
+    quote: Play the model as you look at the four letters below. Then copy the label
+      and read your copy aloud.
+  dimension: job
+  severity: MINOR
+  claim: 'Plan step s2 asks for a worked hear–write–read item: listen to the mother-label
+    recording, write the familiar label, read it back, then compare it with the on-page
+    printed answer. The built lesson prints ма́ма before the attempt and tells the
+    learner to look at the letters and copy them, so the planned writing from audio
+    becomes copying. Suggested fix: have the learner write from the clip first and
+    put the printed ма́ма after it as the check. This is a plan-fidelity judgement
+    that the lexical tools do not adjudicate; the cited receipt only confirms the
+    label form.'
+  unsupported_by_source:
+    searches:
+    - receipt: rr-37183ea1b07337a4da93
+      outcome: hits_but_no_support
+  could_be_a_gate: 'no'

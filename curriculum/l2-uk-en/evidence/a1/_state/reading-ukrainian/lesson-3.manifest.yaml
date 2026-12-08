@@ -8,16 +8,16 @@ inputs:
     sha256: c80f21bc78952179fbcdc5dd92d14f06906f18cb0aa41d61782a077e1085aba3
   gate_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/lesson-3.gates.yaml
-    sha256: 6b58fe1419896ab5673061be6ba67466a51af3496dfa5c59789b35c78ba7db7d
+    sha256: 51e43ca43583d700c387bfe736ff5d78900112785cc7924cf2eef0f085f0f02b
   learner_state:
     path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/lesson-3.learner-state.yaml
     sha256: 3d8e93016f562c351f18d290960b158d4b991fd0a936b6c9a7ddec33693ac4bf
   lesson:
     path: site/src/content/docs/a1/reading-ukrainian/3.mdx
-    sha256: 317bf6f5b4a4d270e96b52c0d360e45b1199b20180b5828a32dc59421c10c743
+    sha256: 40264c07d984e399126aa615443c26f74540fa10c7d90870698330e9ea5ef4b2
   provenance:
     path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/lesson-3.provenance.yaml
-    sha256: ad9bd320c86d21e72badf3bd73ca627f9c1ada2d9a56c1fd38962d900018a27a
+    sha256: 2da2a6b7b4bfaea7da08c68580a64072c18c15ba57c8b45221081fa10048855f
   slice:
     path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/lesson-3.inputs.cf32db864370e802e72f9d90d882a482f63470cf7e54ba332e98b0aebca4ce73.yaml
     sha256: cf32db864370e802e72f9d90d882a482f63470cf7e54ba332e98b0aebca4ce73
@@ -38,7 +38,7 @@ level: a1
 manifest_schema: 2
 module_digest:
   path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/digest-upto-3.yaml
-  sha256: c4bdf7e1a0f9bdddcc57cd8393ddcd12d5125991e7e8610e23a6033a6324d4d6
+  sha256: 542b31f6b8ee0dbded074d7ebc9475271552529e40e55b89fc5bc1fa5fc3b616
 previous_attempt: null
 recap: false
 review_eligible: true
@@ -46,7 +46,7 @@ slug: reading-ukrainian
 upstream_lessons:
 - n: 1
   path: site/src/content/docs/a1/reading-ukrainian/1.mdx
-  sha256: b65a9f396a51835ecf485ca0674159d4e9217db13004d78678980cbb633004d6
+  sha256: 317b215a32aa55faa0c908d838b5fa020601264f51fb52d3638730f77f45bf38
 - n: 2
   path: site/src/content/docs/a1/reading-ukrainian/2.mdx
-  sha256: fe413ab5d9b1fa7a937a7fa0fb6b72cb5e13fe3ae41227a816e7711eb969ff81
+  sha256: e1c8dc5666dcd5fa5577dca61b12546299348911b30f79b7cf25715e4c9004e5

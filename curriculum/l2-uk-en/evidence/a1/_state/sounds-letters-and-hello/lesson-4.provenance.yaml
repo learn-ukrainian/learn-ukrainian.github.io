@@ -3071,7 +3071,7 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: И и
+  text: № 1
 - activity: null
   block: res_V-122
   end: 3
@@ -3087,7 +3087,7 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: І і
+  text: № 2
 - activity: null
   block: res_V-131
   end: 3
@@ -3103,10 +3103,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: П п
+  text: № 3
 - activity: null
   block: res_V-142
-  end: 14
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -3119,10 +3119,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: І і, кіт (cat)
+  text: № 4
 - activity: null
   block: res_V-143
-  end: 16
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -3135,4 +3135,4 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: И и, кит (whale)
+  text: № 5

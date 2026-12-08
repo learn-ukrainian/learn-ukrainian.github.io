@@ -1,6 +1,6 @@
 inputs:
   allowlist_sha256: 46f213874d0edf7fdbf0e0dd5982782412236f6f39af7d1e1b14b662fda81efb
-  expanded_sha256: 14d1984d8147ce5fc575fed4ead748892980678543f0a5d204d9c6d9b061d61e
+  expanded_sha256: d80b696ef0549fb1649628ec0f9e4fac896802713945c99c87eaeb0b71eba90f
   trie_digest: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
   vesum: 53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680
   words_lock: f85adf393a23aaae58e4ed9ca9924b127d9ac00ed11e225baf33c1167d8f3b51
@@ -19259,84 +19259,48 @@ tokens:
     item: null
     tab: resursy
 - candidates: []
-  class: skipped:latin
-  offset: 0
+  class: skipped:digits
+  offset: 2
   provenance: deterministic
   selected: null
   surface: skipped
-  token: Hi
+  token: '1'
   unit:
     activity: null
     block: res_V-105
     item: null
     tab: resursy
 - candidates: []
-  class: skipped:latin
-  offset: 0
+  class: skipped:digits
+  offset: 2
   provenance: deterministic
   selected: null
   surface: skipped
-  token: How
+  token: '2'
   unit:
     activity: null
     block: res_V-135
     item: null
     tab: resursy
 - candidates: []
-  class: skipped:latin
-  offset: 4
+  class: skipped:digits
+  offset: 2
   provenance: deterministic
   selected: null
   surface: skipped
-  token: are
-  unit:
-    activity: null
-    block: res_V-135
-    item: null
-    tab: resursy
-- candidates: []
-  class: skipped:latin
-  offset: 8
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: you
-  unit:
-    activity: null
-    block: res_V-135
-    item: null
-    tab: resursy
-- candidates: []
-  class: skipped:latin
-  offset: 0
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: Very
+  token: '3'
   unit:
     activity: null
     block: res_V-136
     item: null
     tab: resursy
 - candidates: []
-  class: skipped:latin
-  offset: 5
+  class: skipped:digits
+  offset: 2
   provenance: deterministic
   selected: null
   surface: skipped
-  token: well
-  unit:
-    activity: null
-    block: res_V-136
-    item: null
-    tab: resursy
-- candidates: []
-  class: skipped:latin
-  offset: 0
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: Goodbye
+  token: '4'
   unit:
     activity: null
     block: res_V-120

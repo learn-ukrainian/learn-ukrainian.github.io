@@ -1502,7 +1502,7 @@ spans:
   text: Avramenko, «Ukrainska mova», grade 8, 2025, p. 80
 - activity: null
   block: res_V-105
-  end: 2
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -1515,10 +1515,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Hi
+  text: № 1
 - activity: null
   block: res_V-135
-  end: 12
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -1531,10 +1531,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: How are you?
+  text: № 2
 - activity: null
   block: res_V-136
-  end: 9
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -1547,10 +1547,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Very well
+  text: № 3
 - activity: null
   block: res_V-120
-  end: 7
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -1563,10 +1563,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Goodbye
+  text: № 4
 - activity: null
   block: res_V-117
-  end: 5
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -1579,10 +1579,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Hello
+  text: № 5
 - activity: null
   block: res_V-144
-  end: 10
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -1595,10 +1595,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: My name is
+  text: № 6
 - activity: null
   block: res_V-145
-  end: 17
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -1611,10 +1611,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: What's your name?
+  text: № 7
 - activity: null
   block: res_V-139
-  end: 11
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -1627,10 +1627,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: ма́ма (mom)
+  text: № 8
 - activity: null
   block: res_V-140
-  end: 11
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -1643,10 +1643,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: та́то (dad)
+  text: № 9
 - activity: null
   block: res_V-141
-  end: 14
+  end: 4
   is_key: null
   item: null
   option_origin: null
@@ -1659,10 +1659,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: молоко́ (milk)
+  text: № 10
 - activity: null
   block: res_V-142
-  end: 14
+  end: 4
   is_key: null
   item: null
   option_origin: null
@@ -1675,10 +1675,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: І і, кіт (cat)
+  text: № 11
 - activity: null
   block: res_V-143
-  end: 16
+  end: 4
   is_key: null
   item: null
   option_origin: null
@@ -1691,4 +1691,4 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: И и, кит (whale)
+  text: № 12

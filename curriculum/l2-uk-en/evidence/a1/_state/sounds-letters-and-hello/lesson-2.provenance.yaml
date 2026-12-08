@@ -2915,7 +2915,7 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: А а
+  text: № 1
 - activity: null
   block: res_V-124
   end: 3
@@ -2931,7 +2931,7 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: М м
+  text: № 2
 - activity: null
   block: res_V-127
   end: 3
@@ -2947,10 +2947,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: О о
+  text: № 3
 - activity: null
   block: res_V-139
-  end: 11
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -2963,4 +2963,4 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: ма́ма (mom)
+  text: № 4

@@ -3396,7 +3396,7 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Г г
+  text: № 1
 - activity: null
   block: res_V-460
   end: 3
@@ -3412,7 +3412,7 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Ґ ґ
+  text: № 2
 - activity: null
   block: res_V-461
   end: 3
@@ -3428,10 +3428,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Х х
+  text: № 3
 - activity: null
   block: res_V-479
-  end: 17
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -3444,10 +3444,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: гарбу́з (pumpkin)
+  text: № 4
 - activity: null
   block: res_V-481
-  end: 12
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -3460,7 +3460,7 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: хліб (bread)
+  text: № 5
 - activity: null
   block: res_V-478
   end: 14

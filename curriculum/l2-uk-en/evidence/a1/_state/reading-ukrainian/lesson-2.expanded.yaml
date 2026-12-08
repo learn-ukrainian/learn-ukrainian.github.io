@@ -1201,35 +1201,35 @@ units:
   role: record_print
   step: null
   tab: resursy
-  text: Е е
+  text: № 1
 - activity: null
   block: res_V-454
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Н н
+  text: № 2
 - activity: null
   block: res_V-455
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: С с
+  text: № 3
 - activity: null
   block: res_V-474
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: весна (spring)
+  text: № 4
 - activity: null
   block: res_V-473
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: син (son)
+  text: № 5
 - activity: null
   block: res_V-475
   item: null
