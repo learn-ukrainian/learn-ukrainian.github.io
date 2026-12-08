@@ -393,12 +393,13 @@ def test_formula_record_as_listening_video_target_admitted_by_model_target_and_c
 
 
 def test_scored_listening_target_not_printed_outside_check_model(tmp_path, monkeypatch):
-    """Reject printed dictation answers while allowing visible role labels on guided rows."""
+    """Reject printed dictation answers and keep numbered Resources titles out of Vocabulary."""
     word = make_word_record(1, "мама")
     words = make_words_store(words=[word])
     clip = make_video_record(1, "/audio/a1/letter-a.mp3", "Audio publisher")
     clip.update(
-        models={"letters": ["А"], "words": [], "segment": None},
+        title="Mom",
+        models={"letters": ["А"], "words": ["W-1"], "segment": None},
         audio_source={"author": "Speaker", "url": "https://example.test/credits"},
     )
     (tmp_path / "site/public/audio/a1").mkdir(parents=True)
@@ -476,6 +477,10 @@ def test_scored_listening_target_not_printed_outside_check_model(tmp_path, monke
             ear_only_words=frozenset({"W-1"}),
             adapt_letters=frozenset({"а"}),
         )
+        assert {unit["tab"]: unit["text"] for unit in expanded["units"] if unit["block"] in {"audio_V-1", "res_V-1"}} == {
+            "slovnyk": "Mom",
+            "resursy": "№ 1",
+        }
         return assemble.check_9_stress_and_render(
             expanded,
             draft,
@@ -495,6 +500,11 @@ def test_scored_listening_target_not_printed_outside_check_model(tmp_path, monke
     assert clean.passed, clean.to_dict()
     assert "Asker. Play the clip and echo it." in clean.artifacts["mdx"]
     mdx = clean.artifacts["mdx"]
+    vocabulary = mdx.split('<TabItem label="Словник — Vocabulary">', 1)[1].split("</TabItem>", 1)[0]
+    resources = mdx.split('<TabItem label="Ресурси — Resources">', 1)[1].split("</TabItem>", 1)[0]
+    assert "**Mom**" in vocabulary
+    assert 'src={"/audio/a1/letter-a.mp3"} aria-label={"Mom"}' in vocabulary
+    assert '<a href={"/audio/a1/letter-a.mp3"}>№ 1</a>' in resources
     observe = next(line for line in mdx.splitlines() if line.startswith("<Observe ") and "practice=" in line)
     assert observe.count('"guided": true') == 1
 
