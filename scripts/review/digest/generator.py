@@ -2,6 +2,9 @@
 
 Aggregates recorded decisions across lessons 1...n-1 of a module.
 Infers nothing; copies and counts from observed, resolutions, provenance, plan v2, and MDX.
+The digest records no hash of the whole module plan: what it reads from the plan (each earlier
+lesson's taught grammar ids and dialogue) is copied into ``lessons``, so an edit to a later lesson's
+plan entry leaves every earlier digest, and so every lesson manifest that pins one, unchanged (#13803).
 Span attribution: receipt offsets are relative to the plain text of one resolver unit (= one
 provenance span); `align_receipt_tokens` reproduces the receipt token sequence from the spans
 of a provenance unit and converts each offset to the unit's rendered text before the token is
@@ -43,7 +46,7 @@ def resolve_repo_root(repo_root: Path | str | None = None) -> Path:
     return Path(root).resolve(strict=True)
 
 
-GENERATOR_VERSION: str = "3"
+GENERATOR_VERSION: str = "4"
 DIGEST_SCHEMA: int = 1
 
 ALLOWED_LEVELS: tuple[str, ...] = ("a1", "a2", "b1", "b2", "c1", "c2")
@@ -359,7 +362,6 @@ def build_digest(
     from scripts.curriculum.validate.loader import load_plan
 
     plan_doc = load_plan(plan_path)
-    plan_sha256 = compute_file_sha256(plan_path)
     validate_plan_schema(plan_doc, plan_path, repo_root=root)
 
     plan_lessons_by_n: dict[int, dict[str, Any]] = {l["n"]: l for l in plan_doc["lessons"]}
@@ -659,7 +661,6 @@ def build_digest(
         "level": level,
         "slug": slug,
         "up_to": up_to,
-        "plan_sha256": plan_sha256,
         "sources": sources,
         "lessons": lessons,
     }

@@ -43,11 +43,9 @@ from scripts.review.prompts.render import (
     LearnerStateMismatchError,
     ManifestReader,
     MissingAttemptIdsError,
-    PackLockMismatchError,
     PinIneligibleError,
     RenderError,
     UnauthorizedFileReadError,
-    WordsLockMismatchError,
     data_fence,
     dump_yaml,
 )
@@ -514,11 +512,11 @@ def test_lesson_review_prompt_rendered_from_real_fixture(tmp_path: Path, monkeyp
 
 
 def test_check_and_render_fail_on_input_hash_mismatch(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
-    manifest_path, _, _ = _setup_lesson_fixture(tmp_path, monkeypatch, lesson_n=2)
+    manifest_path, doc, _ = _setup_lesson_fixture(tmp_path, monkeypatch, lesson_n=2)
 
-    # Mutate plan file so hash on disk differs from manifest
-    plan_file = tmp_path / "curriculum/l2-uk-en/lesson-plans/a1/fixture-module.yaml"
-    plan_file.write_bytes(plan_file.read_bytes() + b"# unexpected mutation\n")
+    # Mutate the pinned plan slice so hash on disk differs from manifest
+    slice_file = tmp_path / doc["inputs"]["slice"]["path"]
+    slice_file.write_bytes(slice_file.read_bytes() + b"# unexpected mutation\n")
 
     # render_prompt must fail
     with pytest.raises(InputHashMismatchError):
@@ -971,16 +969,17 @@ def test_learner_state_content_that_does_not_match_its_identity_hash_is_refused(
         render_prompt(doc, repo_root=tmp_path)
 
 
-@pytest.mark.parametrize("data, error", [("pack", PackLockMismatchError), ("words", WordsLockMismatchError)])
-def test_a_pinned_file_that_disagrees_with_its_pinned_lock_is_refused(tmp_path, monkeypatch, data, error):
+@pytest.mark.parametrize("data", ["pack", "words"])
+def test_a_pinned_file_that_disagrees_with_its_pinned_lock_is_refused(tmp_path, monkeypatch, data):
     _, doc, _ = _setup_lesson_fixture(tmp_path, monkeypatch, lesson_n=2)
-    data_path = tmp_path / doc["inputs"][data]["path"]
+    slice_doc = yaml.safe_load((tmp_path / doc["inputs"]["slice"]["path"]).read_bytes())
+    data_path = tmp_path / slice_doc[data]["path"]
     data_path.write_bytes(data_path.read_bytes() + b"# edited after locking\n")
-    doc["inputs"][data]["sha256"] = hashlib.sha256(data_path.read_bytes()).hexdigest()  # the pin follows the file
-    with pytest.raises(error, match="disagrees with its lock"):
-        render_prompt(doc, repo_root=tmp_path)
-    res = check_prompt("dummy", doc, repo_root=tmp_path)
-    assert any("input_hash_mismatch" in err and "its lock" in err for err in res.errors)
+    # The slice cannot be read from a file that disagrees with its lock: no new manifest, and the pinned one is stale.
+    with pytest.raises(manifest.ManifestInputError, match="lock mismatch"):
+        manifest.project_lesson_slice(tmp_path, "a1", "fixture-module", 2, tmp_path / STATE / "lessons.lock.yaml")
+    changed = {item["input"]: item["current_sha256"] for item in manifest.changed_inputs(doc, tmp_path)}
+    assert changed[f"slice.{data}"] is None
 
 
 def test_plan_review_renders_the_full_prior_state_the_requirements_and_the_arc_source(tmp_path, monkeypatch):
@@ -1040,18 +1039,20 @@ def _seed_records(root: Path, monkeypatch: pytest.MonkeyPatch, lesson_n: int = 2
 def test_a_lesson_reviewer_receives_the_cited_records_the_writer_received_and_no_others(tmp_path, monkeypatch):
     manifest_path, doc = _seed_records(tmp_path, monkeypatch)
     rendered, _sha, files_read = render_prompt(manifest_path, repo_root=tmp_path)
-    plan = yaml.safe_load((tmp_path / doc["inputs"]["plan"]["path"]).read_bytes())
+    sources = yaml.safe_load((tmp_path / doc["inputs"]["slice"]["path"]).read_bytes())
+    plan = yaml.safe_load((tmp_path / sources["plan"]["path"]).read_bytes())
     entry = plan["lessons"][1]
-    pack = yaml.safe_load((tmp_path / doc["inputs"]["pack"]["path"]).read_bytes())
-    words = yaml.safe_load((tmp_path / doc["inputs"]["words"]["path"]).read_bytes())
+    pack = yaml.safe_load((tmp_path / sources["pack"]["path"]).read_bytes())
+    words = yaml.safe_load((tmp_path / sources["words"]["path"]).read_bytes())
     received = _load_cited_records(entry, pack, words)
     assert sorted(received) == ["T-1", "W-1"]
     for record_id, record in received.items():
         assert dump_yaml({record_id: record}) in rendered
     for uncited in ("uncited-quote", "uncited-lemma", "T-9", "W-7"):
         assert uncited not in rendered
-    # the pins stay whole files: both are read and verified against their hashes
-    assert {doc["inputs"]["pack"]["path"], doc["inputs"]["words"]["path"]} <= _pin_reads(files_read, tmp_path)
+    # the records come from the pinned slice, read and verified against its hash; the whole files are not read
+    reads = _pin_reads(files_read, tmp_path)
+    assert doc["inputs"]["slice"]["path"] in reads and not {sources["pack"]["path"], sources["words"]["path"]} & reads
     assert check_prompt(rendered, manifest_path, repo_root=tmp_path, files_read=files_read).passed
 
 
@@ -1256,16 +1257,16 @@ def test_every_legitimate_manifest_kind_from_the_real_engine_fixtures_is_eligibl
 def test_rule_a_a_pin_at_a_location_the_contract_does_not_list_is_refused(tmp_path, monkeypatch):
     # The schema refuses such a manifest first; with it out of the way the per-pin rule is what remains.
     _, doc, _ = _setup_lesson_fixture(tmp_path / "schema", monkeypatch, lesson_n=2)
-    doc["inputs"]["writer_notes"] = dict(doc["inputs"]["plan"])
+    doc["inputs"]["writer_notes"] = dict(doc["inputs"]["decisions"])
     assert {r.code for r in pin_refusals(doc, tmp_path / "schema")} == {eligibility.MANIFEST_SCHEMA_INVALID}
     monkeypatch.setattr(eligibility, "SCHEMAS", {})
     _, doc, _ = _setup_lesson_fixture(tmp_path, monkeypatch, lesson_n=2)
-    doc["inputs"]["writer_notes"] = dict(doc["inputs"]["plan"])  # a real, correctly hashed file at an unlisted location
+    doc["inputs"]["writer_notes"] = dict(doc["inputs"]["decisions"])  # a real, correctly hashed file at an unlisted location
     _assert_refused(tmp_path, monkeypatch, doc, eligibility.PIN_LOCATION_NOT_ALLOWED)
 
     monkeypatch.setattr(eligibility, "SCHEMAS", {})  # ``_assert_refused`` undoes patches when it ends
     _, doc, _ = _setup_lesson_fixture(tmp_path / "second", monkeypatch, lesson_n=2)
-    doc["diff"] = dict(doc["inputs"]["plan"])  # a diff on a manifest that is not a re-review
+    doc["diff"] = dict(doc["inputs"]["decisions"])  # a diff on a manifest that is not a re-review
     _assert_refused(tmp_path / "second", monkeypatch, doc, eligibility.PIN_LOCATION_NOT_ALLOWED)
 
 
@@ -1300,9 +1301,9 @@ def test_a_pin_whose_symlink_leads_elsewhere_is_refused(tmp_path, monkeypatch):
 @pytest.mark.parametrize(
     "location, rel",
     [
-        ("inputs.plan", "curriculum/l2-uk-en/lesson-plans/a1-v1/fixture-module.yaml"),
-        ("inputs.plan", "curriculum/l2-uk-en/a1/fixture-module/lesson-1.yaml"),
-        ("inputs.pack", "curriculum/l2-uk-en/evidence/a1-v1/fixture-module.yaml"),
+        ("inputs.slice", "curriculum/l2-uk-en/lesson-plans/a1-v1/fixture-module.yaml"),
+        ("inputs.slice", "curriculum/l2-uk-en/a1/fixture-module/lesson-1.yaml"),
+        ("inputs.slice", "curriculum/l2-uk-en/evidence/a1-v1/fixture-module.yaml"),
         ("inputs.decisions", "plans/a1/fixture-module.yaml"),
         ("inputs.decisions", "archive/a1/fixture-module.yaml"),
         ("inputs.lesson", "site/src/content/docs/a1-v1/fixture-module/2.mdx"),
@@ -1354,13 +1355,12 @@ def test_rule_b_a_superseded_lesson_snapshot_or_another_attempts_file_is_refused
 @pytest.mark.parametrize(
     "location, rel",
     [
-        ("inputs.plan", "curriculum/l2-uk-en/lesson-plans/a1/neighbour-unit.yaml"),
-        ("inputs.pack", "curriculum/l2-uk-en/evidence/a1/neighbour-unit.yaml"),
-        ("inputs.pack_lock", "curriculum/l2-uk-en/evidence/a1/neighbour-unit.yaml.lock"),
+        ("inputs.slice", f"curriculum/l2-uk-en/evidence/a1/_state/neighbour-unit/lesson-2.inputs.{HEX}.yaml"),
+        ("inputs.slice", "curriculum/l2-uk-en/lesson-plans/a1/neighbour-unit.yaml"),
         ("inputs.lesson", "site/src/content/docs/a1/neighbour-unit/2.mdx"),
         ("inputs.gate_report", "curriculum/l2-uk-en/evidence/a1/_state/neighbour-unit/lesson-2.gates.yaml"),
         ("module_digest", "curriculum/l2-uk-en/evidence/a1/_state/neighbour-unit/digest-upto-2.yaml"),
-        ("inputs.words", "curriculum/l2-uk-en/evidence/b1/_words.yaml"),
+        ("inputs.slice", f"curriculum/l2-uk-en/evidence/b1/_state/fixture-module/lesson-2.inputs.{HEX}.yaml"),
         ("inputs.decisions", "curriculum/l2-uk-en/lesson-plans/b1/_decisions.yaml"),
     ],
 )
@@ -1375,7 +1375,8 @@ def test_rule_b_another_modules_or_levels_files_are_refused(tmp_path, monkeypatc
     [
         ("inputs.lesson", f"{PAGES}/1.mdx"),  # another lesson of this module is not this lesson
         ("inputs.style_card", "docs/style-cards/a2.md"),
-        ("inputs.plan", "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml"),
+        ("inputs.slice", "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml"),
+        ("inputs.slice", f"{STATE}/lesson-1.inputs.{HEX}.yaml"),  # another lesson's slice, not this digest
         ("module_digest", f"{STATE}/notes.yaml"),
         ("inputs.gate_report", "docs/epics/fresh-build-requirements.md"),
     ],
@@ -1453,7 +1454,7 @@ def test_a_lesson_that_imports_data_fails_even_with_the_pin_removed(tmp_path, mo
         render_prompt(doc, repo_root=tmp_path)
 
 
-@pytest.mark.parametrize("missing", ["lessons_lock", "decisions", "provenance"])
+@pytest.mark.parametrize("missing", ["slice", "decisions", "provenance"])
 def test_a_required_input_the_lesson_manifest_omits_is_refused_by_the_schema(tmp_path, monkeypatch, missing):
     _, doc, _ = _setup_lesson_fixture(tmp_path, monkeypatch, lesson_n=2)
     assert missing in doc["inputs"] and _refusal_codes(doc, tmp_path) == []

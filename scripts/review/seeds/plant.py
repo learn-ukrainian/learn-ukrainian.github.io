@@ -209,7 +209,16 @@ def plant_seed(
         or manifest.changed_inputs(baseline, source)
     ):
         raise PlantError("the source lesson's attempt manifest is stale or ineligible")
-    pins = baseline["inputs"]
+    pins = dict(baseline["inputs"])
+    if baseline["manifest_schema"] == 2:
+        # A schema-2 baseline pins its slice of the shared files (#13803); the baseline is proven fresh above,
+        # so the files' current bytes are the ones its slice was read from.
+        sources = yaml.safe_load((source / pins["slice"]["path"]).read_bytes())
+        for name, path in (
+            ("plan", sources["plan"]["path"]), ("pack", sources["pack"]["path"]), ("pack_lock", sources["pack"]["lock"]),
+            ("words", sources["words"]["path"]), ("words_lock", sources["words"]["lock"]),
+        ):
+            pins[name] = {"path": path, "sha256": manifest.sha256(_exact_path(source, Path(path)))}
     if not _green(yaml.safe_load((source / pins["gate_report"]["path"]).read_bytes())):
         raise PlantError("the source lesson did not pass its deterministic gates")
     draft_rel = relative_state / f"lesson-{n}.draft.yaml"

@@ -214,13 +214,17 @@ def is_fresh_generated(mdx_path: Path, staged: bool = False) -> bool:
             return False
         if _page_bytes(mdx_path, staged) != snapshot:
             return False
-        # These are the record inputs required to reproduce a fresh lesson.
-        if not {"plan", "pack", "words", "provenance", "lessons_lock"} <= inputs.keys():
+        # These are the record inputs required to reproduce a fresh lesson. A schema-2 manifest pins the
+        # lesson's slice of the shared plan, pack, word store and lessons lock instead of the whole files (#13803).
+        required = {"slice", "provenance"} if doc.get("manifest_schema") == 2 else {
+            "plan", "pack", "words", "provenance", "lessons_lock"
+        }
+        if not required <= inputs.keys():
             return False
         from scripts.build.fresh.manifest import pinned_entries
 
         pins = pinned_entries(inputs)
-        if not {"plan", "pack", "words", "provenance", "lessons_lock", "lesson"} <= {name for name, _pin in pins}:
+        if not required | {"lesson"} <= {name for name, _pin in pins}:
             return False
         for _name, pin in pins:
             relative = Path(pin["path"])

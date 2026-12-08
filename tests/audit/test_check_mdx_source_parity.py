@@ -36,10 +36,10 @@ def fresh_page(tmp_path, monkeypatch):
     snapshot.parent.mkdir(parents=True)
     snapshot.write_bytes(page.read_bytes())
     inputs = {"lesson": {"path": page.relative_to(tmp_path).as_posix(), "sha256": digest}}
+    # A schema-2 manifest pins the lesson's slice of the shared plan, pack, word store and lessons lock.
     for key, relative in {
-        "plan": "lesson-plans/a1/demo.yaml", "pack": "evidence/a1/demo.yaml",
-        "words": "evidence/a1/_words.yaml", "provenance": "evidence/a1/_state/demo/lesson-1.provenance.yaml",
-        "lessons_lock": "evidence/a1/_state/demo/lessons.lock.yaml",
+        "slice": f"evidence/a1/_state/demo/lesson-1.inputs.{'d' * 64}.yaml",
+        "provenance": "evidence/a1/_state/demo/lesson-1.provenance.yaml",
     }.items():
         source = sources / relative
         source.parent.mkdir(parents=True, exist_ok=True)
@@ -47,8 +47,10 @@ def fresh_page(tmp_path, monkeypatch):
         inputs[key] = {"path": source.relative_to(tmp_path).as_posix(),
                        "sha256": hashlib.sha256(source.read_bytes()).hexdigest()}
     # Exercise nested file pins as well as ordinary source records.
-    inputs["activity_data"] = [inputs["pack"]]
-    raw = yaml.safe_dump({"kind": "lesson", "level": "a1", "slug": "demo", "lesson": 1, "inputs": inputs}).encode()
+    inputs["activity_data"] = [inputs["slice"]]
+    raw = yaml.safe_dump(
+        {"manifest_schema": 2, "kind": "lesson", "level": "a1", "slug": "demo", "lesson": 1, "inputs": inputs}
+    ).encode()
     (state / "lesson-1.manifest.yaml").write_bytes(raw)
     (state / "lesson-1.manifest.sha256").write_text(hashlib.sha256(raw).hexdigest() + "\n")
     monkeypatch.setattr(parity, "PROJECT_ROOT", tmp_path)
@@ -106,7 +108,7 @@ def test_fresh_page_rejects_malformed_required_source_pin(fresh_page):
     page, _, state = fresh_page
     manifest = state / "lesson-1.manifest.yaml"
     doc = yaml.safe_load(manifest.read_bytes())
-    doc["inputs"]["words"] = {}
+    doc["inputs"]["slice"] = {}
     raw = yaml.safe_dump(doc).encode()
     manifest.write_bytes(raw)
     (state / "lesson-1.manifest.sha256").write_text(hashlib.sha256(raw).hexdigest())
@@ -118,7 +120,7 @@ def test_fresh_page_refuses_source_pin_outside_repository(fresh_page, path):
     page, _, state = fresh_page
     manifest = state / "lesson-1.manifest.yaml"
     doc = yaml.safe_load(manifest.read_bytes())
-    doc["inputs"]["words"]["path"] = path
+    doc["inputs"]["slice"]["path"] = path
     raw = yaml.safe_dump(doc).encode()
     manifest.write_bytes(raw)
     (state / "lesson-1.manifest.sha256").write_text(hashlib.sha256(raw).hexdigest())
@@ -141,7 +143,9 @@ def test_fresh_precommit_checks_staged_page_and_sources(fresh_page, monkeypatch)
     staged[page.relative_to(root).as_posix()] = b"Hand edit staged\n"
     assert len(check_parity([page], {page}, cached=True)) == 1
     staged[page.relative_to(root).as_posix()] = next(v for k, v in staged.items() if k.endswith(".mdx") and "manifests" in k)
-    staged[(sources / "evidence/a1/_words.yaml").relative_to(root).as_posix()] = b"Changed staged source\n"
+    staged[(sources / f"evidence/a1/_state/demo/lesson-1.inputs.{'d' * 64}.yaml").relative_to(root).as_posix()] = (
+        b"Changed staged source\n"
+    )
     assert len(check_parity([page], {page}, cached=True)) == 1
 
 

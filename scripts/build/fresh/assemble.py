@@ -167,7 +167,6 @@ replaced `{{gloss:W-n}}`, the Slovnyk lemma and the Resursy title). Rationale:
 from __future__ import annotations
 
 import copy
-import hashlib
 import html
 import json
 import re
@@ -3034,7 +3033,6 @@ def check_9_stress_and_render(
             evidence_dir=evidence_dir,
             plans_dir=plans_dir,
         )
-        lessons_lock_sha256 = hashlib.sha256(lock.yaml_bytes(lock_doc)).hexdigest()
         lesson_entry_sha256 = None
         for l_item in lock_doc.get("lessons", []):
             if l_item.get("n") == lesson_n:
@@ -3120,8 +3118,8 @@ def check_9_stress_and_render(
         "title": str(lesson_entry.get("title", "")),
         # Rationale is authoring guidance, not a learner description.
         "subtitle": "",
+        # Only this lesson's lock entry: a whole-lock hash would change every page when any lesson's entry did (#13803).
         "evidence": {
-            "lessons_lock_sha256": lessons_lock_sha256,
             "lesson_entry_sha256": lesson_entry_sha256,
         },
         "immersion": immersion_band_key,
