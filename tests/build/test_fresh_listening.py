@@ -362,9 +362,7 @@ def test_formula_record_as_listening_video_target_admitted_by_model_target_and_c
 
 
 def test_scored_listening_target_not_printed_outside_check_model(tmp_path, monkeypatch):
-    """Defect class: a learner can answer a listening item without listening, because the page prints a
-    scored dictation answer on its tab outside the hidden practice Check (the first L2.1 build printed it
-    under the player: "Cover the printed answer below")."""
+    """Reject printed dictation answers while allowing visible role labels on guided rows."""
     word = make_word_record(1, "мама")
     words = make_words_store(words=[word])
     clip = make_video_record(1, "/audio/a1/letter-a.mp3", "Audio publisher")
@@ -392,8 +390,12 @@ def test_scored_listening_target_not_printed_outside_check_model(tmp_path, monke
                 "id": "a1",
                 "type": "observe",
                 "placement": "inline",
-                "focus": "Write each sound",
-                "practice": [{"host": {"kind": "video", "ref": "V-1"}}, {}],
+                "focus": "Write the first two responses, then echo the clip as the Asker.",
+                "practice": [
+                    {"host": {"kind": "video", "ref": "V-1"}},
+                    {},
+                    {"host": {"kind": "video", "ref": "V-1"}, "guided": True},
+                ],
             }
         ],
     )
@@ -416,6 +418,7 @@ def test_scored_listening_target_not_printed_outside_check_model(tmp_path, monke
                     "blocks": [
                         {"kind": "video", "ref": "V-1", "target_record": "W-1"},
                         {"kind": "activity", "ref": "a1"},
+                        {"kind": "prose", "text": "Asker. Play the clip and echo it.", "explains": ["W-1"]},
                         *after_activity,
                     ],
                 }
@@ -424,9 +427,9 @@ def test_scored_listening_target_not_printed_outside_check_model(tmp_path, monke
         draft["activities"] = [
             {
                 "id": "a1",
-                "instruction": "Play the clip, then write the letter.",
-                "examples": ["А а", "А"],
-                "prompt": "Did your letters match?",
+                "instruction": "Write the letters in rows 1 and 2. Play the clip and echo it in row 3.",
+                "examples": ["А а", "А", "Asker"],
+                "prompt": "Compare your letter and take the other role.",
             }
         ]
         draft["inputs"]["adapt_sha256"] = "a" * 64
@@ -459,6 +462,7 @@ def test_scored_listening_target_not_printed_outside_check_model(tmp_path, monke
 
     clean = render([])
     assert clean.passed, clean.to_dict()
+    assert "Asker. Play the clip and echo it." in clean.artifacts["mdx"]
 
     leaked = render([{"kind": "prose", "text": "Cover the printed answer below: А а.", "explains": ["W-1"]}])
     assert not leaked.passed

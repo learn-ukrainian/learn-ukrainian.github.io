@@ -396,11 +396,11 @@ def printed_listening_target(
 ) -> ListeningTargetLeak | None:
     """Return the first scored listening or dictation answer the rendered page prints in view.
 
-    The plan scores two things by ear. A practice row hosted by a clip is a dictation: its model
-    is the answer, hidden until the learner presses Check, and nothing else on the same tab may
-    print it. A listening quiz item prints its key among its options, so only its own question
-    and player label are checked. ``activity_jsx`` maps each activity id to its component JSX as
-    it stands in ``mdx``.
+    A clip-backed practice row is a dictation by default. Its model is the answer, hidden until
+    Check, and nothing else on the same tab may print it. The plan may explicitly mark a row as
+    guided practice, so it has no answer to protect. A listening quiz item prints its key among
+    its options, so only its own question and player label are checked. ``activity_jsx`` maps
+    each activity id to its component JSX as it stands in ``mdx``.
     """
     # Imported here: the page reader pulls in the MDX generator, which imports this module's users.
     from scripts.build.fresh.learner_record_ids import component_props_from_jsx, page_fields
@@ -428,7 +428,7 @@ def printed_listening_target(
         rows = [
             index
             for index, row in enumerate(activity.get("practice") or [])
-            if isinstance(row, dict) and (row.get("host") or {}).get("kind") == "video"
+            if isinstance(row, dict) and row.get("guided") is not True and (row.get("host") or {}).get("kind") == "video"
         ]
         items = [
             index

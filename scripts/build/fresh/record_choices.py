@@ -230,9 +230,8 @@ class ChoiceRecords:
     def practice_plan(self, activity: dict) -> list[dict] | None:
         """Resolve a planned observe activity's optional `practice` list; None when not declared.
 
-        Plan shape: ``practice: [{host?: {kind: video, ref: V-…}}, …]``, one entry per draft
-        example in the same order. Each example becomes a model the learner reveals only after
-        trying; an entry with a host also plays that clip in place.
+        Each entry matches one draft example in the same order. An entry with a host plays the
+        cited clip in place. The optional guided flag is plan metadata for the listening gate.
         """
         if "practice" not in activity:
             return None
@@ -243,7 +242,11 @@ class ChoiceRecords:
             raise ChoiceError("practice_entry_invalid")
         resolved = []
         for entry in entries:
-            if not isinstance(entry, dict) or entry.keys() - {"host"}:
+            if (
+                not isinstance(entry, dict)
+                or entry.keys() - {"host", "guided"}
+                or not isinstance(entry.get("guided", False), bool)
+            ):
                 raise ChoiceError("practice_entry_invalid")
             resolved.append({"clip": self.practice_clip(entry["host"])} if "host" in entry else {})
         return resolved
