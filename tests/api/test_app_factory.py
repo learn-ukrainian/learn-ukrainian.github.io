@@ -84,7 +84,10 @@ def test_factory_lifespan_is_wired_and_runs(monkeypatch: pytest.MonkeyPatch, tmp
     monkeypatch.setattr(api_main, "schedule_state_scan_warmup", Mock())
     monkeypatch.setattr(api_main, "refresh_projection_cache_periodically", _idle_periodic)
     monkeypatch.setattr(api_main, "refresh_panel_metrics_periodically", _idle_periodic)
+    monkeypatch.setattr(api_main, "refresh_pull_requests_periodically", _idle_periodic)
+    monkeypatch.setattr(api_main, "refresh_repo_leftovers_periodically", _idle_periodic)
     monkeypatch.setattr(api_main, "refresh_orient_periodically", _idle_periodic)
+    monkeypatch.setattr(api_main, "refresh_steering_caches_periodically", _idle_periodic)
     monkeypatch.setattr(api_main, "start_periodic_refresh", start_periodic_refresh)
     monkeypatch.setattr(api_main, "stop_periodic_refresh", stop_periodic_refresh)
 
