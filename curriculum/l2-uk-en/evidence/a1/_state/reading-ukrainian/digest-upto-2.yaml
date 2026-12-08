@@ -1,0 +1,220 @@
+digest_schema: 1
+generator_version: '3'
+lessons:
+- dialogue: null
+  grammar:
+    encountered_unexplained: []
+    taught: []
+  lesson: 1
+  names: []
+  occurrences:
+  - chosen_by: resolver
+    forms:
+    - noun:inanim:f:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: core_W-084
+      item: null
+      span: 0
+      step: null
+      tab: slovnyk
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-084
+    role: drilled
+    span_ref: W-084
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - noun:inanim:f:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: core_W-151
+      item: null
+      span: 0
+      step: null
+      tab: slovnyk
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-151
+    role: drilled
+    span_ref: W-151
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: 5
+      item: null
+      span: 1
+      step: s2
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-081
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: 8
+      item: null
+      span: 0
+      step: s2
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-101
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:inanim:n:v_kly
+    - noun:inanim:n:v_naz
+    - noun:inanim:n:v_zna
+    length: 6
+    locator:
+      activity: null
+      block: 10
+      item: null
+      span: 0
+      step: s2
+      tab: urok
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-323
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:inanim:f:v_naz
+    length: 4
+    locator:
+      activity: a4
+      block: opt_3
+      item: null
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-084
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:inanim:f:v_naz
+    length: 4
+    locator:
+      activity: a4
+      block: opt_4
+      item: null
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-151
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:inanim:f:v_naz
+    length: 4
+    locator:
+      activity: a5
+      block: opt_3
+      item: null
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-084
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:inanim:f:v_naz
+    length: 4
+    locator:
+      activity: a5
+      block: opt_4
+      item: null
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-151
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:inanim:f:v_naz
+    length: 4
+    locator:
+      activity: a0
+      block: opt_0
+      item: null
+      span: 0
+      step: s2
+      tab: vpravy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-084
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:inanim:f:v_naz
+    length: 4
+    locator:
+      activity: a0
+      block: opt_1
+      item: null
+      span: 0
+      step: s2
+      tab: vpravy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-151
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+level: a1
+plan_sha256: 537f961adfc8c63ca0e883e5c69db3a29a8a40690e29f1bee199d6be223cb7b6
+slug: reading-ukrainian
+sources:
+- lesson: 1
+  mdx_sha256: 2f1a1942a88888e49b7329ef778e16b7b50c9777db25d0a7b9eddbfbb56fe467
+  observed_sha256: a51739d1dc37fe45fe9897ad27867e1e328c0cf85b802156c49d2af1ff7baf89
+  provenance_sha256: ebd954944c92cf8347a59e5c2cba198ef8ed71051e9b9fd214cecebcf81bdc6b
+  resolutions_sha256: 89b1bf75146e14790650bb3f94b91d2094fe9551351f5b56afd68d2b7cc0716e
+up_to: 2
