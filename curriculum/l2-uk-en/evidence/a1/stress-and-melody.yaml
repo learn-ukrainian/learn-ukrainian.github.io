@@ -1,0 +1,241 @@
+built_with:
+  mcp_commit: fec7327de21243d538790ee539a1ce2a2730b472
+  overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
+  russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
+  sources_db: baf87263e9374da90fadf21d2365b3c8aa1a0d5b61748e86fcf149c18439a0d6
+  sources_db_scheme: rows-v2
+  standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
+  trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
+  ulif_forms: pending
+  vesum: 53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680
+evidence_schema: 1
+module: a1/stress-and-melody
+standard:
+- file_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
+  id: S-101
+  lines: 586-586
+  text: '     4.1.5. Наголос.'
+- file_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
+  id: S-102
+  lines: 596-596
+  text: '     4.1.8. Інтонація (розповідна, питальна, оклична).'
+texts:
+- id: T-103
+  quote: 'Вимову одного зі складів з більшою силою голосу нази-
+
+    вають наголосом.
+
+    Склад, на який падає наголос, називають наголошеним,'
+  sha256: 6747dccfc9b5491671fd95949035b75c6675b88332815090890d5cdf217668af
+  source:
+    author: zabolotnyi
+    chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0069
+    file: 5-klas-ukrmova-zabolotnyi-2023
+    grade: '5'
+    kind: textbook
+    page: 93
+    row_sha256: 5557d7503bbea31ceeed9be516362f9a35ea1792ffd2201fa70149dbc598665e
+    section_id: 38999
+  supports: Stress is audible prominence; first model it by ear, and display stress marking only after the target word is
+    decodable.
+- id: T-104
+  quote: '403. А. Прочитайте речення вголос з відповідною
+
+    інтонацією. Від чого вона залежить?
+
+    1. Діти читають сучасні художні твори.
+
+    2. Діти читають сучасні художні твори?
+
+    3. Діти, читайте сучасні художні твори.
+
+    Б. У якому реченні розповідають про читання, у якому – закликають
+
+    читати, а в якому – запитують про читання?
+
+    В. Зробіть висновок про те, чим розповідні речення відрізняються від
+
+    питальних.'
+  sha256: 89ebfb29362aa8f49545eb3993ccf11e9a88ab0aa64a38971b7239c7afdfa279
+  source:
+    author: zabolotnyi
+    chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0134
+    file: 5-klas-ukrmova-zabolotnyi-2023
+    grade: '5'
+    kind: textbook
+    page: 166
+    row_sha256: c08f53195545178c64911796118d0c86a492441611e24284bbab4ddee4958d45
+    section_id: 39064
+  supports: The same spoken material can convey a statement or question through its contour; no sentence analysis is taught.
+- id: T-105
+  quote: 'Окличні речення виражають сильні емоції – радість,
+
+    здивування, захоплення, біль, сум, відчай, страх, обурення
+
+    тощо. НАПРИКЛАД: 1. Яка розкішна цьогоріч зима! Стільки
+
+    снігу намело!.. (Дара Корній). 2. Вода?! Вода!
+
+    –
+
+    закричав
+
+    Остап.
+
+    –
+
+    Дарино, вода! (Т. Поставна).
+
+    В усному мовленні окличні речення вимовляємо з оклич-
+
+    ною інтонацією, тон підвищуємо на початку й у кінці речення.
+
+    На письмі в кінці окличного речення ставимо знак оклику.'
+  sha256: 6d103fcc6edb1a7282d84dd4a86804b581fd39ab513a140147e124486254ba78
+  source:
+    author: zabolotnyi
+    chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0136
+    file: 5-klas-ukrmova-zabolotnyi-2023
+    grade: '5'
+    kind: textbook
+    page: 168
+    row_sha256: a0025c7561cc84d35d2556e8558e0b22ceb4516f256a42bf91ae00405371582b
+    section_id: 39066
+  supports: An exclamation conveys emotion with a distinct speech contour; the plan uses a familiar response rather than the
+    source's literary sentences.
+- id: T-111
+  quote: 'В усному мовленні в кінці розповідного речення тон понижуємо.
+
+    У питальному – у кінці речення тон підвищуємо, а також інтонаційно
+
+    виокремлюємо слово, у якому міститься суть запитання. В окличних
+
+    реченнях позитивні емоції виражаємо рівною висхідною інтонацією,
+
+    а негативні – висхідно-низхідною інтонацією.'
+  sha256: 1322920050e87cf4184f301a79337520c97c513188e827435994c98ba5317dd6
+  source:
+    author: zabolotnyi
+    chunk_id: 8-klas-ukrmova-zabolotnyi-2025_s0047
+    file: 8-klas-ukrmova-zabolotnyi-2025
+    grade: '8'
+    kind: textbook
+    page: 51
+    row_sha256: bfb641c2c416fc52aee37885580413b82f68755a03c9f35e6969b0c1bd489a94
+    section_id: 51411
+  supports: Use the descriptions of whole-sentence intonation in statements, questions and exclamations for the unscored English-language
+    preview in lesson 4, step s1.
+- id: T-114
+  quote: Замок замкнула я на замок.
+  sha256: a9aed4fe94935db6f26a31f57c64d2952ff7085cc014f2acc79e71ef70ba2b5f
+  source:
+    author: ponomarova
+    chunk_id: 4-klas-ukrayinska-mova-ponomarova-2021-1_s0012
+    file: 4-klas-ukrayinska-mova-ponomarova-2021-1
+    grade: '4'
+    kind: textbook
+    page: 14
+    row_sha256: 61ab24ba538fbed3bee537072c798b1535d943db7a58fd3eacaae3df396fd3df
+    section_id: 38624
+  supports: Ground the worked stress and meaning comparison. Use the two words as brief illustrated labels and keep the original
+    sentence as a teaching reference.
+unsupported:
+- claim: 'L4.1 exact recording dependency: matched castle and lock recordings.'
+  id: U-401
+  resolved_by: Owner-approved optional unscored fallback. Keep the meaning and stress contrast in an illustrated print example.
+    Related publisher resource V-401; no exact recording claimed for this item.
+  searches:
+  - query: matched castle and lock recordings
+    tool: Commissioned recording census and UCU Elementary publisher catalog
+  status: resolved
+- claim: 'L4.2 exact recording dependency: the same coffee wording as a statement and question.'
+  id: U-402
+  resolved_by: Owner-approved optional unscored fallback. Keep a printed, punctuated pair and a guided self-rehearsal. Related
+    publisher resource V-402; no exact recording claimed for this item.
+  searches:
+  - query: the same coffee wording as a statement and question
+    tool: Commissioned recording census and UCU Elementary publisher catalog
+  status: resolved
+- claim: 'L4.3 exact recording dependency: the exact short exchange showing three contours.'
+  id: U-403
+  resolved_by: Owner-approved optional unscored fallback. Keep the model as a punctuated dialogue and rehearse it from cards.
+    Related publisher resource V-402; no exact recording claimed for this item.
+  searches:
+  - query: the exact short exchange showing three contours
+    tool: Commissioned recording census and UCU Elementary publisher catalog
+  status: resolved
+videos:
+- audio_source:
+    author: Ukrainian Lessons team
+    url: https://www.ukrainianlessons.com/vocabulary-family/
+  channel: Ukrainian Lessons (padded with silence)
+  checked: null
+  id: V-139
+  models:
+    letters: []
+    segment: 0–1.497688
+    words:
+    - W-081
+  url: /audio/a1/sounds-letters-and-hello/mom.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/4_mama.mp3. Full-file
+    SHA-256 a2d6e86bd0de7ca39421ddc680d4703705045a0a6f373875335bfbe0b056f22e. Publisher page credit: Ukrainian Lessons team.'
+- audio_source:
+    author: Ukrainian Lessons team
+    url: https://www.ukrainianlessons.com/vocabulary-family/
+  channel: Ukrainian Lessons (padded with silence)
+  checked: null
+  id: V-140
+  models:
+    letters: []
+    segment: 0–1.428031
+    words:
+    - W-101
+  url: /audio/a1/sounds-letters-and-hello/dad.mp3
+  use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/5_tato.mp3. Full-file
+    SHA-256 178971732ecd6454cfc784e4fa2f82dcaa027bc6245593a0435538f605b0ecec. Publisher page credit: Ukrainian Lessons team.'
+- audio_source:
+    author: Ukrainian Lessons team
+    url: https://www.ukrainianlessons.com/vocabulary-drinks/
+  channel: Ukrainian Lessons (padded with silence)
+  checked: null
+  id: V-472
+  models:
+    letters: []
+    segment: 0–1.137781
+    words:
+    - W-151
+  url: /audio/a1/reading-ukrainian/word-coffee.mp3
+  use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/07/3_kava.mp3. Full-file
+    SHA-256 9d776fc136cb2f7786ade9f65e9ba314d5dfe6f7f598fdd562ac83f10e939628. Publisher page credit Ukrainian Lessons team.
+- audio_source:
+    author: Ukrainian Lessons team
+    url: https://www.ukrainianlessons.com/vocabulary-family/
+  channel: Ukrainian Lessons (padded with silence)
+  checked: null
+  id: V-475
+  models:
+    letters: []
+    segment: 0–1.590563
+    words:
+    - W-206
+  url: /audio/a1/reading-ukrainian/word-sister.mp3
+  use: Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/09/6_sestra.mp3. Full-file
+    SHA-256 d3959699d230ee1d96e577b780b078fff5f039dd834475c419c8dbae90691d89. Publisher page credit Ukrainian Lessons team.
+- audio_source:
+    author: Anna Ohoiko, Ukrainian Lessons
+    url: https://www.ukrainianlessons.com/episode5/
+  channel: Anna Ohoiko, Ukrainian Lessons
+  checked: null
+  id: V-401
+  title: Word stress (episode 5)
+  url: https://www.ukrainianlessons.com/episode5/
+  use: Optional further listening for word stress. This episode is not the worked castle and lock contrast.
+- audio_source:
+    author: Anna Ohoiko, Ukrainian Lessons
+    url: https://www.ukrainianlessons.com/episode35/
+  channel: Anna Ohoiko, Ukrainian Lessons
+  checked: null
+  id: V-402
+  title: Question intonation (episode 35)
+  url: https://www.ukrainianlessons.com/episode35/
+  use: Optional publisher lesson on question intonation. Its sample sentences differ from the coffee pair and the short exchange.

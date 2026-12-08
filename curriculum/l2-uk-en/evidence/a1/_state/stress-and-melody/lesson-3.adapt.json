@@ -1,0 +1,127 @@
+{
+  "selection_schema": 1,
+  "lesson": {
+    "position": 4,
+    "slug": "stress-and-melody",
+    "n": 3
+  },
+  "prior": {
+    "letters": [
+      "А",
+      "М",
+      "О",
+      "Т",
+      "К",
+      "Л",
+      "И",
+      "І",
+      "П",
+      "У",
+      "Р",
+      "В",
+      "Е",
+      "Н",
+      "С",
+      "Д",
+      "Б",
+      "З",
+      "Г",
+      "Ґ",
+      "Х",
+      "Ф",
+      "Ц",
+      "Ж",
+      "Ч",
+      "Ш",
+      "Щ",
+      "Й",
+      "Я",
+      "Ю",
+      "Є",
+      "Ї",
+      "Ь"
+    ],
+    "grammar": []
+  },
+  "files": {
+    "curriculum/l2-uk-en/a1-v1/stress-and-melody/module.md": "0b6d381b2b76693f217aa5951b30d7c52601b05faa182500197248c005cd759a",
+    "curriculum/l2-uk-en/a1-v1/stress-and-melody/activities.yaml": "5d46ba4d6ad1dea74acc99fdfcf00dd510bd6c83d2933f65a047e15a8e66bb28"
+  },
+  "blocks": [
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/stress-and-melody/module.md",
+      "target": {
+        "step": "s1"
+      },
+      "lines": [
+        104,
+        119
+      ],
+      "id": "P4-L3-B1"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/stress-and-melody/module.md",
+      "target": {
+        "step": "s1"
+      },
+      "lines": [
+        176,
+        196
+      ],
+      "id": "P4-L3-B2"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/stress-and-melody/module.md",
+      "target": {
+        "activity": "a3"
+      },
+      "lines": [
+        253,
+        267
+      ],
+      "id": "P4-L3-B3"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/stress-and-melody/activities.yaml",
+      "target": {
+        "activity": "a1"
+      },
+      "item": {
+        "activity": "act-4",
+        "field": "items",
+        "n": 2
+      },
+      "id": "P4-L3-B4"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/stress-and-melody/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-4",
+        "field": "items",
+        "n": 3
+      },
+      "id": "P4-L3-B5"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/stress-and-melody/activities.yaml",
+      "target": {
+        "activity": "a4"
+      },
+      "item": {
+        "activity": "act-4",
+        "field": "items",
+        "n": 4
+      },
+      "id": "P4-L3-B6"
+    }
+  ],
+  "fixes": {
+    "P4-D1": "Lead with the short printed dialogue. Include a question-word question and a brief exclamation. Place further listening in one optional row with its publisher credit.",
+    "P4-D2": "Present the echo as handing back the previous question. Use punctuation and arrows with the written dialogue, and rehearse the exact lines from the printed turns.",
+    "D6": "Use three guided speech acts, one four-turn ordering set, two guided replies, and one optional pointer. End with the planned speaking or writing task.",
+    "audio-dependence": "A listening answer must require sound. Use neutral stems, keep the same plausible options across comparable items, vary playback order away from the order of the teaching models, and avoid identifiable speaker, source or duration differences. Keep audio on the activity's tab; a learner must be able to play before an answer appears. Use a neutral number for a dictation clip and reveal its printed model only for comparison after writing. Mark model-led copy and speak work as guided. Use a uniform sufficient number range for beat choices. Match the credits and clip lengths of different contour or stress answers in each pool. Use the same words for a statement and question when testing their contour."
+  }
+}

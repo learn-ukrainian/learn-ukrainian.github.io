@@ -1,0 +1,186 @@
+{
+  "selection_schema": 1,
+  "lesson": {
+    "position": 6,
+    "slug": "my-family",
+    "n": 2
+  },
+  "prior": {
+    "letters": [
+      "А",
+      "Б",
+      "В",
+      "Г",
+      "Ґ",
+      "Д",
+      "Е",
+      "Є",
+      "Ж",
+      "З",
+      "И",
+      "І",
+      "Ї",
+      "Й",
+      "К",
+      "Л",
+      "М",
+      "Н",
+      "О",
+      "П",
+      "Р",
+      "С",
+      "Т",
+      "У",
+      "Ф",
+      "Х",
+      "Ц",
+      "Ч",
+      "Ш",
+      "Щ",
+      "Ь",
+      "Ю",
+      "Я"
+    ],
+    "grammar": []
+  },
+  "files": {
+    "curriculum/l2-uk-en/a1-v1/my-family/module.md": "6698d84d640d4d7784110d9f995d3c2d7d6f392665c4ce8b7925d780fd9faf33",
+    "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml": "c3795b9cd1db6c601fd72fd164bd4363bd350baf498a7c263364cf1ac9b14050"
+  },
+  "blocks": [
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/my-family/module.md",
+      "target": {
+        "step": "s1"
+      },
+      "lines": [
+        167,
+        202
+      ],
+      "id": "P6-L2-B1"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-4",
+        "field": "items",
+        "n": 1
+      },
+      "id": "P6-L2-B2"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-4",
+        "field": "items",
+        "n": 2
+      },
+      "id": "P6-L2-B3"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-4",
+        "field": "items",
+        "n": 3
+      },
+      "id": "P6-L2-B4"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-4",
+        "field": "items",
+        "n": 4
+      },
+      "id": "P6-L2-B5"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-4",
+        "field": "items",
+        "n": 5
+      },
+      "id": "P6-L2-B6"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-4",
+        "field": "items",
+        "n": 6
+      },
+      "id": "P6-L2-B7"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-4",
+        "field": "items",
+        "n": 7
+      },
+      "id": "P6-L2-B8"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-4",
+        "field": "items",
+        "n": 8
+      },
+      "id": "P6-L2-B9"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml",
+      "target": {
+        "activity": "a3"
+      },
+      "lines": [
+        345,
+        351
+      ],
+      "id": "P6-L2-B10"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml",
+      "target": {
+        "activity": "a3"
+      },
+      "lines": [
+        373,
+        379
+      ],
+      "id": "P6-L2-B11"
+    }
+  ],
+  "fixes": {
+    "P6-D1": "Focus the worked speaker swap on how the noun controls the possessive. Keep neuter and plural to model phrases.",
+    "D6": "Use four guided captions in the speaker swap, four print matches, two guided learner captions, and one optional publisher pointer. Keep neuter and plural as two recognition chunks.",
+    "audio-dependence": "A listening answer must require sound. Use neutral stems, keep the same plausible options across comparable items, vary playback order away from the order of the teaching models, and avoid identifiable speaker, source or duration differences. Keep audio on the activity's tab; a learner must be able to play before an answer appears. Use a neutral number for a dictation clip and reveal its printed model only for comparison after writing. Mark model-led copy and speak work as guided. Balance family labels, possessive answers and short yes/no responses across the credited sources. Keep personal photos and visible labels for guided practice with their comparison after the attempt."
+  }
+}

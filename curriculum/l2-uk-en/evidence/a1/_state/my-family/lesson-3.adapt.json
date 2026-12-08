@@ -1,0 +1,199 @@
+{
+  "selection_schema": 1,
+  "lesson": {
+    "position": 6,
+    "slug": "my-family",
+    "n": 3
+  },
+  "prior": {
+    "letters": [
+      "А",
+      "Б",
+      "В",
+      "Г",
+      "Ґ",
+      "Д",
+      "Е",
+      "Є",
+      "Ж",
+      "З",
+      "И",
+      "І",
+      "Ї",
+      "Й",
+      "К",
+      "Л",
+      "М",
+      "Н",
+      "О",
+      "П",
+      "Р",
+      "С",
+      "Т",
+      "У",
+      "Ф",
+      "Х",
+      "Ц",
+      "Ч",
+      "Ш",
+      "Щ",
+      "Ь",
+      "Ю",
+      "Я"
+    ],
+    "grammar": []
+  },
+  "files": {
+    "curriculum/l2-uk-en/a1-v1/my-family/module.md": "6698d84d640d4d7784110d9f995d3c2d7d6f392665c4ce8b7925d780fd9faf33",
+    "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml": "c3795b9cd1db6c601fd72fd164bd4363bd350baf498a7c263364cf1ac9b14050"
+  },
+  "blocks": [
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/my-family/module.md",
+      "target": {
+        "step": "s1"
+      },
+      "lines": [
+        23,
+        45
+      ],
+      "id": "P6-L3-B1"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/my-family/module.md",
+      "target": {
+        "activity": "a2"
+      },
+      "lines": [
+        132,
+        163
+      ],
+      "id": "P6-L3-B2"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/my-family/module.md",
+      "target": {
+        "activity": "a4"
+      },
+      "lines": [
+        213,
+        249
+      ],
+      "id": "P6-L3-B3"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml",
+      "target": {
+        "activity": "a1"
+      },
+      "item": {
+        "activity": "act-1",
+        "field": "items",
+        "n": 1
+      },
+      "id": "P6-L3-B4"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml",
+      "target": {
+        "activity": "a1"
+      },
+      "item": {
+        "activity": "act-1",
+        "field": "items",
+        "n": 2
+      },
+      "id": "P6-L3-B5"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml",
+      "target": {
+        "activity": "a1"
+      },
+      "item": {
+        "activity": "act-1",
+        "field": "items",
+        "n": 3
+      },
+      "id": "P6-L3-B6"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-3",
+        "field": "items",
+        "n": 1
+      },
+      "id": "P6-L3-B7"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-3",
+        "field": "items",
+        "n": 2
+      },
+      "id": "P6-L3-B8"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-3",
+        "field": "items",
+        "n": 3
+      },
+      "id": "P6-L3-B9"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-3",
+        "field": "items",
+        "n": 4
+      },
+      "id": "P6-L3-B10"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-3",
+        "field": "items",
+        "n": 5
+      },
+      "id": "P6-L3-B11"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/my-family/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-3",
+        "field": "items",
+        "n": 6
+      },
+      "id": "P6-L3-B12"
+    }
+  ],
+  "fixes": {
+    "P6-D1": "Use a brief negative reply. Keep the productive negative form and number patterns for later. Accept the previously approved affirmative alternatives when they fit the prompt.",
+    "P6-D4": "Use a short sibling exchange and a yes/no information gap. Recycle earlier family identification in the final set.",
+    "D6": "Use two guided questions, three card-to-reply matches, two guided information gaps, and one optional publisher pointer. End with the planned sibling turn and a written caption.",
+    "audio-dependence": "A listening answer must require sound. Use neutral stems, keep the same plausible options across comparable items, vary playback order away from the order of the teaching models, and avoid identifiable speaker, source or duration differences. Keep audio on the activity's tab; a learner must be able to play before an answer appears. Use a neutral number for a dictation clip and reveal its printed model only for comparison after writing. Mark model-led copy and speak work as guided. Balance family labels, possessive answers and short yes/no responses across the credited sources. Keep personal photos and visible labels for guided practice with their comparison after the attempt."
+  }
+}
