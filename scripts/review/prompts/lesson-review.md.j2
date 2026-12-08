@@ -202,7 +202,7 @@ when expected is present it is one contiguous substring copied character for cha
 Lesson locations:
 Tab identifiers in locations and scopes are the engine's ASCII keys: `urok`, `slovnyk`, `vpravy`, `resursy`.
 `locations: [{ tab: "urok", activity: "a1", item: 0, quote: "..." }]`
-Inside vpravy, specify activity and item index (0-indexed). The quote must occur inside that unit of the pinned lesson (the rules below say how it is compared).
+Use the tab where the activity appears. Specify its id and the zero-based item index for item text. For an activity-wide instruction or prompt, specify its id and omit `item`.
 For an absence finding, provide `locations: []` and a `scope` (`{ tab: "urok" }` or `{ tab: "vpravy", activity: "a1" }`).
 
 Evidence branches:
@@ -242,7 +242,7 @@ A return that breaks these rules is refused before recording or recorded as REJE
 - Every location `quote` has visible text: it is not empty, and not only whitespace or stress marks.
 - The tab, activity and item a location names match a unit of the lesson together (the tab, plus the activity and item when named); a scope's `tab` is one of the known tab names (it is accepted even when the lesson has no units in that tab, which is the case of an absence finding about a missing tab) and its `activity`, when supplied, is an activity of at least one unit of the lesson.
 - Every location `quote` occurs inside the text of the units its location names (a location that names only a tab covers the whole tab, including visible audio credits). The comparison folds Unicode to NFC and drops combining acute and grave accents (stress marks) on both sides before matching; case, spacing and punctuation are not normalised, so copy the characters as the text has them.
-- A location in `vpravy` names both `activity` and `item`.
+- A location in `vpravy` names an activity unless it quotes a visible audio credit in that tab.
 - A finding with `locations: []` (an absence finding) carries a `scope` with a `tab` (`urok`, `slovnyk`, `vpravy` or `resursy`); in `vpravy` too it is the `tab` that is required, and an `activity` is optional and is checked only when supplied. A finding with locations carries no `scope`.
 
 ### Return Schema Template:

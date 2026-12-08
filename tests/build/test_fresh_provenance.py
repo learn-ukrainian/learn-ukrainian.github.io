@@ -384,7 +384,7 @@ def test_live_runner_form_choice_item_provenance_rendered_text(tmp_path: Path, m
     opt_spans = [
         s
         for s in prov_doc["spans"]
-        if s.get("tab") == "vpravy"
+        if s.get("tab") == "urok"
         and s.get("activity") == "a1"
         and isinstance(s.get("block"), str)
         and s["block"].startswith("opt_")
@@ -441,7 +441,7 @@ def test_live_runner_quiz_typed_distractors_provenance(tmp_path: Path, monkeypat
     opt_spans = [
         s
         for s in prov_doc["spans"]
-        if s.get("tab") == "vpravy"
+        if s.get("tab") == "urok"
         and s.get("activity") == "a1"
         and isinstance(s.get("block"), str)
         and s["block"].startswith("opt_")
@@ -1204,12 +1204,12 @@ def test_live_runner_error_correction_spans_partition_prompt_and_correction_is_r
     assert report["passed"] is True, report
     prov_doc = yaml.safe_load((state / "lesson-1.provenance.yaml").read_text(encoding="utf-8"))
     _assert_spans_partition_units(prov_doc)
-    prompt = _spans_by_unit(prov_doc)[("vpravy", "s1", "a1", 0, "prompt")]
+    prompt = _spans_by_unit(prov_doc)[("urok", "s1", "a1", 0, "prompt")]
     assert [(s["text"], s["start"], s["end"], s["source"], s["record_side"]) for s in prompt] == [
         ("я ", 0, 2, "writer_prose", None),
         ("слове", 2, 7, "record", "incorrect"),
     ]
-    answer = _spans_by_unit(prov_doc)[("vpravy", "s1", "a1", 0, "answer")]
+    answer = _spans_by_unit(prov_doc)[("urok", "s1", "a1", 0, "answer")]
     # The correction is a record print: the page shows the E- record's `correct` text as the pack
     # has it (the ErrorCorrection component compares the unstressed option chips to it exactly).
     assert [(s["text"], s["record_side"]) for s in answer] == [("слово", "correct")]
@@ -1406,7 +1406,7 @@ def test_every_a1_inventory_type_locates_its_emitted_unit_blocks(activity_type):
     located = assemble.locate_units_in_component_props(
         expanded, pieces, {"a1": parsed}, {"a1": [parser._activity_to_mdx(parsed)]}, spans=prov["spans"]
     )
-    expected = {i for i, unit in enumerate(expanded["units"]) if unit["tab"] == "vpravy"}
+    expected = {i for i, unit in enumerate(expanded["units"]) if unit["tab"] == "urok" and unit["activity"] == "a1"}
     assert set(located) == expected
     assert expected
 
@@ -1552,7 +1552,7 @@ def test_check_9_parser_dropping_a_field_fails_closed(tmp_path: Path, monkeypatc
     assert res.passed is False
     assert res.layer == "engine"
     assert (res.reason or "").startswith("span_location_unrendered: ")
-    assert "('vpravy', 's1', 'a1', 0, 'explanation')" in (res.reason or "")
+    assert "('urok', 's1', 'a1', 0, 'explanation')" in (res.reason or "")
     assert "the quiz component receives '' in its 'explanation' field" in (res.reason or "")
     assert not (tmp_path / "state" / "lesson-1.provenance.yaml").exists()
     assert not (tmp_path / "site" / "1.mdx").exists()
@@ -1567,7 +1567,7 @@ def test_check_9_parser_dropping_a_field_fails_closed(tmp_path: Path, monkeypatc
     res = _check_9_direct(tmp_path, monkeypatch, expanded, prov, draft, plan, pack, words)
     assert res.passed is False
     assert "span_location_unrendered" in (res.reason or "")
-    assert "('vpravy', 's1', 'a1', 0, 'opt_1')" in (res.reason or "")
+    assert "('urok', 's1', 'a1', 0, 'opt_1')" in (res.reason or "")
 
 
 def test_check_9_page_key_disagreement_fails_closed(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -1592,7 +1592,7 @@ def test_check_9_page_key_disagreement_fails_closed(tmp_path: Path, monkeypatch:
     assert res.passed is False
     assert res.layer == "engine"
     assert (res.reason or "").startswith("span_key_not_on_page: ")
-    assert "('vpravy', 's1', 'a1', 0, 'opt_0')" in (res.reason or "")
+    assert "('urok', 's1', 'a1', 0, 'opt_0')" in (res.reason or "")
 
 
 def test_live_runner_quiz_string_answer_key_follows_unstressed_option(
@@ -1607,9 +1607,9 @@ def test_live_runner_quiz_string_answer_key_follows_unstressed_option(
     assert report["passed"] is True, report
     prov_doc = yaml.safe_load((state / "lesson-1.provenance.yaml").read_text(encoding="utf-8"))
     by_unit = _spans_by_unit(prov_doc)
-    assert ("vpravy", "s1", "a1", 0, "answer") not in by_unit
-    assert by_unit[("vpravy", "s1", "a1", 0, "prompt")][0]["text"] == "сло́во"
-    assert [(s["text"], s["is_key"]) for s in by_unit[("vpravy", "s1", "a1", 0, "opt_0")]] == [("слово", True)]
+    assert ("urok", "s1", "a1", 0, "answer") not in by_unit
+    assert by_unit[("urok", "s1", "a1", 0, "prompt")][0]["text"] == "сло́во"
+    assert [(s["text"], s["is_key"]) for s in by_unit[("urok", "s1", "a1", 0, "opt_0")]] == [("слово", True)]
     mdx = (tmp_path / "site" / "1.mdx").read_text(encoding="utf-8")
     assert '{"text": "слово", "correct": true}, {"text": "слова", "correct": false}' in mdx
 
@@ -1631,7 +1631,7 @@ def test_live_runner_translate_without_options_answer_is_the_single_page_option(
     report, state, _ = _run_contract(tmp_path, monkeypatch, draft, plan, pack, words)
     assert report["passed"] is True, report
     prov_doc = yaml.safe_load((state / "lesson-1.provenance.yaml").read_text(encoding="utf-8"))
-    answer = _spans_by_unit(prov_doc)[("vpravy", "s1", "a5", 0, "answer")]
+    answer = _spans_by_unit(prov_doc)[("urok", "s1", "a5", 0, "answer")]
     assert [(s["text"], s["role"]) for s in answer] == [("сло́во", "item_answer")]
     mdx = (tmp_path / "site" / "1.mdx").read_text(encoding="utf-8")
     assert '"options": [{"text": "сло́во", "correct": true}]' in mdx
@@ -1663,8 +1663,8 @@ def test_live_runner_image_to_letter_locates_spans_on_the_page(tmp_path: Path, m
     assert report["passed"] is True, report
     prov_doc = yaml.safe_load((state / "lesson-1.provenance.yaml").read_text(encoding="utf-8"))
     a4 = {k: v for k, v in _spans_by_unit(prov_doc).items() if k[2] == "a4"}
-    assert [(s["text"], s["is_key"]) for s in a4[("vpravy", "s1", "a4", 0, "opt_0")]] == [("слово", True)]
-    assert [(s["text"], s["is_key"]) for s in a4[("vpravy", "s1", "a4", 0, "opt_1")]] == [("слова", False)]
+    assert [(s["text"], s["is_key"]) for s in a4[("urok", "s1", "a4", 0, "opt_0")]] == [("слово", True)]
+    assert [(s["text"], s["is_key"]) for s in a4[("urok", "s1", "a4", 0, "opt_1")]] == [("слова", False)]
 
 
 def test_urok_renderer_emits_mapped_bytes_without_final_strip() -> None:

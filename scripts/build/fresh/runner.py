@@ -1600,7 +1600,7 @@ def _printable_form_expanded(
 ) -> dict[str, Any]:
     rendered = copy.deepcopy(expanded)
     for unit in rendered["units"]:
-        if unit["tab"] != "vpravy" or not isinstance(unit["item"], int):
+        if unit["activity"] is None or not isinstance(unit["item"], int):
             continue
         forms = choices.get((unit["activity"], unit["item"]))
         block = unit["block"]

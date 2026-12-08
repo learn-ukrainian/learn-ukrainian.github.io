@@ -231,6 +231,10 @@ _PLAYER_CREDIT = re.compile(r'^<audio controls [^\n]+ />\n\n' + _LITERAL_LINK + 
 _RESOURCE_CREDIT = re.compile(
     r"^(?:> )?- 🎧 (?:<a [^\n]+?</a>|\*\*[^\n]+?\*\*) — " + _LITERAL_LINK + "$", re.MULTILINE
 )
+_ACTIVITY_AUDIO_CREDIT = re.compile(
+    r"(?P<label>[^\n]+), line \d+, (?:<Observe>\.practice\[\d+\]\.audio"
+    r"|<Quiz>\.questions\[\d+\]\.(?:host|option_media\[\d+\]))\.credit\.text"
+)
 
 
 def _tab_by_label() -> dict[str, str]:
@@ -298,16 +302,25 @@ def _rendered_audio_credits(root: Path, manifest: dict[str, Any]) -> dict[str, l
     if not isinstance(pin, dict) or not str(pin.get("path", "")).endswith(".mdx"):
         return {}
     try:
-        tabs = tab_bodies(read_lesson_pin(root, pin).decode("utf-8"))
+        page = read_lesson_pin(root, pin).decode("utf-8")
     except (OSError, ValueError):
         return {}
-    credits = {}
+    # Commands that only load the review schema do not need the MDX reader.
+    from scripts.build.fresh.learner_record_ids import page_fields
+
+    tabs = tab_bodies(page)
+    credits: dict[str, list[str]] = {}
     for tab in ("urok", "slovnyk", "resursy"):
         bodies = tabs.get(tab, [])
         if len(bodies) != 1:
             continue
         pattern = _RESOURCE_CREDIT if tab == "resursy" else _PLAYER_CREDIT
         credits[tab] = [fold_quote(unescape(match["credit"])) for match in pattern.finditer(bodies[0])]
+    for location, text in page_fields(page, lesson_content_only=True):
+        if match := _ACTIVITY_AUDIO_CREDIT.fullmatch(location):
+            activity_tab = _TAB_BY_LABEL.get(match["label"])
+            if activity_tab is not None and activity_tab in {"urok", "vpravy"} and len(tabs.get(activity_tab, [])) == 1:
+                credits.setdefault(activity_tab, []).append(fold_quote(text))
     return credits
 
 
@@ -391,9 +404,9 @@ def _matching_units(units: list[dict[str, Any]], location: dict[str, Any]) -> li
     for unit in units:
         if unit["tab"] != location.get("tab"):
             continue
-        if "activity" in location and unit["activity"] != location["activity"]:
-            continue
-        if "item" in location and unit["item"] != location["item"]:
+        if "activity" in location and (
+            unit["activity"] != location["activity"] or unit["item"] != location.get("item")
+        ):
             continue
         matched.append(unit)
     return matched
@@ -606,9 +619,6 @@ def _check_locations(
         if folded.strip() == "":
             check.add(codes.QUOTE_EMPTY, f"{finding.get('id')}: quote is empty")
             continue
-        if location.get("tab") == EXERCISE_TAB and ("activity" not in location or "item" not in location):
-            check.add(codes.LOCATION_INCOMPLETE, f"{finding.get('id')}: exercise location needs activity and item")
-            continue
         tab = location.get("tab")
         if (
             isinstance(tab, str)
@@ -616,6 +626,9 @@ def _check_locations(
             and "item" not in location
             and any(folded in credit for credit in credits.get(tab, []))
         ):
+            continue
+        if ("item" in location or tab == EXERCISE_TAB) and "activity" not in location:
+            check.add(codes.LOCATION_INCOMPLETE, f"{finding.get('id')}: this location needs an activity id")
             continue
         matched = _matching_units(units, location)
         if not matched:
