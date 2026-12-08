@@ -1356,7 +1356,7 @@ def assemble_expanded_document(
     try:
         activities, resolved_choices = materialize_activities(draft, lesson_entry, pack, words_store, repo_root=repo_root)
     except ChoiceError as error:
-        raise AssemblerError(str(error), "could not bind a planned choice") from error
+        raise AssemblerError(error.code, error.detail, layer=error.layer) from error
     for act in activities:
         if not isinstance(act, dict):
             continue
