@@ -188,7 +188,13 @@ from scripts.build.fresh.learner_record_ids import (
     find_raw_record_id,
     page_fields,
 )
-from scripts.build.fresh.listening import LISTENING_TARGET_PRINTED, is_adapt_audio, printed_listening_target
+from scripts.build.fresh.listening import (
+    LISTENING_TARGET_PRINTED,
+    SCORED_LISTENING_RESOURCE_TITLE,
+    is_adapt_audio,
+    printed_listening_target,
+    scored_listening_urls,
+)
 from scripts.build.fresh.path_guard import checked_existing_path
 from scripts.build.fresh.record_choices import ChoiceError, ResolvedChoice, materialize_activities
 from scripts.curriculum import pedagogy_config as config
@@ -1809,6 +1815,7 @@ def assemble_expanded_document(
     resources = build_resursy_entries(
         lesson_entry, pack, repo_root=repo_root,
         adapt_letters=adapt_letters, adapt_word_ids=adapt_word_ids, words_store=words_store,
+        scored_urls=scored_listening_urls(lesson_entry, pack, draft.get("activities") or []),
     )
     for cid, resource in ear_vocabulary_entries(draft, pack, resources, ear_only_words):
         add_unit("slovnyk", None, None, None, f"audio_{cid}", "vesum_exempt", resource["title"], source="record", ref=cid)
@@ -2296,10 +2303,11 @@ def build_resursy_entries(
     adapt_letters: Set[str] | None = None,
     adapt_word_ids: Set[str] = frozenset(),
     words_store: dict[str, Any] | None = None,
+    scored_urls: Set[str] | None = None,
 ) -> list[tuple[str, str, dict[str, Any]]]:
     """Build Resursy entries from cited pack records only, as (record id, section, entry).
 
-    In adapt mode, untitled audio clips use model letters and words.
+    Scored recordings use numbered titles. In adapt mode, other untitled audio clips use model letters and words.
     The word store supplies headwords and glosses. The lesson scope controls which headwords print.
     """
     entries: list[tuple[str, str, dict[str, Any]]] = []
@@ -2358,16 +2366,20 @@ def build_resursy_entries(
             resource["title"] = _latin_resource_label(resource["title"])
         entries.append((cid, "books", resource))
 
-    for vid_id in cited_video_ids:
+    if scored_urls is None:
+        scored_urls = scored_listening_urls(lesson_plan, pack)
+    for number, vid_id in enumerate(cited_video_ids, 1):
         vid = videos_by_id.get(vid_id)
         if vid is None:
             raise AssemblerError(VIDEO_NOT_FOUND, f"cited video record {vid_id} not found in pack")
+        title = f"№ {number}" if vid.get("url") in scored_urls else ""
         if adapt_letters is not None and is_adapt_audio(vid):
             url = _adapt_audio_url(vid)
             credit = publication.audio_attribution(vid)
-            title = str(vid.get("title") or "").strip()
-            if not title or title == vid.get("channel") or untaught_print(title, adapt_letters):
-                title = _adapt_audio_label(vid, words_store, adapt_letters, adapt_word_ids)
+            if not title:
+                title = str(vid.get("title") or "").strip()
+                if not title or title == vid.get("channel") or untaught_print(title, adapt_letters):
+                    title = _adapt_audio_label(vid, words_store, adapt_letters, adapt_word_ids)
             entries.append((vid_id, "audio", {"role": "audio", "title": title, "url": url, "credit": credit}))
         elif vid:
             chan = str(vid.get("channel") or "")
@@ -2376,7 +2388,7 @@ def build_resursy_entries(
                     vid_id,
                     "youtube",
                     {
-                        "title": str(vid.get("title") or chan),
+                        "title": title or str(vid.get("title") or chan),
                         "url": str(vid.get("url") or ""),
                         "channel": chan,
                         "description": chan if vid.get("title") else "",
@@ -3168,12 +3180,23 @@ def check_9_stress_and_render(
         return CheckResult(check=9, passed=False, reason=f"planned state computation failed: {exc}", layer="plan")
 
     prior, cumulative, by_step = taught_letters(p_state, lesson_entry) if adapt else (set(), set(), {})
+    scored_urls = scored_listening_urls(lesson_entry, pack, draft.get("activities") or [])
     resursy_entries = build_resursy_entries(
         lesson_entry, pack, warnings=resource_warnings, repo_root=repo_root,
         adapt_letters=cumulative if adapt else None, adapt_word_ids=adapt_word_ids, words_store=words_store,
+        scored_urls=scored_urls,
     )
     external_resources: dict[str, list[dict[str, Any]]] = {}
-    for _rid, section, entry in resursy_entries:
+    for rid, section, entry in resursy_entries:
+        if entry.get("url") in scored_urls and not re.fullmatch(r"№ [1-9][0-9]*", entry.get("title") or ""):
+            return CheckResult(
+                check=9,
+                passed=False,
+                reason=f"{SCORED_LISTENING_RESOURCE_TITLE}: Resources link for {rid} needs a numbered title",
+                layer="engine",
+                code=SCORED_LISTENING_RESOURCE_TITLE,
+                token=rid,
+            )
         external_resources.setdefault(section, []).append(entry)
 
     try:
