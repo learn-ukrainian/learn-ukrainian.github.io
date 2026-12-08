@@ -580,6 +580,11 @@
           "type": "string",
           "pattern": "^V-[0-9]+$"
         },
+        "title": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Optional publisher title of the clip, shown as its label. When absent, assembly labels an adapt-audio clip from the glosses of the words it models."
+        },
         "url": {
           "type": "string"
         },

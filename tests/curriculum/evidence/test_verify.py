@@ -6,8 +6,10 @@ from pathlib import Path
 
 import pytest
 import yaml
+from jsonschema import Draft202012Validator
 
 from scripts.curriculum.evidence import codes, lock, registry, sources, verify, words
+from scripts.curriculum.evidence.pack import load_schema
 
 
 @pytest.fixture
@@ -1049,3 +1051,21 @@ def test_verify_heritage_source_change(tmp_path, synthetic_vesum, synthetic_sour
     res = _verify(synthetic_sources, synthetic_vesum, tmp_path, strict=False)
     assert res["status"] == "failed"
     assert any(codes.LOCK_MISMATCH in e and "heritage[0]" in e for e in res["errors"])
+
+
+def test_pack_video_title_must_be_nonblank():
+    """A blank publisher title must fail the pack schema, never reach assembly and silently fall back to a gloss label."""
+    schema = load_schema("evidence-pack-v1.schema.json")
+    validator = Draft202012Validator({"$ref": "#/$defs/video_record", "$defs": schema["$defs"]})
+    record = {
+        "id": "V-135",
+        "url": "/audio/a1/p1/yak-spravy.mp3",
+        "channel": "Ukrainian Lessons",
+        "use": "Phrase clip",
+        "checked": None,
+    }
+
+    assert validator.is_valid(record)
+    assert validator.is_valid({**record, "title": "How are you?"})
+    for blank in ("", "   "):
+        assert not validator.is_valid({**record, "title": blank})
