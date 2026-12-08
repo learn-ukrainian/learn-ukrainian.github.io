@@ -1275,9 +1275,7 @@ def _collect_inputs(context: dict) -> dict[str, str]:
     return inputs
 
 
-def provisional_input_paths(
-    plan_path: Path, level: str, position: int, *, legacy_a1_choices: bool = False,
-) -> set[str]:
+def provisional_input_paths(plan_path: Path, level: str, position: int) -> set[str]:
     """Required inputs of a clean provisional report using the normal level files."""
     curriculum = evidence_root(plan_path)
     level_plans = load_level_plans(plan_path.parent)
@@ -1296,11 +1294,9 @@ def provisional_input_paths(
     })
     if level == "a1":
         # C29 records these in addition to the general validator inventory.
-        files.update((a1_reference.INVENTORY_PATH, a1_reference.CLOSED_CLASS_PATH, Path(config.__file__)))
-        if not legacy_a1_choices:
-            from .a1_choices import CONSTRAINTS_PATH
+        from .a1_choices import CONSTRAINTS_PATH
 
-            files.add(CONSTRAINTS_PATH)
+        files.update((a1_reference.INVENTORY_PATH, a1_reference.CLOSED_CLASS_PATH, Path(config.__file__), CONSTRAINTS_PATH))
     return {_relative_input(path, curriculum.parent.parent) for path in files}
 
 

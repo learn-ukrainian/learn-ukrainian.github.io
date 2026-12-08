@@ -107,10 +107,11 @@ dialogue or quote hosts, and adding explicit review rows for R1–R4, R6, and Co
 Contract 1 receives the provisional plan validator's record checks for each
 `item_kinds` declaration and R2/R3 checks for A1 activities. It judges whether the admitted
 items serve the teaching purpose. Historical `a1_choice_undeclared` results mean the old
-review did not establish representability. A receipt-proven promotion can retain the exact
-pre-revision schema, placement table, constraints and A1 decisions pins across these revisions
-and the `about`-lesson / `overview_en` plan revision (`plan_manifest._A1_CHOICE_REVISION_PINS`).
-New reviews bind to the current inputs, including `overview_en` (A1-only, required for every new
+review did not establish representability. A promotion does not carry a review across a
+change to any pinned input: when the plan schema, placement table, activity constraints,
+requirements or A1 decisions change, every review that pinned the old bytes is stale and the
+plan is reviewed again (the earlier A1 revision-pin exemption was retired with every promoted
+plan it protected, #8397). Reviews bind to the current inputs, including `overview_en` (A1-only, required for every new
 A1 Contract 1 submission via `--provisional-pack`, `overview_en_missing`; refused above A1 as
 `overview_en_level`) and `kind: about` (`about_lesson_has_activities`). In Contract 2, review the rendered question
 and feedback against the plan's bindings and the provenance of each `record_derived`

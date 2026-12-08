@@ -174,71 +174,6 @@ def sha256_bytes(data: bytes) -> str:
 #: root — e.g. schemas/module-plan-v2.schema.json, or
 #: scripts/curriculum/validate/placement_table.yaml (issue #8889 r5 §B2).
 _CODE_ROOTS = ("schemas", "scripts")
-_PLAN_SCHEMA_REL = "schemas/module-plan-v2.schema.json"
-_PRE_REV2_PLAN_SCHEMA_SHA = "112982f5ff3a7477596a52dce0003e3c7cf9579c98a41eca068a31f6087776e2"
-# Receipt-proven A1 promotions from before revision 3 (#13718), before the
-# about-lesson / overview_en plan revision (#13730), or before the per-lesson
-# R-30 orientation revision (C-9741 / D3), or before the writer-contract
-# about-lesson display Ukrainian rule (#13751, which changes only the contract's
-# doc_sha256 in the decisions record), or before the optional observe practice
-# and numeric option_range plan fields (#13782), or before the A1 adapt-mode
-# decisions (#13783) and the R2 ear-taught clip credit (#13729), both of which
-# change only doc_sha256 entries in the decisions record, can retain these exact
-# pre-revision pins. Both ends are pinned so a later input change still makes a
-# review stale.
-_A1_CHOICE_REVISION_PINS: dict[str, tuple[frozenset[str], str]] = {
-    _PLAN_SCHEMA_REL: (
-        frozenset({
-            _PRE_REV2_PLAN_SCHEMA_SHA,
-            "c6fe7a400a722b8e0d2b2377bf6c7d230ed9605b78088bcc9e472dc0f014cfca",
-            "a4cbe798ab4cf56ae56edd4530cf2c369c69ded77fe62687062629c6b5f8d8ad",
-            "d7da5509299b2985477a7443ffa801888e2b06010369651b25e724d0ec94e2c5",
-        }),
-        "f669c531e5be8cd07291cc641bc3d162ece862338bd062c80411bb61834fe2e3",
-    ),
-    "scripts/curriculum/validate/placement_table.yaml": (
-        frozenset({
-            "b3268a3feae54e4a91f28d5a0858989f291ed3280412345ef07f031075543234",
-            "3185bb890d208738677271dbaf3e09e48748329e73d66fbf74995407d50d9c1f",
-        }),
-        "4dfd90f1b97ebe8bd08940c1402a2ddea1695cf99bc74218596ceb9f21672908",
-    ),
-    f"{TREE}/lesson-plans/a1/_decisions.yaml": (
-        frozenset({
-            "618cd9691f054944a128b21a18cdd259f718439366eb6372a67821bed3a111fc",
-            "fc9fe088811ce431e27244876f20ec3dfd8d61e9affa18c6d0544b5911147456",
-            "95fdd334462beb9e647322327db9cc94f0c13b5a567ddbc6575cf8c2155b6820",
-            "e18e6bbcabc4f11c14f3f134f2e2302a9e6773efe45126d9a28c6c0ca588cd09",
-            "6d358674cd0fc49023d3d74a8db65c1b8308cc322532e9695348fbea2c48df1c",
-            "aeccbbd4dc6b7cbde95d474ec4343f341fc673f879f8734bef62a358588de13c",
-            "78aa6b9aa0ddd9aed579028bed0c04413660d9dbf9a33eb64485d9dc6d6744d6",
-            "57440d14cca2a19c7becd1a644ac5d1a49b25e6866c0ee8c1470035dc34e8b46",
-            "f633214aaa62993925bfd3c6cf9a77173e156053a150c83259d97a1cad1a8380",
-            "f6377d0f8ebaf2289e7cda653924e205e0526d17911716701ff31a4642a90480",
-            "c80f21bc78952179fbcdc5dd92d14f06906f18cb0aa41d61782a077e1085aba3",
-        }),
-        "e1e1536a1452c50b72b11cd8bd81b69ca1bf4d7f60de39f968f3ea35b55a4022",
-    ),
-    REQUIREMENTS_REL: (
-        frozenset({
-            "fbbe55990264441591b3158adb928621da26bf726c620729bcddd4f6b17ed67f",
-        }),
-        "331a3e0771cb2094072251898b35e6c2374af8d51938ef2b7f200e357a1559f0",
-    ),
-    "schemas/fresh-activity-constraints-v1.json": (
-        frozenset({
-            "baa0f94159cec8f95d29875b1246bd9d841d1cf6e7e89593acf5859cb0dce04c",
-            "c64414d052261f33d4b406c141846a297092bef84fc525484061c1893c8bc5b8",
-            "a637df051ed4026610d598125256a9215e53f0c5c94f29052e0e8f0fd4c6c674",
-        }),
-        "b2442b572d7c3ab24f674f4eed49675d9c2d7e6bb1fab3959671760c9e1d7572",
-    ),
-}
-
-
-def _a1_revision_pin_matches(path: str, recorded: str | None, actual: str | None) -> bool:
-    pin = _A1_CHOICE_REVISION_PINS.get(path)
-    return pin is not None and recorded in pin[0] and actual == pin[1]
 #: C29 reads this data from the installed repository, like code inputs, even
 #: when validating a separate curriculum tree. Other registry data stays local
 #: to that tree; do not broaden this exception to the registry directory.
@@ -416,8 +351,6 @@ def validate_report_problems(
         actual = current_sha(root, path)
         if actual == recorded:
             continue
-        if level == "a1" and plan_transition and _a1_revision_pin_matches(path, recorded, actual):
-            continue
         other = _other_plan(path, plan_rel)
         if other is None:
             problems[path] = "changed since the plan-validate report read it"
@@ -437,8 +370,6 @@ def _report_outcome(
     plan: dict,
     report_plan_hashes: dict[str, str],
     pack_sha: str,
-    *,
-    promoted: bool = False,
 ) -> dict:
     """Validate a live provisional report before taking its reviewer-visible outcomes."""
     report_path = state_dir(root, level, slug) / VALIDATE_REPORT_NAME
@@ -457,16 +388,6 @@ def _report_outcome(
         recorded_inputs = report["inputs"]
         if not isinstance(recorded_inputs, dict):
             raise ValueError("malformed inputs map")
-        legacy_choices = (
-            level == "a1"
-            and promoted
-            and recorded_inputs.get(_PLAN_SCHEMA_REL) == _PRE_REV2_PLAN_SCHEMA_SHA
-        )
-        prior_revision_choices = (
-            level == "a1"
-            and promoted
-            and recorded_inputs.get(_PLAN_SCHEMA_REL) in _A1_CHOICE_REVISION_PINS[_PLAN_SCHEMA_REL][0]
-        )
         for path, digest in sorted(recorded_inputs.items()):
             relative = Path(path)
             if (
@@ -486,8 +407,6 @@ def _report_outcome(
             actual = sha256_bytes(data)
             if actual == digest:
                 continue
-            if prior_revision_choices and _a1_revision_pin_matches(path, digest, actual):
-                continue
             prior = _other_plan(path, plan_rel)
             why = ""
             if prior is not None:
@@ -498,9 +417,7 @@ def _report_outcome(
             raise PlanReviewError(
                 VALIDATE_REPORT_REFUSED, f"{path}: changed since the plan-validate report read it{detail}", [path]
             )
-        missing = provisional_input_paths(
-            plan_path, level, position, legacy_a1_choices=legacy_choices,
-        ) - recorded_inputs.keys()
+        missing = provisional_input_paths(plan_path, level, position) - recorded_inputs.keys()
         if missing:
             raise PlanReviewError(
                 VALIDATE_REPORT_REFUSED, "validate_report_dependency_missing: " + ", ".join(sorted(missing)),
@@ -564,9 +481,7 @@ def _project_shared_context(
         if promoted_sha is not None:
             report_plan_hashes[promoted_sha] = pack_sha
         sections = plan_context.project(root, level, slug, plan)
-        outcome = _report_outcome(
-            root, level, slug, plan_path, plan, report_plan_hashes, pack_sha, promoted=promoted_sha is not None,
-        )
+        outcome = _report_outcome(root, level, slug, plan_path, plan, report_plan_hashes, pack_sha)
         return lock.yaml_bytes({**sections, "validate_outcome": json_bytes(outcome).decode("utf-8")})
     except PlanReviewError:
         raise
@@ -1108,9 +1023,8 @@ def plan_review_freshness(root: Path, manifest: dict, manifest_sha: str) -> Fres
     totals document records.
 
     A plan hash change requires a proven promotion receipt (see
-    ``_receipt_proof``). Such an A1 promotion can also retain pins across the
-    exact choice contract revision. An optional input a manifest omits is not
-    checked: the review of record never saw it.
+    ``_receipt_proof``). An optional input a manifest omits is not checked: the
+    review of record never saw it.
     """
     root = root.resolve()
     level, slug = manifest["level"], manifest["slug"]
@@ -1144,9 +1058,7 @@ def plan_review_freshness(root: Path, manifest: dict, manifest_sha: str) -> Fres
         actual = current_sha(root, entry["path"])
         if actual is None:
             stale.setdefault(entry["path"], "missing")
-        elif actual != entry["sha256"] and not (
-            level == "a1" and promoted and _a1_revision_pin_matches(entry["path"], entry["sha256"], actual)
-        ):
+        elif actual != entry["sha256"]:
             stale.setdefault(entry["path"], "changed since the manifest")
 
     pack_rel = f"{TREE}/evidence/{level}/{slug}.yaml"
