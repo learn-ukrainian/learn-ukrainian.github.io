@@ -449,7 +449,7 @@ lessons:
     span_ref: null
     span_source: writer_prose
 level: a1
-plan_sha256: bbf3378a6f54ad65970b24392f0dbcedbc46be9128b640d2985c89625fcf8f15
+plan_sha256: f3aa10172821b047bf5684aef679b90583f817b5bdddc1e4a3cba762bc7a7edf
 slug: sounds-letters-and-hello
 sources:
 - lesson: 1

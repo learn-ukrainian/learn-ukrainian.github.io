@@ -3,7 +3,7 @@ module: sounds-letters-and-hello
 level: a1
 sequence: 1
 slug: sounds-letters-and-hello
-version: '40.0'
+version: '41.0'
 title: Ukrainian sounds and first greetings
 subtitle: Everyday greetings, three sets of letters, and short labels
 focus: A first spoken exchange, the first nine letters, a name exchange, and short labels.
@@ -21,6 +21,7 @@ register: neutral
 overview_en: Hear how friends greet and answer each other. Match nine letters to their sounds, read short family
   and animal labels, and practise giving your name.
 changelog:
+- 41.0 (2026-12-08) uses the credited name recordings for guided exchanges and keeps scored greeting prompts audio-only.
 - 40.0 (2026-12-08) uses credited name frames and keeps every recap activity with its model.
 - 39.0 (2026-12-07) removes clues from listening questions and keeps quiz audio available to notebook and speaking practice.
 - 38.0 (2026-12-07) clarifies the role swap and balances the listening keys.
@@ -1313,31 +1314,19 @@ lessons:
   - a6
   activities:
   - id: a1
-    type: quiz
+    type: observe
     placement: inline
-    focus: Play each greeting and choose its English purpose. Use the same short cue and both English
-      choices for each player.
+    focus: Echo the first greeting when a classmate arrives early and the second when you meet someone
+      during the day. Play each model in its own row.
     targets:
     - W-288
     - W-287
     learner_reads: []
-    item_kinds:
-    - kind: listening
-      options_from: glosses
-      target_record: W-288
-      option_records:
-      - W-288
-      - W-287
-      host:
+    practice:
+    - host:
         kind: video
         ref: V-118
-    - kind: listening
-      options_from: glosses
-      target_record: W-287
-      option_records:
-      - W-288
-      - W-287
-      host:
+    - host:
         kind: video
         ref: V-117
   - id: a2
@@ -1359,37 +1348,14 @@ lessons:
   - id: a3
     type: quiz
     placement: workbook
-    focus: Play each recording and choose its purpose. Use the same cue with no translation in the stem. The
-      three greetings share the same three English choices; the two name turns share both English purposes.
-      Feedback follows a choice.
+    focus: Play each recording and choose which greeting you heard. Use the same short cue and three
+      English choices in every row. Give the meaning in the feedback after selection.
     targets:
     - W-288
     - W-287
     - W-289
-    - W-298
-    - W-296
     learner_reads: []
     item_kinds:
-    - kind: listening
-      options_from: glosses
-      target_record: W-288
-      option_records:
-      - W-288
-      - W-287
-      - W-289
-      host:
-        kind: video
-        ref: V-118
-    - kind: listening
-      options_from: glosses
-      target_record: W-287
-      option_records:
-      - W-288
-      - W-287
-      - W-289
-      host:
-        kind: video
-        ref: V-117
     - kind: listening
       options_from: glosses
       target_record: W-289
@@ -1402,22 +1368,24 @@ lessons:
         ref: V-119
     - kind: listening
       options_from: glosses
-      target_record: W-298
+      target_record: W-287
       option_records:
-      - W-298
-      - W-296
+      - W-288
+      - W-287
+      - W-289
       host:
         kind: video
-        ref: V-145
+        ref: V-117
     - kind: listening
       options_from: glosses
-      target_record: W-296
+      target_record: W-288
       option_records:
-      - W-298
-      - W-296
+      - W-288
+      - W-287
+      - W-289
       host:
         kind: video
-        ref: V-144
+        ref: V-118
   - id: a4
     type: observe
     placement: workbook
@@ -1448,36 +1416,24 @@ lessons:
   - id: a5
     type: quiz
     placement: workbook
-    focus: Five listening items in a new order. Ask what the player is doing with the same neutral cue on
-      every item. The three greetings share the same three English choices; the two name turns share both
-      English purposes. Feedback follows a choice.
+    focus: Hear the three greetings in a new order. Use the same short cue and three English choices
+      in every row. Give the meaning in the feedback after selection.
     targets:
     - W-289
-    - W-296
     - W-288
-    - W-298
     - W-287
     learner_reads: []
     item_kinds:
     - kind: listening
       options_from: glosses
-      target_record: W-289
+      target_record: W-287
       option_records:
       - W-288
       - W-287
       - W-289
       host:
         kind: video
-        ref: V-119
-    - kind: listening
-      options_from: glosses
-      target_record: W-296
-      option_records:
-      - W-298
-      - W-296
-      host:
-        kind: video
-        ref: V-144
+        ref: V-117
     - kind: listening
       options_from: glosses
       target_record: W-288
@@ -1490,23 +1446,14 @@ lessons:
         ref: V-118
     - kind: listening
       options_from: glosses
-      target_record: W-298
-      option_records:
-      - W-298
-      - W-296
-      host:
-        kind: video
-        ref: V-145
-    - kind: listening
-      options_from: glosses
-      target_record: W-287
+      target_record: W-289
       option_records:
       - W-288
       - W-287
       - W-289
       host:
         kind: video
-        ref: V-117
+        ref: V-119
   - id: a6
     type: observe
     placement: workbook
@@ -1679,7 +1626,8 @@ lessons:
     type: quiz
     placement: inline
     focus: Play four clips and choose what each names. Use one neutral cue. Both recordings in each pair
-      have the same two English options and matching credits. Explain the answer after selection.
+      have the same two English options and matching credits. Keep spelling models behind Check in the
+      notebook rows. Explain the answer after selection.
     targets:
     - W-081
     - W-101
@@ -1687,15 +1635,6 @@ lessons:
     - W-324
     learner_reads: []
     item_kinds:
-    - kind: listening
-      options_from: glosses
-      target_record: W-081
-      host:
-        kind: video
-        ref: V-139
-      option_records:
-      - W-081
-      - W-101
     - kind: listening
       options_from: glosses
       target_record: W-101
@@ -1707,19 +1646,28 @@ lessons:
       - W-101
     - kind: listening
       options_from: glosses
-      target_record: W-203
+      target_record: W-081
       host:
         kind: video
-        ref: V-142
+        ref: V-139
       option_records:
-      - W-203
-      - W-324
+      - W-081
+      - W-101
     - kind: listening
       options_from: glosses
       target_record: W-324
       host:
         kind: video
         ref: V-143
+      option_records:
+      - W-203
+      - W-324
+    - kind: listening
+      options_from: glosses
+      target_record: W-203
+      host:
+        kind: video
+        ref: V-142
       option_records:
       - W-203
       - W-324
