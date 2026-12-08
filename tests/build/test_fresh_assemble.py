@@ -525,7 +525,7 @@ def test_every_visible_activity_text_has_a_citable_unit(tmp_path, monkeypatch) -
         validation = _Check()
         _check_locations(
             validation, {"locations": [{"tab": tab, "activity": activity, "quote": quote, **fields}]},
-            units, kind="lesson", credits={},
+            units, kind="lesson", rendered={},
         )
         return [rejection.code for rejection in validation.rejections]
 
@@ -2904,6 +2904,14 @@ def test_practice_items_play_bound_clip_and_hide_model(tmp_path, monkeypatch):
                    "credit": {"text": "Audio: Speaker, Audio publisher", "url": "https://example.test/credits"}}},
         {},
     ]
+
+    guided = deepcopy(plan)
+    guided["lessons"][0]["activities"][0]["practice"][0]["guided"] = True
+    guided_result = render(draft, guided, pack)
+    assert guided_result.passed, guided_result.to_dict()
+    guided_observe = next(line for line in guided_result.artifacts["mdx"].splitlines() if line.startswith("<Observe "))
+    guided_practice = json.loads(re.search(r"practice=\{JSON\.parse\(`(.*?)`\)\}", guided_observe).group(1))
+    assert guided_practice == [{**practice[0], "guided": True}, {}]
 
     plain = deepcopy(plan)
     del plain["lessons"][0]["activities"][0]["practice"]

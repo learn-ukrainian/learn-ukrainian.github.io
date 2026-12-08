@@ -11,7 +11,7 @@ import yaml
 
 from scripts.build.fresh import assemble, runner
 from scripts.build.fresh.draft_schema import validate_draft
-from scripts.build.fresh.listening import model_target
+from scripts.build.fresh.listening import model_target, printed_listening_target
 from scripts.curriculum.evidence import lesson_lock
 from scripts.curriculum.resolver.inputs import Allowlist
 from tests.build.test_fresh_assemble import (
@@ -463,6 +463,22 @@ def test_scored_listening_target_not_printed_outside_check_model(tmp_path, monke
     clean = render([])
     assert clean.passed, clean.to_dict()
     assert "Asker. Play the clip and echo it." in clean.artifacts["mdx"]
+    mdx = clean.artifacts["mdx"]
+    observe = next(line for line in mdx.splitlines() if line.startswith("<Observe ") and "practice=" in line)
+    assert observe.count('"guided": true') == 1
+
+    # A credit may contain the answer itself. The emitted blind row reveals it with the model.
+    credited = observe.replace("Audio: Speaker", "Audio: А а", 1)
+    assert printed_listening_target(mdx.replace(observe, credited), lesson, {"a1": [credited]}) is None
+
+    # If the renderer puts that credit before Check, fail even when the credit does not spell the answer.
+    early_credit = observe.replace('{"audio":', '{"guided": true, "audio":', 1)
+    leak = printed_listening_target(mdx.replace(observe, early_credit), lesson, {"a1": [early_credit]})
+    assert leak is not None
+    assert (leak.code, leak.layer, leak.activity, leak.item) == (
+        "blind_practice_credit_visible", "engine", "a1", "dictation row 1",
+    )
+    assert "is visible before Check" in leak.reason("test lesson")
 
     leaked = render([{"kind": "prose", "text": "Cover the printed answer below: А а.", "explains": ["W-1"]}])
     assert not leaked.passed
