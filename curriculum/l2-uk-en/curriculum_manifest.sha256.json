@@ -5702,11 +5702,11 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml",
-      "sha256": "8d90727122e2446379c9287907078e02a8281a4751e85a746da69d35aebfade1"
+      "sha256": "7329c43a5146df8a057b4e59bbd77a1df21284713198107a3fa915b729781c40"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_decisions.yaml",
-      "sha256": "8aa11fb724d21134fa21401bdfe86d1c77b6a5d9623e1e046bc21ae78484869c"
+      "sha256": "f6377d0f8ebaf2289e7cda653924e205e0526d17911716701ff31a4642a90480"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml",
@@ -5714,7 +5714,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_retired.yaml",
-      "sha256": "6227308121fdb1fdaf33bc47bf16dca296f335cf0616a47587367ab28f4d6dca"
+      "sha256": "cce60ec18fb22e019b450a62bde35c1834a68d4bc1c48eea33f032ad80d8c22b"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_scope/checkpoint-first-contact.yaml",
@@ -5798,7 +5798,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a2/_decisions.yaml",
-      "sha256": "ea6a7d03b41d17b3e7184bd439728da23bf7d8595a922fb366ca181b9787eae2"
+      "sha256": "fa62564028df1f20e279c579abc530ee3bd56537bf3c224cd062aabc9dbc7d7c"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/b1/_arc.yaml",
@@ -5806,7 +5806,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/b1/_decisions.yaml",
-      "sha256": "7f3cf08c9f3230761db3286f42db1a2c5072ec82805a23272f9be490c6be2535"
+      "sha256": "0848c8585db2a66a57949d11644335f89a5569247e3d5d6c41248c27cf313b3a"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/b2/_arc.yaml",
@@ -5814,7 +5814,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/b2/_decisions.yaml",
-      "sha256": "251de783dc9eae58c08ad9d41f958a825785335091dd1a6e39f9cf4741a667af"
+      "sha256": "64c6ccf0b528fb8502b1556c49930caf40877b15d74269c5f5d8265f70f30379"
     },
     {
       "path": "curriculum/l2-uk-en/module-mapping.json",
@@ -13978,7 +13978,7 @@
     },
     {
       "path": "site/src/content/docs/a1/checkpoint-first-contact/index.mdx",
-      "sha256": "5d45ce3d154c731c2d3e9261eba6d23646959c7027ed63886bf1eb6edb4527c1"
+      "sha256": "9fc07baa8dda1b44626facd82ece0c826969bb74aa1766ecee1ea2e0f86a697f"
     },
     {
       "path": "site/src/content/docs/a1/checkpoint-food-shopping/index.mdx",
@@ -14014,7 +14014,7 @@
     },
     {
       "path": "site/src/content/docs/a1/first-conversations/index.mdx",
-      "sha256": "61e5112800a95f0709569010b2f64abe0fdf0c3367702e01b57f36329a21beb3"
+      "sha256": "6fca78ee7f7d6ff2dbb5de3cb0eecc67036f2bade9c2c9add13738782b48c313"
     },
     {
       "path": "site/src/content/docs/a1/food-and-drink/index.mdx",
@@ -14054,7 +14054,7 @@
     },
     {
       "path": "site/src/content/docs/a1/introduction-to-ukrainian/index.mdx",
-      "sha256": "e6e29f6e576a485748ed52c1aab434934e215c8d3bfa1156f9b8479cc5df86ff"
+      "sha256": "e4cc219124b40231c72a7315a24256f443c1d77243194de3fac5cd01eb65ecc3"
     },
     {
       "path": "site/src/content/docs/a1/linking-ideas/index.mdx",
@@ -14074,7 +14074,7 @@
     },
     {
       "path": "site/src/content/docs/a1/my-family/index.mdx",
-      "sha256": "453bca3495b8cd2eb209be19abfdb5618fc51dbda84e60c7d12b5816f7788922"
+      "sha256": "46cdb2d7f1818daf68f3d9f00e950d11b3b85181ba888904d30d8b11f334dca3"
     },
     {
       "path": "site/src/content/docs/a1/my-morning/index.mdx",
@@ -14102,7 +14102,7 @@
     },
     {
       "path": "site/src/content/docs/a1/reading-ukrainian/index.mdx",
-      "sha256": "057ca1d8bd93e96def17e825e30af1c177bbcf61b1db934f87efeae2e5b74c84"
+      "sha256": "7191c467525c3cb6db8221209f52e9b4749fd39387b4d9af78383288e8c6ae35"
     },
     {
       "path": "site/src/content/docs/a1/shopping/index.mdx",
@@ -14110,7 +14110,7 @@
     },
     {
       "path": "site/src/content/docs/a1/sounds-letters-and-hello/index.mdx",
-      "sha256": "aefa823eb39f5d46f1f4aa4c349448a51024b2f2fde1b632dceca2cec89b3c8f"
+      "sha256": "4f4ce1a014ff625eb1d28f939561f2a7906a66c14c895c5bfbba85084fd79e11"
     },
     {
       "path": "site/src/content/docs/a1/special-signs/index.mdx",
@@ -14122,7 +14122,7 @@
     },
     {
       "path": "site/src/content/docs/a1/things-have-gender/index.mdx",
-      "sha256": "4af1d76dd5b45ea52241fddfbc2fa2e9a23aabe3f33df5f1e73420ff7424a05f"
+      "sha256": "c8d81fae2e9212b03179684f1a33a74d798396da7a089c3f2d42042d198b8e65"
     },
     {
       "path": "site/src/content/docs/a1/this-and-that/index.mdx",
@@ -14182,7 +14182,7 @@
     },
     {
       "path": "site/src/content/docs/a1/who-am-i/index.mdx",
-      "sha256": "fcfd56cc42813e02188a7465d99c4031cb5deb5fefa8eb6632ef3dac1e96a43a"
+      "sha256": "e884b792a6ae96e1a2300684edd87352941c82acd0c12b2bd47ea4003500ecf2"
     },
     {
       "path": "site/src/content/docs/a1/yesterday/index.mdx",

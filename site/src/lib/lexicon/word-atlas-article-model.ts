@@ -760,6 +760,37 @@ export interface AtlasSearchAliasRow {
   s: string;
 }
 
+/** Small build-time overlay restoring vendor-projected discovery holds and gerund parents on raw runtime shards. */
+export interface AtlasLinkCatalogOverlay {
+  excludedSlugs: readonly string[];
+  gerundParents: Readonly<Record<string, string>>;
+}
+
+export function applyAtlasLinkCatalogOverlay(
+  articles: readonly AtlasSearchArticleRow[],
+  aliases: readonly AtlasSearchAliasRow[],
+  overlay?: AtlasLinkCatalogOverlay | null,
+): { articles: AtlasSearchArticleRow[]; aliases: AtlasSearchAliasRow[] } {
+  if (!overlay) {
+    return { articles: [...articles], aliases: [...aliases] };
+  }
+  const excluded = new Set(overlay.excludedSlugs);
+  const gerundParentMap = new Map<string, string>();
+  for (const [slug, parent] of Object.entries(overlay.gerundParents ?? {})) {
+    if (typeof parent === "string" && parent.trim()) {
+      gerundParentMap.set(slug, parent.trim());
+    }
+  }
+  const projectedArticles: AtlasSearchArticleRow[] = [];
+  for (const row of articles) {
+    if (excluded.has(row.s)) continue;
+    const parent = gerundParentMap.get(row.s);
+    projectedArticles.push(parent ? { ...row, p: parent } : row);
+  }
+  const projectedAliases = aliases.filter((row) => !excluded.has(row.s));
+  return { articles: projectedArticles, aliases: projectedAliases };
+}
+
 export function buildAtlasLinkCatalogFromSearchRows(
   articles: readonly AtlasSearchArticleRow[],
   aliases: readonly AtlasSearchAliasRow[] = [],
@@ -916,7 +947,7 @@ export function buildAtlasLinkResolver(
 }
 
 const PASSIVE_PARTICIPLE_PARENT_RE =
-  /^\s*Дієпр\.\s*пас\.?[\s\S]*?(?<![\p{L}\p{M}])до\s+([\p{L}\p{M}]+(?:['’ʼ-][\p{L}\p{M}]+)*)/iu;
+  /^\s*(?:\d+\s*[.)]\s*)?Дієпр\.\s*пас\.?[\s\S]*?(?<![\p{L}\p{M}])до\s+([\p{L}\p{M}]+(?:['’ʼ-][\p{L}\p{M}]+)*)/iu;
 
 function participleParent(entry: AtlasLinkCatalogEntry): string | null {
   const paradigm = entry.enrichment?.morphology?.paradigm;

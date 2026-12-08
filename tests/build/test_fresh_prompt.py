@@ -219,7 +219,7 @@ def test_render_lesson_prompt_uncited_pending_form(sample_plan_entry, sample_lea
         cited_records=sample_cited_records,
         learner_state=sample_learner_state,
         word_store=SAMPLE_WORD_STORE,
-        immersion=compute_immersion_payload("a1", arc_position=1, lesson_n=1, cumulative_core_count=0),
+        immersion=compute_immersion_payload("a1", arc_position=1, lesson_n=1, cumulative_core_count=0, lesson_kind="teach"),
         level="a1",
         slug="sounds-intro",
         lesson_n=1,
@@ -325,7 +325,7 @@ def test_check_fails_uncited_record_id_anywhere_in_prompt(
     sample_plan_entry, sample_learner_state, sample_cited_records
 ):
     """Finding 5: Uncited ID scan covers the WHOLE rendered prompt (outside the delimited schema exemplar)."""
-    imm_payload = compute_immersion_payload("a1", arc_position=1, lesson_n=1, cumulative_core_count=0)
+    imm_payload = compute_immersion_payload("a1", arc_position=1, lesson_n=1, cumulative_core_count=0, lesson_kind="teach")
     card_path = CARDS_DIR / "a1.md"
 
     rendered = render_lesson_prompt(
@@ -355,7 +355,7 @@ def test_check_fails_uncited_record_id_anywhere_in_prompt(
 
 def test_check_fails_unauthorized_lesson_number(sample_plan_entry, sample_learner_state, sample_cited_records):
     """Finding 5: Enforce nothing from another lesson by number."""
-    imm_payload = compute_immersion_payload("a1", arc_position=1, lesson_n=1, cumulative_core_count=0)
+    imm_payload = compute_immersion_payload("a1", arc_position=1, lesson_n=1, cumulative_core_count=0, lesson_kind="teach")
     card_path = CARDS_DIR / "a1.md"
 
     rendered = render_lesson_prompt(
@@ -384,7 +384,7 @@ def test_check_honors_style_card_path(sample_plan_entry, sample_learner_state, s
     custom_card.write_text(card_text, encoding="utf-8")
     expected_sha = hashlib.sha256(card_text.encode("utf-8")).hexdigest()
 
-    imm_payload = compute_immersion_payload("a1", arc_position=1, lesson_n=1, cumulative_core_count=0)
+    imm_payload = compute_immersion_payload("a1", arc_position=1, lesson_n=1, cumulative_core_count=0, lesson_kind="teach")
 
     rendered = render_lesson_prompt(
         plan_entry=sample_plan_entry,
@@ -464,7 +464,7 @@ def _render_state_prompt(plan_entry, state, cited, *, recap: bool = False, **kw)
     common = dict(
         cited_records=cited,
         learner_state=state,
-        immersion=compute_immersion_payload("a1", arc_position=2, lesson_n=3, cumulative_core_count=2),
+        immersion=compute_immersion_payload("a1", arc_position=2, lesson_n=3, cumulative_core_count=2, lesson_kind="teach"),
         level="a1",
         slug="sounds-intro",
         lesson_n=1,
@@ -494,7 +494,11 @@ def test_read_only_writer_prompt_contract(request, sample_plan_entry, sample_cit
         cited_records=sample_cited_records,
         learner_state=state,
         immersion=compute_immersion_payload(
-            "a1", arc_position=state.position, lesson_n=n, cumulative_core_count=state.cumulative_core_count
+            "a1",
+            arc_position=state.position,
+            lesson_n=n,
+            cumulative_core_count=state.cumulative_core_count,
+            lesson_kind="recap" if recap else "teach",
         ),
         level="a1",
         slug=plan["slug"],
@@ -713,7 +717,7 @@ def test_cited_formula_record_renders_in_the_writer_prompt(sample_plan_entry, sa
         cited_records=cited,
         learner_state=sample_learner_state,
         word_store=SAMPLE_WORD_STORE,
-        immersion=compute_immersion_payload("a1", arc_position=1, lesson_n=1, cumulative_core_count=0),
+        immersion=compute_immersion_payload("a1", arc_position=1, lesson_n=1, cumulative_core_count=0, lesson_kind="teach"),
         level="a1",
         slug="sounds-intro",
         lesson_n=1,
@@ -835,29 +839,31 @@ def _citing(plan_entry, ids, **changes):
     return {**plan_entry, "steps": steps, **changes}
 
 
-def _render(plan_entry, learner_state, cited, *, recap=False):
+def _render(plan_entry, learner_state, cited, *, recap=False, built=()):
     common = dict(
         cited_records=cited,
         learner_state=learner_state,
         word_store=SAMPLE_WORD_STORE,
-        immersion=compute_immersion_payload("a1", arc_position=1, lesson_n=1, cumulative_core_count=0),
+        immersion=compute_immersion_payload(
+            "a1", arc_position=1, lesson_n=1, cumulative_core_count=0, lesson_kind=plan_entry.get("kind", "teach")
+        ),
         level="a1",
         slug="sounds-intro",
         lesson_n=1,
         style_card_path=CARDS_DIR / "a1.md",
     )
     if recap:
-        return render_recap_prompt(plan_entry, built_lessons=[], **common)
+        return render_recap_prompt(plan_entry, built_lessons=list(built), **common)
     return render_lesson_prompt(plan_entry, **common)
 
 
-def _check(prompt, plan_entry, learner_state, *, recap=False):
+def _check(prompt, plan_entry, learner_state, *, recap=False, built=()):
     return check_rendered_prompt(
         prompt,
         plan_entry,
         CARDS_DIR / "a1.md",
         is_recap=recap,
-        built_lessons=[],
+        built_lessons=list(built),
         learner_state=learner_state,
         word_store=SAMPLE_WORD_STORE,
     )
@@ -911,6 +917,61 @@ def test_every_pack_record_kind_renders_from_its_schema_fields(sample_plan_entry
     assert "W-555" not in prompt  # an example's sentence_ref is engine data, not writer input
     assert "None" not in block and "Raw:" not in prompt and "{'" not in block
     assert _check(prompt, plan, sample_learner_state, recap=recap).errors == []
+
+
+def test_recap_prompt_renders_locked_item_kinds(sample_plan_entry, sample_learner_state):
+    """Defect class: the recap writer cannot see locked playback and option order."""
+    activity = {
+        **sample_plan_entry["activities"][0],
+        "type": "quiz",
+        "item_kinds": [
+            {
+                "kind": "listening",
+                "options_from": "images",
+                "host": {"kind": "video", "ref": "V-219"},
+                "target_record": "W-243",
+                "option_records": ["I-206", "I-205"],
+            }
+        ],
+    }
+    video = {**VIDEO_RECORD, "id": "V-219", "models": {"words": ["W-243"], "letters": []}}
+    plan = _citing(sample_plan_entry, ["V-219"], kind="recap", activities=[activity])
+    prompt = _render(plan, sample_learner_state, {"V-219": video}, recap=True)
+    assert (
+        '  - Binding item order and records: [{"kind": "listening", "options_from": "images", '
+        '"host": {"kind": "video", "ref": "V-219"}, "target_record": "W-243", '
+        '"option_records": ["I-206", "I-205"]}].'
+    ) in prompt.splitlines()
+    assert _check(prompt, plan, sample_learner_state, recap=True).errors == []
+
+
+def test_recap_admits_record_ids_only_inside_the_verbatim_built_pages(sample_plan_entry, sample_learner_state):
+    """Defect class: record ids in a built page's component props failed the recap check as uncited, while an
+    uncited id anywhere else in a recap prompt, or a page that is not the built lesson passed in, must still fail."""
+    plan = {**_citing(sample_plan_entry, ALL_KINDS), "kind": "recap", "lesson": {"module": "a1/sounds-intro", "n": 2}}
+    page = (
+        '<Quiz items={[{"host": {"kind": "video", "ref": "V-906"}}]} />\n<GroupSort groups={[{"record": "W-907"}]} />\n'
+    )
+    built = [{"n": 1, "title": "Lesson 1", "content": page, "sha256": hashlib.sha256(page.encode()).hexdigest()}]
+    prompt = _render(plan, sample_learner_state, ALL_KINDS, recap=True, built=built)
+    assert "V-906" in prompt and "W-907" in prompt
+    assert _check(prompt, plan, sample_learner_state, recap=True, built=built).errors == []
+
+    outside = prompt.replace("<!-- END BUILT_LESSONS -->", "<!-- END BUILT_LESSONS -->\nUse W-907 here.", 1)
+    in_block = prompt.replace("SHA-256: `", "See V-906. SHA-256: `", 1)
+    for leaked in (outside, in_block):
+        errors = _check(leaked, plan, sample_learner_state, recap=True, built=built).errors
+        assert any("uncited_record_id" in e for e in errors)
+    other_page = [{**built[0], "content": page.replace("V-906", "V-908")}]
+    assert any(
+        e.startswith("built_lesson_mismatch")
+        for e in _check(prompt, plan, sample_learner_state, recap=True, built=other_page).errors
+    )
+    unmarked = prompt.replace("<!-- BEGIN BUILT_LESSONS -->", "", 1)
+    assert any(
+        e.startswith("missing_built_lessons_marker")
+        for e in _check(unmarked, plan, sample_learner_state, recap=True, built=built).errors
+    )
 
 
 @pytest.mark.parametrize(
@@ -1050,11 +1111,42 @@ def test_record_id_scan_matches_only_schema_id_shapes(sample_plan_entry, sample_
 
 
 def test_lesson_without_consolidation_renders(sample_plan_entry, sample_learner_state):
-    """A lesson plan entry may omit `consolidation` (module-plan-v2 does not require it for any lesson kind)."""
+    """A lesson plan entry may omit optional fields (`consolidation`, `activities`, `closes_with_recap`)."""
     plan = {k: v for k, v in _citing(sample_plan_entry, ALL_KINDS).items() if k != "consolidation"}
     prompt = _render(plan, sample_learner_state, ALL_KINDS)
     assert "### Consolidation" not in prompt
     assert _check(prompt, plan, sample_learner_state).errors == []
+
+    about_steps = [{k: v for k, v in s.items() if k != "practice"} for s in plan["steps"]]
+    about_l1 = {k: v for k, v in plan.items() if k not in {"activities", "closes_with_recap"}}
+    about_l1.update(kind="about", steps=about_steps)
+    prompt_l1 = _render(about_l1, sample_learner_state, ALL_KINDS)
+    assert "### Activities" not in prompt_l1
+    assert "### Approved practical recap task" not in prompt_l1
+    assert _check(prompt_l1, about_l1, sample_learner_state).errors == []
+
+    about_l2 = {**about_l1, "lesson": {**about_l1["lesson"], "n": 2}, "closes_with_recap": True}
+    state_l2 = dataclasses.replace(sample_learner_state, lesson_n=2)
+    prompt_l2 = render_lesson_prompt(
+        about_l2,
+        cited_records=ALL_KINDS,
+        learner_state=state_l2,
+        word_store=SAMPLE_WORD_STORE,
+        immersion=compute_immersion_payload("a1", arc_position=1, lesson_n=2, cumulative_core_count=0, lesson_kind="about"),
+        level="a1",
+        slug="sounds-intro",
+        lesson_n=2,
+        style_card_path=CARDS_DIR / "a1.md",
+    )
+    assert "### Activities" not in prompt_l2
+    assert "### Approved practical recap task" in prompt_l2
+    assert "process taught Ukrainian" not in prompt_l2
+    assert _check(prompt_l2, about_l2, state_l2).errors == []
+
+    recap_no_acts = {k: v for k, v in plan.items() if k != "activities"}
+    recap_no_acts.update(kind="recap", steps=about_steps)
+    prompt_recap = _render(recap_no_acts, sample_learner_state, ALL_KINDS, recap=True)
+    assert _check(prompt_recap, recap_no_acts, sample_learner_state, recap=True).errors == []
 
 
 @pytest.mark.parametrize("recap", [False, True])
@@ -1070,7 +1162,7 @@ def test_structured_activity_constraints_render_even_when_empty(
         cited_records=sample_cited_records,
         learner_state=sample_learner_state,
         word_store=SAMPLE_WORD_STORE,
-        immersion=compute_immersion_payload("a1", arc_position=1, lesson_n=1, cumulative_core_count=0),
+        immersion=compute_immersion_payload("a1", arc_position=1, lesson_n=1, cumulative_core_count=0, lesson_kind="teach"),
         level="a1",
         slug="sounds-intro",
         lesson_n=1,

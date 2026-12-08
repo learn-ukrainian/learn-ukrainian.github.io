@@ -1,4 +1,5 @@
 import React from 'react';
+import { useBakedActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
 import styles from './Activities.module.css';
 import directStyles from './Direct.module.css';
 
@@ -65,8 +66,9 @@ export default function PhraseTable({
   groups,
   title,
   instruction,
-  isUkrainian = true,
+  isUkrainian: bakedIsUkrainian,
 }: PhraseTableProps) {
+  const isUkrainian = useBakedActivityIsUkrainian(bakedIsUkrainian, true);
   if (!groups || groups.length === 0) return null;
 
   const headerLabel =

@@ -10,7 +10,7 @@ from typing import Any
 import yaml
 from jsonschema import Draft202012Validator
 
-from scripts.build.fresh.manifest import changed_inputs
+from scripts.build.fresh.manifest import changed_inputs, render_lesson_status
 from scripts.build.fresh.path_guard import checked_existing_path
 from scripts.curriculum.evidence import lock
 
@@ -24,8 +24,15 @@ def compute_closure(level: str, slug: str, lessons: list[dict[str, Any]], *,
     state_dir = checked_existing_path(repo_root, state_dir, "curriculum/l2-uk-en/evidence")
     pages = {item["n"]: checked_existing_path(repo_root, page_dir / f"{item['n']}.mdx",
                                                "site/src/content/docs") for item in lessons}
-    hashes = {n: hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
-              for n, path in pages.items()}
+    hashes: dict[int, str | None] = {}
+    for n, path in pages.items():
+        if not path.is_file():
+            hashes[n] = None
+            continue
+        page = path.read_bytes()
+        # Publication leaves the reviewed lesson content intact.
+        draft = render_lesson_status(page, reviewed=False) or page
+        hashes[n] = hashlib.sha256(draft).hexdigest()
     rows = []
     stale = []
     for item in lessons:

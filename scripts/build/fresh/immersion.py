@@ -114,6 +114,7 @@ def compute_immersion_payload(
     lesson_n: int,
     cumulative_core_count: int | None = None,
     *,
+    lesson_kind: str | None = None,
     waiver: str | None = None,
     arc_loader: Any = None,
     arc_path: Path | None = None,
@@ -134,6 +135,7 @@ def compute_immersion_payload(
             arc_position=arc_position,
             lesson_n=lesson_n,
             cumulative_core_count=cumulative_core_count,
+            lesson_kind=lesson_kind,
             waiver=waiver,
             arc_loader=arc_loader,
             arc_path=arc_path,
@@ -157,7 +159,13 @@ def compute_immersion_payload(
 
 
 def lesson_immersion_payload(
-    track: str, arc_position: int, lesson_n: int, state: Any, **kwargs: Any
+    track: str,
+    arc_position: int,
+    lesson_n: int,
+    state: Any,
+    *,
+    lesson_kind: str | None = None,
+    **kwargs: Any,
 ) -> ImmersionPayload:
     """The immersion payload of one lesson, from its planned learner ``state``.
 
@@ -170,6 +178,7 @@ def lesson_immersion_payload(
         arc_position,
         lesson_n,
         cumulative_core_count=state.cumulative_core_count,
+        lesson_kind=lesson_kind,
         waiver=state.waiver,
         **kwargs,
     )

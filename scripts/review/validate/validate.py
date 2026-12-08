@@ -24,6 +24,7 @@ import re
 import sys
 import unicodedata
 from dataclasses import dataclass, field
+from html import unescape
 from pathlib import Path
 from typing import Any
 
@@ -43,6 +44,8 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 SCHEMA_PATH = REPO_ROOT / "schemas" / "review-v1.schema.json"
 TAXONOMY_PATH = REPO_ROOT / "schemas" / "review-taxonomy-v1.yaml"
 EXERCISE_TAB = "vpravy"
+#: What the return templates print in ``reviewer.prompt_sha256``; the recorder attests the real hash.
+PROMPT_SHA_PLACEHOLDER = "<prompt_sha256>"
 EVIDENCE_KEYS = ("evidence", "unsupported_by_source", "source_conflict")
 PREVIOUS_STATUSES = frozenset({"resolved", "persisting"})
 BLOCKING_STATUSES = frozenset({"active", "persisting"})
@@ -221,6 +224,148 @@ def _outcome_shown(outcome: str, record: dict[str, Any]) -> bool:
     return False
 
 
+_TAB_ITEM = re.compile(r"<TabItem\b([^>]*)>(.*?)</TabItem>", re.DOTALL)
+_TAB_LABEL = re.compile(r'\blabel="([^"]*)"')
+_DASH = "\u2014"  # the em dash generate_mdx puts between a tab's Ukrainian and English labels
+# The fresh renderer emits literal audio credits after a player or on a Resources list row.
+_LITERAL_LINK = r'<a href=\{"(?:[^"\\\n]|\\.)*"\}>(?P<credit>[^<>\n]+)</a>'
+_PLAYER_CREDIT = re.compile(r'^<audio controls [^\n]+ />\n\n' + _LITERAL_LINK + "$", re.MULTILINE)
+_RESOURCE_CREDIT = re.compile(
+    r"^(?:> )?- 🎧 (?:<a [^\n]+?</a>|\*\*[^\n]+?\*\*) — " + _LITERAL_LINK + "$", re.MULTILINE
+)
+_ACTIVITY_AUDIO_CREDIT = re.compile(
+    r"(?P<label>[^\n]+), line \d+, (?:<Observe>\.practice\[\d+\]\.audio"
+    r"|<Quiz>\.questions\[\d+\]\.(?:host|option_media\[\d+\]))\.credit\.text"
+)
+# Lesson, Vocabulary and Resources print text the expanded units do not hold verbatim: a gloss
+# reference prints as "word (gloss)", and a Resources row joins its title, its credit and the
+# section labels. Every Markdown line of those tabs is visible. Of the vocabulary components' props,
+# FlashcardDeck prints its faces and VocabCard its title, headword, question and examples, plus its
+# forms as one comma-joined line when a form differs from the headword (``VocabCard.tsx``).
+# VocabCard never prints `translation`, `pos`, `gender`, the singular `example` or `atlas_href`.
+_TAB_MARKDOWN_LINE = re.compile(r"(?P<label>[^\n,]+), line \d+")
+_VOCABULARY_FIELD = re.compile(
+    r"(?P<label>[^\n,]+), line \d+, (?:<FlashcardDeck>\.cards\[\d+\]\.(?:front|back)"
+    r"|<VocabCard>\.(?:title|words\[\d+\]\.(?:question|examples\[\d+\]))"
+    r"|(?P<entry><VocabCard>\.words\[\d+\])\.word|(?P<forms_of><VocabCard>\.words\[\d+\])\.forms\[\d+\])"
+)
+# The lesson title, sidebar label, description and job print above the tabs and in navigation.
+# A location quotes them with this key instead of a tab.
+PAGE_HEADER = "page"
+_PAGE_HEADER_FIELD = re.compile(r"page header\.(?:title|description|sidebar\.label|job)")
+
+
+def _tab_by_label() -> dict[str, str]:
+    """Engine tab labels (``scripts/generate_mdx/core.py``) to the review scope's ASCII key.
+
+    A1 prints the Ukrainian label, an em dash, and the English label. A Ukrainian-only page
+    prints the Ukrainian label, and the a2.2 workbook tab uses its own Ukrainian label.
+    The ASCII key itself is accepted so a fixture can name the tab without a display label.
+    """
+    ukrainian = {
+        "urok": "\u0423\u0440\u043e\u043a",
+        "slovnyk": "\u0421\u043b\u043e\u0432\u043d\u0438\u043a",
+        "vpravy": "\u0412\u043f\u0440\u0430\u0432\u0438",
+        "resursy": "\u0420\u0435\u0441\u0443\u0440\u0441\u0438",
+    }
+    english = {"urok": "Lesson", "slovnyk": "Vocabulary", "vpravy": "Activities", "resursy": "Resources"}
+    labels = {key: key for key in ukrainian}
+    for key, uk in ukrainian.items():
+        labels[english[key]] = key
+        labels[uk] = key
+        labels[f"{uk} {_DASH} {english[key]}"] = key
+    workbook = "\u0417\u043e\u0448\u0438\u0442"
+    labels[workbook] = "vpravy"
+    labels[f"{workbook} {_DASH} Activities"] = "vpravy"
+    return labels
+
+
+_TAB_BY_LABEL = _tab_by_label()
+
+
+def tab_bodies(document: str) -> dict[str, list[str]]:
+    """Each tab key's inner text, in document order, exactly as it stands between the tags."""
+    found: dict[str, list[str]] = {}
+    for attrs, body in _TAB_ITEM.findall(document):
+        label = _TAB_LABEL.search(attrs)
+        if label is None:
+            continue
+        key = _TAB_BY_LABEL.get(label.group(1))
+        if key is not None:
+            found.setdefault(key, []).append(body)
+    return found
+
+
+def read_lesson_pin(root: Path, pin: dict[str, Any]) -> bytes:
+    """Bytes of one manifest pin, refused unless the path stays in the repository and the sha256 matches."""
+    path_text, recorded = pin.get("path"), pin.get("sha256")
+    if not isinstance(path_text, str) or not isinstance(recorded, str):
+        raise ValueError("lesson manifest pin is malformed")
+    relative = Path(path_text)
+    if relative.is_absolute() or ".." in relative.parts:
+        raise ValueError("lesson manifest pin escapes the repository")
+    full = (root / relative).resolve()
+    if not full.is_file() or not full.is_relative_to(root.resolve()):
+        raise ValueError("lesson manifest pin is not a file in the repository")
+    data = full.read_bytes()
+    if hashlib.sha256(data).hexdigest() != recorded:
+        raise ValueError("lesson manifest pin does not match the file")
+    return data
+
+
+def _rendered_tab_text(root: Path, manifest: dict[str, Any]) -> dict[str, list[str]]:
+    """Visible page text by tab that a location naming only that tab may quote.
+
+    That is the audio credits, plus the Lesson, Vocabulary, Resources and page header text
+    described above. A missing or changed page supplies no quote evidence.
+    """
+    inputs = manifest.get("inputs")
+    pin = inputs.get("lesson") if isinstance(inputs, dict) else None
+    if not isinstance(pin, dict) or not str(pin.get("path", "")).endswith(".mdx"):
+        return {}
+    try:
+        page = read_lesson_pin(root, pin).decode("utf-8")
+    except (OSError, ValueError):
+        return {}
+    # Commands that only load the review schema do not need the MDX reader.
+    from scripts.build.fresh.learner_record_ids import page_fields
+
+    tabs = tab_bodies(page)
+    rendered: dict[str, list[str]] = {}
+    for tab in ("urok", "slovnyk", "resursy"):
+        bodies = tabs.get(tab, [])
+        if len(bodies) != 1:
+            continue
+        pattern = _RESOURCE_CREDIT if tab == "resursy" else _PLAYER_CREDIT
+        rendered[tab] = [fold_quote(unescape(match["credit"])) for match in pattern.finditer(bodies[0])]
+    headwords: dict[str, str] = {}
+    forms: dict[tuple[str, str], list[str]] = {}
+    for location, text in page_fields(page, lesson_content_only=True):
+        if _PAGE_HEADER_FIELD.fullmatch(location):
+            rendered.setdefault(PAGE_HEADER, []).append(fold_quote(text))
+            continue
+        if match := _ACTIVITY_AUDIO_CREDIT.fullmatch(location):
+            tabs_allowed = {"urok", "vpravy"}
+        elif match := _VOCABULARY_FIELD.fullmatch(location) or _TAB_MARKDOWN_LINE.fullmatch(location):
+            tabs_allowed = {"urok", "slovnyk", "resursy"}
+        else:
+            continue
+        field_tab = _TAB_BY_LABEL.get(match["label"])
+        if field_tab not in tabs_allowed or len(tabs.get(field_tab, [])) != 1:
+            continue
+        groups = match.groupdict()
+        if groups.get("forms_of"):
+            forms.setdefault((field_tab, location[: match.end("forms_of")]), []).append(text)
+            continue
+        if groups.get("entry"):
+            headwords[location[: match.end("entry")]] = text
+        rendered.setdefault(field_tab, []).append(fold_quote(text))
+    for (field_tab, entry), entry_forms in forms.items():
+        if any(form != headwords.get(entry) for form in entry_forms):
+            rendered.setdefault(field_tab, []).append(fold_quote(", ".join(entry_forms)))
+    return rendered
+
+
 def _units(document: Any) -> list[dict[str, Any]]:
     if not isinstance(document, dict) or not isinstance(document.get("units"), list):
         raise ValueError("expanded document needs a units list")
@@ -234,9 +379,42 @@ def _units(document: Any) -> list[dict[str, Any]]:
                 "activity": raw.get("activity"),
                 "item": raw.get("item"),
                 "text": raw["text"],
+                "block_key": _block_key(raw),
             }
         )
     return units
+
+
+_BLOCK_KEY_FIELDS = ("tab", "step", "activity", "item", "block")
+
+
+def _block_key(raw: dict[str, Any]) -> tuple[Any, ...] | None:
+    """The page block a unit is an inline span of, or None when the document does not say.
+
+    The assembler splits one block's text into spans (a quoted term, then narration, ...) whose
+    texts concatenate to the block as printed; it keys them by these fields, as the fix loop does.
+    """
+    if not all(field in raw for field in _BLOCK_KEY_FIELDS):
+        return None
+    return tuple(raw[field] for field in _BLOCK_KEY_FIELDS)
+
+
+def _page_text(units: list[dict[str, Any]]) -> str:
+    """The units' text as the page prints it: spans of one block run together, other units stay apart.
+
+    Spans join only when they are adjacent and share a known block, so a quote can cross an inline
+    span boundary; every other boundary stays a line break, as before, and a document without block
+    keys keeps every unit apart.
+    """
+    parts: list[str] = []
+    previous: tuple[Any, ...] | None = None
+    for unit in units:
+        key = unit["block_key"]
+        if parts and not (key is not None and key == previous):
+            parts.append("\n")
+        parts.append(unit["text"])
+        previous = key
+    return "".join(parts)
 
 
 def index_ledger(path: Path) -> dict[str, dict[str, Any]]:
@@ -268,9 +446,9 @@ def _matching_units(units: list[dict[str, Any]], location: dict[str, Any]) -> li
     for unit in units:
         if unit["tab"] != location.get("tab"):
             continue
-        if "activity" in location and unit["activity"] != location["activity"]:
-            continue
-        if "item" in location and unit["item"] != location["item"]:
+        if "activity" in location and (
+            unit["activity"] != location["activity"] or unit["item"] != location.get("item")
+        ):
             continue
         matched.append(unit)
     return matched
@@ -441,6 +619,7 @@ def _check_locations(
     units: list[dict[str, Any]],
     *,
     kind: str,
+    rendered: dict[str, list[str]],
     plan: dict[str, Any] | None = None,
     plan_mode: bool = False,
 ) -> None:
@@ -482,16 +661,27 @@ def _check_locations(
         if folded.strip() == "":
             check.add(codes.QUOTE_EMPTY, f"{finding.get('id')}: quote is empty")
             continue
-        if location.get("tab") == EXERCISE_TAB and ("activity" not in location or "item" not in location):
-            check.add(codes.LOCATION_INCOMPLETE, f"{finding.get('id')}: exercise location needs activity and item")
+        tab = location.get("tab")
+        if (
+            isinstance(tab, str)
+            and "activity" not in location
+            and "item" not in location
+            and any(folded in text for text in rendered.get(tab, []))
+        ):
+            continue
+        if ("item" in location or tab == EXERCISE_TAB) and "activity" not in location:
+            check.add(codes.LOCATION_INCOMPLETE, f"{finding.get('id')}: this location needs an activity id")
             continue
         matched = _matching_units(units, location)
         if not matched:
             check.add(codes.LOCATION_NOT_IN_LESSON, f"{finding.get('id')}: location is outside the lesson")
             continue
-        haystack = fold_quote("\n".join(unit["text"] for unit in matched))
-        if folded not in haystack:
-            check.add(codes.QUOTE_NOT_IN_UNIT, f"{finding.get('id')}: quote is not inside the named unit")
+        if folded not in fold_quote(_page_text(matched)):
+            check.add(
+                codes.QUOTE_NOT_IN_UNIT,
+                f"{finding.get('id')}: quote is not inside the named unit's page text "
+                "(inline spans of one block are matched as printed; a line break separates other units)",
+            )
 
 
 def _cited_receipts(finding: dict[str, Any]) -> list[str]:
@@ -775,11 +965,12 @@ def validate_review(
     *,
     manifest_path: Path,
     lesson_path: Path | None = None,
-    ledger_path: Path,
+    ledger_path: Path | None,
     previous_ledger_path: Path | None = None,
     document_path: Path | None = None,
     repo_root: Path | None = None,
     review_access: str = "isolated",
+    draft: bool = False,
 ) -> ValidationResult:
     """Validate one review file against its manifest, document, and receipt ledger.
 
@@ -787,12 +978,17 @@ def validate_review(
     ``document_path`` are aliases). For a plan review whose manifest is a plan
     manifest it is the plan the manifest pins: ``document_path`` if given, else
     the plan at the manifest's ``inputs.plan.path`` under ``repo_root``.
+
+    ``draft`` is the seat's own check before it answers: the return template's
+    ``reviewer.prompt_sha256`` placeholder is accepted (the recorder attests it), and
+    without a ledger no receipt is resolved. The recorder always validates in full.
     """
+    if ledger_path is None and not draft:
+        raise ValueError("a ledger is required unless the check is a draft check")
     check = _Check(review_access)
     review_path = Path(review_path)
     manifest_path = Path(manifest_path)
     document = document_path if document_path is not None else lesson_path
-    ledger_path = Path(ledger_path)
     root = Path(repo_root) if repo_root is not None else REPO_ROOT
 
     manifest_hash = ""
@@ -811,6 +1007,7 @@ def validate_review(
 
     plan_mode = _peek_kind(review_path) == "plan" and isinstance(manifest, dict) and manifest.get("kind") == "plan"
     units: list[dict[str, Any]] = []
+    rendered: dict[str, list[str]] = {}
     plan: dict[str, Any] | None = None
     if plan_mode:
         plan = _load_plan_document(check, manifest, manifest_hash, document, root)
@@ -819,6 +1016,8 @@ def validate_review(
             if document is None:
                 raise ValueError("no expanded lesson was given")
             units = _units(_load_yaml(Path(document)))
+            if isinstance(manifest, dict) and manifest.get("kind") == "lesson":
+                rendered = _rendered_tab_text(root, manifest)
         except (OSError, yaml.YAMLError, ValueError) as exc:
             check.add(codes.LESSON_UNREADABLE, f"{document}: {exc}")
 
@@ -834,7 +1033,11 @@ def validate_review(
         check.add(codes.REVIEW_UNREADABLE, f"{review_path} is not a YAML mapping")
         return ValidationResult(False, None, check.rejections)
 
-    for error in review_schema_errors(review):
+    schema_view = review
+    reviewer = review.get("reviewer")
+    if draft and isinstance(reviewer, dict) and reviewer.get("prompt_sha256") == PROMPT_SHA_PLACEHOLDER:
+        schema_view = {**review, "reviewer": {**reviewer, "prompt_sha256": "0" * 64}}
+    for error in review_schema_errors(schema_view):
         check.add(codes.SCHEMA_INVALID, error)
 
     if isinstance(manifest, dict) and "kind" in manifest and manifest["kind"] != review.get("kind"):
@@ -849,19 +1052,20 @@ def validate_review(
         check.add(codes.MANIFEST_HASH_MISMATCH, f"echoed {echoed} != manifest file {manifest_hash}")
 
     current: dict[str, dict[str, Any]] = {}
-    try:
-        current = index_ledger(ledger_path)
-    except LedgerHashStaleLastLine as exc:
-        check.add(codes.LEDGER_HASH_STALE_LAST_LINE, f"{ledger_path}: {exc}")
-    except (LedgerError, json.JSONDecodeError, OSError) as exc:
-        check.add(codes.LEDGER_UNREADABLE, f"{ledger_path}: {exc}")
+    if ledger_path is not None:
+        try:
+            current = index_ledger(Path(ledger_path))
+        except LedgerHashStaleLastLine as exc:
+            check.add(codes.LEDGER_HASH_STALE_LAST_LINE, f"{ledger_path}: {exc}")
+        except (LedgerError, json.JSONDecodeError, OSError) as exc:
+            check.add(codes.LEDGER_UNREADABLE, f"{ledger_path}: {exc}")
 
     previous_attempt_id = attempt.get("previous_attempt_id")
     if not isinstance(previous_attempt_id, str):
         previous_attempt_id = None
     previous_path = previous_ledger_path
-    if previous_path is None and previous_attempt_id:
-        previous_path = ledger_path.parent / f"{previous_attempt_id}.jsonl"
+    if previous_path is None and previous_attempt_id and ledger_path is not None:
+        previous_path = Path(ledger_path).parent / f"{previous_attempt_id}.jsonl"
     previous: dict[str, dict[str, Any]] | None = None
     if previous_attempt_id and previous_path is not None and Path(previous_path).exists():
         try:
@@ -886,7 +1090,7 @@ def validate_review(
     for finding in findings:
         if not isinstance(finding, dict):
             continue
-        _check_locations(check, finding, units, kind=kind, plan=plan, plan_mode=plan_mode)
+        _check_locations(check, finding, units, kind=kind, rendered=rendered, plan=plan, plan_mode=plan_mode)
         _check_finding_evidence(
             check,
             finding,
@@ -898,6 +1102,9 @@ def validate_review(
             previous_attempt_id=previous_attempt_id,
         )
 
+    if draft and ledger_path is None:
+        # Only the recorder holds this attempt's ledger; the draft check leaves receipts to it.
+        check.rejections = [item for item in check.rejections if item.code != codes.RECEIPT_NOT_IN_LEDGER]
     if not check.ok:
         return ValidationResult(False, None, check.rejections)
     verdict, blockers, majors = _verdict(findings)
@@ -926,7 +1133,9 @@ def build_parser() -> argparse.ArgumentParser:
             "The document is the expanded lesson for a lesson review, and the plan the\n"
             "manifest pins for a plan review. Use after a review seat returns review.yaml.\n"
             "Do NOT use to judge whether the evidence supports the claim or whether the\n"
-            "severity is right, and do NOT use for v1 content-review output.\n\n"
+            "severity is right, and do NOT use for v1 content-review output.\n"
+            "A review seat checks its own return with --draft before answering; the recorder\n"
+            "always validates in full.\n\n"
             "Plan mode (review kind plan, manifest kind plan): the plan must hash to the\n"
             "manifest's inputs.plan.sha256; every manifest input must still be current (after\n"
             "plan-promote only the plan transition its receipt proves may differ); a location\n"
@@ -947,6 +1156,8 @@ def build_parser() -> argparse.ArgumentParser:
             "  .venv/bin/python -m scripts.review.validate review.yaml \\\n"
             "    --manifest manifest.yaml --lesson lesson.expanded.yaml \\\n"
             "    --ledger attempt.jsonl --previous-ledger previous.jsonl --json\n"
+            "  .venv/bin/python -m scripts.review.validate review.yaml --draft \\\n"
+            "    --manifest manifest.yaml --lesson lesson.expanded.yaml   # a seat's own check\n"
             "\n"
             "Outputs: stdout only. --json prints verdict, ok, rejections, and the\n"
             "active BLOCKER and MAJOR counts. No files are written.\n"
@@ -983,8 +1194,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--ledger",
         type=Path,
-        required=True,
-        help="this attempt's receipt ledger JSONL (batch_state/review-receipts/<review_id>/<attempt_id>.jsonl)",
+        default=None,
+        help="this attempt's receipt ledger JSONL (batch_state/review-receipts/<review_id>/<attempt_id>.jsonl); "
+        "required unless --draft",
     )
     parser.add_argument(
         "--previous-ledger",
@@ -1003,6 +1215,12 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="print the verdict and rejections as one JSON object (default: human text)",
     )
+    parser.add_argument(
+        "--draft",
+        action="store_true",
+        help="a review seat's check of its own return before it answers (default: off): accepts the template's "
+        'prompt_sha256: "<prompt_sha256>" placeholder, and without --ledger leaves receipts unresolved',
+    )
     return parser
 
 
@@ -1011,6 +1229,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.document is None and _peek_kind(args.review) != "plan":
         parser.error("--document (alias --lesson) is required unless the review is a plan review")
+    if args.ledger is None and not args.draft:
+        parser.error("--ledger is required unless --draft is given")
     result = validate_review(
         args.review,
         manifest_path=args.manifest,
@@ -1019,6 +1239,7 @@ def main(argv: list[str] | None = None) -> int:
         previous_ledger_path=args.previous_ledger,
         repo_root=args.repo_root,
         review_access=args.review_access,
+        draft=args.draft,
     )
     _emit(result, as_json=args.json)
     return 0 if result.ok else 1

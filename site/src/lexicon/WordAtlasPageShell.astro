@@ -7,11 +7,9 @@
  * reuse this shell without changing ready-page HTML assets.
  *
  * PR3 slice 1: WordAtlasArticle is a pure React component rendered SSR-only
- * (no client: directive). AtlasTypeahead stays Astro so its search script still
- * boots on prerendered pages; etymology click handlers remain an is:inline script.
+ * (no client: directive). Etymology click handlers remain an is:inline script.
  */
 import WordAtlasArticle from "./WordAtlasArticle";
-import AtlasTypeahead from "./AtlasTypeahead.astro";
 import type { WordAtlasPageState } from "../lib/lexicon/word-atlas-page-state";
 import { atlasLinkCatalog } from "../lib/lexicon/atlas-link-catalog";
 
@@ -30,9 +28,7 @@ const { state } = Astro.props as Props;
       manifestVersion={state.manifestVersion}
       atlasLinkCatalog={atlasLinkCatalog}
       partnerRecord={state.record.partnerRecord}
-    >
-      <AtlasTypeahead id="atlas-article-search" label="Шукати слово в Лексиконі" />
-    </WordAtlasArticle>
+    />
     <script is:inline>
       (() => {
         function initAtlasInteractions() {
@@ -175,14 +171,13 @@ const { state } = Astro.props as Props;
         </span>
       </a>
       {" · "}
-      <a href="/lexicon/#lexicon-landing-search">
+      <a href="/lexicon/browse/">
         <span class="lu-i18n">
-          <span data-loc="en">Search</span>
-          <span data-loc="uk">Пошук</span>
+          <span data-loc="en">Browse A–Z</span>
+          <span data-loc="uk">Перегляд А–Я</span>
         </span>
       </a>
     </p>
-    <AtlasTypeahead id="atlas-missing-search" label="Шукати слово в Лексиконі" />
   </div>
 ) : state.status === "offline" ? (
   <div role="alert" data-word-atlas-state="offline" data-http-status="503">

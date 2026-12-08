@@ -10,7 +10,7 @@ You are a sanctioned language seat with the sources tools and a receipt-recordin
 
 ## Procedure
 
-{% if manifest.disputed_spans_text[:16] == "- absence: true\n" %}
+{% if absence %}
 1. Read the scoped unit below. The dispute is about something missing from that unit. Name what the scoped unit lacks. The original reviewer's failed searches and their recorded outcomes are below.
 2. Find which source says it should be in the unit. Search the lemma the finding names. Search style-guide prose through `search_text` with `source_file` set. Search UA-GEC and fetch the sentence context of a relevant result. Query live GRAC where available and Pravopys. Record unavailable results as unavailable, never as an empty search.
 3. Search for counterevidence as hard as for support. A source that shows the unit is already complete, or that the missing thing is already in the unit, counts against the finding. A corpus or error pair about a different unit does not establish this finding. No unfamiliar word is called a Russianism without the heritage check.
@@ -26,7 +26,7 @@ The harness issues receipt ids for every sources call. Never mint an id. Quote t
 
 ## Return
 
-{% if manifest.disputed_spans_text[:16] == "- absence: true\n" %}
+{% if absence %}
 Start the final answer with one YAML mapping, with no prose before it. Return exactly one `outcome`: `supported_defect`, `refuted`, `source_conflict`, or `unresolved`. Include `reason` naming what the scoped unit lacks, which source says it should be there, and what you found in the unit. `evidence` contains the decisive receipts; `supported_defect` and `refuted` need at least one receipt with hits, and `source_conflict` needs hit receipts from two different authorities. For `unresolved`, list each broadened search category exactly once under `broadened_searches`: `lemma`, `construction`, `style_prose`, `ua_gec_context`, `grac`, `pravopys`, `counterevidence`. Each entry names its own call receipt and quotes a substring of its stored result. The `style_prose` receipt must be a `search_text` call with `source_file`; the UA-GEC entry must describe the sentence context you fetched in `reason`.
 
 ```yaml
@@ -62,20 +62,20 @@ broadened_searches: []
 
 ## Original Finding (Data)
 
-{{ manifest.finding_text | fence("yaml") }}
+{{ finding_text | fence("yaml") }}
 
-{% if manifest.disputed_spans_text[:16] == "- absence: true\n" %}
+{% if absence %}
 ## Scoped Unit (Data)
 
 The dispute is about something missing from this unit.
 
-{{ manifest.disputed_spans_text | fence("yaml") }}
+{{ disputed_spans_text | fence("yaml") }}
 {% else %}
 ## Disputed Span In Context (Data)
 
-{{ manifest.disputed_spans_text | fence("yaml") }}
+{{ disputed_spans_text | fence("yaml") }}
 {% endif %}
 
 ## Original Reviewer's Searches And Outcomes (Data)
 
-{{ manifest.reviewer_searches_text | fence("yaml") }}
+{{ reviewer_searches_text | fence("yaml") }}

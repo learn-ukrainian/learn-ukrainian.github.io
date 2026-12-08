@@ -2,7 +2,7 @@ arc_schema: 1
 level: a1
 source:
   path: docs/epics/fresh-build-a1-arc.md
-  sha256: 6a228971fde445f8844d8121f57f287d41abcc8ae4094e7e3e22cf62c7e30335
+  sha256: 9b4f2e6cfb81fc62d46208e219311dc98bb3deeb6416101781f9efe8b03d5373
 est_lessons_total: 162
 positions:
 - position: 1

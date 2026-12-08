@@ -20,33 +20,33 @@ describe('loadAttestationIndex cache keying (F001)', () => {
     const fetchMock = mockFetchOk();
     vi.stubGlobal('fetch', fetchMock);
 
-    await loadAttestationIndex('/lexicon-cache-test-a');
-    await loadAttestationIndex('/lexicon-cache-test-b');
+    await loadAttestationIndex('/lexicon-cache-test-a', ['привіт']);
+    await loadAttestationIndex('/lexicon-cache-test-b', ['привіт']);
 
     expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(fetchMock).toHaveBeenNthCalledWith(1, '/lexicon-cache-test-a/search-index.json');
-    expect(fetchMock).toHaveBeenNthCalledWith(2, '/lexicon-cache-test-b/search-index.json');
+    expect(fetchMock).toHaveBeenNthCalledWith(1, '/lexicon-cache-test-a/browse/%D0%9F.json');
+    expect(fetchMock).toHaveBeenNthCalledWith(2, '/lexicon-cache-test-b/browse/%D0%9F.json');
   });
 
-  test('reuses the cached promise for the same shardBaseUrl', async () => {
+  test('reuses the cached promise for the same shardBaseUrl and letter', async () => {
     const fetchMock = mockFetchOk();
     vi.stubGlobal('fetch', fetchMock);
 
     const [first, second] = await Promise.all([
-      loadAttestationIndex('/lexicon-cache-test-c'),
-      loadAttestationIndex('/lexicon-cache-test-c'),
+      loadAttestationIndex('/lexicon-cache-test-c', ['привіт']),
+      loadAttestationIndex('/lexicon-cache-test-c', ['привіт']),
     ]);
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    expect(first).toBe(second);
+    expect(first.get('pryvit')).toEqual(second.get('pryvit'));
   });
 
   test('normalizes a trailing slash so it hits the same cache entry', async () => {
     const fetchMock = mockFetchOk();
     vi.stubGlobal('fetch', fetchMock);
 
-    await loadAttestationIndex('/lexicon-cache-test-d');
-    await loadAttestationIndex('/lexicon-cache-test-d/');
+    await loadAttestationIndex('/lexicon-cache-test-d', ['привіт']);
+    await loadAttestationIndex('/lexicon-cache-test-d/', ['привіт']);
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
@@ -60,8 +60,8 @@ describe('loadAttestationIndex cache keying (F001)', () => {
     });
     vi.stubGlobal('fetch', fetchMock);
 
-    await expect(loadAttestationIndex('/lexicon-cache-test-fail')).rejects.toThrow();
-    const ok = await loadAttestationIndex('/lexicon-cache-test-ok');
+    await expect(loadAttestationIndex('/lexicon-cache-test-fail', ['привіт'])).rejects.toThrow();
+    const ok = await loadAttestationIndex('/lexicon-cache-test-ok', ['привіт']);
 
     expect(ok.get('pryvit')).toEqual(ROWS[0]);
     expect(fetchMock).toHaveBeenCalledTimes(2);
@@ -71,8 +71,8 @@ describe('loadAttestationIndex cache keying (F001)', () => {
     const fetchMock = vi.fn(async () => ({ ok: false, status: 500, json: async () => [] }) as Response);
     vi.stubGlobal('fetch', fetchMock);
 
-    await expect(loadAttestationIndex('/lexicon-cache-test-retry')).rejects.toThrow();
-    await expect(loadAttestationIndex('/lexicon-cache-test-retry')).rejects.toThrow();
+    await expect(loadAttestationIndex('/lexicon-cache-test-retry', ['привіт'])).rejects.toThrow();
+    await expect(loadAttestationIndex('/lexicon-cache-test-retry', ['привіт'])).rejects.toThrow();
 
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });

@@ -16,6 +16,48 @@
       "items": {
         "$ref": "#/$defs/span"
       }
+    },
+    "adapt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["selection", "fixes", "lineage"],
+      "properties": {
+        "selection": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path", "sha256"],
+          "properties": {
+            "path": {"type": "string", "pattern": "^curriculum/l2-uk-en/evidence/a1/_state/[a-z0-9-]+/lesson-[0-9]+\\.adapt\\.json$"},
+            "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+          }
+        },
+        "fixes": {"type": "object", "additionalProperties": {"type": "string"}},
+        "lineage": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["disposition", "sources"],
+            "properties": {
+              "disposition": {"enum": ["kept", "adapted", "replaced", "new"]},
+              "fixes": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["id", "path", "lines"],
+                  "properties": {
+                    "id": {"type": "string", "minLength": 1},
+                    "path": {"type": "string", "minLength": 1},
+                    "lines": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 1}}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "required": [

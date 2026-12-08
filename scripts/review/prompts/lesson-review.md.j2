@@ -201,8 +201,9 @@ when expected is present it is one contiguous substring copied character for cha
 
 Lesson locations:
 Tab identifiers in locations and scopes are the engine's ASCII keys: `urok`, `slovnyk`, `vpravy`, `resursy`.
+A location that quotes the lesson title, sidebar label, description or job printed above the tabs uses `tab: "page"` (locations only, never a scope).
 `locations: [{ tab: "urok", activity: "a1", item: 0, quote: "..." }]`
-Inside vpravy, specify activity and item index (0-indexed). The quote must occur inside that unit of the pinned lesson (the rules below say how it is compared).
+Use the tab where the activity appears. Specify its id and the zero-based item index for item text. For an activity-wide instruction or prompt, specify its id and omit `item`.
 For an absence finding, provide `locations: []` and a `scope` (`{ tab: "urok" }` or `{ tab: "vpravy", activity: "a1" }`).
 
 Evidence branches:
@@ -241,9 +242,13 @@ A return that breaks these rules is refused before recording or recorded as REJE
 - `expected`, when present, is a substring of the stored result of at least one receipt the finding cites (the `expected` rule above).
 - Every location `quote` has visible text: it is not empty, and not only whitespace or stress marks.
 - The tab, activity and item a location names match a unit of the lesson together (the tab, plus the activity and item when named); a scope's `tab` is one of the known tab names (it is accepted even when the lesson has no units in that tab, which is the case of an absence finding about a missing tab) and its `activity`, when supplied, is an activity of at least one unit of the lesson.
-- Every location `quote` occurs inside the text of the units its location names (a location that names only a tab covers the whole tab). The comparison folds Unicode to NFC and drops combining acute and grave accents (stress marks) on both sides before matching; case, spacing and punctuation are not normalised, so copy the characters as the text has them.
-- A location in `vpravy` names both `activity` and `item`.
+- Every location `quote` occurs inside the text of the units its location names (a location that names only a tab covers the whole tab as the page prints it: its units, visible audio credits, every printed line of `urok`, `slovnyk` and `resursy` including a gloss printed after a word, flashcard faces, and a vocabulary card's headword, question, examples and forms line; `page` covers the page header; a component prop the page does not display, such as a vocabulary card's `translation` or `pos`, is not lesson text). The comparison folds Unicode to NFC and drops combining acute and grave accents (stress marks) on both sides before matching; case, spacing and punctuation are not normalised, so copy the characters as the text has them.
+- A location in `vpravy` names an activity unless it quotes a visible audio credit in that tab.
 - A finding with `locations: []` (an absence finding) carries a `scope` with a `tab` (`urok`, `slovnyk`, `vpravy` or `resursy`); in `vpravy` too it is the `tab` that is required, and an `activity` is optional and is checked only when supplied. A finding with locations carries no `scope`.
+
+Run the recorder's validator on your return before you answer, when your harness lets you run commands (never on AGY, where "AGY tool use" above rules out commands). Save the finished return to a file, then run, from the repository root:
+`.venv/bin/python -m scripts.review.validate <return file> --draft --json --manifest {{ manifest.inputs.provenance.path | replace(".provenance.yaml", ".manifest.yaml") }} --document {{ manifest.inputs.provenance.path | replace(".provenance.yaml", ".expanded.yaml") }}`
+Fix every rejection it prints, for example `check_missing` for a check such as `no_filler_prose` that the return leaves out, then run it again; answer when it prints `"ok": true`. Keep the `prompt_sha256` placeholder exactly as printed, because the draft check accepts it and the recorder fills it. The draft check does not resolve receipts; the recorder checks them against this attempt's ledger. Without command access, check the return against every rule above by hand.
 
 ### Return Schema Template:
 ```yaml
@@ -341,17 +346,23 @@ Under `activities` (plan review) or `job` and `activity` (lesson review), assess
 recap/checkpoint/embedded closing step's approved plan task, including embedded recaps
 when the manifest is not marked recap. The module digest and earlier teaching steps
 provide the taught context; declare an evidence gap if the applicable built context is absent.
-Judge usefulness, Ukrainian processing and a real contextual choice/personalization/
-recombination. Reject disguised copying, Ukrainian bypass, wholesale model copying,
-or an untaught construction even when every lemma is available. Cite the actual task.
+Judge usefulness and a real contextual choice/personalization/recombination; for
+non-orientation recaps (every closing lesson outside `kind: about` at an `a1-orientation`
+position), also require Ukrainian processing and reject disguised copying, Ukrainian bypass,
+wholesale model copying, or an untaught construction even when every lemma is available.
+An English practical orientation recap on a closing `kind: about` lesson at an `a1-orientation`
+position requires no Ukrainian production and is not a Ukrainian bypass. Cite the actual task.
 Early A1 is defined by activity_instruction: [en] in immersion_table.yaml, not position.
 Require English context, instructions and observable criteria (they may quote the taught
 Ukrainian the learner says, reads or chooses) and no story-question closure in early A1.
 Quoted Ukrainian in those English fields is teacher metalanguage, not learner print or
 inventory evidence: confirm each quoted form and construction is taught before the step.
 Arc D4's story-question shape is superseded for A1 by arc section 9 (#10105). A story is optional support. Later A1 may use supported comprehension.
-Orientation requires explicit a1-orientation: English narration, Ukrainian overview
-exemplars only, no advisory share or core additions; English practical orientation recap
-requires no Ukrainian production. A1 has no module structural minimums in fresh payloads;
+At an explicit `a1-orientation` position, orientation applies per lesson to `kind: about`
+lessons only (R-30, C-9741): English narration, Ukrainian overview exemplars only, no
+advisory share or core additions, and an English practical orientation recap requiring no
+Ukrainian production when an `about` lesson closes the module. Non-`about` lessons at an
+`a1-orientation` position take the normal cumulative-core A1 band, may introduce recorded
+core words, and follow normal A1 practical recap expectations. A1 has no module structural minimums in fresh payloads;
 lesson_structural_minimums_not_calibrated remains. A2+ contracts are unchanged.
 {% endif %}

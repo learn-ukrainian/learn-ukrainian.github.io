@@ -39,8 +39,8 @@ tree: a tracked v1 file that is missing or unreadable on disk (a sparse checkout
 refuses the manifest (``v1_totals_unavailable``) rather than pinning a false baseline.
 The document names the v1 file and its sha256, so the freshness check also sees
 the v1 source change. ``inputs.v1_totals`` is the one input the schema does not
-require. New A1 manifests omit it under DEC-397F-A1CLEAN. The freshness check
-still checks the pins in historical manifests.
+require. Ordinary A1 plan-review manifests omit it. A1 adapt lineage belongs
+to the lesson provenance. The freshness check still checks historical pins.
 """
 
 from __future__ import annotations
@@ -176,7 +176,14 @@ def sha256_bytes(data: bytes) -> str:
 _CODE_ROOTS = ("schemas", "scripts")
 _PLAN_SCHEMA_REL = "schemas/module-plan-v2.schema.json"
 _PRE_REV2_PLAN_SCHEMA_SHA = "112982f5ff3a7477596a52dce0003e3c7cf9579c98a41eca068a31f6087776e2"
-# Receipt-proven A1 promotions from before revision 3 can retain these exact
+# Receipt-proven A1 promotions from before revision 3 (#13718), before the
+# about-lesson / overview_en plan revision (#13730), or before the per-lesson
+# R-30 orientation revision (C-9741 / D3), or before the writer-contract
+# about-lesson display Ukrainian rule (#13751, which changes only the contract's
+# doc_sha256 in the decisions record), or before the optional observe practice
+# and numeric option_range plan fields (#13782), or before the A1 adapt-mode
+# decisions (#13783) and the R2 ear-taught clip credit (#13729), both of which
+# change only doc_sha256 entries in the decisions record, can retain these exact
 # pre-revision pins. Both ends are pinned so a later input change still makes a
 # review stale.
 _A1_CHOICE_REVISION_PINS: dict[str, tuple[frozenset[str], str]] = {
@@ -184,8 +191,10 @@ _A1_CHOICE_REVISION_PINS: dict[str, tuple[frozenset[str], str]] = {
         frozenset({
             _PRE_REV2_PLAN_SCHEMA_SHA,
             "c6fe7a400a722b8e0d2b2377bf6c7d230ed9605b78088bcc9e472dc0f014cfca",
+            "a4cbe798ab4cf56ae56edd4530cf2c369c69ded77fe62687062629c6b5f8d8ad",
+            "d7da5509299b2985477a7443ffa801888e2b06010369651b25e724d0ec94e2c5",
         }),
-        "a4cbe798ab4cf56ae56edd4530cf2c369c69ded77fe62687062629c6b5f8d8ad",
+        "f669c531e5be8cd07291cc641bc3d162ece862338bd062c80411bb61834fe2e3",
     ),
     "scripts/curriculum/validate/placement_table.yaml": (
         frozenset({
@@ -201,15 +210,26 @@ _A1_CHOICE_REVISION_PINS: dict[str, tuple[frozenset[str], str]] = {
             "95fdd334462beb9e647322327db9cc94f0c13b5a567ddbc6575cf8c2155b6820",
             "e18e6bbcabc4f11c14f3f134f2e2302a9e6773efe45126d9a28c6c0ca588cd09",
             "6d358674cd0fc49023d3d74a8db65c1b8308cc322532e9695348fbea2c48df1c",
+            "aeccbbd4dc6b7cbde95d474ec4343f341fc673f879f8734bef62a358588de13c",
+            "78aa6b9aa0ddd9aed579028bed0c04413660d9dbf9a33eb64485d9dc6d6744d6",
+            "57440d14cca2a19c7becd1a644ac5d1a49b25e6866c0ee8c1470035dc34e8b46",
+            "f633214aaa62993925bfd3c6cf9a77173e156053a150c83259d97a1cad1a8380",
         }),
-        "8aa11fb724d21134fa21401bdfe86d1c77b6a5d9623e1e046bc21ae78484869c",
+        "f6377d0f8ebaf2289e7cda653924e205e0526d17911716701ff31a4642a90480",
+    ),
+    REQUIREMENTS_REL: (
+        frozenset({
+            "fbbe55990264441591b3158adb928621da26bf726c620729bcddd4f6b17ed67f",
+        }),
+        "331a3e0771cb2094072251898b35e6c2374af8d51938ef2b7f200e357a1559f0",
     ),
     "schemas/fresh-activity-constraints-v1.json": (
         frozenset({
             "baa0f94159cec8f95d29875b1246bd9d841d1cf6e7e89593acf5859cb0dce04c",
             "c64414d052261f33d4b406c141846a297092bef84fc525484061c1893c8bc5b8",
+            "a637df051ed4026610d598125256a9215e53f0c5c94f29052e0e8f0fd4c6c674",
         }),
-        "a637df051ed4026610d598125256a9215e53f0c5c94f29052e0e8f0fd4c6c674",
+        "b2442b572d7c3ab24f674f4eed49675d9c2d7e6bb1fab3959671760c9e1d7572",
     ),
 }
 

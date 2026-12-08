@@ -8,6 +8,15 @@
 > [`fresh-build-requirements.md`](fresh-build-requirements.md), [`fresh-build-plan-schema.md`](fresh-build-plan-schema.md),
 > the writer contract (#8431, body r3), the review contract (#8430, body r4).
 
+> **A1 (owner decision 2026-12-07, A1-PHASED-1207, `dec-021`).** A1 is built in adapt mode from
+> the old A1 course, phase by phase, as [`a1-cut-plan.md`](a1-cut-plan.md) and the requirements'
+> "A1 adapt mode" set out. For A1, the position 8 pilot runbook (§5), its plan stage for positions
+> 1–7 and the fresh-build A1 plans (`introduction-to-ukrainian` v26/v27, the module 2 wave) are
+> retired and kept as reference only; the cut map, with one review of it per phase, takes their
+> place. The adapt mode itself is engine work with its own design and cross-family design review.
+> The rules of §3 bind A1 unchanged, including rule 4 (a contract change goes to two independent
+> seats before implementation) and rule 7 (module acceptance). A2–B2 are unchanged.
+
 ## 1. What the build orchestrator inherits
 
 | Layer | Artifact | State on `main` (verify with the tool) |

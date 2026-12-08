@@ -7,8 +7,8 @@
 
 ## The rule
 
-**A new test must be able to fail for a real defect class; name that class in the test
-name or docstring.**
+**The CTO approves a specific new test only when it names the defect class it can fail for
+(in the test name or docstring) and falls in no D class.**
 
 D1–D7 are "do not write". K1–K13 are "must test". K (protected) is evaluated first and
 overrides every D class. Unresolved protection means keep the test.
@@ -19,32 +19,64 @@ review.
 
 ## Do not write (D1–D7)
 
-All qualifiers of a class must hold.
+All qualifiers of a class must hold. Each of the eleven
+[test-prune categories](https://github.com/agentic-machinery/machinery/blob/main/agents_extensions/shared/skills/test-prune/references/categories.md)
+(slug in backticks) falls in exactly one class below; the table after the list repeats the
+mapping.
 
-- **D1** asserts only what a runtime-enforced schema/validator already rejects AND another
-  kept test exercises that rejection. Python annotations are not runtime enforcement;
-  schema-rejection tests (e.g. agentic-machinery/machinery `tests/api/test_fleet_board_v1.py:80-110`) stay.
-- **D2** asserts only that a mock was called, where the call is not itself the contract.
-  Interaction contracts stay: dispatch destination, read-only access, no network/process
-  launch, exactly-once cleanup (e.g. `tests/test_mcp_sources_server.py:823-827`).
+- **D1** asserts only what something else already enforces, and that enforcer is kept:
+  a runtime-enforced schema/validator another kept test exercises, or a schema check, linter
+  or type checker that CI already runs and that fails on the same defect (imports, types,
+  syntax, schema-required fields: `lint-duplicate`), or the behaviour of Python, pytest or a
+  third-party library, whose own suite owns it (`library-behaviour`). Python annotations are
+  not runtime enforcement for untrusted input; schema-rejection tests (e.g. agentic-machinery/machinery `tests/api/test_fleet_board_v1.py:80-110`) stay.
+- **D2** asserts only that a mock was called or got the arguments the test passed, or that a
+  fake returned what the test told it to return (`mock-tautology`), where the call is not
+  itself the contract. Interaction contracts stay: dispatch destination, read-only access, no network/process launch,
+  exactly-once cleanup (e.g. `tests/test_mcp_sources_server.py:823-827`).
 - **D3** import/smoke test duplicated by a behaviour test AND not a clean-process
   startup/packaging test (`tests/test_delegate_import_clean.py:11-28` and
   `tests/test_source_clis_entrypoint.py:44-58` stay).
-- **D4** duplicate case: same semantic input partition, not merely the same code
-  path/assert shape (Unicode NEL/LS/PS cases in `tests/test_cli_tail_timeouts.py:120-140`
-  stay).
-- **D5** speed claim (wall-clock "is fast") or fixed real sleep to force ordering.
+- **D4** duplicate case or test: it takes a path with no new branch, boundary or input
+  partition (`duplicate-parametrization`), runs only code and assertions another passing test
+  already covers (`subsumed-by-coverage`), or is a slow end-to-end test whose assertions a
+  unit test already makes (`slow-duplicate-integration`). Name the covering test. A
+  different partition on the same code path is not a duplicate (Unicode NEL/LS/PS cases in
+  `tests/test_cli_tail_timeouts.py:120-140` stay).
+- **D5** speed claim (wall-clock "is fast"), fixed real sleep to force ordering, or other
+  dependence on wall-clock time or an ordering race (`timing-flaky`).
   Bounded-liveness/stall guards and documented budgets stay until an equivalent
   replacement passes (agentic-machinery/machinery `tests/api/test_context_cost.py`,
   agentic-machinery/machinery `tests/api/test_fleet_board_ops.py:92-120`). Deterministic-clock tests are never
   "timer" tests.
-- **D6** incidental wording/format assertions. Required CLI help sections and exit-code
+- **D6** change-detector assertions: incidental words, headings or line counts of Markdown,
+  rules, skills, help or messages (`prose-pinning`), or DOM, HTML, JSON key order or snapshot
+  text no consumer reads (`structure-pinning`), or a constant, default or config value equal
+  to its own literal (`config-echo`). Required CLI help sections and exit-code
   descriptions (`agents_extensions/shared/rules/cli-help-standard.md:11-26`; e.g.
-  `tests/hygiene/test_retention_engine_cli_help.py:19-24`) and operational messages that
-  are contracts stay.
-- **D7** retired path, only with verified absence of supported callers,
-  compatibility/migration/rollback use and historical readers; a governing doc alone is
-  not enough.
+  `tests/hygiene/test_retention_engine_cli_help.py:19-24`), operational messages that
+  are contracts, and output another component reads stay.
+- **D7** retired path or dead code (`dead-code`: a symbol no production path calls), only
+  with verified absence of supported callers (`git grep`), compatibility/migration/rollback
+  use and historical readers; a governing doc alone is not enough.
+
+| Test-prune category | Class |
+| --- | --- |
+| `subsumed-by-coverage` | D4 |
+| `config-echo` | D6 |
+| `lint-duplicate` | D1 |
+| `prose-pinning` | D6 |
+| `mock-tautology` | D2 |
+| `library-behaviour` | D1 |
+| `structure-pinning` | D6 |
+| `duplicate-parametrization` | D4 |
+| `dead-code` | D7 |
+| `slow-duplicate-integration` | D4 |
+| `timing-flaky` | D5 |
+
+K comes first for carve-outs: a clean-process import check is K10, a snapshot or structure
+that is itself a public output or contract another component reads is K10, and a test tied
+to a named bug is K7, so none of them is caught by a D class above.
 
 ## Must test (K1–K13, protected)
 
@@ -79,4 +111,8 @@ All qualifiers of a class must hold.
 ## In review
 
 The `local-code-review` checklist (Step 5) asks every new test to name the defect class
-it can fail for, and reports low-signal patterns as non-blocking review diagnostics.
+it can fail for. A new or changed test in a D class is a finding the author fixes or
+drops, raised under rule 6 of
+[review policy §3](https://github.com/agentic-machinery/machinery/blob/main/agents_extensions/shared/skills/review-loop/references/policy.md#3-findings)
+(machinery PR #2271 adds the rule). A test the diff leaves untouched is out of scope; the
+weekly test-prune run owns it.

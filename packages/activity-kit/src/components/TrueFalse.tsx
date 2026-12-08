@@ -148,7 +148,12 @@ export interface TrueFalseProps {
   onComplete?: () => void;
 }
 
-export default function TrueFalse({ items, instruction, isUkrainian, onComplete }: TrueFalseProps) {
+interface TrueFalseHostProps extends TrueFalseProps {
+  /** Host-provided help with its interface language and accessible name. */
+  help?: React.ReactNode;
+}
+
+export default function TrueFalse({ items, instruction, isUkrainian, onComplete, help }: TrueFalseHostProps) {
   const [selections, setSelections] = useState<Record<number, boolean>>({});
   const completedRef = useRef(false);
 
@@ -177,7 +182,7 @@ export default function TrueFalse({ items, instruction, isUkrainian, onComplete 
       <div className={styles.activityHeader}>
         <span className={styles.activityIcon}>⚖️</span>
         <span>{headerLabel}</span>
-        <ActivityHelp activityType="true-false" isUkrainian={isUkrainian} />
+        {help ?? <ActivityHelp activityType="true-false" isUkrainian={isUkrainian} />}
       </div>
       {instruction && (
         <p className={styles.instruction}><strong>{instruction}</strong></p>

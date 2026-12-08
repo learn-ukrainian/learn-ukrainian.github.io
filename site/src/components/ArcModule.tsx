@@ -18,8 +18,22 @@ export function ArcScopeCount({ kind, count }: { kind: ArcScopeKind; count: numb
   return <ChromeDual en={both.en} uk={both.uk} />;
 }
 
+const CYRILLIC_CHAR = '\\p{Script=Cyrillic}[\\u0300\\u0301]*';
+const CYRILLIC_WORD = `(?:${CYRILLIC_CHAR})+(?:['\\u2019\\u02BC-](?:${CYRILLIC_CHAR})+)*`;
+const CYRILLIC_RUN_RE = new RegExp(`(${CYRILLIC_WORD}(?:[ \\t]+${CYRILLIC_WORD})*)`, 'gu');
+
+function renderOverviewParagraph(paragraph: string): ReactNode {
+  const parts = paragraph.split(CYRILLIC_RUN_RE);
+  if (parts.length === 1) return paragraph;
+  return parts.map((part, index) => {
+    if (!part) return null;
+    return index % 2 === 1 ? <span key={index} lang="uk">{part}</span> : part;
+  });
+}
+
 export default function ArcModule({ level, position }: ArcModuleProps): ReactNode {
   const { scope } = position;
+  const overview = position.overview_en?.trim() || null;
   return (
     <div className={layout.container} data-arc-module={position.slug}>
       <header className={styles.header}>
@@ -36,6 +50,14 @@ export default function ArcModule({ level, position }: ArcModuleProps): ReactNod
           {position.is_checkpoint && <span className={styles.checkpoint}><ChromeText k="arc.checkpoint" /></span>}
         </p>
       </header>
+
+      {overview && (
+        <section className={styles.overview} data-arc-overview lang="en">
+          {overview.split(/\n\s*\n/).map((paragraph, index) => (
+            <p key={index}>{renderOverviewParagraph(paragraph.trim())}</p>
+          ))}
+        </section>
+      )}
 
       {scope && (
         <ul className={styles.scope}>

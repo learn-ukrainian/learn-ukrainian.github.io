@@ -19,7 +19,9 @@ because the plan contract does not make any of it an invariant of a valid plan:
 - M3 (note): a token the plan quotes («…», "…", “…”, '…' or backticks; never unquoted prose) that resolves only to out-of-allowlist records. A token
   that resolves to no store record, or that is spelled like a syllable (one vowel,
   only letters the lesson has taught) and so may be the syllable the plan teaches
-  rather than the word it collides with, is not_checked.
+  rather than the word it collides with, is not_checked. In an ``about`` lesson a quoted word no allowed
+  record spells is a display form (writer contract §2a): it is looked up in VESUM and reported
+  (display_unattested) only when VESUM does not attest it; an unreadable VESUM is vesum_unavailable.
 - M5 (note): the plan contract sets no CEFR ceiling for core vocabulary.
 
 Dropped under the #9138 residual policy (a rule with another false-positive class goes):
@@ -37,14 +39,16 @@ plus the letters this plan introduces through that lesson.
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from functools import cached_property
 from pathlib import Path
 
+from scripts.curriculum.resolver.narrow import display_attested, display_spellings
 from scripts.practice.euphony_stem_engine import VOWELS as VOWEL_LETTERS
 
 from ..arc.loader import ArcPosition
-from . import codes
+from . import codes, quote_bytes
 from .cross import LevelPlans, collect_introductions
 from .pack import WordRecord, WordStore
 from .report import Outcome, Report
@@ -76,6 +80,23 @@ def tokens_of(text: str) -> list[str]:
     return list(seen)
 
 
+def _display_words(text: str) -> list[str]:
+    """The quoted Ukrainian words of text as spelled (case kept), once each, without affixes.
+
+    A token written with a hyphen before or after it inside its quote (`«-ечок»`) is an affix, not a word: the engine
+    admits it only beside a printed word that contains it, which the plan cannot show, so it is not looked up."""
+    seen: dict[str, None] = {}
+    for quoted in _QUOTED.finditer(text):
+        span = next(group for group in quoted.groups() if group is not None)
+        for match in _TOKEN.finditer(span):
+            if (match.start() > 0 and span[match.start() - 1] == "-") or span[match.end() : match.end() + 1] == "-":
+                continue
+            word = match.group(0).translate(_APOSTROPHES)
+            if len(_LETTER.findall(word)) >= 2:
+                seen.setdefault(word)
+    return list(seen)
+
+
 def _names_letter(text: str, letter: str) -> bool:
     """Whether letter stands alone in text (not inside a longer run of letters)."""
     pattern = rf"(?<![{CYRILLIC_LETTER_CLASS}]){re.escape(letter)}(?![{CYRILLIC_LETTER_CLASS}])"
@@ -101,6 +122,11 @@ class Gates:
     level_plans: LevelPlans
     words_path: Path
     not_checked_rules: set[str] = field(default_factory=set)
+    #: --strict: a lookup the run could not make fails the run instead of being reported as not_checked.
+    strict: bool = field(default=False, kw_only=True)
+    #: --not-checked-when-unavailable vesum: the run declares an environment without VESUM (the CI runner), so an
+    #: undecided lookup stays a not_checked line under --strict too, and says why.
+    vesum_declared_unavailable: bool = field(default=False, kw_only=True)
 
     # -- shared state ---------------------------------------------------------
 
@@ -190,6 +216,19 @@ class Gates:
     def unchecked(self, code: str, message: str, lesson: int | None, step: str | None = None) -> None:
         self.report.not_checked.append(Outcome(code, message, lesson, step))
 
+    def lookup_unavailable(self, rule: str, detail: str) -> None:
+        """VESUM could not be read: the gate's lookup outcome is unknown, never a pass.
+
+        Outside --strict it is a not_checked line; --strict (plan-promote) needs every gate decided, so
+        there it fails the run, unless the run declared an environment without VESUM. Findings the gate decided from
+        local evidence are reported before this."""
+        message = f"gate {rule} is undecided because VESUM is unavailable: {detail}"
+        if self.vesum_declared_unavailable:
+            message += " (declared by --not-checked-when-unavailable vesum)"
+        outcome = Outcome(codes.VESUM_UNAVAILABLE, message)
+        failing = self.strict and not self.vesum_declared_unavailable
+        (self.report.failures if failing else self.report.not_checked).append(outcome)
+
     def skip(self, rule: str, reason: str) -> None:
         if rule in self.not_checked_rules:
             return
@@ -238,8 +277,9 @@ class Gates:
 
     # -- M3 -------------------------------------------------------------------
 
-    def check_tokens(self) -> None:
+    def check_tokens(self, lookup: Callable[[list[str]], set[str]] | None = None) -> None:
         lessons = self.plan["lessons"]
+        about: list[tuple[dict, str, str | None, list[str]]] = []
         for index, lesson in enumerate(lessons):
             sources = [
                 (f"step {step['id']} teach text", step["id"], step["teach"])
@@ -256,6 +296,16 @@ class Gates:
             allowed = self.allowed_ids(index, "M3")
             if allowed is None:
                 return
+            if lesson["kind"] == "about":
+                # The engine prints an about lesson's quoted forms without records when VESUM attests them
+                # (writer contract §2a); only the forms no allowed record spells are looked up.
+                for where, step_id, text in sources:
+                    shown = [
+                        word for word in _display_words(text) if not self.index.get(word.casefold(), set()) & allowed
+                    ]
+                    if shown:
+                        about.append((lesson, where, step_id, shown))
+                continue
             taught = (self.taught_through or {}).get(lesson["n"], set())
             for where, step_id, text in sources:
                 unresolved, syllables = [], []
@@ -295,6 +345,31 @@ class Gates:
                         step_id,
                     )
 
+        if about:
+            self._check_about_display(about, lookup or quote_bytes.vesum_lookup)
+
+    def _check_about_display(
+        self, about: list[tuple[dict, str, str | None, list[str]]], lookup: Callable[[list[str]], set[str]]
+    ) -> None:
+        """M3 for an about lesson: a quoted form no allowed record spells must be one VESUM attests (§2a)."""
+        try:
+            keys = {key for *_rest, words in about for word in words for key in display_spellings(word)}
+            listed = lookup(sorted(keys))
+        except quote_bytes.VesumUnavailable as error:
+            self.lookup_unavailable("M3", f"an about lesson's quoted forms are checked against VESUM ({error})")
+            return
+        for lesson, where, step_id, words in about:
+            unattested = [word for word in words if not display_attested(word, listed)]
+            if unattested:
+                self.note(
+                    codes.DISPLAY_UNATTESTED,
+                    f"{where} quotes {', '.join(repr(word) for word in unattested)}, which no allowed record spells "
+                    f"and VESUM does not attest; about lesson {lesson['n']} may print a Ukrainian example without a "
+                    "record only when VESUM attests it, so the build fails it with display_unattested (gate M3)",
+                    lesson["n"],
+                    step_id,
+                )
+
     # -- M5 -------------------------------------------------------------------
 
     def check_cefr(self) -> None:
@@ -329,9 +404,21 @@ def check_mechanical(
     arc: list[ArcPosition] | None,
     level_plans: LevelPlans,
     words_path: Path,
+    strict: bool = False,
+    vesum_declared_unavailable: bool = False,
 ) -> None:
     """Run gates M1, M3 and M5 on a plan that already passed the schema."""
-    gates = Gates(report, plan, level, store, arc, level_plans, words_path)
+    gates = Gates(
+        report,
+        plan,
+        level,
+        store,
+        arc,
+        level_plans,
+        words_path,
+        strict=strict,
+        vesum_declared_unavailable=vesum_declared_unavailable,
+    )
     gates.check_step_letters()
     gates.check_tokens()
     gates.check_cefr()

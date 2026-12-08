@@ -11,9 +11,21 @@ import yaml
 
 from scripts.build.fresh import assemble, runner
 from scripts.build.fresh.draft_schema import validate_draft
-from scripts.build.fresh.listening import model_target
+from scripts.build.fresh.listening import model_target, printed_listening_target
+from scripts.curriculum.evidence import lesson_lock
 from scripts.curriculum.resolver.inputs import Allowlist
-from tests.build.test_fresh_assemble import make_text_record, make_video_record, make_word_record
+from scripts.generate_mdx.resources import format_resources_for_mdx
+from tests.build.test_fresh_assemble import (
+    make_draft,
+    make_pack,
+    make_plan,
+    make_plan_lesson,
+    make_text_record,
+    make_video_record,
+    make_word_record,
+    make_words_store,
+    seed_publication_registry,
+)
 from tests.build.test_fresh_runner import _fixture, _run_contract
 from tests.curriculum.resolver.evidence_helpers import receipt_sources  # noqa: F401
 
@@ -303,7 +315,6 @@ def test_listening_renderer_keeps_host_beside_options_and_is_shippable(tmp_path:
     if channel:
         assert '<YouTubeVideo client:only="react" url="https://www.youtube.com/watch?v=g4Bh-lqzd48"' in mdx
     else:
-        assert "[https://www.youtube.com/watch?v=g4Bh-lqzd48](https://www.youtube.com/watch?v=g4Bh-lqzd48)" in mdx
         assert "[Unknown]" not in mdx
         assert "[V-1]" not in mdx
     quiz = next(line for line in mdx.splitlines() if line.startswith("<Quiz "))
@@ -312,6 +323,37 @@ def test_listening_renderer_keeps_host_beside_options_and_is_shippable(tmp_path:
         host["label"] = "Ukrainian Lessons Podcast"
     assert assemble.component_props_from_jsx(quiz)["questions"][0]["host"] == host
     assert '"target_record": "W-1"' in mdx
+    assert "[№ 1](https://www.youtube.com/watch?v=g4Bh-lqzd48)" in mdx
+
+
+def test_scored_clip_title_hidden_on_resources():
+    """A learner cannot read a scored listening answer in a Resources link."""
+    titles = ["Dictation answer", "Option answer", "Other option", "Guided model", "Duplicate title"]
+    clips = []
+    for number, title in enumerate(titles, 1):
+        url = f"/audio/a1/clip-{number if number < 5 else 1}.mp3"
+        clip = make_video_record(number, url, "Audio publisher")
+        clip.update(title=title, audio_source={"author": "Speaker", "url": "https://example.test/credits"})
+        clips.append(clip)
+    lesson = {
+        "videos": [{"evidence": clip["id"]} for clip in clips],
+        "activities": [
+            {"practice": [
+                {"host": {"kind": "video", "ref": "V-1"}},
+                {"host": {"kind": "video", "ref": "V-4"}, "guided": True},
+            ]},
+            {"item_kinds": [{"kind": "listening", "options_from": "clips", "option_records": ["V-2", "V-3"]}]},
+        ],
+    }
+
+    entries = assemble.build_resursy_entries(lesson, make_pack(videos=clips), adapt_letters=set())
+    rendered = format_resources_for_mdx({"audio": [entry for _, _, entry in entries]})
+    for number in (1, 2, 3, 5):
+        url = clips[number - 1]["url"]
+        assert f'<a href={{"{url}"}}>№ {number}</a>' in rendered
+        assert titles[number - 1] not in rendered
+    assert '<a href={"/audio/a1/clip-4.mp3"}>Guided model</a>' in rendered
+    assert rendered.count('<a href={"https://example.test/credits"}>Audio: Speaker, Audio publisher</a>') == 5
 
 
 def test_formula_record_as_listening_video_target_admitted_by_model_target_and_check_4():
@@ -348,3 +390,155 @@ def test_formula_record_as_listening_video_target_admitted_by_model_target_and_c
     assert model_target("W-294", "V-1", pack, words) == (None, "listening_target_invalid")
     row, _ = runner.check_4_activities(draft, plan["lessons"][0], words, pack, level="a1")
     assert (row["code"], row["layer"]) == ("listening_target_invalid", "pack")
+
+
+def test_scored_listening_target_not_printed_outside_check_model(tmp_path, monkeypatch):
+    """Reject printed dictation answers and keep numbered Resources titles out of Vocabulary."""
+    word = make_word_record(1, "мама")
+    words = make_words_store(words=[word])
+    clip = make_video_record(1, "/audio/a1/letter-a.mp3", "Audio publisher")
+    clip.update(
+        title="Mom",
+        models={"letters": ["А"], "words": ["W-1"], "segment": None},
+        audio_source={"author": "Speaker", "url": "https://example.test/credits"},
+    )
+    (tmp_path / "site/public/audio/a1").mkdir(parents=True)
+    (tmp_path / "site/public/audio/a1/letter-a.mp3").write_bytes(b"ID3")
+    pack = make_pack(videos=[clip])
+    lesson = make_plan_lesson(
+        1,
+        [
+            {
+                "id": "s1",
+                "kind": "teach",
+                "introduces": {"letters": ["А"], "grammar": [], "vocabulary": []},
+                "practice": ["a1"],
+            }
+        ],
+        core_words=[word],
+        videos=[{"evidence": "V-1", "use": "By ear"}],
+        activities=[
+            {
+                "id": "a1",
+                "type": "observe",
+                "placement": "inline",
+                "focus": "Write the first two responses, then echo the clip as the Asker.",
+                "practice": [
+                    {"host": {"kind": "video", "ref": "V-1"}},
+                    {},
+                    {"host": {"kind": "video", "ref": "V-1"}, "guided": True},
+                ],
+            }
+        ],
+    )
+    lesson["inventory"]["phonetics"] = {"letters": ["А"], "sounds": []}
+    plan = make_plan(lessons=[lesson])
+    monkeypatch.setattr(
+        assemble, "planned_state", lambda *a, **kw: SimpleNamespace(letters={}, cumulative_core_count=0, waiver=None)
+    )
+    monkeypatch.setattr(lesson_lock, "check_lesson_lock", lambda *a, **kw: (True, ""))
+    monkeypatch.setattr(
+        lesson_lock, "compute_lesson_lock", lambda *a, **kw: {"lessons": [{"n": 1, "entry_sha256": "0" * 64}]}
+    )
+    seed_publication_registry(tmp_path)
+
+    def render(after_activity):
+        draft = make_draft(
+            steps=[
+                {
+                    "id": "s1",
+                    "blocks": [
+                        {"kind": "video", "ref": "V-1", "target_record": "W-1"},
+                        {"kind": "activity", "ref": "a1"},
+                        {"kind": "prose", "text": "Asker. Play the clip and echo it.", "explains": ["W-1"]},
+                        *after_activity,
+                    ],
+                }
+            ]
+        )
+        draft["activities"] = [
+            {
+                "id": "a1",
+                "instruction": "Write the letters in rows 1 and 2. Play the clip and echo it in row 3.",
+                "examples": ["А а", "А", "Asker"],
+                "prompt": "Compare your letter and take the other role.",
+            }
+        ]
+        draft["inputs"]["adapt_sha256"] = "a" * 64
+        expanded, provenance = assemble.assemble_expanded_document(
+            draft,
+            plan,
+            pack,
+            words,
+            "a1",
+            "sample-slug",
+            1,
+            repo_root=tmp_path,
+            ear_only_words=frozenset({"W-1"}),
+            adapt_letters=frozenset({"а"}),
+        )
+        assert {unit["tab"]: unit["text"] for unit in expanded["units"] if unit["block"] in {"audio_V-1", "res_V-1"}} == {
+            "slovnyk": "Mom",
+            "resursy": "№ 1",
+        }
+        return assemble.check_9_stress_and_render(
+            expanded,
+            draft,
+            plan,
+            pack,
+            words,
+            {"tokens": []},
+            "a1",
+            "sample-slug",
+            1,
+            repo_root=tmp_path,
+            provenance_doc=provenance,
+            ear_only_words=frozenset({"W-1"}),
+        )
+
+    clean = render([])
+    assert clean.passed, clean.to_dict()
+    assert "Asker. Play the clip and echo it." in clean.artifacts["mdx"]
+    mdx = clean.artifacts["mdx"]
+    vocabulary = mdx.split('<TabItem label="Словник — Vocabulary">', 1)[1].split("</TabItem>", 1)[0]
+    resources = mdx.split('<TabItem label="Ресурси — Resources">', 1)[1].split("</TabItem>", 1)[0]
+    assert "**Mom**" in vocabulary
+    assert 'src={"/audio/a1/letter-a.mp3"} aria-label={"Mom"}' in vocabulary
+    assert '<a href={"/audio/a1/letter-a.mp3"}>№ 1</a>' in resources
+    observe = next(line for line in mdx.splitlines() if line.startswith("<Observe ") and "practice=" in line)
+    assert observe.count('"guided": true') == 1
+
+    # A credit may contain the answer itself. The emitted blind row reveals it with the model.
+    credited = observe.replace("Audio: Speaker", "Audio: А а", 1)
+    assert printed_listening_target(mdx.replace(observe, credited), lesson, {"a1": [credited]}) is None
+
+    # If the renderer puts that credit before Check, fail even when the credit does not spell the answer.
+    early_credit = observe.replace('{"audio":', '{"guided": true, "audio":', 1)
+    leak = printed_listening_target(mdx.replace(observe, early_credit), lesson, {"a1": [early_credit]})
+    assert leak is not None
+    assert (leak.code, leak.layer, leak.activity, leak.item) == (
+        "blind_practice_credit_visible", "engine", "a1", "dictation row 1",
+    )
+    assert "is visible before Check" in leak.reason("test lesson")
+
+    leaked = render([{"kind": "prose", "text": "Cover the printed answer below: А а.", "explains": ["W-1"]}])
+    assert not leaked.passed
+    assert (leaked.check, leaked.code, leaked.layer, leaked.activity) == (9, "listening_target_printed", "writer", "a1")
+    assert leaked.reason.startswith(
+        "listening_target_printed: a1/sample-slug lesson 1, activity a1 dictation row 1: its answer 'А а' is printed at "
+    )
+    assert "'Cover the printed answer below: А а.'" in leaked.reason
+
+    build_resources = assemble.build_resursy_entries
+
+    def restore_answer_title(*args, **kwargs):
+        entries = build_resources(*args, **kwargs)
+        if kwargs.get("warnings") is not None:
+            entries[0][2]["title"] = "А а"
+        return entries
+
+    monkeypatch.setattr(assemble, "build_resursy_entries", restore_answer_title)
+    leaked = render([])
+    assert (leaked.check, leaked.passed, leaked.code, leaked.token) == (
+        9, False, "scored_listening_resource_title", "V-1",
+    )

@@ -18,11 +18,13 @@ capitalised-lemma records only.
 
 from __future__ import annotations
 
+from collections.abc import Collection, Sequence
 from dataclasses import dataclass
 from typing import Any
 
 from scripts.curriculum.evidence import codes as evidence_codes
-from scripts.curriculum.evidence import tags
+from scripts.curriculum.evidence import formulas, tags
+from scripts.curriculum.evidence.word_records import is_formula
 
 from .inputs import Allowlist
 from .tokenize import Token, lookup_form
@@ -33,6 +35,21 @@ class Candidate:
     record_id: str
     record: dict[str, Any]
     form: dict[str, Any]
+
+
+@dataclass(frozen=True)
+class FormulaPart:
+    lookup: str
+    capitalised_part: bool
+    capitalised_lemma: bool
+    usable: tuple[Candidate, ...]
+    marked: tuple[Candidate, ...]
+
+
+@dataclass(frozen=True)
+class FormulaEntry:
+    record_id: str
+    parts: tuple[FormulaPart, ...]
 
 
 def learner_usable(form: dict[str, Any]) -> bool:
@@ -48,16 +65,150 @@ def lower_first(text: str) -> str:
     return text[:1].lower() + text[1:]
 
 
+def display_spellings(spelling: str) -> list[str]:
+    """The spellings VESUM is asked for an about lesson's display term (writer contract §2a).
+
+    The word, and each part of a hyphenated compound, as spelled and, when capitalised (a sentence start, a title
+    such as «Пересопницьке Євангеліє», a name), with its first letter lowered."""
+    keys: list[str] = []
+    parts = spelling.split("-")
+    for part in (spelling, *(parts if len(parts) > 1 else ())):
+        if part:
+            keys.append(part)
+            if part[:1].isupper():
+                keys.append(lower_first(part))
+    return list(dict.fromkeys(keys))
+
+
+def display_attested(spelling: str, listed: Collection[str]) -> bool:
+    """Whether VESUM attests a display term, given the spellings VESUM lists (`listed`).
+
+    A spelling is attested as written or, when capitalised, with its first letter lowered; a lower-case spelling
+    never borrows a capitalised entry (русь is not Русь). A hyphenated compound is attested whole or by every part."""
+
+    def hit(part: str) -> bool:
+        return bool(part) and (part in listed or (part[:1].isupper() and lower_first(part) in listed))
+
+    parts = spelling.split("-")
+    return hit(spelling) or (len(parts) > 1 and all(hit(part) for part in parts))
+
+
 class FormIndex:
     """Plain form -> candidates, in record id order then store form order."""
 
     def __init__(self, allowlist: Allowlist):
         self.usable: dict[str, list[Candidate]] = {}
         self.marked: dict[str, list[Candidate]] = {}
+        compiled_formulas: list[FormulaEntry] = []
         for record_id, record in allowlist.records.items():
+            if is_formula(record):
+                entry = self._compile_formula(record_id, record, allowlist)
+                if entry is not None:
+                    compiled_formulas.append(entry)
+                continue
             for form in record.get("forms") or []:
                 target = self.usable if learner_usable(form) else self.marked
                 target.setdefault(lookup_form(form["form"]), []).append(Candidate(record_id, record, form))
+        self.formulas: tuple[FormulaEntry, ...] = tuple(compiled_formulas)
+
+    @staticmethod
+    def _compile_formula(record_id: str, record: dict[str, Any], allowlist: Allowlist) -> FormulaEntry | None:
+        text = record.get("text")
+        parts = record.get("parts")
+        if not isinstance(text, str) or not isinstance(parts, list) or not parts:
+            return None
+        try:
+            run = formulas.tokens(text)
+        except ValueError:
+            return None
+        if len(run) != len(parts) or any(
+            not isinstance(part, dict) or not isinstance(part.get("form"), str) or not isinstance(part.get("word"), str)
+            for part in parts
+        ):
+            return None
+        if [tok.text for tok in run] != [part["form"] for part in parts]:
+            return None
+        compiled_parts: list[FormulaPart] = []
+        for tok, part in zip(run, parts, strict=True):
+            part_rec = allowlist.formula_parts.get(part["word"]) or allowlist.records.get(part["word"])
+            if part_rec is None or is_formula(part_rec):
+                return None
+            cap_lemma = capitalised_lemma(part_rec)
+            expected_lookup = tok.lookup if cap_lemma else (lower_first(tok.lookup) if tok.capitalised else tok.lookup)
+            usable_cands: list[Candidate] = []
+            marked_cands: list[Candidate] = []
+            for form in part_rec.get("forms") or []:
+                if lookup_form(form["form"]) == expected_lookup:
+                    cand = Candidate(record_id, part_rec, form)
+                    (usable_cands if learner_usable(form) else marked_cands).append(cand)
+            compiled_parts.append(
+                FormulaPart(
+                    lookup=expected_lookup,
+                    capitalised_part=tok.capitalised,
+                    capitalised_lemma=cap_lemma,
+                    usable=tuple(usable_cands),
+                    marked=tuple(marked_cands),
+                )
+            )
+        return FormulaEntry(record_id, tuple(compiled_parts))
+
+    @staticmethod
+    def _part_matches_token(part: FormulaPart, token: Token, *, is_first: bool) -> bool:
+        if not token.capitalised:
+            return not part.capitalised_lemma and token.lookup == part.lookup
+        if part.capitalised_lemma:
+            return token.lookup == part.lookup
+        if token.sentence_initial or (is_first and part.capitalised_part):
+            return lower_first(token.lookup) == part.lookup
+        return False
+
+    def formula_matches(
+        self,
+        unit_text: str,
+        tokens: Sequence[Token | None],
+        *,
+        record_id: str | None = None,
+    ) -> tuple[dict[int, list[Candidate]], dict[int, list[Candidate]], set[int]]:
+        """Match intact allowlisted formula spans against a unit's lookup tokens.
+
+        Returns ``(usable_by_pos, marked_by_pos, multiword_positions)`` so multi-word
+        formulas resolve intact without leaking bare parts or colliding with lexical records.
+        """
+        usable_by_pos: dict[int, list[Candidate]] = {}
+        marked_by_pos: dict[int, list[Candidate]] = {}
+        multiword_positions: set[int] = set()
+        if not self.formulas or not tokens:
+            return usable_by_pos, marked_by_pos, multiword_positions
+        total = len(tokens)
+        for formula in self.formulas:
+            if record_id is not None and formula.record_id != record_id:
+                continue
+            length = len(formula.parts)
+            if length > total:
+                continue
+            for start in range(total - length + 1):
+                window = [tok for tok in tokens[start : start + length] if tok is not None]
+                if len(window) != length:
+                    continue
+                if any(
+                    not (gap := unit_text[window[j].end : window[j + 1].start]) or not all(ch.isspace() for ch in gap)
+                    for j in range(length - 1)
+                ):
+                    continue
+                if not all(
+                    self._part_matches_token(formula.parts[j], window[j], is_first=(j == 0))
+                    for j in range(length)
+                ):
+                    continue
+                for j, part in enumerate(formula.parts):
+                    pos = start + j
+                    if part.usable:
+                        usable_by_pos.setdefault(pos, []).extend(part.usable)
+                    if part.marked:
+                        marked_by_pos.setdefault(pos, []).extend(part.marked)
+                    if length > 1:
+                        multiword_positions.add(pos)
+        return usable_by_pos, marked_by_pos, multiword_positions
 
     @staticmethod
     def _select(pool: dict[str, list[Candidate]], token: Token) -> list[Candidate]:

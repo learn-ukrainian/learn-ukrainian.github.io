@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useBakedActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
 import directStyles from './Direct.module.css';
 
 interface VocabEntry {
@@ -26,7 +27,7 @@ interface VocabEntry {
    * @schemaDescription Examples value consumed by this component.
    * @ukrainianText true
    */
-  examples: string[];
+  examples?: string[];
   /**
    * @schemaDescription Category label used by the activity.
    * @ukrainianText true
@@ -105,7 +106,8 @@ function SingleVocabCard({
       <div className={directStyles.vocabCardContent}>
         <div className={directStyles.vocabCardWord}>{entry.word}</div>
 
-        {entry.forms && entry.forms.length > 0 && (
+        {/* A forms line that only repeats the headword (ні → ні) adds nothing. */}
+        {entry.forms && entry.forms.some((form) => form !== entry.word) && (
           <div className={directStyles.vocabCardForms}>
             {entry.forms.join(', ')}
           </div>
@@ -139,7 +141,7 @@ function SingleVocabCard({
           </div>
         )}
 
-        {entry.examples.length > 0 && (
+        {entry.examples && entry.examples.length > 0 && (
           <ul className={directStyles.vocabCardExamples}>
             {entry.examples.map((ex, i) => (
               <li key={i}>{ex}</li>
@@ -164,8 +166,9 @@ function SingleVocabCard({
 export default function VocabCard({
   words,
   title,
-  isUkrainian = true,
+  isUkrainian: bakedIsUkrainian,
 }: VocabCardProps) {
+  const isUkrainian = useBakedActivityIsUkrainian(bakedIsUkrainian, true);
   if (!words || words.length === 0) return null;
 
   const headerLabel =

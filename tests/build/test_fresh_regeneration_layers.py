@@ -20,6 +20,24 @@ from tests.build.test_fresh_runner import _fixture as lesson_fixture
 from tests.curriculum.resolver.evidence_helpers import receipt_sources  # noqa: F401
 
 
+def test_adapt_hash_preserves_non_adapt_writer_identity():
+    """Defect class: opt-in adapt inputs alter the existing task ID or regeneration input bytes."""
+    before = {
+        "plan_sha256": "1" * 64, "pack_lock": "2" * 64, "words_lock": "3" * 64,
+        "card_sha256": "4" * 64, "prompt_sha256": "5" * 64,
+    }
+    ordinary = regeneration.writer_inputs(before, "4" * 64, "5" * 64)
+    assert lock.yaml_bytes(ordinary) == lock.yaml_bytes(before)
+    assert regeneration.writer_task_id("a1", "fixture", 2, 1, "high", ordinary) == (
+        "write-a1-fixture-2-1-b2109e22d8-high"
+    )
+    adapted = regeneration.writer_inputs({**before, "adapt_sha256": "6" * 64}, "4" * 64, "5" * 64)
+    assert adapted == {**before, "adapt_sha256": "6" * 64}
+    assert regeneration.writer_task_id("a1", "fixture", 2, 1, "high", adapted) == (
+        "write-a1-fixture-2-1-36792c4095-high"
+    )
+
+
 @pytest.fixture
 def context(tmp_path, monkeypatch):
     level, slug, plans, evidence, state, _ = module_fixture(tmp_path)

@@ -24,7 +24,7 @@
     "react-dom": ">=18"
   },
   "devDependencies": {
-    "@types/react": "^19.3.0"
+    "@types/react": "^19.3.3"
   },
   "scripts": {
     "generate:types": "node scripts/generate-types.mjs"

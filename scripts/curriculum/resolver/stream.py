@@ -12,7 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -20,12 +20,14 @@ from typing import Any
 import yaml
 
 from scripts.curriculum.evidence import lock, tags
+from scripts.curriculum.evidence.word_records import is_formula
 from scripts.verification import stress
 
 from . import ambiguity, codes
 from .classify import Classified, classify_unit, is_proper_noun
-from .inputs import Allowlist, ExpandedDocument, ResolverError
-from .narrow import FormIndex, common_features, lookup_keys
+from .inputs import Allowlist, ExpandedDocument, ResolverError, Unit
+from .narrow import FormIndex, capitalised_lemma, common_features, display_attested, display_spellings, lookup_keys
+from .tokenize import HYPHENS, SENTENCE_END, tokenize
 
 PROGRESS_EVERY = 500
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -92,6 +94,141 @@ def _entry(item: Classified) -> dict[str, Any]:
     }
 
 
+DISPLAY = codes.skipped(codes.ABOUT_DISPLAY)
+
+
+def _affix_sides(item: Classified) -> tuple[bool, bool]:
+    """Whether the span marks the token as an affix: a hyphen before it, after it (`-еньк-`, `-ечок`, `за-`)."""
+    text, token = item.unit.text, item.token
+    return (
+        token.start > 0 and text[token.start - 1] in HYPHENS,
+        token.end < len(text) and text[token.end] in HYPHENS,
+    )
+
+
+def display_keys(item: Classified) -> list[str]:
+    """The spellings VESUM is asked for a display term; an affix is never looked up (`_decide_display`)."""
+    return [] if any(_affix_sides(item)) else display_spellings(item.token.lookup)
+
+
+def _block(unit: Unit) -> tuple[Any, ...]:
+    return (unit.tab, unit.step, unit.activity, unit.item, unit.block)
+
+
+def _sentence(units: Sequence[Unit], index: int) -> tuple[list[int], str]:
+    """The quoted-term units of the sentence holding `units[index]`, and its other text.
+
+    The sentence runs, within the unit's block, from the last sentence end (. ! ? …) before the unit to the first
+    after it; only text outside quoted terms ends a sentence."""
+    key = _block(units[index])
+    quoted, other = [index], []
+    i = index - 1
+    while i >= 0 and _block(units[i]) == key:
+        text = units[i].text
+        if units[i].role == "quoted_term":
+            quoted.append(i)
+        else:
+            cut = max(text.rfind(ch) for ch in SENTENCE_END)
+            other.append(text[cut + 1 :])
+            if cut >= 0:
+                break
+        i -= 1
+    i = index + 1
+    while i < len(units) and _block(units[i]) == key:
+        text = units[i].text
+        if units[i].role == "quoted_term":
+            quoted.append(i)
+        else:
+            ends = [found for found in (text.find(ch) for ch in SENTENCE_END) if found >= 0]
+            other.append(text[: min(ends)] if ends else text)
+            if ends:
+                break
+        i += 1
+    return sorted(quoted), " ".join(other)
+
+
+def _decide_display(
+    display: list[tuple[dict[str, Any], Classified]],
+    tokens: list[dict[str, Any]],
+    expanded: ExpandedDocument,
+    analyses: dict[str, list[dict[str, Any]]],
+) -> None:
+    """Admit or fail an about lesson's display terms: quoted-term tokens no allowlist record spells.
+
+    A display term is admitted (`skipped:about_display`: printed as written, without a record or a stress mark) when
+    VESUM attests it and its sentence carries English. An affix is attested when an admitted display word or a
+    record-resolved word of the same sentence contains it at the position its hyphens mark (`-еньк-` inside the word,
+    `-ечок` at its end, `за-` at its start). The English is checked as present, not as a correct gloss: that is the
+    lesson review's (writer contract §2a)."""
+    units = expanded.units
+    sentences: dict[int, tuple[list[int], bool]] = {}
+
+    def sentence(index: int) -> tuple[list[int], bool]:
+        if index not in sentences:
+            quoted, other = _sentence(units, index)
+            sentences[index] = (quoted, any(token.kind == "latin" for token in tokenize(other)))
+        return sentences[index]
+
+    words = [(entry, item) for entry, item in display if not any(_affix_sides(item))]
+    affixes = [(entry, item) for entry, item in display if any(_affix_sides(item))]
+    for entry, item in words:
+        found = {key: analyses.get(key, []) for key in display_keys(item)}
+        entry["analyses"] = found
+        if display_attested(item.token.lookup, {key for key, rows in found.items() if rows}):
+            entry["class"] = DISPLAY
+            continue
+        described = "; ".join(
+            f"{key}: {', '.join(sorted({f'{a["lemma"]} ({a["pos"]})' for a in rows})) or 'none'}"
+            for key, rows in found.items()
+        )
+        entry["class"] = codes.DISPLAY_UNATTESTED
+        entry["message"] = (
+            f"about lesson display term {item.token.text!r} has no allowlist record and VESUM does not attest it; "
+            f"VESUM analyses by spelling: {described}"
+        )
+    by_unit: dict[int, list[dict[str, Any]]] = {}
+    for token in tokens:
+        by_unit.setdefault(token["unit_index"], []).append(token)
+    affix_ids = {id(entry) for entry, _item in affixes}
+    for entry, item in affixes:
+        before, after = _affix_sides(item)
+        affix = item.token.lookup.casefold()
+        grounding = [
+            token["lookup"].casefold()
+            for index in sentence(item.unit.index)[0]
+            for token in by_unit.get(index, [])
+            if id(token) not in affix_ids and (token["class"] == DISPLAY or token["candidates"])
+        ]
+        if any(
+            len(word) > len(affix)
+            and (
+                (before and after and affix in word[1:-1])
+                or (before and not after and word.endswith(affix))
+                or (after and not before and word.startswith(affix))
+            )
+            for word in grounding
+        ):
+            entry["class"] = DISPLAY
+            continue
+        entry["class"] = codes.DISPLAY_UNATTESTED
+        entry["message"] = (
+            f"about lesson display affix {item.unit.text!r} is not part of an attested word quoted in its sentence "
+            "at the position its hyphens mark"
+        )
+    for entry, item in display:
+        if entry["class"] != DISPLAY:
+            continue
+        if sentence(item.unit.index)[1]:
+            # Only an admitted term is a skipped surface: consumers skip that surface before reading the class.
+            entry["surface"] = codes.SKIPPED
+        else:
+            entry["class"] = codes.DISPLAY_UNGLOSSED
+            entry["message"] = (
+                f"about lesson display term {item.token.text!r} has no allowlist record and its sentence carries "
+                "no English to gloss it"
+            )
+
+
 def resolve(
     expanded: ExpandedDocument,
     allowlist: Allowlist,
@@ -106,61 +243,100 @@ def resolve(
     index = FormIndex(allowlist)
     mapper = tags.TagMapper(report=report)
     cross_check = ambiguity.StressCrossCheck(sources)
-    classified = [item for unit in expanded.units for item in classify_unit(unit, allowlist)]
-
+    classified: list[Classified] = []
     tokens: list[dict[str, Any]] = []
     reports: list[dict[str, Any]] = []
     outside: list[tuple[dict[str, Any], Classified]] = []
-    total = len(classified)
-    for position, item in enumerate(classified, 1):
-        entry = _entry(item)
-        if not item.needs_lookup:
-            entry["class"] = item.final
-            if item.surface == codes.GLOSS_REF:
-                entry["candidates"] = [item.token.lookup] if item.final == codes.RESOLVED else []
-                if item.final == codes.RESOLVED:
-                    entry["selected"] = {"record": item.token.lookup, "forms": [], "stressed": None}
-            if item.message:
-                entry["message"] = item.message
-        else:
-            candidates = index.candidates(item.token)
-            name_match = any(c.record_id in allowlist.name_ids for c in candidates)
-            if is_proper_noun(
-                item.token, capitalised_record_match=index.capitalised_match(item.token), name_match=name_match
-            ):
-                entry["surface"] = codes.PROPER_NOUN
-            if not candidates and item.unit.index in source_quote_units:
-                entry["surface"] = codes.SKIPPED
-                entry["class"] = codes.skipped("source_quote")
-            elif not candidates:
-                entry["class"] = codes.LEMMA_OUTSIDE_STATE
-                marked = index.marked_candidates(item.token)
-                if marked:
-                    entry["marked"] = [
-                        {"record": c.record_id, "tags": c.form["tags"], "markers": c.form.get("markers") or []}
-                        for c in marked
-                    ]
-                outside.append((entry, item))
+    display: list[tuple[dict[str, Any], Classified]] = []
+    unit_batches = [(unit, classify_unit(unit, allowlist)) for unit in expanded.units]
+    total = sum(len(batch) for _, batch in unit_batches)
+    position = 0
+    for unit, unit_items in unit_batches:
+        pinned_formula_id: str | None = None
+        if unit.tab == "slovnyk" and unit.role == "record_print" and isinstance(unit.block, str):
+            for prefix in ("core_", "inc_"):
+                if unit.block.startswith(prefix):
+                    candidate_id = unit.block[len(prefix) :]
+                    if is_formula(allowlist.records.get(candidate_id)):
+                        pinned_formula_id = candidate_id
+                    break
+        lookup_tokens = [item.token if item.needs_lookup else None for item in unit_items]
+        formula_usable, formula_marked, multiword_positions = index.formula_matches(
+            unit.text, lookup_tokens, record_id=pinned_formula_id
+        )
+        for idx, item in enumerate(unit_items):
+            position += 1
+            classified.append(item)
+            entry = _entry(item)
+            if not item.needs_lookup:
+                entry["class"] = item.final
+                if item.surface == codes.GLOSS_REF:
+                    entry["candidates"] = [item.token.lookup] if item.final == codes.RESOLVED else []
+                    if item.final == codes.RESOLVED:
+                        entry["selected"] = {"record": item.token.lookup, "forms": [], "stressed": None}
+                if item.message:
+                    entry["message"] = item.message
             else:
-                decision = ambiguity.decide(candidates, label=allowlist.label, spelling=item.token.lookup)
-                entry["class"] = decision.klass
-                entry["candidates"] = decision.record_ids
-                entry["readings"] = [r.to_dict() for r in decision.readings]
-                entry["features"] = common_features(candidates, mapper)
-                entry["selected"] = decision.selected
-                if decision.klass in codes.OPEN_CLASSES:
-                    entry["provenance"] = None
-                if decision.message:
-                    entry["message"] = decision.message
-                for found in cross_check(candidates):
-                    reports.append({**found, "unit": entry["unit"], "offset": entry["offset"], "token": entry["token"]})
-        tokens.append(entry)
-        if report and (position % PROGRESS_EVERY == 0 or position == total):
-            report(f"tokens: {position}/{total}")
+                f_cands = formula_usable.get(idx, [])
+                l_cands = index.candidates(item.token)
+                if f_cands and (pinned_formula_id is not None or idx in multiword_positions or not l_cands):
+                    candidates = f_cands
+                elif f_cands:
+                    candidates = l_cands + f_cands
+                else:
+                    candidates = l_cands
+                name_match = any(c.record_id in allowlist.name_ids for c in candidates)
+                cap_match = index.capitalised_match(item.token) or any(
+                    capitalised_lemma(c.record) for c in f_cands
+                )
+                if is_proper_noun(item.token, capitalised_record_match=cap_match, name_match=name_match):
+                    entry["surface"] = codes.PROPER_NOUN
+                if not candidates and item.unit.index in source_quote_units:
+                    entry["surface"] = codes.SKIPPED
+                    entry["class"] = codes.skipped("source_quote")
+                elif (
+                    allowlist.display_terms
+                    and item.unit.role == "quoted_term"
+                    and (not candidates or any(_affix_sides(item)))
+                ):
+                    # An affix is never a word, even when a record spells the same letters (-в, в).
+                    display.append((entry, item))
+                elif not candidates:
+                    entry["class"] = codes.LEMMA_OUTSIDE_STATE
+                    marked = index.marked_candidates(item.token) + formula_marked.get(idx, [])
+                    if marked:
+                        entry["marked"] = [
+                            {"record": c.record_id, "tags": c.form["tags"], "markers": c.form.get("markers") or []}
+                            for c in marked
+                        ]
+                    outside.append((entry, item))
+                else:
+                    decision = ambiguity.decide(candidates, label=allowlist.label, spelling=item.token.lookup)
+                    entry["class"] = decision.klass
+                    entry["candidates"] = decision.record_ids
+                    entry["readings"] = [r.to_dict() for r in decision.readings]
+                    entry["features"] = common_features(candidates, mapper)
+                    entry["selected"] = decision.selected
+                    if decision.klass in codes.OPEN_CLASSES:
+                        entry["provenance"] = None
+                    if decision.message:
+                        entry["message"] = decision.message
+                    for found in cross_check(candidates):
+                        reports.append(
+                            {**found, "unit": entry["unit"], "offset": entry["offset"], "token": entry["token"]}
+                        )
+            tokens.append(entry)
+            if report and (position % PROGRESS_EVERY == 0 or position == total):
+                report(f"tokens: {position}/{total}")
 
+    keys = sorted(
+        {key for _entry_, item in outside for key in lookup_keys(item.token)}
+        | {key for _entry_, item in display for key in display_keys(item)}
+    )
+    analyses = sources.verify_words(keys).raw if keys else {}
+    if display:
+        _decide_display(display, tokens, expanded, analyses)
     if outside:
-        keys = sorted({key for _entry_, item in outside for key in lookup_keys(item.token)})
-        analyses = sources.verify_words(keys).raw
         for entry, item in outside:
             found = {key: analyses.get(key, []) for key in lookup_keys(item.token)}
             entry["analyses"] = found
@@ -214,7 +390,9 @@ def load_allowlist(
     evidence_dir: Path | None = None,
     allow_missing_prior: bool = False,
 ) -> Allowlist:
-    """Planned learner state (#8414) ∪ this lesson's core ∪ incidental, by record."""
+    """Planned learner state (#8414) ∪ this lesson's core ∪ incidental, by record.
+
+    A `kind: about` lesson's allowlist also admits display terms (`Allowlist.display_terms`)."""
     from scripts.curriculum.learner_state import PlannedStateError, planned_state
     from scripts.curriculum.validate.loader import PlanError, load_plan
 
@@ -259,6 +437,7 @@ def load_allowlist(
         name_ids=frozenset(state.name_ids),
         letters=frozenset(letters),
         label=f"plan {level}/{slug} lesson {n}",
+        display_terms=lesson.get("kind") == "about",
     )
 
 

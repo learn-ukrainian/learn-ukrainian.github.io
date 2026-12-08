@@ -243,6 +243,7 @@ def _validate(paths: dict) -> object:
         manifest_path=paths["manifest"],
         lesson_path=paths["lesson"],
         ledger_path=paths["ledger"],
+        repo_root=paths["manifest"].parent,
     )
 
 
@@ -563,14 +564,25 @@ def test_valid_plan_and_lesson_reviews(tmp_path: Path) -> None:
     lesson_dir = tmp_path / "lesson-case"
     lesson_dir.mkdir()
     paths = _layout(lesson_dir)
+    page = lesson_dir / "1.mdx"
+    page.write_text(
+        '<TabItem label="Resources">\n'
+        '- 🎧 <a href={"/play.mp3"}>Clip</a> — <a href={"https://example.test"}>Credit &amp; source</a>\n'
+        '</TabItem>\n',
+        encoding="utf-8",
+    )
+    _dump(paths["manifest"], {"kind": "lesson", "inputs": {"lesson": {"path": "1.mdx", "sha256": _sha(page)}}})
+    paths["digest"] = _sha(paths["manifest"])
     receipt = _record(paths["ledger"], manifest=paths["digest"], result="alpha-item-text is attested")
+    finding = _finding(evidence={"receipt": receipt})
+    finding["locations"].append({"tab": "resursy", "quote": "Credit & source"})
     _dump(
         paths["review"],
         _review(
             kind="lesson",
             manifest_hash=paths["digest"],
             checks=_lesson_checks(["F-01"]),
-            findings=[_finding(evidence={"receipt": receipt})],
+            findings=[finding],
         ),
     )
     lesson = _validate(paths)
@@ -1797,3 +1809,40 @@ def test_ulif_good_word_cannot_launder_an_unverified_quote():
     bad = {"status": "unverified", "verified": False, "entries": [{"canonical_headword": "bad quote", "verified": False}]}
     facts = classify_outcome("query_ulif_records", "ok", json.dumps({"records": [good, bad]}), arguments={})
     assert facts == {"call_status": "ok", "hits": 0, "status": "unavailable", "unavailable": True}
+
+
+@pytest.mark.parametrize(("narration_block", "accepted"), [(3, True), (4, False)])
+def test_a_quote_across_inline_spans_of_one_block_is_accepted_but_not_across_blocks(
+    tmp_path: Path, narration_block: int, accepted: bool
+) -> None:
+    """Defect class: quote across inline span boundary.
+
+    The assembler stores one printed sentence as a quoted_term span and a narration span of the same
+    block. A verbatim quote crossing them must validate (on base it fails with quote_not_in_unit
+    because spans were joined with a newline). The same two texts in different blocks must still be
+    refused with QUOTE_NOT_IN_UNIT, so the fix cannot let a quote run across unrelated blocks.
+    """
+    paths = _layout(tmp_path)
+    lesson = _lesson()
+    span = {"tab": "urok", "step": "s1", "activity": None, "item": None}
+    lesson["units"] += [
+        {**span, "block": 3, "role": "quoted_term", "text": "графіті"},
+        {**span, "block": narration_block, "role": "narration", "text": " — graffiti — on the walls"},
+    ]
+    _dump(paths["lesson"], lesson)
+    receipt = _record(paths["ledger"], manifest=paths["digest"], result="alpha-item-text is attested")
+    location = {"tab": "urok", "quote": "графі́ті — graffiti — on the walls"}
+    _dump(
+        paths["review"],
+        _review(
+            kind="lesson",
+            manifest_hash=paths["digest"],
+            checks=_lesson_checks(["F-01"]),
+            findings=[_finding(locations=[location], evidence={"receipt": receipt})],
+        ),
+    )
+    result = _validate(paths)
+    if accepted:
+        assert result.ok, result.rejections
+    else:
+        assert _codes(result) == {codes.QUOTE_NOT_IN_UNIT}

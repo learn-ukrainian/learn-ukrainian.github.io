@@ -19,7 +19,7 @@
         "grammar": {"$ref": "#/$defs/file"}, "validate_report": {"$ref": "#/$defs/file"},
         "pack_verify_report": {"$ref": "#/$defs/file"},
         "v1_totals": {"$ref": "#/$defs/file",
-          "$comment": "The mapped v1 module's activity totals (#9166). New A1 manifests omit this pin under DEC-397F-A1CLEAN. Other levels write it. Historical manifests may include or omit it."}
+          "$comment": "The mapped v1 module's activity totals (#9166). Ordinary A1 plan reviews omit this pin. Other levels write it. A1 adapt lineage belongs to the lesson provenance. Historical manifests may include or omit this pin."}
       }
     },
     "learner_state": {"type": "object", "additionalProperties": false,

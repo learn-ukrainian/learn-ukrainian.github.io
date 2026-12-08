@@ -1,9 +1,10 @@
 import React, { useState, useMemo } from 'react';
+import { useBakedActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
 import styles from './Activities.module.css';
 import ActivityHelp from './ActivityHelp';
 import { pickChipColor } from './chipColors';
 import { shuffleNotCorrect } from './utils';
-import { toGraphemes } from './graphemes';
+import { stripStress, toGraphemes } from './graphemes';
 
 interface AnagramQuestionProps {
   /**
@@ -37,7 +38,8 @@ export function AnagramQuestion({ scrambled, answer, hint, explanation, isUkrain
   // Parse scrambled letters (space-separated) and shuffle so they're never in correct order
   const letters = useMemo(() => {
     const rawLetters = scrambled.split(' ').filter(l => l.trim());
-    const correctOrder = toGraphemes(answer);
+    // Tiles carry no stress marks; compare their order with the unstressed answer.
+    const correctOrder = toGraphemes(stripStress(answer));
 
     // Shuffle ensuring letters are NOT in the correct answer order
     const shuffled = shuffleNotCorrect(rawLetters, correctOrder);
@@ -113,7 +115,8 @@ export function AnagramQuestion({ scrambled, answer, hint, explanation, isUkrain
   };
 
   const userAnswer = selectedLetters.map(l => l.char).join('');
-  const isCorrect = userAnswer.toLowerCase() === answer.toLowerCase();
+  // The answer may carry stress marks (Приві́т) that no tile has.
+  const isCorrect = stripStress(userAnswer).toLowerCase() === stripStress(answer).toLowerCase();
 
   const placeholderLabel = isUkrainian ? 'Перетягніть літери сюди, щоб скласти слово...' : 'Drag letters here to form the word...';
   const checkBtnLabel = isUkrainian ? 'Перевірити' : 'Check Answer';
@@ -256,7 +259,8 @@ interface AnagramProps {
   isUkrainian?: boolean;
 }
 
-export default function Anagram({ items, instruction, children, isUkrainian }: AnagramProps) {
+export default function Anagram({ items, instruction, children, isUkrainian: bakedIsUkrainian }: AnagramProps) {
+  const isUkrainian = useBakedActivityIsUkrainian(bakedIsUkrainian);
   const headerLabel = isUkrainian ? 'Переставте літери' : 'Unscramble the Letters';
 
   return (

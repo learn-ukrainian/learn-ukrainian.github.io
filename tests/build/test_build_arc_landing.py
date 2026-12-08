@@ -13,6 +13,7 @@ import yaml
 from scripts.build import build_arc_landing as gen
 from scripts.build import build_landing_pages
 from scripts.curriculum.arc.loader import ArcPosition, load_arc
+from scripts.curriculum.validate import loader as plan_loader
 
 pytestmark = pytest.mark.reads_content
 
@@ -42,16 +43,18 @@ def _write_yaml(path: Path, data: dict) -> None:
     path.write_text(yaml.safe_dump(data, allow_unicode=True), encoding="utf-8")
 
 
-def _plan(root: gen.Roots, slug: str, lessons: int, title: str = "Назва модуля") -> None:
-    _write_yaml(
-        root.plans / f"{slug}.yaml",
-        {
-            "plan_schema": 2,
-            "slug": slug,
-            "title": title,
-            "lessons": [{"n": n, "title": f"Урок {n}"} for n in range(1, lessons + 1)],
-        },
-    )
+def _plan(
+    root: gen.Roots, slug: str, lessons: int, title: str = "Назва модуля", *, overview_en: str | None = None
+) -> None:
+    payload: dict = {
+        "plan_schema": 2,
+        "slug": slug,
+        "title": title,
+        "lessons": [{"n": n, "title": f"Урок {n}"} for n in range(1, lessons + 1)],
+    }
+    if overview_en is not None:
+        payload["overview_en"] = overview_en
+    _write_yaml(root.plans / f"{slug}.yaml", payload)
 
 
 def _scope(root: gen.Roots, slug: str) -> None:
@@ -241,18 +244,22 @@ def test_malformed_state_file_fails_loudly(root: gen.Roots) -> None:
 
 
 def test_plan_supplies_title_lessons_and_scope(root: gen.Roots) -> None:
-    _plan(root, "alpha", 3, title="Звуки і привіт")
+    overview = "This module teaches the first letters and sounds so learners can read simple Ukrainian words."
+    _plan(root, "alpha", 3, title="Звуки і привіт", overview_en=overview)
     _scope(root, "alpha")
     files = _generated(root, _arc("alpha", "beta"))
     alpha, beta = json.loads(files[root.data_json])["positions"]
 
     assert alpha["title_uk"] == "Звуки і привіт"
+    assert alpha["overview_en"] == overview
     assert alpha["lessons"] == 3
     assert alpha["lesson_numbers"] == [1, 2, 3]
     assert alpha["lesson_titles"] == ["Урок 1", "Урок 2", "Урок 3"]
     assert alpha["scope"] == {"letters": 13, "grammar_points": 2, "core_lemmas": 30}
     assert 'title: "Звуки і привіт · Title of alpha"' in files[root.docs / "alpha" / "index.mdx"]
-    assert (beta["title_uk"], beta["lessons"], beta["scope"], beta["lesson_titles"]) == (None, None, None, [])
+    assert (beta["title_uk"], beta["overview_en"], beta["lessons"], beta["scope"], beta["lesson_titles"]) == (
+        None, None, None, None, []
+    )
     assert beta["lesson_numbers"] == []
     assert 'title: "Title of beta"' in files[root.docs / "beta" / "index.mdx"]
 
@@ -434,9 +441,15 @@ def test_replacement_does_not_inherit_a_bare_approve(root):
     assert _states(root, _arc("alpha")) == {"alpha": "planned"}
 
 
-def test_recorded_retired_stubs_and_orphan_exclusions_are_exact(root):
+def test_recorded_retired_stubs_and_orphan_exclusions_are_exact(root, monkeypatch):
     _plan(root, "alpha", 1)
-    _retire(root, "alpha", routes=("old-route",))
+    _retire(root, "alpha", routes=("old-route", "alpha"))
+    monkeypatch.setattr(plan_loader, "REPO_ROOT", root.repo)
+    _write_yaml(root.repo / "docs/decisions/decisions.yaml", {"decisions": [{"id": "dec-021"}]})
+    inventory = root.plans / "_retired.yaml"
+    record = yaml.safe_load(inventory.read_text())
+    record["routes"].append({"slug": "alpha", "reactivated_by": "dec-021", "cut_map": "D1"})
+    _write_yaml(inventory, record)
     arc = _arc("alpha")
     files = _generated(root, arc)
     text = files[root.docs / "old-route/index.mdx"]
@@ -445,6 +458,7 @@ def test_recorded_retired_stubs_and_orphan_exclusions_are_exact(root):
     assert data["arc_kind"] == "retired" and "Retired" in data["title"]
     assert "sidebar" not in data and body == ""
     assert json.loads(files[root.data_json])["retired"] == [{"slug": "old-route", "old_position": 3}]
+    assert "arc_kind: module" in files[root.docs / "alpha/index.mdx"]
     gen.write_files(files)
     assert gen.orphan_pages(root, arc) == []
     orphan = root.docs / "unrecorded/index.mdx"

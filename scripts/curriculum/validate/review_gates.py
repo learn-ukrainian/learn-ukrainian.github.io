@@ -616,29 +616,11 @@ def _spelling(text: str) -> str:
 @dataclass
 class ReviewGates(Gates):
     pack: Pack = field(kw_only=True)
-    #: --strict: a lookup the run could not make fails the run instead of being reported as not_checked.
-    strict: bool = field(default=False, kw_only=True)
-    #: --not-checked-when-unavailable vesum: the run declares an environment without VESUM (the CI runner), so an
-    #: undecided lookup stays a not_checked line under --strict too, and says why.
-    vesum_declared_unavailable: bool = field(default=False, kw_only=True)
     #: The plan's tree; C7 checks recap quote rights against its source registry and owned-rights overlay (#13494).
     repo_root: Path | None = field(default=None, kw_only=True)
 
     def fail(self, code: str, message: str, lesson: int | None, step: str | None = None) -> None:
         self.report.failures.append(Outcome(code, message, lesson, step))
-
-    def lookup_unavailable(self, rule: str, detail: str) -> None:
-        """VESUM could not be read: the gate's lookup outcome is unknown, never a pass.
-
-        Outside --strict it is a not_checked line; --strict (plan-promote) needs every gate decided, so
-        there it fails the run, unless the run declared an environment without VESUM. Findings the gate decided from
-        local evidence are reported before this."""
-        message = f"gate {rule} is undecided because VESUM is unavailable: {detail}"
-        if self.vesum_declared_unavailable:
-            message += " (declared by --not-checked-when-unavailable vesum)"
-        outcome = Outcome(codes.VESUM_UNAVAILABLE, message)
-        failing = self.strict and not self.vesum_declared_unavailable
-        (self.report.failures if failing else self.report.not_checked).append(outcome)
 
     @staticmethod
     def _activity_step(lesson: dict, activity_id: str) -> str | None:
@@ -931,8 +913,14 @@ class ReviewGates(Gates):
             return
         orientation = any(p.position == self.plan["arc_ref"]["position"] and p.band_key == "a1-orientation"
                           for p in self.arc or [])
-        if orientation and any(lesson["inventory"]["vocabulary"]["core"] for lesson in self.plan["lessons"]):
-            self.fail(codes.ORIENTATION_CORE_WORDS, "English orientation adds zero core words", None)
+        if orientation:
+            for lesson in self.plan["lessons"]:
+                if lesson["kind"] == "about" and lesson["inventory"]["vocabulary"]["core"]:
+                    self.fail(
+                        codes.ORIENTATION_CORE_WORDS,
+                        "English orientation (about lessons) adds zero core words",
+                        lesson["n"],
+                    )
         base, _base_reason = self._base_layer
         earlier, _earlier_reason = self._earlier_introduced
         available = set(base or ()) | set(earlier or ())
@@ -944,8 +932,11 @@ class ReviewGates(Gates):
                 core |= {entry["evidence"] for lesson in prior["lessons"]
                          for entry in lesson["inventory"]["vocabulary"]["core"]}
         seen: set[str] = set()
+        has_closing = False
         for lesson in self.plan["lessons"]:
             closing = lesson["kind"] in {"recap", "checkpoint"} or lesson.get("closes_with_recap", False)
+            if closing:
+                has_closing = True
             tasks = [step for step in lesson["steps"] if "task" in step]
             if closing and not tasks:
                 self.fail(codes.A1_RECAP_MIGRATION_REQUIRED,
@@ -979,7 +970,7 @@ class ReviewGates(Gates):
                         self.fail(codes.RECAP_TASK_INVENTORY, "recap grammar unavailable before this step", lesson["n"], step_id)
                     if not step.get("evidence") or not set(step["evidence"]) <= self.pack.ids:
                         self.fail(codes.RECAP_TASK_INVENTORY, "recap requires known evidence", lesson["n"], step_id)
-                    band = "a1-orientation" if orientation else immersion_config.compute_immersion_band(
+                    band = "a1-orientation" if (orientation and lesson["kind"] == "about") else immersion_config.compute_immersion_band(
                         "a1", self.plan["arc_ref"]["position"], {"cumulative_vocabulary": len(core - set(base or ()))})["key"]
                     early = get_immersion_table()[band]["roles"]["activity_instruction"] == ["en"]
                     linked = set(step.get("practice") or [])
@@ -1007,6 +998,12 @@ class ReviewGates(Gates):
                 grammar |= set(introductions.get("grammar") or ())
                 taught |= {letter.casefold() for letter in introductions.get("letters") or ()}
             core |= {entry["evidence"] for entry in lesson["inventory"]["vocabulary"]["core"]}
+        if orientation and not has_closing:
+            self.fail(
+                codes.A1_RECAP_MIGRATION_REQUIRED,
+                "A1 orientation module lacks a closing lesson with an approved practical recap task (R-30, R-03)",
+                None,
+            )
 
     # -- C7 -------------------------------------------------------------------
 

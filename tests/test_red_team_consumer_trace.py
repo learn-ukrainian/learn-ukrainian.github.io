@@ -518,6 +518,9 @@ HANDLING = {
     "lu_machinery/fleet_comms/efficiency_metrics.py": "ignore",
     # The merge-queue gate lands nothing unless the recorder's status is success on each member's head.
     "lu_machinery/ci/queue_review_gate.py": "accept-as-approval",
+    # 0.1.98 (machinery ee9cfc1d9): an exact-head APPROVE makes release_cut return
+    # already_approved and skip the review dispatch; it never merges or enqueues.
+    "lu_machinery/release_cut.py": "accept-as-approval",
 }
 
 

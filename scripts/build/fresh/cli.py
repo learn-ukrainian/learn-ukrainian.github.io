@@ -5,6 +5,7 @@ Subcommands:
 - preflight: verify availability of evidence records, cited forms stress, and compute homographs
 - write: dispatch explicit writer seat, harvest result, validate draft schema, save state
 - build: run checks 1-12 for one lesson or an ordered module
+- publish: render reviewed routes for a module with a current APPROVE verdict
 - closure: recompute historical manifest staleness
 - plan-manifest: run pack-verify --strict on the provisional pack and write the plan-review attempt manifest
 - plan-promote: after an APPROVE plan review, promote the pack hash into the plan's evidence_ref.sha256
@@ -17,10 +18,12 @@ import argparse
 import hashlib
 import json
 import os
+import sqlite3
 import sys
+from contextlib import closing
 from functools import partial
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import yaml
 
@@ -29,13 +32,14 @@ if __package__ in (None, ""):  # run as a file: put the repository root on sys.p
 
 from scripts.build.fresh.draft_schema import LEVELS
 from scripts.build.fresh.immersion import lesson_immersion_payload
-from scripts.build.fresh.manifest import learner_state_sha256
+from scripts.build.fresh.manifest import learner_state_sha256, render_lesson_status
 from scripts.build.fresh.path_guard import (
     SLUG_RE,
     canary_state_dir,
     checked_existing_path,
     checked_path,
     checked_scratch_path,
+    public_diagnostic,
     validate_module,
 )
 from scripts.build.fresh.preflight import preflight_lesson
@@ -78,7 +82,7 @@ def _build_parser() -> argparse.ArgumentParser:
         prog="python -m scripts.build.fresh.cli",
         description=(
             "Fresh build engine E2 — prompts, preflight, writer dispatch, and ordered builds.\n"
-            "Use to render prompts, run preflights, write drafts, build lessons or modules, and recompute closure."
+            "Use to render prompts, run preflights, write drafts, build or publish modules, and recompute closure."
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=(
@@ -321,6 +325,7 @@ def _build_parser() -> argparse.ArgumentParser:
         epilog=(
             "Examples:\n"
             "  .venv/bin/python -m scripts.build.fresh build a1 sounds-letters-and-hello --lesson 1\n"
+            "  .venv/bin/python -m scripts.build.fresh build a1 sounds-letters-and-hello --lesson 2 --adapt --writer-seat codex:gpt-6.2-sol\n"
             "  .venv/bin/python -m scripts.build.fresh build a1 things-have-gender --lesson 1 --output-dir \"$LU_TASK_SCRATCH/sol-1\"\n\n"
             "Outputs:\n"
             "  Prints a JSON gate report; writes lesson-<n>.gates.yaml and other lesson state files under evidence/<level>/_state/<slug>/.\n"
@@ -343,6 +348,11 @@ def _build_parser() -> argparse.ArgumentParser:
     target = p_build.add_mutually_exclusive_group(required=True)
     target.add_argument("--lesson", "-n", type=int, help="Lesson number (1-indexed), e.g. 1")
     target.add_argument("--module", action="store_true", help="Build every lesson in order, recap last")
+    p_build.add_argument(
+        "--adapt",
+        action="store_true",
+        help="Adapt one A1 lesson with the locked selection under curriculum/l2-uk-en/evidence/a1/_state/<slug>/lesson-<n>.adapt.json",
+    )
     p_build.add_argument(
         "--output-dir", type=Path,
         help=(
@@ -377,6 +387,35 @@ def _build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=None,
         help="Repository root directory (default: auto-detected, or $LEARN_UKRAINIAN_REPO_ROOT / $REPO_ROOT)",
+    )
+
+    p_publish = subparsers.add_parser(
+        "publish",
+        help="Render reviewed lesson routes for a module with a current APPROVE verdict",
+        description=(
+            "Render reviewed visibility metadata for every lesson in an approved module.\n"
+            "Run after recording the module verdict, before opening the content PR."
+        ),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=(
+            "Examples:\n"
+            "  .venv/bin/python -m scripts.build.fresh publish a1 sounds-letters-and-hello\n\n"
+            "Outputs:\n"
+            "  Updates the module's generated MDX files, preserving the lesson content, and lists the routes as JSON.\n\n"
+            "Exit codes:\n"
+            "  0: All module lessons are rendered as reviewed.\n"
+            "  1: The verdict or lesson files could not be verified, or the write failed.\n\n"
+            "Related:\n"
+            "  scripts.review.fixloop verdict --check, fresh-build build program step 9, issue #13790"
+        ),
+    )
+    p_publish.add_argument("level", choices=LEVELS, help="Fresh-build level, such as a1")
+    p_publish.add_argument("slug", help="Module slug, such as sounds-letters-and-hello")
+    p_publish.add_argument(
+        "--repo-root",
+        type=Path,
+        default=None,
+        help="Repository root directory (default: auto-detected, or LEARN_UKRAINIAN_REPO_ROOT / REPO_ROOT)",
     )
 
     for name in ("requires-questions", "requires-record"):
@@ -752,6 +791,79 @@ def _stale_module_verdict_problems(level: str, slug: str, *, repo_root: Path) ->
         conn.close()
 
 
+def _publish_module(level: str, slug: str, *, repo_root: Path) -> list[str]:
+    from lu_machinery.lib.readonly_sqlite import SQLiteConnection
+    from lu_machinery.review import findings_db
+
+    from scripts.review import fixloop
+
+    state_dir = fixloop.state_dir(repo_root, level, slug)
+    verdict_path = state_dir / fixloop.MODULE_VERDICT_NAME
+    if not verdict_path.is_file():
+        raise ValueError(f"module_verdict_missing: {verdict_path.name}")
+    db = findings_db.db_path(level, repo_root)
+    if not db.is_file():
+        raise ValueError("module_verdict_database_missing: cannot verify the recorded verdict")
+
+    with closing(findings_db.connect(db)) as conn, findings_db.transaction(conn):
+        problems = fixloop.module_verdict_problems(
+            cast(SQLiteConnection, conn), level, slug, root=repo_root, params=findings_db.load_parameters()
+        )
+        if problems:
+            raise ValueError("module_verdict_stale: " + "; ".join(problems))
+        verdict = yaml.safe_load(verdict_path.read_bytes())
+        if verdict["verdict"] != "APPROVE":
+            codes = ", ".join(hold["code"] for hold in verdict["holds"])
+            raise ValueError(f"module_verdict_not_approved: {verdict['verdict']} ({codes})")
+
+        pages = {}
+        # Prepare the whole module before exposing any route. The pinned draft
+        # also lets a retry recognize an already written, identical projection.
+        for lesson in fixloop.plan_lessons(repo_root, level, slug):
+            n = lesson["n"]
+            relative = Path("site/src/content/docs") / level / slug / f"{n}.mdx"
+            page = checked_existing_path(repo_root, repo_root / relative, "site/src/content/docs")
+            if page != repo_root / relative:
+                raise ValueError(f"lesson_route_not_canonical: {relative}")
+            manifest = yaml.safe_load((state_dir / f"lesson-{n}.manifest.yaml").read_bytes())
+            pin = manifest["inputs"]["lesson"]
+            before = page.read_bytes()
+            draft = render_lesson_status(before, reviewed=False) or before
+            if pin != {"path": relative.as_posix(), "sha256": hashlib.sha256(draft).hexdigest()}:
+                raise ValueError(f"lesson_route_not_reviewed: {relative}")
+            reviewed = render_lesson_status(draft, reviewed=True)
+            if reviewed is None:
+                raise ValueError(f"lesson_route_not_fresh_draft: {relative}")
+            header = yaml.safe_load(reviewed.split(b"\n---\n", 1)[0][4:])
+            if not isinstance(header, dict) or header.get("build_status") != "reviewed" or "draft" in header:
+                raise ValueError(f"lesson_route_invalid_visibility: {relative}")
+            pages[page] = (before, reviewed)
+
+        if any(page.read_bytes() != before for page, (before, _) in pages.items()):
+            raise ValueError("lesson_route_changed: rerun verdict verification before publishing")
+        for page, (before, reviewed) in pages.items():
+            if before != reviewed:
+                lock.atomic_write(page, reviewed)
+
+    return [page.relative_to(repo_root).as_posix() for page in pages]
+
+
+def _run_publish_command(args: argparse.Namespace, repo_root: Path) -> int:
+    from lu_machinery.review.findings_db import FindingsDbError
+
+    from scripts.review.fixloop import FixLoopError
+
+    try:
+        pages = _publish_module(args.level, args.slug, repo_root=repo_root)
+    except (
+        OSError, sqlite3.Error, yaml.YAMLError, ValueError, KeyError, TypeError, PlanError, FindingsDbError, FixLoopError
+    ) as err:
+        print(public_diagnostic(str(err), repo_root), file=sys.stderr)
+        return 1
+    print(json.dumps({"build_status": "reviewed", "pages": pages}, sort_keys=True))
+    return 0
+
+
 def _run_plan_review_command(args: argparse.Namespace, repo_root: Path) -> int:
     """plan-manifest, plan-promote and plan-review-status: JSON on stdout, refusals as JSON on stderr."""
     from scripts.build.fresh import plan_manifest, plan_promote
@@ -798,6 +910,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.model is not None and not args.model.strip():
             parser.error("--model must name a model")
     elif args.command == "build":
+        if args.adapt and (args.level != "a1" or args.module or args.output_dir is not None):
+            parser.error("--adapt requires a1 --lesson with canonical lesson state")
         if args.site_dir is not None and args.output_dir is None:
             parser.error("--site-dir requires --output-dir")
         if args.output_dir is not None:
@@ -882,7 +996,7 @@ def main(argv: list[str] | None = None) -> int:
                 raise ValueError("resolution receipt belongs to another lesson")
             batch = requires_confirm.questions_from_draft(
                 draft,
-                {"lesson": identity, "activities": lesson_entry["activities"]},
+                {"lesson": identity, "activities": lesson_entry.get("activities") or []},
                 receipts.requirement_inputs(resolution["inputs"], draft),
             )
             questions_path = state_dir / f"lesson-{args.lesson}.requires-questions.yaml"
@@ -949,7 +1063,11 @@ def main(argv: list[str] | None = None) -> int:
                 return 0 if report["passed"] and not report.get("awaiting_requires_confirmation") else 1
 
             writer_options = {}
-            if args.writer_effort is not None:
+            if args.adapt:
+                writer_options["writer_dispatch"] = partial(
+                    dispatch_writer, effort=args.writer_effort, delegate_script=REPO_ROOT / "scripts/dispatch.py"
+                )
+            elif args.writer_effort is not None:
                 writer_options["writer_dispatch"] = partial(dispatch_writer, effort=args.writer_effort)
             report = build_module(
                 args.level,
@@ -959,6 +1077,7 @@ def main(argv: list[str] | None = None) -> int:
                 writer_seat=args.writer_seat,
                 question_seat=args.question_seat,
                 **writer_options,
+                adapt=args.adapt,
             )
             stopped = report["lessons"][-1] if report["lessons"] else None
             if args.lesson is not None and stopped and stopped["stopping_check"] == 0:
@@ -981,6 +1100,9 @@ def main(argv: list[str] | None = None) -> int:
         except (OSError, ValueError, KeyError) as err:
             print(json.dumps({"check": 1, "reason": str(err), "layer": "driver"}, ensure_ascii=False), file=sys.stderr)
             return 1
+
+    if args.command == "publish":
+        return _run_publish_command(args, repo_root)
 
     if args.command in {"plan-manifest", "plan-promote", "plan-review-status"}:
         return _run_plan_review_command(args, repo_root)
@@ -1019,7 +1141,9 @@ def main(argv: list[str] | None = None) -> int:
             plans_dir=paths["plan"].parent,
             evidence_dir=paths["words"].parent,
         )
-        imm_payload = lesson_immersion_payload(args.level, pos, args.lesson, p_state)
+        imm_payload = lesson_immersion_payload(
+            args.level, pos, args.lesson, p_state, lesson_kind=lesson_entry.get("kind")
+        )
 
         # Load real cited records from pack and word store (Finding 1)
         cited_records = _load_cited_records(lesson_entry, pack_dict, words_dict)
@@ -1229,7 +1353,9 @@ def main(argv: list[str] | None = None) -> int:
                 lesson_entry,
                 cited_records=_load_cited_records(lesson_entry, pack_dict, words_dict),
                 learner_state=p_state,
-                immersion=lesson_immersion_payload(args.level, pos, args.lesson, p_state),
+                immersion=lesson_immersion_payload(
+                    args.level, pos, args.lesson, p_state, lesson_kind=lesson_entry.get("kind")
+                ),
                 level=args.level,
                 slug=args.slug,
                 lesson_n=args.lesson,
@@ -1267,7 +1393,7 @@ def main(argv: list[str] | None = None) -> int:
 
         # 4. Dispatch writer with structural preflight gate (#8431 §1, §7 row 0, Finding 4)
         plan_activity_types = {
-            act["id"]: act["type"] for act in lesson_entry.get("activities", []) if "id" in act and "type" in act
+            act["id"]: act["type"] for act in (lesson_entry.get("activities") or []) if "id" in act and "type" in act
         }
         try:
             res = dispatch_writer(

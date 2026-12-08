@@ -167,6 +167,7 @@ references:
     assert "draft: true" not in mdx
     assert "<DialogueBox" in mdx
     assert "<VocabCard" in mdx
+    # The fixture teaches one word: its meaning shows only on the deck back, so the deck stays.
     assert "<FlashcardDeck" in mdx
     assert mdx.index("<VocabCard") < mdx.index("<FlashcardDeck")
 
@@ -184,8 +185,8 @@ references:
     assert "<Cloze" in activities_tab
     assert "<TranslationCritique" in activities_tab
     assert '"text": "7"' in activities_tab
-    assert "### Inline observe\n\n*(див. вкладку «Урок»)*" in activities_tab
-    assert "### Inline true false\n\n*(див. вкладку «Урок»)*" in activities_tab
+    assert "### Inline observe\n\n*(див. вкладку «Урок» — see the Lesson tab)*" in activities_tab
+    assert "### Inline true false\n\n*(див. вкладку «Урок» — see the Lesson tab)*" in activities_tab
     assert "*(see lesson tab)*" not in activities_tab
     assert "*(see lesson)*" not in activities_tab
     assert "INJECT_ACTIVITY" not in mdx

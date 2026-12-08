@@ -39,6 +39,7 @@ pytestmark = [pytest.mark.reads_content, pytest.mark.usefixtures("without_disk_s
 LEVEL, SLUG = "a1", "fixture-module"
 PROSE = "lesson prose alpha"
 ITEM = "alpha-item-text"
+ACTIVITY_PROMPT = f"Read {ITEM}."
 
 
 # What a successful call of each rule-required Sources operation returns (rules core P2).
@@ -110,6 +111,8 @@ class World:
         path = self.out / f"lesson-{n}.expanded.yaml"
         units = [
             {"tab": "urok", "activity": None, "item": None, "block": 0, "role": "narration", "text": PROSE},
+            {"tab": "vpravy", "activity": "act-1", "item": None, "block": "prompt",
+             "role": "item_prompt", "text": ACTIVITY_PROMPT},
             {"tab": "vpravy", "activity": "act-1", "item": 0, "block": 0, "role": "item_prompt", "text": ITEM},
         ]
         _dump(path, {"lesson": {"level": LEVEL, "slug": SLUG, "n": n}, "units": units})
@@ -400,8 +403,8 @@ def test_canary_verdict_recording_keeps_the_return_verdict_and_database_local(
     doc = yaml.safe_load(world.manifest(1).read_bytes())
     doc["inputs"]["lesson"]["path"] = page.relative_to(world.root).as_posix()
     for pin in (
-        doc["inputs"]["learner_state"], doc["inputs"]["provenance"], doc["inputs"]["gate_report"],
-        doc["module_digest"],
+        doc["inputs"]["slice"], doc["inputs"]["learner_state"], doc["inputs"]["provenance"],
+        doc["inputs"]["gate_report"], doc["module_digest"],
     ):
         source = world.root / pin["path"]
         target = canary / source.name
@@ -675,6 +678,35 @@ def test_a_deleted_manifest_input_is_stale_too(world: World) -> None:
 
 
 def test_no_finding_is_dropped_between_the_validator_and_the_database(world: World) -> None:
+    page = world.page_dir / "2.mdx"
+    practice = [{"audio": {
+        "src": "/audio/a1/example.mp3",
+        "credit": {"text": "Audio: Sample Speaker", "url": "https://example.test/credits"},
+    }}]
+    activity = (
+        "<Observe client:only='react' "
+        f'examples={{JSON.parse(`["Row one"]`)}} prompt={{{json.dumps(ACTIVITY_PROMPT)}}} '
+        f"practice={{JSON.parse(`{json.dumps(practice)}`)}} />"
+    )
+    page.write_text(
+        page.read_text(encoding="utf-8") + f'\n<TabItem label="Activities">\n\n{activity}\n\n</TabItem>\n',
+        encoding="utf-8",
+    )
+    location = {"tab": "vpravy", "activity": "act-1", "step": None, "span": 0, "start": 0, "record_side": None}
+    provenance = {
+        "provenance_schema": 1,
+        "lesson": {"level": LEVEL, "slug": SLUG, "n": 2},
+        "spans": [
+            {**location, "item": None, "block": "prompt", "role": "item_prompt", "text": ACTIVITY_PROMPT,
+             "end": len(ACTIVITY_PROMPT), "source": "writer_prose", "ref": None, "record_kind": None,
+             "option_origin": None, "is_key": None},
+            {**location, "item": 0, "block": "opt_0", "role": "item_option", "text": ITEM,
+             "end": len(ITEM), "source": "record", "ref": "W-1", "record_kind": "word",
+             "option_origin": "record_derived", "is_key": True},
+        ],
+    }
+    lock.write(world.state_dir / "lesson-2.provenance.yaml", lock.yaml_bytes(provenance))
+    world.write_manifests((2,))
     findings = [
         finding("F-01"),
         finding("F-02", dimension="learner_fit", severity="MAJOR", expected="attested"),
@@ -683,6 +715,12 @@ def test_no_finding_is_dropped_between_the_validator_and_the_database(world: Wor
         finding("F-05", locations=[], scope={"tab": "urok"}, dimension="english", could_be_a_gate="no"),
         finding(
             "F-06", dimension="activity", locations=[{"tab": "vpravy", "activity": "act-1", "item": 0, "quote": ITEM}]
+        ),
+        finding(
+            "F-07", dimension="activity", locations=[{"tab": "vpravy", "activity": "act-1", "quote": ITEM}]
+        ),
+        finding(
+            "F-08", dimension="activity", locations=[{"tab": "vpravy", "quote": "Audio: Sample Speaker"}]
         ),
     ]
     for item in findings:
@@ -703,6 +741,58 @@ def test_no_finding_is_dropped_between_the_validator_and_the_database(world: Wor
     assert json.loads(by_id["F-01"]["receipts_json"]) == [returned[0]["evidence"]["receipt"]]
     assert by_id["F-04"]["evidence_kind"] == "unsupported_by_source"
     assert by_id["F-02"]["sub_dimension"] is None and by_id["F-04"]["sub_dimension"] == "calque"
+    assert by_id["F-06"]["layer"] == "word_store"
+    assert by_id["F-07"]["layer"] == "regenerate_lesson"
+
+
+def test_visible_page_text_outside_units_is_citable(world: World) -> None:
+    """Defect class: a sound Contract 2 return is rejected because learner-visible page text has no citation unit.
+
+    The pinned page prints a gloss after a word in Lesson narration, flashcard faces, a vocabulary card's forms
+    line and example, a Resources row and a title above the tabs; no expanded unit holds any of them verbatim. A
+    prop the component never displays, or a forms line it hides because it only repeats the headword, stays
+    uncitable.
+    """
+    words = [
+        {
+            "word": "word-a",
+            "translation": "hidden-gloss",
+            "pos": "noun",
+            "forms": ["word-a", "form-a2"],
+            "examples": ["Example sentence."],
+        },
+        {"word": "word-c", "forms": ["word-c", "word-c"]},
+    ]
+    cards = [{"front": "word-a", "back": "card-back"}, {"front": "word-b", "back": "other-back"}]
+    (world.page_dir / "2.mdx").write_text(
+        '---\ntitle: "Page title text"\n---\n\n'
+        '<TabItem label="Урок — Lesson">\n\nSay word-a (gloss-a) twice.\n\n</TabItem>\n'
+        '<TabItem label="Словник — Vocabulary">\n\n'
+        f'<VocabCard client:only="react" words={{JSON.parse(`{json.dumps(words)}`)}} />\n\n'
+        f'<FlashcardDeck client:only="react" cards={{JSON.parse(`{json.dumps(cards)}`)}} />\n\n'
+        "</TabItem>\n"
+        '<TabItem label="Ресурси — Resources">\n\n- 📚 **Author, «Book», grade 5, p. 9**\n\n</TabItem>\n',
+        encoding="utf-8",
+    )
+    world.write_manifests((2,))
+    visible = [
+        ("urok", "word-a (gloss-a)"),
+        ("slovnyk", "card-back"),
+        ("slovnyk", "word-a, form-a2"),
+        ("slovnyk", "Example sentence."),
+        ("resursy", "Author, «Book», grade 5, p. 9"),
+        ("page", "Page title text"),
+    ]
+    findings = [
+        finding(f"F-0{index}", locations=[{"tab": tab, "quote": quote}])
+        for index, (tab, quote) in enumerate(visible, 1)
+    ]
+    outcome = world.record(world.make_return(2, findings))
+    assert outcome.accepted, outcome.rejection_codes
+
+    for quote in ("hidden-gloss", "word-c, word-c"):
+        hidden = world.make_return(2, [finding("F-01", locations=[{"tab": "slovnyk", "quote": quote}])])
+        assert world.record(hidden).rejection_codes == [codes.LOCATION_NOT_IN_LESSON], quote
 
 
 def test_a_database_row_missing_after_the_inserts_rolls_the_attempt_back(
@@ -1429,6 +1519,35 @@ def _argv(world: World, made: dict[str, Any], *extra: str) -> list[str]:
         str(world.tasks_dir),
         *extra,
     ]
+
+
+def test_dispatched_lesson_record_refuses_task_local_findings_db(
+    world: World, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    scratch = world.root / "worker-scratch"
+    scratch.mkdir()
+    monkeypatch.chdir(scratch)
+    monkeypatch.setenv("LEARN_UKRAINIAN_DISPATCH_TASK_ID", "recording-worker")
+    monkeypatch.setenv("LU_TASK_SCRATCH", str(scratch))
+    monkeypatch.setattr(findings_db, "db_path", lambda *_args: world.db)
+    made = world.make_return(1, [finding("F-01", severity="MAJOR")])
+    argv = _argv(world, made)
+    db_option = argv.index("--db")
+    argv[db_option + 1] = "local.sqlite"
+
+    assert record.main(argv) == 2
+    refused = capsys.readouterr()
+    assert refused.out == ""
+    assert refused.err.startswith("error: findings_db_not_shared:")
+    assert not world.db.exists()
+    assert not (scratch / "local.sqlite").exists()
+    assert not world.verdict_file(1).exists()
+
+    del argv[db_option : db_option + 2]
+    assert record.main(argv) == 0
+    assert json.loads(capsys.readouterr().out)["verdict"] == "REVISE"
+    assert [row["verdict"] for row in world.db_rows("attempts")] == ["REVISE"]
+    assert [row["revise_rounds"] for row in world.db_rows("budgets")] == [1]
 
 
 def test_the_cli_prints_one_json_object_and_exits_by_outcome(world: World, capsys: pytest.CaptureFixture[str]) -> None:

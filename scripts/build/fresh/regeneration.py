@@ -15,6 +15,7 @@ from typing import Any
 import yaml
 from jsonschema import Draft202012Validator, ValidationError
 
+from scripts.build.fresh.adapt import INPUT_HASH
 from scripts.build.fresh.path_guard import checked_existing_path, public_diagnostic
 from scripts.curriculum.evidence import lock
 
@@ -50,6 +51,8 @@ def _serialized(function):
 def inputs_digest(inputs: Mapping[str, str]) -> str:
     """Short digest of an attempt's ``INPUT_KEYS`` values; missing keys count as zeros, as in the ledger."""
     values = [inputs.get(key, "0" * 64) for key in INPUT_KEYS]
+    if INPUT_HASH in inputs:
+        values.append(inputs[INPUT_HASH])
     return hashlib.sha256(json.dumps(values, separators=(",", ":")).encode("ascii")).hexdigest()[:10]
 
 
@@ -61,6 +64,14 @@ def writer_inputs(hashes: Mapping[str, str], card_sha256: str, prompt_sha256: st
         "words_lock": hashes["words_lock"],
         "card_sha256": card_sha256,
         "prompt_sha256": prompt_sha256,
+        **({INPUT_HASH: hashes[INPUT_HASH]} if INPUT_HASH in hashes else {}),
+    }
+
+
+def _attempt_inputs(inputs: Mapping[str, str]) -> dict[str, str]:
+    return {
+        **{key: inputs.get(key, "0" * 64) for key in INPUT_KEYS},
+        **({INPUT_HASH: inputs[INPUT_HASH]} if INPUT_HASH in inputs else {}),
     }
 
 
@@ -92,7 +103,7 @@ def _load_ledger(path: Path, slug: str, n: int, inputs: dict[str, str] | None = 
     if (
         inputs is not None
         and doc["attempts"]
-        and any(doc["attempts"][-1]["inputs"][key] != inputs.get(key, "0" * 64) for key in INPUT_KEYS)
+        and doc["attempts"][-1]["inputs"] != _attempt_inputs(inputs)
     ):
         doc.update(attempts=[], regenerations=0, terminal_layer=None)
     return doc
@@ -228,7 +239,7 @@ def record_failure(
             "code": failure.get("code", str(failure["check"])),
             "reason": public_diagnostic(failure["reason"], SCHEMA.parents[1]),
             "at": at or datetime.now(UTC).isoformat().replace("+00:00", "Z"),
-            "inputs": {key: inputs.get(key, "0" * 64) for key in INPUT_KEYS},
+            "inputs": _attempt_inputs(inputs),
         }
     )
     if layer != "writer":

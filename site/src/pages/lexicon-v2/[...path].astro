@@ -1,7 +1,6 @@
 ---
 import CourseLayout from '../../layouts/CourseLayout.astro';
 import WordAtlasPageShell from '../../lexicon/WordAtlasPageShell.astro';
-import AtlasTypeahead from '../../lexicon/AtlasTypeahead.astro';
 import WordCardPreview, { candidateSearchVisible, cardHeading } from '../../lexicon/WordCardPreview';
 import type { PreviewCard } from '../../lib/lexicon/word-card-preview';
 import type { EntryRecord } from '../../lib/lexicon/atlas-data-source';
@@ -60,8 +59,8 @@ const readableTitle = page ? page.title : singleHead ? singleHead.title : null;
       </section>}
       <section aria-label="Candidate presentation">
         {showCandidateSearch && <div class="word-switch">
-          <AtlasTypeahead id="atlas-candidate-search" label="Шукати слово в Лексиконі" />
           <a class="atlas-button filter" href="/lexicon/">До Атласу</a>
+          <a class="atlas-button filter" href="/lexicon/browse/">Перегляд А–Я</a>
           <span class="poc-label">Атлас слів (Лексикон)</span>
         </div>}
         <WordCardPreview card={card} current={current} compare={compare} />

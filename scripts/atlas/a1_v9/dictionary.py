@@ -12,7 +12,14 @@ import itertools
 import re
 from typing import Any
 
-from scripts.atlas.word_card_meanings import grammar_pos, mirror_partitions, vts_partitions
+from scripts.atlas.word_card_meanings import (
+    MIRROR_HEADER,
+    SUPERSCRIPTS,
+    grammar_pos,
+    mirror_partitions,
+    vts_partitions,
+    vts_stress,
+)
 
 from .sources import ACUTE, plain
 
@@ -83,6 +90,12 @@ PREP_CASES = {"род": "родовим", "дав": "давальним", "зн�
 PREP_GOV = re.compile(r"з (род|дав|знах|оруд|місц)\. в\.")
 SG_ONLY = re.compile(r"(?:тільки|лише) одн\.")
 PL_ONLY = re.compile(r"(?:тільки|лише) мн\.")
+# Usage labels of the СУМ-20 and ВТС abbreviation lists that a header may print for the whole homonym
+# («КОСА́⁴, и́, ж., діал.»); each is copied verbatim with its locator and shown with the senses.
+HEADER_LABEL = re.compile(
+    r"(?<![\w-])(?:діал|заст|розм|рідко|книжн|спец|ірон|зневажл|жарт|поет|фольк|уроч|вульг|лайл|арх|іст|офіц"
+    r"|канц|фам|пестл|згруб|евф|церк|жарг|прост|бот|зоол|анат|мед|хім|фіз|грам|муз|військ|юр|техн|мор|спорт)\."
+)
 ATTRIBUTION = re.compile(r"\(([А-ЯІЇЄҐ][^()]{0,70})\)(?=\s*(?:;|\.|//|$))")
 WORD = re.compile(r"[А-Яа-яЄєІіЇїҐґ'ʼ’]+")
 
@@ -108,6 +121,66 @@ def partitions(source: dict[str, Any], spelling: str) -> list[dict[str, Any]]:
     if source["table"] == "sum20_mirror_articles":
         return mirror_partitions({"headword": source["headword"], "article_text": text}, spelling, a1_rules=True)
     return vts_partitions(text, spelling, a1_rules=True)
+
+
+ROMAN = re.compile(r"(?<!\S)([IVX]+)(?=\s)")
+ROMAN_ORDER = ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X")
+
+
+def explicit_partition(source: dict[str, Any], spelling: str, label: str) -> dict[str, Any] | None:
+    """The homonym partition a recorded decision names, read from the store or None.
+
+    A decision names the printed homonym label: a numbered СУМ-20 mirror head («КОСА́¹») or a
+    ВТС Roman number («I»). The label must occur exactly once, every header of the page must
+    run in order (¹, ², … or I, II, …), and the partition ends at the next header of the
+    same spelling. Unnumbered heads after the numbered ones («КО́СА, невідм.») close the
+    span and are never read as part of it. Nothing is guessed: any other shape is None.
+    """
+    text = source["article_text"]
+    footer = FOOTER.search(text)
+    end = footer.start() if footer else len(text)
+    if source["table"] == "sum20_mirror_articles":
+        heads = [m for m in MIRROR_HEADER.finditer(text, 0, end) if _head_key(m[1]) == spelling]
+        numbered = [m for m in heads if m[2]]
+        if [m[2] for m in numbered] != list(SUPERSCRIPTS[: len(numbered)]):
+            return None
+        hits = [m for m in numbered if m[1] + m[2] == label]
+        if len(hits) != 1:
+            return None
+        hit = hits[0]
+        later = [m.start() for m in heads if m.start() > hit.start()]
+        span = [hit.start(), later[0] if later else end]
+        head = plain(hit[1].lower()) if ACUTE not in hit[1] else hit[1].lower()
+    elif source["table"] == "slovnyk_me_entries":
+        markers = list(ROMAN.finditer(text, 0, end))
+        if [m[1] for m in markers] != list(ROMAN_ORDER[: len(markers)]):
+            return None
+        hits = [m for m in markers if m[1] == label]
+        if len(hits) != 1:
+            return None
+        hit = hits[0]
+        later = [m.start() for m in markers if m.start() > hit.start()]
+        span = [hit.start(), later[0] if later else end]
+        printed = re.match(r"[IVX]+\s+(" + HEAD_WORD + r")", text[hit.start() : span[1]])
+        head = ""
+        if printed and _head_key(printed[1].split("-")[0]) == spelling:
+            head = _vts_head(printed[1].split("-")[0])
+        else:
+            # An implicit head («ка́ва I -и, ж. … II -и, ж.»): the stressed spelling printed
+            # once before the first number heads every partition.
+            lead = re.match(r"\s*\S+\s+(" + HEAD_WORD + r")\s+I\s", text)
+            if lead and _head_key(lead[1]) == spelling:
+                head = _vts_head(lead[1])
+    else:
+        return None
+    while span[1] > span[0] and text[span[1] - 1].isspace():
+        span[1] -= 1
+    return {"partition": label, "pos": None, "aspect": None, "head": head, "span": span}
+
+
+def _vts_head(raw: str) -> str:
+    """ВТС prints the stress as a backtick before the vowel; the card keeps U+0301."""
+    return plain(raw) if "`" not in raw and ACUTE not in raw else vts_stress(raw).lower()
 
 
 def partition_pos(source: dict[str, Any], part: dict[str, Any]) -> set[str | None]:
@@ -243,6 +316,10 @@ def senses(source: dict[str, Any], part: dict[str, Any]) -> dict[str, Any]:
         "government": government(text, h_start, h_end, locator_of),
         "singular_only": [
             locator_of(h_start + m.start(), h_start + m.end()) for m in SG_ONLY.finditer(text[h_start:h_end])
+        ],
+        "labels": [
+            {"label": m.group(0), "locator": locator_of(h_start + m.start(), h_start + m.end())}
+            for m in HEADER_LABEL.finditer(text[h_start:h_end])
         ],
     }
     out = []

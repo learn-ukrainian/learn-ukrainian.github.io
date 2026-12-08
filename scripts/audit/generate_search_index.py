@@ -146,6 +146,7 @@ _HERITAGE_CLASSIFIER = _load_helper_module(
 resolve_usage_label = _HERITAGE_CLASSIFIER.resolve_usage_label
 # Curated inputs of the ``usageSources`` projection in browse meta.
 USAGE_SOURCE_INPUTS = ("registry/lexicon/heritage_pairs.yaml", "scripts/lexicon/calque_corrections.py")
+DISCOVERY_EXCLUSIONS_INPUT = "registry/lexicon/atlas-discovery-exclusions.json"
 _USAGE_SOURCES: dict[str, dict[str, Any]] | None = None
 
 
@@ -163,6 +164,31 @@ def usage_sources_payload() -> dict[str, Any]:
         "schema": "atlas-usage-sources.v1",
         "inputs": {path: _sha256((PROJECT_ROOT / path).read_bytes()) for path in USAGE_SOURCE_INPUTS},
         "records": usage_sources(),
+    }
+
+
+def discovery_exclusions_payload() -> dict[str, Any]:
+    """The ``discoveryExclusions`` projection: reviewed excluded slugs plus the policy digest."""
+    policy_path = PROJECT_ROOT / DISCOVERY_EXCLUSIONS_INPUT
+    raw = policy_path.read_bytes()
+    policy = json.loads(raw)
+    if (
+        not isinstance(policy, Mapping)
+        or policy.get("schema") != "atlas-discovery-exclusions"
+        or policy.get("schemaVersion") != 1
+        or not isinstance(policy.get("exclusions"), list)
+    ):
+        raise ValueError(f"invalid Atlas discovery exclusions schema at {policy_path}")
+    slugs: set[str] = set()
+    for record in policy["exclusions"]:
+        slug = record.get("slug") if isinstance(record, Mapping) else None
+        if not isinstance(slug, str) or not slug.strip():
+            raise ValueError(f"incomplete Atlas discovery exclusion entry at {policy_path}")
+        slugs.add(slug.strip())
+    return {
+        "schema": "atlas-discovery-exclusions.v1",
+        "inputs": {DISCOVERY_EXCLUSIONS_INPUT: _sha256(raw)},
+        "slugs": sorted(slugs),
     }
 
 
@@ -1045,6 +1071,7 @@ def build_browse_outputs(
         "browseShardCount": len(browse_shards),
         "browseShards": browse_shards,
         "usageSources": usage_sources_payload(),
+        "discoveryExclusions": discovery_exclusions_payload(),
     }
     flagged_rows = sorted(flagged_rows, key=lambda item: _uk_sort_key(item["l"]))
     return meta, shards, flagged_rows

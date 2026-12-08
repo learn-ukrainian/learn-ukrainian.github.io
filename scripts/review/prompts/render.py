@@ -83,6 +83,16 @@ REQUIRED_PINS: dict[str, tuple[str, ...]] = {
         "inputs.pack_verify_report",
     ),
     "plan-v2": tuple(f"inputs.{name}" for name in SCOPED_INPUT_NAMES if name != "v1_totals"),
+    # A schema-2 lesson manifest pins its slice of the shared module files instead of the files (#13803).
+    "lesson-v2": (
+        "inputs.slice",
+        "inputs.learner_state",
+        "inputs.lesson",
+        "inputs.provenance",
+        "inputs.gate_report",
+        "inputs.style_card",
+        "module_digest",
+    ),
 }
 
 #: Shipped templates whose return schema prints an ``attempt`` block naming this attempt's
@@ -337,14 +347,42 @@ def _cited_records_context(reader: ManifestReader, plan_entries: list[dict[str, 
     }
 
 
+def _slice_context(reader: ManifestReader, manifest: dict[str, Any]) -> tuple[dict[str, Any], dict[str, str]]:
+    """The plan entry and cited-record texts from a schema-2 lesson manifest's pinned slice (#13803).
+
+    The engine wrote the slice's records with the writer's loader, split by the word store's ids, so the two
+    texts are the same ``_cited_records_context`` renders from whole files.
+    """
+    document = reader.pin_yaml("inputs.slice")
+    try:
+        if (document["level"], document["slug"], document["lesson"]) != (
+            manifest["level"], manifest["slug"], int(manifest["lesson"])
+        ):
+            raise RenderError(f"{reader.pin('inputs.slice')['path']} is the slice of another lesson")
+        entry = document["plan"]["entry"]
+        pack, words = document["pack"]["records"], document["words"]["records"]
+    except (KeyError, TypeError) as error:
+        raise RenderError(f"{reader.pin('inputs.slice')['path']} is not a lesson slice ({error})") from error
+    if not isinstance(entry, dict) or entry.get("n") != int(manifest["lesson"]):
+        raise RenderError(f"the pinned slice has no lesson {manifest['lesson']}")
+    if not isinstance(pack, dict) or not isinstance(words, dict):
+        raise RenderError("the pinned slice's pack and word records must each be a mapping")
+    return entry, {"pack_text": dump_yaml(dict(sorted(pack.items()))), "words_text": dump_yaml(dict(sorted(words.items())))}
+
+
 def _lesson_context(reader: ManifestReader, manifest: dict[str, Any], review_id: str | None = None) -> dict[str, Any]:
     context: dict[str, Any] = {}
-    plan = reader.pin_yaml("inputs.plan")
-    entry = next((row for row in plan.get("lessons", []) if row.get("n") == int(manifest["lesson"])), None)
-    if entry is None:
-        raise RenderError(f"the pinned plan has no lesson {manifest['lesson']}")
+    if manifest.get("manifest_schema") == 2:
+        entry, records = _slice_context(reader, manifest)
+    else:
+        plan = reader.pin_yaml("inputs.plan")
+        found = next((row for row in plan.get("lessons", []) if row.get("n") == int(manifest["lesson"])), None)
+        if found is None:
+            raise RenderError(f"the pinned plan has no lesson {manifest['lesson']}")
+        entry = found
+        records = _cited_records_context(reader, [entry])
     context["lesson_plan_yaml"] = dump_yaml(entry)
-    context.update(_cited_records_context(reader, [entry]))
+    context.update(records)
     context.update(_learner_state_context(reader, manifest))
     context["lesson_content"] = reader.pin_text("inputs.lesson")
     context["provenance_text"] = reader.pin_text("inputs.provenance")
@@ -452,7 +490,7 @@ def _build_context(
     review_access: str,
 ) -> dict[str, Any]:
     kind = manifest.get("kind")
-    pin_group = "plan-v2" if kind == "plan" and manifest.get("manifest_schema") == 2 else str(kind)
+    pin_group = f"{kind}-v2" if kind in {"plan", "lesson"} and manifest.get("manifest_schema") == 2 else str(kind)
     missing = [location for location in REQUIRED_PINS.get(pin_group, ()) if not reader.has(location)]
     if missing:
         raise RenderError(f"manifest names no {', '.join(missing)} input")
@@ -470,7 +508,33 @@ def _build_context(
         context.update(_plan_context(reader, manifest))
     elif kind == "lexical":
         context.update(_lexical_context(reader, manifest))
+    elif kind == "settle":
+        context.update(_settle_context(manifest))
     return context
+
+
+#: Settle manifest fields that carry pinned data (the finding, the page excerpt, the prior searches) inline.
+SETTLE_DATA_KEYS = ("finding_text", "disputed_spans_text", "reviewer_searches_text")
+
+
+def _settle_context(manifest: dict[str, Any]) -> dict[str, Any]:
+    """Serve a settle manifest's inline data as data context, never as manifest metadata.
+
+    The manifest copies the finding, the disputed page text and the prior searches into itself.
+    They reach the template only as their own context entries, which the template-only render
+    replaces by the sentinel like every other pinned datum. The ``manifest`` the template sees
+    omits them, so page text such as JSX braces is never linted as template syntax.
+    """
+    data = {key: manifest.get(key) for key in SETTLE_DATA_KEYS}
+    missing = [key for key, value in data.items() if not isinstance(value, str)]
+    if missing:
+        raise RenderError(f"settle manifest names no {', '.join(missing)} text")
+    return {
+        "manifest": {key: value for key, value in manifest.items() if key not in SETTLE_DATA_KEYS},
+        **data,
+        # The one structural fact the template branches on, so the template-only render takes the same branch.
+        "absence": str(data["disputed_spans_text"]).startswith("- absence: true\n"),
+    }
 
 
 def _lexical_context(reader: ManifestReader, manifest: dict[str, Any]) -> dict[str, Any]:

@@ -15,6 +15,7 @@
 import CourseLayout from "../../layouts/CourseLayout.astro";
 import WordAtlasPageShell from "../../lexicon/WordAtlasPageShell.astro";
 import WordAtlasClientShell from "../../lexicon/WordAtlasClientShell";
+import { loadAtlasClientLinkCatalogOverlay } from "../../lib/lexicon/atlas-link-catalog";
 import { buildAtlasStaticPaths } from "../../lib/lexicon/atlas-static-paths";
 import { displayGloss, resolveHeritageBoxes } from "../../lib/lexicon/heritage-severity";
 import type { EntryRecord } from "../../lib/lexicon/atlas-data-source";
@@ -64,6 +65,7 @@ const frontmatter = {
       client:only="react"
       baseUrl={baseUrl}
       assetBaseUrl={atlasAssetBase}
+      linkCatalogOverlay={loadAtlasClientLinkCatalogOverlay()}
     />
   )}
 </CourseLayout>

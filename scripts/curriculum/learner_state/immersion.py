@@ -2,9 +2,11 @@
 
 Computes the lesson immersion band for a given track, position, lesson number,
 and cumulative vocabulary count.
-- A1: derives band from cumulative_vocabulary using config.compute_immersion_band (source: ulp_vocab).
-  Fails closed when USE_ULP_IMMERSION_DERIVATION is False (ulp_derivation_disabled).
-  Requires cumulative_core_count (fails with cumulative_core_count_missing if None).
+- A1: derives band from cumulative_vocabulary using config.compute_immersion_band (source: ulp_vocab),
+  except that an explicit `a1-orientation` arc position selects English orientation (`source: arc_table`)
+  per lesson for `about` lessons (`lesson_kind == "about"`) only (R-30, C-9741, D3).
+  Fails closed when USE_ULP_IMMERSION_DERIVATION is False (ulp_derivation_disabled),
+  when cumulative_core_count is missing/invalid, or when lesson_kind is missing/invalid.
 - A2, B1, B2: reads ArcPosition.band_key from load_arc (source: arc_table) and looks up
   via config._find_immersion_band_by_key. A level whose arc has no band_key fails with
   arc_band_table_missing, never falling back to module numbers.
@@ -25,6 +27,7 @@ from scripts.curriculum.arc.loader import ArcPosition, load_arc
 from . import codes
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
+VALID_LESSON_KINDS: frozenset[str] = frozenset({"teach", "practice", "recap", "checkpoint", "about"})
 
 
 class ImmersionError(Exception):
@@ -82,6 +85,7 @@ def compute_lesson_immersion_band(
     lesson_n: int,
     cumulative_core_count: int | None = None,
     *,
+    lesson_kind: str | None = None,
     waiver: str | None = None,
     arc_loader: Callable[[str], list[ArcPosition]] | None = None,
     arc_path: Path | None = None,
@@ -89,7 +93,9 @@ def compute_lesson_immersion_band(
 ) -> LessonBand:
     """Compute the lesson immersion band and structural minimums.
 
-    For A1, uses config.compute_immersion_band with the seven editorial vocabulary thresholds.
+    For A1, uses config.compute_immersion_band with the seven editorial vocabulary thresholds;
+    an explicit ``a1-orientation`` arc position selects English orientation only when
+    ``lesson_kind == "about"`` (R-30, C-9741, D3), and missing/invalid ``lesson_kind`` fails closed.
     For A2, B1, B2, reads ArcPosition.band_key from load_arc and looks up via
     config._find_immersion_band_by_key. An unknown band_key or missing band_key
     fails with arc_band_table_missing, never falling back to top band or module numbers.
@@ -109,7 +115,7 @@ def compute_lesson_immersion_band(
             )
         if type(cumulative_core_count) is not int or cumulative_core_count < 0:
             raise ImmersionError(codes.CUMULATIVE_CORE_COUNT_INVALID, "A1 core count must be a nonnegative integer")
-        # Only an explicit arc declaration selects orientation; never position or count.
+        # Only an explicit arc declaration with lesson_kind == "about" selects orientation; never position or count.
         try:
             positions = arc_loader(track) if arc_loader else load_arc(track, arc_path=arc_path, doc_path=doc_path)
         except Exception as err:
@@ -123,7 +129,17 @@ def compute_lesson_immersion_band(
                 codes.POSITION_NOT_FOUND,
                 f"position {arc_position} not found in arc for {track}",
             )
-        if declaration.band_key == "a1-orientation":
+        if lesson_kind is None:
+            raise ImmersionError(
+                codes.LESSON_KIND_MISSING,
+                "lesson_kind is required for A1 immersion band computation",
+            )
+        if not isinstance(lesson_kind, str) or lesson_kind not in VALID_LESSON_KINDS:
+            raise ImmersionError(
+                codes.LESSON_KIND_INVALID,
+                f"invalid lesson_kind {lesson_kind!r}; expected one of {sorted(VALID_LESSON_KINDS)}",
+            )
+        if declaration.band_key == "a1-orientation" and lesson_kind == "about":
             return LessonBand("a1-orientation", None, {}, "arc_table",
                               [codes.LESSON_STRUCTURAL_MINIMUMS_NOT_CALIBRATED], waiver)
         band = config.compute_immersion_band(
@@ -134,6 +150,11 @@ def compute_lesson_immersion_band(
         band_key = str(band["key"])
         source: Literal["ulp_vocab", "arc_table"] = "ulp_vocab"
     else:
+        if lesson_kind is not None and (not isinstance(lesson_kind, str) or lesson_kind not in VALID_LESSON_KINDS):
+            raise ImmersionError(
+                codes.LESSON_KIND_INVALID,
+                f"invalid lesson_kind {lesson_kind!r}; expected one of {sorted(VALID_LESSON_KINDS)}",
+            )
         # Load arc
         if arc_loader is not None:
             positions = arc_loader(track)

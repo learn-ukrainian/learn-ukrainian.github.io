@@ -324,6 +324,7 @@ def _exercise_record_choice(tmp_path, typ, declaration, expected, key, mutate, r
         assert stressed["units"][index]["text"].endswith(form["stressed"])
         rows, pieces = apply_stress_to_activities(rows, stressed, str, activity_types={"a1": typ})
         assert pieces[index] == f"Choose the match. {form['form']}"
+        assert stressed["units"][index]["text"] == pieces[index]
     parser = ActivityParser()
     props = component_props_from_jsx(parser.to_mdx([parser._parse_activity({**rows[0], "type": typ})]))
     if typ == "quiz":
@@ -556,3 +557,145 @@ def test_listening_letters_with_video_host_admitted_across_plan_schema_and_resol
     contained_decl = {**declaration, "target_record": "Я", "option_records": ["Я", "А", "Е"]}
     with pytest.raises(ChoiceError, match=r"^listening_key_not_unique$"):
         ChoiceRecords(lesson, pack_ya, words, known_letters={"я", "а", "е"}).resolve("quiz", contained_decl)
+
+
+def test_vocabulary_words_admitted_across_plan_schema_and_resolver(tmp_path):
+    """Defect class (1): vocabulary/words choice items admitted by plan-validate but refused by the draft schema or resolver."""
+    from scripts.build.fresh.assemble import (
+        apply_choice_stress,
+        apply_stress,
+        apply_stress_to_activities,
+        check_5_assembly,
+        component_props_from_jsx,
+    )
+    from scripts.build.fresh.draft_schema import validate_draft
+    from scripts.build.fresh.record_choices import ChoiceError, ChoiceRecords, materialize_activities
+    from scripts.curriculum.validate.a1_choices import check_choice_plans
+    from scripts.curriculum.validate.pack import Pack, WordStore
+    from scripts.curriculum.validate.report import Report
+    from scripts.yaml_activities import ActivityParser
+    from tests.build.test_fresh_draft_schema import load_fixture
+
+    lesson, pack, words = _record_choice_world(tmp_path)
+    third_word = {
+        "id": "W-003",
+        "lemma": "ні",
+        "gloss_en": "no",
+        "forms": [{"form": "ні", "tags": "part", "learner": True, "stressed": "ні", "stress_source": "none"}],
+    }
+    formula_word = {
+        "id": "W-004",
+        "kind": "formula",
+        "text": "Будь ласка!",
+        "parts": [{"form": "Будь", "word": "W-001"}, {"form": "ласка", "word": "W-002"}],
+        "gloss_en": "please",
+    }
+    words["words"].extend([third_word, formula_word])
+    lesson["inventory"]["vocabulary"]["core"].extend([{"evidence": "W-003"}, {"evidence": "W-004"}])
+    lesson["steps"][0]["introduces"] = {
+        "letters": lesson["inventory"]["phonetics"]["letters"],
+        "vocabulary": ["W-001", "W-002", "W-003", "W-004"],
+        "grammar": [],
+    }
+    first_form = words["words"][0]["lemma"]
+    second_form = words["words"][1]["lemma"]
+    declaration = {
+        "kind": "vocabulary",
+        "options_from": "words",
+        "target_record": "W-003",
+        "option_records": ["W-003", "W-001", "W-002"],
+    }
+    lesson["activities"] = [
+        {"id": "a1", "type": "quiz", "options": ["ні", first_form, second_form], "item_kinds": [declaration]}
+    ]
+    item = {
+        "kind": "vocabulary",
+        "options_from": "words",
+        "question": "Which printed reply declines the offer?",
+        "explanation": "Choose the negative reply.",
+        "option_why": ["Declines the offer.", "First distractor.", "Second distractor."],
+    }
+    draft, _ = load_fixture("a1")
+    draft.pop("dialogue", None)
+    draft["activities"] = [{"id": "a1", "instruction": "Read and choose.", "items": [item]}]
+    draft["consolidation"]["activities"] = []
+    draft["steps"] = [
+        {
+            "id": "s1",
+            "blocks": [
+                {"kind": "tip", "text": "Read the choices."},
+                {"kind": "activity", "ref": "a1"},
+            ],
+        }
+    ]
+
+    # 1. Draft schema + fresh constraints admit quiz and odd-one-out vocabulary/words, while rejecting image-to-letter.
+    assert validate_draft(draft, "a1", activity_types={"a1": "quiz"}) == []
+    assert validate_draft(draft, "a1", activity_types={"a1": "odd-one-out"}) == []
+    assert any(
+        e.check == "activity_fresh_constraints" and "choice_source_not_admitted" in e.reason
+        for e in validate_draft(draft, "a1", activity_types={"a1": "image-to-letter"})
+    )
+
+    # 2. Plan-validate admits the exact same declaration.
+    plan = {"level": "a1", "arc_ref": {"position": 1}, "lessons": [{**lesson, "n": 1}]}
+    report = Report(level="a1", slug="fixture-module")
+    pack_obj = Pack(
+        path=tmp_path / "pack.yaml",
+        ids=frozenset({"V-1", "V-2", "I-1", "I-2", "T-201"}),
+        choice_media={"videos": pack["videos"], "images": pack["images"]},
+    )
+    store_obj = WordStore(path=tmp_path / "words.yaml", choice_records=words["words"])
+    check_choice_plans(report, plan, pack_obj, store_obj, provisional=True, strict=False, repo_root=tmp_path)
+    assert report.failures == [], [f"{o.code}: {o.message}" for o in report.failures]
+
+    # 3. Resolver + check 7 + assembly + MDX render all derive options and key consistently.
+    expected_texts = ["ні", first_form, second_form]
+    resolved_choice = ChoiceRecords(lesson, pack, words, repo_root=tmp_path).resolve("quiz", declaration)
+    assert [opt.text for opt in resolved_choice.options] == expected_texts
+    assert [opt.ref for opt in resolved_choice.options] == ["W-003", "W-001", "W-002"]
+    assert resolved_choice.key == 0
+
+    row = runner.check_7_a1_choices(
+        draft,
+        lesson,
+        words,
+        SimpleNamespace(tokens=[]),
+        state_dir=tmp_path,
+        lesson_n=1,
+        sources=object(),
+        pack=pack,
+    )
+    assert row["status"] == "passed", row
+
+    assembled = check_5_assembly(draft, plan, pack, words, "a1", "fixture-module", 1, repo_root=tmp_path)
+    assert assembled.passed, assembled.reason
+    rows, choices = materialize_activities(draft, lesson, pack, words, repo_root=tmp_path)
+    stressed = apply_stress(assembled.artifacts["expanded_doc"], {"tokens": []})
+    apply_choice_stress(stressed, choices)
+    rows, _ = apply_stress_to_activities(rows, stressed, str, activity_types={"a1": "quiz"})
+    parser = ActivityParser()
+    props = component_props_from_jsx(parser.to_mdx([parser._parse_activity({**rows[0], "type": "quiz"})]))
+    assert props["questions"][0]["options"] == [
+        {"text": "ні", "correct": True},
+        {"text": first_form + "\u0301", "correct": False},
+        {"text": second_form, "correct": False},
+    ]
+
+    # Formula record option resolves to its printed text too.
+    formula_decl = {
+        "kind": "vocabulary",
+        "options_from": "words",
+        "target_record": "W-004",
+        "option_records": ["W-003", "W-004"],
+    }
+    formula_choice = ChoiceRecords(lesson, pack, words, repo_root=tmp_path).resolve("quiz", formula_decl)
+    assert ([opt.text for opt in formula_choice.options], formula_choice.key) == (["ні", "Будь ласка!"], 1)
+
+    # 4. Negative boundaries: host not admitted, target missing from option_records, uncited option record.
+    with pytest.raises(ChoiceError, match=r"^choice_host_not_admitted$"):
+        ChoiceRecords(lesson, pack, words).resolve("quiz", {**declaration, "host": {"kind": "video", "ref": "V-1"}})
+    with pytest.raises(ChoiceError, match=r"^choice_key_not_unique$"):
+        ChoiceRecords(lesson, pack, words).resolve("quiz", {**declaration, "option_records": ["W-001", "W-002"]})
+    with pytest.raises(ChoiceError, match=r"^choice_word_not_cited$"):
+        ChoiceRecords(lesson, pack, words).resolve("quiz", {**declaration, "option_records": ["W-003", "W-999"]})

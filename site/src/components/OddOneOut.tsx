@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useBakedActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
 import styles from './Activities.module.css';
 import { deriveSeed, seededRandom, useShuffledLists } from './utils';
 
@@ -81,6 +82,8 @@ function arrangeOddOneOut(
  * Ukrainian textbook exercise pattern (МійКлас Grade 5).
  */
 export default function OddOneOut({ instruction, items: sourceItems }: OddOneOutProps) {
+  const isUkrainian = useBakedActivityIsUkrainian(undefined, true);
+  const headerLabel = isUkrainian ? 'Четверте «зайве»' : 'Odd One Out';
   // Fresh random word order after hydration and on every replay. Words travel
   // with their authored index, so `correct` and `optionWhy` are remapped from it.
   const { lists: wordOrders, reshuffle } = useShuffledLists(
@@ -129,13 +132,15 @@ export default function OddOneOut({ instruction, items: sourceItems }: OddOneOut
       <div className={styles.activityContainer}>
         <div className={styles.activityHeader}>
           <span className={styles.activityIcon}>🎯</span>
-          <span className={styles.activityTitle}>Четверте «зайве»</span>
+          <span className={styles.activityTitle}>{headerLabel}</span>
         </div>
         <div style={{ textAlign: 'center', padding: '2rem' }}>
           <p style={{ fontSize: '1.5rem', fontWeight: 700 }}>
             {score}/{items.length}
           </p>
-          <p>{score === items.length ? 'Чудово! 🎉' : 'Спробуй ще раз!'}</p>
+          <p>{score === items.length
+            ? (isUkrainian ? 'Чудово! 🎉' : 'Great job! 🎉')
+            : (isUkrainian ? 'Спробуй ще раз!' : 'Try again!')}</p>
           <button
             className={styles.submitButton}
             onClick={() => {
@@ -147,7 +152,7 @@ export default function OddOneOut({ instruction, items: sourceItems }: OddOneOut
               setCompleted(false);
             }}
           >
-            Ще раз
+            {isUkrainian ? 'Ще раз' : 'Try Again'}
           </button>
         </div>
       </div>
@@ -160,7 +165,7 @@ export default function OddOneOut({ instruction, items: sourceItems }: OddOneOut
     <div className={styles.activityContainer} data-activity="odd-one-out">
       <div className={styles.activityHeader}>
         <span className={styles.activityIcon}>🎯</span>
-        <span className={styles.activityTitle}>Четверте «зайве»</span>
+        <span className={styles.activityTitle}>{headerLabel}</span>
       </div>
 
       {instruction && (
@@ -233,7 +238,9 @@ export default function OddOneOut({ instruction, items: sourceItems }: OddOneOut
           }}
         >
           <p style={{ margin: 0, fontWeight: 600 }}>
-            {isCorrect ? '✅ Правильно!' : '❌ Неправильно'}
+            {isCorrect
+              ? (isUkrainian ? '✅ Правильно!' : '✅ Correct!')
+              : (isUkrainian ? '❌ Неправильно' : '❌ Incorrect')}
           </p>
           {current.optionWhy ? (
             <>
@@ -258,7 +265,9 @@ export default function OddOneOut({ instruction, items: sourceItems }: OddOneOut
 
       {showResult && (
         <button className={styles.submitButton} onClick={handleNext}>
-          {currentIndex + 1 < items.length ? 'Далі →' : 'Результат'}
+          {currentIndex + 1 < items.length
+            ? (isUkrainian ? 'Далі →' : 'Next →')
+            : (isUkrainian ? 'Результат' : 'Result')}
         </button>
       )}
     </div>

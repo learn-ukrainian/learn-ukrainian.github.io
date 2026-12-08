@@ -52,14 +52,25 @@ for (const { name, viewport, phone } of VIEWPORTS) {
       });
     }
 
-    test('a Ukrainian lemma and its romanization find the Word Atlas article', async ({ page }) => {
-      for (const query of ['офіс', 'ofis']) {
-        await page.goto(`/search/?q=${encodeURIComponent(query)}`);
-        const hit = page.locator(`[data-search-results] a[href="/lexicon/${encodeURIComponent('офіс')}/"]`);
-        await expect(hit).toBeVisible();
-        await expect(hit).toContainText('Word Atlas');
-        await expect(page.locator('[data-search-empty]')).toBeHidden();
-      }
+    test('search page filters course pages and navigates to Word Atlas A–Z without requesting search data', async ({ page }) => {
+      const removedRequests: string[] = [];
+      page.on('request', (req) => {
+        if (/\/lexicon\/search(-index|-aliases|-shards)?(\/|\.json)/.test(req.url())) {
+          removedRequests.push(req.url());
+        }
+      });
+      await page.goto('/search/?q=gender');
+      await expect(page.locator('[data-search-results] a').first()).toBeVisible();
+      await expect(page.locator('[data-search-empty]')).toBeHidden();
+
+      const letterLink = page.locator('[data-search-atlas-browse] a.search-atlas-letter', { hasText: 'О' }).first();
+      await expect(letterLink).toBeVisible();
+      await letterLink.click();
+      await page.waitForURL((url) => url.pathname === '/lexicon/browse/' && url.searchParams.get('letter') === 'О');
+      await expect(page.locator('.atlas-index-link').first()).toBeVisible();
+      await page.locator('[data-index-search]').fill('офіс');
+      await expect(page.locator('.atlas-index-link', { hasText: 'офіс' })).toBeVisible();
+      expect(removedRequests).toEqual([]);
     });
 
     test('the empty state names no retired page and Folk carries its track name', async ({ page }) => {

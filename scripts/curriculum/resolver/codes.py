@@ -23,6 +23,8 @@ TOO_MANY_CANDIDATES = "too_many_candidates"
 GLOSS_OUTSIDE_LESSON = "gloss_outside_lesson"
 LETTER_OUTSIDE_STATE = "letter_outside_state"
 UNCLASSIFIABLE = "unclassifiable"
+DISPLAY_UNATTESTED = "display_unattested"
+DISPLAY_UNGLOSSED = "display_unglossed"
 
 # --- Document, answer and receipt failures -------------------------------------
 INVALID_INPUT = "invalid_input"
@@ -45,6 +47,8 @@ SENTENCE_TOKEN = "sentence_token"
 PROPER_NOUN = "proper_noun"
 GLOSS_REF = "gloss_ref"
 SKIPPED = "skipped"
+# The skip reason of an about lesson's admitted display term (stream.py).
+ABOUT_DISPLAY = "about_display"
 
 # Roles assigned by the engine; skipped roles are never looked up.
 SENTENCE_ROLES = frozenset(
@@ -66,6 +70,8 @@ FAILURE_CLASSES = frozenset(
         GLOSS_OUTSIDE_LESSON,
         LETTER_OUTSIDE_STATE,
         UNCLASSIFIABLE,
+        DISPLAY_UNATTESTED,
+        DISPLAY_UNGLOSSED,
     }
 )
 MAX_RECORDS = 5
@@ -80,13 +86,24 @@ DESCRIPTIONS: dict[str, str] = {
     STRESS_CERTAIN_IDENTITY_OPEN: "class: several records share one stressed spelling; non-blocking question",
     STRESS_OPEN: "class: readings differ in stress; blocking question before any stress is printed",
     LETTER_OR_SYLLABLE: "class: a literacy-step letter or syllable, matched to the lesson's letters, never looked up",
-    f"{SKIPPED_PREFIX}<role|kind>": "class: skipped by field role (error_text, item_option, vesum_exempt) or kind",
+    f"{SKIPPED_PREFIX}<role|kind>": (
+        "class: skipped by field role (error_text, item_option, vesum_exempt) or kind, as a plan source quote "
+        "(source_quote), or as an about lesson's VESUM-attested, English-glossed display term (about_display), "
+        "printed without a record or stress"
+    ),
     LEMMA_OUTSIDE_STATE: "failure: no learner-usable form of an allowlist record spells the token",
     PENDING_STRESS: "failure: stress is pending for the only record, for every reading, or for the answered one",
     TOO_MANY_CANDIDATES: "failure: more than five allowlist records compete for one spelling",
     GLOSS_OUTSIDE_LESSON: "failure: a {{gloss:W-...}} names a record outside this lesson's core and incidental",
     LETTER_OUTSIDE_STATE: "failure: a phonetics token uses a letter outside the lesson's letters",
     UNCLASSIFIABLE: "failure: the token fits no surface category (mixed scripts, unknown letters, empty gloss ref)",
+    DISPLAY_UNATTESTED: (
+        "failure: an about lesson's quoted term has no allowlist record and VESUM does not attest it (an affix: "
+        "no attested display word of its sentence contains it where its hyphens mark)"
+    ),
+    DISPLAY_UNGLOSSED: (
+        "failure: an about lesson's quoted term has no allowlist record and its sentence carries no English to gloss it"
+    ),
     INVALID_INPUT: "failure: the expanded document, allowlist, or answers file has the wrong shape",
     ACCENT_IN_INPUT: "failure: a combining accent appears in the expanded document",
     UNKNOWN_WORD_ID: "failure: an allowlist id has no record in the word store",

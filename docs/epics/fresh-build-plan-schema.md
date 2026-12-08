@@ -79,6 +79,14 @@ and reviewed badges require `plan_review_status` freshness, never a bare verdict
 
 Top-level fields kept from v1: `module`, `level`, `sequence`, `slug`, `version`, `title`,
 `subtitle`, `focus`, `objectives`, `connects_to`, `prerequisites`, `register`, `changelog`.
+Optional v2 top-level field: `overview_en` (learner-facing English prose, `minLength: 40`, stating
+concretely what is taught — the actual sounds, words, forms, or cited facts — with no course,
+journey, or motivational filler talk; optional in schema so already-promoted plans stay valid,
+required on every new A1 Contract 1 `--provisional-pack` submission as `overview_en_missing`,
+copied into arc data by `build_arc_landing.py`, and rendered on the module page introduction).
+`overview_en` is A1-only: the validator refuses it on any plan above A1 as `overview_en_level`,
+because from A2 the English share is never raised (R-15). A Ukrainian-language module overview
+for A2 and above is future work.
 
 Removed from the plan (they move): `minutes` (computed, §2a); `content_outline` and the module-level `word_target`
 (→ per lesson); `references` and `vocabulary_hints` (→ evidence pack); `pedagogy: PPP` as a
@@ -86,6 +94,7 @@ module-wide label (→ lesson `shape`).
 
 ```yaml
 plan_schema: 2
+overview_en: "Concrete English overview of what this module teaches (sounds, words, forms; no course or journey talk)."   # optional in schema; required for new A1 Contract 1 submissions
 arc_ref: { level: a1, position: 1 }        # must match _arc.yaml
 evidence_ref: { path: evidence/a1/<slug>.yaml, sha256: <lock> }
 
@@ -93,8 +102,8 @@ lessons:
   - n: 1
     slug: sounds-and-letters                # stable; becomes /a1/<module>/<n>/
     title: "…"                              # Ukrainian; must describe what the lesson does (R-07)
-    kind: teach                             # teach | practice | recap | checkpoint (§2a)
-    # closes_with_recap: true              # only on a last `teach` lesson that closes the module (rule 1b)
+    kind: teach                             # teach | practice | recap | checkpoint | about (§2a)
+    # closes_with_recap: true              # only on a last `teach` or `about` lesson that closes the module (rule 1b)
     job: "One sentence: what the learner can do after this lesson that they could not before."
     rationale: "Why here, why in this order; what English speakers get wrong."   # replaces wiki prose
     # word_target: <n>                    # optional deprecated legacy metadata; ignored by all gates
@@ -159,11 +168,15 @@ lessons:
 Rules the validator enforces (all deterministic):
 
 1. `lessons` is non-empty; `n` is 1..N contiguous. The module closes with a recap (R-03) in exactly
-   one of two shapes: (a) the last lesson has `kind: recap`; or (b) the last lesson is `teach` and
-   carries `closes_with_recap: true` with a final `recap` step that introduces nothing — allowed
-   only when the module has at most two teach lessons, and flagged for the plan review to confirm.
-   Checkpoint modules are exempt from the closing-recap shapes: all their lessons are
-   `checkpoint`, with no new inventory.
+   one of two shapes: (a) the last lesson has `kind: recap`; or (b) the last lesson is `teach` or
+   `about` and carries `closes_with_recap: true` with a final `recap` step that introduces nothing
+   — allowed only when the module has at most two teach/about lessons, and flagged for the plan
+   review to confirm. Only checkpoint modules are exempt from the closing-recap shapes: all their
+   lessons are `checkpoint`, with no new inventory. At an explicit `a1-orientation` position, the
+   module must close with an approved practical recap `task` (R-30, R-03) — an English practical
+   orientation recap when the closing lesson is `kind: about`, or a normal A1 practical recap when
+   the closing lesson is non-`about` — while any `about` lessons remain completely exercise-free
+   and add zero core words (`orientation_core_words`).
 2. The recap lesson has empty `inventory.vocabulary.core`, empty `phonetics` and `grammar`, and no `teach` steps (§2a).
 3. Every `evidence` id exists in the locked pack; the pack hash matches `evidence_ref.sha256`.
    Word ids (`W-…`) resolve in the shared level word store `evidence/<level>/_words.yaml`, which
@@ -181,10 +194,14 @@ Rules the validator enforces (all deterministic):
    letter list (a subtitle enumerating seven letters over lessons that teach 33 fails here);
    digit quantities are not parsed and are reported as not checked (§2a).
    Broader "does the title describe the job" is judged in the cross-family plan review.
-6. Every `teach` step has at least one practice activity; activity types are in the level's
-   allowlist; planned practice linkage and workbook presence are checked without count quotas.
-   Each activity has one placement — either in a step's `practice` list or in `consolidation`,
-   never both (`activity_in_step_and_consolidation`).
+6. Every `teach` step in a non-`about` lesson has at least one practice activity; activity types
+   are in the level's allowlist; planned practice linkage and workbook presence are checked without
+   count quotas. Each activity has one placement — either in a step's `practice` list or in
+   `consolidation`, never both (`activity_in_step_and_consolidation`). An `about` lesson
+   (language-about orientation/context, no exercises) carries **no** activities: its `teach` steps
+   need no `practice`, it is exempt from workbook presence, and any non-empty `activities`,
+   `consolidation`, `practice.patterns`, or `steps[].practice` fails `plan-validate` with
+   `about_lesson_has_activities`. Other lesson kinds keep rule 6 unchanged.
 7. No Ukrainian word form, stress or morphology appears in a plan except as a reference to a pack
    word record; every `forms` tag cited in a lesson must exist in that word record.
 
@@ -198,11 +215,14 @@ passes silently and never invents a value.
   there begins with an underscore and is never a plan: `_arc.yaml`, `_grammar.yaml`, and the folder
   `_scope/`. Every reader of plans must skip names that begin with `_`.
 - **Lesson kinds and step kinds.** Step kinds are `teach | practice | recap`. `teach` steps exist
-  only in `teach` lessons. A `practice`, `recap` or `checkpoint` lesson introduces nothing: its
-  `inventory` has empty `phonetics`, `grammar` and `vocabulary.core`, and none of its steps carries
-  `introduces`. A `recap` step is the closing step of rule 1(b) or a step of a `recap` lesson; a
-  `practice` step rehearses what is already introduced. A `checkpoint` lesson has `practice`
-  steps only, or none. Rule 1's closing shapes are unchanged.
+  only in `teach` or `about` lessons. A `practice`, `recap`, `checkpoint` or `about` lesson
+  introduces nothing: its `inventory` has empty `phonetics`, `grammar` and `vocabulary.core`, and
+  none of its steps carries `introduces`. An `about` lesson also forbids `activities`,
+  `consolidation`, `practice.patterns`, and `steps[].practice` (`about_lesson_has_activities`), and
+  is exempt from workbook presence. A `recap` step is the closing step of rule 1(b) (on a final
+  `teach` or `about` lesson carrying `closes_with_recap: true`) or a step of a `recap` lesson; a
+  `practice` step rehearses what is already introduced. A `checkpoint` lesson has `practice` steps
+  only, or none. Only checkpoint modules are exempt from rule 1's closing shapes.
 - **"Introduces" is declared, not inferred.** A `teach` step
   carries `introduces: { letters, grammar, vocabulary }` (ids, any list may be empty) and may carry
   `uses: { grammar, vocabulary }`. A lesson's `inventory` must equal the union of its steps'
@@ -461,8 +481,12 @@ print and decodability, order/placement, and no recap introductions. Earlier tea
 in the same lesson counts. Early A1 is activity_instruction: [en] in immersion_table.yaml;
 its recap is a practical task, not comprehension questions. Copying-only/question-only
 actions are outside the enum; disguised copying remains a semantic finding.
-Explicit a1-orientation is an English practical orientation recap without Ukrainian
-production, with overview exemplars and zero new core words. Legacy A1 closure lacks
+At an explicit `a1-orientation` position, orientation applies per lesson to `kind: about`
+lessons only (C-9741, `claude-cto` D3): `about` lessons add zero core words
+(`orientation_core_words`), use overview exemplars only, and when an `about` lesson closes
+the module its recap is an English practical orientation recap without Ukrainian production.
+Non-`about` lessons at an `a1-orientation` position take the normal cumulative-core A1 band,
+may introduce recorded core words, and follow normal A1 practical recap rules. Legacy A1 closure lacks
 this contract and fails a1_recap_migration_required; #10108 owns retirement.
 A2+ retains C7/C8 and admits no A1 task field. No draft schema changes are required.
 English context, instructions and observable criteria may quote taught Ukrainian as teacher
@@ -589,8 +613,11 @@ form for that word; a writer held to listed forms cannot write natural Ukrainian
 **Immersion.** Fresh A1 adopts the approved editorial R-30 bands (#10105); A2+ is unchanged:
 
 - A1 uses unique cumulative core vocabulary before the lesson, excluding base/incidental inventory.
-  Existing names retain their counting semantics. Explicit a1-orientation is English orientation
-  without an advisory-share target; there is no position fallback. ULP remains a comparator.
+  Existing names retain their counting semantics. Explicit `a1-orientation` selects English
+  orientation without an advisory-share target for `kind: about` lessons only (C-9741,
+  `claude-cto` D3); non-`about` lessons at an `a1-orientation` position take the normal
+  cumulative-core A1 band, and a missing or invalid lesson kind fails closed. There is no
+  position fallback. ULP remains a comparator.
 - A2 keeps its module-indexed ramp (`compute_immersion_band` returns the module band for A2 today);
   the arc maps each new module to the band of the old module range it replaces, so a split module
   inherits, not shifts, its band. That mapping table is part of the arc deliverable.
@@ -603,15 +630,30 @@ form for that word; a writer held to listed forms cannot write natural Ukrainian
 
 ## 5. What the lesson writer receives (R-26)
 
-**r9:** what the writer *returns*, the style card, the resolver, the gap procedure and the verification pass are the writer contract, [`fresh-build-writer-contract.md`](fresh-build-writer-contract.md) (#8431 r3). The four inputs below are unchanged.
+**r9:** what the writer *returns*, the style card, the resolver, the gap procedure and the verification pass are the writer contract, [`fresh-build-writer-contract.md`](fresh-build-writer-contract.md) (#8431 r3). The four inputs below are unchanged for A2–B2; A1 adds one labelled input (below).
 
 Exactly four things: the lesson's plan entry; the evidence records that entry cites; the learner
 state for that position (planned state as §4 defines it, held as word-store ids) with the
 immersion rule for it; the fixed style card (ULP practices, voice,
-four tabs). Not the other lessons' plans, not the whole pack, not any earlier edition.
+four tabs). Not the other lessons' plans, not the whole pack, not any earlier edition — except, at
+A1, the labelled old blocks below.
+
+**A1 adapt mode (owner decision 2026-12-07, A1-PHASED-1207; requirements "A1 adapt mode").** An A1
+lesson's writer also receives, as one labelled input, the old A1 module blocks
+(`curriculum/l2-uk-en/a1-v1/`) of that lesson's block selection, with its fix list, both fixed by
+the phase's review of the cut map in [`a1-cut-plan.md`](a1-cut-plan.md) §5; the cut-map entry
+gives the lesson's job and scope. Nothing
+else from the earlier edition is an input. This qualifies §7 decision 4 ("Start clean") for A1
+lesson material only: no v1 plan is converted, v1 plans stay on disk as the record of `/a1-v1/` and
+the engine never reads them; adapting named lesson blocks is not converting a plan. Citations taken
+from old material are still re-verified through the MCP before use (R-11). How the engine carries
+the cut map, the lineage per block and the input hash is the adapt-mode design
+(`docs/epics/fresh-build-a1-adapt-mode.md`, landing with the engine change).
 
 The recap writer additionally receives the **built** lessons `1..N−1` of the same module — this is
-the only place built content is an input, and only within the module being built.
+the only place built lessons of this edition are an input, and only within the module being
+built. (The A1 labelled old blocks above are source input from the earlier edition, not built
+lessons.)
 
 ## 6. Gates implied (all deterministic unless stated)
 

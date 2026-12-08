@@ -21,6 +21,7 @@ from scripts.build.fresh.assemble import (
     apply_stress_to_activities,
     assemble_expanded_document,
     assemble_lesson,
+    build_resursy_entries,
     build_resursy_tab,
     build_slovnyk_tab,
     check_5_assembly,
@@ -463,6 +464,90 @@ def test_new_feedback_strings_are_resolver_units_and_reach_page_props() -> None:
         for (aid, item, block), value in expected.items():
             if aid == act["id"]:
                 assert page_field_text(act_type, props, item, block) == value
+
+
+def test_every_visible_activity_text_has_a_citable_unit(tmp_path, monkeypatch) -> None:
+    """A reviewer cannot cite learner-visible activity text at its true location."""
+    from types import SimpleNamespace
+
+    from scripts.build.fresh.assemble import component_props_from_jsx
+    from scripts.curriculum.resolver.classify import classify_unit
+    from scripts.curriculum.resolver.inputs import Allowlist, ExpandedDocument
+    from scripts.review.validate.validate import _Check, _check_locations, _units, tab_bodies
+
+    plan = make_plan(lessons=[make_plan_lesson(
+        1, [{"id": "s1", "kind": "teach", "practice": ["a1", "a2"]}],
+        activities=[
+            {"id": "a1", "type": "observe", "placement": "inline", "focus": "Watch"},
+            {"id": "a2", "type": "letter-grid", "placement": "inline", "focus": "Compare"},
+            {"id": "a3", "type": "quiz", "placement": "workbook", "focus": "Choose"},
+        ],
+    )])
+    draft = make_draft(
+        steps=[{"id": "s1", "blocks": [{"kind": "activity", "ref": ref} for ref in ("a1", "a2")]}],
+        activities=[
+            {"id": "a1", "instruction": "Compare both rows.", "examples": ["Row one", "А"],
+             "prompt": "What changed?"},
+            {"id": "a2", "instruction": "Copy both shapes.", "letters": [{"upper": "А", "lower": "а"}]},
+            {"id": "a3", "instruction": "Choose the first row.",
+             "items": [{"question": "Which row comes first?", "options": ["Row one", "Row two"], "correct": 0,
+                        "explanation": "The rows are numbered."}]},
+        ],
+    )
+    pack, words = make_pack(), make_words_store()
+    monkeypatch.setattr("scripts.build.fresh.assemble.planned_state", lambda *args, **kwargs: SimpleNamespace(
+        cumulative_core_count=0, waiver=None,
+    ))
+    monkeypatch.setattr(lesson_lock, "check_lesson_lock", lambda *args, **kwargs: (True, ""))
+    monkeypatch.setattr(lesson_lock, "compute_lesson_lock", lambda *args, **kwargs: {
+        "lessons": [{"n": 1, "entry_sha256": "0" * 64}],
+    })
+    expanded, provenance = assemble_expanded_document(draft, plan, pack, words, "a1", "sample-slug", 1)
+    [example] = [
+        unit for unit in ExpandedDocument.from_data(expanded).units
+        if unit.activity == "a1" and unit.text == "А"
+    ]
+    [classified] = classify_unit(example, Allowlist.from_records([]))
+    assert classified.needs_lookup
+    result = check_9_stress_and_render(
+        expanded, draft, plan, pack, words, {"tokens": []}, "a1", "sample-slug", 1,
+        repo_root=tmp_path, provenance_doc=provenance,
+    )
+    assert result.passed, result.to_dict()
+    bodies = tab_bodies(result.artifacts["mdx"])
+    units = _units(expanded)
+
+    def props_at(tab, component):
+        [jsx] = [line for line in bodies[tab][0].splitlines() if line.startswith(f"<{component} ")]
+        return component_props_from_jsx(jsx)
+
+    def check(tab, activity, quote, **fields):
+        validation = _Check()
+        _check_locations(
+            validation, {"locations": [{"tab": tab, "activity": activity, "quote": quote, **fields}]},
+            units, kind="lesson", rendered={},
+        )
+        return [rejection.code for rejection in validation.rejections]
+
+    observe = props_at("urok", "Observe")
+    assert [observe["instruction"], observe["prompt"], *observe["examples"]] == [
+        "Compare both rows.", "What changed?", "Row one", "А",
+    ]
+    for text in [observe["instruction"], observe["prompt"], *observe["examples"]]:
+        assert check("urok", "a1", text) == []
+    grid = props_at("urok", "LetterGrid")
+    assert grid["letters"] == [{"upper": "А", "lower": "а"}]
+    for text in [grid["instruction"], *grid["letters"][0].values()]:
+        assert check("urok", "a2", text) == []
+    quiz = props_at("vpravy", "Quiz")
+    assert check("vpravy", "a3", quiz["instruction"]) == []
+    [item] = quiz["questions"]
+    for text in [item["question"], item["explanation"], *(option["text"] for option in item["options"])]:
+        assert check("vpravy", "a3", text, item=0) == []
+        assert check("vpravy", "a3", text) == ["quote_not_in_unit"]
+    assert check("vpravy", "a1", observe["prompt"]) == ["location_not_in_lesson"]
+    assert check("urok", "a1", observe["prompt"], item=0) == ["location_not_in_lesson"]
+    assert check("vpravy", "a3", "Choose the last row.") == ["quote_not_in_unit"]
 
 
 def test_combining_accent_fails_expanded_schema_and_check_5():
@@ -920,7 +1005,7 @@ def test_immersion_band_key_matches_function(monkeypatch):
         lambda *args, **kwargs: {"lessons": [{"n": 1, "entry_sha256": "abc" * 21 + "a"}]},
     )
 
-    expected_band = compute_lesson_immersion_band("a1", 3, 1, 25)
+    expected_band = compute_lesson_immersion_band("a1", 3, 1, 25, lesson_kind="teach")
 
     res = check_9_stress_and_render(
         exp_doc,
@@ -1339,6 +1424,207 @@ def test_accented_record_stripped_in_expanded_doc():
     slovnyk_unit = next(u for u in exp_doc["units"] if u.get("tab") == "slovnyk")
     assert "\u0301" not in slovnyk_unit["text"]
     assert slovnyk_unit["text"] == "слово"
+
+
+def test_adapt_audio_label_prints_gloss_for_word_outside_scope():
+    """Defect class: a generated clip label prints a word outside the lesson's word scope."""
+    word = make_word_record(1, "мама", gloss_en="mom")
+    words = make_words_store(words=[word])
+    video = make_video_record(1, "/audio/a1/greeting.mp3", "Audio publisher")
+    video.update(
+        models={"letters": [], "words": ["W-1"], "segment": None},
+        audio_source={"author": "Speaker", "url": "https://example.test/credits"},
+    )
+    pack = make_pack(videos=[video])
+    lesson = {"videos": [{"evidence": "V-1"}]}
+
+    def label(word_ids):
+        [(_, _, resource)] = build_resursy_entries(
+            lesson, pack, adapt_letters={"м", "а"}, adapt_word_ids=word_ids, words_store=words,
+        )
+        return resource["title"]
+
+    assert label(set()) == "Mom"
+    assert label({"W-1"}) == "мама (mom)"
+
+
+def test_adapt_print_gate_checks_final_page_and_allows_audio_only_model(tmp_path, monkeypatch):
+    """Defect class: lesson print leaks untaught letters, or a spoken-only audio model triggers the print gate."""
+    from copy import deepcopy
+    from types import SimpleNamespace
+
+    from scripts.build.fresh import assemble
+    from scripts.build.fresh.listening import adapt_ear_only_words
+
+    word = make_word_record(1, "мама", gloss_en="mom")
+    words = make_words_store(words=[word])
+    video = make_video_record(1, "https://example.test/greeting.mp3", "Audio publisher")
+    video.update(
+        checked={
+            "content_type": "audio/mpeg", "date": "2026-01-01",
+            "final_url": video["url"], "http_status": 200,
+        },
+        models={"letters": [], "words": ["W-1"], "segment": None},
+        audio_source={"author": "Speaker", "url": "https://example.test/credits"},
+    )
+    pack = make_pack(videos=[video])
+    lesson = make_plan_lesson(
+        1, [{"id": "s1", "kind": "teach"}, {"id": "s2", "kind": "teach", "introduces": {
+            "letters": ["А"], "grammar": [], "vocabulary": [],
+        }}],
+        core_words=[word], videos=[{"evidence": "V-1", "use": "By ear"}],
+    )
+    lesson["inventory"]["phonetics"] = {"letters": ["А"], "sounds": []}
+    plan = make_plan(lessons=[lesson])
+    draft = make_draft(steps=[
+        {"id": "s1", "blocks": [{"kind": "video", "ref": "V-1", "target_record": "W-1"}]},
+        {"id": "s2", "blocks": [{"kind": "tip", "text": "Copy А."}]},
+    ])
+    draft["inputs"]["adapt_sha256"] = "a" * 64
+    monkeypatch.setattr(
+        assemble, "planned_state", lambda *a, **kw: SimpleNamespace(letters={}, cumulative_core_count=0, waiver=None)
+    )
+    monkeypatch.setattr(lesson_lock, "check_lesson_lock", lambda *a, **kw: (True, ""))
+    monkeypatch.setattr(
+        lesson_lock, "compute_lesson_lock", lambda *a, **kw: {"lessons": [{"n": 1, "entry_sha256": "0" * 64}]}
+    )
+    seed_publication_registry(tmp_path)
+    omitted = adapt_ear_only_words(draft, lesson, pack, words, frozenset({"а"}))
+    assert omitted == frozenset({"W-1"})
+
+    def render(draft, plan, pack, ear_only_words=omitted, *, adapt_letters=frozenset({"а"})):
+        expanded, provenance = assemble_expanded_document(
+            draft, plan, pack, words, "a1", "sample-slug", 1, repo_root=tmp_path, ear_only_words=ear_only_words,
+            adapt_letters=adapt_letters, adapt_word_ids={"W-1"},
+        )
+        return check_9_stress_and_render(
+            expanded, draft, plan, pack, words, {"tokens": []}, "a1", "sample-slug", 1,
+            repo_root=tmp_path, provenance_doc=provenance, ear_only_words=ear_only_words, adapt_word_ids={"W-1"},
+        )
+
+    result = render(draft, plan, pack)
+    assert result.passed, result.to_dict()
+    mdx = result.artifacts["mdx"]
+    assert 'src={"https://example.test/greeting.mp3"}' in mdx
+    assert '<TabItem label="Урок — Lesson">' in mdx
+    assert "мама" not in mdx
+    assert "Audio: Speaker, Audio publisher" in mdx
+    vocabulary = mdx.split('<TabItem label="Словник — Vocabulary">', 1)[1].split("</TabItem>", 1)[0]
+    assert 'src={"https://example.test/greeting.mp3"}' in vocabulary
+    # The clip is labelled from the word it models (its gloss, since мама is not yet printable).
+    assert 'aria-label={"Mom"}' in vocabulary
+    resources = mdx.split('<TabItem label="Ресурси — Resources">', 1)[1].split("</TabItem>", 1)[0]
+    assert '<a href={"https://example.test/greeting.mp3"}>Mom</a>' in resources
+
+    local_pack = deepcopy(pack)
+    local_pack["videos"][0].update(url="/audio/a1/greeting.mp3", checked=None)
+    local_omitted = adapt_ear_only_words(draft, lesson, local_pack, words, frozenset({"а"}))
+    assert local_omitted == frozenset({"W-1"})
+    local_result = render(draft, plan, local_pack, local_omitted)
+    assert local_result.passed, local_result.to_dict()
+    local_mdx = local_result.artifacts["mdx"]
+    assert 'src={"/audio/a1/greeting.mp3"}' in local_mdx
+    assert "мама" not in local_mdx
+    assert "Audio: Speaker, Audio publisher" in local_mdx
+    local_pack["videos"][0]["url"] = "/audio/../greeting.mp3"
+    assert adapt_ear_only_words(draft, lesson, local_pack, words, frozenset({"а"})) == frozenset()
+
+    early = deepcopy(draft)
+    early["steps"][0]["blocks"].append({"kind": "tip", "text": "Copy А."})
+    result = render(early, plan, pack)
+    assert (result.passed, result.code, result.layer, result.step, result.token) == (
+        False, "adapt_untaught_print_letter", "writer", "s1", "А",
+    )
+    title = deepcopy(plan)
+    title["lessons"][0]["title"] = "Copy А"
+    result = render(draft, title, pack)
+    assert (result.passed, result.code, result.layer, result.token) == (False, "adapt_untaught_print_letter", "plan", "А")
+    credit = deepcopy(pack)
+    credit["videos"][0]["audio_source"]["author"] = "Мама"
+    result = render(draft, plan, credit)
+    assert (result.passed, result.code, result.layer, result.token) == (
+        False, "adapt_untaught_print_letter", "pack", "Мама",
+    )
+    result = render(draft, plan, pack, frozenset())
+    assert (result.passed, result.code, result.layer) == (False, "adapt_untaught_print_letter", "word_store")
+
+    group_plan = deepcopy(plan)
+    group_plan["lessons"][0]["activities"] = [
+        {"id": "a1", "type": "group-sort", "placement": "workbook", "focus": "Sort examples"},
+    ]
+    grouped = deepcopy(draft)
+    grouped["consolidation"]["activities"] = ["a1"]
+    grouped["activities"] = [{
+        "id": "a1", "instruction": "Sort the cards",
+        "groups": [{"name": "Мама", "items": ["First"]}, {"name": "Other", "items": ["Second"]}],
+    }]
+    group_result = render(grouped, group_plan, pack)
+
+    observe_plan = deepcopy(plan)
+    observe_plan["lessons"][0]["steps"][0]["practice"] = ["a1"]
+    observe_plan["lessons"][0]["activities"] = [
+        {"id": "a1", "type": "observe", "placement": "inline", "focus": "Observe examples"},
+    ]
+    observed = deepcopy(draft)
+    observed["steps"][0]["blocks"].append({"kind": "activity", "ref": "a1"})
+    observed["activities"] = [{
+        "id": "a1", "instruction": "Observe", "examples": ["А", "Second"], "prompt": "What changed?",
+    }]
+    observe_result = render(observed, observe_plan, pack)
+
+    dialogue = deepcopy(draft)
+    dialogue["steps"][0]["blocks"].append({"kind": "dialogue"})
+    dialogue["dialogue"] = {"lines": [{"speaker": "One", "text": "Listen."}]}
+    dialogue_result = render(dialogue, plan, pack)
+    dialogue["dialogue"]["lines"][0]["speaker"] = "А"
+    speaker_result = render(dialogue, plan, pack)
+
+    assert {
+        "group": (group_result.passed, group_result.code, group_result.token),
+        "observe": (observe_result.passed, observe_result.code, observe_result.step, observe_result.activity),
+        "dialogue": (dialogue_result.passed, dialogue_result.code),
+        "speaker": (speaker_result.passed, speaker_result.code, speaker_result.step, speaker_result.token),
+    } == {
+        "group": (False, "adapt_untaught_print_letter", "Мама"),
+        "observe": (False, "adapt_untaught_print_letter", "s1", "a1"),
+        "dialogue": (True, None),
+        "speaker": (False, "adapt_untaught_print_letter", "s1", "А"),
+    }
+    assert 'title="Dialogue"' in dialogue_result.artifacts["mdx"]
+
+    book = make_text_record(1, "мама")
+    file = book["source"]["file"]
+    linked_book = make_text_record(2, "мама")
+    linked_book["source"]["file"] = "linked-book"
+    seed_publication_registry(tmp_path, {
+        file: {
+            "file": file, "kind": "textbook", "author": "Згорани-Єнакієве", "title": "Єнакієве",
+            "grade": 1, "part": 2, "year": 2025, "title_provenance": {"chunk_id": 1}, "printed_page_offset": 0,
+        },
+        "linked-book": {
+            "file": "linked-book", "kind": "textbook",
+            "resource_credit": {"author": "А", "title": "Короп’є 2Б", "url": "https://example.test/book"},
+        },
+    })
+    citation_pack = make_pack(texts=[book, linked_book], videos=[video])
+    citation_plan = deepcopy(plan)
+    citation_lesson = citation_plan["lessons"][0]
+    citation_lesson["steps"][0]["evidence"] = ["T-1", "T-2"]
+    original = assemble.build_resursy_entries(citation_lesson, citation_pack, repo_root=tmp_path)
+    assert [entry["title"] for _, kind, entry in original if kind == "books"] == [
+        "Згорани-Єнакієве, «Єнакієве», 1 клас, ч. 2, 2025, с. 10", "А, «Короп’є 2Б»",
+    ]
+    result = render(draft, citation_plan, citation_pack, adapt_letters=frozenset({"а"}))
+    assert result.passed, result.to_dict()
+    mdx = result.artifacts["mdx"]
+    expected_title = "Zghorany-Yenakiieve, «Yenakiieve», grade 1, part 2, 2025, p. 10"
+    assert f"**{expected_title}**" in mdx
+    assert "[A, «Koropie 2B»](https://example.test/book)" in mdx
+    resource_units = [
+        unit["text"] for unit in result.artifacts["stressed_doc"]["units"] if unit["tab"] == "resursy"
+    ]
+    assert resource_units[:2] == [expected_title, "A, «Koropie 2B»"]
+    assert assemble.build_resursy_entries(citation_lesson, citation_pack, repo_root=tmp_path) == original
 
 
 def test_output_page_path_and_navigation(tmp_path, monkeypatch):
@@ -2312,6 +2598,7 @@ def test_glossless_proper_name_keeps_vocab_card_but_has_no_flashcard(pos):
     mdx = vocab_items_to_components([
         {"lemma": "Ніна", "translation": "", "pos": pos, "atlas_href": None},
         {"lemma": "sample", "translation": "example", "pos": "noun", "atlas_href": None},
+        {"lemma": "other", "translation": "another", "pos": "noun", "atlas_href": None},
     ])
     assert '"word":"Ніна"' in mdx
     assert '"front":"Ніна"' not in mdx
@@ -2323,6 +2610,7 @@ def test_proper_name_with_gloss_remains_in_flashcard_deck():
 
     mdx = vocab_items_to_components([
         {"lemma": "Name", "translation": "a name", "pos": "propn", "atlas_href": None},
+        {"lemma": "other", "translation": "another", "pos": "noun", "atlas_href": None},
     ])
     assert '"front":"Name","back":"a name"' in mdx
 
@@ -2548,3 +2836,169 @@ def test_assembly_rechecks_owned_excerpt_course_caps_for_reused_drafts(tmp_path,
     draft = {"status": "ok", "steps": []}
     result = check_5_assembly(draft, plan, {"texts": [record]}, {}, "a1", "syn", 1, repo_root=tmp_path)
     assert not result.passed and result.reason.startswith("excerpt_course_budget:") and result.layer == "pack"
+
+
+def test_practice_items_play_bound_clip_and_hide_model(tmp_path, monkeypatch):
+    """Defect class: a practice model printed beside its clip before the learner checks, or a practice clip
+    that is not a cited, credited, locally served pack audio record (synthetic, uncited or unattributed audio).
+    """
+    from copy import deepcopy
+    from types import SimpleNamespace
+
+    from scripts.build.fresh import assemble
+    from scripts.build.fresh.record_choices import ChoiceError, materialize_activities
+
+    word = make_word_record(1, "мама")
+    words = make_words_store(words=[word])
+    clip = make_video_record(1, "/audio/a1/letter-a.mp3", "Audio publisher")
+    clip.update(
+        models={"letters": ["А"], "words": [], "segment": None},
+        audio_source={"author": "Speaker", "url": "https://example.test/credits"},
+    )
+    (tmp_path / "site/public/audio/a1").mkdir(parents=True)
+    (tmp_path / "site/public/audio/a1/letter-a.mp3").write_bytes(b"ID3")
+    pack = make_pack(videos=[clip])
+    lesson = make_plan_lesson(
+        1,
+        [{"id": "s1", "kind": "teach", "introduces": {"letters": ["А"], "grammar": [], "vocabulary": []},
+          "practice": ["a1"]}],
+        core_words=[word], videos=[{"evidence": "V-1", "use": "By ear"}],
+        activities=[{
+            "id": "a1", "type": "observe", "placement": "inline", "focus": "Write each sound",
+            "practice": [{"host": {"kind": "video", "ref": "V-1"}}, {}],
+        }],
+    )
+    lesson["inventory"]["phonetics"] = {"letters": ["А"], "sounds": []}
+    plan = make_plan(lessons=[lesson])
+    draft = make_draft(steps=[{"id": "s1", "blocks": [
+        {"kind": "video", "ref": "V-1", "target_record": "W-1"}, {"kind": "activity", "ref": "a1"},
+    ]}])
+    draft["activities"] = [{"id": "a1", "instruction": "Play the clip, then write.", "examples": ["А а", "А"],
+                            "prompt": "Did your letters match?"}]
+    draft["inputs"]["adapt_sha256"] = "a" * 64
+    monkeypatch.setattr(
+        assemble, "planned_state", lambda *a, **kw: SimpleNamespace(letters={}, cumulative_core_count=0, waiver=None)
+    )
+    monkeypatch.setattr(lesson_lock, "check_lesson_lock", lambda *a, **kw: (True, ""))
+    monkeypatch.setattr(
+        lesson_lock, "compute_lesson_lock", lambda *a, **kw: {"lessons": [{"n": 1, "entry_sha256": "0" * 64}]}
+    )
+    seed_publication_registry(tmp_path)
+
+    def render(draft, plan, pack):
+        expanded, provenance = assemble_expanded_document(
+            draft, plan, pack, words, "a1", "sample-slug", 1, repo_root=tmp_path,
+            ear_only_words=frozenset({"W-1"}), adapt_letters=frozenset({"а"}),
+        )
+        return check_9_stress_and_render(
+            expanded, draft, plan, pack, words, {"tokens": []}, "a1", "sample-slug", 1,
+            repo_root=tmp_path, provenance_doc=provenance, ear_only_words=frozenset({"W-1"}),
+        )
+
+    result = render(draft, plan, pack)
+    assert result.passed, result.to_dict()
+    observe = next(line for line in result.artifacts["mdx"].splitlines() if line.startswith("<Observe "))
+    practice = json.loads(re.search(r"practice=\{JSON\.parse\(`(.*?)`\)\}", observe).group(1))
+    assert practice == [
+        {"audio": {"src": "/audio/a1/letter-a.mp3",
+                   "credit": {"text": "Audio: Speaker, Audio publisher", "url": "https://example.test/credits"}}},
+        {},
+    ]
+
+    guided = deepcopy(plan)
+    guided["lessons"][0]["activities"][0]["practice"][0]["guided"] = True
+    guided_result = render(draft, guided, pack)
+    assert guided_result.passed, guided_result.to_dict()
+    guided_observe = next(line for line in guided_result.artifacts["mdx"].splitlines() if line.startswith("<Observe "))
+    guided_practice = json.loads(re.search(r"practice=\{JSON\.parse\(`(.*?)`\)\}", guided_observe).group(1))
+    assert guided_practice == [{**practice[0], "guided": True}, {}]
+
+    plain = deepcopy(plan)
+    del plain["lessons"][0]["activities"][0]["practice"]
+    plain_result = render(draft, plain, pack)
+    assert plain_result.passed, plain_result.to_dict()
+    assert "practice=" not in plain_result.artifacts["mdx"]
+
+    unattributed = deepcopy(pack)
+    del unattributed["videos"][0]["audio_source"]
+    with pytest.raises(ValueError, match="audio_attribution_missing: V-1"):
+        render(draft, plan, unattributed)
+
+    def refusal(mutate) -> str:
+        plan_copy, pack_copy, draft_copy = deepcopy(plan), deepcopy(pack), deepcopy(draft)
+        mutate(plan_copy["lessons"][0], pack_copy, draft_copy)
+        with pytest.raises(ChoiceError) as error:
+            materialize_activities(draft_copy, plan_copy["lessons"][0], pack_copy, words, repo_root=tmp_path)
+        return str(error.value)
+
+    assert refusal(lambda lesson, pack, draft: lesson["videos"].clear()) == "choice_video_not_cited"
+    assert refusal(lambda lesson, pack, draft: pack["videos"][0].update(url="https://example.test/watch")) == (
+        "practice_clip_requires_audio"
+    )
+    assert refusal(lambda lesson, pack, draft: pack["videos"][0].update(url="/audio/a1/missing.mp3")) == (
+        "choice_clip_file_unavailable"
+    )
+    assert refusal(lambda lesson, pack, draft: draft["activities"][0]["examples"].append("а")) == (
+        "practice_count_mismatch"
+    )
+    assert refusal(lambda lesson, pack, draft: lesson["activities"][0].update(type="quiz")) == "practice_not_admitted"
+
+
+def test_numeric_options_share_declared_drill_range():
+    """Defect class: a numeric beat or stress option count derived from the key word's syllable count, which
+    gives the answer away, or one drill offering different numeric ranges.
+    """
+    from copy import deepcopy
+
+    from scripts.build.fresh.record_choices import ChoiceError, materialize_activities
+
+    def word(number: int, lemma: str, stressed: str) -> dict[str, Any]:
+        return make_word_record(number, lemma, forms=[{
+            "form": lemma, "tags": "noun:inanim:f:v_naz", "stress_source": "ulif", "markers": [],
+            "learner": True, "stressed": stressed,
+        }])
+
+    mama, moloko = word(1, "мама", "ма́ма"), word(2, "молоко", "молоко́")
+    words = make_words_store(words=[mama, moloko])
+    declarations = [
+        {"kind": "feature", "options_from": "syllable-numbers", "target_record": "W-1"},
+        {"kind": "feature", "options_from": "syllable-numbers", "target_record": "W-2"},
+        {"kind": "feature", "options_from": "syllable-counts", "target_record": "W-1"},
+    ]
+    lesson = make_plan_lesson(
+        1, [{"id": "s1", "kind": "teach"}], core_words=[mama, moloko],
+        activities=[{"id": "a1", "type": "quiz", "placement": "workbook", "focus": "Beats",
+                     "item_kinds": declarations}],
+    )
+
+    def options(lesson: dict[str, Any], sizes: list[int]) -> list[tuple[list[str], int]]:
+        items = [
+            {"kind": d["kind"], "options_from": d["options_from"], "question": "Which beat?",
+             "explanation": "Listen again.", "option_why": ["Listen again."] * size}
+            for d, size in zip(lesson["activities"][0]["item_kinds"], sizes, strict=True)
+        ]
+        activities, _ = materialize_activities({"activities": [{"id": "a1", "items": items}]}, lesson, make_pack(), words)
+        return [(item["options"], item["correct"]) for item in activities[0]["items"]]
+
+    # Without the plan field the key-derived counts stay byte-compatible: 2, 3 and 2+1 options.
+    assert options(lesson, [2, 3, 3]) == [(["1", "2"], 0), (["1", "2", "3"], 2), (["1", "2", "3"], 1)]
+
+    ranged = deepcopy(lesson)
+    for declaration in ranged["activities"][0]["item_kinds"]:
+        declaration["option_range"] = 4
+    assert options(ranged, [4, 4, 4]) == [(["1", "2", "3", "4"], 0), (["1", "2", "3", "4"], 2),
+                                          (["1", "2", "3", "4"], 1)]
+
+    unequal = deepcopy(ranged)
+    unequal["activities"][0]["item_kinds"][2]["option_range"] = 3
+    with pytest.raises(ChoiceError, match="choice_option_range_not_shared"):
+        options(unequal, [4, 4, 3])
+    partial = deepcopy(ranged)
+    del partial["activities"][0]["item_kinds"][2]["option_range"]
+    with pytest.raises(ChoiceError, match="choice_option_range_not_shared"):
+        options(partial, [4, 4, 3])
+    short = deepcopy(ranged)
+    for declaration in short["activities"][0]["item_kinds"]:
+        declaration["option_range"] = 2
+    with pytest.raises(ChoiceError, match="choice_option_range_excludes_key"):
+        options(short, [2, 2, 2])

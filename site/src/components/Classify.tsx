@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useCallback } from 'react';
+import { useBakedActivityIsUkrainian } from '../lib/i18n/useChromeLocale';
 import styles from './Activities.module.css';
 import directStyles from './Direct.module.css';
 import { shuffle } from './utils';
@@ -51,8 +52,9 @@ export default function Classify({
   categories,
   title,
   instruction,
-  isUkrainian = true,
+  isUkrainian: bakedIsUkrainian,
 }: ClassifyProps) {
+  const isUkrainian = useBakedActivityIsUkrainian(bakedIsUkrainian, true);
   // Build correct answer map: item -> category label
   const answerMap = useMemo(() => {
     const map: Record<string, string> = {};

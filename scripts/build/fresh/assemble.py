@@ -66,13 +66,13 @@ Units and spans (r3 invariant):
   `span_key_not_on_page`.
 - A string `answer` on quiz / multiple-choice / select / translate / odd-one-out that names
   one of the item's choices (check 4) is a key like the integer `correct`: it is no provenance
-  unit, and the payload key is rewritten to the rendered text of the option it names (options
-  are never stressed — resolver SKIPPED_ROLES — while an answer unit would be). A translate
+  unit, and the payload key is rewritten to the rendered text of the option it names. The
+  resolver skips options. Vocabulary choices carry the stress from their bound word records. A translate
   item without options keeps its answer text as a unit; the page offers it as the single
   correct option, where the unit is located.
 - Slovnyk entries print the record's own lemma stress (never the resolver's selection), and
   Resursy titles print unstressed; those two tabs are compared accent-stripped against the
-  stressed unit text, every other tab must match exactly. The one vpravy exception is the
+  stressed unit text, every other tab must match exactly. The one activity exception is the
   error-correction correction (`record_side: correct`): it prints the E- record's `correct`
   text as the pack has it (unstressed), because the ErrorCorrection component compares the
   option chips — never stressed, resolver SKIPPED_ROLES — to `correctForm` byte for byte.
@@ -167,23 +167,39 @@ replaced `{{gloss:W-n}}`, the Slovnyk lemma and the Resursy title). Rationale:
 from __future__ import annotations
 
 import copy
-import hashlib
 import html
 import json
 import re
+from collections.abc import Set
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import yaml
 from jsonschema import Draft202012Validator
 
+from scripts.audit.bio_lit_cross_reference import transliterate_uk_to_en
 from scripts.audit.check_no_internal_ids import DOCS_DIR, INTERNAL_ID_PATTERNS, scan_text
-from scripts.build.fresh.learner_record_ids import RAW_RECORD_ID, component_props_from_jsx, find_raw_record_id
+from scripts.build.fresh.adapt import INPUT_HASH, UNTAUGHT_LETTER, taught_letters, untaught_print
+from scripts.build.fresh.learner_record_ids import (
+    RAW_RECORD_ID,
+    component_props_from_jsx,
+    find_raw_record_id,
+    page_fields,
+)
+from scripts.build.fresh.listening import (
+    LISTENING_TARGET_PRINTED,
+    SCORED_LISTENING_RESOURCE_TITLE,
+    is_adapt_audio,
+    printed_listening_target,
+    scored_listening_urls,
+)
 from scripts.build.fresh.path_guard import checked_existing_path
-from scripts.build.fresh.record_choices import ChoiceError, materialize_activities
+from scripts.build.fresh.record_choices import ChoiceError, ResolvedChoice, materialize_activities
 from scripts.curriculum import pedagogy_config as config
 from scripts.curriculum.evidence import lesson_lock, lock, publication
+from scripts.curriculum.evidence.pack import is_local_audio_url
 from scripts.curriculum.evidence.sources import Sources
 from scripts.curriculum.evidence.word_records import printed
 from scripts.curriculum.learner_state.immersion import compute_lesson_immersion_band
@@ -205,6 +221,7 @@ from scripts.generate_mdx.converters import (
     mdx_safe_text,
 )
 from scripts.generate_mdx.core import generate_mdx
+from scripts.generate_mdx.resources import audio_credit_mdx
 from scripts.generate_mdx.unit_map import (
     CODEC_JS_JSON_STRING,
     CODEC_PLAIN,
@@ -483,11 +500,19 @@ def body_english_support_allowed(level: str, module_num: int = 1) -> bool:
     return config.compute_immersion_band(level, module_num)["key"].startswith("a1-")
 
 
+def stressed_headword(record: dict[str, Any]) -> str:
+    lemma = str(printed(record) or "")
+    form = next((f for f in record.get("forms", []) if isinstance(f, dict) and f.get("form") == lemma), None)
+    if form is not None and form.get("stress_source") != "pending" and form.get("stressed"):
+        return str(form["stressed"])
+    return lemma
+
+
 def gloss_replacer(words_store: dict[str, Any], *, include_english: bool = True) -> Any:
     """Return the renderer's `{{gloss:W-n}}` -> "lemma (gloss)" substitution for one word store.
 
     The returned callable takes a `_GLOSS_INLINE_RE` match (group 1 is the W- id) and prints the
-    record's lemma with its sense gloss; the whole marker is consumed.
+    record's stressed lemma with its sense gloss.
     """
     words_by_id = {w["id"]: w for w in words_store.get("words", []) if isinstance(w, dict) and "id" in w}
 
@@ -495,7 +520,7 @@ def gloss_replacer(words_store: dict[str, Any], *, include_english: bool = True)
         wid = match.group(1)
         w_rec = words_by_id.get(wid)
         if w_rec:
-            lem = printed(w_rec) or ""
+            lem = stressed_headword(w_rec)
             gl = w_rec.get("gloss_en") or ""
             return f"{lem} ({gl})" if gl and include_english else lem
         return wid
@@ -559,9 +584,12 @@ _PAGE_ITEM_FIELDS: dict[str, dict[str, Any]] = {
 }
 # Activity-level blocks (item is None): the prop of the same name; pick-syllables choices.
 _PAGE_ACTIVITY_FIELDS: dict[str, dict[str, Any]] = {
+    "observe": {"opt": ("examples", None), "prompt": "prompt"},
     "pick-syllables": {"instruction": "instruction", "explanation": "explanation", "opt": ("syllables", None)},
     "order": {"instruction": "instruction", "explanation": "explanation"},
 }
+_LETTER_GRID_FIELDS = ("upper", "lower", "emoji", "key_word", "note")
+_LETTER_CELL_BLOCK_RE = re.compile(r"^letter_(\d+)_(.+)$")
 # These legacy renderers have no separate instruction prop. Fresh assembly puts
 # the instruction in their existing visible title (Cloze uses its MDX heading).
 _PAGE_INSTRUCTION_FIELD = {
@@ -643,6 +671,12 @@ def page_field_text(
     if item_idx is None:
         if block_key == "instruction":
             return _prop_text(props.get(_PAGE_INSTRUCTION_FIELD.get(act_type, "instruction")))
+        if act_type == "letter-grid" and (cell := _LETTER_CELL_BLOCK_RE.fullmatch(block_key)):
+            letters = props.get("letters")
+            index = int(cell[1])
+            if isinstance(letters, list) and index < len(letters) and isinstance(letters[index], dict):
+                return _prop_text(letters[index].get(cell[2]))
+            return None
         pair_why_match = _PAIR_WHY_BLOCK_RE.match(block_key)
         if pair_why_match and act_type == "match-up":
             pairs = props.get("pairs")
@@ -719,7 +753,7 @@ def locate_units_in_component_props(
     *,
     spans: list[dict[str, Any]] | None = None,
 ) -> dict[int, str]:
-    """Locate every vpravy unit in the props the page component receives.
+    """Locate every activity unit in the props the page component receives.
 
     `engine_pieces` is the engine's own unit->text mapping for the activity payload it handed
     to the parser (`apply_stress_to_activities`); `parsed_activities` maps activity id to the
@@ -733,7 +767,7 @@ def locate_units_in_component_props(
     props_by_activity: dict[str, list[dict[str, Any]]] = {}
     groups: dict[tuple[Any, ...], list[int]] = {}
     for idx, unit in enumerate(stressed_doc.get("units", [])):
-        if unit.get("tab") == "vpravy":
+        if unit.get("activity") is not None:
             loc_key = (unit.get("tab"), unit.get("step"), unit.get("activity"), unit.get("item"), unit.get("block"))
             groups.setdefault(loc_key, []).append(idx)
 
@@ -949,6 +983,9 @@ def assemble_expanded_document(
     lesson_n: int,
     *,
     repo_root: Path | None = None,
+    ear_only_words: frozenset[str] = frozenset(),
+    adapt_letters: Set[str] | None = None,
+    adapt_word_ids: Set[str] = frozenset(),
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Assemble lesson draft into expanded document and provenance structures.
 
@@ -1285,12 +1322,12 @@ def assemble_expanded_document(
                              attribution, source="record", ref=ref)
 
     # Consolidation lead-in
-    consol_lead = draft.get("consolidation", {}).get("lead_in")
+    consol_lead = (draft.get("consolidation") or {}).get("lead_in")
     if consol_lead:
         for role, span_text in _split_inline_spans(page_text(consol_lead), "narration"):
             add_unit("urok", None, None, None, "consolidation_lead_in", role, span_text, source="writer_prose")
 
-    # 2. Tab: vpravy (Activities)
+    # 2. Activities. The renderer injects a draft activity block into Lesson.
     act_to_step: dict[str, str] = {}
     for st in lesson_entry.get("steps", []):
         if isinstance(st, dict):
@@ -1300,6 +1337,7 @@ def assemble_expanded_document(
                     if isinstance(act_ref, str):
                         act_to_step[act_ref] = st_id
 
+    inline_activity_ids: set[str] = set()
     for st in draft.get("steps", []):
         if isinstance(st, dict):
             st_id = st.get("id")
@@ -1309,9 +1347,10 @@ def assemble_expanded_document(
                         act_ref = bl.get("ref")
                         if isinstance(act_ref, str):
                             act_to_step[act_ref] = st_id
+                            inline_activity_ids.add(act_ref)
 
     plan_acts_by_id = {
-        act["id"]: act for act in lesson_entry.get("activities", []) if isinstance(act, dict) and "id" in act
+        act["id"]: act for act in (lesson_entry.get("activities") or []) if isinstance(act, dict) and "id" in act
     }
 
     try:
@@ -1325,11 +1364,35 @@ def assemble_expanded_document(
         if not act_id or act_id not in plan_acts_by_id:
             raise AssemblerError(ACTIVITY_NOT_FOUND, f"draft activity {act_id} not found in plan")
         act_type = plan_acts_by_id[act_id].get("type")
-        act_step = act_to_step.get(act_id) if act_id else None
+        act_step = act_to_step.get(act_id)
+        act_tab = "urok" if act_id in inline_activity_ids else "vpravy"
         instr = act.get("instruction")
         if instr:
             for role, span_text in _split_inline_spans(str(instr), "instruction"):
-                add_unit("vpravy", act_step, act_id, None, "instruction", role, span_text, source="writer_prose")
+                add_unit(act_tab, act_step, act_id, None, "instruction", role, span_text, source="writer_prose")
+
+        if act_type == "observe":
+            if isinstance(prompt := act.get("prompt"), str):
+                for role, span_text in _split_inline_spans(prompt, "item_prompt"):
+                    add_unit(act_tab, act_step, act_id, None, "prompt", role, span_text, source="writer_prose")
+            for idx, example in enumerate(act.get("examples") or []):
+                example = str(example.get("text", "")) if isinstance(example, dict) else str(example)
+                # Only adapted letter drills use the phonetics allowlist.
+                letter_drill = (
+                    adapt_letters is not None
+                    and (tokens := tokenize(example))
+                    and all(token.kind == "cyrillic" and len(token.lookup) == 1 for token in tokens)
+                )
+                for role, span_text in _split_inline_spans(example, "phonetics" if letter_drill else "item_prompt"):
+                    add_unit(act_tab, act_step, act_id, None, f"opt_{idx}", role, span_text, source="writer_prose")
+
+        if act_type == "letter-grid":
+            for idx, letter in enumerate(act.get("letters") or []):
+                for field in _LETTER_GRID_FIELDS:
+                    if isinstance(text := letter.get(field), str):
+                        role = "phonetics" if field in {"upper", "lower"} else "item_prompt"
+                        for span_role, span_text in _split_inline_spans(text, role):
+                            add_unit(act_tab, act_step, act_id, None, f"letter_{idx}_{field}", span_role, span_text)
 
         if act_type == "pick-syllables" and "syllables" in act:
             syls = act.get("syllables") or []
@@ -1338,7 +1401,7 @@ def assemble_expanded_document(
                 is_key = s_idx in corr_indices
                 for role, span_text in _split_inline_spans(str(syl), "item_option"):
                     add_unit(
-                        "vpravy",
+                        act_tab,
                         act_step,
                         act_id,
                         None,
@@ -1352,14 +1415,14 @@ def assemble_expanded_document(
 
         if act_type in {"pick-syllables", "order"} and isinstance(act.get("explanation"), str):
             for role, span_text in _split_inline_spans(act["explanation"], "instruction"):
-                add_unit("vpravy", act_step, act_id, None, "explanation", role, span_text, source="writer_prose")
+                add_unit(act_tab, act_step, act_id, None, "explanation", role, span_text, source="writer_prose")
 
         if act_type == "match-up":
             for pair_idx, pair in enumerate(act.get("pairs", [])):
                 if isinstance(pair, dict) and isinstance(pair.get("why"), str):
                     for role, span_text in _split_inline_spans(pair["why"], "instruction"):
                         add_unit(
-                            "vpravy",
+                            act_tab,
                             act_step,
                             act_id,
                             None,
@@ -1377,7 +1440,7 @@ def assemble_expanded_document(
                     if isinstance(entry, dict) and isinstance(entry.get("text"), str):
                         for role, span_text in _split_inline_spans(entry["text"], "item_prompt"):
                             add_unit(
-                                "vpravy",
+                                act_tab,
                                 act_step,
                                 act_id,
                                 None,
@@ -1389,7 +1452,7 @@ def assemble_expanded_document(
                     if isinstance(entry, dict) and isinstance(entry.get("why"), str):
                         for role, span_text in _split_inline_spans(entry["why"], "instruction"):
                             add_unit(
-                                "vpravy",
+                                act_tab,
                                 act_step,
                                 act_id,
                                 None,
@@ -1415,9 +1478,9 @@ def assemble_expanded_document(
                     while end < len(prompt) and (prompt[end].isalpha() or prompt[end] in "'’ʼ`‘"):
                         end += 1
                     for role, span_text in _split_inline_spans(prompt[:start], "item_prompt"):
-                        add_unit("vpravy", act_step, act_id, item_idx, "prompt", role, span_text, source="writer_prose")
+                        add_unit(act_tab, act_step, act_id, item_idx, "prompt", role, span_text, source="writer_prose")
                     add_unit(
-                        "vpravy",
+                        act_tab,
                         act_step,
                         act_id,
                         item_idx,
@@ -1427,7 +1490,7 @@ def assemble_expanded_document(
                         source="writer_prose",
                     )
                     for role, span_text in _split_inline_spans(prompt[end:], "item_prompt"):
-                        add_unit("vpravy", act_step, act_id, item_idx, "prompt", role, span_text, source="writer_prose")
+                        add_unit(act_tab, act_step, act_id, item_idx, "prompt", role, span_text, source="writer_prose")
                 elif act_type == "error-correction":
                     error_ref = item.get("error_ref")
                     err_rec = errors_by_id.get(error_ref) if error_ref else None
@@ -1436,10 +1499,10 @@ def assemble_expanded_document(
                         before, after = prompt.split(error_text, 1)
                         for role, span_text in _split_inline_spans(before, "item_prompt"):
                             add_unit(
-                                "vpravy", act_step, act_id, item_idx, "prompt", role, span_text, source="writer_prose"
+                                act_tab, act_step, act_id, item_idx, "prompt", role, span_text, source="writer_prose"
                             )
                         add_unit(
-                            "vpravy",
+                            act_tab,
                             act_step,
                             act_id,
                             item_idx,
@@ -1453,16 +1516,16 @@ def assemble_expanded_document(
                         )
                         for role, span_text in _split_inline_spans(after, "item_prompt"):
                             add_unit(
-                                "vpravy", act_step, act_id, item_idx, "prompt", role, span_text, source="writer_prose"
+                                act_tab, act_step, act_id, item_idx, "prompt", role, span_text, source="writer_prose"
                             )
                     else:
                         for role, span_text in _split_inline_spans(prompt, "item_prompt"):
                             add_unit(
-                                "vpravy", act_step, act_id, item_idx, "prompt", role, span_text, source="writer_prose"
+                                act_tab, act_step, act_id, item_idx, "prompt", role, span_text, source="writer_prose"
                             )
                 else:
                     for role, span_text in _split_inline_spans(prompt, "item_prompt"):
-                        add_unit("vpravy", act_step, act_id, item_idx, "prompt", role, span_text, source="writer_prose")
+                        add_unit(act_tab, act_step, act_id, item_idx, "prompt", role, span_text, source="writer_prose")
 
             # Answer-like candidate fields: only string values are answer text. Booleans
             # (true/false activities) and integers (`correct` as an option index in quiz and
@@ -1492,7 +1555,7 @@ def assemble_expanded_document(
                     if act_type == "error-correction":
                         error_ref = item.get("error_ref")
                         add_unit(
-                            "vpravy",
+                            act_tab,
                             act_step,
                             act_id,
                             item_idx,
@@ -1505,13 +1568,13 @@ def assemble_expanded_document(
                             record_side="correct",
                         )
                     else:
-                        add_unit("vpravy", act_step, act_id, item_idx, "answer", role, span_text, source="writer_prose")
+                        add_unit(act_tab, act_step, act_id, item_idx, "answer", role, span_text, source="writer_prose")
 
             resolved_choice = resolved_choices.get((act_id, item_idx))
             if resolved_choice is not None:
                 for opt_idx, option in enumerate(resolved_choice.options):
                     add_unit(
-                        "vpravy", act_step, act_id, item_idx, f"opt_{opt_idx}", "item_option", option.text,
+                        act_tab, act_step, act_id, item_idx, f"opt_{opt_idx}", "item_option", option.text,
                         source="record", ref=option.ref, record_kind=option.record_kind,
                         option_origin="record_derived", is_key=opt_idx == resolved_choice.key,
                     )
@@ -1523,7 +1586,7 @@ def assemble_expanded_document(
                     is_key = (opt_idx == corr_idx) if corr_idx is not None else (str(w_val) == ans_str)
                     for role, span_text in _split_inline_spans(str(w_val), "item_option"):
                         add_unit(
-                            "vpravy",
+                            act_tab,
                             act_step,
                             act_id,
                             item_idx,
@@ -1541,7 +1604,7 @@ def assemble_expanded_document(
                     is_key = opt_idx in corr_indices
                     for role, span_text in _split_inline_spans(str(syl), "item_option"):
                         add_unit(
-                            "vpravy",
+                            act_tab,
                             act_step,
                             act_id,
                             item_idx,
@@ -1572,7 +1635,7 @@ def assemble_expanded_document(
                         is_key = opt_str == str(ans_text)
                         for role, span_text in _split_inline_spans(opt_str, "item_option"):
                             add_unit(
-                                "vpravy",
+                                act_tab,
                                 act_step,
                                 act_id,
                                 item_idx,
@@ -1627,7 +1690,7 @@ def assemble_expanded_document(
 
                         for role, span_text in _split_inline_spans(opt_str, "item_option"):
                             add_unit(
-                                "vpravy",
+                                act_tab,
                                 act_step,
                                 act_id,
                                 item_idx,
@@ -1650,7 +1713,7 @@ def assemble_expanded_document(
                     if act_type == "error-correction":
                         error_ref = item.get("error_ref")
                         add_unit(
-                            "vpravy",
+                            act_tab,
                             act_step,
                             act_id,
                             item_idx,
@@ -1663,13 +1726,13 @@ def assemble_expanded_document(
                             record_side="incorrect",
                         )
                     else:
-                        add_unit("vpravy", act_step, act_id, item_idx, "error", role, span_text, source="writer_prose")
+                        add_unit(act_tab, act_step, act_id, item_idx, "error", role, span_text, source="writer_prose")
 
             expl = item.get("explanation")
             if expl and isinstance(expl, str):
                 for role, span_text in _split_inline_spans(expl, "instruction"):
                     add_unit(
-                        "vpravy", act_step, act_id, item_idx, "explanation", role, span_text, source="writer_prose"
+                        act_tab, act_step, act_id, item_idx, "explanation", role, span_text, source="writer_prose"
                     )
 
             feedback = item.get("option_why")
@@ -1677,7 +1740,7 @@ def assemble_expanded_document(
                 if isinstance(why, str):
                     for role, span_text in _split_inline_spans(why, "instruction"):
                         add_unit(
-                            "vpravy",
+                            act_tab,
                             act_step,
                             act_id,
                             item_idx,
@@ -1699,7 +1762,7 @@ def assemble_expanded_document(
                     if left:
                         for role, span_text in _split_inline_spans(str(left), "item_prompt"):
                             add_unit(
-                                "vpravy",
+                                act_tab,
                                 act_step,
                                 act_id,
                                 item_idx,
@@ -1711,7 +1774,7 @@ def assemble_expanded_document(
                     if right:
                         for role, span_text in _split_inline_spans(str(right), "item_answer"):
                             add_unit(
-                                "vpravy",
+                                act_tab,
                                 act_step,
                                 act_id,
                                 item_idx,
@@ -1726,7 +1789,7 @@ def assemble_expanded_document(
     core_items = vocab_inv.get("core", [])
     incidental_items = vocab_inv.get("incidental", [])
 
-    seen_vocab: set[str] = set()
+    seen_vocab = set(ear_only_words)
     for c in core_items:
         if isinstance(c, dict):
             wid = c.get("evidence")
@@ -1749,7 +1812,17 @@ def assemble_expanded_document(
             add_unit("slovnyk", None, None, None, f"inc_{wid}", "record_print", lemma, source="record", ref=wid)
 
     # 4. Tab: resursy (Resources) - CITED ids only
-    for cid, section, resource in build_resursy_entries(lesson_entry, pack, repo_root=repo_root):
+    resources = build_resursy_entries(
+        lesson_entry, pack, repo_root=repo_root,
+        adapt_letters=adapt_letters, adapt_word_ids=adapt_word_ids, words_store=words_store,
+        scored_urls=scored_listening_urls(lesson_entry, pack, draft.get("activities") or []),
+    )
+    for cid, clip in ear_vocabulary_entries(
+        draft, pack, resources, ear_only_words,
+        adapt_letters=adapt_letters, adapt_word_ids=adapt_word_ids, words_store=words_store,
+    ):
+        add_unit("slovnyk", None, None, None, f"audio_{cid}", "vesum_exempt", clip["title"], source="record", ref=cid)
+    for cid, section, resource in resources:
         # Resource metadata is exempt from vocabulary checks; quote prose is not.
         role = "vesum_exempt" if section == "books" else "record_print"
         add_unit("resursy", None, None, None, f"res_{cid}", role, resource["title"], source="record", ref=cid)
@@ -1804,16 +1877,19 @@ def rendered_units_for_tabs(
     stressed_doc: dict[str, Any],
     *,
     slovnyk_entries: list[tuple[str, dict[str, Any]]],
+    audio_vocabulary: list[tuple[str, dict[str, Any]]],
     resursy_entries: list[tuple[str, str, dict[str, Any]]],
 ) -> dict[int, str]:
     """Per-unit rendered pieces for the Slovnyk and Resursy tabs.
 
     Those tabs are built from records, not from units; the unit's location is the entry the
     tab builder produced for the same record id (block `core_<id>` / `inc_<id>` -> the vocab
-    entry's lemma, block `res_<id>` -> the resource title). A unit without an entry stays
+    entry's lemma, block `audio_<id>` -> the teaching label, block `res_<id>` -> the
+    resource title). A unit without an entry stays
     unmapped and fails closed in finalize_provenance_from_stressed_units.
     """
     vocab_by_id = {wid: entry for wid, entry in slovnyk_entries}
+    audio_by_id = dict(audio_vocabulary)
     resources_by_id = {rid: entry for rid, _section, entry in resursy_entries}
     pieces: dict[int, str] = {}
     for idx, unit in enumerate(stressed_doc.get("units", [])):
@@ -1823,6 +1899,8 @@ def rendered_units_for_tabs(
             for prefix in ("core_", "inc_"):
                 if block.startswith(prefix) and block[len(prefix) :] in vocab_by_id:
                     pieces[idx] = str(vocab_by_id[block[len(prefix) :]].get("lemma", ""))
+            if block.startswith("audio_") and block[6:] in audio_by_id:
+                pieces[idx] = str(audio_by_id[block[6:]]["title"])
         elif tab == "resursy" and block.startswith("res_") and block[4:] in resources_by_id:
             pieces[idx] = str(resources_by_id[block[4:]].get("title", ""))
     return pieces
@@ -1915,12 +1993,18 @@ def check_5_assembly(
     *,
     output_dir: Path | None = None,
     repo_root: Path | None = None,
+    adapt_provenance: dict[str, Any] | None = None,
+    ear_only_words: frozenset[str] = frozenset(),
+    adapt_letters: Set[str] | None = None,
+    adapt_word_ids: Set[str] = frozenset(),
 ) -> CheckResult:
     """Check 5: Assemble draft to expanded document, validate schema and accent ban.
 
     Every draft, a reused one that skipped preflight included, first rechecks its owned-excerpt
     prints against the lesson budget and the combined-tree course caps (#10106).
     """
+    if INPUT_HASH in draft.get("inputs", {}) and adapt_provenance is None:
+        return CheckResult(check=5, passed=False, reason="adapt_selection_required: use build --adapt", layer="driver")
     excerpt_failure = _excerpt_course_failure(plan, pack, level, slug, lesson_n, repo_root)
     if excerpt_failure is not None:
         return CheckResult(
@@ -1928,12 +2012,17 @@ def check_5_assembly(
         )
     try:
         expanded_doc, provenance_doc = assemble_expanded_document(
-            draft, plan, pack, words_store, level, slug, lesson_n, repo_root=repo_root
+            draft, plan, pack, words_store, level, slug, lesson_n,
+            repo_root=repo_root, ear_only_words=ear_only_words,
+            adapt_letters=adapt_letters, adapt_word_ids=adapt_word_ids,
         )
     except AssemblerError as exc:
         return CheckResult(check=5, passed=False, reason=f"{exc.code}: {exc.message}", layer=exc.layer)
     except Exception as exc:
         return CheckResult(check=5, passed=False, reason=f"assembly raised: {exc}", layer="writer")
+
+    if adapt_provenance is not None:
+        provenance_doc["adapt"] = adapt_provenance
 
     validator = get_expanded_validator()
     errors = sorted(validator.iter_errors(expanded_doc), key=lambda e: e.path)
@@ -2045,6 +2134,24 @@ def apply_stress(expanded_doc: dict[str, Any], stream: Any) -> dict[str, Any]:
     }
 
 
+def apply_choice_stress(stressed_doc: dict[str, Any], choices: dict[tuple[str, int], ResolvedChoice]) -> None:
+    """Mark the option units in place from their bound records before rendering."""
+    option_prints = {
+        (activity, item, f"opt_{index}"): option.stressed_text
+        for (activity, item), choice in choices.items()
+        for index, option in enumerate(choice.options)
+        if option.stressed_text
+    }
+    for unit in stressed_doc["units"]:
+        if unit.get("activity") is None or unit.get("role") != "item_option":
+            continue
+        location = (unit.get("activity"), unit.get("item"), unit.get("block"))
+        if option_text := option_prints.get(location):
+            if strip_accents(option_text) != unit["text"]:
+                raise AssemblerError("stress_surface_mismatch", "stress must preserve the option's characters", "engine")
+            unit["text"] = option_text
+
+
 def write_stressed_document(stressed_doc: dict[str, Any], output_dir: Path, lesson_n: int) -> Path:
     """Write stressed document with lock sidecar."""
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -2054,10 +2161,30 @@ def write_stressed_document(stressed_doc: dict[str, Any], output_dir: Path, less
     return stressed_path
 
 
+def vocabulary_pos(w_rec: dict[str, Any]) -> str:
+    """The Slovnyk part-of-speech label for one word record.
+
+    VESUM files pronouns under a noun or adjective head with a ``pron`` tag
+    (``noun:anim:s:v_naz:pron:pers:1``), and the word store keeps that head as
+    ``pos``. Ukrainian grammar counts займенник as its own part of speech, so a
+    noun- or adjective-headed record whose every form carries ``pron`` is
+    labelled a pronoun (the same rule as ``scripts/curriculum/evidence/tags.py``).
+    ``pron`` on an adverb (``adv:pron:int:rel``, як) or numeral (скільки) marks
+    a pronominal adverb or numeral, which keeps its own part of speech.
+    """
+    pos = str(w_rec.get("pos", ""))
+    tags = [str(f.get("tags") or "") for f in w_rec.get("forms") or [] if isinstance(f, dict)]
+    if pos in {"noun", "adj"} and tags and all("pron" in tag.split(":") for tag in tags):
+        return "pronoun"
+    return pos
+
+
 def build_slovnyk_entries(
     lesson_plan: dict[str, Any],
     words_store: dict[str, Any],
     stream: Any = None,
+    *,
+    ear_only_words: frozenset[str] = frozenset(),
 ) -> list[tuple[str, dict[str, Any]]]:
     """Build Slovnyk vocabulary entries (core then incidental) as (word record id, item)."""
     vocab_inv = lesson_plan.get("inventory", {}).get("vocabulary", {})
@@ -2084,7 +2211,7 @@ def build_slovnyk_entries(
 
     entries: list[tuple[str, dict[str, Any]]] = []
 
-    seen: set[str] = set()
+    seen = set(ear_only_words)
 
     def process_item(wid: str, forms_list: list[str]) -> None:
         if wid in seen:
@@ -2094,20 +2221,6 @@ def build_slovnyk_entries(
             return
         w_rec = words_by_id[wid]
         lemma = str(printed(w_rec) or "")
-
-        # Lemma stress comes from the record's lemma form, never first learner form
-        stressed_lemma = lemma
-        lemma_form = None
-        for f in w_rec.get("forms", []):
-            if isinstance(f, dict) and f.get("form") == lemma:
-                lemma_form = f
-                break
-
-        if lemma_form is not None:
-            if lemma_form.get("stress_source") == "pending":
-                stressed_lemma = lemma
-            elif lemma_form.get("stressed"):
-                stressed_lemma = str(lemma_form["stressed"])
 
         gloss = selected_senses.get(wid) or str(w_rec.get("gloss_en") or "")
         try:
@@ -2131,9 +2244,9 @@ def build_slovnyk_entries(
                     taught_forms.append(str(f_entry["stressed"]))
 
         item_entry: dict[str, Any] = {
-            "lemma": stressed_lemma,
+            "lemma": stressed_headword(w_rec),
             "translation": gloss,
-            "pos": str(w_rec.get("pos", "")),
+            "pos": vocabulary_pos(w_rec),
             "atlas_href": atlas_href,
         }
         if taught_forms:
@@ -2165,14 +2278,44 @@ def build_slovnyk_tab(
     return [item for _wid, item in build_slovnyk_entries(lesson_plan, words_store, stream)]
 
 
+def _latin_resource_label(title: str) -> str:
+    # School textbook citations append grade, part and printed pages after the work title.
+    # Keep that metadata readable in English and leave punctuation and numbers in place.
+    name, separator, details = title.rpartition("», ")
+    if separator:
+        details = re.sub(r"^(\d+(?:–\d+)?) клас(?=,)", r"grade \1", details)
+        details = details.replace(", ч. ", ", part ").replace(", с. ", ", p. ")
+        title = name + separator + details
+    def latin_word(match: re.Match[str]) -> str:
+        word = strip_accents(match[0])
+        latin = transliterate_uk_to_en(word.replace("'", "").replace("’", "").replace("ʼ", ""))
+        if word.isupper():
+            return latin.upper()
+        if word[0].isupper():
+            return latin.capitalize()
+        return latin
+
+    # Split the Cyrillic run at digits so e.g. a grade suffix keeps its number and
+    # its letters are transliterated instead of leaving a mixed-script label.
+    return re.sub(r"[а-щьюяєіїґ][а-щьюяєіїґ'’ʼ\u0300\u0301]*", latin_word, title, flags=re.IGNORECASE)
+
+
 def build_resursy_entries(
     lesson_plan: dict[str, Any],
     pack: dict[str, Any],
     *,
     warnings: list[dict[str, str]] | None = None,
     repo_root: Path | None = None,
+    adapt_letters: Set[str] | None = None,
+    adapt_word_ids: Set[str] = frozenset(),
+    words_store: dict[str, Any] | None = None,
+    scored_urls: Set[str] | None = None,
 ) -> list[tuple[str, str, dict[str, Any]]]:
-    """Build Resursy entries from cited pack records only, as (record id, section, entry)."""
+    """Build Resursy entries from cited pack records only, as (record id, section, entry).
+
+    Scored recordings use numbered titles. In adapt mode, other untitled audio clips use model letters and words.
+    The word store supplies headwords and glosses. The lesson scope controls which headwords print.
+    """
     entries: list[tuple[str, str, dict[str, Any]]] = []
 
     texts_by_id: dict[str, dict[str, Any]] = {}
@@ -2224,20 +2367,31 @@ def build_resursy_entries(
                     {"code": "resource_citation_omitted", "record": cid, "reason": "citable_metadata_missing"}
                 )
             continue
-        entries.append((cid, "books", {**citation, "author": "", "pages": ""}))
+        resource: dict[str, Any] = {**citation, "author": "", "pages": ""}
+        if adapt_letters is not None and untaught_print(resource["title"], adapt_letters):
+            resource["title"] = _latin_resource_label(resource["title"])
+        entries.append((cid, "books", resource))
 
-    for vid_id in cited_video_ids:
+    if scored_urls is None:
+        scored_urls = scored_listening_urls(lesson_plan, pack)
+    for number, vid_id in enumerate(cited_video_ids, 1):
         vid = videos_by_id.get(vid_id)
         if vid is None:
             raise AssemblerError(VIDEO_NOT_FOUND, f"cited video record {vid_id} not found in pack")
-        if vid:
+        title = f"№ {number}" if vid.get("url") in scored_urls else ""
+        if adapt_letters is not None and is_adapt_audio(vid):
+            url = _adapt_audio_url(vid)
+            credit = publication.audio_attribution(vid)
+            title = title or _adapt_audio_label(vid, words_store, adapt_letters, adapt_word_ids)
+            entries.append((vid_id, "audio", {"role": "audio", "title": title, "url": url, "credit": credit}))
+        elif vid:
             chan = str(vid.get("channel") or "")
             entries.append(
                 (
                     vid_id,
                     "youtube",
                     {
-                        "title": str(vid.get("title") or chan),
+                        "title": title or str(vid.get("title") or chan),
                         "url": str(vid.get("url") or ""),
                         "channel": chan,
                         "description": chan if vid.get("title") else "",
@@ -2259,6 +2413,90 @@ def build_resursy_tab(
     for _rid, section, entry in build_resursy_entries(lesson_plan, pack, repo_root=repo_root):
         result.setdefault(section, []).append(entry)
     return result
+
+
+def _adapt_audio_label(
+    record: dict[str, Any], words_store: dict[str, Any] | None, letters: Set[str], word_ids: Set[str]
+) -> str:
+    """Use a printable clip title or derive a label from what the clip models.
+
+    A letter prints as its capital and small shapes once it is taught. A word prints with its gloss
+    once the word is in scope and every letter in it is taught. Otherwise, only the gloss prints.
+    """
+    title = str(record.get("title") or "").strip()
+    if title and title != record.get("channel") and not untaught_print(title, letters):
+        return title
+
+    models = record.get("models") or {}
+    words_by_id = {w["id"]: w for w in (words_store or {}).get("words", []) if isinstance(w, dict) and "id" in w}
+    parts: list[str] = []
+    for letter in models.get("letters") or []:
+        shapes = f"{letter[:1].upper()}{letter[1:].lower()} {letter.lower()}"
+        if not untaught_print(shapes, letters):
+            parts.append(shapes)
+    for word_id in models.get("words") or []:
+        word = words_by_id.get(word_id)
+        if word is None:
+            raise ValueError(
+                f"adapt_audio_label_invalid: {record['id']}: modelled word {word_id} is not in the words store"
+            )
+        gloss = str(word.get("gloss_en") or "").strip()
+        headword = stressed_headword(word)
+        if word_id in word_ids and headword and not untaught_print(headword, letters):
+            parts.append(f"{headword} ({gloss})" if gloss else headword)
+        elif gloss:
+            parts.append(gloss)
+        else:
+            raise ValueError(f"adapt_audio_label_invalid: {record['id']}: {word_id} has no printable form or gloss")
+    label = ", ".join(parts)
+    if label[:1].isascii():
+        # A label that opens with an English gloss reads as a heading in the vocabulary tab.
+        label = label[:1].upper() + label[1:]
+    if not label or untaught_print(label, letters):
+        raise ValueError(f"adapt_audio_label_invalid: {record['id']}: the clip models no printable letter or word")
+    return label
+
+
+def _adapt_audio_url(record: dict[str, Any]) -> str:
+    url = str(record.get("url") or "")
+    if not is_local_audio_url(url):
+        parsed = urlsplit(url)
+        if (
+            parsed.scheme != "https"
+            or not parsed.hostname
+            or parsed.username is not None
+            or re.search(r"[\s\\\x00-\x1f\x7f]", url)
+        ):
+            raise ValueError(f"adapt_audio_source_invalid: {record['id']}")
+    return url
+
+
+def ear_vocabulary_entries(
+    draft: dict[str, Any],
+    pack: dict[str, Any],
+    resources: list[tuple[str, str, dict[str, Any]]],
+    ear_only_words: frozenset[str],
+    *,
+    adapt_letters: Set[str] | None,
+    adapt_word_ids: Set[str],
+    words_store: dict[str, Any],
+) -> list[tuple[str, dict[str, Any]]]:
+    """Give taught clips their teaching labels independently of their Resources titles."""
+    if not ear_only_words or adapt_letters is None:
+        return []
+    audio = {rid: entry for rid, section, entry in resources if section == "audio"}
+    videos = {record["id"]: record for record in pack.get("videos", []) if record["id"] in audio}
+    clips: dict[str, dict[str, Any]] = {}
+    for step in draft["steps"]:
+        for block in step["blocks"]:
+            ref = block.get("ref")
+            if block["kind"] == "video" and ref in audio and ref not in clips:
+                record = videos[ref]
+                target = block.get("target_record")
+                model_words = (record.get("models") or {}).get("words") or []
+                if ear_only_words.intersection([target] if target else model_words):
+                    clips[ref] = {**audio[ref], "title": _adapt_audio_label(record, words_store, adapt_letters, adapt_word_ids)}
+    return list(clips.items())
 
 
 @dataclass(frozen=True)
@@ -2326,6 +2564,7 @@ def _render_urok_markdown(
     *,
     include_english: bool | None = None,
     repo_root: Path | None = None,
+    adapt: bool = False,
 ) -> tuple[str, LessonUnitMap]:
     """Render Tab 1 (Urok) markdown from draft and stressed units.
 
@@ -2341,6 +2580,8 @@ def _render_urok_markdown(
 
     unit_indices_by_block: dict[tuple[str | None, str | None, int | str], list[int]] = {}
     for i, u in enumerate(stressed_units):
+        if u.get("activity") is not None:
+            continue
         key = (u.get("tab"), u.get("step"), u.get("block"))
         unit_indices_by_block.setdefault(key, []).append(i)
 
@@ -2431,6 +2672,7 @@ def _render_urok_markdown(
                     i
                     for i, u in enumerate(stressed_units)
                     if u.get("tab") == "urok"
+                    and u.get("activity") is None
                     and u.get("step") == step_id
                     and str(u.get("block", "")).startswith(f"paradigm_{block_idx}_")
                 ]
@@ -2501,7 +2743,17 @@ def _render_urok_markdown(
                 if vid_rec:
                     chan = str(vid_rec.get("channel") or "")
                     url = str(vid_rec.get("url") or "")
-                    w.line("> [", mdx_safe_text(chan), "](", mdx_safe_text(url), ")")
+                    if adapt and is_adapt_audio(vid_rec):
+                        credit = publication.audio_attribution(vid_rec)
+                        url = _adapt_audio_url(vid_rec)
+                        w.line(f'<audio controls preload="none" src={{{json.dumps(url)}}} aria-label="Play audio" />')
+                        w.line()
+                        w.line(audio_credit_mdx(credit))
+                        w.blank()
+                        continue
+                    # A paragraph of its own: generate_mdx replaces a YouTube link with the
+                    # player, and a blockquote marker here would be left behind as an empty quote.
+                    w.line("[", mdx_safe_text(chan), "](", mdx_safe_text(url), ")")
                     w.blank()
 
             elif kind == "dialogue":
@@ -2522,7 +2774,7 @@ def _render_urok_markdown(
                     )
                     payload.append('"}')
                 payload.extend(("]", DIALOGUE_BOX_PAYLOAD_SUFFIX))
-                for header_line in dialogue_box_header_lines(DIALOGUE_BOX_DEFAULT_TITLE):
+                for header_line in dialogue_box_header_lines("Dialogue" if adapt else DIALOGUE_BOX_DEFAULT_TITLE):
                     w.line(header_line)
                 w.line(*payload)
                 translations = (dial.get("translation_en") or []) if include_english else []
@@ -2560,7 +2812,7 @@ def _render_urok_markdown(
                     w.line(*unit_fragments(indices))
                 w.blank()
 
-    consol_lead = draft.get("consolidation", {}).get("lead_in")
+    consol_lead = (draft.get("consolidation") or {}).get("lead_in")
     if consol_lead:
         w.line(*block_fragments(None, "consolidation_lead_in", consol_lead))
         w.blank()
@@ -2568,6 +2820,13 @@ def _render_urok_markdown(
     # Only the renderer's own trailing block separators are dropped; a unit's bytes (including
     # edge whitespace) are emitted exactly as mapped, so the mapping describes the output.
     return w.finish()
+
+
+def _audio_credit(record: dict, warnings: list[dict[str, str]]) -> dict[str, str] | None:
+    if "audio_source" not in record:
+        warnings.append({"code": "audio_attribution_missing", "record": record["id"], "reason": "audio_source_missing"})
+        return None
+    return publication.audio_attribution(record)
 
 
 def _render_activity_credits(
@@ -2625,33 +2884,35 @@ def apply_stress_to_activities(
 
     Returns the stressed activity payloads (the engine's input to the component renderer)
     and the renderer's unit->output mapping: the rendered piece of every expanded unit it
-    consumed, keyed by unit index. `activity_types` maps activity id to its plan type; on a
+    consumed, keyed by unit index. Intentionally unmarked fields also update their units
+    in the stressed document so provenance can verify the exact learner-facing text.
+    `activity_types` maps activity id to its plan type; on a
     string-key choice type (STRING_KEY_ANSWER_TYPES) the `answer` key is rewritten to the
     rendered text of the option it names instead of being stressed on its own.
     """
     activity_types = activity_types or {}
     stressed_units = stressed_doc.get("units", [])
     rendered_by_unit: dict[int, str] = {}
-    vpravy_indices: dict[tuple[str | None, int | None, int | str], list[int]] = {}
+    activity_indices: dict[tuple[str | None, int | None, int | str], list[int]] = {}
     for i, u in enumerate(stressed_units):
-        if u.get("tab") == "vpravy":
+        if u.get("activity") is not None:
             key = (u.get("activity"), u.get("item"), u.get("block"))
-            vpravy_indices.setdefault(key, []).append(i)
+            activity_indices.setdefault(key, []).append(i)
 
     def format_act_text(
         act_id: str | None, item_idx: int | None, block_key: int | str, fallback: str, *, record_print: bool = False
     ) -> str:
-        indices = vpravy_indices.get((act_id, item_idx, block_key))
+        indices = activity_indices.get((act_id, item_idx, block_key))
         if not indices:
             piece = render_unit_piece(fallback, replace_gloss_fn)
             return strip_accents(piece) if record_print else piece
         pieces = []
         for i in indices:
-            piece = render_unit_piece(stressed_units[i]["text"], replace_gloss_fn)
+            unit = stressed_units[i]
+            piece = render_unit_piece(unit["text"], replace_gloss_fn)
             if record_print:
-                # The page prints the record's own text (the pack carries no stress), like the
-                # Slovnyk lemma and the Resursy title; see the module docstring.
                 piece = strip_accents(piece)
+                unit["text"] = piece
             rendered_by_unit[i] = piece
             pieces.append(piece)
         return "".join(pieces)
@@ -2684,6 +2945,15 @@ def apply_stress_to_activities(
             act["instruction"] = format_act_text(act_id, None, "instruction", act["instruction"])
         if isinstance(act.get("syllables"), list):
             act["syllables"] = format_options(act_id, None, act["syllables"])
+        if act_type == "observe" and isinstance(act.get("examples"), list):
+            act["examples"] = format_options(act_id, None, act["examples"])
+        if act_type == "observe" and isinstance(act.get("prompt"), str):
+            act["prompt"] = format_act_text(act_id, None, "prompt", act["prompt"])
+        if act_type == "letter-grid":
+            for idx, letter in enumerate(act.get("letters") or []):
+                for field in _LETTER_GRID_FIELDS:
+                    if isinstance(text := letter.get(field), str):
+                        letter[field] = format_act_text(act_id, None, f"letter_{idx}_{field}", text)
         if isinstance(act.get("explanation"), str):
             act["explanation"] = format_act_text(act_id, None, "explanation", act["explanation"])
         if isinstance(act.get("pairs"), list):
@@ -2737,8 +3007,7 @@ def apply_stress_to_activities(
                     item[opt_key] = format_options(act_id, item_idx, item[opt_key])
             if isinstance(key_answer, str):
                 # The key names a draft option; on the page it must equal that option's rendered
-                # text (options are never stressed, see resolver SKIPPED_ROLES), or the component
-                # flags no option correct.
+                # text, or the component flags no option correct.
                 choices_key = "words" if act_type == "odd-one-out" else "options"
                 draft_choices = draft_item.get(choices_key)
                 rendered_choices = item.get(choices_key)
@@ -2791,6 +3060,8 @@ def check_9_stress_and_render(
     site_dir: Path | None = None,
     plans_dir: Path | None = None,
     evidence_dir: Path | None = None,
+    ear_only_words: frozenset[str] = frozenset(),
+    adapt_word_ids: Set[str] = frozenset(),
 ) -> CheckResult:
     """Check 9: Apply stress, build Slovnyk and Resursy, verify locks, render MDX."""
     try:
@@ -2832,14 +3103,11 @@ def check_9_stress_and_render(
             break
     if not lesson_entry:
         return CheckResult(check=9, passed=False, reason=f"lesson {lesson_n} not found in plan", layer="plan")
+    adapt = INPUT_HASH in draft.get("inputs", {})
 
-    slovnyk_entries = build_slovnyk_entries(lesson_entry, words_store, stream)
+    slovnyk_entries = build_slovnyk_entries(lesson_entry, words_store, stream, ear_only_words=ear_only_words)
     vocab_items = [item for _wid, item in slovnyk_entries]
     resource_warnings: list[dict[str, str]] = []
-    resursy_entries = build_resursy_entries(lesson_entry, pack, warnings=resource_warnings, repo_root=repo_root)
-    external_resources: dict[str, list[dict[str, Any]]] = {}
-    for _rid, section, entry in resursy_entries:
-        external_resources.setdefault(section, []).append(entry)
 
     # Check on-disk lesson lock
     lock_ok, lock_diff = lesson_lock.check_lesson_lock(
@@ -2869,7 +3137,6 @@ def check_9_stress_and_render(
             evidence_dir=evidence_dir,
             plans_dir=plans_dir,
         )
-        lessons_lock_sha256 = hashlib.sha256(lock.yaml_bytes(lock_doc)).hexdigest()
         lesson_entry_sha256 = None
         for l_item in lock_doc.get("lessons", []):
             if l_item.get("n") == lesson_n:
@@ -2922,12 +3189,33 @@ def check_9_stress_and_render(
     except Exception as exc:
         return CheckResult(check=9, passed=False, reason=f"planned state computation failed: {exc}", layer="plan")
 
+    prior, cumulative, by_step = taught_letters(p_state, lesson_entry) if adapt else (set(), set(), {})
+    scored_urls = scored_listening_urls(lesson_entry, pack, draft.get("activities") or [])
+    resursy_entries = build_resursy_entries(
+        lesson_entry, pack, warnings=resource_warnings, repo_root=repo_root,
+        adapt_letters=cumulative if adapt else None, adapt_word_ids=adapt_word_ids, words_store=words_store,
+        scored_urls=scored_urls,
+    )
+    external_resources: dict[str, list[dict[str, Any]]] = {}
+    for rid, section, entry in resursy_entries:
+        if entry.get("url") in scored_urls and not re.fullmatch(r"№ [1-9][0-9]*", entry.get("title") or ""):
+            return CheckResult(
+                check=9,
+                passed=False,
+                reason=f"{SCORED_LISTENING_RESOURCE_TITLE}: Resources link for {rid} needs a numbered title",
+                layer="engine",
+                code=SCORED_LISTENING_RESOURCE_TITLE,
+                token=rid,
+            )
+        external_resources.setdefault(section, []).append(entry)
+
     try:
         band = compute_lesson_immersion_band(
             track=level,
             arc_position=arc_position,
             lesson_n=lesson_n,
             cumulative_core_count=cumulative_core_count,
+            lesson_kind=lesson_entry.get("kind"),
         )
         immersion_band_key = band.band_key
     except Exception as exc:
@@ -2945,8 +3233,8 @@ def check_9_stress_and_render(
         "title": str(lesson_entry.get("title", "")),
         # Rationale is authoring guidance, not a learner description.
         "subtitle": "",
+        # Only this lesson's lock entry: a whole-lock hash would change every page when any lesson's entry did (#13803).
         "evidence": {
-            "lessons_lock_sha256": lessons_lock_sha256,
             "lesson_entry_sha256": lesson_entry_sha256,
         },
         "immersion": immersion_band_key,
@@ -2971,15 +3259,11 @@ def check_9_stress_and_render(
             if field_name in reading:
                 reading[field_name] = mdx_safe_text(reading[field_name])
 
-    urok_md, unit_map = _render_urok_markdown(
-        draft, stressed_doc, pack, words_store, include_english=include_english, repo_root=repo_root
-    )
-
     plan_acts_by_id = {
-        act["id"]: act for act in lesson_entry.get("activities", []) if isinstance(act, dict) and "id" in act
+        act["id"]: act for act in (lesson_entry.get("activities") or []) if isinstance(act, dict) and "id" in act
     }
 
-    for draft_act in draft.get("activities", []):
+    for draft_act in (draft.get("activities") or []):
         if isinstance(draft_act, dict):
             act_id = draft_act.get("id")
             if not act_id or act_id not in plan_acts_by_id:
@@ -2991,18 +3275,26 @@ def check_9_stress_and_render(
                 )
 
     try:
-        choices, _ = materialize_activities(draft, lesson_entry, pack, words_store, repo_root=repo_root)
+        choices, resolved_choices = materialize_activities(draft, lesson_entry, pack, words_store, repo_root=repo_root)
     except ChoiceError as error:
         return CheckResult(check=9, passed=False, reason=str(error), layer="writer")
+    try:
+        apply_choice_stress(stressed_doc, resolved_choices)
+    except AssemblerError as exc:
+        return CheckResult(check=9, passed=False, reason=str(exc), layer=exc.layer, code=exc.code)
+    urok_md, unit_map = _render_urok_markdown(
+        draft, stressed_doc, pack, words_store, include_english=include_english, repo_root=repo_root, adapt=adapt
+    )
     stressed_activities, activity_pieces = apply_stress_to_activities(
         choices,
         stressed_doc,
         replace_gloss,
         activity_types={aid: str(act.get("type") or "") for aid, act in plan_acts_by_id.items()},
     )
-    from scripts.yaml_activities import ActivityParser
+    from scripts.yaml_activities import ActivityParser, QuizActivity
 
     activity_parser = ActivityParser()
+    videos_by_id = {video["id"]: video for video in pack.get("videos", [])}
     converted_activities = []
     parsed_by_id: dict[str, Any] = {}
     for act_dict in stressed_activities:
@@ -3028,6 +3320,20 @@ def check_9_stress_and_render(
         if act_payload.get("type") in _PAGE_INSTRUCTION_FIELD and act_payload.get("instruction"):
             act_payload["title"] = act_payload["instruction"]
         act_payload["title"] = mdx_safe_text(act_payload["title"])
+        if "practice" in act_payload:
+            # Only the plan can permit a credit to appear before Check.
+            page_practice: list[dict[str, Any]] = []
+            for entry, planned in zip(act_payload["practice"], plan_act["practice"], strict=True):
+                row: dict[str, Any] = {"guided": True} if planned.get("guided") is True else {}
+                clip = entry.get("clip")
+                if clip is not None:
+                    try:
+                        clip_credit = publication.audio_attribution(videos_by_id[clip["ref"]])
+                    except (KeyError, ValueError) as exc:
+                        return CheckResult(check=9, passed=False, reason=f"practice_clip_credit_missing: {exc}", layer="pack")
+                    row["audio"] = {"src": clip["src"], "credit": clip_credit}
+                page_practice.append(row)
+            act_payload["practice"] = page_practice
         # The parser already preserves host metadata in each quiz question. Resolve
         # media here from the locked pack rather than accepting a writer-supplied URL.
         for item in act_payload.get("items") or []:
@@ -3036,7 +3342,7 @@ def check_9_stress_and_render(
                 or (item.get("kind") == "listening" and "options_from" not in item)
             ):
                 host = item.get("host") or {}
-                video = next((v for v in pack.get("videos", []) if v.get("id") == host.get("ref")), None)
+                video = videos_by_id.get(host.get("ref"))
                 if host.get("kind") != "video" or video is None:
                     return CheckResult(check=9, passed=False, reason="listening_video_missing", layer="pack")
                 item["host"] = {
@@ -3063,6 +3369,27 @@ def check_9_stress_and_render(
                 reason=f"activity parsing failed for {act_id}: {exc}",
                 layer="writer",
             )
+        if isinstance(act_obj, QuizActivity):
+            try:
+                for item_idx, question in enumerate(act_obj.items):
+                    if (
+                        question.host
+                        and question.host.get("kind") == "video"
+                        and isinstance(url := question.host.get("url"), str)
+                        and is_local_audio_url(url)
+                    ):
+                        record = videos_by_id[question.host["ref"]]
+                        if credit := _audio_credit(record, resource_warnings):
+                            question.host["credit"] = credit
+                    choice = resolved_choices.get((str(act_id), item_idx))
+                    if choice and question.option_media:
+                        for media, option in zip(question.option_media, choice.options, strict=True):
+                            if media and media["kind"] == "audio":
+                                record = videos_by_id[option.ref]
+                                if credit := _audio_credit(record, resource_warnings):
+                                    media["credit"] = credit
+            except ValueError as exc:
+                return CheckResult(check=9, passed=False, reason=str(exc), layer="pack")
 
     source_prov = provenance_doc
     if source_prov is None and output_dir is not None:
@@ -3071,6 +3398,10 @@ def check_9_stress_and_render(
             source_prov = yaml.safe_load(prov_path.read_text(encoding="utf-8"))
 
     try:
+        audio_vocabulary = ear_vocabulary_entries(
+            draft, pack, resursy_entries, ear_only_words,
+            adapt_letters=cumulative if adapt else None, adapt_word_ids=adapt_word_ids, words_store=words_store,
+        )
         mdx_content = generate_mdx(
             md_content=urok_md,
             module_num=lesson_n,
@@ -3083,6 +3414,9 @@ def check_9_stress_and_render(
             build_status="draft",
             fresh=True,
             unit_map=unit_map,
+            include_activities_tab=(lesson_entry.get("kind") != "about"),
+            audio_vocabulary=[entry for _, entry in audio_vocabulary],
+            workbook_only=adapt,
         )
     except Exception as exc:
         return CheckResult(check=9, passed=False, reason=f"MDX rendering failed: {exc}", layer="writer")
@@ -3131,8 +3465,26 @@ def check_9_stress_and_render(
     for key, text in page_units.items():
         if isinstance(key, tuple) and key[0] == "activity":
             page_jsx.setdefault(str(key[1]), []).append(text)
+    # A scored listening or dictation answer printed in view lets the learner answer without the sound.
+    try:
+        listening_leak = printed_listening_target(mdx_content, lesson_entry, page_jsx)
+    except ValueError as exc:
+        return CheckResult(check=9, passed=False, reason=str(exc), layer="engine", code=LISTENING_TARGET_PRINTED)
+    if listening_leak is not None:
+        return CheckResult(
+            check=9,
+            passed=False,
+            reason=listening_leak.reason(f"{level}/{slug} lesson {lesson_n}"),
+            layer=listening_leak.layer,
+            code=listening_leak.code,
+            activity=listening_leak.activity,
+            token=listening_leak.target,
+        )
     rendered_by_unit.update(
-        rendered_units_for_tabs(stressed_doc, slovnyk_entries=slovnyk_entries, resursy_entries=resursy_entries)
+        rendered_units_for_tabs(
+            stressed_doc, slovnyk_entries=slovnyk_entries,
+            audio_vocabulary=audio_vocabulary, resursy_entries=resursy_entries,
+        )
     )
     try:
         rendered_by_unit.update(
@@ -3146,6 +3498,62 @@ def check_9_stress_and_render(
         )
     except AssemblerError as exc:
         return CheckResult(check=9, passed=False, reason=f"{exc.code}: {exc.message}", layer=exc.layer)
+
+    if adapt:
+        spans = source_prov.get("spans", []) if source_prov is not None else []
+        for idx, piece in rendered_by_unit.items():
+            unit = stressed_doc["units"][idx]
+            if found := untaught_print(piece, by_step.get(unit.get("step"), cumulative)):
+                token, letter = found
+                span = spans[idx] if idx < len(spans) else {}
+                layer = "writer"
+                if span.get("source") == "record":
+                    layer = "word_store" if str(span.get("ref")).startswith("W-") else "pack"
+                return CheckResult(
+                    check=9, passed=False, layer=layer, code=UNTAUGHT_LETTER,
+                    token=token, step=unit.get("step"), activity=unit.get("activity"),
+                    reason=f"{UNTAUGHT_LETTER}: {token!r} uses {letter!r} at {_page_unit_label(idx, stressed_doc)}",
+                )
+        # Inline activity payloads and dialogue speakers can print outside the expanded units.
+        for step in draft["steps"]:
+            step_id = step["id"]
+            for block in step["blocks"]:
+                activity = None
+                if block["kind"] == "activity":
+                    activity = block["ref"]
+                    fields = (
+                        (f"activity {activity} {location}", text)
+                        for jsx in page_jsx.get(activity, [])
+                        for location, text in page_fields(jsx, lesson_content_only=True)
+                    )
+                elif block["kind"] == "dialogue":
+                    fields = (
+                        (f"dialogue speaker {i}", line["speaker"])
+                        for i, line in enumerate((draft.get("dialogue") or {}).get("lines", []), 1)
+                    )
+                else:
+                    continue
+                for location, text in fields:
+                    if found := untaught_print(text, by_step[step_id]):
+                        token, letter = found
+                        return CheckResult(
+                            check=9, passed=False, layer="writer", code=UNTAUGHT_LETTER,
+                            token=token, step=step_id, activity=activity,
+                            reason=f"{UNTAUGHT_LETTER}: {token!r} uses {letter!r} at {location}",
+                        )
+        for location, text in page_fields(mdx_content, lesson_content_only=True):
+            header = location.startswith("page header.")
+            if found := untaught_print(text, prior if header else cumulative):
+                token, letter = found
+                layer = "writer"
+                if header:
+                    layer = "plan"
+                elif location.startswith("Ресурси — Resources,") or text.startswith("Audio: "):
+                    layer = "pack"
+                return CheckResult(
+                    check=9, passed=False, layer=layer, code=UNTAUGHT_LETTER, token=token,
+                    reason=f"{UNTAUGHT_LETTER}: {token!r} uses {letter!r} at {location}",
+                )
 
     if output_dir is not None:
         write_stressed_document(stressed_doc, output_dir, lesson_n)

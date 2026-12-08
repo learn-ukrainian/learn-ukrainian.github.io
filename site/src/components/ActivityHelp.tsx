@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { isA1ActivityPage } from '../lib/i18n/useChromeLocale';
 import styles from './Activities.module.css';
 
 interface ActivityHelpProps {
@@ -58,6 +59,10 @@ const HELP_TEXT: Record<string, { title: string; description: string }> = {
   'observe': {
     title: 'Observe the Pattern',
     description: 'Study the examples carefully and try to discover the grammar pattern before it\'s explained. Look for similarities in word endings, structure, or meaning.',
+  },
+  'practice': {
+    title: 'Practice',
+    description: 'Do each task first: play its clip if it has one, then write or say your answer. Press Check to compare your work with the model.',
   },
   'essay-response': {
     title: 'Essay Response',
@@ -134,6 +139,10 @@ const HELP_TEXT_UA: Record<string, { title: string; description: string }> = {
     title: 'Спостереження за мовою',
     description: 'Уважно вивчіть приклади та спробуйте самостійно знайти граматичну закономірність. Звертайте увагу на закінчення слів, структуру або значення.',
   },
+  'practice': {
+    title: 'Практика',
+    description: 'Спочатку виконайте кожне завдання: увімкніть запис, якщо він є, потім напишіть або скажіть відповідь. Натисніть «Перевірити», щоб порівняти свою роботу зі зразком.',
+  },
   'essay-response': {
     title: 'Есе-відповідь',
     description: 'Напишіть структуроване есе у відповідь на завдання. Використовуйте критерії оцінювання та порівняйте свою відповідь зі зразком.',
@@ -169,7 +178,7 @@ export default function ActivityHelp({ activityType, isUkrainian }: ActivityHelp
       <button
         className={styles.helpButton}
         onClick={() => setIsOpen(!isOpen)}
-        aria-label="Activity help"
+        aria-label={isA1ActivityPage() ? btnTitle : 'Activity help'}
         title={btnTitle}
       >
         ?

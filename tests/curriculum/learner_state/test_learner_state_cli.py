@@ -238,11 +238,37 @@ def test_cli_band_json_output(tmp_path: Path) -> None:
     )
     assert res.returncode == 0
     payload = json.loads(res.stdout)
-    assert payload["band_key"] == "a1-orientation"
-    assert payload["source"] == "arc_table"
-    assert payload["advisory_uk_share"] is None
+    assert payload["band_key"] == "a1-m01-03"
+    assert payload["source"] == "ulp_vocab"
+    assert payload["advisory_uk_share"] == [0, 15]
     assert payload["module_structural"] == {}
     assert codes.LESSON_STRUCTURAL_MINIMUMS_NOT_CALIBRATED in payload["not_checked"]
+
+    about_res = subprocess.run(
+        [
+            PYTHON,
+            "-m",
+            "scripts.curriculum.learner_state",
+            "band",
+            "a1",
+            "1",
+            "1",
+            "--cumulative-count",
+            "0",
+            "--lesson-kind",
+            "about",
+            "--json",
+        ],
+        capture_output=True,
+        text=True,
+        timeout=30,
+        env={**os.environ, "PYTHONPATH": "."},
+    )
+    assert about_res.returncode == 0, about_res.stderr
+    about_payload = json.loads(about_res.stdout)
+    assert about_payload["band_key"] == "a1-orientation"
+    assert about_payload["source"] == "arc_table"
+    assert about_payload["advisory_uk_share"] is None
 
 
 def test_cli_position_one_without_declaration_is_ordinary(tmp_path):
@@ -254,7 +280,7 @@ def test_cli_position_one_without_declaration_is_ordinary(tmp_path):
     before = arc_path.read_bytes()
     res = subprocess.run(
         [PYTHON, "-m", "scripts.curriculum.learner_state", "band", "a1", "1", "1",
-         "--arc-path", str(arc_path), "--cumulative-count", "0", "--json"],
+         "--arc-path", str(arc_path), "--cumulative-count", "0", "--lesson-kind", "about", "--json"],
         capture_output=True, text=True, timeout=30,
     )
     assert res.returncode == 0, res.stderr

@@ -81,6 +81,45 @@ def test_cli_subprocess_help(subcmd):
     assert "Related:" in proc.stdout
 
 
+def test_publish_keeps_review_current_when_build_status_is_last(tmp_path, monkeypatch):
+    """A rewrite requiring a trailing field after build_status breaks minimal MDX publication or retry."""
+    from scripts.generate_mdx.core import generate_mdx
+    from scripts.review.integration_check import LEVEL, SLUG, ModuleWorld, module_world, run_main
+    from tests.review.test_record import PROSE
+
+    def render_fixture_drafts(world):
+        for n in (1, 2, 3):
+            page = generate_mdx(
+                PROSE, n, meta_data={"title": f"Fixture lesson {n}"}, level=LEVEL,
+                pipeline_version="v7", build_status="draft", fresh=True,
+            )
+            (world.page_dir / f"{n}.mdx").write_text(page, encoding="utf-8")
+
+    monkeypatch.delenv("LEARN_UKRAINIAN_STATE_ROOT", raising=False)
+    monkeypatch.setattr(ModuleWorld, "_write_pages", render_fixture_drafts)
+    with module_world(tmp_path / "module", promote=True) as world:
+        world.approve_all()
+        assert world.record_cli(world.make_return(3), task_id=world.second_seat_task(), second=True).code == 0
+        assert world.verdict()["verdict"] == "APPROVE"
+        paths = [world.page_dir / f"{n}.mdx" for n in (1, 2, 3)]
+        drafts = [path.read_bytes() for path in paths]
+        assert all(b"\nbuild_status: draft\ndraft: true\n---\n" in page for page in drafts)
+
+        args = ["publish", LEVEL, SLUG, "--repo-root", str(world.root)]
+        published = run_main(main, args)
+        assert published.code == 0, published.err
+        reviewed = [path.read_bytes() for path in paths]
+        assert reviewed == [
+            page.replace(b"\nbuild_status: draft\ndraft: true\n---\n", b"\nbuild_status: reviewed\n---\n", 1)
+            for page in drafts
+        ]
+        world.closure()
+        assert world.fixloop_cli("verdict", LEVEL, SLUG, "--check").code == 0
+        repeated = run_main(main, args)
+        assert repeated.code == 0, repeated.err
+        assert [path.read_bytes() for path in paths] == reviewed
+
+
 def _build_synthetic_tree(root: Path) -> dict[str, Path]:
     """Helper to build a complete synthetic level tree with plans, locked pack, locked word store, and locks."""
     from tests.build.test_fresh_assemble import seed_publication_registry
@@ -887,7 +926,8 @@ def test_stale_module_verdict_problems_is_empty_before_any_review(tmp_path):
     assert _stale_module_verdict_problems("a1", "fixture-module", repo_root=tmp_path) == []
 
 
-def _fake_complete_module_report(level, slug, *, repo_root, lesson_n, writer_seat, question_seat):
+def _fake_complete_module_report(level, slug, *, repo_root, lesson_n, writer_seat, question_seat, adapt=False):
+    assert adapt is False
     return {"level": level, "slug": slug, "complete": True, "lessons": []}
 
 

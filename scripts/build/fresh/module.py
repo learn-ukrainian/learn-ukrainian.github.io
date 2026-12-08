@@ -21,6 +21,7 @@ from typing import Any
 import yaml
 from jsonschema import Draft202012Validator
 
+from scripts.build.fresh.adapt import INPUT_HASH, load_selection, selection_path
 from scripts.build.fresh.closure import compute_closure
 from scripts.build.fresh.draft_schema import DraftValidationError
 from scripts.build.fresh.immersion import lesson_immersion_payload
@@ -29,6 +30,7 @@ from scripts.build.fresh.path_guard import checked_existing_path, public_diagnos
 from scripts.build.fresh.preflight import preflight_lesson
 from scripts.build.fresh.prompt import (
     BAND_CARD_MAP,
+    RenderedPromptCheckResult,
     check_rendered_prompt,
     grammar_points,
     render_lesson_prompt,
@@ -47,7 +49,7 @@ from scripts.build.fresh.regeneration import (
 from scripts.build.fresh.runner import run_lesson
 from scripts.build.fresh.writer import WriterCallError, WriterHarnessError, dispatch_writer
 from scripts.curriculum.evidence import lock
-from scripts.curriculum.learner_state.planned import planned_state
+from scripts.curriculum.learner_state.planned import PlannedState, planned_state
 
 SCHEMA = Path(__file__).resolve().parents[3] / "schemas" / "module-build-report-v1.schema.json"
 
@@ -92,6 +94,26 @@ def _stop(n: int, reason: str, *, check: int = 0, layer: str = "driver") -> dict
         "terminal_layer": None,
         "layer": layer,
     }
+
+
+def _check_prompt(
+    rendered: str,
+    *,
+    entry: dict[str, Any],
+    card_path: Path,
+    built: list[dict[str, Any]],
+    learner: PlannedState,
+    state_sources: dict[str, dict[str, Any]],
+) -> RenderedPromptCheckResult:
+    return check_rendered_prompt(
+        rendered,
+        entry,
+        card_path,
+        is_recap=entry.get("kind") == "recap",
+        built_lessons=built,
+        learner_state=learner,
+        **state_sources,
+    )
 
 
 def check_draft(
@@ -156,6 +178,7 @@ def build_module(
     writer_dispatch: Callable[..., Any] = dispatch_writer,
     runner: Callable[..., dict[str, Any]] = run_lesson,
     runner_kwargs: dict[str, Any] | None = None,
+    adapt: bool = False,
 ) -> dict[str, Any]:
     """Build lessons in plan order and leave an atomic, deterministic module report."""
     from scripts.build.fresh.cli import (
@@ -165,6 +188,8 @@ def build_module(
         _load_recap_built_lessons,
     )
 
+    if adapt and (level != "a1" or lesson_n is None):
+        raise ValueError("adapt_lesson_required: select one A1 lesson")
     plan, _, _, _, paths = _load_lesson_data(level, slug, lesson_n or 1, repo_root=repo_root)
     state_dir = checked_existing_path(repo_root, paths["state_dir"] / slug, "curriculum/l2-uk-en/evidence")
     state_dir.mkdir(parents=True, exist_ok=True)
@@ -189,6 +214,13 @@ def build_module(
                 evidence_dir=paths["words"].parent,
             )
             expected = _compute_input_hashes(paths, n, learner)
+            selection = load_selection(repo_root, slug, entry, learner) if adapt else None
+            if selection is not None:
+                expected[INPUT_HASH] = selection.sha256
+            elif level == "a1":
+                adapt_path = repo_root / selection_path(slug, n)
+                if adapt_path.exists() or adapt_path.is_symlink():
+                    raise ValueError("adapt_mode_required: build this lesson with --adapt")
             card_name = BAND_CARD_MAP.get(level.lower().split("-")[0], "b1plus")
             card_path = checked_existing_path(
                 repo_root, repo_root / "docs/style-cards" / f"{card_name}.md", "docs/style-cards"
@@ -207,7 +239,7 @@ def build_module(
                 cited_records=_load_cited_records(entry, pack, words),
                 learner_state=learner,
                 **state_sources,
-                immersion=lesson_immersion_payload(level, position, n, learner),
+                immersion=lesson_immersion_payload(level, position, n, learner, lesson_kind=entry.get("kind")),
                 level=level,
                 slug=slug,
                 lesson_n=n,
@@ -227,15 +259,12 @@ def build_module(
                 prompt = render_recap_prompt(entry, built_lessons=built, **common)
             else:
                 prompt = render_lesson_prompt(entry, **common)
-            checked = check_rendered_prompt(
-                prompt,
-                entry,
-                card_path,
-                is_recap=entry.get("kind") == "recap",
-                built_lessons=built,
-                learner_state=learner,
-                **state_sources,
+            prompt_check = partial(
+                _check_prompt, entry=entry, card_path=card_path, built=built, learner=learner, state_sources=state_sources
             )
+            if selection is not None:
+                prompt += selection.prompt_section()
+            checked = prompt_check(prompt)
             if not checked.passed:
                 raise ValueError(f"rendered_prompt_invalid: {checked.errors}")
             prompt_path = checked_existing_path(
@@ -322,6 +351,7 @@ def build_module(
                             inputs=current,
                             plan_activity_types={a["id"]: a["type"] for a in entry.get("activities") or []},
                             repo_root=repo_root,
+                            **({"validate_prompt": prompt_check} if selection is not None else {}),
                         )
                     except (OSError, ValueError, KeyError, TypeError, WriterCallError) as err:
                         error_reason = public_diagnostic(str(err), repo_root)
@@ -367,6 +397,7 @@ def build_module(
                         repo_root, repo_root / "site/src/content/docs" / level / slug, "site/src/content/docs"
                     ),
                     expected_inputs=expected,
+                    **({"adapt_selection": selection} if selection is not None else {}),
                     **(runner_kwargs or {}),
                 )
                 ledger = load_ledger(ledger_path, slug, n)

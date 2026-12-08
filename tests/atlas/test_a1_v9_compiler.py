@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from scripts.atlas.a1_v9 import compiler, paradigm
+from scripts.atlas.a1_v9 import compiler, examples, paradigm
 
 
 class _Stress:
@@ -163,3 +163,70 @@ def test_distinct_unresolved_store_states_keep_distinct_reason_codes():
     )
     assert compiler.ulif_binding(readers, "покупати", "verb", "perf")["state"] == "unresolved:aspect_label_conflict"
     assert compiler.ulif_binding(readers, "поремонтувати", "verb", "perf")["state"] == "unresolved:ulif_entry_missing"
+
+
+class _Chunks:
+    """Synthetic textbook rows and VESUM/PULS readings for example admission."""
+
+    def __init__(self, text: str) -> None:
+        self.text = text
+        self.sources = self
+
+    def execute(self, sql, params):
+        self.row = (params[0], "book_c1", "1-klas-test", "1", "t", "a", "a", self.text)
+        return self
+
+    def fetchone(self):
+        return self.row
+
+    def analyses(self, word):
+        tags = {"я": "noun:anim:s:v_naz:pron:pers:1", "мелю": "verb:imperf:pres:s:1"}.get(word)
+        return [{"lemma": word, "tags": tags}] if tags else []
+
+    def puls_level(self, lemma):
+        return "A1"
+
+
+def test_example_from_error_correction_chunk_is_never_admitted():
+    """Defect class: an example drawn from an error-correction exercise (deliberate mistakes) reaches the card.
+
+    The sentence is the design §6.A.2 fixture textbooks:54195 «Я мелю каву.», under «Виправте помилки в
+    реченнях:». The same sentence in a clean chunk is admitted, so only the exercise scope refuses it.
+    """
+    sentence = "Я мелю каву."
+    sense = {"sense_id": "s3", "definition": "Тонізуючий напій, який отримують із зерен кави."}
+    link = "1" * 64
+
+    def pick(chunk: str) -> dict:
+        start = chunk.index(sentence)
+        passage = {
+            "table": "textbooks",
+            "id": 54195,
+            "chunk_id": "book_c1",
+            "source_file": "1-klas-test",
+            "chunk_sha256": examples.text_sha256(chunk),
+            "span": [start, start + len(sentence)],
+        }
+        value = examples.review_value("wc_py0epqn7swtw", sentence, passage, sense, link)
+        return {
+            "text": sentence,
+            "passage": passage,
+            "sense_id": "s3",
+            "contributor": {"model": "claude-opus-5-5", "family": "anthropic"},
+            "review": {
+                "id": "review-task",
+                "reviewer_model": "gpt-6.2-sol",
+                "verdict": "APPROVE",
+                "value_sha256": value,
+                "pinned_head": "0" * 40,
+                "recorded_at": "2026-12-06T00:00:00Z",
+            },
+        }
+
+    clean = "Ранок.\n\nЯ мелю каву.\n"
+    admitted = examples.admit(_Chunks(clean), pick(clean), "wc_py0epqn7swtw", [sense], {"каву"}, link)
+    assert admitted["state"] == "admitted"
+    exercise = "Виправте помилки в реченнях:\n\nЯ мелю каву.\n"
+    refused = examples.admit(_Chunks(exercise), pick(exercise), "wc_py0epqn7swtw", [sense], {"каву"}, link)
+    assert refused["state"] == "pending_admission"
+    assert "error_correction" in refused["excluded_scope"]

@@ -65,6 +65,7 @@ import yaml
 from jsonschema import Draft202012Validator
 from lu_machinery.common.jsonl import jsonl_lines
 
+from scripts.build.fresh.adapt import INPUT_HASH, AdaptSelection
 from scripts.build.fresh.assemble import (
     check_5_assembly,
     check_9_stress_and_render,
@@ -73,8 +74,8 @@ from scripts.build.fresh.assemble import (
 )
 from scripts.build.fresh.candidates import classify_form_analyses, item_candidates, option_record_bindings
 from scripts.build.fresh.draft_schema import validate_draft
+from scripts.build.fresh.listening import adapt_ear_only_words, ear_taught_coverage
 from scripts.build.fresh.listening import choice_error as listening_choice_error
-from scripts.build.fresh.listening import ear_taught_coverage
 from scripts.build.fresh.listening import model_target as listening_model_target
 from scripts.build.fresh.manifest import (
     previous_attempt_after_revise,
@@ -98,6 +99,7 @@ from scripts.build.fresh.regeneration import (
     record_failure,
     record_requires_wait,
     record_success,
+    writer_inputs,
 )
 from scripts.build.fresh.writer import strip_markdown_fence
 from scripts.curriculum.evidence import lock
@@ -205,9 +207,19 @@ def check_3_structure(draft: dict[str, Any], lesson: dict[str, Any]) -> dict[str
     if [s["id"] for s in dsteps] != [s["id"] for s in steps]:
         return failure(3, "step_ids_or_order", "writer")
     plan_acts = {a["id"]: a for a in lesson.get("activities") or []}
+    expected_consolidation = lesson.get("consolidation") or []
+    if lesson.get("kind") == "about":
+        if (
+            plan_acts
+            or expected_consolidation
+            or (lesson.get("practice") or {}).get("patterns")
+            or any(s.get("practice") for s in steps)
+        ):
+            return failure(3, "about_lesson_has_activities", "plan")
+        if (draft.get("consolidation") or {}).get("lead_in"):
+            return failure(3, "about_lesson_consolidation_lead_in", "writer")
     if [a["id"] for a in draft.get("activities") or []] != list(plan_acts):
         return failure(3, "activity_ids_or_order", "writer")
-    expected_consolidation = lesson.get("consolidation") or []
     if draft["consolidation"]["activities"] != expected_consolidation:
         return failure(3, "consolidation_activities", "writer")
     for activity in draft.get("activities") or []:
@@ -1588,7 +1600,7 @@ def _printable_form_expanded(
 ) -> dict[str, Any]:
     rendered = copy.deepcopy(expanded)
     for unit in rendered["units"]:
-        if unit["tab"] != "vpravy" or not isinstance(unit["item"], int):
+        if unit["activity"] is None or not isinstance(unit["item"], int):
             continue
         forms = choices.get((unit["activity"], unit["item"]))
         block = unit["block"]
@@ -1621,6 +1633,7 @@ def run_lesson(
     observed_writer: Callable[..., Any] = write_observed,
     render_check: Callable[..., Any] = check_11_render,
     publish_manifest: bool = True,
+    adapt_selection: AdaptSelection | None = None,
 ) -> dict[str, Any]:
     """Stop at the first failed check; write a schema-valid gate report each run."""
     from scripts.curriculum.evidence.sources import Sources
@@ -1633,13 +1646,16 @@ def run_lesson(
     unlink_current(state_dir, n)
     rows: list[dict[str, Any]] = []
     inputs = expected_inputs or {}
-    ledger_inputs = {
-        "plan_sha256": inputs.get("plan_sha256") or hashlib.sha256(lock.yaml_bytes(plan)).hexdigest(),
-        "pack_lock": inputs.get("pack_lock") or hashlib.sha256(lock.yaml_bytes(pack)).hexdigest(),
-        "words_lock": inputs.get("words_lock") or hashlib.sha256(lock.yaml_bytes(words)).hexdigest(),
-        "card_sha256": inputs.get("style_card_sha256") or "0" * 64,
-        "prompt_sha256": inputs.get("prompt_sha256") or "0" * 64,
-    }
+    ledger_inputs = writer_inputs(
+        {
+            **inputs,
+            "plan_sha256": inputs.get("plan_sha256") or hashlib.sha256(lock.yaml_bytes(plan)).hexdigest(),
+            "pack_lock": inputs.get("pack_lock") or hashlib.sha256(lock.yaml_bytes(pack)).hexdigest(),
+            "words_lock": inputs.get("words_lock") or hashlib.sha256(lock.yaml_bytes(words)).hexdigest(),
+        },
+        inputs.get("style_card_sha256") or "0" * 64,
+        inputs.get("prompt_sha256") or "0" * 64,
+    )
     gate_path = state_dir / f"lesson-{n}.gates.yaml"
     ledger_path = state_dir / f"lesson-{n}.regeneration.yaml"
 
@@ -1691,6 +1707,16 @@ def run_lesson(
         return finish(failure(1, f"{err.check}: {err.reason}", "writer", token=err.path))
     if draft["lesson"] != {"module": f"{level}/{slug}", "n": n}:
         return finish(failure(1, "lesson_identity_mismatch", "writer"))
+    adapt_provenance = None
+    if adapt_selection is not None:
+        if level != "a1" or inputs.get(INPUT_HASH) != adapt_selection.sha256:
+            return finish(failure(1, "adapt_input_hash_mismatch: selection is not bound to this build", "engine"))
+        try:
+            adapt_provenance = adapt_selection.provenance(draft)
+        except ValueError as err:
+            return finish(failure(1, str(err), "writer"))
+    elif INPUT_HASH in draft["inputs"] or INPUT_HASH in inputs or "adapt_lineage" in draft:
+        return finish(failure(1, "adapt_selection_required: build this lesson with --adapt", "driver"))
     if draft["status"] == "evidence_gap" and any(
         gap["step"] not in {step["id"] for step in lesson["steps"]} for gap in draft["gaps"]
     ):
@@ -1720,7 +1746,29 @@ def run_lesson(
     if level == "a1":
         row["details"] = {"draft_report": draft_report(plan, [draft])}
     rows.append(row)
-    assembled = check_5_assembly(draft, plan, pack, words, level, slug, n, output_dir=state_dir, repo_root=repo_root)
+    adapt_word_ids: frozenset[str] = frozenset()
+    if adapt_selection is not None:
+        try:
+            allowlist = allowlist or load_allowlist(level, slug, n, plans_dir=plans_dir, evidence_dir=evidence_dir)
+        except ResolverError as err:
+            layer = "pack" if err.code in {codes.UNKNOWN_WORD_ID, codes.LOCK_MISMATCH} else "engine"
+            return finish(failure(7, err.message, layer, code=err.code))
+        except (OSError, ValueError) as err:
+            return finish(failure(7, f"resolver_input_unavailable: {err}", "pack"))
+        except Exception as err:
+            return finish(failure(7, f"resolver_error: {err}", "engine"))
+        adapt_word_ids = frozenset(allowlist.records)
+    ear_only_words = (
+        adapt_ear_only_words(draft, lesson, pack, words, adapt_selection.letters)
+        if adapt_selection is not None
+        else frozenset()
+    )
+    assembled = check_5_assembly(
+        draft, plan, pack, words, level, slug, n, output_dir=state_dir, repo_root=repo_root,
+        adapt_provenance=adapt_provenance, ear_only_words=ear_only_words,
+        adapt_letters=adapt_selection.letters if adapt_selection is not None else None,
+        adapt_word_ids=adapt_word_ids,
+    )
     if not assembled.passed:
         return finish(
             failure(
@@ -1852,7 +1900,7 @@ def run_lesson(
                     authored = yaml.safe_load(authored_path.read_text(encoding="utf-8"))
                     batch = questions_from_draft(
                         draft,
-                        {"lesson": receipt_doc["lesson"], "activities": lesson["activities"]},
+                        {"lesson": receipt_doc["lesson"], "activities": lesson.get("activities") or []},
                         receipts.requirement_inputs(receipt_doc["inputs"], authored),
                     )
                     write_questions(state_dir, n, batch)
@@ -1931,6 +1979,8 @@ def run_lesson(
             site_dir=site_dir,
             plans_dir=plans_dir,
             evidence_dir=evidence_dir,
+            ear_only_words=ear_only_words,
+            adapt_word_ids=adapt_word_ids,
         )
     except Exception as err:
         return finish(failure(9, f"stress_or_render_error: {err}", "engine"))
@@ -1996,6 +2046,7 @@ def run_lesson(
             site_dir=site_dir,
             # A lesson rebuilt after a REVISE gets a re-review manifest (#13465); a canary is always a first review.
             previous_attempt=None if canary else previous_attempt_after_revise(state_dir, n, repo_root),
+            **({"adapt_sha256": adapt_selection.sha256} if adapt_selection is not None else {}),
         )
     except Exception as err:
         reason = public_diagnostic(

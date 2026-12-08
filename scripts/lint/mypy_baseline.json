@@ -6553,11 +6553,6 @@
       "message": "Argument 1 to \"maketrans\" of \"str\" has incompatible type \"dict[str, str]\"; expected \"dict[int | str, None | int | str] | dict[int, None | int | str] | dict[str, None | int | str]\""
     },
     {
-      "path": "scripts/curriculum/validate/loader.py",
-      "code": "assignment",
-      "message": "Incompatible types in assignment (expression has type \"str\", variable has type \"tuple[str, str]\")"
-    },
-    {
       "path": "scripts/curriculum/validate/pack.py",
       "code": "arg-type",
       "message": "Argument 1 to \"__iadd__\" of \"list\" has incompatible type \"Any | None | list[Any | None]\"; expected \"Iterable[Any | None]\""
@@ -19790,22 +19785,7 @@
     {
       "path": "scripts/review/settle.py",
       "code": "arg-type",
-      "message": "Argument 1 to \"dict\" has incompatible type \"Any | None\"; expected \"SupportsKeysAndGetItem[Any, Any]\""
-    },
-    {
-      "path": "scripts/review/settle.py",
-      "code": "arg-type",
       "message": "Argument 1 to \"get\" of \"dict\" has incompatible type \"Any | None\"; expected \"str\""
-    },
-    {
-      "path": "scripts/review/settle.py",
-      "code": "arg-type",
-      "message": "Argument 2 to \"_lesson_unit\" has incompatible type \"Any | None\"; expected \"dict[str, Any]\""
-    },
-    {
-      "path": "scripts/review/settle.py",
-      "code": "arg-type",
-      "message": "Argument 2 to \"_plan_unit_text\" has incompatible type \"Any | None\"; expected \"dict[str, Any]\""
     },
     {
       "path": "scripts/review/settle.py",
@@ -19826,11 +19806,6 @@
       "path": "scripts/review/settle.py",
       "code": "return-value",
       "message": "Incompatible return value type (got \"Any | None | int\", expected \"SupportsDunderGT[Any] | SupportsDunderLT[Any]\")"
-    },
-    {
-      "path": "scripts/review/settle.py",
-      "code": "union-attr",
-      "message": "Item \"None\" of \"Any | None\" has no attribute \"get\""
     },
     {
       "path": "scripts/review/validate/validate.py",

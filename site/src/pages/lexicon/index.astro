@@ -4,16 +4,20 @@
  */
 import CourseLayout from "../../layouts/CourseLayout.astro";
 import AtlasRuntimeStatus from "../../lexicon/AtlasRuntimeStatus.astro";
-import AtlasTypeahead from "../../lexicon/AtlasTypeahead.astro";
 import browseMeta from "../../data/lexicon-browse-meta.json";
+import { UKRAINIAN_ALPHABET } from "../../lib/lexicon/levels";
 
 const frontmatter = {
   title: "Атлас слів",
-  description: "Пошук і А-Я перегляд українських слів курсу з джерелами, морфологією та місцями появи.",
+  description: "А–Я перегляд українських слів курсу з джерелами, морфологією та місцями появи.",
 };
 const atlasWordCount = browseMeta.total ?? 0;
 const atlasWordsUk = `${atlasWordCount.toLocaleString("uk-UA")} слів`;
 const atlasWordsEn = `${atlasWordCount.toLocaleString("en-US")} words`;
+const letterCounts = (browseMeta.letterCounts ?? {}) as Record<string, number>;
+const alphabetWithEntries = UKRAINIAN_ALPHABET.filter(
+  (letter) => (letterCounts[letter] ?? 0) > 0,
+);
 ---
 
 <CourseLayout
@@ -37,20 +41,23 @@ const atlasWordsEn = `${atlasWordCount.toLocaleString("en-US")} words`;
         <span data-loc="uk">Атлас слів</span>
       </h1>
       <p class="lu-i18n-block">
-        <span data-loc="en">Search course words with sources, morphology, and where they appear in modules.</span>
-        <span data-loc="uk">Шукайте курсові слова з джерелами, морфологією та місцями появи в модулях.</span>
+        <span data-loc="en">Browse course words with sources, morphology, and where they appear in modules.</span>
+        <span data-loc="uk">Переглядайте курсові слова з джерелами, морфологією та місцями появи в модулях.</span>
       </p>
-      <AtlasTypeahead
-        id="lexicon-landing-search"
-        label="Шукати слово в Атласі"
-        placeholder="офіс / ofis / office"
-        containerClass="atlas-typeahead-landing"
-        labelClass="atlas-typeahead-label"
-      />
       <p class="lexicon-atlas-size lu-i18n-block" data-testid="atlas-dictionary-size">
         <span data-loc="en">{atlasWordsEn}</span>
         <span data-loc="uk">{atlasWordsUk}</span>
       </p>
+      <nav class="lexicon-letter-grid" aria-label="Літери українського алфавіту">
+        {alphabetWithEntries.map((letter) => (
+          <a
+            class="lexicon-letter-pill"
+            href={`/lexicon/browse/?letter=${encodeURIComponent(letter)}`}
+          >
+            {letter}
+          </a>
+        ))}
+      </nav>
       <a class="lexicon-browse-link" href="/lexicon/browse/">
         <span class="lu-i18n">
           <span data-loc="en">Browse A–Z →</span>
@@ -111,6 +118,38 @@ const atlasWordsEn = `${atlasWordCount.toLocaleString("en-US")} words`;
   font-weight: 900;
   line-height: 1.2;
   letter-spacing: 0.01em;
+}
+
+.lexicon-letter-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  max-width: 720px;
+  margin: 1.5rem auto 0;
+}
+
+.word-atlas.lexicon-landing .lexicon-letter-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--lu-border);
+  border-radius: 8px;
+  background: var(--lu-surface);
+  color: var(--lu-primary);
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.word-atlas.lexicon-landing .lexicon-letter-pill:hover,
+.word-atlas.lexicon-landing .lexicon-letter-pill:focus-visible {
+  outline: none;
+  background: var(--lu-state-active);
+  border-color: var(--lu-primary);
+  box-shadow: 0 0 0 2px var(--lu-primary);
 }
 
 /* `.word-atlas.lexicon-landing` (0,3,0) deterministically beats the global

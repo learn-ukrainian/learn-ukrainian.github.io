@@ -6,6 +6,7 @@ resource merging/deduplication, and vocabulary table formatting.
 
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -478,10 +479,39 @@ def _format_linked_resource(item: dict) -> str:
     url = _public_resource_url(item)
     title = _public_resource_text(item.get('title')) or url or '—'
     desc = _public_resource_description(item)
+    credit = item.get("credit") if role == "audio" else None
+    if credit:
+        label = _audio_link_mdx(url, title) if url else f"**{mdx_safe_text(title)}**"
+        return f"> - {icon} {label} — {audio_credit_mdx(credit)}"
     title = mdx_safe_text(title)
     label = f"[{title}]({mdx_safe_text(url)})" if url else f"**{title}**"
     suffix = f" — {mdx_safe_text(desc)}" if desc else ""
     return f"> - {icon} {label}{suffix}"
+
+
+def audio_credit_mdx(credit: dict[str, str]) -> str:
+    return _audio_link_mdx(credit["url"], credit["text"])
+
+
+def _audio_link_mdx(url: str, text: str) -> str:
+    # Keep credit text visible to the emitted-page reader. Escape Markdown
+    # syntax as well as MDX expressions before placing it in the anchor.
+    label = re.sub(r"[\[\]*_~]", lambda match: f"&#{ord(match[0])};", mdx_safe_text(text))
+    return f'<a href={{{json.dumps(url)}}}>{label}</a>'
+
+
+def audio_vocabulary_mdx(clips: list[dict]) -> str:
+    """Render a listening-only vocabulary entry without printing its Ukrainian script."""
+    entries = []
+    for clip in clips:
+        title = clip["title"]
+        entries.append(
+            f'**{mdx_safe_text(title)}**\n\n'
+            f'<audio controls preload="none" src={{{json.dumps(clip["url"])}}} '
+            f'aria-label={{{json.dumps(title)}}} />\n\n'
+            f'{audio_credit_mdx(clip["credit"])}'
+        )
+    return "\n\n".join(entries)
 
 
 def format_resources_for_mdx(resources: dict | list, is_ukrainian_forced: bool = False) -> str:
@@ -545,8 +575,9 @@ def vocab_items_to_markdown(items: list[dict], header_text: str = "Vocabulary") 
 
 
 def vocab_items_to_components(items: list[dict], header_text: str = "Vocabulary", *,
-                              atlas_hrefs: dict[int, str] | None = None) -> str:
-    """Tier 1/2 (A1/A2): flashcards plus browsable vocabulary cards."""
+                              atlas_hrefs: dict[int, str] | None = None,
+                              include_card_title: bool = True) -> str:
+    """Render browsable vocabulary cards plus a flashcard deck of every glossed word."""
     cards = []
     words = []
     for index, item in enumerate(items):
@@ -600,11 +631,16 @@ def vocab_items_to_components(items: list[dict], header_text: str = "Vocabulary"
     # vocab value containing a literal " at render time (#3137).
     card_json = dump_json_for_jsx(cards, compact=True)
     word_json = dump_json_for_jsx(words, compact=True)
-    return (
+    title_prop = f' title="{escape_jsx(header_text)}"' if include_card_title else ""
+    block = (
         f"## {header_text}\n\n"
-        f"<VocabCard client:only=\"react\" words={{JSON.parse(`{word_json}`)}} title=\"{escape_jsx(header_text)}\" />\n\n"
-        f"<FlashcardDeck client:only=\"react\" cards={{JSON.parse(`{card_json}`)}} />"
+        f"<VocabCard client:only=\"react\" words={{JSON.parse(`{word_json}`)}}{title_prop} />"
     )
+    # The VocabCard face shows no meaning; the deck back is where the learner finds
+    # it, so even a single glossed word (A1 lesson 1.2 teaches just "мама") gets a deck.
+    if not cards:
+        return block
+    return f"{block}\n\n<FlashcardDeck client:only=\"react\" cards={{JSON.parse(`{card_json}`)}} />"
 
 
 def b1_vocab_items_to_markdown(items: list[dict], header_text: str = "\u0421\u043b\u043e\u0432\u043d\u0438\u043a") -> str:

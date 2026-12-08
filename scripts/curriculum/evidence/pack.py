@@ -9,6 +9,9 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
+import re
+import stat
 import subprocess
 import sys
 from collections.abc import Callable, Iterable
@@ -26,9 +29,43 @@ if __package__ in (None, ""):  # run as a file: put the repository root on sys.p
 from scripts.curriculum.validate.loader import read_plan_text, retirement_record
 from scripts.verification import stress
 
-from . import catalogue, codes, lock, sources
+from . import catalogue, codes, lock, publication, sources
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
+_LOCAL_AUDIO = re.compile(r"/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.(?:mp3|ogg|oga|opus|wav|m4a)", re.IGNORECASE | re.ASCII)
+
+
+def is_local_audio_url(url: str) -> bool:
+    """Recognize the same-origin recordings played by the quiz component."""
+    return bool(_LOCAL_AUDIO.fullmatch(url)) and not {".", ".."}.intersection(url.split("/"))
+
+
+def local_audio_mime(repo_root: Path, url: str) -> str:
+    """Read the detected MIME type of a regular same-origin audio file."""
+    if not is_local_audio_url(url):
+        raise ValueError("invalid same-origin audio URL")
+    public = repo_root.resolve() / "site/public"
+    try:
+        audio = (public / url.removeprefix("/")).resolve(strict=True)
+    except (OSError, RuntimeError) as err:
+        raise ValueError("local audio file is missing or unreadable") from err
+    if not audio.is_relative_to(public):
+        raise ValueError("local audio file is outside site/public")
+    try:
+        descriptor = os.open(audio, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(descriptor, "rb") as stream:
+            if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
+                raise ValueError("local audio asset is not a regular file")
+            result = subprocess.run(
+                ["file", "--brief", "--mime-type", "-"], stdin=stream,
+                capture_output=True, text=True, timeout=10, check=True,
+            )
+    except (OSError, subprocess.SubprocessError) as err:
+        raise ValueError("local audio MIME check could not run") from err
+    mime = result.stdout.strip()
+    if not mime.startswith("audio/"):
+        raise ValueError("local asset does not have an audio MIME type")
+    return mime
 
 
 def get_mcp_commit(repo_root: Path = REPO_ROOT) -> str:
@@ -440,9 +477,15 @@ def build_pack(
         videos_out: list[dict[str, Any]] = []
         raw_videos = request_raw.get("videos", [])
         for idx, v in enumerate(raw_videos, 1):
+            local_audio = is_local_audio_url(v["url"])
+            if "audio_source" in v or local_audio:
+                publication.audio_attribution(v)
             checked = None
             if not offline:
-                checked = sources_instance.check_url(v["url"], timeout=10.0)
+                if local_audio:
+                    local_audio_mime(REPO_ROOT, v["url"])
+                else:
+                    checked = sources_instance.check_url(v["url"], timeout=10.0)
             videos_out.append(
                 {
                     "id": v["id"],
@@ -452,8 +495,9 @@ def build_pack(
                     "checked": checked,
                 }
             )
-            if "models" in v:
-                videos_out[-1]["models"] = v["models"]
+            for field in ("title", "models", "audio_source"):
+                if field in v:
+                    videos_out[-1][field] = v[field]
             if report:
                 report(f"videos: {idx}/{len(raw_videos)}")
 

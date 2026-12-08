@@ -20,7 +20,7 @@ if __package__ in (None, ""):  # run as a file: put the repository root on sys.p
 
 from . import codes
 from .base_layer import BaseLayerError
-from .immersion import ImmersionError, compute_lesson_immersion_band
+from .immersion import VALID_LESSON_KINDS, ImmersionError, compute_lesson_immersion_band
 from .inventory_gate import check_lesson
 from .observed import ObservedError, check_observed, write_observed
 from .planned import PlannedStateError, planned_state
@@ -130,7 +130,7 @@ def build_parser() -> argparse.ArgumentParser:
             "Exit codes: 0 = success, 1 = failure.\n"
             "Examples:\n"
             "  .venv/bin/python -m scripts.curriculum.learner_state band a1 1 1\n"
-            "  .venv/bin/python -m scripts.curriculum.learner_state band a1 1 1 --cumulative-count 250\n"
+            "  .venv/bin/python -m scripts.curriculum.learner_state band a1 1 1 --cumulative-count 250 --lesson-kind teach\n"
             "  .venv/bin/python -m scripts.curriculum.learner_state band a2 1 1 --json\n\n"
             "Related: docs/epics/fresh-build-plan-schema.md §4; scripts/curriculum/pedagogy_config.py; issues #8414, #8397. Outcome codes:\n"
             + codes.help_text()
@@ -144,6 +144,12 @@ def build_parser() -> argparse.ArgumentParser:
         type=int,
         default=None,
         help="override cumulative core vocabulary count (for dry-run/testing; defaults to computing planned state)",
+    )
+    band_parser.add_argument(
+        "--lesson-kind",
+        choices=sorted(VALID_LESSON_KINDS),
+        default=None,
+        help="override lesson kind (required for A1 when --cumulative-count skips planned state)",
     )
     band_parser.add_argument(
         "--allow-missing-prior",
@@ -372,9 +378,10 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "band":
             track_key = args.level.lower().split("-")[0] if "-" in args.level else args.level.lower()
             count = args.cumulative_count
+            lesson_kind = args.lesson_kind
             waiver: str | None = None
             if track_key == "a1" and count is None:
-                # Compute planned state only for A1 to get accurate cumulative core count
+                # Compute planned state only for A1 to get accurate cumulative core count and lesson kind
                 state = planned_state(
                     args.level,
                     args.position,
@@ -388,12 +395,15 @@ def main(argv: list[str] | None = None) -> int:
                 )
                 count = state.cumulative_core_count
                 waiver = state.waiver
+                if lesson_kind is None:
+                    lesson_kind = state.lesson_kind
 
             band = compute_lesson_immersion_band(
                 args.level,
                 args.position,
                 args.lesson,
                 count,
+                lesson_kind=lesson_kind,
                 waiver=waiver,
                 arc_path=args.arc_path,
             )

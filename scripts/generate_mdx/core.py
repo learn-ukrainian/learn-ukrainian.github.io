@@ -32,6 +32,7 @@ from .converters import (
 )
 from .reading_links import reading_href_for, reading_title_for
 from .resources import (
+    audio_vocabulary_mdx,
     edit_embed_youtube_video_links,
     format_resources_for_mdx,
     vocab_items_to_components,
@@ -253,10 +254,9 @@ def _inline_activity_section_titles(body: str) -> dict[str, str]:
 def _inject_inline_activities(
     log: EditLog,
     yaml_activities: list[Activity] | None,
-    is_ukrainian_forced: bool,
+    is_ukrainian_forced: bool | None,
     *,
     fresh: bool = False,
-    level: str = "a1",
 ) -> tuple[set[str], set[int], set[str], dict[str, str], list[tuple[str, int, int]]]:
     """Replace Tab 1 INJECT_ACTIVITY markers in `log` with matching component JSX.
 
@@ -293,7 +293,7 @@ def _inject_inline_activities(
         injected_fingerprints.add(activity_identity_key(activity))
         jsx = parser._activity_to_mdx(activity, is_ukrainian_forced)
         if fresh:
-            jsx = fresh_activity_mdx(activity, jsx, level=level)
+            jsx = fresh_activity_mdx(activity, jsx)
         edits.append(Edit(match.start(), match.end(), jsx))
         start = match.start() + delta
         injected_blocks.append((activity_id, start, start + len(jsx)))
@@ -441,6 +441,9 @@ def generate_mdx(
     vocabulary_source: Path | None = None,
     word_card_links: LessonCardLinks | None = None,
     word_card_link_report: list[dict] | None = None,
+    include_activities_tab: bool = True,
+    audio_vocabulary: list[dict] | None = None,
+    workbook_only: bool = False,
 ) -> str:
     """Convert markdown content to MDX.
 
@@ -461,6 +464,10 @@ def generate_mdx(
         vocabulary_source: Original YAML path for exact-row word-card links.
         word_card_links: Steward-supplied, individually reviewed local preview context.
         word_card_link_report: Optional destination for every linked or unresolved row.
+        include_activities_tab: When False (e.g. ``about`` lessons with no activities),
+            omit the Activities/Вправи tab instead of rendering an empty placeholder.
+        audio_vocabulary: Validated clips for vocabulary taught by ear.
+        workbook_only: Show just the workbook exercises when present.
     """
     def edit(text: str) -> EditLog:
         """A log of one transform's edits; recorded only when a map is carried."""
@@ -507,10 +514,9 @@ def generate_mdx(
         yaml_activities = backfill_missing_activity_ids(list(yaml_activities))
 
     # Determine if Ukrainian headers are forced (tabs / empty-state chrome).
-    # A1 keeps bilingual tab labels (is_ukrainian_forced=False) but activity
-    # widget chrome must be Ukrainian (Find and Fix → Знайдіть і виправте…).
     is_ukrainian_forced = False
     lvl = level.lower()
+    is_a1 = lvl.startswith('a1')
     is_a2_2_preview = lvl.startswith('a2') and module_num >= 9
     if (
         lvl in SEMINAR_LEVELS
@@ -520,7 +526,8 @@ def generate_mdx(
         or lvl.startswith('b1')
     ):
         is_ukrainian_forced = True
-    activity_chrome_ukrainian = is_ukrainian_forced or lvl == 'a1' or lvl.startswith('a1')
+    # A1 activity islands read the interface locale when no value is baked.
+    activity_chrome_ukrainian = None if is_a1 else is_ukrainian_forced
 
     # Component imports. Keep the legacy broad preamble stable for existing
     # generated MDX, but gate newer rare components so ordinary A1/A2
@@ -628,13 +635,14 @@ sidebar:
         _injected_activity_fingerprints,
         _injected_activity_section_titles,
         injected_activity_blocks,
-    ) = _inject_inline_activities(log, yaml_activities, activity_chrome_ukrainian, fresh=fresh, level=level)
+    ) = _inject_inline_activities(log, yaml_activities, activity_chrome_ukrainian, fresh=fresh)
     lesson_content = carry("inject_inline_activities", log)
     if unit_map is not None:
         for occurrence, (activity_id, start, end) in enumerate(injected_activity_blocks):
             unit_map.track(("activity", activity_id, occurrence), start, end, lesson_content[start:end])
 
     # --- TAB 2: Vocabulary ---
+    vocab_content = ""
     if vocab_items:
         vocab_header = "\u0421\u043b\u043e\u0432\u043d\u0438\u043a" if is_ukrainian_forced else "Vocabulary"
         atlas_hrefs = None
@@ -642,22 +650,33 @@ sidebar:
             atlas_hrefs, observations = word_card_links.for_vocabulary(vocabulary_source, vocab_items)
             if word_card_link_report is not None:
                 word_card_link_report.extend(observations)
-        vocab_content = vocab_items_to_components(vocab_items, vocab_header, atlas_hrefs=atlas_hrefs)
+        vocab_content = vocab_items_to_components(
+            vocab_items, vocab_header, atlas_hrefs=atlas_hrefs, include_card_title=not is_a1,
+        )
         # Strip the H2 header - the tab label serves as the header
         vocab_content = re.sub(r'^## [^\n]+\n+', '', vocab_content)
-    else:
-        no_vocab_msg = "\u041d\u0435\u043c\u0430\u0454 \u0441\u043b\u043e\u0432\u043d\u0438\u043a\u0430 \u0434\u043b\u044f \u0446\u044c\u043e\u0433\u043e \u043c\u043e\u0434\u0443\u043b\u044f." if is_ukrainian_forced else "No vocabulary for this module."
+    if audio_vocabulary:
+        vocab_content = "\n\n".join(filter(None, (vocab_content, audio_vocabulary_mdx(audio_vocabulary))))
+    if not vocab_content:
+        if fresh:
+            no_vocab_msg = "Немає словника для цього уроку." if is_ukrainian_forced else "No vocabulary for this lesson."
+        else:
+            no_vocab_msg = "Немає словника для цього модуля." if is_ukrainian_forced else "No vocabulary for this module."
         vocab_content = f"*{no_vocab_msg}*"
 
     # --- TAB 3: Activities ---
     tab3_activities = list(yaml_activities or [])
+    if not include_activities_tab and (tab3_activities or activity_plans):
+        raise ValueError("include_activities_tab=False is incompatible with non-empty activities")
     no_workbook_msg = (
         "Немає окремих вправ у робочому зошиті; дивіться вкладку «Урок»."
         if is_ukrainian_forced
         else "No workbook activities for this module; see the Lesson tab."
     )
     tracked_activity_parts: list[tuple[str, int, int]] = []
-    if tab3_activities:
+    if not include_activities_tab:
+        activities_content = ""
+    elif tab3_activities:
         activity_parts = yaml_activity_mdx_parts(
             tab3_activities,
             activity_chrome_ukrainian,
@@ -666,8 +685,10 @@ sidebar:
             inline_cross_ref_fingerprints=_injected_activity_fingerprints,
             inline_cross_ref_section_titles=_injected_activity_section_titles,
             fresh=fresh,
-            level=level,
+            bilingual_pointers=is_a1,
         )
+        if workbook_only and any(activity_id is not None for activity_id, _ in activity_parts):
+            activity_parts = [(activity_id, mdx) for activity_id, mdx in activity_parts if activity_id is not None]
         activities_content = '\n\n'.join(mdx for _activity_id_or_none, mdx in activity_parts)
         if not activities_content.strip() and injected_activity_ids:
             activities_content = f"*{no_workbook_msg}*"
@@ -682,7 +703,7 @@ sidebar:
     else:
         no_act_msg = "\u041d\u0435\u043c\u0430\u0454 \u0432\u043f\u0440\u0430\u0432 \u0434\u043b\u044f \u0446\u044c\u043e\u0433\u043e \u043c\u043e\u0434\u0443\u043b\u044f." if is_ukrainian_forced else "No activities for this module."
         activities_content = f"*{no_act_msg}*"
-    activities_map = LessonUnitMap(activities_content) if unit_map is not None else None
+    activities_map = LessonUnitMap(activities_content) if (unit_map is not None and include_activities_tab) else None
     if activities_map is not None:
         for activity_id, start, end in tracked_activity_parts:
             activities_map.track(("activity", activity_id, "vpravy"), start, end, activities_content[start:end])
@@ -732,7 +753,8 @@ sidebar:
     # We pass strip_bad_forms=True to vocab and activities because they contain JSON-embedded JSX props.
     # Putting <del> inside a JSON string value would render literal <del> text in a card instead of semantic strikethrough.
     vocab_content = _apply_shared_transforms(vocab_content, strip_bad_forms=True)
-    activities_content = _apply_shared_transforms(activities_content, strip_bad_forms=True, track=activities_map)
+    if include_activities_tab:
+        activities_content = _apply_shared_transforms(activities_content, strip_bad_forms=True, track=activities_map)
 
     resources_content = _apply_shared_transforms(resources_content)
 
@@ -763,9 +785,12 @@ sidebar:
     tabs = [
         ("Lesson",     "\u0423\u0440\u043e\u043a",    lesson_content),
         ("Vocabulary", "\u0421\u043b\u043e\u0432\u043d\u0438\u043a",  vocab_content),
-        ("Activities", "\u0417\u043e\u0448\u0438\u0442" if is_a2_2_preview else "\u0412\u043f\u0440\u0430\u0432\u0438",   activities_content),
-        ("Resources",  "\u0420\u0435\u0441\u0443\u0440\u0441\u0438",  resources_content),
     ]
+    if include_activities_tab:
+        tabs.append(
+            ("Activities", "\u0417\u043e\u0448\u0438\u0442" if is_a2_2_preview else "\u0412\u043f\u0440\u0430\u0432\u0438", activities_content)
+        )
+    tabs.append(("Resources", "\u0420\u0435\u0441\u0443\u0440\u0441\u0438", resources_content))
     def _tab_label(en: str, uk: str) -> str:
         if is_ukrainian_forced:
             return uk

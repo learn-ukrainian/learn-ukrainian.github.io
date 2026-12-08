@@ -11,6 +11,7 @@ import CourseLayout from '../layouts/CourseLayout.astro';
 import ChromeText from '../components/chrome/ChromeText.astro';
 import WordAtlasClientShell from '../lexicon/WordAtlasClientShell';
 import { a1PrimaryHref } from '../lib/a1-entry';
+import { loadAtlasClientLinkCatalogOverlay } from '../lib/lexicon/atlas-link-catalog';
 
 const siteUrl = Astro.site ? new URL(Astro.site).origin : 'https://learn-ukrainian.github.io';
 const ogTitle = 'Learn Ukrainian';
@@ -19,6 +20,7 @@ const ogDescription =
 const ogImage = `${siteUrl}/favicon.svg`;
 const baseUrl = import.meta.env.BASE_URL || '/';
 const atlasAssetBase = `${baseUrl === '/' ? '' : baseUrl.replace(/\/$/, '')}/atlas`;
+const linkCatalogOverlay = loadAtlasClientLinkCatalogOverlay();
 ---
 
 <CourseLayout
@@ -79,7 +81,12 @@ const atlasAssetBase = `${baseUrl === '/' ? '' : baseUrl.replace(/\/$/, '')}/atl
   </div>
 
   <div data-atlas-client-shell>
-    <WordAtlasClientShell client:only="react" baseUrl={baseUrl} assetBaseUrl={atlasAssetBase} />
+    <WordAtlasClientShell
+      client:only="react"
+      baseUrl={baseUrl}
+      assetBaseUrl={atlasAssetBase}
+      linkCatalogOverlay={linkCatalogOverlay}
+    />
   </div>
 
   <section class="route-state-card big" data-generic-404>

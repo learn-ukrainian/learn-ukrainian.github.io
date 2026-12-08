@@ -190,7 +190,8 @@ decisions:
       Superseded by dec-015 and the fresh A1–B2 rebuild accepted by the operator
       2026-09-21 (docs/epics/fresh-build-requirements.md header). The A1-only
       import exception from 2026-10-16 (#10881, design PR #10882) was superseded
-      by dec-020. The single-lesson blind comparison still governs adoption.
+      by dec-020, itself superseded by dec-021 (2026-12-07): A1 is built by
+      adapting the old A1 course in the lesson engine; the blind comparison is dropped.
     depends_on: []
 
   - id: dec-009
@@ -508,7 +509,7 @@ decisions:
     depends_on: []
 
   - id: dec-020
-    status: active
+    status: superseded
     date: 2026-11-30
     expires: 2027-02-28
     scope: pipeline
@@ -524,5 +525,44 @@ decisions:
     alternatives:
       - option: "Import hash-pinned repaired A1-v1 blocks and activities"
         rejected_because: "Pinning tracks provenance. Imported text can still carry defects into the writer's inputs."
+    superseded_by: dec-021
+    superseded_note: >-
+      Superseded by dec-021 (owner decision 2026-12-07, A1-PHASED-1207): A1 is
+      built by adapting the old A1 course through the lesson engine. The blind
+      comparison gate is dropped; every other gate stays.
+    depends_on: [dec-015]
+
+  - id: dec-021
+    status: active
+    date: 2026-12-07
+    expires: 2027-03-07
+    scope: pipeline
+    title: "Build A1 by adapting the A1-v1 course in the lesson engine (A1-PHASED-1207)"
+    reasoning: >-
+      Two independent audits of all 55 A1-v1 modules and a module 1 pilot show
+      that the old course's explanations, examples, dialogues and activities are
+      a sound base once cut into one-job lessons and fixed (docs/epics/a1-cut-plan.md).
+      The engine gets an adapt mode: the A1-v1 blocks the cut map names for a
+      lesson are the writer's labelled input, with that lesson's listed fixes;
+      lineage per block and the input hash go into the lesson manifest. Every
+      gate stays: VESUM and Sources checks, stress, Russianism checks, immersion
+      bands (A1 keeps its English support), cross-family review, no hand edits,
+      decodable print. Adapt mode changes inputs, never gates. Phase by phase,
+      starting with A1.1; the owner reviews phase 1 before phase 2. The fresh-build
+      A1 plans (introduction-to-ukrainian v26/v27, the module 2 wave) are retired
+      for A1 and kept as reference. Audio: credited Ukrainian Lessons clips where
+      they match; any other source is an owner decision first. 130 lessons is an
+      upper bound; new material in a lesson is practice, never more prose.
+    evidence:
+      - "Owner decision 2026-12-07 (A1-PHASED-1207), defaults D1-D6 of docs/epics/a1-cut-plan.md section 2"
+      - "docs/epics/a1-cut-plan.md: audits a1-23-audit-a and a1-23-audit-b, pilot #13761"
+      - "#8397, #13778"
+    alternatives:
+      - option: "Keep the clean start (dec-020) and generate A1 from new plans"
+        rejected_because: "The owner rejected generating A1 from new plans and chose the old course as the base."
+      - option: "One-off LLM edits of the old modules"
+        rejected_because: "No provenance gates and cannot scale to 130 lessons safely; the engine's checks and reviews must run on every lesson."
+      - option: "Keep 55 long pages"
+        rejected_because: "Keeps the overload the audits document; one job per lesson."
     superseded_by: null
     depends_on: [dec-015]

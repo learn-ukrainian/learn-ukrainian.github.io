@@ -89,6 +89,9 @@ LEARNER_STATE_TEMPLATE = "_learner-state.md.j2"
 
 CITED_RECORDS_BEGIN = "<!-- BEGIN CITED_RECORDS -->"
 CITED_RECORDS_END = "<!-- END CITED_RECORDS -->"
+
+BUILT_LESSONS_BEGIN = "<!-- BEGIN BUILT_LESSONS -->"
+BUILT_LESSONS_END = "<!-- END BUILT_LESSONS -->"
 _CITED_RECORD_HEADING_RE = re.compile(r"^#{1,6}\s+Record\b")
 _FENCE_OPEN_RE = re.compile(r"^(`{3,})[^`]*$")
 
@@ -471,7 +474,12 @@ def render_lesson_prompt(
         card_path, card_content, card_sha256 = style_card_info(level)
         card_name = card_path.name
 
-    shapes = get_activity_item_shapes(level, schemas_dir)
+    pe = dict(plan_entry)
+    if "lesson" not in pe:
+        pe["lesson"] = {"module": f"{level}/{slug}", "n": lesson_n}
+    is_about = pe.get("kind") == "about"
+
+    shapes = {} if is_about else get_activity_item_shapes(level, schemas_dir)
 
     l_state = _state_dict(learner_state)
     l_state["allowed_ids_count"] = (
@@ -483,13 +491,16 @@ def render_lesson_prompt(
     imm_dict = immersion.to_dict() if isinstance(immersion, ImmersionPayload) else dict(immersion)
     imm_dict.pop("module_structural", None)
     imm_dict["structural_targets"] = {}
-
-    pe = dict(plan_entry)
-    if "lesson" not in pe:
-        pe["lesson"] = {"module": f"{level}/{slug}", "n": lesson_n}
+    if is_about and isinstance(imm_dict.get("permitted_languages"), dict):
+        imm_dict["permitted_languages"] = {
+            role: langs
+            for role, langs in imm_dict["permitted_languages"].items()
+            if role not in {"activity_instruction", "activity_item"}
+        }
 
     rendered = template.render(
         plan_entry=pe,
+        is_about=is_about,
         level=level,
         slug=slug,
         cited_records=cited_record_views(cited_records),
@@ -546,7 +557,12 @@ def render_recap_prompt(
         card_path, card_content, card_sha256 = style_card_info(level)
         card_name = card_path.name
 
-    shapes = get_activity_item_shapes(level, schemas_dir)
+    pe = dict(plan_entry)
+    if "lesson" not in pe:
+        pe["lesson"] = {"module": f"{level}/{slug}", "n": lesson_n}
+    is_about = pe.get("kind") == "about"
+
+    shapes = {} if is_about else get_activity_item_shapes(level, schemas_dir)
 
     l_state = _state_dict(learner_state)
     l_state["allowed_ids_count"] = (
@@ -558,13 +574,16 @@ def render_recap_prompt(
     imm_dict = immersion.to_dict() if isinstance(immersion, ImmersionPayload) else dict(immersion)
     imm_dict.pop("module_structural", None)
     imm_dict["structural_targets"] = {}
-
-    pe = dict(plan_entry)
-    if "lesson" not in pe:
-        pe["lesson"] = {"module": f"{level}/{slug}", "n": lesson_n}
+    if is_about and isinstance(imm_dict.get("permitted_languages"), dict):
+        imm_dict["permitted_languages"] = {
+            role: langs
+            for role, langs in imm_dict["permitted_languages"].items()
+            if role not in {"activity_instruction", "activity_item"}
+        }
 
     rendered = template.render(
         plan_entry=pe,
+        is_about=is_about,
         level=level,
         slug=slug,
         built_lessons=built_lessons,
@@ -626,6 +645,30 @@ def _scan_cited_block_headings(cited_block: str, plan_citations: set[str]) -> se
         elif not in_cited_record:
             found.update(RECORD_ID_RE.findall(line))
     return found
+
+
+def _without_built_pages(prompt: str, built_lessons: list[dict[str, Any]]) -> tuple[str, list[str]]:
+    """Remove from a recap prompt's built-lessons block the exact bytes of each built page it was rendered from.
+
+    A built page carries record ids in its component props (a Quiz host ref, a GroupSort record); those are page
+    content the recap writer receives to recap, not records it may cite. Only the verbatim fenced page of a built
+    lesson passed to the check is removed; the rest of the block and the prompt are still scanned for record ids.
+    """
+    if (
+        prompt.count(BUILT_LESSONS_BEGIN) != 1
+        or prompt.count(BUILT_LESSONS_END) != 1
+        or prompt.index(BUILT_LESSONS_BEGIN) > prompt.index(BUILT_LESSONS_END)
+    ):
+        return prompt, ["missing_built_lessons_marker: built-lessons block delimiters missing from recap prompt"]
+    before, rest = prompt.split(BUILT_LESSONS_BEGIN, 1)
+    block, after = rest.split(BUILT_LESSONS_END, 1)
+    errors: list[str] = []
+    for bl in built_lessons:
+        page = f"```mdx\n{bl.get('content', '')}\n```"
+        if page not in block:
+            errors.append(f"built_lesson_mismatch: built lesson {bl.get('n')!r} is not embedded verbatim in the block")
+        block = block.replace(page, "", 1)
+    return before + "\n" + block + "\n" + after, errors
 
 
 def check_rendered_prompt(
@@ -715,8 +758,13 @@ def check_rendered_prompt(
         cited_block, after = rest.split(CITED_RECORDS_END, 1)
         prompt_outside_cited = before + "\n" + after
 
+    prompt_for_record_scan = prompt_outside_cited
+    if is_recap:
+        prompt_for_record_scan, built_errors = _without_built_pages(prompt_outside_cited, built_lessons or [])
+        errors.extend(built_errors)
+
     expected_item_kinds = _expected_item_kinds_lines(plan_entry)
-    outside_lines = [line for line in prompt_outside_cited.splitlines() if line not in expected_item_kinds]
+    outside_lines = [line for line in prompt_for_record_scan.splitlines() if line not in expected_item_kinds]
     found_ids = set(RECORD_ID_RE.findall("\n".join(outside_lines)))
     if cited_block is not None:
         found_ids.update(_scan_cited_block_headings(cited_block, plan_citations))
@@ -755,6 +803,14 @@ def check_rendered_prompt(
                 errors.append(
                     f"unauthorized_lesson_number: lesson number {lnum} appears in prompt but does not belong to this lesson or allowed recap lessons"
                 )
+
+    # 4b. An `about` lesson prompt must not carry an activity section or ask for activities.
+    if plan_entry.get("kind") == "about" and (
+        "### Activities" in rendered_prompt or "Activity Item Shapes" in rendered_prompt
+    ):
+        errors.append(
+            "about_lesson_prompt_has_activities: about lesson prompt must not contain an activity section or item shapes"
+        )
 
     # 5. The style card hash exists and matches
     if not style_card_path.is_file():
