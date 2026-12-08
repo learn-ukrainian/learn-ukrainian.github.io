@@ -77,8 +77,8 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' are the two shapes for this letter. Echo the opening sound with the front of your tongue touching just behind your
-    upper teeth. Feel how the sound can continue while your tongue stays there.'
+  text: ' are the two shapes for this letter. In this recording the example starts with the soft sound. Echo it, then listen
+    for the hard sound when you reach the milk label.'
 - activity: null
   block: 7
   item: null
@@ -418,6 +418,24 @@ units:
   step: s2
   tab: urok
   text: ' to the third.
+
+    The sound of '
+- activity: null
+  block: 6
+  item: null
+  role: phonetics
+  step: s2
+  tab: urok
+  text: л
+- activity: null
+  block: 6
+  item: null
+  role: narration
+  step: s2
+  tab: urok
+  text: ' before the second vowel here is hard. Listen to it, then replay the opening sound in the letter''s example to hear
+    the soft one.
+
 
     As you echo this recording, round your lips for the vowel in each of its three beats.
 
@@ -1312,6 +1330,20 @@ units:
   tab: resursy
   text: Zakhariichuk, «Ukrainska mova. Bukvar», grade 1, part 1, 2025, p. 13
 - activity: null
+  block: res_T-113
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Zabolotnyi, «Ukrainska mova», grade 5, 2022, p. 75
+- activity: null
+  block: res_T-114
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Zabolotnyi, «Ukrainska mova», grade 5, 2022, p. 76
+- activity: null
   block: res_T-103
   item: null
   role: vesum_exempt
@@ -1324,39 +1356,39 @@ units:
   role: record_print
   step: null
   tab: resursy
-  text: Letter t
+  text: Т т
 - activity: null
   block: res_V-137
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter k
+  text: К к
 - activity: null
   block: res_V-138
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter l
+  text: Л л
 - activity: null
   block: res_V-139
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Mom
+  text: мама (mom)
 - activity: null
   block: res_V-140
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Dad
+  text: тато (dad)
 - activity: null
   block: res_V-141
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Milk
+  text: молоко (milk)

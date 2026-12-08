@@ -7,8 +7,7 @@ sidebar:
 pipeline: v7
 build_status: draft
 evidence:
-  lessons_lock_sha256: "0f37217dc1ecd7edd07b467c7ffbaf182bf88cfbcc8b8a5db080c6f9ac19609b"
-  lesson_entry_sha256: "19e42910c1386b53d1164264aec1b683ac4e02eda74aea38678dba63402d5f02"
+  lesson_entry_sha256: "2b6ba38bef4573c927b5926bcc9950559a100e31835fa24286c6ee06987e3ecd"
 immersion: "a1-m01-03"
 job: "Hear the vowel that changes cat to whale, read either label, and copy it."
 prev: "/a1/sounds-letters-and-hello/3/"
@@ -67,7 +66,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 <Tabs syncKey="module-tab">
 <TabItem label="Урок — Lesson">
 
-Hear each sound, say it, then find its letter. Let the two vowel sounds continue for a moment. For the consonant, close your lips and release them in one quick movement.
+Hear each sound, say it, then find its letter. For the consonant, close your lips and release them in one quick movement.
 
 Listen for и in the stressed second syllable of the example. Say the vowel on its own. Copy И и and follow the slanted stroke in each shape.
 
@@ -105,7 +104,7 @@ Listen to the next whole word.
 
 Read кит from left to right and say it in one beat. Picture a whale surfacing at sea.
 
-Both labels begin with к and end with т. Point to the middle letter of each label as you hear the vowel. Then read both labels aloud.
+Both labels begin with к and end with т. Point to the middle letter of each label as you hear the vowel. Say the words slowly. Raise your tongue a little for the middle vowel in the cat label. Keep it a little lower for the middle vowel in the whale label. Play both clips and try it again.
 
 <Quiz client:only='react' questions={JSON.parse(`[{"question": "Which letter fills the gap in к_т?", "options": [{"text": "И", "correct": true}, {"text": "І", "correct": false}], "explanation": "The label you heard is кит. Replay it and listen for the vowel in the middle.", "kind": "listening", "option_why": ["The slanted stroke is part of the letter for the vowel you hear.", "The plain upright capital marks the vowel in the other label."], "host": {"kind": "video", "ref": "V-143", "url": "/audio/a1/sounds-letters-and-hello/whale.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Iryna Podoliak, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/animals-in-ukrainian-with-audio/"}}, "options_from": "letters", "optionWhy": ["The slanted stroke is part of the letter for the vowel you hear.", "The plain upright capital marks the vowel in the other label."]}, {"question": "Which letter fills the gap in к_т?", "options": [{"text": "И", "correct": false}, {"text": "І", "correct": true}], "explanation": "The label you heard is кіт. Replay it and listen for the vowel in the middle.", "kind": "listening", "option_why": ["The capital with the slanted stroke marks the vowel in the other label.", "The plain upright capital marks the vowel you hear in this clip."], "host": {"kind": "video", "ref": "V-142", "url": "/audio/a1/sounds-letters-and-hello/cat.mp3", "label": "Ukrainian Lessons (padded with silence)", "credit": {"text": "Audio: Iryna Podoliak, Ukrainian Lessons (padded with silence)", "url": "https://www.ukrainianlessons.com/animals-in-ukrainian-with-audio/"}}, "options_from": "letters", "optionWhy": ["The capital with the slanted stroke marks the vowel in the other label.", "The plain upright capital marks the vowel you hear in this clip."]}]`)} instruction={"Play each clip. Listen to the middle of the word and choose the letter for the vowel you hear."} />
 
@@ -133,14 +132,15 @@ Both labels begin with к and end with т. Point to the middle letter of each la
 :::info[🎧 🔗 External Resources]
 
 **📚 Books:**
+- 📚 **Karaman, «Ukrainska mova», grade 10, 2018, p. 42**
 - 📚 **Zakhariichuk, «Ukrainska mova. Bukvar», grade 1, part 1, 2025, p. 13**
 
 **🎧 Audio:**
-- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/cat.mp3"}>Cat</a> — <a href={"https://www.ukrainianlessons.com/animals-in-ukrainian-with-audio/"}>Audio: Iryna Podoliak, Ukrainian Lessons (padded with silence)</a>
-- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/letter-i.mp3"}>Letter i</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
-- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/letter-p.mp3"}>Letter p</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
-- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/letter-y.mp3"}>Letter y</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
-- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/whale.mp3"}>Whale</a> — <a href={"https://www.ukrainianlessons.com/animals-in-ukrainian-with-audio/"}>Audio: Iryna Podoliak, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/letter-y.mp3"}>И и</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/whale.mp3"}>И и, кит (whale)</a> — <a href={"https://www.ukrainianlessons.com/animals-in-ukrainian-with-audio/"}>Audio: Iryna Podoliak, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/letter-p.mp3"}>П п</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/letter-i.mp3"}>І і</a> — <a href={"https://www.ukrainianlessons.com/ph-alphabet/"}>Audio: Anna Ohoiko, Ukrainian Lessons (padded with silence)</a>
+- 🎧 <a href={"/audio/a1/sounds-letters-and-hello/cat.mp3"}>І і, кіт (cat)</a> — <a href={"https://www.ukrainianlessons.com/animals-in-ukrainian-with-audio/"}>Audio: Iryna Podoliak, Ukrainian Lessons (padded with silence)</a>
 :::
 
 </TabItem>

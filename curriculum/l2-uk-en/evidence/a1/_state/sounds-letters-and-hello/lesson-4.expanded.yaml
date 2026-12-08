@@ -10,8 +10,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: Hear each sound, say it, then find its letter. Let the two vowel sounds continue for a moment. For the consonant,
-    close your lips and release them in one quick movement.
+  text: Hear each sound, say it, then find its letter. For the consonant, close your lips and release them in one quick movement.
 - activity: null
   block: video_lead_1
   item: null
@@ -208,7 +207,9 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: . Point to the middle letter of each label as you hear the vowel. Then read both labels aloud.
+  text: . Point to the middle letter of each label as you hear the vowel. Say the words slowly. Raise your tongue a little
+    for the middle vowel in the cat label. Keep it a little lower for the middle vowel in the whale label. Play both clips
+    and try it again.
 - activity: a1
   block: instruction
   item: null
@@ -1148,37 +1149,44 @@ units:
   tab: resursy
   text: Zakhariichuk, «Ukrainska mova. Bukvar», grade 1, part 1, 2025, p. 13
 - activity: null
+  block: res_T-115
+  item: null
+  role: vesum_exempt
+  step: null
+  tab: resursy
+  text: Karaman, «Ukrainska mova», grade 10, 2018, p. 42
+- activity: null
   block: res_V-126
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter y
+  text: И и
 - activity: null
   block: res_V-122
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter i
+  text: І і
 - activity: null
   block: res_V-131
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter p
+  text: П п
 - activity: null
   block: res_V-142
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Cat
+  text: І і, кіт (cat)
 - activity: null
   block: res_V-143
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Whale
+  text: И и, кит (whale)

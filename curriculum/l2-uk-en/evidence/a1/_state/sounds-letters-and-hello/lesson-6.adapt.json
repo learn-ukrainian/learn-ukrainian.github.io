@@ -28,7 +28,7 @@
       "id": "P1-L6-B1",
       "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md",
       "target": {
-        "step": "s1"
+        "step": "s2"
       },
       "lines": [
         105,
@@ -39,7 +39,7 @@
       "id": "P1-L6-B2",
       "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md",
       "target": {
-        "step": "s1"
+        "step": "s2"
       },
       "lines": [
         217,
@@ -50,7 +50,7 @@
       "id": "P1-L6-B3",
       "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md",
       "target": {
-        "step": "s1"
+        "step": "s2"
       },
       "lines": [
         247,
@@ -61,7 +61,7 @@
       "id": "P1-L6-B4",
       "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md",
       "target": {
-        "step": "s1"
+        "step": "s2"
       },
       "lines": [
         315,
@@ -72,7 +72,7 @@
       "id": "P1-L6-B5",
       "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
       "target": {
-        "step": "s1"
+        "step": "s2"
       },
       "item": {
         "activity": "act-5",
@@ -83,7 +83,7 @@
       "id": "P1-L6-B6",
       "path": "curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml",
       "target": {
-        "step": "s1"
+        "step": "s2"
       },
       "item": {
         "activity": "act-10",
@@ -149,9 +149,9 @@
   "fixes": {
     "D4": "Give a credited spoken model, both conversational roles, and a learner’s own reply. Keep the script out of every printed field.",
     "D5": "Keep the register consistent in each scene. The friend hears the familiar greeting and check-in. The acquaintance hears a general polite greeting, the polite name question and the polite goodbye. With V-144 supply the answer opening only; the learner gives their own name aloud after it. Use V-145 for the question.",
-    "D6": "Put four inline practice sets before the final meet-and-label task. Give a1 five guided situational prompts with players. Give a2 four listening choices with a single neutral stem and the plan's matching option pairs. Give a3 five guided own-voice turns and a4 five notebook rows. The third notebook row is guided recall of the drink label from L1.3 followed by comparison with the clip. The other four prompts contain only the operation and number before listening. For the hidden a4 examples print the ordinary forms of W-081, W-101, W-323, W-203 and W-324 in that order. The two guided speech sets use their assigned models with English role cues. Keep each phrase and personal name in audio or learner speech. Do not invent a recording of a complete name reply.",
+    "D6": "Put four inline practice sets before the final meet-and-label task. Give a1 five guided situational prompts with players. Give a2 four listening choices with a single neutral stem and the plan's matching option pairs. Give a3 five guided own-voice turns and a4 five notebook rows. The third notebook row is guided recall of the drink label from L1.3 followed by comparison with the clip. The other four prompts contain only the operation and number before listening. For the hidden a4 examples print the ordinary forms of W-081, W-101, W-323, W-203 and W-324 in that order. The two guided speech sets use their assigned models with English role cues. Keep each phrase and personal name in audio or learner speech. Do not invent a recording of a complete name reply. In the s1 practice step put all four planned activity blocks in order. The s2 recap follows them. The engine writes the final plan task, so use s2 only for guidance that prepares the learner for it.",
     "D8": "Use the word-store stress in decodable print. Avoid sample Ukrainian names in print. Keep any name work oral and model-based.",
-    "D9": "Use the declared mixed playback order for a2. Give both items in each matched-source pair the same short neutral cue and the same two English choices. Never put a quiz key, animal or family hint, or a printed notebook answer in a nearby visible instruction or example. Put notebook comparison models behind Check. Situational first-meeting rehearsal is guided and unscored.",
+    "D9": "Use the declared mixed playback order for a2. Give both items in each matched-source pair the same short neutral cue and the same two English choices. Never put a quiz key, animal or family hint, or a printed notebook answer in a nearby visible instruction or example. Put notebook comparison models behind Check. Situational first-meeting rehearsal is guided and unscored. For a2, put these listening items in the exact plan order and write option_why in the listed option_records order. Each host is a video record and options_from is glosses. The engine supplies the options and audio. Keep clip identities out of all learner-facing text. [{\"host\":\"V-140\",\"target_record\":\"W-101\",\"option_records\":[\"W-081\",\"W-101\"]},{\"host\":\"V-139\",\"target_record\":\"W-081\",\"option_records\":[\"W-081\",\"W-101\"]},{\"host\":\"V-143\",\"target_record\":\"W-324\",\"option_records\":[\"W-203\",\"W-324\"]},{\"host\":\"V-142\",\"target_record\":\"W-203\",\"option_records\":[\"W-203\",\"W-324\"]}]",
     "D10": "Use each evidence-bound Anna Ohoiko or owner-approved Ukrainian Lessons clip with its player credit. Treat old video links as source locators, not new playback models.",
     "D11": "Use only the intended model and the plan’s acquired letters. Leave untaught examples, spellings and terminology out of the page and its activities.",
     "D12": "Defer spelling and euphony rules. Ask the learner to use the current sound, read a label or take a conversational turn."

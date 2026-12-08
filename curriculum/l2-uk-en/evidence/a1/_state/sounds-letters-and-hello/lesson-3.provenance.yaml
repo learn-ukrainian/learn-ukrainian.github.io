@@ -592,7 +592,7 @@ spans:
   text: Л л
 - activity: null
   block: 6
-  end: 194
+  end: 168
   is_key: null
   item: null
   option_origin: null
@@ -605,8 +605,8 @@ spans:
   start: 3
   step: s1
   tab: urok
-  text: ' are the two shapes for this letter. Echo the opening sound with the front of your tongue touching just behind your
-    upper teeth. Feel how the sound can continue while your tongue stays there.'
+  text: ' are the two shapes for this letter. In this recording the example starts with the soft sound. Echo it, then listen
+    for the hard sound when you reach the milk label.'
 - activity: null
   block: 7
   end: 25
@@ -1346,7 +1346,7 @@ spans:
   text: к
 - activity: null
   block: 6
-  end: 255
+  end: 85
   is_key: null
   item: null
   option_origin: null
@@ -1361,31 +1361,26 @@ spans:
   tab: urok
   text: ' to the third.
 
-    As you echo this recording, round your lips for the vowel in each of its three beats.
-
-    Tap the last beat a little more firmly and say the whole label with the same beat standing out.
-
-
-    '
+    The sound of '
 - activity: null
   block: 6
-  end: 269
+  end: 86
   is_key: null
   item: null
   option_origin: null
-  record_kind: word
+  record_kind: null
   record_side: null
-  ref: W-323
-  role: gloss_ref
-  source: record
+  ref: null
+  role: phonetics
+  source: writer_prose
   span: 11
-  start: 255
+  start: 85
   step: s2
   tab: urok
-  text: молоко́ (milk)
+  text: л
 - activity: null
   block: 6
-  end: 270
+  end: 399
   is_key: null
   item: null
   option_origin: null
@@ -1395,7 +1390,48 @@ spans:
   role: narration
   source: writer_prose
   span: 12
-  start: 269
+  start: 86
+  step: s2
+  tab: urok
+  text: ' before the second vowel here is hard. Listen to it, then replay the opening sound in the letter''s example to hear
+    the soft one.
+
+
+    As you echo this recording, round your lips for the vowel in each of its three beats.
+
+    Tap the last beat a little more firmly and say the whole label with the same beat standing out.
+
+
+    '
+- activity: null
+  block: 6
+  end: 413
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: word
+  record_side: null
+  ref: W-323
+  role: gloss_ref
+  source: record
+  span: 13
+  start: 399
+  step: s2
+  tab: urok
+  text: молоко́ (milk)
+- activity: null
+  block: 6
+  end: 414
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 14
+  start: 413
   step: s2
   tab: urok
   text: '
@@ -3379,6 +3415,38 @@ spans:
   tab: resursy
   text: Zakhariichuk, «Ukrainska mova. Bukvar», grade 1, part 1, 2025, p. 13
 - activity: null
+  block: res_T-113
+  end: 50
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: resource
+  record_side: null
+  ref: T-113
+  role: vesum_exempt
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: Zabolotnyi, «Ukrainska mova», grade 5, 2022, p. 75
+- activity: null
+  block: res_T-114
+  end: 50
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: resource
+  record_side: null
+  ref: T-114
+  role: vesum_exempt
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: Zabolotnyi, «Ukrainska mova», grade 5, 2022, p. 76
+- activity: null
   block: res_T-103
   end: 50
   is_key: null
@@ -3396,7 +3464,7 @@ spans:
   text: Zabolotnyi, «Ukrainska mova», grade 5, 2022, p. 90
 - activity: null
   block: res_V-128
-  end: 8
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -3409,10 +3477,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter t
+  text: Т т
 - activity: null
   block: res_V-137
-  end: 8
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -3425,10 +3493,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter k
+  text: К к
 - activity: null
   block: res_V-138
-  end: 8
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -3441,10 +3509,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter l
+  text: Л л
 - activity: null
   block: res_V-139
-  end: 3
+  end: 11
   is_key: null
   item: null
   option_origin: null
@@ -3457,10 +3525,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Mom
+  text: ма́ма (mom)
 - activity: null
   block: res_V-140
-  end: 3
+  end: 11
   is_key: null
   item: null
   option_origin: null
@@ -3473,10 +3541,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Dad
+  text: та́то (dad)
 - activity: null
   block: res_V-141
-  end: 4
+  end: 14
   is_key: null
   item: null
   option_origin: null
@@ -3489,4 +3557,4 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Milk
+  text: молоко́ (milk)

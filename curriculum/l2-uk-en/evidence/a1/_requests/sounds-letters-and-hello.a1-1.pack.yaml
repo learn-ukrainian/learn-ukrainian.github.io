@@ -125,6 +125,32 @@ texts:
     first_words: звуки [е], [и] у ненаголошеній пози-
     last_words: 'ції уподібнюються один одному:'
   supports: Unstressed Е and И can sound closer. Use clear isolated or stressed vowel cues for early discrimination.
+- id: T-113
+  source:
+    chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0056
+    table: textbooks
+  span:
+    first_words: Тверді приголосні М’які приголосні
+    last_words: Шиплячі
+  supports: The two sounds represented by the letter Л form a hard and soft pair.
+- id: T-114
+  source:
+    chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0057
+    table: textbooks
+  span:
+    first_words: 2. Перед [і] приголосні
+    last_words: м’які або напівпом’якшені.
+  supports: The opening consonant of the letter recording's example is the soft member of the pair; the milk recording models
+    the hard member.
+- id: T-115
+  source:
+    chunk_id: 10-klas-ukrmova-karaman-2018_s0077
+    table: textbooks
+  span:
+    first_words: Ступінь підняття
+    last_words: високо-середній [и]
+  supports: The tongue is higher in the middle vowel of the cat label than in the middle vowel of the whale label, where it
+    stays a little lower.
 unsupported:
 - claim: No confirmed free recording models the exact primer CV/VC/CVC combinations required to be heard in lesson 3 s1 and
     lesson 5 s1, or the W-084/W-085 and before-І contrasts in lessons 4 s2 and 5 s2. The letter videos establish their named

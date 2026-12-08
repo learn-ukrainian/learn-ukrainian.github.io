@@ -1,8 +1,8 @@
 built_with:
-  mcp_commit: ffcf6e91e88269ad9b2c222216311ecb733c104a
+  mcp_commit: fec7327de21243d538790ee539a1ce2a2730b472
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: a440711d901abae074dd21acbbfb44936a721c263b5125a2789470d3e04cae08
+  sources_db: 04450b416dea40f519c43d8235f631bc5bb13582c5170016d2205392760792a9
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
   trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
@@ -336,6 +336,67 @@ texts:
     row_sha256: 8216262c8af76f85dff091cfdf0f0349ee7a391359f9b828baa5e71a766cdc80
     section_id: 50093
   supports: Unstressed Е and И can sound closer. Use clear isolated or stressed vowel cues for early discrimination.
+- id: T-113
+  quote: 'Тверді приголосні М’які приголосні
+
+    [д], [дз], [т], [з], [с],
+
+    [ц], [л], [н], [р]
+
+    [д′], [дз′], [т′], [з′], [с′],
+
+    [ц′], [л′], [н′], [р′]
+
+    – [й]
+
+    Губні: [б], [п], [в], [м], [ф]–
+
+    Шиплячі'
+  sha256: b57495334fec85dbfe7ea09760e4a11c9c35883c19ffac2455ebb07bdaf29c94
+  source:
+    author: zabolotnyi
+    chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0056
+    file: 5-klas-ukrmova-zabolotnyi-2023
+    grade: '5'
+    kind: textbook
+    page: 78
+    row_sha256: 150907fc42316f566e86f406ad16da6bb1a0720995732aaf1ad2f1cad732ee10
+    section_id: 38986
+  supports: The two sounds represented by the letter Л form a hard and soft pair.
+- id: T-114
+  quote: 2. Перед [і] приголосні м’які або напівпом’якшені.
+  sha256: 6328bfeafe27bb874eb35b27a4ec7baa415048bec4decbef616e85f10e9777a0
+  source:
+    author: zabolotnyi
+    chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0057
+    file: 5-klas-ukrmova-zabolotnyi-2023
+    grade: '5'
+    kind: textbook
+    page: 79
+    row_sha256: 009cce084f22b37f5e538d9ada8f35e2f2f41ecd801afeb49501f9a5054f64aa
+    section_id: 38987
+  supports: The opening consonant of the letter recording's example is the soft member of the pair; the milk recording models
+    the hard member.
+- id: T-115
+  quote: 'Ступінь підняття
+
+    спинки язика
+
+    високий [і] [<у>]
+
+    високо-середній [и]'
+  sha256: 45a3eefbcbec5dc065ec23a6ba21fcc74867dae4a41739c48e1152a5e286f468
+  source:
+    author: karaman
+    chunk_id: 10-klas-ukrmova-karaman-2018_s0077
+    file: 10-klas-ukrmova-karaman-2018
+    grade: '10'
+    kind: textbook
+    page: 42
+    row_sha256: 2659b46b45be9cbdaeca3b42a130858d5ca3c5ea26a3438b189e75166110a00e
+    section_id: 50074
+  supports: The tongue is higher in the middle vowel of the cat label than in the middle vowel of the whale label, where it
+    stays a little lower.
 unsupported:
 - claim: No confirmed free recording models the exact primer CV/VC/CVC combinations required to be heard in lesson 3 s1 and
     lesson 5 s1, or the W-084/W-085 and before-І contrasts in lessons 4 s2 and 5 s2. The letter videos establish their named

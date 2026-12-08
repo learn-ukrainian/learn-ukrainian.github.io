@@ -5778,7 +5778,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml",
-      "sha256": "f3aa10172821b047bf5684aef679b90583f817b5bdddc1e4a3cba762bc7a7edf"
+      "sha256": "c333a6759f9a78012f837814f9eca45130e2eef1891b1361177798ff2a0e8d21"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml",
@@ -14134,11 +14134,11 @@
     },
     {
       "path": "site/src/content/docs/a1/sounds-letters-and-hello/3.mdx",
-      "sha256": "77aee55b4a7ffe56ce8ada47c331b44364acbb2f97036108f953e5c3982938e7"
+      "sha256": "ae86fa3eae78fc4662dd8bd67c1467763f31cfc063836b3305cd8cb1fd359535"
     },
     {
       "path": "site/src/content/docs/a1/sounds-letters-and-hello/4.mdx",
-      "sha256": "b20e26314f08b6879d1435e1a5dbb2ea17102c35a263ea520ab2e9641b5ae063"
+      "sha256": "0e6c83b1965465fb0ff0b09839305200aea16834770dee7282518edb822882a2"
     },
     {
       "path": "site/src/content/docs/a1/sounds-letters-and-hello/5.mdx",

@@ -312,7 +312,7 @@ provenance_schema: 1
 spans:
 - activity: null
   block: 0
-  end: 169
+  end: 121
   is_key: null
   item: null
   option_origin: null
@@ -325,8 +325,7 @@ spans:
   start: 0
   step: s1
   tab: urok
-  text: Hear each sound, say it, then find its letter. Let the two vowel sounds continue for a moment. For the consonant,
-    close your lips and release them in one quick movement.
+  text: Hear each sound, say it, then find its letter. For the consonant, close your lips and release them in one quick movement.
 - activity: null
   block: video_lead_1
   end: 11
@@ -762,7 +761,7 @@ spans:
   text: т
 - activity: null
   block: 4
-  end: 133
+  end: 290
   is_key: null
   item: null
   option_origin: null
@@ -775,7 +774,9 @@ spans:
   start: 39
   step: s2
   tab: urok
-  text: . Point to the middle letter of each label as you hear the vowel. Then read both labels aloud.
+  text: . Point to the middle letter of each label as you hear the vowel. Say the words slowly. Raise your tongue a little
+    for the middle vowel in the cat label. Keep it a little lower for the middle vowel in the whale label. Play both clips
+    and try it again.
 - activity: a1
   block: instruction
   end: 167
@@ -2912,8 +2913,24 @@ spans:
   tab: resursy
   text: Zakhariichuk, «Ukrainska mova. Bukvar», grade 1, part 1, 2025, p. 13
 - activity: null
+  block: res_T-115
+  end: 48
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: resource
+  record_side: null
+  ref: T-115
+  role: vesum_exempt
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: Karaman, «Ukrainska mova», grade 10, 2018, p. 42
+- activity: null
   block: res_V-126
-  end: 8
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -2926,10 +2943,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter y
+  text: И и
 - activity: null
   block: res_V-122
-  end: 8
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -2942,10 +2959,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter i
+  text: І і
 - activity: null
   block: res_V-131
-  end: 8
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -2958,10 +2975,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter p
+  text: П п
 - activity: null
   block: res_V-142
-  end: 3
+  end: 14
   is_key: null
   item: null
   option_origin: null
@@ -2974,10 +2991,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Cat
+  text: І і, кіт (cat)
 - activity: null
   block: res_V-143
-  end: 5
+  end: 16
   is_key: null
   item: null
   option_origin: null
@@ -2990,4 +3007,4 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Whale
+  text: И и, кит (whale)

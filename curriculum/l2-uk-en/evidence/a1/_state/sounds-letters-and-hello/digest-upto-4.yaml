@@ -1,5 +1,5 @@
 digest_schema: 1
-generator_version: '3'
+generator_version: '4'
 lessons:
 - dialogue: null
   grammar:
@@ -15,6 +15,24 @@ lessons:
   lesson: 2
   names: []
   occurrences:
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: res_V-139
+      item: null
+      span: 0
+      step: null
+      tab: resursy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-081
+    role: drilled
+    span_ref: V-139
+    span_source: record
   - chosen_by: resolver
     forms:
     - noun:anim:f:v_naz
@@ -148,6 +166,62 @@ lessons:
   lesson: 3
   names: []
   occurrences:
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: res_V-139
+      item: null
+      span: 0
+      step: null
+      tab: resursy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-081
+    role: recycled
+    span_ref: V-139
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: res_V-140
+      item: null
+      span: 0
+      step: null
+      tab: resursy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-101
+    role: drilled
+    span_ref: V-140
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - noun:inanim:n:v_kly
+    - noun:inanim:n:v_naz
+    - noun:inanim:n:v_zna
+    length: 6
+    locator:
+      activity: null
+      block: res_V-141
+      item: null
+      span: 0
+      step: null
+      tab: resursy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-323
+    role: drilled
+    span_ref: V-141
+    span_source: record
   - chosen_by: resolver
     forms:
     - noun:anim:m:v_naz
@@ -449,22 +523,21 @@ lessons:
     span_ref: null
     span_source: writer_prose
 level: a1
-plan_sha256: f3aa10172821b047bf5684aef679b90583f817b5bdddc1e4a3cba762bc7a7edf
 slug: sounds-letters-and-hello
 sources:
 - lesson: 1
-  mdx_sha256: 479770aeaba2b91b242085d61cd0e7ce01fa3852665ff94117eabd1095058cc1
+  mdx_sha256: e28022101b6e5ed6207153a5b1c135175412bf83aabfcdf508652c456c4e3565
   observed_sha256: d9778246f8822f19702a24e22738cbb69468096d61b4021ed03c2550f7717019
-  provenance_sha256: df896ee66b2fa9e85db08660ce508be9542edc19232271f2501daac0a8d35a37
-  resolutions_sha256: 6298dbb1bc92416e403c90181d26f563b02377c2b5f95f7457df97cb5ea56a7c
+  provenance_sha256: 7beac335e7cbf72772ba8e6817cd1994e9cd6483541c17e61096f6269a1d250a
+  resolutions_sha256: 9033efe7647ab620c41e995c777afc532611d4011dd89090eafd886952c75aa1
 - lesson: 2
-  mdx_sha256: d4bc7d71bbba61bdd4c4d9912f5536e755d065b9b32bb6375bedc0ac7664173e
-  observed_sha256: 961740d9f3e2c65ebb2cd432799d5401dd64feb9e8cac7c1374d64fa22426a98
-  provenance_sha256: 9761d40597e130be9fe49e1f47a0c52c26c1580761c94810e77dd12420f5076e
-  resolutions_sha256: 162ef91cbf35ef6efe9531696633a9214837cf212c3c1d53a181050091535fc4
+  mdx_sha256: 58832db8ac5abfaa5b481afad6c22dcf97db370299bc32cdeba1c7b9820e869e
+  observed_sha256: 09f67265a4b385e1b00b7d7bdbd84fc2a3b045d162ec044d0a714b59e03790b7
+  provenance_sha256: 4415d5296f836e24b277c2d97f0b2b88d14a40619c01bd09c4912f603e4d9537
+  resolutions_sha256: a32280111006a2e9b2f4d423dd0afe9e32cbf3bf1d97691596071e11d6f2ace6
 - lesson: 3
-  mdx_sha256: 77aee55b4a7ffe56ce8ada47c331b44364acbb2f97036108f953e5c3982938e7
-  observed_sha256: 6cedd03ffd9450c191755c4f9b7839490eb362254e5c0448188a9d917168a10b
-  provenance_sha256: 46ffa2cb39cf0d1c4e5a537c253b7217818bb279353fa738cd3fb9b6e65a4d55
-  resolutions_sha256: 2fcc41321ff1f9e6bb2e3c4d4ef4505b42933e48337453ec0e3e69541a0d06df
+  mdx_sha256: ae86fa3eae78fc4662dd8bd67c1467763f31cfc063836b3305cd8cb1fd359535
+  observed_sha256: 1003e7c2edf6fa4c20714dd6bd8e832c68a3ae5095ff07218c449149171fbf73
+  provenance_sha256: f4d8a519c1260d9090da62260b6960e33cb2c0f89bb988ea0d8901270a3ebb08
+  resolutions_sha256: c6c45b21ecc22aacf2e88bd2b4b31d1060b8dc0e773e5e50b33a92ccee82a08b
 up_to: 4

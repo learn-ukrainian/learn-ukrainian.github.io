@@ -3,7 +3,7 @@ module: sounds-letters-and-hello
 level: a1
 sequence: 1
 slug: sounds-letters-and-hello
-version: '41.0'
+version: '42.0'
 title: Ukrainian sounds and first greetings
 subtitle: Everyday greetings, three sets of letters, and short labels
 focus: A first spoken exchange, the first nine letters, a name exchange, and short labels.
@@ -21,6 +21,7 @@ register: neutral
 overview_en: Hear how friends greet and answer each other. Match nine letters to their sounds, read short family
   and animal labels, and practise giving your name.
 changelog:
+- 42.0 (2026-12-08) sources two consonant and vowel cues and uses draft-schema step IDs for the recap.
 - 41.0 (2026-12-08) uses the credited name recordings for guided exchanges and keeps scored greeting prompts audio-only.
 - 40.0 (2026-12-08) uses credited name frames and keeps every recap activity with its model.
 - 39.0 (2026-12-07) removes clues from listening questions and keeps quiz audio available to notebook and speaking practice.
@@ -679,7 +680,8 @@ lessons:
   - id: s1
     kind: teach
     teach: Play the three consonant examples and isolate the first sound in each. Teach both cases before combining any
-      new letter with a vowel. Use the tongue-contact cue for the first letter without the old sound counts. Before blending,
+      new letter with a vowel. Use the tongue-contact cue for the first letter. Say that the third recording's opening
+      sound is soft, and contrast it with the hard sound in the milk model later. Before blending,
       use the primer to distinguish the two earlier open vowel sounds from the four consonants taught so far. Let the
       learner try each kind of sound after the examples.
     introduces:
@@ -694,6 +696,8 @@ lessons:
       vocabulary: []
     evidence:
     - T-102
+    - T-113
+    - T-114
     - V-128
     - V-137
     - V-138
@@ -719,6 +723,8 @@ lessons:
       - W-081
     evidence:
     - T-103
+    - T-113
+    - T-114
     - V-139
     - V-140
     - V-141
@@ -1002,8 +1008,9 @@ lessons:
   - id: s2
     kind: teach
     teach: Model cat and whale as complete words after all their letters have been introduced. Hear the vowel between
-      the same two written consonants and connect it to the correct label. Teach the meaning by the depicted animal or
-      a short English cue.
+      the same two written consonants and connect it to the correct label. In guided practice, move the tongue
+      a little lower for the middle vowel in the whale label than in the cat label. Teach the meaning by the
+      depicted animal or a short English cue.
     introduces:
       letters: []
       grammar: []
@@ -1017,6 +1024,7 @@ lessons:
       - W-101
       - W-323
     evidence:
+    - T-115
     - V-142
     - V-143
     practice:
@@ -1535,7 +1543,7 @@ lessons:
       - W-203
       - W-324
   steps:
-  - id: p1
+  - id: s1
     kind: practice
     uses: &id001
       grammar: []
@@ -1572,7 +1580,7 @@ lessons:
     - a3
     - a4
     needs: []
-  - id: s1
+  - id: s2
     kind: recap
     uses: *id001
     evidence: *id002
