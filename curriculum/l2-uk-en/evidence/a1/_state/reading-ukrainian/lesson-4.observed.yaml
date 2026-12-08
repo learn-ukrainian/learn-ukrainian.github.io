@@ -1,0 +1,79 @@
+lesson:
+  level: a1
+  n: 4
+  slug: reading-ukrainian
+observed_schema: 1
+records:
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: noun:inanim:f:v_naz
+  id: W-104
+  role: recycled
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 1
+      urok: 2
+      vpravy: 3
+    tags: noun:inanim:m:v_naz
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 1
+      urok: 2
+      vpravy: 3
+    tags: noun:inanim:m:v_zna
+  id: W-106
+  role: drilled
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 1
+      urok: 2
+      vpravy: 3
+    tags: noun:inanim:m:v_naz
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 1
+      urok: 2
+      vpravy: 3
+    tags: noun:inanim:m:v_zna
+  id: W-110
+  role: drilled
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: noun:inanim:f:v_naz
+  id: W-151
+  role: recycled
+- forms:
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: noun:inanim:n:v_kly
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: noun:inanim:n:v_naz
+  - count_by_tab:
+      resursy: 0
+      slovnyk: 0
+      urok: 1
+      vpravy: 0
+    tags: noun:inanim:n:v_zna
+  id: W-323
+  role: recycled
+untaught_forms:
+  count: 0
+  forms: []
+  share: 0.0
