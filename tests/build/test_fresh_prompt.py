@@ -919,6 +919,32 @@ def test_every_pack_record_kind_renders_from_its_schema_fields(sample_plan_entry
     assert _check(prompt, plan, sample_learner_state, recap=recap).errors == []
 
 
+def test_recap_prompt_renders_locked_item_kinds(sample_plan_entry, sample_learner_state):
+    """Defect class: the recap writer cannot see locked playback and option order."""
+    activity = {
+        **sample_plan_entry["activities"][0],
+        "type": "quiz",
+        "item_kinds": [
+            {
+                "kind": "listening",
+                "options_from": "images",
+                "host": {"kind": "video", "ref": "V-219"},
+                "target_record": "W-243",
+                "option_records": ["I-206", "I-205"],
+            }
+        ],
+    }
+    video = {**VIDEO_RECORD, "id": "V-219", "models": {"words": ["W-243"], "letters": []}}
+    plan = _citing(sample_plan_entry, ["V-219"], kind="recap", activities=[activity])
+    prompt = _render(plan, sample_learner_state, {"V-219": video}, recap=True)
+    assert (
+        '  - Binding item order and records: [{"kind": "listening", "options_from": "images", '
+        '"host": {"kind": "video", "ref": "V-219"}, "target_record": "W-243", '
+        '"option_records": ["I-206", "I-205"]}].'
+    ) in prompt.splitlines()
+    assert _check(prompt, plan, sample_learner_state, recap=True).errors == []
+
+
 def test_recap_admits_record_ids_only_inside_the_verbatim_built_pages(sample_plan_entry, sample_learner_state):
     """Defect class: record ids in a built page's component props failed the recap check as uncited, while an
     uncited id anywhere else in a recap prompt, or a page that is not the built lesson passed in, must still fail."""

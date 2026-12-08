@@ -73,6 +73,7 @@ UNKNOWN_ACTIVITY_ID = "unknown_activity_id"
 DUPLICATE_ACTIVITY_ID = "duplicate_activity_id"
 ACTIVITY_IN_STEP_AND_CONSOLIDATION = "activity_in_step_and_consolidation"
 DUPLICATE_STEP_ID = "duplicate_step_id"
+DRAFT_STEP_ID_INVALID = "draft_step_id_invalid"
 UNKNOWN_ACTIVITY_TYPE = "unknown_activity_type"
 ACTIVITY_SCHEMA_UNAVAILABLE = "activity_schema_unavailable"
 ACTIVITY_SCHEMA_MALFORMED = "activity_schema_malformed"
@@ -313,6 +314,7 @@ DESCRIPTIONS = {
         "an activity id appears in both a step's practice list and consolidation of the same lesson"
     ),
     DUPLICATE_STEP_ID: "failure (rule 6): a step id appears twice in the same lesson",
+    DRAFT_STEP_ID_INVALID: "failure: a step id does not match the lesson draft schema pattern",
     UNKNOWN_ACTIVITY_TYPE: "failure (rule 6): an activity type is not in the level allowlist",
     ACTIVITY_SCHEMA_UNAVAILABLE: "failure (rule 6): schemas/activities-<level>.schema.json is missing; no fallback to another level",
     ACTIVITY_SCHEMA_MALFORMED: "failure (rule 6): an activity definition key lacks the -<level> suffix; no fallback to another level",
