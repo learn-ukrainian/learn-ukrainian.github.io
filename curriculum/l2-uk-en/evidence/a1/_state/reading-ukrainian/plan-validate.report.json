@@ -137,10 +137,10 @@
           },
           "workbook": {
             "by_type": {
-              "observe": 2,
+              "observe": 3,
               "quiz": 2
             },
-            "total": 4
+            "total": 5
           }
         },
         "distinct_types": [
@@ -162,14 +162,16 @@
           },
           "workbook": {
             "by_type": {
-              "observe": 2,
+              "observe": 3,
+              "odd-one-out": 1,
               "quiz": 2
             },
-            "total": 4
+            "total": 6
           }
         },
         "distinct_types": [
           "observe",
+          "odd-one-out",
           "quiz"
         ],
         "has_workbook": true,
@@ -204,18 +206,20 @@
     "module": {
       "all_distinct_types": [
         "observe",
+        "odd-one-out",
         "quiz"
       ],
       "inline_activities": 20,
-      "largest_workbook_type": "quiz",
-      "largest_workbook_type_share": 0.5,
-      "longest_same_type_workbook_run": 2,
-      "longest_same_type_workbook_run_type": "quiz",
+      "largest_workbook_type": "observe",
+      "largest_workbook_type_share": 0.5161290322580645,
+      "longest_same_type_workbook_run": 3,
+      "longest_same_type_workbook_run_type": "observe",
       "non_recap_lessons": 7,
       "non_recap_lessons_with_workbook": 7,
-      "workbook_activities": 28,
+      "workbook_activities": 31,
       "workbook_distinct_types": [
         "observe",
+        "odd-one-out",
         "quiz"
       ],
       "workbook_presence_complete": true
@@ -234,8 +238,8 @@
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "fc20798aa63a73b185afdf00e16e53a4b0c48bdb62763cb1ecbb1bd0f835d9f9",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/reading-ukrainian.yaml": "3adf96e95bddf7dbed6901a76a2fbda6c9f2ba7fa231d760cbb31ff21c9985db",
-    "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "37b41a83c32e93e7aa1ec3ca1c411faf7260a0e48c9635a50a54629fd87e9bf0",
-    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "112139d9d61c4c119e5735199452f92fda3d4ea500b06dfb0a18428e451f1566",
+    "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "8ab8da5c63d03cbd7942f3adf5066f56d32ecedf15e90b7444eda7cd150d6e82",
+    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "eb0ece4aa164d807ae1d961c8fbdf09e65aa0b360613e946fbfbccb3cf2e3f89",
     "docs/epics/fresh-build-a1-arc.md": "b274dc0bd791a1053e600381a82e52b4e7bc2d1e5539608531fa73ee80cc3506",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "76b37333253ba1519ff19a6384b1ae4c065292bf64066b463cbe0ace45d06222",
@@ -333,19 +337,7 @@
     {
       "code": "options_missing",
       "lesson": 6,
-      "message": "activity a2 requires options (PR1 advisory)",
-      "step": null
-    },
-    {
-      "code": "options_missing",
-      "lesson": 6,
       "message": "activity a3 requires options (PR1 advisory)",
-      "step": null
-    },
-    {
-      "code": "options_missing",
-      "lesson": 7,
-      "message": "activity a2 requires options (PR1 advisory)",
       "step": null
     },
     {
@@ -663,19 +655,19 @@
     {
       "code": "a1_choice_checked",
       "lesson": 6,
-      "message": "a2 (quiz) item 1: listening/clips can be built from the planned records",
+      "message": "a2 (quiz) item 1: listening/words can be built from the planned records",
       "step": "s2"
     },
     {
       "code": "a1_choice_checked",
       "lesson": 6,
-      "message": "a2 (quiz) item 2: listening/clips can be built from the planned records",
+      "message": "a2 (quiz) item 2: listening/words can be built from the planned records",
       "step": "s2"
     },
     {
       "code": "a1_choice_checked",
       "lesson": 6,
-      "message": "a2 (quiz) item 3: listening/clips can be built from the planned records",
+      "message": "a2 (quiz) item 3: listening/words can be built from the planned records",
       "step": "s2"
     },
     {
@@ -723,19 +715,25 @@
     {
       "code": "a1_choice_checked",
       "lesson": 7,
-      "message": "a2 (quiz) item 1: listening/clips can be built from the planned records",
+      "message": "a2 (quiz) item 1: listening/words can be built from the planned records",
       "step": "s2"
     },
     {
       "code": "a1_choice_checked",
       "lesson": 7,
-      "message": "a2 (quiz) item 2: listening/clips can be built from the planned records",
+      "message": "a2 (quiz) item 2: listening/words can be built from the planned records",
       "step": "s2"
     },
     {
       "code": "a1_choice_checked",
       "lesson": 7,
-      "message": "a2 (quiz) item 3: listening/clips can be built from the planned records",
+      "message": "a2 (quiz) item 3: listening/words can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 7,
+      "message": "a8 (odd-one-out) item 1: vocabulary/words can be built from the planned records",
       "step": "s2"
     },
     {
