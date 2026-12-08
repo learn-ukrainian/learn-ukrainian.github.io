@@ -17,6 +17,7 @@ from lu_machinery.review import findings_db as db  # the subject settle.py runs 
 from scripts.review import settle
 from scripts.review.prompts.check import check_prompt
 from scripts.review.prompts.eligibility import pin_refusals
+from scripts.review.prompts.render import render
 from scripts.review.receipts import ledger
 from tests.review.test_prompts import _setup_lesson_fixture
 from yaml_activities import ActivityParser
@@ -1083,7 +1084,7 @@ def _sha256(data: bytes) -> str:
 
 
 def _pin_provenance(root: Path, provenance: dict[str, Any], *, direct: bool) -> str:
-    """Write the provenance file and a lesson manifest that pins it. Return the manifest sha256."""
+    """Write the provenance file and a lesson manifest that pins it and the written page. Return its sha256."""
     state = root / "curriculum/l2-uk-en/evidence/a1/_state/fixture-module"
     state.mkdir(parents=True)
     provenance_path = state / "lesson-2.provenance.yaml"
@@ -1093,9 +1094,11 @@ def _pin_provenance(root: Path, provenance: dict[str, Any], *, direct: bool) -> 
         "path": "curriculum/l2-uk-en/evidence/a1/_state/fixture-module/lesson-2.provenance.yaml",
         "sha256": _sha256(provenance_bytes),
     }
+    page = "site/src/content/docs/a1/fixture-module/2.mdx"
+    lesson_pin = {"path": page, "sha256": _sha256((root / page).read_bytes())}
     if direct:
         manifest: dict[str, Any] = {"kind": "lesson", "level": "a1", "slug": "fixture-module", "lesson": 2}
-        manifest["inputs"] = {"provenance": provenance_pin}
+        manifest["inputs"] = {"lesson": lesson_pin, "provenance": provenance_pin}
     else:
         digest = {"digest_schema": 1, "sources": [{"lesson": 2, "provenance_sha256": provenance_pin["sha256"]}]}
         digest_bytes = yaml.safe_dump(digest, sort_keys=False).encode()
@@ -1106,6 +1109,7 @@ def _pin_provenance(root: Path, provenance: dict[str, Any], *, direct: bool) -> 
             "level": "a1",
             "slug": "fixture-module",
             "lesson": 2,
+            "inputs": {"lesson": lesson_pin},
             "module_digest": {
                 "path": "curriculum/l2-uk-en/evidence/a1/_state/fixture-module/digest-upto-2.yaml",
                 "sha256": _sha256(digest_bytes),
@@ -1182,6 +1186,95 @@ def test_a_provenance_pin_that_does_not_match_is_refused(tmp_path: Path) -> None
         settle.SettleError, match="lesson_manifest_provenance_pin_invalid: lesson manifest pin does not match the file"
     ):
         _world(tmp_path, document, manifest_hash, scope={"tab": "vpravy", "activity": "a1"})
+
+
+def test_fresh_page_activity_absence_resolves_in_its_rendered_tab_after_rebuild(tmp_path: Path) -> None:
+    """An activity absence resolves to the bare component the rebuilt page renders, in the tab it renders in.
+
+    Defect class: settle refuses a unit the page really has. A fresh-build page renders each activity as its
+    component element alone (no anchor, no heading); the reviewed manifest pins an earlier page and provenance;
+    and the finding names Activities for an activity the page injects into Lesson (the pre-#13810 label).
+    """
+    first = '<Observe client:only=\'react\' examples={JSON.parse(`["ONLY ACTIVITY A1"]`)} prompt={"Pick the first"} />'
+    second = (
+        '<Observe client:only=\'react\' examples={JSON.parse(`["ONLY ACTIVITY A2"]`)} prompt={"Pick the second"} />'
+    )
+    page = (
+        '<Tabs syncKey="module-tab">\n<TabItem label="Урок — Lesson">\n\n'
+        f"ONLY THE LESSON PROSE\n\n{first}\n\nMORE LESSON PROSE\n\n</TabItem>\n"
+        '<TabItem label="Вправи — Activities">\n\n'
+        f"{second}\n\n</TabItem>\n</Tabs>\n"
+    )
+    page_path = "site/src/content/docs/a1/fixture-module/2.mdx"
+    document = tmp_path / page_path
+    document.parent.mkdir(parents=True)
+    document.write_text(page, encoding="utf-8")
+    _module_list(tmp_path)
+    spans = [
+        _span(tab="urok", text="Pick the first", role="item_prompt", block="prompt"),
+        _span(tab="urok", text="ONLY ACTIVITY A1", role="item_prompt", block="opt_0"),
+        _span(activity="a2", text="Pick the second", role="item_prompt", block="prompt"),
+        _span(activity="a2", text="ONLY ACTIVITY A2", role="item_prompt", block="opt_0"),
+    ]
+    state = tmp_path / "curriculum/l2-uk-en/evidence/a1/_state/fixture-module"
+    state.mkdir(parents=True)
+    provenance_bytes = yaml.safe_dump(_provenance(spans), allow_unicode=True, sort_keys=False).encode()
+    (state / "lesson-2.provenance.yaml").write_bytes(provenance_bytes)
+    provenance_path = "curriculum/l2-uk-en/evidence/a1/_state/fixture-module/lesson-2.provenance.yaml"
+
+    def manifest(lesson_sha: str, provenance_sha: str) -> bytes:
+        inputs = {
+            "lesson": {"path": page_path, "sha256": lesson_sha},
+            "provenance": {"path": provenance_path, "sha256": provenance_sha},
+        }
+        return yaml.safe_dump(
+            {"kind": "lesson", "level": "a1", "slug": "fixture-module", "lesson": 2, "inputs": inputs}
+        ).encode()
+
+    reviewed = manifest("0" * 64, "1" * 64)  # the page and provenance the review saw, both since rebuilt
+    reviewed_hash = _sha256(reviewed)
+    (state / "manifests" / "lesson-2").mkdir(parents=True)
+    (state / "manifests" / "lesson-2" / f"{reviewed_hash}.yaml").write_bytes(reviewed)
+    (state / "lesson-2.manifest.yaml").write_bytes(manifest(_sha256(page.encode()), _sha256(provenance_bytes)))
+
+    world = _world(tmp_path, document, reviewed_hash, scope={"tab": "vpravy", "activity": "a1"})
+    assert _prepared_spans(world) == [{"absence": True, "locator": {"tab": "urok", "activity": "a1"}, "context": first}]
+    prompt = world.prompt.read_text(encoding="utf-8")
+    assert "ONLY THE LESSON PROSE" not in prompt and "ONLY ACTIVITY A2" not in prompt
+    sidecar = world.prompt.with_name(world.prompt.name + ".sha256")
+    checked = check_prompt(prompt, world.manifest, repo_root=tmp_path, recorded_sha256=sidecar.read_text().strip())
+    assert checked.passed, checked.errors
+
+
+def test_prompt_check_ignores_braces_in_pinned_mdx_excerpt(tmp_path: Path) -> None:
+    """Braces in the pinned page excerpt are data; braces the template itself produces still fail.
+
+    Defect class: a valid settle prompt is refused because pinned page data contains braces. The settle
+    manifest carries the page excerpt inline, and the template-only render must replace it like any pin.
+    """
+    quote = "Ask the shopkeeper for help."
+    page = (
+        '<Quiz client:only=\'react\' questions={JSON.parse(`[{"question": "' + quote + '", '
+        '"host": {"credit": {"href": "https://example.org/"}}}]`)} />\n'
+    )
+    document = tmp_path / "site/src/content/docs/a1/fixture-module/2.mdx"
+    document.parent.mkdir(parents=True)
+    document.write_text(page, encoding="utf-8")
+    _module_list(tmp_path)
+    world = _world(tmp_path, document, "a" * 64, quote=quote)
+    prompt = world.prompt.read_text(encoding="utf-8")
+    assert '"}}}]' in prompt
+    sidecar = world.prompt.with_name(world.prompt.name + ".sha256")
+    checked = check_prompt(prompt, world.manifest, repo_root=tmp_path, recorded_sha256=sidecar.read_text().strip())
+    assert checked.passed, checked.errors
+
+    prompts = tmp_path / "prompts"
+    prompts.mkdir()
+    template = (Path(settle.__file__).parent / "prompts" / "settle.md.j2").read_text(encoding="utf-8")
+    (prompts / "settle.md.j2").write_text(template + "\nLeft over: {% raw %}{{ x }}{% endraw %}\n", encoding="utf-8")
+    rendering = render(world.manifest, repo_root=tmp_path, prompts_dir=prompts)
+    leaked = check_prompt(rendering.prompt, world.manifest, repo_root=tmp_path, prompts_dir=prompts)
+    assert any("unrendered Jinja expression tag" in error for error in leaked.errors), leaked.errors
 
 
 @pytest.mark.parametrize(

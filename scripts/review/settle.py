@@ -19,7 +19,7 @@ import sys
 import tempfile
 from contextlib import closing
 from pathlib import Path
-from typing import Any
+from typing import Any, TypeGuard
 
 import yaml
 from jsonschema import Draft202012Validator
@@ -29,7 +29,8 @@ if __package__ in (None, ""):  # run as a file: put the repository root on sys.p
 
 from lu_machinery.review import findings_db as db
 
-from scripts.build.fresh.assemble import component_props_from_jsx
+from scripts.build.fresh.learner_record_ids import _TAG as _JSX_TAG
+from scripts.build.fresh.learner_record_ids import component_props_from_jsx
 from scripts.build.fresh.path_guard import SLUG_RE
 from scripts.curriculum.evidence.lock import atomic_write
 from scripts.curriculum.validate.loader import read_plan_text
@@ -44,6 +45,7 @@ TREE = "curriculum/l2-uk-en"
 TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}\Z")
 _ACTIVITY_SPAN = re.compile(r'<span id="([^"]+)"></span>')
 _ACTIVITY_HEADING = re.compile(r"(?m)^###[ \t]+([^\n]+?)\s*$")
+_COMPONENT_START = re.compile(r"(?m)^<[A-Z][\w.]*(?=[\s/>])")
 _NO_SCOPE = "finding has no quoted disputed span"
 _ABSENT_UNIT = "scope names a unit absent from the document"
 _AMBIGUOUS_UNIT = "scope names more than one unit in the document"
@@ -186,7 +188,7 @@ def _quoted_spans(document: str, finding: dict[str, Any]) -> list[dict[str, Any]
     return spans
 
 
-def _is_lesson_scope(scope: Any) -> bool:
+def _is_lesson_scope(scope: Any) -> TypeGuard[dict[str, Any]]:
     """A lesson absence scope: a tab, optionally one activity inside that tab."""
     if not isinstance(scope, dict) or "tab" not in scope or set(scope) - {"tab", "activity"}:
         return False
@@ -197,7 +199,7 @@ def _is_lesson_scope(scope: Any) -> bool:
     return "activity" not in scope or (isinstance(activity, str) and bool(activity))
 
 
-def _is_plan_scope(scope: Any) -> bool:
+def _is_plan_scope(scope: Any) -> TypeGuard[dict[str, Any]]:
     """A plan absence scope: one lesson, optionally one step or one activity of it."""
     if not isinstance(scope, dict) or "lesson" not in scope or set(scope) - {"lesson", "step", "activity"}:
         return False
@@ -217,13 +219,50 @@ def _require_one(texts: list[str]) -> str:
     return texts[0]
 
 
+def _element_end(body: str, start: int) -> int | None:
+    """End of the JSX element whose opening tag is at ``start``, or None when it never closes."""
+    depth = 0
+    name = None
+    for tag in _JSX_TAG.finditer(body, start):
+        if tag["comment"]:
+            continue
+        if name is None:
+            if tag.start() != start or tag["closing"]:
+                return None
+            name = tag["tag"]
+        if tag["tag"] != name:
+            continue
+        if tag["closing"]:
+            depth -= 1
+        elif not tag[0][:-1].rstrip().endswith("/"):
+            depth += 1
+        if depth == 0:
+            return tag.end()
+    return None
+
+
+def _component_elements(body: str) -> list[tuple[int, int]]:
+    """``(start, end)`` of each component element that opens a line outside another one."""
+    elements: list[tuple[int, int]] = []
+    for opening in _COMPONENT_START.finditer(body):
+        if elements and opening.start() < elements[-1][1]:
+            continue
+        end = _element_end(body, opening.start())
+        if end is not None:
+            elements.append((opening.start(), end))
+    return elements
+
+
 def _activity_blocks(body: str) -> list[tuple[str | None, str | None, str]]:
     """Activity blocks in one tab: ``(span id, heading, exact slice)``.
 
     A block starts at an anchor ``<span id="..."></span>`` or, when that anchor does not
     own it, at a ``###`` heading. The anchor owns the heading that follows it with only
     whitespace between, which is how the page renderer writes an anchored activity.
-    The slice runs up to the next block and no further.
+    Such a slice runs up to the next block and no further. A fresh-build page renders an
+    activity as its component element alone, with no anchor or heading (its label is a
+    component prop), in the Lesson tab and in Activities alike. A component element that
+    no anchor or heading owns is therefore a block of its own: exactly that element.
     """
     spans = list(_ACTIVITY_SPAN.finditer(body))
     headings = list(_ACTIVITY_HEADING.finditer(body))
@@ -236,17 +275,30 @@ def _activity_blocks(body: str) -> list[tuple[str | None, str | None, str]]:
                 owned[span.start()] = heading
                 taken.add(heading.start())
                 break
-    starts: list[tuple[int, str | None, str | None]] = []
+    # (start, end of the anchor or heading line, span id, heading)
+    anchors: list[tuple[int, int, str | None, str | None]] = []
     for span in spans:
         heading = owned.get(span.start())
-        starts.append((span.start(), span.group(1), heading.group(1).strip() if heading else None))
-    starts.extend(
-        (heading.start(), None, heading.group(1).strip()) for heading in headings if heading.start() not in taken
+        anchor_end = heading.end() if heading else span.end()
+        anchors.append((span.start(), anchor_end, span.group(1), heading.group(1).strip() if heading else None))
+    anchors.extend(
+        (heading.start(), heading.end(), None, heading.group(1).strip())
+        for heading in headings
+        if heading.start() not in taken
     )
+    anchors.sort(key=lambda item: item[0])
+    # (start, fixed end or None to run to the next block, span id, heading)
+    starts: list[tuple[int, int | None, str | None, str | None]] = [
+        (start, None, span_id, heading) for start, _, span_id, heading in anchors
+    ]
+    for start, end in _component_elements(body):
+        owner = max((anchor for anchor in anchors if anchor[0] < start), key=lambda item: item[0], default=None)
+        if owner is None or body[owner[1] : start].strip():
+            starts.append((start, end, None, None))
     starts.sort(key=lambda item: item[0])
     blocks: list[tuple[str | None, str | None, str]] = []
-    for index, (start, span_id, heading) in enumerate(starts):
-        end = starts[index + 1][0] if index + 1 < len(starts) else len(body)
+    for index, (start, fixed_end, span_id, heading) in enumerate(starts):
+        end = fixed_end if fixed_end is not None else starts[index + 1][0] if index + 1 < len(starts) else len(body)
         blocks.append((span_id, heading, body[start:end]))
     return blocks
 
@@ -280,21 +332,22 @@ def _block_contains_units(block: str, units: list[str]) -> bool:
     return True
 
 
-def _activity_unit_texts(provenance: dict[str, Any], tab: str, activity: str) -> list[str]:
-    """Rendered text of each provenance unit of this activity, spans concatenated in order.
+def _activity_unit_texts(provenance: dict[str, Any], activity: str) -> tuple[str, list[str]]:
+    """The tab the page renders this activity in, and the text of each of its provenance units.
 
-    One activity id on more than one step is two units. That is the ambiguous-unit refusal,
-    raised before any block is chosen.
+    The activity id names the unit; the tab is where the page puts it. A finding recorded
+    before inline activities carried their Lesson tab (#13810) names Activities for an
+    activity the page renders in Lesson, so the tab comes from this page's provenance, not
+    from the finding. One activity id on more than one step or tab is two units. That is
+    the ambiguous-unit refusal, raised before any block is chosen.
     """
     spans = provenance.get("spans")
     if not isinstance(spans, list):
         raise SettleError("provenance file is not usable")
-    owned = [
-        span for span in spans if isinstance(span, dict) and span.get("tab") == tab and span.get("activity") == activity
-    ]
+    owned = [span for span in spans if isinstance(span, dict) and span.get("activity") == activity]
     if not owned:
         raise SettleError(_ABSENT_UNIT)
-    if len({span.get("step") for span in owned}) > 1:
+    if len({(span.get("tab"), span.get("step")) for span in owned}) > 1:
         raise SettleError(_AMBIGUOUS_UNIT)
     groups: dict[tuple[Any, Any], list[dict[str, Any]]] = {}
     for span in owned:
@@ -307,32 +360,33 @@ def _activity_unit_texts(provenance: dict[str, Any], tab: str, activity: str) ->
             texts.append(piece)
     if not texts:
         raise SettleError(_ABSENT_UNIT)
-    return texts
+    return str(owned[0].get("tab")), texts
 
 
-def _lesson_unit(document: str, scope: dict[str, Any], provenance: dict[str, Any] | None) -> str:
-    """One tab, or the one activity block inside it.
+def _lesson_unit(document: str, scope: dict[str, Any], provenance: dict[str, Any] | None) -> tuple[str, dict[str, Any]]:
+    """One tab, or the one activity block inside it, with the locator of that unit on the page.
 
-    An activity is the block whose rendered text carries that activity's provenance units.
-    A ``<span id>`` equal to the activity id is the same block when the page has one; a
-    heading whose text happens to equal the id is not an activity. Duplicate span ids,
-    duplicate provenance steps, or two blocks that both carry the units are ambiguous.
+    An activity is the block whose rendered text carries that activity's provenance units,
+    in the tab the provenance places them. A ``<span id>`` equal to the activity id is the
+    same block when the page has one; a heading whose text happens to equal the id is not
+    an activity. Duplicate span ids, duplicate provenance steps or tabs, or two blocks that
+    both carry the units are ambiguous.
     """
-    body = _require_one(tab_bodies(document).get(scope["tab"], []))
     activity = scope.get("activity")
     if not isinstance(activity, str):
-        return body
+        return _require_one(tab_bodies(document).get(scope["tab"], [])), dict(scope)
+    tab, units = (scope["tab"], None) if provenance is None else _activity_unit_texts(provenance, activity)
+    body = _require_one(tab_bodies(document).get(tab, []))
     blocks = [text for span_id, _heading, text in _activity_blocks(body) if span_id == activity]
     if len(blocks) > 1:
         raise SettleError(_AMBIGUOUS_UNIT)
-    if provenance is None:
-        return _require_one(blocks)
-    units = _activity_unit_texts(provenance, scope["tab"], activity)
+    if units is None:
+        return _require_one(blocks), dict(scope)
     located = [text for _span_id, _heading, text in _activity_blocks(body) if _block_contains_units(text, units)]
     if len(located) > 1 or (len(located) == 1 and blocks and blocks[0] != located[0]):
         raise SettleError(_AMBIGUOUS_UNIT)
     if len(located) == 1:
-        return located[0]
+        return located[0], {"tab": tab, "activity": activity}
     raise SettleError(_ABSENT_UNIT)
 
 
@@ -384,12 +438,12 @@ def _context(document: str, finding: dict[str, Any], provenance: dict[str, Any] 
         return quoted
     scope = finding.get("scope")
     if _is_lesson_scope(scope):
-        text = _lesson_unit(document, scope, provenance)
+        text, locator = _lesson_unit(document, scope, provenance)
     elif _is_plan_scope(scope):
-        text = _plan_unit_text(document, scope)
+        text, locator = _plan_unit_text(document, scope), dict(scope)
     else:
         raise SettleError(_NO_SCOPE)
-    return [{"absence": True, "locator": dict(scope), "context": text}]
+    return [{"absence": True, "locator": locator, "context": text}]
 
 
 @functools.cache
@@ -410,36 +464,52 @@ def _parse_provenance(data: bytes) -> dict[str, Any]:
     return document
 
 
-def _lesson_manifest_bytes(root: Path, level: str, slug: str, lesson_n: int, digest: str) -> bytes | None:
-    """The original lesson manifest, found by the hash the settle item recorded, or None when it is not on disk."""
+def _lesson_manifest_for_document(
+    root: Path, level: str, slug: str, lesson_n: int, digest: str, document: dict[str, str]
+) -> dict[str, Any] | None:
+    """The lesson manifest that pins this exact page: the reviewed one, else the current one.
+
+    The reviewed manifest is found by the hash the settle item recorded. After a rebuild it
+    pins an earlier page, whose provenance describes units of that page, not of the page being
+    settled; then the current manifest is the one that pins the page. None when neither does.
+    """
     if not isinstance(digest, str) or not SLUG_RE.fullmatch(level) or not SLUG_RE.fullmatch(slug):
         return None
     state = root / TREE / "evidence" / level / "_state" / slug
     candidates = (
-        state / "manifests" / f"lesson-{lesson_n}" / f"{digest}.yaml",
-        state / f"lesson-{lesson_n}.manifest.yaml",
+        (state / "manifests" / f"lesson-{lesson_n}" / f"{digest}.yaml", digest),
+        (state / f"lesson-{lesson_n}.manifest.yaml", None),
     )
-    for path in candidates:
+    for path, expected in candidates:
         try:
             data = path.read_bytes()
         except OSError:
             continue
-        if _sha(data) == digest:
-            return data
+        if expected is not None and _sha(data) != expected:
+            continue
+        try:
+            manifest = yaml.safe_load(data)
+        except yaml.YAMLError as exc:
+            raise SettleError("lesson manifest is not usable") from exc
+        if not isinstance(manifest, dict):
+            raise SettleError("lesson manifest is not usable")
+        inputs = manifest.get("inputs")
+        lesson = inputs.get("lesson") if isinstance(inputs, dict) else None
+        if isinstance(lesson, dict) and {"path": lesson.get("path"), "sha256": lesson.get("sha256")} == document:
+            return manifest
     return None
 
 
-def _provenance_document(root: Path, level: str, slug: str, lesson_n: int, manifest_sha: str) -> dict[str, Any]:
-    """Read this lesson's provenance only through its original manifest's exact pin."""
-    raw = _lesson_manifest_bytes(root, level, slug, lesson_n, manifest_sha)
-    if raw is None:
-        raise SettleError("lesson_manifest_unavailable_for_activity_provenance")
-    try:
-        manifest = yaml.safe_load(raw)
-    except yaml.YAMLError as exc:
-        raise SettleError("lesson manifest is not usable") from exc
-    if not isinstance(manifest, dict):
-        raise SettleError("lesson manifest is not usable")
+def _provenance_document(
+    root: Path, level: str, slug: str, lesson_n: int, manifest_sha: str, document: dict[str, str]
+) -> dict[str, Any]:
+    """Read the provenance of the settled page only through the exact pin of the manifest that pins that page."""
+    manifest = _lesson_manifest_for_document(root, level, slug, lesson_n, manifest_sha, document)
+    if manifest is None:
+        raise SettleError(
+            "lesson_manifest_unavailable_for_activity_provenance: neither the reviewed nor the current "
+            "lesson manifest pins this document"
+        )
     inputs = manifest.get("inputs")
     pin = inputs.get("provenance") if isinstance(inputs, dict) else None
     if not isinstance(pin, dict):
@@ -530,9 +600,10 @@ def prepare(
         finding = _original_finding(conn, item)
         scope = finding.get("scope")
         provenance = None
+        document_pin = {"path": actual, "sha256": _sha(document_bytes)}
         if item["lesson_n"] is not None and _is_lesson_scope(scope) and isinstance(scope.get("activity"), str):
             provenance = _provenance_document(
-                root, item["level"], item["slug"], item["lesson_n"], item["manifest_sha256"]
+                root, item["level"], item["slug"], item["lesson_n"], item["manifest_sha256"], document_pin
             )
         spans = _context(document_bytes.decode("utf-8"), finding, provenance)
         source_review, source_attempt, _ = item["finding_ref"].split("/", 2)
@@ -552,7 +623,7 @@ def prepare(
             "finding_text": yaml.safe_dump(finding, allow_unicode=True, sort_keys=False),
             "disputed_spans_text": yaml.safe_dump(spans, allow_unicode=True, sort_keys=False),
             "reviewer_searches_text": yaml.safe_dump(searches, allow_unicode=True, sort_keys=False),
-            "inputs": {"document": {"path": actual, "sha256": _sha(document_bytes)}},
+            "inputs": {"document": document_pin},
         }
     refusals = pin_refusals(manifest, root)
     if refusals:

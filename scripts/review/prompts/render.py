@@ -508,7 +508,33 @@ def _build_context(
         context.update(_plan_context(reader, manifest))
     elif kind == "lexical":
         context.update(_lexical_context(reader, manifest))
+    elif kind == "settle":
+        context.update(_settle_context(manifest))
     return context
+
+
+#: Settle manifest fields that carry pinned data (the finding, the page excerpt, the prior searches) inline.
+SETTLE_DATA_KEYS = ("finding_text", "disputed_spans_text", "reviewer_searches_text")
+
+
+def _settle_context(manifest: dict[str, Any]) -> dict[str, Any]:
+    """Serve a settle manifest's inline data as data context, never as manifest metadata.
+
+    The manifest copies the finding, the disputed page text and the prior searches into itself.
+    They reach the template only as their own context entries, which the template-only render
+    replaces by the sentinel like every other pinned datum. The ``manifest`` the template sees
+    omits them, so page text such as JSX braces is never linted as template syntax.
+    """
+    data = {key: manifest.get(key) for key in SETTLE_DATA_KEYS}
+    missing = [key for key, value in data.items() if not isinstance(value, str)]
+    if missing:
+        raise RenderError(f"settle manifest names no {', '.join(missing)} text")
+    return {
+        "manifest": {key: value for key, value in manifest.items() if key not in SETTLE_DATA_KEYS},
+        **data,
+        # The one structural fact the template branches on, so the template-only render takes the same branch.
+        "absence": str(data["disputed_spans_text"]).startswith("- absence: true\n"),
+    }
 
 
 def _lexical_context(reader: ManifestReader, manifest: dict[str, Any]) -> dict[str, Any]:
