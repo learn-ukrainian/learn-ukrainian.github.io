@@ -290,13 +290,23 @@ def plant_seed(
         _copy_input(source, root, receipt)
         _copy_input(source, root, Path(f"{receipt}.lock"))
     if baseline["manifest_schema"] == 2:
-        # The baseline's slice is current (checked above), so whole-file drift outside it is no change to this
-        # lesson's inputs; the disposable draft echoes the whole files the seeded build reads (#13803).
+        # Whole-file drift outside the baseline's slice is no change to this lesson's inputs, so the disposable
+        # draft echoes the whole files the seeded build reads (#13803); the copied files are re-projected below.
         for key, name in (("plan_sha256", "plan"), ("pack_lock", "pack"), ("words_lock", "words")):
             if key in draft["inputs"]:
                 draft["inputs"][key] = pins[name]["sha256"]
     scoring.write_private(seeded_draft, lock.yaml_bytes(draft), exclusive=True)
     lesson_lock.write_lesson_lock(level, slug, repo_root=root)
+    if baseline["manifest_schema"] == 2:
+        # The copies were hashed after the freshness check, so a source edit in between must not reach the build:
+        # the slice the seeded build reads has to be the baseline's slice exactly.
+        try:
+            copied = manifest.project_lesson_slice(root, level, slug, n, state_dir / "lessons.lock.yaml")
+        except ValueError:
+            copied = None
+        if copied is None or hashlib.sha256(lock.yaml_bytes(copied)).hexdigest() != pins["slice"]["sha256"]:
+            seeded_draft.unlink()
+            raise PlantError("the source lesson's inputs changed while planting; plant again from a fresh checkout")
     plan, _, pack, words, _ = _load_lesson_data(level, slug, n, repo_root=root)
     report = runner.run_lesson(
         level,
