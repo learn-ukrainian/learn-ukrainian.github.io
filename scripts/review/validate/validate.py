@@ -35,7 +35,6 @@ if __package__ in (None, ""):  # run as a file: put the repository root on sys.p
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
     __package__ = "scripts.review.validate"
 
-from scripts.build.fresh.learner_record_ids import page_fields
 from scripts.curriculum.resolver.codes import TABS
 from scripts.review.receipts.ledger import LedgerError, LedgerHashStaleLastLine, records, review_tools
 
@@ -306,6 +305,9 @@ def _rendered_audio_credits(root: Path, manifest: dict[str, Any]) -> dict[str, l
         page = read_lesson_pin(root, pin).decode("utf-8")
     except (OSError, ValueError):
         return {}
+    # Commands that only load the review schema do not need the MDX reader.
+    from scripts.build.fresh.learner_record_ids import page_fields
+
     tabs = tab_bodies(page)
     credits: dict[str, list[str]] = {}
     for tab in ("urok", "slovnyk", "resursy"):
