@@ -235,50 +235,65 @@ units:
   item: null
   role: instruction
   step: s1
-  tab: vpravy
+  tab: urok
   text: Replay the three letter clips in order. After each clip, echo the consonant and trace the capital and small shapes
     in the matching row.
+- activity: a1
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: Can you say each consonant as you trace its smaller shape?
 - activity: a1
   block: opt_0
   item: null
   role: phonetics
   step: s1
-  tab: vpravy
+  tab: urok
   text: Д д
 - activity: a1
   block: opt_1
   item: null
   role: phonetics
   step: s1
-  tab: vpravy
+  tab: urok
   text: Б б
 - activity: a1
   block: opt_2
   item: null
   role: phonetics
   step: s1
-  tab: vpravy
+  tab: urok
   text: З з
 - activity: a0
   block: instruction
   item: null
   role: instruction
   step: s2
-  tab: vpravy
+  tab: urok
   text: Read the two labels with their models in view. Cover each label and say it aloud. Uncover it and read it again.
+- activity: a0
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: Can you replay one of the two word clips, write the label while it is covered, then uncover it to check the order
+    of the letters?
 - activity: a0
   block: opt_0
   item: null
   role: item_prompt
   step: s2
-  tab: vpravy
+  tab: urok
   text: зима
 - activity: a0
   block: opt_1
   item: null
   role: item_prompt
   step: s2
-  tab: vpravy
+  tab: urok
   text: брат
 - activity: a2
   block: instruction
@@ -1271,6 +1286,13 @@ units:
   text: For each of the first three rows, play the clip and write the capital and small forms in your notebook. In the last
     two rows, write the two worked labels from memory in the order you read them. Use Check after each attempt.
 - activity: a4
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Read back what you wrote, then compare each letter with the model.
+- activity: a4
   block: opt_0
   item: null
   role: phonetics
@@ -1314,6 +1336,13 @@ units:
   text: Play each clip. In the first three rows, echo just the consonant. In the last two, say the whole word. Replay the
     clip after you speak and listen for any sound you would change. A voice recorder on your device can help you hear your
     own attempt.
+- activity: a5
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Use Check after you speak to see the printed model.
 - activity: a5
   block: opt_0
   item: null

@@ -161,84 +161,12 @@ lessons:
     - noun:inanim:f:v_naz
     length: 4
     locator:
-      activity: a4
-      block: opt_3
-      item: null
-      span: 0
-      step: null
-      tab: vpravy
-    offset: 0
-    pos: noun
-    question_ref: null
-    record: W-084
-    role: drilled
-    span_ref: null
-    span_source: writer_prose
-  - chosen_by: resolver
-    forms:
-    - noun:inanim:f:v_naz
-    length: 4
-    locator:
-      activity: a4
-      block: opt_4
-      item: null
-      span: 0
-      step: null
-      tab: vpravy
-    offset: 0
-    pos: noun
-    question_ref: null
-    record: W-151
-    role: drilled
-    span_ref: null
-    span_source: writer_prose
-  - chosen_by: resolver
-    forms:
-    - noun:inanim:f:v_naz
-    length: 4
-    locator:
-      activity: a5
-      block: opt_3
-      item: null
-      span: 0
-      step: null
-      tab: vpravy
-    offset: 0
-    pos: noun
-    question_ref: null
-    record: W-084
-    role: drilled
-    span_ref: null
-    span_source: writer_prose
-  - chosen_by: resolver
-    forms:
-    - noun:inanim:f:v_naz
-    length: 4
-    locator:
-      activity: a5
-      block: opt_4
-      item: null
-      span: 0
-      step: null
-      tab: vpravy
-    offset: 0
-    pos: noun
-    question_ref: null
-    record: W-151
-    role: drilled
-    span_ref: null
-    span_source: writer_prose
-  - chosen_by: resolver
-    forms:
-    - noun:inanim:f:v_naz
-    length: 4
-    locator:
       activity: a0
       block: opt_0
       item: null
       span: 0
       step: s2
-      tab: vpravy
+      tab: urok
     offset: 0
     pos: noun
     question_ref: null
@@ -256,7 +184,7 @@ lessons:
       item: null
       span: 0
       step: s2
-      tab: vpravy
+      tab: urok
     offset: 0
     pos: noun
     question_ref: null
@@ -274,7 +202,7 @@ lessons:
       item: null
       span: 0
       step: s2
-      tab: vpravy
+      tab: urok
     offset: 0
     pos: noun
     question_ref: null
@@ -292,7 +220,7 @@ lessons:
       item: null
       span: 0
       step: s2
-      tab: vpravy
+      tab: urok
     offset: 0
     pos: noun
     question_ref: null
@@ -300,12 +228,84 @@ lessons:
     role: recycled
     span_ref: null
     span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:inanim:f:v_naz
+    length: 4
+    locator:
+      activity: a4
+      block: opt_3
+      item: null
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-084
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:inanim:f:v_naz
+    length: 4
+    locator:
+      activity: a4
+      block: opt_4
+      item: null
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-151
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:inanim:f:v_naz
+    length: 4
+    locator:
+      activity: a5
+      block: opt_3
+      item: null
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-084
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:inanim:f:v_naz
+    length: 4
+    locator:
+      activity: a5
+      block: opt_4
+      item: null
+      span: 0
+      step: null
+      tab: vpravy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-151
+    role: drilled
+    span_ref: null
+    span_source: writer_prose
 level: a1
 slug: reading-ukrainian
 sources:
 - lesson: 1
   mdx_sha256: b65a9f396a51835ecf485ca0674159d4e9217db13004d78678980cbb633004d6
-  observed_sha256: 63b67fd7559e328dc513853f3391cc1c90593a8e8e154fc5afc8f917095a2a69
-  provenance_sha256: ec82cdc7e96aaecb905b91b7a770a8c0367a7a0d8ee6ccbe1d3e6cf4f856f092
-  resolutions_sha256: 5be5e492ec4bdc5a174964bbc2ac2314eb9c2b5c61e7dee16b28ca521e0f464a
+  observed_sha256: 866c86961f7525ce95a315c1b6429d0fb8065529370424b56a68c0b4b24d3434
+  provenance_sha256: 0854444cc04b4832b66063bce7132d79ecf41c54a17cadb8f8b7f7ff85b4e633
+  resolutions_sha256: a876709473b32f8c3c49a1412740e5d1e74e0f511c8aadf7cc232a5a2202acca
 up_to: 2

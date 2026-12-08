@@ -3,7 +3,7 @@ module: sounds-letters-and-hello
 level: a1
 sequence: 1
 slug: sounds-letters-and-hello
-version: '42.0'
+version: '43.0'
 title: Ukrainian sounds and first greetings
 subtitle: Everyday greetings, three sets of letters, and short labels
 focus: A first spoken exchange, the first nine letters, a name exchange, and short labels.
@@ -1350,9 +1350,11 @@ lessons:
     - host:
         kind: video
         ref: V-145
+      guided: true
     - host:
         kind: video
         ref: V-144
+      guided: true
   - id: a3
     type: quiz
     placement: workbook
@@ -1409,18 +1411,23 @@ lessons:
     - host:
         kind: video
         ref: V-119
+      guided: true
     - host:
         kind: video
         ref: V-145
+      guided: true
     - host:
         kind: video
         ref: V-144
+      guided: true
     - host:
         kind: video
         ref: V-145
+      guided: true
     - host:
         kind: video
         ref: V-144
+      guided: true
   - id: a5
     type: quiz
     placement: workbook

@@ -189,18 +189,19 @@
   "inputs": {
     "curriculum/l2-uk-en/evidence/a1/_words.yaml": "f85adf393a23aaae58e4ed9ca9924b127d9ac00ed11e225baf33c1167d8f3b51",
     "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "73bcb7cd9d12336bc21fc939ddaccdc641a7105692dd99941cc1dc7a62460d5c",
-    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml": "23ea20bde5938d0c775e93428a243520740e5773f7f5e3cf619d8321e6dff9f2",
-    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml.lock": "450b40dbcd67cda9f1c57ef8723cde022e8aeacf81e798e42134864daa8e7019",
+    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml": "12a49cd509bfa4a4a145393216468f69bf64cdb530585f0be781df4f0bc133d0",
+    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml.lock": "e593bff2cd9e01c9e50af827df5681132fc3b739b6a2e906cd090666890183bd",
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "fc20798aa63a73b185afdf00e16e53a4b0c48bdb62763cb1ecbb1bd0f835d9f9",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/sounds-letters-and-hello.yaml": "f5ed2bc062b92724be74c659a53db31e93f0432d2da510f09fce0b3db404b994",
-    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "f3aa10172821b047bf5684aef679b90583f817b5bdddc1e4a3cba762bc7a7edf",
+    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "601e260361a9ca52a62d53e2d93d1c4ff0dee5c50e1e58ceccfb79a3ba0e6694",
     "docs/epics/fresh-build-a1-arc.md": "b274dc0bd791a1053e600381a82e52b4e7bc2d1e5539608531fa73ee80cc3506",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "76b37333253ba1519ff19a6384b1ae4c065292bf64066b463cbe0ace45d06222",
     "schemas/arc.schema.json": "af1c1ee66c1e58fda00c975663fe409ad1e2b6033b699c916f36b23fdd5d75b2",
     "schemas/fresh-activity-constraints-v1.json": "b2442b572d7c3ab24f674f4eed49675d9c2d7e6bb1fab3959671760c9e1d7572",
-    "schemas/module-plan-v2.schema.json": "f669c531e5be8cd07291cc641bc3d162ece862338bd062c80411bb61834fe2e3",
+    "schemas/lesson-draft-a1-v1.schema.json": "5d4e49ec8a9dd59350947c762c1d5f7f54e8288eec9581edf391275208684890",
+    "schemas/module-plan-v2.schema.json": "f156d4adf7f6335987147873ffce9bfcd3a3ba63cf2d24e12fa20f1fdb680e4d",
     "scripts/curriculum/validate/config.py": "18fb421107953159b11c01ebb4620ed3213e0a37491f85f1dce38b207cebd6b0",
     "scripts/curriculum/validate/data/a1-closed-class.yaml": "c64d951304b79000dda4222a9db9b5f358c748c4fe9ef82378a541e85c599582",
     "scripts/curriculum/validate/placement_table.yaml": "4dfd90f1b97ebe8bd08940c1402a2ddea1695cf99bc74218596ceb9f21672908"
@@ -224,6 +225,12 @@
       "code": "title_quantities_not_parsed",
       "lesson": null,
       "message": "no ASCII digits in the title or subtitle; digit quantities are not parsed — the plan review checks stated quantities against the scope sidecar (§2a)",
+      "step": null
+    },
+    {
+      "code": "pending_promotion",
+      "lesson": null,
+      "message": "evidence_ref.sha256 is 23ea20bde5938d0c775e93428a243520740e5773f7f5e3cf619d8321e6dff9f2 and the provisional pack's sha256 is 12a49cd509bfa4a4a145393216468f69bf64cdb530585f0be781df4f0bc133d0; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
       "step": null
     },
     {
@@ -694,25 +701,25 @@
       "code": "a1_choice_checked",
       "lesson": 6,
       "message": "a2 (quiz) item 1: listening/glosses can be built from the planned records",
-      "step": "p1"
+      "step": "s1"
     },
     {
       "code": "a1_choice_checked",
       "lesson": 6,
       "message": "a2 (quiz) item 2: listening/glosses can be built from the planned records",
-      "step": "p1"
+      "step": "s1"
     },
     {
       "code": "a1_choice_checked",
       "lesson": 6,
       "message": "a2 (quiz) item 3: listening/glosses can be built from the planned records",
-      "step": "p1"
+      "step": "s1"
     },
     {
       "code": "a1_choice_checked",
       "lesson": 6,
       "message": "a2 (quiz) item 4: listening/glosses can be built from the planned records",
-      "step": "p1"
+      "step": "s1"
     },
     {
       "code": "step_letter_not_practised",

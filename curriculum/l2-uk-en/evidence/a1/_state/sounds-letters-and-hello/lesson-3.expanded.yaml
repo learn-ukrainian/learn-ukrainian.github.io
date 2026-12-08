@@ -464,213 +464,262 @@ units:
   item: null
   role: instruction
   step: s1
-  tab: vpravy
+  tab: urok
   text: Replay the three letter clips. After each one, find the letter for the first sound of the example word. Copy its uppercase
     and lowercase shapes and say that sound once more.
+- activity: a1
+  block: letter_0_upper
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Т
+- activity: a1
+  block: letter_0_lower
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: т
+- activity: a1
+  block: letter_1_upper
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: К
+- activity: a1
+  block: letter_1_lower
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: к
+- activity: a1
+  block: letter_2_upper
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: Л
+- activity: a1
+  block: letter_2_lower
+  item: null
+  role: phonetics
+  step: s1
+  tab: urok
+  text: л
 - activity: a2
   block: instruction
   item: null
   role: instruction
   step: s1
-  tab: vpravy
+  tab: urok
   text: Play each clip. Listen past the letter name and choose the letter for the first sound of the example word.
 - activity: a2
   block: prompt
   item: 0
   role: item_prompt
   step: s1
-  tab: vpravy
+  tab: urok
   text: Which letter matches the first sound of the example word?
 - activity: a2
   block: opt_0
   item: 0
   role: item_option
   step: s1
-  tab: vpravy
+  tab: urok
   text: Т
 - activity: a2
   block: opt_1
   item: 0
   role: item_option
   step: s1
-  tab: vpravy
+  tab: urok
   text: К
 - activity: a2
   block: opt_2
   item: 0
   role: item_option
   step: s1
-  tab: vpravy
+  tab: urok
   text: Л
 - activity: a2
   block: explanation
   item: 0
   role: instruction
   step: s1
-  tab: vpravy
+  tab: urok
   text: Echo the start of the word and feel how your tongue can stay up as the sound continues.
 - activity: a2
   block: option_why_0
   item: 0
   role: instruction
   step: s1
-  tab: vpravy
+  tab: urok
   text: The quick release near your teeth for this letter is missing at the start of this word.
 - activity: a2
   block: option_why_1
   item: 0
   role: instruction
   step: s1
-  tab: vpravy
+  tab: urok
   text: The brief release at the back of your mouth for this letter is missing at the start of this word.
 - activity: a2
   block: option_why_2
   item: 0
   role: instruction
   step: s1
-  tab: vpravy
+  tab: urok
   text: This letter matches the opening sound you can hold with the tip of your tongue up.
 - activity: a2
   block: prompt
   item: 1
   role: item_prompt
   step: s1
-  tab: vpravy
+  tab: urok
   text: Which letter matches the first sound of the example word?
 - activity: a2
   block: opt_0
   item: 1
   role: item_option
   step: s1
-  tab: vpravy
+  tab: urok
   text: К
 - activity: a2
   block: opt_1
   item: 1
   role: item_option
   step: s1
-  tab: vpravy
+  tab: urok
   text: Т
 - activity: a2
   block: opt_2
   item: 1
   role: item_option
   step: s1
-  tab: vpravy
+  tab: urok
   text: Л
 - activity: a2
   block: explanation
   item: 1
   role: instruction
   step: s1
-  tab: vpravy
+  tab: urok
   text: Echo the start of the word and feel the quick release just behind your upper teeth.
 - activity: a2
   block: option_why_0
   item: 1
   role: instruction
   step: s1
-  tab: vpravy
+  tab: urok
   text: The release for this letter is farther back in the mouth than the one at the start of the word.
 - activity: a2
   block: option_why_1
   item: 1
   role: instruction
   step: s1
-  tab: vpravy
+  tab: urok
   text: This letter matches the short release near your teeth at the start of the word.
 - activity: a2
   block: option_why_2
   item: 1
   role: instruction
   step: s1
-  tab: vpravy
+  tab: urok
   text: This letter goes with a held sound, and what opens the word is a quick release.
 - activity: a2
   block: prompt
   item: 2
   role: item_prompt
   step: s1
-  tab: vpravy
+  tab: urok
   text: Which letter matches the first sound of the example word?
 - activity: a2
   block: opt_0
   item: 2
   role: item_option
   step: s1
-  tab: vpravy
+  tab: urok
   text: К
 - activity: a2
   block: opt_1
   item: 2
   role: item_option
   step: s1
-  tab: vpravy
+  tab: urok
   text: Л
 - activity: a2
   block: opt_2
   item: 2
   role: item_option
   step: s1
-  tab: vpravy
+  tab: urok
   text: Т
 - activity: a2
   block: explanation
   item: 2
   role: instruction
   step: s1
-  tab: vpravy
+  tab: urok
   text: Echo the opening sound and feel the brief release at the back of your mouth.
 - activity: a2
   block: option_why_0
   item: 2
   role: instruction
   step: s1
-  tab: vpravy
+  tab: urok
   text: This letter matches the quick release at the back of the mouth at the start of the word.
 - activity: a2
   block: option_why_1
   item: 2
   role: instruction
   step: s1
-  tab: vpravy
+  tab: urok
   text: The held sound with the tongue up for this letter is missing at the start of the word.
 - activity: a2
   block: option_why_2
   item: 2
   role: instruction
   step: s1
-  tab: vpravy
+  tab: urok
   text: The release for this letter is closer to the teeth than the one at the start of the word.
 - activity: a3
   block: instruction
   item: null
   role: instruction
   step: s2
-  tab: vpravy
+  tab: urok
   text: Play the three label recordings in order. Point to each vowel as you read its beat and tap a little more firmly on
     the marked one. Copy each label, then read it back with the recording. For the third label, echo one beat at a time before
     you read all three together.
+- activity: a3
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: Where does your firmer tap land in the third label compared with the first two?
 - activity: a3
   block: opt_0
   item: null
   role: item_prompt
   step: s2
-  tab: vpravy
+  tab: urok
   text: мама
 - activity: a3
   block: opt_1
   item: null
   role: item_prompt
   step: s2
-  tab: vpravy
+  tab: urok
   text: тато
 - activity: a3
   block: opt_2
   item: null
   role: item_prompt
   step: s2
-  tab: vpravy
+  tab: urok
   text: молоко
 - activity: a4
   block: instruction
@@ -941,6 +990,13 @@ units:
   text: Play the clip in each row. For 1 to 3, listen for the start of the word after the letter name and write the letter
     in uppercase and lowercase. For 4 and 5, listen and write the full label. Write the ordinary letters. Use Check to compare
     your writing with the model, then read back what you wrote. Use the mark in the model as a guide to the stronger beat.
+- activity: a5
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: After checking, can you read each label with the same stronger beat as its recording?
 - activity: a5
   block: opt_0
   item: null
@@ -1273,6 +1329,13 @@ units:
   text: Play recordings 1 and 2 and echo each beat as you hear it. Play 3 and 4 and say each word smoothly in one breath.
     For 5, recall both words and say them one after the other. Record yourself if you want to hear them back. Use the players
     in this set to compare your sounds and where each word has its stronger beat.
+- activity: a7
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: When you say the two words in a row, where does the stronger beat fall in each?
 - activity: a7
   block: opt_0
   item: null

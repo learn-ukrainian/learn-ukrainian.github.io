@@ -8,8 +8,8 @@ records:
   - count_by_tab:
       resursy: 1
       slovnyk: 0
-      urok: 1
-      vpravy: 2
+      urok: 2
+      vpravy: 1
     tags: noun:anim:f:v_naz
   id: W-081
   role: recycled
@@ -23,8 +23,8 @@ records:
   - count_by_tab:
       resursy: 1
       slovnyk: 1
-      urok: 1
-      vpravy: 5
+      urok: 2
+      vpravy: 4
     tags: noun:anim:m:v_naz
   id: W-101
   role: drilled
@@ -38,20 +38,20 @@ records:
   - count_by_tab:
       resursy: 1
       slovnyk: 1
-      urok: 1
-      vpravy: 4
+      urok: 2
+      vpravy: 3
     tags: noun:inanim:n:v_kly
   - count_by_tab:
       resursy: 1
       slovnyk: 1
-      urok: 1
-      vpravy: 4
+      urok: 2
+      vpravy: 3
     tags: noun:inanim:n:v_naz
   - count_by_tab:
       resursy: 1
       slovnyk: 1
-      urok: 1
-      vpravy: 4
+      urok: 2
+      vpravy: 3
     tags: noun:inanim:n:v_zna
   id: W-323
   role: drilled

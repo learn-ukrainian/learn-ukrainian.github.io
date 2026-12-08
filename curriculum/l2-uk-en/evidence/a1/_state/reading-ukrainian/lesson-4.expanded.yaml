@@ -298,51 +298,65 @@ units:
   item: null
   role: instruction
   step: s1
-  tab: vpravy
+  tab: urok
   text: Replay each letter clip. Echo the opening sound right after the example word. Trace the matching capital and small
     form.
+- activity: a1
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: Which pair has the little upturn at the top?
 - activity: a1
   block: opt_0
   item: null
   role: phonetics
   step: s1
-  tab: vpravy
+  tab: urok
   text: Г г
 - activity: a1
   block: opt_1
   item: null
   role: phonetics
   step: s1
-  tab: vpravy
+  tab: urok
   text: Ґ ґ
 - activity: a1
   block: opt_2
   item: null
   role: phonetics
   step: s1
-  tab: vpravy
+  tab: urok
   text: Х х
 - activity: a0
   block: instruction
   item: null
   role: instruction
   step: s2
-  tab: vpravy
+  tab: urok
   text: Read each label slowly. Cover it and say the whole word, then uncover it and read it again. Replay the matching food
     clip and picture the letters in order before you try writing them.
+- activity: a0
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: Can you read each label in one smooth attempt?
 - activity: a0
   block: opt_0
   item: null
   role: item_prompt
   step: s2
-  tab: vpravy
+  tab: urok
   text: гарбуз
 - activity: a0
   block: opt_1
   item: null
   role: item_prompt
   step: s2
-  tab: vpravy
+  tab: urok
   text: хліб
 - activity: a2
   block: instruction
@@ -1221,6 +1235,13 @@ units:
   text: For rows 1–3, play each clip and write the capital and small letter in your notebook. For rows 4–5, write the two
     food labels from memory in the order you practised them. Select Check after each attempt and read back what you wrote.
 - activity: a4
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: Which stroke or letter would you change after checking?
+- activity: a4
   block: opt_0
   item: null
   role: phonetics
@@ -1264,6 +1285,13 @@ units:
   text: Play each clip. In rows 1–3, echo the opening sound of the example word. In rows 4–5, say the whole word. Replay each
     clip to compare it with your attempt before you select Check. If you like, record your attempt with your device's voice
     recorder and play it back.
+- activity: a5
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: How closely did your opening sound match the recording?
 - activity: a5
   block: opt_0
   item: null

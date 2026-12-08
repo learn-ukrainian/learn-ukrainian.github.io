@@ -791,9 +791,105 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: Point to the capital and small shapes of each vowel as you say its sound. Play the consonant clip, close your lips
     and release them. Find its two shapes and copy both.
+- activity: a1
+  block: letter_0_upper
+  end: 1
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: И
+- activity: a1
+  block: letter_0_lower
+  end: 1
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: и
+- activity: a1
+  block: letter_1_upper
+  end: 1
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: І
+- activity: a1
+  block: letter_1_lower
+  end: 1
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: і
+- activity: a1
+  block: letter_2_upper
+  end: 1
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: П
+- activity: a1
+  block: letter_2_lower
+  end: 1
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: п
 - activity: a2
   block: instruction
   end: 94
@@ -808,7 +904,7 @@ spans:
   span: 0
   start: 0
   step: s2
-  tab: vpravy
+  tab: urok
   text: Play each clip. Listen to the middle of the word and choose the letter for the vowel you hear.
 - activity: a2
   block: prompt
@@ -824,7 +920,7 @@ spans:
   span: 0
   start: 0
   step: s2
-  tab: vpravy
+  tab: urok
   text: 'Which letter fills the gap in '
 - activity: a2
   block: prompt
@@ -840,7 +936,7 @@ spans:
   span: 1
   start: 30
   step: s2
-  tab: vpravy
+  tab: urok
   text: к
 - activity: a2
   block: prompt
@@ -856,7 +952,7 @@ spans:
   span: 2
   start: 31
   step: s2
-  tab: vpravy
+  tab: urok
   text: _
 - activity: a2
   block: prompt
@@ -872,7 +968,7 @@ spans:
   span: 3
   start: 32
   step: s2
-  tab: vpravy
+  tab: urok
   text: т
 - activity: a2
   block: prompt
@@ -888,7 +984,7 @@ spans:
   span: 4
   start: 33
   step: s2
-  tab: vpravy
+  tab: urok
   text: '?'
 - activity: a2
   block: opt_0
@@ -904,7 +1000,7 @@ spans:
   span: 0
   start: 0
   step: s2
-  tab: vpravy
+  tab: urok
   text: И
 - activity: a2
   block: opt_1
@@ -920,7 +1016,7 @@ spans:
   span: 0
   start: 0
   step: s2
-  tab: vpravy
+  tab: urok
   text: І
 - activity: a2
   block: explanation
@@ -936,7 +1032,7 @@ spans:
   span: 0
   start: 0
   step: s2
-  tab: vpravy
+  tab: urok
   text: 'The label you heard is '
 - activity: a2
   block: explanation
@@ -952,7 +1048,7 @@ spans:
   span: 1
   start: 23
   step: s2
-  tab: vpravy
+  tab: urok
   text: кит
 - activity: a2
   block: explanation
@@ -968,7 +1064,7 @@ spans:
   span: 2
   start: 26
   step: s2
-  tab: vpravy
+  tab: urok
   text: . Replay it and listen for the vowel in the middle.
 - activity: a2
   block: option_why_0
@@ -984,7 +1080,7 @@ spans:
   span: 0
   start: 0
   step: s2
-  tab: vpravy
+  tab: urok
   text: The slanted stroke is part of the letter for the vowel you hear.
 - activity: a2
   block: option_why_1
@@ -1000,7 +1096,7 @@ spans:
   span: 0
   start: 0
   step: s2
-  tab: vpravy
+  tab: urok
   text: The plain upright capital marks the vowel in the other label.
 - activity: a2
   block: prompt
@@ -1016,7 +1112,7 @@ spans:
   span: 0
   start: 0
   step: s2
-  tab: vpravy
+  tab: urok
   text: 'Which letter fills the gap in '
 - activity: a2
   block: prompt
@@ -1032,7 +1128,7 @@ spans:
   span: 1
   start: 30
   step: s2
-  tab: vpravy
+  tab: urok
   text: к
 - activity: a2
   block: prompt
@@ -1048,7 +1144,7 @@ spans:
   span: 2
   start: 31
   step: s2
-  tab: vpravy
+  tab: urok
   text: _
 - activity: a2
   block: prompt
@@ -1064,7 +1160,7 @@ spans:
   span: 3
   start: 32
   step: s2
-  tab: vpravy
+  tab: urok
   text: т
 - activity: a2
   block: prompt
@@ -1080,7 +1176,7 @@ spans:
   span: 4
   start: 33
   step: s2
-  tab: vpravy
+  tab: urok
   text: '?'
 - activity: a2
   block: opt_0
@@ -1096,7 +1192,7 @@ spans:
   span: 0
   start: 0
   step: s2
-  tab: vpravy
+  tab: urok
   text: И
 - activity: a2
   block: opt_1
@@ -1112,7 +1208,7 @@ spans:
   span: 0
   start: 0
   step: s2
-  tab: vpravy
+  tab: urok
   text: І
 - activity: a2
   block: explanation
@@ -1128,7 +1224,7 @@ spans:
   span: 0
   start: 0
   step: s2
-  tab: vpravy
+  tab: urok
   text: 'The label you heard is '
 - activity: a2
   block: explanation
@@ -1144,7 +1240,7 @@ spans:
   span: 1
   start: 23
   step: s2
-  tab: vpravy
+  tab: urok
   text: кіт
 - activity: a2
   block: explanation
@@ -1160,7 +1256,7 @@ spans:
   span: 2
   start: 26
   step: s2
-  tab: vpravy
+  tab: urok
   text: . Replay it and listen for the vowel in the middle.
 - activity: a2
   block: option_why_0
@@ -1176,7 +1272,7 @@ spans:
   span: 0
   start: 0
   step: s2
-  tab: vpravy
+  tab: urok
   text: The capital with the slanted stroke marks the vowel in the other label.
 - activity: a2
   block: option_why_1
@@ -1192,7 +1288,7 @@ spans:
   span: 0
   start: 0
   step: s2
-  tab: vpravy
+  tab: urok
   text: The plain upright capital marks the vowel you hear in this clip.
 - activity: a3
   block: instruction
@@ -1933,6 +2029,22 @@ spans:
   text: Play the clip inside each numbered Practice item. For items 1 to 3, write the capital and small shapes of the letter
     you hear. For items 4 and 5, write the whole word you hear. Open each Check after you write and compare the letters from
     left to right.
+- activity: a4
+  block: prompt
+  end: 72
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Do the shapes and the order of your letters match what you see in Check?
 - activity: a4
   block: opt_0
   end: 3
@@ -2784,6 +2896,22 @@ spans:
   text: Play the model inside each numbered Practice item. Echo the letter sounds in items 1 to 3. Say the whole word in items
     4 and 5, then replay each clip and compare its middle vowel with the one you said. You can record yourself on a phone
     or computer. Open each Check after you speak.
+- activity: a6
+  block: prompt
+  end: 99
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: When you replay the whole words, can you hear the same middle vowel in your response and the model?
 - activity: a6
   block: opt_0
   end: 1

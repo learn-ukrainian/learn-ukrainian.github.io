@@ -17,14 +17,14 @@ records:
   - count_by_tab:
       resursy: 1
       slovnyk: 1
-      urok: 2
-      vpravy: 3
+      urok: 3
+      vpravy: 2
     tags: noun:inanim:m:v_naz
   - count_by_tab:
       resursy: 1
       slovnyk: 1
-      urok: 2
-      vpravy: 3
+      urok: 3
+      vpravy: 2
     tags: noun:inanim:m:v_zna
   id: W-106
   role: drilled
@@ -32,14 +32,14 @@ records:
   - count_by_tab:
       resursy: 1
       slovnyk: 1
-      urok: 2
-      vpravy: 3
+      urok: 3
+      vpravy: 2
     tags: noun:inanim:m:v_naz
   - count_by_tab:
       resursy: 1
       slovnyk: 1
-      urok: 2
-      vpravy: 3
+      urok: 3
+      vpravy: 2
     tags: noun:inanim:m:v_zna
   id: W-110
   role: drilled

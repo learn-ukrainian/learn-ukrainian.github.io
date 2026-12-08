@@ -68,44 +68,58 @@ units:
   item: null
   role: instruction
   step: s1
-  tab: vpravy
+  tab: urok
   text: A classmate arrives at your desk early in the morning in row 1 and during the day in row 2. Play the model in each
     row, then echo it aloud.
+- activity: a1
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: Say each greeting again as if your classmate has just reached your desk.
 - activity: a1
   block: opt_0
   item: null
   role: item_prompt
   step: s1
-  tab: vpravy
+  tab: urok
   text: Morning arrival
 - activity: a1
   block: opt_1
   item: null
   role: item_prompt
   step: s1
-  tab: vpravy
+  tab: urok
   text: Daytime arrival
 - activity: a2
   block: instruction
   item: null
   role: instruction
   step: s2
-  tab: vpravy
+  tab: urok
   text: In row 1, play and echo the polite question. In row 2, play the whole reply opener, echo it and add your own name
     aloud.
+- activity: a2
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s2
+  tab: urok
+  text: Switch roles. Ask first from memory, then play row 1 to compare. Take the answering turn again with your own name.
 - activity: a2
   block: opt_0
   item: null
   role: item_prompt
   step: s2
-  tab: vpravy
+  tab: urok
   text: Asker
 - activity: a2
   block: opt_1
   item: null
   role: item_prompt
   step: s2
-  tab: vpravy
+  tab: urok
   text: Responder
 - activity: a3
   block: instruction
@@ -291,6 +305,14 @@ units:
   text: Imagine a first meeting at your desk before evening class. In rows 1 and 2, play and echo the greeting and the polite
     question. In row 3, play and echo the whole reply opener, then add your own name aloud. In rows 4 and 5, take the lead
     again. Say the greeting, then ask the question. Try both turns from memory, then replay the greeting and question to compare.
+- activity: a4
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: If you like, use your device to record the five turns. On playback, listen for a greeting before the question and
+    your name right after the reply opener.
 - activity: a4
   block: opt_0
   item: null
@@ -510,6 +532,13 @@ units:
   text: In rows 1, 2, 4 and 5, play the recording before you write the word. In row 3, recall and write the drink label from
     Lesson 1.3, then play that row's recording to compare. After each attempt, press Check to see the written model.
 - activity: a6
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: If your spelling differs from the model, replay the clip and try writing the word again.
+- activity: a6
   block: opt_0
   item: null
   role: item_prompt
@@ -557,7 +586,7 @@ units:
   role: vesum_exempt
   step: null
   tab: slovnyk
-  text: Good day
+  text: Hello
 - activity: null
   block: audio_V-119
   item: null
@@ -571,14 +600,14 @@ units:
   role: vesum_exempt
   step: null
   tab: slovnyk
-  text: Ask name
+  text: What's your name?
 - activity: null
   block: audio_V-144
   item: null
   role: vesum_exempt
   step: null
   tab: slovnyk
-  text: My name
+  text: My name is
 - activity: null
   block: res_T-106
   item: null
@@ -599,7 +628,7 @@ units:
   role: record_print
   step: null
   tab: resursy
-  text: Good day
+  text: Hello
 - activity: null
   block: res_V-119
   item: null
@@ -613,46 +642,46 @@ units:
   role: record_print
   step: null
   tab: resursy
-  text: My name
+  text: My name is
 - activity: null
   block: res_V-145
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Ask name
+  text: What's your name?
 - activity: null
   block: res_V-139
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Mom
+  text: мама (mom)
 - activity: null
   block: res_V-140
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Dad
+  text: тато (dad)
 - activity: null
   block: res_V-141
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Milk
+  text: молоко (milk)
 - activity: null
   block: res_V-142
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Cat
+  text: І і, кіт (cat)
 - activity: null
   block: res_V-143
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Whale
+  text: И и, кит (whale)

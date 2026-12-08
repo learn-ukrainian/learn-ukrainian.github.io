@@ -1041,9 +1041,25 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: Play the three letter clips from top to bottom. After each clip, say the sound that starts its example word, then
     trace the matching capital and small shapes with your finger.
+- activity: a1
+  block: prompt
+  end: 61
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Can you point to both shapes when you hear the example again?
 - activity: a1
   block: opt_0
   end: 3
@@ -1058,7 +1074,7 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: Е е
 - activity: a1
   block: opt_1
@@ -1074,7 +1090,7 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: Н н
 - activity: a1
   block: opt_2
@@ -1090,7 +1106,7 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: С с
 - activity: a0
   block: instruction
@@ -1106,8 +1122,24 @@ spans:
   span: 0
   start: 0
   step: s2
-  tab: vpravy
+  tab: urok
   text: Read each label aloud. Cover the model, try the word again, then uncover it and read along with its recording.
+- activity: a0
+  block: prompt
+  end: 100
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Can you cover the print, listen once more, and write the letters in the order you hear their sounds?
 - activity: a0
   block: opt_0
   end: 6
@@ -1122,7 +1154,7 @@ spans:
   span: 0
   start: 0
   step: s2
-  tab: vpravy
+  tab: urok
   text: весна́
 - activity: a0
   block: opt_1
@@ -1138,7 +1170,7 @@ spans:
   span: 0
   start: 0
   step: s2
-  tab: vpravy
+  tab: urok
   text: син
 - activity: a2
   block: instruction
@@ -2696,6 +2728,22 @@ spans:
     lesson print and write the two worked labels in the order you read them. Select Check after each attempt, compare your
     writing with the model, then read back what you wrote.
 - activity: a4
+  block: prompt
+  end: 67
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Which letter would you rewrite if your line differs from the model?
+- activity: a4
   block: opt_0
   end: 3
   is_key: null
@@ -2793,6 +2841,22 @@ spans:
   text: For rows 1–3, play each clip and echo the sound at the start of its example. For rows 4 and 5, play each clip and
     say the whole word. You can record your voice on your device. Replay the clip and compare it with your own attempt before
     you select Check.
+- activity: a5
+  block: prompt
+  end: 61
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Which sound would you try again after listening to the model?
 - activity: a5
   block: opt_0
   end: 1

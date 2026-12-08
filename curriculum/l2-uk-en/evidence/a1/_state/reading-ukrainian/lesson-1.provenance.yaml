@@ -827,9 +827,25 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: Replay the three letter clips in order. Echo the first sound of each example word as soon as the clip ends. Trace
     the matching capital and small shape with your finger.
+- activity: a1
+  block: prompt
+  end: 48
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Which sound can you hold with your lips rounded?
 - activity: a1
   block: opt_0
   end: 3
@@ -844,7 +860,7 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: У у
 - activity: a1
   block: opt_1
@@ -860,7 +876,7 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: Р р
 - activity: a1
   block: opt_2
@@ -876,7 +892,7 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: В в
 - activity: a0
   block: instruction
@@ -892,9 +908,25 @@ spans:
   span: 0
   start: 0
   step: s2
-  tab: vpravy
+  tab: urok
   text: Read each label with its model. Cover the label, say it aloud, then uncover it and read it again. Replay its whole-word
     clip to compare.
+- activity: a0
+  block: prompt
+  end: 61
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Where in each label do you see a letter from the three clips?
 - activity: a0
   block: opt_0
   end: 5
@@ -909,7 +941,7 @@ spans:
   span: 0
   start: 0
   step: s2
-  tab: vpravy
+  tab: urok
   text: рука́
 - activity: a0
   block: opt_1
@@ -925,7 +957,7 @@ spans:
   span: 0
   start: 0
   step: s2
-  tab: vpravy
+  tab: urok
   text: ка́ва
 - activity: a2
   block: instruction
@@ -2257,6 +2289,22 @@ spans:
   text: Play each of the first three clips and write both shapes for the letter you hear, capital first. On row 4, write the
     hand label from memory. On row 5, write the coffee label from memory. Use Check on each row after you write.
 - activity: a4
+  block: prompt
+  end: 72
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Does every letter in your notebook match the model in the same position?
+- activity: a4
   block: opt_0
   end: 3
   is_key: null
@@ -2355,6 +2403,22 @@ spans:
     hand and coffee labels aloud in that order, then play each clip to compare. If you use your device's voice recorder, play
     back your attempt before replaying the model. Use Check after each attempt.
 - activity: a5
+  block: prompt
+  end: 51
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Which sound would you repeat after listening again?
+- activity: a5
   block: opt_0
   end: 1
   is_key: null
@@ -2448,9 +2512,25 @@ spans:
   span: 0
   start: 0
   step: s2
-  tab: vpravy
+  tab: urok
   text: Play each clip. Write the familiar label and read your own writing aloud. Then select Check on that row to compare
     it with the model.
+- activity: a6
+  block: prompt
+  end: 66
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Do the letters in your notebook match the model in the same order?
 - activity: a6
   block: opt_0
   end: 5
@@ -2465,7 +2545,7 @@ spans:
   span: 0
   start: 0
   step: s2
-  tab: vpravy
+  tab: urok
   text: та́то
 - activity: a6
   block: opt_1
@@ -2481,7 +2561,7 @@ spans:
   span: 0
   start: 0
   step: s2
-  tab: vpravy
+  tab: urok
   text: ма́ма
 - activity: null
   block: core_W-084

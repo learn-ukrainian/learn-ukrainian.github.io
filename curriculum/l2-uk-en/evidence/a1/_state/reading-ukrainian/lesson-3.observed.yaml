@@ -14,8 +14,8 @@ records:
   - count_by_tab:
       resursy: 1
       slovnyk: 1
-      urok: 1
-      vpravy: 3
+      urok: 2
+      vpravy: 2
     tags: noun:inanim:f:v_naz
   id: W-104
   role: drilled
@@ -62,8 +62,8 @@ records:
   - count_by_tab:
       resursy: 1
       slovnyk: 1
-      urok: 0
-      vpravy: 3
+      urok: 1
+      vpravy: 2
     tags: noun:anim:m:v_naz
   id: W-239
   role: drilled
