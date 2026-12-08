@@ -143,6 +143,8 @@ LESSON_LOCATIONS: _Table = {
     "inputs.words_lock": lambda m, e: f"{m.evidence}/_words\\.yaml\\.lock",
     "inputs.learner_state": lambda m, e: f"{m.attempt_state}/lesson-{m.lesson}\\.learner-state\\.yaml",
     "inputs.lessons_lock": lambda m, e: f"{m.state}/lessons\\.lock\\.yaml",
+    # A schema-2 manifest's slice of the shared module files, addressed by its own bytes (#13803).
+    "inputs.slice": lambda m, e: f"{m.attempt_state}/lesson-{m.lesson}\\.inputs\\.{re.escape(e['sha256'])}\\.yaml",
     "inputs.lesson": lambda m, e: f"{m.attempt_pages}/{m.lesson}\\.mdx",
     "inputs.provenance": lambda m, e: f"{m.attempt_state}/lesson-{m.lesson}\\.provenance\\.yaml",
     # No ``inputs.activity_data[]`` entry on purpose: the engine emits no data imports today (activity data

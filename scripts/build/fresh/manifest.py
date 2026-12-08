@@ -1,8 +1,9 @@
 """Content-addressed, review-eligible fresh lesson attempt manifests.
 
 The manifest names every file a reviewer receives, each with its sha256: the
-plan, the evidence pack and word store (verified against their locks before they
-are recorded), the built lesson and its activity data, its provenance, the gate report, the style
+lesson's slice of the module plan, evidence pack, word store and lessons lock (the
+pack and word store verified against their locks before they are read), the built
+lesson and its activity data, its provenance, the gate report, the style
 card, the decisions record, the module digest, the materialized planned learner
 state and the built lessons 1..N-1 (``upstream_lessons``).
 
@@ -23,6 +24,16 @@ in place never loses them. ``previous_attempt`` and ``diff`` are both ``null`` o
 first review. The engine writes a re-review manifest whenever the lesson's verdict of
 record (``lesson-<n>.verdict.yaml``) is REVISE (``previous_attempt_after_revise``).
 
+Shared module and level files are pinned by the lesson's own slice (``manifest_schema: 2``,
+#13803). The module plan, the evidence pack and its lock, the level word store and its lock and the
+module's lessons lock each hold every lesson of the module or level, so a whole-file pin of them made
+an edit to one lesson's inputs re-stale every other lesson's review. A schema-2 manifest pins instead
+``inputs.slice``: a deterministic YAML snapshot (``lesson-<n>.inputs.<sha256>.yaml``, addressed by its
+own bytes) of exactly what this lesson's build and review read from those files
+(``project_lesson_slice``). Each section names its source path, so a reader can still locate the file.
+Freshness re-projects the slice from the files on disk and compares it section by section
+(``_slice_changes``). A schema-1 manifest keeps its whole-file pins and is read unchanged.
+
 The previous receipt ledger is the one pin whose bytes are not in the reviewed checkout:
 it stays in the receipt store under the configured state root, and the manifest names it
 by its store-relative path ``batch_state/review-receipts/<review_id>/<attempt_id>.jsonl``.
@@ -39,6 +50,7 @@ import json
 import os
 import re
 import tempfile
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -64,6 +76,15 @@ RECEIPT_STORE_PATH = re.compile(
     r"batch_state/review-receipts/([A-Za-z0-9][A-Za-z0-9._-]{0,127})/([A-Za-z0-9][A-Za-z0-9._-]{0,127})\.jsonl\Z"
 )
 SCHEMA = Path(__file__).resolve().parents[3] / "schemas" / "lesson-review-manifest-v1.schema.json"
+#: The lesson manifest version ``write_manifest`` emits; version 1 (whole-file pins of shared files) stays readable.
+MANIFEST_SCHEMA = 2
+#: The sections of the lesson slice, in the order freshness reports them.
+SLICE_SECTIONS = ("plan", "pack", "words", "lessons_lock")
+#: Module-level plan fields a lesson build reads: ``level`` and ``slug`` name the module and
+#: ``arc_ref.position`` sets the learner state and immersion band (``planned_state``,
+#: ``lesson_immersion_payload``). Every other module-level field (title, objectives, version, changelog,
+#: ``evidence_ref.sha256``, the other lessons) reaches neither the lesson build nor its reviewer.
+SLICE_PLAN_FIELDS = ("level", "slug", "arc_ref")
 
 
 class ManifestInputError(ValueError):
@@ -169,14 +190,6 @@ def _published_lesson_matches(doc: dict[str, Any], location: str, entry: dict[st
         return False
     draft = render_lesson_status((root / expected).read_bytes(), reviewed=False)
     return draft is not None and hashlib.sha256(draft).hexdigest() == entry["sha256"]
-
-
-def _locked_input(path: Path, repo_root: Path) -> dict[str, str]:
-    """A file input whose bytes must agree with its lock sidecar; fails naming the path."""
-    entry = _input(path, repo_root)
-    if not lock.check(path):
-        raise ManifestInputError(path, "lock mismatch", repo_root)
-    return entry
 
 
 def _is_pin(value: Any) -> bool:
@@ -286,7 +299,8 @@ def receipt_store_problem(entry: dict[str, Any]) -> str | None:
 
 def changed_inputs(doc: dict[str, Any], repo_root: Path) -> list[dict[str, Any]]:
     """The pinned files whose bytes now differ from what the manifest recorded, and, for a
-    lesson manifest, a learner state that no longer matches the recorded identity.
+    lesson manifest, a learner state that no longer matches the recorded identity and (schema 2)
+    each slice section whose re-projection differs from the pinned snapshot (``_slice_changes``).
 
     One record per changed pin: ``input`` (its location in the manifest), ``entry``
     (the recorded pin) and ``current_sha256`` (``None`` when the file is gone or no
@@ -315,6 +329,7 @@ def changed_inputs(doc: dict[str, Any], repo_root: Path) -> list[dict[str, Any]]
             current = None
         if current != entry["sha256"]:
             changed.append({"input": name, "entry": entry, "current_sha256": current})
+    changed.extend(_slice_changes(doc, root))
     state_change = _learner_state_change(doc, root)
     if state_change is not None:
         changed.append(state_change)
@@ -378,6 +393,165 @@ def _learner_state_change(doc: dict[str, Any], root: Path) -> dict[str, Any] | N
         "entry": {"path": saved["path"], "sha256": recorded.get("sha256")},
         "current_sha256": current,
     }
+
+
+SliceReader = Callable[[Path], bytes]
+"""Returns a slice source's bytes, raising ``OSError`` when it is absent (the working tree by default)."""
+
+
+def _source_bytes(root: Path, target: Path, read: SliceReader) -> bytes:
+    try:
+        return read(target)
+    except OSError as error:
+        raise ManifestInputError(target, "slice source missing", root) from error
+
+
+def _read_yaml(root: Path, path: Path, boundary: str, read: SliceReader) -> Any:
+    target = checked_existing_path(root, path, boundary)
+    return yaml.safe_load(_source_bytes(root, target, read))
+
+
+def _locked_document(root: Path, path: Path, read: SliceReader) -> tuple[str, dict[str, Any]]:
+    """A mapping parsed from the exact bytes that agree with its lock sidecar, with its repository path.
+
+    The data is read once, checked against the sidecar and parsed from that buffer, so a writer replacing the file
+    between the check and the parse cannot slip in bytes the sidecar never recorded (``lock.write`` replaces the
+    data first, so a torn pair reads as a mismatch).
+    """
+    target = checked_existing_path(root, path, EVIDENCE_ROOT)
+    data = _source_bytes(root, target, read)
+    try:
+        sidecar = read(Path(f"{target}.lock"))
+    except OSError:
+        sidecar = b""
+    if sidecar != f"{hashlib.sha256(data).hexdigest()}\n".encode("ascii"):
+        raise ManifestInputError(target, "lock mismatch", root)
+    document = yaml.safe_load(data)
+    if not isinstance(document, dict):
+        raise ManifestInputError(target, "slice source is not a mapping", root)
+    return target.relative_to(root).as_posix(), document
+
+
+def project_lesson_slice(
+    root: Path, level: str, slug: str, n: int, lessons_lock: Path, read: SliceReader = Path.read_bytes
+) -> dict[str, Any]:
+    """The lesson's own slice of its module plan, evidence pack, word store and lessons lock.
+
+    ``plan`` holds the module fields a lesson build reads (``SLICE_PLAN_FIELDS``), the lesson's entry, and its
+    place in the plan's lesson list (``index``, ``has_next``: the page's previous and next links). ``pack`` and
+    ``words`` hold the records that entry cites, resolved by the writer's own loader
+    (``scripts.build.fresh.cli._load_cited_records``), so they are the records the writer and the reviewer
+    receive; each file must agree with its lock sidecar. ``lessons_lock`` holds the lesson's lock entry: its
+    per-record hashes and the shared source identities its ``entry_sha256`` covers. Every section names its
+    source path. ``read`` supplies each source's bytes (the parity audit passes staged index bytes). Raises
+    ``ManifestInputError`` naming the file when a source is missing or invalid.
+    """
+    from scripts.build.fresh.cli import _load_cited_records
+
+    root = root.resolve()
+    plans = root / "curriculum/l2-uk-en/lesson-plans" / level
+    evidence = root / EVIDENCE_ROOT / level
+    plan_path = checked_existing_path(root, plans / f"{slug}.yaml", "curriculum/l2-uk-en/lesson-plans")
+    plan = _read_yaml(root, plan_path, "curriculum/l2-uk-en/lesson-plans", read)
+    listed = plan.get("lessons") if isinstance(plan, dict) else None
+    lessons: list[Any] = listed if isinstance(listed, list) else []
+    index = next((i for i, item in enumerate(lessons) if isinstance(item, dict) and item.get("n") == n), None)
+    if index is None:
+        raise ManifestInputError(plan_path, f"plan has no lesson {n}", root)
+    entry = lessons[index]
+    pack_rel, pack_doc = _locked_document(root, evidence / f"{slug}.yaml", read)
+    words_rel, words_doc = _locked_document(root, evidence / "_words.yaml", read)
+    resolved = _load_cited_records(entry, pack_doc, words_doc)
+    word_ids = {record.get("id") for record in words_doc.get("words") or [] if isinstance(record, dict)}
+    lock_path = checked_existing_path(root, lessons_lock, EVIDENCE_ROOT)
+    lock_doc = _read_yaml(root, lock_path, EVIDENCE_ROOT, read)
+    lock_entry = next(
+        (item for item in (lock_doc or {}).get("lessons") or [] if isinstance(item, dict) and item.get("n") == n), None
+    )
+    if not lock_entry or not lock_entry.get("entry_sha256"):
+        raise ManifestInputError(lock_path, f"missing lesson lock entry {n}", root)
+    return {
+        "lesson_slice": 1,
+        "level": level,
+        "slug": slug,
+        "lesson": n,
+        "plan": {
+            "path": plan_path.relative_to(root).as_posix(),
+            "module": {key: plan.get(key) for key in SLICE_PLAN_FIELDS},
+            "index": index,
+            "has_next": index + 1 < len(lessons),
+            "entry": entry,
+        },
+        "pack": {
+            "path": pack_rel,
+            "lock": f"{pack_rel}.lock",
+            "records": {rid: rec for rid, rec in resolved.items() if rid not in word_ids},
+        },
+        "words": {
+            "path": words_rel,
+            "lock": f"{words_rel}.lock",
+            "records": {rid: rec for rid, rec in resolved.items() if rid in word_ids},
+        },
+        "lessons_lock": {"path": lock_path.relative_to(root).as_posix(), "entry": lock_entry},
+    }
+
+
+def lesson_slice_path(state_dir: Path, n: int, digest: str) -> Path:
+    return state_dir / f"lesson-{n}.inputs.{digest}.yaml"
+
+
+def _write_lesson_slice(root: Path, state_dir: Path, n: int, document: dict[str, Any], boundary: str | Path) -> dict[str, str]:
+    """Write the slice at the path its own bytes address; the same bytes are reused, never replaced."""
+    data = lock.yaml_bytes(document)
+    digest = hashlib.sha256(data).hexdigest()
+    target = checked_existing_path(root, lesson_slice_path(state_dir, n, digest), boundary)
+    if target.exists():
+        if target.read_bytes() != data:
+            raise ManifestInputError(target, "lesson slice path collision", root)
+    else:
+        lock.atomic_write(target, data)
+    return _input(target, root)
+
+
+def _section_sha256(value: Any) -> str:
+    return hashlib.sha256(lock.yaml_bytes(value)).hexdigest()
+
+
+def _slice_changes(doc: dict[str, Any], root: Path) -> list[dict[str, Any]]:
+    """The slice sections whose re-projection from the files on disk differs from the pinned snapshot.
+
+    One record per changed section: ``input`` ``slice.<section>``, ``entry`` the section's source path with the
+    digest of its recorded value, and ``current_sha256`` the digest of its re-projected value (``None`` when the
+    slice cannot be re-projected, which reports every section). A snapshot that is missing or altered is
+    reported by its own ``inputs.slice`` pin, so only an intact one is compared here.
+    """
+    pin: Any = (doc.get("inputs") or {}).get("slice")
+    if doc.get("kind") != "lesson" or doc.get("manifest_schema") != 2 or not _is_pin(pin):
+        return []
+    try:
+        recorded: Any = yaml.safe_load((root / pin["path"]).read_bytes())
+        if not isinstance(recorded, dict) or hashlib.sha256(lock.yaml_bytes(recorded)).hexdigest() != pin["sha256"]:
+            return []
+    except (OSError, yaml.YAMLError):
+        return []
+    lock_path = root / EVIDENCE_ROOT / doc["level"] / "_state" / doc["slug"] / "lessons.lock.yaml"
+    try:
+        live: dict[str, Any] | None = project_lesson_slice(root, doc["level"], doc["slug"], doc["lesson"], lock_path)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, yaml.YAMLError):  # ManifestInputError is one
+        live = None
+    changes = []
+    for section in SLICE_SECTIONS:
+        then = recorded.get(section)
+        now = live.get(section) if live is not None else None
+        if live is not None and now == then:
+            continue
+        source = then.get("path") if isinstance(then, dict) and isinstance(then.get("path"), str) else pin["path"]
+        changes.append({
+            "input": f"slice.{section}",
+            "entry": {"path": source, "sha256": _section_sha256(then)},
+            "current_sha256": _section_sha256(now) if live is not None else None,
+        })
+    return changes
 
 
 def learner_state_document(state: Any, immersion: Any | None = None) -> dict[str, Any]:
@@ -668,8 +842,6 @@ def write_manifest(
         digest_path, _ = write_digest(digest_doc, repo_root=root)
     page = page_dir / f"{n}.mdx"
     plan_path = plans_dir / f"{slug}.yaml"
-    pack_path = evidence_dir / f"{slug}.yaml"
-    words_path = evidence_dir / "_words.yaml"
     lock_path = (canonical_state if canary else state_dir) / "lessons.lock.yaml"
     gate_path = state_dir / f"lesson-{n}.gates.yaml"
     from scripts.build.fresh.prompt import BAND_CARD_MAP
@@ -719,8 +891,12 @@ def write_manifest(
         )
         diff_input = _input(_write_diff(root, state_dir, n, previous_doc["attempt_id"], diff_bytes), root)
     _keep_lesson_snapshot(root, state_dir, n, page, lesson_input, boundary)
+    lesson_slice = project_lesson_slice(root, level, slug, n, lock_path)
+    if lesson_slice["lessons_lock"]["entry"]["entry_sha256"] != entry["entry_sha256"]:
+        raise ManifestInputError(lock_path, "lessons lock changed while the manifest was written", root)
+    slice_input = _write_lesson_slice(root, state_dir, n, lesson_slice, boundary)
     doc = {
-        "manifest_schema": 1,
+        "manifest_schema": MANIFEST_SCHEMA,
         "kind": "lesson",
         "level": level,
         "slug": slug,
@@ -730,13 +906,8 @@ def write_manifest(
         "review_eligible": True,
         "blocked_by": [],
         "inputs": {
-            "plan": _input(plan_path, root),
-            "pack": _locked_input(pack_path, root),
-            "pack_lock": _input(Path(f"{pack_path}.lock"), root),
-            "words": _locked_input(words_path, root),
-            "words_lock": _input(Path(f"{words_path}.lock"), root),
+            "slice": slice_input,
             "learner_state": state_input,
-            "lessons_lock": _input(lock_path, root),
             "lesson": lesson_input,
             "provenance": provenance_input,
             "activity_data": [_input(path, root) for path in _activity_imports(page, root)],
