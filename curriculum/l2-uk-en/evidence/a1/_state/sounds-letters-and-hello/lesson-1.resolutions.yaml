@@ -1,6 +1,6 @@
 inputs:
   allowlist_sha256: 46f213874d0edf7fdbf0e0dd5982782412236f6f39af7d1e1b14b662fda81efb
-  expanded_sha256: 7b451b9fe941253f0fbcd3ecb6050cad72aabdf503906581cfa4e56f54da1262
+  expanded_sha256: 14d1984d8147ce5fc575fed4ead748892980678543f0a5d204d9c6d9b061d61e
   trie_digest: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
   vesum: 53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680
   words_lock: f85adf393a23aaae58e4ed9ca9924b127d9ac00ed11e225baf33c1167d8f3b51
@@ -1764,7 +1764,7 @@ tokens:
     block: instruction
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 4
@@ -1777,7 +1777,7 @@ tokens:
     block: instruction
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 8
@@ -1790,7 +1790,7 @@ tokens:
     block: instruction
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 13
@@ -1803,7 +1803,7 @@ tokens:
     block: instruction
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 19
@@ -1816,7 +1816,7 @@ tokens:
     block: instruction
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 23
@@ -1829,7 +1829,7 @@ tokens:
     block: instruction
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 27
@@ -1842,7 +1842,7 @@ tokens:
     block: instruction
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 33
@@ -1855,7 +1855,7 @@ tokens:
     block: instruction
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 39
@@ -1868,7 +1868,7 @@ tokens:
     block: instruction
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 44
@@ -1881,7 +1881,7 @@ tokens:
     block: instruction
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 48
@@ -1894,7 +1894,7 @@ tokens:
     block: instruction
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 55
@@ -1907,7 +1907,7 @@ tokens:
     block: instruction
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 60
@@ -1920,7 +1920,163 @@ tokens:
     block: instruction
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
+- candidates: []
+  class: skipped:latin
+  offset: 0
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: Did
+  unit:
+    activity: a1
+    block: prompt
+    item: null
+    step: s1
+    tab: urok
+- candidates: []
+  class: skipped:latin
+  offset: 4
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: your
+  unit:
+    activity: a1
+    block: prompt
+    item: null
+    step: s1
+    tab: urok
+- candidates: []
+  class: skipped:latin
+  offset: 9
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: second
+  unit:
+    activity: a1
+    block: prompt
+    item: null
+    step: s1
+    tab: urok
+- candidates: []
+  class: skipped:latin
+  offset: 16
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: try
+  unit:
+    activity: a1
+    block: prompt
+    item: null
+    step: s1
+    tab: urok
+- candidates: []
+  class: skipped:latin
+  offset: 20
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: sound
+  unit:
+    activity: a1
+    block: prompt
+    item: null
+    step: s1
+    tab: urok
+- candidates: []
+  class: skipped:latin
+  offset: 26
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: like
+  unit:
+    activity: a1
+    block: prompt
+    item: null
+    step: s1
+    tab: urok
+- candidates: []
+  class: skipped:latin
+  offset: 31
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: the
+  unit:
+    activity: a1
+    block: prompt
+    item: null
+    step: s1
+    tab: urok
+- candidates: []
+  class: skipped:latin
+  offset: 35
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: clip
+  unit:
+    activity: a1
+    block: prompt
+    item: null
+    step: s1
+    tab: urok
+- candidates: []
+  class: skipped:latin
+  offset: 41
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: Replay
+  unit:
+    activity: a1
+    block: prompt
+    item: null
+    step: s1
+    tab: urok
+- candidates: []
+  class: skipped:latin
+  offset: 48
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: it
+  unit:
+    activity: a1
+    block: prompt
+    item: null
+    step: s1
+    tab: urok
+- candidates: []
+  class: skipped:latin
+  offset: 51
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: and
+  unit:
+    activity: a1
+    block: prompt
+    item: null
+    step: s1
+    tab: urok
+- candidates: []
+  class: skipped:latin
+  offset: 55
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: compare
+  unit:
+    activity: a1
+    block: prompt
+    item: null
+    step: s1
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 0
@@ -1933,7 +2089,7 @@ tokens:
     block: opt_0
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 5
@@ -1946,7 +2102,7 @@ tokens:
     block: opt_0
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 10
@@ -1959,7 +2115,7 @@ tokens:
     block: opt_0
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 13
@@ -1972,7 +2128,7 @@ tokens:
     block: opt_0
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 18
@@ -1985,7 +2141,7 @@ tokens:
     block: opt_0
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 25
@@ -1998,7 +2154,7 @@ tokens:
     block: opt_0
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 29
@@ -2011,7 +2167,7 @@ tokens:
     block: opt_0
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 34
@@ -2024,7 +2180,7 @@ tokens:
     block: opt_0
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 38
@@ -2037,7 +2193,7 @@ tokens:
     block: opt_0
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 47
@@ -2050,7 +2206,7 @@ tokens:
     block: opt_0
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 0
@@ -2063,7 +2219,7 @@ tokens:
     block: opt_1
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 6
@@ -2076,7 +2232,7 @@ tokens:
     block: opt_1
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 11
@@ -2089,7 +2245,7 @@ tokens:
     block: opt_1
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 16
@@ -2102,7 +2258,7 @@ tokens:
     block: opt_1
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 20
@@ -2115,7 +2271,7 @@ tokens:
     block: opt_1
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 27
@@ -2128,7 +2284,7 @@ tokens:
     block: opt_1
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 32
@@ -2141,7 +2297,7 @@ tokens:
     block: opt_1
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 36
@@ -2154,7 +2310,7 @@ tokens:
     block: opt_1
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 40
@@ -2167,7 +2323,7 @@ tokens:
     block: opt_1
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 44
@@ -2180,7 +2336,7 @@ tokens:
     block: opt_1
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 53
@@ -2193,7 +2349,7 @@ tokens:
     block: opt_1
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 59
@@ -2206,7 +2362,7 @@ tokens:
     block: opt_1
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 67
@@ -2219,7 +2375,7 @@ tokens:
     block: opt_1
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 75
@@ -2232,7 +2388,7 @@ tokens:
     block: opt_1
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 79
@@ -2245,7 +2401,7 @@ tokens:
     block: opt_1
     item: null
     step: s1
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 0
@@ -2258,7 +2414,7 @@ tokens:
     block: instruction
     item: null
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 5
@@ -2271,7 +2427,7 @@ tokens:
     block: instruction
     item: null
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 9
@@ -2284,7 +2440,7 @@ tokens:
     block: instruction
     item: null
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 15
@@ -2297,7 +2453,7 @@ tokens:
     block: instruction
     item: null
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 22
@@ -2310,7 +2466,7 @@ tokens:
     block: instruction
     item: null
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 27
@@ -2323,7 +2479,7 @@ tokens:
     block: instruction
     item: null
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 34
@@ -2336,7 +2492,7 @@ tokens:
     block: instruction
     item: null
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 39
@@ -2349,7 +2505,7 @@ tokens:
     block: instruction
     item: null
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 43
@@ -2362,7 +2518,7 @@ tokens:
     block: instruction
     item: null
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 49
@@ -2375,7 +2531,7 @@ tokens:
     block: instruction
     item: null
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 0
@@ -2388,7 +2544,7 @@ tokens:
     block: prompt
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 5
@@ -2401,7 +2557,7 @@ tokens:
     block: prompt
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 12
@@ -2414,7 +2570,7 @@ tokens:
     block: prompt
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 16
@@ -2427,7 +2583,7 @@ tokens:
     block: prompt
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 21
@@ -2440,7 +2596,7 @@ tokens:
     block: prompt
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 27
@@ -2453,7 +2609,7 @@ tokens:
     block: prompt
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 31
@@ -2466,7 +2622,7 @@ tokens:
     block: prompt
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 38
@@ -2479,7 +2635,7 @@ tokens:
     block: prompt
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 45
@@ -2492,7 +2648,7 @@ tokens:
     block: prompt
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 49
@@ -2505,7 +2661,7 @@ tokens:
     block: prompt
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 56
@@ -2518,7 +2674,7 @@ tokens:
     block: prompt
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 63
@@ -2531,7 +2687,7 @@ tokens:
     block: prompt
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 65
@@ -2544,7 +2700,7 @@ tokens:
     block: prompt
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 70
@@ -2557,7 +2713,7 @@ tokens:
     block: prompt
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 75
@@ -2570,7 +2726,7 @@ tokens:
     block: prompt
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 81
@@ -2583,7 +2739,7 @@ tokens:
     block: prompt
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 86
@@ -2596,7 +2752,7 @@ tokens:
     block: prompt
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 89
@@ -2609,7 +2765,7 @@ tokens:
     block: prompt
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 94
@@ -2622,7 +2778,7 @@ tokens:
     block: prompt
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:item_option
   offset: 0
@@ -2635,7 +2791,7 @@ tokens:
     block: opt_0
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:item_option
   offset: 5
@@ -2648,7 +2804,7 @@ tokens:
     block: opt_0
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:item_option
   offset: 0
@@ -2661,7 +2817,7 @@ tokens:
     block: opt_1
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:item_option
   offset: 5
@@ -2674,7 +2830,7 @@ tokens:
     block: opt_1
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:item_option
   offset: 0
@@ -2687,7 +2843,7 @@ tokens:
     block: opt_2
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:item_option
   offset: 5
@@ -2700,7 +2856,7 @@ tokens:
     block: opt_2
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 0
@@ -2713,7 +2869,7 @@ tokens:
     block: explanation
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 4
@@ -2726,7 +2882,7 @@ tokens:
     block: explanation
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 10
@@ -2739,7 +2895,7 @@ tokens:
     block: explanation
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 16
@@ -2752,7 +2908,7 @@ tokens:
     block: explanation
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 21
@@ -2765,7 +2921,7 @@ tokens:
     block: explanation
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 28
@@ -2778,7 +2934,7 @@ tokens:
     block: explanation
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 32
@@ -2791,7 +2947,7 @@ tokens:
     block: explanation
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 39
@@ -2804,7 +2960,7 @@ tokens:
     block: explanation
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 43
@@ -2817,7 +2973,7 @@ tokens:
     block: explanation
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 49
@@ -2830,7 +2986,7 @@ tokens:
     block: explanation
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 53
@@ -2843,7 +2999,7 @@ tokens:
     block: explanation
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 0
@@ -2856,7 +3012,7 @@ tokens:
     block: option_why_0
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 5
@@ -2869,7 +3025,7 @@ tokens:
     block: option_why_0
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 11
@@ -2882,7 +3038,7 @@ tokens:
     block: option_why_0
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 13
@@ -2895,7 +3051,7 @@ tokens:
     block: option_why_0
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 26
@@ -2908,7 +3064,7 @@ tokens:
     block: option_why_0
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 31
@@ -2921,7 +3077,7 @@ tokens:
     block: option_why_0
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 33
@@ -2934,7 +3090,7 @@ tokens:
     block: option_why_0
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 41
@@ -2947,7 +3103,7 @@ tokens:
     block: option_why_0
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 45
@@ -2960,7 +3116,7 @@ tokens:
     block: option_why_0
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 51
@@ -2973,7 +3129,7 @@ tokens:
     block: option_why_0
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 54
@@ -2986,7 +3142,7 @@ tokens:
     block: option_why_0
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 62
@@ -2999,7 +3155,7 @@ tokens:
     block: option_why_0
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 0
@@ -3012,7 +3168,7 @@ tokens:
     block: option_why_1
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 5
@@ -3025,7 +3181,7 @@ tokens:
     block: option_why_1
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 8
@@ -3038,7 +3194,7 @@ tokens:
     block: option_why_1
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 12
@@ -3051,7 +3207,7 @@ tokens:
     block: option_why_1
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 21
@@ -3064,7 +3220,7 @@ tokens:
     block: option_why_1
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 27
@@ -3077,7 +3233,7 @@ tokens:
     block: option_why_1
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 32
@@ -3090,7 +3246,7 @@ tokens:
     block: option_why_1
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 39
@@ -3103,7 +3259,7 @@ tokens:
     block: option_why_1
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 42
@@ -3116,7 +3272,7 @@ tokens:
     block: option_why_1
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 50
@@ -3129,7 +3285,7 @@ tokens:
     block: option_why_1
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 53
@@ -3142,7 +3298,7 @@ tokens:
     block: option_why_1
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 0
@@ -3155,7 +3311,7 @@ tokens:
     block: option_why_2
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 5
@@ -3168,7 +3324,7 @@ tokens:
     block: option_why_2
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 12
@@ -3181,7 +3337,7 @@ tokens:
     block: option_why_2
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 14
@@ -3194,7 +3350,7 @@ tokens:
     block: option_why_2
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 27
@@ -3207,7 +3363,7 @@ tokens:
     block: option_why_2
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 36
@@ -3220,7 +3376,7 @@ tokens:
     block: option_why_2
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 40
@@ -3233,7 +3389,7 @@ tokens:
     block: option_why_2
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 47
@@ -3246,7 +3402,7 @@ tokens:
     block: option_why_2
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 52
@@ -3259,7 +3415,7 @@ tokens:
     block: option_why_2
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 61
@@ -3272,7 +3428,7 @@ tokens:
     block: option_why_2
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 70
@@ -3285,7 +3441,7 @@ tokens:
     block: option_why_2
     item: 0
     step: s2
-    tab: vpravy
+    tab: urok
 - candidates: []
   class: skipped:latin
   offset: 0
@@ -8228,6 +8384,582 @@ tokens:
   unit:
     activity: a4
     block: instruction
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 0
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: If
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 3
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: you
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 7
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: have
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 12
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: a
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 14
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: device
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 21
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: recorder
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 31
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: record
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 38
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: the
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 42
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: same
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 47
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: two
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 51
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: turns
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 57
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: from
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 62
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: cue
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 66
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: four
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 71
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: and
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 75
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: listen
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 82
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: back
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 88
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: Open
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 93
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: the
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 97
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: Lesson
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 104
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: tab
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 108
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: and
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 112
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: replay
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 119
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: all
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 123
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: four
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 128
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: models
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 135
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: to
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 138
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: check
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 144
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: your
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 149
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: turns
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 156
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: Can
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 160
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: you
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 164
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: say
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 168
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: the
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 172
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: greeting
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 182
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: the
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 186
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: question
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 196
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: the
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 200
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: reply
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 206
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: and
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 210
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: the
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 214
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: shop
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 219
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: closing
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 227
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: again
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 233
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: after
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 239
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: the
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 243
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: clips
+  unit:
+    activity: a4
+    block: prompt
+    item: null
+    tab: vpravy
+- candidates: []
+  class: skipped:latin
+  offset: 249
+  provenance: deterministic
+  selected: null
+  surface: skipped
+  token: stop
+  unit:
+    activity: a4
+    block: prompt
     item: null
     tab: vpravy
 - candidates: []

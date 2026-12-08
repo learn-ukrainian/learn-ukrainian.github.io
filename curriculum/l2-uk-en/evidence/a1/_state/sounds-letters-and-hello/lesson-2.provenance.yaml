@@ -747,9 +747,105 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: Get a pen and paper. Point to each capital and find its small form. Say the sound once, then copy both shapes side
     by side.
+- activity: a1
+  block: letter_0_upper
+  end: 1
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: А
+- activity: a1
+  block: letter_0_lower
+  end: 1
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: а
+- activity: a1
+  block: letter_1_upper
+  end: 1
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: М
+- activity: a1
+  block: letter_1_lower
+  end: 1
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: м
+- activity: a1
+  block: letter_2_upper
+  end: 1
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: О
+- activity: a1
+  block: letter_2_lower
+  end: 1
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: phonetics
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: о
 - activity: a2
   block: instruction
   end: 66
@@ -764,7 +860,7 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: Play each clip and listen for the first sound of its example word.
 - activity: a2
   block: prompt
@@ -780,7 +876,7 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: Which capital letter matches the first sound of the example word?
 - activity: a2
   block: opt_0
@@ -796,7 +892,7 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: А
 - activity: a2
   block: opt_1
@@ -812,7 +908,7 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: О
 - activity: a2
   block: opt_2
@@ -828,7 +924,7 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: М
 - activity: a2
   block: explanation
@@ -844,7 +940,7 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: Replay the start and feel your lips meet as you echo the hum.
 - activity: a2
   block: option_why_0
@@ -860,7 +956,7 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: The hum at the start rules out the sound made with an open mouth.
 - activity: a2
   block: option_why_1
@@ -876,7 +972,7 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: The hum at the start rules out the sound made with rounded lips.
 - activity: a2
   block: option_why_2
@@ -892,7 +988,7 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: This capital matches the hum made with both lips together.
 - activity: a2
   block: prompt
@@ -908,7 +1004,7 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: Which capital letter matches the first sound of the example word?
 - activity: a2
   block: opt_0
@@ -924,7 +1020,7 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: М
 - activity: a2
   block: opt_1
@@ -940,7 +1036,7 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: А
 - activity: a2
   block: opt_2
@@ -956,7 +1052,7 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: О
 - activity: a2
   block: explanation
@@ -972,7 +1068,7 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: Echo just the beginning and feel your jaw drop.
 - activity: a2
   block: option_why_0
@@ -988,7 +1084,7 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: The open sound at the start rules out the hum made with closed lips.
 - activity: a2
   block: option_why_1
@@ -1004,7 +1100,7 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: This capital matches the open sound made with relaxed lips.
 - activity: a2
   block: option_why_2
@@ -1020,7 +1116,7 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: The relaxed lips rule out the sound made with rounded lips.
 - activity: a2
   block: prompt
@@ -1036,7 +1132,7 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: Which capital letter matches the first sound of the example word?
 - activity: a2
   block: opt_0
@@ -1052,7 +1148,7 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: О
 - activity: a2
   block: opt_1
@@ -1068,7 +1164,7 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: М
 - activity: a2
   block: opt_2
@@ -1084,7 +1180,7 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: А
 - activity: a2
   block: explanation
@@ -1100,7 +1196,7 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: Hold the opening sound for a moment and feel your lips round.
 - activity: a2
   block: option_why_0
@@ -1116,7 +1212,7 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: This capital matches the sound made with rounded lips.
 - activity: a2
   block: option_why_1
@@ -1132,7 +1228,7 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: The rounded sound at the start rules out the hum made with closed lips.
 - activity: a2
   block: option_why_2
@@ -1148,7 +1244,7 @@ spans:
   span: 0
   start: 0
   step: s1
-  tab: vpravy
+  tab: urok
   text: The rounded lips rule out the wider, unrounded sound.
 - activity: a3
   block: instruction
@@ -1164,9 +1260,25 @@ spans:
   span: 0
   start: 0
   step: s2
-  tab: vpravy
+  tab: urok
   text: On the first line, blend each pair of letters into one beat. On the second line, read the whole word with the recording
     and tap both beats. Let the mark above the vowel guide your firmer tap.
+- activity: a3
+  block: prompt
+  end: 31
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Which beat gets the firmer tap?
 - activity: a3
   block: opt_0
   end: 5
@@ -1181,7 +1293,7 @@ spans:
   span: 0
   start: 0
   step: s2
-  tab: vpravy
+  tab: urok
   text: ма́ма
 - activity: a3
   block: opt_1
@@ -1197,7 +1309,7 @@ spans:
   span: 0
   start: 0
   step: s2
-  tab: vpravy
+  tab: urok
   text: ма́ма
 - activity: a4
   block: instruction
@@ -1873,6 +1985,22 @@ spans:
   text: In rows 1–3, play each clip, listen for the first sound of the example word, and write its capital and small letter
     in your notebook. In row 4, write the blend from memory. In row 5, write the whole word from memory, then replay its clip.
     Press Check after each attempt. If the model shows a stress mark, leave it off in your notebook.
+- activity: a5
+  block: prompt
+  end: 55
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Do your letter shapes and their order match each model?
 - activity: a5
   block: opt_0
   end: 3
@@ -2628,6 +2756,22 @@ spans:
   text: In rows 1–3, play each clip and echo just the first sound of its example word. In row 4, recall the blend and say
     it. In row 5, say the whole word, then replay the clip and compare your two beats with the speaker's. You can record your
     voice on your device and listen back. Press Check to reveal the print after each spoken attempt.
+- activity: a7
+  block: prompt
+  end: 64
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Does your stronger beat land in the same place as the speaker's?
 - activity: a7
   block: opt_0
   end: 1

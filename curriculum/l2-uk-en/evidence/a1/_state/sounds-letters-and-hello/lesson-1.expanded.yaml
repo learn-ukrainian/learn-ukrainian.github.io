@@ -67,84 +67,91 @@ units:
   item: null
   role: instruction
   step: s1
-  tab: vpravy
+  tab: urok
   text: Use the clip above for the first turn. Take the second from memory.
+- activity: a1
+  block: prompt
+  item: null
+  role: item_prompt
+  step: s1
+  tab: urok
+  text: Did your second try sound like the clip? Replay it and compare.
 - activity: a1
   block: opt_0
   item: null
   role: item_prompt
   step: s1
-  tab: vpravy
+  tab: urok
   text: Wave back to your friend and echo the greeting once.
 - activity: a1
   block: opt_1
   item: null
   role: item_prompt
   step: s1
-  tab: vpravy
+  tab: urok
   text: Lower your hand and pause. Wave and say the greeting again without playing the clip.
 - activity: a2
   block: instruction
   item: null
   role: instruction
   step: s2
-  tab: vpravy
+  tab: urok
   text: Play all three clips, then choose what you would say.
 - activity: a2
   block: prompt
   item: 0
   role: item_prompt
   step: s2
-  tab: vpravy
+  tab: urok
   text: Your friend has just asked how you're doing, and you're having a good day. Which clip is your turn?
 - activity: a2
   block: opt_0
   item: 0
   role: item_option
   step: s2
-  tab: vpravy
+  tab: urok
   text: Clip 1
 - activity: a2
   block: opt_1
   item: 0
   role: item_option
   step: s2
-  tab: vpravy
+  tab: urok
   text: Clip 2
 - activity: a2
   block: opt_2
   item: 0
   role: item_option
   step: s2
-  tab: vpravy
+  tab: urok
   text: Clip 3
 - activity: a2
   block: explanation
   item: 0
   role: instruction
   step: s2
-  tab: vpravy
+  tab: urok
   text: The reply tells your friend how things are going for you.
 - activity: a2
   block: option_why_0
   item: 0
   role: instruction
   step: s2
-  tab: vpravy
+  tab: urok
   text: This opens a conversation with a friend, and yours is already underway.
 - activity: a2
   block: option_why_1
   item: 0
   role: instruction
   step: s2
-  tab: vpravy
+  tab: urok
   text: This is the positive reply your friend is waiting to hear.
 - activity: a2
   block: option_why_2
   item: 0
   role: instruction
   step: s2
-  tab: vpravy
+  tab: urok
   text: This closes a conversation politely and leaves your friend's question unanswered.
 - activity: a3
   block: instruction
@@ -440,6 +447,15 @@ units:
   step: null
   tab: vpravy
   text: Take each turn aloud. For the middle cues, play both friends.
+- activity: a4
+  block: prompt
+  item: null
+  role: item_prompt
+  step: null
+  tab: vpravy
+  text: If you have a device recorder, record the same two turns from cue four and listen back. Open the Lesson tab and replay
+    all four models to check your turns. Can you say the greeting, the question, the reply and the shop closing again after
+    the clips stop?
 - activity: a4
   block: opt_0
   item: null

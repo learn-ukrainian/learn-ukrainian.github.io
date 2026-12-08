@@ -20,8 +20,8 @@ records:
   - count_by_tab:
       resursy: 1
       slovnyk: 1
-      urok: 0
-      vpravy: 4
+      urok: 2
+      vpravy: 2
     tags: noun:anim:f:v_naz
   id: W-081
   role: drilled
