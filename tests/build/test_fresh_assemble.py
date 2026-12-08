@@ -470,6 +470,8 @@ def test_every_visible_activity_text_has_a_citable_unit(tmp_path, monkeypatch) -
     from types import SimpleNamespace
 
     from scripts.build.fresh.assemble import component_props_from_jsx
+    from scripts.curriculum.resolver.classify import classify_unit
+    from scripts.curriculum.resolver.inputs import Allowlist, ExpandedDocument
     from scripts.review.validate.validate import _Check, _check_locations, _units, tab_bodies
 
     plan = make_plan(lessons=[make_plan_lesson(
@@ -483,7 +485,7 @@ def test_every_visible_activity_text_has_a_citable_unit(tmp_path, monkeypatch) -
     draft = make_draft(
         steps=[{"id": "s1", "blocks": [{"kind": "activity", "ref": ref} for ref in ("a1", "a2")]}],
         activities=[
-            {"id": "a1", "instruction": "Compare both rows.", "examples": ["Row one", "Row two"],
+            {"id": "a1", "instruction": "Compare both rows.", "examples": ["Row one", "А"],
              "prompt": "What changed?"},
             {"id": "a2", "instruction": "Copy both shapes.", "letters": [{"upper": "А", "lower": "а"}]},
             {"id": "a3", "instruction": "Choose the first row.",
@@ -500,6 +502,12 @@ def test_every_visible_activity_text_has_a_citable_unit(tmp_path, monkeypatch) -
         "lessons": [{"n": 1, "entry_sha256": "0" * 64}],
     })
     expanded, provenance = assemble_expanded_document(draft, plan, pack, words, "a1", "sample-slug", 1)
+    [example] = [
+        unit for unit in ExpandedDocument.from_data(expanded).units
+        if unit.activity == "a1" and unit.text == "А"
+    ]
+    [classified] = classify_unit(example, Allowlist.from_records([]))
+    assert classified.needs_lookup
     result = check_9_stress_and_render(
         expanded, draft, plan, pack, words, {"tokens": []}, "a1", "sample-slug", 1,
         repo_root=tmp_path, provenance_doc=provenance,
@@ -522,7 +530,7 @@ def test_every_visible_activity_text_has_a_citable_unit(tmp_path, monkeypatch) -
 
     observe = props_at("urok", "Observe")
     assert [observe["instruction"], observe["prompt"], *observe["examples"]] == [
-        "Compare both rows.", "What changed?", "Row one", "Row two",
+        "Compare both rows.", "What changed?", "Row one", "А",
     ]
     for text in [observe["instruction"], observe["prompt"], *observe["examples"]]:
         assert check("urok", "a1", text) == []

@@ -1370,9 +1370,12 @@ def assemble_expanded_document(
                     add_unit(act_tab, act_step, act_id, None, "prompt", role, span_text, source="writer_prose")
             for idx, example in enumerate(act.get("examples") or []):
                 example = str(example.get("text", "")) if isinstance(example, dict) else str(example)
-                tokens = tokenize(example)
-                # Spaced letter drills are phonetics, even when a letter is also a word.
-                letter_drill = tokens and all(token.kind == "cyrillic" and len(token.lookup) == 1 for token in tokens)
+                # Only adapted letter drills use the phonetics allowlist.
+                letter_drill = (
+                    adapt_letters is not None
+                    and (tokens := tokenize(example))
+                    and all(token.kind == "cyrillic" and len(token.lookup) == 1 for token in tokens)
+                )
                 for role, span_text in _split_inline_spans(example, "phonetics" if letter_drill else "item_prompt"):
                     add_unit(act_tab, act_step, act_id, None, f"opt_{idx}", role, span_text, source="writer_prose")
 

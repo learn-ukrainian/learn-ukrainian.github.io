@@ -462,7 +462,7 @@ def _spans_of_quote(units: dict[tuple, list[dict[str, Any]]], location: dict[str
             continue
         if "activity" in location and key[2] != location["activity"]:
             continue
-        if "item" in location and key[3] != location["item"]:
+        if ("activity" in location or "item" in location) and key[3] != location.get("item"):
             continue
         text, owners = "", []
         for index, span in enumerate(spans):

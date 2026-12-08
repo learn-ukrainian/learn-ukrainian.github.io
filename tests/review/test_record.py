@@ -39,7 +39,7 @@ pytestmark = [pytest.mark.reads_content, pytest.mark.usefixtures("without_disk_s
 LEVEL, SLUG = "a1", "fixture-module"
 PROSE = "lesson prose alpha"
 ITEM = "alpha-item-text"
-ACTIVITY_PROMPT = "Compare both rows."
+ACTIVITY_PROMPT = f"Read {ITEM}."
 
 
 # What a successful call of each rule-required Sources operation returns (rules core P2).
@@ -685,13 +685,27 @@ def test_no_finding_is_dropped_between_the_validator_and_the_database(world: Wor
     }}]
     activity = (
         "<Observe client:only='react' "
-        'examples={JSON.parse(`["Row one"]`)} prompt={"Compare both rows."} '
+        f'examples={{JSON.parse(`["Row one"]`)}} prompt={{{json.dumps(ACTIVITY_PROMPT)}}} '
         f"practice={{JSON.parse(`{json.dumps(practice)}`)}} />"
     )
     page.write_text(
         page.read_text(encoding="utf-8") + f'\n<TabItem label="Activities">\n\n{activity}\n\n</TabItem>\n',
         encoding="utf-8",
     )
+    location = {"tab": "vpravy", "activity": "act-1", "step": None, "span": 0, "start": 0, "record_side": None}
+    provenance = {
+        "provenance_schema": 1,
+        "lesson": {"level": LEVEL, "slug": SLUG, "n": 2},
+        "spans": [
+            {**location, "item": None, "block": "prompt", "role": "item_prompt", "text": ACTIVITY_PROMPT,
+             "end": len(ACTIVITY_PROMPT), "source": "writer_prose", "ref": None, "record_kind": None,
+             "option_origin": None, "is_key": None},
+            {**location, "item": 0, "block": "opt_0", "role": "item_option", "text": ITEM,
+             "end": len(ITEM), "source": "record", "ref": "W-1", "record_kind": "word",
+             "option_origin": "record_derived", "is_key": True},
+        ],
+    }
+    lock.write(world.state_dir / "lesson-2.provenance.yaml", lock.yaml_bytes(provenance))
     world.write_manifests((2,))
     findings = [
         finding("F-01"),
@@ -703,7 +717,7 @@ def test_no_finding_is_dropped_between_the_validator_and_the_database(world: Wor
             "F-06", dimension="activity", locations=[{"tab": "vpravy", "activity": "act-1", "item": 0, "quote": ITEM}]
         ),
         finding(
-            "F-07", dimension="activity", locations=[{"tab": "vpravy", "activity": "act-1", "quote": ACTIVITY_PROMPT}]
+            "F-07", dimension="activity", locations=[{"tab": "vpravy", "activity": "act-1", "quote": ITEM}]
         ),
         finding(
             "F-08", dimension="activity", locations=[{"tab": "vpravy", "quote": "Audio: Sample Speaker"}]
@@ -727,6 +741,8 @@ def test_no_finding_is_dropped_between_the_validator_and_the_database(world: Wor
     assert json.loads(by_id["F-01"]["receipts_json"]) == [returned[0]["evidence"]["receipt"]]
     assert by_id["F-04"]["evidence_kind"] == "unsupported_by_source"
     assert by_id["F-02"]["sub_dimension"] is None and by_id["F-04"]["sub_dimension"] == "calque"
+    assert by_id["F-06"]["layer"] == "word_store"
+    assert by_id["F-07"]["layer"] == "regenerate_lesson"
 
 
 def test_a_database_row_missing_after_the_inserts_rolls_the_attempt_back(
