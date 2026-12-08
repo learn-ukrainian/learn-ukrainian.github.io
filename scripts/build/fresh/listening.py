@@ -323,11 +323,32 @@ def ear_taught_coverage(
 LISTENING_TARGET_PRINTED = "listening_target_printed"
 
 # `page_fields` locations: "<tab>, line <n>" for page text and "<tab>, line <n>, <Tag>.<path>" for props.
-_PAGE_LOCATION = re.compile(r"^(?P<tab>.+?), line (?P<line>\d+)(?:, <[^>]+>\.(?P<path>.+))?$")
+_PAGE_LOCATION = re.compile(r"^(?P<tab>.+?), line (?P<line>\d+)(?:, <(?P<tag>[^>]+)>\.(?P<path>.+))?$")
 # A quiz prints every option of an item, so an option never singles out its key.
 _QUIZ_CHOICE = re.compile(r"^questions\[\d+\]\.options\[\d+\]\.text$")
-# Every scored component shows these only once the learner has answered (site/src/components).
+# These components show their feedback fields only once the learner has answered (site/src/components,
+# packages/activity-kit). Any other component, such as WatchAndRepeat, prints them in view.
 _ANSWER_FEEDBACK = re.compile(r"(?:^|\.)(?:explanation|option_why|optionWhy|why)(?:\[\d+\])?$")
+_FEEDBACK_AFTER_ANSWER = frozenset(
+    {
+        "Anagram",
+        "CountSyllables",
+        "DivideWords",
+        "ErrorCorrection",
+        "FillIn",
+        "GroupSort",
+        "ImageToLetter",
+        "MatchUp",
+        "OddOneOut",
+        "Order",
+        "PickSyllables",
+        "Quiz",
+        "Select",
+        "Translate",
+        "TrueFalse",
+        "Unjumble",
+    }
+)
 _PRACTICE_MODEL = re.compile(r"^examples\[\d+\]$")
 _PRINT_TOKEN = re.compile(r"[^\W_]+(?:['’ʼ][^\W_]+)*")
 _STRESS_MARK = re.compile("[̀́]")
@@ -384,11 +405,11 @@ def printed_listening_target(
     # Imported here: the page reader pulls in the MDX generator, which imports this module's users.
     from scripts.build.fresh.learner_record_ids import component_props_from_jsx, page_fields
 
-    fields: list[tuple[str, int, str | None, str, str]] = []
+    fields: list[tuple[str, int, str | None, str | None, str, str]] = []
     for location, text in page_fields(mdx, lesson_content_only=True):
         if match := _PAGE_LOCATION.match(location):
-            fields.append((match["tab"], int(match["line"]), match["path"], location, text))
-    tab_at = {line: tab for tab, line, _path, _location, _text in fields}
+            fields.append((match["tab"], int(match["line"]), match["tag"], match["path"], location, text))
+    tab_at = {line: tab for tab, line, _tag, _path, _location, _text in fields}
 
     placed: dict[str, tuple[int, str, dict[str, Any]]] = {}
     for activity_id, blocks in activity_jsx.items():
@@ -427,10 +448,12 @@ def printed_listening_target(
                 raise ValueError(f"{LISTENING_TARGET_PRINTED}: activity {activity_id} row {row + 1} has no model")
             target = str(examples[row])
             needle = _target_tokens(target)
-            for field_tab, field_line, path, location, text in fields:
+            for field_tab, field_line, field_tag, path, location, text in fields:
                 if field_tab != tab or not _prints(text, needle):
                     continue
-                if path and (_QUIZ_CHOICE.match(path) or _ANSWER_FEEDBACK.search(path)):
+                if path and (
+                    _QUIZ_CHOICE.match(path) or (field_tag in _FEEDBACK_AFTER_ANSWER and _ANSWER_FEEDBACK.search(path))
+                ):
                     continue
                 if path and _PRACTICE_MODEL.match(path) and field_line in practice_lines:
                     continue
