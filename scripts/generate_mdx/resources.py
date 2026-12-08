@@ -574,13 +574,10 @@ def vocab_items_to_markdown(items: list[dict], header_text: str = "Vocabulary") 
     return '\n'.join(lines)
 
 
-MIN_FLASHCARD_DECK_SIZE = 2
-
-
 def vocab_items_to_components(items: list[dict], header_text: str = "Vocabulary", *,
                               atlas_hrefs: dict[int, str] | None = None,
                               include_card_title: bool = True) -> str:
-    """Tier 1/2 (A1/A2): browsable vocabulary cards plus, from two flashcards up, a flashcard deck."""
+    """Render browsable vocabulary cards plus a flashcard deck of every glossed word."""
     cards = []
     words = []
     for index, item in enumerate(items):
@@ -639,10 +636,9 @@ def vocab_items_to_components(items: list[dict], header_text: str = "Vocabulary"
         f"## {header_text}\n\n"
         f"<VocabCard client:only=\"react\" words={{JSON.parse(`{word_json}`)}}{title_prop} />"
     )
-    # A deck of fewer than two cards only repeats the VocabCard and quizzes nothing:
-    # one glossed word (A1 lesson 1.2 teaches just "мама") would show the learner the
-    # same word twice. The VocabCard alone carries it.
-    if len(cards) < MIN_FLASHCARD_DECK_SIZE:
+    # The VocabCard face shows no meaning; the deck back is where the learner finds
+    # it, so even a single glossed word (A1 lesson 1.2 teaches just "мама") gets a deck.
+    if not cards:
         return block
     return f"{block}\n\n<FlashcardDeck client:only=\"react\" cards={{JSON.parse(`{card_json}`)}} />"
 
