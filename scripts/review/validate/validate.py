@@ -239,10 +239,16 @@ _ACTIVITY_AUDIO_CREDIT = re.compile(
 )
 # Lesson, Vocabulary and Resources print text the expanded units do not hold verbatim: a gloss
 # reference prints as "word (gloss)", and a Resources row joins its title, its credit and the
-# section labels. Every Markdown line of those tabs is visible. Among their component props only
-# the flashcard faces add visible text; VocabCard never shows its `translation` or `pos` prop.
+# section labels. Every Markdown line of those tabs is visible. Of the vocabulary components' props,
+# FlashcardDeck prints its faces and VocabCard its title, headword, question and examples, plus its
+# forms as one comma-joined line when a form differs from the headword (``VocabCard.tsx``).
+# VocabCard never prints `translation`, `pos`, `gender`, the singular `example` or `atlas_href`.
 _TAB_MARKDOWN_LINE = re.compile(r"(?P<label>[^\n,]+), line \d+")
-_VOCABULARY_FIELD = re.compile(r"(?P<label>[^\n,]+), line \d+, <FlashcardDeck>\.cards\[\d+\]\.(?:front|back)")
+_VOCABULARY_FIELD = re.compile(
+    r"(?P<label>[^\n,]+), line \d+, (?:<FlashcardDeck>\.cards\[\d+\]\.(?:front|back)"
+    r"|<VocabCard>\.(?:title|words\[\d+\]\.(?:question|examples\[\d+\]))"
+    r"|(?P<entry><VocabCard>\.words\[\d+\])\.word|(?P<forms_of><VocabCard>\.words\[\d+\])\.forms\[\d+\])"
+)
 # The lesson title, sidebar label, description and job print above the tabs and in navigation.
 # A location quotes them with this key instead of a tab.
 PAGE_HEADER = "page"
@@ -332,6 +338,8 @@ def _rendered_tab_text(root: Path, manifest: dict[str, Any]) -> dict[str, list[s
             continue
         pattern = _RESOURCE_CREDIT if tab == "resursy" else _PLAYER_CREDIT
         rendered[tab] = [fold_quote(unescape(match["credit"])) for match in pattern.finditer(bodies[0])]
+    headwords: dict[str, str] = {}
+    forms: dict[tuple[str, str], list[str]] = {}
     for location, text in page_fields(page, lesson_content_only=True):
         if _PAGE_HEADER_FIELD.fullmatch(location):
             rendered.setdefault(PAGE_HEADER, []).append(fold_quote(text))
@@ -343,8 +351,18 @@ def _rendered_tab_text(root: Path, manifest: dict[str, Any]) -> dict[str, list[s
         else:
             continue
         field_tab = _TAB_BY_LABEL.get(match["label"])
-        if field_tab in tabs_allowed and len(tabs.get(field_tab, [])) == 1:
-            rendered.setdefault(field_tab, []).append(fold_quote(text))
+        if field_tab not in tabs_allowed or len(tabs.get(field_tab, [])) != 1:
+            continue
+        groups = match.groupdict()
+        if groups.get("forms_of"):
+            forms.setdefault((field_tab, location[: match.end("forms_of")]), []).append(text)
+            continue
+        if groups.get("entry"):
+            headwords[location[: match.end("entry")]] = text
+        rendered.setdefault(field_tab, []).append(fold_quote(text))
+    for (field_tab, entry), entry_forms in forms.items():
+        if any(form != headwords.get(entry) for form in entry_forms):
+            rendered.setdefault(field_tab, []).append(fold_quote(", ".join(entry_forms)))
     return rendered
 
 

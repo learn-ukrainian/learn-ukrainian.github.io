@@ -748,10 +748,21 @@ def test_no_finding_is_dropped_between_the_validator_and_the_database(world: Wor
 def test_visible_page_text_outside_units_is_citable(world: World) -> None:
     """Defect class: a sound Contract 2 return is rejected because learner-visible page text has no citation unit.
 
-    The pinned page prints a gloss after a word in Lesson narration, flashcard faces, a Resources row and a title
-    above the tabs; no expanded unit holds any of them verbatim. A prop the component never displays stays uncitable.
+    The pinned page prints a gloss after a word in Lesson narration, flashcard faces, a vocabulary card's forms
+    line and example, a Resources row and a title above the tabs; no expanded unit holds any of them verbatim. A
+    prop the component never displays, or a forms line it hides because it only repeats the headword, stays
+    uncitable.
     """
-    words = [{"word": "word-a", "translation": "hidden-gloss", "pos": "noun"}]
+    words = [
+        {
+            "word": "word-a",
+            "translation": "hidden-gloss",
+            "pos": "noun",
+            "forms": ["word-a", "form-a2"],
+            "examples": ["Example sentence."],
+        },
+        {"word": "word-c", "forms": ["word-c", "word-c"]},
+    ]
     cards = [{"front": "word-a", "back": "card-back"}, {"front": "word-b", "back": "other-back"}]
     (world.page_dir / "2.mdx").write_text(
         '---\ntitle: "Page title text"\n---\n\n'
@@ -767,6 +778,8 @@ def test_visible_page_text_outside_units_is_citable(world: World) -> None:
     visible = [
         ("urok", "word-a (gloss-a)"),
         ("slovnyk", "card-back"),
+        ("slovnyk", "word-a, form-a2"),
+        ("slovnyk", "Example sentence."),
         ("resursy", "Author, «Book», grade 5, p. 9"),
         ("page", "Page title text"),
     ]
@@ -777,8 +790,9 @@ def test_visible_page_text_outside_units_is_citable(world: World) -> None:
     outcome = world.record(world.make_return(2, findings))
     assert outcome.accepted, outcome.rejection_codes
 
-    hidden = world.make_return(2, [finding("F-01", locations=[{"tab": "slovnyk", "quote": "hidden-gloss"}])])
-    assert world.record(hidden).rejection_codes == [codes.LOCATION_NOT_IN_LESSON]
+    for quote in ("hidden-gloss", "word-c, word-c"):
+        hidden = world.make_return(2, [finding("F-01", locations=[{"tab": "slovnyk", "quote": quote}])])
+        assert world.record(hidden).rejection_codes == [codes.LOCATION_NOT_IN_LESSON], quote
 
 
 def test_a_database_row_missing_after_the_inserts_rolls_the_attempt_back(
