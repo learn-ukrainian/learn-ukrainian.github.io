@@ -79,7 +79,8 @@ Size the lesson to its job and content. About 45 minutes of total learner work, 
 - `{{ act.id }}`: type: `{{ act.type }}`, placement: `{{ act.placement }}`, focus: {{ act.focus }}{% if act.error_refs is defined and act.error_refs %}, error_refs: {{ act.error_refs | join(', ') }}{% endif %}{% if act.model is defined and act.model %}, model: {{ act.model }}{% endif %}{% if act.targets is defined %}
   - Binding targets: {{ act.targets | literal_json }}. Scored keys and word target_record values come from these records; unscored presentations use these words. Distractors and excluded words are not targets. An empty list has no word targets; focus cannot override this declaration.{% endif %}{% if act.options is defined %}
   - Binding options: {{ act.options | literal_json }}. Use only this closed pool for Cyrillic printed choices, preserving NFC and exact case; item subsets and permutations are allowed. Focus and recordings cannot expand the pool.{% endif %}{% if act.learner_reads is defined %}
-  - Binding learner_reads: {{ act.learner_reads | literal_json }}. The learner reads only this declared pack print (the complete record for an id, or its selected words); teacher framing and focus cannot expand it.{% endif %}
+  - Binding learner_reads: {{ act.learner_reads | literal_json }}. The learner reads only this declared pack print (the complete record for an id, or its selected words); teacher framing and focus cannot expand it.{% endif %}{% if act.item_kinds is defined %}
+  - Binding item order and records: {{ act.item_kinds | literal_json }}.{% endif %}
 {% endfor %}
 
 ### Inventory
@@ -167,6 +168,11 @@ No prior built lessons provided.
 
 For each activity declared in the plan, format items strictly according to these schemas:
 
+{% if level == "a1" %}
+- Follow `item_kinds` when the plan declares it. Emit exactly one choice item per declaration in order. A1 true-false stays `comprehension`. Use `listening` only in quizzes.
+- For a record-derived item, emit only `kind`, `options_from`, `question`, `explanation`, and `option_why`. These item fields replace the normal option and key fields below. The engine resolves the plan's references and derives the option values, key, and media. Keep feedback in the plan's option-record order or numerical order for computed options. Leave the references, host, option values, media URLs, and key in the plan and records.
+
+{% endif %}
 {% for act_type, shape in activity_item_shapes.items() %}
 ### Type `{{ act_type }}`
 - **Required Properties**: {{ shape.required | join(', ') }}

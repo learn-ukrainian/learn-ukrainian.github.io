@@ -583,6 +583,11 @@ VALID_CASES = [
     Case("valid_checkpoint", build=build_checkpoint),
     Case("valid_closing_shape_b", build=build_shape_b, notes=frozenset({codes.CLOSING_SHAPE_B_NEEDS_PLAN_REVIEW})),
     Case(
+        "closing_shape_b_three_teach_lessons",
+        build=build_shape_b_three_teach,
+        notes=frozenset({codes.CLOSING_SHAPE_B_NEEDS_PLAN_REVIEW}),
+    ),
+    Case(
         "true_false_on_dialogue_step",
         mutate=_mutate(lambda p, pk, w: (_define_true_false(p, "a4"), _practice_add(p, "s3", "a4"))),
     ),
@@ -614,11 +619,6 @@ FAILING_CASES = [
         "closing_shape_invalid_teach_last",
         mutate=_mutate(lambda p, pk, w: p["lessons"][1].__setitem__("kind", "teach")),
         expected=frozenset({codes.CLOSING_SHAPE_INVALID, codes.RECAP_TASK_ORDER}),
-    ),
-    Case(
-        "closing_shape_b_three_teach_lessons",
-        build=build_shape_b_three_teach,
-        expected=frozenset({codes.CLOSING_SHAPE_INVALID}),
     ),
     Case(
         "closes_with_recap_not_last",
@@ -1165,8 +1165,27 @@ def test_render_text_prints_activity_report_per_lesson_not_only_module(tmp_path:
     assert "has_workbook=True" in lesson_1_line
 
 
-def test_code_registry_matches_produced_codes(tmp_path: Path) -> None:
-    produced: set[str] = set()
+@pytest.fixture
+def draft_invalid_step_id_report(tmp_path: Path) -> Report:
+    plan, pack, words = build_legacy_base()
+    recap = plan["lessons"][-1]
+    recap["steps"][0]["id"] = "p1"
+    recap["dialogue"]["step"] = "p1"
+    world = write_world(tmp_path / "draft-invalid-step-id", plan, pack, words)
+    return validate_plan(LEVEL, SLUG, plan_path=world.plan_path)
+
+
+def test_plan_validation_rejects_step_ids_the_draft_schema_refuses(draft_invalid_step_id_report: Report) -> None:
+    """Defect class: plan validation admits recap step IDs that the writer contract rejects."""
+    report = draft_invalid_step_id_report
+    assert [(failure.code, failure.lesson, failure.step) for failure in report.failures] == [
+        ("draft_step_id_invalid", 2, "p1"),
+    ], report.render_text()
+    assert "schemas/lesson-draft-a1-v1.schema.json" in report.inputs
+
+
+def test_code_registry_matches_produced_codes(tmp_path: Path, draft_invalid_step_id_report: Report) -> None:
+    produced = draft_invalid_step_id_report.codes()
     for index, case in enumerate(ALL_CASES):
         produced |= run_case(tmp_path / f"case-{index}", case).codes()
     from tests.curriculum.test_plan_validate_cross import produced_cross_codes
