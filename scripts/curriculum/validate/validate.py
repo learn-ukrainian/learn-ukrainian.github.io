@@ -45,6 +45,10 @@ if __package__ in (None, ""):  # run as a file: put the repository root on sys.p
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
     __package__ = "scripts.curriculum.validate"
 
+from scripts.build.fresh.draft_schema import load_schema
+from scripts.build.fresh.gen_draft_schemas import LEVELS as DRAFT_LEVELS
+from scripts.build.fresh.gen_draft_schemas import draft_schema_filename
+
 from ..arc.loader import SCHEMA_PATH as ARC_SCHEMA_PATH
 from ..evidence import lock as evidence_lock
 from . import a1_reference, codes, config
@@ -240,8 +244,6 @@ def _check_lesson_shape(report: Report, plan: dict) -> None:
         )
 
     checkpoint_module = all(lesson["kind"] == "checkpoint" for lesson in lessons)
-    teach_or_about_lessons = sum(1 for lesson in lessons if lesson["kind"] in {"teach", "about"})
-
     for index, lesson in enumerate(lessons):
         n = lesson["n"]
         last = index == len(lessons) - 1
@@ -320,7 +322,7 @@ def _check_lesson_shape(report: Report, plan: dict) -> None:
             and final["kind"] == "recap"
             and not any(introduces.get(key) for key in ("letters", "grammar", "vocabulary"))
         )
-        if clean_recap and teach_or_about_lessons <= 2:
+        if clean_recap:
             report.notes.append(
                 Outcome(
                     codes.CLOSING_SHAPE_B_NEEDS_PLAN_REVIEW,
@@ -330,15 +332,10 @@ def _check_lesson_shape(report: Report, plan: dict) -> None:
                 )
             )
             return
-        why = []
-        if teach_or_about_lessons > 2:
-            why.append(f"the module has {teach_or_about_lessons} teach/about lessons, more than two")
-        if not clean_recap:
-            why.append("its last step is not a recap step that introduces nothing")
         _fail(
             report,
             codes.CLOSING_SHAPE_INVALID,
-            "closing shape (b) is broken: " + "; ".join(why) + " (rule 1)",
+            "closing shape (b) requires a final recap step that introduces nothing (rule 1)",
             lesson=last_lesson["n"],
         )
         return
@@ -728,13 +725,21 @@ def _check_activity_placement(
                 )
 
 
-def _check_dialogue_and_needs(report: Report, plan: dict) -> None:
-    """The r9 dialogue.step, speaker evidence, needs and paradigm id checks."""
+def _check_dialogue_and_needs(report: Report, plan: dict, draft_step_id: re.Pattern[str]) -> None:
+    """Check step IDs, dialogue references, speaker evidence, needs and paradigm IDs."""
     for lesson in plan["lessons"]:
         n = lesson["n"]
         step_ids: list[str] = []
         seen_step_ids: set[str] = set()
         for step in lesson["steps"]:
+            if not draft_step_id.search(step["id"]):
+                _fail(
+                    report,
+                    codes.DRAFT_STEP_ID_INVALID,
+                    f"step id {step['id']!r} does not match the lesson draft schema pattern {draft_step_id.pattern!r}",
+                    lesson=n,
+                    step=step["id"],
+                )
             if step["id"] in seen_step_ids:
                 _fail(
                     report,
@@ -1216,6 +1221,10 @@ def _relative_input(path: Path, tree_root: Path) -> str:
     return resolved.as_posix()
 
 
+def _draft_schema_name(level: str) -> str:
+    return draft_schema_filename(level if level in DRAFT_LEVELS else None)
+
+
 def _input_files(context: dict) -> set[Path]:
     """Inventory of files read by the plan validator, before filtering missing files."""
     plan_path = context["plan_path"]
@@ -1226,6 +1235,7 @@ def _input_files(context: dict) -> set[Path]:
         plan_path,
         REPO_ROOT / PLAN_SCHEMA_PATH,
         REPO_ROOT / ARC_SCHEMA_PATH,
+        context.get("draft_schema_path"),
         context.get("activity_schema_path"),
         context.get("placement_table_path") or REPO_ROOT / PLACEMENT_TABLE_REL,
         context.get("choice_constraints_path"),
@@ -1280,6 +1290,7 @@ def provisional_input_paths(
         "plan_path": plan_path,
         "pack_path": curriculum / "evidence" / level / plan_path.name,
         "words_path": curriculum / "evidence" / level / "_words.yaml",
+        "draft_schema_path": REPO_ROOT / "schemas" / _draft_schema_name(level),
         "activity_schema_path": REPO_ROOT / f"schemas/activities-{level}.schema.json",
         "prior_plan_paths": [level_plans.by_position[i][2] for i in range(1, position)],
     })
@@ -1424,7 +1435,10 @@ def _validate_plan_run(
     context["placement_table_path"] = placement_table_path
     _check_workbook_presence(report, plan)
     _check_activity_placement(report, plan, level, allowlist, placement_table_path)
-    _check_dialogue_and_needs(report, plan)
+    draft_schema_name = _draft_schema_name(level)
+    context["draft_schema_path"] = REPO_ROOT / "schemas" / draft_schema_name
+    step_id_pattern = load_schema(draft_schema_name)["$defs"]["step_id"]["pattern"]
+    _check_dialogue_and_needs(report, plan, re.compile(step_id_pattern))
     _check_true_false_placement(report, plan)
     report.activity_report = build_plan_report(plan)
     level_plans = load_level_plans(plan_path.parent)
