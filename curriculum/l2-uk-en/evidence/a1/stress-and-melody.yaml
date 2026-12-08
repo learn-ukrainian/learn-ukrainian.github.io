@@ -123,8 +123,7 @@ texts:
     page: 51
     row_sha256: bfb641c2c416fc52aee37885580413b82f68755a03c9f35e6969b0c1bd489a94
     section_id: 51411
-  supports: Use the descriptions of whole-sentence intonation in statements, questions and exclamations for the unscored English-language
-    preview in lesson 4, step s1.
+  supports: Ground the example contours for statements, questions and exclamations in L4.2 and L4.3.
 - id: T-114
   quote: Замок замкнула я на замок.
   sha256: a9aed4fe94935db6f26a31f57c64d2952ff7085cc014f2acc79e71ef70ba2b5f
@@ -223,13 +222,14 @@ videos:
     SHA-256 d3959699d230ee1d96e577b780b078fff5f039dd834475c419c8dbae90691d89. Publisher page credit Ukrainian Lessons team.
 - audio_source:
     author: Anna Ohoiko, Ukrainian Lessons
-    url: https://www.ukrainianlessons.com/episode5/
+    url: https://www.ukrainianlessons.com/episode211/
   channel: Anna Ohoiko, Ukrainian Lessons
   checked: null
   id: V-401
-  title: Word stress (episode 5)
-  url: https://www.ukrainianlessons.com/episode5/
-  use: Optional further listening for word stress. This episode is not the worked castle and lock contrast.
+  title: Ukrainian Lessons Podcast 6-211, Word stress in Ukrainian
+  url: https://www.ukrainianlessons.com/episode211/
+  use: Anna Ohoiko discusses stress placement and meanings that change with stress in slow Ukrainian. Optional listening for
+    later study. No matched castle and lock recording is cited.
 - audio_source:
     author: Anna Ohoiko, Ukrainian Lessons
     url: https://www.ukrainianlessons.com/episode35/

@@ -344,7 +344,9 @@ lessons:
     kind: teach
     teach: Model У тебе є брат? and У тебе є сестра? For yes use Так. and a whole line beginning У мене є… with the
       known sibling noun. For no use Ні. Show two contrasting fictional profiles, then hide the answer portion during
-      the information gap. Do not elicit numerals, a negative genitive, or a full family inventory.
+      the information gap. Do not elicit numerals, a negative genitive, or a full family inventory. The printed possession
+      frames require contextual stress. The fresh-build stress resolver must select the first vowel of each pronoun
+      after the preposition. Confirm that reading before building or publishing these rows.
     introduces:
       grammar: []
       letters: []

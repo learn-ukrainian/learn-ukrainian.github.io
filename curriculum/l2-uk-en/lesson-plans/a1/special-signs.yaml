@@ -231,6 +231,8 @@ lessons:
     - a1
     teach: Play the two alphabet clips and isolate their two-sound word openings. Teach capital and small shapes before
       using any new letter in print. Keep any alphabet example used for listening apart from the spelling practice.
+      Place the short English direction beside its Ukrainian letters or labels. Use the same bilingual cue beside the
+      guided practice.
     uses:
       grammar: []
       vocabulary: []
@@ -279,8 +281,8 @@ lessons:
     - W-177
     - W-178
     type: observe
-  - focus: Use the two printed labels to model the end of each word. Trace the sign that goes after the consonant in
-      the animal name. Say the same two words after the teacher's model.
+  - focus: Use the two printed labels to show the ending. Trace the sign that goes after the consonant in the animal
+      name. Say the same two words after hearing the models in the guided comparison.
     id: a2
     learner_reads: []
     placement: inline
@@ -377,7 +379,8 @@ lessons:
     - a2
     teach: Play and compare the two credited endings. The teacher models Ь in writing, with its capital and small forms.
       Trace the small form after the last consonant of the animal label. Show the sign as a marker of the last consonant,
-      with no separate sound. Give one slow handwritten model and then compare it with the printed shape.
+      with no separate sound. Give one slow handwritten model and then compare it with the printed shape. Place the
+      short English direction beside its Ukrainian letters or labels. Use the same bilingual cue beside the guided practice.
     uses:
       grammar: []
       vocabulary: []
@@ -520,7 +523,8 @@ lessons:
     teach: Play the ball model and the familiar backpack label. Use prepared words to hear the separate sounds marked
       by the apostrophe in the ball label. The backpack label has connected pronunciation at that point. Teach where
       to put the apostrophe in the short ball and five models. Use the five label only as a spelling model with two
-      signs. Contrast the apostrophe with the soft sign from the previous lesson.
+      signs. Contrast the apostrophe with the soft sign from the previous lesson. Place the short English direction
+      beside its Ukrainian letters or labels. Use the same bilingual cue beside the guided practice.
     uses:
       grammar: []
       vocabulary: *id001

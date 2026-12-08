@@ -150,10 +150,10 @@ lessons:
   - id: a4
     type: observe
     placement: workbook
-    focus: One optional, unscored item for the castle and lock pair. Link the Ukrainian Lessons episode 5 publisher
-      page at this row. Use the two meanings and stress marks in the print example for reading. The podcast gives other
-      stress practice. It does not supply the matched pair. The task remains complete if skipped. Render this as one
-      visible information row without a Check button. Point to the named linked resource in Resources.
+    focus: One optional, unscored note for the matched castle and lock recording. Link Anna Ohoiko’s Ukrainian Lessons
+      episode 211 on word stress. Label it further listening in slow Ukrainian for later study. Use the illustrated
+      contrast for the lesson itself. Keep the link in one visible information row without a Check button and name the
+      linked resource in Resources.
     targets: []
     learner_reads: []
   videos:
@@ -280,6 +280,8 @@ lessons:
       incidental:
       - evidence: W-322
         lemma: справа
+      - evidence: W-053
+        lemma: а
       recycled:
       - W-074
       - W-279
@@ -290,8 +292,8 @@ lessons:
   - id: s1
     kind: teach
     teach: Write a four- or five-turn exchange between peers meeting for coffee. Reuse Привіт!, Як справи?, Добре. and
-      Це кава? where they fit. Make a short return question an echo of the preceding greeting question. Show two optional
-      ways to respond using the known words and pick a punctuated model for each. Frame any exclamation as a pleased
+      Це кава? where they fit. After the answer, use А як справи? to hand the first check-in question back to the other
+      speaker. Use the two model contours and punctuation to clarify the intentions. Frame any exclamation as a pleased
       reaction in the situation.
     introduces:
       grammar: []
@@ -364,8 +366,9 @@ lessons:
   - id: a2
     type: order
     placement: workbook
-    focus: One four-turn sequence. Put greeting, check-in question, answer and return question into the order supported
-      by the printed turn links. Omit a second exchange if both orders would make sense.
+    focus: One four-turn sequence. Put the greeting, initial check-in question, answer and return question into the
+      order supported by their content. Use А як справи? after the answer. The return question hands the conversation
+      back to the first speaker.
     targets:
     - W-074
     - W-279
@@ -400,4 +403,4 @@ lessons:
   closes_with_recap: true
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/stress-and-melody.yaml
-  sha256: c1015c188b499726780ec9f985a4cb1da0d569355bb3f5541ce6c4ed22796c0a
+  sha256: 4a4d54ac94b32b9c88f648b78e11b972814ba6bc5dc0a4016d69cd56a60f0cf0

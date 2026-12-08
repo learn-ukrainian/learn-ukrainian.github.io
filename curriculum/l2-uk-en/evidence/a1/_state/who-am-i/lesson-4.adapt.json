@@ -95,7 +95,7 @@
   ],
   "fixes": {
     "P5-D1": "Teach two origin replies as written whole frames with guided speaking. Keep the two separate recorded replies optional, with a related credited publisher link. Save the case rule for its lesson.",
-    "D6": "Use two guided whole phrases, two place-to-response matches, two guided replies, and one optional publisher pointer. End with the planned name-and-origin card.",
+    "D6": "Use two guided whole phrases, two place-to-response matches, two guided rows that produce both the question and the answer, and one optional pointer. The name-and-origin card ends with both speakers asking and answering.",
     "audio-dependence": "A listening answer must require sound. Use neutral stems, keep the same plausible options across comparable items, vary playback order away from the order of the teaching models, and avoid identifiable speaker, source or duration differences. Keep audio on the activity's tab; a learner must be able to play before an answer appears. Use a neutral number for a dictation clip and reveal its printed model only for comparison after writing. Mark model-led copy and speak work as guided. Do not give away register, identity, occupation or origin in the direction beside a scored clip. A role cue can guide a learner's own spoken answer after the recorded example."
   }
 }

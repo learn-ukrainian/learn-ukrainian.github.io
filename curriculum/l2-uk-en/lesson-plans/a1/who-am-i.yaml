@@ -228,10 +228,10 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Use two named adult cards. Ask Хто це? and model Це Ніна. or Це Іван. Keep Що це? as a one-item contrast
-      with a familiar book. First name each person in print, then ask the learner to point, say the name, and write
-      a label. Recycle the same two names later. Use familiar photo-card cues and simple Ukrainian, with a short English
-      aid for contrasting the questions.
+    teach: Use two portrait cards of adults who are absent from the conversation. Show Ім'я as the card field. Ask Хто
+      це? and model Це Ніна. or Це Іван. Keep Що це? as a one-item contrast with a familiar book. First name each person
+      in print, then ask the learner to point, say the name, and write a label. Recycle the two known names later. Use
+      familiar photo-card cues and simple Ukrainian, with a short English aid for contrasting the questions.
     introduces:
       grammar: []
       letters: []
@@ -307,16 +307,16 @@ lessons:
   dialogue:
     step: s1
     situation: Point to one of two named portrait cards.
-    setting: Two cards with simple fictional profiles.
+    setting: Two adults are looking at cards of two people who are absent from the conversation.
     speakers:
-    - name: Ніна
+    - name: Марія
       role: person identifying the card
       gender: f
-      evidence: W-091
-    - name: Іван
+      evidence: W-141
+    - name: Панас
       role: person asking the question
       gender: m
-      evidence: W-093
+      evidence: W-100
     register: informal
     target_grammar: A person question and a short pointing reply with a known name.
     evidence:
@@ -325,7 +325,7 @@ lessons:
   slug: say-what-you-do
   title: Say what you do
   kind: teach
-  job: Say a short role reply that fits a chosen adult or teen persona.
+  job: Say a short role reply that fits a chosen adult persona.
   rationale: The already modelled introduction can add one role. Teach only two paired role labels and full sentences
     for each, without pronoun-table recall.
   inventory:
@@ -354,9 +354,10 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Model Я студент. / Я студентка. and Я лікар. / Я лікарка. Teach both forms with persona labels and use the
-      exact variants in practice. Establish the word meaning and key vowel before the role card. Use a written or spoken
-      reply as the output. Use the textbook and episode as teaching references without reproducing the private notes.
+    teach: Model Я студент. / Я студентка. and Я лікар. / Я лікарка. A student card depicts an adult studying at university.
+      A physician card depicts an adult working as a doctor. Key both role forms to the person's own label in each pair.
+      Use a written or spoken reply. Use the textbook and episode as teaching references without reproducing the private
+      notes.
     introduces:
       grammar: []
       letters: []
@@ -414,7 +415,8 @@ lessons:
     type: observe
     placement: workbook
     focus: Two guided role-card exchanges. Ask for the role using an English cue and reply with one of the model lines.
-      Use one teen learner and one adult physician; let the learner pick each persona from the offered cards.
+      Use one adult university student and one adult physician. The learner picks a fitting persona from each pair of
+      cards.
     targets:
     - W-001
     - W-226
@@ -468,9 +470,8 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Model Звідки ти? and pair it with Я з України. or Я з Канади. Present the two place names on cards before
-      showing how each whole reply sounds in rehearsal. Highlight the endings as part of these two expressions. Offer
-      the learner an exact place label from a teacher or use either model place, with no free formation of new endings.
+    teach: Model Звідки ти? and pair it with Я з України. or Я з Канади. Present the two place cards before rehearsing
+      each complete reply. Highlight the endings inside these two expressions. For self-study, offer either model place.
       Use short English support for the cue and feedback.
     introduces:
       grammar: []
@@ -509,13 +510,14 @@ lessons:
       id: name-and-origin-card
       action: personalize
       context_en: You are making a name and origin card for a new conversation partner.
-      instruction_en: Pick a name and one taught place. Write the two lines and answer the origin question using the
-        place on your card.
+      instruction_en: Pick a name and one taught place. Write the two lines on your card. Ask a partner or a fictional
+        person on another card where they are from, then answer the same question from your own card.
       response_mode: spoken_or_written
       success_criteria_en:
       - The card identifies a person by the chosen name.
       - The reply identifies the same place as the card.
       - The reply uses the complete modelled form for that place.
+      - The exchange includes a complete origin question addressed to the other person.
       learner_reads: []
   consolidation:
   - a2
@@ -546,8 +548,10 @@ lessons:
   - id: a3
     type: observe
     placement: workbook
-    focus: Two guided response rows. Use a place card to answer the printed origin question and write a line under the
-      familiar name field. Compare with the checked complete phrase before speaking.
+    focus: Two guided ask-and-answer rows. In the first row, say Звідки ти? to a partner or a fictional person on another
+      card and then reveal the full model reply. In the second, answer that question from your own place card. Write
+      the answer under the familiar name field. Compare with the checked complete phrase before speaking. Swap roles
+      if working with a partner.
     targets:
     - W-183
     - W-195
