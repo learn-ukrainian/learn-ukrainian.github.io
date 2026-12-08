@@ -2490,6 +2490,7 @@ def test_glossless_proper_name_keeps_vocab_card_but_has_no_flashcard(pos):
     mdx = vocab_items_to_components([
         {"lemma": "Ніна", "translation": "", "pos": pos, "atlas_href": None},
         {"lemma": "sample", "translation": "example", "pos": "noun", "atlas_href": None},
+        {"lemma": "other", "translation": "another", "pos": "noun", "atlas_href": None},
     ])
     assert '"word":"Ніна"' in mdx
     assert '"front":"Ніна"' not in mdx
@@ -2501,6 +2502,7 @@ def test_proper_name_with_gloss_remains_in_flashcard_deck():
 
     mdx = vocab_items_to_components([
         {"lemma": "Name", "translation": "a name", "pos": "propn", "atlas_href": None},
+        {"lemma": "other", "translation": "another", "pos": "noun", "atlas_href": None},
     ])
     assert '"front":"Name","back":"a name"' in mdx
 

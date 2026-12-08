@@ -167,8 +167,8 @@ references:
     assert "draft: true" not in mdx
     assert "<DialogueBox" in mdx
     assert "<VocabCard" in mdx
-    assert "<FlashcardDeck" in mdx
-    assert mdx.index("<VocabCard") < mdx.index("<FlashcardDeck")
+    # The fixture teaches one word: its VocabCard stands alone, a one-card deck only repeats it.
+    assert "<FlashcardDeck" not in mdx
 
     lesson_tab = _tab_item(mdx, "Урок — Lesson")
     activities_tab = _tab_item(mdx, "Вправи — Activities")
