@@ -541,7 +541,7 @@ def test_eligibility_refuses_a_pin_in_the_measurement_tree(tmp_path: Path, monke
     ):
         rel = target.relative_to(root).as_posix()
         pinned = json.loads(json.dumps(doc))
-        _repoint(root, pinned, "inputs.plan", rel, target.read_bytes())
+        _repoint(root, pinned, "inputs.slice", rel, target.read_bytes())
         codes = [refusal.code for refusal in pin_refusals(pinned, root)]
         assert codes and set(codes) <= {
             "pin_outside_module_paths",
@@ -552,5 +552,5 @@ def test_eligibility_refuses_a_pin_in_the_measurement_tree(tmp_path: Path, monke
         }, rel
         with pytest.raises(PinIneligibleError):
             render_prompt(pinned, repo_root=root)
-        _repoint(root, pinned, "inputs.plan", rel, target.read_bytes())
+        _repoint(root, pinned, "inputs.slice", rel, target.read_bytes())
     assert os.path.isdir(measurement)

@@ -233,9 +233,35 @@ def is_fresh_generated(mdx_path: Path, staged: bool = False) -> bool:
             data = _page_bytes(PROJECT_ROOT / relative, staged)
             if data is None or hashlib.sha256(data).hexdigest() != pin["sha256"]:
                 return False
+        if doc.get("manifest_schema") == 2 and not _slice_is_current(doc, state, staged):
+            return False
     except (KeyError, TypeError, ValueError, yaml.YAMLError, AttributeError):
         return False
     return True
+
+
+def _slice_is_current(doc: dict, state: Path, staged: bool) -> bool:
+    """The pinned slice snapshot (hash-checked above) equals the slice re-projected from the audited sources.
+
+    The snapshot is immutable, so its hash alone cannot see a later edit to the lesson's own plan entry, cited
+    records or lock entry; the projection reads the same staged or working-tree bytes as the rest of the audit.
+    """
+    from scripts.build.fresh.manifest import project_lesson_slice
+
+    def read(path: Path) -> bytes:
+        data = _page_bytes(path, staged)
+        if data is None:
+            raise FileNotFoundError(path)
+        return data
+
+    recorded = yaml.safe_load(_page_bytes(PROJECT_ROOT / doc["inputs"]["slice"]["path"], staged) or b"")
+    try:
+        live = project_lesson_slice(
+            PROJECT_ROOT, doc["level"], doc["slug"], doc["lesson"], state / "lessons.lock.yaml", read=read
+        )
+    except OSError:
+        return False
+    return isinstance(recorded, dict) and live == recorded
 
 def has_generator_change(changed_files: set[Path]) -> bool:
     """Return true when the MDX generator itself is part of the change set."""

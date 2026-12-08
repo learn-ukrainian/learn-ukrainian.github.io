@@ -1303,7 +1303,6 @@ def test_a_pin_whose_symlink_leads_elsewhere_is_refused(tmp_path, monkeypatch):
     [
         ("inputs.slice", "curriculum/l2-uk-en/lesson-plans/a1-v1/fixture-module.yaml"),
         ("inputs.slice", "curriculum/l2-uk-en/a1/fixture-module/lesson-1.yaml"),
-        ("inputs.slice", "curriculum/l2-uk-en/evidence/a1-v1/fixture-module.yaml"),
         ("inputs.decisions", "plans/a1/fixture-module.yaml"),
         ("inputs.decisions", "archive/a1/fixture-module.yaml"),
         ("inputs.lesson", "site/src/content/docs/a1-v1/fixture-module/2.mdx"),

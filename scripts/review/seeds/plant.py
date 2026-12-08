@@ -24,6 +24,7 @@ from scripts.build.fresh.regeneration import load_ledger
 from scripts.curriculum.evidence import lesson_lock, lock
 from scripts.curriculum.resolver.receipts import requirement_receipt_path
 from scripts.curriculum.validate.loader import PlanError
+from scripts.review.digest.generator import GENERATOR_VERSION
 from scripts.review.prompts.eligibility import pin_refusals
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -209,6 +210,9 @@ def plant_seed(
         or manifest.changed_inputs(baseline, source)
     ):
         raise PlantError("the source lesson's attempt manifest is stale or ineligible")
+    if baseline.get("digest_generator_version") != GENERATOR_VERSION:
+        # The seeded rebuild writes a current-generator module digest, which can never equal an older one.
+        raise PlantError("the source lesson predates the current module digest generator; rebuild it before planting")
     pins = dict(baseline["inputs"])
     if baseline["manifest_schema"] == 2:
         # A schema-2 baseline pins its slice of the shared files (#13803); the baseline is proven fresh above,
@@ -285,6 +289,12 @@ def plant_seed(
     if (source / receipt).exists():
         _copy_input(source, root, receipt)
         _copy_input(source, root, Path(f"{receipt}.lock"))
+    if baseline["manifest_schema"] == 2:
+        # The baseline's slice is current (checked above), so whole-file drift outside it is no change to this
+        # lesson's inputs; the disposable draft echoes the whole files the seeded build reads (#13803).
+        for key, name in (("plan_sha256", "plan"), ("pack_lock", "pack"), ("words_lock", "words")):
+            if key in draft["inputs"]:
+                draft["inputs"][key] = pins[name]["sha256"]
     scoring.write_private(seeded_draft, lock.yaml_bytes(draft), exclusive=True)
     lesson_lock.write_lesson_lock(level, slug, repo_root=root)
     plan, _, pack, words, _ = _load_lesson_data(level, slug, n, repo_root=root)

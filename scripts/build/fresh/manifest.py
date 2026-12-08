@@ -50,6 +50,7 @@ import json
 import os
 import re
 import tempfile
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -394,25 +395,46 @@ def _learner_state_change(doc: dict[str, Any], root: Path) -> dict[str, Any] | N
     }
 
 
-def _read_yaml(root: Path, path: Path, boundary: str) -> Any:
+SliceReader = Callable[[Path], bytes]
+"""Returns a slice source's bytes, raising ``OSError`` when it is absent (the working tree by default)."""
+
+
+def _source_bytes(root: Path, target: Path, read: SliceReader) -> bytes:
+    try:
+        return read(target)
+    except OSError as error:
+        raise ManifestInputError(target, "slice source missing", root) from error
+
+
+def _read_yaml(root: Path, path: Path, boundary: str, read: SliceReader) -> Any:
     target = checked_existing_path(root, path, boundary)
-    if not target.is_file():
-        raise ManifestInputError(target, "slice source missing", root)
-    return yaml.safe_load(target.read_bytes())
+    return yaml.safe_load(_source_bytes(root, target, read))
 
 
-def _locked_document(root: Path, path: Path) -> tuple[str, dict[str, Any]]:
-    """A mapping read from a file whose bytes must agree with its lock sidecar, with its repository path."""
+def _locked_document(root: Path, path: Path, read: SliceReader) -> tuple[str, dict[str, Any]]:
+    """A mapping parsed from the exact bytes that agree with its lock sidecar, with its repository path.
+
+    The data is read once, checked against the sidecar and parsed from that buffer, so a writer replacing the file
+    between the check and the parse cannot slip in bytes the sidecar never recorded (``lock.write`` replaces the
+    data first, so a torn pair reads as a mismatch).
+    """
     target = checked_existing_path(root, path, EVIDENCE_ROOT)
-    if not lock.check(target):
+    data = _source_bytes(root, target, read)
+    try:
+        sidecar = read(Path(f"{target}.lock"))
+    except OSError:
+        sidecar = b""
+    if sidecar != f"{hashlib.sha256(data).hexdigest()}\n".encode("ascii"):
         raise ManifestInputError(target, "lock mismatch", root)
-    document = yaml.safe_load(target.read_bytes())
+    document = yaml.safe_load(data)
     if not isinstance(document, dict):
         raise ManifestInputError(target, "slice source is not a mapping", root)
     return target.relative_to(root).as_posix(), document
 
 
-def project_lesson_slice(root: Path, level: str, slug: str, n: int, lessons_lock: Path) -> dict[str, Any]:
+def project_lesson_slice(
+    root: Path, level: str, slug: str, n: int, lessons_lock: Path, read: SliceReader = Path.read_bytes
+) -> dict[str, Any]:
     """The lesson's own slice of its module plan, evidence pack, word store and lessons lock.
 
     ``plan`` holds the module fields a lesson build reads (``SLICE_PLAN_FIELDS``), the lesson's entry, and its
@@ -421,7 +443,8 @@ def project_lesson_slice(root: Path, level: str, slug: str, n: int, lessons_lock
     (``scripts.build.fresh.cli._load_cited_records``), so they are the records the writer and the reviewer
     receive; each file must agree with its lock sidecar. ``lessons_lock`` holds the lesson's lock entry: its
     per-record hashes and the shared source identities its ``entry_sha256`` covers. Every section names its
-    source path. Raises ``ManifestInputError`` naming the file when a source is missing or invalid.
+    source path. ``read`` supplies each source's bytes (the parity audit passes staged index bytes). Raises
+    ``ManifestInputError`` naming the file when a source is missing or invalid.
     """
     from scripts.build.fresh.cli import _load_cited_records
 
@@ -429,19 +452,19 @@ def project_lesson_slice(root: Path, level: str, slug: str, n: int, lessons_lock
     plans = root / "curriculum/l2-uk-en/lesson-plans" / level
     evidence = root / EVIDENCE_ROOT / level
     plan_path = checked_existing_path(root, plans / f"{slug}.yaml", "curriculum/l2-uk-en/lesson-plans")
-    plan = _read_yaml(root, plan_path, "curriculum/l2-uk-en/lesson-plans")
+    plan = _read_yaml(root, plan_path, "curriculum/l2-uk-en/lesson-plans", read)
     listed = plan.get("lessons") if isinstance(plan, dict) else None
     lessons: list[Any] = listed if isinstance(listed, list) else []
     index = next((i for i, item in enumerate(lessons) if isinstance(item, dict) and item.get("n") == n), None)
     if index is None:
         raise ManifestInputError(plan_path, f"plan has no lesson {n}", root)
     entry = lessons[index]
-    pack_rel, pack_doc = _locked_document(root, evidence / f"{slug}.yaml")
-    words_rel, words_doc = _locked_document(root, evidence / "_words.yaml")
+    pack_rel, pack_doc = _locked_document(root, evidence / f"{slug}.yaml", read)
+    words_rel, words_doc = _locked_document(root, evidence / "_words.yaml", read)
     resolved = _load_cited_records(entry, pack_doc, words_doc)
     word_ids = {record.get("id") for record in words_doc.get("words") or [] if isinstance(record, dict)}
     lock_path = checked_existing_path(root, lessons_lock, EVIDENCE_ROOT)
-    lock_doc = _read_yaml(root, lock_path, EVIDENCE_ROOT)
+    lock_doc = _read_yaml(root, lock_path, EVIDENCE_ROOT, read)
     lock_entry = next(
         (item for item in (lock_doc or {}).get("lessons") or [] if isinstance(item, dict) and item.get("n") == n), None
     )
