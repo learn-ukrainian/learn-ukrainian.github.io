@@ -1817,8 +1817,11 @@ def assemble_expanded_document(
         adapt_letters=adapt_letters, adapt_word_ids=adapt_word_ids, words_store=words_store,
         scored_urls=scored_listening_urls(lesson_entry, pack, draft.get("activities") or []),
     )
-    for cid, resource in ear_vocabulary_entries(draft, pack, resources, ear_only_words):
-        add_unit("slovnyk", None, None, None, f"audio_{cid}", "vesum_exempt", resource["title"], source="record", ref=cid)
+    for cid, clip in ear_vocabulary_entries(
+        draft, pack, resources, ear_only_words,
+        adapt_letters=adapt_letters, adapt_word_ids=adapt_word_ids, words_store=words_store,
+    ):
+        add_unit("slovnyk", None, None, None, f"audio_{cid}", "vesum_exempt", clip["title"], source="record", ref=cid)
     for cid, section, resource in resources:
         # Resource metadata is exempt from vocabulary checks; quote prose is not.
         role = "vesum_exempt" if section == "books" else "record_print"
@@ -1874,16 +1877,19 @@ def rendered_units_for_tabs(
     stressed_doc: dict[str, Any],
     *,
     slovnyk_entries: list[tuple[str, dict[str, Any]]],
+    audio_vocabulary: list[tuple[str, dict[str, Any]]],
     resursy_entries: list[tuple[str, str, dict[str, Any]]],
 ) -> dict[int, str]:
     """Per-unit rendered pieces for the Slovnyk and Resursy tabs.
 
     Those tabs are built from records, not from units; the unit's location is the entry the
     tab builder produced for the same record id (block `core_<id>` / `inc_<id>` -> the vocab
-    entry's lemma, block `res_<id>` -> the resource title). A unit without an entry stays
+    entry's lemma, block `audio_<id>` -> the teaching label, block `res_<id>` -> the
+    resource title). A unit without an entry stays
     unmapped and fails closed in finalize_provenance_from_stressed_units.
     """
     vocab_by_id = {wid: entry for wid, entry in slovnyk_entries}
+    audio_by_id = dict(audio_vocabulary)
     resources_by_id = {rid: entry for rid, _section, entry in resursy_entries}
     pieces: dict[int, str] = {}
     for idx, unit in enumerate(stressed_doc.get("units", [])):
@@ -1893,8 +1899,8 @@ def rendered_units_for_tabs(
             for prefix in ("core_", "inc_"):
                 if block.startswith(prefix) and block[len(prefix) :] in vocab_by_id:
                     pieces[idx] = str(vocab_by_id[block[len(prefix) :]].get("lemma", ""))
-            if block.startswith("audio_") and block[6:] in resources_by_id:
-                pieces[idx] = str(resources_by_id[block[6:]]["title"])
+            if block.startswith("audio_") and block[6:] in audio_by_id:
+                pieces[idx] = str(audio_by_id[block[6:]]["title"])
         elif tab == "resursy" and block.startswith("res_") and block[4:] in resources_by_id:
             pieces[idx] = str(resources_by_id[block[4:]].get("title", ""))
     return pieces
@@ -2376,10 +2382,7 @@ def build_resursy_entries(
         if adapt_letters is not None and is_adapt_audio(vid):
             url = _adapt_audio_url(vid)
             credit = publication.audio_attribution(vid)
-            if not title:
-                title = str(vid.get("title") or "").strip()
-                if not title or title == vid.get("channel") or untaught_print(title, adapt_letters):
-                    title = _adapt_audio_label(vid, words_store, adapt_letters, adapt_word_ids)
+            title = title or _adapt_audio_label(vid, words_store, adapt_letters, adapt_word_ids)
             entries.append((vid_id, "audio", {"role": "audio", "title": title, "url": url, "credit": credit}))
         elif vid:
             chan = str(vid.get("channel") or "")
@@ -2415,11 +2418,15 @@ def build_resursy_tab(
 def _adapt_audio_label(
     record: dict[str, Any], words_store: dict[str, Any] | None, letters: Set[str], word_ids: Set[str]
 ) -> str:
-    """Label an untitled clip from what it models, never from its file name or another key.
+    """Use a printable clip title or derive a label from what the clip models.
 
     A letter prints as its capital and small shapes once it is taught. A word prints with its gloss
     once the word is in scope and every letter in it is taught. Otherwise, only the gloss prints.
     """
+    title = str(record.get("title") or "").strip()
+    if title and title != record.get("channel") and not untaught_print(title, letters):
+        return title
+
     models = record.get("models") or {}
     words_by_id = {w["id"]: w for w in (words_store or {}).get("words", []) if isinstance(w, dict) and "id" in w}
     parts: list[str] = []
@@ -2469,23 +2476,26 @@ def ear_vocabulary_entries(
     pack: dict[str, Any],
     resources: list[tuple[str, str, dict[str, Any]]],
     ear_only_words: frozenset[str],
+    *,
+    adapt_letters: Set[str] | None,
+    adapt_word_ids: Set[str],
+    words_store: dict[str, Any],
 ) -> list[tuple[str, dict[str, Any]]]:
-    if not ear_only_words:
+    """Give taught clips their teaching labels independently of their Resources titles."""
+    if not ear_only_words or adapt_letters is None:
         return []
     audio = {rid: entry for rid, section, entry in resources if section == "audio"}
-    model_words = {
-        record["id"]: (record.get("models") or {}).get("words") or []
-        for record in pack.get("videos", [])
-        if record["id"] in audio
-    }
+    videos = {record["id"]: record for record in pack.get("videos", []) if record["id"] in audio}
     clips: dict[str, dict[str, Any]] = {}
     for step in draft["steps"]:
         for block in step["blocks"]:
             ref = block.get("ref")
-            if block["kind"] == "video" and ref in audio:
+            if block["kind"] == "video" and ref in audio and ref not in clips:
+                record = videos[ref]
                 target = block.get("target_record")
-                if ear_only_words.intersection([target] if target else model_words[ref]):
-                    clips[ref] = audio[ref]
+                model_words = (record.get("models") or {}).get("words") or []
+                if ear_only_words.intersection([target] if target else model_words):
+                    clips[ref] = {**audio[ref], "title": _adapt_audio_label(record, words_store, adapt_letters, adapt_word_ids)}
     return list(clips.items())
 
 
@@ -3388,6 +3398,10 @@ def check_9_stress_and_render(
             source_prov = yaml.safe_load(prov_path.read_text(encoding="utf-8"))
 
     try:
+        audio_vocabulary = ear_vocabulary_entries(
+            draft, pack, resursy_entries, ear_only_words,
+            adapt_letters=cumulative if adapt else None, adapt_word_ids=adapt_word_ids, words_store=words_store,
+        )
         mdx_content = generate_mdx(
             md_content=urok_md,
             module_num=lesson_n,
@@ -3401,7 +3415,7 @@ def check_9_stress_and_render(
             fresh=True,
             unit_map=unit_map,
             include_activities_tab=(lesson_entry.get("kind") != "about"),
-            audio_vocabulary=[entry for _, entry in ear_vocabulary_entries(draft, pack, resursy_entries, ear_only_words)],
+            audio_vocabulary=[entry for _, entry in audio_vocabulary],
             workbook_only=adapt,
         )
     except Exception as exc:
@@ -3467,7 +3481,10 @@ def check_9_stress_and_render(
             token=listening_leak.target,
         )
     rendered_by_unit.update(
-        rendered_units_for_tabs(stressed_doc, slovnyk_entries=slovnyk_entries, resursy_entries=resursy_entries)
+        rendered_units_for_tabs(
+            stressed_doc, slovnyk_entries=slovnyk_entries,
+            audio_vocabulary=audio_vocabulary, resursy_entries=resursy_entries,
+        )
     )
     try:
         rendered_by_unit.update(
