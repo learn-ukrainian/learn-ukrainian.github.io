@@ -2373,14 +2373,16 @@ def build_resursy_tab(
 def _adapt_audio_label(record: dict[str, Any], words_store: dict[str, Any] | None, letters: Set[str]) -> str:
     """Label an untitled clip from what it models, never from its file name or another key.
 
-    A letter prints as its capital and small shapes. A word prints with its gloss once every
-    letter in it is taught, and as its gloss alone before that.
+    A letter prints as its capital and small shapes once it is taught. A word prints with its gloss
+    once every letter in it is taught, and as its gloss alone before that.
     """
     models = record.get("models") or {}
     words_by_id = {w["id"]: w for w in (words_store or {}).get("words", []) if isinstance(w, dict) and "id" in w}
     parts: list[str] = []
     for letter in models.get("letters") or []:
-        parts.append(f"{letter[:1].upper()}{letter[1:].lower()} {letter.lower()}")
+        shapes = f"{letter[:1].upper()}{letter[1:].lower()} {letter.lower()}"
+        if not untaught_print(shapes, letters):
+            parts.append(shapes)
     for word_id in models.get("words") or []:
         word = words_by_id.get(word_id)
         if word is None:

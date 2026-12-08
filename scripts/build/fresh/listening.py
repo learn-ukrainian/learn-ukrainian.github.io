@@ -324,16 +324,19 @@ LISTENING_TARGET_PRINTED = "listening_target_printed"
 
 # `page_fields` locations: "<tab>, line <n>" for page text and "<tab>, line <n>, <Tag>.<path>" for props.
 _PAGE_LOCATION = re.compile(r"^(?P<tab>.+?), line (?P<line>\d+)(?:, <[^>]+>\.(?P<path>.+))?$")
-# A quiz prints every option of an item, so an option never singles out its key. Feedback shows after an answer.
+# A quiz prints every option of an item, so an option never singles out its key.
 _QUIZ_CHOICE = re.compile(r"^questions\[\d+\]\.options\[\d+\]\.text$")
-_QUIZ_FEEDBACK = re.compile(r"^questions\[\d+\]\.(?:explanation|option_why|optionWhy)(?:\[\d+\])?$")
+# Every scored component shows these only once the learner has answered (site/src/components).
+_ANSWER_FEEDBACK = re.compile(r"(?:^|\.)(?:explanation|option_why|optionWhy|why)(?:\[\d+\])?$")
 _PRACTICE_MODEL = re.compile(r"^examples\[\d+\]$")
 _PRINT_TOKEN = re.compile(r"[^\W_]+(?:['’ʼ][^\W_]+)*")
 _STRESS_MARK = re.compile("[̀́]")
 
 
 def _print_tokens(text: str) -> list[str]:
-    return [token.casefold() for token in _PRINT_TOKEN.findall(_STRESS_MARK.sub("", html.unescape(text)))]
+    # lookup_form folds the apostrophe variants the resolver treats as one spelling.
+    plain = lookup_form(_STRESS_MARK.sub("", html.unescape(text)))
+    return [token.casefold() for token in _PRINT_TOKEN.findall(plain)]
 
 
 def _target_tokens(text: str) -> list[str]:
@@ -427,7 +430,7 @@ def printed_listening_target(
             for field_tab, field_line, path, location, text in fields:
                 if field_tab != tab or not _prints(text, needle):
                     continue
-                if path and (_QUIZ_CHOICE.match(path) or _QUIZ_FEEDBACK.match(path)):
+                if path and (_QUIZ_CHOICE.match(path) or _ANSWER_FEEDBACK.search(path)):
                     continue
                 if path and _PRACTICE_MODEL.match(path) and field_line in practice_lines:
                     continue
