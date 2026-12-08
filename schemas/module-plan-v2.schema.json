@@ -619,13 +619,17 @@
               "practice": {
                 "type": "array",
                 "minItems": 1,
-                "description": "A1 observe only: one entry per draft example, in order. Each example becomes the model answer of a practice task, hidden until the learner checks it. An entry with a host plays that cited pack audio record in place with its credit. Example: practice: [{host: {kind: video, ref: V-121}}, {}].",
+                "description": "A1 observe only: one entry per draft example, in order. The learner reveals the model for each row with Check. A host plays its cited pack audio record in place with credit.",
                 "items": {
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
                     "host": {
                       "allOf": [{ "$ref": "#/$defs/choiceHost" }, { "properties": { "kind": { "const": "video" } } }]
+                    },
+                    "guided": {
+                      "type": "boolean",
+                      "description": "True marks an unscored row for guided practice such as echoing or role-play. A video row with this field absent or false is checked as scored dictation."
                     }
                   }
                 }
