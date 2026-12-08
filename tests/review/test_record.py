@@ -39,6 +39,7 @@ pytestmark = [pytest.mark.reads_content, pytest.mark.usefixtures("without_disk_s
 LEVEL, SLUG = "a1", "fixture-module"
 PROSE = "lesson prose alpha"
 ITEM = "alpha-item-text"
+ACTIVITY_PROMPT = "Compare both rows."
 
 
 # What a successful call of each rule-required Sources operation returns (rules core P2).
@@ -110,6 +111,8 @@ class World:
         path = self.out / f"lesson-{n}.expanded.yaml"
         units = [
             {"tab": "urok", "activity": None, "item": None, "block": 0, "role": "narration", "text": PROSE},
+            {"tab": "vpravy", "activity": "act-1", "item": None, "block": "prompt",
+             "role": "item_prompt", "text": ACTIVITY_PROMPT},
             {"tab": "vpravy", "activity": "act-1", "item": 0, "block": 0, "role": "item_prompt", "text": ITEM},
         ]
         _dump(path, {"lesson": {"level": LEVEL, "slug": SLUG, "n": n}, "units": units})
@@ -675,6 +678,21 @@ def test_a_deleted_manifest_input_is_stale_too(world: World) -> None:
 
 
 def test_no_finding_is_dropped_between_the_validator_and_the_database(world: World) -> None:
+    page = world.page_dir / "2.mdx"
+    practice = [{"audio": {
+        "src": "/audio/a1/example.mp3",
+        "credit": {"text": "Audio: Sample Speaker", "url": "https://example.test/credits"},
+    }}]
+    activity = (
+        "<Observe client:only='react' "
+        'examples={JSON.parse(`["Row one"]`)} prompt={"Compare both rows."} '
+        f"practice={{JSON.parse(`{json.dumps(practice)}`)}} />"
+    )
+    page.write_text(
+        page.read_text(encoding="utf-8") + f'\n<TabItem label="Activities">\n\n{activity}\n\n</TabItem>\n',
+        encoding="utf-8",
+    )
+    world.write_manifests((2,))
     findings = [
         finding("F-01"),
         finding("F-02", dimension="learner_fit", severity="MAJOR", expected="attested"),
@@ -683,6 +701,12 @@ def test_no_finding_is_dropped_between_the_validator_and_the_database(world: Wor
         finding("F-05", locations=[], scope={"tab": "urok"}, dimension="english", could_be_a_gate="no"),
         finding(
             "F-06", dimension="activity", locations=[{"tab": "vpravy", "activity": "act-1", "item": 0, "quote": ITEM}]
+        ),
+        finding(
+            "F-07", dimension="activity", locations=[{"tab": "vpravy", "activity": "act-1", "quote": ACTIVITY_PROMPT}]
+        ),
+        finding(
+            "F-08", dimension="activity", locations=[{"tab": "vpravy", "quote": "Audio: Sample Speaker"}]
         ),
     ]
     for item in findings:

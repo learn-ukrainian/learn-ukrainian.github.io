@@ -166,8 +166,8 @@ checks:                                              # plan review: all 15 named
 findings:                                            # always present; [] with every check `clean` means "checked, clean"
   - id: F-01                                         # unique within the attempt
     status: active | resolved                        # re-review only; first review: active
-    locations:                                       # one or more; a lesson locator names tab and, inside Вправи, the activity id and item index;
-      - { tab: Вправи, activity: a5, item: 2, quote: "…" }   # `quote` must occur inside THAT unit, not anywhere in the lesson;
+    locations:                                       # use the tab where the quote appears; activity-wide text omits item
+      - { tab: vpravy, activity: a5, item: 2, quote: "…" }   # item text requires the zero-based item index
                                                      # an absence finding has locations: [] and a `scope` (tab or activity) instead
     dimension: job | language | learner_fit | activity | evidence_use | english | fact | recap | evidence_gap | plan_defect | engine_or_gate | about_lesson_no_activities | activities_taught_only | activities_practise_language | ulp_style_benchmark | no_filler_prose | teacher_review_vs_ulp | fresh_learner_test
     sub_dimension: russianism | surzhyk | calque | paronym | government | agreement | orthography | register | euphony | stress   # required for language

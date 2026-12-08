@@ -465,6 +465,82 @@ def test_new_feedback_strings_are_resolver_units_and_reach_page_props() -> None:
                 assert page_field_text(act_type, props, item, block) == value
 
 
+def test_every_visible_activity_text_has_a_citable_unit(tmp_path, monkeypatch) -> None:
+    """A reviewer cannot cite learner-visible activity text at its true location."""
+    from types import SimpleNamespace
+
+    from scripts.build.fresh.assemble import component_props_from_jsx
+    from scripts.review.validate.validate import _Check, _check_locations, _units, tab_bodies
+
+    plan = make_plan(lessons=[make_plan_lesson(
+        1, [{"id": "s1", "kind": "teach", "practice": ["a1", "a2"]}],
+        activities=[
+            {"id": "a1", "type": "observe", "placement": "inline", "focus": "Watch"},
+            {"id": "a2", "type": "letter-grid", "placement": "inline", "focus": "Compare"},
+            {"id": "a3", "type": "quiz", "placement": "workbook", "focus": "Choose"},
+        ],
+    )])
+    draft = make_draft(
+        steps=[{"id": "s1", "blocks": [{"kind": "activity", "ref": ref} for ref in ("a1", "a2")]}],
+        activities=[
+            {"id": "a1", "instruction": "Compare both rows.", "examples": ["Row one", "Row two"],
+             "prompt": "What changed?"},
+            {"id": "a2", "instruction": "Copy both shapes.", "letters": [{"upper": "А", "lower": "а"}]},
+            {"id": "a3", "instruction": "Choose the first row.",
+             "items": [{"question": "Which row comes first?", "options": ["Row one", "Row two"], "correct": 0,
+                        "explanation": "The rows are numbered."}]},
+        ],
+    )
+    pack, words = make_pack(), make_words_store()
+    monkeypatch.setattr("scripts.build.fresh.assemble.planned_state", lambda *args, **kwargs: SimpleNamespace(
+        cumulative_core_count=0, waiver=None,
+    ))
+    monkeypatch.setattr(lesson_lock, "check_lesson_lock", lambda *args, **kwargs: (True, ""))
+    monkeypatch.setattr(lesson_lock, "compute_lesson_lock", lambda *args, **kwargs: {
+        "lessons": [{"n": 1, "entry_sha256": "0" * 64}],
+    })
+    expanded, provenance = assemble_expanded_document(draft, plan, pack, words, "a1", "sample-slug", 1)
+    result = check_9_stress_and_render(
+        expanded, draft, plan, pack, words, {"tokens": []}, "a1", "sample-slug", 1,
+        repo_root=tmp_path, provenance_doc=provenance,
+    )
+    assert result.passed, result.to_dict()
+    bodies = tab_bodies(result.artifacts["mdx"])
+    units = _units(expanded)
+
+    def props_at(tab, component):
+        [jsx] = [line for line in bodies[tab][0].splitlines() if line.startswith(f"<{component} ")]
+        return component_props_from_jsx(jsx)
+
+    def check(tab, activity, quote, **fields):
+        validation = _Check()
+        _check_locations(
+            validation, {"locations": [{"tab": tab, "activity": activity, "quote": quote, **fields}]},
+            units, kind="lesson", credits={},
+        )
+        return [rejection.code for rejection in validation.rejections]
+
+    observe = props_at("urok", "Observe")
+    assert [observe["instruction"], observe["prompt"], *observe["examples"]] == [
+        "Compare both rows.", "What changed?", "Row one", "Row two",
+    ]
+    for text in [observe["instruction"], observe["prompt"], *observe["examples"]]:
+        assert check("urok", "a1", text) == []
+    grid = props_at("urok", "LetterGrid")
+    assert grid["letters"] == [{"upper": "А", "lower": "а"}]
+    for text in [grid["instruction"], *grid["letters"][0].values()]:
+        assert check("urok", "a2", text) == []
+    quiz = props_at("vpravy", "Quiz")
+    assert check("vpravy", "a3", quiz["instruction"]) == []
+    [item] = quiz["questions"]
+    for text in [item["question"], item["explanation"], *(option["text"] for option in item["options"])]:
+        assert check("vpravy", "a3", text, item=0) == []
+        assert check("vpravy", "a3", text) == ["quote_not_in_unit"]
+    assert check("vpravy", "a1", observe["prompt"]) == ["location_not_in_lesson"]
+    assert check("urok", "a1", observe["prompt"], item=0) == ["location_not_in_lesson"]
+    assert check("vpravy", "a3", "Choose the last row.") == ["quote_not_in_unit"]
+
+
 def test_combining_accent_fails_expanded_schema_and_check_5():
     """A combining accent in the expanded document is a bug that fails schema validation and check 5."""
     doc_with_accent = {

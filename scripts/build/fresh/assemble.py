@@ -72,7 +72,7 @@ Units and spans (r3 invariant):
   correct option, where the unit is located.
 - Slovnyk entries print the record's own lemma stress (never the resolver's selection), and
   Resursy titles print unstressed; those two tabs are compared accent-stripped against the
-  stressed unit text, every other tab must match exactly. The one vpravy exception is the
+  stressed unit text, every other tab must match exactly. The one activity exception is the
   error-correction correction (`record_side: correct`): it prints the E- record's `correct`
   text as the pack has it (unstressed), because the ErrorCorrection component compares the
   option chips — never stressed, resolver SKIPPED_ROLES — to `correctForm` byte for byte.
@@ -578,10 +578,12 @@ _PAGE_ITEM_FIELDS: dict[str, dict[str, Any]] = {
 }
 # Activity-level blocks (item is None): the prop of the same name; pick-syllables choices.
 _PAGE_ACTIVITY_FIELDS: dict[str, dict[str, Any]] = {
-    "observe": {"opt": ("examples", None)},
+    "observe": {"opt": ("examples", None), "prompt": "prompt"},
     "pick-syllables": {"instruction": "instruction", "explanation": "explanation", "opt": ("syllables", None)},
     "order": {"instruction": "instruction", "explanation": "explanation"},
 }
+_LETTER_GRID_FIELDS = ("upper", "lower", "emoji", "key_word", "note")
+_LETTER_CELL_BLOCK_RE = re.compile(r"^letter_(\d+)_(.+)$")
 # These legacy renderers have no separate instruction prop. Fresh assembly puts
 # the instruction in their existing visible title (Cloze uses its MDX heading).
 _PAGE_INSTRUCTION_FIELD = {
@@ -663,6 +665,12 @@ def page_field_text(
     if item_idx is None:
         if block_key == "instruction":
             return _prop_text(props.get(_PAGE_INSTRUCTION_FIELD.get(act_type, "instruction")))
+        if act_type == "letter-grid" and (cell := _LETTER_CELL_BLOCK_RE.fullmatch(block_key)):
+            letters = props.get("letters")
+            index = int(cell[1])
+            if isinstance(letters, list) and index < len(letters) and isinstance(letters[index], dict):
+                return _prop_text(letters[index].get(cell[2]))
+            return None
         pair_why_match = _PAIR_WHY_BLOCK_RE.match(block_key)
         if pair_why_match and act_type == "match-up":
             pairs = props.get("pairs")
@@ -739,7 +747,7 @@ def locate_units_in_component_props(
     *,
     spans: list[dict[str, Any]] | None = None,
 ) -> dict[int, str]:
-    """Locate every vpravy unit in the props the page component receives.
+    """Locate every activity unit in the props the page component receives.
 
     `engine_pieces` is the engine's own unit->text mapping for the activity payload it handed
     to the parser (`apply_stress_to_activities`); `parsed_activities` maps activity id to the
@@ -753,7 +761,7 @@ def locate_units_in_component_props(
     props_by_activity: dict[str, list[dict[str, Any]]] = {}
     groups: dict[tuple[Any, ...], list[int]] = {}
     for idx, unit in enumerate(stressed_doc.get("units", [])):
-        if unit.get("tab") == "vpravy":
+        if unit.get("activity") is not None:
             loc_key = (unit.get("tab"), unit.get("step"), unit.get("activity"), unit.get("item"), unit.get("block"))
             groups.setdefault(loc_key, []).append(idx)
 
@@ -1312,7 +1320,7 @@ def assemble_expanded_document(
         for role, span_text in _split_inline_spans(page_text(consol_lead), "narration"):
             add_unit("urok", None, None, None, "consolidation_lead_in", role, span_text, source="writer_prose")
 
-    # 2. Tab: vpravy (Activities)
+    # 2. Activities. The renderer injects a draft activity block into Lesson.
     act_to_step: dict[str, str] = {}
     for st in lesson_entry.get("steps", []):
         if isinstance(st, dict):
@@ -1322,6 +1330,7 @@ def assemble_expanded_document(
                     if isinstance(act_ref, str):
                         act_to_step[act_ref] = st_id
 
+    inline_activity_ids: set[str] = set()
     for st in draft.get("steps", []):
         if isinstance(st, dict):
             st_id = st.get("id")
@@ -1331,6 +1340,7 @@ def assemble_expanded_document(
                         act_ref = bl.get("ref")
                         if isinstance(act_ref, str):
                             act_to_step[act_ref] = st_id
+                            inline_activity_ids.add(act_ref)
 
     plan_acts_by_id = {
         act["id"]: act for act in (lesson_entry.get("activities") or []) if isinstance(act, dict) and "id" in act
@@ -1347,19 +1357,32 @@ def assemble_expanded_document(
         if not act_id or act_id not in plan_acts_by_id:
             raise AssemblerError(ACTIVITY_NOT_FOUND, f"draft activity {act_id} not found in plan")
         act_type = plan_acts_by_id[act_id].get("type")
-        act_step = act_to_step.get(act_id) if act_id else None
+        act_step = act_to_step.get(act_id)
+        act_tab = "urok" if act_id in inline_activity_ids else "vpravy"
         instr = act.get("instruction")
         if instr:
             for role, span_text in _split_inline_spans(str(instr), "instruction"):
-                add_unit("vpravy", act_step, act_id, None, "instruction", role, span_text, source="writer_prose")
+                add_unit(act_tab, act_step, act_id, None, "instruction", role, span_text, source="writer_prose")
 
-        if act_type == "observe" and adapt_letters is not None:
+        if act_type == "observe":
+            if isinstance(prompt := act.get("prompt"), str):
+                for role, span_text in _split_inline_spans(prompt, "item_prompt"):
+                    add_unit(act_tab, act_step, act_id, None, "prompt", role, span_text, source="writer_prose")
             for idx, example in enumerate(act.get("examples") or []):
+                example = str(example.get("text", "")) if isinstance(example, dict) else str(example)
                 tokens = tokenize(example)
                 # Spaced letter drills are phonetics, even when a letter is also a word.
                 letter_drill = tokens and all(token.kind == "cyrillic" and len(token.lookup) == 1 for token in tokens)
                 for role, span_text in _split_inline_spans(example, "phonetics" if letter_drill else "item_prompt"):
-                    add_unit("vpravy", act_step, act_id, None, f"opt_{idx}", role, span_text, source="writer_prose")
+                    add_unit(act_tab, act_step, act_id, None, f"opt_{idx}", role, span_text, source="writer_prose")
+
+        if act_type == "letter-grid":
+            for idx, letter in enumerate(act.get("letters") or []):
+                for field in _LETTER_GRID_FIELDS:
+                    if isinstance(text := letter.get(field), str):
+                        role = "phonetics" if field in {"upper", "lower"} else "item_prompt"
+                        for span_role, span_text in _split_inline_spans(text, role):
+                            add_unit(act_tab, act_step, act_id, None, f"letter_{idx}_{field}", span_role, span_text)
 
         if act_type == "pick-syllables" and "syllables" in act:
             syls = act.get("syllables") or []
@@ -1368,7 +1391,7 @@ def assemble_expanded_document(
                 is_key = s_idx in corr_indices
                 for role, span_text in _split_inline_spans(str(syl), "item_option"):
                     add_unit(
-                        "vpravy",
+                        act_tab,
                         act_step,
                         act_id,
                         None,
@@ -1382,14 +1405,14 @@ def assemble_expanded_document(
 
         if act_type in {"pick-syllables", "order"} and isinstance(act.get("explanation"), str):
             for role, span_text in _split_inline_spans(act["explanation"], "instruction"):
-                add_unit("vpravy", act_step, act_id, None, "explanation", role, span_text, source="writer_prose")
+                add_unit(act_tab, act_step, act_id, None, "explanation", role, span_text, source="writer_prose")
 
         if act_type == "match-up":
             for pair_idx, pair in enumerate(act.get("pairs", [])):
                 if isinstance(pair, dict) and isinstance(pair.get("why"), str):
                     for role, span_text in _split_inline_spans(pair["why"], "instruction"):
                         add_unit(
-                            "vpravy",
+                            act_tab,
                             act_step,
                             act_id,
                             None,
@@ -1407,7 +1430,7 @@ def assemble_expanded_document(
                     if isinstance(entry, dict) and isinstance(entry.get("text"), str):
                         for role, span_text in _split_inline_spans(entry["text"], "item_prompt"):
                             add_unit(
-                                "vpravy",
+                                act_tab,
                                 act_step,
                                 act_id,
                                 None,
@@ -1419,7 +1442,7 @@ def assemble_expanded_document(
                     if isinstance(entry, dict) and isinstance(entry.get("why"), str):
                         for role, span_text in _split_inline_spans(entry["why"], "instruction"):
                             add_unit(
-                                "vpravy",
+                                act_tab,
                                 act_step,
                                 act_id,
                                 None,
@@ -1445,9 +1468,9 @@ def assemble_expanded_document(
                     while end < len(prompt) and (prompt[end].isalpha() or prompt[end] in "'’ʼ`‘"):
                         end += 1
                     for role, span_text in _split_inline_spans(prompt[:start], "item_prompt"):
-                        add_unit("vpravy", act_step, act_id, item_idx, "prompt", role, span_text, source="writer_prose")
+                        add_unit(act_tab, act_step, act_id, item_idx, "prompt", role, span_text, source="writer_prose")
                     add_unit(
-                        "vpravy",
+                        act_tab,
                         act_step,
                         act_id,
                         item_idx,
@@ -1457,7 +1480,7 @@ def assemble_expanded_document(
                         source="writer_prose",
                     )
                     for role, span_text in _split_inline_spans(prompt[end:], "item_prompt"):
-                        add_unit("vpravy", act_step, act_id, item_idx, "prompt", role, span_text, source="writer_prose")
+                        add_unit(act_tab, act_step, act_id, item_idx, "prompt", role, span_text, source="writer_prose")
                 elif act_type == "error-correction":
                     error_ref = item.get("error_ref")
                     err_rec = errors_by_id.get(error_ref) if error_ref else None
@@ -1466,10 +1489,10 @@ def assemble_expanded_document(
                         before, after = prompt.split(error_text, 1)
                         for role, span_text in _split_inline_spans(before, "item_prompt"):
                             add_unit(
-                                "vpravy", act_step, act_id, item_idx, "prompt", role, span_text, source="writer_prose"
+                                act_tab, act_step, act_id, item_idx, "prompt", role, span_text, source="writer_prose"
                             )
                         add_unit(
-                            "vpravy",
+                            act_tab,
                             act_step,
                             act_id,
                             item_idx,
@@ -1483,16 +1506,16 @@ def assemble_expanded_document(
                         )
                         for role, span_text in _split_inline_spans(after, "item_prompt"):
                             add_unit(
-                                "vpravy", act_step, act_id, item_idx, "prompt", role, span_text, source="writer_prose"
+                                act_tab, act_step, act_id, item_idx, "prompt", role, span_text, source="writer_prose"
                             )
                     else:
                         for role, span_text in _split_inline_spans(prompt, "item_prompt"):
                             add_unit(
-                                "vpravy", act_step, act_id, item_idx, "prompt", role, span_text, source="writer_prose"
+                                act_tab, act_step, act_id, item_idx, "prompt", role, span_text, source="writer_prose"
                             )
                 else:
                     for role, span_text in _split_inline_spans(prompt, "item_prompt"):
-                        add_unit("vpravy", act_step, act_id, item_idx, "prompt", role, span_text, source="writer_prose")
+                        add_unit(act_tab, act_step, act_id, item_idx, "prompt", role, span_text, source="writer_prose")
 
             # Answer-like candidate fields: only string values are answer text. Booleans
             # (true/false activities) and integers (`correct` as an option index in quiz and
@@ -1522,7 +1545,7 @@ def assemble_expanded_document(
                     if act_type == "error-correction":
                         error_ref = item.get("error_ref")
                         add_unit(
-                            "vpravy",
+                            act_tab,
                             act_step,
                             act_id,
                             item_idx,
@@ -1535,13 +1558,13 @@ def assemble_expanded_document(
                             record_side="correct",
                         )
                     else:
-                        add_unit("vpravy", act_step, act_id, item_idx, "answer", role, span_text, source="writer_prose")
+                        add_unit(act_tab, act_step, act_id, item_idx, "answer", role, span_text, source="writer_prose")
 
             resolved_choice = resolved_choices.get((act_id, item_idx))
             if resolved_choice is not None:
                 for opt_idx, option in enumerate(resolved_choice.options):
                     add_unit(
-                        "vpravy", act_step, act_id, item_idx, f"opt_{opt_idx}", "item_option", option.text,
+                        act_tab, act_step, act_id, item_idx, f"opt_{opt_idx}", "item_option", option.text,
                         source="record", ref=option.ref, record_kind=option.record_kind,
                         option_origin="record_derived", is_key=opt_idx == resolved_choice.key,
                     )
@@ -1553,7 +1576,7 @@ def assemble_expanded_document(
                     is_key = (opt_idx == corr_idx) if corr_idx is not None else (str(w_val) == ans_str)
                     for role, span_text in _split_inline_spans(str(w_val), "item_option"):
                         add_unit(
-                            "vpravy",
+                            act_tab,
                             act_step,
                             act_id,
                             item_idx,
@@ -1571,7 +1594,7 @@ def assemble_expanded_document(
                     is_key = opt_idx in corr_indices
                     for role, span_text in _split_inline_spans(str(syl), "item_option"):
                         add_unit(
-                            "vpravy",
+                            act_tab,
                             act_step,
                             act_id,
                             item_idx,
@@ -1602,7 +1625,7 @@ def assemble_expanded_document(
                         is_key = opt_str == str(ans_text)
                         for role, span_text in _split_inline_spans(opt_str, "item_option"):
                             add_unit(
-                                "vpravy",
+                                act_tab,
                                 act_step,
                                 act_id,
                                 item_idx,
@@ -1657,7 +1680,7 @@ def assemble_expanded_document(
 
                         for role, span_text in _split_inline_spans(opt_str, "item_option"):
                             add_unit(
-                                "vpravy",
+                                act_tab,
                                 act_step,
                                 act_id,
                                 item_idx,
@@ -1680,7 +1703,7 @@ def assemble_expanded_document(
                     if act_type == "error-correction":
                         error_ref = item.get("error_ref")
                         add_unit(
-                            "vpravy",
+                            act_tab,
                             act_step,
                             act_id,
                             item_idx,
@@ -1693,13 +1716,13 @@ def assemble_expanded_document(
                             record_side="incorrect",
                         )
                     else:
-                        add_unit("vpravy", act_step, act_id, item_idx, "error", role, span_text, source="writer_prose")
+                        add_unit(act_tab, act_step, act_id, item_idx, "error", role, span_text, source="writer_prose")
 
             expl = item.get("explanation")
             if expl and isinstance(expl, str):
                 for role, span_text in _split_inline_spans(expl, "instruction"):
                     add_unit(
-                        "vpravy", act_step, act_id, item_idx, "explanation", role, span_text, source="writer_prose"
+                        act_tab, act_step, act_id, item_idx, "explanation", role, span_text, source="writer_prose"
                     )
 
             feedback = item.get("option_why")
@@ -1707,7 +1730,7 @@ def assemble_expanded_document(
                 if isinstance(why, str):
                     for role, span_text in _split_inline_spans(why, "instruction"):
                         add_unit(
-                            "vpravy",
+                            act_tab,
                             act_step,
                             act_id,
                             item_idx,
@@ -1729,7 +1752,7 @@ def assemble_expanded_document(
                     if left:
                         for role, span_text in _split_inline_spans(str(left), "item_prompt"):
                             add_unit(
-                                "vpravy",
+                                act_tab,
                                 act_step,
                                 act_id,
                                 item_idx,
@@ -1741,7 +1764,7 @@ def assemble_expanded_document(
                     if right:
                         for role, span_text in _split_inline_spans(str(right), "item_answer"):
                             add_unit(
-                                "vpravy",
+                                act_tab,
                                 act_step,
                                 act_id,
                                 item_idx,
@@ -2100,7 +2123,7 @@ def apply_choice_stress(stressed_doc: dict[str, Any], choices: dict[tuple[str, i
         if option.stressed_text
     }
     for unit in stressed_doc["units"]:
-        if unit.get("tab") != "vpravy" or unit.get("role") != "item_option":
+        if unit.get("activity") is None or unit.get("role") != "item_option":
             continue
         location = (unit.get("activity"), unit.get("item"), unit.get("block"))
         if option_text := option_prints.get(location):
@@ -2525,6 +2548,8 @@ def _render_urok_markdown(
 
     unit_indices_by_block: dict[tuple[str | None, str | None, int | str], list[int]] = {}
     for i, u in enumerate(stressed_units):
+        if u.get("activity") is not None:
+            continue
         key = (u.get("tab"), u.get("step"), u.get("block"))
         unit_indices_by_block.setdefault(key, []).append(i)
 
@@ -2615,6 +2640,7 @@ def _render_urok_markdown(
                     i
                     for i, u in enumerate(stressed_units)
                     if u.get("tab") == "urok"
+                    and u.get("activity") is None
                     and u.get("step") == step_id
                     and str(u.get("block", "")).startswith(f"paradigm_{block_idx}_")
                 ]
@@ -2835,16 +2861,16 @@ def apply_stress_to_activities(
     activity_types = activity_types or {}
     stressed_units = stressed_doc.get("units", [])
     rendered_by_unit: dict[int, str] = {}
-    vpravy_indices: dict[tuple[str | None, int | None, int | str], list[int]] = {}
+    activity_indices: dict[tuple[str | None, int | None, int | str], list[int]] = {}
     for i, u in enumerate(stressed_units):
-        if u.get("tab") == "vpravy":
+        if u.get("activity") is not None:
             key = (u.get("activity"), u.get("item"), u.get("block"))
-            vpravy_indices.setdefault(key, []).append(i)
+            activity_indices.setdefault(key, []).append(i)
 
     def format_act_text(
         act_id: str | None, item_idx: int | None, block_key: int | str, fallback: str, *, record_print: bool = False
     ) -> str:
-        indices = vpravy_indices.get((act_id, item_idx, block_key))
+        indices = activity_indices.get((act_id, item_idx, block_key))
         if not indices:
             piece = render_unit_piece(fallback, replace_gloss_fn)
             return strip_accents(piece) if record_print else piece
@@ -2889,6 +2915,13 @@ def apply_stress_to_activities(
             act["syllables"] = format_options(act_id, None, act["syllables"])
         if act_type == "observe" and isinstance(act.get("examples"), list):
             act["examples"] = format_options(act_id, None, act["examples"])
+        if act_type == "observe" and isinstance(act.get("prompt"), str):
+            act["prompt"] = format_act_text(act_id, None, "prompt", act["prompt"])
+        if act_type == "letter-grid":
+            for idx, letter in enumerate(act.get("letters") or []):
+                for field in _LETTER_GRID_FIELDS:
+                    if isinstance(text := letter.get(field), str):
+                        letter[field] = format_act_text(act_id, None, f"letter_{idx}_{field}", text)
         if isinstance(act.get("explanation"), str):
             act["explanation"] = format_act_text(act_id, None, "explanation", act["explanation"])
         if isinstance(act.get("pairs"), list):
