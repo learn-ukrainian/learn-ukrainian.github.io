@@ -10702,6 +10702,84 @@
           ]
         }
       ]
+    },
+    "W-325": {
+      "lemma": "звідки",
+      "pos": "adv",
+      "rows": [
+        {
+          "id": 1730,
+          "word": "зві́дки",
+          "pos": "adverb",
+          "translations": "[\"whence (from where; from which place or source)\", \"(interrogative) from where, whence\", \"wherefrom (from which)\"]",
+          "text": "зві́дки (adverb): whence (from where; from which place or source); (interrogative) from where, whence; wherefrom (from which)",
+          "source": "dmklinger UK→EN"
+        },
+        {
+          "id": 1731,
+          "word": "звідки́",
+          "pos": "adverb",
+          "translations": "[\"where (the place in which)\"]",
+          "text": "звідки́ (adverb): where (the place in which)",
+          "source": "dmklinger UK→EN"
+        }
+      ],
+      "kaikki": {
+        "etymology_text": "By surface analysis, з (z) + від (vid) + к (k) + -и (-y).",
+        "glosses": [
+          "from where, whence"
+        ],
+        "ipa": [
+          "[ˈzʲʋʲidke]"
+        ],
+        "pos": [
+          "adv"
+        ]
+      },
+      "ulif_entries": [
+        {
+          "id": 83007,
+          "normalized_query": "звідки",
+          "homonym_index": 1,
+          "canonical_headword": "зві́дки",
+          "grammatical_label": "прислівник",
+          "sense_gloss": "",
+          "content_sha256": "2d47df127d8340d43c91d176e640b16f75c84351eac2c3ac1998e785cdc2d9a1",
+          "register_position": "3044:0",
+          "homonym_checked": 1,
+          "raw_response_ref": "sha256:d69e9bf20befe2ad734881b006e2dccd03f887e3f58b9a37486118e0f9f19478",
+          "retrieved_at": "2026-09-23T14:41:36.907038+00:00",
+          "response_sha256": "d69e9bf20befe2ad734881b006e2dccd03f887e3f58b9a37486118e0f9f19478",
+          "parser_version": "ulif-dictua-v2",
+          "status": "ok",
+          "sections": [
+            {
+              "id": 105328,
+              "entry_id": 83007,
+              "kind": "phraseology",
+              "source_order": 0,
+              "sense_or_group_id": "phraseology:1",
+              "payload_json": "{\"citations\": [\"звідкі́ль , відкі́ль\", \"дме\", \"С . Добровольський\", \"З . Тулуб\", \"С . Васильченко\"], \"raw_html\": \"<p><b><a onclick=\\\"href='dictua.aspx?uid=52682'\\\">зві́дки</a> (<a onclick=\\\"href='dictua.aspx?uid=52685'\\\">звідкі́ль</a>, <a onclick=\\\"href='dictua.aspx?uid=19812'\\\">відкі́ль</a>) <a onclick=\\\"href='dictua.aspx?uid=22603'\\\">ві́тер</a> <a onclick=\\\"href='dictua.aspx?uid=22827'\\\">ві́є</a> (<a onclick=\\\"href='dictua.aspx?uid=39424'\\\">дме</a>). 1. </b><a onclick=\\\"href='dictua.aspx?uid=!'\\\">В</a> <a onclick=\\\"href='dictua.aspx?uid=186727'\\\">чому</a> <a onclick=\\\"href='dictua.aspx?uid=132077'\\\">причина</a>, <a onclick=\\\"href='dictua.aspx?uid=18886'\\\">від</a> <a onclick=\\\"href='dictua.aspx?uid=179532'\\\">кого</a> <a onclick=\\\"href='dictua.aspx?uid=59482'\\\">йде</a> <a onclick=\\\"href='dictua.aspx?uid=187331'\\\">щось</a>, <a onclick=\\\"href='dictua.aspx?uid=182089'\\\">чий</a> <a onclick=\\\"href='dictua.aspx?uid=24897'\\\">вплив</a>. <i>— <a onclick=\\\"href='dictua.aspx?uid=65959'\\\">Корову</a> <a onclick=\\\"href='dictua.aspx?uid=187650'\\\">я</a> <a onclick=\\\"href='dictua.aspx?uid=43340'\\\">заберу</a>, <a onclick=\\\"href='dictua.aspx?uid=379355'\\\">якщо</a> <a onclick=\\\"href='dictua.aspx?uid=24451'\\\">вона</a> <a onclick=\\\"href='dictua.aspx?uid=!'\\\">так</a> <a onclick=\\\"href='dictua.aspx?uid=170464'\\\">уже</a> <a onclick=\\\"href='dictua.aspx?uid=14116'\\\">вам</a> <a onclick=\\\"href='dictua.aspx?uid=97901'\\\">очі</a> <a onclick=\\\"href='dictua.aspx?uid=78837'\\\">муляє</a>. <a onclick=\\\"href='dictua.aspx?uid=1843'\\\">Але</a> <a onclick=\\\"href='dictua.aspx?uid=187650'\\\">я</a> <a onclick=\\\"href='dictua.aspx?uid=6294'\\\">бачу</a>, <b><a onclick=\\\"href='dictua.aspx?uid=52682'\\\">звідки</a> <a onclick=\\\"href='dictua.aspx?uid=22603'\\\">вітер</a> <a onclick=\\\"href='dictua.aspx?uid=22827'\\\">віє</a></b> </i>(<a onclick=\\\"href='dictua.aspx?uid=?'\\\">С</a>. <a onclick=\\\"href='dictua.aspx?uid=36149'\\\">Добровольський</a>); <i>— <a onclick=\\\"href='dictua.aspx?uid=?'\\\">Глашка</a> <a onclick=\\\"href='dictua.aspx?uid=56881'\\\">зрозуміла</a>,<b> <a onclick=\\\"href='dictua.aspx?uid=52682'\\\">звідки</a> <a onclick=\\\"href='dictua.aspx?uid=39424'\\\">дме</a> <a onclick=\\\"href='dictua.aspx?uid=22603'\\\">вітер</a> </b></i>(<a onclick=\\\"href='dictua.aspx?uid=!'\\\">З</a>. <a onclick=\\\"href='dictua.aspx?uid=168827'\\\">Тулуб</a>). <b><a onclick=\\\"href='dictua.aspx?uid=52687'\\\">звідкіля́</a> <a onclick=\\\"href='dictua.aspx?uid=22603'\\\">ві́тер</a>. </b><i><a onclick=\\\"href='dictua.aspx?uid=!'\\\">У</a> <a onclick=\\\"href='dictua.aspx?uid=124070'\\\">порозі</a> <a onclick=\\\"href='dictua.aspx?uid=156867'\\\">спинився</a> </i>[<a onclick=\\\"href='dictua.aspx?uid=48424'\\\">Запорожець</a>], <i><a onclick=\\\"href='dictua.aspx?uid=149607'\\\">саркастично</a> <a onclick=\\\"href='dictua.aspx?uid=45350'\\\">зажмурив</a> <a onclick=\\\"href='dictua.aspx?uid=97901'\\\">око</a>: — <a onclick=\\\"href='dictua.aspx?uid=55760'\\\">Знаю</a>, <b><a onclick=\\\"href='dictua.aspx?uid=52687'\\\">звідкіля</a></b> <a onclick=\\\"href='dictua.aspx?uid=179933'\\\">цей</a> <b><a onclick=\\\"href='dictua.aspx?uid=22603'\\\">вітер</a>... </b><a onclick=\\\"href='dictua.aspx?uid=103852'\\\">Певне</a>, <a onclick=\\\"href='dictua.aspx?uid=13966'\\\">вже</a> <a onclick=\\\"href='dictua.aspx?uid=80166'\\\">наговорили</a>... <a onclick=\\\"href='dictua.aspx?uid=91426'\\\">Ну</a> <a onclick=\\\"href='dictua.aspx?uid=!'\\\">і</a> <a onclick=\\\"href='dictua.aspx?uid=?'\\\">к</a> <a onclick=\\\"href='dictua.aspx?uid=182665'\\\">чорту</a> — <a onclick=\\\"href='dictua.aspx?uid=113474'\\\">плакати</a> <a onclick=\\\"href='dictua.aspx?uid=85871'\\\">не</a> <a onclick=\\\"href='dictua.aspx?uid=11373'\\\">буду</a> </i>(<a onclick=\\\"href='dictua.aspx?uid=?'\\\">С</a>. <a onclick=\\\"href='dictua.aspx?uid=12262'\\\">Васильченко</a>).</p>\", \"raw_response_ref\": \"sha256:1b56dc1f083dfea76633e7e25c237fa8ea9413db225b4d5c9db6809614608941\", \"register_labels\": [], \"sense_or_group_id\": \"phraseology:1\", \"source_order\": 0, \"terms\": [{\"raw_html\": \"<b><a onclick=\\\"href='dictua.aspx?uid=52682'\\\">зві́дки</a> (<a onclick=\\\"href='dictua.aspx?uid=52685'\\\">звідкі́ль</a>, <a onclick=\\\"href='dictua.aspx?uid=19812'\\\">відкі́ль</a>) <a onclick=\\\"href='dictua.aspx?uid=22603'\\\">ві́тер</a> <a onclick=\\\"href='dictua.aspx?uid=22827'\\\">ві́є</a> (<a onclick=\\\"href='dictua.aspx?uid=39424'\\\">дме</a>). 1. </b>\", \"text\": \"зві́дки ( звідкі́ль , відкі́ль ) ві́тер ві́є ( дме ). 1.\"}, {\"raw_html\": \"<b><a onclick=\\\"href='dictua.aspx?uid=52682'\\\">звідки</a> <a onclick=\\\"href='dictua.aspx?uid=22603'\\\">вітер</a> <a onclick=\\\"href='dictua.aspx?uid=22827'\\\">віє</a></b>\", \"text\": \"звідки вітер віє\"}, {\"raw_html\": \"<b> <a onclick=\\\"href='dictua.aspx?uid=52682'\\\">звідки</a> <a onclick=\\\"href='dictua.aspx?uid=39424'\\\">дме</a> <a onclick=\\\"href='dictua.aspx?uid=22603'\\\">вітер</a> </b>\", \"text\": \"звідки дме вітер\"}, {\"raw_html\": \"<b><a onclick=\\\"href='dictua.aspx?uid=52687'\\\">звідкіля́</a> <a onclick=\\\"href='dictua.aspx?uid=22603'\\\">ві́тер</a>. </b>\", \"text\": \"звідкіля́ ві́тер .\"}, {\"raw_html\": \"<b><a onclick=\\\"href='dictua.aspx?uid=52687'\\\">звідкіля</a></b>\", \"text\": \"звідкіля\"}, {\"raw_html\": \"<b><a onclick=\\\"href='dictua.aspx?uid=22603'\\\">вітер</a>... </b>\", \"text\": \"вітер ...\"}], \"text\": \"зві́дки ( звідкі́ль , відкі́ль ) ві́тер ві́є ( дме ). 1. В чому причина , від кого йде щось , чий вплив . — Корову я заберу , якщо вона так уже вам очі муляє . Але я бачу , звідки вітер віє ( С . Добровольський ); — Глашка зрозуміла , звідки дме вітер ( З . Тулуб ). звідкіля́ ві́тер . У порозі спинився [ Запорожець ], саркастично зажмурив око : — Знаю , звідкіля цей вітер ... Певне , вже наговорили ... Ну і к чорту — плакати не буду ( С . Васильченко ).\"}"
+            },
+            {
+              "id": 105329,
+              "entry_id": 83007,
+              "kind": "phraseology",
+              "source_order": 1,
+              "sense_or_group_id": "phraseology:2",
+              "payload_json": "{\"citations\": [\"Панас Мирний\", \"М . Стельмах\"], \"raw_html\": \"<p><b>2. </b><a onclick=\\\"href='dictua.aspx?uid=79204'\\\">На</a> <a onclick=\\\"href='dictua.aspx?uid=186727'\\\">що</a> <a onclick=\\\"href='dictua.aspx?uid=167401'\\\">треба</a> <a onclick=\\\"href='dictua.aspx?uid=99687'\\\">орієнтуватися</a> <a onclick=\\\"href='dictua.aspx?uid=!'\\\">в</a> <a onclick=\\\"href='dictua.aspx?uid=150050'\\\">своїх</a> <a onclick=\\\"href='dictua.aspx?uid=35974'\\\">діях</a>, <a onclick=\\\"href='dictua.aspx?uid=115055'\\\">поведінці</a> <a onclick=\\\"href='dictua.aspx?uid=!'\\\">або</a> <a onclick=\\\"href='dictua.aspx?uid=18886'\\\">від</a> <a onclick=\\\"href='dictua.aspx?uid=179532'\\\">кого</a> <a onclick=\\\"href='dictua.aspx?uid=!'\\\">чи</a> <a onclick=\\\"href='dictua.aspx?uid=52682'\\\">звідки</a> <a onclick=\\\"href='dictua.aspx?uid=154671'\\\">слід</a> <a onclick=\\\"href='dictua.aspx?uid=181495'\\\">чекати</a> <a onclick=\\\"href='dictua.aspx?uid=187320'\\\">чого</a>-<a onclick=\\\"href='dictua.aspx?uid=187320'\\\">небудь</a>. <i>— <a onclick=\\\"href='dictua.aspx?uid=123390'\\\">Попомнуть</a> <a onclick=\\\"href='dictua.aspx?uid=!'\\\">і</a> <a onclick=\\\"href='dictua.aspx?uid=14116'\\\">вам</a> </i>[<a onclick=\\\"href='dictua.aspx?uid=?'\\\">піщанам</a>] <i><a onclick=\\\"href='dictua.aspx?uid=8325'\\\">боки</a>, <a onclick=\\\"href='dictua.aspx?uid=!'\\\">як</a> <a onclick=\\\"href='dictua.aspx?uid=?'\\\">подільцям</a>!.. <a onclick=\\\"href='dictua.aspx?uid=165992'\\\">Тоді</a> <a onclick=\\\"href='dictua.aspx?uid=55760'\\\">знатимете</a>: <a onclick=\\\"href='dictua.aspx?uid=!'\\\">чи</a> <a onclick=\\\"href='dictua.aspx?uid=42564'\\\">живете</a>, <a onclick=\\\"href='dictua.aspx?uid=!'\\\">чи</a> <a onclick=\\\"href='dictua.aspx?uid=90618'\\\">ні</a>! <a onclick=\\\"href='dictua.aspx?uid=114525'\\\">Побачите</a>... <a onclick=\\\"href='dictua.aspx?uid=15051'\\\">Видно</a> <a onclick=\\\"href='dictua.aspx?uid=13966'\\\">вже</a>, <b><a onclick=\\\"href='dictua.aspx?uid=19812'\\\">відкіль</a> <a onclick=\\\"href='dictua.aspx?uid=22603'\\\">вітер</a> <a onclick=\\\"href='dictua.aspx?uid=22827'\\\">віє</a>...</b> </i>(<a onclick=\\\"href='dictua.aspx?uid=102353'\\\">Панас</a> <a onclick=\\\"href='dictua.aspx?uid=76241'\\\">Мирний</a>); <i>— <a onclick=\\\"href='dictua.aspx?uid=2629'\\\">Ананя</a> <a onclick=\\\"href='dictua.aspx?uid=72549'\\\">люди</a> <a onclick=\\\"href='dictua.aspx?uid=55760'\\\">знали</a> <a onclick=\\\"href='dictua.aspx?uid=!'\\\">то</a> <a onclick=\\\"href='dictua.aspx?uid=?'\\\">ґешефтярем</a>, <a onclick=\\\"href='dictua.aspx?uid=!'\\\">то</a> <a onclick=\\\"href='dictua.aspx?uid=?'\\\">слизькоязиким</a>, <a onclick=\\\"href='dictua.aspx?uid=9309'\\\">бо</a> <a onclick=\\\"href='dictua.aspx?uid=187784'\\\">язик</a> <a onclick=\\\"href='dictua.aspx?uid=!'\\\">і</a> <a onclick=\\\"href='dictua.aspx?uid=77636'\\\">мозок</a> <a onclick=\\\"href='dictua.aspx?uid=22257'\\\">його</a> <a onclick=\\\"href='dictua.aspx?uid=43718'\\\">завжди</a> <a onclick=\\\"href='dictua.aspx?uid=7086'\\\">безпомилково</a> <a onclick=\\\"href='dictua.aspx?uid=115099'\\\">повертали</a> <a onclick=\\\"href='dictua.aspx?uid=168751'\\\">туди</a>, <b><a onclick=\\\"href='dictua.aspx?uid=52682'\\\">звідки</a> <a onclick=\\\"href='dictua.aspx?uid=22827'\\\">віяв</a> <a onclick=\\\"href='dictua.aspx?uid=22603'\\\">вітер</a> </b></i>(<a onclick=\\\"href='dictua.aspx?uid=?'\\\">М</a>. <a onclick=\\\"href='dictua.aspx?uid=159128'\\\">Стельмах</a>).</p>\", \"raw_response_ref\": \"sha256:1b56dc1f083dfea76633e7e25c237fa8ea9413db225b4d5c9db6809614608941\", \"register_labels\": [], \"sense_or_group_id\": \"phraseology:2\", \"source_order\": 1, \"terms\": [{\"raw_html\": \"<b><a onclick=\\\"href='dictua.aspx?uid=19812'\\\">відкіль</a> <a onclick=\\\"href='dictua.aspx?uid=22603'\\\">вітер</a> <a onclick=\\\"href='dictua.aspx?uid=22827'\\\">віє</a>...</b>\", \"text\": \"відкіль вітер віє ...\"}, {\"raw_html\": \"<b><a onclick=\\\"href='dictua.aspx?uid=52682'\\\">звідки</a> <a onclick=\\\"href='dictua.aspx?uid=22827'\\\">віяв</a> <a onclick=\\\"href='dictua.aspx?uid=22603'\\\">вітер</a> </b>\", \"text\": \"звідки віяв вітер\"}], \"text\": \"2. На що треба орієнтуватися в своїх діях , поведінці або від кого чи звідки слід чекати чого - небудь . — Попомнуть і вам [ піщанам ] боки , як подільцям !.. Тоді знатимете : чи живете , чи ні ! Побачите ... Видно вже , відкіль вітер віє ... ( Панас Мирний ); — Ананя люди знали то ґешефтярем , то слизькоязиким , бо язик і мозок його завжди безпомилково повертали туди , звідки віяв вітер ( М . Стельмах ).\"}"
+            },
+            {
+              "id": 105330,
+              "entry_id": 83007,
+              "kind": "phraseology",
+              "source_order": 2,
+              "sense_or_group_id": "phraseology:3",
+              "payload_json": "{\"citations\": [\"М . Коцюбинський\"], \"raw_html\": \"<p><b>3. </b><i><a onclick=\\\"href='dictua.aspx?uid=!'\\\">зі</a> <a onclick=\\\"href='dictua.aspx?uid=?'\\\">сл</a>. </i><a onclick=\\\"href='dictua.aspx?uid=74178'\\\">Марі́є</a>. <a onclick=\\\"href='dictua.aspx?uid=172977'\\\">Усталена</a> <a onclick=\\\"href='dictua.aspx?uid=176292'\\\">форма</a> <a onclick=\\\"href='dictua.aspx?uid=42114'\\\">жартівливо</a>-<a onclick=\\\"href='dictua.aspx?uid=31216'\\\">грайливого</a> <a onclick=\\\"href='dictua.aspx?uid=52513'\\\">звертання</a>. <i>— <a onclick=\\\"href='dictua.aspx?uid=74178'\\\">Маріє</a>, <b><a onclick=\\\"href='dictua.aspx?uid=52685'\\\">звідкіль</a> <a onclick=\\\"href='dictua.aspx?uid=22603'\\\">вітер</a> <a onclick=\\\"href='dictua.aspx?uid=22827'\\\">віє</a>? </b>— <a onclick=\\\"href='dictua.aspx?uid=51285'\\\">зачепив</a> <a onclick=\\\"href='dictua.aspx?uid=24451'\\\">її</a> <a onclick=\\\"href='dictua.aspx?uid=?'\\\">Гаврилко</a>, <a onclick=\\\"href='dictua.aspx?uid=155130'\\\">смикнувши</a> <a onclick=\\\"href='dictua.aspx?uid=42977'\\\">за</a> <a onclick=\\\"href='dictua.aspx?uid=62626'\\\">кінець</a> <a onclick=\\\"href='dictua.aspx?uid=179675'\\\">хустки</a> </i>(<a onclick=\\\"href='dictua.aspx?uid=?'\\\">М</a>. <a onclick=\\\"href='dictua.aspx?uid=66538'\\\">Коцюбинський</a>).</p>\", \"raw_response_ref\": \"sha256:1b56dc1f083dfea76633e7e25c237fa8ea9413db225b4d5c9db6809614608941\", \"register_labels\": [], \"sense_or_group_id\": \"phraseology:3\", \"source_order\": 2, \"terms\": [{\"raw_html\": \"<b><a onclick=\\\"href='dictua.aspx?uid=52685'\\\">звідкіль</a> <a onclick=\\\"href='dictua.aspx?uid=22603'\\\">вітер</a> <a onclick=\\\"href='dictua.aspx?uid=22827'\\\">віє</a>? </b>\", \"text\": \"звідкіль вітер віє ?\"}], \"text\": \"3. зі сл . Марі́є . Усталена форма жартівливо - грайливого звертання . — Маріє , звідкіль вітер віє ? — зачепив її Гаврилко , смикнувши за кінець хустки ( М . Коцюбинський ).\"}"
+            }
+          ]
+        }
+      ]
     }
   }
 }
