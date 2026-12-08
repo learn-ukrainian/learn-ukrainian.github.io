@@ -17,8 +17,8 @@ prerequisites:
 - sounds-letters-and-hello
 register: neutral
 changelog:
-- 31.0 (2026-12-08) teaches vowel-beat counting before the recap, connects earlier spoken phrases to print and
-  checks the new letters in words.
+- 31.0 (2026-12-08) teaches vowel-beat counting before the recap and connects earlier spoken phrases to print.
+  Lessons 6 and 7 keep clip matching as warm-up, score sound-to-print choices, and check letter position in lesson 7.
 - 30.0 (2026-12-08) pairs the five notebook rows with their credited recordings in lessons 2, 3, 5 and 7.
   Keeps the phone-label spelling behind Check during the recap dictation.
 - 29.0 (2026-12-08) puts the worked dictation and its check in one row and avoids unsourced articulation instructions.
@@ -1608,6 +1608,7 @@ lessons:
     - a0
     needs: []
   consolidation:
+  - a7
   - a2
   - a3
   - a4
@@ -1627,46 +1628,66 @@ lessons:
     - W-221
     - W-257
     learner_reads: []
+  - id: a7
+    type: observe
+    placement: workbook
+    focus: Listen to three numbered clips, then match each replay to its number before opening Check.
+      Keep the labels neutral, credit each recording and leave the warm-up unscored.
+    targets: []
+    learner_reads: []
+    practice:
+    - host: {kind: video, ref: V-465}
+    - host: {kind: video, ref: V-466}
+    - host: {kind: video, ref: V-467}
+    - host: {kind: video, ref: V-466}
+    - host: {kind: video, ref: V-467}
+    - host: {kind: video, ref: V-465}
   - id: a2
     type: quiz
     placement: workbook
-    focus: Keep the five original targets and model clips in order. For the audio-choice rows, play the model and
-      ask which option repeats the complete sound. Use the same three recording options in the same order, with
-      neutral Clip 1, Clip 2 and Clip 3 labels. For the last two, keep the same three printed small forms and ask
-      which one the model represents. Credit every clip. Use the short shape cue after the learner answers.
-    targets: []
+    focus: Play one whole-word recording per question and ask which printed label it matches. Use the same three
+      unmarked spellings for all three recordings. Use neutral player labels and show which consonant to listen
+      for after the answer. Finish with the two recorded sounds and ask for their matching small letters.
+    targets:
+    - W-257
+    - W-130
+    - W-221
+    options:
+    - ручка
+    - дошка
+    - дощ
     learner_reads: []
     item_kinds:
     - kind: listening
-      options_from: clips
-      target_record: Ш
+      options_from: words
+      target_record: W-257
       host:
         kind: video
-        ref: V-466
+        ref: V-486
       option_records:
-      - V-465
-      - V-466
-      - V-467
+      - W-221
+      - W-257
+      - W-130
     - kind: listening
-      options_from: clips
-      target_record: Щ
+      options_from: words
+      target_record: W-130
       host:
         kind: video
-        ref: V-467
+        ref: V-487
       option_records:
-      - V-465
-      - V-466
-      - V-467
+      - W-221
+      - W-257
+      - W-130
     - kind: listening
-      options_from: clips
-      target_record: Ч
+      options_from: words
+      target_record: W-221
       host:
         kind: video
-        ref: V-465
+        ref: V-485
       option_records:
-      - V-465
-      - V-466
-      - V-467
+      - W-221
+      - W-257
+      - W-130
     - kind: listening
       options_from: letters
       target_record: ш
@@ -1917,7 +1938,9 @@ lessons:
     - a6
     needs: []
   consolidation:
+  - a7
   - a2
+  - a8
   - a3
   - a4
   - a5
@@ -1936,45 +1959,83 @@ lessons:
     - W-109
     - W-211
     learner_reads: []
+  - id: a7
+    type: observe
+    placement: workbook
+    focus: Listen to three numbered clips, then match each replay to its number before opening Check.
+      Keep the labels neutral, credit each recording and leave the warm-up unscored.
+    targets: []
+    learner_reads: []
+    practice:
+    - host: {kind: video, ref: V-468}
+    - host: {kind: video, ref: V-469}
+    - host: {kind: video, ref: V-470}
+    - host: {kind: video, ref: V-469}
+    - host: {kind: video, ref: V-468}
+    - host: {kind: video, ref: V-470}
   - id: a2
     type: quiz
     placement: workbook
-    focus: Play the three different host clips in the declared order. For each, ask which option repeats the complete
-      sound. Use the same three recordings with neutral Clip 1, Clip 2 and Clip 3 labels. After the answer, show
-      the letter the clip models.
-    targets: []
+    focus: Play one whole-word recording per question and ask which printed word it matches. Use the same three
+      unmarked spellings for all three recordings. Use neutral player labels and point out the target letter
+      in the correct spelling after the learner answers.
+    targets:
+    - W-001
+    - W-109
+    - W-211
+    options:
+    - рюкзак
+    - я
+    - чай
     learner_reads: []
     item_kinds:
     - kind: listening
-      options_from: clips
-      target_record: Я
+      options_from: words
+      target_record: W-001
       host:
         kind: video
-        ref: V-469
+        ref: V-489
       option_records:
-      - V-468
-      - V-469
-      - V-470
+      - W-211
+      - W-001
+      - W-109
     - kind: listening
-      options_from: clips
-      target_record: Й
+      options_from: words
+      target_record: W-109
       host:
         kind: video
-        ref: V-468
+        ref: V-488
       option_records:
-      - V-468
-      - V-469
-      - V-470
+      - W-211
+      - W-001
+      - W-109
     - kind: listening
-      options_from: clips
-      target_record: Ю
+      options_from: words
+      target_record: W-211
       host:
         kind: video
-        ref: V-470
+        ref: V-490
       option_records:
-      - V-468
-      - V-469
-      - V-470
+      - W-211
+      - W-001
+      - W-109
+  - id: a8
+    type: odd-one-out
+    placement: workbook
+    focus: Find the word whose new vowel letter comes right after a consonant. After Check, contrast its
+      position in the backpack label with the position at the start of the pronoun. Point out that the
+      tea label has a new consonant letter at the end.
+    targets:
+    - W-211
+    learner_reads: []
+    item_kinds:
+    - kind: vocabulary
+      options_from: words
+      target_record: W-211
+      option_records:
+      - W-001
+      - W-109
+      - W-211
   - id: a3
     type: quiz
     placement: workbook
