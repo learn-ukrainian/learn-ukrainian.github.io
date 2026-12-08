@@ -331,7 +331,11 @@ lessons:
       - evidence: W-301
         lemma: У мене є...
         forms: []
-      incidental: []
+      incidental:
+      - evidence: W-267
+        lemma: бути
+      - evidence: W-096
+        lemma: так
       recycled:
       - W-239
       - W-206
@@ -452,4 +456,4 @@ lessons:
   closes_with_recap: true
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/my-family.yaml
-  sha256: fa8799f1cfbe1045e7904ff0b30f14f7de7be724eeaea0bb9e87103b7e2f837e
+  sha256: c0658ed6a1777ab755d549c46be3f28d0e627f2793814cbdbd1bc6a965c51ecc

@@ -69,7 +69,9 @@ lessons:
     grammar: []
     vocabulary:
       core: []
-      incidental: []
+      incidental:
+      - evidence: W-270
+        lemma: звати
       recycled:
       - W-074
       - W-287
@@ -462,6 +464,10 @@ lessons:
         forms:
         - noun:inanim:f:v_naz:prop:geo
         - noun:inanim:f:v_rod:prop:geo
+      - evidence: W-325
+        lemma: звідки
+        forms:
+        - adv:pron:int:rel
       incidental: []
       recycled:
       - W-001
@@ -479,6 +485,7 @@ lessons:
       vocabulary:
       - W-183
       - W-195
+      - W-325
     uses:
       grammar: []
       vocabulary:
@@ -532,6 +539,7 @@ lessons:
     targets:
     - W-183
     - W-195
+    - W-325
     learner_reads: []
     practice:
     - guided: true
@@ -557,6 +565,7 @@ lessons:
     - W-195
     - W-296
     - W-190
+    - W-325
     learner_reads: []
     practice:
     - guided: true
@@ -578,4 +587,4 @@ lessons:
   closes_with_recap: true
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/who-am-i.yaml
-  sha256: 4350cec5d081fe65de0d1bd6c53bc3feee9b1e1fcdb411204b7c306ed9202aa6
+  sha256: d3021c650945dc64a429e7eea357d2afed525459006b6c3e51e05458168b7664

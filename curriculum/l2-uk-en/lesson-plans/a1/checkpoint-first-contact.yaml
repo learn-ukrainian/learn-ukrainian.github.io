@@ -196,6 +196,7 @@ lessons:
       - W-206
       - W-301
       - W-290
+      - W-325
   steps:
   - id: s1
     kind: practice
@@ -221,6 +222,7 @@ lessons:
       - W-206
       - W-301
       - W-290
+      - W-325
     evidence:
     - T-601
     - V-605
@@ -258,6 +260,7 @@ lessons:
     - W-195
     - W-301
     - W-290
+    - W-325
     learner_reads: []
     practice:
     - guided: true

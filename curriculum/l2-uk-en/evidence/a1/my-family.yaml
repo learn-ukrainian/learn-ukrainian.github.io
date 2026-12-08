@@ -2,7 +2,7 @@ built_with:
   mcp_commit: a6f590084d4b0e54d02ca484198d3a2cc49ffb78
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: 06b2c6cca3ed4f9848e5381cd4a1566374e43f4aa8523216d9401a811f25251c
+  sources_db: 071023cc1fb8ebbac5c4cdc627674d83af4602d892036f9c83ba79f12f945f64
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
   trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
@@ -82,6 +82,44 @@ texts:
     row_sha256: 75383f1e3c6ae1ab7f31565744477a7326a729b3ffbe00448f6d8ae5c40381ab
     section_id: 26522
   supports: A public example of the fixed possession opening, used without a case lesson.
+- id: T-310
+  quote: '3. Особа, у якої залишена бездоглядна домашня тварина, відповідає за її заги-
+
+    бель або пошкодження в межах її вартості лише в разі свого умислу або грубої
+
+    необережності.'
+  sha256: dacb9965707d5f6927788ce5e2354302fc20b09c055c6058799413dbcdc77b65
+  source:
+    author: narovlianskyi
+    chunk_id: 11-klas-pravoznavstvo-narovlianskyi-2019_s0193
+    file: 11-klas-pravoznavstvo-narovlianskyi-2019
+    grade: '11'
+    kind: textbook
+    page: 125
+    row_sha256: 5faae5c51b445275ec23276241414214c5241d4d560f10094aee493a700d4eb5
+    section_id: 42549
+  supports: Preserves the shared word-store attestation for W-318. This evidence is outside the planned lesson material.
+- id: T-311
+  quote: 'анкета «мій домашній улюбленець»
+
+    запитання відповіді
+
+    1. Яка тварина живе
+
+    Собака
+
+    в тебе або у твоїх рідних?'
+  sha256: b949683804cc64cfff2454bc930ab0d8d1314f2b45e2d4735cc4de0703a505fa
+  source:
+    author: bolshakova
+    chunk_id: 2-klas-ukrmova-bolshakova-2019-2_s0031
+    file: 2-klas-ukrmova-bolshakova-2019-2
+    grade: '2'
+    kind: textbook
+    page: 31
+    row_sha256: 1ab3e88579b6a620d34fecd84fa89147412b1445673c4ecd4470cf728666c546
+    section_id: 46867
+  supports: Preserves the shared word-store attestation for W-319. This evidence is outside the planned lesson material.
 - id: T-312
   quote: Мій тато завжди
   sha256: 4ab579a79e567f543a894cbd6d19aeca10e15a2654b2a1fa7e46ea5822793ea3
