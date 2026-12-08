@@ -1,8 +1,8 @@
 access: full
-attempt_id: pos8v14-c1-05
+attempt_id: p2-v32-contract1
 harness: claude
-manifest_sha256: 195071b6234815a36a88ee54212d7ab7774e83d6af697c7ad70664cfa289c007
+manifest_sha256: a7092def839e71fa5a218d0a6337eff2a3e73b50822450f6163133ad2a983b44
 reviewer_family: anthropic
 reviewer_model: claude-opus-5-5
-validated_at: '2026-12-04T22:29:14+00:00'
-verdict: APPROVE
+validated_at: '2026-12-08T22:15:11+00:00'
+verdict: REVISE
