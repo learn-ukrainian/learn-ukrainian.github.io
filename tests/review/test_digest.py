@@ -643,7 +643,7 @@ def test_build_digest_upto_3_every_field(tmp_path: Path) -> None:
     assert doc["level"] == "a1"
     assert doc["slug"] == "mod-fixture"
     assert doc["up_to"] == 3
-    assert doc["plan_sha256"] == hashlib.sha256(paths["plan"].read_bytes()).hexdigest()
+    assert "plan_sha256" not in doc  # the plan part the digest reads is copied into lessons (#13803)
 
     # Sources
     sources = doc["sources"]
@@ -747,7 +747,7 @@ def test_build_digest_upto_1_empty(tmp_path: Path) -> None:
     assert doc["up_to"] == 1
     assert doc["sources"] == []
     assert doc["lessons"] == []
-    assert doc["plan_sha256"] == hashlib.sha256(paths["plan"].read_bytes()).hexdigest()
+    assert "plan_sha256" not in doc  # the plan part the digest reads is copied into lessons (#13803)
 
 
 def test_write_digest_byte_stability_and_lock(tmp_path: Path) -> None:
@@ -1107,7 +1107,6 @@ def test_symlinked_schema_refused_before_read(tmp_path: Path, monkeypatch: pytes
         "level": "a1",
         "slug": "mod-fixture",
         "up_to": 1,
-        "plan_sha256": "0" * 64,
         "sources": [],
         "lessons": [],
     }
@@ -1241,7 +1240,6 @@ def test_missing_schema_in_supplied_root_fails_without_fallback(
         "level": "a1",
         "slug": "mod-fixture",
         "up_to": 1,
-        "plan_sha256": "0" * 64,
         "sources": [],
         "lessons": [],
     }
@@ -1262,7 +1260,6 @@ def test_cached_validator_requires_schema_file_on_every_call(tmp_path: Path) -> 
         "level": "a1",
         "slug": "mod-fixture",
         "up_to": 1,
-        "plan_sha256": "0" * 64,
         "sources": [],
         "lessons": [],
     }
@@ -1291,7 +1288,6 @@ def test_cached_validator_reloads_on_schema_byte_change(tmp_path: Path) -> None:
         "level": "a1",
         "slug": "mod-fixture",
         "up_to": 1,
-        "plan_sha256": "0" * 64,
         "sources": [],
         "lessons": [],
     }

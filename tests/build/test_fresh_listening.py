@@ -12,8 +12,19 @@ import yaml
 from scripts.build.fresh import assemble, runner
 from scripts.build.fresh.draft_schema import validate_draft
 from scripts.build.fresh.listening import model_target
+from scripts.curriculum.evidence import lesson_lock
 from scripts.curriculum.resolver.inputs import Allowlist
-from tests.build.test_fresh_assemble import make_text_record, make_video_record, make_word_record
+from tests.build.test_fresh_assemble import (
+    make_draft,
+    make_pack,
+    make_plan,
+    make_plan_lesson,
+    make_text_record,
+    make_video_record,
+    make_word_record,
+    make_words_store,
+    seed_publication_registry,
+)
 from tests.build.test_fresh_runner import _fixture, _run_contract
 from tests.curriculum.resolver.evidence_helpers import receipt_sources  # noqa: F401
 
@@ -348,3 +359,111 @@ def test_formula_record_as_listening_video_target_admitted_by_model_target_and_c
     assert model_target("W-294", "V-1", pack, words) == (None, "listening_target_invalid")
     row, _ = runner.check_4_activities(draft, plan["lessons"][0], words, pack, level="a1")
     assert (row["code"], row["layer"]) == ("listening_target_invalid", "pack")
+
+
+def test_scored_listening_target_not_printed_outside_check_model(tmp_path, monkeypatch):
+    """Defect class: a learner can answer a listening item without listening, because the page prints a
+    scored dictation answer on its tab outside the hidden practice Check (the first L2.1 build printed it
+    under the player: "Cover the printed answer below")."""
+    word = make_word_record(1, "мама")
+    words = make_words_store(words=[word])
+    clip = make_video_record(1, "/audio/a1/letter-a.mp3", "Audio publisher")
+    clip.update(
+        models={"letters": ["А"], "words": [], "segment": None},
+        audio_source={"author": "Speaker", "url": "https://example.test/credits"},
+    )
+    (tmp_path / "site/public/audio/a1").mkdir(parents=True)
+    (tmp_path / "site/public/audio/a1/letter-a.mp3").write_bytes(b"ID3")
+    pack = make_pack(videos=[clip])
+    lesson = make_plan_lesson(
+        1,
+        [
+            {
+                "id": "s1",
+                "kind": "teach",
+                "introduces": {"letters": ["А"], "grammar": [], "vocabulary": []},
+                "practice": ["a1"],
+            }
+        ],
+        core_words=[word],
+        videos=[{"evidence": "V-1", "use": "By ear"}],
+        activities=[
+            {
+                "id": "a1",
+                "type": "observe",
+                "placement": "inline",
+                "focus": "Write each sound",
+                "practice": [{"host": {"kind": "video", "ref": "V-1"}}, {}],
+            }
+        ],
+    )
+    lesson["inventory"]["phonetics"] = {"letters": ["А"], "sounds": []}
+    plan = make_plan(lessons=[lesson])
+    monkeypatch.setattr(
+        assemble, "planned_state", lambda *a, **kw: SimpleNamespace(letters={}, cumulative_core_count=0, waiver=None)
+    )
+    monkeypatch.setattr(lesson_lock, "check_lesson_lock", lambda *a, **kw: (True, ""))
+    monkeypatch.setattr(
+        lesson_lock, "compute_lesson_lock", lambda *a, **kw: {"lessons": [{"n": 1, "entry_sha256": "0" * 64}]}
+    )
+    seed_publication_registry(tmp_path)
+
+    def render(after_activity):
+        draft = make_draft(
+            steps=[
+                {
+                    "id": "s1",
+                    "blocks": [
+                        {"kind": "video", "ref": "V-1", "target_record": "W-1"},
+                        {"kind": "activity", "ref": "a1"},
+                        *after_activity,
+                    ],
+                }
+            ]
+        )
+        draft["activities"] = [
+            {
+                "id": "a1",
+                "instruction": "Play the clip, then write the letter.",
+                "examples": ["А а", "А"],
+                "prompt": "Did your letters match?",
+            }
+        ]
+        draft["inputs"]["adapt_sha256"] = "a" * 64
+        expanded, provenance = assemble.assemble_expanded_document(
+            draft,
+            plan,
+            pack,
+            words,
+            "a1",
+            "sample-slug",
+            1,
+            repo_root=tmp_path,
+            ear_only_words=frozenset({"W-1"}),
+            adapt_letters=frozenset({"а"}),
+        )
+        return assemble.check_9_stress_and_render(
+            expanded,
+            draft,
+            plan,
+            pack,
+            words,
+            {"tokens": []},
+            "a1",
+            "sample-slug",
+            1,
+            repo_root=tmp_path,
+            provenance_doc=provenance,
+            ear_only_words=frozenset({"W-1"}),
+        )
+
+    clean = render([])
+    assert clean.passed, clean.to_dict()
+
+    leaked = render([{"kind": "prose", "text": "Cover the printed answer below: А а.", "explains": ["W-1"]}])
+    assert not leaked.passed
+    assert (leaked.check, leaked.code, leaked.layer, leaked.activity) == (9, "listening_target_printed", "writer", "a1")
+    assert leaked.reason.startswith(
+        "listening_target_printed: a1/sample-slug lesson 1, activity a1 dictation row 1: its answer 'А а' is printed at "
+    )
+    assert "'Cover the printed answer below: А а.'" in leaked.reason

@@ -24,6 +24,7 @@ from scripts.build.fresh.regeneration import load_ledger
 from scripts.curriculum.evidence import lesson_lock, lock
 from scripts.curriculum.resolver.receipts import requirement_receipt_path
 from scripts.curriculum.validate.loader import PlanError
+from scripts.review.digest.generator import GENERATOR_VERSION
 from scripts.review.prompts.eligibility import pin_refusals
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -209,7 +210,19 @@ def plant_seed(
         or manifest.changed_inputs(baseline, source)
     ):
         raise PlantError("the source lesson's attempt manifest is stale or ineligible")
-    pins = baseline["inputs"]
+    if baseline.get("digest_generator_version") != GENERATOR_VERSION:
+        # The seeded rebuild writes a current-generator module digest, which can never equal an older one.
+        raise PlantError("the source lesson predates the current module digest generator; rebuild it before planting")
+    pins = dict(baseline["inputs"])
+    if baseline["manifest_schema"] == 2:
+        # A schema-2 baseline pins its slice of the shared files (#13803); the baseline is proven fresh above,
+        # so the files' current bytes are the ones its slice was read from.
+        sources = yaml.safe_load((source / pins["slice"]["path"]).read_bytes())
+        for name, path in (
+            ("plan", sources["plan"]["path"]), ("pack", sources["pack"]["path"]), ("pack_lock", sources["pack"]["lock"]),
+            ("words", sources["words"]["path"]), ("words_lock", sources["words"]["lock"]),
+        ):
+            pins[name] = {"path": path, "sha256": manifest.sha256(_exact_path(source, Path(path)))}
     if not _green(yaml.safe_load((source / pins["gate_report"]["path"]).read_bytes())):
         raise PlantError("the source lesson did not pass its deterministic gates")
     draft_rel = relative_state / f"lesson-{n}.draft.yaml"
@@ -276,8 +289,24 @@ def plant_seed(
     if (source / receipt).exists():
         _copy_input(source, root, receipt)
         _copy_input(source, root, Path(f"{receipt}.lock"))
+    if baseline["manifest_schema"] == 2:
+        # Whole-file drift outside the baseline's slice is no change to this lesson's inputs, so the disposable
+        # draft echoes the whole files the seeded build reads (#13803); the copied files are re-projected below.
+        for key, name in (("plan_sha256", "plan"), ("pack_lock", "pack"), ("words_lock", "words")):
+            if key in draft["inputs"]:
+                draft["inputs"][key] = pins[name]["sha256"]
     scoring.write_private(seeded_draft, lock.yaml_bytes(draft), exclusive=True)
     lesson_lock.write_lesson_lock(level, slug, repo_root=root)
+    if baseline["manifest_schema"] == 2:
+        # The copies were hashed after the freshness check, so a source edit in between must not reach the build:
+        # the slice the seeded build reads has to be the baseline's slice exactly.
+        try:
+            copied = manifest.project_lesson_slice(root, level, slug, n, state_dir / "lessons.lock.yaml")
+        except ValueError:
+            copied = None
+        if copied is None or hashlib.sha256(lock.yaml_bytes(copied)).hexdigest() != pins["slice"]["sha256"]:
+            seeded_draft.unlink()
+            raise PlantError("the source lesson's inputs changed while planting; plant again from a fresh checkout")
     plan, _, pack, words, _ = _load_lesson_data(level, slug, n, repo_root=root)
     report = runner.run_lesson(
         level,

@@ -1349,7 +1349,7 @@ def test_adapt_print_gate_checks_final_page_and_allows_audio_only_model(tmp_path
     from scripts.build.fresh import assemble
     from scripts.build.fresh.listening import adapt_ear_only_words
 
-    word = make_word_record(1, "мама")
+    word = make_word_record(1, "мама", gloss_en="mom")
     words = make_words_store(words=[word])
     video = make_video_record(1, "https://example.test/greeting.mp3", "Audio publisher")
     video.update(
@@ -1404,9 +1404,10 @@ def test_adapt_print_gate_checks_final_page_and_allows_audio_only_model(tmp_path
     assert "Audio: Speaker, Audio publisher" in mdx
     vocabulary = mdx.split('<TabItem label="Словник — Vocabulary">', 1)[1].split("</TabItem>", 1)[0]
     assert 'src={"https://example.test/greeting.mp3"}' in vocabulary
-    assert 'aria-label={"Greeting"}' in vocabulary
+    # The clip is labelled from the word it models (its gloss, since мама is not yet printable).
+    assert 'aria-label={"Mom"}' in vocabulary
     resources = mdx.split('<TabItem label="Ресурси — Resources">', 1)[1].split("</TabItem>", 1)[0]
-    assert '<a href={"https://example.test/greeting.mp3"}>Greeting</a>' in resources
+    assert '<a href={"https://example.test/greeting.mp3"}>Mom</a>' in resources
 
     local_pack = deepcopy(pack)
     local_pack["videos"][0].update(url="/audio/a1/greeting.mp3", checked=None)

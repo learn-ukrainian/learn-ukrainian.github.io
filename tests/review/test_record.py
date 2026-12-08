@@ -400,8 +400,8 @@ def test_canary_verdict_recording_keeps_the_return_verdict_and_database_local(
     doc = yaml.safe_load(world.manifest(1).read_bytes())
     doc["inputs"]["lesson"]["path"] = page.relative_to(world.root).as_posix()
     for pin in (
-        doc["inputs"]["learner_state"], doc["inputs"]["provenance"], doc["inputs"]["gate_report"],
-        doc["module_digest"],
+        doc["inputs"]["slice"], doc["inputs"]["learner_state"], doc["inputs"]["provenance"],
+        doc["inputs"]["gate_report"], doc["module_digest"],
     ):
         source = world.root / pin["path"]
         target = canary / source.name
