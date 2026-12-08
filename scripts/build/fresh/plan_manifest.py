@@ -181,8 +181,11 @@ _PRE_REV2_PLAN_SCHEMA_SHA = "112982f5ff3a7477596a52dce0003e3c7cf9579c98a41eca068
 # R-30 orientation revision (C-9741 / D3), or before the writer-contract
 # about-lesson display Ukrainian rule (#13751, which changes only the contract's
 # doc_sha256 in the decisions record), or before the optional observe practice
-# and numeric option_range plan fields (#13782) can retain these exact pre-revision
-# pins. Both ends are pinned so a later input change still makes a review stale.
+# and numeric option_range plan fields (#13782), or before the A1 adapt-mode
+# decisions (#13783) and the R2 ear-taught clip credit (#13729), both of which
+# change only doc_sha256 entries in the decisions record, can retain these exact
+# pre-revision pins. Both ends are pinned so a later input change still makes a
+# review stale.
 _A1_CHOICE_REVISION_PINS: dict[str, tuple[frozenset[str], str]] = {
     _PLAN_SCHEMA_REL: (
         frozenset({
@@ -209,8 +212,12 @@ _A1_CHOICE_REVISION_PINS: dict[str, tuple[frozenset[str], str]] = {
             "6d358674cd0fc49023d3d74a8db65c1b8308cc322532e9695348fbea2c48df1c",
             "aeccbbd4dc6b7cbde95d474ec4343f341fc673f879f8734bef62a358588de13c",
             "78aa6b9aa0ddd9aed579028bed0c04413660d9dbf9a33eb64485d9dc6d6744d6",
+            "57440d14cca2a19c7becd1a644ac5d1a49b25e6866c0ee8c1470035dc34e8b46",
+            "f633214aaa62993925bfd3c6cf9a77173e156053a150c83259d97a1cad1a8380",
+            "f6377d0f8ebaf2289e7cda653924e205e0526d17911716701ff31a4642a90480",
+            "c80f21bc78952179fbcdc5dd92d14f06906f18cb0aa41d61782a077e1085aba3",
         }),
-        "57440d14cca2a19c7becd1a644ac5d1a49b25e6866c0ee8c1470035dc34e8b46",
+        "e1e1536a1452c50b72b11cd8bd81b69ca1bf4d7f60de39f968f3ea35b55a4022",
     ),
     REQUIREMENTS_REL: (
         frozenset({

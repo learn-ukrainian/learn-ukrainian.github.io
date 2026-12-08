@@ -164,7 +164,7 @@ def adapt_ear_only_words(
     return frozenset(covered)
 
 
-def _ear_taught_clip_words(
+def ear_taught_clip_words(
     draft: dict[str, Any] | None,
     lesson: dict[str, Any],
     pack: dict[str, Any] | None,
@@ -266,7 +266,7 @@ def ear_taught_coverage(
         return set(), set()
     if taught_letters is None:
         return set(), set()
-    clip_words = _ear_taught_clip_words(draft, lesson, pack, words)
+    clip_words = ear_taught_clip_words(draft, lesson, pack, words)
     if not clip_words:
         return set(), set()
     word_map = {

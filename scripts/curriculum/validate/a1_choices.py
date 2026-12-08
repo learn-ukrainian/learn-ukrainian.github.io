@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 from scripts.build.fresh.draft_schema import load_fresh_constraints
-from scripts.build.fresh.listening import LETTER_SOUNDS, choice_error, model_target
+from scripts.build.fresh.listening import LETTER_SOUNDS, choice_error, ear_taught_clip_words, model_target
 from scripts.build.fresh.record_choices import (
     CHOICE_ACTIVITIES,
     CONSTRAINTS_PATH,
@@ -207,6 +207,30 @@ def _activity_step(lesson: dict, activity_id: str) -> tuple[int, str | None]:
     return -1, None
 
 
+def _step_ear_taught_words(
+    step: dict,
+    lesson: dict,
+    evidence: dict,
+    words_doc: dict | None,
+) -> set[str]:
+    """Word IDs taught by ear through a teach step's cited V- clips via the shared #13726 helper."""
+    if step.get("kind") != "teach" or not evidence or words_doc is None:
+        return set()
+    video_blocks = [
+        {"kind": "video", "ref": ref}
+        for ref in step.get("evidence") or []
+        if isinstance(ref, str) and _VIDEO_ID.fullmatch(ref)
+    ]
+    if not video_blocks:
+        return set()
+    return ear_taught_clip_words(
+        {"steps": [{"id": step.get("id"), "blocks": video_blocks}]},
+        lesson,
+        evidence,
+        words_doc,
+    )
+
+
 def _letter_taught(value: str, avail_letters: set[str]) -> bool:
     folded = value.casefold()
     return folded in avail_letters or (len(folded) > 1 and all(ch in avail_letters for ch in folded))
@@ -306,9 +330,13 @@ def check_choice_plans(
         else {}
     )
     videos_by_id = {video["id"]: video for video in evidence.get("videos") or [] if isinstance(video, dict) and video.get("id")}
+    words_doc = {"words": store.choice_records} if store else None
     cum_words, cum_letters, cum_grammar, missing_prior = _prior_taught(plan, level_plans)
     waived_missing_prior = allow_missing_prior and missing_prior
     plan_words, plan_letters, plan_grammar = _plan_inventory_taught(plan)
+    for lesson in plan["lessons"]:
+        for step in lesson.get("steps") or []:
+            plan_words |= _step_ear_taught_words(step, lesson, evidence, words_doc)
 
     for lesson in plan["lessons"]:
         if lesson.get("kind") == "about":
@@ -324,6 +352,7 @@ def check_choice_plans(
         for step in steps:
             intro = step.get("introduces") or {}
             running_words |= set(intro.get("vocabulary") or [])
+            running_words |= _step_ear_taught_words(step, lesson, evidence, words_doc)
             running_letters |= {letter.casefold() for letter in intro.get("letters") or []}
             running_grammar |= set(intro.get("grammar") or [])
             step_words.append(set(running_words))
