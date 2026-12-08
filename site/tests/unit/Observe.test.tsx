@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, test, expect } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { evaluate } from '@mdx-js/mdx';
 import * as runtime from 'react/jsx-runtime';
 import { readFileSync } from 'node:fs';
@@ -69,7 +69,7 @@ describe('Observe practice', () => {
   // or a task loses its in-place credited clip.
   test('practice items keep each model hidden until checked', () => {
     const practice = [
-      { audio: { src: '/audio/a1/letter-a.mp3', credit: { text: 'Audio: Speaker, Publisher', url: 'https://example.test/credit' } } },
+      { guided: true, audio: { src: '/audio/a1/letter-a.mp3', credit: { text: 'Audio: Speaker, Publisher', url: 'https://example.test/credit' } } },
       {},
     ];
     const { container } = render(
@@ -88,6 +88,28 @@ describe('Observe practice', () => {
     expect(screen.getByText('А а')).toBeInTheDocument();
     expect(screen.queryByText('ма')).toBeNull();
     expect(screen.getAllByRole('button', { name: 'Check' })).toHaveLength(1);
+  });
+
+  test('test_blind_practice_credit_hidden_until_check', () => {
+    const credit = { text: 'Audio: Speaker, Publisher', url: 'https://example.test/credit' };
+    const audio = { src: '/audio/a1/letter-a.mp3', credit };
+    render(
+      <Observe examples={['first', 'second']} practice={[{ audio }, { audio, guided: false }]} isUkrainian={false} />,
+    );
+    const [first, second] = screen.getAllByRole('listitem').map(row => within(row));
+    const name = credit.text;
+    expect(first.queryByRole('link', { name })).toBeNull();
+    expect(second.queryByRole('link', { name })).toBeNull();
+    expect(first.getByLabelText('Clip 1')).toHaveAttribute('src', audio.src);
+
+    fireEvent.click(first.getByRole('button', { name: 'Check' }));
+    expect(first.getByText('first')).toBeInTheDocument();
+    expect(first.getByRole('link', { name })).toHaveAttribute('href', credit.url);
+    expect(second.queryByRole('link', { name })).toBeNull();
+
+    fireEvent.click(second.getByRole('button', { name: 'Check' }));
+    expect(second.getByText('second')).toBeInTheDocument();
+    expect(second.getByRole('link', { name })).toHaveAttribute('href', credit.url);
   });
 });
 

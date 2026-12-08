@@ -9,6 +9,8 @@ type AudioCredit = { text: string; url: string };
 /** One practice task: an optional in-place clip from the locked evidence pack. */
 export interface PracticeItem {
   audio?: { src: string; credit?: AudioCredit };
+  /** @schemaDescription Plan-owned flag. Only guided rows show the clip credit before Check. */
+  guided?: boolean;
 }
 
 interface ObserveProps {
@@ -85,8 +87,13 @@ export function PracticeActivity({ examples, practice, prompt, instruction, isUk
       )}
       <ol className={styles.practiceItems}>
         {examples.map((example, idx) => {
-          const audio = practice[idx]?.audio;
+          const item = practice[idx];
+          const audio = item?.audio;
+          const guided = item?.guided === true;
           const shown = checked.has(idx);
+          const credit = audio?.credit && (
+            <small><a href={audio.credit.url}>{audio.credit.text}</a></small>
+          );
           return (
             <li key={idx} className={styles.practiceItem} data-activity="practice-item">
               <span className={styles.exampleNumber}>{idx + 1}.</span>
@@ -98,11 +105,14 @@ export function PracticeActivity({ examples, practice, prompt, instruction, isUk
                     src={audio.src}
                     aria-label={isUkrainian ? `Запис ${idx + 1}` : `Clip ${idx + 1}`}
                   />
-                  {audio.credit && <small><a href={audio.credit.url}>{audio.credit.text}</a></small>}
+                  {guided && credit}
                 </div>
               )}
               {shown ? (
-                <span className={styles.practiceModel} data-activity="practice-model">{parseMarkdown(example)}</span>
+                <>
+                  <span className={styles.practiceModel} data-activity="practice-model">{parseMarkdown(example)}</span>
+                  {!guided && credit}
+                </>
               ) : (
                 <button
                   type="button"
@@ -143,7 +153,7 @@ interface ObserveBlockProps {
    */
   prompt?: string;
   /**
-   * @schemaDescription Optional engine-supplied practice tasks, one per example in order. Each may carry a locked pack audio clip (src) with its credit, played in place before the learner checks the model.
+   * @schemaDescription Optional engine-supplied practice tasks, one per example in order. Each may carry a locked pack audio clip. Its credit appears after Check unless the plan marks the row as guided.
    * @ukrainianText false
    */
   practice?: PracticeItem[];

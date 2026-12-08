@@ -3288,18 +3288,18 @@ def check_9_stress_and_render(
             act_payload["title"] = act_payload["instruction"]
         act_payload["title"] = mdx_safe_text(act_payload["title"])
         if "practice" in act_payload:
-            # Plan-bound practice clips play in place, so each carries its credit at point of use.
+            # Only the plan can permit a credit to appear before Check.
             page_practice: list[dict[str, Any]] = []
-            for entry in act_payload["practice"]:
+            for entry, planned in zip(act_payload["practice"], plan_act["practice"], strict=True):
+                row: dict[str, Any] = {"guided": True} if planned.get("guided") is True else {}
                 clip = entry.get("clip")
-                if clip is None:
-                    page_practice.append({})
-                    continue
-                try:
-                    clip_credit = publication.audio_attribution(videos_by_id[clip["ref"]])
-                except (KeyError, ValueError) as exc:
-                    return CheckResult(check=9, passed=False, reason=f"practice_clip_credit_missing: {exc}", layer="pack")
-                page_practice.append({"audio": {"src": clip["src"], "credit": clip_credit}})
+                if clip is not None:
+                    try:
+                        clip_credit = publication.audio_attribution(videos_by_id[clip["ref"]])
+                    except (KeyError, ValueError) as exc:
+                        return CheckResult(check=9, passed=False, reason=f"practice_clip_credit_missing: {exc}", layer="pack")
+                    row["audio"] = {"src": clip["src"], "credit": clip_credit}
+                page_practice.append(row)
             act_payload["practice"] = page_practice
         # The parser already preserves host metadata in each quiz question. Resolve
         # media here from the locked pack rather than accepting a writer-supplied URL.
@@ -3439,7 +3439,7 @@ def check_9_stress_and_render(
             passed=False,
             reason=listening_leak.reason(f"{level}/{slug} lesson {lesson_n}"),
             layer=listening_leak.layer,
-            code=LISTENING_TARGET_PRINTED,
+            code=listening_leak.code,
             activity=listening_leak.activity,
             token=listening_leak.target,
         )
