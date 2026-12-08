@@ -13,7 +13,7 @@ inputs:
     sha256: efd0ab77f0bb51b8d37c4e669c589da7fdf8649f21c4cbd4234346568ff07b5d
   plan:
     path: curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml
-    sha256: 112139d9d61c4c119e5735199452f92fda3d4ea500b06dfb0a18428e451f1566
+    sha256: eb0ece4aa164d807ae1d961c8fbdf09e65aa0b360613e946fbfbccb3cf2e3f89
   requirements:
     path: docs/epics/fresh-build-requirements.md
     sha256: 5fa5aebb0f02bbded16ded3210c7eb8af6a28562ddefee2509a2057e943b2526

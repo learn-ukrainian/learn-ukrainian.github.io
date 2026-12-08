@@ -362,11 +362,12 @@ lessons:
   - id: a2
     type: order
     placement: workbook
-    focus: Give four scrambled chat lines from a new coffee-counter encounter. Make the question and its response
-      depend on each other. Ask the learner to order the turns. Keep the solved order and complete exchange only
-      in Check.
+    focus: 'Give four scrambled chat lines from a new coffee-counter encounter: a friendly greeting, the check-in
+      question, its positive reply, and the line identifying the coffee once it arrives. Have the order arrive after
+      the check-in. Ask the learner to order the turns. Keep the solved order and complete exchange only in Check.'
     targets:
     - W-074
+    - W-326
     - W-327
     - W-286
     - W-151

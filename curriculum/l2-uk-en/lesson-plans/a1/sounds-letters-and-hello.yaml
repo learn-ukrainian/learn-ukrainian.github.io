@@ -908,8 +908,7 @@ lessons:
     placement: inline
     focus: Give the same neutral consonant frame in both prompts. The answer is the middle letter heard in the clip.
       Put the complete label only in feedback.
-    targets:
-    - W-203
+    targets: []
     learner_reads: []
     item_kinds:
     - kind: listening
@@ -1518,8 +1517,6 @@ lessons:
     - W-074
     - W-326
     - W-327
-    - W-290
-    - W-287
     - W-296
     - W-298
     learner_reads: []
@@ -1542,15 +1539,12 @@ lessons:
   - id: a4
     type: observe
     placement: inline
-    focus: Give two short scenes. One identifies the relative whose family photograph needs a label, and one identifies
-      either a milk carton or a cat carrier. Ask the learner to write a fitting label for each before Check. Give
-      the scenes in English and reveal each Ukrainian label only in its own Check. Offer the credited clips for
-      comparison.
+    focus: Give two short scenes, a family photograph needing the label for the speaker's mother and a milk carton
+      needing its label. Give the cues in English. Ask the learner to write a fitting label for each before Check.
+      Reveal each Ukrainian label in its own Check and offer its credited clip for comparison.
     targets:
     - W-081
-    - W-101
     - W-323
-    - W-203
     learner_reads: []
     practice:
     - guided: true

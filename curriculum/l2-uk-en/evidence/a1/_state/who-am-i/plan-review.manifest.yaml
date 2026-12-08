@@ -13,7 +13,7 @@ inputs:
     sha256: fe5c4cc36d6b4e9eefbba011ea1984c73720b4d163a3eddd28823ef43a5bcd51
   plan:
     path: curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml
-    sha256: 73b69b887951c21e17218016204abb075a5cefbdb9830880ea53b1283bfce1d9
+    sha256: ac863670651beed90596c622e9c26dd084e3e7eb1b8f48e90fe286923caf4767
   requirements:
     path: docs/epics/fresh-build-requirements.md
     sha256: 5fa5aebb0f02bbded16ded3210c7eb8af6a28562ddefee2509a2057e943b2526

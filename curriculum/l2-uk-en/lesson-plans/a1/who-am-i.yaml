@@ -420,14 +420,13 @@ lessons:
   - id: a3
     type: observe
     placement: workbook
-    focus: Use two new fictional profiles, one student and one doctor. Give one profile to each speaker. Each answers
-      for their own profile without seeing the other card. Reveal the complete replies for these cards only in Check.
+    focus: Use two new fictional profiles, a woman who attends university and a man who works as a physician. Give
+      one to each speaker. Each answers for their own profile without seeing the other card. Reveal the complete
+      first-person replies only in Check.
     targets:
     - W-001
-    - W-226
     - W-227
     - W-245
-    - W-246
     learner_reads: []
     practice:
     - guided: true
@@ -568,8 +567,6 @@ lessons:
     targets:
     - W-183
     - W-195
-    - W-296
-    - W-190
     - W-328
     learner_reads: []
     practice:

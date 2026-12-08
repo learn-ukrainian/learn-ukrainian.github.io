@@ -244,8 +244,9 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: One four-to-six-turn written encounter. Demonstrate the greeting, name or place question, one factual
-      reply, a brief family turn, and the closing. Identify the turn boundaries and rehearse both speakers.
+    focus: Model six written turns. One speaker greets the other and gives their name. The other asks where they
+      are from. The first says they are from Ukraine and returns the question. The second says they are from Canada.
+      Follow with a first-person sibling fact and then a goodbye. Mark the turn boundaries and rehearse both roles.
     targets:
     - W-074
     - W-296
@@ -260,9 +261,9 @@ lessons:
   - id: a2
     type: order
     placement: workbook
-    focus: One four-turn chat to order. Each reply refers to one immediately preceding question. Supply a closing so
-      the order is uniquely justified by the content and situation. Use a different unmodelled set of role-card details
-      from the lesson demonstration. Reserve the exact chat order for Check.
+    focus: Scramble four turns using new role-card facts. Give a greeting and request for a name, a name reply and
+      sibling question, a reply with a sibling fact, and a closing. Ask the learner to justify each answer by the
+      preceding question. Keep the solved order and complete chat for Check.
     targets:
     - W-074
     - W-296
@@ -272,9 +273,9 @@ lessons:
   - id: a3
     type: observe
     placement: workbook
-    focus: Two role cards with contrasting origin and sibling facts. Use known name–origin and sibling replies, including
-      a short no where appropriate. Write two turns from one role as a chat and compare with a model built from that
-      role card.
+    focus: Use two new role cards, one from Ukraine with a brother and one from Canada with a sister. Say your name
+      and origin from your own card in one turn, then give your sibling fact in another. Offer a short no as an
+      alternative for a learner's own facts. Write two turns and compare with the model for that card.
     targets:
     - W-296
     - W-183
