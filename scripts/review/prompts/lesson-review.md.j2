@@ -247,7 +247,7 @@ A return that breaks these rules is refused before recording or recorded as REJE
 - A finding with `locations: []` (an absence finding) carries a `scope` with a `tab` (`urok`, `slovnyk`, `vpravy` or `resursy`); in `vpravy` too it is the `tab` that is required, and an `activity` is optional and is checked only when supplied. A finding with locations carries no `scope`.
 
 Run the recorder's validator on your return before you answer, when your harness lets you run commands (never on AGY, where "AGY tool use" above rules out commands). Save the finished return to a file, then run, from the repository root:
-`.venv/bin/python -m scripts.review.validate <return file> --draft --json --manifest curriculum/l2-uk-en/evidence/{{ manifest.level }}/_state/{{ manifest.slug }}/lesson-{{ manifest.lesson }}.manifest.yaml --document curriculum/l2-uk-en/evidence/{{ manifest.level }}/_state/{{ manifest.slug }}/lesson-{{ manifest.lesson }}.expanded.yaml`
+`.venv/bin/python -m scripts.review.validate <return file> --draft --json --manifest {{ manifest.inputs.provenance.path | replace(".provenance.yaml", ".manifest.yaml") }} --document {{ manifest.inputs.provenance.path | replace(".provenance.yaml", ".expanded.yaml") }}`
 Fix every rejection it prints, for example `check_missing` for a check such as `no_filler_prose` that the return leaves out, then run it again; answer when it prints `"ok": true`. Keep the `prompt_sha256` placeholder exactly as printed, because the draft check accepts it and the recorder fills it. The draft check does not resolve receipts; the recorder checks them against this attempt's ledger. Without command access, check the return against every rule above by hand.
 
 ### Return Schema Template:
