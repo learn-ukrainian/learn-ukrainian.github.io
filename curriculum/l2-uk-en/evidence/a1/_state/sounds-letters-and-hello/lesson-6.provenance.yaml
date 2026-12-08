@@ -1,0 +1,1694 @@
+adapt:
+  fixes:
+    D10: Use each evidence-bound Anna Ohoiko or owner-approved Ukrainian Lessons clip with its player credit. Treat old video
+      links as source locators, not new playback models.
+    D11: Use only the intended model and the plan’s acquired letters. Leave untaught examples, spellings and terminology out
+      of the page and its activities.
+    D12: Defer spelling and euphony rules. Ask the learner to use the current sound, read a label or take a conversational
+      turn.
+    D4: Give a credited spoken model, both conversational roles, and a learner’s own reply. Keep the script out of every printed
+      field.
+    D5: Keep the register consistent in each scene. The friend hears the familiar greeting and check-in. The acquaintance
+      hears a general polite greeting, the polite name question and the polite goodbye. With V-144 supply the answer opening
+      only; the learner gives their own name aloud after it. Use V-145 for the question.
+    D6: Put four inline practice sets before the final meet-and-label task. Give a1 five guided situational prompts with players.
+      Give a2 four listening choices with a single neutral stem and the plan's matching option pairs. Give a3 five guided
+      own-voice turns and a4 five notebook rows. The third notebook row is guided recall of the drink label from L1.3 followed
+      by comparison with the clip. The other four prompts contain only the operation and number before listening. For the
+      hidden a4 examples print the ordinary forms of W-081, W-101, W-323, W-203 and W-324 in that order. The two guided speech
+      sets use their assigned models with English role cues. Keep each phrase and personal name in audio or learner speech.
+      Do not invent a recording of a complete name reply. In the s1 practice step put all four planned activity blocks in
+      order. The s2 recap follows them. The engine writes the final plan task, so use s2 only for guidance that prepares the
+      learner for it.
+    D8: Use the word-store stress in decodable print. Avoid sample Ukrainian names in print. Keep any name work oral and model-based.
+    D9: Use the declared mixed playback order for a2. Give both items in each matched-source pair the same short neutral cue
+      and the same two English choices. Never put a quiz key, animal or family hint, or a printed notebook answer in a nearby
+      visible instruction or example. Put notebook comparison models behind Check. Situational first-meeting rehearsal is
+      guided and unscored. For a2, put these listening items in the exact plan order and write option_why in the listed option_records
+      order. Each host is a video record and options_from is glosses. The engine supplies the options and audio. Keep clip
+      identities out of all learner-facing text. [{"host":"V-140","target_record":"W-101","option_records":["W-081","W-101"]},{"host":"V-139","target_record":"W-081","option_records":["W-081","W-101"]},{"host":"V-143","target_record":"W-324","option_records":["W-203","W-324"]},{"host":"V-142","target_record":"W-203","option_records":["W-203","W-324"]}]
+  lineage:
+    /activities/0:
+      disposition: adapted
+      fixes:
+      - D5
+      - D6
+      - D10
+      sources:
+      - id: P1-L6-B7
+        lines:
+        - 242
+        - 247
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+      - id: P1-L6-B8
+        lines:
+        - 254
+        - 259
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+      - id: P1-L6-B9
+        lines:
+        - 266
+        - 271
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+    /activities/0/examples/0:
+      disposition: adapted
+      fixes: []
+      sources:
+      - id: P1-L6-B7
+        lines:
+        - 242
+        - 247
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+    /activities/0/examples/1:
+      disposition: new
+      fixes: []
+      sources: []
+    /activities/0/examples/2:
+      disposition: new
+      fixes: []
+      sources: []
+    /activities/0/examples/3:
+      disposition: replaced
+      fixes: []
+      sources:
+      - id: P1-L6-B8
+        lines:
+        - 254
+        - 259
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+    /activities/0/examples/4:
+      disposition: replaced
+      fixes: []
+      sources:
+      - id: P1-L6-B9
+        lines:
+        - 266
+        - 271
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+    /activities/1:
+      disposition: replaced
+      fixes:
+      - D6
+      - D9
+      sources:
+      - id: P1-L6-B10
+        lines:
+        - 79
+        - 85
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+      - id: P1-L6-B11
+        lines:
+        - 427
+        - 433
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+    /activities/1/items/0:
+      disposition: new
+      fixes: []
+      sources: []
+    /activities/1/items/1:
+      disposition: adapted
+      fixes: []
+      sources:
+      - id: P1-L6-B10
+        lines:
+        - 79
+        - 85
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+    /activities/1/items/2:
+      disposition: new
+      fixes: []
+      sources: []
+    /activities/1/items/3:
+      disposition: new
+      fixes: []
+      sources: []
+    /activities/2:
+      disposition: new
+      fixes:
+      - D4
+      - D5
+      - D6
+      - D8
+      - D10
+      sources: []
+    /activities/2/examples/0:
+      disposition: new
+      fixes: []
+      sources: []
+    /activities/2/examples/1:
+      disposition: new
+      fixes: []
+      sources: []
+    /activities/2/examples/2:
+      disposition: new
+      fixes: []
+      sources: []
+    /activities/2/examples/3:
+      disposition: new
+      fixes: []
+      sources: []
+    /activities/2/examples/4:
+      disposition: new
+      fixes: []
+      sources: []
+    /activities/3:
+      disposition: new
+      fixes:
+      - D6
+      - D8
+      - D9
+      - D11
+      sources: []
+    /activities/3/examples/0:
+      disposition: new
+      fixes: []
+      sources: []
+    /activities/3/examples/1:
+      disposition: new
+      fixes: []
+      sources: []
+    /activities/3/examples/2:
+      disposition: new
+      fixes: []
+      sources: []
+    /activities/3/examples/3:
+      disposition: new
+      fixes: []
+      sources: []
+    /activities/3/examples/4:
+      disposition: new
+      fixes: []
+      sources: []
+    /steps/0/blocks/0:
+      disposition: new
+      fixes:
+      - D5
+      sources: []
+    /steps/0/blocks/1:
+      disposition: new
+      fixes:
+      - D6
+      sources: []
+    /steps/0/blocks/2:
+      disposition: new
+      fixes: []
+      sources: []
+    /steps/0/blocks/3:
+      disposition: new
+      fixes: []
+      sources: []
+    /steps/0/blocks/4:
+      disposition: new
+      fixes: []
+      sources: []
+    /steps/0/blocks/5:
+      disposition: new
+      fixes: []
+      sources: []
+    /steps/0/blocks/6:
+      disposition: new
+      fixes: []
+      sources: []
+    /steps/0/blocks/7:
+      disposition: new
+      fixes: []
+      sources: []
+    /steps/0/blocks/8:
+      disposition: new
+      fixes: []
+      sources: []
+    /steps/0/blocks/9:
+      disposition: new
+      fixes: []
+      sources: []
+    /steps/1/blocks/0:
+      disposition: adapted
+      fixes:
+      - D11
+      - D12
+      sources:
+      - id: P1-L6-B4
+        lines:
+        - 315
+        - 328
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md
+    /steps/1/blocks/1:
+      disposition: adapted
+      fixes:
+      - D4
+      - D10
+      sources:
+      - id: P1-L6-B2
+        lines:
+        - 217
+        - 236
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md
+      - id: P1-L6-B3
+        lines:
+        - 247
+        - 283
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md
+    /steps/1/blocks/2:
+      disposition: adapted
+      fixes: []
+      sources:
+      - id: P1-L6-B3
+        lines:
+        - 247
+        - 283
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md
+    /steps/1/blocks/3:
+      disposition: adapted
+      fixes: []
+      sources:
+      - id: P1-L6-B3
+        lines:
+        - 247
+        - 283
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md
+    /steps/1/blocks/4:
+      disposition: adapted
+      fixes: []
+      sources:
+      - id: P1-L6-B2
+        lines:
+        - 217
+        - 236
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md
+    /steps/1/blocks/5:
+      disposition: replaced
+      fixes:
+      - D5
+      sources:
+      - id: P1-L6-B3
+        lines:
+        - 247
+        - 283
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md
+    /steps/1/blocks/6:
+      disposition: replaced
+      fixes:
+      - D4
+      - D5
+      - D8
+      sources:
+      - id: P1-L6-B2
+        lines:
+        - 217
+        - 236
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md
+      - id: P1-L6-B3
+        lines:
+        - 247
+        - 283
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md
+    /steps/1/blocks/7:
+      disposition: replaced
+      fixes:
+      - D5
+      sources:
+      - id: P1-L6-B5
+        lines:
+        - 266
+        - 271
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+    /steps/1/blocks/8:
+      disposition: adapted
+      fixes:
+      - D11
+      - D12
+      sources:
+      - id: P1-L6-B1
+        lines:
+        - 105
+        - 126
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/module.md
+      - id: P1-L6-B6
+        lines:
+        - 427
+        - 433
+        path: curriculum/l2-uk-en/a1-v1/sounds-letters-and-hello/activities.yaml
+  selection:
+    path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lesson-6.adapt.json
+    sha256: b0c0976c909cbfc8ae760d08e22edd71b5131b05d45a0ca2b25a7b0af362c505
+lesson:
+  level: a1
+  n: 6
+  slug: sounds-letters-and-hello
+provenance_schema: 1
+spans:
+- activity: null
+  block: 0
+  end: 234
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: A greeting gets the exchange started. With a friend, you can follow it with a check-in. With someone you're meeting
+    for the first time, try the polite greeting and ask their name. Give the other person time to answer before you go on.
+- activity: null
+  block: video_lead_2
+  end: 77
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Before the choices, play these four recordings and echo each whole word once.
+- activity: null
+  block: 8
+  end: 128
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Each notebook clip gives you one whole label. Leave a little space beside each attempt so you can write it again after
+    checking.
+- activity: null
+  block: 0
+  end: 171
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Use these players if you want to hear a particular turn again. Try your turn from memory first. If you replay a question,
+    let it finish before you take the answering turn.
+- activity: null
+  block: video_lead_1
+  end: 47
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: A friend has just arrived. Wave and greet them.
+- activity: null
+  block: video_lead_2
+  end: 56
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Ask how your friend is doing, then pause for their turn.
+- activity: null
+  block: video_lead_3
+  end: 51
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Take your friend's part and say the positive reply.
+- activity: null
+  block: video_lead_4
+  end: 62
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Someone new comes over. Open with the general polite greeting.
+- activity: null
+  block: video_lead_5
+  end: 59
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Ask the person their name and give them a moment to answer.
+- activity: null
+  block: video_lead_6
+  end: 70
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Switch roles. Echo the start of the reply and add your own name aloud.
+- activity: null
+  block: video_lead_7
+  end: 49
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: You're ready to leave. End the exchange politely.
+- activity: null
+  block: 8
+  end: 182
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: narration
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: If you get stuck reading a label back, tap along with its recording in the notebook practice. Try reading it again
+    from your notebook, moving your finger under the letters as you go.
+- activity: null
+  block: recap_context_en
+  end: 71
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Choose a familiar friend arriving or a new acquaintance during the day.
+- activity: null
+  block: recap_instruction_en
+  end: 235
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: Greet the person. For a friend, ask how they are and practise the reply. For a new acquaintance, exchange names and
+    use the polite goodbye. Then read two cards from the taught set, hide them, and write the labels from their recordings.
+- activity: null
+  block: recap_response_mode
+  end: 16
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: 'Response: spoken'
+- activity: null
+  block: recap_criterion_0
+  end: 50
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: The greeting fits your relationship to the person.
+- activity: null
+  block: recap_criterion_1
+  end: 59
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: The second turn fits the question. You can play both roles.
+- activity: null
+  block: recap_criterion_2
+  end: 74
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: urok
+  text: You keep the letter forms and vowel contrast when you copy the two labels.
+- activity: a1
+  block: instruction
+  end: 277
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Play and echo each turn. In row 1, greet a friend who waves to you. In row 2, greet someone you've just met. In row
+    3, imagine your friend has asked how you're doing and give the positive reply. In row 4, ask the new acquaintance their
+    name. In row 5, say goodbye as you leave.
+- activity: a1
+  block: prompt
+  end: 60
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Can you say the two greetings again with the players paused?
+- activity: a1
+  block: opt_0
+  end: 20
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: A wave from a friend
+- activity: a1
+  block: opt_1
+  end: 17
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: A first encounter
+- activity: a1
+  block: opt_2
+  end: 21
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Things are going well
+- activity: a1
+  block: opt_3
+  end: 17
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: The name question
+- activity: a1
+  block: opt_4
+  end: 16
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Parting politely
+- activity: a2
+  block: instruction
+  end: 40
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Play each clip, then choose its meaning.
+- activity: a2
+  block: prompt
+  end: 25
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: What does this word mean?
+- activity: a2
+  block: opt_0
+  end: 3
+  is_key: false
+  item: 0
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-081
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: mom
+- activity: a2
+  block: opt_1
+  end: 3
+  is_key: true
+  item: 0
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-101
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: dad
+- activity: a2
+  block: explanation
+  end: 86
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Replay the word and listen to how the vowel changes from the first beat to the second.
+- activity: a2
+  block: option_why_0
+  end: 95
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: This choice goes with the word that repeats its first beat, while the recording changes vowels.
+- activity: a2
+  block: option_why_1
+  end: 103
+  is_key: null
+  item: 0
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: This choice goes with the word that starts both beats the same way and changes the vowel in the second.
+- activity: a2
+  block: prompt
+  end: 25
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: What does this word mean?
+- activity: a2
+  block: opt_0
+  end: 3
+  is_key: true
+  item: 1
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-081
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: mom
+- activity: a2
+  block: opt_1
+  end: 3
+  is_key: false
+  item: 1
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-101
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: dad
+- activity: a2
+  block: explanation
+  end: 63
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Replay the word and listen to how the whole first beat repeats.
+- activity: a2
+  block: option_why_0
+  end: 81
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: This choice goes with the word in which the same pair of sounds makes both beats.
+- activity: a2
+  block: option_why_1
+  end: 94
+  is_key: null
+  item: 1
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: This choice goes with the word that changes vowels, while the recording repeats the same beat.
+- activity: a2
+  block: prompt
+  end: 25
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: What does this word mean?
+- activity: a2
+  block: opt_0
+  end: 3
+  is_key: false
+  item: 2
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-203
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: cat
+- activity: a2
+  block: opt_1
+  end: 5
+  is_key: true
+  item: 2
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-324
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: whale
+- activity: a2
+  block: explanation
+  end: 72
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Replay the clip and echo just the middle sound, then say the whole word.
+- activity: a2
+  block: option_why_0
+  end: 98
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: This choice goes with the label whose middle vowel you practised with your tongue a little higher.
+- activity: a2
+  block: option_why_1
+  end: 101
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: This choice matches the middle vowel you hear, the one you practised with your tongue a little lower.
+- activity: a2
+  block: prompt
+  end: 25
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: What does this word mean?
+- activity: a2
+  block: opt_0
+  end: 3
+  is_key: true
+  item: 3
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-203
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: cat
+- activity: a2
+  block: opt_1
+  end: 5
+  is_key: false
+  item: 3
+  option_origin: record_derived
+  record_kind: word
+  record_side: null
+  ref: W-324
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: whale
+- activity: a2
+  block: explanation
+  end: 80
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Listen to the sound between the first and last sounds, then echo the whole word.
+- activity: a2
+  block: option_why_0
+  end: 102
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: This choice matches the middle vowel you hear, the one you practised with your tongue a little higher.
+- activity: a2
+  block: option_why_1
+  end: 97
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: This choice goes with the label whose middle vowel you practised with your tongue a little lower.
+- activity: a3
+  block: instruction
+  end: 311
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Use the player in each row. Greet your friend in row 1, then ask how they're doing in row 2. Switch roles and give
+    the reply in row 3. For a first meeting, imagine you've already greeted the other person. In row 4, ask their name. In
+    row 5, take their part. Echo the whole reply opening, then say your own name.
+- activity: a3
+  block: prompt
+  end: 95
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: If you record both roles on your device, can you hear the reply come right after each question?
+- activity: a3
+  block: opt_0
+  end: 21
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Opening with a friend
+- activity: a3
+  block: opt_1
+  end: 21
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: The friend's check-in
+- activity: a3
+  block: opt_2
+  end: 23
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: The other friend's turn
+- activity: a3
+  block: opt_3
+  end: 19
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Meeting someone new
+- activity: a3
+  block: opt_4
+  end: 14
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Personal reply
+- activity: a4
+  block: instruction
+  end: 261
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: In rows 1, 2, 4 and 5, play the clip and write what you hear. In row 3, write the drink label from Lesson 1.3 from
+    memory, then play that row's clip and compare it with what you wrote. After each attempt, press Check and compare your
+    letters from left to right.
+- activity: a4
+  block: prompt
+  end: 88
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: Which two labels will you take into the meeting task? Read them back from your notebook.
+- activity: a4
+  block: opt_0
+  end: 5
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: ма́ма
+- activity: a4
+  block: opt_1
+  end: 5
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: та́то
+- activity: a4
+  block: opt_2
+  end: 7
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: молоко́
+- activity: a4
+  block: opt_3
+  end: 3
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: кіт
+- activity: a4
+  block: opt_4
+  end: 3
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s1
+  tab: urok
+  text: кит
+- activity: null
+  block: audio_V-105
+  end: 2
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-105
+  role: vesum_exempt
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: slovnyk
+  text: Hi
+- activity: null
+  block: audio_V-135
+  end: 12
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-135
+  role: vesum_exempt
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: slovnyk
+  text: How are you?
+- activity: null
+  block: audio_V-136
+  end: 9
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-136
+  role: vesum_exempt
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: slovnyk
+  text: Very well
+- activity: null
+  block: audio_V-117
+  end: 5
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-117
+  role: vesum_exempt
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: slovnyk
+  text: Hello
+- activity: null
+  block: audio_V-145
+  end: 17
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-145
+  role: vesum_exempt
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: slovnyk
+  text: What's your name?
+- activity: null
+  block: audio_V-144
+  end: 10
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-144
+  role: vesum_exempt
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: slovnyk
+  text: My name is
+- activity: null
+  block: audio_V-120
+  end: 7
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-120
+  role: vesum_exempt
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: slovnyk
+  text: Goodbye
+- activity: null
+  block: res_T-106
+  end: 49
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: resource
+  record_side: null
+  ref: T-106
+  role: vesum_exempt
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: Avramenko, «Ukrainska mova», grade 8, 2025, p. 80
+- activity: null
+  block: res_V-105
+  end: 2
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-105
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: Hi
+- activity: null
+  block: res_V-135
+  end: 12
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-135
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: How are you?
+- activity: null
+  block: res_V-136
+  end: 9
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-136
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: Very well
+- activity: null
+  block: res_V-120
+  end: 7
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-120
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: Goodbye
+- activity: null
+  block: res_V-117
+  end: 5
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-117
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: Hello
+- activity: null
+  block: res_V-144
+  end: 10
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-144
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: My name is
+- activity: null
+  block: res_V-145
+  end: 17
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-145
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: What's your name?
+- activity: null
+  block: res_V-139
+  end: 11
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-139
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: ма́ма (mom)
+- activity: null
+  block: res_V-140
+  end: 11
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-140
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: та́то (dad)
+- activity: null
+  block: res_V-141
+  end: 14
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-141
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: молоко́ (milk)
+- activity: null
+  block: res_V-142
+  end: 14
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-142
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: І і, кіт (cat)
+- activity: null
+  block: res_V-143
+  end: 16
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: video
+  record_side: null
+  ref: V-143
+  role: record_print
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: resursy
+  text: И и, кит (whale)

@@ -14145,6 +14145,10 @@
       "sha256": "13f0b59fdc36ef097967bdda40bc1260ca03697fcee4d152fe5c348cdc974b26"
     },
     {
+      "path": "site/src/content/docs/a1/sounds-letters-and-hello/6.mdx",
+      "sha256": "661a0ef393227b84ff5a9f0f390e31f9c8dfe865eb110420e3dcf7a8e9553a29"
+    },
+    {
       "path": "site/src/content/docs/a1/sounds-letters-and-hello/index.mdx",
       "sha256": "4aa17570d23aee48cc88014d98c2f84a9bcf9f155db86fba7bc5d82f51833e84"
     },
