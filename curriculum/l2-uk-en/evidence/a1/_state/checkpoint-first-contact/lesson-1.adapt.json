@@ -238,7 +238,7 @@
     "P7-D1": "Use only identity and family words acquired before the checkpoint. Exclude age and untaught vocatives from the scored card.",
     "P7-D2": "Show one short worked card before prompts and place model answers on the page.",
     "P7-D3": "Leave the sound-count material out of this task.",
-    "D6": "Use one worked card, three field matches and four blind dictation rows. End with a card that describes one known fictional classmate.",
+    "D6": "Use one worked card, three field matches for a second card and four blind dictation rows. End with a card that describes one known fictional classmate.",
     "audio-dependence": "A listening answer must require sound. Use neutral stems, keep the same plausible options across comparable items, vary playback order away from the order of the teaching models, and avoid identifiable speaker, source or duration differences. Keep audio on the activity's tab; a learner must be able to play before an answer appears. Use a neutral number for a dictation clip and reveal its printed model only for comparison after writing. Mark model-led copy and speak work as guided. Use only records taught in the actual earlier pages. Do not display a completed card or a turn transcript that identifies a scored recording. Personalize the card or role-play after the blind response."
   }
 }

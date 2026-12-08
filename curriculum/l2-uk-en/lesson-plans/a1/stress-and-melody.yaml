@@ -108,16 +108,34 @@ lessons:
         ref: V-472
       guided: true
   - id: a2
-    type: match-up
+    type: observe
     placement: workbook
-    focus: Four pairs. Match the four taught labels bearing verified stress to their distinct English glosses. Every
-      pair has one meaning. No question asks which of several words happens to end in a stressed vowel.
+    focus: Four guided audio-backed rows. Play the credited label, write the word you hear and mark the prominent beat.
+      Use Check to compare where the vowel is marked in the model. The printed model and its gloss are study support
+      for this stress exercise.
     targets:
     - W-081
     - W-206
     - W-101
     - W-151
     learner_reads: []
+    practice:
+    - host:
+        kind: video
+        ref: V-140
+      guided: true
+    - host:
+        kind: video
+        ref: V-139
+      guided: true
+    - host:
+        kind: video
+        ref: V-472
+      guided: true
+    - host:
+        kind: video
+        ref: V-475
+      guided: true
   - id: a3
     type: observe
     placement: workbook
@@ -234,7 +252,8 @@ lessons:
     placement: workbook
     focus: Four pairs. Match the two lines with кава and the same two lines with книжка to four distinct English situations
       that identify an item or check it. Repeat the Ukrainian wording within each pair. The direction says to use the
-      written punctuation.
+      written punctuation. Use new speaker situations whose cue-to-line pairings do not appear in the worked counter
+      example.
     targets:
     - W-151
     - W-286
@@ -366,13 +385,14 @@ lessons:
   - id: a2
     type: order
     placement: workbook
-    focus: One four-turn sequence. Put the greeting, initial check-in question, answer and return question into the
-      order supported by their content. Use А як справи? after the answer. The return question hands the conversation
-      back to the first speaker.
+    focus: Order one new four-turn exchange between peers at the counter. Use the greeting, a question about the drink,
+      its identification and a pleased reaction in that order. Make the question and its response immediately adjacent.
+      Reserve this example for the workbook and keep its solved order out of the other tabs.
     targets:
     - W-074
-    - W-279
     - W-236
+    - W-286
+    - W-151
     learner_reads: []
   - id: a3
     type: observe

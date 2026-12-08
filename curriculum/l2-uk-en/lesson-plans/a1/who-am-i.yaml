@@ -145,7 +145,8 @@ lessons:
     type: match-up
     placement: workbook
     focus: Two pairs. Match the written name questions to short cues that explicitly identify a peer or an unfamiliar
-      adult. Keep the response types and the role descriptions parallel.
+      adult. Keep the response types and the role descriptions parallel. Use two new situations. The learner reads the
+      stated relationship to choose a register. Reserve the two exact situation-to-question pairings for Check.
     targets:
     - W-298
     learner_reads: []
@@ -274,8 +275,9 @@ lessons:
   - id: a2
     type: match-up
     placement: workbook
-    focus: Three pairs. Match two distinct previously labelled person cards to Це Ніна. and Це Іван., and match the
-      object card to Це книжка. A card gives a prior-model cue, so there is no guessing of a person from their appearance.
+    focus: Three pairs from a second set of cards. Match two distinct marked portrait names to Це Ніна. and Це Іван.,
+      and match the book card to Це книжка. Use distinct card labels and avoid inferring identity from appearance. Reserve
+      the solved pairings for Check.
     targets:
     - W-286
     - W-204
@@ -405,8 +407,9 @@ lessons:
   - id: a2
     type: match-up
     placement: workbook
-    focus: Four pairs. Match a self-identified persona and role to the correct printed full reply. Each cue makes both
-      details explicit. The four output labels remain distinct even if their English job nouns overlap.
+    focus: Four pairs from new profiles. Say explicitly which person is studying at university or works as a physician
+      and include an unambiguous person cue for the matching form. Match each profile to one printed full reply. Model
+      the forms elsewhere and reserve these exact solved profile-to-reply pairs for Check.
     targets:
     - W-226
     - W-227
@@ -545,14 +548,17 @@ lessons:
     - guided: true
     - guided: true
   - id: a2
-    type: match-up
+    type: observe
     placement: workbook
-    focus: Two pairs. Match the two printed country cards to complete origin replies. Give each country only once, and
-      do not infer country from a name.
+    focus: Two guided origin rows. Read a place card and the full reply for that place. Say or write the reply, then
+      use Check to compare the complete phrase. The printed frame stays available as support.
     targets:
     - W-183
     - W-195
     learner_reads: []
+    practice:
+    - guided: true
+    - guided: true
   - id: a3
     type: observe
     placement: workbook

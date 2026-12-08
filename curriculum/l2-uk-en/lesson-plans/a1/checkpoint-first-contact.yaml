@@ -125,19 +125,20 @@ lessons:
   - id: a2
     type: match-up
     placement: workbook
-    focus: Three pairs. Match the written name, origin reply and family label of the worked Ніна card to their three
-      distinct field purposes. Put the reader’s evidence in Ukrainian and keep the field-purpose cue short.
+    focus: Three pairs from a second fictional card with a different name, origin and sibling label. Match each entry
+      to its field purpose by reading the entry. Keep the solved field placement of this second card for Check.
     targets:
     - W-190
-    - W-195
-    - W-206
+    - W-183
+    - W-239
     learner_reads: []
   - id: a3
     type: observe
     placement: workbook
-    focus: Four blind notebook dictation rows. Play the numbered family clips for sister, father, brother and mother
-      in that order. Hold all target print and unique cues until the answer opens. Each clip plays at its existing length,
-      with the same author and publisher credit. After checking, read each completed word aloud.
+    focus: Four blind notebook dictation rows. Listen to each numbered clip, write what you hear, then select Check.
+      Use the planned host order. Keep the four players identically titled beside the exercise and in Resources. Use
+      the same publisher credit and clip length throughout. Reveal each written word only after Check. Read the checked
+      word aloud.
     targets:
     - W-206
     - W-101
@@ -268,7 +269,8 @@ lessons:
     type: order
     placement: workbook
     focus: One four-turn chat to order. Each reply refers to one immediately preceding question. Supply a closing so
-      the order is uniquely justified by the content and situation.
+      the order is uniquely justified by the content and situation. Use a different unmodelled set of role-card details
+      from the lesson demonstration. Reserve the exact chat order for Check.
     targets:
     - W-074
     - W-296
@@ -308,4 +310,4 @@ lessons:
     patterns: []
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/checkpoint-first-contact.yaml
-  sha256: ad40cf7b6340d06177cb951840bf614b4e3e674496f4ba17ed2bf2ddb1b52995
+  sha256: c6e438acf920b813da7cfb416d3c10506c6ca1c2380839a37466df29b0834d22

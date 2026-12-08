@@ -30,7 +30,7 @@ connects_to:
 - reading-ukrainian
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/special-signs.yaml
-  sha256: ba1489365126b921bbe6d9aa451869e0b48648b41d5bfc5244b80f677d004590
+  sha256: d22456a433f0122a2ef853273ec11671a1c591eacc8fd07b67dd6752e3a74ac0
 focus: Hear what the two letters and the two signs change, then read and write a few short labels.
 lessons:
 - activities:
@@ -62,7 +62,8 @@ lessons:
     - guided: true
   - focus: Ask which capital the clip models on rows one to three, and which small letter it models on rows four and
       five. Keep each stem and its alternatives identical within its group. The answer uses the clip's letter name;
-      leave any example label out of the stem.
+      leave any example label out of the stem. Keep the two recording titles and publisher credits identical across
+      the players and Resources.
     id: a2
     item_kinds:
     - host:
@@ -114,8 +115,9 @@ lessons:
     placement: workbook
     targets: []
     type: quiz
-  - focus: Play numbered rows one and two and write both shapes for each letter before opening Check. In the last three
-      rows try a guided label copy. Use the same row for the written model.
+  - focus: Listen to each of the first two numbered recordings, write the capital and small shape, then use Check. The
+      players have one shared neutral title and the same publisher credit. Reveal the two printed shapes only when the
+      learner opens Check for that row. The three remaining rows are guided label copying.
     id: a3
     learner_reads: []
     placement: workbook
@@ -123,9 +125,11 @@ lessons:
     - host:
         kind: video
         ref: V-302
+      guided: false
     - host:
         kind: video
         ref: V-301
+      guided: false
     - guided: true
     - guided: true
     - guided: true

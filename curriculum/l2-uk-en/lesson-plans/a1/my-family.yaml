@@ -147,17 +147,34 @@ lessons:
         ref: V-477
       guided: true
   - id: a2
-    type: match-up
+    type: observe
     placement: workbook
-    focus: Four pairs. Match the four written labels to numbered figures on the model photo. The English relationship
-      cue is short and uses the same format for each figure. Use the assigned family role, with no assumptions about
-      appearance.
+    focus: Four guided photo-label rows for a second fictional photo. Listen to the credited word, write the label by
+      the matching person and use Check to compare its spelling. Use the stated relationship and the visible model as
+      support. The learners need no clues from anyone's appearance.
     targets:
     - W-081
     - W-101
     - W-206
     - W-239
     learner_reads: []
+    practice:
+    - host:
+        kind: video
+        ref: V-477
+      guided: true
+    - host:
+        kind: video
+        ref: V-475
+      guided: true
+    - host:
+        kind: video
+        ref: V-140
+      guided: true
+    - host:
+        kind: video
+        ref: V-139
+      guided: true
   - id: a3
     type: observe
     placement: workbook
@@ -278,13 +295,14 @@ lessons:
   - id: a2
     type: match-up
     placement: workbook
-    focus: Four pairs. Match the four taught possessive captions to the single shown owner and pictured person on each
-      role card. Use short Ukrainian model lines and plain English help. Each card identifies both variables.
+    focus: Four pairs on new role cards. Use the brother and sister with each of the two owners. The learner reads the
+      speaker cue and the family relationship to choose the full caption. Each card identifies both variables. Reserve
+      the solved pairings for Check.
     targets:
     - W-010
     - W-011
-    - W-081
-    - W-101
+    - W-239
+    - W-206
     learner_reads: []
   - id: a3
     type: observe
@@ -420,7 +438,7 @@ lessons:
     placement: workbook
     focus: Three pairs. Match the printed question plus the relevant fact on a miniature family card to a Ukrainian
       answer. Give one yes answer naming a brother, one yes answer naming a sister and one short no to the absent-sibling
-      cue. Use each answer only once.
+      cue. Use each answer only once. Use new cards whose exact question-and-answer pairings appear only after Check.
     targets:
     - W-301
     - W-239
