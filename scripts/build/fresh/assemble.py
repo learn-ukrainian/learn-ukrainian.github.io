@@ -979,6 +979,7 @@ def assemble_expanded_document(
     repo_root: Path | None = None,
     ear_only_words: frozenset[str] = frozenset(),
     adapt_letters: Set[str] | None = None,
+    adapt_word_ids: Set[str] = frozenset(),
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Assemble lesson draft into expanded document and provenance structures.
 
@@ -1806,7 +1807,8 @@ def assemble_expanded_document(
 
     # 4. Tab: resursy (Resources) - CITED ids only
     resources = build_resursy_entries(
-        lesson_entry, pack, repo_root=repo_root, adapt_letters=adapt_letters, words_store=words_store
+        lesson_entry, pack, repo_root=repo_root,
+        adapt_letters=adapt_letters, adapt_word_ids=adapt_word_ids, words_store=words_store,
     )
     for cid, resource in ear_vocabulary_entries(draft, pack, resources, ear_only_words):
         add_unit("slovnyk", None, None, None, f"audio_{cid}", "vesum_exempt", resource["title"], source="record", ref=cid)
@@ -1981,6 +1983,7 @@ def check_5_assembly(
     adapt_provenance: dict[str, Any] | None = None,
     ear_only_words: frozenset[str] = frozenset(),
     adapt_letters: Set[str] | None = None,
+    adapt_word_ids: Set[str] = frozenset(),
 ) -> CheckResult:
     """Check 5: Assemble draft to expanded document, validate schema and accent ban.
 
@@ -1997,7 +2000,8 @@ def check_5_assembly(
     try:
         expanded_doc, provenance_doc = assemble_expanded_document(
             draft, plan, pack, words_store, level, slug, lesson_n,
-            repo_root=repo_root, ear_only_words=ear_only_words, adapt_letters=adapt_letters,
+            repo_root=repo_root, ear_only_words=ear_only_words,
+            adapt_letters=adapt_letters, adapt_word_ids=adapt_word_ids,
         )
     except AssemblerError as exc:
         return CheckResult(check=5, passed=False, reason=f"{exc.code}: {exc.message}", layer=exc.layer)
@@ -2290,12 +2294,13 @@ def build_resursy_entries(
     warnings: list[dict[str, str]] | None = None,
     repo_root: Path | None = None,
     adapt_letters: Set[str] | None = None,
+    adapt_word_ids: Set[str] = frozenset(),
     words_store: dict[str, Any] | None = None,
 ) -> list[tuple[str, str, dict[str, Any]]]:
     """Build Resursy entries from cited pack records only, as (record id, section, entry).
 
-    Adapt mode labels an untitled audio clip from the letters and words it models
-    (``words_store`` supplies their print and gloss).
+    In adapt mode, untitled audio clips use model letters and words.
+    The word store supplies headwords and glosses. The lesson scope controls which headwords print.
     """
     entries: list[tuple[str, str, dict[str, Any]]] = []
 
@@ -2362,7 +2367,7 @@ def build_resursy_entries(
             credit = publication.audio_attribution(vid)
             title = str(vid.get("title") or "").strip()
             if not title or title == vid.get("channel") or untaught_print(title, adapt_letters):
-                title = _adapt_audio_label(vid, words_store, adapt_letters)
+                title = _adapt_audio_label(vid, words_store, adapt_letters, adapt_word_ids)
             entries.append((vid_id, "audio", {"role": "audio", "title": title, "url": url, "credit": credit}))
         elif vid:
             chan = str(vid.get("channel") or "")
@@ -2395,11 +2400,13 @@ def build_resursy_tab(
     return result
 
 
-def _adapt_audio_label(record: dict[str, Any], words_store: dict[str, Any] | None, letters: Set[str]) -> str:
+def _adapt_audio_label(
+    record: dict[str, Any], words_store: dict[str, Any] | None, letters: Set[str], word_ids: Set[str]
+) -> str:
     """Label an untitled clip from what it models, never from its file name or another key.
 
     A letter prints as its capital and small shapes once it is taught. A word prints with its gloss
-    once every letter in it is taught, and as its gloss alone before that.
+    once the word is in scope and every letter in it is taught. Otherwise, only the gloss prints.
     """
     models = record.get("models") or {}
     words_by_id = {w["id"]: w for w in (words_store or {}).get("words", []) if isinstance(w, dict) and "id" in w}
@@ -2416,7 +2423,7 @@ def _adapt_audio_label(record: dict[str, Any], words_store: dict[str, Any] | Non
             )
         gloss = str(word.get("gloss_en") or "").strip()
         headword = stressed_headword(word)
-        if headword and not untaught_print(headword, letters):
+        if word_id in word_ids and headword and not untaught_print(headword, letters):
             parts.append(f"{headword} ({gloss})" if gloss else headword)
         elif gloss:
             parts.append(gloss)
@@ -3032,6 +3039,7 @@ def check_9_stress_and_render(
     plans_dir: Path | None = None,
     evidence_dir: Path | None = None,
     ear_only_words: frozenset[str] = frozenset(),
+    adapt_word_ids: Set[str] = frozenset(),
 ) -> CheckResult:
     """Check 9: Apply stress, build Slovnyk and Resursy, verify locks, render MDX."""
     try:
@@ -3162,7 +3170,7 @@ def check_9_stress_and_render(
     prior, cumulative, by_step = taught_letters(p_state, lesson_entry) if adapt else (set(), set(), {})
     resursy_entries = build_resursy_entries(
         lesson_entry, pack, warnings=resource_warnings, repo_root=repo_root,
-        adapt_letters=cumulative if adapt else None, words_store=words_store,
+        adapt_letters=cumulative if adapt else None, adapt_word_ids=adapt_word_ids, words_store=words_store,
     )
     external_resources: dict[str, list[dict[str, Any]]] = {}
     for _rid, section, entry in resursy_entries:

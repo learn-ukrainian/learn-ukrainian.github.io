@@ -21,6 +21,7 @@ from scripts.build.fresh.assemble import (
     apply_stress_to_activities,
     assemble_expanded_document,
     assemble_lesson,
+    build_resursy_entries,
     build_resursy_tab,
     build_slovnyk_tab,
     check_5_assembly,
@@ -1425,6 +1426,28 @@ def test_accented_record_stripped_in_expanded_doc():
     assert slovnyk_unit["text"] == "слово"
 
 
+def test_adapt_audio_label_prints_gloss_for_word_outside_scope():
+    """Defect class: a generated clip label prints a word outside the lesson's word scope."""
+    word = make_word_record(1, "мама", gloss_en="mom")
+    words = make_words_store(words=[word])
+    video = make_video_record(1, "/audio/a1/greeting.mp3", "Audio publisher")
+    video.update(
+        models={"letters": [], "words": ["W-1"], "segment": None},
+        audio_source={"author": "Speaker", "url": "https://example.test/credits"},
+    )
+    pack = make_pack(videos=[video])
+    lesson = {"videos": [{"evidence": "V-1"}]}
+
+    def label(word_ids):
+        [(_, _, resource)] = build_resursy_entries(
+            lesson, pack, adapt_letters={"м", "а"}, adapt_word_ids=word_ids, words_store=words,
+        )
+        return resource["title"]
+
+    assert label(set()) == "Mom"
+    assert label({"W-1"}) == "мама (mom)"
+
+
 def test_adapt_print_gate_checks_final_page_and_allows_audio_only_model(tmp_path, monkeypatch):
     """Defect class: lesson print leaks untaught letters, or a spoken-only audio model triggers the print gate."""
     from copy import deepcopy
@@ -1472,11 +1495,11 @@ def test_adapt_print_gate_checks_final_page_and_allows_audio_only_model(tmp_path
     def render(draft, plan, pack, ear_only_words=omitted, *, adapt_letters=frozenset({"а"})):
         expanded, provenance = assemble_expanded_document(
             draft, plan, pack, words, "a1", "sample-slug", 1, repo_root=tmp_path, ear_only_words=ear_only_words,
-            adapt_letters=adapt_letters,
+            adapt_letters=adapt_letters, adapt_word_ids={"W-1"},
         )
         return check_9_stress_and_render(
             expanded, draft, plan, pack, words, {"tokens": []}, "a1", "sample-slug", 1,
-            repo_root=tmp_path, provenance_doc=provenance, ear_only_words=ear_only_words,
+            repo_root=tmp_path, provenance_doc=provenance, ear_only_words=ear_only_words, adapt_word_ids={"W-1"},
         )
 
     result = render(draft, plan, pack)
