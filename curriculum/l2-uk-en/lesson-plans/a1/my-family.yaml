@@ -3,10 +3,12 @@ module: my-family
 level: a1
 sequence: 6
 slug: my-family
-version: '16.0'
+version: '17.0'
 title: My family
 subtitle: Family photo captions, possessive phrases and short replies
-overview_en: Name people in a family photo, say whose family member you mean and ask a short question about a sibling.
+overview_en: Label a mother, father, brother or sister in a family photo. Use “мій тато” and “моя мама” to say
+  whose relative you mean. Ask a peer whether they have a brother or sister and give the short yes or no reply
+  that fits your card.
 focus: Name people in a family photo, say whose family member you mean and ask a short question about a sibling.
 objectives:
 - Identify a relative from a family card.
@@ -18,6 +20,7 @@ prerequisites:
 - who-am-i
 register: Ukrainian-first examples with short English scenario cues and glosses where they help.
 changelog:
+- 17.0 (2026-12-08) ties the family-photo directions to their tasks and models possession in context.
 - '16.0 (2026-12-08): Adapt the A1.1 cut for #13782. Separate the jobs and use credited recordings only in their documented
   roles.'
 - '1.0 (2026-10-31): Independently authored for #8425 steps 1-4 under the approved r6 arc. Plans only; no lesson builds.'
@@ -61,16 +64,14 @@ lessons:
         lemma: сім'я
         forms:
         - noun:inanim:f:v_naz:xp1
-      - evidence: W-205
-        lemma: родина
-        forms:
-        - noun:inanim:f:v_naz
       - evidence: W-202
         lemma: дитина
         forms:
         - noun:anim:f:v_naz
         - noun:anim:p:v_naz
-      incidental: []
+      incidental:
+      - lemma: родина
+        evidence: W-205
       recycled:
       - W-081
       - W-101
@@ -81,16 +82,14 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Show a fictional photo card with the four known family labels. Point, ask Хто це?, and answer with Це and
-      the relevant family label. After one worked pair, complete a four-turn exchange by switching roles. Add сім’я
-      and родина as overlapping family headings. Add діти as a single familiar-photo label, with no plural formation
-      exercise.
+    teach: Show a fictional photo card with the four known family labels. Point, ask Хто це?, and answer with Це
+      and the matching family label. After one worked pair, switch roles for a second person. Give сім’я as the
+      family heading. Show родина next to it once as an alternative. Add діти as a single photo label.
     introduces:
       grammar: []
       letters: []
       vocabulary:
       - W-138
-      - W-205
       - W-202
     uses:
       grammar: []
@@ -120,9 +119,8 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: Four guided photo-label rows. In order play the credited recordings for мама, тато, сестра, брат. Show the
-      label and point to the matching indicated person. Say the same label after each clip. The four caption choices
-      in the next activity are a print task.
+    focus: Play the credited recordings for мама, тато, сестра and брат. Point to the indicated relative and say
+      the label after each clip. Use this model to identify the relatives on the next photo card.
     targets:
     - W-081
     - W-101
@@ -149,9 +147,9 @@ lessons:
   - id: a2
     type: observe
     placement: workbook
-    focus: Four guided photo-label rows for a second fictional photo. Listen to the credited word, write the label by
-      the matching person and use Check to compare its spelling. Use the stated relationship and the visible model as
-      support. The learners need no clues from anyone's appearance.
+    focus: Use four audio-backed label rows on a new fictional family photo. Indicate the relative and give the
+      cue in English. Play each word before the learner writes its label by the indicated person. Put the Ukrainian
+      spelling only in Check.
     targets:
     - W-081
     - W-101
@@ -178,9 +176,9 @@ lessons:
   - id: a3
     type: observe
     placement: workbook
-    focus: Two guided photo captions. Pick one portrait from each of two fictional cards or supply one of your own.
-      Write a matching caption, point to the chosen person, and say the full line. Check against the appropriate caption
-      on the model card.
+    focus: Pick one portrait from each of two new cards or supply one of your own. Introduce the chosen person with
+      a complete caption and say it aloud. Use the role cue to choose the label. Put sample captions for these cards
+      only in Check.
     targets:
     - W-081
     - W-101
@@ -194,10 +192,8 @@ lessons:
   - id: a4
     type: observe
     placement: workbook
-    focus: One optional, unscored item for the exact family-photo exchange. Link the Ukrainian Lessons episode 6 publisher
-      page at this row. Use the four exact word clips in the model and the short written exchange for this photo. The
-      task remains complete if skipped. Render this as one visible information row without a Check button. Point to
-      the named linked resource in Resources.
+    focus: Offer the publisher page for Ukrainian Lessons episode 6 as optional practice. Point to the worked family-photo
+      exchange on the Lesson tab. Keep the workbook card labels and captions in their own Check.
     targets: []
     learner_reads: []
   videos:
@@ -357,18 +353,16 @@ lessons:
       recycled:
       - W-239
       - W-206
-      - W-162
       - W-286
       - W-010
       - W-081
   steps:
   - id: s1
     kind: teach
-    teach: Model У тебе є брат? and У тебе є сестра? For yes use Так. and a whole line beginning У мене є… with the
-      known sibling noun. For no use Ні. Show two contrasting fictional profiles, then hide the answer portion during
-      the information gap. Do not elicit numerals, a negative genitive, or a full family inventory. The printed possession
-      frames require contextual stress. The fresh-build stress resolver must select the first vowel of each pronoun
-      after the preposition. Confirm that reading before building or publishing these rows.
+    teach: Model У тебе є брат? and У тебе є сестра? For yes use Так. and a whole line beginning У мене є… with
+      the known sibling noun. For no use Ні. Show two contrasting profiles and hide the answer portion during the
+      information gap. In the two possession openings, model the first vowel of each pronoun as the strong vowel
+      after the preposition.
     introduces:
       grammar: []
       letters: []
@@ -379,7 +373,6 @@ lessons:
       vocabulary:
       - W-239
       - W-206
-      - W-162
       - W-286
       - W-010
       - W-081
@@ -391,7 +384,7 @@ lessons:
     needs: []
   - id: s2
     kind: recap
-    teach: Put the trained response into a new situation.
+    teach: Use the two profile cards to ask and answer about a brother or sister.
     introduces:
       grammar: []
       letters: []
@@ -447,8 +440,9 @@ lessons:
   - id: a3
     type: observe
     placement: workbook
-    focus: Two guided solo or paired information gaps. Say the question from one card, then reply for the other. Write
-      one family line after the turns. Keep the printed cue available for either partner.
+    focus: Use two fresh fictional profiles with facts that the other speaker cannot see. Say the question from
+      one card, then reply from the other. Write one family line after the turns. Keep the facts visible to their
+      card holder and put the matched replies only in Check.
     targets:
     - W-301
     - W-239
@@ -460,10 +454,8 @@ lessons:
   - id: a4
     type: observe
     placement: workbook
-    focus: One optional, unscored item for the matched recorded sibling replies. Link the Ukrainian Lessons episode
-      6 publisher page at this row. The short model supplies exact printed wording and a self-rehearsal route. The optional
-      podcast can be skipped. The task remains complete if skipped. Render this as one visible information row without
-      a Check button. Point to the named linked resource in Resources.
+    focus: Offer the publisher page for Ukrainian Lessons episode 6 as an optional resource. Point to the worked
+      sibling exchange on the Lesson tab. This information row needs no Check button.
     targets: []
     learner_reads: []
   videos: []

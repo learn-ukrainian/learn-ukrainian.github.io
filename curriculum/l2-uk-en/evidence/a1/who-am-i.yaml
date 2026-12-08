@@ -2,7 +2,7 @@ built_with:
   mcp_commit: c647fb3e5abed80a569a569106afbe6921941f46
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: 63df15d7bb546daba8ec53e70b055871bdb4e7268d21f2f8aeedc89527473926
+  sources_db: 0d9d59af1a3c7c647441e8345ad79a7a5cc887d47f09c66a59a98af4dd527b0c
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
   trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
@@ -16,6 +16,21 @@ standard:
   lines: 485-485
   text: '     найпоширеніші професії і види занять;'
 texts:
+- id: T-218
+  quote: 'Where are you from? [ ]
+
+    Звідки ти?'
+  sha256: 642311d1c56118af4399334ecf6936ec3cab29e732d195808c99dd61a3a8414e
+  source:
+    author: pakhomova
+    chunk_id: 5-klas-angliiska-mova-pakhomova-2022_s0154
+    file: 5-klas-angliiska-mova-pakhomova-2022
+    grade: '5'
+    kind: textbook
+    page: 151
+    row_sha256: 6817dc2352d5f89501a4692b53a67e6b37a64d750f57034d0160e25cee66009b
+    section_id: 24617
+  supports: A bilingual textbook pair for the complete peer origin question.
 - id: T-204
   quote: '— Привіт! Мене звати
 

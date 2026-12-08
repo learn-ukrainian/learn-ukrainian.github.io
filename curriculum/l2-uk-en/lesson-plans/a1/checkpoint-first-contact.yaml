@@ -3,11 +3,12 @@ module: checkpoint-first-contact
 level: a1
 sequence: 7
 slug: checkpoint-first-contact
-version: '9.0'
+version: '10.0'
 title: First contact checkpoint
 subtitle: A short card and a first meeting
-overview_en: Read and write a first-contact card, then use familiar Ukrainian to exchange names, places and one family
-  detail in a short meeting.
+overview_en: Read the name, country of origin and sibling label on an identity card. Complete a second card. Greet
+  a partner, exchange names and countries with the familiar questions, and answer a question about a brother or
+  sister before saying goodbye.
 focus: Read and write a first-contact card, then use familiar Ukrainian to exchange names, places and one family detail
   in a short meeting.
 objectives:
@@ -24,6 +25,8 @@ prerequisites:
 - my-family
 register: Ukrainian-first model and turns, with concise English side support for directions and criteria.
 changelog:
+- 10.0 (2026-12-08) uses familiar labels on a new identity card and carries the whole origin question into the
+  encounter.
 - '9.0 (2026-12-08): Adapt the A1.1 cut for #13782. Separate the jobs and use credited recordings only in their documented
   roles.'
 - '1.0 (2026-10-31): Independently authored for #8425 steps 1-4 under the approved r6 arc. Plans only; no lesson builds.'
@@ -67,7 +70,7 @@ lessons:
   - id: s1
     kind: practice
     teach: Read one completed fictional card for Ніна with Я з Канади. and the family label сестра. Practise applying
-      these three facts to a second card. Write only previously taught labels. Use neutral numbers for the four exact
+      these three facts to a second card. Write only previously taught labels. Use neutral numbers for the three exact
       family clips during dictation. Each clip has the same source-credit wording and the answers appear only after
       Check.
     introduces:
@@ -90,7 +93,6 @@ lessons:
     - V-139
     - V-140
     - V-475
-    - V-477
     practice:
     - a1
     needs: []
@@ -113,8 +115,8 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: One worked fictional card. Point to the name field, the whole origin reply and the short family label. Explain
-      why all three describe the same person.
+    focus: Read one completed fictional card aloud. Point in turn to the name, origin and sibling fields as you
+      read their entries. Keep the model visible during this worked example.
     targets:
     - W-190
     - W-195
@@ -135,39 +137,29 @@ lessons:
   - id: a3
     type: observe
     placement: workbook
-    focus: Four blind notebook dictation rows. Listen to each numbered clip, write what you hear, then select Check.
-      Use the planned host order. Keep the four players identically titled beside the exercise and in Resources. Use
-      the same publisher credit and clip length throughout. Reveal each written word only after Check. Read the checked
-      word aloud.
+    focus: Listen to each numbered clip and write the word before selecting Check. Keep all three exact written
+      answers out of the earlier card exercise and the player titles. Use the same publisher credit and clip length.
+      Then read the checked words aloud and complete the sibling field on a new fictional card using the stated
+      family fact.
     targets:
     - W-206
     - W-101
-    - W-239
     - W-081
     learner_reads: []
     practice:
     - host:
         kind: video
         ref: V-475
-      guided: false
     - host:
         kind: video
         ref: V-140
-      guided: false
-    - host:
-        kind: video
-        ref: V-477
-      guided: false
     - host:
         kind: video
         ref: V-139
-      guided: false
   videos:
   - evidence: V-475
     use: Play the exact credited label beside its neutral dictation row.
   - evidence: V-140
-    use: Play the exact credited label beside its neutral dictation row.
-  - evidence: V-477
     use: Play the exact credited label beside its neutral dictation row.
   - evidence: V-139
     use: Play the exact credited label beside its neutral dictation row.
@@ -197,16 +189,16 @@ lessons:
       - W-206
       - W-301
       - W-290
-      - W-325
+      - W-328
   steps:
   - id: s1
     kind: practice
-    teach: Use the same peer greeting and name and place turns rehearsed earlier. Demonstrate a four-to-six-turn printed
-      encounter that includes a family question or reply and a short closing. Keep word forms exactly within previously
-      taught chunks, including the short no reply. Assign alternative fictional cards to learner and partner so that
-      the task is to listen to the partner or read a new chat reply. Draw the origin question from the spoken partner
-      practice in L5.4. Use the first-vowel stress on the pronoun after the preposition, as in L6.3, and confirm the
-      resolved print before use.
+    teach: Use the same peer greeting and name and place turns rehearsed earlier. Demonstrate a four-to-six-turn
+      printed encounter that includes a family question or reply and a short closing. Keep word forms exactly within
+      previously taught chunks, including the short no reply. Assign alternative fictional cards to learner and
+      partner so that the task is to listen to the partner or read a new chat reply. Draw the origin question from
+      the spoken partner practice in L5.4. Use the first-vowel stress on the pronoun after the preposition, as in
+      L6.3, and confirm the resolved print before use.
     introduces:
       grammar: []
       letters: []
@@ -223,7 +215,7 @@ lessons:
       - W-206
       - W-301
       - W-290
-      - W-325
+      - W-328
     evidence:
     - T-601
     - V-605
@@ -234,9 +226,9 @@ lessons:
       id: new-first-contact
       action: respond
       context_en: A new peer at a community class asks your name and where you are from, then mentions family.
-      instruction_en: Use your role card. Give the peer your name and origin, ask or answer the sibling question, and
-        close. With a partner speak both roles, then swap. Alone, reveal a prompt at a time and say or write your turns
-        as a short chat.
+      instruction_en: Use your role card. Give the peer your name and origin, ask or answer the sibling question,
+        and close. With a partner speak both roles, then swap. Alone, reveal a prompt at a time and say or write
+        your turns as a short chat.
       response_mode: spoken_or_written
       success_criteria_en:
       - You open or close in a way that fits the peer situation.
@@ -252,8 +244,8 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: One four-to-six-turn written encounter. Demonstrate the greeting, name or place question, one factual reply,
-      a brief family turn, and the closing. Identify the turn boundaries and rehearse both speakers.
+    focus: One four-to-six-turn written encounter. Demonstrate the greeting, name or place question, one factual
+      reply, a brief family turn, and the closing. Identify the turn boundaries and rehearse both speakers.
     targets:
     - W-074
     - W-296
@@ -261,7 +253,7 @@ lessons:
     - W-195
     - W-301
     - W-290
-    - W-325
+    - W-328
     learner_reads: []
     practice:
     - guided: true

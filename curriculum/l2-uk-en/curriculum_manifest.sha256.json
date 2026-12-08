@@ -5730,19 +5730,19 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_scope/my-family.yaml",
-      "sha256": "5cb83546c6167947d4d261ab003bd403beffc4d14d444358c5e550b34bead15f"
+      "sha256": "f0104096ae69436590e3bc77dbe3b65593f8cae56ff03835b64aabd87d5fe032"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_scope/reading-ukrainian.yaml",
-      "sha256": "a2007e9b5a3630aa6abd90ab685109ea467e21e0944241a82a53362ed1064b36"
+      "sha256": "3adf96e95bddf7dbed6901a76a2fbda6c9f2ba7fa231d760cbb31ff21c9985db"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_scope/sounds-letters-and-hello.yaml",
-      "sha256": "f5ed2bc062b92724be74c659a53db31e93f0432d2da510f09fce0b3db404b994"
+      "sha256": "5ca58b3c9a4a3d96c7b842c26a600270ab26416c790a17b2fa63f35841364046"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_scope/special-signs.yaml",
-      "sha256": "dd8b9b4f571f47800de46eb914b71b2f41479899a1b84a0117f4b8530148946f"
+      "sha256": "e71d77964a5b8a0d82bb4d1cb0d2c1740f91cae0a095dc6348a94603352989c1"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/_scope/stress-and-melody.yaml",
@@ -5762,7 +5762,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/checkpoint-first-contact.yaml",
-      "sha256": "3be6d67156edfbfbf4a811e855fe86238888ec8d800737337235d2a8d77c29b9"
+      "sha256": "a8210bbba35c953bb67d2f1cf3e029de563f19fe2f23a0c2180faec70ce07ab6"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/first-conversations.yaml",
@@ -5774,23 +5774,23 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/my-family.yaml",
-      "sha256": "87992a724e665f8c080c7d9ba4eca4a4dfe5bb2efb1c82b045bacd603c8d1c3c"
+      "sha256": "0de3311bb5b3247eb050a1670cc7afcb1c4a8148a55c0f199bd14ba25984a6f0"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml",
-      "sha256": "56b6b9ff099499c8bf639be843dd0d9abdc00ec0ee4e59dabc8d48fe8259c4ff"
+      "sha256": "37b41a83c32e93e7aa1ec3ca1c411faf7260a0e48c9635a50a54629fd87e9bf0"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml",
-      "sha256": "34af782d30c26278653de6166e695daaf17e9459b9587354695f564f874aade1"
+      "sha256": "112139d9d61c4c119e5735199452f92fda3d4ea500b06dfb0a18428e451f1566"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml",
-      "sha256": "1b0f44d83c16839090bd48ddb16055d8a5f9d2e7dd2cef122b471ac8a8c60f88"
+      "sha256": "74531a44aea9a86f3fb608d881acbe3f73ef3463f3ff575cde5085b2b92e1508"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/stress-and-melody.yaml",
-      "sha256": "f1f77857233c2a26f5e62fc661f3082c680f7a8566fa336921234e306143150a"
+      "sha256": "3efc92146f71ccd1212bb7c500d8aae3ccfcc643260aa2fa07e180f5566f102d"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/things-have-gender.yaml",
@@ -5798,7 +5798,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml",
-      "sha256": "58c506360e1c6883073ff36be4dd9b3885d56e980ba04c5a2a42359a8c172d24"
+      "sha256": "73b69b887951c21e17218016204abb075a5cefbdb9830880ea53b1283bfce1d9"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a2/_arc.yaml",

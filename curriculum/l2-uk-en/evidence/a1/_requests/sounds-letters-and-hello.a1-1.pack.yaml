@@ -26,6 +26,22 @@ standard:
 - id: S-103
   lines: 571-572
 texts:
+- id: T-116
+  source:
+    chunk_id: 6-klas-ukrmova-litvinova-2023_s0226
+    table: textbooks
+  span:
+    first_words: Як справи?
+    last_words: Як справи?
+  supports: The complete question in the textbook's friendly exchange.
+- id: T-117
+  source:
+    chunk_id: 6-klas-tekhnolohiyi-bilenko-2023_s0237
+    table: textbooks
+  span:
+    first_words: Дуже добре.
+    last_words: Дуже добре.
+  supports: An exact standalone positive response. The lesson's credited audio supplies the check-in context.
 - id: T-101
   source:
     chunk_id: 5-klas-ukrmova-zabolotnyi-2023_s0062
@@ -214,7 +230,7 @@ videos:
     letters: []
     segment: 0–1.060000
     words:
-    - W-279
+    - W-326
   title: How are you?
   url: /audio/a1/sounds-letters-and-hello/check-in.mp3
   use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/06/5-yak-spravy.mp3, source
@@ -229,7 +245,7 @@ videos:
     letters: []
     segment: 0–1.310000
     words:
-    - W-236
+    - W-327
   title: Very well
   url: /audio/a1/sounds-letters-and-hello/very-good.mp3
   use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/06/6-duzhe-dobre.mp3, source

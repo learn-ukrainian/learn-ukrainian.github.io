@@ -2369,3 +2369,36 @@
   id: W-325
   lemma: звідки
   pos: adv
+- allocated_at_build: ff3e5f93ec86293ef924dcc9313d622d2055e8e2a0f9f020e54b3f28fab8bc7d
+  entry:
+    source: formula
+  id: W-326
+  kind: formula
+  parts:
+  - form: Як
+    word: W-279
+  - form: справи
+    word: W-322
+  text: Як справи?
+- allocated_at_build: ff3e5f93ec86293ef924dcc9313d622d2055e8e2a0f9f020e54b3f28fab8bc7d
+  entry:
+    source: formula
+  id: W-327
+  kind: formula
+  parts:
+  - form: Дуже
+    word: W-276
+  - form: добре
+    word: W-236
+  text: Дуже добре!
+- allocated_at_build: ff3e5f93ec86293ef924dcc9313d622d2055e8e2a0f9f020e54b3f28fab8bc7d
+  entry:
+    source: formula
+  id: W-328
+  kind: formula
+  parts:
+  - form: Звідки
+    word: W-325
+  - form: ти
+    word: W-002
+  text: Звідки ти?

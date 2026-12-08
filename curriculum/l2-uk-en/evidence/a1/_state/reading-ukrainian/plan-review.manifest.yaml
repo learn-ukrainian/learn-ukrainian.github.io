@@ -1,31 +1,31 @@
 inputs:
   learner_state:
     path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/plan-review.learner-state.yaml
-    sha256: a145ac2f86ba2ae80f37d464888a04fda0eb7db88baefb54639208fe595cb5a6
+    sha256: 6c2f223480a499bc8a2d308b452ecb95a0dae87e610070eb082fd6e299b12f74
   pack:
     path: curriculum/l2-uk-en/evidence/a1/reading-ukrainian.yaml
-    sha256: d95aca93f69826147b63025142b30770014f0f8e7dbe73e3a5b3f18323d527a0
+    sha256: 1b0d6c5cc2e3e2c95ade77830ef316710b8dccadb3e2689b01f5762a60c7fc3a
   pack_lock:
     path: curriculum/l2-uk-en/evidence/a1/reading-ukrainian.yaml.lock
-    sha256: 6dc9e308b624d6c395aafc086af029914c033b50fbd28ac356776c717329c054
+    sha256: bbbc36dfd843d610cf5a985e3ca8b23b91a4c1395b2fd5579b504538b18d3ec2
   pack_verify_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/pack-verify.report.json
-    sha256: 6ad9495a535b5a889b53e3cf0a2c4719f4d00be3edd20d948ef540349c56d830
+    sha256: b748c6e7d6bafd00e84b0f099a485fa6a304f267c3d1030b93e38e559c2df4b5
   plan:
     path: curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml
-    sha256: 56b6b9ff099499c8bf639be843dd0d9abdc00ec0ee4e59dabc8d48fe8259c4ff
+    sha256: 37b41a83c32e93e7aa1ec3ca1c411faf7260a0e48c9635a50a54629fd87e9bf0
   requirements:
     path: docs/epics/fresh-build-requirements.md
     sha256: 5fa5aebb0f02bbded16ded3210c7eb8af6a28562ddefee2509a2057e943b2526
   scope:
     path: curriculum/l2-uk-en/lesson-plans/a1/_scope/reading-ukrainian.yaml
-    sha256: a2007e9b5a3630aa6abd90ab685109ea467e21e0944241a82a53362ed1064b36
+    sha256: 3adf96e95bddf7dbed6901a76a2fbda6c9f2ba7fa231d760cbb31ff21c9985db
   shared_context:
-    path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/plan-review.shared-context.37b552662cc1881564f134e0d661295b82f2d56e1103a36d19763e568ba47682.yaml
-    sha256: 37b552662cc1881564f134e0d661295b82f2d56e1103a36d19763e568ba47682
+    path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/plan-review.shared-context.40447891d950bb6e00cbbb92f1cdb76ebd7794e2c8123a606f3305655f38b80d.yaml
+    sha256: 40447891d950bb6e00cbbb92f1cdb76ebd7794e2c8123a606f3305655f38b80d
 kind: plan
 learner_state:
-  sha256: b7c1f03c25a802c8391dc0e3fb5ce94fae55838b8e67830ed55caa487bfe9250
+  sha256: d4f0dde65f6e7e47b30a7de194fbb6d1266ff7de5ecf560cf4302aa718851811
   source: planned_state
 level: a1
 manifest_schema: 2

@@ -1,10 +1,10 @@
 built_with:
   kaikki_attribution: Wiktionary via Kaikki.org, CC BY-SA 3.0
   kaikki_content_sha256: f46d122c51fda2c6972674a544583c9137efb3ace435256dbe37abf6f8a3e5d3
-  mcp_commit: 76bb0d699d7a207ff87aed8257dddb05826ba6b7
+  mcp_commit: 734679c6bb9c486de3aeb717a5e98542e590702e
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: b92a448218de13c6a30d1e19b72ecccd6dc8d4bc1f309607c1dc3a4a122102b2
+  sources_db: d0b4f7196a8e1b41f934675d717e48b56cf2a90734c6d2f7ba3ac7c60de51f9c
   sources_db_scheme: rows-v2
   trie: c84b7add428b9fc1698b3abdac5a13f53361114d687eaa9b5e6116f1ca4fbbec
   ulif_forms: 7487d5ea22eb68949087667f5a84edd7c9f897ddf78be61a8cef5fe1e0a28493
@@ -36178,3 +36178,69 @@ words:
     - 1
     row_sha256: 4e3e47dd4af1fcf5eef377e8532c5fa5f3fa90df836caeb04b515233ad5393e8
     source: ulif
+- definition_sha256: 318cd5aaaab2fc749a69259ed7da465333000308e477f95fc1672cef7ef1d30e
+  entry:
+    source: formula
+  gloss_basis:
+    binding: _sense_bindings.yaml#W-326
+    method: formula_row.v1
+  gloss_en: How are you?
+  gloss_ref:
+    evidence_id: textbook:6-klas-ukrmova-litvinova-2023_s0226
+    receipt_sha256: 828739cc0536b50a31989de98b05b67e52b8e4f5513537479b5c95269a27ff6e
+    row_sha256: 88c54ddf8feb79867867e0b043cd493013252d71a17a0c25fc212790b3c3054d
+    span: How are you?
+  gloss_source: textbook
+  id: W-326
+  kind: formula
+  note: Fixed spoken check-in.
+  parts:
+  - form: Як
+    word: W-279
+  - form: справи
+    word: W-322
+  text: Як справи?
+- definition_sha256: dd6b0c0ef9e4511d0276543f80549f0d9161dda4430c4fcb3fd09991a62f2b69
+  entry:
+    source: formula
+  gloss_basis:
+    binding: _sense_bindings.yaml#W-327
+    method: formula_row.v1
+  gloss_en: Very well
+  gloss_ref:
+    evidence_id: textbook:6-klas-tekhnolohiyi-bilenko-2023_s0237
+    receipt_sha256: 454cb6ba2072a81944e41f7d495c6dc394c65dfcde96518c8fd155275a67c6c8
+    row_sha256: 33e546ff919eeaf0a15454eb9af13134d1120cf31395d8d789dce3872bacc469
+    span: Very well
+  gloss_source: textbook
+  id: W-327
+  kind: formula
+  note: Fixed spoken reply to the check-in.
+  parts:
+  - form: Дуже
+    word: W-276
+  - form: добре
+    word: W-236
+  text: Дуже добре!
+- definition_sha256: 41f630fb75f67388f8e7a36a4ee30294f05c890a2c62b5230637fd50ba717839
+  entry:
+    source: formula
+  gloss_basis:
+    binding: _sense_bindings.yaml#W-328
+    method: formula_row.v1
+  gloss_en: Where are you from?
+  gloss_ref:
+    evidence_id: textbook:5-klas-angliiska-mova-pakhomova-2022_s0154
+    receipt_sha256: 66cabf3a2a9f87d43e88f43f767fa3a72bb75da21f3db95d064cca48bc82eaf9
+    row_sha256: 6817dc2352d5f89501a4692b53a67e6b37a64d750f57034d0160e25cee66009b
+    span: Where are you from?
+  gloss_source: textbook
+  id: W-328
+  kind: formula
+  note: Fixed spoken and written peer origin question.
+  parts:
+  - form: Звідки
+    word: W-325
+  - form: ти
+    word: W-002
+  text: Звідки ти?

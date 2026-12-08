@@ -3,11 +3,11 @@ module: stress-and-melody
 level: a1
 sequence: 4
 slug: stress-and-melody
-version: '1.0'
+version: '2.0'
 title: Stress and melody
 subtitle: Prominent syllables, statements, questions and replies
-overview_en: Hear which syllable stands out in familiar words. Read and rehearse a statement, a question and a short
-  exchange.
+overview_en: Hear the strong beat in the labels for mom, dad, sister and coffee. Read “Це кава.” as a statement
+  and “Це кава?” as a question. Use the familiar greeting, check-in and reply in a short exchange between peers.
 focus: Hear which syllable stands out in familiar words. Read and rehearse a statement, a question and a short exchange.
 objectives:
 - Locate and mark the stressed vowel in a familiar word.
@@ -19,6 +19,8 @@ prerequisites:
 - special-signs
 register: Bilingual support beside each model, instruction, option and explanation.
 changelog:
+- 2.0 (2026-12-08) names concrete stress and intonation models and uses the whole familiar check-in in the coffee
+  scene.
 - '1.0 (2026-12-08): Adapt the A1.1 cut for #13782. Separate the jobs and use credited recordings only in their documented
   roles.'
 arc_ref:
@@ -110,43 +112,27 @@ lessons:
   - id: a2
     type: observe
     placement: workbook
-    focus: Four guided audio-backed rows. Play the credited label, write the word you hear and mark the prominent beat.
-      Use Check to compare where the vowel is marked in the model. The printed model and its gloss are study support
-      for this stress exercise.
+    focus: Play each recorded word, write it and mark the prominent vowel. Give the annotated spelling only after
+      Check. The next activity uses different words.
     targets:
-    - W-081
-    - W-206
-    - W-101
     - W-151
+    - W-101
     learner_reads: []
     practice:
     - host:
         kind: video
-        ref: V-140
-      guided: true
-    - host:
-        kind: video
-        ref: V-139
-      guided: true
-    - host:
-        kind: video
         ref: V-472
-      guided: true
     - host:
         kind: video
-        ref: V-475
-      guided: true
+        ref: V-140
   - id: a3
     type: observe
     placement: workbook
-    focus: Four guided hear-and-mark rows. Begin with the printed label without a stress mark. Play the exact model
-      and put a mark over its stressed vowel before looking at the checked annotated card. Use сестра, кава, мама, тато
-      in that order.
+    focus: Begin with each unaccented printed label. Play its exact model and put a mark over its stressed vowel
+      before Check. Reveal the marked spelling only after the attempt.
     targets:
     - W-206
-    - W-151
     - W-081
-    - W-101
     learner_reads: []
     practice:
     - host:
@@ -155,15 +141,7 @@ lessons:
       guided: true
     - host:
         kind: video
-        ref: V-472
-      guided: true
-    - host:
-        kind: video
         ref: V-139
-      guided: true
-    - host:
-        kind: video
-        ref: V-140
       guided: true
   - id: a4
     type: observe
@@ -297,23 +275,21 @@ lessons:
     vocabulary:
       core: []
       incidental:
-      - evidence: W-322
-        lemma: справа
       - evidence: W-053
         lemma: а
       recycled:
       - W-074
-      - W-279
-      - W-236
+      - W-326
+      - W-327
       - W-286
       - W-151
+      - W-204
   steps:
   - id: s1
     kind: teach
-    teach: Write a four- or five-turn exchange between peers meeting for coffee. Reuse Привіт!, Як справи?, Добре. and
-      Це кава? where they fit. After the answer, use А як справи? to hand the first check-in question back to the other
-      speaker. Use the two model contours and punctuation to clarify the intentions. Frame any exclamation as a pleased
-      reaction in the situation.
+    teach: Model a short exchange between peers meeting for coffee. Reuse Привіт!, Як справи?, Дуже добре! and Це
+      кава? where they fit. After the answer, use А як справи? to return the first question. Show how contour and
+      punctuation distinguish the question from a pleased reply.
     introduces:
       grammar: []
       letters: []
@@ -322,10 +298,11 @@ lessons:
       grammar: []
       vocabulary:
       - W-074
-      - W-279
-      - W-236
+      - W-326
+      - W-327
       - W-286
       - W-151
+      - W-204
     evidence:
     - S-102
     - T-104
@@ -337,7 +314,7 @@ lessons:
     needs: []
   - id: s2
     kind: recap
-    teach: Put the trained response into a new situation.
+    teach: In the new counter scene, choose the intonation that fits each speaker's line.
     introduces:
       grammar: []
       letters: []
@@ -353,8 +330,8 @@ lessons:
       id: coffee-exchange
       action: respond
       context_en: A friend points at a cup and checks what it is.
-      instruction_en: Answer the friend, then ask how they are. Add punctuation to a written version or make its final
-        contours audible when saying it.
+      instruction_en: Answer the friend, then ask how they are. Add punctuation to a written version or make its
+        final contours audible when saying it.
       response_mode: spoken_or_written
       success_criteria_en:
       - Your first turn identifies the drink as coffee.
@@ -373,8 +350,8 @@ lessons:
       question, the answer and the pleased exclamation. Read the exchange twice, switching roles on the second reading.
     targets:
     - W-074
-    - W-279
-    - W-236
+    - W-326
+    - W-327
     - W-286
     - W-151
     learner_reads: []
@@ -385,23 +362,23 @@ lessons:
   - id: a2
     type: order
     placement: workbook
-    focus: Order one new four-turn exchange between peers at the counter. Use the greeting, a question about the drink,
-      its identification and a pleased reaction in that order. Make the question and its response immediately adjacent.
-      Reserve this example for the workbook and keep its solved order out of the other tabs.
+    focus: Give four scrambled chat lines from a new coffee-counter encounter. Make the question and its response
+      depend on each other. Ask the learner to order the turns. Keep the solved order and complete exchange only
+      in Check.
     targets:
     - W-074
-    - W-236
+    - W-327
     - W-286
     - W-151
     learner_reads: []
   - id: a3
     type: observe
     placement: workbook
-    focus: Two guided reply rows. Reply to a peer who checks which drink it is, then write one spontaneous reaction
-      that fits the picture. Use a model with the right punctuation for feedback.
+    focus: Give two new library cues. In the first, reply when someone checks that the item is a book. In the second,
+      choose a short reaction for the picture. Give a fitting reply and its punctuation only after the learner tries.
     targets:
     - W-286
-    - W-151
+    - W-204
     learner_reads: []
     practice:
     - guided: true
@@ -409,10 +386,9 @@ lessons:
   - id: a4
     type: observe
     placement: workbook
-    focus: One optional, unscored item for the exact recorded exchange. Link the Ukrainian Lessons episode 35 publisher
-      page at this row. It provides other question models. Give the printed exchange and punctuation marks for the exact
-      lines. The optional row has no question with a keyed answer. The task remains complete if skipped. Render this
-      as one visible information row without a Check button. Point to the named linked resource in Resources.
+    focus: Offer the publisher page for Ukrainian Lessons episode 35 as an optional resource with different examples.
+      Use the exchange on the Lesson tab for the worked model. Give this resource row no solved workbook exchange
+      or Check button.
     targets: []
     learner_reads: []
   videos: []

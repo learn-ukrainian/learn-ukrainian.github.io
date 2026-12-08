@@ -2,7 +2,7 @@ built_with:
   mcp_commit: fec7327de21243d538790ee539a1ce2a2730b472
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: 04450b416dea40f519c43d8235f631bc5bb13582c5170016d2205392760792a9
+  sources_db: 5c89521469df953e107d5d888bdd517cf68efd6887b96f9de2204603b6c27fa8
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
   trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
@@ -74,6 +74,32 @@ standard:
 
     літери: Київ, київський, Олена, олівець, Україна, українець.'
 texts:
+- id: T-116
+  quote: Як справи?
+  sha256: 369afdf42f5b115d5506e17bfa51c50fe1eaee4c6a442c5e97831aba30b0b60b
+  source:
+    author: litvinova
+    chunk_id: 6-klas-ukrmova-litvinova-2023_s0226
+    file: 6-klas-ukrmova-litvinova-2023
+    grade: '6'
+    kind: textbook
+    page: 221
+    row_sha256: 88c54ddf8feb79867867e0b043cd493013252d71a17a0c25fc212790b3c3054d
+    section_id: 47422
+  supports: The complete question in the textbook's friendly exchange.
+- id: T-117
+  quote: Дуже добре.
+  sha256: d5d5db9eb56122fde831fb318ff586435707b62835909767b8b6301a1c58d9c2
+  source:
+    author: bilenko
+    chunk_id: 6-klas-tekhnolohiyi-bilenko-2023_s0237
+    file: 6-klas-tekhnolohiyi-bilenko-2023
+    grade: '6'
+    kind: textbook
+    page: 241
+    row_sha256: 33e546ff919eeaf0a15454eb9af13134d1120cf31395d8d789dce3872bacc469
+    section_id: 28432
+  supports: An exact standalone positive response. The lesson's credited audio supplies the check-in context.
 - id: T-101
   quote: 'На письмі звуки позначаємо буквами.
 
@@ -463,7 +489,7 @@ videos:
     letters: []
     segment: 0–1.060000
     words:
-    - W-279
+    - W-326
   title: How are you?
   url: /audio/a1/sounds-letters-and-hello/check-in.mp3
   use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/06/5-yak-spravy.mp3, source
@@ -479,7 +505,7 @@ videos:
     letters: []
     segment: 0–1.310000
     words:
-    - W-236
+    - W-327
   title: Very well
   url: /audio/a1/sounds-letters-and-hello/very-good.mp3
   use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/06/6-duzhe-dobre.mp3, source

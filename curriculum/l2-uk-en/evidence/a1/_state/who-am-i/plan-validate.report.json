@@ -127,18 +127,18 @@
   },
   "failures": [],
   "inputs": {
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "73d8dc803dbd1ac6d3f29655e8e8e748663cd45208ed543905fdbfc2b11c8aee",
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "6d5b9f8f588fa072c0f714497df6c5fbc613a5db59a0fa8a9d71c9061a20a0eb",
-    "curriculum/l2-uk-en/evidence/a1/who-am-i.yaml": "d3021c650945dc64a429e7eea357d2afed525459006b6c3e51e05458168b7664",
-    "curriculum/l2-uk-en/evidence/a1/who-am-i.yaml.lock": "9bb446e28bdd39de99d1414c4649e84ccca269a555c10b02803bea7a7429299c",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "972f1e429fbb7e8cd0ef45908d072fb0544a4ddbf40425a21c27a9a87a4cbaaa",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "845eeb88d0bc3df48609011141e1964e401342db5830b95c9417f0d614ff11bb",
+    "curriculum/l2-uk-en/evidence/a1/who-am-i.yaml": "b0926b8f6f3b84fdb3224fbc2809abe868b519403e0f9c3f9e1d548868e8f1a6",
+    "curriculum/l2-uk-en/evidence/a1/who-am-i.yaml.lock": "d8a064f1152d0317712fc58170cdf943fda11f46e9c2ecc31c6781810c67d618",
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "fc20798aa63a73b185afdf00e16e53a4b0c48bdb62763cb1ecbb1bd0f835d9f9",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/who-am-i.yaml": "32ae5b550ff1f7706fdfaf016e139dc024ac645624f60862894e621f351201d2",
-    "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "56b6b9ff099499c8bf639be843dd0d9abdc00ec0ee4e59dabc8d48fe8259c4ff",
-    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "34af782d30c26278653de6166e695daaf17e9459b9587354695f564f874aade1",
-    "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "1b0f44d83c16839090bd48ddb16055d8a5f9d2e7dd2cef122b471ac8a8c60f88",
-    "curriculum/l2-uk-en/lesson-plans/a1/stress-and-melody.yaml": "f1f77857233c2a26f5e62fc661f3082c680f7a8566fa336921234e306143150a",
-    "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "58c506360e1c6883073ff36be4dd9b3885d56e980ba04c5a2a42359a8c172d24",
+    "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "319f6f1535ce0393f2e32a772023f129f73eea013bab01ec90588f7cc8902eb9",
+    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "a642ac5c0361d965dbe9e4208ff9872b3d3dc3852b0dbd6e948927e82f8686c1",
+    "curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml": "74531a44aea9a86f3fb608d881acbe3f73ef3463f3ff575cde5085b2b92e1508",
+    "curriculum/l2-uk-en/lesson-plans/a1/stress-and-melody.yaml": "849fb811e4be35985f815b9f102b951e6b153fbae632453c25f4c12e92da3127",
+    "curriculum/l2-uk-en/lesson-plans/a1/who-am-i.yaml": "73b69b887951c21e17218016204abb075a5cefbdb9830880ea53b1283bfce1d9",
     "docs/epics/fresh-build-a1-arc.md": "b274dc0bd791a1053e600381a82e52b4e7bc2d1e5539608531fa73ee80cc3506",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "76b37333253ba1519ff19a6384b1ae4c065292bf64066b463cbe0ace45d06222",
@@ -174,7 +174,7 @@
     {
       "code": "mechanical_rule_not_checked",
       "lesson": null,
-      "message": "gate M5 was not checked: core word records carry no CEFR level: W-183, W-190, W-195",
+      "message": "gate M5 was not checked: core word records carry no CEFR level: W-183, W-190, W-195, W-328",
       "step": null
     }
   ],
@@ -188,7 +188,7 @@
     {
       "code": "earlier_core_not_recycled",
       "lesson": null,
-      "message": "32 of 40 core records of earlier positions appear in no recycled list of this module: W-081 'мама' (position 1), W-084 'рука' (position 2), W-101 'тато' (position 1), W-104 'зима' (position 2), W-106 'гарбуз' (position 2), W-109 'чай' (position 2), W-110 'хліб' (position 2), W-118 'зуб' (position 2), W-121 'їжа' (position 3), W-126 'синій' (position 3), W-127 'єнот' (position 3), W-130 'дощ' (position 2), W-139 \"м'яч\" (position 3), W-151 'кава' (position 2), W-158 'син' (position 2), W-160 'весна' (position 2), W-177 'рис' (position 3), W-178 'рись' (position 3), W-203 'кіт' (position 1), W-206 'сестра' (position 2), W-207 'телефон' (position 2), W-211 'рюкзак' (position 2), W-221 'ручка' (position 2), W-236 'добре' (position 1), W-239 'брат' (position 2), W-257 'дошка' (position 2), W-279 'як' (position 1), W-283 \"п'ять\" (position 3), W-288 'Доброго ранку!' (position 1), W-289 'Добрий вечір!' (position 1), W-323 'молоко' (position 1), W-324 'кит' (position 1) (#9487 C6)",
+      "message": "28 of 36 core records of earlier positions appear in no recycled list of this module: W-081 'мама' (position 1), W-084 'рука' (position 2), W-101 'тато' (position 1), W-104 'зима' (position 2), W-109 'чай' (position 2), W-110 'хліб' (position 2), W-118 'зуб' (position 2), W-121 'їжа' (position 3), W-126 'синій' (position 3), W-130 'дощ' (position 2), W-139 \"м'яч\" (position 3), W-151 'кава' (position 2), W-158 'син' (position 2), W-160 'весна' (position 2), W-177 'рис' (position 3), W-203 'кіт' (position 1), W-206 'сестра' (position 2), W-207 'телефон' (position 2), W-211 'рюкзак' (position 2), W-221 'ручка' (position 2), W-239 'брат' (position 2), W-257 'дошка' (position 2), W-283 \"п'ять\" (position 3), W-288 'Доброго ранку!' (position 1), W-289 'Добрий вечір!' (position 1), W-323 'молоко' (position 1), W-326 'Як справи?' (position 1), W-327 'Дуже добре!' (position 1) (#9487 C6)",
       "step": null
     },
     {
@@ -200,7 +200,7 @@
     {
       "code": "a1_reference_word_missing",
       "lesson": 4,
-      "message": "C29: W-325 звідки: absent from the A1 reference inventory; teaching replacements: байдуже, боляче, більше (#9582; enforcement=advisory)",
+      "message": "C29: W-328 Звідки ти?: absent from the A1 reference inventory; teaching replacements: no replacement found (#9582; enforcement=advisory)",
       "step": "s1"
     }
   ],

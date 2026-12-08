@@ -1,6 +1,14 @@
 request_schema: 1
 module: a1/reading-ukrainian
 texts:
+- id: T-045
+  source:
+    chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0043
+    table: textbooks
+  span:
+    first_words: Бачу Ю, ю. Чую [й у] або [у].
+    last_words: '[ л′ у|п и н ]'
+  supports: Primer Ю heading, with the printed word-start and after-consonant pronunciation models.
 - id: T-001
   source:
     table: textbooks

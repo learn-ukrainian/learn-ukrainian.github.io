@@ -3,11 +3,12 @@ module: who-am-i
 level: a1
 sequence: 5
 slug: who-am-i
-version: '18.0'
+version: '19.0'
 title: Who am I?
 subtitle: Names, introductions, occupations and origin
-overview_en: Ask for a name, identify a person, give a short role reply and say where you are from. Practise each response
-  in a separate first-meeting situation.
+overview_en: Ask a peer or an unfamiliar adult their name. Use “Хто це?” to ask who is in a portrait. Say that
+  you are a student or a doctor, then use “Звідки ти?” to ask where a peer is from and answer with Ukraine or
+  Canada.
 focus: Ask for a name, identify a person, give a short role reply and say where you are from. Practise each response
   in a separate first-meeting situation.
 objectives:
@@ -20,6 +21,7 @@ prerequisites:
 - stress-and-melody
 register: Ukrainian-first models and practice with A1 English scenario cues and brief glosses.
 changelog:
+- 19.0 (2026-12-08) distinguishes the two identification question words and puts the complete origin question in the vocabulary inventory.
 - '18.0 (2026-12-08): Adapt the A1.1 cut for #13782. Separate the jobs and use credited recordings only in their documented
   roles.'
 - '1.0 (2026-10-31): Independently authored for #8425 steps 1-4 under the approved r6 arc. Plans only; no lesson builds.'
@@ -153,9 +155,9 @@ lessons:
   - id: a3
     type: observe
     placement: workbook
-    focus: Two guided role-card rows. One card marks peer and one card marks adult. Say the question and reply with
-      either known persona name. Show both acceptable written replies when both names fit. Keep the self-recording direction
-      in English. Use Ukrainian for the name question and the spoken reply. Accept an imaginary name.
+    focus: Use two new role cards, one for a peer and one for an adult. Choose the appropriate question and reply
+      with your own name or a different imaginary name. Compare the completed exchange with Check after trying both
+      roles.
     targets:
     - W-296
     - W-298
@@ -231,10 +233,9 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Use two portrait cards of adults who are absent from the conversation. Show Ім'я as the card field. Ask Хто
-      це? and model Це Ніна. or Це Іван. Keep Що це? as a one-item contrast with a familiar book. First name each person
-      in print, then ask the learner to point, say the name, and write a label. Recycle the two known names later. Use
-      familiar photo-card cues and simple Ukrainian, with a short English aid for contrasting the questions.
+    teach: Use two portrait cards. Show Ім'я as the card field. Teach хто as the question word for a person and
+      model Хто це? with each portrait. Give Що це? as a worked contrast with a familiar book. Point to the
+      different question words. Then model Це Ніна. or Це Іван. before the learner points, says the name and writes a label.
     introduces:
       grammar: []
       letters: []
@@ -260,8 +261,8 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: Three guided examples. Read the two introduced people’s names and one known object label. Say Це with the
-      target label. Show the answer before the model is spoken.
+    focus: Three guided examples. Point to хто when reading the question on each portrait. Compare the worked
+      question for the known object. Then read each name or label and use it to answer.
     targets:
     - W-162
     - W-190
@@ -285,8 +286,8 @@ lessons:
   - id: a3
     type: observe
     placement: workbook
-    focus: Two guided rows to introduce a person. Choose one known photo card and write its caption, then say the whole
-      identification. Compare against the corresponding model.
+    focus: Choose a person with a different name from the modelled portraits, such as a fictional character or someone
+      you know. Write that portrait's caption and say the full line. Check the identification pattern after writing.
     targets:
     - W-190
     - W-286
@@ -391,7 +392,7 @@ lessons:
     type: observe
     placement: inline
     focus: Four guided role replies, one for each role word. Identify the role with a bilingual cue and say the whole
-      line with Я. After the first worked row invite the learner to supply the next ending from the shown card.
+      line with Я. After the first worked row, choose the complete reply that fits the next card.
     targets:
     - W-001
     - W-226
@@ -419,9 +420,8 @@ lessons:
   - id: a3
     type: observe
     placement: workbook
-    focus: Two guided role-card exchanges. Ask for the role using an English cue and reply with one of the model lines.
-      Use one adult university student and one adult physician. The learner picks a fitting persona from each pair of
-      cards.
+    focus: Use two new fictional profiles, one student and one doctor. Give one profile to each speaker. Each answers
+      for their own profile without seeing the other card. Reveal the complete replies for these cards only in Check.
     targets:
     - W-001
     - W-226
@@ -467,10 +467,9 @@ lessons:
         forms:
         - noun:inanim:f:v_naz:prop:geo
         - noun:inanim:f:v_rod:prop:geo
-      - evidence: W-325
-        lemma: звідки
-        forms:
-        - adv:pron:int:rel
+      - evidence: W-328
+        lemma: Звідки ти?
+        forms: []
       incidental: []
       recycled:
       - W-001
@@ -480,15 +479,15 @@ lessons:
   - id: s1
     kind: teach
     teach: Model Звідки ти? and pair it with Я з України. or Я з Канади. Present the two place cards before rehearsing
-      each complete reply. Highlight the endings inside these two expressions. For self-study, offer either model place.
-      Use short English support for the cue and feedback.
+      each complete reply. Highlight the endings inside these two expressions. For self-study, offer either model
+      place. Use short English support for the cue and feedback.
     introduces:
       grammar: []
       letters: []
       vocabulary:
       - W-183
       - W-195
-      - W-325
+      - W-328
     uses:
       grammar: []
       vocabulary:
@@ -499,12 +498,13 @@ lessons:
     - T-205
     - T-208
     - V-253
+    - T-218
     practice:
     - a1
     needs: []
   - id: s2
     kind: recap
-    teach: Put the trained response into a new situation.
+    teach: Ask a new partner where they are from, then answer the same question using your own place card.
     introduces:
       grammar: []
       letters: []
@@ -537,12 +537,12 @@ lessons:
   - id: a1
     type: observe
     placement: inline
-    focus: Two guided response models. Read the question on both rows. Match each place card to its entire origin reply,
-      then say the same short reply.
+    focus: Two guided response models. Read the question on both rows. Match each place card to its entire origin
+      reply, then say the same short reply.
     targets:
     - W-183
     - W-195
-    - W-325
+    - W-328
     learner_reads: []
     practice:
     - guided: true
@@ -550,8 +550,8 @@ lessons:
   - id: a2
     type: observe
     placement: workbook
-    focus: Two guided origin rows. Read a place card and the full reply for that place. Say or write the reply, then
-      use Check to compare the complete phrase. The printed frame stays available as support.
+    focus: Read the place on a role card. When your partner asks where you are from, say or write the matching reply
+      before opening Check. Offer only an incomplete phrase frame if support is needed.
     targets:
     - W-183
     - W-195
@@ -562,16 +562,15 @@ lessons:
   - id: a3
     type: observe
     placement: workbook
-    focus: Two guided ask-and-answer rows. In the first row, say Звідки ти? to a partner or a fictional person on another
-      card and then reveal the full model reply. In the second, answer that question from your own place card. Write
-      the answer under the familiar name field. Compare with the checked complete phrase before speaking. Swap roles
-      if working with a partner.
+    focus: Use two more place cards with the country assigned to a different role in each. Ask Звідки ти? in the
+      first row and wait for the other person's answer. In the second, answer from your own card and add it under
+      the name field. Reveal each complete reply only after the spoken or written attempt.
     targets:
     - W-183
     - W-195
     - W-296
     - W-190
-    - W-325
+    - W-328
     learner_reads: []
     practice:
     - guided: true
@@ -593,4 +592,4 @@ lessons:
   closes_with_recap: true
 evidence_ref:
   path: curriculum/l2-uk-en/evidence/a1/who-am-i.yaml
-  sha256: d3021c650945dc64a429e7eea357d2afed525459006b6c3e51e05458168b7664
+  sha256: b0926b8f6f3b84fdb3224fbc2809abe868b519403e0f9c3f9e1d548868e8f1a6

@@ -8,7 +8,7 @@
       "title_uk": "Ukrainian sounds and first greetings",
       "title_en": "Sounds, letters and hello",
       "job": "Greet a friend, take both turns of a brief exchange and read the first short words",
-      "overview_en": "Hear greetings for morning, daytime and evening, a friendly check-in and reply, and a polite goodbye. Match А, М, О, Т, К, Л, И, І and П to their sounds. Read the labels for mom, dad, milk, cat and whale. Ask someone their name and give your own.",
+      "overview_en": "Hear greetings for morning, daytime and evening, a friendly check-in and reply, and a polite goodbye. Match А, М, О, Т, К, Л, И, І and П to their sounds. Read the labels for mom, dad, milk and cat. Compare the cat and whale recordings to hear the middle vowels. Ask someone their name and give your own.",
       "skills": [
         "Li",
         "S",
@@ -45,7 +45,7 @@
       "scope": {
         "letters": 9,
         "grammar_points": 0,
-        "core_lemmas": 14
+        "core_lemmas": 13
       },
       "state": "planned",
       "previous_edition_href": "/a1-v1/sounds-letters-and-hello/"
@@ -57,7 +57,7 @@
       "title_uk": "Read more Ukrainian letters",
       "title_en": "Reading Ukrainian",
       "job": "Hear, recognise and read short words with the next groups of letters",
-      "overview_en": "Listen, recognise and write the next seven letter groups. Read the examples and check your writing against the models.",
+      "overview_en": "Hear and read the letter groups У Р В, Е Н С, Д Б З, Г Ґ Х, Ф Ц Ж, Ч Ш Щ and Й Я Ю. Read “рука” (hand), “кава” (coffee), “хліб” (bread), “телефон” (phone), “ручка” (pen) and “чай” (tea). Count vowel beats in short words and read a greeting and name exchange first learned by ear.",
       "skills": [
         "Li",
         "S",
@@ -96,7 +96,7 @@
       "scope": {
         "letters": 21,
         "grammar_points": 0,
-        "core_lemmas": 19
+        "core_lemmas": 18
       },
       "state": "planned",
       "previous_edition_href": "/a1-v1/reading-ukrainian/"
@@ -108,7 +108,7 @@
       "title_uk": "Read two letters and two signs",
       "title_en": "Special signs",
       "job": "Read two more letter shapes, a softened ending and a word with an apostrophe",
-      "overview_en": "Hear two letters in short Ukrainian words. Then read and copy a soft ending and an apostrophe with recorded models.",
+      "overview_en": "Hear and read Є and Ї in short words, including “їжа” (food). Hear how the soft sign changes the final consonant in the rice and lynx models. Write the apostrophe in the labels for a ball and the number five.",
       "skills": [
         "Li",
         "S",
@@ -132,7 +132,7 @@
       "scope": {
         "letters": 3,
         "grammar_points": 0,
-        "core_lemmas": 7
+        "core_lemmas": 5
       },
       "state": "planned",
       "previous_edition_href": "/a1-v1/special-signs/"
@@ -144,7 +144,7 @@
       "title_uk": "Stress and melody",
       "title_en": "Stress and melody",
       "job": "Hear a strong syllable and distinguish the sound of a statement and a question",
-      "overview_en": "Hear which syllable stands out in familiar words. Read and rehearse a statement, a question and a short exchange.",
+      "overview_en": "Hear the strong beat in the labels for mom, dad, sister and coffee. Read “Це кава.” as a statement and “Це кава?” as a question. Use the familiar greeting, check-in and reply in a short exchange between peers.",
       "skills": [
         "Li",
         "S"
@@ -178,7 +178,7 @@
       "title_uk": "Who am I?",
       "title_en": "Who am I?",
       "job": "Exchange names, introduce someone and say what you do and where you are from",
-      "overview_en": "Ask for a name, identify a person, give a short role reply and say where you are from. Practise each response in a separate first-meeting situation.",
+      "overview_en": "Ask a peer or an unfamiliar adult their name. Use “Хто це?” to ask who is in a portrait. Say that you are a student or a doctor, then use “Звідки ти?” to ask where a peer is from and answer with Ukraine or Canada.",
       "skills": [
         "Li",
         "S",
@@ -216,7 +216,7 @@
       "title_uk": "My family",
       "title_en": "My family",
       "job": "Name people in a family photo, say whose relation someone is and ask who is in the family",
-      "overview_en": "Name people in a family photo, say whose family member you mean and ask a short question about a sibling.",
+      "overview_en": "Label a mother, father, brother or sister in a family photo. Use “мій тато” and “моя мама” to say whose relative you mean. Ask a peer whether they have a brother or sister and give the short yes or no reply that fits your card.",
       "skills": [
         "Li",
         "S",
@@ -240,7 +240,7 @@
       "scope": {
         "letters": 0,
         "grammar_points": 0,
-        "core_lemmas": 6
+        "core_lemmas": 5
       },
       "state": "planned",
       "previous_edition_href": "/a1-v1/my-family/"
@@ -252,7 +252,7 @@
       "title_uk": "First contact checkpoint",
       "title_en": "Checkpoint: first contact",
       "job": "Read a short first-contact card and take both turns of a new introduction",
-      "overview_en": "Read and write a first-contact card, then use familiar Ukrainian to exchange names, places and one family detail in a short meeting.",
+      "overview_en": "Read the name, country of origin and sibling label on an identity card. Complete a second card. Greet a partner, exchange names and countries with the familiar questions, and answer a question about a brother or sister before saying goodbye.",
       "skills": [
         "Li",
         "S",

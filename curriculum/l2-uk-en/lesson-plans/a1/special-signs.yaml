@@ -2,6 +2,8 @@ arc_ref:
   level: a1
   position: 3
 changelog:
+- 10.0 (2026-12-08) gives each letter-and-case question one turn and uses rare animal names only to demonstrate
+  sound contrasts.
 - 9.0 (2026-12-08) projects the approved three-lesson A1.1 cut with credited pronunciation and guided sign comparisons.
 - 'First position-3 v2 plan package: six primer teaching groups, a separate alphabet retrieval lesson and the required
   recap. The two historical unsupported records remain resolved in the provisional pack under the driver amendments.'
@@ -40,30 +42,24 @@ lessons:
     placement: inline
     targets: []
     type: letter-grid
-  - focus: Use three guided rows. Hear the raccoon and food clips, then point to the new letters. The blue row is a
-      printed compare-and-read item with no clip. Show the certified written blue form after its glyph is taught.
+  - focus: Read the worked raccoon label after its model. Play the food recording and point to its new letter. Compare
+      the printed blue label with the raccoon label.
     id: a5
     learner_reads: []
     placement: inline
     targets:
-    - W-127
     - W-121
     - W-126
     type: observe
     practice:
-    - host:
-        kind: video
-        ref: V-301
-      guided: true
+    - guided: true
     - host:
         kind: video
         ref: V-303
       guided: true
     - guided: true
-  - focus: Ask which capital the clip models on rows one to three, and which small letter it models on rows four and
-      five. Keep each stem and its alternatives identical within its group. The answer uses the clip's letter name;
-      leave any example label out of the stem. Keep the two recording titles and publisher credits identical across
-      the players and Resources.
+  - focus: Choose the capital modeled in each of the first two recordings and then the matching small form in each
+      of the next two. Use the same directions and alternatives within each group. Each sound occurs once per case.
     id: a2
     item_kinds:
     - host:
@@ -86,15 +82,6 @@ lessons:
       target_record: Є
     - host:
         kind: video
-        ref: V-302
-      kind: listening
-      option_records:
-      - Є
-      - Ї
-      options_from: letters
-      target_record: Ї
-    - host:
-        kind: video
         ref: V-301
       kind: listening
       option_records:
@@ -115,46 +102,31 @@ lessons:
     placement: workbook
     targets: []
     type: quiz
-  - focus: Listen to each of the first two numbered recordings, write the capital and small shape, then use Check. The
-      players have one shared neutral title and the same publisher credit. Reveal the two printed shapes only when the
-      learner opens Check for that row. The three remaining rows are guided label copying.
+  - focus: First trace the printed capital and small shape for the guided example. Then listen to the other letter
+      recording and write its capital and small shapes together before Check. Put this pairing only in the row's
+      Check. The remaining two rows are guided copying of the food and blue labels.
     id: a3
     learner_reads: []
     placement: workbook
     practice:
+    - guided: true
     - host:
         kind: video
         ref: V-302
-      guided: false
-    - host:
-        kind: video
-        ref: V-301
-      guided: false
-    - guided: true
     - guided: true
     - guided: true
     targets:
-    - W-127
     - W-121
     - W-126
     type: observe
-  - focus: Echo the two letter names, the raccoon label and the food label with their four credited players, in that
-      order. Read the blue label once from print with no player. Record your voice if you want to hear it back.
+  - focus: Echo the letter name from its player and the food label from its player. Read the blue label from print.
     id: a4
     learner_reads: []
     placement: workbook
     practice:
     - host:
         kind: video
-        ref: V-301
-      guided: true
-    - host:
-        kind: video
         ref: V-302
-      guided: true
-    - host:
-        kind: video
-        ref: V-301
       guided: true
     - host:
         kind: video
@@ -162,7 +134,6 @@ lessons:
       guided: true
     - guided: true
     targets:
-    - W-127
     - W-121
     - W-126
     type: observe
@@ -189,10 +160,6 @@ lessons:
       sounds: []
     vocabulary:
       core:
-      - evidence: W-127
-        forms:
-        - noun:anim:m:v_naz
-        lemma: єнот
       - evidence: W-121
         forms:
         - noun:inanim:f:v_naz
@@ -201,7 +168,9 @@ lessons:
         forms:
         - adj:n:v_naz:compb
         lemma: синій
-      incidental: []
+      incidental:
+      - lemma: єнот
+        evidence: W-127
       recycled: []
   job: Hear two new letter models, recognise both shapes and read their short printed words.
   kind: teach
@@ -233,10 +202,10 @@ lessons:
     needs: []
     practice:
     - a1
-    teach: Play the two alphabet clips and isolate their two-sound word openings. Teach capital and small shapes before
-      using any new letter in print. Keep any alphabet example used for listening apart from the spelling practice.
-      Place the short English direction beside its Ukrainian letters or labels. Use the same bilingual cue beside the
-      guided practice.
+    teach: Play the two alphabet clips and isolate their two-sound word openings. Teach capital and small shapes
+      before using any new letter in print. Keep any alphabet example used for listening apart from the spelling
+      practice. Place the short English direction beside its Ukrainian letters or labels. Use the same bilingual
+      cue beside the guided practice.
     uses:
       grammar: []
       vocabulary: []
@@ -253,17 +222,17 @@ lessons:
       grammar: []
       letters: []
       vocabulary:
-      - W-127
       - W-121
       - W-126
     kind: teach
     needs: []
     practice:
     - a5
-    teach: Play the credited raccoon and food examples. Compare Є at the start of the raccoon label with є at the end
-      of синє. Show that in this label the preceding consonant is soft and є represents the vowel, using the printed
-      word and its pronunciation guide. Place one optional, unscored resource note in a6 for the exact after-consonant
-      recording gap. Do not assign a listening question or dictate the blue label.
+    teach: Use the credited raccoon label once as a model for initial Є. Then play the food model. Compare Є at
+      the start of the raccoon label with є at the end of синє. Show that in this label the preceding consonant
+      is soft and є represents the vowel, using the printed word and its pronunciation guide. Place one optional,
+      unscored resource note in a6 for the exact after-consonant recording gap. Do not assign a listening question
+      or dictate the blue label.
     uses:
       grammar: []
       vocabulary: []
@@ -276,14 +245,13 @@ lessons:
   - evidence: V-303
     use: Play this credited model in its planned teaching or practice row.
 - activities:
-  - focus: Play both words and point to each label as you hear its ending. This is guided comparison. Compare the sound
-      at the end of each label.
+  - focus: Use the two model recordings in the lesson. Point to each written label as you hear its ending in the
+      worked comparison. Compare what changes at the end.
     id: a1
     learner_reads: []
     placement: inline
     targets:
     - W-177
-    - W-178
     type: observe
   - focus: Use the two printed labels to show the ending. Trace the sign that goes after the consonant in the animal
       name. Say the same two words after hearing the models in the guided comparison.
@@ -292,10 +260,9 @@ lessons:
     placement: inline
     targets:
     - W-177
-    - W-178
     type: observe
-  - focus: Use two guided hear-and-write rows. Play the recording, write the short label and then open Check for the
-      model. Compare the final two positions before reading it aloud.
+  - focus: Play the rice recording in row one and write the label before opening Check. Keep its spelling out of
+      the second row. On row two look at the written animal example and trace just the soft sign.
     id: a3
     learner_reads: []
     placement: workbook
@@ -304,31 +271,22 @@ lessons:
         kind: video
         ref: V-305
       guided: true
-    - host:
-        kind: video
-        ref: V-306
-      guided: true
+    - guided: true
     targets:
     - W-177
-    - W-178
     type: observe
-  - focus: Say the two labels aloud. Play each row and listen to the last sound. You can record your voice and compare
-      the ending. This is practice.
+  - focus: Play the rice recording and read back the word you wrote. Listen to the last consonant and compare with
+      your own voice. Use the Check from the preceding writing row if you need to see the spelling.
     id: a4
     learner_reads: []
     placement: workbook
     practice:
     - host:
         kind: video
-        ref: V-306
-      guided: true
-    - host:
-        kind: video
         ref: V-305
       guided: true
     targets:
     - W-177
-    - W-178
     type: observe
   consolidation:
   - a3
@@ -345,13 +303,11 @@ lessons:
         forms:
         - noun:inanim:m:v_naz
         lemma: рис
-      - evidence: W-178
-        forms:
-        - noun:anim:f:v_naz
-        lemma: рись
-      incidental: []
+      incidental:
+      - lemma: рись
+        evidence: W-178
       recycled: []
-  job: Hear two endings, trace the soft sign and copy a label with the softened ending.
+  job: Hear what the soft sign changes at the end of a word and trace it in the worked ending.
   kind: teach
   n: 2
   practice:
@@ -375,16 +331,15 @@ lessons:
       - Ь
       vocabulary:
       - W-177
-      - W-178
     kind: teach
     needs: []
     practice:
     - a1
     - a2
-    teach: Play and compare the two credited endings. The teacher models Ь in writing, with its capital and small forms.
-      Trace the small form after the last consonant of the animal label. Show the sign as a marker of the last consonant,
-      with no separate sound. Give one slow handwritten model and then compare it with the printed shape. Place the
-      short English direction beside its Ukrainian letters or labels. Use the same bilingual cue beside the guided practice.
+    teach: Play the credited rice and lynx labels as a worked comparison. The teacher models Ь in writing, with
+      its capital and small forms. Trace its small form after the last consonant of the animal label and show how
+      it changes that consonant. The sign has no sound of its own. Give one slow handwritten model and then compare
+      it with the printed shape.
     uses:
       grammar: []
       vocabulary: []
@@ -404,17 +359,16 @@ lessons:
     - W-139
     - W-211
     type: observe
-  - focus: Compare the five label with the animal label from the earlier lesson. Say both, then trace the soft sign
-      in each. Mark where the five label also has the apostrophe.
+  - focus: Use the worked animal example to point to a soft sign. Find the same sign in the model for five, then
+      point to the second mark in that model. Keep the animal label visible for comparison.
     id: a2
     learner_reads: []
     placement: inline
     targets:
     - W-283
-    - W-178
     type: observe
-  - focus: Play the four models in order and write their labels before Check. Then circle the signs that appear in each
-      model and compare the position with what you wrote. This is guided spelling practice.
+  - focus: Play the backpack, ball and five models in order. Write each label and look for the signs before opening
+      its Check. Show the complete checked spellings in these writing rows only.
     id: a3
     learner_reads: []
     placement: workbook
@@ -429,20 +383,16 @@ lessons:
       guided: true
     - host:
         kind: video
-        ref: V-306
-      guided: true
-    - host:
-        kind: video
         ref: V-308
       guided: true
     targets:
     - W-211
     - W-139
-    - W-178
     - W-283
     type: observe
-  - focus: Read the checked labels aloud, then replay each model in its row. Listen to the point where each sign appears
-      when you compare your recording.
+  - focus: Read aloud from your three checked notebook labels and replay the matching recordings. Compare the separated
+      sounds in the ball label with the connected sound in the backpack label. Find both signs on the label for
+      five. Keep the printed spellings in the writing rows' Check.
     id: a4
     learner_reads: []
     placement: workbook
@@ -450,10 +400,6 @@ lessons:
     - host:
         kind: video
         ref: V-308
-      guided: true
-    - host:
-        kind: video
-        ref: V-306
       guided: true
     - host:
         kind: video
@@ -465,7 +411,6 @@ lessons:
       guided: true
     targets:
     - W-283
-    - W-178
     - W-139
     - W-211
     type: observe
@@ -488,10 +433,11 @@ lessons:
         forms:
         - numr:p:v_naz
         lemma: п'ять
-      incidental: []
-      recycled: &id001
+      incidental:
+      - lemma: рись
+        evidence: W-178
+      recycled:
       - W-211
-      - W-178
   job: Hear and copy the separation in short recorded labels, then read the finished labels back.
   kind: teach
   n: 3
@@ -526,16 +472,16 @@ lessons:
     - a2
     teach: Play the ball model and the familiar backpack label. Use prepared words to hear the separate sounds marked
       by the apostrophe in the ball label. The backpack label has connected pronunciation at that point. Teach where
-      to put the apostrophe in the short ball and five models. Use the five label only as a spelling model with two
-      signs. Contrast the apostrophe with the soft sign from the previous lesson. Place the short English direction
+      to put the apostrophe in the short ball and five models. Use the five label only as a spelling model with
+      two signs. Contrast the apostrophe with the soft sign from the previous lesson. Place the short English direction
       beside its Ukrainian letters or labels. Use the same bilingual cue beside the guided practice.
     uses:
       grammar: []
-      vocabulary: *id001
+      vocabulary:
+      - W-211
   - evidence:
     - T-014
     - T-015
-    - V-306
     - V-307
     - V-308
     - V-309
@@ -544,24 +490,24 @@ lessons:
     needs: []
     practice: []
     task:
-      action: personalize
-      context_en: Your notebook has space for two short labels with different signs.
+      action: select_for_context
+      context_en: A shelf has a ball, a backpack and a box marked with the number five. Two of their labels fell
+        off.
       id: hear-write-and-read-the-signs
-      instruction_en: Play your two selected models from Practice. Write both labels, compare them with Check and read
-        them aloud.
+      instruction_en: Choose the two shelf items that need labels in your picture. Write a matching label for each
+        before opening Check. Point to each sign you used and read the finished labels back.
       learner_reads: []
       response_mode: written
       success_criteria_en:
-      - Each label matches the letters and signs in its model.
-      - The signs sit in the same places as in the two written models.
-      - You read the two checked labels aloud from left to right.
+      - Each label identifies its shelf item.
+      - The signs sit in the same places as in the two matching models.
+      - You read the two checked labels aloud.
     uses:
       grammar: []
       vocabulary:
       - W-139
       - W-283
       - W-211
-      - W-178
   title: Read and write an apostrophe
   videos:
   - evidence: V-306
@@ -576,10 +522,10 @@ level: a1
 module: special-signs
 objectives:
 - Hear two new letter models, recognise both shapes and read their short printed words.
-- Hear two endings, trace the soft sign and copy a label with the softened ending.
+- Hear what the soft sign changes at the end of a word and trace it in the worked ending.
 - Hear and copy the separation in short recorded labels, then read the finished labels back.
-overview_en: Hear two letters in short Ukrainian words. Then read and copy a soft ending and an apostrophe with recorded
-  models.
+overview_en: Hear and read Є and Ї in short words, including “їжа” (food). Hear how the soft sign changes the
+  final consonant in the rice and lynx models. Write the apostrophe in the labels for a ball and the number five.
 plan_schema: 2
 prerequisites:
 - sounds-letters-and-hello
@@ -589,4 +535,4 @@ sequence: 3
 slug: special-signs
 subtitle: Read Є and Ї, the soft sign and the apostrophe
 title: Read two letters and two signs
-version: '9.0'
+version: '10.0'

@@ -13,8 +13,8 @@
           },
           "workbook": {
             "by_type": {
-              "observe": 1,
-              "quiz": 3
+              "observe": 2,
+              "quiz": 2
             },
             "total": 4
           }
@@ -40,8 +40,8 @@
           },
           "workbook": {
             "by_type": {
-              "observe": 2,
-              "quiz": 2
+              "observe": 3,
+              "quiz": 1
             },
             "total": 4
           }
@@ -167,10 +167,10 @@
         "quiz"
       ],
       "inline_activities": 16,
-      "largest_workbook_type": "quiz",
+      "largest_workbook_type": "observe",
       "largest_workbook_type_share": 0.55,
       "longest_same_type_workbook_run": 3,
-      "longest_same_type_workbook_run_type": "quiz",
+      "longest_same_type_workbook_run_type": "observe",
       "non_recap_lessons": 5,
       "non_recap_lessons_with_workbook": 5,
       "workbook_activities": 20,
@@ -187,14 +187,14 @@
   },
   "failures": [],
   "inputs": {
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "73d8dc803dbd1ac6d3f29655e8e8e748663cd45208ed543905fdbfc2b11c8aee",
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "6d5b9f8f588fa072c0f714497df6c5fbc613a5db59a0fa8a9d71c9061a20a0eb",
-    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml": "12a49cd509bfa4a4a145393216468f69bf64cdb530585f0be781df4f0bc133d0",
-    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml.lock": "e593bff2cd9e01c9e50af827df5681132fc3b739b6a2e906cd090666890183bd",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "972f1e429fbb7e8cd0ef45908d072fb0544a4ddbf40425a21c27a9a87a4cbaaa",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "845eeb88d0bc3df48609011141e1964e401342db5830b95c9417f0d614ff11bb",
+    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml": "6c29b17edb3a2ebcbb4cf99ba03ef0541bdb2ea4e177610a3d36ae276441c25e",
+    "curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml.lock": "140701868f2140b6cf74400e2a9f655f713e57a6e66a9b5c9758c14707414c53",
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "fc20798aa63a73b185afdf00e16e53a4b0c48bdb62763cb1ecbb1bd0f835d9f9",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
-    "curriculum/l2-uk-en/lesson-plans/a1/_scope/sounds-letters-and-hello.yaml": "f5ed2bc062b92724be74c659a53db31e93f0432d2da510f09fce0b3db404b994",
-    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "34af782d30c26278653de6166e695daaf17e9459b9587354695f564f874aade1",
+    "curriculum/l2-uk-en/lesson-plans/a1/_scope/sounds-letters-and-hello.yaml": "5ca58b3c9a4a3d96c7b842c26a600270ab26416c790a17b2fa63f35841364046",
+    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "112139d9d61c4c119e5735199452f92fda3d4ea500b06dfb0a18428e451f1566",
     "docs/epics/fresh-build-a1-arc.md": "b274dc0bd791a1053e600381a82e52b4e7bc2d1e5539608531fa73ee80cc3506",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "76b37333253ba1519ff19a6384b1ae4c065292bf64066b463cbe0ace45d06222",
@@ -228,15 +228,9 @@
       "step": null
     },
     {
-      "code": "pending_promotion",
-      "lesson": null,
-      "message": "evidence_ref.sha256 is 23ea20bde5938d0c775e93428a243520740e5773f7f5e3cf619d8321e6dff9f2 and the provisional pack's sha256 is 12a49cd509bfa4a4a145393216468f69bf64cdb530585f0be781df4f0bc133d0; plan-promote sets evidence_ref.sha256 to the pack's after the plan review approves",
-      "step": null
-    },
-    {
       "code": "mechanical_rule_not_checked",
       "lesson": null,
-      "message": "gate M5 was not checked: core word records carry no CEFR level: W-074, W-287, W-288, W-289, W-290, W-296, W-298",
+      "message": "gate M5 was not checked: core word records carry no CEFR level: W-074, W-287, W-288, W-289, W-290, W-296, W-298, W-326, W-327",
       "step": null
     }
   ],
@@ -256,12 +250,6 @@
     {
       "code": "options_missing",
       "lesson": 1,
-      "message": "activity a5 requires options (PR1 advisory)",
-      "step": null
-    },
-    {
-      "code": "options_missing",
-      "lesson": 1,
       "message": "activity a6 requires options (PR1 advisory)",
       "step": null
     },
@@ -275,12 +263,6 @@
       "code": "options_missing",
       "lesson": 2,
       "message": "activity a4 requires options (PR1 advisory)",
-      "step": null
-    },
-    {
-      "code": "options_missing",
-      "lesson": 2,
-      "message": "activity a6 requires options (PR1 advisory)",
       "step": null
     },
     {
@@ -376,36 +358,6 @@
     {
       "code": "a1_choice_checked",
       "lesson": 1,
-      "message": "a5 (quiz) item 1: listening/clips can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 1,
-      "message": "a5 (quiz) item 2: listening/clips can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 1,
-      "message": "a5 (quiz) item 3: listening/clips can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 1,
-      "message": "a5 (quiz) item 4: listening/clips can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 1,
-      "message": "a5 (quiz) item 5: listening/clips can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 1,
       "message": "a6 (quiz) item 1: listening/clips can be built from the planned records",
       "step": "s2"
     },
@@ -429,12 +381,6 @@
     },
     {
       "code": "a1_choice_checked",
-      "lesson": 1,
-      "message": "a6 (quiz) item 5: listening/clips can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
       "lesson": 2,
       "message": "a2 (quiz) item 1: listening/letters can be built from the planned records",
       "step": "s1"
@@ -471,48 +417,6 @@
     },
     {
       "code": "a1_choice_checked",
-      "lesson": 2,
-      "message": "a4 (quiz) item 4: listening/letters can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 2,
-      "message": "a4 (quiz) item 5: listening/letters can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 2,
-      "message": "a6 (quiz) item 1: listening/letters can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 2,
-      "message": "a6 (quiz) item 2: listening/letters can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 2,
-      "message": "a6 (quiz) item 3: listening/letters can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 2,
-      "message": "a6 (quiz) item 4: listening/letters can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 2,
-      "message": "a6 (quiz) item 5: listening/letters can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
       "lesson": 3,
       "message": "a2 (quiz) item 1: listening/letters can be built from the planned records",
       "step": "s1"
@@ -532,61 +436,31 @@
     {
       "code": "a1_choice_checked",
       "lesson": 3,
-      "message": "a4 (quiz) item 1: listening/letters can be built from the planned records",
+      "message": "a4 (quiz) item 1: listening/glosses can be built from the planned records",
       "step": "s2"
     },
     {
       "code": "a1_choice_checked",
       "lesson": 3,
-      "message": "a4 (quiz) item 2: listening/letters can be built from the planned records",
+      "message": "a4 (quiz) item 2: listening/glosses can be built from the planned records",
       "step": "s2"
     },
     {
       "code": "a1_choice_checked",
       "lesson": 3,
-      "message": "a4 (quiz) item 3: listening/letters can be built from the planned records",
+      "message": "a6 (quiz) item 1: vocabulary/words can be built from the planned records",
       "step": "s2"
     },
     {
       "code": "a1_choice_checked",
       "lesson": 3,
-      "message": "a4 (quiz) item 4: listening/glosses can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 3,
-      "message": "a4 (quiz) item 5: listening/glosses can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 3,
-      "message": "a6 (quiz) item 1: listening/letters can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 3,
-      "message": "a6 (quiz) item 2: listening/letters can be built from the planned records",
+      "message": "a6 (quiz) item 2: vocabulary/words can be built from the planned records",
       "step": "s2"
     },
     {
       "code": "a1_choice_checked",
       "lesson": 3,
       "message": "a6 (quiz) item 3: vocabulary/words can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 3,
-      "message": "a6 (quiz) item 4: vocabulary/words can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 3,
-      "message": "a6 (quiz) item 5: vocabulary/words can be built from the planned records",
       "step": "s2"
     },
     {
@@ -622,18 +496,6 @@
     {
       "code": "a1_choice_checked",
       "lesson": 4,
-      "message": "a3 (quiz) item 4: listening/letters can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 4,
-      "message": "a3 (quiz) item 5: listening/letters can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 4,
       "message": "a5 (quiz) item 1: vocabulary/words can be built from the planned records",
       "step": "s2"
     },
@@ -657,12 +519,6 @@
     },
     {
       "code": "a1_choice_checked",
-      "lesson": 4,
-      "message": "a5 (quiz) item 5: vocabulary/words can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
       "lesson": 5,
       "message": "a3 (quiz) item 1: listening/glosses can be built from the planned records",
       "step": "s2"
@@ -682,19 +538,19 @@
     {
       "code": "a1_choice_checked",
       "lesson": 5,
-      "message": "a5 (quiz) item 1: listening/glosses can be built from the planned records",
+      "message": "a5 (quiz) item 1: listening/clips can be built from the planned records",
       "step": "s2"
     },
     {
       "code": "a1_choice_checked",
       "lesson": 5,
-      "message": "a5 (quiz) item 2: listening/glosses can be built from the planned records",
+      "message": "a5 (quiz) item 2: listening/clips can be built from the planned records",
       "step": "s2"
     },
     {
       "code": "a1_choice_checked",
       "lesson": 5,
-      "message": "a5 (quiz) item 3: listening/glosses can be built from the planned records",
+      "message": "a5 (quiz) item 3: listening/clips can be built from the planned records",
       "step": "s2"
     },
     {
@@ -707,18 +563,6 @@
       "code": "a1_choice_checked",
       "lesson": 6,
       "message": "a2 (quiz) item 2: listening/glosses can be built from the planned records",
-      "step": "s1"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 6,
-      "message": "a2 (quiz) item 3: listening/glosses can be built from the planned records",
-      "step": "s1"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 6,
-      "message": "a2 (quiz) item 4: listening/glosses can be built from the planned records",
       "step": "s1"
     },
     {
@@ -776,18 +620,6 @@
       "step": "s1"
     },
     {
-      "code": "core_cefr_above_module",
-      "lesson": 1,
-      "message": "core lemma 'як' (W-279) is B1 in the word store, 2 bands above the module's level A1 (gate M5)",
-      "step": null
-    },
-    {
-      "code": "core_cefr_above_module",
-      "lesson": 4,
-      "message": "core lemma 'кит' (W-324) is B1 in the word store, 2 bands above the module's level A1 (gate M5)",
-      "step": null
-    },
-    {
       "code": "a1_reference_word_missing",
       "lesson": 1,
       "message": "C29: W-074 привіт: absent from the A1 reference inventory; teaching replacements: no replacement found (#9582; enforcement=advisory)",
@@ -796,7 +628,13 @@
     {
       "code": "a1_reference_word_missing",
       "lesson": 1,
-      "message": "C29: W-279 як: absent from the A1 reference inventory; teaching replacements: no replacement found (#9582; enforcement=advisory)",
+      "message": "C29: W-326 Як справи?: absent from the A1 reference inventory; teaching replacements: no replacement found (#9582; enforcement=advisory)",
+      "step": "s2"
+    },
+    {
+      "code": "a1_reference_word_missing",
+      "lesson": 1,
+      "message": "C29: W-327 Дуже добре!: absent from the A1 reference inventory; teaching replacements: no replacement found (#9582; enforcement=advisory)",
       "step": "s2"
     },
     {

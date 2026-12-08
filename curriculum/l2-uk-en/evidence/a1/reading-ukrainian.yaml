@@ -1,8 +1,8 @@
 built_with:
-  mcp_commit: f2c9d7461c1af2d0eb49fafaca2d1a0baa26b999
+  mcp_commit: 734679c6bb9c486de3aeb717a5e98542e590702e
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: c0d28c457a6e400884657853aaf6cc7b3edaf4d6afe24dced7d095cce013a31b
+  sources_db: 2d6326c9b3c8efc30232b165f2728ce4ace0a4101f2473d5d793ed3d44035615
   sources_db_scheme: rows-v2
   standard_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
   trie: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
@@ -24,6 +24,35 @@ standard:
     (зачинити двері), назви побутових предметів\nіз цінника чи реклами, вивіски магазинів;\n      використати
     апостроф, м’який знак у відомих словах."
 texts:
+- id: T-045
+  quote: 'Бачу Ю, ю. Чую [й у] або [у].
+
+    ю н г а л ю ч
+
+    к ю д
+
+    в е р б л
+
+    [ =•–|–•] [ – =• –] [ –• – – | =• –]
+
+    ю р т а [ =• –|–•]
+
+    [ й у р|т а ] л ю п и н
+
+    [ =•|–•– ]
+
+    [ л′ у|п и н ]'
+  sha256: 85ed3779f2ac1bca2b8e17d4902e05bd57b2cd2eee1797ca474560a432947d94
+  source:
+    author: zaharijchuk
+    chunk_id: 1-klas-bukvar-zaharijchuk-2025-2_s0043
+    file: 1-klas-bukvar-zaharijchuk-2025-2
+    grade: '1'
+    kind: textbook
+    page: 46
+    row_sha256: 58a9310d34eb6ff7dc21574268f0d665f27cd0d3fd1ebb09cea478c83f01484b
+    section_id: 13105
+  supports: Primer Ю heading, with the printed word-start and after-consonant pronunciation models.
 - id: T-001
   quote: 'Т т
 

@@ -156,9 +156,9 @@
         "activities": {
           "inline": {
             "by_type": {
-              "observe": 2
+              "observe": 3
             },
-            "total": 2
+            "total": 3
           },
           "workbook": {
             "by_type": {
@@ -206,7 +206,7 @@
         "observe",
         "quiz"
       ],
-      "inline_activities": 19,
+      "inline_activities": 20,
       "largest_workbook_type": "quiz",
       "largest_workbook_type_share": 0.5,
       "longest_same_type_workbook_run": 2,
@@ -227,15 +227,15 @@
   },
   "failures": [],
   "inputs": {
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "73d8dc803dbd1ac6d3f29655e8e8e748663cd45208ed543905fdbfc2b11c8aee",
-    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "6d5b9f8f588fa072c0f714497df6c5fbc613a5db59a0fa8a9d71c9061a20a0eb",
-    "curriculum/l2-uk-en/evidence/a1/reading-ukrainian.yaml": "d95aca93f69826147b63025142b30770014f0f8e7dbe73e3a5b3f18323d527a0",
-    "curriculum/l2-uk-en/evidence/a1/reading-ukrainian.yaml.lock": "6dc9e308b624d6c395aafc086af029914c033b50fbd28ac356776c717329c054",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml": "972f1e429fbb7e8cd0ef45908d072fb0544a4ddbf40425a21c27a9a87a4cbaaa",
+    "curriculum/l2-uk-en/evidence/a1/_words.yaml.lock": "845eeb88d0bc3df48609011141e1964e401342db5830b95c9417f0d614ff11bb",
+    "curriculum/l2-uk-en/evidence/a1/reading-ukrainian.yaml": "1b0d6c5cc2e3e2c95ade77830ef316710b8dccadb3e2689b01f5762a60c7fc3a",
+    "curriculum/l2-uk-en/evidence/a1/reading-ukrainian.yaml.lock": "bbbc36dfd843d610cf5a985e3ca8b23b91a4c1395b2fd5579b504538b18d3ec2",
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "fc20798aa63a73b185afdf00e16e53a4b0c48bdb62763cb1ecbb1bd0f835d9f9",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
-    "curriculum/l2-uk-en/lesson-plans/a1/_scope/reading-ukrainian.yaml": "a2007e9b5a3630aa6abd90ab685109ea467e21e0944241a82a53362ed1064b36",
-    "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "56b6b9ff099499c8bf639be843dd0d9abdc00ec0ee4e59dabc8d48fe8259c4ff",
-    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "34af782d30c26278653de6166e695daaf17e9459b9587354695f564f874aade1",
+    "curriculum/l2-uk-en/lesson-plans/a1/_scope/reading-ukrainian.yaml": "3adf96e95bddf7dbed6901a76a2fbda6c9f2ba7fa231d760cbb31ff21c9985db",
+    "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "37b41a83c32e93e7aa1ec3ca1c411faf7260a0e48c9635a50a54629fd87e9bf0",
+    "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "112139d9d61c4c119e5735199452f92fda3d4ea500b06dfb0a18428e451f1566",
     "docs/epics/fresh-build-a1-arc.md": "b274dc0bd791a1053e600381a82e52b4e7bc2d1e5539608531fa73ee80cc3506",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
     "schemas/activities-a1.schema.json": "76b37333253ba1519ff19a6384b1ae4c065292bf64066b463cbe0ace45d06222",
@@ -602,12 +602,6 @@
     },
     {
       "code": "a1_choice_checked",
-      "lesson": 4,
-      "message": "a3 (quiz) item 5: vocabulary/words can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
       "lesson": 5,
       "message": "a2 (quiz) item 1: listening/letters can be built from the planned records",
       "step": "s2"
@@ -742,18 +736,6 @@
       "code": "a1_choice_checked",
       "lesson": 7,
       "message": "a2 (quiz) item 3: listening/clips can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 7,
-      "message": "a2 (quiz) item 4: listening/clips can be built from the planned records",
-      "step": "s2"
-    },
-    {
-      "code": "a1_choice_checked",
-      "lesson": 7,
-      "message": "a2 (quiz) item 5: listening/clips can be built from the planned records",
       "step": "s2"
     },
     {
@@ -980,12 +962,6 @@
     },
     {
       "code": "core_cefr_above_module",
-      "lesson": 4,
-      "message": "core lemma 'гарбуз' (W-106) is A2 in the word store, 1 band above the module's level A1 (gate M5)",
-      "step": null
-    },
-    {
-      "code": "core_cefr_above_module",
       "lesson": 7,
       "message": "core lemma 'рюкзак' (W-211) is A2 in the word store, 1 band above the module's level A1 (gate M5)",
       "step": null
@@ -993,7 +969,7 @@
     {
       "code": "earlier_core_not_recycled",
       "lesson": null,
-      "message": "11 of 14 core records of earlier positions appear in no recycled list of this module: W-074 'привіт' (position 1), W-203 'кіт' (position 1), W-236 'добре' (position 1), W-279 'як' (position 1), W-287 'Добрий день!' (position 1), W-288 'Доброго ранку!' (position 1), W-289 'Добрий вечір!' (position 1), W-290 'До побачення!' (position 1), W-296 'Мене звати...' (position 1), W-298 'Як вас звати?' (position 1), W-324 'кит' (position 1) (#9487 C6)",
+      "message": "5 of 13 core records of earlier positions appear in no recycled list of this module: W-203 'кіт' (position 1), W-287 'Добрий день!' (position 1), W-288 'Доброго ранку!' (position 1), W-289 'Добрий вечір!' (position 1), W-290 'До побачення!' (position 1) (#9487 C6)",
       "step": null
     },
     {
@@ -1005,8 +981,14 @@
     {
       "code": "a1_reference_word_missing",
       "lesson": 4,
-      "message": "C29: W-106 гарбуз: absent from the A1 reference inventory; teaching replacements: авокадо, авто, автобус (#9582; enforcement=advisory)",
-      "step": "s2"
+      "message": "C29: W-106 гарбуз: absent from the A1 reference inventory; teaching replacements unavailable: introducing-step letter state is unavailable (#9582; enforcement=advisory)",
+      "step": null
+    },
+    {
+      "code": "a1_reference_word_missing",
+      "lesson": 4,
+      "message": "C29: W-107 ґава: absent from the A1 reference inventory; teaching replacements unavailable: introducing-step letter state is unavailable (#9582; enforcement=advisory)",
+      "step": null
     },
     {
       "code": "closed_class_a1",
