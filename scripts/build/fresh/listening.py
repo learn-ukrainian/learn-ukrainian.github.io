@@ -322,6 +322,37 @@ def ear_taught_coverage(
 
 LISTENING_TARGET_PRINTED = "listening_target_printed"
 BLIND_PRACTICE_CREDIT_VISIBLE = "blind_practice_credit_visible"
+SCORED_LISTENING_RESOURCE_TITLE = "scored_listening_resource_title"
+
+
+def scored_listening_urls(
+    lesson: dict[str, Any], pack: dict[str, Any], draft_activities: Sequence[dict[str, Any]] = ()
+) -> set[str]:
+    """Find the media to protect, including all choices and citations that share their URLs."""
+    refs: set[str] = set()
+
+    def add_host(row: dict[str, Any]) -> None:
+        host = row.get("host") or {}
+        if host.get("kind") == "video":
+            refs.add(host["ref"])
+
+    for activity in lesson.get("activities") or []:
+        for row in activity.get("practice") or []:
+            if row.get("guided") is not True:
+                add_host(row)
+        for item in activity.get("item_kinds") or []:
+            if item.get("kind") == "listening":
+                add_host(item)
+                if item.get("options_from") == "clips":
+                    refs.update(item["option_records"])
+
+    # Legacy listening items declare their hosts in the validated draft.
+    for activity in draft_activities:
+        for item in activity.get("items") or []:
+            if isinstance(item, dict) and item.get("kind") == "listening":
+                add_host(item)
+
+    return {record["url"] for record in pack.get("videos") or [] if record["id"] in refs}
 
 # `page_fields` locations: "<tab>, line <n>" for page text and "<tab>, line <n>, <Tag>.<path>" for props.
 _PAGE_LOCATION = re.compile(r"^(?P<tab>.+?), line (?P<line>\d+)(?:, <(?P<tag>[^>]+)>\.(?P<path>.+))?$")
