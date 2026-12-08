@@ -312,8 +312,12 @@ def test_real_git_push_through_the_tracked_hook(
 ) -> None:
     from tests.githooks import install_message_scanner
 
+    # Seed the remote baseline with the scanner dependency before testing outgoing commits.
+    _git(repo, "checkout", "-q", "main")
     install_message_scanner(repo)
     _commit(repo, "install scanner fixture", "lu_machinery")
+    _git(repo, "push", "origin", "main")
+    _git(repo, "checkout", "-q", "-B", "feature")
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
     lfs = bin_dir / "git-lfs"
