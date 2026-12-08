@@ -188,7 +188,7 @@ from scripts.build.fresh.learner_record_ids import (
     find_raw_record_id,
     page_fields,
 )
-from scripts.build.fresh.listening import is_adapt_audio
+from scripts.build.fresh.listening import LISTENING_TARGET_PRINTED, is_adapt_audio, printed_listening_target
 from scripts.build.fresh.path_guard import checked_existing_path
 from scripts.build.fresh.record_choices import ChoiceError, ResolvedChoice, materialize_activities
 from scripts.curriculum import pedagogy_config as config
@@ -1780,7 +1780,7 @@ def assemble_expanded_document(
 
     # 4. Tab: resursy (Resources) - CITED ids only
     resources = build_resursy_entries(
-        lesson_entry, pack, repo_root=repo_root, adapt_letters=adapt_letters
+        lesson_entry, pack, repo_root=repo_root, adapt_letters=adapt_letters, words_store=words_store
     )
     for cid, resource in ear_vocabulary_entries(draft, pack, resources, ear_only_words):
         add_unit("slovnyk", None, None, None, f"audio_{cid}", "vesum_exempt", resource["title"], source="record", ref=cid)
@@ -2264,8 +2264,13 @@ def build_resursy_entries(
     warnings: list[dict[str, str]] | None = None,
     repo_root: Path | None = None,
     adapt_letters: Set[str] | None = None,
+    words_store: dict[str, Any] | None = None,
 ) -> list[tuple[str, str, dict[str, Any]]]:
-    """Build Resursy entries from cited pack records only, as (record id, section, entry)."""
+    """Build Resursy entries from cited pack records only, as (record id, section, entry).
+
+    Adapt mode labels an untitled audio clip from the letters and words it models
+    (``words_store`` supplies their print and gloss).
+    """
     entries: list[tuple[str, str, dict[str, Any]]] = []
 
     texts_by_id: dict[str, dict[str, Any]] = {}
@@ -2331,10 +2336,7 @@ def build_resursy_entries(
             credit = publication.audio_attribution(vid)
             title = str(vid.get("title") or "").strip()
             if not title or title == vid.get("channel") or untaught_print(title, adapt_letters):
-                title = re.sub(r"[-_]+", " ", Path(urlsplit(url).path).stem)
-                title = title[:1].upper() + title[1:]
-                if not title or untaught_print(title, adapt_letters):
-                    raise ValueError(f"adapt_audio_label_invalid: {vid_id}")
+                title = _adapt_audio_label(vid, words_store, adapt_letters)
             entries.append((vid_id, "audio", {"role": "audio", "title": title, "url": url, "credit": credit}))
         elif vid:
             chan = str(vid.get("channel") or "")
@@ -2365,6 +2367,42 @@ def build_resursy_tab(
     for _rid, section, entry in build_resursy_entries(lesson_plan, pack, repo_root=repo_root):
         result.setdefault(section, []).append(entry)
     return result
+
+
+def _adapt_audio_label(record: dict[str, Any], words_store: dict[str, Any] | None, letters: Set[str]) -> str:
+    """Label an untitled clip from what it models, never from its file name or another key.
+
+    A letter prints as its capital and small shapes once it is taught. A word prints with its gloss
+    once every letter in it is taught, and as its gloss alone before that.
+    """
+    models = record.get("models") or {}
+    words_by_id = {w["id"]: w for w in (words_store or {}).get("words", []) if isinstance(w, dict) and "id" in w}
+    parts: list[str] = []
+    for letter in models.get("letters") or []:
+        shapes = f"{letter[:1].upper()}{letter[1:].lower()} {letter.lower()}"
+        if not untaught_print(shapes, letters):
+            parts.append(shapes)
+    for word_id in models.get("words") or []:
+        word = words_by_id.get(word_id)
+        if word is None:
+            raise ValueError(
+                f"adapt_audio_label_invalid: {record['id']}: modelled word {word_id} is not in the words store"
+            )
+        gloss = str(word.get("gloss_en") or "").strip()
+        headword = stressed_headword(word)
+        if headword and not untaught_print(headword, letters):
+            parts.append(f"{headword} ({gloss})" if gloss else headword)
+        elif gloss:
+            parts.append(gloss)
+        else:
+            raise ValueError(f"adapt_audio_label_invalid: {record['id']}: {word_id} has no printable form or gloss")
+    label = ", ".join(parts)
+    if label[:1].isascii():
+        # A label that opens with an English gloss reads as a heading in the vocabulary tab.
+        label = label[:1].upper() + label[1:]
+    if not label or untaught_print(label, letters):
+        raise ValueError(f"adapt_audio_label_invalid: {record['id']}: the clip models no printable letter or word")
+    return label
 
 
 def _adapt_audio_url(record: dict[str, Any]) -> str:
@@ -3088,7 +3126,7 @@ def check_9_stress_and_render(
     prior, cumulative, by_step = taught_letters(p_state, lesson_entry) if adapt else (set(), set(), {})
     resursy_entries = build_resursy_entries(
         lesson_entry, pack, warnings=resource_warnings, repo_root=repo_root,
-        adapt_letters=cumulative if adapt else None,
+        adapt_letters=cumulative if adapt else None, words_store=words_store,
     )
     external_resources: dict[str, list[dict[str, Any]]] = {}
     for _rid, section, entry in resursy_entries:
@@ -3346,6 +3384,21 @@ def check_9_stress_and_render(
     for key, text in page_units.items():
         if isinstance(key, tuple) and key[0] == "activity":
             page_jsx.setdefault(str(key[1]), []).append(text)
+    # A scored listening or dictation answer printed in view lets the learner answer without the sound.
+    try:
+        listening_leak = printed_listening_target(mdx_content, lesson_entry, page_jsx)
+    except ValueError as exc:
+        return CheckResult(check=9, passed=False, reason=str(exc), layer="engine", code=LISTENING_TARGET_PRINTED)
+    if listening_leak is not None:
+        return CheckResult(
+            check=9,
+            passed=False,
+            reason=listening_leak.reason(f"{level}/{slug} lesson {lesson_n}"),
+            layer=listening_leak.layer,
+            code=LISTENING_TARGET_PRINTED,
+            activity=listening_leak.activity,
+            token=listening_leak.target,
+        )
     rendered_by_unit.update(
         rendered_units_for_tabs(stressed_doc, slovnyk_entries=slovnyk_entries, resursy_entries=resursy_entries)
     )
