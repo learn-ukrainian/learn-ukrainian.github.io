@@ -1,0 +1,589 @@
+lesson: 1
+lesson_slice: 1
+lessons_lock:
+  entry:
+    entry_sha256: b273a05762aacbdbee21b757e08b29ca63b194eabf0c6303f4ca46ee788fb3e4
+    n: 1
+    records:
+    - id: T-106
+      sha256: 9cb175bcadd6b4b0439e34e95b669987b21e07559f753945591ed26703562606
+    - id: T-116
+      sha256: a65473c41e3bb00ee5a14624bc5bfe4c9b8f64b9016dba3f3a22dd1ea8d8762a
+    - id: T-117
+      sha256: c453bd1a168938133e1f7142acecd4f52fe53b9078c4aba24113331be0043997
+    - id: V-105
+      sha256: f3d7f4783b57a75abd7ff18a8c9f24ad90f27306a35645bfedbbc0c94f11e908
+    - id: V-120
+      sha256: a0985c224e06d5adbaa0721d132fb77c1bc1919ada794e3d50030ec430c6c2cd
+    - id: V-135
+      sha256: 120cadeeb637a18cf08fa52ca5d4c0acc027a8b5c668daa7d05eef41eb21da1c
+    - id: V-136
+      sha256: fe23481d82257c2f965840542f5ce819b7b3c52fd82d8362006980f7dad1d43e
+    - id: W-074
+      sha256: 64b1058c9e89c4eb0eefbff6fac830d4a118e87bf464a3f9784de256a9776cae
+    - id: W-290
+      sha256: 11df54baad8ee8b82c114e3458acc938393f978f3d65c41b588a707e9c249771
+    - id: W-326
+      sha256: 3b341323fa441104039a2826c39caa64910b7c5dab14d00d8e8a1d0020659297
+    - id: W-327
+      sha256: 5db8736737191ec354774f503226cb49f941dcf746161a9bbfc84641f2c9690e
+  path: curriculum/l2-uk-en/evidence/a1/_state/sounds-letters-and-hello/lessons.lock.yaml
+level: a1
+pack:
+  lock: curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml.lock
+  path: curriculum/l2-uk-en/evidence/a1/sounds-letters-and-hello.yaml
+  records:
+    T-106:
+      id: T-106
+      quote: 'Успішному діалогові сприяє використання етикетних формул, а саме: вітання, дяки, прощання: Добрий день! Щиро
+        дякую! До побачення!'
+      sha256: ec3330c280f36276f500f15fd53a3efb2a461806ab4efecaaa2b19bedfeb300e
+      source:
+        author: avramenko
+        chunk_id: 8-klas-ukrmova-avramenko-2025_s0104
+        file: 8-klas-ukrmova-avramenko-2025
+        grade: '8'
+        kind: textbook
+        page: 81
+        row_sha256: 7a48b7e65003358760f05ee6d1307bbf7f4b5c091fe42efb244a59b70b85a44a
+        section_id: 33812
+      supports: A useful exchange has a greeting, a purpose and a farewell, with courtesy appropriate to the relationship.
+    T-116:
+      id: T-116
+      quote: Як справи?
+      sha256: 369afdf42f5b115d5506e17bfa51c50fe1eaee4c6a442c5e97831aba30b0b60b
+      source:
+        author: litvinova
+        chunk_id: 6-klas-ukrmova-litvinova-2023_s0226
+        file: 6-klas-ukrmova-litvinova-2023
+        grade: '6'
+        kind: textbook
+        page: 221
+        row_sha256: 88c54ddf8feb79867867e0b043cd493013252d71a17a0c25fc212790b3c3054d
+        section_id: 47422
+      supports: The complete question in the textbook's friendly exchange.
+    T-117:
+      id: T-117
+      quote: Дуже добре.
+      sha256: d5d5db9eb56122fde831fb318ff586435707b62835909767b8b6301a1c58d9c2
+      source:
+        author: bilenko
+        chunk_id: 6-klas-tekhnolohiyi-bilenko-2023_s0237
+        file: 6-klas-tekhnolohiyi-bilenko-2023
+        grade: '6'
+        kind: textbook
+        page: 241
+        row_sha256: 33e546ff919eeaf0a15454eb9af13134d1120cf31395d8d789dce3872bacc469
+        section_id: 28432
+      supports: An exact standalone positive response. The lesson's credited audio supplies the check-in context.
+    V-105:
+      audio_source:
+        author: Anna Ohoiko
+        url: https://www.ukrainianlessons.com/ph-essential/
+      channel: Ukrainian Lessons
+      checked: null
+      id: V-105
+      models:
+        letters: []
+        segment: 0–0.711678
+        words:
+        - W-074
+      url: /audio/a1/sounds-letters-and-hello/hello.mp3
+      use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/2_pryvit.mp3. Full-file
+        SHA-256 9ad59ddaab7ee8360310eee4d8f9d3784ed71c54e6233be26550ce1943528a0b. Publisher page credit: Anna Ohoiko.'
+    V-120:
+      audio_source:
+        author: Anna Ohoiko
+        url: https://www.ukrainianlessons.com/ph-essential/
+      channel: Ukrainian Lessons
+      checked: null
+      id: V-120
+      models:
+        letters: []
+        segment: 0–1.190975
+        words:
+        - W-290
+      url: /audio/a1/sounds-letters-and-hello/goodbye.mp3
+      use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2022/04/23_do_pobachennia.mp3.
+        Full-file SHA-256 6b27008a94b035fa25d83060d316c81c53d9c03fa7a0b0c09979ece0c144c859. Publisher page credit: Anna Ohoiko.'
+    V-135:
+      audio_source:
+        author: Anna Ohoiko
+        url: https://www.ukrainianlessons.com/14-basic-ukrainian-phrases/
+      channel: Ukrainian Lessons
+      checked: null
+      id: V-135
+      models:
+        letters: []
+        segment: 0–1.060000
+        words:
+        - W-326
+      title: How are you?
+      url: /audio/a1/sounds-letters-and-hello/check-in.mp3
+      use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/06/5-yak-spravy.mp3,
+        source interval 0.62–1.68 s. Source SHA-256 3ad1bb4db079b41d1810452a7709068e94b8376d57498d2d5d1510da7f04c1cb. Excerpt
+        SHA-256 9c0d9f823fa5f2c7c57828923348b7c7460ec62a863d3c7cb8750b9564a7cb6c. Publisher page credit: Anna Ohoiko.'
+    V-136:
+      audio_source:
+        author: Anna Ohoiko
+        url: https://www.ukrainianlessons.com/14-basic-ukrainian-phrases/
+      channel: Ukrainian Lessons
+      checked: null
+      id: V-136
+      models:
+        letters: []
+        segment: 0–1.310000
+        words:
+        - W-327
+      title: Very well
+      url: /audio/a1/sounds-letters-and-hello/very-good.mp3
+      use: 'Publisher-linked recording https://e786f826.delivery.rocketcdn.me/wp-content/uploads/2016/06/6-duzhe-dobre.mp3,
+        source interval 0.47–1.78 s. Source SHA-256 4e97f7acd5aa900d0a06c21236798e79eb670fd1882095294e89d857c5a08422. Excerpt
+        SHA-256 fe9e0f20d712c6982a61e79ed075808b68a8deef9f043773e7e9910e1b6d8004. Publisher page credit: Anna Ohoiko.'
+plan:
+  entry:
+    activities:
+    - focus: Echo the recorded word as you wave, pause, then say it again unprompted.
+      id: a1
+      learner_reads: []
+      placement: inline
+      targets:
+      - W-074
+      type: observe
+    - focus: Play the clips and choose what you would say after a friend asks about you. Name the function of each line in
+        English feedback after selection.
+      id: a2
+      item_kinds:
+      - kind: listening
+        option_records:
+        - V-105
+        - V-136
+        - V-120
+        options_from: clips
+        target_record: W-327
+      learner_reads: []
+      placement: inline
+      targets:
+      - W-327
+      type: quiz
+    - focus: Choose the spoken line that fits each of five moments. You want to ask how a friend is after saying hello, end
+        a call with a teacher, greet a friend who just arrived, respond when a friend asks how you are, or say goodbye to
+        a shopkeeper. After each choice, explain the cue in English.
+      id: a3
+      item_kinds:
+      - kind: listening
+        option_records:
+        - V-136
+        - V-120
+        - V-135
+        options_from: clips
+        target_record: W-326
+      - kind: listening
+        option_records:
+        - V-120
+        - V-135
+        - V-105
+        options_from: clips
+        target_record: W-290
+      - kind: listening
+        option_records:
+        - V-136
+        - V-105
+        - V-135
+        options_from: clips
+        target_record: W-074
+      - kind: listening
+        option_records:
+        - V-135
+        - V-120
+        - V-136
+        options_from: clips
+        target_record: W-327
+      - kind: listening
+        option_records:
+        - V-105
+        - V-120
+        - V-135
+        options_from: clips
+        target_record: W-290
+      learner_reads: []
+      placement: workbook
+      targets:
+      - W-326
+      - W-290
+      - W-074
+      - W-327
+      type: quiz
+    - focus: Give five short spoken cues. For cue four, use the same check-in question after the two speakers swap roles.
+        The learner can say both turns aloud now. If they use a device recorder, record the same two turns and replay them.
+        Tell the learner to open the Lesson tab and replay the four displayed models for comparison. Give cue five a polite
+        shop closing of its own.
+      id: a4
+      learner_reads: []
+      placement: workbook
+      targets:
+      - W-074
+      - W-326
+      - W-327
+      - W-290
+      type: observe
+    - focus: Rehearse the two turns of a friendly check-in. Try asking and then use Check to hear the question. On the next
+        row answer aloud and compare with the reply. Switch roles and put both turns together without reading.
+      id: a5
+      learner_reads: []
+      placement: workbook
+      practice:
+      - host:
+          kind: video
+          ref: V-135
+      - host:
+          kind: video
+          ref: V-136
+      - {}
+      targets:
+      - W-326
+      - W-327
+      type: observe
+    - focus: Four audio choices. Choose what to say when a friend sits next to you at a club, you leave a counter after being
+        helped, you want to check in after greeting a friend at a bus stop, and a friend has just asked how you are. Give
+        feedback on which person has the next turn and what that turn does.
+      id: a6
+      item_kinds:
+      - kind: listening
+        option_records:
+        - V-120
+        - V-105
+        - V-136
+        options_from: clips
+        target_record: W-074
+      - kind: listening
+        option_records:
+        - V-135
+        - V-136
+        - V-120
+        options_from: clips
+        target_record: W-290
+      - kind: listening
+        option_records:
+        - V-135
+        - V-120
+        - V-105
+        options_from: clips
+        target_record: W-326
+      - kind: listening
+        option_records:
+        - V-120
+        - V-136
+        - V-135
+        options_from: clips
+        target_record: W-327
+      learner_reads: []
+      placement: workbook
+      targets:
+      - W-074
+      - W-290
+      - W-326
+      - W-327
+      type: quiz
+    consolidation:
+    - a3
+    - a4
+    - a5
+    - a6
+    inventory:
+      grammar: []
+      vocabulary:
+        core:
+        - evidence: W-074
+          forms:
+          - noun:inanim:m:v_naz
+          lemma: привіт
+        - evidence: W-326
+          forms: []
+          lemma: Як справи?
+        - evidence: W-327
+          forms: []
+          lemma: Дуже добре!
+        - evidence: W-290
+          forms: []
+          lemma: До побачення!
+        incidental: []
+        recycled: []
+    job: Greet a friend, ask how they are, and answer that question aloud.
+    kind: teach
+    n: 1
+    practice:
+      patterns: []
+      stress: []
+      vocabulary: core
+    rationale: Begin with the sound of a useful exchange. Keep English situation cues so a learner who knows no Cyrillic can
+      take either turn. OHO row 6 applies to listening drills and own-voice production. Assigned writing is inapplicable because
+      no Ukrainian letter has been taught and check 9 requires decodable print.
+    slug: say-hi-and-check-in
+    steps:
+    - evidence:
+      - T-106
+      - V-105
+      id: s1
+      introduces:
+        grammar: []
+        letters: []
+        vocabulary:
+        - W-074
+      kind: teach
+      needs: []
+      practice:
+      - a1
+      teach: Start with the Hi recording and a friend waving at the door. Give the sound and its meaning, then let the learner
+        wave and echo it. Use no Cyrillic letters or visible Ukrainian, including the title and feedback.
+      uses:
+        grammar: []
+        vocabulary: []
+    - evidence:
+      - T-106
+      - T-116
+      - T-117
+      - V-135
+      - V-136
+      - V-120
+      id: s2
+      introduces:
+        grammar: []
+        letters: []
+        vocabulary:
+        - W-326
+        - W-327
+        - W-290
+      kind: teach
+      needs: []
+      practice:
+      - a2
+      teach: Play the check-in and positive answer as a conversation between friends. Give the complete clip meanings "How
+        are you?" and "Very well" immediately after their recordings. Let the learner ask and answer after listening. Introduce
+        the polite goodbye in a separate brief situation, leaving a shop after talking with the shopkeeper. Give a worked
+        correction with audio that distinguishes the polite closing from an answer to a friend’s question. Never put the English
+        answer beside a choice before submission. Teach each recorded phrase by ear as a whole. Keep its individual words
+        out of separate translations and drills.
+      uses:
+        grammar: []
+        vocabulary:
+        - W-074
+    title: Say hi and ask how someone is
+    videos:
+    - evidence: V-105
+      use: Model the friendly opening by ear.
+    - evidence: V-135
+      use: Model the question by ear.
+    - evidence: V-136
+      use: Model one short natural answer by ear.
+    - evidence: V-120
+      use: Model the polite closing by ear in a separate situation.
+  has_next: true
+  index: 0
+  module:
+    arc_ref:
+      level: a1
+      position: 1
+    level: a1
+    slug: sounds-letters-and-hello
+  path: curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml
+slug: sounds-letters-and-hello
+words:
+  lock: curriculum/l2-uk-en/evidence/a1/_words.yaml.lock
+  path: curriculum/l2-uk-en/evidence/a1/_words.yaml
+  records:
+    W-074:
+      entry:
+        entry_id: 310865
+        source: vesum
+      forms:
+      - form: привітові
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́тові
+        tags: noun:inanim:m:v_dav
+      - form: привіту
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́ту
+        tags: noun:inanim:m:v_dav
+      - form: привіте
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́те
+        tags: noun:inanim:m:v_kly
+      - form: привітові
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: приві́тові
+        tags: noun:inanim:m:v_mis
+      - form: привіту
+        learner: true
+        markers: []
+        stress_source: trie
+        stressed: приві́ту
+        tags: noun:inanim:m:v_mis
+      - form: привіті
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́ті
+        tags: noun:inanim:m:v_mis
+      - form: привіт
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́т
+        tags: noun:inanim:m:v_naz
+      - form: привітом
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́том
+        tags: noun:inanim:m:v_oru
+      - form: привіту
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́ту
+        tags: noun:inanim:m:v_rod
+      - form: привіт
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́т
+        tags: noun:inanim:m:v_zna
+      - form: привітам
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́там
+        tags: noun:inanim:p:v_dav
+      - form: привіти
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́ти
+        tags: noun:inanim:p:v_kly
+      - form: привітах
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́тах
+        tags: noun:inanim:p:v_mis
+      - form: привіти
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́ти
+        tags: noun:inanim:p:v_naz
+      - form: привітами
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́тами
+        tags: noun:inanim:p:v_oru
+      - form: привітів
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́тів
+        tags: noun:inanim:p:v_rod
+      - form: привіти
+        learner: true
+        markers: []
+        stress_source: ulif
+        stressed: приві́ти
+        tags: noun:inanim:p:v_zna
+      gloss_en: hi
+      gloss_source: request_meaning
+      id: W-074
+      lemma: привіт
+      meaning: hi
+      note: Greeting formula learned by ear, informal; ULP S1 lesson 1.
+      pos: noun
+      shadow:
+        russian_shadow: false
+        score: 0.0
+      ulif:
+        key:
+        - приві́т
+        - 1
+        row_sha256: 22694ba7d93f20a03805475d093d66ce25b5a1b1cbf0742d8fae5b686eb4ea99
+        source: ulif
+    W-290:
+      definition_sha256: 6f02951da3098130e07d82ec25a88484a2290b72a6ceb67e527ae6f93c96c27e
+      entry:
+        source: formula
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-290
+        method: formula_row.v1
+      gloss_en: goodbye
+      gloss_ref:
+        atom_index: 0
+        id: 27794
+        row_sha256: 9f051af7fefcb0c1a452896c627d25d22f9f7e294f0502f86ded18d07cb7be30
+        span: goodbye
+        span_index: 0
+        table: dmklinger_uk_en
+      gloss_source: dmklinger_uk_en
+      id: W-290
+      kind: formula
+      note: Fixed expression; gloss only from the validated public formula-row binding. Unbound expressions remain withheld
+        in pilot-r6-unresolved-formulas.yaml.
+      parts:
+      - form: До
+        word: W-026
+      - form: побачення
+        word: W-269
+      text: До побачення!
+    W-326:
+      definition_sha256: 318cd5aaaab2fc749a69259ed7da465333000308e477f95fc1672cef7ef1d30e
+      entry:
+        source: formula
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-326
+        method: formula_row.v1
+      gloss_en: How are you?
+      gloss_ref:
+        evidence_id: textbook:6-klas-ukrmova-litvinova-2023_s0226
+        receipt_sha256: 828739cc0536b50a31989de98b05b67e52b8e4f5513537479b5c95269a27ff6e
+        row_sha256: 88c54ddf8feb79867867e0b043cd493013252d71a17a0c25fc212790b3c3054d
+        span: How are you?
+      gloss_source: textbook
+      id: W-326
+      kind: formula
+      note: Fixed spoken check-in.
+      parts:
+      - form: Як
+        word: W-279
+      - form: справи
+        word: W-322
+      text: Як справи?
+    W-327:
+      definition_sha256: dd6b0c0ef9e4511d0276543f80549f0d9161dda4430c4fcb3fd09991a62f2b69
+      entry:
+        source: formula
+      gloss_basis:
+        binding: _sense_bindings.yaml#W-327
+        method: formula_row.v1
+      gloss_en: Very well
+      gloss_ref:
+        evidence_id: textbook:6-klas-tekhnolohiyi-bilenko-2023_s0237
+        receipt_sha256: 454cb6ba2072a81944e41f7d495c6dc394c65dfcde96518c8fd155275a67c6c8
+        row_sha256: 33e546ff919eeaf0a15454eb9af13134d1120cf31395d8d789dce3872bacc469
+        span: Very well
+      gloss_source: textbook
+      id: W-327
+      kind: formula
+      note: Fixed spoken reply to the check-in.
+      parts:
+      - form: Дуже
+        word: W-276
+      - form: добре
+        word: W-236
+      text: Дуже добре!

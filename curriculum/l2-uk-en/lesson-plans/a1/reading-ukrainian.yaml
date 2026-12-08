@@ -3,12 +3,12 @@ module: reading-ukrainian
 level: a1
 sequence: 2
 slug: reading-ukrainian
-version: '32.0'
+version: '33.0'
 title: Read more Ukrainian letters
 subtitle: Seven sets of letters and a reading recap
 focus: Read and write useful labels after hearing the next groups of letters.
 objectives:
-- Hear, recognise and write the next twenty-one letters in the cut map.
+- Hear, recognise and write the next twenty-one letters.
 - Read useful labels. Write them after hearing the model and compare your work.
 - Use the beat-by-beat reading routine with familiar labels.
 connects_to:
@@ -17,6 +17,8 @@ prerequisites:
 - sounds-letters-and-hello
 register: neutral
 changelog:
+- 33.0 (2026-12-08) distinguishes workbook reading tasks, aligns the lesson jobs with the taught material, and
+  gives the primer syllable and familiar spoken farewell their separate roles.
 - 32.0 (2026-12-08) adds a primer model for the first new letter in lesson 3, scores the printed contrast in lesson 4,
   gives the pointing word a pointing cue, restores three familiar greetings to print,
   and removes the unpinned handwriting link.
@@ -610,21 +612,24 @@ lessons:
         kind: video
         ref: V-491
   - id: a5
-    type: observe
+    type: quiz
     placement: workbook
-    focus: Play one numbered recording at a time. Echo the whole word and compare your sounds with its player. Offer
-      a device voice recorder as optional.
+    focus: Count the syllable beats in each of two printed labels. Cover the worked model and use the vowels
+      in the label to decide. Offer the same choices of one or two beats for each word. After the answer, show
+      how the vowels mark the beats. Give the spring label first and the son label second.
     targets:
     - W-160
     - W-158
     learner_reads: []
-    practice:
-    - host:
-        kind: video
-        ref: V-474
-    - host:
-        kind: video
-        ref: V-473
+    item_kinds:
+    - kind: feature
+      options_from: syllable-counts
+      target_record: W-160
+      option_range: 2
+    - kind: feature
+      options_from: syllable-counts
+      target_record: W-158
+      option_range: 2
   videos:
   - evidence: V-453
     use: Provide the recorded sound or word model beside its first exercise.
@@ -654,7 +659,7 @@ lessons:
   slug: hear-d-b-z
   title: Read a winter label
   kind: teach
-  job: Read a winter label and pick the right written form in two familiar settings.
+  job: Read the winter and family labels and find where the new consonants appear.
   rationale: The learner hears and identifies three letters, reads useful labels, then writes and reads
     back.
   inventory:
@@ -688,8 +693,8 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Play each letter model. Show Д at the start of the short word до from the primer.
-      The learner has heard this word at the start of the farewell.
+    teach: Play each letter model. Show Д at the start of the primer syllable до. Say the syllable aloud,
+      then recall its sound at the start of the familiar spoken farewell.
     introduces:
       letters:
       - Д
@@ -902,21 +907,22 @@ lessons:
         kind: video
         ref: V-472
   - id: a5
-    type: observe
+    type: odd-one-out
     placement: workbook
-    focus: Play one numbered recording at a time. Echo the whole word and compare your sounds with its player. Offer
-      a device voice recorder as optional.
+    focus: Show the three printed labels for winter, tooth and brother. Ask which one has no б. After
+      the answer, locate б at the end of one label and the beginning of the other, and find the initial з
+      in the label without б.
     targets:
     - W-104
-    - W-239
     learner_reads: []
-    practice:
-    - host:
-        kind: video
-        ref: V-478
-    - host:
-        kind: video
-        ref: V-477
+    item_kinds:
+    - kind: vocabulary
+      options_from: words
+      target_record: W-104
+      option_records:
+      - W-118
+      - W-104
+      - W-239
   videos:
   - evidence: V-456
     use: Provide the recorded sound or word model beside its first exercise.
@@ -1192,26 +1198,27 @@ lessons:
   - id: a5
     type: observe
     placement: workbook
-    focus: Read the bread and coffee labels aloud, then compare with their models.
+    focus: Read the winter and milk labels from print and listen to check each pronunciation.
+      Find the stronger beat as you compare.
     targets:
-    - W-110
-    - W-151
+    - W-104
+    - W-323
     learner_reads: []
     practice:
     - host:
         kind: video
-        ref: V-481
+        ref: V-478
       guided: true
     - host:
         kind: video
-        ref: V-472
+        ref: V-493
       guided: true
   - id: a7
-    type: odd-one-out
+    type: quiz
     placement: workbook
     focus: Show the coffee spelling as a reference and the crow spelling with its first letter blank.
-      Ask which letter repairs the crow spelling. Compare the two complete words and their sounds after
-      the answer. Give both meanings in the prompt so the choice tests the letter contrast.
+      Ask which capital letter has the small-letter form that completes the crow spelling. Give both meanings
+      before the answer. Compare the complete printed words and their sounds after the choice.
     targets: []
     learner_reads:
     - ref: T-035
@@ -1847,10 +1854,9 @@ lessons:
     patterns: []
 - n: 7
   slug: read-y-position
-  title: Read three letters in different positions
+  title: Read labels and familiar greetings
   kind: teach
-  job: Read the tea and backpack labels and compare the new letters at the beginning, inside and end of a
-    word.
+  job: Read the tea and backpack labels, locate the new letters, and read familiar spoken turns in print.
   rationale: The learner hears and identifies three letters, reads useful labels, then writes and reads
     back.
   inventory:
@@ -1879,11 +1885,6 @@ lessons:
       recycled:
       - W-221
       - W-130
-      - W-074
-      - W-326
-      - W-327
-      - W-298
-      - W-296
       - W-074
       - W-326
       - W-327
@@ -1937,11 +1938,6 @@ lessons:
       vocabulary:
       - W-221
       - W-130
-      - W-074
-      - W-326
-      - W-327
-      - W-298
-      - W-296
       - W-074
       - W-326
       - W-327

@@ -90,7 +90,7 @@
         "Hear three different consonants",
         "Read a phone and book label",
         "Hear the difference in pen, board and rain",
-        "Read three letters in different positions",
+        "Read labels and familiar greetings",
         "Hear the beats and read the word"
       ],
       "scope": {
@@ -105,7 +105,7 @@
       "position": 3,
       "slug": "special-signs",
       "phase": "A1.1",
-      "title_uk": "Read two letters and two signs",
+      "title_uk": "Read letters and spelling signs",
       "title_en": "Special signs",
       "job": "Read two more letter shapes, a softened ending and a word with an apostrophe",
       "overview_en": "Hear and read Є and Ї in short words, including “їжа” (food). Hear how the soft sign changes the final consonant in the rice and lynx models. Write the apostrophe in the labels for a ball and the number five.",
@@ -132,7 +132,7 @@
       "scope": {
         "letters": 3,
         "grammar_points": 0,
-        "core_lemmas": 5
+        "core_lemmas": 6
       },
       "state": "planned",
       "previous_edition_href": "/a1-v1/special-signs/"

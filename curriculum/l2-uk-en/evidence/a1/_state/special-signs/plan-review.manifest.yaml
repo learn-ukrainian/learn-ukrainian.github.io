@@ -4,25 +4,25 @@ inputs:
     sha256: cc62b43d73ad700085273adf8d94900d61c5dba5c9fb5ff20c4d84d2a3d48141
   pack:
     path: curriculum/l2-uk-en/evidence/a1/special-signs.yaml
-    sha256: d22456a433f0122a2ef853273ec11671a1c591eacc8fd07b67dd6752e3a74ac0
+    sha256: 40bfa8ad6d226fae0edf8ea5965da8b0e41c72cef6399c440b250903151db3fa
   pack_lock:
     path: curriculum/l2-uk-en/evidence/a1/special-signs.yaml.lock
-    sha256: 85983d9d9f09c73df6b95af50fc6f809303d1aab5ea08dd856e813620c4b18d7
+    sha256: de741c8db34e3a6aba6b9f27199f6b81a48bd23ff537b704373663d9f9c13e9c
   pack_verify_report:
     path: curriculum/l2-uk-en/evidence/a1/_state/special-signs/pack-verify.report.json
-    sha256: 00a47c952962f5ffa9f77a590b5710e6b455095981422fd4b3fea7d557e1a428
+    sha256: d1c70050a0f36d3ad322c621c61c3c313b20d4926eda44afe22c5bc549ef5e4e
   plan:
     path: curriculum/l2-uk-en/lesson-plans/a1/special-signs.yaml
-    sha256: 74531a44aea9a86f3fb608d881acbe3f73ef3463f3ff575cde5085b2b92e1508
+    sha256: d49780e76255b42f0d09f3d61f44c2d68578bca8863776933c0dda380afc0aca
   requirements:
     path: docs/epics/fresh-build-requirements.md
     sha256: 5fa5aebb0f02bbded16ded3210c7eb8af6a28562ddefee2509a2057e943b2526
   scope:
     path: curriculum/l2-uk-en/lesson-plans/a1/_scope/special-signs.yaml
-    sha256: e71d77964a5b8a0d82bb4d1cb0d2c1740f91cae0a095dc6348a94603352989c1
+    sha256: 3493b7d73b29a34dddb2e985c152f409f3ea1636964d6dd7ac42bb39bda436be
   shared_context:
-    path: curriculum/l2-uk-en/evidence/a1/_state/special-signs/plan-review.shared-context.c74b28aff9ad476ca6dc11d03c37df00a2d09e4165155d8bbfe5002fbc415b83.yaml
-    sha256: c74b28aff9ad476ca6dc11d03c37df00a2d09e4165155d8bbfe5002fbc415b83
+    path: curriculum/l2-uk-en/evidence/a1/_state/special-signs/plan-review.shared-context.2c8cbc92e8ec8ec95568df01fcdc1ebab1325ace3ea9a9dfc4215b4060e2ba27.yaml
+    sha256: 2c8cbc92e8ec8ec95568df01fcdc1ebab1325ace3ea9a9dfc4215b4060e2ba27
 kind: plan
 learner_state:
   sha256: 3cb5b5f7881e446280798da4ac80b7739756a9a9a76153b6fc054e5fc314d8c8

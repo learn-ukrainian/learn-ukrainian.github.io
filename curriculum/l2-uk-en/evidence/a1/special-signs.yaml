@@ -238,6 +238,10 @@ standard:
   text: '      4.1.1. Український алфавіт. Друковані та писані літери. Великі і малі
 
     літери: Київ, київський, Олена, олівець, Україна, українець.'
+- file_sha256: 29d24350576a94ae702ddfa291c96c2406e2b29a081216b590b65a772f973fac
+  id: S-002
+  lines: 574-575
+  text: "     4.1.2. Апостроф: дев’ять, м’яч, п’ять.\n     4.1.3. М’який знак: Львів, шість."
 texts:
 - id: T-001
   quote: 'тин [–• – ] син [–• – ] рис [–• – ]
@@ -1984,9 +1988,8 @@ unsupported:
   status: resolved
 - claim: L3.1 still needs a clean native recording of the exact post-consonant form in the blue label (W-126).
   id: U-008
-  resolved_by: Owner-approved optional unscored fallback in L3.1/a6. Learners compare синє in print. The alphabet publisher
-    link is a resource pointer. The exact after-consonant model remains unavailable and is neither played nor scored. Point
-    to the publisher page resource V-316.
+  resolved_by: The credited publisher page appears in Resources as optional alphabet practice. Learners compare the exact
+    after-consonant form in print. The unavailable exact recording stays outside listening and dictation.
   searches:
   - query: Exact form search and the publisher transcript of ULP 1-25.
     tool: Sources

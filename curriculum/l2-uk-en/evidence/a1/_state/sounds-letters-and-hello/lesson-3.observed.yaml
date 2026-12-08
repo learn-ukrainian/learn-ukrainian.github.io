@@ -9,7 +9,7 @@ records:
       resursy: 0
       slovnyk: 0
       urok: 2
-      vpravy: 1
+      vpravy: 0
     tags: noun:anim:f:v_naz
   id: W-081
   role: recycled
@@ -24,7 +24,7 @@ records:
       resursy: 0
       slovnyk: 1
       urok: 2
-      vpravy: 4
+      vpravy: 2
     tags: noun:anim:m:v_naz
   id: W-101
   role: drilled
@@ -39,19 +39,19 @@ records:
       resursy: 0
       slovnyk: 1
       urok: 2
-      vpravy: 3
+      vpravy: 2
     tags: noun:inanim:n:v_kly
   - count_by_tab:
       resursy: 0
       slovnyk: 1
       urok: 2
-      vpravy: 3
+      vpravy: 2
     tags: noun:inanim:n:v_naz
   - count_by_tab:
       resursy: 0
       slovnyk: 1
       urok: 2
-      vpravy: 3
+      vpravy: 2
     tags: noun:inanim:n:v_zna
   id: W-323
   role: drilled
