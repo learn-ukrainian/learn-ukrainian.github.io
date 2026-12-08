@@ -3,7 +3,7 @@ module: reading-ukrainian
 level: a1
 sequence: 2
 slug: reading-ukrainian
-version: '31.0'
+version: '32.0'
 title: Read more Ukrainian letters
 subtitle: Seven sets of letters and a reading recap
 focus: Read and write useful labels after hearing the next groups of letters.
@@ -17,6 +17,9 @@ prerequisites:
 - sounds-letters-and-hello
 register: neutral
 changelog:
+- 32.0 (2026-12-08) adds a primer model for the first new letter in lesson 3, scores the printed contrast in lesson 4,
+  gives the pointing word a pointing cue, restores three familiar greetings to print,
+  and removes the unpinned handwriting link.
 - 31.0 (2026-12-08) teaches vowel-beat counting before the recap and connects earlier spoken phrases to print.
   Lessons 6 and 7 keep clip matching as warm-up, score sound-to-print choices, and check letter position in lesson 7.
 - 30.0 (2026-12-08) pairs the five notebook rows with their credited recordings in lessons 2, 3, 5 and 7.
@@ -130,10 +133,7 @@ lessons:
     teach: 'Play the whole-word models and display only words the learner can now decode. Make one worked blend
       with the first new label. Give the learner a supported read-aloud attempt. Use the two credited family-label recordings
       in one worked hear–write–read set. Play each clip in its own row with neutral directions. Have the learner write
-      each familiar label and read it back, then use Check to reveal each on-page model. Add one concise,
-      optional link to compare that same label in handwriting: [Ukrainian Handwriting Book sample, page 44](https://www.ukrainianlessons.com/wp-content/uploads/2023/04/Sample-Ukrainian-Handwriting-Book.pdf#page=10),
-      credited to Natalia Pendiur and Anna Ohoiko, Ukrainian Lessons. The worked exercise and printable answer
-      must stand on their own.'
+      each familiar label and read it back, then use Check to reveal each on-page model.'
     introduces:
       letters: []
       grammar: []
@@ -688,8 +688,8 @@ lessons:
   steps:
   - id: s1
     kind: teach
-    teach: Model each new consonant before isolating it in the tooth, brother and winter labels. Use only the excerpt
-      of the word in the tooth model.
+    teach: Play each letter model. Show Д at the start of the short word до from the primer.
+      The learner has heard this word at the start of the farewell.
     introduces:
       letters:
       - Д
@@ -712,8 +712,10 @@ lessons:
     needs: []
   - id: s2
     kind: teach
-    teach: Play the whole-word models and display only words the learner can now decode. Make one worked blend with
-      the first new label. Give the learner a supported read-aloud attempt, then connect it to spelling from audio.
+    teach: Play the whole-word models and display only words the learner can now decode. Use only the excerpt of
+      the word in the tooth model. Let learners find Б at the end of the tooth label and at the start of the
+      brother label, and З at the start of the winter label. Make one worked blend with the first new label.
+      Give the learner a supported read-aloud attempt, then connect it to spelling from audio.
     introduces:
       letters: []
       grammar: []
@@ -750,7 +752,10 @@ lessons:
     placement: inline
     focus: Try each sound immediately after its clip. Trace the matching capital and small shape.
     targets: []
-    learner_reads: []
+    learner_reads:
+    - ref: T-004
+      words:
+      - до
   - id: a0
     type: observe
     placement: inline
@@ -1031,6 +1036,7 @@ lessons:
   - a3
   - a4
   - a5
+  - a7
   activities:
   - id: a1
     type: observe
@@ -1186,19 +1192,12 @@ lessons:
   - id: a5
     type: observe
     placement: workbook
-    focus: Use three guided rows. In the first, recall the coffee and crow models and look at their printed labels.
-      Point to the letter that changes and say the two consonants. The crow is a worked contrast. In the next rows,
-      read the bread and coffee labels aloud, then compare with their models.
+    focus: Read the bread and coffee labels aloud, then compare with their models.
     targets:
     - W-110
     - W-151
-    learner_reads:
-    - ref: T-035
-      words:
-      - кава
-      - ґава
+    learner_reads: []
     practice:
-    - guided: true
     - host:
         kind: video
         ref: V-481
@@ -1207,6 +1206,26 @@ lessons:
         kind: video
         ref: V-472
       guided: true
+  - id: a7
+    type: odd-one-out
+    placement: workbook
+    focus: Show the coffee spelling as a reference and the crow spelling with its first letter blank.
+      Ask which letter repairs the crow spelling. Compare the two complete words and their sounds after
+      the answer. Give both meanings in the prompt so the choice tests the letter contrast.
+    targets: []
+    learner_reads:
+    - ref: T-035
+      words:
+      - кава
+      - ґава
+    item_kinds:
+    - kind: letter
+      options_from: letters
+      target_record: W-107
+      option_records:
+      - Г
+      - Х
+      - Ґ
   videos:
   - evidence: V-459
     use: Provide the recorded sound or word model beside its first exercise.
@@ -1405,9 +1424,10 @@ lessons:
   - id: a3
     type: quiz
     placement: workbook
-    focus: Five printed label choices with different English situations. Use the planned key order, bind the
-      answer to the visible object or role in the scene, and give the key after selection. Include a short
-      reading cue that distinguishes the correct label.
+    focus: Choose the printed word that fits each English situation in the planned key order. In item three,
+      show a speaker pointing to a nearby object and ask which written word means "this" as they point.
+      In the other items, choose the label for the visible object. Give the key and a short reading cue
+      after each answer.
     targets:
     - W-207
     - W-204
@@ -1869,6 +1889,9 @@ lessons:
       - W-327
       - W-298
       - W-296
+      - W-288
+      - W-289
+      - W-290
       - W-204
       - W-257
   steps:
@@ -1899,8 +1922,9 @@ lessons:
   - id: s2
     kind: teach
     teach: Blend and read the tea and backpack labels. Then show the familiar hello, check-in, positive answer,
-      name question and name reply opening in print. The learner reads them aloud as short turns. Explain the roles
-      in English as needed. Keep the phrases whole and leave words with the soft sign for the next module.
+      name question and name reply opening in print. Return to the familiar morning greeting, evening greeting,
+      and farewell in print too. The learner reads them aloud as short turns. Explain the roles in English as
+      needed. Keep the phrases whole and leave the daytime greeting with the soft sign for the next module.
     introduces:
       letters: []
       grammar: []
@@ -1923,6 +1947,9 @@ lessons:
       - W-327
       - W-298
       - W-296
+      - W-288
+      - W-289
+      - W-290
       - W-204
       - W-257
     evidence:
@@ -2132,16 +2159,23 @@ lessons:
     type: observe
     placement: inline
     focus: Read the familiar printed hello, question about how someone is and its reply as a short exchange. Then
-      read both turns of the name exchange and say a name after the reply opening. Give the English meanings for
-      checking.
+      read both turns of the name exchange and say a name after the reply opening. Read the morning greeting,
+      evening greeting and farewell as short lines to use at the matching points of the day or conversation.
+      Give the English meanings for checking. Present these three phrases in print for guided read-aloud.
     targets:
     - W-074
     - W-326
     - W-327
     - W-298
     - W-296
+    - W-288
+    - W-289
+    - W-290
     learner_reads: []
     practice:
+    - guided: true
+    - guided: true
+    - guided: true
     - guided: true
     - guided: true
   videos:

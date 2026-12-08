@@ -88,13 +88,15 @@
           "workbook": {
             "by_type": {
               "observe": 2,
+              "odd-one-out": 1,
               "quiz": 2
             },
-            "total": 4
+            "total": 5
           }
         },
         "distinct_types": [
           "observe",
+          "odd-one-out",
           "quiz"
         ],
         "has_workbook": true,
@@ -211,12 +213,12 @@
       ],
       "inline_activities": 20,
       "largest_workbook_type": "observe",
-      "largest_workbook_type_share": 0.5161290322580645,
+      "largest_workbook_type_share": 0.5,
       "longest_same_type_workbook_run": 3,
       "longest_same_type_workbook_run_type": "observe",
       "non_recap_lessons": 7,
       "non_recap_lessons_with_workbook": 7,
-      "workbook_activities": 31,
+      "workbook_activities": 32,
       "workbook_distinct_types": [
         "observe",
         "odd-one-out",
@@ -238,7 +240,7 @@
     "curriculum/l2-uk-en/lesson-plans/a1/_arc.yaml": "fc20798aa63a73b185afdf00e16e53a4b0c48bdb62763cb1ecbb1bd0f835d9f9",
     "curriculum/l2-uk-en/lesson-plans/a1/_grammar.yaml": "64ed795b8b0e03fdace601c288068bb9e50e0ffdb073700c58a9e4e73160448a",
     "curriculum/l2-uk-en/lesson-plans/a1/_scope/reading-ukrainian.yaml": "3adf96e95bddf7dbed6901a76a2fbda6c9f2ba7fa231d760cbb31ff21c9985db",
-    "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "8ab8da5c63d03cbd7942f3adf5066f56d32ecedf15e90b7444eda7cd150d6e82",
+    "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml": "b0585693cb3e27c9ab2b1343d74b004c75dddf4992843cf38414cdd38c9df2b7",
     "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml": "eb0ece4aa164d807ae1d961c8fbdf09e65aa0b360613e946fbfbccb3cf2e3f89",
     "docs/epics/fresh-build-a1-arc.md": "b274dc0bd791a1053e600381a82e52b4e7bc2d1e5539608531fa73ee80cc3506",
     "registry/lexicon/source-inventory/ohoiko-oho-a1-reference.yaml": "a8b0a37101d49013a0b958817b43dd49e655d86be8a71ab700761f5041cc5f84",
@@ -590,6 +592,12 @@
       "code": "a1_choice_checked",
       "lesson": 4,
       "message": "a3 (quiz) item 4: vocabulary/words can be built from the planned records",
+      "step": "s2"
+    },
+    {
+      "code": "a1_choice_checked",
+      "lesson": 4,
+      "message": "a7 (odd-one-out) item 1: letter/letters can be built from the planned records",
       "step": "s2"
     },
     {
@@ -967,7 +975,7 @@
     {
       "code": "earlier_core_not_recycled",
       "lesson": null,
-      "message": "5 of 13 core records of earlier positions appear in no recycled list of this module: W-203 'кіт' (position 1), W-287 'Добрий день!' (position 1), W-288 'Доброго ранку!' (position 1), W-289 'Добрий вечір!' (position 1), W-290 'До побачення!' (position 1) (#9487 C6)",
+      "message": "2 of 13 core records of earlier positions appear in no recycled list of this module: W-203 'кіт' (position 1), W-287 'Добрий день!' (position 1) (#9487 C6)",
       "step": null
     },
     {
