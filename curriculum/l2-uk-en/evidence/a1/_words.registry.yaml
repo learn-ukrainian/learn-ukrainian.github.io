@@ -2362,3 +2362,10 @@
   id: W-324
   lemma: кит
   pos: noun
+- allocated_at_build: 8b6e0618f0fad5eba5c7412718170a261f45db9a24425e2c936ea55001f5790b
+  entry:
+    entry_id: 141641
+    source: vesum
+  id: W-325
+  lemma: звідки
+  pos: adv

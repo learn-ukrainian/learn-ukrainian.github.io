@@ -2,25 +2,13 @@ scope_schema: 1
 level: a1
 module: special-signs
 letters:
-  count: 8
+  count: 3
   list:
-  - ь
-  - Ї
-  - Я
-  - Ю
   - Є
-  - Ц
-  - Щ
-  - Ф
+  - Ї
+  - Ь
 grammar:
-  count: 7
-  ids:
-  - G-a1-005
-  - G-a1-006
-  - G-a1-007
-  - G-a1-008
-  - G-a1-009
-  - G-a1-010
-  - G-a1-011
+  count: 0
+  ids: []
 vocabulary:
-  core_count: 2
+  core_count: 7

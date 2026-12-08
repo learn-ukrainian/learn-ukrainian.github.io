@@ -1,0 +1,139 @@
+{
+  "selection_schema": 1,
+  "lesson": {
+    "position": 4,
+    "slug": "stress-and-melody",
+    "n": 2
+  },
+  "prior": {
+    "letters": [
+      "А",
+      "М",
+      "О",
+      "Т",
+      "К",
+      "Л",
+      "И",
+      "І",
+      "П",
+      "У",
+      "Р",
+      "В",
+      "Е",
+      "Н",
+      "С",
+      "Д",
+      "Б",
+      "З",
+      "Г",
+      "Ґ",
+      "Х",
+      "Ф",
+      "Ц",
+      "Ж",
+      "Ч",
+      "Ш",
+      "Щ",
+      "Й",
+      "Я",
+      "Ю",
+      "Є",
+      "Ї",
+      "Ь"
+    ],
+    "grammar": []
+  },
+  "files": {
+    "curriculum/l2-uk-en/a1-v1/stress-and-melody/module.md": "0b6d381b2b76693f217aa5951b30d7c52601b05faa182500197248c005cd759a",
+    "curriculum/l2-uk-en/a1-v1/stress-and-melody/activities.yaml": "5d46ba4d6ad1dea74acc99fdfcf00dd510bd6c83d2933f65a047e15a8e66bb28"
+  },
+  "blocks": [
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/stress-and-melody/module.md",
+      "target": {
+        "step": "s1"
+      },
+      "lines": [
+        95,
+        109
+      ],
+      "id": "P4-L2-B1"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/stress-and-melody/module.md",
+      "target": {
+        "step": "s1"
+      },
+      "lines": [
+        121,
+        127
+      ],
+      "id": "P4-L2-B2"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/stress-and-melody/module.md",
+      "target": {
+        "activity": "a4"
+      },
+      "lines": [
+        198,
+        218
+      ],
+      "id": "P4-L2-B3"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/stress-and-melody/activities.yaml",
+      "target": {
+        "activity": "a1"
+      },
+      "item": {
+        "activity": "act-2",
+        "field": "items",
+        "n": 1
+      },
+      "id": "P4-L2-B4"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/stress-and-melody/activities.yaml",
+      "target": {
+        "activity": "a1"
+      },
+      "item": {
+        "activity": "act-2",
+        "field": "items",
+        "n": 2
+      },
+      "id": "P4-L2-B5"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/stress-and-melody/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-2",
+        "field": "items",
+        "n": 3
+      },
+      "id": "P4-L2-B6"
+    },
+    {
+      "path": "curriculum/l2-uk-en/a1-v1/stress-and-melody/activities.yaml",
+      "target": {
+        "activity": "a2"
+      },
+      "item": {
+        "activity": "act-2",
+        "field": "items",
+        "n": 4
+      },
+      "id": "P4-L2-B7"
+    }
+  ],
+  "fixes": {
+    "P4-D1": "Show an identical written coffee frame as a statement and question. There is no exact matched clip in the required lesson. Give the related publisher practice in one optional, unscored row.",
+    "P4-D2": "Contrast the two practised contours using punctuation, model arrows and self-rehearsal. Discuss strong syllable and sentence contour separately. Limit the contours to the model utterances.",
+    "D6": "Give two guided print models, four written line-to-context matches, two guided notebook replies, and one optional audio pointer. Supply models for the learner’s own reading.",
+    "audio-dependence": "A listening answer must require sound. Use neutral stems, keep the same plausible options across comparable items, vary playback order away from the order of the teaching models, and avoid identifiable speaker, source or duration differences. Keep audio on the activity's tab; a learner must be able to play before an answer appears. Use a neutral number for a dictation clip and reveal its printed model only for comparison after writing. Mark model-led copy and speak work as guided. Use a uniform sufficient number range for beat choices. Match the credits and clip lengths of different contour or stress answers in each pool. Use the same words for a statement and question when testing their contour."
+  }
+}

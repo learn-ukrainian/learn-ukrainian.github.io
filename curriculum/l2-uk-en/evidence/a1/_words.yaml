@@ -1,10 +1,10 @@
 built_with:
   kaikki_attribution: Wiktionary via Kaikki.org, CC BY-SA 3.0
   kaikki_content_sha256: f46d122c51fda2c6972674a544583c9137efb3ace435256dbe37abf6f8a3e5d3
-  mcp_commit: d9cab9946a2c9c9cf8444178388aca40fd946a0e
+  mcp_commit: 76bb0d699d7a207ff87aed8257dddb05826ba6b7
   overrides_sha256: 86d9433e3302e088fd1142fdb27e13c772feab28f41ee0d1968d9d37c7ba6fb9
   russian_patterns: 708fa21624c0e2c1478be8da6a43ac4f2f89ecad90e49cca6b3872c4c6091899
-  sources_db: afce0bed9df47f9bac7bbf9c3b4b9e31a890669d26844a7be62c973ee9f08b2a
+  sources_db: b92a448218de13c6a30d1e19b72ecccd6dc8d4bc1f309607c1dc3a4a122102b2
   sources_db_scheme: rows-v2
   trie: c84b7add428b9fc1698b3abdac5a13f53361114d687eaa9b5e6116f1ca4fbbec
   ulif_forms: 7487d5ea22eb68949087667f5a84edd7c9f897ddf78be61a8cef5fe1e0a28493
@@ -36146,3 +36146,35 @@ words:
     russian_shadow: false
     score: 0.0
   ulif: pending
+- cefr:
+    level: A1
+    row_id: 4194
+    row_sha256: 4913a69f5baa263fb059f9907f36bc7ceadd2e1f34dfd104e309c57748b936e2
+    source: puls
+  entry:
+    entry_id: 141641
+    source: vesum
+  forms:
+  - form: звідки
+    learner: true
+    markers: []
+    stress_source: ulif
+    stressed: зві́дки
+    tags: adv:pron:int:rel
+  gloss_en: where from
+  gloss_source: request_meaning
+  id: W-325
+  lemma: звідки
+  meaning: where from
+  note: The origin question uses the place-of-origin sense in the modern VTS. VESUM attests adv:pron:int:rel, PULS lists A1,
+    and the Sources stress oracle attests initial-syllable stress.
+  pos: adv
+  shadow:
+    russian_shadow: false
+    score: 0.0
+  ulif:
+    key:
+    - зві́дки
+    - 1
+    row_sha256: 4e3e47dd4af1fcf5eef377e8532c5fa5f3fa90df836caeb04b515233ad5393e8
+    source: ulif
