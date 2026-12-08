@@ -1,0 +1,7 @@
+writer: codex
+model: gpt-6.2-sol
+effort: high
+prompt_sha256: a45697ec6a608b99bb72323432ba8f7b2a9f28fe51f978b1373641ecf39510ed
+task_id: write-a1-reading-ukrainian-3-1-0a28690077-high
+attempt: 1
+created_at: '2026-12-08T04:30:49.683787+00:00'
