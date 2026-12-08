@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import html
 import re
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
 from typing import Any
 
 from scripts.curriculum.evidence.pack import is_local_audio_url, load_schema
@@ -315,3 +318,142 @@ def ear_taught_coverage(
                     credited_forms.add((rid, tag))
 
     return credited_words, credited_forms
+
+
+LISTENING_TARGET_PRINTED = "listening_target_printed"
+
+# `page_fields` locations: "<tab>, line <n>" for page text and "<tab>, line <n>, <Tag>.<path>" for props.
+_PAGE_LOCATION = re.compile(r"^(?P<tab>.+?), line (?P<line>\d+)(?:, <[^>]+>\.(?P<path>.+))?$")
+# A quiz prints every option of an item, so an option never singles out its key. Feedback shows after an answer.
+_QUIZ_CHOICE = re.compile(r"^questions\[\d+\]\.options\[\d+\]\.text$")
+_QUIZ_FEEDBACK = re.compile(r"^questions\[\d+\]\.(?:explanation|option_why|optionWhy)(?:\[\d+\])?$")
+_PRACTICE_MODEL = re.compile(r"^examples\[\d+\]$")
+_PRINT_TOKEN = re.compile(r"[^\W_]+(?:['’ʼ][^\W_]+)*")
+_STRESS_MARK = re.compile("[̀́]")
+
+
+def _print_tokens(text: str) -> list[str]:
+    return [token.casefold() for token in _PRINT_TOKEN.findall(_STRESS_MARK.sub("", html.unescape(text)))]
+
+
+def _target_tokens(text: str) -> list[str]:
+    # A letter row models one letter in both cases ("О о"); printing either shape gives it away.
+    tokens = _print_tokens(text)
+    return tokens[:1] if len(set(tokens)) == 1 else tokens
+
+
+def _prints(text: str, target: list[str]) -> bool:
+    tokens = _print_tokens(text)
+    return bool(target) and any(tokens[i : i + len(target)] == target for i in range(len(tokens) - len(target) + 1))
+
+
+@dataclass(frozen=True)
+class ListeningTargetLeak:
+    """A scored listening or dictation answer that the learner can read without playing the sound."""
+
+    activity: str
+    item: str
+    target: str
+    location: str
+    text: str
+    layer: str
+
+    def reason(self, lesson: str) -> str:
+        shown = self.text if len(self.text) <= 120 else self.text[:117] + "..."
+        return (
+            f"{LISTENING_TARGET_PRINTED}: {lesson}, activity {self.activity} {self.item}: its answer {self.target!r} "
+            f"is printed at {self.location} ({shown!r}), so a learner can answer it without listening. "
+            "Print a scored listening answer only behind the practice Check or among the quiz options."
+        )
+
+
+def printed_listening_target(
+    mdx: str, lesson: dict[str, Any], activity_jsx: Mapping[str, Sequence[str]]
+) -> ListeningTargetLeak | None:
+    """Return the first scored listening or dictation answer the rendered page prints in view.
+
+    The plan scores two things by ear. A practice row hosted by a clip is a dictation: its model
+    is the answer, hidden until the learner presses Check, and nothing else on the same tab may
+    print it. A listening quiz item prints its key among its options, so only its own question
+    and player label are checked. ``activity_jsx`` maps each activity id to its component JSX as
+    it stands in ``mdx``.
+    """
+    # Imported here: the page reader pulls in the MDX generator, which imports this module's users.
+    from scripts.build.fresh.learner_record_ids import component_props_from_jsx, page_fields
+
+    fields: list[tuple[str, int, str | None, str, str]] = []
+    for location, text in page_fields(mdx, lesson_content_only=True):
+        if match := _PAGE_LOCATION.match(location):
+            fields.append((match["tab"], int(match["line"]), match["path"], location, text))
+    tab_at = {line: tab for tab, line, _path, _location, _text in fields}
+
+    placed: dict[str, tuple[int, str, dict[str, Any]]] = {}
+    for activity_id, blocks in activity_jsx.items():
+        for jsx in blocks:
+            start = mdx.find(jsx)
+            opening = re.search(r"^<([A-Za-z][\w.]*)", jsx, re.MULTILINE)
+            if start >= 0 and opening is not None:
+                line = mdx.count("\n", 0, start + opening.start()) + 1
+                placed.setdefault(activity_id, (line, opening[1], component_props_from_jsx(jsx)))
+    practice_lines = {line for line, _tag, props in placed.values() if "practice" in props}
+
+    for activity in lesson.get("activities") or []:
+        if not isinstance(activity, dict):
+            continue
+        activity_id = str(activity.get("id"))
+        rows = [
+            index
+            for index, row in enumerate(activity.get("practice") or [])
+            if isinstance(row, dict) and (row.get("host") or {}).get("kind") == "video"
+        ]
+        items = [
+            index
+            for index, kind in enumerate(activity.get("item_kinds") or [])
+            if isinstance(kind, dict) and kind.get("kind") == "listening"
+        ]
+        if not rows and not items:
+            continue
+        if activity_id not in placed or placed[activity_id][0] not in tab_at:
+            raise ValueError(f"{LISTENING_TARGET_PRINTED}: scored activity {activity_id} is not located on the page")
+        line, tag, props = placed[activity_id]
+        tab = tab_at[line]
+
+        examples = props.get("examples") or []
+        for row in rows:
+            if row >= len(examples):
+                raise ValueError(f"{LISTENING_TARGET_PRINTED}: activity {activity_id} row {row + 1} has no model")
+            target = str(examples[row])
+            needle = _target_tokens(target)
+            for field_tab, field_line, path, location, text in fields:
+                if field_tab != tab or not _prints(text, needle):
+                    continue
+                if path and (_QUIZ_CHOICE.match(path) or _QUIZ_FEEDBACK.match(path)):
+                    continue
+                if path and _PRACTICE_MODEL.match(path) and field_line in practice_lines:
+                    continue
+                # The activity's own model printed in view means the renderer dropped its Check.
+                layer = "engine" if field_line == line and path and _PRACTICE_MODEL.match(path) else "writer"
+                return ListeningTargetLeak(activity_id, f"dictation row {row + 1}", target, location, text, layer)
+
+        questions = props.get("questions") or []
+        for item in items:
+            if item >= len(questions) or not isinstance(questions[item], dict):
+                raise ValueError(f"{LISTENING_TARGET_PRINTED}: activity {activity_id} item {item + 1} is not rendered")
+            question = questions[item]
+            media = question.get("option_media") or []
+            for index, option in enumerate(question.get("options") or []):
+                if not (isinstance(option, dict) and option.get("correct")):
+                    continue
+                if index < len(media) and isinstance(media[index], dict) and media[index].get("kind") == "audio":
+                    continue  # The key is a clip; its option label names no answer.
+                target = str(option.get("text") or "")
+                for path, shown in (
+                    (f"questions[{item}].question", question.get("question")),
+                    (f"questions[{item}].host.label", (question.get("host") or {}).get("label")),
+                ):
+                    if isinstance(shown, str) and _prints(shown, _target_tokens(target)):
+                        location = f"{tab}, line {line}, <{tag}>.{path}"
+                        return ListeningTargetLeak(
+                            activity_id, f"listening item {item + 1}", target, location, shown, "writer"
+                        )
+    return None
