@@ -495,7 +495,7 @@ def build_pack(
                     "checked": checked,
                 }
             )
-            for field in ("models", "audio_source"):
+            for field in ("title", "models", "audio_source"):
                 if field in v:
                     videos_out[-1][field] = v[field]
             if report:
