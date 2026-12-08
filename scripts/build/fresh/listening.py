@@ -321,6 +321,7 @@ def ear_taught_coverage(
 
 
 LISTENING_TARGET_PRINTED = "listening_target_printed"
+BLIND_PRACTICE_CREDIT_VISIBLE = "blind_practice_credit_visible"
 
 # `page_fields` locations: "<tab>, line <n>" for page text and "<tab>, line <n>, <Tag>.<path>" for props.
 _PAGE_LOCATION = re.compile(r"^(?P<tab>.+?), line (?P<line>\d+)(?:, <(?P<tag>[^>]+)>\.(?P<path>.+))?$")
@@ -381,9 +382,16 @@ class ListeningTargetLeak:
     location: str
     text: str
     layer: str
+    code: str = LISTENING_TARGET_PRINTED
 
     def reason(self, lesson: str) -> str:
         shown = self.text if len(self.text) <= 120 else self.text[:117] + "..."
+        if self.code == BLIND_PRACTICE_CREDIT_VISIBLE:
+            return (
+                f"{self.code}: {lesson}, activity {self.activity} {self.item}: "
+                f"the clip credit at {self.location} ({shown!r}) is visible before Check. "
+                "Only plan-marked guided rows may show a credit before Check."
+            )
         return (
             f"{LISTENING_TARGET_PRINTED}: {lesson}, activity {self.activity} {self.item}: its answer {self.target!r} "
             f"is printed at {self.location} ({shown!r}), so a learner can answer it without listening. "
@@ -398,8 +406,9 @@ def printed_listening_target(
 
     A clip-backed practice row is a dictation by default. Its model is the answer, hidden until
     Check, and nothing else on the same tab may print it. The plan may explicitly mark a row as
-    guided practice, so it has no answer to protect. A listening quiz item prints its key among
-    its options, so only its own question and player label are checked. ``activity_jsx`` maps
+    guided practice, so it has no answer to protect. Only guided rows may show their credit before
+    Check. A listening quiz item prints its key among its options, so only its own question and
+    player label are checked. ``activity_jsx`` maps
     each activity id to its component JSX as it stands in ``mdx``.
     """
     # Imported here: the page reader pulls in the MDX generator, which imports this module's users.
@@ -420,6 +429,13 @@ def printed_listening_target(
                 line = mdx.count("\n", 0, start + opening.start()) + 1
                 placed.setdefault(activity_id, (line, opening[1], component_props_from_jsx(jsx)))
     practice_lines = {line for line, _tag, props in placed.values() if "practice" in props}
+    hidden_credits = {
+        (line, f"practice[{index}].audio.credit.text")
+        for line, tag, props in placed.values()
+        if tag == "Observe"
+        for index, row in enumerate(props.get("practice") or [])
+        if isinstance(row, dict) and row.get("guided") is not True
+    }
 
     for activity in lesson.get("activities") or []:
         if not isinstance(activity, dict):
@@ -443,16 +459,32 @@ def printed_listening_target(
         tab = tab_at[line]
 
         examples = props.get("examples") or []
+        practice = props.get("practice") or []
         for row in rows:
             if row >= len(examples):
                 raise ValueError(f"{LISTENING_TARGET_PRINTED}: activity {activity_id} row {row + 1} has no model")
             target = str(examples[row])
+            if tag == "Observe" and row < len(practice):
+                emitted = practice[row]
+                credit = (emitted.get("audio") or {}).get("credit")
+                if emitted.get("guided") is True and credit:
+                    return ListeningTargetLeak(
+                        activity_id,
+                        f"dictation row {row + 1}",
+                        target,
+                        f"{tab}, line {line}, <{tag}>.practice[{row}].audio.credit.text",
+                        credit["text"],
+                        "engine",
+                        BLIND_PRACTICE_CREDIT_VISIBLE,
+                    )
             needle = _target_tokens(target)
             for field_tab, field_line, field_tag, path, location, text in fields:
                 if field_tab != tab or not _prints(text, needle):
                     continue
                 if path and (
-                    _QUIZ_CHOICE.match(path) or (field_tag in _FEEDBACK_AFTER_ANSWER and _ANSWER_FEEDBACK.search(path))
+                    (field_line, path) in hidden_credits
+                    or _QUIZ_CHOICE.match(path)
+                    or (field_tag in _FEEDBACK_AFTER_ANSWER and _ANSWER_FEEDBACK.search(path))
                 ):
                     continue
                 if path and _PRACTICE_MODEL.match(path) and field_line in practice_lines:
