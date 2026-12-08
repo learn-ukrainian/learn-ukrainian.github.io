@@ -745,6 +745,56 @@ def test_no_finding_is_dropped_between_the_validator_and_the_database(world: Wor
     assert by_id["F-07"]["layer"] == "regenerate_lesson"
 
 
+def test_visible_page_text_outside_units_is_citable(world: World) -> None:
+    """Defect class: a sound Contract 2 return is rejected because learner-visible page text has no citation unit.
+
+    The pinned page prints a gloss after a word in Lesson narration, flashcard faces, a vocabulary card's forms
+    line and example, a Resources row and a title above the tabs; no expanded unit holds any of them verbatim. A
+    prop the component never displays, or a forms line it hides because it only repeats the headword, stays
+    uncitable.
+    """
+    words = [
+        {
+            "word": "word-a",
+            "translation": "hidden-gloss",
+            "pos": "noun",
+            "forms": ["word-a", "form-a2"],
+            "examples": ["Example sentence."],
+        },
+        {"word": "word-c", "forms": ["word-c", "word-c"]},
+    ]
+    cards = [{"front": "word-a", "back": "card-back"}, {"front": "word-b", "back": "other-back"}]
+    (world.page_dir / "2.mdx").write_text(
+        '---\ntitle: "Page title text"\n---\n\n'
+        '<TabItem label="Урок — Lesson">\n\nSay word-a (gloss-a) twice.\n\n</TabItem>\n'
+        '<TabItem label="Словник — Vocabulary">\n\n'
+        f'<VocabCard client:only="react" words={{JSON.parse(`{json.dumps(words)}`)}} />\n\n'
+        f'<FlashcardDeck client:only="react" cards={{JSON.parse(`{json.dumps(cards)}`)}} />\n\n'
+        "</TabItem>\n"
+        '<TabItem label="Ресурси — Resources">\n\n- 📚 **Author, «Book», grade 5, p. 9**\n\n</TabItem>\n',
+        encoding="utf-8",
+    )
+    world.write_manifests((2,))
+    visible = [
+        ("urok", "word-a (gloss-a)"),
+        ("slovnyk", "card-back"),
+        ("slovnyk", "word-a, form-a2"),
+        ("slovnyk", "Example sentence."),
+        ("resursy", "Author, «Book», grade 5, p. 9"),
+        ("page", "Page title text"),
+    ]
+    findings = [
+        finding(f"F-0{index}", locations=[{"tab": tab, "quote": quote}])
+        for index, (tab, quote) in enumerate(visible, 1)
+    ]
+    outcome = world.record(world.make_return(2, findings))
+    assert outcome.accepted, outcome.rejection_codes
+
+    for quote in ("hidden-gloss", "word-c, word-c"):
+        hidden = world.make_return(2, [finding("F-01", locations=[{"tab": "slovnyk", "quote": quote}])])
+        assert world.record(hidden).rejection_codes == [codes.LOCATION_NOT_IN_LESSON], quote
+
+
 def test_a_database_row_missing_after_the_inserts_rolls_the_attempt_back(
     world: World, monkeypatch: pytest.MonkeyPatch
 ) -> None:

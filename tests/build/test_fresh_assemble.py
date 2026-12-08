@@ -525,7 +525,7 @@ def test_every_visible_activity_text_has_a_citable_unit(tmp_path, monkeypatch) -
         validation = _Check()
         _check_locations(
             validation, {"locations": [{"tab": tab, "activity": activity, "quote": quote, **fields}]},
-            units, kind="lesson", credits={},
+            units, kind="lesson", rendered={},
         )
         return [rejection.code for rejection in validation.rejections]
 
