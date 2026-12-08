@@ -44,6 +44,8 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 SCHEMA_PATH = REPO_ROOT / "schemas" / "review-v1.schema.json"
 TAXONOMY_PATH = REPO_ROOT / "schemas" / "review-taxonomy-v1.yaml"
 EXERCISE_TAB = "vpravy"
+#: What the return templates print in ``reviewer.prompt_sha256``; the recorder attests the real hash.
+PROMPT_SHA_PLACEHOLDER = "<prompt_sha256>"
 EVIDENCE_KEYS = ("evidence", "unsupported_by_source", "source_conflict")
 PREVIOUS_STATUSES = frozenset({"resolved", "persisting"})
 BLOCKING_STATUSES = frozenset({"active", "persisting"})
@@ -235,6 +237,16 @@ _ACTIVITY_AUDIO_CREDIT = re.compile(
     r"(?P<label>[^\n]+), line \d+, (?:<Observe>\.practice\[\d+\]\.audio"
     r"|<Quiz>\.questions\[\d+\]\.(?:host|option_media\[\d+\]))\.credit\.text"
 )
+# Lesson, Vocabulary and Resources print text the expanded units do not hold verbatim: a gloss
+# reference prints as "word (gloss)", and a Resources row joins its title, its credit and the
+# section labels. Every Markdown line of those tabs is visible. Among their component props only
+# the flashcard faces add visible text; VocabCard never shows its `translation` or `pos` prop.
+_TAB_MARKDOWN_LINE = re.compile(r"(?P<label>[^\n,]+), line \d+")
+_VOCABULARY_FIELD = re.compile(r"(?P<label>[^\n,]+), line \d+, <FlashcardDeck>\.cards\[\d+\]\.(?:front|back)")
+# The lesson title, sidebar label, description and job print above the tabs and in navigation.
+# A location quotes them with this key instead of a tab.
+PAGE_HEADER = "page"
+_PAGE_HEADER_FIELD = re.compile(r"page header\.(?:title|description|sidebar\.label|job)")
 
 
 def _tab_by_label() -> dict[str, str]:
@@ -295,8 +307,12 @@ def read_lesson_pin(root: Path, pin: dict[str, Any]) -> bytes:
     return data
 
 
-def _rendered_audio_credits(root: Path, manifest: dict[str, Any]) -> dict[str, list[str]]:
-    """Return exact, visible credits by tab. A missing or changed page supplies no quote evidence."""
+def _rendered_tab_text(root: Path, manifest: dict[str, Any]) -> dict[str, list[str]]:
+    """Visible page text by tab that a location naming only that tab may quote.
+
+    That is the audio credits, plus the Lesson, Vocabulary, Resources and page header text
+    described above. A missing or changed page supplies no quote evidence.
+    """
     inputs = manifest.get("inputs")
     pin = inputs.get("lesson") if isinstance(inputs, dict) else None
     if not isinstance(pin, dict) or not str(pin.get("path", "")).endswith(".mdx"):
@@ -309,19 +325,27 @@ def _rendered_audio_credits(root: Path, manifest: dict[str, Any]) -> dict[str, l
     from scripts.build.fresh.learner_record_ids import page_fields
 
     tabs = tab_bodies(page)
-    credits: dict[str, list[str]] = {}
+    rendered: dict[str, list[str]] = {}
     for tab in ("urok", "slovnyk", "resursy"):
         bodies = tabs.get(tab, [])
         if len(bodies) != 1:
             continue
         pattern = _RESOURCE_CREDIT if tab == "resursy" else _PLAYER_CREDIT
-        credits[tab] = [fold_quote(unescape(match["credit"])) for match in pattern.finditer(bodies[0])]
+        rendered[tab] = [fold_quote(unescape(match["credit"])) for match in pattern.finditer(bodies[0])]
     for location, text in page_fields(page, lesson_content_only=True):
+        if _PAGE_HEADER_FIELD.fullmatch(location):
+            rendered.setdefault(PAGE_HEADER, []).append(fold_quote(text))
+            continue
         if match := _ACTIVITY_AUDIO_CREDIT.fullmatch(location):
-            activity_tab = _TAB_BY_LABEL.get(match["label"])
-            if activity_tab is not None and activity_tab in {"urok", "vpravy"} and len(tabs.get(activity_tab, [])) == 1:
-                credits.setdefault(activity_tab, []).append(fold_quote(text))
-    return credits
+            tabs_allowed = {"urok", "vpravy"}
+        elif match := _VOCABULARY_FIELD.fullmatch(location) or _TAB_MARKDOWN_LINE.fullmatch(location):
+            tabs_allowed = {"urok", "slovnyk", "resursy"}
+        else:
+            continue
+        field_tab = _TAB_BY_LABEL.get(match["label"])
+        if field_tab in tabs_allowed and len(tabs.get(field_tab, [])) == 1:
+            rendered.setdefault(field_tab, []).append(fold_quote(text))
+    return rendered
 
 
 def _units(document: Any) -> list[dict[str, Any]]:
@@ -577,7 +601,7 @@ def _check_locations(
     units: list[dict[str, Any]],
     *,
     kind: str,
-    credits: dict[str, list[str]],
+    rendered: dict[str, list[str]],
     plan: dict[str, Any] | None = None,
     plan_mode: bool = False,
 ) -> None:
@@ -624,7 +648,7 @@ def _check_locations(
             isinstance(tab, str)
             and "activity" not in location
             and "item" not in location
-            and any(folded in credit for credit in credits.get(tab, []))
+            and any(folded in text for text in rendered.get(tab, []))
         ):
             continue
         if ("item" in location or tab == EXERCISE_TAB) and "activity" not in location:
@@ -923,11 +947,12 @@ def validate_review(
     *,
     manifest_path: Path,
     lesson_path: Path | None = None,
-    ledger_path: Path,
+    ledger_path: Path | None,
     previous_ledger_path: Path | None = None,
     document_path: Path | None = None,
     repo_root: Path | None = None,
     review_access: str = "isolated",
+    draft: bool = False,
 ) -> ValidationResult:
     """Validate one review file against its manifest, document, and receipt ledger.
 
@@ -935,12 +960,17 @@ def validate_review(
     ``document_path`` are aliases). For a plan review whose manifest is a plan
     manifest it is the plan the manifest pins: ``document_path`` if given, else
     the plan at the manifest's ``inputs.plan.path`` under ``repo_root``.
+
+    ``draft`` is the seat's own check before it answers: the return template's
+    ``reviewer.prompt_sha256`` placeholder is accepted (the recorder attests it), and
+    without a ledger no receipt is resolved. The recorder always validates in full.
     """
+    if ledger_path is None and not draft:
+        raise ValueError("a ledger is required unless the check is a draft check")
     check = _Check(review_access)
     review_path = Path(review_path)
     manifest_path = Path(manifest_path)
     document = document_path if document_path is not None else lesson_path
-    ledger_path = Path(ledger_path)
     root = Path(repo_root) if repo_root is not None else REPO_ROOT
 
     manifest_hash = ""
@@ -959,7 +989,7 @@ def validate_review(
 
     plan_mode = _peek_kind(review_path) == "plan" and isinstance(manifest, dict) and manifest.get("kind") == "plan"
     units: list[dict[str, Any]] = []
-    credits: dict[str, list[str]] = {}
+    rendered: dict[str, list[str]] = {}
     plan: dict[str, Any] | None = None
     if plan_mode:
         plan = _load_plan_document(check, manifest, manifest_hash, document, root)
@@ -969,7 +999,7 @@ def validate_review(
                 raise ValueError("no expanded lesson was given")
             units = _units(_load_yaml(Path(document)))
             if isinstance(manifest, dict) and manifest.get("kind") == "lesson":
-                credits = _rendered_audio_credits(root, manifest)
+                rendered = _rendered_tab_text(root, manifest)
         except (OSError, yaml.YAMLError, ValueError) as exc:
             check.add(codes.LESSON_UNREADABLE, f"{document}: {exc}")
 
@@ -985,7 +1015,11 @@ def validate_review(
         check.add(codes.REVIEW_UNREADABLE, f"{review_path} is not a YAML mapping")
         return ValidationResult(False, None, check.rejections)
 
-    for error in review_schema_errors(review):
+    schema_view = review
+    reviewer = review.get("reviewer")
+    if draft and isinstance(reviewer, dict) and reviewer.get("prompt_sha256") == PROMPT_SHA_PLACEHOLDER:
+        schema_view = {**review, "reviewer": {**reviewer, "prompt_sha256": "0" * 64}}
+    for error in review_schema_errors(schema_view):
         check.add(codes.SCHEMA_INVALID, error)
 
     if isinstance(manifest, dict) and "kind" in manifest and manifest["kind"] != review.get("kind"):
@@ -1000,19 +1034,20 @@ def validate_review(
         check.add(codes.MANIFEST_HASH_MISMATCH, f"echoed {echoed} != manifest file {manifest_hash}")
 
     current: dict[str, dict[str, Any]] = {}
-    try:
-        current = index_ledger(ledger_path)
-    except LedgerHashStaleLastLine as exc:
-        check.add(codes.LEDGER_HASH_STALE_LAST_LINE, f"{ledger_path}: {exc}")
-    except (LedgerError, json.JSONDecodeError, OSError) as exc:
-        check.add(codes.LEDGER_UNREADABLE, f"{ledger_path}: {exc}")
+    if ledger_path is not None:
+        try:
+            current = index_ledger(Path(ledger_path))
+        except LedgerHashStaleLastLine as exc:
+            check.add(codes.LEDGER_HASH_STALE_LAST_LINE, f"{ledger_path}: {exc}")
+        except (LedgerError, json.JSONDecodeError, OSError) as exc:
+            check.add(codes.LEDGER_UNREADABLE, f"{ledger_path}: {exc}")
 
     previous_attempt_id = attempt.get("previous_attempt_id")
     if not isinstance(previous_attempt_id, str):
         previous_attempt_id = None
     previous_path = previous_ledger_path
-    if previous_path is None and previous_attempt_id:
-        previous_path = ledger_path.parent / f"{previous_attempt_id}.jsonl"
+    if previous_path is None and previous_attempt_id and ledger_path is not None:
+        previous_path = Path(ledger_path).parent / f"{previous_attempt_id}.jsonl"
     previous: dict[str, dict[str, Any]] | None = None
     if previous_attempt_id and previous_path is not None and Path(previous_path).exists():
         try:
@@ -1037,7 +1072,7 @@ def validate_review(
     for finding in findings:
         if not isinstance(finding, dict):
             continue
-        _check_locations(check, finding, units, kind=kind, credits=credits, plan=plan, plan_mode=plan_mode)
+        _check_locations(check, finding, units, kind=kind, rendered=rendered, plan=plan, plan_mode=plan_mode)
         _check_finding_evidence(
             check,
             finding,
@@ -1049,6 +1084,9 @@ def validate_review(
             previous_attempt_id=previous_attempt_id,
         )
 
+    if draft and ledger_path is None:
+        # Only the recorder holds this attempt's ledger; the draft check leaves receipts to it.
+        check.rejections = [item for item in check.rejections if item.code != codes.RECEIPT_NOT_IN_LEDGER]
     if not check.ok:
         return ValidationResult(False, None, check.rejections)
     verdict, blockers, majors = _verdict(findings)
@@ -1077,7 +1115,9 @@ def build_parser() -> argparse.ArgumentParser:
             "The document is the expanded lesson for a lesson review, and the plan the\n"
             "manifest pins for a plan review. Use after a review seat returns review.yaml.\n"
             "Do NOT use to judge whether the evidence supports the claim or whether the\n"
-            "severity is right, and do NOT use for v1 content-review output.\n\n"
+            "severity is right, and do NOT use for v1 content-review output.\n"
+            "A review seat checks its own return with --draft before answering; the recorder\n"
+            "always validates in full.\n\n"
             "Plan mode (review kind plan, manifest kind plan): the plan must hash to the\n"
             "manifest's inputs.plan.sha256; every manifest input must still be current (after\n"
             "plan-promote only the plan transition its receipt proves may differ); a location\n"
@@ -1098,6 +1138,8 @@ def build_parser() -> argparse.ArgumentParser:
             "  .venv/bin/python -m scripts.review.validate review.yaml \\\n"
             "    --manifest manifest.yaml --lesson lesson.expanded.yaml \\\n"
             "    --ledger attempt.jsonl --previous-ledger previous.jsonl --json\n"
+            "  .venv/bin/python -m scripts.review.validate review.yaml --draft \\\n"
+            "    --manifest manifest.yaml --lesson lesson.expanded.yaml   # a seat's own check\n"
             "\n"
             "Outputs: stdout only. --json prints verdict, ok, rejections, and the\n"
             "active BLOCKER and MAJOR counts. No files are written.\n"
@@ -1134,8 +1176,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--ledger",
         type=Path,
-        required=True,
-        help="this attempt's receipt ledger JSONL (batch_state/review-receipts/<review_id>/<attempt_id>.jsonl)",
+        default=None,
+        help="this attempt's receipt ledger JSONL (batch_state/review-receipts/<review_id>/<attempt_id>.jsonl); "
+        "required unless --draft",
     )
     parser.add_argument(
         "--previous-ledger",
@@ -1154,6 +1197,12 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="print the verdict and rejections as one JSON object (default: human text)",
     )
+    parser.add_argument(
+        "--draft",
+        action="store_true",
+        help="a review seat's check of its own return before it answers (default: off): accepts the template's "
+        'prompt_sha256: "<prompt_sha256>" placeholder, and without --ledger leaves receipts unresolved',
+    )
     return parser
 
 
@@ -1162,6 +1211,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.document is None and _peek_kind(args.review) != "plan":
         parser.error("--document (alias --lesson) is required unless the review is a plan review")
+    if args.ledger is None and not args.draft:
+        parser.error("--ledger is required unless --draft is given")
     result = validate_review(
         args.review,
         manifest_path=args.manifest,
@@ -1170,6 +1221,7 @@ def main(argv: list[str] | None = None) -> int:
         previous_ledger_path=args.previous_ledger,
         repo_root=args.repo_root,
         review_access=args.review_access,
+        draft=args.draft,
     )
     _emit(result, as_json=args.json)
     return 0 if result.ok else 1

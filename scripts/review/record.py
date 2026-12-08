@@ -108,7 +108,12 @@ from scripts.build.fresh.manifest import (
 from scripts.build.fresh.path_guard import canary_state_dir, checked_existing_path
 from scripts.review import fixloop
 from scripts.review.receipts import ledger as receipt_ledger
-from scripts.review.validate.validate import ReviewReturnError, extract_review_yaml, validate_review
+from scripts.review.validate.validate import (
+    PROMPT_SHA_PLACEHOLDER,
+    ReviewReturnError,
+    extract_review_yaml,
+    validate_review,
+)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 TREE = "curriculum/l2-uk-en"
@@ -193,12 +198,12 @@ def resolve_reviewer_identity(task_id: str, tasks_dir: Path) -> dict[str, str]:
     return identity_from_record(task, task_id, record_path=path)
 
 
-#: The return templates print ``prompt_sha256: "<prompt_sha256>"`` for the seat, but a prompt cannot contain its own
-#: hash (#9022). The value the field records is the sha256 of the **rendered review prompt** — the file the prompt
-#: check verifies byte for byte and the dispatch was given (the record's ``prompt_sha256``, taken before the runtime
-#: appends its own blocks). The recorder attests it only when that dispatch hash equals a fresh render of this
-#: attempt's manifest with this attempt's ids, so a wrong or stale task record can never supply it.
-PROMPT_SHA_PLACEHOLDER = "<prompt_sha256>"
+# PROMPT_SHA_PLACEHOLDER (imported from the validator, whose draft check accepts it):
+# the return templates print ``prompt_sha256: "<prompt_sha256>"`` for the seat, but a prompt cannot contain its own
+# hash (#9022). The value the field records is the sha256 of the **rendered review prompt** — the file the prompt
+# check verifies byte for byte and the dispatch was given (the record's ``prompt_sha256``, taken before the runtime
+# appends its own blocks). The recorder attests it only when that dispatch hash equals a fresh render of this
+# attempt's manifest with this attempt's ids, so a wrong or stale task record can never supply it.
 _REVIEWER_LINE = re.compile(r"(?:\A\ufeff|(?<![^\r\n]))reviewer:(?:\r\n?|\n)")
 _PLACEHOLDER_LINE = re.compile(
     r"""(?<![^\r\n])[ \t]+prompt_sha256:[ \t]*(?P<value>(?P<q>["']?)<prompt_sha256>(?P=q))[ \t]*(?=[\r\n]|\Z)"""
