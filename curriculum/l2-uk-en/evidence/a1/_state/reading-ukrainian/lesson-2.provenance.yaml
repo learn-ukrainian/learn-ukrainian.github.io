@@ -2939,7 +2939,7 @@ spans:
   text: Zakhariichuk, «Ukrainska mova. Bukvar», grade 1, part 1, 2025, p. 90
 - activity: null
   block: res_V-453
-  end: 8
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -2952,10 +2952,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter e
+  text: Е е
 - activity: null
   block: res_V-454
-  end: 8
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -2968,10 +2968,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter n
+  text: Н н
 - activity: null
   block: res_V-455
-  end: 8
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -2984,10 +2984,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter s
+  text: С с
 - activity: null
   block: res_V-474
-  end: 11
+  end: 15
   is_key: null
   item: null
   option_origin: null
@@ -3000,10 +3000,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Word spring
+  text: весна́ (spring)
 - activity: null
   block: res_V-473
-  end: 8
+  end: 9
   is_key: null
   item: null
   option_origin: null
@@ -3016,10 +3016,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Word son
+  text: син (son)
 - activity: null
   block: res_V-475
-  end: 11
+  end: 16
   is_key: null
   item: null
   option_origin: null
@@ -3032,10 +3032,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Word sister
+  text: сестра́ (sister)
 - activity: null
   block: res_V-471
-  end: 9
+  end: 12
   is_key: null
   item: null
   option_origin: null
@@ -3048,10 +3048,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Word hand
+  text: рука́ (hand)
 - activity: null
   block: res_V-472
-  end: 11
+  end: 14
   is_key: null
   item: null
   option_origin: null
@@ -3064,4 +3064,4 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Word coffee
+  text: ка́ва (coffee)

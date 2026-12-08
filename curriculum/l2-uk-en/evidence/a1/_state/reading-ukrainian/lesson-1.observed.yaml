@@ -6,10 +6,10 @@ observed_schema: 1
 records:
 - forms:
   - count_by_tab:
-      resursy: 0
+      resursy: 1
       slovnyk: 0
-      urok: 1
-      vpravy: 0
+      urok: 0
+      vpravy: 1
     tags: noun:anim:f:v_naz
   id: W-081
   role: recycled
@@ -21,7 +21,7 @@ records:
       vpravy: 0
     tags: base
   - count_by_tab:
-      resursy: 0
+      resursy: 1
       slovnyk: 1
       urok: 0
       vpravy: 3
@@ -30,10 +30,10 @@ records:
   role: drilled
 - forms:
   - count_by_tab:
-      resursy: 0
+      resursy: 1
       slovnyk: 0
-      urok: 1
-      vpravy: 0
+      urok: 0
+      vpravy: 1
     tags: noun:anim:m:v_naz
   id: W-101
   role: recycled
@@ -45,7 +45,7 @@ records:
       vpravy: 0
     tags: base
   - count_by_tab:
-      resursy: 0
+      resursy: 1
       slovnyk: 1
       urok: 0
       vpravy: 3
@@ -54,19 +54,19 @@ records:
   role: drilled
 - forms:
   - count_by_tab:
-      resursy: 0
+      resursy: 1
       slovnyk: 0
       urok: 1
       vpravy: 0
     tags: noun:inanim:n:v_kly
   - count_by_tab:
-      resursy: 0
+      resursy: 1
       slovnyk: 0
       urok: 1
       vpravy: 0
     tags: noun:inanim:n:v_naz
   - count_by_tab:
-      resursy: 0
+      resursy: 1
       slovnyk: 0
       urok: 1
       vpravy: 0

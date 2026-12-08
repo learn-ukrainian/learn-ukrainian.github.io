@@ -3319,7 +3319,7 @@ spans:
   text: Zakhariichuk, «Ukrainska mova. Bukvar», grade 1, part 2, 2025, p. 8
 - activity: null
   block: res_V-459
-  end: 8
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -3332,10 +3332,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter h
+  text: Г г
 - activity: null
   block: res_V-460
-  end: 8
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -3348,10 +3348,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter g
+  text: Ґ ґ
 - activity: null
   block: res_V-461
-  end: 9
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -3364,10 +3364,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter kh
+  text: Х х
 - activity: null
   block: res_V-479
-  end: 12
+  end: 17
   is_key: null
   item: null
   option_origin: null
@@ -3380,10 +3380,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Word pumpkin
+  text: гарбу́з (pumpkin)
 - activity: null
   block: res_V-481
-  end: 10
+  end: 12
   is_key: null
   item: null
   option_origin: null
@@ -3396,10 +3396,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Word bread
+  text: хліб (bread)
 - activity: null
   block: res_V-478
-  end: 11
+  end: 14
   is_key: null
   item: null
   option_origin: null
@@ -3412,10 +3412,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Word winter
+  text: зима́ (winter)
 - activity: null
   block: res_V-472
-  end: 11
+  end: 14
   is_key: null
   item: null
   option_origin: null
@@ -3428,10 +3428,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Word coffee
+  text: ка́ва (coffee)
 - activity: null
   block: res_V-493
-  end: 4
+  end: 14
   is_key: null
   item: null
   option_origin: null
@@ -3444,10 +3444,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Milk
+  text: молоко́ (milk)
 - activity: null
   block: res_V-480
-  end: 9
+  end: 4
   is_key: null
   item: null
   option_origin: null
@@ -3460,4 +3460,4 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Word crow
+  text: Crow

@@ -3419,7 +3419,7 @@ spans:
   text: Zakhariichuk, «Ukrainska mova. Bukvar», grade 1, part 1, 2025, p. 106
 - activity: null
   block: res_V-456
-  end: 8
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -3432,10 +3432,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter d
+  text: Д д
 - activity: null
   block: res_V-457
-  end: 8
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -3448,10 +3448,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter b
+  text: Б б
 - activity: null
   block: res_V-458
-  end: 8
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -3464,10 +3464,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter z
+  text: З з
 - activity: null
   block: res_V-478
-  end: 11
+  end: 14
   is_key: null
   item: null
   option_origin: null
@@ -3480,10 +3480,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Word winter
+  text: зима́ (winter)
 - activity: null
   block: res_V-477
-  end: 12
+  end: 14
   is_key: null
   item: null
   option_origin: null
@@ -3496,10 +3496,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Word brother
+  text: брат (brother)
 - activity: null
   block: res_V-476
-  end: 18
+  end: 11
   is_key: null
   item: null
   option_origin: null
@@ -3512,10 +3512,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Word tooth excerpt
+  text: зуб (tooth)
 - activity: null
   block: res_V-475
-  end: 11
+  end: 16
   is_key: null
   item: null
   option_origin: null
@@ -3528,10 +3528,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Word sister
+  text: сестра́ (sister)
 - activity: null
   block: res_V-473
-  end: 8
+  end: 9
   is_key: null
   item: null
   option_origin: null
@@ -3544,4 +3544,4 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Word son
+  text: син (son)

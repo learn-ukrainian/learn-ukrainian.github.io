@@ -1333,60 +1333,60 @@ units:
   role: record_print
   step: null
   tab: resursy
-  text: Letter h
+  text: Г г
 - activity: null
   block: res_V-460
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter g
+  text: Ґ ґ
 - activity: null
   block: res_V-461
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter kh
+  text: Х х
 - activity: null
   block: res_V-479
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Word pumpkin
+  text: гарбуз (pumpkin)
 - activity: null
   block: res_V-481
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Word bread
+  text: хліб (bread)
 - activity: null
   block: res_V-478
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Word winter
+  text: зима (winter)
 - activity: null
   block: res_V-472
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Word coffee
+  text: кава (coffee)
 - activity: null
   block: res_V-493
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Milk
+  text: молоко (milk)
 - activity: null
   block: res_V-480
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Word crow
+  text: Crow

@@ -1,6 +1,6 @@
 inputs:
   allowlist_sha256: 2ed9deb915ebebe776b007a81dd111f40302774d1a4f1b251439682aefdee341
-  expanded_sha256: 648de551fac5338899f7296a49756f3c3cbe7016ea096d3631b9b457d70973ab
+  expanded_sha256: 939774e86258a9c73706cd7e4b4511c55e0ae94b15b8fdcd9e9354a7c3550014
   trie_digest: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
   vesum: 53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680
   words_lock: f85adf393a23aaae58e4ed9ca9924b127d9ac00ed11e225baf33c1167d8f3b51
@@ -13947,84 +13947,89 @@ tokens:
     item: null
     tab: resursy
 - candidates: []
-  class: skipped:latin
+  class: letter_or_syllable
   offset: 0
   provenance: deterministic
   selected: null
-  surface: skipped
-  token: Letter
+  surface: letter_or_syllable
+  token: Е
   unit:
     activity: null
     block: res_V-453
     item: null
     tab: resursy
 - candidates: []
-  class: skipped:latin
-  offset: 7
+  class: letter_or_syllable
+  offset: 2
   provenance: deterministic
   selected: null
-  surface: skipped
-  token: e
+  surface: letter_or_syllable
+  token: е
   unit:
     activity: null
     block: res_V-453
     item: null
     tab: resursy
 - candidates: []
-  class: skipped:latin
+  class: letter_or_syllable
   offset: 0
   provenance: deterministic
   selected: null
-  surface: skipped
-  token: Letter
+  surface: letter_or_syllable
+  token: Н
   unit:
     activity: null
     block: res_V-454
     item: null
     tab: resursy
 - candidates: []
-  class: skipped:latin
-  offset: 7
+  class: letter_or_syllable
+  offset: 2
   provenance: deterministic
   selected: null
-  surface: skipped
-  token: n
+  surface: letter_or_syllable
+  token: н
   unit:
     activity: null
     block: res_V-454
     item: null
     tab: resursy
 - candidates: []
-  class: skipped:latin
+  class: letter_or_syllable
   offset: 0
   provenance: deterministic
   selected: null
-  surface: skipped
-  token: Letter
+  surface: letter_or_syllable
+  token: С
   unit:
     activity: null
     block: res_V-455
     item: null
     tab: resursy
 - candidates: []
-  class: skipped:latin
-  offset: 7
+  class: letter_or_syllable
+  offset: 2
   provenance: deterministic
   selected: null
-  surface: skipped
-  token: s
+  surface: letter_or_syllable
+  token: с
   unit:
     activity: null
     block: res_V-455
     item: null
     tab: resursy
-- candidates: []
-  class: skipped:latin
+- candidates:
+  - W-160
+  class: resolved
   offset: 0
   provenance: deterministic
-  selected: null
-  surface: skipped
-  token: Word
+  selected:
+    forms:
+    - noun:inanim:f:v_naz
+    record: W-160
+    stressed: весна́
+  surface: sentence_token
+  token: весна
   unit:
     activity: null
     block: res_V-474
@@ -14032,7 +14037,7 @@ tokens:
     tab: resursy
 - candidates: []
   class: skipped:latin
-  offset: 5
+  offset: 7
   provenance: deterministic
   selected: null
   surface: skipped
@@ -14042,13 +14047,18 @@ tokens:
     block: res_V-474
     item: null
     tab: resursy
-- candidates: []
-  class: skipped:latin
+- candidates:
+  - W-158
+  class: resolved
   offset: 0
   provenance: deterministic
-  selected: null
-  surface: skipped
-  token: Word
+  selected:
+    forms:
+    - noun:anim:m:v_naz
+    record: W-158
+    stressed: син
+  surface: sentence_token
+  token: син
   unit:
     activity: null
     block: res_V-473
@@ -14066,13 +14076,18 @@ tokens:
     block: res_V-473
     item: null
     tab: resursy
-- candidates: []
-  class: skipped:latin
+- candidates:
+  - W-206
+  class: resolved
   offset: 0
   provenance: deterministic
-  selected: null
-  surface: skipped
-  token: Word
+  selected:
+    forms:
+    - noun:anim:f:v_naz
+    record: W-206
+    stressed: сестра́
+  surface: sentence_token
+  token: сестра
   unit:
     activity: null
     block: res_V-475
@@ -14080,7 +14095,7 @@ tokens:
     tab: resursy
 - candidates: []
   class: skipped:latin
-  offset: 5
+  offset: 8
   provenance: deterministic
   selected: null
   surface: skipped
@@ -14090,13 +14105,18 @@ tokens:
     block: res_V-475
     item: null
     tab: resursy
-- candidates: []
-  class: skipped:latin
+- candidates:
+  - W-084
+  class: resolved
   offset: 0
   provenance: deterministic
-  selected: null
-  surface: skipped
-  token: Word
+  selected:
+    forms:
+    - noun:inanim:f:v_naz
+    record: W-084
+    stressed: рука́
+  surface: sentence_token
+  token: рука
   unit:
     activity: null
     block: res_V-471
@@ -14104,7 +14124,7 @@ tokens:
     tab: resursy
 - candidates: []
   class: skipped:latin
-  offset: 5
+  offset: 6
   provenance: deterministic
   selected: null
   surface: skipped
@@ -14114,13 +14134,18 @@ tokens:
     block: res_V-471
     item: null
     tab: resursy
-- candidates: []
-  class: skipped:latin
+- candidates:
+  - W-151
+  class: resolved
   offset: 0
   provenance: deterministic
-  selected: null
-  surface: skipped
-  token: Word
+  selected:
+    forms:
+    - noun:inanim:f:v_naz
+    record: W-151
+    stressed: ка́ва
+  surface: sentence_token
+  token: кава
   unit:
     activity: null
     block: res_V-472
@@ -14128,7 +14153,7 @@ tokens:
     tab: resursy
 - candidates: []
   class: skipped:latin
-  offset: 5
+  offset: 6
   provenance: deterministic
   selected: null
   surface: skipped

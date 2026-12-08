@@ -3,7 +3,7 @@ module: reading-ukrainian
 level: a1
 sequence: 2
 slug: reading-ukrainian
-version: '28.0'
+version: '29.0'
 title: Read more Ukrainian letters
 subtitle: Seven sets of letters and a reading recap
 focus: Read and write useful labels after hearing the next groups of letters.
@@ -17,6 +17,8 @@ prerequisites:
 - sounds-letters-and-hello
 register: neutral
 changelog:
+- 29.0 (2026-12-08) puts the worked dictation and its check in one row and avoids unsourced articulation instructions.
+  Aligns the L2.6 and L2.7 listening options within each letter case.
 - 28.0 (2026-12-07) binds in-place practice models and balances the recap's numeric alternatives.
 - 27.0 (2026-12-07) mixes the letter models in scored playback and delays notebook answer comparison.
 - '10.0 (2026-10-31): Independently authored for #8425 steps 1-4 under the approved r6 arc. Plans only; no lesson
@@ -122,9 +124,9 @@ lessons:
   - id: s2
     kind: teach
     teach: 'Play the whole-word models and display only words the learner can now decode. Make one worked blend
-      with the first new label. Give the learner a supported read-aloud attempt, then connect it to spelling from
-      audio. Reuse the credited mother-label recording for one worked hear–write–read item. Have the learner listen,
-      write the familiar label, then read it back and compare it with the on-page printed answer. Add one concise,
+      with the first new label. Give the learner a supported read-aloud attempt. Use the two credited family-label recordings
+      in one worked hear–write–read set. Play each clip in its own row with neutral directions. Have the learner write
+      each familiar label and read it back, then use Check to reveal each on-page model. Add one concise,
       optional link to compare that same label in handwriting: [Ukrainian Handwriting Book sample, page 44](https://www.ukrainianlessons.com/wp-content/uploads/2023/04/Sample-Ukrainian-Handwriting-Book.pdf#page=10),
       credited to Natalia Pendiur and Anna Ohoiko, Ukrainian Lessons. The worked exercise and printable answer
       must stand on their own.'
@@ -144,6 +146,7 @@ lessons:
     - V-492
     - V-493
     practice:
+    - a6
     - a0
     needs: []
   consolidation:
@@ -323,6 +326,21 @@ lessons:
     - host:
         kind: video
         ref: V-472
+  - id: a6
+    type: observe
+    placement: inline
+    focus: Play the two credited familiar-label models. Have the learner write and read back each word before revealing its spelling on Check.
+    targets:
+    - W-101
+    - W-081
+    learner_reads: []
+    practice:
+    - host:
+        kind: video
+        ref: V-492
+    - host:
+        kind: video
+        ref: V-491
   videos:
   - evidence: V-450
     use: Provide the recorded sound or word model beside its first exercise.
@@ -1547,44 +1565,43 @@ lessons:
   - id: a2
     type: quiz
     placement: workbook
-    focus: Five sound-first questions in the declared order. For the first three ask which capital the
-      recording models. For the last two ask which small form it models. Keep the same stem and same three
-      alternatives within each group. Model the letter name and the accompanying example in the teaching
-      step. Use a short shape cue only in feedback. Clip duration and credit must be the same across the
-      answer pool.
+    focus: Keep the five original targets and model clips in order. For the audio-choice rows, play the model and
+      ask which option repeats the complete sound. Use the same three recording options in the same order, with
+      neutral Clip 1, Clip 2 and Clip 3 labels. For the last two, keep the same three printed small forms and ask
+      which one the model represents. Credit every clip. Use the short shape cue after the learner answers.
     targets: []
     learner_reads: []
     item_kinds:
     - kind: listening
-      options_from: letters
+      options_from: clips
       target_record: Ш
       host:
         kind: video
         ref: V-466
       option_records:
-      - Ч
-      - Ш
-      - Щ
+      - V-465
+      - V-466
+      - V-467
     - kind: listening
-      options_from: letters
+      options_from: clips
       target_record: Щ
       host:
         kind: video
         ref: V-467
       option_records:
-      - Ж
-      - Ц
-      - Щ
+      - V-465
+      - V-466
+      - V-467
     - kind: listening
-      options_from: letters
+      options_from: clips
       target_record: Ч
       host:
         kind: video
         ref: V-465
       option_records:
-      - Ч
-      - Ш
-      - Щ
+      - V-465
+      - V-466
+      - V-467
     - kind: listening
       options_from: letters
       target_record: ш
@@ -1828,64 +1845,62 @@ lessons:
   - id: a2
     type: quiz
     placement: workbook
-    focus: Five sound-first questions in the declared order. For the first three ask which capital the
-      recording models. For the last two ask which small form it models. Keep the same stem and same three
-      alternatives within each group. Model the letter name and the accompanying example in the teaching
-      step. Use a short shape cue only in feedback. Clip duration and credit must be the same across the
-      answer pool.
+    focus: Keep the five original targets and model clips in order. For the audio-choice rows, play the model and
+      ask which option repeats the complete sound. Use the same three recording options in the same order, with
+      neutral Clip 1, Clip 2 and Clip 3 labels. Credit every clip. Use the short shape cue after the learner answers.
     targets: []
     learner_reads: []
     item_kinds:
     - kind: listening
-      options_from: letters
+      options_from: clips
       target_record: Я
       host:
         kind: video
         ref: V-469
       option_records:
-      - Ю
-      - Я
-      - Щ
+      - V-468
+      - V-469
+      - V-470
     - kind: listening
-      options_from: letters
+      options_from: clips
       target_record: Й
       host:
         kind: video
         ref: V-468
       option_records:
-      - Й
-      - Я
-      - Ю
+      - V-468
+      - V-469
+      - V-470
     - kind: listening
-      options_from: letters
+      options_from: clips
       target_record: Ю
       host:
         kind: video
         ref: V-470
       option_records:
-      - Я
-      - Щ
-      - Ю
+      - V-468
+      - V-469
+      - V-470
     - kind: listening
-      options_from: letters
+      options_from: clips
       target_record: я
       host:
         kind: video
         ref: V-469
       option_records:
-      - ю
-      - я
-      - щ
+      - V-468
+      - V-469
+      - V-470
     - kind: listening
-      options_from: letters
+      options_from: clips
       target_record: й
       host:
         kind: video
         ref: V-468
       option_records:
-      - й
-      - я
-      - ю
+      - V-468
+      - V-469
+      - V-470
   - id: a3
     type: quiz
     placement: workbook

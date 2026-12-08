@@ -46,8 +46,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' go with the consonant you just heard. Let the tip of your tongue tap near the ridge behind your upper teeth, then
-    listen again and match the recording.'
+  text: ' match the first consonant in this example. Listen to the start again and echo it with the vowel that follows.'
 - activity: null
   block: video_lead_4
   item: null
@@ -68,8 +67,7 @@ units:
   role: narration
   step: s1
   tab: urok
-  text: ' go with the consonant in this clip. Bring your lower lip close to your upper teeth as you echo it. Replay the two
-    consonant clips and feel the change from tongue tip to lip.'
+  text: ' match the first consonant in this example. Replay the two consonant clips and listen to how the examples begin differently.'
 - activity: null
   block: video_lead_0
   item: null
@@ -183,33 +181,13 @@ units:
   tab: urok
   text: ' in the third spot. Read the label aloud in two parts, then say it again in one go. Replay the model to compare.'
 - activity: null
-  block: video_lead_4
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: Play the model as you look at the four letters below. Then copy the label and read your copy aloud.
-- activity: null
   block: 5
   item: null
   role: narration
   step: s2
   tab: urok
-  text: 'Use '
-- activity: null
-  block: 5
-  item: null
-  role: quoted_term
-  step: s2
-  tab: urok
-  text: мама
-- activity: null
-  block: 5
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: ' as your model. Compare the letter order in your copy with the model, then replay the clip and say the label again.'
+  text: After checking both spellings, replay each clip and tap once for each part you hear. Then read both words from your
+    notebook.
 - activity: null
   block: 6
   item: null
@@ -224,37 +202,16 @@ units:
   role: narration
   step: s2
   tab: urok
-  text: Listen to this familiar label. Tap once for each part you hear.
-- activity: null
-  block: 8
-  item: null
-  role: quoted_term
-  step: s2
-  tab: urok
-  text: тато
-- activity: null
-  block: 8
-  item: null
-  role: narration
-  step: s2
-  tab: urok
-  text: ' starts each part with the same sound. Read the whole label and check it against the clip.'
-- activity: null
-  block: video_lead_9
-  item: null
-  role: narration
-  step: s2
-  tab: urok
   text: Listen to the whole label, then read it aloud below.
 - activity: null
-  block: 10
+  block: 8
   item: null
   role: quoted_term
   step: s2
   tab: urok
   text: молоко
 - activity: null
-  block: 10
+  block: 8
   item: null
   role: narration
   step: s2
@@ -353,28 +310,28 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: Listen for the tongue-tip sound at the start of the example word.
+  text: Replay the first consonant model from the lesson and match its capital shape.
 - activity: a2
   block: option_why_0
   item: 0
   role: instruction
   step: null
   tab: vpravy
-  text: This shape goes with the vowel you can hold with rounded lips.
+  text: This shape matches the vowel model.
 - activity: a2
   block: option_why_1
   item: 0
   role: instruction
   step: null
   tab: vpravy
-  text: The tongue-tip sound matches this upright shape with one loop at the top.
+  text: This shape matches the first consonant model you heard in the lesson.
 - activity: a2
   block: option_why_2
   item: 0
   role: instruction
   step: null
   tab: vpravy
-  text: This shape goes with the consonant you make with your lip.
+  text: This shape matches the second consonant model you heard in the lesson.
 - activity: a2
   block: prompt
   item: 1
@@ -409,28 +366,28 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: Listen for the steady vowel at the start of the example word.
+  text: Listen for the example word that begins with the vowel.
 - activity: a2
   block: option_why_0
   item: 1
   role: instruction
   step: null
   tab: vpravy
-  text: The rounded vowel matches this forked shape.
+  text: This shape matches the vowel model.
 - activity: a2
   block: option_why_1
   item: 1
   role: instruction
   step: null
   tab: vpravy
-  text: This shape goes with the sound you make by tapping your tongue tip.
+  text: This shape matches the first consonant model you heard in the lesson.
 - activity: a2
   block: option_why_2
   item: 1
   role: instruction
   step: null
   tab: vpravy
-  text: This shape goes with the consonant made near your upper teeth with your lower lip.
+  text: This shape matches the second consonant model you heard in the lesson.
 - activity: a2
   block: prompt
   item: 2
@@ -465,28 +422,28 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: Listen for the sound you make with your lower lip near your upper teeth.
+  text: Replay the second consonant model from the lesson and match its capital shape.
 - activity: a2
   block: option_why_0
   item: 2
   role: instruction
   step: null
   tab: vpravy
-  text: This shape goes with the vowel you can hold.
+  text: This shape matches the vowel model.
 - activity: a2
   block: option_why_1
   item: 2
   role: instruction
   step: null
   tab: vpravy
-  text: This shape goes with the tongue-tip sound.
+  text: This shape matches the first consonant model you heard in the lesson.
 - activity: a2
   block: option_why_2
   item: 2
   role: instruction
   step: null
   tab: vpravy
-  text: The lip sound matches this upright shape with two rounded parts.
+  text: This shape matches the second consonant model you heard in the lesson.
 - activity: a2
   block: prompt
   item: 3
@@ -521,28 +478,28 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: Listen for the quick tongue-tip sound before the first vowel of the example word.
+  text: Replay the first consonant model from the lesson and match its small shape.
 - activity: a2
   block: option_why_0
   item: 3
   role: instruction
   step: null
   tab: vpravy
-  text: This small shape goes with the rounded vowel.
+  text: This is the small form of the vowel model.
 - activity: a2
   block: option_why_1
   item: 3
   role: instruction
   step: null
   tab: vpravy
-  text: The tongue-tip sound matches this shape with a straight stem below the loop.
+  text: This is the small form of the first consonant model.
 - activity: a2
   block: option_why_2
   item: 3
   role: instruction
   step: null
   tab: vpravy
-  text: This small shape goes with the sound you make with your lower lip.
+  text: This is the small form of the second consonant model.
 - activity: a2
   block: prompt
   item: 4
@@ -577,28 +534,28 @@ units:
   role: instruction
   step: null
   tab: vpravy
-  text: Listen for the rounded sound you can hold by itself.
+  text: Listen for the vowel at the start of the example word.
 - activity: a2
   block: option_why_0
   item: 4
   role: instruction
   step: null
   tab: vpravy
-  text: The rounded vowel matches this small shape with a slanting tail.
+  text: This is the small form of the vowel model.
 - activity: a2
   block: option_why_1
   item: 4
   role: instruction
   step: null
   tab: vpravy
-  text: This small shape goes with the consonant you make with your tongue tip.
+  text: This is the small form of the first consonant model.
 - activity: a2
   block: option_why_2
   item: 4
   role: instruction
   step: null
   tab: vpravy
-  text: This small shape goes with the consonant you make with your lower lip near your upper teeth.
+  text: This is the small form of the second consonant model.
 - activity: a3
   block: instruction
   item: null
@@ -973,6 +930,28 @@ units:
   step: null
   tab: vpravy
   text: кава
+- activity: a6
+  block: instruction
+  item: null
+  role: instruction
+  step: s2
+  tab: vpravy
+  text: Play each clip. Write the familiar label and read your own writing aloud. Then select Check on that row to compare
+    it with the model.
+- activity: a6
+  block: opt_0
+  item: null
+  role: item_prompt
+  step: s2
+  tab: vpravy
+  text: тато
+- activity: a6
+  block: opt_1
+  item: null
+  role: item_prompt
+  step: s2
+  tab: vpravy
+  text: мама
 - activity: null
   block: core_W-084
   item: null
@@ -1000,53 +979,53 @@ units:
   role: record_print
   step: null
   tab: resursy
-  text: Letter u
+  text: У у
 - activity: null
   block: res_V-451
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter r
+  text: Р р
 - activity: null
   block: res_V-452
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter v
+  text: В в
 - activity: null
   block: res_V-471
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Word hand
+  text: рука (hand)
 - activity: null
   block: res_V-472
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Word coffee
+  text: кава (coffee)
 - activity: null
   block: res_V-491
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Mom
+  text: мама (mom)
 - activity: null
   block: res_V-492
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Dad
+  text: тато (dad)
 - activity: null
   block: res_V-493
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Milk
+  text: молоко (milk)

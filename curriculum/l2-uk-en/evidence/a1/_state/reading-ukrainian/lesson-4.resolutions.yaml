@@ -1,6 +1,6 @@
 inputs:
   allowlist_sha256: 4f391d482a8b6ffcbd05ec37173dba967ea94dc2cefa8e16de32a804b5e5bd8e
-  expanded_sha256: 674dd666eb45a3ba732cef9b0aa8c4c031180cd29bba288176b31cd6e99c9f01
+  expanded_sha256: 5fd644bb9b696802b5bb615735dd2cc7c88a06f2f733c82ab75a58001419e03d
   trie_digest: 7663bf9f57a2476c47c2cd7c887098efe119eba4f337a30764a2b0189b18881d
   vesum: 53923150073b4fc7bee419fe7b071acbe17b6a9aba76cfb2d0336c95f5188680
   words_lock: f85adf393a23aaae58e4ed9ca9924b127d9ac00ed11e225baf33c1167d8f3b51
@@ -14130,84 +14130,90 @@ tokens:
     item: null
     tab: resursy
 - candidates: []
-  class: skipped:latin
+  class: letter_or_syllable
   offset: 0
   provenance: deterministic
   selected: null
-  surface: skipped
-  token: Letter
+  surface: letter_or_syllable
+  token: Г
   unit:
     activity: null
     block: res_V-459
     item: null
     tab: resursy
 - candidates: []
-  class: skipped:latin
-  offset: 7
+  class: letter_or_syllable
+  offset: 2
   provenance: deterministic
   selected: null
-  surface: skipped
-  token: h
+  surface: letter_or_syllable
+  token: г
   unit:
     activity: null
     block: res_V-459
     item: null
     tab: resursy
 - candidates: []
-  class: skipped:latin
+  class: letter_or_syllable
   offset: 0
   provenance: deterministic
   selected: null
-  surface: skipped
-  token: Letter
+  surface: letter_or_syllable
+  token: Ґ
   unit:
     activity: null
     block: res_V-460
     item: null
     tab: resursy
 - candidates: []
-  class: skipped:latin
-  offset: 7
+  class: letter_or_syllable
+  offset: 2
   provenance: deterministic
   selected: null
-  surface: skipped
-  token: g
+  surface: letter_or_syllable
+  token: ґ
   unit:
     activity: null
     block: res_V-460
     item: null
     tab: resursy
 - candidates: []
-  class: skipped:latin
+  class: letter_or_syllable
   offset: 0
   provenance: deterministic
   selected: null
-  surface: skipped
-  token: Letter
+  surface: letter_or_syllable
+  token: Х
   unit:
     activity: null
     block: res_V-461
     item: null
     tab: resursy
 - candidates: []
-  class: skipped:latin
-  offset: 7
+  class: letter_or_syllable
+  offset: 2
   provenance: deterministic
   selected: null
-  surface: skipped
-  token: kh
+  surface: letter_or_syllable
+  token: х
   unit:
     activity: null
     block: res_V-461
     item: null
     tab: resursy
-- candidates: []
-  class: skipped:latin
+- candidates:
+  - W-106
+  class: resolved
   offset: 0
   provenance: deterministic
-  selected: null
-  surface: skipped
-  token: Word
+  selected:
+    forms:
+    - noun:inanim:m:v_naz
+    - noun:inanim:m:v_zna
+    record: W-106
+    stressed: гарбу́з
+  surface: sentence_token
+  token: гарбуз
   unit:
     activity: null
     block: res_V-479
@@ -14215,7 +14221,7 @@ tokens:
     tab: resursy
 - candidates: []
   class: skipped:latin
-  offset: 5
+  offset: 8
   provenance: deterministic
   selected: null
   surface: skipped
@@ -14225,13 +14231,19 @@ tokens:
     block: res_V-479
     item: null
     tab: resursy
-- candidates: []
-  class: skipped:latin
+- candidates:
+  - W-110
+  class: resolved
   offset: 0
   provenance: deterministic
-  selected: null
-  surface: skipped
-  token: Word
+  selected:
+    forms:
+    - noun:inanim:m:v_naz
+    - noun:inanim:m:v_zna
+    record: W-110
+    stressed: хліб
+  surface: sentence_token
+  token: хліб
   unit:
     activity: null
     block: res_V-481
@@ -14239,7 +14251,7 @@ tokens:
     tab: resursy
 - candidates: []
   class: skipped:latin
-  offset: 5
+  offset: 6
   provenance: deterministic
   selected: null
   surface: skipped
@@ -14249,13 +14261,18 @@ tokens:
     block: res_V-481
     item: null
     tab: resursy
-- candidates: []
-  class: skipped:latin
+- candidates:
+  - W-104
+  class: resolved
   offset: 0
   provenance: deterministic
-  selected: null
-  surface: skipped
-  token: Word
+  selected:
+    forms:
+    - noun:inanim:f:v_naz
+    record: W-104
+    stressed: зима́
+  surface: sentence_token
+  token: зима
   unit:
     activity: null
     block: res_V-478
@@ -14263,7 +14280,7 @@ tokens:
     tab: resursy
 - candidates: []
   class: skipped:latin
-  offset: 5
+  offset: 6
   provenance: deterministic
   selected: null
   surface: skipped
@@ -14273,13 +14290,18 @@ tokens:
     block: res_V-478
     item: null
     tab: resursy
-- candidates: []
-  class: skipped:latin
+- candidates:
+  - W-151
+  class: resolved
   offset: 0
   provenance: deterministic
-  selected: null
-  surface: skipped
-  token: Word
+  selected:
+    forms:
+    - noun:inanim:f:v_naz
+    record: W-151
+    stressed: ка́ва
+  surface: sentence_token
+  token: кава
   unit:
     activity: null
     block: res_V-472
@@ -14287,7 +14309,7 @@ tokens:
     tab: resursy
 - candidates: []
   class: skipped:latin
-  offset: 5
+  offset: 6
   provenance: deterministic
   selected: null
   surface: skipped
@@ -14297,13 +14319,32 @@ tokens:
     block: res_V-472
     item: null
     tab: resursy
+- candidates:
+  - W-323
+  class: resolved
+  offset: 0
+  provenance: deterministic
+  selected:
+    forms:
+    - noun:inanim:n:v_kly
+    - noun:inanim:n:v_naz
+    - noun:inanim:n:v_zna
+    record: W-323
+    stressed: молоко́
+  surface: sentence_token
+  token: молоко
+  unit:
+    activity: null
+    block: res_V-493
+    item: null
+    tab: resursy
 - candidates: []
   class: skipped:latin
-  offset: 0
+  offset: 8
   provenance: deterministic
   selected: null
   surface: skipped
-  token: Milk
+  token: milk
   unit:
     activity: null
     block: res_V-493
@@ -14315,19 +14356,7 @@ tokens:
   provenance: deterministic
   selected: null
   surface: skipped
-  token: Word
-  unit:
-    activity: null
-    block: res_V-480
-    item: null
-    tab: resursy
-- candidates: []
-  class: skipped:latin
-  offset: 5
-  provenance: deterministic
-  selected: null
-  surface: skipped
-  token: crow
+  token: Crow
   unit:
     activity: null
     block: res_V-480

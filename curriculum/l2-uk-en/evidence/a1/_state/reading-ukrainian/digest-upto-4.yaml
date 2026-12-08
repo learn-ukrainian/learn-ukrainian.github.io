@@ -1,5 +1,5 @@
 digest_schema: 1
-generator_version: '3'
+generator_version: '4'
 lessons:
 - dialogue: null
   grammar:
@@ -8,6 +8,98 @@ lessons:
   lesson: 1
   names: []
   occurrences:
+  - chosen_by: resolver
+    forms:
+    - noun:inanim:f:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: res_V-471
+      item: null
+      span: 0
+      step: null
+      tab: resursy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-084
+    role: drilled
+    span_ref: V-471
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - noun:inanim:f:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: res_V-472
+      item: null
+      span: 0
+      step: null
+      tab: resursy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-151
+    role: drilled
+    span_ref: V-472
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: res_V-491
+      item: null
+      span: 0
+      step: null
+      tab: resursy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-081
+    role: recycled
+    span_ref: V-491
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: res_V-492
+      item: null
+      span: 0
+      step: null
+      tab: resursy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-101
+    role: recycled
+    span_ref: V-492
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - noun:inanim:n:v_kly
+    - noun:inanim:n:v_naz
+    - noun:inanim:n:v_zna
+    length: 6
+    locator:
+      activity: null
+      block: res_V-493
+      item: null
+      span: 0
+      step: null
+      tab: resursy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-323
+    role: recycled
+    span_ref: V-493
+    span_source: record
   - chosen_by: resolver
     forms:
     - noun:inanim:f:v_naz
@@ -46,49 +138,13 @@ lessons:
     span_source: record
   - chosen_by: resolver
     forms:
-    - noun:anim:f:v_naz
-    length: 4
-    locator:
-      activity: null
-      block: 5
-      item: null
-      span: 1
-      step: s2
-      tab: urok
-    offset: 0
-    pos: noun
-    question_ref: null
-    record: W-081
-    role: recycled
-    span_ref: null
-    span_source: writer_prose
-  - chosen_by: resolver
-    forms:
-    - noun:anim:m:v_naz
-    length: 4
-    locator:
-      activity: null
-      block: 8
-      item: null
-      span: 0
-      step: s2
-      tab: urok
-    offset: 0
-    pos: noun
-    question_ref: null
-    record: W-101
-    role: recycled
-    span_ref: null
-    span_source: writer_prose
-  - chosen_by: resolver
-    forms:
     - noun:inanim:n:v_kly
     - noun:inanim:n:v_naz
     - noun:inanim:n:v_zna
     length: 6
     locator:
       activity: null
-      block: 10
+      block: 8
       item: null
       span: 0
       step: s2
@@ -208,6 +264,42 @@ lessons:
     role: drilled
     span_ref: null
     span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: a6
+      block: opt_0
+      item: null
+      span: 0
+      step: s2
+      tab: vpravy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-101
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 4
+    locator:
+      activity: a6
+      block: opt_1
+      item: null
+      span: 0
+      step: s2
+      tab: vpravy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-081
+    role: recycled
+    span_ref: null
+    span_source: writer_prose
 - dialogue: null
   grammar:
     encountered_unexplained: []
@@ -215,6 +307,96 @@ lessons:
   lesson: 2
   names: []
   occurrences:
+  - chosen_by: resolver
+    forms:
+    - noun:inanim:f:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: res_V-471
+      item: null
+      span: 0
+      step: null
+      tab: resursy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-084
+    role: recycled
+    span_ref: V-471
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - noun:inanim:f:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: res_V-472
+      item: null
+      span: 0
+      step: null
+      tab: resursy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-151
+    role: recycled
+    span_ref: V-472
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 3
+    locator:
+      activity: null
+      block: res_V-473
+      item: null
+      span: 0
+      step: null
+      tab: resursy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-158
+    role: drilled
+    span_ref: V-473
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - noun:inanim:f:v_naz
+    length: 5
+    locator:
+      activity: null
+      block: res_V-474
+      item: null
+      span: 0
+      step: null
+      tab: resursy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-160
+    role: drilled
+    span_ref: V-474
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 6
+    locator:
+      activity: null
+      block: res_V-475
+      item: null
+      span: 0
+      step: null
+      tab: resursy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-206
+    role: taught
+    span_ref: V-475
+    span_source: record
   - chosen_by: resolver
     forms:
     - noun:anim:m:v_naz
@@ -476,6 +658,97 @@ lessons:
   occurrences:
   - chosen_by: resolver
     forms:
+    - noun:anim:m:v_naz
+    length: 3
+    locator:
+      activity: null
+      block: res_V-473
+      item: null
+      span: 0
+      step: null
+      tab: resursy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-158
+    role: recycled
+    span_ref: V-473
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - noun:anim:f:v_naz
+    length: 6
+    locator:
+      activity: null
+      block: res_V-475
+      item: null
+      span: 0
+      step: null
+      tab: resursy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-206
+    role: recycled
+    span_ref: V-475
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - noun:inanim:m:v_naz
+    - noun:inanim:m:v_zna
+    length: 3
+    locator:
+      activity: null
+      block: res_V-476
+      item: null
+      span: 0
+      step: null
+      tab: resursy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-118
+    role: taught
+    span_ref: V-476
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - noun:anim:m:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: res_V-477
+      item: null
+      span: 0
+      step: null
+      tab: resursy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-239
+    role: drilled
+    span_ref: V-477
+    span_source: record
+  - chosen_by: resolver
+    forms:
+    - noun:inanim:f:v_naz
+    length: 4
+    locator:
+      activity: null
+      block: res_V-478
+      item: null
+      span: 0
+      step: null
+      tab: resursy
+    offset: 0
+    pos: noun
+    question_ref: null
+    record: W-104
+    role: drilled
+    span_ref: V-478
+    span_source: record
+  - chosen_by: resolver
+    forms:
     - noun:inanim:f:v_naz
     length: 4
     locator:
@@ -711,22 +984,21 @@ lessons:
     span_ref: null
     span_source: writer_prose
 level: a1
-plan_sha256: 537f961adfc8c63ca0e883e5c69db3a29a8a40690e29f1bee199d6be223cb7b6
 slug: reading-ukrainian
 sources:
 - lesson: 1
-  mdx_sha256: 2f1a1942a88888e49b7329ef778e16b7b50c9777db25d0a7b9eddbfbb56fe467
-  observed_sha256: a51739d1dc37fe45fe9897ad27867e1e328c0cf85b802156c49d2af1ff7baf89
-  provenance_sha256: ebd954944c92cf8347a59e5c2cba198ef8ed71051e9b9fd214cecebcf81bdc6b
-  resolutions_sha256: 89b1bf75146e14790650bb3f94b91d2094fe9551351f5b56afd68d2b7cc0716e
+  mdx_sha256: b65a9f396a51835ecf485ca0674159d4e9217db13004d78678980cbb633004d6
+  observed_sha256: 63b67fd7559e328dc513853f3391cc1c90593a8e8e154fc5afc8f917095a2a69
+  provenance_sha256: ec82cdc7e96aaecb905b91b7a770a8c0367a7a0d8ee6ccbe1d3e6cf4f856f092
+  resolutions_sha256: 5be5e492ec4bdc5a174964bbc2ac2314eb9c2b5c61e7dee16b28ca521e0f464a
 - lesson: 2
-  mdx_sha256: c7072652be96400bd2ea608fc7498d3919c8a0d61184c726ba676fe52367db4c
-  observed_sha256: 16d2b10f3b41b236f4ae51d80643b2475baa2e33460a90736012de05c55480f3
-  provenance_sha256: c80775e39a6bc06f76c7da36f69a2e88f7ced93486dd00d426486a61c824dc47
-  resolutions_sha256: 8ec8626f7541043d262d497d30c0cd27e36f7c145ca897601f65a635a9578d03
+  mdx_sha256: fe413ab5d9b1fa7a937a7fa0fb6b72cb5e13fe3ae41227a816e7711eb969ff81
+  observed_sha256: fe7e133a0a46f932a27f1237669ccfea2a9a17c152db5606fde2d05ba14891a3
+  provenance_sha256: 1f61f5bc32735293ef1a666234301fd8d565825075933787300e82e0b19738b3
+  resolutions_sha256: dbb71ce7b173fcb22d6ff6d1fe23caa581fc3ac9fa47a6c1fbe89f1255a03f61
 - lesson: 3
-  mdx_sha256: 028de854b34597f35a0e059a9c1d81eebc3ef84448f2fd3c07fd83908248c70d
-  observed_sha256: 25158472668f4aa5fef04a74ee8cdf1894631175e695fff380df133ccb2ddc7d
-  provenance_sha256: e546a6e5e723c0b2b3e1b04f6c667681e77c2fb1a4fe41049d86aafd40587b70
-  resolutions_sha256: f9e6650c916ef1b6ea422fb038ec9414add52aed4f7ffced75054e125cd79c33
+  mdx_sha256: 317bf6f5b4a4d270e96b52c0d360e45b1199b20180b5828a32dc59421c10c743
+  observed_sha256: 96bce098fe8b7dfa47387e668c12effa076c5608593c920048e7ec3921564907
+  provenance_sha256: 0d45ebb7b18c197668011b36022e83f7d59a60faa52920ef616b77a20650fd0a
+  resolutions_sha256: c77425ef23b7ac5c88485f57d5fd472d493808ae235c0c52292c5af539c9d2d8
 up_to: 4

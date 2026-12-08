@@ -1173,53 +1173,53 @@ units:
   role: record_print
   step: null
   tab: resursy
-  text: Letter e
+  text: Е е
 - activity: null
   block: res_V-454
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter n
+  text: Н н
 - activity: null
   block: res_V-455
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter s
+  text: С с
 - activity: null
   block: res_V-474
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Word spring
+  text: весна (spring)
 - activity: null
   block: res_V-473
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Word son
+  text: син (son)
 - activity: null
   block: res_V-475
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Word sister
+  text: сестра (sister)
 - activity: null
   block: res_V-471
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Word hand
+  text: рука (hand)
 - activity: null
   block: res_V-472
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Word coffee
+  text: кава (coffee)

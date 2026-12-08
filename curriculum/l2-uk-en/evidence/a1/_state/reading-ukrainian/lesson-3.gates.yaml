@@ -57,7 +57,7 @@ checks:
         response_opportunities: not_available_at_this_stage
       module:
         explanation_coverage: not_available_at_this_stage
-        inline_activities: 18
+        inline_activities: 19
         inline_response_opportunities_total: not_available_at_this_stage
         planned_workbook_total: 28
         rendered_and_playable_total: not_available_at_this_stage
@@ -83,7 +83,7 @@ checks:
   details:
     open_questions: 0
     requirement_receipts: []
-    tokens: 1129
+    tokens: 1128
   status: passed
 - check: 8
   details:
@@ -134,7 +134,7 @@ checks:
         passed: true
         reason: lesson_tabs_present
         step: fresh_tabs.3
-      - detail: page compiled with Astro MDX; all 10 JSON.parse(`…`) island prop(s) evaluate
+      - detail: page compiled with Astro MDX; all 12 JSON.parse(`…`) island prop(s) evaluate
         layer: null
         passed: true
         step: mdx_compile.1

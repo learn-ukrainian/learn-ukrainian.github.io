@@ -12,7 +12,7 @@ records:
       vpravy: 0
     tags: base
   - count_by_tab:
-      resursy: 0
+      resursy: 1
       slovnyk: 1
       urok: 1
       vpravy: 3
@@ -21,13 +21,13 @@ records:
   role: drilled
 - forms:
   - count_by_tab:
-      resursy: 0
+      resursy: 1
       slovnyk: 1
       urok: 1
       vpravy: 0
     tags: noun:inanim:m:v_naz
   - count_by_tab:
-      resursy: 0
+      resursy: 1
       slovnyk: 1
       urok: 1
       vpravy: 0
@@ -36,7 +36,7 @@ records:
   role: taught
 - forms:
   - count_by_tab:
-      resursy: 0
+      resursy: 1
       slovnyk: 0
       urok: 1
       vpravy: 0
@@ -45,7 +45,7 @@ records:
   role: recycled
 - forms:
   - count_by_tab:
-      resursy: 0
+      resursy: 1
       slovnyk: 0
       urok: 1
       vpravy: 0
@@ -60,7 +60,7 @@ records:
       vpravy: 0
     tags: base
   - count_by_tab:
-      resursy: 0
+      resursy: 1
       slovnyk: 1
       urok: 0
       vpravy: 3

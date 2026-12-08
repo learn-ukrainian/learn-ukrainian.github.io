@@ -9,8 +9,9 @@ adapt:
     P2-D3: Play audio first. Give five items in each workbook set, five notebook prompts with available on-page model answers,
       and five speaking prompts with playback comparison. Applied with a linked model; inline handwriting image not supported
       by the draft/pack schemas. The adjunct is the [Ukrainian Handwriting Book sample, page 44](https://www.ukrainianlessons.com/wp-content/uploads/2023/04/Sample-Ukrainian-Handwriting-Book.pdf#page=10)
-      by Natalia Pendiur and Anna Ohoiko, Ukrainian Lessons. Keep the worked hear–write–read item and the decodable written
-      answer on-page.
+      by Natalia Pendiur and Anna Ohoiko, Ukrainian Lessons. Keep the worked hear–write–read set with two familiar labels
+      on the Lesson tab in a6. Use neutral directions, same-row playback, and Check to reveal each spelling after the attempt.
+      The optional handwriting link follows the worked item.
     audio-dependence: Keep the clip next to its prompt and put every comparison form only in the hidden examples. The writer's
       order for the five notebook models is ["Р р", "У у", "В в", "рука", "кава"] and the own-voice order is ["р", "у", "в",
       "рука", "кава"]. Keep those words and letters out of instructions that precede an audio response.
@@ -207,6 +208,18 @@ adapt:
       disposition: new
       fixes: []
       sources: []
+    /activities/6:
+      disposition: new
+      fixes: []
+      sources: []
+    /activities/6/examples/0:
+      disposition: new
+      fixes: []
+      sources: []
+    /activities/6/examples/1:
+      disposition: new
+      fixes: []
+      sources: []
     /steps/0/blocks/0:
       disposition: new
       fixes: []
@@ -262,14 +275,6 @@ adapt:
         - 129
         - 145
         path: curriculum/l2-uk-en/a1-v1/reading-ukrainian/module.md
-    /steps/1/blocks/10:
-      disposition: new
-      fixes: []
-      sources: []
-    /steps/1/blocks/11:
-      disposition: new
-      fixes: []
-      sources: []
     /steps/1/blocks/2:
       disposition: new
       fixes: []
@@ -308,21 +313,16 @@ adapt:
       fixes: []
       sources: []
     /steps/1/blocks/8:
-      disposition: adapted
+      disposition: new
       fixes: []
-      sources:
-      - id: P2-L1-B2
-        lines:
-        - 129
-        - 145
-        path: curriculum/l2-uk-en/a1-v1/reading-ukrainian/module.md
+      sources: []
     /steps/1/blocks/9:
       disposition: new
       fixes: []
       sources: []
   selection:
     path: curriculum/l2-uk-en/evidence/a1/_state/reading-ukrainian/lesson-1.adapt.json
-    sha256: 0faba925a943eaf78495e4533e7f993cbf9ce7500f8debaa2e99bf334c140858
+    sha256: fd8e4bb73115cad3f24fc1fdcd63de656dee609d67800579eaef8b9cb192c725
 lesson:
   level: a1
   n: 1
@@ -412,7 +412,7 @@ spans:
   text: Р р
 - activity: null
   block: 3
-  end: 155
+  end: 113
   is_key: null
   item: null
   option_origin: null
@@ -425,8 +425,7 @@ spans:
   start: 3
   step: s1
   tab: urok
-  text: ' go with the consonant you just heard. Let the tip of your tongue tap near the ridge behind your upper teeth, then
-    listen again and match the recording.'
+  text: ' match the first consonant in this example. Listen to the start again and echo it with the vowel that follows.'
 - activity: null
   block: video_lead_4
   end: 81
@@ -461,7 +460,7 @@ spans:
   text: В в
 - activity: null
   block: 5
-  end: 177
+  end: 127
   is_key: null
   item: null
   option_origin: null
@@ -474,8 +473,7 @@ spans:
   start: 3
   step: s1
   tab: urok
-  text: ' go with the consonant in this clip. Bring your lower lip close to your upper teeth as you echo it. Replay the two
-    consonant clips and feel the change from tongue tip to lip.'
+  text: ' match the first consonant in this example. Replay the two consonant clips and listen to how the examples begin differently.'
 - activity: null
   block: video_lead_0
   end: 71
@@ -733,8 +731,8 @@ spans:
   tab: urok
   text: ' in the third spot. Read the label aloud in two parts, then say it again in one go. Replay the model to compare.'
 - activity: null
-  block: video_lead_4
-  end: 99
+  block: 5
+  end: 125
   is_key: null
   item: null
   option_origin: null
@@ -747,55 +745,8 @@ spans:
   start: 0
   step: s2
   tab: urok
-  text: Play the model as you look at the four letters below. Then copy the label and read your copy aloud.
-- activity: null
-  block: 5
-  end: 4
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: 'Use '
-- activity: null
-  block: 5
-  end: 9
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 1
-  start: 4
-  step: s2
-  tab: urok
-  text: ма́ма
-- activity: null
-  block: 5
-  end: 124
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 2
-  start: 9
-  step: s2
-  tab: urok
-  text: ' as your model. Compare the letter order in your copy with the model, then replay the clip and say the label again.'
+  text: After checking both spellings, replay each clip and tap once for each part you hear. Then read both words from your
+    notebook.
 - activity: null
   block: 6
   end: 281
@@ -815,54 +766,6 @@ spans:
     Lessons. [Ukrainian Handwriting Book sample, page 44](https://www.ukrainianlessons.com/wp-content/uploads/2023/04/Sample-Ukrainian-Handwriting-Book.pdf#page=10).
 - activity: null
   block: video_lead_7
-  end: 63
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: Listen to this familiar label. Tap once for each part you hear.
-- activity: null
-  block: 8
-  end: 5
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: quoted_term
-  source: writer_prose
-  span: 0
-  start: 0
-  step: s2
-  tab: urok
-  text: та́то
-- activity: null
-  block: 8
-  end: 95
-  is_key: null
-  item: null
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: narration
-  source: writer_prose
-  span: 1
-  start: 5
-  step: s2
-  tab: urok
-  text: ' starts each part with the same sound. Read the whole label and check it against the clip.'
-- activity: null
-  block: video_lead_9
   end: 52
   is_key: null
   item: null
@@ -878,7 +781,7 @@ spans:
   tab: urok
   text: Listen to the whole label, then read it aloud below.
 - activity: null
-  block: 10
+  block: 8
   end: 7
   is_key: null
   item: null
@@ -894,7 +797,7 @@ spans:
   tab: urok
   text: молоко́
 - activity: null
-  block: 10
+  block: 8
   end: 136
   is_key: null
   item: null
@@ -1106,7 +1009,7 @@ spans:
   text: В
 - activity: a2
   block: explanation
-  end: 65
+  end: 77
   is_key: null
   item: 0
   option_origin: null
@@ -1119,10 +1022,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Listen for the tongue-tip sound at the start of the example word.
+  text: Replay the first consonant model from the lesson and match its capital shape.
 - activity: a2
   block: option_why_0
-  end: 62
+  end: 35
   is_key: null
   item: 0
   option_origin: null
@@ -1135,10 +1038,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: This shape goes with the vowel you can hold with rounded lips.
+  text: This shape matches the vowel model.
 - activity: a2
   block: option_why_1
-  end: 73
+  end: 69
   is_key: null
   item: 0
   option_origin: null
@@ -1151,10 +1054,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: The tongue-tip sound matches this upright shape with one loop at the top.
+  text: This shape matches the first consonant model you heard in the lesson.
 - activity: a2
   block: option_why_2
-  end: 58
+  end: 70
   is_key: null
   item: 0
   option_origin: null
@@ -1167,7 +1070,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: This shape goes with the consonant you make with your lip.
+  text: This shape matches the second consonant model you heard in the lesson.
 - activity: a2
   block: prompt
   end: 46
@@ -1234,7 +1137,7 @@ spans:
   text: В
 - activity: a2
   block: explanation
-  end: 61
+  end: 55
   is_key: null
   item: 1
   option_origin: null
@@ -1247,10 +1150,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Listen for the steady vowel at the start of the example word.
+  text: Listen for the example word that begins with the vowel.
 - activity: a2
   block: option_why_0
-  end: 44
+  end: 35
   is_key: null
   item: 1
   option_origin: null
@@ -1263,10 +1166,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: The rounded vowel matches this forked shape.
+  text: This shape matches the vowel model.
 - activity: a2
   block: option_why_1
-  end: 67
+  end: 69
   is_key: null
   item: 1
   option_origin: null
@@ -1279,10 +1182,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: This shape goes with the sound you make by tapping your tongue tip.
+  text: This shape matches the first consonant model you heard in the lesson.
 - activity: a2
   block: option_why_2
-  end: 82
+  end: 70
   is_key: null
   item: 1
   option_origin: null
@@ -1295,7 +1198,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: This shape goes with the consonant made near your upper teeth with your lower lip.
+  text: This shape matches the second consonant model you heard in the lesson.
 - activity: a2
   block: prompt
   end: 46
@@ -1362,7 +1265,7 @@ spans:
   text: В
 - activity: a2
   block: explanation
-  end: 72
+  end: 78
   is_key: null
   item: 2
   option_origin: null
@@ -1375,10 +1278,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Listen for the sound you make with your lower lip near your upper teeth.
+  text: Replay the second consonant model from the lesson and match its capital shape.
 - activity: a2
   block: option_why_0
-  end: 44
+  end: 35
   is_key: null
   item: 2
   option_origin: null
@@ -1391,107 +1294,123 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: This shape goes with the vowel you can hold.
+  text: This shape matches the vowel model.
 - activity: a2
   block: option_why_1
+  end: 69
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This shape matches the first consonant model you heard in the lesson.
+- activity: a2
+  block: option_why_2
+  end: 70
+  is_key: null
+  item: 2
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This shape matches the second consonant model you heard in the lesson.
+- activity: a2
+  block: prompt
+  end: 44
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Which small letter does the recording model?
+- activity: a2
+  block: opt_0
+  end: 1
+  is_key: false
+  item: 3
+  option_origin: record_derived
+  record_kind: inventory_letter
+  record_side: null
+  ref: у
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: у
+- activity: a2
+  block: opt_1
+  end: 1
+  is_key: true
+  item: 3
+  option_origin: record_derived
+  record_kind: inventory_letter
+  record_side: null
+  ref: р
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: р
+- activity: a2
+  block: opt_2
+  end: 1
+  is_key: false
+  item: 3
+  option_origin: record_derived
+  record_kind: inventory_letter
+  record_side: null
+  ref: в
+  role: item_option
+  source: record
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: в
+- activity: a2
+  block: explanation
+  end: 75
+  is_key: null
+  item: 3
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Replay the first consonant model from the lesson and match its small shape.
+- activity: a2
+  block: option_why_0
   end: 42
   is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: This shape goes with the tongue-tip sound.
-- activity: a2
-  block: option_why_2
-  end: 64
-  is_key: null
-  item: 2
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: The lip sound matches this upright shape with two rounded parts.
-- activity: a2
-  block: prompt
-  end: 44
-  is_key: null
-  item: 3
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: item_prompt
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: Which small letter does the recording model?
-- activity: a2
-  block: opt_0
-  end: 1
-  is_key: false
-  item: 3
-  option_origin: record_derived
-  record_kind: inventory_letter
-  record_side: null
-  ref: у
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: у
-- activity: a2
-  block: opt_1
-  end: 1
-  is_key: true
-  item: 3
-  option_origin: record_derived
-  record_kind: inventory_letter
-  record_side: null
-  ref: р
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: р
-- activity: a2
-  block: opt_2
-  end: 1
-  is_key: false
-  item: 3
-  option_origin: record_derived
-  record_kind: inventory_letter
-  record_side: null
-  ref: в
-  role: item_option
-  source: record
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: в
-- activity: a2
-  block: explanation
-  end: 81
-  is_key: null
   item: 3
   option_origin: null
   record_kind: null
@@ -1503,26 +1422,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Listen for the quick tongue-tip sound before the first vowel of the example word.
-- activity: a2
-  block: option_why_0
-  end: 45
-  is_key: null
-  item: 3
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: This small shape goes with the rounded vowel.
+  text: This is the small form of the vowel model.
 - activity: a2
   block: option_why_1
-  end: 76
+  end: 52
   is_key: null
   item: 3
   option_origin: null
@@ -1535,10 +1438,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: The tongue-tip sound matches this shape with a straight stem below the loop.
+  text: This is the small form of the first consonant model.
 - activity: a2
   block: option_why_2
-  end: 66
+  end: 53
   is_key: null
   item: 3
   option_origin: null
@@ -1551,7 +1454,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: This small shape goes with the sound you make with your lower lip.
+  text: This is the small form of the second consonant model.
 - activity: a2
   block: prompt
   end: 44
@@ -1618,6 +1521,38 @@ spans:
   text: в
 - activity: a2
   block: explanation
+  end: 54
+  is_key: null
+  item: 4
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: Listen for the vowel at the start of the example word.
+- activity: a2
+  block: option_why_0
+  end: 42
+  is_key: null
+  item: 4
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: null
+  tab: vpravy
+  text: This is the small form of the vowel model.
+- activity: a2
+  block: option_why_1
   end: 52
   is_key: null
   item: 4
@@ -1631,42 +1566,10 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: Listen for the rounded sound you can hold by itself.
-- activity: a2
-  block: option_why_0
-  end: 64
-  is_key: null
-  item: 4
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: The rounded vowel matches this small shape with a slanting tail.
-- activity: a2
-  block: option_why_1
-  end: 71
-  is_key: null
-  item: 4
-  option_origin: null
-  record_kind: null
-  record_side: null
-  ref: null
-  role: instruction
-  source: writer_prose
-  span: 0
-  start: 0
-  step: null
-  tab: vpravy
-  text: This small shape goes with the consonant you make with your tongue tip.
+  text: This is the small form of the first consonant model.
 - activity: a2
   block: option_why_2
-  end: 92
+  end: 53
   is_key: null
   item: 4
   option_origin: null
@@ -1679,7 +1582,7 @@ spans:
   start: 0
   step: null
   tab: vpravy
-  text: This small shape goes with the consonant you make with your lower lip near your upper teeth.
+  text: This is the small form of the second consonant model.
 - activity: a3
   block: instruction
   end: 61
@@ -2531,6 +2434,55 @@ spans:
   step: null
   tab: vpravy
   text: ка́ва
+- activity: a6
+  block: instruction
+  end: 133
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: instruction
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: Play each clip. Write the familiar label and read your own writing aloud. Then select Check on that row to compare
+    it with the model.
+- activity: a6
+  block: opt_0
+  end: 5
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: та́то
+- activity: a6
+  block: opt_1
+  end: 5
+  is_key: null
+  item: null
+  option_origin: null
+  record_kind: null
+  record_side: null
+  ref: null
+  role: item_prompt
+  source: writer_prose
+  span: 0
+  start: 0
+  step: s2
+  tab: vpravy
+  text: ма́ма
 - activity: null
   block: core_W-084
   end: 5
@@ -2581,7 +2533,7 @@ spans:
   text: Zakhariichuk, «Ukrainska mova. Bukvar», grade 1, part 1, 2025, p. 13
 - activity: null
   block: res_V-450
-  end: 8
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -2594,10 +2546,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter u
+  text: У у
 - activity: null
   block: res_V-451
-  end: 8
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -2610,10 +2562,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter r
+  text: Р р
 - activity: null
   block: res_V-452
-  end: 8
+  end: 3
   is_key: null
   item: null
   option_origin: null
@@ -2626,10 +2578,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Letter v
+  text: В в
 - activity: null
   block: res_V-471
-  end: 9
+  end: 12
   is_key: null
   item: null
   option_origin: null
@@ -2642,10 +2594,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Word hand
+  text: рука́ (hand)
 - activity: null
   block: res_V-472
-  end: 11
+  end: 14
   is_key: null
   item: null
   option_origin: null
@@ -2658,10 +2610,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Word coffee
+  text: ка́ва (coffee)
 - activity: null
   block: res_V-491
-  end: 3
+  end: 11
   is_key: null
   item: null
   option_origin: null
@@ -2674,10 +2626,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Mom
+  text: ма́ма (mom)
 - activity: null
   block: res_V-492
-  end: 3
+  end: 11
   is_key: null
   item: null
   option_origin: null
@@ -2690,10 +2642,10 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Dad
+  text: та́то (dad)
 - activity: null
   block: res_V-493
-  end: 4
+  end: 14
   is_key: null
   item: null
   option_origin: null
@@ -2706,4 +2658,4 @@ spans:
   start: 0
   step: null
   tab: resursy
-  text: Milk
+  text: молоко́ (milk)

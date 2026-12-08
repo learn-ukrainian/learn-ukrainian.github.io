@@ -1397,53 +1397,53 @@ units:
   role: record_print
   step: null
   tab: resursy
-  text: Letter d
+  text: Д д
 - activity: null
   block: res_V-457
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter b
+  text: Б б
 - activity: null
   block: res_V-458
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Letter z
+  text: З з
 - activity: null
   block: res_V-478
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Word winter
+  text: зима (winter)
 - activity: null
   block: res_V-477
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Word brother
+  text: брат (brother)
 - activity: null
   block: res_V-476
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Word tooth excerpt
+  text: зуб (tooth)
 - activity: null
   block: res_V-475
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Word sister
+  text: сестра (sister)
 - activity: null
   block: res_V-473
   item: null
   role: record_print
   step: null
   tab: resursy
-  text: Word son
+  text: син (son)

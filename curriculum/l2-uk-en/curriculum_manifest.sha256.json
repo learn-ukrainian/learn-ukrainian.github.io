@@ -5774,7 +5774,7 @@
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/reading-ukrainian.yaml",
-      "sha256": "537f961adfc8c63ca0e883e5c69db3a29a8a40690e29f1bee199d6be223cb7b6"
+      "sha256": "d022088a6a0f1ba37d2dfed2c96588d09d400e6482cfd6bb886d580bc6abcbcf"
     },
     {
       "path": "curriculum/l2-uk-en/lesson-plans/a1/sounds-letters-and-hello.yaml",
@@ -14102,19 +14102,19 @@
     },
     {
       "path": "site/src/content/docs/a1/reading-ukrainian/1.mdx",
-      "sha256": "2f1a1942a88888e49b7329ef778e16b7b50c9777db25d0a7b9eddbfbb56fe467"
+      "sha256": "b65a9f396a51835ecf485ca0674159d4e9217db13004d78678980cbb633004d6"
     },
     {
       "path": "site/src/content/docs/a1/reading-ukrainian/2.mdx",
-      "sha256": "c7072652be96400bd2ea608fc7498d3919c8a0d61184c726ba676fe52367db4c"
+      "sha256": "fe413ab5d9b1fa7a937a7fa0fb6b72cb5e13fe3ae41227a816e7711eb969ff81"
     },
     {
       "path": "site/src/content/docs/a1/reading-ukrainian/3.mdx",
-      "sha256": "028de854b34597f35a0e059a9c1d81eebc3ef84448f2fd3c07fd83908248c70d"
+      "sha256": "317bf6f5b4a4d270e96b52c0d360e45b1199b20180b5828a32dc59421c10c743"
     },
     {
       "path": "site/src/content/docs/a1/reading-ukrainian/4.mdx",
-      "sha256": "e39bf704218175a361b7f0e1d02fefd0eaba619e685b6e49fe3291cc77914389"
+      "sha256": "e64cd5acc83b272856f46ff701afcb4abc6b8affa07f6a54ed29f668b58cf2c5"
     },
     {
       "path": "site/src/content/docs/a1/reading-ukrainian/index.mdx",
