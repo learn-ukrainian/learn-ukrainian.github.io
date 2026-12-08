@@ -14,6 +14,7 @@ from scripts.build.fresh.draft_schema import validate_draft
 from scripts.build.fresh.listening import model_target, printed_listening_target
 from scripts.curriculum.evidence import lesson_lock
 from scripts.curriculum.resolver.inputs import Allowlist
+from scripts.generate_mdx.resources import format_resources_for_mdx
 from tests.build.test_fresh_assemble import (
     make_draft,
     make_pack,
@@ -314,7 +315,6 @@ def test_listening_renderer_keeps_host_beside_options_and_is_shippable(tmp_path:
     if channel:
         assert '<YouTubeVideo client:only="react" url="https://www.youtube.com/watch?v=g4Bh-lqzd48"' in mdx
     else:
-        assert "[https://www.youtube.com/watch?v=g4Bh-lqzd48](https://www.youtube.com/watch?v=g4Bh-lqzd48)" in mdx
         assert "[Unknown]" not in mdx
         assert "[V-1]" not in mdx
     quiz = next(line for line in mdx.splitlines() if line.startswith("<Quiz "))
@@ -323,6 +323,37 @@ def test_listening_renderer_keeps_host_beside_options_and_is_shippable(tmp_path:
         host["label"] = "Ukrainian Lessons Podcast"
     assert assemble.component_props_from_jsx(quiz)["questions"][0]["host"] == host
     assert '"target_record": "W-1"' in mdx
+    assert "[№ 1](https://www.youtube.com/watch?v=g4Bh-lqzd48)" in mdx
+
+
+def test_scored_clip_title_hidden_on_resources():
+    """A learner cannot read a scored listening answer in a Resources link."""
+    titles = ["Dictation answer", "Option answer", "Other option", "Guided model", "Duplicate title"]
+    clips = []
+    for number, title in enumerate(titles, 1):
+        url = f"/audio/a1/clip-{number if number < 5 else 1}.mp3"
+        clip = make_video_record(number, url, "Audio publisher")
+        clip.update(title=title, audio_source={"author": "Speaker", "url": "https://example.test/credits"})
+        clips.append(clip)
+    lesson = {
+        "videos": [{"evidence": clip["id"]} for clip in clips],
+        "activities": [
+            {"practice": [
+                {"host": {"kind": "video", "ref": "V-1"}},
+                {"host": {"kind": "video", "ref": "V-4"}, "guided": True},
+            ]},
+            {"item_kinds": [{"kind": "listening", "options_from": "clips", "option_records": ["V-2", "V-3"]}]},
+        ],
+    }
+
+    entries = assemble.build_resursy_entries(lesson, make_pack(videos=clips), adapt_letters=set())
+    rendered = format_resources_for_mdx({"audio": [entry for _, _, entry in entries]})
+    for number in (1, 2, 3, 5):
+        url = clips[number - 1]["url"]
+        assert f'<a href={{"{url}"}}>№ {number}</a>' in rendered
+        assert titles[number - 1] not in rendered
+    assert '<a href={"/audio/a1/clip-4.mp3"}>Guided model</a>' in rendered
+    assert rendered.count('<a href={"https://example.test/credits"}>Audio: Speaker, Audio publisher</a>') == 5
 
 
 def test_formula_record_as_listening_video_target_admitted_by_model_target_and_check_4():
@@ -487,3 +518,17 @@ def test_scored_listening_target_not_printed_outside_check_model(tmp_path, monke
         "listening_target_printed: a1/sample-slug lesson 1, activity a1 dictation row 1: its answer 'А а' is printed at "
     )
     assert "'Cover the printed answer below: А а.'" in leaked.reason
+
+    build_resources = assemble.build_resursy_entries
+
+    def restore_answer_title(*args, **kwargs):
+        entries = build_resources(*args, **kwargs)
+        if kwargs.get("warnings") is not None:
+            entries[0][2]["title"] = "А а"
+        return entries
+
+    monkeypatch.setattr(assemble, "build_resursy_entries", restore_answer_title)
+    leaked = render([])
+    assert (leaked.check, leaked.passed, leaked.code, leaked.token) == (
+        9, False, "scored_listening_resource_title", "V-1",
+    )
